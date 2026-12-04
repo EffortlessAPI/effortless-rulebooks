@@ -202,6 +202,9 @@
        01 WS-S-DAYS            PIC S9(9) COMP-5.
        01 WS-E-SECS            PIC S9(7)V9(9) COMP-3.
        01 WS-S-SECS            PIC S9(7)V9(9) COMP-3.
+       01 WS-DT-Y              PIC S9(9) COMP-5.
+       01 WS-DT-M              PIC S9(11) COMP-5.
+       01 WS-DT-D              PIC S9(9) COMP-5.
        01 WS-YMD               PIC 9(8).
        01 WS-YMD-X REDEFINES WS-YMD.
           05 WS-YMD-Y          PIC 9(4).

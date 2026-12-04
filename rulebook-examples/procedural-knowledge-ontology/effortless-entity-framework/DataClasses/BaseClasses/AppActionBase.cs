@@ -32,21 +32,21 @@ namespace SqlOnAir.DotNet.Lib.DataClasses.BaseClasses
         [NotMapped]
         public string? PolicyCommand
         {
-            get => F.AsString(F.Memo(this, "PolicyCommand", () => F.Lookup<AccessPolicy>(this, "AccessPolicies", "AccessPolicyId", __c => __c.AccessPolicies, __r => F.Of(__r.AccessPolicyId), F.Of(this.Policy), __r => F.Of(__r.Command)))); set { }
+            get => F.AsString(F.Memo(this, "PolicyCommand", () => F.Lookup<AccessPolicy>(this, "AccessPolicies", "AccessPolicyId", __c => __c.AccessPolicies, __r => F.Of(__r.AccessPolicyId), F.Of(this.Policy), __r => F.Of(__r.Command), __r => F.Of(__r.AccessPolicyId)))); set { }
         }
 
         // Formula PolicyDenialTestCount (rulebook: =INDEX(AccessPolicies!{{DenialTestCount}}, MATCH({{Policy}}, AccessPolicies!{{AccessPolicyId}}, 0)))
         [NotMapped]
         public int? PolicyDenialTestCount
         {
-            get => F.AsInt(F.Memo(this, "PolicyDenialTestCount", () => F.Integer(F.Lookup<AccessPolicy>(this, "AccessPolicies", "AccessPolicyId", __c => __c.AccessPolicies, __r => F.Of(__r.AccessPolicyId), F.Of(this.Policy), __r => F.Of(__r.DenialTestCount))))); set { }
+            get => F.AsInt(F.Memo(this, "PolicyDenialTestCount", () => F.Integer(F.Lookup<AccessPolicy>(this, "AccessPolicies", "AccessPolicyId", __c => __c.AccessPolicies, __r => F.Of(__r.AccessPolicyId), F.Of(this.Policy), __r => F.Of(__r.DenialTestCount), __r => F.Of(__r.AccessPolicyId))))); set { }
         }
 
         // Formula WatchedFieldIsWitness (rulebook: =INDEX(RulebookFields!{{IsWitness}}, MATCH({{WatchedField}}, RulebookFields!{{RulebookFieldId}}, 0)))
         [NotMapped]
         public bool? WatchedFieldIsWitness
         {
-            get => F.AsBool(F.Memo(this, "WatchedFieldIsWitness", () => F.Lookup<RulebookField>(this, "RulebookFields", "RulebookFieldId", __c => __c.RulebookFields, __r => F.Of(__r.RulebookFieldId), F.Of(this.WatchedField), __r => F.Of(__r.IsWitness)))); set { }
+            get => F.AsBool(F.Memo(this, "WatchedFieldIsWitness", () => F.Lookup<RulebookField>(this, "RulebookFields", "RulebookFieldId", __c => __c.RulebookFields, __r => F.Of(__r.RulebookFieldId), F.Of(this.WatchedField), __r => F.Of(__r.IsWitness), __r => F.Of(__r.RulebookFieldId)))); set { }
         }
 
         // Formula InputFieldCount (rulebook: =COUNTIFS(AppActionFields!{{AppAction}}, {{AppActionId}}))

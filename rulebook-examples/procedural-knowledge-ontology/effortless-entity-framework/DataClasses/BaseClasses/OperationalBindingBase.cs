@@ -32,7 +32,7 @@ namespace SqlOnAir.DotNet.Lib.DataClasses.BaseClasses
         [NotMapped]
         public DateTimeOffset? AsOfInstant
         {
-            get => F.AsDateTime(F.Memo(this, "AsOfInstant", () => F.Lookup<EvaluationContext>(this, "EvaluationContexts", "EvaluationContextId", __c => __c.EvaluationContexts, __r => F.Of(__r.EvaluationContextId), F.Of(this.EvaluationContext), __r => F.Of(__r.AsOfInstant)))); set { }
+            get => F.AsDateTime(F.Memo(this, "AsOfInstant", () => F.Lookup<EvaluationContext>(this, "EvaluationContexts", "EvaluationContextId", __c => __c.EvaluationContexts, __r => F.Of(__r.EvaluationContextId), F.Of(this.EvaluationContext), __r => F.Of(__r.AsOfInstant), __r => F.Of(__r.EvaluationContextId)))); set { }
         }
 
         // Formula AgeMinutes (rulebook: =DATETIME_DIFF({{AsOfInstant}}, {{LastObservedAt}}, "minutes"))
@@ -81,7 +81,7 @@ namespace SqlOnAir.DotNet.Lib.DataClasses.BaseClasses
         [NotMapped]
         public bool? ResourceIsApproved
         {
-            get => F.AsBool(F.Memo(this, "ResourceIsApproved", () => F.Lookup<Resource>(this, "Resources", "ResourceId", __c => __c.Resources, __r => F.Of(__r.ResourceId), F.Of(this.Resource), __r => F.Of(__r.IsApprovedSource)))); set { }
+            get => F.AsBool(F.Memo(this, "ResourceIsApproved", () => F.Lookup<Resource>(this, "Resources", "ResourceId", __c => __c.Resources, __r => F.Of(__r.ResourceId), F.Of(this.Resource), __r => F.Of(__r.IsApprovedSource), __r => F.Of(__r.ResourceId)))); set { }
         }
 
         // Formula IsUsableForDrafting (rulebook: =AND({{ResourceIsApproved}}, {{IsFresh}}))

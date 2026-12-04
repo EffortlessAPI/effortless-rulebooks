@@ -14,8 +14,8 @@
       "RelativePath": "/effortless-rulebook",
       "CommandLine": "compile-rulebook -i effortless-rulebook.json",
       "IsDisabled": false,
-      "LastVersionUsed": "v2026.12.02.0600",
-      "LastUrl": "https://effortless-compile-rulebook-v2026-12-02-0600-cmvbd4phczmeg.7pktzg2z971j0.cpln.app"
+      "LastVersionUsed": "v2026.12.03.2328",
+      "LastUrl": "https://effortless-compile-rulebook-v2026-12-03-2328-cmvbd4phczmeg.7pktzg2z971j0.cpln.app"
     },
     {
       "IsSSoTTranspiler": false,
@@ -32,8 +32,8 @@
       "RelativePath": "/effortless-rulebook",
       "CommandLine": "rulebook-to-xlsx -i effortless-rulebook.json",
       "IsDisabled": false,
-      "LastVersionUsed": "v2026.12.02.0148",
-      "LastUrl": "https://effortless-rulebook-to-xlsx-v2026-12-02-0148-cmvbd4phczmeg.7pktzg2z971j0.cpln.app"
+      "LastVersionUsed": "v2026.12.03.2331",
+      "LastUrl": "https://effortless-rulebook-to-xlsx-v2026-12-03-2331-cmvbd4phczmeg.7pktzg2z971j0.cpln.app"
     },
     {
       "IsSSoTTranspiler": false,

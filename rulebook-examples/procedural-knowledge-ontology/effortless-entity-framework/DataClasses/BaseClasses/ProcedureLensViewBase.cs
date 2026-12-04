@@ -29,14 +29,14 @@ namespace SqlOnAir.DotNet.Lib.DataClasses.BaseClasses
         [NotMapped]
         public string? ProcedureCurrentVersion
         {
-            get => F.AsString(F.Memo(this, "ProcedureCurrentVersion", () => F.Lookup<Procedure>(this, "Procedures", "ProcedureId", __c => __c.Procedures, __r => F.Of(__r.ProcedureId), F.Of(this.Procedure), __r => F.Of(__r.CurrentVersionKey)))); set { }
+            get => F.AsString(F.Memo(this, "ProcedureCurrentVersion", () => F.Lookup<Procedure>(this, "Procedures", "ProcedureId", __c => __c.Procedures, __r => F.Of(__r.ProcedureId), F.Of(this.Procedure), __r => F.Of(__r.CurrentVersionKey), __r => F.Of(__r.ProcedureId)))); set { }
         }
 
         // Formula LensGranularityRank (rulebook: =INDEX(StakeholderLenses!{{GranularityRank}}, MATCH({{StakeholderLens}}, StakeholderLenses!{{StakeholderLensId}}, 0)))
         [NotMapped]
         public int? LensGranularityRank
         {
-            get => F.AsInt(F.Memo(this, "LensGranularityRank", () => F.Integer(F.Lookup<StakeholderLense>(this, "StakeholderLenses", "StakeholderLensId", __c => __c.StakeholderLenses, __r => F.Of(__r.StakeholderLensId), F.Of(this.StakeholderLens), __r => F.Of(__r.GranularityRank))))); set { }
+            get => F.AsInt(F.Memo(this, "LensGranularityRank", () => F.Integer(F.Lookup<StakeholderLense>(this, "StakeholderLenses", "StakeholderLensId", __c => __c.StakeholderLenses, __r => F.Of(__r.StakeholderLensId), F.Of(this.StakeholderLens), __r => F.Of(__r.GranularityRank), __r => F.Of(__r.StakeholderLensId))))); set { }
         }
 
         // Formula ViewGranularityRank (rulebook: =IF({{Granularity}} = "Step", 3, IF({{Granularity}} = "Stage", 2, IF({{Granularity}} = "Category", 1, 0))))

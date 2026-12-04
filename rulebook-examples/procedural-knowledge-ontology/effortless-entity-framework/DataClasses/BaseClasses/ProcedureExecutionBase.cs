@@ -31,7 +31,7 @@ namespace SqlOnAir.DotNet.Lib.DataClasses.BaseClasses
         [NotMapped]
         public decimal? ExpectedStepCount
         {
-            get => F.AsDecimal(F.Memo(this, "ExpectedStepCount", () => F.Lookup<ProcedureVersion>(this, "ProcedureVersions", "ProcedureVersionId", __c => __c.ProcedureVersions, __r => F.Of(__r.ProcedureVersionId), F.Of(this.ProcedureVersion), __r => F.Of(__r.SpecifiedStepCount)))); set { }
+            get => F.AsDecimal(F.Memo(this, "ExpectedStepCount", () => F.Lookup<ProcedureVersion>(this, "ProcedureVersions", "ProcedureVersionId", __c => __c.ProcedureVersions, __r => F.Of(__r.ProcedureVersionId), F.Of(this.ProcedureVersion), __r => F.Of(__r.SpecifiedStepCount), __r => F.Of(__r.ProcedureVersionId)))); set { }
         }
 
         // Formula CompletedStepCount (rulebook: =COUNTIFS(StepExecutions!{{CompletedExecutionKey}}, {{ProcedureExecutionId}}))
@@ -115,7 +115,7 @@ namespace SqlOnAir.DotNet.Lib.DataClasses.BaseClasses
         [NotMapped]
         public bool? ExecutedVersionIsFit
         {
-            get => F.AsBool(F.Memo(this, "ExecutedVersionIsFit", () => F.Lookup<ProcedureVersion>(this, "ProcedureVersions", "ProcedureVersionId", __c => __c.ProcedureVersions, __r => F.Of(__r.ProcedureVersionId), F.Of(this.ProcedureVersion), __r => F.Of(__r.IsFitToExecute)))); set { }
+            get => F.AsBool(F.Memo(this, "ExecutedVersionIsFit", () => F.Lookup<ProcedureVersion>(this, "ProcedureVersions", "ProcedureVersionId", __c => __c.ProcedureVersions, __r => F.Of(__r.ProcedureVersionId), F.Of(this.ProcedureVersion), __r => F.Of(__r.IsFitToExecute), __r => F.Of(__r.ProcedureVersionId)))); set { }
         }
 
         // Formula SignedAgainstUnfitVersion (rulebook: =AND({{ExecutionStatus}} = "Completed", NOT({{ExecutedVersionIsFit}})))
@@ -604,35 +604,35 @@ namespace SqlOnAir.DotNet.Lib.DataClasses.BaseClasses
         [NotMapped]
         public string? OwnerOrganization
         {
-            get => F.AsString(F.Memo(this, "OwnerOrganization", () => F.Lookup<ProcedureVersion>(this, "ProcedureVersions", "ProcedureVersionId", __c => __c.ProcedureVersions, __r => F.Of(__r.ProcedureVersionId), F.Of(this.ProcedureVersion), __r => F.Of(__r.OwnerOrganization)))); set { }
+            get => F.AsString(F.Memo(this, "OwnerOrganization", () => F.Lookup<ProcedureVersion>(this, "ProcedureVersions", "ProcedureVersionId", __c => __c.ProcedureVersions, __r => F.Of(__r.ProcedureVersionId), F.Of(this.ProcedureVersion), __r => F.Of(__r.OwnerOrganization), __r => F.Of(__r.ProcedureVersionId)))); set { }
         }
 
         // Formula StoppedAtGapStatement (rulebook: =INDEX(KnowledgeGaps!{{Statement}}, MATCH({{StoppedAtKnowledgeGap}}, KnowledgeGaps!{{KnowledgeGapId}}, 0)))
         [NotMapped]
         public string? StoppedAtGapStatement
         {
-            get => F.AsString(F.Memo(this, "StoppedAtGapStatement", () => F.Lookup<KnowledgeGap>(this, "KnowledgeGaps", "KnowledgeGapId", __c => __c.KnowledgeGaps, __r => F.Of(__r.KnowledgeGapId), F.Of(this.StoppedAtKnowledgeGap), __r => F.Of(__r.Statement)))); set { }
+            get => F.AsString(F.Memo(this, "StoppedAtGapStatement", () => F.Lookup<KnowledgeGap>(this, "KnowledgeGaps", "KnowledgeGapId", __c => __c.KnowledgeGaps, __r => F.Of(__r.KnowledgeGapId), F.Of(this.StoppedAtKnowledgeGap), __r => F.Of(__r.Statement), __r => F.Of(__r.KnowledgeGapId)))); set { }
         }
 
         // Formula StoppedAtGapStatus (rulebook: =INDEX(KnowledgeGaps!{{Status}}, MATCH({{StoppedAtKnowledgeGap}}, KnowledgeGaps!{{KnowledgeGapId}}, 0)))
         [NotMapped]
         public string? StoppedAtGapStatus
         {
-            get => F.AsString(F.Memo(this, "StoppedAtGapStatus", () => F.Lookup<KnowledgeGap>(this, "KnowledgeGaps", "KnowledgeGapId", __c => __c.KnowledgeGaps, __r => F.Of(__r.KnowledgeGapId), F.Of(this.StoppedAtKnowledgeGap), __r => F.Of(__r.Status)))); set { }
+            get => F.AsString(F.Memo(this, "StoppedAtGapStatus", () => F.Lookup<KnowledgeGap>(this, "KnowledgeGaps", "KnowledgeGapId", __c => __c.KnowledgeGaps, __r => F.Of(__r.KnowledgeGapId), F.Of(this.StoppedAtKnowledgeGap), __r => F.Of(__r.Status), __r => F.Of(__r.KnowledgeGapId)))); set { }
         }
 
         // Formula StoppedAtGapChangeTitle (rulebook: =INDEX(KnowledgeGaps!{{AnsweringChangeTitle}}, MATCH({{StoppedAtKnowledgeGap}}, KnowledgeGaps!{{KnowledgeGapId}}, 0)))
         [NotMapped]
         public string? StoppedAtGapChangeTitle
         {
-            get => F.AsString(F.Memo(this, "StoppedAtGapChangeTitle", () => F.Lookup<KnowledgeGap>(this, "KnowledgeGaps", "KnowledgeGapId", __c => __c.KnowledgeGaps, __r => F.Of(__r.KnowledgeGapId), F.Of(this.StoppedAtKnowledgeGap), __r => F.Of(__r.AnsweringChangeTitle)))); set { }
+            get => F.AsString(F.Memo(this, "StoppedAtGapChangeTitle", () => F.Lookup<KnowledgeGap>(this, "KnowledgeGaps", "KnowledgeGapId", __c => __c.KnowledgeGaps, __r => F.Of(__r.KnowledgeGapId), F.Of(this.StoppedAtKnowledgeGap), __r => F.Of(__r.AnsweringChangeTitle), __r => F.Of(__r.KnowledgeGapId)))); set { }
         }
 
         // Formula StoppedAtGapChangeStatus (rulebook: =INDEX(KnowledgeGaps!{{AnsweringChangeStatus}}, MATCH({{StoppedAtKnowledgeGap}}, KnowledgeGaps!{{KnowledgeGapId}}, 0)))
         [NotMapped]
         public string? StoppedAtGapChangeStatus
         {
-            get => F.AsString(F.Memo(this, "StoppedAtGapChangeStatus", () => F.Lookup<KnowledgeGap>(this, "KnowledgeGaps", "KnowledgeGapId", __c => __c.KnowledgeGaps, __r => F.Of(__r.KnowledgeGapId), F.Of(this.StoppedAtKnowledgeGap), __r => F.Of(__r.AnsweringChangeStatus)))); set { }
+            get => F.AsString(F.Memo(this, "StoppedAtGapChangeStatus", () => F.Lookup<KnowledgeGap>(this, "KnowledgeGaps", "KnowledgeGapId", __c => __c.KnowledgeGaps, __r => F.Of(__r.KnowledgeGapId), F.Of(this.StoppedAtKnowledgeGap), __r => F.Of(__r.AnsweringChangeStatus), __r => F.Of(__r.KnowledgeGapId)))); set { }
         }
 
 

@@ -29,14 +29,14 @@ namespace SqlOnAir.DotNet.Lib.DataClasses.BaseClasses
         [NotMapped]
         public string? TermScheme
         {
-            get => F.AsString(F.Memo(this, "TermScheme", () => F.Lookup<VocabularyTerm>(this, "VocabularyTerms", "VocabularyTermId", __c => __c.VocabularyTerms, __r => F.Of(__r.VocabularyTermId), F.Of(this.VocabularyTerm), __r => F.Of(__r.Vocabulary)))); set { }
+            get => F.AsString(F.Memo(this, "TermScheme", () => F.Lookup<VocabularyTerm>(this, "VocabularyTerms", "VocabularyTermId", __c => __c.VocabularyTerms, __r => F.Of(__r.VocabularyTermId), F.Of(this.VocabularyTerm), __r => F.Of(__r.Vocabulary), __r => F.Of(__r.VocabularyTermId)))); set { }
         }
 
         // Formula TermPrefLabel (rulebook: =INDEX(VocabularyTerms!{{PrefLabel}}, MATCH({{VocabularyTerm}}, VocabularyTerms!{{VocabularyTermId}}, 0)))
         [NotMapped]
         public string? TermPrefLabel
         {
-            get => F.AsString(F.Memo(this, "TermPrefLabel", () => F.Lookup<VocabularyTerm>(this, "VocabularyTerms", "VocabularyTermId", __c => __c.VocabularyTerms, __r => F.Of(__r.VocabularyTermId), F.Of(this.VocabularyTerm), __r => F.Of(__r.PrefLabel)))); set { }
+            get => F.AsString(F.Memo(this, "TermPrefLabel", () => F.Lookup<VocabularyTerm>(this, "VocabularyTerms", "VocabularyTermId", __c => __c.VocabularyTerms, __r => F.Of(__r.VocabularyTermId), F.Of(this.VocabularyTerm), __r => F.Of(__r.PrefLabel), __r => F.Of(__r.VocabularyTermId)))); set { }
         }
 
         // Formula WordingKey (rulebook: ={{TermScheme}} & "|" & {{Wording}})

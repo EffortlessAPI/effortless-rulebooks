@@ -34,28 +34,28 @@ namespace SqlOnAir.DotNet.Lib.DataClasses.BaseClasses
         [NotMapped]
         public DateTimeOffset? AsOfInstant
         {
-            get => F.AsDateTime(F.Memo(this, "AsOfInstant", () => F.Lookup<EvaluationContext>(this, "EvaluationContexts", "EvaluationContextId", __c => __c.EvaluationContexts, __r => F.Of(__r.EvaluationContextId), F.Of(this.EvaluationContext), __r => F.Of(__r.AsOfInstant)))); set { }
+            get => F.AsDateTime(F.Memo(this, "AsOfInstant", () => F.Lookup<EvaluationContext>(this, "EvaluationContexts", "EvaluationContextId", __c => __c.EvaluationContexts, __r => F.Of(__r.EvaluationContextId), F.Of(this.EvaluationContext), __r => F.Of(__r.AsOfInstant), __r => F.Of(__r.EvaluationContextId)))); set { }
         }
 
         // Formula AuthorIsStillEngaged (rulebook: =INDEX(Agents!{{IsStillEngaged}}, MATCH({{AuthorAgent}}, Agents!{{AgentId}}, 0)))
         [NotMapped]
         public bool? AuthorIsStillEngaged
         {
-            get => F.AsBool(F.Memo(this, "AuthorIsStillEngaged", () => F.Lookup<Agent>(this, "Agents", "AgentId", __c => __c.Agents, __r => F.Of(__r.AgentId), F.Of(this.AuthorAgent), __r => F.Of(__r.IsStillEngaged)))); set { }
+            get => F.AsBool(F.Memo(this, "AuthorIsStillEngaged", () => F.Lookup<Agent>(this, "Agents", "AgentId", __c => __c.Agents, __r => F.Of(__r.AgentId), F.Of(this.AuthorAgent), __r => F.Of(__r.IsStillEngaged), __r => F.Of(__r.AgentId)))); set { }
         }
 
         // Formula AuthorAgentKind (rulebook: =INDEX(Agents!{{AgentKind}}, MATCH({{AuthorAgent}}, Agents!{{AgentId}}, 0)))
         [NotMapped]
         public string? AuthorAgentKind
         {
-            get => F.AsString(F.Memo(this, "AuthorAgentKind", () => F.Lookup<Agent>(this, "Agents", "AgentId", __c => __c.Agents, __r => F.Of(__r.AgentId), F.Of(this.AuthorAgent), __r => F.Of(__r.AgentKind)))); set { }
+            get => F.AsString(F.Memo(this, "AuthorAgentKind", () => F.Lookup<Agent>(this, "Agents", "AgentId", __c => __c.Agents, __r => F.Of(__r.AgentId), F.Of(this.AuthorAgent), __r => F.Of(__r.AgentKind), __r => F.Of(__r.AgentId)))); set { }
         }
 
         // Formula OwnerOrganization (rulebook: =INDEX(Procedures!{{OwnerOrganization}}, MATCH({{Procedure}}, Procedures!{{ProcedureId}}, 0)))
         [NotMapped]
         public string? OwnerOrganization
         {
-            get => F.AsString(F.Memo(this, "OwnerOrganization", () => F.Lookup<Procedure>(this, "Procedures", "ProcedureId", __c => __c.Procedures, __r => F.Of(__r.ProcedureId), F.Of(this.Procedure), __r => F.Of(__r.OwnerOrganization)))); set { }
+            get => F.AsString(F.Memo(this, "OwnerOrganization", () => F.Lookup<Procedure>(this, "Procedures", "ProcedureId", __c => __c.Procedures, __r => F.Of(__r.ProcedureId), F.Of(this.Procedure), __r => F.Of(__r.OwnerOrganization), __r => F.Of(__r.ProcedureId)))); set { }
         }
 
         // Formula DaysSinceUpdated (rulebook: =IF({{LastUpdatedAt}} = "", 0, DATETIME_DIFF({{AsOfInstant}}, {{LastUpdatedAt}}, "days")))

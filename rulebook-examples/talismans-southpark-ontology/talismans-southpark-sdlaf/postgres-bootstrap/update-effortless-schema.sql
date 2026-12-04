@@ -4189,6 +4189,60 @@ FROM closure cl
 GROUP BY cl.from_id, cl.to_id;
 
 
+-- ----------------------------------------------------------------------------
+-- vw_*_inferred: every fact of a relationship declared symmetric or with an inverse
+-- by the rulebook's ERBTables rows, stated or inferred, one row per (subject, object).
+-- inferred_by: stated, else inverse, else symmetric. Additive: vw_<table> is unchanged.
+-- ----------------------------------------------------------------------------
+-- vw_parenthoods_inferred: isParentOf (ERBTables Parenthoods: relationship; inverse isChildOf)
+DROP VIEW IF EXISTS vw_parenthoods_inferred CASCADE;
+CREATE VIEW vw_parenthoods_inferred WITH (security_invoker = ON) AS
+WITH facts AS (
+    SELECT v.parent AS s, v.child AS o, 'Parenthoods'::text AS source_table, v.parenthood_id::text AS source_id, 'stated'::text AS inferred_by, 1 AS erb_rank
+      FROM vw_parenthoods v WHERE v.is_stated_as_parent_of IS TRUE
+    UNION ALL
+    SELECT v.parent AS s, v.child AS o, 'Parenthoods'::text AS source_table, v.parenthood_id::text AS source_id, 'inverse'::text AS inferred_by, 2 AS erb_rank
+      FROM vw_parenthoods v WHERE v.is_stated_as_child_of IS TRUE
+), every_fact AS (
+    SELECT s, o, source_table, source_id, inferred_by, erb_rank FROM facts
+)
+SELECT DISTINCT ON (s, o) s AS parent, o AS child, source_table, source_id, inferred_by
+  FROM every_fact
+ WHERE s IS NOT NULL AND s::text <> '' AND o IS NOT NULL AND o::text <> ''
+ ORDER BY s, o, erb_rank, source_table, source_id;
+
+-- vw_marriages_inferred: isSpouseOf (ERBTables Marriages: relationship; symmetric)
+DROP VIEW IF EXISTS vw_marriages_inferred CASCADE;
+CREATE VIEW vw_marriages_inferred WITH (security_invoker = ON) AS
+WITH facts AS (
+    SELECT v.partner_a AS s, v.partner_b AS o, 'Marriages'::text AS source_table, v.marriage_id::text AS source_id, 'stated'::text AS inferred_by, 1 AS erb_rank
+      FROM vw_marriages v
+), every_fact AS (
+    SELECT s, o, source_table, source_id, inferred_by, erb_rank FROM facts
+    UNION ALL
+    SELECT o, s, source_table, source_id, 'symmetric'::text, 3 FROM facts
+)
+SELECT DISTINCT ON (s, o) s AS partner_a, o AS partner_b, source_table, source_id, inferred_by
+  FROM every_fact
+ WHERE s IS NOT NULL AND s::text <> '' AND o IS NOT NULL AND o::text <> ''
+ ORDER BY s, o, erb_rank, source_table, source_id;
+
+-- vw_friendships_inferred: isFriendOf (ERBTables Friendships: relationship; symmetric)
+DROP VIEW IF EXISTS vw_friendships_inferred CASCADE;
+CREATE VIEW vw_friendships_inferred WITH (security_invoker = ON) AS
+WITH facts AS (
+    SELECT v.friend_a AS s, v.friend_b AS o, 'Friendships'::text AS source_table, v.friendship_id::text AS source_id, 'stated'::text AS inferred_by, 1 AS erb_rank
+      FROM vw_friendships v
+), every_fact AS (
+    SELECT s, o, source_table, source_id, inferred_by, erb_rank FROM facts
+    UNION ALL
+    SELECT o, s, source_table, source_id, 'symmetric'::text, 3 FROM facts
+)
+SELECT DISTINCT ON (s, o) s AS friend_a, o AS friend_b, source_table, source_id, inferred_by
+  FROM every_fact
+ WHERE s IS NOT NULL AND s::text <> '' AND o IS NOT NULL AND o::text <> ''
+ ORDER BY s, o, erb_rank, source_table, source_id;
+
 
 
 -- === 8. Custom views (ERBCustomizations) ===

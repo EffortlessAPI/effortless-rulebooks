@@ -34,7 +34,7 @@ namespace SqlOnAir.DotNet.Lib.DataClasses.BaseClasses
         [NotMapped]
         public string? FormalizedFragmentSession
         {
-            get => F.AsString(F.Memo(this, "FormalizedFragmentSession", () => F.Lookup<KnowledgeFragment>(this, "KnowledgeFragments", "KnowledgeFragmentId", __c => __c.KnowledgeFragments, __r => F.Of(__r.KnowledgeFragmentId), F.Of(this.FormalizedAs), __r => F.Of(__r.ElicitationSession)))); set { }
+            get => F.AsString(F.Memo(this, "FormalizedFragmentSession", () => F.Lookup<KnowledgeFragment>(this, "KnowledgeFragments", "KnowledgeFragmentId", __c => __c.KnowledgeFragments, __r => F.Of(__r.KnowledgeFragmentId), F.Of(this.FormalizedAs), __r => F.Of(__r.ElicitationSession), __r => F.Of(__r.KnowledgeFragmentId)))); set { }
         }
 
         // Formula IsUnformalizedProcessKnowledge (rulebook: =AND({{FormalizedAs}} = "", {{Carrier}} <> "ProcedureRulebook"))

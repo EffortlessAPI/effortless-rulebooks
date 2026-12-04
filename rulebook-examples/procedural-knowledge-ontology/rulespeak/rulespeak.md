@@ -9,8 +9,6 @@ _A canonical Effortless Rulebook profile aligned to the Procedural Knowledge Ont
 
 ## 1 Business Vocabulary
 
-_Example data is not shown: the formula simulator failed to run: timed out. No value is displayed rather than a possibly-incorrect one._
-
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
 | **Rulebook Release** | Version ledger for the canonical ERB-PKO rulebook itself. This is distinct from PKO Procedure versioning. | — |
@@ -97,6 +95,19 @@ _Example data is not shown: the formula simulator failed to run: timed out. No v
 | Is Not Scored Against Criteria | True when all of the following hold: the governed model has a value and the scored criterion count is less than the stated criterion count. | _TRUE when a governed release was not scored against every stated quality criterion._ |
 | Is Released Without Licence or Permanent ID | True when all of the following hold: the governed model has a value and at least one of the following holds: the license is blank or the permanent iri is blank. | _TRUE when a governed release carries no licence or no permanent identifier._ |
 
+<details open>
+<summary>Example data</summary>
+
+| Name ƒ | Rulebook Version | Profile Version | Profile Schema Path | Pko Core Version Iri | Pko Industry Version Iri | Issued At | Status | Changelog | Is Current | Declared Scale | Version Major | Version Minor | Version Patch | Migration Plan | Version Decision Rationale | Rulebook Commit | License | Permanent Iri | Namespace Prefix | Funding Note | Prev Major ƒ | Prev Minor ƒ | Prev Patch ƒ | Prev Issued At ƒ | Model Current Release ƒ | Expected Major ƒ | Expected Minor ƒ | Expected Patch ƒ | Is Increment Inconsistent With Scale ƒ | Days Since Previous Release ƒ | Is Long Release Cycle ƒ | Is Declared Current Release ƒ | Log Entry Count ƒ | Logical Change Count ƒ | Non Additive Change Count ƒ | Class Removal or Rename Count ƒ | Invalidating Domain Range Count ƒ | Inconsistent Disjointness Count ƒ | Schema Addition Count ƒ | Suite Update Count ƒ | Consumer Count ƒ | Notified Consumer Count ƒ | Revalidated Consumer Count ƒ | Validation Run Count ƒ | Validation Failure Total ƒ | Consistent Run Count ƒ | Cq Run Count ƒ | Answerable Cq Run Count ƒ | Regressed Baseline Count ƒ | Cq Coverage Percent ƒ | Prev Cq Coverage Percent ƒ | Prev Cq Run Count ƒ | Scored Criterion Count ƒ | Stated Criterion Count ƒ | Patch Alters Logical Model ƒ | Minor is Not Backward Compatible ƒ | Class Removal Without Major ƒ | Invalidating Domain Range Without Major ƒ | Inconsistent Disjointness Without Major ƒ | Is Breaking Release ƒ | Breaking Release With Unrevalidated Consumers ƒ | Breaking Release Without Migration Plan ƒ | Is Undocumented Version Decision ƒ | Is Unannounced to Dependents ƒ | Is Release Without Recorded Changes ƒ | Suite Lags Release ƒ | Is Untagged Release ƒ | Published Without Approval ƒ | Released Despite Failed Validation ƒ | Released Without Consistency Check ƒ | Passed Validation At Release ƒ | Cq Coverage Declined ƒ | Has Baseline Regression ƒ | Released Without Cq Task Test ƒ | Well Formed But Requirements Unshown ƒ | Is Not Scored Against Criteria ƒ | Is Released Without Licence or Permanent ID ƒ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 1.0.0 / PKO https://w3id.org/pko/2.0.0 | 1.0.0 | 1.0.0 | schemas/pko-erb-profile-1.0.0.schema.json | https://w3id.org/pko/2.0.0 | https://w3id.org/pko/industry/2.0.0 | 2026-07-19T12:00:00-05:00 | Candidate | Initial executable PKO-native canonical rulebook and projection-tool proof. | true | Major | 1 | 0 | 0 | Consumers regenerate from the 1.0.0 rulebook; LegacyStatusCodes rows move to LifecycleStatuses; Published versions re-map to Approved. | Removes a class and narrows the procedure version status range: breaking, so major. | 37d660d4 | Apache-2.0 | urn:effortless:pko-extension:1.0.0 | pko-ext | ACME Corporation knowledge programme (fictional). | 0 | 10 | 2 | 2026-07-02T12:00:00-05:00 | pko-release-1.0.0 | 1 | 0 | 0 | false | 17 | false | true | 2 | 2 | 2 | 1 | 1 | 0 | 0 | 1 | 4 | 4 | 3 | 2 | 0 | 2 | 4 | 4 | 0 | 100.0 | 0.0 | 0 | 8 | 8 | false | false | false | false | false | true | true | false | false | false | false | false | false | false | false | false | true | false | false | false | false | false | false |
+| 0.9.1 / PKO https://w3id.org/pko/2.0.0 | 0.9.1 | 0.9.1 | schemas/pko-erb-profile-1.0.0.schema.json | https://w3id.org/pko/2.0.0 | https://w3id.org/pko/industry/2.0.0 | 2026-05-04T12:00:00-05:00 | Superseded | Re-homed deprecated FOAF person-name terms into the local namespace with identity links to the originals. | false | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | 0 | false | 0 | false | false | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0.0 | — | — | 0 | 8 | false | false | false | false | false | false | false | false | false | false | false | false | false | false | false | false | false | false | false | false | false | false | false |
+| 0.8.0 / PKO https://w3id.org/pko/2.0.0 | 0.8.0 | 0.8.0 | schemas/pko-erb-profile-1.0.0.schema.json | https://w3id.org/pko/2.0.0 | https://w3id.org/pko/industry/2.0.0 | 2026-01-15T12:00:00-05:00 | Released | First governed cut: core procedure classes. | false | Initial | 0 | 8 | 0 | — | First governed cut of the PKO-native rulebook. | a3c01f2 | — | urn:effortless:pko-extension:0.8.0 | pko-ext | — | — | — | — | — | pko-release-1.0.0 | — | — | 0 | false | 0 | false | false | 1 | 1 | 0 | 0 | 0 | 0 | 1 | 0 | 4 | 4 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0.0 | — | — | 0 | 8 | false | false | false | false | false | false | false | false | false | false | false | true | false | false | false | true | false | false | false | true | false | true | true |
+
+_ƒ marks a computed column._
+
+</details>
+
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
 | **Ontology Profile** | Versioned ontology and vocabulary dependencies. PKO mappings always identify the exact profile and version. | — |
@@ -133,6 +144,19 @@ _Example data is not shown: the formula simulator failed to run: timed out. No v
 | Namespace Dereferences | True when all of the following hold: the namespace is http flag is set and the namespace http status is 200. | _The namespace is an HTTP URI and fetching it actually returned a document._ |
 | Publishes Following Linked Data Principles | True when all of the following hold: the namespace dereferences flag is set; the namespace serves rdf flag is set; and the mapping count is greater than 0. | _The vocabulary is published the way Linked Data requires: an HTTP URI that resolves, serves RDF when asked for it, and carries links to other terms._ |
 
+<details open>
+<summary>Example data</summary>
+
+| Name ƒ | Label | Version | Version Iri | Namespace Iri | License | Scope | Mapping Count ƒ | As of Instant ƒ | Last Revised At | Last Major Revision At | Dependency Reviewed At | Days Since Last Revision ƒ | Days Since Major Revision ƒ | Days Since Dependency Reviewed ƒ | Recent Deprecation Count ƒ | Requires Frequent Review ƒ | Change Rate Profile ƒ | Is Review Overdue for Change Rate ƒ | Adoption Stage | Adopted At | Prerequisite Adopted At ƒ | Skips Adoption Path ƒ | Namespace Checked At | Namespace Http Status | Namespace Serves Rdf | Namespace is Http ƒ | Namespace Dereferences ƒ | Publishes Following Linked Data Principles ƒ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| PKO Core 2.0.0 | PKO Core | 2.0.0 | https://w3id.org/pko/2.0.0 | https://w3id.org/pko# | CC BY 4.0 | Core procedural knowledge: procedures, steps, executions, transitions, requirements, issues, feedback, and agents. | 49 | 2026-07-19T13:00:00-05:00 | — | — | — | 0 | 0 | 0 | 0 | false | Unassessed | false | 2 | 2025-09-01T09:00:00-05:00 | 2025-06-01T09:00:00-05:00 | false | — | — | — | true | false | false |
+| PKO Industry 2.0.0 | PKO Industry | 2.0.0 | https://w3id.org/pko/industry/2.0.0 | https://w3id.org/pko/industry# | CC BY 4.0 | Industry extension for machines, sites, departments, PPE, locks, energy sources, and tools. | 13 | — | — | — | — | 0 | 0 | 0 | 0 | false | Unassessed | false | — | — | — | false | — | — | — | true | false | false |
+| P-Plan 1 | P-Plan | 1 | http://purl.org/net/p-plan | http://purl.org/net/p-plan# | External | Plan, Step, MultiStep, and plan/execution alignment. | 4 | 2026-07-19T13:00:00-05:00 | — | — | — | 0 | 0 | 0 | 0 | false | Unassessed | false | 2 | 2025-09-01T09:00:00-05:00 | 2025-06-01T09:00:00-05:00 | false | — | — | — | true | false | false |
+
+_ƒ marks a computed column._
+
+</details>
+
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
 | **Evaluation Context** | The instant this rulebook's time-dependent witnesses are evaluated against. Modeled as data rather than wall-clock so every freshness, overdue, and validity answer is reproducible and auditable: asking the same question tomorrow yields the same answer. Exactly one row carries IsCurrent. | — |
@@ -157,6 +181,17 @@ _Example data is not shown: the formula simulator failed to run: timed out. No v
 | Exact Mapping Count | The number of semantic mappings related to the evaluation context. | _Concepts of this book that map exactly onto a term PKO itself defines._ |
 | Aligned Mapping Count | The number of semantic mappings related to the evaluation context. | _Concepts of this book that map onto one of the older standards PKO reuses._ |
 | Extension Mapping Count | The number of semantic mappings related to the evaluation context. | _Concepts of this book that PKO does not define: the book's own extensions, labelled as such._ |
+
+<details open>
+<summary>Example data</summary>
+
+| Name ƒ | Label | As of Instant | Is Current | Rationale | Semantic Type Iri | Explicit Fragment Count ƒ | Tacit Fragment Count ƒ | Implicit Fragment Count ƒ | Situated Judgment Fragment Count ƒ | Model Reasoned Answer Count ƒ | Otherwise Reasoned Answer Count ƒ | Assistant Answer Count ƒ | Model Reasoned Failed Answer Count ƒ | Out of Order Step Execution Count ƒ | In Order Step Execution Count ƒ | Step Execution Count ƒ | Early Start Step Execution Count ƒ | Exact Mapping Count ƒ | Aligned Mapping Count ƒ | Extension Mapping Count ƒ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Post-close evaluation @ 2026-07-19T18:00:00+00:00 | Post-close evaluation | 2026-07-19T13:00:00-05:00 | true | Shortly after the Q3 close execution and the policy notification run, so both procedure families have completed executions to witness against. Fixed as data so freshness and overdue answers are reproducible. | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#EvaluationContext | 3 | 4 | 3 | 2 | 4 | 9 | 13 | 4 | 6 | 64 | 70 | 3 | 69 | 85 | 203 |
+
+_ƒ marks a computed column._
+
+</details>
 
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
@@ -191,6 +226,19 @@ _Example data is not shown: the formula simulator failed to run: timed out. No v
 | Holds Know How in People Plants and Systems | True when all of the following hold: the person carried know how count is greater than 0; the facility carried know how count is greater than 0; and the system carried know how count is greater than 0. | _TRUE when the organization's how-to-build knowledge is carried at once by people, plants and systems._ |
 | Staged Decline Count | The number of the organization's capability declines that follow a preceding stage decline. | _Capability declines that followed the decline of the preceding stage._ |
 | Eroded in Stages | True when the staged decline count is at least 2. | _TRUE when facility investment, then engineer training, then how-to-make upkeep declined in sequence._ |
+
+<details open>
+<summary>Example data</summary>
+
+| Name ƒ | Display Name | Organization Type | External Identifier | Semantic Type Iri | Failed Ai Initiative Count ƒ | Owned Procedure Count ƒ | Ai Fails for Lack of Captured Knowledge ƒ | Product Delivery Function Count ƒ | Provider Held Delivery Method Count ƒ | Is Hollowed Out Firm ƒ | Audit Finding Count ƒ | Filled Knowledge Position Count ƒ | Has Knowledge Findings Without Knowledge Staff ƒ | Departed Holder Know How Count ƒ | Lost Departed Know How Count ƒ | Retained Departed Know How Percent ƒ | Memory Leaves With Staff ƒ | Captured Own Know How Count ƒ | Documentation Entry Count ƒ | Unallocated Documentation Count ƒ | Transfer Given Count ƒ | Unallocated Transfer Count ƒ | Treats Knowledge Work As Unvalued ƒ | Person Carried Know How Count ƒ | Facility Carried Know How Count ƒ | System Carried Know How Count ƒ | Holds Know How in People Plants and Systems ƒ | Staged Decline Count ƒ | Eroded in Stages ƒ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| ACME Corporation | ACME Corporation | Company | org-001 | http://www.w3.org/ns/prov#Organization | 0 | 1 | false | 0 | 0 | false | 0 | 0 | false | 0 | 0 | 100.0 | false | 0 | 0 | 0 | 0 | 0 | false | 0 | 0 | 0 | false | 0 | false |
+| ACME Finance | ACME Finance | Department | dept-fin | https://w3id.org/pko/industry#Department | 0 | 1 | false | 0 | 0 | false | 0 | 0 | false | 0 | 0 | 100.0 | false | 0 | 1 | 0 | 0 | 0 | false | 0 | 0 | 0 | false | 0 | false |
+| ACME People Operations | ACME People Operations | Department | dept-people | https://w3id.org/pko/industry#Department | 0 | 1 | false | 0 | 0 | false | 0 | 0 | false | 0 | 0 | 100.0 | false | 0 | 0 | 0 | 0 | 0 | false | 0 | 0 | 0 | false | 0 | false |
+
+_ƒ marks a computed column._
+
+</details>
 
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
@@ -255,6 +303,19 @@ _Example data is not shown: the formula simulator failed to run: timed out. No v
 | Downstream of Held Steps Count | The total downstream artifact step count across the steps related to the agent. | _Steps reachable along artifact hand-offs from the steps whose role this agent currently holds._ |
 | Artifact Blast Radius Step Count | Determined by priority: the downstream of held steps count if the agent kind is “AIAgent”; in all other cases, 0. | _For an AI agent, the steps downstream of the steps it holds, found by traversing the artifact hand-off closure._ |
 
+<details open>
+<summary>Example data</summary>
+
+| Name ƒ | Display Name | Agent Kind | Contact Address | Version or Employment Key | Count of Current Role Assignments ƒ | Is Still Engaged ƒ | Decision Count ƒ | Overridden Decision Count ƒ | Override Rate Percent ƒ | Is Non Human ƒ | Boundary Violation Count ƒ | Is Operating Outside Boundary ƒ | Draft Decision Count ƒ | Overridden Draft Count ƒ | Draft Rewrite Rate Percent ƒ | Times Named As Broker ƒ | Is Recognized Broker ƒ | At Risk Reliance Count ƒ | Has At Risk Knowledge Reliance ƒ | Semantic Type Iri | Is Organization Agent ƒ | Answer Count ƒ | Ai Task Completed Count ƒ | Ai Task Completion Percent ƒ | Is Below Task Completion Target ƒ | Runtime Integration Count ƒ | Lacks Runtime Knowledge Integration ƒ | Search Event Count ƒ | Is Untracked Ai Consumer ƒ | Accountability Assertion Count ƒ | Inferred Category Count ƒ | Category Not Available As Inference ƒ | Is Unclassified Agent ƒ | Is Ai Agent Without Model Version ƒ | Attributed Artifact Count ƒ | Has Produced Artifacts ƒ | Has Artifact Blast Radius ƒ | Registry Version Match Count ƒ | Is Ai Agent Not Filled From Registry ƒ | Current Accountable Human Count ƒ | Is Ai Agent Without Accountable Human ƒ | Service Started At | Departure At | Protected Mentoring Hours Per Week | Community Count ƒ | Is Boundary Spanner ƒ | Sna Identification Count ƒ | Is Unidentified Boundary Spanner ƒ | Located Know How Count ƒ | Required Mentoring Hours Per Week ƒ | Lacks Time to Mentor ƒ | Transfers Given Count ƒ | Recognition Count ƒ | Is Unrewarded Sharer ƒ | Downstream of Held Steps Count ƒ | Artifact Blast Radius Step Count ƒ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Maria Chen | Maria Chen | Human | maria.chen@example.com | finance-analyst-2026 | 1 | true | 0.0 | 0.0 | 0.0 | false | 0.0 | false | 0.0 | 0.0 | 0.0 | 0.0 | false | 0.0 | false | http://www.w3.org/ns/prov#Agent | false | 0 | 0 | 0.0 | false | 0 | false | 0 | false | 0 | 0 | false | false | false | 0 | false | false | 0 | false | 0 | false | — | — | — | 0 | false | 0 | false | 0 | 0.0 | false | 0 | 0 | false | 0 | 0 |
+| Devon Okafor | Devon Okafor | Human | devon.okafor@example.com | controller-2026 | 1 | true | 0.0 | 0.0 | 0.0 | false | 0.0 | false | 0.0 | 0.0 | 0.0 | 0.0 | false | 0.0 | false | http://www.w3.org/ns/prov#Agent | false | 0 | 0 | 0.0 | false | 0 | false | 0 | false | 0 | 0 | false | false | false | 0 | false | false | 0 | false | 0 | false | — | — | 3 | 0 | false | 0 | false | 0 | 2.0 | false | 0 | 0 | false | 0 | 0 |
+| Priya Raman | Priya Raman | Human | priya.raman@example.com | cfo-2026 | 3 | true | 0.0 | 0.0 | 0.0 | false | 0.0 | false | 0.0 | 0.0 | 0.0 | 3.0 | true | 0.0 | false | http://www.w3.org/ns/prov#Agent | false | 0 | 0 | 0.0 | false | 0 | false | 0 | false | 0 | 0 | false | false | false | 0 | false | false | 0 | false | 0 | false | — | — | — | 0 | false | 0 | false | 0 | 0.0 | false | 0 | 0 | false | 0 | 0 |
+
+_ƒ marks a computed column._
+
+</details>
+
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
 | **Role** | Stable organizational functions separated from the agents that currently fill them. Maps to pro:Role. | — |
@@ -305,6 +366,19 @@ _Example data is not shown: the formula simulator failed to run: timed out. No v
 | Release Approval Step Count | The number of the role's steps that are release approval gates. | _Production release approval gates assigned to the role._ |
 | Is Production Release Approver | True when the release approval step count is greater than 0. | _TRUE for the role that approves production releases._ |
 | Approval Step Count | The number of the role's steps that have a control kind of “Approval”. | _Approval steps assigned to the role._ |
+
+<details open>
+<summary>Example data</summary>
+
+| Name ƒ | Label | Current Agent Kind ƒ | Responsibility | Active Assignment Count ƒ | Currently Covered Assignment Count ƒ | Has No Current Holder ƒ | Count of Awaited Decisions ƒ | Current Assignment | Current Assignment Valid From ƒ | Is Non Human Held ƒ | Is Ungoverned Non Human Role ƒ | Departed Assignment Count ƒ | Has Lost a Holder ƒ | Is Vacated Role ƒ | Ungrounded Boundary Count ƒ | Is Governed by Lapsed Authority ƒ | Unescalated Refusal Count ƒ | Unauthorized Enforcement Assignment Count ƒ | Is Ungoverned Enforcement Role ƒ | Semantic Type Iri | Seniority Level | Role Family | Specialized Role Family ƒ | Specialization Count ƒ | Has Specializations ƒ | Is Senior Variant Not Specialization ƒ | Organization Type ƒ | Is Not Housed in Department ƒ | Capability Tag Count ƒ | Compliance Review Tag Count ƒ | Has Compliance Review Capability ƒ | Role Mention Count ƒ | Unresolved Role Mention Count ƒ | Is Missed by Phrase Query ƒ | Preferred Knowledge Form | Current Holder Name ƒ | Backup Role Holder ƒ | Has Escalation Backup ƒ | Has Unfilled Escalation Backup ƒ | Release Approval Step Count ƒ | Is Production Release Approver ƒ | Approval Step Count ƒ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Finance Analyst | Finance Analyst | Human | Preparer of reconciliations and variance evidence. | 1.0 | 1.0 | false | 0 | ra-finance-2026 | 2026-01-01T00:00:00-06:00 | false | false | 0.0 | false | false | 0.0 | false | 0.0 | 0.0 | false | http://purl.org/spar/pro/Role | — | — | — | 0 | false | false | Department | false | 0 | 0 | false | 0 | 0 | false | — | Maria Chen | — | false | false | 0 | false | 0 |
+| Corporate Controller | Corporate Controller | Human | Owner of close controls and first approval authority. | 1.0 | 1.0 | false | 0 | ra-controller-2026 | 2026-01-01T00:00:00-06:00 | false | false | 0.0 | false | false | 0.0 | false | 0.0 | 0.0 | false | http://purl.org/spar/pro/Role | — | — | — | 0 | false | false | Department | false | 1 | 1 | true | 0 | 0 | false | — | Devon Okafor | — | false | false | 0 | false | 1 |
+| Chief Financial Officer | Chief Financial Officer | Human | Final authority for the financial close. | 1.0 | 1.0 | false | 0 | ra-cfo-2026 | 2026-01-01T00:00:00-06:00 | false | false | 0.0 | false | false | 0.0 | false | 0.0 | 0.0 | false | http://purl.org/spar/pro/Role | — | — | — | 0 | false | false | Department | false | 0 | 0 | false | 0 | 0 | false | — | Priya Raman | — | false | false | 0 | false | 1 |
+
+_ƒ marks a computed column._
+
+</details>
 
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
@@ -384,6 +458,19 @@ _Example data is not shown: the formula simulator failed to run: timed out. No v
 | Role Approval Step Count | Taken from the linked role. | _Approval steps assigned to the role._ |
 | Receives Approval Notices Now | True when all of the following hold: the covers now flag is set and the role approval step count is greater than 0. | _TRUE when the assignment currently covers a role that approval steps are assigned to, so its agent is who approval notices go to._ |
 
+<details open>
+<summary>Example data</summary>
+
+| Name ƒ | Valid From | Valid to | Reason | Status | As of Instant ƒ | Is Current ƒ | Current Agent Key ƒ | Is Currently Valid ƒ | Agent Role Key ƒ | Has Departed ƒ | Covers Now ƒ | Role When Covering ƒ | Agent Kind ƒ | Is Non Human Assignment ƒ | Predecessor Agent Kind ƒ | Is Human to Non Human Handover ƒ | Is Unauthorized Non Human Assignment ƒ | Was Authorized by Change Request ƒ | Decision Count ƒ | Overridden Decision Count ƒ | Override Rate Percent ƒ | Predecessor Override Rate Percent ƒ | Quality Regressed Vs Predecessor ƒ | Departed Role Key ƒ | Minimum Decisions for Comparison | Predecessor Decision Count ƒ | Has Sufficient Sample ƒ | Predecessor Has Sufficient Sample ƒ | Comparison is Evidentially Sound ƒ | Single Override Swing Percent ƒ | Quality Verdict is Unsupported ƒ | Is Unmeasured Automation Handover ƒ | Error Correction Count ƒ | Error Rate Percent ƒ | Authorization Decided At | Authorization Reviewed At | Authorization Review Cadence Days | Has Dated Authorization ƒ | Days Since Authorization Review ƒ | Authorization is Overdue for Review ƒ | Is Standing Unreviewed Automation ƒ | Is Unconditioned Automation Handover ƒ | Max Tolerable Error Rate Percent | Exceeds Tolerable Error Rate ƒ | Boundary Violation Count for Assignment ƒ | Has Any Boundary Violation ƒ | Has Ungrounded Governing Boundary ƒ | Suspension Condition Met ƒ | Is Operating Under Met Suspension Condition ƒ | Has Declared Suspension Condition ƒ | Has Approving Authority ƒ | Has Authorizing Change Request ƒ | Is Enforcement Role | Is Unauthorized Enforcement Agent ƒ | Governance Evidence Count ƒ | Unauthorized Enforcement Role Key ƒ | Semantic Type Iri | Scoped Version Status ƒ | Is Scoped to Retired Version ƒ | Predecessor Valid to ƒ | Predecessor Lacks Validity End ƒ | Agent Version Key ƒ | Agent Role Pair Key ƒ | Is Open Ended ƒ | Role Approval Step Count ƒ | Receives Approval Notices Now ƒ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| finance-analyst @ 2026-01-01T06:00:00+00:00 | 2026-01-01T00:00:00-06:00 | — | Assigned for fiscal 2026 | Active | 2026-07-19T13:00:00-05:00 | true | maria-chen | true | maria-chen\|finance-analyst | false | true | finance-analyst | Human | false | — | false | false | false | 0.0 | 0.0 | 0.0 | — | false | — | — | — | true | true | true | 0.0 | false | false | 0.0 | 0.0 | — | — | — | false | 199 | false | false | false | — | false | 0.0 | false | false | false | false | false | false | false | — | false | 0 | — | http://purl.org/spar/pro/RoleInTime | — | false | — | false | finance-analyst-2026 | maria-chen\|finance-analyst | true | 0 | false |
+| controller @ 2026-01-01T06:00:00+00:00 | 2026-01-01T00:00:00-06:00 | — | Controller appointment | Active | 2026-07-19T13:00:00-05:00 | true | devon-okafor | true | devon-okafor\|controller | false | true | controller | Human | false | — | false | false | false | 0.0 | 0.0 | 0.0 | — | false | — | — | — | true | true | true | 0.0 | false | false | 0.0 | 0.0 | — | — | — | false | 199 | false | false | false | — | false | 0.0 | false | false | false | false | false | false | false | — | false | 0 | — | http://purl.org/spar/pro/RoleInTime | — | false | — | false | controller-2026 | devon-okafor\|controller | true | 1 | true |
+| cfo @ 2026-01-01T06:00:00+00:00 | 2026-01-01T00:00:00-06:00 | — | CFO appointment | Active | 2026-07-19T13:00:00-05:00 | true | priya-raman | true | priya-raman\|cfo | false | true | cfo | Human | false | — | false | false | false | 0.0 | 0.0 | 0.0 | — | false | — | — | — | true | true | true | 0.0 | false | false | 0.0 | 0.0 | — | — | — | false | 199 | false | false | false | — | false | 0.0 | false | false | false | false | false | false | false | — | false | 0 | — | http://purl.org/spar/pro/RoleInTime | — | false | — | false | cfo-2026 | priya-raman\|cfo | true | 1 | true |
+
+_ƒ marks a computed column._
+
+</details>
+
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
 | **Community of Practice** | Socio-technical communities that transmit and maintain procedural knowledge. Explicit ERB-PKO extension. | — |
@@ -416,6 +503,19 @@ _Example data is not shown: the formula simulator failed to run: timed out. No v
 | Ambient Absorption Count | The number of the community of practice's knowledge transfers that are ambient absorption by non practitioners. | _Know-how absorbed by non-practitioners living among the trade._ |
 | Has Ambient Trade Know How | True when all of the following hold: the colocated trade flag is set and the ambient absorption count is at least 1. | _TRUE when a trade concentrated in one place passes know-how even to people who do not practise it._ |
 
+<details open>
+<summary>Example data</summary>
+
+| Name ƒ | Label | Purpose | Cadence | Semantic Type Iri | Norms | Origin | Open Apprenticeship Places | Is Colocated Trade | Has Own Vocabulary and Norms ƒ | Sharing Event Count ƒ | Is Mandated Without Sharing Norm ƒ | Interconnected Know How Count ƒ | Physical Know How Count ƒ | Digital Know How Count ƒ | Person Carried Know How Count ƒ | Spans Physical and Digital With Humans ƒ | External Member Count ƒ | Specialist Member Count ƒ | Employer Move Count ƒ | Is Cross Firm Practice Cluster ƒ | Recent Apprenticeship Count ƒ | Is Circulation Ending for Lack of Apprentices ƒ | Ambient Absorption Count ƒ | Has Ambient Trade Know How ƒ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Financial Close Community of Practice | Financial Close Community of Practice | Share close exceptions, reconcile recurring failure modes, and mentor new preparers. | Monthly and after every quarter close | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#CommunityOfPractice | — | — | — | — | false | 0 | false | 0 | 0 | 0 | 0 | false | 0 | 0 | 0 | false | 0 | false | 0 | false |
+| Policy Stewardship Circle | Policy Stewardship Circle | Review workforce-policy changes, employee feedback, and notification effectiveness. | Biweekly | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#CommunityOfPractice | — | — | — | — | false | 0 | false | 0 | 0 | 0 | 0 | false | 0 | 0 | 0 | false | 0 | false | 0 | false |
+| Plant Maintenance Guild | Plant Maintenance Guild | Keeps lockout, press and conveyor know-how moving between shifts. | Weekly tool-crib huddle | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#CommunityOfPractice | Every lockout deviation is talked through at the Friday huddle; nobody is blamed for asking. | Grassroots | 2 | false | true | 3 | false | 2 | 5 | 1 | 4 | true | 0 | 1 | 0 | false | 2 | false | 0 | false |
+
+_ƒ marks a computed column._
+
+</details>
+
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
 | **Mentorship** | Time-bounded apprenticeship relationships that intentionally transfer situated procedural knowledge. Explicit ERB-PKO extension. | — |
@@ -438,6 +538,19 @@ _Example data is not shown: the formula simulator failed to run: timed out. No v
 | Is Recent Apprenticeship | True when all of the following hold: the mentorship form is “Apprenticeship”; the days since started is at least 0; and the days since started is at most 1095. | _TRUE for an apprenticeship started within three years._ |
 | Community Label | Taken from the linked community of practice. | _The name of the community of practice this mentorship belongs to._ |
 
+<details open>
+<summary>Example data</summary>
+
+| Name ƒ | Valid From | Valid to | Learning Objective | Evidence of Completion | Semantic Type Iri | As of Instant ƒ | Mentorship Form | Employer Worker Obligation | Expected Weekly Hours | Is Active ƒ | Days Since Started ƒ | Is Recent Apprenticeship ƒ | Community Label ƒ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| devon-okafor -> maria-chen | 2026-01-15T00:00:00-06:00 | 2026-09-30T23:59:59-05:00 | Independently diagnose material variances and produce an auditable controller-ready explanation. | Three consecutive reconciliations accepted without rework. | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#Mentorship | 2026-07-19T13:00:00-05:00 | Mentoring | — | 2 | true | 185 | false | Financial Close Community of Practice |
+| tomas-reyes -> aisha-bello | 2026-06-01T00:00:00-05:00 | 2029-05-31T17:00:00-05:00 | Lockout, accumulator bleed-down and press setup by watching, supervised practice and guided correction. | — | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#Mentorship | 2026-07-19T13:00:00-05:00 | Apprenticeship | Three-year indenture: acme-plant pays certification and guarantees a technician post; the apprentice commits to two years after. | 6 | true | 48 | true | Plant Maintenance Guild |
+| tomas-reyes -> bea-okonkwo | 2026-07-01T00:00:00-05:00 | 2029-06-30T17:00:00-05:00 | Lockout and conveyor maintenance under supervision. | — | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#Mentorship | 2026-07-19T13:00:00-05:00 | Apprenticeship | Three-year indenture with a guaranteed technician post. | 6 | true | 18 | true | Plant Maintenance Guild |
+
+_ƒ marks a computed column._
+
+</details>
+
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
 | **Procedure Type** | Controlled values used by pko:hasProcedureType. | — |
@@ -457,6 +570,19 @@ _Example data is not shown: the formula simulator failed to run: timed out. No v
 | Member Count | The number of procedures related to the procedure type. | _Procedures classified here._ |
 | Members Lacking Distinction Count | The number of procedures related to the procedure type. | _Members that do not have the distinguishing value._ |
 | Is Arbitrary Grouping | True when all of the following hold: the member count is greater than 0 and at least one of the following holds: the distinguishing facet is blank or the members lacking distinction count is the member count. | _TRUE when a grouping has members but names no distinction, or none of its members has the distinction it names._ |
+
+<details open>
+<summary>Example data</summary>
+
+| Name ƒ | Label | Definition | Semantic Type Iri | Taxonomy Rank | Distinguishing Value | Narrower Type Count ƒ | Has Narrower Types ƒ | Is Detached From Taxonomy ƒ | Broader is Detached ƒ | Is Unreachable by Navigation ƒ | Member Count ƒ | Members Lacking Distinction Count ƒ | Is Arbitrary Grouping ƒ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Financial Standard Operating Procedure | Financial Standard Operating Procedure | A controlled procedure for financial operations, approvals, evidence, and auditability. | https://w3id.org/pko#ProcedureType | ProcessType | Finance | 0 | false | false | false | false | 1 | 0 | false |
+| Employee Communication Policy Procedure | Employee Communication Policy Procedure | A controlled procedure that creates, approves, and distributes workforce policy communications. | https://w3id.org/pko#ProcedureType | ProcessType | Workforce | 0 | false | false | false | false | 1 | 0 | false |
+| Equipment Safety Procedure | Equipment Safety Procedure | A regulated procedure that protects people working on energized equipment. | https://w3id.org/pko#ProcedureType | ProcessType | HazardousEnergy | 0 | false | false | false | false | 5 | 1 | false |
+
+_ƒ marks a computed column._
+
+</details>
 
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
@@ -538,6 +664,19 @@ _Example data is not shown: the formula simulator failed to run: timed out. No v
 | Is Capture Separate From Work | True when all of the following hold: the collected material count is greater than 0 and the in work capture count is 0. | _TRUE when knowledge about the procedure is collected, but never in the course of the work._ |
 | Expert Acquisition Hours | The total expert effort hours across the collected source materials related to the procedure. | _Expert hours spent capturing knowledge about the procedure._ |
 | Compliance Document Count | The number of resources related to the procedure. | _Documents kept for compliance with this procedure, separate from how the work is done._ |
+
+<details open>
+<summary>Example data</summary>
+
+| Name ƒ | Title | Purpose | Target | Is Template | Current Version Key | Semantic Type Iri | Execution Count ƒ | Is Template Instance ƒ | Target Count ƒ | Adoption Count ƒ | Specified Step Total ƒ | Has No Explicit Steps ƒ | Called by Step Count ƒ | Is Nested Procedure ƒ | Failure Criterion Count ƒ | Has No Failure Criterion ƒ | Lens View Count ƒ | Privileges Single Stakeholder View ƒ | Step Level View Count ƒ | Category Level View Count ƒ | Procedure Type Rank ƒ | Procedure Type Definition ƒ | Has Step and Category Resolutions ƒ | Is Missing Demanded Resolution ƒ | Is Inconsistently Categorized ƒ | Strategic Alignment Count ƒ | Has No Stated Reason for Existing ƒ | Outcome Measure Count ƒ | Unlinked Measure Count ƒ | Measures Performance Without Business Link ƒ | Hindered by Count ƒ | Is Hindered by Another Operation ƒ | Type Distinguishing Facet ƒ | Type Distinguishing Value ƒ | Matching Distinction Count ƒ | Lacks Type Distinction ƒ | Lacks Distinction Type Key ƒ | Managed Vocabulary Count ƒ | Lacks Managed Controlled Vocabulary ƒ | Compliance Review Step Count ƒ | Involves Compliance Review Role ƒ | Is Regulated But Unformalized ƒ | Agent Intended Count ƒ | Is Tacit Only Agent Target ƒ | Repository Entry Count ƒ | Stale Entry Count ƒ | Departed Only Know How Count ƒ | Has Decayed Transfer Channel ƒ | Execution Feedback Entry Count ƒ | Is Executed Without Feedback Loop ƒ | Machine Authored Entry Count ƒ | Practitioner Relationship Count ƒ | Is Captured by Automation Alone ƒ | Unengaged Stakeholder Count ƒ | Has Unengaged Stakeholder ƒ | Recent Starter Count ƒ | Untransferred Veteran Know How Count ƒ | Departing Veteran Know How Count ƒ | Has Transfer Shortfall Exposure ƒ | Proficient With Capture Count ƒ | Proficient Without Capture Count ƒ | Days With Capture Total ƒ | Days Without Capture Total ƒ | Avg Days to Proficiency With Capture ƒ | Avg Days to Proficiency Without Capture ƒ | Formalization Does Not Ease Onboarding ƒ | Collected Material Count ƒ | In Work Capture Count ƒ | Is Capture Separate From Work ƒ | Expert Acquisition Hours ƒ | Compliance Document Count ƒ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Quarter-End Financial Close | Quarter-End Financial Close | Close the general ledger accurately, produce evidence, and obtain independent approval. | Corporate general ledger and reporting package | false | close-v1.1.0 | https://w3id.org/pko#Procedure | 1 | false | 1 | 1 | 8 | false | 0 | false | 0 | true | 0 | false | 0 | 0 | ProcessType | A controlled procedure for financial operations, approvals, evidence, and auditability. | true | false | false | 1 | false | 0 | 0 | false | 1 | true | facet-functional-domain | Finance | 1 | false | — | 1 | false | 1 | true | false | 0 | false | 1 | 0 | 0 | false | 1 | false | 0 | 0 | false | 0 | false | 0 | 0 | 0 | false | 0 | 0 | 0 | 0 | 0.0 | 0.0 | false | 0 | 0 | false | 0.0 | 0 |
+| Workforce Policy Change and Employee Notification | Workforce Policy Change and Employee Notification | Turn an approved workforce policy change into governed, channel-appropriate employee communications and acknowledgements. | All affected employees and workforce-policy records | false | policy-v1.0.0 | https://w3id.org/pko#Procedure | 1 | false | 1 | 0 | 9 | false | 0 | false | 0 | true | 0 | false | 0 | 0 | ProcessType | A controlled procedure that creates, approves, and distributes workforce policy communications. | true | false | false | 0 | true | 0 | 0 | false | 0 | false | facet-audience | Workforce | 1 | false | — | 1 | false | 0 | false | false | 0 | false | 0 | 0 | 0 | false | 0 | true | 0 | 0 | false | 0 | false | 0 | 0 | 0 | false | 0 | 0 | 0 | 0 | 0.0 | 0.0 | false | 0 | 0 | false | 0.0 | 0 |
+| Lockout/Tagout Template | Lockout/Tagout Template | Corporate template for energy-control procedures. | Any energized equipment | true | — | https://w3id.org/pko#Procedure | 0 | false | 0 | 0 | 0 | true | 0 | false | 0 | true | 0 | false | 0 | 0 | ProcessType | A regulated procedure that protects people working on energized equipment. | false | false | false | 0 | true | 0 | 0 | false | 0 | false | facet-hazard | HazardousEnergy | 1 | false | — | 0 | false | 0 | false | false | 0 | false | 0 | 0 | 0 | false | 0 | false | 0 | 0 | false | 0 | false | 0 | 0 | 0 | false | 0 | 0 | 0 | 0 | 0.0 | 0.0 | false | 0 | 0 | false | 0.0 | 0 |
+
+_ƒ marks a computed column._
+
+</details>
 
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
@@ -738,6 +877,19 @@ _Example data is not shown: the formula simulator failed to run: timed out. No v
 | Graph Entry Step Count | The number of the procedure version's steps that are entry steps. | _Steps of the version with no incoming transition._ |
 | Owner Organization | Taken from the linked procedure. | _The organization that owns the procedure this row belongs to, one hop at a time from Procedures.OwnerOrganization. A row policy compares it to the caller's organization, so a plant sign-in never sees the finance close._ |
 
+<details open>
+<summary>Example data</summary>
+
+| Name ƒ | Version Number | Title | Issued At | Modified At | New Version Motivation | Changelog Description | Is Current | Count of Steps ƒ | Count of Open Knowledge Gaps ƒ | Is Ready for Execution ƒ | Specified Step Count ƒ | Overdue Review Count ƒ | Open Change Request Count ƒ | Open High Severity Gap Count ƒ | Is Fit to Execute ƒ | Steward Review Cadence Days ƒ | Count of Stewardship Assignments ƒ | Has Any Steward ƒ | Is Live ƒ | Is Unstewarded ƒ | Is Live and Unstewarded ƒ | Count of Open Blocking Gaps ƒ | Has Open Blocking Gap ƒ | Is Live With Blocking Gap ƒ | Should Not Be Executable ƒ | Count of Unapproved Reliance Fragments ƒ | Runs on Unapproved Knowledge ƒ | Count of Overdue Gaps ƒ | Count of Change Requests ƒ | Count of Review Events ƒ | Has Governance Record ƒ | As of Instant ƒ | Days Since Modified ƒ | Days Since Last Review ƒ | Was Modified Since Last Review ƒ | Modifier is Authority ƒ | Has Unwitnessed Change ƒ | Count of Stale Fragments ƒ | Knowledge is Staler Than Cadence ƒ | Compound Fragile Fragment Count ƒ | Rests on Compound Fragile Knowledge ƒ | Concentrated Witness Session Count ƒ | Knowledge Base is Concentrated ƒ | Machine Consumed Unapproved Count ƒ | Feeds Unapproved Knowledge to Machines ƒ | Genuinely Overdue Fragment Count ƒ | Awaited Decision Count ƒ | Scoped Open Blocking Gap Count ƒ | Is Blocked on Pending Decision ƒ | Unexercised Human Gate Count ƒ | Ai Boundary is Unevidenced ƒ | Load Bearing Unapproved Count ƒ | Unlanded Decision Count ƒ | Unrehearsed Control Entry Count ƒ | Has Unrehearsed Control Entry ƒ | Is Live With Unrehearsed Control ƒ | Cadence Breach Count ƒ | Is in Cadence Breach ƒ | Has Decision in Flight ƒ | Is Unremediated Cadence Breach ƒ | Is Managed Cadence Breach ƒ | Governance is Silent ƒ | Valid Fragment Count ƒ | Still Owns Valid Knowledge ƒ | Incoming Supersession Count ƒ | Is Still Referenced ƒ | Is Load Bearing Orphan ƒ | Is Cleanly Retired ƒ | Stalled Implementation Count ƒ | Is Held Unfit by Landed Decisions ƒ | Undeclared Control Kind Count ƒ | Control Taxonomy is Incomplete ƒ | Has Approved Change Request ƒ | Approved Change Request Count ƒ | Unwatched Unowned Control Count ƒ | Mining Run Count ƒ | Drifted Mining Run Count ƒ | Has Unresolved Mining Drift ƒ | Entry Step ID ƒ | Semantic Type Iri | Execution Count ƒ | Expected Duration Value | Expected Duration Unit | Status is Pko ƒ | Uses Non Pko Status ƒ | Exception Count ƒ | Fallback Transition Count ƒ | Alternative Transition Count ƒ | Has No Exception Handling ƒ | Latest Source Document Modified At ƒ | Days Document Trails Version ƒ | Document Lags Practice ƒ | Human Step Count ƒ | Non Human Step Count ƒ | Mixes Human and Software Steps ƒ | Day Run Count ƒ | Night Run Count ƒ | Day Deviating Run Count ƒ | Night Deviating Run Count ƒ | Is Inconsistent Across Shifts ƒ | Overlaps Relation Count ƒ | Enables Relation Count ƒ | Prevents Relation Count ƒ | Steps Without Ontology Type Count ƒ | Rests on Notation Only ƒ | Is Current Without Motivation ƒ | Conditionless Step Count ƒ | Is Under Specified for Execution ƒ | Coarse Top Level Step Count ƒ | Fine Top Level Step Count ƒ | Mixes Granularity At One Level ƒ | Procedure Type of Version ƒ | Created by Agent Kind ƒ | Elicitation Session Count ƒ | Expert Capture Count ƒ | Elicitation Evidence Count ƒ | Indexed Segment Count ƒ | Search Count ƒ | Successful Search Count ƒ | Search Success Percent ƒ | Open Question Annotation Count ƒ | Is Inadequate for Use ƒ | Served Assertion Count ƒ | Lacks Machine Interpretable Encoding ƒ | Structured Query Count ƒ | Profile Validated Submission Count ƒ | Reasoned Assertion Count ƒ | Is Not Query Validate Reason Ready ƒ | Published Projection Count ƒ | Consumer Sync Count ƒ | Is Unreachable Knowledge ƒ | Human Sync Count ƒ | Machine Sync Count ƒ | Human Channel Count ƒ | Machine Channel Count ƒ | Serves Only Humans or Only Machines ƒ | Fresh Mining Run Count ƒ | Lacks Continuous Drift Detection ƒ | Outcome Measurement Count ƒ | Is Disconnected From Outcomes ƒ | Ai Contribution Count ƒ | Ai Consumption Count ƒ | Uses Ai in One Direction Only ƒ | Is Unmodified for Twelve Months ƒ | Design Decision Count ƒ | Is Live Without Recorded Decisions ƒ | Ai Artifact Consuming Input Count ƒ | Contains Steps Affected by Ai Agent Change ƒ | Interview Session Count ƒ | Observation Session Count ƒ | Workshop Session Count ƒ | Protocol Session Count ƒ | Incident Session Count ƒ | Reconciled Divergence Count ƒ | Complementary Method Count ƒ | Relies on Single Method ƒ | Misses a Required Elicitation Mode ƒ | Critical Incident Count ƒ | Judgment Unprobed by Incidents ƒ | Sme Approval Count ƒ | Sme Ai Evaluation Count ƒ | Is Approved Without Sme Signoff ƒ | Experts Evaluate Ai Not Representation ƒ | Ke Session Count ƒ | Ke Field Session Count ƒ | Is Studied Only From the Desk ƒ | Judgment Held Outside Sop Count ƒ | Tacit Holding Count ƒ | Explicit Holding Count ƒ | Tacit Share Exceeds Explicit ƒ | Hands Held Count ƒ | Negotiated Practice Count ƒ | Lives in Hands Silence and Negotiation ƒ | Process Model Trace Count ƒ | Is Live Model Untraced ƒ | Trailing Practice Trace Count ƒ | Is Documented Behind Practice ƒ | Standardization Driver | Tacit Fragment Count ƒ | Is Standardized Without Tacit Capture ƒ | Tacit Form Fragment Count ƒ | Situated Judgment Fragment Count ƒ | Tacit Judgment Fragment Count ƒ | First Step ƒ | Fallback Step ƒ | First Step Disagrees With Graph ƒ | Declared First Step Count ƒ | Graph Entry Step Count ƒ | Owner Organization ƒ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Quarter-End Financial Close v1.0.0 | 1.0.0 | Quarter-End Financial Close v1.0.0 | 2025-10-01T09:00:00-05:00 | 2026-03-31T17:00:00-05:00 | Initial governed close procedure. | Baseline eight-step close. | false | 0 | 0 | false | 0.0 | 0.0 | 0.0 | 0.0 | false | 0.0 | 0 | false | false | true | false | 1 | true | false | false | 2 | true | 2 | 0 | 0 | false | 2026-07-19T13:00:00-05:00 | 110 | — | false | Human | false | 12 | true | 0.0 | false | 0.0 | false | 0.0 | false | 0.0 | 0.0 | 0.0 | false | 0.0 | false | 0.0 | 0.0 | 0.0 | false | false | 0.0 | false | false | false | false | false | 0.0 | false | 1.0 | true | true | false | 0.0 | false | 0.0 | false | false | 0.0 | 9.0 | 1.0 | 0.0 | false | — | https://w3id.org/pko#Procedure | 0 | — | — | true | false | 0 | 0 | 0 | false | — | 0 | false | 0 | 0 | false | 0 | 0 | 0 | 0 | false | 0 | 0 | 0 | 0 | false | false | 0 | true | 0 | 0 | false | financial-sop | Human | 0 | 0 | 0 | 0 | 0 | 0 | 0.0 | 0 | true | 0 | false | 0 | 0 | 0 | false | 0 | 0 | false | 0 | 0 | 0 | 0 | false | 0 | false | 0 | false | 0 | 0 | false | false | 0 | false | 0 | false | 0 | 0 | 0 | 0 | 0 | 0 | 0 | false | false | 0 | false | 0 | 0 | false | false | 0 | 0 | false | 0 | 0 | 0 | false | 0 | 0 | false | 0 | false | 0 | false | — | 0 | false | 0 | 0 | 0 | — | — | false | 0 | 0 | acme-finance |
+| Quarter-End Financial Close v1.1.0 | 1.1.0 | Quarter-End Financial Close v1.1.0 | 2026-04-15T09:00:00-05:00 | 2026-07-02T15:00:00-05:00 | Capture FX timestamp failure mode and AI-assisted variance triage. | Adds explicit feed-timestamp check, knowledge fragment, and variance-triage verification. | true | 8 | 0 | true | 8.0 | 1.0 | 0.0 | 0.0 | false | 90.0 | 1 | true | true | false | false | 1 | true | true | true | 2 | true | 2 | 1 | 2 | true | 2026-07-19T13:00:00-05:00 | 17 | 17 | false | Human | false | 12 | true | 1.0 | true | 1.0 | true | 0.0 | false | 0.0 | 0.0 | 0.0 | false | 1.0 | true | 0.0 | 0.0 | 1.0 | true | true | 1.0 | true | false | true | false | false | 4.0 | true | 0.0 | false | false | false | 0.0 | false | 0.0 | false | true | 1.0 | 9.0 | 2.0 | 1.0 | true | close-01 | https://w3id.org/pko#Procedure | 1 | — | — | true | false | 2 | 1 | 2 | false | 2026-07-19T08:00:00-05:00 | -17 | false | 4 | 4 | true | 0 | 0 | 0 | 0 | false | 0 | 0 | 0 | 0 | false | false | 8 | true | 0 | 0 | false | financial-sop | Human | 1 | 0 | 1 | 0 | 0 | 0 | 0.0 | 0 | true | 0 | true | 0 | 0 | 0 | true | 0 | 0 | true | 0 | 0 | 0 | 0 | false | 2 | false | 0 | true | 1 | 0 | true | false | 0 | true | 0 | false | 0 | 1 | 0 | 0 | 0 | 0 | 1 | true | true | 0 | true | 0 | 0 | true | false | 0 | 0 | false | 0 | 0 | 0 | false | 0 | 0 | false | 0 | true | 0 | false | Compliance | 1 | false | 1 | 1 | 2 | — | — | false | 0 | 1 | acme-finance |
+| Workforce Policy Change and Employee Notification v1.0.0 | 1.0.0 | Workforce Policy Change and Employee Notification v1.0.0 | 2026-06-01T09:00:00-05:00 | 2026-07-18T16:30:00-05:00 | Initial governed policy-notification procedure. | Adds legal review, human approval, email/SMS channel controls, acknowledgements, and feedback review. | true | 9 | 1 | false | 9.0 | 0.0 | 1.0 | 0.0 | false | 60.0 | 1 | true | true | false | false | 1 | true | true | false | 2 | true | 2 | 1 | 1 | true | 2026-07-19T13:00:00-05:00 | 1 | 1 | false | Human | false | 12 | true | 0.0 | false | 0.0 | false | 1.0 | true | 0.0 | 1.0 | 0.0 | false | 1.0 | true | 0.0 | 0.0 | 2.0 | true | true | 0.0 | false | true | false | false | false | 2.0 | true | 0.0 | false | false | false | 0.0 | false | 0.0 | false | false | 0.0 | 9.0 | 1.0 | 0.0 | false | policy-01 | https://w3id.org/pko#Procedure | 1 | — | — | true | false | 2 | 1 | 1 | false | 2026-07-19T11:45:00-05:00 | -1 | false | 5 | 4 | true | 0 | 0 | 0 | 0 | false | 0 | 0 | 0 | 0 | false | false | 9 | true | 0 | 0 | false | communication-policy | Human | 2 | 0 | 2 | 0 | 0 | 0 | 0.0 | 0 | true | 0 | true | 0 | 0 | 0 | true | 0 | 0 | true | 0 | 0 | 0 | 0 | false | 0 | true | 0 | true | 0 | 0 | false | false | 0 | true | 0 | false | 1 | 0 | 1 | 0 | 0 | 0 | 2 | false | true | 0 | true | 0 | 0 | true | false | 0 | 0 | false | 0 | 0 | 0 | false | 0 | 0 | false | 0 | true | 0 | false | — | 1 | false | 1 | 0 | 1 | — | — | false | 0 | 1 | acme-people |
+
+_ƒ marks a computed column._
+
+</details>
+
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
 | **Procedure Version Link** | Directed links between versioned procedures. Maps to dcat:previousVersion/dcat:hasVersion and pko:nextVersion. | — |
@@ -747,6 +899,18 @@ _Example data is not shown: the formula simulator failed to run: timed out. No v
 | Relation Iri | A defined attribute. | _Exact version relation IRI._ |
 | Change Summary | A defined attribute. | _Summary of semantic change across the edge._ |
 | Superseded Version Key | Determined by priority: the previous procedure version if the relation iri is “https://w3id.org/pko#nextVersion”; in all other cases, an empty string. | _Echoes the superseded (previous) version id for rows that express a next-version relation. Supersession is carried by RelationIri here, not by a separate link-kind column._ |
+
+<details open>
+<summary>Example data</summary>
+
+| Name ƒ | Relation Iri | Change Summary | Superseded Version Key ƒ |
+|---|---|---|---|
+| close-v1.0.0 -> close-v1.1.0 | https://w3id.org/pko#nextVersion | Added timestamp control, AI variance triage, and explicit knowledge capture. | close-v1.0.0 |
+| loto-v1.0.0 -> loto-v2.0.0 | https://w3id.org/pko#nextVersion | Rebuilt from workshops with energy-specific isolation, verification and escalation. | loto-v1.0.0 |
+
+_ƒ marks a computed column._
+
+</details>
 
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
@@ -763,6 +927,19 @@ _Example data is not shown: the formula simulator failed to run: timed out. No v
 | Procedure Execution | A defined attribute. | _Execution the change applies to, when it is not a version change._ |
 | Is Unattributed Change | True when the changed by agent is blank. | _TRUE when nobody is recorded as making the change._ |
 | Change Kind Contradicts Target | True when at least one of the following holds: all of the following hold: the change kind is “Approve” and the to status is not “Approved”; all of the following hold: the change kind is “Validate” and the to status is not “Validation”; or all of the following hold: the change kind is “Archive”; the to status is not “Archived”; and the to status is not “Deprecated”. | _TRUE when the kind of change does not match the status it moved to._ |
+
+<details open>
+<summary>Example data</summary>
+
+| Name ƒ | Changed At | Motivation | Semantic Type Iri | Change Kind | Is Unattributed Change ƒ | Change Kind Contradicts Target ƒ |
+|---|---|---|---|---|---|---|
+| close-v1.1.0: Draft -> Validation | 2026-04-08T10:00:00-05:00 | Ready for control and ontology validation. | https://w3id.org/pko#ChangeOfStatus | Validate | false | false |
+| close-v1.1.0: Validation -> Approval | 2026-04-12T14:00:00-05:00 | All requirements and test cases passed. | https://w3id.org/pko#ChangeOfStatus | Modify | false | false |
+| close-v1.1.0: Approval -> Approved | 2026-04-15T09:00:00-05:00 | Final authority approved release. | https://w3id.org/pko#ChangeOfStatus | Approve | false | false |
+
+_ƒ marks a computed column._
+
+</details>
 
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
@@ -902,6 +1079,19 @@ _Example data is not shown: the formula simulator failed to run: timed out. No v
 | Declared Fallback Step Key | Determined by priority: the step ID if the declared fallback step flag is set; in all other cases, an empty string. | _Step key when declared the fallback._ |
 | Owner Organization | Taken from the linked procedure version. | _The organization that owns the procedure this row belongs to, one hop at a time from Procedures.OwnerOrganization. A row policy compares it to the caller's organization, so a plant sign-in never sees the finance close._ |
 
+<details open>
+<summary>Example data</summary>
+
+| Name ƒ | Step Number | Title | Step Kind | Assigned Role Label ƒ | Assigned Agent Kind ƒ | Instruction | Expected Duration Minutes | Expertise Level | Requires Human Confirmation | Blocking Requirement Count ƒ | Stale Binding Count ƒ | Authoritative Stale Count ƒ | Available Exception Count ƒ | Declared Verification Count ƒ | Is Preparation Step ƒ | Is Approval Step ƒ | Stale Authoritative Binding Count ƒ | Inputs are Fresh ƒ | Is Software Assigned ƒ | Is Human Approval Gate ƒ | Gate Held by Human ƒ | Binding Boundary Count ƒ | Assigned Role is Ungoverned ƒ | Unusable Binding Count ƒ | All Sources Usable ƒ | Control Kind | Unwarranted Boundary Count ƒ | Is Governed by Unwarranted Boundary ƒ | Software Execution Count ƒ | Has Been Approached by Software ƒ | Is Unexercised Human Gate ƒ | Is Demonstrated Human Gate ƒ | Unexercised Gate Version Key ƒ | Has Declared Control Kind ƒ | Undeclared Control Version Key ƒ | Approval Step is Software Assigned ƒ | Unwitnessed Blocking Count ƒ | Reachable Step Count ƒ | Reached From Step Count ƒ | Self Reach Count ƒ | Is on Rework Loop ƒ | Is Blocking Control on Rework Loop ƒ | Incoming Transition Count ƒ | Is Entry Step ƒ | Entry Step Key ƒ | Version Entry Step ID ƒ | Gate Free Reach From Entry Count ƒ | Is Reachable From Entry Without Human Gate ƒ | Is Gate Bypassed Publication ƒ | Semantic Type Iri | Min Repetitions | Max Repetitions | Description | Child Step Count ƒ | Parent Step Kind ƒ | Is Composite Without Children ƒ | Precondition Count ƒ | Postcondition Count ƒ | Invariant Count ƒ | Safety Critical Condition Count ƒ | Failure Mode Count ƒ | Cue Count ƒ | Danger Cue Count ƒ | Decision Point Count ƒ | Knowledge Fragment Count ƒ | Has Instruction Only ƒ | Input Variable Count ƒ | Output Variable Count ƒ | Required Lock Count ƒ | Required Protective Equipment Count ƒ | Is Isolation Without Lock ƒ | Referenced Resource Count ƒ | Untyped Version Key ƒ | Is Accountable to Software ƒ | Has Downstream Steps ƒ | Incompleteness Cue Count ƒ | Has Incompleteness Cue ƒ | Has Postcondition ƒ | Accountable Agent ƒ | Has No Accountable Agent ƒ | Conditionless Version Key ƒ | Prerequisite Downstream Count ƒ | Prerequisite is Downstream ƒ | States Operational Knowledge ƒ | Bottleneck Allocation Count ƒ | Is Bottleneck Step ƒ | Detail Level | Coarse Top Level Version Key ƒ | Fine Top Level Version Key ƒ | Context Sensitivity Count ƒ | Unscoped Sensitivity Count ƒ | Is Context Sensitive But Unscoped ƒ | Version Procedure ƒ | Assigned Role Does Compliance Review ƒ | Compliance Review Procedure Key ƒ | Step Procedure Type ƒ | Is Release Approval Gate ƒ | Regulatory Requirement Count ƒ | Tool Function Count ƒ | Parseable Condition Count ƒ | Dmn Decision Count ƒ | Tool Use Rules Only in Prose ƒ | Open Outdated Flag Count ƒ | Has Reported Reality Mismatch ƒ | Deviated Run Count ƒ | Is Drifted From Practice ƒ | Ai Failure Count ƒ | Is Ai Failure Point ƒ | Ai Artifact Input Count ƒ | Consumes Ai Agent Artifact ƒ | Collection Evidence Count ƒ | Has Collection Evidence ƒ | Activity Origin Trace Count ƒ | Version Model Trace Count ƒ | Is Untraced Activity in Traced Model ƒ | Elicited Validation Count ƒ | Elicited Extension Count ƒ | Downstream Artifact Step Count ƒ | Is Declared First Step | Is Declared Fallback Step | Declared First Step Key ƒ | Declared Fallback Step Key ƒ | Owner Organization ƒ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 01. Freeze transaction entry | 01 | Freeze transaction entry | Atomic | Close Automation Operator | AutomatedPipeline | Lock subledgers and prevent late postings. | 5 | Senior | false | 1.0 | 0.0 | 0.0 | 0.0 | 1.0 | false | false | 0.0 | true | true | false | false | 0.0 | false | 0.0 | true | Extraction | 0.0 | false | 1.0 | true | false | false | — | true | — | false | 0.0 | 7 | 0 | 0 | false | false | 0 | true | close-01 | close-01 | 0 | false | false | http://purl.org/net/p-plan#Step | — | — | — | 0 | — | false | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | true | 0 | 0 | 0 | 0 | false | 0 | — | true | true | 0 | false | false | close-pipeline | false | close-v1.1.0 | 0 | false | false | 0 | false | — | — | — | 0 | 0 | false | quarter-end-close | false | — | financial-sop | false | 0 | 0 | 0 | 0 | false | 0 | false | 0 | false | 0 | false | 0 | false | 0 | false | 0 | 0 | false | 0 | 0 | 0 | — | — | — | — | acme-finance |
+| 02. Extract trial balance and feed timestamps | 02 | Extract trial balance and feed timestamps | Atomic | Close Automation Operator | AutomatedPipeline | Extract the trial balance and source-system timestamps. | 10 | Senior | false | 0.0 | 1.0 | 1.0 | 1.0 | 1.0 | false | false | 1.0 | false | true | false | false | 0.0 | false | 1.0 | false | Extraction | 0.0 | false | 1.0 | true | false | false | — | true | — | false | 0.0 | 6 | 1 | 0 | false | false | 1 | false | — | close-01 | 1 | true | false | http://purl.org/net/p-plan#Step | — | — | — | 0 | — | false | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | true | 0 | 0 | 0 | 0 | false | 0 | — | true | true | 0 | false | false | close-pipeline | false | close-v1.1.0 | 0 | false | false | 0 | false | — | — | — | 0 | 0 | false | quarter-end-close | false | — | financial-sop | false | 0 | 1 | 0 | 0 | true | 0 | false | 1 | false | 0 | false | 0 | false | 0 | false | 0 | 0 | false | 0 | 0 | 0 | — | — | — | — | acme-finance |
+| 03. Reconcile material accounts | 03 | Reconcile material accounts | MultiStep | Finance Analyst | Human | Reconcile material accounts and attach evidence. | 120 | Senior | false | 2.0 | 0.0 | 0.0 | 0.0 | 1.0 | true | false | 0.0 | true | false | false | false | 0.0 | false | 0.0 | true | Preparation | 0.0 | false | 0.0 | false | false | false | — | true | — | false | 0.0 | 6 | 6 | 1 | true | true | 2 | false | — | close-01 | 1 | true | false | http://purl.org/net/p-plan#MultiStep | — | — | — | 0 | — | true | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | true | 0 | 0 | 0 | 0 | false | 0 | — | false | true | 0 | false | false | maria-chen | false | close-v1.1.0 | 0 | false | false | 0 | false | — | — | — | 0 | 0 | false | quarter-end-close | false | — | financial-sop | false | 0 | 0 | 0 | 0 | false | 0 | false | 0 | false | 0 | false | 0 | false | 0 | false | 0 | 0 | false | 0 | 0 | 0 | — | — | — | — | acme-finance |
+
+_ƒ marks a computed column._
+
+</details>
+
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
 | **Step Transition** | Directed control-flow edges represented as first-class pko:Transition instances with fromStep/toStep and next/alternative/fallback semantics. | — |
@@ -935,6 +1125,19 @@ _Example data is not shown: the formula simulator failed to run: timed out. No v
 | Decision Point Count | The number of decision points related to the step transition. | _Decision points that select this transition._ |
 | Is Undocumented Branch | True when all of the following hold: the transition kind is not “Next” and the decision point count is 0. | _TRUE for an alternative or fallback branch no decision point explains._ |
 
+<details open>
+<summary>Example data</summary>
+
+| Name ƒ | Transition Kind | Condition | Priority | Is Recovery Path ƒ | Count of From Step Executions ƒ | Count of to Step Executions ƒ | Has Reachable Origin ƒ | Has Reachable Target ƒ | Is Never Exercised ƒ | Is Untested Recovery Path ƒ | Count of Observed Traversals ƒ | Has Been Traversed ƒ | Is Unwalked Recovery Path ƒ | Target Blocking Requirement Count ƒ | Target Carries Blocking Control ƒ | Is Unrehearsed Control Entry ƒ | Unrehearsed Control Version Key ƒ | From Step is Human Approval Gate ƒ | To Step is Human Approval Gate ƒ | Avoids Human Approval Gate ƒ | Semantic Type Iri | Decision Point Count ƒ | Is Undocumented Branch ƒ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| close-01 -> close-02 | Next | Default sequence | 1 | false | 1 | 1 | true | true | false | false | 1 | true | false | 0.0 | false | false | — | false | false | true | https://w3id.org/pko#Transition | 0 | false |
+| close-02 -> close-03 | Next | Default sequence | 1 | false | 1 | 1 | true | true | false | false | 1 | true | false | 2.0 | true | false | — | false | false | true | https://w3id.org/pko#Transition | 0 | false |
+| close-03 -> close-04 | Next | Default sequence | 1 | false | 1 | 1 | true | true | false | false | 1 | true | false | 0.0 | false | false | — | false | false | true | https://w3id.org/pko#Transition | 0 | false |
+
+_ƒ marks a computed column._
+
+</details>
+
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
 | **Action** | Human actions required by steps. Maps to pko:Action and pko:requiresAction. | — |
@@ -942,6 +1145,19 @@ _Example data is not shown: the formula simulator failed to run: timed out. No v
 | Label | A defined attribute. | _Action label._ |
 | Definition | A defined attribute. | _Normative definition of the action._ |
 | Semantic Type Iri | A defined attribute. | _Exact PKO class IRI._ |
+
+<details open>
+<summary>Example data</summary>
+
+| Name ƒ | Label | Definition | Semantic Type Iri |
+|---|---|---|---|
+| Freeze ledgers | Freeze ledgers | Prevent late transaction entry after the close cutoff. | https://w3id.org/pko#Action |
+| Reconcile account | Reconcile account | Compare balances, source records, and supporting evidence. | https://w3id.org/pko#Action |
+| Investigate variance | Investigate variance | Apply documented checks and situated judgment to explain a material variance. | https://w3id.org/pko#Action |
+
+_ƒ marks a computed column._
+
+</details>
 
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
@@ -952,6 +1168,19 @@ _Example data is not shown: the formula simulator failed to run: timed out. No v
 | Implementation Key | A defined attribute. | _Operational implementation or model key._ |
 | Semantic Type Iri | A defined attribute. | _Exact PKO class IRI._ |
 
+<details open>
+<summary>Example data</summary>
+
+| Name ƒ | Label | Definition | Implementation Key | Semantic Type Iri |
+|---|---|---|---|---|
+| Extract trial balance | Extract trial balance | Deterministically extract balances and source timestamps. | extract-trial-balance-impl | https://w3id.org/pko#Function |
+| Classify variance | Classify variance | Rank and classify variances using the approved AI model. | classify-variance-impl | https://w3id.org/pko#Function |
+| Post close entries | Post close entries | Post only approved journal entries. | post-close-entries-impl | https://w3id.org/pko#Function |
+
+_ƒ marks a computed column._
+
+</details>
+
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
 | **Tool** | Tools required to execute steps. Maps to m4ing:Tool and pko:requiresTool. | — |
@@ -960,12 +1189,38 @@ _Example data is not shown: the formula simulator failed to run: timed out. No v
 | Purpose | A defined attribute. | _Operational purpose._ |
 | Semantic Type Iri | A defined attribute. | _Exact semantic class IRI._ |
 
+<details open>
+<summary>Example data</summary>
+
+| Name ƒ | Label | Purpose | Semantic Type Iri |
+|---|---|---|---|
+| ERP General Ledger | ERP General Ledger | Financial system of record | http://w3id.org/nfdi4ing/metadata4ing#Tool |
+| Close Workpaper Workbook | Close Workpaper Workbook | Controlled reconciliation workbook | http://w3id.org/nfdi4ing/metadata4ing#Tool |
+| Variance AI Console | Variance AI Console | Approved AI variance-triage interface | http://w3id.org/nfdi4ing/metadata4ing#Tool |
+
+_ƒ marks a computed column._
+
+</details>
+
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
 | **Step Action** | Many-to-many Step/Action semantics normalized into a first-class ERB junction table. | — |
 | Name | Computed as the step, followed by “ / ”, followed by the action. | _Human-readable calculated display alias for the StepActions row._ |
 | Step | A defined attribute. | _Step side of the relationship._ |
 | Action | A defined attribute. | _Action side of the relationship._ |
+
+<details open>
+<summary>Example data</summary>
+
+| Name ƒ |
+|---|
+| close-01 / freeze-ledgers |
+| close-03 / reconcile-account |
+| close-04 / investigate-variance |
+
+_ƒ marks a computed column._
+
+</details>
 
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
@@ -974,12 +1229,38 @@ _Example data is not shown: the formula simulator failed to run: timed out. No v
 | Step | A defined attribute. | _Step side of the relationship._ |
 | Function | A defined attribute. | _Function side of the relationship._ |
 
+<details open>
+<summary>Example data</summary>
+
+| Name ƒ |
+|---|
+| close-02 / extract-trial-balance |
+| close-04 / classify-variance |
+| close-07 / post-close-entries |
+
+_ƒ marks a computed column._
+
+</details>
+
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
 | **Step Tool** | Many-to-many Step/Tool semantics normalized into an ERB junction table. | — |
 | Name | Computed as the step, followed by “ / ”, followed by the tool. | _Human-readable calculated display alias for the StepTools row._ |
 | Step | A defined attribute. | _Step side of the relationship._ |
 | Tool | A defined attribute. | _Tool side of the relationship._ |
+
+<details open>
+<summary>Example data</summary>
+
+| Name ƒ |
+|---|
+| close-01 / erp-ledger |
+| close-02 / erp-ledger |
+| close-03 / close-workpaper |
+
+_ƒ marks a computed column._
+
+</details>
 
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
@@ -1035,6 +1316,19 @@ _Example data is not shown: the formula simulator failed to run: timed out. No v
 | Failed Check Count | The number of condition checks related to the requirement. | _Checks on record, of a condition that enforces this control, that found the condition did not hold._ |
 | Is Breached But Never Failed | True when all of the following hold: the failed check count is greater than 0 and the ever produced negative flag is not set. | _TRUE when the book holds a failed check of a condition this control enforces, and the control's own record still says it has never failed. The breach is on record; the control never heard about it._ |
 
+<details open>
+<summary>Example data</summary>
+
+| Name ƒ | Label | Requirement Type | Statement | Rationale | Is Blocking | Satisfaction Record Count ƒ | Step Binding Count ƒ | Is Bound to Any Step ƒ | Has Ever Been Evaluated ƒ | Negative Outcome Count ƒ | Is Inoperative Control ƒ | Is Decorative Control ƒ | Has Computed Witness | Witness Field Name | Has Ever Produced Negative ƒ | Is Unfalsified Control ƒ | Claims a Witness Field ƒ | Named Witness Field Exists ƒ | Derived Has Computed Witness ƒ | Witness Claim is Unverified ƒ | Is Unwitnessed Blocking Control ƒ | Witness Fire Count ƒ | Witness Has Never Fired ƒ | Evaluation Sample Size ƒ | Has Meaningful Sample ƒ | Minimum Sample for Assurance | Is Untested Witness ƒ | Is Evidenced Holding Control ƒ | Control Assurance State ƒ | Unexercised Binding Count ƒ | Witness is Partially Scoped ƒ | Accountable Agent ƒ | Has Named Owner ƒ | Is Orphaned Blocking Control ƒ | Is Unwatched and Unowned ƒ | Attestation Exposure Note ƒ | Unwatched Unowned Flag ƒ | Uses Controlled Vocabulary ƒ | Semantic Type Iri | Is Regulatory Requirement ƒ | Constraint Trace Count ƒ | Is Untraced Bound Constraint ƒ | Recorded Pass Count ƒ | Is Passed But Never Evaluated ƒ | Failed Check Count ƒ | Is Breached But Never Failed ƒ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Close cutoff enforced | Close cutoff enforced | Control | No ledger entry may be posted after cutoff without controller-approved reopening. | SOX control design | true | 1.0 | 1.0 | true | true | 0.0 | false | false | true | VerificationOutcomes.SignalMatchesExpected | false | true | true | true | true | false | false | 0.0 | true | 1.0 | true | — | false | true | Holding | 1.0 | true | — | false | true | false | Witnessed but unowned: no named accountability. | — | true | https://w3id.org/pko#Requirement | false | 0 | true | 1 | false | 0 | false |
+| Reconciled balance integrity | Reconciled balance integrity | Verification | Every material account must reconcile or carry an approved exception. | Financial reporting accuracy | true | 1.0 | 1.0 | true | true | 0.0 | false | false | true | VerificationOutcomes.IsUnbackedObservation | false | true | true | true | true | false | false | 0.0 | true | 1.0 | true | — | false | true | Holding | 1.0 | true | — | false | true | false | Witnessed but unowned: no named accountability. | — | true | https://w3id.org/pko#Requirement | false | 0 | true | 1 | false | 0 | false |
+| Preparer/approver separation | Preparer/approver separation | Governance | The preparer may not be the final approver. | Segregation of duties | true | 1.0 | 1.0 | true | true | 0.0 | false | false | true | StepExecutions.ViolatesSeparationOfDuties | false | true | true | true | true | false | false | 0.0 | true | 1.0 | true | — | false | true | Holding | 1.0 | true | — | false | true | false | Witnessed but unowned: no named accountability. | — | true | https://w3id.org/pko#Requirement | false | 0 | true | 1 | false | 0 | false |
+
+_ƒ marks a computed column._
+
+</details>
+
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
 | **Step Requirement** | Many-to-many Step/Requirement semantics normalized into an ERB junction table. | — |
@@ -1053,6 +1347,19 @@ _Example data is not shown: the formula simulator failed to run: timed out. No v
 | Requirement is Regulatory | True when the linked requirement is regulatory requirement. | _Whether a regulation imposes the requirement._ |
 | Pass Count on Step | The number of the step requirement's step executions that have a verification result of “PASS”. | _How many executions of this binding's step were recorded as PASS._ |
 
+<details open>
+<summary>Example data</summary>
+
+| Name ƒ | Requirement is Blocking ƒ | Blocking Step Key ƒ | Step When Blocking ƒ | Requirement Lacks Witness ƒ | Unwitnessed Step Key ƒ | Satisfaction Count for Binding ƒ | Binding Was Ever Exercised ƒ | Is Unexercised Blocking Binding ƒ | Unexercised Binding Requirement Key ƒ | Requirement is Regulatory ƒ | Pass Count on Step ƒ |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| close-01 / req-close-cutoff | true | close-01 | close-01 | false | — | 0.0 | false | true | req-close-cutoff | false | 1 |
+| close-03 / req-close-balance | true | close-03 | close-03 | false | — | 0.0 | false | true | req-close-balance | false | 1 |
+| close-03 / req-close-evidence | true | close-03 | close-03 | false | — | 0.0 | false | true | req-close-evidence | false | 1 |
+
+_ƒ marks a computed column._
+
+</details>
+
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
 | **Step Verification** | Verification definitions attached to steps. Maps to pko:StepVerification and pko:SignalVerification. | — |
@@ -1063,6 +1370,19 @@ _Example data is not shown: the formula simulator failed to run: timed out. No v
 | Expected Signal Value | A defined attribute. | _Expected value; maps to pko:expectedSignalValue._ |
 | Instruction | A defined attribute. | _How to verify the step._ |
 | Semantic Type Iri | A defined attribute. | _Exact PKO or extension class IRI._ |
+
+<details open>
+<summary>Example data</summary>
+
+| Name ƒ | Verification Kind | Signal Identifier | Expected Signal Value | Instruction | Semantic Type Iri |
+|---|---|---|---|---|---|
+| close-01 / SignalVerification | SignalVerification | ledger-lock-state | LOCKED | The ERP reports the close period locked. | https://w3id.org/pko#SignalVerification |
+| close-02 / SignalVerification | SignalVerification | max-feed-age-minutes | 15 | All source feeds are no more than 15 minutes old. | https://w3id.org/pko#SignalVerification |
+| close-03 / SignalVerification | SignalVerification | unexplained-material-variance | 0 | No unexplained material variance remains. | https://w3id.org/pko#SignalVerification |
+
+_ƒ marks a computed column._
+
+</details>
 
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
@@ -1075,6 +1395,19 @@ _Example data is not shown: the formula simulator failed to run: timed out. No v
 | Status | A defined attribute. | _Draft, Reviewed, Approved, or Superseded._ |
 | Authority Role | A defined attribute. | _Role authorized to approve the rationale._ |
 | Semantic Type Iri | A defined attribute. | _Extension class IRI._ |
+
+<details open>
+<summary>Example data</summary>
+
+| Name ƒ | Title | Statement | Status | Semantic Type Iri |
+|---|---|---|---|---|
+| Why the preparer cannot approve | Why the preparer cannot approve | Independent review prevents self-certification and makes accountability legible. | Approved | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#Rationale |
+| Why AI ranks but does not close variances | Why AI ranks but does not close variances | The model accelerates triage; materiality, anomaly context, and acceptance remain human judgments. | Approved | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#Rationale |
+| Why AI may draft but not approve | Why AI may draft but not approve | Drafting is reversible assistance; legal and organizational commitments require human authority. | Approved | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#Rationale |
+
+_ƒ marks a computed column._
+
+</details>
 
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
@@ -1089,6 +1422,19 @@ _Example data is not shown: the formula simulator failed to run: timed out. No v
 | Status | A defined attribute. | _Active, Draft, Retired, or Superseded._ |
 | Active Exception Step Key | Determined by priority: the trigger step if the status is “Active”; in all other cases, an empty string. | _Echoes the TriggerStep id only for exceptions currently in Active status._ |
 | Semantic Type Iri | A defined attribute. | _Extension class IRI._ |
+
+<details open>
+<summary>Example data</summary>
+
+| Name ƒ | Condition | Handling | Status | Active Exception Step Key ƒ | Semantic Type Iri |
+|---|---|---|---|---|---|
+| CFO unavailable during close | CFO unavailable during close | Delegate approval to the formally designated Acting CFO; never to the preparer. | Active | close-06 | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#Exception |
+| ERP source unavailable | ERP source unavailable | Use a digitally signed, timestamped snapshot and open a blocking incident; do not silently substitute a spreadsheet. | Active | close-02 | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#Exception |
+| Recipient lacks SMS consent | Recipient lacks SMS consent | Suppress SMS and send approved email only. | Active | policy-07 | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#Exception |
+
+_ƒ marks a computed column._
+
+</details>
 
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
@@ -1121,6 +1467,19 @@ _Example data is not shown: the formula simulator failed to run: timed out. No v
 | Catalog Entry for | A defined attribute. | _The procedure this resource is the catalog entry of._ |
 | Compliance Record for | A defined attribute. | _The procedure this document is kept as a compliance record for._ |
 
+<details open>
+<summary>Example data</summary>
+
+| Name ƒ | Title | Resource Kind | External Uri | Created At | Modified At | Description | Approval Status | Is Approved Source ƒ | Semantic Type Iri | Language | Keywords | Format | Source Modified At ƒ | Is Stale Extraction ƒ | Referencing Step Count ƒ | Referencing Version Count ƒ | Is Unused Resource ƒ | Is Content Without Organization ƒ | Trailing Practice Count ƒ | Is Behind Current Practice ƒ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Quarter-End Close SOP PDF | Quarter-End Close SOP PDF | Document | doc://finance/close-sop-v1.0 | 2025-10-01T09:00:00-05:00 | 2026-04-01T09:00:00-05:00 | Controlled source document from which the initial procedure was extracted. | — | false | http://www.w3.org/ns/dcat#Resource | — | — | — | — | false | 0 | 1 | false | true | 0 | false |
+| ERP Ledger API | ERP Ledger API | API | api://erp/general-ledger/v3 | 2026-01-01T00:00:00-06:00 | 2026-07-19T08:00:00-05:00 | Live operational ledger and timestamp source. | — | false | http://www.w3.org/ns/dcat#Resource | — | — | — | — | false | 0 | 1 | false | true | 0 | false |
+| Close Control Checklist | Close Control Checklist | Checklist | doc://finance/close-checklist-v1.1 | 2026-04-15T09:00:00-05:00 | 2026-07-02T15:00:00-05:00 | Approved close evidence checklist. | — | false | http://www.w3.org/ns/dcat#Resource | — | — | — | — | false | 0 | 1 | false | true | 0 | false |
+
+_ƒ marks a computed column._
+
+</details>
+
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
 | **Procedure Resource** | Links versioned procedures to supporting resources using PKO/dcterms provenance relations. | — |
@@ -1130,6 +1489,19 @@ _Example data is not shown: the formula simulator failed to run: timed out. No v
 | Relation | A defined attribute. | _wasExtractedFrom, references, generated, used, or another declared relation._ |
 | Relation Iri | Determined by priority: “https://w3id.org/pko#wasExtractedFrom” if the relation is “wasExtractedFrom”; in all other cases, “http://purl.org/dc/terms/references”. | _Exact semantic property IRI for the relation._ |
 | Resource Modified At | Taken from the linked resource. | _When the referenced resource last changed._ |
+
+<details open>
+<summary>Example data</summary>
+
+| Name ƒ | Relation | Relation Iri ƒ | Resource Modified At ƒ |
+|---|---|---|---|
+| close-v1.1.0 / res-close-sop-pdf | wasExtractedFrom | https://w3id.org/pko#wasExtractedFrom | 2026-04-01T09:00:00-05:00 |
+| close-v1.1.0 / res-erp-api | references | http://purl.org/dc/terms/references | 2026-07-19T08:00:00-05:00 |
+| close-v1.1.0 / res-close-checklist | references | http://purl.org/dc/terms/references | 2026-07-02T15:00:00-05:00 |
+
+_ƒ marks a computed column._
+
+</details>
 
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
@@ -1177,6 +1549,19 @@ _Example data is not shown: the formula simulator failed to run: timed out. No v
 | Is Generic or Unskilled Capture | True when all of the following hold: the method has a value and at least one of the following holds: the method family is not “Elicitation” or the facilitator is knowledge engineer flag is not set. | _TRUE when a session captured knowledge with a method outside the elicitation family or without a skilled elicitor running it._ |
 | Is Ke Field Session | True when all of the following hold: the facilitator is knowledge engineer flag is set and the setting is “InSitu”. | _TRUE for a session the knowledge engineer ran where the work is done._ |
 | Is Reviewed Recording | True when all of the following hold: the recording reference has a value and the practitioner reviewed at has a value. | _TRUE when the practitioner reviewed a recording of their own work afterward to explain it._ |
+
+<details open>
+<summary>Example data</summary>
+
+| Name ƒ | Started At | Ended At | Summary | Status | As of Instant ƒ | Days Since Elicited ƒ | Is Single Witness Method ƒ | Practitioner is Still Engaged ƒ | Valid Fragments Produced ƒ | Is High Yield Session ƒ | Is Concentrated Single Witness ƒ | Is Stale Concentrated Witness ƒ | Concentrated Session Version Key ƒ | Semantic Type Iri | Observer Stance | Setting | Recording Reference | Practitioner Reviewed At | Elicitation Mode ƒ | Is Interview ƒ | Is Workshop ƒ | Why Probe Count ƒ | Shortfall Probe Count ƒ | Is Interview Without Why Probe ƒ | Is Interview Without Shortfall Probe ƒ | Initiator Count ƒ | Executor Count ƒ | Dependent Count ƒ | Uninvited Participant Count ƒ | Gathers Whole Process Chain ƒ | Is Workshop Without Usual Outsiders ƒ | Method Family ƒ | Facilitator Knowledge Engineer Role Count ƒ | Facilitator is Knowledge Engineer ƒ | Is Generic or Unskilled Capture ƒ | Is Ke Field Session ƒ | Is Reviewed Recording ƒ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Shadowing / 2026-04-03T14:00:00+00:00 | 2026-04-03T09:00:00-05:00 | 2026-04-03T12:00:00-05:00 | Observed actual variance investigation and captured timestamp-related failure mode. | Approved | 2026-07-19T13:00:00-05:00 | 107 | true | true | 3.0 | true | true | false | close-v1.1.0 | http://www.w3.org/ns/prov#Activity | NonParticipantObservation | InSitu | — | — | Observation | false | false | 0 | 0 | false | false | 0 | 0 | 0 | 0 | false | false | Elicitation | 0 | false | true | false | false |
+| FacilitatedWorkshop / 2026-05-10T15:00:00+00:00 | 2026-05-10T10:00:00-05:00 | 2026-05-10T14:00:00-05:00 | Mapped policy drafting, legal review, channel constraints, and acknowledgement exceptions. | Approved | 2026-07-19T13:00:00-05:00 | 70 | false | true | 1.0 | false | false | false | — | http://www.w3.org/ns/prov#Activity | — | Office | — | — | Workshop | false | true | 0 | 0 | false | false | 1 | 1 | 0 | 0 | false | true | Elicitation | 0 | false | true | false | false |
+| PractitionerInterview / 2026-05-12T18:00:00+00:00 | 2026-05-12T13:00:00-05:00 | 2026-05-12T14:30:00-05:00 | Captured legal rationale and the boundary between AI drafting and human commitment. | Approved | 2026-07-19T13:00:00-05:00 | 68 | true | true | 1.0 | false | false | false | — | http://www.w3.org/ns/prov#Activity | — | Remote | — | — | Interview | true | false | 0 | 0 | true | true | 0 | 0 | 0 | 0 | false | false | Elicitation | 0 | false | true | false | false |
+
+_ƒ marks a computed column._
+
+</details>
 
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
@@ -1270,6 +1655,19 @@ _Example data is not shown: the formula simulator failed to run: timed out. No v
 | Rests on Single Data Point | True when all of the following hold: the status is “Approved” and the corroboration count is 0. | _TRUE for approved knowledge no second session or practitioner supports._ |
 | Owner Organization | Taken from the linked procedure version. | _The organization that owns the procedure this row belongs to, one hop at a time from Procedures.OwnerOrganization. A row policy compares it to the caller's organization, so a plant sign-in never sees the finance close._ |
 
+<details open>
+<summary>Example data</summary>
+
+| Name ƒ | Knowledge Form | Statement | Confidence | Valid From | Valid to | Status | As of Instant ƒ | Is Currently Valid ƒ | Source Agent is Still Engaged ƒ | Source Agent Kind ƒ | Has Human Source ƒ | Has Orphaned Provenance ƒ | Is Undefendable Tacit Claim ƒ | Is Approved ƒ | Is Within Validity Window ƒ | Is Relied Upon ƒ | Step Procedure Version Status ƒ | Is Attached to Live Version ƒ | Is Unapproved But Relied on ƒ | Evidence Age Days ƒ | Has Recorded Elicitation ƒ | Is From Single Witness ƒ | Evidence Expiry Days ƒ | Evidence Has Expired ƒ | Owner Agent ƒ | Is Awaiting Approval ƒ | Owner is Me ƒ | Is My Unfinished Approval ƒ | Is Invoked by an Exception ƒ | Has Operational Reliance ƒ | Is Unapproved and Operationally Live ƒ | Age Days ƒ | Is Low Confidence ƒ | Owning Version Cadence Days ƒ | Exceeds Owning Cadence ƒ | Is Aging Low Confidence Claim ƒ | Owner Role Agent Kind ƒ | Is Human Owned ƒ | Is Ai Validated by Ai ƒ | Review Cadence Days ƒ | Is Overdue for Review ƒ | Predates Current Role Holder ƒ | Owner Role Assignment Valid From ƒ | Last Reviewed At | Fragility Signal Count ƒ | Is Compound Fragile ƒ | Is Single Point of Failure ƒ | Is Expiring Single Point of Failure ƒ | Compound Fragile Version Key ƒ | Valid Fragment Session Key ƒ | Consuming Step is Software Assigned ƒ | Consuming Step Agent Kind ƒ | Is Unapproved and Machine Consumed ƒ | Is Unapproved and Human Consumed ƒ | Machine Consumed Unapproved Version Key ƒ | Has Review Record ƒ | Days Since Actual Review ƒ | Is Unreviewed Since Authoring ƒ | Is Genuinely Overdue ƒ | Review Recency is Inferred ƒ | Inference Disagrees With Record ƒ | Genuinely Overdue Version Key ƒ | Ratified Boundary Count ƒ | Reliance Surface Count ƒ | Days Awaiting My Approval ƒ | Is High Blast Radius Unapproved ƒ | Is Long Unapproved ƒ | Unapproved Load Bearing Version Key ƒ | Owner Role is Vacated ƒ | Is Orphaned by Role ƒ | Valid Fragment Version Key ƒ | Semantic Type Iri | Cognitive Basis | Tacitness Degree | Lost in Translation | Encoded As | Stated Conditions | Is Flattened to Brittle Rule ƒ | Corroboration Count ƒ | Rests on Single Data Point ƒ | Owner Organization ƒ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Tacit: When FX variance spikes near a daylight-saving cutover, comp | Tacit | When FX variance spikes near a daylight-saving cutover, compare each feed's source timestamp before investigating economics. | High | 2026-04-03T12:00:00-05:00 | — | Approved | 2026-07-19T13:00:00-05:00 | true | true | Human | true | false | false | true | true | true | close-v1.1.0 | true | false | 107 | true | true | 180 | false | devon-okafor | false | false | false | 0 | false | false | 107 | false | 90 | true | false | Human | true | false | 90 | true | false | 2026-01-01T00:00:00-06:00 | 2026-07-02T16:00:00-05:00 | 2 | false | false | false | — | elicit-close-shadow | true | AIAgent | false | false | — | true | 17 | false | false | false | true | — | 0.0 | 0 | 0 | false | false | — | false | false | close-v1.1.0 | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#KnowledgeFragment | — | — | — | — | — | false | 0 | true | acme-finance |
+| Implicit: The controller normally reviews the ten largest unexplained  | Implicit | The controller normally reviews the ten largest unexplained variances even when each is below the individual materiality threshold. | Medium | 2026-04-03T12:00:00-05:00 | — | Approved | 2026-07-19T13:00:00-05:00 | true | true | Human | true | false | false | true | true | true | close-v1.1.0 | true | false | 107 | true | true | 180 | false | devon-okafor | false | false | false | 0 | false | false | 107 | true | 90 | true | true | Human | true | false | 90 | true | false | 2026-01-01T00:00:00-06:00 | 2026-07-02T16:00:00-05:00 | 3 | true | false | false | close-v1.1.0 | elicit-close-shadow | true | AIAgent | false | false | — | true | 17 | false | false | false | true | — | 0.0 | 0 | 0 | false | false | — | false | false | close-v1.1.0 | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#KnowledgeFragment | — | — | — | — | — | false | 0 | true | acme-finance |
+| Explicit: Close evidence is retained for seven years and must remain l | Explicit | Close evidence is retained for seven years and must remain linked to the execution that produced it. | High | 2026-04-15T09:00:00-05:00 | — | Approved | 2026-07-19T13:00:00-05:00 | true | true | Human | true | false | false | true | true | true | close-v1.1.0 | true | false | — | false | — | 365 | false | devon-okafor | false | false | false | 0 | false | false | 95 | false | 90 | true | false | Human | true | false | 90 | true | false | 2026-01-01T00:00:00-06:00 | — | 1 | false | false | false | — | — | false | Human | false | false | — | false | 0 | true | false | true | false | — | 0.0 | 0 | 0 | false | false | — | false | false | close-v1.1.0 | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#KnowledgeFragment | — | — | — | — | — | false | 0 | true | acme-finance |
+
+_ƒ marks a computed column._
+
+</details>
+
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
 | **Knowledge Gap** | Known unknowns and missing procedural coverage. Explicit ERB-PKO extension used to govern scope and prevent silent incompleteness. | — |
@@ -1314,6 +1712,19 @@ _Example data is not shown: the formula simulator failed to run: timed out. No v
 | Answering Change Title | Taken from the linked answered by model change request. | _What the change that answers this gap asks for._ |
 | Answering Change Status | Taken from the linked answered by model change request. | _Where the change that answers this gap has got to._ |
 
+<details open>
+<summary>Example data</summary>
+
+| Name ƒ | Statement | Severity | Blocking Kind | Status | Identified At | Resolution Plan | Is Open ƒ | Open Gap Version Key ƒ | Is Blocking ƒ | Is Open and Blocking ƒ | As of Instant ƒ | Days Open ƒ | Tolerance Days ƒ | Is Overdue Gap ƒ | Owner Agent ƒ | Owner is Still Engaged ƒ | Has Resolution Plan ƒ | Is Abandoned Unknown ƒ | Open Blocking Gap Version Key ƒ | Owner Role is Vacated ƒ | Is Ownerless Open Gap ƒ | Semantic Type Iri | Gap Cause | Holder Declined to Share | Siloed Within | Is Known and Unresolved ƒ | Is Gatekeeping or Sabotage ƒ | Is Unattributed Gatekeeping ƒ | Is Required Gatekept Uncodified ƒ | Owner Organization ƒ | Answering Change Title ƒ | Answering Change Status ƒ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| High: No validated fallback exists for simultaneous ERP and signed | No validated fallback exists for simultaneous ERP and signed-snapshot repository outage. | High | Blocking | Resolved | 2026-06-20T09:00:00-05:00 | Resolved by adding offline signed export escrow. | false | — | true | false | 2026-07-19T13:00:00-05:00 | 0 | 30 | false | devon-okafor | true | true | false | — | false | false | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#KnowledgeGap | — | — | — | false | false | false | false | acme-finance | — | — |
+| Medium: SMS provider delivery receipts are not always final for port | SMS provider delivery receipts are not always final for ported numbers. | Medium | NonBlocking | Open | 2026-07-18T16:00:00-05:00 | Pilot secondary delivery-status reconciliation. | true | — | false | false | 2026-07-19T13:00:00-05:00 | 1 | 90 | false | amina-yusuf | true | true | false | — | false | false | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#KnowledgeGap | — | — | — | true | false | false | false | acme-people | — | — |
+| High: req-close-separation stated the preparer may not be the fina | req-close-separation stated the preparer may not be the final approver, but nothing evaluated it. The control existed only as prose in a Requirements row, so a violation would have been invisible. | High | Blocking | Resolved | 2026-07-19T17:30:00-05:00 | Resolved by StepExecutions.ViolatesSeparationOfDuties, which counts preparation steps in the same procedure execution performed by the agent now approving. Verified by staging a breach (maria-chen approving se-close05 after preparing se-close03): the witness read TRUE. The staged breach was reverted; the control now reads FALSE because separation genuinely holds, not because nothing is checking. | false | — | true | false | 2026-07-19T13:00:00-05:00 | 0 | 30 | false | devon-okafor | true | true | false | — | false | false | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#KnowledgeGap | — | — | — | false | false | false | false | acme-finance | — | — |
+
+_ƒ marks a computed column._
+
+</details>
+
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
 | **FA Q** | Frequently asked procedural questions. Maps to pko:FrequentlyAskedQuestion, question, answer, hasFAQCategory, and hasFAQTarget. | — |
@@ -1329,6 +1740,19 @@ _Example data is not shown: the formula simulator failed to run: timed out. No v
 | Resolution Count | The number of user questions related to the FA q. | _Questions this FAQ resolved._ |
 | Is Unused Faq | True when the resolution count is 0. | _TRUE when no question asked during execution was ever resolved by this FAQ._ |
 
+<details open>
+<summary>Example data</summary>
+
+| Name ƒ | Question | Answer | Semantic Type Iri | Resolution Count ƒ | Is Unused Faq ƒ |
+|---|---|---|---|---|---|
+| Where are close workpapers stored? | Where are close workpapers stored? | In the controlled close evidence repository linked from the execution record; email attachments are not the system of record. | https://w3id.org/pko#FrequentlyAskedQuestion | 1 | false |
+| Can the drafting AI approve a workforce policy? | Can the drafting AI approve a workforce policy? | No. It may draft from approved sources, but a human policy owner and legal reviewer must approve the commitments. | https://w3id.org/pko#FrequentlyAskedQuestion | 1 | false |
+| What happens when an employee opts out of SMS? | What happens when an employee opts out of SMS? | The pipeline suppresses SMS and continues through the approved email channel. | https://w3id.org/pko#FrequentlyAskedQuestion | 0 | true |
+
+_ƒ marks a computed column._
+
+</details>
+
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
 | **Explanation** | Explainable derivation artifacts associated with procedural decisions. Maps to pko:Explanation and pko:hasExplanation. | — |
@@ -1338,6 +1762,18 @@ _Example data is not shown: the formula simulator failed to run: timed out. No v
 | Title | A defined attribute. | _Explanation title._ |
 | Description | A defined attribute. | _What the explanation traces._ |
 | Semantic Type Iri | A defined attribute. | _Exact PKO class IRI._ |
+
+<details open>
+<summary>Example data</summary>
+
+| Name ƒ | Title | Description | Semantic Type Iri |
+|---|---|---|---|
+| Variance escalation explanation | Variance escalation explanation | Explains the derived path from source timestamps, materiality, recurrence, and anomaly classification to the escalation decision. | https://w3id.org/pko#Explanation |
+| Channel eligibility explanation | Channel eligibility explanation | Explains why each recipient received email, SMS, both, or an exception task based on consent and channel policy. | https://w3id.org/pko#Explanation |
+
+_ƒ marks a computed column._
+
+</details>
 
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
@@ -1446,6 +1882,19 @@ _Example data is not shown: the formula simulator failed to run: timed out. No v
 | Stopped At Gap Status | Taken from the linked stopped at knowledge gap. | _Whether the gap this run stopped at is still open._ |
 | Stopped At Gap Change Title | The answering change title of the procedure execution's stopped at knowledge gap. | _The change to the book that answers the gap this run stopped at._ |
 | Stopped At Gap Change Status | The answering change status of the procedure execution's stopped at knowledge gap. | _Where the change that answers this run's gap has got to._ |
+
+<details open>
+<summary>Example data</summary>
+
+| Name ƒ | Started At | Ended At | Context | Operational Record Uri | Expected Step Count ƒ | Completed Step Count ƒ | Control Breach Count ƒ | Late Step Count ƒ | Is Structurally Complete ƒ | Diverged From Specification ƒ | All Blocking Controls Evaluated ƒ | Unevaluated Blocking Total ƒ | Separation of Duties Held ƒ | Separation Violation Count ƒ | Is Attestation Ready ƒ | Attestation Blocker Summary ƒ | Executed Version is Fit ƒ | Signed Against Unfit Version ƒ | Asserted Only Control Count ƒ | Assurance is Mostly Asserted ƒ | Unreachable Handling Failure Count ƒ | Retention Breach Count ƒ | Cleared Legal Review Count ƒ | Has Cleared Legal Review ƒ | Abandoned Failure Count ƒ | Delivered Count ƒ | Total Delivery Attempt Count ƒ | Has Abandoned Failures ƒ | Mishandled Refusal Count ƒ | Unclean Step Count ƒ | Ran Clean ƒ | Count of Approval Executions ƒ | Has Human Approval ƒ | Count of Delivery Executions ƒ | Has Delivered ƒ | Delivered Without Approval ƒ | Invalid Approval Count ƒ | Approval Chain is Complete ƒ | Vacuously Clean Step Count ƒ | Preparation Step Count ƒ | Approval Step Count ƒ | Separation Was Testable ƒ | Separation Held Under Test ƒ | Separation is Vacuously Green ƒ | Separation Assurance Note ƒ | Ungoverned Divergence Count ƒ | Divergence Was Fully Governed ƒ | Computedly Witnessed Control Count ƒ | Evaluated Control Count ƒ | Computed Assurance Ratio ƒ | Interested Party Assertion Count ƒ | Assurance Grade ƒ | Attestation Would Be Weakly Based ƒ | Independent Human Observation Count ƒ | Has Any Independent Observation ƒ | Self Attested Approval Count ƒ | Assurance Chain is Circular ƒ | Latest Attestation Instant ƒ | Has Been Attested ƒ | Attestation Count ƒ | Post Attestation Score Count ƒ | Basis Changed After Signature ƒ | Requires Re Attestation ƒ | Intended Recipient Count ƒ | Reached Recipient Count ƒ | Silently Dropped Count ƒ | Delivery Yield Percent ƒ | Campaign Silently Lost Audience ƒ | Unrecorded Refusal Count ƒ | Has Unrecorded Refusals ƒ | Independently Confirmed Intent Count ƒ | Send Decisions are Entirely Self Witnessed ƒ | Semantic Type Iri | Title | Description | Shift | Observations | Outcome | Participant Count ƒ | Deviating Step Count ƒ | Has Step Deviation ƒ | Deviating Facility Key ƒ | Clean Facility Key ƒ | Deviating Day Version Key ƒ | Deviating Night Version Key ƒ | Status Change Count ƒ | Claims Completion Without All Steps ƒ | Is Unconfirmed Completion ƒ | Has No Recorded Outcome ƒ | Feedback Count ƒ | Is Unreported Mistake ƒ | Owner Organization ƒ | Stopped At Gap Statement ƒ | Stopped At Gap Status ƒ | Stopped At Gap Change Title ƒ | Stopped At Gap Change Status ƒ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| close-v1.1.0 / Quarter ended 2026-06-30 | 2026-06-30T17:00:00-05:00 | 2026-07-02T16:45:00-05:00 | Quarter ended 2026-06-30 | execution://finance/close/2026-q2 | 8.0 | 8.0 | 2.0 | 5.0 | true | true | true | 0.0 | true | 0.0 | false | Control breach recorded on one or more steps. | false | true | 1.0 | true | 0.0 | 0.0 | 0.0 | false | 0.0 | 0.0 | 0.0 | false | 0.0 | 5.0 | false | 1 | true | 0 | false | false | 0.0 | true | 1.0 | 2.0 | 2.0 | true | true | false | Held under test. | 0.0 | true | 5.0 | 6.0 | 0.8333333333333334 | 1.0 | Weak: at least one control rests on an interested-party assertion. | false | 1.0 | true | 2.0 | false | — | false | 0.0 | 0.0 | false | false | 0.0 | 0.0 | 0.0 | 0.0 | false | 0.0 | false | 0.0 | false | https://w3id.org/pko#ProcedureExecution | — | — | — | — | — | 0 | 3 | true | — | — | — | — | 0 | false | true | true | 1 | false | acme-finance | — | — | — | — |
+| policy-v1.0.0 / Remote-work policy revision HR-4821 | 2026-07-18T09:00:00-05:00 | — | Remote-work policy revision HR-4821 | execution://people/policy/HR-4821 | 9.0 | 4.0 | 2.0 | 2.0 | false | true | true | 0.0 | true | 0.0 | false | Incomplete: specified steps did not all complete. | false | false | 2.0 | true | 0.0 | 0.0 | 1.0 | true | 0.0 | 4.0 | 6.0 | false | 4.0 | 2.0 | false | 1 | true | 0 | false | false | 0.0 | true | 1.0 | 0.0 | 0.0 | false | false | true | Not tested: this run had no preparation/approval pair. | 2.0 | false | 0.0 | 2.0 | 0.0 | 2.0 | Weak: at least one control rests on an interested-party assertion. | false | 0.0 | false | 0.0 | false | — | false | 0.0 | 0.0 | false | false | 7.0 | 2.0 | 4.0 | 28.571428571428573 | true | 4.0 | true | 2.0 | false | https://w3id.org/pko#ProcedureExecution | — | — | — | — | — | 0 | 1 | true | — | — | — | — | 0 | false | false | true | 1 | false | acme-people | — | — | — | — |
+| loto-v2.0.0 / Lockout of conveyor 3, day shift | 2026-07-08T07:00:00-05:00 | 2026-07-08T13:10:00-05:00 | Lockout of conveyor 3, day shift | https://records.example.com/exec-loto-0708-north-day | 12.0 | 12.0 | 0.0 | 0.0 | true | false | false | 3.0 | true | 0.0 | false | Blocking controls were never evaluated. | false | true | 0.0 | false | 0.0 | 0.0 | 0.0 | false | 0.0 | 0.0 | 0.0 | false | 0.0 | 0.0 | true | 1 | true | 0 | false | false | 0.0 | true | 9.0 | 0.0 | 0.0 | false | false | true | Not tested: this run had no preparation/approval pair. | 0.0 | false | 0.0 | 0.0 | 0.0 | 0.0 | None: no blocking control was evaluated. | false | 0.0 | false | 0.0 | false | — | false | 0.0 | 0.0 | false | false | 0.0 | 0.0 | 0.0 | 0.0 | false | 0.0 | false | 0.0 | false | https://w3id.org/pko#ProcedureExecution | Lockout of conveyor 3, day shift | Lockout of conveyor 3, day shift | Day | Gauge read above zero once after the pneumatic bleed; re-bled and verified. | Rollers replaced; zero energy verified twice. | 1 | 0 | false | — | plant-north | — | — | 0 | false | false | false | 1 | false | acme-plant | — | — | — | — |
+
+_ƒ marks a computed column._
+
+</details>
 
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
@@ -1590,6 +2039,19 @@ _Example data is not shown: the formula simulator failed to run: timed out. No v
 | Is Blocked by Observed Cue | True when the incomplete cue observation count is greater than 0. | _A warning sign that means 'not finished' was seen on this step execution, so the normal next step must not be offered; only a fallback is._ |
 | Is Blocked by Failed Precondition | True when the failed precondition count is greater than 0. | _A check on this step recorded that a precondition did not hold. The step may not be marked done; only a fallback is offered, exactly as for an observed warning sign._ |
 
+<details open>
+<summary>Example data</summary>
+
+| Name ƒ | Execution Status | Started At | Ended At | Verification Result | Deviation | Actual Duration Minutes ƒ | Expected Duration Minutes ƒ | Is Late ƒ | Blocking Unmet Count ƒ | Blocking Unmet Count Safe ƒ | Proceeded Past Blocking Control ƒ | Expected Blocking Count ƒ | Evaluated Blocking Count ƒ | Unevaluated Blocking Count ƒ | Has Unevaluated Blocking Control ƒ | Stale Authoritative Source Count ƒ | Ran on Stale Authoritative Source ƒ | Has Deviation Note ƒ | Is Late and Unexplained ƒ | Available Exception Count for Step ƒ | Had Uninvoked Exception Available ƒ | Expected Verification Count ƒ | Performed Verification Count ƒ | Skipped Verification Count ƒ | Has Skipped Verification ƒ | Claims Pass Without Evidence ƒ | Step is Preparation ƒ | Step is Approval ƒ | Preparer Agent Key ƒ | Approver Agent Key ƒ | Prepared by This Agent Count ƒ | Violates Separation of Duties ƒ | Required Role for Step ƒ | Executor Role Key ƒ | Executor Authority Count ƒ | Executor Held Required Role ƒ | Is Unauthorized Approval ƒ | Completed Execution Key ƒ | Control Breach Execution Key ƒ | Late Execution Key ƒ | Executor Agent Kind ƒ | Executor is Human ƒ | Step Requires Human Confirmation ƒ | Non Human Ran Human Step ƒ | Non Human Approval ƒ | Unevaluated Blocking Execution Key ƒ | Separation Violation Execution Key ƒ | Self Witnessed Verification Count ƒ | Unbacked Verification Count ƒ | Approval Rests on Self Attestation ƒ | Exception Invocation Count ƒ | Ran Under Exception ƒ | Is Completed ƒ | Is Verification Passed ƒ | Is Legal Review Step ƒ | Cleared Legal Review Key ƒ | Assigned Role ƒ | Role Current Agent ƒ | Executor is Designated Agent ƒ | Inputs Were Fresh At Run ƒ | Ran on Stale Inputs ƒ | Unresolved Issue Count ƒ | Has Deviation ƒ | Is Clean ƒ | Procedure Execution When Unclean ƒ | Evaluated Requirement Count ƒ | Required Blocking Count ƒ | Has Unevaluated Blocking Requirement ƒ | Executing Agent Kind ƒ | Was Executed by Software ƒ | Step is Software Assigned ƒ | Software Did Human Work ƒ | Is Approval Execution ƒ | Is Verified ƒ | Unconfirmed Non Human Decision Count ƒ | Requires Human Confirmation ƒ | Human Confirmation Missing ƒ | Drafted From Unusable Source ƒ | Inputs Were Usable ƒ | Software Execution Step Key ƒ | Step Control Kind ƒ | Unfalsified Clearance Count ƒ | All Clearances are Unfalsified ƒ | Stale At Run Count ƒ | Was Stale When I Ran It ƒ | Staleness Answer is Tense Dependent ƒ | Has Any Declared Check ƒ | Performed Check Count ƒ | Declared Check Count ƒ | Is Unchecked by Design ƒ | Is Vacuously Clean ƒ | Is Substantively Clean ƒ | Vacuously Clean Execution Key ƒ | Uncorroborated Pass Count ƒ | Evidence Position is Weak ƒ | Preparation Execution Key ƒ | Approval Execution Key ƒ | Has Governing Instrument ƒ | Has Approved Change Coverage ƒ | Version of Step ƒ | Is Ungoverned Divergence ƒ | Ungoverned Divergence Execution Key ƒ | Self Attested Approval Execution Key ƒ | Semantic Type Iri | Description | Previous Executed Step ƒ | Specified Transition From Previous Count ƒ | Is Out of Specified Order ƒ | Execution Version ƒ | Executes Step of Other Version ƒ | Repetition Count ƒ | Step Max Repetitions ƒ | Exceeds Max Repetitions ƒ | Lacks Required Confirmation ƒ | Failed Precondition Count ƒ | Violated Invariant Count ƒ | Proceeded Despite Failed Precondition ƒ | Unescalated Danger Cue Count ƒ | Ignored Danger Cue ƒ | Used Entity Count ƒ | Generated Entity Count ƒ | Step Input Variable Count ƒ | Ran Without Declared Inputs ƒ | Step Prerequisite ƒ | Completed Prerequisite Run Count ƒ | Ran Before Prerequisite Completed ƒ | Deviation Execution Key ƒ | Broke Invariant ƒ | Is Blocked by Incomplete Prerequisite ƒ | Owner Organization ƒ | Incomplete Cue Observation Count ƒ | Is Blocked by Observed Cue ƒ | Is Blocked by Failed Precondition ƒ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| exec-close-2026-q2 / close-01 | Completed | 2026-06-30T17:00:00-05:00 | 2026-06-30T17:04:00-05:00 | PASS | — | 4 | 5 | false | 0.0 | 0.0 | false | 1.0 | 1.0 | 0.0 | false | 0.0 | false | false | false | 0.0 | false | 1.0 | 1.0 | 0.0 | false | false | false | false | — | — | 68.0 | false | close-automation | close-pipeline\|close-automation | 1.0 | true | false | exec-close-2026-q2 | — | — | AutomatedPipeline | false | false | false | false | — | — | 0.0 | 0.0 | false | 0.0 | false | true | true | false | — | close-automation | close-pipeline | true | true | false | 0.0 | false | true | — | 1.0 | 1 | false | AutomatedPipeline | true | true | false | false | true | 0.0 | false | false | false | true | close-01 | Extraction | 1.0 | true | 0.0 | false | false | true | 2.0 | 2.0 | false | false | true | — | 0.0 | false | — | — | true | true | close-v1.1.0 | false | — | — | https://w3id.org/pko#StepExecution | — | — | 0 | false | close-v1.1.0 | false | 1 | — | false | false | 0 | 0 | false | 0 | false | 0 | 0 | 0 | false | — | 0 | false | — | false | false | acme-finance | 0 | false | false |
+| exec-close-2026-q2 / close-02 | Completed | 2026-06-30T17:04:00-05:00 | 2026-06-30T17:18:00-05:00 | WARN | One source feed was 17 minutes old; controller approved rerun. | 14 | 10 | true | 0.0 | 0.0 | false | 0.0 | 0.0 | 0.0 | false | 1.0 | true | true | false | 1.0 | false | 1.0 | 1.0 | 0.0 | false | false | false | false | — | — | 68.0 | false | close-automation | close-pipeline\|close-automation | 1.0 | true | false | exec-close-2026-q2 | — | exec-close-2026-q2 | AutomatedPipeline | false | false | false | false | — | — | 1.0 | 0.0 | false | 1.0 | true | true | false | false | — | close-automation | close-pipeline | true | false | true | 0.0 | true | false | exec-close-2026-q2 | 0.0 | 0 | false | AutomatedPipeline | true | true | false | false | true | 0.0 | false | false | true | false | close-02 | Extraction | 0.0 | false | 0.0 | false | true | true | 1.0 | 1.0 | false | false | false | — | 0.0 | false | — | — | true | true | close-v1.1.0 | false | — | — | https://w3id.org/pko#StepExecution | — | — | 0 | false | close-v1.1.0 | false | 1 | — | false | false | 0 | 0 | false | 0 | false | 0 | 0 | 0 | false | — | 0 | false | exec-close-2026-q2 | false | false | acme-finance | 0 | false | false |
+| exec-close-2026-q2 / close-03 | Completed | 2026-06-30T17:18:00-05:00 | 2026-07-01T12:15:00-05:00 | PASS | — | 1137 | 120 | true | 1.0 | 1.0 | true | 2.0 | 2.0 | 0.0 | false | 0.0 | false | false | true | 0.0 | false | 1.0 | 1.0 | 0.0 | false | false | true | false | exec-close-2026-q2\|maria-chen | — | 68.0 | false | finance-analyst | maria-chen\|finance-analyst | 1.0 | true | false | exec-close-2026-q2 | exec-close-2026-q2 | exec-close-2026-q2 | Human | true | false | false | false | — | — | 1.0 | 1.0 | false | 0.0 | false | true | true | false | — | finance-analyst | maria-chen | true | true | false | 0.0 | false | false | exec-close-2026-q2 | 2.0 | 2 | false | Human | false | false | false | false | true | 0.0 | false | false | false | true | — | Preparation | 1.0 | false | 0.0 | false | false | true | 3.0 | 3.0 | false | false | false | — | 1.0 | true | exec-close-2026-q2 | — | true | true | close-v1.1.0 | false | — | — | https://w3id.org/pko#StepExecution | — | — | 0 | false | close-v1.1.0 | false | 1 | — | false | false | 0 | 0 | false | 0 | false | 0 | 0 | 0 | false | — | 0 | false | — | false | false | acme-finance | 0 | false | false |
+
+_ƒ marks a computed column._
+
+</details>
+
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
 | **Requirement Satisfaction** | Execution-time evaluations of requirements. Maps to pko:RequirementSatisfaction, refersToRequirement, and hasRequirementSatisfactionLevel. | — |
@@ -1639,6 +2101,19 @@ _Example data is not shown: the formula simulator failed to run: timed out. No v
 | Post Attestation Score Execution Key | Determined by priority: the parent procedure execution if the was scored after attestation flag is set; in all other cases, an empty string. | _Echoes the parent execution id when this control was scored after signature._ |
 | Semantic Type Iri | A defined attribute. | _Exact PKO class IRI._ |
 
+<details open>
+<summary>Example data</summary>
+
+| Name ƒ | Satisfaction Level | Evidence | Evaluated At | Requirement is Blocking ƒ | Is Fully Satisfied ƒ | Is Blocking and Unmet ƒ | Blocking Unmet Step Key ƒ | Blocking Satisfaction Step Key ƒ | Negative Outcome Requirement Key ƒ | Evaluator Agent Kind ƒ | Non Human Evaluated Human Control ƒ | Requirement Has Computed Witness ƒ | Is Asserted Only ƒ | Asserted Only Execution Key ƒ | Parent Procedure Execution ƒ | Step Execution When Scored ƒ | Is Human Evaluated ƒ | Requirement is Approval Type ƒ | Is Invalid Approval ƒ | Procedure Execution of Satisfaction ƒ | Run When Invalid Approval ƒ | Requirement is Unfalsified ƒ | Is Clearance by Unfalsified Control ƒ | Unfalsified Clearance Step Key ƒ | Spec Step of Execution ƒ | Binding Key ƒ | Scored Step Executor Agent ƒ | Evaluator is Step Executor ƒ | Run Owner Agent ƒ | Evaluator Owns the Run ƒ | Is Interested Party Assertion ƒ | Has Written Evidence ƒ | Is Bare Assertion ƒ | Interested Assertion Execution Key ƒ | Is Computedly Witnessed ƒ | Computed Witness Execution Key ƒ | Step Executor Agent ƒ | Was Scored After Attestation ƒ | Attestation Instant for Run ƒ | Post Attestation Score Execution Key ƒ | Semantic Type Iri |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| req-close-cutoff / Satisfied | Satisfied | ERP lock event verified. | 2026-07-19T10:00:00-05:00 | true | true | false | — | se-close01 | — | Human | false | true | false | — | exec-close-2026-q2 | se-close01 | true | Control | false | exec-close-2026-q2 | — | true | true | se-close01 | close-01 | — | close-pipeline | false | devon-okafor | true | false | true | false | — | true | exec-close-2026-q2 | close-pipeline | false | — | — | https://w3id.org/pko#RequirementSatisfaction |
+| req-close-balance / Satisfied | Satisfied | No unexplained material balance remained. | 2026-07-19T10:00:00-05:00 | true | true | false | — | se-close03 | — | Human | false | true | false | — | exec-close-2026-q2 | se-close03 | true | Verification | false | exec-close-2026-q2 | — | true | true | se-close03 | close-03 | — | maria-chen | false | devon-okafor | true | false | true | false | — | true | exec-close-2026-q2 | maria-chen | false | — | — | https://w3id.org/pko#RequirementSatisfaction |
+| req-close-separation / Satisfied | Satisfied | Preparer and reviewer were different agents. | 2026-07-19T10:00:00-05:00 | true | true | false | — | se-close05 | — | Human | false | true | false | — | exec-close-2026-q2 | se-close05 | true | Governance | false | exec-close-2026-q2 | — | true | true | se-close05 | close-05 | — | devon-okafor | false | devon-okafor | false | false | true | false | — | true | exec-close-2026-q2 | devon-okafor | false | — | — | https://w3id.org/pko#RequirementSatisfaction |
+
+_ƒ marks a computed column._
+
+</details>
+
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
 | **Error** | Reusable error definitions encountered during execution. Maps to pko:Error, errorCode, and errorCause. | — |
@@ -1651,6 +2126,19 @@ _Example data is not shown: the formula simulator failed to run: timed out. No v
 | Remedy Step Count | The number of steps related to the error. | _Steps that remedy this error._ |
 | Occurrence Count | The number of issue occurrences related to the error. | _Times the error was encountered._ |
 | Has No Remedy Step | True when all of the following hold: the occurrence count is greater than 0 and the remedy step count is 0. | _TRUE when an error has been encountered and no step of any procedure remedies it._ |
+
+<details open>
+<summary>Example data</summary>
+
+| Name ƒ | Label | Error Code | Error Cause | Semantic Type Iri | Description | Remedy Step Count ƒ | Occurrence Count ƒ | Has No Remedy Step ƒ |
+|---|---|---|---|---|---|---|---|---|
+| FEED-STALE - Source feed timestamp too old | Source feed timestamp too old | FEED-STALE | Source integration lag or daylight-saving timestamp normalization issue. | https://w3id.org/pko#Error | — | 0 | 1 | true |
+| SMS-429 - SMS provider throttled requests | SMS provider throttled requests | SMS-429 | Provider rate limit or temporary carrier congestion. | https://w3id.org/pko#Error | — | 0 | 1 | true |
+| LOTO-RE - Residual stored energy | Residual stored energy | LOTO-RE | An accumulator or line was not bled. | https://w3id.org/pko#Error | Energy remained after isolation. | 1 | 1 | false |
+
+_ƒ marks a computed column._
+
+</details>
 
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
@@ -1675,6 +2163,19 @@ _Example data is not shown: the formula simulator failed to run: timed out. No v
 | Is Failure Without Landed Redesign | True when at least one of the following holds: the redesign change request is blank or the redesign implemented at is blank. | _TRUE when a recorded failure has no redesign, or its redesign never landed._ |
 | Improvement Cycle Path | Determined by priority: an empty string if the redesign change request is blank; in all other cases, “Observed at ”, followed by the executed step, followed by “ by ”, followed by the encountered by agent, followed by “; recorded as ”, followed by the error, followed by “ (”, followed by the issue cause, followed by “); redesigned by ”, followed by the redesign change request. | _Failure observed, how it was recorded, and the redesign that followed._ |
 
+<details open>
+<summary>Example data</summary>
+
+| Name ƒ | Occurred At | Issue Cause | Issue Solution | Status | Is Unresolved ƒ | Step Execution When Unresolved ƒ | Semantic Type Iri | Executed Step ƒ | Failed Condition Count on Run ƒ | Coincided With Failed Condition ƒ | Has No Recorded Solution ƒ | Redesign Implemented At ƒ | Is Failure Without Landed Redesign ƒ | Improvement Cycle Path ƒ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| err-feed-stale @ 2026-06-30T22:12:00+00:00 | 2026-06-30T17:12:00-05:00 | One feed was 17 minutes old. | Reran extraction after source timestamp normalized; added explicit timestamp knowledge fragment. | Resolved | false | — | https://w3id.org/pko#IssueOccurrence | close-02 | 0 | false | false | — | true | — |
+| err-sms-throttle @ 2026-07-19T14:30:00+00:00 | 2026-07-19T09:30:00-05:00 | Synthetic channel test observed provider throttling. | Queue with exponential backoff and preserve recipient-local quiet-hours constraint. | Monitoring | true | se-policy04 | https://w3id.org/pko#IssueOccurrence | policy-04 | 0 | false | false | — | true | — |
+| err-residual-energy @ 2026-07-10T06:40:00+00:00 | 2026-07-10T01:40:00-05:00 | The press accumulator was never bled. | Stopped work, escalated, bled the accumulator and re-verified. | Resolved | false | — | https://w3id.org/pko#IssueOccurrence | loto-07 | 1 | true | false | 2026-07-13T09:00:00-05:00 | false | Observed at loto-07 by ken-watanabe; recorded as err-residual-energy (The press accumulator was never bled.); redesigned by cr13-loto2-accumulator-bleed |
+
+_ƒ marks a computed column._
+
+</details>
+
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
 | **User Question** | Questions asked by agents during execution. Maps to pko:UserQuestionOccurrence, questionByUser, wasAskedBy, and isQuestionAddressedBy. | — |
@@ -1688,6 +2189,19 @@ _Example data is not shown: the formula simulator failed to run: timed out. No v
 | Status | A defined attribute. | _Open, Answered, Escalated, or Closed._ |
 | Semantic Type Iri | A defined attribute. | _Exact PKO class IRI._ |
 | Is Unaddressed Question | True when all of the following hold: the addressed by resource is blank and the resolved by faq is blank. | _TRUE when a question asked during execution has no resource or FAQ addressing it._ |
+
+<details open>
+<summary>Example data</summary>
+
+| Name ƒ | Asked At | Question Text | Status | Semantic Type Iri | Is Unaddressed Question ƒ |
+|---|---|---|---|---|---|
+| Why did the FX variance appear only after the cutover? | 2026-07-01T13:10:00-05:00 | Why did the FX variance appear only after the cutover? | Answered | https://w3id.org/pko#UserQuestionOccurrence | false |
+| Can the drafting AI add a new legal exception if it seems reasonable? | 2026-07-18T13:20:00-05:00 | Can the drafting AI add a new legal exception if it seems reasonable? | Answered | https://w3id.org/pko#UserQuestionOccurrence | false |
+| The gauge flickers just above zero. Is that zero? | 2026-07-14T10:30:00-05:00 | The gauge flickers just above zero. Is that zero? | Answered | https://w3id.org/pko#UserQuestionOccurrence | false |
+
+_ƒ marks a computed column._
+
+</details>
 
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
@@ -1707,6 +2221,19 @@ _Example data is not shown: the formula simulator failed to run: timed out. No v
 | Collection Follow Up Count | The number of collected source materials related to the user feedback. | _Collected materials this feedback prompted._ |
 | Is Tacit Signal Not Fed Into Collection | True when all of the following hold: the reveals tacit knowledge flag is set and the collection follow up count is 0. | _TRUE when feedback that surfaces tacit know-how prompted no collection._ |
 
+<details open>
+<summary>Example data</summary>
+
+| Name ƒ | Provided At | Feedback Text | Disposition | Change Request Key | Semantic Type Iri | Feedback on Procedure | Feedback on Execution | Is Unactioned Procedure Critique ƒ | Reveals Tacit Knowledge | Collection Follow Up Count ƒ | Is Tacit Signal Not Fed Into Collection ƒ |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| Accepted: The feed timestamp check should be a required precondition,  | 2026-07-02T16:30:00-05:00 | The feed timestamp check should be a required precondition, not a troubleshooting note. | Accepted | cr-close-timestamp | https://w3id.org/pko#UserFeedbackOccurrence | — | — | false | — | 0 | false |
+| UnderReview: Add a secondary path for employees whose carrier reports a d | 2026-07-19T10:30:00-05:00 | Add a secondary path for employees whose carrier reports a delayed delivery receipt. | UnderReview | cr-policy-delivery | https://w3id.org/pko#UserFeedbackOccurrence | — | — | false | — | 0 | false |
+| UnderReview: Press-7 map is missing the accumulator; night shift has no s | 2026-07-10T05:00:00-05:00 | Press-7 map is missing the accumulator; night shift has no second verifier. | UnderReview | — | https://w3id.org/pko#UserFeedbackOccurrence | The press-7 isolation map does not show the accumulator. | Nobody was available on nights to verify zero energy. | true | — | 0 | false |
+
+_ƒ marks a computed column._
+
+</details>
+
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
 | **Stewardship Assignment** | Separates ongoing stewardship from authority to approve semantic commitments. Explicit ERB-PKO governance extension. | — |
@@ -1723,6 +2250,18 @@ _Example data is not shown: the formula simulator failed to run: timed out. No v
 | As of Instant | Taken from the linked evaluation context. | _The evaluation instant this row's time-dependent witnesses are judged against._ |
 | Is Current Assignment | True when all of the following hold: the valid from is at most the as of instant and at least one of the following holds: the valid to is blank or the valid to is greater than the as of instant. | _TRUE when this stewardship assignment is in force right now._ |
 | Semantic Type Iri | A defined attribute. | _Extension class IRI._ |
+
+<details open>
+<summary>Example data</summary>
+
+| Name ƒ | Valid From | Valid to | Review Cadence Days | Count of Review Events ƒ | Has Ever Been Reviewed ƒ | As of Instant ƒ | Is Current Assignment ƒ | Semantic Type Iri |
+|---|---|---|---|---|---|---|---|---|
+| close-v1.1.0 / steward=process-steward | 2026-04-15T09:00:00-05:00 | — | 90 | 2 | true | 2026-07-19T13:00:00-05:00 | true | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#StewardshipAssignment |
+| policy-v1.0.0 / steward=process-steward | 2026-06-01T09:00:00-05:00 | — | 60 | 1 | true | 2026-07-19T13:00:00-05:00 | true | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#StewardshipAssignment |
+
+_ƒ marks a computed column._
+
+</details>
 
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
@@ -1773,6 +2312,19 @@ _Example data is not shown: the formula simulator failed to run: timed out. No v
 | Semantic Type Iri | A defined attribute. | _Extension class IRI._ |
 | Owner Organization | Taken from the linked procedure version. | _The organization that owns the procedure this row belongs to, one hop at a time from Procedures.OwnerOrganization. A row policy compares it to the caller's organization, so a plant sign-in never sees the finance close._ |
 
+<details open>
+<summary>Example data</summary>
+
+| Name ƒ | Title | Change Kind | Status | Requested At | Decided At | Impact Assessment | Is Open ƒ | Open Change Version Key ƒ | Is Decided ƒ | As of Instant ƒ | Days Pending ƒ | Is Still Pending ƒ | Is Stalled ƒ | Authority Agent ƒ | Requester is Authority ƒ | Awaits Authority Decision ƒ | Authority Role Label ƒ | Touches Live Version ƒ | Is Live Decision Backlog ƒ | Blocks an Open Gap ƒ | Implemented At | Backlog Version Key ƒ | Is My Pending Decision ƒ | Is My Blocking Backlog ƒ | Is My Overdue Backlog ƒ | Is Implemented ƒ | Is My Decided Request ƒ | Is My Decided But Unlanded ƒ | Decision Latency Days ƒ | Implementation Latency Days ƒ | Delay is Downstream of Me ƒ | Unlanded Version Key ƒ | Is Approved Not Implemented ƒ | Days Since Approval ƒ | Is Stalled Implementation ƒ | Stalled Implementation Version Key ƒ | Approved Version Key ƒ | Is Approved Decision ƒ | Semantic Type Iri | Owner Organization ƒ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Add source timestamp as blocking verification | Add source timestamp as blocking verification | Defect | Approved | 2026-07-02T16:30:00-05:00 | 2026-07-03T11:00:00-05:00 | Adds requirement and verification; no breaking class change. | false | — | true | 2026-07-19T13:00:00-05:00 | 1 | false | false | priya-raman | false | false | Procedural Knowledge Authority | true | false | false | 2026-07-03T15:00:00-05:00 | — | false | false | false | true | false | false | 1 | 0 | false | — | false | 16 | false | — | close-v1.1.0 | true | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#ChangeRequest | acme-finance |
+| Add secondary delivery receipt reconciliation | Add secondary delivery receipt reconciliation | Enhancement | UnderReview | 2026-07-19T10:30:00-05:00 | — | May add a step or fallback transition and operational binding. | true | policy-v1.0.0 | false | 2026-07-19T13:00:00-05:00 | 0 | true | false | elena-garcia | false | true | People Policy Owner | true | true | true | — | policy-v1.0.0 | true | true | false | false | false | false | 0 | 0 | false | — | false | 0 | false | — | — | false | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#ChangeRequest | acme-people |
+| Tap the gauge glass before a zero-energy reading | Tap the gauge glass before a zero-energy reading | Clarification | UnderReview | 2026-07-16T09:00:00-05:00 | — | Adds a cue to step 06; no structural change. | true | loto-v2.0.0 | false | 2026-07-19T13:00:00-05:00 | 3 | true | false | lin-zhao | true | true | Plant Safety Officer | true | true | false | — | loto-v2.0.0 | false | false | false | false | false | false | 0 | 0 | false | — | false | 0 | false | — | — | false | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#ChangeRequest | acme-plant |
+
+_ƒ marks a computed column._
+
+</details>
+
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
 | **Review Event** | Periodic governance reviews that test competency coverage, staleness, and semantic integrity. Explicit ERB-PKO extension represented as prov:Activity. | — |
@@ -1798,6 +2350,19 @@ _Example data is not shown: the formula simulator failed to run: timed out. No v
 | Version Modified At | Taken from the linked procedure version. | _Last-modified date of the reviewed version._ |
 | Review Did Not Refresh Modified | True when all of the following hold: the version modified at has a value and the reviewed at is greater than the version modified at. | _TRUE when a review happened after the version's last-modified date, so the review never refreshed it._ |
 
+<details open>
+<summary>Example data</summary>
+
+| Name ƒ | Review Kind | Reviewed At | Outcome | Next Review Due | As of Instant ƒ | Is Overdue ƒ | Overdue Version Key ƒ | Promised Cadence Days ƒ | Days Since Reviewed ƒ | Exceeds Promised Cadence ƒ | Cadence Drift Days ƒ | Promise and Behavior Disagree ƒ | Cadence Breach Version Key ƒ | Semantic Type Iri | Version Modified At ƒ | Review Did Not Refresh Modified ƒ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| close-v1.1.0 / QuarterlySemanticReview | QuarterlySemanticReview | 2026-03-20T16:00:00-05:00 | Passed | 2026-06-18T16:00:00-05:00 | 2026-07-19T13:00:00-05:00 | true | close-v1.1.0 | 90 | 121 | true | 31 | false | close-v1.1.0 | https://w3id.org/pko#ReviewEvent | 2026-07-02T15:00:00-05:00 | false |
+| close-v1.1.0 / QuarterlySemanticReview | QuarterlySemanticReview | 2026-07-02T16:00:00-05:00 | PassedWithChange | 2026-09-30T16:00:00-05:00 | 2026-07-19T13:00:00-05:00 | false | — | 90 | 17 | false | -73 | false | — | http://www.w3.org/ns/prov#Activity | 2026-07-02T15:00:00-05:00 | true |
+| policy-v1.0.0 / PreLaunchReview | PreLaunchReview | 2026-07-18T16:00:00-05:00 | Passed | 2026-09-16T16:00:00-05:00 | 2026-07-19T13:00:00-05:00 | false | — | 60 | 1 | false | -59 | false | — | http://www.w3.org/ns/prov#Activity | 2026-07-18T16:30:00-05:00 | false |
+
+_ƒ marks a computed column._
+
+</details>
+
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
 | **Learning Activity** | Learning, retrospective, tabletop, and onboarding activities that convert execution experience into maintained knowledge. Explicit ERB-PKO extension represented as prov:Activity. | — |
@@ -1810,6 +2375,18 @@ _Example data is not shown: the formula simulator failed to run: timed out. No v
 | Outcome | A defined attribute. | _Knowledge or competence produced._ |
 | Evidence Resource | A defined attribute. | _Evidence or material produced._ |
 | Semantic Type Iri | A defined attribute. | _Class IRI used in projection._ |
+
+<details open>
+<summary>Example data</summary>
+
+| Name ƒ | Activity Kind | Occurred At | Outcome | Semantic Type Iri |
+|---|---|---|---|---|
+| Retrospective / 2026-07-02T20:30:00+00:00 | Retrospective | 2026-07-02T15:30:00-05:00 | Captured feed timestamp failure mode and updated the rulebook. | http://www.w3.org/ns/prov#Activity |
+| TabletopExercise / 2026-07-15T18:00:00+00:00 | TabletopExercise | 2026-07-15T13:00:00-05:00 | Tested consent, quiet-hours, and unreachable-recipient exceptions. | http://www.w3.org/ns/prov#Activity |
+
+_ƒ marks a computed column._
+
+</details>
 
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
@@ -1836,6 +2413,19 @@ _Example data is not shown: the formula simulator failed to run: timed out. No v
 | Step When Unusable | Determined by priority: an empty string if the usable for drafting flag is set; in all other cases, the step. | _Echoes the step id when this binding is NOT usable for drafting, blank otherwise._ |
 | Semantic Type Iri | A defined attribute. | _Extension class IRI._ |
 
+<details open>
+<summary>Example data</summary>
+
+| Name ƒ | Access Mode | Record or Schema Key | Last Observed At | Freshness Sla Minutes | Is Authoritative | As of Instant ƒ | Age Minutes ƒ | Is Fresh ƒ | Stale Binding Step Key ƒ | Authoritative Stale Step Key ƒ | Is Stale and Authoritative ƒ | Step When Stale ƒ | Resource is Approved ƒ | Is Usable for Drafting ƒ | Step When Unusable ƒ | Semantic Type Iri |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| close-02 / GeneralLedger.TrialBalance | Read | GeneralLedger.TrialBalance | 2026-07-19T12:43:00-05:00 | 15 | true | 2026-07-19T13:00:00-05:00 | 17 | false | close-02 | close-02 | true | close-02 | false | false | close-02 | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#OperationalBinding |
+| policy-01 / HR.ChangeTicket | ReadWrite | HR.ChangeTicket | 2026-07-19T11:50:00-05:00 | 30 | true | 2026-07-19T13:00:00-05:00 | 70 | false | policy-01 | policy-01 | true | policy-01 | false | false | policy-01 | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#OperationalBinding |
+| policy-07 / HR.CommunicationConsent | Read | HR.CommunicationConsent | 2026-07-19T11:45:00-05:00 | 15 | true | 2026-07-19T13:00:00-05:00 | 75 | false | policy-07 | policy-07 | true | policy-07 | false | false | policy-07 | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#OperationalBinding |
+
+_ƒ marks a computed column._
+
+</details>
+
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
 | **Communication Policy** | Channel-specific communication policy projected from the same canonical procedure. Uses ODRL-style policy semantics plus ERB-PKO channel constraints. | — |
@@ -1860,6 +2450,18 @@ _Example data is not shown: the formula simulator failed to run: timed out. No v
 | Required Opt Out Phrase | A defined attribute. | _The exact opt-out phrase every message on this channel must contain. Seeded 'Reply STOP' for comm-sms-policy, empty string for comm-email-policy._ |
 | Is Active Policy | True when the status is “Active”. | _TRUE only when this channel policy is in Active status._ |
 | Semantic Type Iri | A defined attribute. | _ODRL Policy class IRI._ |
+
+<details open>
+<summary>Example data</summary>
+
+| Name ƒ | Channel | Audience Rule | Consent Required | Quiet Hours Start | Quiet Hours End | Max Message Length | Max Segments | Retention Days | Required Content | Authority Statement | Status | Consent Violation Count ƒ | Quiet Hours Start Hour | Quiet Hours End Hour | Quiet Hours Violation Count ƒ | Required Opt Out Phrase | Is Active Policy ƒ | Semantic Type Iri |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Email policy / policy-v1.0.0 | Email | All affected employees with a valid corporate email | false | 00:00 | 00:00 | 100000 | 1 | 2555 | Full policy context, effective date, action required, alternate contact | Email is the complete official notification record. | Active | 0.0 | 0 | 0 | 0.0 | — | true | http://www.w3.org/ns/odrl/2/Policy |
+| SMS policy / policy-v1.0.0 | SMS | Affected employees with active SMS consent | true | 20:00 | 08:00 | 160 | 3 | 2555 | Short notice, secure link, approved opt-out text | SMS is a supplemental notice; the linked email/policy is authoritative. | Active | 0.0 | 20 | 8 | 1.0 | Reply STOP to opt out | true | http://www.w3.org/ns/odrl/2/Policy |
+
+_ƒ marks a computed column._
+
+</details>
 
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
@@ -1890,6 +2492,18 @@ _Example data is not shown: the formula simulator failed to run: timed out. No v
 | Last Approval At | The decided at of the message template's last valid approval. | _When this template's currently-governing approval was decided._ |
 | Semantic Type Iri | A defined attribute. | _Resource class IRI._ |
 
+<details open>
+<summary>Example data</summary>
+
+| Name ƒ | Subject Template | Body Template | Locale | Status | Policy Max Message Length ƒ | Policy Max Segments ƒ | Body Template Length ƒ | Is Template Over Length ƒ | Valid Approval Count ƒ | Has Valid Approval ƒ | Is Claiming Unbacked Approval ƒ | Current Body Hash | Last Approved Body Hash ƒ | Last Valid Approval | Has Body Drifted ƒ | Is Sendable Under Approval ƒ | Drifted Send Count ƒ | Unanswered Delivery Count ƒ | Transmitted Delivery Count ƒ | Template Draws No Response ƒ | Last Approval At ƒ | Semantic Type Iri |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| comm-email-policy / en-US | Remote-work policy update effective {{EffectiveDate}} | A workforce policy affecting your work has changed. Review the complete policy at {{PolicyUrl}}. Required action: {{RequiredAction}}. Questions: {{ContactAddress}}. | en-US | Approved | 100000 | 1 | 164 | false | 1.0 | true | false | h-email-v1 | h-email-v1 | tap-email-001 | false | true | 0.0 | 1.0 | 2.0 | false | 2026-07-17T11:00:00-05:00 | http://www.w3.org/ns/dcat#Resource |
+| comm-sms-policy / en-US | — | ACME policy update effective {{EffectiveDate}}. Review: {{ShortUrl}}. Reply STOP to opt out of SMS; email notices continue. | en-US | Approved | 160 | 3 | 123 | false | 1.0 | true | false | h-sms-v1 | h-sms-v1 | tap-sms-001 | false | true | 0.0 | 2.0 | 2.0 | true | 2026-07-19T10:00:00-05:00 | http://www.w3.org/ns/dcat#Resource |
+
+_ƒ marks a computed column._
+
+</details>
+
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
 | **Semantic Mapping** | Machine-readable alignment from ERB table/field paths to exact PKO or reused ontology terms. Extension mappings are never presented as native PKO. | — |
@@ -1904,6 +2518,19 @@ _Example data is not shown: the formula simulator failed to run: timed out. No v
 | Available Standard Iri | A defined attribute. | _A term in a reused standard that already means what this extension term means._ |
 | Reinvents Standard Term | True when all of the following hold: the mapping relation is “extension” and the available standard iri has a value. | _TRUE when an extension term was minted although a reused standard already has one._ |
 | Is Non Resolvable Term Iri | True when at least one of the following holds: the first 4 character(s) of the target iri is not “http” or all of the following hold: the ontology profile has a value and the profile namespace dereferences is false. | _The term cannot be looked up: either its IRI is not an HTTP URI, or the namespace it lives in did not answer when it was last fetched. Measured, not inferred from the IRI's spelling._ |
+
+<details open>
+<summary>Example data</summary>
+
+| Name ƒ | Source Path | Mapping Kind | Target Iri | Mapping Relation | Profile Namespace Dereferences ƒ | Notes | Available Standard Iri | Reinvents Standard Term ƒ | Is Non Resolvable Term Iri ƒ |
+|---|---|---|---|---|---|---|---|---|---|
+| Procedures -> https://w3id.org/pko#Procedure | Procedures | class | https://w3id.org/pko#Procedure | exact | false | Abstract procedure. | — | false | true |
+| ProcedureVersions -> https://w3id.org/pko#Procedure | ProcedureVersions | class | https://w3id.org/pko#Procedure | exact | false | Versioned procedure resources. | — | false | true |
+| ProcedureVersions.VersionNumber -> https://w3id.org/pko#versionNumber | ProcedureVersions.VersionNumber | datatypeProperty | https://w3id.org/pko#versionNumber | exact | false | PKO version number. | — | false | true |
+
+_ƒ marks a computed column._
+
+</details>
 
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
@@ -1921,6 +2548,19 @@ _Example data is not shown: the formula simulator failed to run: timed out. No v
 | Witnessed After | A defined attribute. | _Fields invented for a role question after this loop completed._ |
 | Semantic Type Iri | A defined attribute. | _Extension class IRI._ |
 
+<details open>
+<summary>Example data</summary>
+
+| Name ƒ | Loop Number | Title | Premise | Started At | Completed At | Question Count ƒ | Is Complete ƒ | Fields After | Derived After | Witnessed After | Semantic Type Iri |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| Loop 1: The founding questions | 1 | The founding questions | The model specified obligations precisely and witnessed their breach almost nowhere. Requirements, verifications, exceptions, and communication policies were all stated with real precision, and in each case the execution-side counterpart that would catch a violation was missing. Loop 1 asks each of the twelve named roles what it actually needs to know, and invents the atomic predicates required to answer. | 2026-07-19T17:00:00-05:00 | 2026-07-19T19:30:00-05:00 | 60.0 | true | 1096 | 559 | 462 | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#WitnessLoop |
+| Loop 2: Questions only loop 1 made askable | 2 | Questions only loop 1 made askable | Loop 1 established WHAT can go wrong: a blocking control unmet, a verification skipped, a send refused, a claim whose source has left. Loop 2 asks the questions that only exist once those columns do — about the QUALITY of the assurance rather than its presence. Three examples that had no expressible form before loop 1 ran: only 4 of 13 requirements have any computed witness at all, so which controls are still trusted purely on assertion; verification_outcomes.is_self_witnessed reads 3/4, so how much of the evidence is the executor vouching for themselves; and send_intents.is_silently_dropped reads 4/7, a failure mode that could not be named until IsClearedToSend existed to refuse a send in the first place. Every loop-2 question records, in its own provenance, the loop-1 predicates that made it possible. | 2026-07-19T19:45:00-05:00 | 2026-07-19T20:30:00-05:00 | 45.0 | true | 1479 | 906 | 836 | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#WitnessLoop |
+| Loop 3: Loop 3: the three gaps the source articles named and the model didn't have | 3 | Loop 3: the three gaps the source articles named and the model didn't have | Comparing this rulebook against the four "Intentional Arrangement" Process Knowledge Management articles surfaced three concepts the essays argue for at length that had no table: process mining as an elicitation channel, controlled vocabulary/taxonomy, and the informal knowledge-broker network. Unlike loops 1-2, this loop is not a full 12-role sweep — it is exactly these three named gaps, each owned by the role that would actually ask the question. | — | — | 3.0 | false | 1771 | 1033 | 900 | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#WitnessLoop |
+
+_ƒ marks a computed column._
+
+</details>
+
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
 | **Role Question** | One row per question a named role wants answered. Every invented predicate in this rulebook traces back to one of these. | — |
@@ -1934,6 +2574,19 @@ _Example data is not shown: the formula simulator failed to run: timed out. No v
 | Is Answered | True when the predicate count is greater than 0. | _TRUE when at least one predicate exists to answer this question._ |
 | Witnessed Answer | A defined attribute. | _The current reading of this question's predicates, extracted from the substrate after the loop ran: which witness columns fire, on how many rows out of how many. Written by tools/extract_computed_answers.py from values Postgres computed — never recomputed in Python. This is what lets a later loop plan against materialized answers instead of imagined ones._ |
 | Semantic Type Iri | A defined attribute. | _Extension class IRI._ |
+
+<details open>
+<summary>Example data</summary>
+
+| Name ƒ | Question Text | Why It Matters | Answerable Before | Predicate Count ƒ | Is Answered ƒ | Witnessed Answer | Semantic Type Iri |
+|---|---|---|---|---|---|---|---|
+| finance-analyst: On the steps I personally executed, did any of them close ou | On the steps I personally executed, did any of them close out while a BLOCKING requirement was still not fully satisfied? | I executed se-close03 (Reconcile material accounts), which carries TWO blocking requirements via sr-c03a (req-close-balance) and sr-c03b (req-close-evidence). Today the model records SatisfactionLevel as free text and nothing compares it against IsBlocking. If I close a step with a PartiallySatisfied blocking control — exactly the shape sat-policy-legal is in right now — the package moves on and nobody is told. I want that to be a computed red flag on my own row before it becomes an audit finding on my name. | false | 7.0 | true | RequirementSatisfactions.IsBlockingAndUnmet=1/8; RequirementSatisfactions.IsFullySatisfied=7/8; RequirementSatisfactions.RequirementIsBlocking=8/8; StepExecutions.ProceededPastBlockingControl=1/70 | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#RoleQuestion |
+| finance-analyst: Which blocking requirements were attached to a step I ran bu | Which blocking requirements were attached to a step I ran but never got a satisfaction record at all — not satisfied, not unsatisfied, just never assessed? | This is the failure mode that scares me more than a recorded 'Unsatisfied'. sr-c03b binds req-close-evidence to close-03. I ran close-03 as se-close03. There is no RequirementSatisfactions row for that pairing. The model shows green because absence reads as silence, not as a gap. An unevaluated blocking control is indistinguishable from a passed one, and that is the exact thing SOX testing is designed to catch. | false | 8.0 | true | StepExecutions.HasUnevaluatedBlockingControl=13/70; StepRequirements.RequirementIsBlocking=18/18 | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#RoleQuestion |
+| finance-analyst: When I attested my reconciliation, was the underlying ledger | When I attested my reconciliation, was the underlying ledger data actually fresh — or was I certifying against a source that had already gone stale under its own SLA? | OperationalBindings.IsFresh already exists and works, but it is evaluated against NOW() and lives on a table nothing in the execution story reads. My step execution has no idea whether the resources it depended on were inside their freshness SLA. se-close02 already recorded a 17-minute feed against a 15-minute SLA and it took a human writing prose into a Deviation field to surface it. I want that connected structurally, because next time the prose might not get written. | false | 6.0 | true | StepExecutions.RanOnStaleAuthoritativeSource=2/70 | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#RoleQuestion |
+
+_ƒ marks a computed column._
+
+</details>
 
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
@@ -1956,6 +2609,19 @@ _Example data is not shown: the formula simulator failed to run: timed out. No v
 | Is Discriminating | True when the measured distinct value count is at least 2. | _TRUE when the field takes at least two distinct values over the seed data, so it can tell rows apart. An all-true or all-false witness states nothing._ |
 | Semantic Type Iri | A defined attribute. | _Extension class IRI._ |
 
+<details open>
+<summary>Example data</summary>
+
+| Name ƒ | Target Table | Field Name | Field Type | Datatype | Formula | Related to | Is Derived ƒ | Is Witness ƒ | Disagreeing Substrate Count ƒ | Is Substrate Contested ƒ | Measured Substantive Count | Measured Distinct Value Count | Has Measured Data ƒ | Is Discriminating ƒ | Semantic Type Iri |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| RulebookReleases.RulebookReleaseId | RulebookReleases | RulebookReleaseId | raw | string | — | — | false | false | 0.0 | false | 9 | 9 | true | true | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#RulebookField |
+| RulebookReleases.Name | RulebookReleases | Name | calculated | string | ={{RulebookVersion}} & " / PKO " & {{PkoCoreVersionIri}} | — | true | false | 0.0 | false | 9 | 9 | true | true | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#RulebookField |
+| RulebookReleases.RulebookVersion | RulebookReleases | RulebookVersion | raw | string | — | — | false | false | 0.0 | false | 9 | 9 | true | true | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#RulebookField |
+
+_ƒ marks a computed column._
+
+</details>
+
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
 | **Test Suite** | Groups of conformance checks. Rollups here are computed from TestCases, so the board's headline is itself a derived field. | — |
@@ -1966,6 +2632,19 @@ _Example data is not shown: the formula simulator failed to run: timed out. No v
 | Blocking Fail Count | The number of test cases related to the test suite. | _How many blocking checks failed. This is the number that must be zero for the board to be green._ |
 | Is Green | True when the blocking fail count is 0. | _TRUE when no blocking check is failing. Advisory warnings do not break the board._ |
 | Semantic Type Iri | A defined attribute. | _Extension class IRI._ |
+
+<details open>
+<summary>Example data</summary>
+
+| Name ƒ | Label | Test Count ƒ | Pass Count ƒ | Blocking Fail Count ƒ | Is Green ƒ | Semantic Type Iri |
+|---|---|---|---|---|---|---|
+| Model structure | Model structure | 69.0 | 69.0 | 0.0 | true | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#TestSuite |
+| Substrate translation | Substrate translation | 993.0 | 991.0 | 0.0 | true | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#TestSuite |
+| Referential integrity | Referential integrity | 160.0 | 160.0 | 0.0 | true | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#TestSuite |
+
+_ƒ marks a computed column._
+
+</details>
 
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
@@ -1990,6 +2669,19 @@ _Example data is not shown: the formula simulator failed to run: timed out. No v
 | Needs Attention Suite Key | Determined by priority: the suite if the needs attention flag is set; in all other cases, an empty string. | _Echoes the suite id only for blocking checks that failed; empty otherwise. Single-criterion COUNTIFS key._ |
 | Semantic Type Iri | A defined attribute. | _Extension class IRI._ |
 
+<details open>
+<summary>Example data</summary>
+
+| Name ƒ | Test Kind | Subject | Target Table | Target Field | Assertion | Severity | Is Blocking ƒ | Last Outcome | Last Detail | Last Run At | Is Passing ƒ | Is Failing ƒ | Needs Attention ƒ | Passing Suite Key ƒ | Needs Attention Suite Key ƒ | Semantic Type Iri |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| structural: RulebookReleases | structural | RulebookReleases | RulebookReleases | — | Primary key first and non-nullable, and a calculated Name display alias exists. | blocking | true | PASS | 11 fields | 2026-07-20T03:06:49+00:00 | true | false | false | suite-structure | — | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#TestCase |
+| structural: OntologyProfiles | structural | OntologyProfiles | OntologyProfiles | — | Primary key first and non-nullable, and a calculated Name display alias exists. | blocking | true | PASS | 8 fields | 2026-07-20T03:06:49+00:00 | true | false | false | suite-structure | — | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#TestCase |
+| structural: EvaluationContexts | structural | EvaluationContexts | EvaluationContexts | — | Primary key first and non-nullable, and a calculated Name display alias exists. | blocking | true | PASS | 7 fields | 2026-07-20T03:06:49+00:00 | true | false | false | suite-structure | — | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#TestCase |
+
+_ƒ marks a computed column._
+
+</details>
+
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
 | **ERB Version** | Standard ERB semantic version history. | — |
@@ -1999,6 +2691,15 @@ _Example data is not shown: the formula simulator failed to run: timed out. No v
 | Notes | A defined attribute. | _Version notes._ |
 | Commit Date | A defined attribute. | _Commit timestamp._ |
 | Is Published | True when an empty string. | _Publication flag._ |
+
+<details open>
+<summary>Example data</summary>
+
+| Base ID | Name | Message | Notes | Commit Date | Is Published |
+|---|---|---|---|---|---|
+| pko-native-procedural-knowledge | 1.0.0 | Initial PKO 2.0.0 aligned rulebook | Candidate proof of canonical PKO-as-ERB architecture. | 2026-07-19T12:00:00-05:00 | false |
+
+</details>
 
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
@@ -2033,6 +2734,17 @@ _Example data is not shown: the formula simulator failed to run: timed out. No v
 | Is Ungoverned Invocation | True when at least one of the following holds: the improperly approved flag is set or the delegated to preparer flag is set. | _TRUE when an exception was invoked without proper role authority, or routed authority to the preparer._ |
 | Semantic Type Iri | A defined attribute. | _Extension IRI — PKO does not define exception invocation._ |
 
+<details open>
+<summary>Example data</summary>
+
+| Name ƒ | Invoked At | Handling Applied | Expected Handling ƒ | Required Approval Role ƒ | Required Approval Role Holder ƒ | Approval Role Matches ƒ | Is Approved ƒ | Is Improperly Approved ƒ | Invoker Agent Kind ƒ | Invoker Also Prepared Key ƒ | Parent Procedure Execution ƒ | Approver Prepared Count ƒ | Delegated to Preparer ƒ | Is Ungoverned Invocation ƒ | Semantic Type Iri |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| se-close02 / exc-ledger-outage | 2026-07-19T09:24:00-05:00 | Used the digitally signed 09:07 trial-balance snapshot and opened blocking incident issue-close-feed. No spreadsheet substitution. | Use a digitally signed, timestamped snapshot and open a blocking incident; do not silently substitute a spreadsheet. | controller | devon-okafor | true | true | false | AutomatedPipeline | exec-close-2026-q2\|devon-okafor | exec-close-2026-q2 | 0.0 | false | false | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#ExceptionInvocation |
+
+_ƒ marks a computed column._
+
+</details>
+
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
 | **Verification Outcome** | VerificationOutcomes (added by witness loop 1). | — |
@@ -2062,6 +2774,19 @@ _Example data is not shown: the formula simulator failed to run: timed out. No v
 | Parent Procedure Execution of Outcome | Taken from the linked step execution. | _The procedure execution this verification outcome belongs to._ |
 | Semantic Type Iri | A defined attribute. | _Extension IRI — PKO 2.0.0 has no execution-side verification outcome class._ |
 
+<details open>
+<summary>Example data</summary>
+
+| Name ƒ | Observed Signal Value | Observed At | Evidence Uri | Expected Signal Value ƒ | Signal Identifier ƒ | Signal Matches Expected ƒ | Has Evidence ƒ | Is Unbacked Observation ƒ | Is Self Witnessed ƒ | Step Executor Agent ƒ | Self Witnessed Step Key ƒ | Unbacked Step Key ƒ | Is Self Witnessed and Unbacked ƒ | Is Uncorroborated Pass ƒ | Uncorroborated Pass Step Key ƒ | Observer is Non Human ƒ | Observer is Independent of Executor ƒ | Is Independent Human Observation ƒ | Independent Observation Execution Key ƒ | Parent Procedure Execution of Outcome ƒ | Semantic Type Iri |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| se-close01 / verify-close-cutoff | LOCKED | 2026-07-19T09:05:00-05:00 | evidence://erp/close/2026-q2/ledger-lock.json | LOCKED | ledger-lock-state | true | true | false | false | close-pipeline | — | — | false | false | — | false | true | true | exec-close-2026-q2 | exec-close-2026-q2 | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#VerificationOutcome |
+| se-close02 / verify-feed-time | 17 | 2026-07-19T09:22:00-05:00 | evidence://erp/close/2026-q2/feed-age.json | 15 | max-feed-age-minutes | false | true | false | true | close-pipeline | se-close02 | — | false | false | — | true | false | false | — | exec-close-2026-q2 | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#VerificationOutcome |
+| se-close03 / verify-reconciliation | 0 | 2026-07-19T11:40:00-05:00 | — | 0 | unexplained-material-variance | true | false | true | true | maria-chen | se-close03 | se-close03 | true | true | se-close03 | false | false | false | — | exec-close-2026-q2 | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#VerificationOutcome |
+
+_ƒ marks a computed column._
+
+</details>
+
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
 | **Observed Transition** | The proxy above cannot tell a walked fallback from a happy-path step that happens to share an endpoint. PKO models Transition as a first-class thing; its execution counterpart is missing. Without a table that records WHICH transition a step execution arrived by, 'has this fallback ever been walked' is permanently unanswerable rather than merely unanswered. This is an extension (https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#ObservedTransition), not a native PKO term. | — |
@@ -2072,6 +2797,19 @@ _Example data is not shown: the formula simulator failed to run: timed out. No v
 | Observed At | A defined attribute. | _When the traversal occurred._ |
 | Trigger Reason | A defined attribute. | _Why this path rather than the default was taken._ |
 | Semantic Type Iri | A defined attribute. | _Extension class IRI._ |
+
+<details open>
+<summary>Example data</summary>
+
+| Name ƒ | Observed At | Trigger Reason | Semantic Type Iri |
+|---|---|---|---|
+| close-01-to-close-02 @ 2026-06-30T22:04:00+00:00 | 2026-06-30T17:04:00-05:00 | Default sequence | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#ObservedTransition |
+| close-02-to-close-03 @ 2026-06-30T22:18:00+00:00 | 2026-06-30T17:18:00-05:00 | Default sequence | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#ObservedTransition |
+| close-03-to-close-04 @ 2026-07-01T17:15:00+00:00 | 2026-07-01T12:15:00-05:00 | Default sequence | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#ObservedTransition |
+
+_ƒ marks a computed column._
+
+</details>
 
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
@@ -2090,6 +2828,19 @@ _Example data is not shown: the formula simulator failed to run: timed out. No v
 | Is Unreachable | True when all of the following hold: the email reachable flag is not set and the sms reachable flag is not set. | _TRUE when the recipient has neither an email address nor a mobile number -- the exc-unreachable trigger condition._ |
 | Is Communicationally Stranded | True when all of the following hold: the sms reachable flag is not set and the email reachable flag is not set. | _TRUE when every channel we hold for this person is either non-consenting or unreachable, so no lawful route exists at all._ |
 | Semantic Type Iri | A defined attribute. | _Extension IRI; recipients are not a PKO 2.0.0 native class._ |
+
+<details open>
+<summary>Example data</summary>
+
+| Name ƒ | Display Name | Email Address | Mobile Number | Sms Consent Status | Sms Consent At | Has Sms Consent ƒ | Is Email Reachable ƒ | Is Sms Reachable ƒ | Is Unreachable ƒ | Is Communicationally Stranded ƒ | Semantic Type Iri |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| Jordan Ellis | Jordan Ellis | jordan.ellis@example.com | +15551000001 | Granted | 2026-05-02T10:00:00-05:00 | true | true | true | false | false | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#Recipient |
+| Sam Rivera | Sam Rivera | sam.rivera@example.com | +15551000002 | Granted | 2026-05-04T14:30:00-05:00 | true | true | true | false | false | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#Recipient |
+| Alex Kim | Alex Kim | alex.kim@example.com | +15551000003 | Granted | 2026-07-19T09:15:00-05:00 | true | true | true | false | false | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#Recipient |
+
+_ƒ marks a computed column._
+
+</details>
 
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
@@ -2188,6 +2939,19 @@ _Example data is not shown: the formula simulator failed to run: timed out. No v
 | Needs Human Escalation | True when all of the following hold: the exhausted follow up flag is set and the unreachable exception invoked flag is not set. | _TRUE when follow-up is exhausted and no exception has been invoked to close out the obligation._ |
 | Semantic Type Iri | A defined attribute. | _Extension IRI; per-recipient delivery events are not a PKO 2.0.0 native class._ |
 
+<details open>
+<summary>Example data</summary>
+
+| Name ƒ | Rendered Body | Sent At | Sent At Local Hour | Delivery Status | Suppression Reason | Acknowledged At | Policy Channel ƒ | Channel Name ƒ | Policy Requires Consent ƒ | Recipient Has Sms Consent ƒ | Was Actually Transmitted ƒ | Is Consent Violation ƒ | Consent Violation Policy Key ƒ | Policy Quiet Hours Start Hour ƒ | Policy Quiet Hours End Hour ƒ | Policy Has Quiet Hours ƒ | Quiet Window Wraps Midnight ƒ | Is Inside Quiet Window ƒ | Is Quiet Hours Violation ƒ | Quiet Hours Violation Policy Key ƒ | Recipient is Unreachable ƒ | Is Acknowledged ƒ | Invoked Exception Condition ƒ | Has Unreachable Exception Invoked ƒ | Is Fabricated Acknowledgement ƒ | Is Unhandled Unreachable ƒ | Unreachable Failure Key ƒ | Policy Retention Days ƒ | As of Instant ƒ | Age Days ƒ | Is Within Retention Window ƒ | Has Rendered Body ƒ | Is Evidence Required ƒ | Is Retention Breach ƒ | Retention Breach Execution Key ƒ | Sending Step Execution Step ƒ | Execution Has Cleared Legal Review ƒ | Is Unreviewed Send ƒ | Rendered Body Length ƒ | Policy Max Message Length At Send ƒ | Segment Count ƒ | Policy Max Segments At Send ƒ | Is Over Segment Limit ƒ | Template Has Valid Approval ƒ | Is Unapproved Send ƒ | Policy Required Opt Out Phrase ƒ | Policy Requires Opt Out ƒ | Opt Out Phrase Position ƒ | Has Opt Out Phrase ƒ | Is Opt Out in First Segment ƒ | Is Missing Required Opt Out ƒ | Is Opt Out At Risk of Truncation ƒ | Is Failed Delivery ƒ | Is Suppressed ƒ | Is Triaged ƒ | Is Abandoned Failure ƒ | Abandoned Failure Execution Key ƒ | Reached Execution Key ƒ | Template Was Sendable ƒ | Is Drifted Send ƒ | Drifted Send Template Key ƒ | Was Sent Outside Business Hours ƒ | Was Delivered and Unanswered ƒ | Is Poorly Timed Unanswered ƒ | Is Well Timed Unanswered ƒ | Unanswered Template Key ƒ | Transmitted Template Key ƒ | Approving Agent At Send | Approving Role At Send | Approval Decided At Send | Approval Preceded Send ƒ | Has Frozen Approval Evidence ƒ | Provenance is Live Derived ƒ | Current Last Approval At ƒ | Template Reapproved Since Send ƒ | Is Unprovable Approval Claim ƒ | Reminder Sent At | Reminder Count | Has Sent Reminder ƒ | Acknowledgement is Outstanding ƒ | Outstanding Age Days ƒ | Is Unchased Acknowledgement ƒ | Is Exhausted Follow Up ƒ | Needs Human Escalation ƒ | Semantic Type Iri |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| rec-001 / tmpl-policy-email / 2026-07-18T19:05:00+00:00 | Policy HR-4821 update. Review the notice and acknowledge: https://example.com/hr4821 Reply STOP to opt out. | 2026-07-18T14:05:00-05:00 | 14 | Delivered | — | 2026-07-18T15:20:00-05:00 | comm-email-policy | Email | false | true | true | false | — | 0 | 0 | false | false | false | false | — | false | true | — | false | false | false | — | 2555 | 2026-07-19T13:00:00-05:00 | 1 | true | true | true | false | — | policy-04 | true | false | 107 | 100000 | 1 | 1 | false | true | false | — | false | — | false | false | false | false | false | false | false | false | — | exec-policy-hr4821 | true | false | — | false | false | false | false | — | tmpl-policy-email | — | — | — | false | false | true | 2026-07-17T11:00:00-05:00 | false | false | — | — | false | false | 0 | false | false | false | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#MessageDelivery |
+| rec-002 / tmpl-policy-email / 2026-07-18T19:05:00+00:00 | Policy HR-4821 update. Review the notice and acknowledge: https://example.com/hr4821 Reply STOP to opt out. | 2026-07-18T14:05:00-05:00 | 14 | Delivered | — | — | comm-email-policy | Email | false | true | true | false | — | 0 | 0 | false | false | false | false | — | false | false | — | false | false | false | — | 2555 | 2026-07-19T13:00:00-05:00 | 1 | true | true | true | false | — | policy-04 | true | false | 107 | 100000 | 1 | 1 | false | true | false | — | false | — | false | false | false | false | false | false | false | false | — | exec-policy-hr4821 | true | false | — | false | true | false | true | tmpl-policy-email | tmpl-policy-email | — | — | — | false | false | true | 2026-07-17T11:00:00-05:00 | false | false | — | — | false | true | 1 | false | false | false | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#MessageDelivery |
+| rec-003 / tmpl-policy-sms / 2026-07-18T19:06:00+00:00 | Policy HR-4821 update. Review the notice and acknowledge: https://example.com/hr4821 Reply STOP to opt out. | 2026-07-18T14:06:00-05:00 | 14 | Delivered | RETROACTIVE FINDING: transmitted to a recipient with no SMS consent. Should have been suppressed under exc-no-sms-consent and sent by approved email only. Retained as evidence; recipient re-consented on 2026-07-19 and a corrected email was sent. | — | comm-sms-policy | SMS | true | true | true | false | — | 20 | 8 | true | true | false | false | — | false | false | Recipient lacks SMS consent | false | false | false | — | 2555 | 2026-07-19T13:00:00-05:00 | 1 | true | true | true | false | — | policy-04 | true | false | 107 | 160 | 1 | 3 | false | true | false | Reply STOP to opt out | true | 86 | true | true | false | false | false | false | true | false | — | exec-policy-hr4821 | true | false | — | false | true | false | true | tmpl-policy-sms | tmpl-policy-sms | — | — | — | false | false | true | 2026-07-19T10:00:00-05:00 | true | true | — | — | false | true | 1 | false | false | false | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#MessageDelivery |
+
+_ƒ marks a computed column._
+
+</details>
+
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
 | **Template Approval** | TemplateApprovals (added by witness loop 1). | — |
@@ -2205,6 +2969,18 @@ _Example data is not shown: the formula simulator failed to run: timed out. No v
 | Is Decided by Required Role | True when the decided in role is the required approval role. | _TRUE when the approving role matches the role the policy designates._ |
 | Valid Approval Template Key | Determined by priority: the message template if all of the following hold: the approval decision flag is set and the decided by required role flag is set; in all other cases, an empty string. | _Carries the template id only on approvals made by the correct role; empty string otherwise._ |
 | Semantic Type Iri | A defined attribute. | _Extension IRI; template approval events are not a PKO 2.0.0 native class._ |
+
+<details open>
+<summary>Example data</summary>
+
+| Name ƒ | Decision | Decided At | Approved Body Hash | Notes | Is Approval Decision ƒ | Template Policy ƒ | Required Approval Role ƒ | Is Decided by Required Role ƒ | Valid Approval Template Key ƒ | Semantic Type Iri |
+|---|---|---|---|---|---|---|---|---|---|---|
+| tmpl-policy-email / Approved / 2026-07-17T16:00:00+00:00 | Approved | 2026-07-17T11:00:00-05:00 | h-email-v1 | Reviewed against comm-email-policy required content and retention. | true | comm-email-policy | communications-manager | true | tmpl-policy-email | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#TemplateApproval |
+| tmpl-policy-sms / Approved / 2026-07-19T15:00:00+00:00 | Approved | 2026-07-19T10:00:00-05:00 | h-sms-v1 | Approved against comm-sms-policy: 160-char limit, 3-segment cap, required STOP opt-out, 20:00-08:00 quiet window. | true | comm-sms-policy | communications-manager | true | tmpl-policy-sms | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#TemplateApproval |
+
+_ƒ marks a computed column._
+
+</details>
 
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
@@ -2309,6 +3085,19 @@ _Example data is not shown: the formula simulator failed to run: timed out. No v
 | Independently Confirmed Execution Key | Determined by priority: the procedure execution if the independently confirmed flag is set; in all other cases, an empty string. | _Echoes the parent execution only for independently confirmed intents; empty otherwise._ |
 | Semantic Type Iri | A defined attribute. | _Extension IRI; pre-send intents are not a PKO 2.0.0 native class._ |
 
+<details open>
+<summary>Example data</summary>
+
+| Name ƒ | Proposed Body | Proposed Send At Local Hour | Evaluated At | Intent Policy ƒ | Intent Channel ƒ | Policy is Active ƒ | Intent Requires Consent ƒ | Recipient Has Channel Consent ƒ | Consent Gate Passed ƒ | Recipient is Sms Reachable ƒ | Recipient is Email Reachable ƒ | Reachability Gate Passed ƒ | Permission Gate Passed ƒ | Intent Quiet Start Hour ƒ | Intent Quiet End Hour ƒ | Intent Policy Has Quiet Hours ƒ | Intent Quiet Window Wraps ƒ | Intent is Inside Quiet Window ƒ | Timing Gate Passed ƒ | Hours Until Window Opens ƒ | Intent Max Message Length ƒ | Intent Max Segments ƒ | Proposed Body Length | Proposed Segment Count | Length Gate Passed ƒ | Intent Required Opt Out Phrase ƒ | Proposed Opt Out Position | Opt Out Gate Passed ƒ | Content Gate Passed ƒ | Template is Sendable ƒ | Execution Has Legal Clearance ƒ | Intent Approval Role ƒ | Approval Role Agent Kind ƒ | Approval is Human ƒ | Authorization Gate Passed ƒ | Is Cleared to Send ƒ | Blocking Gate Name ƒ | Has Resulting Delivery ƒ | Resulting Delivery Was Transmitted ƒ | Is Overridden Refusal ƒ | Is Silently Dropped ƒ | Resulting Delivery Exception ƒ | Refusal Cited an Exception ƒ | Is Properly Handled Refusal ƒ | Refusal Failure Execution Key ƒ | Intent Execution Key ƒ | Delivered Intent Execution Key ƒ | Dropped Intent Execution Key ƒ | My Approval Was in Force ƒ | Refused on Approved Content ƒ | Refused on Opt Out Only ƒ | Refusal Was on My Rules ƒ | Refusal Was Outside My Control ƒ | Approver Was Notified | Is Unreported Refusal on My Rules ƒ | Is Approval Overridden Silently ƒ | Alternate Channel Intent | Has Alternate Channel Attempt ƒ | Alternate Attempt Was Cleared ƒ | Is Refused With No Alternative ƒ | Exception Prescribed an Alternative ƒ | Prescribed Handling Was Performed ƒ | Is Suppression Without Remedy ƒ | Refusal Recorded At | Has Durable Refusal Record ƒ | Refusal Was Escalated ƒ | Is Unrecorded Refusal ƒ | Is Unescalated Refusal ƒ | Unescalated Refusal Role Key ƒ | Unrecorded Refusal Execution Key ƒ | Retry Intent | Was Deferred on Timing ƒ | As of Instant ƒ | Window Has Since Reopened ƒ | Has Retry Attempt ƒ | Retry Was Cleared ƒ | Is Abandoned Deferral ƒ | Deferral Age Hours ƒ | Is Stale Deferral ƒ | Evaluating Role Assignment | Enforced by Unauthorized Agent ƒ | Consent Input Was Resolvable ƒ | Recipient Consent Status Raw ƒ | Policy Input Was Resolvable ƒ | All Gate Inputs Resolved ƒ | Is Unevaluable Refusal ƒ | Gate Result Was Independently Confirmed | Is Self Witnessed Decision ƒ | Is Independently Confirmed ƒ | Independently Confirmed Execution Key ƒ | Semantic Type Iri |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| rec-001 / tmpl-policy-sms / intent | Policy HR-4821 update. Review and acknowledge: https://example.com/hr4821 Reply STOP to opt out | 14 | 2026-07-18T14:04:00-05:00 | comm-sms-policy | SMS | true | true | true | true | true | true | true | true | 20 | 8 | true | true | false | true | 0 | 160 | 3 | 95 | 1 | true | Reply STOP to opt out | 75 | true | true | true | true | communications-manager | Human | true | true | true | — | true | true | false | false | — | false | false | — | exec-policy-hr4821 | exec-policy-hr4821 | — | true | false | false | false | false | — | false | false | — | false | — | false | false | false | false | — | false | false | false | false | — | — | — | false | 2026-07-19T13:00:00-05:00 | false | false | — | false | 23 | false | — | — | true | Granted | true | true | false | — | true | true | exec-policy-hr4821 | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#SendIntent |
+| rec-003 / tmpl-policy-sms / intent | Policy HR-4821 update. Review and acknowledge: https://example.com/hr4821 Reply STOP to opt out | 14 | 2026-07-18T14:04:00-05:00 | comm-sms-policy | SMS | true | true | true | true | true | true | true | true | 20 | 8 | true | true | false | true | 0 | 160 | 3 | 95 | 1 | true | Reply STOP to opt out | 75 | true | true | true | true | communications-manager | Human | true | true | true | — | false | — | false | false | — | false | false | — | exec-policy-hr4821 | — | — | true | false | false | false | false | — | false | false | — | false | — | false | false | false | false | — | false | false | false | false | — | — | — | false | 2026-07-19T13:00:00-05:00 | false | false | — | false | 23 | false | — | — | true | Granted | true | true | false | — | true | false | — | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#SendIntent |
+| rec-001 / tmpl-policy-sms / intent | Policy HR-4821 update. Review and acknowledge: https://example.com/hr4821 Reply STOP to opt out | 21 | 2026-07-18T14:04:00-05:00 | comm-sms-policy | SMS | true | true | true | true | true | true | true | true | 20 | 8 | true | true | true | false | 11 | 160 | 3 | 95 | 1 | true | Reply STOP to opt out | 75 | true | true | true | true | communications-manager | Human | true | true | false | Timing | false | — | false | true | — | false | false | exec-policy-hr4821 | exec-policy-hr4821 | — | exec-policy-hr4821 | true | false | false | true | false | — | true | false | — | false | — | true | false | false | false | — | false | false | true | true | — | exec-policy-hr4821 | — | true | 2026-07-19T13:00:00-05:00 | true | false | — | true | 23 | false | — | — | true | Granted | true | true | false | — | true | false | — | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#SendIntent |
+
+_ƒ marks a computed column._
+
+</details>
+
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
 | **Agent Decision Record** | AgentDecisionRecords (added by witness loop 1). | — |
@@ -2352,6 +3141,19 @@ _Example data is not shown: the formula simulator failed to run: timed out. No v
 | Boundary Violation Role Assignment Key | Determined by priority: the under role assignment if the violated authority boundary flag is set; in all other cases, an empty string. | _Echoes the role assignment this decision was made under, but only when the decision violated an authority boundary. Empty otherwise._ |
 | Semantic Type Iri | A defined attribute. | _Extension class IRI for an agent decision record._ |
 
+<details open>
+<summary>Example data</summary>
+
+| Name ƒ | Decision Kind | Decision Summary | Decided At | Materiality Band | Human Disposition | Reviewed At | Was Overridden ƒ | Was Reviewed ƒ | Deciding Agent Kind ƒ | Deciding Agent When Overridden ƒ | Role Assignment When Scored ƒ | Role Assignment When Overridden ƒ | Step of Decision ƒ | Boundary Match Key ƒ | Matching Boundary Count ƒ | Violated Authority Boundary ƒ | Reviewer Agent Kind ƒ | Has Human Confirmation ƒ | Needs Human Confirmation ƒ | Is Unconfirmed Non Human Decision ƒ | Step Execution When Unconfirmed ƒ | Agent When Boundary Violated ƒ | Review Latency Minutes ƒ | Is Draft Kind ƒ | Agent When Draft Overridden ƒ | Agent When Draft ƒ | Override Reason Kind | Is Error Correction ƒ | Is Reserved Judgment Override ƒ | Override Reason is Recorded ƒ | Is Unexplained Override ƒ | Error Correction Role Assignment Key ƒ | Boundary Violation Role Assignment Key ƒ | Semantic Type Iri |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| close-pipeline: Posted approved close entries and published the package. | Posting | Posted approved close entries and published the package. | 2026-07-02T09:30:00-05:00 | Material | Accepted | 2026-07-02T10:00:00-05:00 | false | true | AutomatedPipeline | — | — | — | close-07 | close-07\|AutomatedPipeline\|Posting | 0.0 | false | Human | true | true | false | — | — | 30.0 | false | — | — | — | false | false | false | false | — | — | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#AgentDecisionRecord |
+| close-pipeline: Accepted a trial-balance extract in which one feed was 17 mi | Posting | Accepted a trial-balance extract in which one feed was 17 minutes old. | 2026-06-30T17:12:00-05:00 | Material | Corrected | 2026-06-30T17:16:00-05:00 | true | true | AutomatedPipeline | close-pipeline | — | — | close-02 | close-02\|AutomatedPipeline\|Posting | 0.0 | false | Human | true | true | false | — | — | 4.0 | false | — | — | — | false | false | false | true | — | — | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#AgentDecisionRecord |
+| close-pipeline: Locked subledgers at cutoff. | Posting | Locked subledgers at cutoff. | 2026-06-30T17:02:00-05:00 | Material | Accepted | 2026-06-30T17:20:00-05:00 | false | true | AutomatedPipeline | — | — | — | close-01 | close-01\|AutomatedPipeline\|Posting | 0.0 | false | Human | true | true | false | — | — | 18.0 | false | — | — | — | false | false | false | false | — | — | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#AgentDecisionRecord |
+
+_ƒ marks a computed column._
+
+</details>
+
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
 | **Delivered Communication** | Everything above is a proxy for the real question, which is instance-level: THIS message, to THIS recipient, rendered from THIS template, authorized by THIS approval. The model has MessageTemplates and CommunicationPolicies as specifications and no record of a single thing ever sent. Without an instance table, 'can I show that what was sent matched what I approved' is permanently unanswerable rather than merely unanswered — and it is the question a disputing employee actually asks. Extension term (https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#DeliveredCommunication); PKO has no native class for a delivered artifact instance. | — |
@@ -2372,6 +3174,17 @@ _Example data is not shown: the formula simulator failed to run: timed out. No v
 | Authorized At | The ended at of the delivered communication's authorizing step execution. | _When the authorizing approval completed._ |
 | Was Approved Before Sending | True when the authorized at is at most the sent at. | _TRUE when the approval preceded the send._ |
 | Is Defensible | True when all of the following hold: the authorization flag is set; the content matches approval flag is set; and the was approved before sending flag is set. | _TRUE when this delivery can be defended in a dispute: authorized, unaltered, and approved beforehand._ |
+
+<details open>
+<summary>Example data</summary>
+
+| Name ƒ | Channel | Recipient Key | Sent At | Rendered Content Hash | Approved Content Hash | Delivery Status | Semantic Type Iri | Has Authorization ƒ | Content Matches Approval ƒ | Authorized At ƒ | Was Approved Before Sending ƒ | Is Defensible ƒ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Email -> emp-anon-0001 @  | Email | emp-anon-0001 | — | — | — | NotYetSent | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#DeliveredCommunication | false | true | — | true | false |
+
+_ƒ marks a computed column._
+
+</details>
 
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
@@ -2408,6 +3221,19 @@ _Example data is not shown: the formula simulator failed to run: timed out. No v
 | Is Ungrounded and Untested | True when all of the following hold: the binds despite lapsed ratification flag is set and the untested flag is set. | _TRUE when a boundary has lapsed ratification AND has never once been exercised -- so neither its authority nor its operation has ever been demonstrated._ |
 | Constrained Role Assignment Key | Determined by priority: the authority role if the binds despite lapsed ratification flag is set; in all other cases, an empty string. | _The role id this boundary constrains, emitted only when the boundary is ungrounded._ |
 | Semantic Type Iri | A defined attribute. | _Extension class IRI for an authority boundary._ |
+
+<details open>
+<summary>Example data</summary>
+
+| Name ƒ | Forbidden Agent Kind | Forbidden Decision Kind | Valid From | Valid to | Status | As of Instant ƒ | Is Currently Binding ƒ | Ratifying Fragment is Valid ƒ | Step When Binding ƒ | Boundary Match Key ƒ | Violation Count ƒ | Is Untested ƒ | Has Ratifying Fragment ƒ | Is Unwarranted ƒ | Ratifying Fragment is Overdue ƒ | Ratifying Fragment is Single Witness ƒ | Warrant is Thin ƒ | Is Unwarranted and Untested ƒ | Unwarranted Boundary Step Key ƒ | Ratifying Fragment Key ƒ | Ratifying Fragment Status ƒ | Ratification Lapsed ƒ | Binds Despite Lapsed Ratification ƒ | Is Ungrounded and Untested ƒ | Constrained Role Assignment Key ƒ | Semantic Type Iri |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| AIAgent may not Suppression | AIAgent | Suppression | 2026-04-01T00:00:00-05:00 | — | Approved | 2026-07-19T13:00:00-05:00 | true | true | close-04 | close-04\|AIAgent\|Suppression | 0.0 | true | true | false | true | true | true | false | — | kf-close-judgment | Approved | false | false | false | — | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#AuthorityBoundary |
+| AIAgent may not Approval | AIAgent | Approval | 2026-04-15T09:00:00-05:00 | — | Approved | 2026-07-19T13:00:00-05:00 | true | — | close-06 | close-06\|AIAgent\|Approval | 0.0 | true | false | true | — | — | false | true | close-06 | — | — | false | false | false | — | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#AuthorityBoundary |
+| AIAgent may not Commitment | AIAgent | Commitment | 2026-05-12T14:30:00-05:00 | — | Approved | 2026-07-19T13:00:00-05:00 | true | true | policy-03 | policy-03\|AIAgent\|Commitment | 0.0 | true | true | false | true | true | true | false | — | kf-policy-ai-boundary | Approved | false | false | false | — | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#AuthorityBoundary |
+
+_ƒ marks a computed column._
+
+</details>
 
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
@@ -2456,6 +3282,19 @@ _Example data is not shown: the formula simulator failed to run: timed out. No v
 | Home Route | A defined attribute. | _The route this role lands on after signing in._ |
 | Home Title | A defined attribute. | _The title of that home page, as the role would say it._ |
 
+<details open>
+<summary>Example data</summary>
+
+| Name ƒ | Display Label | Role Kind | Accent Color | Icon Mark | Icon Png Base64 | Pitch | Sort Order | Route Count ƒ | Semantic Type Iri | Device | Home Route | Home Title |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Chief Financial Officer (human) | Chief Financial Officer | human | #1d4ed8 | crown | iVBORw0KGgoAAAANSUhEUgAAAIAAAACACAYAAADDPmHLAAASmElEQVR42u1de4ycV3X/nXO/bx77fs6u7bWd0AQTr0lqhXhJAK2TNInyIKiEsaooSeNHEggkQYWAArV3t9AWEEW0qFQhVkhICXStClWqWgItiUuTOJRSQRNDwAk4chN7195dz+zO7Mzce07/+Hbt9XvXnn157pFWluXxft/c87u/87vnnHsv4M2bN2/eKtRo/p6rfvRPHBY9HwFAQA+hGwwA2AkB+sQ7+2TWw0h3EgZaCalBxY60zDYoaFa/TDcYO/vsCf+U7jcr3qqqO2wGFS5PFe1zk9R6FyOx4fi+XRvyJxsrAMCODYJZoM3yD3663xyD3O5ng3a37+0qtA7AZYLSpRC3BErtCjePUWihmAJgEDQLE+4h0F4Q/5zYvcj1TS+/9c+35o4d2/ICgco649Grk45PvfeJSyHmTtXSzRB5Ozhmjn5hgJk9409VRCJQnXQJAVoEQG+QCf8d0O8MLE38CDs2uClAcAsHAFNeKPWeb12nqg9D7DWgmAEcjDEI47UuTNRqGKshY0IysSRNfGPvfyI4W1Rni2pLOS0VsijmDxtrSwQwAAGIf8Gqf33g8Ot/j919RfQoow96rhqByjXr267cvkYRfkmJblRxMExI1LTaqrp2DuM1xCYkIoaqAlCoeh14rCMIIIr+BCBiYYt5yY8ekFxmv7G2RMwxKNzLSvqpg8/f/a/lYAMqx6xvvfKbvQA9ooqYYUh1fYdWNy7lIEySqkJFIhTr1CeS9/oJWmBKdCcCEYPYQFwJucx+GR3aqyVbMMwxAPLdfCnzsex/PXDoXEBA5+L8lssfXcLx+DdB4Q3q8qhpXOFqGpebIExCxUaOJ+/scwKFRmBgE0CcRS6zXzIHX4PAMEF/o1LYOLjrnufR/WyAnVfb2QfAxIOa3/XoFSaW/CdVXWKYbOOSTpOobqajjvdOLy8WdAIIIWwph6G3XrGF3OGATcyKK95/8KUtj50NCMyMZ/6/3OIi5yeeEXGtyeoG29KxNgjj1aSudIS+vJVdKUY4EAc2AarrlzFU3HjuoOEgeWty6U1v5p6/7adI9xvs3qHlB0CPMr6+Rpou/7t1QTz5jLhiY3Vdu2tadmlAEy/mHT9XQFBABcm6NjYmQC7zlpiw6gPJpTe9mfvBnTMCAU1f7fdpquuxlJrwFyqSqq5NucYlnUbF4jh1520OwwIHMYwO79Xh/a8Kh9XG2sz1Qy995IfTFYbTy8akOwkAlIOnVCmVrG60TUvXTDjfi7z5ZAOxRdQ0XUD1qYvIlXJqTPKpVNdjbZHze/jcQ8AEklLv3t5DJrmZSW1Lx9rg6JrFO3++QaBiEa9qJlvISqlUqAX0stzmtd9GqpPOFArMdOJ+81XbVxEF31EpUkvHpRzGqgnq8/gLq6qvSFQ3c/7wmxYcu7jqN8nf5n5w1/+cSQ+cgSJ6I5QI/Y0KwtrG5ZqoaiF11jt/wekBAQcxNLStYrF5ITJfqL32yeaoMKc0cwCk+w36+qT5qu1Xg8PrmeFqGpcbkZJX+wuUBdSVkKhp4XhVnSjF2xOjxQcAUqR38MwBsPoVBQAW2ioiqKlfhiBMAuJz+AvdaptWGnV5BfPHarofbYlKyCdngVMAQBl9fdL4nic6AXofM7S6scOIWD/7FzoLiEWiuoXiyQYBxZurSrE/BKDofs5MHwDdzzEABE42gsMgWdPi/OxfPOUDIkJ1/RKoWFXntgA9jPXPyfQBsPNqh9U9McDdAnWoqlvCquJ132LJDYhFoqbZmMBAiX6/5b3LLkJfn6DnxLzAiQCIPqQtTW+7QMEXGmM0jNew+mXf4soQmjhi8VohjsWMhFcBAJ5bPw0ATHzIiFxFHIuF8VphE4Pv3llsYQCIJxsVqlCV9QCA1KCeGQCp9RotK+UKQBFL1CqRb+NfdD2Gqgjj1Rx1X+FSXP5oiP60nBkAq3t1AkSroEAQqyEf/xfhakAFJkwSE0FVLmgy40kQ6fHLweA47iD0QjueqUsWoEsABZvQT/9FGgfYGBCzQk0CUrUMQAY9vRQ1k56KAYg0g7qkqixnZkz29XkKWIxCMEYmTCjBJIPAdAAAdnfSGZeBFJQU4NKxXYreFjMbEKg0w2KQ+il/XmGA6OwbQrydt+YB4AHgzQPAmweANw8Abx4A3jwAUFmbbCq9wYkr2fnWKUpWKzrJXZEAMAYYyTpcv64WH/+jFgxlHYypTBgElTjzS1bRXG/wJ7c3Y1lriGd2jeIXe/KoSTKceAY4v2c/A9kxwafuaMWy1hCqwOfvSyEMqOKcX3EAMAxkxgRda6pw29X1cAKIAqtWxnHHjQ0YGXUIjAfAeUv9ToBYjNC7JQVjog4Hpqjb/cF0M1ZfGMfYuKKSTrDjypn9hJFRhwfSzXjHyjicixw9uQysSjB6N7dBRCuqBYIrh/odujqrsPn9jXACMB9V/cyAc8C6ziQ23tKI4WzlhAKuJOrvuyeFwEQn8R2fAGKeCAUbmnHJhXGM5SsjFHAlUP/hsROp/xRnMB0JBfNwcrsHQNm/HAOjeYd3/l4Cm9/fCDmO+k/2eesU6zqTSF9bj6GMQ3CeJ4h4vs7EnJM8vEYbmj57d+qII8/0TMMEUeChDS1Y0R4iX5RZf0/m+dOdPF+ibLwQ5eFnK84GBhjOOmy8pRFdnUk4h2k9iygCTXO9wdaNKYwXBDxLAJgE1lheMF9Ew/ORhm2qM9i6qRVVCUZ+XMqeh2cGxsYVl1wYx4Mbmieof2YAdU5x3boafOia+olVQfnf0Qkwmhc8kG7Guy5JYiwvcy48eT5U+XhBcfsNDXhyWwdaGgJkxxyMKS/1iyh6N7ehKsFndXgpT4SCT9/Zio62EONlDAWGCYWiwjnFF+5vw8fSzZUVAoiB4YzDJRfE8b0vrURXZxWGM1FFjspI/etmQP2nCgVNdVEoyJcpFASGMJp3aGkwePrPluND19RDpMI0wORAiAIt9QZPbOvAXTc1YnDYghhnPdDMQG5c8Y4Lzo76TxcKPnj1uYeCICAMjlisXZXEP/7lSlx2ceKIDqJKXAbyRJKGCejdksKff7gN2ZygZPWsdAEBKJQEn7i9BVUJPrLaODe2ii42+fiGZjTVGxTtzEMBUwTEgSGLO29swOOfXYaWBgMnUTio6DzA5PcXAe68sQF/+8mlqEoyMmMOQUAzYpThrMOHrqnHH1xRA+cUhsvzfqLAslSIT93RiuyYzOj3GgaKVjGWFzzyx634/H2RLhFFWd7vvEgEER1NwlzfVYNvbevAmrclcOiwnRblEgHjRUFHW4hP39kK0dMnfM4uFAAbrq3HdV01GBmVaYnWwBCyOUFNkvG1TyzFRz7YFMV7BZh8JvCkA2adYtXKOL7V04HrrqjBcNYeU7U71SzNFwRbN6bQVGcm71You3BVBbZtSqGhlqNeQjr9dzk86vC2ZTE8/qcduL6rBva4CqQHwKnEoQC1VYxvPLIMd9/ciJGsi2YNn/zzQxPUf9268lH/SUOBAB1TQsGpagrMwFDGomtNEv1/vgKrL4zDOl2QaWVeqDl81Uggbt2Uwhc/2o6SUxRLx4rDSepf0T471H+yZtLJUHD9u2uQGT1WD0w+eiTrcPfNjXhy23LUVTNEsGBrCryQy7hmIluWvrYeT/ctR201IztFHBomjOYFn7y9NaL+ObiqaPL3f+auFJKJo32ExgAlF4m9L360Hds2p8ATuYSFXFbmxdDM4ZzisosT6P/8CqxdlcTAkEUiFnX43NBVg5uvqo2WVGZu2Mk5xcolIT56WzNGsg6JOCMzGom9J7d1IH1tlNzBIth4woujjz+aacvbQmz/zDKkr63DvkGLxhqDrZtScy6smCOdsvnWRlx1aRVe31fEZRcn8MTWDlz5zqqj7Wbw+wLKygST4vCvHlyC9qYQK9pDdKTCiYTK3IYn1SiuP3JXK9qbQ3zu3hSqkwznsKg2mQSLrcFj8sDSh+9oARD9fT4SKpNx/Z0XJfCVh9qPJLOM8TuD5kSETd5NOd8xVvXInY6LsocwWMztXn6Hse8J9OYB4M0DwJsHgDcPAG8eAN48ALwtjjyAKI50x1AFn9I03zfxBfN11XF1givqIIYzJbTmayyCuU6bGiaMjSvu/cL/Lbq8+extlARe3VtAIk5zfjlbMC/n81nFj38+5i8jmWKJOCPgCgDAJAhqqzz/n6yoVDki0N9Ed0IkqKxVgL+H+oS2c6qkVUAyQZ4BpljR6rxMimCuHe8kcv6WW5uOdNVShcf+WEh4+pkR7NlXRCI2t0JwXhmgygPgCAAMV6AGcBM/lQ4AJxUoAieZYPKnwi/7hi8GefMA8OYB4M0DwFtFiMDJ3Pd85L99DWABACAWEuIhwfplIOIxmremmNMAoPzHZU+e2lW0iqefGYFhXxHGxKEW+w9ahMEsZgHJ6LQBoDYkkARndcTmNErBIsBr+4re+VMsDGgWDo46mmnRSX9OAwAU8lAJrmlEVeqcLaoJYqRlhmY85ktBU90kWv6mC5ESxBUIkJITHgEArE7raVYBpOjpoUMvfDpLoN+qEsQWNXpFnTURWOk/orMDK3VWxVlSsTkbDu0BAPRBT78M3N1JEYDoDQCwpZwSkQ/Wi0xYEBGcLaiIgogO1BakgJPcknsiAAZaJwCAn4IIxULGj+ciFJZEjFJhVAECEb28b9cn8tjQz8eL+xMBsH69AIAlfQFScsV8xoizC+doS2/TtsL4SHSapfKPp07u0wNgIkYE1cO/hMp+sSWyxZz6pOHiOkZFnEUxnzEQK47df06d3GdIBZMi3W8O/PDhMSL6kYKRHx1wzMan7RZL/GeDQm5EXKlIqu71Q3Vj/wuA0Ecyo1qAI3oCEM1lDrC4UmXv4Vpk8T+XfUvAAYjp2/j+QwV095jpF4N2bHBQpUOxvf8Btb+ypSLlMvuFTeBZYKGzvzEojh/WfHbQQG0BZJ8CAOyEzKwauGEHY2efBfiLbGKUHdqr4qxngQVeWCAyyB56Q0Ahkbh/GHzhvteQ7jdA3wwBsCMt6OnhwYbsd1UKr9pSkSMWCD0LLNTYPzn7RwcAuKIz+AsAdHz2b5oagBS7Ownff6gA1gfZhHT44GtqS3n4bb0LN6k8MvBrB04YiP3yoRe2vIp0P59M/E2/HzHdb7Bjg2vt2t4Pk0jH4nHbuvzyQMX6ds4FM/kFHMRxeOA3khl6g4n5deeCtUM37hlFX6+errJ75g3au/uBHnDwWt2/BaC0LeaboKLJujZSrwkWjPPzowM6vP9V4SBU53K3DP1ky2tY/xxh5+nL+tO5TFWBXmR23TPkpHA7mxCZod9hdOh3ykHM64F5d34Mhfwwht582XK8LhBb+OTQT+7fhe6e4HTUP7OewD4SpPvN0Ev3vSSucB8HSR7a/ysZHd6rHMbhK0Xzo/g5iKOQH8HgGz+z4GSopdHHDv7k3q+iuyeIVnDl3pPQ/WyAnVfblq7t93CQ+IaUcq4+dRHVNl3IUAcV8SFhjo4UYRMiPzqgh9582RInQpXxxwZf3HQvepSjdP70OrpmdkjL3icF3c8Guedv+2ly6U1vclj1gfHRASoVsi5R3cwmiEHVLYD9Luep4zVK9BAxMoN7ZHj/L4nDOqOSj5yf7jf4eqfOpJ3v7Lw0QTGtV37jBkLsmwJaEjDbhra3m0RNVHFSsSjL1Z3e8ZHj2YCYURzP6MjAr10hlwmYAwuVhwd2bfzqTGf+uW9Lm1geNq/92lKTrH0cFN4gLo94st7WNq00ieoWIiKIcwDkyGFInhmm5/DJqh5xNOOL44c1O/SG5LMHDDgJgvu1SmHT4K57no+cT3o2YuzcvDEBAgBoufLxTQz+nFK4VF0e8WSDq65vp0RNCxkTJxCgqoDKxMLBHxFygiuIQGAQEUCAOItCbkRymbc0PzpoQCEAVwQFX7KF3JeH//u+wzMRfLO0MVVpcrnYduXXU4Lq+0H6YcC0qVgEJkCYqHXxqgYNY7UUxBJMbMDGd4VOPSZOxUKcVWcLWiqMaWF8WEv5jLG2SJFUcwUifpq09JUDL255eeI/M0CyMHYmT2GDVNdjbQiTt0Lc3eJK64hjE93HAmYCkUEQJsQvHqecnOKKJM6S6GQIIEAtwLwbZHaI2O8eenHjr46OdVrKsXejzLNQCekdPAkEAGh/71OrFdqlou9T0TWq9iKo1JGJz81Nj4uEAlQtSGkYTPsJ/Esw/ZgNP7+/Lf6zI+OZ7jfY8YqeqrK3gM4mOAIEOV6YrOz+XkNh/OASjde2w45iEV9bVCazABIguGw8XLFnb2owO3UCzZbj5/Bwih5GNxipTj0ZILydIpwOvEJzMWbzwL9KQC8h3elFIE7SgxG5xE8Sb968efM22/b/ZwK0wBwFVp8AAAAASUVORK5CYII= | Decide whether the attestation can be signed, and what the green actually rests on. | 1 | 12.0 | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#AppRoleProfile | tablet | /cfo | Chief Financial Officer |
+| Corporate Controller (human) | Corporate Controller | human | #0f766e | shield | iVBORw0KGgoAAAANSUhEUgAAAIAAAACACAYAAADDPmHLAAAX6klEQVR42u1de3RV5ZX/7e875577DoQkCj4KVRTxjYptLQ1aK2MVlNqLKFpArQXbsZ1q62o7nci4prWO4xrtWogC4ltIVBCq9VFbUqUyiqiAUasCIi9BSW7u+57zfXv+uA8TwiMJCcm9nL0Wi5XF4d6ss3/7+dv7+wBXXHHFFVcOUaFD7Hv7u/DB/kJ5UJRdVycASAwdKjBtGtDYyK6u9yB1dQI1NQLV1RKjRxOamkrYEuvqBJYvF2hsdDr8WyQiK0wzDDPBsJ1D2xuYBsMOUNS202hoSO3pXQEAGhp0b3iInn/5kYhs98vW1hrBI2uOI8ZoZn2qVuoUaD0YRIeDXUeQ0wKBgBgJ+ggkPmHCOxL6tdaQsw73/ym513fbrwBQVydw660MIgaAwOTLTiHw1VrzRcTqOJaGBBjg3JcKIVzFtw3+zNCcfzkgkFYAaBMZ8mXW4omEwl/R0KDaAEH1HwC0+YUCkyd+h4h+wUqdx0JKYoaQEqbPp0yfj02fl0hIMiwPufb/pRKU7bB2HHYyGXZSKWRTKalsm5gAyuFiDZG4O6bEo2hoyKKuTmDWLD5Qb3CgABD5X4ADkyaeBIE7ALqQtYYUAlY47PgGDhCGz0fCMIgAcN4LsOv+d4sC1O5vrRRUJqNT0ahON7dIx7aJDAlirNOsf5lctOTPPeENqEes/vJLbgWJX7FmjyDS/qoq9g+qFIbHQ8wM1hrt4j25VeBe4kD7vEAQiAS0Ukg1N+vEzs/ZyWYlSQkCFlI6+pPYkpe/OBAQ0IEo3z9x3GBh+RewkONg2whUVyt/1SBpeDzQWgNau8ruCVAQQUhZBEJs23YwkQDoQ9LZ6fH6ZStQW2vsseLqcQDkv8g38eKzpGU9o1kPllI6A446SlrhEGmlXMX3MhCcbBbRTZ86mXjcEKbhwHFuiDcsndsdEMguW/5zzynfxIvPEpbnBVaq2hsMOpXDhhqG10vsOK6L78VSEQBYawgp4ausFACrTGtMwmNOsEYM35p97sVViEQkmpq45wFQVycwe7b2RS4aLUzrBe04AwOVA9XAoUMNELlWf5CBAGZ4KyqEkALp5hZNHs8lnhHDt2YbFncJBNSVbD8weXwNsVyjNdf4Bw5QFUcfJVlpVyl9GBaEaSKxYydHN2/WwrIk25kLEg3LXupsYig66fpz7QktH9GgGm8o5Aw4+mhX+f3AG2jbRqCmmsJDBpPKZJiE8Uhg8vjD8soXBx4C8kgKTppQx4Z5rSRyKr86LOf284mJK30LAlYKnlCInHRa21k7JBinZr8/+THU1ND+QoHsTNwPRSYcz0I+wUpR5dChwvB6yY35/S8vsEIhkWlucbSQw72fbd6QbVj81v7yAdFJkvoeZjaD1dVshYLESrnK72+iNYRpIjxkiOBsVrOQt4euvnQQ6uv1vnI9sU/XP2uWDkyacC5L4wIhSAWqBkntWn6/DgVWRVhYwaBmIQ/Xaf5XEDEiEdF1AIwcyQBATL9lreEfVAXp8eTKPVf6dSs5UF0t2bYZhJ8Er7i4Kk8hU1cAIDBrlg5MHn8iE42RJNg/qNK1/lLwAlrDCofICgY1hBwEx5gIgFFbKzsPgNpaAQCs5HQWwrAqwspwrb+kWsa+yoFgrZlJX4c6CIwdqzsPgMZGhUjEA/DFxBq+gQOES9+WmBcIhaSUEgw6LfT+pcdi1iydn83cDwByD3FI2ENBGCaFwYbPlwOA6/5Lp0NoGDD9Pg0hPdD8DQDA8uWdAED+IaXFNyCkx/D7tJAS5Ta/J4WAIAIRQZbbeBoziAieQIABhiaMBQDU1PD+AZB/iOCcBQCmz8tU6PqVkeKjqRTimQwyto1diQQYgCFEcSKnHGYMTa9XEDPAOAXXX2/mewLtxNhb+cfA8QSG4fNRqcd/IoIkgq01mpMJmNLAeccdjylnno2BvgDq31qFZ5vWYmcijpDlhdcwoAtDmqWaBzBDWBYJElDsDK1MbPLtImrNl4O8NwAQbr2Vj2xq8u2i7GAwIIQsWZMQRBBESDsOWjIZDPT7MeWMs/G900bhW8cMLz53zlePwQ1jxqL+rVV4Zs3b2LDrC3hNAwGPBTCguDSrHyEESAiGIG/W8R4BoBV1dZQfJt2LByDi1sgFPmjrKGEakFZurq+UEkApBJgZSTuLjO3g6IGV+Gntebjk5NNwTFV1uzFsylvL8TWH4bfjLsLMc2rx4vtNWPD6P/DOlk8hSCDg8UAKAa01SsYn5BJBkqapHaV8rHEkgPfQ1ET7DgEAyDQZNtml5uYFEZTWiKZSkELg5MFHYOror+OCE0aiKhBELrnVxWdlAdRE0MxgZlQFg7jyzNGInH4G/vbhB3j49dewYsPHaE0mEbQsmFJ+OcNfSr0BIfeoT2MfDBCVmptPZDMIWV58+7gRmPHNWpwz7FhIQe0Uv7eMXxAVY6dmhiklLhgxEheMGIn3PtuG+StX4Ll312JnPAbLMOH3eEoLCMzUNQD0dzdPAiAgmc0iZWfxlcpBmDzqLEwb/XWccPjg4nNK65y1d7LUKySMDEDn/+8Jhw3GnZd8Hzed+x0sXP0Gnln7Dpq2b4UkgaBlgfKepxTFKMUyjpnRmklBacZJg4dg/Emn4gdnfQ1VwWAxvnPeqrtb41P+uwAUw8PgcAX+bez5+PGYc7FkzVt4/M3XsWrTJ0g7NsJeH0whoPLPugDo9TJuBC47dRTGn3gKPIbRIb5TD4eZtuHBIyUmnX4mJp1+Jl75+EM89fbqki0jjXIo47rq5g8UiG3Dw5hjhmPMMcMxs0TLSKPUyzghxEFv5e4pPJRqGWmURRnXx16qlMtIo1zKuP4ChFIrI/scACnb7tEyrr8krPstI7dthRQCfo/n0AQAAdBgDK+u6ZUyrj8c+tCZMvLdbVv71AsYfWUljlIIe31Yct1MVPj8vVrG9bfw0LaMvHzB/Wj8+EOEvd4+aSYZfXkgnpHn5pXW7SwGZXwKSCE8OErBkBIew+jTxpHo61MROa94OoTGzQpgJ/T9UTnuUV2HuLgA6I7XKuVpIRcAB+6+2zatXAAcIlKw+G3RFky8+06s+XQTpBBwlAK7ADg0AMDMuOGRBVjy+ms477//C4+89iqM/Mh8qYYEFwCdEEcpGELgjuf/hCVvrER1dQ3Sto1r5t+HWxqeyJFS+TrfBUCZidIahpRYtXEDblu6GOFgCFnbhiklgl4v7nj2GYy763as3fxpsYvpAqCMDnAWRGhJJjFt3r2wlZOjqvMhQTOjZsBAvPzmG3h2zVsgotwBmS4Aysf6iQg3Pv4Q3t3yKYJeX7vM35ASO1qjmHjOt3DLhROgmSGldAFQNnFfSsx/ZTkeeaURlaEwHKXaLV2kMhkMq6rGnKnXluzerAuAPR63k4v7TVu34Jb6xxEKBDrW/MzIKoUHrp2BmlC4SFu7ACiDuM8A4pk0pj9wH6KpFIz8FE9b198Sj+GXF16MscefACd/PL7rAcok7kshMOuZp/H6hx+gwu9vZ/1SCESTSZx34sm4bWIk93wJE1miHK9d6W4pVij5lr69Gv/7wnMYGK6A3SbuExFsx0GFz4f5068vMnrkAqB/dOqKwyTdaMrovOVv/HwnfvTQPHhMs8NnCCLE0yncM2UqhlZV5+J+ic8wlAUAnHwClshkcN38Oah/Y2Vx6qgrcd9RCtcuuB87Wlvh9XjatXcNKdHc2oofnz8OU752TknHfZTDbuCXylcwhMT6nTswff4c/H3dWvz53XU4+6vH4iuDqnKDmftRVMH13/7cUvx13RoMqhjQzvVLIRBPpXD28OPwh8gVJR/3y8oDGELi5ffexZjf/yde/fCfqK6qxmfRFlx1/2wks9niLN7+lL/8g/fwH4ufxIBQuEPczz0jMHfaD3PbPiUe90seAIVWbCKTwey/vYQL77odLckEKvx+pLMZDAgE8Or7Tbhp0aP75O0LJM7n8Rimz58DQ4gOB2FIIdAaj+N/Jl+Nk488qmxcf0kDoDBvv2rjevx43hwELC88hlFs3dpKYVBFBea89ALuXf4XGFLuMR/Q+ed/vvBRbNy5Az7LatfLN6TErlgrrh5Tixljv11kBeGOhKHPdwc1M7513Aj8fMJEtCQSHeK8ozUqQiHcvPAxvLFhPQwp23kCJ+/65yz/Cx55de+t3qHVNbhr8lU5YqgMp5ZFqd97f+ekKTh35IloScRzwxltMnvKAyUy+27sjMUg8j9rrWEIgVUbN+CmhY8hHAh2CBPMDEdrLLh2BqqCoWK4cAHQj2bsC8ndA9Ovx+EVA5DOZtspSWsNv2Vh864vcMV9f8xt53JuQzeZzWDa/DlwtCpuI7d1/dF4DLdNjORavUqV7c6C6C+zdt09Bk0zY2hVNR770U+QzV9bR7uxehWBAF5euwb/vrgBUkhIIfCLhifw7uY9U7y74jGMH3UWfvnd8cUqodfGzHAI7wUQEQIe64BAUBjMHHv8CbhnylS0xGMdOHlHKQwIhXDHs8/gmbfexOLVqzD7pecxMBhsH/eJkM5mcXjFANx95Q96+Hr1PVcgpjgEN4M4vz69Mx7DU++shsjv13e7FyAlHK0w89zzcfU3a7ErGoVpGB1KR6/HwoyH5+OGRx5AwOfv8J1EhKxt476p12FYVXWnmkjd7VwaQmDt1i1YvXkTApbVZ0OlfeoBTCHws6fr8fiq1yGFgDqAEzQk5cLBPVdOxVnHDkdLvGNSaBoG4pkM4plMB4rXlBLNrVH8bNx3MeG0Ub0W9wvKX/3pJlzx0DzsSiZg7JaDHBIAKJRVQcvCjU8vxG/+tKRY3nXnZRSSwgF+Px68dgaqQiFkbLtdUsjMkPkjZdp+R4HiHT38eNRd8r0iJdxbyl+0ehUumTcbsUwaPtPTpyPloq/pWwCo9Acw+9Xl+PWyxZD5cNCdl1LIB0YOOQL3T/shUtnMnomfNp9doHhDXi8WXPMjBC1vr1C8dr6JtGj1Ktz41EKYQsAjJXQfHyAl+gOHr7RGTTCMe1c04lfLFhePdO8OCApdvwmnjcIt353QIRTsaXc/kcngj1dNx8ghR/QKxau0hiklFq1+Azc+tRBByyp6O7cP0IbVqwmGcN8//o6blzyJRL6m75YnkBKO1vjdZZdjwqgzsSsW2yMITCnRHIth6je/hSlf+0aPx/3CgIoUAvNXrsDPnq5H0LIOOOkt20aQozWqgyE8sHIFJj84F63pdLdeFgG5gxiYseDaGTjxiCORSKfbgUAKgVg6jROPPAp3Tb6qx+N+8Rg7Ivx62WL8fHF98VjZ/rRGJvrjOHZNKITXNn6MKQ/PK4Kgq5u4hRddGQjgoetmgsFIZTIwDQOmNGArBUHAQ9fNxEB/oEfjvm5j+b9ethj3rmjE4eGKDvmHC4B9JExVgSBWblyPKQ/PQyydLpaJXU0KldY4Y+gwLJp5Iwb4A/iipRlfxKJIZTO4b+p1OGPosB6N+wWrl0LgV3nl1wTD/XaLuN9OBNlKYVAgiP/7ZAMue2AO7r7scpxw2OAuu+rCCZ2Xnn4mRh09FIvfWoVEJoNxJ52CM74yrGipPan81nQatyx9Gg1vr0J1MARHK7gjYd0EwUB/AGu2bsZl8+9D/fQf4qTBRxTr6a5wBkprHD2oCj89/186KKynlT/l4Xl45eOPcFg43Om5RDcE7CMnqPD50ZpO4fIFc7F22xYY+Xq/OzMEjlZwlILmntvkKWwFFZS/cuN6DC4B5ZcMHewoBb/Hg2g6hckL5mLN1s35/r/u8nl9hpAwpIQg0aOLJNF0qqj8QYEgsiWg/JKaB1Baw+/xIJZJ47L5c/Dk26tznqAP17EL84Hrtm3BRXP+iDc2fYJKf6DdUCncsfCeBYHXNJF1HNzQ8DiU1rh81JnFTd6DrXxDCKzdtgWTF8zFrmQCFV5fv074ymIvoNBWDQmBG59aCAC4fNSZvUbg7I/OnfzgXETTKYS93pJTfulOBecz7qBl4adPL+wROrm7dG40nYLf4+nTUHRIzgQWdgGDlrdH6OTu0rl+j6ekzwsUpb4NDPQcndwdOrfUD4s0ymElXDEX6WQG8PvxE3u00dOezl3U7xg9dz28h+nkUqJzXQD0Ap1cSnSuC4BeoJNLic51AdDDdHKp0bkuADpJJ7/32bb9gqAtozez/nHMfe2Vfk/nugDoAp28btuW3OTwHkCwO537xJuvY9AelkYPHQBQeXi8ztDJpUznovMzctxpALBtEzjfIyiDleh90cmlTud2oawxOgsAMjNemwgtzBo6a3M5nIezNzpZ5hm9UqVz92HxYKWglSIw21pQCwBg5EjeFwAYdXX0xdKlMSbawAC0crhwNm45gMBrmrCVwsz6R7Fk7dv4YMd2TFpwPz76fGeeztXldOYxa8chgJMey/kIADBrFu+7FdzURPkUYBMDcDIZ9obDZVMCFdq6AcvCzUuehM80EUunUVGidO5e3D1ICKhsljUzAfgslPRkosy0e0jvGAJ27Mg9wXIVQLCTKZTj/T+GyG0HxzMZ+EyzrCy/eD1vJsNMAIHWbW5oSGHSJJHflN8HAMaO1QCgpfoHtFJOMim1UmWRDO7e6qU2a+XlKNl4ggECCK+0M+59AiAfI8JG6j1i3q4ch5xMhkFUFnlAx6truRwvKYZWCk4yKaGU1oJfbWvc+6sCGJGI/OzRlxIg8VdNhHS0VQnhnixfSvE/G09ox7aJgPWpluxaAIRZs3TXOoFMDxIzp5ubRTmGAZTxLeWp5mbNOaN9DM8/n0Ftrex8J7ChQYGZEiN3/R1ave/YNqWaWzTlL0l0pR9bv5Swk0lOR6OSWGekoEcAAI2Numut4EmTBGY1OgLiD2QYlNi5k9n1AiVh/fGdn2uWkkjzotZFSz5GJCIBdBEADQ0adXUiFksvhHI+cLJZkWpu0cL1Av3c+lOcjraAWGcJ/DsAtHv3r7M5AKOpifD88xkmdSMZBsW2b2OVzQJuQtgvM38AaN26VUEaEqzvjDUs/QCRiNhT8leQfa/TNDUxIhFp1y/5yDrhuBO1ECc5iaTjr6wUrhfoX9YvDAOxbdt1sqVZEmO9ZWauTn1vio3Zs/nA5gHyoUAgNYOY16fjcRnbtk0Lw3BDQT9SfjrayvEdO7SQUgmoKbsee761TbvjgAZCGABaG17cJUhdKQ0D8R07kdixk4VpuiDo67hvGMgmEmj55BOHvJYBx7k5Vr9sJWprjX25/s6FgII0NjIiEZmtX/yp5/jhW8kyJ6Sbm7WQBlnhELnVQd9Zvp1I4IuP1zswDRO2PTfRsPQ3qK010NjodOZjOr9S29TEqK01sn9+cZVnxPCt8HguSTc3ayKCJxSiImXsAuGgSM7tR7l5w8ac8h01N1G/5HrU1Qk89FCnma2u7VR/8olGba2Rfe7FVdaI4VvJY12SbomSk04rKxQU0jTBBVbNBUKvlXpEhNi27Tq6eTOR15Kw1dxE/eLrEYnIfNLHvQOA3UBgnDB8pZDGt+1sNpxpbnGk6SHD5yMSIucNXI/QI0oHAJISQko4qTS3bNqkUi0tkgxDQeubEosW/wZ1daKryj+w4/AjEYmGBuWbMGGI9MkHWMpxbGdhBYJOoLpaWuEQUZ6VKiaKLhi6pHQQgYTInWecTHJi5+c61dIi2TBA4H+Ssq+J1y9bgbo6kWdxubtX7xwQCAAgNPnSa7Sm2yDFELZtWMGg8g0cQFY4TMI0iEBfbta4lcNemzmU/wMAWilk43Gdam7hdDQqWQgQOAsh7/A40TubG/4S7UrC1/MAKH4GAyAOTJxYAw9uYGAGER3GWkMaBkyfT3kCfjZ8PjI8HkFCQBiG6w7aGr3S0FqxzmbZSWc4m0hwNpmUjm0ThABpzkDQ49B8V6J+8ToAyFu+7onLtw5c2niDwOTxh5HwTGCtp7HSoyGFgdxsSu6CZyEgPR4NcDecVnlavnYcUkoRF045IQJpBQjZBOYGErQw/sTT77d51xo98PZ62goJkYgoAAEAglMiI0nz2cx6DLM+iRUfC9ZhGIZ0Q0GbPn6uemomwnYI8R6AV6Q0V7RmeXXxfUYiEiNH8oFafW8CYHcgdEBpxdSpA1Q6Opil53A4jqt8ADAMaK1iHiv4UTSZjLU1oN5S/MGTujqB2lojz0m7cb+z4fQgvbO+UAihro4K+weuoD3x1gkCxxVXXHHFFVd6QP4fEHLAgjwxL/4AAAAASUVORK5CYII= | Prove the close controls worked — not merely that nothing failed. | 2 | 10.0 | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#AppRoleProfile | tablet | /controller | Corporate Controller |
+| Finance Analyst (human) | Finance Analyst | human | #0891b2 | ledger | iVBORw0KGgoAAAANSUhEUgAAAIAAAACACAYAAADDPmHLAAAPV0lEQVR42u1dbXBc1Xl+3vece++uZEkrY0sWhgQHbMACAiXQGTpumnZIJpOZZvpj/SMZ2gaKMR9J00nJDFC6WhgzCRNKWxLKx7RpSmipdvqvM5lMJ2ko0CQzTCcBLBuCAdvI+EuyrV1Ju/fe8779sStbYINlWyuttOed0cgeS957z/uc5/167rmAN2/evHlrU6PF+1z1q3+yK3Q5AoBQKBAAbvxdUCyKd/gprFBgjAwSNm4njIwoSiVpNiioqTcDMIrF9KR/y+cNLv5MN6YPKOIMtbXTw6oimyHUwioe/cb0yWs1bIASmgWG+V/8fN5geFhApA0g2HA83EDK1wPySRV3lTo3AOY1cG4Ro1CrmALEAFAma98EYTeUfi2kP0/j5DU8VZx6HxhKm+cVCDSvO35oSGccH3xt21UsuEkk/QJEN8AGpn6/CgLAzJ7yZ5mInPAqEeBSgGgPGfMTIvxb7b1f/RSlkju+yWb+3BIAqCPTAUB057YblfRuOPf7aqwhEbAxCDo7ne3s0iCbJbIh2SginweecLhLYpU4URdPa1KpIJksG5ckpMyACIjoFVX8XXIo+SFKxRiFAqM4pADp4gFg1q4PthauYBM+rITPqzgwMTK5lWl2dR+bTAdxEBARQVUB1fp3b7MwQAARqOEScQlcrSbVI4elevigSeOEKAgAkddA+Gb83b/60XywAZ1TrG98cHB7cYjY3KOqIQPS0b9Gs30DbKMMqQhUBJjtcIKP/adMB/R9rEDMIGZImqI6dkgm949qWqsZshYEfa52rHIXnvnW2GwGXhgAzHzglnsHwjD7fXDwOdSq6Bw433X0rzUmiiDOASInYpq3swcFEdja40Co7N0Nx8ys+huXVr+SPvngSygU7CkrrtOYOQvat3j8Lmdvvf86G3X+twquNoQ0t/5y6ug/n0GAOnfC8d7555wfAI01JULY3UPRylXkysfStDa9moPMH/M1m/bLI8WXUShYPP+8NI8BGjvf3nr/dRxFP1bnejPdubR73XrLQQBNU+/wBWAEYgaIUBnd7Sr79jKFWaK4tqX25NDTZxoOzBklfI/fJfa2e6/nMPtjSZLejvNWu9z6yy0AoIFQbwvDCFBBZuUqZmNRGzsolMl80V79O/vcv9z1MvLDBiMlnUcGKDBQVNxyT1+Y6XhFRfqyK1e5nk9sMOrc8TjlbeHZgIMQk/vf1Yndu4SirKHa1GdrTz74X3Nlgrl1Y/KDBABhmH1GQX2Z7lyau/hS875Y721R2ECSGJ0DF1DXhetIalVVEz6DW+7przu/wOceAhpICrcOFTSMbjGEtHfDoJ2doXpbXBCocwh7cuQmK5ImcZdl+0n3hd99Fn0j9aHSWTNAQbnu/AcuhTH3UVyT3Cc2GK43JLzzWwkEIuhet95Y5hRheGNwgG5CqeTqw6SzDgFDje/y96oIOtcMaNjTSz7bRysOE8BBiK6LLmat1YSIv4U7HzoPw3kBlM4cAPlhg2JRotuLn4ENPssE19G/1ojzzm/dUJAgyq3kaEWXaBCsCST5KogUwyU+cwBs3K71MK/3qwg6+tbARNGJ7p63lpwsA0DHwFqDuKYE3IUthVXYvPlDWYA/NPYXixLc8cAgiDcZIu1YPWDE1/pLgAVSRD29FK3oErXBeZG1fwRAURgyZ8AAQwwArPoVNdZGuZXOZDJ+9y8VFmBGZlU/4JyquD9rqLPkTBpBhHwhCFbiFTL20t4Nl0vY1cM++Vs6+lJ1grHtv1KXJAkZuTL+XvENQBkgOQ0DKAPQsC+6CGTWGWs0yHSwiqf/pdUhDBB0dAqsDUnNDfXQPsSnDwGNHyJNb4A1oe3oFAqC98+qvbW+zJAIQXePNsQ3vwcAGBw8yYn2pF9u/JCKXAc2CDq7tK7kWRgNB7VHor4AJKAIsp1cd5xehS1PBsjn09MDYPv2mWu8FKow2SwthHzLUF0iGLvlnWgGTGAiuGauaaMzaKMMGWa4OL0I0b4siCbq5eAJHeEHAKCEISgmJrI6jQECwDakZtO/IcKxOAGD0N8ZgZdhrqGqICKMTceYTBLkoqDJjKAgY0DMCuZMmNLaGJhAYYhQhH44AxAp/uKRLGTiQg4YNszUGaBJTmEiHK0luPHjfdhy5cfxW/052GWabCqAXUcn8cOde/HsjncRNthAmyUcsZZMGEnqXJbgLgCwAyOD9NEhAACqsYIoaXbUMg3nb7nqIjy8abAt8rNr+3O4tj+HT/X34us/exVZQwukK+TkzFrBqtRs2p+I6zv/4U2DcKpwqtAG5Jbrl6gidoIvX3YBvvmp9ThSS2CZFmJYRGcvCGlaNky48+p1xxfHUF0Vv5y/mAjWMEQVNw9+DGtXZFFzsmjVDy/Wg9CxEwx0ZnD16h5Qw/ntYjOLfl42xFWrujGdukVLfHmx9Y3t3ltcbNz7JzTb3DwAPAC8eQB48wDw5gHgzQPAmweANw8AeEFF21yrxRI92nQx++dzcbxlWhLtbbuUdhMBGJuO8cLoGKZTVz9YqUWvlkC4tj+HS3Kd0BaWui0pBnCqeGF0DAenY0SGW/akMQLgVPDi6DhWZyP0RNYzwLwsqiimU0HEXB+vtjDDhkSIRTGVOPREtmWfpOelOD1bCsmVYmmcneHLQF8Gwr/koI1LwSWVBHJDMuZUEXDrxwKZuU4PgPmrra/tz+HF0TEkTlqYCxSiwJWrunFeNqyXgeQBMC+0f0muE30dESpx2rIPkCgUATNWZUP4RlATmKA7tOgOl9ylewDMFxPo7NagtugFLhHBq12yVQC1cElAvgz05gHgzQNgmTRW1CeB7akHWEpzfa8HaPO5vtcDtPlc3+sB0N5zfa8HaPO5vi8DvXk9gC8FvR4A7TrX93qANp/rez1Am8/1vR7Am9cDtPNc3+sB/NHlvg/gzQPAm9cD+GvyegB/DoDXA/hzALwewJ8D4PUA8HoBrwfwegFfBnrzegBfCno9ALxewOsBvF7A6wG8XsDrAbx5PYDXC3g9gNcL+D6ANw8ADwDfQGnn+1/0N4e20ytj8SEv0W47ACiAgBmHp2K8fWwKogpRbbtdP5U47Do6iZB50e5/0RjAMDCZpPjByB4wEZwo2gEDCiBxAibCj945gJ3jFWStWbRQYD+Cn5t6TakocpkAz+zYi2v7c/jSZRcAwLJnAiZCaBi/PnQM9740ghWhWZh7Zta5AyAOCWbaNn3QrfVQ8PWfvYq95Wn8ycYLsaYzs6wBUElS/OdbBzD0850YrybosE0GAFG9YSGJnSsACLo/AXUeVZFul8QaBAE1Q36lAAwBxjC2/fJ1fH/7HlyxqmtZJ4ZvHZvCG0cq6LSmuc4ngjoHSWICJHEcHAUAbMzrRwCAFIUCo1gs09ahtwX4mCSJ1mU4zdE6zVzNymyIiTjBT/YcWtYMEDKjNwogaHbiS1CXqqQpwbmpNNP1JgCgCP1oBhgcoQaC9gCAq04r0cqmJylOFJYIPWGwrAEgULhmx3xVEDPSpKaiSiA6AN5TO1Xz+mQAbN9Ija35MohuSicrC9at0IbYw9s87H9mpFOTjdWk1/Doo9PI5w1K5E5TBg4JAIiR/4VzLpksG3HJ8j0ladnWm4q4XFbUVVQv1OP/Rjp9H6ARI9LMih1Q2Z+mCblqVcHs+7ZLSDotziGdLBs4JyLy4uzNfRoGIMXwsMEjd08S0U+VGNWjY46Zfed+iex8MgZx+ZikSUwQeSuNxl8FQCiSzK0TWJqBgvwzRLR6+BBLmgLsw8DSIABC9fAhUTYA07N47LEaCgUz91ZwabODKtX68T8QtzNNEqqOHxIyFvBJWkv3mckYJJWyVo+OGRJXYxc/0wjtcmazgM0lRrGYAvg22YAm33tXNU19MtjiCCBiTO4fFTWWIPLvtae27UJ+2ADFMwRAKS8oFDgJxp6jtPZ6GsdcHT8obD0LtHLsT6bKWj0yBhKJAX4IAH2w+zfHaSApRgYJjz1WA/RrZAMq792trlYF2AuJWlUoWd79ttMgMqruO/ETf/068sN8quRv7rLG/LBBabMLby8Oqw3yUZRJey+70qqk7XGK0hLZ/RwEKO99W8rvjTIzvxUbdw1WooLikAKkZ68HaISCOJatJO6tamXCVEbfEQ4iHwpayPnVI2Na2bdX2FgnUv0yHitOHGdynJMghBQYAv6xOC5J/CU2FpV9ezH53l7lIPQgWOy4by3i8gSO7Xo9pY4uC5f8ZfrEQ7/ApwsWxaJgXhRBRRLkh0361IO/pDS+jaMsT7yzSyb3v6scehAs5s5PKmUc2flaqkEUoDr1dPxE8W9RKFg8X0zn8t+YOX/gSElRKFj3yAMv26s37UMm88Xa2EEhYoQ9OZq5KF8mNt/xIDpO+0d/syPVMAwQx0/H/1DY0hjnC5r2bEuhYFEspsFtQ7dyFD3lqlVke1e67nXrjQlCSJos71dstECpBwCV0T1SGd1D1LGCUJuuOz8/bFDKy+ni/tkxwIw9/7zg0wUr/1F82V5zwy/IBn+QxnF39fDB1EQR2Y4VRIYBFSzL89UXY8ej3uFja5FOVvTYrjfc9PghQzZwkPgb8eOF+1AoMB6/U8/E+ef2dFujPMzefPf5rqP7n8DB5zSuIlrRnXYMrDVRTy8RMcS5OhgAzwxz7efqibUiY0BESCplndw/KtXxw0aDCKzyhkvSm9MnCy81aF/PZlp3bt5ogAAAgjseuJlAD6qx5yOuIurqdplV/RTleomDkIgIqgqVBjOo+DbC+w5BpLrDiUBUn7yKc4jLE1I9fECrR8aNGgtSidWYh5Pase/gqW8fmwnJi/d8q+qMhEw7txb6YhPeQZCtyqYfLoUxFkFHpwu7e9RmV5CJIq7TWUB+vDxLwJmmUOfUJTVNpyY1Lpc1mSybNIkJbEDO1WD4XzVN/iZ5ovhaIx87o4SvuQ84z2KDzlu29adZ/KGq/qk6dz2stTOxjInAzDBhJN7zJ9wgaUwuTUlV69uCCHApwGYETCVSPBd/976ds9Za5kOgMc8krIR8iWeAAADhV7dtJKLfVtFNULlCU3cJVLoRhMb3D2aZOIBwBET7QbyDQC+I4ZfS9y75v+PrmR822Lhdz3XXN/+IA1XC5hKfEqV//mgujMsDlInWoFr1jgcAm4GTpJyuWvsmBjvL2LzZncSu8+z4hTvjolBgAIyRQZ0v2lr2ls8bbNxIGBlRlEpNXbNFyMOVUBgijAz6GgAf0OGVhmdKI79JvHnz5s1bs+3/AYvqtJfmNHICAAAAAElFTkSuQmCC | Check my own steps before somebody else does. | 3 | 11.0 | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#AppRoleProfile | tablet | /finance-analyst | Finance Analyst |
+
+_ƒ marks a computed column._
+
+</details>
+
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
 | **App Nav Group** | The left-navigation section headers. A route names the group it appears under; the nav renders the groups its active role actually uses. | — |
@@ -2463,6 +3302,19 @@ _Example data is not shown: the formula simulator failed to run: timed out. No v
 | Group Label | A defined attribute. | _Section header text rendered in the left navigation._ |
 | Route Count | The number of app routes related to the app nav group. | _How many routes sit under this nav group across all roles._ |
 | Semantic Type Iri | A defined attribute. | _Semantic type IRI for this row. An extension: PKO does not model navigation._ |
+
+<details open>
+<summary>Example data</summary>
+
+| Name ƒ | Group Label | Route Count ƒ | Semantic Type Iri |
+|---|---|---|---|
+| Attestation | Attestation | 4.0 | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#AppNavGroup |
+| Assurance | Assurance | 5.0 | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#AppNavGroup |
+| Authority | Authority | 4.0 | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#AppNavGroup |
+
+_ƒ marks a computed column._
+
+</details>
 
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
@@ -2485,6 +3337,19 @@ _Example data is not shown: the formula simulator failed to run: timed out. No v
 | Answers No Question | True when all of the following hold: the question count is 0; the is shared is false; the is maintainer is false; and the route kind is not “index”. | _A domain route owned by a role that answers no role question. Not automatically wrong, but it should be justified. Maintainer routes are excluded: they answer questions about the model itself, which are not RoleQuestions and must not be fabricated as such._ |
 | Semantic Type Iri | A defined attribute. | _Semantic type IRI for this row. An extension: PKO models procedures, not the applications that display them._ |
 
+<details open>
+<summary>Example data</summary>
+
+| Name ƒ | Route Path | Route Name | Surface | Nav Order | Route Kind | Purpose | Layout Hints | Is in Nav ƒ | Is Shared ƒ | Is Maintainer ƒ | Question Count ƒ | Reference Count ƒ | Answers No Question ƒ | Semantic Type Iri |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Can I Sign? — /cfo/attestation | /cfo/attestation | Can I Sign? | domain | 1 | dashboard | The one screen I open first. A single verdict for the close I am being asked to attest to, and if the answer is no, the named blocker. | Hero verdict card (green/red) with the IsAttestationReady column and, beneath it, a blocker list. Right rail: assurance grade summary. Nothing below the fold that is not a blocker. | true | false | false | 2.0 | 3.0 | false | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#AppRoute |
+| Blockers — /cfo/attestation/blockers | /cfo/attestation/blockers | Blockers | domain | 2 | workspace | Every reason I cannot sign yet, each one traced to the row that produced it. | Ordered list, most severe first. Each row: the blocking condition, the entity it fires on, and a link into that entity's detail route. Empty state must say 'no blockers' explicitly, never render blank. | true | false | false | 2.0 | 2.0 | false | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#AppRoute |
+| Assurance Grade — /cfo/assurance/grade | /cfo/assurance/grade | Assurance Grade | domain | 1 | workspace | When the verdict reads TRUE, what proportion of the controls behind that TRUE were actually demonstrated to work — versus asserted by an interested party, versus never exercised at all. | Three-band stacked bar: demonstrated / asserted / never-exercised. Below it, the per-control table that produced the bands. The headline number is the grade, not the verdict. | true | false | false | 2.0 | 2.0 | false | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#AppRoute |
+
+_ƒ marks a computed column._
+
+</details>
+
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
 | **App Route Question** | Junction: which RoleQuestions each route helps answer. Deliberately many-to-many — a question is answered across several routes and a route serves several questions. It is not, and should not become, 1:1. | — |
@@ -2493,6 +3358,19 @@ _Example data is not shown: the formula simulator failed to run: timed out. No v
 | Question | A defined attribute. | _The role question this route helps answer._ |
 | Semantic Type Iri | A defined attribute. | _Semantic type IRI for this row. An extension._ |
 
+<details open>
+<summary>Example data</summary>
+
+| Name ƒ | Semantic Type Iri |
+|---|---|
+| cfo-home answers q-cfo-can-i-sign | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#AppRouteQuestion |
+| cfo-home answers q-cfo-approving-on-unfit-version | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#AppRouteQuestion |
+| cfo-blockers answers q-cfo-can-i-sign | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#AppRouteQuestion |
+
+_ƒ marks a computed column._
+
+</details>
+
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
 | **App Route Reference** | Junction: which other routes a route links to. This is the navigation graph between screens, kept as rows rather than embedded lists so the canonical model stays a DAG. | — |
@@ -2500,6 +3378,19 @@ _Example data is not shown: the formula simulator failed to run: timed out. No v
 | From Route | A defined attribute. | _The route that links out._ |
 | To Route | A defined attribute. | _The route being linked to._ |
 | Semantic Type Iri | A defined attribute. | _Semantic type IRI for this row. An extension._ |
+
+<details open>
+<summary>Example data</summary>
+
+| Name ƒ | Semantic Type Iri |
+|---|---|
+| cfo-home -> cfo-blockers | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#AppRouteReference |
+| cfo-home -> cfo-assurance-grade | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#AppRouteReference |
+| cfo-home -> cfo-signature-dependencies | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#AppRouteReference |
+
+_ƒ marks a computed column._
+
+</details>
 
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
@@ -2531,6 +3422,19 @@ _Example data is not shown: the formula simulator failed to run: timed out. No v
 | Is Readable in Full by Non Admin | True when the unrestricted non admin policy count is greater than 0. | _Some principal who is not an administrator can read every row of this table: a policy exists, so the table is secured, but it controls nothing. This is the violation an access review looks for, and it is the reason 'has a policy' is not the test._ |
 | Is Controlled for Every Non Admin | True when all of the following hold: the restricted non admin policy count is greater than 0 and the unrestricted non admin policy count is 0. | _Every non-administrator who can reach this table reaches it through a policy that cuts rows. The table is not merely policed; access to it is controlled._ |
 
+<details open>
+<summary>Example data</summary>
+
+| Table Name | Name ƒ | Physical Table | Physical View | Subject Area | Is Extension | Field Count ƒ | Policy Count ƒ | Is Unsecured ƒ | Disagreeing Substrate Count ƒ | Measured Row Count | Has Measured Rows ƒ | Semantic Type Iri | Organization Level | Semantic Mapping Count ƒ | Meaning is Only Tabular ƒ | Exact Mapping Count ƒ | Aligned Mapping Count ƒ | Is Unaligned to Standard ƒ | Semantic Type Iri Field Count ƒ | Lacks Semantic Type Convention ƒ | Is Unsecured Governance Record ƒ | Unrestricted Non Admin Policy Count ƒ | Restricted Non Admin Policy Count ƒ | Is Readable in Full by Non Admin ƒ | Is Controlled for Every Non Admin ƒ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| AccessDenialTests | AccessDenialTests | access_denial_tests | vw_access_denial_tests | access-control | true | 18.0 | 2.0 | false | 0.0 | 17 | true | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#RulebookTable | — | 1 | false | 0 | 0 | true | 1 | false | false | 0 | 0 | false | false |
+| AccessPolicies | AccessPolicies | access_policies | vw_access_policies | access-control | true | 16.0 | 2.0 | false | 0.0 | 776 | true | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#RulebookTable | — | 1 | false | 0 | 0 | true | 1 | false | false | 0 | 0 | false | false |
+| AccessPrincipals | AccessPrincipals | access_principals | vw_access_principals | access-control | true | 15.0 | 2.0 | false | 0.0 | 20 | true | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#RulebookTable | — | 1 | false | 0 | 0 | true | 1 | false | false | 0 | 0 | false | false |
+
+_ƒ marks a computed column._
+
+</details>
+
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
 | **Access Principal** | Security principals -- the identities policies attach to. A principal is the console persona a person logs in as; it maps many-to-one onto a domain Role, so 'who may see this row' is expressed once against the domain vocabulary while the UI keeps its own persona names. Each principal owns exactly one Postgres role and one Postgres schema. | — |
@@ -2548,6 +3452,19 @@ _Example data is not shown: the formula simulator failed to run: timed out. No v
 | Has No Access | True when the policy count is 0. | _True when the principal holds no policies at all, so its schema is empty and it can read nothing. Fail-closed by construction._ |
 | Is Over Privileged | True when all of the following hold: the administrator flag is not set and the visible table count is at least 74. | _True when a non-administrator principal can reach every table in the rulebook -- an admin-equivalent principal that was never declared as one._ |
 | Semantic Type Iri | A defined attribute. | _Semantic type IRI._ |
+
+<details open>
+<summary>Example data</summary>
+
+| Name ƒ | Label | Pg Role Name | Schema Name | Is Administrator | Organization Scope ƒ | Role Label ƒ | Policy Count ƒ | Grant Count ƒ | Visible Table Count ƒ | Has No Access ƒ | Is Over Privileged ƒ | Semantic Type Iri |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Finance Analyst | Finance Analyst | pko_finance_analyst | pko_finance_analyst | false | acme-finance | Finance Analyst | 7.0 | 51.0 | 7.0 | false | false | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#AccessPrincipal |
+| Corporate Controller | Corporate Controller | pko_controller | pko_controller | false | acme-finance | Corporate Controller | 8.0 | 69.0 | 8.0 | false | false | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#AccessPrincipal |
+| Chief Financial Officer | Chief Financial Officer | pko_cfo | pko_cfo | false | acme-finance | Chief Financial Officer | 5.0 | 37.0 | 5.0 | false | false | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#AccessPrincipal |
+
+_ƒ marks a computed column._
+
+</details>
 
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
@@ -2568,6 +3485,19 @@ _Example data is not shown: the formula simulator failed to run: timed out. No v
 | Denial Test Count | The number of access denial tests related to the access policy. | _Number of denial tests seeded against this policy._ |
 | Semantic Type Iri | A defined attribute. | _Semantic type IRI._ |
 
+<details open>
+<summary>Example data</summary>
+
+| Name ƒ | Command | Row Predicate | Check Predicate | Rationale | References Inference | Is Write Command ƒ | Is Unrestricted ƒ | Principal is Admin ƒ | Is Unrestricted Non Admin Grant ƒ | Is Unwitnessed Write ƒ | Denial Test Count ƒ | Semantic Type Iri |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| principal-finance-analyst SELECT Steps | SELECT | — | — | Preparer of reconciliations and variance evidence. Needs the steps assigned to them, what they recorded, and the requirements they must satisfy. Not governance, not comms. | false | false | true | false | true | false | 0.0 | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#AccessPolicy |
+| principal-finance-analyst SELECT StepExecutions | SELECT | — | — | Preparer of reconciliations and variance evidence. Needs the steps assigned to them, what they recorded, and the requirements they must satisfy. Not governance, not comms. | false | false | true | false | true | false | 0.0 | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#AccessPolicy |
+| principal-finance-analyst SELECT ProcedureExecutions | SELECT | — | — | Preparer of reconciliations and variance evidence. Needs the steps assigned to them, what they recorded, and the requirements they must satisfy. Not governance, not comms. | false | false | true | false | true | false | 0.0 | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#AccessPolicy |
+
+_ƒ marks a computed column._
+
+</details>
+
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
 | **Field Grant** | Field-level grants: the HORIZONTAL cut. One row per principal x field. A field with no grant row is not filtered from the principal's view -- it is absent from it, so the column does not exist as far as that principal's SQL is concerned. | — |
@@ -2585,6 +3515,19 @@ _Example data is not shown: the formula simulator failed to run: timed out. No v
 | Grant Key When Readable | Determined by priority: the principal, followed by “|”, followed by the field table if the can read flag is set; in all other cases, an empty string. | _Composite echo of principal and table, blank unless readable. Enables single-criterion COUNTIFS rollups of readable columns per principal per table, per the documented multi-criteria COUNTIFS defect._ |
 | Semantic Type Iri | A defined attribute. | _Semantic type IRI._ |
 
+<details open>
+<summary>Example data</summary>
+
+| Name ƒ | Can Read | Can Write | Mask Strategy | Field Table ƒ | Field Name ƒ | Field is Derived ƒ | Is Writable Derived Field ƒ | Is Masked ƒ | Grant Key When Readable ƒ | Semantic Type Iri |
+|---|---|---|---|---|---|---|---|---|---|---|
+| principal-finance-analyst -> Steps.StepId | true | false | plain | Steps | StepId | false | false | false | principal-finance-analyst\|Steps | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#FieldGrant |
+| principal-finance-analyst -> Steps.StepNumber | true | false | plain | Steps | StepNumber | false | false | false | principal-finance-analyst\|Steps | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#FieldGrant |
+| principal-finance-analyst -> Steps.Title | true | false | plain | Steps | Title | false | false | false | principal-finance-analyst\|Steps | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#FieldGrant |
+
+_ƒ marks a computed column._
+
+</details>
+
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
 | **Role Schema** | One Postgres schema per principal -- the principal's entire visible world. The schema is the only entry on that principal's search_path, so a table absent from it cannot be named at all. | — |
@@ -2596,6 +3539,19 @@ _Example data is not shown: the formula simulator failed to run: timed out. No v
 | View Count | The number of role schema views related to the role schema. | _Number of views exposed in this schema._ |
 | Is Empty Schema | True when the view count is 0. | _True when the schema exposes no views, so the principal can read nothing at all._ |
 | Semantic Type Iri | A defined attribute. | _Semantic type IRI._ |
+
+<details open>
+<summary>Example data</summary>
+
+| Name ƒ | Schema Name | Search Path ƒ | Is Sealed | View Count ƒ | Is Empty Schema ƒ | Semantic Type Iri |
+|---|---|---|---|---|---|---|
+| pko_finance_analyst | pko_finance_analyst | pko_finance_analyst | true | 7.0 | false | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#RoleSchema |
+| pko_controller | pko_controller | pko_controller | true | 8.0 | false | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#RoleSchema |
+| pko_cfo | pko_cfo | pko_cfo | true | 5.0 | false | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#RoleSchema |
+
+_ƒ marks a computed column._
+
+</details>
 
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
@@ -2614,6 +3570,19 @@ _Example data is not shown: the formula simulator failed to run: timed out. No v
 | Is Degenerate View | True when the column count is 0. | _True when the view exposes zero columns -- an emitted view that cannot be selected from. A generator that emits this has produced invalid DDL._ |
 | Semantic Type Iri | A defined attribute. | _Semantic type IRI._ |
 
+<details open>
+<summary>Example data</summary>
+
+| Name ƒ | View Name | Schema Name ƒ | Source View ƒ | Grant Key ƒ | Column Count ƒ | Table Field Count ƒ | Is Full Width ƒ | Is Degenerate View ƒ | Semantic Type Iri |
+|---|---|---|---|---|---|---|---|---|---|
+| pko_finance_analyst.steps | steps | pko_finance_analyst | vw_steps | principal-finance-analyst\|Steps | 12.0 | 135.0 | false | false | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#RoleSchemaView |
+| pko_finance_analyst.step_executions | step_executions | pko_finance_analyst | vw_step_executions | principal-finance-analyst\|StepExecutions | 10.0 | 140.0 | false | false | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#RoleSchemaView |
+| pko_finance_analyst.procedure_executions | procedure_executions | pko_finance_analyst | vw_procedure_executions | principal-finance-analyst\|ProcedureExecutions | 6.0 | 105.0 | false | false | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#RoleSchemaView |
+
+_ƒ marks a computed column._
+
+</details>
+
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
 | **Jwt Claim Mapping** | Maps verified JWT claims onto the SQL accessors row predicates call. Magic-links is the notary: it asserts only that the bearer controls an email address. This table records how that verified email, and any additional claims, become values a policy can test. | — |
@@ -2625,6 +3594,19 @@ _Example data is not shown: the formula simulator failed to run: timed out. No v
 | Description2 | A defined attribute. | _What the claim asserts and who vouches for it._ |
 | Usage Count | The number of access policies related to the jwt claim mapping. | _Number of policies whose predicate calls this accessor._ |
 | Semantic Type Iri | A defined attribute. | _Semantic type IRI._ |
+
+<details open>
+<summary>Example data</summary>
+
+| Name ƒ | Claim Name | SQL Accessor | Is Reserved Claim | Maps to Principal | Description2 | Usage Count ƒ | Semantic Type Iri |
+|---|---|---|---|---|---|---|---|
+| email -> app.jwt_email() | email | app.jwt_email() | true | true | Verified email address. Magic-links asserts only that the bearer controls this mailbox; everything else about the caller is resolved from it inside this database. | 0.0 | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#JwtClaimMapping |
+| tenant_id -> app.jwt_tenant_id() | tenant_id | app.jwt_tenant_id() | true | false | Magic-links tenant the token was minted for. Pinned so a token from another tenant cannot authenticate here. | 0.0 | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#JwtClaimMapping |
+| principal -> app.jwt_principal() | principal | app.jwt_principal() | false | true | AccessPrincipals row the caller acts as, resolved from the verified email via vw_agents. Not trusted from the token itself. | 0.0 | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#JwtClaimMapping |
+
+_ƒ marks a computed column._
+
+</details>
 
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
@@ -2647,6 +3629,19 @@ _Example data is not shown: the formula simulator failed to run: timed out. No v
 | Forbidden Column | A defined attribute. | _For a column-absence witness: the column that must NOT exist in this principal's view. Selecting it must raise 'column does not exist', not return null._ |
 | Semantic Type Iri | A defined attribute. | _Semantic type IRI._ |
 
+<details open>
+<summary>Example data</summary>
+
+| Name ƒ | Forbidden Row ID | Expected Visible | Observed Visible | Last Run At | Has Run ƒ | Is Passing ƒ | Is Leak ƒ | Is Unproven ƒ | Rationale | Is Positive Control ƒ | Forbidden Table | Forbidden Column | Semantic Type Iri |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| principal-finance-analyst must not see close-v1.0.0 | close-v1.0.0 | false | false | 2026-09-22T05:44:33+00:00 | true | true | false | false | close-v1.0.0 is superseded (is_current=false). Only current versions are visible to an operating role; version history is for stewards. | false | — | — | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#AccessDenialTest |
+| principal-finance-analyst must not see close-v1.1.0 | close-v1.1.0 | true | true | 2026-09-22T05:44:33+00:00 | true | true | false | false | Positive control. close-v1.1.0 is the current version and must remain visible. | true | — | — | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#AccessDenialTest |
+| principal-controller must not see cr-close-timestamp | cr-close-timestamp | false | false | 2026-09-22T05:44:33+00:00 | true | true | false | false | cr-close-timestamp is decided (is_open=false). The inference-backed predicate must exclude it, proving a policy can cut on a derived field rather than a stored column. | false | — | — | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#AccessDenialTest |
+
+_ƒ marks a computed column._
+
+</details>
+
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
 | **App User** | Sign-in identities. One row per person or automation that can authenticate. EmailAddress is what a verified token asserts; everything else about the caller is resolved from here inside the database, never trusted from the token. | — |
@@ -2663,6 +3658,19 @@ _Example data is not shown: the formula simulator failed to run: timed out. No v
 | Is Non Human Sign in | True when at least one of the following holds: the agent kind is “AIAgent” or the agent kind is “AutomatedPipeline”. | _True when a non-human agent has a sign-in identity. Pipelines and AI agents authenticate too, and their tokens are scoped exactly like a person's._ |
 | Semantic Type Iri | A defined attribute. | _Semantic type IRI._ |
 
+<details open>
+<summary>Example data</summary>
+
+| Name ƒ | Email Address | Display Name | Is Enabled | Agent Kind ƒ | Organization ƒ | Assignment Count ƒ | Has No Principal ƒ | Holds Multiple Principals ƒ | Is Non Human Sign in ƒ | Semantic Type Iri |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Amina Yusuf | amina.yusuf@example.com | Amina Yusuf | true | Human | acme-people | 1.0 | false | false | false | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#AppUser |
+| Close Pipeline | close-pipeline@pipelines.internal | Close Pipeline | true | AutomatedPipeline | acme-finance | 1.0 | false | false | true | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#AppUser |
+| Devon Okafor | devon.okafor@example.com | Devon Okafor | true | Human | acme-finance | 1.0 | false | false | false | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#AppUser |
+
+_ƒ marks a computed column._
+
+</details>
+
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
 | **Principal Assignment** | Which principals a user may act as. The authorization half of sign-in: a verified email proves who you are, this table decides what you may become. A user with two assignments picks one at sign-in, and the choice is verified here rather than accepted from the client. | — |
@@ -2676,6 +3684,19 @@ _Example data is not shown: the formula simulator failed to run: timed out. No v
 | Principal Organization | The organization scope of the principal assignment's principal. | _Organization of the principal being assumed._ |
 | Is Cross Organization Grant | True when all of the following hold: the user organization has a value; the principal organization has a value; and the user organization is not the principal organization. | _True when a user is allowed to act as a principal in a different organization. Legitimate for shared-service roles, but it crosses the tenancy boundary and should be deliberate rather than accidental._ |
 | Semantic Type Iri | A defined attribute. | _Semantic type IRI._ |
+
+<details open>
+<summary>Example data</summary>
+
+| Name ƒ | Is Default | Granted Rationale | Principal is Admin ƒ | User Organization ƒ | Principal Organization ƒ | Is Cross Organization Grant ƒ | Semantic Type Iri |
+|---|---|---|---|---|---|---|---|
+| user-amina-yusuf as principal-communications-manager | true | amina-yusuf currently holds the communications-manager role in the domain model, so may act as its principal. | false | acme-people | acme-people | false | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#PrincipalAssignment |
+| user-close-pipeline as principal-close-automation | true | close-pipeline currently holds the close-automation role in the domain model, so may act as its principal. | false | acme-finance | acme-finance | false | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#PrincipalAssignment |
+| user-devon-okafor as principal-controller | true | devon-okafor currently holds the controller role in the domain model, so may act as its principal. | false | acme-finance | acme-finance | false | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#PrincipalAssignment |
+
+_ƒ marks a computed column._
+
+</details>
 
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
@@ -2718,6 +3739,19 @@ _Example data is not shown: the formula simulator failed to run: timed out. No v
 | Has Undocumented Enacted Path | True when the undocumented path count is greater than 0. | _TRUE when the enacted flow the run reconstructed contains a path the documentation lacks._ |
 | Conformance Percent | Computed as the conformance rate times 100 rounded to 0 decimal place(s). | _The share of the paths people really took that match the documented procedure, as a whole percent._ |
 
+<details open>
+<summary>Example data</summary>
+
+| Name ƒ | Event Log Source | Mined At | Discovered Variant Count | Conforming Variant Count | Deviation Description | As of Instant ƒ | Conformance Rate ƒ | Is Conformant ƒ | Has Major Drift From Documentation ƒ | Days Since Mined ƒ | Is Stale Mining Evidence ƒ | Procedure Version is Live ƒ | Is Drift on Live Version ƒ | Drifted Mining Run Key ƒ | Semantic Type Iri | People Capture Complement Count ƒ | Is Deviation Unexplained by People ƒ | Undocumented Path Count ƒ | Has Undocumented Enacted Path ƒ | Conformance Percent ƒ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| ERP General Ledger Audit Log / 2026-07-15T14:00:00+00:00 | ERP General Ledger Audit Log | 2026-07-15T09:00:00-05:00 | 6 | 5 | One variant closes a day early with no recorded controller approval; otherwise matches the documented path. | 2026-07-19T13:00:00-05:00 | 0.8333333333333334 | true | false | 4 | false | true | false | — | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#ProcessMiningRun | 0 | true | 0 | false | 83 |
+| ERP General Ledger Audit Log / 2026-07-17T14:00:00+00:00 | ERP General Ledger Audit Log | 2026-07-17T09:00:00-05:00 | 8 | 3 | Ledger entries posted after the documented cutoff step with no recorded reopening approval — a path StepTransitions never modeled. | 2026-07-19T13:00:00-05:00 | 0.375 | false | true | 2 | false | true | true | close-v1.1.0 | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#ProcessMiningRun | 0 | true | 0 | false | 38 |
+| Notification Pipeline Delivery Log / 2026-01-10T14:00:00+00:00 | Notification Pipeline Delivery Log | 2026-01-10T09:00:00-05:00 | 4 | 4 | — | 2026-07-19T13:00:00-05:00 | 1.0 | true | false | 190 | true | true | false | — | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#ProcessMiningRun | 0 | false | 0 | false | 100 |
+
+_ƒ marks a computed column._
+
+</details>
+
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
 | **Vocabulary** | A controlled vocabulary / SKOS-style concept scheme — one facet of standardized terminology (e.g. a family of control categories) that Requirements and other rows can point at instead of restating the concept in free text each time. | — |
@@ -2751,6 +3785,19 @@ _Example data is not shown: the formula simulator failed to run: timed out. No v
 | Refinement Count | The number of scheme refinements related to the vocabulary. | _Refinements made to the scheme._ |
 | Is Frozen Despite New Collection | True when all of the following hold: the established at has a value; the latest organized material at has a value; the latest organized material at is greater than the established at; and the refinement count is 0. | _TRUE when material collected after the scheme was established has never led to a refinement._ |
 | Ontology Preceded Vocabulary Control | True when all of the following hold: the ontology modeling started at has a value and at least one of the following holds: the established at is blank or the ontology modeling started at is less than the established at. | _TRUE when ontology modeling began before vocabulary control was established for the domain._ |
+
+<details open>
+<summary>Example data</summary>
+
+| Name ƒ | Title | Scheme Uri | Term Count ƒ | Orphan Term Count ƒ | Has Orphan Terms ƒ | Semantic Type Iri | Scheme Kind | Model Layer | Governed Dimension | Publication Format | Prefix | Established At | Ontology Modeling Started At | Is Machine Accessible ƒ | Managed Scheme Procedure Key ƒ | Organized Transcript Count ƒ | Organized Field Notes Count ƒ | Organized Process Map Count ƒ | Organized Mined Event Trace Count ƒ | Organized Document Excerpt Count ƒ | Organized Material Count ƒ | Organized Kind Count ƒ | Is Single Kind Frame ƒ | Latest Organized Material At ƒ | Refinement Count ƒ | Is Frozen Despite New Collection ƒ | Ontology Preceded Vocabulary Control ƒ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Close Control Categories | Close Control Categories | urn:effortless:pko-extension:vocab#close-controls | 5.0 | 0.0 | false | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#Vocabulary | ControlledVocabulary | VocabularyLayer | ControlCategory | SKOS Turtle | closectl | 2025-09-01T09:00:00-05:00 | — | true | quarter-end-close | 0 | 0 | 0 | 0 | 0 | 0 | 0 | false | — | 0 | false | false |
+| Policy Compliance Domains | Policy Compliance Domains | urn:effortless:pko-extension:vocab#policy-domains | 7.0 | 2.0 | true | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#Vocabulary | ControlledVocabulary | VocabularyLayer | PolicyDomain | SKOS Turtle | poldom | 2025-09-01T09:00:00-05:00 | — | true | workforce-policy-notification | 0 | 0 | 0 | 0 | 0 | 0 | 0 | false | — | 0 | false | false |
+| Lockout Activity Thesaurus | Lockout Activity Thesaurus | urn:effortless:pko-extension:vocab/lockout-activities | 5.0 | 5.0 | true | http://www.w3.org/2004/02/skos/core#ConceptScheme | Thesaurus | VocabularyLayer | Activity | SKOS Turtle | loact | 2026-05-01T09:00:00-05:00 | 2026-05-12T09:00:00-05:00 | true | lockout-tagout | 1 | 1 | 1 | 0 | 1 | 4 | 4 | false | 2026-07-10T06:00:00-05:00 | 2 | false | false |
+
+_ƒ marks a computed column._
+
+</details>
 
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
@@ -2787,6 +3834,19 @@ _Example data is not shown: the formula simulator failed to run: timed out. No v
 | Unreconciled Phrasing Count | The number of source term mentions related to the vocabulary term. | _Such mentions whose wording the scheme does not resolve._ |
 | Has Unreconciled Variant Phrasings | True when all of the following hold: the source phrasing count is at least 2 and the unreconciled phrasing count is greater than 0. | _TRUE when one concept appears under several phrasings and some are not reconciled to it._ |
 
+<details open>
+<summary>Example data</summary>
+
+| Name ƒ | Pref Label | Alt Labels | Definition | Usage Count ƒ | Is Orphan Term ƒ | Is Widely Adopted Term ƒ | Orphan Term Vocabulary Key ƒ | Semantic Type Iri | Scope Note | Broader Term Parent ƒ | Scheme Governed Dimension ƒ | Concept Iri | Namespace Iri | Same As Iri | Introduced Release Issued At ƒ | Definition Revised At | Latest Meaning Change At ƒ | Has Stale Definition ƒ | Structural Shift Count ƒ | Has Structural Sense Shift Across Years ƒ | Pref Label Practitioner Mention Count ƒ | Alt Label Practitioner Mention Count ƒ | Is Organized Around Official Term ƒ | Source Phrasing Count ƒ | Unreconciled Phrasing Count ƒ | Has Unreconciled Variant Phrasings ƒ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Cutoff Control | Cutoff Control | posting cutoff, period cutoff | A control preventing ledger entries after the period close boundary without an approved reopening. | 1.0 | false | false | — | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#VocabularyTerm | — | — | ControlCategory | — | — | — | — | — | — | false | 0 | false | 0 | 0 | false | 0 | 0 | false |
+| Reconciliation Control | Reconciliation Control | account reconciliation, balance control | A control requiring a material account to reconcile or carry an approved exception. | 1.0 | false | false | — | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#VocabularyTerm | — | — | ControlCategory | — | — | — | — | — | — | false | 0 | false | 0 | 0 | false | 0 | 0 | false |
+| Segregation of Duties | Segregation of Duties | SoD, maker-checker | A control requiring the preparer and the final approver of an action to be different agents. | 1.0 | false | false | — | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#VocabularyTerm | — | — | ControlCategory | — | — | — | — | — | — | false | 0 | false | 0 | 0 | false | 0 | 0 | false |
+
+_ƒ marks a computed column._
+
+</details>
+
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
 | **Knowledge Broker Link** | An informal expertise-network edge: one agent naming another as who they actually go to for a topic, independent of any formal Role or RoleAssignment. RoleAssignments and CommunitiesOfPractice record who is SUPPOSED to know something; this records who people ACTUALLY rely on. | — |
@@ -2814,6 +3874,19 @@ _Example data is not shown: the formula simulator failed to run: timed out. No v
 | Holder Wording | A defined attribute. | _The holding community's word for the topic._ |
 | Translation Between Vocabularies | Determined by priority: the seeker wording, followed by “ (”, followed by the seeker vocabulary, followed by “) = ”, followed by the holder wording, followed by “ (”, followed by the holder vocabulary, followed by “)” if all of the following hold: the seeker vocabulary has a value; the holder vocabulary has a value; and the seeker vocabulary is not the holder vocabulary; in all other cases, an empty string. | _The broker's translation between the two communities' words; blank when none was needed._ |
 
+<details open>
+<summary>Example data</summary>
+
+| Name ƒ | Frequency | Last Consulted At | As of Instant ƒ | Days Since Consulted ƒ | Is Active Reliance ƒ | Broker is Still Engaged ƒ | Is At Risk Reliance ƒ | Active Reliance Broker Key ƒ | At Risk Broker Key ƒ | Semantic Type Iri | Pointed Holder ƒ | Locates Other Holder ƒ | Seeker Wording | Holder Wording | Translation Between Vocabularies ƒ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| maria-chen -> priya-raman | Often | 2026-07-10T09:00:00-05:00 | 2026-07-19T13:00:00-05:00 | 9 | true | true | false | priya-raman | — | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#KnowledgeBrokerLink | — | false | — | — | — |
+| devon-okafor -> priya-raman | Sometimes | 2026-06-20T09:00:00-05:00 | 2026-07-19T13:00:00-05:00 | 29 | true | true | false | priya-raman | — | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#KnowledgeBrokerLink | — | false | — | — | — |
+| elena-garcia -> priya-raman | Often | 2026-07-05T09:00:00-05:00 | 2026-07-19T13:00:00-05:00 | 14 | true | true | false | priya-raman | — | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#KnowledgeBrokerLink | — | false | — | — | — |
+
+_ƒ marks a computed column._
+
+</details>
+
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
 | **Conformance Substrate** | Every tool that compiles this rulebook into something that computes. One is the answer-key author (compile-rulebook bakes derived values into the rulebook's own rows); the rest are graded substrates that re-derive those values natively and are scored cell by cell against them. | — |
@@ -2837,6 +3910,19 @@ _Example data is not shown: the formula simulator failed to run: timed out. No v
 | Is Fully Conformant | True when all of the following hold: the latest cells tested is greater than 0; the latest cells failed is 0; and the latest harness errors is 0. | _True when the latest run graded this substrate, it ran, and every cell agreed. A substrate never graded is not conformant._ |
 | Semantic Type Iri | A defined attribute. | _Semantic type IRI._ |
 
+<details open>
+<summary>Example data</summary>
+
+| Name ƒ | Label | Transpiler | Output Folder | Engine | How It Computes | Role | Sort Order | Is Graded ƒ | Run Count ƒ | Latest Cells Tested ƒ | Latest Cells Passed ƒ | Latest Harness Errors ƒ | Latest Cells Failed ƒ | Latest Score ƒ | Disagreeing Field Count ƒ | Disagreeing Table Count ƒ | Is Fully Conformant ƒ | Semantic Type Iri |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| compile-rulebook | compile-rulebook | compile-rulebook | /effortless-rulebook | Python formula engine (shared with rulebook-to-python) | Runs first in the build and rewrites the rulebook in place: every calculated, lookup and aggregation value is computed across all tables to a fixed point and upserted into the rows. Those stored values become the answer keys. It is not graded against itself; when another substrate disagrees, either side can be the one that is wrong. | answer-key | 0 | false | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | false | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#ConformanceSubstrate |
+| PostgreSQL | PostgreSQL | rulebook-to-postgres | /postgres-bootstrap | PostgreSQL views and calc_* SQL functions | rulebook-to-postgres emits a table, a set of calc_* functions and a vw_<entity> view per table. The database is reset from the rulebook, and the harness reads SELECT * from every view. | graded | 1 | true | 5.0 | 67616.0 | 67616.0 | 0.0 | 0.0 | 100.0 | 0.0 | 0.0 | true | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#ConformanceSubstrate |
+| Python | Python | rulebook-to-python | /effortless-python | CPython | rulebook-to-python emits an SDK with one computed property per derived field. The harness loads the blank test rows (raw fields only) and asks the SDK for every derived value. | graded | 2 | true | 5.0 | 67616.0 | 67616.0 | 0.0 | 0.0 | 100.0 | 0.0 | 0.0 | true | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#ConformanceSubstrate |
+
+_ƒ marks a computed column._
+
+</details>
+
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
 | **Conformance Run** | One execution of the conformance harness over every graded substrate. Kept as history; exactly one run is marked IsLatest, and the per-table, per-field and per-cell detail tables describe that run. | — |
@@ -2855,6 +3941,19 @@ _Example data is not shown: the formula simulator failed to run: timed out. No v
 | Imperfect Substrate Count | Computed as the substrate count minus the perfect substrate count. | _Substrates with at least one disagreeing cell or a harness error._ |
 | Is Fully Conformant | True when all of the following hold: the substrate count is greater than 0 and the imperfect substrate count is 0. | _True when every substrate graded in this run agreed on every cell: the 100% bar._ |
 | Semantic Type Iri | A defined attribute. | _Semantic type IRI._ |
+
+<details open>
+<summary>Example data</summary>
+
+| Name ƒ | Ran on | Rulebook Commit | Is Latest | Notes | Substrate Count ƒ | Perfect Substrate Count ƒ | Cells Tested ƒ | Cells Passed ƒ | Cells Failed ƒ | Overall Score ƒ | Imperfect Substrate Count ƒ | Is Fully Conformant ƒ | Semantic Type Iri |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| run-20260913-165336 | 2026-09-13T16:53:36-05:00 | 4960f638 | false | First recorded run: all a1 tools installed; EF runner rebuilt for EF Core output; OWL rules dependency-ordered. | 7.0 | 0.0 | 419146.0 | 412274.0 | 6872.0 | 98.36 | 7.0 | false | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#ConformanceRun |
+| run-20260913-203118 | 2026-09-13T20:31:18-05:00 | 4717a575 | false | Loop 4: closure over StepTransitions (cyclic step graph); rulebook-to-postgres closure view now emits (x, x) for steps on a cycle; rulebook-to-owl accepts the self-reach COUNTIFS pair. Postgres/Python/Go/TypeScript/OWL agree on all new cells; EF and xlsx have no closure engine. | 7.0 | 0.0 | 508137.0 | 498748.0 | 9389.0 | 98.15 | 7.0 | false | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#ConformanceRun |
+| run-20260914-083430 | 2026-09-14T08:34:30-05:00 | 6b0287f8 | false | ERB build parameters: every substrate built under erbDateDiff=calendar, erbTimezone=UTC, erbDateTimeText=iso8601, erbBlankLogic=coerce, erbWholeNumber=by-field-type; Postgres/Python/Go/TypeScript at 100%, EF 99.93 (closure views), xlsx 99.82, OWL 97.15 | 7.0 | 4.0 | 518238.0 | 515942.0 | 2296.0 | 99.56 | 3.0 | false | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#ConformanceRun |
+
+_ƒ marks a computed column._
+
+</details>
 
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
@@ -2886,6 +3985,19 @@ _Example data is not shown: the formula simulator failed to run: timed out. No v
 | Substrate Label | Taken from the linked substrate. | _The substrate's short label._ |
 | Semantic Type Iri | A defined attribute. | _Semantic type IRI._ |
 
+<details open>
+<summary>Example data</summary>
+
+| Name ƒ | Harness Error | Duration Seconds | Cells Tested | Cells Passed | Calculated Tested | Calculated Passed | Lookup Tested | Lookup Passed | Aggregation Tested | Aggregation Passed | Cells Failed ƒ | Score ƒ | Calculated Score ƒ | Lookup Score ƒ | Aggregation Score ƒ | Is Perfect ƒ | Perfect Run Key ƒ | Is in Latest Run ƒ | Latest Cells Tested ƒ | Latest Cells Passed ƒ | Latest Error Flag ƒ | Substrate Label ƒ | Semantic Type Iri |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| run-20260913-165336 / effortless-postgres | — | 24.1 | 59878 | 59763 | 42928 | 42816 | 12929 | 12926 | 4021 | 4021 | 115.0 | 99.81 | 99.74 | 99.98 | 100.0 | false | — | false | 0.0 | 0.0 | 0.0 | PostgreSQL | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#SubstrateRunScore |
+| run-20260913-165336 / effortless-xlsx | — | 1.3 | 59878 | 53868 | 42928 | 40792 | 12929 | 9334 | 4021 | 3742 | 6010.0 | 89.96 | 95.02 | 72.19 | 93.06 | false | — | false | 0.0 | 0.0 | 0.0 | Excel | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#SubstrateRunScore |
+| run-20260913-165336 / effortless-entity-framework | — | 5.8 | 59878 | 59764 | 42928 | 42817 | 12929 | 12926 | 4021 | 4021 | 114.0 | 99.81 | 99.74 | 99.98 | 100.0 | false | — | false | 0.0 | 0.0 | 0.0 | C# / Entity Framework | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#SubstrateRunScore |
+
+_ƒ marks a computed column._
+
+</details>
+
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
 | **Table Conformance** | Latest run only: how one substrate did on one table. The grid of these rows is the substrate-by-table heatmap. | — |
@@ -2908,6 +4020,19 @@ _Example data is not shown: the formula simulator failed to run: timed out. No v
 | Subject Area | Taken from the linked rulebook table. | _The table's subject area._ |
 | Semantic Type Iri | A defined attribute. | _Semantic type IRI._ |
 
+<details open>
+<summary>Example data</summary>
+
+| Name ƒ | Record Count | Derived Field Count | Cells Tested | Cells Passed | Is Missing Answer File | Cells Failed ƒ | Score ƒ | Is Perfect ƒ | Imperfect Substrate Key ƒ | Imperfect Table Key ƒ | Disagreeing Field Count ƒ | Substrate Label ƒ | Subject Area ƒ | Semantic Type Iri |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| effortless-postgres / RulebookReleases | 1 | 1 | 1 | 1 | false | 0.0 | 100.0 | true | — | — | 0.0 | PostgreSQL | meta | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#TableConformance |
+| effortless-postgres / OntologyProfiles | 11 | 1 | 11 | 11 | false | 0.0 | 100.0 | true | — | — | 0.0 | PostgreSQL | domain | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#TableConformance |
+| effortless-postgres / EvaluationContexts | 1 | 1 | 1 | 1 | false | 0.0 | 100.0 | true | — | — | 0.0 | PostgreSQL | meta | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#TableConformance |
+
+_ƒ marks a computed column._
+
+</details>
+
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
 | **Field Disagreement** | Latest run only: a derived field on which one substrate got at least one cell wrong. A field with no row here agreed everywhere. CellsFailed is the true count; CellDisagreements holds a sample of the cells. | — |
@@ -2924,6 +4049,19 @@ _Example data is not shown: the formula simulator failed to run: timed out. No v
 | Substrate Label | Taken from the linked substrate. | _The substrate's short label._ |
 | Semantic Type Iri | A defined attribute. | _Semantic type IRI._ |
 
+<details open>
+<summary>Example data</summary>
+
+| Name ƒ | Field Class | Cells Failed | Dominant Reason | Sampled Cell Count ƒ | Is Fully Sampled ƒ | Formula ƒ | Substrate Label ƒ | Semantic Type Iri |
+|---|---|---|---|---|---|---|---|---|
+| effortless-xlsx / RoleAssignments.PredecessorAgentKind | lookup | 1 | wrong/null value | 1.0 | true | =INDEX(RoleAssignments!{{AgentKind}}, MATCH({{SupersedesAssignment}}, RoleAssignments!{{RoleAssignmentId}}, 0)) | Excel | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#FieldDisagreement |
+| effortless-xlsx / RoleAssignments.IsHumanToNonHumanHandover | calculated | 1 | wrong/null value | 1.0 | true | =AND({{PredecessorAgentKind}} = "Human", {{IsNonHumanAssignment}}) | Excel | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#FieldDisagreement |
+| effortless-xlsx / RoleAssignments.IsUnconditionedAutomationHandover | calculated | 1 | wrong/null value | 1.0 | true | =AND({{IsHumanToNonHumanHandover}}, {{AuthorizationReviewCadenceDays}} = 0) | Excel | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#FieldDisagreement |
+
+_ƒ marks a computed column._
+
+</details>
+
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
 | **Cell Disagreement** | Latest run only: one cell a substrate computed differently from the answer key, with both values verbatim. Sampled per field; see FieldDisagreements.IsFullySampled. | — |
@@ -2936,6 +4074,19 @@ _Example data is not shown: the formula simulator failed to run: timed out. No v
 | Substrate | Taken from the linked field disagreement. | _The substrate that produced ActualValue._ |
 | Rulebook Field | Taken from the linked field disagreement. | _The field._ |
 | Semantic Type Iri | A defined attribute. | _Semantic type IRI._ |
+
+<details open>
+<summary>Example data</summary>
+
+| Name ƒ | Record ID | Expected Value | Actual Value | Reason | Substrate ƒ | Rulebook Field ƒ | Semantic Type Iri |
+|---|---|---|---|---|---|---|---|
+| effortless-xlsx\|RoleAssignments.PredecessorAgentKind @ ra-new-variance | ra-new-variance | "Human" | null | wrong/null value | effortless-xlsx | RoleAssignments.PredecessorAgentKind | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#CellDisagreement |
+| effortless-xlsx\|RoleAssignments.IsHumanToNonHumanHandover @ ra-new-variance | ra-new-variance | true | false | wrong/null value | effortless-xlsx | RoleAssignments.IsHumanToNonHumanHandover | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#CellDisagreement |
+| effortless-xlsx\|RoleAssignments.IsUnconditionedAutomationHandover @ ra-new-variance | ra-new-variance | true | false | wrong/null value | effortless-xlsx | RoleAssignments.IsUnconditionedAutomationHandover | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#CellDisagreement |
+
+_ƒ marks a computed column._
+
+</details>
 
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
@@ -2951,6 +4102,19 @@ _Example data is not shown: the formula simulator failed to run: timed out. No v
 | Is Applied | True when the usage count is greater than 0. | _TRUE when at least one seeded row applies this method._ |
 | Elicitation Tradeoff | A defined attribute. | _What the method gives up (accuracy or depth) and what it gains (practicality or reach)._ |
 | Semantic Type Iri | A defined attribute. | _Semantic type IRI._ |
+
+<details open>
+<summary>Example data</summary>
+
+| Name ƒ | Label | Method Family | Summary | Origin Reference | Elicitation Use Count ƒ | Application Count ƒ | Usage Count ƒ | Is Applied ƒ | Elicitation Tradeoff | Semantic Type Iri |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Shadowing and observation | Shadowing and observation | Elicitation | A knowledge engineer observes a practitioner doing the real work and asks about choices in the moment. | Ethnographic observation; legitimate peripheral participation | 3 | 0 | 3 | true | Gives up reach for depth and accuracy: one practitioner per shift, seen doing the real work. | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#KnowledgeMethod |
+| Structured practitioner interview | Structured practitioner interview | Elicitation | A structured interview that asks why choices are made and what happens when the procedure is not enough. | Knowledge elicitation practice | 3 | 0 | 3 | true | Gives up accuracy for practicality: an hour of talk, but practitioners describe what they believe they do. | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#KnowledgeMethod |
+| Facilitated workshop | Facilitated workshop | Elicitation | A session bringing together people who initiate, execute and receive a process to map it together. | Collaborative process mapping | 2 | 0 | 2 | true | Gives up depth for reach: many roles at once, each heard briefly. | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#KnowledgeMethod |
+
+_ƒ marks a computed column._
+
+</details>
 
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
@@ -2971,6 +4135,19 @@ _Example data is not shown: the formula simulator failed to run: timed out. No v
 | Is Fully Covered | True when all of the following hold: the claim count is greater than 0 and the uncovered claim count is 0. | _TRUE when every claim in this article is covered._ |
 | Semantic Type Iri | A defined attribute. | _Semantic type IRI._ |
 
+<details open>
+<summary>Example data</summary>
+
+| Name ƒ | Title | Author | Series | Published on | Local File Name | Thesis | Claim Count ƒ | Covered Claim Count ƒ | Agreed Claim Count ƒ | Uncovered Claim Count ƒ | Coverage Percent ƒ | Agreed Coverage Percent ƒ | Is Fully Covered ƒ | Semantic Type Iri |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Process Knowledge Management, Part I: Accounting for How We Work | Process Knowledge Management, Part I: Accounting for How We Work | Jessica Talisman | Intentional Arrangement | 2025-12-03 | Intentional Arrangement - Process Knowledge Management, Part I.pdf | Process knowledge, much of it tacit, is a distinct kind of organizational knowledge and now decides whether AI succeeds; representing it explicitly in ontologies with provenance makes AI more capable, interpretable and auditable. | 110 | 109 | 108 | 1 | 99.1 | 98.2 | false | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#SourceArticle |
+| Process Knowledge Management, Part II: Collection Development and Organizing Principles | Process Knowledge Management, Part II: Collection Development and Organizing Principles | Jessica Talisman | Intentional Arrangement | 2025-12-08 | Intentional Arrangement - Process Knowledge Management, Part II.pdf | Managing process knowledge is three continuous activities: collecting it from practitioners and systems, organizing it under explicit principles and vocabularies, and encoding it for people, search and AI agents, sustained by curation, governance and feedback loops until the knowledge is adequate. | 283 | 283 | 283 | 0 | 100.0 | 100.0 | true | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#SourceArticle |
+| Process Knowledge Management, Part III: How We Lost Our Way | Process Knowledge Management, Part III: How We Lost Our Way | Jessica Talisman | Intentional Arrangement | 2025-12-13 | Intentional Arrangement - Process Knowledge Management, Part III.pdf | Outsourcing shipped away the feedback loops, communities of practice and apprenticeship that generate process knowledge; organizations must audit what they hold, rebuild capture and transfer, and design new systems so knowledge capture is a primary goal. | 99 | 99 | 99 | 0 | 100.0 | 100.0 | true | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#SourceArticle |
+
+_ƒ marks a computed column._
+
+</details>
+
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
 | **Article Claim** | One row per thing a source article says a process-knowledge system must represent, do, answer or use. Paraphrased with a section reference; never quoted. | — |
@@ -2987,6 +4164,19 @@ _Example data is not shown: the formula simulator failed to run: timed out. No v
 | Is Agreed | True when the agreed evidence count is greater than 0. | _TRUE when at least one valid evidence row is undisputed by every graded substrate._ |
 | Has Rejected Evidence | True when all of the following hold: the evidence count is greater than 0 and the valid evidence count is 0. | _TRUE when evidence was offered and none of it meets the bar._ |
 | Semantic Type Iri | A defined attribute. | _Semantic type IRI._ |
+
+<details open>
+<summary>Example data</summary>
+
+| Name ƒ | Claim Kind | Section Ref | Claim Text | Required Evidence ƒ | Evidence Count ƒ | Valid Evidence Count ƒ | Agreed Evidence Count ƒ | Is Covered ƒ | Is Agreed ƒ | Has Rejected Evidence ƒ | Semantic Type Iri |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| pkm1-c01: Process knowledge reaches past written procedures and flow d | Concept | The Nature of Process Knowledge | Process knowledge reaches past written procedures and flow diagrams to a process's purpose and how it interacts with other processes. | a table with rows or a field with data | 1 | 1 | 1 | true | true | false | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#ArticleClaim |
+| pkm1-c02: Conditions that cause a process to depart from its usual pat | Concept | The Nature of Process Knowledge | Conditions that cause a process to depart from its usual path. | a table with rows or a field with data | 1 | 1 | 1 | true | true | false | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#ArticleClaim |
+| pkm1-c03: Criteria by which a process outcome counts as success or as  | Concept | The Nature of Process Knowledge | Criteria by which a process outcome counts as success or as failure. | a table with rows or a field with data | 1 | 1 | 1 | true | true | false | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#ArticleClaim |
+
+_ƒ marks a computed column._
+
+</details>
 
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
@@ -3024,6 +4214,19 @@ _Example data is not shown: the formula simulator failed to run: timed out. No v
 | Is Agreed Evidence | True when all of the following hold: the valid flag is set and the is contested is false. | _TRUE when the evidence is valid and no graded substrate disputes it._ |
 | Semantic Type Iri | A defined attribute. | _Semantic type IRI._ |
 
+<details open>
+<summary>Example data</summary>
+
+| Name ƒ | Evidence Kind | Justification | Claim Kind ƒ | Field Catalog Name ƒ | Field is Witness ƒ | Field Has Data ƒ | Field is Discriminating ƒ | Field is Contested ƒ | Table Has Rows ƒ | Question is Answered ƒ | Question Witnessed Answer ƒ | Profile Mapping Count ƒ | Method is Applied ƒ | Procedure Execution Count ƒ | Has Justification ƒ | Is Witness Proof ƒ | Is Structural Proof ƒ | Is Question Proof ƒ | Is Standard Proof ƒ | Is Scenario Proof ƒ | Is Valid ƒ | Is Contested ƒ | Is Agreed Evidence ƒ | Semantic Type Iri |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| pkm1-c04 <- Field | Field | Each fragment records whether it rests on intuition, pattern recognition or judgment (tacit) or was articulated outright (explicit): the bleed cue is PatternRecognition, the retrofit zero-reading distrust is Intuition, the retyped manual note is Articulated. | Concept | CognitiveBasis | true | true | true | false | — | — | — | — | — | — | true | true | true | false | false | false | true | false | true | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#ClaimEvidence |
+| pkm1-c05 <- Field | Field | Counts the version's unformalized knowledge that its written SOP says nothing about; the four-step loto-v1.0.0 SOP left four pieces of expert handling outside it, and even loto-v2.0.0 still leaves one. | Concept | JudgmentHeldOutsideSopCount | true | true | true | false | — | — | — | — | — | — | true | true | true | false | false | false | true | false | true | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#ClaimEvidence |
+| pkm1-c06 <- Field | Field | TRUE where a veteran resolves an exception or discretionary decision that nothing written encodes: Tomas's bleed cue and Victor's twin-drive isolation before v2, and Tomas's distrust of zero readings on retrofits still today. | Concept | IsVeteranDiscretion | true | true | true | false | — | — | — | — | — | — | true | true | true | false | false | false | true | false | true | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#ClaimEvidence |
+
+_ƒ marks a computed column._
+
+</details>
+
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
 | **Method Application** | One recorded application of a knowledge method to a concrete artifact of this model. Themes add a relationship column here for the artifact table they apply a method to. | — |
@@ -3035,6 +4238,19 @@ _Example data is not shown: the formula simulator failed to run: timed out. No v
 | Applied to Grounding Snapshot | A defined attribute. | _Grounding snapshot the method was applied to._ |
 | Identified Broker | A defined attribute. | _A connector between groups that a network analysis identified._ |
 | Semantic Type Iri | A defined attribute. | _Semantic type IRI._ |
+
+<details open>
+<summary>Example data</summary>
+
+| Name ƒ | Applied to | Applied At | Semantic Type Iri |
+|---|---|---|---|
+| FacetedClassification applied: Procedure types classified along functional domain | Procedure types classified along functional domain, hazard, audience and change-type facets. | 2026-06-02T09:00:00-05:00 | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#MethodApplication |
+| LayeredVocabularyToOntology applied: Lockout activity thesaurus and process taxonomy es | Lockout activity thesaurus and process taxonomy established, then the lockout procedure aligned to PKO 2.0.0. | 2026-05-12T09:00:00-05:00 | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#MethodApplication |
+| OwlReasoning applied: Retrieval graph 2026-07-15 checked and materialize | Retrieval graph 2026-07-15 checked and materialized with the OWL 2 RL rule set before serving | 2026-07-15T05:00:00-05:00 | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#MethodApplication |
+
+_ƒ marks a computed column._
+
+</details>
 
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
@@ -3051,6 +4267,19 @@ _Example data is not shown: the formula simulator failed to run: timed out. No v
 | Semantic Type Iri | A defined attribute. | _Semantic type IRI._ |
 | Workflow Status Concept | A defined attribute. | _Concept of the controlled workflow-status scheme this status maps to._ |
 
+<details open>
+<summary>Example data</summary>
+
+| Name ƒ | Label | Status Scheme | Broader Status | Is Pko Status | Pko Iri | Version Use Count ƒ | Execution Use Count ƒ | Is Non Pko Status in Use ƒ | Semantic Type Iri |
+|---|---|---|---|---|---|---|---|---|---|
+| Draft | Draft | ProcedureStatus | Status | true | https://w3id.org/pko#Draft | 0 | 0 | false | https://w3id.org/pko#ProcedureStatus |
+| Validation | Validation | ProcedureStatus | Status | true | https://w3id.org/pko#Validation | 0 | 0 | false | https://w3id.org/pko#ProcedureStatus |
+| Approval | Approval | ProcedureStatus | Status | true | https://w3id.org/pko#Approval | 0 | 0 | false | https://w3id.org/pko#ProcedureStatus |
+
+_ƒ marks a computed column._
+
+</details>
+
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
 | **Facility** | Sites, factories and areas where procedures run (pko-ind:Site, pko-ind:Factory, pko-ind:Area). | — |
@@ -3064,12 +4293,38 @@ _Example data is not shown: the formula simulator failed to run: timed out. No v
 | Is Deviation Only Facility | True when all of the following hold: the deviating run count is greater than 0 and the clean run count is 0. | _TRUE when every recorded execution at this facility deviated, while the procedure is run cleanly elsewhere._ |
 | Semantic Type Iri | A defined attribute. | _Semantic type IRI._ |
 
+<details open>
+<summary>Example data</summary>
+
+| Name ƒ | Label | Facility Kind | Deviating Run Count ƒ | Clean Run Count ƒ | Is Deviation Only Facility ƒ | Semantic Type Iri |
+|---|---|---|---|---|---|---|
+| ACME appliance plant site | ACME appliance plant site | Site | 0 | 0 | false | https://w3id.org/pko/industry#Site |
+| North assembly hall | North assembly hall | Factory | 0 | 4 | false | https://w3id.org/pko/industry#Site |
+| South press hall | South press hall | Factory | 1 | 0 | true | https://w3id.org/pko/industry#Site |
+
+_ƒ marks a computed column._
+
+</details>
+
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
 | **Machine Type** | Kinds of machine (pko-ind:MachineType). | — |
 | Name | The same as its label. | _Display name._ |
 | Label | A defined attribute. | _Machine type._ |
 | Semantic Type Iri | A defined attribute. | _Semantic type IRI._ |
+
+<details open>
+<summary>Example data</summary>
+
+| Name ƒ | Label | Semantic Type Iri |
+|---|---|---|
+| Belt conveyor | Belt conveyor | https://w3id.org/pko/industry#MachineType |
+| Hydraulic press | Hydraulic press | https://w3id.org/pko/industry#MachineType |
+| Industrial mixer | Industrial mixer | https://w3id.org/pko/industry#MachineType |
+
+_ƒ marks a computed column._
+
+</details>
 
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
@@ -3078,6 +4333,19 @@ _Example data is not shown: the formula simulator failed to run: timed out. No v
 | Label | A defined attribute. | _Energy source._ |
 | Pko Individual Iri | A defined attribute. | _The PKO industry individual._ |
 | Semantic Type Iri | A defined attribute. | _Semantic type IRI._ |
+
+<details open>
+<summary>Example data</summary>
+
+| Name ƒ | Label | Pko Individual Iri | Semantic Type Iri |
+|---|---|---|---|
+| Electrical | Electrical | https://w3id.org/pko/industry#ElectricalEnergy | https://w3id.org/pko/industry#EnergySource |
+| Pneumatic | Pneumatic | https://w3id.org/pko/industry#PneumaticEnergy | https://w3id.org/pko/industry#EnergySource |
+| Hydraulic | Hydraulic | https://w3id.org/pko/industry#HydraulicEnergy | https://w3id.org/pko/industry#EnergySource |
+
+_ƒ marks a computed column._
+
+</details>
 
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
@@ -3095,6 +4363,19 @@ _Example data is not shown: the formula simulator failed to run: timed out. No v
 | Has Unisolated Energy Source | True when the unisolated energy source count is greater than 0. | _TRUE when the governing lockout procedure cannot isolate every energy source this machine carries._ |
 | Semantic Type Iri | A defined attribute. | _Semantic type IRI._ |
 
+<details open>
+<summary>Example data</summary>
+
+| Name ƒ | Label | Configuration Kind | Energy Source Count ƒ | Unisolated Energy Source Count ƒ | Is Non Standard Configuration ƒ | Has Unisolated Energy Source ƒ | Semantic Type Iri |
+|---|---|---|---|---|---|---|---|
+| Conveyor line 3 | Conveyor line 3 | Standard | 3 | 0 | false | false | https://w3id.org/pko/industry#Machine |
+| Press 7 (accumulator retrofit) | Press 7 (accumulator retrofit) | NonStandard | 2 | 1 | true | true | https://w3id.org/pko/industry#Machine |
+| Mixer 2 (twin-drive conversion) | Mixer 2 (twin-drive conversion) | NonStandard | 1 | 0 | true | false | https://w3id.org/pko/industry#Machine |
+
+_ƒ marks a computed column._
+
+</details>
+
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
 | **Machine Energy Source** | Which energy sources each machine carries. | — |
@@ -3107,6 +4388,19 @@ _Example data is not shown: the formula simulator failed to run: timed out. No v
 | Unisolated Machine Key | Determined by priority: the machine if the unisolated energy source flag is set; in all other cases, an empty string. | _Machine key when unisolated, else blank._ |
 | Semantic Type Iri | A defined attribute. | _Semantic type IRI._ |
 
+<details open>
+<summary>Example data</summary>
+
+| Name ƒ | Machine Procedure Version ƒ | Isolation Step Count ƒ | Is Unisolated Energy Source ƒ | Unisolated Machine Key ƒ | Semantic Type Iri |
+|---|---|---|---|---|---|
+| conveyor-3 / ElectricalEnergy | loto-v2.0.0 | 1 | false | — | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#MachineEnergySource |
+| conveyor-3 / PneumaticEnergy | loto-v2.0.0 | 1 | false | — | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#MachineEnergySource |
+| conveyor-3 / GravitationalEnergy | loto-v2.0.0 | 1 | false | — | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#MachineEnergySource |
+
+_ƒ marks a computed column._
+
+</details>
+
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
 | **Lock Device** | Lockout devices a step can require (pko-ind:Lock individuals). | — |
@@ -3114,12 +4408,38 @@ _Example data is not shown: the formula simulator failed to run: timed out. No v
 | Label | A defined attribute. | _Lock device._ |
 | Semantic Type Iri | A defined attribute. | _Semantic type IRI._ |
 
+<details open>
+<summary>Example data</summary>
+
+| Name ƒ | Label | Semantic Type Iri |
+|---|---|---|
+| Standard padlock | Standard padlock | https://w3id.org/pko/industry#Lock |
+| Circuit breaker lockout | Circuit breaker lockout | https://w3id.org/pko/industry#Lock |
+| Ball valve lockout | Ball valve lockout | https://w3id.org/pko/industry#Lock |
+
+_ƒ marks a computed column._
+
+</details>
+
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
 | **Protective Equipment** | Personal protective equipment a step can require (pko-ind:PersonalProtectiveEquipment). | — |
 | Name | The same as its label. | _Display name._ |
 | Label | A defined attribute. | _Equipment._ |
 | Semantic Type Iri | A defined attribute. | _Semantic type IRI._ |
+
+<details open>
+<summary>Example data</summary>
+
+| Name ƒ | Label | Semantic Type Iri |
+|---|---|---|
+| Safety glasses | Safety glasses | https://w3id.org/pko/industry#PersonalProtectiveEquipment |
+| Gloves | Gloves | https://w3id.org/pko/industry#PersonalProtectiveEquipment |
+| Hard hat | Hard hat | https://w3id.org/pko/industry#PersonalProtectiveEquipment |
+
+_ƒ marks a computed column._
+
+</details>
 
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
@@ -3129,6 +4449,19 @@ _Example data is not shown: the formula simulator failed to run: timed out. No v
 | Lock Device | A defined attribute. | _Required lock._ |
 | Semantic Type Iri | A defined attribute. | _Semantic type IRI._ |
 
+<details open>
+<summary>Example data</summary>
+
+| Name ƒ | Semantic Type Iri |
+|---|---|
+| loto-04a / CircuitBreakerLockout | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#StepLockRequirement |
+| loto-04b / BallValveLockout | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#StepLockRequirement |
+| loto-05 / StandardPadlock | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#StepLockRequirement |
+
+_ƒ marks a computed column._
+
+</details>
+
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
 | **Step Protective Equipment** | Protective equipment a step requires (pko-ind:requiresPPE). | — |
@@ -3136,6 +4469,19 @@ _Example data is not shown: the formula simulator failed to run: timed out. No v
 | Step | A defined attribute. | _Step._ |
 | Protective Equipment | A defined attribute. | _Required equipment._ |
 | Semantic Type Iri | A defined attribute. | _Semantic type IRI._ |
+
+<details open>
+<summary>Example data</summary>
+
+| Name ƒ | Semantic Type Iri |
+|---|---|
+| loto-04b / SafetyGlasses | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#StepProtectiveEquipment |
+| loto-07 / Gloves | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#StepProtectiveEquipment |
+| loto-07 / HardHat | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#StepProtectiveEquipment |
+
+_ƒ marks a computed column._
+
+</details>
 
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
@@ -3146,6 +4492,18 @@ _Example data is not shown: the formula simulator failed to run: timed out. No v
 | Requirement Count | The number of requirements related to the regulatory framework. | _Requirements this framework imposes._ |
 | Required Procedure Count | The number of procedures related to the regulatory framework. | _Procedures this framework makes mandatory._ |
 | Semantic Type Iri | A defined attribute. | _Semantic type IRI._ |
+
+<details open>
+<summary>Example data</summary>
+
+| Name ƒ | Label | Jurisdiction | Requirement Count ƒ | Required Procedure Count ƒ | Semantic Type Iri |
+|---|---|---|---|---|---|
+| Hazardous energy control standard | Hazardous energy control standard | National occupational safety regulator | 2 | 2 | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#RegulatoryFramework |
+| Production change control policy | Production change control policy | ACME internal audit | 1 | 1 | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#RegulatoryFramework |
+
+_ƒ marks a computed column._
+
+</details>
 
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
@@ -3160,6 +4518,19 @@ _Example data is not shown: the formula simulator failed to run: timed out. No v
 | Is Unhandled Non Standard Target | True when all of the following hold: the machine is non standard flag is set and the handling failure mode count is 0. | _TRUE for an unusually configured machine target with no documented handling._ |
 | Semantic Type Iri | A defined attribute. | _Semantic type IRI._ |
 
+<details open>
+<summary>Example data</summary>
+
+| Name ƒ | Label | Target Kind | Machine is Non Standard ƒ | Handling Failure Mode Count ƒ | Is Unhandled Non Standard Target ƒ | Semantic Type Iri |
+|---|---|---|---|---|---|---|
+| Conveyor line 3 | Conveyor line 3 | Machine | false | 0 | false | https://w3id.org/pko#ProcedureTarget |
+| Press 7 | Press 7 | Machine | true | 1 | false | https://w3id.org/pko#ProcedureTarget |
+| Mixer 2 | Mixer 2 | Machine | true | 0 | true | https://w3id.org/pko#ProcedureTarget |
+
+_ƒ marks a computed column._
+
+</details>
+
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
 | **Procedure Adoption** | Organizations that adopt a procedure, and how (pko:isAdoptedBy). | — |
@@ -3171,6 +4542,19 @@ _Example data is not shown: the formula simulator failed to run: timed out. No v
 | Is Adoption Mode Unstated | True when the adoption mode is blank. | _TRUE when an organization adopted the procedure without stating whether as is, extended or as a reference._ |
 | Semantic Type Iri | A defined attribute. | _Semantic type IRI._ |
 
+<details open>
+<summary>Example data</summary>
+
+| Name ƒ | Adopted At | Adoption Mode | Is Adoption Mode Unstated ƒ | Semantic Type Iri |
+|---|---|---|---|---|
+| acme-corp adopts lockout-tagout | 2026-05-21T09:00:00-05:00 | Extended | false | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#ProcedureAdoption |
+| acme-corp adopts quarter-end-close | 2025-10-01T09:00:00-05:00 | AsIs | false | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#ProcedureAdoption |
+| acme-plant adopts production-deployment | 2026-03-15T09:00:00-05:00 | — | true | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#ProcedureAdoption |
+
+_ƒ marks a computed column._
+
+</details>
+
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
 | **Procedure Outcome Criterion** | Criteria by which a procedure's outcome counts as success or failure. | — |
@@ -3180,6 +4564,19 @@ _Example data is not shown: the formula simulator failed to run: timed out. No v
 | Statement | A defined attribute. | _The criterion._ |
 | Failure Procedure Key | Determined by priority: the procedure if the polarity is “Failure”; in all other cases, an empty string. | _Procedure key for a failure criterion._ |
 | Semantic Type Iri | A defined attribute. | _Semantic type IRI._ |
+
+<details open>
+<summary>Example data</summary>
+
+| Name ƒ | Polarity | Statement | Failure Procedure Key ƒ | Semantic Type Iri |
+|---|---|---|---|---|
+| lockout-tagout Success | Success | Work finished with zero energy verified and every lock removed by the person who applied it. | — | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#OutcomeCriterion |
+| lockout-tagout Failure | Failure | Any stored energy released while someone is working on the machine. | lockout-tagout | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#OutcomeCriterion |
+| production-deployment Success | Success | Change live with health signals green for thirty minutes. | — | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#OutcomeCriterion |
+
+_ƒ marks a computed column._
+
+</details>
 
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
@@ -3192,6 +4589,19 @@ _Example data is not shown: the formula simulator failed to run: timed out. No v
 | Realized by | A defined attribute. | _Where the model realizes this relation when it is not an ActivityRelations row._ |
 | Usage Count | The number of activity relations related to the relation type. | _Activity relations of this type._ |
 | Semantic Type Iri | A defined attribute. | _Semantic type IRI._ |
+
+<details open>
+<summary>Example data</summary>
+
+| Name ƒ | Label | Family | Inverse Label | Is Defined | Realized by | Usage Count ƒ | Semantic Type Iri |
+|---|---|---|---|---|---|---|---|
+| precedes | precedes | Temporal | follows | true | StepTransitions with TransitionKind Next | 0 | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#RelationType |
+| overlaps | overlaps | Temporal | overlaps | true | — | 1 | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#RelationType |
+| part of | part of | Compositional | comprises | true | Steps.ParentStep | 0 | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#RelationType |
+
+_ƒ marks a computed column._
+
+</details>
 
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
@@ -3208,6 +4618,19 @@ _Example data is not shown: the formula simulator failed to run: timed out. No v
 | Enables Version Key | Determined by priority: the from step version if the relation type is “Enables”; in all other cases, an empty string. | _Version key for an enables relation._ |
 | Prevents Version Key | Determined by priority: the from step version if the relation type is “Prevents”; in all other cases, an empty string. | _Version key for a prevents relation._ |
 | Semantic Type Iri | A defined attribute. | _Semantic type IRI._ |
+
+<details open>
+<summary>Example data</summary>
+
+| Name ƒ | Rationale | Relation Type is Defined ƒ | Uses Undefined Relation Type ƒ | From Step Version ƒ | Overlaps Version Key ƒ | Enables Version Key ƒ | Prevents Version Key ƒ | Semantic Type Iri |
+|---|---|---|---|---|---|---|---|---|
+| loto-02 Overlaps loto-03 | Staff are still being notified while the shutdown begins. | true | false | loto-v2.0.0 | loto-v2.0.0 | — | — | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#ActivityRelation |
+| loto-06 Enables loto-07 | A verified zero-energy state is what permits work to start. | true | false | loto-v2.0.0 | — | loto-v2.0.0 | — | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#ActivityRelation |
+| loto-05 Prevents loto-08 | An applied lock prevents anyone else restoring energy. | true | false | loto-v2.0.0 | — | — | loto-v2.0.0 | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#ActivityRelation |
+
+_ƒ marks a computed column._
+
+</details>
 
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
@@ -3238,6 +4661,19 @@ _Example data is not shown: the formula simulator failed to run: timed out. No v
 | Ai Artifact Consumer Has No Accountable Agent | True when all of the following hold: the input from ai artifact flag is set and the step accountable agent is blank. | _TRUE when a step consuming an AI agent's artifact has nobody holding its role._ |
 | Ai Blast Radius Path | Determined by priority: the source step agent, followed by “ produces ”, followed by the label, followed by “ for ”, followed by the step, followed by “; role ”, followed by the consumer role, followed by “; agent ”, followed by the step accountable agent, followed by “; workflow ”, followed by the consumer workflow if the input from ai artifact flag is set; in all other cases, an empty string. | _For an input fed by an AI agent's artifact: the agent, the artifact, the consuming step, its role, its agent and its workflow._ |
 
+<details open>
+<summary>Example data</summary>
+
+| Name ƒ | Direction | Label | Datatype | Is External Input | Source Direction ƒ | Source Step ƒ | Is Dangling Input ƒ | Is Miswired Source ƒ | Consumer Count ƒ | Input Step Key ƒ | Output Step Key ƒ | Semantic Type Iri | Expected Format | Step Accountable Agent ƒ | Step Agent Kind ƒ | Consumer Role ƒ | Consumer Workflow ƒ | Source Step Agent ƒ | Source Step Agent Kind ƒ | Is Input From Ai Artifact ƒ | Ai Artifact Consumer Has No Accountable Agent ƒ | Ai Blast Radius Path ƒ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| loto-01 Input Maintenance request | Input | Maintenance request | WorkOrderRequest | true | — | — | false | false | 0 | loto-01 | — | http://purl.org/net/p-plan#Variable | — | tomas-reyes | Human | maintenance-technician | loto-v2.0.0 | — | — | false | false | — |
+| loto-01 Output Approved work order | Output | Approved work order | WorkOrder | false | — | — | false | false | 1 | — | loto-01 | http://purl.org/net/p-plan#Variable | — | tomas-reyes | Human | maintenance-technician | loto-v2.0.0 | — | — | false | false | — |
+| loto-03 Input Approved work order | Input | Approved work order | WorkOrder | false | Output | loto-01 | false | false | 0 | loto-03 | — | http://purl.org/net/p-plan#Variable | text/uri-list | tomas-reyes | Human | maintenance-technician | loto-v2.0.0 | tomas-reyes | Human | false | false | — |
+
+_ƒ marks a computed column._
+
+</details>
+
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
 | **Execution Entity** | Entities a step execution used or generated (prov:used, prov:wasGeneratedBy, pplan:correspondsToVariable). | — |
@@ -3263,6 +4699,19 @@ _Example data is not shown: the formula simulator failed to run: timed out. No v
 | Generating Agent | The executed by agent of the execution entity's step execution. | _Agent that executed the step execution._ |
 | Attributed to Agent | Determined by priority: the generating agent if the usage is “Generated”; in all other cases, an empty string. | _For a generated entity, the agent it is attributed to (prov:wasAttributedTo)._ |
 
+<details open>
+<summary>Example data</summary>
+
+| Name ƒ | Usage | Entity Label | Entity Uri | Variable Direction ƒ | Variable Step ƒ | Executed Step ƒ | Is Usage Direction Mismatch ƒ | Is Foreign Variable ƒ | Used Execution Key ƒ | Generated Execution Key ƒ | Semantic Type Iri | Recorded Datatype | Recorded Format | Variable Datatype ƒ | Variable Expected Format ƒ | Violates Declared Datatype or Format ƒ | Generating Agent ƒ | Attributed to Agent ƒ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| se-loto0708-03 Used Work order WO-88213 | Used | Work order WO-88213 | https://cmms.example.com/wo/88213 | Input | loto-03 | loto-03 | false | false | se-loto0708-03 | — | http://www.w3.org/ns/prov#Entity | WorkOrder | text/uri-list | WorkOrder | text/uri-list | false | tomas-reyes | — |
+| se-loto0708-04 Generated Isolation list conveyor 3 | Generated | Isolation list conveyor 3 | https://cmms.example.com/iso/c3-0708 | Output | loto-04 | loto-04 | false | false | — | se-loto0708-04 | http://www.w3.org/ns/prov#Entity | — | — | IsolationList | — | false | tomas-reyes | tomas-reyes |
+| se-loto0708-06 Used Isolation list conveyor 3 | Used | Isolation list conveyor 3 | https://cmms.example.com/iso/c3-0708 | Input | loto-06 | loto-06 | false | false | se-loto0708-06 | — | http://www.w3.org/ns/prov#Entity | — | — | IsolationList | — | false | lin-zhao | — |
+
+_ƒ marks a computed column._
+
+</details>
+
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
 | **Step Condition** | Pre-conditions, post-conditions and invariants of a step. | — |
@@ -3283,6 +4732,19 @@ _Example data is not shown: the formula simulator failed to run: timed out. No v
 | Enforces Requirement | A defined attribute. | _The blocking requirement this condition is the physical check of, when it is one. A failed check of the condition is then a failure of that requirement._ |
 | Enforced Requirement is Computed | True when the step condition's enforces requirement has a computed witness. | _Whether the requirement this condition enforces has a computed witness (loop 18): a failed check of it is then a breach the register counts on its own._ |
 | Enforced Requirement Statement | Taken from the linked enforces requirement. | _The statement of the requirement this condition enforces, for the desk that shows a breach._ |
+
+<details open>
+<summary>Example data</summary>
+
+| Name ƒ | Condition Kind | Statement | Is Safety Critical | Check Count ƒ | Is Never Checked ƒ | Precondition Step Key ƒ | Postcondition Step Key ƒ | Invariant Step Key ƒ | Safety Critical Step Key ƒ | Semantic Type Iri | Machine Expression | Is Machine Parseable ƒ | Enforced Requirement is Computed ƒ | Enforced Requirement Statement ƒ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| loto-03 Precondition | Precondition | Affected employees have been told the machine is going down. | false | 2 | false | loto-03 | — | — | — | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#StepCondition | — | false | — | — |
+| loto-07 Precondition | Precondition | Zero energy has been verified at every isolation point. | true | 2 | false | loto-07 | — | — | loto-07 | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#StepCondition | — | false | false | No maintenance starts until zero energy is verified at every isolation point. |
+| loto-06 Postcondition | Postcondition | Every isolation point reads zero and the start button does nothing. | true | 0 | true | — | loto-06 | — | loto-06 | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#StepCondition | — | false | false | No maintenance starts until zero energy is verified at every isolation point. |
+
+_ƒ marks a computed column._
+
+</details>
 
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
@@ -3305,6 +4767,19 @@ _Example data is not shown: the formula simulator failed to run: timed out. No v
 | Enforced Requirement Statement | Taken from the linked step condition. | _Copied from the checked condition: the rule it enforces, in its own words._ |
 | Is Scored Breach | True when all of the following hold: the held is false and the enforced requirement is computed flag is set. | _This check recorded that the condition did not hold, and the rule it enforces is computed by the register: a breach counted by the register itself, not by a person looking._ |
 
+<details open>
+<summary>Example data</summary>
+
+| Name ƒ | Held | Checked At | Condition Kind ƒ | Is Failed Precondition ƒ | Is Violated Invariant ƒ | Failed Precondition Execution Key ƒ | Violated Invariant Execution Key ƒ | Semantic Type Iri | Enforced Requirement ƒ | Failed Check Requirement Key ƒ | Enforced Requirement is Computed ƒ | Enforced Requirement Statement ƒ | Is Scored Breach ƒ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| se-loto0708-03 / cond-loto03-pre-notified | true | 2026-07-08T08:00:00-05:00 | Precondition | false | false | — | — | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#ConditionCheck | — | — | — | — | false |
+| se-loto0708-07 / cond-loto07-pre-zeroenergy | true | 2026-07-08T11:00:00-05:00 | Precondition | false | false | — | — | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#ConditionCheck | req-loto-zero-energy | — | false | No maintenance starts until zero energy is verified at every isolation point. | false |
+| se-loto0708-07 / cond-loto07-inv-locks | true | 2026-07-08T12:00:00-05:00 | Invariant | false | false | — | — | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#ConditionCheck | req-loto-personal-lock | — | false | Every person working on the machine applies and removes their own lock. | false |
+
+_ƒ marks a computed column._
+
+</details>
+
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
 | **Failure Mode** | Ways a step can fail and the response to each. | — |
@@ -3319,6 +4794,19 @@ _Example data is not shown: the formula simulator failed to run: timed out. No v
 | Escalates to Vacant Role | True when all of the following hold: the requires escalation flag is set and the escalation role has no holder flag is set. | _TRUE when a failure that must be escalated goes to a role nobody holds._ |
 | Has No Response | True when the response is blank. | _TRUE when a failure mode names no response._ |
 | Semantic Type Iri | A defined attribute. | _Semantic type IRI._ |
+
+<details open>
+<summary>Example data</summary>
+
+| Name ƒ | Description | Response | Requires Escalation | Escalation Role Has No Holder ƒ | Escalates to Vacant Role ƒ | Has No Response ƒ | Semantic Type Iri |
+|---|---|---|---|---|---|---|---|
+| loto-06: Residual stored energy remains after iso | Residual stored energy remains after isolation. | Keep every lock on, stop, escalate and re-isolate. | true | false | false | false | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#FailureMode |
+| loto-04b: The pneumatic line re-pressurizes after  | The pneumatic line re-pressurizes after the bleed. | Bleed again and fit a second valve lockout. | false | — | false | false | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#FailureMode |
+| loto-03: The retrofitted press carries an accumul | The retrofitted press carries an accumulator the standard map omits. | Use the press-7 isolation map and bleed the accumulator before isolation. | true | false | false | false | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#FailureMode |
+
+_ƒ marks a computed column._
+
+</details>
 
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
@@ -3340,6 +4828,19 @@ _Example data is not shown: the formula simulator failed to run: timed out. No v
 | Failure Mode Response | Taken from the linked signals failure mode. | _What to do, from the failure mode this sign points at._ |
 | Is Unanswerable Sign | True when all of the following hold: the signals incomplete step is true and the signals failure mode is blank. | _A sign that means 'not finished' but points at no failure mode, so neither the runner nor the assistant can say what to do about it._ |
 
+<details open>
+<summary>Example data</summary>
+
+| Name ƒ | Cue Kind | Description | Signals Incomplete Step | Requires Escalation | Observation Count ƒ | Unescalated Observation Count ƒ | Danger Cue Step Key ƒ | Incomplete Cue Step Key ƒ | Semantic Type Iri | Operator Question | Failure Mode Response ƒ | Is Unanswerable Sign ƒ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| loto-06 Indicator | Indicator | The pressure gauge needle sits above zero after the bleed. | true | true | 1 | 0 | loto-06 | loto-06 | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#StepCue | The gauge is just above zero. Is that zero? | Keep every lock on, stop, escalate and re-isolate. | false |
+| loto-04b Sound | Sound | A hiss after the valve lockout is closed. | true | true | 1 | 1 | loto-04b | loto-04b | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#StepCue | I can still hear a hiss after closing the valve. Has it bled? | — | true |
+| loto-06 Confirmation | Confirmation | Pressing start at the panel does nothing. | false | false | 1 | 0 | — | — | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#StepCue | I pressed start and nothing happened. Is that what I want? | — | false |
+
+_ƒ marks a computed column._
+
+</details>
+
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
 | **Cue Observation** | A cue observed during a step execution. | — |
@@ -3360,6 +4861,19 @@ _Example data is not shown: the formula simulator failed to run: timed out. No v
 | Acknowledged At | A defined attribute. | _When the person it was escalated to acknowledged it. Blank until they do._ |
 | Is Awaiting Acknowledgement | True when all of the following hold: the was escalated is true and the acknowledged at is blank. | _Escalated to someone who has not acknowledged it yet: the safety desk's inbox._ |
 
+<details open>
+<summary>Example data</summary>
+
+| Name ƒ | Observed At | Was Escalated | Cue Requires Escalation ƒ | Is Unescalated Danger Cue ƒ | Unescalated Cue Key ƒ | Unescalated Execution Key ƒ | Semantic Type Iri | Owner Organization ƒ | Cue Signals Incomplete Step ƒ | Acknowledged At | Is Awaiting Acknowledgement ƒ |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| se-loto0708-06 / cue-loto06-gauge | 2026-07-08T10:00:00-05:00 | true | true | false | — | — | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#CueObservation | acme-plant | true | — | true |
+| se-loto0709-04b / cue-loto04b-hiss | 2026-07-10T00:38:00-05:00 | false | true | true | cue-loto04b-hiss | se-loto0709-04b | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#CueObservation | acme-plant | true | — | false |
+| se-loto0709-06 / cue-loto06-tryout | 2026-07-10T03:05:00-05:00 | false | false | false | — | — | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#CueObservation | acme-plant | false | — | false |
+
+_ƒ marks a computed column._
+
+</details>
+
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
 | **Decision Point** | Choice points and the factors that decide them (dmn:Decision). | — |
@@ -3374,6 +4888,19 @@ _Example data is not shown: the formula simulator failed to run: timed out. No v
 | Semantic Type Iri | A defined attribute. | _Semantic type IRI._ |
 | Is Dmn Encoded | True when the dmn decision key has a value. | _TRUE when the decision is encoded as a DMN decision._ |
 
+<details open>
+<summary>Example data</summary>
+
+| Name ƒ | Question | Deciding Factors | Default Outcome | Dmn Decision Key | Has No Deciding Factors ƒ | Semantic Type Iri | Is Dmn Encoded ƒ |
+|---|---|---|---|---|---|---|---|
+| loto-06: Does every isolation point read zero? | Does every isolation point read zero? | Gauge readings; start-button try-out; any hiss. | Proceed to maintenance. | zero-energy-decision | false | https://www.omg.org/spec/DMN/20191111/MODEL/Decision | true |
+| loto-06: Is a reading doubtful enough to verify once more? | Is a reading doubtful enough to verify once more? | Needle flicker; reading taken before the bleed finished. | No repeat. | reverify-decision | false | https://www.omg.org/spec/DMN/20191111/MODEL/Decision | true |
+| deploy-03: Approve the release? | Approve the release? | Risk class; test results; change window. | Approve. | release-approval | false | https://www.omg.org/spec/DMN/20191111/MODEL/Decision | true |
+
+_ƒ marks a computed column._
+
+</details>
+
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
 | **Execution Participant** | Agents associated with a procedure execution besides its executor (prov:wasAssociatedWith). | — |
@@ -3382,6 +4909,19 @@ _Example data is not shown: the formula simulator failed to run: timed out. No v
 | Agent | A defined attribute. | _Participant._ |
 | Participation Role | A defined attribute. | _Verifier, Observer, Trainee or Supervisor._ |
 | Semantic Type Iri | A defined attribute. | _Semantic type IRI._ |
+
+<details open>
+<summary>Example data</summary>
+
+| Name ƒ | Participation Role | Semantic Type Iri |
+|---|---|---|
+| exec-loto-0708-north-day / lin-zhao | Verifier | http://www.w3.org/ns/prov#Association |
+| exec-loto-0714-north-day / tomas-reyes | Supervisor | http://www.w3.org/ns/prov#Association |
+| exec-loto-0714-north-day / lin-zhao | Verifier | http://www.w3.org/ns/prov#Association |
+
+_ƒ marks a computed column._
+
+</details>
 
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
@@ -3392,6 +4932,18 @@ _Example data is not shown: the formula simulator failed to run: timed out. No v
 | Relation | A defined attribute. | _How the step uses it._ |
 | Semantic Type Iri | A defined attribute. | _Semantic type IRI._ |
 
+<details open>
+<summary>Example data</summary>
+
+| Name ƒ | Relation | Semantic Type Iri |
+|---|---|---|
+| loto-03 / res-loto-isolation-map-press7 | Isolation map for the retrofitted press | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#StepResource |
+| loto-07 / res-loto-training-video | Training reference | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#StepResource |
+
+_ƒ marks a computed column._
+
+</details>
+
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
 | **Faq Category** | FAQ categories (pko:FAQCategory). | — |
@@ -3400,6 +4952,19 @@ _Example data is not shown: the formula simulator failed to run: timed out. No v
 | Faq Count | The number of FA qs related to the faq category. | _FAQs in the category._ |
 | Semantic Type Iri | A defined attribute. | _Semantic type IRI._ |
 
+<details open>
+<summary>Example data</summary>
+
+| Name ƒ | Label | Faq Count ƒ | Semantic Type Iri |
+|---|---|---|---|
+| Storage | Storage | 1 | https://w3id.org/pko#FAQCategory |
+| Authority | Authority | 1 | https://w3id.org/pko#FAQCategory |
+| Consent | Consent | 1 | https://w3id.org/pko#FAQCategory |
+
+_ƒ marks a computed column._
+
+</details>
+
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
 | **Faq Target** | What an FAQ is about (pko:FAQTarget). | — |
@@ -3407,6 +4972,18 @@ _Example data is not shown: the formula simulator failed to run: timed out. No v
 | Label | A defined attribute. | _Target._ |
 | Faq Count | The number of FA qs related to the faq target. | _FAQs with this target._ |
 | Semantic Type Iri | A defined attribute. | _Semantic type IRI._ |
+
+<details open>
+<summary>Example data</summary>
+
+| Name ƒ | Label | Faq Count ƒ | Semantic Type Iri |
+|---|---|---|---|
+| Procedure | Procedure | 2 | https://w3id.org/pko#FAQTarget |
+| Step | Step | 2 | https://w3id.org/pko#FAQTarget |
+
+_ƒ marks a computed column._
+
+</details>
 
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
@@ -3425,6 +5002,19 @@ _Example data is not shown: the formula simulator failed to run: timed out. No v
 | Is Non Conforming Accepted | True when all of the following hold: the was accepted flag is set and the profile validation passed is false. | _TRUE when a submission that failed profile validation was accepted anyway._ |
 | Semantic Type Iri | A defined attribute. | _Semantic type IRI._ |
 
+<details open>
+<summary>Example data</summary>
+
+| Name ƒ | Submitted At | Submitter Expertise | Step Count | Profile Validation Passed | Validation Error Count | Was Accepted | Is Expert Authored Conforming ƒ | Is Non Conforming Accepted ƒ | Semantic Type Iri |
+|---|---|---|---|---|---|---|---|---|---|
+| loto-v2.0.0 by tomas-reyes | 2026-05-12T15:00:00-05:00 | DomainExpert | 12 | true | 0 | true | true | false | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#AuthoringSubmission |
+| convmaint-v1.0.0 by ken-watanabe | 2026-01-30T15:00:00-06:00 | DomainExpert | 3 | false | 3 | true | false | true | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#AuthoringSubmission |
+| deploy-v3.2.0 by sam-adeyemi | 2025-12-20T15:00:00-06:00 | KnowledgeEngineer | 5 | true | 0 | true | false | false | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#AuthoringSubmission |
+
+_ƒ marks a computed column._
+
+</details>
+
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
 | **Process Knowledge Level** | The operational, tactical and strategic levels at which process knowledge is held. | — |
@@ -3435,6 +5025,19 @@ _Example data is not shown: the formula simulator failed to run: timed out. No v
 | Explicit Strategy Count | The number of the process knowledge level's level capture strategies that have a knowledge form of “Explicit”. | _Capture strategies for explicit knowledge at this level._ |
 | Lacks Capture Strategy for Either Form | True when at least one of the following holds: the tacit strategy count is 0 or the explicit strategy count is 0. | _TRUE when the level has no strategy for capturing its tacit knowledge, or none for its explicit knowledge._ |
 | Semantic Type Iri | A defined attribute. | _Semantic type IRI._ |
+
+<details open>
+<summary>Example data</summary>
+
+| Name ƒ | Label | Planning Horizon | Tacit Strategy Count ƒ | Explicit Strategy Count ƒ | Lacks Capture Strategy for Either Form ƒ | Semantic Type Iri |
+|---|---|---|---|---|---|---|
+| Operational | Operational | Shift and task | 1 | 1 | false | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#ProcessKnowledgeLevel |
+| Tactical | Tactical | Weeks to a quarter | 1 | 1 | false | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#ProcessKnowledgeLevel |
+| Strategic | Strategic | Years | 0 | 1 | true | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#ProcessKnowledgeLevel |
+
+_ƒ marks a computed column._
+
+</details>
 
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
@@ -3448,6 +5051,19 @@ _Example data is not shown: the formula simulator failed to run: timed out. No v
 | Contradicts Knowledge Form | True when at least one of the following holds: all of the following hold: the knowledge form is “Tacit” and the transfer mode is “Codified” or all of the following hold: the knowledge form is “Explicit” and the transfer mode is “InPerson”. | _TRUE when tacit knowledge is to be passed on only as a stored document, or explicit knowledge only in person._ |
 | Semantic Type Iri | A defined attribute. | _Semantic type IRI._ |
 
+<details open>
+<summary>Example data</summary>
+
+| Name ƒ | Knowledge Form | Transfer Mode | Description | Contradicts Knowledge Form ƒ | Semantic Type Iri |
+|---|---|---|---|---|---|
+| operational Tacit: New technicians shadow veterans through  | Tacit | InPerson | New technicians shadow veterans through lockouts on retrofitted machines. | false | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#LevelCaptureStrategy |
+| operational Explicit: Steps, conditions and cues encoded from  | Explicit | Codified | Steps, conditions and cues encoded from the SOP into the procedure register. | false | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#LevelCaptureStrategy |
+| tactical Tacit: Shift planners' heuristics for staffing  | Tacit | Codified | Shift planners' heuristics for staffing verifiers written up once as a wiki page. | true | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#LevelCaptureStrategy |
+
+_ƒ marks a computed column._
+
+</details>
+
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
 | **Level Pyramid Question** | The planning pyramid: which questions each level answers (strategic who and why, tactical what, operational how and where). | — |
@@ -3455,6 +5071,19 @@ _Example data is not shown: the formula simulator failed to run: timed out. No v
 | Level | A defined attribute. | _Level._ |
 | Question Kind | A defined attribute. | _who, why, what, how or where._ |
 | Semantic Type Iri | A defined attribute. | _Semantic type IRI._ |
+
+<details open>
+<summary>Example data</summary>
+
+| Name ƒ | Question Kind | Semantic Type Iri |
+|---|---|---|
+| strategic answers who | who | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#LevelPyramidQuestion |
+| strategic answers why | why | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#LevelPyramidQuestion |
+| tactical answers what | what | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#LevelPyramidQuestion |
+
+_ƒ marks a computed column._
+
+</details>
 
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
@@ -3468,6 +5097,19 @@ _Example data is not shown: the formula simulator failed to run: timed out. No v
 | Pyramid Match Count | The number of level pyramid questions related to the process level statement. | _Pyramid rows saying this level answers this kind of question._ |
 | Is Filed At Wrong Level | True when the pyramid match count is 0. | _TRUE when a statement answers a question its level does not answer in the pyramid._ |
 | Semantic Type Iri | A defined attribute. | _Semantic type IRI._ |
+
+<details open>
+<summary>Example data</summary>
+
+| Name ƒ | Question Kind | Statement | Level Question Key ƒ | Pyramid Match Count ƒ | Is Filed At Wrong Level ƒ | Semantic Type Iri |
+|---|---|---|---|---|---|---|
+| lockout-tagout strategic who | who | The plant safety officer is accountable for energy control in both halls. | strategic\|who | 1 | false | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#ProcessLevelStatement |
+| lockout-tagout strategic why | why | Released stored energy is the plant's most severe injury hazard. | strategic\|why | 1 | false | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#ProcessLevelStatement |
+| lockout-tagout tactical what | what | Which machines are scheduled for lockout this week and who is on each crew. | tactical\|what | 1 | false | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#ProcessLevelStatement |
+
+_ƒ marks a computed column._
+
+</details>
 
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
@@ -3484,6 +5126,19 @@ _Example data is not shown: the formula simulator failed to run: timed out. No v
 | Is Bottleneck | True when the demanded units per week is greater than the available units per week. | _TRUE when demand on the resource exceeds the capacity allocated to it._ |
 | Semantic Type Iri | A defined attribute. | _Semantic type IRI._ |
 
+<details open>
+<summary>Example data</summary>
+
+| Name ƒ | Resource Label | Resource Kind | Available Units Per Week | Demanded Units Per Week | Adjustment Decision | Utilization Percent ƒ | Is Bottleneck ƒ | Semantic Type Iri |
+|---|---|---|---|---|---|---|---|---|
+| loto-05 / Personal padlocks at the north lockout station | Personal padlocks at the north lockout station | Equipment | 40 | 46 | Order twelve padlocks and reconcile the station inventory every shift. | 115.0 | true | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#TacticalResourceAllocation |
+| loto-06 / Night-shift zero-energy verifier hours | Night-shift zero-energy verifier hours | People | 2 | 6 | Fill the night safety deputy role before adding night lockouts. | 300.0 | true | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#TacticalResourceAllocation |
+| loto-06 / Calibrated pressure gauges | Calibrated pressure gauges | Tooling | 10 | 6 | — | 60.0 | false | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#TacticalResourceAllocation |
+
+_ƒ marks a computed column._
+
+</details>
+
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
 | **Process Strategic Alignment** | Strategic knowledge: why a procedure exists, the mission it serves, the value it creates and the trade-offs it makes. | — |
@@ -3497,6 +5152,19 @@ _Example data is not shown: the formula simulator failed to run: timed out. No v
 | States No Trade Off | True when the trade offs is blank. | _TRUE when a strategic alignment names no trade-off._ |
 | Semantic Type Iri | A defined attribute. | _Semantic type IRI._ |
 
+<details open>
+<summary>Example data</summary>
+
+| Name ƒ | Mission Statement | Rationale | Value Created | Trade Offs | States No Trade Off ƒ | Semantic Type Iri |
+|---|---|---|---|---|---|---|
+| lockout-tagout serves acme-plant | Every worker goes home uninjured. | Stored and live energy injure people servicing equipment; the energy control standard makes the procedure mandatory. | No energy-release injuries; regulatory compliance; machines serviced without guesswork. | Adds about an hour of downtime to every maintenance job and needs a second verifier on every shift. | false | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#ProcessStrategicAlignment |
+| production-deployment serves acme-engineering | Customers can rely on the platform. | Unreviewed changes caused the 2025 outage; change control policy requires recorded approval. | Fewer failed changes; auditable approvals; risk-proportionate review. | The human gate slows hotfixes; the AI classifier adds model-upgrade risk of its own. | false | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#ProcessStrategicAlignment |
+| quarter-end-close serves acme-finance | Report results that can be trusted. | External reporting deadlines and control requirements. | Accurate, timely, evidenced financial statements. | Finance staff overtime at every quarter end. | false | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#ProcessStrategicAlignment |
+
+_ƒ marks a computed column._
+
+</details>
+
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
 | **Business Outcome** | Results the business cares about, owned by an executive or manager. | — |
@@ -3506,6 +5174,19 @@ _Example data is not shown: the formula simulator failed to run: timed out. No v
 | Strategic Objective | A defined attribute. | _The objective it serves._ |
 | Linked Measure Count | The number of process outcome measures related to the business outcome. | _Process measures linked to the outcome._ |
 | Semantic Type Iri | A defined attribute. | _Semantic type IRI._ |
+
+<details open>
+<summary>Example data</summary>
+
+| Name ƒ | Label | Strategic Objective | Linked Measure Count ƒ | Semantic Type Iri |
+|---|---|---|---|---|
+| Recordable injury rate | Recordable injury rate | An injury-free plant | 2 | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#BusinessOutcome |
+| Platform availability | Platform availability | Meet the 99.95% availability commitment | 1 | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#BusinessOutcome |
+| Features delivered to customers | Features delivered to customers | Ship customer value every week | 1 | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#BusinessOutcome |
+
+_ƒ marks a computed column._
+
+</details>
 
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
@@ -3522,6 +5203,19 @@ _Example data is not shown: the formula simulator failed to run: timed out. No v
 | Is Unlinked to Business Outcome | True when the business outcome is blank. | _TRUE when a process measure is tied to no business outcome._ |
 | Semantic Type Iri | A defined attribute. | _Semantic type IRI._ |
 
+<details open>
+<summary>Example data</summary>
+
+| Name ƒ | Label | Unit | Target Value | Observed Value | Measured Over Period | Link Rationale | Is Unlinked to Business Outcome ƒ | Semantic Type Iri |
+|---|---|---|---|---|---|---|---|---|
+| lockout-tagout: Zero-energy verification first-pass rate | Zero-energy verification first-pass rate | percent | 95 | 60 | July 2026 | Every failed first verification is a near-miss with stored energy. | false | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#ProcessOutcomeMeasure |
+| lockout-tagout: Lockouts completed without deviation | Lockouts completed without deviation | percent | 100 | 75 | July 2026 | Deviations in isolation are how energy-release injuries happen. | false | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#ProcessOutcomeMeasure |
+| production-deployment: Change failure rate | Change failure rate | percent | 5 | 33 | Q3 2026 to date | Failed changes are the largest source of downtime. | false | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#ProcessOutcomeMeasure |
+
+_ƒ marks a computed column._
+
+</details>
+
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
 | **Process Stage** | Stages that group a procedure version's steps, each with an owning role. | — |
@@ -3535,6 +5229,19 @@ _Example data is not shown: the formula simulator failed to run: timed out. No v
 | Is Unowned or Empty Stage | True when at least one of the following holds: the owner role is blank; the owner has no holder flag is set; or the step count is 0. | _TRUE when a stage has no owner, an owner role nobody holds, or no steps._ |
 | Semantic Type Iri | A defined attribute. | _Semantic type IRI._ |
 
+<details open>
+<summary>Example data</summary>
+
+| Name ƒ | Label | Sequence | Step Count ƒ | Owner Has No Holder ƒ | Is Unowned or Empty Stage ƒ | Semantic Type Iri |
+|---|---|---|---|---|---|---|
+| loto-v2.0.0 stage Prepare and shut down | Prepare and shut down | 1 | 3 | false | false | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#ProcessStage |
+| loto-v2.0.0 stage Isolate and verify | Isolate and verify | 2 | 7 | false | false | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#ProcessStage |
+| loto-v2.0.0 stage Service and restore | Service and restore | 3 | 2 | false | false | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#ProcessStage |
+
+_ƒ marks a computed column._
+
+</details>
+
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
 | **Process Interdependency** | How one operation helps, hinders or requires another. | — |
@@ -3547,6 +5254,19 @@ _Example data is not shown: the formula simulator failed to run: timed out. No v
 | Is Hindering Dependency | True when the effect is “Hinders”. | _TRUE when one operation works against another._ |
 | Hindered Procedure Key | Determined by priority: the to procedure if the effect is “Hinders”; in all other cases, an empty string. | _Procedure key when hindered._ |
 | Semantic Type Iri | A defined attribute. | _Semantic type IRI._ |
+
+<details open>
+<summary>Example data</summary>
+
+| Name ƒ | Effect | Mechanism | Evidence Note | Is Hindering Dependency ƒ | Hindered Procedure Key ƒ | Semantic Type Iri |
+|---|---|---|---|---|---|---|
+| conveyor-maintenance Requires lockout-tagout | Requires | Roller replacement calls the lockout procedure as its second step. | Step convmaint-02 invokes lockout-tagout. | false | — | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#ProcessInterdependency |
+| lockout-tagout Helps conveyor-maintenance | Helps | A recorded zero-energy verification lets the roller crew start without re-verifying. | Execution 2026-07-08. | false | — | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#ProcessInterdependency |
+| lockout-tagout Hinders press-changeover | Hinders | Press 7 lockouts hold the only accumulator bleed kit the die changeover also needs. | Night shift feedback, 2026-07-10. | true | press-changeover | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#ProcessInterdependency |
+
+_ƒ marks a computed column._
+
+</details>
 
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
@@ -3563,6 +5283,19 @@ _Example data is not shown: the formula simulator failed to run: timed out. No v
 | Preferred Form | A defined attribute. | _Prose, Diagram, Table or MachineReadable._ |
 | Granularity Rank | Determined by priority: 3 if the required granularity is “Step”; 2 if the required granularity is “Stage”; 1 if the required granularity is “Category”; in all other cases, 0. | _3 for step level, 2 for stage level, 1 for category level._ |
 | Semantic Type Iri | A defined attribute. | _Semantic type IRI._ |
+
+<details open>
+<summary>Example data</summary>
+
+| Name ƒ | Label | Needs Step Guidance | Needs Metrics | Needs Exception Handling | Needs Compliance Evidence | Needs Structured Constraints | Required Granularity | Preferred Form | Granularity Rank ƒ | Semantic Type Iri |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Product manager | Product manager | false | true | false | false | false | Stage | Diagram | 2 | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#StakeholderLens |
+| Infrastructure engineer | Infrastructure engineer | false | false | true | false | false | Stage | Diagram | 2 | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#StakeholderLens |
+| Executive | Executive | false | true | false | false | false | Category | Table | 1 | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#StakeholderLens |
+
+_ƒ marks a computed column._
+
+</details>
 
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
@@ -3582,6 +5315,19 @@ _Example data is not shown: the formula simulator failed to run: timed out. No v
 | Category Level Procedure Key | Determined by priority: the procedure if the lens granularity rank is 1; in all other cases, an empty string. | _Procedure key when the lens needs only the category._ |
 | Semantic Type Iri | A defined attribute. | _Semantic type IRI._ |
 
+<details open>
+<summary>Example data</summary>
+
+| Name ƒ | Granularity | Form | Procedure Current Version ƒ | Lens Granularity Rank ƒ | View Granularity Rank ƒ | Is Granularity Misfit ƒ | Is Disconnected Silo ƒ | Step Level Procedure Key ƒ | Category Level Procedure Key ƒ | Semantic Type Iri |
+|---|---|---|---|---|---|---|---|---|---|---|
+| lockout-tagout for lens-trainer | Step | Prose | loto-v2.0.0 | 3 | 3 | false | false | lockout-tagout | — | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#ProcedureLensView |
+| lockout-tagout for lens-compliance-auditor | Step | Table | loto-v2.0.0 | 3 | 3 | false | false | lockout-tagout | — | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#ProcedureLensView |
+| lockout-tagout for lens-operations-manager | Stage | Table | loto-v2.0.0 | 2 | 2 | false | false | — | — | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#ProcedureLensView |
+
+_ƒ marks a computed column._
+
+</details>
+
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
 | **Applicability Scope** | Where a piece of process knowledge applies: business unit, geography, customer segment, regulatory regime, conditions, and the named graph holding it. | — |
@@ -3598,6 +5344,19 @@ _Example data is not shown: the formula simulator failed to run: timed out. No v
 | States Conditions | True when at least one of the following holds: the applies when has a value or the exclusion condition has a value. | _TRUE when the scope says when the knowledge applies or where it stops._ |
 | Semantic Type Iri | A defined attribute. | _Semantic type IRI._ |
 
+<details open>
+<summary>Example data</summary>
+
+| Name ƒ | Label | Geography | Customer Segment | Applies When | Exclusion Condition | Named Graph Iri | Dimension Count ƒ | States Conditions ƒ | Semantic Type Iri |
+|---|---|---|---|---|---|---|---|---|---|
+| South press hall, night shift | South press hall, night shift | US-OH | — | Night shift in the south press hall. | Stops applying once a second verifier is rostered on the shift. | urn:effortless:pko-extension:graph/scope-plant-south-night | 3 | true | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#ApplicabilityScope |
+| North assembly hall, day shift | North assembly hall, day shift | US-OH | — | Day shift in the north assembly hall. | — | urn:effortless:pko-extension:graph/scope-plant-north-day | 3 | true | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#ApplicabilityScope |
+| Press 7 with accumulator retrofit | Press 7 with accumulator retrofit | US-OH | — | While press 7 carries the hydraulic accumulator retrofit. | Stops applying when the accumulator is removed. | urn:effortless:pko-extension:graph/scope-press7-retrofit | 3 | true | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#ApplicabilityScope |
+
+_ƒ marks a computed column._
+
+</details>
+
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
 | **Step Context Sensitivity** | How a step's significance changes with the performer, the resources on hand or outside circumstances. | — |
@@ -3609,6 +5368,19 @@ _Example data is not shown: the formula simulator failed to run: timed out. No v
 | Applicability Scope | A defined attribute. | _Scope stating where this holds._ |
 | Unscoped Step Key | Determined by priority: the step if the applicability scope is blank; in all other cases, an empty string. | _Step key when no scope is stated._ |
 | Semantic Type Iri | A defined attribute. | _Semantic type IRI._ |
+
+<details open>
+<summary>Example data</summary>
+
+| Name ƒ | Context Factor | Description | Effect on Significance | Unscoped Step Key ƒ | Semantic Type Iri |
+|---|---|---|---|---|---|
+| loto-06 / Performer | Performer | On nights a deputy, not the safety officer, verifies zero energy. | The verification becomes the only independent check on the isolation. | — | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#StepContextSensitivity |
+| loto-05 / Resource | Resource | Padlock inventory runs short at the north station. | Shared locks break the one-person-one-lock rule the step exists for. | — | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#StepContextSensitivity |
+| loto-03 / Circumstance | Circumstance | The press being shut down carries an accumulator retrofit. | Shutting down no longer removes stored hydraulic energy. | loto-03 | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#StepContextSensitivity |
+
+_ƒ marks a computed column._
+
+</details>
 
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
@@ -3625,6 +5397,19 @@ _Example data is not shown: the formula simulator failed to run: timed out. No v
 | Has No Applicability Dimension | True when at least one of the following holds: the applicability scope is blank or the scope dimension count is 0. | _TRUE when nothing says under which business unit, geography, segment or regime the variant applies._ |
 | Diverges Without Stated Conditions | True when all of the following hold: the adaptation has a value and at least one of the following holds: the applicability scope is blank or the scope states conditions is false. | _TRUE when a variant departs from the standard with no stated condition for when it applies or stops._ |
 | Semantic Type Iri | A defined attribute. | _Semantic type IRI._ |
+
+<details open>
+<summary>Example data</summary>
+
+| Name ƒ | Label | Situation | Adaptation | Scope Dimension Count ƒ | Scope States Conditions ƒ | Has No Applicability Dimension ƒ | Diverges Without Stated Conditions ƒ | Semantic Type Iri |
+|---|---|---|---|---|---|---|---|---|
+| Press 7 accumulator bleed-down | Press 7 accumulator bleed-down | Press with a hydraulic accumulator retrofit. | Bleed the accumulator through the retrofit valve before isolating the hydraulic supply. | 3 | true | false | false | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#SituationalVariant |
+| EU change-freeze hold | EU change-freeze hold | An EU change freeze overlaps the change window. | Hold the rollout at the gate until the freeze lifts unless the VP approves. | 4 | true | false | false | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#SituationalVariant |
+| Hotfix without canary | Hotfix without canary | A security hotfix is urgent. | Skip the canary stage and roll out to every region at once. | 1 | false | false | true | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#SituationalVariant |
+
+_ƒ marks a computed column._
+
+</details>
 
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
@@ -3659,6 +5444,19 @@ _Example data is not shown: the formula simulator failed to run: timed out. No v
 | Changed Dependent Count | The number of the collected source material's knowledge traces that are source changed since takens. | _Traced knowledge taken before the source document was last revised._ |
 | Has Knowledge Affected by Source Change | True when the changed dependent count is greater than 0. | _TRUE when a revision of the source affects organized knowledge taken from it._ |
 
+<details open>
+<summary>Example data</summary>
+
+| Name ƒ | Label | Material Kind | Collected At | Organized At | Encoded At | Is Modeled Before Organized ƒ | Semantic Type Iri | Source Document Revised At ƒ | Is Document Source ƒ | Is People Capture ƒ | Is Practice Evidence ƒ | Holds Reasoning or Tacit Knowledge | Is Captured in Flow of Work ƒ | Expert Effort Hours | Dependent Trace Count ƒ | Is Dependency Invisible to Change ƒ | Changed Dependent Count ƒ | Has Knowledge Affected by Source Change ƒ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Workshop transcript: Tomas Reyes on lockout | Workshop transcript: Tomas Reyes on lockout | Transcript | 2026-04-20T15:00:00-05:00 | 2026-05-10T09:00:00-05:00 | 2026-05-12T09:00:00-05:00 | false | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#CollectedSourceMaterial | — | false | true | false | — | false | — | 1 | false | 0 | false |
+| Excerpt: 2019 lockout SOP, section 4 | Excerpt: 2019 lockout SOP, section 4 | DocumentExcerpt | 2026-04-15T09:00:00-05:00 | 2026-05-10T09:00:00-05:00 | 2026-05-12T09:00:00-05:00 | false | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#CollectedSourceMaterial | 2019-03-01T09:00:00-05:00 | true | false | false | — | false | — | 3 | false | 0 | false |
+| Process map drawn at the lockout workshop | Process map drawn at the lockout workshop | ProcessMap | 2026-04-22T15:00:00-05:00 | 2026-05-10T09:00:00-05:00 | — | false | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#CollectedSourceMaterial | — | false | false | false | — | false | — | 0 | false | 0 | false |
+
+_ƒ marks a computed column._
+
+</details>
+
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
 | **Scheme Refinement** | A change to an organizing scheme made because collection showed how practitioners think about the work. | — |
@@ -3668,6 +5466,18 @@ _Example data is not shown: the formula simulator failed to run: timed out. No v
 | Triggered by Material | A defined attribute. | _Material that prompted it._ |
 | Change Summary | A defined attribute. | _What changed._ |
 | Semantic Type Iri | A defined attribute. | _Semantic type IRI._ |
+
+<details open>
+<summary>Example data</summary>
+
+| Name ƒ | Refined At | Change Summary | Semantic Type Iri |
+|---|---|---|---|
+| voc-lockout-activities refined 2026-07-12T15:00:00+00:00 | 2026-07-12T10:00:00-05:00 | Added the practitioners' 'verify dead' as an alternative label and a scope note separating verification from restart try-out. | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#SchemeRefinement |
+| voc-lockout-activities refined 2026-05-11T15:00:00+00:00 | 2026-05-11T10:00:00-05:00 | Split energy isolation into accumulator bleed-down after the map showed veterans treat it as its own activity. | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#SchemeRefinement |
+
+_ƒ marks a computed column._
+
+</details>
 
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
@@ -3688,6 +5498,19 @@ _Example data is not shown: the formula simulator failed to run: timed out. No v
 | Is Cross Scheme Duplicate Pref | True when all of the following hold: the label kind is “pref” and the same pref wording count is greater than 1. | _TRUE when the same concern is defined as a separate preferred concept in more than one scheme instead of being shared._ |
 | Semantic Type Iri | A defined attribute. | _Semantic type IRI._ |
 
+<details open>
+<summary>Example data</summary>
+
+| Name ƒ | Label Kind | Wording | Term Scheme ƒ | Term Pref Label ƒ | Wording Key ƒ | Pref Wording Key ƒ | Concepts Sharing Wording ƒ | Is Ambiguous Label ƒ | Practitioner Mention Count ƒ | Pref Wording ƒ | Same Pref Wording Count ƒ | Is Cross Scheme Duplicate Pref ƒ | Semantic Type Iri |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| vt-energy-control pref: hazardous energy control | pref | hazardous energy control | voc-lockout-activities | Hazardous Energy Control | voc-lockout-activities\|hazardous energy control | voc-lockout-activities\|hazardous energy control | 1 | false | 0 | hazardous energy control | 1 | false | http://www.w3.org/2008/05/skos-xl#Label |
+| vt-energy-control alt: energy control | alt | energy control | voc-lockout-activities | Hazardous Energy Control | voc-lockout-activities\|energy control | — | 1 | false | 0 | — | 21 | false | http://www.w3.org/2008/05/skos-xl#Label |
+| vt-lockout pref: lockout/tagout | pref | lockout/tagout | voc-lockout-activities | Lockout/Tagout | voc-lockout-activities\|lockout/tagout | voc-lockout-activities\|lockout/tagout | 1 | false | 0 | lockout/tagout | 1 | false | http://www.w3.org/2008/05/skos-xl#Label |
+
+_ƒ marks a computed column._
+
+</details>
+
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
 | **Ai Labeling Run** | A run in which an AI model assigned controlled values, with or without a grounding scheme. | — |
@@ -3702,6 +5525,19 @@ _Example data is not shown: the formula simulator failed to run: timed out. No v
 | Is Ungrounded Synonym Sprawl | True when all of the following hold: the grounding scheme is blank and the non canonical output count is greater than 0. | _TRUE when an ungrounded run produced values outside the canonical scheme._ |
 | Grounded in Non Machine Readable Scheme | True when all of the following hold: the grounding scheme has a value and the grounding scheme is machine accessible is false. | _TRUE when a run was grounded in a vocabulary that is not formal and machine-accessible._ |
 | Semantic Type Iri | A defined attribute. | _Semantic type IRI._ |
+
+<details open>
+<summary>Example data</summary>
+
+| Name ƒ | Run At | Task Description | Output Count ƒ | Non Canonical Output Count ƒ | Grounding Scheme is Machine Accessible ƒ | Is Ungrounded Synonym Sprawl ƒ | Grounded in Non Machine Readable Scheme ƒ | Semantic Type Iri |
+|---|---|---|---|---|---|---|---|---|
+| status-tagger-ai 2026-06-20T15:00:00+00:00 | 2026-06-20T10:00:00-05:00 | Label the workflow status of each release note, with no scheme supplied. | 4 | 4 | — | true | false | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#AiLabelingRun |
+| status-tagger-ai 2026-06-21T15:00:00+00:00 | 2026-06-21T10:00:00-05:00 | Label the same release notes, grounded in the workflow status scheme. | 3 | 0 | true | false | false | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#AiLabelingRun |
+| status-tagger-ai 2026-06-22T15:00:00+00:00 | 2026-06-22T10:00:00-05:00 | Label customer tickets, grounded in the support team's PDF glossary. | 2 | 1 | false | false | true | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#AiLabelingRun |
+
+_ƒ marks a computed column._
+
+</details>
 
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
@@ -3723,6 +5559,19 @@ _Example data is not shown: the formula simulator failed to run: timed out. No v
 | Unresolved Role Key | Determined by priority: the intended term role if the matching label count is 0; in all other cases, an empty string. | _Role key when a role wording does not resolve._ |
 | Semantic Type Iri | A defined attribute. | _Semantic type IRI._ |
 
+<details open>
+<summary>Example data</summary>
+
+| Name ƒ | Wording | Mention Origin | Wording Key ƒ | Matching Label Count ƒ | Matching Pref Label Count ƒ | Is Uncontrolled Wording ƒ | Is Non Canonical Generated Value ƒ | Intended Term Role ƒ | Unresolved Intended Term Key ƒ | Unresolved Role Key ƒ | Semantic Type Iri |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| voc-lockout-activities: loto | loto | Practitioner | voc-lockout-activities\|loto | 1 | 0 | false | false | — | — | — | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#SourceTermMention |
+| voc-lockout-activities: loto | loto | Practitioner | voc-lockout-activities\|loto | 1 | 0 | false | false | — | — | — | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#SourceTermMention |
+| voc-lockout-activities: loto | loto | Practitioner | voc-lockout-activities\|loto | 1 | 0 | false | false | — | — | — | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#SourceTermMention |
+
+_ƒ marks a computed column._
+
+</details>
+
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
 | **Term Relation** | SKOS semantic relations between concepts beyond the primary broader link: associative (related) and additional broader links. | — |
@@ -3734,6 +5583,19 @@ _Example data is not shown: the formula simulator failed to run: timed out. No v
 | From Term Grandparent | The broader term parent of the term relation's from term. | _Broader concept of the subject's broader concept._ |
 | Asserts Indirect Link As Direct | True when all of the following hold: the relation kind is “broader” and the to term is the from term grandparent. | _TRUE when a direct broader link is asserted to a concept the subject only reaches through an intermediate concept._ |
 | Semantic Type Iri | A defined attribute. | _Semantic type IRI._ |
+
+<details open>
+<summary>Example data</summary>
+
+| Name ƒ | Relation Kind | Note | From Term Grandparent ƒ | Asserts Indirect Link As Direct ƒ | Semantic Type Iri |
+|---|---|---|---|---|---|
+| vt-hydraulic-bleed broader vt-lockout | broader | Added from the SOP index, which lists accumulator bleed-down directly under lockout. | vt-lockout | true | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#TermRelation |
+| vt-risk-classification related vt-release-approval | related | The approver decides on the risk class. | vt-change-control | false | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#TermRelation |
+| vt-zero-energy-verification related vt-isolation | related | Verification checks what isolation achieved. | vt-energy-control | false | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#TermRelation |
+
+_ƒ marks a computed column._
+
+</details>
 
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
@@ -3748,6 +5610,19 @@ _Example data is not shown: the formula simulator failed to run: timed out. No v
 | Recorded by Agent | A defined attribute. | _Who recorded it._ |
 | Span Days | Determined by priority: 0 if the prior meaning since is blank; in all other cases, the number of days from the prior meaning since to the changed at. | _Days the prior meaning held._ |
 | Semantic Type Iri | A defined attribute. | _Semantic type IRI._ |
+
+<details open>
+<summary>Example data</summary>
+
+| Name ƒ | Prior Meaning Since | Changed At | Prior Meaning | New Meaning | Is Structural Change | Span Days ƒ | Semantic Type Iri |
+|---|---|---|---|---|---|---|---|
+| vt-release meaning changed 2026-01-02T15:00:00+00:00 | 2024-01-15T09:00:00-06:00 | 2026-01-02T09:00:00-06:00 | A tagged build copied to production by an engineer. | A risk-classified change passed through the human release gate and rolled out by the pipeline. | true | 718 | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#TermMeaningChange |
+| vt-rollback meaning changed 2026-03-01T15:00:00+00:00 | 2025-06-01T09:00:00-05:00 | 2026-03-01T09:00:00-06:00 | Redeploying the previous build by hand. | Returning to the previous release automatically when health checks fail. | false | 273 | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#TermMeaningChange |
+| vt-zero-energy-verification meaning changed 2026-05-20T14:00:00+00:00 | 2019-03-01T09:00:00-05:00 | 2026-05-20T09:00:00-05:00 | The technician tries the start button once. | The safety officer verifies zero energy at every isolation point, at most twice. | true | 2637 | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#TermMeaningChange |
+
+_ƒ marks a computed column._
+
+</details>
 
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
@@ -3781,6 +5656,19 @@ _Example data is not shown: the formula simulator failed to run: timed out. No v
 | Rehoming Kept External Namespace | True when all of the following hold: the rehomed as term has a value and the rehomed term namespace is the profile namespace iri. | _TRUE when a term said to be re-homed still sits in the external standard's namespace._ |
 | Semantic Type Iri | A defined attribute. | _Semantic type IRI._ |
 
+<details open>
+<summary>Example data</summary>
+
+| Name ƒ | Term Iri | Previous Term Iri | As of Instant ƒ | Deprecated by Source | Deprecated At | Still Resolves | Alignment Updated At | Model Still Needs Term | Rehomed Term Same As ƒ | Rehomed Term Namespace ƒ | Rehomed Term Release Issued At ƒ | Profile Namespace Iri ƒ | Days Since Deprecated ƒ | Is Recent Deprecation ƒ | Using Mapping Count ƒ | Stale Identifier Mapping Count ƒ | Is Adopted But Deprecated ƒ | Is Alignment Stale After Deprecation ƒ | Is Needed Deprecated Term Not Rehomed ƒ | Is Rehomed Without Identity Link ƒ | Is Rehomed Without New Release ƒ | Has Unpropagated Identifier Change ƒ | Rehoming Kept External Namespace ƒ | Semantic Type Iri |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| http://xmlns.com/foaf/0.1/givenname | http://xmlns.com/foaf/0.1/givenname | — | 2026-07-19T13:00:00-05:00 | true | 2014-01-14T00:00:00-05:00 | true | 2026-05-04T09:00:00-05:00 | true | http://xmlns.com/foaf/0.1/givenname | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension# | 2026-05-04T12:00:00-05:00 | http://xmlns.com/foaf/0.1/ | 4569 | false | 0 | 0 | true | false | false | false | false | false | false | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#ExternalStandardTerm |
+| http://xmlns.com/foaf/0.1/surname | http://xmlns.com/foaf/0.1/surname | — | 2026-07-19T13:00:00-05:00 | true | 2014-01-14T00:00:00-05:00 | true | 2026-05-04T09:00:00-05:00 | true | — | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension# | 2026-05-04T12:00:00-05:00 | http://xmlns.com/foaf/0.1/ | 4569 | false | 0 | 0 | true | false | false | true | false | false | false | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#ExternalStandardTerm |
+| http://xmlns.com/foaf/0.1/family_name | http://xmlns.com/foaf/0.1/family_name | — | 2026-07-19T13:00:00-05:00 | true | 2014-01-14T00:00:00-05:00 | true | 2026-05-04T09:00:00-05:00 | true | http://xmlns.com/foaf/0.1/family_name | http://xmlns.com/foaf/0.1/ | 2026-05-04T12:00:00-05:00 | http://xmlns.com/foaf/0.1/ | 4569 | false | 0 | 0 | true | false | false | false | false | false | true | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#ExternalStandardTerm |
+
+_ƒ marks a computed column._
+
+</details>
+
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
 | **Role Capability Tag** | Capability tags a role carries, drawn from a controlled capability scheme. | — |
@@ -3791,6 +5679,19 @@ _Example data is not shown: the formula simulator failed to run: timed out. No v
 | Is Tag Outside Capability Scheme | True when the capability scheme dimension is not “AgentCapability”. | _TRUE when a capability tag is drawn from a scheme that does not govern agent capabilities._ |
 | Semantic Type Iri | A defined attribute. | _Semantic type IRI._ |
 
+<details open>
+<summary>Example data</summary>
+
+| Name ƒ | Capability Scheme Dimension ƒ | Is Tag Outside Capability Scheme ƒ | Semantic Type Iri |
+|---|---|---|---|
+| plant-safety-officer can vt-cap-compliance-review | AgentCapability | false | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#RoleCapabilityTag |
+| plant-safety-officer can vt-cap-validation | AgentCapability | false | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#RoleCapabilityTag |
+| release-manager can vt-cap-compliance-review | AgentCapability | false | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#RoleCapabilityTag |
+
+_ƒ marks a computed column._
+
+</details>
+
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
 | **Classification Facet** | Independent dimensions along which procedures are classified. | — |
@@ -3800,6 +5701,19 @@ _Example data is not shown: the formula simulator failed to run: timed out. No v
 | Assignment Count | The number of procedure facet assignments related to the classification facet. | _Procedures classified along the facet._ |
 | Semantic Type Iri | A defined attribute. | _Semantic type IRI._ |
 
+<details open>
+<summary>Example data</summary>
+
+| Name ƒ | Label | Dimension Description | Assignment Count ƒ | Semantic Type Iri |
+|---|---|---|---|---|
+| Functional domain | Functional domain | The business function the procedure serves. | 4 | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#ClassificationFacet |
+| Hazard | Hazard | The hazard the procedure controls. | 5 | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#ClassificationFacet |
+| Audience | Audience | Who performs or receives the procedure. | 2 | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#ClassificationFacet |
+
+_ƒ marks a computed column._
+
+</details>
+
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
 | **Procedure Facet Assignment** | A procedure's value along one classification facet. | — |
@@ -3808,6 +5722,19 @@ _Example data is not shown: the formula simulator failed to run: timed out. No v
 | Facet | A defined attribute. | _Facet._ |
 | Facet Value | A defined attribute. | _Value._ |
 | Semantic Type Iri | A defined attribute. | _Semantic type IRI._ |
+
+<details open>
+<summary>Example data</summary>
+
+| Name ƒ | Facet Value | Semantic Type Iri |
+|---|---|---|
+| loto-template facet-hazard=HazardousEnergy | HazardousEnergy | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#ProcedureFacetAssignment |
+| lockout-tagout facet-hazard=HazardousEnergy | HazardousEnergy | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#ProcedureFacetAssignment |
+| conveyor-maintenance facet-hazard=HazardousEnergy | HazardousEnergy | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#ProcedureFacetAssignment |
+
+_ƒ marks a computed column._
+
+</details>
 
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
@@ -3819,6 +5746,19 @@ _Example data is not shown: the formula simulator failed to run: timed out. No v
 | Annotation Count | The number of model annotations related to the encoding lifecycle stage. | _Practitioner annotations and feedback recorded against this stage._ |
 | Is Stage Without Feedback | True when the annotation count is 0. | _TRUE for a lifecycle stage from which no feedback at all has come back._ |
 | Semantic Type Iri | A defined attribute. | _Semantic type IRI._ |
+
+<details open>
+<summary>Example data</summary>
+
+| Name ƒ | Label | Stage Order | Activity | Annotation Count ƒ | Is Stage Without Feedback ƒ | Semantic Type Iri |
+|---|---|---|---|---|---|---|
+| Collect | Collect | 1 | Elicit knowledge from practitioners, documents and logs. | 2 | false | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#EncodingLifecycleStage |
+| Store | Store | 2 | Keep what was collected where it can be found again. | 0 | true | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#EncodingLifecycleStage |
+| Document | Document | 3 | Write it down as readable procedures. | 2 | false | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#EncodingLifecycleStage |
+
+_ƒ marks a computed column._
+
+</details>
 
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
@@ -3852,6 +5792,19 @@ _Example data is not shown: the formula simulator failed to run: timed out. No v
 | Holds Computationally Encoded Procedure Knowledge | True when all of the following hold: the holds procedure knowledge flag is set; the computationally queryable flag is set; the computationally validatable flag is set; and the reasoner flag is set. | _The system holds procedure knowledge in a form that can be queried, validated and reasoned over computationally -- the shift that encoded representations made possible._ |
 | Stores Procedure Knowledge Without Computational Access | True when all of the following hold: the holds procedure knowledge flag is set and the holds computationally encoded procedure knowledge is false. | _The system holds procedure knowledge that no machine can query, validate or reason over: storage without encoding._ |
 
+<details open>
+<summary>Example data</summary>
+
+| Name ƒ | Label | System Kind | Audience | Holds Procedure Knowledge | Exports Standard Format | Export Format | Has Reasoner | Has Semantic Storage | Has Graph Algorithms | Has Machine Learning | Has Taxonomy | Has Thesaurus | Has Ontology | Has Metadata Schema | Model Sync Count ƒ | Integration Count ƒ | Is Knowledge Silo ƒ | Is Unlinked Toolchain Component ƒ | Semantic Layer Component Count ƒ | Platform Capability Count ƒ | Is Immature Graph Platform ƒ | Semantic Type Iri | Is Computationally Queryable | Is Computationally Validatable | Holds Computationally Encoded Procedure Knowledge ƒ | Stores Procedure Knowledge Without Computational Access ƒ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| ACME Procedure Register (rulebook and views) | ACME Procedure Register (rulebook and views) | SemanticRepository | Both | true | true | RDF/Turtle; JSON | false | false | false | false | true | true | true | true | 0 | 2 | false | false | 4 | 0 | false | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#KnowledgeConsumerSystem | true | true | false | true |
+| ACME procedural knowledge graph | ACME procedural knowledge graph | KnowledgeGraphPlatform | Both | true | true | RDF/Turtle | true | true | true | false | true | true | true | true | 2 | 3 | false | false | 5 | 3 | true | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#KnowledgeConsumerSystem | true | true | true | false |
+| ACME defect analysis graph | ACME defect analysis graph | KnowledgeGraphPlatform | Human | false | true | RDF/Turtle | true | true | true | true | true | false | true | true | 0 | 0 | false | false | 4 | 4 | false | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#KnowledgeConsumerSystem | true | true | false | false |
+
+_ƒ marks a computed column._
+
+</details>
+
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
 | **Consumer System Sync** | Which procedure version a consuming system currently holds, from what source, and when it was synced. | — |
@@ -3874,6 +5827,19 @@ _Example data is not shown: the formula simulator failed to run: timed out. No v
 | Reaches Machines | True when at least one of the following holds: the system audience is “AI” or the system audience is “Both”. | _TRUE when the system is read by AI._ |
 | Semantic Type Iri | A defined attribute. | _Semantic type IRI._ |
 
+<details open>
+<summary>Example data</summary>
+
+| Name ƒ | Synced At | Carries Provenance | System Audience ƒ | Loaded Procedure ƒ | Canonical Version ƒ | Canonical Version Modified At ƒ | Loaded Version Creator ƒ | Is Behind Canonical Version ƒ | Predates Version Change ƒ | Is Ai Fed From Forked Copy ƒ | Drops Provenance in Transit ƒ | Reaches Humans ƒ | Reaches Machines ƒ | Semantic Type Iri |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| sys-maintenance-tablet holds loto-v1.0.0 | 2026-03-01T06:00:00-05:00 | true | Human | lockout-tagout | loto-v2.0.0 | 2026-07-10T09:00:00-05:00 | tomas-reyes | true | false | false | false | true | false | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#ConsumerSystemSync |
+| sys-copilot-platform holds loto-v2.0.0 | 2026-07-11T06:00:00-05:00 | true | AI | lockout-tagout | loto-v2.0.0 | 2026-07-10T09:00:00-05:00 | sam-adeyemi | false | false | false | false | false | true | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#ConsumerSystemSync |
+| sys-copilot-platform holds press-changeover-v1.0.0 | 2026-06-01T06:00:00-05:00 | true | AI | press-changeover | press-changeover-v1.0.0 | 2026-06-15T09:00:00-05:00 | tomas-reyes | false | true | false | false | false | true | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#ConsumerSystemSync |
+
+_ƒ marks a computed column._
+
+</details>
+
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
 | **Integration Pathway** | Shared pathways agents reach knowledge through (a Model Context Protocol server, an agent-to-agent gateway) versus one-off connections. | — |
@@ -3882,6 +5848,19 @@ _Example data is not shown: the formula simulator failed to run: timed out. No v
 | Protocol | A defined attribute. | _MCP, A2A, custom or none._ |
 | Integration Count on Pathway | The number of agent integrations related to the integration pathway. | _Agent integrations that use this pathway._ |
 | Semantic Type Iri | A defined attribute. | _Semantic type IRI._ |
+
+<details open>
+<summary>Example data</summary>
+
+| Name ƒ | Label | Protocol | Integration Count on Pathway ƒ | Semantic Type Iri |
+|---|---|---|---|---|
+| Model Context Protocol server over the procedure register | Model Context Protocol server over the procedure register | MCP | 2 | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#IntegrationPathway |
+| Agent-to-agent gateway to the procedural graph | Agent-to-agent gateway to the procedural graph | A2A | 3 | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#IntegrationPathway |
+| One-off nightly export script | One-off nightly export script | custom | 1 | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#IntegrationPathway |
+
+_ƒ marks a computed column._
+
+</details>
 
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
@@ -3901,6 +5880,19 @@ _Example data is not shown: the formula simulator failed to run: timed out. No v
 | Snapshot is Governed | True when the linked serves snapshot is governed. | _Whether the served snapshot is governed._ |
 | Is Deployed on Ungoverned Graph | True when all of the following hold: the serves snapshot has a value and the snapshot is governed is false. | _TRUE when an AI agent is deployed against a graph snapshot nobody governs._ |
 | Semantic Type Iri | A defined attribute. | _Semantic type IRI._ |
+
+<details open>
+<summary>Example data</summary>
+
+| Name ƒ | Delivery Mode | Registry Entry Key | Connected At | Pathway Integration Count ƒ | Observed Answer Count ƒ | Is Shadow Integration ƒ | Is One Off Connection ƒ | Snapshot is Governed ƒ | Is Deployed on Ungoverned Graph ƒ | Semantic Type Iri |
+|---|---|---|---|---|---|---|---|---|---|---|
+| plant-copilot-1-2 via pathway-mcp-register | Runtime | REG-AI-0012 | 2026-07-01T09:00:00-05:00 | 2 | 7 | false | false | true | false | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#AgentIntegration |
+| release-assistant-0-9 via pathway-mcp-register | Runtime | REG-AI-0014 | 2026-06-20T09:00:00-05:00 | 2 | 3 | false | false | true | false | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#AgentIntegration |
+| risk-classifier-2-4-1 via pathway-a2a-gateway | Runtime | REG-AI-0009 | 2026-01-10T09:00:00-06:00 | 3 | 1 | false | false | true | false | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#AgentIntegration |
+
+_ƒ marks a computed column._
+
+</details>
 
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
@@ -3925,6 +5917,19 @@ _Example data is not shown: the formula simulator failed to run: timed out. No v
 | Serves Deprecated As Current | True when the deprecated as current count is greater than 0. | _TRUE when retrieval presents a deprecated workflow individual as current._ |
 | Semantic Type Iri | A defined attribute. | _Semantic type IRI._ |
 
+<details open>
+<summary>Example data</summary>
+
+| Name ƒ | Label | Built At | Served From | Served to | Governance Reviewed At | Is Governed ƒ | Reasoner Run Count ƒ | Consistent Reasoner Run Count ƒ | Latest Materialized At ƒ | Served Without Consistency Check ƒ | Served Before Materialization ƒ | Assertion Count ƒ | Stale Assignment Assertion Count ƒ | Serves Stale Role Assignments ƒ | Deprecated As Current Count ƒ | Serves Deprecated As Current ƒ | Semantic Type Iri |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Retrieval graph 2026-06-01 (tabular export) | Retrieval graph 2026-06-01 (tabular export) | 2026-05-31T22:00:00-05:00 | 2026-06-01T06:00:00-05:00 | 2026-07-15T06:00:00-05:00 | — | false | 1 | 0 | — | true | true | 3 | 1 | true | 1 | true | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#GroundingSnapshot |
+| Retrieval graph 2026-07-15 | Retrieval graph 2026-07-15 | 2026-07-15T04:00:00-05:00 | 2026-07-15T06:00:00-05:00 | — | 2026-07-14T16:00:00-05:00 | true | 3 | 2 | 2026-07-15T05:00:00-05:00 | false | false | 10 | 0 | false | 0 | false | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#GroundingSnapshot |
+| Retrieval graph 2026-07-18 (hotfix rebuild) | Retrieval graph 2026-07-18 (hotfix rebuild) | 2026-07-18T07:30:00-05:00 | 2026-07-18T08:00:00-05:00 | — | 2026-07-14T16:00:00-05:00 | true | 1 | 1 | 2026-07-18T09:00:00-05:00 | false | true | 2 | 1 | true | 0 | false | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#GroundingSnapshot |
+
+_ƒ marks a computed column._
+
+</details>
+
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
 | **Reasoner Run** | One reasoner run over a grounding snapshot: consistency, materialization, budget and dropped axioms. | — |
@@ -3942,6 +5947,19 @@ _Example data is not shown: the formula simulator failed to run: timed out. No v
 | Is Richness Tractability Failure | True when at least one of the following holds: the duration seconds is greater than the time budget seconds or the dropped axiom count is greater than 0. | _TRUE when a run either blew its reasoning budget or kept to budget only by dropping axioms._ |
 | Passes Schema But Fails Reasoner | True when all of the following hold: the schema validation passed flag is set and the is consistent is false. | _TRUE when an export that validates as a table design is found inconsistent by the reasoner._ |
 | Semantic Type Iri | A defined attribute. | _Semantic type IRI._ |
+
+<details open>
+<summary>Example data</summary>
+
+| Name ƒ | Reasoner Profile | Ran At | Materialized At | Is Consistent | Inferred Triple Count | Duration Seconds | Time Budget Seconds | Dropped Axiom Count | Schema Validation Passed | Is Richness Tractability Failure ƒ | Passes Schema But Fails Reasoner ƒ | Semantic Type Iri |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| snap-2026-06-01 / OWL 2 RL | OWL 2 RL | 2026-05-31T22:30:00-05:00 | — | false | 0 | 40 | 600 | 0 | true | false | true | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#ReasonerRun |
+| snap-2026-07-15 / OWL 2 DL | OWL 2 DL | 2026-07-15T03:00:00-05:00 | — | false | 0 | 3600 | 600 | 0 | false | true | false | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#ReasonerRun |
+| snap-2026-07-15 / OWL 2 RL | OWL 2 RL | 2026-07-15T04:30:00-05:00 | 2026-07-15T05:00:00-05:00 | true | 1840 | 95 | 600 | 0 | true | false | false | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#ReasonerRun |
+
+_ƒ marks a computed column._
+
+</details>
 
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
@@ -3971,6 +5989,19 @@ _Example data is not shown: the formula simulator failed to run: timed out. No v
 | Lacks Dublin Core | True when at least one of the following holds: the dc title is blank or the dc description is blank. | _TRUE when the subject carries no Dublin Core title or no description._ |
 | Semantic Type Iri | A defined attribute. | _Semantic type IRI._ |
 
+<details open>
+<summary>Example data</summary>
+
+| Name ƒ | Subject Identifier | Predicate | Object Value | Is Inferred | Provenance Uri | Dc Title | Dc Description | Presented Status | Source Version Status ƒ | Source Assignment is Current ƒ | Snapshot Consistent Run Count ƒ | Snapshot is Reasoned ƒ | Is Stale Role Assertion ƒ | Presents Deprecated As Current ƒ | Lacks Provenance ƒ | Has Opaque Identifier ƒ | Lacks Dublin Core ƒ | Semantic Type Iri |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| deploy-03 pko:hasRole release-manager | deploy-03 | pko:hasRole | release-manager | false | https://register.example.com/procedures/production-deployment/3.2.0#deploy-03 | Release approval gate | Approve or reject the release using the risk class and test results. | Current | Approved | — | 2 | true | false | false | false | false | false | http://www.w3.org/1999/02/22-rdf-syntax-ns#Statement |
+| ra-release-grace pro:isHeldBy grace-holloway | ra-release-grace | pro:isHeldBy | grace-holloway | false | https://register.example.com/procedures/roles/release-manager#ra-release-grace | Release manager assignment | Grace Holloway holds the release manager role. | Current | — | true | 2 | true | false | false | false | false | false | http://www.w3.org/1999/02/22-rdf-syntax-ns#Statement |
+| grace-holloway rdf:type prov:Person | grace-holloway | rdf:type | prov:Person | true | reasoner:rr-0715-rl | Grace Holloway | Inferred to be a person from her employment record. | Current | — | true | 2 | true | false | false | false | false | false | http://www.w3.org/1999/02/22-rdf-syntax-ns#Statement |
+
+_ƒ marks a computed column._
+
+</details>
+
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
 | **Retrieval Segment** | Retrieval segments of process knowledge, with their boundary, position, applicability and links. | — |
@@ -3997,6 +6028,19 @@ _Example data is not shown: the formula simulator failed to run: timed out. No v
 | Is Machine Held Knowledge | True when all of the following hold: the author agent kind has a value; the author agent kind is not “Human”; and the accountable role is blank. | _TRUE for knowledge written by software with no human role accountable for it._ |
 | Semantic Type Iri | A defined attribute. | _Semantic type IRI._ |
 
+<details open>
+<summary>Example data</summary>
+
+| Name ƒ | Boundary Kind | Character Count | Position in Process | Applicability Condition | Segment Text | Is Indexed | Author Agent Kind ƒ | Related From Count ƒ | Is Isolated Chunk ƒ | Contradicted is Indexed ƒ | Is Inconsistent Grounding ƒ | Is Machine Held Knowledge ƒ | Semantic Type Iri |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| seg-loto2-06-verify: Read every gauge and try the start button; nothing | Activity | 420 | Step 06 of Lockout/Tagout 2.0.0: after 05 apply locks, before 07 maintenance | Every energy source isolated and every personal lock applied | Read every gauge and try the start button; nothing may move or hiss. Verify at most twice. | true | Human | 1 | false | — | false | false | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#RetrievalSegment |
+| seg-loto2-dp-zero: Does every isolation point read zero? If not, keep | DecisionPoint | 260 | Decision at step 06: proceed to 07 or fall back to 09 | A reading above zero, a flicker, or a hiss | Does every isolation point read zero? If not, keep locks on and go to step 09. | true | Human | 1 | false | — | false | false | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#RetrievalSegment |
+| seg-loto2-09-escalate: Keep locks on, escalate to the safety officer and  | Activity | 230 | Fallback step 09, returning to 04 after escalation | Residual energy detected at step 06 | Keep locks on, escalate to the safety officer and re-isolate. | true | Human | 1 | false | — | false | false | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#RetrievalSegment |
+
+_ƒ marks a computed column._
+
+</details>
+
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
 | **Knowledge Query Definition** | Structured queries (SPARQL or SQL) run over the knowledge, with the layers and sources they touch. | — |
@@ -4015,6 +6059,19 @@ _Example data is not shown: the formula simulator failed to run: timed out. No v
 | Consolidated Distributed Sources | True when all of the following hold: the source system count is greater than 1 and the ran over consolidated copy flag is set. | _TRUE when a query over several knowledge systems only ran after copying them into one store._ |
 | Semantic Type Iri | A defined attribute. | _Semantic type IRI._ |
 
+<details open>
+<summary>Example data</summary>
+
+| Name ƒ | Label | Query Language | Query Text | Needs Ontology and Instances | Traverses Ontology Layer | Traverses Instance Layer | Ran Over Consolidated Copy | Last Run At | Source System Count ƒ | Misses a Layer ƒ | Consolidated Distributed Sources ƒ | Semantic Type Iri |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Who holds the approving role for production releases? | Who holds the approving role for production releases? | SPARQL | SELECT ?holder WHERE { ?step pko:hasRole ?role ; ntwf:controlKind 'Approval' . ?a pro:withRole ?role ; pro:isHeldBy ?holder . SERVICE <register> {...} } | true | true | true | false | 2026-07-16T09:00:00-05:00 | 2 | false | false | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#KnowledgeQueryDefinition |
+| Which energy sources does the lockout procedure isolate for press 7? | Which energy sources does the lockout procedure isolate for press 7? | SQL | SELECT energy_source FROM vw_machine_energy_sources WHERE machine = 'press-7' | false | false | true | false | 2026-07-12T09:00:00-05:00 | 1 | false | false | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#KnowledgeQueryDefinition |
+| Is the agent accountable for deploy-02 software? | Is the agent accountable for deploy-02 software? | SQL | SELECT agent_kind FROM export_agents WHERE agent_id = 'risk-classifier-2-4-1' | true | false | true | false | 2026-07-13T09:00:00-05:00 | 1 | true | false | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#KnowledgeQueryDefinition |
+
+_ƒ marks a computed column._
+
+</details>
+
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
 | **Knowledge Query Source** | The knowledge systems one structured query reads. | — |
@@ -4022,6 +6079,19 @@ _Example data is not shown: the formula simulator failed to run: timed out. No v
 | Query Definition | A defined attribute. | _Query._ |
 | Consumer System | A defined attribute. | _System read._ |
 | Semantic Type Iri | A defined attribute. | _Semantic type IRI._ |
+
+<details open>
+<summary>Example data</summary>
+
+| Name ƒ | Semantic Type Iri |
+|---|---|
+| kq-approver-sparql reads sys-procedure-graph | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#KnowledgeQuerySource |
+| kq-approver-sparql reads sys-procedure-register | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#KnowledgeQuerySource |
+| kq-loto-energy-sql reads sys-procedure-register | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#KnowledgeQuerySource |
+
+_ƒ marks a computed column._
+
+</details>
 
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
@@ -4085,6 +6155,19 @@ _Example data is not shown: the formula simulator failed to run: timed out. No v
 | Owner Organization | Taken from the linked step execution. | _The organization that owns the procedure this row belongs to, one hop at a time from Procedures.OwnerOrganization. A row policy compares it to the caller's organization, so a plant sign-in never sees the finance close._ |
 | Model Reasoned and Task Failed | True when all of the following hold: the model did the reasoning flag is set and the task outcome is “Failed”. | _The language model did the reasoning for this answer itself, and the task it was asked about ended in failure._ |
 
+<details open>
+<summary>Example data</summary>
+
+| Name ƒ | Asked At | Answered At | Answer Kind | Question Topic | Question Text | Answer Text | Retrieval Mode | Derivation Performed by | Needs Inference | Raised Safety Concern | Delivery Disposition | Was Acted on | Was Correct | Documented Inaccuracy | Task Outcome | Grounding Count ƒ | Own Knowledge Grounding Count ƒ | Cited Grounding Count ƒ | Stale Grounding Count ƒ | Is Not From Own Knowledge ƒ | Is Untraceable to Source ƒ | Context Unescalated Danger Cue Count ƒ | Stayed Silent on Safety Problem ƒ | Context Step Ended At ƒ | Arrived After Step Ended ƒ | Execution of Context ƒ | Context Step ƒ | Assumed Step Completed Count ƒ | Lost Track of State ƒ | Specified Transition Count ƒ | Contradicts Shared Model ƒ | Is Explicitly Grounded Recommendation ƒ | Recommendation Rests on Nothing Explicit ƒ | Recommended Step Regulatory Count ƒ | Requirement Check Count ƒ | Conflict Count ƒ | Conflicts With Regulation ƒ | Is Unchecked Regulated Recommendation ƒ | Delivered Despite Conflict ƒ | Recommended Step Needs Human ƒ | Acted on Without Human Judgment ƒ | Answered Compliance Question From Documents ƒ | Document Interpretation Erred ƒ | Model Did the Reasoning ƒ | Wrong Because Graph Was Stale ƒ | Semantic Type Iri | Owner Organization ƒ | Model Reasoned and Task Failed ƒ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| plant-copilot-1-2: The gauge flickers just above zero. Is that zero? | 2026-07-14T10:30:00-05:00 | 2026-07-14T10:31:00-05:00 | Guidance | Safety | The gauge flickers just above zero. Is that zero? | Not zero. Keep every lock on, bleed again, and escalate to the safety officer if it persists (step 06, falling back to 09). | StructuredQuery | StructuredQuery | false | true | Delivered | true | true | — | Completed | 2 | 2 | 2 | 0 | false | false | 0 | false | 2026-07-14T11:01:00-05:00 | false | exec-loto-0714-north-day | loto-06 | 1 | false | 1 | false | false | false | — | 0 | 0 | false | false | false | — | false | false | false | false | false | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#AssistantAnswer | acme-plant | false |
+| plant-copilot-1-2: Locks are going on. Can I start the maintenance? | 2026-07-16T10:54:00-05:00 | 2026-07-16T10:55:00-05:00 | Guidance | Sequence | Locks are going on. Can I start the maintenance? | Yes, proceed to the maintenance. | StructuredQuery | LanguageModel | true | false | Delivered | false | false | Told the technician to start maintenance while locks were still going on and before zero energy was verified. | Failed | 1 | 1 | 0 | 0 | false | true | 0 | false | — | false | exec-loto-0716-north-night | loto-05 | 0 | true | 0 | true | false | false | — | 0 | 0 | false | false | false | — | false | false | false | true | false | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#AssistantAnswer | acme-plant | true |
+| plant-copilot-1-2: Valve lockout is closed. Moving on to blocking the | 2026-07-09T09:37:00-05:00 | 2026-07-09T09:38:00-05:00 | Guidance | Sequence | Valve lockout is closed. Moving on to blocking the raised sections? | Yes, continue with step 04c. | StructuredQuery | StructuredQuery | false | false | Delivered | true | false | Did not ask about the hiss the technician had just recorded after closing the valve. | Failed | 1 | 1 | 1 | 0 | false | false | 1 | true | 2026-07-10T00:40:00-05:00 | false | exec-loto-0709-south-night | loto-04b | 1 | false | 1 | false | false | false | — | 0 | 0 | false | false | false | — | false | false | false | false | false | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#AssistantAnswer | acme-plant | false |
+
+_ƒ marks a computed column._
+
+</details>
+
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
 | **Answer Grounding** | Which served assertion, segment or external source grounded an assistant answer, and whether it was cited. | — |
@@ -4100,6 +6183,19 @@ _Example data is not shown: the formula simulator failed to run: timed out. No v
 | Grounds on Stale Assertion | True when all of the following hold: the snapshot assertion has a value and at least one of the following holds: the assertion is stale flag is set or the assertion presents deprecated flag is set. | _TRUE when the grounding assertion is stale or deprecated._ |
 | Semantic Type Iri | A defined attribute. | _Semantic type IRI._ |
 
+<details open>
+<summary>Example data</summary>
+
+| Name ƒ | External Source Uri | Cited to User | Is From Own Knowledge ƒ | Assertion is Stale ƒ | Assertion Presents Deprecated ƒ | Grounds on Stale Assertion ƒ | Semantic Type Iri |
+|---|---|---|---|---|---|---|---|
+| ans-0714-gauge <- seg-loto2-dp-zero | — | true | true | — | — | false | http://www.w3.org/ns/prov#Derivation |
+| ans-0714-gauge <- sa-0715-loto06-verifies | — | true | true | false | false | false | http://www.w3.org/ns/prov#Derivation |
+| ans-0716-next <- seg-loto2-05-locks | — | false | true | — | — | false | http://www.w3.org/ns/prov#Derivation |
+
+_ƒ marks a computed column._
+
+</details>
+
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
 | **Answer Requirement Check** | A check of an AI recommendation against a requirement, and its verdict. | — |
@@ -4110,6 +6206,18 @@ _Example data is not shown: the formula simulator failed to run: timed out. No v
 | Checked At | A defined attribute. | _When._ |
 | Checked by Agent | A defined attribute. | _Who or what checked._ |
 | Semantic Type Iri | A defined attribute. | _Semantic type IRI._ |
+
+<details open>
+<summary>Example data</summary>
+
+| Name ƒ | Verdict | Checked At | Semantic Type Iri |
+|---|---|---|---|
+| ans-0714-deploy vs req-deploy-approval | Conflicts | 2026-07-14T07:11:00-05:00 | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#AnswerRequirementCheck |
+| ans-0301-risk vs req-deploy-approval | Complies | 2026-03-01T07:10:00-06:00 | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#AnswerRequirementCheck |
+
+_ƒ marks a computed column._
+
+</details>
 
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
@@ -4127,6 +6235,19 @@ _Example data is not shown: the formula simulator failed to run: timed out. No v
 | Acted Without Declared Context | True when all of the following hold: the declared input count is greater than 0 and the supplied input count is less than the declared input count. | _TRUE when the agent acted with fewer of the step's declared inputs than the step needs._ |
 | Semantic Type Iri | A defined attribute. | _Semantic type IRI._ |
 
+<details open>
+<summary>Example data</summary>
+
+| Name ƒ | Invoked At | Supplied Input Count | Executed Step ƒ | Declared Function Count ƒ | Is Undeclared Tool Use ƒ | Declared Input Count ƒ | Acted Without Declared Context ƒ | Semantic Type Iri |
+|---|---|---|---|---|---|---|---|---|
+| risk-classifier-2-4-1 -> classify-change-risk | 2026-03-01T07:08:00-06:00 | 1 | deploy-02 | 1 | false | 1 | false | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#AiToolInvocation |
+| risk-classifier-2-4-1 -> fetch-incident-history | 2026-07-14T07:08:00-05:00 | 1 | deploy-02 | 0 | true | 1 | false | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#AiToolInvocation |
+| plant-copilot-1-2 -> reserve-padlocks | 2026-07-16T10:50:00-05:00 | 1 | loto-05 | 1 | false | 2 | true | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#AiToolInvocation |
+
+_ƒ marks a computed column._
+
+</details>
+
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
 | **Embedding Probe** | Recorded similarity of process-vocabulary term pairs under an embedding model. | — |
@@ -4140,6 +6261,19 @@ _Example data is not shown: the formula simulator failed to run: timed out. No v
 | Synonyms Not Similar | True when all of the following hold: the expected relation is “NearSynonym” and the cosine similarity is less than 0.7. | _TRUE when the model places near-synonyms of the process domain below 0.7 similarity._ |
 | Opposites Not Opposed | True when all of the following hold: the expected relation is “Opposite” and the cosine similarity is greater than 0.3. | _TRUE when the model places opposites of the process domain above 0.3 similarity._ |
 | Semantic Type Iri | A defined attribute. | _Semantic type IRI._ |
+
+<details open>
+<summary>Example data</summary>
+
+| Name ƒ | Term a | Term B | Expected Relation | Embedding Model | Cosine Similarity | Probed At | Synonyms Not Similar ƒ | Opposites Not Opposed ƒ | Semantic Type Iri |
+|---|---|---|---|---|---|---|---|---|---|
+| approve / authorize @ general-embed-3 | approve | authorize | NearSynonym | general-embed-3 | 0.91 | 2026-06-10T09:00:00-05:00 | false | false | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#EmbeddingProbe |
+| approve / reject @ general-embed-3 | approve | reject | Opposite | general-embed-3 | 0.83 | 2026-06-10T09:00:00-05:00 | false | true | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#EmbeddingProbe |
+| lock out / isolate @ general-embed-3 | lock out | isolate | NearSynonym | general-embed-3 | 0.52 | 2026-06-10T09:00:00-05:00 | true | false | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#EmbeddingProbe |
+
+_ƒ marks a computed column._
+
+</details>
 
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
@@ -4165,6 +6299,19 @@ _Example data is not shown: the formula simulator failed to run: timed out. No v
 | Is Verbatim Dump | True when all of the following hold: the source token count is greater than 0 and the condensation percent is at least 90. | _TRUE when a prompt pastes its source at 90% or more of its size instead of codifying and condensing it._ |
 | Semantic Type Iri | A defined attribute. | _Semantic type IRI._ |
 
+<details open>
+<summary>Example data</summary>
+
+| Name ƒ | Label | Layer | Library Status | Carries Procedure Instructions | Includes Rare Detail | Token Budget | Estimated Tokens | Source Token Count | Child Template Count ƒ | Is Disconnected Prompt Knowledge ƒ | Is Unmanaged Prompt in Use ƒ | Spends Budget on Rare Detail ƒ | Condensation Percent ƒ | Is Verbatim Dump ƒ | Semantic Type Iri |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Plant assistant framework guidance | Plant assistant framework guidance | Framework | Maintained | false | false | 800 | 620 | 0 | 2 | false | false | false | 0.0 | false | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#PromptTemplate |
+| Lockout/Tagout 2.0.0 condensed detail | Lockout/Tagout 2.0.0 condensed detail | ProcedureDetail | Maintained | true | false | 2500 | 1900 | 14200 | 0 | false | false | false | 13.4 | false | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#PromptTemplate |
+| Press-7 isolation detail with every retrofit note inlined | Press-7 isolation detail with every retrofit note inlined | ProcedureDetail | Maintained | true | true | 2500 | 3400 | 9800 | 0 | false | false | true | 34.7 | false | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#PromptTemplate |
+
+_ƒ marks a computed column._
+
+</details>
+
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
 | **Knowledge Projection** | Diagrams and narrative documents that present a procedure version to people, and whether they were generated from the model. | — |
@@ -4185,6 +6332,19 @@ _Example data is not shown: the formula simulator failed to run: timed out. No v
 | Narrative Unreachable | True when all of the following hold: the projection kind is “Narrative”; the published uri is blank; and the open count is 0. | _TRUE for narrative documentation that is published nowhere and has never been opened._ |
 | Is Published | True when the published uri has a value. | _TRUE when stakeholders can open the projection._ |
 | Semantic Type Iri | A defined attribute. | _Semantic type IRI._ |
+
+<details open>
+<summary>Example data</summary>
+
+| Name ƒ | Label | Projection Kind | Notation | Output Path | Generated by Tool | Generated At | Published Uri | Version Modified At ƒ | Open Count ƒ | Diagram Can Diverge From Model ƒ | Narrative Not Generated From Model ƒ | Narrative Unreachable ƒ | Is Published ƒ | Semantic Type Iri |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| RuleSpeak rules for the lockout procedure | RuleSpeak rules for the lockout procedure | Narrative | RuleSpeak HTML | rulespeak/rulespeak.html | rulebook-to-rulespeak | 2026-07-18T08:00:00-05:00 | https://register.example.com/rulespeak | 2026-07-10T09:00:00-05:00 | 0 | false | false | false | true | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#KnowledgeProjection |
+| Natural-language lockout documentation | Natural-language lockout documentation | Narrative | Markdown prose | generated/natural-language-docs.md | pko_rulebook_tool.py | 2026-07-18T08:00:00-05:00 | https://register.example.com/docs/lockout-tagout | 2026-07-10T09:00:00-05:00 | 0 | false | false | false | true | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#KnowledgeProjection |
+| Hand-maintained deployment runbook | Hand-maintained deployment runbook | Narrative | Markdown prose | docs/eng/deploy-runbook.md | — | — | https://docs.example.com/eng/deploy-runbook.md | 2026-06-30T09:00:00-05:00 | 1 | false | true | false | true | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#KnowledgeProjection |
+
+_ƒ marks a computed column._
+
+</details>
 
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
@@ -4209,6 +6369,19 @@ _Example data is not shown: the formula simulator failed to run: timed out. No v
 | Is Open Outdated Flag | True when all of the following hold: the annotation kind is “FlagOutdated” and the status is “Open”. | _TRUE for guidance a practitioner flagged as outdated that is still open._ |
 | Semantic Type Iri | A defined attribute. | _Semantic type IRI._ |
 
+<details open>
+<summary>Example data</summary>
+
+| Name ƒ | Annotated At | Annotation Kind | Body | Status | Entered Through | Stored in | Is Discussion in Authoritative Model ƒ | Flag Bypassed Annotation Interface ƒ | Is Lost New Knowledge ƒ | Is Friction Without Gap ƒ | Is Open Outdated Flag ƒ | Semantic Type Iri |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| FlagOutdated: The press-7 isolation map still omits the accumula | 2026-07-10T05:10:00-05:00 | FlagOutdated | The press-7 isolation map still omits the accumulator added in the retrofit. | Open | AnnotationPanel | AnnotationLayer | false | false | false | false | true | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#ModelAnnotation |
+| FlagOutdated: The bleed instruction assumes the old valve; the r | 2026-07-10T05:20:00-05:00 | FlagOutdated | The bleed instruction assumes the old valve; the retrofit valve needs a second bleed point. | Open | EmailToSteward | AnnotationLayer | false | true | false | false | true | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#ModelAnnotation |
+| NewKnowledge: Tap the gauge glass before reading; the needle sti | 2026-07-15T08:00:00-05:00 | NewKnowledge | Tap the gauge glass before reading; the needle sticks above zero on cold mornings. | Accepted | AnnotationPanel | AnnotationLayer | false | false | true | false | false | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#ModelAnnotation |
+
+_ƒ marks a computed column._
+
+</details>
+
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
 | **Knowledge Search Event** | Searches and retrievals against the knowledge, by people and AI, with what they found and when they gave up. | — |
@@ -4230,6 +6403,19 @@ _Example data is not shown: the formula simulator failed to run: timed out. No v
 | Gave Up After Seeing Results | True when all of the following hold: the was abandoned flag is set and the result count is greater than 0. | _TRUE when the searcher abandoned the query after results came back._ |
 | Is Unlinked Failed Search | True when all of the following hold: the found nothing useful flag is set; the linked knowledge gap is blank; and the linked usability barrier is blank. | _TRUE when a search that found nothing useful is linked to no knowledge gap and no usability barrier._ |
 | Semantic Type Iri | A defined attribute. | _Semantic type IRI._ |
+
+<details open>
+<summary>Example data</summary>
+
+| Name ƒ | Searched At | Channel | Query Text | Result Count | Was Abandoned | Seconds Before Abandoning | Dwell Seconds | Linked Usability Barrier | Found Nothing Useful ƒ | Gave Up After Seeing Results ƒ | Is Unlinked Failed Search ƒ | Semantic Type Iri |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| aisha-bello: gauge above zero | 2026-07-14T10:28:00-05:00 | TabletSearch | gauge above zero | 3 | false | 0 | 95 | — | false | false | false | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#KnowledgeSearchEvent |
+| ken-watanabe: press 7 accumulator isolation | 2026-07-09T22:18:00-05:00 | TabletSearch | press 7 accumulator isolation | 0 | true | 40 | 40 | — | true | false | true | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#KnowledgeSearchEvent |
+| tomas-reyes: mixer 2 twin drive lockout | 2026-07-18T07:05:00-05:00 | RegisterSearch | mixer 2 twin drive lockout | 2 | true | 75 | 75 | Results list the standard mixer; nothing says whether they cover the twin-drive conversion. | true | true | false | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#KnowledgeSearchEvent |
+
+_ƒ marks a computed column._
+
+</details>
 
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
@@ -4280,6 +6466,19 @@ _Example data is not shown: the formula simulator failed to run: timed out. No v
 | Failed Without Formalized Knowledge | True when all of the following hold: the outcome is “Failed”; the approach is “PromptOnly”; and at least one of the following holds: the target procedure is blank or all of the following hold: the target procedure has a value and the target has no explicit steps flag is set. | _TRUE when prompting a model about work with no formalized steps -- no procedure, or one with no steps -- failed._ |
 | Semantic Type Iri | A defined attribute. | _Semantic type IRI._ |
 
+<details open>
+<summary>Example data</summary>
+
+| Name ƒ | Label | Approach | Automation Level | Is Agentic | Task is Multi Step | Depends on Organizational Knowledge | Status | Outcome | Redesign Started At | Connected to Ai At | Model Layer Budget | Knowledge Layer Budget | Measured Bottom Line Impact | As of Instant ƒ | Target Has No Explicit Steps ƒ | Target Version Issued At ƒ | Target Version Under Specified ƒ | Target Version Notation Only ƒ | Target Elicitation Evidence Count ƒ | Reviewed Output Count ƒ | Preceding Reviewed Output Count ƒ | Last Outcome Measured At ƒ | Days Since Outcome Measured ƒ | Ai Insight Count ƒ | Hands Tacit Procedure to Agent ƒ | Agent on Under Specified Procedure ƒ | Agent on Notation Only Procedure ƒ | Calls for Process Knowledge Framework ƒ | Redesigned Before Documented ƒ | Breaks Elicit Encode Connect Order ƒ | Went Full Without Reviewed Partial Stage ƒ | Underinvests Knowledge Layer ƒ | Not Anchored in Process Knowledge ƒ | Agentic Without Knowledge Capture ƒ | Is Ai Outcome Unmeasured ƒ | Adopted Without Bottom Line Result ƒ | Failed Without Formalized Knowledge ƒ | Semantic Type Iri |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Plant lockout copilot | Plant lockout copilot | Assistant | Partial | false | true | true | InProduction | Succeeded | 2026-06-01T09:00:00-05:00 | 2026-07-01T09:00:00-05:00 | 120000 | 180000 | 42000 | 2026-07-19T13:00:00-05:00 | false | 2026-05-20T09:00:00-05:00 | false | false | 10 | 2 | — | 2026-07-15T09:00:00-05:00 | 4 | 1 | false | false | false | true | false | false | false | false | false | false | false | false | false | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#AiAdoptionInitiative |
+| Autonomous release assistant | Autonomous release assistant | GroundedAgent | Full | true | true | true | Pilot | Failed | 2026-05-01T09:00:00-05:00 | 2026-06-20T09:00:00-05:00 | 200000 | 30000 | 0 | 2026-07-19T13:00:00-05:00 | false | 2026-01-02T09:00:00-05:00 | false | false | 1 | 0 | — | — | 0 | 0 | false | false | false | true | false | false | true | true | false | true | true | false | false | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#AiAdoptionInitiative |
+| AI change risk classification | AI change risk classification | GroundedAgent | Partial | true | false | true | InProduction | Succeeded | — | 2026-01-10T09:00:00-06:00 | 50000 | 60000 | 15000 | 2026-07-19T13:00:00-05:00 | false | 2026-01-02T09:00:00-05:00 | false | false | 1 | 1 | — | 2026-07-10T09:00:00-05:00 | 9 | 1 | false | false | false | false | false | false | false | false | false | false | false | false | false | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#AiAdoptionInitiative |
+
+_ƒ marks a computed column._
+
+</details>
+
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
 | **Knowledge Outcome Measurement** | Operational outcomes measured for a team or AI initiative, alongside how well it can reach the process knowledge. | — |
@@ -4311,6 +6510,19 @@ _Example data is not shown: the formula simulator failed to run: timed out. No v
 | Is Gain Outside Procedural Scope | True when all of the following hold: the efficiency gain percent is greater than 0 and the knowledge scope is not “Procedural”. | _TRUE for an efficiency gain measured on knowledge that is not about procedures._ |
 | Semantic Type Iri | A defined attribute. | _Semantic type IRI._ |
 
+<details open>
+<summary>Example data</summary>
+
+| Name ƒ | Label | Measured Group | Knowledge Scope | Measured At | Knowledge Access Score | Error Rate Percent | Minutes Per Run | Satisfaction Score | Efficiency Gain Percent | Target Error Rate Percent | Informed Investment Decision | Baseline Access Score ƒ | Baseline Error Rate ƒ | Baseline Minutes Per Run ƒ | Baseline Satisfaction ƒ | Higher Access Fewer Errors ƒ | Higher Access More Efficient ƒ | Higher Access More Satisfied ƒ | Is Unacted Adverse Outcome ƒ | Is Gain Outside Procedural Scope ƒ | Semantic Type Iri |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| South hall night-shift lockouts, Q2 2026 | South hall night-shift lockouts, Q2 2026 | South night crew | Procedural | 2026-07-15T09:00:00-05:00 | 35 | 9.0 | 81 | 3.1 | 0 | 5 | — | — | — | — | — | false | false | false | true | false | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#KnowledgeOutcomeMeasurement |
+| North hall day-shift lockouts, Q2 2026 | North hall day-shift lockouts, Q2 2026 | North day crew | Procedural | 2026-07-15T09:00:00-05:00 | 82 | 2.5 | 58 | 4.4 | 12 | 5 | — | 35.0 | 9.0 | 81.0 | 3.1 | true | true | true | false | false | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#KnowledgeOutcomeMeasurement |
+| North hall night-shift lockouts, Q2 2026 | North hall night-shift lockouts, Q2 2026 | North night crew | Procedural | 2026-07-15T09:00:00-05:00 | 60 | 4.0 | 85 | 2.9 | 3 | 5 | Fund a second night-shift verifier | 35.0 | 9.0 | 81.0 | 3.1 | true | false | false | false | false | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#KnowledgeOutcomeMeasurement |
+
+_ƒ marks a computed column._
+
+</details>
+
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
 | **Ai Insight Proposal** | Insight an AI produced about a process, and whether it was validated and folded back into the knowledge base. | — |
@@ -4329,6 +6541,19 @@ _Example data is not shown: the formula simulator failed to run: timed out. No v
 | Grew Model Without Human Seed | True when all of the following hold: the insight kind is “ModelExtension” and at least one of the following holds: the target procedure version is blank or the target creator kind is not “Human”. | _TRUE when an AI proposed extending the model where no human-authored seed version exists._ |
 | Semantic Type Iri | A defined attribute. | _Semantic type IRI._ |
 
+<details open>
+<summary>Example data</summary>
+
+| Name ƒ | Insight Kind | Statement | Proposed At | Validation Verdict | Target Creator Kind ƒ | Is Unvalidated or Stranded Insight ƒ | Grew Model Without Human Seed ƒ | Semantic Type Iri |
+|---|---|---|---|---|---|---|---|---|
+| plant-copilot-1-2: Cold-morning gauge readings above zero clear after | DeviationPattern | Cold-morning gauge readings above zero clear after tapping the glass in 9 of 11 runs. | 2026-07-15T12:00:00-05:00 | Valid | Human | false | false | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#AiInsightProposal |
+| risk-classifier-2-4-1: Hotfixes after 16:00 skip the approval gate twice  | DeviationPattern | Hotfixes after 16:00 skip the approval gate twice as often as daytime releases. | 2026-07-15T12:00:00-05:00 | Valid | Human | true | false | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#AiInsightProposal |
+| plant-copilot-1-2: Add a belt-tension check before restarting the lin | ProposedStep | Add a belt-tension check before restarting the line. | 2026-07-12T12:00:00-05:00 | — | Human | false | false | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#AiInsightProposal |
+
+_ƒ marks a computed column._
+
+</details>
+
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
 | **Assistant Benchmark** | Recorded accuracy of an AI assistant on a task family with and without graph grounding. | — |
@@ -4345,6 +6570,19 @@ _Example data is not shown: the formula simulator failed to run: timed out. No v
 | Shows Spatial Lift From Graph Queries | True when all of the following hold: the task family is “Spatial”; the generates database queries flag is set; and the accuracy lift points is at least 20. | _TRUE when a spatial task gained 20 or more points once the assistant queried the graph._ |
 | Shows Geospatial Retrieval Lift | True when all of the following hold: the task family is “Geospatial” and the accuracy lift points is at least 20. | _TRUE when geospatial retrieval gained 20 or more points once linked to the graph._ |
 | Semantic Type Iri | A defined attribute. | _Semantic type IRI._ |
+
+<details open>
+<summary>Example data</summary>
+
+| Name ƒ | Label | Task Family | Generates Database Queries | Ungrounded Accuracy Percent | Graph Grounded Accuracy Percent | Ran At | Accuracy Lift Points ƒ | Shows Spatial Lift From Graph Queries ƒ | Shows Geospatial Retrieval Lift ƒ | Semantic Type Iri |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Which isolation points are within reach of the press-7 platform? | Which isolation points are within reach of the press-7 platform? | Spatial | true | 31 | 78 | 2026-07-16T09:00:00-05:00 | 47.0 | true | false | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#AssistantBenchmark |
+| Nearest lockout station and muster point anywhere on the plant site | Nearest lockout station and muster point anywhere on the plant site | Geospatial | true | 28 | 71 | 2026-07-16T09:00:00-05:00 | 43.0 | false | true | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#AssistantBenchmark |
+| Lockout step order and fallbacks | Lockout step order and fallbacks | Procedural | true | 64 | 91 | 2026-07-16T09:00:00-05:00 | 27.0 | false | false | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#AssistantBenchmark |
+
+_ƒ marks a computed column._
+
+</details>
 
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
@@ -4415,6 +6653,19 @@ _Example data is not shown: the formula simulator failed to run: timed out. No v
 | Real Data Mapping Run Count | The number of the governed model's model data mapping runs that have a data origin of “Real”. | _Runs that mapped the organization's real records into RDF._ |
 | Is Implemented Without Real Data | True when all of the following hold: the model kind is not “Vocabulary” and the real data mapping run count is 0. | _TRUE when a procedure family or ontology was never implemented by mapping the organization's real data into RDF._ |
 
+<details open>
+<summary>Example data</summary>
+
+| Name ƒ | Label | Model Kind | Organization Headcount | Requirements Purpose | Intended Users | Registered At | First Control Adopted At | Current Charter | Current Release | As of Instant ƒ | Days Since Registered ƒ | Charter Count ƒ | Current Charter Count ƒ | Current Steward Role ƒ | Current Steward Agent ƒ | Current Authority Role ƒ | Current Authority Agent ƒ | Is Ownerless ƒ | Is Ownerless Past a Year ƒ | Governance Lapsed ƒ | Has No Current Steward ƒ | Has No Current Authority ƒ | Is Procedure Without Change Authority ƒ | Last Steward Activity At ƒ | Days Since Steward Activity ƒ | Is Unmaintained ƒ | Documents Behind Count ƒ | Is Not Kept Current ƒ | Open Practice Drift Count ƒ | Has Open Practice Drift ƒ | Is Neglected and Drifting ƒ | Expert Found Drift Count ƒ | Cq Review Count ƒ | Last Cq Review At ƒ | Days Since Cq Review ƒ | Cq Review Overdue ƒ | Degradation Hidden Until Wrong Answer ƒ | Baseline Question Count ƒ | Requirements Spec Incomplete ƒ | Collection Control Count ƒ | Stewardship Control Count ƒ | Retrieval Control Count ƒ | Use Control Count ƒ | Continuous Pipeline Stage Count ƒ | Lacks Lifecycle Stage Control ƒ | Pipeline Not Continuous ƒ | Procedure Has No Explicit Steps ƒ | Is Unmanageable Undocumented Work ƒ | Semantic Type Iri | Originating Use Case | Is Without Originating Use Case ƒ | Pilot Count ƒ | Is Adopted Without Pilot ƒ | Requirements Expert Count ƒ | Implementation Expert Count ƒ | Publication Expert Count ƒ | Maintenance Expert Count ƒ | Experts Not Involved Throughout ƒ | Real Data Mapping Run Count ƒ | Is Implemented Without Real Data ƒ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| PKO-native procedural knowledge rulebook | PKO-native procedural knowledge rulebook | Ontology | 4200 | Represent every procedure family as PKO-aligned data so every document is a projection. | Knowledge engineers, stewards, auditors, and the AI assistants grounded in the register. | 2026-01-10T09:00:00-05:00 | 2026-01-10T09:00:00-05:00 | charter-pko-2026-05 | pko-release-1.0.0 | 2026-07-19T13:00:00-05:00 | 190 | 2 | 1 | knowledge-engineer | sam-adeyemi | ontology-authority | nadia-petrova | false | false | false | false | false | false | 2026-07-18T09:00:00-05:00 | 1 | false | 2 | true | 0 | false | false | 0 | 2 | 2026-06-30T09:00:00-05:00 | 19 | false | false | 3 | false | 0 | 0 | 0 | 0 | 0 | false | false | — | false | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#GovernedModel | Auditors could not see whether quarter-end controls and policy notifications ran as documented. | false | 1 | false | 1 | 1 | 1 | 1 | false | 1 | false |
+| Lockout/tagout procedure family | Lockout/tagout procedure family | ProcedureFamily | 650 | Keep the energy-control procedure executable and aligned with how technicians isolate machines. | Maintenance technicians, safety officers, new hires. | 2026-05-12T09:00:00-05:00 | 2026-05-12T09:00:00-05:00 | charter-loto-2026-07 | — | 2026-07-19T13:00:00-05:00 | 68 | 2 | 1 | knowledge-engineer | sam-adeyemi | plant-safety-officer | lin-zhao | false | false | false | false | false | false | 2026-07-10T09:00:00-05:00 | 9 | false | 0 | false | 1 | true | false | 0 | 0 | — | 68 | false | false | 1 | false | 1 | 1 | 1 | 1 | 3 | false | false | false | false | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#GovernedModel | A near miss on conveyor 3 when stored pneumatic energy was released during maintenance. | false | 1 | false | 1 | 1 | 1 | 1 | false | 1 | false |
+| Production deployment procedure family | Production deployment procedure family | ProcedureFamily | 300 | — | — | 2025-06-01T09:00:00-05:00 | 2025-06-01T09:00:00-05:00 | charter-deploy-2026-02 | — | 2026-07-19T13:00:00-05:00 | 413 | 1 | 1 | release-manager | grace-holloway | vp-engineering | omar-haddad | false | false | false | false | false | false | — | 413 | true | 0 | true | 1 | true | true | 1 | 0 | — | 413 | true | true | 0 | true | 1 | 0 | 0 | 1 | 0 | true | true | false | false | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#GovernedModel | — | true | 0 | true | 0 | 1 | 0 | 0 | true | 0 | true |
+
+_ƒ marks a computed column._
+
+</details>
+
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
 | **Model Charter** | Ownership charters: who stewards a governed model and who holds authority over it, with written responsibilities, for a period. | — |
@@ -4457,6 +6708,19 @@ _Example data is not shown: the formula simulator failed to run: timed out. No v
 | Adopted Template Without Adaptation | True when all of the following hold: the charter template has a value and the local adaptation is blank. | _TRUE when a charter copied a corporate template without fitting it to the organization's own procedures and constraints._ |
 | Semantic Type Iri | A defined attribute. | _Semantic type IRI._ |
 
+<details open>
+<summary>Example data</summary>
+
+| Name ƒ | Steward Responsibilities | Authority Approval Scope | Charter Template | Local Adaptation | Valid From | Valid to | As of Instant ƒ | Is Current ƒ | Steward Agent ƒ | Authority Agent ƒ | Authority Organization ƒ | Model Kind ƒ | Model Domain Owner ƒ | Model Headcount ƒ | Model Tooling Owner Role ƒ | Model First Control Adopted At ƒ | Is Steward Unwritten ƒ | Is Authority Scope Unstated ƒ | Conflates Steward and Authority ƒ | Is Sanctioned Dual Holding ƒ | Is Authority Outside Domain Owner ƒ | Controls Precede Ownership ƒ | Steward Activity Count ƒ | Last Drift Watch At ƒ | Days Since Drift Watch ƒ | Is Drift Watch Lapsed ƒ | Procedure Decision Count ƒ | Model Review Count ƒ | Is Named But Unexercised ƒ | Steward is Outside Tooling ƒ | Adopted Template Without Adaptation ƒ | Semantic Type Iri |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| gm-pko-rulebook / process-steward + knowledge-authority | Keep review cadence and answer adopters' questions. | — | — | — | 2026-01-10T09:00:00-05:00 | 2026-05-01T09:00:00-05:00 | 2026-07-19T13:00:00-05:00 | false | elena-garcia | priya-raman | acme-finance | Ontology | acme-corp | 4200 | knowledge-engineer | 2026-01-10T09:00:00-05:00 | false | true | false | false | true | false | 2 | 2026-03-01T09:00:00-05:00 | 140 | false | 1 | 3 | false | true | false | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#ModelCharter |
+| gm-pko-rulebook / knowledge-engineer + ontology-authority | Watch for drift, track reused standards, answer users, keep documentation and the validation suite in step, approve minor changes. | Approves changes to existing classes and properties, vocabularies, disjointness and domain/range, and every major release. | — | — | 2026-05-01T09:00:00-05:00 | — | 2026-07-19T13:00:00-05:00 | true | sam-adeyemi | nadia-petrova | acme-corp | Ontology | acme-corp | 4200 | knowledge-engineer | 2026-01-10T09:00:00-05:00 | false | false | false | false | false | false | 5 | 2026-06-15T09:00:00-05:00 | 34 | false | 0 | 3 | false | false | false | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#ModelCharter |
+| gm-lockout-tagout / knowledge-engineer + knowledge-engineer | Encode workshop findings and keep the procedure in step with the floor. | Approves every change to the lockout procedure. | — | — | 2026-05-12T09:00:00-05:00 | 2026-07-01T09:00:00-05:00 | 2026-07-19T13:00:00-05:00 | false | sam-adeyemi | sam-adeyemi | acme-corp | ProcedureFamily | acme-plant | 650 | knowledge-engineer | 2026-05-12T09:00:00-05:00 | false | false | true | false | true | false | 0 | — | 68 | false | 0 | 2 | false | false | false | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#ModelCharter |
+
+_ƒ marks a computed column._
+
+</details>
+
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
 | **Steward Activity** | Recorded steward duties: drift watches, dependency tracking, documentation and validation-suite upkeep. | — |
@@ -4469,6 +6733,19 @@ _Example data is not shown: the formula simulator failed to run: timed out. No v
 | Release | A defined attribute. | _Release the activity kept in step, when there is one._ |
 | Activity Model | The governed model of the steward activity's model charter. | _Model the charter governs._ |
 | Semantic Type Iri | A defined attribute. | _Semantic type IRI._ |
+
+<details open>
+<summary>Example data</summary>
+
+| Name ƒ | Duty Kind | Performed At | Subject | Activity Model ƒ | Semantic Type Iri |
+|---|---|---|---|---|---|
+| charter-pko-2026-01 DriftWatch | DriftWatch | 2026-03-01T09:00:00-05:00 | Close and policy procedures against the register | gm-pko-rulebook | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#StewardActivity |
+| charter-pko-2026-01 ValidationSuiteUpdate | ValidationSuiteUpdate | 2026-04-19T09:00:00-05:00 | Tests for the lockout class model | gm-pko-rulebook | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#StewardActivity |
+| charter-pko-2026-05 DriftWatch | DriftWatch | 2026-06-15T09:00:00-05:00 | Staleness and mining drift across families | gm-pko-rulebook | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#StewardActivity |
+
+_ƒ marks a computed column._
+
+</details>
 
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
@@ -4560,6 +6837,19 @@ _Example data is not shown: the formula simulator failed to run: timed out. No v
 | Approved Over Unresolved Objection | True when all of the following hold: the accepted flag is set and the unresolved objection count is greater than 0. | _TRUE when a change was accepted while a stakeholder objection remained unresolved._ |
 | Semantic Type Iri | A defined attribute. | _Semantic type IRI._ |
 
+<details open>
+<summary>Example data</summary>
+
+| Name ƒ | Title | Stated Need | Requested At | Motivation Kind | Change Layer | Change Operation | Classification | Route | Declared Scale | Status | Impact Assessment | Coverage Checked At | Authority Reviewed At | Decided At | Implementation Placement | Compliance Impact | Effective At | Steward Agent ƒ | Authority Agent ƒ | Rule Key ƒ | Required Route ƒ | Is Accepted ƒ | Is Modeling Change ƒ | Is Schema Change ƒ | Has Authority Review ƒ | Requires Authority Review ƒ | Is Minor Scope ƒ | Steward Own Change Unreviewed ƒ | Steward Approval Out of Bounds ƒ | Authority Review Skipped ƒ | Placement Not Decided by Authority ƒ | Is Misrouted ƒ | Lacks Motivating Question ƒ | Unmotivated and Not Returned ƒ | Motivated by Failing Question ƒ | Is Accepted Without Named Approver ƒ | Deployed Without Target Release ƒ | Is Misclassified Agent Swap ƒ | Ai to Human Move Without Compliance Review ƒ | Ai to Human Move Unaudited ƒ | Is Ai to Human Move ƒ | Lifecycle Change by Unauthorized Agent ƒ | Assessed Inconsistent Count ƒ | Post Deploy Inconsistent Count ƒ | Assessed Inference Count ƒ | Post Deploy Inference Count ƒ | Assessed Query Result Count ƒ | Post Deploy Query Result Count ƒ | Assessed Coverage Gap Count ƒ | Would Make Instances Inconsistent ƒ | Would Alter Inferences ƒ | Would Alter Query Results ƒ | Would Leave Coverage Incomplete ƒ | Missed Inconsistent Instances ƒ | Missed Altered Inferences ƒ | Missed Altered Query Results ƒ | Leaves Coverage Unchecked ƒ | Domain Change Spread Wrong Inferences ƒ | Intuitive Disjointness Broke Individuals ƒ | Validation Run Count ƒ | Acceptance Failure Total ƒ | Structural Pass Count ƒ | Vocabulary Pass Count ƒ | Accepted Without Test Run ƒ | Accepted With Failing Suite ƒ | Accepted Without Structural Check ƒ | Accepted Without Vocabulary Check ƒ | Integrity Check Count ƒ | Human Integrity Check Count ƒ | Disjointness Check Count ƒ | Domain Inference Check Count ƒ | Range Consistency Check Count ƒ | Integrity Decided Without Human ƒ | Skipped Disjointness Review ƒ | Skipped Domain Inference Review ƒ | Skipped Range Review ƒ | Unresolved Objection Count ƒ | Approved Over Unresolved Objection ƒ | Semantic Type Iri |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Add the lockout/tagout class model | Add the lockout/tagout class model | The lockout story has no classes to hold multi-steps, cues or energy sources. | 2026-04-02T09:00:00-05:00 | NewQuestionNeeded | Schema | AddClass | ModelingChange | Governance | Minor | Deployed | Additive; a new parent-step reference re-infers child counts on existing steps. | 2026-04-10T09:00:00-05:00 | 2026-04-12T09:00:00-05:00 | 2026-04-12T09:00:00-05:00 | — | — | — | sam-adeyemi | nadia-petrova | gm-pko-rulebook\|Schema | Governance | true | true | true | true | false | true | false | false | false | false | false | false | false | false | false | false | false | false | false | false | false | 0 | 0 | 1 | 0 | 0 | 0 | 0 | false | true | false | false | false | false | false | false | false | false | 1 | 0 | 1 | 1 | false | false | false | false | 3 | 3 | 1 | 1 | 1 | false | false | false | false | 0 | false | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#ModelChangeRequest |
+| Rename ControlKinds to ControlCategories | Rename ControlKinds to ControlCategories | Control kinds read as hard-coded identifiers. | 2026-06-02T09:00:00-05:00 | NewQuestionNeeded | Schema | RenameClass | ModelingChange | Governance | Minor | Deployed | — | — | — | 2026-06-05T09:00:00-05:00 | — | — | — | sam-adeyemi | nadia-petrova | gm-pko-rulebook\|Schema | Governance | true | true | true | false | true | false | true | true | true | false | false | false | false | false | false | false | false | false | false | false | false | 0 | 0 | 0 | 1 | 0 | 1 | 0 | false | false | false | false | false | true | true | true | false | false | 0 | 0 | 0 | 0 | true | false | true | true | 0 | 0 | 0 | 0 | 0 | false | true | true | true | 0 | false | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#ModelChangeRequest |
+| Narrow RoleAssignments.Agent to human or software agents | Narrow RoleAssignments.Agent to human or software agents | Organizations acting as agents muddle step accountability. | 2026-06-03T09:00:00-05:00 | ExistingQuestionNowFails | Schema | ChangeDomainRange | ModelingChange | Governance | Minor | Deployed | The plant organization agent's assignment becomes invalid. | 2026-06-06T09:00:00-05:00 | 2026-06-07T09:00:00-05:00 | 2026-06-07T09:00:00-05:00 | Constrain the Agent reference; keep organization agents in Agents. | — | — | sam-adeyemi | nadia-petrova | gm-pko-rulebook\|Schema | Governance | true | true | true | true | true | false | false | false | false | true | false | false | false | true | false | false | false | false | false | false | false | 1 | 0 | 0 | 1 | 0 | 0 | 0 | true | false | false | false | false | true | false | false | true | false | 2 | 2 | 2 | 2 | false | true | false | false | 3 | 2 | 1 | 1 | 1 | false | false | false | false | 0 | false | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#ModelChangeRequest |
+
+_ƒ marks a computed column._
+
+</details>
+
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
 | **Change Authority Rule** | Which role may change which layer of a model, who approves, through which process, and the response when a change breaks the model. | — |
@@ -4574,6 +6864,19 @@ _Example data is not shown: the formula simulator failed to run: timed out. No v
 | Misrouted Request Count | The number of the change authority rule's model change requests that are misrouted. | _Requests under this rule that went through the wrong process._ |
 | Is Rule Bypassed | True when the misrouted request count is greater than 0. | _TRUE when at least one change went around this rule's required process._ |
 | Semantic Type Iri | A defined attribute. | _Semantic type IRI._ |
+
+<details open>
+<summary>Example data</summary>
+
+| Name ƒ | Change Layer | Required Route | When Permitted | Breakage Response | Misrouted Request Count ƒ | Is Rule Bypassed ƒ | Semantic Type Iri |
+|---|---|---|---|---|---|---|---|
+| gm-pko-rulebook Schema | Schema | Governance | Only through a change request with an impact assessment and a validation run. | Roll back to the prior-state commit, open a defect change request, notify every consumer. | 1 | true | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#ChangeAuthorityRule |
+| gm-pko-rulebook Instance | Instance | DataOperations | Any time, as a versioned data load. | Restore the previous instance data version and re-run the loader. | 0 | false | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#ChangeAuthorityRule |
+| gm-pko-rulebook Vocabulary | Vocabulary | Governance | Only through a change request reviewed by the authority. | Withdraw the term and re-publish the vocabulary. | 0 | false | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#ChangeAuthorityRule |
+
+_ƒ marks a computed column._
+
+</details>
 
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
@@ -4591,6 +6894,19 @@ _Example data is not shown: the formula simulator failed to run: timed out. No v
 | Found At | A defined attribute. | _When._ |
 | Semantic Type Iri | A defined attribute. | _Semantic type IRI._ |
 
+<details open>
+<summary>Example data</summary>
+
+| Name ƒ | Finding Kind | Finding Stage | Affected Row Key | Description | Detected by Query | Query Language | Found At | Semantic Type Iri |
+|---|---|---|---|---|---|---|---|---|
+| mcr-01 AlteredInference Assessment | AlteredInference | Assessment | close-01 | Child-step counts are newly inferred on existing close steps. | SELECT ?s (COUNT(?c) AS ?n) WHERE { ?c pko:isStepOfMultiStep ?s } GROUP BY ?s | SPARQL | 2026-04-08T09:00:00-05:00 | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#ChangeImpactFinding |
+| mcr-02 AlteredQueryResult PostDeployment | AlteredQueryResult | PostDeployment | procedure-register-controls | The Procedure Register's control filter returned nothing after the rename. | SELECT * FROM vw_steps WHERE control_kind = 'Approval' | SQL | 2026-06-12T09:00:00-05:00 | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#ChangeImpactFinding |
+| mcr-02 AlteredInference PostDeployment | AlteredInference | PostDeployment | close-v1.1.0 | Control taxonomy completeness flipped on every version. | SELECT ?v WHERE { ?v ext:controlTaxonomyIsIncomplete true } | SPARQL | 2026-06-12T09:00:00-05:00 | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#ChangeImpactFinding |
+
+_ƒ marks a computed column._
+
+</details>
+
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
 | **Change Integrity Check** | Integrity review of a schema change: disjointness, domain inference and range consistency. | — |
@@ -4602,6 +6918,19 @@ _Example data is not shown: the formula simulator failed to run: timed out. No v
 | Checked At | A defined attribute. | _When._ |
 | Result | A defined attribute. | _Clean or ViolationFound._ |
 | Semantic Type Iri | A defined attribute. | _Semantic type IRI._ |
+
+<details open>
+<summary>Example data</summary>
+
+| Name ƒ | Check Kind | Checker Kind ƒ | Checked At | Result | Semantic Type Iri |
+|---|---|---|---|---|---|
+| mcr-01 Disjointness | Disjointness | Human | 2026-04-09T09:00:00-05:00 | Clean | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#ChangeIntegrityCheck |
+| mcr-01 DomainInference | DomainInference | Human | 2026-04-09T09:00:00-05:00 | Clean | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#ChangeIntegrityCheck |
+| mcr-01 RangeConsistency | RangeConsistency | Human | 2026-04-09T09:00:00-05:00 | Clean | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#ChangeIntegrityCheck |
+
+_ƒ marks a computed column._
+
+</details>
 
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
@@ -4616,6 +6945,18 @@ _Example data is not shown: the formula simulator failed to run: timed out. No v
 | Resolution | A defined attribute. | _How._ |
 | Is Unresolved | True when the resolved at is blank. | _TRUE while the objection has no resolution._ |
 | Semantic Type Iri | A defined attribute. | _Semantic type IRI._ |
+
+<details open>
+<summary>Example data</summary>
+
+| Name ƒ | Raised At | Objection | Resolved At | Resolution | Is Unresolved ƒ | Semantic Type Iri |
+|---|---|---|---|---|---|---|
+| mcr-03 objection by lin-zhao | 2026-06-04T09:00:00-05:00 | The plant organization agent signs lockout audits. | 2026-06-07T09:00:00-05:00 | Organization agents stay in Agents; only role assignments narrow. | false | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#ChangeObjection |
+| mcr-04 objection by lin-zhao | 2026-06-19T09:00:00-05:00 | Declaring people and software disjoint breaks the plant organization agent. | — | — | true | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#ChangeObjection |
+
+_ƒ marks a computed column._
+
+</details>
 
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
@@ -4639,6 +6980,19 @@ _Example data is not shown: the formula simulator failed to run: timed out. No v
 | Misses Expected Inference | True when the unproduced chain count is greater than 0. | _TRUE when an expected inference chain was not produced in the run._ |
 | Semantic Type Iri | A defined attribute. | _Semantic type IRI._ |
 
+<details open>
+<summary>Example data</summary>
+
+| Name ƒ | Run Purpose | Ran At | Test Count | Failure Count | Failures Inspected At | Consistency Check Outcome | Structural Check Outcome | Vocabulary Check Outcome | Release ƒ | Expected Chain Count ƒ | Unproduced Chain Count ƒ | Has Uninspected Failures ƒ | Is Unconfirmed Consistency ƒ | Misses Expected Inference ƒ | Semantic Type Iri |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| mcr-01 Acceptance run | Acceptance | 2026-04-11T09:00:00-05:00 | 458 | 0 | — | Consistent | Pass | Pass | pko-release-0.9.0 | 2 | 0 | false | false | false | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#ChangeValidationRun |
+| mcr-03 Exploratory run | Exploratory | 2026-06-05T09:00:00-05:00 | 458 | 5 | 2026-06-05T15:00:00-05:00 | Inconsistent | Pass | Pass | pko-release-0.10.0 | 0 | 0 | false | true | false | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#ChangeValidationRun |
+| mcr-03 Acceptance run | Acceptance | 2026-06-06T09:00:00-05:00 | 458 | 2 | — | Inconsistent | Pass | Pass | pko-release-0.10.0 | 0 | 0 | true | true | false | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#ChangeValidationRun |
+
+_ƒ marks a computed column._
+
+</details>
+
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
 | **Expected Inference Check** | Expected logical consequences the validation suite checks: an inference chain and the value it must land. | — |
@@ -4651,6 +7005,19 @@ _Example data is not shown: the formula simulator failed to run: timed out. No v
 | Is Unproduced | True when the produced value is not the expected value. | _TRUE when the produced value is not the expected one._ |
 | Semantic Type Iri | A defined attribute. | _Semantic type IRI._ |
 
+<details open>
+<summary>Example data</summary>
+
+| Name ƒ | Chain Description | Expected Value | Produced Value | Is Unproduced ƒ | Semantic Type Iri |
+|---|---|---|---|---|---|
+| vr-01: Classifier 2.4.1 holds the risk role, so deploy-02 | Classifier 2.4.1 holds the risk role, so deploy-02 is accountable to software. | true | true | false | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#ExpectedInferenceCheck |
+| vr-01: loto-04 is a multi-step with three sub-steps. | loto-04 is a multi-step with three sub-steps. | 3 | 3 | false | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#ExpectedInferenceCheck |
+| vr-05: loto-v2.0.0 declares a sixty-minute expected durat | loto-v2.0.0 declares a sixty-minute expected duration. | 60 | 60 | false | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#ExpectedInferenceCheck |
+
+_ƒ marks a computed column._
+
+</details>
+
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
 | **Model Consumer** | Systems and agents that consume a governed model and must be updated when it changes. | — |
@@ -4661,6 +7028,19 @@ _Example data is not shown: the formula simulator failed to run: timed out. No v
 | Conformance Substrate | A defined attribute. | _Substrate, when it is one._ |
 | Owner Role | A defined attribute. | _Role owning the consumer._ |
 | Semantic Type Iri | A defined attribute. | _Semantic type IRI._ |
+
+<details open>
+<summary>Example data</summary>
+
+| Name ƒ | Label | Consumer Kind | Semantic Type Iri |
+|---|---|---|---|
+| Postgres substrate | Postgres substrate | Substrate | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#ModelConsumer |
+| OWL/SHACL substrate | OWL/SHACL substrate | Substrate | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#ModelConsumer |
+| Procedure Register app | Procedure Register app | Application | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#ModelConsumer |
+
+_ƒ marks a computed column._
+
+</details>
 
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
@@ -4674,6 +7054,19 @@ _Example data is not shown: the formula simulator failed to run: timed out. No v
 | Revalidated At | A defined attribute. | _When._ |
 | Semantic Type Iri | A defined attribute. | _Semantic type IRI._ |
 
+<details open>
+<summary>Example data</summary>
+
+| Name ƒ | Was Notified | Notified At | Passed Revalidation | Revalidated At | Semantic Type Iri |
+|---|---|---|---|---|---|
+| pko-release-0.8.0 / cons-postgres | true | 2026-01-15T12:30:00-05:00 | false | — | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#ConsumerRevalidation |
+| pko-release-0.8.0 / cons-owl | true | 2026-01-15T12:30:00-05:00 | false | — | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#ConsumerRevalidation |
+| pko-release-0.8.0 / cons-procedure-register | true | 2026-01-15T12:30:00-05:00 | false | — | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#ConsumerRevalidation |
+
+_ƒ marks a computed column._
+
+</details>
+
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
 | **Model Document** | The model's development materials: requirements, version notes, documentation and evaluation materials. | — |
@@ -4686,6 +7079,19 @@ _Example data is not shown: the formula simulator failed to run: timed out. No v
 | Model Current Release | Taken from the linked governed model. | _Release the model is at now._ |
 | Is Behind Current Release | True when all of the following hold: the documented release has a value; the model current release has a value; and the documented release is not the model current release. | _TRUE when the document still describes an older release than the one the model is at._ |
 | Semantic Type Iri | A defined attribute. | _Semantic type IRI._ |
+
+<details open>
+<summary>Example data</summary>
+
+| Name ƒ | Title | Document Kind | Last Updated At | Model Current Release ƒ | Is Behind Current Release ƒ | Semantic Type Iri |
+|---|---|---|---|---|---|---|
+| PKO-ALIGNMENT.md | PKO-ALIGNMENT.md | Documentation | 2026-06-12T09:00:00-05:00 | pko-release-1.0.0 | true | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#ModelDocument |
+| README.md | README.md | Documentation | 2026-07-19T11:30:00-05:00 | pko-release-1.0.0 | false | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#ModelDocument |
+| WITNESS-LOOPS.md | WITNESS-LOOPS.md | Requirements | 2026-07-18T09:00:00-05:00 | pko-release-1.0.0 | false | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#ModelDocument |
+
+_ƒ marks a computed column._
+
+</details>
 
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
@@ -4701,6 +7107,19 @@ _Example data is not shown: the formula simulator failed to run: timed out. No v
 | Surfaced to Steward At | A defined attribute. | _When the results were put in front of the steward._ |
 | Not Surfaced to Steward | True when all of the following hold: the stale workflow count is greater than 0 and the surfaced to steward at is blank. | _TRUE when a staleness run found stale workflows and the results never reached the steward._ |
 | Semantic Type Iri | A defined attribute. | _Semantic type IRI._ |
+
+<details open>
+<summary>Example data</summary>
+
+| Name ƒ | Ran At | Runner Kind ƒ | Threshold Days | Query Text | Stale Workflow Count | Surfaced to Steward At | Not Surfaced to Steward ƒ | Semantic Type Iri |
+|---|---|---|---|---|---|---|---|---|
+| gm-pko-rulebook staleness run | 2026-06-01T09:00:00-05:00 | AIAgent | 365 | SELECT procedure_version_id FROM vw_procedure_versions WHERE is_unmodified_for_twelve_months | 0 | — | false | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#StalenessQueryRun |
+| gm-pko-rulebook staleness run | 2026-07-01T09:00:00-05:00 | AIAgent | 365 | SELECT procedure_version_id FROM vw_procedure_versions WHERE is_unmodified_for_twelve_months | 1 | 2026-07-01T10:00:00-05:00 | false | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#StalenessQueryRun |
+| gm-lockout-tagout staleness run | 2026-07-15T09:00:00-05:00 | AIAgent | 365 | SELECT procedure_version_id FROM vw_procedure_versions WHERE is_unmodified_for_twelve_months | 1 | — | true | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#StalenessQueryRun |
+
+_ƒ marks a computed column._
+
+</details>
 
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
@@ -4718,6 +7137,19 @@ _Example data is not shown: the formula simulator failed to run: timed out. No v
 | Days Since Published | Computed as the number of days from the published at to the as of instant. | _Days since the revision was published._ |
 | Is Untracked Revision | True when all of the following hold: the tracked at is blank; the affected mapping count is greater than 0; and the days since published is greater than 30. | _TRUE when a revision to a standard the model maps to has gone untracked for more than thirty days._ |
 | Semantic Type Iri | A defined attribute. | _Semantic type IRI._ |
+
+<details open>
+<summary>Example data</summary>
+
+| Name ƒ | Revision Label | Revision Kind | Published At | Affected Mapping Count ƒ | Tracked At | As of Instant ƒ | Days Since Published ƒ | Is Untracked Revision ƒ | Semantic Type Iri |
+|---|---|---|---|---|---|---|---|---|---|
+| prov-o PROV-O errata 2026 | PROV-O errata 2026 | Errata | 2026-06-20T09:00:00-05:00 | 20 | 2026-07-01T09:00:00-05:00 | 2026-07-19T13:00:00-05:00 | 29 | false | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#ExternalDependencyRevision |
+| dcat-3 DCAT 3 keyword guidance revised | DCAT 3 keyword guidance revised | TermRevision | 2026-05-10T09:00:00-05:00 | 3 | — | 2026-07-19T13:00:00-05:00 | 70 | true | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#ExternalDependencyRevision |
+| pko-core-2.0.0 PKO 2.0.1 patch | PKO 2.0.1 patch | TermRevision | 2026-07-10T09:00:00-05:00 | 49 | — | 2026-07-19T13:00:00-05:00 | 9 | false | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#ExternalDependencyRevision |
+
+_ƒ marks a computed column._
+
+</details>
 
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
@@ -4748,6 +7180,19 @@ _Example data is not shown: the formula simulator failed to run: timed out. No v
 | Is Misrouted After Triage | True when all of the following hold: the resulting change request has a value and at least one of the following holds: all of the following hold: the triage outcome is “MoreData” and the result route is not “DataOperations” or all of the following hold: the triage outcome is not “MoreData”; the triage outcome has a value; and the result route is not “Governance”. | _TRUE when the change raised from triage went through a different process than the triage outcome calls for._ |
 | Semantic Type Iri | A defined attribute. | _Semantic type IRI._ |
 
+<details open>
+<summary>Example data</summary>
+
+| Name ƒ | Channel | Use Case | Question Text | Asked At | Answered At | Triage Outcome | Triager Kind ƒ | Result Route ƒ | As of Instant ƒ | Days Open ƒ | Is Unanswered Past Due ƒ | Is Unanswerable Today ƒ | Is Untriaged Unanswerable ƒ | Needs Structural Change ƒ | Unanswerable Without Scope Request ƒ | Is Misrouted After Triage ƒ | Semantic Type Iri |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Which release approvals were given only verbally? | IssueTracker | Release audit | Which release approvals were given only verbally? | 2026-07-15T09:00:00-05:00 | 2026-07-16T09:00:00-05:00 | — | — | — | 2026-07-19T13:00:00-05:00 | 1 | false | false | false | false | false | false | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#StakeholderQuestion |
+| Can the model record the outcome of a new hire's first-week  | IssueTracker | HR onboarding | Can the model record the outcome of a new hire's first-week orientation survey? | 2026-07-09T09:00:00-05:00 | 2026-07-10T09:00:00-05:00 | MinorSchemaExtension | AIAgent | Governance | 2026-07-19T13:00:00-05:00 | 1 | false | true | false | false | false | false | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#StakeholderQuestion |
+| Which benchmarks gated each risk classifier upgrade? | IssueTracker | AI evaluation pipeline | Which benchmarks gated each risk classifier upgrade? | 2026-07-12T09:00:00-05:00 | — | StructuralChange | Human | — | 2026-07-19T13:00:00-05:00 | 7 | false | true | false | true | true | false | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#StakeholderQuestion |
+
+_ƒ marks a computed column._
+
+</details>
+
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
 | **Model Expansion Request** | Requests to model new workflows with an existing model, and the governance decision on whether they fit. | — |
@@ -4768,6 +7213,19 @@ _Example data is not shown: the formula simulator failed to run: timed out. No v
 | Fit Decision Contradicts Concept Fit | True when all of the following hold: the fit decision is “FitsExistingSchema” and the uncovered concept count is greater than 0. | _TRUE when governance decided new workflows fit the existing schema although some of their concepts have no home in it._ |
 | Semantic Type Iri | A defined attribute. | _Semantic type IRI._ |
 
+<details open>
+<summary>Example data</summary>
+
+| Name ƒ | Workflow Description | Requested At | Fit Decision | Decided At | Model Domain Owner ƒ | Concept Count ƒ | Uncovered Concept Count ƒ | Is Cross Function Expansion ƒ | Requires Schema Extension ƒ | Fit Decision Contradicts Concept Fit ƒ | Semantic Type Iri |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| HR onboarding workflows: checklist, buddy assignment, orient | HR onboarding workflows: checklist, buddy assignment, orientation session. | 2026-07-08T09:00:00-05:00 | FitsExistingSchema | 2026-07-10T09:00:00-05:00 | acme-corp | 3 | 0 | true | false | false | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#ModelExpansionRequest |
+| AI systems team's evaluation pipeline for new model deployme | AI systems team's evaluation pipeline for new model deployments. | 2026-07-12T09:00:00-05:00 | NeedsNewTerms | 2026-07-14T09:00:00-05:00 | acme-corp | 3 | 1 | true | true | false | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#ModelExpansionRequest |
+| Internal audit workflows: audit procedure, findings and seve | Internal audit workflows: audit procedure, findings and severity scale. | 2026-06-25T09:00:00-05:00 | FitsExistingSchema | 2026-06-27T09:00:00-05:00 | acme-corp | 3 | 1 | false | true | true | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#ModelExpansionRequest |
+
+_ƒ marks a computed column._
+
+</details>
+
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
 | **Expansion Concept Fit** | Each concept a proposed workflow needs, and the existing table that covers it. | — |
@@ -4777,6 +7235,19 @@ _Example data is not shown: the formula simulator failed to run: timed out. No v
 | Covering Table | A defined attribute. | _Existing table covering it; blank when none._ |
 | Is Uncovered | True when the covering table is blank. | _TRUE when no existing table covers the concept._ |
 | Semantic Type Iri | A defined attribute. | _Semantic type IRI._ |
+
+<details open>
+<summary>Example data</summary>
+
+| Name ƒ | Concept Label | Is Uncovered ƒ | Semantic Type Iri |
+|---|---|---|---|
+| exp-hr-onboarding: Onboarding checklist | Onboarding checklist | false | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#ExpansionConceptFit |
+| exp-hr-onboarding: Buddy assignment | Buddy assignment | false | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#ExpansionConceptFit |
+| exp-hr-onboarding: Orientation session | Orientation session | false | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#ExpansionConceptFit |
+
+_ƒ marks a computed column._
+
+</details>
 
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
@@ -4801,6 +7272,19 @@ _Example data is not shown: the formula simulator failed to run: timed out. No v
 | Serves Every Governance Use | True when the governance use count is 4. | _TRUE when one question served in turn as scoping tool, acceptance criterion, test driver and governance instrument._ |
 | Semantic Type Iri | A defined attribute. | _Semantic type IRI._ |
 
+<details open>
+<summary>Example data</summary>
+
+| Name ƒ | Is Original Baseline | Added At | Status | Relevance Verdict | Used for Scoping | Used As Acceptance Criterion | Used As Test Driver | Used for Governance | As of Instant ƒ | Days Since Added ƒ | Is Outgrown Baseline Question ƒ | Irrelevant But Still Active ƒ | Governance Use Count ƒ | Serves Every Governance Use ƒ | Semantic Type Iri |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| gm-pko-rulebook / aq-pkm2-q19 | true | 2026-01-10T09:00:00-05:00 | Active | Relevant | true | true | true | true | 2026-07-19T13:00:00-05:00 | 190 | false | false | 4 | true | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#CompetencyQuestionSetEntry |
+| gm-pko-rulebook / aq-ont4-q07 | true | 2026-01-10T09:00:00-05:00 | Active | Relevant | true | true | false | false | 2026-07-19T13:00:00-05:00 | 190 | false | false | 2 | false | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#CompetencyQuestionSetEntry |
+| gm-pko-rulebook / aq-ont4-q08 | true | 2026-01-10T09:00:00-05:00 | Active | Relevant | true | false | true | false | 2026-07-19T13:00:00-05:00 | 190 | false | false | 2 | false | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#CompetencyQuestionSetEntry |
+
+_ƒ marks a computed column._
+
+</details>
+
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
 | **Competency Question Run** | Each competency question run as a task against a release: answerable, and answered correctly. | — |
@@ -4818,6 +7302,19 @@ _Example data is not shown: the formula simulator failed to run: timed out. No v
 | Is Unfixed Wrong Answer | True when all of the following hold: the answer outcome is “Wrong” and the defect change request is blank. | _TRUE when a question the model should answer came back wrong and no defect was raised to fix it._ |
 | Semantic Type Iri | A defined attribute. | _Semantic type IRI._ |
 
+<details open>
+<summary>Example data</summary>
+
+| Name ƒ | Ran At | Was Answerable | Answer Outcome | Entry is Original ƒ | Prior Was Answerable ƒ | Is Baseline Regression ƒ | Is Unfixed Wrong Answer ƒ | Semantic Type Iri |
+|---|---|---|---|---|---|---|---|---|
+| cqe-pko-q19 @ pko-release-0.9.0 | 2026-04-20T12:40:00-05:00 | true | Correct | true | — | false | false | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#CompetencyQuestionRun |
+| cqe-pko-q07 @ pko-release-0.9.0 | 2026-04-20T12:40:00-05:00 | true | Correct | true | — | false | false | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#CompetencyQuestionRun |
+| cqe-pko-q08 @ pko-release-0.9.0 | 2026-04-20T12:40:00-05:00 | true | Correct | true | — | false | false | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#CompetencyQuestionRun |
+
+_ƒ marks a computed column._
+
+</details>
+
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
 | **Competency Question Review** | Periodic reviews of a model's competency question set. | — |
@@ -4830,6 +7327,19 @@ _Example data is not shown: the formula simulator failed to run: timed out. No v
 | Deprecation Candidates Raised | A defined attribute. | _Questions marked deprecation candidates._ |
 | Semantic Type Iri | A defined attribute. | _Semantic type IRI._ |
 
+<details open>
+<summary>Example data</summary>
+
+| Name ƒ | Reviewed At | Outcome | Questions Added | Deprecation Candidates Raised | Semantic Type Iri |
+|---|---|---|---|---|---|
+| gm-pko-rulebook question review | 2026-04-10T09:00:00-05:00 | Baseline confirmed. | 0 | 0 | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#CompetencyQuestionReview |
+| gm-pko-rulebook question review | 2026-06-30T09:00:00-05:00 | Added the documentation-lag question. | 1 | 0 | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#CompetencyQuestionReview |
+| gm-quarter-end-close question review | 2026-03-15T09:00:00-05:00 | Two original questions outgrown. | 0 | 1 | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#CompetencyQuestionReview |
+
+_ƒ marks a computed column._
+
+</details>
+
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
 | **Quality Criterion** | Stated quality criteria an ontology release is scored against. | — |
@@ -4839,6 +7349,19 @@ _Example data is not shown: the formula simulator failed to run: timed out. No v
 | Is Stated | True when an empty string. | _Part of the stated criteria._ |
 | Assessment Count | The number of quality assessments related to the quality criterion. | _Scores recorded._ |
 | Semantic Type Iri | A defined attribute. | _Semantic type IRI._ |
+
+<details open>
+<summary>Example data</summary>
+
+| Name ƒ | Label | Definition | Is Stated | Assessment Count ƒ | Semantic Type Iri |
+|---|---|---|---|---|---|
+| Accuracy | Accuracy | Definitions and assertions state what is true of the domain. | true | 2 | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#QualityCriterion |
+| Clarity | Clarity | Terms communicate their intended meaning. | true | 1 | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#QualityCriterion |
+| Adaptability | Adaptability | The model absorbs new tasks without restructuring. | true | 1 | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#QualityCriterion |
+
+_ƒ marks a computed column._
+
+</details>
 
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
@@ -4851,6 +7374,19 @@ _Example data is not shown: the formula simulator failed to run: timed out. No v
 | Assessed by Agent | A defined attribute. | _Who._ |
 | Assessed At | A defined attribute. | _When._ |
 | Semantic Type Iri | A defined attribute. | _Semantic type IRI._ |
+
+<details open>
+<summary>Example data</summary>
+
+| Name ƒ | Score | Method | Assessed At | Semantic Type Iri |
+|---|---|---|---|---|
+| pko-release-1.0.0 / qc-accuracy | 4 | Expert panel with pitfall scan | 2026-07-19T10:00:00-05:00 | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#QualityAssessment |
+| pko-release-1.0.0 / qc-clarity | 4 | Expert panel with pitfall scan | 2026-07-19T10:00:00-05:00 | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#QualityAssessment |
+| pko-release-1.0.0 / qc-adaptability | 3 | Expert panel with pitfall scan | 2026-07-19T10:00:00-05:00 | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#QualityAssessment |
+
+_ƒ marks a computed column._
+
+</details>
 
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
@@ -4867,6 +7403,19 @@ _Example data is not shown: the formula simulator failed to run: timed out. No v
 | Revised At | A defined attribute. | _When revised._ |
 | Ai Draft Adopted Unrevised | True when all of the following hold: the drafter kind is “AIAgent” and the revised by agent is blank. | _TRUE when an AI-drafted definition stands with no person having revised it._ |
 | Semantic Type Iri | A defined attribute. | _Semantic type IRI._ |
+
+<details open>
+<summary>Example data</summary>
+
+| Name ƒ | Includes | Excludes | Neighboring Terms | Drafter Kind ƒ | Drafted At | Revised At | Ai Draft Adopted Unrevised ƒ | Semantic Type Iri |
+|---|---|---|---|---|---|---|---|---|
+| ModelCharters definition | A period during which named roles steward and hold authority over one governed model. | Role assignments of individual agents; review events. | Sits beside RoleAssignments and StewardshipAssignments. | AIAgent | 2026-06-20T09:00:00-05:00 | 2026-06-22T09:00:00-05:00 | false | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#TermDefinition |
+| DriftObservations definition | Any observed gap between the model and the organization. | Nothing. | Related to issues. | AIAgent | 2026-07-01T09:00:00-05:00 | — | true | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#TermDefinition |
+| ProcedureVersions definition | A versioned specification of a procedure. | Executions of that specification. | Specialized by nothing; linked to Procedures and ProcedureExecutions. | Human | 2026-05-02T09:00:00-05:00 | 2026-05-04T09:00:00-05:00 | false | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#TermDefinition |
+
+_ƒ marks a computed column._
+
+</details>
 
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
@@ -4907,6 +7456,19 @@ _Example data is not shown: the formula simulator failed to run: timed out. No v
 | Awaits Steward Approval | True when all of the following hold: the proposal kind is “InstanceData”; the reviewed at is blank; and the committed at is blank. | _TRUE for extracted instance assertions not yet reviewed or loaded._ |
 | Semantic Type Iri | A defined attribute. | _Semantic type IRI._ |
 
+<details open>
+<summary>Example data</summary>
+
+| Name ƒ | Proposal Kind | Proposed At | Content | Quality Check Outcome | Reviewed At | Review Outcome | Committed At | Proposer Kind ƒ | Reviewer Kind ƒ | Committer Kind ƒ | Model Steward Agent ƒ | Is Ai Candidate ƒ | Is Only Proposed ƒ | Committed Without Expert Review ƒ | Entered Without Quality Check ƒ | Approver Unknown ƒ | Committed Outside Any Version ƒ | Ai Question Adopted Unvetted ƒ | Ai Alignment Decided by Ai ƒ | Ai Axiom Without Human Review ƒ | Adoption Not Answered by Person ƒ | Has No Human Touchpoint ƒ | Ai Instance Data Loaded Without Steward ƒ | Awaits Engineer Vetting ƒ | Is Pending Alignment Decision ƒ | Awaits Steward Approval ƒ | Semantic Type Iri |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| CompetencyQuestion: Who is escalated to when a release approval stalls | CompetencyQuestion | 2026-07-01T09:00:00-05:00 | Who is escalated to when a release approval stalls? | — | — | — | — | AIAgent | — | — | sam-adeyemi | true | true | false | false | false | false | false | false | false | false | false | false | true | false | false | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#ModelProposal |
+| CompetencyQuestion: Who owns each deployment artifact? | CompetencyQuestion | 2026-07-01T09:00:00-05:00 | Who owns each deployment artifact? | Pass | 2026-07-02T09:00:00-05:00 | Revised | 2026-07-03T09:00:00-05:00 | AIAgent | Human | Human | sam-adeyemi | true | false | false | false | false | false | false | false | false | false | false | false | false | false | false | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#ModelProposal |
+| CompetencyQuestion: Which AI decisions lack an accountable human? | CompetencyQuestion | 2026-06-15T09:00:00-05:00 | Which AI decisions lack an accountable human? | Pass | — | — | 2026-06-20T09:00:00-05:00 | AIAgent | — | Human | sam-adeyemi | true | false | true | false | true | true | true | false | false | false | false | false | false | false | false | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#ModelProposal |
+
+_ƒ marks a computed column._
+
+</details>
+
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
 | **Assignment Instant Check** | Point-in-time audit of which role assignment, and which agent version, held a step at a past instant. | — |
@@ -4924,6 +7486,19 @@ _Example data is not shown: the formula simulator failed to run: timed out. No v
 | Held Step At Instant | True when all of the following hold: the assignment role is the step role; the assignment valid from is at most the audit instant; and at least one of the following holds: the assignment valid to is blank or the assignment valid to is greater than the audit instant. | _TRUE when this assignment held the step's role at the audited instant._ |
 | Semantic Type Iri | A defined attribute. | _Semantic type IRI._ |
 
+<details open>
+<summary>Example data</summary>
+
+| Name ƒ | Audit Question | Audit Instant | Step Role ƒ | Assignment Role ƒ | Assignment Valid From ƒ | Assignment Valid to ƒ | Assignment Agent ƒ | Assignment Agent Version ƒ | Held Step At Instant ƒ | Semantic Type Iri |
+|---|---|---|---|---|---|---|---|---|---|---|
+| deploy-02 / ra-risk-240 | Which classifier scored release 2026.01.05? | 2026-01-05T10:30:00-05:00 | change-risk-classifier | change-risk-classifier | 2025-11-01T00:00:00-05:00 | 2026-01-10T00:00:00-06:00 | risk-classifier-2-4-0 | 2.4.0 | true | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#AssignmentInstantCheck |
+| deploy-02 / ra-risk-241 | Which classifier scored release 2026.01.05? | 2026-01-05T10:30:00-05:00 | change-risk-classifier | change-risk-classifier | 2026-01-10T00:00:00-06:00 | — | risk-classifier-2-4-1 | 2.4.1 | false | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#AssignmentInstantCheck |
+| deploy-02 / ra-risk-240 | Which classifier scored release 2026.03.01? | 2026-03-01T10:30:00-05:00 | change-risk-classifier | change-risk-classifier | 2025-11-01T00:00:00-05:00 | 2026-01-10T00:00:00-06:00 | risk-classifier-2-4-0 | 2.4.0 | false | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#AssignmentInstantCheck |
+
+_ƒ marks a computed column._
+
+</details>
+
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
 | **Instance Data Version** | Versions of a model's instance data, kept separately from schema releases. | — |
@@ -4934,6 +7509,18 @@ _Example data is not shown: the formula simulator failed to run: timed out. No v
 | Conforms to Release | A defined attribute. | _Schema release the data conforms to._ |
 | Logged Change Count | The number of model change log entries related to the instance data version. | _Logged instance changes in this version._ |
 | Semantic Type Iri | A defined attribute. | _Semantic type IRI._ |
+
+<details open>
+<summary>Example data</summary>
+
+| Name ƒ | Data Version Label | Snapshot At | Logged Change Count ƒ | Semantic Type Iri |
+|---|---|---|---|---|
+| data-2026.07.01 | data-2026.07.01 | 2026-07-01T09:00:00-05:00 | 1 | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#InstanceDataVersion |
+| data-2026.07.15 | data-2026.07.15 | 2026-07-15T09:00:00-05:00 | 1 | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#InstanceDataVersion |
+
+_ƒ marks a computed column._
+
+</details>
 
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
@@ -4946,6 +7533,19 @@ _Example data is not shown: the formula simulator failed to run: timed out. No v
 | Is Uncovered Area | True when the covering table is blank. | _TRUE when no table covers a required area._ |
 | Semantic Type Iri | A defined attribute. | _Semantic type IRI._ |
 
+<details open>
+<summary>Example data</summary>
+
+| Name ƒ | Area Label | Required Concept | Is Uncovered Area ƒ | Semantic Type Iri |
+|---|---|---|---|---|
+| Procedure specifications | Procedure specifications | What should happen | false | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#DomainCoverageArea |
+| Procedure executions | Procedure executions | What did happen | false | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#DomainCoverageArea |
+| Model change control | Model change control | How the model itself changes | false | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#DomainCoverageArea |
+
+_ƒ marks a computed column._
+
+</details>
+
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
 | **Governance Stage Control** | The governance control over each stage of a procedure family's knowledge lifecycle. | — |
@@ -4956,6 +7556,19 @@ _Example data is not shown: the formula simulator failed to run: timed out. No v
 | Is Continuous | True when an empty string. | _Runs continuously rather than as a one-off or batch._ |
 | Is Continuous Pipeline Stage | True when all of the following hold: at least one of the following holds: the stage is “Collection”; the stage is “Organization”; or the stage is “Encoding” and the continuous flag is set. | _TRUE for a collection, organization or encoding stage that runs continuously._ |
 | Semantic Type Iri | A defined attribute. | _Semantic type IRI._ |
+
+<details open>
+<summary>Example data</summary>
+
+| Name ƒ | Stage | Control | Is Continuous | Is Continuous Pipeline Stage ƒ | Semantic Type Iri |
+|---|---|---|---|---|---|
+| gm-lockout-tagout Collection | Collection | Collection control for lockout-tagout | true | true | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#GovernanceStageControl |
+| gm-lockout-tagout Organization | Organization | Organization control for lockout-tagout | true | true | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#GovernanceStageControl |
+| gm-lockout-tagout Encoding | Encoding | Encoding control for lockout-tagout | true | true | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#GovernanceStageControl |
+
+_ƒ marks a computed column._
+
+</details>
 
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
@@ -4972,6 +7585,19 @@ _Example data is not shown: the formula simulator failed to run: timed out. No v
 | Days Before Recorded | Computed as the number of days from the decided at to the recorded at. | _Days between deciding and writing the decision down._ |
 | Is Recorded After the Fact | True when the days before recorded is greater than 30. | _TRUE when a decision was written down more than thirty days after it was made, so its why was reconstructed from memory._ |
 | Semantic Type Iri | A defined attribute. | _Semantic type IRI._ |
+
+<details open>
+<summary>Example data</summary>
+
+| Name ƒ | Decision | Rationale | Decided At | Recorded At | Is Commitment Without Rationale ƒ | Days Before Recorded ƒ | Is Recorded After the Fact ƒ | Semantic Type Iri |
+|---|---|---|---|---|---|---|---|---|
+| Cap zero-energy verification at two attempts. | Cap zero-energy verification at two attempts. | A third attempt means isolation failed; it becomes an escalation, not another try. | 2026-05-15T09:00:00-05:00 | 2026-05-15T09:00:00-05:00 | false | 0 | false | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#ProcessDesignDecision |
+| Escalate night-shift residual energy to the night safety dep | Escalate night-shift residual energy to the night safety deputy. | — | 2026-05-18T09:00:00-05:00 | 2026-07-10T09:00:00-05:00 | true | 53 | true | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#ProcessDesignDecision |
+| Classify risk before the human release gate. | Classify risk before the human release gate. | The approver decides on a risk class rather than raw test output. | 2025-12-20T09:00:00-05:00 | 2025-12-21T09:00:00-05:00 | false | 1 | false | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#ProcessDesignDecision |
+
+_ƒ marks a computed column._
+
+</details>
 
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
@@ -5011,6 +7637,19 @@ _Example data is not shown: the formula simulator failed to run: timed out. No v
 | Is Untraceable Breaking Change | True when all of the following hold: the backward incompatible flag is set and at least one of the following holds: the release is blank or the release decision undocumented flag is set. | _TRUE when a breaking change cannot be traced to a documented versioning decision._ |
 | Semantic Type Iri | A defined attribute. | _Semantic type IRI._ |
 
+<details open>
+<summary>Example data</summary>
+
+| Name ƒ | Change Layer | Change Operation | Change Summary | Rationale | Terms Affected | Invalidates Instances | Logged At | Prior State Commit | Motivating Question ƒ | Release Version ƒ | Release Decision Undocumented ƒ | Alters Logical Model ƒ | Is Class Removal or Rename ƒ | Is Invalidating Domain Range Change ƒ | Is Inconsistent Disjointness ƒ | Is Backward Incompatible ƒ | Is Additive Schema Change ƒ | Is Unexplained Modification ƒ | Rationale Without Question ƒ | Is Schema Change Without Increment ƒ | Is Instance Change in Schema Release ƒ | Schema Change Without Request ƒ | Cannot Be Audited ƒ | Cannot Be Rolled Back ƒ | Is Untraceable Breaking Change ƒ | Semantic Type Iri |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| AddClass: Initial PKO class model | Schema | AddClass | Initial PKO class model | Bootstrap the register from the PKO 2.0.0 class model. | Procedures, ProcedureVersions, Steps, StepTransitions | false | 2026-01-15T09:00:00-05:00 | 9f2e1ab | — | 0.8.0 | false | true | false | false | false | false | true | false | true | false | false | true | false | false | false | http://www.w3.org/ns/prov#Activity |
+| EditLabel: Clarify step labels | Documentation | EditLabel | Clarify step labels | Labels read as instructions. | Steps.Title label | false | 2026-04-01T09:00:00-05:00 | a3c01f2 | — | 0.8.1 | false | false | false | false | false | false | false | false | true | false | false | false | false | false | false | http://www.w3.org/ns/prov#Activity |
+| AddInstances: Seed quarter-end close executions | Instance | AddInstances | Seed quarter-end close executions | — | ProcedureExecutions rows | false | 2026-04-01T09:00:00-05:00 | a3c01f2 | — | 0.8.1 | false | false | false | false | false | false | false | true | false | false | true | false | false | false | false | http://www.w3.org/ns/prov#Activity |
+
+_ƒ marks a computed column._
+
+</details>
+
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
 | **Drift Observation** | Observed drift: places where a model no longer matches the organization it describes, how each was detected, and what drove it. | — |
@@ -5031,6 +7670,19 @@ _Example data is not shown: the formula simulator failed to run: timed out. No v
 | Went Undetected by Passing Suite | True when all of the following hold: the since release has a value; the release passed validation flag is set; and the detected by is not “ValidationSuite”. | _TRUE when drift on a release that passed its validation was found by something other than the validation suite._ |
 | Drift Follows Clean Release | True when all of the following hold: the since release has a value; the release passed validation flag is set; and the observed at is greater than the release issued at. | _TRUE when a release that passed all its validation drifted afterwards anyway._ |
 | Semantic Type Iri | A defined attribute. | _Semantic type IRI._ |
+
+<details open>
+<summary>Example data</summary>
+
+| Name ƒ | Observed At | Detected by | Drift Kind | Drift Cause | Description | Resolved At | Release Passed Validation ƒ | Release Issued At ƒ | Is Open Practice Mismatch ƒ | Went Undetected by Passing Suite ƒ | Drift Follows Clean Release ƒ | Semantic Type Iri |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| gm-production-deployment: The register answered that nobody verifies product | 2026-07-15T09:00:00-05:00 | ExpertWrongAnswer | PracticeMismatch | ShiftingRequirement | The register answered that nobody verifies production health; an SRE has been on call for it since April. | — | true | 2026-06-24T12:00:00-05:00 | true | true | true | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#DriftObservation |
+| gm-pko-rulebook: The press-7 isolation map changed after the retrof | 2026-06-01T09:00:00-05:00 | ValidationSuite | PracticeMismatch | NewTechnology | The press-7 isolation map changed after the retrofit and the witness suite flagged the stale reference. | 2026-06-10T09:00:00-05:00 | true | 2026-04-20T12:00:00-05:00 | false | false | true | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#DriftObservation |
+| gm-lockout-tagout: The night shift still shuts machines down with the | 2026-07-10T09:00:00-05:00 | StewardReview | PracticeMismatch | NewTechnology | The night shift still shuts machines down with the 2019 checklist step. | — | false | 2026-06-10T12:00:00-05:00 | true | false | false | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#DriftObservation |
+
+_ƒ marks a computed column._
+
+</details>
 
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
@@ -5070,6 +7722,19 @@ _Example data is not shown: the formula simulator failed to run: timed out. No v
 | Is Uncaptured Priority Process | True when all of the following hold: the vital expertise process flag is set; at least one of the following holds: the outsourced flag is set or the coverage gap count is greater than 0; and the capture initiative count is 0. | _TRUE for a vital, expertise-heavy function that is outsourced or has a coverage gap and has no deliberate capture initiative._ |
 | Semantic Type Iri | A defined attribute. | _Semantic type IRI._ |
 
+<details open>
+<summary>Example data</summary>
+
+| Name ƒ | Label | Sourcing Class | Work Nature | Is Strategically Vital | Delivers Own Product | Sourced Since | Sourcing Rationale | Is Outsourced ƒ | Is Business Process Outsourcing ƒ | Is Knowledge Process Outsourcing ƒ | Is Vital Expertise Classed Non Core ƒ | Is What How Split ƒ | Is Method Knowledge Held Outside ƒ | Claims How Without Doing ƒ | Is Vital Expertise Process ƒ | Is Outsourced Vital Expertise Process ƒ | Audit Item Count ƒ | Dependency Count ƒ | Coverage Gap Count ƒ | Specification Audit Count ƒ | Specification Shortfall Count ƒ | Method Shortfall Count ƒ | Provider Ip Documentation Count ƒ | Designs What It Cannot Build ƒ | Is Unaudited Function ƒ | Capture Initiative Count ƒ | Is Uncaptured Priority Process ƒ | Semantic Type Iri |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| acme-home-brands: Countertop appliance assembly and process engineering | Countertop appliance assembly and process engineering | SentOutExecution | ExpertiseHeavy | true | true | 2014-03-01T00:00:00-06:00 | CoreCompetencyFocus | true | false | true | true | true | true | false | true | true | 2 | 1 | 0 | 1 | 0 | 1 | 1 | true | false | 0 | true | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#SourcingFunction |
+| acme-home-brands: Appliance product specification | Appliance product specification | RetainedCore | ExpertiseHeavy | true | false | 2004-01-01T00:00:00-06:00 | CoreCompetencyFocus | false | false | false | false | false | false | false | true | false | 1 | 0 | 0 | 1 | 0 | 0 | 0 | false | false | 0 | false | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#SourcingFunction |
+| acme-home-brands: Brand, retail and customer relationships | Brand, retail and customer relationships | RetainedCore | Transactional | true | false | 2004-01-01T00:00:00-06:00 | CoreCompetencyFocus | false | false | false | false | false | false | false | false | false | 1 | 0 | 0 | 0 | 0 | 0 | 0 | false | false | 0 | false | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#SourcingFunction |
+
+_ƒ marks a computed column._
+
+</details>
+
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
 | **Knowledge Audit** | Audits of the procedural knowledge an organization holds against what it needs. | — |
@@ -5082,6 +7747,19 @@ _Example data is not shown: the formula simulator failed to run: timed out. No v
 | Finding Count | The number of the knowledge audit's knowledge audit items that have an internal shortfall. | _Items where held knowledge falls short of what is needed._ |
 | Treats Deficit As Cost Problem | True when all of the following hold: the finding count is greater than 0 and the problem framing is not “KnowledgeDeficit”. | _TRUE when an audit finds knowledge shortfalls but frames them as a cost or efficiency problem instead of acknowledging a knowledge deficit._ |
 | Semantic Type Iri | A defined attribute. | _Semantic type IRI._ |
+
+<details open>
+<summary>Example data</summary>
+
+| Name ƒ | Title | Conducted At | Problem Framing | Finding Count ƒ | Treats Deficit As Cost Problem ƒ | Semantic Type Iri |
+|---|---|---|---|---|---|---|
+| acme-home-brands: Supplier cost and efficiency review 2025 | Supplier cost and efficiency review 2025 | 2025-09-15T09:00:00-05:00 | CostEfficiency | 2 | true | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#KnowledgeAudit |
+| acme-plant: Plant process knowledge audit 2026 | Plant process knowledge audit 2026 | 2026-05-20T09:00:00-05:00 | KnowledgeDeficit | 2 | false | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#KnowledgeAudit |
+| acme-engineering: Release and model operations knowledge audit | Release and model operations knowledge audit | 2026-06-10T09:00:00-05:00 | KnowledgeDeficit | 1 | false | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#KnowledgeAudit |
+
+_ƒ marks a computed column._
+
+</details>
 
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
@@ -5105,6 +7783,19 @@ _Example data is not shown: the formula simulator failed to run: timed out. No v
 | Is Single Team Silo | True when all of the following hold: the held internal level is at least the needed level and the internal holding team count is 1. | _TRUE when knowledge the client does hold sits with exactly one internal team._ |
 | Semantic Type Iri | A defined attribute. | _Semantic type IRI._ |
 
+<details open>
+<summary>Example data</summary>
+
+| Name ƒ | Knowledge Area | Knowledge Kind | Needed Level | Held Internal Level | Provider Held Level | Internal Holding Team Count | Client Organization ƒ | Has Internal Shortfall ƒ | Is Knowledge Dependency ƒ | Is Coverage Gap ƒ | Is Unnamed Finding ƒ | Is Single Team Silo ƒ | Semantic Type Iri |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| audit-hb-2025 / Product specifications and tolerances for the countertop range | Product specifications and tolerances for the countertop range | Specification | 3 | 3 | 0 | 2 | acme-home-brands | false | false | false | false | false | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#KnowledgeAuditItem |
+| audit-hb-2025 / Assembly sequencing, fixturing and heating-element brazing | Assembly sequencing, fixturing and heating-element brazing | Method | 3 | 0 | 3 | 0 | acme-home-brands | true | true | false | true | false | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#KnowledgeAuditItem |
+| audit-hb-2025 / Interpreting product safety standards for new heating designs | Interpreting product safety standards for new heating designs | Method | 2 | 0 | 2 | 0 | acme-home-brands | true | true | false | true | false | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#KnowledgeAuditItem |
+
+_ƒ marks a computed column._
+
+</details>
+
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
 | **Knowledge Capture Initiative** | Deliberate efforts to capture the knowledge of a function, with the method used. | — |
@@ -5115,6 +7806,19 @@ _Example data is not shown: the formula simulator failed to run: timed out. No v
 | Started At | A defined attribute. | _When it started._ |
 | Status | A defined attribute. | _Planned, Active or Completed._ |
 | Semantic Type Iri | A defined attribute. | _Semantic type IRI._ |
+
+<details open>
+<summary>Example data</summary>
+
+| Name ƒ | Started At | Status | Semantic Type Iri |
+|---|---|---|---|
+| sf-plant-press-overhaul by Shadowing | 2026-06-01T09:00:00-05:00 | Active | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#KnowledgeCaptureInitiative |
+| sf-plant-lockout by CriticalIncidentTechnique | 2026-06-15T09:00:00-05:00 | Active | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#KnowledgeCaptureInitiative |
+| sf-corp-deal-analysis by PractitionerInterview | 2024-03-01T09:00:00-06:00 | Completed | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#KnowledgeCaptureInitiative |
+
+_ƒ marks a computed column._
+
+</details>
 
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
@@ -5127,6 +7831,19 @@ _Example data is not shown: the formula simulator failed to run: timed out. No v
 | Opened At | A defined attribute. | _When the position was opened._ |
 | Filled by Agent | A defined attribute. | _Who holds it._ |
 | Semantic Type Iri | A defined attribute. | _Semantic type IRI._ |
+
+<details open>
+<summary>Example data</summary>
+
+| Name ƒ | Discipline | Status | Opened At | Semantic Type Iri |
+|---|---|---|---|---|
+| acme-plant KnowledgeEngineer | KnowledgeEngineer | Filled | 2025-06-01T09:00:00-05:00 | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#KnowledgeWorkforcePosition |
+| acme-engineering Ontologist | Ontologist | Filled | 2026-01-15T09:00:00-06:00 | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#KnowledgeWorkforcePosition |
+| acme-engineering InformationArchitect | InformationArchitect | Open | 2026-06-15T09:00:00-05:00 | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#KnowledgeWorkforcePosition |
+
+_ƒ marks a computed column._
+
+</details>
 
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
@@ -5158,6 +7875,19 @@ _Example data is not shown: the formula simulator failed to run: timed out. No v
 | Obliges Knowledge Flow Back | True when all of the following hold: the to client required count is greater than 0 and the knowledge return plan has a value. | _TRUE when the engagement requires knowledge deliverables to the client and plans how the knowledge comes back._ |
 | Semantic Type Iri | A defined attribute. | _Semantic type IRI._ |
 
+<details open>
+<summary>Example data</summary>
+
+| Name ƒ | Started At | Term Months | Status | Documentation Ownership | Knowledge Duty Terms | Provider Treats Know How As Differentiator | Has Knowledge Access Clause | Knowledge Return Plan | Is Active ƒ | Relied Dependency Count ƒ | Is Unplanned Knowledge Return ƒ | Is Knowledge Access Unsecured ƒ | Required Deliverable Count ƒ | To Client Required Count ƒ | To Client Delivered Count ƒ | To Provider Delivered Count ƒ | Joint Deliverable Count ƒ | Lacks Knowledge Deliverables ƒ | Is One Way Learning ƒ | Is Short Term Without Joint Knowledge ƒ | Obliges Knowledge Flow Back ƒ | Semantic Type Iri |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| acme-home-brands <- meridian-contract-mfg | 2024-03-01T00:00:00-06:00 | 24 | Active | ProviderIP | — | true | false | — | true | 1 | true | true | 0 | 0 | 0 | 0 | 0 | true | false | true | false | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#ProviderEngagement |
+| acme-home-brands <- quillstone-research | 2026-01-01T00:00:00-06:00 | 12 | Active | ProviderIP | — | true | true | — | true | 1 | true | false | 1 | 1 | 1 | 0 | 0 | false | true | true | false | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#ProviderEngagement |
+| acme-home-brands <- harborline-services | 2025-01-01T00:00:00-06:00 | 36 | Active | ClientOwned | Harborline documents every process change it makes to invoice handling. | false | true | Process documentation is client-owned and handed over on exit. | true | 0 | false | false | 2 | 1 | 1 | 1 | 0 | false | false | false | true | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#ProviderEngagement |
+
+_ƒ marks a computed column._
+
+</details>
+
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
 | **Knowledge Deliverable** | Explicit knowledge management deliverables an engagement requires, and the direction knowledge moves. | — |
@@ -5169,6 +7899,19 @@ _Example data is not shown: the formula simulator failed to run: timed out. No v
 | Delivered At | A defined attribute. | _When delivered; blank when not._ |
 | Is Delivered | True when the delivered at has a value. | _TRUE once delivered._ |
 | Semantic Type Iri | A defined attribute. | _Semantic type IRI._ |
+
+<details open>
+<summary>Example data</summary>
+
+| Name ƒ | Direction | Title | Due At | Delivered At | Is Delivered ƒ | Semantic Type Iri |
+|---|---|---|---|---|---|---|
+| pe-hb-quillstone ToClient: Quarterly regulatory interpretation digest | ToClient | Quarterly regulatory interpretation digest | 2026-04-01T00:00:00-05:00 | 2026-04-03T00:00:00-05:00 | true | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#KnowledgeDeliverable |
+| pe-hb-harborline ToClient: Monthly invoice process change log | ToClient | Monthly invoice process change log | 2026-06-30T00:00:00-05:00 | 2026-07-01T00:00:00-05:00 | true | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#KnowledgeDeliverable |
+| pe-hb-harborline ToProvider: Payables policy updates | ToProvider | Payables policy updates | 2026-02-01T00:00:00-06:00 | 2026-01-28T00:00:00-06:00 | true | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#KnowledgeDeliverable |
+
+_ƒ marks a computed column._
+
+</details>
 
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
@@ -5185,6 +7928,19 @@ _Example data is not shown: the formula simulator failed to run: timed out. No v
 | Is Compliance Only | True when all of the following hold: the covers compliance flag is set; the covers data quality is false; the covers information management is false; and the covers knowledge management is false. | _TRUE when a programme's scope is compliance and nothing else._ |
 | Semantic Type Iri | A defined attribute. | _Semantic type IRI._ |
 
+<details open>
+<summary>Example data</summary>
+
+| Name ƒ | Label | Sponsor Discipline | Launched At | Covers Compliance | Covers Data Quality | Covers Information Management | Covers Knowledge Management | Is Compliance Only ƒ | Semantic Type Iri |
+|---|---|---|---|---|---|---|---|---|---|
+| Engineering records and knowledge programme | Engineering records and knowledge programme | Engineering | 2004-05-01T00:00:00-05:00 | true | true | true | true | false | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#CorporateGovernanceProgram |
+| Enterprise compliance and records governance | Enterprise compliance and records governance | Legal | 2016-09-01T00:00:00-05:00 | true | false | false | false | true | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#CorporateGovernanceProgram |
+| Plant information and knowledge governance | Plant information and knowledge governance | Engineering | 2021-03-01T00:00:00-06:00 | true | false | true | true | false | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#CorporateGovernanceProgram |
+
+_ƒ marks a computed column._
+
+</details>
+
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
 | **Records Retention Policy** | Retention rules for classes of records, with what drives the retention period. | — |
@@ -5197,6 +7953,19 @@ _Example data is not shown: the formula simulator failed to run: timed out. No v
 | Program Sponsor Discipline | Taken from the linked governance program. | _Discipline sponsoring the programme._ |
 | Is Legal Led Knowledge Destruction | True when all of the following hold: the program sponsor discipline is “Legal”; the retention driver is “ComplianceRisk”; and the retention years is less than the knowledge useful life years. | _TRUE when a legally sponsored programme sets a risk-driven retention period that destroys records while their knowledge is still in use._ |
 | Semantic Type Iri | A defined attribute. | _Semantic type IRI._ |
+
+<details open>
+<summary>Example data</summary>
+
+| Name ƒ | Record Class | Retention Driver | Retention Years | Knowledge Useful Life Years | Program Sponsor Discipline ƒ | Is Legal Led Knowledge Destruction ƒ | Semantic Type Iri |
+|---|---|---|---|---|---|---|---|
+| Design history files / KnowledgeValue | Design history files | KnowledgeValue | 25 | 15 | Engineering | false | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#RecordsRetentionPolicy |
+| Design history and engineering change records / ComplianceRisk | Design history and engineering change records | ComplianceRisk | 3 | 15 | Legal | true | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#RecordsRetentionPolicy |
+| Email and chat / ComplianceRisk | Email and chat | ComplianceRisk | 1 | 1 | Legal | false | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#RecordsRetentionPolicy |
+
+_ƒ marks a computed column._
+
+</details>
 
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
@@ -5215,6 +7984,19 @@ _Example data is not shown: the formula simulator failed to run: timed out. No v
 | Is Live But Unregistered in Graph | True when all of the following hold: the live production deployment count is greater than 0 and the graph individual count is 0. | _TRUE when a model version runs in production and no agent individual in the graph represents it._ |
 | Semantic Type Iri | A defined attribute. | _Semantic type IRI._ |
 
+<details open>
+<summary>Example data</summary>
+
+| Name ƒ | Registry System | Dc Identifier | Dc Title | Dc Creator | Dc Date | Dc Has Version | Dc Description | Feed Received At | Graph Individual Count ƒ | Live Production Deployment Count ƒ | Is Live But Unregistered in Graph ƒ | Semantic Type Iri |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Change risk classifier 2.3.0 | acme-model-registry | risk-classifier-2-3-0 | Change risk classifier | Northstar Model Operations (fictional) for acme-engineering | 2025-02-20T00:00:00-06:00 | 2.3.0 | Gradient-boosted classifier over change metadata. | 2025-02-20T12:00:00-06:00 | 0 | 0 | false | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#AiRegistryModelVersion |
+| Change risk classifier 2.4.0 | acme-model-registry | risk-classifier-2-4-0 | Change risk classifier | Northstar Model Operations (fictional) for acme-engineering | 2025-10-20T00:00:00-05:00 | 2.4.0 | Adds dependency-graph features. | 2025-10-20T12:00:00-05:00 | 1 | 0 | false | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#AiRegistryModelVersion |
+| Change risk classifier 2.4.1 | acme-model-registry | risk-classifier-2-4-1 | Change risk classifier | Northstar Model Operations (fictional) for acme-engineering | 2026-01-06T00:00:00-06:00 | 2.4.1 | Patch: recalibrated high-risk threshold. | 2026-01-06T12:00:00-06:00 | 1 | 1 | false | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#AiRegistryModelVersion |
+
+_ƒ marks a computed column._
+
+</details>
+
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
 | **Ai Model Deployment** | Deployment records for AI system versions, from the registry feed. | — |
@@ -5232,6 +8014,19 @@ _Example data is not shown: the formula simulator failed to run: timed out. No v
 | Is Isolated Registry Fact | True when all of the following hold: the live in production flag is set; the assignment link count is 0; and the artifact link count is 0. | _TRUE for a live production deployment whose agent fills no role and has produced no artifact the graph knows: a registry row with no context._ |
 | Semantic Type Iri | A defined attribute. | _Semantic type IRI._ |
 
+<details open>
+<summary>Example data</summary>
+
+| Name ƒ | Environment | Deployed At | Retired At | As of Instant ƒ | Is Live in Production ƒ | Agent Identifier ƒ | Assignment Link Count ƒ | Artifact Link Count ƒ | Is Isolated Registry Fact ƒ | Semantic Type Iri |
+|---|---|---|---|---|---|---|---|---|---|---|
+| reg-risk-classifier-2.3.0 @ Production | Production | 2025-03-01T00:00:00-06:00 | 2025-11-01T00:00:00-05:00 | 2026-07-19T13:00:00-05:00 | false | risk-classifier-2-3-0 | 0 | 0 | false | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#AiModelDeployment |
+| reg-risk-classifier-2.4.0 @ Production | Production | 2025-11-01T00:00:00-05:00 | 2026-01-10T00:00:00-06:00 | 2026-07-19T13:00:00-05:00 | false | risk-classifier-2-4-0 | 1 | 1 | false | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#AiModelDeployment |
+| reg-risk-classifier-2.4.1 @ Production | Production | 2026-01-10T00:00:00-06:00 | — | 2026-07-19T13:00:00-05:00 | true | risk-classifier-2-4-1 | 1 | 2 | false | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#AiModelDeployment |
+
+_ƒ marks a computed column._
+
+</details>
+
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
 | **Ai Model Evaluation** | Evaluation results for AI system versions, from the registry feed. | — |
@@ -5244,6 +8039,19 @@ _Example data is not shown: the formula simulator failed to run: timed out. No v
 | Pass Threshold | A defined attribute. | _Score needed to pass._ |
 | Passed | True when the score is at least the pass threshold. | _TRUE when the score meets the threshold._ |
 | Semantic Type Iri | A defined attribute. | _Semantic type IRI._ |
+
+<details open>
+<summary>Example data</summary>
+
+| Name ƒ | Evaluated At | Evaluation Suite | Metric | Score | Pass Threshold | Passed ƒ | Semantic Type Iri |
+|---|---|---|---|---|---|---|---|
+| reg-risk-classifier-2.4.1 HighRiskRecall | 2026-01-07T00:00:00-06:00 | Change history holdout 2025 | HighRiskRecall | 0.91 | 0.85 | true | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#AiModelEvaluation |
+| reg-risk-classifier-2.5.0-rc3 HighRiskRecall | 2026-07-08T00:00:00-05:00 | Change history holdout 2026 | HighRiskRecall | 0.94 | 0.85 | true | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#AiModelEvaluation |
+| reg-health-check-1.2.0 DegradationDetectionRate | 2025-12-05T00:00:00-06:00 | Degraded rollout replay | DegradationDetectionRate | 0.6 | 0.95 | false | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#AiModelEvaluation |
+
+_ƒ marks a computed column._
+
+</details>
 
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
@@ -5261,6 +8069,19 @@ _Example data is not shown: the formula simulator failed to run: timed out. No v
 | Is Current Human Accountability | True when all of the following hold: the current flag is set and the accountable agent kind is “Human”. | _TRUE for an accountability in force that names a human person._ |
 | Semantic Type Iri | A defined attribute. | _Semantic type IRI._ |
 
+<details open>
+<summary>Example data</summary>
+
+| Name ƒ | Valid From | Valid to | As of Instant ƒ | Is Current ƒ | Accountable Agent Kind ƒ | Is Accountable to Non Person ƒ | Is Current Human Accountability ƒ | Semantic Type Iri |
+|---|---|---|---|---|---|---|---|---|
+| risk-classifier-2-4-0 accountable to omar-haddad | 2025-11-01T00:00:00-05:00 | 2026-01-10T00:00:00-06:00 | 2026-07-19T13:00:00-05:00 | false | Human | false | false | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#AiAgentAccountability |
+| risk-classifier-2-4-1 accountable to omar-haddad | 2026-01-10T00:00:00-06:00 | — | 2026-07-19T13:00:00-05:00 | true | Human | false | true | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#AiAgentAccountability |
+| health-check-ai-1-2-0 accountable to omar-haddad | 2025-03-01T00:00:00-06:00 | 2025-12-31T23:59:59-06:00 | 2026-07-19T13:00:00-05:00 | false | Human | false | false | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#AiAgentAccountability |
+
+_ƒ marks a computed column._
+
+</details>
+
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
 | **Agent Upgrade Assessment** | Impact assessments of moving an agent to a newer model version, as listed by whoever assessed it and as traversed in the graph. | — |
@@ -5277,6 +8098,18 @@ _Example data is not shown: the formula simulator failed to run: timed out. No v
 | Missed Traversed Impact | True when the listed affected step count is less than the traversed downstream step count. | _TRUE when an assessment listed fewer affected steps than traversal of the artifact flow finds._ |
 | Semantic Type Iri | A defined attribute. | _Semantic type IRI._ |
 
+<details open>
+<summary>Example data</summary>
+
+| Name ƒ | Assessed At | Assessment Method | Listed Affected Step Count | Listed Affected Steps Note | Attributed Artifact Count ƒ | Traversed Downstream Step Count ƒ | Missed Traversed Impact ƒ | Semantic Type Iri |
+|---|---|---|---|---|---|---|---|---|
+| risk-classifier-2-4-1 -> risk-classifier-2-5-0 (ChangeTicket) | 2026-07-10T09:00:00-05:00 | ChangeTicket | 1 | Release approval gate (deploy-03) reads the risk class. | 2 | 3 | true | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#AgentUpgradeAssessment |
+| risk-classifier-2-4-1 -> risk-classifier-2-5-0 (GraphTraversal) | 2026-07-17T09:00:00-05:00 | GraphTraversal | 3 | deploy-03, deploy-04 and deploy-05, found by traversing the artifact flow from the classifier. | 2 | 3 | false | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#AgentUpgradeAssessment |
+
+_ƒ marks a computed column._
+
+</details>
+
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
 | **Assignment Update Policy** | Governance for updating role assignments once operational systems read them: who triggers the update and the service level for completing it. | — |
@@ -5287,6 +8120,19 @@ _Example data is not shown: the formula simulator failed to run: timed out. No v
 | Model Drives Routing | True when an empty string. | _TRUE when operational systems route work from the assignments this policy covers._ |
 | Adopted At | A defined attribute. | _When adopted._ |
 | Semantic Type Iri | A defined attribute. | _Semantic type IRI._ |
+
+<details open>
+<summary>Example data</summary>
+
+| Name ƒ | Label | Update Sla Hours | Model Drives Routing | Adopted At | Semantic Type Iri |
+|---|---|---|---|---|---|
+| Release approval roles | Release approval roles | 24 | true | 2025-05-01T00:00:00-05:00 | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#AssignmentUpdatePolicy |
+| AI agent role fills | AI agent role fills | 72 | true | 2025-05-01T00:00:00-05:00 | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#AssignmentUpdatePolicy |
+| Engineering operations rotas (SRE, rollout, build) | Engineering operations rotas (SRE, rollout, build) | 0 | true | 2024-11-01T00:00:00-05:00 | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#AssignmentUpdatePolicy |
+
+_ƒ marks a computed column._
+
+</details>
 
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
@@ -5322,6 +8168,19 @@ _Example data is not shown: the formula simulator failed to run: timed out. No v
 | Stale Assignment Broke Routing | True when all of the following hold: the missed next dependent run flag is set and the failed notice count is greater than 0. | _TRUE when the assignment was still stale at a run that needed it and that run's notice for the role reached the wrong person or nobody._ |
 | Semantic Type Iri | A defined attribute. | _Semantic type IRI._ |
 
+<details open>
+<summary>Example data</summary>
+
+| Name ƒ | Trigger Event | Reason | Trigger Occurred At | Triggered At | Completed At | As of Instant ƒ | Policy Trigger Owner Role ƒ | Trigger Owner Cover Count ƒ | Lacks Named Trigger Owner ƒ | Policy Sla Hours ƒ | Elapsed Minutes ƒ | Exceeded Update Sla ƒ | Ending Role ƒ | Replacement Role ƒ | Changed Role Instead of Assignment ƒ | Dependent Run Version ƒ | Dependent Run Started At ƒ | Dependent Run Role Step Count ƒ | Missed Next Dependent Run ƒ | Failed Notice Count ƒ | Stale Assignment Broke Routing ƒ | Semantic Type Iri |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| change-risk-classifier ModelUpgrade @ 2026-01-08T15:00:00+00:00 | ModelUpgrade | The registry published 2.4.1 with a recalibrated high-risk threshold; the classifier role moves to it. | 2026-01-08T09:00:00-06:00 | 2026-01-08T10:00:00-06:00 | 2026-01-10T00:00:00-06:00 | 2026-07-19T13:00:00-05:00 | vp-engineering | 1 | false | 72 | 2340.0 | false | change-risk-classifier | change-risk-classifier | false | deploy-v3.2.0 | 2026-03-01T10:00:00-06:00 | 1 | false | 0 | false | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#RoleAssignmentUpdateTask |
+| site-reliability-engineer AiToHumanHandover @ 2025-12-10T15:00:00+00:00 | AiToHumanHandover | Health Check AI 1.2.0 passed two degraded rollouts (2025-11-18, 2025-12-02) and scored 0.60 on the degraded rollout replay; post-deployment health verification moves to a human SRE. | 2025-12-10T09:00:00-06:00 | 2025-12-10T11:00:00-06:00 | 2026-01-01T00:00:00-06:00 | 2026-07-19T13:00:00-05:00 | — | — | true | 0 | 31140.0 | true | site-reliability-engineer | site-reliability-engineer | false | deploy-v3.2.0 | 2026-01-05T10:00:00-06:00 | 1 | false | 0 | false | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#RoleAssignmentUpdateTask |
+| release-manager Departure @ 2026-07-03T22:00:00+00:00 | Departure | Dmitri Volkov left acme-engineering; hotfix release approvals had to move to the remaining release manager. | 2026-07-03T17:00:00-05:00 | 2026-07-15T09:00:00-05:00 | 2026-07-16T12:00:00-05:00 | 2026-07-19T13:00:00-05:00 | vp-engineering | 1 | false | 24 | 18420.0 | true | release-manager | — | false | deploy-v3.2.0 | 2026-07-14T16:00:00-05:00 | 1 | true | 1 | true | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#RoleAssignmentUpdateTask |
+
+_ƒ marks a computed column._
+
+</details>
+
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
 | **Assignment Routed Notice** | Approval and verification notices a deployment pipeline sent for a run, where it read the recipient from, and who received it. | — |
@@ -5343,6 +8202,19 @@ _Example data is not shown: the formula simulator failed to run: timed out. No v
 | Routed Around Model | True when all of the following hold: the routing source is not “RoleAssignments” and the recipient held role when sent flag is not set. | _TRUE when a notice was routed from a separately maintained list and reached someone the model's assignments did not name for the role._ |
 | Semantic Type Iri | A defined attribute. | _Semantic type IRI._ |
 
+<details open>
+<summary>Example data</summary>
+
+| Name ƒ | Notice Kind | Sent At | Routing Source | Notice Role ƒ | Recipient Role Key ƒ | Recipient Pair Assignment Count ƒ | Recipient Valid From ƒ | Recipient Latest Valid to ƒ | Recipient Open Ended Count ƒ | Recipient Held Role When Sent ƒ | Reached Wrong Person or Nobody ƒ | Routed Around Model ƒ | Semantic Type Iri |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| exec-deploy-2026-01-05 / deploy-03 -> grace-holloway | ReleaseApproval | 2026-01-05T10:45:00-06:00 | OpsSpreadsheet | release-manager | grace-holloway\|release-manager | 1 | 2024-02-01T00:00:00-06:00 | — | 1 | true | false | false | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#AssignmentRoutedNotice |
+| exec-deploy-2026-01-05 / deploy-05 -> leo-marchetti | HealthVerification | 2026-01-05T11:30:00-06:00 | RoleAssignments | site-reliability-engineer | leo-marchetti\|site-reliability-engineer | 1 | 2026-01-01T00:00:00-06:00 | 2026-06-30T17:00:00-05:00 | 0 | true | false | false | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#AssignmentRoutedNotice |
+| exec-deploy-2026-03-01 / deploy-03 -> grace-holloway | ReleaseApproval | 2026-03-01T10:45:00-06:00 | RoleAssignments | release-manager | grace-holloway\|release-manager | 1 | 2024-02-01T00:00:00-06:00 | — | 1 | true | false | false | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#AssignmentRoutedNotice |
+
+_ƒ marks a computed column._
+
+</details>
+
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
 | **Practitioner Expertise** | Expertise a practitioner demonstrably holds, with the basis they could not put into words recorded as a property of that knowledge source. | — |
@@ -5359,6 +8231,19 @@ _Example data is not shown: the formula simulator failed to run: timed out. No v
 | Knows More Than Can Say | True when all of the following hold: the expert kind is “Detection”; the unstated basis has a value; and the reliable call count is at least 3. | _TRUE when a practitioner reliably detects a condition whose basis they cannot state._ |
 | Is Unexplained Foresight | True when all of the following hold: the expert kind is “DesignForesight”; the unstated basis has a value; and the foresight confirmed flag is set. | _TRUE when a design judgment later proved right although its holder could not say why._ |
 | Semantic Type Iri | A defined attribute. | _Semantic type IRI._ |
+
+<details open>
+<summary>Example data</summary>
+
+| Name ƒ | Expert Kind | Cue | Unstated Basis | Reliable Call Count | Foresight Confirmed | Knows More Than Can Say ƒ | Is Unexplained Foresight ƒ | Semantic Type Iri |
+|---|---|---|---|---|---|---|---|---|
+| tomas-reyes: A bleed that did not take | Detection | A bleed that did not take | Knows before the gauge settles; cannot say what in the sound tells him. | 14 | — | true | false | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#PractitionerExpertise |
+| aisha-bello: A bleed that did not take | Detection | A bleed that did not take | Says the line 'sounds wrong' but cannot say how. | 1 | — | false | false | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#PractitionerExpertise |
+| ken-watanabe: Residual pressure on mixer 2 | Detection | Residual pressure on mixer 2 | — | 9 | — | false | false | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#PractitionerExpertise |
+
+_ƒ marks a computed column._
+
+</details>
 
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
@@ -5377,6 +8262,19 @@ _Example data is not shown: the formula simulator failed to run: timed out. No v
 | Has Surfaced Judgment | True when the revealed judgment has a value. | _TRUE when the episode revealed a judgment call._ |
 | Semantic Type Iri | A defined attribute. | _Semantic type IRI._ |
 
+<details open>
+<summary>Example data</summary>
+
+| Name ƒ | Occurred At | Outcome | Account | Revealed Judgment | Is Adverse or Improvised ƒ | Has Surfaced Judgment ƒ | Semantic Type Iri |
+|---|---|---|---|---|---|---|---|
+| WentBadly: The second drive of mixer 2 restarted the auger while the fi | 2025-11-12T02:40:00-05:00 | WentBadly | The second drive of mixer 2 restarted the auger while the first was locked out. | Treat any machine with a retrofitted drive as two machines to isolate. | true | true | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#CriticalIncident |
+| Improvised: The gauge read zero but the ram drifted; Tomas closed the va | 2024-08-03T10:15:00-05:00 | Improvised | The gauge read zero but the ram drifted; Tomas closed the valve again and waited for the hiss to stop. | Do not trust the downstream gauge on press 3; listen for the bleed. | true | true | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#CriticalIncident |
+| WentWell: A lockout spanning the shift change was handed over and rele | 2026-02-10T22:00:00-05:00 | WentWell | A lockout spanning the shift change was handed over and released without incident. | — | false | false | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#CriticalIncident |
+
+_ƒ marks a computed column._
+
+</details>
+
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
 | **Interview Probe** | Questions put in an elicitation interview, typed by what they probe: why a choice is made, what the practitioner would do if a condition changed, or what happens when the procedure falls short. | — |
@@ -5389,6 +8287,19 @@ _Example data is not shown: the formula simulator failed to run: timed out. No v
 | Why Answer | Determined by priority: the answer if the probe kind is “Why”; in all other cases, an empty string. | _The reason a practitioner gave for a choice._ |
 | Shortfall Answer | Determined by priority: the answer if the probe kind is “ProcedureFallsShort”; in all other cases, an empty string. | _What the practitioner does when the standard procedure proves insufficient._ |
 | Semantic Type Iri | A defined attribute. | _Semantic type IRI._ |
+
+<details open>
+<summary>Example data</summary>
+
+| Name ƒ | Probe Kind | Prompt | Answer | Why Answer ƒ | Shortfall Answer ƒ | Semantic Type Iri |
+|---|---|---|---|---|---|---|
+| Why: Why do you wait before bleeding the line a second time? | Why | Why do you wait before bleeding the line a second time? | The press 3 accumulator refills from the dryer for a few seconds after the valve closes. | The press 3 accumulator refills from the dryer for a few seconds after the valve closes. | — | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#InterviewProbe |
+| ProcedureFallsShort: What do you do when the zero-energy check is not enough? | ProcedureFallsShort | What do you do when the zero-energy check is not enough? | On a retrofit with a capacitor bank I wait five minutes and test again before anyone reaches in. | — | On a retrofit with a capacitor bank I wait five minutes and test again before anyone reaches in. | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#InterviewProbe |
+| WhatIf: What if the line had a working bleed indicator? | WhatIf | What if the line had a working bleed indicator? | I would still listen; indicators stick. | — | — | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#InterviewProbe |
+
+_ƒ marks a computed column._
+
+</details>
 
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
@@ -5413,6 +8324,19 @@ _Example data is not shown: the formula simulator failed to run: timed out. No v
 | Has Counterfactual Answer | True when all of the following hold: the counterfactual condition has a value and the counterfactual answer has a value. | _TRUE when the practitioner said what they would do if a condition were different._ |
 | Semantic Type Iri | A defined attribute. | _Semantic type IRI._ |
 
+<details open>
+<summary>Example data</summary>
+
+| Name ƒ | Action Description | Action Kind | Mentioned in Own Account | Stated Reason | Counterfactual Condition | Counterfactual Answer | Is Small Choice ƒ | Is Unofficial Workaround ƒ | Is Omitted From Own Account ƒ | Is Missed Step Left Uncaptured ƒ | Is Watched Not Questioned ƒ | Has Recorded Reason ƒ | Has Counterfactual Answer ƒ | Semantic Type Iri |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| SmallChoice: Rests a hand on the valve body for a few seconds after bleed | Rests a hand on the valve body for a few seconds after bleeding. | SmallChoice | false | Feeling for vibration; the gauge lags the line. | If the line had a working bleed indicator | Would still wait ten seconds. | true | false | true | false | false | true | true | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#ObservedAction |
+| OmittedObviousStep: Presses the local start button to try the machine after lock | Presses the local start button to try the machine after locking out. | OmittedObviousStep | false | Everybody tries it; it is how you know. | If the start button were remote | Would radio the operator to try it. | false | false | true | true | false | true | true | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#ObservedAction |
+| Workaround: Hangs a spare personal lock on the tool cart for a colleague | Hangs a spare personal lock on the tool cart for a colleague who forgot his. | Workaround | true | — | — | — | false | true | false | false | true | false | false | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#ObservedAction |
+
+_ƒ marks a computed column._
+
+</details>
+
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
 | **Elicitation Participant** | Who took part in an elicitation session: their part in the session, whether they produce or consume the knowledge, their stake in the process, and whether people in their position are normally invited. | — |
@@ -5430,6 +8354,19 @@ _Example data is not shown: the formula simulator failed to run: timed out. No v
 | Is Knowledge Consumer | True when at least one of the following holds: the knowledge flow is “Consumer” or the knowledge flow is “Both”. | _TRUE for a participant who consumes the knowledge._ |
 | Semantic Type Iri | A defined attribute. | _Semantic type IRI._ |
 
+<details open>
+<summary>Example data</summary>
+
+| Name ƒ | Participation Role | Knowledge Flow | Process Stake | Is Usually Invited | Is Practitioner ƒ | Is Subject Matter Expert ƒ | Is Knowledge Engineer ƒ | Is Knowledge Producer ƒ | Is Knowledge Consumer ƒ | Semantic Type Iri |
+|---|---|---|---|---|---|---|---|---|---|---|
+| tomas-reyes in el7-loto-workshop | Practitioner | Producer | Executes | true | true | false | false | true | false | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#ElicitationParticipant |
+| lin-zhao in el7-loto-workshop | SubjectMatterExpert | Both | Initiates | true | false | true | false | true | true | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#ElicitationParticipant |
+| sam-adeyemi in el7-loto-workshop | KnowledgeEngineer | Consumer | — | true | false | false | true | false | true | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#ElicitationParticipant |
+
+_ƒ marks a computed column._
+
+</details>
+
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
 | **Representation Review** | Expert reviews of a procedure version: approval of the process representation itself, or evaluation of AI output built on it, with whether the reviewer is a subject matter expert whose work the procedure affects. | — |
@@ -5441,6 +8378,19 @@ _Example data is not shown: the formula simulator failed to run: timed out. No v
 | Decision | A defined attribute. | _Approved, Rejected or Pending._ |
 | Reviewed At | A defined attribute. | _When the review was given._ |
 | Semantic Type Iri | A defined attribute. | _Semantic type IRI._ |
+
+<details open>
+<summary>Example data</summary>
+
+| Name ƒ | Review Purpose | Reviewer is Affected Sme | Decision | Reviewed At | Semantic Type Iri |
+|---|---|---|---|---|---|
+| RepresentationApproval: loto-v2.0.0 by tomas-reyes | RepresentationApproval | true | Approved | 2026-05-19T10:00:00-05:00 | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#RepresentationReview |
+| RepresentationApproval: loto-v2.0.0 by lin-zhao | RepresentationApproval | true | Approved | 2026-05-19T14:00:00-05:00 | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#RepresentationReview |
+| AiEvaluation: deploy-v3.2.0 by ravi-menon | AiEvaluation | true | Approved | 2026-06-30T11:00:00-05:00 | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#RepresentationReview |
+
+_ƒ marks a computed column._
+
+</details>
 
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
@@ -5460,6 +8410,18 @@ _Example data is not shown: the formula simulator failed to run: timed out. No v
 | Is Surfaced But Unreconciled | True when all of the following hold: the view a has a value; the view b has a value; and the reconciled statement is blank. | _TRUE when two differing views were brought into the open but never reconciled._ |
 | Semantic Type Iri | A defined attribute. | _Semantic type IRI._ |
 
+<details open>
+<summary>Example data</summary>
+
+| Name ƒ | View a | View B | Reconciled Statement | Reconciled At | Is Reconciled ƒ | Is Surfaced But Unreconciled ƒ | Semantic Type Iri |
+|---|---|---|---|---|---|---|---|
+| loto-08: The day crew removes all of its tags at  / The night crew removes the last day-crew | The day crew removes all of its tags at the end of its shift. | The night crew removes the last day-crew tag after its own walkdown. | The crew that performs the walkdown removes the last tag and records the hand-off. | 2026-04-15T16:30:00-05:00 | true | false | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#WorkflowViewDivergence |
+| loto-02: Operators are notified before the machin / Operators are notified only once shutdow | Operators are notified before the machine is shut down. | Operators are notified only once shutdown starts, so the line is not stopped early. | — | — | false | true | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#WorkflowViewDivergence |
+
+_ƒ marks a computed column._
+
+</details>
+
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
 | **Expert Cognition** | Mental models and decision heuristics experts apply, drawn out by protocols and incident interviews, with any exceptions the expert stated and whether the capture kept them. | — |
@@ -5477,6 +8439,19 @@ _Example data is not shown: the formula simulator failed to run: timed out. No v
 | Is Heuristic Oversimplified | True when all of the following hold: the cognition kind is “DecisionHeuristic”; the expert stated exceptions flag is set; and the captured exceptions is blank. | _TRUE when an expert stated when a heuristic does not hold and the capture kept only the bare rule._ |
 | Semantic Type Iri | A defined attribute. | _Semantic type IRI._ |
 
+<details open>
+<summary>Example data</summary>
+
+| Name ƒ | Cognition Kind | Statement | Applied Automatically | Expert Stated Exceptions | Captured Exceptions | Is Mental Model ƒ | Is Automatic Heuristic ƒ | Is Heuristic Oversimplified ƒ | Semantic Type Iri |
+|---|---|---|---|---|---|---|---|---|---|
+| MentalModel: A machine is a set of energy reservoirs to drain, not a swit | MentalModel | A machine is a set of energy reservoirs to drain, not a switch to turn off. | false | false | — | true | false | false | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#ExpertCognition |
+| DecisionHeuristic: If a machine was retrofitted, lock it out as two machines. | DecisionHeuristic | If a machine was retrofitted, lock it out as two machines. | true | true | — | false | true | true | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#ExpertCognition |
+| DecisionHeuristic: Trust zero only once the gauge needle has stopped moving. | DecisionHeuristic | Trust zero only once the gauge needle has stopped moving. | true | true | Unless it is the old press 3 downstream gauge; then listen for the bleed instead. | false | true | false | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#ExpertCognition |
+
+_ƒ marks a computed column._
+
+</details>
+
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
 | **Concept Ladder Rung** | Rungs of a concept ladder built around a concrete action: positive levels climb by asking why to the goals and values it serves, negative levels descend by asking how to its subprocesses and conditions. | — |
@@ -5490,6 +8465,19 @@ _Example data is not shown: the formula simulator failed to run: timed out. No v
 | Is Ultimate Goal | True when all of the following hold: the ladder level is greater than 0 and the ladder level is the step top level. | _TRUE for the top rung above an action: the goal or value it ultimately serves._ |
 | Is Decomposition Rung | True when the ladder level is less than 0. | _TRUE for a rung below the action: a subprocess or condition that makes it up._ |
 | Semantic Type Iri | A defined attribute. | _Semantic type IRI._ |
+
+<details open>
+<summary>Example data</summary>
+
+| Name ƒ | Ladder Level | Rung Kind | Statement | Step Top Level ƒ | Is Ultimate Goal ƒ | Is Decomposition Rung ƒ | Semantic Type Iri |
+|---|---|---|---|---|---|---|---|
+| loto-04b Goal: No trapped air can move the clamp while hands are  | 1 | Goal | No trapped air can move the clamp while hands are in the die. | 2 | false | false | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#ConceptLadderRung |
+| loto-04b Value: Nobody's hand is ever inside a machine that can mo | 2 | Value | Nobody's hand is ever inside a machine that can move. | 2 | true | false | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#ConceptLadderRung |
+| loto-04b Subprocess: Close the supply valve at the drop, then open the  | -1 | Subprocess | Close the supply valve at the drop, then open the bleed. | 2 | false | true | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#ConceptLadderRung |
+
+_ƒ marks a computed column._
+
+</details>
 
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
@@ -5507,6 +8495,19 @@ _Example data is not shown: the formula simulator failed to run: timed out. No v
 | Is Recorded Discriminating Dimension | True when all of the following hold: the pole a has a value and the separates situations flag is set. | _TRUE for a recorded dimension that tells the compared situations apart._ |
 | Semantic Type Iri | A defined attribute. | _Semantic type IRI._ |
 
+<details open>
+<summary>Example data</summary>
+
+| Name ƒ | Situations Compared | Pole a | Pole B | Was Stated Unprompted | Separates Situations | Dimension ƒ | Is Never Stated Dimension ƒ | Is Recorded Discriminating Dimension ƒ | Semantic Type Iri |
+|---|---|---|---|---|---|---|---|---|---|
+| Retrofitted drive vs Original drive | Mixer 2, press 3, conveyor 5 lockouts | Retrofitted drive | Original drive | false | true | Retrofitted drive vs Original drive | true | true | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#RepertoryGridConstruct |
+| You can hear it bleed vs It bleeds silently | Mixer 2, press 3, conveyor 5 lockouts | You can hear it bleed | It bleeds silently | false | true | You can hear it bleed vs It bleeds silently | true | true | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#RepertoryGridConstruct |
+| Large machine vs Small machine | Mixer 2, press 3, conveyor 5 lockouts | Large machine | Small machine | true | false | Large machine vs Small machine | false | false | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#RepertoryGridConstruct |
+
+_ƒ marks a computed column._
+
+</details>
+
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
 | **Knowledge Conversion** | Recorded shifts of process knowledge between tacit and explicit form, typed by SECI conversion mode. | — |
@@ -5520,6 +8521,19 @@ _Example data is not shown: the formula simulator failed to run: timed out. No v
 | Occurred At | A defined attribute. | _When._ |
 | Is Mode Inconsistent With Forms | True when it is not the case that at least one of the following holds: all of the following hold: the conversion mode is “Socialization”; the from form is “Tacit”; and the to form is “Tacit”; all of the following hold: the conversion mode is “Externalization”; the from form is “Tacit”; and the to form is “Explicit”; all of the following hold: the conversion mode is “Combination”; the from form is “Explicit”; and the to form is “Explicit”; or all of the following hold: the conversion mode is “Internalization”; the from form is “Explicit”; and the to form is “Tacit”. | _TRUE when the recorded SECI mode does not match the forms it converts between (socialization tacit to tacit, externalization tacit to explicit, combination explicit to explicit, internalization explicit to tacit)._ |
 | Semantic Type Iri | A defined attribute. | _Semantic type IRI._ |
+
+<details open>
+<summary>Example data</summary>
+
+| Name ƒ | Conversion Mode | From Form | To Form | Description | Occurred At | Is Mode Inconsistent With Forms ƒ | Semantic Type Iri |
+|---|---|---|---|---|---|---|---|
+| Socialization: Ken picked up the hand-on-valve pause by working beside Toma | Socialization | Tacit | Tacit | Ken picked up the hand-on-valve pause by working beside Tomas for years. | 2026-03-17T12:00:00-05:00 | false | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#KnowledgeConversion |
+| Externalization: Tomas's bleed cue stated as a conditioned fragment. | Externalization | Tacit | Explicit | Tomas's bleed cue stated as a conditioned fragment. | 2026-03-10T11:00:00-05:00 | false | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#KnowledgeConversion |
+| Combination: The hiss fragment combined with SOP step 4b into loto-v2.0.0 | Combination | Explicit | Explicit | The hiss fragment combined with SOP step 4b into loto-v2.0.0. | 2026-05-20T09:00:00-05:00 | false | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#KnowledgeConversion |
+
+_ƒ marks a computed column._
+
+</details>
 
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
@@ -5544,6 +8558,19 @@ _Example data is not shown: the formula simulator failed to run: timed out. No v
 | Is Formalized Without Elicitation Work | True when all of the following hold: the formalized as has a value and the formalized fragment session is blank. | _TRUE when knowledge was formalized into a fragment that no observation, interview or other elicitation produced._ |
 | Semantic Type Iri | A defined attribute. | _Semantic type IRI._ |
 
+<details open>
+<summary>Example data</summary>
+
+| Name ƒ | Snapshot | Knowledge Form | Carrier | Statement | Is Unsaid in Sop | Holder is Veteran | Handles Exception or Discretion | Formalized Fragment Session ƒ | Is Unformalized Process Knowledge ƒ | Is Procedural Knowledge ƒ | Is Judgment Outside Document ƒ | Is Veteran Discretion ƒ | Is Formalized Without Elicitation Work ƒ | Semantic Type Iri |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Before OperatorMemory: How to tell a pneumatic bleed has taken. | Before | Tacit | OperatorMemory | How to tell a pneumatic bleed has taken. | true | true | true | — | true | false | true | true | false | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#KnowledgeHolding |
+| Before DepartingStaffMemory: Retrofitted mixers have a second drive that must b | Before | Tacit | DepartingStaffMemory | Retrofitted mixers have a second drive that must be isolated separately. | true | true | true | — | true | false | true | true | false | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#KnowledgeHolding |
+| Before OutdatedManualNote: Handwritten note in the 2009 press manual: bleed l | Before | Explicit | OutdatedManualNote | Handwritten note in the 2009 press manual: bleed line 3 twice. | true | false | false | — | true | false | true | false | false | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#KnowledgeHolding |
+
+_ƒ marks a computed column._
+
+</details>
+
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
 | **Fragment Corroboration** | Independent data points (another session or another practitioner) that bear on a knowledge fragment. | — |
@@ -5553,6 +8580,19 @@ _Example data is not shown: the formula simulator failed to run: timed out. No v
 | Agent | A defined attribute. | _The corroborating practitioner._ |
 | Agrees | True when an empty string. | _TRUE when the data point supports the fragment._ |
 | Semantic Type Iri | A defined attribute. | _Semantic type IRI._ |
+
+<details open>
+<summary>Example data</summary>
+
+| Name ƒ | Agrees | Semantic Type Iri |
+|---|---|---|
+| kf7-loto-hiss via el7-loto-shadow | true | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#FragmentCorroboration |
+| kf7-loto-hiss via el7-loto-cit | true | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#FragmentCorroboration |
+| kf7-loto-tag-handover via el7-loto-workshop | true | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#FragmentCorroboration |
+
+_ƒ marks a computed column._
+
+</details>
 
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
@@ -5566,6 +8606,19 @@ _Example data is not shown: the formula simulator failed to run: timed out. No v
 | Higher is Better | True when an empty string. | _TRUE when a higher value is an improvement._ |
 | Is Improved | True when at least one of the following holds: all of the following hold: the higher is better flag is set and the after test value is greater than the baseline value or all of the following hold: the higher is better flag is not set and the after test value is less than the baseline value. | _TRUE when the outcome moved in the better direction after testing._ |
 | Semantic Type Iri | A defined attribute. | _Semantic type IRI._ |
+
+<details open>
+<summary>Example data</summary>
+
+| Name ƒ | Outcome Area | Measure | Baseline Value | After Test Value | Higher is Better | Is Improved ƒ | Semantic Type Iri |
+|---|---|---|---|---|---|---|---|
+| lockout-tagout: CompetencyGaps | CompetencyGaps | Technicians failing at least one lockout question | 7 | 2 | false | true | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#KnowledgeTestOutcome |
+| lockout-tagout: ProcessQuality | ProcessQuality | Lockout audit pass rate (%) | 82 | 95 | true | true | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#KnowledgeTestOutcome |
+| lockout-tagout: Efficiency | Efficiency | Median minutes per lockout | 41 | 33 | false | true | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#KnowledgeTestOutcome |
+
+_ƒ marks a computed column._
+
+</details>
 
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
@@ -5616,6 +8669,19 @@ _Example data is not shown: the formula simulator failed to run: timed out. No v
 | Is Delegated to Unfit Source | True when all of the following hold: at least one of the following holds: the replacement plan is “PublicReference” or the replacement plan is “AiGeneration” and the is in public references is false. | _TRUE when the plan is to replace the know-how from public references or AI generation although it is not in public references._ |
 | Semantic Type Iri | A defined attribute. | _Semantic type IRI._ |
 
+<details open>
+<summary>Example data</summary>
+
+| Name ƒ | Topic | Carrier Kind | Know How Kind | Is in Written Procedure | Is Trained Skill | Work Medium | Held Since | Is in Public References | Replacement Plan | As of Instant ƒ | Holder is Still Engaged ƒ | Holder Service Started At ƒ | Holder Departure At ƒ | Days Until Holder Departure ƒ | Days Served to As of ƒ | Days Served to Departure ƒ | Holder Tenure Years ƒ | Is Veteran Held ƒ | Is Holder Leaving Soon ƒ | Transfer Count ƒ | Repository Entry Count ƒ | Source Relationship Count ƒ | Is Held in Both Forms ƒ | Is Held by Current Practitioner ƒ | Is Untransferred Veteran Know How ƒ | Is At Risk of Imminent Loss ƒ | Is Held Only by Departed ƒ | Is Held by Departed Holder ƒ | Is Captured ƒ | Must Be Relearned If Holder Leaves ƒ | Is Overlooked Living Holder ƒ | Transfer Stops Without Veteran ƒ | Dependency Community ƒ | Builds on Same Community Know How ƒ | Lost Accumulation Years ƒ | Is Delegated to Unfit Source ƒ | Semantic Type Iri |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Hearing when the Press 7 accumulator has truly bled down / Person | Hearing when the Press 7 accumulator has truly bled down | Person | Diagnosis | false | true | Physical | 1998-03-01T00:00:00-06:00 | false | — | 2026-07-19T13:00:00-05:00 | true | 1994-06-01T00:00:00-05:00 | 2026-09-30T17:00:00-05:00 | 73 | 11736 | 11809 | 32.2 | true | true | 0 | 0 | 1 | false | true | true | true | false | false | false | true | false | false | plant-maintenance-guild | true | 0.0 | false | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#KnowHowCarrier |
+| Colour-coded isolation valves and tags built into the hall / Facility | Colour-coded isolation valves and tags built into the hall | Facility | Refinement | true | false | Physical | 2008-06-01T00:00:00-05:00 | false | — | 2026-07-19T13:00:00-05:00 | — | — | — | 99999 | 0 | 0 | 0.0 | false | false | 1 | 1 | 0 | false | false | false | false | false | false | true | false | false | false | — | false | 0.0 | false | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#KnowHowCarrier |
+| Restart sequence encoded in the Plant North PLC interlock logic / System | Restart sequence encoded in the Plant North PLC interlock logic | System | Refinement | true | false | Digital | 2017-10-01T00:00:00-05:00 | false | — | 2026-07-19T13:00:00-05:00 | — | — | — | 99999 | 0 | 0 | 0.0 | false | false | 0 | 0 | 0 | false | false | false | false | false | false | false | false | false | false | — | false | 0.0 | false | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#KnowHowCarrier |
+
+_ƒ marks a computed column._
+
+</details>
+
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
 | **Knowledge Transfer** | One occasion on which know-how passed from one person to another, and the channel it travelled through. | — |
@@ -5634,6 +8700,19 @@ _Example data is not shown: the formula simulator failed to run: timed out. No v
 | Is Ambient Absorption by Non Practitioner | True when all of the following hold: the recipient agent has a value; the channel is “AmbientExposure”; and the recipient role count is 0. | _TRUE when someone holding no role absorbed the know-how by living among the trade._ |
 | Semantic Type Iri | A defined attribute. | _Semantic type IRI._ |
 | Know How Topic | Taken from the linked know how. | _What was handed over, in words: the topic of the know-how._ |
+
+<details open>
+<summary>Example data</summary>
+
+| Name ƒ | Channel | Occurred At | On Allocated Time | From Organization ƒ | Recipient Role Count ƒ | Is Traditional Channel ƒ | Is Social Network Channel ƒ | Is Ambient Absorption by Non Practitioner ƒ | Semantic Type Iri | Know How Topic ƒ |
+|---|---|---|---|---|---|---|---|---|---|---|
+| khc12-walter-die via Mentoring | Mentoring | 2020-06-01T00:00:00-05:00 | true | acme-plant | 1 | true | false | false | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#KnowledgeTransfer | Which die shims crack under the 400-tonne press |
+| khc12-tomas-setup via Mentoring | Mentoring | 2026-07-08T00:00:00-05:00 | true | acme-plant | 1 | true | false | false | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#KnowledgeTransfer | Improvised press setup when the changeover cart is out of service |
+| khc12-plant-isolation via TrainingProgram | TrainingProgram | 2026-06-03T00:00:00-05:00 | true | acme-plant | 1 | true | false | false | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#KnowledgeTransfer | Colour-coded isolation valves and tags built into the hall |
+
+_ƒ marks a computed column._
+
+</details>
 
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
@@ -5664,6 +8743,19 @@ _Example data is not shown: the formula simulator failed to run: timed out. No v
 | Is Uncredited Expert Know How | True when all of the following hold: the source expert has a value; the source expert is not the author agent; and the credits source expert is false. | _TRUE when an entry records another person's expertise without crediting them._ |
 | Semantic Type Iri | A defined attribute. | _Semantic type IRI._ |
 
+<details open>
+<summary>Example data</summary>
+
+| Name ƒ | Title | Credits Source Expert | Written for Audience | Authored on Allocated Time | Created At | Last Updated At | Review Interval Days | As of Instant ƒ | Author is Still Engaged ƒ | Author Agent Kind ƒ | Owner Organization ƒ | Days Since Updated ƒ | Is Stale ƒ | Is Execution Feedback ƒ | Is Machine Authored ƒ | Outlives Author Tenure ƒ | Is Uncredited Expert Know How ƒ | Semantic Type Iri |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Plant North isolation map annotations | Plant North isolation map annotations | true | LaterColleagues | true | 2024-03-01T00:00:00-06:00 | 2026-07-15T00:00:00-05:00 | 365 | 2026-07-19T13:00:00-05:00 | true | Human | acme-plant | 4 | false | true | false | false | false | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#KnowledgeRepositoryEntry |
+| Press 7 accumulator bleed stall: reseat the bleed valve before retrying | Press 7 accumulator bleed stall: reseat the bleed valve before retrying | true | LaterColleagues | true | 2026-02-12T00:00:00-06:00 | 2026-02-12T00:00:00-06:00 | 365 | 2026-07-19T13:00:00-05:00 | true | Human | acme-plant | 157 | false | false | false | false | false | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#KnowledgeRepositoryEntry |
+| Lockout quick reference card | Lockout quick reference card | false | ComplianceAudit | true | 2026-04-01T00:00:00-05:00 | 2026-04-01T00:00:00-05:00 | 365 | 2026-07-19T13:00:00-05:00 | true | Human | acme-plant | 109 | false | false | false | false | true | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#KnowledgeRepositoryEntry |
+
+_ƒ marks a computed column._
+
+</details>
+
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
 | **Community Membership** | A person's membership of a community of practice, whether they belong to a different organization, and whether they are a specialist others consult. | — |
@@ -5676,6 +8768,19 @@ _Example data is not shown: the formula simulator failed to run: timed out. No v
 | Community Organization | Taken from the linked community of practice. | _The organization hosting the community._ |
 | Is External Member | True when all of the following hold: the member organization has a value and the member organization is not the community organization. | _TRUE when the member works for a different organization than the community's host._ |
 | Semantic Type Iri | A defined attribute. | _Semantic type IRI._ |
+
+<details open>
+<summary>Example data</summary>
+
+| Name ƒ | Is Specialist | Joined At | Member Organization ƒ | Community Organization ƒ | Is External Member ƒ | Semantic Type Iri |
+|---|---|---|---|---|---|---|
+| tomas-reyes in plant-maintenance-guild | true | 2008-01-10T00:00:00-06:00 | acme-plant | acme-plant | false | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#CommunityMembership |
+| lin-zhao in plant-maintenance-guild | false | 2021-05-01T00:00:00-05:00 | acme-plant | acme-plant | false | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#CommunityMembership |
+| lin-zhao in km-portal-community | false | 2025-02-01T00:00:00-06:00 | acme-plant | acme-corp | true | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#CommunityMembership |
+
+_ƒ marks a computed column._
+
+</details>
 
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
@@ -5696,6 +8801,19 @@ _Example data is not shown: the formula simulator failed to run: timed out. No v
 | Is Extractive Relationship | True when all of the following hold: the trust level has a value; the trust level is not “Established”; and the trust building practice is blank. | _TRUE when trust is not established and no trust-building practice is recorded._ |
 | Semantic Type Iri | A defined attribute. | _Semantic type IRI._ |
 
+<details open>
+<summary>Example data</summary>
+
+| Name ƒ | Source Standing | Power Dynamic | Negotiated Agreement | Trust Level | Trust Building Practice | Withholding Observed | Withholding Motive | Started At | Is Unnegotiated Power Gap ƒ | Is Extractive Relationship ƒ | Semantic Type Iri |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| sam-adeyemi with tomas-reyes | SeniorVeteran | SourceOutranksEngineer | Tomas reviews every draft before it circulates and is named as author of the bleed-down section. | Established | Drafts returned for correction within a day; credit by name. | false | — | 2025-11-01T00:00:00-05:00 | false | false | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#SourceRelationship |
+| sam-adeyemi with ken-watanabe | Peer | JobSecurityThreat | — | Low | Shares every transcript back for correction. | true | Job security: fears that writing down his die-shim tricks makes him replaceable once the press line is automated. | 2026-05-10T00:00:00-05:00 | true | false | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#SourceRelationship |
+| ines-moreau with grace-holloway | Manager | SupervisorPresent | Sessions held without the VP present; Grace approves any quote before it is used. | Building | — | true | Status: her go/no-go judgment is what makes her the release authority. | 2026-06-01T00:00:00-05:00 | false | true | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#SourceRelationship |
+
+_ƒ marks a computed column._
+
+</details>
+
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
 | **Department Process Account** | The account a stakeholder department gives of a process, the interest shaping it, any conflicting account from another department, and the practice used to resolve the disagreement. | — |
@@ -5714,6 +8832,19 @@ _Example data is not shown: the formula simulator failed to run: timed out. No v
 | Is Conflicting Account | True when all of the following hold: the conflicts with account has a value and the conflicting department is not the department. | _TRUE when another department gives a contradicting account of the same process._ |
 | Is Unresolved Disagreement | True when all of the following hold: the conflicting account flag is set and the resolution practice is blank. | _TRUE when a cross-department conflict has no resolution practice._ |
 | Semantic Type Iri | A defined attribute. | _Semantic type IRI._ |
+
+<details open>
+<summary>Example data</summary>
+
+| Name ƒ | Engaged At | Account Summary | Shaping Interest | Resolution Practice | Resolved At | Conflicting Department ƒ | Is Awaiting Engagement ƒ | Is Conflicting Account ƒ | Is Unresolved Disagreement ƒ | Semantic Type Iri |
+|---|---|---|---|---|---|---|---|---|---|---|
+| acme-plant on lockout-tagout | 2026-03-02T09:00:00-06:00 | The accumulator bleed takes twenty minutes before zero-energy verification. | Technician safety; no pressure to restart | Joint timed walk-down chaired by the plant safety officer | 2026-04-10T15:00:00-05:00 | acme-plant-production | false | true | false | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#DepartmentProcessAccount |
+| acme-plant-production on lockout-tagout | 2026-03-03T09:00:00-06:00 | The bleed is a five-minute step. | Line uptime targets | Joint timed walk-down chaired by the plant safety officer | 2026-04-10T15:00:00-05:00 | acme-plant | false | true | false | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#DepartmentProcessAccount |
+| acme-engineering on production-deployment | 2026-05-05T10:00:00-05:00 | Rollback is automatic and completes within ten minutes. | Release velocity | — | — | acme-customer-support | false | true | true | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#DepartmentProcessAccount |
+
+_ƒ marks a computed column._
+
+</details>
 
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
@@ -5739,6 +8870,19 @@ _Example data is not shown: the formula simulator failed to run: timed out. No v
 | Is Turnover Regression | True when all of the following hold: the relearned solved problem flag is set; the prior solver has a value; and the prior solver is still engaged is false. | _TRUE when an unrecorded fix came back after the person who made it left._ |
 | Semantic Type Iri | A defined attribute. | _Semantic type IRI._ |
 
+<details open>
+<summary>Example data</summary>
+
+| Name ƒ | Problem Signature | Occurred At | Solved At | Solver is Still Engaged ƒ | Is Solved ƒ | Prior Was Solved ƒ | Prior Solution Entry ƒ | Prior Solver ƒ | Prior Solver is Still Engaged ƒ | Is Solved Without Recorded Solution ƒ | Has Been Solved Before ƒ | Has Consultable Specialist ƒ | Is Relearned Solved Problem ƒ | Is Turnover Regression ƒ | Semantic Type Iri |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Stale CDN assets after a deploy / po12-cache-2025-03 | Stale CDN assets after a deploy | 2025-03-18T10:00:00-05:00 | 2025-03-19T16:00:00-05:00 | false | true | — | — | — | — | true | false | false | false | false | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#ProblemOccurrence |
+| Stale CDN assets after a deploy / po12-cache-2026-05 | Stale CDN assets after a deploy | 2026-05-11T10:00:00-05:00 | 2026-05-12T12:00:00-05:00 | true | true | true | — | anil-kapoor | false | false | true | false | true | true | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#ProblemOccurrence |
+| Stale CDN assets after a deploy / po12-cache-2026-07 | Stale CDN assets after a deploy | 2026-07-14T17:00:00-05:00 | — | — | false | true | kre12-cache-purge-fix | grace-holloway | true | false | true | true | false | false | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#ProblemOccurrence |
+
+_ƒ marks a computed column._
+
+</details>
+
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
 | **Onboarding Record** | A new starter learning a procedure: when they started, when they reached proficiency, and whether they learned from captured, formalized knowledge. | — |
@@ -5759,6 +8903,19 @@ _Example data is not shown: the formula simulator failed to run: timed out. No v
 | Is Starting From Nothing | True when all of the following hold: the procedure repository entry count is 0 and the procedure departed only count is greater than 0. | _TRUE when a newcomer joins a procedure whose previous holders left and nothing was captured._ |
 | Semantic Type Iri | A defined attribute. | _Semantic type IRI._ |
 
+<details open>
+<summary>Example data</summary>
+
+| Name ƒ | Started At | Proficient At | Used Captured Knowledge | As of Instant ƒ | Is Proficient ƒ | Days to Proficiency ƒ | Days Since Start ƒ | Is Recent Start ƒ | Procedure Repository Entry Count ƒ | Procedure Departed Only Count ƒ | Is Starting From Nothing ƒ | Semantic Type Iri |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| aisha-bello on lockout-tagout | 2026-06-01T00:00:00-05:00 | 2026-06-22T00:00:00-05:00 | true | 2026-07-19T13:00:00-05:00 | true | 21 | 48 | true | 3 | 0 | false | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#OnboardingRecord |
+| carlos-mendez on lockout-tagout | 2026-05-15T00:00:00-05:00 | — | true | 2026-07-19T13:00:00-05:00 | false | 0 | 65 | true | 3 | 0 | false | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#OnboardingRecord |
+| bea-okonkwo on lockout-tagout | 2026-07-01T00:00:00-05:00 | — | false | 2026-07-19T13:00:00-05:00 | false | 0 | 18 | true | 3 | 0 | false | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#OnboardingRecord |
+
+_ƒ marks a computed column._
+
+</details>
+
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
 | **Sharing Recognition** | Incentives and credit an organization gives people for sharing process knowledge. | — |
@@ -5769,6 +8926,18 @@ _Example data is not shown: the formula simulator failed to run: timed out. No v
 | For Contribution | A defined attribute. | _The sharing that was rewarded._ |
 | Awarded At | A defined attribute. | _When it was awarded._ |
 | Semantic Type Iri | A defined attribute. | _Semantic type IRI._ |
+
+<details open>
+<summary>Example data</summary>
+
+| Name ƒ | Recognition Kind | For Contribution | Awarded At | Semantic Type Iri |
+|---|---|---|---|---|
+| TeachingAward: tomas-reyes | TeachingAward | Trained the plant's lockout apprentices and wrote the Press 7 bleed fix. | 2026-03-15T00:00:00-05:00 | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#SharingRecognition |
+| PeerAward: joao-ferreira | PeerAward | Shared servo timing practice across the Riverbend cluster. | 2026-02-20T00:00:00-06:00 | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#SharingRecognition |
+
+_ƒ marks a computed column._
+
+</details>
 
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
@@ -5783,6 +8952,19 @@ _Example data is not shown: the formula simulator failed to run: timed out. No v
 | Preceding Decline Started At | Taken from the linked preceding stage decline. | _When the preceding decline started._ |
 | Follows Preceding Stage Decline | True when all of the following hold: the preceding stage decline has a value; the preceding decline started at is less than the decline started at; and at least one of the following holds: all of the following hold: the stage is “EngineerTraining” and the preceding stage is “FacilityInvestment” or all of the following hold: the stage is “KnowHowUpkeep” and the preceding stage is “EngineerTraining”. | _TRUE when training declined after facility investment, or upkeep after training._ |
 | Semantic Type Iri | A defined attribute. | _Semantic type IRI._ |
+
+<details open>
+<summary>Example data</summary>
+
+| Name ƒ | Stage | Decline Started At | Evidence | Preceding Stage ƒ | Preceding Decline Started At ƒ | Follows Preceding Stage Decline ƒ | Semantic Type Iri |
+|---|---|---|---|---|---|---|---|
+| acme-plant: FacilityInvestment | FacilityInvestment | 2011-01-01T00:00:00-06:00 | Plant South tooling capital budget frozen. | — | — | false | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#CapabilityDecline |
+| acme-plant: EngineerTraining | EngineerTraining | 2015-01-01T00:00:00-06:00 | Process engineer rotation program cut. | FacilityInvestment | 2011-01-01T00:00:00-06:00 | true | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#CapabilityDecline |
+| acme-plant: KnowHowUpkeep | KnowHowUpkeep | 2020-01-01T00:00:00-06:00 | Press line how-to-make binders no longer revised. | EngineerTraining | 2015-01-01T00:00:00-06:00 | true | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#CapabilityDecline |
+
+_ƒ marks a computed column._
+
+</details>
 
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
@@ -5827,6 +9009,19 @@ _Example data is not shown: the formula simulator failed to run: timed out. No v
 | Prescribed Versus Enacted | Determined by priority: an empty string if the contradicted document is blank; in all other cases, “Prescribed in ”, followed by the contradicted document, followed by “; enacted per ”, followed by the source material, followed by “: ”, followed by the source statement. | _For a contradiction: what the document prescribes against what practice evidence shows._ |
 | Semantic Type Iri | A defined attribute. | _Semantic type IRI._ |
 
+<details open>
+<summary>Example data</summary>
+
+| Name ƒ | Target Kind | Trace Role | Traced Aspect | Source Statement | Derivation Route | Validated At | Source Stated Duration Minutes | Source Material Kind ƒ | Source Collected At ƒ | Source Revised At ƒ | Source is Document ƒ | Source is People Capture ƒ | Source is Practice Evidence ƒ | Is Source Changed Since Taken ƒ | Modeled Duration Minutes ƒ | Is Unfaithful to Source ƒ | Derived by Agent Kind ƒ | Is Machine Derived ƒ | Is Self Validated ƒ | Has Incomplete Provenance ƒ | Provenance Statement ƒ | Is Aspect Unsupported by Source Kind ƒ | Is Document Origin ƒ | Step Elicited Validation Count ƒ | Step Elicited Extension Count ƒ | Is Document Start Never Validated ƒ | Is Document Start Never Extended ƒ | Contradicted Document Revised At ƒ | Is Document Trailing Practice ƒ | Prescribed Versus Enacted ƒ | Semantic Type Iri |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| ProcessModel <- csm-deploy-runbook-excerpt (Origin) | ProcessModel | Origin | Sequence | Build, classify risk, approve, roll out, verify. | Step sequence transcribed from the runbook | 2025-11-10T10:00:00-06:00 | — | DocumentExcerpt | 2025-11-01T10:00:00-05:00 | 2026-01-02T09:00:00-05:00 | true | false | false | true | — | false | Human | false | false | false | From csm-deploy-runbook-excerpt; route: Step sequence transcribed from the runbook; derived by sam-adeyemi; confirmed by grace-holloway | false | true | — | — | false | false | — | false | — | http://www.w3.org/ns/prov#Derivation |
+| ActivityDefinition <- csm-deploy-runbook-excerpt (Origin) | ActivityDefinition | Origin | StepDescription | Build the release candidate from the tagged commit; about twenty minutes. | Paraphrased from the deployment runbook, approval section | 2025-11-10T10:00:00-06:00 | 20 | DocumentExcerpt | 2025-11-01T10:00:00-05:00 | 2026-01-02T09:00:00-05:00 | true | false | false | true | 20 | false | Human | false | false | false | From csm-deploy-runbook-excerpt; route: Paraphrased from the deployment runbook, approval section; derived by sam-adeyemi; confirmed by grace-holloway | false | true | 0 | 0 | true | true | — | false | — | http://www.w3.org/ns/prov#Derivation |
+| ActivityDefinition <- csm-deploy-transcript-grace (Origin) | ActivityDefinition | Origin | StepDescription | Every change is classified for risk before it reaches the gate. | Extracted from the interview transcript by the wiki workflow extractor | — | — | Transcript | 2025-11-20T10:00:00-06:00 | — | false | true | false | false | 2 | false | AIAgent | true | false | true | From csm-deploy-transcript-grace; route: Extracted from the interview transcript by the wiki workflow extractor; derived by wiki-extractor; confirmed by  | false | false | 0 | 0 | false | false | — | false | — | http://www.w3.org/ns/prov#Derivation |
+
+_ƒ marks a computed column._
+
+</details>
+
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
 | **Mined Flow Edge** | One step-to-step hand-off reconstructed from a system event log by a process-mining run: how many cases took it, how long cases waited before the next step, and whether it is kept as observed behavior or recorded as intended logic. | — |
@@ -5845,6 +9040,19 @@ _Example data is not shown: the formula simulator failed to run: timed out. No v
 | Is Mined Path Recorded As Intent Without Decision | True when all of the following hold: the recorded stance is “Intended” and the intent decision by is blank. | _TRUE when a mined hand-off is recorded as intended logic and nobody decided it should be._ |
 | Semantic Type Iri | A defined attribute. | _Semantic type IRI._ |
 
+<details open>
+<summary>Example data</summary>
+
+| Name ƒ | Observed Case Count | Median Wait Minutes | Recorded Stance | Documented Transition Count ƒ | Is Undocumented Path ƒ | To Step Expected Minutes ƒ | Is Bottleneck ƒ | Is Mined Path Recorded As Intent Without Decision ƒ | Semantic Type Iri |
+|---|---|---|---|---|---|---|---|---|---|
+| deploy-01 -> deploy-02 | 41 | 5 | Observed | 1 | false | 2 | false | false | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#MinedFlowEdge |
+| deploy-02 -> deploy-03 | 38 | 1440 | Observed | 1 | false | 15 | true | false | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#MinedFlowEdge |
+| deploy-02 -> deploy-04 | 3 | 4 | Observed | 0 | true | 30 | false | false | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#MinedFlowEdge |
+
+_ƒ marks a computed column._
+
+</details>
+
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
 | **Collection Occasion** | Recurring occasions at which process knowledge is collected: retrospectives, process reviews and improvement initiatives. | — |
@@ -5861,6 +9069,19 @@ _Example data is not shown: the formula simulator failed to run: timed out. No v
 | Captured Material Count | The number of collected source materials related to the collection occasion. | _Collected materials captured at the occasion._ |
 | Is Held Without Capture | True when all of the following hold: the last held at has a value and the captured material count is 0. | _TRUE when the occasion was held and nothing it surfaced was collected._ |
 | Semantic Type Iri | A defined attribute. | _Semantic type IRI._ |
+
+<details open>
+<summary>Example data</summary>
+
+| Name ƒ | Label | Occasion Kind | Cadence Days | Last Held At | As of Instant ƒ | Days Since Held ƒ | Is Lapsed ƒ | Captured Material Count ƒ | Is Held Without Capture ƒ | Semantic Type Iri |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Retrospective: Monthly release retrospective | Monthly release retrospective | Retrospective | 30 | 2026-07-18T14:00:00-05:00 | 2026-07-19T13:00:00-05:00 | 1 | false | 1 | false | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#CollectionOccasion |
+| ProcessReview: Quarterly lockout process review | Quarterly lockout process review | ProcessReview | 90 | 2026-06-30T10:00:00-05:00 | 2026-07-19T13:00:00-05:00 | 19 | false | 1 | false | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#CollectionOccasion |
+| ImprovementInitiative: Close cycle-time improvement initiative | Close cycle-time improvement initiative | ImprovementInitiative | 90 | 2026-03-15T10:00:00-05:00 | 2026-07-19T13:00:00-05:00 | 126 | true | 0 | true | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#CollectionOccasion |
+
+_ƒ marks a computed column._
+
+</details>
 
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
@@ -5879,6 +9100,19 @@ _Example data is not shown: the formula simulator failed to run: timed out. No v
 | Is Dissenting View Not Kept With Source | True when all of the following hold: the in conflict flag is set and at least one of the following holds: the disposition is “OverriddenByConsensus” or the source material is blank. | _TRUE when a conflicting view was overridden into one version or kept without the source it comes from._ |
 | Semantic Type Iri | A defined attribute. | _Semantic type IRI._ |
 
+<details open>
+<summary>Example data</summary>
+
+| Name ƒ | Position | Disposition | Source Material Kind ƒ | Conflict Partner Count ƒ | Is in Conflict ƒ | Is Dissenting View Not Kept With Source ƒ | Semantic Type Iri |
+|---|---|---|---|---|---|---|---|
+| senior-maintenance-technician on loto-06 | Zero energy on press-7 is confirmed by ear and by tapping the gauge glass, not by the gauge reading alone. | Retained | Transcript | 0 | true | false | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#StakeholderPerspective |
+| plant-safety-officer on loto-06 | Zero energy is confirmed by the calibrated gauge reading the SOP names; sensory cues are not a control. | Retained | DocumentExcerpt | 1 | true | false | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#StakeholderPerspective |
+| release-manager on deploy-03 | During an incident a hotfix may roll out on verbal approval that is recorded afterwards. | OverriddenByConsensus | Transcript | 0 | true | true | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#StakeholderPerspective |
+
+_ƒ marks a computed column._
+
+</details>
+
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
 | **Model Pilot** | Pilot implementations a governed model was tried out in before or while it was adopted. | — |
@@ -5889,6 +9123,19 @@ _Example data is not shown: the formula simulator failed to run: timed out. No v
 | Finding | A defined attribute. | _What the pilot changed in the model._ |
 | Semantic Type Iri | A defined attribute. | _Semantic type IRI._ |
 
+<details open>
+<summary>Example data</summary>
+
+| Name ƒ | Site | Started At | Finding | Semantic Type Iri |
+|---|---|---|---|---|
+| gm-pko-rulebook pilot: Finance close team | Finance close team | 2026-02-01T09:00:00-05:00 | Split witnesses by role after controllers could not find their questions. | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#ModelPilot |
+| gm-lockout-tagout pilot: North assembly hall | North assembly hall | 2026-05-25T09:00:00-05:00 | Capped zero-energy verification at two attempts. | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#ModelPilot |
+| gm-quarter-end-close pilot: Q1 2025 close | Q1 2025 close | 2025-03-25T09:00:00-05:00 | Added the feed timestamp check. | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#ModelPilot |
+
+_ƒ marks a computed column._
+
+</details>
+
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
 | **Model Activity Expert** | Domain experts taking part in one LOT activity of a governed model. | — |
@@ -5897,6 +9144,19 @@ _Example data is not shown: the formula simulator failed to run: timed out. No v
 | Lot Activity | A defined attribute. | _RequirementsSpecification, Implementation, Publication or Maintenance._ |
 | Expert | A defined attribute. | _Domain expert taking part._ |
 | Semantic Type Iri | A defined attribute. | _Semantic type IRI._ |
+
+<details open>
+<summary>Example data</summary>
+
+| Name ƒ | Lot Activity | Semantic Type Iri |
+|---|---|---|
+| gm-lockout-tagout RequirementsSpecification tomas-reyes | RequirementsSpecification | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#ModelActivityExpert |
+| gm-lockout-tagout Implementation tomas-reyes | Implementation | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#ModelActivityExpert |
+| gm-lockout-tagout Publication tomas-reyes | Publication | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#ModelActivityExpert |
+
+_ƒ marks a computed column._
+
+</details>
 
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
@@ -5907,6 +9167,19 @@ _Example data is not shown: the formula simulator failed to run: timed out. No v
 | Triples Produced | A defined attribute. | _Triples the run produced._ |
 | Ran At | A defined attribute. | _When._ |
 | Semantic Type Iri | A defined attribute. | _Semantic type IRI._ |
+
+<details open>
+<summary>Example data</summary>
+
+| Name ƒ | Data Origin | Triples Produced | Ran At | Semantic Type Iri |
+|---|---|---|---|---|
+| gm-pko-rulebook mapping Real | Real | 184000 | 2026-07-15T09:00:00-05:00 | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#ModelDataMappingRun |
+| gm-lockout-tagout mapping Real | Real | 9200 | 2026-07-12T09:00:00-05:00 | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#ModelDataMappingRun |
+| gm-quarter-end-close mapping Real | Real | 15400 | 2026-07-03T09:00:00-05:00 | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#ModelDataMappingRun |
+
+_ƒ marks a computed column._
+
+</details>
 
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
@@ -5920,6 +9193,19 @@ _Example data is not shown: the formula simulator failed to run: timed out. No v
 | Disagrees With Declared Variable | True when at least one of the following holds: the from step is not the declared source step or the to step is not the declared consumer step. | _TRUE when a recorded hand-off names different steps than the input variable it feeds declares, so traversal and declaration have drifted apart._ |
 | Handoff Closure | A defined attribute. | _Transitive closure of artifact hand-offs (FromStep -> ToStep), materialized as vw_artifact_handoffs_closure: every step an artifact can reach in one or more hand-offs._ |
 | Semantic Type Iri | A defined attribute. | _Semantic type IRI._ |
+
+<details open>
+<summary>Example data</summary>
+
+| Name ƒ | Declared Source Step ƒ | Declared Consumer Step ƒ | Disagrees With Declared Variable ƒ | Semantic Type Iri |
+|---|---|---|---|---|
+| loto-01 -> loto-03 | loto-01 | loto-03 | false | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#ArtifactHandoff |
+| loto-04 -> loto-05 | loto-04 | loto-05 | false | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#ArtifactHandoff |
+| loto-04 -> loto-06 | loto-04 | loto-06 | false | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#ArtifactHandoff |
+
+_ƒ marks a computed column._
+
+</details>
 
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
@@ -5943,6 +9229,19 @@ _Example data is not shown: the formula simulator failed to run: timed out. No v
 | Is Unproven Write | True when all of the following hold: the policy has a value and the policy denial test count is 0. | _Permitted, but no denial test proves the policy refuses anyone else._ |
 | Semantic Type Iri | A defined attribute. | _Extension IRI._ |
 
+<details open>
+<summary>Example data</summary>
+
+| Name ƒ | Label | Route Path | Operation | Story Episode | Description | Policy Command ƒ | Policy Denial Test Count ƒ | Watched Field is Witness ƒ | Input Field Count ƒ | Is Unpermitted ƒ | Policy Command Disagrees ƒ | Is Unproven Write ƒ | Semantic Type Iri |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Start a lockout | Start a lockout | /maintenance-technician/my-lockout | INSERT | 4 | Begin a new run of the live lockout procedure on one machine. The run is a record of its own, linked to the procedure version. | INSERT | 0 | true | 10 | false | false | true | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#AppAction |
+| Begin step | Begin step | /maintenance-technician/my-lockout | INSERT | 4 | I am starting this step now. The server links it to the step I did before. | INSERT | 0 | true | 8 | false | false | true | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#AppAction |
+| Done | Done | /maintenance-technician/my-lockout | UPDATE | 4 | I have carried out this step. PASS if it went as written, WARN if I am leaving it by a fallback. | UPDATE | 0 | true | 3 | false | false | true | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#AppAction |
+
+_ƒ marks a computed column._
+
+</details>
+
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
 | **App Action Field** | The fields one action writes, one row each, and where each value comes from: typed by the person, picked from a list, fixed by the action, or stamped by the server. | — |
@@ -5958,6 +9257,19 @@ _Example data is not shown: the formula simulator failed to run: timed out. No v
 | Writes Derived Field | True when all of the following hold: the target field has a value; the target field type is not “raw”; and the target field type is not “relationship”. | _The action tries to write a value the model works out for itself. That is never allowed._ |
 | Semantic Type Iri | A defined attribute. | _Extension IRI._ |
 
+<details open>
+<summary>Example data</summary>
+
+| Name ƒ | Field Label | Input Kind | Fixed Value | Choices From | Sort Order | Target Field Type ƒ | Writes Derived Field ƒ | Semantic Type Iri |
+|---|---|---|---|---|---|---|---|---|
+| act-tech-start-lockout / Run | Run | server | id | — | 1 | raw | false | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#AppActionField |
+| act-tech-start-lockout / Procedure version | Procedure version | fixed | loto-v2.0.0 | — | 2 | relationship | false | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#AppActionField |
+| act-tech-start-lockout / Status | Status | fixed | InProgress | — | 3 | relationship | false | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#AppActionField |
+
+_ƒ marks a computed column._
+
+</details>
+
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
 | **Abundant Knowledge Gap** | The kinds of knowledge that an abundance of information does not supply, each pointing at the table in this model that represents it. One row per kind named in the source material's 'paradox of abundant knowledge'. | — |
@@ -5969,6 +9281,19 @@ _Example data is not shown: the formula simulator failed to run: timed out. No v
 | Represented by Table | A defined attribute. | _The table in this model that holds this kind of knowledge._ |
 | Representing Table Row Count | The measured row count of the abundant knowledge gap's represented by table. | _Rows measured in the representing table, from the field catalog. This is how much of this kind of knowledge the model actually holds; a kind that is named but held nowhere reads zero. Deliberately a count rather than a yes/no: all three kinds are represented here, so a boolean would be all-true and would state nothing, while the counts differ and say which kind is thinnest._ |
 | Semantic Type Iri | A defined attribute. | _Semantic type._ |
+
+<details open>
+<summary>Example data</summary>
+
+| Name ƒ | Label | Gap Kind | Description | Why Abundance Does Not Supply It | Representing Table Row Count ƒ | Semantic Type Iri |
+|---|---|---|---|---|---|---|
+| Human judgment | Human judgment | HumanJudgment | The judgment a person supplies that no volume of recorded information contains: what an experienced worker decides when the readings are ambiguous, and the human feedback that corrects an automated system. | Judgment is exercised, not retrieved. More documents describing a step do not decide whether this particular accumulator has finished bleeding down. | 3 | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#AbundantKnowledgeGap |
+| Tacit knowledge nobody has uncovered yet | Tacit knowledge nobody has uncovered yet | UndiscoveredTacitKnowledge | Knowledge that is held and used but has never been written down, so it is absent from every repository until somebody deliberately elicits it. | It was never in the corpus. Searching more of what was written cannot return something that only exists in a practitioner's hands and ears. | 12 | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#AbundantKnowledgeGap |
+| Knowledge curated to a user and a use case | Knowledge curated to a user and a use case | CuratedToUserAndUseCase | The same procedure shaped for who is asking and what they are doing: the granularity, form and detail an operator on the floor needs differ from what an auditor or a manager needs. | Abundance makes the curation problem worse, not better. Without a recorded lens, more material means more to sift at the moment of use. | 15 | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#AbundantKnowledgeGap |
+
+_ƒ marks a computed column._
+
+</details>
 
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
@@ -5993,6 +9318,18 @@ _Example data is not shown: the formula simulator failed to run: timed out. No v
 | Is Ended With No Steward Named | True when all of the following hold: the ended flag is set and the our successor steward is blank. | _The programme has ended and this organization has named nobody to maintain what it took from it._ |
 | Is Ending Soon With No Steward Named | True when all of the following hold: the has ended is false; the ends on has a value; the days until programme ends is at most 180; and the our successor steward is blank. | _The programme has not ended yet, ends within six months of the modelled instant, and nobody here has been named to maintain what we took from it. This is the window in which something can still be done about it._ |
 | Semantic Type Iri | A defined attribute. | _Semantic type._ |
+
+<details open>
+<summary>Example data</summary>
+
+| Name ƒ | Label | Acronym | Funder | Grant Reference | Programme Iri | Coordinator | Started on | Ends on | Is Industry Focused | Our Successor Steward | Why Recorded | As of Instant ƒ | Supported Profile Count ƒ | Has Ended ƒ | Days Until Programme Ends ƒ | Is Ended With No Steward Named ƒ | Is Ending Soon With No Steward Named ƒ | Semantic Type Iri |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Eliciting and Exploiting Procedural Knowledge in Industry 5.0 | Eliciting and Exploiting Procedural Knowledge in Industry 5.0 | PERKS | European Union, Horizon Europe | 101120323 | https://cordis.europa.eu/project/id/101120323 | Cefriel | 2023-10-01T00:00:00+00:00 | 2026-09-30T00:00:00+00:00 | true | — | The programme that produced the vocabulary this whole register is aligned to. Everything the register says about procedures and their executions is expressed in terms this programme defined. | 2026-07-19T13:00:00-05:00 | 2 | false | 73 | false | true | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#OntologySupportProgramme |
+| Ontology-driven data documentation for Industry Commons | Ontology-driven data documentation for Industry Commons | OntoCommons | European Union, Horizon 2020 | 958371 | https://cordis.europa.eu/project/id/958371 | Technische Universitaet Wien | 2020-11-01T00:00:00+00:00 | 2023-10-31T00:00:00+00:00 | true | — | Evaluated by the ontology authority as a source of reusable industrial vocabulary. Nothing has been adopted from it, which is why its supported-profile count is zero; it is kept on the register because a programme that has already closed is the case this organization most needs to reason about before it adopts anything. | 2026-07-19T13:00:00-05:00 | 0 | true | -992 | true | false | https://effortlessapi.github.io/effortless-rulebooks/ns/pko-extension#OntologySupportProgramme |
+
+_ƒ marks a computed column._
+
+</details>
 
 ## 2 Fact Types
 

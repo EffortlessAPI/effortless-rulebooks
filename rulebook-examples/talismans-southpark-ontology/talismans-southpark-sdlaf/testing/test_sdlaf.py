@@ -82,8 +82,13 @@ SUMMARY = "select summary, is_consistent from vw_reasoning"
 class AsHerPageStates(unittest.TestCase):
     def test_every_view_answers(self):
         views = [r[0] for r in sql("select table_name from information_schema.views where table_schema = 'public' and table_name like 'vw_%'")]
-        tables = [k for k, v in json.loads(RULEBOOK.read_text()).items() if isinstance(v, dict) and "schema" in v and k != "__meta__"]
-        self.assertEqual(len(views), len(tables) + 1, views)   # one for each table, and the closure of the parenthood rows (the family tree as recorded)
+        rulebook = json.loads(RULEBOOK.read_text())
+        tables = [k for k, v in rulebook.items() if isinstance(v, dict) and "schema" in v and k != "__meta__"]
+        # rulebook-to-postgres writes vw_<table>_inferred for each relationship ERBTables declares symmetric or with an inverse
+        inferred = sorted(f"vw_{to_snake_case(r['ERBTableId'])}_inferred" for r in rulebook["ERBTables"]["data"]
+                          if r.get("OntologyRole") == "relationship" and (r.get("IsSymmetric") is True or (r.get("InverseLabel") or "") != ""))
+        self.assertEqual(sorted(v for v in views if v.endswith("_inferred")), inferred)
+        self.assertEqual(len(views), len(tables) + 1 + len(inferred), views)   # one for each table, the closure of the parenthood rows (the family tree as recorded), and the inferred links
         for v in views:
             sql(f"select * from {v}")
 

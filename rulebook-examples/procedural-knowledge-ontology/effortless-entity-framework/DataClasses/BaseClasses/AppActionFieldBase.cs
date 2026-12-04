@@ -32,7 +32,7 @@ namespace SqlOnAir.DotNet.Lib.DataClasses.BaseClasses
         [NotMapped]
         public string? TargetFieldType
         {
-            get => F.AsString(F.Memo(this, "TargetFieldType", () => F.Lookup<RulebookField>(this, "RulebookFields", "RulebookFieldId", __c => __c.RulebookFields, __r => F.Of(__r.RulebookFieldId), F.Of(this.TargetField), __r => F.Of(__r.FieldType)))); set { }
+            get => F.AsString(F.Memo(this, "TargetFieldType", () => F.Lookup<RulebookField>(this, "RulebookFields", "RulebookFieldId", __c => __c.RulebookFields, __r => F.Of(__r.RulebookFieldId), F.Of(this.TargetField), __r => F.Of(__r.FieldType), __r => F.Of(__r.RulebookFieldId)))); set { }
         }
 
         // Formula WritesDerivedField (rulebook: =AND({{TargetField}} <> "", {{TargetFieldType}} <> "raw", {{TargetFieldType}} <> "relationship"))
