@@ -72,8 +72,8 @@
     ],
     "data": [
       { "RuleId": "inverse", "Label": "Inverse", "Explanation": "A parent link also gives a child link between the same two people.", "IsEnabled": false, "SortOrder": 1, "IsAddition": false, "Name": "Inverse", "CountOfFirings": 0 },
-      { "RuleId": "symmetric", "Label": "Symmetric", "Explanation": "A friend link or a spouse link is true for both people.", "IsEnabled": false, "SortOrder": 2, "IsAddition": false, "Name": "Symmetric", "CountOfFirings": 0 },
-      { "RuleId": "chain", "Label": "Property chain", "Explanation": "A parent of a parent is a grandparent.", "IsEnabled": false, "SortOrder": 3, "IsAddition": false, "Name": "Property chain", "CountOfFirings": 0 },
+      { "RuleId": "symmetric", "Label": "Symmetric", "Explanation": "A friend link or a spouse link is true for both people.", "IsEnabled": false, "SortOrder": 3, "IsAddition": false, "Name": "Symmetric", "CountOfFirings": 0 },
+      { "RuleId": "chain", "Label": "Property chain", "Explanation": "A parent of a parent is a grandparent.", "IsEnabled": false, "SortOrder": 2, "IsAddition": false, "Name": "Property chain", "CountOfFirings": 0 },
       { "RuleId": "domain", "Label": "Domain and range", "Explanation": "An attends, has grade level or has role statement implies that its subject is a Person. The place attended is a School. This rule adds no role or grade value.", "IsEnabled": false, "SortOrder": 4, "IsAddition": false, "Name": "Domain and range", "CountOfFirings": 0 },
       { "RuleId": "disjoint", "Label": "Disjoint", "Explanation": "In this example, no person is both the parent and the spouse of the same person.", "IsEnabled": false, "SortOrder": 5, "IsAddition": false, "Name": "Disjoint", "CountOfFirings": 0 },
       { "RuleId": "subproperty", "Label": "Subproperty", "Explanation": "A parent is also an ancestor.", "IsEnabled": false, "SortOrder": 6, "IsAddition": true, "Name": "Subproperty", "CountOfFirings": 0 },
