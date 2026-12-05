@@ -111,8 +111,8 @@
       "RelativePath": "/app/public/rulespeak",
       "CommandLine": "rulebook-to-documentation -i ../../../effortless-rulebook/effortless-rulebook.json -p languages=all -p rulespeak=true",
       "IsDisabled": false,
-      "LastVersionUsed": "v2026.12.03.2313",
-      "LastUrl": "https://effortless-rulebook-to-documenta-v2026-12-03-2313-cmvbd4phczmeg.7pktzg2z971j0.cpln.app",
+      "LastVersionUsed": "v2026.12.04.1411",
+      "LastUrl": "https://effortless-rulebook-to-documenta-v2026-12-04-1411-cmvbd4phczmeg.7pktzg2z971j0.cpln.app",
       "Description": "Every rule in plain language, in 16 languages (documentation.html and documentation.<language>.md). The step keeps its name, which the canonical project shape looks for; it names rulebook-to-documentation itself, the tool rulebook-to-rulespeak forwards to. It writes inside the app's folder because the 28 MB page is not committed: a published stage has only what is committed and what the steps inside the app's folder make at publish, and from the project root the page was missing there (404, found 2026-12-02)."
     },
     {
@@ -121,8 +121,8 @@
       "RelativePath": "/explainer",
       "CommandLine": "rulebook-to-explainer-dag -i ../effortless-rulebook/effortless-rulebook.json -p languages=all",
       "IsDisabled": false,
-      "LastVersionUsed": "v2026.11.27.1439",
-      "LastUrl": "https://effortless-rulebook-to-explainer-v2026-11-27-1439-cmvbd4phczmeg.7pktzg2z971j0.cpln.app",
+      "LastVersionUsed": "v2026.12.04.1408",
+      "LastUrl": "https://effortless-rulebook-to-explainer-v2026-12-04-1408-cmvbd4phczmeg.7pktzg2z971j0.cpln.app",
       "Description": "Explainer: every derived value's rule and witness down to ground truth, in 16 languages."
     },
     {
@@ -169,7 +169,7 @@
       "RelativePath": "/concept-rulebook/rulespeak",
       "CommandLine": "rulebook-to-rulespeak -i ../talismans-southpark-ontology-concepts.json -p languages=all",
       "IsDisabled": false,
-      "LastVersionUsed": "v2026.12.02.0630",
+      "LastVersionUsed": "v2026.12.04.1414",
       "LastUrl": "https://effortless-rulebook-to-rulespeak-v2026-12-02-0630-cmvbd4phczmeg.7pktzg2z971j0.cpln.app",
       "Description": "The concept rulebook's own documentation: the same tool as rulebooktorulespeak, on the concept rulebook the concept-rulebook step just wrote. The concept form's tools panel links to it."
     },
@@ -179,7 +179,7 @@
       "RelativePath": "/concept-rulebook/explainer",
       "CommandLine": "rulebook-to-explainer-dag -i ../talismans-southpark-ontology-concepts.json -p languages=all",
       "IsDisabled": false,
-      "LastVersionUsed": "v2026.11.27.1439",
+      "LastVersionUsed": "v2026.12.04.1408",
       "LastUrl": "https://effortless-rulebook-to-explainer-v2026-11-27-1439-cmvbd4phczmeg.7pktzg2z971j0.cpln.app",
       "Description": "The concept rulebook's own explainer: the same tool as rulebooktoexplainerdag, on the concept rulebook. The concept form's tools panel links to it."
     },

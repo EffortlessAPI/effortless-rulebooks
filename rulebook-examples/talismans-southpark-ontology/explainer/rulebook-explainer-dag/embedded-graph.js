@@ -4345,7 +4345,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Statements",
         "field": "HoldsAfterRound1",
         "kind": "formula",
-        "rule": "A statement is considered to hold an after round1 if the IF of the OR of the is in effect and the count of firings in round1 is greater than 0 and true.",
+        "rule": "A statement is considered to hold an after round1 if at least one of the following holds: the in effect flag is set or the count of firings in round1 is greater than 0.",
         "mechanical": false,
         "refs": [
           {
@@ -4359,7 +4359,26 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "label": "count of firings in round1"
           }
         ],
-        "structure": null
+        "structure": {
+          "kind": "priority",
+          "headline": "A statement is considered to hold an after round1 if any of the following:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "any",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "the in effect flag is set"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "the count of firings in round1 is greater than 0"
+                }
+              ]
+            }
+          ]
+        }
       },
       "Statements.CountOfFiringsInRound2": {
         "table": "Statements",
@@ -4390,7 +4409,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Statements",
         "field": "HoldsAfterRound2",
         "kind": "formula",
-        "rule": "A statement is considered to hold an after round2 if the IF of the OR of the is in effect and the count of firings in round2 is greater than 0 and true.",
+        "rule": "A statement is considered to hold an after round2 if at least one of the following holds: the in effect flag is set or the count of firings in round2 is greater than 0.",
         "mechanical": false,
         "refs": [
           {
@@ -4404,7 +4423,26 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "label": "count of firings in round2"
           }
         ],
-        "structure": null
+        "structure": {
+          "kind": "priority",
+          "headline": "A statement is considered to hold an after round2 if any of the following:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "any",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "the in effect flag is set"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "the count of firings in round2 is greater than 0"
+                }
+              ]
+            }
+          ]
+        }
       },
       "Statements.CountOfFiringsInRound3": {
         "table": "Statements",
@@ -4435,7 +4473,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Statements",
         "field": "HoldsAfterRound3",
         "kind": "formula",
-        "rule": "A statement is considered to hold an after round3 if the IF of the OR of the is in effect and the count of firings in round3 is greater than 0 and true.",
+        "rule": "A statement is considered to hold an after round3 if at least one of the following holds: the in effect flag is set or the count of firings in round3 is greater than 0.",
         "mechanical": false,
         "refs": [
           {
@@ -4449,7 +4487,26 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "label": "count of firings in round3"
           }
         ],
-        "structure": null
+        "structure": {
+          "kind": "priority",
+          "headline": "A statement is considered to hold an after round3 if any of the following:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "any",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "the in effect flag is set"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "the count of firings in round3 is greater than 0"
+                }
+              ]
+            }
+          ]
+        }
       },
       "Statements.CountOfFiringsInRound4": {
         "table": "Statements",
@@ -4480,7 +4537,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Statements",
         "field": "HoldsAfterRound4",
         "kind": "formula",
-        "rule": "A statement is considered to hold an after round4 if the IF of the OR of the is in effect and the count of firings in round4 is greater than 0 and true.",
+        "rule": "A statement is considered to hold an after round4 if at least one of the following holds: the in effect flag is set or the count of firings in round4 is greater than 0.",
         "mechanical": false,
         "refs": [
           {
@@ -4494,7 +4551,26 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "label": "count of firings in round4"
           }
         ],
-        "structure": null
+        "structure": {
+          "kind": "priority",
+          "headline": "A statement is considered to hold an after round4 if any of the following:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "any",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "the in effect flag is set"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "the count of firings in round4 is greater than 0"
+                }
+              ]
+            }
+          ]
+        }
       },
       "Statements.CountOfFiringsInRound5": {
         "table": "Statements",
@@ -4525,7 +4601,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Statements",
         "field": "HoldsAfterRound5",
         "kind": "formula",
-        "rule": "A statement is considered to hold an after round5 if the IF of the OR of the is in effect and the count of firings in round5 is greater than 0 and true.",
+        "rule": "A statement is considered to hold an after round5 if at least one of the following holds: the in effect flag is set or the count of firings in round5 is greater than 0.",
         "mechanical": false,
         "refs": [
           {
@@ -4539,7 +4615,26 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "label": "count of firings in round5"
           }
         ],
-        "structure": null
+        "structure": {
+          "kind": "priority",
+          "headline": "A statement is considered to hold an after round5 if any of the following:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "any",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "the in effect flag is set"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "the count of firings in round5 is greater than 0"
+                }
+              ]
+            }
+          ]
+        }
       },
       "Statements.CountOfFiringsInRound6": {
         "table": "Statements",
@@ -4570,7 +4665,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Statements",
         "field": "Holds",
         "kind": "formula",
-        "rule": "A statement is considered to hold if the IF of the OR of the is in effect and the count of firings in round6 is greater than 0 and true.",
+        "rule": "A statement is considered to hold if at least one of the following holds: the in effect flag is set or the count of firings in round6 is greater than 0.",
         "mechanical": false,
         "refs": [
           {
@@ -4584,13 +4679,32 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "label": "count of firings in round6"
           }
         ],
-        "structure": null
+        "structure": {
+          "kind": "priority",
+          "headline": "A statement is considered to hold if any of the following:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "any",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "the in effect flag is set"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "the count of firings in round6 is greater than 0"
+                }
+              ]
+            }
+          ]
+        }
       },
       "Statements.IsConclusion": {
         "table": "Statements",
         "field": "IsConclusion",
         "kind": "formula",
-        "rule": "A statement is considered a conclusion if the IF of the AND of the holds and the in effect flag is not set and true.",
+        "rule": "A statement is considered a conclusion if all of the following hold: the holds flag is set and the in effect flag is not set.",
         "mechanical": false,
         "refs": [
           {
@@ -4604,7 +4718,26 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "label": "is in effect"
           }
         ],
-        "structure": null
+        "structure": {
+          "kind": "priority",
+          "headline": "A statement is considered a conclusion if all of the following:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "the holds flag is set"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "the in effect flag is not set"
+                }
+              ]
+            }
+          ]
+        }
       },
       "Statements.HoldsUnit": {
         "table": "Statements",
@@ -9783,7 +9916,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Statements",
         "field": "HoldsAfterRound1",
         "kind": "formula",
-        "rule": "يُعدّ سجل «statement» محققًا لشرط «holds after round1» إذا تحقق أنّ ناتج دالة «IF» مطبّقةً على ناتج دالة «OR» مطبّقةً على حقل «is in effect» وحقل «count of firings in round1» أكبر من 0 وصحيح.",
+        "rule": "يُعدّ سجل «statement» محققًا لشرط «holds after round1» إذا تحقق أنّ واحد على الأقل من الشروط الآتية متحقق: علامة «in effect» مفعّلة أو حقل «count of firings in round1» أكبر من 0.",
         "mechanical": false,
         "refs": [
           {
@@ -9797,7 +9930,26 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "label": "count of firings in round1"
           }
         ],
-        "structure": null,
+        "structure": {
+          "kind": "priority",
+          "headline": "يُعدّ سجل «statement» محققًا لشرط «holds after round1» إذا تحقق واحد على الأقل مما يلي:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "any",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "علامة «in effect» مفعّلة"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "حقل «count of firings in round1» أكبر من 0"
+                }
+              ]
+            }
+          ]
+        },
         "plain": "إذا تحقق أنّ is in effect أو count of firings in round1 أكبر من 0 فالناتج true()"
       },
       "Statements.CountOfFiringsInRound2": {
@@ -9830,7 +9982,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Statements",
         "field": "HoldsAfterRound2",
         "kind": "formula",
-        "rule": "يُعدّ سجل «statement» محققًا لشرط «holds after round2» إذا تحقق أنّ ناتج دالة «IF» مطبّقةً على ناتج دالة «OR» مطبّقةً على حقل «is in effect» وحقل «count of firings in round2» أكبر من 0 وصحيح.",
+        "rule": "يُعدّ سجل «statement» محققًا لشرط «holds after round2» إذا تحقق أنّ واحد على الأقل من الشروط الآتية متحقق: علامة «in effect» مفعّلة أو حقل «count of firings in round2» أكبر من 0.",
         "mechanical": false,
         "refs": [
           {
@@ -9844,7 +9996,26 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "label": "count of firings in round2"
           }
         ],
-        "structure": null,
+        "structure": {
+          "kind": "priority",
+          "headline": "يُعدّ سجل «statement» محققًا لشرط «holds after round2» إذا تحقق واحد على الأقل مما يلي:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "any",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "علامة «in effect» مفعّلة"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "حقل «count of firings in round2» أكبر من 0"
+                }
+              ]
+            }
+          ]
+        },
         "plain": "إذا تحقق أنّ is in effect أو count of firings in round2 أكبر من 0 فالناتج true()"
       },
       "Statements.CountOfFiringsInRound3": {
@@ -9877,7 +10048,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Statements",
         "field": "HoldsAfterRound3",
         "kind": "formula",
-        "rule": "يُعدّ سجل «statement» محققًا لشرط «holds after round3» إذا تحقق أنّ ناتج دالة «IF» مطبّقةً على ناتج دالة «OR» مطبّقةً على حقل «is in effect» وحقل «count of firings in round3» أكبر من 0 وصحيح.",
+        "rule": "يُعدّ سجل «statement» محققًا لشرط «holds after round3» إذا تحقق أنّ واحد على الأقل من الشروط الآتية متحقق: علامة «in effect» مفعّلة أو حقل «count of firings in round3» أكبر من 0.",
         "mechanical": false,
         "refs": [
           {
@@ -9891,7 +10062,26 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "label": "count of firings in round3"
           }
         ],
-        "structure": null,
+        "structure": {
+          "kind": "priority",
+          "headline": "يُعدّ سجل «statement» محققًا لشرط «holds after round3» إذا تحقق واحد على الأقل مما يلي:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "any",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "علامة «in effect» مفعّلة"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "حقل «count of firings in round3» أكبر من 0"
+                }
+              ]
+            }
+          ]
+        },
         "plain": "إذا تحقق أنّ is in effect أو count of firings in round3 أكبر من 0 فالناتج true()"
       },
       "Statements.CountOfFiringsInRound4": {
@@ -9924,7 +10114,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Statements",
         "field": "HoldsAfterRound4",
         "kind": "formula",
-        "rule": "يُعدّ سجل «statement» محققًا لشرط «holds after round4» إذا تحقق أنّ ناتج دالة «IF» مطبّقةً على ناتج دالة «OR» مطبّقةً على حقل «is in effect» وحقل «count of firings in round4» أكبر من 0 وصحيح.",
+        "rule": "يُعدّ سجل «statement» محققًا لشرط «holds after round4» إذا تحقق أنّ واحد على الأقل من الشروط الآتية متحقق: علامة «in effect» مفعّلة أو حقل «count of firings in round4» أكبر من 0.",
         "mechanical": false,
         "refs": [
           {
@@ -9938,7 +10128,26 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "label": "count of firings in round4"
           }
         ],
-        "structure": null,
+        "structure": {
+          "kind": "priority",
+          "headline": "يُعدّ سجل «statement» محققًا لشرط «holds after round4» إذا تحقق واحد على الأقل مما يلي:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "any",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "علامة «in effect» مفعّلة"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "حقل «count of firings in round4» أكبر من 0"
+                }
+              ]
+            }
+          ]
+        },
         "plain": "إذا تحقق أنّ is in effect أو count of firings in round4 أكبر من 0 فالناتج true()"
       },
       "Statements.CountOfFiringsInRound5": {
@@ -9971,7 +10180,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Statements",
         "field": "HoldsAfterRound5",
         "kind": "formula",
-        "rule": "يُعدّ سجل «statement» محققًا لشرط «holds after round5» إذا تحقق أنّ ناتج دالة «IF» مطبّقةً على ناتج دالة «OR» مطبّقةً على حقل «is in effect» وحقل «count of firings in round5» أكبر من 0 وصحيح.",
+        "rule": "يُعدّ سجل «statement» محققًا لشرط «holds after round5» إذا تحقق أنّ واحد على الأقل من الشروط الآتية متحقق: علامة «in effect» مفعّلة أو حقل «count of firings in round5» أكبر من 0.",
         "mechanical": false,
         "refs": [
           {
@@ -9985,7 +10194,26 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "label": "count of firings in round5"
           }
         ],
-        "structure": null,
+        "structure": {
+          "kind": "priority",
+          "headline": "يُعدّ سجل «statement» محققًا لشرط «holds after round5» إذا تحقق واحد على الأقل مما يلي:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "any",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "علامة «in effect» مفعّلة"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "حقل «count of firings in round5» أكبر من 0"
+                }
+              ]
+            }
+          ]
+        },
         "plain": "إذا تحقق أنّ is in effect أو count of firings in round5 أكبر من 0 فالناتج true()"
       },
       "Statements.CountOfFiringsInRound6": {
@@ -10018,7 +10246,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Statements",
         "field": "Holds",
         "kind": "formula",
-        "rule": "يُعدّ سجل «statement» محققًا لشرط «holds» إذا تحقق أنّ ناتج دالة «IF» مطبّقةً على ناتج دالة «OR» مطبّقةً على حقل «is in effect» وحقل «count of firings in round6» أكبر من 0 وصحيح.",
+        "rule": "يُعدّ سجل «statement» محققًا لشرط «holds» إذا تحقق أنّ واحد على الأقل من الشروط الآتية متحقق: علامة «in effect» مفعّلة أو حقل «count of firings in round6» أكبر من 0.",
         "mechanical": false,
         "refs": [
           {
@@ -10032,14 +10260,33 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "label": "count of firings in round6"
           }
         ],
-        "structure": null,
+        "structure": {
+          "kind": "priority",
+          "headline": "يُعدّ سجل «statement» محققًا لشرط «holds» إذا تحقق واحد على الأقل مما يلي:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "any",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "علامة «in effect» مفعّلة"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "حقل «count of firings in round6» أكبر من 0"
+                }
+              ]
+            }
+          ]
+        },
         "plain": "إذا تحقق أنّ is in effect أو count of firings in round6 أكبر من 0 فالناتج true()"
       },
       "Statements.IsConclusion": {
         "table": "Statements",
         "field": "IsConclusion",
         "kind": "formula",
-        "rule": "يُصنّف سجل «statement» على أنه «conclusion» إذا تحقق أنّ ناتج دالة «IF» مطبّقةً على ناتج دالة «AND» مطبّقةً على حقل «holds» وعلامة «in effect» غير مفعّلة وصحيح.",
+        "rule": "يُصنّف سجل «statement» على أنه «conclusion» إذا تحقق أنّ جميع الشروط الآتية متحققة: علامة «holds» مفعّلة وعلامة «in effect» غير مفعّلة.",
         "mechanical": false,
         "refs": [
           {
@@ -10053,7 +10300,26 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "label": "is in effect"
           }
         ],
-        "structure": null,
+        "structure": {
+          "kind": "priority",
+          "headline": "يُصنّف سجل «statement» على أنه «conclusion» إذا تحقق جميع ما يلي:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "علامة «holds» مفعّلة"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "علامة «in effect» غير مفعّلة"
+                }
+              ]
+            }
+          ]
+        },
         "plain": "إذا تحقق أنّ holds والشرط (is in effect) غير متحقق فالناتج true()"
       },
       "Statements.HoldsUnit": {
@@ -15334,7 +15600,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Statements",
         "field": "HoldsAfterRound1",
         "kind": "formula",
-        "rule": "Ein Statement gilt als After Round1 haltend, wenn der IF von der OR von der Is in Effect und der Count of Firings in Round1 größer ist als 0 und wahr.",
+        "rule": "Ein Statement gilt als After Round1 haltend, wenn mindestens eines des Folgenden gilt: das Kennzeichen „Is in Effect“ gesetzt ist oder der Count of Firings in Round1 größer ist als 0.",
         "mechanical": false,
         "refs": [
           {
@@ -15348,7 +15614,26 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "label": "count of firings in round1"
           }
         ],
-        "structure": null,
+        "structure": {
+          "kind": "priority",
+          "headline": "Ein Statement gilt als After Round1 haltend, wenn mindestens eines des Folgenden gilt:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "any",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "das Kennzeichen „Is in Effect“ gesetzt ist"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "der Count of Firings in Round1 größer ist als 0"
+                }
+              ]
+            }
+          ]
+        },
         "plain": "Wenn Is in Effect oder Count of Firings in Round1 größer als 0 ist, dann true()"
       },
       "Statements.CountOfFiringsInRound2": {
@@ -15381,7 +15666,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Statements",
         "field": "HoldsAfterRound2",
         "kind": "formula",
-        "rule": "Ein Statement gilt als After Round2 haltend, wenn der IF von der OR von der Is in Effect und der Count of Firings in Round2 größer ist als 0 und wahr.",
+        "rule": "Ein Statement gilt als After Round2 haltend, wenn mindestens eines des Folgenden gilt: das Kennzeichen „Is in Effect“ gesetzt ist oder der Count of Firings in Round2 größer ist als 0.",
         "mechanical": false,
         "refs": [
           {
@@ -15395,7 +15680,26 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "label": "count of firings in round2"
           }
         ],
-        "structure": null,
+        "structure": {
+          "kind": "priority",
+          "headline": "Ein Statement gilt als After Round2 haltend, wenn mindestens eines des Folgenden gilt:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "any",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "das Kennzeichen „Is in Effect“ gesetzt ist"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "der Count of Firings in Round2 größer ist als 0"
+                }
+              ]
+            }
+          ]
+        },
         "plain": "Wenn Is in Effect oder Count of Firings in Round2 größer als 0 ist, dann true()"
       },
       "Statements.CountOfFiringsInRound3": {
@@ -15428,7 +15732,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Statements",
         "field": "HoldsAfterRound3",
         "kind": "formula",
-        "rule": "Ein Statement gilt als After Round3 haltend, wenn der IF von der OR von der Is in Effect und der Count of Firings in Round3 größer ist als 0 und wahr.",
+        "rule": "Ein Statement gilt als After Round3 haltend, wenn mindestens eines des Folgenden gilt: das Kennzeichen „Is in Effect“ gesetzt ist oder der Count of Firings in Round3 größer ist als 0.",
         "mechanical": false,
         "refs": [
           {
@@ -15442,7 +15746,26 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "label": "count of firings in round3"
           }
         ],
-        "structure": null,
+        "structure": {
+          "kind": "priority",
+          "headline": "Ein Statement gilt als After Round3 haltend, wenn mindestens eines des Folgenden gilt:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "any",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "das Kennzeichen „Is in Effect“ gesetzt ist"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "der Count of Firings in Round3 größer ist als 0"
+                }
+              ]
+            }
+          ]
+        },
         "plain": "Wenn Is in Effect oder Count of Firings in Round3 größer als 0 ist, dann true()"
       },
       "Statements.CountOfFiringsInRound4": {
@@ -15475,7 +15798,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Statements",
         "field": "HoldsAfterRound4",
         "kind": "formula",
-        "rule": "Ein Statement gilt als After Round4 haltend, wenn der IF von der OR von der Is in Effect und der Count of Firings in Round4 größer ist als 0 und wahr.",
+        "rule": "Ein Statement gilt als After Round4 haltend, wenn mindestens eines des Folgenden gilt: das Kennzeichen „Is in Effect“ gesetzt ist oder der Count of Firings in Round4 größer ist als 0.",
         "mechanical": false,
         "refs": [
           {
@@ -15489,7 +15812,26 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "label": "count of firings in round4"
           }
         ],
-        "structure": null,
+        "structure": {
+          "kind": "priority",
+          "headline": "Ein Statement gilt als After Round4 haltend, wenn mindestens eines des Folgenden gilt:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "any",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "das Kennzeichen „Is in Effect“ gesetzt ist"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "der Count of Firings in Round4 größer ist als 0"
+                }
+              ]
+            }
+          ]
+        },
         "plain": "Wenn Is in Effect oder Count of Firings in Round4 größer als 0 ist, dann true()"
       },
       "Statements.CountOfFiringsInRound5": {
@@ -15522,7 +15864,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Statements",
         "field": "HoldsAfterRound5",
         "kind": "formula",
-        "rule": "Ein Statement gilt als After Round5 haltend, wenn der IF von der OR von der Is in Effect und der Count of Firings in Round5 größer ist als 0 und wahr.",
+        "rule": "Ein Statement gilt als After Round5 haltend, wenn mindestens eines des Folgenden gilt: das Kennzeichen „Is in Effect“ gesetzt ist oder der Count of Firings in Round5 größer ist als 0.",
         "mechanical": false,
         "refs": [
           {
@@ -15536,7 +15878,26 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "label": "count of firings in round5"
           }
         ],
-        "structure": null,
+        "structure": {
+          "kind": "priority",
+          "headline": "Ein Statement gilt als After Round5 haltend, wenn mindestens eines des Folgenden gilt:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "any",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "das Kennzeichen „Is in Effect“ gesetzt ist"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "der Count of Firings in Round5 größer ist als 0"
+                }
+              ]
+            }
+          ]
+        },
         "plain": "Wenn Is in Effect oder Count of Firings in Round5 größer als 0 ist, dann true()"
       },
       "Statements.CountOfFiringsInRound6": {
@@ -15569,7 +15930,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Statements",
         "field": "Holds",
         "kind": "formula",
-        "rule": "Ein Statement gilt als haltend, wenn der IF von der OR von der Is in Effect und der Count of Firings in Round6 größer ist als 0 und wahr.",
+        "rule": "Ein Statement gilt als haltend, wenn mindestens eines des Folgenden gilt: das Kennzeichen „Is in Effect“ gesetzt ist oder der Count of Firings in Round6 größer ist als 0.",
         "mechanical": false,
         "refs": [
           {
@@ -15583,14 +15944,33 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "label": "count of firings in round6"
           }
         ],
-        "structure": null,
+        "structure": {
+          "kind": "priority",
+          "headline": "Ein Statement gilt als haltend, wenn mindestens eines des Folgenden gilt:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "any",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "das Kennzeichen „Is in Effect“ gesetzt ist"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "der Count of Firings in Round6 größer ist als 0"
+                }
+              ]
+            }
+          ]
+        },
         "plain": "Wenn Is in Effect oder Count of Firings in Round6 größer als 0 ist, dann true()"
       },
       "Statements.IsConclusion": {
         "table": "Statements",
         "field": "IsConclusion",
         "kind": "formula",
-        "rule": "Ein Statement gilt als eine Conclusion, wenn der IF von der AND von der Holds und das Kennzeichen „Is in Effect“ nicht gesetzt ist und wahr.",
+        "rule": "Ein Statement gilt als eine Conclusion, wenn alles Folgende gilt: das Kennzeichen „Holds“ gesetzt ist und das Kennzeichen „Is in Effect“ nicht gesetzt ist.",
         "mechanical": false,
         "refs": [
           {
@@ -15604,7 +15984,26 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "label": "is in effect"
           }
         ],
-        "structure": null,
+        "structure": {
+          "kind": "priority",
+          "headline": "Ein Statement gilt als eine Conclusion, wenn alles Folgende gilt:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "das Kennzeichen „Holds“ gesetzt ist"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "das Kennzeichen „Is in Effect“ nicht gesetzt ist"
+                }
+              ]
+            }
+          ]
+        },
         "plain": "Wenn Holds und nicht Is in Effect, dann true()"
       },
       "Statements.HoldsUnit": {
@@ -20885,7 +21284,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Statements",
         "field": "HoldsAfterRound1",
         "kind": "formula",
-        "rule": "Un statement se considera que cumple: after round1 si el IF de el OR de el is in effect y el count of firings in round1 es mayor que 0 y verdadero.",
+        "rule": "Un statement se considera que cumple: after round1 si se cumple al menos una de las siguientes: el indicador «in effect» está activado o el count of firings in round1 es mayor que 0.",
         "mechanical": false,
         "refs": [
           {
@@ -20899,7 +21298,26 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "label": "count of firings in round1"
           }
         ],
-        "structure": null,
+        "structure": {
+          "kind": "priority",
+          "headline": "Un statement se considera que cumple: after round1 si se cumple al menos una de las siguientes:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "any",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "el indicador «in effect» está activado"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "el count of firings in round1 es mayor que 0"
+                }
+              ]
+            }
+          ]
+        },
         "plain": "Si is in effect o count of firings in round1 es mayor que 0, entonces true()"
       },
       "Statements.CountOfFiringsInRound2": {
@@ -20932,7 +21350,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Statements",
         "field": "HoldsAfterRound2",
         "kind": "formula",
-        "rule": "Un statement se considera que cumple: after round2 si el IF de el OR de el is in effect y el count of firings in round2 es mayor que 0 y verdadero.",
+        "rule": "Un statement se considera que cumple: after round2 si se cumple al menos una de las siguientes: el indicador «in effect» está activado o el count of firings in round2 es mayor que 0.",
         "mechanical": false,
         "refs": [
           {
@@ -20946,7 +21364,26 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "label": "count of firings in round2"
           }
         ],
-        "structure": null,
+        "structure": {
+          "kind": "priority",
+          "headline": "Un statement se considera que cumple: after round2 si se cumple al menos una de las siguientes:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "any",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "el indicador «in effect» está activado"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "el count of firings in round2 es mayor que 0"
+                }
+              ]
+            }
+          ]
+        },
         "plain": "Si is in effect o count of firings in round2 es mayor que 0, entonces true()"
       },
       "Statements.CountOfFiringsInRound3": {
@@ -20979,7 +21416,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Statements",
         "field": "HoldsAfterRound3",
         "kind": "formula",
-        "rule": "Un statement se considera que cumple: after round3 si el IF de el OR de el is in effect y el count of firings in round3 es mayor que 0 y verdadero.",
+        "rule": "Un statement se considera que cumple: after round3 si se cumple al menos una de las siguientes: el indicador «in effect» está activado o el count of firings in round3 es mayor que 0.",
         "mechanical": false,
         "refs": [
           {
@@ -20993,7 +21430,26 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "label": "count of firings in round3"
           }
         ],
-        "structure": null,
+        "structure": {
+          "kind": "priority",
+          "headline": "Un statement se considera que cumple: after round3 si se cumple al menos una de las siguientes:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "any",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "el indicador «in effect» está activado"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "el count of firings in round3 es mayor que 0"
+                }
+              ]
+            }
+          ]
+        },
         "plain": "Si is in effect o count of firings in round3 es mayor que 0, entonces true()"
       },
       "Statements.CountOfFiringsInRound4": {
@@ -21026,7 +21482,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Statements",
         "field": "HoldsAfterRound4",
         "kind": "formula",
-        "rule": "Un statement se considera que cumple: after round4 si el IF de el OR de el is in effect y el count of firings in round4 es mayor que 0 y verdadero.",
+        "rule": "Un statement se considera que cumple: after round4 si se cumple al menos una de las siguientes: el indicador «in effect» está activado o el count of firings in round4 es mayor que 0.",
         "mechanical": false,
         "refs": [
           {
@@ -21040,7 +21496,26 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "label": "count of firings in round4"
           }
         ],
-        "structure": null,
+        "structure": {
+          "kind": "priority",
+          "headline": "Un statement se considera que cumple: after round4 si se cumple al menos una de las siguientes:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "any",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "el indicador «in effect» está activado"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "el count of firings in round4 es mayor que 0"
+                }
+              ]
+            }
+          ]
+        },
         "plain": "Si is in effect o count of firings in round4 es mayor que 0, entonces true()"
       },
       "Statements.CountOfFiringsInRound5": {
@@ -21073,7 +21548,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Statements",
         "field": "HoldsAfterRound5",
         "kind": "formula",
-        "rule": "Un statement se considera que cumple: after round5 si el IF de el OR de el is in effect y el count of firings in round5 es mayor que 0 y verdadero.",
+        "rule": "Un statement se considera que cumple: after round5 si se cumple al menos una de las siguientes: el indicador «in effect» está activado o el count of firings in round5 es mayor que 0.",
         "mechanical": false,
         "refs": [
           {
@@ -21087,7 +21562,26 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "label": "count of firings in round5"
           }
         ],
-        "structure": null,
+        "structure": {
+          "kind": "priority",
+          "headline": "Un statement se considera que cumple: after round5 si se cumple al menos una de las siguientes:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "any",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "el indicador «in effect» está activado"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "el count of firings in round5 es mayor que 0"
+                }
+              ]
+            }
+          ]
+        },
         "plain": "Si is in effect o count of firings in round5 es mayor que 0, entonces true()"
       },
       "Statements.CountOfFiringsInRound6": {
@@ -21120,7 +21614,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Statements",
         "field": "Holds",
         "kind": "formula",
-        "rule": "Un statement se considera que cumple: si el IF de el OR de el is in effect y el count of firings in round6 es mayor que 0 y verdadero.",
+        "rule": "Un statement se considera que cumple: si se cumple al menos una de las siguientes: el indicador «in effect» está activado o el count of firings in round6 es mayor que 0.",
         "mechanical": false,
         "refs": [
           {
@@ -21134,14 +21628,33 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "label": "count of firings in round6"
           }
         ],
-        "structure": null,
+        "structure": {
+          "kind": "priority",
+          "headline": "Un statement se considera que cumple: si se cumple al menos una de las siguientes:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "any",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "el indicador «in effect» está activado"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "el count of firings in round6 es mayor que 0"
+                }
+              ]
+            }
+          ]
+        },
         "plain": "Si is in effect o count of firings in round6 es mayor que 0, entonces true()"
       },
       "Statements.IsConclusion": {
         "table": "Statements",
         "field": "IsConclusion",
         "kind": "formula",
-        "rule": "Un statement se considera un conclusion si el IF de el AND de el holds y el indicador «in effect» no está activado y verdadero.",
+        "rule": "Un statement se considera un conclusion si se cumple todo lo siguiente: el indicador «holds» está activado y el indicador «in effect» no está activado.",
         "mechanical": false,
         "refs": [
           {
@@ -21155,7 +21668,26 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "label": "is in effect"
           }
         ],
-        "structure": null,
+        "structure": {
+          "kind": "priority",
+          "headline": "Un statement se considera un conclusion si se cumple todo lo siguiente:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "el indicador «holds» está activado"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "el indicador «in effect» no está activado"
+                }
+              ]
+            }
+          ]
+        },
         "plain": "Si holds y no is in effect, entonces true()"
       },
       "Statements.HoldsUnit": {
@@ -26436,7 +26968,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Statements",
         "field": "HoldsAfterRound1",
         "kind": "formula",
-        "rule": "Un statement est considéré comme satisfaisant : after round1 si le IF de le OR de l'is in effect et le count of firings in round1 est supérieur à 0 et vrai.",
+        "rule": "Un statement est considéré comme satisfaisant : after round1 si au moins une des conditions suivantes est vraie : l'indicateur « in effect » est activé ou le count of firings in round1 est supérieur à 0.",
         "mechanical": false,
         "refs": [
           {
@@ -26450,7 +26982,26 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "label": "count of firings in round1"
           }
         ],
-        "structure": null,
+        "structure": {
+          "kind": "priority",
+          "headline": "Un statement est considéré comme satisfaisant : after round1 si au moins une des conditions suivantes est vraie :",
+          "cases": [],
+          "children": [
+            {
+              "kind": "any",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "l'indicateur « in effect » est activé"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "le count of firings in round1 est supérieur à 0"
+                }
+              ]
+            }
+          ]
+        },
         "plain": "Si is in effect ou count of firings in round1 est supérieur à 0, alors true()"
       },
       "Statements.CountOfFiringsInRound2": {
@@ -26483,7 +27034,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Statements",
         "field": "HoldsAfterRound2",
         "kind": "formula",
-        "rule": "Un statement est considéré comme satisfaisant : after round2 si le IF de le OR de l'is in effect et le count of firings in round2 est supérieur à 0 et vrai.",
+        "rule": "Un statement est considéré comme satisfaisant : after round2 si au moins une des conditions suivantes est vraie : l'indicateur « in effect » est activé ou le count of firings in round2 est supérieur à 0.",
         "mechanical": false,
         "refs": [
           {
@@ -26497,7 +27048,26 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "label": "count of firings in round2"
           }
         ],
-        "structure": null,
+        "structure": {
+          "kind": "priority",
+          "headline": "Un statement est considéré comme satisfaisant : after round2 si au moins une des conditions suivantes est vraie :",
+          "cases": [],
+          "children": [
+            {
+              "kind": "any",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "l'indicateur « in effect » est activé"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "le count of firings in round2 est supérieur à 0"
+                }
+              ]
+            }
+          ]
+        },
         "plain": "Si is in effect ou count of firings in round2 est supérieur à 0, alors true()"
       },
       "Statements.CountOfFiringsInRound3": {
@@ -26530,7 +27100,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Statements",
         "field": "HoldsAfterRound3",
         "kind": "formula",
-        "rule": "Un statement est considéré comme satisfaisant : after round3 si le IF de le OR de l'is in effect et le count of firings in round3 est supérieur à 0 et vrai.",
+        "rule": "Un statement est considéré comme satisfaisant : after round3 si au moins une des conditions suivantes est vraie : l'indicateur « in effect » est activé ou le count of firings in round3 est supérieur à 0.",
         "mechanical": false,
         "refs": [
           {
@@ -26544,7 +27114,26 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "label": "count of firings in round3"
           }
         ],
-        "structure": null,
+        "structure": {
+          "kind": "priority",
+          "headline": "Un statement est considéré comme satisfaisant : after round3 si au moins une des conditions suivantes est vraie :",
+          "cases": [],
+          "children": [
+            {
+              "kind": "any",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "l'indicateur « in effect » est activé"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "le count of firings in round3 est supérieur à 0"
+                }
+              ]
+            }
+          ]
+        },
         "plain": "Si is in effect ou count of firings in round3 est supérieur à 0, alors true()"
       },
       "Statements.CountOfFiringsInRound4": {
@@ -26577,7 +27166,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Statements",
         "field": "HoldsAfterRound4",
         "kind": "formula",
-        "rule": "Un statement est considéré comme satisfaisant : after round4 si le IF de le OR de l'is in effect et le count of firings in round4 est supérieur à 0 et vrai.",
+        "rule": "Un statement est considéré comme satisfaisant : after round4 si au moins une des conditions suivantes est vraie : l'indicateur « in effect » est activé ou le count of firings in round4 est supérieur à 0.",
         "mechanical": false,
         "refs": [
           {
@@ -26591,7 +27180,26 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "label": "count of firings in round4"
           }
         ],
-        "structure": null,
+        "structure": {
+          "kind": "priority",
+          "headline": "Un statement est considéré comme satisfaisant : after round4 si au moins une des conditions suivantes est vraie :",
+          "cases": [],
+          "children": [
+            {
+              "kind": "any",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "l'indicateur « in effect » est activé"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "le count of firings in round4 est supérieur à 0"
+                }
+              ]
+            }
+          ]
+        },
         "plain": "Si is in effect ou count of firings in round4 est supérieur à 0, alors true()"
       },
       "Statements.CountOfFiringsInRound5": {
@@ -26624,7 +27232,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Statements",
         "field": "HoldsAfterRound5",
         "kind": "formula",
-        "rule": "Un statement est considéré comme satisfaisant : after round5 si le IF de le OR de l'is in effect et le count of firings in round5 est supérieur à 0 et vrai.",
+        "rule": "Un statement est considéré comme satisfaisant : after round5 si au moins une des conditions suivantes est vraie : l'indicateur « in effect » est activé ou le count of firings in round5 est supérieur à 0.",
         "mechanical": false,
         "refs": [
           {
@@ -26638,7 +27246,26 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "label": "count of firings in round5"
           }
         ],
-        "structure": null,
+        "structure": {
+          "kind": "priority",
+          "headline": "Un statement est considéré comme satisfaisant : after round5 si au moins une des conditions suivantes est vraie :",
+          "cases": [],
+          "children": [
+            {
+              "kind": "any",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "l'indicateur « in effect » est activé"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "le count of firings in round5 est supérieur à 0"
+                }
+              ]
+            }
+          ]
+        },
         "plain": "Si is in effect ou count of firings in round5 est supérieur à 0, alors true()"
       },
       "Statements.CountOfFiringsInRound6": {
@@ -26671,7 +27298,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Statements",
         "field": "Holds",
         "kind": "formula",
-        "rule": "Un statement est considéré comme satisfaisant : si le IF de le OR de l'is in effect et le count of firings in round6 est supérieur à 0 et vrai.",
+        "rule": "Un statement est considéré comme satisfaisant : si au moins une des conditions suivantes est vraie : l'indicateur « in effect » est activé ou le count of firings in round6 est supérieur à 0.",
         "mechanical": false,
         "refs": [
           {
@@ -26685,14 +27312,33 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "label": "count of firings in round6"
           }
         ],
-        "structure": null,
+        "structure": {
+          "kind": "priority",
+          "headline": "Un statement est considéré comme satisfaisant : si au moins une des conditions suivantes est vraie :",
+          "cases": [],
+          "children": [
+            {
+              "kind": "any",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "l'indicateur « in effect » est activé"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "le count of firings in round6 est supérieur à 0"
+                }
+              ]
+            }
+          ]
+        },
         "plain": "Si is in effect ou count of firings in round6 est supérieur à 0, alors true()"
       },
       "Statements.IsConclusion": {
         "table": "Statements",
         "field": "IsConclusion",
         "kind": "formula",
-        "rule": "Un statement est considéré comme une conclusion si le IF de le AND de l'holds et l'indicateur « in effect » n'est pas activé et vrai.",
+        "rule": "Un statement est considéré comme une conclusion si tout ce qui suit est vrai : l'indicateur « holds » est activé et l'indicateur « in effect » n'est pas activé.",
         "mechanical": false,
         "refs": [
           {
@@ -26706,7 +27352,26 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "label": "is in effect"
           }
         ],
-        "structure": null,
+        "structure": {
+          "kind": "priority",
+          "headline": "Un statement est considéré comme une conclusion si tout ce qui suit est vrai :",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "l'indicateur « holds » est activé"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "l'indicateur « in effect » n'est pas activé"
+                }
+              ]
+            }
+          ]
+        },
         "plain": "Si holds et non is in effect, alors true()"
       },
       "Statements.HoldsUnit": {
@@ -31987,7 +32652,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Statements",
         "field": "HoldsAfterRound1",
         "kind": "formula",
-        "rule": "यदि is in effect और count of firings in round1 0 से अधिक है का OR और सत्य का IF, तो statement “after round1” की शर्त पूरी करने वाला माना जाता है।",
+        "rule": "यदि निम्नलिखित में से कम से कम एक सही है: “in effect” ध्वज लगा हुआ है या count of firings in round1 0 से अधिक है, तो statement “after round1” की शर्त पूरी करने वाला माना जाता है।",
         "mechanical": false,
         "refs": [
           {
@@ -32001,7 +32666,26 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "label": "count of firings in round1"
           }
         ],
-        "structure": null,
+        "structure": {
+          "kind": "priority",
+          "headline": "statement “after round1” की शर्त पूरी करने वाला माना जाता है, यदि निम्नलिखित में से कम से कम एक सही हो:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "any",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "“in effect” ध्वज लगा हुआ है"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "count of firings in round1 0 से अधिक है"
+                }
+              ]
+            }
+          ]
+        },
         "plain": "यदि is in effect या count of firings in round1 0 से अधिक है, तो true()"
       },
       "Statements.CountOfFiringsInRound2": {
@@ -32034,7 +32718,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Statements",
         "field": "HoldsAfterRound2",
         "kind": "formula",
-        "rule": "यदि is in effect और count of firings in round2 0 से अधिक है का OR और सत्य का IF, तो statement “after round2” की शर्त पूरी करने वाला माना जाता है।",
+        "rule": "यदि निम्नलिखित में से कम से कम एक सही है: “in effect” ध्वज लगा हुआ है या count of firings in round2 0 से अधिक है, तो statement “after round2” की शर्त पूरी करने वाला माना जाता है।",
         "mechanical": false,
         "refs": [
           {
@@ -32048,7 +32732,26 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "label": "count of firings in round2"
           }
         ],
-        "structure": null,
+        "structure": {
+          "kind": "priority",
+          "headline": "statement “after round2” की शर्त पूरी करने वाला माना जाता है, यदि निम्नलिखित में से कम से कम एक सही हो:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "any",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "“in effect” ध्वज लगा हुआ है"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "count of firings in round2 0 से अधिक है"
+                }
+              ]
+            }
+          ]
+        },
         "plain": "यदि is in effect या count of firings in round2 0 से अधिक है, तो true()"
       },
       "Statements.CountOfFiringsInRound3": {
@@ -32081,7 +32784,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Statements",
         "field": "HoldsAfterRound3",
         "kind": "formula",
-        "rule": "यदि is in effect और count of firings in round3 0 से अधिक है का OR और सत्य का IF, तो statement “after round3” की शर्त पूरी करने वाला माना जाता है।",
+        "rule": "यदि निम्नलिखित में से कम से कम एक सही है: “in effect” ध्वज लगा हुआ है या count of firings in round3 0 से अधिक है, तो statement “after round3” की शर्त पूरी करने वाला माना जाता है।",
         "mechanical": false,
         "refs": [
           {
@@ -32095,7 +32798,26 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "label": "count of firings in round3"
           }
         ],
-        "structure": null,
+        "structure": {
+          "kind": "priority",
+          "headline": "statement “after round3” की शर्त पूरी करने वाला माना जाता है, यदि निम्नलिखित में से कम से कम एक सही हो:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "any",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "“in effect” ध्वज लगा हुआ है"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "count of firings in round3 0 से अधिक है"
+                }
+              ]
+            }
+          ]
+        },
         "plain": "यदि is in effect या count of firings in round3 0 से अधिक है, तो true()"
       },
       "Statements.CountOfFiringsInRound4": {
@@ -32128,7 +32850,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Statements",
         "field": "HoldsAfterRound4",
         "kind": "formula",
-        "rule": "यदि is in effect और count of firings in round4 0 से अधिक है का OR और सत्य का IF, तो statement “after round4” की शर्त पूरी करने वाला माना जाता है।",
+        "rule": "यदि निम्नलिखित में से कम से कम एक सही है: “in effect” ध्वज लगा हुआ है या count of firings in round4 0 से अधिक है, तो statement “after round4” की शर्त पूरी करने वाला माना जाता है।",
         "mechanical": false,
         "refs": [
           {
@@ -32142,7 +32864,26 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "label": "count of firings in round4"
           }
         ],
-        "structure": null,
+        "structure": {
+          "kind": "priority",
+          "headline": "statement “after round4” की शर्त पूरी करने वाला माना जाता है, यदि निम्नलिखित में से कम से कम एक सही हो:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "any",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "“in effect” ध्वज लगा हुआ है"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "count of firings in round4 0 से अधिक है"
+                }
+              ]
+            }
+          ]
+        },
         "plain": "यदि is in effect या count of firings in round4 0 से अधिक है, तो true()"
       },
       "Statements.CountOfFiringsInRound5": {
@@ -32175,7 +32916,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Statements",
         "field": "HoldsAfterRound5",
         "kind": "formula",
-        "rule": "यदि is in effect और count of firings in round5 0 से अधिक है का OR और सत्य का IF, तो statement “after round5” की शर्त पूरी करने वाला माना जाता है।",
+        "rule": "यदि निम्नलिखित में से कम से कम एक सही है: “in effect” ध्वज लगा हुआ है या count of firings in round5 0 से अधिक है, तो statement “after round5” की शर्त पूरी करने वाला माना जाता है।",
         "mechanical": false,
         "refs": [
           {
@@ -32189,7 +32930,26 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "label": "count of firings in round5"
           }
         ],
-        "structure": null,
+        "structure": {
+          "kind": "priority",
+          "headline": "statement “after round5” की शर्त पूरी करने वाला माना जाता है, यदि निम्नलिखित में से कम से कम एक सही हो:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "any",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "“in effect” ध्वज लगा हुआ है"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "count of firings in round5 0 से अधिक है"
+                }
+              ]
+            }
+          ]
+        },
         "plain": "यदि is in effect या count of firings in round5 0 से अधिक है, तो true()"
       },
       "Statements.CountOfFiringsInRound6": {
@@ -32222,7 +32982,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Statements",
         "field": "Holds",
         "kind": "formula",
-        "rule": "यदि is in effect और count of firings in round6 0 से अधिक है का OR और सत्य का IF, तो statement “” की शर्त पूरी करने वाला माना जाता है।",
+        "rule": "यदि निम्नलिखित में से कम से कम एक सही है: “in effect” ध्वज लगा हुआ है या count of firings in round6 0 से अधिक है, तो statement “” की शर्त पूरी करने वाला माना जाता है।",
         "mechanical": false,
         "refs": [
           {
@@ -32236,14 +32996,33 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "label": "count of firings in round6"
           }
         ],
-        "structure": null,
+        "structure": {
+          "kind": "priority",
+          "headline": "statement “” की शर्त पूरी करने वाला माना जाता है, यदि निम्नलिखित में से कम से कम एक सही हो:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "any",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "“in effect” ध्वज लगा हुआ है"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "count of firings in round6 0 से अधिक है"
+                }
+              ]
+            }
+          ]
+        },
         "plain": "यदि is in effect या count of firings in round6 0 से अधिक है, तो true()"
       },
       "Statements.IsConclusion": {
         "table": "Statements",
         "field": "IsConclusion",
         "kind": "formula",
-        "rule": "यदि holds और “in effect” ध्वज लगा हुआ नहीं है का AND और सत्य का IF, तो statement “conclusion” माना जाता है।",
+        "rule": "यदि निम्नलिखित सभी सही हैं: “holds” ध्वज लगा हुआ है और “in effect” ध्वज लगा हुआ नहीं है, तो statement “conclusion” माना जाता है।",
         "mechanical": false,
         "refs": [
           {
@@ -32257,7 +33036,26 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "label": "is in effect"
           }
         ],
-        "structure": null,
+        "structure": {
+          "kind": "priority",
+          "headline": "statement “conclusion” माना जाता है, यदि निम्नलिखित सभी सही हों:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "“holds” ध्वज लगा हुआ है"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "“in effect” ध्वज लगा हुआ नहीं है"
+                }
+              ]
+            }
+          ]
+        },
         "plain": "यदि holds और is in effect नहीं, तो true()"
       },
       "Statements.HoldsUnit": {
@@ -37538,7 +38336,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Statements",
         "field": "HoldsAfterRound1",
         "kind": "formula",
-        "rule": "Setiap statement dianggap memenuhi kondisi “holds after round1” jika hasil fungsi IF atas hasil fungsi OR atas is in effect dan count of firings in round1 lebih dari 0 dan benar.",
+        "rule": "Setiap statement dianggap memenuhi kondisi “holds after round1” jika paling sedikit satu dari kondisi berikut terpenuhi: penanda “in effect” aktif atau count of firings in round1 lebih dari 0.",
         "mechanical": false,
         "refs": [
           {
@@ -37552,7 +38350,26 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "label": "count of firings in round1"
           }
         ],
-        "structure": null,
+        "structure": {
+          "kind": "priority",
+          "headline": "Setiap statement dianggap memenuhi kondisi “holds after round1” jika paling sedikit satu kondisi berikut terpenuhi:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "any",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "penanda “in effect” aktif"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "count of firings in round1 lebih dari 0"
+                }
+              ]
+            }
+          ]
+        },
         "plain": "Jika is in effect atau count of firings in round1 lebih dari 0 maka true()"
       },
       "Statements.CountOfFiringsInRound2": {
@@ -37585,7 +38402,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Statements",
         "field": "HoldsAfterRound2",
         "kind": "formula",
-        "rule": "Setiap statement dianggap memenuhi kondisi “holds after round2” jika hasil fungsi IF atas hasil fungsi OR atas is in effect dan count of firings in round2 lebih dari 0 dan benar.",
+        "rule": "Setiap statement dianggap memenuhi kondisi “holds after round2” jika paling sedikit satu dari kondisi berikut terpenuhi: penanda “in effect” aktif atau count of firings in round2 lebih dari 0.",
         "mechanical": false,
         "refs": [
           {
@@ -37599,7 +38416,26 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "label": "count of firings in round2"
           }
         ],
-        "structure": null,
+        "structure": {
+          "kind": "priority",
+          "headline": "Setiap statement dianggap memenuhi kondisi “holds after round2” jika paling sedikit satu kondisi berikut terpenuhi:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "any",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "penanda “in effect” aktif"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "count of firings in round2 lebih dari 0"
+                }
+              ]
+            }
+          ]
+        },
         "plain": "Jika is in effect atau count of firings in round2 lebih dari 0 maka true()"
       },
       "Statements.CountOfFiringsInRound3": {
@@ -37632,7 +38468,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Statements",
         "field": "HoldsAfterRound3",
         "kind": "formula",
-        "rule": "Setiap statement dianggap memenuhi kondisi “holds after round3” jika hasil fungsi IF atas hasil fungsi OR atas is in effect dan count of firings in round3 lebih dari 0 dan benar.",
+        "rule": "Setiap statement dianggap memenuhi kondisi “holds after round3” jika paling sedikit satu dari kondisi berikut terpenuhi: penanda “in effect” aktif atau count of firings in round3 lebih dari 0.",
         "mechanical": false,
         "refs": [
           {
@@ -37646,7 +38482,26 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "label": "count of firings in round3"
           }
         ],
-        "structure": null,
+        "structure": {
+          "kind": "priority",
+          "headline": "Setiap statement dianggap memenuhi kondisi “holds after round3” jika paling sedikit satu kondisi berikut terpenuhi:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "any",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "penanda “in effect” aktif"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "count of firings in round3 lebih dari 0"
+                }
+              ]
+            }
+          ]
+        },
         "plain": "Jika is in effect atau count of firings in round3 lebih dari 0 maka true()"
       },
       "Statements.CountOfFiringsInRound4": {
@@ -37679,7 +38534,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Statements",
         "field": "HoldsAfterRound4",
         "kind": "formula",
-        "rule": "Setiap statement dianggap memenuhi kondisi “holds after round4” jika hasil fungsi IF atas hasil fungsi OR atas is in effect dan count of firings in round4 lebih dari 0 dan benar.",
+        "rule": "Setiap statement dianggap memenuhi kondisi “holds after round4” jika paling sedikit satu dari kondisi berikut terpenuhi: penanda “in effect” aktif atau count of firings in round4 lebih dari 0.",
         "mechanical": false,
         "refs": [
           {
@@ -37693,7 +38548,26 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "label": "count of firings in round4"
           }
         ],
-        "structure": null,
+        "structure": {
+          "kind": "priority",
+          "headline": "Setiap statement dianggap memenuhi kondisi “holds after round4” jika paling sedikit satu kondisi berikut terpenuhi:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "any",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "penanda “in effect” aktif"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "count of firings in round4 lebih dari 0"
+                }
+              ]
+            }
+          ]
+        },
         "plain": "Jika is in effect atau count of firings in round4 lebih dari 0 maka true()"
       },
       "Statements.CountOfFiringsInRound5": {
@@ -37726,7 +38600,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Statements",
         "field": "HoldsAfterRound5",
         "kind": "formula",
-        "rule": "Setiap statement dianggap memenuhi kondisi “holds after round5” jika hasil fungsi IF atas hasil fungsi OR atas is in effect dan count of firings in round5 lebih dari 0 dan benar.",
+        "rule": "Setiap statement dianggap memenuhi kondisi “holds after round5” jika paling sedikit satu dari kondisi berikut terpenuhi: penanda “in effect” aktif atau count of firings in round5 lebih dari 0.",
         "mechanical": false,
         "refs": [
           {
@@ -37740,7 +38614,26 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "label": "count of firings in round5"
           }
         ],
-        "structure": null,
+        "structure": {
+          "kind": "priority",
+          "headline": "Setiap statement dianggap memenuhi kondisi “holds after round5” jika paling sedikit satu kondisi berikut terpenuhi:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "any",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "penanda “in effect” aktif"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "count of firings in round5 lebih dari 0"
+                }
+              ]
+            }
+          ]
+        },
         "plain": "Jika is in effect atau count of firings in round5 lebih dari 0 maka true()"
       },
       "Statements.CountOfFiringsInRound6": {
@@ -37773,7 +38666,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Statements",
         "field": "Holds",
         "kind": "formula",
-        "rule": "Setiap statement dianggap memenuhi kondisi “holds” jika hasil fungsi IF atas hasil fungsi OR atas is in effect dan count of firings in round6 lebih dari 0 dan benar.",
+        "rule": "Setiap statement dianggap memenuhi kondisi “holds” jika paling sedikit satu dari kondisi berikut terpenuhi: penanda “in effect” aktif atau count of firings in round6 lebih dari 0.",
         "mechanical": false,
         "refs": [
           {
@@ -37787,14 +38680,33 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "label": "count of firings in round6"
           }
         ],
-        "structure": null,
+        "structure": {
+          "kind": "priority",
+          "headline": "Setiap statement dianggap memenuhi kondisi “holds” jika paling sedikit satu kondisi berikut terpenuhi:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "any",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "penanda “in effect” aktif"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "count of firings in round6 lebih dari 0"
+                }
+              ]
+            }
+          ]
+        },
         "plain": "Jika is in effect atau count of firings in round6 lebih dari 0 maka true()"
       },
       "Statements.IsConclusion": {
         "table": "Statements",
         "field": "IsConclusion",
         "kind": "formula",
-        "rule": "Setiap statement dianggap “conclusion” jika hasil fungsi IF atas hasil fungsi AND atas holds dan penanda “in effect” tidak aktif dan benar.",
+        "rule": "Setiap statement dianggap “conclusion” jika semua kondisi berikut terpenuhi: penanda “holds” aktif dan penanda “in effect” tidak aktif.",
         "mechanical": false,
         "refs": [
           {
@@ -37808,7 +38720,26 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "label": "is in effect"
           }
         ],
-        "structure": null,
+        "structure": {
+          "kind": "priority",
+          "headline": "Setiap statement dianggap “conclusion” jika semua kondisi berikut terpenuhi:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "penanda “holds” aktif"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "penanda “in effect” tidak aktif"
+                }
+              ]
+            }
+          ]
+        },
         "plain": "Jika holds dan tidak benar bahwa is in effect maka true()"
       },
       "Statements.HoldsUnit": {
@@ -43089,7 +44020,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Statements",
         "field": "HoldsAfterRound1",
         "kind": "formula",
-        "rule": "Un statement è considerato come soddisfacente: after round1 se il IF di il OR di l'is in effect e il count of firings in round1 è maggiore di 0 e vero.",
+        "rule": "Un statement è considerato come soddisfacente: after round1 se vale almeno una delle seguenti: l'indicatore “in effect” è attivo o il count of firings in round1 è maggiore di 0.",
         "mechanical": false,
         "refs": [
           {
@@ -43103,7 +44034,26 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "label": "count of firings in round1"
           }
         ],
-        "structure": null,
+        "structure": {
+          "kind": "priority",
+          "headline": "Un statement è considerato come soddisfacente: after round1 se vale almeno una delle seguenti:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "any",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "l'indicatore “in effect” è attivo"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "il count of firings in round1 è maggiore di 0"
+                }
+              ]
+            }
+          ]
+        },
         "plain": "Se is in effect o count of firings in round1 è maggiore di 0, allora true()"
       },
       "Statements.CountOfFiringsInRound2": {
@@ -43136,7 +44086,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Statements",
         "field": "HoldsAfterRound2",
         "kind": "formula",
-        "rule": "Un statement è considerato come soddisfacente: after round2 se il IF di il OR di l'is in effect e il count of firings in round2 è maggiore di 0 e vero.",
+        "rule": "Un statement è considerato come soddisfacente: after round2 se vale almeno una delle seguenti: l'indicatore “in effect” è attivo o il count of firings in round2 è maggiore di 0.",
         "mechanical": false,
         "refs": [
           {
@@ -43150,7 +44100,26 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "label": "count of firings in round2"
           }
         ],
-        "structure": null,
+        "structure": {
+          "kind": "priority",
+          "headline": "Un statement è considerato come soddisfacente: after round2 se vale almeno una delle seguenti:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "any",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "l'indicatore “in effect” è attivo"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "il count of firings in round2 è maggiore di 0"
+                }
+              ]
+            }
+          ]
+        },
         "plain": "Se is in effect o count of firings in round2 è maggiore di 0, allora true()"
       },
       "Statements.CountOfFiringsInRound3": {
@@ -43183,7 +44152,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Statements",
         "field": "HoldsAfterRound3",
         "kind": "formula",
-        "rule": "Un statement è considerato come soddisfacente: after round3 se il IF di il OR di l'is in effect e il count of firings in round3 è maggiore di 0 e vero.",
+        "rule": "Un statement è considerato come soddisfacente: after round3 se vale almeno una delle seguenti: l'indicatore “in effect” è attivo o il count of firings in round3 è maggiore di 0.",
         "mechanical": false,
         "refs": [
           {
@@ -43197,7 +44166,26 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "label": "count of firings in round3"
           }
         ],
-        "structure": null,
+        "structure": {
+          "kind": "priority",
+          "headline": "Un statement è considerato come soddisfacente: after round3 se vale almeno una delle seguenti:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "any",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "l'indicatore “in effect” è attivo"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "il count of firings in round3 è maggiore di 0"
+                }
+              ]
+            }
+          ]
+        },
         "plain": "Se is in effect o count of firings in round3 è maggiore di 0, allora true()"
       },
       "Statements.CountOfFiringsInRound4": {
@@ -43230,7 +44218,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Statements",
         "field": "HoldsAfterRound4",
         "kind": "formula",
-        "rule": "Un statement è considerato come soddisfacente: after round4 se il IF di il OR di l'is in effect e il count of firings in round4 è maggiore di 0 e vero.",
+        "rule": "Un statement è considerato come soddisfacente: after round4 se vale almeno una delle seguenti: l'indicatore “in effect” è attivo o il count of firings in round4 è maggiore di 0.",
         "mechanical": false,
         "refs": [
           {
@@ -43244,7 +44232,26 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "label": "count of firings in round4"
           }
         ],
-        "structure": null,
+        "structure": {
+          "kind": "priority",
+          "headline": "Un statement è considerato come soddisfacente: after round4 se vale almeno una delle seguenti:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "any",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "l'indicatore “in effect” è attivo"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "il count of firings in round4 è maggiore di 0"
+                }
+              ]
+            }
+          ]
+        },
         "plain": "Se is in effect o count of firings in round4 è maggiore di 0, allora true()"
       },
       "Statements.CountOfFiringsInRound5": {
@@ -43277,7 +44284,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Statements",
         "field": "HoldsAfterRound5",
         "kind": "formula",
-        "rule": "Un statement è considerato come soddisfacente: after round5 se il IF di il OR di l'is in effect e il count of firings in round5 è maggiore di 0 e vero.",
+        "rule": "Un statement è considerato come soddisfacente: after round5 se vale almeno una delle seguenti: l'indicatore “in effect” è attivo o il count of firings in round5 è maggiore di 0.",
         "mechanical": false,
         "refs": [
           {
@@ -43291,7 +44298,26 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "label": "count of firings in round5"
           }
         ],
-        "structure": null,
+        "structure": {
+          "kind": "priority",
+          "headline": "Un statement è considerato come soddisfacente: after round5 se vale almeno una delle seguenti:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "any",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "l'indicatore “in effect” è attivo"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "il count of firings in round5 è maggiore di 0"
+                }
+              ]
+            }
+          ]
+        },
         "plain": "Se is in effect o count of firings in round5 è maggiore di 0, allora true()"
       },
       "Statements.CountOfFiringsInRound6": {
@@ -43324,7 +44350,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Statements",
         "field": "Holds",
         "kind": "formula",
-        "rule": "Un statement è considerato come soddisfacente: se il IF di il OR di l'is in effect e il count of firings in round6 è maggiore di 0 e vero.",
+        "rule": "Un statement è considerato come soddisfacente: se vale almeno una delle seguenti: l'indicatore “in effect” è attivo o il count of firings in round6 è maggiore di 0.",
         "mechanical": false,
         "refs": [
           {
@@ -43338,14 +44364,33 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "label": "count of firings in round6"
           }
         ],
-        "structure": null,
+        "structure": {
+          "kind": "priority",
+          "headline": "Un statement è considerato come soddisfacente: se vale almeno una delle seguenti:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "any",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "l'indicatore “in effect” è attivo"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "il count of firings in round6 è maggiore di 0"
+                }
+              ]
+            }
+          ]
+        },
         "plain": "Se is in effect o count of firings in round6 è maggiore di 0, allora true()"
       },
       "Statements.IsConclusion": {
         "table": "Statements",
         "field": "IsConclusion",
         "kind": "formula",
-        "rule": "Un statement è considerato un conclusion se il IF di il AND di il holds e l'indicatore “in effect” non è attivo e vero.",
+        "rule": "Un statement è considerato un conclusion se vale tutto quanto segue: l'indicatore “holds” è attivo e l'indicatore “in effect” non è attivo.",
         "mechanical": false,
         "refs": [
           {
@@ -43359,7 +44404,26 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "label": "is in effect"
           }
         ],
-        "structure": null,
+        "structure": {
+          "kind": "priority",
+          "headline": "Un statement è considerato un conclusion se vale tutto quanto segue:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "l'indicatore “holds” è attivo"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "l'indicatore “in effect” non è attivo"
+                }
+              ]
+            }
+          ]
+        },
         "plain": "Se holds e non is in effect, allora true()"
       },
       "Statements.HoldsUnit": {
@@ -48640,7 +49704,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Statements",
         "field": "HoldsAfterRound1",
         "kind": "formula",
-        "rule": "is in effectおよびcount of firings in round1 が 0 より大きい の ORおよび真 の IF場合、statementは「After Round1」を満たすと見なされます。",
+        "rule": "次のいずれかが成り立つ: フラグ「in effect」が設定されているまたはcount of firings in round1 が 0 より大きい場合、statementは「After Round1」を満たすと見なされます。",
         "mechanical": false,
         "refs": [
           {
@@ -48654,7 +49718,26 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "label": "count of firings in round1"
           }
         ],
-        "structure": null,
+        "structure": {
+          "kind": "priority",
+          "headline": "次のいずれかが成り立つ場合、statementは「After Round1」を満たすと見なされます:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "any",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "フラグ「in effect」が設定されている"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "count of firings in round1 が 0 より大きい"
+                }
+              ]
+            }
+          ]
+        },
         "plain": "Is in effectまたはcount of firings in round1 が 0 より大きいなら true()"
       },
       "Statements.CountOfFiringsInRound2": {
@@ -48687,7 +49770,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Statements",
         "field": "HoldsAfterRound2",
         "kind": "formula",
-        "rule": "is in effectおよびcount of firings in round2 が 0 より大きい の ORおよび真 の IF場合、statementは「After Round2」を満たすと見なされます。",
+        "rule": "次のいずれかが成り立つ: フラグ「in effect」が設定されているまたはcount of firings in round2 が 0 より大きい場合、statementは「After Round2」を満たすと見なされます。",
         "mechanical": false,
         "refs": [
           {
@@ -48701,7 +49784,26 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "label": "count of firings in round2"
           }
         ],
-        "structure": null,
+        "structure": {
+          "kind": "priority",
+          "headline": "次のいずれかが成り立つ場合、statementは「After Round2」を満たすと見なされます:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "any",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "フラグ「in effect」が設定されている"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "count of firings in round2 が 0 より大きい"
+                }
+              ]
+            }
+          ]
+        },
         "plain": "Is in effectまたはcount of firings in round2 が 0 より大きいなら true()"
       },
       "Statements.CountOfFiringsInRound3": {
@@ -48734,7 +49836,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Statements",
         "field": "HoldsAfterRound3",
         "kind": "formula",
-        "rule": "is in effectおよびcount of firings in round3 が 0 より大きい の ORおよび真 の IF場合、statementは「After Round3」を満たすと見なされます。",
+        "rule": "次のいずれかが成り立つ: フラグ「in effect」が設定されているまたはcount of firings in round3 が 0 より大きい場合、statementは「After Round3」を満たすと見なされます。",
         "mechanical": false,
         "refs": [
           {
@@ -48748,7 +49850,26 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "label": "count of firings in round3"
           }
         ],
-        "structure": null,
+        "structure": {
+          "kind": "priority",
+          "headline": "次のいずれかが成り立つ場合、statementは「After Round3」を満たすと見なされます:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "any",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "フラグ「in effect」が設定されている"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "count of firings in round3 が 0 より大きい"
+                }
+              ]
+            }
+          ]
+        },
         "plain": "Is in effectまたはcount of firings in round3 が 0 より大きいなら true()"
       },
       "Statements.CountOfFiringsInRound4": {
@@ -48781,7 +49902,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Statements",
         "field": "HoldsAfterRound4",
         "kind": "formula",
-        "rule": "is in effectおよびcount of firings in round4 が 0 より大きい の ORおよび真 の IF場合、statementは「After Round4」を満たすと見なされます。",
+        "rule": "次のいずれかが成り立つ: フラグ「in effect」が設定されているまたはcount of firings in round4 が 0 より大きい場合、statementは「After Round4」を満たすと見なされます。",
         "mechanical": false,
         "refs": [
           {
@@ -48795,7 +49916,26 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "label": "count of firings in round4"
           }
         ],
-        "structure": null,
+        "structure": {
+          "kind": "priority",
+          "headline": "次のいずれかが成り立つ場合、statementは「After Round4」を満たすと見なされます:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "any",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "フラグ「in effect」が設定されている"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "count of firings in round4 が 0 より大きい"
+                }
+              ]
+            }
+          ]
+        },
         "plain": "Is in effectまたはcount of firings in round4 が 0 より大きいなら true()"
       },
       "Statements.CountOfFiringsInRound5": {
@@ -48828,7 +49968,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Statements",
         "field": "HoldsAfterRound5",
         "kind": "formula",
-        "rule": "is in effectおよびcount of firings in round5 が 0 より大きい の ORおよび真 の IF場合、statementは「After Round5」を満たすと見なされます。",
+        "rule": "次のいずれかが成り立つ: フラグ「in effect」が設定されているまたはcount of firings in round5 が 0 より大きい場合、statementは「After Round5」を満たすと見なされます。",
         "mechanical": false,
         "refs": [
           {
@@ -48842,7 +49982,26 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "label": "count of firings in round5"
           }
         ],
-        "structure": null,
+        "structure": {
+          "kind": "priority",
+          "headline": "次のいずれかが成り立つ場合、statementは「After Round5」を満たすと見なされます:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "any",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "フラグ「in effect」が設定されている"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "count of firings in round5 が 0 より大きい"
+                }
+              ]
+            }
+          ]
+        },
         "plain": "Is in effectまたはcount of firings in round5 が 0 より大きいなら true()"
       },
       "Statements.CountOfFiringsInRound6": {
@@ -48875,7 +50034,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Statements",
         "field": "Holds",
         "kind": "formula",
-        "rule": "is in effectおよびcount of firings in round6 が 0 より大きい の ORおよび真 の IF場合、statementは「」を満たすと見なされます。",
+        "rule": "次のいずれかが成り立つ: フラグ「in effect」が設定されているまたはcount of firings in round6 が 0 より大きい場合、statementは「」を満たすと見なされます。",
         "mechanical": false,
         "refs": [
           {
@@ -48889,14 +50048,33 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "label": "count of firings in round6"
           }
         ],
-        "structure": null,
+        "structure": {
+          "kind": "priority",
+          "headline": "次のいずれかが成り立つ場合、statementは「」を満たすと見なされます:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "any",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "フラグ「in effect」が設定されている"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "count of firings in round6 が 0 より大きい"
+                }
+              ]
+            }
+          ]
+        },
         "plain": "Is in effectまたはcount of firings in round6 が 0 より大きいなら true()"
       },
       "Statements.IsConclusion": {
         "table": "Statements",
         "field": "IsConclusion",
         "kind": "formula",
-        "rule": "holdsおよびフラグ「in effect」が設定されていない の ANDおよび真 の IF場合、statementは「Conclusion」と見なされます。",
+        "rule": "次のすべてが成り立つ: フラグ「holds」が設定されているおよびフラグ「in effect」が設定されていない場合、statementは「Conclusion」と見なされます。",
         "mechanical": false,
         "refs": [
           {
@@ -48910,7 +50088,26 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "label": "is in effect"
           }
         ],
-        "structure": null,
+        "structure": {
+          "kind": "priority",
+          "headline": "次のすべてが成り立つ場合、statementは「Conclusion」と見なされます:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "フラグ「holds」が設定されている"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "フラグ「in effect」が設定されていない"
+                }
+              ]
+            }
+          ]
+        },
         "plain": "Holdsおよびis in effect でないなら true()"
       },
       "Statements.HoldsUnit": {
@@ -54191,7 +55388,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Statements",
         "field": "HoldsAfterRound1",
         "kind": "formula",
-        "rule": "‘is in effect’ 및 ‘count of firings in round1’ 값이 0보다 큰 경우에 대한 OR 함수의 결과 및 참에 대한 IF 함수의 결과, ‘statement’ 레코드는 ‘holds after round1’ 조건에 해당하는 것으로 간주됩니다.",
+        "rule": "다음 중 하나 이상에 해당하는 경우(‘in effect’ 플래그가 설정된 경우 또는 ‘count of firings in round1’ 값이 0보다 큰 경우), ‘statement’ 레코드는 ‘holds after round1’ 조건에 해당하는 것으로 간주됩니다.",
         "mechanical": false,
         "refs": [
           {
@@ -54205,7 +55402,26 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "label": "count of firings in round1"
           }
         ],
-        "structure": null,
+        "structure": {
+          "kind": "priority",
+          "headline": "다음 중 하나 이상에 해당하는 경우, ‘statement’ 레코드는 ‘holds after round1’ 조건에 해당하는 것으로 간주됩니다:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "any",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "‘in effect’ 플래그가 설정된 경우"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "‘count of firings in round1’ 값이 0보다 큰 경우"
+                }
+              ]
+            }
+          ]
+        },
         "plain": "조건(is in effect 또는 count of firings in round1 값이 0보다 큼)이 성립하면 true()"
       },
       "Statements.CountOfFiringsInRound2": {
@@ -54238,7 +55454,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Statements",
         "field": "HoldsAfterRound2",
         "kind": "formula",
-        "rule": "‘is in effect’ 및 ‘count of firings in round2’ 값이 0보다 큰 경우에 대한 OR 함수의 결과 및 참에 대한 IF 함수의 결과, ‘statement’ 레코드는 ‘holds after round2’ 조건에 해당하는 것으로 간주됩니다.",
+        "rule": "다음 중 하나 이상에 해당하는 경우(‘in effect’ 플래그가 설정된 경우 또는 ‘count of firings in round2’ 값이 0보다 큰 경우), ‘statement’ 레코드는 ‘holds after round2’ 조건에 해당하는 것으로 간주됩니다.",
         "mechanical": false,
         "refs": [
           {
@@ -54252,7 +55468,26 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "label": "count of firings in round2"
           }
         ],
-        "structure": null,
+        "structure": {
+          "kind": "priority",
+          "headline": "다음 중 하나 이상에 해당하는 경우, ‘statement’ 레코드는 ‘holds after round2’ 조건에 해당하는 것으로 간주됩니다:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "any",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "‘in effect’ 플래그가 설정된 경우"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "‘count of firings in round2’ 값이 0보다 큰 경우"
+                }
+              ]
+            }
+          ]
+        },
         "plain": "조건(is in effect 또는 count of firings in round2 값이 0보다 큼)이 성립하면 true()"
       },
       "Statements.CountOfFiringsInRound3": {
@@ -54285,7 +55520,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Statements",
         "field": "HoldsAfterRound3",
         "kind": "formula",
-        "rule": "‘is in effect’ 및 ‘count of firings in round3’ 값이 0보다 큰 경우에 대한 OR 함수의 결과 및 참에 대한 IF 함수의 결과, ‘statement’ 레코드는 ‘holds after round3’ 조건에 해당하는 것으로 간주됩니다.",
+        "rule": "다음 중 하나 이상에 해당하는 경우(‘in effect’ 플래그가 설정된 경우 또는 ‘count of firings in round3’ 값이 0보다 큰 경우), ‘statement’ 레코드는 ‘holds after round3’ 조건에 해당하는 것으로 간주됩니다.",
         "mechanical": false,
         "refs": [
           {
@@ -54299,7 +55534,26 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "label": "count of firings in round3"
           }
         ],
-        "structure": null,
+        "structure": {
+          "kind": "priority",
+          "headline": "다음 중 하나 이상에 해당하는 경우, ‘statement’ 레코드는 ‘holds after round3’ 조건에 해당하는 것으로 간주됩니다:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "any",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "‘in effect’ 플래그가 설정된 경우"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "‘count of firings in round3’ 값이 0보다 큰 경우"
+                }
+              ]
+            }
+          ]
+        },
         "plain": "조건(is in effect 또는 count of firings in round3 값이 0보다 큼)이 성립하면 true()"
       },
       "Statements.CountOfFiringsInRound4": {
@@ -54332,7 +55586,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Statements",
         "field": "HoldsAfterRound4",
         "kind": "formula",
-        "rule": "‘is in effect’ 및 ‘count of firings in round4’ 값이 0보다 큰 경우에 대한 OR 함수의 결과 및 참에 대한 IF 함수의 결과, ‘statement’ 레코드는 ‘holds after round4’ 조건에 해당하는 것으로 간주됩니다.",
+        "rule": "다음 중 하나 이상에 해당하는 경우(‘in effect’ 플래그가 설정된 경우 또는 ‘count of firings in round4’ 값이 0보다 큰 경우), ‘statement’ 레코드는 ‘holds after round4’ 조건에 해당하는 것으로 간주됩니다.",
         "mechanical": false,
         "refs": [
           {
@@ -54346,7 +55600,26 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "label": "count of firings in round4"
           }
         ],
-        "structure": null,
+        "structure": {
+          "kind": "priority",
+          "headline": "다음 중 하나 이상에 해당하는 경우, ‘statement’ 레코드는 ‘holds after round4’ 조건에 해당하는 것으로 간주됩니다:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "any",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "‘in effect’ 플래그가 설정된 경우"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "‘count of firings in round4’ 값이 0보다 큰 경우"
+                }
+              ]
+            }
+          ]
+        },
         "plain": "조건(is in effect 또는 count of firings in round4 값이 0보다 큼)이 성립하면 true()"
       },
       "Statements.CountOfFiringsInRound5": {
@@ -54379,7 +55652,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Statements",
         "field": "HoldsAfterRound5",
         "kind": "formula",
-        "rule": "‘is in effect’ 및 ‘count of firings in round5’ 값이 0보다 큰 경우에 대한 OR 함수의 결과 및 참에 대한 IF 함수의 결과, ‘statement’ 레코드는 ‘holds after round5’ 조건에 해당하는 것으로 간주됩니다.",
+        "rule": "다음 중 하나 이상에 해당하는 경우(‘in effect’ 플래그가 설정된 경우 또는 ‘count of firings in round5’ 값이 0보다 큰 경우), ‘statement’ 레코드는 ‘holds after round5’ 조건에 해당하는 것으로 간주됩니다.",
         "mechanical": false,
         "refs": [
           {
@@ -54393,7 +55666,26 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "label": "count of firings in round5"
           }
         ],
-        "structure": null,
+        "structure": {
+          "kind": "priority",
+          "headline": "다음 중 하나 이상에 해당하는 경우, ‘statement’ 레코드는 ‘holds after round5’ 조건에 해당하는 것으로 간주됩니다:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "any",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "‘in effect’ 플래그가 설정된 경우"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "‘count of firings in round5’ 값이 0보다 큰 경우"
+                }
+              ]
+            }
+          ]
+        },
         "plain": "조건(is in effect 또는 count of firings in round5 값이 0보다 큼)이 성립하면 true()"
       },
       "Statements.CountOfFiringsInRound6": {
@@ -54426,7 +55718,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Statements",
         "field": "Holds",
         "kind": "formula",
-        "rule": "‘is in effect’ 및 ‘count of firings in round6’ 값이 0보다 큰 경우에 대한 OR 함수의 결과 및 참에 대한 IF 함수의 결과, ‘statement’ 레코드는 ‘holds’ 조건에 해당하는 것으로 간주됩니다.",
+        "rule": "다음 중 하나 이상에 해당하는 경우(‘in effect’ 플래그가 설정된 경우 또는 ‘count of firings in round6’ 값이 0보다 큰 경우), ‘statement’ 레코드는 ‘holds’ 조건에 해당하는 것으로 간주됩니다.",
         "mechanical": false,
         "refs": [
           {
@@ -54440,14 +55732,33 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "label": "count of firings in round6"
           }
         ],
-        "structure": null,
+        "structure": {
+          "kind": "priority",
+          "headline": "다음 중 하나 이상에 해당하는 경우, ‘statement’ 레코드는 ‘holds’ 조건에 해당하는 것으로 간주됩니다:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "any",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "‘in effect’ 플래그가 설정된 경우"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "‘count of firings in round6’ 값이 0보다 큰 경우"
+                }
+              ]
+            }
+          ]
+        },
         "plain": "조건(is in effect 또는 count of firings in round6 값이 0보다 큼)이 성립하면 true()"
       },
       "Statements.IsConclusion": {
         "table": "Statements",
         "field": "IsConclusion",
         "kind": "formula",
-        "rule": "‘holds’ 및 ‘in effect’ 플래그가 설정되지 않은 경우에 대한 AND 함수의 결과 및 참에 대한 IF 함수의 결과, ‘statement’ 레코드는 ‘conclusion’에 해당하는 것으로 간주됩니다.",
+        "rule": "다음 모두에 해당하는 경우(‘holds’ 플래그가 설정된 경우 및 ‘in effect’ 플래그가 설정되지 않은 경우), ‘statement’ 레코드는 ‘conclusion’에 해당하는 것으로 간주됩니다.",
         "mechanical": false,
         "refs": [
           {
@@ -54461,7 +55772,26 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "label": "is in effect"
           }
         ],
-        "structure": null,
+        "structure": {
+          "kind": "priority",
+          "headline": "다음 모두에 해당하는 경우, ‘statement’ 레코드는 ‘conclusion’에 해당하는 것으로 간주됩니다:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "‘holds’ 플래그가 설정된 경우"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "‘in effect’ 플래그가 설정되지 않은 경우"
+                }
+              ]
+            }
+          ]
+        },
         "plain": "조건(holds 및 조건(is in effect)이 성립하지 않음)이 성립하면 true()"
       },
       "Statements.HoldsUnit": {
@@ -59742,7 +61072,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Statements",
         "field": "HoldsAfterRound1",
         "kind": "formula",
-        "rule": "Een statement geldt als voldoend aan: after round1 als de IF van de OR van de is in effect en de count of firings in round1 groter is dan 0 en waar.",
+        "rule": "Een statement geldt als voldoend aan: after round1 als ten minste één van het volgende geldt: de vlag ‘in effect’ is gezet of de count of firings in round1 groter is dan 0.",
         "mechanical": false,
         "refs": [
           {
@@ -59756,7 +61086,26 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "label": "count of firings in round1"
           }
         ],
-        "structure": null,
+        "structure": {
+          "kind": "priority",
+          "headline": "Een statement geldt als voldoend aan: after round1 als ten minste één van het volgende geldt:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "any",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "de vlag ‘in effect’ is gezet"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "de count of firings in round1 groter is dan 0"
+                }
+              ]
+            }
+          ]
+        },
         "plain": "Als is in effect of count of firings in round1 is groter dan 0, dan true()"
       },
       "Statements.CountOfFiringsInRound2": {
@@ -59789,7 +61138,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Statements",
         "field": "HoldsAfterRound2",
         "kind": "formula",
-        "rule": "Een statement geldt als voldoend aan: after round2 als de IF van de OR van de is in effect en de count of firings in round2 groter is dan 0 en waar.",
+        "rule": "Een statement geldt als voldoend aan: after round2 als ten minste één van het volgende geldt: de vlag ‘in effect’ is gezet of de count of firings in round2 groter is dan 0.",
         "mechanical": false,
         "refs": [
           {
@@ -59803,7 +61152,26 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "label": "count of firings in round2"
           }
         ],
-        "structure": null,
+        "structure": {
+          "kind": "priority",
+          "headline": "Een statement geldt als voldoend aan: after round2 als ten minste één van het volgende geldt:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "any",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "de vlag ‘in effect’ is gezet"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "de count of firings in round2 groter is dan 0"
+                }
+              ]
+            }
+          ]
+        },
         "plain": "Als is in effect of count of firings in round2 is groter dan 0, dan true()"
       },
       "Statements.CountOfFiringsInRound3": {
@@ -59836,7 +61204,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Statements",
         "field": "HoldsAfterRound3",
         "kind": "formula",
-        "rule": "Een statement geldt als voldoend aan: after round3 als de IF van de OR van de is in effect en de count of firings in round3 groter is dan 0 en waar.",
+        "rule": "Een statement geldt als voldoend aan: after round3 als ten minste één van het volgende geldt: de vlag ‘in effect’ is gezet of de count of firings in round3 groter is dan 0.",
         "mechanical": false,
         "refs": [
           {
@@ -59850,7 +61218,26 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "label": "count of firings in round3"
           }
         ],
-        "structure": null,
+        "structure": {
+          "kind": "priority",
+          "headline": "Een statement geldt als voldoend aan: after round3 als ten minste één van het volgende geldt:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "any",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "de vlag ‘in effect’ is gezet"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "de count of firings in round3 groter is dan 0"
+                }
+              ]
+            }
+          ]
+        },
         "plain": "Als is in effect of count of firings in round3 is groter dan 0, dan true()"
       },
       "Statements.CountOfFiringsInRound4": {
@@ -59883,7 +61270,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Statements",
         "field": "HoldsAfterRound4",
         "kind": "formula",
-        "rule": "Een statement geldt als voldoend aan: after round4 als de IF van de OR van de is in effect en de count of firings in round4 groter is dan 0 en waar.",
+        "rule": "Een statement geldt als voldoend aan: after round4 als ten minste één van het volgende geldt: de vlag ‘in effect’ is gezet of de count of firings in round4 groter is dan 0.",
         "mechanical": false,
         "refs": [
           {
@@ -59897,7 +61284,26 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "label": "count of firings in round4"
           }
         ],
-        "structure": null,
+        "structure": {
+          "kind": "priority",
+          "headline": "Een statement geldt als voldoend aan: after round4 als ten minste één van het volgende geldt:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "any",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "de vlag ‘in effect’ is gezet"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "de count of firings in round4 groter is dan 0"
+                }
+              ]
+            }
+          ]
+        },
         "plain": "Als is in effect of count of firings in round4 is groter dan 0, dan true()"
       },
       "Statements.CountOfFiringsInRound5": {
@@ -59930,7 +61336,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Statements",
         "field": "HoldsAfterRound5",
         "kind": "formula",
-        "rule": "Een statement geldt als voldoend aan: after round5 als de IF van de OR van de is in effect en de count of firings in round5 groter is dan 0 en waar.",
+        "rule": "Een statement geldt als voldoend aan: after round5 als ten minste één van het volgende geldt: de vlag ‘in effect’ is gezet of de count of firings in round5 groter is dan 0.",
         "mechanical": false,
         "refs": [
           {
@@ -59944,7 +61350,26 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "label": "count of firings in round5"
           }
         ],
-        "structure": null,
+        "structure": {
+          "kind": "priority",
+          "headline": "Een statement geldt als voldoend aan: after round5 als ten minste één van het volgende geldt:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "any",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "de vlag ‘in effect’ is gezet"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "de count of firings in round5 groter is dan 0"
+                }
+              ]
+            }
+          ]
+        },
         "plain": "Als is in effect of count of firings in round5 is groter dan 0, dan true()"
       },
       "Statements.CountOfFiringsInRound6": {
@@ -59977,7 +61402,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Statements",
         "field": "Holds",
         "kind": "formula",
-        "rule": "Een statement geldt als voldoend aan: als de IF van de OR van de is in effect en de count of firings in round6 groter is dan 0 en waar.",
+        "rule": "Een statement geldt als voldoend aan: als ten minste één van het volgende geldt: de vlag ‘in effect’ is gezet of de count of firings in round6 groter is dan 0.",
         "mechanical": false,
         "refs": [
           {
@@ -59991,14 +61416,33 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "label": "count of firings in round6"
           }
         ],
-        "structure": null,
+        "structure": {
+          "kind": "priority",
+          "headline": "Een statement geldt als voldoend aan: als ten minste één van het volgende geldt:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "any",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "de vlag ‘in effect’ is gezet"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "de count of firings in round6 groter is dan 0"
+                }
+              ]
+            }
+          ]
+        },
         "plain": "Als is in effect of count of firings in round6 is groter dan 0, dan true()"
       },
       "Statements.IsConclusion": {
         "table": "Statements",
         "field": "IsConclusion",
         "kind": "formula",
-        "rule": "Een statement geldt als een conclusion als de IF van de AND van de holds en de vlag ‘in effect’ niet is gezet en waar.",
+        "rule": "Een statement geldt als een conclusion als al het volgende geldt: de vlag ‘holds’ is gezet en de vlag ‘in effect’ niet is gezet.",
         "mechanical": false,
         "refs": [
           {
@@ -60012,7 +61456,26 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "label": "is in effect"
           }
         ],
-        "structure": null,
+        "structure": {
+          "kind": "priority",
+          "headline": "Een statement geldt als een conclusion als al het volgende geldt:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "de vlag ‘holds’ is gezet"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "de vlag ‘in effect’ niet is gezet"
+                }
+              ]
+            }
+          ]
+        },
         "plain": "Als holds en niet is in effect, dan true()"
       },
       "Statements.HoldsUnit": {
@@ -65293,7 +66756,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Statements",
         "field": "HoldsAfterRound1",
         "kind": "formula",
-        "rule": "Um statement é considerado como satisfazendo: after round1 se o IF de o OR de o is in effect e o count of firings in round1 é maior que 0 e verdadeiro.",
+        "rule": "Um statement é considerado como satisfazendo: after round1 se pelo menos uma das seguintes é verdadeira: o indicador “in effect” está ativado ou o count of firings in round1 é maior que 0.",
         "mechanical": false,
         "refs": [
           {
@@ -65307,7 +66770,26 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "label": "count of firings in round1"
           }
         ],
-        "structure": null,
+        "structure": {
+          "kind": "priority",
+          "headline": "Um statement é considerado como satisfazendo: after round1 se pelo menos um dos seguintes for verdadeiro:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "any",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "o indicador “in effect” está ativado"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "o count of firings in round1 é maior que 0"
+                }
+              ]
+            }
+          ]
+        },
         "plain": "Se is in effect ou count of firings in round1 é maior que 0, então true()"
       },
       "Statements.CountOfFiringsInRound2": {
@@ -65340,7 +66822,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Statements",
         "field": "HoldsAfterRound2",
         "kind": "formula",
-        "rule": "Um statement é considerado como satisfazendo: after round2 se o IF de o OR de o is in effect e o count of firings in round2 é maior que 0 e verdadeiro.",
+        "rule": "Um statement é considerado como satisfazendo: after round2 se pelo menos uma das seguintes é verdadeira: o indicador “in effect” está ativado ou o count of firings in round2 é maior que 0.",
         "mechanical": false,
         "refs": [
           {
@@ -65354,7 +66836,26 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "label": "count of firings in round2"
           }
         ],
-        "structure": null,
+        "structure": {
+          "kind": "priority",
+          "headline": "Um statement é considerado como satisfazendo: after round2 se pelo menos um dos seguintes for verdadeiro:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "any",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "o indicador “in effect” está ativado"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "o count of firings in round2 é maior que 0"
+                }
+              ]
+            }
+          ]
+        },
         "plain": "Se is in effect ou count of firings in round2 é maior que 0, então true()"
       },
       "Statements.CountOfFiringsInRound3": {
@@ -65387,7 +66888,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Statements",
         "field": "HoldsAfterRound3",
         "kind": "formula",
-        "rule": "Um statement é considerado como satisfazendo: after round3 se o IF de o OR de o is in effect e o count of firings in round3 é maior que 0 e verdadeiro.",
+        "rule": "Um statement é considerado como satisfazendo: after round3 se pelo menos uma das seguintes é verdadeira: o indicador “in effect” está ativado ou o count of firings in round3 é maior que 0.",
         "mechanical": false,
         "refs": [
           {
@@ -65401,7 +66902,26 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "label": "count of firings in round3"
           }
         ],
-        "structure": null,
+        "structure": {
+          "kind": "priority",
+          "headline": "Um statement é considerado como satisfazendo: after round3 se pelo menos um dos seguintes for verdadeiro:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "any",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "o indicador “in effect” está ativado"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "o count of firings in round3 é maior que 0"
+                }
+              ]
+            }
+          ]
+        },
         "plain": "Se is in effect ou count of firings in round3 é maior que 0, então true()"
       },
       "Statements.CountOfFiringsInRound4": {
@@ -65434,7 +66954,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Statements",
         "field": "HoldsAfterRound4",
         "kind": "formula",
-        "rule": "Um statement é considerado como satisfazendo: after round4 se o IF de o OR de o is in effect e o count of firings in round4 é maior que 0 e verdadeiro.",
+        "rule": "Um statement é considerado como satisfazendo: after round4 se pelo menos uma das seguintes é verdadeira: o indicador “in effect” está ativado ou o count of firings in round4 é maior que 0.",
         "mechanical": false,
         "refs": [
           {
@@ -65448,7 +66968,26 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "label": "count of firings in round4"
           }
         ],
-        "structure": null,
+        "structure": {
+          "kind": "priority",
+          "headline": "Um statement é considerado como satisfazendo: after round4 se pelo menos um dos seguintes for verdadeiro:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "any",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "o indicador “in effect” está ativado"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "o count of firings in round4 é maior que 0"
+                }
+              ]
+            }
+          ]
+        },
         "plain": "Se is in effect ou count of firings in round4 é maior que 0, então true()"
       },
       "Statements.CountOfFiringsInRound5": {
@@ -65481,7 +67020,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Statements",
         "field": "HoldsAfterRound5",
         "kind": "formula",
-        "rule": "Um statement é considerado como satisfazendo: after round5 se o IF de o OR de o is in effect e o count of firings in round5 é maior que 0 e verdadeiro.",
+        "rule": "Um statement é considerado como satisfazendo: after round5 se pelo menos uma das seguintes é verdadeira: o indicador “in effect” está ativado ou o count of firings in round5 é maior que 0.",
         "mechanical": false,
         "refs": [
           {
@@ -65495,7 +67034,26 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "label": "count of firings in round5"
           }
         ],
-        "structure": null,
+        "structure": {
+          "kind": "priority",
+          "headline": "Um statement é considerado como satisfazendo: after round5 se pelo menos um dos seguintes for verdadeiro:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "any",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "o indicador “in effect” está ativado"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "o count of firings in round5 é maior que 0"
+                }
+              ]
+            }
+          ]
+        },
         "plain": "Se is in effect ou count of firings in round5 é maior que 0, então true()"
       },
       "Statements.CountOfFiringsInRound6": {
@@ -65528,7 +67086,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Statements",
         "field": "Holds",
         "kind": "formula",
-        "rule": "Um statement é considerado como satisfazendo: se o IF de o OR de o is in effect e o count of firings in round6 é maior que 0 e verdadeiro.",
+        "rule": "Um statement é considerado como satisfazendo: se pelo menos uma das seguintes é verdadeira: o indicador “in effect” está ativado ou o count of firings in round6 é maior que 0.",
         "mechanical": false,
         "refs": [
           {
@@ -65542,14 +67100,33 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "label": "count of firings in round6"
           }
         ],
-        "structure": null,
+        "structure": {
+          "kind": "priority",
+          "headline": "Um statement é considerado como satisfazendo: se pelo menos um dos seguintes for verdadeiro:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "any",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "o indicador “in effect” está ativado"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "o count of firings in round6 é maior que 0"
+                }
+              ]
+            }
+          ]
+        },
         "plain": "Se is in effect ou count of firings in round6 é maior que 0, então true()"
       },
       "Statements.IsConclusion": {
         "table": "Statements",
         "field": "IsConclusion",
         "kind": "formula",
-        "rule": "Um statement é considerado um conclusion se o IF de o AND de o holds e o indicador “in effect” não está ativado e verdadeiro.",
+        "rule": "Um statement é considerado um conclusion se tudo o que segue é verdadeiro: o indicador “holds” está ativado e o indicador “in effect” não está ativado.",
         "mechanical": false,
         "refs": [
           {
@@ -65563,7 +67140,26 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "label": "is in effect"
           }
         ],
-        "structure": null,
+        "structure": {
+          "kind": "priority",
+          "headline": "Um statement é considerado um conclusion se tudo o que segue for verdadeiro:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "o indicador “holds” está ativado"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "o indicador “in effect” não está ativado"
+                }
+              ]
+            }
+          ]
+        },
         "plain": "Se holds e não is in effect, então true()"
       },
       "Statements.HoldsUnit": {
@@ -70844,7 +72440,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Statements",
         "field": "HoldsAfterRound1",
         "kind": "formula",
-        "rule": "Statement считается удовлетворяющим условию «after round1», если IF от OR от is in effect и count of firings in round1 больше 0 и истина.",
+        "rule": "Statement считается удовлетворяющим условию «after round1», если выполняется хотя бы одно из следующего: признак «in effect» установлен или count of firings in round1 больше 0.",
         "mechanical": false,
         "refs": [
           {
@@ -70858,7 +72454,26 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "label": "count of firings in round1"
           }
         ],
-        "structure": null,
+        "structure": {
+          "kind": "priority",
+          "headline": "Statement считается удовлетворяющим условию «after round1», если выполняется хотя бы одно из следующего:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "any",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "признак «in effect» установлен"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "count of firings in round1 больше 0"
+                }
+              ]
+            }
+          ]
+        },
         "plain": "Если is in effect или count of firings in round1 больше 0, то true()"
       },
       "Statements.CountOfFiringsInRound2": {
@@ -70891,7 +72506,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Statements",
         "field": "HoldsAfterRound2",
         "kind": "formula",
-        "rule": "Statement считается удовлетворяющим условию «after round2», если IF от OR от is in effect и count of firings in round2 больше 0 и истина.",
+        "rule": "Statement считается удовлетворяющим условию «after round2», если выполняется хотя бы одно из следующего: признак «in effect» установлен или count of firings in round2 больше 0.",
         "mechanical": false,
         "refs": [
           {
@@ -70905,7 +72520,26 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "label": "count of firings in round2"
           }
         ],
-        "structure": null,
+        "structure": {
+          "kind": "priority",
+          "headline": "Statement считается удовлетворяющим условию «after round2», если выполняется хотя бы одно из следующего:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "any",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "признак «in effect» установлен"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "count of firings in round2 больше 0"
+                }
+              ]
+            }
+          ]
+        },
         "plain": "Если is in effect или count of firings in round2 больше 0, то true()"
       },
       "Statements.CountOfFiringsInRound3": {
@@ -70938,7 +72572,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Statements",
         "field": "HoldsAfterRound3",
         "kind": "formula",
-        "rule": "Statement считается удовлетворяющим условию «after round3», если IF от OR от is in effect и count of firings in round3 больше 0 и истина.",
+        "rule": "Statement считается удовлетворяющим условию «after round3», если выполняется хотя бы одно из следующего: признак «in effect» установлен или count of firings in round3 больше 0.",
         "mechanical": false,
         "refs": [
           {
@@ -70952,7 +72586,26 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "label": "count of firings in round3"
           }
         ],
-        "structure": null,
+        "structure": {
+          "kind": "priority",
+          "headline": "Statement считается удовлетворяющим условию «after round3», если выполняется хотя бы одно из следующего:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "any",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "признак «in effect» установлен"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "count of firings in round3 больше 0"
+                }
+              ]
+            }
+          ]
+        },
         "plain": "Если is in effect или count of firings in round3 больше 0, то true()"
       },
       "Statements.CountOfFiringsInRound4": {
@@ -70985,7 +72638,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Statements",
         "field": "HoldsAfterRound4",
         "kind": "formula",
-        "rule": "Statement считается удовлетворяющим условию «after round4», если IF от OR от is in effect и count of firings in round4 больше 0 и истина.",
+        "rule": "Statement считается удовлетворяющим условию «after round4», если выполняется хотя бы одно из следующего: признак «in effect» установлен или count of firings in round4 больше 0.",
         "mechanical": false,
         "refs": [
           {
@@ -70999,7 +72652,26 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "label": "count of firings in round4"
           }
         ],
-        "structure": null,
+        "structure": {
+          "kind": "priority",
+          "headline": "Statement считается удовлетворяющим условию «after round4», если выполняется хотя бы одно из следующего:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "any",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "признак «in effect» установлен"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "count of firings in round4 больше 0"
+                }
+              ]
+            }
+          ]
+        },
         "plain": "Если is in effect или count of firings in round4 больше 0, то true()"
       },
       "Statements.CountOfFiringsInRound5": {
@@ -71032,7 +72704,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Statements",
         "field": "HoldsAfterRound5",
         "kind": "formula",
-        "rule": "Statement считается удовлетворяющим условию «after round5», если IF от OR от is in effect и count of firings in round5 больше 0 и истина.",
+        "rule": "Statement считается удовлетворяющим условию «after round5», если выполняется хотя бы одно из следующего: признак «in effect» установлен или count of firings in round5 больше 0.",
         "mechanical": false,
         "refs": [
           {
@@ -71046,7 +72718,26 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "label": "count of firings in round5"
           }
         ],
-        "structure": null,
+        "structure": {
+          "kind": "priority",
+          "headline": "Statement считается удовлетворяющим условию «after round5», если выполняется хотя бы одно из следующего:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "any",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "признак «in effect» установлен"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "count of firings in round5 больше 0"
+                }
+              ]
+            }
+          ]
+        },
         "plain": "Если is in effect или count of firings in round5 больше 0, то true()"
       },
       "Statements.CountOfFiringsInRound6": {
@@ -71079,7 +72770,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Statements",
         "field": "Holds",
         "kind": "formula",
-        "rule": "Statement считается удовлетворяющим условию «», если IF от OR от is in effect и count of firings in round6 больше 0 и истина.",
+        "rule": "Statement считается удовлетворяющим условию «», если выполняется хотя бы одно из следующего: признак «in effect» установлен или count of firings in round6 больше 0.",
         "mechanical": false,
         "refs": [
           {
@@ -71093,14 +72784,33 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "label": "count of firings in round6"
           }
         ],
-        "structure": null,
+        "structure": {
+          "kind": "priority",
+          "headline": "Statement считается удовлетворяющим условию «», если выполняется хотя бы одно из следующего:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "any",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "признак «in effect» установлен"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "count of firings in round6 больше 0"
+                }
+              ]
+            }
+          ]
+        },
         "plain": "Если is in effect или count of firings in round6 больше 0, то true()"
       },
       "Statements.IsConclusion": {
         "table": "Statements",
         "field": "IsConclusion",
         "kind": "formula",
-        "rule": "Statement считается «conclusion», если IF от AND от holds и признак «in effect» не установлен и истина.",
+        "rule": "Statement считается «conclusion», если выполняется всё следующее: признак «holds» установлен и признак «in effect» не установлен.",
         "mechanical": false,
         "refs": [
           {
@@ -71114,7 +72824,26 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "label": "is in effect"
           }
         ],
-        "structure": null,
+        "structure": {
+          "kind": "priority",
+          "headline": "Statement считается «conclusion», если выполняется всё следующее:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "признак «holds» установлен"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "признак «in effect» не установлен"
+                }
+              ]
+            }
+          ]
+        },
         "plain": "Если holds и не is in effect, то true()"
       },
       "Statements.HoldsUnit": {
@@ -76395,7 +78124,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Statements",
         "field": "HoldsAfterRound1",
         "kind": "formula",
-        "rule": "“statement” kaydı, “IF” işlevinin “OR” işlevinin “is in effect” alanı ve “count of firings in round1” alanı 0 değerinden büyük için verdiği sonuç ve doğru için verdiği sonuç ise “holds after round1” koşulunu sağlamış sayılır.",
+        "rule": "“statement” kaydı, “in effect” bayrağı etkin veya “count of firings in round1” alanı 0 değerinden büyük ise “holds after round1” koşulunu sağlamış sayılır.",
         "mechanical": false,
         "refs": [
           {
@@ -76409,7 +78138,26 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "label": "count of firings in round1"
           }
         ],
-        "structure": null,
+        "structure": {
+          "kind": "priority",
+          "headline": "“statement” kaydı, aşağıdakilerden en az biri sağlanıyor ise “holds after round1” koşulunu sağlamış sayılır:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "any",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "“in effect” bayrağı etkin"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "“count of firings in round1” alanı 0 değerinden büyük"
+                }
+              ]
+            }
+          ]
+        },
         "plain": "Is in effect veya count of firings in round1, 0 değerinden büyük ise true()"
       },
       "Statements.CountOfFiringsInRound2": {
@@ -76442,7 +78190,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Statements",
         "field": "HoldsAfterRound2",
         "kind": "formula",
-        "rule": "“statement” kaydı, “IF” işlevinin “OR” işlevinin “is in effect” alanı ve “count of firings in round2” alanı 0 değerinden büyük için verdiği sonuç ve doğru için verdiği sonuç ise “holds after round2” koşulunu sağlamış sayılır.",
+        "rule": "“statement” kaydı, “in effect” bayrağı etkin veya “count of firings in round2” alanı 0 değerinden büyük ise “holds after round2” koşulunu sağlamış sayılır.",
         "mechanical": false,
         "refs": [
           {
@@ -76456,7 +78204,26 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "label": "count of firings in round2"
           }
         ],
-        "structure": null,
+        "structure": {
+          "kind": "priority",
+          "headline": "“statement” kaydı, aşağıdakilerden en az biri sağlanıyor ise “holds after round2” koşulunu sağlamış sayılır:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "any",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "“in effect” bayrağı etkin"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "“count of firings in round2” alanı 0 değerinden büyük"
+                }
+              ]
+            }
+          ]
+        },
         "plain": "Is in effect veya count of firings in round2, 0 değerinden büyük ise true()"
       },
       "Statements.CountOfFiringsInRound3": {
@@ -76489,7 +78256,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Statements",
         "field": "HoldsAfterRound3",
         "kind": "formula",
-        "rule": "“statement” kaydı, “IF” işlevinin “OR” işlevinin “is in effect” alanı ve “count of firings in round3” alanı 0 değerinden büyük için verdiği sonuç ve doğru için verdiği sonuç ise “holds after round3” koşulunu sağlamış sayılır.",
+        "rule": "“statement” kaydı, “in effect” bayrağı etkin veya “count of firings in round3” alanı 0 değerinden büyük ise “holds after round3” koşulunu sağlamış sayılır.",
         "mechanical": false,
         "refs": [
           {
@@ -76503,7 +78270,26 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "label": "count of firings in round3"
           }
         ],
-        "structure": null,
+        "structure": {
+          "kind": "priority",
+          "headline": "“statement” kaydı, aşağıdakilerden en az biri sağlanıyor ise “holds after round3” koşulunu sağlamış sayılır:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "any",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "“in effect” bayrağı etkin"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "“count of firings in round3” alanı 0 değerinden büyük"
+                }
+              ]
+            }
+          ]
+        },
         "plain": "Is in effect veya count of firings in round3, 0 değerinden büyük ise true()"
       },
       "Statements.CountOfFiringsInRound4": {
@@ -76536,7 +78322,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Statements",
         "field": "HoldsAfterRound4",
         "kind": "formula",
-        "rule": "“statement” kaydı, “IF” işlevinin “OR” işlevinin “is in effect” alanı ve “count of firings in round4” alanı 0 değerinden büyük için verdiği sonuç ve doğru için verdiği sonuç ise “holds after round4” koşulunu sağlamış sayılır.",
+        "rule": "“statement” kaydı, “in effect” bayrağı etkin veya “count of firings in round4” alanı 0 değerinden büyük ise “holds after round4” koşulunu sağlamış sayılır.",
         "mechanical": false,
         "refs": [
           {
@@ -76550,7 +78336,26 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "label": "count of firings in round4"
           }
         ],
-        "structure": null,
+        "structure": {
+          "kind": "priority",
+          "headline": "“statement” kaydı, aşağıdakilerden en az biri sağlanıyor ise “holds after round4” koşulunu sağlamış sayılır:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "any",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "“in effect” bayrağı etkin"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "“count of firings in round4” alanı 0 değerinden büyük"
+                }
+              ]
+            }
+          ]
+        },
         "plain": "Is in effect veya count of firings in round4, 0 değerinden büyük ise true()"
       },
       "Statements.CountOfFiringsInRound5": {
@@ -76583,7 +78388,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Statements",
         "field": "HoldsAfterRound5",
         "kind": "formula",
-        "rule": "“statement” kaydı, “IF” işlevinin “OR” işlevinin “is in effect” alanı ve “count of firings in round5” alanı 0 değerinden büyük için verdiği sonuç ve doğru için verdiği sonuç ise “holds after round5” koşulunu sağlamış sayılır.",
+        "rule": "“statement” kaydı, “in effect” bayrağı etkin veya “count of firings in round5” alanı 0 değerinden büyük ise “holds after round5” koşulunu sağlamış sayılır.",
         "mechanical": false,
         "refs": [
           {
@@ -76597,7 +78402,26 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "label": "count of firings in round5"
           }
         ],
-        "structure": null,
+        "structure": {
+          "kind": "priority",
+          "headline": "“statement” kaydı, aşağıdakilerden en az biri sağlanıyor ise “holds after round5” koşulunu sağlamış sayılır:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "any",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "“in effect” bayrağı etkin"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "“count of firings in round5” alanı 0 değerinden büyük"
+                }
+              ]
+            }
+          ]
+        },
         "plain": "Is in effect veya count of firings in round5, 0 değerinden büyük ise true()"
       },
       "Statements.CountOfFiringsInRound6": {
@@ -76630,7 +78454,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Statements",
         "field": "Holds",
         "kind": "formula",
-        "rule": "“statement” kaydı, “IF” işlevinin “OR” işlevinin “is in effect” alanı ve “count of firings in round6” alanı 0 değerinden büyük için verdiği sonuç ve doğru için verdiği sonuç ise “holds” koşulunu sağlamış sayılır.",
+        "rule": "“statement” kaydı, “in effect” bayrağı etkin veya “count of firings in round6” alanı 0 değerinden büyük ise “holds” koşulunu sağlamış sayılır.",
         "mechanical": false,
         "refs": [
           {
@@ -76644,14 +78468,33 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "label": "count of firings in round6"
           }
         ],
-        "structure": null,
+        "structure": {
+          "kind": "priority",
+          "headline": "“statement” kaydı, aşağıdakilerden en az biri sağlanıyor ise “holds” koşulunu sağlamış sayılır:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "any",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "“in effect” bayrağı etkin"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "“count of firings in round6” alanı 0 değerinden büyük"
+                }
+              ]
+            }
+          ]
+        },
         "plain": "Is in effect veya count of firings in round6, 0 değerinden büyük ise true()"
       },
       "Statements.IsConclusion": {
         "table": "Statements",
         "field": "IsConclusion",
         "kind": "formula",
-        "rule": "“statement” kaydı, “IF” işlevinin “AND” işlevinin “holds” alanı ve “in effect” bayrağı etkin değil için verdiği sonuç ve doğru için verdiği sonuç ise “conclusion” sayılır.",
+        "rule": "“statement” kaydı, “holds” bayrağı etkin ve “in effect” bayrağı etkin değil ise “conclusion” sayılır.",
         "mechanical": false,
         "refs": [
           {
@@ -76665,7 +78508,26 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "label": "is in effect"
           }
         ],
-        "structure": null,
+        "structure": {
+          "kind": "priority",
+          "headline": "“statement” kaydı, aşağıdaki koşulların tümü sağlanıyor ise “conclusion” sayılır:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "“holds” bayrağı etkin"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "“in effect” bayrağı etkin değil"
+                }
+              ]
+            }
+          ]
+        },
         "plain": "Holds ve (is in effect) koşulu sağlanmıyor ise true()"
       },
       "Statements.HoldsUnit": {
@@ -81946,7 +83808,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Statements",
         "field": "HoldsAfterRound1",
         "kind": "formula",
-        "rule": "Mỗi statement được coi là thỏa điều kiện “holds after round1” nếu kết quả của hàm IF trên kết quả của hàm OR trên is in effect và count of firings in round1 lớn hơn 0 và đúng.",
+        "rule": "Mỗi statement được coi là thỏa điều kiện “holds after round1” nếu ít nhất một trong các điều kiện sau đúng: cờ “in effect” được bật hoặc count of firings in round1 lớn hơn 0.",
         "mechanical": false,
         "refs": [
           {
@@ -81960,7 +83822,26 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "label": "count of firings in round1"
           }
         ],
-        "structure": null,
+        "structure": {
+          "kind": "priority",
+          "headline": "Mỗi statement được coi là thỏa điều kiện “holds after round1” nếu ít nhất một trong các điều kiện sau đúng:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "any",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "cờ “in effect” được bật"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "count of firings in round1 lớn hơn 0"
+                }
+              ]
+            }
+          ]
+        },
         "plain": "Nếu is in effect hoặc count of firings in round1 lớn hơn 0 thì true()"
       },
       "Statements.CountOfFiringsInRound2": {
@@ -81993,7 +83874,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Statements",
         "field": "HoldsAfterRound2",
         "kind": "formula",
-        "rule": "Mỗi statement được coi là thỏa điều kiện “holds after round2” nếu kết quả của hàm IF trên kết quả của hàm OR trên is in effect và count of firings in round2 lớn hơn 0 và đúng.",
+        "rule": "Mỗi statement được coi là thỏa điều kiện “holds after round2” nếu ít nhất một trong các điều kiện sau đúng: cờ “in effect” được bật hoặc count of firings in round2 lớn hơn 0.",
         "mechanical": false,
         "refs": [
           {
@@ -82007,7 +83888,26 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "label": "count of firings in round2"
           }
         ],
-        "structure": null,
+        "structure": {
+          "kind": "priority",
+          "headline": "Mỗi statement được coi là thỏa điều kiện “holds after round2” nếu ít nhất một trong các điều kiện sau đúng:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "any",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "cờ “in effect” được bật"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "count of firings in round2 lớn hơn 0"
+                }
+              ]
+            }
+          ]
+        },
         "plain": "Nếu is in effect hoặc count of firings in round2 lớn hơn 0 thì true()"
       },
       "Statements.CountOfFiringsInRound3": {
@@ -82040,7 +83940,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Statements",
         "field": "HoldsAfterRound3",
         "kind": "formula",
-        "rule": "Mỗi statement được coi là thỏa điều kiện “holds after round3” nếu kết quả của hàm IF trên kết quả của hàm OR trên is in effect và count of firings in round3 lớn hơn 0 và đúng.",
+        "rule": "Mỗi statement được coi là thỏa điều kiện “holds after round3” nếu ít nhất một trong các điều kiện sau đúng: cờ “in effect” được bật hoặc count of firings in round3 lớn hơn 0.",
         "mechanical": false,
         "refs": [
           {
@@ -82054,7 +83954,26 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "label": "count of firings in round3"
           }
         ],
-        "structure": null,
+        "structure": {
+          "kind": "priority",
+          "headline": "Mỗi statement được coi là thỏa điều kiện “holds after round3” nếu ít nhất một trong các điều kiện sau đúng:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "any",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "cờ “in effect” được bật"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "count of firings in round3 lớn hơn 0"
+                }
+              ]
+            }
+          ]
+        },
         "plain": "Nếu is in effect hoặc count of firings in round3 lớn hơn 0 thì true()"
       },
       "Statements.CountOfFiringsInRound4": {
@@ -82087,7 +84006,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Statements",
         "field": "HoldsAfterRound4",
         "kind": "formula",
-        "rule": "Mỗi statement được coi là thỏa điều kiện “holds after round4” nếu kết quả của hàm IF trên kết quả của hàm OR trên is in effect và count of firings in round4 lớn hơn 0 và đúng.",
+        "rule": "Mỗi statement được coi là thỏa điều kiện “holds after round4” nếu ít nhất một trong các điều kiện sau đúng: cờ “in effect” được bật hoặc count of firings in round4 lớn hơn 0.",
         "mechanical": false,
         "refs": [
           {
@@ -82101,7 +84020,26 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "label": "count of firings in round4"
           }
         ],
-        "structure": null,
+        "structure": {
+          "kind": "priority",
+          "headline": "Mỗi statement được coi là thỏa điều kiện “holds after round4” nếu ít nhất một trong các điều kiện sau đúng:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "any",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "cờ “in effect” được bật"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "count of firings in round4 lớn hơn 0"
+                }
+              ]
+            }
+          ]
+        },
         "plain": "Nếu is in effect hoặc count of firings in round4 lớn hơn 0 thì true()"
       },
       "Statements.CountOfFiringsInRound5": {
@@ -82134,7 +84072,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Statements",
         "field": "HoldsAfterRound5",
         "kind": "formula",
-        "rule": "Mỗi statement được coi là thỏa điều kiện “holds after round5” nếu kết quả của hàm IF trên kết quả của hàm OR trên is in effect và count of firings in round5 lớn hơn 0 và đúng.",
+        "rule": "Mỗi statement được coi là thỏa điều kiện “holds after round5” nếu ít nhất một trong các điều kiện sau đúng: cờ “in effect” được bật hoặc count of firings in round5 lớn hơn 0.",
         "mechanical": false,
         "refs": [
           {
@@ -82148,7 +84086,26 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "label": "count of firings in round5"
           }
         ],
-        "structure": null,
+        "structure": {
+          "kind": "priority",
+          "headline": "Mỗi statement được coi là thỏa điều kiện “holds after round5” nếu ít nhất một trong các điều kiện sau đúng:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "any",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "cờ “in effect” được bật"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "count of firings in round5 lớn hơn 0"
+                }
+              ]
+            }
+          ]
+        },
         "plain": "Nếu is in effect hoặc count of firings in round5 lớn hơn 0 thì true()"
       },
       "Statements.CountOfFiringsInRound6": {
@@ -82181,7 +84138,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Statements",
         "field": "Holds",
         "kind": "formula",
-        "rule": "Mỗi statement được đánh dấu là “holds” nếu kết quả của hàm IF trên kết quả của hàm OR trên is in effect và count of firings in round6 lớn hơn 0 và đúng.",
+        "rule": "Mỗi statement được đánh dấu là “holds” nếu ít nhất một trong các điều kiện sau đúng: cờ “in effect” được bật hoặc count of firings in round6 lớn hơn 0.",
         "mechanical": false,
         "refs": [
           {
@@ -82195,14 +84152,33 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "label": "count of firings in round6"
           }
         ],
-        "structure": null,
+        "structure": {
+          "kind": "priority",
+          "headline": "Mỗi statement được đánh dấu là “holds” nếu ít nhất một trong các điều kiện sau đúng:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "any",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "cờ “in effect” được bật"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "count of firings in round6 lớn hơn 0"
+                }
+              ]
+            }
+          ]
+        },
         "plain": "Nếu is in effect hoặc count of firings in round6 lớn hơn 0 thì true()"
       },
       "Statements.IsConclusion": {
         "table": "Statements",
         "field": "IsConclusion",
         "kind": "formula",
-        "rule": "Mỗi statement được coi là “conclusion” nếu kết quả của hàm IF trên kết quả của hàm AND trên holds và cờ “in effect” không được bật và đúng.",
+        "rule": "Mỗi statement được coi là “conclusion” nếu tất cả các điều kiện sau đều đúng: cờ “holds” được bật và cờ “in effect” không được bật.",
         "mechanical": false,
         "refs": [
           {
@@ -82216,7 +84192,26 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "label": "is in effect"
           }
         ],
-        "structure": null,
+        "structure": {
+          "kind": "priority",
+          "headline": "Mỗi statement được coi là “conclusion” nếu tất cả các điều kiện sau đều đúng:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "cờ “holds” được bật"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "cờ “in effect” không được bật"
+                }
+              ]
+            }
+          ]
+        },
         "plain": "Nếu holds và không phải is in effect thì true()"
       },
       "Statements.HoldsUnit": {
@@ -87497,7 +89492,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Statements",
         "field": "HoldsAfterRound1",
         "kind": "formula",
-        "rule": "当is in effect且count of firings in round1大于0的OR且真的IF时,statement被视为满足“After Round1”。",
+        "rule": "当以下至少一项成立:标志“in effect”已设置或count of firings in round1大于0时,statement被视为满足“After Round1”。",
         "mechanical": false,
         "refs": [
           {
@@ -87511,7 +89506,26 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "label": "count of firings in round1"
           }
         ],
-        "structure": null,
+        "structure": {
+          "kind": "priority",
+          "headline": "当以下任一成立时,statement被视为满足“After Round1”:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "any",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "标志“in effect”已设置"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "count of firings in round1大于0"
+                }
+              ]
+            }
+          ]
+        },
         "plain": "若is in effect或count of firings in round1大于0,则true()"
       },
       "Statements.CountOfFiringsInRound2": {
@@ -87544,7 +89558,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Statements",
         "field": "HoldsAfterRound2",
         "kind": "formula",
-        "rule": "当is in effect且count of firings in round2大于0的OR且真的IF时,statement被视为满足“After Round2”。",
+        "rule": "当以下至少一项成立:标志“in effect”已设置或count of firings in round2大于0时,statement被视为满足“After Round2”。",
         "mechanical": false,
         "refs": [
           {
@@ -87558,7 +89572,26 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "label": "count of firings in round2"
           }
         ],
-        "structure": null,
+        "structure": {
+          "kind": "priority",
+          "headline": "当以下任一成立时,statement被视为满足“After Round2”:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "any",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "标志“in effect”已设置"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "count of firings in round2大于0"
+                }
+              ]
+            }
+          ]
+        },
         "plain": "若is in effect或count of firings in round2大于0,则true()"
       },
       "Statements.CountOfFiringsInRound3": {
@@ -87591,7 +89624,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Statements",
         "field": "HoldsAfterRound3",
         "kind": "formula",
-        "rule": "当is in effect且count of firings in round3大于0的OR且真的IF时,statement被视为满足“After Round3”。",
+        "rule": "当以下至少一项成立:标志“in effect”已设置或count of firings in round3大于0时,statement被视为满足“After Round3”。",
         "mechanical": false,
         "refs": [
           {
@@ -87605,7 +89638,26 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "label": "count of firings in round3"
           }
         ],
-        "structure": null,
+        "structure": {
+          "kind": "priority",
+          "headline": "当以下任一成立时,statement被视为满足“After Round3”:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "any",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "标志“in effect”已设置"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "count of firings in round3大于0"
+                }
+              ]
+            }
+          ]
+        },
         "plain": "若is in effect或count of firings in round3大于0,则true()"
       },
       "Statements.CountOfFiringsInRound4": {
@@ -87638,7 +89690,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Statements",
         "field": "HoldsAfterRound4",
         "kind": "formula",
-        "rule": "当is in effect且count of firings in round4大于0的OR且真的IF时,statement被视为满足“After Round4”。",
+        "rule": "当以下至少一项成立:标志“in effect”已设置或count of firings in round4大于0时,statement被视为满足“After Round4”。",
         "mechanical": false,
         "refs": [
           {
@@ -87652,7 +89704,26 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "label": "count of firings in round4"
           }
         ],
-        "structure": null,
+        "structure": {
+          "kind": "priority",
+          "headline": "当以下任一成立时,statement被视为满足“After Round4”:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "any",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "标志“in effect”已设置"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "count of firings in round4大于0"
+                }
+              ]
+            }
+          ]
+        },
         "plain": "若is in effect或count of firings in round4大于0,则true()"
       },
       "Statements.CountOfFiringsInRound5": {
@@ -87685,7 +89756,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Statements",
         "field": "HoldsAfterRound5",
         "kind": "formula",
-        "rule": "当is in effect且count of firings in round5大于0的OR且真的IF时,statement被视为满足“After Round5”。",
+        "rule": "当以下至少一项成立:标志“in effect”已设置或count of firings in round5大于0时,statement被视为满足“After Round5”。",
         "mechanical": false,
         "refs": [
           {
@@ -87699,7 +89770,26 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "label": "count of firings in round5"
           }
         ],
-        "structure": null,
+        "structure": {
+          "kind": "priority",
+          "headline": "当以下任一成立时,statement被视为满足“After Round5”:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "any",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "标志“in effect”已设置"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "count of firings in round5大于0"
+                }
+              ]
+            }
+          ]
+        },
         "plain": "若is in effect或count of firings in round5大于0,则true()"
       },
       "Statements.CountOfFiringsInRound6": {
@@ -87732,7 +89822,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Statements",
         "field": "Holds",
         "kind": "formula",
-        "rule": "当is in effect且count of firings in round6大于0的OR且真的IF时,statement被视为满足“”。",
+        "rule": "当以下至少一项成立:标志“in effect”已设置或count of firings in round6大于0时,statement被视为满足“”。",
         "mechanical": false,
         "refs": [
           {
@@ -87746,14 +89836,33 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "label": "count of firings in round6"
           }
         ],
-        "structure": null,
+        "structure": {
+          "kind": "priority",
+          "headline": "当以下任一成立时,statement被视为满足“”:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "any",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "标志“in effect”已设置"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "count of firings in round6大于0"
+                }
+              ]
+            }
+          ]
+        },
         "plain": "若is in effect或count of firings in round6大于0,则true()"
       },
       "Statements.IsConclusion": {
         "table": "Statements",
         "field": "IsConclusion",
         "kind": "formula",
-        "rule": "当holds且标志“in effect”未设置的AND且真的IF时,statement被视为“Conclusion”。",
+        "rule": "当以下全部成立:标志“holds”已设置且标志“in effect”未设置时,statement被视为“Conclusion”。",
         "mechanical": false,
         "refs": [
           {
@@ -87767,7 +89876,26 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "label": "is in effect"
           }
         ],
-        "structure": null,
+        "structure": {
+          "kind": "priority",
+          "headline": "当以下全部成立时,statement被视为“Conclusion”:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "标志“holds”已设置"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "标志“in effect”未设置"
+                }
+              ]
+            }
+          ]
+        },
         "plain": "若holds且并非is in effect,则true()"
       },
       "Statements.HoldsUnit": {
@@ -91234,4 +93362,4 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "ERBDiscountTiers": "ERB discount tier"
     }
   }
-}, stamp: "9898fa101c7e9be7" };
+}, stamp: "264a73b7b842c035" };
