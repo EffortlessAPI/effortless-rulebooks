@@ -263,7 +263,9 @@ state their rows switched on). Its build step `rulebooktoontology` runs the cata
 which writes `talismans-southpark-sdlaf/ontology/` (OWL, SHACL, both forms, and the tool's runtime).
 `testing/ontology/test_town_is_her_ontology.py` holds that the town's OWL contains every triple of her ontology's
 (`ontology/effortless-rulebook.ttl`); what the town says beyond it is named in the test (today: `hasAge` is
-functional, one cell). A change to what the town says in the ontology is a row of ERBTables or ERBFields, never code.
+functional, one cell). `testing/ontology/test_town_big_school_hermit.py` holds the big school's OWL definition to HermiT
+(through the platform's `owl_reasoner.reason`): three distinct students are not a BigSchool, four are (each a BigSchoolStudent),
+and four names not declared distinct are not, which is why the file declares the town's individuals `owl:AllDifferent`. A change to what the town says in the ontology is a row of ERBTables or ERBFields, never code.
 
 Tab 4's "The town as an ontology" (`app/lib/town-ontology.mjs`, `/api/sdlaf/ontology*`) runs that runtime over the
 LIVE rows: the properties with their axioms and where each came from, the open-world reading (OWL 2 RL, owlrl) and
