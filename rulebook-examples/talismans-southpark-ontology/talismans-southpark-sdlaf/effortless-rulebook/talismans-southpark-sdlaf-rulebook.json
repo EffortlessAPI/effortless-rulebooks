@@ -1,7 +1,7 @@
 {
   "$schema": "https://example.com/cmcc-schema/v1",
   "Name": "South Park ontology, in SDLAF",
-  "Description": "Jessica Talisman's South Park ontology as an ordinary rulebook: Schema, Data, Lookups, Aggregations and Formulas. Every fact her page can state is a row or a column of the table it is about (a person, a parenthood, a marriage, a friendship, an enrollment, a grade level), every one of her five rules is a field, and FactPatterns says where each kind of fact lives, so the same facts go to her ontology and come back. This rebuild added two rules to her five, here as in the ontology: Subproperty (a parent is an ancestor) and Transitive (an ancestor of an ancestor is an ancestor), in Ancestries and AncestryPaths.",
+  "Description": "Jessica Talisman's South Park ontology as an ordinary rulebook: Schema, Data, Lookups, Aggregations and side-effect-free Functions. Every fact her page can state is a row or a column of the table it is about (a person, a parenthood, a marriage, a friendship, an enrollment, a grade level), every one of her five rules is a field, and FactPatterns says where each kind of fact lives, so the same facts go to her ontology and come back. This rebuild added two rules to her five, here as in the ontology: Subproperty (a parent is an ancestor) and Transitive (an ancestor of an ancestor is an ancestor), in Ancestries and AncestryPaths.",
   "__meta__": {
     "Description": "Project-level metadata. Transpiler-ignored name/value rows.",
     "schema": [
@@ -23,7 +23,7 @@
       {"MetaKey": "model_iri", "ValueType": "string", "StringValue": "https://effortlessapi.github.io/effortless-rulebooks/ns/southpark", "JsonValue": null},
       {"MetaKey": "model_prefix", "ValueType": "string", "StringValue": "southpark", "JsonValue": null},
       {"MetaKey": "image_credit", "ValueType": "string", "StringValue": "Character and location portraits are Fandom images, linked from each Things row; South Park is the work of Trey Parker and Matt Stone.", "JsonValue": null},
-      {"MetaKey": "title", "ValueType": "string", "StringValue": "Talisman's South Park ontology, as Schema, Data, Lookups, Aggregations and Formulas", "JsonValue": null}
+      {"MetaKey": "title", "ValueType": "string", "StringValue": "Talisman's South Park ontology, as Schema, Data, Lookups, Aggregations and side-effect-free Functions", "JsonValue": null}
     ]
   },
   "Reasoning": {

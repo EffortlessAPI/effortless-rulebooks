@@ -1,7 +1,7 @@
 {
   "SSoTmeProjectId": "f6855aac-a5b9-463c-9f86-6fbbb4dfe256",
   "Name": "talismans-southpark-sdlaf",
-  "Description": "The South Park ontology as Schema, Data, Lookups, Aggregations and Formulas: her facts are rows and columns of the tables they are about, and each of her five rules is a field.",
+  "Description": "The South Park ontology as Schema, Data, Lookups, Aggregations and side-effect-free Functions: her facts are rows and columns of the tables they are about, and each of her five rules is a field.",
   "ProjectSettings": [
     {
       "Name": "erbDateDiff",
