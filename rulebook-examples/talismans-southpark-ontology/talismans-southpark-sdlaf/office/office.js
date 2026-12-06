@@ -22,7 +22,8 @@
   function student(p) {
     const stated = p.IsAssertedStudent === true;
     return `<li class="student" data-student="${esc(p.IndividualId)}">${face(p)}<b>${esc(p.Label)}</b>
-      <span class="chip ${stated ? 'stated' : 'concluded'}">${stated ? 'Student' : dag('Individuals', 'IsStudentConcluded', p.IndividualId, 'Student')}${mark(stated ? 'stated' : 'concluded')}</span></li>`;
+      <span class="chip ${stated ? 'stated' : 'concluded'}">${stated ? 'Student' : dag('Individuals', 'IsStudentConcluded', p.IndividualId, 'Student')}${mark(stated ? 'stated' : 'concluded')}</span>
+      ${p.AttendsBigSchool === true ? `<span class="chip defined" data-big-student>${dag('Individuals', 'AttendsBigSchool', p.IndividualId, 'At a big school')}${mark('defined')}</span>` : ''}</li>`;
   }
   function school(s) {
     const people = table('Individuals').rows, byId = new Map(people.map((p) => [p.IndividualId, p]));

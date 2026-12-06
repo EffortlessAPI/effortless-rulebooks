@@ -51,3 +51,26 @@ test('the school office shows what the model computes, and its Enroll is one enr
     app.stop();
   }
 });
+
+// owner, 2026-12-06: a student who attends a big school carries a badge, drawn on the person. The model works it out
+// (Individuals.AttendsBigSchool: the enrollments whose school is big, counted); the page only draws it.
+test('the school office marks each student of a big school with the model\'s own AttendsBigSchool', async () => {
+  const app = await startApp({ engine: 'typescript', port: PORT + 1 });
+  let page;
+  try {
+    await app.api('POST', '/api/scenarios/all/run', {});
+    await app.api('POST', '/api/rules/domain/switch', { on: true });
+    for (const who of ['Kyle', 'Shelly', 'Butters']) await app.api('POST', '/api/facts', { subject: who, property: 'attends', object: 'South Park Elementary' });
+    const rows = (await app.api('GET', '/api/sdlaf')).tables.Individuals.rows;
+    assert.equal(rows.find((r) => r.IndividualId === SPE).IsBigSchool, true, 'four students: the model says South Park Elementary is a big school');
+    page = await openPage(`http://127.0.0.1:${PORT + 1}/sdlaf-model/office/`);
+    await page.until(`document.querySelector('[data-school="${SPE}"] [data-student="Butters"]')`);
+    const badges = await page.run(`[...document.querySelectorAll('[data-student]')].map((x) => ({ id: x.dataset.student, badge: !!x.querySelector('[data-big-student] [data-er-dag="Individuals.AttendsBigSchool"]') }))`);
+    assert.equal(badges.length, 4);
+    for (const b of badges) assert.equal(b.badge, rows.find((r) => r.IndividualId === b.id).AttendsBigSchool === true, `${b.id}: the badge is the model's AttendsBigSchool`);
+    assert.ok(badges.every((b) => b.badge), 'every student of a big school carries it');
+  } finally {
+    if (page) await page.close();
+    app.stop();
+  }
+});
