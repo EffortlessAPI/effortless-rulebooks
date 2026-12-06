@@ -28,7 +28,7 @@ This folder is a **self-contained Effortless Rulebook (ERB) project**. The ruleb
 
 **This is the project's central theoretical claim, not a footnote — lead with it, not with the
 SDLAF machinery around it.** The rulebook's declarative core — Schema, Data, Lookups,
-Aggregations, Formulas (SDLAF), no recursion — is exactly **first-order logic with aggregates**
+Aggregations, side-effect-free Functions (SDLAF), no recursion — is exactly **first-order logic with aggregates**
 over a finite relational structure (FO + aggregation; the
 logic *L*<sub>aggr</sub> of Hella, Libkin, Nurmonen & Wong), the same expressivity SQL without
 `WITH RECURSIVE` has had for 25+ years. "FO(Aggr)" is not one standard name; spell the class out in

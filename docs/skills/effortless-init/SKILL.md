@@ -6,18 +6,11 @@
 ---
 name: effortless-init
 description: >
-  Use when initializing a new effortless project: "make this an effortless
-  project", "init effortless", "init effortless project", "set up effortless
-  here", "connect to Airtable", "hook up Airtable", or when an existing project
-  is missing CLAUDE.md / start.sh / the standard ERB directory layout.
-  Covers `effortless -init`, the standard directory structure, the project-level
-  CLAUDE.md template, start.sh, and the optional step of connecting an upstream
-  editing surface (Airtable/Excel) as an input spoke.
-  For Postgres-targeted first-run (preflight checks, init-db, full 7-step
-  bootstrap), use effortless-setup-postgres instead — that skill is a superset
-  for postgres projects.
-
-  **Scope (load gate):** Effortless projects, OR when the user explicitly asks to make a project Effortless / set up Effortless tooling.
+  Initialize an Effortless project — `effortless -init`, the standard directory layout,
+  the project CLAUDE.md marker, start.sh, optional Airtable/Excel input spoke. Triggers:
+  "make this an effortless project", "init effortless", "set up effortless here",
+  "connect to Airtable", or a project missing CLAUDE.md/start.sh. Postgres first-run:
+  use effortless-setup-postgres.
 audience: customer
 ---
 
@@ -157,6 +150,7 @@ This is an Effortless Rulebook (ERB) project. All development follows the effort
 6. **Always run `effortless build`** after any change reaches the rulebook hub.
 7. **Never reimplement business logic** in app code — consume calculated fields from views as opaque truth.
 8. **NO MIGRATIONS on this project's local Postgres.** `init-db.sh` drops + recreates the DB on every build — there is no `migrations/` folder, no migrations tracking table, no incremental SQL deltas. Never run `ALTER TABLE` against the live DB, never write SQL into `postgres/migrations/`, never insert into a `migrations` log. If the answer feels like "write a migration," the answer is **"edit the rulebook (directly, or via Airtable if connected) and rerun `effortless build`."** Bases-hosted DBs (`bases.effortlessapi.com`) are the lone exception — see `effortless-bases`.
+9. **Keep "Single Line Leaves" formatting when hand-editing the rulebook.** Every leaf object — a schema field definition, a data row — stays on one line, even though the file is pretty-printed and nested. Don't let an editor or formatter re-expand a field/row object across multiple lines (one key per line); that's what makes a megabyte-scale rulebook unwieldy instead of greppable/diffable. `effortless build` re-derives this automatically when it upserts computed values; hand-edits are on you to keep compliant. See `effortless-schema` for the full spec.
 
 ## Editing the Hub
 - **Rulebook-direct** (default for LLM-driven work): edit `effortless-rulebook/effortless-rulebook.json` (with permission), then `effortless build`.
@@ -168,7 +162,7 @@ This is an Effortless Rulebook (ERB) project. All development follows the effort
 - API Key: stored in ~/.ssotme/ssotme.key (set via `effortless -setAccountAPIKey airtable=...`)
 - Use the Airtable REST API for scalar field changes and CRUD.
 - Use OMNI (Playwright) for formula / lookup / rollup fields and new tables:
-  `node ~/.claude/skills/effortless-airtable-omni/omni-send.mjs {baseId} '<prompt>'`
+  `node "$OMNI" {baseId} '<prompt>'` (`$OMNI` resolved as in `effortless-airtable-omni` → Usage)
 
 ## The Effortless Loop
 CHANGE RULE (in rulebook JSON, or Airtable if connected) → `effortless build` → CONSUME generated views in app code → repeat.
@@ -200,7 +194,7 @@ claim, not a methodology pitch:
 
 - **All declaratively-expressible, finitely-computable, design-time semantics
   factor into SDLAF over a bitemporal ACID DAG.** Schema, Data, Lookups,
-  Aggregations, Formulas — in that substrate — are sufficient. No sidecar code,
+  Aggregations, side-effect-free Functions — in that substrate — are sufficient. No sidecar code,
   no DSL, no "drop down to procedural for the hard parts."
 - The substrate constraints (bitemporal, ACID, DAG, no many-to-many) are
   **load-bearing**, not stylistic. Bitemporality absorbs retroactive

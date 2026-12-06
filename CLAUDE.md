@@ -212,6 +212,18 @@ Every rulebook compiles to `vw_<entity>` views whose columns are exactly the ent
 
 There is no repo-wide "active project" scratchpad. The user's message names the project (a slug, a URL, a pasted table); if absent, ask. CLI work (`orchestration/orchestrate.sh` and everything it shells out to) sets `ERB_DOMAIN=<slug>`; the React explorer carries `?domain=`.
 
+# The F of SDLAF is a side-effect-free function (2026-12-06)
+
+When this repo names the five primitives it says **Schema, Data, Lookups, Aggregations and side-effect-free Functions**.
+The conjecture asks only that F be a well-defined function with no side effects, and it has no one official name: it is
+a *formula* in Excel, a *calculated field* in Airtable and in a rulebook (whose key is `formula`), a *lambda* in AWS or in
+mathematics. Owner, 2026-12-06: those are the host's words for the same thing, like Deutschland and Germany, and a decade
+of CMCC writing uses them interchangeably, so the wider corpus is not to be "aligned". In this repo's documentation, state
+the conjecture with "side-effect-free function" and use the host's word when speaking of the host ("the formula in that
+cell", "a calculated field"). The word is not "function" alone: that reads as "any code in a functional language", and F
+is a field of the model, never a program beside it. Rulebook rows and generated files still say what they said before
+this date (the SDLAF town's description says "Formulas"); they change with their rulebook, at its next edit and build.
+
 # Formula dialect — traps the transpiler will not report
 
 `rulebook-to-postgres` builds stay green while mistranslating these. Never use them:

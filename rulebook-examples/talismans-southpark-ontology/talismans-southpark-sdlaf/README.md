@@ -2,7 +2,7 @@
 
 The same town as the project around this folder (Jessica Talisman's South Park ontology: her
 facts and her five rules, and the two rules the rebuild added), written as an ordinary rulebook:
-Schema, Data, Lookups, Aggregations and Formulas, and nothing else. There is no subject–property–object store and
+Schema, Data, Lookups, Aggregations and side-effect-free Functions (here, a field's formula), and nothing else. There is no subject–property–object store and
 no rule engine. A fact is a row or a column of the table it is about, and each rule is a
 field.
 

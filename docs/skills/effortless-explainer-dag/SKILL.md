@@ -6,26 +6,11 @@
 ---
 name: effortless-explainer-dag
 description: >
-  Use when adding the Explainer DAG to any Effortless project — a
-  generated, embedded visualization of the rulebook's calculated-field
-  DAG that lets users click any cell/field and see exactly how it was
-  derived (raw inputs → lookups → calcs → aggregations), with RuleSpeak®
-  prose baked in at transpile time. Works in React, Vue, plain HTML,
-  Flask/Jinja, HTMX, etc. via the portable `rulebook-to-explainer-dag`
-  transpiler (vanilla JS + CSS, no React dependency).
-
-  Triggers: "add the explainer dag", "wire up the explainer", "install the
-  effortless explainer dag", "show the DAG in the UI", "rulebook-to-explainer-dag",
-  "explain a calculated field visually", "make calculated fields clickable",
-  "data-er-dag", "explainer DAG".
-
-  **Scope (load gate):** Loads **on demand only** — when the user explicitly
-  wants in-app field provenance / DAG visualization. **Not** part of the default
-  demo/POC bootstrap (that uses `rulebook-to-rulespeak` via effortless-rulespeak).
-  Effortless projects with a web UI (any stack). Does not require Airtable.
-  **This is the ONLY skill for explainer DAG work.** Do not load
-  `effortless-react-explainer-dag` (deprecated — wrong transpiler, wrong
-  integration model).
+  The in-app Explainer DAG (rulebook-to-explainer-dag, data-er-dag): hover a derived
+  value for its rule, and its witness (data-er-row): that row's actual values down to
+  ground truth. Triggers: "add the explainer dag", "make calculated fields clickable",
+  "show the witness / the proof / where this number came from". On demand; the only
+  skill for this.
 audience: customer
 ---
 
@@ -40,9 +25,29 @@ Users hover a derived cell for RuleSpeak® + upstream chips, double-click
 (or follow a link) for the full field DAG page. **Purely additive** — mark
 cells with `data-er-dag`, mount scripts + routes, done.
 
-> **Deprecated:** `rulebook-to-react-explainer-dag` and `<DagCell>` are
-> superseded. Remove that transpiler from `effortless.json` if present.
-> Use `rulebook-to-explainer-dag` + `data-er-dag` instead.
+> **`rulebook-to-react-explainer-dag` is retired (2026-11-22).** It is now one call to
+> `rulebook-to-explainer-dag` with `-p react=true`, so an app that still names it keeps
+> working. A React app names the new tool itself:
+> `rulebook-to-explainer-dag -i <rulebook> -p react=true` writes `explainer-dag/` (the one
+> explainer plus `shim.tsx`, exporting `DagCell`, `DagToggle`, `FieldDag`, `TablesIndex`,
+> `TablePage`, `RoutingContext`, `mergeRouting`). Delete the old package's `lib/`,
+> `components/`, `pages/` and `embedded-*.ts`. A table link is answered inside the page, so the
+> app needs no `/dag/:table` route. Any other host uses `data-er-dag` (below).
+
+> **Where a link goes (a bug fixed 2026-11-22).** Every link lands on an explainer page. With
+> `mode: "modal"` (the default for an app) a field opens in an overlay and a table opens the
+> explainer's own page (`/rulebook-explainer-dag/pages/index.html#/dag/<Table>`), a real
+> file: the app routes nothing. Choose `mode: "path"` ONLY if the host really serves `/dag`,
+> `/dag/:table` and `/dag/:table/:field`; otherwise the app's own router answers those
+> addresses (usually with its home page).
+
+> **The control and the defaults.** `init({ corner: "bottom-right" })` (or `top-left`,
+> `top-right`, `bottom-left`) pins the control to a corner of the window; or
+> `mountToggle: "#el"` puts it in the app's own element. It is two icons (download the
+> workbook; provenance on/off) that open to their words on hover. `xlsx: "/x.xlsx"` adds the
+> download (the file `rulebook-to-xlsx` wrote). `provenance: "off"` is where the badges START
+> (the person's choice then wins). The explainer's own pages have a left nav, grouped tables,
+> a filter, field tabs and a graph view.
 
 ## Agent hard rules — do NOT roll your own
 
@@ -136,21 +141,36 @@ where the web server serves static files:
 
 Verify output exists, e.g. `web/public/rulebook-explainer-dag/`.
 
+**Languages.** The command line above builds English only. Add `-p languages=all` to the
+`CommandLine` for every language (sixteen: `en de es fr it nl pt ru ja zh hi ar id ko tr vi`), or a
+list such as `-p languages=en,de,ja`; a typo fails the build and lists the valid codes. The page then
+speaks the one the host names, `EffortlessExplainer.init({ lang: "de" })`: the rule sentences, the formula's
+plain reading, every button and title and all of the witness's wording, with Arabic drawn right to left. A
+host that offers a language picker should list `EffortlessExplainer.languages()`. Table and field names,
+descriptions and data are the rulebook's own text and are not translated. A project on effortlessapi.com
+already builds with `languages=all`.
+
 ### Generated output (`rulebook-explainer-dag/`)
 
 | File | Purpose |
 |------|---------|
-| `embedded-graph.js` | Baked rulebook + RuleSpeak® fields/obligations |
+| `embedded-graph.js` | Baked rulebook (rules AND rows) + RuleSpeak® fields/obligations, with the build's stamp |
+| `stamp.json` | The build's stamp, alone: a page that is already open asks for it and loads the newer build (no script tag) |
 | `dag-resolver.js` | DAG resolution (`EffortlessDagResolver`) |
 | `routing.js` | hash / path / modal / callback routing |
 | `explainer-dag.js` | Init, cell enhancement, page renderers |
+| `witness.js`, `ts-strip.js` | The witness (§10); fetched by the page on first use, no script tag |
 | `dag.css` | Styles (cells, hover cards, pages, modal) |
 | `graph.json` | Raw rulebook export (debug) |
 | `pages/*.html` | Standalone shells (optional; SPAs use JS API) |
 | `integrate/snippet.html` | Copy-paste reference |
 
 After **any** rulebook edit, re-run build — `embedded-graph.js` is
-baked at transpile time; dev-server HMR will **not** refresh it.
+baked at transpile time; dev-server HMR will **not** refresh it. A page
+that is already open needs no reload: whenever a popup or a page of the
+explainer opens it asks for `stamp.json` and loads the newer build
+(`EffortlessExplainer.refresh()` asks at once). Serve the whole folder,
+`stamp.json` included.
 
 ---
 
@@ -341,8 +361,10 @@ Replace old `<DagCell table="…" field="…">` with a plain wrapper:
 - `Field` = PascalCase rulebook field name (not snake_case view column)
 - Wrong casing → badge silently skipped; verify against rulebook JSON
 
-**Interaction:** hover ƒ badge → RuleSpeak® hover card; double-click cell
-→ full DAG page; badge links respect `callback`/`path`/`hash` routing.
+**Interaction:** hover ƒ badge → RuleSpeak® hover card (a priority rule is a
+numbered outline; the card always links to its own field's page); double-click
+cell → full DAG page; badge links respect `callback`/`path`/`hash` routing.
+Add `data-er-row` for the witness (§10).
 
 ---
 
@@ -421,7 +443,10 @@ After build + web restart:
 ## 9. Pitfalls
 
 1. **Stale embedded graph** — must `./start.sh build` after rulebook
-   edits; restarting Vite alone is not enough.
+   edits; restarting Vite alone is not enough. (A project on
+   effortlessapi.com: the rulebook editor rebuilds it on every Save and
+   every build; if a popup shows an old rule or an old row, ask for a
+   Rebuild, never add a reload or a copy step.)
 
 2. **PascalCase mismatch** — `data-er-dag="invoices.totalDue"` silently
    does nothing.
@@ -443,6 +468,99 @@ After build + web restart:
 
 ---
 
+## 10. The witness: one row, down to ground truth
+
+The hover card and the field's page can show a cell **for one row**: its value,
+the step of a priority rule that applied, and every value it came from, each
+line opening onto what it came from until the lines are stored values ("ground
+truth"). Every value is computed in the page by the project's generated
+TypeScript (`rulebook-to-typescript`); the explainer evaluates nothing itself.
+
+The explainer turns the witness on **by itself** when that TypeScript is in its
+own folder, `rulebook-explainer-dag/typescript/`. No option, no forwarding rule.
+What is left for the app is one thing: **say which row a cell shows.**
+
+### A project on effortlessapi.com (the app loads the explainer from the editor)
+
+The engine's build writes the TypeScript there on every build. Do **not** add a
+build step, an `init` option, a proxy rule or a copy of anything. Do this:
+
+1. **Mark the row on every derived cell**, beside `data-er-dag`:
+
+   ```tsx
+   <span data-er-dag="Invoices.TotalDue" data-er-row={String(val(invoice, 'InvoiceId'))}>…</span>
+   ```
+
+   `data-er-row` is the row's key: the value of the table's `...Id` field (the
+   rulebook's primary key, e.g. `info.pkField`). A cell with no row still shows
+   its rule, never a witness. Put it in the one helper that wraps derived values
+   (the template's `display` in `RecordList.tsx`, or the app's own), so every
+   page gets it.
+2. **Only if people add or change rows in the app** (so the database holds rows
+   the rulebook does not): hand the explainer the live rows once they are loaded
+   and again after a save. Raw values are enough; keys as the API returns them:
+
+   ```ts
+   (window as any).EffortlessExplainer?.setRows({ Invoices: invoices, LineItems: lineItems });
+   ```
+
+   Every table the witnessed values read from must be in it (a lookup's parent,
+   an aggregation's children); tables left out keep the rulebook's rows. Without
+   this the witness uses the rulebook's own rows, and a row that is only in the
+   database says so.
+3. **Take out any drill-down of your own** ("See proof", an `#/explain/...`
+   page, a click handler that opens one, a server route that recomputes a value
+   or a `provenance.js`): the explainer replaces it. Never write a formula
+   evaluator or a proof page. An app built before 2026-11-22 may have one (the
+   witness did not exist yet): finding it is the cue to remove it and do steps 1
+   and 2, not to keep it beside the explainer.
+
+**A value saved in the rulebook editor reaches the witness by itself** (the
+editor rebuilds the explainer's files on Save, and the open page loads them the
+next time a popup opens). Do not add a rebuild, a reload or a refresh button
+for it. What it shows is the RULEBOOK's rows: a row changed only in the app
+(not saved to the rulebook) is the app's to hand over with `setRows` (step 2).
+
+**A published stage (Beta, Production) gets the explainer from its release**:
+the publish builds it, and the witness's TypeScript, from the rules being
+released and puts it where the app loads it. Never copy or commit
+`rulebook-explainer-dag/` into the app's `public/` folder to make a stage show
+it: a copy there is old the day after it is made.
+
+Then check: hover a marked cell → under the rule, "Witnessed, down to ground
+truth" with this row's value and inputs; open a line → what that value came
+from; the field's page has a Row picker. If the card shows the rule but no
+witness, the cell has no `data-er-row`, or the engine has not rebuilt since the
+witness shipped (2026-11-22): ask for a rebuild (`mcp__rulebook__restart_app` /
+Rebuild), never run a build yourself. If it says a `typescript/...` file
+"answered a web page", the app's dev server is forwarding `/rulebook-explainer-dag`
+to an editor that does not have it: compare `$LOOPS_APP_URL/rulebook-explainer-dag/typescript/erb_sdk.ts`
+with `$LOOPS_EDITOR_URL/...` and point the app at the project's own editor
+(`LOOPS_EDITOR_TARGET`). That is yours to fix; do not stop at "the platform".
+
+### Any other project (you run `effortless build` yourself)
+
+Add `rulebook-to-typescript` (the full form, never `-p simpleSyntax=true`)
+**after** the explainer's own step, writing into the explainer's folder:
+
+```json
+{
+  "IsSSoTTranspiler": false,
+  "Name": "rulebooktotypescript",
+  "RelativePath": "/web/public/rulebook-explainer-dag/typescript",
+  "CommandLine": "rulebook-to-typescript -i ../../../../effortless-rulebook/effortless-rulebook.json",
+  "IsDisabled": false
+}
+```
+
+(`RelativePath` = the explainer step's own `RelativePath` + `/rulebook-explainer-dag/typescript`;
+count the `../` in `-i` from there.) Then mark rows and hand over live rows as
+above. Only if the TypeScript must live somewhere else, name it:
+`EffortlessExplainer.init({ …, typescript: "/that-folder" })`;
+`typescript: false` turns the witness off.
+
+---
+
 ## Minimal checklist
 
 - [ ] `effortless -install rulebook-to-explainer-dag`
@@ -454,3 +572,4 @@ After build + web restart:
 - [ ] All derived displays use `data-er-dag="Table.Field"`
 - [ ] `enhanceCells()` after dynamic renders
 - [ ] Smoke test passes (§8)
+- [ ] (witness) `data-er-row` on every derived cell; live rows handed over if the app edits rows; off effortlessapi.com, `rulebook-to-typescript` writes into `rulebook-explainer-dag/typescript` (§10)

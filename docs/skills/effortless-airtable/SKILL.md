@@ -6,16 +6,9 @@
 ---
 name: effortless-airtable
 description: >
-  Use when making schema or data changes via the Airtable API in a project that
-  has *explicitly opted in* to Airtable as an input spoke — adding fields,
-  creating tables, modifying existing fields, or understanding Airtable API
-  limitations (e.g., formula fields cannot be created via API). Airtable is one
-  optional editing surface (sibling to Excel/Notion), not the framework's center.
-  Only relevant if the project is Airtable-connected (see "Is this an Airtable
-  project?" below); otherwise this is a Rulebook-First project (the best-practice
-  default) and edits go to the hub directly.
-
-  **Scope (load gate):** Effortless projects only — project root must contain `effortless.json` AND a CLAUDE.md identifying the project as ERB methodology. Do NOT load otherwise.
+  Airtable REST API schema/data changes (scalar fields, tables, CRUD, API limits) in an
+  ERB project that has explicitly opted into Airtable as an input spoke. Only applies if
+  the project is Airtable-connected; otherwise edits go to the rulebook directly.
 audience: customer
 ---
 
@@ -226,7 +219,7 @@ Options to present, in order of preference:
 1. **Rulebook-direct** — edit `effortless-rulebook.json` to add the formula/lookup field, then `effortless build`. The default for any non-Airtable project, and usually the most ergonomic path even for Airtable projects: the rulebook is JSON, LLMs edit it well, no Playwright/OMNI involved. (If the project is Airtable-connected, follow with a reverse-sync via `push-to-airtable/` so Airtable stays mirrored.)
 2. **OMNI via Playwright** — for changes that genuinely need to flow through Airtable first, see `effortless-airtable-omni`.
 3. **Airtable UI** — user makes the change manually in Airtable, then runs `effortless build`.
-4. **Customization file** — appropriate for SQL that the hub can't model (auth, RLS helpers); not the right fit for a calculated business field.
+4. **An `ERBCustomizations` row** — appropriate for SQL that the hub can't model (auth, RLS helpers); not the right fit for a calculated business field. Never a hand-edited `postgres/NNb-customize-*.sql` file: those are legacy, run only in Dev, and never reach a stage or Production. See `effortless-sql`.
 
 Wait for direction before proceeding.
 
