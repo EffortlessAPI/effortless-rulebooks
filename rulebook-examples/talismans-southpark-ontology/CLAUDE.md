@@ -540,6 +540,9 @@ store and no rule engine. Its README maps each fact and rule to its field.
 ## Folders
 
 - `talismans-southpark-sdlaf/` the SDLAF model, a project of its own (see above).
+  Its `office/` is the school office page (2026-12-06), served at `/sdlaf-model/office/`: a page of the model's own, made
+  from one sentence, that reads `/api/sdlaf`, holds no rules and names this model's tables (the one page that may: the
+  app's tabs are drawn from `FactPatterns`). `node --test testing/app/office.test.mjs` holds it to the engine.
 - `ontology/` the ontology as OWL (a build output of `oss-ontology-rulebook-to-owl`, which no conformance substrate
   grades). It was `owl/` for a few hours on 2026-12-01 and the open-source owl substrate was graded against this
   project at 74.8%, because the harness then took a step's folder name for the substrate; since 2026-12-02 a step is

@@ -137,6 +137,17 @@ rulebook, add its `FactPatterns` row, add the property to the ontology rulebook'
 ontology: add, rename or remove it there) and its facts ride in `OtherFacts`, so the model's page
 already shows it and states it, with no build.
 
+## A page of its own: the school office
+
+`office/` (served by the app at `/sdlaf-model/office/`) is a page made by Claude from one sentence: "each school, its
+students by grade, and a way to enroll someone". It is here to show what a new working screen costs once the town is a
+model people recognise. It holds no rules: what is a school, who is a student, the count and the big school mark are
+the model's computed fields (`GET /api/sdlaf`, from the engine picked in the app's header), and Enroll writes one
+enrollment the way the town's own pages do (`POST /api/sdlaf/edit`), so the same fact is on Talisman's explainer, in the
+OWL file and in every other form at once. Each derived value carries the explainer's mark. Unlike the app's four tabs,
+which are drawn from `FactPatterns`, this page names this model's tables and fields: it is a page for this town.
+`node --test testing/app/office.test.mjs` (from the project) holds what it shows to what the engine computes.
+
 ## Run it
 
 ```bash

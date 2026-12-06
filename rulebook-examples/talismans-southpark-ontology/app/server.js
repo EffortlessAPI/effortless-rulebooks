@@ -1101,7 +1101,8 @@ app.use('/sdlaf-rulebook', express.static(path.dirname(SDLAF_FILE), { maxAge: 0 
 const WITNESS_SOURCES = new Set(['erb_runtime.ts', 'erb_sdk.ts']);
 app.use('/sdlaf-model/explainer/rulebook-explainer-dag/typescript', (req, res, next) => (WITNESS_SOURCES.has(req.path.slice(1)) ? next() : res.status(404).end()),
   express.static(path.join(SDLAF_DIR, 'effortless-typescript'), { maxAge: 0 }));
-for (const folder of ['rulespeak', 'explainer']) app.use(`/sdlaf-model/${folder}`, express.static(path.join(SDLAF_DIR, folder), { maxAge: 0 }));
+// (office: the school office page, a page of the model's own made by Claude from one sentence; it reads /api/sdlaf and holds no rules)
+for (const folder of ['rulespeak', 'explainer', 'office']) app.use(`/sdlaf-model/${folder}`, express.static(path.join(SDLAF_DIR, folder), { maxAge: 0 }));
 app.use('/', express.static(path.join(HERE, 'public')));
 
 app.listen(PORT, '127.0.0.1', () => console.log(`South Park explainer on http://localhost:${PORT} (rulebook ${path.relative(REPO, HUB)}, database ${DATABASE_URL})`));
