@@ -193,8 +193,11 @@ is asked the same questions.
   says goes into the rows. Its words are `owl-check-*` in `PageTexts`. The comparison applies no rule: a fact that
   may follow from a self link is listed as that, and `testing/app/owl-reasoner.test.mjs` proves it by stating
   those links here and asking again.
-- **Where there is no Docker (a published site) Ask HermiT says so.** That is a stopgap, like an editor that
-  cannot start: the published stage has no Java, and `needs` in `effortless-app.json` cannot ask for one yet.
+- **Where there is no Docker (a published site) HermiT runs as a Java process** (2026-12-07): the runner
+  (`take-test.py`, `_robot`) fetches a private JRE (Temurin 17, from Adoptium) and the pinned `robot.jar` (v1.9.11,
+  sha256 checked) once into `southpark-robot/` of the temporary folder and runs ROBOT on it; the first Ask HermiT
+  there takes the download. Docker stays the way wherever it is installed with the image (`ROBOT_FORCE_LOCAL=1` takes
+  the Java one, for a test). It needs the stage to reach github.com and api.adoptium.net.
 - `node --test testing/app/owl.test.mjs` (the file out and back in) and `node --test testing/app/owl-reasoner.test.mjs`
   (random towns, every rule, axioms the seed lacks; a few minutes; skipped with the reason when HermiT is not
   there). `python3 ../../scripts/tests/test_ontology_owl.py` and `test_owl_reasoner.py` hold the platform's side.

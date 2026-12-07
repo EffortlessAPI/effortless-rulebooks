@@ -13,8 +13,8 @@ concluded, fact for fact:
                          ontologist expects, the rules it is asked with), answered by the engine's values, by HermiT
                          (holds, does-not-hold, not-known) and by pySHACL's closed world, each graded or reported.
 
-HermiT is run the way the conformance harness already runs it for a generated ontology: ROBOT in Docker
-(``execution-substrates/owl/take-test.py``, whose runner is used here, not copied). It is the answer key, never
+HermiT is run the way the conformance harness already runs it for a generated ontology: ROBOT in Docker, or
+as a Java process where there is no Docker (``execution-substrates/owl/take-test.py``, whose runner is used here, not copied). It is the answer key, never
 an engine: nothing it says goes into the rulebook.
 
 Two things are not a disagreement, and both are counted in the result, never dropped in silence:
@@ -41,8 +41,6 @@ from __future__ import annotations
 import importlib.util
 import json
 import re
-import shutil
-import subprocess
 import sys
 import tempfile
 from pathlib import Path
@@ -71,17 +69,9 @@ def _runner():
 
 
 def available() -> tuple:
-    """(True, None), or (False, why HermiT cannot be asked on this machine)."""
-    if shutil.which("docker") is None:
-        return False, "docker is not installed, and HermiT runs through ROBOT in Docker"
-    runner = _runner()
-    try:
-        found = subprocess.run(["docker", "image", "inspect", runner.ROBOT_IMAGE], capture_output=True, timeout=30)
-    except subprocess.TimeoutExpired:
-        return False, "Docker did not answer within 30 seconds"
-    if found.returncode != 0:
-        return False, f"the Docker image {runner.ROBOT_IMAGE} is not here (docker pull {runner.ROBOT_IMAGE}), or Docker is not running"
-    return True, None
+    """(True, None), or (False, why HermiT cannot be asked on this machine). ROBOT runs in Docker where there is
+    Docker, and otherwise as a Java process on a private runtime the runner fetches once (the first call can take a minute)."""
+    return _runner().robot_available()
 
 
 def reason(turtle_text: str) -> dict:
@@ -114,6 +104,10 @@ def reason(turtle_text: str) -> dict:
                                  "--output", "/out/profile.txt",
                                  "reason", "--reasoner", "hermit",
                                  "--axiom-generators", "ClassAssertion PropertyAssertion",
+                                 # every class a thing is entailed to be in, not only the narrowest: ROBOT asserts the
+                                 # direct types alone by default, so a Student who is a Person through rdfs:subClassOf
+                                 # came back as a Student and "is a Person" was reported as a fact HermiT does not hold
+                                 "--include-indirect", "true",
                                  "--output", "/out/reasoned.ttl")
         except runner._RobotCouldNotFinish as e:
             return {"ran": False, "reason": str(e)}

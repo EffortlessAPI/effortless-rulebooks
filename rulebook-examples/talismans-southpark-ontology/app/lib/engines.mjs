@@ -69,7 +69,17 @@ export function liveRoot(repoRoot) {
 // starts with none), they are installed once into a temporary folder and found through PYTHONPATH.
 const PYDEPS = path.join(os.tmpdir(), 'southpark-pydeps');
 let packages = null;
-export const pythonEnv = () => ({ ...process.env, PYTHONPATH: [PYDEPS, process.env.PYTHONPATH].filter(Boolean).join(path.delimiter) });
+// Docker is where HermiT runs (through ROBOT). An app started with a trimmed PATH (the preview's) does not see it
+// although it is installed, so where `docker` is not on the PATH the folders it is usually installed in are added
+// after it. A published stage has none of them, and nothing is added there.
+const DOCKER_FOLDERS = ['/opt/homebrew/bin', '/usr/local/bin', '/Applications/Docker.app/Contents/Resources/bin'];
+export function withDockerOnPath(env) {
+  const folders = String(env.PATH || '').split(path.delimiter).filter(Boolean);
+  if (folders.some((f) => fs.existsSync(path.join(f, 'docker')))) return env;
+  const found = DOCKER_FOLDERS.filter((f) => !folders.includes(f) && fs.existsSync(path.join(f, 'docker')));
+  return found.length ? { ...env, PATH: [...folders, ...found].join(path.delimiter) } : env;
+}
+export const pythonEnv = () => withDockerOnPath({ ...process.env, PYTHONPATH: [PYDEPS, process.env.PYTHONPATH].filter(Boolean).join(path.delimiter) });
 export function ensurePythonPackages() {
   if (!packages) {
     // rdflib and pyoxigraph for the OWL engine; pyshacl (with owlrl) for the town's open- and closed-world readings.
