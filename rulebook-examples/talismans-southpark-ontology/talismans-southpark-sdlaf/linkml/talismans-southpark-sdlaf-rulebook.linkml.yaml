@@ -188,13 +188,6 @@ classes:
         description: 'The Subclass rule, which this rebuild added: a member of a class is a member of the class it is a kind of (a Student is a Person).'
         range: boolean
         required: true
-      CountOfIndividuals:
-        description: Individuals in the world.
-        range: integer
-        annotations:
-          erb:fieldType: aggregation
-          erb:nullable: false
-          erb:formula: =COUNTIFS(Individuals!{{Reasoning}}, Reasoning!{{ReasoningId}})
       CountOfPeople:
         description: Individuals known to be a Person, asserted or concluded.
         range: integer
@@ -792,20 +785,6 @@ classes:
           erb:fieldType: aggregation
           erb:nullable: false
           erb:formula: =COUNTIFS(Ancestries!{{Descendant}}, Individuals!{{IndividualId}}, Ancestries!{{Holds}}, TRUE())
-      RecordedDescendantCount:
-        description: 'Everybody below this individual in the family tree as recorded, at any depth: the closure of the parenthood rows (Parenthoods.LineageClosure), whatever the rule switches say. With Inverse, Subproperty and Transitive on and no ancestor stated outright it equals DescendantCount, which is the same answer reached in rounds: a test holds the two to each other.'
-        range: integer
-        annotations:
-          erb:fieldType: aggregation
-          erb:nullable: false
-          erb:formula: =COUNTIFS(vw_parenthoods_closure!{{FromId}}, Individuals!{{IndividualId}})
-      RecordedAncestorCount:
-        description: 'Everybody above this individual in the family tree as recorded, at any depth: the closure of the parenthood rows, whatever the rule switches say.'
-        range: integer
-        annotations:
-          erb:fieldType: aggregation
-          erb:nullable: false
-          erb:formula: =COUNTIFS(vw_parenthoods_closure!{{ToId}}, Individuals!{{IndividualId}})
       StatedSpouseCount:
         description: Marriages this individual stated.
         range: integer
@@ -968,12 +947,6 @@ classes:
         annotations:
           erb:fieldType: calculated
           erb:formula: =IF(AND({{ChildOfHolds}}, NOT({{IsStatedAsChildOf}})), TRUE())
-      ChildOfSentence:
-        description: The parenthood in words, from the child's end.
-        range: string
-        annotations:
-          erb:fieldType: calculated
-          erb:formula: =CONCAT({{ChildLabel}}, " is child of ", {{ParentLabel}})
       ParentChildKey:
         description: The pair, parent first.
         range: string
@@ -1012,14 +985,6 @@ classes:
         annotations:
           erb:fieldType: calculated
           erb:formula: =IF(AND({{DisjointIsOn}}, {{ParentOfHolds}}, {{ParentIsSpouseOfChild}}), TRUE())
-      LineageClosure:
-        description: 'The family tree as recorded: everybody a parenthood row leads to, at any depth (vw_parenthoods_closure: from_id, to_id, hop_distance, is_inferred). A true transitive closure, which each engine computes by its own means, with no rounds and no limit of depth. It reads every parenthood on record, whichever end stated it, and asks no rule. The Transitive RULE, which a switch turns on and off and which also reads stated ancestors, is Ancestries.'
-        range: string
-        annotations:
-          erb:fieldType: closure
-          erb:EdgeTable: Parenthoods
-          erb:FromColumn: Parent
-          erb:ToColumn: Child
       IsSelfLink:
         description: 'A contradiction: nobody is their own parent (isParentOf is irreflexive).'
         range: boolean
@@ -1109,30 +1074,12 @@ classes:
         annotations:
           erb:fieldType: calculated
           erb:formula: ={{ReverseStatedCount}} > 0
-      IsOnlyStatement:
-        description: This is the only row for this pair.
-        range: boolean
-        annotations:
-          erb:fieldType: calculated
-          erb:formula: =NOT({{ReverseIsStated}})
-      MirrorHolds:
-        description: 'Her isSpouseOf fact holds from the other end too: stated there, or the Symmetric rule mirrors this row.'
-        range: boolean
-        annotations:
-          erb:fieldType: calculated
-          erb:formula: =IF(OR({{SymmetricIsOn}}, {{ReverseIsStated}}), TRUE())
       MirrorIsConcluded:
         description: 'The mirrored fact is a conclusion: the Symmetric rule is on and the other end did not state it.'
         range: boolean
         annotations:
           erb:fieldType: calculated
           erb:formula: =IF(AND({{SymmetricIsOn}}, NOT({{ReverseIsStated}})), TRUE())
-      MirrorSentence:
-        description: The mirrored fact in words.
-        range: string
-        annotations:
-          erb:fieldType: calculated
-          erb:formula: =CONCAT({{PartnerBLabel}}, " is spouse of ", {{PartnerALabel}})
       IsSelfLink:
         description: 'A contradiction: nobody is linked to themselves this way (the property is irreflexive).'
         range: boolean
@@ -1208,30 +1155,12 @@ classes:
         annotations:
           erb:fieldType: calculated
           erb:formula: ={{ReverseStatedCount}} > 0
-      IsOnlyStatement:
-        description: This is the only row for this pair.
-        range: boolean
-        annotations:
-          erb:fieldType: calculated
-          erb:formula: =NOT({{ReverseIsStated}})
-      MirrorHolds:
-        description: 'Her isFriendOf fact holds from the other end too: stated there, or the Symmetric rule mirrors this row.'
-        range: boolean
-        annotations:
-          erb:fieldType: calculated
-          erb:formula: =IF(OR({{SymmetricIsOn}}, {{ReverseIsStated}}), TRUE())
       MirrorIsConcluded:
         description: 'The mirrored fact is a conclusion: the Symmetric rule is on and the other end did not state it.'
         range: boolean
         annotations:
           erb:fieldType: calculated
           erb:formula: =IF(AND({{SymmetricIsOn}}, NOT({{ReverseIsStated}})), TRUE())
-      MirrorSentence:
-        description: The mirrored fact in words.
-        range: string
-        annotations:
-          erb:fieldType: calculated
-          erb:formula: =CONCAT({{FriendBLabel}}, " is friend of ", {{FriendALabel}})
       IsSelfLink:
         description: 'A contradiction: nobody is linked to themselves this way (the property is irreflexive).'
         range: boolean
@@ -1843,12 +1772,6 @@ classes:
         annotations:
           erb:fieldType: calculated
           erb:formula: =AND({{IsOn}}, {{StatedSeq}} = {{IndividualLatestSeq}})
-      KeyIsCanonical:
-        description: The key is individual|property|sequence, which the current-record lookup relies on.
-        range: boolean
-        annotations:
-          erb:fieldType: calculated
-          erb:formula: ={{GradeLevelRecordId}} = CONCAT({{Individual}}, "|hasGradeLevel|", {{StatedSeq}})
   RoleRecords:
     description: Every role stated for an individual; the latest one stated is in effect, like a grade level.
     attributes:
@@ -1900,12 +1823,6 @@ classes:
         annotations:
           erb:fieldType: calculated
           erb:formula: =AND({{IsOn}}, {{StatedSeq}} = {{IndividualLatestSeq}})
-      KeyIsCanonical:
-        description: The key is individual|property|sequence, which the current-record lookup relies on.
-        range: boolean
-        annotations:
-          erb:fieldType: calculated
-          erb:formula: ={{RoleRecordId}} = CONCAT({{Individual}}, "|hasRole|", {{StatedSeq}})
   OtherFacts:
     description: 'Stated facts of her ontology that this model has no table or column for: a property nobody has modelled yet, a second age, a fact about a class. They are carried word for word, counted as stated, and go back to her ontology unchanged; no rule here reads them. Give a property a column or a table (and a FactPatterns row) and its facts move there.'
     attributes:
@@ -2211,6 +2128,9 @@ classes:
       DisjointClasses:
         description: 'rulebook-to-ontology column DisjointClasses: classes this field''s class shares no member with.'
         range: string
+      Include:
+        description: 'Whether the field is conceptual: part of the town as an ontology, and so in the OWL and every export. A field with no row here, or whose row does not say TRUE, is administrative (a label for the page, a count for a card, the scaffolding of a rule) and is left out.'
+        range: boolean
   Vocabularies:
     description: The vocabularies outside this ontology that its terms are written in or linked to. This rebuild added the table; her page links to none.
     attributes:

@@ -4,7 +4,7 @@
 English Execution Substrate - One-Shot All-Entities LLM Run
 ======================================================================
 
-  Loaded specification.md (2137 chars)
+  Loaded specification.md (3009 chars)
   Loaded 1 entities, 3 records total
     - customers: 3 records
 
@@ -12,7 +12,7 @@ English Execution Substrate - One-Shot All-Entities LLM Run
 PROMPT (first 2 lines):
   You are taking a test. Follow the English specification below to fill in
   every null derived field in the test data. The data spans multiple tables and many
-  ... (113 total lines, 4269 chars)
+  ... (143 total lines, 5141 chars)
 ============================================================
 Calling OpenAI (gpt-4o-mini)... please wait...
 ============================================================

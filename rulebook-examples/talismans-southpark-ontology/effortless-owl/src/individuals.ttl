@@ -10146,6 +10146,51 @@ talismans-south-park-ontology-explainer:owl-imported-same a talismans-south-park
     talismans-south-park-ontology-explainer:pageTextId "owl-imported-same" ;
     talismans-south-park-ontology-explainer:text "The file says what the ontology already says: nothing changed." .
 
+talismans-south-park-ontology-explainer:linkml-heading a talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "linkml-heading" ;
+    talismans-south-park-ontology-explainer:pageTextId "linkml-heading" ;
+    talismans-south-park-ontology-explainer:text "{form}: its schema and its rows as LinkML, and LinkML data read back" .
+
+talismans-south-park-ontology-explainer:linkml-schema a talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "linkml-schema" ;
+    talismans-south-park-ontology-explainer:pageTextId "linkml-schema" ;
+    talismans-south-park-ontology-explainer:text "LinkML schema" .
+
+talismans-south-park-ontology-explainer:linkml-data a talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "linkml-data" ;
+    talismans-south-park-ontology-explainer:pageTextId "linkml-data" ;
+    talismans-south-park-ontology-explainer:text "LinkML data" .
+
+talismans-south-park-ontology-explainer:linkml-import a talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "linkml-import" ;
+    talismans-south-park-ontology-explainer:pageTextId "linkml-import" ;
+    talismans-south-park-ontology-explainer:text "Import LinkML data" .
+
+talismans-south-park-ontology-explainer:linkml-export-running a talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "linkml-export-running" ;
+    talismans-south-park-ontology-explainer:pageTextId "linkml-export-running" ;
+    talismans-south-park-ontology-explainer:text "Writing LinkML… {seconds} s" .
+
+talismans-south-park-ontology-explainer:linkml-exported a talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "linkml-exported" ;
+    talismans-south-park-ontology-explainer:pageTextId "linkml-exported" ;
+    talismans-south-park-ontology-explainer:text "The LinkML is ready: downloading {file}." .
+
+talismans-south-park-ontology-explainer:linkml-import-running a talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "linkml-import-running" ;
+    talismans-south-park-ontology-explainer:pageTextId "linkml-import-running" ;
+    talismans-south-park-ontology-explainer:text "Reading LinkML… {seconds} s" .
+
+talismans-south-park-ontology-explainer:linkml-imported a talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "linkml-imported" ;
+    talismans-south-park-ontology-explainer:pageTextId "linkml-imported" ;
+    talismans-south-park-ontology-explainer:text "Imported {rows} changed rows from the LinkML data. Review them, then save." .
+
+talismans-south-park-ontology-explainer:linkml-import-stale a talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "linkml-import-stale" ;
+    talismans-south-park-ontology-explainer:pageTextId "linkml-import-stale" ;
+    talismans-south-park-ontology-explainer:text "The rows changed while the LinkML data was being read (an edit, a click on the explainer, or Discard), so nothing was imported: importing now would undo that change. Import the file again." .
+
 talismans-south-park-ontology-explainer:footer-swap a talismans-south-park-ontology-explainer:PageTexts ;
     erb:key "footer-swap" ;
     talismans-south-park-ontology-explainer:pageTextId "footer-swap" ;
@@ -10721,6 +10766,14 @@ talismans-south-park-ontology-explainer:RulebookTools-owl a talismans-south-park
     talismans-south-park-ontology-explainer:sortOrder 8 ;
     talismans-south-park-ontology-explainer:form "ontology" .
 
+talismans-south-park-ontology-explainer:linkml a talismans-south-park-ontology-explainer:RulebookTools ;
+    erb:key "linkml" ;
+    talismans-south-park-ontology-explainer:rulebookToolId "linkml" ;
+    talismans-south-park-ontology-explainer:label "LinkML, both ways" ;
+    talismans-south-park-ontology-explainer:adds "The rulebook as a LinkML schema (a class per table, an attribute per field, each formula carried as it is written) and its rows as LinkML data, which LinkML's own validator accepts. Download either, edit the data, and import it again." ;
+    talismans-south-park-ontology-explainer:sortOrder 9 ;
+    talismans-south-park-ontology-explainer:form "ontology" .
+
 talismans-south-park-ontology-explainer:editor a talismans-south-park-ontology-explainer:RulebookTools ;
     erb:key "editor" ;
     talismans-south-park-ontology-explainer:rulebookToolId "editor" ;
@@ -10728,7 +10781,7 @@ talismans-south-park-ontology-explainer:editor a talismans-south-park-ontology-e
     talismans-south-park-ontology-explainer:adds "The generated editor for tables, fields and formulas, with its own database and API. Its Save writes the rulebook file, and this app takes it in as the next version." ;
     talismans-south-park-ontology-explainer:href "editor" ;
     talismans-south-park-ontology-explainer:linkText "Open the rulebook editor" ;
-    talismans-south-park-ontology-explainer:sortOrder 9 ;
+    talismans-south-park-ontology-explainer:sortOrder 10 ;
     talismans-south-park-ontology-explainer:form "ontology" .
 
 talismans-south-park-ontology-explainer:rulebook a talismans-south-park-ontology-explainer:RulebookTools ;
@@ -10738,7 +10791,7 @@ talismans-south-park-ontology-explainer:rulebook a talismans-south-park-ontology
     talismans-south-park-ontology-explainer:adds "One JSON file holds the whole model, one field or one row per line. Everything on this page is built from it." ;
     talismans-south-park-ontology-explainer:href "/file.html?form=ontology" ;
     talismans-south-park-ontology-explainer:linkText "Open the file" ;
-    talismans-south-park-ontology-explainer:sortOrder 10 ;
+    talismans-south-park-ontology-explainer:sortOrder 11 ;
     talismans-south-park-ontology-explainer:form "ontology" .
 
 talismans-south-park-ontology-explainer:concept-engines a talismans-south-park-ontology-explainer:RulebookTools ;
@@ -10813,6 +10866,14 @@ talismans-south-park-ontology-explainer:concept-owl a talismans-south-park-ontol
     talismans-south-park-ontology-explainer:sortOrder 8 ;
     talismans-south-park-ontology-explainer:form "concept" .
 
+talismans-south-park-ontology-explainer:concept-linkml a talismans-south-park-ontology-explainer:RulebookTools ;
+    erb:key "concept-linkml" ;
+    talismans-south-park-ontology-explainer:rulebookToolId "concept-linkml" ;
+    talismans-south-park-ontology-explainer:label "LinkML, both ways" ;
+    talismans-south-park-ontology-explainer:adds "The concept tables as a LinkML schema (a class per class and per property of the ontology) and their rows as LinkML data. Import the data again: the edits come back as the matching changes of the ontology." ;
+    talismans-south-park-ontology-explainer:sortOrder 9 ;
+    talismans-south-park-ontology-explainer:form "concept" .
+
 talismans-south-park-ontology-explainer:concept-editor a talismans-south-park-ontology-explainer:RulebookTools ;
     erb:key "concept-editor" ;
     talismans-south-park-ontology-explainer:rulebookToolId "concept-editor" ;
@@ -10820,7 +10881,7 @@ talismans-south-park-ontology-explainer:concept-editor a talismans-south-park-on
     talismans-south-park-ontology-explainer:adds "The generated editor for tables, fields and formulas, opened on the concept rulebook, with its own database and API. Its Save writes the concept rulebook file, and this app takes it into the ontology as the next version." ;
     talismans-south-park-ontology-explainer:href "editor" ;
     talismans-south-park-ontology-explainer:linkText "Open the concept rulebook editor" ;
-    talismans-south-park-ontology-explainer:sortOrder 9 ;
+    talismans-south-park-ontology-explainer:sortOrder 10 ;
     talismans-south-park-ontology-explainer:form "concept" .
 
 talismans-south-park-ontology-explainer:concept-rulebook a talismans-south-park-ontology-explainer:RulebookTools ;
@@ -10830,7 +10891,7 @@ talismans-south-park-ontology-explainer:concept-rulebook a talismans-south-park-
     talismans-south-park-ontology-explainer:adds "One JSON file holds the concept rulebook, one field or one row per line. The build writes it from the rulebook, and so does Save." ;
     talismans-south-park-ontology-explainer:href "/file.html?form=concept" ;
     talismans-south-park-ontology-explainer:linkText "Open the file" ;
-    talismans-south-park-ontology-explainer:sortOrder 10 ;
+    talismans-south-park-ontology-explainer:sortOrder 11 ;
     talismans-south-park-ontology-explainer:form "concept" .
 
 talismans-south-park-ontology-explainer:sdlaf-explainer a talismans-south-park-ontology-explainer:RulebookTools ;
@@ -10861,6 +10922,14 @@ talismans-south-park-ontology-explainer:sdlaf-xlsx a talismans-south-park-ontolo
     talismans-south-park-ontology-explainer:sortOrder 7 ;
     talismans-south-park-ontology-explainer:form "sdlaf" .
 
+talismans-south-park-ontology-explainer:sdlaf-linkml a talismans-south-park-ontology-explainer:RulebookTools ;
+    erb:key "sdlaf-linkml" ;
+    talismans-south-park-ontology-explainer:rulebookToolId "sdlaf-linkml" ;
+    talismans-south-park-ontology-explainer:label "LinkML, both ways" ;
+    talismans-south-park-ontology-explainer:adds "The model as a LinkML schema, every lookup, aggregation and formula carried as it is written, and its rows as LinkML data. Import the data again: the edits come back as her facts." ;
+    talismans-south-park-ontology-explainer:sortOrder 8 ;
+    talismans-south-park-ontology-explainer:form "sdlaf" .
+
 talismans-south-park-ontology-explainer:sdlaf-editor a talismans-south-park-ontology-explainer:RulebookTools ;
     erb:key "sdlaf-editor" ;
     talismans-south-park-ontology-explainer:rulebookToolId "sdlaf-editor" ;
@@ -10868,7 +10937,7 @@ talismans-south-park-ontology-explainer:sdlaf-editor a talismans-south-park-onto
     talismans-south-park-ontology-explainer:adds "The generated editor for tables, fields and formulas, opened on the model's rulebook, with its own database and API." ;
     talismans-south-park-ontology-explainer:href "editor" ;
     talismans-south-park-ontology-explainer:linkText "Open the model's rulebook editor" ;
-    talismans-south-park-ontology-explainer:sortOrder 8 ;
+    talismans-south-park-ontology-explainer:sortOrder 9 ;
     talismans-south-park-ontology-explainer:form "sdlaf" .
 
 talismans-south-park-ontology-explainer:sdlaf-rulebook a talismans-south-park-ontology-explainer:RulebookTools ;
@@ -10878,7 +10947,7 @@ talismans-south-park-ontology-explainer:sdlaf-rulebook a talismans-south-park-on
     talismans-south-park-ontology-explainer:adds "One JSON file holds the model's rulebook, one field or one row per line. Save writes it with the ontology's." ;
     talismans-south-park-ontology-explainer:href "/file.html?form=sdlaf" ;
     talismans-south-park-ontology-explainer:linkText "Open the file" ;
-    talismans-south-park-ontology-explainer:sortOrder 9 ;
+    talismans-south-park-ontology-explainer:sortOrder 10 ;
     talismans-south-park-ontology-explainer:form "sdlaf" .
 
 # === Individuals: Rules ===

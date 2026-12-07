@@ -417,13 +417,18 @@ window.RulebookAdmin = (function () {
     // The ontology as OWL: a reasoner's reading of it beside this page's, the file itself, and a file taken in.
     if ($('ask-reasoner')) {
       $('ask-reasoner').addEventListener('click', () => askReasoner({ api, T, box: $('conformance') }));
-      $('owl-download').addEventListener('click', () => {
+      // Fetched, then saved: a link the browser follows saves a refusal (JSON) as a file of its own, "ontology.json".
+      $('owl-download').addEventListener('click', () => act(async () => {
         $('more-menu').open = false;
+        const res = await fetch(`/api/owl/ontology.ttl?backend=${encodeURIComponent(engineId)}`);
+        if (!res.ok) throw new Error((await res.json().catch(() => ({}))).error || `The download failed (${res.status})`);
+        const name = /filename="([^"]+)"/.exec(res.headers.get('content-disposition') || '')?.[1] || 'ontology.ttl';
+        const url = URL.createObjectURL(await res.blob());
         const a = document.createElement('a');
-        a.href = `/api/owl/ontology.ttl?backend=${encodeURIComponent(engineId)}`;
-        a.download = '';
+        a.href = url; a.download = name;
         document.body.append(a); a.click(); a.remove();
-      });
+        setTimeout(() => URL.revokeObjectURL(url), 10000);
+      }));
       $('owl-import').addEventListener('change', (e) => act(async () => {
         const file = e.target.files[0];
         if (!file) return;

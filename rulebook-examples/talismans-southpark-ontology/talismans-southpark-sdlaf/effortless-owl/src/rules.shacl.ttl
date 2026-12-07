@@ -1368,43 +1368,6 @@ south-park-ontology-in-sdlaf-shapes:Friendships_ReverseIsStated a sh:NodeShape ;
             }
         """ ;
     ] .
-south-park-ontology-in-sdlaf-shapes:Friendships_IsOnlyStatement a sh:NodeShape ;
-    sh:targetClass south-park-ontology-in-sdlaf:Friendships ;
-    sh:order 4 ;
-    sh:rule [
-        a sh:SPARQLRule ;
-        rdfs:label "rule_Friendships_IsOnlyStatement" ;
-        sh:construct """
-            PREFIX south-park-ontology-in-sdlaf: <https://example.org/south-park-ontology-in-sdlaf#>
-            CONSTRUCT {
-                $this south-park-ontology-in-sdlaf:isOnlyStatement ?_result .
-            }
-            WHERE {
-    $this a south-park-ontology-in-sdlaf:Friendships .
-    OPTIONAL { $this south-park-ontology-in-sdlaf:reverseIsStated ?reverse_is_stated . }
-                BIND((!(COALESCE(?reverse_is_stated, false))) AS ?_result)
-            }
-        """ ;
-    ] .
-south-park-ontology-in-sdlaf-shapes:Friendships_MirrorHolds a sh:NodeShape ;
-    sh:targetClass south-park-ontology-in-sdlaf:Friendships ;
-    sh:order 4 ;
-    sh:rule [
-        a sh:SPARQLRule ;
-        rdfs:label "rule_Friendships_MirrorHolds" ;
-        sh:construct """
-            PREFIX south-park-ontology-in-sdlaf: <https://example.org/south-park-ontology-in-sdlaf#>
-            CONSTRUCT {
-                $this south-park-ontology-in-sdlaf:mirrorHolds ?_result .
-            }
-            WHERE {
-    $this a south-park-ontology-in-sdlaf:Friendships .
-    OPTIONAL { $this south-park-ontology-in-sdlaf:reverseIsStated ?reverse_is_stated . }
-    OPTIONAL { $this south-park-ontology-in-sdlaf:symmetricIsOn ?symmetric_is_on . }
-                BIND(IF(COALESCE((COALESCE(?symmetric_is_on, false) || COALESCE(?reverse_is_stated, false)), false), true, "") AS ?_result)
-            }
-        """ ;
-    ] .
 south-park-ontology-in-sdlaf-shapes:Friendships_MirrorIsConcluded a sh:NodeShape ;
     sh:targetClass south-park-ontology-in-sdlaf:Friendships ;
     sh:order 4 ;
@@ -1421,26 +1384,6 @@ south-park-ontology-in-sdlaf-shapes:Friendships_MirrorIsConcluded a sh:NodeShape
     OPTIONAL { $this south-park-ontology-in-sdlaf:reverseIsStated ?reverse_is_stated . }
     OPTIONAL { $this south-park-ontology-in-sdlaf:symmetricIsOn ?symmetric_is_on . }
                 BIND(IF(COALESCE((COALESCE(?symmetric_is_on, false) && COALESCE((!(COALESCE(?reverse_is_stated, false))), false)), false), true, "") AS ?_result)
-            }
-        """ ;
-    ] .
-south-park-ontology-in-sdlaf-shapes:Friendships_MirrorSentence a sh:NodeShape ;
-    sh:targetClass south-park-ontology-in-sdlaf:Friendships ;
-    sh:order 2 ;
-    sh:rule [
-        a sh:SPARQLRule ;
-        rdfs:label "rule_Friendships_MirrorSentence" ;
-        sh:construct """
-            PREFIX south-park-ontology-in-sdlaf: <https://example.org/south-park-ontology-in-sdlaf#>
-            PREFIX erb: <https://effortlessapi.com/ns/erb#>
-            CONSTRUCT {
-                $this south-park-ontology-in-sdlaf:mirrorSentence ?_result .
-            }
-            WHERE {
-    $this a south-park-ontology-in-sdlaf:Friendships .
-    OPTIONAL { $this south-park-ontology-in-sdlaf:friendALabel ?friend_a_label . OPTIONAL { ?friend_a_label erb:key ?friend_a_label__key . } }
-    OPTIONAL { $this south-park-ontology-in-sdlaf:friendBLabel ?friend_b_label . OPTIONAL { ?friend_b_label erb:key ?friend_b_label__key . } }
-                BIND(CONCAT(COALESCE(COALESCE(?friend_b_label__key, IF(isIRI(?friend_b_label), REPLACE(STR(?friend_b_label), "^.*[#/]", ""), STR(?friend_b_label))), ""), " is friend of ", COALESCE(COALESCE(?friend_a_label__key, IF(isIRI(?friend_a_label), REPLACE(STR(?friend_a_label), "^.*[#/]", ""), STR(?friend_a_label))), "")) AS ?_result)
             }
         """ ;
     ] .
@@ -1541,27 +1484,6 @@ south-park-ontology-in-sdlaf-shapes:GradeLevelRecords_IsCurrent a sh:NodeShape ;
     OPTIONAL { $this south-park-ontology-in-sdlaf:isOn ?is_on . }
     OPTIONAL { $this south-park-ontology-in-sdlaf:statedSeq ?stated_seq . }
                 BIND((COALESCE(?is_on, false) && COALESCE((COALESCE(?stated_seq, 0) = COALESCE(?individual_latest_seq, 0)), false)) AS ?_result)
-            }
-        """ ;
-    ] .
-south-park-ontology-in-sdlaf-shapes:GradeLevelRecords_KeyIsCanonical a sh:NodeShape ;
-    sh:targetClass south-park-ontology-in-sdlaf:GradeLevelRecords ;
-    sh:order 1 ;
-    sh:rule [
-        a sh:SPARQLRule ;
-        rdfs:label "rule_GradeLevelRecords_KeyIsCanonical" ;
-        sh:construct """
-            PREFIX south-park-ontology-in-sdlaf: <https://example.org/south-park-ontology-in-sdlaf#>
-            PREFIX erb: <https://effortlessapi.com/ns/erb#>
-            CONSTRUCT {
-                $this south-park-ontology-in-sdlaf:keyIsCanonical ?_result .
-            }
-            WHERE {
-    $this a south-park-ontology-in-sdlaf:GradeLevelRecords .
-    OPTIONAL { $this south-park-ontology-in-sdlaf:gradeLevelRecordId ?grade_level_record_id . }
-    OPTIONAL { $this south-park-ontology-in-sdlaf:individual ?individual . OPTIONAL { ?individual erb:key ?individual__key . } }
-    OPTIONAL { $this south-park-ontology-in-sdlaf:statedSeq ?stated_seq . OPTIONAL { ?stated_seq erb:key ?stated_seq__key . } }
-                BIND(COALESCE((?grade_level_record_id = CONCAT(COALESCE(COALESCE(?individual__key, IF(isIRI(?individual), REPLACE(STR(?individual), "^.*[#/]", ""), STR(?individual))), ""), "|hasGradeLevel|", COALESCE(COALESCE(?stated_seq__key, IF(isIRI(?stated_seq), REPLACE(STR(?stated_seq), "^.*[#/]", ""), STR(?stated_seq))), ""))), false) AS ?_result)
             }
         """ ;
     ] .
@@ -2818,52 +2740,6 @@ south-park-ontology-in-sdlaf-shapes:Individuals_AncestorCount a sh:NodeShape ;
             }
         """ ;
     ] .
-south-park-ontology-in-sdlaf-shapes:Individuals_RecordedDescendantCount a sh:NodeShape ;
-    sh:targetClass south-park-ontology-in-sdlaf:Individuals ;
-    sh:order 1 ;
-    sh:rule [
-        a sh:SPARQLRule ;
-        rdfs:label "rule_Individuals_RecordedDescendantCount" ;
-        sh:construct """
-            PREFIX south-park-ontology-in-sdlaf: <https://example.org/south-park-ontology-in-sdlaf#>
-            CONSTRUCT {
-                $this south-park-ontology-in-sdlaf:recordedDescendantCount ?_result .
-            }
-            WHERE {
-    $this a south-park-ontology-in-sdlaf:Individuals .
-                OPTIONAL {
-                    SELECT $this (COUNT(*) AS ?_agg1) WHERE {
-                        $this a south-park-ontology-in-sdlaf:Individuals .
-                        $this south-park-ontology-in-sdlaf:lineage+ ?b .
-                    } GROUP BY $this
-                }
-                BIND(COALESCE(?_agg1, 0) AS ?_result)
-            }
-        """ ;
-    ] .
-south-park-ontology-in-sdlaf-shapes:Individuals_RecordedAncestorCount a sh:NodeShape ;
-    sh:targetClass south-park-ontology-in-sdlaf:Individuals ;
-    sh:order 1 ;
-    sh:rule [
-        a sh:SPARQLRule ;
-        rdfs:label "rule_Individuals_RecordedAncestorCount" ;
-        sh:construct """
-            PREFIX south-park-ontology-in-sdlaf: <https://example.org/south-park-ontology-in-sdlaf#>
-            CONSTRUCT {
-                $this south-park-ontology-in-sdlaf:recordedAncestorCount ?_result .
-            }
-            WHERE {
-    $this a south-park-ontology-in-sdlaf:Individuals .
-                OPTIONAL {
-                    SELECT $this (COUNT(*) AS ?_agg1) WHERE {
-                        $this a south-park-ontology-in-sdlaf:Individuals .
-                        ?a south-park-ontology-in-sdlaf:lineage+ $this .
-                    } GROUP BY $this
-                }
-                BIND(COALESCE(?_agg1, 0) AS ?_result)
-            }
-        """ ;
-    ] .
 south-park-ontology-in-sdlaf-shapes:Individuals_StatedSpouseCount a sh:NodeShape ;
     sh:targetClass south-park-ontology-in-sdlaf:Individuals ;
     sh:order 1 ;
@@ -3272,43 +3148,6 @@ south-park-ontology-in-sdlaf-shapes:Marriages_ReverseIsStated a sh:NodeShape ;
             }
         """ ;
     ] .
-south-park-ontology-in-sdlaf-shapes:Marriages_IsOnlyStatement a sh:NodeShape ;
-    sh:targetClass south-park-ontology-in-sdlaf:Marriages ;
-    sh:order 4 ;
-    sh:rule [
-        a sh:SPARQLRule ;
-        rdfs:label "rule_Marriages_IsOnlyStatement" ;
-        sh:construct """
-            PREFIX south-park-ontology-in-sdlaf: <https://example.org/south-park-ontology-in-sdlaf#>
-            CONSTRUCT {
-                $this south-park-ontology-in-sdlaf:isOnlyStatement ?_result .
-            }
-            WHERE {
-    $this a south-park-ontology-in-sdlaf:Marriages .
-    OPTIONAL { $this south-park-ontology-in-sdlaf:reverseIsStated ?reverse_is_stated . }
-                BIND((!(COALESCE(?reverse_is_stated, false))) AS ?_result)
-            }
-        """ ;
-    ] .
-south-park-ontology-in-sdlaf-shapes:Marriages_MirrorHolds a sh:NodeShape ;
-    sh:targetClass south-park-ontology-in-sdlaf:Marriages ;
-    sh:order 4 ;
-    sh:rule [
-        a sh:SPARQLRule ;
-        rdfs:label "rule_Marriages_MirrorHolds" ;
-        sh:construct """
-            PREFIX south-park-ontology-in-sdlaf: <https://example.org/south-park-ontology-in-sdlaf#>
-            CONSTRUCT {
-                $this south-park-ontology-in-sdlaf:mirrorHolds ?_result .
-            }
-            WHERE {
-    $this a south-park-ontology-in-sdlaf:Marriages .
-    OPTIONAL { $this south-park-ontology-in-sdlaf:reverseIsStated ?reverse_is_stated . }
-    OPTIONAL { $this south-park-ontology-in-sdlaf:symmetricIsOn ?symmetric_is_on . }
-                BIND(IF(COALESCE((COALESCE(?symmetric_is_on, false) || COALESCE(?reverse_is_stated, false)), false), true, "") AS ?_result)
-            }
-        """ ;
-    ] .
 south-park-ontology-in-sdlaf-shapes:Marriages_MirrorIsConcluded a sh:NodeShape ;
     sh:targetClass south-park-ontology-in-sdlaf:Marriages ;
     sh:order 4 ;
@@ -3325,26 +3164,6 @@ south-park-ontology-in-sdlaf-shapes:Marriages_MirrorIsConcluded a sh:NodeShape ;
     OPTIONAL { $this south-park-ontology-in-sdlaf:reverseIsStated ?reverse_is_stated . }
     OPTIONAL { $this south-park-ontology-in-sdlaf:symmetricIsOn ?symmetric_is_on . }
                 BIND(IF(COALESCE((COALESCE(?symmetric_is_on, false) && COALESCE((!(COALESCE(?reverse_is_stated, false))), false)), false), true, "") AS ?_result)
-            }
-        """ ;
-    ] .
-south-park-ontology-in-sdlaf-shapes:Marriages_MirrorSentence a sh:NodeShape ;
-    sh:targetClass south-park-ontology-in-sdlaf:Marriages ;
-    sh:order 2 ;
-    sh:rule [
-        a sh:SPARQLRule ;
-        rdfs:label "rule_Marriages_MirrorSentence" ;
-        sh:construct """
-            PREFIX south-park-ontology-in-sdlaf: <https://example.org/south-park-ontology-in-sdlaf#>
-            PREFIX erb: <https://effortlessapi.com/ns/erb#>
-            CONSTRUCT {
-                $this south-park-ontology-in-sdlaf:mirrorSentence ?_result .
-            }
-            WHERE {
-    $this a south-park-ontology-in-sdlaf:Marriages .
-    OPTIONAL { $this south-park-ontology-in-sdlaf:partnerALabel ?partner_a_label . OPTIONAL { ?partner_a_label erb:key ?partner_a_label__key . } }
-    OPTIONAL { $this south-park-ontology-in-sdlaf:partnerBLabel ?partner_b_label . OPTIONAL { ?partner_b_label erb:key ?partner_b_label__key . } }
-                BIND(CONCAT(COALESCE(COALESCE(?partner_b_label__key, IF(isIRI(?partner_b_label), REPLACE(STR(?partner_b_label), "^.*[#/]", ""), STR(?partner_b_label))), ""), " is spouse of ", COALESCE(COALESCE(?partner_a_label__key, IF(isIRI(?partner_a_label), REPLACE(STR(?partner_a_label), "^.*[#/]", ""), STR(?partner_a_label))), "")) AS ?_result)
             }
         """ ;
     ] .
@@ -3672,26 +3491,6 @@ south-park-ontology-in-sdlaf-shapes:Parenthoods_ChildOfIsConcluded a sh:NodeShap
             }
         """ ;
     ] .
-south-park-ontology-in-sdlaf-shapes:Parenthoods_ChildOfSentence a sh:NodeShape ;
-    sh:targetClass south-park-ontology-in-sdlaf:Parenthoods ;
-    sh:order 2 ;
-    sh:rule [
-        a sh:SPARQLRule ;
-        rdfs:label "rule_Parenthoods_ChildOfSentence" ;
-        sh:construct """
-            PREFIX south-park-ontology-in-sdlaf: <https://example.org/south-park-ontology-in-sdlaf#>
-            PREFIX erb: <https://effortlessapi.com/ns/erb#>
-            CONSTRUCT {
-                $this south-park-ontology-in-sdlaf:childOfSentence ?_result .
-            }
-            WHERE {
-    $this a south-park-ontology-in-sdlaf:Parenthoods .
-    OPTIONAL { $this south-park-ontology-in-sdlaf:childLabel ?child_label . OPTIONAL { ?child_label erb:key ?child_label__key . } }
-    OPTIONAL { $this south-park-ontology-in-sdlaf:parentLabel ?parent_label . OPTIONAL { ?parent_label erb:key ?parent_label__key . } }
-                BIND(CONCAT(COALESCE(COALESCE(?child_label__key, IF(isIRI(?child_label), REPLACE(STR(?child_label), "^.*[#/]", ""), STR(?child_label))), ""), " is child of ", COALESCE(COALESCE(?parent_label__key, IF(isIRI(?parent_label), REPLACE(STR(?parent_label), "^.*[#/]", ""), STR(?parent_label))), "")) AS ?_result)
-            }
-        """ ;
-    ] .
 south-park-ontology-in-sdlaf-shapes:Parenthoods_ParentChildKey a sh:NodeShape ;
     sh:targetClass south-park-ontology-in-sdlaf:Parenthoods ;
     sh:order 1 ;
@@ -3935,30 +3734,6 @@ south-park-ontology-in-sdlaf-shapes:Reasoning_Name a sh:NodeShape ;
     $this a south-park-ontology-in-sdlaf:Reasoning .
     OPTIONAL { $this south-park-ontology-in-sdlaf:label ?label . }
                 BIND(?label AS ?_result)
-            }
-        """ ;
-    ] .
-south-park-ontology-in-sdlaf-shapes:Reasoning_CountOfIndividuals a sh:NodeShape ;
-    sh:targetClass south-park-ontology-in-sdlaf:Reasoning ;
-    sh:order 1 ;
-    sh:rule [
-        a sh:SPARQLRule ;
-        rdfs:label "rule_Reasoning_CountOfIndividuals" ;
-        sh:construct """
-            PREFIX south-park-ontology-in-sdlaf: <https://example.org/south-park-ontology-in-sdlaf#>
-            CONSTRUCT {
-                $this south-park-ontology-in-sdlaf:countOfIndividuals ?_result .
-            }
-            WHERE {
-    $this a south-park-ontology-in-sdlaf:Reasoning .
-                OPTIONAL {
-                    SELECT $this (COUNT(?child) AS ?_agg1) WHERE {
-                        $this a south-park-ontology-in-sdlaf:Reasoning .
-                    ?child a south-park-ontology-in-sdlaf:Individuals .
-                    ?child south-park-ontology-in-sdlaf:reasoning $this .
-                    } GROUP BY $this
-                }
-                BIND(COALESCE(?_agg1, 0) AS ?_result)
             }
         """ ;
     ] .
@@ -4976,27 +4751,6 @@ south-park-ontology-in-sdlaf-shapes:RoleRecords_IsCurrent a sh:NodeShape ;
             }
         """ ;
     ] .
-south-park-ontology-in-sdlaf-shapes:RoleRecords_KeyIsCanonical a sh:NodeShape ;
-    sh:targetClass south-park-ontology-in-sdlaf:RoleRecords ;
-    sh:order 1 ;
-    sh:rule [
-        a sh:SPARQLRule ;
-        rdfs:label "rule_RoleRecords_KeyIsCanonical" ;
-        sh:construct """
-            PREFIX south-park-ontology-in-sdlaf: <https://example.org/south-park-ontology-in-sdlaf#>
-            PREFIX erb: <https://effortlessapi.com/ns/erb#>
-            CONSTRUCT {
-                $this south-park-ontology-in-sdlaf:keyIsCanonical ?_result .
-            }
-            WHERE {
-    $this a south-park-ontology-in-sdlaf:RoleRecords .
-    OPTIONAL { $this south-park-ontology-in-sdlaf:individual ?individual . OPTIONAL { ?individual erb:key ?individual__key . } }
-    OPTIONAL { $this south-park-ontology-in-sdlaf:roleRecordId ?role_record_id . }
-    OPTIONAL { $this south-park-ontology-in-sdlaf:statedSeq ?stated_seq . OPTIONAL { ?stated_seq erb:key ?stated_seq__key . } }
-                BIND(COALESCE((?role_record_id = CONCAT(COALESCE(COALESCE(?individual__key, IF(isIRI(?individual), REPLACE(STR(?individual), "^.*[#/]", ""), STR(?individual))), ""), "|hasRole|", COALESCE(COALESCE(?stated_seq__key, IF(isIRI(?stated_seq), REPLACE(STR(?stated_seq), "^.*[#/]", ""), STR(?stated_seq))), ""))), false) AS ?_result)
-            }
-        """ ;
-    ] .
 
 # === Cardinality: single-valued forward FK properties ===
 south-park-ontology-in-sdlaf-shapes:AncestriesCardinality a sh:NodeShape ;
@@ -5051,4 +4805,4 @@ south-park-ontology-in-sdlaf-shapes:VocabularyLinksCardinality a sh:NodeShape ;
     sh:targetClass south-park-ontology-in-sdlaf:VocabularyLinks ;
     sh:property [ sh:path south-park-ontology-in-sdlaf:vocabulary ; sh:maxCount 1 ] .
 
-# Generated 230 SHACL rules
+# Generated 218 SHACL rules

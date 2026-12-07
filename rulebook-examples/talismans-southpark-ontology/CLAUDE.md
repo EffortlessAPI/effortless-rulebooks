@@ -20,8 +20,14 @@ engines. The README is the user-facing account; this file is how to work on it.
 **The tests run on demand, not after every change** (owner, 2026-11-29: "We don't need to run the app
 tests on every change. The tests can be on demand, or when needed."). Run the one test that covers what
 you changed, when you are about to commit it or when the owner asks; never the whole suite after each
-edit, and never while the owner is using the app on this machine (they start servers, a headless Chrome
-and builds, and `compare-with-her-app.mjs` writes the app's own database).
+edit.
+
+**You may always stop, build, test and start the app on this machine** (owner, 2026-12-07: "you should ALWAYS be
+able to restart the app. That's what debugging is for. We're on localhost."). A running app on 43210 is never a
+reason to hold back a build or a test, and never something to ask about: stop it, do the work, and start it again
+with `./start.sh` in the foreground (a detached one is refused by Postgres.app). Say in your report that you
+restarted it. Until this date this file said never to test while the owner was using the app, and a session waited
+on him. This is about this machine only: a published stage is production and needs his yes.
 
 - `node testing/her-app/compare-app-with-her-app.mjs --engine=all` runs her whole page
   script against a stub document and this project's real server side by side, gives both
@@ -193,8 +199,11 @@ is asked the same questions.
   says goes into the rows. Its words are `owl-check-*` in `PageTexts`. The comparison applies no rule: a fact that
   may follow from a self link is listed as that, and `testing/app/owl-reasoner.test.mjs` proves it by stating
   those links here and asking again.
-- **Where there is no Docker (a published site) Ask HermiT says so.** That is a stopgap, like an editor that
-  cannot start: the published stage has no Java, and `needs` in `effortless-app.json` cannot ask for one yet.
+- **Where there is no Docker (a published site) HermiT runs as a Java process** (2026-12-07): the runner
+  (`take-test.py`, `_robot`) fetches a private JRE (Temurin 17, from Adoptium) and the pinned `robot.jar` (v1.9.11,
+  sha256 checked) once into `southpark-robot/` of the temporary folder and runs ROBOT on it; the first Ask HermiT
+  there takes the download. Docker stays the way wherever it is installed with the image (`ROBOT_FORCE_LOCAL=1` takes
+  the Java one, for a test). It needs the stage to reach github.com and api.adoptium.net.
 - `node --test testing/app/owl.test.mjs` (the file out and back in) and `node --test testing/app/owl-reasoner.test.mjs`
   (random towns, every rule, axioms the seed lacks; a few minutes; skipped with the reason when HermiT is not
   there). `python3 ../../scripts/tests/test_ontology_owl.py` and `test_owl_reasoner.py` hold the platform's side.

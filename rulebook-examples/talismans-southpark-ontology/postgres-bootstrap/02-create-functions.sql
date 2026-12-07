@@ -330,16 +330,6 @@ RETURNS TEXT AS $$
   SELECT ((SELECT NULLIF(label, '') FROM rules WHERE rule_id = p_rule_id))::text;
 $$ LANGUAGE sql STABLE;
 
--- calc_rules_count_of_firings
--- Field: Rules.CountOfFirings
--- Type: aggregation | DataType: integer | Returns: INTEGER
-
-
-CREATE OR REPLACE FUNCTION calc_rules_count_of_firings(p_rule_id TEXT)
-RETURNS INTEGER AS $$
-  SELECT ((SELECT COALESCE(SUM((((SELECT (calc_firings_fired_in_round6_unit(erb_r1.firing_id))::integer))::integer)::numeric), 0) FROM firings erb_r1 WHERE rule = p_rule_id))::integer;
-$$ LANGUAGE sql STABLE;
-
 -- calc_firing_kinds_rule_enabled
 -- Field: FiringKinds.RuleEnabled
 -- Type: lookup | DataType: boolean | Returns: BOOLEAN
@@ -978,17 +968,6 @@ RETURNS INTEGER AS $$
   SELECT (SELECT calc_graphs_next_fact_sort_order(graph_id) FROM graphs WHERE graph_id = (SELECT graph FROM statements WHERE statement_id = p_statement_id));
 $$ LANGUAGE sql STABLE;
 
--- calc_statements_subject_node_kind
--- Field: Statements.SubjectNodeKind
--- Type: lookup | DataType: string | Returns: TEXT
--- Lookup: NodeKind from related Things
-
-
-CREATE OR REPLACE FUNCTION calc_statements_subject_node_kind(p_statement_id TEXT)
-RETURNS TEXT AS $$
-  SELECT (SELECT calc_things_node_kind(thing_id) FROM things WHERE thing_id = (SELECT subject FROM statements WHERE statement_id = p_statement_id));
-$$ LANGUAGE sql STABLE;
-
 -- calc_statements_object_thing_node_kind
 -- Field: Statements.ObjectThingNodeKind
 -- Type: lookup | DataType: string | Returns: TEXT
@@ -1434,16 +1413,6 @@ RETURNS NUMERIC AS $$
   SELECT ((SELECT COALESCE(MIN((((SELECT ((COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT ((COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT (calc_firings_round(erb_r1.firing_id)) AS v OFFSET 0) __safe_numeric), 0) * COALESCE(1000000000000000, 0))) AS v OFFSET 0) __safe_numeric), 0) + COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT ((COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT ((COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT (calc_firings_first_snap_position(erb_r1.firing_id)) AS v OFFSET 0) __safe_numeric), 0) * COALESCE(100000000, 0))) AS v OFFSET 0) __safe_numeric), 0) + COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT ((COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT ((COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT (calc_firings_kind_sort_order(erb_r1.firing_id)) AS v OFFSET 0) __safe_numeric), 0) * COALESCE(10000000, 0))) AS v OFFSET 0) __safe_numeric), 0) + COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT (CASE WHEN ((NULLIF(erb_r1.second, '')) IS NULL OR (NULLIF(erb_r1.second, ''))::text = '') THEN (0)::text ELSE (calc_firings_second_snap_position(erb_r1.firing_id))::text END) AS v OFFSET 0) __safe_numeric), 0))) AS v OFFSET 0) __safe_numeric), 0))) AS v OFFSET 0) __safe_numeric), 0)))::numeric))::numeric)::numeric), 0) FROM firings erb_r1 WHERE target = p_statement_id AND ((SELECT (calc_firings_fired_in_round6_unit(erb_r1.firing_id))::integer))::integer = 1))::numeric;
 $$ LANGUAGE sql STABLE;
 
--- calc_statements_count_of_chosen_firings
--- Field: Statements.CountOfChosenFirings
--- Type: aggregation | DataType: integer | Returns: INTEGER
-
-
-CREATE OR REPLACE FUNCTION calc_statements_count_of_chosen_firings(p_statement_id TEXT)
-RETURNS INTEGER AS $$
-  SELECT ((SELECT COALESCE(SUM((((SELECT (CASE WHEN calc_firings_is_chosen(erb_r1.firing_id) THEN (1)::text ELSE (0)::text END)::integer))::integer)::numeric), 0) FROM firings erb_r1 WHERE target = p_statement_id))::integer;
-$$ LANGUAGE sql STABLE;
-
 -- calc_statements_subject_node_key
 -- Field: Statements.SubjectNodeKey
 -- Type: calculated | DataType: string | Returns: TEXT
@@ -1555,17 +1524,6 @@ $$ LANGUAGE sql STABLE;
 CREATE OR REPLACE FUNCTION calc_firings_kind_sort_order(p_firing_id TEXT)
 RETURNS INTEGER AS $$
   SELECT (SELECT sort_order::integer FROM firing_kinds WHERE firing_kind_id = (SELECT kind FROM firings WHERE firing_id = p_firing_id));
-$$ LANGUAGE sql STABLE;
-
--- calc_firings_target_name
--- Field: Firings.TargetName
--- Type: lookup | DataType: string | Returns: TEXT
--- Lookup: Name from related Statements
-
-
-CREATE OR REPLACE FUNCTION calc_firings_target_name(p_firing_id TEXT)
-RETURNS TEXT AS $$
-  SELECT (SELECT calc_statements_name(statement_id) FROM statements WHERE statement_id = (SELECT target FROM firings WHERE firing_id = p_firing_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_firings_target_subject_label
@@ -2102,16 +2060,6 @@ RETURNS BOOLEAN AS $$
   SELECT ((COALESCE(COALESCE((calc_firings_fired_unit(p_firing_id))::NUMERIC, 0) = 1, FALSE) AND COALESCE(calc_firings_target_is_conclusion(p_firing_id), FALSE) AND COALESCE(COALESCE(calc_firings_order_key(p_firing_id), 0) = COALESCE(calc_firings_target_first_fired_order_key(p_firing_id), 0), FALSE)));
 $$ LANGUAGE sql STABLE;
 
--- calc_firings_chosen_unit
--- Field: Firings.ChosenUnit
--- Type: calculated | DataType: integer | Returns: INTEGER
-
-
-CREATE OR REPLACE FUNCTION calc_firings_chosen_unit(p_firing_id TEXT)
-RETURNS INTEGER AS $$
-  SELECT (CASE WHEN calc_firings_is_chosen(p_firing_id) THEN (1)::text ELSE (0)::text END)::integer;
-$$ LANGUAGE sql STABLE;
-
 -- calc_firings_card_text
 -- Field: Firings.CardText
 -- Type: calculated | DataType: string | Returns: TEXT
@@ -2227,16 +2175,6 @@ RETURNS TEXT AS $$
   SELECT ((SELECT NULLIF(label, '') FROM vocabularies WHERE vocabulary_id = p_vocabulary_id))::text;
 $$ LANGUAGE sql STABLE;
 
--- calc_vocabularies_count_of_links
--- Field: Vocabularies.CountOfLinks
--- Type: aggregation | DataType: integer | Returns: INTEGER
-
-
-CREATE OR REPLACE FUNCTION calc_vocabularies_count_of_links(p_vocabulary_id TEXT)
-RETURNS INTEGER AS $$
-  SELECT ((SELECT COUNT(*) FROM vocabulary_links WHERE vocabulary = (SELECT NULLIF(vocabulary_id, '') FROM vocabularies WHERE vocabulary_id = p_vocabulary_id)))::integer;
-$$ LANGUAGE sql STABLE;
-
 -- calc_vocabulary_links_namespace
 -- Field: VocabularyLinks.Namespace
 -- Type: lookup | DataType: string | Returns: TEXT
@@ -2304,16 +2242,6 @@ $$ LANGUAGE sql STABLE;
 CREATE OR REPLACE FUNCTION get_vocabularies_sort_order(p_vocabulary_id TEXT)
 RETURNS INTEGER AS $$
   SELECT (SELECT sort_order FROM vocabularies WHERE vocabulary_id = p_vocabulary_id);
-$$ LANGUAGE sql STABLE;
-
--- calc_vocabulary_links_iri
--- Field: VocabularyLinks.Iri
--- Type: calculated | DataType: string | Returns: TEXT
-
-
-CREATE OR REPLACE FUNCTION calc_vocabulary_links_iri(p_vocabulary_link_id TEXT)
-RETURNS TEXT AS $$
-  SELECT (CONCAT(calc_vocabulary_links_namespace(p_vocabulary_link_id), (SELECT NULLIF(local_name, '') FROM vocabulary_links WHERE vocabulary_link_id = p_vocabulary_link_id)))::text;
 $$ LANGUAGE sql STABLE;
 
 -- calc_vocabulary_links_curie

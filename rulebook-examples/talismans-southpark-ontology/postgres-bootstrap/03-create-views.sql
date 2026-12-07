@@ -101,8 +101,7 @@ SELECT
   t.is_enabled,                                                                 -- The rule's checkbox.
   t.sort_order,                                                                 -- Position in the rule list.
   t.is_addition,                                                                -- TRUE for a rule this rebuild added. Her page has the five where it is FALSE, and shows no other.
-  calc_rules_name(t.rule_id) AS name,                                           -- Order 1. The rule's name.
-  calc_rules_count_of_firings(t.rule_id) AS count_of_firings                    -- Order 27. Rule applications that fired, counting every derivation.
+  calc_rules_name(t.rule_id) AS name                                            -- Order 1. The rule's name.
 FROM rules t;
 
 -- ----------------------------------------------------------------------------
@@ -289,10 +288,8 @@ SELECT
   calc_statements_first_round_one_order_key(t.statement_id) AS first_round_one_order_key,-- Order 7. Order key of the first one-premise rule application that concludes this fact from a stated fact, in the first round.
   calc_statements_snap_position(t.statement_id) AS snap_position,               -- Order 29. Where the page's reasoner meets this fact as a premise: a stated fact at its list position; a fact a one-premise rule concluded from a stated fact after every stated fact, in the order it was concluded (her page's order); any other conclusion after those, by its round.
   calc_statements_first_fired_order_key(t.statement_id) AS first_fired_order_key,-- Order 32. Order key of the first rule application that concludes this fact, in the page reasoner's order.
-  calc_statements_count_of_chosen_firings(t.statement_id) AS count_of_chosen_firings,-- Order 36. Rule applications shown as this fact's conclusion card: one for a conclusion, zero otherwise.
   calc_statements_subject_node_key(t.statement_id) AS subject_node_key,         -- Order 1. The graph node this fact starts from.
   calc_statements_object_node_key(t.statement_id) AS object_node_key,           -- Order 2. The graph node this fact points at: the thing, or one node per value and datatype.
-  calc_statements_subject_node_kind(t.statement_id) AS subject_node_kind,       -- Order 31. How the graph draws the subject.
   calc_statements_object_thing_node_kind(t.statement_id) AS object_thing_node_kind,-- Order 31. How the graph draws the object thing.
   calc_statements_object_node_kind(t.statement_id) AS object_node_kind,         -- Order 32. How the graph draws the object: a value, a class, a place or a person.
   calc_statements_object_value_node_label(t.statement_id) AS object_value_node_label,-- Order 1. The small label under a value node.
@@ -319,7 +316,6 @@ SELECT
   calc_firings_rule_enabled(t.firing_id) AS rule_enabled,                       -- Order 1. Whether the rule is switched on.
   calc_firings_kind_wording(t.firing_id) AS kind_wording,                       -- Order 1. How the card names the rule.
   calc_firings_kind_sort_order(t.firing_id) AS kind_sort_order,                 -- Order 1. The kind's place in the reasoner's order.
-  calc_firings_target_name(t.firing_id) AS target_name,                         -- Order 4. The concluded fact in words.
   calc_firings_target_subject_label(t.firing_id) AS target_subject_label,       -- Order 2. The concluded fact's subject.
   calc_firings_target_property_label(t.firing_id) AS target_property_label,     -- Order 2. The concluded fact's property.
   calc_firings_target_object_text(t.firing_id) AS target_object_text,           -- Order 3. The concluded fact's object.
@@ -364,7 +360,6 @@ SELECT
   calc_firings_round(t.firing_id) AS round,                                     -- Order 26. The round in which this application first fires: 1 when every premise is a stated fact, 2 when a premise was concluded in the first round, and so on; 0 when it does not fire.
   calc_firings_order_key(t.firing_id) AS order_key,                             -- Order 31. The page reasoner's order: by round, then premise, then rule kind, then second premise.
   calc_firings_is_chosen(t.firing_id) AS is_chosen,                             -- Order 34. The application the conclusions panel shows for its fact: the first one in the reasoner's order.
-  calc_firings_chosen_unit(t.firing_id) AS chosen_unit,                         -- Order 35. 1 when this application is shown.
   calc_firings_card_text(t.firing_id) AS card_text,                             -- Order 35. The conclusion card's provenance line, in the page's wording.
   calc_firings_name(t.firing_id) AS name                                        -- Order 1. The application's key.
 FROM firings t;
@@ -403,8 +398,7 @@ SELECT
   t.namespace,                                                                  -- The IRI every term of the vocabulary starts with.
   t.homepage,                                                                   -- Where the vocabulary is described.
   t.sort_order,                                                                 -- Position in the list.
-  calc_vocabularies_name(t.vocabulary_id) AS name,                              -- Order 1. The vocabulary's name.
-  calc_vocabularies_count_of_links(t.vocabulary_id) AS count_of_links           -- Order 1. Terms of this ontology written in or linked to this vocabulary.
+  calc_vocabularies_name(t.vocabulary_id) AS name                               -- Order 1. The vocabulary's name.
 FROM vocabularies t;
 
 -- ----------------------------------------------------------------------------
@@ -424,7 +418,6 @@ SELECT
   calc_vocabulary_links_namespace(t.vocabulary_link_id) AS namespace,           -- Order 1. The vocabulary's namespace.
   calc_vocabulary_links_thing_label(t.vocabulary_link_id) AS thing_label,       -- Order 1. The thing's name.
   calc_vocabulary_links_property_label(t.vocabulary_link_id) AS property_label, -- Order 1. The property's wording.
-  calc_vocabulary_links_iri(t.vocabulary_link_id) AS iri,                       -- Order 2. The outside term's IRI.
   calc_vocabulary_links_curie(t.vocabulary_link_id) AS curie,                   -- Order 1. The outside term as prefix:name.
   calc_vocabulary_links_term_label(t.vocabulary_link_id) AS term_label,         -- Order 2. The name of the thing or property the link is about.
   calc_vocabulary_links_name(t.vocabulary_link_id) AS name                      -- Order 3. The link in words.

@@ -4831,6 +4831,33 @@ INSERT INTO page_texts (page_text_id, text)
 VALUES ('owl-imported-same', 'The file says what the ontology already says: nothing changed.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
+VALUES ('linkml-heading', '{form}: its schema and its rows as LinkML, and LinkML data read back') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('linkml-schema', 'LinkML schema') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('linkml-data', 'LinkML data') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('linkml-import', 'Import LinkML data') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('linkml-export-running', 'Writing LinkML… {seconds} s') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('linkml-exported', 'The LinkML is ready: downloading {file}.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('linkml-import-running', 'Reading LinkML… {seconds} s') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('linkml-imported', 'Imported {rows} changed rows from the LinkML data. Review them, then save.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('linkml-import-stale', 'The rows changed while the LinkML data was being read (an edit, a click on the explainer, or Discard), so nothing was imported: importing now would undo that change. Import the file again.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
 VALUES ('footer-swap', 'In this rebuild the Domain and range rule concludes Student where Talisman’s explainer concludes Person; Person is stated.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 -- ----------------------------------------------------------------------------
@@ -4873,10 +4900,13 @@ INSERT INTO rulebook_tools (rulebook_tool_id, label, adds, href, link_text, sort
 VALUES ('owl', 'OWL, both ways', 'The ontology as the OWL an ontologist opens: classes, properties with their axioms, the individuals, the facts in effect, and the links to schema.org, FOAF and RELATIONSHIP. Download it as Turtle, import a Turtle file, or ask HermiT whether it concludes what this page concludes.', NULL, NULL, 8, 'ontology') ON CONFLICT (rulebook_tool_id) DO UPDATE SET label = EXCLUDED.label, adds = EXCLUDED.adds, href = EXCLUDED.href, link_text = EXCLUDED.link_text, sort_order = EXCLUDED.sort_order, form = EXCLUDED.form;
 
 INSERT INTO rulebook_tools (rulebook_tool_id, label, adds, href, link_text, sort_order, form)
-VALUES ('editor', 'Rulebook editor', 'The generated editor for tables, fields and formulas, with its own database and API. Its Save writes the rulebook file, and this app takes it in as the next version.', 'editor', 'Open the rulebook editor', 9, 'ontology') ON CONFLICT (rulebook_tool_id) DO UPDATE SET label = EXCLUDED.label, adds = EXCLUDED.adds, href = EXCLUDED.href, link_text = EXCLUDED.link_text, sort_order = EXCLUDED.sort_order, form = EXCLUDED.form;
+VALUES ('linkml', 'LinkML, both ways', 'The rulebook as a LinkML schema (a class per table, an attribute per field, each formula carried as it is written) and its rows as LinkML data, which LinkML''s own validator accepts. Download either, edit the data, and import it again.', NULL, NULL, 9, 'ontology') ON CONFLICT (rulebook_tool_id) DO UPDATE SET label = EXCLUDED.label, adds = EXCLUDED.adds, href = EXCLUDED.href, link_text = EXCLUDED.link_text, sort_order = EXCLUDED.sort_order, form = EXCLUDED.form;
 
 INSERT INTO rulebook_tools (rulebook_tool_id, label, adds, href, link_text, sort_order, form)
-VALUES ('rulebook', 'The rulebook', 'One JSON file holds the whole model, one field or one row per line. Everything on this page is built from it.', '/file.html?form=ontology', 'Open the file', 10, 'ontology') ON CONFLICT (rulebook_tool_id) DO UPDATE SET label = EXCLUDED.label, adds = EXCLUDED.adds, href = EXCLUDED.href, link_text = EXCLUDED.link_text, sort_order = EXCLUDED.sort_order, form = EXCLUDED.form;
+VALUES ('editor', 'Rulebook editor', 'The generated editor for tables, fields and formulas, with its own database and API. Its Save writes the rulebook file, and this app takes it in as the next version.', 'editor', 'Open the rulebook editor', 10, 'ontology') ON CONFLICT (rulebook_tool_id) DO UPDATE SET label = EXCLUDED.label, adds = EXCLUDED.adds, href = EXCLUDED.href, link_text = EXCLUDED.link_text, sort_order = EXCLUDED.sort_order, form = EXCLUDED.form;
+
+INSERT INTO rulebook_tools (rulebook_tool_id, label, adds, href, link_text, sort_order, form)
+VALUES ('rulebook', 'The rulebook', 'One JSON file holds the whole model, one field or one row per line. Everything on this page is built from it.', '/file.html?form=ontology', 'Open the file', 11, 'ontology') ON CONFLICT (rulebook_tool_id) DO UPDATE SET label = EXCLUDED.label, adds = EXCLUDED.adds, href = EXCLUDED.href, link_text = EXCLUDED.link_text, sort_order = EXCLUDED.sort_order, form = EXCLUDED.form;
 
 INSERT INTO rulebook_tools (rulebook_tool_id, label, adds, href, link_text, sort_order, form)
 VALUES ('concept-engines', 'Interchangeable engines', 'Which facts are in effect is computed by the Postgres views, the generated TypeScript or the generated OWL and SHACL rules, and these tables show the answer. Switch with the control above; nothing else changes.', NULL, NULL, 1, 'concept') ON CONFLICT (rulebook_tool_id) DO UPDATE SET label = EXCLUDED.label, adds = EXCLUDED.adds, href = EXCLUDED.href, link_text = EXCLUDED.link_text, sort_order = EXCLUDED.sort_order, form = EXCLUDED.form;
@@ -4903,10 +4933,13 @@ INSERT INTO rulebook_tools (rulebook_tool_id, label, adds, href, link_text, sort
 VALUES ('concept-owl', 'OWL, both ways', 'The same ontology as OWL: download it as Turtle, import a Turtle file (it comes in as the matching change of these tables), or ask HermiT whether it concludes what the rules here conclude.', NULL, NULL, 8, 'concept') ON CONFLICT (rulebook_tool_id) DO UPDATE SET label = EXCLUDED.label, adds = EXCLUDED.adds, href = EXCLUDED.href, link_text = EXCLUDED.link_text, sort_order = EXCLUDED.sort_order, form = EXCLUDED.form;
 
 INSERT INTO rulebook_tools (rulebook_tool_id, label, adds, href, link_text, sort_order, form)
-VALUES ('concept-editor', 'Rulebook editor', 'The generated editor for tables, fields and formulas, opened on the concept rulebook, with its own database and API. Its Save writes the concept rulebook file, and this app takes it into the ontology as the next version.', 'editor', 'Open the concept rulebook editor', 9, 'concept') ON CONFLICT (rulebook_tool_id) DO UPDATE SET label = EXCLUDED.label, adds = EXCLUDED.adds, href = EXCLUDED.href, link_text = EXCLUDED.link_text, sort_order = EXCLUDED.sort_order, form = EXCLUDED.form;
+VALUES ('concept-linkml', 'LinkML, both ways', 'The concept tables as a LinkML schema (a class per class and per property of the ontology) and their rows as LinkML data. Import the data again: the edits come back as the matching changes of the ontology.', NULL, NULL, 9, 'concept') ON CONFLICT (rulebook_tool_id) DO UPDATE SET label = EXCLUDED.label, adds = EXCLUDED.adds, href = EXCLUDED.href, link_text = EXCLUDED.link_text, sort_order = EXCLUDED.sort_order, form = EXCLUDED.form;
 
 INSERT INTO rulebook_tools (rulebook_tool_id, label, adds, href, link_text, sort_order, form)
-VALUES ('concept-rulebook', 'The rulebook', 'One JSON file holds the concept rulebook, one field or one row per line. The build writes it from the rulebook, and so does Save.', '/file.html?form=concept', 'Open the file', 10, 'concept') ON CONFLICT (rulebook_tool_id) DO UPDATE SET label = EXCLUDED.label, adds = EXCLUDED.adds, href = EXCLUDED.href, link_text = EXCLUDED.link_text, sort_order = EXCLUDED.sort_order, form = EXCLUDED.form;
+VALUES ('concept-editor', 'Rulebook editor', 'The generated editor for tables, fields and formulas, opened on the concept rulebook, with its own database and API. Its Save writes the concept rulebook file, and this app takes it into the ontology as the next version.', 'editor', 'Open the concept rulebook editor', 10, 'concept') ON CONFLICT (rulebook_tool_id) DO UPDATE SET label = EXCLUDED.label, adds = EXCLUDED.adds, href = EXCLUDED.href, link_text = EXCLUDED.link_text, sort_order = EXCLUDED.sort_order, form = EXCLUDED.form;
+
+INSERT INTO rulebook_tools (rulebook_tool_id, label, adds, href, link_text, sort_order, form)
+VALUES ('concept-rulebook', 'The rulebook', 'One JSON file holds the concept rulebook, one field or one row per line. The build writes it from the rulebook, and so does Save.', '/file.html?form=concept', 'Open the file', 11, 'concept') ON CONFLICT (rulebook_tool_id) DO UPDATE SET label = EXCLUDED.label, adds = EXCLUDED.adds, href = EXCLUDED.href, link_text = EXCLUDED.link_text, sort_order = EXCLUDED.sort_order, form = EXCLUDED.form;
 
 INSERT INTO rulebook_tools (rulebook_tool_id, label, adds, href, link_text, sort_order, form)
 VALUES ('sdlaf-explainer', 'Explainer', 'The model''s own explainer: its tables and fields as a graph, with each one''s rule in plain words and the values it comes from.', '/sdlaf-model/explainer/rulebook-explainer-dag/pages/index.html', 'Open the explainer', 3, 'sdlaf') ON CONFLICT (rulebook_tool_id) DO UPDATE SET label = EXCLUDED.label, adds = EXCLUDED.adds, href = EXCLUDED.href, link_text = EXCLUDED.link_text, sort_order = EXCLUDED.sort_order, form = EXCLUDED.form;
@@ -4918,10 +4951,13 @@ INSERT INTO rulebook_tools (rulebook_tool_id, label, adds, href, link_text, sort
 VALUES ('sdlaf-xlsx', 'Excel, both ways', 'Export the model''s tables as a workbook, edit it, and import it again: the edits come back as her facts.', NULL, NULL, 7, 'sdlaf') ON CONFLICT (rulebook_tool_id) DO UPDATE SET label = EXCLUDED.label, adds = EXCLUDED.adds, href = EXCLUDED.href, link_text = EXCLUDED.link_text, sort_order = EXCLUDED.sort_order, form = EXCLUDED.form;
 
 INSERT INTO rulebook_tools (rulebook_tool_id, label, adds, href, link_text, sort_order, form)
-VALUES ('sdlaf-editor', 'Rulebook editor', 'The generated editor for tables, fields and formulas, opened on the model''s rulebook, with its own database and API.', 'editor', 'Open the model''s rulebook editor', 8, 'sdlaf') ON CONFLICT (rulebook_tool_id) DO UPDATE SET label = EXCLUDED.label, adds = EXCLUDED.adds, href = EXCLUDED.href, link_text = EXCLUDED.link_text, sort_order = EXCLUDED.sort_order, form = EXCLUDED.form;
+VALUES ('sdlaf-linkml', 'LinkML, both ways', 'The model as a LinkML schema, every lookup, aggregation and formula carried as it is written, and its rows as LinkML data. Import the data again: the edits come back as her facts.', NULL, NULL, 8, 'sdlaf') ON CONFLICT (rulebook_tool_id) DO UPDATE SET label = EXCLUDED.label, adds = EXCLUDED.adds, href = EXCLUDED.href, link_text = EXCLUDED.link_text, sort_order = EXCLUDED.sort_order, form = EXCLUDED.form;
 
 INSERT INTO rulebook_tools (rulebook_tool_id, label, adds, href, link_text, sort_order, form)
-VALUES ('sdlaf-rulebook', 'The rulebook', 'One JSON file holds the model''s rulebook, one field or one row per line. Save writes it with the ontology''s.', '/file.html?form=sdlaf', 'Open the file', 9, 'sdlaf') ON CONFLICT (rulebook_tool_id) DO UPDATE SET label = EXCLUDED.label, adds = EXCLUDED.adds, href = EXCLUDED.href, link_text = EXCLUDED.link_text, sort_order = EXCLUDED.sort_order, form = EXCLUDED.form;
+VALUES ('sdlaf-editor', 'Rulebook editor', 'The generated editor for tables, fields and formulas, opened on the model''s rulebook, with its own database and API.', 'editor', 'Open the model''s rulebook editor', 9, 'sdlaf') ON CONFLICT (rulebook_tool_id) DO UPDATE SET label = EXCLUDED.label, adds = EXCLUDED.adds, href = EXCLUDED.href, link_text = EXCLUDED.link_text, sort_order = EXCLUDED.sort_order, form = EXCLUDED.form;
+
+INSERT INTO rulebook_tools (rulebook_tool_id, label, adds, href, link_text, sort_order, form)
+VALUES ('sdlaf-rulebook', 'The rulebook', 'One JSON file holds the model''s rulebook, one field or one row per line. Save writes it with the ontology''s.', '/file.html?form=sdlaf', 'Open the file', 10, 'sdlaf') ON CONFLICT (rulebook_tool_id) DO UPDATE SET label = EXCLUDED.label, adds = EXCLUDED.adds, href = EXCLUDED.href, link_text = EXCLUDED.link_text, sort_order = EXCLUDED.sort_order, form = EXCLUDED.form;
 
 -- ----------------------------------------------------------------------------
 -- ERBRoles: A named role that users hold. Its default CRUD and default row filter apply to every table unless an ERBRoleTablePermissions row overrides them. Each role becomes a database role and gets its own schema of permitted views.

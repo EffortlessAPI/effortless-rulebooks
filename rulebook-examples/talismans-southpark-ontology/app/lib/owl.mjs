@@ -42,7 +42,8 @@ export function createOwl({ ws, concepts }) {
     // The ontology as Turtle. switched: only the axioms of the rules that are switched on.
     turtle: (engine, { switched = false } = {}) => concepts.inTemp(async (dir) => {
       const out = path.join(dir, 'ontology.ttl');
-      await concepts.platform('ontology_owl.py', ['export', concepts.put(dir, 'ontology.json', (await live(engine)).doc), out, ...(switched ? ['--switched'] : [])]);
+      await ensurePythonPackages();   // the tool reads its own Turtle with rdflib, to give the file its version
+      await concepts.platform('ontology_owl.py', ['export', concepts.put(dir, 'ontology.json', (await live(engine)).doc), out, ...(switched ? ['--switched'] : [])], { packages: true });
       return fs.readFileSync(out, 'utf8');
     }),
 

@@ -57,16 +57,15 @@ _ƒ menandai kolom terhitung._
 | Sort Order | Atribut terdefinisi. | _Position in the rule list._ |
 | Is Addition | Bernilai benar jika teks kosong. | _TRUE for a rule this rebuild added. Her page has the five where it is FALSE, and shows no other._ |
 | Name | Sama dengan label. | _Order 1. The rule's name._ |
-| Count of Firings | Nilai total fired unit pada seluruh firings yang terkait dengan rule tersebut. | _Order 27. Rule applications that fired, counting every derivation._ |
 
 <details open>
 <summary>Contoh data</summary>
 
-| Label | Explanation | Is Enabled | Sort Order | Is Addition | Name ƒ | Count of Firings ƒ |
-|---|---|---|---|---|---|---|
-| Inverse | A parent link also gives a child link between the same two people. | false | 1 | false | Inverse | 0 |
-| Symmetric | A friend link or a spouse link is true for both people. | false | 3 | false | Symmetric | 0 |
-| Property chain | A parent of a parent is a grandparent. | false | 2 | false | Property chain | 0 |
+| Label | Explanation | Is Enabled | Sort Order | Is Addition | Name ƒ |
+|---|---|---|---|---|---|
+| Inverse | A parent link also gives a child link between the same two people. | false | 1 | false | Inverse |
+| Symmetric | A friend link or a spouse link is true for both people. | false | 3 | false | Symmetric |
+| Property chain | A parent of a parent is a grandparent. | false | 2 | false | Property chain |
 
 _ƒ menandai kolom terhitung._
 
@@ -293,10 +292,8 @@ _ƒ menandai kolom terhitung._
 | First Round One Order Key | Nilai minimum round one order key pada seluruh firings dari statement tersebut yang tergolong “round one single fired unit”. | _Order 7. Order key of the first one-premise rule application that concludes this fact from a stated fact, in the first round._ |
 | Snap Position | Ditentukan menurut prioritas: sort order jika penanda “in effect” aktif; 100000 ditambah first round one order key jika first round one order key lebih dari 0; concluded round dikali 1000000 ditambah sort order jika penanda “holds” aktif; dalam semua kasus lainnya, 0. | _Order 29. Where the page's reasoner meets this fact as a premise: a stated fact at its list position; a fact a one-premise rule concluded from a stated fact after every stated fact, in the order it was concluded (her page's order); any other conclusion after those, by its round._ |
 | First Fired Order Key | Nilai minimum order key pada seluruh firings dari statement tersebut yang tergolong “fired unit”. | _Order 32. Order key of the first rule application that concludes this fact, in the page reasoner's order._ |
-| Count of Chosen Firings | Nilai total chosen unit pada seluruh firings yang terkait dengan statement tersebut. | _Order 36. Rule applications shown as this fact's conclusion card: one for a conclusion, zero otherwise._ |
 | Subject Node Key | Sama dengan subject. | _Order 1. The graph node this fact starts from._ |
 | Object Node Key | Ditentukan menurut prioritas: “literal|”, diikuti object value, diikuti “|”, diikuti property datatype jika object thing kosong; dalam semua kasus lainnya, object thing. | _Order 2. The graph node this fact points at: the thing, or one node per value and datatype._ |
-| Subject Node Kind | Diambil dari subject yang tertaut. | _Order 31. How the graph draws the subject._ |
 | Object Thing Node Kind | Diambil dari object thing yang tertaut. | _Order 31. How the graph draws the object thing._ |
 | Object Node Kind | Ditentukan menurut prioritas: “value” jika object thing kosong; dalam semua kasus lainnya, object thing node kind. | _Order 32. How the graph draws the object: a value, a class, a place or a person._ |
 | Object Value Node Label | Diambil dari property yang tertaut. | _Order 1. The small label under a value node._ |
@@ -309,11 +306,11 @@ _ƒ menandai kolom terhitung._
 <details open>
 <summary>Contoh data</summary>
 
-| Object Value | Is Listed | Is Built in | Is Detail | Is Stated | Activation Seq | Sort Order | Subject Label ƒ | Property Label ƒ | Object Label ƒ | Property Datatype ƒ | Property Has One Current Value ƒ | Property Domain Class ƒ | Property Range Class ƒ | Literal Quote ƒ | Literal Type Marker ƒ | Built in Source Text ƒ | User Source Text ƒ | Next Fact Sort Order ƒ | Is Literal ƒ | Object Text ƒ | Name ƒ | Words ƒ | Source ƒ | Subject Property Key ƒ | Latest Sibling Activation Seq ƒ | Is in Effect When Stated ƒ | Is in Effect ƒ | Listed Unit ƒ | In Effect Unit ƒ | Listed Off Unit ƒ | Is Next to Add ƒ | Count of Firings in Round1 ƒ | Holds After Round1 ƒ | Count of Firings in Round2 ƒ | Holds After Round2 ƒ | Count of Firings in Round3 ƒ | Holds After Round3 ƒ | Count of Firings in Round4 ƒ | Holds After Round4 ƒ | Count of Firings in Round5 ƒ | Holds After Round5 ƒ | Count of Firings in Round6 ƒ | Holds ƒ | Is Conclusion ƒ | Holds Unit ƒ | Conclusion Unit ƒ | Concluded Round ƒ | Ancestor Unit ƒ | Parent Unit ƒ | Grandparent Unit ƒ | Place Unit ƒ | First Round One Order Key ƒ | Snap Position ƒ | First Fired Order Key ƒ | Count of Chosen Firings ƒ | Subject Node Key ƒ | Object Node Key ƒ | Subject Node Kind ƒ | Object Thing Node Kind ƒ | Object Node Kind ƒ | Object Value Node Label ƒ | Count of Violations As First ƒ | Count of Violations As Second ƒ | Is in Contradiction ƒ | Count of Pending Firings ƒ | Pending Unit ƒ |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| — | true | true | false | true | 1 | 1 | Marvin | is parent of | Randy | — | false | — | — | " | ^^ | Stated as a teaching example on this page. | Stated by you on this page. | 0 | false | Randy | Marvin is parent of Randy | Marvin is parent of Randy | Stated as a teaching example on this page. | Marvin\|isParentOf | 1 | true | true | 1 | 1 | 0 | false | 0 | true | 0 | true | 0 | true | 0 | true | 0 | true | 0 | true | — | 1 | 0 | 0 | 0 | 1 | 0 | 0 | 0.0 | 1.0 | 0.0 | 0 | Marvin | Randy | person | person | person | — | 0 | 0 | false | 0 | 0 |
-| — | false | false | false | false | 0 | 100001 | Marvin | is parent of | Sharon | — | false | — | — | " | ^^ | Stated as a teaching example on this page. | Stated by you on this page. | 0 | false | Sharon | Marvin is parent of Sharon | Marvin is parent of Sharon | Stated by you on this page. | Marvin\|isParentOf | 1 | false | false | 0 | 0 | 0 | false | 0 | — | 0 | — | 0 | — | 0 | — | 0 | — | 0 | — | — | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0.0 | 0.0 | 0.0 | 0 | Marvin | Sharon | person | person | person | — | 0 | 0 | false | 0 | 0 |
-| — | false | false | false | false | 0 | 100002 | Marvin | is parent of | Stan | — | false | — | — | " | ^^ | Stated as a teaching example on this page. | Stated by you on this page. | 0 | false | Stan | Marvin is parent of Stan | Marvin is parent of Stan | Stated by you on this page. | Marvin\|isParentOf | 1 | false | false | 0 | 0 | 0 | false | 0 | — | 0 | — | 0 | — | 0 | — | 0 | — | 0 | — | — | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0.0 | 0.0 | 0.0 | 0 | Marvin | Stan | person | person | person | — | 0 | 0 | false | 0 | 0 |
+| Object Value | Is Listed | Is Built in | Is Detail | Is Stated | Activation Seq | Sort Order | Subject Label ƒ | Property Label ƒ | Object Label ƒ | Property Datatype ƒ | Property Has One Current Value ƒ | Property Domain Class ƒ | Property Range Class ƒ | Literal Quote ƒ | Literal Type Marker ƒ | Built in Source Text ƒ | User Source Text ƒ | Next Fact Sort Order ƒ | Is Literal ƒ | Object Text ƒ | Name ƒ | Words ƒ | Source ƒ | Subject Property Key ƒ | Latest Sibling Activation Seq ƒ | Is in Effect When Stated ƒ | Is in Effect ƒ | Listed Unit ƒ | In Effect Unit ƒ | Listed Off Unit ƒ | Is Next to Add ƒ | Count of Firings in Round1 ƒ | Holds After Round1 ƒ | Count of Firings in Round2 ƒ | Holds After Round2 ƒ | Count of Firings in Round3 ƒ | Holds After Round3 ƒ | Count of Firings in Round4 ƒ | Holds After Round4 ƒ | Count of Firings in Round5 ƒ | Holds After Round5 ƒ | Count of Firings in Round6 ƒ | Holds ƒ | Is Conclusion ƒ | Holds Unit ƒ | Conclusion Unit ƒ | Concluded Round ƒ | Ancestor Unit ƒ | Parent Unit ƒ | Grandparent Unit ƒ | Place Unit ƒ | First Round One Order Key ƒ | Snap Position ƒ | First Fired Order Key ƒ | Subject Node Key ƒ | Object Node Key ƒ | Object Thing Node Kind ƒ | Object Node Kind ƒ | Object Value Node Label ƒ | Count of Violations As First ƒ | Count of Violations As Second ƒ | Is in Contradiction ƒ | Count of Pending Firings ƒ | Pending Unit ƒ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| — | true | true | false | true | 1 | 1 | Marvin | is parent of | Randy | — | false | — | — | " | ^^ | Stated as a teaching example on this page. | Stated by you on this page. | 0 | false | Randy | Marvin is parent of Randy | Marvin is parent of Randy | Stated as a teaching example on this page. | Marvin\|isParentOf | 1 | true | true | 1 | 1 | 0 | false | 0 | true | 0 | true | 0 | true | 0 | true | 0 | true | 0 | true | — | 1 | 0 | 0 | 0 | 1 | 0 | 0 | 0.0 | 1.0 | 0.0 | Marvin | Randy | person | person | — | 0 | 0 | false | 0 | 0 |
+| — | false | false | false | false | 0 | 100001 | Marvin | is parent of | Sharon | — | false | — | — | " | ^^ | Stated as a teaching example on this page. | Stated by you on this page. | 0 | false | Sharon | Marvin is parent of Sharon | Marvin is parent of Sharon | Stated by you on this page. | Marvin\|isParentOf | 1 | false | false | 0 | 0 | 0 | false | 0 | — | 0 | — | 0 | — | 0 | — | 0 | — | 0 | — | — | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0.0 | 0.0 | 0.0 | Marvin | Sharon | person | person | — | 0 | 0 | false | 0 | 0 |
+| — | false | false | false | false | 0 | 100002 | Marvin | is parent of | Stan | — | false | — | — | " | ^^ | Stated as a teaching example on this page. | Stated by you on this page. | 0 | false | Stan | Marvin is parent of Stan | Marvin is parent of Stan | Stated by you on this page. | Marvin\|isParentOf | 1 | false | false | 0 | 0 | 0 | false | 0 | — | 0 | — | 0 | — | 0 | — | 0 | — | 0 | — | — | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0.0 | 0.0 | 0.0 | Marvin | Stan | person | person | — | 0 | 0 | false | 0 | 0 |
 
 _ƒ menandai kolom terhitung._
 
@@ -330,7 +327,6 @@ _ƒ menandai kolom terhitung._
 | Rule Enabled | Bernilai benar jika rule yang tertaut pada firing tersebut tergolong “enabled”. | _Order 1. Whether the rule is switched on._ |
 | Kind Wording | Diambil dari kind yang tertaut. | _Order 1. How the card names the rule._ |
 | Kind Sort Order | Diambil dari kind yang tertaut. | _Order 1. The kind's place in the reasoner's order._ |
-| Target Name | Diambil dari target yang tertaut. | _Order 4. The concluded fact in words._ |
 | Target Subject Label | Diambil dari target yang tertaut. | _Order 2. The concluded fact's subject._ |
 | Target Property Label | Diambil dari target yang tertaut. | _Order 2. The concluded fact's property._ |
 | Target Object Text | Diambil dari target yang tertaut. | _Order 3. The concluded fact's object._ |
@@ -375,18 +371,17 @@ _ƒ menandai kolom terhitung._
 | Round | Ditentukan menurut prioritas: 1 jika fired in round1 unit adalah 1; 2 jika fired in round2 unit adalah 1; 3 jika fired in round3 unit adalah 1; 4 jika fired in round4 unit adalah 1; 5 jika fired in round5 unit adalah 1; 6 jika fired in round6 unit adalah 1; dalam semua kasus lainnya, 0. | _Order 26. The round in which this application first fires: 1 when every premise is a stated fact, 2 when a premise was concluded in the first round, and so on; 0 when it does not fire._ |
 | Order Key | Dihitung sebagai round dikali 1000000000000000 ditambah first snap position dikali 100000000 ditambah kind sort order dikali 10000000 ditambah 0 jika second kosong, dan dalam semua kasus lainnya second snap position. | _Order 31. The page reasoner's order: by round, then premise, then rule kind, then second premise._ |
 | Is Chosen | Bernilai benar jika semua kondisi berikut terpenuhi: fired unit adalah 1, penanda “target is conclusion” aktif, dan order key adalah target first fired order key. | _Order 34. The application the conclusions panel shows for its fact: the first one in the reasoner's order._ |
-| Chosen Unit | Ditentukan menurut prioritas: 1 jika penanda “chosen” aktif; dalam semua kasus lainnya, 0. | _Order 35. 1 when this application is shown._ |
 | Card Text | Ditentukan menurut prioritas: “Worked out by the ”, diikuti kind wording, diikuti “ from “”, diikuti first words, diikuti “””, diikuti “ and “”, diikuti second words, diikuti “”” jika paling sedikit satu dari kondisi berikut terpenuhi: kind adalah “chain” atau kind adalah “transitive”, dan dalam semua kasus lainnya “ and “”, diikuti first property, diikuti “ has domain ”, diikuti first property domain class, diikuti “”” jika kind adalah “domain”, dan dalam semua kasus lainnya “ and “”, diikuti first property, diikuti “ has range ”, diikuti first property range class, diikuti “”” jika kind adalah “range”, dan dalam semua kasus lainnya “ and “”, diikuti first property, diikuti “ is a subproperty of ”, diikuti target property, diikuti “””, diikuti tanda titik jika penanda “chosen” aktif; dalam semua kasus lainnya, teks kosong. ⚠︎ mekanis <!-- rulespeak:reword --> | _Order 35. The conclusion card's provenance line, in the page's wording._ |
 | Name | Sama dengan firing ID. | _Order 1. The application's key._ |
 
 <details open>
 <summary>Contoh data</summary>
 
-| Rule Enabled ƒ | Kind Wording ƒ | Kind Sort Order ƒ | Target Name ƒ | Target Subject Label ƒ | Target Property Label ƒ | Target Object Text ƒ | Target is Conclusion ƒ | Target Subject Node Key ƒ | Target Object Node Key ƒ | Target First Fired Order Key ƒ | First Words ƒ | Second Words ƒ | First is in Effect ƒ | First Property ƒ | First Property Domain Class ƒ | First Property Range Class ƒ | First Sort Order ƒ | Second is in Effect ƒ | First Holds After Round1 ƒ | Second Holds After Round1 ƒ | First Holds After Round2 ƒ | Second Holds After Round2 ƒ | First Holds After Round3 ƒ | Second Holds After Round3 ƒ | First Holds After Round4 ƒ | Second Holds After Round4 ƒ | First Holds After Round5 ƒ | Second Holds After Round5 ƒ | First Holds ƒ | Second Holds ƒ | Target Holds ƒ | Target Property ƒ | First Snap Position ƒ | Second Snap Position ƒ | Fired in Round1 Unit ƒ | Fired in Round2 Unit ƒ | Fired in Round3 Unit ƒ | Fired in Round4 Unit ƒ | Fired in Round5 Unit ƒ | Fired in Round6 Unit ƒ | Round One Single Fired Unit ƒ | Round One Order Key ƒ | Pending Unit ƒ | Fired Unit ƒ | Round ƒ | Order Key ƒ | Is Chosen ƒ | Chosen Unit ƒ | Card Text ƒ | Name ƒ |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| false | inverse rule | 1 | Randy is child of Marvin | Randy | is child of | Marvin | — | Randy | Marvin | 0.0 | Marvin is parent of Randy | — | true | isParentOf | — | — | 1 | — | true | — | true | — | true | — | true | — | true | — | true | — | — | isChildOf | 1.0 | — | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 11.0 | 0 | 0 | 0 | 110000000.0 | false | 0 | — | inverse:Marvin\|isParentOf\|Randy>Randy\|isChildOf\|Marvin |
-| false | inverse rule | 1 | Sharon is child of Marvin | Sharon | is child of | Marvin | — | Sharon | Marvin | 0.0 | Marvin is parent of Sharon | — | false | isParentOf | — | — | 100001 | — | — | — | — | — | — | — | — | — | — | — | — | — | — | isChildOf | 0.0 | — | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1000011.0 | 0 | 0 | 0 | 10000000.0 | false | 0 | — | inverse:Marvin\|isParentOf\|Sharon>Sharon\|isChildOf\|Marvin |
-| false | inverse rule | 1 | Stan is child of Marvin | Stan | is child of | Marvin | — | Stan | Marvin | 0.0 | Marvin is parent of Stan | — | false | isParentOf | — | — | 100002 | — | — | — | — | — | — | — | — | — | — | — | — | — | — | isChildOf | 0.0 | — | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1000021.0 | 0 | 0 | 0 | 10000000.0 | false | 0 | — | inverse:Marvin\|isParentOf\|Stan>Stan\|isChildOf\|Marvin |
+| Rule Enabled ƒ | Kind Wording ƒ | Kind Sort Order ƒ | Target Subject Label ƒ | Target Property Label ƒ | Target Object Text ƒ | Target is Conclusion ƒ | Target Subject Node Key ƒ | Target Object Node Key ƒ | Target First Fired Order Key ƒ | First Words ƒ | Second Words ƒ | First is in Effect ƒ | First Property ƒ | First Property Domain Class ƒ | First Property Range Class ƒ | First Sort Order ƒ | Second is in Effect ƒ | First Holds After Round1 ƒ | Second Holds After Round1 ƒ | First Holds After Round2 ƒ | Second Holds After Round2 ƒ | First Holds After Round3 ƒ | Second Holds After Round3 ƒ | First Holds After Round4 ƒ | Second Holds After Round4 ƒ | First Holds After Round5 ƒ | Second Holds After Round5 ƒ | First Holds ƒ | Second Holds ƒ | Target Holds ƒ | Target Property ƒ | First Snap Position ƒ | Second Snap Position ƒ | Fired in Round1 Unit ƒ | Fired in Round2 Unit ƒ | Fired in Round3 Unit ƒ | Fired in Round4 Unit ƒ | Fired in Round5 Unit ƒ | Fired in Round6 Unit ƒ | Round One Single Fired Unit ƒ | Round One Order Key ƒ | Pending Unit ƒ | Fired Unit ƒ | Round ƒ | Order Key ƒ | Is Chosen ƒ | Card Text ƒ | Name ƒ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| false | inverse rule | 1 | Randy | is child of | Marvin | — | Randy | Marvin | 0.0 | Marvin is parent of Randy | — | true | isParentOf | — | — | 1 | — | true | — | true | — | true | — | true | — | true | — | true | — | — | isChildOf | 1.0 | — | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 11.0 | 0 | 0 | 0 | 110000000.0 | false | — | inverse:Marvin\|isParentOf\|Randy>Randy\|isChildOf\|Marvin |
+| false | inverse rule | 1 | Sharon | is child of | Marvin | — | Sharon | Marvin | 0.0 | Marvin is parent of Sharon | — | false | isParentOf | — | — | 100001 | — | — | — | — | — | — | — | — | — | — | — | — | — | — | isChildOf | 0.0 | — | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1000011.0 | 0 | 0 | 0 | 10000000.0 | false | — | inverse:Marvin\|isParentOf\|Sharon>Sharon\|isChildOf\|Marvin |
+| false | inverse rule | 1 | Stan | is child of | Marvin | — | Stan | Marvin | 0.0 | Marvin is parent of Stan | — | false | isParentOf | — | — | 100002 | — | — | — | — | — | — | — | — | — | — | — | — | — | — | isChildOf | 0.0 | — | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1000021.0 | 0 | 0 | 0 | 10000000.0 | false | — | inverse:Marvin\|isParentOf\|Stan>Stan\|isChildOf\|Marvin |
 
 _ƒ menandai kolom terhitung._
 
@@ -429,16 +424,15 @@ _ƒ menandai kolom terhitung._
 | Homepage | Atribut terdefinisi. | _Where the vocabulary is described._ |
 | Sort Order | Atribut terdefinisi. | _Position in the list._ |
 | Name | Sama dengan label. | _Order 1. The vocabulary's name._ |
-| Count of Links | Jumlah vocabulary links yang terkait dengan vocabulary tersebut. | _Order 1. Terms of this ontology written in or linked to this vocabulary._ |
 
 <details open>
 <summary>Contoh data</summary>
 
-| Label | Namespace | Homepage | Sort Order | Name ƒ | Count of Links ƒ |
-|---|---|---|---|---|---|
-| Jessica Talisman's explainer model | https://southpark-ontology-explainer.jessica-tali-7056.chatgpt.site/model# | https://southpark-ontology-explainer.jessica-tali-7056.chatgpt.site/ | 1 | Jessica Talisman's explainer model | 7 |
-| Schema.org | https://schema.org/ | https://schema.org/ | 2 | Schema.org | 5 |
-| FOAF (Friend of a Friend) | http://xmlns.com/foaf/0.1/ | http://xmlns.com/foaf/spec/ | 3 | FOAF (Friend of a Friend) | 3 |
+| Label | Namespace | Homepage | Sort Order | Name ƒ |
+|---|---|---|---|---|
+| Jessica Talisman's explainer model | https://southpark-ontology-explainer.jessica-tali-7056.chatgpt.site/model# | https://southpark-ontology-explainer.jessica-tali-7056.chatgpt.site/ | 1 | Jessica Talisman's explainer model |
+| Schema.org | https://schema.org/ | https://schema.org/ | 2 | Schema.org |
+| FOAF (Friend of a Friend) | http://xmlns.com/foaf/0.1/ | http://xmlns.com/foaf/spec/ | 3 | FOAF (Friend of a Friend) |
 
 _ƒ menandai kolom terhitung._
 
@@ -456,7 +450,6 @@ _ƒ menandai kolom terhitung._
 | Namespace | Diambil dari vocabulary yang tertaut. | _Order 1. The vocabulary's namespace._ |
 | Thing Label | Diambil dari thing yang tertaut. | _Order 1. The thing's name._ |
 | Property Label | Diambil dari property yang tertaut. | _Order 1. The property's wording._ |
-| Iri | Dihitung sebagai namespace, diikuti local name. | _Order 2. The outside term's IRI._ |
 | Curie | Dihitung sebagai vocabulary, diikuti “:”, diikuti local name. | _Order 1. The outside term as prefix:name._ |
 | Term Label | Ditentukan menurut prioritas: property label jika thing kosong; dalam semua kasus lainnya, thing label. | _Order 2. The name of the thing or property the link is about._ |
 | Name | Dihitung sebagai term label, diikuti spasi, diikuti relation, diikuti spasi, diikuti curie. | _Order 3. The link in words._ |
@@ -464,11 +457,11 @@ _ƒ menandai kolom terhitung._
 <details open>
 <summary>Contoh data</summary>
 
-| Relation | Local Name | Sort Order | Namespace ƒ | Thing Label ƒ | Property Label ƒ | Iri ƒ | Curie ƒ | Term Label ƒ | Name ƒ |
-|---|---|---|---|---|---|---|---|---|---|
-| is | Person | 1 | https://southpark-ontology-explainer.jessica-tali-7056.chatgpt.site/model# | Person | — | https://southpark-ontology-explainer.jessica-tali-7056.chatgpt.site/model#Person | explainer:Person | Person | Person is explainer:Person |
-| is | School | 2 | https://southpark-ontology-explainer.jessica-tali-7056.chatgpt.site/model# | School | — | https://southpark-ontology-explainer.jessica-tali-7056.chatgpt.site/model#School | explainer:School | School | School is explainer:School |
-| is | Stan | 3 | https://southpark-ontology-explainer.jessica-tali-7056.chatgpt.site/model# | Stan | — | https://southpark-ontology-explainer.jessica-tali-7056.chatgpt.site/model#Stan | explainer:Stan | Stan | Stan is explainer:Stan |
+| Relation | Local Name | Sort Order | Namespace ƒ | Thing Label ƒ | Property Label ƒ | Curie ƒ | Term Label ƒ | Name ƒ |
+|---|---|---|---|---|---|---|---|---|
+| is | Person | 1 | https://southpark-ontology-explainer.jessica-tali-7056.chatgpt.site/model# | Person | — | explainer:Person | Person | Person is explainer:Person |
+| is | School | 2 | https://southpark-ontology-explainer.jessica-tali-7056.chatgpt.site/model# | School | — | explainer:School | School | School is explainer:School |
+| is | Stan | 3 | https://southpark-ontology-explainer.jessica-tali-7056.chatgpt.site/model# | Stan | — | explainer:Stan | Stan | Stan is explainer:Stan |
 
 _ƒ menandai kolom terhitung._
 
@@ -1155,168 +1148,161 @@ tetapi kaku — isyarat untuk penyuntingan ulang yang opsional, bukan suatu caca
 | **DR-16 Max Sort Order** | Untuk setiap graph, max sort order adalah nilai maksimum sort order pada seluruh statements yang terkait dengan graph tersebut. |
 | **DR-17 Next Candidate Sort Order** | Untuk setiap graph, next candidate sort order dihitung sebagai max sort order ditambah 1. |
 | **DR-18 Name** | Untuk setiap rule, name sama dengan label. |
-| **DR-19 Count of Firings** | Untuk setiap rule, count of firings adalah nilai total fired unit pada seluruh firings yang terkait dengan rule tersebut. |
-| **DR-20 Name** | Untuk setiap firing kind, name sama dengan wording. |
-| **DR-21 Rule Enabled** | Untuk setiap firing kind, rule enabled bernilai benar jika rule yang tertaut pada firing kind tersebut tergolong “enabled”. |
-| **DR-22 Portrait Name** | Untuk setiap thing, portrait name adalah display name dari portrait yang tertaut pada thing tersebut. |
-| **DR-23 Portrait Page** | Untuk setiap thing, portrait page diambil dari portrait yang tertaut. |
-| **DR-24 Portrait Image** | Untuk setiap thing, portrait image diambil dari portrait yang tertaut. |
-| **DR-25 Portrait Crop** | Untuk setiap thing, portrait crop diambil dari portrait yang tertaut. |
-| **DR-26 Portrait Width** | Untuk setiap thing, portrait width diambil dari portrait yang tertaut. |
-| **DR-27 Portrait Height** | Untuk setiap thing, portrait height diambil dari portrait yang tertaut. |
-| **DR-28 Name** | Untuk setiap thing, name sama dengan label. |
-| **DR-29 Node Key** | Untuk setiap thing, node key sama dengan thing ID. |
-| **DR-30 Count of Children** | Untuk setiap thing, count of children adalah nilai total parent unit pada seluruh statements yang terkait dengan thing tersebut. |
-| **DR-31 Count of Grandchildren** | Untuk setiap thing, count of grandchildren adalah nilai total grandparent unit pada seluruh statements yang terkait dengan thing tersebut. |
-| **DR-32 Count of Descendants** | Untuk setiap thing, count of descendants adalah nilai total ancestor unit pada seluruh statements yang terkait dengan thing tersebut. |
-| **DR-33 Count As Place** | Untuk setiap thing, count as place adalah nilai total place unit pada seluruh statements yang terkait dengan thing tersebut. |
-| **DR-34 Count As Subject** | Untuk setiap thing, count as subject adalah nilai total holds unit pada seluruh statements yang terkait dengan thing tersebut. |
-| **DR-35 Count As Object** | Untuk setiap thing, count as object adalah nilai total holds unit pada seluruh statements yang terkait dengan thing tersebut. |
-| **DR-36 Is in Graph** | Setiap thing dianggap “in graph” jika paling sedikit satu dari kondisi berikut terpenuhi: count as subject lebih dari 0 atau count as object lebih dari 0. |
-| **DR-37 Node Kind** | Untuk setiap thing, node kind ditentukan menurut urutan prioritas berikut:<br>1. teks kosong, jika kind kosong;<br>2. “class”, jika kind adalah “class”;<br>3. “place”, jika count as place lebih dari 0;<br>4. dalam semua kasus lainnya, “person”. |
-| **DR-38 Name** | Untuk setiap portrait, name sama dengan display name. |
-| **DR-39 Name** | Untuk setiap portrait aliase, name sama dengan portrait alias ID. |
-| **DR-40 Name** | Untuk setiap property, name sama dengan label. |
-| **DR-41 Name** | Untuk setiap property axiom, name sama dengan property axiom ID. |
-| **DR-42 Subject Label** | Untuk setiap statement, subject label diambil dari subject yang tertaut. |
-| **DR-43 Property Label** | Untuk setiap statement, property label diambil dari property yang tertaut. |
-| **DR-44 Object Label** | Untuk setiap statement, object label diambil dari object thing yang tertaut. |
-| **DR-45 Property Datatype** | Untuk setiap statement, property datatype diambil dari property yang tertaut. |
-| **DR-46 Property Has One Current Value** | Untuk setiap statement, property has one current value bernilai benar jika property yang tertaut pada statement tersebut memiliki “one current value”. |
-| **DR-47 Property Domain Class** | Untuk setiap statement, property domain class diambil dari property yang tertaut. |
-| **DR-48 Property Range Class** | Untuk setiap statement, property range class diambil dari property yang tertaut. |
-| **DR-49 Literal Quote** | Untuk setiap statement, literal quote diambil dari graph yang tertaut. |
-| **DR-50 Literal Type Marker** | Untuk setiap statement, literal type marker diambil dari graph yang tertaut. |
-| **DR-51 Built in Source Text** | Untuk setiap statement, built in source text diambil dari graph yang tertaut. |
-| **DR-52 User Source Text** | Untuk setiap statement, user source text diambil dari graph yang tertaut. |
-| **DR-53 Next Fact Sort Order** | Untuk setiap statement, next fact sort order diambil dari graph yang tertaut. |
-| **DR-54 Is Literal** | Setiap statement dianggap “literal” jika object thing kosong. |
-| **DR-55 Object Text** | Untuk setiap statement, object text ditentukan menurut urutan prioritas berikut:<br>1. object value, jika object thing kosong;<br>2. dalam semua kasus lainnya, object label. |
-| **DR-56 Name** | Untuk setiap statement, name dihitung sebagai subject label, diikuti spasi, diikuti property label, diikuti spasi, diikuti object text. |
-| **DR-57 Words** | Untuk setiap statement, words dihitung sebagai subject label, diikuti spasi, diikuti property label, diikuti spasi, diikuti literal quote, diikuti object value, diikuti literal quote, diikuti literal type marker, diikuti property datatype jika object thing kosong, dan dalam semua kasus lainnya object label. ⚠︎ mekanis <!-- rulespeak:reword --> |
-| **DR-58 Source** | Untuk setiap statement, source ditentukan menurut urutan prioritas berikut:<br>1. built in source text, jika penanda “built in” aktif;<br>2. dalam semua kasus lainnya, user source text. |
-| **DR-59 Subject Property Key** | Untuk setiap statement, subject property key dihitung sebagai subject, diikuti “|”, diikuti property. |
-| **DR-60 Latest Sibling Activation Seq** | Untuk setiap statement, latest sibling activation seq adalah nilai maksimum activation seq pada seluruh statements yang terkait dengan statement tersebut. |
-| **DR-61 Is in Effect When Stated** | Setiap statement dianggap “in effect when stated” jika semua kondisi berikut terpenuhi: activation seq lebih dari 0 dan paling sedikit satu dari kondisi berikut terpenuhi: penanda “property has one current value” tidak aktif atau activation seq adalah latest sibling activation seq. |
-| **DR-62 Is in Effect** | Setiap statement dianggap “in effect” jika semua kondisi berikut terpenuhi: penanda “stated” aktif dan paling sedikit satu dari kondisi berikut terpenuhi: penanda “property has one current value” tidak aktif atau activation seq adalah latest sibling activation seq. |
-| **DR-63 Listed Unit** | Untuk setiap statement, listed unit ditentukan menurut urutan prioritas berikut:<br>1. 1, jika penanda “listed” aktif;<br>2. dalam semua kasus lainnya, 0. |
-| **DR-64 In Effect Unit** | Untuk setiap statement, in effect unit ditentukan menurut urutan prioritas berikut:<br>1. 1, jika penanda “in effect” aktif;<br>2. dalam semua kasus lainnya, 0. |
-| **DR-65 Listed Off Unit** | Untuk setiap statement, listed off unit ditentukan menurut urutan prioritas berikut:<br>1. 1, jika semua kondisi berikut terpenuhi: penanda “listed” aktif dan penanda “in effect” tidak aktif;<br>2. dalam semua kasus lainnya, 0. |
-| **DR-66 Is Next to Add** | Setiap statement dianggap “next to add” jika semua kondisi berikut terpenuhi: listed off unit adalah 1 dan sort order adalah next fact sort order. |
-| **DR-67 Count of Firings in Round1** | Untuk setiap statement, count of firings in round1 adalah nilai total fired in round1 unit pada seluruh firings yang terkait dengan statement tersebut. |
-| **DR-68 Holds After Round1** | Setiap statement dianggap memenuhi kondisi “holds after round1” jika paling sedikit satu dari kondisi berikut terpenuhi: penanda “in effect” aktif atau count of firings in round1 lebih dari 0. |
-| **DR-69 Count of Firings in Round2** | Untuk setiap statement, count of firings in round2 adalah nilai total fired in round2 unit pada seluruh firings yang terkait dengan statement tersebut. |
-| **DR-70 Holds After Round2** | Setiap statement dianggap memenuhi kondisi “holds after round2” jika paling sedikit satu dari kondisi berikut terpenuhi: penanda “in effect” aktif atau count of firings in round2 lebih dari 0. |
-| **DR-71 Count of Firings in Round3** | Untuk setiap statement, count of firings in round3 adalah nilai total fired in round3 unit pada seluruh firings yang terkait dengan statement tersebut. |
-| **DR-72 Holds After Round3** | Setiap statement dianggap memenuhi kondisi “holds after round3” jika paling sedikit satu dari kondisi berikut terpenuhi: penanda “in effect” aktif atau count of firings in round3 lebih dari 0. |
-| **DR-73 Count of Firings in Round4** | Untuk setiap statement, count of firings in round4 adalah nilai total fired in round4 unit pada seluruh firings yang terkait dengan statement tersebut. |
-| **DR-74 Holds After Round4** | Setiap statement dianggap memenuhi kondisi “holds after round4” jika paling sedikit satu dari kondisi berikut terpenuhi: penanda “in effect” aktif atau count of firings in round4 lebih dari 0. |
-| **DR-75 Count of Firings in Round5** | Untuk setiap statement, count of firings in round5 adalah nilai total fired in round5 unit pada seluruh firings yang terkait dengan statement tersebut. |
-| **DR-76 Holds After Round5** | Setiap statement dianggap memenuhi kondisi “holds after round5” jika paling sedikit satu dari kondisi berikut terpenuhi: penanda “in effect” aktif atau count of firings in round5 lebih dari 0. |
-| **DR-77 Count of Firings in Round6** | Untuk setiap statement, count of firings in round6 adalah nilai total fired in round6 unit pada seluruh firings yang terkait dengan statement tersebut. |
-| **DR-78 Holds** | Setiap statement dianggap memenuhi kondisi “holds” jika paling sedikit satu dari kondisi berikut terpenuhi: penanda “in effect” aktif atau count of firings in round6 lebih dari 0. |
-| **DR-79 Is Conclusion** | Setiap statement dianggap “conclusion” jika semua kondisi berikut terpenuhi: penanda “holds” aktif dan penanda “in effect” tidak aktif. |
-| **DR-80 Holds Unit** | Untuk setiap statement, holds unit ditentukan menurut urutan prioritas berikut:<br>1. 1, jika penanda “holds” aktif;<br>2. dalam semua kasus lainnya, 0. |
-| **DR-81 Conclusion Unit** | Untuk setiap statement, conclusion unit ditentukan menurut urutan prioritas berikut:<br>1. 1, jika penanda “conclusion” aktif;<br>2. dalam semua kasus lainnya, 0. |
-| **DR-82 Concluded Round** | Untuk setiap statement, concluded round ditentukan menurut urutan prioritas berikut:<br>1. 0, jika penanda “in effect” aktif;<br>2. 1, jika penanda “holds after round1” aktif;<br>3. 2, jika penanda “holds after round2” aktif;<br>4. 3, jika penanda “holds after round3” aktif;<br>5. 4, jika penanda “holds after round4” aktif;<br>6. 5, jika penanda “holds after round5” aktif;<br>7. 6, jika penanda “holds” aktif;<br>8. dalam semua kasus lainnya, 0. |
-| **DR-83 Ancestor Unit** | Untuk setiap statement, ancestor unit ditentukan menurut urutan prioritas berikut:<br>1. 1, jika semua kondisi berikut terpenuhi: penanda “holds” aktif dan property adalah “isAncestorOf”;<br>2. dalam semua kasus lainnya, 0. |
-| **DR-84 Parent Unit** | Untuk setiap statement, parent unit ditentukan menurut urutan prioritas berikut:<br>1. 1, jika semua kondisi berikut terpenuhi: penanda “holds” aktif dan property adalah “isParentOf”;<br>2. dalam semua kasus lainnya, 0. |
-| **DR-85 Grandparent Unit** | Untuk setiap statement, grandparent unit ditentukan menurut urutan prioritas berikut:<br>1. 1, jika semua kondisi berikut terpenuhi: penanda “holds” aktif dan property adalah “isGrandparentOf”;<br>2. dalam semua kasus lainnya, 0. |
-| **DR-86 Place Unit** | Untuk setiap statement, place unit ditentukan menurut urutan prioritas berikut:<br>1. 1, jika semua kondisi berikut terpenuhi: penanda “holds” aktif dan property adalah “attends”;<br>2. dalam semua kasus lainnya, 0. |
-| **DR-87 First Round One Order Key** | Untuk setiap statement, first round one order key adalah nilai minimum round one order key pada seluruh firings dari statement tersebut yang tergolong “round one single fired unit”. |
-| **DR-88 Snap Position** | Untuk setiap statement, snap position ditentukan menurut urutan prioritas berikut:<br>1. sort order, jika penanda “in effect” aktif;<br>2. 100000 ditambah first round one order key, jika first round one order key lebih dari 0;<br>3. concluded round dikali 1000000 ditambah sort order, jika penanda “holds” aktif;<br>4. dalam semua kasus lainnya, 0. |
-| **DR-89 First Fired Order Key** | Untuk setiap statement, first fired order key adalah nilai minimum order key pada seluruh firings dari statement tersebut yang tergolong “fired unit”. |
-| **DR-90 Count of Chosen Firings** | Untuk setiap statement, count of chosen firings adalah nilai total chosen unit pada seluruh firings yang terkait dengan statement tersebut. |
-| **DR-91 Subject Node Key** | Untuk setiap statement, subject node key sama dengan subject. |
-| **DR-92 Object Node Key** | Untuk setiap statement, object node key ditentukan menurut urutan prioritas berikut:<br>1. “literal|”, diikuti object value, diikuti “|”, diikuti property datatype, jika object thing kosong;<br>2. dalam semua kasus lainnya, object thing. |
-| **DR-93 Subject Node Kind** | Untuk setiap statement, subject node kind diambil dari subject yang tertaut. |
-| **DR-94 Object Thing Node Kind** | Untuk setiap statement, object thing node kind diambil dari object thing yang tertaut. |
-| **DR-95 Object Node Kind** | Untuk setiap statement, object node kind ditentukan menurut urutan prioritas berikut:<br>1. “value”, jika object thing kosong;<br>2. dalam semua kasus lainnya, object thing node kind. |
-| **DR-96 Object Value Node Label** | Untuk setiap statement, object value node label diambil dari property yang tertaut. |
-| **DR-97 Count of Violations As First** | Untuk setiap statement, count of violations as first adalah nilai total violation unit pada seluruh disjoint checks yang terkait dengan statement tersebut. |
-| **DR-98 Count of Violations As Second** | Untuk setiap statement, count of violations as second adalah nilai total violation unit pada seluruh disjoint checks yang terkait dengan statement tersebut. |
-| **DR-99 Is in Contradiction** | Setiap statement dianggap “in contradiction” jika paling sedikit satu dari kondisi berikut terpenuhi: count of violations as first lebih dari 0 atau count of violations as second lebih dari 0. |
-| **DR-100 Count of Pending Firings** | Untuk setiap statement, count of pending firings adalah nilai total pending unit pada seluruh firings yang terkait dengan statement tersebut. |
-| **DR-101 Pending Unit** | Untuk setiap statement, pending unit ditentukan menurut urutan prioritas berikut:<br>1. 1, jika count of pending firings lebih dari 0;<br>2. dalam semua kasus lainnya, 0. |
-| **DR-102 Rule Enabled** | Untuk setiap firing, rule enabled bernilai benar jika rule yang tertaut pada firing tersebut tergolong “enabled”. |
-| **DR-103 Kind Wording** | Untuk setiap firing, kind wording diambil dari kind yang tertaut. |
-| **DR-104 Kind Sort Order** | Untuk setiap firing, kind sort order diambil dari kind yang tertaut. |
-| **DR-105 Target Name** | Untuk setiap firing, target name diambil dari target yang tertaut. |
-| **DR-106 Target Subject Label** | Untuk setiap firing, target subject label diambil dari target yang tertaut. |
-| **DR-107 Target Property Label** | Untuk setiap firing, target property label diambil dari target yang tertaut. |
-| **DR-108 Target Object Text** | Untuk setiap firing, target object text diambil dari target yang tertaut. |
-| **DR-109 Target is Conclusion** | Untuk setiap firing, target is conclusion bernilai benar jika target yang tertaut pada firing tersebut tergolong “conclusion”. |
-| **DR-110 Target Subject Node Key** | Untuk setiap firing, target subject node key diambil dari target yang tertaut. |
-| **DR-111 Target Object Node Key** | Untuk setiap firing, target object node key diambil dari target yang tertaut. |
-| **DR-112 Target First Fired Order Key** | Untuk setiap firing, target first fired order key diambil dari target yang tertaut. |
-| **DR-113 First Words** | Untuk setiap firing, first words diambil dari first yang tertaut. |
-| **DR-114 Second Words** | Untuk setiap firing, second words diambil dari second yang tertaut. |
-| **DR-115 First is in Effect** | Untuk setiap firing, first is in effect bernilai benar jika first yang tertaut pada firing tersebut tergolong “in effect”. |
-| **DR-116 First Property** | Untuk setiap firing, first property diambil dari first yang tertaut. |
-| **DR-117 First Property Domain Class** | Untuk setiap firing, first property domain class diambil dari first yang tertaut. |
-| **DR-118 First Property Range Class** | Untuk setiap firing, first property range class diambil dari first yang tertaut. |
-| **DR-119 First Sort Order** | Untuk setiap firing, first sort order diambil dari first yang tertaut. |
-| **DR-120 Second is in Effect** | Untuk setiap firing, second is in effect bernilai benar jika second yang tertaut pada firing tersebut tergolong “in effect”. |
-| **DR-121 First Holds After Round1** | Untuk setiap firing, first holds after round1 bernilai benar jika first yang tertaut pada firing tersebut memenuhi kondisi “holds after round1”. |
-| **DR-122 Second Holds After Round1** | Untuk setiap firing, second holds after round1 bernilai benar jika second yang tertaut pada firing tersebut memenuhi kondisi “holds after round1”. |
-| **DR-123 First Holds After Round2** | Untuk setiap firing, first holds after round2 bernilai benar jika first yang tertaut pada firing tersebut memenuhi kondisi “holds after round2”. |
-| **DR-124 Second Holds After Round2** | Untuk setiap firing, second holds after round2 bernilai benar jika second yang tertaut pada firing tersebut memenuhi kondisi “holds after round2”. |
-| **DR-125 First Holds After Round3** | Untuk setiap firing, first holds after round3 bernilai benar jika first yang tertaut pada firing tersebut memenuhi kondisi “holds after round3”. |
-| **DR-126 Second Holds After Round3** | Untuk setiap firing, second holds after round3 bernilai benar jika second yang tertaut pada firing tersebut memenuhi kondisi “holds after round3”. |
-| **DR-127 First Holds After Round4** | Untuk setiap firing, first holds after round4 bernilai benar jika first yang tertaut pada firing tersebut memenuhi kondisi “holds after round4”. |
-| **DR-128 Second Holds After Round4** | Untuk setiap firing, second holds after round4 bernilai benar jika second yang tertaut pada firing tersebut memenuhi kondisi “holds after round4”. |
-| **DR-129 First Holds After Round5** | Untuk setiap firing, first holds after round5 bernilai benar jika first yang tertaut pada firing tersebut memenuhi kondisi “holds after round5”. |
-| **DR-130 Second Holds After Round5** | Untuk setiap firing, second holds after round5 bernilai benar jika second yang tertaut pada firing tersebut memenuhi kondisi “holds after round5”. |
-| **DR-131 First Holds** | Untuk setiap firing, first holds bernilai benar jika first yang tertaut pada firing tersebut memenuhi kondisi “holds”. |
-| **DR-132 Second Holds** | Untuk setiap firing, second holds bernilai benar jika second yang tertaut pada firing tersebut memenuhi kondisi “holds”. |
-| **DR-133 Target Holds** | Untuk setiap firing, target holds bernilai benar jika target yang tertaut pada firing tersebut memenuhi kondisi “holds”. |
-| **DR-134 Target Property** | Untuk setiap firing, target property diambil dari target yang tertaut. |
-| **DR-135 First Snap Position** | Untuk setiap firing, first snap position diambil dari first yang tertaut. |
-| **DR-136 Second Snap Position** | Untuk setiap firing, second snap position diambil dari second yang tertaut. |
-| **DR-137 Fired in Round1 Unit** | Untuk setiap firing, fired in round1 unit ditentukan menurut urutan prioritas berikut:<br>1. 1, jika semua kondisi berikut terpenuhi: penanda “rule enabled” aktif; penanda “first is in effect” aktif; dan paling sedikit satu dari kondisi berikut terpenuhi: second kosong atau penanda “second is in effect” aktif;<br>2. dalam semua kasus lainnya, 0. |
-| **DR-138 Fired in Round2 Unit** | Untuk setiap firing, fired in round2 unit ditentukan menurut urutan prioritas berikut:<br>1. 1, jika semua kondisi berikut terpenuhi: penanda “rule enabled” aktif; penanda “first holds after round1” aktif; dan paling sedikit satu dari kondisi berikut terpenuhi: second kosong atau penanda “second holds after round1” aktif;<br>2. dalam semua kasus lainnya, 0. |
-| **DR-139 Fired in Round3 Unit** | Untuk setiap firing, fired in round3 unit ditentukan menurut urutan prioritas berikut:<br>1. 1, jika semua kondisi berikut terpenuhi: penanda “rule enabled” aktif; penanda “first holds after round2” aktif; dan paling sedikit satu dari kondisi berikut terpenuhi: second kosong atau penanda “second holds after round2” aktif;<br>2. dalam semua kasus lainnya, 0. |
-| **DR-140 Fired in Round4 Unit** | Untuk setiap firing, fired in round4 unit ditentukan menurut urutan prioritas berikut:<br>1. 1, jika semua kondisi berikut terpenuhi: penanda “rule enabled” aktif; penanda “first holds after round3” aktif; dan paling sedikit satu dari kondisi berikut terpenuhi: second kosong atau penanda “second holds after round3” aktif;<br>2. dalam semua kasus lainnya, 0. |
-| **DR-141 Fired in Round5 Unit** | Untuk setiap firing, fired in round5 unit ditentukan menurut urutan prioritas berikut:<br>1. 1, jika semua kondisi berikut terpenuhi: penanda “rule enabled” aktif; penanda “first holds after round4” aktif; dan paling sedikit satu dari kondisi berikut terpenuhi: second kosong atau penanda “second holds after round4” aktif;<br>2. dalam semua kasus lainnya, 0. |
-| **DR-142 Fired in Round6 Unit** | Untuk setiap firing, fired in round6 unit ditentukan menurut urutan prioritas berikut:<br>1. 1, jika semua kondisi berikut terpenuhi: penanda “rule enabled” aktif; penanda “first holds after round5” aktif; dan paling sedikit satu dari kondisi berikut terpenuhi: second kosong atau penanda “second holds after round5” aktif;<br>2. dalam semua kasus lainnya, 0. |
-| **DR-143 Round One Single Fired Unit** | Untuk setiap firing, round one single fired unit ditentukan menurut urutan prioritas berikut:<br>1. 1, jika semua kondisi berikut terpenuhi: fired in round1 unit adalah 1 dan second kosong;<br>2. dalam semua kasus lainnya, 0. |
-| **DR-144 Round One Order Key** | Untuk setiap firing, round one order key dihitung sebagai first sort order dikali 10 ditambah kind sort order. |
-| **DR-145 Pending Unit** | Untuk setiap firing, pending unit ditentukan menurut urutan prioritas berikut:<br>1. 1, jika semua kondisi berikut terpenuhi: penanda “rule enabled” aktif; penanda “first holds” aktif; paling sedikit satu dari kondisi berikut terpenuhi: second kosong atau penanda “second holds” aktif; dan penanda “target holds” tidak aktif;<br>2. dalam semua kasus lainnya, 0. |
-| **DR-146 Fired Unit** | Untuk setiap firing, fired unit sama dengan fired in round6 unit. |
-| **DR-147 Round** | Untuk setiap firing, round ditentukan menurut urutan prioritas berikut:<br>1. 1, jika fired in round1 unit adalah 1;<br>2. 2, jika fired in round2 unit adalah 1;<br>3. 3, jika fired in round3 unit adalah 1;<br>4. 4, jika fired in round4 unit adalah 1;<br>5. 5, jika fired in round5 unit adalah 1;<br>6. 6, jika fired in round6 unit adalah 1;<br>7. dalam semua kasus lainnya, 0. |
-| **DR-148 Order Key** | Untuk setiap firing, order key dihitung sebagai round dikali 1000000000000000 ditambah first snap position dikali 100000000 ditambah kind sort order dikali 10000000 ditambah 0 jika second kosong, dan dalam semua kasus lainnya second snap position. |
-| **DR-149 Is Chosen** | Setiap firing dianggap “chosen” jika semua kondisi berikut terpenuhi: fired unit adalah 1, penanda “target is conclusion” aktif, dan order key adalah target first fired order key. |
-| **DR-150 Chosen Unit** | Untuk setiap firing, chosen unit ditentukan menurut urutan prioritas berikut:<br>1. 1, jika penanda “chosen” aktif;<br>2. dalam semua kasus lainnya, 0. |
-| **DR-151 Card Text** | Untuk setiap firing, card text ditentukan menurut urutan prioritas berikut:<br>1. “Worked out by the ”, diikuti kind wording, diikuti “ from “”, diikuti first words, diikuti “””, diikuti “ and “”, diikuti second words, diikuti “”” jika paling sedikit satu dari kondisi berikut terpenuhi: kind adalah “chain” atau kind adalah “transitive”, dan dalam semua kasus lainnya “ and “”, diikuti first property, diikuti “ has domain ”, diikuti first property domain class, diikuti “”” jika kind adalah “domain”, dan dalam semua kasus lainnya “ and “”, diikuti first property, diikuti “ has range ”, diikuti first property range class, diikuti “”” jika kind adalah “range”, dan dalam semua kasus lainnya “ and “”, diikuti first property, diikuti “ is a subproperty of ”, diikuti target property, diikuti “””, diikuti tanda titik, jika penanda “chosen” aktif;<br>2. dalam semua kasus lainnya, teks kosong. ⚠︎ mekanis <!-- rulespeak:reword --> |
-| **DR-152 Name** | Untuk setiap firing, name sama dengan firing ID. |
-| **DR-153 Rule Enabled** | Untuk setiap disjoint check, rule enabled bernilai benar jika rule yang tertaut pada disjoint check tersebut tergolong “enabled”. |
-| **DR-154 First Holds** | Untuk setiap disjoint check, first holds bernilai benar jika first yang tertaut pada disjoint check tersebut memenuhi kondisi “holds”. |
-| **DR-155 Second Holds** | Untuk setiap disjoint check, second holds bernilai benar jika second yang tertaut pada disjoint check tersebut memenuhi kondisi “holds”. |
-| **DR-156 Subject Label** | Untuk setiap disjoint check, subject label diambil dari first yang tertaut. |
-| **DR-157 Object Label** | Untuk setiap disjoint check, object label diambil dari first yang tertaut. |
-| **DR-158 Violation Unit** | Untuk setiap disjoint check, violation unit ditentukan menurut urutan prioritas berikut:<br>1. 1, jika semua kondisi berikut terpenuhi: penanda “rule enabled” aktif, penanda “first holds” aktif, dan penanda “second holds” aktif;<br>2. dalam semua kasus lainnya, 0. |
-| **DR-159 Alarm Text** | Untuk setiap disjoint check, alarm text ditentukan menurut urutan prioritas berikut:<br>1. “Contradiction found. ”, diikuti subject label, diikuti “ is recorded as both parent and spouse of ”, diikuti object label, diikuti “. Check those facts and the selected disjoint rule.”, jika violation unit adalah 1;<br>2. dalam semua kasus lainnya, teks kosong. |
-| **DR-160 Name** | Untuk setiap disjoint check, name sama dengan disjoint check ID. |
-| **DR-161 Name** | Untuk setiap vocabulary, name sama dengan label. |
-| **DR-162 Count of Links** | Untuk setiap vocabulary, count of links adalah jumlah vocabulary links yang terkait dengan vocabulary tersebut. |
-| **DR-163 Namespace** | Untuk setiap vocabulary link, namespace diambil dari vocabulary yang tertaut. |
-| **DR-164 Thing Label** | Untuk setiap vocabulary link, thing label diambil dari thing yang tertaut. |
-| **DR-165 Property Label** | Untuk setiap vocabulary link, property label diambil dari property yang tertaut. |
-| **DR-166 Iri** | Untuk setiap vocabulary link, iri dihitung sebagai namespace, diikuti local name. |
-| **DR-167 Curie** | Untuk setiap vocabulary link, curie dihitung sebagai vocabulary, diikuti “:”, diikuti local name. |
-| **DR-168 Term Label** | Untuk setiap vocabulary link, term label ditentukan menurut urutan prioritas berikut:<br>1. property label, jika thing kosong;<br>2. dalam semua kasus lainnya, thing label. |
-| **DR-169 Name** | Untuk setiap vocabulary link, name dihitung sebagai term label, diikuti spasi, diikuti relation, diikuti spasi, diikuti curie. |
-| **DR-170 Name** | Untuk setiap scenario, name sama dengan label. |
-| **DR-171 Graph Has Facts to Add** | Untuk setiap scenario, graph has facts to add bernilai benar jika graph yang tertaut pada scenario tersebut memiliki “facts to add”. |
-| **DR-172 Is Available** | Setiap scenario dianggap “available” jika paling sedikit satu dari kondisi berikut terpenuhi: fact baseline bukan “next” atau penanda “graph has facts to add” aktif. |
-| **DR-173 Name** | Untuk setiap scenario fact change, name sama dengan scenario fact change ID. |
-| **DR-174 Name** | Untuk setiap scenario rule setting, name sama dengan scenario rule setting ID. |
-| **DR-175 Name** | Untuk setiap node layout, name sama dengan node layout ID. |
-| **DR-176 Name** | Untuk setiap layout slot, name sama dengan layout slot ID. |
-| **DR-177 Name** | Untuk setiap page text, name sama dengan page text ID. |
-| **DR-178 Name** | Untuk setiap engine, name sama dengan label. |
-| **DR-179 Name** | Untuk setiap rulebook tool, name sama dengan label. |
-| **DR-180 Name** | Untuk setiap rulebook version, name dihitung sebagai “v”, diikuti number. |
+| **DR-19 Name** | Untuk setiap firing kind, name sama dengan wording. |
+| **DR-20 Rule Enabled** | Untuk setiap firing kind, rule enabled bernilai benar jika rule yang tertaut pada firing kind tersebut tergolong “enabled”. |
+| **DR-21 Portrait Name** | Untuk setiap thing, portrait name adalah display name dari portrait yang tertaut pada thing tersebut. |
+| **DR-22 Portrait Page** | Untuk setiap thing, portrait page diambil dari portrait yang tertaut. |
+| **DR-23 Portrait Image** | Untuk setiap thing, portrait image diambil dari portrait yang tertaut. |
+| **DR-24 Portrait Crop** | Untuk setiap thing, portrait crop diambil dari portrait yang tertaut. |
+| **DR-25 Portrait Width** | Untuk setiap thing, portrait width diambil dari portrait yang tertaut. |
+| **DR-26 Portrait Height** | Untuk setiap thing, portrait height diambil dari portrait yang tertaut. |
+| **DR-27 Name** | Untuk setiap thing, name sama dengan label. |
+| **DR-28 Node Key** | Untuk setiap thing, node key sama dengan thing ID. |
+| **DR-29 Count of Children** | Untuk setiap thing, count of children adalah nilai total parent unit pada seluruh statements yang terkait dengan thing tersebut. |
+| **DR-30 Count of Grandchildren** | Untuk setiap thing, count of grandchildren adalah nilai total grandparent unit pada seluruh statements yang terkait dengan thing tersebut. |
+| **DR-31 Count of Descendants** | Untuk setiap thing, count of descendants adalah nilai total ancestor unit pada seluruh statements yang terkait dengan thing tersebut. |
+| **DR-32 Count As Place** | Untuk setiap thing, count as place adalah nilai total place unit pada seluruh statements yang terkait dengan thing tersebut. |
+| **DR-33 Count As Subject** | Untuk setiap thing, count as subject adalah nilai total holds unit pada seluruh statements yang terkait dengan thing tersebut. |
+| **DR-34 Count As Object** | Untuk setiap thing, count as object adalah nilai total holds unit pada seluruh statements yang terkait dengan thing tersebut. |
+| **DR-35 Is in Graph** | Setiap thing dianggap “in graph” jika paling sedikit satu dari kondisi berikut terpenuhi: count as subject lebih dari 0 atau count as object lebih dari 0. |
+| **DR-36 Node Kind** | Untuk setiap thing, node kind ditentukan menurut urutan prioritas berikut:<br>1. teks kosong, jika kind kosong;<br>2. “class”, jika kind adalah “class”;<br>3. “place”, jika count as place lebih dari 0;<br>4. dalam semua kasus lainnya, “person”. |
+| **DR-37 Name** | Untuk setiap portrait, name sama dengan display name. |
+| **DR-38 Name** | Untuk setiap portrait aliase, name sama dengan portrait alias ID. |
+| **DR-39 Name** | Untuk setiap property, name sama dengan label. |
+| **DR-40 Name** | Untuk setiap property axiom, name sama dengan property axiom ID. |
+| **DR-41 Subject Label** | Untuk setiap statement, subject label diambil dari subject yang tertaut. |
+| **DR-42 Property Label** | Untuk setiap statement, property label diambil dari property yang tertaut. |
+| **DR-43 Object Label** | Untuk setiap statement, object label diambil dari object thing yang tertaut. |
+| **DR-44 Property Datatype** | Untuk setiap statement, property datatype diambil dari property yang tertaut. |
+| **DR-45 Property Has One Current Value** | Untuk setiap statement, property has one current value bernilai benar jika property yang tertaut pada statement tersebut memiliki “one current value”. |
+| **DR-46 Property Domain Class** | Untuk setiap statement, property domain class diambil dari property yang tertaut. |
+| **DR-47 Property Range Class** | Untuk setiap statement, property range class diambil dari property yang tertaut. |
+| **DR-48 Literal Quote** | Untuk setiap statement, literal quote diambil dari graph yang tertaut. |
+| **DR-49 Literal Type Marker** | Untuk setiap statement, literal type marker diambil dari graph yang tertaut. |
+| **DR-50 Built in Source Text** | Untuk setiap statement, built in source text diambil dari graph yang tertaut. |
+| **DR-51 User Source Text** | Untuk setiap statement, user source text diambil dari graph yang tertaut. |
+| **DR-52 Next Fact Sort Order** | Untuk setiap statement, next fact sort order diambil dari graph yang tertaut. |
+| **DR-53 Is Literal** | Setiap statement dianggap “literal” jika object thing kosong. |
+| **DR-54 Object Text** | Untuk setiap statement, object text ditentukan menurut urutan prioritas berikut:<br>1. object value, jika object thing kosong;<br>2. dalam semua kasus lainnya, object label. |
+| **DR-55 Name** | Untuk setiap statement, name dihitung sebagai subject label, diikuti spasi, diikuti property label, diikuti spasi, diikuti object text. |
+| **DR-56 Words** | Untuk setiap statement, words dihitung sebagai subject label, diikuti spasi, diikuti property label, diikuti spasi, diikuti literal quote, diikuti object value, diikuti literal quote, diikuti literal type marker, diikuti property datatype jika object thing kosong, dan dalam semua kasus lainnya object label. ⚠︎ mekanis <!-- rulespeak:reword --> |
+| **DR-57 Source** | Untuk setiap statement, source ditentukan menurut urutan prioritas berikut:<br>1. built in source text, jika penanda “built in” aktif;<br>2. dalam semua kasus lainnya, user source text. |
+| **DR-58 Subject Property Key** | Untuk setiap statement, subject property key dihitung sebagai subject, diikuti “|”, diikuti property. |
+| **DR-59 Latest Sibling Activation Seq** | Untuk setiap statement, latest sibling activation seq adalah nilai maksimum activation seq pada seluruh statements yang terkait dengan statement tersebut. |
+| **DR-60 Is in Effect When Stated** | Setiap statement dianggap “in effect when stated” jika semua kondisi berikut terpenuhi: activation seq lebih dari 0 dan paling sedikit satu dari kondisi berikut terpenuhi: penanda “property has one current value” tidak aktif atau activation seq adalah latest sibling activation seq. |
+| **DR-61 Is in Effect** | Setiap statement dianggap “in effect” jika semua kondisi berikut terpenuhi: penanda “stated” aktif dan paling sedikit satu dari kondisi berikut terpenuhi: penanda “property has one current value” tidak aktif atau activation seq adalah latest sibling activation seq. |
+| **DR-62 Listed Unit** | Untuk setiap statement, listed unit ditentukan menurut urutan prioritas berikut:<br>1. 1, jika penanda “listed” aktif;<br>2. dalam semua kasus lainnya, 0. |
+| **DR-63 In Effect Unit** | Untuk setiap statement, in effect unit ditentukan menurut urutan prioritas berikut:<br>1. 1, jika penanda “in effect” aktif;<br>2. dalam semua kasus lainnya, 0. |
+| **DR-64 Listed Off Unit** | Untuk setiap statement, listed off unit ditentukan menurut urutan prioritas berikut:<br>1. 1, jika semua kondisi berikut terpenuhi: penanda “listed” aktif dan penanda “in effect” tidak aktif;<br>2. dalam semua kasus lainnya, 0. |
+| **DR-65 Is Next to Add** | Setiap statement dianggap “next to add” jika semua kondisi berikut terpenuhi: listed off unit adalah 1 dan sort order adalah next fact sort order. |
+| **DR-66 Count of Firings in Round1** | Untuk setiap statement, count of firings in round1 adalah nilai total fired in round1 unit pada seluruh firings yang terkait dengan statement tersebut. |
+| **DR-67 Holds After Round1** | Setiap statement dianggap memenuhi kondisi “holds after round1” jika paling sedikit satu dari kondisi berikut terpenuhi: penanda “in effect” aktif atau count of firings in round1 lebih dari 0. |
+| **DR-68 Count of Firings in Round2** | Untuk setiap statement, count of firings in round2 adalah nilai total fired in round2 unit pada seluruh firings yang terkait dengan statement tersebut. |
+| **DR-69 Holds After Round2** | Setiap statement dianggap memenuhi kondisi “holds after round2” jika paling sedikit satu dari kondisi berikut terpenuhi: penanda “in effect” aktif atau count of firings in round2 lebih dari 0. |
+| **DR-70 Count of Firings in Round3** | Untuk setiap statement, count of firings in round3 adalah nilai total fired in round3 unit pada seluruh firings yang terkait dengan statement tersebut. |
+| **DR-71 Holds After Round3** | Setiap statement dianggap memenuhi kondisi “holds after round3” jika paling sedikit satu dari kondisi berikut terpenuhi: penanda “in effect” aktif atau count of firings in round3 lebih dari 0. |
+| **DR-72 Count of Firings in Round4** | Untuk setiap statement, count of firings in round4 adalah nilai total fired in round4 unit pada seluruh firings yang terkait dengan statement tersebut. |
+| **DR-73 Holds After Round4** | Setiap statement dianggap memenuhi kondisi “holds after round4” jika paling sedikit satu dari kondisi berikut terpenuhi: penanda “in effect” aktif atau count of firings in round4 lebih dari 0. |
+| **DR-74 Count of Firings in Round5** | Untuk setiap statement, count of firings in round5 adalah nilai total fired in round5 unit pada seluruh firings yang terkait dengan statement tersebut. |
+| **DR-75 Holds After Round5** | Setiap statement dianggap memenuhi kondisi “holds after round5” jika paling sedikit satu dari kondisi berikut terpenuhi: penanda “in effect” aktif atau count of firings in round5 lebih dari 0. |
+| **DR-76 Count of Firings in Round6** | Untuk setiap statement, count of firings in round6 adalah nilai total fired in round6 unit pada seluruh firings yang terkait dengan statement tersebut. |
+| **DR-77 Holds** | Setiap statement dianggap memenuhi kondisi “holds” jika paling sedikit satu dari kondisi berikut terpenuhi: penanda “in effect” aktif atau count of firings in round6 lebih dari 0. |
+| **DR-78 Is Conclusion** | Setiap statement dianggap “conclusion” jika semua kondisi berikut terpenuhi: penanda “holds” aktif dan penanda “in effect” tidak aktif. |
+| **DR-79 Holds Unit** | Untuk setiap statement, holds unit ditentukan menurut urutan prioritas berikut:<br>1. 1, jika penanda “holds” aktif;<br>2. dalam semua kasus lainnya, 0. |
+| **DR-80 Conclusion Unit** | Untuk setiap statement, conclusion unit ditentukan menurut urutan prioritas berikut:<br>1. 1, jika penanda “conclusion” aktif;<br>2. dalam semua kasus lainnya, 0. |
+| **DR-81 Concluded Round** | Untuk setiap statement, concluded round ditentukan menurut urutan prioritas berikut:<br>1. 0, jika penanda “in effect” aktif;<br>2. 1, jika penanda “holds after round1” aktif;<br>3. 2, jika penanda “holds after round2” aktif;<br>4. 3, jika penanda “holds after round3” aktif;<br>5. 4, jika penanda “holds after round4” aktif;<br>6. 5, jika penanda “holds after round5” aktif;<br>7. 6, jika penanda “holds” aktif;<br>8. dalam semua kasus lainnya, 0. |
+| **DR-82 Ancestor Unit** | Untuk setiap statement, ancestor unit ditentukan menurut urutan prioritas berikut:<br>1. 1, jika semua kondisi berikut terpenuhi: penanda “holds” aktif dan property adalah “isAncestorOf”;<br>2. dalam semua kasus lainnya, 0. |
+| **DR-83 Parent Unit** | Untuk setiap statement, parent unit ditentukan menurut urutan prioritas berikut:<br>1. 1, jika semua kondisi berikut terpenuhi: penanda “holds” aktif dan property adalah “isParentOf”;<br>2. dalam semua kasus lainnya, 0. |
+| **DR-84 Grandparent Unit** | Untuk setiap statement, grandparent unit ditentukan menurut urutan prioritas berikut:<br>1. 1, jika semua kondisi berikut terpenuhi: penanda “holds” aktif dan property adalah “isGrandparentOf”;<br>2. dalam semua kasus lainnya, 0. |
+| **DR-85 Place Unit** | Untuk setiap statement, place unit ditentukan menurut urutan prioritas berikut:<br>1. 1, jika semua kondisi berikut terpenuhi: penanda “holds” aktif dan property adalah “attends”;<br>2. dalam semua kasus lainnya, 0. |
+| **DR-86 First Round One Order Key** | Untuk setiap statement, first round one order key adalah nilai minimum round one order key pada seluruh firings dari statement tersebut yang tergolong “round one single fired unit”. |
+| **DR-87 Snap Position** | Untuk setiap statement, snap position ditentukan menurut urutan prioritas berikut:<br>1. sort order, jika penanda “in effect” aktif;<br>2. 100000 ditambah first round one order key, jika first round one order key lebih dari 0;<br>3. concluded round dikali 1000000 ditambah sort order, jika penanda “holds” aktif;<br>4. dalam semua kasus lainnya, 0. |
+| **DR-88 First Fired Order Key** | Untuk setiap statement, first fired order key adalah nilai minimum order key pada seluruh firings dari statement tersebut yang tergolong “fired unit”. |
+| **DR-89 Subject Node Key** | Untuk setiap statement, subject node key sama dengan subject. |
+| **DR-90 Object Node Key** | Untuk setiap statement, object node key ditentukan menurut urutan prioritas berikut:<br>1. “literal|”, diikuti object value, diikuti “|”, diikuti property datatype, jika object thing kosong;<br>2. dalam semua kasus lainnya, object thing. |
+| **DR-91 Object Thing Node Kind** | Untuk setiap statement, object thing node kind diambil dari object thing yang tertaut. |
+| **DR-92 Object Node Kind** | Untuk setiap statement, object node kind ditentukan menurut urutan prioritas berikut:<br>1. “value”, jika object thing kosong;<br>2. dalam semua kasus lainnya, object thing node kind. |
+| **DR-93 Object Value Node Label** | Untuk setiap statement, object value node label diambil dari property yang tertaut. |
+| **DR-94 Count of Violations As First** | Untuk setiap statement, count of violations as first adalah nilai total violation unit pada seluruh disjoint checks yang terkait dengan statement tersebut. |
+| **DR-95 Count of Violations As Second** | Untuk setiap statement, count of violations as second adalah nilai total violation unit pada seluruh disjoint checks yang terkait dengan statement tersebut. |
+| **DR-96 Is in Contradiction** | Setiap statement dianggap “in contradiction” jika paling sedikit satu dari kondisi berikut terpenuhi: count of violations as first lebih dari 0 atau count of violations as second lebih dari 0. |
+| **DR-97 Count of Pending Firings** | Untuk setiap statement, count of pending firings adalah nilai total pending unit pada seluruh firings yang terkait dengan statement tersebut. |
+| **DR-98 Pending Unit** | Untuk setiap statement, pending unit ditentukan menurut urutan prioritas berikut:<br>1. 1, jika count of pending firings lebih dari 0;<br>2. dalam semua kasus lainnya, 0. |
+| **DR-99 Rule Enabled** | Untuk setiap firing, rule enabled bernilai benar jika rule yang tertaut pada firing tersebut tergolong “enabled”. |
+| **DR-100 Kind Wording** | Untuk setiap firing, kind wording diambil dari kind yang tertaut. |
+| **DR-101 Kind Sort Order** | Untuk setiap firing, kind sort order diambil dari kind yang tertaut. |
+| **DR-102 Target Subject Label** | Untuk setiap firing, target subject label diambil dari target yang tertaut. |
+| **DR-103 Target Property Label** | Untuk setiap firing, target property label diambil dari target yang tertaut. |
+| **DR-104 Target Object Text** | Untuk setiap firing, target object text diambil dari target yang tertaut. |
+| **DR-105 Target is Conclusion** | Untuk setiap firing, target is conclusion bernilai benar jika target yang tertaut pada firing tersebut tergolong “conclusion”. |
+| **DR-106 Target Subject Node Key** | Untuk setiap firing, target subject node key diambil dari target yang tertaut. |
+| **DR-107 Target Object Node Key** | Untuk setiap firing, target object node key diambil dari target yang tertaut. |
+| **DR-108 Target First Fired Order Key** | Untuk setiap firing, target first fired order key diambil dari target yang tertaut. |
+| **DR-109 First Words** | Untuk setiap firing, first words diambil dari first yang tertaut. |
+| **DR-110 Second Words** | Untuk setiap firing, second words diambil dari second yang tertaut. |
+| **DR-111 First is in Effect** | Untuk setiap firing, first is in effect bernilai benar jika first yang tertaut pada firing tersebut tergolong “in effect”. |
+| **DR-112 First Property** | Untuk setiap firing, first property diambil dari first yang tertaut. |
+| **DR-113 First Property Domain Class** | Untuk setiap firing, first property domain class diambil dari first yang tertaut. |
+| **DR-114 First Property Range Class** | Untuk setiap firing, first property range class diambil dari first yang tertaut. |
+| **DR-115 First Sort Order** | Untuk setiap firing, first sort order diambil dari first yang tertaut. |
+| **DR-116 Second is in Effect** | Untuk setiap firing, second is in effect bernilai benar jika second yang tertaut pada firing tersebut tergolong “in effect”. |
+| **DR-117 First Holds After Round1** | Untuk setiap firing, first holds after round1 bernilai benar jika first yang tertaut pada firing tersebut memenuhi kondisi “holds after round1”. |
+| **DR-118 Second Holds After Round1** | Untuk setiap firing, second holds after round1 bernilai benar jika second yang tertaut pada firing tersebut memenuhi kondisi “holds after round1”. |
+| **DR-119 First Holds After Round2** | Untuk setiap firing, first holds after round2 bernilai benar jika first yang tertaut pada firing tersebut memenuhi kondisi “holds after round2”. |
+| **DR-120 Second Holds After Round2** | Untuk setiap firing, second holds after round2 bernilai benar jika second yang tertaut pada firing tersebut memenuhi kondisi “holds after round2”. |
+| **DR-121 First Holds After Round3** | Untuk setiap firing, first holds after round3 bernilai benar jika first yang tertaut pada firing tersebut memenuhi kondisi “holds after round3”. |
+| **DR-122 Second Holds After Round3** | Untuk setiap firing, second holds after round3 bernilai benar jika second yang tertaut pada firing tersebut memenuhi kondisi “holds after round3”. |
+| **DR-123 First Holds After Round4** | Untuk setiap firing, first holds after round4 bernilai benar jika first yang tertaut pada firing tersebut memenuhi kondisi “holds after round4”. |
+| **DR-124 Second Holds After Round4** | Untuk setiap firing, second holds after round4 bernilai benar jika second yang tertaut pada firing tersebut memenuhi kondisi “holds after round4”. |
+| **DR-125 First Holds After Round5** | Untuk setiap firing, first holds after round5 bernilai benar jika first yang tertaut pada firing tersebut memenuhi kondisi “holds after round5”. |
+| **DR-126 Second Holds After Round5** | Untuk setiap firing, second holds after round5 bernilai benar jika second yang tertaut pada firing tersebut memenuhi kondisi “holds after round5”. |
+| **DR-127 First Holds** | Untuk setiap firing, first holds bernilai benar jika first yang tertaut pada firing tersebut memenuhi kondisi “holds”. |
+| **DR-128 Second Holds** | Untuk setiap firing, second holds bernilai benar jika second yang tertaut pada firing tersebut memenuhi kondisi “holds”. |
+| **DR-129 Target Holds** | Untuk setiap firing, target holds bernilai benar jika target yang tertaut pada firing tersebut memenuhi kondisi “holds”. |
+| **DR-130 Target Property** | Untuk setiap firing, target property diambil dari target yang tertaut. |
+| **DR-131 First Snap Position** | Untuk setiap firing, first snap position diambil dari first yang tertaut. |
+| **DR-132 Second Snap Position** | Untuk setiap firing, second snap position diambil dari second yang tertaut. |
+| **DR-133 Fired in Round1 Unit** | Untuk setiap firing, fired in round1 unit ditentukan menurut urutan prioritas berikut:<br>1. 1, jika semua kondisi berikut terpenuhi: penanda “rule enabled” aktif; penanda “first is in effect” aktif; dan paling sedikit satu dari kondisi berikut terpenuhi: second kosong atau penanda “second is in effect” aktif;<br>2. dalam semua kasus lainnya, 0. |
+| **DR-134 Fired in Round2 Unit** | Untuk setiap firing, fired in round2 unit ditentukan menurut urutan prioritas berikut:<br>1. 1, jika semua kondisi berikut terpenuhi: penanda “rule enabled” aktif; penanda “first holds after round1” aktif; dan paling sedikit satu dari kondisi berikut terpenuhi: second kosong atau penanda “second holds after round1” aktif;<br>2. dalam semua kasus lainnya, 0. |
+| **DR-135 Fired in Round3 Unit** | Untuk setiap firing, fired in round3 unit ditentukan menurut urutan prioritas berikut:<br>1. 1, jika semua kondisi berikut terpenuhi: penanda “rule enabled” aktif; penanda “first holds after round2” aktif; dan paling sedikit satu dari kondisi berikut terpenuhi: second kosong atau penanda “second holds after round2” aktif;<br>2. dalam semua kasus lainnya, 0. |
+| **DR-136 Fired in Round4 Unit** | Untuk setiap firing, fired in round4 unit ditentukan menurut urutan prioritas berikut:<br>1. 1, jika semua kondisi berikut terpenuhi: penanda “rule enabled” aktif; penanda “first holds after round3” aktif; dan paling sedikit satu dari kondisi berikut terpenuhi: second kosong atau penanda “second holds after round3” aktif;<br>2. dalam semua kasus lainnya, 0. |
+| **DR-137 Fired in Round5 Unit** | Untuk setiap firing, fired in round5 unit ditentukan menurut urutan prioritas berikut:<br>1. 1, jika semua kondisi berikut terpenuhi: penanda “rule enabled” aktif; penanda “first holds after round4” aktif; dan paling sedikit satu dari kondisi berikut terpenuhi: second kosong atau penanda “second holds after round4” aktif;<br>2. dalam semua kasus lainnya, 0. |
+| **DR-138 Fired in Round6 Unit** | Untuk setiap firing, fired in round6 unit ditentukan menurut urutan prioritas berikut:<br>1. 1, jika semua kondisi berikut terpenuhi: penanda “rule enabled” aktif; penanda “first holds after round5” aktif; dan paling sedikit satu dari kondisi berikut terpenuhi: second kosong atau penanda “second holds after round5” aktif;<br>2. dalam semua kasus lainnya, 0. |
+| **DR-139 Round One Single Fired Unit** | Untuk setiap firing, round one single fired unit ditentukan menurut urutan prioritas berikut:<br>1. 1, jika semua kondisi berikut terpenuhi: fired in round1 unit adalah 1 dan second kosong;<br>2. dalam semua kasus lainnya, 0. |
+| **DR-140 Round One Order Key** | Untuk setiap firing, round one order key dihitung sebagai first sort order dikali 10 ditambah kind sort order. |
+| **DR-141 Pending Unit** | Untuk setiap firing, pending unit ditentukan menurut urutan prioritas berikut:<br>1. 1, jika semua kondisi berikut terpenuhi: penanda “rule enabled” aktif; penanda “first holds” aktif; paling sedikit satu dari kondisi berikut terpenuhi: second kosong atau penanda “second holds” aktif; dan penanda “target holds” tidak aktif;<br>2. dalam semua kasus lainnya, 0. |
+| **DR-142 Fired Unit** | Untuk setiap firing, fired unit sama dengan fired in round6 unit. |
+| **DR-143 Round** | Untuk setiap firing, round ditentukan menurut urutan prioritas berikut:<br>1. 1, jika fired in round1 unit adalah 1;<br>2. 2, jika fired in round2 unit adalah 1;<br>3. 3, jika fired in round3 unit adalah 1;<br>4. 4, jika fired in round4 unit adalah 1;<br>5. 5, jika fired in round5 unit adalah 1;<br>6. 6, jika fired in round6 unit adalah 1;<br>7. dalam semua kasus lainnya, 0. |
+| **DR-144 Order Key** | Untuk setiap firing, order key dihitung sebagai round dikali 1000000000000000 ditambah first snap position dikali 100000000 ditambah kind sort order dikali 10000000 ditambah 0 jika second kosong, dan dalam semua kasus lainnya second snap position. |
+| **DR-145 Is Chosen** | Setiap firing dianggap “chosen” jika semua kondisi berikut terpenuhi: fired unit adalah 1, penanda “target is conclusion” aktif, dan order key adalah target first fired order key. |
+| **DR-146 Card Text** | Untuk setiap firing, card text ditentukan menurut urutan prioritas berikut:<br>1. “Worked out by the ”, diikuti kind wording, diikuti “ from “”, diikuti first words, diikuti “””, diikuti “ and “”, diikuti second words, diikuti “”” jika paling sedikit satu dari kondisi berikut terpenuhi: kind adalah “chain” atau kind adalah “transitive”, dan dalam semua kasus lainnya “ and “”, diikuti first property, diikuti “ has domain ”, diikuti first property domain class, diikuti “”” jika kind adalah “domain”, dan dalam semua kasus lainnya “ and “”, diikuti first property, diikuti “ has range ”, diikuti first property range class, diikuti “”” jika kind adalah “range”, dan dalam semua kasus lainnya “ and “”, diikuti first property, diikuti “ is a subproperty of ”, diikuti target property, diikuti “””, diikuti tanda titik, jika penanda “chosen” aktif;<br>2. dalam semua kasus lainnya, teks kosong. ⚠︎ mekanis <!-- rulespeak:reword --> |
+| **DR-147 Name** | Untuk setiap firing, name sama dengan firing ID. |
+| **DR-148 Rule Enabled** | Untuk setiap disjoint check, rule enabled bernilai benar jika rule yang tertaut pada disjoint check tersebut tergolong “enabled”. |
+| **DR-149 First Holds** | Untuk setiap disjoint check, first holds bernilai benar jika first yang tertaut pada disjoint check tersebut memenuhi kondisi “holds”. |
+| **DR-150 Second Holds** | Untuk setiap disjoint check, second holds bernilai benar jika second yang tertaut pada disjoint check tersebut memenuhi kondisi “holds”. |
+| **DR-151 Subject Label** | Untuk setiap disjoint check, subject label diambil dari first yang tertaut. |
+| **DR-152 Object Label** | Untuk setiap disjoint check, object label diambil dari first yang tertaut. |
+| **DR-153 Violation Unit** | Untuk setiap disjoint check, violation unit ditentukan menurut urutan prioritas berikut:<br>1. 1, jika semua kondisi berikut terpenuhi: penanda “rule enabled” aktif, penanda “first holds” aktif, dan penanda “second holds” aktif;<br>2. dalam semua kasus lainnya, 0. |
+| **DR-154 Alarm Text** | Untuk setiap disjoint check, alarm text ditentukan menurut urutan prioritas berikut:<br>1. “Contradiction found. ”, diikuti subject label, diikuti “ is recorded as both parent and spouse of ”, diikuti object label, diikuti “. Check those facts and the selected disjoint rule.”, jika violation unit adalah 1;<br>2. dalam semua kasus lainnya, teks kosong. |
+| **DR-155 Name** | Untuk setiap disjoint check, name sama dengan disjoint check ID. |
+| **DR-156 Name** | Untuk setiap vocabulary, name sama dengan label. |
+| **DR-157 Namespace** | Untuk setiap vocabulary link, namespace diambil dari vocabulary yang tertaut. |
+| **DR-158 Thing Label** | Untuk setiap vocabulary link, thing label diambil dari thing yang tertaut. |
+| **DR-159 Property Label** | Untuk setiap vocabulary link, property label diambil dari property yang tertaut. |
+| **DR-160 Curie** | Untuk setiap vocabulary link, curie dihitung sebagai vocabulary, diikuti “:”, diikuti local name. |
+| **DR-161 Term Label** | Untuk setiap vocabulary link, term label ditentukan menurut urutan prioritas berikut:<br>1. property label, jika thing kosong;<br>2. dalam semua kasus lainnya, thing label. |
+| **DR-162 Name** | Untuk setiap vocabulary link, name dihitung sebagai term label, diikuti spasi, diikuti relation, diikuti spasi, diikuti curie. |
+| **DR-163 Name** | Untuk setiap scenario, name sama dengan label. |
+| **DR-164 Graph Has Facts to Add** | Untuk setiap scenario, graph has facts to add bernilai benar jika graph yang tertaut pada scenario tersebut memiliki “facts to add”. |
+| **DR-165 Is Available** | Setiap scenario dianggap “available” jika paling sedikit satu dari kondisi berikut terpenuhi: fact baseline bukan “next” atau penanda “graph has facts to add” aktif. |
+| **DR-166 Name** | Untuk setiap scenario fact change, name sama dengan scenario fact change ID. |
+| **DR-167 Name** | Untuk setiap scenario rule setting, name sama dengan scenario rule setting ID. |
+| **DR-168 Name** | Untuk setiap node layout, name sama dengan node layout ID. |
+| **DR-169 Name** | Untuk setiap layout slot, name sama dengan layout slot ID. |
+| **DR-170 Name** | Untuk setiap page text, name sama dengan page text ID. |
+| **DR-171 Name** | Untuk setiap engine, name sama dengan label. |
+| **DR-172 Name** | Untuk setiap rulebook tool, name sama dengan label. |
+| **DR-173 Name** | Untuk setiap rulebook version, name dihitung sebagai “v”, diikuti number. |
 
 ## 5 Ketertelusuran ke Skema
 
@@ -1343,7 +1329,6 @@ logika yang sama dengan yang disimpan dalam buku aturan, ditulis untuk pembaca b
 | **Graphs.MaxSortOrder** | agregasi | `Max(Statements.SortOrder via Graph)` |
 | **Graphs.NextCandidateSortOrder** | rumus | `MaxSortOrder + 1` |
 | **Rules.Name** | rumus | `Label` |
-| **Rules.CountOfFirings** | agregasi | `Sum(Firings.FiredUnit via Rule)` |
 | **FiringKinds.Name** | rumus | `Wording` |
 | **FiringKinds.RuleEnabled** | pencarian | `Lookup(Rules.IsEnabled via Rule)` |
 | **Things.PortraitName** | pencarian | `Lookup(Portraits.DisplayName via Portrait)` |
@@ -1414,10 +1399,8 @@ logika yang sama dengan yang disimpan dalam buku aturan, ditulis untuk pembaca b
 | **Statements.FirstRoundOneOrderKey** | agregasi | `Min(Firings.RoundOneOrderKey via Target)` |
 | **Statements.SnapPosition** | rumus | `If(IsInEffect, SortOrder, If(FirstRoundOneOrderKey > 0, 100000 + FirstRoundOneOrderKey, If(Holds, ConcludedRound * 1000000 + SortOrder, 0)))` |
 | **Statements.FirstFiredOrderKey** | agregasi | `Min(Firings.OrderKey via Target)` |
-| **Statements.CountOfChosenFirings** | agregasi | `Sum(Firings.ChosenUnit via Target)` |
 | **Statements.SubjectNodeKey** | rumus | `Subject` |
 | **Statements.ObjectNodeKey** | rumus | `If(ObjectThing = "", Concat("literal\|", ObjectValue, "\|", PropertyDatatype), ObjectThing)` |
-| **Statements.SubjectNodeKind** | pencarian | `Lookup(Things.NodeKind via Subject)` |
 | **Statements.ObjectThingNodeKind** | pencarian | `Lookup(Things.NodeKind via ObjectThing)` |
 | **Statements.ObjectNodeKind** | rumus | `If(ObjectThing = "", "value", ObjectThingNodeKind)` |
 | **Statements.ObjectValueNodeLabel** | pencarian | `Lookup(Properties.ValueNodeLabel via Property)` |
@@ -1429,7 +1412,6 @@ logika yang sama dengan yang disimpan dalam buku aturan, ditulis untuk pembaca b
 | **Firings.RuleEnabled** | pencarian | `Lookup(Rules.IsEnabled via Rule)` |
 | **Firings.KindWording** | pencarian | `Lookup(FiringKinds.Wording via Kind)` |
 | **Firings.KindSortOrder** | pencarian | `Lookup(FiringKinds.SortOrder via Kind)` |
-| **Firings.TargetName** | pencarian | `Lookup(Statements.Name via Target)` |
 | **Firings.TargetSubjectLabel** | pencarian | `Lookup(Statements.SubjectLabel via Target)` |
 | **Firings.TargetPropertyLabel** | pencarian | `Lookup(Statements.PropertyLabel via Target)` |
 | **Firings.TargetObjectText** | pencarian | `Lookup(Statements.ObjectText via Target)` |
@@ -1474,7 +1456,6 @@ logika yang sama dengan yang disimpan dalam buku aturan, ditulis untuk pembaca b
 | **Firings.Round** | rumus | `If(FiredInRound1Unit = 1, 1, If(FiredInRound2Unit = 1, 2, If(FiredInRound3Unit = 1, 3, If(FiredInRound4Unit = 1, 4, If(FiredInRound5Unit = 1, 5, If(FiredInRound6Unit = 1, 6, 0))))))` |
 | **Firings.OrderKey** | rumus | `Round * 1000000000000000 + FirstSnapPosition * 100000000 + KindSortOrder * 10000000 + If(Second = "", 0, SecondSnapPosition)` |
 | **Firings.IsChosen** | rumus | `And(FiredUnit = 1, TargetIsConclusion, OrderKey = TargetFirstFiredOrderKey)` |
-| **Firings.ChosenUnit** | rumus | `If(IsChosen, 1, 0)` |
 | **Firings.CardText** | rumus | `If(IsChosen, Concat("Worked out by the ", KindWording, " from “", FirstWords, "”", If(Or(Kind = "chain", Kind = "transitive"), Concat(" and “", SecondWords, "”"), If(Kind = "domain", Concat(" and “", FirstProperty, " has domain ", FirstPropertyDomainClass, "”"), If(Kind = "range", Concat(" and “", FirstProperty, " has range ", FirstPropertyRangeClass, "”"), If(Kind = "subproperty", Concat(" and “", FirstProperty, " is a subproperty of ", TargetProperty, "”"), "")))), "."), "")` |
 | **Firings.Name** | rumus | `FiringId` |
 | **DisjointChecks.RuleEnabled** | pencarian | `Lookup(Rules.IsEnabled via Rule)` |
@@ -1486,11 +1467,9 @@ logika yang sama dengan yang disimpan dalam buku aturan, ditulis untuk pembaca b
 | **DisjointChecks.AlarmText** | rumus | `If(ViolationUnit = 1, Concat("Contradiction found. ", SubjectLabel, " is recorded as both parent and spouse of ", ObjectLabel, ". Check those facts and the selected disjoint rule."), "")` |
 | **DisjointChecks.Name** | rumus | `DisjointCheckId` |
 | **Vocabularies.Name** | rumus | `Label` |
-| **Vocabularies.CountOfLinks** | agregasi | `Count(VocabularyLinks via Vocabulary)` |
 | **VocabularyLinks.Namespace** | pencarian | `Lookup(Vocabularies.Namespace via Vocabulary)` |
 | **VocabularyLinks.ThingLabel** | pencarian | `Lookup(Things.Label via Thing)` |
 | **VocabularyLinks.PropertyLabel** | pencarian | `Lookup(Properties.Label via Property)` |
-| **VocabularyLinks.Iri** | rumus | `Concat(Namespace, LocalName)` |
 | **VocabularyLinks.Curie** | rumus | `Concat(Vocabulary, ":", LocalName)` |
 | **VocabularyLinks.TermLabel** | rumus | `If(Thing = "", PropertyLabel, ThingLabel)` |
 | **VocabularyLinks.Name** | rumus | `Concat(TermLabel, " ", Relation, " ", Curie)` |

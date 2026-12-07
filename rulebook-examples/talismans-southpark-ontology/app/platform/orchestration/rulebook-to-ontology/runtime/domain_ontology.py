@@ -49,6 +49,11 @@ as further triples.
 
 ``ERBFields`` columns (one row per field, matched on ``ERBTable`` and ``FieldName``):
 
+  Include            when ERBFields has this column, a field is conceptual, and in the ontology at all, only when its
+                     row says TRUE: a field with no row, or whose row says anything else, is left out like a field
+                     of role none (no property, no note about its formula). A rulebook whose ERBFields has no such
+                     column is read as before: every field is in. A relationship or records table's own subject,
+                     object, value and stated fields are named by its ERBTables row and need no row here.
   OntologyRole       property (the default for a stated field), type (a yes/no field: TRUE states that the row is
                      of the class TypeOf), label (the individual's rdfs:label), seeAlso (a page about it: the
                      field's text, or for a link the ValueField of the row it names), none
@@ -248,6 +253,9 @@ class _Declarations:
         if of.is_table(rulebook.get("ERBFields")):
             for row in rulebook["ERBFields"]["data"]:
                 self.fields[(row.get("ERBTable"), row.get("FieldName"))] = row
+        # ERBFields.Include: with the column, a field is conceptual (in the ontology) only when its row says TRUE.
+        self.includes = of.is_table(rulebook.get("ERBFields")) and any(
+            f.get("name") == "Include" for f in rulebook["ERBFields"]["schema"])
 
     def table(self, name: str, key: str):
         value = self.tables.get(name, {}).get(key)
@@ -256,6 +264,12 @@ class _Declarations:
     def field(self, table: str, field: str, key: str):
         value = self.fields.get((table, field), {}).get(key)
         return None if value == "" else value
+
+    def role(self, table: str, field: str):
+        """The field's OntologyRole; "none" for a field the rulebook does not include (see ``Include``)."""
+        if self.includes and self.fields.get((table, field), {}).get("Include") is not True:
+            return "none"
+        return self.field(table, field, "OntologyRole")
 
 
 def build(rulebook: dict, template: dict | None = None) -> tuple:
@@ -443,7 +457,7 @@ def build(rulebook: dict, template: dict | None = None) -> tuple:
                 holds["rows"][name] = [row[key] for row in table["data"]]
             for field in schema[1:]:
                 fname, ftype = field["name"], field.get("type")
-                frole = said.field(name, fname, "OntologyRole")
+                frole = said.role(name, fname)
                 derived = ftype not in of.STATED_TYPES
                 if frole is None:
                     frole = "property"      # a stated field is a property; a derived one too, read by its formula
@@ -629,7 +643,7 @@ def build(rulebook: dict, template: dict | None = None) -> tuple:
                 holds["unreadable"][name] = "its rows are derived, never stated"
             axioms_of(label, get_t, source)
             for field in schema:
-                if field.get("type") not in of.STATED_TYPES and said.field(name, field["name"], "OntologyRole") != "none":
+                if field.get("type") not in of.STATED_TYPES and said.role(name, field["name"]) != "none":
                     # The rows are facts of the property, not individuals: nothing holds a value per row.
                     formula_fields.append({"table": name, "field": field["name"], "formula": field.get("formula"),
                                            "type": field.get("type"), "of_facts": label})

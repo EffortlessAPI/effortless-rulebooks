@@ -1070,14 +1070,6 @@ def calc_firings_is_chosen(fired_unit, target_is_conclusion, order_key, target_f
 
 # Level 5
 
-def calc_firings_chosen_unit(is_chosen):
-    """
-    Order 35. 1 when this application is shown.
-    
-    Formula: =IF({{IsChosen}}, 1, 0)
-    """
-    return _erb.erb_integer((1 if _erb.erb_bool3(is_chosen) else 0))
-
 def calc_firings_card_text(is_chosen, kind_wording, first_words, kind, second_words, first_property, first_property_domain_class, first_property_range_class, target_property):
     """
     Order 35. The conclusion card's provenance line, in the page's wording.
@@ -1174,11 +1166,6 @@ def compute_firings_fields(record: dict) -> dict:
         result.setdefault('_erb_errors', {})['is_chosen'] = str(_field_exc)
 
     # Level 5 calculations
-    try:
-        result['chosen_unit'] = calc_firings_chosen_unit(result.get('is_chosen'))
-    except Exception as _field_exc:
-        result['chosen_unit'] = None
-        result.setdefault('_erb_errors', {})['chosen_unit'] = str(_field_exc)
     try:
         result['card_text'] = calc_firings_card_text(result.get('is_chosen'), result.get('kind_wording'), result.get('first_words'), result.get('kind'), result.get('second_words'), result.get('first_property'), result.get('first_property_domain_class'), result.get('first_property_range_class'), result.get('target_property'))
     except Exception as _field_exc:
@@ -1305,14 +1292,6 @@ def compute_vocabularies_fields(record: dict) -> dict:
 
 # Level 1
 
-def calc_vocabulary_links_iri(namespace, local_name):
-    """
-    Order 2. The outside term's IRI.
-    
-    Formula: =CONCAT({{Namespace}}, {{LocalName}})
-    """
-    return (_erb.erb_text(namespace) + _erb.erb_text(local_name))
-
 def calc_vocabulary_links_curie(vocabulary, local_name):
     """
     Order 1. The outside term as prefix:name.
@@ -1350,11 +1329,6 @@ def compute_vocabulary_links_fields(record: dict) -> dict:
 
     # Level 1 calculations
     try:
-        result['iri'] = calc_vocabulary_links_iri(result.get('namespace'), result.get('local_name'))
-    except Exception as _field_exc:
-        result['iri'] = None
-        result.setdefault('_erb_errors', {})['iri'] = str(_field_exc)
-    try:
         result['curie'] = calc_vocabulary_links_curie(result.get('vocabulary'), result.get('local_name'))
     except Exception as _field_exc:
         result['curie'] = None
@@ -1373,7 +1347,7 @@ def compute_vocabulary_links_fields(record: dict) -> dict:
         result.setdefault('_erb_errors', {})['name'] = str(_field_exc)
 
     # Convert empty strings to None for string fields
-    for key in ['iri', 'curie', 'term_label', 'name']:
+    for key in ['curie', 'term_label', 'name']:
         if result.get(key) == '':
             result[key] = None
 
@@ -2184,7 +2158,7 @@ _ERB_COMPUTE_BY_NAME = {
 
 
 # calculated_field_count bounds the runner's passes over the dataset.
-CALCULATED_FIELD_COUNT = 85
+CALCULATED_FIELD_COUNT = 83
 
 # ERB_TABLES is every table, in rulebook order.
 ERB_TABLES = [
@@ -2213,12 +2187,11 @@ ERB_TABLES = [
         {'field': 'max_sort_order', 'op': 'MAX', 'table': 'statements', 'target': 'sort_order', 'criteria': [('graph', 'raw_field', 'graph_id')], 'suffix': None, 'empty': 0},]},
     {'name': 'Rules', 'file': 'rules', 'rulebook_rows': 8, 'key': 'rule_id',
      'compute': compute_rules_fields,
-     'fields': ['rule_id', 'label', 'explanation', 'is_enabled', 'sort_order', 'is_addition', 'name', 'count_of_firings'],
-     'datatypes': {'name': 'string', 'count_of_firings': 'integer'},
+     'fields': ['rule_id', 'label', 'explanation', 'is_enabled', 'sort_order', 'is_addition', 'name'],
+     'datatypes': {'name': 'string'},
      'calculated': {'name'},
      'lookups': [],
-     'aggregations': [
-        {'field': 'count_of_firings', 'op': 'SUM', 'table': 'firings', 'target': 'fired_unit', 'criteria': [('rule', 'raw_field', 'rule_id')], 'suffix': None},]},
+     'aggregations': []},
     {'name': 'FiringKinds', 'file': 'firing_kinds', 'rulebook_rows': 9, 'key': 'firing_kind_id',
      'compute': compute_firing_kinds_fields,
      'fields': ['firing_kind_id', 'rule', 'wording', 'sort_order', 'name', 'rule_enabled'],
@@ -2276,8 +2249,8 @@ ERB_TABLES = [
      'aggregations': []},
     {'name': 'Statements', 'file': 'statements', 'rulebook_rows': 319, 'key': 'statement_id',
      'compute': compute_statements_fields,
-     'fields': ['statement_id', 'graph', 'subject', 'property', 'object_thing', 'object_value', 'is_listed', 'is_built_in', 'is_detail', 'is_stated', 'activation_seq', 'sort_order', 'subject_label', 'property_label', 'object_label', 'property_datatype', 'property_has_one_current_value', 'property_domain_class', 'property_range_class', 'literal_quote', 'literal_type_marker', 'built_in_source_text', 'user_source_text', 'next_fact_sort_order', 'is_literal', 'object_text', 'name', 'words', 'source', 'subject_property_key', 'latest_sibling_activation_seq', 'is_in_effect_when_stated', 'is_in_effect', 'listed_unit', 'in_effect_unit', 'listed_off_unit', 'is_next_to_add', 'count_of_firings_in_round1', 'holds_after_round1', 'count_of_firings_in_round2', 'holds_after_round2', 'count_of_firings_in_round3', 'holds_after_round3', 'count_of_firings_in_round4', 'holds_after_round4', 'count_of_firings_in_round5', 'holds_after_round5', 'count_of_firings_in_round6', 'holds', 'is_conclusion', 'holds_unit', 'conclusion_unit', 'concluded_round', 'ancestor_unit', 'parent_unit', 'grandparent_unit', 'place_unit', 'first_round_one_order_key', 'snap_position', 'first_fired_order_key', 'count_of_chosen_firings', 'subject_node_key', 'object_node_key', 'subject_node_kind', 'object_thing_node_kind', 'object_node_kind', 'object_value_node_label', 'count_of_violations_as_first', 'count_of_violations_as_second', 'is_in_contradiction', 'count_of_pending_firings', 'pending_unit'],
-     'datatypes': {'subject_label': 'string', 'property_label': 'string', 'object_label': 'string', 'property_datatype': 'string', 'property_has_one_current_value': 'boolean', 'property_domain_class': 'string', 'property_range_class': 'string', 'literal_quote': 'string', 'literal_type_marker': 'string', 'built_in_source_text': 'string', 'user_source_text': 'string', 'next_fact_sort_order': 'integer', 'is_literal': 'boolean', 'object_text': 'string', 'name': 'string', 'words': 'string', 'source': 'string', 'subject_property_key': 'string', 'latest_sibling_activation_seq': 'integer', 'is_in_effect_when_stated': 'boolean', 'is_in_effect': 'boolean', 'listed_unit': 'integer', 'in_effect_unit': 'integer', 'listed_off_unit': 'integer', 'is_next_to_add': 'boolean', 'count_of_firings_in_round1': 'integer', 'holds_after_round1': 'boolean', 'count_of_firings_in_round2': 'integer', 'holds_after_round2': 'boolean', 'count_of_firings_in_round3': 'integer', 'holds_after_round3': 'boolean', 'count_of_firings_in_round4': 'integer', 'holds_after_round4': 'boolean', 'count_of_firings_in_round5': 'integer', 'holds_after_round5': 'boolean', 'count_of_firings_in_round6': 'integer', 'holds': 'boolean', 'is_conclusion': 'boolean', 'holds_unit': 'integer', 'conclusion_unit': 'integer', 'concluded_round': 'integer', 'ancestor_unit': 'integer', 'parent_unit': 'integer', 'grandparent_unit': 'integer', 'place_unit': 'integer', 'first_round_one_order_key': 'number', 'snap_position': 'number', 'first_fired_order_key': 'number', 'count_of_chosen_firings': 'integer', 'subject_node_key': 'string', 'object_node_key': 'string', 'subject_node_kind': 'string', 'object_thing_node_kind': 'string', 'object_node_kind': 'string', 'object_value_node_label': 'string', 'count_of_violations_as_first': 'integer', 'count_of_violations_as_second': 'integer', 'is_in_contradiction': 'boolean', 'count_of_pending_firings': 'integer', 'pending_unit': 'integer'},
+     'fields': ['statement_id', 'graph', 'subject', 'property', 'object_thing', 'object_value', 'is_listed', 'is_built_in', 'is_detail', 'is_stated', 'activation_seq', 'sort_order', 'subject_label', 'property_label', 'object_label', 'property_datatype', 'property_has_one_current_value', 'property_domain_class', 'property_range_class', 'literal_quote', 'literal_type_marker', 'built_in_source_text', 'user_source_text', 'next_fact_sort_order', 'is_literal', 'object_text', 'name', 'words', 'source', 'subject_property_key', 'latest_sibling_activation_seq', 'is_in_effect_when_stated', 'is_in_effect', 'listed_unit', 'in_effect_unit', 'listed_off_unit', 'is_next_to_add', 'count_of_firings_in_round1', 'holds_after_round1', 'count_of_firings_in_round2', 'holds_after_round2', 'count_of_firings_in_round3', 'holds_after_round3', 'count_of_firings_in_round4', 'holds_after_round4', 'count_of_firings_in_round5', 'holds_after_round5', 'count_of_firings_in_round6', 'holds', 'is_conclusion', 'holds_unit', 'conclusion_unit', 'concluded_round', 'ancestor_unit', 'parent_unit', 'grandparent_unit', 'place_unit', 'first_round_one_order_key', 'snap_position', 'first_fired_order_key', 'subject_node_key', 'object_node_key', 'object_thing_node_kind', 'object_node_kind', 'object_value_node_label', 'count_of_violations_as_first', 'count_of_violations_as_second', 'is_in_contradiction', 'count_of_pending_firings', 'pending_unit'],
+     'datatypes': {'subject_label': 'string', 'property_label': 'string', 'object_label': 'string', 'property_datatype': 'string', 'property_has_one_current_value': 'boolean', 'property_domain_class': 'string', 'property_range_class': 'string', 'literal_quote': 'string', 'literal_type_marker': 'string', 'built_in_source_text': 'string', 'user_source_text': 'string', 'next_fact_sort_order': 'integer', 'is_literal': 'boolean', 'object_text': 'string', 'name': 'string', 'words': 'string', 'source': 'string', 'subject_property_key': 'string', 'latest_sibling_activation_seq': 'integer', 'is_in_effect_when_stated': 'boolean', 'is_in_effect': 'boolean', 'listed_unit': 'integer', 'in_effect_unit': 'integer', 'listed_off_unit': 'integer', 'is_next_to_add': 'boolean', 'count_of_firings_in_round1': 'integer', 'holds_after_round1': 'boolean', 'count_of_firings_in_round2': 'integer', 'holds_after_round2': 'boolean', 'count_of_firings_in_round3': 'integer', 'holds_after_round3': 'boolean', 'count_of_firings_in_round4': 'integer', 'holds_after_round4': 'boolean', 'count_of_firings_in_round5': 'integer', 'holds_after_round5': 'boolean', 'count_of_firings_in_round6': 'integer', 'holds': 'boolean', 'is_conclusion': 'boolean', 'holds_unit': 'integer', 'conclusion_unit': 'integer', 'concluded_round': 'integer', 'ancestor_unit': 'integer', 'parent_unit': 'integer', 'grandparent_unit': 'integer', 'place_unit': 'integer', 'first_round_one_order_key': 'number', 'snap_position': 'number', 'first_fired_order_key': 'number', 'subject_node_key': 'string', 'object_node_key': 'string', 'object_thing_node_kind': 'string', 'object_node_kind': 'string', 'object_value_node_label': 'string', 'count_of_violations_as_first': 'integer', 'count_of_violations_as_second': 'integer', 'is_in_contradiction': 'boolean', 'count_of_pending_firings': 'integer', 'pending_unit': 'integer'},
      'calculated': {'ancestor_unit', 'concluded_round', 'conclusion_unit', 'grandparent_unit', 'holds', 'holds_after_round1', 'holds_after_round2', 'holds_after_round3', 'holds_after_round4', 'holds_after_round5', 'holds_unit', 'in_effect_unit', 'is_conclusion', 'is_in_contradiction', 'is_in_effect', 'is_in_effect_when_stated', 'is_literal', 'is_next_to_add', 'listed_off_unit', 'listed_unit', 'name', 'object_node_key', 'object_node_kind', 'object_text', 'parent_unit', 'pending_unit', 'place_unit', 'snap_position', 'source', 'subject_node_key', 'subject_property_key', 'words'},
      'lookups': [
         {'field': 'subject_label', 'target': 'things', 'return': 'label', 'key': 'subject', 'match': 'thing_id'},
@@ -2292,7 +2265,6 @@ ERB_TABLES = [
         {'field': 'built_in_source_text', 'target': 'graphs', 'return': 'built_in_source_text', 'key': 'graph', 'match': 'graph_id'},
         {'field': 'user_source_text', 'target': 'graphs', 'return': 'user_source_text', 'key': 'graph', 'match': 'graph_id'},
         {'field': 'next_fact_sort_order', 'target': 'graphs', 'return': 'next_fact_sort_order', 'key': 'graph', 'match': 'graph_id'},
-        {'field': 'subject_node_kind', 'target': 'things', 'return': 'node_kind', 'key': 'subject', 'match': 'thing_id'},
         {'field': 'object_thing_node_kind', 'target': 'things', 'return': 'node_kind', 'key': 'object_thing', 'match': 'thing_id'},
         {'field': 'object_value_node_label', 'target': 'properties', 'return': 'value_node_label', 'key': 'property', 'match': 'property_id'},],
      'aggregations': [
@@ -2305,20 +2277,18 @@ ERB_TABLES = [
         {'field': 'count_of_firings_in_round6', 'op': 'SUM', 'table': 'firings', 'target': 'fired_in_round6_unit', 'criteria': [('target', 'raw_field', 'statement_id')], 'suffix': None},
         {'field': 'first_round_one_order_key', 'op': 'MIN', 'table': 'firings', 'target': 'round_one_order_key', 'criteria': [('target', 'raw_field', 'statement_id'), ('round_one_single_fired_unit', 'literal', 1)], 'suffix': None, 'empty': 0},
         {'field': 'first_fired_order_key', 'op': 'MIN', 'table': 'firings', 'target': 'order_key', 'criteria': [('target', 'raw_field', 'statement_id'), ('fired_unit', 'literal', 1)], 'suffix': None, 'empty': 0},
-        {'field': 'count_of_chosen_firings', 'op': 'SUM', 'table': 'firings', 'target': 'chosen_unit', 'criteria': [('target', 'raw_field', 'statement_id')], 'suffix': None},
         {'field': 'count_of_violations_as_first', 'op': 'SUM', 'table': 'disjoint_checks', 'target': 'violation_unit', 'criteria': [('first', 'raw_field', 'statement_id')], 'suffix': None},
         {'field': 'count_of_violations_as_second', 'op': 'SUM', 'table': 'disjoint_checks', 'target': 'violation_unit', 'criteria': [('second', 'raw_field', 'statement_id')], 'suffix': None},
         {'field': 'count_of_pending_firings', 'op': 'SUM', 'table': 'firings', 'target': 'pending_unit', 'criteria': [('target', 'raw_field', 'statement_id')], 'suffix': None},]},
     {'name': 'Firings', 'file': 'firings', 'rulebook_rows': 724, 'key': 'firing_id',
      'compute': compute_firings_fields,
-     'fields': ['firing_id', 'kind', 'rule', 'target', 'first', 'second', 'rule_enabled', 'kind_wording', 'kind_sort_order', 'target_name', 'target_subject_label', 'target_property_label', 'target_object_text', 'target_is_conclusion', 'target_subject_node_key', 'target_object_node_key', 'target_first_fired_order_key', 'first_words', 'second_words', 'first_is_in_effect', 'first_property', 'first_property_domain_class', 'first_property_range_class', 'first_sort_order', 'second_is_in_effect', 'first_holds_after_round1', 'second_holds_after_round1', 'first_holds_after_round2', 'second_holds_after_round2', 'first_holds_after_round3', 'second_holds_after_round3', 'first_holds_after_round4', 'second_holds_after_round4', 'first_holds_after_round5', 'second_holds_after_round5', 'first_holds', 'second_holds', 'target_holds', 'target_property', 'first_snap_position', 'second_snap_position', 'fired_in_round1_unit', 'fired_in_round2_unit', 'fired_in_round3_unit', 'fired_in_round4_unit', 'fired_in_round5_unit', 'fired_in_round6_unit', 'round_one_single_fired_unit', 'round_one_order_key', 'pending_unit', 'fired_unit', 'round', 'order_key', 'is_chosen', 'chosen_unit', 'card_text', 'name'],
-     'datatypes': {'rule_enabled': 'boolean', 'kind_wording': 'string', 'kind_sort_order': 'integer', 'target_name': 'string', 'target_subject_label': 'string', 'target_property_label': 'string', 'target_object_text': 'string', 'target_is_conclusion': 'boolean', 'target_subject_node_key': 'string', 'target_object_node_key': 'string', 'target_first_fired_order_key': 'number', 'first_words': 'string', 'second_words': 'string', 'first_is_in_effect': 'boolean', 'first_property': 'string', 'first_property_domain_class': 'string', 'first_property_range_class': 'string', 'first_sort_order': 'integer', 'second_is_in_effect': 'boolean', 'first_holds_after_round1': 'boolean', 'second_holds_after_round1': 'boolean', 'first_holds_after_round2': 'boolean', 'second_holds_after_round2': 'boolean', 'first_holds_after_round3': 'boolean', 'second_holds_after_round3': 'boolean', 'first_holds_after_round4': 'boolean', 'second_holds_after_round4': 'boolean', 'first_holds_after_round5': 'boolean', 'second_holds_after_round5': 'boolean', 'first_holds': 'boolean', 'second_holds': 'boolean', 'target_holds': 'boolean', 'target_property': 'string', 'first_snap_position': 'number', 'second_snap_position': 'number', 'fired_in_round1_unit': 'integer', 'fired_in_round2_unit': 'integer', 'fired_in_round3_unit': 'integer', 'fired_in_round4_unit': 'integer', 'fired_in_round5_unit': 'integer', 'fired_in_round6_unit': 'integer', 'round_one_single_fired_unit': 'integer', 'round_one_order_key': 'number', 'pending_unit': 'integer', 'fired_unit': 'integer', 'round': 'integer', 'order_key': 'number', 'is_chosen': 'boolean', 'chosen_unit': 'integer', 'card_text': 'string', 'name': 'string'},
-     'calculated': {'card_text', 'chosen_unit', 'fired_in_round1_unit', 'fired_in_round2_unit', 'fired_in_round3_unit', 'fired_in_round4_unit', 'fired_in_round5_unit', 'fired_in_round6_unit', 'fired_unit', 'is_chosen', 'name', 'order_key', 'pending_unit', 'round', 'round_one_order_key', 'round_one_single_fired_unit'},
+     'fields': ['firing_id', 'kind', 'rule', 'target', 'first', 'second', 'rule_enabled', 'kind_wording', 'kind_sort_order', 'target_subject_label', 'target_property_label', 'target_object_text', 'target_is_conclusion', 'target_subject_node_key', 'target_object_node_key', 'target_first_fired_order_key', 'first_words', 'second_words', 'first_is_in_effect', 'first_property', 'first_property_domain_class', 'first_property_range_class', 'first_sort_order', 'second_is_in_effect', 'first_holds_after_round1', 'second_holds_after_round1', 'first_holds_after_round2', 'second_holds_after_round2', 'first_holds_after_round3', 'second_holds_after_round3', 'first_holds_after_round4', 'second_holds_after_round4', 'first_holds_after_round5', 'second_holds_after_round5', 'first_holds', 'second_holds', 'target_holds', 'target_property', 'first_snap_position', 'second_snap_position', 'fired_in_round1_unit', 'fired_in_round2_unit', 'fired_in_round3_unit', 'fired_in_round4_unit', 'fired_in_round5_unit', 'fired_in_round6_unit', 'round_one_single_fired_unit', 'round_one_order_key', 'pending_unit', 'fired_unit', 'round', 'order_key', 'is_chosen', 'card_text', 'name'],
+     'datatypes': {'rule_enabled': 'boolean', 'kind_wording': 'string', 'kind_sort_order': 'integer', 'target_subject_label': 'string', 'target_property_label': 'string', 'target_object_text': 'string', 'target_is_conclusion': 'boolean', 'target_subject_node_key': 'string', 'target_object_node_key': 'string', 'target_first_fired_order_key': 'number', 'first_words': 'string', 'second_words': 'string', 'first_is_in_effect': 'boolean', 'first_property': 'string', 'first_property_domain_class': 'string', 'first_property_range_class': 'string', 'first_sort_order': 'integer', 'second_is_in_effect': 'boolean', 'first_holds_after_round1': 'boolean', 'second_holds_after_round1': 'boolean', 'first_holds_after_round2': 'boolean', 'second_holds_after_round2': 'boolean', 'first_holds_after_round3': 'boolean', 'second_holds_after_round3': 'boolean', 'first_holds_after_round4': 'boolean', 'second_holds_after_round4': 'boolean', 'first_holds_after_round5': 'boolean', 'second_holds_after_round5': 'boolean', 'first_holds': 'boolean', 'second_holds': 'boolean', 'target_holds': 'boolean', 'target_property': 'string', 'first_snap_position': 'number', 'second_snap_position': 'number', 'fired_in_round1_unit': 'integer', 'fired_in_round2_unit': 'integer', 'fired_in_round3_unit': 'integer', 'fired_in_round4_unit': 'integer', 'fired_in_round5_unit': 'integer', 'fired_in_round6_unit': 'integer', 'round_one_single_fired_unit': 'integer', 'round_one_order_key': 'number', 'pending_unit': 'integer', 'fired_unit': 'integer', 'round': 'integer', 'order_key': 'number', 'is_chosen': 'boolean', 'card_text': 'string', 'name': 'string'},
+     'calculated': {'card_text', 'fired_in_round1_unit', 'fired_in_round2_unit', 'fired_in_round3_unit', 'fired_in_round4_unit', 'fired_in_round5_unit', 'fired_in_round6_unit', 'fired_unit', 'is_chosen', 'name', 'order_key', 'pending_unit', 'round', 'round_one_order_key', 'round_one_single_fired_unit'},
      'lookups': [
         {'field': 'rule_enabled', 'target': 'rules', 'return': 'is_enabled', 'key': 'rule', 'match': 'rule_id'},
         {'field': 'kind_wording', 'target': 'firing_kinds', 'return': 'wording', 'key': 'kind', 'match': 'firing_kind_id'},
         {'field': 'kind_sort_order', 'target': 'firing_kinds', 'return': 'sort_order', 'key': 'kind', 'match': 'firing_kind_id'},
-        {'field': 'target_name', 'target': 'statements', 'return': 'name', 'key': 'target', 'match': 'statement_id'},
         {'field': 'target_subject_label', 'target': 'statements', 'return': 'subject_label', 'key': 'target', 'match': 'statement_id'},
         {'field': 'target_property_label', 'target': 'statements', 'return': 'property_label', 'key': 'target', 'match': 'statement_id'},
         {'field': 'target_object_text', 'target': 'statements', 'return': 'object_text', 'key': 'target', 'match': 'statement_id'},
@@ -2365,17 +2335,16 @@ ERB_TABLES = [
      'aggregations': []},
     {'name': 'Vocabularies', 'file': 'vocabularies', 'rulebook_rows': 4, 'key': 'vocabulary_id',
      'compute': compute_vocabularies_fields,
-     'fields': ['vocabulary_id', 'label', 'namespace', 'homepage', 'sort_order', 'name', 'count_of_links'],
-     'datatypes': {'name': 'string', 'count_of_links': 'integer'},
+     'fields': ['vocabulary_id', 'label', 'namespace', 'homepage', 'sort_order', 'name'],
+     'datatypes': {'name': 'string'},
      'calculated': {'name'},
      'lookups': [],
-     'aggregations': [
-        {'field': 'count_of_links', 'op': 'COUNTIFS', 'table': 'vocabulary_links', 'criteria': [('vocabulary', 'raw_field', 'vocabulary_id')]},]},
+     'aggregations': []},
     {'name': 'VocabularyLinks', 'file': 'vocabulary_links', 'rulebook_rows': 17, 'key': 'vocabulary_link_id',
      'compute': compute_vocabulary_links_fields,
-     'fields': ['vocabulary_link_id', 'thing', 'property', 'relation', 'vocabulary', 'local_name', 'sort_order', 'namespace', 'thing_label', 'property_label', 'iri', 'curie', 'term_label', 'name'],
-     'datatypes': {'namespace': 'string', 'thing_label': 'string', 'property_label': 'string', 'iri': 'string', 'curie': 'string', 'term_label': 'string', 'name': 'string'},
-     'calculated': {'curie', 'iri', 'name', 'term_label'},
+     'fields': ['vocabulary_link_id', 'thing', 'property', 'relation', 'vocabulary', 'local_name', 'sort_order', 'namespace', 'thing_label', 'property_label', 'curie', 'term_label', 'name'],
+     'datatypes': {'namespace': 'string', 'thing_label': 'string', 'property_label': 'string', 'curie': 'string', 'term_label': 'string', 'name': 'string'},
+     'calculated': {'curie', 'name', 'term_label'},
      'lookups': [
         {'field': 'namespace', 'target': 'vocabularies', 'return': 'namespace', 'key': 'vocabulary', 'match': 'vocabulary_id'},
         {'field': 'thing_label', 'target': 'things', 'return': 'label', 'key': 'thing', 'match': 'thing_id'},
@@ -2424,7 +2393,7 @@ ERB_TABLES = [
      'calculated': {'name'},
      'lookups': [],
      'aggregations': []},
-    {'name': 'PageTexts', 'file': 'page_texts', 'rulebook_rows': 321, 'key': 'page_text_id',
+    {'name': 'PageTexts', 'file': 'page_texts', 'rulebook_rows': 330, 'key': 'page_text_id',
      'compute': compute_page_texts_fields,
      'fields': ['page_text_id', 'text', 'name'],
      'datatypes': {'name': 'string'},
@@ -2438,7 +2407,7 @@ ERB_TABLES = [
      'calculated': {'name'},
      'lookups': [],
      'aggregations': []},
-    {'name': 'RulebookTools', 'file': 'rulebook_tools', 'rulebook_rows': 25, 'key': 'rulebook_tool_id',
+    {'name': 'RulebookTools', 'file': 'rulebook_tools', 'rulebook_rows': 28, 'key': 'rulebook_tool_id',
      'compute': compute_rulebook_tools_fields,
      'fields': ['rulebook_tool_id', 'label', 'adds', 'href', 'link_text', 'sort_order', 'form', 'name'],
      'datatypes': {'name': 'string'},

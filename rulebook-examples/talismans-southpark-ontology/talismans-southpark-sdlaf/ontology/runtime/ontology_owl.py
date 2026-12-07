@@ -103,14 +103,21 @@ OntologyFormError = of.OntologyFormError
 
 
 class OwlRefused(OntologyFormError):
-    """The file says something the ontology model cannot hold. ``report`` lists it."""
+    """The file says something the ontology model cannot hold. ``report`` lists it.
 
-    def __init__(self, report: dict):
+    ``written_from_tables`` says the file is the ontology this tool wrote from a rulebook of tables (a domain model),
+    which says more than the ontology form holds: the first line then says so, because a reader who changed one fact
+    in such a file otherwise takes the refusal for the change (2026-12-07)."""
+
+    def __init__(self, report: dict, written_from_tables: bool = False):
         self.report = report
+        self.written_from_tables = written_from_tables
         lines = report["refused"]
-        super().__init__(
-            f"The file says {len(lines)} thing{'s' if len(lines) != 1 else ''} this ontology's model cannot hold, "
-            f"so nothing was imported:\n" + "\n".join(f"  - {line}" for line in lines))
+        things = f"{len(lines)} thing{'s' if len(lines) != 1 else ''} this ontology's model cannot hold, so nothing was imported:"
+        first = (f"This file is the ontology of a rulebook of tables, not this ontology's own export (rulebook-to-ontology "
+                 f"wrote it from that rulebook, and its notes are about that rulebook's rows and fields). It says {things}"
+                 if written_from_tables else f"The file says {things}")
+        super().__init__(first + "\n" + "\n".join(f"  - {line}" for line in lines))
 
 
 STANDARD_PREFIXES = (
@@ -968,20 +975,41 @@ VERSION_PREDICATES = (NS["owl"] + "versionIRI", NS["owl"] + "versionInfo")
 def notes_of_the_tool(graph) -> set:
     """The triples of a graph that are this tool's own notes about the ontology, not the ontology: the version
     (owl:versionIRI, owl:versionInfo), and the provenance (prov:wasDerivedFrom, the prov:Entity each names, and the
-    declarations of the two). A reader of an ontology leaves them out, as it leaves out the erb: notes."""
+    declarations of the two), and the declaration of each of the tool's own erb: annotations (that it is an
+    annotation property, its label and its comment: ``ERB_TERMS``). A reader of an ontology leaves them out, as it
+    leaves out the erb: notes. Until 2026-12-07 the label of each erb: annotation was not among them, and an import
+    listed it as something the ontology's model cannot hold: an ontology form's own export that declared
+    erb:closedWorldCharacteristic was refused by its own import."""
     from rdflib import OWL, RDF, RDFS, URIRef
     derived, entity = URIRef(PROV_NS + "wasDerivedFrom"), URIRef(PROV_NS + "Entity")
     entities = set(graph.subjects(RDF.type, entity))
     read = set(graph.subjects(URIRef(ERB_NS + "translation"), None))      # derived terms: their comment is the reading
+    own_annotations = {URIRef(ERB_NS + name) for name in ERB_TERMS}
     out = set()
     for t in graph:
         s, p, x = t
         if str(p) in VERSION_PREDICATES or p == derived or s in entities or s in (derived, entity):
             out.add(t)
+        elif s in own_annotations and (p in (RDFS.label, RDFS.comment) or (p == RDF.type and x == OWL.AnnotationProperty)):
+            out.add(t)      # the tool declaring one of its own annotations
         elif p == RDFS.comment and (s in read or str(x).startswith(OUTSIDE_RL)
                                     or ((s, OWL.equivalentClass, None) in graph and DEFINED_WORDS in str(x))):
             out.add(t)      # the tool's words: how a formula is read, a definition, what is outside OWL 2 RL
     return out
+
+
+# The notes only the ontology of a rulebook of tables carries: how each derived field's formula is read (formulas.py)
+# and the rulebook row each term came from (domain_ontology.py). An ontology-form rulebook's own export has neither.
+NOTES_OF_TABLES = ("translationSummary", "translation", "formula", "fieldType", "defines", "untranslatedField")
+
+
+def written_from_tables(graph) -> bool:
+    """Whether a graph is the ontology this tool wrote from a rulebook of tables (a domain model), told by the notes
+    only such a file carries. It may say what the ontology form cannot hold (a functional property, a defined class,
+    distinct individuals): an import that refuses it says first what the file is."""
+    from rdflib import URIRef
+    marks = [URIRef(PROV_NS + "wasDerivedFrom")] + [URIRef(ERB_NS + name) for name in NOTES_OF_TABLES]
+    return any(True for mark in marks for _ in graph.triples((None, mark, None)))
 
 
 def graph_version(turtle: str) -> str:
@@ -1599,7 +1627,7 @@ def from_owl(turtle_text: str, base: dict, partial: bool = False) -> tuple:
 
     report = {"refused": refused, "ignored": ignored, "changes": {}}
     if refused and not partial:
-        raise OwlRefused(report)
+        raise OwlRefused(report, written_from_tables=written_from_tables(g))
 
     # ---- the file's rows in the ontology's tables (T), read as concept tables, laid over the base
     document = json.loads(of._dumps(base))

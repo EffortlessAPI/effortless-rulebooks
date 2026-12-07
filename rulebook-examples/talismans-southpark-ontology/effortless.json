@@ -62,6 +62,7 @@
       "CommandLine": "rulebook-to-linkml -i ../effortless-rulebook/effortless-rulebook.json -p data=none",
       "IsDisabled": false,
       "LastVersionUsed": "v2026.12.06.2304",
+      "LastUrl": "https://effortless-rulebook-to-linkml-v2026-12-06-2304-cmvbd4phczmeg.7pktzg2z971j0.cpln.app",
       "Description": "The rulebook as a LinkML schema (linkml/effortless-rulebook.linkml.yaml): a class per table, an attribute per field, a range per link, each formula carried as it is written (erb:formula), under the ontology's own namespace. The schema alone: the rows are the rulebook's, and the app's More menu writes them as LinkML data on request. No conformance substrate grades it."
     },
     {
@@ -179,7 +180,7 @@
       "CommandLine": "rulebook-to-rulespeak -i ../talismans-southpark-ontology-concepts.json -p languages=all",
       "IsDisabled": false,
       "LastVersionUsed": "v2026.12.04.1414",
-      "LastUrl": "https://effortless-rulebook-to-rulespeak-v2026-12-02-0630-cmvbd4phczmeg.7pktzg2z971j0.cpln.app",
+      "LastUrl": "https://effortless-rulebook-to-rulespeak-v2026-12-04-1414-cmvbd4phczmeg.7pktzg2z971j0.cpln.app",
       "Description": "The concept rulebook's own documentation: the same tool as rulebooktorulespeak, on the concept rulebook the concept-rulebook step just wrote. The concept form's tools panel links to it."
     },
     {
@@ -189,7 +190,7 @@
       "CommandLine": "rulebook-to-explainer-dag -i ../talismans-southpark-ontology-concepts.json -p languages=all",
       "IsDisabled": false,
       "LastVersionUsed": "v2026.12.04.1408",
-      "LastUrl": "https://effortless-rulebook-to-explainer-v2026-11-27-1439-cmvbd4phczmeg.7pktzg2z971j0.cpln.app",
+      "LastUrl": "https://effortless-rulebook-to-explainer-v2026-12-04-1408-cmvbd4phczmeg.7pktzg2z971j0.cpln.app",
       "Description": "The concept rulebook's own explainer: the same tool as rulebooktoexplainerdag, on the concept rulebook. The concept form's tools panel links to it."
     },
     {

@@ -1,7 +1,7 @@
 """
 ERB Calculation Library (GENERATED - DO NOT EDIT)
 =================================================
-Generated from: effortless-rulebook/effortless-rulebook.json
+Generated from: effortless-rulebook/acme-llc-rulebook.json
 
 PYTHON SUBSTRATE ONLY. Importing this module from any other substrate
 is cheating. That substrate must execute the rulebook in its own native
@@ -36,30 +36,43 @@ from orchestration.shared import (
 
 
 # =============================================================================
-# HELLOWHOS CALCULATIONS
-# The smallest complete rulebook: an id, a display name, and a rule that derives a greeting from it.
+# CUSTOMERS CALCULATIONS
+# Table: Customers
 # =============================================================================
 
 # Level 1
 
-def calc_hello_whos_introduction(name):
-    """Formula: ="Hello " & {{Name}} & "!!!" """
-    return ('Hello ' + str(name or "") + '!!!')
-
-
-def compute_hello_whos_fields(record: dict) -> dict:
+def calc_customers_name(email_address):
     """
-    Compute all calculated fields for HelloWhos.
+    Identifier for the customer.
     
-    The smallest complete rulebook: an id, a display name, and a rule that derives a greeting from it.
+    Formula: =SUBSTITUTE({{EmailAddress}}, "@", "-")
+    """
+    return ((email_address or "").replace('@', '-'))
+
+def calc_customers_full_name(first_name, last_name):
+    """
+    Full name is computed from the first and last name of the customer
+    
+    Formula: ={{FirstName}} & " " & {{LastName}}
+    """
+    return (str(first_name or "") + ' ' + str(last_name or ""))
+
+
+def compute_customers_fields(record: dict) -> dict:
+    """
+    Compute all calculated fields for Customers.
+    
+    Table: Customers
     """
     result = dict(record)
 
     # Level 1 calculations
-    result['introduction'] = calc_hello_whos_introduction(result.get('name'))
+    result['name'] = calc_customers_name(result.get('email_address'))
+    result['full_name'] = calc_customers_full_name(result.get('first_name'), result.get('last_name'))
 
     # Convert empty strings to None for string fields
-    for key in ['introduction']:
+    for key in ['name', 'full_name']:
         if result.get(key) == '':
             result[key] = None
 
@@ -91,10 +104,10 @@ def compute_all_calculated_fields(record: dict, entity_name: str = None) -> dict
     # Normalize to snake_case to support "LineItem", "line_item", "line-item"
     entity_lower = entity_name.lower().replace('-', '_')
 
-    if entity_lower == 'hello_whos':
-        return compute_hello_whos_fields(record)
+    if entity_lower == 'customers':
+        return compute_customers_fields(record)
     else:
-        raise KeyError(f"compute_all_calculated_fields called with unknown entity {entity_name!r}. "f"Known entities in this generated erb_calc.py: ['hello_whos']. "f"Check that the rulebook used to generate this file matches the data being computed.")
+        raise KeyError(f"compute_all_calculated_fields called with unknown entity {entity_name!r}. "f"Known entities in this generated erb_calc.py: ['customers']. "f"Check that the rulebook used to generate this file matches the data being computed.")
 
 # =============================================================================
 # INDEX/MATCH LOOKUP INTERPRETER (PYTHON SIMULATOR — DO NOT CALL FROM OTHER SUBSTRATES)

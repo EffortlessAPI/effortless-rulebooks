@@ -4,7 +4,8 @@ effortless-postgres: Starting test...
 effortless-postgres: Connecting to database and querying views...
 PostgreSQL Substrate: Starting test...
 PostgreSQL Substrate: Connected to database
-PostgreSQL Substrate: Found 42 views
+PostgreSQL Substrate: Found 43 views
+  -> competency_questions: 8 records
   -> disjoint_checks: 42 records
   -> engines: 3 records
   -> erb_acceptance_criteria: 83 records
@@ -27,25 +28,25 @@ PostgreSQL Substrate: Found 42 views
   -> erb_tables: 0 records
   -> erb_user_stories: 32 records
   -> erb_users: 1 records
-  -> firing_kinds: 8 records
+  -> firing_kinds: 9 records
   -> firings: 717 records
   -> graphs: 1 records
   -> layout_slots: 8 records
   -> node_layouts: 26 records
-  -> page_texts: 314 records
+  -> page_texts: 320 records
   -> portrait_aliases: 32 records
   -> portraits: 13 records
   -> properties: 11 records
   -> property_axioms: 5 records
   -> rulebook_tools: 25 records
   -> rulebook_versions: 0 records
-  -> rules: 7 records
+  -> rules: 8 records
   -> scenario_fact_changes: 6 records
-  -> scenario_rule_settings: 14 records
+  -> scenario_rule_settings: 16 records
   -> scenarios: 7 records
   -> statements: 312 records
   -> things: 9 records
   -> vocabularies: 4 records
-  -> vocabulary_links: 18 records
-PostgreSQL Substrate: Processed 42 views, 1723 total records
+  -> vocabulary_links: 17 records
+PostgreSQL Substrate: Processed 43 views, 1740 total records
 

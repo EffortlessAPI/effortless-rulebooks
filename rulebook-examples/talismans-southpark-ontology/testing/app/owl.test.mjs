@@ -138,3 +138,25 @@ test('the build\'s ontology/ file and the published namespace are the export of 
   }
   assert.equal(fs.readFileSync(path.join(REPO, 'docs/ns/southpark/southpark.ttl'), 'utf8'), expected, 'run python3 tools/publish-namespace.py');
 });
+
+// A published site's Python starts with no rdflib. The export reads its own Turtle to give the file its version
+// (ontology_owl.graph_version), so the download needs the packages as much as the import does. Until 2026-12-07
+// only the import, Ask HermiT and the OWL engine installed and named them: on a published site "Download as OWL"
+// answered 400 with JSON, which the browser saved as a failed "ontology.json", unless one of those had run first.
+test('the OWL download works on a Python that has no rdflib of its own, before anything else has asked for it', async () => {
+  const real = execFileSync('python3', ['-c', 'import sys; print(sys.executable)'], { encoding: 'utf8' }).trim();
+  const pydeps = path.join(os.tmpdir(), 'southpark-pydeps');
+  const has = () => { try { execFileSync(real, ['-S', '-c', 'import rdflib, pyoxigraph, pyshacl, owlrl'], { env: { ...process.env, PYTHONPATH: pydeps }, stdio: 'ignore' }); return true; } catch { return false; } };
+  // What the app installs for itself on a site (engines.mjs); made here once, since the bare Python below has no pip.
+  if (!has()) execFileSync(real, ['-m', 'pip', 'install', '--quiet', '--target', pydeps, 'rdflib', 'pyoxigraph', 'pyshacl'], { stdio: 'inherit' });
+  const bin = tempDir('southpark-bare-python-');
+  fs.writeFileSync(path.join(bin, 'python3'), `#!/bin/sh\nexec "${real}" -S "$@"\n`, { mode: 0o755 });   // -S: no site-packages
+  assert.throws(() => execFileSync(path.join(bin, 'python3'), ['-c', 'import rdflib'], { stdio: 'ignore', env: { ...process.env, PYTHONPATH: '' } }),
+    'this Python still finds rdflib without site-packages: the test proves nothing here');
+  const app = await startApp({ port: PORT, engine: 'typescript', env: { PATH: `${bin}${path.delimiter}${process.env.PATH}`, PYTHONPATH: '', LIVE_USE_OWN_COPY: '1' } });
+  try {
+    const { text, disposition } = await turtleOf(app);
+    assert.match(text, /a owl:Ontology/);
+    assert.match(disposition, /filename="southpark\.ttl"/);
+  } finally { await app.stop(); }
+});
