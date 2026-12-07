@@ -2,28 +2,2801 @@
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix sh: <http://www.w3.org/ns/shacl#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
-@prefix a1-effortless-init-sample: <https://example.org/a1-effortless-init-sample#> .
+@prefix effortless-ntwf: <https://w3id.org/effortless-ntwf#> .
 
-# === Shape with rules for HelloWhos ===
-a1-effortless-init-sample:HelloWhosShape a sh:NodeShape ;
-    sh:targetClass a1-effortless-init-sample:HelloWhos ;
+# === Shape with rules for AIAgents ===
+effortless-ntwf:AIAgentsShape a sh:NodeShape ;
+    sh:targetClass effortless-ntwf:AIAgents ;
     sh:rule [
         a sh:SPARQLRule ;
-        rdfs:label "rule_HelloWhos_Introduction" ;
+        rdfs:label "rule_AIAgents_RelativePath" ;
         sh:order 0 ;
-        sh:prefixes a1-effortless-init-sample: ;
+        sh:prefixes effortless-ntwf: ;
         sh:construct """
-            PREFIX a1-effortless-init-sample: <https://example.org/a1-effortless-init-sample#>
+            PREFIX effortless-ntwf: <https://w3id.org/effortless-ntwf#>
             PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
             CONSTRUCT {
-                $this a1-effortless-init-sample:introduction ?_result .
+                $this effortless-ntwf:relativePath ?_result .
             }
             WHERE {
-    $this a a1-effortless-init-sample:HelloWhos .
-    OPTIONAL { $this a1-effortless-init-sample:name ?name . }
-                BIND(CONCAT("Hello ", COALESCE(IF(isIRI(?name), REPLACE(STR(?name), "^.*[#/]", ""), IF(DATATYPE(?name) = xsd:dateTime, CONCAT(SUBSTR(STR(?name), 1, 10), " ", SUBSTR(STR(?name), 12, 8), IF(TZ(?name) = "Z", "+00", IF(STRENDS(TZ(?name), ":00"), SUBSTR(TZ(?name), 1, 3), TZ(?name)))), STR(?name))), ""), "!!!") AS ?_result)
+    $this a effortless-ntwf:AIAgents .
+    OPTIONAL { $this effortless-ntwf:aIAgentId ?ai_agent_id . }
+                BIND(CONCAT("ai-agents/", COALESCE(IF(isIRI(?ai_agent_id), REPLACE(STR(?ai_agent_id), "^.*[#/]", ""), IF(DATATYPE(?ai_agent_id) = xsd:dateTime, CONCAT(SUBSTR(STR(?ai_agent_id), 1, 10), " ", SUBSTR(STR(?ai_agent_id), 12, 8), IF(TZ(?ai_agent_id) = "Z", "+00", IF(STRENDS(TZ(?ai_agent_id), ":00"), SUBSTR(TZ(?ai_agent_id), 1, 3), TZ(?ai_agent_id)))), STR(?ai_agent_id))), "")) AS ?_result)
+            }
+        """ ;
+    ] ;
+    sh:rule [
+        a sh:SPARQLRule ;
+        rdfs:label "rule_AIAgents_Iri" ;
+        sh:order 1 ;
+        sh:prefixes effortless-ntwf: ;
+        sh:construct """
+            PREFIX effortless-ntwf: <https://w3id.org/effortless-ntwf#>
+            PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+            CONSTRUCT {
+                $this effortless-ntwf:iri ?_result .
+            }
+            WHERE {
+    $this a effortless-ntwf:AIAgents .
+    OPTIONAL { $this effortless-ntwf:relativePath ?relative_path . }
+                BIND(REPLACE(?relative_path, "/", "-") AS ?_result)
+            }
+        """ ;
+    ] ;
+    sh:rule [
+        a sh:SPARQLRule ;
+        rdfs:label "rule_AIAgents_CountAttributedArtifacts" ;
+        sh:order 0 ;
+        sh:prefixes effortless-ntwf: ;
+        sh:construct """
+            PREFIX effortless-ntwf: <https://w3id.org/effortless-ntwf#>
+            PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+            CONSTRUCT {
+                $this effortless-ntwf:countAttributedArtifacts ?_result .
+            }
+            WHERE {
+    $this a effortless-ntwf:AIAgents .
+                OPTIONAL {
+                    SELECT $this (COUNT(DISTINCT ?child) AS ?_agg1) WHERE {
+                    $this a effortless-ntwf:AIAgents .
+                    ?child a effortless-ntwf:WorkflowArtifacts .
+                    ?child effortless-ntwf:attributedToAIAgent $this .
+                    } GROUP BY $this
+                }
+                BIND(COALESCE(?_agg1, 0) AS ?_result)
+            }
+        """ ;
+    ] ;
+    sh:rule [
+        a sh:SPARQLRule ;
+        rdfs:label "rule_AIAgents_CountImpactedWorkflows" ;
+        sh:order 2 ;
+        sh:prefixes effortless-ntwf: ;
+        sh:construct """
+            PREFIX effortless-ntwf: <https://w3id.org/effortless-ntwf#>
+            PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+            CONSTRUCT {
+                $this effortless-ntwf:countImpactedWorkflows ?_result .
+            }
+            WHERE {
+    $this a effortless-ntwf:AIAgents .
+                OPTIONAL {
+                    SELECT $this (COUNT(DISTINCT ?child) AS ?_agg2) WHERE {
+                    $this a effortless-ntwf:AIAgents .
+                    ?child a effortless-ntwf:WorkflowArtifacts .
+                    ?child effortless-ntwf:attributedToAIAgent $this .
+                    OPTIONAL { ?child effortless-ntwf:hasProducingWorkflow ?c2 . }
+                    FILTER(BOUND(?c2) && ?c2 = true)
+                    } GROUP BY $this
+                }
+                BIND(COALESCE(?_agg2, 0) AS ?_result)
             }
         """ ;
     ] .
 
-# Generated 1 SHACL rules
+# === Shape with rules for AgentCapabilityConcepts ===
+effortless-ntwf:AgentCapabilityConceptsShape a sh:NodeShape ;
+    sh:targetClass effortless-ntwf:AgentCapabilityConcepts ;
+    sh:rule [
+        a sh:SPARQLRule ;
+        rdfs:label "rule_AgentCapabilityConcepts_RelativePath" ;
+        sh:order 0 ;
+        sh:prefixes effortless-ntwf: ;
+        sh:construct """
+            PREFIX effortless-ntwf: <https://w3id.org/effortless-ntwf#>
+            PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+            CONSTRUCT {
+                $this effortless-ntwf:relativePath ?_result .
+            }
+            WHERE {
+    $this a effortless-ntwf:AgentCapabilityConcepts .
+    OPTIONAL { $this effortless-ntwf:conceptId ?concept_id . }
+                BIND(CONCAT("concepts/agent-capability/", COALESCE(IF(isIRI(?concept_id), REPLACE(STR(?concept_id), "^.*[#/]", ""), IF(DATATYPE(?concept_id) = xsd:dateTime, CONCAT(SUBSTR(STR(?concept_id), 1, 10), " ", SUBSTR(STR(?concept_id), 12, 8), IF(TZ(?concept_id) = "Z", "+00", IF(STRENDS(TZ(?concept_id), ":00"), SUBSTR(TZ(?concept_id), 1, 3), TZ(?concept_id)))), STR(?concept_id))), "")) AS ?_result)
+            }
+        """ ;
+    ] ;
+    sh:rule [
+        a sh:SPARQLRule ;
+        rdfs:label "rule_AgentCapabilityConcepts_Iri" ;
+        sh:order 1 ;
+        sh:prefixes effortless-ntwf: ;
+        sh:construct """
+            PREFIX effortless-ntwf: <https://w3id.org/effortless-ntwf#>
+            PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+            CONSTRUCT {
+                $this effortless-ntwf:iri ?_result .
+            }
+            WHERE {
+    $this a effortless-ntwf:AgentCapabilityConcepts .
+    OPTIONAL { $this effortless-ntwf:relativePath ?relative_path . }
+                BIND(REPLACE(?relative_path, "/", "-") AS ?_result)
+            }
+        """ ;
+    ] .
+
+# === Shape with rules for ApprovalGates ===
+effortless-ntwf:ApprovalGatesShape a sh:NodeShape ;
+    sh:targetClass effortless-ntwf:ApprovalGates ;
+    sh:rule [
+        a sh:SPARQLRule ;
+        rdfs:label "rule_ApprovalGates_ParentPath" ;
+        sh:order 3 ;
+        sh:prefixes effortless-ntwf: ;
+        sh:construct """
+            PREFIX effortless-ntwf: <https://w3id.org/effortless-ntwf#>
+            PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+            CONSTRUCT {
+                $this effortless-ntwf:parentPath ?_result .
+            }
+            WHERE {
+    $this a effortless-ntwf:ApprovalGates .
+                OPTIONAL { $this effortless-ntwf:workflowStep ?j0 . }
+                OPTIONAL { ?j1 a effortless-ntwf:WorkflowSteps ; effortless-ntwf:workflowStepId ?j2 ; effortless-ntwf:relativePath ?j3 . FILTER(REPLACE(STR(?j2), "^.*[#/]", "") = REPLACE(STR(?j0), "^.*[#/]", "")) }
+                BIND(?j3 AS ?_result)
+            }
+        """ ;
+    ] ;
+    sh:rule [
+        a sh:SPARQLRule ;
+        rdfs:label "rule_ApprovalGates_RelativePath" ;
+        sh:order 4 ;
+        sh:prefixes effortless-ntwf: ;
+        sh:construct """
+            PREFIX effortless-ntwf: <https://w3id.org/effortless-ntwf#>
+            PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+            CONSTRUCT {
+                $this effortless-ntwf:relativePath ?_result .
+            }
+            WHERE {
+    $this a effortless-ntwf:ApprovalGates .
+    OPTIONAL { $this effortless-ntwf:approvalGateId ?approval_gate_id . }
+    OPTIONAL { $this effortless-ntwf:parentPath ?parent_path . }
+                BIND(CONCAT(COALESCE(IF(isIRI(?parent_path), REPLACE(STR(?parent_path), "^.*[#/]", ""), IF(DATATYPE(?parent_path) = xsd:dateTime, CONCAT(SUBSTR(STR(?parent_path), 1, 10), " ", SUBSTR(STR(?parent_path), 12, 8), IF(TZ(?parent_path) = "Z", "+00", IF(STRENDS(TZ(?parent_path), ":00"), SUBSTR(TZ(?parent_path), 1, 3), TZ(?parent_path)))), STR(?parent_path))), ""), "/approval-gates/", COALESCE(IF(isIRI(?approval_gate_id), REPLACE(STR(?approval_gate_id), "^.*[#/]", ""), IF(DATATYPE(?approval_gate_id) = xsd:dateTime, CONCAT(SUBSTR(STR(?approval_gate_id), 1, 10), " ", SUBSTR(STR(?approval_gate_id), 12, 8), IF(TZ(?approval_gate_id) = "Z", "+00", IF(STRENDS(TZ(?approval_gate_id), ":00"), SUBSTR(TZ(?approval_gate_id), 1, 3), TZ(?approval_gate_id)))), STR(?approval_gate_id))), "")) AS ?_result)
+            }
+        """ ;
+    ] ;
+    sh:rule [
+        a sh:SPARQLRule ;
+        rdfs:label "rule_ApprovalGates_Iri" ;
+        sh:order 5 ;
+        sh:prefixes effortless-ntwf: ;
+        sh:construct """
+            PREFIX effortless-ntwf: <https://w3id.org/effortless-ntwf#>
+            PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+            CONSTRUCT {
+                $this effortless-ntwf:iri ?_result .
+            }
+            WHERE {
+    $this a effortless-ntwf:ApprovalGates .
+    OPTIONAL { $this effortless-ntwf:relativePath ?relative_path . }
+                BIND(REPLACE(?relative_path, "/", "-") AS ?_result)
+            }
+        """ ;
+    ] ;
+    sh:rule [
+        a sh:SPARQLRule ;
+        rdfs:label "rule_ApprovalGates_Name" ;
+        sh:order 0 ;
+        sh:prefixes effortless-ntwf: ;
+        sh:construct """
+            PREFIX effortless-ntwf: <https://w3id.org/effortless-ntwf#>
+            PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+            CONSTRUCT {
+                $this effortless-ntwf:name ?_result .
+            }
+            WHERE {
+    $this a effortless-ntwf:ApprovalGates .
+    OPTIONAL { $this effortless-ntwf:displayName ?display_name . }
+                BIND(REPLACE(LCASE(?display_name), " ", "-") AS ?_result)
+            }
+        """ ;
+    ] ;
+    sh:rule [
+        a sh:SPARQLRule ;
+        rdfs:label "rule_ApprovalGates_GateRole" ;
+        sh:order 0 ;
+        sh:prefixes effortless-ntwf: ;
+        sh:construct """
+            PREFIX effortless-ntwf: <https://w3id.org/effortless-ntwf#>
+            PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+            CONSTRUCT {
+                $this effortless-ntwf:gateRole ?_result .
+            }
+            WHERE {
+    $this a effortless-ntwf:ApprovalGates .
+                OPTIONAL { $this effortless-ntwf:workflowStep ?j0 . }
+                OPTIONAL { ?j1 a effortless-ntwf:WorkflowSteps ; effortless-ntwf:workflowStepId ?j2 ; effortless-ntwf:assignedRole ?j3 . FILTER(REPLACE(STR(?j2), "^.*[#/]", "") = REPLACE(STR(?j0), "^.*[#/]", "")) }
+                BIND(?j3 AS ?_result)
+            }
+        """ ;
+    ] ;
+    sh:rule [
+        a sh:SPARQLRule ;
+        rdfs:label "rule_ApprovalGates_GateApproverHuman" ;
+        sh:order 1 ;
+        sh:prefixes effortless-ntwf: ;
+        sh:construct """
+            PREFIX effortless-ntwf: <https://w3id.org/effortless-ntwf#>
+            PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+            CONSTRUCT {
+                $this effortless-ntwf:gateApproverHuman ?_result .
+            }
+            WHERE {
+    $this a effortless-ntwf:ApprovalGates .
+                OPTIONAL { $this effortless-ntwf:gateRole ?j0 . }
+                OPTIONAL { ?j1 a effortless-ntwf:Roles ; effortless-ntwf:roleId ?j2 ; effortless-ntwf:filledByHumanAgent ?j3 . FILTER(REPLACE(STR(?j2), "^.*[#/]", "") = REPLACE(STR(?j0), "^.*[#/]", "")) }
+                BIND(?j3 AS ?_result)
+            }
+        """ ;
+    ] ;
+    sh:rule [
+        a sh:SPARQLRule ;
+        rdfs:label "rule_ApprovalGates_HasHumanApprover" ;
+        sh:order 2 ;
+        sh:prefixes effortless-ntwf: ;
+        sh:construct """
+            PREFIX effortless-ntwf: <https://w3id.org/effortless-ntwf#>
+            PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+            CONSTRUCT {
+                $this effortless-ntwf:hasHumanApprover ?_result .
+            }
+            WHERE {
+    $this a effortless-ntwf:ApprovalGates .
+    OPTIONAL { $this effortless-ntwf:gateApproverHuman ?gate_approver_human . }
+                BIND((!((!BOUND(?gate_approver_human) || STR(?gate_approver_human) = ""))) AS ?_result)
+            }
+        """ ;
+    ] .
+
+# === Shape with rules for ArtifactTypeConcepts ===
+effortless-ntwf:ArtifactTypeConceptsShape a sh:NodeShape ;
+    sh:targetClass effortless-ntwf:ArtifactTypeConcepts ;
+    sh:rule [
+        a sh:SPARQLRule ;
+        rdfs:label "rule_ArtifactTypeConcepts_RelativePath" ;
+        sh:order 0 ;
+        sh:prefixes effortless-ntwf: ;
+        sh:construct """
+            PREFIX effortless-ntwf: <https://w3id.org/effortless-ntwf#>
+            PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+            CONSTRUCT {
+                $this effortless-ntwf:relativePath ?_result .
+            }
+            WHERE {
+    $this a effortless-ntwf:ArtifactTypeConcepts .
+    OPTIONAL { $this effortless-ntwf:conceptId ?concept_id . }
+                BIND(CONCAT("concepts/artifact-type/", COALESCE(IF(isIRI(?concept_id), REPLACE(STR(?concept_id), "^.*[#/]", ""), IF(DATATYPE(?concept_id) = xsd:dateTime, CONCAT(SUBSTR(STR(?concept_id), 1, 10), " ", SUBSTR(STR(?concept_id), 12, 8), IF(TZ(?concept_id) = "Z", "+00", IF(STRENDS(TZ(?concept_id), ":00"), SUBSTR(TZ(?concept_id), 1, 3), TZ(?concept_id)))), STR(?concept_id))), "")) AS ?_result)
+            }
+        """ ;
+    ] ;
+    sh:rule [
+        a sh:SPARQLRule ;
+        rdfs:label "rule_ArtifactTypeConcepts_Iri" ;
+        sh:order 1 ;
+        sh:prefixes effortless-ntwf: ;
+        sh:construct """
+            PREFIX effortless-ntwf: <https://w3id.org/effortless-ntwf#>
+            PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+            CONSTRUCT {
+                $this effortless-ntwf:iri ?_result .
+            }
+            WHERE {
+    $this a effortless-ntwf:ArtifactTypeConcepts .
+    OPTIONAL { $this effortless-ntwf:relativePath ?relative_path . }
+                BIND(REPLACE(?relative_path, "/", "-") AS ?_result)
+            }
+        """ ;
+    ] .
+
+# === Shape with rules for AutomatedPipelines ===
+effortless-ntwf:AutomatedPipelinesShape a sh:NodeShape ;
+    sh:targetClass effortless-ntwf:AutomatedPipelines ;
+    sh:rule [
+        a sh:SPARQLRule ;
+        rdfs:label "rule_AutomatedPipelines_RelativePath" ;
+        sh:order 0 ;
+        sh:prefixes effortless-ntwf: ;
+        sh:construct """
+            PREFIX effortless-ntwf: <https://w3id.org/effortless-ntwf#>
+            PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+            CONSTRUCT {
+                $this effortless-ntwf:relativePath ?_result .
+            }
+            WHERE {
+    $this a effortless-ntwf:AutomatedPipelines .
+    OPTIONAL { $this effortless-ntwf:automatedPipelineId ?automated_pipeline_id . }
+                BIND(CONCAT("automated-pipelines/", COALESCE(IF(isIRI(?automated_pipeline_id), REPLACE(STR(?automated_pipeline_id), "^.*[#/]", ""), IF(DATATYPE(?automated_pipeline_id) = xsd:dateTime, CONCAT(SUBSTR(STR(?automated_pipeline_id), 1, 10), " ", SUBSTR(STR(?automated_pipeline_id), 12, 8), IF(TZ(?automated_pipeline_id) = "Z", "+00", IF(STRENDS(TZ(?automated_pipeline_id), ":00"), SUBSTR(TZ(?automated_pipeline_id), 1, 3), TZ(?automated_pipeline_id)))), STR(?automated_pipeline_id))), "")) AS ?_result)
+            }
+        """ ;
+    ] ;
+    sh:rule [
+        a sh:SPARQLRule ;
+        rdfs:label "rule_AutomatedPipelines_Iri" ;
+        sh:order 1 ;
+        sh:prefixes effortless-ntwf: ;
+        sh:construct """
+            PREFIX effortless-ntwf: <https://w3id.org/effortless-ntwf#>
+            PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+            CONSTRUCT {
+                $this effortless-ntwf:iri ?_result .
+            }
+            WHERE {
+    $this a effortless-ntwf:AutomatedPipelines .
+    OPTIONAL { $this effortless-ntwf:relativePath ?relative_path . }
+                BIND(REPLACE(?relative_path, "/", "-") AS ?_result)
+            }
+        """ ;
+    ] .
+
+# === Shape with rules for ChangeLog ===
+effortless-ntwf:ChangeLogShape a sh:NodeShape ;
+    sh:targetClass effortless-ntwf:ChangeLog ;
+    sh:rule [
+        a sh:SPARQLRule ;
+        rdfs:label "rule_ChangeLog_RelativePath" ;
+        sh:order 0 ;
+        sh:prefixes effortless-ntwf: ;
+        sh:construct """
+            PREFIX effortless-ntwf: <https://w3id.org/effortless-ntwf#>
+            PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+            CONSTRUCT {
+                $this effortless-ntwf:relativePath ?_result .
+            }
+            WHERE {
+    $this a effortless-ntwf:ChangeLog .
+    OPTIONAL { $this effortless-ntwf:changeLogId ?change_log_id . }
+                BIND(CONCAT("change-log/", COALESCE(IF(isIRI(?change_log_id), REPLACE(STR(?change_log_id), "^.*[#/]", ""), IF(DATATYPE(?change_log_id) = xsd:dateTime, CONCAT(SUBSTR(STR(?change_log_id), 1, 10), " ", SUBSTR(STR(?change_log_id), 12, 8), IF(TZ(?change_log_id) = "Z", "+00", IF(STRENDS(TZ(?change_log_id), ":00"), SUBSTR(TZ(?change_log_id), 1, 3), TZ(?change_log_id)))), STR(?change_log_id))), "")) AS ?_result)
+            }
+        """ ;
+    ] ;
+    sh:rule [
+        a sh:SPARQLRule ;
+        rdfs:label "rule_ChangeLog_Iri" ;
+        sh:order 1 ;
+        sh:prefixes effortless-ntwf: ;
+        sh:construct """
+            PREFIX effortless-ntwf: <https://w3id.org/effortless-ntwf#>
+            PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+            CONSTRUCT {
+                $this effortless-ntwf:iri ?_result .
+            }
+            WHERE {
+    $this a effortless-ntwf:ChangeLog .
+    OPTIONAL { $this effortless-ntwf:relativePath ?relative_path . }
+                BIND(REPLACE(?relative_path, "/", "-") AS ?_result)
+            }
+        """ ;
+    ] ;
+    sh:rule [
+        a sh:SPARQLRule ;
+        rdfs:label "rule_ChangeLog_Name" ;
+        sh:order 0 ;
+        sh:prefixes effortless-ntwf: ;
+        sh:construct """
+            PREFIX effortless-ntwf: <https://w3id.org/effortless-ntwf#>
+            PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+            CONSTRUCT {
+                $this effortless-ntwf:name ?_result .
+            }
+            WHERE {
+    $this a effortless-ntwf:ChangeLog .
+    OPTIONAL { $this effortless-ntwf:changeDate ?change_date . }
+    OPTIONAL { $this effortless-ntwf:version ?version . }
+                BIND(CONCAT(COALESCE(IF(isIRI(?version), REPLACE(STR(?version), "^.*[#/]", ""), IF(DATATYPE(?version) = xsd:dateTime, CONCAT(SUBSTR(STR(?version), 1, 10), " ", SUBSTR(STR(?version), 12, 8), IF(TZ(?version) = "Z", "+00", IF(STRENDS(TZ(?version), ":00"), SUBSTR(TZ(?version), 1, 3), TZ(?version)))), STR(?version))), ""), " (", COALESCE(IF(isIRI(?change_date), REPLACE(STR(?change_date), "^.*[#/]", ""), IF(DATATYPE(?change_date) = xsd:dateTime, CONCAT(SUBSTR(STR(?change_date), 1, 10), " ", SUBSTR(STR(?change_date), 12, 8), IF(TZ(?change_date) = "Z", "+00", IF(STRENDS(TZ(?change_date), ":00"), SUBSTR(TZ(?change_date), 1, 3), TZ(?change_date)))), STR(?change_date))), ""), ")") AS ?_result)
+            }
+        """ ;
+    ] ;
+    sh:rule [
+        a sh:SPARQLRule ;
+        rdfs:label "rule_ChangeLog_IsBreakingChange" ;
+        sh:order 0 ;
+        sh:prefixes effortless-ntwf: ;
+        sh:construct """
+            PREFIX effortless-ntwf: <https://w3id.org/effortless-ntwf#>
+            PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+            CONSTRUCT {
+                $this effortless-ntwf:isBreakingChange ?_result .
+            }
+            WHERE {
+    $this a effortless-ntwf:ChangeLog .
+    OPTIONAL { $this effortless-ntwf:changeKind ?change_kind . }
+                BIND((REPLACE(COALESCE(STR(?change_kind), ""), "^.*#", "") = "major") AS ?_result)
+            }
+        """ ;
+    ] ;
+    sh:rule [
+        a sh:SPARQLRule ;
+        rdfs:label "rule_ChangeLog_IsBackwardCompatible" ;
+        sh:order 0 ;
+        sh:prefixes effortless-ntwf: ;
+        sh:construct """
+            PREFIX effortless-ntwf: <https://w3id.org/effortless-ntwf#>
+            PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+            CONSTRUCT {
+                $this effortless-ntwf:isBackwardCompatible ?_result .
+            }
+            WHERE {
+    $this a effortless-ntwf:ChangeLog .
+    OPTIONAL { $this effortless-ntwf:changeKind ?change_kind . }
+                BIND(((REPLACE(COALESCE(STR(?change_kind), ""), "^.*#", "") = "patch") || (REPLACE(COALESCE(STR(?change_kind), ""), "^.*#", "") = "minor")) AS ?_result)
+            }
+        """ ;
+    ] .
+
+# === Shape with rules for CompetencyQuestions ===
+effortless-ntwf:CompetencyQuestionsShape a sh:NodeShape ;
+    sh:targetClass effortless-ntwf:CompetencyQuestions ;
+    sh:rule [
+        a sh:SPARQLRule ;
+        rdfs:label "rule_CompetencyQuestions_RelativePath" ;
+        sh:order 0 ;
+        sh:prefixes effortless-ntwf: ;
+        sh:construct """
+            PREFIX effortless-ntwf: <https://w3id.org/effortless-ntwf#>
+            PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+            CONSTRUCT {
+                $this effortless-ntwf:relativePath ?_result .
+            }
+            WHERE {
+    $this a effortless-ntwf:CompetencyQuestions .
+    OPTIONAL { $this effortless-ntwf:competencyQuestionId ?competency_question_id . }
+                BIND(CONCAT("competency-questions/", COALESCE(IF(isIRI(?competency_question_id), REPLACE(STR(?competency_question_id), "^.*[#/]", ""), IF(DATATYPE(?competency_question_id) = xsd:dateTime, CONCAT(SUBSTR(STR(?competency_question_id), 1, 10), " ", SUBSTR(STR(?competency_question_id), 12, 8), IF(TZ(?competency_question_id) = "Z", "+00", IF(STRENDS(TZ(?competency_question_id), ":00"), SUBSTR(TZ(?competency_question_id), 1, 3), TZ(?competency_question_id)))), STR(?competency_question_id))), "")) AS ?_result)
+            }
+        """ ;
+    ] ;
+    sh:rule [
+        a sh:SPARQLRule ;
+        rdfs:label "rule_CompetencyQuestions_Iri" ;
+        sh:order 1 ;
+        sh:prefixes effortless-ntwf: ;
+        sh:construct """
+            PREFIX effortless-ntwf: <https://w3id.org/effortless-ntwf#>
+            PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+            CONSTRUCT {
+                $this effortless-ntwf:iri ?_result .
+            }
+            WHERE {
+    $this a effortless-ntwf:CompetencyQuestions .
+    OPTIONAL { $this effortless-ntwf:relativePath ?relative_path . }
+                BIND(REPLACE(?relative_path, "/", "-") AS ?_result)
+            }
+        """ ;
+    ] ;
+    sh:rule [
+        a sh:SPARQLRule ;
+        rdfs:label "rule_CompetencyQuestions_Name" ;
+        sh:order 0 ;
+        sh:prefixes effortless-ntwf: ;
+        sh:construct """
+            PREFIX effortless-ntwf: <https://w3id.org/effortless-ntwf#>
+            PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+            CONSTRUCT {
+                $this effortless-ntwf:name ?_result .
+            }
+            WHERE {
+    $this a effortless-ntwf:CompetencyQuestions .
+    OPTIONAL { $this effortless-ntwf:displayName ?display_name . }
+                BIND(REPLACE(LCASE(?display_name), " ", "-") AS ?_result)
+            }
+        """ ;
+    ] .
+
+# === Shape with rules for ConformanceTests ===
+effortless-ntwf:ConformanceTestsShape a sh:NodeShape ;
+    sh:targetClass effortless-ntwf:ConformanceTests ;
+    sh:rule [
+        a sh:SPARQLRule ;
+        rdfs:label "rule_ConformanceTests_RelativePath" ;
+        sh:order 0 ;
+        sh:prefixes effortless-ntwf: ;
+        sh:construct """
+            PREFIX effortless-ntwf: <https://w3id.org/effortless-ntwf#>
+            PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+            CONSTRUCT {
+                $this effortless-ntwf:relativePath ?_result .
+            }
+            WHERE {
+    $this a effortless-ntwf:ConformanceTests .
+    OPTIONAL { $this effortless-ntwf:conformanceTestId ?conformance_test_id . }
+                BIND(CONCAT("conformance-tests/", COALESCE(IF(isIRI(?conformance_test_id), REPLACE(STR(?conformance_test_id), "^.*[#/]", ""), IF(DATATYPE(?conformance_test_id) = xsd:dateTime, CONCAT(SUBSTR(STR(?conformance_test_id), 1, 10), " ", SUBSTR(STR(?conformance_test_id), 12, 8), IF(TZ(?conformance_test_id) = "Z", "+00", IF(STRENDS(TZ(?conformance_test_id), ":00"), SUBSTR(TZ(?conformance_test_id), 1, 3), TZ(?conformance_test_id)))), STR(?conformance_test_id))), "")) AS ?_result)
+            }
+        """ ;
+    ] ;
+    sh:rule [
+        a sh:SPARQLRule ;
+        rdfs:label "rule_ConformanceTests_Iri" ;
+        sh:order 1 ;
+        sh:prefixes effortless-ntwf: ;
+        sh:construct """
+            PREFIX effortless-ntwf: <https://w3id.org/effortless-ntwf#>
+            PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+            CONSTRUCT {
+                $this effortless-ntwf:iri ?_result .
+            }
+            WHERE {
+    $this a effortless-ntwf:ConformanceTests .
+    OPTIONAL { $this effortless-ntwf:relativePath ?relative_path . }
+                BIND(REPLACE(?relative_path, "/", "-") AS ?_result)
+            }
+        """ ;
+    ] ;
+    sh:rule [
+        a sh:SPARQLRule ;
+        rdfs:label "rule_ConformanceTests_Name" ;
+        sh:order 0 ;
+        sh:prefixes effortless-ntwf: ;
+        sh:construct """
+            PREFIX effortless-ntwf: <https://w3id.org/effortless-ntwf#>
+            PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+            CONSTRUCT {
+                $this effortless-ntwf:name ?_result .
+            }
+            WHERE {
+    $this a effortless-ntwf:ConformanceTests .
+    OPTIONAL { $this effortless-ntwf:displayName ?display_name . }
+                BIND(REPLACE(LCASE(?display_name), " ", "-") AS ?_result)
+            }
+        """ ;
+    ] .
+
+# === Shape with rules for Datasets ===
+effortless-ntwf:DatasetsShape a sh:NodeShape ;
+    sh:targetClass effortless-ntwf:Datasets ;
+    sh:rule [
+        a sh:SPARQLRule ;
+        rdfs:label "rule_Datasets_RelativePath" ;
+        sh:order 0 ;
+        sh:prefixes effortless-ntwf: ;
+        sh:construct """
+            PREFIX effortless-ntwf: <https://w3id.org/effortless-ntwf#>
+            PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+            CONSTRUCT {
+                $this effortless-ntwf:relativePath ?_result .
+            }
+            WHERE {
+    $this a effortless-ntwf:Datasets .
+    OPTIONAL { $this effortless-ntwf:datasetId ?dataset_id . }
+                BIND(CONCAT("datasets/", COALESCE(IF(isIRI(?dataset_id), REPLACE(STR(?dataset_id), "^.*[#/]", ""), IF(DATATYPE(?dataset_id) = xsd:dateTime, CONCAT(SUBSTR(STR(?dataset_id), 1, 10), " ", SUBSTR(STR(?dataset_id), 12, 8), IF(TZ(?dataset_id) = "Z", "+00", IF(STRENDS(TZ(?dataset_id), ":00"), SUBSTR(TZ(?dataset_id), 1, 3), TZ(?dataset_id)))), STR(?dataset_id))), "")) AS ?_result)
+            }
+        """ ;
+    ] ;
+    sh:rule [
+        a sh:SPARQLRule ;
+        rdfs:label "rule_Datasets_Iri" ;
+        sh:order 1 ;
+        sh:prefixes effortless-ntwf: ;
+        sh:construct """
+            PREFIX effortless-ntwf: <https://w3id.org/effortless-ntwf#>
+            PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+            CONSTRUCT {
+                $this effortless-ntwf:iri ?_result .
+            }
+            WHERE {
+    $this a effortless-ntwf:Datasets .
+    OPTIONAL { $this effortless-ntwf:relativePath ?relative_path . }
+                BIND(REPLACE(?relative_path, "/", "-") AS ?_result)
+            }
+        """ ;
+    ] ;
+    sh:rule [
+        a sh:SPARQLRule ;
+        rdfs:label "rule_Datasets_IsConsumed" ;
+        sh:order 0 ;
+        sh:prefixes effortless-ntwf: ;
+        sh:construct """
+            PREFIX effortless-ntwf: <https://w3id.org/effortless-ntwf#>
+            PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+            CONSTRUCT {
+                $this effortless-ntwf:isConsumed ?_result .
+            }
+            WHERE {
+    $this a effortless-ntwf:Datasets .
+    OPTIONAL { $this effortless-ntwf:consumedBySteps ?consumed_by_steps . }
+                BIND((!((!BOUND(?consumed_by_steps) || STR(?consumed_by_steps) = ""))) AS ?_result)
+            }
+        """ ;
+    ] .
+
+# === Shape with rules for Departments ===
+effortless-ntwf:DepartmentsShape a sh:NodeShape ;
+    sh:targetClass effortless-ntwf:Departments ;
+    sh:rule [
+        a sh:SPARQLRule ;
+        rdfs:label "rule_Departments_RelativePath" ;
+        sh:order 0 ;
+        sh:prefixes effortless-ntwf: ;
+        sh:construct """
+            PREFIX effortless-ntwf: <https://w3id.org/effortless-ntwf#>
+            PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+            CONSTRUCT {
+                $this effortless-ntwf:relativePath ?_result .
+            }
+            WHERE {
+    $this a effortless-ntwf:Departments .
+    OPTIONAL { $this effortless-ntwf:departmentId ?department_id . }
+                BIND(CONCAT("departments/", COALESCE(IF(isIRI(?department_id), REPLACE(STR(?department_id), "^.*[#/]", ""), IF(DATATYPE(?department_id) = xsd:dateTime, CONCAT(SUBSTR(STR(?department_id), 1, 10), " ", SUBSTR(STR(?department_id), 12, 8), IF(TZ(?department_id) = "Z", "+00", IF(STRENDS(TZ(?department_id), ":00"), SUBSTR(TZ(?department_id), 1, 3), TZ(?department_id)))), STR(?department_id))), "")) AS ?_result)
+            }
+        """ ;
+    ] ;
+    sh:rule [
+        a sh:SPARQLRule ;
+        rdfs:label "rule_Departments_Iri" ;
+        sh:order 1 ;
+        sh:prefixes effortless-ntwf: ;
+        sh:construct """
+            PREFIX effortless-ntwf: <https://w3id.org/effortless-ntwf#>
+            PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+            CONSTRUCT {
+                $this effortless-ntwf:iri ?_result .
+            }
+            WHERE {
+    $this a effortless-ntwf:Departments .
+    OPTIONAL { $this effortless-ntwf:relativePath ?relative_path . }
+                BIND(REPLACE(?relative_path, "/", "-") AS ?_result)
+            }
+        """ ;
+    ] ;
+    sh:rule [
+        a sh:SPARQLRule ;
+        rdfs:label "rule_Departments_Name" ;
+        sh:order 0 ;
+        sh:prefixes effortless-ntwf: ;
+        sh:construct """
+            PREFIX effortless-ntwf: <https://w3id.org/effortless-ntwf#>
+            PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+            CONSTRUCT {
+                $this effortless-ntwf:name ?_result .
+            }
+            WHERE {
+    $this a effortless-ntwf:Departments .
+    OPTIONAL { $this effortless-ntwf:displayName ?display_name . }
+                BIND(REPLACE(LCASE(?display_name), " ", "-") AS ?_result)
+            }
+        """ ;
+    ] .
+
+# === Shape with rules for GovernanceRoles ===
+effortless-ntwf:GovernanceRolesShape a sh:NodeShape ;
+    sh:targetClass effortless-ntwf:GovernanceRoles ;
+    sh:rule [
+        a sh:SPARQLRule ;
+        rdfs:label "rule_GovernanceRoles_RelativePath" ;
+        sh:order 0 ;
+        sh:prefixes effortless-ntwf: ;
+        sh:construct """
+            PREFIX effortless-ntwf: <https://w3id.org/effortless-ntwf#>
+            PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+            CONSTRUCT {
+                $this effortless-ntwf:relativePath ?_result .
+            }
+            WHERE {
+    $this a effortless-ntwf:GovernanceRoles .
+    OPTIONAL { $this effortless-ntwf:governanceRoleId ?governance_role_id . }
+                BIND(CONCAT("governance-roles/", COALESCE(IF(isIRI(?governance_role_id), REPLACE(STR(?governance_role_id), "^.*[#/]", ""), IF(DATATYPE(?governance_role_id) = xsd:dateTime, CONCAT(SUBSTR(STR(?governance_role_id), 1, 10), " ", SUBSTR(STR(?governance_role_id), 12, 8), IF(TZ(?governance_role_id) = "Z", "+00", IF(STRENDS(TZ(?governance_role_id), ":00"), SUBSTR(TZ(?governance_role_id), 1, 3), TZ(?governance_role_id)))), STR(?governance_role_id))), "")) AS ?_result)
+            }
+        """ ;
+    ] ;
+    sh:rule [
+        a sh:SPARQLRule ;
+        rdfs:label "rule_GovernanceRoles_Iri" ;
+        sh:order 1 ;
+        sh:prefixes effortless-ntwf: ;
+        sh:construct """
+            PREFIX effortless-ntwf: <https://w3id.org/effortless-ntwf#>
+            PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+            CONSTRUCT {
+                $this effortless-ntwf:iri ?_result .
+            }
+            WHERE {
+    $this a effortless-ntwf:GovernanceRoles .
+    OPTIONAL { $this effortless-ntwf:relativePath ?relative_path . }
+                BIND(REPLACE(?relative_path, "/", "-") AS ?_result)
+            }
+        """ ;
+    ] ;
+    sh:rule [
+        a sh:SPARQLRule ;
+        rdfs:label "rule_GovernanceRoles_Name" ;
+        sh:order 0 ;
+        sh:prefixes effortless-ntwf: ;
+        sh:construct """
+            PREFIX effortless-ntwf: <https://w3id.org/effortless-ntwf#>
+            PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+            CONSTRUCT {
+                $this effortless-ntwf:name ?_result .
+            }
+            WHERE {
+    $this a effortless-ntwf:GovernanceRoles .
+    OPTIONAL { $this effortless-ntwf:displayName ?display_name . }
+                BIND(REPLACE(LCASE(?display_name), " ", "-") AS ?_result)
+            }
+        """ ;
+    ] ;
+    sh:rule [
+        a sh:SPARQLRule ;
+        rdfs:label "rule_GovernanceRoles_CanApproveChanges" ;
+        sh:order 0 ;
+        sh:prefixes effortless-ntwf: ;
+        sh:construct """
+            PREFIX effortless-ntwf: <https://w3id.org/effortless-ntwf#>
+            PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+            CONSTRUCT {
+                $this effortless-ntwf:canApproveChanges ?_result .
+            }
+            WHERE {
+    $this a effortless-ntwf:GovernanceRoles .
+    OPTIONAL { $this effortless-ntwf:kind ?kind . }
+                BIND((REPLACE(COALESCE(STR(?kind), ""), "^.*#", "") = "Authority") AS ?_result)
+            }
+        """ ;
+    ] .
+
+# === Shape with rules for HumanAgents ===
+effortless-ntwf:HumanAgentsShape a sh:NodeShape ;
+    sh:targetClass effortless-ntwf:HumanAgents ;
+    sh:rule [
+        a sh:SPARQLRule ;
+        rdfs:label "rule_HumanAgents_RelativePath" ;
+        sh:order 0 ;
+        sh:prefixes effortless-ntwf: ;
+        sh:construct """
+            PREFIX effortless-ntwf: <https://w3id.org/effortless-ntwf#>
+            PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+            CONSTRUCT {
+                $this effortless-ntwf:relativePath ?_result .
+            }
+            WHERE {
+    $this a effortless-ntwf:HumanAgents .
+    OPTIONAL { $this effortless-ntwf:humanAgentId ?human_agent_id . }
+                BIND(CONCAT("human-agents/", COALESCE(IF(isIRI(?human_agent_id), REPLACE(STR(?human_agent_id), "^.*[#/]", ""), IF(DATATYPE(?human_agent_id) = xsd:dateTime, CONCAT(SUBSTR(STR(?human_agent_id), 1, 10), " ", SUBSTR(STR(?human_agent_id), 12, 8), IF(TZ(?human_agent_id) = "Z", "+00", IF(STRENDS(TZ(?human_agent_id), ":00"), SUBSTR(TZ(?human_agent_id), 1, 3), TZ(?human_agent_id)))), STR(?human_agent_id))), "")) AS ?_result)
+            }
+        """ ;
+    ] ;
+    sh:rule [
+        a sh:SPARQLRule ;
+        rdfs:label "rule_HumanAgents_Iri" ;
+        sh:order 1 ;
+        sh:prefixes effortless-ntwf: ;
+        sh:construct """
+            PREFIX effortless-ntwf: <https://w3id.org/effortless-ntwf#>
+            PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+            CONSTRUCT {
+                $this effortless-ntwf:iri ?_result .
+            }
+            WHERE {
+    $this a effortless-ntwf:HumanAgents .
+    OPTIONAL { $this effortless-ntwf:relativePath ?relative_path . }
+                BIND(REPLACE(?relative_path, "/", "-") AS ?_result)
+            }
+        """ ;
+    ] .
+
+# === Shape with rules for RoleAssignments ===
+effortless-ntwf:RoleAssignmentsShape a sh:NodeShape ;
+    sh:targetClass effortless-ntwf:RoleAssignments ;
+    sh:rule [
+        a sh:SPARQLRule ;
+        rdfs:label "rule_RoleAssignments_ParentPath" ;
+        sh:order 1 ;
+        sh:prefixes effortless-ntwf: ;
+        sh:construct """
+            PREFIX effortless-ntwf: <https://w3id.org/effortless-ntwf#>
+            PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+            CONSTRUCT {
+                $this effortless-ntwf:parentPath ?_result .
+            }
+            WHERE {
+    $this a effortless-ntwf:RoleAssignments .
+                OPTIONAL { $this effortless-ntwf:role ?j0 . }
+                OPTIONAL { ?j1 a effortless-ntwf:Roles ; effortless-ntwf:roleId ?j2 ; effortless-ntwf:relativePath ?j3 . FILTER(REPLACE(STR(?j2), "^.*[#/]", "") = REPLACE(STR(?j0), "^.*[#/]", "")) }
+                BIND(?j3 AS ?_result)
+            }
+        """ ;
+    ] ;
+    sh:rule [
+        a sh:SPARQLRule ;
+        rdfs:label "rule_RoleAssignments_RelativePath" ;
+        sh:order 2 ;
+        sh:prefixes effortless-ntwf: ;
+        sh:construct """
+            PREFIX effortless-ntwf: <https://w3id.org/effortless-ntwf#>
+            PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+            CONSTRUCT {
+                $this effortless-ntwf:relativePath ?_result .
+            }
+            WHERE {
+    $this a effortless-ntwf:RoleAssignments .
+    OPTIONAL { $this effortless-ntwf:parentPath ?parent_path . }
+    OPTIONAL { $this effortless-ntwf:roleAssignmentId ?role_assignment_id . }
+                BIND(CONCAT(COALESCE(IF(isIRI(?parent_path), REPLACE(STR(?parent_path), "^.*[#/]", ""), IF(DATATYPE(?parent_path) = xsd:dateTime, CONCAT(SUBSTR(STR(?parent_path), 1, 10), " ", SUBSTR(STR(?parent_path), 12, 8), IF(TZ(?parent_path) = "Z", "+00", IF(STRENDS(TZ(?parent_path), ":00"), SUBSTR(TZ(?parent_path), 1, 3), TZ(?parent_path)))), STR(?parent_path))), ""), "/assignments/", COALESCE(IF(isIRI(?role_assignment_id), REPLACE(STR(?role_assignment_id), "^.*[#/]", ""), IF(DATATYPE(?role_assignment_id) = xsd:dateTime, CONCAT(SUBSTR(STR(?role_assignment_id), 1, 10), " ", SUBSTR(STR(?role_assignment_id), 12, 8), IF(TZ(?role_assignment_id) = "Z", "+00", IF(STRENDS(TZ(?role_assignment_id), ":00"), SUBSTR(TZ(?role_assignment_id), 1, 3), TZ(?role_assignment_id)))), STR(?role_assignment_id))), "")) AS ?_result)
+            }
+        """ ;
+    ] ;
+    sh:rule [
+        a sh:SPARQLRule ;
+        rdfs:label "rule_RoleAssignments_Iri" ;
+        sh:order 3 ;
+        sh:prefixes effortless-ntwf: ;
+        sh:construct """
+            PREFIX effortless-ntwf: <https://w3id.org/effortless-ntwf#>
+            PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+            CONSTRUCT {
+                $this effortless-ntwf:iri ?_result .
+            }
+            WHERE {
+    $this a effortless-ntwf:RoleAssignments .
+    OPTIONAL { $this effortless-ntwf:relativePath ?relative_path . }
+                BIND(REPLACE(?relative_path, "/", "-") AS ?_result)
+            }
+        """ ;
+    ] ;
+    sh:rule [
+        a sh:SPARQLRule ;
+        rdfs:label "rule_RoleAssignments_Name" ;
+        sh:order 0 ;
+        sh:prefixes effortless-ntwf: ;
+        sh:construct """
+            PREFIX effortless-ntwf: <https://w3id.org/effortless-ntwf#>
+            PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+            CONSTRUCT {
+                $this effortless-ntwf:name ?_result .
+            }
+            WHERE {
+    $this a effortless-ntwf:RoleAssignments .
+    OPTIONAL { $this effortless-ntwf:role ?role . }
+    OPTIONAL { $this effortless-ntwf:validFrom ?valid_from . }
+    OPTIONAL { $this effortless-ntwf:validTo ?valid_to . }
+                BIND(CONCAT(COALESCE(IF(isIRI(?role), REPLACE(STR(?role), "^.*[#/]", ""), IF(DATATYPE(?role) = xsd:dateTime, CONCAT(SUBSTR(STR(?role), 1, 10), " ", SUBSTR(STR(?role), 12, 8), IF(TZ(?role) = "Z", "+00", IF(STRENDS(TZ(?role), ":00"), SUBSTR(TZ(?role), 1, 3), TZ(?role)))), STR(?role))), ""), " [", COALESCE(IF(isIRI(?valid_from), REPLACE(STR(?valid_from), "^.*[#/]", ""), IF(DATATYPE(?valid_from) = xsd:dateTime, CONCAT(SUBSTR(STR(?valid_from), 1, 10), " ", SUBSTR(STR(?valid_from), 12, 8), IF(TZ(?valid_from) = "Z", "+00", IF(STRENDS(TZ(?valid_from), ":00"), SUBSTR(TZ(?valid_from), 1, 3), TZ(?valid_from)))), STR(?valid_from))), ""), " -> ", COALESCE(IF(isIRI(IF(COALESCE((!BOUND(?valid_to) || STR(?valid_to) = ""), false), "open", ?valid_to)), REPLACE(STR(IF(COALESCE((!BOUND(?valid_to) || STR(?valid_to) = ""), false), "open", ?valid_to)), "^.*[#/]", ""), IF(DATATYPE(IF(COALESCE((!BOUND(?valid_to) || STR(?valid_to) = ""), false), "open", ?valid_to)) = xsd:dateTime, CONCAT(SUBSTR(STR(IF(COALESCE((!BOUND(?valid_to) || STR(?valid_to) = ""), false), "open", ?valid_to)), 1, 10), " ", SUBSTR(STR(IF(COALESCE((!BOUND(?valid_to) || STR(?valid_to) = ""), false), "open", ?valid_to)), 12, 8), IF(TZ(IF(COALESCE((!BOUND(?valid_to) || STR(?valid_to) = ""), false), "open", ?valid_to)) = "Z", "+00", IF(STRENDS(TZ(IF(COALESCE((!BOUND(?valid_to) || STR(?valid_to) = ""), false), "open", ?valid_to)), ":00"), SUBSTR(TZ(IF(COALESCE((!BOUND(?valid_to) || STR(?valid_to) = ""), false), "open", ?valid_to)), 1, 3), TZ(IF(COALESCE((!BOUND(?valid_to) || STR(?valid_to) = ""), false), "open", ?valid_to))))), STR(IF(COALESCE((!BOUND(?valid_to) || STR(?valid_to) = ""), false), "open", ?valid_to)))), ""), "]") AS ?_result)
+            }
+        """ ;
+    ] ;
+    sh:rule [
+        a sh:SPARQLRule ;
+        rdfs:label "rule_RoleAssignments_FillerType" ;
+        sh:order 0 ;
+        sh:prefixes effortless-ntwf: ;
+        sh:construct """
+            PREFIX effortless-ntwf: <https://w3id.org/effortless-ntwf#>
+            PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+            CONSTRUCT {
+                $this effortless-ntwf:fillerType ?_result .
+            }
+            WHERE {
+    $this a effortless-ntwf:RoleAssignments .
+    OPTIONAL { $this effortless-ntwf:filledByAIAgent ?filled_by_ai_agent . }
+    OPTIONAL { $this effortless-ntwf:filledByAutomatedPipeline ?filled_by_automated_pipeline . }
+    OPTIONAL { $this effortless-ntwf:filledByHumanAgent ?filled_by_human_agent . }
+                BIND(IF(COALESCE((!((!BOUND(?filled_by_human_agent) || STR(?filled_by_human_agent) = ""))), false), "HumanAgent", IF(COALESCE((!((!BOUND(?filled_by_ai_agent) || STR(?filled_by_ai_agent) = ""))), false), "AIAgent", IF(COALESCE((!((!BOUND(?filled_by_automated_pipeline) || STR(?filled_by_automated_pipeline) = ""))), false), "AutomatedPipeline", ""))) AS ?_result)
+            }
+        """ ;
+    ] ;
+    sh:rule [
+        a sh:SPARQLRule ;
+        rdfs:label "rule_RoleAssignments_IsCurrent" ;
+        sh:order 0 ;
+        sh:prefixes effortless-ntwf: ;
+        sh:construct """
+            PREFIX effortless-ntwf: <https://w3id.org/effortless-ntwf#>
+            PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+            CONSTRUCT {
+                $this effortless-ntwf:isCurrent ?_result .
+            }
+            WHERE {
+    $this a effortless-ntwf:RoleAssignments .
+    OPTIONAL { $this effortless-ntwf:validTo ?valid_to . }
+                BIND((!BOUND(?valid_to) || STR(?valid_to) = "") AS ?_result)
+            }
+        """ ;
+    ] ;
+    sh:rule [
+        a sh:SPARQLRule ;
+        rdfs:label "rule_RoleAssignments_WasActiveAsOfAuditDate" ;
+        sh:order 0 ;
+        sh:prefixes effortless-ntwf: ;
+        sh:construct """
+            PREFIX effortless-ntwf: <https://w3id.org/effortless-ntwf#>
+            PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+            CONSTRUCT {
+                $this effortless-ntwf:wasActiveAsOfAuditDate ?_result .
+            }
+            WHERE {
+    $this a effortless-ntwf:RoleAssignments .
+    OPTIONAL { $this effortless-ntwf:validFrom ?valid_from . }
+    OPTIONAL { $this effortless-ntwf:validTo ?valid_to . }
+                BIND(((STR(?valid_from) <= "2026-03-01") && ((!BOUND(?valid_to) || STR(?valid_to) = "") || (STR(?valid_to) > "2026-03-01"))) AS ?_result)
+            }
+        """ ;
+    ] ;
+    sh:rule [
+        a sh:SPARQLRule ;
+        rdfs:label "rule_RoleAssignments_IsAgentTypeChange" ;
+        sh:order 1 ;
+        sh:prefixes effortless-ntwf: ;
+        sh:construct """
+            PREFIX effortless-ntwf: <https://w3id.org/effortless-ntwf#>
+            PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+            CONSTRUCT {
+                $this effortless-ntwf:isAgentTypeChange ?_result .
+            }
+            WHERE {
+    $this a effortless-ntwf:RoleAssignments .
+    OPTIONAL { $this effortless-ntwf:fillerType ?filler_type . }
+    OPTIONAL { $this effortless-ntwf:priorFillerType ?prior_filler_type . }
+                BIND(((!((!BOUND(?prior_filler_type) || STR(?prior_filler_type) = ""))) && (?prior_filler_type != ?filler_type)) AS ?_result)
+            }
+        """ ;
+    ] ;
+    sh:rule [
+        a sh:SPARQLRule ;
+        rdfs:label "rule_RoleAssignments_RequiresComplianceAudit" ;
+        sh:order 1 ;
+        sh:prefixes effortless-ntwf: ;
+        sh:construct """
+            PREFIX effortless-ntwf: <https://w3id.org/effortless-ntwf#>
+            PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+            CONSTRUCT {
+                $this effortless-ntwf:requiresComplianceAudit ?_result .
+            }
+            WHERE {
+    $this a effortless-ntwf:RoleAssignments .
+    OPTIONAL { $this effortless-ntwf:fillerType ?filler_type . }
+    OPTIONAL { $this effortless-ntwf:priorFillerType ?prior_filler_type . }
+                BIND(((!((!BOUND(?prior_filler_type) || STR(?prior_filler_type) = ""))) && (REPLACE(COALESCE(STR(?prior_filler_type), ""), "^.*#", "") = "AIAgent") && (REPLACE(COALESCE(STR(?filler_type), ""), "^.*#", "") = "HumanAgent")) AS ?_result)
+            }
+        """ ;
+    ] .
+
+# === Shape with rules for Roles ===
+effortless-ntwf:RolesShape a sh:NodeShape ;
+    sh:targetClass effortless-ntwf:Roles ;
+    sh:rule [
+        a sh:SPARQLRule ;
+        rdfs:label "rule_Roles_RelativePath" ;
+        sh:order 0 ;
+        sh:prefixes effortless-ntwf: ;
+        sh:construct """
+            PREFIX effortless-ntwf: <https://w3id.org/effortless-ntwf#>
+            PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+            CONSTRUCT {
+                $this effortless-ntwf:relativePath ?_result .
+            }
+            WHERE {
+    $this a effortless-ntwf:Roles .
+    OPTIONAL { $this effortless-ntwf:roleId ?role_id . }
+                BIND(CONCAT("roles/", COALESCE(IF(isIRI(?role_id), REPLACE(STR(?role_id), "^.*[#/]", ""), IF(DATATYPE(?role_id) = xsd:dateTime, CONCAT(SUBSTR(STR(?role_id), 1, 10), " ", SUBSTR(STR(?role_id), 12, 8), IF(TZ(?role_id) = "Z", "+00", IF(STRENDS(TZ(?role_id), ":00"), SUBSTR(TZ(?role_id), 1, 3), TZ(?role_id)))), STR(?role_id))), "")) AS ?_result)
+            }
+        """ ;
+    ] ;
+    sh:rule [
+        a sh:SPARQLRule ;
+        rdfs:label "rule_Roles_Iri" ;
+        sh:order 1 ;
+        sh:prefixes effortless-ntwf: ;
+        sh:construct """
+            PREFIX effortless-ntwf: <https://w3id.org/effortless-ntwf#>
+            PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+            CONSTRUCT {
+                $this effortless-ntwf:iri ?_result .
+            }
+            WHERE {
+    $this a effortless-ntwf:Roles .
+    OPTIONAL { $this effortless-ntwf:relativePath ?relative_path . }
+                BIND(REPLACE(?relative_path, "/", "-") AS ?_result)
+            }
+        """ ;
+    ] ;
+    sh:rule [
+        a sh:SPARQLRule ;
+        rdfs:label "rule_Roles_Name" ;
+        sh:order 0 ;
+        sh:prefixes effortless-ntwf: ;
+        sh:construct """
+            PREFIX effortless-ntwf: <https://w3id.org/effortless-ntwf#>
+            PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+            CONSTRUCT {
+                $this effortless-ntwf:name ?_result .
+            }
+            WHERE {
+    $this a effortless-ntwf:Roles .
+    OPTIONAL { $this effortless-ntwf:displayName ?display_name . }
+                BIND(REPLACE(LCASE(?display_name), " ", "-") AS ?_result)
+            }
+        """ ;
+    ] ;
+    sh:rule [
+        a sh:SPARQLRule ;
+        rdfs:label "rule_Roles_FilledByArmCount" ;
+        sh:order 0 ;
+        sh:prefixes effortless-ntwf: ;
+        sh:construct """
+            PREFIX effortless-ntwf: <https://w3id.org/effortless-ntwf#>
+            PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+            CONSTRUCT {
+                $this effortless-ntwf:filledByArmCount ?_result .
+            }
+            WHERE {
+    $this a effortless-ntwf:Roles .
+    OPTIONAL { $this effortless-ntwf:filledByAIAgent ?filled_by_ai_agent . }
+    OPTIONAL { $this effortless-ntwf:filledByAutomatedPipeline ?filled_by_automated_pipeline . }
+    OPTIONAL { $this effortless-ntwf:filledByHumanAgent ?filled_by_human_agent . }
+                BIND(IF(isNumeric(((IF(COALESCE((!((!BOUND(?filled_by_human_agent) || STR(?filled_by_human_agent) = ""))), false), 1, 0) + IF(COALESCE((!((!BOUND(?filled_by_ai_agent) || STR(?filled_by_ai_agent) = ""))), false), 1, 0)) + IF(COALESCE((!((!BOUND(?filled_by_automated_pipeline) || STR(?filled_by_automated_pipeline) = ""))), false), 1, 0))), ROUND(((IF(COALESCE((!((!BOUND(?filled_by_human_agent) || STR(?filled_by_human_agent) = ""))), false), 1, 0) + IF(COALESCE((!((!BOUND(?filled_by_ai_agent) || STR(?filled_by_ai_agent) = ""))), false), 1, 0)) + IF(COALESCE((!((!BOUND(?filled_by_automated_pipeline) || STR(?filled_by_automated_pipeline) = ""))), false), 1, 0))), ((IF(COALESCE((!((!BOUND(?filled_by_human_agent) || STR(?filled_by_human_agent) = ""))), false), 1, 0) + IF(COALESCE((!((!BOUND(?filled_by_ai_agent) || STR(?filled_by_ai_agent) = ""))), false), 1, 0)) + IF(COALESCE((!((!BOUND(?filled_by_automated_pipeline) || STR(?filled_by_automated_pipeline) = ""))), false), 1, 0))) AS ?_result)
+            }
+        """ ;
+    ] ;
+    sh:rule [
+        a sh:SPARQLRule ;
+        rdfs:label "rule_Roles_HasExactlyOneFiller" ;
+        sh:order 1 ;
+        sh:prefixes effortless-ntwf: ;
+        sh:construct """
+            PREFIX effortless-ntwf: <https://w3id.org/effortless-ntwf#>
+            PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+            CONSTRUCT {
+                $this effortless-ntwf:hasExactlyOneFiller ?_result .
+            }
+            WHERE {
+    $this a effortless-ntwf:Roles .
+    OPTIONAL { $this effortless-ntwf:filledByArmCount ?filled_by_arm_count . }
+                BIND((?filled_by_arm_count = 1) AS ?_result)
+            }
+        """ ;
+    ] ;
+    sh:rule [
+        a sh:SPARQLRule ;
+        rdfs:label "rule_Roles_FillerType" ;
+        sh:order 0 ;
+        sh:prefixes effortless-ntwf: ;
+        sh:construct """
+            PREFIX effortless-ntwf: <https://w3id.org/effortless-ntwf#>
+            PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+            CONSTRUCT {
+                $this effortless-ntwf:fillerType ?_result .
+            }
+            WHERE {
+    $this a effortless-ntwf:Roles .
+    OPTIONAL { $this effortless-ntwf:filledByAIAgent ?filled_by_ai_agent . }
+    OPTIONAL { $this effortless-ntwf:filledByAutomatedPipeline ?filled_by_automated_pipeline . }
+    OPTIONAL { $this effortless-ntwf:filledByHumanAgent ?filled_by_human_agent . }
+                BIND(IF(COALESCE((!((!BOUND(?filled_by_human_agent) || STR(?filled_by_human_agent) = ""))), false), "HumanAgent", IF(COALESCE((!((!BOUND(?filled_by_ai_agent) || STR(?filled_by_ai_agent) = ""))), false), "AIAgent", IF(COALESCE((!((!BOUND(?filled_by_automated_pipeline) || STR(?filled_by_automated_pipeline) = ""))), false), "AutomatedPipeline", ""))) AS ?_result)
+            }
+        """ ;
+    ] ;
+    sh:rule [
+        a sh:SPARQLRule ;
+        rdfs:label "rule_Roles_FillsApprovalGate" ;
+        sh:order 1 ;
+        sh:prefixes effortless-ntwf: ;
+        sh:construct """
+            PREFIX effortless-ntwf: <https://w3id.org/effortless-ntwf#>
+            PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+            CONSTRUCT {
+                $this effortless-ntwf:fillsApprovalGate ?_result .
+            }
+            WHERE {
+    $this a effortless-ntwf:Roles .
+                OPTIONAL {
+                    SELECT $this (COUNT(DISTINCT ?child) AS ?_agg3) WHERE {
+                    $this a effortless-ntwf:Roles .
+                    ?child a effortless-ntwf:WorkflowSteps .
+                    ?child effortless-ntwf:assignedRole $this .
+                    OPTIONAL { ?child effortless-ntwf:isApprovalGate ?c2 . }
+                    FILTER(BOUND(?c2) && ?c2 = true)
+                    } GROUP BY $this
+                }
+                BIND(COALESCE(?_agg3, 0) AS ?_result)
+            }
+        """ ;
+    ] ;
+    sh:rule [
+        a sh:SPARQLRule ;
+        rdfs:label "rule_Roles_EscalationViolation" ;
+        sh:order 2 ;
+        sh:prefixes effortless-ntwf: ;
+        sh:construct """
+            PREFIX effortless-ntwf: <https://w3id.org/effortless-ntwf#>
+            PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+            CONSTRUCT {
+                $this effortless-ntwf:escalationViolation ?_result .
+            }
+            WHERE {
+    $this a effortless-ntwf:Roles .
+    OPTIONAL { $this effortless-ntwf:delegatesTo ?delegates_to . }
+    OPTIONAL { $this effortless-ntwf:fillsApprovalGate ?fills_approval_gate . }
+                BIND(((?fills_approval_gate > 0) && (!BOUND(?delegates_to) || STR(?delegates_to) = "")) AS ?_result)
+            }
+        """ ;
+    ] .
+
+# === Shape with rules for ScenarioCQEffects ===
+effortless-ntwf:ScenarioCQEffectsShape a sh:NodeShape ;
+    sh:targetClass effortless-ntwf:ScenarioCQEffects ;
+    sh:rule [
+        a sh:SPARQLRule ;
+        rdfs:label "rule_ScenarioCQEffects_RelativePath" ;
+        sh:order 0 ;
+        sh:prefixes effortless-ntwf: ;
+        sh:construct """
+            PREFIX effortless-ntwf: <https://w3id.org/effortless-ntwf#>
+            PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+            CONSTRUCT {
+                $this effortless-ntwf:relativePath ?_result .
+            }
+            WHERE {
+    $this a effortless-ntwf:ScenarioCQEffects .
+    OPTIONAL { $this effortless-ntwf:scenarioCQEffectId ?scenario_cq_effect_id . }
+                BIND(CONCAT("scenario-cq-effects/", COALESCE(IF(isIRI(?scenario_cq_effect_id), REPLACE(STR(?scenario_cq_effect_id), "^.*[#/]", ""), IF(DATATYPE(?scenario_cq_effect_id) = xsd:dateTime, CONCAT(SUBSTR(STR(?scenario_cq_effect_id), 1, 10), " ", SUBSTR(STR(?scenario_cq_effect_id), 12, 8), IF(TZ(?scenario_cq_effect_id) = "Z", "+00", IF(STRENDS(TZ(?scenario_cq_effect_id), ":00"), SUBSTR(TZ(?scenario_cq_effect_id), 1, 3), TZ(?scenario_cq_effect_id)))), STR(?scenario_cq_effect_id))), "")) AS ?_result)
+            }
+        """ ;
+    ] ;
+    sh:rule [
+        a sh:SPARQLRule ;
+        rdfs:label "rule_ScenarioCQEffects_Iri" ;
+        sh:order 1 ;
+        sh:prefixes effortless-ntwf: ;
+        sh:construct """
+            PREFIX effortless-ntwf: <https://w3id.org/effortless-ntwf#>
+            PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+            CONSTRUCT {
+                $this effortless-ntwf:iri ?_result .
+            }
+            WHERE {
+    $this a effortless-ntwf:ScenarioCQEffects .
+    OPTIONAL { $this effortless-ntwf:relativePath ?relative_path . }
+                BIND(REPLACE(?relative_path, "/", "-") AS ?_result)
+            }
+        """ ;
+    ] ;
+    sh:rule [
+        a sh:SPARQLRule ;
+        rdfs:label "rule_ScenarioCQEffects_Name" ;
+        sh:order 0 ;
+        sh:prefixes effortless-ntwf: ;
+        sh:construct """
+            PREFIX effortless-ntwf: <https://w3id.org/effortless-ntwf#>
+            PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+            CONSTRUCT {
+                $this effortless-ntwf:name ?_result .
+            }
+            WHERE {
+    $this a effortless-ntwf:ScenarioCQEffects .
+    OPTIONAL { $this effortless-ntwf:scenarioCQEffectId ?scenario_cq_effect_id . }
+                BIND(REPLACE(LCASE(?scenario_cq_effect_id), " ", "-") AS ?_result)
+            }
+        """ ;
+    ] .
+
+# === Shape with rules for Scenarios ===
+effortless-ntwf:ScenariosShape a sh:NodeShape ;
+    sh:targetClass effortless-ntwf:Scenarios ;
+    sh:rule [
+        a sh:SPARQLRule ;
+        rdfs:label "rule_Scenarios_RelativePath" ;
+        sh:order 0 ;
+        sh:prefixes effortless-ntwf: ;
+        sh:construct """
+            PREFIX effortless-ntwf: <https://w3id.org/effortless-ntwf#>
+            PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+            CONSTRUCT {
+                $this effortless-ntwf:relativePath ?_result .
+            }
+            WHERE {
+    $this a effortless-ntwf:Scenarios .
+    OPTIONAL { $this effortless-ntwf:scenarioId ?scenario_id . }
+                BIND(CONCAT("scenarios/", COALESCE(IF(isIRI(?scenario_id), REPLACE(STR(?scenario_id), "^.*[#/]", ""), IF(DATATYPE(?scenario_id) = xsd:dateTime, CONCAT(SUBSTR(STR(?scenario_id), 1, 10), " ", SUBSTR(STR(?scenario_id), 12, 8), IF(TZ(?scenario_id) = "Z", "+00", IF(STRENDS(TZ(?scenario_id), ":00"), SUBSTR(TZ(?scenario_id), 1, 3), TZ(?scenario_id)))), STR(?scenario_id))), "")) AS ?_result)
+            }
+        """ ;
+    ] ;
+    sh:rule [
+        a sh:SPARQLRule ;
+        rdfs:label "rule_Scenarios_Iri" ;
+        sh:order 1 ;
+        sh:prefixes effortless-ntwf: ;
+        sh:construct """
+            PREFIX effortless-ntwf: <https://w3id.org/effortless-ntwf#>
+            PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+            CONSTRUCT {
+                $this effortless-ntwf:iri ?_result .
+            }
+            WHERE {
+    $this a effortless-ntwf:Scenarios .
+    OPTIONAL { $this effortless-ntwf:relativePath ?relative_path . }
+                BIND(REPLACE(?relative_path, "/", "-") AS ?_result)
+            }
+        """ ;
+    ] ;
+    sh:rule [
+        a sh:SPARQLRule ;
+        rdfs:label "rule_Scenarios_Name" ;
+        sh:order 0 ;
+        sh:prefixes effortless-ntwf: ;
+        sh:construct """
+            PREFIX effortless-ntwf: <https://w3id.org/effortless-ntwf#>
+            PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+            CONSTRUCT {
+                $this effortless-ntwf:name ?_result .
+            }
+            WHERE {
+    $this a effortless-ntwf:Scenarios .
+    OPTIONAL { $this effortless-ntwf:label ?label . }
+                BIND(REPLACE(LCASE(?label), " ", "-") AS ?_result)
+            }
+        """ ;
+    ] .
+
+# === Shape with rules for StepPrecedence ===
+effortless-ntwf:StepPrecedenceShape a sh:NodeShape ;
+    sh:targetClass effortless-ntwf:StepPrecedence ;
+    sh:rule [
+        a sh:SPARQLRule ;
+        rdfs:label "rule_StepPrecedence_ParentPath" ;
+        sh:order 3 ;
+        sh:prefixes effortless-ntwf: ;
+        sh:construct """
+            PREFIX effortless-ntwf: <https://w3id.org/effortless-ntwf#>
+            PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+            CONSTRUCT {
+                $this effortless-ntwf:parentPath ?_result .
+            }
+            WHERE {
+    $this a effortless-ntwf:StepPrecedence .
+                OPTIONAL { $this effortless-ntwf:fromStep ?j0 . }
+                OPTIONAL { ?j1 a effortless-ntwf:WorkflowSteps ; effortless-ntwf:workflowStepId ?j2 ; effortless-ntwf:relativePath ?j3 . FILTER(REPLACE(STR(?j2), "^.*[#/]", "") = REPLACE(STR(?j0), "^.*[#/]", "")) }
+                BIND(?j3 AS ?_result)
+            }
+        """ ;
+    ] ;
+    sh:rule [
+        a sh:SPARQLRule ;
+        rdfs:label "rule_StepPrecedence_RelativePath" ;
+        sh:order 4 ;
+        sh:prefixes effortless-ntwf: ;
+        sh:construct """
+            PREFIX effortless-ntwf: <https://w3id.org/effortless-ntwf#>
+            PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+            CONSTRUCT {
+                $this effortless-ntwf:relativePath ?_result .
+            }
+            WHERE {
+    $this a effortless-ntwf:StepPrecedence .
+    OPTIONAL { $this effortless-ntwf:parentPath ?parent_path . }
+    OPTIONAL { $this effortless-ntwf:stepPrecedenceId ?step_precedence_id . }
+                BIND(CONCAT(COALESCE(IF(isIRI(?parent_path), REPLACE(STR(?parent_path), "^.*[#/]", ""), IF(DATATYPE(?parent_path) = xsd:dateTime, CONCAT(SUBSTR(STR(?parent_path), 1, 10), " ", SUBSTR(STR(?parent_path), 12, 8), IF(TZ(?parent_path) = "Z", "+00", IF(STRENDS(TZ(?parent_path), ":00"), SUBSTR(TZ(?parent_path), 1, 3), TZ(?parent_path)))), STR(?parent_path))), ""), "/precedence/", COALESCE(IF(isIRI(?step_precedence_id), REPLACE(STR(?step_precedence_id), "^.*[#/]", ""), IF(DATATYPE(?step_precedence_id) = xsd:dateTime, CONCAT(SUBSTR(STR(?step_precedence_id), 1, 10), " ", SUBSTR(STR(?step_precedence_id), 12, 8), IF(TZ(?step_precedence_id) = "Z", "+00", IF(STRENDS(TZ(?step_precedence_id), ":00"), SUBSTR(TZ(?step_precedence_id), 1, 3), TZ(?step_precedence_id)))), STR(?step_precedence_id))), "")) AS ?_result)
+            }
+        """ ;
+    ] ;
+    sh:rule [
+        a sh:SPARQLRule ;
+        rdfs:label "rule_StepPrecedence_Iri" ;
+        sh:order 5 ;
+        sh:prefixes effortless-ntwf: ;
+        sh:construct """
+            PREFIX effortless-ntwf: <https://w3id.org/effortless-ntwf#>
+            PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+            CONSTRUCT {
+                $this effortless-ntwf:iri ?_result .
+            }
+            WHERE {
+    $this a effortless-ntwf:StepPrecedence .
+    OPTIONAL { $this effortless-ntwf:relativePath ?relative_path . }
+                BIND(REPLACE(?relative_path, "/", "-") AS ?_result)
+            }
+        """ ;
+    ] ;
+    sh:rule [
+        a sh:SPARQLRule ;
+        rdfs:label "rule_StepPrecedence_Name" ;
+        sh:order 0 ;
+        sh:prefixes effortless-ntwf: ;
+        sh:construct """
+            PREFIX effortless-ntwf: <https://w3id.org/effortless-ntwf#>
+            PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+            CONSTRUCT {
+                $this effortless-ntwf:name ?_result .
+            }
+            WHERE {
+    $this a effortless-ntwf:StepPrecedence .
+    OPTIONAL { $this effortless-ntwf:fromStep ?from_step . }
+    OPTIONAL { $this effortless-ntwf:toStep ?to_step . }
+                BIND(CONCAT(COALESCE(IF(isIRI(?from_step), REPLACE(STR(?from_step), "^.*[#/]", ""), IF(DATATYPE(?from_step) = xsd:dateTime, CONCAT(SUBSTR(STR(?from_step), 1, 10), " ", SUBSTR(STR(?from_step), 12, 8), IF(TZ(?from_step) = "Z", "+00", IF(STRENDS(TZ(?from_step), ":00"), SUBSTR(TZ(?from_step), 1, 3), TZ(?from_step)))), STR(?from_step))), ""), " -> ", COALESCE(IF(isIRI(?to_step), REPLACE(STR(?to_step), "^.*[#/]", ""), IF(DATATYPE(?to_step) = xsd:dateTime, CONCAT(SUBSTR(STR(?to_step), 1, 10), " ", SUBSTR(STR(?to_step), 12, 8), IF(TZ(?to_step) = "Z", "+00", IF(STRENDS(TZ(?to_step), ":00"), SUBSTR(TZ(?to_step), 1, 3), TZ(?to_step)))), STR(?to_step))), "")) AS ?_result)
+            }
+        """ ;
+    ] .
+
+# === Shape with rules for VocabularyReconciliations ===
+effortless-ntwf:VocabularyReconciliationsShape a sh:NodeShape ;
+    sh:targetClass effortless-ntwf:VocabularyReconciliations ;
+    sh:rule [
+        a sh:SPARQLRule ;
+        rdfs:label "rule_VocabularyReconciliations_RelativePath" ;
+        sh:order 0 ;
+        sh:prefixes effortless-ntwf: ;
+        sh:construct """
+            PREFIX effortless-ntwf: <https://w3id.org/effortless-ntwf#>
+            PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+            CONSTRUCT {
+                $this effortless-ntwf:relativePath ?_result .
+            }
+            WHERE {
+    $this a effortless-ntwf:VocabularyReconciliations .
+    OPTIONAL { $this effortless-ntwf:reconciliationId ?reconciliation_id . }
+                BIND(CONCAT("reconciliations/", COALESCE(IF(isIRI(?reconciliation_id), REPLACE(STR(?reconciliation_id), "^.*[#/]", ""), IF(DATATYPE(?reconciliation_id) = xsd:dateTime, CONCAT(SUBSTR(STR(?reconciliation_id), 1, 10), " ", SUBSTR(STR(?reconciliation_id), 12, 8), IF(TZ(?reconciliation_id) = "Z", "+00", IF(STRENDS(TZ(?reconciliation_id), ":00"), SUBSTR(TZ(?reconciliation_id), 1, 3), TZ(?reconciliation_id)))), STR(?reconciliation_id))), "")) AS ?_result)
+            }
+        """ ;
+    ] ;
+    sh:rule [
+        a sh:SPARQLRule ;
+        rdfs:label "rule_VocabularyReconciliations_Iri" ;
+        sh:order 1 ;
+        sh:prefixes effortless-ntwf: ;
+        sh:construct """
+            PREFIX effortless-ntwf: <https://w3id.org/effortless-ntwf#>
+            PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+            CONSTRUCT {
+                $this effortless-ntwf:iri ?_result .
+            }
+            WHERE {
+    $this a effortless-ntwf:VocabularyReconciliations .
+    OPTIONAL { $this effortless-ntwf:relativePath ?relative_path . }
+                BIND(REPLACE(?relative_path, "/", "-") AS ?_result)
+            }
+        """ ;
+    ] ;
+    sh:rule [
+        a sh:SPARQLRule ;
+        rdfs:label "rule_VocabularyReconciliations_Name" ;
+        sh:order 0 ;
+        sh:prefixes effortless-ntwf: ;
+        sh:construct """
+            PREFIX effortless-ntwf: <https://w3id.org/effortless-ntwf#>
+            PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+            CONSTRUCT {
+                $this effortless-ntwf:name ?_result .
+            }
+            WHERE {
+    $this a effortless-ntwf:VocabularyReconciliations .
+    OPTIONAL { $this effortless-ntwf:deprecatedTerm ?deprecated_term . }
+    OPTIONAL { $this effortless-ntwf:replacementTerm ?replacement_term . }
+                BIND(CONCAT(COALESCE(IF(isIRI(?deprecated_term), REPLACE(STR(?deprecated_term), "^.*[#/]", ""), IF(DATATYPE(?deprecated_term) = xsd:dateTime, CONCAT(SUBSTR(STR(?deprecated_term), 1, 10), " ", SUBSTR(STR(?deprecated_term), 12, 8), IF(TZ(?deprecated_term) = "Z", "+00", IF(STRENDS(TZ(?deprecated_term), ":00"), SUBSTR(TZ(?deprecated_term), 1, 3), TZ(?deprecated_term)))), STR(?deprecated_term))), ""), " owl:sameAs ", COALESCE(IF(isIRI(?replacement_term), REPLACE(STR(?replacement_term), "^.*[#/]", ""), IF(DATATYPE(?replacement_term) = xsd:dateTime, CONCAT(SUBSTR(STR(?replacement_term), 1, 10), " ", SUBSTR(STR(?replacement_term), 12, 8), IF(TZ(?replacement_term) = "Z", "+00", IF(STRENDS(TZ(?replacement_term), ":00"), SUBSTR(TZ(?replacement_term), 1, 3), TZ(?replacement_term)))), STR(?replacement_term))), "")) AS ?_result)
+            }
+        """ ;
+    ] .
+
+# === Shape with rules for WorkflowArtifacts ===
+effortless-ntwf:WorkflowArtifactsShape a sh:NodeShape ;
+    sh:targetClass effortless-ntwf:WorkflowArtifacts ;
+    sh:rule [
+        a sh:SPARQLRule ;
+        rdfs:label "rule_WorkflowArtifacts_ParentPath" ;
+        sh:order 3 ;
+        sh:prefixes effortless-ntwf: ;
+        sh:construct """
+            PREFIX effortless-ntwf: <https://w3id.org/effortless-ntwf#>
+            PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+            CONSTRUCT {
+                $this effortless-ntwf:parentPath ?_result .
+            }
+            WHERE {
+    $this a effortless-ntwf:WorkflowArtifacts .
+                OPTIONAL { $this effortless-ntwf:producedByStep ?j0 . }
+                OPTIONAL { ?j1 a effortless-ntwf:WorkflowSteps ; effortless-ntwf:workflowStepId ?j2 ; effortless-ntwf:relativePath ?j3 . FILTER(REPLACE(STR(?j2), "^.*[#/]", "") = REPLACE(STR(?j0), "^.*[#/]", "")) }
+                BIND(?j3 AS ?_result)
+            }
+        """ ;
+    ] ;
+    sh:rule [
+        a sh:SPARQLRule ;
+        rdfs:label "rule_WorkflowArtifacts_RelativePath" ;
+        sh:order 4 ;
+        sh:prefixes effortless-ntwf: ;
+        sh:construct """
+            PREFIX effortless-ntwf: <https://w3id.org/effortless-ntwf#>
+            PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+            CONSTRUCT {
+                $this effortless-ntwf:relativePath ?_result .
+            }
+            WHERE {
+    $this a effortless-ntwf:WorkflowArtifacts .
+    OPTIONAL { $this effortless-ntwf:artifactId ?artifact_id . }
+    OPTIONAL { $this effortless-ntwf:parentPath ?parent_path . }
+                BIND(CONCAT(COALESCE(IF(isIRI(?parent_path), REPLACE(STR(?parent_path), "^.*[#/]", ""), IF(DATATYPE(?parent_path) = xsd:dateTime, CONCAT(SUBSTR(STR(?parent_path), 1, 10), " ", SUBSTR(STR(?parent_path), 12, 8), IF(TZ(?parent_path) = "Z", "+00", IF(STRENDS(TZ(?parent_path), ":00"), SUBSTR(TZ(?parent_path), 1, 3), TZ(?parent_path)))), STR(?parent_path))), ""), "/artifacts/", COALESCE(IF(isIRI(?artifact_id), REPLACE(STR(?artifact_id), "^.*[#/]", ""), IF(DATATYPE(?artifact_id) = xsd:dateTime, CONCAT(SUBSTR(STR(?artifact_id), 1, 10), " ", SUBSTR(STR(?artifact_id), 12, 8), IF(TZ(?artifact_id) = "Z", "+00", IF(STRENDS(TZ(?artifact_id), ":00"), SUBSTR(TZ(?artifact_id), 1, 3), TZ(?artifact_id)))), STR(?artifact_id))), "")) AS ?_result)
+            }
+        """ ;
+    ] ;
+    sh:rule [
+        a sh:SPARQLRule ;
+        rdfs:label "rule_WorkflowArtifacts_Iri" ;
+        sh:order 5 ;
+        sh:prefixes effortless-ntwf: ;
+        sh:construct """
+            PREFIX effortless-ntwf: <https://w3id.org/effortless-ntwf#>
+            PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+            CONSTRUCT {
+                $this effortless-ntwf:iri ?_result .
+            }
+            WHERE {
+    $this a effortless-ntwf:WorkflowArtifacts .
+    OPTIONAL { $this effortless-ntwf:relativePath ?relative_path . }
+                BIND(REPLACE(?relative_path, "/", "-") AS ?_result)
+            }
+        """ ;
+    ] ;
+    sh:rule [
+        a sh:SPARQLRule ;
+        rdfs:label "rule_WorkflowArtifacts_ProducingAgentType" ;
+        sh:order 0 ;
+        sh:prefixes effortless-ntwf: ;
+        sh:construct """
+            PREFIX effortless-ntwf: <https://w3id.org/effortless-ntwf#>
+            PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+            CONSTRUCT {
+                $this effortless-ntwf:producingAgentType ?_result .
+            }
+            WHERE {
+    $this a effortless-ntwf:WorkflowArtifacts .
+    OPTIONAL { $this effortless-ntwf:attributedToAIAgent ?attributed_to_ai_agent . }
+    OPTIONAL { $this effortless-ntwf:attributedToAutomatedPipeline ?attributed_to_automated_pipeline . }
+    OPTIONAL { $this effortless-ntwf:attributedToHumanAgent ?attributed_to_human_agent . }
+                BIND(IF(COALESCE((!((!BOUND(?attributed_to_human_agent) || STR(?attributed_to_human_agent) = ""))), false), "HumanAgent", IF(COALESCE((!((!BOUND(?attributed_to_ai_agent) || STR(?attributed_to_ai_agent) = ""))), false), "AIAgent", IF(COALESCE((!((!BOUND(?attributed_to_automated_pipeline) || STR(?attributed_to_automated_pipeline) = ""))), false), "AutomatedPipeline", ""))) AS ?_result)
+            }
+        """ ;
+    ] ;
+    sh:rule [
+        a sh:SPARQLRule ;
+        rdfs:label "rule_WorkflowArtifacts_HasDerivationParent" ;
+        sh:order 0 ;
+        sh:prefixes effortless-ntwf: ;
+        sh:construct """
+            PREFIX effortless-ntwf: <https://w3id.org/effortless-ntwf#>
+            PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+            CONSTRUCT {
+                $this effortless-ntwf:hasDerivationParent ?_result .
+            }
+            WHERE {
+    $this a effortless-ntwf:WorkflowArtifacts .
+    OPTIONAL { $this effortless-ntwf:derivedFromArtifact ?derived_from_artifact . }
+                BIND((!((!BOUND(?derived_from_artifact) || STR(?derived_from_artifact) = ""))) AS ?_result)
+            }
+        """ ;
+    ] ;
+    sh:rule [
+        a sh:SPARQLRule ;
+        rdfs:label "rule_WorkflowArtifacts_ProducedByWorkflow" ;
+        sh:order 0 ;
+        sh:prefixes effortless-ntwf: ;
+        sh:construct """
+            PREFIX effortless-ntwf: <https://w3id.org/effortless-ntwf#>
+            PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+            CONSTRUCT {
+                $this effortless-ntwf:producedByWorkflow ?_result .
+            }
+            WHERE {
+    $this a effortless-ntwf:WorkflowArtifacts .
+                OPTIONAL { $this effortless-ntwf:producedByStep ?j0 . }
+                OPTIONAL { ?j1 a effortless-ntwf:WorkflowSteps ; effortless-ntwf:workflowStepId ?j2 ; effortless-ntwf:workflow ?j3 . FILTER(REPLACE(STR(?j2), "^.*[#/]", "") = REPLACE(STR(?j0), "^.*[#/]", "")) }
+                BIND(?j3 AS ?_result)
+            }
+        """ ;
+    ] ;
+    sh:rule [
+        a sh:SPARQLRule ;
+        rdfs:label "rule_WorkflowArtifacts_HasProducingWorkflow" ;
+        sh:order 1 ;
+        sh:prefixes effortless-ntwf: ;
+        sh:construct """
+            PREFIX effortless-ntwf: <https://w3id.org/effortless-ntwf#>
+            PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+            CONSTRUCT {
+                $this effortless-ntwf:hasProducingWorkflow ?_result .
+            }
+            WHERE {
+    $this a effortless-ntwf:WorkflowArtifacts .
+    OPTIONAL { $this effortless-ntwf:producedByWorkflow ?produced_by_workflow . }
+                BIND((!((!BOUND(?produced_by_workflow) || STR(?produced_by_workflow) = ""))) AS ?_result)
+            }
+        """ ;
+    ] .
+
+# === Shape with rules for WorkflowStatusConcepts ===
+effortless-ntwf:WorkflowStatusConceptsShape a sh:NodeShape ;
+    sh:targetClass effortless-ntwf:WorkflowStatusConcepts ;
+    sh:rule [
+        a sh:SPARQLRule ;
+        rdfs:label "rule_WorkflowStatusConcepts_RelativePath" ;
+        sh:order 0 ;
+        sh:prefixes effortless-ntwf: ;
+        sh:construct """
+            PREFIX effortless-ntwf: <https://w3id.org/effortless-ntwf#>
+            PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+            CONSTRUCT {
+                $this effortless-ntwf:relativePath ?_result .
+            }
+            WHERE {
+    $this a effortless-ntwf:WorkflowStatusConcepts .
+    OPTIONAL { $this effortless-ntwf:conceptId ?concept_id . }
+                BIND(CONCAT("concepts/workflow-status/", COALESCE(IF(isIRI(?concept_id), REPLACE(STR(?concept_id), "^.*[#/]", ""), IF(DATATYPE(?concept_id) = xsd:dateTime, CONCAT(SUBSTR(STR(?concept_id), 1, 10), " ", SUBSTR(STR(?concept_id), 12, 8), IF(TZ(?concept_id) = "Z", "+00", IF(STRENDS(TZ(?concept_id), ":00"), SUBSTR(TZ(?concept_id), 1, 3), TZ(?concept_id)))), STR(?concept_id))), "")) AS ?_result)
+            }
+        """ ;
+    ] ;
+    sh:rule [
+        a sh:SPARQLRule ;
+        rdfs:label "rule_WorkflowStatusConcepts_Iri" ;
+        sh:order 1 ;
+        sh:prefixes effortless-ntwf: ;
+        sh:construct """
+            PREFIX effortless-ntwf: <https://w3id.org/effortless-ntwf#>
+            PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+            CONSTRUCT {
+                $this effortless-ntwf:iri ?_result .
+            }
+            WHERE {
+    $this a effortless-ntwf:WorkflowStatusConcepts .
+    OPTIONAL { $this effortless-ntwf:relativePath ?relative_path . }
+                BIND(REPLACE(?relative_path, "/", "-") AS ?_result)
+            }
+        """ ;
+    ] .
+
+# === Shape with rules for WorkflowSteps ===
+effortless-ntwf:WorkflowStepsShape a sh:NodeShape ;
+    sh:targetClass effortless-ntwf:WorkflowSteps ;
+    sh:rule [
+        a sh:SPARQLRule ;
+        rdfs:label "rule_WorkflowSteps_ParentPath" ;
+        sh:order 1 ;
+        sh:prefixes effortless-ntwf: ;
+        sh:construct """
+            PREFIX effortless-ntwf: <https://w3id.org/effortless-ntwf#>
+            PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+            CONSTRUCT {
+                $this effortless-ntwf:parentPath ?_result .
+            }
+            WHERE {
+    $this a effortless-ntwf:WorkflowSteps .
+                OPTIONAL { $this effortless-ntwf:workflow ?j0 . }
+                OPTIONAL { ?j1 a effortless-ntwf:Workflows ; effortless-ntwf:workflowId ?j2 ; effortless-ntwf:relativePath ?j3 . FILTER(REPLACE(STR(?j2), "^.*[#/]", "") = REPLACE(STR(?j0), "^.*[#/]", "")) }
+                BIND(?j3 AS ?_result)
+            }
+        """ ;
+    ] ;
+    sh:rule [
+        a sh:SPARQLRule ;
+        rdfs:label "rule_WorkflowSteps_RelativePath" ;
+        sh:order 2 ;
+        sh:prefixes effortless-ntwf: ;
+        sh:construct """
+            PREFIX effortless-ntwf: <https://w3id.org/effortless-ntwf#>
+            PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+            CONSTRUCT {
+                $this effortless-ntwf:relativePath ?_result .
+            }
+            WHERE {
+    $this a effortless-ntwf:WorkflowSteps .
+    OPTIONAL { $this effortless-ntwf:parentPath ?parent_path . }
+    OPTIONAL { $this effortless-ntwf:workflowStepId ?workflow_step_id . }
+                BIND(CONCAT(COALESCE(IF(isIRI(?parent_path), REPLACE(STR(?parent_path), "^.*[#/]", ""), IF(DATATYPE(?parent_path) = xsd:dateTime, CONCAT(SUBSTR(STR(?parent_path), 1, 10), " ", SUBSTR(STR(?parent_path), 12, 8), IF(TZ(?parent_path) = "Z", "+00", IF(STRENDS(TZ(?parent_path), ":00"), SUBSTR(TZ(?parent_path), 1, 3), TZ(?parent_path)))), STR(?parent_path))), ""), "/steps/", COALESCE(IF(isIRI(?workflow_step_id), REPLACE(STR(?workflow_step_id), "^.*[#/]", ""), IF(DATATYPE(?workflow_step_id) = xsd:dateTime, CONCAT(SUBSTR(STR(?workflow_step_id), 1, 10), " ", SUBSTR(STR(?workflow_step_id), 12, 8), IF(TZ(?workflow_step_id) = "Z", "+00", IF(STRENDS(TZ(?workflow_step_id), ":00"), SUBSTR(TZ(?workflow_step_id), 1, 3), TZ(?workflow_step_id)))), STR(?workflow_step_id))), "")) AS ?_result)
+            }
+        """ ;
+    ] ;
+    sh:rule [
+        a sh:SPARQLRule ;
+        rdfs:label "rule_WorkflowSteps_Iri" ;
+        sh:order 3 ;
+        sh:prefixes effortless-ntwf: ;
+        sh:construct """
+            PREFIX effortless-ntwf: <https://w3id.org/effortless-ntwf#>
+            PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+            CONSTRUCT {
+                $this effortless-ntwf:iri ?_result .
+            }
+            WHERE {
+    $this a effortless-ntwf:WorkflowSteps .
+    OPTIONAL { $this effortless-ntwf:relativePath ?relative_path . }
+                BIND(REPLACE(?relative_path, "/", "-") AS ?_result)
+            }
+        """ ;
+    ] ;
+    sh:rule [
+        a sh:SPARQLRule ;
+        rdfs:label "rule_WorkflowSteps_Name" ;
+        sh:order 0 ;
+        sh:prefixes effortless-ntwf: ;
+        sh:construct """
+            PREFIX effortless-ntwf: <https://w3id.org/effortless-ntwf#>
+            PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+            CONSTRUCT {
+                $this effortless-ntwf:name ?_result .
+            }
+            WHERE {
+    $this a effortless-ntwf:WorkflowSteps .
+    OPTIONAL { $this effortless-ntwf:displayName ?display_name . }
+                BIND(REPLACE(LCASE(?display_name), " ", "-") AS ?_result)
+            }
+        """ ;
+    ] ;
+    sh:rule [
+        a sh:SPARQLRule ;
+        rdfs:label "rule_WorkflowSteps_PrecedingStepCount" ;
+        sh:order 0 ;
+        sh:prefixes effortless-ntwf: ;
+        sh:construct """
+            PREFIX effortless-ntwf: <https://w3id.org/effortless-ntwf#>
+            PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+            CONSTRUCT {
+                $this effortless-ntwf:precedingStepCount ?_result .
+            }
+            WHERE {
+    $this a effortless-ntwf:WorkflowSteps .
+                OPTIONAL {
+                    SELECT $this (COUNT(*) AS ?_agg4) WHERE {
+                    $this a effortless-ntwf:WorkflowSteps .
+                        ?a effortless-ntwf:precedesStep+ $this .
+                    } GROUP BY $this
+                }
+                BIND(COALESCE(?_agg4, 0) AS ?_result)
+            }
+        """ ;
+    ] ;
+    sh:rule [
+        a sh:SPARQLRule ;
+        rdfs:label "rule_WorkflowSteps_InferredSequencePosition" ;
+        sh:order 1 ;
+        sh:prefixes effortless-ntwf: ;
+        sh:construct """
+            PREFIX effortless-ntwf: <https://w3id.org/effortless-ntwf#>
+            PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+            CONSTRUCT {
+                $this effortless-ntwf:inferredSequencePosition ?_result .
+            }
+            WHERE {
+    $this a effortless-ntwf:WorkflowSteps .
+    OPTIONAL { $this effortless-ntwf:precedingStepCount ?preceding_step_count . }
+                BIND(IF(isNumeric((?preceding_step_count + 1)), ROUND((?preceding_step_count + 1)), (?preceding_step_count + 1)) AS ?_result)
+            }
+        """ ;
+    ] ;
+    sh:rule [
+        a sh:SPARQLRule ;
+        rdfs:label "rule_WorkflowSteps_SequencePosition" ;
+        sh:order 2 ;
+        sh:prefixes effortless-ntwf: ;
+        sh:construct """
+            PREFIX effortless-ntwf: <https://w3id.org/effortless-ntwf#>
+            PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+            CONSTRUCT {
+                $this effortless-ntwf:sequencePosition ?_result .
+            }
+            WHERE {
+    $this a effortless-ntwf:WorkflowSteps .
+    OPTIONAL { $this effortless-ntwf:inferredSequencePosition ?inferred_sequence_position . }
+    OPTIONAL { $this effortless-ntwf:sequencePositionOverride ?sequence_position_override . }
+                BIND(IF(isNumeric(IF(COALESCE((REPLACE(COALESCE(STR(?sequence_position_override), ""), "^.*#", "") != ""), false), ?sequence_position_override, ?inferred_sequence_position)), ROUND(IF(COALESCE((REPLACE(COALESCE(STR(?sequence_position_override), ""), "^.*#", "") != ""), false), ?sequence_position_override, ?inferred_sequence_position)), IF(COALESCE((REPLACE(COALESCE(STR(?sequence_position_override), ""), "^.*#", "") != ""), false), ?sequence_position_override, ?inferred_sequence_position)) AS ?_result)
+            }
+        """ ;
+    ] ;
+    sh:rule [
+        a sh:SPARQLRule ;
+        rdfs:label "rule_WorkflowSteps_ExecutingHumanAgent" ;
+        sh:order 0 ;
+        sh:prefixes effortless-ntwf: ;
+        sh:construct """
+            PREFIX effortless-ntwf: <https://w3id.org/effortless-ntwf#>
+            PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+            CONSTRUCT {
+                $this effortless-ntwf:executingHumanAgent ?_result .
+            }
+            WHERE {
+    $this a effortless-ntwf:WorkflowSteps .
+                OPTIONAL { $this effortless-ntwf:assignedRole ?j0 . }
+                OPTIONAL { ?j1 a effortless-ntwf:Roles ; effortless-ntwf:roleId ?j2 ; effortless-ntwf:filledByHumanAgent ?j3 . FILTER(REPLACE(STR(?j2), "^.*[#/]", "") = REPLACE(STR(?j0), "^.*[#/]", "")) }
+                BIND(?j3 AS ?_result)
+            }
+        """ ;
+    ] ;
+    sh:rule [
+        a sh:SPARQLRule ;
+        rdfs:label "rule_WorkflowSteps_ExecutingAIAgent" ;
+        sh:order 0 ;
+        sh:prefixes effortless-ntwf: ;
+        sh:construct """
+            PREFIX effortless-ntwf: <https://w3id.org/effortless-ntwf#>
+            PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+            CONSTRUCT {
+                $this effortless-ntwf:executingAIAgent ?_result .
+            }
+            WHERE {
+    $this a effortless-ntwf:WorkflowSteps .
+                OPTIONAL { $this effortless-ntwf:assignedRole ?j0 . }
+                OPTIONAL { ?j1 a effortless-ntwf:Roles ; effortless-ntwf:roleId ?j2 ; effortless-ntwf:filledByAIAgent ?j3 . FILTER(REPLACE(STR(?j2), "^.*[#/]", "") = REPLACE(STR(?j0), "^.*[#/]", "")) }
+                BIND(?j3 AS ?_result)
+            }
+        """ ;
+    ] ;
+    sh:rule [
+        a sh:SPARQLRule ;
+        rdfs:label "rule_WorkflowSteps_ExecutingAutomatedPipeline" ;
+        sh:order 0 ;
+        sh:prefixes effortless-ntwf: ;
+        sh:construct """
+            PREFIX effortless-ntwf: <https://w3id.org/effortless-ntwf#>
+            PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+            CONSTRUCT {
+                $this effortless-ntwf:executingAutomatedPipeline ?_result .
+            }
+            WHERE {
+    $this a effortless-ntwf:WorkflowSteps .
+                OPTIONAL { $this effortless-ntwf:assignedRole ?j0 . }
+                OPTIONAL { ?j1 a effortless-ntwf:Roles ; effortless-ntwf:roleId ?j2 ; effortless-ntwf:filledByAutomatedPipeline ?j3 . FILTER(REPLACE(STR(?j2), "^.*[#/]", "") = REPLACE(STR(?j0), "^.*[#/]", "")) }
+                BIND(?j3 AS ?_result)
+            }
+        """ ;
+    ] ;
+    sh:rule [
+        a sh:SPARQLRule ;
+        rdfs:label "rule_WorkflowSteps_ExecutingAgentType" ;
+        sh:order 1 ;
+        sh:prefixes effortless-ntwf: ;
+        sh:construct """
+            PREFIX effortless-ntwf: <https://w3id.org/effortless-ntwf#>
+            PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+            CONSTRUCT {
+                $this effortless-ntwf:executingAgentType ?_result .
+            }
+            WHERE {
+    $this a effortless-ntwf:WorkflowSteps .
+    OPTIONAL { $this effortless-ntwf:executingAIAgent ?executing_ai_agent . }
+    OPTIONAL { $this effortless-ntwf:executingAutomatedPipeline ?executing_automated_pipeline . }
+    OPTIONAL { $this effortless-ntwf:executingHumanAgent ?executing_human_agent . }
+                BIND(IF(COALESCE((!((!BOUND(?executing_human_agent) || STR(?executing_human_agent) = ""))), false), "HumanAgent", IF(COALESCE((!((!BOUND(?executing_ai_agent) || STR(?executing_ai_agent) = ""))), false), "AIAgent", IF(COALESCE((!((!BOUND(?executing_automated_pipeline) || STR(?executing_automated_pipeline) = ""))), false), "AutomatedPipeline", ""))) AS ?_result)
+            }
+        """ ;
+    ] ;
+    sh:rule [
+        a sh:SPARQLRule ;
+        rdfs:label "rule_WorkflowSteps_IsExecutedByAI" ;
+        sh:order 1 ;
+        sh:prefixes effortless-ntwf: ;
+        sh:construct """
+            PREFIX effortless-ntwf: <https://w3id.org/effortless-ntwf#>
+            PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+            CONSTRUCT {
+                $this effortless-ntwf:isExecutedByAI ?_result .
+            }
+            WHERE {
+    $this a effortless-ntwf:WorkflowSteps .
+    OPTIONAL { $this effortless-ntwf:executingAIAgent ?executing_ai_agent . }
+                BIND((!((!BOUND(?executing_ai_agent) || STR(?executing_ai_agent) = ""))) AS ?_result)
+            }
+        """ ;
+    ] ;
+    sh:rule [
+        a sh:SPARQLRule ;
+        rdfs:label "rule_WorkflowSteps_IsExecutedByHuman" ;
+        sh:order 1 ;
+        sh:prefixes effortless-ntwf: ;
+        sh:construct """
+            PREFIX effortless-ntwf: <https://w3id.org/effortless-ntwf#>
+            PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+            CONSTRUCT {
+                $this effortless-ntwf:isExecutedByHuman ?_result .
+            }
+            WHERE {
+    $this a effortless-ntwf:WorkflowSteps .
+    OPTIONAL { $this effortless-ntwf:executingHumanAgent ?executing_human_agent . }
+                BIND((!((!BOUND(?executing_human_agent) || STR(?executing_human_agent) = ""))) AS ?_result)
+            }
+        """ ;
+    ] ;
+    sh:rule [
+        a sh:SPARQLRule ;
+        rdfs:label "rule_WorkflowSteps_IsApprovalGate" ;
+        sh:order 0 ;
+        sh:prefixes effortless-ntwf: ;
+        sh:construct """
+            PREFIX effortless-ntwf: <https://w3id.org/effortless-ntwf#>
+            PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+            CONSTRUCT {
+                $this effortless-ntwf:isApprovalGate ?_result .
+            }
+            WHERE {
+    $this a effortless-ntwf:WorkflowSteps .
+    OPTIONAL { $this effortless-ntwf:approvalGate ?approval_gate . }
+                BIND((!((!BOUND(?approval_gate) || STR(?approval_gate) = ""))) AS ?_result)
+            }
+        """ ;
+    ] ;
+    sh:rule [
+        a sh:SPARQLRule ;
+        rdfs:label "rule_WorkflowSteps_ApprovalConsistencyViolation" ;
+        sh:order 1 ;
+        sh:prefixes effortless-ntwf: ;
+        sh:construct """
+            PREFIX effortless-ntwf: <https://w3id.org/effortless-ntwf#>
+            PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+            CONSTRUCT {
+                $this effortless-ntwf:approvalConsistencyViolation ?_result .
+            }
+            WHERE {
+    $this a effortless-ntwf:WorkflowSteps .
+    OPTIONAL { $this effortless-ntwf:executingHumanAgent ?executing_human_agent . }
+    OPTIONAL { $this effortless-ntwf:requiresHumanApproval ?requires_human_approval . }
+                BIND((COALESCE(?requires_human_approval, false) && (!BOUND(?executing_human_agent) || STR(?executing_human_agent) = "")) AS ?_result)
+            }
+        """ ;
+    ] ;
+    sh:rule [
+        a sh:SPARQLRule ;
+        rdfs:label "rule_WorkflowSteps_ApprovalIsHumanFilled" ;
+        sh:order 1 ;
+        sh:prefixes effortless-ntwf: ;
+        sh:construct """
+            PREFIX effortless-ntwf: <https://w3id.org/effortless-ntwf#>
+            PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+            CONSTRUCT {
+                $this effortless-ntwf:approvalIsHumanFilled ?_result .
+            }
+            WHERE {
+    $this a effortless-ntwf:WorkflowSteps .
+    OPTIONAL { $this effortless-ntwf:executingHumanAgent ?executing_human_agent . }
+    OPTIONAL { $this effortless-ntwf:requiresHumanApproval ?requires_human_approval . }
+                BIND(IF(COALESCE(?requires_human_approval, false), (!((!BOUND(?executing_human_agent) || STR(?executing_human_agent) = ""))), true) AS ?_result)
+            }
+        """ ;
+    ] ;
+    sh:rule [
+        a sh:SPARQLRule ;
+        rdfs:label "rule_WorkflowSteps_OwningDepartment" ;
+        sh:order 0 ;
+        sh:prefixes effortless-ntwf: ;
+        sh:construct """
+            PREFIX effortless-ntwf: <https://w3id.org/effortless-ntwf#>
+            PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+            CONSTRUCT {
+                $this effortless-ntwf:owningDepartment ?_result .
+            }
+            WHERE {
+    $this a effortless-ntwf:WorkflowSteps .
+                OPTIONAL { $this effortless-ntwf:assignedRole ?j0 . }
+                OPTIONAL { ?j1 a effortless-ntwf:Roles ; effortless-ntwf:roleId ?j2 ; effortless-ntwf:ownedBy ?j3 . FILTER(REPLACE(STR(?j2), "^.*[#/]", "") = REPLACE(STR(?j0), "^.*[#/]", "")) }
+                BIND(?j3 AS ?_result)
+            }
+        """ ;
+    ] ;
+    sh:rule [
+        a sh:SPARQLRule ;
+        rdfs:label "rule_WorkflowSteps_IsLegalOwned" ;
+        sh:order 1 ;
+        sh:prefixes effortless-ntwf: ;
+        sh:construct """
+            PREFIX effortless-ntwf: <https://w3id.org/effortless-ntwf#>
+            PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+            CONSTRUCT {
+                $this effortless-ntwf:isLegalOwned ?_result .
+            }
+            WHERE {
+    $this a effortless-ntwf:WorkflowSteps .
+    OPTIONAL { $this effortless-ntwf:owningDepartment ?owning_department . }
+                BIND((REPLACE(COALESCE(STR(?owning_department), ""), "^.*#", "") = "ntwf-legal-dept") AS ?_result)
+            }
+        """ ;
+    ] ;
+    sh:rule [
+        a sh:SPARQLRule ;
+        rdfs:label "rule_WorkflowSteps_IsEngineeringOwned" ;
+        sh:order 1 ;
+        sh:prefixes effortless-ntwf: ;
+        sh:construct """
+            PREFIX effortless-ntwf: <https://w3id.org/effortless-ntwf#>
+            PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+            CONSTRUCT {
+                $this effortless-ntwf:isEngineeringOwned ?_result .
+            }
+            WHERE {
+    $this a effortless-ntwf:WorkflowSteps .
+    OPTIONAL { $this effortless-ntwf:owningDepartment ?owning_department . }
+                BIND((REPLACE(COALESCE(STR(?owning_department), ""), "^.*#", "") = "ntwf-engineering") AS ?_result)
+            }
+        """ ;
+    ] .
+
+# === Shape with rules for Workflows ===
+effortless-ntwf:WorkflowsShape a sh:NodeShape ;
+    sh:targetClass effortless-ntwf:Workflows ;
+    sh:rule [
+        a sh:SPARQLRule ;
+        rdfs:label "rule_Workflows_RelativePath" ;
+        sh:order 0 ;
+        sh:prefixes effortless-ntwf: ;
+        sh:construct """
+            PREFIX effortless-ntwf: <https://w3id.org/effortless-ntwf#>
+            PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+            CONSTRUCT {
+                $this effortless-ntwf:relativePath ?_result .
+            }
+            WHERE {
+    $this a effortless-ntwf:Workflows .
+    OPTIONAL { $this effortless-ntwf:workflowId ?workflow_id . }
+                BIND(CONCAT("workflows/", COALESCE(IF(isIRI(?workflow_id), REPLACE(STR(?workflow_id), "^.*[#/]", ""), IF(DATATYPE(?workflow_id) = xsd:dateTime, CONCAT(SUBSTR(STR(?workflow_id), 1, 10), " ", SUBSTR(STR(?workflow_id), 12, 8), IF(TZ(?workflow_id) = "Z", "+00", IF(STRENDS(TZ(?workflow_id), ":00"), SUBSTR(TZ(?workflow_id), 1, 3), TZ(?workflow_id)))), STR(?workflow_id))), "")) AS ?_result)
+            }
+        """ ;
+    ] ;
+    sh:rule [
+        a sh:SPARQLRule ;
+        rdfs:label "rule_Workflows_Iri" ;
+        sh:order 1 ;
+        sh:prefixes effortless-ntwf: ;
+        sh:construct """
+            PREFIX effortless-ntwf: <https://w3id.org/effortless-ntwf#>
+            PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+            CONSTRUCT {
+                $this effortless-ntwf:iri ?_result .
+            }
+            WHERE {
+    $this a effortless-ntwf:Workflows .
+    OPTIONAL { $this effortless-ntwf:relativePath ?relative_path . }
+                BIND(REPLACE(?relative_path, "/", "-") AS ?_result)
+            }
+        """ ;
+    ] ;
+    sh:rule [
+        a sh:SPARQLRule ;
+        rdfs:label "rule_Workflows_Name" ;
+        sh:order 0 ;
+        sh:prefixes effortless-ntwf: ;
+        sh:construct """
+            PREFIX effortless-ntwf: <https://w3id.org/effortless-ntwf#>
+            PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+            CONSTRUCT {
+                $this effortless-ntwf:name ?_result .
+            }
+            WHERE {
+    $this a effortless-ntwf:Workflows .
+    OPTIONAL { $this effortless-ntwf:displayName ?display_name . }
+                BIND(REPLACE(LCASE(?display_name), " ", "-") AS ?_result)
+            }
+        """ ;
+    ] ;
+    sh:rule [
+        a sh:SPARQLRule ;
+        rdfs:label "rule_Workflows_CountOfNonProposedSteps" ;
+        sh:order 0 ;
+        sh:prefixes effortless-ntwf: ;
+        sh:construct """
+            PREFIX effortless-ntwf: <https://w3id.org/effortless-ntwf#>
+            PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+            CONSTRUCT {
+                $this effortless-ntwf:countOfNonProposedSteps ?_result .
+            }
+            WHERE {
+    $this a effortless-ntwf:Workflows .
+                OPTIONAL {
+                    SELECT $this (COUNT(DISTINCT ?child) AS ?_agg5) WHERE {
+                    $this a effortless-ntwf:Workflows .
+                    ?child a effortless-ntwf:WorkflowSteps .
+                    ?child effortless-ntwf:workflow $this .
+                    } GROUP BY $this
+                }
+                BIND(COALESCE(?_agg5, 0) AS ?_result)
+            }
+        """ ;
+    ] ;
+    sh:rule [
+        a sh:SPARQLRule ;
+        rdfs:label "rule_Workflows_HasMoreThan1Step" ;
+        sh:order 1 ;
+        sh:prefixes effortless-ntwf: ;
+        sh:construct """
+            PREFIX effortless-ntwf: <https://w3id.org/effortless-ntwf#>
+            PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+            CONSTRUCT {
+                $this effortless-ntwf:hasMoreThan1Step ?_result .
+            }
+            WHERE {
+    $this a effortless-ntwf:Workflows .
+    OPTIONAL { $this effortless-ntwf:countOfNonProposedSteps ?count_of_non_proposed_steps . }
+                BIND((?count_of_non_proposed_steps > 1) AS ?_result)
+            }
+        """ ;
+    ] ;
+    sh:rule [
+        a sh:SPARQLRule ;
+        rdfs:label "rule_Workflows_CountAISteps" ;
+        sh:order 2 ;
+        sh:prefixes effortless-ntwf: ;
+        sh:construct """
+            PREFIX effortless-ntwf: <https://w3id.org/effortless-ntwf#>
+            PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+            CONSTRUCT {
+                $this effortless-ntwf:countAISteps ?_result .
+            }
+            WHERE {
+    $this a effortless-ntwf:Workflows .
+                OPTIONAL {
+                    SELECT $this (COUNT(DISTINCT ?child) AS ?_agg6) WHERE {
+                    $this a effortless-ntwf:Workflows .
+                    ?child a effortless-ntwf:WorkflowSteps .
+                    ?child effortless-ntwf:workflow $this .
+                    OPTIONAL { ?child effortless-ntwf:isExecutedByAI ?c2 . }
+                    FILTER(BOUND(?c2) && ?c2 = true)
+                    } GROUP BY $this
+                }
+                BIND(COALESCE(?_agg6, 0) AS ?_result)
+            }
+        """ ;
+    ] ;
+    sh:rule [
+        a sh:SPARQLRule ;
+        rdfs:label "rule_Workflows_CountHumanSteps" ;
+        sh:order 2 ;
+        sh:prefixes effortless-ntwf: ;
+        sh:construct """
+            PREFIX effortless-ntwf: <https://w3id.org/effortless-ntwf#>
+            PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+            CONSTRUCT {
+                $this effortless-ntwf:countHumanSteps ?_result .
+            }
+            WHERE {
+    $this a effortless-ntwf:Workflows .
+                OPTIONAL {
+                    SELECT $this (COUNT(DISTINCT ?child) AS ?_agg7) WHERE {
+                    $this a effortless-ntwf:Workflows .
+                    ?child a effortless-ntwf:WorkflowSteps .
+                    ?child effortless-ntwf:workflow $this .
+                    OPTIONAL { ?child effortless-ntwf:isExecutedByHuman ?c2 . }
+                    FILTER(BOUND(?c2) && ?c2 = true)
+                    } GROUP BY $this
+                }
+                BIND(COALESCE(?_agg7, 0) AS ?_result)
+            }
+        """ ;
+    ] ;
+    sh:rule [
+        a sh:SPARQLRule ;
+        rdfs:label "rule_Workflows_CountHumanRequiredSteps" ;
+        sh:order 0 ;
+        sh:prefixes effortless-ntwf: ;
+        sh:construct """
+            PREFIX effortless-ntwf: <https://w3id.org/effortless-ntwf#>
+            PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+            CONSTRUCT {
+                $this effortless-ntwf:countHumanRequiredSteps ?_result .
+            }
+            WHERE {
+    $this a effortless-ntwf:Workflows .
+                OPTIONAL {
+                    SELECT $this (COUNT(DISTINCT ?child) AS ?_agg8) WHERE {
+                    $this a effortless-ntwf:Workflows .
+                    ?child a effortless-ntwf:WorkflowSteps .
+                    ?child effortless-ntwf:workflow $this .
+                    OPTIONAL { ?child effortless-ntwf:requiresHumanApproval ?c2 . }
+                    FILTER(BOUND(?c2) && ?c2 = true)
+                    } GROUP BY $this
+                }
+                BIND(COALESCE(?_agg8, 0) AS ?_result)
+            }
+        """ ;
+    ] ;
+    sh:rule [
+        a sh:SPARQLRule ;
+        rdfs:label "rule_Workflows_CountApprovalConsistencyViolations" ;
+        sh:order 2 ;
+        sh:prefixes effortless-ntwf: ;
+        sh:construct """
+            PREFIX effortless-ntwf: <https://w3id.org/effortless-ntwf#>
+            PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+            CONSTRUCT {
+                $this effortless-ntwf:countApprovalConsistencyViolations ?_result .
+            }
+            WHERE {
+    $this a effortless-ntwf:Workflows .
+                OPTIONAL {
+                    SELECT $this (COUNT(DISTINCT ?child) AS ?_agg9) WHERE {
+                    $this a effortless-ntwf:Workflows .
+                    ?child a effortless-ntwf:WorkflowSteps .
+                    ?child effortless-ntwf:workflow $this .
+                    OPTIONAL { ?child effortless-ntwf:approvalConsistencyViolation ?c2 . }
+                    FILTER(BOUND(?c2) && ?c2 = true)
+                    } GROUP BY $this
+                }
+                BIND(COALESCE(?_agg9, 0) AS ?_result)
+            }
+        """ ;
+    ] ;
+    sh:rule [
+        a sh:SPARQLRule ;
+        rdfs:label "rule_Workflows_HasConsistencyViolation" ;
+        sh:order 3 ;
+        sh:prefixes effortless-ntwf: ;
+        sh:construct """
+            PREFIX effortless-ntwf: <https://w3id.org/effortless-ntwf#>
+            PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+            CONSTRUCT {
+                $this effortless-ntwf:hasConsistencyViolation ?_result .
+            }
+            WHERE {
+    $this a effortless-ntwf:Workflows .
+    OPTIONAL { $this effortless-ntwf:countApprovalConsistencyViolations ?count_approval_consistency_violations . }
+                BIND((?count_approval_consistency_violations > 0) AS ?_result)
+            }
+        """ ;
+    ] ;
+    sh:rule [
+        a sh:SPARQLRule ;
+        rdfs:label "rule_Workflows_HasAIAgentStep" ;
+        sh:order 3 ;
+        sh:prefixes effortless-ntwf: ;
+        sh:construct """
+            PREFIX effortless-ntwf: <https://w3id.org/effortless-ntwf#>
+            PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+            CONSTRUCT {
+                $this effortless-ntwf:hasAIAgentStep ?_result .
+            }
+            WHERE {
+    $this a effortless-ntwf:Workflows .
+    OPTIONAL { $this effortless-ntwf:countAISteps ?count_ai_steps . }
+                BIND((?count_ai_steps > 0) AS ?_result)
+            }
+        """ ;
+    ] ;
+    sh:rule [
+        a sh:SPARQLRule ;
+        rdfs:label "rule_Workflows_MonthsSinceModified" ;
+        sh:order 0 ;
+        sh:prefixes effortless-ntwf: ;
+        sh:construct """
+            PREFIX effortless-ntwf: <https://w3id.org/effortless-ntwf#>
+            PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+            CONSTRUCT {
+                $this effortless-ntwf:monthsSinceModified ?_result .
+            }
+            WHERE {
+    $this a effortless-ntwf:Workflows .
+    OPTIONAL { $this effortless-ntwf:modified ?modified . }
+                BIND(IF(isNumeric(((YEAR(NOW()) - YEAR(?modified)) * 12 + (MONTH(NOW()) - MONTH(?modified)) - IF(DAY(NOW()) < DAY(?modified), 1, 0))), ROUND(((YEAR(NOW()) - YEAR(?modified)) * 12 + (MONTH(NOW()) - MONTH(?modified)) - IF(DAY(NOW()) < DAY(?modified), 1, 0))), ((YEAR(NOW()) - YEAR(?modified)) * 12 + (MONTH(NOW()) - MONTH(?modified)) - IF(DAY(NOW()) < DAY(?modified), 1, 0))) AS ?_result)
+            }
+        """ ;
+    ] ;
+    sh:rule [
+        a sh:SPARQLRule ;
+        rdfs:label "rule_Workflows_IsStale" ;
+        sh:order 1 ;
+        sh:prefixes effortless-ntwf: ;
+        sh:construct """
+            PREFIX effortless-ntwf: <https://w3id.org/effortless-ntwf#>
+            PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+            CONSTRUCT {
+                $this effortless-ntwf:isStale ?_result .
+            }
+            WHERE {
+    $this a effortless-ntwf:Workflows .
+    OPTIONAL { $this effortless-ntwf:monthsSinceModified ?months_since_modified . }
+    OPTIONAL { $this effortless-ntwf:stalenessThresholdMonths ?staleness_threshold_months . }
+                BIND((?months_since_modified > ?staleness_threshold_months) AS ?_result)
+            }
+        """ ;
+    ] ;
+    sh:rule [
+        a sh:SPARQLRule ;
+        rdfs:label "rule_Workflows_IsStaleAndHasAIAgent" ;
+        sh:order 4 ;
+        sh:prefixes effortless-ntwf: ;
+        sh:construct """
+            PREFIX effortless-ntwf: <https://w3id.org/effortless-ntwf#>
+            PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+            CONSTRUCT {
+                $this effortless-ntwf:isStaleAndHasAIAgent ?_result .
+            }
+            WHERE {
+    $this a effortless-ntwf:Workflows .
+    OPTIONAL { $this effortless-ntwf:hasAIAgentStep ?has_ai_agent_step . }
+    OPTIONAL { $this effortless-ntwf:isStale ?is_stale . }
+                BIND((?is_stale && ?has_ai_agent_step) AS ?_result)
+            }
+        """ ;
+    ] ;
+    sh:rule [
+        a sh:SPARQLRule ;
+        rdfs:label "rule_Workflows_CountDerivationLinks" ;
+        sh:order 1 ;
+        sh:prefixes effortless-ntwf: ;
+        sh:construct """
+            PREFIX effortless-ntwf: <https://w3id.org/effortless-ntwf#>
+            PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+            CONSTRUCT {
+                $this effortless-ntwf:countDerivationLinks ?_result .
+            }
+            WHERE {
+    $this a effortless-ntwf:Workflows .
+                OPTIONAL {
+                    SELECT $this (COUNT(DISTINCT ?child) AS ?_agg10) WHERE {
+                    $this a effortless-ntwf:Workflows .
+                    ?child a effortless-ntwf:WorkflowArtifacts .
+                    $this effortless-ntwf:workflowId ?p0 .
+                    ?child effortless-ntwf:producedByWorkflow ?c0 .
+                    OPTIONAL { ?child effortless-ntwf:hasDerivationParent ?c2 . }
+                    FILTER(IF(isIRI(?p0), REPLACE(STR(?p0), "^.*[#/]", ""), STR(?p0)) != "" && IF(isIRI(?c0), REPLACE(STR(?c0), "^.*[#/]", ""), STR(?c0)) = IF(isIRI(?p0), REPLACE(STR(?p0), "^.*[#/]", ""), STR(?p0)))
+                    FILTER(BOUND(?c2) && ?c2 = true)
+                    } GROUP BY $this
+                }
+                BIND(COALESCE(?_agg10, 0) AS ?_result)
+            }
+        """ ;
+    ] ;
+    sh:rule [
+        a sh:SPARQLRule ;
+        rdfs:label "rule_Workflows_CountLegalOwnedSteps" ;
+        sh:order 2 ;
+        sh:prefixes effortless-ntwf: ;
+        sh:construct """
+            PREFIX effortless-ntwf: <https://w3id.org/effortless-ntwf#>
+            PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+            CONSTRUCT {
+                $this effortless-ntwf:countLegalOwnedSteps ?_result .
+            }
+            WHERE {
+    $this a effortless-ntwf:Workflows .
+                OPTIONAL {
+                    SELECT $this (COUNT(DISTINCT ?child) AS ?_agg11) WHERE {
+                    $this a effortless-ntwf:Workflows .
+                    ?child a effortless-ntwf:WorkflowSteps .
+                    ?child effortless-ntwf:workflow $this .
+                    OPTIONAL { ?child effortless-ntwf:isLegalOwned ?c2 . }
+                    FILTER(BOUND(?c2) && ?c2 = true)
+                    } GROUP BY $this
+                }
+                BIND(COALESCE(?_agg11, 0) AS ?_result)
+            }
+        """ ;
+    ] ;
+    sh:rule [
+        a sh:SPARQLRule ;
+        rdfs:label "rule_Workflows_CountEngineeringOwnedSteps" ;
+        sh:order 2 ;
+        sh:prefixes effortless-ntwf: ;
+        sh:construct """
+            PREFIX effortless-ntwf: <https://w3id.org/effortless-ntwf#>
+            PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+            CONSTRUCT {
+                $this effortless-ntwf:countEngineeringOwnedSteps ?_result .
+            }
+            WHERE {
+    $this a effortless-ntwf:Workflows .
+                OPTIONAL {
+                    SELECT $this (COUNT(DISTINCT ?child) AS ?_agg12) WHERE {
+                    $this a effortless-ntwf:Workflows .
+                    ?child a effortless-ntwf:WorkflowSteps .
+                    ?child effortless-ntwf:workflow $this .
+                    OPTIONAL { ?child effortless-ntwf:isEngineeringOwned ?c2 . }
+                    FILTER(BOUND(?c2) && ?c2 = true)
+                    } GROUP BY $this
+                }
+                BIND(COALESCE(?_agg12, 0) AS ?_result)
+            }
+        """ ;
+    ] ;
+    sh:rule [
+        a sh:SPARQLRule ;
+        rdfs:label "rule_Workflows_InvolvesEngineeringAndLegal" ;
+        sh:order 3 ;
+        sh:prefixes effortless-ntwf: ;
+        sh:construct """
+            PREFIX effortless-ntwf: <https://w3id.org/effortless-ntwf#>
+            PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+            CONSTRUCT {
+                $this effortless-ntwf:involvesEngineeringAndLegal ?_result .
+            }
+            WHERE {
+    $this a effortless-ntwf:Workflows .
+    OPTIONAL { $this effortless-ntwf:countEngineeringOwnedSteps ?count_engineering_owned_steps . }
+    OPTIONAL { $this effortless-ntwf:countLegalOwnedSteps ?count_legal_owned_steps . }
+                BIND(((?count_engineering_owned_steps > 0) && (?count_legal_owned_steps > 0)) AS ?_result)
+            }
+        """ ;
+    ] ;
+    sh:rule [
+        a sh:SPARQLRule ;
+        rdfs:label "rule_Workflows_CountInferredPrecedencePairs" ;
+        sh:order 0 ;
+        sh:prefixes effortless-ntwf: ;
+        sh:construct """
+            PREFIX effortless-ntwf: <https://w3id.org/effortless-ntwf#>
+            PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+            CONSTRUCT {
+                $this effortless-ntwf:countInferredPrecedencePairs ?_result .
+            }
+            WHERE {
+    $this a effortless-ntwf:Workflows .
+                OPTIONAL {
+                    SELECT $this (COUNT(*) AS ?_agg13) WHERE {
+                        ?a effortless-ntwf:precedesStep+ ?b .
+                        FILTER(NOT EXISTS { ?e a effortless-ntwf:StepPrecedence ; effortless-ntwf:fromStep ?a ; effortless-ntwf:toStep ?b . })
+                    } GROUP BY $this
+                }
+                BIND(COALESCE(?_agg13, 0) AS ?_result)
+            }
+        """ ;
+    ] ;
+    sh:rule [
+        a sh:SPARQLRule ;
+        rdfs:label "rule_Workflows_CountAssertedPrecedencePairs" ;
+        sh:order 0 ;
+        sh:prefixes effortless-ntwf: ;
+        sh:construct """
+            PREFIX effortless-ntwf: <https://w3id.org/effortless-ntwf#>
+            PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+            CONSTRUCT {
+                $this effortless-ntwf:countAssertedPrecedencePairs ?_result .
+            }
+            WHERE {
+    $this a effortless-ntwf:Workflows .
+                OPTIONAL {
+                    SELECT $this (COUNT(*) AS ?_agg14) WHERE {
+                        ?a effortless-ntwf:precedesStep+ ?b .
+                        FILTER(EXISTS { ?e a effortless-ntwf:StepPrecedence ; effortless-ntwf:fromStep ?a ; effortless-ntwf:toStep ?b . })
+                    } GROUP BY $this
+                }
+                BIND(COALESCE(?_agg14, 0) AS ?_result)
+            }
+        """ ;
+    ] ;
+    sh:rule [
+        a sh:SPARQLRule ;
+        rdfs:label "rule_Workflows_CountOfPrecedenceClosurePairs" ;
+        sh:order 1 ;
+        sh:prefixes effortless-ntwf: ;
+        sh:construct """
+            PREFIX effortless-ntwf: <https://w3id.org/effortless-ntwf#>
+            PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+            CONSTRUCT {
+                $this effortless-ntwf:countOfPrecedenceClosurePairs ?_result .
+            }
+            WHERE {
+    $this a effortless-ntwf:Workflows .
+    OPTIONAL { $this effortless-ntwf:countAssertedPrecedencePairs ?count_asserted_precedence_pairs . }
+    OPTIONAL { $this effortless-ntwf:countInferredPrecedencePairs ?count_inferred_precedence_pairs . }
+                BIND(IF(isNumeric((?count_asserted_precedence_pairs + ?count_inferred_precedence_pairs)), ROUND((?count_asserted_precedence_pairs + ?count_inferred_precedence_pairs)), (?count_asserted_precedence_pairs + ?count_inferred_precedence_pairs)) AS ?_result)
+            }
+        """ ;
+    ] ;
+    sh:rule [
+        a sh:SPARQLRule ;
+        rdfs:label "rule_Workflows_CountRolesWithBadFillerCardinality" ;
+        sh:order 2 ;
+        sh:prefixes effortless-ntwf: ;
+        sh:construct """
+            PREFIX effortless-ntwf: <https://w3id.org/effortless-ntwf#>
+            PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+            CONSTRUCT {
+                $this effortless-ntwf:countRolesWithBadFillerCardinality ?_result .
+            }
+            WHERE {
+    $this a effortless-ntwf:Workflows .
+                OPTIONAL {
+                    SELECT $this (COUNT(DISTINCT ?child) AS ?_agg15) WHERE {
+                    ?child a effortless-ntwf:Roles .
+                    OPTIONAL { ?child effortless-ntwf:hasExactlyOneFiller ?c0 . }
+                    FILTER(BOUND(?c0) && ?c0 = false)
+                    } GROUP BY $this
+                }
+                BIND(COALESCE(?_agg15, 0) AS ?_result)
+            }
+        """ ;
+    ] ;
+    sh:rule [
+        a sh:SPARQLRule ;
+        rdfs:label "rule_Workflows_CountAgentTypeChanges" ;
+        sh:order 2 ;
+        sh:prefixes effortless-ntwf: ;
+        sh:construct """
+            PREFIX effortless-ntwf: <https://w3id.org/effortless-ntwf#>
+            PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+            CONSTRUCT {
+                $this effortless-ntwf:countAgentTypeChanges ?_result .
+            }
+            WHERE {
+    $this a effortless-ntwf:Workflows .
+                OPTIONAL {
+                    SELECT $this (COUNT(DISTINCT ?child) AS ?_agg16) WHERE {
+                    ?child a effortless-ntwf:RoleAssignments .
+                    OPTIONAL { ?child effortless-ntwf:isAgentTypeChange ?c0 . }
+                    FILTER(BOUND(?c0) && ?c0 = true)
+                    } GROUP BY $this
+                }
+                BIND(COALESCE(?_agg16, 0) AS ?_result)
+            }
+        """ ;
+    ] ;
+    sh:rule [
+        a sh:SPARQLRule ;
+        rdfs:label "rule_Workflows_CountComplianceAuditChanges" ;
+        sh:order 2 ;
+        sh:prefixes effortless-ntwf: ;
+        sh:construct """
+            PREFIX effortless-ntwf: <https://w3id.org/effortless-ntwf#>
+            PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+            CONSTRUCT {
+                $this effortless-ntwf:countComplianceAuditChanges ?_result .
+            }
+            WHERE {
+    $this a effortless-ntwf:Workflows .
+                OPTIONAL {
+                    SELECT $this (COUNT(DISTINCT ?child) AS ?_agg17) WHERE {
+                    ?child a effortless-ntwf:RoleAssignments .
+                    OPTIONAL { ?child effortless-ntwf:requiresComplianceAudit ?c0 . }
+                    FILTER(BOUND(?c0) && ?c0 = true)
+                    } GROUP BY $this
+                }
+                BIND(COALESCE(?_agg17, 0) AS ?_result)
+            }
+        """ ;
+    ] ;
+    sh:rule [
+        a sh:SPARQLRule ;
+        rdfs:label "rule_Workflows_CountApprovalGateSteps" ;
+        sh:order 1 ;
+        sh:prefixes effortless-ntwf: ;
+        sh:construct """
+            PREFIX effortless-ntwf: <https://w3id.org/effortless-ntwf#>
+            PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+            CONSTRUCT {
+                $this effortless-ntwf:countApprovalGateSteps ?_result .
+            }
+            WHERE {
+    $this a effortless-ntwf:Workflows .
+                OPTIONAL {
+                    SELECT $this (COUNT(DISTINCT ?child) AS ?_agg18) WHERE {
+                    $this a effortless-ntwf:Workflows .
+                    ?child a effortless-ntwf:WorkflowSteps .
+                    ?child effortless-ntwf:workflow $this .
+                    OPTIONAL { ?child effortless-ntwf:isApprovalGate ?c2 . }
+                    FILTER(BOUND(?c2) && ?c2 = true)
+                    } GROUP BY $this
+                }
+                BIND(COALESCE(?_agg18, 0) AS ?_result)
+            }
+        """ ;
+    ] ;
+    sh:rule [
+        a sh:SPARQLRule ;
+        rdfs:label "rule_Workflows_CountGatesWithoutHumanApprover" ;
+        sh:order 3 ;
+        sh:prefixes effortless-ntwf: ;
+        sh:construct """
+            PREFIX effortless-ntwf: <https://w3id.org/effortless-ntwf#>
+            PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+            CONSTRUCT {
+                $this effortless-ntwf:countGatesWithoutHumanApprover ?_result .
+            }
+            WHERE {
+    $this a effortless-ntwf:Workflows .
+                OPTIONAL {
+                    SELECT $this (COUNT(DISTINCT ?child) AS ?_agg19) WHERE {
+                    ?child a effortless-ntwf:ApprovalGates .
+                    OPTIONAL { ?child effortless-ntwf:hasHumanApprover ?c0 . }
+                    FILTER(BOUND(?c0) && ?c0 = false)
+                    } GROUP BY $this
+                }
+                BIND(COALESCE(?_agg19, 0) AS ?_result)
+            }
+        """ ;
+    ] ;
+    sh:rule [
+        a sh:SPARQLRule ;
+        rdfs:label "rule_Workflows_CountWorkflowArtifacts" ;
+        sh:order 1 ;
+        sh:prefixes effortless-ntwf: ;
+        sh:construct """
+            PREFIX effortless-ntwf: <https://w3id.org/effortless-ntwf#>
+            PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+            CONSTRUCT {
+                $this effortless-ntwf:countWorkflowArtifacts ?_result .
+            }
+            WHERE {
+    $this a effortless-ntwf:Workflows .
+                OPTIONAL {
+                    SELECT $this (COUNT(DISTINCT ?child) AS ?_agg20) WHERE {
+                    $this a effortless-ntwf:Workflows .
+                    ?child a effortless-ntwf:WorkflowArtifacts .
+                    $this effortless-ntwf:workflowId ?p0 .
+                    ?child effortless-ntwf:producedByWorkflow ?c0 .
+                    FILTER(IF(isIRI(?p0), REPLACE(STR(?p0), "^.*[#/]", ""), STR(?p0)) != "" && IF(isIRI(?c0), REPLACE(STR(?c0), "^.*[#/]", ""), STR(?c0)) = IF(isIRI(?p0), REPLACE(STR(?p0), "^.*[#/]", ""), STR(?p0)))
+                    } GROUP BY $this
+                }
+                BIND(COALESCE(?_agg20, 0) AS ?_result)
+            }
+        """ ;
+    ] ;
+    sh:rule [
+        a sh:SPARQLRule ;
+        rdfs:label "rule_Workflows_CountRolesWithEscalationViolation" ;
+        sh:order 3 ;
+        sh:prefixes effortless-ntwf: ;
+        sh:construct """
+            PREFIX effortless-ntwf: <https://w3id.org/effortless-ntwf#>
+            PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+            CONSTRUCT {
+                $this effortless-ntwf:countRolesWithEscalationViolation ?_result .
+            }
+            WHERE {
+    $this a effortless-ntwf:Workflows .
+                OPTIONAL {
+                    SELECT $this (COUNT(DISTINCT ?child) AS ?_agg21) WHERE {
+                    ?child a effortless-ntwf:Roles .
+                    OPTIONAL { ?child effortless-ntwf:escalationViolation ?c0 . }
+                    FILTER(BOUND(?c0) && ?c0 = true)
+                    } GROUP BY $this
+                }
+                BIND(COALESCE(?_agg21, 0) AS ?_result)
+            }
+        """ ;
+    ] ;
+    sh:rule [
+        a sh:SPARQLRule ;
+        rdfs:label "rule_Workflows_CountUnconsumedDatasets" ;
+        sh:order 1 ;
+        sh:prefixes effortless-ntwf: ;
+        sh:construct """
+            PREFIX effortless-ntwf: <https://w3id.org/effortless-ntwf#>
+            PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+            CONSTRUCT {
+                $this effortless-ntwf:countUnconsumedDatasets ?_result .
+            }
+            WHERE {
+    $this a effortless-ntwf:Workflows .
+                OPTIONAL {
+                    SELECT $this (COUNT(DISTINCT ?child) AS ?_agg22) WHERE {
+                    ?child a effortless-ntwf:Datasets .
+                    OPTIONAL { ?child effortless-ntwf:isConsumed ?c0 . }
+                    FILTER(BOUND(?c0) && ?c0 = false)
+                    } GROUP BY $this
+                }
+                BIND(COALESCE(?_agg22, 0) AS ?_result)
+            }
+        """ ;
+    ] ;
+    sh:rule [
+        a sh:SPARQLRule ;
+        rdfs:label "rule_Workflows_Cq1Satisfied" ;
+        sh:order 2 ;
+        sh:prefixes effortless-ntwf: ;
+        sh:construct """
+            PREFIX effortless-ntwf: <https://w3id.org/effortless-ntwf#>
+            PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+            CONSTRUCT {
+                $this effortless-ntwf:cq1Satisfied ?_result .
+            }
+            WHERE {
+    $this a effortless-ntwf:Workflows .
+    OPTIONAL { $this effortless-ntwf:countOfNonProposedSteps ?count_of_non_proposed_steps . }
+    OPTIONAL { $this effortless-ntwf:countOfPrecedenceClosurePairs ?count_of_precedence_closure_pairs . }
+                BIND((?count_of_precedence_closure_pairs = ((?count_of_non_proposed_steps * (?count_of_non_proposed_steps - 1)) / 2)) AS ?_result)
+            }
+        """ ;
+    ] ;
+    sh:rule [
+        a sh:SPARQLRule ;
+        rdfs:label "rule_Workflows_Cq2Satisfied" ;
+        sh:order 4 ;
+        sh:prefixes effortless-ntwf: ;
+        sh:construct """
+            PREFIX effortless-ntwf: <https://w3id.org/effortless-ntwf#>
+            PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+            CONSTRUCT {
+                $this effortless-ntwf:cq2Satisfied ?_result .
+            }
+            WHERE {
+    $this a effortless-ntwf:Workflows .
+    OPTIONAL { $this effortless-ntwf:countApprovalGateSteps ?count_approval_gate_steps . }
+    OPTIONAL { $this effortless-ntwf:countGatesWithoutHumanApprover ?count_gates_without_human_approver . }
+                BIND(((?count_approval_gate_steps > 0) && (?count_gates_without_human_approver = 0)) AS ?_result)
+            }
+        """ ;
+    ] ;
+    sh:rule [
+        a sh:SPARQLRule ;
+        rdfs:label "rule_Workflows_Cq3Satisfied" ;
+        sh:order 4 ;
+        sh:prefixes effortless-ntwf: ;
+        sh:construct """
+            PREFIX effortless-ntwf: <https://w3id.org/effortless-ntwf#>
+            PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+            CONSTRUCT {
+                $this effortless-ntwf:cq3Satisfied ?_result .
+            }
+            WHERE {
+    $this a effortless-ntwf:Workflows .
+    OPTIONAL { $this effortless-ntwf:hasConsistencyViolation ?has_consistency_violation . }
+                BIND((!(?has_consistency_violation)) AS ?_result)
+            }
+        """ ;
+    ] ;
+    sh:rule [
+        a sh:SPARQLRule ;
+        rdfs:label "rule_Workflows_Cq4Satisfied" ;
+        sh:order 2 ;
+        sh:prefixes effortless-ntwf: ;
+        sh:construct """
+            PREFIX effortless-ntwf: <https://w3id.org/effortless-ntwf#>
+            PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+            CONSTRUCT {
+                $this effortless-ntwf:cq4Satisfied ?_result .
+            }
+            WHERE {
+    $this a effortless-ntwf:Workflows .
+    OPTIONAL { $this effortless-ntwf:countDerivationLinks ?count_derivation_links . }
+    OPTIONAL { $this effortless-ntwf:countWorkflowArtifacts ?count_workflow_artifacts . }
+                BIND((?count_derivation_links = (?count_workflow_artifacts - 1)) AS ?_result)
+            }
+        """ ;
+    ] ;
+    sh:rule [
+        a sh:SPARQLRule ;
+        rdfs:label "rule_Workflows_Cq5Satisfied" ;
+        sh:order 2 ;
+        sh:prefixes effortless-ntwf: ;
+        sh:construct """
+            PREFIX effortless-ntwf: <https://w3id.org/effortless-ntwf#>
+            PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+            CONSTRUCT {
+                $this effortless-ntwf:cq5Satisfied ?_result .
+            }
+            WHERE {
+    $this a effortless-ntwf:Workflows .
+    OPTIONAL { $this effortless-ntwf:isStale ?is_stale . }
+                BIND((!(?is_stale)) AS ?_result)
+            }
+        """ ;
+    ] ;
+    sh:rule [
+        a sh:SPARQLRule ;
+        rdfs:label "rule_Workflows_Cq6Satisfied" ;
+        sh:order 4 ;
+        sh:prefixes effortless-ntwf: ;
+        sh:construct """
+            PREFIX effortless-ntwf: <https://w3id.org/effortless-ntwf#>
+            PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+            CONSTRUCT {
+                $this effortless-ntwf:cq6Satisfied ?_result .
+            }
+            WHERE {
+    $this a effortless-ntwf:Workflows .
+    OPTIONAL { $this effortless-ntwf:countRolesWithEscalationViolation ?count_roles_with_escalation_violation . }
+                BIND((?count_roles_with_escalation_violation = 0) AS ?_result)
+            }
+        """ ;
+    ] ;
+    sh:rule [
+        a sh:SPARQLRule ;
+        rdfs:label "rule_Workflows_Cq7Satisfied" ;
+        sh:order 4 ;
+        sh:prefixes effortless-ntwf: ;
+        sh:construct """
+            PREFIX effortless-ntwf: <https://w3id.org/effortless-ntwf#>
+            PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+            CONSTRUCT {
+                $this effortless-ntwf:cq7Satisfied ?_result .
+            }
+            WHERE {
+    $this a effortless-ntwf:Workflows .
+    OPTIONAL { $this effortless-ntwf:involvesEngineeringAndLegal ?involves_engineering_and_legal . }
+                BIND(?involves_engineering_and_legal AS ?_result)
+            }
+        """ ;
+    ] ;
+    sh:rule [
+        a sh:SPARQLRule ;
+        rdfs:label "rule_Workflows_Cq8Satisfied" ;
+        sh:order 2 ;
+        sh:prefixes effortless-ntwf: ;
+        sh:construct """
+            PREFIX effortless-ntwf: <https://w3id.org/effortless-ntwf#>
+            PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+            CONSTRUCT {
+                $this effortless-ntwf:cq8Satisfied ?_result .
+            }
+            WHERE {
+    $this a effortless-ntwf:Workflows .
+    OPTIONAL { $this effortless-ntwf:countUnconsumedDatasets ?count_unconsumed_datasets . }
+                BIND((?count_unconsumed_datasets = 0) AS ?_result)
+            }
+        """ ;
+    ] .
+
+# === Cardinality: single-valued forward FK properties ===
+effortless-ntwf:AIAgentsCardinalityShape a sh:NodeShape ;
+    sh:targetClass effortless-ntwf:AIAgents ;
+    sh:property [ sh:path effortless-ntwf:attributedArtifacts ; sh:maxCount 1 ] ;
+    sh:property [ sh:path effortless-ntwf:roleAssignments ; sh:maxCount 1 ] ;
+    sh:property [ sh:path effortless-ntwf:roles ; sh:maxCount 1 ] .
+
+effortless-ntwf:AgentCapabilityConceptsCardinalityShape a sh:NodeShape ;
+    sh:targetClass effortless-ntwf:AgentCapabilityConcepts ;
+    sh:property [ sh:path effortless-ntwf:roles ; sh:maxCount 1 ] .
+
+effortless-ntwf:ApprovalGatesCardinalityShape a sh:NodeShape ;
+    sh:targetClass effortless-ntwf:ApprovalGates ;
+    sh:property [ sh:path effortless-ntwf:workflowStep ; sh:maxCount 1 ] .
+
+effortless-ntwf:ArtifactTypeConceptsCardinalityShape a sh:NodeShape ;
+    sh:targetClass effortless-ntwf:ArtifactTypeConcepts ;
+    sh:property [ sh:path effortless-ntwf:workflowArtifacts ; sh:maxCount 1 ] .
+
+effortless-ntwf:AutomatedPipelinesCardinalityShape a sh:NodeShape ;
+    sh:targetClass effortless-ntwf:AutomatedPipelines ;
+    sh:property [ sh:path effortless-ntwf:roleAssignments ; sh:maxCount 1 ] ;
+    sh:property [ sh:path effortless-ntwf:roles ; sh:maxCount 1 ] .
+
+effortless-ntwf:ChangeLogCardinalityShape a sh:NodeShape ;
+    sh:targetClass effortless-ntwf:ChangeLog ;
+    sh:property [ sh:path effortless-ntwf:approvedBy ; sh:maxCount 1 ] .
+
+effortless-ntwf:CompetencyQuestionsCardinalityShape a sh:NodeShape ;
+    sh:targetClass effortless-ntwf:CompetencyQuestions ;
+    sh:property [ sh:path effortless-ntwf:simulateScenario ; sh:maxCount 1 ] .
+
+effortless-ntwf:DatasetsCardinalityShape a sh:NodeShape ;
+    sh:targetClass effortless-ntwf:Datasets ;
+    sh:property [ sh:path effortless-ntwf:consumedBySteps ; sh:maxCount 1 ] .
+
+effortless-ntwf:DepartmentsCardinalityShape a sh:NodeShape ;
+    sh:targetClass effortless-ntwf:Departments ;
+    sh:property [ sh:path effortless-ntwf:roles ; sh:maxCount 1 ] .
+
+effortless-ntwf:HumanAgentsCardinalityShape a sh:NodeShape ;
+    sh:targetClass effortless-ntwf:HumanAgents ;
+    sh:property [ sh:path effortless-ntwf:roleAssignments ; sh:maxCount 1 ] ;
+    sh:property [ sh:path effortless-ntwf:roles ; sh:maxCount 1 ] .
+
+effortless-ntwf:RoleAssignmentsCardinalityShape a sh:NodeShape ;
+    sh:targetClass effortless-ntwf:RoleAssignments ;
+    sh:property [ sh:path effortless-ntwf:role ; sh:maxCount 1 ] .
+
+effortless-ntwf:RolesCardinalityShape a sh:NodeShape ;
+    sh:targetClass effortless-ntwf:Roles ;
+    sh:property [ sh:path effortless-ntwf:workflowSteps ; sh:maxCount 1 ] .
+
+effortless-ntwf:ScenarioCQEffectsCardinalityShape a sh:NodeShape ;
+    sh:targetClass effortless-ntwf:ScenarioCQEffects ;
+    sh:property [ sh:path effortless-ntwf:competencyQuestion ; sh:maxCount 1 ] ;
+    sh:property [ sh:path effortless-ntwf:scenario ; sh:maxCount 1 ] .
+
+effortless-ntwf:StepPrecedenceCardinalityShape a sh:NodeShape ;
+    sh:targetClass effortless-ntwf:StepPrecedence ;
+    sh:property [ sh:path effortless-ntwf:fromStep ; sh:maxCount 1 ] ;
+    sh:property [ sh:path effortless-ntwf:toStep ; sh:maxCount 1 ] .
+
+effortless-ntwf:WorkflowArtifactsCardinalityShape a sh:NodeShape ;
+    sh:targetClass effortless-ntwf:WorkflowArtifacts ;
+    sh:property [ sh:path effortless-ntwf:attributedToAutomatedPipeline ; sh:maxCount 1 ] ;
+    sh:property [ sh:path effortless-ntwf:attributedToHumanAgent ; sh:maxCount 1 ] ;
+    sh:property [ sh:path effortless-ntwf:producedByStep ; sh:maxCount 1 ] ;
+    sh:property [ sh:path effortless-ntwf:requiredBySteps ; sh:maxCount 1 ] .
+
+effortless-ntwf:WorkflowStatusConceptsCardinalityShape a sh:NodeShape ;
+    sh:targetClass effortless-ntwf:WorkflowStatusConcepts ;
+    sh:property [ sh:path effortless-ntwf:workflows ; sh:maxCount 1 ] .
+
+effortless-ntwf:WorkflowStepsCardinalityShape a sh:NodeShape ;
+    sh:targetClass effortless-ntwf:WorkflowSteps ;
+    sh:property [ sh:path effortless-ntwf:workflow ; sh:maxCount 1 ] .
+
+# Generated 135 SHACL rules

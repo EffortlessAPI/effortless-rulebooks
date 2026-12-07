@@ -5,27 +5,27 @@ effortless-typescript: Starting test...
 effortless-typescript: Installing the compiler...
 effortless-typescript: Compiling...
 effortless-typescript: Running...
-TypeScript substrate: dataset settled after 4 passes
+TypeScript substrate: dataset settled after 1 passes
   -> disjoint_checks: 42 records
   -> engines: 3 records
-  -> firing_kinds: 8 records
+  -> firing_kinds: 9 records
   -> firings: 717 records
   -> graphs: 1 records
   -> layout_slots: 8 records
   -> node_layouts: 26 records
-  -> page_texts: 314 records
+  -> page_texts: 320 records
   -> portrait_aliases: 32 records
   -> portraits: 13 records
   -> properties: 11 records
   -> property_axioms: 5 records
   -> rulebook_tools: 25 records
-  -> rules: 7 records
+  -> rules: 8 records
   -> scenario_fact_changes: 6 records
-  -> scenario_rule_settings: 14 records
+  -> scenario_rule_settings: 16 records
   -> scenarios: 7 records
   -> statements: 312 records
   -> things: 9 records
   -> vocabularies: 4 records
-  -> vocabulary_links: 18 records
-TypeScript substrate: wrote 1582 records across 21 tables to /Users/eejai42/development/effortless-rulebooks/rulebook-examples/talismans-southpark-ontology/testing/effortless-typescript/test-answers
+  -> vocabulary_links: 17 records
+TypeScript substrate: wrote 1591 records across 21 tables to /Users/eejai42/development/effortless-rulebooks/rulebook-examples/talismans-southpark-ontology/testing/effortless-typescript/test-answers
 
