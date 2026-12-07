@@ -216,6 +216,13 @@ project build, restart; the published site then needs a stage publish (productio
   app. What is left in that file to cut: 17 `prov:wasDerivedFrom` (check what tab 4's "where each came from" reads
   before removing), the `Individuals_IsBigSchool` / `AttendsBigSchool` helper properties with their formula notes,
   and the rows not in the current model (step 2).
+- 2026-12-07: landed. `rulebook-to-ontology` v2026.12.07.1546 published; the town's `ERBFields` has `Include`
+  (TRUE on its 10 rows); the town's OWL is 250 lines and its shapes 102 (were 950 and 583). town-ontology,
+  two-rulebooks, town-page, owl, office, linkml, readme, platform-copies and `testing/ontology/*` pass.
+  `ontology-to-rulebook` still pins rulebook-to-ontology v2026.12.03.2334 (the publish said BEHIND): publishing it
+  with the new address needs the owner's yes.
+- A test rewrites `effortless-typescript/dist/erb_sdk.js` (seen twice after the app tests; restored with
+  `git checkout`). Not found yet which one: look at `git status` after running tests.
 - Still open in step 1: rounds (above) and the fixed portrait crop. Steps 2 to 5 are untouched.
 
 ## Things to know before starting
