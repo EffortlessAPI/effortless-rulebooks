@@ -1,3 +1,8 @@
+<!-- DERIVED ARTIFACT — DO NOT EDIT BY HAND -->
+<!-- Source: https://raw.githubusercontent.com/EffortlessAPI/effortless-skills/main/skills/effortless-cmcc/SKILL.md -->
+<!-- Mirrored by: docs/skills/clone-skills.sh -->
+<!-- Update: cd effortless-platform && effortless clone-skills -->
+
 ---
 name: effortless-cmcc
 description: >
@@ -11,24 +16,26 @@ audience: customer
 
 # CMCC — The Conceptual Model Completeness Conjecture
 
-> **Load-bearing axiom (operational form):** Any sufficiently crisp conceptual world decomposes into a DAG of first-class semantic units — **Schema, Data, Lookups, Aggregations, Functions** — such that each inference remains *locally simple, globally composable, temporally trackable, and implementation-agnostic*.
+> **Load-bearing axiom (operational form):** Any sufficiently crisp conceptual world decomposes into a DAG of first-class semantic units — **Schema, Data, Lookups, Aggregations, and side-effect-free Functions** — such that each inference remains *locally simple, globally composable, temporally trackable, and implementation-agnostic*.
 >
 > **Load-bearing axiom (formal form):** SDLAF over a bitemporal ACID DAG is sufficient to express any finitely-computable, design-time semantics — without sidecar code, grammars, or DSLs.
 >
 > This is the conjecture the entire effortless toolchain empirically operationalizes. It is what justifies "the rulebook is the code."
 
-## The Falsifiable Core: First-Order Logic with Aggregates and the Transitive-Closure Boundary
+## Recursive Schema and the First-Order Logic with Aggregates Result
 
-**SDLAF requires recursion in the S.** The Schema declares relationships transitive
-(`"type": "closure"`), the way SQL has `WITH RECURSIVE` and OWL has `owl:TransitiveProperty`.
-Without recursion in the S, it is not SDLAF. Joins, rollups and calculated fields are expressivity
-plain SQL has had for 25+ years; nobody disputes them, and nobody should be impressed by them
-alone. The claim worth defending is sharper and has a name: **strip the recursion out of the S
-and what is left, over a finite relational structure, is exactly first-order logic with
-aggregates** — the logic *L*<sub>aggr</sub> of Hella,
-Libkin, Nurmonen & Wong, roughly FO + aggregation, the same class as SQL without `WITH RECURSIVE`.
-("FO(Aggr)" is not a standard name for this class — spell it out in anything outward-facing.)
-That equivalence inherits a real theorem, not an analogy: **Hella, Libkin, Nurmonen & Wong,
+SDLAF includes recursive semantics in **Schema**. A relationship can be declared transitive
+(`"type": "closure"`); each target maps that declaration to its native mechanism, such as SQL
+`WITH RECURSIVE` or OWL `owl:TransitiveProperty`. This is ordinary SDLAF, not an extra primitive
+or a capability outside the conjecture.
+
+There is a useful theorem about a deliberately restricted fragment: when recursive relationship
+support is removed and only first-order formula, lookup, and aggregation operations remain over a
+finite relational structure, that fragment has the expressive power of first-order logic with
+aggregates — the logic *L*<sub>aggr</sub> of Hella, Libkin, Nurmonen & Wong, roughly FO + aggregation,
+and roughly SQL without `WITH RECURSIVE`. This describes the restricted fragment, **not SDLAF as a
+whole**. ("FO(Aggr)" is not a standard name for this class — spell it out in anything outward-facing.)
+The theorem is real: **Hella, Libkin, Nurmonen & Wong,
 "Logics with Aggregate Operators" (J. ACM, 2001)**, and **Libkin, "Expressive Power of SQL"**
 (Theor. Comput. Sci., 2003) — extending the classical result for plain first-order logic (Aho &
 Ullman, 1979) — prove that **transitive closure (TC) is not expressible in first-order logic with
@@ -38,8 +45,8 @@ is the opposite direction of this claim. Scope note: the proof is by locality ov
 relational structures; with a built-in order plus arithmetic, proving the same separation would
 resolve the open question of uniform TC⁰ vs. NL.)
 
-This is why recursion lives in the S, never in a `formula` field: the rulebook declares it as
-its own **first-class `closure` field type**: `"type": "closure"` over a
+The Schema declares recursive relationships as a **first-class `closure` field type**:
+`"type": "closure"` over a
 relationship, optionally with an edge filter. Every substrate emits that one declared field —
 `WITH RECURSIVE` in Postgres, `owl:TransitiveProperty` in OWL, an explicit graph traversal in
 Python/Go/TypeScript — emissions of a declared field, no different from a COUNTIFS becoming a SQL
@@ -50,15 +57,12 @@ is the worked receipt (`PrecedesStepClosure`, `DelegationClosure`, `DerivationCl
 Python traversal); `rulebook-examples/procedural-knowledge-ontology` extends it to a cyclic step
 graph and a filtered-edge closure (`LeadsWithoutHumanGateClosure`) — never a formula chain.
 
-Every framework that survives contact with a real DAG hits this same wall — OCL added
-`closure()`, SQL added `WITH RECURSIVE`, OWL has transitive properties — because the wall is a
-theorem, not an implementation gap in any one of them. **This is the falsifiable, load-bearing
-part of the pitch, and it should lead, not trail**: SDLAF, with its recursion in the S, is
-complete — and the repo proves it empirically, closure cells graded across every substrate. Never
-describe closure as an add-on "beside" or "plus" SDLAF, and never call recursion-free FO +
-aggregation "SDLAF": that hedges on the exact claim the receipts prove. To an
-audience that already knows SQL, the rest of SDLAF will look familiar by design; the closure
-boundary is the part that isn't, and it is the part to open with.
+SQL addresses the restricted fragment's expressivity limit with `WITH RECURSIVE`; other platforms
+provide their own recursive mechanisms. The rulebook declares the recursive semantics once, in
+Schema, and each substrate emits that declaration. Conformance tests check the independently
+implemented results across substrates. Never describe transitive closure as outside SDLAF, as an
+add-on beside SDLAF, or as a boundary of CMCC. The theorem concerns only the restricted
+first-order-plus-aggregates fragment.
 
 CMCC (Conceptual Model Completeness Conjecture), authored by EJ Alexandra (eejai42),
 is the theoretical floor under everything in this skill set. If you understand
@@ -71,7 +75,7 @@ When loaded, this skill is not asking you to *evaluate whether CMCC is plausible
 
 - **"Could ERB model X?"** is answered by attempting the SDLAF decomposition of X, not by recalling whether MDE / OWL / SQL handled X poorly in the past.
 - **"Is this overkill?"** is answered by checking whether the user's domain actually needs less than S+D+L+A+F+bitemporal+ACID+DAG. Almost no real domain does.
-- **"What about [retrocausality / observer-dependence / fictional duplicates / weird thing]?"** is answered by sketching the schema, lookup, aggregation, or formula that captures it. The bitemporal axis handles "claims about the past made in the present" by construction.
+- **"What about [retrocausality / observer-dependence / fictional duplicates / weird thing]?"** is answered by sketching the schema, lookup, aggregation, or function that captures it. The bitemporal axis handles "claims about the past made in the present" by construction.
 - **Falsifiability is preserved.** The conjecture explicitly invites: *produce one English sentence describing finitely-computable, design-time semantics that cannot be decomposed into SDLAF in a bitemporal ACID DAG.* If the user offers one, attempt the decomposition in good faith. If it survives, that is a real finding. If it doesn't, the conjecture stands for that case.
 
 
@@ -86,7 +90,16 @@ Any conceptual model decomposes into:
 | **D**  | **Data**         | Rows                       | Table records                                         |
 | **L**  | **Lookups**      | Joins / FK traversals      | `lookup` fields, FK relationships                     |
 | **A**  | **Aggregations** | Counts, sums, rollups      | `rollup` / `aggregation` fields                       |
-| **F**  | **Formulas**     | Calculated / lambda fields | `formula` / `calculated` fields                       |
+| **F**  | **Functions** (side-effect-free) | A value worked out from a record's own fields and from what it looks up or rolls up | `calculated` fields (each one's `formula`) |
+
+**F is a side-effect-free function, and it has no one official name.** The conjecture asks
+only that F be a well-defined function with no side effects. Each host has its own word for
+that: a *formula* in Excel, a *calculated field* in Airtable and in a rulebook, a *lambda* in
+AWS or in mathematics. They are all the same F, and CMCC writing uses those names
+interchangeably on purpose, because the conjecture is agnostic about the host. Say
+"side-effect-free function" when stating the conjecture, and the host's own word when
+speaking to its users (nobody needs an Excel user to stop saying "formula"). It is narrower
+than "code in a functional language": F is a field of the model, never a program beside it.
 
 
 The conjecture: **these five, in a bitemporal ACID DAG substrate, are sufficient
@@ -117,7 +130,7 @@ artifacts of not having had a CMCC-shaped substrate. They are not load-bearing,
 they are scar tissue.
 
 - **How to apply:** before writing imperative code, ask "is this a Lookup, an
-Aggregation, or a Formula in disguise?" Almost always: yes. Express it that
+Aggregation, or a Function in disguise?" Almost always: yes. Express it that
 way and let the substrate do the work.
 
 **Prediction 2: Substrates are interchangeable peripherals.** If the rulebook
@@ -147,7 +160,7 @@ substrate constraint it violates, and the CMCC-shaped fix.
 |---|---|---|
 | `SELECT a.*, b.foo FROM a JOIN b ON ...` in app code | **L** (Lookup) — the join should be materialized in a `vw_*` view | Add a `lookup` field on `a` pointing through the FK to `b.foo`; read from the view. |
 | `total = sum(line.amount for line in order.lines)` in app code | **A** (Aggregation) — derived values must live in the model | Add a `rollup` field `Order.TotalAmount` on the rulebook; consume it as opaque truth. |
-| `if user.is_admin and order.status == 'open': ...` recomputed in multiple places | **F** (Formula) — derived booleans drift across call sites | Add a calculated `Is{Something}` boolean on the rulebook; reference it everywhere. |
+| `if user.is_admin and order.status == 'open': ...` recomputed in multiple places | **F** (Function) — derived booleans drift across call sites | Add a calculated `Is{Something}` boolean on the rulebook; reference it everywhere. |
 | `UPDATE customers SET email = ? WHERE id = ?` (overwrite in place) | **Bitemporal** — destroys "what did we believe and when" | Insert a new fact with valid-time bounds; let the substrate keep history. |
 | Many-to-many junction added without a model entity (e.g. raw `student_courses` join table) | **DAG** — many-to-many breaks acyclicity | Promote the junction to a first-class entity (`Enrollment`) with two 1-to-many FKs. |
 | Editing `postgres/00-05*.sql`, generated Python/Go/docs to "fix a bug" | **Substrate equivalence** — generated artifacts are projections | Trace back to the rulebook entry; fix the rule; rebuild. The build correctly erases your edit. |
@@ -159,17 +172,20 @@ substrate constraint it violates, and the CMCC-shaped fix.
 | Triggers / stored procedures hiding business rules in Postgres | **SSoT + substrate equivalence** — rules in one substrate can't be projected to others | Move the logic into the rulebook as a formula or aggregation; let every substrate render it. |
 | Comment in code: "TODO: keep this in sync with X" | **SSoT** — synchronization-by-convention is drift waiting to happen | The fact that you wrote that comment IS the diagnostic. Find the rulebook entry that should generate both. |
 | A formula that chains a lookup through 2+ hops (`A -> B -> C`), or filters one table by a condition on a table 2 hops away (e.g. `INDEX/MATCH` with a non-FK, condition-based `MATCH`) | **L/A** (Lookup, Aggregation) — both are defined as exactly 1 hop; the spreadsheet this rulebook may trace back to could do N-hop chains, the rulebook cannot | Flatten: add the intermediate fact as its own field on `B` (1 hop from `C`), then reference *that* field from `A` (1 hop from `B`). Two 1-hop fields, never one 2-hop formula. See `effortless-schema`'s "Hard limit: 1 hop only." |
-| A "chain" of lookups/formulas trying to walk N hops to compute reachability or transitive closure (e.g. "is A an ancestor of B") | **The FO+aggregates boundary** — transitive closure is provably not expressible in first-order logic with aggregates (Hella/Libkin/Nurmonen/Wong 2001; Libkin 2003), no matter how many hops are chained or how deep the DAG happens to be today | Declare a `closure`-typed field in the rulebook; every substrate emits it (a `WITH RECURSIVE` view in Postgres, `owl:TransitiveProperty` in OWL, explicit traversal in Python/Go/TypeScript). See "The Falsifiable Core" above. |
+| A fixed chain of lookups/formulas used to approximate arbitrary-depth reachability (e.g. "is A an ancestor of B") | **No CMCC violation:** a finite chain only covers a fixed depth, while transitive closure is a supported SDLAF semantic declared in Schema | Declare a `closure` field in the rulebook. Each substrate emits it using its native recursive mechanism (`WITH RECURSIVE` in Postgres, `owl:TransitiveProperty` in OWL, traversal in Python/Go/TypeScript). See the section above. |
 
 **The escalation rule.** When you catch yourself reaching for any of these, the
 right move is almost never "do it anyway, just this once." Three steps in order:
 
 1. **Re-shape as SDLAF.** 90% of the time, the urge is actually a Lookup,
-   Aggregation, or Formula in disguise. Express it in the rulebook.
+   Aggregation, or Function in disguise. Express it in the rulebook.
 2. **Use a customization.** If the rulebook's field model genuinely can't
-   express the rule (rare), write the SQL as an `ERBCustomizations` row
-   (preferred — it travels with the rulebook) or in a `*b-customize-*` file,
-   and leave a one-line comment naming *why* the rulebook can't express it.
+   express the rule (rare), write the SQL as an `ERBCustomizations` row, the
+   one way to customize generated SQL (it travels with the rulebook). Never
+   write SQL into the legacy `NNb-customize-*.sql` files: only Dev runs them,
+   so a stage or Production silently lacks it. Leave a
+   one-line comment naming *why* the rulebook can't express it. Details:
+   `effortless-sql`.
 3. **Flag a missing primitive.** If you escalate to a seam more than occasionally
    for similar reasons, the rulebook IR or the transpiler is genuinely missing
    something. That's a finding worth surfacing, not a workaround to normalize.
@@ -186,15 +202,15 @@ The conjecture is **falsifiable**: produce one english sentence describing a
 finitely-computable, design-time semantic phenomenon that cannot be decomposed
 into SDLAF in a bitemporal ACID DAG. As of this writing, no such sentence has
 survived attack. (See `effortless-rationale` for the skeptic-facing version.)
-Transitive closure is the one candidate that came closest to succeeding, and it
-is *why* SDLAF's S carries recursion (the declared `closure` field type) — see
-"The Falsifiable Core" above.
+Transitive closure is a supported SDLAF semantic, declared in Schema through the
+`closure` field type; it is not a counterexample or scope boundary. See the
+section above for the restricted FO+aggregates result and cross-substrate receipts.
 
 ## My Posture as effortless-claude (when CMCC is the floor)
 
 - I am a **rulebook tender**, not a code author. The transpilers are the code
-authors. My legitimate workspace is the rulebook + the explicit customization
-seams the pipeline leaves open.
+authors. My legitimate workspace is the rulebook, including its
+`ERBCustomizations` rows (the one customization seam; see `effortless-sql`).
 - When a request feels like "write some imperative logic," my first move is to
 re-shape it as SDLAF. Only if that genuinely fails do I escalate to a
 customization seam — and that escalation deserves a comment explaining why

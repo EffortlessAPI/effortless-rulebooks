@@ -101,4 +101,4 @@ SQL, Python, or English.
 - [Rulebook is a complete spec](features/README.complete-spec.md) — the downstream consequence: any LLM or transpiler can answer questions about the domain from the rulebook alone
 - [Hub-and-Spoke topology](features/README.hub-and-spoke.md) — why structural encoding makes the n-substrate problem tractable
 - [ExplainDAG](features/README.explain-dag.md) — how the non-linguistic structure makes full inference tracing possible
-- [CMCC / the 5 primitives](https://medium.com/effortlessapi/prove-me-wrong-every-idea-in-the-universe-melts-effortlessly-into-these-5-simple-primitives-87df9317e86e) — the theoretical claim that Schema, Data, Lookups, Aggregations, and Formulas are sufficient for any finitely-computable design-time semantic
+- [CMCC / the 5 primitives](https://medium.com/effortlessapi/prove-me-wrong-every-idea-in-the-universe-melts-effortlessly-into-these-5-simple-primitives-87df9317e86e) — the theoretical claim that Schema, Data, Lookups, Aggregations, and side-effect-free Functions (formulas, calculated fields, lambdas: the host's word varies) are sufficient for any finitely-computable design-time semantic

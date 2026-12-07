@@ -6,13 +6,9 @@
 ---
 name: effortless-loop
 description: >
-  Use whenever the user mentions "the loop", "a turn of the loop", "do a turn",
-  "rebuild the rulebook", "update the app to match the rules", or any
-  reference to the iterative ERB development cycle. This is the
-  CHANGE-RULE → REBUILD → CONSUME-VIEWS workflow that makes ERB feel effortless.
-  Load this skill on first mention so you understand what the user expects to happen.
-
-  **Scope (load gate):** Effortless projects only — project root must contain `effortless.json` AND a CLAUDE.md identifying the project as ERB methodology. Do NOT load otherwise.
+  The iterative ERB cycle CHANGE-RULE → REBUILD → CONSUME-VIEWS. Load on first mention
+  of "the loop", "do a turn", "a turn of the loop", "rebuild the rulebook", "update the
+  app to match the rules". ERB projects only.
 audience: customer
 ---
 
@@ -41,6 +37,9 @@ The loop is the iterative ERB development cycle — the **core workflow** that m
       - postgres/01-05*.sql (tables, functions, views, seed data)
       - ODXML schema
       - C#/Go/Python/etc. base classes, ORM context, sync services
+      - then: is any vw_* over 1-2 s on the mock data? That is a model problem:
+        cache the slow-changing sub-DAG at the parent (effortless-diagnostics,
+        "Slow views": XyzOverride / DefaultXyz / Xyz)
             |
             v
    4. APP CODE (server, client) JUST CONSUMES THE GENERATED VIEWS
@@ -103,10 +102,15 @@ Each of these "works" in the moment and then quietly costs you later. Knowing
 
 - **Writing a migration to make a schema change persist.** On local-dev ERB projects, `init-db.sh` drops and recreates the DB on every build — so a migration file / `migrations` tracking table / incremental `ALTER TABLE` would run once and then get wiped on the next build. The change *appears* to stick until the next rebuild. The loop-friendly version: edit the hub → `effortless build`. (Bases-hosted DBs are the one exception, and even there schema still originates in the hub — see `effortless-workflow` and `effortless-bases`.)
 - **Reimplementing a rule in the client** — e.g. computing `isStopped = customer.color === 'Red'` in JS instead of reading `customer.is_stopped` from the view. The rule now lives in two places; the next time it changes in the hub, the client silently goes wrong. The loop's whole value is one-place-only.
-- **Hand-editing generated files** — `postgres/01-05*.sql`, `dotnet/.../BaseClasses/*.cs`, etc. Edits are fine for testing a hypothesis, but `effortless build` overwrites them. For persistence: edit the hub. For substrate-specific SQL the hub's field model can't express, use a customization — an `ERBCustomizations` row (preferred) or a `*b-customize-*` file, which is never overwritten once created (see `effortless-sql`).
+- **Hand-editing generated files** — `postgres/01-05*.sql`, `dotnet/.../BaseClasses/*.cs`, etc. Edits are fine for testing a hypothesis, but `effortless build` overwrites them. For persistence: edit the hub. For substrate-specific SQL the hub's field model can't express, add an `ERBCustomizations` row to the rulebook, the one way to customize generated Postgres SQL. Never write SQL into a `postgres/NNb-customize-*.sql` file: those are legacy, only Dev runs them, and they never reach a stage or Production (see `effortless-sql`).
 - **Adding columns/fields directly in SQL or C#** — same mechanic. Changes that originate in the hub survive every build; changes in generated files don't.
 - **Reasoning from a stale build** — if you've changed the hub since the last `effortless build`, the generated code on disk is out of date. Rebuild before drawing conclusions from it.
 - **Skipping the build and editing generated SQL "just this once."** There is no "just this once." The next `effortless build` erases it and the bug returns. The "just this once" framing is itself the tell — if it sounds reasonable, you've already taken the wrong turn. Always go around the loop.
+- **Letting the running app write the hub.** The rulebook is the platform's input (the app's version 1); a Save,
+  draft or "version 2" a person makes in the app is the app's own state and belongs in rows of its database, in a
+  table the rulebook declares. An app that writes `effortless-rulebook.json` as part of normal use turns every
+  click into a rebuild of the platform under the app that is running. The hub changes by a turn of the loop, or by
+  an explicit "make this the starting point".
 - **Editing an output spoke as if it were the source** — Postgres SQL, Go, Python, OWL, XLSX are *outputs*. The hub is `effortless-rulebook.json`. Edits to outputs are ephemeral by design.
 
 ## See also
@@ -115,7 +119,7 @@ Each of these "works" in the moment and then quietly costs you later. Knowing
 - `effortless-workflow` — editing the hub directly (default) vs. an optional connected input spoke.
 - `effortless-pipeline` — the mechanics of `effortless build` itself.
 - `effortless-airtable` / `effortless-airtable-omni` — *how* to make the rule change via the Airtable spoke, only if the project opted in. For rulebook-direct (the default), just edit the JSON.
-- `effortless-sql` — verifying step 3's generated output and using `*b-customize-*` overrides correctly.
+- `effortless-sql` — verifying step 3's generated output and customizing it with `ERBCustomizations` rows.
 
 ## TL;DR for future-you
 

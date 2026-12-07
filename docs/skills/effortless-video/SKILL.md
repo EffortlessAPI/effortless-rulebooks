@@ -6,285 +6,239 @@
 ---
 name: effortless-video
 description: >
-  Use whenever the user asks to make, create, produce, storyboard, script, or
-  render a VIDEO — almost always an explainer about a rulebook in the
-  effortless-rulebooks repo (rulebook-examples/* or toy-rulebooks/*) or an
-  Effortless concept. Triggers: "make a video about X", "create a video for the
-  <domain> demo", "storyboard a video", "record the VO", "render the MP4", "add
-  a new video", "do another video like the closure one", "explainer video",
-  "add scene N", "change the narration". The producer repo is
-  effortless-vid-01-full-name; the reference-quality example is
-  videos/03-closure. ALWAYS load this before writing a storyboard, a scene, an
-  animation spec, or touching any render code.
-
-  **Scope (load gate):** Loads only on explicit user request to make/edit a video. Does not require a marked Effortless project — it operates against the separate `effortless-vid-01-full-name` producer repo and the sibling `effortless-rulebooks` repo.
+  Make, storyboard, script, thumbnail or render an explainer VIDEO in the
+  effortless-videos producer repo (reference: 15-cli-tour/06-effortless-init). Triggers:
+  "make a video about X", "storyboard a video", "record the VO", "render the MP4", "add
+  scene N", "change the narration", "make a thumbnail". Load before any storyboard,
+  scene, or render code.
 audience: general
 ---
 
 # Effortless Video Producer
 
-Videos in this ecosystem are **Effortless projects like any other**. The video
-is not a script file plus some ffmpeg — it is a rulebook (`Storyboards → Acts →
-Scenes → Clips → Assets`) that is *rendered*. The whole point of these videos is
-that one rulebook drives everything, so of course the video producer is driven
-by one rulebook. Practice what the video preaches.
+A video here is an Effortless project: a rulebook (`Storyboards → Acts → Scenes → Clips →
+Assets`) that gets *rendered*. Producer repo: `~/development/effortless-videos`. A video lives
+at `series/<series>/<video>/` and its slug is compound (`15-cli-tour/06-effortless-init`).
+That repo's `CLAUDE.md` is long and binding. Read it. This skill is the method; **`REFERENCE.md`
+beside it is the cookbook** (stage API, commands, traps, thumbnail recipe).
 
-## Where everything lives
+## 🟦 In a customer project: write `videos/brief.md`, the Studio makes the video
 
-```
-~/…/my-projects/effortless-vid-01-full-name/          ← THE PRODUCER REPO
-  server/  app/  start.sh                             ← shared, video-aware tooling
-  videos/
-    01-fullname/        02-talismans/
-    03-closure/   ← ★ THE REFERENCE-QUALITY EXAMPLE. Read it before writing anything.
-    04-witnesses/
-```
+Outside the producer repo (a customer's Effortless project, a Loops chat) you cannot record,
+film or render: there is no producer, no browser recorder and no voice key, and you never hold
+one. "Make a video" there means **write the project's next video brief** and hand off:
 
-Each `videos/<slug>/` is a self-contained project:
+- Write it to **`videos/brief.md`** at the project root (Markdown). Loops pushes it to the
+  project's repo after your turn. effortlessapi.com's **Effortless Studio** tab and the
+  **Walkthrough video** tab (Scope & Stack) both open on that file as the starting point for
+  the next video, and save their edits back to it, so pull before you change it again.
+- Say in it: who the video is for, how long (minutes), what it must make clear, the scenes in
+  order with what the viewer watches in each, and anything it must not say. Context before
+  detail. A full scene-by-scene script or a production plan you already wrote goes in too, or
+  sits beside it in `videos/` and the brief names it: the video engineer gets the whole repo.
+- Then tell the person the brief is saved and that **they** start the video: open Effortless
+  Studio (or Walkthrough video) and press Make this video. A take is charged to the project's
+  credit, so it is always the person's click, never yours.
+- One file, one next video. Writing a new brief replaces the last one (git keeps it).
 
-```
-videos/<slug>/
-  effortless-rulebook/effortless-rulebook.json   ← THE SSoT
-  effortless.json          ← rulebooktorulespeak + JsonHbarsTransform
-  ANIMATION-SPEC.md        ← HAND-WRITTEN. Teaching intent + visual plan (see §4)
-  STORYBOARD.md            ← GENERATED view. Never hand-edit.
-  rulespeak/               ← GENERATED
-  storyboard-doc/          ← storyboard.hbars (the template) + output.txt
-  assets/vo/*.wav          ← voiceovers (recorded from Scene.Script)
-  assets/screencasts/*.mp4 ← per-scene visuals
-  acts/NN-slug/{src,final}.mp4, vo.wav, poster.png
-  renders/<name>.final.mp4 ← THE DELIVERABLE
-  demo-build/              ← the REAL live app being filmed (gitignored)
-```
+## The reference cut
 
-The active video is chosen by **`VIDEO_SLUG`** (else the first folder in
-`videos/`). `server/videos.mjs` is the ONE resolver — never hardcode the repo
-root.
+**`series/15-cli-tour/06-effortless-init` (take 5) is the bar.** The owner's verdict: "every
+single thing in this video was gold." Before authoring, read its `ANIMATION-SPEC.md`, skim its
+`STORYBOARD.md`, and watch a few scenes. It replaced a take the owner rejected as wireframes
+with no context. Everything below is what changed between those two takes.
+For a short one-concept explainer, also read `series/03-effortless-demos/03-closure/ANIMATION-SPEC.md`
+(land the idea in the body before naming it, counter-examples do the teaching).
 
-## 📚 What a video is ABOUT — always a rulebook in `effortless-rulebooks`
+## 🟥 The rulebook decides, render code renders
 
-**When the user says "make a video about X," X is almost always a rulebook in the
-sibling repo** — read its rulebook/CLAUDE.md/README before storyboarding:
+Add, remove, reorder or reword anything the viewer perceives by editing
+`effortless-rulebook/effortless-rulebook.json`, then `effortless build`. Never hand-edit
+`STORYBOARD.md`, `rulespeak/*` or `storyboard-doc/*`. Never fake a story change in `server/*`.
+Each Scene carries three authored fields, and `STORYBOARD.md` prints all three:
 
-```
-../effortless-rulebooks/          ← sibling of the producer repo (verified relative path)
-  rulebook-examples/<domain>/     ← full ontologies (domain DEPTH) — the usual subject
-  toy-rulebooks/<domain>/         ← minimal domains (substrate BREADTH) — quick explainers
-```
-
-Every subject has a `CLAUDE.md`, an `effortless-rulebook/effortless-rulebook.json`,
-and usually a `README.md` and a runnable app (its own `./start.sh`). **Step 1 of
-any new video is to read those three files** and find the ONE idea that domain
-proves. If the domain is ambiguous or the user didn't name one, **ask which**
-before writing anything (`AskUserQuestion`).
-
-Current subject catalog (as of 2026-07-20 — re-`ls` these two dirs to refresh):
-
-- **`rulebook-examples/`** (deep ontologies): `simpsons-paradox` (the crown jewel —
-  a famous paradox falling out of the DAG), `effortless-banking`,
-  `veritasium-power-laws-and-fractals`, `talismans-special-solutions` (Postgres +
-  OWL agree), `traffic-ticket-contest`, `effortless-math` (+ `fermats-last-theorem`,
-  `natural-number-arithmetic`), `naive-set-theory`, `tiling-the-plane`,
-  `causal-autoimmune-architecture`, `intelligence-taxonomy`, `is-everything-a-language`,
-  `planar-unit-discovery`, `procedural-knowledge-ontology`, `ross-style-business-rules`,
-  `effortless-banking`, `effortless-math`.
-- **`toy-rulebooks/`** (minimal, one-idea): `star-trek`, `customer-fullname`,
-  `expense-approval`, `guessing-game`, `wedding-seating-optimizer`,
-  `volunteer-shift-scheduler`, `fantasy-football`, `product-inventory`,
-  `gym-trainer-invoicing`, `mechanical-kitchen-timer`, `lazr-coulombs-law`,
-  `job-search-rag`, `customer-crm`, `therapist-helper-portal`, and the
-  `nakedclaude-v1…v4` / `naked-claude-vs-effortless-claude` comparison set.
-
-(The existing producer videos map to these: `03-closure` → transitive closure in
-`talismans-special-solutions`, `02-talismans` → same, `04-witnesses` /
-`06-rulespeak` → their own subjects. Follow that "one producer video ⇄ one subject
-rulebook" pattern.)
-
-## 🟥 The one rule that has already been broken once
-
-**Every change to the video's content goes into the rulebook, then
-`effortless build`.** Add/remove/reorder scenes, change narration, swap what a
-scene shows → **edit `effortless-rulebook.json`**.
-
-Never edit `STORYBOARD.md`, `rulespeak/*`, or `storyboard-doc/output.txt` to
-change the story — they are generated views. Never reach into `server/*.mjs` to
-fake a story change. Rendering code *renders*; the **rulebook decides what gets
-rendered**. Editing a `.mjs` instead of the rulebook is the single worst mistake
-in this repo: it looks like work, changes nothing the user asked for, and wastes
-their time. It has already happened once.
-
-`server/gen-screencasts.mjs` and `gen-real-footage.mjs` are **asset factories** —
-they change how a clip *looks*, never which scenes exist or what they say.
-
-## The rulebook shape
-
-| Table | Role |
+| Field | Holds |
 |---|---|
-| `Storyboards` | 1 row. Title, WorkingTitle, Logline, TargetLength, Voice, RunningExample, HowToUse, OutputFileName, Status. Aggregates SceneCount + TotalDurationSeconds. |
-| `Acts` | The 3-act spine. ActId, ActOrder, ActNumeral, ActTitle, Timecode, Tagline. |
-| `Scenes` | **The unit the viewer perceives.** SceneOrder, SceneTitle, **Purpose** (on-screen/shot intent), **Script** (the VO — editing it re-records audio and re-times the scene), Act FK, Timecode. |
-| `Clips` | Places an Asset on a Scene's track. ClipOrder, TrimIn/Out, Transition. |
-| `Assets` | The media pool. AssetKey, Kind (`Voiceover`/`ScreenRecording`/`Image`/`Music`), FilePath, **IsReady**, NativeDurationSeconds. |
-| `MusicCues` | Scene ♪ Asset, GainDb, fades. |
-| `__meta__` | `render.fps` 30, `render.width` 1280, `render.height` 720, `vo.words_per_minute` 150, `vo.voice`, `story.version`, `story.assets_mode`, `story.structure`. |
+| `Purpose` | why the scene exists, what the viewer's model gains |
+| `Visualization` | the shot plan: what is on screen, what moves, which spoken words each motion is keyed to |
+| `Script` | spoken words ONLY. It goes to TTS verbatim |
 
-Key derivations already in the rulebook — **do not recompute these by hand**:
-`Scenes.VoiceoverAsset = "vo-" & TEXT(SceneOrder,"00")`,
-`Scenes.DurationSeconds` from Clips/VO, `Scenes.WordCount = COUNTWORDS(Script)`,
-`Clips.DurationSeconds = COALESCE(TrimOut, Asset.NativeDuration)`,
-`Assets.UsageCount = COUNTIFS(Clips.Asset, …)`.
+Write `Visualization` for EVERY scene before building anything. "Go through every scene and
+write a detailed visualization to go with the narration" was the owner's instruction, and it
+is what stopped the shots being decorated at random.
 
-**Timing is driven by the real recorded VO length**, not by a guess. `vo-record.mjs`
-writes `NativeDurationSeconds` back to the Asset from `ffprobe`; the renderer
-frame-locks each scene to its VO. Never hand-tune a duration to "make it fit."
+## 1. Context first (the first 30 seconds)
 
-### 🗣️ Scene.Script is spoken words ONLY — and it goes straight to a TTS engine
-`Script` gets fed to ElevenLabs/`say` verbatim, so anything in it that isn't
-meant to be heard out loud (speaker labels, parenthetical SFX/camera notes,
-director's notes) gets read aloud by mistake — that belongs in `Purpose` or
-`ShotBrief` instead, never in `Script`.
+The viewer knows nothing and does not know why this is on their screen. The last cut that
+skipped this averaged 22 seconds of watch time.
+- **Scene 1 says what the video is and makes a promise** with a stake ("I'm going to delete
+  almost all of this, on purpose, and nothing will be lost").
+- **Scene 2 is the problem**, shown on something ordinary (one fact written in two places, and
+  one copy goes stale).
+- **Scene 3 is the plan and the cast.** Every character gets a reason to exist ("the one thing
+  Alice needs help with"). Only then does anyone type a command.
+- Before any idea, tool or file is used, one sentence says what it is for. Start one level of
+  context higher than feels necessary ("a rulebook is…", "this starter is the hello world").
+- **Length is whatever the story needs.** Do not cut for time and do not pad. Tell the owner
+  the real length; do not estimate low.
 
-**Known TTS mispronunciations — write these phonetically in `Script` every
-time, even though it looks like a typo:**
+## 2. The script is a presenter talking to a room
 
-| Written normally | Write in `Script` as | Why |
+- Full sentences with connective tissue ("because", "so", "which means"). Two or more
+  sentences under ~8 words in a row is the headline-fragment defect, not a draft.
+- **Read the screen aloud.** Say the three to five words that matter on each screen ("an I D,
+  a Name, and an Introduction"), so someone listening without watching can follow.
+- One recurring phrase carries the thesis. Take 5's is **"follows along"**.
+- Explain every parameter the viewer can see, and do not show one the tool does not need:
+  `rulebookPath` defaults to `-i`, so typing it was noise the owner cut. Signpost repetition
+  ("the same dash i, the same rulebook").
+- Role-first alliterative intros on first mention (Admin Alice, Developer Debbie), bare name after.
+- Banned: em and en dashes, "honest(ly)", "here's the thing", "not just X, it's Y", an
+  invented "they" or "the board", stage directions, speaker labels.
+- Never say the running-example company or people are real, and never say they are fictional.
+- The product and the company are **EffortlessAPI**. Only the typed command is `effortless`.
+- A deliberate one second beat is a STANDALONE ` ... ` between sentences (the recorder splits there).
+
+**TTS spellings for `Script`** (add new findings to this table, never only to private memory):
+
+| Write | For | Why |
 |---|---|---|
-| "row" (a database row) | **"roe"** | The TTS engine reads "row" ambiguously/wrong often enough that this repo has standardized on the phonetic spelling everywhere it appears in narration. |
-| "effortlessAPI" / "effortlessapi.com" | **"effortless A P I"** (spaced, capitalized as three letters) | Run together, the engine tends to read it as one blended word ("effortless-uh-pee") instead of the three letters A-P-I. Spacing/capitalizing them as their own token makes the engine say the letters. |
-| em dash (—) or en dash (–) | never — use a period, comma, or "and" | The ElevenLabs voice reads a bare dash as a stray Japanese syllable, 100% reproducible (see the project CLAUDE.md's own NO EM DASHES rule). |
+| roe | row | misread otherwise |
+| Effortless A P I | EffortlessAPI | says the letters |
+| A P I, I D, S Q L, X L S X | acronyms | says the letters |
+| Acme | ACME | all caps is mangled |
+| a noun or comma after "Effortless A P I" | "Effortless A P I watches" | the I runs into the verb ("A P, I watch") |
+| period, comma, "and" | any dash | a dash is read as a Japanese syllable |
+| a distinctive word for a rename | "Everyone" -> "Everybody" | too close to hear as a change; "All" reads instantly and still works |
+| Dash eye | `-i` | "the i in dash i" is misread otherwise |
+| Effortless A P I dot com | effortlessapi.com | says "Effortless-appy dot com" |
+| veet | vite | says "Viet" |
+| read me file | README | says "the red me" |
+| meg, gig | mebibytes, gibibytes | says "miba bytes", "giba bytes" |
+| creates a brand new price | mints a new price | says "mince" |
+| with Owl at 93.9 | OWL is at 93.9 | the SECOND occurrence in a take can slur where the first read fine |
+| "Brent, who runs construction" | "Brent in construction" | a name ending in a consonant before "in" fuses ("Brenton Construction") |
+| two amounts in separate clauses | "zero dollars and twenty nine dollars" | two adjacent amounts merge into one ("$0.29") |
 
-This list grows whenever a new mispronunciation is caught — **add the finding
-here** (the shared, checked-in skill) rather than only noting it in a private
-memory, so every future video benefits, not just the session that found it.
-**Always listen back to a scene that introduces a new proper noun, acronym, or
-one of the words above before treating it as final** — a rendered take is the
-only reliable way to catch a misread.
+"Ivan" must sound like EYE-vən. Read the whisper transcript of every take that introduces a
+proper noun or acronym before calling it final.
 
-## Commands
+## 3. Film real artifacts, not wireframes
 
-```bash
-cd .../effortless-vid-01-full-name
+- **Real data.** Drive the real tool through the whole story first and snapshot every state
+  (`capture_states.py`: 25 states of a scratch project). Every frame reads those captures, so
+  nothing on screen is invented and nothing can disagree with the real CLI.
+- **Real-looking replicas.** One HTML "desktop stage" holds a VS Code window with explorer
+  icons, a terminal, a Claude Code panel with a thinking state, a browser with the admin portal
+  and its boot checklist, Excel with tabs and a formula bar, a document window, and a phone
+  holding real screenshots of the real built app. Model replicas on the owner's own captures.
+- All JSON and SQL is syntax highlighted and always a complete, valid snapshot.
+- **Pin the version when you film a live app.** The subject moves between takes: the admin portal
+  grew three sidebar sections mid-shoot, so a late scene showed twelve where scene three says
+  "nine". Serve the one file that differs from `git show <SHA>:<path>` (the app's own committed
+  code, the other repo untouched), pin to a **SHA and never to HEAD**, print the resolved ref every
+  run, and say which commit the film documents and what it therefore omits. `--audit` and
+  `--check` both pass while this is wrong; only diffing a new still against an old one catches it.
+- Modern pointer, blinking caret, typing in place. No unexplained empty boxes.
+- The stage is per-scene, not mandatory. PIL `draw(t)`, real screen capture and generated
+  stills remain right for other beats. The contract is only a correct `.mp4` at the Asset path.
 
-./start.sh list                     # what videos exist
-./start.sh <slug>                   # API :30001 + SPA :30002 (kills ports first)
-./start.sh <slug> build             # = cd videos/<slug> && effortless build
+## 4. The laws of the cut
 
-cd videos/<slug> && effortless build          # regenerate STORYBOARD.md + rulespeak/
-node server/render-cli.mjs <slug>             # assemble renders/<name>.final.mp4
-node server/gen-screencasts.mjs [assetKey…]   # (re)build synthetic visuals
-```
+1. **The order law.** Edit in place, THEN the terminal opens, THEN the command is typed, THEN
+   time visibly passes, THEN the page updates (highlighted), THEN the prompt returns, THEN the
+   terminal leaves. The result always arrives before the command disappears.
+2. **The same document never disappears.** A scene that shares a document with the previous
+   one opens in the exact state that one ended in. No fade, no re-show. A change is an
+   in-place diff of the same text, even a wholesale rename.
+3. **Inserting a scene is a THREE-field renumber, and the third one is silent.** Shifting
+   `SceneOrder` and `Clips.Scene` and renaming the asset files still leaves `Clips.Asset`
+   pointing at the old number, so the voice moves up a scene and the picture does not: the whole
+   tail of the cut plays one scene behind. Nothing else catches it. The cue audit reads word
+   maps, not clips, and a still pulled from the one act whose video and voice still agree looks
+   correct. After ANY renumber, assert that each scene's clip asset, its `vo-NN`, and its act's
+   `src.mp4`/`vo.wav` durations all belong to that scene. `shoot.mjs` now hard-fails on this.
+   Act folders are keyed on number + title slug, so a renumber orphans the old folder instead of
+   replacing it; delete the strays or a stale one can be picked up later.
+4. **Every later screen shows every earlier change.** Bobby, then Robert, then the professors
+   appear identically in the JSON, docs, workbook, portal, SQL and app. A later screen that
+   contradicts the story is a FAIL. Reading every screen from the captured states makes this free.
+5. **The edited value must not already show its result** before the build runs.
+6. **Commands are typed in annotated chunks** (verb, tool, input) while the narrator explains
+   each, with something above the terminal that sets the expectation (a card counting "tools
+   reading this rulebook").
+7. **Red means exactly one thing:** a copy that is now wrong, or a file being deleted.
+8. **A colour follows the THING:** blue = a fact a person typed (and every reference to it,
+   `{{Name}}` included), purple = the rule's own text, green = a worked-out value or anything
+   that just followed along, grey = syntax. Follow one token through every panel before shipping.
+9. **Highlights are computed from the real element's rect, never hand-placed, and line numbers
+   are found from the text, never counted by hand.** The one defect in take 5 was a SQL
+   spotlight one row short because of a hand-counted offset. Arrows stop at the edge of a box
+   and point at the actual row.
+10. **A highlight lives exactly as long as the thing it points at.** An `until:` keyed to a
+   later cue outlives a file switch or a page change and strands a box over empty space. When a
+   scene changes document, retire that document's marks at the switch, not at the next sentence.
+11. **The arrow layer paints under cards.** `.fxsvg` is z-index 4 and a full-width card is 8, so
+   an arrow that lands on a card is silently clipped. Lift the svg layer while those arrows run.
+12. **Motion runs the whole shot**, each beat keyed to the spoken word (`cue('words')`, 0.28 s
+   lead). The last beat of every scene should land past 90% of its length.
+13. **The hub is the Single Source of Truth**, never "the source". Spokes can write back
+    (Excel edit, import, one build carries it everywhere).
 
-`start.sh` is the restart story — it always frees :30001/:30002 first. Never ask
-the user to `kill` a PID. Prefer `render-cli.mjs` over the app's Build button
-(avoids the dev-server `.render-tmp` wipe race).
+## 5. Workflow
 
-## What made the closure video good — the bar to clear
+1. Read the subject (usually `../effortless-rulebooks/rulebook-examples|toy-rulebooks/<domain>/`:
+   its `CLAUDE.md`, rulebook, README). Find the ONE idea and write it as one sentence.
+2. Make the video with `node server/new-video.mjs <series> <video> "<Title>" ["<logline>"]` (in the
+   effortless-videos checkout): it writes the video's catalog row in prod FIRST, then the folder with a
+   skeleton `effortless-rulebook.json` + `effortless.json` (never a planning doc alone, and NEVER a
+   hand-made `mkdir`: a video with no prod row is not real and every write to it is refused).
+   Then fill in the rulebook. Every Scene row carries `Storyboard`; `Clips.Scene` is the
+   compound key `<Storyboard> / NN - <Title>`. `effortless build`, confirm it lists.
+3. Ask the owner every blocking question ONCE, up front (length, names, real vs replica, VO
+   spend), then work unattended. Commit often.
+4. Write Purpose, Visualization and Script for every scene. Guard for dashes.
+5. Capture the real states. Record VO, then word maps, then the cue audit (three steps, always).
+6. Build the stage scenes. Dump stills and LOOK at them: every scene, after every fix.
+7. `effortless build`, render, and measure the MP4 only after `render-cli` has exited.
+8. Compose a designed thumbnail and set it default BEFORE the final render (it becomes frame 0).
+9. Report plainly: real length, what was verified by eye, what was not (you cannot hear audio,
+   so say so), and every judgement call the owner should check. Never publish without a yes.
 
-Read `videos/03-closure/ANIMATION-SPEC.md` and `STORYBOARD.md` in full before
-authoring. The craft is real and reproducible:
+## 🟥 The catalog you manage is PROD, and it is the only one
 
-1. **One idea, stated in one sentence.** Closure's was: *"You describe a shape
-   once; the consequences fill themselves in."* Write that sentence first. Every
-   scene serves it or gets cut.
-2. **Land it in the body before naming it.** Act I used Anna/Ben/Cara ages — the
-   viewer *feels* the inference before hearing "transitive closure." Concrete →
-   iconic → symbolic (Bruner). Earn the jargon; never open with it.
-2b. **Assume the viewer has never heard of a rulebook.** Every video in this
-   series gets watched cold — there is no "watch the earlier ones first"
-   guarantee, and even a numbered part-N-of-N sequel needs its own on-ramp.
-   Before the video leans on "the rulebook" to explain anything, it must first
-   show, briefly, what a rulebook *is* and *why reading one beats reading code*
-   — a sentence or a short beat is enough, this is not a lecture. **Asserting an
-   advantage ("one query, deterministic, done") without ever grounding what's
-   being queried and why that's different from code is the single most common
-   failure mode in this repo's scripts.** A viewer who doesn't already buy the
-   premise will read the whole video as a magic trick, not a demonstration. If a
-   scene name-drops "the rulebook" and a first-time viewer wouldn't yet know
-   what that word refers to, that's the gap to fix, before polishing anything
-   else.
-3. **Make the abstraction manipulable.** Act II is one continuous live page the
-   viewer watches get poked. Assert 4 → get 10 is the payoff beat.
-4. **Counter-examples do the real teaching (variation theory).** Closure had
-   three: pull an edge (it shrinks), branch it (it changes shape), turn the rule
-   off (it collapses to 4). **The rule becomes visible by its absence.** A video
-   without counter-examples is a demo, not an explainer.
-5. **Show, don't lecture, in Act III.** Reveal the actual generated
-   `WITH RECURSIVE` view and the actual `owl:TransitiveProperty` triple. Real
-   artifacts from the real substrate.
-6. **Convergence as the aha.** Two very different engines, same answer — "not
-   two closures, the same shape built twice." This is the ERB thesis landing
-   without being preached.
-7. **Hand it back to the viewer.** *"If you've ever modeled an ordering, a
-   hierarchy, a chain of approvals — this is what you were doing."* Speak to the
-   domain author so they recognize their own work rather than being taught.
-8. **End with a runnable CTA.** Three literal steps + the localhost URL.
-9. **Dual-audience voice**, recorded in `Storyboards.Voice`: plain enough for a
-   smart friend, precise enough that the ontologist sees their work honored.
-10. **A semantic color law held for the whole video.** Closure: *asserted = solid
-    blue, inferred = hollow mauve*; five steps keep fixed identities in the DAG,
-    the matrix, the SQL, and the triples. Establish it once; never flip it.
+The producer catalog (Series, Videos, Thumbnails, Publications, access policies, codes) lives
+in ONE place: the **prod** base, `effortless-vid-prod`. The portal's Video Studio, every CLI,
+the deployed workload and the public site read and write that one store (owner, 2026-11-22:
+"Why are there 2 different sets of videos ... fix that by construction"). The catalog rulebook
+file on disk holds the schema, `__meta__`, Routes and reference rows, and NO series, videos or
+releases: there is no local copy to keep in step. The repo's CLAUDE.md, "ONE catalog", has the rules.
 
-Structure that worked: **16 scenes / 3 acts / ~3:00**, scenes 7–17s each.
-
-## Visual system (shared default)
-
-1280×720 @ 30fps, Catppuccin Mocha: bg `#1e1e2e`, surface `#181825`, panel
-`#11111b`, text `#cdd6f4`, muted `#a6adc8`. Accents: mauve `#cba6f7`, blue
-`#89b4fa`, green `#a6e3a1`, red `#f38ba8`, yellow `#f9e2af`, teal `#94e2d5`,
-peach `#fab387`. Smoothstep easing; new truth **draws in** (a line extends, a dot
-blooms) rather than cutting.
-
-Four shot methodologies — pick one per scene and record it in the spec:
-`diagram` (schematic that animates itself in) · `card` (kinetic typography) ·
-`site` (simulated live UI with a moving cursor) · `code` (macOS window typing
-real SQL/Turtle line-by-line).
-
-Visuals are **synthesized deterministically** — Python/PIL draws `frame%05d.png`,
-ffmpeg encodes — so any shot is re-renderable and can later be swapped for a real
-screen capture without touching the story. See `server/closure/gen*.py` for the
-per-scene generator pattern and `closure_kit.py` for the shared kit.
-
-## Workflow for a NEW video
-
-0. **Read the reference first.** Open `videos/03-closure/ANIMATION-SPEC.md` and
-   `STORYBOARD.md` in full — that is the bar to clear (see "What made the closure
-   video good" below). Do this before you storyboard anything, every time.
-1. **Identify the subject rulebook** in `../effortless-rulebooks` — see the
-   subject catalog under "What a video is ABOUT" above. It's `rulebook-examples/<domain>/`
-   (deep) or `toy-rulebooks/<domain>/` (minimal). Read its `CLAUDE.md`, its
-   rulebook, and its `README.md`. Find the ONE idea that domain proves. If the
-   user didn't name a domain or it's ambiguous, `AskUserQuestion` before writing.
-2. **Get the real app running** if there is one (`demo-build/`, or the domain's
-   own `./start.sh`) — real footage beats synthetic, and you cannot honestly show
-   a substrate you haven't run.
-3. `mkdir videos/<NN-slug>/`, copy `03-closure`'s `effortless.json` +
-   `effortless-rulebook.json` as the template, then **rewrite the rulebook** for
-   the new subject. Update `effortless.json`'s `Name`/`project-name`. It appears
-   in `./start.sh list` and the app picker automatically — no code changes.
-4. **Write `ANIMATION-SPEC.md` first** — the one idea, the pedagogical arc, the
-   color law, then per-scene *Teach* + *Visual*. It is the influence, not the
-   SSoT; it keeps shots deliberate instead of decorated at random.
-5. **Author Scenes in the rulebook** (Purpose + Script), Acts, Assets
-   (`IsReady:false`), and one Clip per Scene.
-6. Record VO → `Assets.NativeDurationSeconds` populates and drives timing.
-7. Generate visuals → flip each Asset to real `FilePath` + `IsReady:true`.
-8. `cd videos/<slug> && effortless build`
-9. `node server/render-cli.mjs <slug>` → `renders/<name>.final.mp4`
+- Read and write through `server/catalog-dag.mjs` (`catalogModel`, `insertRow`, `patchRow`):
+  a house process is on prod by default. Never write rows into the rulebook file
+  (`node --test server/catalog-integrity.test.mjs` fails if one appears).
+- A folder made by hand is not in the catalog and **cannot be changed until it is adopted**
+  (the server answers 409 `video-not-in-catalog`; render, voice-over and thumbnail CLIs stop):
+  `node server/adopt-video.mjs <series>/<video>` (`--check` lists them), or the portal's banner
+  ("Add them to the catalog"). `new-video.mjs` and the app's **+ Video** write the row first.
+  Confirm the video shows in the portal before calling it done (owner, 2026-12-03: "New video =
+  new row in production. Always.").
+- Adding and updating video rows in prod is part of video work and needs no extra yes
+  (owner, 2026-10-31). **Deleting anything from prod always does.**
+- **Never load the generated `05-insert-data.sql` into prod without diffing first.** Its
+  upserts overwrite every prod row with the file's copy, so anything written only in prod
+  (YouTube sync state, site releases, codes minted there) is lost. Add only the missing rows.
+- Never write DDL by hand (repo `CLAUDE.md`). If a generated SQL build fails, fix that; do
+  not skip to hand-written statements.
+- Before reporting done, read it back from prod: the Video Studio on `prod`, or the catalog
+  API with `X-Catalog-Env: prod`. Confirm the new series or video is there.
 
 ## Guardrails
 
-- **Never fabricate a substrate result.** If a scene claims Postgres and OWL
-  agree, run both and show the real output. A video is a claim in public.
-- Prefer real captured footage; synthetic clips are a *placeholder stage*
-  (`story.assets_mode`), not the goal. Both are hot-swappable — overwrite the
-  file at `FilePath` and re-run.
-- Don't invent a length. `TotalDurationSeconds` aggregates from real VO.
-- Respect the subject domain's own CLAUDE.md (branch rules, concurrent-write
-  rules, the `indent=1` rule in procedural-knowledge-ontology, etc.).
-- Keep attribution/neutrality obligations from the subject domain (e.g. PKO's
-  `NOTICE.md` — align, don't imply endorsement).
-- **Every demo app or screenshot filmed for a video — except the rulebook
-  editor itself — must be colorful and mobile-friendly.** Frame it for a BIG
-  mobile device (a large phone or tablet is fine), never a desktop-targeted
-  layout. The rulebook editor is the one exception because it's a dev tool,
-  not something being demoed to an end user.
+- Never fabricate a substrate result. A video is a claim in public.
+- A repeatable trap goes in checked-in docs (the repo `CLAUDE.md`, this skill), not only memory.
+- Re-recording VO is three steps; a stale word map or an unmatched cue fails silently elsewhere
+  (the stage makes it a hard failure, keep it that way).
+- Never `ffprobe` the final MP4 while `render-cli` is running. Never add caching. Never write
+  DDL against the catalog Postgres. Catalog changes land in prod, not only `local`. Check `TinyLinks` before shortening a URL.
+- Demo apps and screenshots are colourful and phone-shaped, except the rulebook editor.

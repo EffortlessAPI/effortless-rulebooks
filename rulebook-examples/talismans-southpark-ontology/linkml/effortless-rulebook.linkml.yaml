@@ -1,0 +1,2651 @@
+# Talisman's South Park ontology explainer
+# Written by rulebook-to-linkml from a rulebook; linkml-to-rulebook reads the rulebook back from it.
+# A table is a class, a field an attribute, a link a range; the erb: annotations carry what LinkML has no
+# word for (a field's formula above all), exactly as the rulebook writes it.
+id: https://effortlessapi.github.io/effortless-rulebooks/ns/southpark
+name: talisman_s_south_park_ontology_explainer
+title: Talisman's South Park ontology explainer
+description: 'Jessica Talisman''s South Park Ontology Explainer, as a rulebook: the page''s ten facts, five rule switches, property wiring, provenance wording and current-value policy are rows, and every conclusion is a formula. Every rule is applied to everything known, six times over, the way her page''s own reasoner loops; the rulebook then counts what a seventh round would add (Graphs.IsComplete), so a conclusion it did not reach is reported and never passed over. This rebuild added two rules (Subproperty, Transitive), the ancestor property and the links to outside vocabularies. Every fact that could hold over the cast is a candidate row; app/lib/candidates.mjs writes the candidates when a thing, value or property is added.'
+annotations:
+  erb:schema: https://example.com/cmcc-schema/v1
+  erb:json: '{"_meta": {"erb": {"modules": {"schema": {"enabled": true}, "security": {"identity": "jwt", "enabled": true}, "delivery": {"enabled": true}}}}}'
+  erb:keys: $schema Name Description __meta__ Graphs Rules FiringKinds Things Portraits PortraitAliases Properties PropertyAxioms Statements Firings DisjointChecks Vocabularies VocabularyLinks CompetencyQuestions Scenarios ScenarioFactChanges ScenarioRuleSettings NodeLayouts LayoutSlots PageTexts Engines RulebookTools RulebookVersions ERBTables ERBFields ERBRoles ERBUsers ERBRoleTablePermissions ERBRoleFieldPermissions ERBContextVariables ERBPackages ERBEpics ERBFeatures ERBEffortClasses ERBDeliveryDisciplines ERBBuildPhases ERBUserStories ERBAcceptanceCriteria ERBProposalSections ERBStatusSnapshots ERBStoryDependencies ERBProposalLines ERBDiscountTiers _meta
+prefixes:
+  linkml: https://w3id.org/linkml/
+  southpark: https://effortlessapi.github.io/effortless-rulebooks/ns/southpark#
+  erb: https://effortlessapi.com/ns/erb#
+default_prefix: southpark
+default_range: string
+imports:
+- linkml:types
+classes:
+  Rulebook:
+    description: 'Every table of the rulebook with its rows: the root of the data file.'
+    tree_root: true
+    annotations:
+      erb:container: true
+    attributes:
+      __meta__:
+        range: __meta__
+        multivalued: true
+        inlined_as_list: true
+      Graphs:
+        range: Graphs
+        multivalued: true
+        inlined_as_list: true
+      Rules:
+        range: Rules
+        multivalued: true
+        inlined_as_list: true
+      FiringKinds:
+        range: FiringKinds
+        multivalued: true
+        inlined_as_list: true
+      Things:
+        range: Things
+        multivalued: true
+        inlined_as_list: true
+      Portraits:
+        range: Portraits
+        multivalued: true
+        inlined_as_list: true
+      PortraitAliases:
+        range: PortraitAliases
+        multivalued: true
+        inlined_as_list: true
+      Properties:
+        range: Properties
+        multivalued: true
+        inlined_as_list: true
+      PropertyAxioms:
+        range: PropertyAxioms
+        multivalued: true
+        inlined_as_list: true
+      Statements:
+        range: Statements
+        multivalued: true
+        inlined_as_list: true
+      Firings:
+        range: Firings
+        multivalued: true
+        inlined_as_list: true
+      DisjointChecks:
+        range: DisjointChecks
+        multivalued: true
+        inlined_as_list: true
+      Vocabularies:
+        range: Vocabularies
+        multivalued: true
+        inlined_as_list: true
+      VocabularyLinks:
+        range: VocabularyLinks
+        multivalued: true
+        inlined_as_list: true
+      CompetencyQuestions:
+        range: CompetencyQuestions
+        multivalued: true
+        inlined_as_list: true
+      Scenarios:
+        range: Scenarios
+        multivalued: true
+        inlined_as_list: true
+      ScenarioFactChanges:
+        range: ScenarioFactChanges
+        multivalued: true
+        inlined_as_list: true
+      ScenarioRuleSettings:
+        range: ScenarioRuleSettings
+        multivalued: true
+        inlined_as_list: true
+      NodeLayouts:
+        range: NodeLayouts
+        multivalued: true
+        inlined_as_list: true
+      LayoutSlots:
+        range: LayoutSlots
+        multivalued: true
+        inlined_as_list: true
+      PageTexts:
+        range: PageTexts
+        multivalued: true
+        inlined_as_list: true
+      Engines:
+        range: Engines
+        multivalued: true
+        inlined_as_list: true
+      RulebookTools:
+        range: RulebookTools
+        multivalued: true
+        inlined_as_list: true
+      RulebookVersions:
+        range: RulebookVersions
+        multivalued: true
+        inlined_as_list: true
+      ERBTables:
+        range: ERBTables
+        multivalued: true
+        inlined_as_list: true
+      ERBFields:
+        range: ERBFields
+        multivalued: true
+        inlined_as_list: true
+      ERBRoles:
+        range: ERBRoles
+        multivalued: true
+        inlined_as_list: true
+      ERBUsers:
+        range: ERBUsers
+        multivalued: true
+        inlined_as_list: true
+      ERBRoleTablePermissions:
+        range: ERBRoleTablePermissions
+        multivalued: true
+        inlined_as_list: true
+      ERBRoleFieldPermissions:
+        range: ERBRoleFieldPermissions
+        multivalued: true
+        inlined_as_list: true
+      ERBContextVariables:
+        range: ERBContextVariables
+        multivalued: true
+        inlined_as_list: true
+      ERBPackages:
+        range: ERBPackages
+        multivalued: true
+        inlined_as_list: true
+      ERBEpics:
+        range: ERBEpics
+        multivalued: true
+        inlined_as_list: true
+      ERBFeatures:
+        range: ERBFeatures
+        multivalued: true
+        inlined_as_list: true
+      ERBEffortClasses:
+        range: ERBEffortClasses
+        multivalued: true
+        inlined_as_list: true
+      ERBDeliveryDisciplines:
+        range: ERBDeliveryDisciplines
+        multivalued: true
+        inlined_as_list: true
+      ERBBuildPhases:
+        range: ERBBuildPhases
+        multivalued: true
+        inlined_as_list: true
+      ERBUserStories:
+        range: ERBUserStories
+        multivalued: true
+        inlined_as_list: true
+      ERBAcceptanceCriteria:
+        range: ERBAcceptanceCriteria
+        multivalued: true
+        inlined_as_list: true
+      ERBProposalSections:
+        range: ERBProposalSections
+        multivalued: true
+        inlined_as_list: true
+      ERBStatusSnapshots:
+        range: ERBStatusSnapshots
+        multivalued: true
+        inlined_as_list: true
+      ERBStoryDependencies:
+        range: ERBStoryDependencies
+        multivalued: true
+        inlined_as_list: true
+      ERBProposalLines:
+        range: ERBProposalLines
+        multivalued: true
+        inlined_as_list: true
+      ERBDiscountTiers:
+        range: ERBDiscountTiers
+        multivalued: true
+        inlined_as_list: true
+  __meta__:
+    description: Project-level metadata. Transpiler-ignored name/value rows.
+    attributes:
+      MetaKey:
+        description: The metadata key. Unique within the table.
+        range: string
+        identifier: true
+      Name:
+        description: Order 1. Mirrors MetaKey so the row is addressable by Name.
+        range: string
+        annotations:
+          erb:fieldType: calculated
+          erb:nullable: false
+          erb:formula: ={{MetaKey}}
+      ValueType:
+        description: 'How to read the value: ''string'' uses StringValue, ''object'' or ''array'' parse JsonValue.'
+        range: string
+        required: true
+      StringValue:
+        description: The value when ValueType is 'string'.
+        range: string
+      JsonValue:
+        description: The value as JSON when ValueType is 'object' or 'array'.
+        range: string
+  Graphs:
+    description: 'The explainer page as one graph: its wording variables and its totals.'
+    attributes:
+      GraphId:
+        description: Key of the graph.
+        range: string
+        identifier: true
+      Label:
+        description: Display name of the graph.
+        range: string
+        required: true
+      LiteralQuote:
+        description: The quote mark written around a literal value in a fact's wording.
+        range: string
+        required: true
+      LiteralTypeMarker:
+        description: The marker written between a literal value and its datatype, as in Turtle.
+        range: string
+        required: true
+      BuiltInSourceText:
+        description: Source line shown for a fact the page states as a teaching example.
+        range: string
+        required: true
+      UserSourceText:
+        description: Source line shown for a fact the reader stated.
+        range: string
+        required: true
+      NoConclusionsText:
+        description: Message shown when the selected facts and rules add no conclusion.
+        range: string
+        required: true
+      Rounds:
+        description: How many times over every rule is applied (tools/set-rounds.py writes the fields of each round and this number).
+        range: integer
+        required: true
+      Name:
+        description: Order 1. Display name of the graph.
+        range: string
+        annotations:
+          erb:fieldType: calculated
+          erb:nullable: false
+          erb:formula: ={{Label}}
+      CountOfStatedFacts:
+        description: Order 5. Facts that are switched on and in effect.
+        range: integer
+        annotations:
+          erb:fieldType: aggregation
+          erb:nullable: false
+          erb:formula: =SUMIFS(Statements!{{InEffectUnit}}, Statements!{{Graph}}, {{GraphId}})
+      CountOfConclusions:
+        description: Order 30. Facts that hold only because an enabled rule concluded them.
+        range: integer
+        annotations:
+          erb:fieldType: aggregation
+          erb:nullable: false
+          erb:formula: =SUMIFS(Statements!{{ConclusionUnit}}, Statements!{{Graph}}, {{GraphId}})
+      CountOfViolations:
+        description: Order 30. Disjointness checks that found both links between the same pair.
+        range: integer
+        annotations:
+          erb:fieldType: aggregation
+          erb:nullable: false
+          erb:formula: =SUMIFS(DisjointChecks!{{ViolationUnit}}, DisjointChecks!{{Graph}}, {{GraphId}})
+      IsConsistent:
+        description: Order 31. True when no enabled disjointness rule is violated.
+        range: boolean
+        annotations:
+          erb:fieldType: calculated
+          erb:nullable: false
+          erb:formula: ={{CountOfViolations}} = 0
+      CountOfPendingConclusions:
+        description: Order 32. Facts the rules that are on conclude and six rounds did not reach.
+        range: integer
+        annotations:
+          erb:fieldType: aggregation
+          erb:nullable: false
+          erb:formula: =SUMIFS(Statements!{{PendingUnit}}, Statements!{{Graph}}, {{GraphId}})
+      IsComplete:
+        description: 'Order 33. True when nothing is left to conclude: no rule that is on has premises that hold and a conclusion that does not. The facts that hold are then exactly what the stated facts and those rules entail.'
+        range: boolean
+        annotations:
+          erb:fieldType: calculated
+          erb:nullable: false
+          erb:formula: ={{CountOfPendingConclusions}} = 0
+      ConclusionsMessage:
+        description: Order 31. The empty-state message for the conclusions panel, blank when there are conclusions.
+        range: string
+        annotations:
+          erb:fieldType: calculated
+          erb:nullable: false
+          erb:formula: =IF({{CountOfConclusions}} = 0, {{NoConclusionsText}}, "")
+      CountOfFactsToAdd:
+        description: Order 5. Listed facts that are not in effect; the Add next fact button is enabled while this is above zero.
+        range: integer
+        annotations:
+          erb:fieldType: aggregation
+          erb:nullable: false
+          erb:formula: =SUMIFS(Statements!{{ListedOffUnit}}, Statements!{{Graph}}, {{GraphId}})
+      HasFactsToAdd:
+        description: Order 6. True while some listed fact can still be added.
+        range: boolean
+        annotations:
+          erb:fieldType: calculated
+          erb:nullable: false
+          erb:formula: ={{CountOfFactsToAdd}} > 0
+      NextFactSortOrder:
+        description: Order 5. List position of the first listed fact that is not in effect.
+        range: integer
+        annotations:
+          erb:fieldType: aggregation
+          erb:nullable: false
+          erb:formula: =MINIFS(Statements!{{SortOrder}}, Statements!{{Graph}}, {{GraphId}}, Statements!{{ListedOffUnit}}, 1)
+      MaxActivationSeq:
+        description: Order 1. Highest activation number used so far.
+        range: integer
+        annotations:
+          erb:fieldType: aggregation
+          erb:nullable: false
+          erb:formula: =MAXIFS(Statements!{{ActivationSeq}}, Statements!{{Graph}}, {{GraphId}})
+      NextActivationSeq:
+        description: Order 2. The activation number the next switched-on fact takes.
+        range: integer
+        annotations:
+          erb:fieldType: calculated
+          erb:nullable: false
+          erb:formula: ={{MaxActivationSeq}} + 1
+      MaxListedSortOrder:
+        description: Order 2. Highest list position among listed facts.
+        range: integer
+        annotations:
+          erb:fieldType: aggregation
+          erb:nullable: false
+          erb:formula: =MAXIFS(Statements!{{SortOrder}}, Statements!{{Graph}}, {{GraphId}}, Statements!{{ListedUnit}}, 1)
+      NextListedSortOrder:
+        description: Order 3. The list position a newly added fact takes.
+        range: integer
+        annotations:
+          erb:fieldType: calculated
+          erb:nullable: false
+          erb:formula: ={{MaxListedSortOrder}} + 1
+      MaxSortOrder:
+        description: Order 1. Highest sort order of any fact, listed or candidate.
+        range: integer
+        annotations:
+          erb:fieldType: aggregation
+          erb:nullable: false
+          erb:formula: =MAXIFS(Statements!{{SortOrder}}, Statements!{{Graph}}, {{GraphId}})
+      NextCandidateSortOrder:
+        description: Order 2. The sort order a new candidate fact, or a fact removed from the list, takes.
+        range: integer
+        annotations:
+          erb:fieldType: calculated
+          erb:nullable: false
+          erb:formula: ={{MaxSortOrder}} + 1
+  Rules:
+    description: 'The rule switches: the five of her page, and the two this rebuild added (IsAddition).'
+    attributes:
+      RuleId:
+        description: Key of the rule.
+        range: string
+        identifier: true
+      Label:
+        description: The rule's name on the page.
+        range: string
+        required: true
+      Explanation:
+        description: The rule's one-line explanation on the page.
+        range: string
+        required: true
+      IsEnabled:
+        description: The rule's checkbox.
+        range: boolean
+        required: true
+      SortOrder:
+        description: Position in the rule list.
+        range: integer
+        required: true
+      IsAddition:
+        description: TRUE for a rule this rebuild added. Her page has the five where it is FALSE, and shows no other.
+        range: boolean
+        required: true
+      Name:
+        description: Order 1. The rule's name.
+        range: string
+        annotations:
+          erb:fieldType: calculated
+          erb:nullable: false
+          erb:formula: ={{Label}}
+      CountOfFirings:
+        description: Order 27. Rule applications that fired, counting every derivation.
+        range: integer
+        annotations:
+          erb:fieldType: aggregation
+          erb:nullable: false
+          erb:formula: =SUMIFS(Firings!{{FiredUnit}}, Firings!{{Rule}}, {{RuleId}})
+  FiringKinds:
+    description: The ways a rule can apply. Domain and range belong to one rule but are worded apart; 'disjoint' names the rule the disjointness checks answer to; 'subproperty' and 'transitive' are the two kinds this rebuild added.
+    attributes:
+      FiringKindId:
+        description: Key of the kind.
+        range: string
+        identifier: true
+      Rule:
+        description: The rule switch this kind belongs to.
+        range: Rules
+        required: true
+      Wording:
+        description: How a conclusion card names the rule, as in 'Worked out by the inverse rule'.
+        range: string
+        required: true
+      SortOrder:
+        description: Order in which the page's reasoner tries the kinds for one fact.
+        range: integer
+        required: true
+      Name:
+        description: Order 1. The kind's wording.
+        range: string
+        annotations:
+          erb:fieldType: calculated
+          erb:nullable: false
+          erb:formula: ={{Wording}}
+      RuleEnabled:
+        description: Order 1. Whether the owning rule is switched on.
+        range: boolean
+        annotations:
+          erb:fieldType: lookup
+          erb:formula: =INDEX(Rules!{{IsEnabled}}, MATCH({{Rule}}, Rules!{{RuleId}}, 0))
+  Things:
+    description: Every individual and class the page can draw.
+    attributes:
+      ThingId:
+        description: Key of the thing; also its local name in the model namespace.
+        range: string
+        identifier: true
+      Label:
+        description: The name the page shows.
+        range: string
+        required: true
+      Kind:
+        description: '''individual'' or ''class''.'
+        range: string
+        required: true
+      SortOrder:
+        description: Position in the cast.
+        range: integer
+        required: true
+      Portrait:
+        description: The portrait drawn for this thing; set when its name matches a portrait alias.
+        range: Portraits
+      SubClassOf:
+        description: 'For a class: the ThingId of the broader class it is a kind of (rdfs:subClassOf). With the Subclass rule on, a member of this class is concluded to be a member of that one. Blank for an individual, and for a class that is a kind of nothing named here.'
+        range: string
+      PortraitName:
+        description: Order 1. The name on the portrait's Fandom page.
+        range: string
+        annotations:
+          erb:fieldType: lookup
+          erb:formula: =INDEX(Portraits!{{DisplayName}}, MATCH({{Portrait}}, Portraits!{{PortraitId}}, 0))
+      PortraitPage:
+        description: Order 1. The Fandom page credited for the portrait.
+        range: string
+        annotations:
+          erb:fieldType: lookup
+          erb:formula: =INDEX(Portraits!{{Page}}, MATCH({{Portrait}}, Portraits!{{PortraitId}}, 0))
+      PortraitImage:
+        description: Order 1. The original Fandom image.
+        range: string
+        annotations:
+          erb:fieldType: lookup
+          erb:formula: =INDEX(Portraits!{{Image}}, MATCH({{Portrait}}, Portraits!{{PortraitId}}, 0))
+      PortraitCrop:
+        description: Order 1. The portrait's crop as an SVG viewBox.
+        range: string
+        annotations:
+          erb:fieldType: lookup
+          erb:formula: =INDEX(Portraits!{{Crop}}, MATCH({{Portrait}}, Portraits!{{PortraitId}}, 0))
+      PortraitWidth:
+        description: Order 1. The original image's width in pixels.
+        range: integer
+        annotations:
+          erb:fieldType: lookup
+          erb:formula: =INDEX(Portraits!{{Width}}, MATCH({{Portrait}}, Portraits!{{PortraitId}}, 0))
+      PortraitHeight:
+        description: Order 1. The original image's height in pixels.
+        range: integer
+        annotations:
+          erb:fieldType: lookup
+          erb:formula: =INDEX(Portraits!{{Height}}, MATCH({{Portrait}}, Portraits!{{PortraitId}}, 0))
+      Name:
+        description: Order 1. The thing's name.
+        range: string
+        annotations:
+          erb:fieldType: calculated
+          erb:nullable: false
+          erb:formula: ={{Label}}
+      NodeKey:
+        description: Order 1. The key the graph draws this thing under.
+        range: string
+        annotations:
+          erb:fieldType: calculated
+          erb:nullable: false
+          erb:formula: ={{ThingId}}
+      CountOfChildren:
+        description: Order 29. People this thing is a parent of, stated or concluded.
+        range: integer
+        annotations:
+          erb:fieldType: aggregation
+          erb:nullable: false
+          erb:formula: =SUMIFS(Statements!{{ParentUnit}}, Statements!{{Subject}}, {{ThingId}})
+      CountOfGrandchildren:
+        description: Order 29. People this thing is a grandparent of.
+        range: integer
+        annotations:
+          erb:fieldType: aggregation
+          erb:nullable: false
+          erb:formula: =SUMIFS(Statements!{{GrandparentUnit}}, Statements!{{Subject}}, {{ThingId}})
+      CountOfDescendants:
+        description: Order 29. People this thing is an ancestor of.
+        range: integer
+        annotations:
+          erb:fieldType: aggregation
+          erb:nullable: false
+          erb:formula: =SUMIFS(Statements!{{AncestorUnit}}, Statements!{{Subject}}, {{ThingId}})
+      CountAsPlace:
+        description: Order 29. Holding attends facts whose object is this thing.
+        range: integer
+        annotations:
+          erb:fieldType: aggregation
+          erb:nullable: false
+          erb:formula: =SUMIFS(Statements!{{PlaceUnit}}, Statements!{{ObjectThing}}, {{ThingId}})
+      CountAsSubject:
+        description: Order 29. Holding facts about this thing.
+        range: integer
+        annotations:
+          erb:fieldType: aggregation
+          erb:nullable: false
+          erb:formula: =SUMIFS(Statements!{{HoldsUnit}}, Statements!{{Subject}}, {{ThingId}})
+      CountAsObject:
+        description: Order 29. Holding facts that point at this thing.
+        range: integer
+        annotations:
+          erb:fieldType: aggregation
+          erb:nullable: false
+          erb:formula: =SUMIFS(Statements!{{HoldsUnit}}, Statements!{{ObjectThing}}, {{ThingId}})
+      IsInGraph:
+        description: Order 30. True when the graph draws this thing.
+        range: boolean
+        annotations:
+          erb:fieldType: calculated
+          erb:nullable: false
+          erb:formula: =OR({{CountAsSubject}} > 0, {{CountAsObject}} > 0)
+      NodeKind:
+        description: 'Order 30. How the graph draws the thing: a class, a place someone attends, or a person.'
+        range: string
+        annotations:
+          erb:fieldType: calculated
+          erb:nullable: false
+          erb:formula: =IF({{Kind}} = "", "", IF({{Kind}} = "class", "class", IF({{CountAsPlace}} > 0, "place", "person")))
+  Portraits:
+    description: The page's Fandom portraits, including those for characters a reader may add.
+    attributes:
+      PortraitId:
+        description: 'Key of the portrait: the short name the page files it under.'
+        range: string
+        identifier: true
+      DisplayName:
+        description: The name on the portrait's Fandom page.
+        range: string
+        required: true
+      Page:
+        description: The Fandom page credited for the portrait.
+        range: string
+        required: true
+      Image:
+        description: The original Fandom image.
+        range: string
+        required: true
+      Crop:
+        description: 'The crop as an SVG viewBox: x y width height.'
+        range: string
+        required: true
+      Width:
+        description: The original image's width in pixels.
+        range: integer
+        required: true
+      Height:
+        description: The original image's height in pixels.
+        range: integer
+        required: true
+      SortOrder:
+        description: Position in the credits.
+        range: integer
+        required: true
+      Name:
+        description: Order 1. The portrait's name.
+        range: string
+        annotations:
+          erb:fieldType: calculated
+          erb:nullable: false
+          erb:formula: ={{DisplayName}}
+  PortraitAliases:
+    description: The names a portrait answers to. A new thing whose name matches an alias gets that portrait.
+    attributes:
+      PortraitAliasId:
+        description: 'Key: the name in lower case with single spaces.'
+        range: string
+        identifier: true
+      Portrait:
+        description: The portrait this name selects.
+        range: Portraits
+        required: true
+      Name:
+        description: Order 1. The alias.
+        range: string
+        annotations:
+          erb:fieldType: calculated
+          erb:nullable: false
+          erb:formula: ={{PortraitAliasId}}
+  Properties:
+    description: The properties, with what the symmetric, transitive, domain and range rules read. Axioms that relate one property to another (inverse, subproperty, chain, disjoint) are rows of PropertyAxioms. Ten are her page's; isAncestorOf was added by this rebuild.
+    attributes:
+      PropertyId:
+        description: Key of the property; also its local name in the model namespace.
+        range: string
+        identifier: true
+      Label:
+        description: The property's wording on the page.
+        range: string
+        required: true
+      PropertyKind:
+        description: '''object'' links two things, ''datatype'' links a thing to a value, ''type'' states class membership.'
+        range: string
+        required: true
+      Datatype:
+        description: The value's XML Schema datatype for a datatype property; blank otherwise.
+        range: string
+      IsUserAddable:
+        description: Offered in the page's Add fact form.
+        range: boolean
+        required: true
+      HasOneCurrentValue:
+        description: 'The page keeps one current value per person: switching a value on replaces the earlier one.'
+        range: boolean
+        required: true
+      IsSymmetric:
+        description: The symmetric rule makes this link true in both directions.
+        range: boolean
+        required: true
+      IsTransitive:
+        description: 'The transitive rule carries this link along itself: when A has it to B and B has it to C, A has it to C (owl:TransitiveProperty).'
+        range: boolean
+        required: true
+      DomainClass:
+        description: The class the domain rule gives this property's subject.
+        range: Things
+      RangeClass:
+        description: The class the range rule gives this property's object.
+        range: Things
+      SortOrder:
+        description: Position in the Add fact form's property list.
+        range: integer
+        required: true
+      ValueNodeLabel:
+        description: 'The small label under a value node for this property: ''role value'' or ''number value''.'
+        range: string
+      CurrentValueWording:
+        description: How the Add fact form names a replaced value, as in 'Stan now has grade level 5'.
+        range: string
+      InputName:
+        description: How the integer check names this property's value, as in 'for grade level'.
+        range: string
+      RecordKind:
+        description: 'The word the current-record summary uses for this property''s values: role, grade or school.'
+        range: string
+      RecordOrder:
+        description: Position of this property in the current-record summary.
+        range: integer
+      Name:
+        description: Order 1. The property's wording.
+        range: string
+        annotations:
+          erb:fieldType: calculated
+          erb:nullable: false
+          erb:formula: ={{Label}}
+  PropertyAxioms:
+    description: 'Axioms that relate one property to others, as OWL states them: an inverse (owl:inverseOf), a subproperty (rdfs:subPropertyOf), a two-link chain (owl:propertyChainAxiom) or a disjoint pair (owl:propertyDisjointWith). Property is the axiom''s subject, as OWL writes it. The candidate generator reads these rows.'
+    attributes:
+      PropertyAxiomId:
+        description: 'Key: kind:property, with ~other for a disjoint pair or a subproperty.'
+        range: string
+        identifier: true
+      Kind:
+        description: inverse, subproperty, chain or disjoint.
+        range: FiringKinds
+        required: true
+      Property:
+        description: 'The property the axiom is about: the one inverted, the narrower one of a subproperty, the one a chain derives, or the first of a disjoint pair.'
+        range: Properties
+        required: true
+      First:
+        description: The inverse property, the broader property a subproperty implies, the chain's first link, or the other property of a disjoint pair.
+        range: Properties
+        required: true
+      Second:
+        description: The chain's second link.
+        range: Properties
+      Name:
+        description: Order 1. The axiom's key.
+        range: string
+        annotations:
+          erb:fieldType: calculated
+          erb:nullable: false
+          erb:formula: ={{PropertyAxiomId}}
+  Statements:
+    description: Every fact the page can state or conclude about the cast. A listed fact appears in the page's fact list; the rest are candidates that only a rule can make hold.
+    attributes:
+      StatementId:
+        description: 'Key: subject|property|object-or-value.'
+        range: string
+        identifier: true
+      Graph:
+        description: The graph the fact belongs to.
+        range: Graphs
+        required: true
+      Subject:
+        description: What the fact describes.
+        range: Things
+        required: true
+      Property:
+        description: How the subject connects to the object.
+        range: Properties
+        required: true
+      ObjectThing:
+        description: The related thing, for an object or type property.
+        range: Things
+      ObjectValue:
+        description: The literal value, for a datatype property.
+        range: string
+      IsListed:
+        description: Shown in the page's fact list.
+        range: boolean
+        required: true
+      IsBuiltIn:
+        description: One of the page's teaching facts; the reader cannot remove it.
+        range: boolean
+        required: true
+      IsDetail:
+        description: One of Stan's detail facts that Show Stan's details switches on.
+        range: boolean
+        required: true
+      IsStated:
+        description: The fact's checkbox.
+        range: boolean
+        required: true
+      ActivationSeq:
+        description: When the fact was last switched on, as a running number; decides which value is current.
+        range: integer
+        required: true
+      SortOrder:
+        description: Position in the fact list; candidates follow the listed facts.
+        range: integer
+        required: true
+      SubjectLabel:
+        description: Order 1. The subject's name.
+        range: string
+        annotations:
+          erb:fieldType: lookup
+          erb:formula: =INDEX(Things!{{Label}}, MATCH({{Subject}}, Things!{{ThingId}}, 0))
+      PropertyLabel:
+        description: Order 1. The property's wording.
+        range: string
+        annotations:
+          erb:fieldType: lookup
+          erb:formula: =INDEX(Properties!{{Label}}, MATCH({{Property}}, Properties!{{PropertyId}}, 0))
+      ObjectLabel:
+        description: Order 1. The object's name, for an object or type property.
+        range: string
+        annotations:
+          erb:fieldType: lookup
+          erb:formula: =INDEX(Things!{{Label}}, MATCH({{ObjectThing}}, Things!{{ThingId}}, 0))
+      PropertyDatatype:
+        description: Order 1. The value's datatype, for a datatype property.
+        range: string
+        annotations:
+          erb:fieldType: lookup
+          erb:formula: =INDEX(Properties!{{Datatype}}, MATCH({{Property}}, Properties!{{PropertyId}}, 0))
+      PropertyHasOneCurrentValue:
+        description: Order 1. Whether the property keeps one current value per person.
+        range: boolean
+        annotations:
+          erb:fieldType: lookup
+          erb:formula: =INDEX(Properties!{{HasOneCurrentValue}}, MATCH({{Property}}, Properties!{{PropertyId}}, 0))
+      PropertyDomainClass:
+        description: Order 1. The property's domain class.
+        range: string
+        annotations:
+          erb:fieldType: lookup
+          erb:formula: =INDEX(Properties!{{DomainClass}}, MATCH({{Property}}, Properties!{{PropertyId}}, 0))
+      PropertyRangeClass:
+        description: Order 1. The property's range class.
+        range: string
+        annotations:
+          erb:fieldType: lookup
+          erb:formula: =INDEX(Properties!{{RangeClass}}, MATCH({{Property}}, Properties!{{PropertyId}}, 0))
+      LiteralQuote:
+        description: Order 1. The graph's literal quote mark.
+        range: string
+        annotations:
+          erb:fieldType: lookup
+          erb:formula: =INDEX(Graphs!{{LiteralQuote}}, MATCH({{Graph}}, Graphs!{{GraphId}}, 0))
+      LiteralTypeMarker:
+        description: Order 1. The graph's datatype marker.
+        range: string
+        annotations:
+          erb:fieldType: lookup
+          erb:formula: =INDEX(Graphs!{{LiteralTypeMarker}}, MATCH({{Graph}}, Graphs!{{GraphId}}, 0))
+      BuiltInSourceText:
+        description: Order 1. The graph's source line for a teaching fact.
+        range: string
+        annotations:
+          erb:fieldType: lookup
+          erb:formula: =INDEX(Graphs!{{BuiltInSourceText}}, MATCH({{Graph}}, Graphs!{{GraphId}}, 0))
+      UserSourceText:
+        description: Order 1. The graph's source line for a reader's fact.
+        range: string
+        annotations:
+          erb:fieldType: lookup
+          erb:formula: =INDEX(Graphs!{{UserSourceText}}, MATCH({{Graph}}, Graphs!{{GraphId}}, 0))
+      NextFactSortOrder:
+        description: Order 6. List position of the next fact to add.
+        range: integer
+        annotations:
+          erb:fieldType: lookup
+          erb:formula: =INDEX(Graphs!{{NextFactSortOrder}}, MATCH({{Graph}}, Graphs!{{GraphId}}, 0))
+      IsLiteral:
+        description: Order 1. True when the object is a value rather than a thing.
+        range: boolean
+        annotations:
+          erb:fieldType: calculated
+          erb:nullable: false
+          erb:formula: ={{ObjectThing}} = ""
+      ObjectText:
+        description: Order 2. The object's name or the value.
+        range: string
+        annotations:
+          erb:fieldType: calculated
+          erb:nullable: false
+          erb:formula: =IF({{ObjectThing}} = "", {{ObjectValue}}, {{ObjectLabel}})
+      Name:
+        description: Order 3. The fact in words.
+        range: string
+        annotations:
+          erb:fieldType: calculated
+          erb:nullable: false
+          erb:formula: =CONCAT({{SubjectLabel}}, " ", {{PropertyLabel}}, " ", {{ObjectText}})
+      Words:
+        description: Order 2. The fact as a conclusion card quotes it, with a literal written in Turtle form.
+        range: string
+        annotations:
+          erb:fieldType: calculated
+          erb:nullable: false
+          erb:formula: =CONCAT({{SubjectLabel}}, " ", {{PropertyLabel}}, " ", IF({{ObjectThing}} = "", CONCAT({{LiteralQuote}}, {{ObjectValue}}, {{LiteralQuote}}, {{LiteralTypeMarker}}, {{PropertyDatatype}}), {{ObjectLabel}}))
+      Source:
+        description: Order 2. Where a listed fact came from.
+        range: string
+        annotations:
+          erb:fieldType: calculated
+          erb:nullable: false
+          erb:formula: =IF({{IsBuiltIn}}, {{BuiltInSourceText}}, {{UserSourceText}})
+      SubjectPropertyKey:
+        description: Order 1. Groups the values one subject has for one property.
+        range: string
+        annotations:
+          erb:fieldType: calculated
+          erb:nullable: false
+          erb:formula: =CONCAT({{Subject}}, "|", {{Property}})
+      LatestSiblingActivationSeq:
+        description: Order 2. The most recent activation among this subject's values for this property.
+        range: integer
+        annotations:
+          erb:fieldType: aggregation
+          erb:nullable: false
+          erb:formula: =MAXIFS(Statements!{{ActivationSeq}}, Statements!{{SubjectPropertyKey}}, {{SubjectPropertyKey}})
+      IsInEffectWhenStated:
+        description: 'Order 3. Switched on at some time, and switching it on again puts it in effect with the number it has: its property keeps every value, or it is the most recently switched on of this subject''s values for this property. So a fact switched off and back on is the same statement as before (and the rulebook the same version).'
+        range: boolean
+        annotations:
+          erb:fieldType: calculated
+          erb:nullable: false
+          erb:formula: =AND({{ActivationSeq}} > 0, OR(NOT({{PropertyHasOneCurrentValue}}), {{ActivationSeq}} = {{LatestSiblingActivationSeq}}))
+      IsInEffect:
+        description: Order 3. Switched on and, for a one-value property, the most recently switched-on value. Drawn as a solid line.
+        range: boolean
+        annotations:
+          erb:fieldType: calculated
+          erb:nullable: false
+          erb:formula: =AND({{IsStated}}, OR(NOT({{PropertyHasOneCurrentValue}}), {{ActivationSeq}} = {{LatestSiblingActivationSeq}}))
+      ListedUnit:
+        description: Order 1. 1 when the fact is in the fact list.
+        range: integer
+        annotations:
+          erb:fieldType: calculated
+          erb:nullable: false
+          erb:formula: =IF({{IsListed}}, 1, 0)
+      InEffectUnit:
+        description: Order 4. 1 when the fact is in effect.
+        range: integer
+        annotations:
+          erb:fieldType: calculated
+          erb:nullable: false
+          erb:formula: =IF({{IsInEffect}}, 1, 0)
+      ListedOffUnit:
+        description: Order 4. 1 when the fact is listed but not in effect.
+        range: integer
+        annotations:
+          erb:fieldType: calculated
+          erb:nullable: false
+          erb:formula: =IF(AND({{IsListed}}, NOT({{IsInEffect}})), 1, 0)
+      IsNextToAdd:
+        description: Order 7. The fact the Add next fact button switches on.
+        range: boolean
+        annotations:
+          erb:fieldType: calculated
+          erb:nullable: false
+          erb:formula: =AND({{ListedOffUnit}} = 1, {{SortOrder}} = {{NextFactSortOrder}})
+      CountOfFiringsInRound1:
+        description: 'Order 6. Rule applications that conclude this fact by the first round: those whose premises hold after the round before. One that fires in a round fires in every later round.'
+        range: integer
+        annotations:
+          erb:fieldType: aggregation
+          erb:formula: =SUMIFS(Firings!{{FiredInRound1Unit}}, Firings!{{Target}}, {{StatementId}})
+      HoldsAfterRound1:
+        description: 'Order 7. TRUE when the fact is in effect or a rule has concluded it by the end of the first round. Blank when nothing states or concludes it: not known, never FALSE (open world: removing a statement does not say that its opposite is true).'
+        range: boolean
+        annotations:
+          erb:fieldType: calculated
+          erb:formula: =IF(OR({{IsInEffect}}, {{CountOfFiringsInRound1}} > 0), TRUE())
+      CountOfFiringsInRound2:
+        description: 'Order 10. Rule applications that conclude this fact by the second round: those whose premises hold after the round before. One that fires in a round fires in every later round.'
+        range: integer
+        annotations:
+          erb:fieldType: aggregation
+          erb:formula: =SUMIFS(Firings!{{FiredInRound2Unit}}, Firings!{{Target}}, {{StatementId}})
+      HoldsAfterRound2:
+        description: 'Order 11. TRUE when the fact is in effect or a rule has concluded it by the end of the second round. Blank when nothing states or concludes it: not known, never FALSE (open world: removing a statement does not say that its opposite is true).'
+        range: boolean
+        annotations:
+          erb:fieldType: calculated
+          erb:formula: =IF(OR({{IsInEffect}}, {{CountOfFiringsInRound2}} > 0), TRUE())
+      CountOfFiringsInRound3:
+        description: 'Order 14. Rule applications that conclude this fact by the third round: those whose premises hold after the round before. One that fires in a round fires in every later round.'
+        range: integer
+        annotations:
+          erb:fieldType: aggregation
+          erb:formula: =SUMIFS(Firings!{{FiredInRound3Unit}}, Firings!{{Target}}, {{StatementId}})
+      HoldsAfterRound3:
+        description: 'Order 15. TRUE when the fact is in effect or a rule has concluded it by the end of the third round. Blank when nothing states or concludes it: not known, never FALSE (open world: removing a statement does not say that its opposite is true).'
+        range: boolean
+        annotations:
+          erb:fieldType: calculated
+          erb:formula: =IF(OR({{IsInEffect}}, {{CountOfFiringsInRound3}} > 0), TRUE())
+      CountOfFiringsInRound4:
+        description: 'Order 18. Rule applications that conclude this fact by the fourth round: those whose premises hold after the round before. One that fires in a round fires in every later round.'
+        range: integer
+        annotations:
+          erb:fieldType: aggregation
+          erb:formula: =SUMIFS(Firings!{{FiredInRound4Unit}}, Firings!{{Target}}, {{StatementId}})
+      HoldsAfterRound4:
+        description: 'Order 19. TRUE when the fact is in effect or a rule has concluded it by the end of the fourth round. Blank when nothing states or concludes it: not known, never FALSE (open world: removing a statement does not say that its opposite is true).'
+        range: boolean
+        annotations:
+          erb:fieldType: calculated
+          erb:formula: =IF(OR({{IsInEffect}}, {{CountOfFiringsInRound4}} > 0), TRUE())
+      CountOfFiringsInRound5:
+        description: 'Order 22. Rule applications that conclude this fact by the fifth round: those whose premises hold after the round before. One that fires in a round fires in every later round.'
+        range: integer
+        annotations:
+          erb:fieldType: aggregation
+          erb:formula: =SUMIFS(Firings!{{FiredInRound5Unit}}, Firings!{{Target}}, {{StatementId}})
+      HoldsAfterRound5:
+        description: 'Order 23. TRUE when the fact is in effect or a rule has concluded it by the end of the fifth round. Blank when nothing states or concludes it: not known, never FALSE (open world: removing a statement does not say that its opposite is true).'
+        range: boolean
+        annotations:
+          erb:fieldType: calculated
+          erb:formula: =IF(OR({{IsInEffect}}, {{CountOfFiringsInRound5}} > 0), TRUE())
+      CountOfFiringsInRound6:
+        description: 'Order 26. Rule applications that conclude this fact by the sixth round: those whose premises hold after the round before. One that fires in a round fires in every later round.'
+        range: integer
+        annotations:
+          erb:fieldType: aggregation
+          erb:formula: =SUMIFS(Firings!{{FiredInRound6Unit}}, Firings!{{Target}}, {{StatementId}})
+      Holds:
+        description: 'Order 27. TRUE when in effect or concluded by an enabled rule; the graph draws it. Every rule is applied to everything known, six times over, as her page''s own reasoner loops (CountOfFiringsInRound1 to 6); Graphs.IsComplete says whether one more round would add anything. Blank when nothing states or concludes it: not known, never FALSE (open world: removing a statement does not say that its opposite is true).'
+        range: boolean
+        annotations:
+          erb:fieldType: calculated
+          erb:formula: =IF(OR({{IsInEffect}}, {{CountOfFiringsInRound6}} > 0), TRUE())
+      IsConclusion:
+        description: 'Order 28. TRUE when the fact holds only because a rule concluded it; drawn dashed. Blank otherwise: a stated fact is not a conclusion, and a fact nothing concludes is not known (never FALSE).'
+        range: boolean
+        annotations:
+          erb:fieldType: calculated
+          erb:formula: =IF(AND({{Holds}}, NOT({{IsInEffect}})), TRUE())
+      HoldsUnit:
+        description: Order 28. 1 when the fact holds.
+        range: integer
+        annotations:
+          erb:fieldType: calculated
+          erb:nullable: false
+          erb:formula: =IF({{Holds}}, 1, 0)
+      ConclusionUnit:
+        description: Order 29. 1 when the fact is a conclusion.
+        range: integer
+        annotations:
+          erb:fieldType: calculated
+          erb:nullable: false
+          erb:formula: =IF({{IsConclusion}}, 1, 0)
+      ConcludedRound:
+        description: Order 28. The round in which a rule first concluded this fact; 0 for a fact that is in effect, or not known.
+        range: integer
+        annotations:
+          erb:fieldType: calculated
+          erb:nullable: false
+          erb:formula: =IF({{IsInEffect}}, 0, IF({{HoldsAfterRound1}}, 1, IF({{HoldsAfterRound2}}, 2, IF({{HoldsAfterRound3}}, 3, IF({{HoldsAfterRound4}}, 4, IF({{HoldsAfterRound5}}, 5, IF({{Holds}}, 6, 0)))))))
+      AncestorUnit:
+        description: Order 28. 1 for a holding ancestor link.
+        range: integer
+        annotations:
+          erb:fieldType: calculated
+          erb:nullable: false
+          erb:formula: =IF(AND({{Holds}}, {{Property}} = "isAncestorOf"), 1, 0)
+      ParentUnit:
+        description: Order 28. 1 for a holding parent link.
+        range: integer
+        annotations:
+          erb:fieldType: calculated
+          erb:nullable: false
+          erb:formula: =IF(AND({{Holds}}, {{Property}} = "isParentOf"), 1, 0)
+      GrandparentUnit:
+        description: Order 28. 1 for a holding grandparent link.
+        range: integer
+        annotations:
+          erb:fieldType: calculated
+          erb:nullable: false
+          erb:formula: =IF(AND({{Holds}}, {{Property}} = "isGrandparentOf"), 1, 0)
+      PlaceUnit:
+        description: Order 28. 1 for a holding attends link.
+        range: integer
+        annotations:
+          erb:fieldType: calculated
+          erb:nullable: false
+          erb:formula: =IF(AND({{Holds}}, {{Property}} = "attends"), 1, 0)
+      FirstRoundOneOrderKey:
+        description: Order 7. Order key of the first one-premise rule application that concludes this fact from a stated fact, in the first round.
+        range: float
+        annotations:
+          erb:fieldType: aggregation
+          erb:nullable: false
+          erb:formula: =MINIFS(Firings!{{RoundOneOrderKey}}, Firings!{{Target}}, {{StatementId}}, Firings!{{RoundOneSingleFiredUnit}}, 1)
+      SnapPosition:
+        description: 'Order 29. Where the page''s reasoner meets this fact as a premise: a stated fact at its list position; a fact a one-premise rule concluded from a stated fact after every stated fact, in the order it was concluded (her page''s order); any other conclusion after those, by its round.'
+        range: float
+        annotations:
+          erb:fieldType: calculated
+          erb:nullable: false
+          erb:formula: =IF({{IsInEffect}}, {{SortOrder}}, IF({{FirstRoundOneOrderKey}} > 0, 100000 + {{FirstRoundOneOrderKey}}, IF({{Holds}}, ({{ConcludedRound}} * 1000000) + {{SortOrder}}, 0)))
+      FirstFiredOrderKey:
+        description: Order 32. Order key of the first rule application that concludes this fact, in the page reasoner's order.
+        range: float
+        annotations:
+          erb:fieldType: aggregation
+          erb:nullable: false
+          erb:formula: =MINIFS(Firings!{{OrderKey}}, Firings!{{Target}}, {{StatementId}}, Firings!{{FiredUnit}}, 1)
+      CountOfChosenFirings:
+        description: 'Order 36. Rule applications shown as this fact''s conclusion card: one for a conclusion, zero otherwise.'
+        range: integer
+        annotations:
+          erb:fieldType: aggregation
+          erb:nullable: false
+          erb:formula: =SUMIFS(Firings!{{ChosenUnit}}, Firings!{{Target}}, {{StatementId}})
+      SubjectNodeKey:
+        description: Order 1. The graph node this fact starts from.
+        range: string
+        annotations:
+          erb:fieldType: calculated
+          erb:nullable: false
+          erb:formula: ={{Subject}}
+      ObjectNodeKey:
+        description: 'Order 2. The graph node this fact points at: the thing, or one node per value and datatype.'
+        range: string
+        annotations:
+          erb:fieldType: calculated
+          erb:nullable: false
+          erb:formula: =IF({{ObjectThing}} = "", CONCAT("literal|", {{ObjectValue}}, "|", {{PropertyDatatype}}), {{ObjectThing}})
+      SubjectNodeKind:
+        description: Order 31. How the graph draws the subject.
+        range: string
+        annotations:
+          erb:fieldType: lookup
+          erb:formula: =INDEX(Things!{{NodeKind}}, MATCH({{Subject}}, Things!{{ThingId}}, 0))
+      ObjectThingNodeKind:
+        description: Order 31. How the graph draws the object thing.
+        range: string
+        annotations:
+          erb:fieldType: lookup
+          erb:formula: =INDEX(Things!{{NodeKind}}, MATCH({{ObjectThing}}, Things!{{ThingId}}, 0))
+      ObjectNodeKind:
+        description: 'Order 32. How the graph draws the object: a value, a class, a place or a person.'
+        range: string
+        annotations:
+          erb:fieldType: calculated
+          erb:nullable: false
+          erb:formula: =IF({{ObjectThing}} = "", "value", {{ObjectThingNodeKind}})
+      ObjectValueNodeLabel:
+        description: Order 1. The small label under a value node.
+        range: string
+        annotations:
+          erb:fieldType: lookup
+          erb:formula: =INDEX(Properties!{{ValueNodeLabel}}, MATCH({{Property}}, Properties!{{PropertyId}}, 0))
+      CountOfViolationsAsFirst:
+        description: Order 30. Violated disjointness checks naming this fact first.
+        range: integer
+        annotations:
+          erb:fieldType: aggregation
+          erb:nullable: false
+          erb:formula: =SUMIFS(DisjointChecks!{{ViolationUnit}}, DisjointChecks!{{First}}, {{StatementId}})
+      CountOfViolationsAsSecond:
+        description: Order 30. Violated disjointness checks naming this fact second.
+        range: integer
+        annotations:
+          erb:fieldType: aggregation
+          erb:nullable: false
+          erb:formula: =SUMIFS(DisjointChecks!{{ViolationUnit}}, DisjointChecks!{{Second}}, {{StatementId}})
+      IsInContradiction:
+        description: Order 31. Part of a contradiction the disjoint rule found; drawn in the alarm colour.
+        range: boolean
+        annotations:
+          erb:fieldType: calculated
+          erb:nullable: false
+          erb:formula: =OR({{CountOfViolationsAsFirst}} > 0, {{CountOfViolationsAsSecond}} > 0)
+      CountOfPendingFirings:
+        description: 'Order 30. Rule applications whose premises hold while this fact does not: what a further round would conclude.'
+        range: integer
+        annotations:
+          erb:fieldType: aggregation
+          erb:nullable: false
+          erb:formula: =SUMIFS(Firings!{{PendingUnit}}, Firings!{{Target}}, {{StatementId}})
+      PendingUnit:
+        description: Order 31. 1 when the rules that are on conclude this fact, and six rounds did not reach it.
+        range: integer
+        annotations:
+          erb:fieldType: calculated
+          erb:nullable: false
+          erb:formula: =IF({{CountOfPendingFirings}} > 0, 1, 0)
+  Firings:
+    description: 'Every way a rule could conclude a candidate fact from the facts that hold: one row per rule application, with the round it fires in.'
+    attributes:
+      FiringId:
+        description: 'Key: kind:premise(+premise)>conclusion.'
+        range: string
+        identifier: true
+      Kind:
+        description: How the rule applies.
+        range: FiringKinds
+        required: true
+      Rule:
+        description: The rule switch.
+        range: Rules
+        required: true
+      Target:
+        description: The fact this application concludes.
+        range: Statements
+        required: true
+      First:
+        description: The premise.
+        range: Statements
+        required: true
+      Second:
+        description: The second premise, for the property chain.
+        range: Statements
+      RuleEnabled:
+        description: Order 1. Whether the rule is switched on.
+        range: boolean
+        annotations:
+          erb:fieldType: lookup
+          erb:formula: =INDEX(Rules!{{IsEnabled}}, MATCH({{Rule}}, Rules!{{RuleId}}, 0))
+      KindWording:
+        description: Order 1. How the card names the rule.
+        range: string
+        annotations:
+          erb:fieldType: lookup
+          erb:formula: =INDEX(FiringKinds!{{Wording}}, MATCH({{Kind}}, FiringKinds!{{FiringKindId}}, 0))
+      KindSortOrder:
+        description: Order 1. The kind's place in the reasoner's order.
+        range: integer
+        annotations:
+          erb:fieldType: lookup
+          erb:formula: =INDEX(FiringKinds!{{SortOrder}}, MATCH({{Kind}}, FiringKinds!{{FiringKindId}}, 0))
+      TargetName:
+        description: Order 4. The concluded fact in words.
+        range: string
+        annotations:
+          erb:fieldType: lookup
+          erb:formula: =INDEX(Statements!{{Name}}, MATCH({{Target}}, Statements!{{StatementId}}, 0))
+      TargetSubjectLabel:
+        description: Order 2. The concluded fact's subject.
+        range: string
+        annotations:
+          erb:fieldType: lookup
+          erb:formula: =INDEX(Statements!{{SubjectLabel}}, MATCH({{Target}}, Statements!{{StatementId}}, 0))
+      TargetPropertyLabel:
+        description: Order 2. The concluded fact's property.
+        range: string
+        annotations:
+          erb:fieldType: lookup
+          erb:formula: =INDEX(Statements!{{PropertyLabel}}, MATCH({{Target}}, Statements!{{StatementId}}, 0))
+      TargetObjectText:
+        description: Order 3. The concluded fact's object.
+        range: string
+        annotations:
+          erb:fieldType: lookup
+          erb:formula: =INDEX(Statements!{{ObjectText}}, MATCH({{Target}}, Statements!{{StatementId}}, 0))
+      TargetIsConclusion:
+        description: Order 29. Whether the concluded fact is new.
+        range: boolean
+        annotations:
+          erb:fieldType: lookup
+          erb:formula: =INDEX(Statements!{{IsConclusion}}, MATCH({{Target}}, Statements!{{StatementId}}, 0))
+      TargetSubjectNodeKey:
+        description: Order 2. The concluded fact's subject node.
+        range: string
+        annotations:
+          erb:fieldType: lookup
+          erb:formula: =INDEX(Statements!{{SubjectNodeKey}}, MATCH({{Target}}, Statements!{{StatementId}}, 0))
+      TargetObjectNodeKey:
+        description: Order 3. The concluded fact's object node.
+        range: string
+        annotations:
+          erb:fieldType: lookup
+          erb:formula: =INDEX(Statements!{{ObjectNodeKey}}, MATCH({{Target}}, Statements!{{StatementId}}, 0))
+      TargetFirstFiredOrderKey:
+        description: Order 33. The order key of the concluded fact's first application.
+        range: float
+        annotations:
+          erb:fieldType: lookup
+          erb:formula: =INDEX(Statements!{{FirstFiredOrderKey}}, MATCH({{Target}}, Statements!{{StatementId}}, 0))
+      FirstWords:
+        description: Order 3. The premise as the card quotes it.
+        range: string
+        annotations:
+          erb:fieldType: lookup
+          erb:formula: =INDEX(Statements!{{Words}}, MATCH({{First}}, Statements!{{StatementId}}, 0))
+      SecondWords:
+        description: Order 3. The second premise as the card quotes it.
+        range: string
+        annotations:
+          erb:fieldType: lookup
+          erb:formula: =INDEX(Statements!{{Words}}, MATCH({{Second}}, Statements!{{StatementId}}, 0))
+      FirstIsInEffect:
+        description: Order 4. Whether the premise is in effect.
+        range: boolean
+        annotations:
+          erb:fieldType: lookup
+          erb:formula: =INDEX(Statements!{{IsInEffect}}, MATCH({{First}}, Statements!{{StatementId}}, 0))
+      FirstProperty:
+        description: Order 1. The premise's property key, as the card's axiom names it.
+        range: string
+        annotations:
+          erb:fieldType: lookup
+          erb:formula: =INDEX(Statements!{{Property}}, MATCH({{First}}, Statements!{{StatementId}}, 0))
+      FirstPropertyDomainClass:
+        description: Order 2. The premise property's domain class.
+        range: string
+        annotations:
+          erb:fieldType: lookup
+          erb:formula: =INDEX(Statements!{{PropertyDomainClass}}, MATCH({{First}}, Statements!{{StatementId}}, 0))
+      FirstPropertyRangeClass:
+        description: Order 2. The premise property's range class.
+        range: string
+        annotations:
+          erb:fieldType: lookup
+          erb:formula: =INDEX(Statements!{{PropertyRangeClass}}, MATCH({{First}}, Statements!{{StatementId}}, 0))
+      FirstSortOrder:
+        description: Order 1. The premise's list position.
+        range: integer
+        annotations:
+          erb:fieldType: lookup
+          erb:formula: =INDEX(Statements!{{SortOrder}}, MATCH({{First}}, Statements!{{StatementId}}, 0))
+      SecondIsInEffect:
+        description: Order 4. Whether the second premise is in effect.
+        range: boolean
+        annotations:
+          erb:fieldType: lookup
+          erb:formula: =INDEX(Statements!{{IsInEffect}}, MATCH({{Second}}, Statements!{{StatementId}}, 0))
+      FirstHoldsAfterRound1:
+        description: Order 8. Whether the premise holds after the first round.
+        range: boolean
+        annotations:
+          erb:fieldType: lookup
+          erb:formula: =INDEX(Statements!{{HoldsAfterRound1}}, MATCH({{First}}, Statements!{{StatementId}}, 0))
+      SecondHoldsAfterRound1:
+        description: Order 8. Whether the second premise holds after the first round.
+        range: boolean
+        annotations:
+          erb:fieldType: lookup
+          erb:formula: =INDEX(Statements!{{HoldsAfterRound1}}, MATCH({{Second}}, Statements!{{StatementId}}, 0))
+      FirstHoldsAfterRound2:
+        description: Order 12. Whether the premise holds after the second round.
+        range: boolean
+        annotations:
+          erb:fieldType: lookup
+          erb:formula: =INDEX(Statements!{{HoldsAfterRound2}}, MATCH({{First}}, Statements!{{StatementId}}, 0))
+      SecondHoldsAfterRound2:
+        description: Order 12. Whether the second premise holds after the second round.
+        range: boolean
+        annotations:
+          erb:fieldType: lookup
+          erb:formula: =INDEX(Statements!{{HoldsAfterRound2}}, MATCH({{Second}}, Statements!{{StatementId}}, 0))
+      FirstHoldsAfterRound3:
+        description: Order 16. Whether the premise holds after the third round.
+        range: boolean
+        annotations:
+          erb:fieldType: lookup
+          erb:formula: =INDEX(Statements!{{HoldsAfterRound3}}, MATCH({{First}}, Statements!{{StatementId}}, 0))
+      SecondHoldsAfterRound3:
+        description: Order 16. Whether the second premise holds after the third round.
+        range: boolean
+        annotations:
+          erb:fieldType: lookup
+          erb:formula: =INDEX(Statements!{{HoldsAfterRound3}}, MATCH({{Second}}, Statements!{{StatementId}}, 0))
+      FirstHoldsAfterRound4:
+        description: Order 20. Whether the premise holds after the fourth round.
+        range: boolean
+        annotations:
+          erb:fieldType: lookup
+          erb:formula: =INDEX(Statements!{{HoldsAfterRound4}}, MATCH({{First}}, Statements!{{StatementId}}, 0))
+      SecondHoldsAfterRound4:
+        description: Order 20. Whether the second premise holds after the fourth round.
+        range: boolean
+        annotations:
+          erb:fieldType: lookup
+          erb:formula: =INDEX(Statements!{{HoldsAfterRound4}}, MATCH({{Second}}, Statements!{{StatementId}}, 0))
+      FirstHoldsAfterRound5:
+        description: Order 24. Whether the premise holds after the fifth round.
+        range: boolean
+        annotations:
+          erb:fieldType: lookup
+          erb:formula: =INDEX(Statements!{{HoldsAfterRound5}}, MATCH({{First}}, Statements!{{StatementId}}, 0))
+      SecondHoldsAfterRound5:
+        description: Order 24. Whether the second premise holds after the fifth round.
+        range: boolean
+        annotations:
+          erb:fieldType: lookup
+          erb:formula: =INDEX(Statements!{{HoldsAfterRound5}}, MATCH({{Second}}, Statements!{{StatementId}}, 0))
+      FirstHolds:
+        description: Order 28. Whether the premise holds.
+        range: boolean
+        annotations:
+          erb:fieldType: lookup
+          erb:formula: =INDEX(Statements!{{Holds}}, MATCH({{First}}, Statements!{{StatementId}}, 0))
+      SecondHolds:
+        description: Order 28. Whether the second premise holds.
+        range: boolean
+        annotations:
+          erb:fieldType: lookup
+          erb:formula: =INDEX(Statements!{{Holds}}, MATCH({{Second}}, Statements!{{StatementId}}, 0))
+      TargetHolds:
+        description: Order 28. Whether the concluded fact holds.
+        range: boolean
+        annotations:
+          erb:fieldType: lookup
+          erb:formula: =INDEX(Statements!{{Holds}}, MATCH({{Target}}, Statements!{{StatementId}}, 0))
+      TargetProperty:
+        description: Order 1. The concluded fact's property key, as the card's axiom names it.
+        range: string
+        annotations:
+          erb:fieldType: lookup
+          erb:formula: =INDEX(Statements!{{Property}}, MATCH({{Target}}, Statements!{{StatementId}}, 0))
+      FirstSnapPosition:
+        description: Order 30. Where the reasoner meets the premise.
+        range: float
+        annotations:
+          erb:fieldType: lookup
+          erb:formula: =INDEX(Statements!{{SnapPosition}}, MATCH({{First}}, Statements!{{StatementId}}, 0))
+      SecondSnapPosition:
+        description: Order 30. Where the reasoner meets the second premise.
+        range: float
+        annotations:
+          erb:fieldType: lookup
+          erb:formula: =INDEX(Statements!{{SnapPosition}}, MATCH({{Second}}, Statements!{{StatementId}}, 0))
+      FiredInRound1Unit:
+        description: 'Order 5. 1 when the rule is on and this application''s premises are among facts that are in effect: it fires in the first round.'
+        range: integer
+        annotations:
+          erb:fieldType: calculated
+          erb:nullable: false
+          erb:formula: =IF(AND({{RuleEnabled}}, {{FirstIsInEffect}}, OR({{Second}} = "", {{SecondIsInEffect}})), 1, 0)
+      FiredInRound2Unit:
+        description: 'Order 9. 1 when the rule is on and this application''s premises are among what holds after the first round: it fires in the second round.'
+        range: integer
+        annotations:
+          erb:fieldType: calculated
+          erb:nullable: false
+          erb:formula: =IF(AND({{RuleEnabled}}, {{FirstHoldsAfterRound1}}, OR({{Second}} = "", {{SecondHoldsAfterRound1}})), 1, 0)
+      FiredInRound3Unit:
+        description: 'Order 13. 1 when the rule is on and this application''s premises are among what holds after the second round: it fires in the third round.'
+        range: integer
+        annotations:
+          erb:fieldType: calculated
+          erb:nullable: false
+          erb:formula: =IF(AND({{RuleEnabled}}, {{FirstHoldsAfterRound2}}, OR({{Second}} = "", {{SecondHoldsAfterRound2}})), 1, 0)
+      FiredInRound4Unit:
+        description: 'Order 17. 1 when the rule is on and this application''s premises are among what holds after the third round: it fires in the fourth round.'
+        range: integer
+        annotations:
+          erb:fieldType: calculated
+          erb:nullable: false
+          erb:formula: =IF(AND({{RuleEnabled}}, {{FirstHoldsAfterRound3}}, OR({{Second}} = "", {{SecondHoldsAfterRound3}})), 1, 0)
+      FiredInRound5Unit:
+        description: 'Order 21. 1 when the rule is on and this application''s premises are among what holds after the fourth round: it fires in the fifth round.'
+        range: integer
+        annotations:
+          erb:fieldType: calculated
+          erb:nullable: false
+          erb:formula: =IF(AND({{RuleEnabled}}, {{FirstHoldsAfterRound4}}, OR({{Second}} = "", {{SecondHoldsAfterRound4}})), 1, 0)
+      FiredInRound6Unit:
+        description: 'Order 25. 1 when the rule is on and this application''s premises are among what holds after the fifth round: it fires in the sixth round.'
+        range: integer
+        annotations:
+          erb:fieldType: calculated
+          erb:nullable: false
+          erb:formula: =IF(AND({{RuleEnabled}}, {{FirstHoldsAfterRound5}}, OR({{Second}} = "", {{SecondHoldsAfterRound5}})), 1, 0)
+      RoundOneSingleFiredUnit:
+        description: Order 6. 1 when this is a one-premise application that fires from a stated fact, in the first round.
+        range: integer
+        annotations:
+          erb:fieldType: calculated
+          erb:nullable: false
+          erb:formula: =IF(AND({{FiredInRound1Unit}} = 1, {{Second}} = ""), 1, 0)
+      RoundOneOrderKey:
+        description: 'Order 2. For a one-premise application: its place in the reasoner''s first round.'
+        range: float
+        annotations:
+          erb:fieldType: calculated
+          erb:nullable: false
+          erb:formula: =({{FirstSortOrder}} * 10) + {{KindSortOrder}}
+      PendingUnit:
+        description: 'Order 29. 1 when the rule is on and the premises hold, and the conclusion does not: six rounds were not enough to reach it.'
+        range: integer
+        annotations:
+          erb:fieldType: calculated
+          erb:nullable: false
+          erb:formula: =IF(AND({{RuleEnabled}}, {{FirstHolds}}, OR({{Second}} = "", {{SecondHolds}}), NOT({{TargetHolds}})), 1, 0)
+      FiredUnit:
+        description: Order 26. 1 when this application fires in one of the six rounds.
+        range: integer
+        annotations:
+          erb:fieldType: calculated
+          erb:nullable: false
+          erb:formula: ={{FiredInRound6Unit}}
+      Round:
+        description: 'Order 26. The round in which this application first fires: 1 when every premise is a stated fact, 2 when a premise was concluded in the first round, and so on; 0 when it does not fire.'
+        range: integer
+        annotations:
+          erb:fieldType: calculated
+          erb:nullable: false
+          erb:formula: =IF({{FiredInRound1Unit}} = 1, 1, IF({{FiredInRound2Unit}} = 1, 2, IF({{FiredInRound3Unit}} = 1, 3, IF({{FiredInRound4Unit}} = 1, 4, IF({{FiredInRound5Unit}} = 1, 5, IF({{FiredInRound6Unit}} = 1, 6, 0))))))
+      OrderKey:
+        description: 'Order 31. The page reasoner''s order: by round, then premise, then rule kind, then second premise.'
+        range: float
+        annotations:
+          erb:fieldType: calculated
+          erb:nullable: false
+          erb:formula: =({{Round}} * 1000000000000000) + ({{FirstSnapPosition}} * 100000000) + ({{KindSortOrder}} * 10000000) + IF({{Second}} = "", 0, {{SecondSnapPosition}})
+      IsChosen:
+        description: 'Order 34. The application the conclusions panel shows for its fact: the first one in the reasoner''s order.'
+        range: boolean
+        annotations:
+          erb:fieldType: calculated
+          erb:nullable: false
+          erb:formula: =AND({{FiredUnit}} = 1, {{TargetIsConclusion}}, {{OrderKey}} = {{TargetFirstFiredOrderKey}})
+      ChosenUnit:
+        description: Order 35. 1 when this application is shown.
+        range: integer
+        annotations:
+          erb:fieldType: calculated
+          erb:nullable: false
+          erb:formula: =IF({{IsChosen}}, 1, 0)
+      CardText:
+        description: Order 35. The conclusion card's provenance line, in the page's wording.
+        range: string
+        annotations:
+          erb:fieldType: calculated
+          erb:nullable: false
+          erb:formula: =IF({{IsChosen}}, CONCAT("Worked out by the ", {{KindWording}}, " from “", {{FirstWords}}, "”", IF(OR({{Kind}} = "chain", {{Kind}} = "transitive"), CONCAT(" and “", {{SecondWords}}, "”"), IF({{Kind}} = "domain", CONCAT(" and “", {{FirstProperty}}, " has domain ", {{FirstPropertyDomainClass}}, "”"), IF({{Kind}} = "range", CONCAT(" and “", {{FirstProperty}}, " has range ", {{FirstPropertyRangeClass}}, "”"), IF({{Kind}} = "subproperty", CONCAT(" and “", {{FirstProperty}}, " is a subproperty of ", {{TargetProperty}}, "”"), "")))), "."), "")
+      Name:
+        description: Order 1. The application's key.
+        range: string
+        annotations:
+          erb:fieldType: calculated
+          erb:nullable: false
+          erb:formula: ={{FiringId}}
+  DisjointChecks:
+    description: 'Every pair the disjointness rule watches: the same two people linked by two disjoint properties.'
+    attributes:
+      DisjointCheckId:
+        description: 'Key: first fact~second property.'
+        range: string
+        identifier: true
+      Graph:
+        description: The graph.
+        range: Graphs
+        required: true
+      Rule:
+        description: The rule switch.
+        range: Rules
+        required: true
+      First:
+        description: The first link.
+        range: Statements
+        required: true
+      Second:
+        description: The disjoint link between the same pair, in the same direction.
+        range: Statements
+        required: true
+      RuleEnabled:
+        description: Order 1. Whether the disjointness rule is on.
+        range: boolean
+        annotations:
+          erb:fieldType: lookup
+          erb:formula: =INDEX(Rules!{{IsEnabled}}, MATCH({{Rule}}, Rules!{{RuleId}}, 0))
+      FirstHolds:
+        description: Order 28. Whether the first link holds.
+        range: boolean
+        annotations:
+          erb:fieldType: lookup
+          erb:formula: =INDEX(Statements!{{Holds}}, MATCH({{First}}, Statements!{{StatementId}}, 0))
+      SecondHolds:
+        description: Order 28. Whether the second link holds.
+        range: boolean
+        annotations:
+          erb:fieldType: lookup
+          erb:formula: =INDEX(Statements!{{Holds}}, MATCH({{Second}}, Statements!{{StatementId}}, 0))
+      SubjectLabel:
+        description: Order 2. The person recorded with both links.
+        range: string
+        annotations:
+          erb:fieldType: lookup
+          erb:formula: =INDEX(Statements!{{SubjectLabel}}, MATCH({{First}}, Statements!{{StatementId}}, 0))
+      ObjectLabel:
+        description: Order 2. The other person.
+        range: string
+        annotations:
+          erb:fieldType: lookup
+          erb:formula: =INDEX(Statements!{{ObjectLabel}}, MATCH({{First}}, Statements!{{StatementId}}, 0))
+      ViolationUnit:
+        description: Order 29. 1 when both links hold.
+        range: integer
+        annotations:
+          erb:fieldType: calculated
+          erb:nullable: false
+          erb:formula: =IF(AND({{RuleEnabled}}, {{FirstHolds}}, {{SecondHolds}}), 1, 0)
+      AlarmText:
+        description: Order 30. The page's contradiction alert, blank when there is none.
+        range: string
+        annotations:
+          erb:fieldType: calculated
+          erb:nullable: false
+          erb:formula: =IF({{ViolationUnit}} = 1, CONCAT("Contradiction found. ", {{SubjectLabel}}, " is recorded as both parent and spouse of ", {{ObjectLabel}}, ". Check those facts and the selected disjoint rule."), "")
+      Name:
+        description: Order 1. The check's key.
+        range: string
+        annotations:
+          erb:fieldType: calculated
+          erb:nullable: false
+          erb:formula: ={{DisjointCheckId}}
+  Vocabularies:
+    description: The vocabularies outside this ontology that its terms are written in or linked to. This rebuild added the table; her page links to none.
+    attributes:
+      VocabularyId:
+        description: Key of the vocabulary; also the prefix its terms are written with.
+        range: string
+        identifier: true
+      Label:
+        description: The vocabulary's name.
+        range: string
+        required: true
+      Namespace:
+        description: The IRI every term of the vocabulary starts with.
+        range: string
+        required: true
+      Homepage:
+        description: Where the vocabulary is described.
+        range: string
+      SortOrder:
+        description: Position in the list.
+        range: integer
+        required: true
+      Name:
+        description: Order 1. The vocabulary's name.
+        range: string
+        annotations:
+          erb:fieldType: calculated
+          erb:nullable: false
+          erb:formula: ={{Label}}
+      CountOfLinks:
+        description: Order 1. Terms of this ontology written in or linked to this vocabulary.
+        range: integer
+        annotations:
+          erb:fieldType: aggregation
+          erb:nullable: false
+          erb:formula: =COUNTIFS(VocabularyLinks!{{Vocabulary}}, Vocabularies!{{VocabularyId}})
+  VocabularyLinks:
+    description: 'How this ontology''s terms relate to terms defined elsewhere. A term her own Turtle model defines is written with her IRI (Relation ''is''); every other term is written in this ontology''s own namespace (__meta__ model_namespace) and may be linked to a wider vocabulary''s term. This rebuild added the table. No rule here concludes a fact in an outside vocabulary: the links are for whoever reads the exported OWL.'
+    attributes:
+      VocabularyLinkId:
+        description: 'Key: term~prefix:name.'
+        range: string
+        identifier: true
+      Thing:
+        description: The class or individual of this ontology the link is about; blank when it is about a property.
+        range: Things
+      Property:
+        description: The property of this ontology the link is about; blank when it is about a thing.
+        range: Properties
+      Relation:
+        description: '''is'' when the term IS the outside term: it is written with that IRI and no other. Otherwise the predicate that links it to the outside term: rdfs:subClassOf, owl:equivalentClass, rdfs:subPropertyOf or owl:equivalentProperty.'
+        range: string
+        required: true
+      Vocabulary:
+        description: The outside vocabulary.
+        range: Vocabularies
+        required: true
+      LocalName:
+        description: The outside term's name within its vocabulary.
+        range: string
+        required: true
+      SortOrder:
+        description: Position in the list.
+        range: integer
+        required: true
+      Namespace:
+        description: Order 1. The vocabulary's namespace.
+        range: string
+        annotations:
+          erb:fieldType: lookup
+          erb:formula: =INDEX(Vocabularies!{{Namespace}}, MATCH({{Vocabulary}}, Vocabularies!{{VocabularyId}}, 0))
+      ThingLabel:
+        description: Order 1. The thing's name.
+        range: string
+        annotations:
+          erb:fieldType: lookup
+          erb:formula: =INDEX(Things!{{Label}}, MATCH({{Thing}}, Things!{{ThingId}}, 0))
+      PropertyLabel:
+        description: Order 1. The property's wording.
+        range: string
+        annotations:
+          erb:fieldType: lookup
+          erb:formula: =INDEX(Properties!{{Label}}, MATCH({{Property}}, Properties!{{PropertyId}}, 0))
+      Iri:
+        description: Order 2. The outside term's IRI.
+        range: string
+        annotations:
+          erb:fieldType: calculated
+          erb:nullable: false
+          erb:formula: =CONCAT({{Namespace}}, {{LocalName}})
+      Curie:
+        description: Order 1. The outside term as prefix:name.
+        range: string
+        annotations:
+          erb:fieldType: calculated
+          erb:nullable: false
+          erb:formula: =CONCAT({{Vocabulary}}, ":", {{LocalName}})
+      TermLabel:
+        description: Order 2. The name of the thing or property the link is about.
+        range: string
+        annotations:
+          erb:fieldType: calculated
+          erb:nullable: false
+          erb:formula: =IF({{Thing}} = "", {{PropertyLabel}}, {{ThingLabel}})
+      Name:
+        description: Order 3. The link in words.
+        range: string
+        annotations:
+          erb:fieldType: calculated
+          erb:nullable: false
+          erb:formula: =CONCAT({{TermLabel}}, " ", {{Relation}}, " ", {{Curie}})
+  CompetencyQuestions:
+    description: Questions an ontologist would ask of this ontology, written from Talisman's explainer (not from the axioms), each with the answer it expects and the rules it is asked with. orchestration/owl_reasoner.py ask answers them by the engine's values, by HermiT and by SHACL's closed world.
+    attributes:
+      CompetencyQuestionId:
+        description: Key of the question.
+        range: string
+        identifier: true
+      Question:
+        description: The question in words.
+        range: string
+        required: true
+      Subject:
+        description: What the question asks about.
+        range: Things
+        required: true
+      Property:
+        description: The link or kind asked about (isA for "is a").
+        range: Properties
+        required: true
+      Object:
+        description: The thing or class asked about.
+        range: Things
+        required: true
+      Expected:
+        description: 'The answer an ontologist expects: holds, does-not-hold or not-known (open world: nothing says either way).'
+        range: string
+        required: true
+      RulesOn:
+        description: 'The rules the question is asked with, comma separated (Rules ids): it is asked only when every one is on.'
+        range: string
+        required: true
+      Source:
+        description: What in Talisman's explainer the question comes from.
+        range: string
+        required: true
+      SortOrder:
+        description: Position in the list.
+        range: integer
+        required: true
+  Scenarios:
+    description: The page's buttons. Each one is a fact baseline, explicit fact changes and rule settings, applied in that order.
+    attributes:
+      ScenarioId:
+        description: Key of the button.
+        range: string
+        identifier: true
+      Graph:
+        description: The graph.
+        range: Graphs
+        required: true
+      Label:
+        description: The button's text.
+        range: string
+        required: true
+      Note:
+        description: The note shown under the buttons after this one is pressed; blank clears it.
+        range: string
+      SortOrder:
+        description: Position among the buttons.
+        range: integer
+        required: true
+      ButtonGroup:
+        description: '''stan'' for the two imagined changes, ''facts'' for the buttons under the fact list.'
+        range: string
+        required: true
+      IsPrimary:
+        description: Drawn as the filled button.
+        range: boolean
+        required: true
+      FactBaseline:
+        description: 'What happens to every listed fact first: keep, built-in (teaching facts on, others off), built-in-detail, all-off, activate-all (each switched on in list order), or next (the next fact on).'
+        range: string
+        required: true
+      Layout:
+        description: The node layout the graph returns to; blank keeps the current positions.
+        range: string
+      ClearsSelection:
+        description: Clears the selected node or line.
+        range: boolean
+        required: true
+      ClearsFormMessage:
+        description: Clears the Add fact form's message.
+        range: boolean
+        required: true
+      Name:
+        description: Order 1. The button's text.
+        range: string
+        annotations:
+          erb:fieldType: calculated
+          erb:nullable: false
+          erb:formula: ={{Label}}
+      GraphHasFactsToAdd:
+        description: Order 7. Whether a listed fact can still be added.
+        range: boolean
+        annotations:
+          erb:fieldType: lookup
+          erb:formula: =INDEX(Graphs!{{HasFactsToAdd}}, MATCH({{Graph}}, Graphs!{{GraphId}}, 0))
+      IsAvailable:
+        description: Order 8. False only for Add next fact once every listed fact is in effect.
+        range: boolean
+        annotations:
+          erb:fieldType: calculated
+          erb:nullable: false
+          erb:formula: =OR({{FactBaseline}} <> "next", {{GraphHasFactsToAdd}})
+  ScenarioFactChanges:
+    description: Fact changes a button makes after its baseline. A blank object key matches every listed value of the property.
+    attributes:
+      ScenarioFactChangeId:
+        description: Key of the change.
+        range: string
+        identifier: true
+      Scenario:
+        description: The button.
+        range: Scenarios
+        required: true
+      Subject:
+        description: The subject whose facts change.
+        range: Things
+        required: true
+      Property:
+        description: The property whose facts change.
+        range: Properties
+        required: true
+      ObjectKey:
+        description: The object thing's key or the literal value; blank for every listed value.
+        range: string
+      Action:
+        description: '''on'' switches the fact on as the newest value; ''off'' switches it off.'
+        range: string
+        required: true
+      AddsToList:
+        description: Adds the fact to the fact list first when it is not listed.
+        range: boolean
+        required: true
+      SortOrder:
+        description: Order of the change within the button.
+        range: integer
+        required: true
+      Name:
+        description: Order 1. The change's key.
+        range: string
+        annotations:
+          erb:fieldType: calculated
+          erb:nullable: false
+          erb:formula: ={{ScenarioFactChangeId}}
+  ScenarioRuleSettings:
+    description: Rule switches a button sets.
+    attributes:
+      ScenarioRuleSettingId:
+        description: Key of the setting.
+        range: string
+        identifier: true
+      Scenario:
+        description: The button.
+        range: Scenarios
+        required: true
+      Rule:
+        description: The rule switch.
+        range: Rules
+        required: true
+      IsEnabled:
+        description: The state the button puts the switch in.
+        range: boolean
+        required: true
+      Name:
+        description: Order 1. The setting's key.
+        range: string
+        annotations:
+          erb:fieldType: calculated
+          erb:nullable: false
+          erb:formula: ={{ScenarioRuleSettingId}}
+  NodeLayouts:
+    description: Node positions in the graph's 380 by 480 drawing, one set per layout.
+    attributes:
+      NodeLayoutId:
+        description: 'Key: layout:node.'
+        range: string
+        identifier: true
+      Layout:
+        description: 'The layout: ''default'' or ''stan-details''.'
+        range: string
+        required: true
+      NodeKey:
+        description: 'The node: a thing''s key, or literal|value|datatype.'
+        range: string
+        required: true
+      X:
+        description: Horizontal position.
+        range: integer
+        required: true
+      Y:
+        description: Vertical position.
+        range: integer
+        required: true
+      Name:
+        description: Order 1. The position's key.
+        range: string
+        annotations:
+          erb:fieldType: calculated
+          erb:nullable: false
+          erb:formula: ={{NodeLayoutId}}
+  LayoutSlots:
+    description: Places for nodes no layout positions, used in turn.
+    attributes:
+      LayoutSlotId:
+        description: Key of the slot.
+        range: string
+        identifier: true
+      SortOrder:
+        description: Order in which slots are used.
+        range: integer
+        required: true
+      X:
+        description: Horizontal position.
+        range: integer
+        required: true
+      Y:
+        description: Vertical position.
+        range: integer
+        required: true
+      Name:
+        description: Order 1. The slot's key.
+        range: string
+        annotations:
+          erb:fieldType: calculated
+          erb:nullable: false
+          erb:formula: ={{LayoutSlotId}}
+  PageTexts:
+    description: The page's wording, one row per string. {name}-style placeholders are filled by the page.
+    attributes:
+      PageTextId:
+        description: Key of the string.
+        range: string
+        identifier: true
+      Text:
+        description: The string.
+        range: string
+        required: true
+      Name:
+        description: Order 1. The string's key.
+        range: string
+        annotations:
+          erb:fieldType: calculated
+          erb:nullable: false
+          erb:formula: ={{PageTextId}}
+  Engines:
+    description: The execution engines the page can be computed by. Each is a build output of this rulebook.
+    attributes:
+      EngineId:
+        description: Key of the engine; the page sends it with every request.
+        range: string
+        identifier: true
+      Label:
+        description: The engine's name in the switcher.
+        range: string
+        required: true
+      Substrate:
+        description: The conformance harness's name for this substrate.
+        range: string
+        required: true
+      IsDefault:
+        description: The engine a first visit starts on, on every tab; the header then computes every page with the engine picked there.
+        range: boolean
+        required: true
+      Description:
+        description: What computes the page on this engine.
+        range: string
+        required: true
+      SortOrder:
+        description: Position in the switcher.
+        range: integer
+        required: true
+      Name:
+        description: Order 1. The engine's name.
+        range: string
+        annotations:
+          erb:fieldType: calculated
+          erb:nullable: false
+          erb:formula: ={{Label}}
+  RulebookTools:
+    description: What each rulebook tool adds, for each form of the rulebook. The explainer page and the ontology form's editor list the ontology form's tools; the concept form's editor lists the concept form's. The two forms are the same facts, so they list the same tools.
+    attributes:
+      RulebookToolId:
+        description: Key of the tool.
+        range: string
+        identifier: true
+      Label:
+        description: The tool's name.
+        range: string
+        required: true
+      Adds:
+        description: What it adds, for this form of the rulebook.
+        range: string
+        required: true
+      Href:
+        description: Where its link goes; 'editor' means this form's running rulebook editor.
+        range: string
+      LinkText:
+        description: The link's text.
+        range: string
+      SortOrder:
+        description: Position in the panel.
+        range: integer
+        required: true
+      Form:
+        description: 'Which form of the rulebook the tool is about: ontology (things, properties, statements) or concept (tables).'
+        range: string
+        required: true
+      Name:
+        description: Order 1. The tool's name.
+        range: string
+        annotations:
+          erb:fieldType: calculated
+          erb:nullable: false
+          erb:formula: ={{Label}}
+  RulebookVersions:
+    description: 'The versions of the rulebook after version 1, one row per version. Version 1 is this rulebook file, what the platform builds; every later version is a Save in the app, kept here, in the app''s own database, and never in this file. A database the build loads again from this file has none (Dev''s versions go with it); a published stage''s database keeps its own. The app reads them from the view and writes the base table, and keeps the table out of the town: its rows are no change to save, no engine mirrors them, and Excel and the concept form leave it out. Make v1 writes a version into the rulebook file as the new version 1.'
+    attributes:
+      RulebookVersionId:
+        description: 'Key of the row: an id the app gives each saved version.'
+        range: string
+        identifier: true
+      Number:
+        description: The version's number, 2 or more (version 1 is the rulebook file). A Save whose rows say what a kept version says is that version again and adds no row.
+        range: integer
+      VersionName:
+        description: The name the version was saved under; blank when it was given none.
+        range: string
+      Hash:
+        description: 'SHA-256 of what the version says: every table''s fields and stored rows, without the __meta__ rows that only name the version (rulebook-version, version-name). Two versions that say the same have the same hash.'
+        range: string
+      SavedAt:
+        description: When the version was saved.
+        range: datetime
+      BaseNumber:
+        description: The version the rows were changed from when this one was saved.
+        range: integer
+      SetAsideAt:
+        description: 'Blank while the row is a version. Set when Make v1 made a version the new version 1: the versions kept until then are set aside, not deleted, and the Versions page no longer lists them.'
+        range: datetime
+      RowsJson:
+        description: 'The version''s stored rows as JSON text: each table''s name and its rows, stored fields only.'
+        range: string
+      Name:
+        description: Order 1. The version as the Versions page names it.
+        range: string
+        annotations:
+          erb:fieldType: calculated
+          erb:nullable: false
+          erb:formula: =CONCAT("v", {{Number}})
+  ERBTables:
+    description: One row per table in this rulebook, mirrored from its structure by the Sync step. Security permissions and delivery features point at these rows rather than at bare table names.
+    attributes:
+      ERBTableId:
+        description: The rulebook table name, exactly as it appears as a top-level key. Stable identity for this row.
+        range: string
+        identifier: true
+      TableName:
+        description: The rulebook table name again, kept as a plain column so it can be displayed and filtered like any other field.
+        range: string
+      Description:
+        description: What this table holds. Copied from the rulebook on first sync and never overwritten afterwards, so edits made here stick.
+        range: string
+      IsMetaTable:
+        description: True when this table exists to serve the editor or a module (an ERB table, a settings bag) rather than the domain. Set by sync.
+        range: boolean
+      IsTenantScoped:
+        description: True when rows of this table belong to one tenant and must be filtered by tenant for every non-exempt role.
+        range: boolean
+      TenantParentTable:
+        description: 'For a tenant-scoped table with no tenant column of its own: the parent table the tenant is reached through.'
+        range: ERBTables
+        annotations:
+          erb:keys: name datatype type nullable RelatedTo Description
+      TenantParentField:
+        description: The field on this table that points at TenantParentTable, when tenancy is inherited from a parent.
+        range: string
+      SortOrder:
+        description: Display order in lists and reports.
+        range: integer
+  ERBFields:
+    description: One row per field of every table in this rulebook, mirrored by the Sync step. Field-level permissions point at these rows.
+    attributes:
+      ERBFieldId:
+        description: Stable key in the form Table.Field, for example Orders.CustomerEmail.
+        range: string
+        identifier: true
+      ERBTable:
+        description: The table this field belongs to.
+        range: ERBTables
+        annotations:
+          erb:keys: name datatype type nullable RelatedTo Description
+      FieldName:
+        description: The field name as it appears in the rulebook schema.
+        range: string
+      FieldType:
+        description: 'How the value is produced: raw, calculated, lookup, relationship or aggregation. Only raw and relationship fields are real columns on the base table.'
+        range: string
+      Datatype:
+        description: 'The rulebook datatype: string, integer, number, boolean, datetime.'
+        range: string
+      IsPrimaryKey:
+        description: True for the field that identifies a row of its table.
+        range: boolean
+      Description:
+        description: What this field means. Copied from the rulebook on first sync and never overwritten afterwards.
+        range: string
+  ERBRoles:
+    description: A named role that users hold. Its default CRUD and default row filter apply to every table unless an ERBRoleTablePermissions row overrides them. Each role becomes a database role and gets its own schema of permitted views.
+    attributes:
+      ERBRoleId:
+        description: Stable key such as admin or customer. Becomes the database role name with dashes replaced by underscores.
+        range: string
+        identifier: true
+      Title:
+        description: Human-readable name shown in the editor.
+        range: string
+      Description:
+        description: What this role is for and who typically holds it.
+        range: string
+      DefaultCRUD:
+        description: Default permissions as any subset of the letters C, R, U and D, for example R or CRUD. Applies to every table with no override.
+        range: string
+      DefaultRowFilter:
+        description: Default row restriction as a predicate, for example customer_email = {{email}}. Empty means every row. Overridden per table by ERBRoleTablePermissions.RowFilter.
+        range: string
+      IsAdminEquivalent:
+        description: True for a role that bypasses every restriction and sees every table and row.
+        range: boolean
+      IsTenantExempt:
+        description: True for a role allowed to see across tenants; tenant-scoped tables then need no row filter for it.
+        range: boolean
+      SortOrder:
+        description: Display order.
+        range: integer
+  ERBUsers:
+    description: The people and service accounts that sign in to the application, each holding one role. Identity helpers can resolve a signed-in user to a row here by email or external id.
+    attributes:
+      ERBUserId:
+        description: Stable key for this user, for example the lower-cased email address.
+        range: string
+        identifier: true
+      EmailAddress:
+        description: The email address the user signs in with. Unique.
+        range: string
+      DisplayName:
+        description: Name shown in the application.
+        range: string
+      ERBRole:
+        description: The role this user holds.
+        range: ERBRoles
+        annotations:
+          erb:keys: name datatype type nullable RelatedTo Description
+      ExternalUserId:
+        description: The subject (sub) claim of the identity provider token, when the application resolves users by id rather than email.
+        range: string
+      IsActive:
+        description: False disables the account without deleting its history.
+        range: boolean
+  ERBRoleTablePermissions:
+    description: A per-table override of one role default CRUD and row filter. A table with no row here inherits the role defaults.
+    attributes:
+      ERBRoleTablePermissionId:
+        description: Stable key in the form role.table, for example customer.Orders.
+        range: string
+        identifier: true
+      ERBRole:
+        description: The role this override belongs to.
+        range: ERBRoles
+        annotations:
+          erb:keys: name datatype type nullable RelatedTo Description
+      ERBTable:
+        description: The table being overridden.
+        range: ERBTables
+        annotations:
+          erb:keys: name datatype type nullable RelatedTo Description
+      CRUD:
+        description: Permissions for this table as a subset of C, R, U and D. Empty means no access.
+        range: string
+      RowFilter:
+        description: Row restriction for this table as a predicate; may use {{variable}} placeholders. Empty falls back to the role default filter.
+        range: string
+  ERBRoleFieldPermissions:
+    description: A per-field override for one role, used to hide or protect individual columns such as cost, margin or personal data that the table-level grant would otherwise expose.
+    attributes:
+      ERBRoleFieldPermissionId:
+        description: Stable key in the form role.table.field, for example customer.Orders.Margin.
+        range: string
+        identifier: true
+      ERBRole:
+        description: The role this override belongs to.
+        range: ERBRoles
+        annotations:
+          erb:keys: name datatype type nullable RelatedTo Description
+      ERBField:
+        description: The field being overridden.
+        range: ERBFields
+        annotations:
+          erb:keys: name datatype type nullable RelatedTo Description
+      CRUD:
+        description: Permissions for this field as a subset of C, R, U and D. Omitting R removes the column from the role view; omitting U removes it from the role update grant.
+        range: string
+  ERBContextVariables:
+    description: The identity facts a row filter may refer to as {{name}}. Each becomes a generated helper function app.name() that reads the current transaction token or resolves from other helpers. Seeded with user_id, email and role.
+    attributes:
+      ERBContextVariableId:
+        description: The variable name used as {{name}} in filters and as app.name() in the database, for example email.
+        range: string
+        identifier: true
+      Datatype:
+        description: 'The value type: string, integer, number or boolean. Drives the cast applied in generated SQL.'
+        range: string
+      Source:
+        description: jwt-claim to read a claim from the transaction token, or resolver to compute the value with ResolverSql.
+        range: string
+      ClaimPath:
+        description: 'For jwt-claim: the claim to read, for example email or app_metadata.tenant.'
+        range: string
+      ResolverSql:
+        description: 'For resolver: a SQL expression returning one value; may call other helpers such as app.email().'
+        range: string
+      Description:
+        description: What this variable represents and where its value ultimately comes from.
+        range: string
+  ERBPackages:
+    description: The commercial packages work is sold in. Every epic and feature routes to one package.
+    attributes:
+      ERBPackageId:
+        description: Stable key such as core.
+        range: string
+        identifier: true
+      Title:
+        description: Package name shown in the report.
+        range: string
+      Description:
+        description: One or two sentences on what the package gives, shown under its title on the proposal.
+        range: string
+      PrimaryPhase:
+        description: The build phase this package is mainly delivered in.
+        range: ERBBuildPhases
+        annotations:
+          erb:keys: name datatype type nullable RelatedTo Description
+      SortOrder:
+        description: Display order.
+        range: integer
+  ERBEpics:
+    description: The large themes user stories are grouped under. Each epic belongs to one package.
+    attributes:
+      ERBEpicId:
+        description: Stable key such as accounts.
+        range: string
+        identifier: true
+      Title:
+        description: Epic name shown in the report.
+        range: string
+      Description:
+        description: One line on what the epic covers, shown under its title on the proposal.
+        range: string
+      PriceAdjustment:
+        description: 'The amount the epic itself carries, plus or minus, on top of the prices of its stories: counted once whenever any of its stories is picked. An epic priced as a whole carries its price here and its stories 0. Blank is none.'
+        range: float
+      SinglePackage:
+        description: 'True sells the epic as one package: one on/off switch on the proposal, all of its stories in or none, and only its total shown. The stories keep their prices as internal bookkeeping; the epic price is their sum plus its PriceAdjustment.'
+        range: boolean
+      ImageUrl:
+        description: 'A picture shown with the epic on the proposal: a web address, or image:<id> for one uploaded on the proposal page.'
+        range: string
+      ERBPackage:
+        description: The package this epic is sold as part of.
+        range: ERBPackages
+        annotations:
+          erb:keys: name datatype type nullable RelatedTo Description
+      SortOrder:
+        description: Display order within the package.
+        range: integer
+  ERBFeatures:
+    description: A concrete capability within an epic. Stories point at a feature, and the feature routes them to a package.
+    attributes:
+      ERBFeatureId:
+        description: Stable key such as signin.
+        range: string
+        identifier: true
+      Title:
+        description: Feature name.
+        range: string
+      ERBEpic:
+        description: The epic this feature belongs to.
+        range: ERBEpics
+        annotations:
+          erb:keys: name datatype type nullable RelatedTo Description
+      ERBPackage:
+        description: The package this feature is delivered in; blank inherits the epic package.
+        range: ERBPackages
+        annotations:
+          erb:keys: name datatype type nullable RelatedTo Description
+      SortOrder:
+        description: Display order within the epic.
+        range: integer
+  ERBEffortClasses:
+    description: Complexity bands a story is placed in. The weight multiplies acceptance criteria into units of work, so it moves the price. The most demanding band must be named G3.
+    attributes:
+      ERBEffortClassId:
+        description: Stable key such as G1, G2 or G3.
+        range: string
+        identifier: true
+      Title:
+        description: Band name such as Routine or Demanding.
+        range: string
+      ComplexityWeight:
+        description: Multiplier applied per acceptance criterion. Must be non-zero for any band a story uses.
+        range: float
+      SortOrder:
+        description: Display order from easiest to hardest.
+        range: integer
+  ERBDeliveryDisciplines:
+    description: How every quoted price divides across kinds of work. The client-visible shares must sum to 100.
+    attributes:
+      ERBDeliveryDisciplineId:
+        description: Stable key such as build or assure.
+        range: string
+        identifier: true
+      Title:
+        description: Discipline name.
+        range: string
+      SharePercent:
+        description: Percentage of every price attributed to this discipline.
+        range: float
+      Description:
+        description: What this discipline covers.
+        range: string
+      ClientVisible:
+        description: False hides the discipline from the client-facing report and from the sum-to-100 check.
+        range: boolean
+      SortOrder:
+        description: Display order.
+        range: integer
+  ERBBuildPhases:
+    description: The phases work is scheduled and priced in. Exactly one phase is the current bid.
+    attributes:
+      ERBBuildPhaseId:
+        description: Stable key such as phase-1.
+        range: string
+        identifier: true
+      PhaseNumber:
+        description: Ordinal of this phase in the plan.
+        range: integer
+      Title:
+        description: Phase name shown in the report.
+        range: string
+      Description:
+        description: One or two sentences on what the phase delivers, shown under its title on the proposal.
+        range: string
+      PriceAdjustment:
+        description: 'The amount the phase itself carries, plus or minus, on top of the prices of its stories: counted once whenever any of its stories is picked. A phase priced as a whole carries its price here and its stories 0. Blank is none. Not QuotedPrice, which only suggests story prices.'
+        range: float
+      SinglePackage:
+        description: 'True sells the phase as one package: one on/off switch on the proposal, all of its stories in or none, and only its total shown. Its stories and epics keep their prices as internal bookkeeping.'
+        range: boolean
+      ImageUrl:
+        description: 'A picture shown with the phase on the proposal: a web address, or image:<id> for one uploaded on the proposal page.'
+        range: string
+      QuotedPrice:
+        description: The price quoted for this phase, in the currency of the proposal.
+        range: float
+      DurationMonths:
+        description: Planned duration in months.
+        range: float
+      PhaseKind:
+        description: fixed-price, time-and-materials or priced-option. Drives the commercial grouping.
+        range: string
+      IsCurrentBid:
+        description: True for the single phase this document is asking for.
+        range: boolean
+  ERBUserStories:
+    description: 'The atom of scope: one selectable piece of work, placed in a phase, an epic, a feature and an effort class.'
+    attributes:
+      ERBUserStoryId:
+        description: Stable key such as acc-01.
+        range: string
+        identifier: true
+      ReqId:
+        description: The requirement identifier shown to the client, for example ACC-01.
+        range: string
+      StoryText:
+        description: 'The story in the form: as a role I can do something so that outcome.'
+        range: string
+      ShortTitle:
+        description: What the person gets, in a few words, the line the proposal leads with (for example "My wallet"). Blank shows the story text.
+        range: string
+      Description:
+        description: 'What the story gives, as the proposal tells it: a sentence or a short paragraph in plain words (Markdown). The story text stays the formal statement.'
+        range: string
+      ImageUrl:
+        description: 'A picture shown with the story on the proposal: a web address, or image:<id> for one uploaded on the proposal page.'
+        range: string
+      ERBBuildPhase:
+        description: The phase this story is delivered in.
+        range: ERBBuildPhases
+        annotations:
+          erb:keys: name datatype type nullable RelatedTo Description
+      ERBEpic:
+        description: The epic this story sits under. Read directly, not inferred through the feature.
+        range: ERBEpics
+        annotations:
+          erb:keys: name datatype type nullable RelatedTo Description
+      ERBFeature:
+        description: The feature this story implements.
+        range: ERBFeatures
+        annotations:
+          erb:keys: name datatype type nullable RelatedTo Description
+      ERBEffortClass:
+        description: The complexity band, chosen by what the work is.
+        range: ERBEffortClasses
+        annotations:
+          erb:keys: name datatype type nullable RelatedTo Description
+      DependsOnStory:
+        description: A story that must exist before this one. Drives the scope cascade; must be acyclic.
+        range: ERBUserStories
+        annotations:
+          erb:keys: name datatype type nullable RelatedTo Description
+      NeedsNewRulebookModelling:
+        description: True when delivering this story requires new core modelling in the rulebook.
+        range: boolean
+      SpikeCoveragePercent:
+        description: How much of this story was prototyped before the bid, as a percentage.
+        range: float
+      RulebookGapNote:
+        description: The note shown when the story needs new modelling.
+        range: string
+      Roadblock:
+        description: When set, the story is waiting on someone outside the build.
+        range: string
+      IsInScope:
+        description: False when the customer left this story out of the scope they picked (the feature menu, the report scope selector). Blank counts as in scope. Deselecting a story must deselect everything that depends on it.
+        range: boolean
+      ERBRole:
+        description: The ERBRoles id of the persona this story serves. The proposal menu groups stories Role, then Epic. A plain id rather than a relationship, so Delivery works with Security off.
+        range: string
+      Price:
+        description: 'The final price of this story, in the currency of the proposal. A stored number, never derived: an estimate may suggest it, and once it is written here it is the price.'
+        range: float
+      Priority:
+        description: Order of importance, 1 first. The proposal menu lists stories in this order within an epic.
+        range: integer
+      IsOffered:
+        description: False keeps the story off the proposal menu. Blank counts as offered.
+        range: boolean
+      IsIncludedByDefault:
+        description: True ticks the story when a prospect first opens the proposal (its prerequisites come with it).
+        range: boolean
+      IsRequired:
+        description: 'True makes the story part of the base every pick must include: the prospect cannot untick it, and its prerequisites are required with it. Blank counts as optional.'
+        range: boolean
+  ERBAcceptanceCriteria:
+    description: What is being committed to for a story, one testable statement per row. The unit of pricing and the acceptance ledger.
+    attributes:
+      ERBAcceptanceCriterionId:
+        description: Stable key such as acc-01-a.
+        range: string
+        identifier: true
+      ERBUserStory:
+        description: The story this criterion belongs to.
+        range: ERBUserStories
+        annotations:
+          erb:keys: name datatype type nullable RelatedTo Description
+      Criterion:
+        description: The testable statement.
+        range: string
+      SortOrder:
+        description: The order criteria are read in.
+        range: integer
+      DependsOnCriterion:
+        description: A criterion that must pass before this one is meaningful.
+        range: ERBAcceptanceCriteria
+        annotations:
+          erb:keys: name datatype type nullable RelatedTo Description
+      IsAccepted:
+        description: True once the client has accepted this criterion as met.
+        range: boolean
+      AcceptedAt:
+        description: When IsAccepted was last set true. Cleared when the acceptance is withdrawn.
+        range: datetime
+      AcceptedBy:
+        description: 'Who accepted it: an email address or a name. Blank when the editor does not know.'
+        range: string
+  ERBProposalSections:
+    description: Your own prose for the proposal, keyed by section. A meta table that drives the document only.
+    attributes:
+      ERBProposalSectionId:
+        description: Stable key for this block of prose.
+        range: string
+        identifier: true
+      SectionKey:
+        description: Which section this targets, for example what-this-is or cost-curve.
+        range: string
+      Title:
+        description: Heading override; blank keeps the shipped heading.
+        range: string
+      Body:
+        description: The prose. Supports **bold**, *italic* and {placeholder} facts.
+        range: string
+      Mode:
+        description: replace, append or prepend; default append.
+        range: string
+      SortOrder:
+        description: Order within a section key.
+        range: integer
+      ClientVisible:
+        description: False hides this row from the client-facing document.
+        range: boolean
+  ERBStatusSnapshots:
+    description: The delivery status at one moment, appended whenever acceptance or scope changes, so progress over time is a list of rows (a burn-up), not git archaeology. Counts cover the in-scope stories only.
+    attributes:
+      ERBStatusSnapshotId:
+        description: Stable key such as snap-20261012T153000Z.
+        range: string
+        identifier: true
+      TakenAt:
+        description: When this status was recorded.
+        range: datetime
+      ERBBuildPhase:
+        description: The phase that was the current bid when the snapshot was taken.
+        range: ERBBuildPhases
+        annotations:
+          erb:keys: name datatype type nullable RelatedTo Description
+      StoriesInScope:
+        description: How many stories were in scope.
+        range: integer
+      CriteriaTotal:
+        description: Acceptance criteria across the in-scope stories.
+        range: integer
+      CriteriaAccepted:
+        description: Of those, how many were accepted.
+        range: integer
+      UnitsTotal:
+        description: 'Units of work in scope: criteria times their story effort weight.'
+        range: float
+      UnitsAccepted:
+        description: Units of work accepted.
+        range: float
+      AcceptedPercent:
+        description: UnitsAccepted as a percentage of UnitsTotal, 0 to 100.
+        range: float
+      Note:
+        description: What changed, for example criterion acc-01-a accepted.
+        range: string
+  ERBStoryDependencies:
+    description: 'One row per prerequisite: the story cannot be delivered without the one it depends on. A story may need several. Together with ERBUserStories.DependsOnStory these edges must stay acyclic; picking a story brings every prerequisite, dropping one takes every dependent.'
+    attributes:
+      ERBStoryDependencyId:
+        description: Stable key such as acc-02-needs-acc-01.
+        range: string
+        identifier: true
+      ERBUserStory:
+        description: The story that has the prerequisite.
+        range: ERBUserStories
+        annotations:
+          erb:keys: name datatype type nullable RelatedTo Description
+      DependsOnStory:
+        description: The story it needs first.
+        range: ERBUserStories
+        annotations:
+          erb:keys: name datatype type nullable RelatedTo Description
+      Note:
+        description: Why the dependency exists, when it is not obvious.
+        range: string
+  ERBProposalLines:
+    description: 'Proposal lines beyond the stories: a deliverable we build, a service, a licence, maintenance, or a third party cost passed through at cost. Every amount is a stored number. The build total of a pick is its stories plus its one-time build lines; a percent line is a percent of that build total, worked out at pick time.'
+    attributes:
+      ERBProposalLineId:
+        description: Stable key such as maintenance.
+        range: string
+        identifier: true
+      Title:
+        description: The line as the customer reads it.
+        range: string
+      Description:
+        description: What it covers.
+        range: string
+      Kind:
+        description: 'build (a deliverable we build: counts toward the build total), service (time-based work such as lab or field-trial support), license, maintenance, pass-through (a third party cost charged at cost: never discounted, shown apart from our price) or other.'
+        range: string
+      Basis:
+        description: 'fixed (Amount), percent (Percent of the picked build total: stories plus one-time build lines) or hourly (Hours times HourlyRate).'
+        range: string
+      Amount:
+        description: The amount of a fixed line.
+        range: float
+      Percent:
+        description: The percent of a percent line, 0 to 100.
+        range: float
+      Hours:
+        description: The hours of an hourly line.
+        range: float
+      HourlyRate:
+        description: The rate of an hourly line.
+        range: float
+      Recurrence:
+        description: one-time, monthly or yearly.
+        range: string
+      YearlyAmount:
+        description: 'For a monthly line: what it costs paid a year at a time (500 for a 50 a month line). Set, the customer chooses to pay monthly or yearly; blank, monthly only.'
+        range: float
+      IsOptional:
+        description: True lets the customer leave the line out.
+        range: boolean
+      IsIncludedByDefault:
+        description: 'For an optional line: true ticks it when the proposal first opens.'
+        range: boolean
+      IsEstimate:
+        description: 'True when Amount is our estimate of a price someone else sets (a licence, lab fees): shown as an estimate until their quote replaces it.'
+        range: boolean
+      LineGroup:
+        description: The heading the line is listed under on the menu, such as Getting to the field or Third-party costs. Blank lists it under its kind.
+        range: string
+      SortOrder:
+        description: Display order.
+        range: integer
+  ERBDiscountTiers:
+    description: Volume discount tiers. When the discountable total of a pick (every one-time line and story that is not pass-through) reaches MinimumAmount, Percent comes off it; the highest tier reached applies. Recurring and pass-through amounts are never discounted.
+    attributes:
+      ERBDiscountTierId:
+        description: Stable key such as tier-250k.
+        range: string
+        identifier: true
+      Title:
+        description: The tier as the customer reads it.
+        range: string
+      MinimumAmount:
+        description: The discountable total at which the tier starts.
+        range: float
+      Percent:
+        description: The discount, 0 to 100.
+        range: float
+      SortOrder:
+        description: Display order.
+        range: integer

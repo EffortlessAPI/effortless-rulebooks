@@ -6,16 +6,10 @@
 ---
 name: effortless-cli
 description: >
-  Use for the `effortless` CLI — both **installing/updating the binary** AND
-  **using its commands**. Triggers: "install effortless", "install the CLI",
-  "update effortless cli", "the cli isn't installed", `effortless: command
-  not found`, version mismatches, login flow, `effortless -init`,
-  `effortless build`, `-setAccountAPIKey`, `-install <transpiler>`, transpiler
-  management, build flags, project file structure. The CLI is also known as
-  `ssotme`, `aicapture`, or `aic` — always use `effortless` in docs/scripts.
-  For the **skill set** (different artifact), use effortless-claude-updates.
-
-  **Scope (load gate):** Effortless projects, OR when the user explicitly asks to install / update / use the Effortless CLI. CLI-management work doesn't require an Effortless-marked project.
+  The `effortless` CLI (aka ssotme/aicapture/aic) — install/update the binary and use
+  its commands: `effortless: command not found`, login, `-init`, `build`,
+  `-setAccountAPIKey`, `-install <transpiler>`, build flags, project file structure. Not
+  the skill set (that is effortless-claude-updates).
 audience: customer
 ---
 
@@ -225,6 +219,29 @@ effortless -clean             # clean current folder + downstream
 effortless -cleanAll
 ```
 
+## v2 command map (`effortless -help`)
+
+`-help` is tiered: the top level shows the primary verbs by category; `effortless -help <category|option>`
+explains one topic; `effortless -help all` dumps everything. Bareword forms work for every verb
+(`effortless build`, `effortless clean`, `effortless serve`, `effortless listSeeds`).
+
+| Category | Verbs |
+|---|---|
+| CLI meta | `-help`, `-info`, `-version`, `-upgradeCli` |
+| Project file | `-init`, `-describe` (`-describeLocal`, `-describeAll`, `-describeWithSubprojects`), `-listSettings`, `-addSetting k=v`, `-removeSetting k` |
+| Install / uninstall | `-install <tool> ...`, `-uninstall <tool>`, `-enable`/`-disable <tool>`, `-execute "<cmd>"` (LocalCommand step) |
+| Build | `build`, `buildAll`, `buildLocal`, `buildWithSubprojects`; modifiers `-includeDisabled`, `-transpilerGroup g`, `-continueOnError`, `-skipClean`, `-debug`, `-buildOnTrigger <baseId>` |
+| Clean | `clean`, `cleanAll`, `cleanLocal`, `cleanWithSubprojects`; `-purge`, `-preserveZFS` |
+| Tools / catalog | `listTools`, `searchTools <text>` (filters `-category`, `-account`, `-updatedSince`, `-headOnly`, `-json`), `-listVersions <tool>`, `pin <tool> <version>`, `-upgrade`, `-upgradeAll`, `-refreshTools` |
+| Tool URLs | `setToolUrl tool=url`, `viewToolUrl tool`, `listToolUrls`, `removeToolUrl tool` (a mapping beats the catalog and beats a local tool) |
+| Local tools | `serve [-port N]` — hosts `effortless-tools/<name>/` (script / node / dotnet shapes) over the real tool contract; a plain `build` that names a local tool starts an ephemeral host itself |
+| Seeds | `listSeeds [account]`, `cloneSeed <account/repo|repo|url> [dir]`, `listSeedSources`, `addSeedSource <acct>`, `removeSeedSource <acct>` — see `effortless-seeds` |
+| Account | `login`, `projectLogin`, `logout`, `plan`, `-setAccountAPIKey acct=key`, `-account acct` |
+
+Tool resolution order for `effortless <name>`: explicit URL → `tool_urls.json` mapping →
+`effortless-tools/<name>/` in the current project → remote catalog (auto-refreshed after 24 h
+or when a tool is unreachable).
+
 ## `effortless.json` structure
 
 ```json
@@ -264,4 +281,5 @@ If `-help` and `-version` drift, the clone predates commit `55634ab` (2026-04-25
 - `effortless-pipeline` — build pipeline / `ProjectTranspilers` schema in depth.
 - `effortless-setup-postgres` — canonical first-run sequence for Postgres projects.
 - `effortless-airtable` — Airtable API key conventions.
+- `effortless-seeds` — seed sources, `listSeeds`/`cloneSeed`, `effortless-seed.json` replacements, publishing a seed.
 - `effortless-claude-updates` — for the **skill set** (different artifact).

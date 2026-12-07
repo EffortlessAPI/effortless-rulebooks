@@ -6,16 +6,11 @@
 ---
 name: effortless-magic-links
 description: >
-  Use when the user wants to add passwordless email-code (magic-link) auth to
-  any project backed by a Postgres database — not just bases.effortlessapi.com.
-  Covers minting a tenant on magiclink.effortlessapi.com, storing the
-  public key for JWT verification, wiring app-side `Authorization: Bearer`
-  middleware, and (optionally) installing the `app.jwt_*()` SQL helpers so
-  RLS policies can filter by the verified email. Triggers: "add magic links
-  to this app", "secure this app with magic links", "passwordless auth on a
-  postgres app", "wire JWT auth into this project".
-
-  **Scope (load gate):** Loads only on explicit user request — applies to any Postgres app, not just Effortless-marked projects. Do not auto-load just because a project uses Postgres.
+  Add passwordless email-code (magic-link) auth to any Postgres-backed app — mint a
+  tenant on magiclink.effortlessapi.com, verify JWTs app-side, optional app.jwt_*() SQL
+  helpers for RLS; change a tenant's sender, SMTP, Reply-To or branding. Triggers: "add
+  magic links", "passwordless auth", "wire JWT auth", "sign-in email from our address /
+  through our SMTP". Explicit request only.
 audience: general
 ---
 
@@ -30,6 +25,15 @@ audience: general
 If a feature wants magic-links to know what an end-user does in your app,
 the feature belongs in your app — not in magic-links. See
 `magiclink.effortlessapi.com/UNIFICATION-PLAN.md` for the full contract.
+
+> **In an ERB project that has the Backend API add-in, use the `effortless-magic-links` SEED instead of
+> hand-wiring this** (`effortless cloneSeed effortlessapi/effortless-magic-links magic-links`, then its
+> `INTEGRATE.md`; see `effortless-seeds`). It does steps 2-5 below, adds approved-users-only sign-in with
+> no registration, a pick-your-user dev mode, and database-enforced row-level security in dev and live alike.
+> This skill stays the reference for any other stack and for the tenant API.
+>
+> **In an ERB project never add a token of your own on top of this** (a "pass" or session signed with a secret you keep, a
+> signing secret copied into a table, a database login): the seed makes the session and its key. See `effortless-go-live`.
 
 This skill is the **generic** flow: any project, any Postgres database. For
 the bases-specific flow (auto-RLS templates, `auth.trusted_tenants`,
@@ -91,6 +95,9 @@ Run this checklist top-to-bottom:
    > - "Display name" — name in email subject line
    > - "Brand colors" — primary color and optional gradient
    > - "Custom SMTP" — send via your own mail server (from address is set here)
+   > - "Reply-To address" — where replies go (e.g. support@yourdomain.com);
+   >   worth it with a no-reply sender, and on platform SMTP, where a reply
+   >   would otherwise reach hello@effortlessapi.com instead of them
    >
    > Note: the tool always appends an "Other" option automatically — it
    > is irrelevant for this question and users should ignore it.
@@ -129,6 +136,14 @@ Run this checklist top-to-bottom:
    >  - Password (your SMTP or mailbox password)"
    > If they don't have their own SMTP server, tell them to skip this —
    > the platform will send from hello@effortlessapi.com instead.
+   > A transactional provider counts as their own server (Resend:
+   > `smtp.resend.com`, 587, username `resend`, password = API key; the
+   > domain must be verified there). Microsoft 365 with Security Defaults
+   > refuses password SMTP, so point those users at such a provider.
+   >
+   > **If "Reply-To address" selected:** ask in plain text "Which address
+   > should replies go to?" and send it as `reply_to` (a bad address is a
+   > 400; `null` clears it).
    >
    > Once all answers collected, proceed to Step 0 + mint + Step 1b.
 
@@ -142,11 +157,15 @@ Run this checklist top-to-bottom:
    Existing project that already hard-codes them → keep the same shape so
    you don't churn the diff.
 
-3. **Wire (or fix) the server-side proxy + verifier.** Two routes —
-   `POST /api/auth/request-code` → upstream `/api/tenants/<id>/send-code`,
-   and `POST /api/auth/verify-code` → upstream
+3. **Wire (or fix) the server-side proxy + verifier.** Three routes —
+   `GET /api/auth/challenge` → upstream `/api/tenants/<id>/challenge`,
+   `POST /api/auth/request-code` → upstream `/api/tenants/<id>/send-code`
+   (passing the page's `captcha_token` through), and
+   `POST /api/auth/verify-code` → upstream
    `/api/tenants/<id>/verify-code` (note: upstream takes `code`, not
-   `token`). Verify the returned JWT locally with RS256 against
+   `token`). Every sign-in page solves the puzzle first: see "The sign-in
+   puzzle" below. Never skip it, never solve it on the server for the
+   caller. Verify the returned JWT locally with RS256 against
    `public_key_pem`, with `tenant_id` claim pinned to your tenant.
 4. **Wire (or check) the login UI** — two-step email → code, JWT stored
    in `localStorage` and sent as `Authorization: Bearer` on subsequent
@@ -193,14 +212,19 @@ MAGICLINK = https://magiclink.effortlessapi.com
 
 | Method | Path | Auth | Purpose |
 |---|---|---|---|
-| `POST` | `/auth/send-code` | open | Self-auth: send code to **developer's** email. |
+| `GET`  | `/auth/challenge` | open | Proof-of-work puzzle; the solved answer is `captcha_token` for `/auth/send-code` (Step 0). |
+| `POST` | `/auth/send-code` | open + `captcha_token` | Self-auth: send code to **developer's** email. Without a solved puzzle: `400 captcha_failed`. |
 | `POST` | `/auth/verify-code` | open | Self-auth: verify → JWT used to create tenants. |
 | `POST` | `/api/tenants` | self-auth Bearer | Mint a tenant. Server generates keypair. Returns `{tenant_id, public_key_pem}`. |
-| `GET`  | `/api/tenants/{id}` | open | Public info: `{tenant_id, public_key_pem, from_email, jwt_expires_in_seconds, display_name?, brand_color?, gradient_to?, smtp_config?}`. Password stripped from smtp_config in response. |
-| `PATCH`| `/api/tenants/{id}` | self-auth + ownership | Update any of: `from_email`, `jwt_expires_in_seconds`, `display_name`, `brand_color`, `gradient_to`, `smtp_config`. Send only the fields you want to change; omitted fields are left as-is. Send `null` to clear a field. |
+| `GET`  | `/api/tenants/{id}` | open | Public info: `{tenant_id, public_key_pem, from_email, jwt_expires_in_seconds, display_name?, brand_color?, gradient_to?, email_label?, reply_to?}`. `smtp_config` is never returned, so this cannot confirm the SMTP settings: send a code and check the received mail. |
+| `PATCH`| `/api/tenants/{id}` | self-auth + ownership | Update any of: `from_email`, `jwt_expires_in_seconds`, `display_name`, `email_label`, `email_subject_template`, `brand_color`, `gradient_to`, `reply_to`, `smtp_config`, `login_url`, `requires_captcha`. Send only the fields you want to change; omitted fields are left as-is. Send `null` to clear a field. |
 | `DELETE`| `/api/tenants/{id}` | self-auth + ownership | Remove tenant. |
-| `POST` | `/api/tenants/{id}/send-code` | open | `{email, additional_claims?}` → `{ok:true}`. |
+| `GET`  | `/api/tenants/{id}/challenge` | open (CORS) | A proof-of-work puzzle for the next send-code: `{challenge, maxnumber, salt, signature}`, plus `turnstile_sitekey` while the tenant requires Turnstile. |
+| `POST` | `/api/tenants/{id}/turnstile` | self-auth + ownership | `{domains, required?}`: make or change the tenant's own Cloudflare Turnstile key for its sign-in domains (see "The puzzle is not enough"). |
+| `POST` | `/api/tenants/{id}/send-code` | open + `captcha_token` | `{email, captcha_token, additional_claims?}` → `{ok:true}`. Without a solved puzzle (tenant `requires_captcha`, the default since 2026-11-30): `400 captcha_failed`. Your server's own sends (an invitation it decided on) send `X-Tenant-Api-Key` instead. |
 | `POST` | `/api/tenants/{id}/verify-code` | open | `{email, code, additional_claims?}` → `{ok, jwt, expires_in}`. |
+| `POST` | `/api/tenants/{id}/verify-link` | open | `{email, token}` → `{ok, jwt, expires_in}`. The Sign in button's `?ml=` token (Step 3b). |
+| `POST` | `/api/tenants/{id}/test-link` | self-auth + ownership | Emails the owner a sign-in link to `login_url`; it switches the button on (Step 3b). |
 | `POST` | `/api/tenants/{id}/refresh` | Bearer expired JWT | Multi-use within grace window → fresh JWT. (Details: [REFERENCE.md](REFERENCE.md#refresh-flow).) |
 
 **`additional_claims`** are baked into the JWT verbatim. Reserved claims
@@ -233,7 +257,18 @@ The flow:
 
 1. Claude POSTs `/auth/send-code` with the user's email (from
    `git config user.email`, the user's known email in context, or by
-   asking once if neither is available).
+   asking once if neither is available) **and a solved `captcha_token`**.
+   Self-auth send-code is guarded by a proof-of-work puzzle (ALTCHA
+   scheme): `GET /auth/challenge` → `{challenge, maxnumber, salt,
+   signature}`; find `n` in `0..maxnumber` with
+   `sha256(salt + n) == challenge`; send base64 of the JSON
+   `{salt, number: n, challenge, signature}`. Under a second; each
+   answer works once and expires in 10 minutes. Without it the server
+   answers `400 {"error":"captcha_failed"}`. A tenant's own
+   `/api/tenants/{id}/send-code` (the app's users) does not need it, unless
+   the operator listed that tenant in `MAGIC_LINK_CAPTCHA_TENANT_IDS`: then
+   the app's backend passes the browser's solved puzzle as `captcha_token`
+   (same `GET /auth/challenge`), and its own sends carry the service key.
 2. Claude tells the user "I sent a code to <email> — paste it back."
 3. User pastes the 6-digit code.
 4. Claude POSTs `/auth/verify-code` and stores the returned token
@@ -249,10 +284,18 @@ The flow:
 MAGICLINK="https://magiclink.effortlessapi.com"
 DEV_EMAIL="<the user's email>"
 
-# Claude runs:
+# Claude runs (solve the proof-of-work puzzle, then send the code):
+CAPTCHA=$(node -e '
+const c = JSON.parse(require("fs").readFileSync(0, "utf8"));
+const h = (s) => require("crypto").createHash("sha256").update(s).digest("hex");
+for (let n = 0; n <= c.maxnumber; n++) if (h(c.salt + n) === c.challenge) {
+  console.log(Buffer.from(JSON.stringify({ salt: c.salt, number: n, challenge: c.challenge, signature: c.signature })).toString("base64"));
+  process.exit(0);
+}
+process.exit(1);' < <(curl -sS "$MAGICLINK/auth/challenge"))
 curl -sS "$MAGICLINK/auth/send-code" \
   -H "Content-Type: application/json" \
-  -d "{\"email\":\"$DEV_EMAIL\"}"
+  -d "{\"email\":\"$DEV_EMAIL\",\"captcha_token\":\"$CAPTCHA\"}"
 # → tell the user: "I sent a code to $DEV_EMAIL — paste it back."
 
 # After user pastes CODE:
@@ -279,6 +322,11 @@ TENANT=$(curl -sS "$MAGICLINK/api/tenants" \
 TENANT_ID=$(echo "$TENANT" | jq -r .tenant_id)
 PUBLIC_KEY=$(echo "$TENANT" | jq -r .public_key_pem)
 ```
+
+A new tenant has **`requires_captcha: true`** (since 2026-11-30): every
+send-code needs the page's solved puzzle (Step 3). Leave it on. Pass
+`"requires_captcha": false` only for a tenant no public page sends from (a
+CI or deploy base whose codes go to its own developer).
 
 Persist `TENANT_ID` and `PUBLIC_KEY` in the project (config/env vars). The
 `public_key_pem` is also fetchable any time from `GET /api/tenants/{id}`,
@@ -321,14 +369,35 @@ curl -sS -X PATCH "$MAGICLINK/api/tenants/$TENANT_ID" \
 | `display_name` | string | Shown in email subject: "Sign-in code: 123456 for **My App**" |
 | `brand_color` | CSS hex (e.g. `#98FF98`) | Primary background/button color in the email |
 | `gradient_to` | CSS hex | Second color for a gradient. Omit for solid `brand_color`. |
-| `from_email` | email string | Sender address. Requires valid SMTP if using custom SMTP. |
+| `from_email` | email string | Sender address, bare (`access@myapp.com`; the name goes in `email_label`). Requires valid SMTP if using custom SMTP. |
+| `email_label` | string | Name on the sender line: `"Verity" <access@...>`. |
+| `reply_to` | email string | Reply-To of the code email. Works on platform SMTP too. |
 | `smtp_config.host` | string | SMTP server hostname (e.g. `smtp.sendgrid.net`) |
 | `smtp_config.port` | integer | Usually 587 (STARTTLS) or 465 (TLS). Default: 587. |
 | `smtp_config.secure` | boolean | `true` for port 465 (TLS), `false` for 587 (STARTTLS). |
 | `smtp_config.username` | string | SMTP auth user (for SendGrid: literal `"apikey"`) |
-| `smtp_config.password` | string | SMTP auth password / API key. Stored encrypted; never returned in GET/PATCH responses. |
+| `smtp_config.password` | string | SMTP auth password / API key. Never returned in GET/PATCH responses. |
 
 Set `null` for any field to clear it back to platform defaults.
+
+**The email always carries a 6-digit code.** A Sign in button is added
+only with sign-in links on (Step 3b). There are no custom body templates:
+do not offer them.
+
+### Changing an existing tenant (sender, SMTP, Reply-To, branding)
+
+Every field above is per tenant and can be changed any time, no re-mint:
+run Step 0 with the email that OWNS the tenant (the one that minted it),
+then PATCH only the fields being changed. Say what you will set first,
+then confirm with `GET /api/tenants/{id}` (SMTP not shown: test with a real code).
+
+The SMTP password / provider API key is the user's own credential for
+their own tenant, and setting it is the point of the request: do not
+refuse it or send them to "the operators". Take it the way they prefer:
+pasted in chat, or a git-ignored file or env var you read
+(`RESEND_API_KEY`). Never echo it back, write it into the repo or a doc,
+or print it in command output. For Resend, suggest a sending-only key
+restricted to their domain.
 
 ### Token lifetime — arbitrary but BOUNDED to `[60s, 10 years]`; how to set 365 days
 
@@ -396,11 +465,24 @@ For Python / FastAPI flavor, see [REFERENCE.md → Python middleware](REFERENCE.
 ### Step 3 — build the two-step login UI
 
 ```js
+// 0. The sign-in puzzle (see "The sign-in puzzle" below): well under a second.
+const captcha = async () => {
+  const c = await fetch(`${MAGICLINK}/api/tenants/${TENANT_ID}/challenge`).then(r => r.json());
+  const enc = new TextEncoder();
+  const hex = (b) => Array.from(new Uint8Array(b), (x) => x.toString(16).padStart(2, '0')).join('');
+  for (let n = 0; n <= c.maxnumber; n++) {
+    if (hex(await crypto.subtle.digest('SHA-256', enc.encode(c.salt + n))) === c.challenge) {
+      return btoa(JSON.stringify({ salt: c.salt, number: n, challenge: c.challenge, signature: c.signature }));
+    }
+  }
+  return null;
+};
+
 // 1. Email step
 await fetch(`${MAGICLINK}/api/tenants/${TENANT_ID}/send-code`, {
   method: 'POST',
   headers: { 'Content-Type': 'application/json' },
-  body: JSON.stringify({ email }),
+  body: JSON.stringify({ email, captcha_token: await captcha() }),
 });
 
 // 2. Code step — optionally enrich with app-side claims
@@ -420,6 +502,120 @@ localStorage.setItem('jwt', jwt);
 ```
 
 All subsequent API calls send `Authorization: Bearer ${jwt}`.
+
+With a server proxy (the usual shape), the page calls YOUR routes instead:
+`GET /api/auth/challenge` (the server fetches the tenant's challenge and
+returns it as is) and `POST /api/auth/request-code {email, captcha_token}`
+(the server passes `captcha_token` to send-code and answers a
+`captcha_failed` as a 400 the page can show: "try again").
+
+#### The sign-in puzzle (every app, since 2026-11-30)
+
+A sign-in form is public. On 2026-11-28 a script posted straight to
+www.effortlessapi.com's request-code route through Tor, one address at a
+time, and our tenant emailed sign-in codes to strangers. A send your server
+relays reaches magic-links from your server's IP, so no per-IP limit ever
+sees the bot behind it. The fix is a proof-of-work puzzle only a page that
+ran its script can answer: `GET /api/tenants/{id}/challenge`, find `n` in
+`0..maxnumber` with `sha256(salt + n) == challenge`, send
+`base64(JSON {salt, number, challenge, signature})` as `captcha_token`. One
+answer, one send, 10 minutes.
+
+- **The page solves it, every time.** Never solve it on your server for a
+  public request: that hands the bot the answer.
+- **Your server's own sends** (an invitation, a resend it decided on) send
+  the tenant's API key as `X-Tenant-Api-Key` and need no puzzle. Never
+  attach it to a send a public request asked for.
+- **An app made before 2026-11-30** (its tenant has `requires_captcha: false`):
+  add the puzzle to its page and proxy, deploy that, THEN `PATCH`
+  `{"requires_captcha": true}`. In the other order its sign-in stops.
+- **Also do not mail strangers when the app has no sign-up**: check the
+  address is one of the app's people before calling send-code, and answer
+  `{ok:true}` either way (the effortless-magic-links seed does this).
+
+#### The puzzle is not enough: Cloudflare Turnstile (every app with open sign-up)
+
+The script solved the puzzle within two hours (2026-11-29) and kept mailing a
+stranger every hour or so. A public sign-UP (any address may ask for a code)
+also needs **Cloudflare Turnstile**, which magic links checks per tenant:
+
+1. **Give the tenant its own Turnstile key**, for the domains its sign-in page
+   runs on: `POST {MAGICLINK}/api/tenants/{id}/turnstile` with
+   `{"domains": ["app.example.com"]}` (self-auth Bearer, as for PATCH). The
+   tenant view then has `turnstile_sitekey` (public); the secret stays in
+   magic links.
+2. **The page shows Turnstile and sends its token.** The tenant's challenge
+   (`GET /api/tenants/{id}/challenge`) carries `turnstile_sitekey` once it is
+   required. Load `https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit`,
+   `turnstile.render(box, { sitekey, appearance: 'interaction-only', callback })`
+   (invisible unless Cloudflare asks for a click), and send the token as
+   `turnstile_token` beside `captcha_token`. If Turnstile cannot load, send
+   without it: magic links, not the page, decides what that means. A proxy
+   passes `turnstile_token` through like `captcha_token`.
+3. **Then switch it on**: the same call with `"required": true` (or PATCH
+   `requires_turnstile`). Page first, switch second, or sign-in stops.
+
+How magic links decides: a valid token **for the tenant's own domains**
+passes; none or a bad one is `400 turnstile_failed`; only magic links' own
+call to Cloudflare can decide Cloudflare is down, and then the send goes on
+the puzzle alone. A trusted send (service key, `X-Tenant-Api-Key`) needs none.
+
+**Known people as trusted sends.** Strangers are the target, so an app that
+knows its people can send THEIR codes with `X-Tenant-Api-Key` (no puzzle, no
+Turnstile: a CLI, a server-side relay and old pages keep working) and send only
+new addresses with the page's tokens. www.effortlessapi.com does this, and
+also gives no code to a new address asking from a Tor exit
+(`https://check.torproject.org/torbulkexitlist`). Answer `{ok:true}` in every
+case, so the answer never says who has an account.
+
+**The code screen must match what the app does with an unknown email.**
+magic-links mails any valid address; who gets an account is the app's choice.
+
+| The app | Unknown email | The screen says |
+|---|---|---|
+| Open sign-up (creates the account) | Gets a code | "We sent a code to …" |
+| Approved people only, does not reveal who | Gets nothing, no hint why | "If you have an account, we sent a code to …" |
+| Approved people only, says so | Told there is no account; no code screen | "We sent a code to …" |
+
+### Step 3b — sign-in links (build it into every login page)
+
+With this, the email's Sign in button signs people straight in; no screen,
+no typing. Always put the on-load handler in the login page: it does nothing
+until the link is switched on. Run it in the browser, never server-side:
+mail scanners fetch links but do not run the page's script, so doing it on
+the server lets a scanner spend the link.
+
+```js
+// On load of the login page. If the app proxies magic-links (or the seed's
+// /auth routes), call its own verify-link route instead.
+const q = new URLSearchParams(location.search);
+const email = q.get('email'), token = q.get('ml');
+if (token && email) {
+  history.replaceState(null, '', location.pathname); // keep the token out of history
+  const r = await fetch(`${MAGICLINK}/api/tenants/${TENANT_ID}/verify-link`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ email, token }),
+  });
+  const { jwt } = await r.json();
+  if (r.ok) signedIn(jwt);   // same JWT as verify-code
+  else showCodeStep(email);  // no error message: the code in that email still works
+}
+```
+
+Never show "link already used" or similar: people read it as being hacked.
+Open the code step for that address, silently, unless the person already has
+a session (a double click): then go to their home page. Run the swap before any
+"already signed in" redirect, or the owner's test link never lands. In React, guard
+it with a ref: effects run twice in dev. Claims passed at verify time
+do not apply here; pass `additional_claims` on send-code if the app needs them.
+
+Switch it on once the app is deployed: PATCH `login_url` (the login page;
+https, plain http only for localhost), then `POST /api/tenants/{id}/test-link`
+with the self-auth JWT and have the owner click the link in their inbox.
+`login_url_verified: true` on `GET /api/tenants/{id}` means real emails now
+carry the button. Changing `login_url` turns it off until a new test link
+works. A link works once and lasts as long as the code (5 minutes).
 
 ### Step 4 (optional) — push the verified email into Postgres
 
@@ -519,6 +715,13 @@ references a column that no longer exists.
 
 ## Common mistakes
 
+- **A sign-in page without the puzzle.** `400 captcha_failed` on every
+  send means the page did not send `captcha_token` (or the proxy dropped
+  it). Do not "fix" it by turning `requires_captcha` off or by solving the
+  puzzle on the server: wire Step 3's `captcha()` into the page.
+- **`400 turnstile_failed`.** The page sent no Turnstile token, a token for
+  another domain, or the proxy dropped `turnstile_token`. Check the tenant's
+  Turnstile domains include the page's host; never turn it off to "fix" it.
 - **Hand-decoding JWTs without verifying the signature.** Always RS256-verify
   against the saved `public_key_pem`. `atob(jwt.split('.')[1])` is a debug
   tool, not auth.
@@ -552,7 +755,7 @@ references a column that no longer exists.
 - [REFERENCE.md](REFERENCE.md) — long-tail material kept out of the core: Python/FastAPI middleware, the role-resolver recursion gotcha, refresh flow, multi-database tenant sharing, full cheat sheet.
 - `effortless-bases` — switch to this skill if the project's database lives on `bases.effortlessapi.com`. Bases-specific endpoints (`/auth/generate-policy`, `/auth/apply-privileges-template`) and pre-installed `app.jwt_*()` helpers replace much of Steps 4–5 here.
 - `effortless-orchestrator` — if this is an ERB project, `AppUsers` belongs in the rulebook, not in `app.app_users` by hand.
-- `effortless-sql` — for placing `auth.trusted_tenants` and `app.jwt_*()` helpers in a customization (`ERBCustomizations` row preferred, `*b-customize-*` file also works).
+- `effortless-sql` — app-side SQL around the magic-link helpers (a function calling `app.jwt_email()`, say) goes in an `ERBCustomizations` row (Name `02b-customize-functions.sql`), never a hand-edited `*b-customize-*` file (legacy; Dev only). On bases the `app.jwt_*()` helpers themselves come from bases' trusted-tenant setup, not from a row.
 
 ---
 

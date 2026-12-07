@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>School office · South Park</title>
+<link rel="stylesheet" href="/sdlaf-model/explainer/rulebook-explainer-dag/dag.css">
+<link rel="stylesheet" href="office.css">
+</head>
+<!-- The school office: each school, its students by grade, and a way to enroll someone.
+     Made by Claude from that one sentence (2026-12-06), on the town model's own API. It holds no rules: what is a
+     school, who is a student, how many there are and whether the school is big are read from the model's computed
+     fields (GET /api/sdlaf), and Enroll writes one enrollment the way the town's own pages do (POST /api/sdlaf/edit).
+     Every derived value carries the explainer's mark, so it opens onto its rule and the facts it rests on. -->
+<body>
+<header>
+  <p class="kicker">South Park · the town model</p>
+  <h1>School office</h1>
+  <p class="lede">Each school, its students by grade, and a way to enroll someone. <a href="/sdlaf.html">Back to the town</a></p>
+  <p id="message" role="status"></p>
+</header>
+<main id="schools"></main>
+<script src="/sdlaf-model/explainer/rulebook-explainer-dag/embedded-graph.js"></script>
+<script src="/sdlaf-model/explainer/rulebook-explainer-dag/dag-resolver.js"></script>
+<script src="/sdlaf-model/explainer/rulebook-explainer-dag/routing.js"></script>
+<script src="/sdlaf-model/explainer/rulebook-explainer-dag/explainer-dag.js"></script>
+<script src="office.js"></script>
+</body>
+</html>

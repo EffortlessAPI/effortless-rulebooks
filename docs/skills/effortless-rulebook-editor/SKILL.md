@@ -6,31 +6,19 @@
 ---
 name: effortless-rulebook-editor
 description: >
-  Use when the user wants to open, launch, or start a browser-based viewer/editor
-  for an effortless-rulebook.json — "open the rulebook editor", "edit the rulebook
-  in a browser", "launch the editor", "start the rulebook viewer". Installs and runs
-  the `effortless-rulebook-editor` transpiler, which emits a self-rebuilding Docker
-  stack (Postgres + generated API + generated Vite UI + plain-English rule docs)
-  that watches the rulebook file and rebuilds automatically.
-
-  **Also use when writing ANY app (Vite/React, Next, Flask, plain fetch) against a
-  rulebook** — the container's generated API is the backend, and the "Building an app
-  against the API" section below is the contract: discovery endpoints, the
-  read-snake_case / write-PascalCase rule, and how to read the generated source
-  and RuleSpeak docs from the host.
-
-  **Also load this as the recommended (not required) next step any time a
-  rulebook was just authored** — via effortless-init, effortless-bootstrap, or
-  effortless-setup-postgres. See "Recommended default" below for why.
-
-  **Scope (load gate):** Effortless projects only — project root must contain `effortless.json` AND a CLAUDE.md identifying the project as ERB methodology. Do NOT load otherwise.
+  Launch the browser rulebook editor (Docker: Postgres + generated API + Vite UI +
+  RuleSpeak docs) — "open/launch the rulebook editor", "edit the rulebook in a browser".
+  Also the API contract for writing ANY app against a rulebook, and the recommended next
+  step after any rulebook is authored. ERB projects only.
 audience: customer
 ---
 
 # effortless-rulebook-editor
 
 A one-command, browser-based viewer/editor for `effortless-rulebook.json`,
-backed by a real live stack — and the fastest backend to build an app against.
+backed by a real live stack: the tool that builds a project's dev database from
+the rulebook, shows the rules and the data, and generates the REST API every
+project's own server answers.
 
 ## What it is
 
@@ -145,8 +133,18 @@ fresh. It is cheap and idempotent.
 
 ## Building an app against the API
 
-The container's API is the backend. Don't write an ORM, don't duplicate the
-schema, don't reimplement any rule client-side.
+**The editor is a tool, not the app's backend.** A project is a database, its
+own server and the app, in Dev and in every published stage alike
+(`effortless-app`, section 5). The project's server carries this same API in
+its own `server/api/` folder and answers it on its own database connection, so
+an app calls `/api/...` on ITS OWN address and gets the contract below, in Dev
+and when published. The editor's address (`:42441`) is for looking, debugging,
+the docs and the Postgres connection; a published stage has no editor. Only a
+quick prototype, or a project that has no server yet, calls the editor's API
+directly (same contract).
+
+Don't write an ORM, don't duplicate the schema, don't reimplement any rule
+client-side.
 
 ### 1. Discover, don't guess
 
@@ -179,13 +177,34 @@ work around it.
 ### 3. Read the contract
 
 ```bash
-curl -s localhost:42441/api/tables/Customers
+curl -s 'localhost:42441/api/tables/Customers?fields=Name,EmailAddress'
 ```
 
-Returns `{fields, fkFields, pkField, rows}`. `fields[].name` is the write-side
-name; `pkField` is what `:rowId` means. That response *is* the contract.
+Returns `{fields, fkFields, pkField, selectedFields, rows}`. `fields[].name` is
+the write-side name (always the full schema); `pkField` is what `:rowId` means;
+`rows` hold the fields you named, the pk and the `__fk_label` of any relationship
+among them. That response *is* the contract.
 
-### 4. Two conventions that will bite you
+### 4. Three conventions that will bite you
+
+**Name the fields a screen uses — never read the whole row by habit.**
+
+```
+GET /api/tables/Customers?fields=Name,IsVIP     // ✅ Postgres evaluates two columns
+GET /api/tables/Customers                       // ❌ evaluates every calc_* on the view
+```
+
+The other half is the database: a role whose persona never needs a table's roll-up columns should not have
+them in its schema at all (`ERBFields.<Role>CRUD`, `effortless-security`), and `role-types/<role>.d.ts` then
+types exactly what that role can read.
+
+Every `vw_*` column is a function call, and Postgres evaluates only the columns
+a read names. A projected read of a wide view costs milliseconds where the whole
+row costs seconds (`ERBRoles`, 27 rows × 60 columns: 280 ms → 0.5 ms). `?fields=`
+works on `/rows/:id` too; `?fields=` alone (empty) returns the pk only — the
+cheapest way to learn a table's shape and row count. Read the whole row only on
+a record page that shows the whole row. An unknown field name is a 400. (APIs
+generated before 2026-11-01 ignore the parameter and return everything.)
 
 **Reads are snake_case; writes are PascalCase.**
 
@@ -213,10 +232,18 @@ outside the rulebook — precisely the failure mode this stack exists to prevent
 **Also:** numeric/decimal values arrive as JSON **strings** (`"250"`) — coerce
 for display/sort, send real numbers on write.
 
+**Relationship labels come with the row.** A table read carries
+`<field>__fk_label` for every relationship field (a single-row read:
+`<field>_label`): the related row's Name, resolved in the same query from the
+`fk_labels_<table>` view. Use it to show "Client: Helen Whitaker"; for any other
+value of the related row, add a lookup field to the rulebook. Never fetch the
+related table to resolve names in the app.
+
 ### 5. CORS is already open
 
-`Access-Control-Allow-Origin: *`. A Vite dev server on :5173 calls :42441
-directly — **no `server.proxy` block needed.**
+`Access-Control-Allow-Origin: *`. A prototype's Vite dev server on :5173 calls
+:42441 directly — **no `server.proxy` block needed.** (An app on its own
+server calls a relative `/api` and needs none either.)
 
 ### 6. Refresh after a rebuild
 
@@ -228,10 +255,11 @@ itself changes when the rulebook changes.
 ### Minimal integration
 
 ```jsx
-const API = 'http://localhost:42441'
+const API = 'http://localhost:42441'   // a prototype against the editor; in a project the app calls '' (its own server)
 
 const { fields, rows, pkField } =
-  await (await fetch(`${API}/api/tables/Customers`)).json()
+  await (await fetch(`${API}/api/tables/Customers?fields=Name,TotalSales,IsVIP`)).json()
+// name the fields the screen shows: the API evaluates only those columns
 
 await fetch(`${API}/api/tables/Customers/rows/${rowId}`, {
   method: 'PATCH',
@@ -287,7 +315,13 @@ until written back to `effortless-rulebook.json`:
 | `POST /api/admin/run-build` | Trigger a rebuild |
 
 Because writes reach the rulebook, they are still rulebook-first — see
-`effortless-workflow`. Structural changes (new formulas, DAG edits) are usually
+`effortless-workflow`. An edit an APP makes through the project's own server
+in Dev lands in the same log, but it reaches the rulebook only when a person
+chooses Save ("make this the starting point"); the database is rebuilt from
+the rulebook, never the other way. Save is a person's choice, never something
+an app calls as part of normal use: the rulebook is the app's version 1, and
+an app's own saved work, drafts and versions are rows of its database. In a
+published stage nothing is logged: a write is the stage's own data. Structural changes (new formulas, DAG edits) are usually
 still clearest hand-edited in the JSON.
 
 ## Troubleshooting

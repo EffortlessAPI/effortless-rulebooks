@@ -6,19 +6,11 @@
 ---
 name: effortless-mcp
 description: >
-  Use for the **Effortless MCP server** — the always-on Model Context Protocol
-  endpoint that exposes the entire Effortless transpiler catalog (~54 tools)
-  plus the effortless-claude skill set (resources) to any MCP-compatible
-  agent (Claude Code, Cursor, Windsurf, ChatGPT, etc.). Triggers: "install
-  the effortless mcp server", "wire up effortless mcp", "configure cursor
-  for effortless", "what mcp tools does effortless expose", "call
-  effortless_build via mcp", `effortless_ping`/`effortless_build`/
-  `query_rulebook`/`validate_dag` tool names, `effortless://skills/...`
-  resource URIs, "run the mcp server locally", "stdio mode", "bake skills
-  into the mcp image". For the **CLI binary**, use effortless-cli; for the
-  **skill set source**, use effortless-claude-updates.
-
-  **Scope (load gate):** Loads ONLY on explicit user request — never auto-load. Does NOT require an Effortless-marked project — the MCP server is wire-compatible with any MCP client and useful even outside ERB projects (e.g. driving builds from Cursor in a non-ERB repo that just consumes a generated artifact).
+  The Effortless MCP server — the always-on endpoint exposing the transpiler catalog and
+  skills to any MCP client. Triggers:
+  "install/wire up the effortless mcp server", "configure cursor for effortless",
+  effortless_ping / effortless_build / query_rulebook / validate_dag,
+  effortless://skills/ URIs, stdio mode. Explicit request only.
 audience: customer
 ---
 
@@ -157,6 +149,13 @@ The previous version stays addressable at its pinned URL — existing clients ke
 
 The MCP server's transpiler tools are equivalent in effect to running the corresponding `effortless <transpiler>` CLI command, but they POST directly to Control Plane — useful when the CLI isn't installed (Cursor on a teammate's laptop, ChatGPT in the browser, etc.).
 
+## Carrying a Rulebook Exchange over MCP
+
+The Rulebook Exchange (send a rulebook, evaluate it, amend it, diff it) is transport-neutral;
+MCP is one way to carry it: a resource or tool argument with a rulebook media type, or an
+extension `com.effortlessapi/rulebook-exchange`. This server does not offer it yet. See
+`effortless-rulebook-exchange`.
+
 ## See also
 
 - `effortless-cli` — the CLI binary; complementary surface over the same catalog.
@@ -164,3 +163,4 @@ The MCP server's transpiler tools are equivalent in effect to running the corres
 - `effortless-query` — local one-liners equivalent to `query_rulebook`.
 - `effortless-diagnostics` — what `validate_dag` is checking for.
 - `effortless-claude-updates` — for editing the **skill set** that this server exposes as resources.
+- `effortless-rulebook-exchange` — the transport-neutral exchange this server could carry.

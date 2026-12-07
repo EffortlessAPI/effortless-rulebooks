@@ -6,13 +6,10 @@
 ---
 name: effortless-schema
 description: >
-  Use to understand the **structure** of effortless-rulebook.json — top-level
-  keys, table objects, the field schema definition, field types (raw,
-  calculated, lookup, relationship, aggregation), datatypes, formula syntax,
-  and the `_meta` section. This skill is JSON-structure only; for naming /
-  DAG / FK *rules*, use effortless-conventions.
-
-  **Scope (load gate):** Effortless projects only — project root must contain `effortless.json` AND a CLAUDE.md identifying the project as ERB methodology. Do NOT load otherwise.
+  The JSON structure of effortless-rulebook.json — top-level keys, table objects, field
+  schema, field types (raw, calculated, lookup, relationship, aggregation), datatypes,
+  formula syntax, `_meta`. Structure only; naming/DAG rules are effortless-conventions.
+  ERB projects only.
 audience: customer
 ---
 
@@ -64,15 +61,7 @@ full escalation ladder.
 ## Field schema object
 
 ```json
-{
-  "name": "FieldName",
-  "datatype": "string",
-  "type": "raw",
-  "nullable": true,
-  "Description": "What this field represents.",
-  "formula": "=CONCAT({{FirstName}}, \" \", {{LastName}})",
-  "RelatedTo": "OtherTable"
-}
+{ "name": "FieldName", "datatype": "string", "type": "raw", "nullable": true, "Description": "What this field represents.", "formula": "=CONCAT({{FirstName}}, \" \", {{LastName}})", "RelatedTo": "OtherTable" }
 ```
 
 | Property | Required | Values |
@@ -119,7 +108,22 @@ full escalation ladder.
 =SUBSTITUTE(LOWER({{CompanyName}}), " ", "-")
 ```
 
-**Functions:** IF, AND, OR, NOT, TRUE, FALSE, CONCAT, SUBSTITUTE, LOWER, UPPER, LEFT, RIGHT, MID, LEN, TRIM, FIND, SEARCH, TEXT, VALUE, SUM, COUNT, COUNTIFS, SUMIFS, AVERAGEIFS, MIN, MAX, INDEX, MATCH, POWER, LOG, LOG10, ABS, ROUND, COALESCE/IFERROR.
+**Functions:** IF, IFS, SWITCH, CHOOSE, AND, OR, NOT, TRUE, FALSE, CONCAT, SUBSTITUTE, LOWER, UPPER, LEFT, RIGHT, MID, LEN, TRIM, FIND, SEARCH, TEXT, VALUE, SUM, COUNT, COUNTIFS, SUMIFS, AVERAGEIFS, MIN, MAX, INDEX, MATCH, POWER, LOG, LOG10, ABS, ROUND, COALESCE/IFERROR.
+
+### Multiple choice: any common form
+
+There is no one way to write a multiple choice. Every tool accepts all of these as equals; use whichever reads best:
+
+```
+=IF({{Score}} >= 90, "A", IF({{Score}} >= 80, "B", "C"))                        nested IF
+=IFS({{Score}} >= 90, "A", {{Score}} >= 80, "B", TRUE(), "C")                    IFS
+=CASE WHEN {{Score}} >= 90 THEN "A" WHEN {{Score}} >= 80 THEN "B" ELSE "C" END   searched CASE
+=SWITCH({{Plan}}, "free", 0, "pro", 20, 99)                                      SWITCH
+=CASE {{Plan}} WHEN "free" THEN 0 WHEN "pro" THEN 20 ELSE 99 END                 simple CASE
+=CHOOSE({{Tier}}, "gold", "silver", "bronze")                                    CHOOSE (Tier counts from 1)
+```
+
+The first match wins, and only the branch taken is computed. With no `ELSE` / default, a choice that matches nothing is blank (NULL). SWITCH, simple CASE and CHOOSE compare as text, and a blank value never matches. CASE keywords are case-insensitive. Each tool emits the form its target supports (a `CASE` in SQL, a conditional in code, `IF`/`SWITCH` in a workbook).
 
 ## Hard limit: 1 hop only. No 2-hop / chained joins — ever.
 

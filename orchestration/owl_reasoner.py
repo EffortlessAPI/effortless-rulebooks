@@ -114,6 +114,10 @@ def reason(turtle_text: str) -> dict:
                                  "--output", "/out/profile.txt",
                                  "reason", "--reasoner", "hermit",
                                  "--axiom-generators", "ClassAssertion PropertyAssertion",
+                                 # every class a thing is entailed to be in, not only the narrowest: ROBOT asserts the
+                                 # direct types alone by default, so a Student who is a Person through rdfs:subClassOf
+                                 # came back as a Student and "is a Person" was reported as a fact HermiT does not hold
+                                 "--include-indirect", "true",
                                  "--output", "/out/reasoned.ttl")
         except runner._RobotCouldNotFinish as e:
             return {"ran": False, "reason": str(e)}

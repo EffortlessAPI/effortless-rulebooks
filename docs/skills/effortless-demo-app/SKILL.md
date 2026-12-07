@@ -6,18 +6,10 @@
 ---
 name: effortless-demo-app
 description: >
-  Use when the user wants to spin up a complete Effortless POC demo app from
-  a one- or two-sentence domain description — no Airtable, no Shadle steps,
-  just the fastest path from "make this an effortless demo for X" to a
-  running Express + Vite SPA backed by a Postgres-generated rulebook with a
-  multi-hop calculated-field DAG that the UI exercises end-to-end.
-
-  Triggers: "make this an effortless demo for …", "build an effortless POC
-  for …", "spin up a demo app for …", "effortless demo app", "quick
-  effortless demo of …".
-
-  **Scope (load gate):** Loads only on explicit user request for a demo app.
-  Does NOT require a marked Effortless project — this skill *creates* one.
+  Spin up a complete Effortless POC from a one-line domain description — Express + Vite
+  SPA over a Postgres-generated rulebook with a multi-hop calculated-field DAG.
+  Triggers: "make this an effortless demo for …", "build an effortless POC for …",
+  "quick effortless demo of …". Creates the project; explicit request only.
 audience: customer
 ---
 
@@ -83,7 +75,9 @@ directly — stop. Use `effortless -install` to add transpilers instead.
 1. `mkdir <project> && cd <project> && git init`
 2. `mkdir effortless-rulebook`
 3. `effortless -init` — generates `effortless.json`. Never write this file by hand.
-4. `effortless -install rulebook-to-postgres -o /postgres` — installs the transpiler
+4. `mkdir -p postgres && cd postgres && effortless -install rulebook-to-postgres -i ../effortless-rulebook/effortless-rulebook.json && cd ..`
+  — installs the transpiler. Output lands in whatever directory you run `-install` from,
+  so the `cd` is required. (`-o /postgres` does NOT work: the CLI parses `/postgres` as an option.)
 5. Install the init-db exec tool so `effortless build` runs `init-db.sh` automatically.
   The tool entry needs `RelativePath: "/postgres"` and `CommandLine: "-exec init-db.sh"`.
    Use the CLI — consult `effortless-cli` skill for the exact install command if needed.
@@ -111,8 +105,6 @@ pick-for-me options and proceed
 the design in your head, then emit it once
 - Running `effortless -install <transpiler>` more than once. If it
 fails, read the error before re-running with tweaks
-- `chmod +x init-db.sh` defensively — the transpiler emits it
-executable. Only chmod if the actual error says permission denied
 - Loading the `effortless-demo-app` skill twice
 - Running ToolSearch for transpiler names during bootstrap — irrelevant to first-build
 
@@ -254,10 +246,10 @@ Aggregations go the **other** way: on `Things` you might write
 Calculated fields on Widgets that need a related field reference the
 lookup (`{{ThingPrice}}`), not the related entity directly.
 
-**Cross-table SQL is forbidden in customize files.** If a relationship
+**Cross-table SQL is forbidden in SQL customizations.** If a relationship
 you need isn't expressible as a rulebook lookup, the answer is to add
-the lookup to the rulebook — never to write a `LEFT JOIN` in
-`03b-customize-views.sql` or a cross-table subquery in app code. The
+the lookup to the rulebook — never to write a `LEFT JOIN` in an
+`ERBCustomizations` row or a cross-table subquery in app code. The
 whole point of `vw_`* is that it's join-free.
 
 ## Pitfalls baked into the rulebook generator
@@ -282,13 +274,16 @@ These are non-obvious things that will bite if you don't plan for them:
    `"2026-05-01 00:00:00-05"`, not `"2026-05-01"`). Workaround: add
    a raw `<Thing>Key` field, set it server-side to the desired slug,
    and make `Name = ={{<Thing>Key}}`.
-4. **Don't put `LEFT JOIN` in a `Views` ERBCustomizations row.** If a lookup
+4. **Don't put `LEFT JOIN` in an ERBCustomizations row.** If a lookup
   isn't resolving, the bug is in the rulebook FK pattern (almost
    always: FK column holds a `Name` value instead of a `<Entity>Id`
-   value), not something to paper over with a JOIN view. The
-   `customize-`* files are for additive views/columns/functions that
-   honor the join-free `vw_`* discipline — not an escape hatch for
-   broken lookups. Same goes for cross-table subqueries in app code:
+   value), not something to paper over with a JOIN view.
+   `ERBCustomizations` rows (the only way to customize the generated
+   SQL; hand-edited `NNb-customize-*.sql` files are legacy and never
+   reach a stage or Production, see effortless-sql) are for additive
+   views/functions that honor the join-free `vw_`* discipline, not an
+   escape hatch for broken lookups. New columns belong in the rulebook.
+   Same goes for cross-table subqueries in app code:
    if you're writing `WHERE x IN (SELECT y FROM other_view)` to scope
    results, add a (possibly chained) lookup column instead and filter
    on that.
@@ -316,8 +311,8 @@ before moving on.
 1. In `<project-dir>/`, initialize the effortless project using the CLI:
   - `effortless -init` — generates `effortless.json`. **Do NOT create or edit
    `effortless.json` manually** — it is owned by the CLI.
-  - `effortless -install rulebook-to-postgres -o /postgres` — adds the
-  rulebook-to-postgres transpiler outputting to `/postgres`.
+  - `mkdir -p postgres && cd postgres && effortless -install rulebook-to-postgres -i ../effortless-rulebook/effortless-rulebook.json && cd ..`
+  — adds the rulebook-to-postgres transpiler outputting to `/postgres`.
   - Install the init-db exec tool so every `effortless build` automatically runs
   `init-db.sh`. The tool entry needs `RelativePath: "/postgres"` and
   `CommandLine: "-exec init-db.sh"`. Use the CLI to install it.
@@ -374,7 +369,9 @@ before moving on.
    Same `<db>` should be the `DATABASE_URL` default in `start.sh`.
 3. Drop+create the DB:
   `psql -U postgres -h localhost -c "DROP DATABASE IF EXISTS <db>"`
-   then `CREATE DATABASE`.
+   then `CREATE DATABASE`. `init-db.sh` does not create the DB itself.
+   On Linux/Windows installs the `postgres` user usually needs a password
+   (`fe_sendauth: no password supplied`): export `PGPASSWORD` or put it in `DATABASE_URL`.
 4. `chmod +x postgres/init-db.sh && DATABASE_URL=... ./postgres/init-db.sh`.
 5. Quick verification: one `psql -c "SELECT … FROM vw_<table>"` that
   shows a calculated field rendering with the seed data — cheap
@@ -433,7 +430,12 @@ user explicitly asks for in-app field provenance. For that, load
     - Public route: `GET /api/dev-users` (the login picker).
     - For each table: `GET /api/<table>s`, `GET /api/<table>s/:id`,
     `PATCH /api/<table>s/:id` for the editable raw fields.
-    - Reads hit `vw_`* views (with calculated/aggregated columns).
+    - Reads hit `vw_`* views (with calculated/aggregated columns) and
+    **name their columns**: `SELECT customer_id, name, is_vip FROM
+    vw_customers`, never `SELECT *`. Postgres evaluates only the columns
+    named, and a wide view's `calc_*` columns are what make `SELECT *`
+    slow. The list route selects what the list shows; only `/:id` reads
+    the whole row.
     Writes hit base tables, only touching raw columns, keyed on
     `<table>_id`.
     - Role-filter in the route handlers from `req.me.role`.

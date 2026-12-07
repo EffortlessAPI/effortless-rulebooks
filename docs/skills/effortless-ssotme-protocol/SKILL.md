@@ -6,15 +6,10 @@
 ---
 name: effortless-ssotme-protocol
 description: >
-  Use when writing or editing effortless.json files, registering transpilers,
-  or explaining the ssotme:// protocol. This is the canonical reference for the
-  exact effortless.json schema — load it any time you are about to emit a
-  ProjectTranspilers entry or a full effortless.json payload. Prevents the
-  most common hallucination errors: wrong key names (Transpilers vs
-  ProjectTranspilers), invented fields, wrong CLI flag shapes.
-
-  **Scope (load gate):** Any Effortless project. Load proactively before
-  emitting any effortless.json content, even partial snippets.
+  Canonical effortless.json schema and the ssotme:// protocol — load before emitting any
+  ProjectTranspilers entry or effortless.json payload, even partial. Prevents wrong key
+  names (Transpilers vs ProjectTranspilers), invented fields, wrong CLI flag shapes. Any
+  Effortless project.
 audience: customer
 ---
 
@@ -218,3 +213,4 @@ interchangeable peripherals. The rulebook is the only thing that matters.
 - `effortless-workflow` — when to use which input spoke
 - `effortless-cmcc` — the conjecture behind substrate interchangeability
 - `effortless-ecosystem` — catalog of public transpiler repos
+- `effortless-rulebook-exchange` — the same rulebook as the contract between two parties (agents or people), who evaluate it with these transpilers, amend it and diff it
