@@ -39,8 +39,8 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
     "data": [
       {"ThingId": "Marvin", "Label": "Marvin", "SortOrder": 1, "Portrait": "Marvin", "SubClassOf": null},
       {"ThingId": "Randy", "Label": "Randy", "SortOrder": 2, "Portrait": "Randy", "SubClassOf": null},
-      {"ThingId": "Sharon", "Label": "Sharon", "SortOrder": 3, "Portrait": "Sharon", "SubClassOf": null},
-      {"ThingId": "Stan", "Label": "Stan", "SortOrder": 4, "Portrait": "Stan", "SubClassOf": null},
+      {"ThingId": "Stan", "Label": "Stan", "SortOrder": 3, "Portrait": "Stan", "SubClassOf": null},
+      {"ThingId": "Sharon", "Label": "Sharon", "SortOrder": 4, "Portrait": "Sharon", "SubClassOf": null},
       {"ThingId": "Shelly", "Label": "Shelly", "SortOrder": 5, "Portrait": "Shelly", "SubClassOf": null},
       {"ThingId": "Kyle", "Label": "Kyle", "SortOrder": 6, "Portrait": "Kyle", "SubClassOf": null},
       {"ThingId": "SouthParkElementary", "Label": "South Park Elementary", "SortOrder": 7, "Portrait": "SouthParkElementary", "SubClassOf": null}
@@ -51,12 +51,10 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
     "schema": [
       {"name": "PersonId", "datatype": "string", "type": "raw", "nullable": false, "Description": "The individual (its ThingId)."},
       {"name": "Thing", "datatype": "string", "type": "relationship", "nullable": false, "Description": "The individual's row in Things.", "RelatedTo": "Things"},
-      {"name": "IsAsserted", "datatype": "boolean", "type": "raw", "nullable": false, "Description": "True when a fact states it is a Person. False when only a property's domain or range implies it: such a row follows from the facts and is not added by hand."},
-      {"name": "hasGradeLevel", "datatype": "integer", "type": "raw", "nullable": true, "Description": "has grade level: the one current value. A property of the ontology; its other attributes are its ERBFields row."},
-      {"name": "hasRole", "datatype": "string", "type": "raw", "nullable": true, "Description": "has role: the one current value. A property of the ontology; its other attributes are its ERBFields row."}
+      {"name": "IsAsserted", "datatype": "boolean", "type": "raw", "nullable": false, "Description": "True when a fact states it is a Person. False when only a property's domain or range implies it: such a row follows from the facts and is not added by hand."}
     ],
     "data": [
-      {"PersonId": "Stan", "Thing": "Stan", "IsAsserted": true, "hasGradeLevel": 4, "hasRole": "Student"}
+      {"PersonId": "Stan", "Thing": "Stan", "IsAsserted": true}
     ]
   },
   "School": {
@@ -68,6 +66,19 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
     ],
     "data": [
       {"SchoolId": "SouthParkElementary", "Thing": "SouthParkElementary", "IsAsserted": false}
+    ]
+  },
+  "Student": {
+    "Description": "The class Student: one row per individual that belongs to it. Its label and place are its ERBTables row.",
+    "schema": [
+      {"name": "StudentId", "datatype": "string", "type": "raw", "nullable": false, "Description": "The individual (its ThingId)."},
+      {"name": "Thing", "datatype": "string", "type": "relationship", "nullable": false, "Description": "The individual's row in Things.", "RelatedTo": "Things"},
+      {"name": "IsAsserted", "datatype": "boolean", "type": "raw", "nullable": false, "Description": "True when a fact states it is a Student. False when only a property's domain or range implies it: such a row follows from the facts and is not added by hand."},
+      {"name": "hasGradeLevel", "datatype": "integer", "type": "raw", "nullable": true, "Description": "has grade level: the one current value. A property of the ontology; its other attributes are its ERBFields row."},
+      {"name": "hasRole", "datatype": "string", "type": "raw", "nullable": true, "Description": "has role: the one current value. A property of the ontology; its other attributes are its ERBFields row."}
+    ],
+    "data": [
+      {"StudentId": "Stan", "Thing": "Stan", "IsAsserted": false, "hasGradeLevel": 4, "hasRole": "Student"}
     ]
   },
   "isParentOf": {
@@ -118,7 +129,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
     "Description": "attends: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row.",
     "schema": [
       {"name": "attendsId", "datatype": "string", "type": "raw", "nullable": false, "Description": "The fact: subject|property|object."},
-      {"name": "Subject", "datatype": "string", "type": "relationship", "nullable": false, "Description": "Who the fact is about. The table it links to is the property's domain: a class's table, or Things for any thing.", "RelatedTo": "Person"},
+      {"name": "Subject", "datatype": "string", "type": "relationship", "nullable": false, "Description": "Who the fact is about. The table it links to is the property's domain: a class's table, or Things for any thing.", "RelatedTo": "Student"},
       {"name": "Object", "datatype": "string", "type": "relationship", "nullable": false, "Description": "What it links to. The table it links to is the property's range: a class's table, or Things for any thing.", "RelatedTo": "School"}
     ],
     "data": [
@@ -215,6 +226,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {"ERBTableId": "Things", "TableName": "Things", "Description": "Every individual of the ontology (owl:Thing). A class's table lists the individuals that belong to it.", "IsMetaTable": false, "IsTenantScoped": null, "TenantParentTable": null, "TenantParentField": null, "SortOrder": null, "Label": null, "Portrait": null, "SubClassOf": null, "IsUserAddable": null, "IsSymmetric": null, "IsTransitive": null, "ValueNodeLabel": null, "CurrentValueWording": null, "InputName": null, "RecordKind": null, "RecordOrder": null, "InverseOf": null, "SubPropertyOf": null, "ChainFirst": null, "ChainSecond": null, "DisjointWith": null},
       {"ERBTableId": "Person", "TableName": "Person", "Description": "The class Person: one row per individual that belongs to it. Its label and place are its ERBTables row.", "IsMetaTable": false, "IsTenantScoped": null, "TenantParentTable": null, "TenantParentField": null, "SortOrder": 8, "Label": "Person", "Portrait": null, "SubClassOf": null, "IsUserAddable": null, "IsSymmetric": null, "IsTransitive": null, "ValueNodeLabel": null, "CurrentValueWording": null, "InputName": null, "RecordKind": null, "RecordOrder": null, "InverseOf": null, "SubPropertyOf": null, "ChainFirst": null, "ChainSecond": null, "DisjointWith": null},
       {"ERBTableId": "School", "TableName": "School", "Description": "The class School: one row per individual that belongs to it. Its label and place are its ERBTables row.", "IsMetaTable": false, "IsTenantScoped": null, "TenantParentTable": null, "TenantParentField": null, "SortOrder": 9, "Label": "School", "Portrait": null, "SubClassOf": null, "IsUserAddable": null, "IsSymmetric": null, "IsTransitive": null, "ValueNodeLabel": null, "CurrentValueWording": null, "InputName": null, "RecordKind": null, "RecordOrder": null, "InverseOf": null, "SubPropertyOf": null, "ChainFirst": null, "ChainSecond": null, "DisjointWith": null},
+      {"ERBTableId": "Student", "TableName": "Student", "Description": "The class Student: one row per individual that belongs to it. Its label and place are its ERBTables row.", "IsMetaTable": false, "IsTenantScoped": null, "TenantParentTable": null, "TenantParentField": null, "SortOrder": 10, "Label": "Student", "Portrait": null, "SubClassOf": "Person", "IsUserAddable": null, "IsSymmetric": null, "IsTransitive": null, "ValueNodeLabel": null, "CurrentValueWording": null, "InputName": null, "RecordKind": null, "RecordOrder": null, "InverseOf": null, "SubPropertyOf": null, "ChainFirst": null, "ChainSecond": null, "DisjointWith": null},
       {"ERBTableId": "isParentOf", "TableName": "isParentOf", "Description": "is parent of: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row.", "IsMetaTable": false, "IsTenantScoped": null, "TenantParentTable": null, "TenantParentField": null, "SortOrder": 1, "Label": "is parent of", "Portrait": null, "SubClassOf": null, "IsUserAddable": true, "IsSymmetric": false, "IsTransitive": false, "ValueNodeLabel": null, "CurrentValueWording": null, "InputName": null, "RecordKind": null, "RecordOrder": null, "InverseOf": "isChildOf", "SubPropertyOf": "isAncestorOf", "ChainFirst": null, "ChainSecond": null, "DisjointWith": "isSpouseOf"},
       {"ERBTableId": "isChildOf", "TableName": "isChildOf", "Description": "is child of: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row.", "IsMetaTable": false, "IsTenantScoped": null, "TenantParentTable": null, "TenantParentField": null, "SortOrder": 2, "Label": "is child of", "Portrait": null, "SubClassOf": null, "IsUserAddable": true, "IsSymmetric": false, "IsTransitive": false, "ValueNodeLabel": null, "CurrentValueWording": null, "InputName": null, "RecordKind": null, "RecordOrder": null, "InverseOf": "isParentOf", "SubPropertyOf": null, "ChainFirst": null, "ChainSecond": null, "DisjointWith": null},
       {"ERBTableId": "isSpouseOf", "TableName": "isSpouseOf", "Description": "is spouse of: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row.", "IsMetaTable": false, "IsTenantScoped": null, "TenantParentTable": null, "TenantParentField": null, "SortOrder": 3, "Label": "is spouse of", "Portrait": null, "SubClassOf": null, "IsUserAddable": true, "IsSymmetric": true, "IsTransitive": false, "ValueNodeLabel": null, "CurrentValueWording": null, "InputName": null, "RecordKind": null, "RecordOrder": null, "InverseOf": null, "SubPropertyOf": null, "ChainFirst": null, "ChainSecond": null, "DisjointWith": null},
@@ -263,11 +275,14 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {"ERBFieldId": "Person.PersonId", "ERBTable": "Person", "FieldName": "PersonId", "FieldType": "raw", "Datatype": "string", "IsPrimaryKey": true, "Description": "The individual (its ThingId).", "Label": null, "IsUserAddable": null, "IsSymmetric": null, "IsTransitive": null, "SortOrder": null, "ValueNodeLabel": null, "CurrentValueWording": null, "InputName": null, "RecordKind": null, "RecordOrder": null, "InverseOf": null, "SubPropertyOf": null, "ChainFirst": null, "ChainSecond": null, "DisjointWith": null},
       {"ERBFieldId": "Person.Thing", "ERBTable": "Person", "FieldName": "Thing", "FieldType": "relationship", "Datatype": "string", "IsPrimaryKey": false, "Description": "The individual's row in Things.", "Label": null, "IsUserAddable": null, "IsSymmetric": null, "IsTransitive": null, "SortOrder": null, "ValueNodeLabel": null, "CurrentValueWording": null, "InputName": null, "RecordKind": null, "RecordOrder": null, "InverseOf": null, "SubPropertyOf": null, "ChainFirst": null, "ChainSecond": null, "DisjointWith": null},
       {"ERBFieldId": "Person.IsAsserted", "ERBTable": "Person", "FieldName": "IsAsserted", "FieldType": "raw", "Datatype": "boolean", "IsPrimaryKey": false, "Description": "True when a fact states it is a Person. False when only a property's domain or range implies it: such a row follows from the facts and is not added by hand.", "Label": null, "IsUserAddable": null, "IsSymmetric": null, "IsTransitive": null, "SortOrder": null, "ValueNodeLabel": null, "CurrentValueWording": null, "InputName": null, "RecordKind": null, "RecordOrder": null, "InverseOf": null, "SubPropertyOf": null, "ChainFirst": null, "ChainSecond": null, "DisjointWith": null},
-      {"ERBFieldId": "Person.hasGradeLevel", "ERBTable": "Person", "FieldName": "hasGradeLevel", "FieldType": "raw", "Datatype": "integer", "IsPrimaryKey": false, "Description": "has grade level: the one current value. A property of the ontology; its other attributes are its ERBFields row.", "Label": "has grade level", "IsUserAddable": true, "IsSymmetric": false, "IsTransitive": false, "SortOrder": 7, "ValueNodeLabel": "number value", "CurrentValueWording": "grade level", "InputName": "grade level", "RecordKind": "grade", "RecordOrder": 2, "InverseOf": null, "SubPropertyOf": null, "ChainFirst": null, "ChainSecond": null, "DisjointWith": null},
-      {"ERBFieldId": "Person.hasRole", "ERBTable": "Person", "FieldName": "hasRole", "FieldType": "raw", "Datatype": "string", "IsPrimaryKey": false, "Description": "has role: the one current value. A property of the ontology; its other attributes are its ERBFields row.", "Label": "has role", "IsUserAddable": true, "IsSymmetric": false, "IsTransitive": false, "SortOrder": 8, "ValueNodeLabel": "role value", "CurrentValueWording": "role", "InputName": null, "RecordKind": "role", "RecordOrder": 1, "InverseOf": null, "SubPropertyOf": null, "ChainFirst": null, "ChainSecond": null, "DisjointWith": null},
       {"ERBFieldId": "School.SchoolId", "ERBTable": "School", "FieldName": "SchoolId", "FieldType": "raw", "Datatype": "string", "IsPrimaryKey": true, "Description": "The individual (its ThingId).", "Label": null, "IsUserAddable": null, "IsSymmetric": null, "IsTransitive": null, "SortOrder": null, "ValueNodeLabel": null, "CurrentValueWording": null, "InputName": null, "RecordKind": null, "RecordOrder": null, "InverseOf": null, "SubPropertyOf": null, "ChainFirst": null, "ChainSecond": null, "DisjointWith": null},
       {"ERBFieldId": "School.Thing", "ERBTable": "School", "FieldName": "Thing", "FieldType": "relationship", "Datatype": "string", "IsPrimaryKey": false, "Description": "The individual's row in Things.", "Label": null, "IsUserAddable": null, "IsSymmetric": null, "IsTransitive": null, "SortOrder": null, "ValueNodeLabel": null, "CurrentValueWording": null, "InputName": null, "RecordKind": null, "RecordOrder": null, "InverseOf": null, "SubPropertyOf": null, "ChainFirst": null, "ChainSecond": null, "DisjointWith": null},
       {"ERBFieldId": "School.IsAsserted", "ERBTable": "School", "FieldName": "IsAsserted", "FieldType": "raw", "Datatype": "boolean", "IsPrimaryKey": false, "Description": "True when a fact states it is a School. False when only a property's domain or range implies it: such a row follows from the facts and is not added by hand.", "Label": null, "IsUserAddable": null, "IsSymmetric": null, "IsTransitive": null, "SortOrder": null, "ValueNodeLabel": null, "CurrentValueWording": null, "InputName": null, "RecordKind": null, "RecordOrder": null, "InverseOf": null, "SubPropertyOf": null, "ChainFirst": null, "ChainSecond": null, "DisjointWith": null},
+      {"ERBFieldId": "Student.StudentId", "ERBTable": "Student", "FieldName": "StudentId", "FieldType": "raw", "Datatype": "string", "IsPrimaryKey": true, "Description": "The individual (its ThingId).", "Label": null, "IsUserAddable": null, "IsSymmetric": null, "IsTransitive": null, "SortOrder": null, "ValueNodeLabel": null, "CurrentValueWording": null, "InputName": null, "RecordKind": null, "RecordOrder": null, "InverseOf": null, "SubPropertyOf": null, "ChainFirst": null, "ChainSecond": null, "DisjointWith": null},
+      {"ERBFieldId": "Student.Thing", "ERBTable": "Student", "FieldName": "Thing", "FieldType": "relationship", "Datatype": "string", "IsPrimaryKey": false, "Description": "The individual's row in Things.", "Label": null, "IsUserAddable": null, "IsSymmetric": null, "IsTransitive": null, "SortOrder": null, "ValueNodeLabel": null, "CurrentValueWording": null, "InputName": null, "RecordKind": null, "RecordOrder": null, "InverseOf": null, "SubPropertyOf": null, "ChainFirst": null, "ChainSecond": null, "DisjointWith": null},
+      {"ERBFieldId": "Student.IsAsserted", "ERBTable": "Student", "FieldName": "IsAsserted", "FieldType": "raw", "Datatype": "boolean", "IsPrimaryKey": false, "Description": "True when a fact states it is a Student. False when only a property's domain or range implies it: such a row follows from the facts and is not added by hand.", "Label": null, "IsUserAddable": null, "IsSymmetric": null, "IsTransitive": null, "SortOrder": null, "ValueNodeLabel": null, "CurrentValueWording": null, "InputName": null, "RecordKind": null, "RecordOrder": null, "InverseOf": null, "SubPropertyOf": null, "ChainFirst": null, "ChainSecond": null, "DisjointWith": null},
+      {"ERBFieldId": "Student.hasGradeLevel", "ERBTable": "Student", "FieldName": "hasGradeLevel", "FieldType": "raw", "Datatype": "integer", "IsPrimaryKey": false, "Description": "has grade level: the one current value. A property of the ontology; its other attributes are its ERBFields row.", "Label": "has grade level", "IsUserAddable": true, "IsSymmetric": false, "IsTransitive": false, "SortOrder": 7, "ValueNodeLabel": "number value", "CurrentValueWording": "grade level", "InputName": "grade level", "RecordKind": "grade", "RecordOrder": 2, "InverseOf": null, "SubPropertyOf": null, "ChainFirst": null, "ChainSecond": null, "DisjointWith": null},
+      {"ERBFieldId": "Student.hasRole", "ERBTable": "Student", "FieldName": "hasRole", "FieldType": "raw", "Datatype": "string", "IsPrimaryKey": false, "Description": "has role: the one current value. A property of the ontology; its other attributes are its ERBFields row.", "Label": "has role", "IsUserAddable": true, "IsSymmetric": false, "IsTransitive": false, "SortOrder": 8, "ValueNodeLabel": "role value", "CurrentValueWording": "role", "InputName": null, "RecordKind": "role", "RecordOrder": 1, "InverseOf": null, "SubPropertyOf": null, "ChainFirst": null, "ChainSecond": null, "DisjointWith": null},
       {"ERBFieldId": "isParentOf.isParentOfId", "ERBTable": "isParentOf", "FieldName": "isParentOfId", "FieldType": "raw", "Datatype": "string", "IsPrimaryKey": true, "Description": "The fact: subject|property|object.", "Label": null, "IsUserAddable": null, "IsSymmetric": null, "IsTransitive": null, "SortOrder": null, "ValueNodeLabel": null, "CurrentValueWording": null, "InputName": null, "RecordKind": null, "RecordOrder": null, "InverseOf": null, "SubPropertyOf": null, "ChainFirst": null, "ChainSecond": null, "DisjointWith": null},
       {"ERBFieldId": "isParentOf.Subject", "ERBTable": "isParentOf", "FieldName": "Subject", "FieldType": "relationship", "Datatype": "string", "IsPrimaryKey": false, "Description": "Who the fact is about. The table it links to is the property's domain: a class's table, or Things for any thing.", "Label": null, "IsUserAddable": null, "IsSymmetric": null, "IsTransitive": null, "SortOrder": null, "ValueNodeLabel": null, "CurrentValueWording": null, "InputName": null, "RecordKind": null, "RecordOrder": null, "InverseOf": null, "SubPropertyOf": null, "ChainFirst": null, "ChainSecond": null, "DisjointWith": null},
       {"ERBFieldId": "isParentOf.Object", "ERBTable": "isParentOf", "FieldName": "Object", "FieldType": "relationship", "Datatype": "string", "IsPrimaryKey": false, "Description": "What it links to. The table it links to is the property's range: a class's table, or Things for any thing.", "Label": null, "IsUserAddable": null, "IsSymmetric": null, "IsTransitive": null, "SortOrder": null, "ValueNodeLabel": null, "CurrentValueWording": null, "InputName": null, "RecordKind": null, "RecordOrder": null, "InverseOf": null, "SubPropertyOf": null, "ChainFirst": null, "ChainSecond": null, "DisjointWith": null},
@@ -398,6 +413,10 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "A school **must** reference exactly one thing.",
         "A school **must** record whether it is asserted."
       ],
+      "Student": [
+        "A student **must** reference exactly one thing.",
+        "A student **must** record whether it is asserted."
+      ],
       "isParentOf": [
         "An is parent of **must** reference exactly one thing as its subject.",
         "An is parent of **must** reference exactly one thing as its object."
@@ -415,7 +434,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "An is friend of **must** reference exactly one thing as its object."
       ],
       "attends": [
-        "An attend **must** reference exactly one person as its subject.",
+        "An attend **must** reference exactly one student as its subject.",
         "An attend **must** reference exactly one school as its object."
       ],
       "hasAge": [
@@ -445,6 +464,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "Things": "thing",
       "Person": "person",
       "School": "school",
+      "Student": "student",
       "isParentOf": "is parent of",
       "isChildOf": "is child of",
       "isSpouseOf": "is spouse of",
@@ -490,6 +510,10 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "**يجب أن** يشير كل سجل «school» إلى سجل «thing» واحد فقط.",
         "في كل سجل «school»، **يجب أن** يُسجّل ما إذا كان مصنّفًا على أنه «asserted»."
       ],
+      "Student": [
+        "**يجب أن** يشير كل سجل «student» إلى سجل «thing» واحد فقط.",
+        "في كل سجل «student»، **يجب أن** يُسجّل ما إذا كان مصنّفًا على أنه «asserted»."
+      ],
       "isParentOf": [
         "**يجب أن** يشير كل سجل «is parent of» إلى سجل «thing» واحد فقط عبر حقل «subject».",
         "**يجب أن** يشير كل سجل «is parent of» إلى سجل «thing» واحد فقط عبر حقل «object»."
@@ -507,7 +531,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "**يجب أن** يشير كل سجل «is friend of» إلى سجل «thing» واحد فقط عبر حقل «object»."
       ],
       "attends": [
-        "**يجب أن** يشير كل سجل «attend» إلى سجل «person» واحد فقط عبر حقل «subject».",
+        "**يجب أن** يشير كل سجل «attend» إلى سجل «student» واحد فقط عبر حقل «subject».",
         "**يجب أن** يشير كل سجل «attend» إلى سجل «school» واحد فقط عبر حقل «object»."
       ],
       "hasAge": [
@@ -537,6 +561,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "Things": "thing",
       "Person": "person",
       "School": "school",
+      "Student": "student",
       "isParentOf": "is parent of",
       "isChildOf": "is child of",
       "isSpouseOf": "is spouse of",
@@ -582,6 +607,10 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "Ein School **muss** auf genau einen Thing verweisen.",
         "Ein School **muss** erfassen, ob es ist asserted."
       ],
+      "Student": [
+        "Ein Student **muss** auf genau einen Thing verweisen.",
+        "Ein Student **muss** erfassen, ob es ist asserted."
+      ],
       "isParentOf": [
         "Ein is Parent of **muss** auf genau einen Thing als seinen Subject verweisen.",
         "Ein is Parent of **muss** auf genau einen Thing als seinen Object verweisen."
@@ -599,7 +628,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "Ein is Friend of **muss** auf genau einen Thing als seinen Object verweisen."
       ],
       "attends": [
-        "Ein attend **muss** auf genau einen Person als seinen Subject verweisen.",
+        "Ein attend **muss** auf genau einen Student als seinen Subject verweisen.",
         "Ein attend **muss** auf genau einen School als seinen Object verweisen."
       ],
       "hasAge": [
@@ -629,6 +658,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "Things": "Thing",
       "Person": "Person",
       "School": "School",
+      "Student": "Student",
       "isParentOf": "is Parent of",
       "isChildOf": "is Child of",
       "isSpouseOf": "is Spouse of",
@@ -674,6 +704,10 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "Un school **debe** referenciar exactamente un thing.",
         "Un school **debe** registrar si es asserted."
       ],
+      "Student": [
+        "Un student **debe** referenciar exactamente un thing.",
+        "Un student **debe** registrar si es asserted."
+      ],
       "isParentOf": [
         "Un is parent of **debe** referenciar exactamente un thing como su subject.",
         "Un is parent of **debe** referenciar exactamente un thing como su object."
@@ -691,7 +725,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "Un is friend of **debe** referenciar exactamente un thing como su object."
       ],
       "attends": [
-        "Un attend **debe** referenciar exactamente un person como su subject.",
+        "Un attend **debe** referenciar exactamente un student como su subject.",
         "Un attend **debe** referenciar exactamente un school como su object."
       ],
       "hasAge": [
@@ -721,6 +755,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "Things": "thing",
       "Person": "person",
       "School": "school",
+      "Student": "student",
       "isParentOf": "is parent of",
       "isChildOf": "is child of",
       "isSpouseOf": "is spouse of",
@@ -766,6 +801,10 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "Un school **doit** référencer exactement un thing.",
         "Un school **doit** consigner si il est asserted."
       ],
+      "Student": [
+        "Un student **doit** référencer exactement un thing.",
+        "Un student **doit** consigner si il est asserted."
+      ],
       "isParentOf": [
         "Un is parent of **doit** référencer exactement un thing comme son subject.",
         "Un is parent of **doit** référencer exactement un thing comme son object."
@@ -783,7 +822,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "Un is friend of **doit** référencer exactement un thing comme son object."
       ],
       "attends": [
-        "Un attend **doit** référencer exactement un person comme son subject.",
+        "Un attend **doit** référencer exactement un student comme son subject.",
         "Un attend **doit** référencer exactement un school comme son object."
       ],
       "hasAge": [
@@ -813,6 +852,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "Things": "thing",
       "Person": "person",
       "School": "school",
+      "Student": "student",
       "isParentOf": "is parent of",
       "isChildOf": "is child of",
       "isSpouseOf": "is spouse of",
@@ -858,6 +898,10 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "school को ठीक एक “thing” का संदर्भ देना **अनिवार्य** है।",
         "school को यह कि वह “asserted” है या नहीं दर्ज करना **अनिवार्य** है।"
       ],
+      "Student": [
+        "student को ठीक एक “thing” का संदर्भ देना **अनिवार्य** है।",
+        "student को यह कि वह “asserted” है या नहीं दर्ज करना **अनिवार्य** है।"
+      ],
       "isParentOf": [
         "is parent of को अपने “subject” के रूप में ठीक एक “thing” का संदर्भ देना **अनिवार्य** है।",
         "is parent of को अपने “object” के रूप में ठीक एक “thing” का संदर्भ देना **अनिवार्य** है।"
@@ -875,7 +919,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "is friend of को अपने “object” के रूप में ठीक एक “thing” का संदर्भ देना **अनिवार्य** है।"
       ],
       "attends": [
-        "attend को अपने “subject” के रूप में ठीक एक “person” का संदर्भ देना **अनिवार्य** है।",
+        "attend को अपने “subject” के रूप में ठीक एक “student” का संदर्भ देना **अनिवार्य** है।",
         "attend को अपने “object” के रूप में ठीक एक “school” का संदर्भ देना **अनिवार्य** है।"
       ],
       "hasAge": [
@@ -905,6 +949,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "Things": "thing",
       "Person": "person",
       "School": "school",
+      "Student": "student",
       "isParentOf": "is parent of",
       "isChildOf": "is child of",
       "isSpouseOf": "is spouse of",
@@ -950,6 +995,10 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "Setiap school **harus** merujuk pada tepat satu thing.",
         "Setiap school **harus** menyatakan apakah tergolong “asserted”."
       ],
+      "Student": [
+        "Setiap student **harus** merujuk pada tepat satu thing.",
+        "Setiap student **harus** menyatakan apakah tergolong “asserted”."
+      ],
       "isParentOf": [
         "Setiap is parent of **harus** merujuk pada tepat satu thing sebagai subject.",
         "Setiap is parent of **harus** merujuk pada tepat satu thing sebagai object."
@@ -967,7 +1016,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "Setiap is friend of **harus** merujuk pada tepat satu thing sebagai object."
       ],
       "attends": [
-        "Setiap attend **harus** merujuk pada tepat satu person sebagai subject.",
+        "Setiap attend **harus** merujuk pada tepat satu student sebagai subject.",
         "Setiap attend **harus** merujuk pada tepat satu school sebagai object."
       ],
       "hasAge": [
@@ -997,6 +1046,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "Things": "thing",
       "Person": "person",
       "School": "school",
+      "Student": "student",
       "isParentOf": "is parent of",
       "isChildOf": "is child of",
       "isSpouseOf": "is spouse of",
@@ -1042,6 +1092,10 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "Un school **deve** referenziare esattamente un thing.",
         "Un school **deve** registrare se è asserted."
       ],
+      "Student": [
+        "Un student **deve** referenziare esattamente un thing.",
+        "Un student **deve** registrare se è asserted."
+      ],
       "isParentOf": [
         "Un is parent of **deve** referenziare esattamente un thing come suo subject.",
         "Un is parent of **deve** referenziare esattamente un thing come suo object."
@@ -1059,7 +1113,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "Un is friend of **deve** referenziare esattamente un thing come suo object."
       ],
       "attends": [
-        "Un attend **deve** referenziare esattamente un person come suo subject.",
+        "Un attend **deve** referenziare esattamente un student come suo subject.",
         "Un attend **deve** referenziare esattamente un school come suo object."
       ],
       "hasAge": [
@@ -1089,6 +1143,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "Things": "thing",
       "Person": "person",
       "School": "school",
+      "Student": "student",
       "isParentOf": "is parent of",
       "isChildOf": "is child of",
       "isSpouseOf": "is spouse of",
@@ -1134,6 +1189,10 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "schoolは「thing」をちょうど 1 件参照し**なければなりません**。",
         "schoolは 「Asserted」であるかどうかを記録し**なければなりません**。"
       ],
+      "Student": [
+        "studentは「thing」をちょうど 1 件参照し**なければなりません**。",
+        "studentは 「Asserted」であるかどうかを記録し**なければなりません**。"
+      ],
       "isParentOf": [
         "is parent ofは、subjectとして「thing」をちょうど 1 件参照し**なければなりません**。",
         "is parent ofは、objectとして「thing」をちょうど 1 件参照し**なければなりません**。"
@@ -1151,7 +1210,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "is friend ofは、objectとして「thing」をちょうど 1 件参照し**なければなりません**。"
       ],
       "attends": [
-        "attendは、subjectとして「person」をちょうど 1 件参照し**なければなりません**。",
+        "attendは、subjectとして「student」をちょうど 1 件参照し**なければなりません**。",
         "attendは、objectとして「school」をちょうど 1 件参照し**なければなりません**。"
       ],
       "hasAge": [
@@ -1181,6 +1240,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "Things": "thing",
       "Person": "person",
       "School": "school",
+      "Student": "student",
       "isParentOf": "is parent of",
       "isChildOf": "is child of",
       "isSpouseOf": "is spouse of",
@@ -1226,6 +1286,10 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "‘school’ 레코드는 ‘thing’ 레코드를 정확히 하나 참조**해야 합니다**.",
         "‘school’ 레코드는 해당 레코드가 ‘asserted’에 해당하는지 여부를 기록**해야 합니다**."
       ],
+      "Student": [
+        "‘student’ 레코드는 ‘thing’ 레코드를 정확히 하나 참조**해야 합니다**.",
+        "‘student’ 레코드는 해당 레코드가 ‘asserted’에 해당하는지 여부를 기록**해야 합니다**."
+      ],
       "isParentOf": [
         "‘is parent of’ 레코드는 ‘subject’ 필드를 통해 ‘thing’ 레코드를 정확히 하나 참조**해야 합니다**.",
         "‘is parent of’ 레코드는 ‘object’ 필드를 통해 ‘thing’ 레코드를 정확히 하나 참조**해야 합니다**."
@@ -1243,7 +1307,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "‘is friend of’ 레코드는 ‘object’ 필드를 통해 ‘thing’ 레코드를 정확히 하나 참조**해야 합니다**."
       ],
       "attends": [
-        "‘attend’ 레코드는 ‘subject’ 필드를 통해 ‘person’ 레코드를 정확히 하나 참조**해야 합니다**.",
+        "‘attend’ 레코드는 ‘subject’ 필드를 통해 ‘student’ 레코드를 정확히 하나 참조**해야 합니다**.",
         "‘attend’ 레코드는 ‘object’ 필드를 통해 ‘school’ 레코드를 정확히 하나 참조**해야 합니다**."
       ],
       "hasAge": [
@@ -1273,6 +1337,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "Things": "thing",
       "Person": "person",
       "School": "school",
+      "Student": "student",
       "isParentOf": "is parent of",
       "isChildOf": "is child of",
       "isSpouseOf": "is spouse of",
@@ -1318,6 +1383,10 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "Een school **moet** naar precies één thing verwijzen.",
         "Een school **moet** vastleggen of het is asserted."
       ],
+      "Student": [
+        "Een student **moet** naar precies één thing verwijzen.",
+        "Een student **moet** vastleggen of het is asserted."
+      ],
       "isParentOf": [
         "Een is parent of **moet** naar precies één thing verwijzen als zijn subject.",
         "Een is parent of **moet** naar precies één thing verwijzen als zijn object."
@@ -1335,7 +1404,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "Een is friend of **moet** naar precies één thing verwijzen als zijn object."
       ],
       "attends": [
-        "Een attend **moet** naar precies één person verwijzen als zijn subject.",
+        "Een attend **moet** naar precies één student verwijzen als zijn subject.",
         "Een attend **moet** naar precies één school verwijzen als zijn object."
       ],
       "hasAge": [
@@ -1365,6 +1434,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "Things": "thing",
       "Person": "person",
       "School": "school",
+      "Student": "student",
       "isParentOf": "is parent of",
       "isChildOf": "is child of",
       "isSpouseOf": "is spouse of",
@@ -1410,6 +1480,10 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "Um school **deve** referenciar exatamente um thing.",
         "Um school **deve** registrar se é asserted."
       ],
+      "Student": [
+        "Um student **deve** referenciar exatamente um thing.",
+        "Um student **deve** registrar se é asserted."
+      ],
       "isParentOf": [
         "Um is parent of **deve** referenciar exatamente um thing como seu subject.",
         "Um is parent of **deve** referenciar exatamente um thing como seu object."
@@ -1427,7 +1501,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "Um is friend of **deve** referenciar exatamente um thing como seu object."
       ],
       "attends": [
-        "Um attend **deve** referenciar exatamente um person como seu subject.",
+        "Um attend **deve** referenciar exatamente um student como seu subject.",
         "Um attend **deve** referenciar exatamente um school como seu object."
       ],
       "hasAge": [
@@ -1457,6 +1531,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "Things": "thing",
       "Person": "person",
       "School": "school",
+      "Student": "student",
       "isParentOf": "is parent of",
       "isChildOf": "is child of",
       "isSpouseOf": "is spouse of",
@@ -1502,6 +1577,10 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "School **обязан** ссылаться ровно на один «thing».",
         "School **обязан** фиксировать то, он является «asserted» ли."
       ],
+      "Student": [
+        "Student **обязан** ссылаться ровно на один «thing».",
+        "Student **обязан** фиксировать то, он является «asserted» ли."
+      ],
       "isParentOf": [
         "Is parent of **обязан** ссылаться ровно на один «thing» в роли «subject».",
         "Is parent of **обязан** ссылаться ровно на один «thing» в роли «object»."
@@ -1519,7 +1598,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "Is friend of **обязан** ссылаться ровно на один «thing» в роли «object»."
       ],
       "attends": [
-        "Attend **обязан** ссылаться ровно на один «person» в роли «subject».",
+        "Attend **обязан** ссылаться ровно на один «student» в роли «subject».",
         "Attend **обязан** ссылаться ровно на один «school» в роли «object»."
       ],
       "hasAge": [
@@ -1549,6 +1628,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "Things": "thing",
       "Person": "person",
       "School": "school",
+      "Student": "student",
       "isParentOf": "is parent of",
       "isChildOf": "is child of",
       "isSpouseOf": "is spouse of",
@@ -1594,6 +1674,10 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "“school” kaydı, tam olarak bir “thing” kaydına referans vermek **zorundadır**.",
         "“school” kaydı, “asserted” olup olmadığı bilgisini kaydetmek **zorundadır**."
       ],
+      "Student": [
+        "“student” kaydı, tam olarak bir “thing” kaydına referans vermek **zorundadır**.",
+        "“student” kaydı, “asserted” olup olmadığı bilgisini kaydetmek **zorundadır**."
+      ],
       "isParentOf": [
         "“is parent of” kaydı, “subject” alanı aracılığıyla tam olarak bir “thing” kaydına referans vermek **zorundadır**.",
         "“is parent of” kaydı, “object” alanı aracılığıyla tam olarak bir “thing” kaydına referans vermek **zorundadır**."
@@ -1611,7 +1695,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "“is friend of” kaydı, “object” alanı aracılığıyla tam olarak bir “thing” kaydına referans vermek **zorundadır**."
       ],
       "attends": [
-        "“attend” kaydı, “subject” alanı aracılığıyla tam olarak bir “person” kaydına referans vermek **zorundadır**.",
+        "“attend” kaydı, “subject” alanı aracılığıyla tam olarak bir “student” kaydına referans vermek **zorundadır**.",
         "“attend” kaydı, “object” alanı aracılığıyla tam olarak bir “school” kaydına referans vermek **zorundadır**."
       ],
       "hasAge": [
@@ -1641,6 +1725,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "Things": "thing",
       "Person": "person",
       "School": "school",
+      "Student": "student",
       "isParentOf": "is parent of",
       "isChildOf": "is child of",
       "isSpouseOf": "is spouse of",
@@ -1686,6 +1771,10 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "Mỗi school **phải** tham chiếu đến đúng một thing.",
         "Mỗi school **phải** được ghi nhận rõ là “asserted” hay không."
       ],
+      "Student": [
+        "Mỗi student **phải** tham chiếu đến đúng một thing.",
+        "Mỗi student **phải** được ghi nhận rõ là “asserted” hay không."
+      ],
       "isParentOf": [
         "Mỗi is parent of **phải** tham chiếu đến đúng một thing với vai trò subject.",
         "Mỗi is parent of **phải** tham chiếu đến đúng một thing với vai trò object."
@@ -1703,7 +1792,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "Mỗi is friend of **phải** tham chiếu đến đúng một thing với vai trò object."
       ],
       "attends": [
-        "Mỗi attend **phải** tham chiếu đến đúng một person với vai trò subject.",
+        "Mỗi attend **phải** tham chiếu đến đúng một student với vai trò subject.",
         "Mỗi attend **phải** tham chiếu đến đúng một school với vai trò object."
       ],
       "hasAge": [
@@ -1733,6 +1822,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "Things": "thing",
       "Person": "person",
       "School": "school",
+      "Student": "student",
       "isParentOf": "is parent of",
       "isChildOf": "is child of",
       "isSpouseOf": "is spouse of",
@@ -1778,6 +1868,10 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "school**必须**恰好引用一个“thing”。",
         "school**必须**记录其是“Asserted”与否。"
       ],
+      "Student": [
+        "student**必须**恰好引用一个“thing”。",
+        "student**必须**记录其是“Asserted”与否。"
+      ],
       "isParentOf": [
         "is parent of**必须**恰好引用一个“thing”作为其subject。",
         "is parent of**必须**恰好引用一个“thing”作为其object。"
@@ -1795,7 +1889,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "is friend of**必须**恰好引用一个“thing”作为其object。"
       ],
       "attends": [
-        "attend**必须**恰好引用一个“person”作为其subject。",
+        "attend**必须**恰好引用一个“student”作为其subject。",
         "attend**必须**恰好引用一个“school”作为其object。"
       ],
       "hasAge": [
@@ -1825,6 +1919,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "Things": "thing",
       "Person": "person",
       "School": "school",
+      "Student": "student",
       "isParentOf": "is parent of",
       "isChildOf": "is child of",
       "isSpouseOf": "is spouse of",
@@ -1838,4 +1933,4 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "ERBFields": "ERB field"
     }
   }
-}, stamp: "c9259f9666f334f5" };
+}, stamp: "bb266d5c914603fc" };

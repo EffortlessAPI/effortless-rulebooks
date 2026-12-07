@@ -24,7 +24,7 @@ _This ontology in the concept form: a table of individuals, a table per class, a
 |---|---|---|
 | Marvin | 1 | — |
 | Randy | 2 | — |
-| Sharon | 3 | — |
+| Stan | 3 | — |
 
 </details>
 
@@ -33,15 +33,13 @@ _This ontology in the concept form: a table of individuals, a table per class, a
 | **Person** | The class Person: one row per individual that belongs to it. Its label and place are its ERBTables row. | — |
 | Thing | Un atributo definido. | _The individual's row in Things._ |
 | Is Asserted | Verdadero cuando una cadena vacía. | _True when a fact states it is a Person. False when only a property's domain or range implies it: such a row follows from the facts and is not added by hand._ |
-| has Grade Level | Un atributo definido. | _has grade level: the one current value. A property of the ontology; its other attributes are its ERBFields row._ |
-| has Role | Un atributo definido. | _has role: the one current value. A property of the ontology; its other attributes are its ERBFields row._ |
 
 <details open>
 <summary>Datos de ejemplo</summary>
 
-| Is Asserted | has Grade Level | has Role |
-|---|---|---|
-| true | 4 | Student |
+| Is Asserted |
+|---|
+| true |
 
 </details>
 
@@ -57,6 +55,23 @@ _This ontology in the concept form: a table of individuals, a table per class, a
 | Is Asserted |
 |---|
 | false |
+
+</details>
+
+| Término | Descripción | Comentario narrativo |
+|------|-------------|-------------------|
+| **Student** | The class Student: one row per individual that belongs to it. Its label and place are its ERBTables row. | — |
+| Thing | Un atributo definido. | _The individual's row in Things._ |
+| Is Asserted | Verdadero cuando una cadena vacía. | _True when a fact states it is a Student. False when only a property's domain or range implies it: such a row follows from the facts and is not added by hand._ |
+| has Grade Level | Un atributo definido. | _has grade level: the one current value. A property of the ontology; its other attributes are its ERBFields row._ |
+| has Role | Un atributo definido. | _has role: the one current value. A property of the ontology; its other attributes are its ERBFields row._ |
+
+<details open>
+<summary>Datos de ejemplo</summary>
+
+| Is Asserted | has Grade Level | has Role |
+|---|---|---|
+| false | 4 | Student |
 
 </details>
 
@@ -221,11 +236,12 @@ _ƒ indica una columna calculada._
 - un **thing** puede referenciar un **portrait**
 - un **person** referencia exactamente un **thing**
 - un **school** referencia exactamente un **thing**
+- un **student** referencia exactamente un **thing**
 - un **is parent of** referencia exactamente un **thing**
 - un **is child of** referencia exactamente un **thing**
 - un **is spouse of** referencia exactamente un **thing**
 - un **is friend of** referencia exactamente un **thing**
-- un **attend** referencia exactamente un **person**
+- un **attend** referencia exactamente un **student**
 - un **attend** referencia exactamente un **school**
 - un **has age** referencia exactamente un **thing**
 - un **is grandparent of** referencia exactamente un **thing**
@@ -248,6 +264,8 @@ que el libro de reglas ya calcula (referenciado como DR-N en las reglas definito
 - Un person **debe** registrar si es asserted.
 - Un school **debe** referenciar exactamente un thing.
 - Un school **debe** registrar si es asserted.
+- Un student **debe** referenciar exactamente un thing.
+- Un student **debe** registrar si es asserted.
 - Un is parent of **debe** referenciar exactamente un thing como su subject.
 - Un is parent of **debe** referenciar exactamente un thing como su object.
 - Un is child of **debe** referenciar exactamente un thing como su subject.
@@ -256,7 +274,7 @@ que el libro de reglas ya calcula (referenciado como DR-N en las reglas definito
 - Un is spouse of **debe** referenciar exactamente un thing como su object.
 - Un is friend of **debe** referenciar exactamente un thing como su subject.
 - Un is friend of **debe** referenciar exactamente un thing como su object.
-- Un attend **debe** referenciar exactamente un person como su subject.
+- Un attend **debe** referenciar exactamente un student como su subject.
 - Un attend **debe** referenciar exactamente un school como su object.
 - Un has age **debe** referenciar exactamente un thing como su subject.
 - Un has age **debe** tener un value.

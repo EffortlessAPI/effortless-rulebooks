@@ -2,7 +2,7 @@
 
 The same town as the project around this folder (Jessica Talisman's South Park ontology: her
 facts and her five rules, and the two rules the rebuild added), written as an ordinary rulebook:
-Schema, Data, Lookups, Aggregations and Formulas, and nothing else. There is no subject–property–object store and
+Schema, Data, Lookups, Aggregations and side-effect-free Functions (here, a field's formula), and nothing else. There is no subject–property–object store and
 no rule engine. A fact is a row or a column of the table it is about, and each rule is a
 field.
 
@@ -19,7 +19,7 @@ are her facts, written by `tools/ontology-to-sdlaf.mjs` and by the app's Save.
 
 | Her fact | Here |
 |---|---|
-| `Stan isA Person` | `Individuals.IsAssertedPerson` |
+| `Stan isA Person` | `Individuals.IsAssertedPerson` (and `IsAssertedStudent`, `IsAssertedSchool` for the other two classes) |
 | `Stan hasAge 10` | `Individuals.Age` |
 | `Stan attends South Park Elementary` | a row of `Enrollments`: `Student`, `School` |
 | `Stan hasGradeLevel 4`, `Stan hasRole Student` | a row of `GradeLevelRecords` / `RoleRecords`; `Individuals.GradeLevel` and `Role` are the one in effect |
@@ -47,8 +47,8 @@ to conclude than the rounds reached (`pending`).
 
 ## Where each rule lives
 
-All seven switches are columns of the one `Reasoning` row (her five, and `SubpropertyIsOn`
-and `TransitiveIsOn` for the two the rebuild added); every table links to it, so a
+All eight switches are columns of the one `Reasoning` row (her five, and `SubpropertyIsOn`,
+`TransitiveIsOn` and `SubclassIsOn` for the three the rebuild added); every table links to it, so a
 switch is one lookup from the field it gates. Every conclusion is open-world: TRUE, or not
 known (`IF(<condition>, TRUE())`).
 
@@ -57,7 +57,8 @@ known (`IF(<condition>, TRUE())`).
 | **Inverse** (`isParentOf` and `isChildOf`) | Nothing more is stored: a parenthood is one row, read from the other end. `Parenthoods.ParentOfHolds` and `ChildOfHolds` say which of her two facts hold; `ParentOfIsConcluded` and `ChildOfIsConcluded` say which of them nobody stated. |
 | **Symmetric** (spouse, friend) | A marriage or a friendship has no direction: `MirrorHolds` on the row, and `MirrorIsConcluded` unless the other one stated it too. |
 | **Property chain** (`isGrandparentOf`) | `Grandparenthoods`: every ordered pair of parenthoods is a candidate row (a formula cannot add a row), and it `Holds` when both parenthoods hold and the first one's child is the second one's parent. Two paths between the same two people are one conclusion (`IsConcluded`). |
-| **Domain and range** | Class membership is a formula, because it is concluded: `Individuals.IsPerson` (asserted, or attends something, or has a grade level or a role) and `IsSchool` (asserted, or someone attends it). |
+| **Domain and range** | Class membership is a formula, because it is concluded: `Individuals.IsStudent` (asserted, or attends something, or has a grade level or a role: `IsStudentByDomain`; her page concludes Person here, and this rebuild Student, owner 2026-12-04) and `IsSchool` (asserted, or someone attends it). `IsStudentConcluded` and `IsSchoolConcluded` are the ones nobody stated. |
+| **Subclass** (added: a Student is a kind of Person) | `Individuals.IsPersonBySubclass`: the rule is on and the individual is a Student. `IsPerson` is asserted or that; `IsPersonConcluded` unless somebody stated it. |
 | **Disjoint** | `Parenthoods.IsContradiction`: the parent is also the child's spouse, stated or mirrored. `Reasoning.IsConsistent` rolls it up. |
 | **Subproperty** (added: `isParentOf` is a subproperty of `isAncestorOf`) | `Ancestries.FollowsFromParenthood`: the rule is on and a parenthood between the two holds as parent-of (`Parenthoods.ParentOfHolds`, so a parent known only from the child's end waits for the Inverse rule). `IsConcludedFromParenthood` unless somebody stated the ancestor outright. |
 | **Transitive** (added: `isAncestorOf` is transitive) | `AncestryPaths`: two ancestries that meet in the middle are a candidate for the ancestry they make up. The rule is applied in six rounds (`Ancestries.HoldsAfterRound1` to `6`), each reading what held after the one before, so the reach doubles: 2 links, 4, 8, up to 64. `IsConcludedThroughOthers` is the conclusion; `Reasoning.CountOfPendingAncestries` counts the paths whose halves hold and whose whole does not, and `IsComplete` says there is none. |
@@ -135,6 +136,17 @@ rulebook, add its `FactPatterns` row, add the property to the ontology rulebook'
 `Properties`, and build. Until then the property is a row of `OtherProperties` (it follows her
 ontology: add, rename or remove it there) and its facts ride in `OtherFacts`, so the model's page
 already shows it and states it, with no build.
+
+## A page of its own: the school office
+
+`office/` (served by the app at `/sdlaf-model/office/`) is a page made by Claude from one sentence: "each school, its
+students by grade, and a way to enroll someone". It is here to show what a new working screen costs once the town is a
+model people recognise. It holds no rules: what is a school, who is a student, the count and the big school mark are
+the model's computed fields (`GET /api/sdlaf`, from the engine picked in the app's header), and Enroll writes one
+enrollment the way the town's own pages do (`POST /api/sdlaf/edit`), so the same fact is on Talisman's explainer, in the
+OWL file and in every other form at once. Each derived value carries the explainer's mark. Unlike the app's four tabs,
+which are drawn from `FactPatterns`, this page names this model's tables and fields: it is a page for this town.
+`node --test testing/app/office.test.mjs` (from the project) holds what it shows to what the engine computes.
 
 ## Run it
 

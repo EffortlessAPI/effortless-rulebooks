@@ -12,7 +12,7 @@ They are duals, not competitors, and the pair closes a loop neither closes alone
 ## SDLAF → GT: cheap transliteration
 
 Lowering an ERB rulebook into GT is mechanical. Schema becomes Pharo classes. Data
-becomes instances. Lookups, Aggregations, and Lambda Functions become methods. The
+becomes instances. Lookups, Aggregations, and side-effect-free Functions become methods. The
 derivation DAG becomes the method-dependency graph. GT drops in alongside the
 existing peers in `execution-substrates/` as `execution-substrates/gt/`, with a
 matching `inject-into-gt.py` that emits an image and a `take-test.*` that writes

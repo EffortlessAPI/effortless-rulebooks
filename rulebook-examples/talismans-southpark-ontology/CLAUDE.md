@@ -199,6 +199,28 @@ is asked the same questions.
   (random towns, every rule, axioms the seed lacks; a few minutes; skipped with the reason when HermiT is not
   there). `python3 ../../scripts/tests/test_ontology_owl.py` and `test_owl_reasoner.py` hold the platform's side.
 
+## Each form out to a file format and back: Excel and LinkML (2026-12-06)
+
+`FORMS` in `app/server.js` is the one description of each form a catalog tool is handed (the ontology form, the
+concept form, the town's model): `rulebook(engine)` is its live rows as a rulebook, `take(...)` loads a rulebook a
+tool wrote back, the form's own way, as unsaved changes. Every format's routes are made from it in one loop. Until
+this date the Excel export and import were written out three times, once per form.
+
+- **Excel**: `rulebook-to-xlsx` and `xlsx-to-rulebook`. **LinkML**: `rulebook-to-linkml` (the form as a LinkML
+  schema and its rows as LinkML data, two downloads of one job: `?file=schema|data`) and `linkml-to-rulebook`
+  (handed LinkML data and the live rulebook: the data is the whole data, laid in place of the rows). The mapping is
+  the catalog tool's (Versioned-Stable-SSoTme-Tools, `tools/effortless/rulebook-to-linkml`, held there to LinkML's
+  own validator): never read or write LinkML in the app.
+- **A new format is two tools named in that loop**, with its words in `PageTexts` (`linkml-*`; the model's own two
+  are `imported-linkml` and `import-stale-linkml` in the town's `PageTexts`) and a `RulebookTools` row for each
+  form. Never add a format's routes to one form by hand.
+- **A formula is carried, never translated**: LinkML has no lookup across classes and no aggregation, so each
+  derived field is an attribute with `erb:formula` and `erb:fieldType`. Do not ask the tool for `equals_expression`:
+  a formula translated in part would be a fourth engine that nothing grades.
+- `linkml/` (and `talismans-southpark-sdlaf/linkml/`) is the build step `rulebooktolinkml`: the schema alone
+  (`-p data=none`), a build output.
+- `node --test testing/app/linkml.test.mjs` holds the three forms and the header's controls.
+
 ## This rulebook is also the definition of the ontology form
 
 `orchestration/ontology_form.py` (the tools `oss-rulebook-to-ontology-rulebook` and `oss-ontology-rulebook-to-rulebook`)
@@ -263,7 +285,9 @@ state their rows switched on). Its build step `rulebooktoontology` runs the cata
 which writes `talismans-southpark-sdlaf/ontology/` (OWL, SHACL, both forms, and the tool's runtime).
 `testing/ontology/test_town_is_her_ontology.py` holds that the town's OWL contains every triple of her ontology's
 (`ontology/effortless-rulebook.ttl`); what the town says beyond it is named in the test (today: `hasAge` is
-functional, one cell). A change to what the town says in the ontology is a row of ERBTables or ERBFields, never code.
+functional, one cell). `testing/ontology/test_town_big_school_hermit.py` holds the big school's OWL definition to HermiT
+(through the platform's `owl_reasoner.reason`): three distinct students are not a BigSchool, four are (each a BigSchoolStudent),
+and four names not declared distinct are not, which is why the file declares the town's individuals `owl:AllDifferent`. `testing/ontology/test_big_school_follows_setting.py` holds that the four is the setting plus one (`ERBFields` `MoreThanFrom`), read each time the file is made: the build's own runtime, handed the town with the setting at 3, 5 and 0, writes 4, 6 and 1. A change to what the town says in the ontology is a row of ERBTables or ERBFields, never code.
 
 Tab 4's "The town as an ontology" (`app/lib/town-ontology.mjs`, `/api/sdlaf/ontology*`) runs that runtime over the
 LIVE rows: the properties with their axioms and where each came from, the open-world reading (OWL 2 RL, owlrl) and
@@ -282,11 +306,22 @@ her page.
 
 **Subclass (2026-12-02).** Her ontology's `Things.SubClassOf` names a class's broader class, and the Subclass rule
 (our addition, off in her seed, `Rules.IsAddition`) concludes "x is a D" from "x is a C" when C is a kind of D
-(`app/lib/candidates.mjs` writes its rule applications). Her seed has no class with a broader class, so tab 1 is hers
-screen for screen; a class added on tabs 2-3 or in OWL (`rdfs:subClassOf` between two of the ontology's own classes,
-read by `ontology_owl`) brings it in. The town says it in `ERBFields` (`Individuals.IsAssertedStudent` is a type field
-of the class Student, SubClassOf Person), which reaches the town's OWL and its open-world reading (the case "A kind of
-a kind"), not her page: Student is not one of her classes.
+(`app/lib/candidates.mjs` writes its rule applications). Student is a kind of Person (`Things` Student, `SubClassOf`
+Person); a class added on tabs 2-3 or in OWL (`rdfs:subClassOf` between two of the ontology's own classes, read by
+`ontology_owl`) brings in more. The town mirrors the rule: `Reasoning.SubclassIsOn`, `Individuals.IsPersonBySubclass`,
+FactPatterns `rule:subclass` and `concluded:isA:Person`; its `ERBFields` say `Individuals.IsAssertedStudent` is a type
+field of the class Student, SubClassOf Person.
+
+**Student, not Person, is what the Domain and range rule concludes (owner, 2026-12-04).** Her page's rule concludes
+that whoever attends, or has a grade level or a role, is a Person; this rebuild's concludes Student ("on OUR end we
+want to just BASICALLY search/replace person<->student - since that just tells the story better"), and Person is
+only stated (or concluded from Student by the Subclass rule). `Properties.DomainClass` of attends, hasGradeLevel and
+hasRole is Student; tab 1's footer says so (`PageTexts` footer-swap). Every test that checks against her LIVE page
+makes the same swap on our side before comparing, in one helper per language: `withStudentDomain` in
+`testing/her-app/lib.mjs` (her script) and `her_turtle_as_rebuilt` in `../../scripts/tests/test_ontology_owl.py`
+(her Turtle model). Never compare with her page without it, and never put Person back as the domain. In the town,
+the range check's SHACL shape targets the domain class, and nobody is stated a Student, so the case "A school nobody
+said was a school" says Stan is one first.
 
 **Drag and drop on tab 4's graph.** Drop one person on another and pick what links them (a link pattern of
 `FactPatterns`); click a stated link to change it or take it away. Each is a `town.edit`, stated as her facts.
@@ -529,6 +564,11 @@ store and no rule engine. Its README maps each fact and rule to its field.
 ## Folders
 
 - `talismans-southpark-sdlaf/` the SDLAF model, a project of its own (see above).
+  Its `office/` is the school office page (2026-12-06), served at `/sdlaf-model/office/`: a page of the model's own, made
+  from one sentence, that reads `/api/sdlaf`, holds no rules and names this model's tables (the one page that may: the
+  app's tabs are drawn from `FactPatterns`). `node --test testing/app/office.test.mjs` holds it to the engine.
+- `linkml/` the rulebook as a LinkML schema (a build output of the catalog's `rulebook-to-linkml`, which no conformance
+  substrate grades).
 - `ontology/` the ontology as OWL (a build output of `oss-ontology-rulebook-to-owl`, which no conformance substrate
   grades). It was `owl/` for a few hours on 2026-12-01 and the open-source owl substrate was graded against this
   project at 74.8%, because the harness then took a step's folder name for the substrate; since 2026-12-02 a step is

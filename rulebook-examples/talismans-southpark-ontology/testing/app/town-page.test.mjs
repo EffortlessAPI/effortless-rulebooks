@@ -64,6 +64,60 @@ test('the town: tick a rule, state a fact from a card, and her page shows both',
   }
 });
 
+// Hovering a rule lights what it concluded everywhere on the page, not only in the tree (owner, 2026-12-04: "hover over
+// each rule and it can highlight those rows"): the cards' concluded chips and the rows of What follows.
+test('the town: hovering a rule lights its conclusions on the cards and in What follows, and only its own', async () => {
+  const app = await startApp({ engine: 'typescript', port: PORT, env: env() });
+  const page = await openPage(`http://127.0.0.1:${PORT}/sdlaf.html?backend=typescript`);
+  try {
+    await page.until(`document.querySelectorAll('#cards .person').length === 7`);
+    await page.run(`document.querySelector('#rules input[data-rule="InverseIsOn"]').click()`);
+    await page.until(`document.querySelectorAll('#inferences li[data-light]').length === 3`);
+    await page.run(`document.querySelector('#rules input[data-rule="SymmetricIsOn"]').click()`);
+    await page.until(`document.querySelectorAll('#inferences li[data-light]').length === 5`, 'three child links and two mirrored links');
+    const hover = (sel) => page.run(`document.querySelector(${JSON.stringify(sel)}).dispatchEvent(new PointerEvent('pointerover', { bubbles: true }))`);
+    const lit = () => page.run(`({ rows: [...document.querySelectorAll('#inferences li.rule-lit')].map((li) => li.dataset.rules), chips: [...document.querySelectorAll('#cards .chip.concluded.rule-lit')].map((c) => c.dataset.rules), dimmed: document.body.classList.contains('rule-lighting') })`);
+    await hover('#rules li[data-light="rule:symmetric"]');
+    let l = await lit();
+    assert.equal(l.dimmed, true, 'the page steps back while a rule is hovered');
+    assert.equal(l.rows.length, 2, 'the two rows the Symmetric rule concluded');
+    assert.ok(l.rows.every((r) => r.split(' ').includes('symmetric')) && l.chips.every((r) => r.split(' ').includes('symmetric')), 'and nothing it did not conclude');
+    assert.ok(l.chips.length >= 1, 'its chips on the cards light too');
+    await hover('#rules li[data-light="rule:inverse"]');
+    l = await lit();
+    assert.equal(l.rows.length, 3, 'the Inverse rule lights its own three');
+    await hover('.town-title h1');
+    l = await lit();
+    assert.equal(l.dimmed, false, 'and nothing is lit once the pointer leaves the rules');
+    assert.equal(l.rows.length + l.chips.length, 0);
+  } finally {
+    app.stop();
+    await page.close();
+  }
+});
+
+// A count of one is said in the singular (the teaser film showed "1 Parents", "1 schools" on every profile, 2026-12-04),
+// and a count of the class Person says it counts the class, not every human in town ("2 people" beside seven of them).
+test('the town: a count of one reads in the singular, on the profiles and in the town in numbers', async () => {
+  const app = await startApp({ engine: 'typescript', port: PORT, env: env() });
+  const page = await openPage(`http://127.0.0.1:${PORT}/sdlaf.html?backend=typescript`);
+  try {
+    await page.until(`document.querySelectorAll('#cards .person').length === 7`);
+    const tiles = (id) => page.run(`Object.fromEntries([...document.querySelectorAll('.person[data-id="${id}"] .tiles > div')].map((d) => [d.querySelector('dd [data-er-dag]').dataset.erDag.split('.')[1], [parseInt(d.querySelector('dd').textContent, 10), d.querySelector('dt').textContent]]))`);
+    assert.deepEqual((await tiles('Marvin')).ChildCount, [1, 'Child'], 'one child');
+    assert.deepEqual((await tiles('Randy')).ChildCount, [2, 'Children'], 'two children');
+    const counts = await page.run(`[...document.querySelectorAll('#counts li')].map((li) => [li.querySelector('[data-er-dag]').dataset.erDag.split('.')[1], parseInt(li.querySelector('b').textContent, 10), li.textContent.replace(/^\\s*\\d+\\s*/, '').trim()])`);
+    assert.ok(counts.length > 3, 'the town counts several things');
+    for (const [field, n, words] of counts) if (n === 1) assert.doesNotMatch(words, /(s|people|children)$/i, `${field}: "1 ${words}"`);
+    const people = counts.find(([field]) => field === 'CountOfPeople');
+    assert.ok(people, 'the town counts the class Person');
+    assert.match(people[2], /class Person/, 'and says it counts the class');
+  } finally {
+    app.stop();
+    await page.close();
+  }
+});
+
 // The two rules this rebuild added (2026-12-01): listed apart from her five, and what they conclude is on the
 // cards, in the list of what follows, on the Relationships tab and on her page.
 test('the town: the two added rules stand apart from her five, and the ancestors they conclude show here and on her page', async () => {
@@ -72,9 +126,9 @@ test('the town: the two added rules stand apart from her five, and the ancestors
   const concluded = `document.querySelectorAll('#inferences li[data-light]').length`;
   try {
     await page.until(`document.querySelectorAll('#cards .person').length === 7`);
-    // Her five switches, a line saying whose the next ones are, then the two.
+    // Her five switches, a line saying whose the next ones are, then the three (Subclass since 2026-12-04: a Student is a kind of Person).
     assert.deepEqual(await page.run(`[...document.querySelectorAll('#rules > li')].map((li) => li.querySelector('input')?.dataset.rule ?? li.querySelector('input')?.dataset.setting ?? li.textContent.trim())`),
-      ['InverseIsOn', 'SymmetricIsOn', 'ChainIsOn', 'DomainRangeIsOn', 'DisjointIsOn', 'Two more rules, added by this rebuild', 'SubpropertyIsOn', 'TransitiveIsOn',
+      ['InverseIsOn', 'SymmetricIsOn', 'ChainIsOn', 'DomainRangeIsOn', 'DisjointIsOn', 'Three more rules, added by this rebuild', 'SubpropertyIsOn', 'TransitiveIsOn', 'SubclassIsOn',
         // and the town's settings, which are values the rules read (2026-12-03)
         "The town's settings: values the rules read, never lines of code", 'BigSchoolMoreThan']);
 
@@ -91,8 +145,7 @@ test('the town: the two added rules stand apart from her five, and the ancestors
     const tiles = await page.run(`Object.fromEntries([...document.querySelectorAll('.person[data-id="Marvin"] .tiles > div')].map((d) => [d.querySelector('dt').textContent, parseInt(d.querySelector('dd').textContent, 10)]))`);   // the explainer adds its own mark beside the number
     assert.equal(tiles.Descendants, 3);
     const herPage = await app.api('GET', '/api/page');
-    // The town switches the two it has a switch for; Subclass (added 2026-12-02) stays off: the town says a class
-    // hierarchy in ERBFields, not as one of her rule switches.
+    // The town switches the two that were clicked; Subclass (a switch of the town's too since 2026-12-04) stays off.
     assert.deepEqual(herPage.addedRules.map((r) => [r.rule_id, r.is_enabled]), [['subproperty', true], ['transitive', true], ['subclass', false]]);
     assert.ok(herPage.edges.some((e) => e.statement_id === 'Marvin|isAncestorOf|Stan' && e.is_conclusion), 'her graph draws the ancestor');
 

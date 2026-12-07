@@ -6,8 +6,9 @@ every triple of her ontology as this project writes it (ontology/effortless-rule
 beyond hers is named here, so an addition is a decision, never an accident.
 
 It also holds the open world / closed world case the town shows: attends has the range School, and South Park
-Elementary is never stated to be a school. SHACL over the data as stated (closed world) fails; with OWL 2 RL's
-range rule applied first (open world: the range says what the thing is) it conforms.
+Elementary is never stated to be a school. Once Stan is stated to be a Student (the domain of attends), SHACL over
+the data as stated (closed world) fails; with OWL 2 RL's range rule applied first (open world: the range says what
+the thing is) it conforms.
 
 Run from the project folder: python3 testing/ontology/test_town_is_her_ontology.py
 """
@@ -33,9 +34,9 @@ ADDED = {
     (SP.isSpouseOf, RDF.type, OWL.IrreflexiveProperty),
     (SP.isFriendOf, RDF.type, OWL.IrreflexiveProperty),
     (EX.Person, OWL.disjointWith, EX.School),            # loop 2: nothing is both a person and a school
-    # Classes the town defines (2026-12-03): membership is concluded by a formula, never stated.
-    (SP.Student, RDF.type, OWL.Class),               # Individuals.IsStudent: a person whose role is Student
-    (SP.Student, RDFS.label, Literal("Student")),
+    # Classes the town defines (2026-12-03): membership is concluded by a formula, never stated. (Student was one,
+    # a person whose role is Student, until 2026-12-04: it is now a class of her ontology too, stated or concluded by
+    # the domain of attends, hasGradeLevel and hasRole, and a kind of Person.)
     (SP.BigSchool, RDF.type, OWL.Class),             # Individuals.IsBigSchool: more students than the town's setting
     (SP.BigSchool, RDFS.label, Literal("BigSchool")),
     (SP.BigSchoolStudent, RDF.type, OWL.Class),      # Individuals.AttendsBigSchool
@@ -44,7 +45,7 @@ ADDED = {
 # Ontology loop 3 (2026-12-03): each defined class says its definition (owl:equivalentClass), and every derived field
 # of the individuals' table is a datatype property that holds its computed value (with its formula and how it is
 # read, erb:translation, in the notes this test leaves out). Named by kind: a new formula is not a new decision.
-DEFINED = {SP.Student, SP.BigSchool, SP.BigSchoolStudent}
+DEFINED = {SP.BigSchool, SP.BigSchoolStudent}
 DERIVED = str(SP) + "Individuals_"
 
 
@@ -105,22 +106,37 @@ def test_the_town_holds_her_whole_ontology():
 
 
 def her_page_model():
-    """The Turtle model her page offers for download, read out of her page as it is now (the root's own reader)."""
+    """The Turtle model her page offers for download, read out of her page as it is now, with this rebuild's one swap
+    made in it (the root's own reader, her_turtle_as_rebuilt: the domain of attends, hasGradeLevel and hasRole is
+    Student, a class of this rebuild's own that is a kind of her Person, where hers is Person)."""
     import importlib.util
     path = PROJECT.parents[1] / "scripts" / "tests" / "test_ontology_owl.py"
     spec = importlib.util.spec_from_file_location("test_ontology_owl", path)
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
-    return Graph().parse(data=module.her_turtle(), format="turtle")
+    return Graph().parse(data=module.her_turtle_as_rebuilt(), format="turtle")
+
+
+def in_her_vocabulary(g):
+    """The triples of a graph that name only her terms and the standard ones: what -p profile=exact-source writes.
+    The swap's Student is this rebuild's own term, so its triples (the three domains, the class) are not hers to write."""
+    from rdflib import URIRef
+    out = Graph()
+    for t in g:
+        if not any(isinstance(x, URIRef) and str(x).startswith(str(SP)) for x in t):
+            out.add(t)
+    return out
 
 
 def test_the_town_writes_her_model_exactly():
     """Ontology loop 7: the town's build writes, beside its own ontology, her published model and nothing else
     (-p profile=exact-source, the explainer vocabulary's Omits... columns): graph-identical to the Turtle her page
-    offers, so the town is the whole truth and her model is one projection of it, exactly."""
+    offers, so the town is the whole truth and her model is one projection of it, exactly. Her model is read with
+    this rebuild's one swap made in it, and only what her vocabulary can say of it is held to the town's copy: the
+    domains are Student, a term of this rebuild's own, so her copy says no domain for those three properties."""
     from rdflib.compare import isomorphic
     written = town_graph("talismans-southpark-sdlaf-rulebook.explainer.ttl")
-    hers = her_page_model()
+    hers = in_her_vocabulary(her_page_model())
     if not isomorphic(written, hers):
         _, only_town, only_hers = graph_diff(to_isomorphic(written), to_isomorphic(hers))
         raise AssertionError("the town's copy of her model differs from her page's:\n  only the town's: "
@@ -136,8 +152,13 @@ def test_every_term_says_where_in_the_town_it_came_from():
 
 
 def test_closed_world_check_fails_and_the_open_world_reading_satisfies_it():
+    """The town's case "A school nobody said was a school" (WorldCases school-by-range): say Stan is a Student. The
+    domain of attends is Student (this rebuild's swap: her page's is Person), so the shape that checks what is attended
+    targets Students, and in the town as it is nobody is STATED to be one: the check then has nobody to look at."""
     from pyshacl import validate
     data, shapes = town_graph(), town_graph("talismans-southpark-sdlaf-rulebook.shapes.ttl")
+    assert validate(data, shacl_graph=shapes, inference="none")[0], "as the town stands, nobody is stated to be a Student"
+    data.add((EX.Stan, RDF.type, SP.Student))
     conforms, _, text = validate(data, shacl_graph=shapes, inference="none")
     assert not conforms and "attends" in text, "South Park Elementary is not STATED to be a school"
     assert validate(data, shacl_graph=shapes, inference="owlrl")[0], "OWL 2 RL's range rule makes it one"

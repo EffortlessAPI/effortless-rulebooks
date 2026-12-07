@@ -142,7 +142,12 @@
         const a = pos[e.subject_node_key], b = pos[e.object_node_key];
         const c = [(a[0] + b[0]) / 2 + px * off * 2, (a[1] + b[1]) / 2 + py * off * 2];
         const p1 = edgePoint(a, info[e.subject_node_key].r, c), p2 = edgePoint(b, info[e.object_node_key].r, c);
-        const mx = (p1[0] + 2 * c[0] + p2[0]) / 4, my = (p1[1] + 2 * c[1] + p2[1]) / 4;
+        // the words sit at the middle of a lone link; links between the same two people each put theirs at its own point
+        // along the pair (measured from the pair's first node, whichever way each link runs), so a pair drawn up and down
+        // does not stack its labels on each other
+        const along = g.length > 1 ? 0.32 + 0.36 * i / (g.length - 1) : 0.5;
+        const t = e.subject_node_key === ka ? along : 1 - along, u = 1 - t;
+        const mx = u * u * p1[0] + 2 * u * t * c[0] + t * t * p2[0], my = u * u * p1[1] + 2 * u * t * c[1] + t * t * p2[1];
         let cls = 'edge' + (e.is_conclusion ? ' inf' : '') + (e.is_in_contradiction ? ' bad' : '');
         if (selected && e.subject_node_key !== selected && e.object_node_key !== selected) cls += ' dim';
         if (selectedEdge === e.statement_id) cls += ' sel';

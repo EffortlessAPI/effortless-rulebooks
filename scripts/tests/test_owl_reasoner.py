@@ -57,6 +57,19 @@ class Reason(unittest.TestCase):
 """)
         self.assertEqual(facts(r), {("a", "attends", "b"), ("a", "a", "Person"), ("b", "a", "School")})
 
+    def test_a_member_of_a_class_is_a_member_of_the_broader_class(self):
+        # ROBOT asserts only the DIRECT types unless told otherwise, so a Student who is a Person because Student is a
+        # kind of Person came back as a Student only, and the comparison called "is a Person" a fact HermiT does not
+        # hold (2026-12-06: South Park with the Subclass rule on, "Only here: Kyle is a Person; Shelly is a Person").
+        r = owl_reasoner.reason(HEAD + """
+:Person a owl:Class . :Student a owl:Class ; rdfs:subClassOf :Person .
+:attends a owl:ObjectProperty ; rdfs:domain :Student .
+:a :attends :b .
+""")
+        self.assertTrue(r["ran"] and r["consistent"], r)
+        self.assertIn(("a", "a", "Student"), facts(r))
+        self.assertIn(("a", "a", "Person"), facts(r))
+
     def test_a_contradiction_is_inconsistent_and_has_no_assertions(self):
         r = owl_reasoner.reason(HEAD + """
 :parent a owl:ObjectProperty ; owl:propertyDisjointWith :spouse .

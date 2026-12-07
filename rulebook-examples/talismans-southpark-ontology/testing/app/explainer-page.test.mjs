@@ -126,3 +126,40 @@ test('Tab 1: picking someone in the graph dims the facts about everyone else, in
     await page.close();
   }
 });
+
+// Two links between the same two people (a stated "is parent of" and the "is child of" the Inverse rule concludes from it)
+// are drawn as two curves; their words were put at the middle of each, and on a link that runs up and down the two labels
+// sat on each other ("is child of" over "is parent of", the teaser film's whole-town graph, 2026-12-04). Each label now sits
+// at its own point along the pair, so no two labels of one pair overlap, whichever way the pair runs.
+test('Tab 1: the words on two links between the same two people never sit on each other', async () => {
+  const app = await startApp({ engine: 'typescript', port: PORT, env });
+  const page = await openPage(`http://127.0.0.1:${PORT}/`);
+  try {
+    for (const rule of ['inverse', 'symmetric', 'chain', 'domain']) await app.api('POST', `/api/rules/${rule}/switch`, { on: true });
+    // a family drawn as a tree: each parent straight above the child (the layout the teaser film used)
+    const rows = new Map((await app.api('GET', '/api/admin/tables/NodeLayouts')).rows.map((r) => [r.NodeLayoutId, r]));
+    for (const [key, x, y] of [['Marvin', 180, 40], ['Randy', 180, 150], ['Stan', 180, 270], ['Sharon', 320, 150]]) {
+      const id = `default:${key}`;
+      if (rows.has(id)) await app.api('PATCH', `/api/admin/tables/NodeLayouts/rows/${encodeURIComponent(id)}`, { X: x, Y: y });
+      else await app.api('POST', '/api/admin/tables/NodeLayouts/rows', { NodeLayoutId: id, Layout: 'default', NodeKey: key, X: x, Y: y });
+    }
+    await page.run(`location.reload()`);
+    await page.until(`document.querySelectorAll('#graph g[data-edge]').length > 8`, 'the graph with the rules on');
+    const clashes = await page.run(`(() => {
+      const pairs = {};
+      for (const g of document.querySelectorAll('#graph g[data-edge]')) {
+        const [s, , o] = g.getAttribute('data-edge').split('|'); const k = [s, o].sort().join(' ');
+        (pairs[k] ||= []).push([g.getAttribute('data-edge'), g.querySelector('text').getBBox()]);
+      }
+      const hit = (a, b) => a.x < b.x + b.width && b.x < a.x + a.width && a.y < b.y + b.height && b.y < a.y + a.height;
+      const out = [];
+      for (const list of Object.values(pairs)) for (let i = 0; i < list.length; i++) for (let j = i + 1; j < list.length; j++) if (hit(list[i][1], list[j][1])) out.push(list[i][0] + ' / ' + list[j][0]);
+      return { out, pairs: Object.values(pairs).filter((l) => l.length > 1).length };
+    })()`);
+    assert.ok(clashes.pairs >= 2, 'the town has links both ways between the same two people');
+    assert.deepEqual(clashes.out, [], 'and no two of their labels overlap');
+  } finally {
+    app.stop();
+    await page.close();
+  }
+});

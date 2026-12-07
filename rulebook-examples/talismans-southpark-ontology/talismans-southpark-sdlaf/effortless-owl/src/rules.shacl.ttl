@@ -2070,6 +2070,25 @@ south-park-ontology-in-sdlaf-shapes:Individuals_DomainRangeIsOn a sh:NodeShape ;
             }
         """ ;
     ] .
+south-park-ontology-in-sdlaf-shapes:Individuals_SubclassIsOn a sh:NodeShape ;
+    sh:targetClass south-park-ontology-in-sdlaf:Individuals ;
+    sh:order 1 ;
+    sh:rule [
+        a sh:SPARQLRule ;
+        rdfs:label "rule_Individuals_SubclassIsOn" ;
+        sh:construct """
+            PREFIX south-park-ontology-in-sdlaf: <https://example.org/south-park-ontology-in-sdlaf#>
+            PREFIX erb: <https://effortlessapi.com/ns/erb#>
+            CONSTRUCT {
+                $this south-park-ontology-in-sdlaf:subclassIsOn ?_result .
+            }
+            WHERE {
+    $this a south-park-ontology-in-sdlaf:Individuals .
+                OPTIONAL { $this south-park-ontology-in-sdlaf:reasoning ?j0 . OPTIONAL { ?j0 erb:key ?j2_of . } BIND(COALESCE(?j2_of, STR(?j0)) AS ?j2) ?j1 erb:key ?j2 ; a south-park-ontology-in-sdlaf:Reasoning . OPTIONAL { ?j1 south-park-ontology-in-sdlaf:subclassIsOn ?j3 . } }
+                BIND(?j3 AS ?_result)
+            }
+        """ ;
+    ] .
 south-park-ontology-in-sdlaf-shapes:Individuals_HasAge a sh:NodeShape ;
     sh:targetClass south-park-ontology-in-sdlaf:Individuals ;
     sh:order 1 ;
@@ -2105,7 +2124,8 @@ south-park-ontology-in-sdlaf-shapes:Individuals_StatedFactCount a sh:NodeShape ;
     OPTIONAL { $this south-park-ontology-in-sdlaf:hasAge ?has_age . }
     OPTIONAL { $this south-park-ontology-in-sdlaf:isAssertedPerson ?is_asserted_person . }
     OPTIONAL { $this south-park-ontology-in-sdlaf:isAssertedSchool ?is_asserted_school . }
-                BIND(ROUND(((IF(COALESCE(?is_asserted_person, false), 1, 0) + IF(COALESCE(?is_asserted_school, false), 1, 0)) + IF(COALESCE(?has_age, false), 1, 0))) AS ?_result)
+    OPTIONAL { $this south-park-ontology-in-sdlaf:isAssertedStudent ?is_asserted_student . }
+                BIND(ROUND((((IF(COALESCE(?is_asserted_person, false), 1, 0) + IF(COALESCE(?is_asserted_student, false), 1, 0)) + IF(COALESCE(?is_asserted_school, false), 1, 0)) + IF(COALESCE(?has_age, false), 1, 0))) AS ?_result)
             }
         """ ;
     ] .
@@ -2421,16 +2441,16 @@ south-park-ontology-in-sdlaf-shapes:Individuals_StudentCount a sh:NodeShape ;
             }
         """ ;
     ] .
-south-park-ontology-in-sdlaf-shapes:Individuals_HasPersonEvidence a sh:NodeShape ;
+south-park-ontology-in-sdlaf-shapes:Individuals_HasStudentEvidence a sh:NodeShape ;
     sh:targetClass south-park-ontology-in-sdlaf:Individuals ;
     sh:order 4 ;
     sh:rule [
         a sh:SPARQLRule ;
-        rdfs:label "rule_Individuals_HasPersonEvidence" ;
+        rdfs:label "rule_Individuals_HasStudentEvidence" ;
         sh:construct """
             PREFIX south-park-ontology-in-sdlaf: <https://example.org/south-park-ontology-in-sdlaf#>
             CONSTRUCT {
-                $this south-park-ontology-in-sdlaf:hasPersonEvidence ?_result .
+                $this south-park-ontology-in-sdlaf:hasStudentEvidence ?_result .
             }
             WHERE {
     $this a south-park-ontology-in-sdlaf:Individuals .
@@ -2441,28 +2461,85 @@ south-park-ontology-in-sdlaf-shapes:Individuals_HasPersonEvidence a sh:NodeShape
             }
         """ ;
     ] .
-south-park-ontology-in-sdlaf-shapes:Individuals_IsPersonByDomain a sh:NodeShape ;
+south-park-ontology-in-sdlaf-shapes:Individuals_IsStudentByDomain a sh:NodeShape ;
     sh:targetClass south-park-ontology-in-sdlaf:Individuals ;
     sh:order 5 ;
     sh:rule [
         a sh:SPARQLRule ;
-        rdfs:label "rule_Individuals_IsPersonByDomain" ;
+        rdfs:label "rule_Individuals_IsStudentByDomain" ;
         sh:construct """
             PREFIX south-park-ontology-in-sdlaf: <https://example.org/south-park-ontology-in-sdlaf#>
             CONSTRUCT {
-                $this south-park-ontology-in-sdlaf:isPersonByDomain ?_result .
+                $this south-park-ontology-in-sdlaf:isStudentByDomain ?_result .
             }
             WHERE {
     $this a south-park-ontology-in-sdlaf:Individuals .
     OPTIONAL { $this south-park-ontology-in-sdlaf:domainRangeIsOn ?domain_range_is_on . }
-    OPTIONAL { $this south-park-ontology-in-sdlaf:hasPersonEvidence ?has_person_evidence . }
-                BIND((COALESCE(?domain_range_is_on, false) && COALESCE(?has_person_evidence, false)) AS ?_result)
+    OPTIONAL { $this south-park-ontology-in-sdlaf:hasStudentEvidence ?has_student_evidence . }
+                BIND((COALESCE(?domain_range_is_on, false) && COALESCE(?has_student_evidence, false)) AS ?_result)
+            }
+        """ ;
+    ] .
+south-park-ontology-in-sdlaf-shapes:Individuals_IsStudent a sh:NodeShape ;
+    sh:targetClass south-park-ontology-in-sdlaf:Individuals ;
+    sh:order 6 ;
+    sh:rule [
+        a sh:SPARQLRule ;
+        rdfs:label "rule_Individuals_IsStudent" ;
+        sh:construct """
+            PREFIX south-park-ontology-in-sdlaf: <https://example.org/south-park-ontology-in-sdlaf#>
+            CONSTRUCT {
+                $this south-park-ontology-in-sdlaf:isStudent ?_result .
+            }
+            WHERE {
+    $this a south-park-ontology-in-sdlaf:Individuals .
+    OPTIONAL { $this south-park-ontology-in-sdlaf:isAssertedStudent ?is_asserted_student . }
+    OPTIONAL { $this south-park-ontology-in-sdlaf:isStudentByDomain ?is_student_by_domain . }
+                BIND(IF(COALESCE((COALESCE(?is_asserted_student, false) || COALESCE(?is_student_by_domain, false)), false), true, "") AS ?_result)
+            }
+        """ ;
+    ] .
+south-park-ontology-in-sdlaf-shapes:Individuals_IsStudentConcluded a sh:NodeShape ;
+    sh:targetClass south-park-ontology-in-sdlaf:Individuals ;
+    sh:order 6 ;
+    sh:rule [
+        a sh:SPARQLRule ;
+        rdfs:label "rule_Individuals_IsStudentConcluded" ;
+        sh:construct """
+            PREFIX south-park-ontology-in-sdlaf: <https://example.org/south-park-ontology-in-sdlaf#>
+            CONSTRUCT {
+                $this south-park-ontology-in-sdlaf:isStudentConcluded ?_result .
+            }
+            WHERE {
+    $this a south-park-ontology-in-sdlaf:Individuals .
+    OPTIONAL { $this south-park-ontology-in-sdlaf:isAssertedStudent ?is_asserted_student . }
+    OPTIONAL { $this south-park-ontology-in-sdlaf:isStudentByDomain ?is_student_by_domain . }
+                BIND(IF(COALESCE((COALESCE(?is_student_by_domain, false) && COALESCE((!(COALESCE(?is_asserted_student, false))), false)), false), true, "") AS ?_result)
+            }
+        """ ;
+    ] .
+south-park-ontology-in-sdlaf-shapes:Individuals_IsPersonBySubclass a sh:NodeShape ;
+    sh:targetClass south-park-ontology-in-sdlaf:Individuals ;
+    sh:order 7 ;
+    sh:rule [
+        a sh:SPARQLRule ;
+        rdfs:label "rule_Individuals_IsPersonBySubclass" ;
+        sh:construct """
+            PREFIX south-park-ontology-in-sdlaf: <https://example.org/south-park-ontology-in-sdlaf#>
+            CONSTRUCT {
+                $this south-park-ontology-in-sdlaf:isPersonBySubclass ?_result .
+            }
+            WHERE {
+    $this a south-park-ontology-in-sdlaf:Individuals .
+    OPTIONAL { $this south-park-ontology-in-sdlaf:isStudent ?is_student . }
+    OPTIONAL { $this south-park-ontology-in-sdlaf:subclassIsOn ?subclass_is_on . }
+                BIND((COALESCE(?subclass_is_on, false) && COALESCE(?is_student, false)) AS ?_result)
             }
         """ ;
     ] .
 south-park-ontology-in-sdlaf-shapes:Individuals_IsPerson a sh:NodeShape ;
     sh:targetClass south-park-ontology-in-sdlaf:Individuals ;
-    sh:order 6 ;
+    sh:order 8 ;
     sh:rule [
         a sh:SPARQLRule ;
         rdfs:label "rule_Individuals_IsPerson" ;
@@ -2474,14 +2551,14 @@ south-park-ontology-in-sdlaf-shapes:Individuals_IsPerson a sh:NodeShape ;
             WHERE {
     $this a south-park-ontology-in-sdlaf:Individuals .
     OPTIONAL { $this south-park-ontology-in-sdlaf:isAssertedPerson ?is_asserted_person . }
-    OPTIONAL { $this south-park-ontology-in-sdlaf:isPersonByDomain ?is_person_by_domain . }
-                BIND(IF(COALESCE((COALESCE(?is_asserted_person, false) || COALESCE(?is_person_by_domain, false)), false), true, "") AS ?_result)
+    OPTIONAL { $this south-park-ontology-in-sdlaf:isPersonBySubclass ?is_person_by_subclass . }
+                BIND(IF(COALESCE((COALESCE(?is_asserted_person, false) || COALESCE(?is_person_by_subclass, false)), false), true, "") AS ?_result)
             }
         """ ;
     ] .
 south-park-ontology-in-sdlaf-shapes:Individuals_IsPersonConcluded a sh:NodeShape ;
     sh:targetClass south-park-ontology-in-sdlaf:Individuals ;
-    sh:order 6 ;
+    sh:order 8 ;
     sh:rule [
         a sh:SPARQLRule ;
         rdfs:label "rule_Individuals_IsPersonConcluded" ;
@@ -2493,8 +2570,8 @@ south-park-ontology-in-sdlaf-shapes:Individuals_IsPersonConcluded a sh:NodeShape
             WHERE {
     $this a south-park-ontology-in-sdlaf:Individuals .
     OPTIONAL { $this south-park-ontology-in-sdlaf:isAssertedPerson ?is_asserted_person . }
-    OPTIONAL { $this south-park-ontology-in-sdlaf:isPersonByDomain ?is_person_by_domain . }
-                BIND(IF(COALESCE((COALESCE(?is_person_by_domain, false) && COALESCE((!(COALESCE(?is_asserted_person, false))), false)), false), true, "") AS ?_result)
+    OPTIONAL { $this south-park-ontology-in-sdlaf:isPersonBySubclass ?is_person_by_subclass . }
+                BIND(IF(COALESCE((COALESCE(?is_person_by_subclass, false) && COALESCE((!(COALESCE(?is_asserted_person, false))), false)), false), true, "") AS ?_result)
             }
         """ ;
     ] .
@@ -2557,7 +2634,7 @@ south-park-ontology-in-sdlaf-shapes:Individuals_IsSchoolConcluded a sh:NodeShape
     ] .
 south-park-ontology-in-sdlaf-shapes:Individuals_Classes a sh:NodeShape ;
     sh:targetClass south-park-ontology-in-sdlaf:Individuals ;
-    sh:order 7 ;
+    sh:order 9 ;
     sh:rule [
         a sh:SPARQLRule ;
         rdfs:label "rule_Individuals_Classes" ;
@@ -2570,7 +2647,8 @@ south-park-ontology-in-sdlaf-shapes:Individuals_Classes a sh:NodeShape ;
     $this a south-park-ontology-in-sdlaf:Individuals .
     OPTIONAL { $this south-park-ontology-in-sdlaf:isPerson ?is_person . }
     OPTIONAL { $this south-park-ontology-in-sdlaf:isSchool ?is_school . }
-                BIND(IF(COALESCE((COALESCE(?is_person, false) && COALESCE(?is_school, false)), false), "Person, School", IF(COALESCE(?is_person, false), "Person", IF(COALESCE(?is_school, false), "School", ""))) AS ?_result)
+    OPTIONAL { $this south-park-ontology-in-sdlaf:isStudent ?is_student . }
+                BIND(IF(COALESCE(?is_person, false), IF(COALESCE(?is_student, false), IF(COALESCE(?is_school, false), "Person, Student, School", "Person, Student"), IF(COALESCE(?is_school, false), "Person, School", "Person")), IF(COALESCE(?is_student, false), IF(COALESCE(?is_school, false), "Student, School", "Student"), IF(COALESCE(?is_school, false), "School", ""))) AS ?_result)
             }
         """ ;
     ] .
@@ -3010,29 +3088,9 @@ south-park-ontology-in-sdlaf-shapes:Individuals_AttendsBigSchool a sh:NodeShape 
             }
         """ ;
     ] .
-south-park-ontology-in-sdlaf-shapes:Individuals_IsStudent a sh:NodeShape ;
-    sh:targetClass south-park-ontology-in-sdlaf:Individuals ;
-    sh:order 7 ;
-    sh:rule [
-        a sh:SPARQLRule ;
-        rdfs:label "rule_Individuals_IsStudent" ;
-        sh:construct """
-            PREFIX south-park-ontology-in-sdlaf: <https://example.org/south-park-ontology-in-sdlaf#>
-            PREFIX erb: <https://effortlessapi.com/ns/erb#>
-            CONSTRUCT {
-                $this south-park-ontology-in-sdlaf:isStudent ?_result .
-            }
-            WHERE {
-    $this a south-park-ontology-in-sdlaf:Individuals .
-    OPTIONAL { $this south-park-ontology-in-sdlaf:isPerson ?is_person . }
-    OPTIONAL { $this south-park-ontology-in-sdlaf:role ?role . OPTIONAL { ?role erb:key ?role__key . } }
-                BIND(IF(COALESCE((COALESCE(?is_person, false) && COALESCE((COALESCE(?role__key, COALESCE(IF(isIRI(?role), REPLACE(STR(?role), "^.*[#/]", ""), STR(?role)), "")) = "Student"), false)), false), true, "") AS ?_result)
-            }
-        """ ;
-    ] .
 south-park-ontology-in-sdlaf-shapes:Individuals_IsPersonAndSchool a sh:NodeShape ;
     sh:targetClass south-park-ontology-in-sdlaf:Individuals ;
-    sh:order 7 ;
+    sh:order 9 ;
     sh:rule [
         a sh:SPARQLRule ;
         rdfs:label "rule_Individuals_IsPersonAndSchool" ;
@@ -3045,7 +3103,8 @@ south-park-ontology-in-sdlaf-shapes:Individuals_IsPersonAndSchool a sh:NodeShape
     $this a south-park-ontology-in-sdlaf:Individuals .
     OPTIONAL { $this south-park-ontology-in-sdlaf:isPerson ?is_person . }
     OPTIONAL { $this south-park-ontology-in-sdlaf:isSchool ?is_school . }
-                BIND(IF(COALESCE((COALESCE(?is_person, false) && COALESCE(?is_school, false)), false), true, "") AS ?_result)
+    OPTIONAL { $this south-park-ontology-in-sdlaf:isStudent ?is_student . }
+                BIND(IF(COALESCE((COALESCE((COALESCE(?is_person, false) || COALESCE(?is_student, false)), false) && COALESCE(?is_school, false)), false), true, "") AS ?_result)
             }
         """ ;
     ] .
@@ -3905,7 +3964,7 @@ south-park-ontology-in-sdlaf-shapes:Reasoning_CountOfIndividuals a sh:NodeShape 
     ] .
 south-park-ontology-in-sdlaf-shapes:Reasoning_CountOfPeople a sh:NodeShape ;
     sh:targetClass south-park-ontology-in-sdlaf:Reasoning ;
-    sh:order 7 ;
+    sh:order 9 ;
     sh:rule [
         a sh:SPARQLRule ;
         rdfs:label "rule_Reasoning_CountOfPeople" ;
@@ -4381,7 +4440,7 @@ south-park-ontology-in-sdlaf-shapes:Reasoning_CountOfGrandparentConclusions a sh
     ] .
 south-park-ontology-in-sdlaf-shapes:Reasoning_CountOfPersonConclusions a sh:NodeShape ;
     sh:targetClass south-park-ontology-in-sdlaf:Reasoning ;
-    sh:order 7 ;
+    sh:order 9 ;
     sh:rule [
         a sh:SPARQLRule ;
         rdfs:label "rule_Reasoning_CountOfPersonConclusions" ;
@@ -4399,6 +4458,33 @@ south-park-ontology-in-sdlaf-shapes:Reasoning_CountOfPersonConclusions a sh:Node
                     ?child a south-park-ontology-in-sdlaf:Individuals .
                     ?child south-park-ontology-in-sdlaf:reasoning $this .
                     OPTIONAL { ?child south-park-ontology-in-sdlaf:isPersonConcluded ?c2 . OPTIONAL { ?c2 erb:key ?c2__key . } }
+                    FILTER(BOUND(?c2) && ?c2 = true)
+                    } GROUP BY $this
+                }
+                BIND(COALESCE(?_agg1, 0) AS ?_result)
+            }
+        """ ;
+    ] .
+south-park-ontology-in-sdlaf-shapes:Reasoning_CountOfStudentConclusions a sh:NodeShape ;
+    sh:targetClass south-park-ontology-in-sdlaf:Reasoning ;
+    sh:order 7 ;
+    sh:rule [
+        a sh:SPARQLRule ;
+        rdfs:label "rule_Reasoning_CountOfStudentConclusions" ;
+        sh:construct """
+            PREFIX south-park-ontology-in-sdlaf: <https://example.org/south-park-ontology-in-sdlaf#>
+            PREFIX erb: <https://effortlessapi.com/ns/erb#>
+            CONSTRUCT {
+                $this south-park-ontology-in-sdlaf:countOfStudentConclusions ?_result .
+            }
+            WHERE {
+    $this a south-park-ontology-in-sdlaf:Reasoning .
+                OPTIONAL {
+                    SELECT $this (COUNT(?child) AS ?_agg1) WHERE {
+                        $this a south-park-ontology-in-sdlaf:Reasoning .
+                    ?child a south-park-ontology-in-sdlaf:Individuals .
+                    ?child south-park-ontology-in-sdlaf:reasoning $this .
+                    OPTIONAL { ?child south-park-ontology-in-sdlaf:isStudentConcluded ?c2 . OPTIONAL { ?c2 erb:key ?c2__key . } }
                     FILTER(BOUND(?c2) && ?c2 = true)
                     } GROUP BY $this
                 }
@@ -4509,7 +4595,8 @@ south-park-ontology-in-sdlaf-shapes:Reasoning_CountOfConclusions a sh:NodeShape 
     OPTIONAL { $this south-park-ontology-in-sdlaf:countOfParentOfConclusions ?count_of_parent_of_conclusions . }
     OPTIONAL { $this south-park-ontology-in-sdlaf:countOfPersonConclusions ?count_of_person_conclusions . }
     OPTIONAL { $this south-park-ontology-in-sdlaf:countOfSchoolConclusions ?count_of_school_conclusions . }
-                BIND(ROUND(((((((((COALESCE(?count_of_child_of_conclusions, 0) + COALESCE(?count_of_parent_of_conclusions, 0)) + COALESCE(?count_of_mirrored_marriages, 0)) + COALESCE(?count_of_mirrored_friendships, 0)) + COALESCE(?count_of_grandparent_conclusions, 0)) + COALESCE(?count_of_ancestors_from_parenthoods, 0)) + COALESCE(?count_of_ancestors_through_others, 0)) + COALESCE(?count_of_person_conclusions, 0)) + COALESCE(?count_of_school_conclusions, 0))) AS ?_result)
+    OPTIONAL { $this south-park-ontology-in-sdlaf:countOfStudentConclusions ?count_of_student_conclusions . }
+                BIND(ROUND((((((((((COALESCE(?count_of_child_of_conclusions, 0) + COALESCE(?count_of_parent_of_conclusions, 0)) + COALESCE(?count_of_mirrored_marriages, 0)) + COALESCE(?count_of_mirrored_friendships, 0)) + COALESCE(?count_of_grandparent_conclusions, 0)) + COALESCE(?count_of_ancestors_from_parenthoods, 0)) + COALESCE(?count_of_ancestors_through_others, 0)) + COALESCE(?count_of_person_conclusions, 0)) + COALESCE(?count_of_student_conclusions, 0)) + COALESCE(?count_of_school_conclusions, 0))) AS ?_result)
             }
         """ ;
     ] .
@@ -4542,7 +4629,7 @@ south-park-ontology-in-sdlaf-shapes:Reasoning_CountOfContradictions a sh:NodeSha
     ] .
 south-park-ontology-in-sdlaf-shapes:Reasoning_CountOfPersonSchools a sh:NodeShape ;
     sh:targetClass south-park-ontology-in-sdlaf:Reasoning ;
-    sh:order 8 ;
+    sh:order 10 ;
     sh:rule [
         a sh:SPARQLRule ;
         rdfs:label "rule_Reasoning_CountOfPersonSchools" ;
@@ -4569,7 +4656,7 @@ south-park-ontology-in-sdlaf-shapes:Reasoning_CountOfPersonSchools a sh:NodeShap
     ] .
 south-park-ontology-in-sdlaf-shapes:Reasoning_CountOfAxiomViolations a sh:NodeShape ;
     sh:targetClass south-park-ontology-in-sdlaf:Reasoning ;
-    sh:order 9 ;
+    sh:order 11 ;
     sh:rule [
         a sh:SPARQLRule ;
         rdfs:label "rule_Reasoning_CountOfAxiomViolations" ;
@@ -4726,7 +4813,7 @@ south-park-ontology-in-sdlaf-shapes:Reasoning_CountOfBigSchools a sh:NodeShape ;
     ] .
 south-park-ontology-in-sdlaf-shapes:Reasoning_IsConsistent a sh:NodeShape ;
     sh:targetClass south-park-ontology-in-sdlaf:Reasoning ;
-    sh:order 10 ;
+    sh:order 12 ;
     sh:rule [
         a sh:SPARQLRule ;
         rdfs:label "rule_Reasoning_IsConsistent" ;
@@ -4964,4 +5051,4 @@ south-park-ontology-in-sdlaf-shapes:VocabularyLinksCardinality a sh:NodeShape ;
     sh:targetClass south-park-ontology-in-sdlaf:VocabularyLinks ;
     sh:property [ sh:path south-park-ontology-in-sdlaf:vocabulary ; sh:maxCount 1 ] .
 
-# Generated 226 SHACL rules
+# Generated 230 SHACL rules

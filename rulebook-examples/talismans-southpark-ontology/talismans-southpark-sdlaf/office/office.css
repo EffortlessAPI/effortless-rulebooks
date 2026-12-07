@@ -1,0 +1,31 @@
+/* The school office: one column of schools, phone first. */
+:root { --ink: #16202a; --soft: #5b6b7a; --line: #d9e1e8; --paper: #f5f8fa; --stated: #16202a; --concluded: #0f766e; --defined: #6d28d9; }
+* { box-sizing: border-box; }
+body { margin: 0; font: 17px/1.45 "Figtree", system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--ink); background: var(--paper); }
+header, main { max-width: 860px; margin: 0 auto; padding: 18px 20px 0; }
+.kicker { margin: 0; font-size: 13px; letter-spacing: .12em; text-transform: uppercase; color: var(--soft); }
+h1 { margin: 2px 0 4px; font-size: 34px; }
+.lede { margin: 0 0 6px; color: var(--soft); }
+#message { min-height: 1.4em; margin: 6px 0 0; color: var(--concluded); font-weight: 600; }
+#message.bad { color: #b91c1c; }
+.school { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 18px 20px; margin: 14px 0 22px; }
+.top { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; border-bottom: 1px solid var(--line); padding-bottom: 12px; }
+.top h2 { margin: 0; font-size: 24px; }
+.top img, .top .initial { width: 52px; height: 52px; }
+img, .initial { width: 34px; height: 34px; border-radius: 50%; object-fit: cover; object-position: top; background: #e6edf2; display: inline-grid; place-items: center; font-weight: 700; color: var(--soft); }
+.count { margin-left: auto; font-size: 30px; font-weight: 700; }
+.count small { font-size: 15px; font-weight: 500; color: var(--soft); }
+h3 { margin: 16px 0 6px; font-size: 14px; letter-spacing: .08em; text-transform: uppercase; color: var(--soft); }
+ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.student { display: flex; align-items: center; gap: 10px; padding: 6px 8px; border: 1px solid var(--line); border-radius: 12px; }
+.chip { display: inline-flex; align-items: center; gap: 6px; padding: 2px 10px; border-radius: 999px; border: 1.5px solid currentColor; font-size: 15px; }
+.student .chip { margin-left: auto; }
+.student .chip + .chip { margin-left: 6px; }   /* the big school badge sits beside the Student chip */
+.chip.stated { color: var(--stated); }
+.chip.concluded { color: var(--concluded); border-style: dashed; }
+.chip.defined { color: var(--defined); border-style: double; border-width: 3px; }
+.tag { font-size: 11px; letter-spacing: .08em; text-transform: uppercase; }
+.none { color: var(--soft); }
+form { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--line); }
+select, button { font: inherit; padding: 8px 12px; border-radius: 10px; border: 1px solid var(--line); background: #fff; }
+button { background: var(--concluded); border-color: var(--concluded); color: #fff; font-weight: 600; cursor: pointer; }

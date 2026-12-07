@@ -41,7 +41,7 @@ _Jessica Talisman's South Park Ontology Explainer, as a rulebook: the page's ten
 
 | Label | Literal Quote | Literal Type Marker | Built in Source Text | User Source Text | No Conclusions Text | Rounds | Name ƒ | Count of Stated Facts ƒ | Count of Conclusions ƒ | Count of Violations ƒ | Is Consistent ƒ | Count of Pending Conclusions ƒ | Is Complete ƒ | Conclusions Message ƒ | Count of Facts to Add ƒ | Has Facts to Add ƒ | Next Fact Sort Order ƒ | Max Activation Seq ƒ | Next Activation Seq ƒ | Max Listed Sort Order ƒ | Next Listed Sort Order ƒ | Max Sort Order ƒ | Next Candidate Sort Order ƒ |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| South Park | " | ^^ | Stated as a teaching example on this page. | Stated by you on this page. | These facts and selected rules add no further conclusions. Try another fact or rule. | 6 | South Park | 10 | 0 | 0 | true | 0 | true | These facts and selected rules add no further conclusions. Try another fact or rule. | 0 | false | 0 | 10 | 11 | 10 | 11 | 100311 | 100312 |
+| South Park | " | ^^ | Stated as a teaching example on this page. | Stated by you on this page. | These facts and selected rules add no further conclusions. Try another fact or rule. | 6 | South Park | 10 | 0 | 0 | true | 0 | true | These facts and selected rules add no further conclusions. Try another fact or rule. | 0 | false | 0 | 10 | 11 | 10 | 11 | 100318 | 100319 |
 
 _ƒ 表示计算列。_
 
@@ -125,7 +125,7 @@ _ƒ 表示计算列。_
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | Marvin | individual | 1 | — | Marvin Marsh | https://southpark.fandom.com/wiki/Marvin_Marsh | https://static.wikia.nocookie.net/southpark/images/d/db/Marsh-family-grandpa-marsh-w-purple-blanket.png/revision/latest | 48 -5 280 280 | 375 | 536 | Marvin | Marvin | 1 | 0 | 0 | 0 | 1 | 0 | true | person |
 | Randy | individual | 2 | — | Randy Marsh | https://southpark.fandom.com/wiki/Randy_Marsh | https://static.wikia.nocookie.net/southparkfanon/images/d/d6/Randy_Marsh.png/revision/latest | 0 -10 428 428 | 428 | 1057 | Randy | Randy | 2 | 0 | 0 | 0 | 3 | 1 | true | person |
-| Sharon | individual | 3 | — | Sharon Marsh | https://southpark.fandom.com/wiki/Sharon_Marsh | https://static.wikia.nocookie.net/southpark/images/9/99/Sharon_Marsh.png/revision/latest | 20 -10 390 390 | 439 | 1049 | Sharon | Sharon | 0 | 0 | 0 | 0 | 0 | 1 | true | person |
+| Sharon | individual | 4 | — | Sharon Marsh | https://southpark.fandom.com/wiki/Sharon_Marsh | https://static.wikia.nocookie.net/southpark/images/9/99/Sharon_Marsh.png/revision/latest | 20 -10 390 390 | 439 | 1049 | Sharon | Sharon | 0 | 0 | 0 | 0 | 0 | 1 | true | person |
 
 _ƒ 表示计算列。_
 
@@ -270,18 +270,18 @@ _ƒ 表示计算列。_
 | Listed Off Unit | 按优先级确定:当以下全部成立:标志“listed”已设置且标志“in effect”未设置时取 1;其余情况取 0。 | _Order 4. 1 when the fact is listed but not in effect._ |
 | Is Next to Add | 当以下全部成立:listed off unit为1且sort order为next fact sort order时为真。 | _Order 7. The fact the Add next fact button switches on._ |
 | Count of Firings in Round1 | 与statement相关的所有“firings”的“fired in round1 unit”的总和。 | _Order 6. Rule applications that conclude this fact by the first round: those whose premises hold after the round before. One that fires in a round fires in every later round._ |
-| Holds After Round1 | 当is in effect且count of firings in round1大于0的OR且真的IF时为真。 | _Order 7. TRUE when the fact is in effect or a rule has concluded it by the end of the first round. Blank when nothing states or concludes it: not known, never FALSE (open world: removing a statement does not say that its opposite is true)._ |
+| Holds After Round1 | 当以下至少一项成立:标志“in effect”已设置或count of firings in round1大于0时为真。 | _Order 7. TRUE when the fact is in effect or a rule has concluded it by the end of the first round. Blank when nothing states or concludes it: not known, never FALSE (open world: removing a statement does not say that its opposite is true)._ |
 | Count of Firings in Round2 | 与statement相关的所有“firings”的“fired in round2 unit”的总和。 | _Order 10. Rule applications that conclude this fact by the second round: those whose premises hold after the round before. One that fires in a round fires in every later round._ |
-| Holds After Round2 | 当is in effect且count of firings in round2大于0的OR且真的IF时为真。 | _Order 11. TRUE when the fact is in effect or a rule has concluded it by the end of the second round. Blank when nothing states or concludes it: not known, never FALSE (open world: removing a statement does not say that its opposite is true)._ |
+| Holds After Round2 | 当以下至少一项成立:标志“in effect”已设置或count of firings in round2大于0时为真。 | _Order 11. TRUE when the fact is in effect or a rule has concluded it by the end of the second round. Blank when nothing states or concludes it: not known, never FALSE (open world: removing a statement does not say that its opposite is true)._ |
 | Count of Firings in Round3 | 与statement相关的所有“firings”的“fired in round3 unit”的总和。 | _Order 14. Rule applications that conclude this fact by the third round: those whose premises hold after the round before. One that fires in a round fires in every later round._ |
-| Holds After Round3 | 当is in effect且count of firings in round3大于0的OR且真的IF时为真。 | _Order 15. TRUE when the fact is in effect or a rule has concluded it by the end of the third round. Blank when nothing states or concludes it: not known, never FALSE (open world: removing a statement does not say that its opposite is true)._ |
+| Holds After Round3 | 当以下至少一项成立:标志“in effect”已设置或count of firings in round3大于0时为真。 | _Order 15. TRUE when the fact is in effect or a rule has concluded it by the end of the third round. Blank when nothing states or concludes it: not known, never FALSE (open world: removing a statement does not say that its opposite is true)._ |
 | Count of Firings in Round4 | 与statement相关的所有“firings”的“fired in round4 unit”的总和。 | _Order 18. Rule applications that conclude this fact by the fourth round: those whose premises hold after the round before. One that fires in a round fires in every later round._ |
-| Holds After Round4 | 当is in effect且count of firings in round4大于0的OR且真的IF时为真。 | _Order 19. TRUE when the fact is in effect or a rule has concluded it by the end of the fourth round. Blank when nothing states or concludes it: not known, never FALSE (open world: removing a statement does not say that its opposite is true)._ |
+| Holds After Round4 | 当以下至少一项成立:标志“in effect”已设置或count of firings in round4大于0时为真。 | _Order 19. TRUE when the fact is in effect or a rule has concluded it by the end of the fourth round. Blank when nothing states or concludes it: not known, never FALSE (open world: removing a statement does not say that its opposite is true)._ |
 | Count of Firings in Round5 | 与statement相关的所有“firings”的“fired in round5 unit”的总和。 | _Order 22. Rule applications that conclude this fact by the fifth round: those whose premises hold after the round before. One that fires in a round fires in every later round._ |
-| Holds After Round5 | 当is in effect且count of firings in round5大于0的OR且真的IF时为真。 | _Order 23. TRUE when the fact is in effect or a rule has concluded it by the end of the fifth round. Blank when nothing states or concludes it: not known, never FALSE (open world: removing a statement does not say that its opposite is true)._ |
+| Holds After Round5 | 当以下至少一项成立:标志“in effect”已设置或count of firings in round5大于0时为真。 | _Order 23. TRUE when the fact is in effect or a rule has concluded it by the end of the fifth round. Blank when nothing states or concludes it: not known, never FALSE (open world: removing a statement does not say that its opposite is true)._ |
 | Count of Firings in Round6 | 与statement相关的所有“firings”的“fired in round6 unit”的总和。 | _Order 26. Rule applications that conclude this fact by the sixth round: those whose premises hold after the round before. One that fires in a round fires in every later round._ |
-| Holds | 当is in effect且count of firings in round6大于0的OR且真的IF时为真。 | _Order 27. TRUE when in effect or concluded by an enabled rule; the graph draws it. Every rule is applied to everything known, six times over, as her page's own reasoner loops (CountOfFiringsInRound1 to 6); Graphs.IsComplete says whether one more round would add anything. Blank when nothing states or concludes it: not known, never FALSE (open world: removing a statement does not say that its opposite is true)._ |
-| Is Conclusion | 当holds且标志“in effect”未设置的AND且真的IF时为真。 | _Order 28. TRUE when the fact holds only because a rule concluded it; drawn dashed. Blank otherwise: a stated fact is not a conclusion, and a fact nothing concludes is not known (never FALSE)._ |
+| Holds | 当以下至少一项成立:标志“in effect”已设置或count of firings in round6大于0时为真。 | _Order 27. TRUE when in effect or concluded by an enabled rule; the graph draws it. Every rule is applied to everything known, six times over, as her page's own reasoner loops (CountOfFiringsInRound1 to 6); Graphs.IsComplete says whether one more round would add anything. Blank when nothing states or concludes it: not known, never FALSE (open world: removing a statement does not say that its opposite is true)._ |
+| Is Conclusion | 当以下全部成立:标志“holds”已设置且标志“in effect”未设置时为真。 | _Order 28. TRUE when the fact holds only because a rule concluded it; drawn dashed. Blank otherwise: a stated fact is not a conclusion, and a fact nothing concludes is not known (never FALSE)._ |
 | Holds Unit | 按优先级确定:当标志“holds”已设置时取 1;其余情况取 0。 | _Order 28. 1 when the fact holds._ |
 | Conclusion Unit | 按优先级确定:当标志“conclusion”已设置时取 1;其余情况取 0。 | _Order 29. 1 when the fact is a conclusion._ |
 | Concluded Round | 按优先级确定:当标志“in effect”已设置时取 0; 当标志“holds after round1”已设置时取 1; 当标志“holds after round2”已设置时取 2; 当标志“holds after round3”已设置时取 3; 当标志“holds after round4”已设置时取 4; 当标志“holds after round5”已设置时取 5; 当标志“holds”已设置时取 6;其余情况取 0。 | _Order 28. The round in which a rule first concluded this fact; 0 for a fact that is in effect, or not known._ |
@@ -1201,18 +1201,18 @@ _所有语句都表达业务领域中的真理;它们既不是过程,也不是�
 | **DR-65 Listed Off Unit** | Statement的“listed off unit”按以下优先级确定:<br>1. 当以下全部成立:标志“listed”已设置且标志“in effect”未设置时,取 1;<br>2. 其余情况取 0。 |
 | **DR-66 Is Next to Add** | 当以下全部成立:listed off unit为1且sort order为next fact sort order时,statement被视为“Next to Add”。 |
 | **DR-67 Count of Firings in Round1** | statement的“count of firings in round1”为 与statement相关的所有“firings”的“fired in round1 unit”的总和。 |
-| **DR-68 Holds After Round1** | 当is in effect且count of firings in round1大于0的OR且真的IF时,statement被视为满足“After Round1”。 |
+| **DR-68 Holds After Round1** | 当以下至少一项成立:标志“in effect”已设置或count of firings in round1大于0时,statement被视为满足“After Round1”。 |
 | **DR-69 Count of Firings in Round2** | statement的“count of firings in round2”为 与statement相关的所有“firings”的“fired in round2 unit”的总和。 |
-| **DR-70 Holds After Round2** | 当is in effect且count of firings in round2大于0的OR且真的IF时,statement被视为满足“After Round2”。 |
+| **DR-70 Holds After Round2** | 当以下至少一项成立:标志“in effect”已设置或count of firings in round2大于0时,statement被视为满足“After Round2”。 |
 | **DR-71 Count of Firings in Round3** | statement的“count of firings in round3”为 与statement相关的所有“firings”的“fired in round3 unit”的总和。 |
-| **DR-72 Holds After Round3** | 当is in effect且count of firings in round3大于0的OR且真的IF时,statement被视为满足“After Round3”。 |
+| **DR-72 Holds After Round3** | 当以下至少一项成立:标志“in effect”已设置或count of firings in round3大于0时,statement被视为满足“After Round3”。 |
 | **DR-73 Count of Firings in Round4** | statement的“count of firings in round4”为 与statement相关的所有“firings”的“fired in round4 unit”的总和。 |
-| **DR-74 Holds After Round4** | 当is in effect且count of firings in round4大于0的OR且真的IF时,statement被视为满足“After Round4”。 |
+| **DR-74 Holds After Round4** | 当以下至少一项成立:标志“in effect”已设置或count of firings in round4大于0时,statement被视为满足“After Round4”。 |
 | **DR-75 Count of Firings in Round5** | statement的“count of firings in round5”为 与statement相关的所有“firings”的“fired in round5 unit”的总和。 |
-| **DR-76 Holds After Round5** | 当is in effect且count of firings in round5大于0的OR且真的IF时,statement被视为满足“After Round5”。 |
+| **DR-76 Holds After Round5** | 当以下至少一项成立:标志“in effect”已设置或count of firings in round5大于0时,statement被视为满足“After Round5”。 |
 | **DR-77 Count of Firings in Round6** | statement的“count of firings in round6”为 与statement相关的所有“firings”的“fired in round6 unit”的总和。 |
-| **DR-78 Holds** | 当is in effect且count of firings in round6大于0的OR且真的IF时,statement被视为满足“”。 |
-| **DR-79 Is Conclusion** | 当holds且标志“in effect”未设置的AND且真的IF时,statement被视为“Conclusion”。 |
+| **DR-78 Holds** | 当以下至少一项成立:标志“in effect”已设置或count of firings in round6大于0时,statement被视为满足“”。 |
+| **DR-79 Is Conclusion** | 当以下全部成立:标志“holds”已设置且标志“in effect”未设置时,statement被视为“Conclusion”。 |
 | **DR-80 Holds Unit** | Statement的“holds unit”按以下优先级确定:<br>1. 当标志“holds”已设置时,取 1;<br>2. 其余情况取 0。 |
 | **DR-81 Conclusion Unit** | Statement的“conclusion unit”按以下优先级确定:<br>1. 当标志“conclusion”已设置时,取 1;<br>2. 其余情况取 0。 |
 | **DR-82 Concluded Round** | Statement的“concluded round”按以下优先级确定:<br>1. 当标志“in effect”已设置时,取 0;<br>2. 当标志“holds after round1”已设置时,取 1;<br>3. 当标志“holds after round2”已设置时,取 2;<br>4. 当标志“holds after round3”已设置时,取 3;<br>5. 当标志“holds after round4”已设置时,取 4;<br>6. 当标志“holds after round5”已设置时,取 5;<br>7. 当标志“holds”已设置时,取 6;<br>8. 其余情况取 0。 |

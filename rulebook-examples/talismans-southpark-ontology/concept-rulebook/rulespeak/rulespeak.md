@@ -24,7 +24,7 @@ _This ontology in the concept form: a table of individuals, a table per class, a
 |---|---|---|
 | Marvin | 1 | — |
 | Randy | 2 | — |
-| Sharon | 3 | — |
+| Stan | 3 | — |
 
 </details>
 
@@ -33,15 +33,13 @@ _This ontology in the concept form: a table of individuals, a table per class, a
 | **Person** | The class Person: one row per individual that belongs to it. Its label and place are its ERBTables row. | — |
 | Thing | A defined attribute. | _The individual's row in Things._ |
 | Is Asserted | True when an empty string. | _True when a fact states it is a Person. False when only a property's domain or range implies it: such a row follows from the facts and is not added by hand._ |
-| has Grade Level | A defined attribute. | _has grade level: the one current value. A property of the ontology; its other attributes are its ERBFields row._ |
-| has Role | A defined attribute. | _has role: the one current value. A property of the ontology; its other attributes are its ERBFields row._ |
 
 <details open>
 <summary>Example data</summary>
 
-| Is Asserted | has Grade Level | has Role |
-|---|---|---|
-| true | 4 | Student |
+| Is Asserted |
+|---|
+| true |
 
 </details>
 
@@ -57,6 +55,23 @@ _This ontology in the concept form: a table of individuals, a table per class, a
 | Is Asserted |
 |---|
 | false |
+
+</details>
+
+| Term | Description | Narrative Comment |
+|------|-------------|-------------------|
+| **Student** | The class Student: one row per individual that belongs to it. Its label and place are its ERBTables row. | — |
+| Thing | A defined attribute. | _The individual's row in Things._ |
+| Is Asserted | True when an empty string. | _True when a fact states it is a Student. False when only a property's domain or range implies it: such a row follows from the facts and is not added by hand._ |
+| has Grade Level | A defined attribute. | _has grade level: the one current value. A property of the ontology; its other attributes are its ERBFields row._ |
+| has Role | A defined attribute. | _has role: the one current value. A property of the ontology; its other attributes are its ERBFields row._ |
+
+<details open>
+<summary>Example data</summary>
+
+| Is Asserted | has Grade Level | has Role |
+|---|---|---|
+| false | 4 | Student |
 
 </details>
 
@@ -221,11 +236,12 @@ _ƒ marks a computed column._
 - a **thing** may reference one **portrait**
 - a **person** references exactly one **thing**
 - a **school** references exactly one **thing**
+- a **student** references exactly one **thing**
 - an **is parent of** references exactly one **thing**
 - an **is child of** references exactly one **thing**
 - an **is spouse of** references exactly one **thing**
 - an **is friend of** references exactly one **thing**
-- an **attend** references exactly one **person**
+- an **attend** references exactly one **student**
 - an **attend** references exactly one **school**
 - a **has age** references exactly one **thing**
 - an **is grandparent of** references exactly one **thing**
@@ -248,6 +264,8 @@ already computes (cross-referenced as DR-N in the Definitional Rules below)._
 - A person **must** record whether it is asserted.
 - A school **must** reference exactly one thing.
 - A school **must** record whether it is asserted.
+- A student **must** reference exactly one thing.
+- A student **must** record whether it is asserted.
 - An is parent of **must** reference exactly one thing as its subject.
 - An is parent of **must** reference exactly one thing as its object.
 - An is child of **must** reference exactly one thing as its subject.
@@ -256,7 +274,7 @@ already computes (cross-referenced as DR-N in the Definitional Rules below)._
 - An is spouse of **must** reference exactly one thing as its object.
 - An is friend of **must** reference exactly one thing as its subject.
 - An is friend of **must** reference exactly one thing as its object.
-- An attend **must** reference exactly one person as its subject.
+- An attend **must** reference exactly one student as its subject.
 - An attend **must** reference exactly one school as its object.
 - A has age **must** reference exactly one thing as its subject.
 - A has age **must** have a value.

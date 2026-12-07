@@ -66,7 +66,7 @@ conclusions (`node --test testing/app/two-rulebooks.test.mjs`).
 
 ## For ontologists
 
-This is a small ontology (seven individuals, two classes, eleven properties) held as data in one rulebook. Every
+This is a small ontology (seven individuals, three classes, eleven properties) held as data in one rulebook. Every
 conclusion is computed by formulas over those rows, and the ontology itself is also written as OWL 2 by a tool, so
 that a reasoner you already trust can be asked the same questions. It is offered for review: this section says how it
 maps to OWL and RDF, how it reasons, how that was checked against HermiT, and where it stops.
@@ -82,7 +82,7 @@ they are at that moment (More, **Download as OWL**). It is OWL 2 DL and opens in
 | In the file | Is, in [`effortless-rulebook.json`](effortless-rulebook/effortless-rulebook.json) |
 |---|---|
 | `owl:NamedIndividual` | A row of `Things` with `Kind` `individual` (Marvin, Stan, South Park Elementary) |
-| `owl:Class` | A row of `Things` with `Kind` `class` (Person, School). Membership is a statement whose property is `isA`, written `rdf:type` |
+| `owl:Class` | A row of `Things` with `Kind` `class` (Person, School, Student). Membership is a statement whose property is `isA`, written `rdf:type` |
 | `owl:ObjectProperty`, `owl:DatatypeProperty` | A row of `Properties` (`PropertyKind`; a datatype property's `rdfs:range` is its `Datatype`, `xsd:integer` or `xsd:string`) |
 | A triple | A row of `Statements` that is in effect: `Subject`, `Property`, and `ObjectThing` or `ObjectValue` |
 | `owl:inverseOf` | A `PropertyAxioms` row of kind `inverse`, one each way (`isParentOf` and `isChildOf`) |
@@ -90,7 +90,7 @@ they are at that moment (More, **Download as OWL**). It is OWL 2 DL and opens in
 | `owl:TransitiveProperty` | `Properties.IsTransitive` (`isAncestorOf`) |
 | `rdfs:subPropertyOf` | A `PropertyAxioms` row of kind `subproperty` (`isParentOf` is a subproperty of `isAncestorOf`) |
 | `owl:propertyChainAxiom` | A `PropertyAxioms` row of kind `chain`: `isGrandparentOf` is `isParentOf` then `isParentOf` |
-| `rdfs:domain`, `rdfs:range` | `Properties.DomainClass` and `RangeClass` (`attends` goes from Person to School) |
+| `rdfs:domain`, `rdfs:range` | `Properties.DomainClass` and `RangeClass` (`attends` goes from Student to School) |
 | `owl:propertyDisjointWith` | A `PropertyAxioms` row of kind `disjoint` (`isParentOf` and `isSpouseOf`) |
 | A term's IRI | Her IRI when her own model defines the term, else this ontology's namespace plus the row's id (next heading) |
 | A link to another vocabulary | A row of `VocabularyLinks` (`isSpouseOf rdfs:subPropertyOf schema:spouse`) |
@@ -235,8 +235,12 @@ things were added, each marked as an addition wherever it shows, and each switch
 - **Subproperty** (`rdfs:subPropertyOf`), **Transitive** (`owl:TransitiveProperty`) and **Subclass**
   (`rdfs:subClassOf`: a class's broader class is `Things.SubClassOf`, and a member of the class is concluded to be a
   member of the broader one), as three more rule switches. Tab 1 lists them under her five, tagged as ours; with them
-  off the page is hers, screen for screen. Her seed has no class with a broader class, so Subclass concludes nothing
-  until a reader adds one (tabs 2 and 3, or an OWL file).
+  off the page is hers, screen for screen, but for the one swap below. Student is a kind of Person, so with Subclass
+  on, whoever the Domain and range rule makes a Student is a Person too.
+- **Student, where her Domain and range rule says Person.** Her rule concludes that whoever attends a school, or has a
+  grade level or a role, is a Person; here it concludes Student, a class of this rebuild's own beside Person and School,
+  and Person is only ever stated (owner, 2026-12-04: it tells the story better). Tab 1's footer says so, and the tests
+  that run her live page make the same swap in her script and her Turtle model before comparing.
 - **`isAncestorOf`**, transitive, with `isParentOf` a subproperty of it: a parent is an ancestor, and an ancestor of an
   ancestor is an ancestor, however many parents away. Her grandparent chain is untouched.
 - **The links to outside vocabularies** above.
@@ -272,8 +276,8 @@ things were added, each marked as an addition wherever it shows, and each switch
   individuals, and a rule application for each way an axiom could conclude one: the grounding is a hundred lines of
   code, the inference is formulas. It reads only the things, properties and axioms and decides nothing about which
   facts hold, and a test holds the committed rows to it.
-- **It does not scale, and is not meant to.** Seven individuals are 312 candidate facts and 717 rule applications; an
-  eighth adds 100 and 350. The count grows with the cube of the cast for each chain and each transitive property.
+- **It does not scale, and is not meant to.** Seven individuals are 319 candidate facts and 724 rule applications; an
+  eighth adds 101 and 351. The count grows with the cube of the cast for each chain and each transitive property.
   The rulebook file is 2 MB because the build bakes every computed value of every candidate into it (the answer key
   the conformance harness grades against); its stored rows are a quarter of that. This is a teaching ontology.
 - **One shared state.** Everyone using a running app sees and changes the same rows.
@@ -304,6 +308,7 @@ version in [`app/public/rulespeak/`](app/public/rulespeak/)), then the reasoner 
 | Admin | Every table of the rulebook as an editable grid: rules, properties and their wiring, wording, layouts, buttons, the cast, the engines themselves. Edits apply at once on every engine. Save keeps the rows as the next version, in the app's database. | `/admin.html` |
 | The concept form | The same ontology as ordinary tables: a table of individuals, a table per class, a table or a column per property, with each property's attributes beside it. Add a person, a class, a relationship or a column there and the page shows it. | `/concepts.html` |
 | OWL, both ways | The ontology as the OWL an ontologist opens (Turtle): classes, properties with their axioms, individuals, the facts in effect, and the links to schema.org, FOAF and RELATIONSHIP. **Download as OWL** writes it from the rows as they are; **Import OWL** takes a Turtle file in as unsaved changes, and refuses by name what the model cannot hold. | More, in the header; [`ontology/`](ontology/effortless-rulebook.ttl); the [namespace](https://effortlessapi.github.io/effortless-rulebooks/ns/southpark) |
+| LinkML, both ways | The rulebook as a [LinkML](https://linkml.io) schema: a class per table, an attribute per field, a link as a range, and each lookup, aggregation and formula carried exactly as the rulebook writes it (`erb:formula`), since LinkML has no word for them. **LinkML schema** and **LinkML data** download the two files from the rows as they are (the data is an instance of the schema that LinkML's own validator accepts); **Import LinkML data** reads a data file back as unsaved changes. Each form has its own: the ontology form, the concept form (a class per class of the ontology), and the model. | More, in the header; [`linkml/`](linkml/effortless-rulebook.linkml.yaml); the catalog's `rulebook-to-linkml` and `linkml-to-rulebook` |
 | Ask HermiT | The exported OWL, with the axioms of the rules that are switched on, read by the HermiT reasoner; what it entails is held against what the page concludes, fact for fact. | "Ask HermiT", beside Compare |
 | Excel | Export the current rows as a workbook with every rule as a live formula (about 30 s). Edit it in Excel and import it again (about 2 s): the edits arrive as unsaved changes. The concept form and the model export and import their own workbooks the same way. | More, in the header |
 | Rulebook editor | The platform's generated editor for tables, fields and formulas, in its own container. A second one opens the concept rulebook and a third the model's. More links to the editor of the form the tab acts on and starts it when it is not running, and a Save made there comes back into the app: the rulebook file's as version 1, the concept rulebook's as the next version. | More, in the header |
@@ -313,9 +318,9 @@ The tools list itself is the rulebook's `RulebookTools` table, and the engines a
 
 **Both forms of the rulebook have the same tools.** The ontology form (things, properties,
 statements) and the concept form (the same facts as tables) each have their own explainer,
-documentation in 16 languages, Excel export and import, rulebook editor and rulebook file,
+documentation in 16 languages, Excel and LinkML export and import, rulebook editor and rulebook file,
 and both compare the engines. A tool row says which form it is about (`RulebookTools.Form`):
-the header's More lists the tools of the form the tab acts on: its Excel, the ontology as OWL, its
+the header's More lists the tools of the form the tab acts on: its Excel, the ontology as OWL, its LinkML, its
 rulebook editor, the explainer, the documentation, the file and the versions. The build makes the concept
 rulebook's documentation and explainer from the concept rulebook file, with the same two
 generators, into `concept-rulebook/rulespeak/` and `concept-rulebook/explainer/`.
@@ -535,10 +540,10 @@ The same ontology has a **concept form**, the shape an ordinary rulebook has:
 | In the concept form | Is, in the ontology form |
 |---|---|
 | A row of `Things` | An individual |
-| A table with `Thing` and `IsAsserted` (`Person`, `School`) | A class; each row is a member, asserted by a fact or implied by a property's domain or range |
+| A table with `Thing` and `IsAsserted` (`Person`, `School`, `Student`) | A class; each row is a member, asserted by a fact or implied by a property's domain or range |
 | A table with `Subject` and `Object` (`isParentOf`, `attends`) | An object property with many values; each row is a fact in effect |
 | A table with `Subject` and `Value` (`hasAge`) | A datatype property with many values |
-| A column of a class's table (`Person.hasGradeLevel`) | A property with one current value, whose domain is that class |
+| A column of a class's table (`Student.hasGradeLevel`) | A property with one current value, whose domain is that class |
 | The table a `Subject` or an `Object` links to | The property's domain or range (`Things` for any thing) |
 | Its row of `ERBTables` (a table) or `ERBFields` (a column) | What the structure cannot say: the label, the page's wording, symmetric, and the inverse, chain and disjoint axioms. The two tables are the platform's Schema module (one row per table, one per field), with these attributes as further columns |
 
@@ -591,7 +596,7 @@ it is a row of `Firings`, and every pair the disjoint rule watches is a row of
 rows come from: the rulebook's own candidates are exactly what it produces for the seed
 cast (a test checks this), and the app calls it when a thing, a literal value, a property
 or an axiom is added or removed (after an edit to the file itself, `node tools/sync-candidates.mjs`
-does). An eighth name adds 100 candidate facts and 350 ways to conclude them; the count grows with
+does). An eighth name adds 101 candidate facts and 351 ways to conclude them; the count grows with
 the cube of the cast, once for the property chain and once for each transitive property.
 
 ## How the model works
@@ -601,17 +606,17 @@ the cube of the cast, once for the property chain and once for each transitive p
 | `Graphs` | 1 | Wording variables and totals, and the next numbers a write needs |
 | `Rules` | 8 | Inverse, Symmetric, Property chain, Domain and range, Disjoint, and the three this rebuild added (`IsAddition`): Subproperty, Transitive, Subclass; `IsEnabled` is the checkbox |
 | `FiringKinds` | 9 | How each rule names itself on a conclusion card |
-| `Things` | 9 | The individuals and classes; a new name becomes a row here |
+| `Things` | 10 | The individuals and classes; a new name becomes a row here |
 | `Portraits`, `PortraitAliases` | 13, 32 | Her Fandom portraits and the names each answers to |
 | `Properties`, `PropertyAxioms` | 11, 5 | Her ten properties and `isAncestorOf`, and the axioms between them (inverse, subproperty, chain, disjoint) that the rules read |
 | `Vocabularies`, `VocabularyLinks` | 4, 17 | The outside vocabularies, and which term IS or is linked to which of theirs |
-| `Statements` | 312 | Every fact the page can state or conclude about the cast; `IsStated` is the checkbox |
-| `Firings` | 717 | Every way a rule could conclude a fact, and the round it fires in; the first one in her reasoner's order is the card shown |
+| `Statements` | 319 | Every fact the page can state or conclude about the cast; `IsStated` is the checkbox |
+| `Firings` | 724 | Every way a rule could conclude a fact, and the round it fires in; the first one in her reasoner's order is the card shown |
 | `DisjointChecks` | 42 | Every pair the disjoint rule watches |
 | `Scenarios`, `ScenarioFactChanges`, `ScenarioRuleSettings` | 7, 6, 16 | Her seven buttons |
-| `NodeLayouts`, `LayoutSlots` | 26, 8 | Where the graph draws each node |
+| `NodeLayouts`, `LayoutSlots` | 28, 8 | Where the graph draws each node |
 | `PageTexts` | about 320 | Every string on the page and in the admin |
-| `Engines`, `RulebookTools` | 3, 25 | The engine switcher and each form's tools |
+| `Engines`, `RulebookTools` | 3, 28 | The engine switcher and each form's tools |
 
 The seed data is her page's starting state: the ten teaching facts on, every rule off. A
 value the page keeps one of per person (grade, role) is current when it was switched on
@@ -649,6 +654,8 @@ domain and range), and wiring that fed an earlier stratum gave a wrong answer in
 - **A link to a class.** Her page lets a class name (Person) be typed as an ordinary name.
   Here that fact is stored and shown (and written to the OWL file, where a class used as an
   individual is a pun), but no rule concludes anything from it; her page and HermiT do.
+- **Student, not Person, from the Domain and range rule.** Her rule concludes Person; this one concludes Student, a
+  kind of Person, and Person is stated (see [What this rebuild added](#what-this-rebuild-added-to-her-ontology)).
 - **Three more rules, one more property, and links to other vocabularies**, each marked as an
   addition and switched off until a reader turns it on (see
   [What this rebuild added](#what-this-rebuild-added-to-her-ontology)).

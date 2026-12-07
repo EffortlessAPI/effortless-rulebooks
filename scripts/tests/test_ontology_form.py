@@ -185,9 +185,11 @@ class SouthParkItself(unittest.TestCase):
 
     def test_her_ontology_becomes_concept_tables(self):
         c = self.concepts
-        self.assertEqual([r["PersonId"] for r in c["Person"]["data"]], ["Stan"])
-        self.assertEqual(c["Person"]["data"][0]["hasGradeLevel"], 4)
-        self.assertEqual(c["Person"]["data"][0]["hasRole"], "Student")
+        self.assertEqual([(r["PersonId"], r["IsAsserted"]) for r in c["Person"]["data"]], [("Stan", True)])
+        # The domain of hasGradeLevel and hasRole is Student (the rebuild's swap: her page's is Person, 2026-12-04), so
+        # their columns are the Student table's, and Stan is a row of it by them, never stated to be one.
+        self.assertEqual([(r["StudentId"], r["IsAsserted"], r["hasGradeLevel"], r["hasRole"]) for r in c["Student"]["data"]],
+                         [("Stan", False, 4, "Student")])
         self.assertEqual([(r["SchoolId"], r["IsAsserted"]) for r in c["School"]["data"]],
                          [("SouthParkElementary", False)])
         self.assertEqual([(r["Subject"], r["Object"]) for r in c["isParentOf"]["data"]],
@@ -195,7 +197,7 @@ class SouthParkItself(unittest.TestCase):
         self.assertEqual(c["hasAge"]["data"][0]["Value"], 10)
         # The concept rulebook holds concepts: none of the model's or the page's tables.
         tables = [k for k, v in c.items() if of.is_table(v)]
-        self.assertEqual(tables, ["__meta__", "Things", "Person", "School", "isParentOf", "isChildOf",
+        self.assertEqual(tables, ["__meta__", "Things", "Person", "School", "Student", "isParentOf", "isChildOf",
                                   "isSpouseOf", "isFriendOf", "attends", "hasAge", "isGrandparentOf",
                                   "isAncestorOf", "Portraits", "ERBTables", "ERBFields"])
         # Her ontology's links to outside vocabularies are not concepts.
@@ -205,7 +207,7 @@ class SouthParkItself(unittest.TestCase):
     def test_the_structure_says_what_it_can(self):
         c = self.concepts
         attends = {f["name"]: f.get("RelatedTo") for f in c["attends"]["schema"]}
-        self.assertEqual((attends["Subject"], attends["Object"]), ("Person", "School"))   # domain, range
+        self.assertEqual((attends["Subject"], attends["Object"]), ("Student", "School"))   # domain, range
         parent = {f["name"]: f.get("RelatedTo") for f in c["isParentOf"]["schema"]}
         self.assertEqual((parent["Subject"], parent["Object"]), ("Things", "Things"))     # neither
         value = next(f for f in c["hasAge"]["schema"] if f["name"] == "Value")
@@ -216,7 +218,7 @@ class SouthParkItself(unittest.TestCase):
                          ("class", "relationship", "values", "individuals"))
         grade = next(p for p in described["properties"] if p["id"] == "hasGradeLevel")
         self.assertEqual((grade["home"], grade["table"], grade["single"], grade["domain"], grade["datatype"]),
-                         ("column", "Person", True, "Person", "integer"))
+                         ("column", "Student", True, "Student", "integer"))
         # So no attribute column says it again: what a property is, is not a cell.
         for name in ("ERBTables", "ERBFields"):
             names = {f["name"] for f in c[name]["schema"]}
@@ -238,8 +240,8 @@ class SouthParkItself(unittest.TestCase):
                          ("isAncestorOf", None))
         self.assertEqual((tables["Person"]["Label"], tables["Person"]["SortOrder"]), ("Person", 8))
         fields = {r["ERBFieldId"]: r for r in c["ERBFields"]["data"]}
-        self.assertEqual([k for k, r in fields.items() if r["Label"]], ["Person.hasGradeLevel", "Person.hasRole"])
-        self.assertEqual(fields["Person.hasGradeLevel"]["CurrentValueWording"], "grade level")
+        self.assertEqual([k for k, r in fields.items() if r["Label"]], ["Student.hasGradeLevel", "Student.hasRole"])
+        self.assertEqual(fields["Student.hasGradeLevel"]["CurrentValueWording"], "grade level")
         # The one thing __meta__ says is which form this is, as a string.
         marker = [r for r in c["__meta__"]["data"] if r["MetaKey"] == of.FORM_META_KEY]
         self.assertEqual([(r["ValueType"], r["StringValue"], r["JsonValue"]) for r in marker],
@@ -350,7 +352,7 @@ class EditsInTheConceptRulebookAreChangesOfTheOntology(unittest.TestCase):
             {"op": "insert", "table": "Person", "values": {"Thing": "Butters"}},
             {"op": "insert", "table": "isFriendOf", "values": {"Subject": "Butters", "Object": "Stan"}})
         butters = stored(after["Things"])["Butters"]
-        self.assertEqual((butters["Kind"], butters["SortOrder"]), ("individual", 10))   # after the 9 there
+        self.assertEqual((butters["Kind"], butters["SortOrder"]), ("individual", 11))   # after the 10 there
         friend = stored(after["Statements"])["Butters|isFriendOf|Stan"]
         self.assertEqual((friend["Subject"], friend["Property"], friend["ObjectThing"], friend["ObjectValue"]),
                          ("Butters", "isFriendOf", "Stan", None))
@@ -371,7 +373,7 @@ class EditsInTheConceptRulebookAreChangesOfTheOntology(unittest.TestCase):
         self.assertEqual(row["SortOrder"][1], self.listed)
 
     def test_a_cell_changed_replaces_the_one_current_value(self):
-        d = self.changed({"op": "patch", "table": "Person", "key": "Stan", "values": {"hasGradeLevel": 5}})
+        d = self.changed({"op": "patch", "table": "Student", "key": "Stan", "values": {"hasGradeLevel": 5}})
         self.assertEqual(sorted(d["Statements"]["~"]), ["Stan|hasGradeLevel|4", "Stan|hasGradeLevel|5"])
         self.assertEqual(d["Statements"]["~"]["Stan|hasGradeLevel|4"], {"IsStated": (True, False)})
         self.assertEqual(d["Statements"]["~"]["Stan|hasGradeLevel|5"]["IsStated"], (False, True))
@@ -507,12 +509,12 @@ class EditsInTheConceptRulebookAreChangesOfTheOntology(unittest.TestCase):
                "neither a class nor a property")
         broken(lambda c: c["isParentOf"]["data"].append({"isParentOfId": "x", "Subject": "Nobody", "Object": "Stan"}),
                "'Nobody', which is not in Things")
-        broken(lambda c: c["Person"]["schema"].append({"name": "Twice", "type": "calculated", "datatype": "integer",
+        broken(lambda c: c["Student"]["schema"].append({"name": "Twice", "type": "calculated", "datatype": "integer",
                                                         "formula": "={{hasGradeLevel}} * 2"}),
                "no place for a formula")
         broken(lambda c: c["ERBTables"]["schema"].append({"name": "IsFunctional", "type": "raw", "datatype": "boolean"}),
                "the model has no IsFunctional")
-        broken(lambda c: c["ERBTables"]["data"][3].update(InverseOf="isSiblingOf"),
+        broken(lambda c: next(r for r in c["ERBTables"]["data"] if r["ERBTableId"] == "isParentOf").update(InverseOf="isSiblingOf"),
                "'isSiblingOf', which is not a property")
         broken(lambda c: c["ERBFields"]["schema"].pop(), "ERBFields lacks DisjointWith")
         with self.assertRaisesRegex(of.OntologyFormError, "IsInEffect"):

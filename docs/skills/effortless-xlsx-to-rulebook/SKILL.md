@@ -6,21 +6,11 @@
 ---
 name: effortless-xlsx-to-rulebook
 description: >
-  Use when authoring or converting an Excel/Google Sheets spreadsheet into an
-  effortless-rulebook.json — either by hand (LLM-direct authoring from a sheet
-  the user describes or pastes) or via the `xlsx-to-rulebook` transpiler.
-  Triggers: "convert this spreadsheet to a rulebook", "turn this Excel sheet
-  into a rulebook", "this used to be a spreadsheet", "port this Google Sheet",
-  "xlsx-to-rulebook", "why doesn't this formula work in the rulebook", a
-  formula that worked in Excel/Sheets failing at `effortless build` time,
-  any INDEX/MATCH/VLOOKUP-shaped formula being carried over from a sheet, or
-  a column whose cells hold a comma/semicolon-delimited list, a JSON
-  blob/object, or any other collapsed sub-graph that should decompose into
-  first-class rows/tables.
-
-  **Scope (load gate):** Effortless projects only — project root must contain
-  `effortless.json` AND a CLAUDE.md identifying the project as ERB
-  methodology. Do NOT load otherwise.
+  Convert an Excel / Google Sheets spreadsheet into a rulebook — by hand or via
+  xlsx-to-rulebook. Triggers: "convert this spreadsheet to a rulebook", "this used to be
+  a spreadsheet", INDEX/MATCH/VLOOKUP formulas carried over, a sheet formula failing at
+  `effortless build`, delimited-list or JSON-blob columns that should become
+  rows/tables. ERB projects only.
 audience: customer
 ---
 
@@ -33,6 +23,10 @@ similarity is a feature: most spreadsheet logic ports over almost verbatim.
 But the resemblance stops at the substrate boundary, and the gaps are exactly
 where a straight copy-paste from a real spreadsheet breaks. This skill is the
 gap list — know these before porting a sheet, not after a failed build.
+
+Multiple-choice formulas are not a gap: nested `IF`, `IFS`, `SWITCH` and
+`CHOOSE` port as they are, and SQL's `CASE WHEN … END` is accepted too (all
+equals; see `effortless-schema`, "Multiple choice").
 
 ## The gap that will actually bite you: 1 hop only
 
@@ -91,8 +85,8 @@ with `"alice@x.com; bob@x.com"`, a `Metadata` column holding a hand-typed
 JSON blob (`{"color":"red","priority":2}`), or a consistently-shaped
 mini-record packed into a delimited string. Excel has no opinion on this —
 it's just text in a cell. A rulebook does: **SDLAF has no "opaque blob"
-primitive.** Schema, Data, Lookups, Aggregations, and Formulas are the whole
-vocabulary, and every one of them presupposes the thing being modeled is
+primitive.** Schema, Data, Lookups, Aggregations, and side-effect-free Functions
+(what a spreadsheet calls formulas) are the whole vocabulary, and every one of them presupposes the thing being modeled is
 already a named field or a named table — not a string a downstream reader
 has to re-parse to find the facts hiding inside it. See `effortless-cmcc` for
 why: an unparsed delimited list or embedded JSON blob is exactly the kind of

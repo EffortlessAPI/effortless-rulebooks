@@ -13,10 +13,14 @@
 // leaves school, Show Stan's details, Clear the graph, and the two facts her page
 // suggests trying). Each runs under all 32 combinations of the five rule switches.
 //
-// The database is the project's own dev database; the seed state is restored at
-// the end. Usage: node testing/her-app/compare-with-her-app.mjs
+// Her page is run with this rebuild's one swap made in her script (withStudentDomain in
+// lib.mjs): her Domain and range rule concludes Person, this rebuild's concludes Student.
+//
+// The database is the project's own dev database (DATABASE_URL names another); the seed
+// state is restored at the end. Usage: node testing/her-app/compare-with-her-app.mjs
 import vm from 'node:vm';
 import { execFileSync } from 'node:child_process';
+import { withStudentDomain } from './lib.mjs';
 
 const APP_URL = 'https://southpark-ontology-explainer.jessica-tali-7056.chatgpt.site/';
 const DB = process.env.DATABASE_URL || 'erb_talismans_southpark_ontology';
@@ -24,7 +28,7 @@ const DB = process.env.DATABASE_URL || 'erb_talismans_southpark_ontology';
 // ------------------------------------------------------------------ her page
 const res = await fetch(APP_URL);
 if (!res.ok) throw new Error(`Could not download her page: ${APP_URL} answered ${res.status}`);
-const html = await res.text();
+const html = withStudentDomain(await res.text());   // this rebuild's one swap, on our side (lib.mjs)
 function slice(startMarker, endMarker) {
   const a = html.indexOf(startMarker), b = html.indexOf(endMarker, a);
   if (a < 0 || b < 0) throw new Error(`Her page changed: cannot find "${startMarker}" ... "${endMarker}"`);

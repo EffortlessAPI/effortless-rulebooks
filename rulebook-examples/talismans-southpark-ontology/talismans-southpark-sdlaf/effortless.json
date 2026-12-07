@@ -1,7 +1,7 @@
 {
   "SSoTmeProjectId": "f6855aac-a5b9-463c-9f86-6fbbb4dfe256",
   "Name": "talismans-southpark-sdlaf",
-  "Description": "The South Park ontology as Schema, Data, Lookups, Aggregations and Formulas: her facts are rows and columns of the tables they are about, and each of her five rules is a field.",
+  "Description": "The South Park ontology as Schema, Data, Lookups, Aggregations and side-effect-free Functions: her facts are rows and columns of the tables they are about, and each of her five rules is a field.",
   "ProjectSettings": [
     {
       "Name": "erbDateDiff",
@@ -103,8 +103,8 @@
       "RelativePath": "/rulespeak",
       "CommandLine": "rulebook-to-rulespeak -i ../effortless-rulebook/talismans-southpark-sdlaf-rulebook.json",
       "IsDisabled": false,
-      "LastVersionUsed": "v2026.12.02.0630",
-      "LastUrl": "https://effortless-rulebook-to-rulespeak-v2026-12-02-0630-cmvbd4phczmeg.7pktzg2z971j0.cpln.app",
+      "LastVersionUsed": "v2026.12.04.1414",
+      "LastUrl": "https://effortless-rulebook-to-rulespeak-v2026-12-04-1414-cmvbd4phczmeg.7pktzg2z971j0.cpln.app",
       "Description": "Plain-language documentation of every rule."
     },
     {
@@ -113,8 +113,8 @@
       "RelativePath": "/explainer",
       "CommandLine": "rulebook-to-explainer-dag -i ../effortless-rulebook/talismans-southpark-sdlaf-rulebook.json",
       "IsDisabled": false,
-      "LastVersionUsed": "v2026.11.27.1439",
-      "LastUrl": "https://effortless-rulebook-to-explainer-v2026-11-27-1439-cmvbd4phczmeg.7pktzg2z971j0.cpln.app",
+      "LastVersionUsed": "v2026.12.04.1408",
+      "LastUrl": "https://effortless-rulebook-to-explainer-v2026-12-04-1408-cmvbd4phczmeg.7pktzg2z971j0.cpln.app",
       "Description": "The explainer: every derived value, its rule and the values it came from."
     },
     {
@@ -126,6 +126,15 @@
       "LastVersionUsed": "v2026.12.03.2334",
       "LastUrl": "https://effortless-rulebook-to-ontology-v2026-12-03-2334-cmvbd4phczmeg.7pktzg2z971j0.cpln.app",
       "Description": "The town model as an ontology: its concept and ontology forms, OWL 2 RL in Turtle, SHACL shapes, and the tool's own runtime (runtime/) the app reads the town with."
+    },
+    {
+      "IsSSoTTranspiler": false,
+      "Name": "rulebooktolinkml",
+      "RelativePath": "/linkml",
+      "CommandLine": "rulebook-to-linkml -i ../effortless-rulebook/talismans-southpark-sdlaf-rulebook.json -p data=none",
+      "IsDisabled": false,
+      "LastVersionUsed": "v2026.12.06.2304",
+      "Description": "The town model as a LinkML schema (linkml/talismans-southpark-sdlaf-rulebook.linkml.yaml): a class per table, every lookup, aggregation and formula carried as it is written (erb:formula). The schema alone."
     }
   ],
   "ShowHidden": false,

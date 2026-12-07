@@ -195,7 +195,9 @@ window.RulebookAdmin = (function () {
   //   quiet(): true while the page must not be reloaded under the reader (a drag, an open dialog).
   // Returns { ready, engine(), defaultId(), T, say, refresh(), timing(ms) }; ready resolves once
   // the words, the engines and the state have come.
-  const FORM_JOBS = { ontology: ['export', 'import'], concept: ['concept-export', 'concept-import'], sdlaf: ['model-export', 'model-import'] };
+  // Each form's jobs: Excel out and in, LinkML out and in.
+  const FORM_JOBS = Object.fromEntries(Object.entries({ ontology: '', concept: 'concept-', sdlaf: 'model-' })
+    .map(([form, jobs]) => [form, ['export', 'import', 'linkml-export', 'linkml-import'].map((job) => jobs + job)]));
   const FORM_NAME = { ontology: 'form-switch-ontology', concept: 'form-switch-concepts', sdlaf: 'form-switch-sdlaf' };
   // What this reader last saw on each tab (the rows' revision and the file's version), for the
   // session: a tab whose rows changed since is marked.
@@ -260,6 +262,11 @@ window.RulebookAdmin = (function () {
                   <button type="button" id="owl-download" data-kind="download" data-h="owl-download"></button>
                   <label class="buttonish" id="owl-import-label" data-kind="upload"><span data-h="owl-import"></span><input type="file" id="owl-import" accept=".ttl,.owl,.n3,text/turtle" hidden></label>
                 </div>`}
+                <div class="pop-actions" id="linkml-menu">
+                  <button type="button" id="linkml-schema" data-kind="download"></button>
+                  <button type="button" id="linkml-data" data-kind="download"></button>
+                  <label class="buttonish" id="linkml-import-label" data-kind="upload"><span id="linkml-import-text"></span><input type="file" id="linkml-import" accept=".json,.yaml,.yml" hidden></label>
+                </div>
               </section>
               <ul class="tool-list" id="tools"></ul>
               <div class="pop-actions" id="form-actions">${
@@ -467,9 +474,24 @@ window.RulebookAdmin = (function () {
       });
     }
 
-    // Excel, both ways, for this form; and the form's own actions (rebuild, take the concept file in).
-    const [exportKind, importKind] = FORM_JOBS[form];
+    // Excel and LinkML, both ways, for this form; and the form's own actions (rebuild, take the concept file in).
+    const [exportKind, importKind, linkmlExportKind, linkmlImportKind] = FORM_JOBS[form];
+    // LinkML out is one job with two files (the schema, the data): the button pressed is the one that shows the
+    // job running and whose file is downloaded when it is done.
+    let linkmlWanted = 'schema';
+    const linkmlButton = (which) => ({ control: `linkml-${which}`, text: `linkml-${which}`, label: `linkml-${which}` });
     const JOBS = {
+      [linkmlExportKind]: {
+        ...linkmlButton('schema'), running: 'linkml-export-running',
+        render(job) { for (const which of ['schema', 'data']) { $(`linkml-${which}`).disabled = job.running; if (which !== linkmlWanted || !job.running) $(`linkml-${which}`).textContent = T(`linkml-${which}`); } },
+        async done(job) { say(T('linkml-exported', { file: job.result.files[linkmlWanted] })); location.href = `/api/admin/jobs/${linkmlExportKind}/download?file=${linkmlWanted}`; },
+        failed: (job) => job.error,
+      },
+      [linkmlImportKind]: {
+        control: 'linkml-import', text: 'linkml-import-text', label: 'linkml-import', running: 'linkml-import-running',
+        async done(job) { await again(); say(job.result.message); },
+        failed: (job) => job.error,
+      },
       [exportKind]: {
         control: 'export', text: 'export', label: 'admin-export', running: 'admin-export-running',
         async done(job) { say(T('admin-exported', { file: job.result.file })); location.href = `/api/admin/jobs/${exportKind}/download`; },
@@ -503,6 +525,22 @@ window.RulebookAdmin = (function () {
       e.target.value = '';
       $('more-menu').open = false;
       jobsHere.start(importKind, body);
+    });
+    for (const which of ['schema', 'data']) {
+      $(`linkml-${which}`).addEventListener('click', () => {
+        $('more-menu').open = false;
+        linkmlWanted = which;
+        Object.assign(JOBS[linkmlExportKind], linkmlButton(which));
+        jobsHere.start(linkmlExportKind);
+      });
+    }
+    $('linkml-import').addEventListener('change', async (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const body = await file.arrayBuffer();
+      e.target.value = '';
+      $('more-menu').open = false;
+      jobsHere.start(`${linkmlImportKind}?name=${encodeURIComponent(file.name)}`, body);
     });
     if (form === 'ontology') $('rebuild').addEventListener('click', () => { $('more-menu').open = false; jobsHere.start('rebuild'); });
     for (const [id, url] of [['load-file', '/api/concepts/load-file'], ['write-file', '/api/concepts/write-file']]) {
@@ -552,6 +590,7 @@ window.RulebookAdmin = (function () {
       // News made while this page was loading (the load itself took a file in) is said now.
       told = f.news?.id ?? 0;
       if (f.news && f.news.at >= performance.timeOrigin) say(f.news.message, f.news.bad);
+      $('linkml-menu').title = T('linkml-heading', { form: T(FORM_NAME[form]) });
       for (const kind of Object.keys(JOBS)) await jobsHere.watch(kind, false);
       return { texts, engine: engineId, defaultId };
     })();

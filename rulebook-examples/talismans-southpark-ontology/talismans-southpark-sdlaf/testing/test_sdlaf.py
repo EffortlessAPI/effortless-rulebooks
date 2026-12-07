@@ -1,9 +1,11 @@
 #!/usr/bin/env python3
 """The South Park ontology in SDLAF: what its views must answer.
 
-Her page's ten built-in facts with her five rules switched on give ten stated facts and eight
-conclusions (three child links, a mirrored marriage and friendship, two grandparents, and
-South Park Elementary as a School), and no contradiction. Each rule is then switched, and her
+Her page's ten built-in facts with her five rules switched on give ten stated facts and nine
+conclusions (three child links, a mirrored marriage and friendship, two grandparents, Stan as a
+Student and South Park Elementary as a School), and no contradiction. (Her page concludes eight:
+its Domain and range rule concludes Person, which Stan is stated to be. This rebuild's concludes
+Student, a class of its own and a kind of Person, and Person is only stated: owner, 2026-12-04.) Each rule is then switched, and her
 kinds of change are made (a new current value, a fact stated from the other end, a fact that
 contradicts the disjoint rule), each inside a transaction that is rolled back. The two rules
 this rebuild added (Subproperty, Transitive) conclude five ancestors more, and are tested the
@@ -92,8 +94,8 @@ class AsHerPageStates(unittest.TestCase):
         for v in views:
             sql(f"select * from {v}")
 
-    def test_ten_stated_facts_and_eight_conclusions(self):
-        self.assertEqual(sql(f"{HER_FIVE_ON}; {SUMMARY}"), [["10 stated facts, 8 conclusions, 0 contradictions", "t"]])
+    def test_ten_stated_facts_and_nine_conclusions(self):
+        self.assertEqual(sql(f"{HER_FIVE_ON}; {SUMMARY}"), [["10 stated facts, 9 conclusions, 0 contradictions", "t"]])
 
     def test_each_conclusion(self):
         self.assertEqual(sql(f"{HER_FIVE_ON}; select child_of_sentence from vw_parenthoods where child_of_is_concluded order by 1"),
@@ -106,6 +108,9 @@ class AsHerPageStates(unittest.TestCase):
         self.assertEqual(sql(f"{HER_FIVE_ON}; select individual_id, coalesce(is_person::text, ''), coalesce(is_school::text, ''), "
                              f"coalesce(is_school_concluded::text, '') from vw_individuals where is_person or is_school order by 1"),
                          [["SouthParkElementary", "", "true", "true"], ["Stan", "true", "", ""]])
+        # Stan attends a school and has a grade and a role: the Domain and range rule concludes he is a Student.
+        self.assertEqual(sql(f"{HER_FIVE_ON}; select individual_id, coalesce(is_student_concluded::text, ''), coalesce(is_person_concluded::text, '') "
+                             f"from vw_individuals where is_student order by 1"), [["Stan", "true", ""]])
 
     def test_stans_columns(self):
         self.assertEqual(sql("select age, school_count, grade_level, role, classes from vw_individuals where individual_id = 'Stan'"),
@@ -121,8 +126,8 @@ class AsHerPageStates(unittest.TestCase):
         self.assertEqual(rows, [
             ["Marvin", "1", "0", "2", "0", "3", "0", "0", "0"],
             ["Randy", "2", "1", "0", "0", "2", "1", "1", "0"],
-            ["Sharon", "0", "0", "0", "0", "0", "0", "1", "0"],
             ["Stan", "0", "1", "0", "1", "0", "2", "0", "1"],
+            ["Sharon", "0", "0", "0", "0", "0", "0", "1", "0"],
             ["Shelly", "0", "1", "0", "1", "0", "2", "0", "0"],
             ["Kyle", "0", "0", "0", "0", "0", "0", "0", "1"],
             ["SouthParkElementary", "0", "0", "0", "0", "0", "0", "0", "0"],
@@ -140,9 +145,9 @@ class TheRuleSwitches(unittest.TestCase):
                          "10 stated facts, 0 conclusions, 0 contradictions")
 
     def test_each_rule_takes_its_own_conclusions_with_it(self):
-        self.assertEqual(self.switched(inverse_is_on=False), "10 stated facts, 5 conclusions, 0 contradictions")
-        self.assertEqual(self.switched(symmetric_is_on=False), "10 stated facts, 6 conclusions, 0 contradictions")
-        self.assertEqual(self.switched(chain_is_on=False), "10 stated facts, 6 conclusions, 0 contradictions")
+        self.assertEqual(self.switched(inverse_is_on=False), "10 stated facts, 6 conclusions, 0 contradictions")
+        self.assertEqual(self.switched(symmetric_is_on=False), "10 stated facts, 7 conclusions, 0 contradictions")
+        self.assertEqual(self.switched(chain_is_on=False), "10 stated facts, 7 conclusions, 0 contradictions")
         self.assertEqual(self.switched(domain_range_is_on=False), "10 stated facts, 7 conclusions, 0 contradictions")
 
     def test_the_parenthood_is_there_whatever_the_rule_says_and_the_parent_count_follows_the_rule(self):
@@ -160,7 +165,7 @@ class TheRuleSwitches(unittest.TestCase):
                       "where parenthood_id = 'Randy|isParentOf|Stan'")
         held = "select coalesce(parent_of_holds::text, ''), coalesce(parent_of_is_concluded::text, '') from vw_parenthoods where parenthood_id = 'Randy|isParentOf|Stan'"
         self.assertEqual(sql(f"{HER_FIVE_ON}; {from_child}; {held}"), [["true", "true"]])
-        self.assertEqual(sql(f"{HER_FIVE_ON}; {from_child}; {SUMMARY}")[0][0], "10 stated facts, 8 conclusions, 0 contradictions")
+        self.assertEqual(sql(f"{HER_FIVE_ON}; {from_child}; {SUMMARY}")[0][0], "10 stated facts, 9 conclusions, 0 contradictions")
         self.assertEqual(sql(f"{HER_FIVE_ON}; {from_child}; update reasoning set inverse_is_on = false; {held}"), [["", ""]])
         self.assertEqual(sql(f"{HER_FIVE_ON}; {from_child}; update reasoning set inverse_is_on = false; "
                              f"select name from vw_grandparenthoods where is_concluded"), [["Marvin is grandparent of Shelly"]])
@@ -180,8 +185,8 @@ class TheAddedRules(unittest.TestCase):
     """Subproperty (a parent is an ancestor) and Transitive (an ancestor of an ancestor is an ancestor):
     the two rules this rebuild added, as her ontology concludes them."""
 
-    def test_all_seven_rules_conclude_thirteen(self):
-        self.assertEqual(sql(f"{ALL_ON}; {SUMMARY}"), [["10 stated facts, 13 conclusions, 0 contradictions", "t"]])
+    def test_all_seven_rules_conclude_fourteen(self):
+        self.assertEqual(sql(f"{ALL_ON}; {SUMMARY}"), [["10 stated facts, 14 conclusions, 0 contradictions", "t"]])
         self.assertEqual(sql(f"{ALL_ON}; {ANCESTORS}"), [["Marvin is ancestor of Randy"], ["Marvin is ancestor of Shelly"], ["Marvin is ancestor of Stan"],
                                                            ["Randy is ancestor of Shelly"], ["Randy is ancestor of Stan"]])
         self.assertEqual(sql(f"{ALL_ON}; select count_of_ancestors_from_parenthoods, count_of_ancestors_through_others, count_of_pending_ancestries, is_complete from vw_reasoning"),
@@ -197,6 +202,23 @@ class TheAddedRules(unittest.TestCase):
         self.assertEqual(sql(f"update reasoning set transitive_is_on = true; {stated}; select name from vw_ancestries where is_concluded_through_others"),
                          [["Kyle is ancestor of Stan"]])
         self.assertEqual(sql(f"{stated}; select name from vw_ancestries where is_concluded"), [], "and with the rule off, a stated ancestor concludes nothing")
+
+    def test_a_student_is_a_person_by_the_subclass_rule(self):
+        # Subclass (this rebuild's addition): a Student is a kind of Person. Shelly attends the school: the Domain and
+        # range rule concludes she is a Student, and the Subclass rule that she is a Person. Stan is stated a Person,
+        # so of him only Student is a conclusion.
+        shelly = ("insert into enrollments (enrollment_id, reasoning, student, school) "
+                  "values ('Shelly|attends|SouthParkElementary', 'south-park', 'Shelly', 'SouthParkElementary')")
+        who = ("select individual_id, coalesce(is_student_concluded::text, ''), coalesce(is_person_concluded::text, '') "
+               "from vw_individuals where is_student order by 1")
+        self.assertEqual(sql(f"update reasoning set domain_range_is_on = true; {shelly}; {who}"), [["Shelly", "true", ""], ["Stan", "true", ""]])
+        self.assertEqual(sql(f"update reasoning set domain_range_is_on = true, subclass_is_on = true; {shelly}; {who}"),
+                         [["Shelly", "true", "true"], ["Stan", "true", ""]])
+        self.assertEqual(sql(f"update reasoning set domain_range_is_on = true, subclass_is_on = true; {shelly}; {SUMMARY}")[0][0],
+                         "11 stated facts, 4 conclusions, 0 contradictions")
+        # A Student stated outright is a Person by the same rule, with the Domain and range rule off.
+        self.assertEqual(sql("update reasoning set subclass_is_on = true; update individuals set is_asserted_student = true where individual_id = 'Kyle'; "
+                             "select coalesce(is_person_concluded::text, '') from vw_individuals where individual_id = 'Kyle'"), [["true"]])
 
     def test_a_parent_known_only_from_the_childs_end_waits_for_the_inverse_rule(self):
         from_child = ("update parenthoods set is_stated_as_parent_of = false, is_stated_as_child_of = true "
@@ -234,7 +256,7 @@ class HerChanges(unittest.TestCase):
         self.assertEqual(sql(f"{add}; select grade_level from vw_individuals where individual_id = 'Stan'"), [["5"]])
         self.assertEqual(sql(f"{add}; select name, is_current from vw_grade_level_records order by stated_seq"),
                          [["Stan has grade level 4", "f"], ["Stan has grade level 5", "t"]])
-        self.assertEqual(sql(f"{HER_FIVE_ON}; {add}; {SUMMARY}")[0][0], "10 stated facts, 8 conclusions, 0 contradictions")
+        self.assertEqual(sql(f"{HER_FIVE_ON}; {add}; {SUMMARY}")[0][0], "10 stated facts, 9 conclusions, 0 contradictions")
         # As on her page: switching the latest one off does not bring the earlier one back.
         self.assertEqual(sql(f"{add}; update grade_level_records set is_on = false where stated_seq = 11; "
                              f"select coalesce(grade_level::text, ''), coalesce(has_grade_level::text, '') from vw_individuals where individual_id = 'Stan'"),
@@ -250,7 +272,7 @@ class HerChanges(unittest.TestCase):
     def test_a_parent_who_is_also_the_spouse_is_a_contradiction(self):
         wed = ("insert into marriages (marriage_id, reasoning, partner_a, partner_b) "
                "values ('Stan|isSpouseOf|Randy', 'south-park', 'Stan', 'Randy')")
-        self.assertEqual(sql(f"{HER_FIVE_ON}; {wed}; {SUMMARY}"), [["11 stated facts, 9 conclusions, 1 contradictions", "f"]])
+        self.assertEqual(sql(f"{HER_FIVE_ON}; {wed}; {SUMMARY}"), [["11 stated facts, 10 conclusions, 1 contradictions", "f"]])
         self.assertEqual(sql(f"{HER_FIVE_ON}; {wed}; select name from vw_parenthoods where is_contradiction"),
                          [["Randy is parent of Stan"]])
         # Stated Stan -> Randy: Randy is Stan's spouse only when the symmetric rule mirrors it.

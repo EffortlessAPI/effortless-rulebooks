@@ -6,13 +6,10 @@
 ---
 name: effortless-workflow
 description: >
-  Use when making changes to an ERB project — modifying effortless-rulebook.json
-  directly, editing via Airtable when connected, or running effortless build.
-  `effortless-rulebook.json` is the hub/SSoT; Airtable, LLM-direct edits, and
-  reverse-sync are peer input spokes. Covers the input-spoke options and permission
-  checkpoints.
-
-  **Scope (load gate):** Effortless projects only — project root must contain `effortless.json` AND a CLAUDE.md identifying the project as ERB methodology. Do NOT load otherwise.
+  Making changes to an ERB project — editing effortless-rulebook.json directly (with
+  permission), via Airtable if connected, or reverse-sync, then `effortless build`. The
+  input-spoke options, permission checkpoints, and the NO MIGRATIONS rule. ERB projects
+  only.
 audience: customer
 ---
 
@@ -35,7 +32,7 @@ So for local-dev schema, RLS, calculated fields, or seed data, the path that sur
 1. **Edit `effortless-rulebook.json` directly** (with permission) → `effortless build`. Often the simplest path — the rulebook is JSON and edits are surgical.
 2. **Edit via Airtable** (when the project is Airtable-connected) → `effortless build` pulls Airtable into the rulebook, then regenerates downstream.
 3. **Edit the rulebook directly, then reverse-sync to Airtable** so the human-friendly editing surface stays in step → `effortless build -id` from `push-to-airtable/`, then normal `effortless build` from root.
-4. **Add a customization** — for substrate-specific SQL the rulebook's field model can't express (auth tenants, JWT helpers, role GRANTs, indexes). Prefer an `ERBCustomizations` row, so the SQL travels with the rulebook; a hand-edited `*b-customize-*.sql` file also works. Neither defines tables or columns — see `effortless-sql`.
+4. **Add a customization** — for substrate-specific SQL the rulebook's field model can't express (JWT helper functions, role GRANTs, a hand-tuned function, indexes). Use an `ERBCustomizations` row, so the SQL travels with the rulebook; never write SQL into the legacy `*b-customize-*.sql` files (only Dev runs them, so it never reaches a stage or Production). A row never defines tables or columns, and an index row (`01b-customize-schema.sql`) reaches Dev only for now, so tell the owner before relying on one — see `effortless-sql`. **A generated function or view that must be hand-written (too slow, wrong shape) is a `FunctionOverride` row** (`Name` the object, `SQLCode` its `CREATE OR REPLACE` with the same signature), never an edit to `postgres/function-overrides/*.sql` or a migration: the row rides `update-effortless-schema.sql`, so every database the project is installed on gets it.
 
 Patterns that *look* like persistence but don't survive a rebuild:
 
@@ -141,7 +138,7 @@ When the user says "make a Foo table" / "add a Bar entity" / "I need an X table"
 
 A few near-cousins that won't persist for a *business* entity on local-dev:
 
-- Hand-writing the table in `01b-customize-schema.sql` — the edit persists (that file is never overwritten), but the table gets no view, no calculated fields, no RuleSpeak and no Explainer DAG. Tables belong in the rulebook; `01b` is for indexes.
+- Hand-writing the table in `01b-customize-schema.sql` — a legacy file only Dev runs, so the table never reaches a stage or Production, and it gets no view, no calculated fields, no RuleSpeak and no Explainer DAG. Tables belong in the rulebook.
 - Writing a migration file or `CREATE TABLE app.users (...)` against the local DB — wiped on next `init-db.sh` (see the local-dev-Postgres section above).
 
 ## Don't drive git on the user's behalf
@@ -177,4 +174,4 @@ can't create formula fields, no API key, project isn't Airtable-connected at all
 - `effortless-rulespeak` — default plain-English sibling (`rulespeak/rulespeak.html`) on every new rulebook and every build.
 - `effortless-airtable` / `effortless-airtable-omni` — for *how* to make the change via the Airtable spoke (API vs OMNI).
 - `effortless-pipeline` — for the `-id` flag mechanics referenced in the reverse-sync spoke.
-- `effortless-sql` — for the rule that `*b-customize-*.sql` is the ONLY hand-edited surface, and never for business entities.
+- `effortless-sql` — for the rule that `ERBCustomizations` rows are the ONLY way to customize generated SQL (the `*b-customize-*.sql` files are legacy), and never for business entities.

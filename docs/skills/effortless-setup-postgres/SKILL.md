@@ -6,13 +6,10 @@
 ---
 name: effortless-setup-postgres
 description: >
-  Use when setting up an Effortless project with a postgres database. This is the
-  FIRST thing to do in any Effortless project that targets postgres — it installs
-  the pipeline, gets a rulebook in place (hand-authored, or seeded from an
-  Airtable base / Excel / other surface if the project has one), generates SQL,
-  and creates the database. Must be run before writing any application code.
-
-  **Scope (load gate):** Effortless projects, OR when the user explicitly asks to set up a new Postgres-backed Effortless project.
+  First-run setup for a Postgres-targeted Effortless project — preflight, install the
+  pipeline, get a rulebook in place, generate SQL, init the local DB. Do this before
+  writing any app code. Triggers: "set up effortless with postgres", "new postgres
+  effortless project".
 audience: customer
 ---
 
@@ -135,7 +132,7 @@ cd ..
 effortless -install rulebook-to-postgres -i ./effortless-rulebook/effortless-rulebook.json
 ```
 
-If you ever see SQL artifacts (`0*.sql`, `init-db.sh`, `function-overrides/`, etc.) at the project root, the cause is almost always that `-install` was run from the wrong cwd. The fix is to redo the install from inside `/postgres/`, not to keep moving files by hand.
+If you ever see SQL artifacts (`0*.sql`, `init-db.sh`, etc.) at the project root, the cause is almost always that `-install` was run from the wrong cwd. The fix is to redo the install from inside `/postgres/`, not to keep moving files by hand.
 
 ## Known install-time annoyance — silent registration failure
 
@@ -151,7 +148,7 @@ When this happens, the transpiler **does not get added to `effortless.json`** ev
 
 `effortless build` regenerates files under `effortless-rulebook/` and `postgres/` and **drops + re-inits** the local Postgres DB. Anything hand-edited inside those folders WILL be overwritten.
 
-The discipline below is what makes `git diff` a trustworthy view of what the build changed — letting the user keep ontology changes (rulebook → generated SQL) cleanly separable from hand-written code (app, scripts, customizations) in their own commits.
+The discipline below is what makes `git diff` a trustworthy view of what the build changed — letting the user keep ontology changes (rulebook → generated SQL) cleanly separable from hand-written code (app, scripts) in their own commits. SQL customizations are `ERBCustomizations` rows in the rulebook, so they go with the rulebook change (see `effortless-sql`).
 
 For every `effortless build` **after** the one-time setup commits documented below in Steps 0-6:
 
@@ -226,7 +223,7 @@ claim, not a methodology pitch:
 
 - **All declaratively-expressible, finitely-computable, design-time semantics
   factor into SDLAF over a bitemporal ACID DAG.** Schema, Data, Lookups,
-  Aggregations, Formulas — in that substrate — are sufficient. No sidecar code,
+  Aggregations, side-effect-free Functions — in that substrate — are sufficient. No sidecar code,
   no DSL, no "drop down to procedural for the hard parts."
 - The substrate constraints (bitemporal, ACID, DAG, no many-to-many) are
   **load-bearing**, not stylistic. Bitemporality absorbs retroactive
@@ -375,7 +372,7 @@ effortless -install rulebook-to-postgres -i ../effortless-rulebook/effortless-ru
 cd ..
 ```
 
-Verify: `postgres/00-bootstrap.sql` (and the rest of the `0*.sql` set, plus `init-db.sh` and `function-overrides/`) exists, and `effortless.json` has a `RelativePath: /postgres` entry for `rulebooktopostgres`.
+Verify: `postgres/00-bootstrap.sql` (and the rest of the `0*.sql` set, plus `init-db.sh`) exists, and `effortless.json` has a `RelativePath: /postgres` entry for `rulebooktopostgres`. A `function-overrides/` folder appears only when the rulebook has override rows (`FunctionOverride` or `SchemaOverride`) in `ERBCustomizations`; it is generated from them, never edited (see `effortless-sql`).
 
 If the install printed a `startIndex cannot be larger than length of string` error and `effortless.json` is missing the `rulebooktopostgres` entry, append it by hand (this is the "silent registration failure" called out earlier):
 

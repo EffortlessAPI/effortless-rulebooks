@@ -56,7 +56,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {"name": "NextCandidateSortOrder", "datatype": "integer", "type": "calculated", "nullable": false, "Description": "Order 2. The sort order a new candidate fact, or a fact removed from the list, takes.", "formula": "={{MaxSortOrder}} + 1"}
     ],
     "data": [
-      {"GraphId": "south-park", "Label": "South Park", "LiteralQuote": "\"", "LiteralTypeMarker": "^^", "BuiltInSourceText": "Stated as a teaching example on this page.", "UserSourceText": "Stated by you on this page.", "NoConclusionsText": "These facts and selected rules add no further conclusions. Try another fact or rule.", "Rounds": 6, "Name": "South Park", "CountOfStatedFacts": 10, "CountOfConclusions": 0, "CountOfViolations": 0, "IsConsistent": true, "CountOfPendingConclusions": 0, "IsComplete": true, "ConclusionsMessage": "These facts and selected rules add no further conclusions. Try another fact or rule.", "CountOfFactsToAdd": 0, "HasFactsToAdd": false, "NextFactSortOrder": 0, "MaxActivationSeq": 10, "NextActivationSeq": 11, "MaxListedSortOrder": 10, "NextListedSortOrder": 11, "MaxSortOrder": 100311, "NextCandidateSortOrder": 100312}
+      {"GraphId": "south-park", "Label": "South Park", "LiteralQuote": "\"", "LiteralTypeMarker": "^^", "BuiltInSourceText": "Stated as a teaching example on this page.", "UserSourceText": "Stated by you on this page.", "NoConclusionsText": "These facts and selected rules add no further conclusions. Try another fact or rule.", "Rounds": 6, "Name": "South Park", "CountOfStatedFacts": 10, "CountOfConclusions": 0, "CountOfViolations": 0, "IsConsistent": true, "CountOfPendingConclusions": 0, "IsComplete": true, "ConclusionsMessage": "These facts and selected rules add no further conclusions. Try another fact or rule.", "CountOfFactsToAdd": 0, "HasFactsToAdd": false, "NextFactSortOrder": 0, "MaxActivationSeq": 10, "NextActivationSeq": 11, "MaxListedSortOrder": 10, "NextListedSortOrder": 11, "MaxSortOrder": 100318, "NextCandidateSortOrder": 100319}
     ]
   },
   "Rules": {
@@ -75,7 +75,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {"RuleId": "inverse", "Label": "Inverse", "Explanation": "A parent link also gives a child link between the same two people.", "IsEnabled": false, "SortOrder": 1, "IsAddition": false, "Name": "Inverse", "CountOfFirings": 0},
       {"RuleId": "symmetric", "Label": "Symmetric", "Explanation": "A friend link or a spouse link is true for both people.", "IsEnabled": false, "SortOrder": 3, "IsAddition": false, "Name": "Symmetric", "CountOfFirings": 0},
       {"RuleId": "chain", "Label": "Property chain", "Explanation": "A parent of a parent is a grandparent.", "IsEnabled": false, "SortOrder": 2, "IsAddition": false, "Name": "Property chain", "CountOfFirings": 0},
-      {"RuleId": "domain", "Label": "Domain and range", "Explanation": "An attends, has grade level or has role statement implies that its subject is a Person. The place attended is a School. This rule adds no role or grade value.", "IsEnabled": false, "SortOrder": 4, "IsAddition": false, "Name": "Domain and range", "CountOfFirings": 0},
+      {"RuleId": "domain", "Label": "Domain and range", "Explanation": "An attends, has grade level or has role statement implies that its subject is a Student. The place attended is a School. This rule adds no role or grade value.", "IsEnabled": false, "SortOrder": 4, "IsAddition": false, "Name": "Domain and range", "CountOfFirings": 0},
       {"RuleId": "disjoint", "Label": "Disjoint", "Explanation": "In this example, no person is both the parent and the spouse of the same person.", "IsEnabled": false, "SortOrder": 5, "IsAddition": false, "Name": "Disjoint", "CountOfFirings": 0},
       {"RuleId": "subproperty", "Label": "Subproperty", "Explanation": "A parent is also an ancestor.", "IsEnabled": false, "SortOrder": 6, "IsAddition": true, "Name": "Subproperty", "CountOfFirings": 0},
       {"RuleId": "transitive", "Label": "Transitive", "Explanation": "An ancestor of an ancestor is an ancestor.", "IsEnabled": false, "SortOrder": 7, "IsAddition": true, "Name": "Transitive", "CountOfFirings": 0},
@@ -133,13 +133,14 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
     "data": [
       {"ThingId": "Marvin", "Label": "Marvin", "Kind": "individual", "SortOrder": 1, "Portrait": "Marvin", "SubClassOf": null, "PortraitName": "Marvin Marsh", "PortraitPage": "https://southpark.fandom.com/wiki/Marvin_Marsh", "PortraitImage": "https://static.wikia.nocookie.net/southpark/images/d/db/Marsh-family-grandpa-marsh-w-purple-blanket.png/revision/latest", "PortraitCrop": "48 -5 280 280", "PortraitWidth": 375, "PortraitHeight": 536, "Name": "Marvin", "NodeKey": "Marvin", "CountOfChildren": 1, "CountOfGrandchildren": 0, "CountOfDescendants": 0, "CountAsPlace": 0, "CountAsSubject": 1, "CountAsObject": 0, "IsInGraph": true, "NodeKind": "person"},
       {"ThingId": "Randy", "Label": "Randy", "Kind": "individual", "SortOrder": 2, "Portrait": "Randy", "SubClassOf": null, "PortraitName": "Randy Marsh", "PortraitPage": "https://southpark.fandom.com/wiki/Randy_Marsh", "PortraitImage": "https://static.wikia.nocookie.net/southparkfanon/images/d/d6/Randy_Marsh.png/revision/latest", "PortraitCrop": "0 -10 428 428", "PortraitWidth": 428, "PortraitHeight": 1057, "Name": "Randy", "NodeKey": "Randy", "CountOfChildren": 2, "CountOfGrandchildren": 0, "CountOfDescendants": 0, "CountAsPlace": 0, "CountAsSubject": 3, "CountAsObject": 1, "IsInGraph": true, "NodeKind": "person"},
-      {"ThingId": "Sharon", "Label": "Sharon", "Kind": "individual", "SortOrder": 3, "Portrait": "Sharon", "SubClassOf": null, "PortraitName": "Sharon Marsh", "PortraitPage": "https://southpark.fandom.com/wiki/Sharon_Marsh", "PortraitImage": "https://static.wikia.nocookie.net/southpark/images/9/99/Sharon_Marsh.png/revision/latest", "PortraitCrop": "20 -10 390 390", "PortraitWidth": 439, "PortraitHeight": 1049, "Name": "Sharon", "NodeKey": "Sharon", "CountOfChildren": 0, "CountOfGrandchildren": 0, "CountOfDescendants": 0, "CountAsPlace": 0, "CountAsSubject": 0, "CountAsObject": 1, "IsInGraph": true, "NodeKind": "person"},
-      {"ThingId": "Stan", "Label": "Stan", "Kind": "individual", "SortOrder": 4, "Portrait": "Stan", "SubClassOf": null, "PortraitName": "Stan Marsh", "PortraitPage": "https://southpark.fandom.com/wiki/Stan_Marsh", "PortraitImage": "https://static.wikia.nocookie.net/southpark/images/c/c6/Stan-marsh-0.png/revision/latest", "PortraitCrop": "-35 -10 735 735", "PortraitWidth": 663, "PortraitHeight": 1037, "Name": "Stan", "NodeKey": "Stan", "CountOfChildren": 0, "CountOfGrandchildren": 0, "CountOfDescendants": 0, "CountAsPlace": 0, "CountAsSubject": 6, "CountAsObject": 1, "IsInGraph": true, "NodeKind": "person"},
+      {"ThingId": "Sharon", "Label": "Sharon", "Kind": "individual", "SortOrder": 4, "Portrait": "Sharon", "SubClassOf": null, "PortraitName": "Sharon Marsh", "PortraitPage": "https://southpark.fandom.com/wiki/Sharon_Marsh", "PortraitImage": "https://static.wikia.nocookie.net/southpark/images/9/99/Sharon_Marsh.png/revision/latest", "PortraitCrop": "20 -10 390 390", "PortraitWidth": 439, "PortraitHeight": 1049, "Name": "Sharon", "NodeKey": "Sharon", "CountOfChildren": 0, "CountOfGrandchildren": 0, "CountOfDescendants": 0, "CountAsPlace": 0, "CountAsSubject": 0, "CountAsObject": 1, "IsInGraph": true, "NodeKind": "person"},
+      {"ThingId": "Stan", "Label": "Stan", "Kind": "individual", "SortOrder": 3, "Portrait": "Stan", "SubClassOf": null, "PortraitName": "Stan Marsh", "PortraitPage": "https://southpark.fandom.com/wiki/Stan_Marsh", "PortraitImage": "https://static.wikia.nocookie.net/southpark/images/c/c6/Stan-marsh-0.png/revision/latest", "PortraitCrop": "-35 -10 735 735", "PortraitWidth": 663, "PortraitHeight": 1037, "Name": "Stan", "NodeKey": "Stan", "CountOfChildren": 0, "CountOfGrandchildren": 0, "CountOfDescendants": 0, "CountAsPlace": 0, "CountAsSubject": 6, "CountAsObject": 1, "IsInGraph": true, "NodeKind": "person"},
       {"ThingId": "Shelly", "Label": "Shelly", "Kind": "individual", "SortOrder": 5, "Portrait": "Shelly", "SubClassOf": null, "PortraitName": "Shelley Marsh", "PortraitPage": "https://southpark.fandom.com/wiki/Shelley_Marsh", "PortraitImage": "https://static.wikia.nocookie.net/southpark/images/3/3b/Shelly.png/revision/latest", "PortraitCrop": "-20 -10 760 760", "PortraitWidth": 720, "PortraitHeight": 1064, "Name": "Shelly", "NodeKey": "Shelly", "CountOfChildren": 0, "CountOfGrandchildren": 0, "CountOfDescendants": 0, "CountAsPlace": 0, "CountAsSubject": 0, "CountAsObject": 1, "IsInGraph": true, "NodeKind": "person"},
       {"ThingId": "Kyle", "Label": "Kyle", "Kind": "individual", "SortOrder": 6, "Portrait": "Kyle", "SubClassOf": null, "PortraitName": "Kyle Broflovski", "PortraitPage": "https://southpark.fandom.com/wiki/Kyle_Broflovski", "PortraitImage": "https://static.wikia.nocookie.net/southpark/images/9/95/Kyle-broflovski.png/revision/latest?cb=20190411033301", "PortraitCrop": "-20 -10 790 790", "PortraitWidth": 753, "PortraitHeight": 935, "Name": "Kyle", "NodeKey": "Kyle", "CountOfChildren": 0, "CountOfGrandchildren": 0, "CountOfDescendants": 0, "CountAsPlace": 0, "CountAsSubject": 0, "CountAsObject": 1, "IsInGraph": true, "NodeKind": "person"},
       {"ThingId": "SouthParkElementary", "Label": "South Park Elementary", "Kind": "individual", "SortOrder": 7, "Portrait": "SouthParkElementary", "SubClassOf": null, "PortraitName": "South Park Elementary", "PortraitPage": "https://southpark.fandom.com/wiki/South_Park_Elementary", "PortraitImage": "https://static.wikia.nocookie.net/southpark/images/1/12/School_7.png/revision/latest?cb=20180414152359", "PortraitCrop": "420 0 1080 1080", "PortraitWidth": 1920, "PortraitHeight": 1080, "Name": "South Park Elementary", "NodeKey": "SouthParkElementary", "CountOfChildren": 0, "CountOfGrandchildren": 0, "CountOfDescendants": 0, "CountAsPlace": 1, "CountAsSubject": 0, "CountAsObject": 1, "IsInGraph": true, "NodeKind": "place"},
       {"ThingId": "Person", "Label": "Person", "Kind": "class", "SortOrder": 8, "Portrait": null, "SubClassOf": null, "PortraitName": null, "PortraitPage": null, "PortraitImage": null, "PortraitCrop": null, "PortraitWidth": null, "PortraitHeight": null, "Name": "Person", "NodeKey": "Person", "CountOfChildren": 0, "CountOfGrandchildren": 0, "CountOfDescendants": 0, "CountAsPlace": 0, "CountAsSubject": 0, "CountAsObject": 1, "IsInGraph": true, "NodeKind": "class"},
-      {"ThingId": "School", "Label": "School", "Kind": "class", "SortOrder": 9, "Portrait": null, "SubClassOf": null, "PortraitName": null, "PortraitPage": null, "PortraitImage": null, "PortraitCrop": null, "PortraitWidth": null, "PortraitHeight": null, "Name": "School", "NodeKey": "School", "CountOfChildren": 0, "CountOfGrandchildren": 0, "CountOfDescendants": 0, "CountAsPlace": 0, "CountAsSubject": 0, "CountAsObject": 0, "IsInGraph": false, "NodeKind": "class"}
+      {"ThingId": "School", "Label": "School", "Kind": "class", "SortOrder": 9, "Portrait": null, "SubClassOf": null, "PortraitName": null, "PortraitPage": null, "PortraitImage": null, "PortraitCrop": null, "PortraitWidth": null, "PortraitHeight": null, "Name": "School", "NodeKey": "School", "CountOfChildren": 0, "CountOfGrandchildren": 0, "CountOfDescendants": 0, "CountAsPlace": 0, "CountAsSubject": 0, "CountAsObject": 0, "IsInGraph": false, "NodeKind": "class"},
+      {"ThingId": "Student", "Label": "Student", "Kind": "class", "SortOrder": 10, "Portrait": null, "SubClassOf": "Person", "PortraitName": null, "PortraitPage": null, "PortraitImage": null, "PortraitCrop": null, "PortraitWidth": null, "PortraitHeight": null, "Name": "Student", "NodeKey": "Student", "CountOfChildren": 0, "CountOfGrandchildren": 0, "CountOfDescendants": 0, "CountAsPlace": 0, "CountAsSubject": 0, "CountAsObject": 0, "IsInGraph": false, "NodeKind": "class"}
     ]
   },
   "Portraits": {
@@ -239,10 +240,10 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {"PropertyId": "isChildOf", "Label": "is child of", "PropertyKind": "object", "Datatype": "", "IsUserAddable": true, "HasOneCurrentValue": false, "IsSymmetric": false, "IsTransitive": false, "DomainClass": null, "RangeClass": null, "SortOrder": 2, "ValueNodeLabel": null, "CurrentValueWording": null, "InputName": null, "RecordKind": null, "RecordOrder": null, "Name": "is child of"},
       {"PropertyId": "isSpouseOf", "Label": "is spouse of", "PropertyKind": "object", "Datatype": "", "IsUserAddable": true, "HasOneCurrentValue": false, "IsSymmetric": true, "IsTransitive": false, "DomainClass": null, "RangeClass": null, "SortOrder": 3, "ValueNodeLabel": null, "CurrentValueWording": null, "InputName": null, "RecordKind": null, "RecordOrder": null, "Name": "is spouse of"},
       {"PropertyId": "isFriendOf", "Label": "is friend of", "PropertyKind": "object", "Datatype": "", "IsUserAddable": true, "HasOneCurrentValue": false, "IsSymmetric": true, "IsTransitive": false, "DomainClass": null, "RangeClass": null, "SortOrder": 4, "ValueNodeLabel": null, "CurrentValueWording": null, "InputName": null, "RecordKind": null, "RecordOrder": null, "Name": "is friend of"},
-      {"PropertyId": "attends", "Label": "attends", "PropertyKind": "object", "Datatype": "", "IsUserAddable": true, "HasOneCurrentValue": false, "IsSymmetric": false, "IsTransitive": false, "DomainClass": "Person", "RangeClass": "School", "SortOrder": 5, "ValueNodeLabel": null, "CurrentValueWording": null, "InputName": null, "RecordKind": "school", "RecordOrder": 3, "Name": "attends"},
+      {"PropertyId": "attends", "Label": "attends", "PropertyKind": "object", "Datatype": "", "IsUserAddable": true, "HasOneCurrentValue": false, "IsSymmetric": false, "IsTransitive": false, "DomainClass": "Student", "RangeClass": "School", "SortOrder": 5, "ValueNodeLabel": null, "CurrentValueWording": null, "InputName": null, "RecordKind": "school", "RecordOrder": 3, "Name": "attends"},
       {"PropertyId": "hasAge", "Label": "has age", "PropertyKind": "datatype", "Datatype": "xsd:integer", "IsUserAddable": true, "HasOneCurrentValue": false, "IsSymmetric": false, "IsTransitive": false, "DomainClass": null, "RangeClass": null, "SortOrder": 6, "ValueNodeLabel": "number value", "CurrentValueWording": null, "InputName": "age", "RecordKind": null, "RecordOrder": null, "Name": "has age"},
-      {"PropertyId": "hasGradeLevel", "Label": "has grade level", "PropertyKind": "datatype", "Datatype": "xsd:integer", "IsUserAddable": true, "HasOneCurrentValue": true, "IsSymmetric": false, "IsTransitive": false, "DomainClass": "Person", "RangeClass": null, "SortOrder": 7, "ValueNodeLabel": "number value", "CurrentValueWording": "grade level", "InputName": "grade level", "RecordKind": "grade", "RecordOrder": 2, "Name": "has grade level"},
-      {"PropertyId": "hasRole", "Label": "has role", "PropertyKind": "datatype", "Datatype": "xsd:string", "IsUserAddable": true, "HasOneCurrentValue": true, "IsSymmetric": false, "IsTransitive": false, "DomainClass": "Person", "RangeClass": null, "SortOrder": 8, "ValueNodeLabel": "role value", "CurrentValueWording": "role", "InputName": null, "RecordKind": "role", "RecordOrder": 1, "Name": "has role"},
+      {"PropertyId": "hasGradeLevel", "Label": "has grade level", "PropertyKind": "datatype", "Datatype": "xsd:integer", "IsUserAddable": true, "HasOneCurrentValue": true, "IsSymmetric": false, "IsTransitive": false, "DomainClass": "Student", "RangeClass": null, "SortOrder": 7, "ValueNodeLabel": "number value", "CurrentValueWording": "grade level", "InputName": "grade level", "RecordKind": "grade", "RecordOrder": 2, "Name": "has grade level"},
+      {"PropertyId": "hasRole", "Label": "has role", "PropertyKind": "datatype", "Datatype": "xsd:string", "IsUserAddable": true, "HasOneCurrentValue": true, "IsSymmetric": false, "IsTransitive": false, "DomainClass": "Student", "RangeClass": null, "SortOrder": 8, "ValueNodeLabel": "role value", "CurrentValueWording": "role", "InputName": null, "RecordKind": "role", "RecordOrder": 1, "Name": "has role"},
       {"PropertyId": "isGrandparentOf", "Label": "is grandparent of", "PropertyKind": "object", "Datatype": "", "IsUserAddable": false, "HasOneCurrentValue": false, "IsSymmetric": false, "IsTransitive": false, "DomainClass": null, "RangeClass": null, "SortOrder": 9, "ValueNodeLabel": null, "CurrentValueWording": null, "InputName": null, "RecordKind": null, "RecordOrder": null, "Name": "is grandparent of"},
       {"PropertyId": "isA", "Label": "is a", "PropertyKind": "type", "Datatype": "", "IsUserAddable": false, "HasOneCurrentValue": false, "IsSymmetric": false, "IsTransitive": false, "DomainClass": null, "RangeClass": null, "SortOrder": 10, "ValueNodeLabel": null, "CurrentValueWording": null, "InputName": null, "RecordKind": null, "RecordOrder": null, "Name": "is a"},
       {"PropertyId": "isAncestorOf", "Label": "is ancestor of", "PropertyKind": "object", "Datatype": "", "IsUserAddable": false, "HasOneCurrentValue": false, "IsSymmetric": false, "IsTransitive": true, "DomainClass": null, "RangeClass": null, "SortOrder": 11, "ValueNodeLabel": null, "CurrentValueWording": null, "InputName": null, "RecordKind": null, "RecordOrder": null, "Name": "is ancestor of"}
@@ -553,48 +554,48 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {"StatementId": "SouthParkElementary|isGrandparentOf|Stan", "Graph": "south-park", "Subject": "SouthParkElementary", "Property": "isGrandparentOf", "ObjectThing": "Stan", "ObjectValue": null, "IsListed": false, "IsBuiltIn": false, "IsDetail": false, "IsStated": false, "ActivationSeq": 0, "SortOrder": 100207, "SubjectLabel": "South Park Elementary", "PropertyLabel": "is grandparent of", "ObjectLabel": "Stan", "PropertyDatatype": "", "PropertyHasOneCurrentValue": false, "PropertyDomainClass": null, "PropertyRangeClass": null, "LiteralQuote": "\"", "LiteralTypeMarker": "^^", "BuiltInSourceText": "Stated as a teaching example on this page.", "UserSourceText": "Stated by you on this page.", "NextFactSortOrder": 0, "IsLiteral": false, "ObjectText": "Stan", "Name": "South Park Elementary is grandparent of Stan", "Words": "South Park Elementary is grandparent of Stan", "Source": "Stated by you on this page.", "SubjectPropertyKey": "SouthParkElementary|isGrandparentOf", "LatestSiblingActivationSeq": 0, "IsInEffectWhenStated": false, "IsInEffect": false, "ListedUnit": 0, "InEffectUnit": 0, "ListedOffUnit": 0, "IsNextToAdd": false, "CountOfFiringsInRound1": 0, "HoldsAfterRound1": null, "CountOfFiringsInRound2": 0, "HoldsAfterRound2": null, "CountOfFiringsInRound3": 0, "HoldsAfterRound3": null, "CountOfFiringsInRound4": 0, "HoldsAfterRound4": null, "CountOfFiringsInRound5": 0, "HoldsAfterRound5": null, "CountOfFiringsInRound6": 0, "Holds": null, "IsConclusion": null, "HoldsUnit": 0, "ConclusionUnit": 0, "ConcludedRound": 0, "AncestorUnit": 0, "ParentUnit": 0, "GrandparentUnit": 0, "PlaceUnit": 0, "FirstRoundOneOrderKey": 0.0, "SnapPosition": 0.0, "FirstFiredOrderKey": 0.0, "CountOfChosenFirings": 0, "SubjectNodeKey": "SouthParkElementary", "ObjectNodeKey": "Stan", "SubjectNodeKind": "place", "ObjectThingNodeKind": "person", "ObjectNodeKind": "person", "ObjectValueNodeLabel": null, "CountOfViolationsAsFirst": 0, "CountOfViolationsAsSecond": 0, "IsInContradiction": false, "CountOfPendingFirings": 0, "PendingUnit": 0},
       {"StatementId": "SouthParkElementary|isGrandparentOf|Shelly", "Graph": "south-park", "Subject": "SouthParkElementary", "Property": "isGrandparentOf", "ObjectThing": "Shelly", "ObjectValue": null, "IsListed": false, "IsBuiltIn": false, "IsDetail": false, "IsStated": false, "ActivationSeq": 0, "SortOrder": 100208, "SubjectLabel": "South Park Elementary", "PropertyLabel": "is grandparent of", "ObjectLabel": "Shelly", "PropertyDatatype": "", "PropertyHasOneCurrentValue": false, "PropertyDomainClass": null, "PropertyRangeClass": null, "LiteralQuote": "\"", "LiteralTypeMarker": "^^", "BuiltInSourceText": "Stated as a teaching example on this page.", "UserSourceText": "Stated by you on this page.", "NextFactSortOrder": 0, "IsLiteral": false, "ObjectText": "Shelly", "Name": "South Park Elementary is grandparent of Shelly", "Words": "South Park Elementary is grandparent of Shelly", "Source": "Stated by you on this page.", "SubjectPropertyKey": "SouthParkElementary|isGrandparentOf", "LatestSiblingActivationSeq": 0, "IsInEffectWhenStated": false, "IsInEffect": false, "ListedUnit": 0, "InEffectUnit": 0, "ListedOffUnit": 0, "IsNextToAdd": false, "CountOfFiringsInRound1": 0, "HoldsAfterRound1": null, "CountOfFiringsInRound2": 0, "HoldsAfterRound2": null, "CountOfFiringsInRound3": 0, "HoldsAfterRound3": null, "CountOfFiringsInRound4": 0, "HoldsAfterRound4": null, "CountOfFiringsInRound5": 0, "HoldsAfterRound5": null, "CountOfFiringsInRound6": 0, "Holds": null, "IsConclusion": null, "HoldsUnit": 0, "ConclusionUnit": 0, "ConcludedRound": 0, "AncestorUnit": 0, "ParentUnit": 0, "GrandparentUnit": 0, "PlaceUnit": 0, "FirstRoundOneOrderKey": 0.0, "SnapPosition": 0.0, "FirstFiredOrderKey": 0.0, "CountOfChosenFirings": 0, "SubjectNodeKey": "SouthParkElementary", "ObjectNodeKey": "Shelly", "SubjectNodeKind": "place", "ObjectThingNodeKind": "person", "ObjectNodeKind": "person", "ObjectValueNodeLabel": null, "CountOfViolationsAsFirst": 0, "CountOfViolationsAsSecond": 0, "IsInContradiction": false, "CountOfPendingFirings": 0, "PendingUnit": 0},
       {"StatementId": "SouthParkElementary|isGrandparentOf|Kyle", "Graph": "south-park", "Subject": "SouthParkElementary", "Property": "isGrandparentOf", "ObjectThing": "Kyle", "ObjectValue": null, "IsListed": false, "IsBuiltIn": false, "IsDetail": false, "IsStated": false, "ActivationSeq": 0, "SortOrder": 100209, "SubjectLabel": "South Park Elementary", "PropertyLabel": "is grandparent of", "ObjectLabel": "Kyle", "PropertyDatatype": "", "PropertyHasOneCurrentValue": false, "PropertyDomainClass": null, "PropertyRangeClass": null, "LiteralQuote": "\"", "LiteralTypeMarker": "^^", "BuiltInSourceText": "Stated as a teaching example on this page.", "UserSourceText": "Stated by you on this page.", "NextFactSortOrder": 0, "IsLiteral": false, "ObjectText": "Kyle", "Name": "South Park Elementary is grandparent of Kyle", "Words": "South Park Elementary is grandparent of Kyle", "Source": "Stated by you on this page.", "SubjectPropertyKey": "SouthParkElementary|isGrandparentOf", "LatestSiblingActivationSeq": 0, "IsInEffectWhenStated": false, "IsInEffect": false, "ListedUnit": 0, "InEffectUnit": 0, "ListedOffUnit": 0, "IsNextToAdd": false, "CountOfFiringsInRound1": 0, "HoldsAfterRound1": null, "CountOfFiringsInRound2": 0, "HoldsAfterRound2": null, "CountOfFiringsInRound3": 0, "HoldsAfterRound3": null, "CountOfFiringsInRound4": 0, "HoldsAfterRound4": null, "CountOfFiringsInRound5": 0, "HoldsAfterRound5": null, "CountOfFiringsInRound6": 0, "Holds": null, "IsConclusion": null, "HoldsUnit": 0, "ConclusionUnit": 0, "ConcludedRound": 0, "AncestorUnit": 0, "ParentUnit": 0, "GrandparentUnit": 0, "PlaceUnit": 0, "FirstRoundOneOrderKey": 0.0, "SnapPosition": 0.0, "FirstFiredOrderKey": 0.0, "CountOfChosenFirings": 0, "SubjectNodeKey": "SouthParkElementary", "ObjectNodeKey": "Kyle", "SubjectNodeKind": "place", "ObjectThingNodeKind": "person", "ObjectNodeKind": "person", "ObjectValueNodeLabel": null, "CountOfViolationsAsFirst": 0, "CountOfViolationsAsSecond": 0, "IsInContradiction": false, "CountOfPendingFirings": 0, "PendingUnit": 0},
-      {"StatementId": "Marvin|attends|Randy", "Graph": "south-park", "Subject": "Marvin", "Property": "attends", "ObjectThing": "Randy", "ObjectValue": null, "IsListed": false, "IsBuiltIn": false, "IsDetail": false, "IsStated": false, "ActivationSeq": 0, "SortOrder": 100210, "SubjectLabel": "Marvin", "PropertyLabel": "attends", "ObjectLabel": "Randy", "PropertyDatatype": "", "PropertyHasOneCurrentValue": false, "PropertyDomainClass": "Person", "PropertyRangeClass": "School", "LiteralQuote": "\"", "LiteralTypeMarker": "^^", "BuiltInSourceText": "Stated as a teaching example on this page.", "UserSourceText": "Stated by you on this page.", "NextFactSortOrder": 0, "IsLiteral": false, "ObjectText": "Randy", "Name": "Marvin attends Randy", "Words": "Marvin attends Randy", "Source": "Stated by you on this page.", "SubjectPropertyKey": "Marvin|attends", "LatestSiblingActivationSeq": 0, "IsInEffectWhenStated": false, "IsInEffect": false, "ListedUnit": 0, "InEffectUnit": 0, "ListedOffUnit": 0, "IsNextToAdd": false, "CountOfFiringsInRound1": 0, "HoldsAfterRound1": null, "CountOfFiringsInRound2": 0, "HoldsAfterRound2": null, "CountOfFiringsInRound3": 0, "HoldsAfterRound3": null, "CountOfFiringsInRound4": 0, "HoldsAfterRound4": null, "CountOfFiringsInRound5": 0, "HoldsAfterRound5": null, "CountOfFiringsInRound6": 0, "Holds": null, "IsConclusion": null, "HoldsUnit": 0, "ConclusionUnit": 0, "ConcludedRound": 0, "AncestorUnit": 0, "ParentUnit": 0, "GrandparentUnit": 0, "PlaceUnit": 0, "FirstRoundOneOrderKey": 0.0, "SnapPosition": 0.0, "FirstFiredOrderKey": 0.0, "CountOfChosenFirings": 0, "SubjectNodeKey": "Marvin", "ObjectNodeKey": "Randy", "SubjectNodeKind": "person", "ObjectThingNodeKind": "person", "ObjectNodeKind": "person", "ObjectValueNodeLabel": null, "CountOfViolationsAsFirst": 0, "CountOfViolationsAsSecond": 0, "IsInContradiction": false, "CountOfPendingFirings": 0, "PendingUnit": 0},
-      {"StatementId": "Marvin|attends|Sharon", "Graph": "south-park", "Subject": "Marvin", "Property": "attends", "ObjectThing": "Sharon", "ObjectValue": null, "IsListed": false, "IsBuiltIn": false, "IsDetail": false, "IsStated": false, "ActivationSeq": 0, "SortOrder": 100211, "SubjectLabel": "Marvin", "PropertyLabel": "attends", "ObjectLabel": "Sharon", "PropertyDatatype": "", "PropertyHasOneCurrentValue": false, "PropertyDomainClass": "Person", "PropertyRangeClass": "School", "LiteralQuote": "\"", "LiteralTypeMarker": "^^", "BuiltInSourceText": "Stated as a teaching example on this page.", "UserSourceText": "Stated by you on this page.", "NextFactSortOrder": 0, "IsLiteral": false, "ObjectText": "Sharon", "Name": "Marvin attends Sharon", "Words": "Marvin attends Sharon", "Source": "Stated by you on this page.", "SubjectPropertyKey": "Marvin|attends", "LatestSiblingActivationSeq": 0, "IsInEffectWhenStated": false, "IsInEffect": false, "ListedUnit": 0, "InEffectUnit": 0, "ListedOffUnit": 0, "IsNextToAdd": false, "CountOfFiringsInRound1": 0, "HoldsAfterRound1": null, "CountOfFiringsInRound2": 0, "HoldsAfterRound2": null, "CountOfFiringsInRound3": 0, "HoldsAfterRound3": null, "CountOfFiringsInRound4": 0, "HoldsAfterRound4": null, "CountOfFiringsInRound5": 0, "HoldsAfterRound5": null, "CountOfFiringsInRound6": 0, "Holds": null, "IsConclusion": null, "HoldsUnit": 0, "ConclusionUnit": 0, "ConcludedRound": 0, "AncestorUnit": 0, "ParentUnit": 0, "GrandparentUnit": 0, "PlaceUnit": 0, "FirstRoundOneOrderKey": 0.0, "SnapPosition": 0.0, "FirstFiredOrderKey": 0.0, "CountOfChosenFirings": 0, "SubjectNodeKey": "Marvin", "ObjectNodeKey": "Sharon", "SubjectNodeKind": "person", "ObjectThingNodeKind": "person", "ObjectNodeKind": "person", "ObjectValueNodeLabel": null, "CountOfViolationsAsFirst": 0, "CountOfViolationsAsSecond": 0, "IsInContradiction": false, "CountOfPendingFirings": 0, "PendingUnit": 0},
-      {"StatementId": "Marvin|attends|Stan", "Graph": "south-park", "Subject": "Marvin", "Property": "attends", "ObjectThing": "Stan", "ObjectValue": null, "IsListed": false, "IsBuiltIn": false, "IsDetail": false, "IsStated": false, "ActivationSeq": 0, "SortOrder": 100212, "SubjectLabel": "Marvin", "PropertyLabel": "attends", "ObjectLabel": "Stan", "PropertyDatatype": "", "PropertyHasOneCurrentValue": false, "PropertyDomainClass": "Person", "PropertyRangeClass": "School", "LiteralQuote": "\"", "LiteralTypeMarker": "^^", "BuiltInSourceText": "Stated as a teaching example on this page.", "UserSourceText": "Stated by you on this page.", "NextFactSortOrder": 0, "IsLiteral": false, "ObjectText": "Stan", "Name": "Marvin attends Stan", "Words": "Marvin attends Stan", "Source": "Stated by you on this page.", "SubjectPropertyKey": "Marvin|attends", "LatestSiblingActivationSeq": 0, "IsInEffectWhenStated": false, "IsInEffect": false, "ListedUnit": 0, "InEffectUnit": 0, "ListedOffUnit": 0, "IsNextToAdd": false, "CountOfFiringsInRound1": 0, "HoldsAfterRound1": null, "CountOfFiringsInRound2": 0, "HoldsAfterRound2": null, "CountOfFiringsInRound3": 0, "HoldsAfterRound3": null, "CountOfFiringsInRound4": 0, "HoldsAfterRound4": null, "CountOfFiringsInRound5": 0, "HoldsAfterRound5": null, "CountOfFiringsInRound6": 0, "Holds": null, "IsConclusion": null, "HoldsUnit": 0, "ConclusionUnit": 0, "ConcludedRound": 0, "AncestorUnit": 0, "ParentUnit": 0, "GrandparentUnit": 0, "PlaceUnit": 0, "FirstRoundOneOrderKey": 0.0, "SnapPosition": 0.0, "FirstFiredOrderKey": 0.0, "CountOfChosenFirings": 0, "SubjectNodeKey": "Marvin", "ObjectNodeKey": "Stan", "SubjectNodeKind": "person", "ObjectThingNodeKind": "person", "ObjectNodeKind": "person", "ObjectValueNodeLabel": null, "CountOfViolationsAsFirst": 0, "CountOfViolationsAsSecond": 0, "IsInContradiction": false, "CountOfPendingFirings": 0, "PendingUnit": 0},
-      {"StatementId": "Marvin|attends|Shelly", "Graph": "south-park", "Subject": "Marvin", "Property": "attends", "ObjectThing": "Shelly", "ObjectValue": null, "IsListed": false, "IsBuiltIn": false, "IsDetail": false, "IsStated": false, "ActivationSeq": 0, "SortOrder": 100213, "SubjectLabel": "Marvin", "PropertyLabel": "attends", "ObjectLabel": "Shelly", "PropertyDatatype": "", "PropertyHasOneCurrentValue": false, "PropertyDomainClass": "Person", "PropertyRangeClass": "School", "LiteralQuote": "\"", "LiteralTypeMarker": "^^", "BuiltInSourceText": "Stated as a teaching example on this page.", "UserSourceText": "Stated by you on this page.", "NextFactSortOrder": 0, "IsLiteral": false, "ObjectText": "Shelly", "Name": "Marvin attends Shelly", "Words": "Marvin attends Shelly", "Source": "Stated by you on this page.", "SubjectPropertyKey": "Marvin|attends", "LatestSiblingActivationSeq": 0, "IsInEffectWhenStated": false, "IsInEffect": false, "ListedUnit": 0, "InEffectUnit": 0, "ListedOffUnit": 0, "IsNextToAdd": false, "CountOfFiringsInRound1": 0, "HoldsAfterRound1": null, "CountOfFiringsInRound2": 0, "HoldsAfterRound2": null, "CountOfFiringsInRound3": 0, "HoldsAfterRound3": null, "CountOfFiringsInRound4": 0, "HoldsAfterRound4": null, "CountOfFiringsInRound5": 0, "HoldsAfterRound5": null, "CountOfFiringsInRound6": 0, "Holds": null, "IsConclusion": null, "HoldsUnit": 0, "ConclusionUnit": 0, "ConcludedRound": 0, "AncestorUnit": 0, "ParentUnit": 0, "GrandparentUnit": 0, "PlaceUnit": 0, "FirstRoundOneOrderKey": 0.0, "SnapPosition": 0.0, "FirstFiredOrderKey": 0.0, "CountOfChosenFirings": 0, "SubjectNodeKey": "Marvin", "ObjectNodeKey": "Shelly", "SubjectNodeKind": "person", "ObjectThingNodeKind": "person", "ObjectNodeKind": "person", "ObjectValueNodeLabel": null, "CountOfViolationsAsFirst": 0, "CountOfViolationsAsSecond": 0, "IsInContradiction": false, "CountOfPendingFirings": 0, "PendingUnit": 0},
-      {"StatementId": "Marvin|attends|Kyle", "Graph": "south-park", "Subject": "Marvin", "Property": "attends", "ObjectThing": "Kyle", "ObjectValue": null, "IsListed": false, "IsBuiltIn": false, "IsDetail": false, "IsStated": false, "ActivationSeq": 0, "SortOrder": 100214, "SubjectLabel": "Marvin", "PropertyLabel": "attends", "ObjectLabel": "Kyle", "PropertyDatatype": "", "PropertyHasOneCurrentValue": false, "PropertyDomainClass": "Person", "PropertyRangeClass": "School", "LiteralQuote": "\"", "LiteralTypeMarker": "^^", "BuiltInSourceText": "Stated as a teaching example on this page.", "UserSourceText": "Stated by you on this page.", "NextFactSortOrder": 0, "IsLiteral": false, "ObjectText": "Kyle", "Name": "Marvin attends Kyle", "Words": "Marvin attends Kyle", "Source": "Stated by you on this page.", "SubjectPropertyKey": "Marvin|attends", "LatestSiblingActivationSeq": 0, "IsInEffectWhenStated": false, "IsInEffect": false, "ListedUnit": 0, "InEffectUnit": 0, "ListedOffUnit": 0, "IsNextToAdd": false, "CountOfFiringsInRound1": 0, "HoldsAfterRound1": null, "CountOfFiringsInRound2": 0, "HoldsAfterRound2": null, "CountOfFiringsInRound3": 0, "HoldsAfterRound3": null, "CountOfFiringsInRound4": 0, "HoldsAfterRound4": null, "CountOfFiringsInRound5": 0, "HoldsAfterRound5": null, "CountOfFiringsInRound6": 0, "Holds": null, "IsConclusion": null, "HoldsUnit": 0, "ConclusionUnit": 0, "ConcludedRound": 0, "AncestorUnit": 0, "ParentUnit": 0, "GrandparentUnit": 0, "PlaceUnit": 0, "FirstRoundOneOrderKey": 0.0, "SnapPosition": 0.0, "FirstFiredOrderKey": 0.0, "CountOfChosenFirings": 0, "SubjectNodeKey": "Marvin", "ObjectNodeKey": "Kyle", "SubjectNodeKind": "person", "ObjectThingNodeKind": "person", "ObjectNodeKind": "person", "ObjectValueNodeLabel": null, "CountOfViolationsAsFirst": 0, "CountOfViolationsAsSecond": 0, "IsInContradiction": false, "CountOfPendingFirings": 0, "PendingUnit": 0},
-      {"StatementId": "Marvin|attends|SouthParkElementary", "Graph": "south-park", "Subject": "Marvin", "Property": "attends", "ObjectThing": "SouthParkElementary", "ObjectValue": null, "IsListed": false, "IsBuiltIn": false, "IsDetail": false, "IsStated": false, "ActivationSeq": 0, "SortOrder": 100215, "SubjectLabel": "Marvin", "PropertyLabel": "attends", "ObjectLabel": "South Park Elementary", "PropertyDatatype": "", "PropertyHasOneCurrentValue": false, "PropertyDomainClass": "Person", "PropertyRangeClass": "School", "LiteralQuote": "\"", "LiteralTypeMarker": "^^", "BuiltInSourceText": "Stated as a teaching example on this page.", "UserSourceText": "Stated by you on this page.", "NextFactSortOrder": 0, "IsLiteral": false, "ObjectText": "South Park Elementary", "Name": "Marvin attends South Park Elementary", "Words": "Marvin attends South Park Elementary", "Source": "Stated by you on this page.", "SubjectPropertyKey": "Marvin|attends", "LatestSiblingActivationSeq": 0, "IsInEffectWhenStated": false, "IsInEffect": false, "ListedUnit": 0, "InEffectUnit": 0, "ListedOffUnit": 0, "IsNextToAdd": false, "CountOfFiringsInRound1": 0, "HoldsAfterRound1": null, "CountOfFiringsInRound2": 0, "HoldsAfterRound2": null, "CountOfFiringsInRound3": 0, "HoldsAfterRound3": null, "CountOfFiringsInRound4": 0, "HoldsAfterRound4": null, "CountOfFiringsInRound5": 0, "HoldsAfterRound5": null, "CountOfFiringsInRound6": 0, "Holds": null, "IsConclusion": null, "HoldsUnit": 0, "ConclusionUnit": 0, "ConcludedRound": 0, "AncestorUnit": 0, "ParentUnit": 0, "GrandparentUnit": 0, "PlaceUnit": 0, "FirstRoundOneOrderKey": 0.0, "SnapPosition": 0.0, "FirstFiredOrderKey": 0.0, "CountOfChosenFirings": 0, "SubjectNodeKey": "Marvin", "ObjectNodeKey": "SouthParkElementary", "SubjectNodeKind": "person", "ObjectThingNodeKind": "place", "ObjectNodeKind": "place", "ObjectValueNodeLabel": null, "CountOfViolationsAsFirst": 0, "CountOfViolationsAsSecond": 0, "IsInContradiction": false, "CountOfPendingFirings": 0, "PendingUnit": 0},
-      {"StatementId": "Randy|attends|Marvin", "Graph": "south-park", "Subject": "Randy", "Property": "attends", "ObjectThing": "Marvin", "ObjectValue": null, "IsListed": false, "IsBuiltIn": false, "IsDetail": false, "IsStated": false, "ActivationSeq": 0, "SortOrder": 100216, "SubjectLabel": "Randy", "PropertyLabel": "attends", "ObjectLabel": "Marvin", "PropertyDatatype": "", "PropertyHasOneCurrentValue": false, "PropertyDomainClass": "Person", "PropertyRangeClass": "School", "LiteralQuote": "\"", "LiteralTypeMarker": "^^", "BuiltInSourceText": "Stated as a teaching example on this page.", "UserSourceText": "Stated by you on this page.", "NextFactSortOrder": 0, "IsLiteral": false, "ObjectText": "Marvin", "Name": "Randy attends Marvin", "Words": "Randy attends Marvin", "Source": "Stated by you on this page.", "SubjectPropertyKey": "Randy|attends", "LatestSiblingActivationSeq": 0, "IsInEffectWhenStated": false, "IsInEffect": false, "ListedUnit": 0, "InEffectUnit": 0, "ListedOffUnit": 0, "IsNextToAdd": false, "CountOfFiringsInRound1": 0, "HoldsAfterRound1": null, "CountOfFiringsInRound2": 0, "HoldsAfterRound2": null, "CountOfFiringsInRound3": 0, "HoldsAfterRound3": null, "CountOfFiringsInRound4": 0, "HoldsAfterRound4": null, "CountOfFiringsInRound5": 0, "HoldsAfterRound5": null, "CountOfFiringsInRound6": 0, "Holds": null, "IsConclusion": null, "HoldsUnit": 0, "ConclusionUnit": 0, "ConcludedRound": 0, "AncestorUnit": 0, "ParentUnit": 0, "GrandparentUnit": 0, "PlaceUnit": 0, "FirstRoundOneOrderKey": 0.0, "SnapPosition": 0.0, "FirstFiredOrderKey": 0.0, "CountOfChosenFirings": 0, "SubjectNodeKey": "Randy", "ObjectNodeKey": "Marvin", "SubjectNodeKind": "person", "ObjectThingNodeKind": "person", "ObjectNodeKind": "person", "ObjectValueNodeLabel": null, "CountOfViolationsAsFirst": 0, "CountOfViolationsAsSecond": 0, "IsInContradiction": false, "CountOfPendingFirings": 0, "PendingUnit": 0},
-      {"StatementId": "Randy|attends|Sharon", "Graph": "south-park", "Subject": "Randy", "Property": "attends", "ObjectThing": "Sharon", "ObjectValue": null, "IsListed": false, "IsBuiltIn": false, "IsDetail": false, "IsStated": false, "ActivationSeq": 0, "SortOrder": 100217, "SubjectLabel": "Randy", "PropertyLabel": "attends", "ObjectLabel": "Sharon", "PropertyDatatype": "", "PropertyHasOneCurrentValue": false, "PropertyDomainClass": "Person", "PropertyRangeClass": "School", "LiteralQuote": "\"", "LiteralTypeMarker": "^^", "BuiltInSourceText": "Stated as a teaching example on this page.", "UserSourceText": "Stated by you on this page.", "NextFactSortOrder": 0, "IsLiteral": false, "ObjectText": "Sharon", "Name": "Randy attends Sharon", "Words": "Randy attends Sharon", "Source": "Stated by you on this page.", "SubjectPropertyKey": "Randy|attends", "LatestSiblingActivationSeq": 0, "IsInEffectWhenStated": false, "IsInEffect": false, "ListedUnit": 0, "InEffectUnit": 0, "ListedOffUnit": 0, "IsNextToAdd": false, "CountOfFiringsInRound1": 0, "HoldsAfterRound1": null, "CountOfFiringsInRound2": 0, "HoldsAfterRound2": null, "CountOfFiringsInRound3": 0, "HoldsAfterRound3": null, "CountOfFiringsInRound4": 0, "HoldsAfterRound4": null, "CountOfFiringsInRound5": 0, "HoldsAfterRound5": null, "CountOfFiringsInRound6": 0, "Holds": null, "IsConclusion": null, "HoldsUnit": 0, "ConclusionUnit": 0, "ConcludedRound": 0, "AncestorUnit": 0, "ParentUnit": 0, "GrandparentUnit": 0, "PlaceUnit": 0, "FirstRoundOneOrderKey": 0.0, "SnapPosition": 0.0, "FirstFiredOrderKey": 0.0, "CountOfChosenFirings": 0, "SubjectNodeKey": "Randy", "ObjectNodeKey": "Sharon", "SubjectNodeKind": "person", "ObjectThingNodeKind": "person", "ObjectNodeKind": "person", "ObjectValueNodeLabel": null, "CountOfViolationsAsFirst": 0, "CountOfViolationsAsSecond": 0, "IsInContradiction": false, "CountOfPendingFirings": 0, "PendingUnit": 0},
-      {"StatementId": "Randy|attends|Stan", "Graph": "south-park", "Subject": "Randy", "Property": "attends", "ObjectThing": "Stan", "ObjectValue": null, "IsListed": false, "IsBuiltIn": false, "IsDetail": false, "IsStated": false, "ActivationSeq": 0, "SortOrder": 100218, "SubjectLabel": "Randy", "PropertyLabel": "attends", "ObjectLabel": "Stan", "PropertyDatatype": "", "PropertyHasOneCurrentValue": false, "PropertyDomainClass": "Person", "PropertyRangeClass": "School", "LiteralQuote": "\"", "LiteralTypeMarker": "^^", "BuiltInSourceText": "Stated as a teaching example on this page.", "UserSourceText": "Stated by you on this page.", "NextFactSortOrder": 0, "IsLiteral": false, "ObjectText": "Stan", "Name": "Randy attends Stan", "Words": "Randy attends Stan", "Source": "Stated by you on this page.", "SubjectPropertyKey": "Randy|attends", "LatestSiblingActivationSeq": 0, "IsInEffectWhenStated": false, "IsInEffect": false, "ListedUnit": 0, "InEffectUnit": 0, "ListedOffUnit": 0, "IsNextToAdd": false, "CountOfFiringsInRound1": 0, "HoldsAfterRound1": null, "CountOfFiringsInRound2": 0, "HoldsAfterRound2": null, "CountOfFiringsInRound3": 0, "HoldsAfterRound3": null, "CountOfFiringsInRound4": 0, "HoldsAfterRound4": null, "CountOfFiringsInRound5": 0, "HoldsAfterRound5": null, "CountOfFiringsInRound6": 0, "Holds": null, "IsConclusion": null, "HoldsUnit": 0, "ConclusionUnit": 0, "ConcludedRound": 0, "AncestorUnit": 0, "ParentUnit": 0, "GrandparentUnit": 0, "PlaceUnit": 0, "FirstRoundOneOrderKey": 0.0, "SnapPosition": 0.0, "FirstFiredOrderKey": 0.0, "CountOfChosenFirings": 0, "SubjectNodeKey": "Randy", "ObjectNodeKey": "Stan", "SubjectNodeKind": "person", "ObjectThingNodeKind": "person", "ObjectNodeKind": "person", "ObjectValueNodeLabel": null, "CountOfViolationsAsFirst": 0, "CountOfViolationsAsSecond": 0, "IsInContradiction": false, "CountOfPendingFirings": 0, "PendingUnit": 0},
-      {"StatementId": "Randy|attends|Shelly", "Graph": "south-park", "Subject": "Randy", "Property": "attends", "ObjectThing": "Shelly", "ObjectValue": null, "IsListed": false, "IsBuiltIn": false, "IsDetail": false, "IsStated": false, "ActivationSeq": 0, "SortOrder": 100219, "SubjectLabel": "Randy", "PropertyLabel": "attends", "ObjectLabel": "Shelly", "PropertyDatatype": "", "PropertyHasOneCurrentValue": false, "PropertyDomainClass": "Person", "PropertyRangeClass": "School", "LiteralQuote": "\"", "LiteralTypeMarker": "^^", "BuiltInSourceText": "Stated as a teaching example on this page.", "UserSourceText": "Stated by you on this page.", "NextFactSortOrder": 0, "IsLiteral": false, "ObjectText": "Shelly", "Name": "Randy attends Shelly", "Words": "Randy attends Shelly", "Source": "Stated by you on this page.", "SubjectPropertyKey": "Randy|attends", "LatestSiblingActivationSeq": 0, "IsInEffectWhenStated": false, "IsInEffect": false, "ListedUnit": 0, "InEffectUnit": 0, "ListedOffUnit": 0, "IsNextToAdd": false, "CountOfFiringsInRound1": 0, "HoldsAfterRound1": null, "CountOfFiringsInRound2": 0, "HoldsAfterRound2": null, "CountOfFiringsInRound3": 0, "HoldsAfterRound3": null, "CountOfFiringsInRound4": 0, "HoldsAfterRound4": null, "CountOfFiringsInRound5": 0, "HoldsAfterRound5": null, "CountOfFiringsInRound6": 0, "Holds": null, "IsConclusion": null, "HoldsUnit": 0, "ConclusionUnit": 0, "ConcludedRound": 0, "AncestorUnit": 0, "ParentUnit": 0, "GrandparentUnit": 0, "PlaceUnit": 0, "FirstRoundOneOrderKey": 0.0, "SnapPosition": 0.0, "FirstFiredOrderKey": 0.0, "CountOfChosenFirings": 0, "SubjectNodeKey": "Randy", "ObjectNodeKey": "Shelly", "SubjectNodeKind": "person", "ObjectThingNodeKind": "person", "ObjectNodeKind": "person", "ObjectValueNodeLabel": null, "CountOfViolationsAsFirst": 0, "CountOfViolationsAsSecond": 0, "IsInContradiction": false, "CountOfPendingFirings": 0, "PendingUnit": 0},
-      {"StatementId": "Randy|attends|Kyle", "Graph": "south-park", "Subject": "Randy", "Property": "attends", "ObjectThing": "Kyle", "ObjectValue": null, "IsListed": false, "IsBuiltIn": false, "IsDetail": false, "IsStated": false, "ActivationSeq": 0, "SortOrder": 100220, "SubjectLabel": "Randy", "PropertyLabel": "attends", "ObjectLabel": "Kyle", "PropertyDatatype": "", "PropertyHasOneCurrentValue": false, "PropertyDomainClass": "Person", "PropertyRangeClass": "School", "LiteralQuote": "\"", "LiteralTypeMarker": "^^", "BuiltInSourceText": "Stated as a teaching example on this page.", "UserSourceText": "Stated by you on this page.", "NextFactSortOrder": 0, "IsLiteral": false, "ObjectText": "Kyle", "Name": "Randy attends Kyle", "Words": "Randy attends Kyle", "Source": "Stated by you on this page.", "SubjectPropertyKey": "Randy|attends", "LatestSiblingActivationSeq": 0, "IsInEffectWhenStated": false, "IsInEffect": false, "ListedUnit": 0, "InEffectUnit": 0, "ListedOffUnit": 0, "IsNextToAdd": false, "CountOfFiringsInRound1": 0, "HoldsAfterRound1": null, "CountOfFiringsInRound2": 0, "HoldsAfterRound2": null, "CountOfFiringsInRound3": 0, "HoldsAfterRound3": null, "CountOfFiringsInRound4": 0, "HoldsAfterRound4": null, "CountOfFiringsInRound5": 0, "HoldsAfterRound5": null, "CountOfFiringsInRound6": 0, "Holds": null, "IsConclusion": null, "HoldsUnit": 0, "ConclusionUnit": 0, "ConcludedRound": 0, "AncestorUnit": 0, "ParentUnit": 0, "GrandparentUnit": 0, "PlaceUnit": 0, "FirstRoundOneOrderKey": 0.0, "SnapPosition": 0.0, "FirstFiredOrderKey": 0.0, "CountOfChosenFirings": 0, "SubjectNodeKey": "Randy", "ObjectNodeKey": "Kyle", "SubjectNodeKind": "person", "ObjectThingNodeKind": "person", "ObjectNodeKind": "person", "ObjectValueNodeLabel": null, "CountOfViolationsAsFirst": 0, "CountOfViolationsAsSecond": 0, "IsInContradiction": false, "CountOfPendingFirings": 0, "PendingUnit": 0},
-      {"StatementId": "Randy|attends|SouthParkElementary", "Graph": "south-park", "Subject": "Randy", "Property": "attends", "ObjectThing": "SouthParkElementary", "ObjectValue": null, "IsListed": false, "IsBuiltIn": false, "IsDetail": false, "IsStated": false, "ActivationSeq": 0, "SortOrder": 100221, "SubjectLabel": "Randy", "PropertyLabel": "attends", "ObjectLabel": "South Park Elementary", "PropertyDatatype": "", "PropertyHasOneCurrentValue": false, "PropertyDomainClass": "Person", "PropertyRangeClass": "School", "LiteralQuote": "\"", "LiteralTypeMarker": "^^", "BuiltInSourceText": "Stated as a teaching example on this page.", "UserSourceText": "Stated by you on this page.", "NextFactSortOrder": 0, "IsLiteral": false, "ObjectText": "South Park Elementary", "Name": "Randy attends South Park Elementary", "Words": "Randy attends South Park Elementary", "Source": "Stated by you on this page.", "SubjectPropertyKey": "Randy|attends", "LatestSiblingActivationSeq": 0, "IsInEffectWhenStated": false, "IsInEffect": false, "ListedUnit": 0, "InEffectUnit": 0, "ListedOffUnit": 0, "IsNextToAdd": false, "CountOfFiringsInRound1": 0, "HoldsAfterRound1": null, "CountOfFiringsInRound2": 0, "HoldsAfterRound2": null, "CountOfFiringsInRound3": 0, "HoldsAfterRound3": null, "CountOfFiringsInRound4": 0, "HoldsAfterRound4": null, "CountOfFiringsInRound5": 0, "HoldsAfterRound5": null, "CountOfFiringsInRound6": 0, "Holds": null, "IsConclusion": null, "HoldsUnit": 0, "ConclusionUnit": 0, "ConcludedRound": 0, "AncestorUnit": 0, "ParentUnit": 0, "GrandparentUnit": 0, "PlaceUnit": 0, "FirstRoundOneOrderKey": 0.0, "SnapPosition": 0.0, "FirstFiredOrderKey": 0.0, "CountOfChosenFirings": 0, "SubjectNodeKey": "Randy", "ObjectNodeKey": "SouthParkElementary", "SubjectNodeKind": "person", "ObjectThingNodeKind": "place", "ObjectNodeKind": "place", "ObjectValueNodeLabel": null, "CountOfViolationsAsFirst": 0, "CountOfViolationsAsSecond": 0, "IsInContradiction": false, "CountOfPendingFirings": 0, "PendingUnit": 0},
-      {"StatementId": "Sharon|attends|Marvin", "Graph": "south-park", "Subject": "Sharon", "Property": "attends", "ObjectThing": "Marvin", "ObjectValue": null, "IsListed": false, "IsBuiltIn": false, "IsDetail": false, "IsStated": false, "ActivationSeq": 0, "SortOrder": 100222, "SubjectLabel": "Sharon", "PropertyLabel": "attends", "ObjectLabel": "Marvin", "PropertyDatatype": "", "PropertyHasOneCurrentValue": false, "PropertyDomainClass": "Person", "PropertyRangeClass": "School", "LiteralQuote": "\"", "LiteralTypeMarker": "^^", "BuiltInSourceText": "Stated as a teaching example on this page.", "UserSourceText": "Stated by you on this page.", "NextFactSortOrder": 0, "IsLiteral": false, "ObjectText": "Marvin", "Name": "Sharon attends Marvin", "Words": "Sharon attends Marvin", "Source": "Stated by you on this page.", "SubjectPropertyKey": "Sharon|attends", "LatestSiblingActivationSeq": 0, "IsInEffectWhenStated": false, "IsInEffect": false, "ListedUnit": 0, "InEffectUnit": 0, "ListedOffUnit": 0, "IsNextToAdd": false, "CountOfFiringsInRound1": 0, "HoldsAfterRound1": null, "CountOfFiringsInRound2": 0, "HoldsAfterRound2": null, "CountOfFiringsInRound3": 0, "HoldsAfterRound3": null, "CountOfFiringsInRound4": 0, "HoldsAfterRound4": null, "CountOfFiringsInRound5": 0, "HoldsAfterRound5": null, "CountOfFiringsInRound6": 0, "Holds": null, "IsConclusion": null, "HoldsUnit": 0, "ConclusionUnit": 0, "ConcludedRound": 0, "AncestorUnit": 0, "ParentUnit": 0, "GrandparentUnit": 0, "PlaceUnit": 0, "FirstRoundOneOrderKey": 0.0, "SnapPosition": 0.0, "FirstFiredOrderKey": 0.0, "CountOfChosenFirings": 0, "SubjectNodeKey": "Sharon", "ObjectNodeKey": "Marvin", "SubjectNodeKind": "person", "ObjectThingNodeKind": "person", "ObjectNodeKind": "person", "ObjectValueNodeLabel": null, "CountOfViolationsAsFirst": 0, "CountOfViolationsAsSecond": 0, "IsInContradiction": false, "CountOfPendingFirings": 0, "PendingUnit": 0},
-      {"StatementId": "Sharon|attends|Randy", "Graph": "south-park", "Subject": "Sharon", "Property": "attends", "ObjectThing": "Randy", "ObjectValue": null, "IsListed": false, "IsBuiltIn": false, "IsDetail": false, "IsStated": false, "ActivationSeq": 0, "SortOrder": 100223, "SubjectLabel": "Sharon", "PropertyLabel": "attends", "ObjectLabel": "Randy", "PropertyDatatype": "", "PropertyHasOneCurrentValue": false, "PropertyDomainClass": "Person", "PropertyRangeClass": "School", "LiteralQuote": "\"", "LiteralTypeMarker": "^^", "BuiltInSourceText": "Stated as a teaching example on this page.", "UserSourceText": "Stated by you on this page.", "NextFactSortOrder": 0, "IsLiteral": false, "ObjectText": "Randy", "Name": "Sharon attends Randy", "Words": "Sharon attends Randy", "Source": "Stated by you on this page.", "SubjectPropertyKey": "Sharon|attends", "LatestSiblingActivationSeq": 0, "IsInEffectWhenStated": false, "IsInEffect": false, "ListedUnit": 0, "InEffectUnit": 0, "ListedOffUnit": 0, "IsNextToAdd": false, "CountOfFiringsInRound1": 0, "HoldsAfterRound1": null, "CountOfFiringsInRound2": 0, "HoldsAfterRound2": null, "CountOfFiringsInRound3": 0, "HoldsAfterRound3": null, "CountOfFiringsInRound4": 0, "HoldsAfterRound4": null, "CountOfFiringsInRound5": 0, "HoldsAfterRound5": null, "CountOfFiringsInRound6": 0, "Holds": null, "IsConclusion": null, "HoldsUnit": 0, "ConclusionUnit": 0, "ConcludedRound": 0, "AncestorUnit": 0, "ParentUnit": 0, "GrandparentUnit": 0, "PlaceUnit": 0, "FirstRoundOneOrderKey": 0.0, "SnapPosition": 0.0, "FirstFiredOrderKey": 0.0, "CountOfChosenFirings": 0, "SubjectNodeKey": "Sharon", "ObjectNodeKey": "Randy", "SubjectNodeKind": "person", "ObjectThingNodeKind": "person", "ObjectNodeKind": "person", "ObjectValueNodeLabel": null, "CountOfViolationsAsFirst": 0, "CountOfViolationsAsSecond": 0, "IsInContradiction": false, "CountOfPendingFirings": 0, "PendingUnit": 0},
-      {"StatementId": "Sharon|attends|Stan", "Graph": "south-park", "Subject": "Sharon", "Property": "attends", "ObjectThing": "Stan", "ObjectValue": null, "IsListed": false, "IsBuiltIn": false, "IsDetail": false, "IsStated": false, "ActivationSeq": 0, "SortOrder": 100224, "SubjectLabel": "Sharon", "PropertyLabel": "attends", "ObjectLabel": "Stan", "PropertyDatatype": "", "PropertyHasOneCurrentValue": false, "PropertyDomainClass": "Person", "PropertyRangeClass": "School", "LiteralQuote": "\"", "LiteralTypeMarker": "^^", "BuiltInSourceText": "Stated as a teaching example on this page.", "UserSourceText": "Stated by you on this page.", "NextFactSortOrder": 0, "IsLiteral": false, "ObjectText": "Stan", "Name": "Sharon attends Stan", "Words": "Sharon attends Stan", "Source": "Stated by you on this page.", "SubjectPropertyKey": "Sharon|attends", "LatestSiblingActivationSeq": 0, "IsInEffectWhenStated": false, "IsInEffect": false, "ListedUnit": 0, "InEffectUnit": 0, "ListedOffUnit": 0, "IsNextToAdd": false, "CountOfFiringsInRound1": 0, "HoldsAfterRound1": null, "CountOfFiringsInRound2": 0, "HoldsAfterRound2": null, "CountOfFiringsInRound3": 0, "HoldsAfterRound3": null, "CountOfFiringsInRound4": 0, "HoldsAfterRound4": null, "CountOfFiringsInRound5": 0, "HoldsAfterRound5": null, "CountOfFiringsInRound6": 0, "Holds": null, "IsConclusion": null, "HoldsUnit": 0, "ConclusionUnit": 0, "ConcludedRound": 0, "AncestorUnit": 0, "ParentUnit": 0, "GrandparentUnit": 0, "PlaceUnit": 0, "FirstRoundOneOrderKey": 0.0, "SnapPosition": 0.0, "FirstFiredOrderKey": 0.0, "CountOfChosenFirings": 0, "SubjectNodeKey": "Sharon", "ObjectNodeKey": "Stan", "SubjectNodeKind": "person", "ObjectThingNodeKind": "person", "ObjectNodeKind": "person", "ObjectValueNodeLabel": null, "CountOfViolationsAsFirst": 0, "CountOfViolationsAsSecond": 0, "IsInContradiction": false, "CountOfPendingFirings": 0, "PendingUnit": 0},
-      {"StatementId": "Sharon|attends|Shelly", "Graph": "south-park", "Subject": "Sharon", "Property": "attends", "ObjectThing": "Shelly", "ObjectValue": null, "IsListed": false, "IsBuiltIn": false, "IsDetail": false, "IsStated": false, "ActivationSeq": 0, "SortOrder": 100225, "SubjectLabel": "Sharon", "PropertyLabel": "attends", "ObjectLabel": "Shelly", "PropertyDatatype": "", "PropertyHasOneCurrentValue": false, "PropertyDomainClass": "Person", "PropertyRangeClass": "School", "LiteralQuote": "\"", "LiteralTypeMarker": "^^", "BuiltInSourceText": "Stated as a teaching example on this page.", "UserSourceText": "Stated by you on this page.", "NextFactSortOrder": 0, "IsLiteral": false, "ObjectText": "Shelly", "Name": "Sharon attends Shelly", "Words": "Sharon attends Shelly", "Source": "Stated by you on this page.", "SubjectPropertyKey": "Sharon|attends", "LatestSiblingActivationSeq": 0, "IsInEffectWhenStated": false, "IsInEffect": false, "ListedUnit": 0, "InEffectUnit": 0, "ListedOffUnit": 0, "IsNextToAdd": false, "CountOfFiringsInRound1": 0, "HoldsAfterRound1": null, "CountOfFiringsInRound2": 0, "HoldsAfterRound2": null, "CountOfFiringsInRound3": 0, "HoldsAfterRound3": null, "CountOfFiringsInRound4": 0, "HoldsAfterRound4": null, "CountOfFiringsInRound5": 0, "HoldsAfterRound5": null, "CountOfFiringsInRound6": 0, "Holds": null, "IsConclusion": null, "HoldsUnit": 0, "ConclusionUnit": 0, "ConcludedRound": 0, "AncestorUnit": 0, "ParentUnit": 0, "GrandparentUnit": 0, "PlaceUnit": 0, "FirstRoundOneOrderKey": 0.0, "SnapPosition": 0.0, "FirstFiredOrderKey": 0.0, "CountOfChosenFirings": 0, "SubjectNodeKey": "Sharon", "ObjectNodeKey": "Shelly", "SubjectNodeKind": "person", "ObjectThingNodeKind": "person", "ObjectNodeKind": "person", "ObjectValueNodeLabel": null, "CountOfViolationsAsFirst": 0, "CountOfViolationsAsSecond": 0, "IsInContradiction": false, "CountOfPendingFirings": 0, "PendingUnit": 0},
-      {"StatementId": "Sharon|attends|Kyle", "Graph": "south-park", "Subject": "Sharon", "Property": "attends", "ObjectThing": "Kyle", "ObjectValue": null, "IsListed": false, "IsBuiltIn": false, "IsDetail": false, "IsStated": false, "ActivationSeq": 0, "SortOrder": 100226, "SubjectLabel": "Sharon", "PropertyLabel": "attends", "ObjectLabel": "Kyle", "PropertyDatatype": "", "PropertyHasOneCurrentValue": false, "PropertyDomainClass": "Person", "PropertyRangeClass": "School", "LiteralQuote": "\"", "LiteralTypeMarker": "^^", "BuiltInSourceText": "Stated as a teaching example on this page.", "UserSourceText": "Stated by you on this page.", "NextFactSortOrder": 0, "IsLiteral": false, "ObjectText": "Kyle", "Name": "Sharon attends Kyle", "Words": "Sharon attends Kyle", "Source": "Stated by you on this page.", "SubjectPropertyKey": "Sharon|attends", "LatestSiblingActivationSeq": 0, "IsInEffectWhenStated": false, "IsInEffect": false, "ListedUnit": 0, "InEffectUnit": 0, "ListedOffUnit": 0, "IsNextToAdd": false, "CountOfFiringsInRound1": 0, "HoldsAfterRound1": null, "CountOfFiringsInRound2": 0, "HoldsAfterRound2": null, "CountOfFiringsInRound3": 0, "HoldsAfterRound3": null, "CountOfFiringsInRound4": 0, "HoldsAfterRound4": null, "CountOfFiringsInRound5": 0, "HoldsAfterRound5": null, "CountOfFiringsInRound6": 0, "Holds": null, "IsConclusion": null, "HoldsUnit": 0, "ConclusionUnit": 0, "ConcludedRound": 0, "AncestorUnit": 0, "ParentUnit": 0, "GrandparentUnit": 0, "PlaceUnit": 0, "FirstRoundOneOrderKey": 0.0, "SnapPosition": 0.0, "FirstFiredOrderKey": 0.0, "CountOfChosenFirings": 0, "SubjectNodeKey": "Sharon", "ObjectNodeKey": "Kyle", "SubjectNodeKind": "person", "ObjectThingNodeKind": "person", "ObjectNodeKind": "person", "ObjectValueNodeLabel": null, "CountOfViolationsAsFirst": 0, "CountOfViolationsAsSecond": 0, "IsInContradiction": false, "CountOfPendingFirings": 0, "PendingUnit": 0},
-      {"StatementId": "Sharon|attends|SouthParkElementary", "Graph": "south-park", "Subject": "Sharon", "Property": "attends", "ObjectThing": "SouthParkElementary", "ObjectValue": null, "IsListed": false, "IsBuiltIn": false, "IsDetail": false, "IsStated": false, "ActivationSeq": 0, "SortOrder": 100227, "SubjectLabel": "Sharon", "PropertyLabel": "attends", "ObjectLabel": "South Park Elementary", "PropertyDatatype": "", "PropertyHasOneCurrentValue": false, "PropertyDomainClass": "Person", "PropertyRangeClass": "School", "LiteralQuote": "\"", "LiteralTypeMarker": "^^", "BuiltInSourceText": "Stated as a teaching example on this page.", "UserSourceText": "Stated by you on this page.", "NextFactSortOrder": 0, "IsLiteral": false, "ObjectText": "South Park Elementary", "Name": "Sharon attends South Park Elementary", "Words": "Sharon attends South Park Elementary", "Source": "Stated by you on this page.", "SubjectPropertyKey": "Sharon|attends", "LatestSiblingActivationSeq": 0, "IsInEffectWhenStated": false, "IsInEffect": false, "ListedUnit": 0, "InEffectUnit": 0, "ListedOffUnit": 0, "IsNextToAdd": false, "CountOfFiringsInRound1": 0, "HoldsAfterRound1": null, "CountOfFiringsInRound2": 0, "HoldsAfterRound2": null, "CountOfFiringsInRound3": 0, "HoldsAfterRound3": null, "CountOfFiringsInRound4": 0, "HoldsAfterRound4": null, "CountOfFiringsInRound5": 0, "HoldsAfterRound5": null, "CountOfFiringsInRound6": 0, "Holds": null, "IsConclusion": null, "HoldsUnit": 0, "ConclusionUnit": 0, "ConcludedRound": 0, "AncestorUnit": 0, "ParentUnit": 0, "GrandparentUnit": 0, "PlaceUnit": 0, "FirstRoundOneOrderKey": 0.0, "SnapPosition": 0.0, "FirstFiredOrderKey": 0.0, "CountOfChosenFirings": 0, "SubjectNodeKey": "Sharon", "ObjectNodeKey": "SouthParkElementary", "SubjectNodeKind": "person", "ObjectThingNodeKind": "place", "ObjectNodeKind": "place", "ObjectValueNodeLabel": null, "CountOfViolationsAsFirst": 0, "CountOfViolationsAsSecond": 0, "IsInContradiction": false, "CountOfPendingFirings": 0, "PendingUnit": 0},
-      {"StatementId": "Stan|attends|Marvin", "Graph": "south-park", "Subject": "Stan", "Property": "attends", "ObjectThing": "Marvin", "ObjectValue": null, "IsListed": false, "IsBuiltIn": false, "IsDetail": false, "IsStated": false, "ActivationSeq": 0, "SortOrder": 100228, "SubjectLabel": "Stan", "PropertyLabel": "attends", "ObjectLabel": "Marvin", "PropertyDatatype": "", "PropertyHasOneCurrentValue": false, "PropertyDomainClass": "Person", "PropertyRangeClass": "School", "LiteralQuote": "\"", "LiteralTypeMarker": "^^", "BuiltInSourceText": "Stated as a teaching example on this page.", "UserSourceText": "Stated by you on this page.", "NextFactSortOrder": 0, "IsLiteral": false, "ObjectText": "Marvin", "Name": "Stan attends Marvin", "Words": "Stan attends Marvin", "Source": "Stated by you on this page.", "SubjectPropertyKey": "Stan|attends", "LatestSiblingActivationSeq": 6, "IsInEffectWhenStated": false, "IsInEffect": false, "ListedUnit": 0, "InEffectUnit": 0, "ListedOffUnit": 0, "IsNextToAdd": false, "CountOfFiringsInRound1": 0, "HoldsAfterRound1": null, "CountOfFiringsInRound2": 0, "HoldsAfterRound2": null, "CountOfFiringsInRound3": 0, "HoldsAfterRound3": null, "CountOfFiringsInRound4": 0, "HoldsAfterRound4": null, "CountOfFiringsInRound5": 0, "HoldsAfterRound5": null, "CountOfFiringsInRound6": 0, "Holds": null, "IsConclusion": null, "HoldsUnit": 0, "ConclusionUnit": 0, "ConcludedRound": 0, "AncestorUnit": 0, "ParentUnit": 0, "GrandparentUnit": 0, "PlaceUnit": 0, "FirstRoundOneOrderKey": 0.0, "SnapPosition": 0.0, "FirstFiredOrderKey": 0.0, "CountOfChosenFirings": 0, "SubjectNodeKey": "Stan", "ObjectNodeKey": "Marvin", "SubjectNodeKind": "person", "ObjectThingNodeKind": "person", "ObjectNodeKind": "person", "ObjectValueNodeLabel": null, "CountOfViolationsAsFirst": 0, "CountOfViolationsAsSecond": 0, "IsInContradiction": false, "CountOfPendingFirings": 0, "PendingUnit": 0},
-      {"StatementId": "Stan|attends|Randy", "Graph": "south-park", "Subject": "Stan", "Property": "attends", "ObjectThing": "Randy", "ObjectValue": null, "IsListed": false, "IsBuiltIn": false, "IsDetail": false, "IsStated": false, "ActivationSeq": 0, "SortOrder": 100229, "SubjectLabel": "Stan", "PropertyLabel": "attends", "ObjectLabel": "Randy", "PropertyDatatype": "", "PropertyHasOneCurrentValue": false, "PropertyDomainClass": "Person", "PropertyRangeClass": "School", "LiteralQuote": "\"", "LiteralTypeMarker": "^^", "BuiltInSourceText": "Stated as a teaching example on this page.", "UserSourceText": "Stated by you on this page.", "NextFactSortOrder": 0, "IsLiteral": false, "ObjectText": "Randy", "Name": "Stan attends Randy", "Words": "Stan attends Randy", "Source": "Stated by you on this page.", "SubjectPropertyKey": "Stan|attends", "LatestSiblingActivationSeq": 6, "IsInEffectWhenStated": false, "IsInEffect": false, "ListedUnit": 0, "InEffectUnit": 0, "ListedOffUnit": 0, "IsNextToAdd": false, "CountOfFiringsInRound1": 0, "HoldsAfterRound1": null, "CountOfFiringsInRound2": 0, "HoldsAfterRound2": null, "CountOfFiringsInRound3": 0, "HoldsAfterRound3": null, "CountOfFiringsInRound4": 0, "HoldsAfterRound4": null, "CountOfFiringsInRound5": 0, "HoldsAfterRound5": null, "CountOfFiringsInRound6": 0, "Holds": null, "IsConclusion": null, "HoldsUnit": 0, "ConclusionUnit": 0, "ConcludedRound": 0, "AncestorUnit": 0, "ParentUnit": 0, "GrandparentUnit": 0, "PlaceUnit": 0, "FirstRoundOneOrderKey": 0.0, "SnapPosition": 0.0, "FirstFiredOrderKey": 0.0, "CountOfChosenFirings": 0, "SubjectNodeKey": "Stan", "ObjectNodeKey": "Randy", "SubjectNodeKind": "person", "ObjectThingNodeKind": "person", "ObjectNodeKind": "person", "ObjectValueNodeLabel": null, "CountOfViolationsAsFirst": 0, "CountOfViolationsAsSecond": 0, "IsInContradiction": false, "CountOfPendingFirings": 0, "PendingUnit": 0},
-      {"StatementId": "Stan|attends|Sharon", "Graph": "south-park", "Subject": "Stan", "Property": "attends", "ObjectThing": "Sharon", "ObjectValue": null, "IsListed": false, "IsBuiltIn": false, "IsDetail": false, "IsStated": false, "ActivationSeq": 0, "SortOrder": 100230, "SubjectLabel": "Stan", "PropertyLabel": "attends", "ObjectLabel": "Sharon", "PropertyDatatype": "", "PropertyHasOneCurrentValue": false, "PropertyDomainClass": "Person", "PropertyRangeClass": "School", "LiteralQuote": "\"", "LiteralTypeMarker": "^^", "BuiltInSourceText": "Stated as a teaching example on this page.", "UserSourceText": "Stated by you on this page.", "NextFactSortOrder": 0, "IsLiteral": false, "ObjectText": "Sharon", "Name": "Stan attends Sharon", "Words": "Stan attends Sharon", "Source": "Stated by you on this page.", "SubjectPropertyKey": "Stan|attends", "LatestSiblingActivationSeq": 6, "IsInEffectWhenStated": false, "IsInEffect": false, "ListedUnit": 0, "InEffectUnit": 0, "ListedOffUnit": 0, "IsNextToAdd": false, "CountOfFiringsInRound1": 0, "HoldsAfterRound1": null, "CountOfFiringsInRound2": 0, "HoldsAfterRound2": null, "CountOfFiringsInRound3": 0, "HoldsAfterRound3": null, "CountOfFiringsInRound4": 0, "HoldsAfterRound4": null, "CountOfFiringsInRound5": 0, "HoldsAfterRound5": null, "CountOfFiringsInRound6": 0, "Holds": null, "IsConclusion": null, "HoldsUnit": 0, "ConclusionUnit": 0, "ConcludedRound": 0, "AncestorUnit": 0, "ParentUnit": 0, "GrandparentUnit": 0, "PlaceUnit": 0, "FirstRoundOneOrderKey": 0.0, "SnapPosition": 0.0, "FirstFiredOrderKey": 0.0, "CountOfChosenFirings": 0, "SubjectNodeKey": "Stan", "ObjectNodeKey": "Sharon", "SubjectNodeKind": "person", "ObjectThingNodeKind": "person", "ObjectNodeKind": "person", "ObjectValueNodeLabel": null, "CountOfViolationsAsFirst": 0, "CountOfViolationsAsSecond": 0, "IsInContradiction": false, "CountOfPendingFirings": 0, "PendingUnit": 0},
-      {"StatementId": "Stan|attends|Shelly", "Graph": "south-park", "Subject": "Stan", "Property": "attends", "ObjectThing": "Shelly", "ObjectValue": null, "IsListed": false, "IsBuiltIn": false, "IsDetail": false, "IsStated": false, "ActivationSeq": 0, "SortOrder": 100231, "SubjectLabel": "Stan", "PropertyLabel": "attends", "ObjectLabel": "Shelly", "PropertyDatatype": "", "PropertyHasOneCurrentValue": false, "PropertyDomainClass": "Person", "PropertyRangeClass": "School", "LiteralQuote": "\"", "LiteralTypeMarker": "^^", "BuiltInSourceText": "Stated as a teaching example on this page.", "UserSourceText": "Stated by you on this page.", "NextFactSortOrder": 0, "IsLiteral": false, "ObjectText": "Shelly", "Name": "Stan attends Shelly", "Words": "Stan attends Shelly", "Source": "Stated by you on this page.", "SubjectPropertyKey": "Stan|attends", "LatestSiblingActivationSeq": 6, "IsInEffectWhenStated": false, "IsInEffect": false, "ListedUnit": 0, "InEffectUnit": 0, "ListedOffUnit": 0, "IsNextToAdd": false, "CountOfFiringsInRound1": 0, "HoldsAfterRound1": null, "CountOfFiringsInRound2": 0, "HoldsAfterRound2": null, "CountOfFiringsInRound3": 0, "HoldsAfterRound3": null, "CountOfFiringsInRound4": 0, "HoldsAfterRound4": null, "CountOfFiringsInRound5": 0, "HoldsAfterRound5": null, "CountOfFiringsInRound6": 0, "Holds": null, "IsConclusion": null, "HoldsUnit": 0, "ConclusionUnit": 0, "ConcludedRound": 0, "AncestorUnit": 0, "ParentUnit": 0, "GrandparentUnit": 0, "PlaceUnit": 0, "FirstRoundOneOrderKey": 0.0, "SnapPosition": 0.0, "FirstFiredOrderKey": 0.0, "CountOfChosenFirings": 0, "SubjectNodeKey": "Stan", "ObjectNodeKey": "Shelly", "SubjectNodeKind": "person", "ObjectThingNodeKind": "person", "ObjectNodeKind": "person", "ObjectValueNodeLabel": null, "CountOfViolationsAsFirst": 0, "CountOfViolationsAsSecond": 0, "IsInContradiction": false, "CountOfPendingFirings": 0, "PendingUnit": 0},
-      {"StatementId": "Stan|attends|Kyle", "Graph": "south-park", "Subject": "Stan", "Property": "attends", "ObjectThing": "Kyle", "ObjectValue": null, "IsListed": false, "IsBuiltIn": false, "IsDetail": false, "IsStated": false, "ActivationSeq": 0, "SortOrder": 100232, "SubjectLabel": "Stan", "PropertyLabel": "attends", "ObjectLabel": "Kyle", "PropertyDatatype": "", "PropertyHasOneCurrentValue": false, "PropertyDomainClass": "Person", "PropertyRangeClass": "School", "LiteralQuote": "\"", "LiteralTypeMarker": "^^", "BuiltInSourceText": "Stated as a teaching example on this page.", "UserSourceText": "Stated by you on this page.", "NextFactSortOrder": 0, "IsLiteral": false, "ObjectText": "Kyle", "Name": "Stan attends Kyle", "Words": "Stan attends Kyle", "Source": "Stated by you on this page.", "SubjectPropertyKey": "Stan|attends", "LatestSiblingActivationSeq": 6, "IsInEffectWhenStated": false, "IsInEffect": false, "ListedUnit": 0, "InEffectUnit": 0, "ListedOffUnit": 0, "IsNextToAdd": false, "CountOfFiringsInRound1": 0, "HoldsAfterRound1": null, "CountOfFiringsInRound2": 0, "HoldsAfterRound2": null, "CountOfFiringsInRound3": 0, "HoldsAfterRound3": null, "CountOfFiringsInRound4": 0, "HoldsAfterRound4": null, "CountOfFiringsInRound5": 0, "HoldsAfterRound5": null, "CountOfFiringsInRound6": 0, "Holds": null, "IsConclusion": null, "HoldsUnit": 0, "ConclusionUnit": 0, "ConcludedRound": 0, "AncestorUnit": 0, "ParentUnit": 0, "GrandparentUnit": 0, "PlaceUnit": 0, "FirstRoundOneOrderKey": 0.0, "SnapPosition": 0.0, "FirstFiredOrderKey": 0.0, "CountOfChosenFirings": 0, "SubjectNodeKey": "Stan", "ObjectNodeKey": "Kyle", "SubjectNodeKind": "person", "ObjectThingNodeKind": "person", "ObjectNodeKind": "person", "ObjectValueNodeLabel": null, "CountOfViolationsAsFirst": 0, "CountOfViolationsAsSecond": 0, "IsInContradiction": false, "CountOfPendingFirings": 0, "PendingUnit": 0},
-      {"StatementId": "Stan|attends|SouthParkElementary", "Graph": "south-park", "Subject": "Stan", "Property": "attends", "ObjectThing": "SouthParkElementary", "ObjectValue": null, "IsListed": true, "IsBuiltIn": true, "IsDetail": false, "IsStated": true, "ActivationSeq": 6, "SortOrder": 6, "SubjectLabel": "Stan", "PropertyLabel": "attends", "ObjectLabel": "South Park Elementary", "PropertyDatatype": "", "PropertyHasOneCurrentValue": false, "PropertyDomainClass": "Person", "PropertyRangeClass": "School", "LiteralQuote": "\"", "LiteralTypeMarker": "^^", "BuiltInSourceText": "Stated as a teaching example on this page.", "UserSourceText": "Stated by you on this page.", "NextFactSortOrder": 0, "IsLiteral": false, "ObjectText": "South Park Elementary", "Name": "Stan attends South Park Elementary", "Words": "Stan attends South Park Elementary", "Source": "Stated as a teaching example on this page.", "SubjectPropertyKey": "Stan|attends", "LatestSiblingActivationSeq": 6, "IsInEffectWhenStated": true, "IsInEffect": true, "ListedUnit": 1, "InEffectUnit": 1, "ListedOffUnit": 0, "IsNextToAdd": false, "CountOfFiringsInRound1": 0, "HoldsAfterRound1": true, "CountOfFiringsInRound2": 0, "HoldsAfterRound2": true, "CountOfFiringsInRound3": 0, "HoldsAfterRound3": true, "CountOfFiringsInRound4": 0, "HoldsAfterRound4": true, "CountOfFiringsInRound5": 0, "HoldsAfterRound5": true, "CountOfFiringsInRound6": 0, "Holds": true, "IsConclusion": null, "HoldsUnit": 1, "ConclusionUnit": 0, "ConcludedRound": 0, "AncestorUnit": 0, "ParentUnit": 0, "GrandparentUnit": 0, "PlaceUnit": 1, "FirstRoundOneOrderKey": 0.0, "SnapPosition": 6.0, "FirstFiredOrderKey": 0.0, "CountOfChosenFirings": 0, "SubjectNodeKey": "Stan", "ObjectNodeKey": "SouthParkElementary", "SubjectNodeKind": "person", "ObjectThingNodeKind": "place", "ObjectNodeKind": "place", "ObjectValueNodeLabel": null, "CountOfViolationsAsFirst": 0, "CountOfViolationsAsSecond": 0, "IsInContradiction": false, "CountOfPendingFirings": 0, "PendingUnit": 0},
-      {"StatementId": "Shelly|attends|Marvin", "Graph": "south-park", "Subject": "Shelly", "Property": "attends", "ObjectThing": "Marvin", "ObjectValue": null, "IsListed": false, "IsBuiltIn": false, "IsDetail": false, "IsStated": false, "ActivationSeq": 0, "SortOrder": 100234, "SubjectLabel": "Shelly", "PropertyLabel": "attends", "ObjectLabel": "Marvin", "PropertyDatatype": "", "PropertyHasOneCurrentValue": false, "PropertyDomainClass": "Person", "PropertyRangeClass": "School", "LiteralQuote": "\"", "LiteralTypeMarker": "^^", "BuiltInSourceText": "Stated as a teaching example on this page.", "UserSourceText": "Stated by you on this page.", "NextFactSortOrder": 0, "IsLiteral": false, "ObjectText": "Marvin", "Name": "Shelly attends Marvin", "Words": "Shelly attends Marvin", "Source": "Stated by you on this page.", "SubjectPropertyKey": "Shelly|attends", "LatestSiblingActivationSeq": 0, "IsInEffectWhenStated": false, "IsInEffect": false, "ListedUnit": 0, "InEffectUnit": 0, "ListedOffUnit": 0, "IsNextToAdd": false, "CountOfFiringsInRound1": 0, "HoldsAfterRound1": null, "CountOfFiringsInRound2": 0, "HoldsAfterRound2": null, "CountOfFiringsInRound3": 0, "HoldsAfterRound3": null, "CountOfFiringsInRound4": 0, "HoldsAfterRound4": null, "CountOfFiringsInRound5": 0, "HoldsAfterRound5": null, "CountOfFiringsInRound6": 0, "Holds": null, "IsConclusion": null, "HoldsUnit": 0, "ConclusionUnit": 0, "ConcludedRound": 0, "AncestorUnit": 0, "ParentUnit": 0, "GrandparentUnit": 0, "PlaceUnit": 0, "FirstRoundOneOrderKey": 0.0, "SnapPosition": 0.0, "FirstFiredOrderKey": 0.0, "CountOfChosenFirings": 0, "SubjectNodeKey": "Shelly", "ObjectNodeKey": "Marvin", "SubjectNodeKind": "person", "ObjectThingNodeKind": "person", "ObjectNodeKind": "person", "ObjectValueNodeLabel": null, "CountOfViolationsAsFirst": 0, "CountOfViolationsAsSecond": 0, "IsInContradiction": false, "CountOfPendingFirings": 0, "PendingUnit": 0},
-      {"StatementId": "Shelly|attends|Randy", "Graph": "south-park", "Subject": "Shelly", "Property": "attends", "ObjectThing": "Randy", "ObjectValue": null, "IsListed": false, "IsBuiltIn": false, "IsDetail": false, "IsStated": false, "ActivationSeq": 0, "SortOrder": 100235, "SubjectLabel": "Shelly", "PropertyLabel": "attends", "ObjectLabel": "Randy", "PropertyDatatype": "", "PropertyHasOneCurrentValue": false, "PropertyDomainClass": "Person", "PropertyRangeClass": "School", "LiteralQuote": "\"", "LiteralTypeMarker": "^^", "BuiltInSourceText": "Stated as a teaching example on this page.", "UserSourceText": "Stated by you on this page.", "NextFactSortOrder": 0, "IsLiteral": false, "ObjectText": "Randy", "Name": "Shelly attends Randy", "Words": "Shelly attends Randy", "Source": "Stated by you on this page.", "SubjectPropertyKey": "Shelly|attends", "LatestSiblingActivationSeq": 0, "IsInEffectWhenStated": false, "IsInEffect": false, "ListedUnit": 0, "InEffectUnit": 0, "ListedOffUnit": 0, "IsNextToAdd": false, "CountOfFiringsInRound1": 0, "HoldsAfterRound1": null, "CountOfFiringsInRound2": 0, "HoldsAfterRound2": null, "CountOfFiringsInRound3": 0, "HoldsAfterRound3": null, "CountOfFiringsInRound4": 0, "HoldsAfterRound4": null, "CountOfFiringsInRound5": 0, "HoldsAfterRound5": null, "CountOfFiringsInRound6": 0, "Holds": null, "IsConclusion": null, "HoldsUnit": 0, "ConclusionUnit": 0, "ConcludedRound": 0, "AncestorUnit": 0, "ParentUnit": 0, "GrandparentUnit": 0, "PlaceUnit": 0, "FirstRoundOneOrderKey": 0.0, "SnapPosition": 0.0, "FirstFiredOrderKey": 0.0, "CountOfChosenFirings": 0, "SubjectNodeKey": "Shelly", "ObjectNodeKey": "Randy", "SubjectNodeKind": "person", "ObjectThingNodeKind": "person", "ObjectNodeKind": "person", "ObjectValueNodeLabel": null, "CountOfViolationsAsFirst": 0, "CountOfViolationsAsSecond": 0, "IsInContradiction": false, "CountOfPendingFirings": 0, "PendingUnit": 0},
-      {"StatementId": "Shelly|attends|Sharon", "Graph": "south-park", "Subject": "Shelly", "Property": "attends", "ObjectThing": "Sharon", "ObjectValue": null, "IsListed": false, "IsBuiltIn": false, "IsDetail": false, "IsStated": false, "ActivationSeq": 0, "SortOrder": 100236, "SubjectLabel": "Shelly", "PropertyLabel": "attends", "ObjectLabel": "Sharon", "PropertyDatatype": "", "PropertyHasOneCurrentValue": false, "PropertyDomainClass": "Person", "PropertyRangeClass": "School", "LiteralQuote": "\"", "LiteralTypeMarker": "^^", "BuiltInSourceText": "Stated as a teaching example on this page.", "UserSourceText": "Stated by you on this page.", "NextFactSortOrder": 0, "IsLiteral": false, "ObjectText": "Sharon", "Name": "Shelly attends Sharon", "Words": "Shelly attends Sharon", "Source": "Stated by you on this page.", "SubjectPropertyKey": "Shelly|attends", "LatestSiblingActivationSeq": 0, "IsInEffectWhenStated": false, "IsInEffect": false, "ListedUnit": 0, "InEffectUnit": 0, "ListedOffUnit": 0, "IsNextToAdd": false, "CountOfFiringsInRound1": 0, "HoldsAfterRound1": null, "CountOfFiringsInRound2": 0, "HoldsAfterRound2": null, "CountOfFiringsInRound3": 0, "HoldsAfterRound3": null, "CountOfFiringsInRound4": 0, "HoldsAfterRound4": null, "CountOfFiringsInRound5": 0, "HoldsAfterRound5": null, "CountOfFiringsInRound6": 0, "Holds": null, "IsConclusion": null, "HoldsUnit": 0, "ConclusionUnit": 0, "ConcludedRound": 0, "AncestorUnit": 0, "ParentUnit": 0, "GrandparentUnit": 0, "PlaceUnit": 0, "FirstRoundOneOrderKey": 0.0, "SnapPosition": 0.0, "FirstFiredOrderKey": 0.0, "CountOfChosenFirings": 0, "SubjectNodeKey": "Shelly", "ObjectNodeKey": "Sharon", "SubjectNodeKind": "person", "ObjectThingNodeKind": "person", "ObjectNodeKind": "person", "ObjectValueNodeLabel": null, "CountOfViolationsAsFirst": 0, "CountOfViolationsAsSecond": 0, "IsInContradiction": false, "CountOfPendingFirings": 0, "PendingUnit": 0},
-      {"StatementId": "Shelly|attends|Stan", "Graph": "south-park", "Subject": "Shelly", "Property": "attends", "ObjectThing": "Stan", "ObjectValue": null, "IsListed": false, "IsBuiltIn": false, "IsDetail": false, "IsStated": false, "ActivationSeq": 0, "SortOrder": 100237, "SubjectLabel": "Shelly", "PropertyLabel": "attends", "ObjectLabel": "Stan", "PropertyDatatype": "", "PropertyHasOneCurrentValue": false, "PropertyDomainClass": "Person", "PropertyRangeClass": "School", "LiteralQuote": "\"", "LiteralTypeMarker": "^^", "BuiltInSourceText": "Stated as a teaching example on this page.", "UserSourceText": "Stated by you on this page.", "NextFactSortOrder": 0, "IsLiteral": false, "ObjectText": "Stan", "Name": "Shelly attends Stan", "Words": "Shelly attends Stan", "Source": "Stated by you on this page.", "SubjectPropertyKey": "Shelly|attends", "LatestSiblingActivationSeq": 0, "IsInEffectWhenStated": false, "IsInEffect": false, "ListedUnit": 0, "InEffectUnit": 0, "ListedOffUnit": 0, "IsNextToAdd": false, "CountOfFiringsInRound1": 0, "HoldsAfterRound1": null, "CountOfFiringsInRound2": 0, "HoldsAfterRound2": null, "CountOfFiringsInRound3": 0, "HoldsAfterRound3": null, "CountOfFiringsInRound4": 0, "HoldsAfterRound4": null, "CountOfFiringsInRound5": 0, "HoldsAfterRound5": null, "CountOfFiringsInRound6": 0, "Holds": null, "IsConclusion": null, "HoldsUnit": 0, "ConclusionUnit": 0, "ConcludedRound": 0, "AncestorUnit": 0, "ParentUnit": 0, "GrandparentUnit": 0, "PlaceUnit": 0, "FirstRoundOneOrderKey": 0.0, "SnapPosition": 0.0, "FirstFiredOrderKey": 0.0, "CountOfChosenFirings": 0, "SubjectNodeKey": "Shelly", "ObjectNodeKey": "Stan", "SubjectNodeKind": "person", "ObjectThingNodeKind": "person", "ObjectNodeKind": "person", "ObjectValueNodeLabel": null, "CountOfViolationsAsFirst": 0, "CountOfViolationsAsSecond": 0, "IsInContradiction": false, "CountOfPendingFirings": 0, "PendingUnit": 0},
-      {"StatementId": "Shelly|attends|Kyle", "Graph": "south-park", "Subject": "Shelly", "Property": "attends", "ObjectThing": "Kyle", "ObjectValue": null, "IsListed": false, "IsBuiltIn": false, "IsDetail": false, "IsStated": false, "ActivationSeq": 0, "SortOrder": 100238, "SubjectLabel": "Shelly", "PropertyLabel": "attends", "ObjectLabel": "Kyle", "PropertyDatatype": "", "PropertyHasOneCurrentValue": false, "PropertyDomainClass": "Person", "PropertyRangeClass": "School", "LiteralQuote": "\"", "LiteralTypeMarker": "^^", "BuiltInSourceText": "Stated as a teaching example on this page.", "UserSourceText": "Stated by you on this page.", "NextFactSortOrder": 0, "IsLiteral": false, "ObjectText": "Kyle", "Name": "Shelly attends Kyle", "Words": "Shelly attends Kyle", "Source": "Stated by you on this page.", "SubjectPropertyKey": "Shelly|attends", "LatestSiblingActivationSeq": 0, "IsInEffectWhenStated": false, "IsInEffect": false, "ListedUnit": 0, "InEffectUnit": 0, "ListedOffUnit": 0, "IsNextToAdd": false, "CountOfFiringsInRound1": 0, "HoldsAfterRound1": null, "CountOfFiringsInRound2": 0, "HoldsAfterRound2": null, "CountOfFiringsInRound3": 0, "HoldsAfterRound3": null, "CountOfFiringsInRound4": 0, "HoldsAfterRound4": null, "CountOfFiringsInRound5": 0, "HoldsAfterRound5": null, "CountOfFiringsInRound6": 0, "Holds": null, "IsConclusion": null, "HoldsUnit": 0, "ConclusionUnit": 0, "ConcludedRound": 0, "AncestorUnit": 0, "ParentUnit": 0, "GrandparentUnit": 0, "PlaceUnit": 0, "FirstRoundOneOrderKey": 0.0, "SnapPosition": 0.0, "FirstFiredOrderKey": 0.0, "CountOfChosenFirings": 0, "SubjectNodeKey": "Shelly", "ObjectNodeKey": "Kyle", "SubjectNodeKind": "person", "ObjectThingNodeKind": "person", "ObjectNodeKind": "person", "ObjectValueNodeLabel": null, "CountOfViolationsAsFirst": 0, "CountOfViolationsAsSecond": 0, "IsInContradiction": false, "CountOfPendingFirings": 0, "PendingUnit": 0},
-      {"StatementId": "Shelly|attends|SouthParkElementary", "Graph": "south-park", "Subject": "Shelly", "Property": "attends", "ObjectThing": "SouthParkElementary", "ObjectValue": null, "IsListed": false, "IsBuiltIn": false, "IsDetail": false, "IsStated": false, "ActivationSeq": 0, "SortOrder": 100239, "SubjectLabel": "Shelly", "PropertyLabel": "attends", "ObjectLabel": "South Park Elementary", "PropertyDatatype": "", "PropertyHasOneCurrentValue": false, "PropertyDomainClass": "Person", "PropertyRangeClass": "School", "LiteralQuote": "\"", "LiteralTypeMarker": "^^", "BuiltInSourceText": "Stated as a teaching example on this page.", "UserSourceText": "Stated by you on this page.", "NextFactSortOrder": 0, "IsLiteral": false, "ObjectText": "South Park Elementary", "Name": "Shelly attends South Park Elementary", "Words": "Shelly attends South Park Elementary", "Source": "Stated by you on this page.", "SubjectPropertyKey": "Shelly|attends", "LatestSiblingActivationSeq": 0, "IsInEffectWhenStated": false, "IsInEffect": false, "ListedUnit": 0, "InEffectUnit": 0, "ListedOffUnit": 0, "IsNextToAdd": false, "CountOfFiringsInRound1": 0, "HoldsAfterRound1": null, "CountOfFiringsInRound2": 0, "HoldsAfterRound2": null, "CountOfFiringsInRound3": 0, "HoldsAfterRound3": null, "CountOfFiringsInRound4": 0, "HoldsAfterRound4": null, "CountOfFiringsInRound5": 0, "HoldsAfterRound5": null, "CountOfFiringsInRound6": 0, "Holds": null, "IsConclusion": null, "HoldsUnit": 0, "ConclusionUnit": 0, "ConcludedRound": 0, "AncestorUnit": 0, "ParentUnit": 0, "GrandparentUnit": 0, "PlaceUnit": 0, "FirstRoundOneOrderKey": 0.0, "SnapPosition": 0.0, "FirstFiredOrderKey": 0.0, "CountOfChosenFirings": 0, "SubjectNodeKey": "Shelly", "ObjectNodeKey": "SouthParkElementary", "SubjectNodeKind": "person", "ObjectThingNodeKind": "place", "ObjectNodeKind": "place", "ObjectValueNodeLabel": null, "CountOfViolationsAsFirst": 0, "CountOfViolationsAsSecond": 0, "IsInContradiction": false, "CountOfPendingFirings": 0, "PendingUnit": 0},
-      {"StatementId": "Kyle|attends|Marvin", "Graph": "south-park", "Subject": "Kyle", "Property": "attends", "ObjectThing": "Marvin", "ObjectValue": null, "IsListed": false, "IsBuiltIn": false, "IsDetail": false, "IsStated": false, "ActivationSeq": 0, "SortOrder": 100240, "SubjectLabel": "Kyle", "PropertyLabel": "attends", "ObjectLabel": "Marvin", "PropertyDatatype": "", "PropertyHasOneCurrentValue": false, "PropertyDomainClass": "Person", "PropertyRangeClass": "School", "LiteralQuote": "\"", "LiteralTypeMarker": "^^", "BuiltInSourceText": "Stated as a teaching example on this page.", "UserSourceText": "Stated by you on this page.", "NextFactSortOrder": 0, "IsLiteral": false, "ObjectText": "Marvin", "Name": "Kyle attends Marvin", "Words": "Kyle attends Marvin", "Source": "Stated by you on this page.", "SubjectPropertyKey": "Kyle|attends", "LatestSiblingActivationSeq": 0, "IsInEffectWhenStated": false, "IsInEffect": false, "ListedUnit": 0, "InEffectUnit": 0, "ListedOffUnit": 0, "IsNextToAdd": false, "CountOfFiringsInRound1": 0, "HoldsAfterRound1": null, "CountOfFiringsInRound2": 0, "HoldsAfterRound2": null, "CountOfFiringsInRound3": 0, "HoldsAfterRound3": null, "CountOfFiringsInRound4": 0, "HoldsAfterRound4": null, "CountOfFiringsInRound5": 0, "HoldsAfterRound5": null, "CountOfFiringsInRound6": 0, "Holds": null, "IsConclusion": null, "HoldsUnit": 0, "ConclusionUnit": 0, "ConcludedRound": 0, "AncestorUnit": 0, "ParentUnit": 0, "GrandparentUnit": 0, "PlaceUnit": 0, "FirstRoundOneOrderKey": 0.0, "SnapPosition": 0.0, "FirstFiredOrderKey": 0.0, "CountOfChosenFirings": 0, "SubjectNodeKey": "Kyle", "ObjectNodeKey": "Marvin", "SubjectNodeKind": "person", "ObjectThingNodeKind": "person", "ObjectNodeKind": "person", "ObjectValueNodeLabel": null, "CountOfViolationsAsFirst": 0, "CountOfViolationsAsSecond": 0, "IsInContradiction": false, "CountOfPendingFirings": 0, "PendingUnit": 0},
-      {"StatementId": "Kyle|attends|Randy", "Graph": "south-park", "Subject": "Kyle", "Property": "attends", "ObjectThing": "Randy", "ObjectValue": null, "IsListed": false, "IsBuiltIn": false, "IsDetail": false, "IsStated": false, "ActivationSeq": 0, "SortOrder": 100241, "SubjectLabel": "Kyle", "PropertyLabel": "attends", "ObjectLabel": "Randy", "PropertyDatatype": "", "PropertyHasOneCurrentValue": false, "PropertyDomainClass": "Person", "PropertyRangeClass": "School", "LiteralQuote": "\"", "LiteralTypeMarker": "^^", "BuiltInSourceText": "Stated as a teaching example on this page.", "UserSourceText": "Stated by you on this page.", "NextFactSortOrder": 0, "IsLiteral": false, "ObjectText": "Randy", "Name": "Kyle attends Randy", "Words": "Kyle attends Randy", "Source": "Stated by you on this page.", "SubjectPropertyKey": "Kyle|attends", "LatestSiblingActivationSeq": 0, "IsInEffectWhenStated": false, "IsInEffect": false, "ListedUnit": 0, "InEffectUnit": 0, "ListedOffUnit": 0, "IsNextToAdd": false, "CountOfFiringsInRound1": 0, "HoldsAfterRound1": null, "CountOfFiringsInRound2": 0, "HoldsAfterRound2": null, "CountOfFiringsInRound3": 0, "HoldsAfterRound3": null, "CountOfFiringsInRound4": 0, "HoldsAfterRound4": null, "CountOfFiringsInRound5": 0, "HoldsAfterRound5": null, "CountOfFiringsInRound6": 0, "Holds": null, "IsConclusion": null, "HoldsUnit": 0, "ConclusionUnit": 0, "ConcludedRound": 0, "AncestorUnit": 0, "ParentUnit": 0, "GrandparentUnit": 0, "PlaceUnit": 0, "FirstRoundOneOrderKey": 0.0, "SnapPosition": 0.0, "FirstFiredOrderKey": 0.0, "CountOfChosenFirings": 0, "SubjectNodeKey": "Kyle", "ObjectNodeKey": "Randy", "SubjectNodeKind": "person", "ObjectThingNodeKind": "person", "ObjectNodeKind": "person", "ObjectValueNodeLabel": null, "CountOfViolationsAsFirst": 0, "CountOfViolationsAsSecond": 0, "IsInContradiction": false, "CountOfPendingFirings": 0, "PendingUnit": 0},
-      {"StatementId": "Kyle|attends|Sharon", "Graph": "south-park", "Subject": "Kyle", "Property": "attends", "ObjectThing": "Sharon", "ObjectValue": null, "IsListed": false, "IsBuiltIn": false, "IsDetail": false, "IsStated": false, "ActivationSeq": 0, "SortOrder": 100242, "SubjectLabel": "Kyle", "PropertyLabel": "attends", "ObjectLabel": "Sharon", "PropertyDatatype": "", "PropertyHasOneCurrentValue": false, "PropertyDomainClass": "Person", "PropertyRangeClass": "School", "LiteralQuote": "\"", "LiteralTypeMarker": "^^", "BuiltInSourceText": "Stated as a teaching example on this page.", "UserSourceText": "Stated by you on this page.", "NextFactSortOrder": 0, "IsLiteral": false, "ObjectText": "Sharon", "Name": "Kyle attends Sharon", "Words": "Kyle attends Sharon", "Source": "Stated by you on this page.", "SubjectPropertyKey": "Kyle|attends", "LatestSiblingActivationSeq": 0, "IsInEffectWhenStated": false, "IsInEffect": false, "ListedUnit": 0, "InEffectUnit": 0, "ListedOffUnit": 0, "IsNextToAdd": false, "CountOfFiringsInRound1": 0, "HoldsAfterRound1": null, "CountOfFiringsInRound2": 0, "HoldsAfterRound2": null, "CountOfFiringsInRound3": 0, "HoldsAfterRound3": null, "CountOfFiringsInRound4": 0, "HoldsAfterRound4": null, "CountOfFiringsInRound5": 0, "HoldsAfterRound5": null, "CountOfFiringsInRound6": 0, "Holds": null, "IsConclusion": null, "HoldsUnit": 0, "ConclusionUnit": 0, "ConcludedRound": 0, "AncestorUnit": 0, "ParentUnit": 0, "GrandparentUnit": 0, "PlaceUnit": 0, "FirstRoundOneOrderKey": 0.0, "SnapPosition": 0.0, "FirstFiredOrderKey": 0.0, "CountOfChosenFirings": 0, "SubjectNodeKey": "Kyle", "ObjectNodeKey": "Sharon", "SubjectNodeKind": "person", "ObjectThingNodeKind": "person", "ObjectNodeKind": "person", "ObjectValueNodeLabel": null, "CountOfViolationsAsFirst": 0, "CountOfViolationsAsSecond": 0, "IsInContradiction": false, "CountOfPendingFirings": 0, "PendingUnit": 0},
-      {"StatementId": "Kyle|attends|Stan", "Graph": "south-park", "Subject": "Kyle", "Property": "attends", "ObjectThing": "Stan", "ObjectValue": null, "IsListed": false, "IsBuiltIn": false, "IsDetail": false, "IsStated": false, "ActivationSeq": 0, "SortOrder": 100243, "SubjectLabel": "Kyle", "PropertyLabel": "attends", "ObjectLabel": "Stan", "PropertyDatatype": "", "PropertyHasOneCurrentValue": false, "PropertyDomainClass": "Person", "PropertyRangeClass": "School", "LiteralQuote": "\"", "LiteralTypeMarker": "^^", "BuiltInSourceText": "Stated as a teaching example on this page.", "UserSourceText": "Stated by you on this page.", "NextFactSortOrder": 0, "IsLiteral": false, "ObjectText": "Stan", "Name": "Kyle attends Stan", "Words": "Kyle attends Stan", "Source": "Stated by you on this page.", "SubjectPropertyKey": "Kyle|attends", "LatestSiblingActivationSeq": 0, "IsInEffectWhenStated": false, "IsInEffect": false, "ListedUnit": 0, "InEffectUnit": 0, "ListedOffUnit": 0, "IsNextToAdd": false, "CountOfFiringsInRound1": 0, "HoldsAfterRound1": null, "CountOfFiringsInRound2": 0, "HoldsAfterRound2": null, "CountOfFiringsInRound3": 0, "HoldsAfterRound3": null, "CountOfFiringsInRound4": 0, "HoldsAfterRound4": null, "CountOfFiringsInRound5": 0, "HoldsAfterRound5": null, "CountOfFiringsInRound6": 0, "Holds": null, "IsConclusion": null, "HoldsUnit": 0, "ConclusionUnit": 0, "ConcludedRound": 0, "AncestorUnit": 0, "ParentUnit": 0, "GrandparentUnit": 0, "PlaceUnit": 0, "FirstRoundOneOrderKey": 0.0, "SnapPosition": 0.0, "FirstFiredOrderKey": 0.0, "CountOfChosenFirings": 0, "SubjectNodeKey": "Kyle", "ObjectNodeKey": "Stan", "SubjectNodeKind": "person", "ObjectThingNodeKind": "person", "ObjectNodeKind": "person", "ObjectValueNodeLabel": null, "CountOfViolationsAsFirst": 0, "CountOfViolationsAsSecond": 0, "IsInContradiction": false, "CountOfPendingFirings": 0, "PendingUnit": 0},
-      {"StatementId": "Kyle|attends|Shelly", "Graph": "south-park", "Subject": "Kyle", "Property": "attends", "ObjectThing": "Shelly", "ObjectValue": null, "IsListed": false, "IsBuiltIn": false, "IsDetail": false, "IsStated": false, "ActivationSeq": 0, "SortOrder": 100244, "SubjectLabel": "Kyle", "PropertyLabel": "attends", "ObjectLabel": "Shelly", "PropertyDatatype": "", "PropertyHasOneCurrentValue": false, "PropertyDomainClass": "Person", "PropertyRangeClass": "School", "LiteralQuote": "\"", "LiteralTypeMarker": "^^", "BuiltInSourceText": "Stated as a teaching example on this page.", "UserSourceText": "Stated by you on this page.", "NextFactSortOrder": 0, "IsLiteral": false, "ObjectText": "Shelly", "Name": "Kyle attends Shelly", "Words": "Kyle attends Shelly", "Source": "Stated by you on this page.", "SubjectPropertyKey": "Kyle|attends", "LatestSiblingActivationSeq": 0, "IsInEffectWhenStated": false, "IsInEffect": false, "ListedUnit": 0, "InEffectUnit": 0, "ListedOffUnit": 0, "IsNextToAdd": false, "CountOfFiringsInRound1": 0, "HoldsAfterRound1": null, "CountOfFiringsInRound2": 0, "HoldsAfterRound2": null, "CountOfFiringsInRound3": 0, "HoldsAfterRound3": null, "CountOfFiringsInRound4": 0, "HoldsAfterRound4": null, "CountOfFiringsInRound5": 0, "HoldsAfterRound5": null, "CountOfFiringsInRound6": 0, "Holds": null, "IsConclusion": null, "HoldsUnit": 0, "ConclusionUnit": 0, "ConcludedRound": 0, "AncestorUnit": 0, "ParentUnit": 0, "GrandparentUnit": 0, "PlaceUnit": 0, "FirstRoundOneOrderKey": 0.0, "SnapPosition": 0.0, "FirstFiredOrderKey": 0.0, "CountOfChosenFirings": 0, "SubjectNodeKey": "Kyle", "ObjectNodeKey": "Shelly", "SubjectNodeKind": "person", "ObjectThingNodeKind": "person", "ObjectNodeKind": "person", "ObjectValueNodeLabel": null, "CountOfViolationsAsFirst": 0, "CountOfViolationsAsSecond": 0, "IsInContradiction": false, "CountOfPendingFirings": 0, "PendingUnit": 0},
-      {"StatementId": "Kyle|attends|SouthParkElementary", "Graph": "south-park", "Subject": "Kyle", "Property": "attends", "ObjectThing": "SouthParkElementary", "ObjectValue": null, "IsListed": false, "IsBuiltIn": false, "IsDetail": false, "IsStated": false, "ActivationSeq": 0, "SortOrder": 100245, "SubjectLabel": "Kyle", "PropertyLabel": "attends", "ObjectLabel": "South Park Elementary", "PropertyDatatype": "", "PropertyHasOneCurrentValue": false, "PropertyDomainClass": "Person", "PropertyRangeClass": "School", "LiteralQuote": "\"", "LiteralTypeMarker": "^^", "BuiltInSourceText": "Stated as a teaching example on this page.", "UserSourceText": "Stated by you on this page.", "NextFactSortOrder": 0, "IsLiteral": false, "ObjectText": "South Park Elementary", "Name": "Kyle attends South Park Elementary", "Words": "Kyle attends South Park Elementary", "Source": "Stated by you on this page.", "SubjectPropertyKey": "Kyle|attends", "LatestSiblingActivationSeq": 0, "IsInEffectWhenStated": false, "IsInEffect": false, "ListedUnit": 0, "InEffectUnit": 0, "ListedOffUnit": 0, "IsNextToAdd": false, "CountOfFiringsInRound1": 0, "HoldsAfterRound1": null, "CountOfFiringsInRound2": 0, "HoldsAfterRound2": null, "CountOfFiringsInRound3": 0, "HoldsAfterRound3": null, "CountOfFiringsInRound4": 0, "HoldsAfterRound4": null, "CountOfFiringsInRound5": 0, "HoldsAfterRound5": null, "CountOfFiringsInRound6": 0, "Holds": null, "IsConclusion": null, "HoldsUnit": 0, "ConclusionUnit": 0, "ConcludedRound": 0, "AncestorUnit": 0, "ParentUnit": 0, "GrandparentUnit": 0, "PlaceUnit": 0, "FirstRoundOneOrderKey": 0.0, "SnapPosition": 0.0, "FirstFiredOrderKey": 0.0, "CountOfChosenFirings": 0, "SubjectNodeKey": "Kyle", "ObjectNodeKey": "SouthParkElementary", "SubjectNodeKind": "person", "ObjectThingNodeKind": "place", "ObjectNodeKind": "place", "ObjectValueNodeLabel": null, "CountOfViolationsAsFirst": 0, "CountOfViolationsAsSecond": 0, "IsInContradiction": false, "CountOfPendingFirings": 0, "PendingUnit": 0},
-      {"StatementId": "SouthParkElementary|attends|Marvin", "Graph": "south-park", "Subject": "SouthParkElementary", "Property": "attends", "ObjectThing": "Marvin", "ObjectValue": null, "IsListed": false, "IsBuiltIn": false, "IsDetail": false, "IsStated": false, "ActivationSeq": 0, "SortOrder": 100246, "SubjectLabel": "South Park Elementary", "PropertyLabel": "attends", "ObjectLabel": "Marvin", "PropertyDatatype": "", "PropertyHasOneCurrentValue": false, "PropertyDomainClass": "Person", "PropertyRangeClass": "School", "LiteralQuote": "\"", "LiteralTypeMarker": "^^", "BuiltInSourceText": "Stated as a teaching example on this page.", "UserSourceText": "Stated by you on this page.", "NextFactSortOrder": 0, "IsLiteral": false, "ObjectText": "Marvin", "Name": "South Park Elementary attends Marvin", "Words": "South Park Elementary attends Marvin", "Source": "Stated by you on this page.", "SubjectPropertyKey": "SouthParkElementary|attends", "LatestSiblingActivationSeq": 0, "IsInEffectWhenStated": false, "IsInEffect": false, "ListedUnit": 0, "InEffectUnit": 0, "ListedOffUnit": 0, "IsNextToAdd": false, "CountOfFiringsInRound1": 0, "HoldsAfterRound1": null, "CountOfFiringsInRound2": 0, "HoldsAfterRound2": null, "CountOfFiringsInRound3": 0, "HoldsAfterRound3": null, "CountOfFiringsInRound4": 0, "HoldsAfterRound4": null, "CountOfFiringsInRound5": 0, "HoldsAfterRound5": null, "CountOfFiringsInRound6": 0, "Holds": null, "IsConclusion": null, "HoldsUnit": 0, "ConclusionUnit": 0, "ConcludedRound": 0, "AncestorUnit": 0, "ParentUnit": 0, "GrandparentUnit": 0, "PlaceUnit": 0, "FirstRoundOneOrderKey": 0.0, "SnapPosition": 0.0, "FirstFiredOrderKey": 0.0, "CountOfChosenFirings": 0, "SubjectNodeKey": "SouthParkElementary", "ObjectNodeKey": "Marvin", "SubjectNodeKind": "place", "ObjectThingNodeKind": "person", "ObjectNodeKind": "person", "ObjectValueNodeLabel": null, "CountOfViolationsAsFirst": 0, "CountOfViolationsAsSecond": 0, "IsInContradiction": false, "CountOfPendingFirings": 0, "PendingUnit": 0},
-      {"StatementId": "SouthParkElementary|attends|Randy", "Graph": "south-park", "Subject": "SouthParkElementary", "Property": "attends", "ObjectThing": "Randy", "ObjectValue": null, "IsListed": false, "IsBuiltIn": false, "IsDetail": false, "IsStated": false, "ActivationSeq": 0, "SortOrder": 100247, "SubjectLabel": "South Park Elementary", "PropertyLabel": "attends", "ObjectLabel": "Randy", "PropertyDatatype": "", "PropertyHasOneCurrentValue": false, "PropertyDomainClass": "Person", "PropertyRangeClass": "School", "LiteralQuote": "\"", "LiteralTypeMarker": "^^", "BuiltInSourceText": "Stated as a teaching example on this page.", "UserSourceText": "Stated by you on this page.", "NextFactSortOrder": 0, "IsLiteral": false, "ObjectText": "Randy", "Name": "South Park Elementary attends Randy", "Words": "South Park Elementary attends Randy", "Source": "Stated by you on this page.", "SubjectPropertyKey": "SouthParkElementary|attends", "LatestSiblingActivationSeq": 0, "IsInEffectWhenStated": false, "IsInEffect": false, "ListedUnit": 0, "InEffectUnit": 0, "ListedOffUnit": 0, "IsNextToAdd": false, "CountOfFiringsInRound1": 0, "HoldsAfterRound1": null, "CountOfFiringsInRound2": 0, "HoldsAfterRound2": null, "CountOfFiringsInRound3": 0, "HoldsAfterRound3": null, "CountOfFiringsInRound4": 0, "HoldsAfterRound4": null, "CountOfFiringsInRound5": 0, "HoldsAfterRound5": null, "CountOfFiringsInRound6": 0, "Holds": null, "IsConclusion": null, "HoldsUnit": 0, "ConclusionUnit": 0, "ConcludedRound": 0, "AncestorUnit": 0, "ParentUnit": 0, "GrandparentUnit": 0, "PlaceUnit": 0, "FirstRoundOneOrderKey": 0.0, "SnapPosition": 0.0, "FirstFiredOrderKey": 0.0, "CountOfChosenFirings": 0, "SubjectNodeKey": "SouthParkElementary", "ObjectNodeKey": "Randy", "SubjectNodeKind": "place", "ObjectThingNodeKind": "person", "ObjectNodeKind": "person", "ObjectValueNodeLabel": null, "CountOfViolationsAsFirst": 0, "CountOfViolationsAsSecond": 0, "IsInContradiction": false, "CountOfPendingFirings": 0, "PendingUnit": 0},
-      {"StatementId": "SouthParkElementary|attends|Sharon", "Graph": "south-park", "Subject": "SouthParkElementary", "Property": "attends", "ObjectThing": "Sharon", "ObjectValue": null, "IsListed": false, "IsBuiltIn": false, "IsDetail": false, "IsStated": false, "ActivationSeq": 0, "SortOrder": 100248, "SubjectLabel": "South Park Elementary", "PropertyLabel": "attends", "ObjectLabel": "Sharon", "PropertyDatatype": "", "PropertyHasOneCurrentValue": false, "PropertyDomainClass": "Person", "PropertyRangeClass": "School", "LiteralQuote": "\"", "LiteralTypeMarker": "^^", "BuiltInSourceText": "Stated as a teaching example on this page.", "UserSourceText": "Stated by you on this page.", "NextFactSortOrder": 0, "IsLiteral": false, "ObjectText": "Sharon", "Name": "South Park Elementary attends Sharon", "Words": "South Park Elementary attends Sharon", "Source": "Stated by you on this page.", "SubjectPropertyKey": "SouthParkElementary|attends", "LatestSiblingActivationSeq": 0, "IsInEffectWhenStated": false, "IsInEffect": false, "ListedUnit": 0, "InEffectUnit": 0, "ListedOffUnit": 0, "IsNextToAdd": false, "CountOfFiringsInRound1": 0, "HoldsAfterRound1": null, "CountOfFiringsInRound2": 0, "HoldsAfterRound2": null, "CountOfFiringsInRound3": 0, "HoldsAfterRound3": null, "CountOfFiringsInRound4": 0, "HoldsAfterRound4": null, "CountOfFiringsInRound5": 0, "HoldsAfterRound5": null, "CountOfFiringsInRound6": 0, "Holds": null, "IsConclusion": null, "HoldsUnit": 0, "ConclusionUnit": 0, "ConcludedRound": 0, "AncestorUnit": 0, "ParentUnit": 0, "GrandparentUnit": 0, "PlaceUnit": 0, "FirstRoundOneOrderKey": 0.0, "SnapPosition": 0.0, "FirstFiredOrderKey": 0.0, "CountOfChosenFirings": 0, "SubjectNodeKey": "SouthParkElementary", "ObjectNodeKey": "Sharon", "SubjectNodeKind": "place", "ObjectThingNodeKind": "person", "ObjectNodeKind": "person", "ObjectValueNodeLabel": null, "CountOfViolationsAsFirst": 0, "CountOfViolationsAsSecond": 0, "IsInContradiction": false, "CountOfPendingFirings": 0, "PendingUnit": 0},
-      {"StatementId": "SouthParkElementary|attends|Stan", "Graph": "south-park", "Subject": "SouthParkElementary", "Property": "attends", "ObjectThing": "Stan", "ObjectValue": null, "IsListed": false, "IsBuiltIn": false, "IsDetail": false, "IsStated": false, "ActivationSeq": 0, "SortOrder": 100249, "SubjectLabel": "South Park Elementary", "PropertyLabel": "attends", "ObjectLabel": "Stan", "PropertyDatatype": "", "PropertyHasOneCurrentValue": false, "PropertyDomainClass": "Person", "PropertyRangeClass": "School", "LiteralQuote": "\"", "LiteralTypeMarker": "^^", "BuiltInSourceText": "Stated as a teaching example on this page.", "UserSourceText": "Stated by you on this page.", "NextFactSortOrder": 0, "IsLiteral": false, "ObjectText": "Stan", "Name": "South Park Elementary attends Stan", "Words": "South Park Elementary attends Stan", "Source": "Stated by you on this page.", "SubjectPropertyKey": "SouthParkElementary|attends", "LatestSiblingActivationSeq": 0, "IsInEffectWhenStated": false, "IsInEffect": false, "ListedUnit": 0, "InEffectUnit": 0, "ListedOffUnit": 0, "IsNextToAdd": false, "CountOfFiringsInRound1": 0, "HoldsAfterRound1": null, "CountOfFiringsInRound2": 0, "HoldsAfterRound2": null, "CountOfFiringsInRound3": 0, "HoldsAfterRound3": null, "CountOfFiringsInRound4": 0, "HoldsAfterRound4": null, "CountOfFiringsInRound5": 0, "HoldsAfterRound5": null, "CountOfFiringsInRound6": 0, "Holds": null, "IsConclusion": null, "HoldsUnit": 0, "ConclusionUnit": 0, "ConcludedRound": 0, "AncestorUnit": 0, "ParentUnit": 0, "GrandparentUnit": 0, "PlaceUnit": 0, "FirstRoundOneOrderKey": 0.0, "SnapPosition": 0.0, "FirstFiredOrderKey": 0.0, "CountOfChosenFirings": 0, "SubjectNodeKey": "SouthParkElementary", "ObjectNodeKey": "Stan", "SubjectNodeKind": "place", "ObjectThingNodeKind": "person", "ObjectNodeKind": "person", "ObjectValueNodeLabel": null, "CountOfViolationsAsFirst": 0, "CountOfViolationsAsSecond": 0, "IsInContradiction": false, "CountOfPendingFirings": 0, "PendingUnit": 0},
-      {"StatementId": "SouthParkElementary|attends|Shelly", "Graph": "south-park", "Subject": "SouthParkElementary", "Property": "attends", "ObjectThing": "Shelly", "ObjectValue": null, "IsListed": false, "IsBuiltIn": false, "IsDetail": false, "IsStated": false, "ActivationSeq": 0, "SortOrder": 100250, "SubjectLabel": "South Park Elementary", "PropertyLabel": "attends", "ObjectLabel": "Shelly", "PropertyDatatype": "", "PropertyHasOneCurrentValue": false, "PropertyDomainClass": "Person", "PropertyRangeClass": "School", "LiteralQuote": "\"", "LiteralTypeMarker": "^^", "BuiltInSourceText": "Stated as a teaching example on this page.", "UserSourceText": "Stated by you on this page.", "NextFactSortOrder": 0, "IsLiteral": false, "ObjectText": "Shelly", "Name": "South Park Elementary attends Shelly", "Words": "South Park Elementary attends Shelly", "Source": "Stated by you on this page.", "SubjectPropertyKey": "SouthParkElementary|attends", "LatestSiblingActivationSeq": 0, "IsInEffectWhenStated": false, "IsInEffect": false, "ListedUnit": 0, "InEffectUnit": 0, "ListedOffUnit": 0, "IsNextToAdd": false, "CountOfFiringsInRound1": 0, "HoldsAfterRound1": null, "CountOfFiringsInRound2": 0, "HoldsAfterRound2": null, "CountOfFiringsInRound3": 0, "HoldsAfterRound3": null, "CountOfFiringsInRound4": 0, "HoldsAfterRound4": null, "CountOfFiringsInRound5": 0, "HoldsAfterRound5": null, "CountOfFiringsInRound6": 0, "Holds": null, "IsConclusion": null, "HoldsUnit": 0, "ConclusionUnit": 0, "ConcludedRound": 0, "AncestorUnit": 0, "ParentUnit": 0, "GrandparentUnit": 0, "PlaceUnit": 0, "FirstRoundOneOrderKey": 0.0, "SnapPosition": 0.0, "FirstFiredOrderKey": 0.0, "CountOfChosenFirings": 0, "SubjectNodeKey": "SouthParkElementary", "ObjectNodeKey": "Shelly", "SubjectNodeKind": "place", "ObjectThingNodeKind": "person", "ObjectNodeKind": "person", "ObjectValueNodeLabel": null, "CountOfViolationsAsFirst": 0, "CountOfViolationsAsSecond": 0, "IsInContradiction": false, "CountOfPendingFirings": 0, "PendingUnit": 0},
-      {"StatementId": "SouthParkElementary|attends|Kyle", "Graph": "south-park", "Subject": "SouthParkElementary", "Property": "attends", "ObjectThing": "Kyle", "ObjectValue": null, "IsListed": false, "IsBuiltIn": false, "IsDetail": false, "IsStated": false, "ActivationSeq": 0, "SortOrder": 100251, "SubjectLabel": "South Park Elementary", "PropertyLabel": "attends", "ObjectLabel": "Kyle", "PropertyDatatype": "", "PropertyHasOneCurrentValue": false, "PropertyDomainClass": "Person", "PropertyRangeClass": "School", "LiteralQuote": "\"", "LiteralTypeMarker": "^^", "BuiltInSourceText": "Stated as a teaching example on this page.", "UserSourceText": "Stated by you on this page.", "NextFactSortOrder": 0, "IsLiteral": false, "ObjectText": "Kyle", "Name": "South Park Elementary attends Kyle", "Words": "South Park Elementary attends Kyle", "Source": "Stated by you on this page.", "SubjectPropertyKey": "SouthParkElementary|attends", "LatestSiblingActivationSeq": 0, "IsInEffectWhenStated": false, "IsInEffect": false, "ListedUnit": 0, "InEffectUnit": 0, "ListedOffUnit": 0, "IsNextToAdd": false, "CountOfFiringsInRound1": 0, "HoldsAfterRound1": null, "CountOfFiringsInRound2": 0, "HoldsAfterRound2": null, "CountOfFiringsInRound3": 0, "HoldsAfterRound3": null, "CountOfFiringsInRound4": 0, "HoldsAfterRound4": null, "CountOfFiringsInRound5": 0, "HoldsAfterRound5": null, "CountOfFiringsInRound6": 0, "Holds": null, "IsConclusion": null, "HoldsUnit": 0, "ConclusionUnit": 0, "ConcludedRound": 0, "AncestorUnit": 0, "ParentUnit": 0, "GrandparentUnit": 0, "PlaceUnit": 0, "FirstRoundOneOrderKey": 0.0, "SnapPosition": 0.0, "FirstFiredOrderKey": 0.0, "CountOfChosenFirings": 0, "SubjectNodeKey": "SouthParkElementary", "ObjectNodeKey": "Kyle", "SubjectNodeKind": "place", "ObjectThingNodeKind": "person", "ObjectNodeKind": "person", "ObjectValueNodeLabel": null, "CountOfViolationsAsFirst": 0, "CountOfViolationsAsSecond": 0, "IsInContradiction": false, "CountOfPendingFirings": 0, "PendingUnit": 0},
+      {"StatementId": "Marvin|attends|Randy", "Graph": "south-park", "Subject": "Marvin", "Property": "attends", "ObjectThing": "Randy", "ObjectValue": null, "IsListed": false, "IsBuiltIn": false, "IsDetail": false, "IsStated": false, "ActivationSeq": 0, "SortOrder": 100210, "SubjectLabel": "Marvin", "PropertyLabel": "attends", "ObjectLabel": "Randy", "PropertyDatatype": "", "PropertyHasOneCurrentValue": false, "PropertyDomainClass": "Student", "PropertyRangeClass": "School", "LiteralQuote": "\"", "LiteralTypeMarker": "^^", "BuiltInSourceText": "Stated as a teaching example on this page.", "UserSourceText": "Stated by you on this page.", "NextFactSortOrder": 0, "IsLiteral": false, "ObjectText": "Randy", "Name": "Marvin attends Randy", "Words": "Marvin attends Randy", "Source": "Stated by you on this page.", "SubjectPropertyKey": "Marvin|attends", "LatestSiblingActivationSeq": 0, "IsInEffectWhenStated": false, "IsInEffect": false, "ListedUnit": 0, "InEffectUnit": 0, "ListedOffUnit": 0, "IsNextToAdd": false, "CountOfFiringsInRound1": 0, "HoldsAfterRound1": null, "CountOfFiringsInRound2": 0, "HoldsAfterRound2": null, "CountOfFiringsInRound3": 0, "HoldsAfterRound3": null, "CountOfFiringsInRound4": 0, "HoldsAfterRound4": null, "CountOfFiringsInRound5": 0, "HoldsAfterRound5": null, "CountOfFiringsInRound6": 0, "Holds": null, "IsConclusion": null, "HoldsUnit": 0, "ConclusionUnit": 0, "ConcludedRound": 0, "AncestorUnit": 0, "ParentUnit": 0, "GrandparentUnit": 0, "PlaceUnit": 0, "FirstRoundOneOrderKey": 0.0, "SnapPosition": 0.0, "FirstFiredOrderKey": 0.0, "CountOfChosenFirings": 0, "SubjectNodeKey": "Marvin", "ObjectNodeKey": "Randy", "SubjectNodeKind": "person", "ObjectThingNodeKind": "person", "ObjectNodeKind": "person", "ObjectValueNodeLabel": null, "CountOfViolationsAsFirst": 0, "CountOfViolationsAsSecond": 0, "IsInContradiction": false, "CountOfPendingFirings": 0, "PendingUnit": 0},
+      {"StatementId": "Marvin|attends|Sharon", "Graph": "south-park", "Subject": "Marvin", "Property": "attends", "ObjectThing": "Sharon", "ObjectValue": null, "IsListed": false, "IsBuiltIn": false, "IsDetail": false, "IsStated": false, "ActivationSeq": 0, "SortOrder": 100211, "SubjectLabel": "Marvin", "PropertyLabel": "attends", "ObjectLabel": "Sharon", "PropertyDatatype": "", "PropertyHasOneCurrentValue": false, "PropertyDomainClass": "Student", "PropertyRangeClass": "School", "LiteralQuote": "\"", "LiteralTypeMarker": "^^", "BuiltInSourceText": "Stated as a teaching example on this page.", "UserSourceText": "Stated by you on this page.", "NextFactSortOrder": 0, "IsLiteral": false, "ObjectText": "Sharon", "Name": "Marvin attends Sharon", "Words": "Marvin attends Sharon", "Source": "Stated by you on this page.", "SubjectPropertyKey": "Marvin|attends", "LatestSiblingActivationSeq": 0, "IsInEffectWhenStated": false, "IsInEffect": false, "ListedUnit": 0, "InEffectUnit": 0, "ListedOffUnit": 0, "IsNextToAdd": false, "CountOfFiringsInRound1": 0, "HoldsAfterRound1": null, "CountOfFiringsInRound2": 0, "HoldsAfterRound2": null, "CountOfFiringsInRound3": 0, "HoldsAfterRound3": null, "CountOfFiringsInRound4": 0, "HoldsAfterRound4": null, "CountOfFiringsInRound5": 0, "HoldsAfterRound5": null, "CountOfFiringsInRound6": 0, "Holds": null, "IsConclusion": null, "HoldsUnit": 0, "ConclusionUnit": 0, "ConcludedRound": 0, "AncestorUnit": 0, "ParentUnit": 0, "GrandparentUnit": 0, "PlaceUnit": 0, "FirstRoundOneOrderKey": 0.0, "SnapPosition": 0.0, "FirstFiredOrderKey": 0.0, "CountOfChosenFirings": 0, "SubjectNodeKey": "Marvin", "ObjectNodeKey": "Sharon", "SubjectNodeKind": "person", "ObjectThingNodeKind": "person", "ObjectNodeKind": "person", "ObjectValueNodeLabel": null, "CountOfViolationsAsFirst": 0, "CountOfViolationsAsSecond": 0, "IsInContradiction": false, "CountOfPendingFirings": 0, "PendingUnit": 0},
+      {"StatementId": "Marvin|attends|Stan", "Graph": "south-park", "Subject": "Marvin", "Property": "attends", "ObjectThing": "Stan", "ObjectValue": null, "IsListed": false, "IsBuiltIn": false, "IsDetail": false, "IsStated": false, "ActivationSeq": 0, "SortOrder": 100212, "SubjectLabel": "Marvin", "PropertyLabel": "attends", "ObjectLabel": "Stan", "PropertyDatatype": "", "PropertyHasOneCurrentValue": false, "PropertyDomainClass": "Student", "PropertyRangeClass": "School", "LiteralQuote": "\"", "LiteralTypeMarker": "^^", "BuiltInSourceText": "Stated as a teaching example on this page.", "UserSourceText": "Stated by you on this page.", "NextFactSortOrder": 0, "IsLiteral": false, "ObjectText": "Stan", "Name": "Marvin attends Stan", "Words": "Marvin attends Stan", "Source": "Stated by you on this page.", "SubjectPropertyKey": "Marvin|attends", "LatestSiblingActivationSeq": 0, "IsInEffectWhenStated": false, "IsInEffect": false, "ListedUnit": 0, "InEffectUnit": 0, "ListedOffUnit": 0, "IsNextToAdd": false, "CountOfFiringsInRound1": 0, "HoldsAfterRound1": null, "CountOfFiringsInRound2": 0, "HoldsAfterRound2": null, "CountOfFiringsInRound3": 0, "HoldsAfterRound3": null, "CountOfFiringsInRound4": 0, "HoldsAfterRound4": null, "CountOfFiringsInRound5": 0, "HoldsAfterRound5": null, "CountOfFiringsInRound6": 0, "Holds": null, "IsConclusion": null, "HoldsUnit": 0, "ConclusionUnit": 0, "ConcludedRound": 0, "AncestorUnit": 0, "ParentUnit": 0, "GrandparentUnit": 0, "PlaceUnit": 0, "FirstRoundOneOrderKey": 0.0, "SnapPosition": 0.0, "FirstFiredOrderKey": 0.0, "CountOfChosenFirings": 0, "SubjectNodeKey": "Marvin", "ObjectNodeKey": "Stan", "SubjectNodeKind": "person", "ObjectThingNodeKind": "person", "ObjectNodeKind": "person", "ObjectValueNodeLabel": null, "CountOfViolationsAsFirst": 0, "CountOfViolationsAsSecond": 0, "IsInContradiction": false, "CountOfPendingFirings": 0, "PendingUnit": 0},
+      {"StatementId": "Marvin|attends|Shelly", "Graph": "south-park", "Subject": "Marvin", "Property": "attends", "ObjectThing": "Shelly", "ObjectValue": null, "IsListed": false, "IsBuiltIn": false, "IsDetail": false, "IsStated": false, "ActivationSeq": 0, "SortOrder": 100213, "SubjectLabel": "Marvin", "PropertyLabel": "attends", "ObjectLabel": "Shelly", "PropertyDatatype": "", "PropertyHasOneCurrentValue": false, "PropertyDomainClass": "Student", "PropertyRangeClass": "School", "LiteralQuote": "\"", "LiteralTypeMarker": "^^", "BuiltInSourceText": "Stated as a teaching example on this page.", "UserSourceText": "Stated by you on this page.", "NextFactSortOrder": 0, "IsLiteral": false, "ObjectText": "Shelly", "Name": "Marvin attends Shelly", "Words": "Marvin attends Shelly", "Source": "Stated by you on this page.", "SubjectPropertyKey": "Marvin|attends", "LatestSiblingActivationSeq": 0, "IsInEffectWhenStated": false, "IsInEffect": false, "ListedUnit": 0, "InEffectUnit": 0, "ListedOffUnit": 0, "IsNextToAdd": false, "CountOfFiringsInRound1": 0, "HoldsAfterRound1": null, "CountOfFiringsInRound2": 0, "HoldsAfterRound2": null, "CountOfFiringsInRound3": 0, "HoldsAfterRound3": null, "CountOfFiringsInRound4": 0, "HoldsAfterRound4": null, "CountOfFiringsInRound5": 0, "HoldsAfterRound5": null, "CountOfFiringsInRound6": 0, "Holds": null, "IsConclusion": null, "HoldsUnit": 0, "ConclusionUnit": 0, "ConcludedRound": 0, "AncestorUnit": 0, "ParentUnit": 0, "GrandparentUnit": 0, "PlaceUnit": 0, "FirstRoundOneOrderKey": 0.0, "SnapPosition": 0.0, "FirstFiredOrderKey": 0.0, "CountOfChosenFirings": 0, "SubjectNodeKey": "Marvin", "ObjectNodeKey": "Shelly", "SubjectNodeKind": "person", "ObjectThingNodeKind": "person", "ObjectNodeKind": "person", "ObjectValueNodeLabel": null, "CountOfViolationsAsFirst": 0, "CountOfViolationsAsSecond": 0, "IsInContradiction": false, "CountOfPendingFirings": 0, "PendingUnit": 0},
+      {"StatementId": "Marvin|attends|Kyle", "Graph": "south-park", "Subject": "Marvin", "Property": "attends", "ObjectThing": "Kyle", "ObjectValue": null, "IsListed": false, "IsBuiltIn": false, "IsDetail": false, "IsStated": false, "ActivationSeq": 0, "SortOrder": 100214, "SubjectLabel": "Marvin", "PropertyLabel": "attends", "ObjectLabel": "Kyle", "PropertyDatatype": "", "PropertyHasOneCurrentValue": false, "PropertyDomainClass": "Student", "PropertyRangeClass": "School", "LiteralQuote": "\"", "LiteralTypeMarker": "^^", "BuiltInSourceText": "Stated as a teaching example on this page.", "UserSourceText": "Stated by you on this page.", "NextFactSortOrder": 0, "IsLiteral": false, "ObjectText": "Kyle", "Name": "Marvin attends Kyle", "Words": "Marvin attends Kyle", "Source": "Stated by you on this page.", "SubjectPropertyKey": "Marvin|attends", "LatestSiblingActivationSeq": 0, "IsInEffectWhenStated": false, "IsInEffect": false, "ListedUnit": 0, "InEffectUnit": 0, "ListedOffUnit": 0, "IsNextToAdd": false, "CountOfFiringsInRound1": 0, "HoldsAfterRound1": null, "CountOfFiringsInRound2": 0, "HoldsAfterRound2": null, "CountOfFiringsInRound3": 0, "HoldsAfterRound3": null, "CountOfFiringsInRound4": 0, "HoldsAfterRound4": null, "CountOfFiringsInRound5": 0, "HoldsAfterRound5": null, "CountOfFiringsInRound6": 0, "Holds": null, "IsConclusion": null, "HoldsUnit": 0, "ConclusionUnit": 0, "ConcludedRound": 0, "AncestorUnit": 0, "ParentUnit": 0, "GrandparentUnit": 0, "PlaceUnit": 0, "FirstRoundOneOrderKey": 0.0, "SnapPosition": 0.0, "FirstFiredOrderKey": 0.0, "CountOfChosenFirings": 0, "SubjectNodeKey": "Marvin", "ObjectNodeKey": "Kyle", "SubjectNodeKind": "person", "ObjectThingNodeKind": "person", "ObjectNodeKind": "person", "ObjectValueNodeLabel": null, "CountOfViolationsAsFirst": 0, "CountOfViolationsAsSecond": 0, "IsInContradiction": false, "CountOfPendingFirings": 0, "PendingUnit": 0},
+      {"StatementId": "Marvin|attends|SouthParkElementary", "Graph": "south-park", "Subject": "Marvin", "Property": "attends", "ObjectThing": "SouthParkElementary", "ObjectValue": null, "IsListed": false, "IsBuiltIn": false, "IsDetail": false, "IsStated": false, "ActivationSeq": 0, "SortOrder": 100215, "SubjectLabel": "Marvin", "PropertyLabel": "attends", "ObjectLabel": "South Park Elementary", "PropertyDatatype": "", "PropertyHasOneCurrentValue": false, "PropertyDomainClass": "Student", "PropertyRangeClass": "School", "LiteralQuote": "\"", "LiteralTypeMarker": "^^", "BuiltInSourceText": "Stated as a teaching example on this page.", "UserSourceText": "Stated by you on this page.", "NextFactSortOrder": 0, "IsLiteral": false, "ObjectText": "South Park Elementary", "Name": "Marvin attends South Park Elementary", "Words": "Marvin attends South Park Elementary", "Source": "Stated by you on this page.", "SubjectPropertyKey": "Marvin|attends", "LatestSiblingActivationSeq": 0, "IsInEffectWhenStated": false, "IsInEffect": false, "ListedUnit": 0, "InEffectUnit": 0, "ListedOffUnit": 0, "IsNextToAdd": false, "CountOfFiringsInRound1": 0, "HoldsAfterRound1": null, "CountOfFiringsInRound2": 0, "HoldsAfterRound2": null, "CountOfFiringsInRound3": 0, "HoldsAfterRound3": null, "CountOfFiringsInRound4": 0, "HoldsAfterRound4": null, "CountOfFiringsInRound5": 0, "HoldsAfterRound5": null, "CountOfFiringsInRound6": 0, "Holds": null, "IsConclusion": null, "HoldsUnit": 0, "ConclusionUnit": 0, "ConcludedRound": 0, "AncestorUnit": 0, "ParentUnit": 0, "GrandparentUnit": 0, "PlaceUnit": 0, "FirstRoundOneOrderKey": 0.0, "SnapPosition": 0.0, "FirstFiredOrderKey": 0.0, "CountOfChosenFirings": 0, "SubjectNodeKey": "Marvin", "ObjectNodeKey": "SouthParkElementary", "SubjectNodeKind": "person", "ObjectThingNodeKind": "place", "ObjectNodeKind": "place", "ObjectValueNodeLabel": null, "CountOfViolationsAsFirst": 0, "CountOfViolationsAsSecond": 0, "IsInContradiction": false, "CountOfPendingFirings": 0, "PendingUnit": 0},
+      {"StatementId": "Randy|attends|Marvin", "Graph": "south-park", "Subject": "Randy", "Property": "attends", "ObjectThing": "Marvin", "ObjectValue": null, "IsListed": false, "IsBuiltIn": false, "IsDetail": false, "IsStated": false, "ActivationSeq": 0, "SortOrder": 100216, "SubjectLabel": "Randy", "PropertyLabel": "attends", "ObjectLabel": "Marvin", "PropertyDatatype": "", "PropertyHasOneCurrentValue": false, "PropertyDomainClass": "Student", "PropertyRangeClass": "School", "LiteralQuote": "\"", "LiteralTypeMarker": "^^", "BuiltInSourceText": "Stated as a teaching example on this page.", "UserSourceText": "Stated by you on this page.", "NextFactSortOrder": 0, "IsLiteral": false, "ObjectText": "Marvin", "Name": "Randy attends Marvin", "Words": "Randy attends Marvin", "Source": "Stated by you on this page.", "SubjectPropertyKey": "Randy|attends", "LatestSiblingActivationSeq": 0, "IsInEffectWhenStated": false, "IsInEffect": false, "ListedUnit": 0, "InEffectUnit": 0, "ListedOffUnit": 0, "IsNextToAdd": false, "CountOfFiringsInRound1": 0, "HoldsAfterRound1": null, "CountOfFiringsInRound2": 0, "HoldsAfterRound2": null, "CountOfFiringsInRound3": 0, "HoldsAfterRound3": null, "CountOfFiringsInRound4": 0, "HoldsAfterRound4": null, "CountOfFiringsInRound5": 0, "HoldsAfterRound5": null, "CountOfFiringsInRound6": 0, "Holds": null, "IsConclusion": null, "HoldsUnit": 0, "ConclusionUnit": 0, "ConcludedRound": 0, "AncestorUnit": 0, "ParentUnit": 0, "GrandparentUnit": 0, "PlaceUnit": 0, "FirstRoundOneOrderKey": 0.0, "SnapPosition": 0.0, "FirstFiredOrderKey": 0.0, "CountOfChosenFirings": 0, "SubjectNodeKey": "Randy", "ObjectNodeKey": "Marvin", "SubjectNodeKind": "person", "ObjectThingNodeKind": "person", "ObjectNodeKind": "person", "ObjectValueNodeLabel": null, "CountOfViolationsAsFirst": 0, "CountOfViolationsAsSecond": 0, "IsInContradiction": false, "CountOfPendingFirings": 0, "PendingUnit": 0},
+      {"StatementId": "Randy|attends|Sharon", "Graph": "south-park", "Subject": "Randy", "Property": "attends", "ObjectThing": "Sharon", "ObjectValue": null, "IsListed": false, "IsBuiltIn": false, "IsDetail": false, "IsStated": false, "ActivationSeq": 0, "SortOrder": 100217, "SubjectLabel": "Randy", "PropertyLabel": "attends", "ObjectLabel": "Sharon", "PropertyDatatype": "", "PropertyHasOneCurrentValue": false, "PropertyDomainClass": "Student", "PropertyRangeClass": "School", "LiteralQuote": "\"", "LiteralTypeMarker": "^^", "BuiltInSourceText": "Stated as a teaching example on this page.", "UserSourceText": "Stated by you on this page.", "NextFactSortOrder": 0, "IsLiteral": false, "ObjectText": "Sharon", "Name": "Randy attends Sharon", "Words": "Randy attends Sharon", "Source": "Stated by you on this page.", "SubjectPropertyKey": "Randy|attends", "LatestSiblingActivationSeq": 0, "IsInEffectWhenStated": false, "IsInEffect": false, "ListedUnit": 0, "InEffectUnit": 0, "ListedOffUnit": 0, "IsNextToAdd": false, "CountOfFiringsInRound1": 0, "HoldsAfterRound1": null, "CountOfFiringsInRound2": 0, "HoldsAfterRound2": null, "CountOfFiringsInRound3": 0, "HoldsAfterRound3": null, "CountOfFiringsInRound4": 0, "HoldsAfterRound4": null, "CountOfFiringsInRound5": 0, "HoldsAfterRound5": null, "CountOfFiringsInRound6": 0, "Holds": null, "IsConclusion": null, "HoldsUnit": 0, "ConclusionUnit": 0, "ConcludedRound": 0, "AncestorUnit": 0, "ParentUnit": 0, "GrandparentUnit": 0, "PlaceUnit": 0, "FirstRoundOneOrderKey": 0.0, "SnapPosition": 0.0, "FirstFiredOrderKey": 0.0, "CountOfChosenFirings": 0, "SubjectNodeKey": "Randy", "ObjectNodeKey": "Sharon", "SubjectNodeKind": "person", "ObjectThingNodeKind": "person", "ObjectNodeKind": "person", "ObjectValueNodeLabel": null, "CountOfViolationsAsFirst": 0, "CountOfViolationsAsSecond": 0, "IsInContradiction": false, "CountOfPendingFirings": 0, "PendingUnit": 0},
+      {"StatementId": "Randy|attends|Stan", "Graph": "south-park", "Subject": "Randy", "Property": "attends", "ObjectThing": "Stan", "ObjectValue": null, "IsListed": false, "IsBuiltIn": false, "IsDetail": false, "IsStated": false, "ActivationSeq": 0, "SortOrder": 100218, "SubjectLabel": "Randy", "PropertyLabel": "attends", "ObjectLabel": "Stan", "PropertyDatatype": "", "PropertyHasOneCurrentValue": false, "PropertyDomainClass": "Student", "PropertyRangeClass": "School", "LiteralQuote": "\"", "LiteralTypeMarker": "^^", "BuiltInSourceText": "Stated as a teaching example on this page.", "UserSourceText": "Stated by you on this page.", "NextFactSortOrder": 0, "IsLiteral": false, "ObjectText": "Stan", "Name": "Randy attends Stan", "Words": "Randy attends Stan", "Source": "Stated by you on this page.", "SubjectPropertyKey": "Randy|attends", "LatestSiblingActivationSeq": 0, "IsInEffectWhenStated": false, "IsInEffect": false, "ListedUnit": 0, "InEffectUnit": 0, "ListedOffUnit": 0, "IsNextToAdd": false, "CountOfFiringsInRound1": 0, "HoldsAfterRound1": null, "CountOfFiringsInRound2": 0, "HoldsAfterRound2": null, "CountOfFiringsInRound3": 0, "HoldsAfterRound3": null, "CountOfFiringsInRound4": 0, "HoldsAfterRound4": null, "CountOfFiringsInRound5": 0, "HoldsAfterRound5": null, "CountOfFiringsInRound6": 0, "Holds": null, "IsConclusion": null, "HoldsUnit": 0, "ConclusionUnit": 0, "ConcludedRound": 0, "AncestorUnit": 0, "ParentUnit": 0, "GrandparentUnit": 0, "PlaceUnit": 0, "FirstRoundOneOrderKey": 0.0, "SnapPosition": 0.0, "FirstFiredOrderKey": 0.0, "CountOfChosenFirings": 0, "SubjectNodeKey": "Randy", "ObjectNodeKey": "Stan", "SubjectNodeKind": "person", "ObjectThingNodeKind": "person", "ObjectNodeKind": "person", "ObjectValueNodeLabel": null, "CountOfViolationsAsFirst": 0, "CountOfViolationsAsSecond": 0, "IsInContradiction": false, "CountOfPendingFirings": 0, "PendingUnit": 0},
+      {"StatementId": "Randy|attends|Shelly", "Graph": "south-park", "Subject": "Randy", "Property": "attends", "ObjectThing": "Shelly", "ObjectValue": null, "IsListed": false, "IsBuiltIn": false, "IsDetail": false, "IsStated": false, "ActivationSeq": 0, "SortOrder": 100219, "SubjectLabel": "Randy", "PropertyLabel": "attends", "ObjectLabel": "Shelly", "PropertyDatatype": "", "PropertyHasOneCurrentValue": false, "PropertyDomainClass": "Student", "PropertyRangeClass": "School", "LiteralQuote": "\"", "LiteralTypeMarker": "^^", "BuiltInSourceText": "Stated as a teaching example on this page.", "UserSourceText": "Stated by you on this page.", "NextFactSortOrder": 0, "IsLiteral": false, "ObjectText": "Shelly", "Name": "Randy attends Shelly", "Words": "Randy attends Shelly", "Source": "Stated by you on this page.", "SubjectPropertyKey": "Randy|attends", "LatestSiblingActivationSeq": 0, "IsInEffectWhenStated": false, "IsInEffect": false, "ListedUnit": 0, "InEffectUnit": 0, "ListedOffUnit": 0, "IsNextToAdd": false, "CountOfFiringsInRound1": 0, "HoldsAfterRound1": null, "CountOfFiringsInRound2": 0, "HoldsAfterRound2": null, "CountOfFiringsInRound3": 0, "HoldsAfterRound3": null, "CountOfFiringsInRound4": 0, "HoldsAfterRound4": null, "CountOfFiringsInRound5": 0, "HoldsAfterRound5": null, "CountOfFiringsInRound6": 0, "Holds": null, "IsConclusion": null, "HoldsUnit": 0, "ConclusionUnit": 0, "ConcludedRound": 0, "AncestorUnit": 0, "ParentUnit": 0, "GrandparentUnit": 0, "PlaceUnit": 0, "FirstRoundOneOrderKey": 0.0, "SnapPosition": 0.0, "FirstFiredOrderKey": 0.0, "CountOfChosenFirings": 0, "SubjectNodeKey": "Randy", "ObjectNodeKey": "Shelly", "SubjectNodeKind": "person", "ObjectThingNodeKind": "person", "ObjectNodeKind": "person", "ObjectValueNodeLabel": null, "CountOfViolationsAsFirst": 0, "CountOfViolationsAsSecond": 0, "IsInContradiction": false, "CountOfPendingFirings": 0, "PendingUnit": 0},
+      {"StatementId": "Randy|attends|Kyle", "Graph": "south-park", "Subject": "Randy", "Property": "attends", "ObjectThing": "Kyle", "ObjectValue": null, "IsListed": false, "IsBuiltIn": false, "IsDetail": false, "IsStated": false, "ActivationSeq": 0, "SortOrder": 100220, "SubjectLabel": "Randy", "PropertyLabel": "attends", "ObjectLabel": "Kyle", "PropertyDatatype": "", "PropertyHasOneCurrentValue": false, "PropertyDomainClass": "Student", "PropertyRangeClass": "School", "LiteralQuote": "\"", "LiteralTypeMarker": "^^", "BuiltInSourceText": "Stated as a teaching example on this page.", "UserSourceText": "Stated by you on this page.", "NextFactSortOrder": 0, "IsLiteral": false, "ObjectText": "Kyle", "Name": "Randy attends Kyle", "Words": "Randy attends Kyle", "Source": "Stated by you on this page.", "SubjectPropertyKey": "Randy|attends", "LatestSiblingActivationSeq": 0, "IsInEffectWhenStated": false, "IsInEffect": false, "ListedUnit": 0, "InEffectUnit": 0, "ListedOffUnit": 0, "IsNextToAdd": false, "CountOfFiringsInRound1": 0, "HoldsAfterRound1": null, "CountOfFiringsInRound2": 0, "HoldsAfterRound2": null, "CountOfFiringsInRound3": 0, "HoldsAfterRound3": null, "CountOfFiringsInRound4": 0, "HoldsAfterRound4": null, "CountOfFiringsInRound5": 0, "HoldsAfterRound5": null, "CountOfFiringsInRound6": 0, "Holds": null, "IsConclusion": null, "HoldsUnit": 0, "ConclusionUnit": 0, "ConcludedRound": 0, "AncestorUnit": 0, "ParentUnit": 0, "GrandparentUnit": 0, "PlaceUnit": 0, "FirstRoundOneOrderKey": 0.0, "SnapPosition": 0.0, "FirstFiredOrderKey": 0.0, "CountOfChosenFirings": 0, "SubjectNodeKey": "Randy", "ObjectNodeKey": "Kyle", "SubjectNodeKind": "person", "ObjectThingNodeKind": "person", "ObjectNodeKind": "person", "ObjectValueNodeLabel": null, "CountOfViolationsAsFirst": 0, "CountOfViolationsAsSecond": 0, "IsInContradiction": false, "CountOfPendingFirings": 0, "PendingUnit": 0},
+      {"StatementId": "Randy|attends|SouthParkElementary", "Graph": "south-park", "Subject": "Randy", "Property": "attends", "ObjectThing": "SouthParkElementary", "ObjectValue": null, "IsListed": false, "IsBuiltIn": false, "IsDetail": false, "IsStated": false, "ActivationSeq": 0, "SortOrder": 100221, "SubjectLabel": "Randy", "PropertyLabel": "attends", "ObjectLabel": "South Park Elementary", "PropertyDatatype": "", "PropertyHasOneCurrentValue": false, "PropertyDomainClass": "Student", "PropertyRangeClass": "School", "LiteralQuote": "\"", "LiteralTypeMarker": "^^", "BuiltInSourceText": "Stated as a teaching example on this page.", "UserSourceText": "Stated by you on this page.", "NextFactSortOrder": 0, "IsLiteral": false, "ObjectText": "South Park Elementary", "Name": "Randy attends South Park Elementary", "Words": "Randy attends South Park Elementary", "Source": "Stated by you on this page.", "SubjectPropertyKey": "Randy|attends", "LatestSiblingActivationSeq": 0, "IsInEffectWhenStated": false, "IsInEffect": false, "ListedUnit": 0, "InEffectUnit": 0, "ListedOffUnit": 0, "IsNextToAdd": false, "CountOfFiringsInRound1": 0, "HoldsAfterRound1": null, "CountOfFiringsInRound2": 0, "HoldsAfterRound2": null, "CountOfFiringsInRound3": 0, "HoldsAfterRound3": null, "CountOfFiringsInRound4": 0, "HoldsAfterRound4": null, "CountOfFiringsInRound5": 0, "HoldsAfterRound5": null, "CountOfFiringsInRound6": 0, "Holds": null, "IsConclusion": null, "HoldsUnit": 0, "ConclusionUnit": 0, "ConcludedRound": 0, "AncestorUnit": 0, "ParentUnit": 0, "GrandparentUnit": 0, "PlaceUnit": 0, "FirstRoundOneOrderKey": 0.0, "SnapPosition": 0.0, "FirstFiredOrderKey": 0.0, "CountOfChosenFirings": 0, "SubjectNodeKey": "Randy", "ObjectNodeKey": "SouthParkElementary", "SubjectNodeKind": "person", "ObjectThingNodeKind": "place", "ObjectNodeKind": "place", "ObjectValueNodeLabel": null, "CountOfViolationsAsFirst": 0, "CountOfViolationsAsSecond": 0, "IsInContradiction": false, "CountOfPendingFirings": 0, "PendingUnit": 0},
+      {"StatementId": "Sharon|attends|Marvin", "Graph": "south-park", "Subject": "Sharon", "Property": "attends", "ObjectThing": "Marvin", "ObjectValue": null, "IsListed": false, "IsBuiltIn": false, "IsDetail": false, "IsStated": false, "ActivationSeq": 0, "SortOrder": 100222, "SubjectLabel": "Sharon", "PropertyLabel": "attends", "ObjectLabel": "Marvin", "PropertyDatatype": "", "PropertyHasOneCurrentValue": false, "PropertyDomainClass": "Student", "PropertyRangeClass": "School", "LiteralQuote": "\"", "LiteralTypeMarker": "^^", "BuiltInSourceText": "Stated as a teaching example on this page.", "UserSourceText": "Stated by you on this page.", "NextFactSortOrder": 0, "IsLiteral": false, "ObjectText": "Marvin", "Name": "Sharon attends Marvin", "Words": "Sharon attends Marvin", "Source": "Stated by you on this page.", "SubjectPropertyKey": "Sharon|attends", "LatestSiblingActivationSeq": 0, "IsInEffectWhenStated": false, "IsInEffect": false, "ListedUnit": 0, "InEffectUnit": 0, "ListedOffUnit": 0, "IsNextToAdd": false, "CountOfFiringsInRound1": 0, "HoldsAfterRound1": null, "CountOfFiringsInRound2": 0, "HoldsAfterRound2": null, "CountOfFiringsInRound3": 0, "HoldsAfterRound3": null, "CountOfFiringsInRound4": 0, "HoldsAfterRound4": null, "CountOfFiringsInRound5": 0, "HoldsAfterRound5": null, "CountOfFiringsInRound6": 0, "Holds": null, "IsConclusion": null, "HoldsUnit": 0, "ConclusionUnit": 0, "ConcludedRound": 0, "AncestorUnit": 0, "ParentUnit": 0, "GrandparentUnit": 0, "PlaceUnit": 0, "FirstRoundOneOrderKey": 0.0, "SnapPosition": 0.0, "FirstFiredOrderKey": 0.0, "CountOfChosenFirings": 0, "SubjectNodeKey": "Sharon", "ObjectNodeKey": "Marvin", "SubjectNodeKind": "person", "ObjectThingNodeKind": "person", "ObjectNodeKind": "person", "ObjectValueNodeLabel": null, "CountOfViolationsAsFirst": 0, "CountOfViolationsAsSecond": 0, "IsInContradiction": false, "CountOfPendingFirings": 0, "PendingUnit": 0},
+      {"StatementId": "Sharon|attends|Randy", "Graph": "south-park", "Subject": "Sharon", "Property": "attends", "ObjectThing": "Randy", "ObjectValue": null, "IsListed": false, "IsBuiltIn": false, "IsDetail": false, "IsStated": false, "ActivationSeq": 0, "SortOrder": 100223, "SubjectLabel": "Sharon", "PropertyLabel": "attends", "ObjectLabel": "Randy", "PropertyDatatype": "", "PropertyHasOneCurrentValue": false, "PropertyDomainClass": "Student", "PropertyRangeClass": "School", "LiteralQuote": "\"", "LiteralTypeMarker": "^^", "BuiltInSourceText": "Stated as a teaching example on this page.", "UserSourceText": "Stated by you on this page.", "NextFactSortOrder": 0, "IsLiteral": false, "ObjectText": "Randy", "Name": "Sharon attends Randy", "Words": "Sharon attends Randy", "Source": "Stated by you on this page.", "SubjectPropertyKey": "Sharon|attends", "LatestSiblingActivationSeq": 0, "IsInEffectWhenStated": false, "IsInEffect": false, "ListedUnit": 0, "InEffectUnit": 0, "ListedOffUnit": 0, "IsNextToAdd": false, "CountOfFiringsInRound1": 0, "HoldsAfterRound1": null, "CountOfFiringsInRound2": 0, "HoldsAfterRound2": null, "CountOfFiringsInRound3": 0, "HoldsAfterRound3": null, "CountOfFiringsInRound4": 0, "HoldsAfterRound4": null, "CountOfFiringsInRound5": 0, "HoldsAfterRound5": null, "CountOfFiringsInRound6": 0, "Holds": null, "IsConclusion": null, "HoldsUnit": 0, "ConclusionUnit": 0, "ConcludedRound": 0, "AncestorUnit": 0, "ParentUnit": 0, "GrandparentUnit": 0, "PlaceUnit": 0, "FirstRoundOneOrderKey": 0.0, "SnapPosition": 0.0, "FirstFiredOrderKey": 0.0, "CountOfChosenFirings": 0, "SubjectNodeKey": "Sharon", "ObjectNodeKey": "Randy", "SubjectNodeKind": "person", "ObjectThingNodeKind": "person", "ObjectNodeKind": "person", "ObjectValueNodeLabel": null, "CountOfViolationsAsFirst": 0, "CountOfViolationsAsSecond": 0, "IsInContradiction": false, "CountOfPendingFirings": 0, "PendingUnit": 0},
+      {"StatementId": "Sharon|attends|Stan", "Graph": "south-park", "Subject": "Sharon", "Property": "attends", "ObjectThing": "Stan", "ObjectValue": null, "IsListed": false, "IsBuiltIn": false, "IsDetail": false, "IsStated": false, "ActivationSeq": 0, "SortOrder": 100224, "SubjectLabel": "Sharon", "PropertyLabel": "attends", "ObjectLabel": "Stan", "PropertyDatatype": "", "PropertyHasOneCurrentValue": false, "PropertyDomainClass": "Student", "PropertyRangeClass": "School", "LiteralQuote": "\"", "LiteralTypeMarker": "^^", "BuiltInSourceText": "Stated as a teaching example on this page.", "UserSourceText": "Stated by you on this page.", "NextFactSortOrder": 0, "IsLiteral": false, "ObjectText": "Stan", "Name": "Sharon attends Stan", "Words": "Sharon attends Stan", "Source": "Stated by you on this page.", "SubjectPropertyKey": "Sharon|attends", "LatestSiblingActivationSeq": 0, "IsInEffectWhenStated": false, "IsInEffect": false, "ListedUnit": 0, "InEffectUnit": 0, "ListedOffUnit": 0, "IsNextToAdd": false, "CountOfFiringsInRound1": 0, "HoldsAfterRound1": null, "CountOfFiringsInRound2": 0, "HoldsAfterRound2": null, "CountOfFiringsInRound3": 0, "HoldsAfterRound3": null, "CountOfFiringsInRound4": 0, "HoldsAfterRound4": null, "CountOfFiringsInRound5": 0, "HoldsAfterRound5": null, "CountOfFiringsInRound6": 0, "Holds": null, "IsConclusion": null, "HoldsUnit": 0, "ConclusionUnit": 0, "ConcludedRound": 0, "AncestorUnit": 0, "ParentUnit": 0, "GrandparentUnit": 0, "PlaceUnit": 0, "FirstRoundOneOrderKey": 0.0, "SnapPosition": 0.0, "FirstFiredOrderKey": 0.0, "CountOfChosenFirings": 0, "SubjectNodeKey": "Sharon", "ObjectNodeKey": "Stan", "SubjectNodeKind": "person", "ObjectThingNodeKind": "person", "ObjectNodeKind": "person", "ObjectValueNodeLabel": null, "CountOfViolationsAsFirst": 0, "CountOfViolationsAsSecond": 0, "IsInContradiction": false, "CountOfPendingFirings": 0, "PendingUnit": 0},
+      {"StatementId": "Sharon|attends|Shelly", "Graph": "south-park", "Subject": "Sharon", "Property": "attends", "ObjectThing": "Shelly", "ObjectValue": null, "IsListed": false, "IsBuiltIn": false, "IsDetail": false, "IsStated": false, "ActivationSeq": 0, "SortOrder": 100225, "SubjectLabel": "Sharon", "PropertyLabel": "attends", "ObjectLabel": "Shelly", "PropertyDatatype": "", "PropertyHasOneCurrentValue": false, "PropertyDomainClass": "Student", "PropertyRangeClass": "School", "LiteralQuote": "\"", "LiteralTypeMarker": "^^", "BuiltInSourceText": "Stated as a teaching example on this page.", "UserSourceText": "Stated by you on this page.", "NextFactSortOrder": 0, "IsLiteral": false, "ObjectText": "Shelly", "Name": "Sharon attends Shelly", "Words": "Sharon attends Shelly", "Source": "Stated by you on this page.", "SubjectPropertyKey": "Sharon|attends", "LatestSiblingActivationSeq": 0, "IsInEffectWhenStated": false, "IsInEffect": false, "ListedUnit": 0, "InEffectUnit": 0, "ListedOffUnit": 0, "IsNextToAdd": false, "CountOfFiringsInRound1": 0, "HoldsAfterRound1": null, "CountOfFiringsInRound2": 0, "HoldsAfterRound2": null, "CountOfFiringsInRound3": 0, "HoldsAfterRound3": null, "CountOfFiringsInRound4": 0, "HoldsAfterRound4": null, "CountOfFiringsInRound5": 0, "HoldsAfterRound5": null, "CountOfFiringsInRound6": 0, "Holds": null, "IsConclusion": null, "HoldsUnit": 0, "ConclusionUnit": 0, "ConcludedRound": 0, "AncestorUnit": 0, "ParentUnit": 0, "GrandparentUnit": 0, "PlaceUnit": 0, "FirstRoundOneOrderKey": 0.0, "SnapPosition": 0.0, "FirstFiredOrderKey": 0.0, "CountOfChosenFirings": 0, "SubjectNodeKey": "Sharon", "ObjectNodeKey": "Shelly", "SubjectNodeKind": "person", "ObjectThingNodeKind": "person", "ObjectNodeKind": "person", "ObjectValueNodeLabel": null, "CountOfViolationsAsFirst": 0, "CountOfViolationsAsSecond": 0, "IsInContradiction": false, "CountOfPendingFirings": 0, "PendingUnit": 0},
+      {"StatementId": "Sharon|attends|Kyle", "Graph": "south-park", "Subject": "Sharon", "Property": "attends", "ObjectThing": "Kyle", "ObjectValue": null, "IsListed": false, "IsBuiltIn": false, "IsDetail": false, "IsStated": false, "ActivationSeq": 0, "SortOrder": 100226, "SubjectLabel": "Sharon", "PropertyLabel": "attends", "ObjectLabel": "Kyle", "PropertyDatatype": "", "PropertyHasOneCurrentValue": false, "PropertyDomainClass": "Student", "PropertyRangeClass": "School", "LiteralQuote": "\"", "LiteralTypeMarker": "^^", "BuiltInSourceText": "Stated as a teaching example on this page.", "UserSourceText": "Stated by you on this page.", "NextFactSortOrder": 0, "IsLiteral": false, "ObjectText": "Kyle", "Name": "Sharon attends Kyle", "Words": "Sharon attends Kyle", "Source": "Stated by you on this page.", "SubjectPropertyKey": "Sharon|attends", "LatestSiblingActivationSeq": 0, "IsInEffectWhenStated": false, "IsInEffect": false, "ListedUnit": 0, "InEffectUnit": 0, "ListedOffUnit": 0, "IsNextToAdd": false, "CountOfFiringsInRound1": 0, "HoldsAfterRound1": null, "CountOfFiringsInRound2": 0, "HoldsAfterRound2": null, "CountOfFiringsInRound3": 0, "HoldsAfterRound3": null, "CountOfFiringsInRound4": 0, "HoldsAfterRound4": null, "CountOfFiringsInRound5": 0, "HoldsAfterRound5": null, "CountOfFiringsInRound6": 0, "Holds": null, "IsConclusion": null, "HoldsUnit": 0, "ConclusionUnit": 0, "ConcludedRound": 0, "AncestorUnit": 0, "ParentUnit": 0, "GrandparentUnit": 0, "PlaceUnit": 0, "FirstRoundOneOrderKey": 0.0, "SnapPosition": 0.0, "FirstFiredOrderKey": 0.0, "CountOfChosenFirings": 0, "SubjectNodeKey": "Sharon", "ObjectNodeKey": "Kyle", "SubjectNodeKind": "person", "ObjectThingNodeKind": "person", "ObjectNodeKind": "person", "ObjectValueNodeLabel": null, "CountOfViolationsAsFirst": 0, "CountOfViolationsAsSecond": 0, "IsInContradiction": false, "CountOfPendingFirings": 0, "PendingUnit": 0},
+      {"StatementId": "Sharon|attends|SouthParkElementary", "Graph": "south-park", "Subject": "Sharon", "Property": "attends", "ObjectThing": "SouthParkElementary", "ObjectValue": null, "IsListed": false, "IsBuiltIn": false, "IsDetail": false, "IsStated": false, "ActivationSeq": 0, "SortOrder": 100227, "SubjectLabel": "Sharon", "PropertyLabel": "attends", "ObjectLabel": "South Park Elementary", "PropertyDatatype": "", "PropertyHasOneCurrentValue": false, "PropertyDomainClass": "Student", "PropertyRangeClass": "School", "LiteralQuote": "\"", "LiteralTypeMarker": "^^", "BuiltInSourceText": "Stated as a teaching example on this page.", "UserSourceText": "Stated by you on this page.", "NextFactSortOrder": 0, "IsLiteral": false, "ObjectText": "South Park Elementary", "Name": "Sharon attends South Park Elementary", "Words": "Sharon attends South Park Elementary", "Source": "Stated by you on this page.", "SubjectPropertyKey": "Sharon|attends", "LatestSiblingActivationSeq": 0, "IsInEffectWhenStated": false, "IsInEffect": false, "ListedUnit": 0, "InEffectUnit": 0, "ListedOffUnit": 0, "IsNextToAdd": false, "CountOfFiringsInRound1": 0, "HoldsAfterRound1": null, "CountOfFiringsInRound2": 0, "HoldsAfterRound2": null, "CountOfFiringsInRound3": 0, "HoldsAfterRound3": null, "CountOfFiringsInRound4": 0, "HoldsAfterRound4": null, "CountOfFiringsInRound5": 0, "HoldsAfterRound5": null, "CountOfFiringsInRound6": 0, "Holds": null, "IsConclusion": null, "HoldsUnit": 0, "ConclusionUnit": 0, "ConcludedRound": 0, "AncestorUnit": 0, "ParentUnit": 0, "GrandparentUnit": 0, "PlaceUnit": 0, "FirstRoundOneOrderKey": 0.0, "SnapPosition": 0.0, "FirstFiredOrderKey": 0.0, "CountOfChosenFirings": 0, "SubjectNodeKey": "Sharon", "ObjectNodeKey": "SouthParkElementary", "SubjectNodeKind": "person", "ObjectThingNodeKind": "place", "ObjectNodeKind": "place", "ObjectValueNodeLabel": null, "CountOfViolationsAsFirst": 0, "CountOfViolationsAsSecond": 0, "IsInContradiction": false, "CountOfPendingFirings": 0, "PendingUnit": 0},
+      {"StatementId": "Stan|attends|Marvin", "Graph": "south-park", "Subject": "Stan", "Property": "attends", "ObjectThing": "Marvin", "ObjectValue": null, "IsListed": false, "IsBuiltIn": false, "IsDetail": false, "IsStated": false, "ActivationSeq": 0, "SortOrder": 100228, "SubjectLabel": "Stan", "PropertyLabel": "attends", "ObjectLabel": "Marvin", "PropertyDatatype": "", "PropertyHasOneCurrentValue": false, "PropertyDomainClass": "Student", "PropertyRangeClass": "School", "LiteralQuote": "\"", "LiteralTypeMarker": "^^", "BuiltInSourceText": "Stated as a teaching example on this page.", "UserSourceText": "Stated by you on this page.", "NextFactSortOrder": 0, "IsLiteral": false, "ObjectText": "Marvin", "Name": "Stan attends Marvin", "Words": "Stan attends Marvin", "Source": "Stated by you on this page.", "SubjectPropertyKey": "Stan|attends", "LatestSiblingActivationSeq": 6, "IsInEffectWhenStated": false, "IsInEffect": false, "ListedUnit": 0, "InEffectUnit": 0, "ListedOffUnit": 0, "IsNextToAdd": false, "CountOfFiringsInRound1": 0, "HoldsAfterRound1": null, "CountOfFiringsInRound2": 0, "HoldsAfterRound2": null, "CountOfFiringsInRound3": 0, "HoldsAfterRound3": null, "CountOfFiringsInRound4": 0, "HoldsAfterRound4": null, "CountOfFiringsInRound5": 0, "HoldsAfterRound5": null, "CountOfFiringsInRound6": 0, "Holds": null, "IsConclusion": null, "HoldsUnit": 0, "ConclusionUnit": 0, "ConcludedRound": 0, "AncestorUnit": 0, "ParentUnit": 0, "GrandparentUnit": 0, "PlaceUnit": 0, "FirstRoundOneOrderKey": 0.0, "SnapPosition": 0.0, "FirstFiredOrderKey": 0.0, "CountOfChosenFirings": 0, "SubjectNodeKey": "Stan", "ObjectNodeKey": "Marvin", "SubjectNodeKind": "person", "ObjectThingNodeKind": "person", "ObjectNodeKind": "person", "ObjectValueNodeLabel": null, "CountOfViolationsAsFirst": 0, "CountOfViolationsAsSecond": 0, "IsInContradiction": false, "CountOfPendingFirings": 0, "PendingUnit": 0},
+      {"StatementId": "Stan|attends|Randy", "Graph": "south-park", "Subject": "Stan", "Property": "attends", "ObjectThing": "Randy", "ObjectValue": null, "IsListed": false, "IsBuiltIn": false, "IsDetail": false, "IsStated": false, "ActivationSeq": 0, "SortOrder": 100229, "SubjectLabel": "Stan", "PropertyLabel": "attends", "ObjectLabel": "Randy", "PropertyDatatype": "", "PropertyHasOneCurrentValue": false, "PropertyDomainClass": "Student", "PropertyRangeClass": "School", "LiteralQuote": "\"", "LiteralTypeMarker": "^^", "BuiltInSourceText": "Stated as a teaching example on this page.", "UserSourceText": "Stated by you on this page.", "NextFactSortOrder": 0, "IsLiteral": false, "ObjectText": "Randy", "Name": "Stan attends Randy", "Words": "Stan attends Randy", "Source": "Stated by you on this page.", "SubjectPropertyKey": "Stan|attends", "LatestSiblingActivationSeq": 6, "IsInEffectWhenStated": false, "IsInEffect": false, "ListedUnit": 0, "InEffectUnit": 0, "ListedOffUnit": 0, "IsNextToAdd": false, "CountOfFiringsInRound1": 0, "HoldsAfterRound1": null, "CountOfFiringsInRound2": 0, "HoldsAfterRound2": null, "CountOfFiringsInRound3": 0, "HoldsAfterRound3": null, "CountOfFiringsInRound4": 0, "HoldsAfterRound4": null, "CountOfFiringsInRound5": 0, "HoldsAfterRound5": null, "CountOfFiringsInRound6": 0, "Holds": null, "IsConclusion": null, "HoldsUnit": 0, "ConclusionUnit": 0, "ConcludedRound": 0, "AncestorUnit": 0, "ParentUnit": 0, "GrandparentUnit": 0, "PlaceUnit": 0, "FirstRoundOneOrderKey": 0.0, "SnapPosition": 0.0, "FirstFiredOrderKey": 0.0, "CountOfChosenFirings": 0, "SubjectNodeKey": "Stan", "ObjectNodeKey": "Randy", "SubjectNodeKind": "person", "ObjectThingNodeKind": "person", "ObjectNodeKind": "person", "ObjectValueNodeLabel": null, "CountOfViolationsAsFirst": 0, "CountOfViolationsAsSecond": 0, "IsInContradiction": false, "CountOfPendingFirings": 0, "PendingUnit": 0},
+      {"StatementId": "Stan|attends|Sharon", "Graph": "south-park", "Subject": "Stan", "Property": "attends", "ObjectThing": "Sharon", "ObjectValue": null, "IsListed": false, "IsBuiltIn": false, "IsDetail": false, "IsStated": false, "ActivationSeq": 0, "SortOrder": 100230, "SubjectLabel": "Stan", "PropertyLabel": "attends", "ObjectLabel": "Sharon", "PropertyDatatype": "", "PropertyHasOneCurrentValue": false, "PropertyDomainClass": "Student", "PropertyRangeClass": "School", "LiteralQuote": "\"", "LiteralTypeMarker": "^^", "BuiltInSourceText": "Stated as a teaching example on this page.", "UserSourceText": "Stated by you on this page.", "NextFactSortOrder": 0, "IsLiteral": false, "ObjectText": "Sharon", "Name": "Stan attends Sharon", "Words": "Stan attends Sharon", "Source": "Stated by you on this page.", "SubjectPropertyKey": "Stan|attends", "LatestSiblingActivationSeq": 6, "IsInEffectWhenStated": false, "IsInEffect": false, "ListedUnit": 0, "InEffectUnit": 0, "ListedOffUnit": 0, "IsNextToAdd": false, "CountOfFiringsInRound1": 0, "HoldsAfterRound1": null, "CountOfFiringsInRound2": 0, "HoldsAfterRound2": null, "CountOfFiringsInRound3": 0, "HoldsAfterRound3": null, "CountOfFiringsInRound4": 0, "HoldsAfterRound4": null, "CountOfFiringsInRound5": 0, "HoldsAfterRound5": null, "CountOfFiringsInRound6": 0, "Holds": null, "IsConclusion": null, "HoldsUnit": 0, "ConclusionUnit": 0, "ConcludedRound": 0, "AncestorUnit": 0, "ParentUnit": 0, "GrandparentUnit": 0, "PlaceUnit": 0, "FirstRoundOneOrderKey": 0.0, "SnapPosition": 0.0, "FirstFiredOrderKey": 0.0, "CountOfChosenFirings": 0, "SubjectNodeKey": "Stan", "ObjectNodeKey": "Sharon", "SubjectNodeKind": "person", "ObjectThingNodeKind": "person", "ObjectNodeKind": "person", "ObjectValueNodeLabel": null, "CountOfViolationsAsFirst": 0, "CountOfViolationsAsSecond": 0, "IsInContradiction": false, "CountOfPendingFirings": 0, "PendingUnit": 0},
+      {"StatementId": "Stan|attends|Shelly", "Graph": "south-park", "Subject": "Stan", "Property": "attends", "ObjectThing": "Shelly", "ObjectValue": null, "IsListed": false, "IsBuiltIn": false, "IsDetail": false, "IsStated": false, "ActivationSeq": 0, "SortOrder": 100231, "SubjectLabel": "Stan", "PropertyLabel": "attends", "ObjectLabel": "Shelly", "PropertyDatatype": "", "PropertyHasOneCurrentValue": false, "PropertyDomainClass": "Student", "PropertyRangeClass": "School", "LiteralQuote": "\"", "LiteralTypeMarker": "^^", "BuiltInSourceText": "Stated as a teaching example on this page.", "UserSourceText": "Stated by you on this page.", "NextFactSortOrder": 0, "IsLiteral": false, "ObjectText": "Shelly", "Name": "Stan attends Shelly", "Words": "Stan attends Shelly", "Source": "Stated by you on this page.", "SubjectPropertyKey": "Stan|attends", "LatestSiblingActivationSeq": 6, "IsInEffectWhenStated": false, "IsInEffect": false, "ListedUnit": 0, "InEffectUnit": 0, "ListedOffUnit": 0, "IsNextToAdd": false, "CountOfFiringsInRound1": 0, "HoldsAfterRound1": null, "CountOfFiringsInRound2": 0, "HoldsAfterRound2": null, "CountOfFiringsInRound3": 0, "HoldsAfterRound3": null, "CountOfFiringsInRound4": 0, "HoldsAfterRound4": null, "CountOfFiringsInRound5": 0, "HoldsAfterRound5": null, "CountOfFiringsInRound6": 0, "Holds": null, "IsConclusion": null, "HoldsUnit": 0, "ConclusionUnit": 0, "ConcludedRound": 0, "AncestorUnit": 0, "ParentUnit": 0, "GrandparentUnit": 0, "PlaceUnit": 0, "FirstRoundOneOrderKey": 0.0, "SnapPosition": 0.0, "FirstFiredOrderKey": 0.0, "CountOfChosenFirings": 0, "SubjectNodeKey": "Stan", "ObjectNodeKey": "Shelly", "SubjectNodeKind": "person", "ObjectThingNodeKind": "person", "ObjectNodeKind": "person", "ObjectValueNodeLabel": null, "CountOfViolationsAsFirst": 0, "CountOfViolationsAsSecond": 0, "IsInContradiction": false, "CountOfPendingFirings": 0, "PendingUnit": 0},
+      {"StatementId": "Stan|attends|Kyle", "Graph": "south-park", "Subject": "Stan", "Property": "attends", "ObjectThing": "Kyle", "ObjectValue": null, "IsListed": false, "IsBuiltIn": false, "IsDetail": false, "IsStated": false, "ActivationSeq": 0, "SortOrder": 100232, "SubjectLabel": "Stan", "PropertyLabel": "attends", "ObjectLabel": "Kyle", "PropertyDatatype": "", "PropertyHasOneCurrentValue": false, "PropertyDomainClass": "Student", "PropertyRangeClass": "School", "LiteralQuote": "\"", "LiteralTypeMarker": "^^", "BuiltInSourceText": "Stated as a teaching example on this page.", "UserSourceText": "Stated by you on this page.", "NextFactSortOrder": 0, "IsLiteral": false, "ObjectText": "Kyle", "Name": "Stan attends Kyle", "Words": "Stan attends Kyle", "Source": "Stated by you on this page.", "SubjectPropertyKey": "Stan|attends", "LatestSiblingActivationSeq": 6, "IsInEffectWhenStated": false, "IsInEffect": false, "ListedUnit": 0, "InEffectUnit": 0, "ListedOffUnit": 0, "IsNextToAdd": false, "CountOfFiringsInRound1": 0, "HoldsAfterRound1": null, "CountOfFiringsInRound2": 0, "HoldsAfterRound2": null, "CountOfFiringsInRound3": 0, "HoldsAfterRound3": null, "CountOfFiringsInRound4": 0, "HoldsAfterRound4": null, "CountOfFiringsInRound5": 0, "HoldsAfterRound5": null, "CountOfFiringsInRound6": 0, "Holds": null, "IsConclusion": null, "HoldsUnit": 0, "ConclusionUnit": 0, "ConcludedRound": 0, "AncestorUnit": 0, "ParentUnit": 0, "GrandparentUnit": 0, "PlaceUnit": 0, "FirstRoundOneOrderKey": 0.0, "SnapPosition": 0.0, "FirstFiredOrderKey": 0.0, "CountOfChosenFirings": 0, "SubjectNodeKey": "Stan", "ObjectNodeKey": "Kyle", "SubjectNodeKind": "person", "ObjectThingNodeKind": "person", "ObjectNodeKind": "person", "ObjectValueNodeLabel": null, "CountOfViolationsAsFirst": 0, "CountOfViolationsAsSecond": 0, "IsInContradiction": false, "CountOfPendingFirings": 0, "PendingUnit": 0},
+      {"StatementId": "Stan|attends|SouthParkElementary", "Graph": "south-park", "Subject": "Stan", "Property": "attends", "ObjectThing": "SouthParkElementary", "ObjectValue": null, "IsListed": true, "IsBuiltIn": true, "IsDetail": false, "IsStated": true, "ActivationSeq": 6, "SortOrder": 6, "SubjectLabel": "Stan", "PropertyLabel": "attends", "ObjectLabel": "South Park Elementary", "PropertyDatatype": "", "PropertyHasOneCurrentValue": false, "PropertyDomainClass": "Student", "PropertyRangeClass": "School", "LiteralQuote": "\"", "LiteralTypeMarker": "^^", "BuiltInSourceText": "Stated as a teaching example on this page.", "UserSourceText": "Stated by you on this page.", "NextFactSortOrder": 0, "IsLiteral": false, "ObjectText": "South Park Elementary", "Name": "Stan attends South Park Elementary", "Words": "Stan attends South Park Elementary", "Source": "Stated as a teaching example on this page.", "SubjectPropertyKey": "Stan|attends", "LatestSiblingActivationSeq": 6, "IsInEffectWhenStated": true, "IsInEffect": true, "ListedUnit": 1, "InEffectUnit": 1, "ListedOffUnit": 0, "IsNextToAdd": false, "CountOfFiringsInRound1": 0, "HoldsAfterRound1": true, "CountOfFiringsInRound2": 0, "HoldsAfterRound2": true, "CountOfFiringsInRound3": 0, "HoldsAfterRound3": true, "CountOfFiringsInRound4": 0, "HoldsAfterRound4": true, "CountOfFiringsInRound5": 0, "HoldsAfterRound5": true, "CountOfFiringsInRound6": 0, "Holds": true, "IsConclusion": null, "HoldsUnit": 1, "ConclusionUnit": 0, "ConcludedRound": 0, "AncestorUnit": 0, "ParentUnit": 0, "GrandparentUnit": 0, "PlaceUnit": 1, "FirstRoundOneOrderKey": 0.0, "SnapPosition": 6.0, "FirstFiredOrderKey": 0.0, "CountOfChosenFirings": 0, "SubjectNodeKey": "Stan", "ObjectNodeKey": "SouthParkElementary", "SubjectNodeKind": "person", "ObjectThingNodeKind": "place", "ObjectNodeKind": "place", "ObjectValueNodeLabel": null, "CountOfViolationsAsFirst": 0, "CountOfViolationsAsSecond": 0, "IsInContradiction": false, "CountOfPendingFirings": 0, "PendingUnit": 0},
+      {"StatementId": "Shelly|attends|Marvin", "Graph": "south-park", "Subject": "Shelly", "Property": "attends", "ObjectThing": "Marvin", "ObjectValue": null, "IsListed": false, "IsBuiltIn": false, "IsDetail": false, "IsStated": false, "ActivationSeq": 0, "SortOrder": 100234, "SubjectLabel": "Shelly", "PropertyLabel": "attends", "ObjectLabel": "Marvin", "PropertyDatatype": "", "PropertyHasOneCurrentValue": false, "PropertyDomainClass": "Student", "PropertyRangeClass": "School", "LiteralQuote": "\"", "LiteralTypeMarker": "^^", "BuiltInSourceText": "Stated as a teaching example on this page.", "UserSourceText": "Stated by you on this page.", "NextFactSortOrder": 0, "IsLiteral": false, "ObjectText": "Marvin", "Name": "Shelly attends Marvin", "Words": "Shelly attends Marvin", "Source": "Stated by you on this page.", "SubjectPropertyKey": "Shelly|attends", "LatestSiblingActivationSeq": 0, "IsInEffectWhenStated": false, "IsInEffect": false, "ListedUnit": 0, "InEffectUnit": 0, "ListedOffUnit": 0, "IsNextToAdd": false, "CountOfFiringsInRound1": 0, "HoldsAfterRound1": null, "CountOfFiringsInRound2": 0, "HoldsAfterRound2": null, "CountOfFiringsInRound3": 0, "HoldsAfterRound3": null, "CountOfFiringsInRound4": 0, "HoldsAfterRound4": null, "CountOfFiringsInRound5": 0, "HoldsAfterRound5": null, "CountOfFiringsInRound6": 0, "Holds": null, "IsConclusion": null, "HoldsUnit": 0, "ConclusionUnit": 0, "ConcludedRound": 0, "AncestorUnit": 0, "ParentUnit": 0, "GrandparentUnit": 0, "PlaceUnit": 0, "FirstRoundOneOrderKey": 0.0, "SnapPosition": 0.0, "FirstFiredOrderKey": 0.0, "CountOfChosenFirings": 0, "SubjectNodeKey": "Shelly", "ObjectNodeKey": "Marvin", "SubjectNodeKind": "person", "ObjectThingNodeKind": "person", "ObjectNodeKind": "person", "ObjectValueNodeLabel": null, "CountOfViolationsAsFirst": 0, "CountOfViolationsAsSecond": 0, "IsInContradiction": false, "CountOfPendingFirings": 0, "PendingUnit": 0},
+      {"StatementId": "Shelly|attends|Randy", "Graph": "south-park", "Subject": "Shelly", "Property": "attends", "ObjectThing": "Randy", "ObjectValue": null, "IsListed": false, "IsBuiltIn": false, "IsDetail": false, "IsStated": false, "ActivationSeq": 0, "SortOrder": 100235, "SubjectLabel": "Shelly", "PropertyLabel": "attends", "ObjectLabel": "Randy", "PropertyDatatype": "", "PropertyHasOneCurrentValue": false, "PropertyDomainClass": "Student", "PropertyRangeClass": "School", "LiteralQuote": "\"", "LiteralTypeMarker": "^^", "BuiltInSourceText": "Stated as a teaching example on this page.", "UserSourceText": "Stated by you on this page.", "NextFactSortOrder": 0, "IsLiteral": false, "ObjectText": "Randy", "Name": "Shelly attends Randy", "Words": "Shelly attends Randy", "Source": "Stated by you on this page.", "SubjectPropertyKey": "Shelly|attends", "LatestSiblingActivationSeq": 0, "IsInEffectWhenStated": false, "IsInEffect": false, "ListedUnit": 0, "InEffectUnit": 0, "ListedOffUnit": 0, "IsNextToAdd": false, "CountOfFiringsInRound1": 0, "HoldsAfterRound1": null, "CountOfFiringsInRound2": 0, "HoldsAfterRound2": null, "CountOfFiringsInRound3": 0, "HoldsAfterRound3": null, "CountOfFiringsInRound4": 0, "HoldsAfterRound4": null, "CountOfFiringsInRound5": 0, "HoldsAfterRound5": null, "CountOfFiringsInRound6": 0, "Holds": null, "IsConclusion": null, "HoldsUnit": 0, "ConclusionUnit": 0, "ConcludedRound": 0, "AncestorUnit": 0, "ParentUnit": 0, "GrandparentUnit": 0, "PlaceUnit": 0, "FirstRoundOneOrderKey": 0.0, "SnapPosition": 0.0, "FirstFiredOrderKey": 0.0, "CountOfChosenFirings": 0, "SubjectNodeKey": "Shelly", "ObjectNodeKey": "Randy", "SubjectNodeKind": "person", "ObjectThingNodeKind": "person", "ObjectNodeKind": "person", "ObjectValueNodeLabel": null, "CountOfViolationsAsFirst": 0, "CountOfViolationsAsSecond": 0, "IsInContradiction": false, "CountOfPendingFirings": 0, "PendingUnit": 0},
+      {"StatementId": "Shelly|attends|Sharon", "Graph": "south-park", "Subject": "Shelly", "Property": "attends", "ObjectThing": "Sharon", "ObjectValue": null, "IsListed": false, "IsBuiltIn": false, "IsDetail": false, "IsStated": false, "ActivationSeq": 0, "SortOrder": 100236, "SubjectLabel": "Shelly", "PropertyLabel": "attends", "ObjectLabel": "Sharon", "PropertyDatatype": "", "PropertyHasOneCurrentValue": false, "PropertyDomainClass": "Student", "PropertyRangeClass": "School", "LiteralQuote": "\"", "LiteralTypeMarker": "^^", "BuiltInSourceText": "Stated as a teaching example on this page.", "UserSourceText": "Stated by you on this page.", "NextFactSortOrder": 0, "IsLiteral": false, "ObjectText": "Sharon", "Name": "Shelly attends Sharon", "Words": "Shelly attends Sharon", "Source": "Stated by you on this page.", "SubjectPropertyKey": "Shelly|attends", "LatestSiblingActivationSeq": 0, "IsInEffectWhenStated": false, "IsInEffect": false, "ListedUnit": 0, "InEffectUnit": 0, "ListedOffUnit": 0, "IsNextToAdd": false, "CountOfFiringsInRound1": 0, "HoldsAfterRound1": null, "CountOfFiringsInRound2": 0, "HoldsAfterRound2": null, "CountOfFiringsInRound3": 0, "HoldsAfterRound3": null, "CountOfFiringsInRound4": 0, "HoldsAfterRound4": null, "CountOfFiringsInRound5": 0, "HoldsAfterRound5": null, "CountOfFiringsInRound6": 0, "Holds": null, "IsConclusion": null, "HoldsUnit": 0, "ConclusionUnit": 0, "ConcludedRound": 0, "AncestorUnit": 0, "ParentUnit": 0, "GrandparentUnit": 0, "PlaceUnit": 0, "FirstRoundOneOrderKey": 0.0, "SnapPosition": 0.0, "FirstFiredOrderKey": 0.0, "CountOfChosenFirings": 0, "SubjectNodeKey": "Shelly", "ObjectNodeKey": "Sharon", "SubjectNodeKind": "person", "ObjectThingNodeKind": "person", "ObjectNodeKind": "person", "ObjectValueNodeLabel": null, "CountOfViolationsAsFirst": 0, "CountOfViolationsAsSecond": 0, "IsInContradiction": false, "CountOfPendingFirings": 0, "PendingUnit": 0},
+      {"StatementId": "Shelly|attends|Stan", "Graph": "south-park", "Subject": "Shelly", "Property": "attends", "ObjectThing": "Stan", "ObjectValue": null, "IsListed": false, "IsBuiltIn": false, "IsDetail": false, "IsStated": false, "ActivationSeq": 0, "SortOrder": 100237, "SubjectLabel": "Shelly", "PropertyLabel": "attends", "ObjectLabel": "Stan", "PropertyDatatype": "", "PropertyHasOneCurrentValue": false, "PropertyDomainClass": "Student", "PropertyRangeClass": "School", "LiteralQuote": "\"", "LiteralTypeMarker": "^^", "BuiltInSourceText": "Stated as a teaching example on this page.", "UserSourceText": "Stated by you on this page.", "NextFactSortOrder": 0, "IsLiteral": false, "ObjectText": "Stan", "Name": "Shelly attends Stan", "Words": "Shelly attends Stan", "Source": "Stated by you on this page.", "SubjectPropertyKey": "Shelly|attends", "LatestSiblingActivationSeq": 0, "IsInEffectWhenStated": false, "IsInEffect": false, "ListedUnit": 0, "InEffectUnit": 0, "ListedOffUnit": 0, "IsNextToAdd": false, "CountOfFiringsInRound1": 0, "HoldsAfterRound1": null, "CountOfFiringsInRound2": 0, "HoldsAfterRound2": null, "CountOfFiringsInRound3": 0, "HoldsAfterRound3": null, "CountOfFiringsInRound4": 0, "HoldsAfterRound4": null, "CountOfFiringsInRound5": 0, "HoldsAfterRound5": null, "CountOfFiringsInRound6": 0, "Holds": null, "IsConclusion": null, "HoldsUnit": 0, "ConclusionUnit": 0, "ConcludedRound": 0, "AncestorUnit": 0, "ParentUnit": 0, "GrandparentUnit": 0, "PlaceUnit": 0, "FirstRoundOneOrderKey": 0.0, "SnapPosition": 0.0, "FirstFiredOrderKey": 0.0, "CountOfChosenFirings": 0, "SubjectNodeKey": "Shelly", "ObjectNodeKey": "Stan", "SubjectNodeKind": "person", "ObjectThingNodeKind": "person", "ObjectNodeKind": "person", "ObjectValueNodeLabel": null, "CountOfViolationsAsFirst": 0, "CountOfViolationsAsSecond": 0, "IsInContradiction": false, "CountOfPendingFirings": 0, "PendingUnit": 0},
+      {"StatementId": "Shelly|attends|Kyle", "Graph": "south-park", "Subject": "Shelly", "Property": "attends", "ObjectThing": "Kyle", "ObjectValue": null, "IsListed": false, "IsBuiltIn": false, "IsDetail": false, "IsStated": false, "ActivationSeq": 0, "SortOrder": 100238, "SubjectLabel": "Shelly", "PropertyLabel": "attends", "ObjectLabel": "Kyle", "PropertyDatatype": "", "PropertyHasOneCurrentValue": false, "PropertyDomainClass": "Student", "PropertyRangeClass": "School", "LiteralQuote": "\"", "LiteralTypeMarker": "^^", "BuiltInSourceText": "Stated as a teaching example on this page.", "UserSourceText": "Stated by you on this page.", "NextFactSortOrder": 0, "IsLiteral": false, "ObjectText": "Kyle", "Name": "Shelly attends Kyle", "Words": "Shelly attends Kyle", "Source": "Stated by you on this page.", "SubjectPropertyKey": "Shelly|attends", "LatestSiblingActivationSeq": 0, "IsInEffectWhenStated": false, "IsInEffect": false, "ListedUnit": 0, "InEffectUnit": 0, "ListedOffUnit": 0, "IsNextToAdd": false, "CountOfFiringsInRound1": 0, "HoldsAfterRound1": null, "CountOfFiringsInRound2": 0, "HoldsAfterRound2": null, "CountOfFiringsInRound3": 0, "HoldsAfterRound3": null, "CountOfFiringsInRound4": 0, "HoldsAfterRound4": null, "CountOfFiringsInRound5": 0, "HoldsAfterRound5": null, "CountOfFiringsInRound6": 0, "Holds": null, "IsConclusion": null, "HoldsUnit": 0, "ConclusionUnit": 0, "ConcludedRound": 0, "AncestorUnit": 0, "ParentUnit": 0, "GrandparentUnit": 0, "PlaceUnit": 0, "FirstRoundOneOrderKey": 0.0, "SnapPosition": 0.0, "FirstFiredOrderKey": 0.0, "CountOfChosenFirings": 0, "SubjectNodeKey": "Shelly", "ObjectNodeKey": "Kyle", "SubjectNodeKind": "person", "ObjectThingNodeKind": "person", "ObjectNodeKind": "person", "ObjectValueNodeLabel": null, "CountOfViolationsAsFirst": 0, "CountOfViolationsAsSecond": 0, "IsInContradiction": false, "CountOfPendingFirings": 0, "PendingUnit": 0},
+      {"StatementId": "Shelly|attends|SouthParkElementary", "Graph": "south-park", "Subject": "Shelly", "Property": "attends", "ObjectThing": "SouthParkElementary", "ObjectValue": null, "IsListed": false, "IsBuiltIn": false, "IsDetail": false, "IsStated": false, "ActivationSeq": 0, "SortOrder": 100239, "SubjectLabel": "Shelly", "PropertyLabel": "attends", "ObjectLabel": "South Park Elementary", "PropertyDatatype": "", "PropertyHasOneCurrentValue": false, "PropertyDomainClass": "Student", "PropertyRangeClass": "School", "LiteralQuote": "\"", "LiteralTypeMarker": "^^", "BuiltInSourceText": "Stated as a teaching example on this page.", "UserSourceText": "Stated by you on this page.", "NextFactSortOrder": 0, "IsLiteral": false, "ObjectText": "South Park Elementary", "Name": "Shelly attends South Park Elementary", "Words": "Shelly attends South Park Elementary", "Source": "Stated by you on this page.", "SubjectPropertyKey": "Shelly|attends", "LatestSiblingActivationSeq": 0, "IsInEffectWhenStated": false, "IsInEffect": false, "ListedUnit": 0, "InEffectUnit": 0, "ListedOffUnit": 0, "IsNextToAdd": false, "CountOfFiringsInRound1": 0, "HoldsAfterRound1": null, "CountOfFiringsInRound2": 0, "HoldsAfterRound2": null, "CountOfFiringsInRound3": 0, "HoldsAfterRound3": null, "CountOfFiringsInRound4": 0, "HoldsAfterRound4": null, "CountOfFiringsInRound5": 0, "HoldsAfterRound5": null, "CountOfFiringsInRound6": 0, "Holds": null, "IsConclusion": null, "HoldsUnit": 0, "ConclusionUnit": 0, "ConcludedRound": 0, "AncestorUnit": 0, "ParentUnit": 0, "GrandparentUnit": 0, "PlaceUnit": 0, "FirstRoundOneOrderKey": 0.0, "SnapPosition": 0.0, "FirstFiredOrderKey": 0.0, "CountOfChosenFirings": 0, "SubjectNodeKey": "Shelly", "ObjectNodeKey": "SouthParkElementary", "SubjectNodeKind": "person", "ObjectThingNodeKind": "place", "ObjectNodeKind": "place", "ObjectValueNodeLabel": null, "CountOfViolationsAsFirst": 0, "CountOfViolationsAsSecond": 0, "IsInContradiction": false, "CountOfPendingFirings": 0, "PendingUnit": 0},
+      {"StatementId": "Kyle|attends|Marvin", "Graph": "south-park", "Subject": "Kyle", "Property": "attends", "ObjectThing": "Marvin", "ObjectValue": null, "IsListed": false, "IsBuiltIn": false, "IsDetail": false, "IsStated": false, "ActivationSeq": 0, "SortOrder": 100240, "SubjectLabel": "Kyle", "PropertyLabel": "attends", "ObjectLabel": "Marvin", "PropertyDatatype": "", "PropertyHasOneCurrentValue": false, "PropertyDomainClass": "Student", "PropertyRangeClass": "School", "LiteralQuote": "\"", "LiteralTypeMarker": "^^", "BuiltInSourceText": "Stated as a teaching example on this page.", "UserSourceText": "Stated by you on this page.", "NextFactSortOrder": 0, "IsLiteral": false, "ObjectText": "Marvin", "Name": "Kyle attends Marvin", "Words": "Kyle attends Marvin", "Source": "Stated by you on this page.", "SubjectPropertyKey": "Kyle|attends", "LatestSiblingActivationSeq": 0, "IsInEffectWhenStated": false, "IsInEffect": false, "ListedUnit": 0, "InEffectUnit": 0, "ListedOffUnit": 0, "IsNextToAdd": false, "CountOfFiringsInRound1": 0, "HoldsAfterRound1": null, "CountOfFiringsInRound2": 0, "HoldsAfterRound2": null, "CountOfFiringsInRound3": 0, "HoldsAfterRound3": null, "CountOfFiringsInRound4": 0, "HoldsAfterRound4": null, "CountOfFiringsInRound5": 0, "HoldsAfterRound5": null, "CountOfFiringsInRound6": 0, "Holds": null, "IsConclusion": null, "HoldsUnit": 0, "ConclusionUnit": 0, "ConcludedRound": 0, "AncestorUnit": 0, "ParentUnit": 0, "GrandparentUnit": 0, "PlaceUnit": 0, "FirstRoundOneOrderKey": 0.0, "SnapPosition": 0.0, "FirstFiredOrderKey": 0.0, "CountOfChosenFirings": 0, "SubjectNodeKey": "Kyle", "ObjectNodeKey": "Marvin", "SubjectNodeKind": "person", "ObjectThingNodeKind": "person", "ObjectNodeKind": "person", "ObjectValueNodeLabel": null, "CountOfViolationsAsFirst": 0, "CountOfViolationsAsSecond": 0, "IsInContradiction": false, "CountOfPendingFirings": 0, "PendingUnit": 0},
+      {"StatementId": "Kyle|attends|Randy", "Graph": "south-park", "Subject": "Kyle", "Property": "attends", "ObjectThing": "Randy", "ObjectValue": null, "IsListed": false, "IsBuiltIn": false, "IsDetail": false, "IsStated": false, "ActivationSeq": 0, "SortOrder": 100241, "SubjectLabel": "Kyle", "PropertyLabel": "attends", "ObjectLabel": "Randy", "PropertyDatatype": "", "PropertyHasOneCurrentValue": false, "PropertyDomainClass": "Student", "PropertyRangeClass": "School", "LiteralQuote": "\"", "LiteralTypeMarker": "^^", "BuiltInSourceText": "Stated as a teaching example on this page.", "UserSourceText": "Stated by you on this page.", "NextFactSortOrder": 0, "IsLiteral": false, "ObjectText": "Randy", "Name": "Kyle attends Randy", "Words": "Kyle attends Randy", "Source": "Stated by you on this page.", "SubjectPropertyKey": "Kyle|attends", "LatestSiblingActivationSeq": 0, "IsInEffectWhenStated": false, "IsInEffect": false, "ListedUnit": 0, "InEffectUnit": 0, "ListedOffUnit": 0, "IsNextToAdd": false, "CountOfFiringsInRound1": 0, "HoldsAfterRound1": null, "CountOfFiringsInRound2": 0, "HoldsAfterRound2": null, "CountOfFiringsInRound3": 0, "HoldsAfterRound3": null, "CountOfFiringsInRound4": 0, "HoldsAfterRound4": null, "CountOfFiringsInRound5": 0, "HoldsAfterRound5": null, "CountOfFiringsInRound6": 0, "Holds": null, "IsConclusion": null, "HoldsUnit": 0, "ConclusionUnit": 0, "ConcludedRound": 0, "AncestorUnit": 0, "ParentUnit": 0, "GrandparentUnit": 0, "PlaceUnit": 0, "FirstRoundOneOrderKey": 0.0, "SnapPosition": 0.0, "FirstFiredOrderKey": 0.0, "CountOfChosenFirings": 0, "SubjectNodeKey": "Kyle", "ObjectNodeKey": "Randy", "SubjectNodeKind": "person", "ObjectThingNodeKind": "person", "ObjectNodeKind": "person", "ObjectValueNodeLabel": null, "CountOfViolationsAsFirst": 0, "CountOfViolationsAsSecond": 0, "IsInContradiction": false, "CountOfPendingFirings": 0, "PendingUnit": 0},
+      {"StatementId": "Kyle|attends|Sharon", "Graph": "south-park", "Subject": "Kyle", "Property": "attends", "ObjectThing": "Sharon", "ObjectValue": null, "IsListed": false, "IsBuiltIn": false, "IsDetail": false, "IsStated": false, "ActivationSeq": 0, "SortOrder": 100242, "SubjectLabel": "Kyle", "PropertyLabel": "attends", "ObjectLabel": "Sharon", "PropertyDatatype": "", "PropertyHasOneCurrentValue": false, "PropertyDomainClass": "Student", "PropertyRangeClass": "School", "LiteralQuote": "\"", "LiteralTypeMarker": "^^", "BuiltInSourceText": "Stated as a teaching example on this page.", "UserSourceText": "Stated by you on this page.", "NextFactSortOrder": 0, "IsLiteral": false, "ObjectText": "Sharon", "Name": "Kyle attends Sharon", "Words": "Kyle attends Sharon", "Source": "Stated by you on this page.", "SubjectPropertyKey": "Kyle|attends", "LatestSiblingActivationSeq": 0, "IsInEffectWhenStated": false, "IsInEffect": false, "ListedUnit": 0, "InEffectUnit": 0, "ListedOffUnit": 0, "IsNextToAdd": false, "CountOfFiringsInRound1": 0, "HoldsAfterRound1": null, "CountOfFiringsInRound2": 0, "HoldsAfterRound2": null, "CountOfFiringsInRound3": 0, "HoldsAfterRound3": null, "CountOfFiringsInRound4": 0, "HoldsAfterRound4": null, "CountOfFiringsInRound5": 0, "HoldsAfterRound5": null, "CountOfFiringsInRound6": 0, "Holds": null, "IsConclusion": null, "HoldsUnit": 0, "ConclusionUnit": 0, "ConcludedRound": 0, "AncestorUnit": 0, "ParentUnit": 0, "GrandparentUnit": 0, "PlaceUnit": 0, "FirstRoundOneOrderKey": 0.0, "SnapPosition": 0.0, "FirstFiredOrderKey": 0.0, "CountOfChosenFirings": 0, "SubjectNodeKey": "Kyle", "ObjectNodeKey": "Sharon", "SubjectNodeKind": "person", "ObjectThingNodeKind": "person", "ObjectNodeKind": "person", "ObjectValueNodeLabel": null, "CountOfViolationsAsFirst": 0, "CountOfViolationsAsSecond": 0, "IsInContradiction": false, "CountOfPendingFirings": 0, "PendingUnit": 0},
+      {"StatementId": "Kyle|attends|Stan", "Graph": "south-park", "Subject": "Kyle", "Property": "attends", "ObjectThing": "Stan", "ObjectValue": null, "IsListed": false, "IsBuiltIn": false, "IsDetail": false, "IsStated": false, "ActivationSeq": 0, "SortOrder": 100243, "SubjectLabel": "Kyle", "PropertyLabel": "attends", "ObjectLabel": "Stan", "PropertyDatatype": "", "PropertyHasOneCurrentValue": false, "PropertyDomainClass": "Student", "PropertyRangeClass": "School", "LiteralQuote": "\"", "LiteralTypeMarker": "^^", "BuiltInSourceText": "Stated as a teaching example on this page.", "UserSourceText": "Stated by you on this page.", "NextFactSortOrder": 0, "IsLiteral": false, "ObjectText": "Stan", "Name": "Kyle attends Stan", "Words": "Kyle attends Stan", "Source": "Stated by you on this page.", "SubjectPropertyKey": "Kyle|attends", "LatestSiblingActivationSeq": 0, "IsInEffectWhenStated": false, "IsInEffect": false, "ListedUnit": 0, "InEffectUnit": 0, "ListedOffUnit": 0, "IsNextToAdd": false, "CountOfFiringsInRound1": 0, "HoldsAfterRound1": null, "CountOfFiringsInRound2": 0, "HoldsAfterRound2": null, "CountOfFiringsInRound3": 0, "HoldsAfterRound3": null, "CountOfFiringsInRound4": 0, "HoldsAfterRound4": null, "CountOfFiringsInRound5": 0, "HoldsAfterRound5": null, "CountOfFiringsInRound6": 0, "Holds": null, "IsConclusion": null, "HoldsUnit": 0, "ConclusionUnit": 0, "ConcludedRound": 0, "AncestorUnit": 0, "ParentUnit": 0, "GrandparentUnit": 0, "PlaceUnit": 0, "FirstRoundOneOrderKey": 0.0, "SnapPosition": 0.0, "FirstFiredOrderKey": 0.0, "CountOfChosenFirings": 0, "SubjectNodeKey": "Kyle", "ObjectNodeKey": "Stan", "SubjectNodeKind": "person", "ObjectThingNodeKind": "person", "ObjectNodeKind": "person", "ObjectValueNodeLabel": null, "CountOfViolationsAsFirst": 0, "CountOfViolationsAsSecond": 0, "IsInContradiction": false, "CountOfPendingFirings": 0, "PendingUnit": 0},
+      {"StatementId": "Kyle|attends|Shelly", "Graph": "south-park", "Subject": "Kyle", "Property": "attends", "ObjectThing": "Shelly", "ObjectValue": null, "IsListed": false, "IsBuiltIn": false, "IsDetail": false, "IsStated": false, "ActivationSeq": 0, "SortOrder": 100244, "SubjectLabel": "Kyle", "PropertyLabel": "attends", "ObjectLabel": "Shelly", "PropertyDatatype": "", "PropertyHasOneCurrentValue": false, "PropertyDomainClass": "Student", "PropertyRangeClass": "School", "LiteralQuote": "\"", "LiteralTypeMarker": "^^", "BuiltInSourceText": "Stated as a teaching example on this page.", "UserSourceText": "Stated by you on this page.", "NextFactSortOrder": 0, "IsLiteral": false, "ObjectText": "Shelly", "Name": "Kyle attends Shelly", "Words": "Kyle attends Shelly", "Source": "Stated by you on this page.", "SubjectPropertyKey": "Kyle|attends", "LatestSiblingActivationSeq": 0, "IsInEffectWhenStated": false, "IsInEffect": false, "ListedUnit": 0, "InEffectUnit": 0, "ListedOffUnit": 0, "IsNextToAdd": false, "CountOfFiringsInRound1": 0, "HoldsAfterRound1": null, "CountOfFiringsInRound2": 0, "HoldsAfterRound2": null, "CountOfFiringsInRound3": 0, "HoldsAfterRound3": null, "CountOfFiringsInRound4": 0, "HoldsAfterRound4": null, "CountOfFiringsInRound5": 0, "HoldsAfterRound5": null, "CountOfFiringsInRound6": 0, "Holds": null, "IsConclusion": null, "HoldsUnit": 0, "ConclusionUnit": 0, "ConcludedRound": 0, "AncestorUnit": 0, "ParentUnit": 0, "GrandparentUnit": 0, "PlaceUnit": 0, "FirstRoundOneOrderKey": 0.0, "SnapPosition": 0.0, "FirstFiredOrderKey": 0.0, "CountOfChosenFirings": 0, "SubjectNodeKey": "Kyle", "ObjectNodeKey": "Shelly", "SubjectNodeKind": "person", "ObjectThingNodeKind": "person", "ObjectNodeKind": "person", "ObjectValueNodeLabel": null, "CountOfViolationsAsFirst": 0, "CountOfViolationsAsSecond": 0, "IsInContradiction": false, "CountOfPendingFirings": 0, "PendingUnit": 0},
+      {"StatementId": "Kyle|attends|SouthParkElementary", "Graph": "south-park", "Subject": "Kyle", "Property": "attends", "ObjectThing": "SouthParkElementary", "ObjectValue": null, "IsListed": false, "IsBuiltIn": false, "IsDetail": false, "IsStated": false, "ActivationSeq": 0, "SortOrder": 100245, "SubjectLabel": "Kyle", "PropertyLabel": "attends", "ObjectLabel": "South Park Elementary", "PropertyDatatype": "", "PropertyHasOneCurrentValue": false, "PropertyDomainClass": "Student", "PropertyRangeClass": "School", "LiteralQuote": "\"", "LiteralTypeMarker": "^^", "BuiltInSourceText": "Stated as a teaching example on this page.", "UserSourceText": "Stated by you on this page.", "NextFactSortOrder": 0, "IsLiteral": false, "ObjectText": "South Park Elementary", "Name": "Kyle attends South Park Elementary", "Words": "Kyle attends South Park Elementary", "Source": "Stated by you on this page.", "SubjectPropertyKey": "Kyle|attends", "LatestSiblingActivationSeq": 0, "IsInEffectWhenStated": false, "IsInEffect": false, "ListedUnit": 0, "InEffectUnit": 0, "ListedOffUnit": 0, "IsNextToAdd": false, "CountOfFiringsInRound1": 0, "HoldsAfterRound1": null, "CountOfFiringsInRound2": 0, "HoldsAfterRound2": null, "CountOfFiringsInRound3": 0, "HoldsAfterRound3": null, "CountOfFiringsInRound4": 0, "HoldsAfterRound4": null, "CountOfFiringsInRound5": 0, "HoldsAfterRound5": null, "CountOfFiringsInRound6": 0, "Holds": null, "IsConclusion": null, "HoldsUnit": 0, "ConclusionUnit": 0, "ConcludedRound": 0, "AncestorUnit": 0, "ParentUnit": 0, "GrandparentUnit": 0, "PlaceUnit": 0, "FirstRoundOneOrderKey": 0.0, "SnapPosition": 0.0, "FirstFiredOrderKey": 0.0, "CountOfChosenFirings": 0, "SubjectNodeKey": "Kyle", "ObjectNodeKey": "SouthParkElementary", "SubjectNodeKind": "person", "ObjectThingNodeKind": "place", "ObjectNodeKind": "place", "ObjectValueNodeLabel": null, "CountOfViolationsAsFirst": 0, "CountOfViolationsAsSecond": 0, "IsInContradiction": false, "CountOfPendingFirings": 0, "PendingUnit": 0},
+      {"StatementId": "SouthParkElementary|attends|Marvin", "Graph": "south-park", "Subject": "SouthParkElementary", "Property": "attends", "ObjectThing": "Marvin", "ObjectValue": null, "IsListed": false, "IsBuiltIn": false, "IsDetail": false, "IsStated": false, "ActivationSeq": 0, "SortOrder": 100246, "SubjectLabel": "South Park Elementary", "PropertyLabel": "attends", "ObjectLabel": "Marvin", "PropertyDatatype": "", "PropertyHasOneCurrentValue": false, "PropertyDomainClass": "Student", "PropertyRangeClass": "School", "LiteralQuote": "\"", "LiteralTypeMarker": "^^", "BuiltInSourceText": "Stated as a teaching example on this page.", "UserSourceText": "Stated by you on this page.", "NextFactSortOrder": 0, "IsLiteral": false, "ObjectText": "Marvin", "Name": "South Park Elementary attends Marvin", "Words": "South Park Elementary attends Marvin", "Source": "Stated by you on this page.", "SubjectPropertyKey": "SouthParkElementary|attends", "LatestSiblingActivationSeq": 0, "IsInEffectWhenStated": false, "IsInEffect": false, "ListedUnit": 0, "InEffectUnit": 0, "ListedOffUnit": 0, "IsNextToAdd": false, "CountOfFiringsInRound1": 0, "HoldsAfterRound1": null, "CountOfFiringsInRound2": 0, "HoldsAfterRound2": null, "CountOfFiringsInRound3": 0, "HoldsAfterRound3": null, "CountOfFiringsInRound4": 0, "HoldsAfterRound4": null, "CountOfFiringsInRound5": 0, "HoldsAfterRound5": null, "CountOfFiringsInRound6": 0, "Holds": null, "IsConclusion": null, "HoldsUnit": 0, "ConclusionUnit": 0, "ConcludedRound": 0, "AncestorUnit": 0, "ParentUnit": 0, "GrandparentUnit": 0, "PlaceUnit": 0, "FirstRoundOneOrderKey": 0.0, "SnapPosition": 0.0, "FirstFiredOrderKey": 0.0, "CountOfChosenFirings": 0, "SubjectNodeKey": "SouthParkElementary", "ObjectNodeKey": "Marvin", "SubjectNodeKind": "place", "ObjectThingNodeKind": "person", "ObjectNodeKind": "person", "ObjectValueNodeLabel": null, "CountOfViolationsAsFirst": 0, "CountOfViolationsAsSecond": 0, "IsInContradiction": false, "CountOfPendingFirings": 0, "PendingUnit": 0},
+      {"StatementId": "SouthParkElementary|attends|Randy", "Graph": "south-park", "Subject": "SouthParkElementary", "Property": "attends", "ObjectThing": "Randy", "ObjectValue": null, "IsListed": false, "IsBuiltIn": false, "IsDetail": false, "IsStated": false, "ActivationSeq": 0, "SortOrder": 100247, "SubjectLabel": "South Park Elementary", "PropertyLabel": "attends", "ObjectLabel": "Randy", "PropertyDatatype": "", "PropertyHasOneCurrentValue": false, "PropertyDomainClass": "Student", "PropertyRangeClass": "School", "LiteralQuote": "\"", "LiteralTypeMarker": "^^", "BuiltInSourceText": "Stated as a teaching example on this page.", "UserSourceText": "Stated by you on this page.", "NextFactSortOrder": 0, "IsLiteral": false, "ObjectText": "Randy", "Name": "South Park Elementary attends Randy", "Words": "South Park Elementary attends Randy", "Source": "Stated by you on this page.", "SubjectPropertyKey": "SouthParkElementary|attends", "LatestSiblingActivationSeq": 0, "IsInEffectWhenStated": false, "IsInEffect": false, "ListedUnit": 0, "InEffectUnit": 0, "ListedOffUnit": 0, "IsNextToAdd": false, "CountOfFiringsInRound1": 0, "HoldsAfterRound1": null, "CountOfFiringsInRound2": 0, "HoldsAfterRound2": null, "CountOfFiringsInRound3": 0, "HoldsAfterRound3": null, "CountOfFiringsInRound4": 0, "HoldsAfterRound4": null, "CountOfFiringsInRound5": 0, "HoldsAfterRound5": null, "CountOfFiringsInRound6": 0, "Holds": null, "IsConclusion": null, "HoldsUnit": 0, "ConclusionUnit": 0, "ConcludedRound": 0, "AncestorUnit": 0, "ParentUnit": 0, "GrandparentUnit": 0, "PlaceUnit": 0, "FirstRoundOneOrderKey": 0.0, "SnapPosition": 0.0, "FirstFiredOrderKey": 0.0, "CountOfChosenFirings": 0, "SubjectNodeKey": "SouthParkElementary", "ObjectNodeKey": "Randy", "SubjectNodeKind": "place", "ObjectThingNodeKind": "person", "ObjectNodeKind": "person", "ObjectValueNodeLabel": null, "CountOfViolationsAsFirst": 0, "CountOfViolationsAsSecond": 0, "IsInContradiction": false, "CountOfPendingFirings": 0, "PendingUnit": 0},
+      {"StatementId": "SouthParkElementary|attends|Sharon", "Graph": "south-park", "Subject": "SouthParkElementary", "Property": "attends", "ObjectThing": "Sharon", "ObjectValue": null, "IsListed": false, "IsBuiltIn": false, "IsDetail": false, "IsStated": false, "ActivationSeq": 0, "SortOrder": 100248, "SubjectLabel": "South Park Elementary", "PropertyLabel": "attends", "ObjectLabel": "Sharon", "PropertyDatatype": "", "PropertyHasOneCurrentValue": false, "PropertyDomainClass": "Student", "PropertyRangeClass": "School", "LiteralQuote": "\"", "LiteralTypeMarker": "^^", "BuiltInSourceText": "Stated as a teaching example on this page.", "UserSourceText": "Stated by you on this page.", "NextFactSortOrder": 0, "IsLiteral": false, "ObjectText": "Sharon", "Name": "South Park Elementary attends Sharon", "Words": "South Park Elementary attends Sharon", "Source": "Stated by you on this page.", "SubjectPropertyKey": "SouthParkElementary|attends", "LatestSiblingActivationSeq": 0, "IsInEffectWhenStated": false, "IsInEffect": false, "ListedUnit": 0, "InEffectUnit": 0, "ListedOffUnit": 0, "IsNextToAdd": false, "CountOfFiringsInRound1": 0, "HoldsAfterRound1": null, "CountOfFiringsInRound2": 0, "HoldsAfterRound2": null, "CountOfFiringsInRound3": 0, "HoldsAfterRound3": null, "CountOfFiringsInRound4": 0, "HoldsAfterRound4": null, "CountOfFiringsInRound5": 0, "HoldsAfterRound5": null, "CountOfFiringsInRound6": 0, "Holds": null, "IsConclusion": null, "HoldsUnit": 0, "ConclusionUnit": 0, "ConcludedRound": 0, "AncestorUnit": 0, "ParentUnit": 0, "GrandparentUnit": 0, "PlaceUnit": 0, "FirstRoundOneOrderKey": 0.0, "SnapPosition": 0.0, "FirstFiredOrderKey": 0.0, "CountOfChosenFirings": 0, "SubjectNodeKey": "SouthParkElementary", "ObjectNodeKey": "Sharon", "SubjectNodeKind": "place", "ObjectThingNodeKind": "person", "ObjectNodeKind": "person", "ObjectValueNodeLabel": null, "CountOfViolationsAsFirst": 0, "CountOfViolationsAsSecond": 0, "IsInContradiction": false, "CountOfPendingFirings": 0, "PendingUnit": 0},
+      {"StatementId": "SouthParkElementary|attends|Stan", "Graph": "south-park", "Subject": "SouthParkElementary", "Property": "attends", "ObjectThing": "Stan", "ObjectValue": null, "IsListed": false, "IsBuiltIn": false, "IsDetail": false, "IsStated": false, "ActivationSeq": 0, "SortOrder": 100249, "SubjectLabel": "South Park Elementary", "PropertyLabel": "attends", "ObjectLabel": "Stan", "PropertyDatatype": "", "PropertyHasOneCurrentValue": false, "PropertyDomainClass": "Student", "PropertyRangeClass": "School", "LiteralQuote": "\"", "LiteralTypeMarker": "^^", "BuiltInSourceText": "Stated as a teaching example on this page.", "UserSourceText": "Stated by you on this page.", "NextFactSortOrder": 0, "IsLiteral": false, "ObjectText": "Stan", "Name": "South Park Elementary attends Stan", "Words": "South Park Elementary attends Stan", "Source": "Stated by you on this page.", "SubjectPropertyKey": "SouthParkElementary|attends", "LatestSiblingActivationSeq": 0, "IsInEffectWhenStated": false, "IsInEffect": false, "ListedUnit": 0, "InEffectUnit": 0, "ListedOffUnit": 0, "IsNextToAdd": false, "CountOfFiringsInRound1": 0, "HoldsAfterRound1": null, "CountOfFiringsInRound2": 0, "HoldsAfterRound2": null, "CountOfFiringsInRound3": 0, "HoldsAfterRound3": null, "CountOfFiringsInRound4": 0, "HoldsAfterRound4": null, "CountOfFiringsInRound5": 0, "HoldsAfterRound5": null, "CountOfFiringsInRound6": 0, "Holds": null, "IsConclusion": null, "HoldsUnit": 0, "ConclusionUnit": 0, "ConcludedRound": 0, "AncestorUnit": 0, "ParentUnit": 0, "GrandparentUnit": 0, "PlaceUnit": 0, "FirstRoundOneOrderKey": 0.0, "SnapPosition": 0.0, "FirstFiredOrderKey": 0.0, "CountOfChosenFirings": 0, "SubjectNodeKey": "SouthParkElementary", "ObjectNodeKey": "Stan", "SubjectNodeKind": "place", "ObjectThingNodeKind": "person", "ObjectNodeKind": "person", "ObjectValueNodeLabel": null, "CountOfViolationsAsFirst": 0, "CountOfViolationsAsSecond": 0, "IsInContradiction": false, "CountOfPendingFirings": 0, "PendingUnit": 0},
+      {"StatementId": "SouthParkElementary|attends|Shelly", "Graph": "south-park", "Subject": "SouthParkElementary", "Property": "attends", "ObjectThing": "Shelly", "ObjectValue": null, "IsListed": false, "IsBuiltIn": false, "IsDetail": false, "IsStated": false, "ActivationSeq": 0, "SortOrder": 100250, "SubjectLabel": "South Park Elementary", "PropertyLabel": "attends", "ObjectLabel": "Shelly", "PropertyDatatype": "", "PropertyHasOneCurrentValue": false, "PropertyDomainClass": "Student", "PropertyRangeClass": "School", "LiteralQuote": "\"", "LiteralTypeMarker": "^^", "BuiltInSourceText": "Stated as a teaching example on this page.", "UserSourceText": "Stated by you on this page.", "NextFactSortOrder": 0, "IsLiteral": false, "ObjectText": "Shelly", "Name": "South Park Elementary attends Shelly", "Words": "South Park Elementary attends Shelly", "Source": "Stated by you on this page.", "SubjectPropertyKey": "SouthParkElementary|attends", "LatestSiblingActivationSeq": 0, "IsInEffectWhenStated": false, "IsInEffect": false, "ListedUnit": 0, "InEffectUnit": 0, "ListedOffUnit": 0, "IsNextToAdd": false, "CountOfFiringsInRound1": 0, "HoldsAfterRound1": null, "CountOfFiringsInRound2": 0, "HoldsAfterRound2": null, "CountOfFiringsInRound3": 0, "HoldsAfterRound3": null, "CountOfFiringsInRound4": 0, "HoldsAfterRound4": null, "CountOfFiringsInRound5": 0, "HoldsAfterRound5": null, "CountOfFiringsInRound6": 0, "Holds": null, "IsConclusion": null, "HoldsUnit": 0, "ConclusionUnit": 0, "ConcludedRound": 0, "AncestorUnit": 0, "ParentUnit": 0, "GrandparentUnit": 0, "PlaceUnit": 0, "FirstRoundOneOrderKey": 0.0, "SnapPosition": 0.0, "FirstFiredOrderKey": 0.0, "CountOfChosenFirings": 0, "SubjectNodeKey": "SouthParkElementary", "ObjectNodeKey": "Shelly", "SubjectNodeKind": "place", "ObjectThingNodeKind": "person", "ObjectNodeKind": "person", "ObjectValueNodeLabel": null, "CountOfViolationsAsFirst": 0, "CountOfViolationsAsSecond": 0, "IsInContradiction": false, "CountOfPendingFirings": 0, "PendingUnit": 0},
+      {"StatementId": "SouthParkElementary|attends|Kyle", "Graph": "south-park", "Subject": "SouthParkElementary", "Property": "attends", "ObjectThing": "Kyle", "ObjectValue": null, "IsListed": false, "IsBuiltIn": false, "IsDetail": false, "IsStated": false, "ActivationSeq": 0, "SortOrder": 100251, "SubjectLabel": "South Park Elementary", "PropertyLabel": "attends", "ObjectLabel": "Kyle", "PropertyDatatype": "", "PropertyHasOneCurrentValue": false, "PropertyDomainClass": "Student", "PropertyRangeClass": "School", "LiteralQuote": "\"", "LiteralTypeMarker": "^^", "BuiltInSourceText": "Stated as a teaching example on this page.", "UserSourceText": "Stated by you on this page.", "NextFactSortOrder": 0, "IsLiteral": false, "ObjectText": "Kyle", "Name": "South Park Elementary attends Kyle", "Words": "South Park Elementary attends Kyle", "Source": "Stated by you on this page.", "SubjectPropertyKey": "SouthParkElementary|attends", "LatestSiblingActivationSeq": 0, "IsInEffectWhenStated": false, "IsInEffect": false, "ListedUnit": 0, "InEffectUnit": 0, "ListedOffUnit": 0, "IsNextToAdd": false, "CountOfFiringsInRound1": 0, "HoldsAfterRound1": null, "CountOfFiringsInRound2": 0, "HoldsAfterRound2": null, "CountOfFiringsInRound3": 0, "HoldsAfterRound3": null, "CountOfFiringsInRound4": 0, "HoldsAfterRound4": null, "CountOfFiringsInRound5": 0, "HoldsAfterRound5": null, "CountOfFiringsInRound6": 0, "Holds": null, "IsConclusion": null, "HoldsUnit": 0, "ConclusionUnit": 0, "ConcludedRound": 0, "AncestorUnit": 0, "ParentUnit": 0, "GrandparentUnit": 0, "PlaceUnit": 0, "FirstRoundOneOrderKey": 0.0, "SnapPosition": 0.0, "FirstFiredOrderKey": 0.0, "CountOfChosenFirings": 0, "SubjectNodeKey": "SouthParkElementary", "ObjectNodeKey": "Kyle", "SubjectNodeKind": "place", "ObjectThingNodeKind": "person", "ObjectNodeKind": "person", "ObjectValueNodeLabel": null, "CountOfViolationsAsFirst": 0, "CountOfViolationsAsSecond": 0, "IsInContradiction": false, "CountOfPendingFirings": 0, "PendingUnit": 0},
       {"StatementId": "Marvin|isA|Person", "Graph": "south-park", "Subject": "Marvin", "Property": "isA", "ObjectThing": "Person", "ObjectValue": null, "IsListed": false, "IsBuiltIn": false, "IsDetail": false, "IsStated": false, "ActivationSeq": 0, "SortOrder": 100252, "SubjectLabel": "Marvin", "PropertyLabel": "is a", "ObjectLabel": "Person", "PropertyDatatype": "", "PropertyHasOneCurrentValue": false, "PropertyDomainClass": null, "PropertyRangeClass": null, "LiteralQuote": "\"", "LiteralTypeMarker": "^^", "BuiltInSourceText": "Stated as a teaching example on this page.", "UserSourceText": "Stated by you on this page.", "NextFactSortOrder": 0, "IsLiteral": false, "ObjectText": "Person", "Name": "Marvin is a Person", "Words": "Marvin is a Person", "Source": "Stated by you on this page.", "SubjectPropertyKey": "Marvin|isA", "LatestSiblingActivationSeq": 0, "IsInEffectWhenStated": false, "IsInEffect": false, "ListedUnit": 0, "InEffectUnit": 0, "ListedOffUnit": 0, "IsNextToAdd": false, "CountOfFiringsInRound1": 0, "HoldsAfterRound1": null, "CountOfFiringsInRound2": 0, "HoldsAfterRound2": null, "CountOfFiringsInRound3": 0, "HoldsAfterRound3": null, "CountOfFiringsInRound4": 0, "HoldsAfterRound4": null, "CountOfFiringsInRound5": 0, "HoldsAfterRound5": null, "CountOfFiringsInRound6": 0, "Holds": null, "IsConclusion": null, "HoldsUnit": 0, "ConclusionUnit": 0, "ConcludedRound": 0, "AncestorUnit": 0, "ParentUnit": 0, "GrandparentUnit": 0, "PlaceUnit": 0, "FirstRoundOneOrderKey": 0.0, "SnapPosition": 0.0, "FirstFiredOrderKey": 0.0, "CountOfChosenFirings": 0, "SubjectNodeKey": "Marvin", "ObjectNodeKey": "Person", "SubjectNodeKind": "person", "ObjectThingNodeKind": "class", "ObjectNodeKind": "class", "ObjectValueNodeLabel": null, "CountOfViolationsAsFirst": 0, "CountOfViolationsAsSecond": 0, "IsInContradiction": false, "CountOfPendingFirings": 0, "PendingUnit": 0},
       {"StatementId": "Marvin|isA|School", "Graph": "south-park", "Subject": "Marvin", "Property": "isA", "ObjectThing": "School", "ObjectValue": null, "IsListed": false, "IsBuiltIn": false, "IsDetail": false, "IsStated": false, "ActivationSeq": 0, "SortOrder": 100253, "SubjectLabel": "Marvin", "PropertyLabel": "is a", "ObjectLabel": "School", "PropertyDatatype": "", "PropertyHasOneCurrentValue": false, "PropertyDomainClass": null, "PropertyRangeClass": null, "LiteralQuote": "\"", "LiteralTypeMarker": "^^", "BuiltInSourceText": "Stated as a teaching example on this page.", "UserSourceText": "Stated by you on this page.", "NextFactSortOrder": 0, "IsLiteral": false, "ObjectText": "School", "Name": "Marvin is a School", "Words": "Marvin is a School", "Source": "Stated by you on this page.", "SubjectPropertyKey": "Marvin|isA", "LatestSiblingActivationSeq": 0, "IsInEffectWhenStated": false, "IsInEffect": false, "ListedUnit": 0, "InEffectUnit": 0, "ListedOffUnit": 0, "IsNextToAdd": false, "CountOfFiringsInRound1": 0, "HoldsAfterRound1": null, "CountOfFiringsInRound2": 0, "HoldsAfterRound2": null, "CountOfFiringsInRound3": 0, "HoldsAfterRound3": null, "CountOfFiringsInRound4": 0, "HoldsAfterRound4": null, "CountOfFiringsInRound5": 0, "HoldsAfterRound5": null, "CountOfFiringsInRound6": 0, "Holds": null, "IsConclusion": null, "HoldsUnit": 0, "ConclusionUnit": 0, "ConcludedRound": 0, "AncestorUnit": 0, "ParentUnit": 0, "GrandparentUnit": 0, "PlaceUnit": 0, "FirstRoundOneOrderKey": 0.0, "SnapPosition": 0.0, "FirstFiredOrderKey": 0.0, "CountOfChosenFirings": 0, "SubjectNodeKey": "Marvin", "ObjectNodeKey": "School", "SubjectNodeKind": "person", "ObjectThingNodeKind": "class", "ObjectNodeKind": "class", "ObjectValueNodeLabel": null, "CountOfViolationsAsFirst": 0, "CountOfViolationsAsSecond": 0, "IsInContradiction": false, "CountOfPendingFirings": 0, "PendingUnit": 0},
       {"StatementId": "Randy|isA|Person", "Graph": "south-park", "Subject": "Randy", "Property": "isA", "ObjectThing": "Person", "ObjectValue": null, "IsListed": false, "IsBuiltIn": false, "IsDetail": false, "IsStated": false, "ActivationSeq": 0, "SortOrder": 100254, "SubjectLabel": "Randy", "PropertyLabel": "is a", "ObjectLabel": "Person", "PropertyDatatype": "", "PropertyHasOneCurrentValue": false, "PropertyDomainClass": null, "PropertyRangeClass": null, "LiteralQuote": "\"", "LiteralTypeMarker": "^^", "BuiltInSourceText": "Stated as a teaching example on this page.", "UserSourceText": "Stated by you on this page.", "NextFactSortOrder": 0, "IsLiteral": false, "ObjectText": "Person", "Name": "Randy is a Person", "Words": "Randy is a Person", "Source": "Stated by you on this page.", "SubjectPropertyKey": "Randy|isA", "LatestSiblingActivationSeq": 0, "IsInEffectWhenStated": false, "IsInEffect": false, "ListedUnit": 0, "InEffectUnit": 0, "ListedOffUnit": 0, "IsNextToAdd": false, "CountOfFiringsInRound1": 0, "HoldsAfterRound1": null, "CountOfFiringsInRound2": 0, "HoldsAfterRound2": null, "CountOfFiringsInRound3": 0, "HoldsAfterRound3": null, "CountOfFiringsInRound4": 0, "HoldsAfterRound4": null, "CountOfFiringsInRound5": 0, "HoldsAfterRound5": null, "CountOfFiringsInRound6": 0, "Holds": null, "IsConclusion": null, "HoldsUnit": 0, "ConclusionUnit": 0, "ConcludedRound": 0, "AncestorUnit": 0, "ParentUnit": 0, "GrandparentUnit": 0, "PlaceUnit": 0, "FirstRoundOneOrderKey": 0.0, "SnapPosition": 0.0, "FirstFiredOrderKey": 0.0, "CountOfChosenFirings": 0, "SubjectNodeKey": "Randy", "ObjectNodeKey": "Person", "SubjectNodeKind": "person", "ObjectThingNodeKind": "class", "ObjectNodeKind": "class", "ObjectValueNodeLabel": null, "CountOfViolationsAsFirst": 0, "CountOfViolationsAsSecond": 0, "IsInContradiction": false, "CountOfPendingFirings": 0, "PendingUnit": 0},
@@ -610,9 +611,9 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {"StatementId": "SouthParkElementary|isA|Person", "Graph": "south-park", "Subject": "SouthParkElementary", "Property": "isA", "ObjectThing": "Person", "ObjectValue": null, "IsListed": false, "IsBuiltIn": false, "IsDetail": false, "IsStated": false, "ActivationSeq": 0, "SortOrder": 100264, "SubjectLabel": "South Park Elementary", "PropertyLabel": "is a", "ObjectLabel": "Person", "PropertyDatatype": "", "PropertyHasOneCurrentValue": false, "PropertyDomainClass": null, "PropertyRangeClass": null, "LiteralQuote": "\"", "LiteralTypeMarker": "^^", "BuiltInSourceText": "Stated as a teaching example on this page.", "UserSourceText": "Stated by you on this page.", "NextFactSortOrder": 0, "IsLiteral": false, "ObjectText": "Person", "Name": "South Park Elementary is a Person", "Words": "South Park Elementary is a Person", "Source": "Stated by you on this page.", "SubjectPropertyKey": "SouthParkElementary|isA", "LatestSiblingActivationSeq": 0, "IsInEffectWhenStated": false, "IsInEffect": false, "ListedUnit": 0, "InEffectUnit": 0, "ListedOffUnit": 0, "IsNextToAdd": false, "CountOfFiringsInRound1": 0, "HoldsAfterRound1": null, "CountOfFiringsInRound2": 0, "HoldsAfterRound2": null, "CountOfFiringsInRound3": 0, "HoldsAfterRound3": null, "CountOfFiringsInRound4": 0, "HoldsAfterRound4": null, "CountOfFiringsInRound5": 0, "HoldsAfterRound5": null, "CountOfFiringsInRound6": 0, "Holds": null, "IsConclusion": null, "HoldsUnit": 0, "ConclusionUnit": 0, "ConcludedRound": 0, "AncestorUnit": 0, "ParentUnit": 0, "GrandparentUnit": 0, "PlaceUnit": 0, "FirstRoundOneOrderKey": 0.0, "SnapPosition": 0.0, "FirstFiredOrderKey": 0.0, "CountOfChosenFirings": 0, "SubjectNodeKey": "SouthParkElementary", "ObjectNodeKey": "Person", "SubjectNodeKind": "place", "ObjectThingNodeKind": "class", "ObjectNodeKind": "class", "ObjectValueNodeLabel": null, "CountOfViolationsAsFirst": 0, "CountOfViolationsAsSecond": 0, "IsInContradiction": false, "CountOfPendingFirings": 0, "PendingUnit": 0},
       {"StatementId": "SouthParkElementary|isA|School", "Graph": "south-park", "Subject": "SouthParkElementary", "Property": "isA", "ObjectThing": "School", "ObjectValue": null, "IsListed": false, "IsBuiltIn": false, "IsDetail": false, "IsStated": false, "ActivationSeq": 0, "SortOrder": 100265, "SubjectLabel": "South Park Elementary", "PropertyLabel": "is a", "ObjectLabel": "School", "PropertyDatatype": "", "PropertyHasOneCurrentValue": false, "PropertyDomainClass": null, "PropertyRangeClass": null, "LiteralQuote": "\"", "LiteralTypeMarker": "^^", "BuiltInSourceText": "Stated as a teaching example on this page.", "UserSourceText": "Stated by you on this page.", "NextFactSortOrder": 0, "IsLiteral": false, "ObjectText": "School", "Name": "South Park Elementary is a School", "Words": "South Park Elementary is a School", "Source": "Stated by you on this page.", "SubjectPropertyKey": "SouthParkElementary|isA", "LatestSiblingActivationSeq": 0, "IsInEffectWhenStated": false, "IsInEffect": false, "ListedUnit": 0, "InEffectUnit": 0, "ListedOffUnit": 0, "IsNextToAdd": false, "CountOfFiringsInRound1": 0, "HoldsAfterRound1": null, "CountOfFiringsInRound2": 0, "HoldsAfterRound2": null, "CountOfFiringsInRound3": 0, "HoldsAfterRound3": null, "CountOfFiringsInRound4": 0, "HoldsAfterRound4": null, "CountOfFiringsInRound5": 0, "HoldsAfterRound5": null, "CountOfFiringsInRound6": 0, "Holds": null, "IsConclusion": null, "HoldsUnit": 0, "ConclusionUnit": 0, "ConcludedRound": 0, "AncestorUnit": 0, "ParentUnit": 0, "GrandparentUnit": 0, "PlaceUnit": 0, "FirstRoundOneOrderKey": 0.0, "SnapPosition": 0.0, "FirstFiredOrderKey": 0.0, "CountOfChosenFirings": 0, "SubjectNodeKey": "SouthParkElementary", "ObjectNodeKey": "School", "SubjectNodeKind": "place", "ObjectThingNodeKind": "class", "ObjectNodeKind": "class", "ObjectValueNodeLabel": null, "CountOfViolationsAsFirst": 0, "CountOfViolationsAsSecond": 0, "IsInContradiction": false, "CountOfPendingFirings": 0, "PendingUnit": 0},
       {"StatementId": "Stan|hasAge|10", "Graph": "south-park", "Subject": "Stan", "Property": "hasAge", "ObjectThing": null, "ObjectValue": "10", "IsListed": true, "IsBuiltIn": true, "IsDetail": false, "IsStated": true, "ActivationSeq": 7, "SortOrder": 7, "SubjectLabel": "Stan", "PropertyLabel": "has age", "ObjectLabel": null, "PropertyDatatype": "xsd:integer", "PropertyHasOneCurrentValue": false, "PropertyDomainClass": null, "PropertyRangeClass": null, "LiteralQuote": "\"", "LiteralTypeMarker": "^^", "BuiltInSourceText": "Stated as a teaching example on this page.", "UserSourceText": "Stated by you on this page.", "NextFactSortOrder": 0, "IsLiteral": true, "ObjectText": "10", "Name": "Stan has age 10", "Words": "Stan has age \"10\"^^xsd:integer", "Source": "Stated as a teaching example on this page.", "SubjectPropertyKey": "Stan|hasAge", "LatestSiblingActivationSeq": 7, "IsInEffectWhenStated": true, "IsInEffect": true, "ListedUnit": 1, "InEffectUnit": 1, "ListedOffUnit": 0, "IsNextToAdd": false, "CountOfFiringsInRound1": 0, "HoldsAfterRound1": true, "CountOfFiringsInRound2": 0, "HoldsAfterRound2": true, "CountOfFiringsInRound3": 0, "HoldsAfterRound3": true, "CountOfFiringsInRound4": 0, "HoldsAfterRound4": true, "CountOfFiringsInRound5": 0, "HoldsAfterRound5": true, "CountOfFiringsInRound6": 0, "Holds": true, "IsConclusion": null, "HoldsUnit": 1, "ConclusionUnit": 0, "ConcludedRound": 0, "AncestorUnit": 0, "ParentUnit": 0, "GrandparentUnit": 0, "PlaceUnit": 0, "FirstRoundOneOrderKey": 0.0, "SnapPosition": 7.0, "FirstFiredOrderKey": 0.0, "CountOfChosenFirings": 0, "SubjectNodeKey": "Stan", "ObjectNodeKey": "literal|10|xsd:integer", "SubjectNodeKind": "person", "ObjectThingNodeKind": null, "ObjectNodeKind": "value", "ObjectValueNodeLabel": "number value", "CountOfViolationsAsFirst": 0, "CountOfViolationsAsSecond": 0, "IsInContradiction": false, "CountOfPendingFirings": 0, "PendingUnit": 0},
-      {"StatementId": "Stan|hasGradeLevel|4", "Graph": "south-park", "Subject": "Stan", "Property": "hasGradeLevel", "ObjectThing": null, "ObjectValue": "4", "IsListed": true, "IsBuiltIn": true, "IsDetail": true, "IsStated": true, "ActivationSeq": 8, "SortOrder": 8, "SubjectLabel": "Stan", "PropertyLabel": "has grade level", "ObjectLabel": null, "PropertyDatatype": "xsd:integer", "PropertyHasOneCurrentValue": true, "PropertyDomainClass": "Person", "PropertyRangeClass": null, "LiteralQuote": "\"", "LiteralTypeMarker": "^^", "BuiltInSourceText": "Stated as a teaching example on this page.", "UserSourceText": "Stated by you on this page.", "NextFactSortOrder": 0, "IsLiteral": true, "ObjectText": "4", "Name": "Stan has grade level 4", "Words": "Stan has grade level \"4\"^^xsd:integer", "Source": "Stated as a teaching example on this page.", "SubjectPropertyKey": "Stan|hasGradeLevel", "LatestSiblingActivationSeq": 8, "IsInEffectWhenStated": true, "IsInEffect": true, "ListedUnit": 1, "InEffectUnit": 1, "ListedOffUnit": 0, "IsNextToAdd": false, "CountOfFiringsInRound1": 0, "HoldsAfterRound1": true, "CountOfFiringsInRound2": 0, "HoldsAfterRound2": true, "CountOfFiringsInRound3": 0, "HoldsAfterRound3": true, "CountOfFiringsInRound4": 0, "HoldsAfterRound4": true, "CountOfFiringsInRound5": 0, "HoldsAfterRound5": true, "CountOfFiringsInRound6": 0, "Holds": true, "IsConclusion": null, "HoldsUnit": 1, "ConclusionUnit": 0, "ConcludedRound": 0, "AncestorUnit": 0, "ParentUnit": 0, "GrandparentUnit": 0, "PlaceUnit": 0, "FirstRoundOneOrderKey": 0.0, "SnapPosition": 8.0, "FirstFiredOrderKey": 0.0, "CountOfChosenFirings": 0, "SubjectNodeKey": "Stan", "ObjectNodeKey": "literal|4|xsd:integer", "SubjectNodeKind": "person", "ObjectThingNodeKind": null, "ObjectNodeKind": "value", "ObjectValueNodeLabel": "number value", "CountOfViolationsAsFirst": 0, "CountOfViolationsAsSecond": 0, "IsInContradiction": false, "CountOfPendingFirings": 0, "PendingUnit": 0},
-      {"StatementId": "Stan|hasRole|Student", "Graph": "south-park", "Subject": "Stan", "Property": "hasRole", "ObjectThing": null, "ObjectValue": "Student", "IsListed": true, "IsBuiltIn": true, "IsDetail": true, "IsStated": true, "ActivationSeq": 9, "SortOrder": 9, "SubjectLabel": "Stan", "PropertyLabel": "has role", "ObjectLabel": null, "PropertyDatatype": "xsd:string", "PropertyHasOneCurrentValue": true, "PropertyDomainClass": "Person", "PropertyRangeClass": null, "LiteralQuote": "\"", "LiteralTypeMarker": "^^", "BuiltInSourceText": "Stated as a teaching example on this page.", "UserSourceText": "Stated by you on this page.", "NextFactSortOrder": 0, "IsLiteral": true, "ObjectText": "Student", "Name": "Stan has role Student", "Words": "Stan has role \"Student\"^^xsd:string", "Source": "Stated as a teaching example on this page.", "SubjectPropertyKey": "Stan|hasRole", "LatestSiblingActivationSeq": 9, "IsInEffectWhenStated": true, "IsInEffect": true, "ListedUnit": 1, "InEffectUnit": 1, "ListedOffUnit": 0, "IsNextToAdd": false, "CountOfFiringsInRound1": 0, "HoldsAfterRound1": true, "CountOfFiringsInRound2": 0, "HoldsAfterRound2": true, "CountOfFiringsInRound3": 0, "HoldsAfterRound3": true, "CountOfFiringsInRound4": 0, "HoldsAfterRound4": true, "CountOfFiringsInRound5": 0, "HoldsAfterRound5": true, "CountOfFiringsInRound6": 0, "Holds": true, "IsConclusion": null, "HoldsUnit": 1, "ConclusionUnit": 0, "ConcludedRound": 0, "AncestorUnit": 0, "ParentUnit": 0, "GrandparentUnit": 0, "PlaceUnit": 0, "FirstRoundOneOrderKey": 0.0, "SnapPosition": 9.0, "FirstFiredOrderKey": 0.0, "CountOfChosenFirings": 0, "SubjectNodeKey": "Stan", "ObjectNodeKey": "literal|Student|xsd:string", "SubjectNodeKind": "person", "ObjectThingNodeKind": null, "ObjectNodeKind": "value", "ObjectValueNodeLabel": "role value", "CountOfViolationsAsFirst": 0, "CountOfViolationsAsSecond": 0, "IsInContradiction": false, "CountOfPendingFirings": 0, "PendingUnit": 0},
-      {"StatementId": "Stan|hasGradeLevel|5", "Graph": "south-park", "Subject": "Stan", "Property": "hasGradeLevel", "ObjectThing": null, "ObjectValue": "5", "IsListed": false, "IsBuiltIn": false, "IsDetail": false, "IsStated": false, "ActivationSeq": 0, "SortOrder": 100269, "SubjectLabel": "Stan", "PropertyLabel": "has grade level", "ObjectLabel": null, "PropertyDatatype": "xsd:integer", "PropertyHasOneCurrentValue": true, "PropertyDomainClass": "Person", "PropertyRangeClass": null, "LiteralQuote": "\"", "LiteralTypeMarker": "^^", "BuiltInSourceText": "Stated as a teaching example on this page.", "UserSourceText": "Stated by you on this page.", "NextFactSortOrder": 0, "IsLiteral": true, "ObjectText": "5", "Name": "Stan has grade level 5", "Words": "Stan has grade level \"5\"^^xsd:integer", "Source": "Stated by you on this page.", "SubjectPropertyKey": "Stan|hasGradeLevel", "LatestSiblingActivationSeq": 8, "IsInEffectWhenStated": false, "IsInEffect": false, "ListedUnit": 0, "InEffectUnit": 0, "ListedOffUnit": 0, "IsNextToAdd": false, "CountOfFiringsInRound1": 0, "HoldsAfterRound1": null, "CountOfFiringsInRound2": 0, "HoldsAfterRound2": null, "CountOfFiringsInRound3": 0, "HoldsAfterRound3": null, "CountOfFiringsInRound4": 0, "HoldsAfterRound4": null, "CountOfFiringsInRound5": 0, "HoldsAfterRound5": null, "CountOfFiringsInRound6": 0, "Holds": null, "IsConclusion": null, "HoldsUnit": 0, "ConclusionUnit": 0, "ConcludedRound": 0, "AncestorUnit": 0, "ParentUnit": 0, "GrandparentUnit": 0, "PlaceUnit": 0, "FirstRoundOneOrderKey": 0.0, "SnapPosition": 0.0, "FirstFiredOrderKey": 0.0, "CountOfChosenFirings": 0, "SubjectNodeKey": "Stan", "ObjectNodeKey": "literal|5|xsd:integer", "SubjectNodeKind": "person", "ObjectThingNodeKind": null, "ObjectNodeKind": "value", "ObjectValueNodeLabel": "number value", "CountOfViolationsAsFirst": 0, "CountOfViolationsAsSecond": 0, "IsInContradiction": false, "CountOfPendingFirings": 0, "PendingUnit": 0},
+      {"StatementId": "Stan|hasGradeLevel|4", "Graph": "south-park", "Subject": "Stan", "Property": "hasGradeLevel", "ObjectThing": null, "ObjectValue": "4", "IsListed": true, "IsBuiltIn": true, "IsDetail": true, "IsStated": true, "ActivationSeq": 8, "SortOrder": 8, "SubjectLabel": "Stan", "PropertyLabel": "has grade level", "ObjectLabel": null, "PropertyDatatype": "xsd:integer", "PropertyHasOneCurrentValue": true, "PropertyDomainClass": "Student", "PropertyRangeClass": null, "LiteralQuote": "\"", "LiteralTypeMarker": "^^", "BuiltInSourceText": "Stated as a teaching example on this page.", "UserSourceText": "Stated by you on this page.", "NextFactSortOrder": 0, "IsLiteral": true, "ObjectText": "4", "Name": "Stan has grade level 4", "Words": "Stan has grade level \"4\"^^xsd:integer", "Source": "Stated as a teaching example on this page.", "SubjectPropertyKey": "Stan|hasGradeLevel", "LatestSiblingActivationSeq": 8, "IsInEffectWhenStated": true, "IsInEffect": true, "ListedUnit": 1, "InEffectUnit": 1, "ListedOffUnit": 0, "IsNextToAdd": false, "CountOfFiringsInRound1": 0, "HoldsAfterRound1": true, "CountOfFiringsInRound2": 0, "HoldsAfterRound2": true, "CountOfFiringsInRound3": 0, "HoldsAfterRound3": true, "CountOfFiringsInRound4": 0, "HoldsAfterRound4": true, "CountOfFiringsInRound5": 0, "HoldsAfterRound5": true, "CountOfFiringsInRound6": 0, "Holds": true, "IsConclusion": null, "HoldsUnit": 1, "ConclusionUnit": 0, "ConcludedRound": 0, "AncestorUnit": 0, "ParentUnit": 0, "GrandparentUnit": 0, "PlaceUnit": 0, "FirstRoundOneOrderKey": 0.0, "SnapPosition": 8.0, "FirstFiredOrderKey": 0.0, "CountOfChosenFirings": 0, "SubjectNodeKey": "Stan", "ObjectNodeKey": "literal|4|xsd:integer", "SubjectNodeKind": "person", "ObjectThingNodeKind": null, "ObjectNodeKind": "value", "ObjectValueNodeLabel": "number value", "CountOfViolationsAsFirst": 0, "CountOfViolationsAsSecond": 0, "IsInContradiction": false, "CountOfPendingFirings": 0, "PendingUnit": 0},
+      {"StatementId": "Stan|hasRole|Student", "Graph": "south-park", "Subject": "Stan", "Property": "hasRole", "ObjectThing": null, "ObjectValue": "Student", "IsListed": true, "IsBuiltIn": true, "IsDetail": true, "IsStated": true, "ActivationSeq": 9, "SortOrder": 9, "SubjectLabel": "Stan", "PropertyLabel": "has role", "ObjectLabel": null, "PropertyDatatype": "xsd:string", "PropertyHasOneCurrentValue": true, "PropertyDomainClass": "Student", "PropertyRangeClass": null, "LiteralQuote": "\"", "LiteralTypeMarker": "^^", "BuiltInSourceText": "Stated as a teaching example on this page.", "UserSourceText": "Stated by you on this page.", "NextFactSortOrder": 0, "IsLiteral": true, "ObjectText": "Student", "Name": "Stan has role Student", "Words": "Stan has role \"Student\"^^xsd:string", "Source": "Stated as a teaching example on this page.", "SubjectPropertyKey": "Stan|hasRole", "LatestSiblingActivationSeq": 9, "IsInEffectWhenStated": true, "IsInEffect": true, "ListedUnit": 1, "InEffectUnit": 1, "ListedOffUnit": 0, "IsNextToAdd": false, "CountOfFiringsInRound1": 0, "HoldsAfterRound1": true, "CountOfFiringsInRound2": 0, "HoldsAfterRound2": true, "CountOfFiringsInRound3": 0, "HoldsAfterRound3": true, "CountOfFiringsInRound4": 0, "HoldsAfterRound4": true, "CountOfFiringsInRound5": 0, "HoldsAfterRound5": true, "CountOfFiringsInRound6": 0, "Holds": true, "IsConclusion": null, "HoldsUnit": 1, "ConclusionUnit": 0, "ConcludedRound": 0, "AncestorUnit": 0, "ParentUnit": 0, "GrandparentUnit": 0, "PlaceUnit": 0, "FirstRoundOneOrderKey": 0.0, "SnapPosition": 9.0, "FirstFiredOrderKey": 0.0, "CountOfChosenFirings": 0, "SubjectNodeKey": "Stan", "ObjectNodeKey": "literal|Student|xsd:string", "SubjectNodeKind": "person", "ObjectThingNodeKind": null, "ObjectNodeKind": "value", "ObjectValueNodeLabel": "role value", "CountOfViolationsAsFirst": 0, "CountOfViolationsAsSecond": 0, "IsInContradiction": false, "CountOfPendingFirings": 0, "PendingUnit": 0},
+      {"StatementId": "Stan|hasGradeLevel|5", "Graph": "south-park", "Subject": "Stan", "Property": "hasGradeLevel", "ObjectThing": null, "ObjectValue": "5", "IsListed": false, "IsBuiltIn": false, "IsDetail": false, "IsStated": false, "ActivationSeq": 0, "SortOrder": 100269, "SubjectLabel": "Stan", "PropertyLabel": "has grade level", "ObjectLabel": null, "PropertyDatatype": "xsd:integer", "PropertyHasOneCurrentValue": true, "PropertyDomainClass": "Student", "PropertyRangeClass": null, "LiteralQuote": "\"", "LiteralTypeMarker": "^^", "BuiltInSourceText": "Stated as a teaching example on this page.", "UserSourceText": "Stated by you on this page.", "NextFactSortOrder": 0, "IsLiteral": true, "ObjectText": "5", "Name": "Stan has grade level 5", "Words": "Stan has grade level \"5\"^^xsd:integer", "Source": "Stated by you on this page.", "SubjectPropertyKey": "Stan|hasGradeLevel", "LatestSiblingActivationSeq": 8, "IsInEffectWhenStated": false, "IsInEffect": false, "ListedUnit": 0, "InEffectUnit": 0, "ListedOffUnit": 0, "IsNextToAdd": false, "CountOfFiringsInRound1": 0, "HoldsAfterRound1": null, "CountOfFiringsInRound2": 0, "HoldsAfterRound2": null, "CountOfFiringsInRound3": 0, "HoldsAfterRound3": null, "CountOfFiringsInRound4": 0, "HoldsAfterRound4": null, "CountOfFiringsInRound5": 0, "HoldsAfterRound5": null, "CountOfFiringsInRound6": 0, "Holds": null, "IsConclusion": null, "HoldsUnit": 0, "ConclusionUnit": 0, "ConcludedRound": 0, "AncestorUnit": 0, "ParentUnit": 0, "GrandparentUnit": 0, "PlaceUnit": 0, "FirstRoundOneOrderKey": 0.0, "SnapPosition": 0.0, "FirstFiredOrderKey": 0.0, "CountOfChosenFirings": 0, "SubjectNodeKey": "Stan", "ObjectNodeKey": "literal|5|xsd:integer", "SubjectNodeKind": "person", "ObjectThingNodeKind": null, "ObjectNodeKind": "value", "ObjectValueNodeLabel": "number value", "CountOfViolationsAsFirst": 0, "CountOfViolationsAsSecond": 0, "IsInContradiction": false, "CountOfPendingFirings": 0, "PendingUnit": 0},
       {"StatementId": "Marvin|isAncestorOf|Randy", "Graph": "south-park", "Subject": "Marvin", "Property": "isAncestorOf", "ObjectThing": "Randy", "ObjectValue": null, "IsListed": false, "IsBuiltIn": false, "IsDetail": false, "IsStated": false, "ActivationSeq": 0, "SortOrder": 100270, "SubjectLabel": "Marvin", "PropertyLabel": "is ancestor of", "ObjectLabel": "Randy", "PropertyDatatype": "", "PropertyHasOneCurrentValue": false, "PropertyDomainClass": null, "PropertyRangeClass": null, "LiteralQuote": "\"", "LiteralTypeMarker": "^^", "BuiltInSourceText": "Stated as a teaching example on this page.", "UserSourceText": "Stated by you on this page.", "NextFactSortOrder": 0, "IsLiteral": false, "ObjectText": "Randy", "Name": "Marvin is ancestor of Randy", "Words": "Marvin is ancestor of Randy", "Source": "Stated by you on this page.", "SubjectPropertyKey": "Marvin|isAncestorOf", "LatestSiblingActivationSeq": 0, "IsInEffectWhenStated": false, "IsInEffect": false, "ListedUnit": 0, "InEffectUnit": 0, "ListedOffUnit": 0, "IsNextToAdd": false, "CountOfFiringsInRound1": 0, "HoldsAfterRound1": null, "CountOfFiringsInRound2": 0, "HoldsAfterRound2": null, "CountOfFiringsInRound3": 0, "HoldsAfterRound3": null, "CountOfFiringsInRound4": 0, "HoldsAfterRound4": null, "CountOfFiringsInRound5": 0, "HoldsAfterRound5": null, "CountOfFiringsInRound6": 0, "Holds": null, "IsConclusion": null, "HoldsUnit": 0, "ConclusionUnit": 0, "ConcludedRound": 0, "AncestorUnit": 0, "ParentUnit": 0, "GrandparentUnit": 0, "PlaceUnit": 0, "FirstRoundOneOrderKey": 0.0, "SnapPosition": 0.0, "FirstFiredOrderKey": 0.0, "CountOfChosenFirings": 0, "SubjectNodeKey": "Marvin", "ObjectNodeKey": "Randy", "SubjectNodeKind": "person", "ObjectThingNodeKind": "person", "ObjectNodeKind": "person", "ObjectValueNodeLabel": null, "CountOfViolationsAsFirst": 0, "CountOfViolationsAsSecond": 0, "IsInContradiction": false, "CountOfPendingFirings": 0, "PendingUnit": 0},
       {"StatementId": "Marvin|isAncestorOf|Sharon", "Graph": "south-park", "Subject": "Marvin", "Property": "isAncestorOf", "ObjectThing": "Sharon", "ObjectValue": null, "IsListed": false, "IsBuiltIn": false, "IsDetail": false, "IsStated": false, "ActivationSeq": 0, "SortOrder": 100271, "SubjectLabel": "Marvin", "PropertyLabel": "is ancestor of", "ObjectLabel": "Sharon", "PropertyDatatype": "", "PropertyHasOneCurrentValue": false, "PropertyDomainClass": null, "PropertyRangeClass": null, "LiteralQuote": "\"", "LiteralTypeMarker": "^^", "BuiltInSourceText": "Stated as a teaching example on this page.", "UserSourceText": "Stated by you on this page.", "NextFactSortOrder": 0, "IsLiteral": false, "ObjectText": "Sharon", "Name": "Marvin is ancestor of Sharon", "Words": "Marvin is ancestor of Sharon", "Source": "Stated by you on this page.", "SubjectPropertyKey": "Marvin|isAncestorOf", "LatestSiblingActivationSeq": 0, "IsInEffectWhenStated": false, "IsInEffect": false, "ListedUnit": 0, "InEffectUnit": 0, "ListedOffUnit": 0, "IsNextToAdd": false, "CountOfFiringsInRound1": 0, "HoldsAfterRound1": null, "CountOfFiringsInRound2": 0, "HoldsAfterRound2": null, "CountOfFiringsInRound3": 0, "HoldsAfterRound3": null, "CountOfFiringsInRound4": 0, "HoldsAfterRound4": null, "CountOfFiringsInRound5": 0, "HoldsAfterRound5": null, "CountOfFiringsInRound6": 0, "Holds": null, "IsConclusion": null, "HoldsUnit": 0, "ConclusionUnit": 0, "ConcludedRound": 0, "AncestorUnit": 0, "ParentUnit": 0, "GrandparentUnit": 0, "PlaceUnit": 0, "FirstRoundOneOrderKey": 0.0, "SnapPosition": 0.0, "FirstFiredOrderKey": 0.0, "CountOfChosenFirings": 0, "SubjectNodeKey": "Marvin", "ObjectNodeKey": "Sharon", "SubjectNodeKind": "person", "ObjectThingNodeKind": "person", "ObjectNodeKind": "person", "ObjectValueNodeLabel": null, "CountOfViolationsAsFirst": 0, "CountOfViolationsAsSecond": 0, "IsInContradiction": false, "CountOfPendingFirings": 0, "PendingUnit": 0},
       {"StatementId": "Marvin|isAncestorOf|Stan", "Graph": "south-park", "Subject": "Marvin", "Property": "isAncestorOf", "ObjectThing": "Stan", "ObjectValue": null, "IsListed": false, "IsBuiltIn": false, "IsDetail": false, "IsStated": false, "ActivationSeq": 0, "SortOrder": 100272, "SubjectLabel": "Marvin", "PropertyLabel": "is ancestor of", "ObjectLabel": "Stan", "PropertyDatatype": "", "PropertyHasOneCurrentValue": false, "PropertyDomainClass": null, "PropertyRangeClass": null, "LiteralQuote": "\"", "LiteralTypeMarker": "^^", "BuiltInSourceText": "Stated as a teaching example on this page.", "UserSourceText": "Stated by you on this page.", "NextFactSortOrder": 0, "IsLiteral": false, "ObjectText": "Stan", "Name": "Marvin is ancestor of Stan", "Words": "Marvin is ancestor of Stan", "Source": "Stated by you on this page.", "SubjectPropertyKey": "Marvin|isAncestorOf", "LatestSiblingActivationSeq": 0, "IsInEffectWhenStated": false, "IsInEffect": false, "ListedUnit": 0, "InEffectUnit": 0, "ListedOffUnit": 0, "IsNextToAdd": false, "CountOfFiringsInRound1": 0, "HoldsAfterRound1": null, "CountOfFiringsInRound2": 0, "HoldsAfterRound2": null, "CountOfFiringsInRound3": 0, "HoldsAfterRound3": null, "CountOfFiringsInRound4": 0, "HoldsAfterRound4": null, "CountOfFiringsInRound5": 0, "HoldsAfterRound5": null, "CountOfFiringsInRound6": 0, "Holds": null, "IsConclusion": null, "HoldsUnit": 0, "ConclusionUnit": 0, "ConcludedRound": 0, "AncestorUnit": 0, "ParentUnit": 0, "GrandparentUnit": 0, "PlaceUnit": 0, "FirstRoundOneOrderKey": 0.0, "SnapPosition": 0.0, "FirstFiredOrderKey": 0.0, "CountOfChosenFirings": 0, "SubjectNodeKey": "Marvin", "ObjectNodeKey": "Stan", "SubjectNodeKind": "person", "ObjectThingNodeKind": "person", "ObjectNodeKind": "person", "ObjectValueNodeLabel": null, "CountOfViolationsAsFirst": 0, "CountOfViolationsAsSecond": 0, "IsInContradiction": false, "CountOfPendingFirings": 0, "PendingUnit": 0},
@@ -654,7 +655,14 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {"StatementId": "SouthParkElementary|isAncestorOf|Sharon", "Graph": "south-park", "Subject": "SouthParkElementary", "Property": "isAncestorOf", "ObjectThing": "Sharon", "ObjectValue": null, "IsListed": false, "IsBuiltIn": false, "IsDetail": false, "IsStated": false, "ActivationSeq": 0, "SortOrder": 100308, "SubjectLabel": "South Park Elementary", "PropertyLabel": "is ancestor of", "ObjectLabel": "Sharon", "PropertyDatatype": "", "PropertyHasOneCurrentValue": false, "PropertyDomainClass": null, "PropertyRangeClass": null, "LiteralQuote": "\"", "LiteralTypeMarker": "^^", "BuiltInSourceText": "Stated as a teaching example on this page.", "UserSourceText": "Stated by you on this page.", "NextFactSortOrder": 0, "IsLiteral": false, "ObjectText": "Sharon", "Name": "South Park Elementary is ancestor of Sharon", "Words": "South Park Elementary is ancestor of Sharon", "Source": "Stated by you on this page.", "SubjectPropertyKey": "SouthParkElementary|isAncestorOf", "LatestSiblingActivationSeq": 0, "IsInEffectWhenStated": false, "IsInEffect": false, "ListedUnit": 0, "InEffectUnit": 0, "ListedOffUnit": 0, "IsNextToAdd": false, "CountOfFiringsInRound1": 0, "HoldsAfterRound1": null, "CountOfFiringsInRound2": 0, "HoldsAfterRound2": null, "CountOfFiringsInRound3": 0, "HoldsAfterRound3": null, "CountOfFiringsInRound4": 0, "HoldsAfterRound4": null, "CountOfFiringsInRound5": 0, "HoldsAfterRound5": null, "CountOfFiringsInRound6": 0, "Holds": null, "IsConclusion": null, "HoldsUnit": 0, "ConclusionUnit": 0, "ConcludedRound": 0, "AncestorUnit": 0, "ParentUnit": 0, "GrandparentUnit": 0, "PlaceUnit": 0, "FirstRoundOneOrderKey": 0.0, "SnapPosition": 0.0, "FirstFiredOrderKey": 0.0, "CountOfChosenFirings": 0, "SubjectNodeKey": "SouthParkElementary", "ObjectNodeKey": "Sharon", "SubjectNodeKind": "place", "ObjectThingNodeKind": "person", "ObjectNodeKind": "person", "ObjectValueNodeLabel": null, "CountOfViolationsAsFirst": 0, "CountOfViolationsAsSecond": 0, "IsInContradiction": false, "CountOfPendingFirings": 0, "PendingUnit": 0},
       {"StatementId": "SouthParkElementary|isAncestorOf|Stan", "Graph": "south-park", "Subject": "SouthParkElementary", "Property": "isAncestorOf", "ObjectThing": "Stan", "ObjectValue": null, "IsListed": false, "IsBuiltIn": false, "IsDetail": false, "IsStated": false, "ActivationSeq": 0, "SortOrder": 100309, "SubjectLabel": "South Park Elementary", "PropertyLabel": "is ancestor of", "ObjectLabel": "Stan", "PropertyDatatype": "", "PropertyHasOneCurrentValue": false, "PropertyDomainClass": null, "PropertyRangeClass": null, "LiteralQuote": "\"", "LiteralTypeMarker": "^^", "BuiltInSourceText": "Stated as a teaching example on this page.", "UserSourceText": "Stated by you on this page.", "NextFactSortOrder": 0, "IsLiteral": false, "ObjectText": "Stan", "Name": "South Park Elementary is ancestor of Stan", "Words": "South Park Elementary is ancestor of Stan", "Source": "Stated by you on this page.", "SubjectPropertyKey": "SouthParkElementary|isAncestorOf", "LatestSiblingActivationSeq": 0, "IsInEffectWhenStated": false, "IsInEffect": false, "ListedUnit": 0, "InEffectUnit": 0, "ListedOffUnit": 0, "IsNextToAdd": false, "CountOfFiringsInRound1": 0, "HoldsAfterRound1": null, "CountOfFiringsInRound2": 0, "HoldsAfterRound2": null, "CountOfFiringsInRound3": 0, "HoldsAfterRound3": null, "CountOfFiringsInRound4": 0, "HoldsAfterRound4": null, "CountOfFiringsInRound5": 0, "HoldsAfterRound5": null, "CountOfFiringsInRound6": 0, "Holds": null, "IsConclusion": null, "HoldsUnit": 0, "ConclusionUnit": 0, "ConcludedRound": 0, "AncestorUnit": 0, "ParentUnit": 0, "GrandparentUnit": 0, "PlaceUnit": 0, "FirstRoundOneOrderKey": 0.0, "SnapPosition": 0.0, "FirstFiredOrderKey": 0.0, "CountOfChosenFirings": 0, "SubjectNodeKey": "SouthParkElementary", "ObjectNodeKey": "Stan", "SubjectNodeKind": "place", "ObjectThingNodeKind": "person", "ObjectNodeKind": "person", "ObjectValueNodeLabel": null, "CountOfViolationsAsFirst": 0, "CountOfViolationsAsSecond": 0, "IsInContradiction": false, "CountOfPendingFirings": 0, "PendingUnit": 0},
       {"StatementId": "SouthParkElementary|isAncestorOf|Shelly", "Graph": "south-park", "Subject": "SouthParkElementary", "Property": "isAncestorOf", "ObjectThing": "Shelly", "ObjectValue": null, "IsListed": false, "IsBuiltIn": false, "IsDetail": false, "IsStated": false, "ActivationSeq": 0, "SortOrder": 100310, "SubjectLabel": "South Park Elementary", "PropertyLabel": "is ancestor of", "ObjectLabel": "Shelly", "PropertyDatatype": "", "PropertyHasOneCurrentValue": false, "PropertyDomainClass": null, "PropertyRangeClass": null, "LiteralQuote": "\"", "LiteralTypeMarker": "^^", "BuiltInSourceText": "Stated as a teaching example on this page.", "UserSourceText": "Stated by you on this page.", "NextFactSortOrder": 0, "IsLiteral": false, "ObjectText": "Shelly", "Name": "South Park Elementary is ancestor of Shelly", "Words": "South Park Elementary is ancestor of Shelly", "Source": "Stated by you on this page.", "SubjectPropertyKey": "SouthParkElementary|isAncestorOf", "LatestSiblingActivationSeq": 0, "IsInEffectWhenStated": false, "IsInEffect": false, "ListedUnit": 0, "InEffectUnit": 0, "ListedOffUnit": 0, "IsNextToAdd": false, "CountOfFiringsInRound1": 0, "HoldsAfterRound1": null, "CountOfFiringsInRound2": 0, "HoldsAfterRound2": null, "CountOfFiringsInRound3": 0, "HoldsAfterRound3": null, "CountOfFiringsInRound4": 0, "HoldsAfterRound4": null, "CountOfFiringsInRound5": 0, "HoldsAfterRound5": null, "CountOfFiringsInRound6": 0, "Holds": null, "IsConclusion": null, "HoldsUnit": 0, "ConclusionUnit": 0, "ConcludedRound": 0, "AncestorUnit": 0, "ParentUnit": 0, "GrandparentUnit": 0, "PlaceUnit": 0, "FirstRoundOneOrderKey": 0.0, "SnapPosition": 0.0, "FirstFiredOrderKey": 0.0, "CountOfChosenFirings": 0, "SubjectNodeKey": "SouthParkElementary", "ObjectNodeKey": "Shelly", "SubjectNodeKind": "place", "ObjectThingNodeKind": "person", "ObjectNodeKind": "person", "ObjectValueNodeLabel": null, "CountOfViolationsAsFirst": 0, "CountOfViolationsAsSecond": 0, "IsInContradiction": false, "CountOfPendingFirings": 0, "PendingUnit": 0},
-      {"StatementId": "SouthParkElementary|isAncestorOf|Kyle", "Graph": "south-park", "Subject": "SouthParkElementary", "Property": "isAncestorOf", "ObjectThing": "Kyle", "ObjectValue": null, "IsListed": false, "IsBuiltIn": false, "IsDetail": false, "IsStated": false, "ActivationSeq": 0, "SortOrder": 100311, "SubjectLabel": "South Park Elementary", "PropertyLabel": "is ancestor of", "ObjectLabel": "Kyle", "PropertyDatatype": "", "PropertyHasOneCurrentValue": false, "PropertyDomainClass": null, "PropertyRangeClass": null, "LiteralQuote": "\"", "LiteralTypeMarker": "^^", "BuiltInSourceText": "Stated as a teaching example on this page.", "UserSourceText": "Stated by you on this page.", "NextFactSortOrder": 0, "IsLiteral": false, "ObjectText": "Kyle", "Name": "South Park Elementary is ancestor of Kyle", "Words": "South Park Elementary is ancestor of Kyle", "Source": "Stated by you on this page.", "SubjectPropertyKey": "SouthParkElementary|isAncestorOf", "LatestSiblingActivationSeq": 0, "IsInEffectWhenStated": false, "IsInEffect": false, "ListedUnit": 0, "InEffectUnit": 0, "ListedOffUnit": 0, "IsNextToAdd": false, "CountOfFiringsInRound1": 0, "HoldsAfterRound1": null, "CountOfFiringsInRound2": 0, "HoldsAfterRound2": null, "CountOfFiringsInRound3": 0, "HoldsAfterRound3": null, "CountOfFiringsInRound4": 0, "HoldsAfterRound4": null, "CountOfFiringsInRound5": 0, "HoldsAfterRound5": null, "CountOfFiringsInRound6": 0, "Holds": null, "IsConclusion": null, "HoldsUnit": 0, "ConclusionUnit": 0, "ConcludedRound": 0, "AncestorUnit": 0, "ParentUnit": 0, "GrandparentUnit": 0, "PlaceUnit": 0, "FirstRoundOneOrderKey": 0.0, "SnapPosition": 0.0, "FirstFiredOrderKey": 0.0, "CountOfChosenFirings": 0, "SubjectNodeKey": "SouthParkElementary", "ObjectNodeKey": "Kyle", "SubjectNodeKind": "place", "ObjectThingNodeKind": "person", "ObjectNodeKind": "person", "ObjectValueNodeLabel": null, "CountOfViolationsAsFirst": 0, "CountOfViolationsAsSecond": 0, "IsInContradiction": false, "CountOfPendingFirings": 0, "PendingUnit": 0}
+      {"StatementId": "SouthParkElementary|isAncestorOf|Kyle", "Graph": "south-park", "Subject": "SouthParkElementary", "Property": "isAncestorOf", "ObjectThing": "Kyle", "ObjectValue": null, "IsListed": false, "IsBuiltIn": false, "IsDetail": false, "IsStated": false, "ActivationSeq": 0, "SortOrder": 100311, "SubjectLabel": "South Park Elementary", "PropertyLabel": "is ancestor of", "ObjectLabel": "Kyle", "PropertyDatatype": "", "PropertyHasOneCurrentValue": false, "PropertyDomainClass": null, "PropertyRangeClass": null, "LiteralQuote": "\"", "LiteralTypeMarker": "^^", "BuiltInSourceText": "Stated as a teaching example on this page.", "UserSourceText": "Stated by you on this page.", "NextFactSortOrder": 0, "IsLiteral": false, "ObjectText": "Kyle", "Name": "South Park Elementary is ancestor of Kyle", "Words": "South Park Elementary is ancestor of Kyle", "Source": "Stated by you on this page.", "SubjectPropertyKey": "SouthParkElementary|isAncestorOf", "LatestSiblingActivationSeq": 0, "IsInEffectWhenStated": false, "IsInEffect": false, "ListedUnit": 0, "InEffectUnit": 0, "ListedOffUnit": 0, "IsNextToAdd": false, "CountOfFiringsInRound1": 0, "HoldsAfterRound1": null, "CountOfFiringsInRound2": 0, "HoldsAfterRound2": null, "CountOfFiringsInRound3": 0, "HoldsAfterRound3": null, "CountOfFiringsInRound4": 0, "HoldsAfterRound4": null, "CountOfFiringsInRound5": 0, "HoldsAfterRound5": null, "CountOfFiringsInRound6": 0, "Holds": null, "IsConclusion": null, "HoldsUnit": 0, "ConclusionUnit": 0, "ConcludedRound": 0, "AncestorUnit": 0, "ParentUnit": 0, "GrandparentUnit": 0, "PlaceUnit": 0, "FirstRoundOneOrderKey": 0.0, "SnapPosition": 0.0, "FirstFiredOrderKey": 0.0, "CountOfChosenFirings": 0, "SubjectNodeKey": "SouthParkElementary", "ObjectNodeKey": "Kyle", "SubjectNodeKind": "place", "ObjectThingNodeKind": "person", "ObjectNodeKind": "person", "ObjectValueNodeLabel": null, "CountOfViolationsAsFirst": 0, "CountOfViolationsAsSecond": 0, "IsInContradiction": false, "CountOfPendingFirings": 0, "PendingUnit": 0},
+      {"StatementId": "Marvin|isA|Student", "Graph": "south-park", "Subject": "Marvin", "Property": "isA", "ObjectThing": "Student", "ObjectValue": null, "IsListed": false, "IsBuiltIn": false, "IsDetail": false, "IsStated": false, "ActivationSeq": 0, "SortOrder": 100312, "SubjectLabel": "Marvin", "PropertyLabel": "is a", "ObjectLabel": "Student", "PropertyDatatype": "", "PropertyHasOneCurrentValue": false, "PropertyDomainClass": null, "PropertyRangeClass": null, "LiteralQuote": "\"", "LiteralTypeMarker": "^^", "BuiltInSourceText": "Stated as a teaching example on this page.", "UserSourceText": "Stated by you on this page.", "NextFactSortOrder": 0, "IsLiteral": false, "ObjectText": "Student", "Name": "Marvin is a Student", "Words": "Marvin is a Student", "Source": "Stated by you on this page.", "SubjectPropertyKey": "Marvin|isA", "LatestSiblingActivationSeq": 0, "IsInEffectWhenStated": false, "IsInEffect": false, "ListedUnit": 0, "InEffectUnit": 0, "ListedOffUnit": 0, "IsNextToAdd": false, "CountOfFiringsInRound1": 0, "HoldsAfterRound1": null, "CountOfFiringsInRound2": 0, "HoldsAfterRound2": null, "CountOfFiringsInRound3": 0, "HoldsAfterRound3": null, "CountOfFiringsInRound4": 0, "HoldsAfterRound4": null, "CountOfFiringsInRound5": 0, "HoldsAfterRound5": null, "CountOfFiringsInRound6": 0, "Holds": null, "IsConclusion": null, "HoldsUnit": 0, "ConclusionUnit": 0, "ConcludedRound": 0, "AncestorUnit": 0, "ParentUnit": 0, "GrandparentUnit": 0, "PlaceUnit": 0, "FirstRoundOneOrderKey": 0.0, "SnapPosition": 0.0, "FirstFiredOrderKey": 0.0, "CountOfChosenFirings": 0, "SubjectNodeKey": "Marvin", "ObjectNodeKey": "Student", "SubjectNodeKind": "person", "ObjectThingNodeKind": "class", "ObjectNodeKind": "class", "ObjectValueNodeLabel": null, "CountOfViolationsAsFirst": 0, "CountOfViolationsAsSecond": 0, "IsInContradiction": false, "CountOfPendingFirings": 0, "PendingUnit": 0},
+      {"StatementId": "Randy|isA|Student", "Graph": "south-park", "Subject": "Randy", "Property": "isA", "ObjectThing": "Student", "ObjectValue": null, "IsListed": false, "IsBuiltIn": false, "IsDetail": false, "IsStated": false, "ActivationSeq": 0, "SortOrder": 100313, "SubjectLabel": "Randy", "PropertyLabel": "is a", "ObjectLabel": "Student", "PropertyDatatype": "", "PropertyHasOneCurrentValue": false, "PropertyDomainClass": null, "PropertyRangeClass": null, "LiteralQuote": "\"", "LiteralTypeMarker": "^^", "BuiltInSourceText": "Stated as a teaching example on this page.", "UserSourceText": "Stated by you on this page.", "NextFactSortOrder": 0, "IsLiteral": false, "ObjectText": "Student", "Name": "Randy is a Student", "Words": "Randy is a Student", "Source": "Stated by you on this page.", "SubjectPropertyKey": "Randy|isA", "LatestSiblingActivationSeq": 0, "IsInEffectWhenStated": false, "IsInEffect": false, "ListedUnit": 0, "InEffectUnit": 0, "ListedOffUnit": 0, "IsNextToAdd": false, "CountOfFiringsInRound1": 0, "HoldsAfterRound1": null, "CountOfFiringsInRound2": 0, "HoldsAfterRound2": null, "CountOfFiringsInRound3": 0, "HoldsAfterRound3": null, "CountOfFiringsInRound4": 0, "HoldsAfterRound4": null, "CountOfFiringsInRound5": 0, "HoldsAfterRound5": null, "CountOfFiringsInRound6": 0, "Holds": null, "IsConclusion": null, "HoldsUnit": 0, "ConclusionUnit": 0, "ConcludedRound": 0, "AncestorUnit": 0, "ParentUnit": 0, "GrandparentUnit": 0, "PlaceUnit": 0, "FirstRoundOneOrderKey": 0.0, "SnapPosition": 0.0, "FirstFiredOrderKey": 0.0, "CountOfChosenFirings": 0, "SubjectNodeKey": "Randy", "ObjectNodeKey": "Student", "SubjectNodeKind": "person", "ObjectThingNodeKind": "class", "ObjectNodeKind": "class", "ObjectValueNodeLabel": null, "CountOfViolationsAsFirst": 0, "CountOfViolationsAsSecond": 0, "IsInContradiction": false, "CountOfPendingFirings": 0, "PendingUnit": 0},
+      {"StatementId": "Sharon|isA|Student", "Graph": "south-park", "Subject": "Sharon", "Property": "isA", "ObjectThing": "Student", "ObjectValue": null, "IsListed": false, "IsBuiltIn": false, "IsDetail": false, "IsStated": false, "ActivationSeq": 0, "SortOrder": 100314, "SubjectLabel": "Sharon", "PropertyLabel": "is a", "ObjectLabel": "Student", "PropertyDatatype": "", "PropertyHasOneCurrentValue": false, "PropertyDomainClass": null, "PropertyRangeClass": null, "LiteralQuote": "\"", "LiteralTypeMarker": "^^", "BuiltInSourceText": "Stated as a teaching example on this page.", "UserSourceText": "Stated by you on this page.", "NextFactSortOrder": 0, "IsLiteral": false, "ObjectText": "Student", "Name": "Sharon is a Student", "Words": "Sharon is a Student", "Source": "Stated by you on this page.", "SubjectPropertyKey": "Sharon|isA", "LatestSiblingActivationSeq": 0, "IsInEffectWhenStated": false, "IsInEffect": false, "ListedUnit": 0, "InEffectUnit": 0, "ListedOffUnit": 0, "IsNextToAdd": false, "CountOfFiringsInRound1": 0, "HoldsAfterRound1": null, "CountOfFiringsInRound2": 0, "HoldsAfterRound2": null, "CountOfFiringsInRound3": 0, "HoldsAfterRound3": null, "CountOfFiringsInRound4": 0, "HoldsAfterRound4": null, "CountOfFiringsInRound5": 0, "HoldsAfterRound5": null, "CountOfFiringsInRound6": 0, "Holds": null, "IsConclusion": null, "HoldsUnit": 0, "ConclusionUnit": 0, "ConcludedRound": 0, "AncestorUnit": 0, "ParentUnit": 0, "GrandparentUnit": 0, "PlaceUnit": 0, "FirstRoundOneOrderKey": 0.0, "SnapPosition": 0.0, "FirstFiredOrderKey": 0.0, "CountOfChosenFirings": 0, "SubjectNodeKey": "Sharon", "ObjectNodeKey": "Student", "SubjectNodeKind": "person", "ObjectThingNodeKind": "class", "ObjectNodeKind": "class", "ObjectValueNodeLabel": null, "CountOfViolationsAsFirst": 0, "CountOfViolationsAsSecond": 0, "IsInContradiction": false, "CountOfPendingFirings": 0, "PendingUnit": 0},
+      {"StatementId": "Stan|isA|Student", "Graph": "south-park", "Subject": "Stan", "Property": "isA", "ObjectThing": "Student", "ObjectValue": null, "IsListed": false, "IsBuiltIn": false, "IsDetail": false, "IsStated": false, "ActivationSeq": 0, "SortOrder": 100315, "SubjectLabel": "Stan", "PropertyLabel": "is a", "ObjectLabel": "Student", "PropertyDatatype": "", "PropertyHasOneCurrentValue": false, "PropertyDomainClass": null, "PropertyRangeClass": null, "LiteralQuote": "\"", "LiteralTypeMarker": "^^", "BuiltInSourceText": "Stated as a teaching example on this page.", "UserSourceText": "Stated by you on this page.", "NextFactSortOrder": 0, "IsLiteral": false, "ObjectText": "Student", "Name": "Stan is a Student", "Words": "Stan is a Student", "Source": "Stated by you on this page.", "SubjectPropertyKey": "Stan|isA", "LatestSiblingActivationSeq": 10, "IsInEffectWhenStated": false, "IsInEffect": false, "ListedUnit": 0, "InEffectUnit": 0, "ListedOffUnit": 0, "IsNextToAdd": false, "CountOfFiringsInRound1": 0, "HoldsAfterRound1": null, "CountOfFiringsInRound2": 0, "HoldsAfterRound2": null, "CountOfFiringsInRound3": 0, "HoldsAfterRound3": null, "CountOfFiringsInRound4": 0, "HoldsAfterRound4": null, "CountOfFiringsInRound5": 0, "HoldsAfterRound5": null, "CountOfFiringsInRound6": 0, "Holds": null, "IsConclusion": null, "HoldsUnit": 0, "ConclusionUnit": 0, "ConcludedRound": 0, "AncestorUnit": 0, "ParentUnit": 0, "GrandparentUnit": 0, "PlaceUnit": 0, "FirstRoundOneOrderKey": 0.0, "SnapPosition": 0.0, "FirstFiredOrderKey": 0.0, "CountOfChosenFirings": 0, "SubjectNodeKey": "Stan", "ObjectNodeKey": "Student", "SubjectNodeKind": "person", "ObjectThingNodeKind": "class", "ObjectNodeKind": "class", "ObjectValueNodeLabel": null, "CountOfViolationsAsFirst": 0, "CountOfViolationsAsSecond": 0, "IsInContradiction": false, "CountOfPendingFirings": 0, "PendingUnit": 0},
+      {"StatementId": "Shelly|isA|Student", "Graph": "south-park", "Subject": "Shelly", "Property": "isA", "ObjectThing": "Student", "ObjectValue": null, "IsListed": false, "IsBuiltIn": false, "IsDetail": false, "IsStated": false, "ActivationSeq": 0, "SortOrder": 100316, "SubjectLabel": "Shelly", "PropertyLabel": "is a", "ObjectLabel": "Student", "PropertyDatatype": "", "PropertyHasOneCurrentValue": false, "PropertyDomainClass": null, "PropertyRangeClass": null, "LiteralQuote": "\"", "LiteralTypeMarker": "^^", "BuiltInSourceText": "Stated as a teaching example on this page.", "UserSourceText": "Stated by you on this page.", "NextFactSortOrder": 0, "IsLiteral": false, "ObjectText": "Student", "Name": "Shelly is a Student", "Words": "Shelly is a Student", "Source": "Stated by you on this page.", "SubjectPropertyKey": "Shelly|isA", "LatestSiblingActivationSeq": 0, "IsInEffectWhenStated": false, "IsInEffect": false, "ListedUnit": 0, "InEffectUnit": 0, "ListedOffUnit": 0, "IsNextToAdd": false, "CountOfFiringsInRound1": 0, "HoldsAfterRound1": null, "CountOfFiringsInRound2": 0, "HoldsAfterRound2": null, "CountOfFiringsInRound3": 0, "HoldsAfterRound3": null, "CountOfFiringsInRound4": 0, "HoldsAfterRound4": null, "CountOfFiringsInRound5": 0, "HoldsAfterRound5": null, "CountOfFiringsInRound6": 0, "Holds": null, "IsConclusion": null, "HoldsUnit": 0, "ConclusionUnit": 0, "ConcludedRound": 0, "AncestorUnit": 0, "ParentUnit": 0, "GrandparentUnit": 0, "PlaceUnit": 0, "FirstRoundOneOrderKey": 0.0, "SnapPosition": 0.0, "FirstFiredOrderKey": 0.0, "CountOfChosenFirings": 0, "SubjectNodeKey": "Shelly", "ObjectNodeKey": "Student", "SubjectNodeKind": "person", "ObjectThingNodeKind": "class", "ObjectNodeKind": "class", "ObjectValueNodeLabel": null, "CountOfViolationsAsFirst": 0, "CountOfViolationsAsSecond": 0, "IsInContradiction": false, "CountOfPendingFirings": 0, "PendingUnit": 0},
+      {"StatementId": "Kyle|isA|Student", "Graph": "south-park", "Subject": "Kyle", "Property": "isA", "ObjectThing": "Student", "ObjectValue": null, "IsListed": false, "IsBuiltIn": false, "IsDetail": false, "IsStated": false, "ActivationSeq": 0, "SortOrder": 100317, "SubjectLabel": "Kyle", "PropertyLabel": "is a", "ObjectLabel": "Student", "PropertyDatatype": "", "PropertyHasOneCurrentValue": false, "PropertyDomainClass": null, "PropertyRangeClass": null, "LiteralQuote": "\"", "LiteralTypeMarker": "^^", "BuiltInSourceText": "Stated as a teaching example on this page.", "UserSourceText": "Stated by you on this page.", "NextFactSortOrder": 0, "IsLiteral": false, "ObjectText": "Student", "Name": "Kyle is a Student", "Words": "Kyle is a Student", "Source": "Stated by you on this page.", "SubjectPropertyKey": "Kyle|isA", "LatestSiblingActivationSeq": 0, "IsInEffectWhenStated": false, "IsInEffect": false, "ListedUnit": 0, "InEffectUnit": 0, "ListedOffUnit": 0, "IsNextToAdd": false, "CountOfFiringsInRound1": 0, "HoldsAfterRound1": null, "CountOfFiringsInRound2": 0, "HoldsAfterRound2": null, "CountOfFiringsInRound3": 0, "HoldsAfterRound3": null, "CountOfFiringsInRound4": 0, "HoldsAfterRound4": null, "CountOfFiringsInRound5": 0, "HoldsAfterRound5": null, "CountOfFiringsInRound6": 0, "Holds": null, "IsConclusion": null, "HoldsUnit": 0, "ConclusionUnit": 0, "ConcludedRound": 0, "AncestorUnit": 0, "ParentUnit": 0, "GrandparentUnit": 0, "PlaceUnit": 0, "FirstRoundOneOrderKey": 0.0, "SnapPosition": 0.0, "FirstFiredOrderKey": 0.0, "CountOfChosenFirings": 0, "SubjectNodeKey": "Kyle", "ObjectNodeKey": "Student", "SubjectNodeKind": "person", "ObjectThingNodeKind": "class", "ObjectNodeKind": "class", "ObjectValueNodeLabel": null, "CountOfViolationsAsFirst": 0, "CountOfViolationsAsSecond": 0, "IsInContradiction": false, "CountOfPendingFirings": 0, "PendingUnit": 0},
+      {"StatementId": "SouthParkElementary|isA|Student", "Graph": "south-park", "Subject": "SouthParkElementary", "Property": "isA", "ObjectThing": "Student", "ObjectValue": null, "IsListed": false, "IsBuiltIn": false, "IsDetail": false, "IsStated": false, "ActivationSeq": 0, "SortOrder": 100318, "SubjectLabel": "South Park Elementary", "PropertyLabel": "is a", "ObjectLabel": "Student", "PropertyDatatype": "", "PropertyHasOneCurrentValue": false, "PropertyDomainClass": null, "PropertyRangeClass": null, "LiteralQuote": "\"", "LiteralTypeMarker": "^^", "BuiltInSourceText": "Stated as a teaching example on this page.", "UserSourceText": "Stated by you on this page.", "NextFactSortOrder": 0, "IsLiteral": false, "ObjectText": "Student", "Name": "South Park Elementary is a Student", "Words": "South Park Elementary is a Student", "Source": "Stated by you on this page.", "SubjectPropertyKey": "SouthParkElementary|isA", "LatestSiblingActivationSeq": 0, "IsInEffectWhenStated": false, "IsInEffect": false, "ListedUnit": 0, "InEffectUnit": 0, "ListedOffUnit": 0, "IsNextToAdd": false, "CountOfFiringsInRound1": 0, "HoldsAfterRound1": null, "CountOfFiringsInRound2": 0, "HoldsAfterRound2": null, "CountOfFiringsInRound3": 0, "HoldsAfterRound3": null, "CountOfFiringsInRound4": 0, "HoldsAfterRound4": null, "CountOfFiringsInRound5": 0, "HoldsAfterRound5": null, "CountOfFiringsInRound6": 0, "Holds": null, "IsConclusion": null, "HoldsUnit": 0, "ConclusionUnit": 0, "ConcludedRound": 0, "AncestorUnit": 0, "ParentUnit": 0, "GrandparentUnit": 0, "PlaceUnit": 0, "FirstRoundOneOrderKey": 0.0, "SnapPosition": 0.0, "FirstFiredOrderKey": 0.0, "CountOfChosenFirings": 0, "SubjectNodeKey": "SouthParkElementary", "ObjectNodeKey": "Student", "SubjectNodeKind": "place", "ObjectThingNodeKind": "class", "ObjectNodeKind": "class", "ObjectValueNodeLabel": null, "CountOfViolationsAsFirst": 0, "CountOfViolationsAsSecond": 0, "IsInContradiction": false, "CountOfPendingFirings": 0, "PendingUnit": 0}
     ]
   },
   "Firings": {
@@ -887,93 +895,48 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {"FiringId": "symmetric:SouthParkElementary|isFriendOf|Stan>Stan|isFriendOf|SouthParkElementary", "Kind": "symmetric", "Rule": "symmetric", "Target": "Stan|isFriendOf|SouthParkElementary", "First": "SouthParkElementary|isFriendOf|Stan", "Second": null, "RuleEnabled": false, "KindWording": "symmetric rule", "KindSortOrder": 2, "TargetName": "Stan is friend of South Park Elementary", "TargetSubjectLabel": "Stan", "TargetPropertyLabel": "is friend of", "TargetObjectText": "South Park Elementary", "TargetIsConclusion": null, "TargetSubjectNodeKey": "Stan", "TargetObjectNodeKey": "SouthParkElementary", "TargetFirstFiredOrderKey": 0.0, "FirstWords": "South Park Elementary is friend of Stan", "SecondWords": null, "FirstIsInEffect": false, "FirstProperty": "isFriendOf", "FirstPropertyDomainClass": null, "FirstPropertyRangeClass": null, "FirstSortOrder": 100165, "SecondIsInEffect": null, "FirstHoldsAfterRound1": null, "SecondHoldsAfterRound1": null, "FirstHoldsAfterRound2": null, "SecondHoldsAfterRound2": null, "FirstHoldsAfterRound3": null, "SecondHoldsAfterRound3": null, "FirstHoldsAfterRound4": null, "SecondHoldsAfterRound4": null, "FirstHoldsAfterRound5": null, "SecondHoldsAfterRound5": null, "FirstHolds": null, "SecondHolds": null, "TargetHolds": null, "TargetProperty": "isFriendOf", "FirstSnapPosition": 0.0, "SecondSnapPosition": null, "FiredInRound1Unit": 0, "FiredInRound2Unit": 0, "FiredInRound3Unit": 0, "FiredInRound4Unit": 0, "FiredInRound5Unit": 0, "FiredInRound6Unit": 0, "RoundOneSingleFiredUnit": 0, "RoundOneOrderKey": 1001652.0, "PendingUnit": 0, "FiredUnit": 0, "Round": 0, "OrderKey": 20000000.0, "IsChosen": false, "ChosenUnit": 0, "CardText": null, "Name": "symmetric:SouthParkElementary|isFriendOf|Stan>Stan|isFriendOf|SouthParkElementary"},
       {"FiringId": "symmetric:SouthParkElementary|isFriendOf|Shelly>Shelly|isFriendOf|SouthParkElementary", "Kind": "symmetric", "Rule": "symmetric", "Target": "Shelly|isFriendOf|SouthParkElementary", "First": "SouthParkElementary|isFriendOf|Shelly", "Second": null, "RuleEnabled": false, "KindWording": "symmetric rule", "KindSortOrder": 2, "TargetName": "Shelly is friend of South Park Elementary", "TargetSubjectLabel": "Shelly", "TargetPropertyLabel": "is friend of", "TargetObjectText": "South Park Elementary", "TargetIsConclusion": null, "TargetSubjectNodeKey": "Shelly", "TargetObjectNodeKey": "SouthParkElementary", "TargetFirstFiredOrderKey": 0.0, "FirstWords": "South Park Elementary is friend of Shelly", "SecondWords": null, "FirstIsInEffect": false, "FirstProperty": "isFriendOf", "FirstPropertyDomainClass": null, "FirstPropertyRangeClass": null, "FirstSortOrder": 100166, "SecondIsInEffect": null, "FirstHoldsAfterRound1": null, "SecondHoldsAfterRound1": null, "FirstHoldsAfterRound2": null, "SecondHoldsAfterRound2": null, "FirstHoldsAfterRound3": null, "SecondHoldsAfterRound3": null, "FirstHoldsAfterRound4": null, "SecondHoldsAfterRound4": null, "FirstHoldsAfterRound5": null, "SecondHoldsAfterRound5": null, "FirstHolds": null, "SecondHolds": null, "TargetHolds": null, "TargetProperty": "isFriendOf", "FirstSnapPosition": 0.0, "SecondSnapPosition": null, "FiredInRound1Unit": 0, "FiredInRound2Unit": 0, "FiredInRound3Unit": 0, "FiredInRound4Unit": 0, "FiredInRound5Unit": 0, "FiredInRound6Unit": 0, "RoundOneSingleFiredUnit": 0, "RoundOneOrderKey": 1001662.0, "PendingUnit": 0, "FiredUnit": 0, "Round": 0, "OrderKey": 20000000.0, "IsChosen": false, "ChosenUnit": 0, "CardText": null, "Name": "symmetric:SouthParkElementary|isFriendOf|Shelly>Shelly|isFriendOf|SouthParkElementary"},
       {"FiringId": "symmetric:SouthParkElementary|isFriendOf|Kyle>Kyle|isFriendOf|SouthParkElementary", "Kind": "symmetric", "Rule": "symmetric", "Target": "Kyle|isFriendOf|SouthParkElementary", "First": "SouthParkElementary|isFriendOf|Kyle", "Second": null, "RuleEnabled": false, "KindWording": "symmetric rule", "KindSortOrder": 2, "TargetName": "Kyle is friend of South Park Elementary", "TargetSubjectLabel": "Kyle", "TargetPropertyLabel": "is friend of", "TargetObjectText": "South Park Elementary", "TargetIsConclusion": null, "TargetSubjectNodeKey": "Kyle", "TargetObjectNodeKey": "SouthParkElementary", "TargetFirstFiredOrderKey": 0.0, "FirstWords": "South Park Elementary is friend of Kyle", "SecondWords": null, "FirstIsInEffect": false, "FirstProperty": "isFriendOf", "FirstPropertyDomainClass": null, "FirstPropertyRangeClass": null, "FirstSortOrder": 100167, "SecondIsInEffect": null, "FirstHoldsAfterRound1": null, "SecondHoldsAfterRound1": null, "FirstHoldsAfterRound2": null, "SecondHoldsAfterRound2": null, "FirstHoldsAfterRound3": null, "SecondHoldsAfterRound3": null, "FirstHoldsAfterRound4": null, "SecondHoldsAfterRound4": null, "FirstHoldsAfterRound5": null, "SecondHoldsAfterRound5": null, "FirstHolds": null, "SecondHolds": null, "TargetHolds": null, "TargetProperty": "isFriendOf", "FirstSnapPosition": 0.0, "SecondSnapPosition": null, "FiredInRound1Unit": 0, "FiredInRound2Unit": 0, "FiredInRound3Unit": 0, "FiredInRound4Unit": 0, "FiredInRound5Unit": 0, "FiredInRound6Unit": 0, "RoundOneSingleFiredUnit": 0, "RoundOneOrderKey": 1001672.0, "PendingUnit": 0, "FiredUnit": 0, "Round": 0, "OrderKey": 20000000.0, "IsChosen": false, "ChosenUnit": 0, "CardText": null, "Name": "symmetric:SouthParkElementary|isFriendOf|Kyle>Kyle|isFriendOf|SouthParkElementary"},
-      {"FiringId": "domain:Marvin|attends|Randy>Marvin|isA|Person", "Kind": "domain", "Rule": "domain", "Target": "Marvin|isA|Person", "First": "Marvin|attends|Randy", "Second": null, "RuleEnabled": false, "KindWording": "domain rule", "KindSortOrder": 4, "TargetName": "Marvin is a Person", "TargetSubjectLabel": "Marvin", "TargetPropertyLabel": "is a", "TargetObjectText": "Person", "TargetIsConclusion": null, "TargetSubjectNodeKey": "Marvin", "TargetObjectNodeKey": "Person", "TargetFirstFiredOrderKey": 0.0, "FirstWords": "Marvin attends Randy", "SecondWords": null, "FirstIsInEffect": false, "FirstProperty": "attends", "FirstPropertyDomainClass": "Person", "FirstPropertyRangeClass": "School", "FirstSortOrder": 100210, "SecondIsInEffect": null, "FirstHoldsAfterRound1": null, "SecondHoldsAfterRound1": null, "FirstHoldsAfterRound2": null, "SecondHoldsAfterRound2": null, "FirstHoldsAfterRound3": null, "SecondHoldsAfterRound3": null, "FirstHoldsAfterRound4": null, "SecondHoldsAfterRound4": null, "FirstHoldsAfterRound5": null, "SecondHoldsAfterRound5": null, "FirstHolds": null, "SecondHolds": null, "TargetHolds": null, "TargetProperty": "isA", "FirstSnapPosition": 0.0, "SecondSnapPosition": null, "FiredInRound1Unit": 0, "FiredInRound2Unit": 0, "FiredInRound3Unit": 0, "FiredInRound4Unit": 0, "FiredInRound5Unit": 0, "FiredInRound6Unit": 0, "RoundOneSingleFiredUnit": 0, "RoundOneOrderKey": 1002104.0, "PendingUnit": 0, "FiredUnit": 0, "Round": 0, "OrderKey": 40000000.0, "IsChosen": false, "ChosenUnit": 0, "CardText": null, "Name": "domain:Marvin|attends|Randy>Marvin|isA|Person"},
-      {"FiringId": "range:Marvin|attends|Randy>Randy|isA|School", "Kind": "range", "Rule": "domain", "Target": "Randy|isA|School", "First": "Marvin|attends|Randy", "Second": null, "RuleEnabled": false, "KindWording": "range rule", "KindSortOrder": 5, "TargetName": "Randy is a School", "TargetSubjectLabel": "Randy", "TargetPropertyLabel": "is a", "TargetObjectText": "School", "TargetIsConclusion": null, "TargetSubjectNodeKey": "Randy", "TargetObjectNodeKey": "School", "TargetFirstFiredOrderKey": 0.0, "FirstWords": "Marvin attends Randy", "SecondWords": null, "FirstIsInEffect": false, "FirstProperty": "attends", "FirstPropertyDomainClass": "Person", "FirstPropertyRangeClass": "School", "FirstSortOrder": 100210, "SecondIsInEffect": null, "FirstHoldsAfterRound1": null, "SecondHoldsAfterRound1": null, "FirstHoldsAfterRound2": null, "SecondHoldsAfterRound2": null, "FirstHoldsAfterRound3": null, "SecondHoldsAfterRound3": null, "FirstHoldsAfterRound4": null, "SecondHoldsAfterRound4": null, "FirstHoldsAfterRound5": null, "SecondHoldsAfterRound5": null, "FirstHolds": null, "SecondHolds": null, "TargetHolds": null, "TargetProperty": "isA", "FirstSnapPosition": 0.0, "SecondSnapPosition": null, "FiredInRound1Unit": 0, "FiredInRound2Unit": 0, "FiredInRound3Unit": 0, "FiredInRound4Unit": 0, "FiredInRound5Unit": 0, "FiredInRound6Unit": 0, "RoundOneSingleFiredUnit": 0, "RoundOneOrderKey": 1002105.0, "PendingUnit": 0, "FiredUnit": 0, "Round": 0, "OrderKey": 50000000.0, "IsChosen": false, "ChosenUnit": 0, "CardText": null, "Name": "range:Marvin|attends|Randy>Randy|isA|School"},
-      {"FiringId": "domain:Marvin|attends|Sharon>Marvin|isA|Person", "Kind": "domain", "Rule": "domain", "Target": "Marvin|isA|Person", "First": "Marvin|attends|Sharon", "Second": null, "RuleEnabled": false, "KindWording": "domain rule", "KindSortOrder": 4, "TargetName": "Marvin is a Person", "TargetSubjectLabel": "Marvin", "TargetPropertyLabel": "is a", "TargetObjectText": "Person", "TargetIsConclusion": null, "TargetSubjectNodeKey": "Marvin", "TargetObjectNodeKey": "Person", "TargetFirstFiredOrderKey": 0.0, "FirstWords": "Marvin attends Sharon", "SecondWords": null, "FirstIsInEffect": false, "FirstProperty": "attends", "FirstPropertyDomainClass": "Person", "FirstPropertyRangeClass": "School", "FirstSortOrder": 100211, "SecondIsInEffect": null, "FirstHoldsAfterRound1": null, "SecondHoldsAfterRound1": null, "FirstHoldsAfterRound2": null, "SecondHoldsAfterRound2": null, "FirstHoldsAfterRound3": null, "SecondHoldsAfterRound3": null, "FirstHoldsAfterRound4": null, "SecondHoldsAfterRound4": null, "FirstHoldsAfterRound5": null, "SecondHoldsAfterRound5": null, "FirstHolds": null, "SecondHolds": null, "TargetHolds": null, "TargetProperty": "isA", "FirstSnapPosition": 0.0, "SecondSnapPosition": null, "FiredInRound1Unit": 0, "FiredInRound2Unit": 0, "FiredInRound3Unit": 0, "FiredInRound4Unit": 0, "FiredInRound5Unit": 0, "FiredInRound6Unit": 0, "RoundOneSingleFiredUnit": 0, "RoundOneOrderKey": 1002114.0, "PendingUnit": 0, "FiredUnit": 0, "Round": 0, "OrderKey": 40000000.0, "IsChosen": false, "ChosenUnit": 0, "CardText": null, "Name": "domain:Marvin|attends|Sharon>Marvin|isA|Person"},
-      {"FiringId": "range:Marvin|attends|Sharon>Sharon|isA|School", "Kind": "range", "Rule": "domain", "Target": "Sharon|isA|School", "First": "Marvin|attends|Sharon", "Second": null, "RuleEnabled": false, "KindWording": "range rule", "KindSortOrder": 5, "TargetName": "Sharon is a School", "TargetSubjectLabel": "Sharon", "TargetPropertyLabel": "is a", "TargetObjectText": "School", "TargetIsConclusion": null, "TargetSubjectNodeKey": "Sharon", "TargetObjectNodeKey": "School", "TargetFirstFiredOrderKey": 0.0, "FirstWords": "Marvin attends Sharon", "SecondWords": null, "FirstIsInEffect": false, "FirstProperty": "attends", "FirstPropertyDomainClass": "Person", "FirstPropertyRangeClass": "School", "FirstSortOrder": 100211, "SecondIsInEffect": null, "FirstHoldsAfterRound1": null, "SecondHoldsAfterRound1": null, "FirstHoldsAfterRound2": null, "SecondHoldsAfterRound2": null, "FirstHoldsAfterRound3": null, "SecondHoldsAfterRound3": null, "FirstHoldsAfterRound4": null, "SecondHoldsAfterRound4": null, "FirstHoldsAfterRound5": null, "SecondHoldsAfterRound5": null, "FirstHolds": null, "SecondHolds": null, "TargetHolds": null, "TargetProperty": "isA", "FirstSnapPosition": 0.0, "SecondSnapPosition": null, "FiredInRound1Unit": 0, "FiredInRound2Unit": 0, "FiredInRound3Unit": 0, "FiredInRound4Unit": 0, "FiredInRound5Unit": 0, "FiredInRound6Unit": 0, "RoundOneSingleFiredUnit": 0, "RoundOneOrderKey": 1002115.0, "PendingUnit": 0, "FiredUnit": 0, "Round": 0, "OrderKey": 50000000.0, "IsChosen": false, "ChosenUnit": 0, "CardText": null, "Name": "range:Marvin|attends|Sharon>Sharon|isA|School"},
-      {"FiringId": "domain:Marvin|attends|Stan>Marvin|isA|Person", "Kind": "domain", "Rule": "domain", "Target": "Marvin|isA|Person", "First": "Marvin|attends|Stan", "Second": null, "RuleEnabled": false, "KindWording": "domain rule", "KindSortOrder": 4, "TargetName": "Marvin is a Person", "TargetSubjectLabel": "Marvin", "TargetPropertyLabel": "is a", "TargetObjectText": "Person", "TargetIsConclusion": null, "TargetSubjectNodeKey": "Marvin", "TargetObjectNodeKey": "Person", "TargetFirstFiredOrderKey": 0.0, "FirstWords": "Marvin attends Stan", "SecondWords": null, "FirstIsInEffect": false, "FirstProperty": "attends", "FirstPropertyDomainClass": "Person", "FirstPropertyRangeClass": "School", "FirstSortOrder": 100212, "SecondIsInEffect": null, "FirstHoldsAfterRound1": null, "SecondHoldsAfterRound1": null, "FirstHoldsAfterRound2": null, "SecondHoldsAfterRound2": null, "FirstHoldsAfterRound3": null, "SecondHoldsAfterRound3": null, "FirstHoldsAfterRound4": null, "SecondHoldsAfterRound4": null, "FirstHoldsAfterRound5": null, "SecondHoldsAfterRound5": null, "FirstHolds": null, "SecondHolds": null, "TargetHolds": null, "TargetProperty": "isA", "FirstSnapPosition": 0.0, "SecondSnapPosition": null, "FiredInRound1Unit": 0, "FiredInRound2Unit": 0, "FiredInRound3Unit": 0, "FiredInRound4Unit": 0, "FiredInRound5Unit": 0, "FiredInRound6Unit": 0, "RoundOneSingleFiredUnit": 0, "RoundOneOrderKey": 1002124.0, "PendingUnit": 0, "FiredUnit": 0, "Round": 0, "OrderKey": 40000000.0, "IsChosen": false, "ChosenUnit": 0, "CardText": null, "Name": "domain:Marvin|attends|Stan>Marvin|isA|Person"},
-      {"FiringId": "range:Marvin|attends|Stan>Stan|isA|School", "Kind": "range", "Rule": "domain", "Target": "Stan|isA|School", "First": "Marvin|attends|Stan", "Second": null, "RuleEnabled": false, "KindWording": "range rule", "KindSortOrder": 5, "TargetName": "Stan is a School", "TargetSubjectLabel": "Stan", "TargetPropertyLabel": "is a", "TargetObjectText": "School", "TargetIsConclusion": null, "TargetSubjectNodeKey": "Stan", "TargetObjectNodeKey": "School", "TargetFirstFiredOrderKey": 0.0, "FirstWords": "Marvin attends Stan", "SecondWords": null, "FirstIsInEffect": false, "FirstProperty": "attends", "FirstPropertyDomainClass": "Person", "FirstPropertyRangeClass": "School", "FirstSortOrder": 100212, "SecondIsInEffect": null, "FirstHoldsAfterRound1": null, "SecondHoldsAfterRound1": null, "FirstHoldsAfterRound2": null, "SecondHoldsAfterRound2": null, "FirstHoldsAfterRound3": null, "SecondHoldsAfterRound3": null, "FirstHoldsAfterRound4": null, "SecondHoldsAfterRound4": null, "FirstHoldsAfterRound5": null, "SecondHoldsAfterRound5": null, "FirstHolds": null, "SecondHolds": null, "TargetHolds": null, "TargetProperty": "isA", "FirstSnapPosition": 0.0, "SecondSnapPosition": null, "FiredInRound1Unit": 0, "FiredInRound2Unit": 0, "FiredInRound3Unit": 0, "FiredInRound4Unit": 0, "FiredInRound5Unit": 0, "FiredInRound6Unit": 0, "RoundOneSingleFiredUnit": 0, "RoundOneOrderKey": 1002125.0, "PendingUnit": 0, "FiredUnit": 0, "Round": 0, "OrderKey": 50000000.0, "IsChosen": false, "ChosenUnit": 0, "CardText": null, "Name": "range:Marvin|attends|Stan>Stan|isA|School"},
-      {"FiringId": "domain:Marvin|attends|Shelly>Marvin|isA|Person", "Kind": "domain", "Rule": "domain", "Target": "Marvin|isA|Person", "First": "Marvin|attends|Shelly", "Second": null, "RuleEnabled": false, "KindWording": "domain rule", "KindSortOrder": 4, "TargetName": "Marvin is a Person", "TargetSubjectLabel": "Marvin", "TargetPropertyLabel": "is a", "TargetObjectText": "Person", "TargetIsConclusion": null, "TargetSubjectNodeKey": "Marvin", "TargetObjectNodeKey": "Person", "TargetFirstFiredOrderKey": 0.0, "FirstWords": "Marvin attends Shelly", "SecondWords": null, "FirstIsInEffect": false, "FirstProperty": "attends", "FirstPropertyDomainClass": "Person", "FirstPropertyRangeClass": "School", "FirstSortOrder": 100213, "SecondIsInEffect": null, "FirstHoldsAfterRound1": null, "SecondHoldsAfterRound1": null, "FirstHoldsAfterRound2": null, "SecondHoldsAfterRound2": null, "FirstHoldsAfterRound3": null, "SecondHoldsAfterRound3": null, "FirstHoldsAfterRound4": null, "SecondHoldsAfterRound4": null, "FirstHoldsAfterRound5": null, "SecondHoldsAfterRound5": null, "FirstHolds": null, "SecondHolds": null, "TargetHolds": null, "TargetProperty": "isA", "FirstSnapPosition": 0.0, "SecondSnapPosition": null, "FiredInRound1Unit": 0, "FiredInRound2Unit": 0, "FiredInRound3Unit": 0, "FiredInRound4Unit": 0, "FiredInRound5Unit": 0, "FiredInRound6Unit": 0, "RoundOneSingleFiredUnit": 0, "RoundOneOrderKey": 1002134.0, "PendingUnit": 0, "FiredUnit": 0, "Round": 0, "OrderKey": 40000000.0, "IsChosen": false, "ChosenUnit": 0, "CardText": null, "Name": "domain:Marvin|attends|Shelly>Marvin|isA|Person"},
-      {"FiringId": "range:Marvin|attends|Shelly>Shelly|isA|School", "Kind": "range", "Rule": "domain", "Target": "Shelly|isA|School", "First": "Marvin|attends|Shelly", "Second": null, "RuleEnabled": false, "KindWording": "range rule", "KindSortOrder": 5, "TargetName": "Shelly is a School", "TargetSubjectLabel": "Shelly", "TargetPropertyLabel": "is a", "TargetObjectText": "School", "TargetIsConclusion": null, "TargetSubjectNodeKey": "Shelly", "TargetObjectNodeKey": "School", "TargetFirstFiredOrderKey": 0.0, "FirstWords": "Marvin attends Shelly", "SecondWords": null, "FirstIsInEffect": false, "FirstProperty": "attends", "FirstPropertyDomainClass": "Person", "FirstPropertyRangeClass": "School", "FirstSortOrder": 100213, "SecondIsInEffect": null, "FirstHoldsAfterRound1": null, "SecondHoldsAfterRound1": null, "FirstHoldsAfterRound2": null, "SecondHoldsAfterRound2": null, "FirstHoldsAfterRound3": null, "SecondHoldsAfterRound3": null, "FirstHoldsAfterRound4": null, "SecondHoldsAfterRound4": null, "FirstHoldsAfterRound5": null, "SecondHoldsAfterRound5": null, "FirstHolds": null, "SecondHolds": null, "TargetHolds": null, "TargetProperty": "isA", "FirstSnapPosition": 0.0, "SecondSnapPosition": null, "FiredInRound1Unit": 0, "FiredInRound2Unit": 0, "FiredInRound3Unit": 0, "FiredInRound4Unit": 0, "FiredInRound5Unit": 0, "FiredInRound6Unit": 0, "RoundOneSingleFiredUnit": 0, "RoundOneOrderKey": 1002135.0, "PendingUnit": 0, "FiredUnit": 0, "Round": 0, "OrderKey": 50000000.0, "IsChosen": false, "ChosenUnit": 0, "CardText": null, "Name": "range:Marvin|attends|Shelly>Shelly|isA|School"},
-      {"FiringId": "domain:Marvin|attends|Kyle>Marvin|isA|Person", "Kind": "domain", "Rule": "domain", "Target": "Marvin|isA|Person", "First": "Marvin|attends|Kyle", "Second": null, "RuleEnabled": false, "KindWording": "domain rule", "KindSortOrder": 4, "TargetName": "Marvin is a Person", "TargetSubjectLabel": "Marvin", "TargetPropertyLabel": "is a", "TargetObjectText": "Person", "TargetIsConclusion": null, "TargetSubjectNodeKey": "Marvin", "TargetObjectNodeKey": "Person", "TargetFirstFiredOrderKey": 0.0, "FirstWords": "Marvin attends Kyle", "SecondWords": null, "FirstIsInEffect": false, "FirstProperty": "attends", "FirstPropertyDomainClass": "Person", "FirstPropertyRangeClass": "School", "FirstSortOrder": 100214, "SecondIsInEffect": null, "FirstHoldsAfterRound1": null, "SecondHoldsAfterRound1": null, "FirstHoldsAfterRound2": null, "SecondHoldsAfterRound2": null, "FirstHoldsAfterRound3": null, "SecondHoldsAfterRound3": null, "FirstHoldsAfterRound4": null, "SecondHoldsAfterRound4": null, "FirstHoldsAfterRound5": null, "SecondHoldsAfterRound5": null, "FirstHolds": null, "SecondHolds": null, "TargetHolds": null, "TargetProperty": "isA", "FirstSnapPosition": 0.0, "SecondSnapPosition": null, "FiredInRound1Unit": 0, "FiredInRound2Unit": 0, "FiredInRound3Unit": 0, "FiredInRound4Unit": 0, "FiredInRound5Unit": 0, "FiredInRound6Unit": 0, "RoundOneSingleFiredUnit": 0, "RoundOneOrderKey": 1002144.0, "PendingUnit": 0, "FiredUnit": 0, "Round": 0, "OrderKey": 40000000.0, "IsChosen": false, "ChosenUnit": 0, "CardText": null, "Name": "domain:Marvin|attends|Kyle>Marvin|isA|Person"},
-      {"FiringId": "range:Marvin|attends|Kyle>Kyle|isA|School", "Kind": "range", "Rule": "domain", "Target": "Kyle|isA|School", "First": "Marvin|attends|Kyle", "Second": null, "RuleEnabled": false, "KindWording": "range rule", "KindSortOrder": 5, "TargetName": "Kyle is a School", "TargetSubjectLabel": "Kyle", "TargetPropertyLabel": "is a", "TargetObjectText": "School", "TargetIsConclusion": null, "TargetSubjectNodeKey": "Kyle", "TargetObjectNodeKey": "School", "TargetFirstFiredOrderKey": 0.0, "FirstWords": "Marvin attends Kyle", "SecondWords": null, "FirstIsInEffect": false, "FirstProperty": "attends", "FirstPropertyDomainClass": "Person", "FirstPropertyRangeClass": "School", "FirstSortOrder": 100214, "SecondIsInEffect": null, "FirstHoldsAfterRound1": null, "SecondHoldsAfterRound1": null, "FirstHoldsAfterRound2": null, "SecondHoldsAfterRound2": null, "FirstHoldsAfterRound3": null, "SecondHoldsAfterRound3": null, "FirstHoldsAfterRound4": null, "SecondHoldsAfterRound4": null, "FirstHoldsAfterRound5": null, "SecondHoldsAfterRound5": null, "FirstHolds": null, "SecondHolds": null, "TargetHolds": null, "TargetProperty": "isA", "FirstSnapPosition": 0.0, "SecondSnapPosition": null, "FiredInRound1Unit": 0, "FiredInRound2Unit": 0, "FiredInRound3Unit": 0, "FiredInRound4Unit": 0, "FiredInRound5Unit": 0, "FiredInRound6Unit": 0, "RoundOneSingleFiredUnit": 0, "RoundOneOrderKey": 1002145.0, "PendingUnit": 0, "FiredUnit": 0, "Round": 0, "OrderKey": 50000000.0, "IsChosen": false, "ChosenUnit": 0, "CardText": null, "Name": "range:Marvin|attends|Kyle>Kyle|isA|School"},
-      {"FiringId": "domain:Marvin|attends|SouthParkElementary>Marvin|isA|Person", "Kind": "domain", "Rule": "domain", "Target": "Marvin|isA|Person", "First": "Marvin|attends|SouthParkElementary", "Second": null, "RuleEnabled": false, "KindWording": "domain rule", "KindSortOrder": 4, "TargetName": "Marvin is a Person", "TargetSubjectLabel": "Marvin", "TargetPropertyLabel": "is a", "TargetObjectText": "Person", "TargetIsConclusion": null, "TargetSubjectNodeKey": "Marvin", "TargetObjectNodeKey": "Person", "TargetFirstFiredOrderKey": 0.0, "FirstWords": "Marvin attends South Park Elementary", "SecondWords": null, "FirstIsInEffect": false, "FirstProperty": "attends", "FirstPropertyDomainClass": "Person", "FirstPropertyRangeClass": "School", "FirstSortOrder": 100215, "SecondIsInEffect": null, "FirstHoldsAfterRound1": null, "SecondHoldsAfterRound1": null, "FirstHoldsAfterRound2": null, "SecondHoldsAfterRound2": null, "FirstHoldsAfterRound3": null, "SecondHoldsAfterRound3": null, "FirstHoldsAfterRound4": null, "SecondHoldsAfterRound4": null, "FirstHoldsAfterRound5": null, "SecondHoldsAfterRound5": null, "FirstHolds": null, "SecondHolds": null, "TargetHolds": null, "TargetProperty": "isA", "FirstSnapPosition": 0.0, "SecondSnapPosition": null, "FiredInRound1Unit": 0, "FiredInRound2Unit": 0, "FiredInRound3Unit": 0, "FiredInRound4Unit": 0, "FiredInRound5Unit": 0, "FiredInRound6Unit": 0, "RoundOneSingleFiredUnit": 0, "RoundOneOrderKey": 1002154.0, "PendingUnit": 0, "FiredUnit": 0, "Round": 0, "OrderKey": 40000000.0, "IsChosen": false, "ChosenUnit": 0, "CardText": null, "Name": "domain:Marvin|attends|SouthParkElementary>Marvin|isA|Person"},
-      {"FiringId": "range:Marvin|attends|SouthParkElementary>SouthParkElementary|isA|School", "Kind": "range", "Rule": "domain", "Target": "SouthParkElementary|isA|School", "First": "Marvin|attends|SouthParkElementary", "Second": null, "RuleEnabled": false, "KindWording": "range rule", "KindSortOrder": 5, "TargetName": "South Park Elementary is a School", "TargetSubjectLabel": "South Park Elementary", "TargetPropertyLabel": "is a", "TargetObjectText": "School", "TargetIsConclusion": null, "TargetSubjectNodeKey": "SouthParkElementary", "TargetObjectNodeKey": "School", "TargetFirstFiredOrderKey": 0.0, "FirstWords": "Marvin attends South Park Elementary", "SecondWords": null, "FirstIsInEffect": false, "FirstProperty": "attends", "FirstPropertyDomainClass": "Person", "FirstPropertyRangeClass": "School", "FirstSortOrder": 100215, "SecondIsInEffect": null, "FirstHoldsAfterRound1": null, "SecondHoldsAfterRound1": null, "FirstHoldsAfterRound2": null, "SecondHoldsAfterRound2": null, "FirstHoldsAfterRound3": null, "SecondHoldsAfterRound3": null, "FirstHoldsAfterRound4": null, "SecondHoldsAfterRound4": null, "FirstHoldsAfterRound5": null, "SecondHoldsAfterRound5": null, "FirstHolds": null, "SecondHolds": null, "TargetHolds": null, "TargetProperty": "isA", "FirstSnapPosition": 0.0, "SecondSnapPosition": null, "FiredInRound1Unit": 0, "FiredInRound2Unit": 0, "FiredInRound3Unit": 0, "FiredInRound4Unit": 0, "FiredInRound5Unit": 0, "FiredInRound6Unit": 0, "RoundOneSingleFiredUnit": 0, "RoundOneOrderKey": 1002155.0, "PendingUnit": 0, "FiredUnit": 0, "Round": 0, "OrderKey": 50000000.0, "IsChosen": false, "ChosenUnit": 0, "CardText": null, "Name": "range:Marvin|attends|SouthParkElementary>SouthParkElementary|isA|School"},
-      {"FiringId": "domain:Randy|attends|Marvin>Randy|isA|Person", "Kind": "domain", "Rule": "domain", "Target": "Randy|isA|Person", "First": "Randy|attends|Marvin", "Second": null, "RuleEnabled": false, "KindWording": "domain rule", "KindSortOrder": 4, "TargetName": "Randy is a Person", "TargetSubjectLabel": "Randy", "TargetPropertyLabel": "is a", "TargetObjectText": "Person", "TargetIsConclusion": null, "TargetSubjectNodeKey": "Randy", "TargetObjectNodeKey": "Person", "TargetFirstFiredOrderKey": 0.0, "FirstWords": "Randy attends Marvin", "SecondWords": null, "FirstIsInEffect": false, "FirstProperty": "attends", "FirstPropertyDomainClass": "Person", "FirstPropertyRangeClass": "School", "FirstSortOrder": 100216, "SecondIsInEffect": null, "FirstHoldsAfterRound1": null, "SecondHoldsAfterRound1": null, "FirstHoldsAfterRound2": null, "SecondHoldsAfterRound2": null, "FirstHoldsAfterRound3": null, "SecondHoldsAfterRound3": null, "FirstHoldsAfterRound4": null, "SecondHoldsAfterRound4": null, "FirstHoldsAfterRound5": null, "SecondHoldsAfterRound5": null, "FirstHolds": null, "SecondHolds": null, "TargetHolds": null, "TargetProperty": "isA", "FirstSnapPosition": 0.0, "SecondSnapPosition": null, "FiredInRound1Unit": 0, "FiredInRound2Unit": 0, "FiredInRound3Unit": 0, "FiredInRound4Unit": 0, "FiredInRound5Unit": 0, "FiredInRound6Unit": 0, "RoundOneSingleFiredUnit": 0, "RoundOneOrderKey": 1002164.0, "PendingUnit": 0, "FiredUnit": 0, "Round": 0, "OrderKey": 40000000.0, "IsChosen": false, "ChosenUnit": 0, "CardText": null, "Name": "domain:Randy|attends|Marvin>Randy|isA|Person"},
-      {"FiringId": "range:Randy|attends|Marvin>Marvin|isA|School", "Kind": "range", "Rule": "domain", "Target": "Marvin|isA|School", "First": "Randy|attends|Marvin", "Second": null, "RuleEnabled": false, "KindWording": "range rule", "KindSortOrder": 5, "TargetName": "Marvin is a School", "TargetSubjectLabel": "Marvin", "TargetPropertyLabel": "is a", "TargetObjectText": "School", "TargetIsConclusion": null, "TargetSubjectNodeKey": "Marvin", "TargetObjectNodeKey": "School", "TargetFirstFiredOrderKey": 0.0, "FirstWords": "Randy attends Marvin", "SecondWords": null, "FirstIsInEffect": false, "FirstProperty": "attends", "FirstPropertyDomainClass": "Person", "FirstPropertyRangeClass": "School", "FirstSortOrder": 100216, "SecondIsInEffect": null, "FirstHoldsAfterRound1": null, "SecondHoldsAfterRound1": null, "FirstHoldsAfterRound2": null, "SecondHoldsAfterRound2": null, "FirstHoldsAfterRound3": null, "SecondHoldsAfterRound3": null, "FirstHoldsAfterRound4": null, "SecondHoldsAfterRound4": null, "FirstHoldsAfterRound5": null, "SecondHoldsAfterRound5": null, "FirstHolds": null, "SecondHolds": null, "TargetHolds": null, "TargetProperty": "isA", "FirstSnapPosition": 0.0, "SecondSnapPosition": null, "FiredInRound1Unit": 0, "FiredInRound2Unit": 0, "FiredInRound3Unit": 0, "FiredInRound4Unit": 0, "FiredInRound5Unit": 0, "FiredInRound6Unit": 0, "RoundOneSingleFiredUnit": 0, "RoundOneOrderKey": 1002165.0, "PendingUnit": 0, "FiredUnit": 0, "Round": 0, "OrderKey": 50000000.0, "IsChosen": false, "ChosenUnit": 0, "CardText": null, "Name": "range:Randy|attends|Marvin>Marvin|isA|School"},
-      {"FiringId": "domain:Randy|attends|Sharon>Randy|isA|Person", "Kind": "domain", "Rule": "domain", "Target": "Randy|isA|Person", "First": "Randy|attends|Sharon", "Second": null, "RuleEnabled": false, "KindWording": "domain rule", "KindSortOrder": 4, "TargetName": "Randy is a Person", "TargetSubjectLabel": "Randy", "TargetPropertyLabel": "is a", "TargetObjectText": "Person", "TargetIsConclusion": null, "TargetSubjectNodeKey": "Randy", "TargetObjectNodeKey": "Person", "TargetFirstFiredOrderKey": 0.0, "FirstWords": "Randy attends Sharon", "SecondWords": null, "FirstIsInEffect": false, "FirstProperty": "attends", "FirstPropertyDomainClass": "Person", "FirstPropertyRangeClass": "School", "FirstSortOrder": 100217, "SecondIsInEffect": null, "FirstHoldsAfterRound1": null, "SecondHoldsAfterRound1": null, "FirstHoldsAfterRound2": null, "SecondHoldsAfterRound2": null, "FirstHoldsAfterRound3": null, "SecondHoldsAfterRound3": null, "FirstHoldsAfterRound4": null, "SecondHoldsAfterRound4": null, "FirstHoldsAfterRound5": null, "SecondHoldsAfterRound5": null, "FirstHolds": null, "SecondHolds": null, "TargetHolds": null, "TargetProperty": "isA", "FirstSnapPosition": 0.0, "SecondSnapPosition": null, "FiredInRound1Unit": 0, "FiredInRound2Unit": 0, "FiredInRound3Unit": 0, "FiredInRound4Unit": 0, "FiredInRound5Unit": 0, "FiredInRound6Unit": 0, "RoundOneSingleFiredUnit": 0, "RoundOneOrderKey": 1002174.0, "PendingUnit": 0, "FiredUnit": 0, "Round": 0, "OrderKey": 40000000.0, "IsChosen": false, "ChosenUnit": 0, "CardText": null, "Name": "domain:Randy|attends|Sharon>Randy|isA|Person"},
-      {"FiringId": "range:Randy|attends|Sharon>Sharon|isA|School", "Kind": "range", "Rule": "domain", "Target": "Sharon|isA|School", "First": "Randy|attends|Sharon", "Second": null, "RuleEnabled": false, "KindWording": "range rule", "KindSortOrder": 5, "TargetName": "Sharon is a School", "TargetSubjectLabel": "Sharon", "TargetPropertyLabel": "is a", "TargetObjectText": "School", "TargetIsConclusion": null, "TargetSubjectNodeKey": "Sharon", "TargetObjectNodeKey": "School", "TargetFirstFiredOrderKey": 0.0, "FirstWords": "Randy attends Sharon", "SecondWords": null, "FirstIsInEffect": false, "FirstProperty": "attends", "FirstPropertyDomainClass": "Person", "FirstPropertyRangeClass": "School", "FirstSortOrder": 100217, "SecondIsInEffect": null, "FirstHoldsAfterRound1": null, "SecondHoldsAfterRound1": null, "FirstHoldsAfterRound2": null, "SecondHoldsAfterRound2": null, "FirstHoldsAfterRound3": null, "SecondHoldsAfterRound3": null, "FirstHoldsAfterRound4": null, "SecondHoldsAfterRound4": null, "FirstHoldsAfterRound5": null, "SecondHoldsAfterRound5": null, "FirstHolds": null, "SecondHolds": null, "TargetHolds": null, "TargetProperty": "isA", "FirstSnapPosition": 0.0, "SecondSnapPosition": null, "FiredInRound1Unit": 0, "FiredInRound2Unit": 0, "FiredInRound3Unit": 0, "FiredInRound4Unit": 0, "FiredInRound5Unit": 0, "FiredInRound6Unit": 0, "RoundOneSingleFiredUnit": 0, "RoundOneOrderKey": 1002175.0, "PendingUnit": 0, "FiredUnit": 0, "Round": 0, "OrderKey": 50000000.0, "IsChosen": false, "ChosenUnit": 0, "CardText": null, "Name": "range:Randy|attends|Sharon>Sharon|isA|School"},
-      {"FiringId": "domain:Randy|attends|Stan>Randy|isA|Person", "Kind": "domain", "Rule": "domain", "Target": "Randy|isA|Person", "First": "Randy|attends|Stan", "Second": null, "RuleEnabled": false, "KindWording": "domain rule", "KindSortOrder": 4, "TargetName": "Randy is a Person", "TargetSubjectLabel": "Randy", "TargetPropertyLabel": "is a", "TargetObjectText": "Person", "TargetIsConclusion": null, "TargetSubjectNodeKey": "Randy", "TargetObjectNodeKey": "Person", "TargetFirstFiredOrderKey": 0.0, "FirstWords": "Randy attends Stan", "SecondWords": null, "FirstIsInEffect": false, "FirstProperty": "attends", "FirstPropertyDomainClass": "Person", "FirstPropertyRangeClass": "School", "FirstSortOrder": 100218, "SecondIsInEffect": null, "FirstHoldsAfterRound1": null, "SecondHoldsAfterRound1": null, "FirstHoldsAfterRound2": null, "SecondHoldsAfterRound2": null, "FirstHoldsAfterRound3": null, "SecondHoldsAfterRound3": null, "FirstHoldsAfterRound4": null, "SecondHoldsAfterRound4": null, "FirstHoldsAfterRound5": null, "SecondHoldsAfterRound5": null, "FirstHolds": null, "SecondHolds": null, "TargetHolds": null, "TargetProperty": "isA", "FirstSnapPosition": 0.0, "SecondSnapPosition": null, "FiredInRound1Unit": 0, "FiredInRound2Unit": 0, "FiredInRound3Unit": 0, "FiredInRound4Unit": 0, "FiredInRound5Unit": 0, "FiredInRound6Unit": 0, "RoundOneSingleFiredUnit": 0, "RoundOneOrderKey": 1002184.0, "PendingUnit": 0, "FiredUnit": 0, "Round": 0, "OrderKey": 40000000.0, "IsChosen": false, "ChosenUnit": 0, "CardText": null, "Name": "domain:Randy|attends|Stan>Randy|isA|Person"},
-      {"FiringId": "range:Randy|attends|Stan>Stan|isA|School", "Kind": "range", "Rule": "domain", "Target": "Stan|isA|School", "First": "Randy|attends|Stan", "Second": null, "RuleEnabled": false, "KindWording": "range rule", "KindSortOrder": 5, "TargetName": "Stan is a School", "TargetSubjectLabel": "Stan", "TargetPropertyLabel": "is a", "TargetObjectText": "School", "TargetIsConclusion": null, "TargetSubjectNodeKey": "Stan", "TargetObjectNodeKey": "School", "TargetFirstFiredOrderKey": 0.0, "FirstWords": "Randy attends Stan", "SecondWords": null, "FirstIsInEffect": false, "FirstProperty": "attends", "FirstPropertyDomainClass": "Person", "FirstPropertyRangeClass": "School", "FirstSortOrder": 100218, "SecondIsInEffect": null, "FirstHoldsAfterRound1": null, "SecondHoldsAfterRound1": null, "FirstHoldsAfterRound2": null, "SecondHoldsAfterRound2": null, "FirstHoldsAfterRound3": null, "SecondHoldsAfterRound3": null, "FirstHoldsAfterRound4": null, "SecondHoldsAfterRound4": null, "FirstHoldsAfterRound5": null, "SecondHoldsAfterRound5": null, "FirstHolds": null, "SecondHolds": null, "TargetHolds": null, "TargetProperty": "isA", "FirstSnapPosition": 0.0, "SecondSnapPosition": null, "FiredInRound1Unit": 0, "FiredInRound2Unit": 0, "FiredInRound3Unit": 0, "FiredInRound4Unit": 0, "FiredInRound5Unit": 0, "FiredInRound6Unit": 0, "RoundOneSingleFiredUnit": 0, "RoundOneOrderKey": 1002185.0, "PendingUnit": 0, "FiredUnit": 0, "Round": 0, "OrderKey": 50000000.0, "IsChosen": false, "ChosenUnit": 0, "CardText": null, "Name": "range:Randy|attends|Stan>Stan|isA|School"},
-      {"FiringId": "domain:Randy|attends|Shelly>Randy|isA|Person", "Kind": "domain", "Rule": "domain", "Target": "Randy|isA|Person", "First": "Randy|attends|Shelly", "Second": null, "RuleEnabled": false, "KindWording": "domain rule", "KindSortOrder": 4, "TargetName": "Randy is a Person", "TargetSubjectLabel": "Randy", "TargetPropertyLabel": "is a", "TargetObjectText": "Person", "TargetIsConclusion": null, "TargetSubjectNodeKey": "Randy", "TargetObjectNodeKey": "Person", "TargetFirstFiredOrderKey": 0.0, "FirstWords": "Randy attends Shelly", "SecondWords": null, "FirstIsInEffect": false, "FirstProperty": "attends", "FirstPropertyDomainClass": "Person", "FirstPropertyRangeClass": "School", "FirstSortOrder": 100219, "SecondIsInEffect": null, "FirstHoldsAfterRound1": null, "SecondHoldsAfterRound1": null, "FirstHoldsAfterRound2": null, "SecondHoldsAfterRound2": null, "FirstHoldsAfterRound3": null, "SecondHoldsAfterRound3": null, "FirstHoldsAfterRound4": null, "SecondHoldsAfterRound4": null, "FirstHoldsAfterRound5": null, "SecondHoldsAfterRound5": null, "FirstHolds": null, "SecondHolds": null, "TargetHolds": null, "TargetProperty": "isA", "FirstSnapPosition": 0.0, "SecondSnapPosition": null, "FiredInRound1Unit": 0, "FiredInRound2Unit": 0, "FiredInRound3Unit": 0, "FiredInRound4Unit": 0, "FiredInRound5Unit": 0, "FiredInRound6Unit": 0, "RoundOneSingleFiredUnit": 0, "RoundOneOrderKey": 1002194.0, "PendingUnit": 0, "FiredUnit": 0, "Round": 0, "OrderKey": 40000000.0, "IsChosen": false, "ChosenUnit": 0, "CardText": null, "Name": "domain:Randy|attends|Shelly>Randy|isA|Person"},
-      {"FiringId": "range:Randy|attends|Shelly>Shelly|isA|School", "Kind": "range", "Rule": "domain", "Target": "Shelly|isA|School", "First": "Randy|attends|Shelly", "Second": null, "RuleEnabled": false, "KindWording": "range rule", "KindSortOrder": 5, "TargetName": "Shelly is a School", "TargetSubjectLabel": "Shelly", "TargetPropertyLabel": "is a", "TargetObjectText": "School", "TargetIsConclusion": null, "TargetSubjectNodeKey": "Shelly", "TargetObjectNodeKey": "School", "TargetFirstFiredOrderKey": 0.0, "FirstWords": "Randy attends Shelly", "SecondWords": null, "FirstIsInEffect": false, "FirstProperty": "attends", "FirstPropertyDomainClass": "Person", "FirstPropertyRangeClass": "School", "FirstSortOrder": 100219, "SecondIsInEffect": null, "FirstHoldsAfterRound1": null, "SecondHoldsAfterRound1": null, "FirstHoldsAfterRound2": null, "SecondHoldsAfterRound2": null, "FirstHoldsAfterRound3": null, "SecondHoldsAfterRound3": null, "FirstHoldsAfterRound4": null, "SecondHoldsAfterRound4": null, "FirstHoldsAfterRound5": null, "SecondHoldsAfterRound5": null, "FirstHolds": null, "SecondHolds": null, "TargetHolds": null, "TargetProperty": "isA", "FirstSnapPosition": 0.0, "SecondSnapPosition": null, "FiredInRound1Unit": 0, "FiredInRound2Unit": 0, "FiredInRound3Unit": 0, "FiredInRound4Unit": 0, "FiredInRound5Unit": 0, "FiredInRound6Unit": 0, "RoundOneSingleFiredUnit": 0, "RoundOneOrderKey": 1002195.0, "PendingUnit": 0, "FiredUnit": 0, "Round": 0, "OrderKey": 50000000.0, "IsChosen": false, "ChosenUnit": 0, "CardText": null, "Name": "range:Randy|attends|Shelly>Shelly|isA|School"},
-      {"FiringId": "domain:Randy|attends|Kyle>Randy|isA|Person", "Kind": "domain", "Rule": "domain", "Target": "Randy|isA|Person", "First": "Randy|attends|Kyle", "Second": null, "RuleEnabled": false, "KindWording": "domain rule", "KindSortOrder": 4, "TargetName": "Randy is a Person", "TargetSubjectLabel": "Randy", "TargetPropertyLabel": "is a", "TargetObjectText": "Person", "TargetIsConclusion": null, "TargetSubjectNodeKey": "Randy", "TargetObjectNodeKey": "Person", "TargetFirstFiredOrderKey": 0.0, "FirstWords": "Randy attends Kyle", "SecondWords": null, "FirstIsInEffect": false, "FirstProperty": "attends", "FirstPropertyDomainClass": "Person", "FirstPropertyRangeClass": "School", "FirstSortOrder": 100220, "SecondIsInEffect": null, "FirstHoldsAfterRound1": null, "SecondHoldsAfterRound1": null, "FirstHoldsAfterRound2": null, "SecondHoldsAfterRound2": null, "FirstHoldsAfterRound3": null, "SecondHoldsAfterRound3": null, "FirstHoldsAfterRound4": null, "SecondHoldsAfterRound4": null, "FirstHoldsAfterRound5": null, "SecondHoldsAfterRound5": null, "FirstHolds": null, "SecondHolds": null, "TargetHolds": null, "TargetProperty": "isA", "FirstSnapPosition": 0.0, "SecondSnapPosition": null, "FiredInRound1Unit": 0, "FiredInRound2Unit": 0, "FiredInRound3Unit": 0, "FiredInRound4Unit": 0, "FiredInRound5Unit": 0, "FiredInRound6Unit": 0, "RoundOneSingleFiredUnit": 0, "RoundOneOrderKey": 1002204.0, "PendingUnit": 0, "FiredUnit": 0, "Round": 0, "OrderKey": 40000000.0, "IsChosen": false, "ChosenUnit": 0, "CardText": null, "Name": "domain:Randy|attends|Kyle>Randy|isA|Person"},
-      {"FiringId": "range:Randy|attends|Kyle>Kyle|isA|School", "Kind": "range", "Rule": "domain", "Target": "Kyle|isA|School", "First": "Randy|attends|Kyle", "Second": null, "RuleEnabled": false, "KindWording": "range rule", "KindSortOrder": 5, "TargetName": "Kyle is a School", "TargetSubjectLabel": "Kyle", "TargetPropertyLabel": "is a", "TargetObjectText": "School", "TargetIsConclusion": null, "TargetSubjectNodeKey": "Kyle", "TargetObjectNodeKey": "School", "TargetFirstFiredOrderKey": 0.0, "FirstWords": "Randy attends Kyle", "SecondWords": null, "FirstIsInEffect": false, "FirstProperty": "attends", "FirstPropertyDomainClass": "Person", "FirstPropertyRangeClass": "School", "FirstSortOrder": 100220, "SecondIsInEffect": null, "FirstHoldsAfterRound1": null, "SecondHoldsAfterRound1": null, "FirstHoldsAfterRound2": null, "SecondHoldsAfterRound2": null, "FirstHoldsAfterRound3": null, "SecondHoldsAfterRound3": null, "FirstHoldsAfterRound4": null, "SecondHoldsAfterRound4": null, "FirstHoldsAfterRound5": null, "SecondHoldsAfterRound5": null, "FirstHolds": null, "SecondHolds": null, "TargetHolds": null, "TargetProperty": "isA", "FirstSnapPosition": 0.0, "SecondSnapPosition": null, "FiredInRound1Unit": 0, "FiredInRound2Unit": 0, "FiredInRound3Unit": 0, "FiredInRound4Unit": 0, "FiredInRound5Unit": 0, "FiredInRound6Unit": 0, "RoundOneSingleFiredUnit": 0, "RoundOneOrderKey": 1002205.0, "PendingUnit": 0, "FiredUnit": 0, "Round": 0, "OrderKey": 50000000.0, "IsChosen": false, "ChosenUnit": 0, "CardText": null, "Name": "range:Randy|attends|Kyle>Kyle|isA|School"},
-      {"FiringId": "domain:Randy|attends|SouthParkElementary>Randy|isA|Person", "Kind": "domain", "Rule": "domain", "Target": "Randy|isA|Person", "First": "Randy|attends|SouthParkElementary", "Second": null, "RuleEnabled": false, "KindWording": "domain rule", "KindSortOrder": 4, "TargetName": "Randy is a Person", "TargetSubjectLabel": "Randy", "TargetPropertyLabel": "is a", "TargetObjectText": "Person", "TargetIsConclusion": null, "TargetSubjectNodeKey": "Randy", "TargetObjectNodeKey": "Person", "TargetFirstFiredOrderKey": 0.0, "FirstWords": "Randy attends South Park Elementary", "SecondWords": null, "FirstIsInEffect": false, "FirstProperty": "attends", "FirstPropertyDomainClass": "Person", "FirstPropertyRangeClass": "School", "FirstSortOrder": 100221, "SecondIsInEffect": null, "FirstHoldsAfterRound1": null, "SecondHoldsAfterRound1": null, "FirstHoldsAfterRound2": null, "SecondHoldsAfterRound2": null, "FirstHoldsAfterRound3": null, "SecondHoldsAfterRound3": null, "FirstHoldsAfterRound4": null, "SecondHoldsAfterRound4": null, "FirstHoldsAfterRound5": null, "SecondHoldsAfterRound5": null, "FirstHolds": null, "SecondHolds": null, "TargetHolds": null, "TargetProperty": "isA", "FirstSnapPosition": 0.0, "SecondSnapPosition": null, "FiredInRound1Unit": 0, "FiredInRound2Unit": 0, "FiredInRound3Unit": 0, "FiredInRound4Unit": 0, "FiredInRound5Unit": 0, "FiredInRound6Unit": 0, "RoundOneSingleFiredUnit": 0, "RoundOneOrderKey": 1002214.0, "PendingUnit": 0, "FiredUnit": 0, "Round": 0, "OrderKey": 40000000.0, "IsChosen": false, "ChosenUnit": 0, "CardText": null, "Name": "domain:Randy|attends|SouthParkElementary>Randy|isA|Person"},
-      {"FiringId": "range:Randy|attends|SouthParkElementary>SouthParkElementary|isA|School", "Kind": "range", "Rule": "domain", "Target": "SouthParkElementary|isA|School", "First": "Randy|attends|SouthParkElementary", "Second": null, "RuleEnabled": false, "KindWording": "range rule", "KindSortOrder": 5, "TargetName": "South Park Elementary is a School", "TargetSubjectLabel": "South Park Elementary", "TargetPropertyLabel": "is a", "TargetObjectText": "School", "TargetIsConclusion": null, "TargetSubjectNodeKey": "SouthParkElementary", "TargetObjectNodeKey": "School", "TargetFirstFiredOrderKey": 0.0, "FirstWords": "Randy attends South Park Elementary", "SecondWords": null, "FirstIsInEffect": false, "FirstProperty": "attends", "FirstPropertyDomainClass": "Person", "FirstPropertyRangeClass": "School", "FirstSortOrder": 100221, "SecondIsInEffect": null, "FirstHoldsAfterRound1": null, "SecondHoldsAfterRound1": null, "FirstHoldsAfterRound2": null, "SecondHoldsAfterRound2": null, "FirstHoldsAfterRound3": null, "SecondHoldsAfterRound3": null, "FirstHoldsAfterRound4": null, "SecondHoldsAfterRound4": null, "FirstHoldsAfterRound5": null, "SecondHoldsAfterRound5": null, "FirstHolds": null, "SecondHolds": null, "TargetHolds": null, "TargetProperty": "isA", "FirstSnapPosition": 0.0, "SecondSnapPosition": null, "FiredInRound1Unit": 0, "FiredInRound2Unit": 0, "FiredInRound3Unit": 0, "FiredInRound4Unit": 0, "FiredInRound5Unit": 0, "FiredInRound6Unit": 0, "RoundOneSingleFiredUnit": 0, "RoundOneOrderKey": 1002215.0, "PendingUnit": 0, "FiredUnit": 0, "Round": 0, "OrderKey": 50000000.0, "IsChosen": false, "ChosenUnit": 0, "CardText": null, "Name": "range:Randy|attends|SouthParkElementary>SouthParkElementary|isA|School"},
-      {"FiringId": "domain:Sharon|attends|Marvin>Sharon|isA|Person", "Kind": "domain", "Rule": "domain", "Target": "Sharon|isA|Person", "First": "Sharon|attends|Marvin", "Second": null, "RuleEnabled": false, "KindWording": "domain rule", "KindSortOrder": 4, "TargetName": "Sharon is a Person", "TargetSubjectLabel": "Sharon", "TargetPropertyLabel": "is a", "TargetObjectText": "Person", "TargetIsConclusion": null, "TargetSubjectNodeKey": "Sharon", "TargetObjectNodeKey": "Person", "TargetFirstFiredOrderKey": 0.0, "FirstWords": "Sharon attends Marvin", "SecondWords": null, "FirstIsInEffect": false, "FirstProperty": "attends", "FirstPropertyDomainClass": "Person", "FirstPropertyRangeClass": "School", "FirstSortOrder": 100222, "SecondIsInEffect": null, "FirstHoldsAfterRound1": null, "SecondHoldsAfterRound1": null, "FirstHoldsAfterRound2": null, "SecondHoldsAfterRound2": null, "FirstHoldsAfterRound3": null, "SecondHoldsAfterRound3": null, "FirstHoldsAfterRound4": null, "SecondHoldsAfterRound4": null, "FirstHoldsAfterRound5": null, "SecondHoldsAfterRound5": null, "FirstHolds": null, "SecondHolds": null, "TargetHolds": null, "TargetProperty": "isA", "FirstSnapPosition": 0.0, "SecondSnapPosition": null, "FiredInRound1Unit": 0, "FiredInRound2Unit": 0, "FiredInRound3Unit": 0, "FiredInRound4Unit": 0, "FiredInRound5Unit": 0, "FiredInRound6Unit": 0, "RoundOneSingleFiredUnit": 0, "RoundOneOrderKey": 1002224.0, "PendingUnit": 0, "FiredUnit": 0, "Round": 0, "OrderKey": 40000000.0, "IsChosen": false, "ChosenUnit": 0, "CardText": null, "Name": "domain:Sharon|attends|Marvin>Sharon|isA|Person"},
-      {"FiringId": "range:Sharon|attends|Marvin>Marvin|isA|School", "Kind": "range", "Rule": "domain", "Target": "Marvin|isA|School", "First": "Sharon|attends|Marvin", "Second": null, "RuleEnabled": false, "KindWording": "range rule", "KindSortOrder": 5, "TargetName": "Marvin is a School", "TargetSubjectLabel": "Marvin", "TargetPropertyLabel": "is a", "TargetObjectText": "School", "TargetIsConclusion": null, "TargetSubjectNodeKey": "Marvin", "TargetObjectNodeKey": "School", "TargetFirstFiredOrderKey": 0.0, "FirstWords": "Sharon attends Marvin", "SecondWords": null, "FirstIsInEffect": false, "FirstProperty": "attends", "FirstPropertyDomainClass": "Person", "FirstPropertyRangeClass": "School", "FirstSortOrder": 100222, "SecondIsInEffect": null, "FirstHoldsAfterRound1": null, "SecondHoldsAfterRound1": null, "FirstHoldsAfterRound2": null, "SecondHoldsAfterRound2": null, "FirstHoldsAfterRound3": null, "SecondHoldsAfterRound3": null, "FirstHoldsAfterRound4": null, "SecondHoldsAfterRound4": null, "FirstHoldsAfterRound5": null, "SecondHoldsAfterRound5": null, "FirstHolds": null, "SecondHolds": null, "TargetHolds": null, "TargetProperty": "isA", "FirstSnapPosition": 0.0, "SecondSnapPosition": null, "FiredInRound1Unit": 0, "FiredInRound2Unit": 0, "FiredInRound3Unit": 0, "FiredInRound4Unit": 0, "FiredInRound5Unit": 0, "FiredInRound6Unit": 0, "RoundOneSingleFiredUnit": 0, "RoundOneOrderKey": 1002225.0, "PendingUnit": 0, "FiredUnit": 0, "Round": 0, "OrderKey": 50000000.0, "IsChosen": false, "ChosenUnit": 0, "CardText": null, "Name": "range:Sharon|attends|Marvin>Marvin|isA|School"},
-      {"FiringId": "domain:Sharon|attends|Randy>Sharon|isA|Person", "Kind": "domain", "Rule": "domain", "Target": "Sharon|isA|Person", "First": "Sharon|attends|Randy", "Second": null, "RuleEnabled": false, "KindWording": "domain rule", "KindSortOrder": 4, "TargetName": "Sharon is a Person", "TargetSubjectLabel": "Sharon", "TargetPropertyLabel": "is a", "TargetObjectText": "Person", "TargetIsConclusion": null, "TargetSubjectNodeKey": "Sharon", "TargetObjectNodeKey": "Person", "TargetFirstFiredOrderKey": 0.0, "FirstWords": "Sharon attends Randy", "SecondWords": null, "FirstIsInEffect": false, "FirstProperty": "attends", "FirstPropertyDomainClass": "Person", "FirstPropertyRangeClass": "School", "FirstSortOrder": 100223, "SecondIsInEffect": null, "FirstHoldsAfterRound1": null, "SecondHoldsAfterRound1": null, "FirstHoldsAfterRound2": null, "SecondHoldsAfterRound2": null, "FirstHoldsAfterRound3": null, "SecondHoldsAfterRound3": null, "FirstHoldsAfterRound4": null, "SecondHoldsAfterRound4": null, "FirstHoldsAfterRound5": null, "SecondHoldsAfterRound5": null, "FirstHolds": null, "SecondHolds": null, "TargetHolds": null, "TargetProperty": "isA", "FirstSnapPosition": 0.0, "SecondSnapPosition": null, "FiredInRound1Unit": 0, "FiredInRound2Unit": 0, "FiredInRound3Unit": 0, "FiredInRound4Unit": 0, "FiredInRound5Unit": 0, "FiredInRound6Unit": 0, "RoundOneSingleFiredUnit": 0, "RoundOneOrderKey": 1002234.0, "PendingUnit": 0, "FiredUnit": 0, "Round": 0, "OrderKey": 40000000.0, "IsChosen": false, "ChosenUnit": 0, "CardText": null, "Name": "domain:Sharon|attends|Randy>Sharon|isA|Person"},
-      {"FiringId": "range:Sharon|attends|Randy>Randy|isA|School", "Kind": "range", "Rule": "domain", "Target": "Randy|isA|School", "First": "Sharon|attends|Randy", "Second": null, "RuleEnabled": false, "KindWording": "range rule", "KindSortOrder": 5, "TargetName": "Randy is a School", "TargetSubjectLabel": "Randy", "TargetPropertyLabel": "is a", "TargetObjectText": "School", "TargetIsConclusion": null, "TargetSubjectNodeKey": "Randy", "TargetObjectNodeKey": "School", "TargetFirstFiredOrderKey": 0.0, "FirstWords": "Sharon attends Randy", "SecondWords": null, "FirstIsInEffect": false, "FirstProperty": "attends", "FirstPropertyDomainClass": "Person", "FirstPropertyRangeClass": "School", "FirstSortOrder": 100223, "SecondIsInEffect": null, "FirstHoldsAfterRound1": null, "SecondHoldsAfterRound1": null, "FirstHoldsAfterRound2": null, "SecondHoldsAfterRound2": null, "FirstHoldsAfterRound3": null, "SecondHoldsAfterRound3": null, "FirstHoldsAfterRound4": null, "SecondHoldsAfterRound4": null, "FirstHoldsAfterRound5": null, "SecondHoldsAfterRound5": null, "FirstHolds": null, "SecondHolds": null, "TargetHolds": null, "TargetProperty": "isA", "FirstSnapPosition": 0.0, "SecondSnapPosition": null, "FiredInRound1Unit": 0, "FiredInRound2Unit": 0, "FiredInRound3Unit": 0, "FiredInRound4Unit": 0, "FiredInRound5Unit": 0, "FiredInRound6Unit": 0, "RoundOneSingleFiredUnit": 0, "RoundOneOrderKey": 1002235.0, "PendingUnit": 0, "FiredUnit": 0, "Round": 0, "OrderKey": 50000000.0, "IsChosen": false, "ChosenUnit": 0, "CardText": null, "Name": "range:Sharon|attends|Randy>Randy|isA|School"},
-      {"FiringId": "domain:Sharon|attends|Stan>Sharon|isA|Person", "Kind": "domain", "Rule": "domain", "Target": "Sharon|isA|Person", "First": "Sharon|attends|Stan", "Second": null, "RuleEnabled": false, "KindWording": "domain rule", "KindSortOrder": 4, "TargetName": "Sharon is a Person", "TargetSubjectLabel": "Sharon", "TargetPropertyLabel": "is a", "TargetObjectText": "Person", "TargetIsConclusion": null, "TargetSubjectNodeKey": "Sharon", "TargetObjectNodeKey": "Person", "TargetFirstFiredOrderKey": 0.0, "FirstWords": "Sharon attends Stan", "SecondWords": null, "FirstIsInEffect": false, "FirstProperty": "attends", "FirstPropertyDomainClass": "Person", "FirstPropertyRangeClass": "School", "FirstSortOrder": 100224, "SecondIsInEffect": null, "FirstHoldsAfterRound1": null, "SecondHoldsAfterRound1": null, "FirstHoldsAfterRound2": null, "SecondHoldsAfterRound2": null, "FirstHoldsAfterRound3": null, "SecondHoldsAfterRound3": null, "FirstHoldsAfterRound4": null, "SecondHoldsAfterRound4": null, "FirstHoldsAfterRound5": null, "SecondHoldsAfterRound5": null, "FirstHolds": null, "SecondHolds": null, "TargetHolds": null, "TargetProperty": "isA", "FirstSnapPosition": 0.0, "SecondSnapPosition": null, "FiredInRound1Unit": 0, "FiredInRound2Unit": 0, "FiredInRound3Unit": 0, "FiredInRound4Unit": 0, "FiredInRound5Unit": 0, "FiredInRound6Unit": 0, "RoundOneSingleFiredUnit": 0, "RoundOneOrderKey": 1002244.0, "PendingUnit": 0, "FiredUnit": 0, "Round": 0, "OrderKey": 40000000.0, "IsChosen": false, "ChosenUnit": 0, "CardText": null, "Name": "domain:Sharon|attends|Stan>Sharon|isA|Person"},
-      {"FiringId": "range:Sharon|attends|Stan>Stan|isA|School", "Kind": "range", "Rule": "domain", "Target": "Stan|isA|School", "First": "Sharon|attends|Stan", "Second": null, "RuleEnabled": false, "KindWording": "range rule", "KindSortOrder": 5, "TargetName": "Stan is a School", "TargetSubjectLabel": "Stan", "TargetPropertyLabel": "is a", "TargetObjectText": "School", "TargetIsConclusion": null, "TargetSubjectNodeKey": "Stan", "TargetObjectNodeKey": "School", "TargetFirstFiredOrderKey": 0.0, "FirstWords": "Sharon attends Stan", "SecondWords": null, "FirstIsInEffect": false, "FirstProperty": "attends", "FirstPropertyDomainClass": "Person", "FirstPropertyRangeClass": "School", "FirstSortOrder": 100224, "SecondIsInEffect": null, "FirstHoldsAfterRound1": null, "SecondHoldsAfterRound1": null, "FirstHoldsAfterRound2": null, "SecondHoldsAfterRound2": null, "FirstHoldsAfterRound3": null, "SecondHoldsAfterRound3": null, "FirstHoldsAfterRound4": null, "SecondHoldsAfterRound4": null, "FirstHoldsAfterRound5": null, "SecondHoldsAfterRound5": null, "FirstHolds": null, "SecondHolds": null, "TargetHolds": null, "TargetProperty": "isA", "FirstSnapPosition": 0.0, "SecondSnapPosition": null, "FiredInRound1Unit": 0, "FiredInRound2Unit": 0, "FiredInRound3Unit": 0, "FiredInRound4Unit": 0, "FiredInRound5Unit": 0, "FiredInRound6Unit": 0, "RoundOneSingleFiredUnit": 0, "RoundOneOrderKey": 1002245.0, "PendingUnit": 0, "FiredUnit": 0, "Round": 0, "OrderKey": 50000000.0, "IsChosen": false, "ChosenUnit": 0, "CardText": null, "Name": "range:Sharon|attends|Stan>Stan|isA|School"},
-      {"FiringId": "domain:Sharon|attends|Shelly>Sharon|isA|Person", "Kind": "domain", "Rule": "domain", "Target": "Sharon|isA|Person", "First": "Sharon|attends|Shelly", "Second": null, "RuleEnabled": false, "KindWording": "domain rule", "KindSortOrder": 4, "TargetName": "Sharon is a Person", "TargetSubjectLabel": "Sharon", "TargetPropertyLabel": "is a", "TargetObjectText": "Person", "TargetIsConclusion": null, "TargetSubjectNodeKey": "Sharon", "TargetObjectNodeKey": "Person", "TargetFirstFiredOrderKey": 0.0, "FirstWords": "Sharon attends Shelly", "SecondWords": null, "FirstIsInEffect": false, "FirstProperty": "attends", "FirstPropertyDomainClass": "Person", "FirstPropertyRangeClass": "School", "FirstSortOrder": 100225, "SecondIsInEffect": null, "FirstHoldsAfterRound1": null, "SecondHoldsAfterRound1": null, "FirstHoldsAfterRound2": null, "SecondHoldsAfterRound2": null, "FirstHoldsAfterRound3": null, "SecondHoldsAfterRound3": null, "FirstHoldsAfterRound4": null, "SecondHoldsAfterRound4": null, "FirstHoldsAfterRound5": null, "SecondHoldsAfterRound5": null, "FirstHolds": null, "SecondHolds": null, "TargetHolds": null, "TargetProperty": "isA", "FirstSnapPosition": 0.0, "SecondSnapPosition": null, "FiredInRound1Unit": 0, "FiredInRound2Unit": 0, "FiredInRound3Unit": 0, "FiredInRound4Unit": 0, "FiredInRound5Unit": 0, "FiredInRound6Unit": 0, "RoundOneSingleFiredUnit": 0, "RoundOneOrderKey": 1002254.0, "PendingUnit": 0, "FiredUnit": 0, "Round": 0, "OrderKey": 40000000.0, "IsChosen": false, "ChosenUnit": 0, "CardText": null, "Name": "domain:Sharon|attends|Shelly>Sharon|isA|Person"},
-      {"FiringId": "range:Sharon|attends|Shelly>Shelly|isA|School", "Kind": "range", "Rule": "domain", "Target": "Shelly|isA|School", "First": "Sharon|attends|Shelly", "Second": null, "RuleEnabled": false, "KindWording": "range rule", "KindSortOrder": 5, "TargetName": "Shelly is a School", "TargetSubjectLabel": "Shelly", "TargetPropertyLabel": "is a", "TargetObjectText": "School", "TargetIsConclusion": null, "TargetSubjectNodeKey": "Shelly", "TargetObjectNodeKey": "School", "TargetFirstFiredOrderKey": 0.0, "FirstWords": "Sharon attends Shelly", "SecondWords": null, "FirstIsInEffect": false, "FirstProperty": "attends", "FirstPropertyDomainClass": "Person", "FirstPropertyRangeClass": "School", "FirstSortOrder": 100225, "SecondIsInEffect": null, "FirstHoldsAfterRound1": null, "SecondHoldsAfterRound1": null, "FirstHoldsAfterRound2": null, "SecondHoldsAfterRound2": null, "FirstHoldsAfterRound3": null, "SecondHoldsAfterRound3": null, "FirstHoldsAfterRound4": null, "SecondHoldsAfterRound4": null, "FirstHoldsAfterRound5": null, "SecondHoldsAfterRound5": null, "FirstHolds": null, "SecondHolds": null, "TargetHolds": null, "TargetProperty": "isA", "FirstSnapPosition": 0.0, "SecondSnapPosition": null, "FiredInRound1Unit": 0, "FiredInRound2Unit": 0, "FiredInRound3Unit": 0, "FiredInRound4Unit": 0, "FiredInRound5Unit": 0, "FiredInRound6Unit": 0, "RoundOneSingleFiredUnit": 0, "RoundOneOrderKey": 1002255.0, "PendingUnit": 0, "FiredUnit": 0, "Round": 0, "OrderKey": 50000000.0, "IsChosen": false, "ChosenUnit": 0, "CardText": null, "Name": "range:Sharon|attends|Shelly>Shelly|isA|School"},
-      {"FiringId": "domain:Sharon|attends|Kyle>Sharon|isA|Person", "Kind": "domain", "Rule": "domain", "Target": "Sharon|isA|Person", "First": "Sharon|attends|Kyle", "Second": null, "RuleEnabled": false, "KindWording": "domain rule", "KindSortOrder": 4, "TargetName": "Sharon is a Person", "TargetSubjectLabel": "Sharon", "TargetPropertyLabel": "is a", "TargetObjectText": "Person", "TargetIsConclusion": null, "TargetSubjectNodeKey": "Sharon", "TargetObjectNodeKey": "Person", "TargetFirstFiredOrderKey": 0.0, "FirstWords": "Sharon attends Kyle", "SecondWords": null, "FirstIsInEffect": false, "FirstProperty": "attends", "FirstPropertyDomainClass": "Person", "FirstPropertyRangeClass": "School", "FirstSortOrder": 100226, "SecondIsInEffect": null, "FirstHoldsAfterRound1": null, "SecondHoldsAfterRound1": null, "FirstHoldsAfterRound2": null, "SecondHoldsAfterRound2": null, "FirstHoldsAfterRound3": null, "SecondHoldsAfterRound3": null, "FirstHoldsAfterRound4": null, "SecondHoldsAfterRound4": null, "FirstHoldsAfterRound5": null, "SecondHoldsAfterRound5": null, "FirstHolds": null, "SecondHolds": null, "TargetHolds": null, "TargetProperty": "isA", "FirstSnapPosition": 0.0, "SecondSnapPosition": null, "FiredInRound1Unit": 0, "FiredInRound2Unit": 0, "FiredInRound3Unit": 0, "FiredInRound4Unit": 0, "FiredInRound5Unit": 0, "FiredInRound6Unit": 0, "RoundOneSingleFiredUnit": 0, "RoundOneOrderKey": 1002264.0, "PendingUnit": 0, "FiredUnit": 0, "Round": 0, "OrderKey": 40000000.0, "IsChosen": false, "ChosenUnit": 0, "CardText": null, "Name": "domain:Sharon|attends|Kyle>Sharon|isA|Person"},
-      {"FiringId": "range:Sharon|attends|Kyle>Kyle|isA|School", "Kind": "range", "Rule": "domain", "Target": "Kyle|isA|School", "First": "Sharon|attends|Kyle", "Second": null, "RuleEnabled": false, "KindWording": "range rule", "KindSortOrder": 5, "TargetName": "Kyle is a School", "TargetSubjectLabel": "Kyle", "TargetPropertyLabel": "is a", "TargetObjectText": "School", "TargetIsConclusion": null, "TargetSubjectNodeKey": "Kyle", "TargetObjectNodeKey": "School", "TargetFirstFiredOrderKey": 0.0, "FirstWords": "Sharon attends Kyle", "SecondWords": null, "FirstIsInEffect": false, "FirstProperty": "attends", "FirstPropertyDomainClass": "Person", "FirstPropertyRangeClass": "School", "FirstSortOrder": 100226, "SecondIsInEffect": null, "FirstHoldsAfterRound1": null, "SecondHoldsAfterRound1": null, "FirstHoldsAfterRound2": null, "SecondHoldsAfterRound2": null, "FirstHoldsAfterRound3": null, "SecondHoldsAfterRound3": null, "FirstHoldsAfterRound4": null, "SecondHoldsAfterRound4": null, "FirstHoldsAfterRound5": null, "SecondHoldsAfterRound5": null, "FirstHolds": null, "SecondHolds": null, "TargetHolds": null, "TargetProperty": "isA", "FirstSnapPosition": 0.0, "SecondSnapPosition": null, "FiredInRound1Unit": 0, "FiredInRound2Unit": 0, "FiredInRound3Unit": 0, "FiredInRound4Unit": 0, "FiredInRound5Unit": 0, "FiredInRound6Unit": 0, "RoundOneSingleFiredUnit": 0, "RoundOneOrderKey": 1002265.0, "PendingUnit": 0, "FiredUnit": 0, "Round": 0, "OrderKey": 50000000.0, "IsChosen": false, "ChosenUnit": 0, "CardText": null, "Name": "range:Sharon|attends|Kyle>Kyle|isA|School"},
-      {"FiringId": "domain:Sharon|attends|SouthParkElementary>Sharon|isA|Person", "Kind": "domain", "Rule": "domain", "Target": "Sharon|isA|Person", "First": "Sharon|attends|SouthParkElementary", "Second": null, "RuleEnabled": false, "KindWording": "domain rule", "KindSortOrder": 4, "TargetName": "Sharon is a Person", "TargetSubjectLabel": "Sharon", "TargetPropertyLabel": "is a", "TargetObjectText": "Person", "TargetIsConclusion": null, "TargetSubjectNodeKey": "Sharon", "TargetObjectNodeKey": "Person", "TargetFirstFiredOrderKey": 0.0, "FirstWords": "Sharon attends South Park Elementary", "SecondWords": null, "FirstIsInEffect": false, "FirstProperty": "attends", "FirstPropertyDomainClass": "Person", "FirstPropertyRangeClass": "School", "FirstSortOrder": 100227, "SecondIsInEffect": null, "FirstHoldsAfterRound1": null, "SecondHoldsAfterRound1": null, "FirstHoldsAfterRound2": null, "SecondHoldsAfterRound2": null, "FirstHoldsAfterRound3": null, "SecondHoldsAfterRound3": null, "FirstHoldsAfterRound4": null, "SecondHoldsAfterRound4": null, "FirstHoldsAfterRound5": null, "SecondHoldsAfterRound5": null, "FirstHolds": null, "SecondHolds": null, "TargetHolds": null, "TargetProperty": "isA", "FirstSnapPosition": 0.0, "SecondSnapPosition": null, "FiredInRound1Unit": 0, "FiredInRound2Unit": 0, "FiredInRound3Unit": 0, "FiredInRound4Unit": 0, "FiredInRound5Unit": 0, "FiredInRound6Unit": 0, "RoundOneSingleFiredUnit": 0, "RoundOneOrderKey": 1002274.0, "PendingUnit": 0, "FiredUnit": 0, "Round": 0, "OrderKey": 40000000.0, "IsChosen": false, "ChosenUnit": 0, "CardText": null, "Name": "domain:Sharon|attends|SouthParkElementary>Sharon|isA|Person"},
-      {"FiringId": "range:Sharon|attends|SouthParkElementary>SouthParkElementary|isA|School", "Kind": "range", "Rule": "domain", "Target": "SouthParkElementary|isA|School", "First": "Sharon|attends|SouthParkElementary", "Second": null, "RuleEnabled": false, "KindWording": "range rule", "KindSortOrder": 5, "TargetName": "South Park Elementary is a School", "TargetSubjectLabel": "South Park Elementary", "TargetPropertyLabel": "is a", "TargetObjectText": "School", "TargetIsConclusion": null, "TargetSubjectNodeKey": "SouthParkElementary", "TargetObjectNodeKey": "School", "TargetFirstFiredOrderKey": 0.0, "FirstWords": "Sharon attends South Park Elementary", "SecondWords": null, "FirstIsInEffect": false, "FirstProperty": "attends", "FirstPropertyDomainClass": "Person", "FirstPropertyRangeClass": "School", "FirstSortOrder": 100227, "SecondIsInEffect": null, "FirstHoldsAfterRound1": null, "SecondHoldsAfterRound1": null, "FirstHoldsAfterRound2": null, "SecondHoldsAfterRound2": null, "FirstHoldsAfterRound3": null, "SecondHoldsAfterRound3": null, "FirstHoldsAfterRound4": null, "SecondHoldsAfterRound4": null, "FirstHoldsAfterRound5": null, "SecondHoldsAfterRound5": null, "FirstHolds": null, "SecondHolds": null, "TargetHolds": null, "TargetProperty": "isA", "FirstSnapPosition": 0.0, "SecondSnapPosition": null, "FiredInRound1Unit": 0, "FiredInRound2Unit": 0, "FiredInRound3Unit": 0, "FiredInRound4Unit": 0, "FiredInRound5Unit": 0, "FiredInRound6Unit": 0, "RoundOneSingleFiredUnit": 0, "RoundOneOrderKey": 1002275.0, "PendingUnit": 0, "FiredUnit": 0, "Round": 0, "OrderKey": 50000000.0, "IsChosen": false, "ChosenUnit": 0, "CardText": null, "Name": "range:Sharon|attends|SouthParkElementary>SouthParkElementary|isA|School"},
-      {"FiringId": "domain:Stan|attends|Marvin>Stan|isA|Person", "Kind": "domain", "Rule": "domain", "Target": "Stan|isA|Person", "First": "Stan|attends|Marvin", "Second": null, "RuleEnabled": false, "KindWording": "domain rule", "KindSortOrder": 4, "TargetName": "Stan is a Person", "TargetSubjectLabel": "Stan", "TargetPropertyLabel": "is a", "TargetObjectText": "Person", "TargetIsConclusion": null, "TargetSubjectNodeKey": "Stan", "TargetObjectNodeKey": "Person", "TargetFirstFiredOrderKey": 0.0, "FirstWords": "Stan attends Marvin", "SecondWords": null, "FirstIsInEffect": false, "FirstProperty": "attends", "FirstPropertyDomainClass": "Person", "FirstPropertyRangeClass": "School", "FirstSortOrder": 100228, "SecondIsInEffect": null, "FirstHoldsAfterRound1": null, "SecondHoldsAfterRound1": null, "FirstHoldsAfterRound2": null, "SecondHoldsAfterRound2": null, "FirstHoldsAfterRound3": null, "SecondHoldsAfterRound3": null, "FirstHoldsAfterRound4": null, "SecondHoldsAfterRound4": null, "FirstHoldsAfterRound5": null, "SecondHoldsAfterRound5": null, "FirstHolds": null, "SecondHolds": null, "TargetHolds": true, "TargetProperty": "isA", "FirstSnapPosition": 0.0, "SecondSnapPosition": null, "FiredInRound1Unit": 0, "FiredInRound2Unit": 0, "FiredInRound3Unit": 0, "FiredInRound4Unit": 0, "FiredInRound5Unit": 0, "FiredInRound6Unit": 0, "RoundOneSingleFiredUnit": 0, "RoundOneOrderKey": 1002284.0, "PendingUnit": 0, "FiredUnit": 0, "Round": 0, "OrderKey": 40000000.0, "IsChosen": false, "ChosenUnit": 0, "CardText": null, "Name": "domain:Stan|attends|Marvin>Stan|isA|Person"},
-      {"FiringId": "range:Stan|attends|Marvin>Marvin|isA|School", "Kind": "range", "Rule": "domain", "Target": "Marvin|isA|School", "First": "Stan|attends|Marvin", "Second": null, "RuleEnabled": false, "KindWording": "range rule", "KindSortOrder": 5, "TargetName": "Marvin is a School", "TargetSubjectLabel": "Marvin", "TargetPropertyLabel": "is a", "TargetObjectText": "School", "TargetIsConclusion": null, "TargetSubjectNodeKey": "Marvin", "TargetObjectNodeKey": "School", "TargetFirstFiredOrderKey": 0.0, "FirstWords": "Stan attends Marvin", "SecondWords": null, "FirstIsInEffect": false, "FirstProperty": "attends", "FirstPropertyDomainClass": "Person", "FirstPropertyRangeClass": "School", "FirstSortOrder": 100228, "SecondIsInEffect": null, "FirstHoldsAfterRound1": null, "SecondHoldsAfterRound1": null, "FirstHoldsAfterRound2": null, "SecondHoldsAfterRound2": null, "FirstHoldsAfterRound3": null, "SecondHoldsAfterRound3": null, "FirstHoldsAfterRound4": null, "SecondHoldsAfterRound4": null, "FirstHoldsAfterRound5": null, "SecondHoldsAfterRound5": null, "FirstHolds": null, "SecondHolds": null, "TargetHolds": null, "TargetProperty": "isA", "FirstSnapPosition": 0.0, "SecondSnapPosition": null, "FiredInRound1Unit": 0, "FiredInRound2Unit": 0, "FiredInRound3Unit": 0, "FiredInRound4Unit": 0, "FiredInRound5Unit": 0, "FiredInRound6Unit": 0, "RoundOneSingleFiredUnit": 0, "RoundOneOrderKey": 1002285.0, "PendingUnit": 0, "FiredUnit": 0, "Round": 0, "OrderKey": 50000000.0, "IsChosen": false, "ChosenUnit": 0, "CardText": null, "Name": "range:Stan|attends|Marvin>Marvin|isA|School"},
-      {"FiringId": "domain:Stan|attends|Randy>Stan|isA|Person", "Kind": "domain", "Rule": "domain", "Target": "Stan|isA|Person", "First": "Stan|attends|Randy", "Second": null, "RuleEnabled": false, "KindWording": "domain rule", "KindSortOrder": 4, "TargetName": "Stan is a Person", "TargetSubjectLabel": "Stan", "TargetPropertyLabel": "is a", "TargetObjectText": "Person", "TargetIsConclusion": null, "TargetSubjectNodeKey": "Stan", "TargetObjectNodeKey": "Person", "TargetFirstFiredOrderKey": 0.0, "FirstWords": "Stan attends Randy", "SecondWords": null, "FirstIsInEffect": false, "FirstProperty": "attends", "FirstPropertyDomainClass": "Person", "FirstPropertyRangeClass": "School", "FirstSortOrder": 100229, "SecondIsInEffect": null, "FirstHoldsAfterRound1": null, "SecondHoldsAfterRound1": null, "FirstHoldsAfterRound2": null, "SecondHoldsAfterRound2": null, "FirstHoldsAfterRound3": null, "SecondHoldsAfterRound3": null, "FirstHoldsAfterRound4": null, "SecondHoldsAfterRound4": null, "FirstHoldsAfterRound5": null, "SecondHoldsAfterRound5": null, "FirstHolds": null, "SecondHolds": null, "TargetHolds": true, "TargetProperty": "isA", "FirstSnapPosition": 0.0, "SecondSnapPosition": null, "FiredInRound1Unit": 0, "FiredInRound2Unit": 0, "FiredInRound3Unit": 0, "FiredInRound4Unit": 0, "FiredInRound5Unit": 0, "FiredInRound6Unit": 0, "RoundOneSingleFiredUnit": 0, "RoundOneOrderKey": 1002294.0, "PendingUnit": 0, "FiredUnit": 0, "Round": 0, "OrderKey": 40000000.0, "IsChosen": false, "ChosenUnit": 0, "CardText": null, "Name": "domain:Stan|attends|Randy>Stan|isA|Person"},
-      {"FiringId": "range:Stan|attends|Randy>Randy|isA|School", "Kind": "range", "Rule": "domain", "Target": "Randy|isA|School", "First": "Stan|attends|Randy", "Second": null, "RuleEnabled": false, "KindWording": "range rule", "KindSortOrder": 5, "TargetName": "Randy is a School", "TargetSubjectLabel": "Randy", "TargetPropertyLabel": "is a", "TargetObjectText": "School", "TargetIsConclusion": null, "TargetSubjectNodeKey": "Randy", "TargetObjectNodeKey": "School", "TargetFirstFiredOrderKey": 0.0, "FirstWords": "Stan attends Randy", "SecondWords": null, "FirstIsInEffect": false, "FirstProperty": "attends", "FirstPropertyDomainClass": "Person", "FirstPropertyRangeClass": "School", "FirstSortOrder": 100229, "SecondIsInEffect": null, "FirstHoldsAfterRound1": null, "SecondHoldsAfterRound1": null, "FirstHoldsAfterRound2": null, "SecondHoldsAfterRound2": null, "FirstHoldsAfterRound3": null, "SecondHoldsAfterRound3": null, "FirstHoldsAfterRound4": null, "SecondHoldsAfterRound4": null, "FirstHoldsAfterRound5": null, "SecondHoldsAfterRound5": null, "FirstHolds": null, "SecondHolds": null, "TargetHolds": null, "TargetProperty": "isA", "FirstSnapPosition": 0.0, "SecondSnapPosition": null, "FiredInRound1Unit": 0, "FiredInRound2Unit": 0, "FiredInRound3Unit": 0, "FiredInRound4Unit": 0, "FiredInRound5Unit": 0, "FiredInRound6Unit": 0, "RoundOneSingleFiredUnit": 0, "RoundOneOrderKey": 1002295.0, "PendingUnit": 0, "FiredUnit": 0, "Round": 0, "OrderKey": 50000000.0, "IsChosen": false, "ChosenUnit": 0, "CardText": null, "Name": "range:Stan|attends|Randy>Randy|isA|School"},
-      {"FiringId": "domain:Stan|attends|Sharon>Stan|isA|Person", "Kind": "domain", "Rule": "domain", "Target": "Stan|isA|Person", "First": "Stan|attends|Sharon", "Second": null, "RuleEnabled": false, "KindWording": "domain rule", "KindSortOrder": 4, "TargetName": "Stan is a Person", "TargetSubjectLabel": "Stan", "TargetPropertyLabel": "is a", "TargetObjectText": "Person", "TargetIsConclusion": null, "TargetSubjectNodeKey": "Stan", "TargetObjectNodeKey": "Person", "TargetFirstFiredOrderKey": 0.0, "FirstWords": "Stan attends Sharon", "SecondWords": null, "FirstIsInEffect": false, "FirstProperty": "attends", "FirstPropertyDomainClass": "Person", "FirstPropertyRangeClass": "School", "FirstSortOrder": 100230, "SecondIsInEffect": null, "FirstHoldsAfterRound1": null, "SecondHoldsAfterRound1": null, "FirstHoldsAfterRound2": null, "SecondHoldsAfterRound2": null, "FirstHoldsAfterRound3": null, "SecondHoldsAfterRound3": null, "FirstHoldsAfterRound4": null, "SecondHoldsAfterRound4": null, "FirstHoldsAfterRound5": null, "SecondHoldsAfterRound5": null, "FirstHolds": null, "SecondHolds": null, "TargetHolds": true, "TargetProperty": "isA", "FirstSnapPosition": 0.0, "SecondSnapPosition": null, "FiredInRound1Unit": 0, "FiredInRound2Unit": 0, "FiredInRound3Unit": 0, "FiredInRound4Unit": 0, "FiredInRound5Unit": 0, "FiredInRound6Unit": 0, "RoundOneSingleFiredUnit": 0, "RoundOneOrderKey": 1002304.0, "PendingUnit": 0, "FiredUnit": 0, "Round": 0, "OrderKey": 40000000.0, "IsChosen": false, "ChosenUnit": 0, "CardText": null, "Name": "domain:Stan|attends|Sharon>Stan|isA|Person"},
-      {"FiringId": "range:Stan|attends|Sharon>Sharon|isA|School", "Kind": "range", "Rule": "domain", "Target": "Sharon|isA|School", "First": "Stan|attends|Sharon", "Second": null, "RuleEnabled": false, "KindWording": "range rule", "KindSortOrder": 5, "TargetName": "Sharon is a School", "TargetSubjectLabel": "Sharon", "TargetPropertyLabel": "is a", "TargetObjectText": "School", "TargetIsConclusion": null, "TargetSubjectNodeKey": "Sharon", "TargetObjectNodeKey": "School", "TargetFirstFiredOrderKey": 0.0, "FirstWords": "Stan attends Sharon", "SecondWords": null, "FirstIsInEffect": false, "FirstProperty": "attends", "FirstPropertyDomainClass": "Person", "FirstPropertyRangeClass": "School", "FirstSortOrder": 100230, "SecondIsInEffect": null, "FirstHoldsAfterRound1": null, "SecondHoldsAfterRound1": null, "FirstHoldsAfterRound2": null, "SecondHoldsAfterRound2": null, "FirstHoldsAfterRound3": null, "SecondHoldsAfterRound3": null, "FirstHoldsAfterRound4": null, "SecondHoldsAfterRound4": null, "FirstHoldsAfterRound5": null, "SecondHoldsAfterRound5": null, "FirstHolds": null, "SecondHolds": null, "TargetHolds": null, "TargetProperty": "isA", "FirstSnapPosition": 0.0, "SecondSnapPosition": null, "FiredInRound1Unit": 0, "FiredInRound2Unit": 0, "FiredInRound3Unit": 0, "FiredInRound4Unit": 0, "FiredInRound5Unit": 0, "FiredInRound6Unit": 0, "RoundOneSingleFiredUnit": 0, "RoundOneOrderKey": 1002305.0, "PendingUnit": 0, "FiredUnit": 0, "Round": 0, "OrderKey": 50000000.0, "IsChosen": false, "ChosenUnit": 0, "CardText": null, "Name": "range:Stan|attends|Sharon>Sharon|isA|School"},
-      {"FiringId": "domain:Stan|attends|Shelly>Stan|isA|Person", "Kind": "domain", "Rule": "domain", "Target": "Stan|isA|Person", "First": "Stan|attends|Shelly", "Second": null, "RuleEnabled": false, "KindWording": "domain rule", "KindSortOrder": 4, "TargetName": "Stan is a Person", "TargetSubjectLabel": "Stan", "TargetPropertyLabel": "is a", "TargetObjectText": "Person", "TargetIsConclusion": null, "TargetSubjectNodeKey": "Stan", "TargetObjectNodeKey": "Person", "TargetFirstFiredOrderKey": 0.0, "FirstWords": "Stan attends Shelly", "SecondWords": null, "FirstIsInEffect": false, "FirstProperty": "attends", "FirstPropertyDomainClass": "Person", "FirstPropertyRangeClass": "School", "FirstSortOrder": 100231, "SecondIsInEffect": null, "FirstHoldsAfterRound1": null, "SecondHoldsAfterRound1": null, "FirstHoldsAfterRound2": null, "SecondHoldsAfterRound2": null, "FirstHoldsAfterRound3": null, "SecondHoldsAfterRound3": null, "FirstHoldsAfterRound4": null, "SecondHoldsAfterRound4": null, "FirstHoldsAfterRound5": null, "SecondHoldsAfterRound5": null, "FirstHolds": null, "SecondHolds": null, "TargetHolds": true, "TargetProperty": "isA", "FirstSnapPosition": 0.0, "SecondSnapPosition": null, "FiredInRound1Unit": 0, "FiredInRound2Unit": 0, "FiredInRound3Unit": 0, "FiredInRound4Unit": 0, "FiredInRound5Unit": 0, "FiredInRound6Unit": 0, "RoundOneSingleFiredUnit": 0, "RoundOneOrderKey": 1002314.0, "PendingUnit": 0, "FiredUnit": 0, "Round": 0, "OrderKey": 40000000.0, "IsChosen": false, "ChosenUnit": 0, "CardText": null, "Name": "domain:Stan|attends|Shelly>Stan|isA|Person"},
-      {"FiringId": "range:Stan|attends|Shelly>Shelly|isA|School", "Kind": "range", "Rule": "domain", "Target": "Shelly|isA|School", "First": "Stan|attends|Shelly", "Second": null, "RuleEnabled": false, "KindWording": "range rule", "KindSortOrder": 5, "TargetName": "Shelly is a School", "TargetSubjectLabel": "Shelly", "TargetPropertyLabel": "is a", "TargetObjectText": "School", "TargetIsConclusion": null, "TargetSubjectNodeKey": "Shelly", "TargetObjectNodeKey": "School", "TargetFirstFiredOrderKey": 0.0, "FirstWords": "Stan attends Shelly", "SecondWords": null, "FirstIsInEffect": false, "FirstProperty": "attends", "FirstPropertyDomainClass": "Person", "FirstPropertyRangeClass": "School", "FirstSortOrder": 100231, "SecondIsInEffect": null, "FirstHoldsAfterRound1": null, "SecondHoldsAfterRound1": null, "FirstHoldsAfterRound2": null, "SecondHoldsAfterRound2": null, "FirstHoldsAfterRound3": null, "SecondHoldsAfterRound3": null, "FirstHoldsAfterRound4": null, "SecondHoldsAfterRound4": null, "FirstHoldsAfterRound5": null, "SecondHoldsAfterRound5": null, "FirstHolds": null, "SecondHolds": null, "TargetHolds": null, "TargetProperty": "isA", "FirstSnapPosition": 0.0, "SecondSnapPosition": null, "FiredInRound1Unit": 0, "FiredInRound2Unit": 0, "FiredInRound3Unit": 0, "FiredInRound4Unit": 0, "FiredInRound5Unit": 0, "FiredInRound6Unit": 0, "RoundOneSingleFiredUnit": 0, "RoundOneOrderKey": 1002315.0, "PendingUnit": 0, "FiredUnit": 0, "Round": 0, "OrderKey": 50000000.0, "IsChosen": false, "ChosenUnit": 0, "CardText": null, "Name": "range:Stan|attends|Shelly>Shelly|isA|School"},
-      {"FiringId": "domain:Stan|attends|Kyle>Stan|isA|Person", "Kind": "domain", "Rule": "domain", "Target": "Stan|isA|Person", "First": "Stan|attends|Kyle", "Second": null, "RuleEnabled": false, "KindWording": "domain rule", "KindSortOrder": 4, "TargetName": "Stan is a Person", "TargetSubjectLabel": "Stan", "TargetPropertyLabel": "is a", "TargetObjectText": "Person", "TargetIsConclusion": null, "TargetSubjectNodeKey": "Stan", "TargetObjectNodeKey": "Person", "TargetFirstFiredOrderKey": 0.0, "FirstWords": "Stan attends Kyle", "SecondWords": null, "FirstIsInEffect": false, "FirstProperty": "attends", "FirstPropertyDomainClass": "Person", "FirstPropertyRangeClass": "School", "FirstSortOrder": 100232, "SecondIsInEffect": null, "FirstHoldsAfterRound1": null, "SecondHoldsAfterRound1": null, "FirstHoldsAfterRound2": null, "SecondHoldsAfterRound2": null, "FirstHoldsAfterRound3": null, "SecondHoldsAfterRound3": null, "FirstHoldsAfterRound4": null, "SecondHoldsAfterRound4": null, "FirstHoldsAfterRound5": null, "SecondHoldsAfterRound5": null, "FirstHolds": null, "SecondHolds": null, "TargetHolds": true, "TargetProperty": "isA", "FirstSnapPosition": 0.0, "SecondSnapPosition": null, "FiredInRound1Unit": 0, "FiredInRound2Unit": 0, "FiredInRound3Unit": 0, "FiredInRound4Unit": 0, "FiredInRound5Unit": 0, "FiredInRound6Unit": 0, "RoundOneSingleFiredUnit": 0, "RoundOneOrderKey": 1002324.0, "PendingUnit": 0, "FiredUnit": 0, "Round": 0, "OrderKey": 40000000.0, "IsChosen": false, "ChosenUnit": 0, "CardText": null, "Name": "domain:Stan|attends|Kyle>Stan|isA|Person"},
-      {"FiringId": "range:Stan|attends|Kyle>Kyle|isA|School", "Kind": "range", "Rule": "domain", "Target": "Kyle|isA|School", "First": "Stan|attends|Kyle", "Second": null, "RuleEnabled": false, "KindWording": "range rule", "KindSortOrder": 5, "TargetName": "Kyle is a School", "TargetSubjectLabel": "Kyle", "TargetPropertyLabel": "is a", "TargetObjectText": "School", "TargetIsConclusion": null, "TargetSubjectNodeKey": "Kyle", "TargetObjectNodeKey": "School", "TargetFirstFiredOrderKey": 0.0, "FirstWords": "Stan attends Kyle", "SecondWords": null, "FirstIsInEffect": false, "FirstProperty": "attends", "FirstPropertyDomainClass": "Person", "FirstPropertyRangeClass": "School", "FirstSortOrder": 100232, "SecondIsInEffect": null, "FirstHoldsAfterRound1": null, "SecondHoldsAfterRound1": null, "FirstHoldsAfterRound2": null, "SecondHoldsAfterRound2": null, "FirstHoldsAfterRound3": null, "SecondHoldsAfterRound3": null, "FirstHoldsAfterRound4": null, "SecondHoldsAfterRound4": null, "FirstHoldsAfterRound5": null, "SecondHoldsAfterRound5": null, "FirstHolds": null, "SecondHolds": null, "TargetHolds": null, "TargetProperty": "isA", "FirstSnapPosition": 0.0, "SecondSnapPosition": null, "FiredInRound1Unit": 0, "FiredInRound2Unit": 0, "FiredInRound3Unit": 0, "FiredInRound4Unit": 0, "FiredInRound5Unit": 0, "FiredInRound6Unit": 0, "RoundOneSingleFiredUnit": 0, "RoundOneOrderKey": 1002325.0, "PendingUnit": 0, "FiredUnit": 0, "Round": 0, "OrderKey": 50000000.0, "IsChosen": false, "ChosenUnit": 0, "CardText": null, "Name": "range:Stan|attends|Kyle>Kyle|isA|School"},
-      {"FiringId": "domain:Stan|attends|SouthParkElementary>Stan|isA|Person", "Kind": "domain", "Rule": "domain", "Target": "Stan|isA|Person", "First": "Stan|attends|SouthParkElementary", "Second": null, "RuleEnabled": false, "KindWording": "domain rule", "KindSortOrder": 4, "TargetName": "Stan is a Person", "TargetSubjectLabel": "Stan", "TargetPropertyLabel": "is a", "TargetObjectText": "Person", "TargetIsConclusion": null, "TargetSubjectNodeKey": "Stan", "TargetObjectNodeKey": "Person", "TargetFirstFiredOrderKey": 0.0, "FirstWords": "Stan attends South Park Elementary", "SecondWords": null, "FirstIsInEffect": true, "FirstProperty": "attends", "FirstPropertyDomainClass": "Person", "FirstPropertyRangeClass": "School", "FirstSortOrder": 6, "SecondIsInEffect": null, "FirstHoldsAfterRound1": true, "SecondHoldsAfterRound1": null, "FirstHoldsAfterRound2": true, "SecondHoldsAfterRound2": null, "FirstHoldsAfterRound3": true, "SecondHoldsAfterRound3": null, "FirstHoldsAfterRound4": true, "SecondHoldsAfterRound4": null, "FirstHoldsAfterRound5": true, "SecondHoldsAfterRound5": null, "FirstHolds": true, "SecondHolds": null, "TargetHolds": true, "TargetProperty": "isA", "FirstSnapPosition": 6.0, "SecondSnapPosition": null, "FiredInRound1Unit": 0, "FiredInRound2Unit": 0, "FiredInRound3Unit": 0, "FiredInRound4Unit": 0, "FiredInRound5Unit": 0, "FiredInRound6Unit": 0, "RoundOneSingleFiredUnit": 0, "RoundOneOrderKey": 64.0, "PendingUnit": 0, "FiredUnit": 0, "Round": 0, "OrderKey": 640000000.0, "IsChosen": false, "ChosenUnit": 0, "CardText": null, "Name": "domain:Stan|attends|SouthParkElementary>Stan|isA|Person"},
-      {"FiringId": "range:Stan|attends|SouthParkElementary>SouthParkElementary|isA|School", "Kind": "range", "Rule": "domain", "Target": "SouthParkElementary|isA|School", "First": "Stan|attends|SouthParkElementary", "Second": null, "RuleEnabled": false, "KindWording": "range rule", "KindSortOrder": 5, "TargetName": "South Park Elementary is a School", "TargetSubjectLabel": "South Park Elementary", "TargetPropertyLabel": "is a", "TargetObjectText": "School", "TargetIsConclusion": null, "TargetSubjectNodeKey": "SouthParkElementary", "TargetObjectNodeKey": "School", "TargetFirstFiredOrderKey": 0.0, "FirstWords": "Stan attends South Park Elementary", "SecondWords": null, "FirstIsInEffect": true, "FirstProperty": "attends", "FirstPropertyDomainClass": "Person", "FirstPropertyRangeClass": "School", "FirstSortOrder": 6, "SecondIsInEffect": null, "FirstHoldsAfterRound1": true, "SecondHoldsAfterRound1": null, "FirstHoldsAfterRound2": true, "SecondHoldsAfterRound2": null, "FirstHoldsAfterRound3": true, "SecondHoldsAfterRound3": null, "FirstHoldsAfterRound4": true, "SecondHoldsAfterRound4": null, "FirstHoldsAfterRound5": true, "SecondHoldsAfterRound5": null, "FirstHolds": true, "SecondHolds": null, "TargetHolds": null, "TargetProperty": "isA", "FirstSnapPosition": 6.0, "SecondSnapPosition": null, "FiredInRound1Unit": 0, "FiredInRound2Unit": 0, "FiredInRound3Unit": 0, "FiredInRound4Unit": 0, "FiredInRound5Unit": 0, "FiredInRound6Unit": 0, "RoundOneSingleFiredUnit": 0, "RoundOneOrderKey": 65.0, "PendingUnit": 0, "FiredUnit": 0, "Round": 0, "OrderKey": 650000000.0, "IsChosen": false, "ChosenUnit": 0, "CardText": null, "Name": "range:Stan|attends|SouthParkElementary>SouthParkElementary|isA|School"},
-      {"FiringId": "domain:Shelly|attends|Marvin>Shelly|isA|Person", "Kind": "domain", "Rule": "domain", "Target": "Shelly|isA|Person", "First": "Shelly|attends|Marvin", "Second": null, "RuleEnabled": false, "KindWording": "domain rule", "KindSortOrder": 4, "TargetName": "Shelly is a Person", "TargetSubjectLabel": "Shelly", "TargetPropertyLabel": "is a", "TargetObjectText": "Person", "TargetIsConclusion": null, "TargetSubjectNodeKey": "Shelly", "TargetObjectNodeKey": "Person", "TargetFirstFiredOrderKey": 0.0, "FirstWords": "Shelly attends Marvin", "SecondWords": null, "FirstIsInEffect": false, "FirstProperty": "attends", "FirstPropertyDomainClass": "Person", "FirstPropertyRangeClass": "School", "FirstSortOrder": 100234, "SecondIsInEffect": null, "FirstHoldsAfterRound1": null, "SecondHoldsAfterRound1": null, "FirstHoldsAfterRound2": null, "SecondHoldsAfterRound2": null, "FirstHoldsAfterRound3": null, "SecondHoldsAfterRound3": null, "FirstHoldsAfterRound4": null, "SecondHoldsAfterRound4": null, "FirstHoldsAfterRound5": null, "SecondHoldsAfterRound5": null, "FirstHolds": null, "SecondHolds": null, "TargetHolds": null, "TargetProperty": "isA", "FirstSnapPosition": 0.0, "SecondSnapPosition": null, "FiredInRound1Unit": 0, "FiredInRound2Unit": 0, "FiredInRound3Unit": 0, "FiredInRound4Unit": 0, "FiredInRound5Unit": 0, "FiredInRound6Unit": 0, "RoundOneSingleFiredUnit": 0, "RoundOneOrderKey": 1002344.0, "PendingUnit": 0, "FiredUnit": 0, "Round": 0, "OrderKey": 40000000.0, "IsChosen": false, "ChosenUnit": 0, "CardText": null, "Name": "domain:Shelly|attends|Marvin>Shelly|isA|Person"},
-      {"FiringId": "range:Shelly|attends|Marvin>Marvin|isA|School", "Kind": "range", "Rule": "domain", "Target": "Marvin|isA|School", "First": "Shelly|attends|Marvin", "Second": null, "RuleEnabled": false, "KindWording": "range rule", "KindSortOrder": 5, "TargetName": "Marvin is a School", "TargetSubjectLabel": "Marvin", "TargetPropertyLabel": "is a", "TargetObjectText": "School", "TargetIsConclusion": null, "TargetSubjectNodeKey": "Marvin", "TargetObjectNodeKey": "School", "TargetFirstFiredOrderKey": 0.0, "FirstWords": "Shelly attends Marvin", "SecondWords": null, "FirstIsInEffect": false, "FirstProperty": "attends", "FirstPropertyDomainClass": "Person", "FirstPropertyRangeClass": "School", "FirstSortOrder": 100234, "SecondIsInEffect": null, "FirstHoldsAfterRound1": null, "SecondHoldsAfterRound1": null, "FirstHoldsAfterRound2": null, "SecondHoldsAfterRound2": null, "FirstHoldsAfterRound3": null, "SecondHoldsAfterRound3": null, "FirstHoldsAfterRound4": null, "SecondHoldsAfterRound4": null, "FirstHoldsAfterRound5": null, "SecondHoldsAfterRound5": null, "FirstHolds": null, "SecondHolds": null, "TargetHolds": null, "TargetProperty": "isA", "FirstSnapPosition": 0.0, "SecondSnapPosition": null, "FiredInRound1Unit": 0, "FiredInRound2Unit": 0, "FiredInRound3Unit": 0, "FiredInRound4Unit": 0, "FiredInRound5Unit": 0, "FiredInRound6Unit": 0, "RoundOneSingleFiredUnit": 0, "RoundOneOrderKey": 1002345.0, "PendingUnit": 0, "FiredUnit": 0, "Round": 0, "OrderKey": 50000000.0, "IsChosen": false, "ChosenUnit": 0, "CardText": null, "Name": "range:Shelly|attends|Marvin>Marvin|isA|School"},
-      {"FiringId": "domain:Shelly|attends|Randy>Shelly|isA|Person", "Kind": "domain", "Rule": "domain", "Target": "Shelly|isA|Person", "First": "Shelly|attends|Randy", "Second": null, "RuleEnabled": false, "KindWording": "domain rule", "KindSortOrder": 4, "TargetName": "Shelly is a Person", "TargetSubjectLabel": "Shelly", "TargetPropertyLabel": "is a", "TargetObjectText": "Person", "TargetIsConclusion": null, "TargetSubjectNodeKey": "Shelly", "TargetObjectNodeKey": "Person", "TargetFirstFiredOrderKey": 0.0, "FirstWords": "Shelly attends Randy", "SecondWords": null, "FirstIsInEffect": false, "FirstProperty": "attends", "FirstPropertyDomainClass": "Person", "FirstPropertyRangeClass": "School", "FirstSortOrder": 100235, "SecondIsInEffect": null, "FirstHoldsAfterRound1": null, "SecondHoldsAfterRound1": null, "FirstHoldsAfterRound2": null, "SecondHoldsAfterRound2": null, "FirstHoldsAfterRound3": null, "SecondHoldsAfterRound3": null, "FirstHoldsAfterRound4": null, "SecondHoldsAfterRound4": null, "FirstHoldsAfterRound5": null, "SecondHoldsAfterRound5": null, "FirstHolds": null, "SecondHolds": null, "TargetHolds": null, "TargetProperty": "isA", "FirstSnapPosition": 0.0, "SecondSnapPosition": null, "FiredInRound1Unit": 0, "FiredInRound2Unit": 0, "FiredInRound3Unit": 0, "FiredInRound4Unit": 0, "FiredInRound5Unit": 0, "FiredInRound6Unit": 0, "RoundOneSingleFiredUnit": 0, "RoundOneOrderKey": 1002354.0, "PendingUnit": 0, "FiredUnit": 0, "Round": 0, "OrderKey": 40000000.0, "IsChosen": false, "ChosenUnit": 0, "CardText": null, "Name": "domain:Shelly|attends|Randy>Shelly|isA|Person"},
-      {"FiringId": "range:Shelly|attends|Randy>Randy|isA|School", "Kind": "range", "Rule": "domain", "Target": "Randy|isA|School", "First": "Shelly|attends|Randy", "Second": null, "RuleEnabled": false, "KindWording": "range rule", "KindSortOrder": 5, "TargetName": "Randy is a School", "TargetSubjectLabel": "Randy", "TargetPropertyLabel": "is a", "TargetObjectText": "School", "TargetIsConclusion": null, "TargetSubjectNodeKey": "Randy", "TargetObjectNodeKey": "School", "TargetFirstFiredOrderKey": 0.0, "FirstWords": "Shelly attends Randy", "SecondWords": null, "FirstIsInEffect": false, "FirstProperty": "attends", "FirstPropertyDomainClass": "Person", "FirstPropertyRangeClass": "School", "FirstSortOrder": 100235, "SecondIsInEffect": null, "FirstHoldsAfterRound1": null, "SecondHoldsAfterRound1": null, "FirstHoldsAfterRound2": null, "SecondHoldsAfterRound2": null, "FirstHoldsAfterRound3": null, "SecondHoldsAfterRound3": null, "FirstHoldsAfterRound4": null, "SecondHoldsAfterRound4": null, "FirstHoldsAfterRound5": null, "SecondHoldsAfterRound5": null, "FirstHolds": null, "SecondHolds": null, "TargetHolds": null, "TargetProperty": "isA", "FirstSnapPosition": 0.0, "SecondSnapPosition": null, "FiredInRound1Unit": 0, "FiredInRound2Unit": 0, "FiredInRound3Unit": 0, "FiredInRound4Unit": 0, "FiredInRound5Unit": 0, "FiredInRound6Unit": 0, "RoundOneSingleFiredUnit": 0, "RoundOneOrderKey": 1002355.0, "PendingUnit": 0, "FiredUnit": 0, "Round": 0, "OrderKey": 50000000.0, "IsChosen": false, "ChosenUnit": 0, "CardText": null, "Name": "range:Shelly|attends|Randy>Randy|isA|School"},
-      {"FiringId": "domain:Shelly|attends|Sharon>Shelly|isA|Person", "Kind": "domain", "Rule": "domain", "Target": "Shelly|isA|Person", "First": "Shelly|attends|Sharon", "Second": null, "RuleEnabled": false, "KindWording": "domain rule", "KindSortOrder": 4, "TargetName": "Shelly is a Person", "TargetSubjectLabel": "Shelly", "TargetPropertyLabel": "is a", "TargetObjectText": "Person", "TargetIsConclusion": null, "TargetSubjectNodeKey": "Shelly", "TargetObjectNodeKey": "Person", "TargetFirstFiredOrderKey": 0.0, "FirstWords": "Shelly attends Sharon", "SecondWords": null, "FirstIsInEffect": false, "FirstProperty": "attends", "FirstPropertyDomainClass": "Person", "FirstPropertyRangeClass": "School", "FirstSortOrder": 100236, "SecondIsInEffect": null, "FirstHoldsAfterRound1": null, "SecondHoldsAfterRound1": null, "FirstHoldsAfterRound2": null, "SecondHoldsAfterRound2": null, "FirstHoldsAfterRound3": null, "SecondHoldsAfterRound3": null, "FirstHoldsAfterRound4": null, "SecondHoldsAfterRound4": null, "FirstHoldsAfterRound5": null, "SecondHoldsAfterRound5": null, "FirstHolds": null, "SecondHolds": null, "TargetHolds": null, "TargetProperty": "isA", "FirstSnapPosition": 0.0, "SecondSnapPosition": null, "FiredInRound1Unit": 0, "FiredInRound2Unit": 0, "FiredInRound3Unit": 0, "FiredInRound4Unit": 0, "FiredInRound5Unit": 0, "FiredInRound6Unit": 0, "RoundOneSingleFiredUnit": 0, "RoundOneOrderKey": 1002364.0, "PendingUnit": 0, "FiredUnit": 0, "Round": 0, "OrderKey": 40000000.0, "IsChosen": false, "ChosenUnit": 0, "CardText": null, "Name": "domain:Shelly|attends|Sharon>Shelly|isA|Person"},
-      {"FiringId": "range:Shelly|attends|Sharon>Sharon|isA|School", "Kind": "range", "Rule": "domain", "Target": "Sharon|isA|School", "First": "Shelly|attends|Sharon", "Second": null, "RuleEnabled": false, "KindWording": "range rule", "KindSortOrder": 5, "TargetName": "Sharon is a School", "TargetSubjectLabel": "Sharon", "TargetPropertyLabel": "is a", "TargetObjectText": "School", "TargetIsConclusion": null, "TargetSubjectNodeKey": "Sharon", "TargetObjectNodeKey": "School", "TargetFirstFiredOrderKey": 0.0, "FirstWords": "Shelly attends Sharon", "SecondWords": null, "FirstIsInEffect": false, "FirstProperty": "attends", "FirstPropertyDomainClass": "Person", "FirstPropertyRangeClass": "School", "FirstSortOrder": 100236, "SecondIsInEffect": null, "FirstHoldsAfterRound1": null, "SecondHoldsAfterRound1": null, "FirstHoldsAfterRound2": null, "SecondHoldsAfterRound2": null, "FirstHoldsAfterRound3": null, "SecondHoldsAfterRound3": null, "FirstHoldsAfterRound4": null, "SecondHoldsAfterRound4": null, "FirstHoldsAfterRound5": null, "SecondHoldsAfterRound5": null, "FirstHolds": null, "SecondHolds": null, "TargetHolds": null, "TargetProperty": "isA", "FirstSnapPosition": 0.0, "SecondSnapPosition": null, "FiredInRound1Unit": 0, "FiredInRound2Unit": 0, "FiredInRound3Unit": 0, "FiredInRound4Unit": 0, "FiredInRound5Unit": 0, "FiredInRound6Unit": 0, "RoundOneSingleFiredUnit": 0, "RoundOneOrderKey": 1002365.0, "PendingUnit": 0, "FiredUnit": 0, "Round": 0, "OrderKey": 50000000.0, "IsChosen": false, "ChosenUnit": 0, "CardText": null, "Name": "range:Shelly|attends|Sharon>Sharon|isA|School"},
-      {"FiringId": "domain:Shelly|attends|Stan>Shelly|isA|Person", "Kind": "domain", "Rule": "domain", "Target": "Shelly|isA|Person", "First": "Shelly|attends|Stan", "Second": null, "RuleEnabled": false, "KindWording": "domain rule", "KindSortOrder": 4, "TargetName": "Shelly is a Person", "TargetSubjectLabel": "Shelly", "TargetPropertyLabel": "is a", "TargetObjectText": "Person", "TargetIsConclusion": null, "TargetSubjectNodeKey": "Shelly", "TargetObjectNodeKey": "Person", "TargetFirstFiredOrderKey": 0.0, "FirstWords": "Shelly attends Stan", "SecondWords": null, "FirstIsInEffect": false, "FirstProperty": "attends", "FirstPropertyDomainClass": "Person", "FirstPropertyRangeClass": "School", "FirstSortOrder": 100237, "SecondIsInEffect": null, "FirstHoldsAfterRound1": null, "SecondHoldsAfterRound1": null, "FirstHoldsAfterRound2": null, "SecondHoldsAfterRound2": null, "FirstHoldsAfterRound3": null, "SecondHoldsAfterRound3": null, "FirstHoldsAfterRound4": null, "SecondHoldsAfterRound4": null, "FirstHoldsAfterRound5": null, "SecondHoldsAfterRound5": null, "FirstHolds": null, "SecondHolds": null, "TargetHolds": null, "TargetProperty": "isA", "FirstSnapPosition": 0.0, "SecondSnapPosition": null, "FiredInRound1Unit": 0, "FiredInRound2Unit": 0, "FiredInRound3Unit": 0, "FiredInRound4Unit": 0, "FiredInRound5Unit": 0, "FiredInRound6Unit": 0, "RoundOneSingleFiredUnit": 0, "RoundOneOrderKey": 1002374.0, "PendingUnit": 0, "FiredUnit": 0, "Round": 0, "OrderKey": 40000000.0, "IsChosen": false, "ChosenUnit": 0, "CardText": null, "Name": "domain:Shelly|attends|Stan>Shelly|isA|Person"},
-      {"FiringId": "range:Shelly|attends|Stan>Stan|isA|School", "Kind": "range", "Rule": "domain", "Target": "Stan|isA|School", "First": "Shelly|attends|Stan", "Second": null, "RuleEnabled": false, "KindWording": "range rule", "KindSortOrder": 5, "TargetName": "Stan is a School", "TargetSubjectLabel": "Stan", "TargetPropertyLabel": "is a", "TargetObjectText": "School", "TargetIsConclusion": null, "TargetSubjectNodeKey": "Stan", "TargetObjectNodeKey": "School", "TargetFirstFiredOrderKey": 0.0, "FirstWords": "Shelly attends Stan", "SecondWords": null, "FirstIsInEffect": false, "FirstProperty": "attends", "FirstPropertyDomainClass": "Person", "FirstPropertyRangeClass": "School", "FirstSortOrder": 100237, "SecondIsInEffect": null, "FirstHoldsAfterRound1": null, "SecondHoldsAfterRound1": null, "FirstHoldsAfterRound2": null, "SecondHoldsAfterRound2": null, "FirstHoldsAfterRound3": null, "SecondHoldsAfterRound3": null, "FirstHoldsAfterRound4": null, "SecondHoldsAfterRound4": null, "FirstHoldsAfterRound5": null, "SecondHoldsAfterRound5": null, "FirstHolds": null, "SecondHolds": null, "TargetHolds": null, "TargetProperty": "isA", "FirstSnapPosition": 0.0, "SecondSnapPosition": null, "FiredInRound1Unit": 0, "FiredInRound2Unit": 0, "FiredInRound3Unit": 0, "FiredInRound4Unit": 0, "FiredInRound5Unit": 0, "FiredInRound6Unit": 0, "RoundOneSingleFiredUnit": 0, "RoundOneOrderKey": 1002375.0, "PendingUnit": 0, "FiredUnit": 0, "Round": 0, "OrderKey": 50000000.0, "IsChosen": false, "ChosenUnit": 0, "CardText": null, "Name": "range:Shelly|attends|Stan>Stan|isA|School"},
-      {"FiringId": "domain:Shelly|attends|Kyle>Shelly|isA|Person", "Kind": "domain", "Rule": "domain", "Target": "Shelly|isA|Person", "First": "Shelly|attends|Kyle", "Second": null, "RuleEnabled": false, "KindWording": "domain rule", "KindSortOrder": 4, "TargetName": "Shelly is a Person", "TargetSubjectLabel": "Shelly", "TargetPropertyLabel": "is a", "TargetObjectText": "Person", "TargetIsConclusion": null, "TargetSubjectNodeKey": "Shelly", "TargetObjectNodeKey": "Person", "TargetFirstFiredOrderKey": 0.0, "FirstWords": "Shelly attends Kyle", "SecondWords": null, "FirstIsInEffect": false, "FirstProperty": "attends", "FirstPropertyDomainClass": "Person", "FirstPropertyRangeClass": "School", "FirstSortOrder": 100238, "SecondIsInEffect": null, "FirstHoldsAfterRound1": null, "SecondHoldsAfterRound1": null, "FirstHoldsAfterRound2": null, "SecondHoldsAfterRound2": null, "FirstHoldsAfterRound3": null, "SecondHoldsAfterRound3": null, "FirstHoldsAfterRound4": null, "SecondHoldsAfterRound4": null, "FirstHoldsAfterRound5": null, "SecondHoldsAfterRound5": null, "FirstHolds": null, "SecondHolds": null, "TargetHolds": null, "TargetProperty": "isA", "FirstSnapPosition": 0.0, "SecondSnapPosition": null, "FiredInRound1Unit": 0, "FiredInRound2Unit": 0, "FiredInRound3Unit": 0, "FiredInRound4Unit": 0, "FiredInRound5Unit": 0, "FiredInRound6Unit": 0, "RoundOneSingleFiredUnit": 0, "RoundOneOrderKey": 1002384.0, "PendingUnit": 0, "FiredUnit": 0, "Round": 0, "OrderKey": 40000000.0, "IsChosen": false, "ChosenUnit": 0, "CardText": null, "Name": "domain:Shelly|attends|Kyle>Shelly|isA|Person"},
-      {"FiringId": "range:Shelly|attends|Kyle>Kyle|isA|School", "Kind": "range", "Rule": "domain", "Target": "Kyle|isA|School", "First": "Shelly|attends|Kyle", "Second": null, "RuleEnabled": false, "KindWording": "range rule", "KindSortOrder": 5, "TargetName": "Kyle is a School", "TargetSubjectLabel": "Kyle", "TargetPropertyLabel": "is a", "TargetObjectText": "School", "TargetIsConclusion": null, "TargetSubjectNodeKey": "Kyle", "TargetObjectNodeKey": "School", "TargetFirstFiredOrderKey": 0.0, "FirstWords": "Shelly attends Kyle", "SecondWords": null, "FirstIsInEffect": false, "FirstProperty": "attends", "FirstPropertyDomainClass": "Person", "FirstPropertyRangeClass": "School", "FirstSortOrder": 100238, "SecondIsInEffect": null, "FirstHoldsAfterRound1": null, "SecondHoldsAfterRound1": null, "FirstHoldsAfterRound2": null, "SecondHoldsAfterRound2": null, "FirstHoldsAfterRound3": null, "SecondHoldsAfterRound3": null, "FirstHoldsAfterRound4": null, "SecondHoldsAfterRound4": null, "FirstHoldsAfterRound5": null, "SecondHoldsAfterRound5": null, "FirstHolds": null, "SecondHolds": null, "TargetHolds": null, "TargetProperty": "isA", "FirstSnapPosition": 0.0, "SecondSnapPosition": null, "FiredInRound1Unit": 0, "FiredInRound2Unit": 0, "FiredInRound3Unit": 0, "FiredInRound4Unit": 0, "FiredInRound5Unit": 0, "FiredInRound6Unit": 0, "RoundOneSingleFiredUnit": 0, "RoundOneOrderKey": 1002385.0, "PendingUnit": 0, "FiredUnit": 0, "Round": 0, "OrderKey": 50000000.0, "IsChosen": false, "ChosenUnit": 0, "CardText": null, "Name": "range:Shelly|attends|Kyle>Kyle|isA|School"},
-      {"FiringId": "domain:Shelly|attends|SouthParkElementary>Shelly|isA|Person", "Kind": "domain", "Rule": "domain", "Target": "Shelly|isA|Person", "First": "Shelly|attends|SouthParkElementary", "Second": null, "RuleEnabled": false, "KindWording": "domain rule", "KindSortOrder": 4, "TargetName": "Shelly is a Person", "TargetSubjectLabel": "Shelly", "TargetPropertyLabel": "is a", "TargetObjectText": "Person", "TargetIsConclusion": null, "TargetSubjectNodeKey": "Shelly", "TargetObjectNodeKey": "Person", "TargetFirstFiredOrderKey": 0.0, "FirstWords": "Shelly attends South Park Elementary", "SecondWords": null, "FirstIsInEffect": false, "FirstProperty": "attends", "FirstPropertyDomainClass": "Person", "FirstPropertyRangeClass": "School", "FirstSortOrder": 100239, "SecondIsInEffect": null, "FirstHoldsAfterRound1": null, "SecondHoldsAfterRound1": null, "FirstHoldsAfterRound2": null, "SecondHoldsAfterRound2": null, "FirstHoldsAfterRound3": null, "SecondHoldsAfterRound3": null, "FirstHoldsAfterRound4": null, "SecondHoldsAfterRound4": null, "FirstHoldsAfterRound5": null, "SecondHoldsAfterRound5": null, "FirstHolds": null, "SecondHolds": null, "TargetHolds": null, "TargetProperty": "isA", "FirstSnapPosition": 0.0, "SecondSnapPosition": null, "FiredInRound1Unit": 0, "FiredInRound2Unit": 0, "FiredInRound3Unit": 0, "FiredInRound4Unit": 0, "FiredInRound5Unit": 0, "FiredInRound6Unit": 0, "RoundOneSingleFiredUnit": 0, "RoundOneOrderKey": 1002394.0, "PendingUnit": 0, "FiredUnit": 0, "Round": 0, "OrderKey": 40000000.0, "IsChosen": false, "ChosenUnit": 0, "CardText": null, "Name": "domain:Shelly|attends|SouthParkElementary>Shelly|isA|Person"},
-      {"FiringId": "range:Shelly|attends|SouthParkElementary>SouthParkElementary|isA|School", "Kind": "range", "Rule": "domain", "Target": "SouthParkElementary|isA|School", "First": "Shelly|attends|SouthParkElementary", "Second": null, "RuleEnabled": false, "KindWording": "range rule", "KindSortOrder": 5, "TargetName": "South Park Elementary is a School", "TargetSubjectLabel": "South Park Elementary", "TargetPropertyLabel": "is a", "TargetObjectText": "School", "TargetIsConclusion": null, "TargetSubjectNodeKey": "SouthParkElementary", "TargetObjectNodeKey": "School", "TargetFirstFiredOrderKey": 0.0, "FirstWords": "Shelly attends South Park Elementary", "SecondWords": null, "FirstIsInEffect": false, "FirstProperty": "attends", "FirstPropertyDomainClass": "Person", "FirstPropertyRangeClass": "School", "FirstSortOrder": 100239, "SecondIsInEffect": null, "FirstHoldsAfterRound1": null, "SecondHoldsAfterRound1": null, "FirstHoldsAfterRound2": null, "SecondHoldsAfterRound2": null, "FirstHoldsAfterRound3": null, "SecondHoldsAfterRound3": null, "FirstHoldsAfterRound4": null, "SecondHoldsAfterRound4": null, "FirstHoldsAfterRound5": null, "SecondHoldsAfterRound5": null, "FirstHolds": null, "SecondHolds": null, "TargetHolds": null, "TargetProperty": "isA", "FirstSnapPosition": 0.0, "SecondSnapPosition": null, "FiredInRound1Unit": 0, "FiredInRound2Unit": 0, "FiredInRound3Unit": 0, "FiredInRound4Unit": 0, "FiredInRound5Unit": 0, "FiredInRound6Unit": 0, "RoundOneSingleFiredUnit": 0, "RoundOneOrderKey": 1002395.0, "PendingUnit": 0, "FiredUnit": 0, "Round": 0, "OrderKey": 50000000.0, "IsChosen": false, "ChosenUnit": 0, "CardText": null, "Name": "range:Shelly|attends|SouthParkElementary>SouthParkElementary|isA|School"},
-      {"FiringId": "domain:Kyle|attends|Marvin>Kyle|isA|Person", "Kind": "domain", "Rule": "domain", "Target": "Kyle|isA|Person", "First": "Kyle|attends|Marvin", "Second": null, "RuleEnabled": false, "KindWording": "domain rule", "KindSortOrder": 4, "TargetName": "Kyle is a Person", "TargetSubjectLabel": "Kyle", "TargetPropertyLabel": "is a", "TargetObjectText": "Person", "TargetIsConclusion": null, "TargetSubjectNodeKey": "Kyle", "TargetObjectNodeKey": "Person", "TargetFirstFiredOrderKey": 0.0, "FirstWords": "Kyle attends Marvin", "SecondWords": null, "FirstIsInEffect": false, "FirstProperty": "attends", "FirstPropertyDomainClass": "Person", "FirstPropertyRangeClass": "School", "FirstSortOrder": 100240, "SecondIsInEffect": null, "FirstHoldsAfterRound1": null, "SecondHoldsAfterRound1": null, "FirstHoldsAfterRound2": null, "SecondHoldsAfterRound2": null, "FirstHoldsAfterRound3": null, "SecondHoldsAfterRound3": null, "FirstHoldsAfterRound4": null, "SecondHoldsAfterRound4": null, "FirstHoldsAfterRound5": null, "SecondHoldsAfterRound5": null, "FirstHolds": null, "SecondHolds": null, "TargetHolds": null, "TargetProperty": "isA", "FirstSnapPosition": 0.0, "SecondSnapPosition": null, "FiredInRound1Unit": 0, "FiredInRound2Unit": 0, "FiredInRound3Unit": 0, "FiredInRound4Unit": 0, "FiredInRound5Unit": 0, "FiredInRound6Unit": 0, "RoundOneSingleFiredUnit": 0, "RoundOneOrderKey": 1002404.0, "PendingUnit": 0, "FiredUnit": 0, "Round": 0, "OrderKey": 40000000.0, "IsChosen": false, "ChosenUnit": 0, "CardText": null, "Name": "domain:Kyle|attends|Marvin>Kyle|isA|Person"},
-      {"FiringId": "range:Kyle|attends|Marvin>Marvin|isA|School", "Kind": "range", "Rule": "domain", "Target": "Marvin|isA|School", "First": "Kyle|attends|Marvin", "Second": null, "RuleEnabled": false, "KindWording": "range rule", "KindSortOrder": 5, "TargetName": "Marvin is a School", "TargetSubjectLabel": "Marvin", "TargetPropertyLabel": "is a", "TargetObjectText": "School", "TargetIsConclusion": null, "TargetSubjectNodeKey": "Marvin", "TargetObjectNodeKey": "School", "TargetFirstFiredOrderKey": 0.0, "FirstWords": "Kyle attends Marvin", "SecondWords": null, "FirstIsInEffect": false, "FirstProperty": "attends", "FirstPropertyDomainClass": "Person", "FirstPropertyRangeClass": "School", "FirstSortOrder": 100240, "SecondIsInEffect": null, "FirstHoldsAfterRound1": null, "SecondHoldsAfterRound1": null, "FirstHoldsAfterRound2": null, "SecondHoldsAfterRound2": null, "FirstHoldsAfterRound3": null, "SecondHoldsAfterRound3": null, "FirstHoldsAfterRound4": null, "SecondHoldsAfterRound4": null, "FirstHoldsAfterRound5": null, "SecondHoldsAfterRound5": null, "FirstHolds": null, "SecondHolds": null, "TargetHolds": null, "TargetProperty": "isA", "FirstSnapPosition": 0.0, "SecondSnapPosition": null, "FiredInRound1Unit": 0, "FiredInRound2Unit": 0, "FiredInRound3Unit": 0, "FiredInRound4Unit": 0, "FiredInRound5Unit": 0, "FiredInRound6Unit": 0, "RoundOneSingleFiredUnit": 0, "RoundOneOrderKey": 1002405.0, "PendingUnit": 0, "FiredUnit": 0, "Round": 0, "OrderKey": 50000000.0, "IsChosen": false, "ChosenUnit": 0, "CardText": null, "Name": "range:Kyle|attends|Marvin>Marvin|isA|School"},
-      {"FiringId": "domain:Kyle|attends|Randy>Kyle|isA|Person", "Kind": "domain", "Rule": "domain", "Target": "Kyle|isA|Person", "First": "Kyle|attends|Randy", "Second": null, "RuleEnabled": false, "KindWording": "domain rule", "KindSortOrder": 4, "TargetName": "Kyle is a Person", "TargetSubjectLabel": "Kyle", "TargetPropertyLabel": "is a", "TargetObjectText": "Person", "TargetIsConclusion": null, "TargetSubjectNodeKey": "Kyle", "TargetObjectNodeKey": "Person", "TargetFirstFiredOrderKey": 0.0, "FirstWords": "Kyle attends Randy", "SecondWords": null, "FirstIsInEffect": false, "FirstProperty": "attends", "FirstPropertyDomainClass": "Person", "FirstPropertyRangeClass": "School", "FirstSortOrder": 100241, "SecondIsInEffect": null, "FirstHoldsAfterRound1": null, "SecondHoldsAfterRound1": null, "FirstHoldsAfterRound2": null, "SecondHoldsAfterRound2": null, "FirstHoldsAfterRound3": null, "SecondHoldsAfterRound3": null, "FirstHoldsAfterRound4": null, "SecondHoldsAfterRound4": null, "FirstHoldsAfterRound5": null, "SecondHoldsAfterRound5": null, "FirstHolds": null, "SecondHolds": null, "TargetHolds": null, "TargetProperty": "isA", "FirstSnapPosition": 0.0, "SecondSnapPosition": null, "FiredInRound1Unit": 0, "FiredInRound2Unit": 0, "FiredInRound3Unit": 0, "FiredInRound4Unit": 0, "FiredInRound5Unit": 0, "FiredInRound6Unit": 0, "RoundOneSingleFiredUnit": 0, "RoundOneOrderKey": 1002414.0, "PendingUnit": 0, "FiredUnit": 0, "Round": 0, "OrderKey": 40000000.0, "IsChosen": false, "ChosenUnit": 0, "CardText": null, "Name": "domain:Kyle|attends|Randy>Kyle|isA|Person"},
-      {"FiringId": "range:Kyle|attends|Randy>Randy|isA|School", "Kind": "range", "Rule": "domain", "Target": "Randy|isA|School", "First": "Kyle|attends|Randy", "Second": null, "RuleEnabled": false, "KindWording": "range rule", "KindSortOrder": 5, "TargetName": "Randy is a School", "TargetSubjectLabel": "Randy", "TargetPropertyLabel": "is a", "TargetObjectText": "School", "TargetIsConclusion": null, "TargetSubjectNodeKey": "Randy", "TargetObjectNodeKey": "School", "TargetFirstFiredOrderKey": 0.0, "FirstWords": "Kyle attends Randy", "SecondWords": null, "FirstIsInEffect": false, "FirstProperty": "attends", "FirstPropertyDomainClass": "Person", "FirstPropertyRangeClass": "School", "FirstSortOrder": 100241, "SecondIsInEffect": null, "FirstHoldsAfterRound1": null, "SecondHoldsAfterRound1": null, "FirstHoldsAfterRound2": null, "SecondHoldsAfterRound2": null, "FirstHoldsAfterRound3": null, "SecondHoldsAfterRound3": null, "FirstHoldsAfterRound4": null, "SecondHoldsAfterRound4": null, "FirstHoldsAfterRound5": null, "SecondHoldsAfterRound5": null, "FirstHolds": null, "SecondHolds": null, "TargetHolds": null, "TargetProperty": "isA", "FirstSnapPosition": 0.0, "SecondSnapPosition": null, "FiredInRound1Unit": 0, "FiredInRound2Unit": 0, "FiredInRound3Unit": 0, "FiredInRound4Unit": 0, "FiredInRound5Unit": 0, "FiredInRound6Unit": 0, "RoundOneSingleFiredUnit": 0, "RoundOneOrderKey": 1002415.0, "PendingUnit": 0, "FiredUnit": 0, "Round": 0, "OrderKey": 50000000.0, "IsChosen": false, "ChosenUnit": 0, "CardText": null, "Name": "range:Kyle|attends|Randy>Randy|isA|School"},
-      {"FiringId": "domain:Kyle|attends|Sharon>Kyle|isA|Person", "Kind": "domain", "Rule": "domain", "Target": "Kyle|isA|Person", "First": "Kyle|attends|Sharon", "Second": null, "RuleEnabled": false, "KindWording": "domain rule", "KindSortOrder": 4, "TargetName": "Kyle is a Person", "TargetSubjectLabel": "Kyle", "TargetPropertyLabel": "is a", "TargetObjectText": "Person", "TargetIsConclusion": null, "TargetSubjectNodeKey": "Kyle", "TargetObjectNodeKey": "Person", "TargetFirstFiredOrderKey": 0.0, "FirstWords": "Kyle attends Sharon", "SecondWords": null, "FirstIsInEffect": false, "FirstProperty": "attends", "FirstPropertyDomainClass": "Person", "FirstPropertyRangeClass": "School", "FirstSortOrder": 100242, "SecondIsInEffect": null, "FirstHoldsAfterRound1": null, "SecondHoldsAfterRound1": null, "FirstHoldsAfterRound2": null, "SecondHoldsAfterRound2": null, "FirstHoldsAfterRound3": null, "SecondHoldsAfterRound3": null, "FirstHoldsAfterRound4": null, "SecondHoldsAfterRound4": null, "FirstHoldsAfterRound5": null, "SecondHoldsAfterRound5": null, "FirstHolds": null, "SecondHolds": null, "TargetHolds": null, "TargetProperty": "isA", "FirstSnapPosition": 0.0, "SecondSnapPosition": null, "FiredInRound1Unit": 0, "FiredInRound2Unit": 0, "FiredInRound3Unit": 0, "FiredInRound4Unit": 0, "FiredInRound5Unit": 0, "FiredInRound6Unit": 0, "RoundOneSingleFiredUnit": 0, "RoundOneOrderKey": 1002424.0, "PendingUnit": 0, "FiredUnit": 0, "Round": 0, "OrderKey": 40000000.0, "IsChosen": false, "ChosenUnit": 0, "CardText": null, "Name": "domain:Kyle|attends|Sharon>Kyle|isA|Person"},
-      {"FiringId": "range:Kyle|attends|Sharon>Sharon|isA|School", "Kind": "range", "Rule": "domain", "Target": "Sharon|isA|School", "First": "Kyle|attends|Sharon", "Second": null, "RuleEnabled": false, "KindWording": "range rule", "KindSortOrder": 5, "TargetName": "Sharon is a School", "TargetSubjectLabel": "Sharon", "TargetPropertyLabel": "is a", "TargetObjectText": "School", "TargetIsConclusion": null, "TargetSubjectNodeKey": "Sharon", "TargetObjectNodeKey": "School", "TargetFirstFiredOrderKey": 0.0, "FirstWords": "Kyle attends Sharon", "SecondWords": null, "FirstIsInEffect": false, "FirstProperty": "attends", "FirstPropertyDomainClass": "Person", "FirstPropertyRangeClass": "School", "FirstSortOrder": 100242, "SecondIsInEffect": null, "FirstHoldsAfterRound1": null, "SecondHoldsAfterRound1": null, "FirstHoldsAfterRound2": null, "SecondHoldsAfterRound2": null, "FirstHoldsAfterRound3": null, "SecondHoldsAfterRound3": null, "FirstHoldsAfterRound4": null, "SecondHoldsAfterRound4": null, "FirstHoldsAfterRound5": null, "SecondHoldsAfterRound5": null, "FirstHolds": null, "SecondHolds": null, "TargetHolds": null, "TargetProperty": "isA", "FirstSnapPosition": 0.0, "SecondSnapPosition": null, "FiredInRound1Unit": 0, "FiredInRound2Unit": 0, "FiredInRound3Unit": 0, "FiredInRound4Unit": 0, "FiredInRound5Unit": 0, "FiredInRound6Unit": 0, "RoundOneSingleFiredUnit": 0, "RoundOneOrderKey": 1002425.0, "PendingUnit": 0, "FiredUnit": 0, "Round": 0, "OrderKey": 50000000.0, "IsChosen": false, "ChosenUnit": 0, "CardText": null, "Name": "range:Kyle|attends|Sharon>Sharon|isA|School"},
-      {"FiringId": "domain:Kyle|attends|Stan>Kyle|isA|Person", "Kind": "domain", "Rule": "domain", "Target": "Kyle|isA|Person", "First": "Kyle|attends|Stan", "Second": null, "RuleEnabled": false, "KindWording": "domain rule", "KindSortOrder": 4, "TargetName": "Kyle is a Person", "TargetSubjectLabel": "Kyle", "TargetPropertyLabel": "is a", "TargetObjectText": "Person", "TargetIsConclusion": null, "TargetSubjectNodeKey": "Kyle", "TargetObjectNodeKey": "Person", "TargetFirstFiredOrderKey": 0.0, "FirstWords": "Kyle attends Stan", "SecondWords": null, "FirstIsInEffect": false, "FirstProperty": "attends", "FirstPropertyDomainClass": "Person", "FirstPropertyRangeClass": "School", "FirstSortOrder": 100243, "SecondIsInEffect": null, "FirstHoldsAfterRound1": null, "SecondHoldsAfterRound1": null, "FirstHoldsAfterRound2": null, "SecondHoldsAfterRound2": null, "FirstHoldsAfterRound3": null, "SecondHoldsAfterRound3": null, "FirstHoldsAfterRound4": null, "SecondHoldsAfterRound4": null, "FirstHoldsAfterRound5": null, "SecondHoldsAfterRound5": null, "FirstHolds": null, "SecondHolds": null, "TargetHolds": null, "TargetProperty": "isA", "FirstSnapPosition": 0.0, "SecondSnapPosition": null, "FiredInRound1Unit": 0, "FiredInRound2Unit": 0, "FiredInRound3Unit": 0, "FiredInRound4Unit": 0, "FiredInRound5Unit": 0, "FiredInRound6Unit": 0, "RoundOneSingleFiredUnit": 0, "RoundOneOrderKey": 1002434.0, "PendingUnit": 0, "FiredUnit": 0, "Round": 0, "OrderKey": 40000000.0, "IsChosen": false, "ChosenUnit": 0, "CardText": null, "Name": "domain:Kyle|attends|Stan>Kyle|isA|Person"},
-      {"FiringId": "range:Kyle|attends|Stan>Stan|isA|School", "Kind": "range", "Rule": "domain", "Target": "Stan|isA|School", "First": "Kyle|attends|Stan", "Second": null, "RuleEnabled": false, "KindWording": "range rule", "KindSortOrder": 5, "TargetName": "Stan is a School", "TargetSubjectLabel": "Stan", "TargetPropertyLabel": "is a", "TargetObjectText": "School", "TargetIsConclusion": null, "TargetSubjectNodeKey": "Stan", "TargetObjectNodeKey": "School", "TargetFirstFiredOrderKey": 0.0, "FirstWords": "Kyle attends Stan", "SecondWords": null, "FirstIsInEffect": false, "FirstProperty": "attends", "FirstPropertyDomainClass": "Person", "FirstPropertyRangeClass": "School", "FirstSortOrder": 100243, "SecondIsInEffect": null, "FirstHoldsAfterRound1": null, "SecondHoldsAfterRound1": null, "FirstHoldsAfterRound2": null, "SecondHoldsAfterRound2": null, "FirstHoldsAfterRound3": null, "SecondHoldsAfterRound3": null, "FirstHoldsAfterRound4": null, "SecondHoldsAfterRound4": null, "FirstHoldsAfterRound5": null, "SecondHoldsAfterRound5": null, "FirstHolds": null, "SecondHolds": null, "TargetHolds": null, "TargetProperty": "isA", "FirstSnapPosition": 0.0, "SecondSnapPosition": null, "FiredInRound1Unit": 0, "FiredInRound2Unit": 0, "FiredInRound3Unit": 0, "FiredInRound4Unit": 0, "FiredInRound5Unit": 0, "FiredInRound6Unit": 0, "RoundOneSingleFiredUnit": 0, "RoundOneOrderKey": 1002435.0, "PendingUnit": 0, "FiredUnit": 0, "Round": 0, "OrderKey": 50000000.0, "IsChosen": false, "ChosenUnit": 0, "CardText": null, "Name": "range:Kyle|attends|Stan>Stan|isA|School"},
-      {"FiringId": "domain:Kyle|attends|Shelly>Kyle|isA|Person", "Kind": "domain", "Rule": "domain", "Target": "Kyle|isA|Person", "First": "Kyle|attends|Shelly", "Second": null, "RuleEnabled": false, "KindWording": "domain rule", "KindSortOrder": 4, "TargetName": "Kyle is a Person", "TargetSubjectLabel": "Kyle", "TargetPropertyLabel": "is a", "TargetObjectText": "Person", "TargetIsConclusion": null, "TargetSubjectNodeKey": "Kyle", "TargetObjectNodeKey": "Person", "TargetFirstFiredOrderKey": 0.0, "FirstWords": "Kyle attends Shelly", "SecondWords": null, "FirstIsInEffect": false, "FirstProperty": "attends", "FirstPropertyDomainClass": "Person", "FirstPropertyRangeClass": "School", "FirstSortOrder": 100244, "SecondIsInEffect": null, "FirstHoldsAfterRound1": null, "SecondHoldsAfterRound1": null, "FirstHoldsAfterRound2": null, "SecondHoldsAfterRound2": null, "FirstHoldsAfterRound3": null, "SecondHoldsAfterRound3": null, "FirstHoldsAfterRound4": null, "SecondHoldsAfterRound4": null, "FirstHoldsAfterRound5": null, "SecondHoldsAfterRound5": null, "FirstHolds": null, "SecondHolds": null, "TargetHolds": null, "TargetProperty": "isA", "FirstSnapPosition": 0.0, "SecondSnapPosition": null, "FiredInRound1Unit": 0, "FiredInRound2Unit": 0, "FiredInRound3Unit": 0, "FiredInRound4Unit": 0, "FiredInRound5Unit": 0, "FiredInRound6Unit": 0, "RoundOneSingleFiredUnit": 0, "RoundOneOrderKey": 1002444.0, "PendingUnit": 0, "FiredUnit": 0, "Round": 0, "OrderKey": 40000000.0, "IsChosen": false, "ChosenUnit": 0, "CardText": null, "Name": "domain:Kyle|attends|Shelly>Kyle|isA|Person"},
-      {"FiringId": "range:Kyle|attends|Shelly>Shelly|isA|School", "Kind": "range", "Rule": "domain", "Target": "Shelly|isA|School", "First": "Kyle|attends|Shelly", "Second": null, "RuleEnabled": false, "KindWording": "range rule", "KindSortOrder": 5, "TargetName": "Shelly is a School", "TargetSubjectLabel": "Shelly", "TargetPropertyLabel": "is a", "TargetObjectText": "School", "TargetIsConclusion": null, "TargetSubjectNodeKey": "Shelly", "TargetObjectNodeKey": "School", "TargetFirstFiredOrderKey": 0.0, "FirstWords": "Kyle attends Shelly", "SecondWords": null, "FirstIsInEffect": false, "FirstProperty": "attends", "FirstPropertyDomainClass": "Person", "FirstPropertyRangeClass": "School", "FirstSortOrder": 100244, "SecondIsInEffect": null, "FirstHoldsAfterRound1": null, "SecondHoldsAfterRound1": null, "FirstHoldsAfterRound2": null, "SecondHoldsAfterRound2": null, "FirstHoldsAfterRound3": null, "SecondHoldsAfterRound3": null, "FirstHoldsAfterRound4": null, "SecondHoldsAfterRound4": null, "FirstHoldsAfterRound5": null, "SecondHoldsAfterRound5": null, "FirstHolds": null, "SecondHolds": null, "TargetHolds": null, "TargetProperty": "isA", "FirstSnapPosition": 0.0, "SecondSnapPosition": null, "FiredInRound1Unit": 0, "FiredInRound2Unit": 0, "FiredInRound3Unit": 0, "FiredInRound4Unit": 0, "FiredInRound5Unit": 0, "FiredInRound6Unit": 0, "RoundOneSingleFiredUnit": 0, "RoundOneOrderKey": 1002445.0, "PendingUnit": 0, "FiredUnit": 0, "Round": 0, "OrderKey": 50000000.0, "IsChosen": false, "ChosenUnit": 0, "CardText": null, "Name": "range:Kyle|attends|Shelly>Shelly|isA|School"},
-      {"FiringId": "domain:Kyle|attends|SouthParkElementary>Kyle|isA|Person", "Kind": "domain", "Rule": "domain", "Target": "Kyle|isA|Person", "First": "Kyle|attends|SouthParkElementary", "Second": null, "RuleEnabled": false, "KindWording": "domain rule", "KindSortOrder": 4, "TargetName": "Kyle is a Person", "TargetSubjectLabel": "Kyle", "TargetPropertyLabel": "is a", "TargetObjectText": "Person", "TargetIsConclusion": null, "TargetSubjectNodeKey": "Kyle", "TargetObjectNodeKey": "Person", "TargetFirstFiredOrderKey": 0.0, "FirstWords": "Kyle attends South Park Elementary", "SecondWords": null, "FirstIsInEffect": false, "FirstProperty": "attends", "FirstPropertyDomainClass": "Person", "FirstPropertyRangeClass": "School", "FirstSortOrder": 100245, "SecondIsInEffect": null, "FirstHoldsAfterRound1": null, "SecondHoldsAfterRound1": null, "FirstHoldsAfterRound2": null, "SecondHoldsAfterRound2": null, "FirstHoldsAfterRound3": null, "SecondHoldsAfterRound3": null, "FirstHoldsAfterRound4": null, "SecondHoldsAfterRound4": null, "FirstHoldsAfterRound5": null, "SecondHoldsAfterRound5": null, "FirstHolds": null, "SecondHolds": null, "TargetHolds": null, "TargetProperty": "isA", "FirstSnapPosition": 0.0, "SecondSnapPosition": null, "FiredInRound1Unit": 0, "FiredInRound2Unit": 0, "FiredInRound3Unit": 0, "FiredInRound4Unit": 0, "FiredInRound5Unit": 0, "FiredInRound6Unit": 0, "RoundOneSingleFiredUnit": 0, "RoundOneOrderKey": 1002454.0, "PendingUnit": 0, "FiredUnit": 0, "Round": 0, "OrderKey": 40000000.0, "IsChosen": false, "ChosenUnit": 0, "CardText": null, "Name": "domain:Kyle|attends|SouthParkElementary>Kyle|isA|Person"},
-      {"FiringId": "range:Kyle|attends|SouthParkElementary>SouthParkElementary|isA|School", "Kind": "range", "Rule": "domain", "Target": "SouthParkElementary|isA|School", "First": "Kyle|attends|SouthParkElementary", "Second": null, "RuleEnabled": false, "KindWording": "range rule", "KindSortOrder": 5, "TargetName": "South Park Elementary is a School", "TargetSubjectLabel": "South Park Elementary", "TargetPropertyLabel": "is a", "TargetObjectText": "School", "TargetIsConclusion": null, "TargetSubjectNodeKey": "SouthParkElementary", "TargetObjectNodeKey": "School", "TargetFirstFiredOrderKey": 0.0, "FirstWords": "Kyle attends South Park Elementary", "SecondWords": null, "FirstIsInEffect": false, "FirstProperty": "attends", "FirstPropertyDomainClass": "Person", "FirstPropertyRangeClass": "School", "FirstSortOrder": 100245, "SecondIsInEffect": null, "FirstHoldsAfterRound1": null, "SecondHoldsAfterRound1": null, "FirstHoldsAfterRound2": null, "SecondHoldsAfterRound2": null, "FirstHoldsAfterRound3": null, "SecondHoldsAfterRound3": null, "FirstHoldsAfterRound4": null, "SecondHoldsAfterRound4": null, "FirstHoldsAfterRound5": null, "SecondHoldsAfterRound5": null, "FirstHolds": null, "SecondHolds": null, "TargetHolds": null, "TargetProperty": "isA", "FirstSnapPosition": 0.0, "SecondSnapPosition": null, "FiredInRound1Unit": 0, "FiredInRound2Unit": 0, "FiredInRound3Unit": 0, "FiredInRound4Unit": 0, "FiredInRound5Unit": 0, "FiredInRound6Unit": 0, "RoundOneSingleFiredUnit": 0, "RoundOneOrderKey": 1002455.0, "PendingUnit": 0, "FiredUnit": 0, "Round": 0, "OrderKey": 50000000.0, "IsChosen": false, "ChosenUnit": 0, "CardText": null, "Name": "range:Kyle|attends|SouthParkElementary>SouthParkElementary|isA|School"},
-      {"FiringId": "domain:SouthParkElementary|attends|Marvin>SouthParkElementary|isA|Person", "Kind": "domain", "Rule": "domain", "Target": "SouthParkElementary|isA|Person", "First": "SouthParkElementary|attends|Marvin", "Second": null, "RuleEnabled": false, "KindWording": "domain rule", "KindSortOrder": 4, "TargetName": "South Park Elementary is a Person", "TargetSubjectLabel": "South Park Elementary", "TargetPropertyLabel": "is a", "TargetObjectText": "Person", "TargetIsConclusion": null, "TargetSubjectNodeKey": "SouthParkElementary", "TargetObjectNodeKey": "Person", "TargetFirstFiredOrderKey": 0.0, "FirstWords": "South Park Elementary attends Marvin", "SecondWords": null, "FirstIsInEffect": false, "FirstProperty": "attends", "FirstPropertyDomainClass": "Person", "FirstPropertyRangeClass": "School", "FirstSortOrder": 100246, "SecondIsInEffect": null, "FirstHoldsAfterRound1": null, "SecondHoldsAfterRound1": null, "FirstHoldsAfterRound2": null, "SecondHoldsAfterRound2": null, "FirstHoldsAfterRound3": null, "SecondHoldsAfterRound3": null, "FirstHoldsAfterRound4": null, "SecondHoldsAfterRound4": null, "FirstHoldsAfterRound5": null, "SecondHoldsAfterRound5": null, "FirstHolds": null, "SecondHolds": null, "TargetHolds": null, "TargetProperty": "isA", "FirstSnapPosition": 0.0, "SecondSnapPosition": null, "FiredInRound1Unit": 0, "FiredInRound2Unit": 0, "FiredInRound3Unit": 0, "FiredInRound4Unit": 0, "FiredInRound5Unit": 0, "FiredInRound6Unit": 0, "RoundOneSingleFiredUnit": 0, "RoundOneOrderKey": 1002464.0, "PendingUnit": 0, "FiredUnit": 0, "Round": 0, "OrderKey": 40000000.0, "IsChosen": false, "ChosenUnit": 0, "CardText": null, "Name": "domain:SouthParkElementary|attends|Marvin>SouthParkElementary|isA|Person"},
-      {"FiringId": "range:SouthParkElementary|attends|Marvin>Marvin|isA|School", "Kind": "range", "Rule": "domain", "Target": "Marvin|isA|School", "First": "SouthParkElementary|attends|Marvin", "Second": null, "RuleEnabled": false, "KindWording": "range rule", "KindSortOrder": 5, "TargetName": "Marvin is a School", "TargetSubjectLabel": "Marvin", "TargetPropertyLabel": "is a", "TargetObjectText": "School", "TargetIsConclusion": null, "TargetSubjectNodeKey": "Marvin", "TargetObjectNodeKey": "School", "TargetFirstFiredOrderKey": 0.0, "FirstWords": "South Park Elementary attends Marvin", "SecondWords": null, "FirstIsInEffect": false, "FirstProperty": "attends", "FirstPropertyDomainClass": "Person", "FirstPropertyRangeClass": "School", "FirstSortOrder": 100246, "SecondIsInEffect": null, "FirstHoldsAfterRound1": null, "SecondHoldsAfterRound1": null, "FirstHoldsAfterRound2": null, "SecondHoldsAfterRound2": null, "FirstHoldsAfterRound3": null, "SecondHoldsAfterRound3": null, "FirstHoldsAfterRound4": null, "SecondHoldsAfterRound4": null, "FirstHoldsAfterRound5": null, "SecondHoldsAfterRound5": null, "FirstHolds": null, "SecondHolds": null, "TargetHolds": null, "TargetProperty": "isA", "FirstSnapPosition": 0.0, "SecondSnapPosition": null, "FiredInRound1Unit": 0, "FiredInRound2Unit": 0, "FiredInRound3Unit": 0, "FiredInRound4Unit": 0, "FiredInRound5Unit": 0, "FiredInRound6Unit": 0, "RoundOneSingleFiredUnit": 0, "RoundOneOrderKey": 1002465.0, "PendingUnit": 0, "FiredUnit": 0, "Round": 0, "OrderKey": 50000000.0, "IsChosen": false, "ChosenUnit": 0, "CardText": null, "Name": "range:SouthParkElementary|attends|Marvin>Marvin|isA|School"},
-      {"FiringId": "domain:SouthParkElementary|attends|Randy>SouthParkElementary|isA|Person", "Kind": "domain", "Rule": "domain", "Target": "SouthParkElementary|isA|Person", "First": "SouthParkElementary|attends|Randy", "Second": null, "RuleEnabled": false, "KindWording": "domain rule", "KindSortOrder": 4, "TargetName": "South Park Elementary is a Person", "TargetSubjectLabel": "South Park Elementary", "TargetPropertyLabel": "is a", "TargetObjectText": "Person", "TargetIsConclusion": null, "TargetSubjectNodeKey": "SouthParkElementary", "TargetObjectNodeKey": "Person", "TargetFirstFiredOrderKey": 0.0, "FirstWords": "South Park Elementary attends Randy", "SecondWords": null, "FirstIsInEffect": false, "FirstProperty": "attends", "FirstPropertyDomainClass": "Person", "FirstPropertyRangeClass": "School", "FirstSortOrder": 100247, "SecondIsInEffect": null, "FirstHoldsAfterRound1": null, "SecondHoldsAfterRound1": null, "FirstHoldsAfterRound2": null, "SecondHoldsAfterRound2": null, "FirstHoldsAfterRound3": null, "SecondHoldsAfterRound3": null, "FirstHoldsAfterRound4": null, "SecondHoldsAfterRound4": null, "FirstHoldsAfterRound5": null, "SecondHoldsAfterRound5": null, "FirstHolds": null, "SecondHolds": null, "TargetHolds": null, "TargetProperty": "isA", "FirstSnapPosition": 0.0, "SecondSnapPosition": null, "FiredInRound1Unit": 0, "FiredInRound2Unit": 0, "FiredInRound3Unit": 0, "FiredInRound4Unit": 0, "FiredInRound5Unit": 0, "FiredInRound6Unit": 0, "RoundOneSingleFiredUnit": 0, "RoundOneOrderKey": 1002474.0, "PendingUnit": 0, "FiredUnit": 0, "Round": 0, "OrderKey": 40000000.0, "IsChosen": false, "ChosenUnit": 0, "CardText": null, "Name": "domain:SouthParkElementary|attends|Randy>SouthParkElementary|isA|Person"},
-      {"FiringId": "range:SouthParkElementary|attends|Randy>Randy|isA|School", "Kind": "range", "Rule": "domain", "Target": "Randy|isA|School", "First": "SouthParkElementary|attends|Randy", "Second": null, "RuleEnabled": false, "KindWording": "range rule", "KindSortOrder": 5, "TargetName": "Randy is a School", "TargetSubjectLabel": "Randy", "TargetPropertyLabel": "is a", "TargetObjectText": "School", "TargetIsConclusion": null, "TargetSubjectNodeKey": "Randy", "TargetObjectNodeKey": "School", "TargetFirstFiredOrderKey": 0.0, "FirstWords": "South Park Elementary attends Randy", "SecondWords": null, "FirstIsInEffect": false, "FirstProperty": "attends", "FirstPropertyDomainClass": "Person", "FirstPropertyRangeClass": "School", "FirstSortOrder": 100247, "SecondIsInEffect": null, "FirstHoldsAfterRound1": null, "SecondHoldsAfterRound1": null, "FirstHoldsAfterRound2": null, "SecondHoldsAfterRound2": null, "FirstHoldsAfterRound3": null, "SecondHoldsAfterRound3": null, "FirstHoldsAfterRound4": null, "SecondHoldsAfterRound4": null, "FirstHoldsAfterRound5": null, "SecondHoldsAfterRound5": null, "FirstHolds": null, "SecondHolds": null, "TargetHolds": null, "TargetProperty": "isA", "FirstSnapPosition": 0.0, "SecondSnapPosition": null, "FiredInRound1Unit": 0, "FiredInRound2Unit": 0, "FiredInRound3Unit": 0, "FiredInRound4Unit": 0, "FiredInRound5Unit": 0, "FiredInRound6Unit": 0, "RoundOneSingleFiredUnit": 0, "RoundOneOrderKey": 1002475.0, "PendingUnit": 0, "FiredUnit": 0, "Round": 0, "OrderKey": 50000000.0, "IsChosen": false, "ChosenUnit": 0, "CardText": null, "Name": "range:SouthParkElementary|attends|Randy>Randy|isA|School"},
-      {"FiringId": "domain:SouthParkElementary|attends|Sharon>SouthParkElementary|isA|Person", "Kind": "domain", "Rule": "domain", "Target": "SouthParkElementary|isA|Person", "First": "SouthParkElementary|attends|Sharon", "Second": null, "RuleEnabled": false, "KindWording": "domain rule", "KindSortOrder": 4, "TargetName": "South Park Elementary is a Person", "TargetSubjectLabel": "South Park Elementary", "TargetPropertyLabel": "is a", "TargetObjectText": "Person", "TargetIsConclusion": null, "TargetSubjectNodeKey": "SouthParkElementary", "TargetObjectNodeKey": "Person", "TargetFirstFiredOrderKey": 0.0, "FirstWords": "South Park Elementary attends Sharon", "SecondWords": null, "FirstIsInEffect": false, "FirstProperty": "attends", "FirstPropertyDomainClass": "Person", "FirstPropertyRangeClass": "School", "FirstSortOrder": 100248, "SecondIsInEffect": null, "FirstHoldsAfterRound1": null, "SecondHoldsAfterRound1": null, "FirstHoldsAfterRound2": null, "SecondHoldsAfterRound2": null, "FirstHoldsAfterRound3": null, "SecondHoldsAfterRound3": null, "FirstHoldsAfterRound4": null, "SecondHoldsAfterRound4": null, "FirstHoldsAfterRound5": null, "SecondHoldsAfterRound5": null, "FirstHolds": null, "SecondHolds": null, "TargetHolds": null, "TargetProperty": "isA", "FirstSnapPosition": 0.0, "SecondSnapPosition": null, "FiredInRound1Unit": 0, "FiredInRound2Unit": 0, "FiredInRound3Unit": 0, "FiredInRound4Unit": 0, "FiredInRound5Unit": 0, "FiredInRound6Unit": 0, "RoundOneSingleFiredUnit": 0, "RoundOneOrderKey": 1002484.0, "PendingUnit": 0, "FiredUnit": 0, "Round": 0, "OrderKey": 40000000.0, "IsChosen": false, "ChosenUnit": 0, "CardText": null, "Name": "domain:SouthParkElementary|attends|Sharon>SouthParkElementary|isA|Person"},
-      {"FiringId": "range:SouthParkElementary|attends|Sharon>Sharon|isA|School", "Kind": "range", "Rule": "domain", "Target": "Sharon|isA|School", "First": "SouthParkElementary|attends|Sharon", "Second": null, "RuleEnabled": false, "KindWording": "range rule", "KindSortOrder": 5, "TargetName": "Sharon is a School", "TargetSubjectLabel": "Sharon", "TargetPropertyLabel": "is a", "TargetObjectText": "School", "TargetIsConclusion": null, "TargetSubjectNodeKey": "Sharon", "TargetObjectNodeKey": "School", "TargetFirstFiredOrderKey": 0.0, "FirstWords": "South Park Elementary attends Sharon", "SecondWords": null, "FirstIsInEffect": false, "FirstProperty": "attends", "FirstPropertyDomainClass": "Person", "FirstPropertyRangeClass": "School", "FirstSortOrder": 100248, "SecondIsInEffect": null, "FirstHoldsAfterRound1": null, "SecondHoldsAfterRound1": null, "FirstHoldsAfterRound2": null, "SecondHoldsAfterRound2": null, "FirstHoldsAfterRound3": null, "SecondHoldsAfterRound3": null, "FirstHoldsAfterRound4": null, "SecondHoldsAfterRound4": null, "FirstHoldsAfterRound5": null, "SecondHoldsAfterRound5": null, "FirstHolds": null, "SecondHolds": null, "TargetHolds": null, "TargetProperty": "isA", "FirstSnapPosition": 0.0, "SecondSnapPosition": null, "FiredInRound1Unit": 0, "FiredInRound2Unit": 0, "FiredInRound3Unit": 0, "FiredInRound4Unit": 0, "FiredInRound5Unit": 0, "FiredInRound6Unit": 0, "RoundOneSingleFiredUnit": 0, "RoundOneOrderKey": 1002485.0, "PendingUnit": 0, "FiredUnit": 0, "Round": 0, "OrderKey": 50000000.0, "IsChosen": false, "ChosenUnit": 0, "CardText": null, "Name": "range:SouthParkElementary|attends|Sharon>Sharon|isA|School"},
-      {"FiringId": "domain:SouthParkElementary|attends|Stan>SouthParkElementary|isA|Person", "Kind": "domain", "Rule": "domain", "Target": "SouthParkElementary|isA|Person", "First": "SouthParkElementary|attends|Stan", "Second": null, "RuleEnabled": false, "KindWording": "domain rule", "KindSortOrder": 4, "TargetName": "South Park Elementary is a Person", "TargetSubjectLabel": "South Park Elementary", "TargetPropertyLabel": "is a", "TargetObjectText": "Person", "TargetIsConclusion": null, "TargetSubjectNodeKey": "SouthParkElementary", "TargetObjectNodeKey": "Person", "TargetFirstFiredOrderKey": 0.0, "FirstWords": "South Park Elementary attends Stan", "SecondWords": null, "FirstIsInEffect": false, "FirstProperty": "attends", "FirstPropertyDomainClass": "Person", "FirstPropertyRangeClass": "School", "FirstSortOrder": 100249, "SecondIsInEffect": null, "FirstHoldsAfterRound1": null, "SecondHoldsAfterRound1": null, "FirstHoldsAfterRound2": null, "SecondHoldsAfterRound2": null, "FirstHoldsAfterRound3": null, "SecondHoldsAfterRound3": null, "FirstHoldsAfterRound4": null, "SecondHoldsAfterRound4": null, "FirstHoldsAfterRound5": null, "SecondHoldsAfterRound5": null, "FirstHolds": null, "SecondHolds": null, "TargetHolds": null, "TargetProperty": "isA", "FirstSnapPosition": 0.0, "SecondSnapPosition": null, "FiredInRound1Unit": 0, "FiredInRound2Unit": 0, "FiredInRound3Unit": 0, "FiredInRound4Unit": 0, "FiredInRound5Unit": 0, "FiredInRound6Unit": 0, "RoundOneSingleFiredUnit": 0, "RoundOneOrderKey": 1002494.0, "PendingUnit": 0, "FiredUnit": 0, "Round": 0, "OrderKey": 40000000.0, "IsChosen": false, "ChosenUnit": 0, "CardText": null, "Name": "domain:SouthParkElementary|attends|Stan>SouthParkElementary|isA|Person"},
-      {"FiringId": "range:SouthParkElementary|attends|Stan>Stan|isA|School", "Kind": "range", "Rule": "domain", "Target": "Stan|isA|School", "First": "SouthParkElementary|attends|Stan", "Second": null, "RuleEnabled": false, "KindWording": "range rule", "KindSortOrder": 5, "TargetName": "Stan is a School", "TargetSubjectLabel": "Stan", "TargetPropertyLabel": "is a", "TargetObjectText": "School", "TargetIsConclusion": null, "TargetSubjectNodeKey": "Stan", "TargetObjectNodeKey": "School", "TargetFirstFiredOrderKey": 0.0, "FirstWords": "South Park Elementary attends Stan", "SecondWords": null, "FirstIsInEffect": false, "FirstProperty": "attends", "FirstPropertyDomainClass": "Person", "FirstPropertyRangeClass": "School", "FirstSortOrder": 100249, "SecondIsInEffect": null, "FirstHoldsAfterRound1": null, "SecondHoldsAfterRound1": null, "FirstHoldsAfterRound2": null, "SecondHoldsAfterRound2": null, "FirstHoldsAfterRound3": null, "SecondHoldsAfterRound3": null, "FirstHoldsAfterRound4": null, "SecondHoldsAfterRound4": null, "FirstHoldsAfterRound5": null, "SecondHoldsAfterRound5": null, "FirstHolds": null, "SecondHolds": null, "TargetHolds": null, "TargetProperty": "isA", "FirstSnapPosition": 0.0, "SecondSnapPosition": null, "FiredInRound1Unit": 0, "FiredInRound2Unit": 0, "FiredInRound3Unit": 0, "FiredInRound4Unit": 0, "FiredInRound5Unit": 0, "FiredInRound6Unit": 0, "RoundOneSingleFiredUnit": 0, "RoundOneOrderKey": 1002495.0, "PendingUnit": 0, "FiredUnit": 0, "Round": 0, "OrderKey": 50000000.0, "IsChosen": false, "ChosenUnit": 0, "CardText": null, "Name": "range:SouthParkElementary|attends|Stan>Stan|isA|School"},
-      {"FiringId": "domain:SouthParkElementary|attends|Shelly>SouthParkElementary|isA|Person", "Kind": "domain", "Rule": "domain", "Target": "SouthParkElementary|isA|Person", "First": "SouthParkElementary|attends|Shelly", "Second": null, "RuleEnabled": false, "KindWording": "domain rule", "KindSortOrder": 4, "TargetName": "South Park Elementary is a Person", "TargetSubjectLabel": "South Park Elementary", "TargetPropertyLabel": "is a", "TargetObjectText": "Person", "TargetIsConclusion": null, "TargetSubjectNodeKey": "SouthParkElementary", "TargetObjectNodeKey": "Person", "TargetFirstFiredOrderKey": 0.0, "FirstWords": "South Park Elementary attends Shelly", "SecondWords": null, "FirstIsInEffect": false, "FirstProperty": "attends", "FirstPropertyDomainClass": "Person", "FirstPropertyRangeClass": "School", "FirstSortOrder": 100250, "SecondIsInEffect": null, "FirstHoldsAfterRound1": null, "SecondHoldsAfterRound1": null, "FirstHoldsAfterRound2": null, "SecondHoldsAfterRound2": null, "FirstHoldsAfterRound3": null, "SecondHoldsAfterRound3": null, "FirstHoldsAfterRound4": null, "SecondHoldsAfterRound4": null, "FirstHoldsAfterRound5": null, "SecondHoldsAfterRound5": null, "FirstHolds": null, "SecondHolds": null, "TargetHolds": null, "TargetProperty": "isA", "FirstSnapPosition": 0.0, "SecondSnapPosition": null, "FiredInRound1Unit": 0, "FiredInRound2Unit": 0, "FiredInRound3Unit": 0, "FiredInRound4Unit": 0, "FiredInRound5Unit": 0, "FiredInRound6Unit": 0, "RoundOneSingleFiredUnit": 0, "RoundOneOrderKey": 1002504.0, "PendingUnit": 0, "FiredUnit": 0, "Round": 0, "OrderKey": 40000000.0, "IsChosen": false, "ChosenUnit": 0, "CardText": null, "Name": "domain:SouthParkElementary|attends|Shelly>SouthParkElementary|isA|Person"},
-      {"FiringId": "range:SouthParkElementary|attends|Shelly>Shelly|isA|School", "Kind": "range", "Rule": "domain", "Target": "Shelly|isA|School", "First": "SouthParkElementary|attends|Shelly", "Second": null, "RuleEnabled": false, "KindWording": "range rule", "KindSortOrder": 5, "TargetName": "Shelly is a School", "TargetSubjectLabel": "Shelly", "TargetPropertyLabel": "is a", "TargetObjectText": "School", "TargetIsConclusion": null, "TargetSubjectNodeKey": "Shelly", "TargetObjectNodeKey": "School", "TargetFirstFiredOrderKey": 0.0, "FirstWords": "South Park Elementary attends Shelly", "SecondWords": null, "FirstIsInEffect": false, "FirstProperty": "attends", "FirstPropertyDomainClass": "Person", "FirstPropertyRangeClass": "School", "FirstSortOrder": 100250, "SecondIsInEffect": null, "FirstHoldsAfterRound1": null, "SecondHoldsAfterRound1": null, "FirstHoldsAfterRound2": null, "SecondHoldsAfterRound2": null, "FirstHoldsAfterRound3": null, "SecondHoldsAfterRound3": null, "FirstHoldsAfterRound4": null, "SecondHoldsAfterRound4": null, "FirstHoldsAfterRound5": null, "SecondHoldsAfterRound5": null, "FirstHolds": null, "SecondHolds": null, "TargetHolds": null, "TargetProperty": "isA", "FirstSnapPosition": 0.0, "SecondSnapPosition": null, "FiredInRound1Unit": 0, "FiredInRound2Unit": 0, "FiredInRound3Unit": 0, "FiredInRound4Unit": 0, "FiredInRound5Unit": 0, "FiredInRound6Unit": 0, "RoundOneSingleFiredUnit": 0, "RoundOneOrderKey": 1002505.0, "PendingUnit": 0, "FiredUnit": 0, "Round": 0, "OrderKey": 50000000.0, "IsChosen": false, "ChosenUnit": 0, "CardText": null, "Name": "range:SouthParkElementary|attends|Shelly>Shelly|isA|School"},
-      {"FiringId": "domain:SouthParkElementary|attends|Kyle>SouthParkElementary|isA|Person", "Kind": "domain", "Rule": "domain", "Target": "SouthParkElementary|isA|Person", "First": "SouthParkElementary|attends|Kyle", "Second": null, "RuleEnabled": false, "KindWording": "domain rule", "KindSortOrder": 4, "TargetName": "South Park Elementary is a Person", "TargetSubjectLabel": "South Park Elementary", "TargetPropertyLabel": "is a", "TargetObjectText": "Person", "TargetIsConclusion": null, "TargetSubjectNodeKey": "SouthParkElementary", "TargetObjectNodeKey": "Person", "TargetFirstFiredOrderKey": 0.0, "FirstWords": "South Park Elementary attends Kyle", "SecondWords": null, "FirstIsInEffect": false, "FirstProperty": "attends", "FirstPropertyDomainClass": "Person", "FirstPropertyRangeClass": "School", "FirstSortOrder": 100251, "SecondIsInEffect": null, "FirstHoldsAfterRound1": null, "SecondHoldsAfterRound1": null, "FirstHoldsAfterRound2": null, "SecondHoldsAfterRound2": null, "FirstHoldsAfterRound3": null, "SecondHoldsAfterRound3": null, "FirstHoldsAfterRound4": null, "SecondHoldsAfterRound4": null, "FirstHoldsAfterRound5": null, "SecondHoldsAfterRound5": null, "FirstHolds": null, "SecondHolds": null, "TargetHolds": null, "TargetProperty": "isA", "FirstSnapPosition": 0.0, "SecondSnapPosition": null, "FiredInRound1Unit": 0, "FiredInRound2Unit": 0, "FiredInRound3Unit": 0, "FiredInRound4Unit": 0, "FiredInRound5Unit": 0, "FiredInRound6Unit": 0, "RoundOneSingleFiredUnit": 0, "RoundOneOrderKey": 1002514.0, "PendingUnit": 0, "FiredUnit": 0, "Round": 0, "OrderKey": 40000000.0, "IsChosen": false, "ChosenUnit": 0, "CardText": null, "Name": "domain:SouthParkElementary|attends|Kyle>SouthParkElementary|isA|Person"},
-      {"FiringId": "range:SouthParkElementary|attends|Kyle>Kyle|isA|School", "Kind": "range", "Rule": "domain", "Target": "Kyle|isA|School", "First": "SouthParkElementary|attends|Kyle", "Second": null, "RuleEnabled": false, "KindWording": "range rule", "KindSortOrder": 5, "TargetName": "Kyle is a School", "TargetSubjectLabel": "Kyle", "TargetPropertyLabel": "is a", "TargetObjectText": "School", "TargetIsConclusion": null, "TargetSubjectNodeKey": "Kyle", "TargetObjectNodeKey": "School", "TargetFirstFiredOrderKey": 0.0, "FirstWords": "South Park Elementary attends Kyle", "SecondWords": null, "FirstIsInEffect": false, "FirstProperty": "attends", "FirstPropertyDomainClass": "Person", "FirstPropertyRangeClass": "School", "FirstSortOrder": 100251, "SecondIsInEffect": null, "FirstHoldsAfterRound1": null, "SecondHoldsAfterRound1": null, "FirstHoldsAfterRound2": null, "SecondHoldsAfterRound2": null, "FirstHoldsAfterRound3": null, "SecondHoldsAfterRound3": null, "FirstHoldsAfterRound4": null, "SecondHoldsAfterRound4": null, "FirstHoldsAfterRound5": null, "SecondHoldsAfterRound5": null, "FirstHolds": null, "SecondHolds": null, "TargetHolds": null, "TargetProperty": "isA", "FirstSnapPosition": 0.0, "SecondSnapPosition": null, "FiredInRound1Unit": 0, "FiredInRound2Unit": 0, "FiredInRound3Unit": 0, "FiredInRound4Unit": 0, "FiredInRound5Unit": 0, "FiredInRound6Unit": 0, "RoundOneSingleFiredUnit": 0, "RoundOneOrderKey": 1002515.0, "PendingUnit": 0, "FiredUnit": 0, "Round": 0, "OrderKey": 50000000.0, "IsChosen": false, "ChosenUnit": 0, "CardText": null, "Name": "range:SouthParkElementary|attends|Kyle>Kyle|isA|School"},
-      {"FiringId": "domain:Stan|hasGradeLevel|4>Stan|isA|Person", "Kind": "domain", "Rule": "domain", "Target": "Stan|isA|Person", "First": "Stan|hasGradeLevel|4", "Second": null, "RuleEnabled": false, "KindWording": "domain rule", "KindSortOrder": 4, "TargetName": "Stan is a Person", "TargetSubjectLabel": "Stan", "TargetPropertyLabel": "is a", "TargetObjectText": "Person", "TargetIsConclusion": null, "TargetSubjectNodeKey": "Stan", "TargetObjectNodeKey": "Person", "TargetFirstFiredOrderKey": 0.0, "FirstWords": "Stan has grade level \"4\"^^xsd:integer", "SecondWords": null, "FirstIsInEffect": true, "FirstProperty": "hasGradeLevel", "FirstPropertyDomainClass": "Person", "FirstPropertyRangeClass": null, "FirstSortOrder": 8, "SecondIsInEffect": null, "FirstHoldsAfterRound1": true, "SecondHoldsAfterRound1": null, "FirstHoldsAfterRound2": true, "SecondHoldsAfterRound2": null, "FirstHoldsAfterRound3": true, "SecondHoldsAfterRound3": null, "FirstHoldsAfterRound4": true, "SecondHoldsAfterRound4": null, "FirstHoldsAfterRound5": true, "SecondHoldsAfterRound5": null, "FirstHolds": true, "SecondHolds": null, "TargetHolds": true, "TargetProperty": "isA", "FirstSnapPosition": 8.0, "SecondSnapPosition": null, "FiredInRound1Unit": 0, "FiredInRound2Unit": 0, "FiredInRound3Unit": 0, "FiredInRound4Unit": 0, "FiredInRound5Unit": 0, "FiredInRound6Unit": 0, "RoundOneSingleFiredUnit": 0, "RoundOneOrderKey": 84.0, "PendingUnit": 0, "FiredUnit": 0, "Round": 0, "OrderKey": 840000000.0, "IsChosen": false, "ChosenUnit": 0, "CardText": null, "Name": "domain:Stan|hasGradeLevel|4>Stan|isA|Person"},
-      {"FiringId": "domain:Stan|hasRole|Student>Stan|isA|Person", "Kind": "domain", "Rule": "domain", "Target": "Stan|isA|Person", "First": "Stan|hasRole|Student", "Second": null, "RuleEnabled": false, "KindWording": "domain rule", "KindSortOrder": 4, "TargetName": "Stan is a Person", "TargetSubjectLabel": "Stan", "TargetPropertyLabel": "is a", "TargetObjectText": "Person", "TargetIsConclusion": null, "TargetSubjectNodeKey": "Stan", "TargetObjectNodeKey": "Person", "TargetFirstFiredOrderKey": 0.0, "FirstWords": "Stan has role \"Student\"^^xsd:string", "SecondWords": null, "FirstIsInEffect": true, "FirstProperty": "hasRole", "FirstPropertyDomainClass": "Person", "FirstPropertyRangeClass": null, "FirstSortOrder": 9, "SecondIsInEffect": null, "FirstHoldsAfterRound1": true, "SecondHoldsAfterRound1": null, "FirstHoldsAfterRound2": true, "SecondHoldsAfterRound2": null, "FirstHoldsAfterRound3": true, "SecondHoldsAfterRound3": null, "FirstHoldsAfterRound4": true, "SecondHoldsAfterRound4": null, "FirstHoldsAfterRound5": true, "SecondHoldsAfterRound5": null, "FirstHolds": true, "SecondHolds": null, "TargetHolds": true, "TargetProperty": "isA", "FirstSnapPosition": 9.0, "SecondSnapPosition": null, "FiredInRound1Unit": 0, "FiredInRound2Unit": 0, "FiredInRound3Unit": 0, "FiredInRound4Unit": 0, "FiredInRound5Unit": 0, "FiredInRound6Unit": 0, "RoundOneSingleFiredUnit": 0, "RoundOneOrderKey": 94.0, "PendingUnit": 0, "FiredUnit": 0, "Round": 0, "OrderKey": 940000000.0, "IsChosen": false, "ChosenUnit": 0, "CardText": null, "Name": "domain:Stan|hasRole|Student>Stan|isA|Person"},
-      {"FiringId": "domain:Stan|hasGradeLevel|5>Stan|isA|Person", "Kind": "domain", "Rule": "domain", "Target": "Stan|isA|Person", "First": "Stan|hasGradeLevel|5", "Second": null, "RuleEnabled": false, "KindWording": "domain rule", "KindSortOrder": 4, "TargetName": "Stan is a Person", "TargetSubjectLabel": "Stan", "TargetPropertyLabel": "is a", "TargetObjectText": "Person", "TargetIsConclusion": null, "TargetSubjectNodeKey": "Stan", "TargetObjectNodeKey": "Person", "TargetFirstFiredOrderKey": 0.0, "FirstWords": "Stan has grade level \"5\"^^xsd:integer", "SecondWords": null, "FirstIsInEffect": false, "FirstProperty": "hasGradeLevel", "FirstPropertyDomainClass": "Person", "FirstPropertyRangeClass": null, "FirstSortOrder": 100269, "SecondIsInEffect": null, "FirstHoldsAfterRound1": null, "SecondHoldsAfterRound1": null, "FirstHoldsAfterRound2": null, "SecondHoldsAfterRound2": null, "FirstHoldsAfterRound3": null, "SecondHoldsAfterRound3": null, "FirstHoldsAfterRound4": null, "SecondHoldsAfterRound4": null, "FirstHoldsAfterRound5": null, "SecondHoldsAfterRound5": null, "FirstHolds": null, "SecondHolds": null, "TargetHolds": true, "TargetProperty": "isA", "FirstSnapPosition": 0.0, "SecondSnapPosition": null, "FiredInRound1Unit": 0, "FiredInRound2Unit": 0, "FiredInRound3Unit": 0, "FiredInRound4Unit": 0, "FiredInRound5Unit": 0, "FiredInRound6Unit": 0, "RoundOneSingleFiredUnit": 0, "RoundOneOrderKey": 1002694.0, "PendingUnit": 0, "FiredUnit": 0, "Round": 0, "OrderKey": 40000000.0, "IsChosen": false, "ChosenUnit": 0, "CardText": null, "Name": "domain:Stan|hasGradeLevel|5>Stan|isA|Person"},
+      {"FiringId": "range:Marvin|attends|Randy>Randy|isA|School", "Kind": "range", "Rule": "domain", "Target": "Randy|isA|School", "First": "Marvin|attends|Randy", "Second": null, "RuleEnabled": false, "KindWording": "range rule", "KindSortOrder": 5, "TargetName": "Randy is a School", "TargetSubjectLabel": "Randy", "TargetPropertyLabel": "is a", "TargetObjectText": "School", "TargetIsConclusion": null, "TargetSubjectNodeKey": "Randy", "TargetObjectNodeKey": "School", "TargetFirstFiredOrderKey": 0.0, "FirstWords": "Marvin attends Randy", "SecondWords": null, "FirstIsInEffect": false, "FirstProperty": "attends", "FirstPropertyDomainClass": "Student", "FirstPropertyRangeClass": "School", "FirstSortOrder": 100210, "SecondIsInEffect": null, "FirstHoldsAfterRound1": null, "SecondHoldsAfterRound1": null, "FirstHoldsAfterRound2": null, "SecondHoldsAfterRound2": null, "FirstHoldsAfterRound3": null, "SecondHoldsAfterRound3": null, "FirstHoldsAfterRound4": null, "SecondHoldsAfterRound4": null, "FirstHoldsAfterRound5": null, "SecondHoldsAfterRound5": null, "FirstHolds": null, "SecondHolds": null, "TargetHolds": null, "TargetProperty": "isA", "FirstSnapPosition": 0.0, "SecondSnapPosition": null, "FiredInRound1Unit": 0, "FiredInRound2Unit": 0, "FiredInRound3Unit": 0, "FiredInRound4Unit": 0, "FiredInRound5Unit": 0, "FiredInRound6Unit": 0, "RoundOneSingleFiredUnit": 0, "RoundOneOrderKey": 1002105.0, "PendingUnit": 0, "FiredUnit": 0, "Round": 0, "OrderKey": 50000000.0, "IsChosen": false, "ChosenUnit": 0, "CardText": null, "Name": "range:Marvin|attends|Randy>Randy|isA|School"},
+      {"FiringId": "range:Marvin|attends|Sharon>Sharon|isA|School", "Kind": "range", "Rule": "domain", "Target": "Sharon|isA|School", "First": "Marvin|attends|Sharon", "Second": null, "RuleEnabled": false, "KindWording": "range rule", "KindSortOrder": 5, "TargetName": "Sharon is a School", "TargetSubjectLabel": "Sharon", "TargetPropertyLabel": "is a", "TargetObjectText": "School", "TargetIsConclusion": null, "TargetSubjectNodeKey": "Sharon", "TargetObjectNodeKey": "School", "TargetFirstFiredOrderKey": 0.0, "FirstWords": "Marvin attends Sharon", "SecondWords": null, "FirstIsInEffect": false, "FirstProperty": "attends", "FirstPropertyDomainClass": "Student", "FirstPropertyRangeClass": "School", "FirstSortOrder": 100211, "SecondIsInEffect": null, "FirstHoldsAfterRound1": null, "SecondHoldsAfterRound1": null, "FirstHoldsAfterRound2": null, "SecondHoldsAfterRound2": null, "FirstHoldsAfterRound3": null, "SecondHoldsAfterRound3": null, "FirstHoldsAfterRound4": null, "SecondHoldsAfterRound4": null, "FirstHoldsAfterRound5": null, "SecondHoldsAfterRound5": null, "FirstHolds": null, "SecondHolds": null, "TargetHolds": null, "TargetProperty": "isA", "FirstSnapPosition": 0.0, "SecondSnapPosition": null, "FiredInRound1Unit": 0, "FiredInRound2Unit": 0, "FiredInRound3Unit": 0, "FiredInRound4Unit": 0, "FiredInRound5Unit": 0, "FiredInRound6Unit": 0, "RoundOneSingleFiredUnit": 0, "RoundOneOrderKey": 1002115.0, "PendingUnit": 0, "FiredUnit": 0, "Round": 0, "OrderKey": 50000000.0, "IsChosen": false, "ChosenUnit": 0, "CardText": null, "Name": "range:Marvin|attends|Sharon>Sharon|isA|School"},
+      {"FiringId": "range:Marvin|attends|Stan>Stan|isA|School", "Kind": "range", "Rule": "domain", "Target": "Stan|isA|School", "First": "Marvin|attends|Stan", "Second": null, "RuleEnabled": false, "KindWording": "range rule", "KindSortOrder": 5, "TargetName": "Stan is a School", "TargetSubjectLabel": "Stan", "TargetPropertyLabel": "is a", "TargetObjectText": "School", "TargetIsConclusion": null, "TargetSubjectNodeKey": "Stan", "TargetObjectNodeKey": "School", "TargetFirstFiredOrderKey": 0.0, "FirstWords": "Marvin attends Stan", "SecondWords": null, "FirstIsInEffect": false, "FirstProperty": "attends", "FirstPropertyDomainClass": "Student", "FirstPropertyRangeClass": "School", "FirstSortOrder": 100212, "SecondIsInEffect": null, "FirstHoldsAfterRound1": null, "SecondHoldsAfterRound1": null, "FirstHoldsAfterRound2": null, "SecondHoldsAfterRound2": null, "FirstHoldsAfterRound3": null, "SecondHoldsAfterRound3": null, "FirstHoldsAfterRound4": null, "SecondHoldsAfterRound4": null, "FirstHoldsAfterRound5": null, "SecondHoldsAfterRound5": null, "FirstHolds": null, "SecondHolds": null, "TargetHolds": null, "TargetProperty": "isA", "FirstSnapPosition": 0.0, "SecondSnapPosition": null, "FiredInRound1Unit": 0, "FiredInRound2Unit": 0, "FiredInRound3Unit": 0, "FiredInRound4Unit": 0, "FiredInRound5Unit": 0, "FiredInRound6Unit": 0, "RoundOneSingleFiredUnit": 0, "RoundOneOrderKey": 1002125.0, "PendingUnit": 0, "FiredUnit": 0, "Round": 0, "OrderKey": 50000000.0, "IsChosen": false, "ChosenUnit": 0, "CardText": null, "Name": "range:Marvin|attends|Stan>Stan|isA|School"},
+      {"FiringId": "range:Marvin|attends|Shelly>Shelly|isA|School", "Kind": "range", "Rule": "domain", "Target": "Shelly|isA|School", "First": "Marvin|attends|Shelly", "Second": null, "RuleEnabled": false, "KindWording": "range rule", "KindSortOrder": 5, "TargetName": "Shelly is a School", "TargetSubjectLabel": "Shelly", "TargetPropertyLabel": "is a", "TargetObjectText": "School", "TargetIsConclusion": null, "TargetSubjectNodeKey": "Shelly", "TargetObjectNodeKey": "School", "TargetFirstFiredOrderKey": 0.0, "FirstWords": "Marvin attends Shelly", "SecondWords": null, "FirstIsInEffect": false, "FirstProperty": "attends", "FirstPropertyDomainClass": "Student", "FirstPropertyRangeClass": "School", "FirstSortOrder": 100213, "SecondIsInEffect": null, "FirstHoldsAfterRound1": null, "SecondHoldsAfterRound1": null, "FirstHoldsAfterRound2": null, "SecondHoldsAfterRound2": null, "FirstHoldsAfterRound3": null, "SecondHoldsAfterRound3": null, "FirstHoldsAfterRound4": null, "SecondHoldsAfterRound4": null, "FirstHoldsAfterRound5": null, "SecondHoldsAfterRound5": null, "FirstHolds": null, "SecondHolds": null, "TargetHolds": null, "TargetProperty": "isA", "FirstSnapPosition": 0.0, "SecondSnapPosition": null, "FiredInRound1Unit": 0, "FiredInRound2Unit": 0, "FiredInRound3Unit": 0, "FiredInRound4Unit": 0, "FiredInRound5Unit": 0, "FiredInRound6Unit": 0, "RoundOneSingleFiredUnit": 0, "RoundOneOrderKey": 1002135.0, "PendingUnit": 0, "FiredUnit": 0, "Round": 0, "OrderKey": 50000000.0, "IsChosen": false, "ChosenUnit": 0, "CardText": null, "Name": "range:Marvin|attends|Shelly>Shelly|isA|School"},
+      {"FiringId": "range:Marvin|attends|Kyle>Kyle|isA|School", "Kind": "range", "Rule": "domain", "Target": "Kyle|isA|School", "First": "Marvin|attends|Kyle", "Second": null, "RuleEnabled": false, "KindWording": "range rule", "KindSortOrder": 5, "TargetName": "Kyle is a School", "TargetSubjectLabel": "Kyle", "TargetPropertyLabel": "is a", "TargetObjectText": "School", "TargetIsConclusion": null, "TargetSubjectNodeKey": "Kyle", "TargetObjectNodeKey": "School", "TargetFirstFiredOrderKey": 0.0, "FirstWords": "Marvin attends Kyle", "SecondWords": null, "FirstIsInEffect": false, "FirstProperty": "attends", "FirstPropertyDomainClass": "Student", "FirstPropertyRangeClass": "School", "FirstSortOrder": 100214, "SecondIsInEffect": null, "FirstHoldsAfterRound1": null, "SecondHoldsAfterRound1": null, "FirstHoldsAfterRound2": null, "SecondHoldsAfterRound2": null, "FirstHoldsAfterRound3": null, "SecondHoldsAfterRound3": null, "FirstHoldsAfterRound4": null, "SecondHoldsAfterRound4": null, "FirstHoldsAfterRound5": null, "SecondHoldsAfterRound5": null, "FirstHolds": null, "SecondHolds": null, "TargetHolds": null, "TargetProperty": "isA", "FirstSnapPosition": 0.0, "SecondSnapPosition": null, "FiredInRound1Unit": 0, "FiredInRound2Unit": 0, "FiredInRound3Unit": 0, "FiredInRound4Unit": 0, "FiredInRound5Unit": 0, "FiredInRound6Unit": 0, "RoundOneSingleFiredUnit": 0, "RoundOneOrderKey": 1002145.0, "PendingUnit": 0, "FiredUnit": 0, "Round": 0, "OrderKey": 50000000.0, "IsChosen": false, "ChosenUnit": 0, "CardText": null, "Name": "range:Marvin|attends|Kyle>Kyle|isA|School"},
+      {"FiringId": "range:Marvin|attends|SouthParkElementary>SouthParkElementary|isA|School", "Kind": "range", "Rule": "domain", "Target": "SouthParkElementary|isA|School", "First": "Marvin|attends|SouthParkElementary", "Second": null, "RuleEnabled": false, "KindWording": "range rule", "KindSortOrder": 5, "TargetName": "South Park Elementary is a School", "TargetSubjectLabel": "South Park Elementary", "TargetPropertyLabel": "is a", "TargetObjectText": "School", "TargetIsConclusion": null, "TargetSubjectNodeKey": "SouthParkElementary", "TargetObjectNodeKey": "School", "TargetFirstFiredOrderKey": 0.0, "FirstWords": "Marvin attends South Park Elementary", "SecondWords": null, "FirstIsInEffect": false, "FirstProperty": "attends", "FirstPropertyDomainClass": "Student", "FirstPropertyRangeClass": "School", "FirstSortOrder": 100215, "SecondIsInEffect": null, "FirstHoldsAfterRound1": null, "SecondHoldsAfterRound1": null, "FirstHoldsAfterRound2": null, "SecondHoldsAfterRound2": null, "FirstHoldsAfterRound3": null, "SecondHoldsAfterRound3": null, "FirstHoldsAfterRound4": null, "SecondHoldsAfterRound4": null, "FirstHoldsAfterRound5": null, "SecondHoldsAfterRound5": null, "FirstHolds": null, "SecondHolds": null, "TargetHolds": null, "TargetProperty": "isA", "FirstSnapPosition": 0.0, "SecondSnapPosition": null, "FiredInRound1Unit": 0, "FiredInRound2Unit": 0, "FiredInRound3Unit": 0, "FiredInRound4Unit": 0, "FiredInRound5Unit": 0, "FiredInRound6Unit": 0, "RoundOneSingleFiredUnit": 0, "RoundOneOrderKey": 1002155.0, "PendingUnit": 0, "FiredUnit": 0, "Round": 0, "OrderKey": 50000000.0, "IsChosen": false, "ChosenUnit": 0, "CardText": null, "Name": "range:Marvin|attends|SouthParkElementary>SouthParkElementary|isA|School"},
+      {"FiringId": "range:Randy|attends|Marvin>Marvin|isA|School", "Kind": "range", "Rule": "domain", "Target": "Marvin|isA|School", "First": "Randy|attends|Marvin", "Second": null, "RuleEnabled": false, "KindWording": "range rule", "KindSortOrder": 5, "TargetName": "Marvin is a School", "TargetSubjectLabel": "Marvin", "TargetPropertyLabel": "is a", "TargetObjectText": "School", "TargetIsConclusion": null, "TargetSubjectNodeKey": "Marvin", "TargetObjectNodeKey": "School", "TargetFirstFiredOrderKey": 0.0, "FirstWords": "Randy attends Marvin", "SecondWords": null, "FirstIsInEffect": false, "FirstProperty": "attends", "FirstPropertyDomainClass": "Student", "FirstPropertyRangeClass": "School", "FirstSortOrder": 100216, "SecondIsInEffect": null, "FirstHoldsAfterRound1": null, "SecondHoldsAfterRound1": null, "FirstHoldsAfterRound2": null, "SecondHoldsAfterRound2": null, "FirstHoldsAfterRound3": null, "SecondHoldsAfterRound3": null, "FirstHoldsAfterRound4": null, "SecondHoldsAfterRound4": null, "FirstHoldsAfterRound5": null, "SecondHoldsAfterRound5": null, "FirstHolds": null, "SecondHolds": null, "TargetHolds": null, "TargetProperty": "isA", "FirstSnapPosition": 0.0, "SecondSnapPosition": null, "FiredInRound1Unit": 0, "FiredInRound2Unit": 0, "FiredInRound3Unit": 0, "FiredInRound4Unit": 0, "FiredInRound5Unit": 0, "FiredInRound6Unit": 0, "RoundOneSingleFiredUnit": 0, "RoundOneOrderKey": 1002165.0, "PendingUnit": 0, "FiredUnit": 0, "Round": 0, "OrderKey": 50000000.0, "IsChosen": false, "ChosenUnit": 0, "CardText": null, "Name": "range:Randy|attends|Marvin>Marvin|isA|School"},
+      {"FiringId": "range:Randy|attends|Sharon>Sharon|isA|School", "Kind": "range", "Rule": "domain", "Target": "Sharon|isA|School", "First": "Randy|attends|Sharon", "Second": null, "RuleEnabled": false, "KindWording": "range rule", "KindSortOrder": 5, "TargetName": "Sharon is a School", "TargetSubjectLabel": "Sharon", "TargetPropertyLabel": "is a", "TargetObjectText": "School", "TargetIsConclusion": null, "TargetSubjectNodeKey": "Sharon", "TargetObjectNodeKey": "School", "TargetFirstFiredOrderKey": 0.0, "FirstWords": "Randy attends Sharon", "SecondWords": null, "FirstIsInEffect": false, "FirstProperty": "attends", "FirstPropertyDomainClass": "Student", "FirstPropertyRangeClass": "School", "FirstSortOrder": 100217, "SecondIsInEffect": null, "FirstHoldsAfterRound1": null, "SecondHoldsAfterRound1": null, "FirstHoldsAfterRound2": null, "SecondHoldsAfterRound2": null, "FirstHoldsAfterRound3": null, "SecondHoldsAfterRound3": null, "FirstHoldsAfterRound4": null, "SecondHoldsAfterRound4": null, "FirstHoldsAfterRound5": null, "SecondHoldsAfterRound5": null, "FirstHolds": null, "SecondHolds": null, "TargetHolds": null, "TargetProperty": "isA", "FirstSnapPosition": 0.0, "SecondSnapPosition": null, "FiredInRound1Unit": 0, "FiredInRound2Unit": 0, "FiredInRound3Unit": 0, "FiredInRound4Unit": 0, "FiredInRound5Unit": 0, "FiredInRound6Unit": 0, "RoundOneSingleFiredUnit": 0, "RoundOneOrderKey": 1002175.0, "PendingUnit": 0, "FiredUnit": 0, "Round": 0, "OrderKey": 50000000.0, "IsChosen": false, "ChosenUnit": 0, "CardText": null, "Name": "range:Randy|attends|Sharon>Sharon|isA|School"},
+      {"FiringId": "range:Randy|attends|Stan>Stan|isA|School", "Kind": "range", "Rule": "domain", "Target": "Stan|isA|School", "First": "Randy|attends|Stan", "Second": null, "RuleEnabled": false, "KindWording": "range rule", "KindSortOrder": 5, "TargetName": "Stan is a School", "TargetSubjectLabel": "Stan", "TargetPropertyLabel": "is a", "TargetObjectText": "School", "TargetIsConclusion": null, "TargetSubjectNodeKey": "Stan", "TargetObjectNodeKey": "School", "TargetFirstFiredOrderKey": 0.0, "FirstWords": "Randy attends Stan", "SecondWords": null, "FirstIsInEffect": false, "FirstProperty": "attends", "FirstPropertyDomainClass": "Student", "FirstPropertyRangeClass": "School", "FirstSortOrder": 100218, "SecondIsInEffect": null, "FirstHoldsAfterRound1": null, "SecondHoldsAfterRound1": null, "FirstHoldsAfterRound2": null, "SecondHoldsAfterRound2": null, "FirstHoldsAfterRound3": null, "SecondHoldsAfterRound3": null, "FirstHoldsAfterRound4": null, "SecondHoldsAfterRound4": null, "FirstHoldsAfterRound5": null, "SecondHoldsAfterRound5": null, "FirstHolds": null, "SecondHolds": null, "TargetHolds": null, "TargetProperty": "isA", "FirstSnapPosition": 0.0, "SecondSnapPosition": null, "FiredInRound1Unit": 0, "FiredInRound2Unit": 0, "FiredInRound3Unit": 0, "FiredInRound4Unit": 0, "FiredInRound5Unit": 0, "FiredInRound6Unit": 0, "RoundOneSingleFiredUnit": 0, "RoundOneOrderKey": 1002185.0, "PendingUnit": 0, "FiredUnit": 0, "Round": 0, "OrderKey": 50000000.0, "IsChosen": false, "ChosenUnit": 0, "CardText": null, "Name": "range:Randy|attends|Stan>Stan|isA|School"},
+      {"FiringId": "range:Randy|attends|Shelly>Shelly|isA|School", "Kind": "range", "Rule": "domain", "Target": "Shelly|isA|School", "First": "Randy|attends|Shelly", "Second": null, "RuleEnabled": false, "KindWording": "range rule", "KindSortOrder": 5, "TargetName": "Shelly is a School", "TargetSubjectLabel": "Shelly", "TargetPropertyLabel": "is a", "TargetObjectText": "School", "TargetIsConclusion": null, "TargetSubjectNodeKey": "Shelly", "TargetObjectNodeKey": "School", "TargetFirstFiredOrderKey": 0.0, "FirstWords": "Randy attends Shelly", "SecondWords": null, "FirstIsInEffect": false, "FirstProperty": "attends", "FirstPropertyDomainClass": "Student", "FirstPropertyRangeClass": "School", "FirstSortOrder": 100219, "SecondIsInEffect": null, "FirstHoldsAfterRound1": null, "SecondHoldsAfterRound1": null, "FirstHoldsAfterRound2": null, "SecondHoldsAfterRound2": null, "FirstHoldsAfterRound3": null, "SecondHoldsAfterRound3": null, "FirstHoldsAfterRound4": null, "SecondHoldsAfterRound4": null, "FirstHoldsAfterRound5": null, "SecondHoldsAfterRound5": null, "FirstHolds": null, "SecondHolds": null, "TargetHolds": null, "TargetProperty": "isA", "FirstSnapPosition": 0.0, "SecondSnapPosition": null, "FiredInRound1Unit": 0, "FiredInRound2Unit": 0, "FiredInRound3Unit": 0, "FiredInRound4Unit": 0, "FiredInRound5Unit": 0, "FiredInRound6Unit": 0, "RoundOneSingleFiredUnit": 0, "RoundOneOrderKey": 1002195.0, "PendingUnit": 0, "FiredUnit": 0, "Round": 0, "OrderKey": 50000000.0, "IsChosen": false, "ChosenUnit": 0, "CardText": null, "Name": "range:Randy|attends|Shelly>Shelly|isA|School"},
+      {"FiringId": "range:Randy|attends|Kyle>Kyle|isA|School", "Kind": "range", "Rule": "domain", "Target": "Kyle|isA|School", "First": "Randy|attends|Kyle", "Second": null, "RuleEnabled": false, "KindWording": "range rule", "KindSortOrder": 5, "TargetName": "Kyle is a School", "TargetSubjectLabel": "Kyle", "TargetPropertyLabel": "is a", "TargetObjectText": "School", "TargetIsConclusion": null, "TargetSubjectNodeKey": "Kyle", "TargetObjectNodeKey": "School", "TargetFirstFiredOrderKey": 0.0, "FirstWords": "Randy attends Kyle", "SecondWords": null, "FirstIsInEffect": false, "FirstProperty": "attends", "FirstPropertyDomainClass": "Student", "FirstPropertyRangeClass": "School", "FirstSortOrder": 100220, "SecondIsInEffect": null, "FirstHoldsAfterRound1": null, "SecondHoldsAfterRound1": null, "FirstHoldsAfterRound2": null, "SecondHoldsAfterRound2": null, "FirstHoldsAfterRound3": null, "SecondHoldsAfterRound3": null, "FirstHoldsAfterRound4": null, "SecondHoldsAfterRound4": null, "FirstHoldsAfterRound5": null, "SecondHoldsAfterRound5": null, "FirstHolds": null, "SecondHolds": null, "TargetHolds": null, "TargetProperty": "isA", "FirstSnapPosition": 0.0, "SecondSnapPosition": null, "FiredInRound1Unit": 0, "FiredInRound2Unit": 0, "FiredInRound3Unit": 0, "FiredInRound4Unit": 0, "FiredInRound5Unit": 0, "FiredInRound6Unit": 0, "RoundOneSingleFiredUnit": 0, "RoundOneOrderKey": 1002205.0, "PendingUnit": 0, "FiredUnit": 0, "Round": 0, "OrderKey": 50000000.0, "IsChosen": false, "ChosenUnit": 0, "CardText": null, "Name": "range:Randy|attends|Kyle>Kyle|isA|School"},
+      {"FiringId": "range:Randy|attends|SouthParkElementary>SouthParkElementary|isA|School", "Kind": "range", "Rule": "domain", "Target": "SouthParkElementary|isA|School", "First": "Randy|attends|SouthParkElementary", "Second": null, "RuleEnabled": false, "KindWording": "range rule", "KindSortOrder": 5, "TargetName": "South Park Elementary is a School", "TargetSubjectLabel": "South Park Elementary", "TargetPropertyLabel": "is a", "TargetObjectText": "School", "TargetIsConclusion": null, "TargetSubjectNodeKey": "SouthParkElementary", "TargetObjectNodeKey": "School", "TargetFirstFiredOrderKey": 0.0, "FirstWords": "Randy attends South Park Elementary", "SecondWords": null, "FirstIsInEffect": false, "FirstProperty": "attends", "FirstPropertyDomainClass": "Student", "FirstPropertyRangeClass": "School", "FirstSortOrder": 100221, "SecondIsInEffect": null, "FirstHoldsAfterRound1": null, "SecondHoldsAfterRound1": null, "FirstHoldsAfterRound2": null, "SecondHoldsAfterRound2": null, "FirstHoldsAfterRound3": null, "SecondHoldsAfterRound3": null, "FirstHoldsAfterRound4": null, "SecondHoldsAfterRound4": null, "FirstHoldsAfterRound5": null, "SecondHoldsAfterRound5": null, "FirstHolds": null, "SecondHolds": null, "TargetHolds": null, "TargetProperty": "isA", "FirstSnapPosition": 0.0, "SecondSnapPosition": null, "FiredInRound1Unit": 0, "FiredInRound2Unit": 0, "FiredInRound3Unit": 0, "FiredInRound4Unit": 0, "FiredInRound5Unit": 0, "FiredInRound6Unit": 0, "RoundOneSingleFiredUnit": 0, "RoundOneOrderKey": 1002215.0, "PendingUnit": 0, "FiredUnit": 0, "Round": 0, "OrderKey": 50000000.0, "IsChosen": false, "ChosenUnit": 0, "CardText": null, "Name": "range:Randy|attends|SouthParkElementary>SouthParkElementary|isA|School"},
+      {"FiringId": "range:Sharon|attends|Marvin>Marvin|isA|School", "Kind": "range", "Rule": "domain", "Target": "Marvin|isA|School", "First": "Sharon|attends|Marvin", "Second": null, "RuleEnabled": false, "KindWording": "range rule", "KindSortOrder": 5, "TargetName": "Marvin is a School", "TargetSubjectLabel": "Marvin", "TargetPropertyLabel": "is a", "TargetObjectText": "School", "TargetIsConclusion": null, "TargetSubjectNodeKey": "Marvin", "TargetObjectNodeKey": "School", "TargetFirstFiredOrderKey": 0.0, "FirstWords": "Sharon attends Marvin", "SecondWords": null, "FirstIsInEffect": false, "FirstProperty": "attends", "FirstPropertyDomainClass": "Student", "FirstPropertyRangeClass": "School", "FirstSortOrder": 100222, "SecondIsInEffect": null, "FirstHoldsAfterRound1": null, "SecondHoldsAfterRound1": null, "FirstHoldsAfterRound2": null, "SecondHoldsAfterRound2": null, "FirstHoldsAfterRound3": null, "SecondHoldsAfterRound3": null, "FirstHoldsAfterRound4": null, "SecondHoldsAfterRound4": null, "FirstHoldsAfterRound5": null, "SecondHoldsAfterRound5": null, "FirstHolds": null, "SecondHolds": null, "TargetHolds": null, "TargetProperty": "isA", "FirstSnapPosition": 0.0, "SecondSnapPosition": null, "FiredInRound1Unit": 0, "FiredInRound2Unit": 0, "FiredInRound3Unit": 0, "FiredInRound4Unit": 0, "FiredInRound5Unit": 0, "FiredInRound6Unit": 0, "RoundOneSingleFiredUnit": 0, "RoundOneOrderKey": 1002225.0, "PendingUnit": 0, "FiredUnit": 0, "Round": 0, "OrderKey": 50000000.0, "IsChosen": false, "ChosenUnit": 0, "CardText": null, "Name": "range:Sharon|attends|Marvin>Marvin|isA|School"},
+      {"FiringId": "range:Sharon|attends|Randy>Randy|isA|School", "Kind": "range", "Rule": "domain", "Target": "Randy|isA|School", "First": "Sharon|attends|Randy", "Second": null, "RuleEnabled": false, "KindWording": "range rule", "KindSortOrder": 5, "TargetName": "Randy is a School", "TargetSubjectLabel": "Randy", "TargetPropertyLabel": "is a", "TargetObjectText": "School", "TargetIsConclusion": null, "TargetSubjectNodeKey": "Randy", "TargetObjectNodeKey": "School", "TargetFirstFiredOrderKey": 0.0, "FirstWords": "Sharon attends Randy", "SecondWords": null, "FirstIsInEffect": false, "FirstProperty": "attends", "FirstPropertyDomainClass": "Student", "FirstPropertyRangeClass": "School", "FirstSortOrder": 100223, "SecondIsInEffect": null, "FirstHoldsAfterRound1": null, "SecondHoldsAfterRound1": null, "FirstHoldsAfterRound2": null, "SecondHoldsAfterRound2": null, "FirstHoldsAfterRound3": null, "SecondHoldsAfterRound3": null, "FirstHoldsAfterRound4": null, "SecondHoldsAfterRound4": null, "FirstHoldsAfterRound5": null, "SecondHoldsAfterRound5": null, "FirstHolds": null, "SecondHolds": null, "TargetHolds": null, "TargetProperty": "isA", "FirstSnapPosition": 0.0, "SecondSnapPosition": null, "FiredInRound1Unit": 0, "FiredInRound2Unit": 0, "FiredInRound3Unit": 0, "FiredInRound4Unit": 0, "FiredInRound5Unit": 0, "FiredInRound6Unit": 0, "RoundOneSingleFiredUnit": 0, "RoundOneOrderKey": 1002235.0, "PendingUnit": 0, "FiredUnit": 0, "Round": 0, "OrderKey": 50000000.0, "IsChosen": false, "ChosenUnit": 0, "CardText": null, "Name": "range:Sharon|attends|Randy>Randy|isA|School"},
+      {"FiringId": "range:Sharon|attends|Stan>Stan|isA|School", "Kind": "range", "Rule": "domain", "Target": "Stan|isA|School", "First": "Sharon|attends|Stan", "Second": null, "RuleEnabled": false, "KindWording": "range rule", "KindSortOrder": 5, "TargetName": "Stan is a School", "TargetSubjectLabel": "Stan", "TargetPropertyLabel": "is a", "TargetObjectText": "School", "TargetIsConclusion": null, "TargetSubjectNodeKey": "Stan", "TargetObjectNodeKey": "School", "TargetFirstFiredOrderKey": 0.0, "FirstWords": "Sharon attends Stan", "SecondWords": null, "FirstIsInEffect": false, "FirstProperty": "attends", "FirstPropertyDomainClass": "Student", "FirstPropertyRangeClass": "School", "FirstSortOrder": 100224, "SecondIsInEffect": null, "FirstHoldsAfterRound1": null, "SecondHoldsAfterRound1": null, "FirstHoldsAfterRound2": null, "SecondHoldsAfterRound2": null, "FirstHoldsAfterRound3": null, "SecondHoldsAfterRound3": null, "FirstHoldsAfterRound4": null, "SecondHoldsAfterRound4": null, "FirstHoldsAfterRound5": null, "SecondHoldsAfterRound5": null, "FirstHolds": null, "SecondHolds": null, "TargetHolds": null, "TargetProperty": "isA", "FirstSnapPosition": 0.0, "SecondSnapPosition": null, "FiredInRound1Unit": 0, "FiredInRound2Unit": 0, "FiredInRound3Unit": 0, "FiredInRound4Unit": 0, "FiredInRound5Unit": 0, "FiredInRound6Unit": 0, "RoundOneSingleFiredUnit": 0, "RoundOneOrderKey": 1002245.0, "PendingUnit": 0, "FiredUnit": 0, "Round": 0, "OrderKey": 50000000.0, "IsChosen": false, "ChosenUnit": 0, "CardText": null, "Name": "range:Sharon|attends|Stan>Stan|isA|School"},
+      {"FiringId": "range:Sharon|attends|Shelly>Shelly|isA|School", "Kind": "range", "Rule": "domain", "Target": "Shelly|isA|School", "First": "Sharon|attends|Shelly", "Second": null, "RuleEnabled": false, "KindWording": "range rule", "KindSortOrder": 5, "TargetName": "Shelly is a School", "TargetSubjectLabel": "Shelly", "TargetPropertyLabel": "is a", "TargetObjectText": "School", "TargetIsConclusion": null, "TargetSubjectNodeKey": "Shelly", "TargetObjectNodeKey": "School", "TargetFirstFiredOrderKey": 0.0, "FirstWords": "Sharon attends Shelly", "SecondWords": null, "FirstIsInEffect": false, "FirstProperty": "attends", "FirstPropertyDomainClass": "Student", "FirstPropertyRangeClass": "School", "FirstSortOrder": 100225, "SecondIsInEffect": null, "FirstHoldsAfterRound1": null, "SecondHoldsAfterRound1": null, "FirstHoldsAfterRound2": null, "SecondHoldsAfterRound2": null, "FirstHoldsAfterRound3": null, "SecondHoldsAfterRound3": null, "FirstHoldsAfterRound4": null, "SecondHoldsAfterRound4": null, "FirstHoldsAfterRound5": null, "SecondHoldsAfterRound5": null, "FirstHolds": null, "SecondHolds": null, "TargetHolds": null, "TargetProperty": "isA", "FirstSnapPosition": 0.0, "SecondSnapPosition": null, "FiredInRound1Unit": 0, "FiredInRound2Unit": 0, "FiredInRound3Unit": 0, "FiredInRound4Unit": 0, "FiredInRound5Unit": 0, "FiredInRound6Unit": 0, "RoundOneSingleFiredUnit": 0, "RoundOneOrderKey": 1002255.0, "PendingUnit": 0, "FiredUnit": 0, "Round": 0, "OrderKey": 50000000.0, "IsChosen": false, "ChosenUnit": 0, "CardText": null, "Name": "range:Sharon|attends|Shelly>Shelly|isA|School"},
+      {"FiringId": "range:Sharon|attends|Kyle>Kyle|isA|School", "Kind": "range", "Rule": "domain", "Target": "Kyle|isA|School", "First": "Sharon|attends|Kyle", "Second": null, "RuleEnabled": false, "KindWording": "range rule", "KindSortOrder": 5, "TargetName": "Kyle is a School", "TargetSubjectLabel": "Kyle", "TargetPropertyLabel": "is a", "TargetObjectText": "School", "TargetIsConclusion": null, "TargetSubjectNodeKey": "Kyle", "TargetObjectNodeKey": "School", "TargetFirstFiredOrderKey": 0.0, "FirstWords": "Sharon attends Kyle", "SecondWords": null, "FirstIsInEffect": false, "FirstProperty": "attends", "FirstPropertyDomainClass": "Student", "FirstPropertyRangeClass": "School", "FirstSortOrder": 100226, "SecondIsInEffect": null, "FirstHoldsAfterRound1": null, "SecondHoldsAfterRound1": null, "FirstHoldsAfterRound2": null, "SecondHoldsAfterRound2": null, "FirstHoldsAfterRound3": null, "SecondHoldsAfterRound3": null, "FirstHoldsAfterRound4": null, "SecondHoldsAfterRound4": null, "FirstHoldsAfterRound5": null, "SecondHoldsAfterRound5": null, "FirstHolds": null, "SecondHolds": null, "TargetHolds": null, "TargetProperty": "isA", "FirstSnapPosition": 0.0, "SecondSnapPosition": null, "FiredInRound1Unit": 0, "FiredInRound2Unit": 0, "FiredInRound3Unit": 0, "FiredInRound4Unit": 0, "FiredInRound5Unit": 0, "FiredInRound6Unit": 0, "RoundOneSingleFiredUnit": 0, "RoundOneOrderKey": 1002265.0, "PendingUnit": 0, "FiredUnit": 0, "Round": 0, "OrderKey": 50000000.0, "IsChosen": false, "ChosenUnit": 0, "CardText": null, "Name": "range:Sharon|attends|Kyle>Kyle|isA|School"},
+      {"FiringId": "range:Sharon|attends|SouthParkElementary>SouthParkElementary|isA|School", "Kind": "range", "Rule": "domain", "Target": "SouthParkElementary|isA|School", "First": "Sharon|attends|SouthParkElementary", "Second": null, "RuleEnabled": false, "KindWording": "range rule", "KindSortOrder": 5, "TargetName": "South Park Elementary is a School", "TargetSubjectLabel": "South Park Elementary", "TargetPropertyLabel": "is a", "TargetObjectText": "School", "TargetIsConclusion": null, "TargetSubjectNodeKey": "SouthParkElementary", "TargetObjectNodeKey": "School", "TargetFirstFiredOrderKey": 0.0, "FirstWords": "Sharon attends South Park Elementary", "SecondWords": null, "FirstIsInEffect": false, "FirstProperty": "attends", "FirstPropertyDomainClass": "Student", "FirstPropertyRangeClass": "School", "FirstSortOrder": 100227, "SecondIsInEffect": null, "FirstHoldsAfterRound1": null, "SecondHoldsAfterRound1": null, "FirstHoldsAfterRound2": null, "SecondHoldsAfterRound2": null, "FirstHoldsAfterRound3": null, "SecondHoldsAfterRound3": null, "FirstHoldsAfterRound4": null, "SecondHoldsAfterRound4": null, "FirstHoldsAfterRound5": null, "SecondHoldsAfterRound5": null, "FirstHolds": null, "SecondHolds": null, "TargetHolds": null, "TargetProperty": "isA", "FirstSnapPosition": 0.0, "SecondSnapPosition": null, "FiredInRound1Unit": 0, "FiredInRound2Unit": 0, "FiredInRound3Unit": 0, "FiredInRound4Unit": 0, "FiredInRound5Unit": 0, "FiredInRound6Unit": 0, "RoundOneSingleFiredUnit": 0, "RoundOneOrderKey": 1002275.0, "PendingUnit": 0, "FiredUnit": 0, "Round": 0, "OrderKey": 50000000.0, "IsChosen": false, "ChosenUnit": 0, "CardText": null, "Name": "range:Sharon|attends|SouthParkElementary>SouthParkElementary|isA|School"},
+      {"FiringId": "range:Stan|attends|Marvin>Marvin|isA|School", "Kind": "range", "Rule": "domain", "Target": "Marvin|isA|School", "First": "Stan|attends|Marvin", "Second": null, "RuleEnabled": false, "KindWording": "range rule", "KindSortOrder": 5, "TargetName": "Marvin is a School", "TargetSubjectLabel": "Marvin", "TargetPropertyLabel": "is a", "TargetObjectText": "School", "TargetIsConclusion": null, "TargetSubjectNodeKey": "Marvin", "TargetObjectNodeKey": "School", "TargetFirstFiredOrderKey": 0.0, "FirstWords": "Stan attends Marvin", "SecondWords": null, "FirstIsInEffect": false, "FirstProperty": "attends", "FirstPropertyDomainClass": "Student", "FirstPropertyRangeClass": "School", "FirstSortOrder": 100228, "SecondIsInEffect": null, "FirstHoldsAfterRound1": null, "SecondHoldsAfterRound1": null, "FirstHoldsAfterRound2": null, "SecondHoldsAfterRound2": null, "FirstHoldsAfterRound3": null, "SecondHoldsAfterRound3": null, "FirstHoldsAfterRound4": null, "SecondHoldsAfterRound4": null, "FirstHoldsAfterRound5": null, "SecondHoldsAfterRound5": null, "FirstHolds": null, "SecondHolds": null, "TargetHolds": null, "TargetProperty": "isA", "FirstSnapPosition": 0.0, "SecondSnapPosition": null, "FiredInRound1Unit": 0, "FiredInRound2Unit": 0, "FiredInRound3Unit": 0, "FiredInRound4Unit": 0, "FiredInRound5Unit": 0, "FiredInRound6Unit": 0, "RoundOneSingleFiredUnit": 0, "RoundOneOrderKey": 1002285.0, "PendingUnit": 0, "FiredUnit": 0, "Round": 0, "OrderKey": 50000000.0, "IsChosen": false, "ChosenUnit": 0, "CardText": null, "Name": "range:Stan|attends|Marvin>Marvin|isA|School"},
+      {"FiringId": "range:Stan|attends|Randy>Randy|isA|School", "Kind": "range", "Rule": "domain", "Target": "Randy|isA|School", "First": "Stan|attends|Randy", "Second": null, "RuleEnabled": false, "KindWording": "range rule", "KindSortOrder": 5, "TargetName": "Randy is a School", "TargetSubjectLabel": "Randy", "TargetPropertyLabel": "is a", "TargetObjectText": "School", "TargetIsConclusion": null, "TargetSubjectNodeKey": "Randy", "TargetObjectNodeKey": "School", "TargetFirstFiredOrderKey": 0.0, "FirstWords": "Stan attends Randy", "SecondWords": null, "FirstIsInEffect": false, "FirstProperty": "attends", "FirstPropertyDomainClass": "Student", "FirstPropertyRangeClass": "School", "FirstSortOrder": 100229, "SecondIsInEffect": null, "FirstHoldsAfterRound1": null, "SecondHoldsAfterRound1": null, "FirstHoldsAfterRound2": null, "SecondHoldsAfterRound2": null, "FirstHoldsAfterRound3": null, "SecondHoldsAfterRound3": null, "FirstHoldsAfterRound4": null, "SecondHoldsAfterRound4": null, "FirstHoldsAfterRound5": null, "SecondHoldsAfterRound5": null, "FirstHolds": null, "SecondHolds": null, "TargetHolds": null, "TargetProperty": "isA", "FirstSnapPosition": 0.0, "SecondSnapPosition": null, "FiredInRound1Unit": 0, "FiredInRound2Unit": 0, "FiredInRound3Unit": 0, "FiredInRound4Unit": 0, "FiredInRound5Unit": 0, "FiredInRound6Unit": 0, "RoundOneSingleFiredUnit": 0, "RoundOneOrderKey": 1002295.0, "PendingUnit": 0, "FiredUnit": 0, "Round": 0, "OrderKey": 50000000.0, "IsChosen": false, "ChosenUnit": 0, "CardText": null, "Name": "range:Stan|attends|Randy>Randy|isA|School"},
+      {"FiringId": "range:Stan|attends|Sharon>Sharon|isA|School", "Kind": "range", "Rule": "domain", "Target": "Sharon|isA|School", "First": "Stan|attends|Sharon", "Second": null, "RuleEnabled": false, "KindWording": "range rule", "KindSortOrder": 5, "TargetName": "Sharon is a School", "TargetSubjectLabel": "Sharon", "TargetPropertyLabel": "is a", "TargetObjectText": "School", "TargetIsConclusion": null, "TargetSubjectNodeKey": "Sharon", "TargetObjectNodeKey": "School", "TargetFirstFiredOrderKey": 0.0, "FirstWords": "Stan attends Sharon", "SecondWords": null, "FirstIsInEffect": false, "FirstProperty": "attends", "FirstPropertyDomainClass": "Student", "FirstPropertyRangeClass": "School", "FirstSortOrder": 100230, "SecondIsInEffect": null, "FirstHoldsAfterRound1": null, "SecondHoldsAfterRound1": null, "FirstHoldsAfterRound2": null, "SecondHoldsAfterRound2": null, "FirstHoldsAfterRound3": null, "SecondHoldsAfterRound3": null, "FirstHoldsAfterRound4": null, "SecondHoldsAfterRound4": null, "FirstHoldsAfterRound5": null, "SecondHoldsAfterRound5": null, "FirstHolds": null, "SecondHolds": null, "TargetHolds": null, "TargetProperty": "isA", "FirstSnapPosition": 0.0, "SecondSnapPosition": null, "FiredInRound1Unit": 0, "FiredInRound2Unit": 0, "FiredInRound3Unit": 0, "FiredInRound4Unit": 0, "FiredInRound5Unit": 0, "FiredInRound6Unit": 0, "RoundOneSingleFiredUnit": 0, "RoundOneOrderKey": 1002305.0, "PendingUnit": 0, "FiredUnit": 0, "Round": 0, "OrderKey": 50000000.0, "IsChosen": false, "ChosenUnit": 0, "CardText": null, "Name": "range:Stan|attends|Sharon>Sharon|isA|School"},
+      {"FiringId": "range:Stan|attends|Shelly>Shelly|isA|School", "Kind": "range", "Rule": "domain", "Target": "Shelly|isA|School", "First": "Stan|attends|Shelly", "Second": null, "RuleEnabled": false, "KindWording": "range rule", "KindSortOrder": 5, "TargetName": "Shelly is a School", "TargetSubjectLabel": "Shelly", "TargetPropertyLabel": "is a", "TargetObjectText": "School", "TargetIsConclusion": null, "TargetSubjectNodeKey": "Shelly", "TargetObjectNodeKey": "School", "TargetFirstFiredOrderKey": 0.0, "FirstWords": "Stan attends Shelly", "SecondWords": null, "FirstIsInEffect": false, "FirstProperty": "attends", "FirstPropertyDomainClass": "Student", "FirstPropertyRangeClass": "School", "FirstSortOrder": 100231, "SecondIsInEffect": null, "FirstHoldsAfterRound1": null, "SecondHoldsAfterRound1": null, "FirstHoldsAfterRound2": null, "SecondHoldsAfterRound2": null, "FirstHoldsAfterRound3": null, "SecondHoldsAfterRound3": null, "FirstHoldsAfterRound4": null, "SecondHoldsAfterRound4": null, "FirstHoldsAfterRound5": null, "SecondHoldsAfterRound5": null, "FirstHolds": null, "SecondHolds": null, "TargetHolds": null, "TargetProperty": "isA", "FirstSnapPosition": 0.0, "SecondSnapPosition": null, "FiredInRound1Unit": 0, "FiredInRound2Unit": 0, "FiredInRound3Unit": 0, "FiredInRound4Unit": 0, "FiredInRound5Unit": 0, "FiredInRound6Unit": 0, "RoundOneSingleFiredUnit": 0, "RoundOneOrderKey": 1002315.0, "PendingUnit": 0, "FiredUnit": 0, "Round": 0, "OrderKey": 50000000.0, "IsChosen": false, "ChosenUnit": 0, "CardText": null, "Name": "range:Stan|attends|Shelly>Shelly|isA|School"},
+      {"FiringId": "range:Stan|attends|Kyle>Kyle|isA|School", "Kind": "range", "Rule": "domain", "Target": "Kyle|isA|School", "First": "Stan|attends|Kyle", "Second": null, "RuleEnabled": false, "KindWording": "range rule", "KindSortOrder": 5, "TargetName": "Kyle is a School", "TargetSubjectLabel": "Kyle", "TargetPropertyLabel": "is a", "TargetObjectText": "School", "TargetIsConclusion": null, "TargetSubjectNodeKey": "Kyle", "TargetObjectNodeKey": "School", "TargetFirstFiredOrderKey": 0.0, "FirstWords": "Stan attends Kyle", "SecondWords": null, "FirstIsInEffect": false, "FirstProperty": "attends", "FirstPropertyDomainClass": "Student", "FirstPropertyRangeClass": "School", "FirstSortOrder": 100232, "SecondIsInEffect": null, "FirstHoldsAfterRound1": null, "SecondHoldsAfterRound1": null, "FirstHoldsAfterRound2": null, "SecondHoldsAfterRound2": null, "FirstHoldsAfterRound3": null, "SecondHoldsAfterRound3": null, "FirstHoldsAfterRound4": null, "SecondHoldsAfterRound4": null, "FirstHoldsAfterRound5": null, "SecondHoldsAfterRound5": null, "FirstHolds": null, "SecondHolds": null, "TargetHolds": null, "TargetProperty": "isA", "FirstSnapPosition": 0.0, "SecondSnapPosition": null, "FiredInRound1Unit": 0, "FiredInRound2Unit": 0, "FiredInRound3Unit": 0, "FiredInRound4Unit": 0, "FiredInRound5Unit": 0, "FiredInRound6Unit": 0, "RoundOneSingleFiredUnit": 0, "RoundOneOrderKey": 1002325.0, "PendingUnit": 0, "FiredUnit": 0, "Round": 0, "OrderKey": 50000000.0, "IsChosen": false, "ChosenUnit": 0, "CardText": null, "Name": "range:Stan|attends|Kyle>Kyle|isA|School"},
+      {"FiringId": "range:Stan|attends|SouthParkElementary>SouthParkElementary|isA|School", "Kind": "range", "Rule": "domain", "Target": "SouthParkElementary|isA|School", "First": "Stan|attends|SouthParkElementary", "Second": null, "RuleEnabled": false, "KindWording": "range rule", "KindSortOrder": 5, "TargetName": "South Park Elementary is a School", "TargetSubjectLabel": "South Park Elementary", "TargetPropertyLabel": "is a", "TargetObjectText": "School", "TargetIsConclusion": null, "TargetSubjectNodeKey": "SouthParkElementary", "TargetObjectNodeKey": "School", "TargetFirstFiredOrderKey": 0.0, "FirstWords": "Stan attends South Park Elementary", "SecondWords": null, "FirstIsInEffect": true, "FirstProperty": "attends", "FirstPropertyDomainClass": "Student", "FirstPropertyRangeClass": "School", "FirstSortOrder": 6, "SecondIsInEffect": null, "FirstHoldsAfterRound1": true, "SecondHoldsAfterRound1": null, "FirstHoldsAfterRound2": true, "SecondHoldsAfterRound2": null, "FirstHoldsAfterRound3": true, "SecondHoldsAfterRound3": null, "FirstHoldsAfterRound4": true, "SecondHoldsAfterRound4": null, "FirstHoldsAfterRound5": true, "SecondHoldsAfterRound5": null, "FirstHolds": true, "SecondHolds": null, "TargetHolds": null, "TargetProperty": "isA", "FirstSnapPosition": 6.0, "SecondSnapPosition": null, "FiredInRound1Unit": 0, "FiredInRound2Unit": 0, "FiredInRound3Unit": 0, "FiredInRound4Unit": 0, "FiredInRound5Unit": 0, "FiredInRound6Unit": 0, "RoundOneSingleFiredUnit": 0, "RoundOneOrderKey": 65.0, "PendingUnit": 0, "FiredUnit": 0, "Round": 0, "OrderKey": 650000000.0, "IsChosen": false, "ChosenUnit": 0, "CardText": null, "Name": "range:Stan|attends|SouthParkElementary>SouthParkElementary|isA|School"},
+      {"FiringId": "range:Shelly|attends|Marvin>Marvin|isA|School", "Kind": "range", "Rule": "domain", "Target": "Marvin|isA|School", "First": "Shelly|attends|Marvin", "Second": null, "RuleEnabled": false, "KindWording": "range rule", "KindSortOrder": 5, "TargetName": "Marvin is a School", "TargetSubjectLabel": "Marvin", "TargetPropertyLabel": "is a", "TargetObjectText": "School", "TargetIsConclusion": null, "TargetSubjectNodeKey": "Marvin", "TargetObjectNodeKey": "School", "TargetFirstFiredOrderKey": 0.0, "FirstWords": "Shelly attends Marvin", "SecondWords": null, "FirstIsInEffect": false, "FirstProperty": "attends", "FirstPropertyDomainClass": "Student", "FirstPropertyRangeClass": "School", "FirstSortOrder": 100234, "SecondIsInEffect": null, "FirstHoldsAfterRound1": null, "SecondHoldsAfterRound1": null, "FirstHoldsAfterRound2": null, "SecondHoldsAfterRound2": null, "FirstHoldsAfterRound3": null, "SecondHoldsAfterRound3": null, "FirstHoldsAfterRound4": null, "SecondHoldsAfterRound4": null, "FirstHoldsAfterRound5": null, "SecondHoldsAfterRound5": null, "FirstHolds": null, "SecondHolds": null, "TargetHolds": null, "TargetProperty": "isA", "FirstSnapPosition": 0.0, "SecondSnapPosition": null, "FiredInRound1Unit": 0, "FiredInRound2Unit": 0, "FiredInRound3Unit": 0, "FiredInRound4Unit": 0, "FiredInRound5Unit": 0, "FiredInRound6Unit": 0, "RoundOneSingleFiredUnit": 0, "RoundOneOrderKey": 1002345.0, "PendingUnit": 0, "FiredUnit": 0, "Round": 0, "OrderKey": 50000000.0, "IsChosen": false, "ChosenUnit": 0, "CardText": null, "Name": "range:Shelly|attends|Marvin>Marvin|isA|School"},
+      {"FiringId": "range:Shelly|attends|Randy>Randy|isA|School", "Kind": "range", "Rule": "domain", "Target": "Randy|isA|School", "First": "Shelly|attends|Randy", "Second": null, "RuleEnabled": false, "KindWording": "range rule", "KindSortOrder": 5, "TargetName": "Randy is a School", "TargetSubjectLabel": "Randy", "TargetPropertyLabel": "is a", "TargetObjectText": "School", "TargetIsConclusion": null, "TargetSubjectNodeKey": "Randy", "TargetObjectNodeKey": "School", "TargetFirstFiredOrderKey": 0.0, "FirstWords": "Shelly attends Randy", "SecondWords": null, "FirstIsInEffect": false, "FirstProperty": "attends", "FirstPropertyDomainClass": "Student", "FirstPropertyRangeClass": "School", "FirstSortOrder": 100235, "SecondIsInEffect": null, "FirstHoldsAfterRound1": null, "SecondHoldsAfterRound1": null, "FirstHoldsAfterRound2": null, "SecondHoldsAfterRound2": null, "FirstHoldsAfterRound3": null, "SecondHoldsAfterRound3": null, "FirstHoldsAfterRound4": null, "SecondHoldsAfterRound4": null, "FirstHoldsAfterRound5": null, "SecondHoldsAfterRound5": null, "FirstHolds": null, "SecondHolds": null, "TargetHolds": null, "TargetProperty": "isA", "FirstSnapPosition": 0.0, "SecondSnapPosition": null, "FiredInRound1Unit": 0, "FiredInRound2Unit": 0, "FiredInRound3Unit": 0, "FiredInRound4Unit": 0, "FiredInRound5Unit": 0, "FiredInRound6Unit": 0, "RoundOneSingleFiredUnit": 0, "RoundOneOrderKey": 1002355.0, "PendingUnit": 0, "FiredUnit": 0, "Round": 0, "OrderKey": 50000000.0, "IsChosen": false, "ChosenUnit": 0, "CardText": null, "Name": "range:Shelly|attends|Randy>Randy|isA|School"},
+      {"FiringId": "range:Shelly|attends|Sharon>Sharon|isA|School", "Kind": "range", "Rule": "domain", "Target": "Sharon|isA|School", "First": "Shelly|attends|Sharon", "Second": null, "RuleEnabled": false, "KindWording": "range rule", "KindSortOrder": 5, "TargetName": "Sharon is a School", "TargetSubjectLabel": "Sharon", "TargetPropertyLabel": "is a", "TargetObjectText": "School", "TargetIsConclusion": null, "TargetSubjectNodeKey": "Sharon", "TargetObjectNodeKey": "School", "TargetFirstFiredOrderKey": 0.0, "FirstWords": "Shelly attends Sharon", "SecondWords": null, "FirstIsInEffect": false, "FirstProperty": "attends", "FirstPropertyDomainClass": "Student", "FirstPropertyRangeClass": "School", "FirstSortOrder": 100236, "SecondIsInEffect": null, "FirstHoldsAfterRound1": null, "SecondHoldsAfterRound1": null, "FirstHoldsAfterRound2": null, "SecondHoldsAfterRound2": null, "FirstHoldsAfterRound3": null, "SecondHoldsAfterRound3": null, "FirstHoldsAfterRound4": null, "SecondHoldsAfterRound4": null, "FirstHoldsAfterRound5": null, "SecondHoldsAfterRound5": null, "FirstHolds": null, "SecondHolds": null, "TargetHolds": null, "TargetProperty": "isA", "FirstSnapPosition": 0.0, "SecondSnapPosition": null, "FiredInRound1Unit": 0, "FiredInRound2Unit": 0, "FiredInRound3Unit": 0, "FiredInRound4Unit": 0, "FiredInRound5Unit": 0, "FiredInRound6Unit": 0, "RoundOneSingleFiredUnit": 0, "RoundOneOrderKey": 1002365.0, "PendingUnit": 0, "FiredUnit": 0, "Round": 0, "OrderKey": 50000000.0, "IsChosen": false, "ChosenUnit": 0, "CardText": null, "Name": "range:Shelly|attends|Sharon>Sharon|isA|School"},
+      {"FiringId": "range:Shelly|attends|Stan>Stan|isA|School", "Kind": "range", "Rule": "domain", "Target": "Stan|isA|School", "First": "Shelly|attends|Stan", "Second": null, "RuleEnabled": false, "KindWording": "range rule", "KindSortOrder": 5, "TargetName": "Stan is a School", "TargetSubjectLabel": "Stan", "TargetPropertyLabel": "is a", "TargetObjectText": "School", "TargetIsConclusion": null, "TargetSubjectNodeKey": "Stan", "TargetObjectNodeKey": "School", "TargetFirstFiredOrderKey": 0.0, "FirstWords": "Shelly attends Stan", "SecondWords": null, "FirstIsInEffect": false, "FirstProperty": "attends", "FirstPropertyDomainClass": "Student", "FirstPropertyRangeClass": "School", "FirstSortOrder": 100237, "SecondIsInEffect": null, "FirstHoldsAfterRound1": null, "SecondHoldsAfterRound1": null, "FirstHoldsAfterRound2": null, "SecondHoldsAfterRound2": null, "FirstHoldsAfterRound3": null, "SecondHoldsAfterRound3": null, "FirstHoldsAfterRound4": null, "SecondHoldsAfterRound4": null, "FirstHoldsAfterRound5": null, "SecondHoldsAfterRound5": null, "FirstHolds": null, "SecondHolds": null, "TargetHolds": null, "TargetProperty": "isA", "FirstSnapPosition": 0.0, "SecondSnapPosition": null, "FiredInRound1Unit": 0, "FiredInRound2Unit": 0, "FiredInRound3Unit": 0, "FiredInRound4Unit": 0, "FiredInRound5Unit": 0, "FiredInRound6Unit": 0, "RoundOneSingleFiredUnit": 0, "RoundOneOrderKey": 1002375.0, "PendingUnit": 0, "FiredUnit": 0, "Round": 0, "OrderKey": 50000000.0, "IsChosen": false, "ChosenUnit": 0, "CardText": null, "Name": "range:Shelly|attends|Stan>Stan|isA|School"},
+      {"FiringId": "range:Shelly|attends|Kyle>Kyle|isA|School", "Kind": "range", "Rule": "domain", "Target": "Kyle|isA|School", "First": "Shelly|attends|Kyle", "Second": null, "RuleEnabled": false, "KindWording": "range rule", "KindSortOrder": 5, "TargetName": "Kyle is a School", "TargetSubjectLabel": "Kyle", "TargetPropertyLabel": "is a", "TargetObjectText": "School", "TargetIsConclusion": null, "TargetSubjectNodeKey": "Kyle", "TargetObjectNodeKey": "School", "TargetFirstFiredOrderKey": 0.0, "FirstWords": "Shelly attends Kyle", "SecondWords": null, "FirstIsInEffect": false, "FirstProperty": "attends", "FirstPropertyDomainClass": "Student", "FirstPropertyRangeClass": "School", "FirstSortOrder": 100238, "SecondIsInEffect": null, "FirstHoldsAfterRound1": null, "SecondHoldsAfterRound1": null, "FirstHoldsAfterRound2": null, "SecondHoldsAfterRound2": null, "FirstHoldsAfterRound3": null, "SecondHoldsAfterRound3": null, "FirstHoldsAfterRound4": null, "SecondHoldsAfterRound4": null, "FirstHoldsAfterRound5": null, "SecondHoldsAfterRound5": null, "FirstHolds": null, "SecondHolds": null, "TargetHolds": null, "TargetProperty": "isA", "FirstSnapPosition": 0.0, "SecondSnapPosition": null, "FiredInRound1Unit": 0, "FiredInRound2Unit": 0, "FiredInRound3Unit": 0, "FiredInRound4Unit": 0, "FiredInRound5Unit": 0, "FiredInRound6Unit": 0, "RoundOneSingleFiredUnit": 0, "RoundOneOrderKey": 1002385.0, "PendingUnit": 0, "FiredUnit": 0, "Round": 0, "OrderKey": 50000000.0, "IsChosen": false, "ChosenUnit": 0, "CardText": null, "Name": "range:Shelly|attends|Kyle>Kyle|isA|School"},
+      {"FiringId": "range:Shelly|attends|SouthParkElementary>SouthParkElementary|isA|School", "Kind": "range", "Rule": "domain", "Target": "SouthParkElementary|isA|School", "First": "Shelly|attends|SouthParkElementary", "Second": null, "RuleEnabled": false, "KindWording": "range rule", "KindSortOrder": 5, "TargetName": "South Park Elementary is a School", "TargetSubjectLabel": "South Park Elementary", "TargetPropertyLabel": "is a", "TargetObjectText": "School", "TargetIsConclusion": null, "TargetSubjectNodeKey": "SouthParkElementary", "TargetObjectNodeKey": "School", "TargetFirstFiredOrderKey": 0.0, "FirstWords": "Shelly attends South Park Elementary", "SecondWords": null, "FirstIsInEffect": false, "FirstProperty": "attends", "FirstPropertyDomainClass": "Student", "FirstPropertyRangeClass": "School", "FirstSortOrder": 100239, "SecondIsInEffect": null, "FirstHoldsAfterRound1": null, "SecondHoldsAfterRound1": null, "FirstHoldsAfterRound2": null, "SecondHoldsAfterRound2": null, "FirstHoldsAfterRound3": null, "SecondHoldsAfterRound3": null, "FirstHoldsAfterRound4": null, "SecondHoldsAfterRound4": null, "FirstHoldsAfterRound5": null, "SecondHoldsAfterRound5": null, "FirstHolds": null, "SecondHolds": null, "TargetHolds": null, "TargetProperty": "isA", "FirstSnapPosition": 0.0, "SecondSnapPosition": null, "FiredInRound1Unit": 0, "FiredInRound2Unit": 0, "FiredInRound3Unit": 0, "FiredInRound4Unit": 0, "FiredInRound5Unit": 0, "FiredInRound6Unit": 0, "RoundOneSingleFiredUnit": 0, "RoundOneOrderKey": 1002395.0, "PendingUnit": 0, "FiredUnit": 0, "Round": 0, "OrderKey": 50000000.0, "IsChosen": false, "ChosenUnit": 0, "CardText": null, "Name": "range:Shelly|attends|SouthParkElementary>SouthParkElementary|isA|School"},
+      {"FiringId": "range:Kyle|attends|Marvin>Marvin|isA|School", "Kind": "range", "Rule": "domain", "Target": "Marvin|isA|School", "First": "Kyle|attends|Marvin", "Second": null, "RuleEnabled": false, "KindWording": "range rule", "KindSortOrder": 5, "TargetName": "Marvin is a School", "TargetSubjectLabel": "Marvin", "TargetPropertyLabel": "is a", "TargetObjectText": "School", "TargetIsConclusion": null, "TargetSubjectNodeKey": "Marvin", "TargetObjectNodeKey": "School", "TargetFirstFiredOrderKey": 0.0, "FirstWords": "Kyle attends Marvin", "SecondWords": null, "FirstIsInEffect": false, "FirstProperty": "attends", "FirstPropertyDomainClass": "Student", "FirstPropertyRangeClass": "School", "FirstSortOrder": 100240, "SecondIsInEffect": null, "FirstHoldsAfterRound1": null, "SecondHoldsAfterRound1": null, "FirstHoldsAfterRound2": null, "SecondHoldsAfterRound2": null, "FirstHoldsAfterRound3": null, "SecondHoldsAfterRound3": null, "FirstHoldsAfterRound4": null, "SecondHoldsAfterRound4": null, "FirstHoldsAfterRound5": null, "SecondHoldsAfterRound5": null, "FirstHolds": null, "SecondHolds": null, "TargetHolds": null, "TargetProperty": "isA", "FirstSnapPosition": 0.0, "SecondSnapPosition": null, "FiredInRound1Unit": 0, "FiredInRound2Unit": 0, "FiredInRound3Unit": 0, "FiredInRound4Unit": 0, "FiredInRound5Unit": 0, "FiredInRound6Unit": 0, "RoundOneSingleFiredUnit": 0, "RoundOneOrderKey": 1002405.0, "PendingUnit": 0, "FiredUnit": 0, "Round": 0, "OrderKey": 50000000.0, "IsChosen": false, "ChosenUnit": 0, "CardText": null, "Name": "range:Kyle|attends|Marvin>Marvin|isA|School"},
+      {"FiringId": "range:Kyle|attends|Randy>Randy|isA|School", "Kind": "range", "Rule": "domain", "Target": "Randy|isA|School", "First": "Kyle|attends|Randy", "Second": null, "RuleEnabled": false, "KindWording": "range rule", "KindSortOrder": 5, "TargetName": "Randy is a School", "TargetSubjectLabel": "Randy", "TargetPropertyLabel": "is a", "TargetObjectText": "School", "TargetIsConclusion": null, "TargetSubjectNodeKey": "Randy", "TargetObjectNodeKey": "School", "TargetFirstFiredOrderKey": 0.0, "FirstWords": "Kyle attends Randy", "SecondWords": null, "FirstIsInEffect": false, "FirstProperty": "attends", "FirstPropertyDomainClass": "Student", "FirstPropertyRangeClass": "School", "FirstSortOrder": 100241, "SecondIsInEffect": null, "FirstHoldsAfterRound1": null, "SecondHoldsAfterRound1": null, "FirstHoldsAfterRound2": null, "SecondHoldsAfterRound2": null, "FirstHoldsAfterRound3": null, "SecondHoldsAfterRound3": null, "FirstHoldsAfterRound4": null, "SecondHoldsAfterRound4": null, "FirstHoldsAfterRound5": null, "SecondHoldsAfterRound5": null, "FirstHolds": null, "SecondHolds": null, "TargetHolds": null, "TargetProperty": "isA", "FirstSnapPosition": 0.0, "SecondSnapPosition": null, "FiredInRound1Unit": 0, "FiredInRound2Unit": 0, "FiredInRound3Unit": 0, "FiredInRound4Unit": 0, "FiredInRound5Unit": 0, "FiredInRound6Unit": 0, "RoundOneSingleFiredUnit": 0, "RoundOneOrderKey": 1002415.0, "PendingUnit": 0, "FiredUnit": 0, "Round": 0, "OrderKey": 50000000.0, "IsChosen": false, "ChosenUnit": 0, "CardText": null, "Name": "range:Kyle|attends|Randy>Randy|isA|School"},
+      {"FiringId": "range:Kyle|attends|Sharon>Sharon|isA|School", "Kind": "range", "Rule": "domain", "Target": "Sharon|isA|School", "First": "Kyle|attends|Sharon", "Second": null, "RuleEnabled": false, "KindWording": "range rule", "KindSortOrder": 5, "TargetName": "Sharon is a School", "TargetSubjectLabel": "Sharon", "TargetPropertyLabel": "is a", "TargetObjectText": "School", "TargetIsConclusion": null, "TargetSubjectNodeKey": "Sharon", "TargetObjectNodeKey": "School", "TargetFirstFiredOrderKey": 0.0, "FirstWords": "Kyle attends Sharon", "SecondWords": null, "FirstIsInEffect": false, "FirstProperty": "attends", "FirstPropertyDomainClass": "Student", "FirstPropertyRangeClass": "School", "FirstSortOrder": 100242, "SecondIsInEffect": null, "FirstHoldsAfterRound1": null, "SecondHoldsAfterRound1": null, "FirstHoldsAfterRound2": null, "SecondHoldsAfterRound2": null, "FirstHoldsAfterRound3": null, "SecondHoldsAfterRound3": null, "FirstHoldsAfterRound4": null, "SecondHoldsAfterRound4": null, "FirstHoldsAfterRound5": null, "SecondHoldsAfterRound5": null, "FirstHolds": null, "SecondHolds": null, "TargetHolds": null, "TargetProperty": "isA", "FirstSnapPosition": 0.0, "SecondSnapPosition": null, "FiredInRound1Unit": 0, "FiredInRound2Unit": 0, "FiredInRound3Unit": 0, "FiredInRound4Unit": 0, "FiredInRound5Unit": 0, "FiredInRound6Unit": 0, "RoundOneSingleFiredUnit": 0, "RoundOneOrderKey": 1002425.0, "PendingUnit": 0, "FiredUnit": 0, "Round": 0, "OrderKey": 50000000.0, "IsChosen": false, "ChosenUnit": 0, "CardText": null, "Name": "range:Kyle|attends|Sharon>Sharon|isA|School"},
+      {"FiringId": "range:Kyle|attends|Stan>Stan|isA|School", "Kind": "range", "Rule": "domain", "Target": "Stan|isA|School", "First": "Kyle|attends|Stan", "Second": null, "RuleEnabled": false, "KindWording": "range rule", "KindSortOrder": 5, "TargetName": "Stan is a School", "TargetSubjectLabel": "Stan", "TargetPropertyLabel": "is a", "TargetObjectText": "School", "TargetIsConclusion": null, "TargetSubjectNodeKey": "Stan", "TargetObjectNodeKey": "School", "TargetFirstFiredOrderKey": 0.0, "FirstWords": "Kyle attends Stan", "SecondWords": null, "FirstIsInEffect": false, "FirstProperty": "attends", "FirstPropertyDomainClass": "Student", "FirstPropertyRangeClass": "School", "FirstSortOrder": 100243, "SecondIsInEffect": null, "FirstHoldsAfterRound1": null, "SecondHoldsAfterRound1": null, "FirstHoldsAfterRound2": null, "SecondHoldsAfterRound2": null, "FirstHoldsAfterRound3": null, "SecondHoldsAfterRound3": null, "FirstHoldsAfterRound4": null, "SecondHoldsAfterRound4": null, "FirstHoldsAfterRound5": null, "SecondHoldsAfterRound5": null, "FirstHolds": null, "SecondHolds": null, "TargetHolds": null, "TargetProperty": "isA", "FirstSnapPosition": 0.0, "SecondSnapPosition": null, "FiredInRound1Unit": 0, "FiredInRound2Unit": 0, "FiredInRound3Unit": 0, "FiredInRound4Unit": 0, "FiredInRound5Unit": 0, "FiredInRound6Unit": 0, "RoundOneSingleFiredUnit": 0, "RoundOneOrderKey": 1002435.0, "PendingUnit": 0, "FiredUnit": 0, "Round": 0, "OrderKey": 50000000.0, "IsChosen": false, "ChosenUnit": 0, "CardText": null, "Name": "range:Kyle|attends|Stan>Stan|isA|School"},
+      {"FiringId": "range:Kyle|attends|Shelly>Shelly|isA|School", "Kind": "range", "Rule": "domain", "Target": "Shelly|isA|School", "First": "Kyle|attends|Shelly", "Second": null, "RuleEnabled": false, "KindWording": "range rule", "KindSortOrder": 5, "TargetName": "Shelly is a School", "TargetSubjectLabel": "Shelly", "TargetPropertyLabel": "is a", "TargetObjectText": "School", "TargetIsConclusion": null, "TargetSubjectNodeKey": "Shelly", "TargetObjectNodeKey": "School", "TargetFirstFiredOrderKey": 0.0, "FirstWords": "Kyle attends Shelly", "SecondWords": null, "FirstIsInEffect": false, "FirstProperty": "attends", "FirstPropertyDomainClass": "Student", "FirstPropertyRangeClass": "School", "FirstSortOrder": 100244, "SecondIsInEffect": null, "FirstHoldsAfterRound1": null, "SecondHoldsAfterRound1": null, "FirstHoldsAfterRound2": null, "SecondHoldsAfterRound2": null, "FirstHoldsAfterRound3": null, "SecondHoldsAfterRound3": null, "FirstHoldsAfterRound4": null, "SecondHoldsAfterRound4": null, "FirstHoldsAfterRound5": null, "SecondHoldsAfterRound5": null, "FirstHolds": null, "SecondHolds": null, "TargetHolds": null, "TargetProperty": "isA", "FirstSnapPosition": 0.0, "SecondSnapPosition": null, "FiredInRound1Unit": 0, "FiredInRound2Unit": 0, "FiredInRound3Unit": 0, "FiredInRound4Unit": 0, "FiredInRound5Unit": 0, "FiredInRound6Unit": 0, "RoundOneSingleFiredUnit": 0, "RoundOneOrderKey": 1002445.0, "PendingUnit": 0, "FiredUnit": 0, "Round": 0, "OrderKey": 50000000.0, "IsChosen": false, "ChosenUnit": 0, "CardText": null, "Name": "range:Kyle|attends|Shelly>Shelly|isA|School"},
+      {"FiringId": "range:Kyle|attends|SouthParkElementary>SouthParkElementary|isA|School", "Kind": "range", "Rule": "domain", "Target": "SouthParkElementary|isA|School", "First": "Kyle|attends|SouthParkElementary", "Second": null, "RuleEnabled": false, "KindWording": "range rule", "KindSortOrder": 5, "TargetName": "South Park Elementary is a School", "TargetSubjectLabel": "South Park Elementary", "TargetPropertyLabel": "is a", "TargetObjectText": "School", "TargetIsConclusion": null, "TargetSubjectNodeKey": "SouthParkElementary", "TargetObjectNodeKey": "School", "TargetFirstFiredOrderKey": 0.0, "FirstWords": "Kyle attends South Park Elementary", "SecondWords": null, "FirstIsInEffect": false, "FirstProperty": "attends", "FirstPropertyDomainClass": "Student", "FirstPropertyRangeClass": "School", "FirstSortOrder": 100245, "SecondIsInEffect": null, "FirstHoldsAfterRound1": null, "SecondHoldsAfterRound1": null, "FirstHoldsAfterRound2": null, "SecondHoldsAfterRound2": null, "FirstHoldsAfterRound3": null, "SecondHoldsAfterRound3": null, "FirstHoldsAfterRound4": null, "SecondHoldsAfterRound4": null, "FirstHoldsAfterRound5": null, "SecondHoldsAfterRound5": null, "FirstHolds": null, "SecondHolds": null, "TargetHolds": null, "TargetProperty": "isA", "FirstSnapPosition": 0.0, "SecondSnapPosition": null, "FiredInRound1Unit": 0, "FiredInRound2Unit": 0, "FiredInRound3Unit": 0, "FiredInRound4Unit": 0, "FiredInRound5Unit": 0, "FiredInRound6Unit": 0, "RoundOneSingleFiredUnit": 0, "RoundOneOrderKey": 1002455.0, "PendingUnit": 0, "FiredUnit": 0, "Round": 0, "OrderKey": 50000000.0, "IsChosen": false, "ChosenUnit": 0, "CardText": null, "Name": "range:Kyle|attends|SouthParkElementary>SouthParkElementary|isA|School"},
+      {"FiringId": "range:SouthParkElementary|attends|Marvin>Marvin|isA|School", "Kind": "range", "Rule": "domain", "Target": "Marvin|isA|School", "First": "SouthParkElementary|attends|Marvin", "Second": null, "RuleEnabled": false, "KindWording": "range rule", "KindSortOrder": 5, "TargetName": "Marvin is a School", "TargetSubjectLabel": "Marvin", "TargetPropertyLabel": "is a", "TargetObjectText": "School", "TargetIsConclusion": null, "TargetSubjectNodeKey": "Marvin", "TargetObjectNodeKey": "School", "TargetFirstFiredOrderKey": 0.0, "FirstWords": "South Park Elementary attends Marvin", "SecondWords": null, "FirstIsInEffect": false, "FirstProperty": "attends", "FirstPropertyDomainClass": "Student", "FirstPropertyRangeClass": "School", "FirstSortOrder": 100246, "SecondIsInEffect": null, "FirstHoldsAfterRound1": null, "SecondHoldsAfterRound1": null, "FirstHoldsAfterRound2": null, "SecondHoldsAfterRound2": null, "FirstHoldsAfterRound3": null, "SecondHoldsAfterRound3": null, "FirstHoldsAfterRound4": null, "SecondHoldsAfterRound4": null, "FirstHoldsAfterRound5": null, "SecondHoldsAfterRound5": null, "FirstHolds": null, "SecondHolds": null, "TargetHolds": null, "TargetProperty": "isA", "FirstSnapPosition": 0.0, "SecondSnapPosition": null, "FiredInRound1Unit": 0, "FiredInRound2Unit": 0, "FiredInRound3Unit": 0, "FiredInRound4Unit": 0, "FiredInRound5Unit": 0, "FiredInRound6Unit": 0, "RoundOneSingleFiredUnit": 0, "RoundOneOrderKey": 1002465.0, "PendingUnit": 0, "FiredUnit": 0, "Round": 0, "OrderKey": 50000000.0, "IsChosen": false, "ChosenUnit": 0, "CardText": null, "Name": "range:SouthParkElementary|attends|Marvin>Marvin|isA|School"},
+      {"FiringId": "range:SouthParkElementary|attends|Randy>Randy|isA|School", "Kind": "range", "Rule": "domain", "Target": "Randy|isA|School", "First": "SouthParkElementary|attends|Randy", "Second": null, "RuleEnabled": false, "KindWording": "range rule", "KindSortOrder": 5, "TargetName": "Randy is a School", "TargetSubjectLabel": "Randy", "TargetPropertyLabel": "is a", "TargetObjectText": "School", "TargetIsConclusion": null, "TargetSubjectNodeKey": "Randy", "TargetObjectNodeKey": "School", "TargetFirstFiredOrderKey": 0.0, "FirstWords": "South Park Elementary attends Randy", "SecondWords": null, "FirstIsInEffect": false, "FirstProperty": "attends", "FirstPropertyDomainClass": "Student", "FirstPropertyRangeClass": "School", "FirstSortOrder": 100247, "SecondIsInEffect": null, "FirstHoldsAfterRound1": null, "SecondHoldsAfterRound1": null, "FirstHoldsAfterRound2": null, "SecondHoldsAfterRound2": null, "FirstHoldsAfterRound3": null, "SecondHoldsAfterRound3": null, "FirstHoldsAfterRound4": null, "SecondHoldsAfterRound4": null, "FirstHoldsAfterRound5": null, "SecondHoldsAfterRound5": null, "FirstHolds": null, "SecondHolds": null, "TargetHolds": null, "TargetProperty": "isA", "FirstSnapPosition": 0.0, "SecondSnapPosition": null, "FiredInRound1Unit": 0, "FiredInRound2Unit": 0, "FiredInRound3Unit": 0, "FiredInRound4Unit": 0, "FiredInRound5Unit": 0, "FiredInRound6Unit": 0, "RoundOneSingleFiredUnit": 0, "RoundOneOrderKey": 1002475.0, "PendingUnit": 0, "FiredUnit": 0, "Round": 0, "OrderKey": 50000000.0, "IsChosen": false, "ChosenUnit": 0, "CardText": null, "Name": "range:SouthParkElementary|attends|Randy>Randy|isA|School"},
+      {"FiringId": "range:SouthParkElementary|attends|Sharon>Sharon|isA|School", "Kind": "range", "Rule": "domain", "Target": "Sharon|isA|School", "First": "SouthParkElementary|attends|Sharon", "Second": null, "RuleEnabled": false, "KindWording": "range rule", "KindSortOrder": 5, "TargetName": "Sharon is a School", "TargetSubjectLabel": "Sharon", "TargetPropertyLabel": "is a", "TargetObjectText": "School", "TargetIsConclusion": null, "TargetSubjectNodeKey": "Sharon", "TargetObjectNodeKey": "School", "TargetFirstFiredOrderKey": 0.0, "FirstWords": "South Park Elementary attends Sharon", "SecondWords": null, "FirstIsInEffect": false, "FirstProperty": "attends", "FirstPropertyDomainClass": "Student", "FirstPropertyRangeClass": "School", "FirstSortOrder": 100248, "SecondIsInEffect": null, "FirstHoldsAfterRound1": null, "SecondHoldsAfterRound1": null, "FirstHoldsAfterRound2": null, "SecondHoldsAfterRound2": null, "FirstHoldsAfterRound3": null, "SecondHoldsAfterRound3": null, "FirstHoldsAfterRound4": null, "SecondHoldsAfterRound4": null, "FirstHoldsAfterRound5": null, "SecondHoldsAfterRound5": null, "FirstHolds": null, "SecondHolds": null, "TargetHolds": null, "TargetProperty": "isA", "FirstSnapPosition": 0.0, "SecondSnapPosition": null, "FiredInRound1Unit": 0, "FiredInRound2Unit": 0, "FiredInRound3Unit": 0, "FiredInRound4Unit": 0, "FiredInRound5Unit": 0, "FiredInRound6Unit": 0, "RoundOneSingleFiredUnit": 0, "RoundOneOrderKey": 1002485.0, "PendingUnit": 0, "FiredUnit": 0, "Round": 0, "OrderKey": 50000000.0, "IsChosen": false, "ChosenUnit": 0, "CardText": null, "Name": "range:SouthParkElementary|attends|Sharon>Sharon|isA|School"},
+      {"FiringId": "range:SouthParkElementary|attends|Stan>Stan|isA|School", "Kind": "range", "Rule": "domain", "Target": "Stan|isA|School", "First": "SouthParkElementary|attends|Stan", "Second": null, "RuleEnabled": false, "KindWording": "range rule", "KindSortOrder": 5, "TargetName": "Stan is a School", "TargetSubjectLabel": "Stan", "TargetPropertyLabel": "is a", "TargetObjectText": "School", "TargetIsConclusion": null, "TargetSubjectNodeKey": "Stan", "TargetObjectNodeKey": "School", "TargetFirstFiredOrderKey": 0.0, "FirstWords": "South Park Elementary attends Stan", "SecondWords": null, "FirstIsInEffect": false, "FirstProperty": "attends", "FirstPropertyDomainClass": "Student", "FirstPropertyRangeClass": "School", "FirstSortOrder": 100249, "SecondIsInEffect": null, "FirstHoldsAfterRound1": null, "SecondHoldsAfterRound1": null, "FirstHoldsAfterRound2": null, "SecondHoldsAfterRound2": null, "FirstHoldsAfterRound3": null, "SecondHoldsAfterRound3": null, "FirstHoldsAfterRound4": null, "SecondHoldsAfterRound4": null, "FirstHoldsAfterRound5": null, "SecondHoldsAfterRound5": null, "FirstHolds": null, "SecondHolds": null, "TargetHolds": null, "TargetProperty": "isA", "FirstSnapPosition": 0.0, "SecondSnapPosition": null, "FiredInRound1Unit": 0, "FiredInRound2Unit": 0, "FiredInRound3Unit": 0, "FiredInRound4Unit": 0, "FiredInRound5Unit": 0, "FiredInRound6Unit": 0, "RoundOneSingleFiredUnit": 0, "RoundOneOrderKey": 1002495.0, "PendingUnit": 0, "FiredUnit": 0, "Round": 0, "OrderKey": 50000000.0, "IsChosen": false, "ChosenUnit": 0, "CardText": null, "Name": "range:SouthParkElementary|attends|Stan>Stan|isA|School"},
+      {"FiringId": "range:SouthParkElementary|attends|Shelly>Shelly|isA|School", "Kind": "range", "Rule": "domain", "Target": "Shelly|isA|School", "First": "SouthParkElementary|attends|Shelly", "Second": null, "RuleEnabled": false, "KindWording": "range rule", "KindSortOrder": 5, "TargetName": "Shelly is a School", "TargetSubjectLabel": "Shelly", "TargetPropertyLabel": "is a", "TargetObjectText": "School", "TargetIsConclusion": null, "TargetSubjectNodeKey": "Shelly", "TargetObjectNodeKey": "School", "TargetFirstFiredOrderKey": 0.0, "FirstWords": "South Park Elementary attends Shelly", "SecondWords": null, "FirstIsInEffect": false, "FirstProperty": "attends", "FirstPropertyDomainClass": "Student", "FirstPropertyRangeClass": "School", "FirstSortOrder": 100250, "SecondIsInEffect": null, "FirstHoldsAfterRound1": null, "SecondHoldsAfterRound1": null, "FirstHoldsAfterRound2": null, "SecondHoldsAfterRound2": null, "FirstHoldsAfterRound3": null, "SecondHoldsAfterRound3": null, "FirstHoldsAfterRound4": null, "SecondHoldsAfterRound4": null, "FirstHoldsAfterRound5": null, "SecondHoldsAfterRound5": null, "FirstHolds": null, "SecondHolds": null, "TargetHolds": null, "TargetProperty": "isA", "FirstSnapPosition": 0.0, "SecondSnapPosition": null, "FiredInRound1Unit": 0, "FiredInRound2Unit": 0, "FiredInRound3Unit": 0, "FiredInRound4Unit": 0, "FiredInRound5Unit": 0, "FiredInRound6Unit": 0, "RoundOneSingleFiredUnit": 0, "RoundOneOrderKey": 1002505.0, "PendingUnit": 0, "FiredUnit": 0, "Round": 0, "OrderKey": 50000000.0, "IsChosen": false, "ChosenUnit": 0, "CardText": null, "Name": "range:SouthParkElementary|attends|Shelly>Shelly|isA|School"},
+      {"FiringId": "range:SouthParkElementary|attends|Kyle>Kyle|isA|School", "Kind": "range", "Rule": "domain", "Target": "Kyle|isA|School", "First": "SouthParkElementary|attends|Kyle", "Second": null, "RuleEnabled": false, "KindWording": "range rule", "KindSortOrder": 5, "TargetName": "Kyle is a School", "TargetSubjectLabel": "Kyle", "TargetPropertyLabel": "is a", "TargetObjectText": "School", "TargetIsConclusion": null, "TargetSubjectNodeKey": "Kyle", "TargetObjectNodeKey": "School", "TargetFirstFiredOrderKey": 0.0, "FirstWords": "South Park Elementary attends Kyle", "SecondWords": null, "FirstIsInEffect": false, "FirstProperty": "attends", "FirstPropertyDomainClass": "Student", "FirstPropertyRangeClass": "School", "FirstSortOrder": 100251, "SecondIsInEffect": null, "FirstHoldsAfterRound1": null, "SecondHoldsAfterRound1": null, "FirstHoldsAfterRound2": null, "SecondHoldsAfterRound2": null, "FirstHoldsAfterRound3": null, "SecondHoldsAfterRound3": null, "FirstHoldsAfterRound4": null, "SecondHoldsAfterRound4": null, "FirstHoldsAfterRound5": null, "SecondHoldsAfterRound5": null, "FirstHolds": null, "SecondHolds": null, "TargetHolds": null, "TargetProperty": "isA", "FirstSnapPosition": 0.0, "SecondSnapPosition": null, "FiredInRound1Unit": 0, "FiredInRound2Unit": 0, "FiredInRound3Unit": 0, "FiredInRound4Unit": 0, "FiredInRound5Unit": 0, "FiredInRound6Unit": 0, "RoundOneSingleFiredUnit": 0, "RoundOneOrderKey": 1002515.0, "PendingUnit": 0, "FiredUnit": 0, "Round": 0, "OrderKey": 50000000.0, "IsChosen": false, "ChosenUnit": 0, "CardText": null, "Name": "range:SouthParkElementary|attends|Kyle>Kyle|isA|School"},
       {"FiringId": "chain:Marvin|isParentOf|Randy+Randy|isParentOf|Sharon>Marvin|isGrandparentOf|Sharon", "Kind": "chain", "Rule": "chain", "Target": "Marvin|isGrandparentOf|Sharon", "First": "Marvin|isParentOf|Randy", "Second": "Randy|isParentOf|Sharon", "RuleEnabled": false, "KindWording": "property chain rule", "KindSortOrder": 3, "TargetName": "Marvin is grandparent of Sharon", "TargetSubjectLabel": "Marvin", "TargetPropertyLabel": "is grandparent of", "TargetObjectText": "Sharon", "TargetIsConclusion": null, "TargetSubjectNodeKey": "Marvin", "TargetObjectNodeKey": "Sharon", "TargetFirstFiredOrderKey": 0.0, "FirstWords": "Marvin is parent of Randy", "SecondWords": "Randy is parent of Sharon", "FirstIsInEffect": true, "FirstProperty": "isParentOf", "FirstPropertyDomainClass": null, "FirstPropertyRangeClass": null, "FirstSortOrder": 1, "SecondIsInEffect": false, "FirstHoldsAfterRound1": true, "SecondHoldsAfterRound1": null, "FirstHoldsAfterRound2": true, "SecondHoldsAfterRound2": null, "FirstHoldsAfterRound3": true, "SecondHoldsAfterRound3": null, "FirstHoldsAfterRound4": true, "SecondHoldsAfterRound4": null, "FirstHoldsAfterRound5": true, "SecondHoldsAfterRound5": null, "FirstHolds": true, "SecondHolds": null, "TargetHolds": null, "TargetProperty": "isGrandparentOf", "FirstSnapPosition": 1.0, "SecondSnapPosition": 0.0, "FiredInRound1Unit": 0, "FiredInRound2Unit": 0, "FiredInRound3Unit": 0, "FiredInRound4Unit": 0, "FiredInRound5Unit": 0, "FiredInRound6Unit": 0, "RoundOneSingleFiredUnit": 0, "RoundOneOrderKey": 13.0, "PendingUnit": 0, "FiredUnit": 0, "Round": 0, "OrderKey": 130000000.0, "IsChosen": false, "ChosenUnit": 0, "CardText": null, "Name": "chain:Marvin|isParentOf|Randy+Randy|isParentOf|Sharon>Marvin|isGrandparentOf|Sharon"},
       {"FiringId": "chain:Marvin|isParentOf|Randy+Randy|isParentOf|Stan>Marvin|isGrandparentOf|Stan", "Kind": "chain", "Rule": "chain", "Target": "Marvin|isGrandparentOf|Stan", "First": "Marvin|isParentOf|Randy", "Second": "Randy|isParentOf|Stan", "RuleEnabled": false, "KindWording": "property chain rule", "KindSortOrder": 3, "TargetName": "Marvin is grandparent of Stan", "TargetSubjectLabel": "Marvin", "TargetPropertyLabel": "is grandparent of", "TargetObjectText": "Stan", "TargetIsConclusion": null, "TargetSubjectNodeKey": "Marvin", "TargetObjectNodeKey": "Stan", "TargetFirstFiredOrderKey": 0.0, "FirstWords": "Marvin is parent of Randy", "SecondWords": "Randy is parent of Stan", "FirstIsInEffect": true, "FirstProperty": "isParentOf", "FirstPropertyDomainClass": null, "FirstPropertyRangeClass": null, "FirstSortOrder": 1, "SecondIsInEffect": true, "FirstHoldsAfterRound1": true, "SecondHoldsAfterRound1": true, "FirstHoldsAfterRound2": true, "SecondHoldsAfterRound2": true, "FirstHoldsAfterRound3": true, "SecondHoldsAfterRound3": true, "FirstHoldsAfterRound4": true, "SecondHoldsAfterRound4": true, "FirstHoldsAfterRound5": true, "SecondHoldsAfterRound5": true, "FirstHolds": true, "SecondHolds": true, "TargetHolds": null, "TargetProperty": "isGrandparentOf", "FirstSnapPosition": 1.0, "SecondSnapPosition": 2.0, "FiredInRound1Unit": 0, "FiredInRound2Unit": 0, "FiredInRound3Unit": 0, "FiredInRound4Unit": 0, "FiredInRound5Unit": 0, "FiredInRound6Unit": 0, "RoundOneSingleFiredUnit": 0, "RoundOneOrderKey": 13.0, "PendingUnit": 0, "FiredUnit": 0, "Round": 0, "OrderKey": 130000002.0, "IsChosen": false, "ChosenUnit": 0, "CardText": null, "Name": "chain:Marvin|isParentOf|Randy+Randy|isParentOf|Stan>Marvin|isGrandparentOf|Stan"},
       {"FiringId": "chain:Marvin|isParentOf|Randy+Randy|isParentOf|Shelly>Marvin|isGrandparentOf|Shelly", "Kind": "chain", "Rule": "chain", "Target": "Marvin|isGrandparentOf|Shelly", "First": "Marvin|isParentOf|Randy", "Second": "Randy|isParentOf|Shelly", "RuleEnabled": false, "KindWording": "property chain rule", "KindSortOrder": 3, "TargetName": "Marvin is grandparent of Shelly", "TargetSubjectLabel": "Marvin", "TargetPropertyLabel": "is grandparent of", "TargetObjectText": "Shelly", "TargetIsConclusion": null, "TargetSubjectNodeKey": "Marvin", "TargetObjectNodeKey": "Shelly", "TargetFirstFiredOrderKey": 0.0, "FirstWords": "Marvin is parent of Randy", "SecondWords": "Randy is parent of Shelly", "FirstIsInEffect": true, "FirstProperty": "isParentOf", "FirstPropertyDomainClass": null, "FirstPropertyRangeClass": null, "FirstSortOrder": 1, "SecondIsInEffect": true, "FirstHoldsAfterRound1": true, "SecondHoldsAfterRound1": true, "FirstHoldsAfterRound2": true, "SecondHoldsAfterRound2": true, "FirstHoldsAfterRound3": true, "SecondHoldsAfterRound3": true, "FirstHoldsAfterRound4": true, "SecondHoldsAfterRound4": true, "FirstHoldsAfterRound5": true, "SecondHoldsAfterRound5": true, "FirstHolds": true, "SecondHolds": true, "TargetHolds": null, "TargetProperty": "isGrandparentOf", "FirstSnapPosition": 1.0, "SecondSnapPosition": 3.0, "FiredInRound1Unit": 0, "FiredInRound2Unit": 0, "FiredInRound3Unit": 0, "FiredInRound4Unit": 0, "FiredInRound5Unit": 0, "FiredInRound6Unit": 0, "RoundOneSingleFiredUnit": 0, "RoundOneOrderKey": 13.0, "PendingUnit": 0, "FiredUnit": 0, "Round": 0, "OrderKey": 130000003.0, "IsChosen": false, "ChosenUnit": 0, "CardText": null, "Name": "chain:Marvin|isParentOf|Randy+Randy|isParentOf|Shelly>Marvin|isGrandparentOf|Shelly"},
@@ -1435,7 +1398,59 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {"FiringId": "transitive:SouthParkElementary|isAncestorOf|Kyle+Kyle|isAncestorOf|Randy>SouthParkElementary|isAncestorOf|Randy", "Kind": "transitive", "Rule": "transitive", "Target": "SouthParkElementary|isAncestorOf|Randy", "First": "SouthParkElementary|isAncestorOf|Kyle", "Second": "Kyle|isAncestorOf|Randy", "RuleEnabled": false, "KindWording": "transitive rule", "KindSortOrder": 8, "TargetName": "South Park Elementary is ancestor of Randy", "TargetSubjectLabel": "South Park Elementary", "TargetPropertyLabel": "is ancestor of", "TargetObjectText": "Randy", "TargetIsConclusion": null, "TargetSubjectNodeKey": "SouthParkElementary", "TargetObjectNodeKey": "Randy", "TargetFirstFiredOrderKey": 0.0, "FirstWords": "South Park Elementary is ancestor of Kyle", "SecondWords": "Kyle is ancestor of Randy", "FirstIsInEffect": false, "FirstProperty": "isAncestorOf", "FirstPropertyDomainClass": null, "FirstPropertyRangeClass": null, "FirstSortOrder": 100311, "SecondIsInEffect": false, "FirstHoldsAfterRound1": null, "SecondHoldsAfterRound1": null, "FirstHoldsAfterRound2": null, "SecondHoldsAfterRound2": null, "FirstHoldsAfterRound3": null, "SecondHoldsAfterRound3": null, "FirstHoldsAfterRound4": null, "SecondHoldsAfterRound4": null, "FirstHoldsAfterRound5": null, "SecondHoldsAfterRound5": null, "FirstHolds": null, "SecondHolds": null, "TargetHolds": null, "TargetProperty": "isAncestorOf", "FirstSnapPosition": 0.0, "SecondSnapPosition": 0.0, "FiredInRound1Unit": 0, "FiredInRound2Unit": 0, "FiredInRound3Unit": 0, "FiredInRound4Unit": 0, "FiredInRound5Unit": 0, "FiredInRound6Unit": 0, "RoundOneSingleFiredUnit": 0, "RoundOneOrderKey": 1003118.0, "PendingUnit": 0, "FiredUnit": 0, "Round": 0, "OrderKey": 80000000.0, "IsChosen": false, "ChosenUnit": 0, "CardText": null, "Name": "transitive:SouthParkElementary|isAncestorOf|Kyle+Kyle|isAncestorOf|Randy>SouthParkElementary|isAncestorOf|Randy"},
       {"FiringId": "transitive:SouthParkElementary|isAncestorOf|Kyle+Kyle|isAncestorOf|Sharon>SouthParkElementary|isAncestorOf|Sharon", "Kind": "transitive", "Rule": "transitive", "Target": "SouthParkElementary|isAncestorOf|Sharon", "First": "SouthParkElementary|isAncestorOf|Kyle", "Second": "Kyle|isAncestorOf|Sharon", "RuleEnabled": false, "KindWording": "transitive rule", "KindSortOrder": 8, "TargetName": "South Park Elementary is ancestor of Sharon", "TargetSubjectLabel": "South Park Elementary", "TargetPropertyLabel": "is ancestor of", "TargetObjectText": "Sharon", "TargetIsConclusion": null, "TargetSubjectNodeKey": "SouthParkElementary", "TargetObjectNodeKey": "Sharon", "TargetFirstFiredOrderKey": 0.0, "FirstWords": "South Park Elementary is ancestor of Kyle", "SecondWords": "Kyle is ancestor of Sharon", "FirstIsInEffect": false, "FirstProperty": "isAncestorOf", "FirstPropertyDomainClass": null, "FirstPropertyRangeClass": null, "FirstSortOrder": 100311, "SecondIsInEffect": false, "FirstHoldsAfterRound1": null, "SecondHoldsAfterRound1": null, "FirstHoldsAfterRound2": null, "SecondHoldsAfterRound2": null, "FirstHoldsAfterRound3": null, "SecondHoldsAfterRound3": null, "FirstHoldsAfterRound4": null, "SecondHoldsAfterRound4": null, "FirstHoldsAfterRound5": null, "SecondHoldsAfterRound5": null, "FirstHolds": null, "SecondHolds": null, "TargetHolds": null, "TargetProperty": "isAncestorOf", "FirstSnapPosition": 0.0, "SecondSnapPosition": 0.0, "FiredInRound1Unit": 0, "FiredInRound2Unit": 0, "FiredInRound3Unit": 0, "FiredInRound4Unit": 0, "FiredInRound5Unit": 0, "FiredInRound6Unit": 0, "RoundOneSingleFiredUnit": 0, "RoundOneOrderKey": 1003118.0, "PendingUnit": 0, "FiredUnit": 0, "Round": 0, "OrderKey": 80000000.0, "IsChosen": false, "ChosenUnit": 0, "CardText": null, "Name": "transitive:SouthParkElementary|isAncestorOf|Kyle+Kyle|isAncestorOf|Sharon>SouthParkElementary|isAncestorOf|Sharon"},
       {"FiringId": "transitive:SouthParkElementary|isAncestorOf|Kyle+Kyle|isAncestorOf|Stan>SouthParkElementary|isAncestorOf|Stan", "Kind": "transitive", "Rule": "transitive", "Target": "SouthParkElementary|isAncestorOf|Stan", "First": "SouthParkElementary|isAncestorOf|Kyle", "Second": "Kyle|isAncestorOf|Stan", "RuleEnabled": false, "KindWording": "transitive rule", "KindSortOrder": 8, "TargetName": "South Park Elementary is ancestor of Stan", "TargetSubjectLabel": "South Park Elementary", "TargetPropertyLabel": "is ancestor of", "TargetObjectText": "Stan", "TargetIsConclusion": null, "TargetSubjectNodeKey": "SouthParkElementary", "TargetObjectNodeKey": "Stan", "TargetFirstFiredOrderKey": 0.0, "FirstWords": "South Park Elementary is ancestor of Kyle", "SecondWords": "Kyle is ancestor of Stan", "FirstIsInEffect": false, "FirstProperty": "isAncestorOf", "FirstPropertyDomainClass": null, "FirstPropertyRangeClass": null, "FirstSortOrder": 100311, "SecondIsInEffect": false, "FirstHoldsAfterRound1": null, "SecondHoldsAfterRound1": null, "FirstHoldsAfterRound2": null, "SecondHoldsAfterRound2": null, "FirstHoldsAfterRound3": null, "SecondHoldsAfterRound3": null, "FirstHoldsAfterRound4": null, "SecondHoldsAfterRound4": null, "FirstHoldsAfterRound5": null, "SecondHoldsAfterRound5": null, "FirstHolds": null, "SecondHolds": null, "TargetHolds": null, "TargetProperty": "isAncestorOf", "FirstSnapPosition": 0.0, "SecondSnapPosition": 0.0, "FiredInRound1Unit": 0, "FiredInRound2Unit": 0, "FiredInRound3Unit": 0, "FiredInRound4Unit": 0, "FiredInRound5Unit": 0, "FiredInRound6Unit": 0, "RoundOneSingleFiredUnit": 0, "RoundOneOrderKey": 1003118.0, "PendingUnit": 0, "FiredUnit": 0, "Round": 0, "OrderKey": 80000000.0, "IsChosen": false, "ChosenUnit": 0, "CardText": null, "Name": "transitive:SouthParkElementary|isAncestorOf|Kyle+Kyle|isAncestorOf|Stan>SouthParkElementary|isAncestorOf|Stan"},
-      {"FiringId": "transitive:SouthParkElementary|isAncestorOf|Kyle+Kyle|isAncestorOf|Shelly>SouthParkElementary|isAncestorOf|Shelly", "Kind": "transitive", "Rule": "transitive", "Target": "SouthParkElementary|isAncestorOf|Shelly", "First": "SouthParkElementary|isAncestorOf|Kyle", "Second": "Kyle|isAncestorOf|Shelly", "RuleEnabled": false, "KindWording": "transitive rule", "KindSortOrder": 8, "TargetName": "South Park Elementary is ancestor of Shelly", "TargetSubjectLabel": "South Park Elementary", "TargetPropertyLabel": "is ancestor of", "TargetObjectText": "Shelly", "TargetIsConclusion": null, "TargetSubjectNodeKey": "SouthParkElementary", "TargetObjectNodeKey": "Shelly", "TargetFirstFiredOrderKey": 0.0, "FirstWords": "South Park Elementary is ancestor of Kyle", "SecondWords": "Kyle is ancestor of Shelly", "FirstIsInEffect": false, "FirstProperty": "isAncestorOf", "FirstPropertyDomainClass": null, "FirstPropertyRangeClass": null, "FirstSortOrder": 100311, "SecondIsInEffect": false, "FirstHoldsAfterRound1": null, "SecondHoldsAfterRound1": null, "FirstHoldsAfterRound2": null, "SecondHoldsAfterRound2": null, "FirstHoldsAfterRound3": null, "SecondHoldsAfterRound3": null, "FirstHoldsAfterRound4": null, "SecondHoldsAfterRound4": null, "FirstHoldsAfterRound5": null, "SecondHoldsAfterRound5": null, "FirstHolds": null, "SecondHolds": null, "TargetHolds": null, "TargetProperty": "isAncestorOf", "FirstSnapPosition": 0.0, "SecondSnapPosition": 0.0, "FiredInRound1Unit": 0, "FiredInRound2Unit": 0, "FiredInRound3Unit": 0, "FiredInRound4Unit": 0, "FiredInRound5Unit": 0, "FiredInRound6Unit": 0, "RoundOneSingleFiredUnit": 0, "RoundOneOrderKey": 1003118.0, "PendingUnit": 0, "FiredUnit": 0, "Round": 0, "OrderKey": 80000000.0, "IsChosen": false, "ChosenUnit": 0, "CardText": null, "Name": "transitive:SouthParkElementary|isAncestorOf|Kyle+Kyle|isAncestorOf|Shelly>SouthParkElementary|isAncestorOf|Shelly"}
+      {"FiringId": "transitive:SouthParkElementary|isAncestorOf|Kyle+Kyle|isAncestorOf|Shelly>SouthParkElementary|isAncestorOf|Shelly", "Kind": "transitive", "Rule": "transitive", "Target": "SouthParkElementary|isAncestorOf|Shelly", "First": "SouthParkElementary|isAncestorOf|Kyle", "Second": "Kyle|isAncestorOf|Shelly", "RuleEnabled": false, "KindWording": "transitive rule", "KindSortOrder": 8, "TargetName": "South Park Elementary is ancestor of Shelly", "TargetSubjectLabel": "South Park Elementary", "TargetPropertyLabel": "is ancestor of", "TargetObjectText": "Shelly", "TargetIsConclusion": null, "TargetSubjectNodeKey": "SouthParkElementary", "TargetObjectNodeKey": "Shelly", "TargetFirstFiredOrderKey": 0.0, "FirstWords": "South Park Elementary is ancestor of Kyle", "SecondWords": "Kyle is ancestor of Shelly", "FirstIsInEffect": false, "FirstProperty": "isAncestorOf", "FirstPropertyDomainClass": null, "FirstPropertyRangeClass": null, "FirstSortOrder": 100311, "SecondIsInEffect": false, "FirstHoldsAfterRound1": null, "SecondHoldsAfterRound1": null, "FirstHoldsAfterRound2": null, "SecondHoldsAfterRound2": null, "FirstHoldsAfterRound3": null, "SecondHoldsAfterRound3": null, "FirstHoldsAfterRound4": null, "SecondHoldsAfterRound4": null, "FirstHoldsAfterRound5": null, "SecondHoldsAfterRound5": null, "FirstHolds": null, "SecondHolds": null, "TargetHolds": null, "TargetProperty": "isAncestorOf", "FirstSnapPosition": 0.0, "SecondSnapPosition": 0.0, "FiredInRound1Unit": 0, "FiredInRound2Unit": 0, "FiredInRound3Unit": 0, "FiredInRound4Unit": 0, "FiredInRound5Unit": 0, "FiredInRound6Unit": 0, "RoundOneSingleFiredUnit": 0, "RoundOneOrderKey": 1003118.0, "PendingUnit": 0, "FiredUnit": 0, "Round": 0, "OrderKey": 80000000.0, "IsChosen": false, "ChosenUnit": 0, "CardText": null, "Name": "transitive:SouthParkElementary|isAncestorOf|Kyle+Kyle|isAncestorOf|Shelly>SouthParkElementary|isAncestorOf|Shelly"},
+      {"FiringId": "domain:Marvin|attends|Randy>Marvin|isA|Student", "Kind": "domain", "Rule": "domain", "Target": "Marvin|isA|Student", "First": "Marvin|attends|Randy", "Second": null, "RuleEnabled": false, "KindWording": "domain rule", "KindSortOrder": 4, "TargetName": "Marvin is a Student", "TargetSubjectLabel": "Marvin", "TargetPropertyLabel": "is a", "TargetObjectText": "Student", "TargetIsConclusion": null, "TargetSubjectNodeKey": "Marvin", "TargetObjectNodeKey": "Student", "TargetFirstFiredOrderKey": 0.0, "FirstWords": "Marvin attends Randy", "SecondWords": null, "FirstIsInEffect": false, "FirstProperty": "attends", "FirstPropertyDomainClass": "Student", "FirstPropertyRangeClass": "School", "FirstSortOrder": 100210, "SecondIsInEffect": null, "FirstHoldsAfterRound1": null, "SecondHoldsAfterRound1": null, "FirstHoldsAfterRound2": null, "SecondHoldsAfterRound2": null, "FirstHoldsAfterRound3": null, "SecondHoldsAfterRound3": null, "FirstHoldsAfterRound4": null, "SecondHoldsAfterRound4": null, "FirstHoldsAfterRound5": null, "SecondHoldsAfterRound5": null, "FirstHolds": null, "SecondHolds": null, "TargetHolds": null, "TargetProperty": "isA", "FirstSnapPosition": 0.0, "SecondSnapPosition": null, "FiredInRound1Unit": 0, "FiredInRound2Unit": 0, "FiredInRound3Unit": 0, "FiredInRound4Unit": 0, "FiredInRound5Unit": 0, "FiredInRound6Unit": 0, "RoundOneSingleFiredUnit": 0, "RoundOneOrderKey": 1002104.0, "PendingUnit": 0, "FiredUnit": 0, "Round": 0, "OrderKey": 40000000.0, "IsChosen": false, "ChosenUnit": 0, "CardText": null, "Name": "domain:Marvin|attends|Randy>Marvin|isA|Student"},
+      {"FiringId": "domain:Marvin|attends|Sharon>Marvin|isA|Student", "Kind": "domain", "Rule": "domain", "Target": "Marvin|isA|Student", "First": "Marvin|attends|Sharon", "Second": null, "RuleEnabled": false, "KindWording": "domain rule", "KindSortOrder": 4, "TargetName": "Marvin is a Student", "TargetSubjectLabel": "Marvin", "TargetPropertyLabel": "is a", "TargetObjectText": "Student", "TargetIsConclusion": null, "TargetSubjectNodeKey": "Marvin", "TargetObjectNodeKey": "Student", "TargetFirstFiredOrderKey": 0.0, "FirstWords": "Marvin attends Sharon", "SecondWords": null, "FirstIsInEffect": false, "FirstProperty": "attends", "FirstPropertyDomainClass": "Student", "FirstPropertyRangeClass": "School", "FirstSortOrder": 100211, "SecondIsInEffect": null, "FirstHoldsAfterRound1": null, "SecondHoldsAfterRound1": null, "FirstHoldsAfterRound2": null, "SecondHoldsAfterRound2": null, "FirstHoldsAfterRound3": null, "SecondHoldsAfterRound3": null, "FirstHoldsAfterRound4": null, "SecondHoldsAfterRound4": null, "FirstHoldsAfterRound5": null, "SecondHoldsAfterRound5": null, "FirstHolds": null, "SecondHolds": null, "TargetHolds": null, "TargetProperty": "isA", "FirstSnapPosition": 0.0, "SecondSnapPosition": null, "FiredInRound1Unit": 0, "FiredInRound2Unit": 0, "FiredInRound3Unit": 0, "FiredInRound4Unit": 0, "FiredInRound5Unit": 0, "FiredInRound6Unit": 0, "RoundOneSingleFiredUnit": 0, "RoundOneOrderKey": 1002114.0, "PendingUnit": 0, "FiredUnit": 0, "Round": 0, "OrderKey": 40000000.0, "IsChosen": false, "ChosenUnit": 0, "CardText": null, "Name": "domain:Marvin|attends|Sharon>Marvin|isA|Student"},
+      {"FiringId": "domain:Marvin|attends|Stan>Marvin|isA|Student", "Kind": "domain", "Rule": "domain", "Target": "Marvin|isA|Student", "First": "Marvin|attends|Stan", "Second": null, "RuleEnabled": false, "KindWording": "domain rule", "KindSortOrder": 4, "TargetName": "Marvin is a Student", "TargetSubjectLabel": "Marvin", "TargetPropertyLabel": "is a", "TargetObjectText": "Student", "TargetIsConclusion": null, "TargetSubjectNodeKey": "Marvin", "TargetObjectNodeKey": "Student", "TargetFirstFiredOrderKey": 0.0, "FirstWords": "Marvin attends Stan", "SecondWords": null, "FirstIsInEffect": false, "FirstProperty": "attends", "FirstPropertyDomainClass": "Student", "FirstPropertyRangeClass": "School", "FirstSortOrder": 100212, "SecondIsInEffect": null, "FirstHoldsAfterRound1": null, "SecondHoldsAfterRound1": null, "FirstHoldsAfterRound2": null, "SecondHoldsAfterRound2": null, "FirstHoldsAfterRound3": null, "SecondHoldsAfterRound3": null, "FirstHoldsAfterRound4": null, "SecondHoldsAfterRound4": null, "FirstHoldsAfterRound5": null, "SecondHoldsAfterRound5": null, "FirstHolds": null, "SecondHolds": null, "TargetHolds": null, "TargetProperty": "isA", "FirstSnapPosition": 0.0, "SecondSnapPosition": null, "FiredInRound1Unit": 0, "FiredInRound2Unit": 0, "FiredInRound3Unit": 0, "FiredInRound4Unit": 0, "FiredInRound5Unit": 0, "FiredInRound6Unit": 0, "RoundOneSingleFiredUnit": 0, "RoundOneOrderKey": 1002124.0, "PendingUnit": 0, "FiredUnit": 0, "Round": 0, "OrderKey": 40000000.0, "IsChosen": false, "ChosenUnit": 0, "CardText": null, "Name": "domain:Marvin|attends|Stan>Marvin|isA|Student"},
+      {"FiringId": "domain:Marvin|attends|Shelly>Marvin|isA|Student", "Kind": "domain", "Rule": "domain", "Target": "Marvin|isA|Student", "First": "Marvin|attends|Shelly", "Second": null, "RuleEnabled": false, "KindWording": "domain rule", "KindSortOrder": 4, "TargetName": "Marvin is a Student", "TargetSubjectLabel": "Marvin", "TargetPropertyLabel": "is a", "TargetObjectText": "Student", "TargetIsConclusion": null, "TargetSubjectNodeKey": "Marvin", "TargetObjectNodeKey": "Student", "TargetFirstFiredOrderKey": 0.0, "FirstWords": "Marvin attends Shelly", "SecondWords": null, "FirstIsInEffect": false, "FirstProperty": "attends", "FirstPropertyDomainClass": "Student", "FirstPropertyRangeClass": "School", "FirstSortOrder": 100213, "SecondIsInEffect": null, "FirstHoldsAfterRound1": null, "SecondHoldsAfterRound1": null, "FirstHoldsAfterRound2": null, "SecondHoldsAfterRound2": null, "FirstHoldsAfterRound3": null, "SecondHoldsAfterRound3": null, "FirstHoldsAfterRound4": null, "SecondHoldsAfterRound4": null, "FirstHoldsAfterRound5": null, "SecondHoldsAfterRound5": null, "FirstHolds": null, "SecondHolds": null, "TargetHolds": null, "TargetProperty": "isA", "FirstSnapPosition": 0.0, "SecondSnapPosition": null, "FiredInRound1Unit": 0, "FiredInRound2Unit": 0, "FiredInRound3Unit": 0, "FiredInRound4Unit": 0, "FiredInRound5Unit": 0, "FiredInRound6Unit": 0, "RoundOneSingleFiredUnit": 0, "RoundOneOrderKey": 1002134.0, "PendingUnit": 0, "FiredUnit": 0, "Round": 0, "OrderKey": 40000000.0, "IsChosen": false, "ChosenUnit": 0, "CardText": null, "Name": "domain:Marvin|attends|Shelly>Marvin|isA|Student"},
+      {"FiringId": "domain:Marvin|attends|Kyle>Marvin|isA|Student", "Kind": "domain", "Rule": "domain", "Target": "Marvin|isA|Student", "First": "Marvin|attends|Kyle", "Second": null, "RuleEnabled": false, "KindWording": "domain rule", "KindSortOrder": 4, "TargetName": "Marvin is a Student", "TargetSubjectLabel": "Marvin", "TargetPropertyLabel": "is a", "TargetObjectText": "Student", "TargetIsConclusion": null, "TargetSubjectNodeKey": "Marvin", "TargetObjectNodeKey": "Student", "TargetFirstFiredOrderKey": 0.0, "FirstWords": "Marvin attends Kyle", "SecondWords": null, "FirstIsInEffect": false, "FirstProperty": "attends", "FirstPropertyDomainClass": "Student", "FirstPropertyRangeClass": "School", "FirstSortOrder": 100214, "SecondIsInEffect": null, "FirstHoldsAfterRound1": null, "SecondHoldsAfterRound1": null, "FirstHoldsAfterRound2": null, "SecondHoldsAfterRound2": null, "FirstHoldsAfterRound3": null, "SecondHoldsAfterRound3": null, "FirstHoldsAfterRound4": null, "SecondHoldsAfterRound4": null, "FirstHoldsAfterRound5": null, "SecondHoldsAfterRound5": null, "FirstHolds": null, "SecondHolds": null, "TargetHolds": null, "TargetProperty": "isA", "FirstSnapPosition": 0.0, "SecondSnapPosition": null, "FiredInRound1Unit": 0, "FiredInRound2Unit": 0, "FiredInRound3Unit": 0, "FiredInRound4Unit": 0, "FiredInRound5Unit": 0, "FiredInRound6Unit": 0, "RoundOneSingleFiredUnit": 0, "RoundOneOrderKey": 1002144.0, "PendingUnit": 0, "FiredUnit": 0, "Round": 0, "OrderKey": 40000000.0, "IsChosen": false, "ChosenUnit": 0, "CardText": null, "Name": "domain:Marvin|attends|Kyle>Marvin|isA|Student"},
+      {"FiringId": "domain:Marvin|attends|SouthParkElementary>Marvin|isA|Student", "Kind": "domain", "Rule": "domain", "Target": "Marvin|isA|Student", "First": "Marvin|attends|SouthParkElementary", "Second": null, "RuleEnabled": false, "KindWording": "domain rule", "KindSortOrder": 4, "TargetName": "Marvin is a Student", "TargetSubjectLabel": "Marvin", "TargetPropertyLabel": "is a", "TargetObjectText": "Student", "TargetIsConclusion": null, "TargetSubjectNodeKey": "Marvin", "TargetObjectNodeKey": "Student", "TargetFirstFiredOrderKey": 0.0, "FirstWords": "Marvin attends South Park Elementary", "SecondWords": null, "FirstIsInEffect": false, "FirstProperty": "attends", "FirstPropertyDomainClass": "Student", "FirstPropertyRangeClass": "School", "FirstSortOrder": 100215, "SecondIsInEffect": null, "FirstHoldsAfterRound1": null, "SecondHoldsAfterRound1": null, "FirstHoldsAfterRound2": null, "SecondHoldsAfterRound2": null, "FirstHoldsAfterRound3": null, "SecondHoldsAfterRound3": null, "FirstHoldsAfterRound4": null, "SecondHoldsAfterRound4": null, "FirstHoldsAfterRound5": null, "SecondHoldsAfterRound5": null, "FirstHolds": null, "SecondHolds": null, "TargetHolds": null, "TargetProperty": "isA", "FirstSnapPosition": 0.0, "SecondSnapPosition": null, "FiredInRound1Unit": 0, "FiredInRound2Unit": 0, "FiredInRound3Unit": 0, "FiredInRound4Unit": 0, "FiredInRound5Unit": 0, "FiredInRound6Unit": 0, "RoundOneSingleFiredUnit": 0, "RoundOneOrderKey": 1002154.0, "PendingUnit": 0, "FiredUnit": 0, "Round": 0, "OrderKey": 40000000.0, "IsChosen": false, "ChosenUnit": 0, "CardText": null, "Name": "domain:Marvin|attends|SouthParkElementary>Marvin|isA|Student"},
+      {"FiringId": "domain:Randy|attends|Marvin>Randy|isA|Student", "Kind": "domain", "Rule": "domain", "Target": "Randy|isA|Student", "First": "Randy|attends|Marvin", "Second": null, "RuleEnabled": false, "KindWording": "domain rule", "KindSortOrder": 4, "TargetName": "Randy is a Student", "TargetSubjectLabel": "Randy", "TargetPropertyLabel": "is a", "TargetObjectText": "Student", "TargetIsConclusion": null, "TargetSubjectNodeKey": "Randy", "TargetObjectNodeKey": "Student", "TargetFirstFiredOrderKey": 0.0, "FirstWords": "Randy attends Marvin", "SecondWords": null, "FirstIsInEffect": false, "FirstProperty": "attends", "FirstPropertyDomainClass": "Student", "FirstPropertyRangeClass": "School", "FirstSortOrder": 100216, "SecondIsInEffect": null, "FirstHoldsAfterRound1": null, "SecondHoldsAfterRound1": null, "FirstHoldsAfterRound2": null, "SecondHoldsAfterRound2": null, "FirstHoldsAfterRound3": null, "SecondHoldsAfterRound3": null, "FirstHoldsAfterRound4": null, "SecondHoldsAfterRound4": null, "FirstHoldsAfterRound5": null, "SecondHoldsAfterRound5": null, "FirstHolds": null, "SecondHolds": null, "TargetHolds": null, "TargetProperty": "isA", "FirstSnapPosition": 0.0, "SecondSnapPosition": null, "FiredInRound1Unit": 0, "FiredInRound2Unit": 0, "FiredInRound3Unit": 0, "FiredInRound4Unit": 0, "FiredInRound5Unit": 0, "FiredInRound6Unit": 0, "RoundOneSingleFiredUnit": 0, "RoundOneOrderKey": 1002164.0, "PendingUnit": 0, "FiredUnit": 0, "Round": 0, "OrderKey": 40000000.0, "IsChosen": false, "ChosenUnit": 0, "CardText": null, "Name": "domain:Randy|attends|Marvin>Randy|isA|Student"},
+      {"FiringId": "domain:Randy|attends|Sharon>Randy|isA|Student", "Kind": "domain", "Rule": "domain", "Target": "Randy|isA|Student", "First": "Randy|attends|Sharon", "Second": null, "RuleEnabled": false, "KindWording": "domain rule", "KindSortOrder": 4, "TargetName": "Randy is a Student", "TargetSubjectLabel": "Randy", "TargetPropertyLabel": "is a", "TargetObjectText": "Student", "TargetIsConclusion": null, "TargetSubjectNodeKey": "Randy", "TargetObjectNodeKey": "Student", "TargetFirstFiredOrderKey": 0.0, "FirstWords": "Randy attends Sharon", "SecondWords": null, "FirstIsInEffect": false, "FirstProperty": "attends", "FirstPropertyDomainClass": "Student", "FirstPropertyRangeClass": "School", "FirstSortOrder": 100217, "SecondIsInEffect": null, "FirstHoldsAfterRound1": null, "SecondHoldsAfterRound1": null, "FirstHoldsAfterRound2": null, "SecondHoldsAfterRound2": null, "FirstHoldsAfterRound3": null, "SecondHoldsAfterRound3": null, "FirstHoldsAfterRound4": null, "SecondHoldsAfterRound4": null, "FirstHoldsAfterRound5": null, "SecondHoldsAfterRound5": null, "FirstHolds": null, "SecondHolds": null, "TargetHolds": null, "TargetProperty": "isA", "FirstSnapPosition": 0.0, "SecondSnapPosition": null, "FiredInRound1Unit": 0, "FiredInRound2Unit": 0, "FiredInRound3Unit": 0, "FiredInRound4Unit": 0, "FiredInRound5Unit": 0, "FiredInRound6Unit": 0, "RoundOneSingleFiredUnit": 0, "RoundOneOrderKey": 1002174.0, "PendingUnit": 0, "FiredUnit": 0, "Round": 0, "OrderKey": 40000000.0, "IsChosen": false, "ChosenUnit": 0, "CardText": null, "Name": "domain:Randy|attends|Sharon>Randy|isA|Student"},
+      {"FiringId": "domain:Randy|attends|Stan>Randy|isA|Student", "Kind": "domain", "Rule": "domain", "Target": "Randy|isA|Student", "First": "Randy|attends|Stan", "Second": null, "RuleEnabled": false, "KindWording": "domain rule", "KindSortOrder": 4, "TargetName": "Randy is a Student", "TargetSubjectLabel": "Randy", "TargetPropertyLabel": "is a", "TargetObjectText": "Student", "TargetIsConclusion": null, "TargetSubjectNodeKey": "Randy", "TargetObjectNodeKey": "Student", "TargetFirstFiredOrderKey": 0.0, "FirstWords": "Randy attends Stan", "SecondWords": null, "FirstIsInEffect": false, "FirstProperty": "attends", "FirstPropertyDomainClass": "Student", "FirstPropertyRangeClass": "School", "FirstSortOrder": 100218, "SecondIsInEffect": null, "FirstHoldsAfterRound1": null, "SecondHoldsAfterRound1": null, "FirstHoldsAfterRound2": null, "SecondHoldsAfterRound2": null, "FirstHoldsAfterRound3": null, "SecondHoldsAfterRound3": null, "FirstHoldsAfterRound4": null, "SecondHoldsAfterRound4": null, "FirstHoldsAfterRound5": null, "SecondHoldsAfterRound5": null, "FirstHolds": null, "SecondHolds": null, "TargetHolds": null, "TargetProperty": "isA", "FirstSnapPosition": 0.0, "SecondSnapPosition": null, "FiredInRound1Unit": 0, "FiredInRound2Unit": 0, "FiredInRound3Unit": 0, "FiredInRound4Unit": 0, "FiredInRound5Unit": 0, "FiredInRound6Unit": 0, "RoundOneSingleFiredUnit": 0, "RoundOneOrderKey": 1002184.0, "PendingUnit": 0, "FiredUnit": 0, "Round": 0, "OrderKey": 40000000.0, "IsChosen": false, "ChosenUnit": 0, "CardText": null, "Name": "domain:Randy|attends|Stan>Randy|isA|Student"},
+      {"FiringId": "domain:Randy|attends|Shelly>Randy|isA|Student", "Kind": "domain", "Rule": "domain", "Target": "Randy|isA|Student", "First": "Randy|attends|Shelly", "Second": null, "RuleEnabled": false, "KindWording": "domain rule", "KindSortOrder": 4, "TargetName": "Randy is a Student", "TargetSubjectLabel": "Randy", "TargetPropertyLabel": "is a", "TargetObjectText": "Student", "TargetIsConclusion": null, "TargetSubjectNodeKey": "Randy", "TargetObjectNodeKey": "Student", "TargetFirstFiredOrderKey": 0.0, "FirstWords": "Randy attends Shelly", "SecondWords": null, "FirstIsInEffect": false, "FirstProperty": "attends", "FirstPropertyDomainClass": "Student", "FirstPropertyRangeClass": "School", "FirstSortOrder": 100219, "SecondIsInEffect": null, "FirstHoldsAfterRound1": null, "SecondHoldsAfterRound1": null, "FirstHoldsAfterRound2": null, "SecondHoldsAfterRound2": null, "FirstHoldsAfterRound3": null, "SecondHoldsAfterRound3": null, "FirstHoldsAfterRound4": null, "SecondHoldsAfterRound4": null, "FirstHoldsAfterRound5": null, "SecondHoldsAfterRound5": null, "FirstHolds": null, "SecondHolds": null, "TargetHolds": null, "TargetProperty": "isA", "FirstSnapPosition": 0.0, "SecondSnapPosition": null, "FiredInRound1Unit": 0, "FiredInRound2Unit": 0, "FiredInRound3Unit": 0, "FiredInRound4Unit": 0, "FiredInRound5Unit": 0, "FiredInRound6Unit": 0, "RoundOneSingleFiredUnit": 0, "RoundOneOrderKey": 1002194.0, "PendingUnit": 0, "FiredUnit": 0, "Round": 0, "OrderKey": 40000000.0, "IsChosen": false, "ChosenUnit": 0, "CardText": null, "Name": "domain:Randy|attends|Shelly>Randy|isA|Student"},
+      {"FiringId": "domain:Randy|attends|Kyle>Randy|isA|Student", "Kind": "domain", "Rule": "domain", "Target": "Randy|isA|Student", "First": "Randy|attends|Kyle", "Second": null, "RuleEnabled": false, "KindWording": "domain rule", "KindSortOrder": 4, "TargetName": "Randy is a Student", "TargetSubjectLabel": "Randy", "TargetPropertyLabel": "is a", "TargetObjectText": "Student", "TargetIsConclusion": null, "TargetSubjectNodeKey": "Randy", "TargetObjectNodeKey": "Student", "TargetFirstFiredOrderKey": 0.0, "FirstWords": "Randy attends Kyle", "SecondWords": null, "FirstIsInEffect": false, "FirstProperty": "attends", "FirstPropertyDomainClass": "Student", "FirstPropertyRangeClass": "School", "FirstSortOrder": 100220, "SecondIsInEffect": null, "FirstHoldsAfterRound1": null, "SecondHoldsAfterRound1": null, "FirstHoldsAfterRound2": null, "SecondHoldsAfterRound2": null, "FirstHoldsAfterRound3": null, "SecondHoldsAfterRound3": null, "FirstHoldsAfterRound4": null, "SecondHoldsAfterRound4": null, "FirstHoldsAfterRound5": null, "SecondHoldsAfterRound5": null, "FirstHolds": null, "SecondHolds": null, "TargetHolds": null, "TargetProperty": "isA", "FirstSnapPosition": 0.0, "SecondSnapPosition": null, "FiredInRound1Unit": 0, "FiredInRound2Unit": 0, "FiredInRound3Unit": 0, "FiredInRound4Unit": 0, "FiredInRound5Unit": 0, "FiredInRound6Unit": 0, "RoundOneSingleFiredUnit": 0, "RoundOneOrderKey": 1002204.0, "PendingUnit": 0, "FiredUnit": 0, "Round": 0, "OrderKey": 40000000.0, "IsChosen": false, "ChosenUnit": 0, "CardText": null, "Name": "domain:Randy|attends|Kyle>Randy|isA|Student"},
+      {"FiringId": "domain:Randy|attends|SouthParkElementary>Randy|isA|Student", "Kind": "domain", "Rule": "domain", "Target": "Randy|isA|Student", "First": "Randy|attends|SouthParkElementary", "Second": null, "RuleEnabled": false, "KindWording": "domain rule", "KindSortOrder": 4, "TargetName": "Randy is a Student", "TargetSubjectLabel": "Randy", "TargetPropertyLabel": "is a", "TargetObjectText": "Student", "TargetIsConclusion": null, "TargetSubjectNodeKey": "Randy", "TargetObjectNodeKey": "Student", "TargetFirstFiredOrderKey": 0.0, "FirstWords": "Randy attends South Park Elementary", "SecondWords": null, "FirstIsInEffect": false, "FirstProperty": "attends", "FirstPropertyDomainClass": "Student", "FirstPropertyRangeClass": "School", "FirstSortOrder": 100221, "SecondIsInEffect": null, "FirstHoldsAfterRound1": null, "SecondHoldsAfterRound1": null, "FirstHoldsAfterRound2": null, "SecondHoldsAfterRound2": null, "FirstHoldsAfterRound3": null, "SecondHoldsAfterRound3": null, "FirstHoldsAfterRound4": null, "SecondHoldsAfterRound4": null, "FirstHoldsAfterRound5": null, "SecondHoldsAfterRound5": null, "FirstHolds": null, "SecondHolds": null, "TargetHolds": null, "TargetProperty": "isA", "FirstSnapPosition": 0.0, "SecondSnapPosition": null, "FiredInRound1Unit": 0, "FiredInRound2Unit": 0, "FiredInRound3Unit": 0, "FiredInRound4Unit": 0, "FiredInRound5Unit": 0, "FiredInRound6Unit": 0, "RoundOneSingleFiredUnit": 0, "RoundOneOrderKey": 1002214.0, "PendingUnit": 0, "FiredUnit": 0, "Round": 0, "OrderKey": 40000000.0, "IsChosen": false, "ChosenUnit": 0, "CardText": null, "Name": "domain:Randy|attends|SouthParkElementary>Randy|isA|Student"},
+      {"FiringId": "domain:Sharon|attends|Marvin>Sharon|isA|Student", "Kind": "domain", "Rule": "domain", "Target": "Sharon|isA|Student", "First": "Sharon|attends|Marvin", "Second": null, "RuleEnabled": false, "KindWording": "domain rule", "KindSortOrder": 4, "TargetName": "Sharon is a Student", "TargetSubjectLabel": "Sharon", "TargetPropertyLabel": "is a", "TargetObjectText": "Student", "TargetIsConclusion": null, "TargetSubjectNodeKey": "Sharon", "TargetObjectNodeKey": "Student", "TargetFirstFiredOrderKey": 0.0, "FirstWords": "Sharon attends Marvin", "SecondWords": null, "FirstIsInEffect": false, "FirstProperty": "attends", "FirstPropertyDomainClass": "Student", "FirstPropertyRangeClass": "School", "FirstSortOrder": 100222, "SecondIsInEffect": null, "FirstHoldsAfterRound1": null, "SecondHoldsAfterRound1": null, "FirstHoldsAfterRound2": null, "SecondHoldsAfterRound2": null, "FirstHoldsAfterRound3": null, "SecondHoldsAfterRound3": null, "FirstHoldsAfterRound4": null, "SecondHoldsAfterRound4": null, "FirstHoldsAfterRound5": null, "SecondHoldsAfterRound5": null, "FirstHolds": null, "SecondHolds": null, "TargetHolds": null, "TargetProperty": "isA", "FirstSnapPosition": 0.0, "SecondSnapPosition": null, "FiredInRound1Unit": 0, "FiredInRound2Unit": 0, "FiredInRound3Unit": 0, "FiredInRound4Unit": 0, "FiredInRound5Unit": 0, "FiredInRound6Unit": 0, "RoundOneSingleFiredUnit": 0, "RoundOneOrderKey": 1002224.0, "PendingUnit": 0, "FiredUnit": 0, "Round": 0, "OrderKey": 40000000.0, "IsChosen": false, "ChosenUnit": 0, "CardText": null, "Name": "domain:Sharon|attends|Marvin>Sharon|isA|Student"},
+      {"FiringId": "domain:Sharon|attends|Randy>Sharon|isA|Student", "Kind": "domain", "Rule": "domain", "Target": "Sharon|isA|Student", "First": "Sharon|attends|Randy", "Second": null, "RuleEnabled": false, "KindWording": "domain rule", "KindSortOrder": 4, "TargetName": "Sharon is a Student", "TargetSubjectLabel": "Sharon", "TargetPropertyLabel": "is a", "TargetObjectText": "Student", "TargetIsConclusion": null, "TargetSubjectNodeKey": "Sharon", "TargetObjectNodeKey": "Student", "TargetFirstFiredOrderKey": 0.0, "FirstWords": "Sharon attends Randy", "SecondWords": null, "FirstIsInEffect": false, "FirstProperty": "attends", "FirstPropertyDomainClass": "Student", "FirstPropertyRangeClass": "School", "FirstSortOrder": 100223, "SecondIsInEffect": null, "FirstHoldsAfterRound1": null, "SecondHoldsAfterRound1": null, "FirstHoldsAfterRound2": null, "SecondHoldsAfterRound2": null, "FirstHoldsAfterRound3": null, "SecondHoldsAfterRound3": null, "FirstHoldsAfterRound4": null, "SecondHoldsAfterRound4": null, "FirstHoldsAfterRound5": null, "SecondHoldsAfterRound5": null, "FirstHolds": null, "SecondHolds": null, "TargetHolds": null, "TargetProperty": "isA", "FirstSnapPosition": 0.0, "SecondSnapPosition": null, "FiredInRound1Unit": 0, "FiredInRound2Unit": 0, "FiredInRound3Unit": 0, "FiredInRound4Unit": 0, "FiredInRound5Unit": 0, "FiredInRound6Unit": 0, "RoundOneSingleFiredUnit": 0, "RoundOneOrderKey": 1002234.0, "PendingUnit": 0, "FiredUnit": 0, "Round": 0, "OrderKey": 40000000.0, "IsChosen": false, "ChosenUnit": 0, "CardText": null, "Name": "domain:Sharon|attends|Randy>Sharon|isA|Student"},
+      {"FiringId": "domain:Sharon|attends|Stan>Sharon|isA|Student", "Kind": "domain", "Rule": "domain", "Target": "Sharon|isA|Student", "First": "Sharon|attends|Stan", "Second": null, "RuleEnabled": false, "KindWording": "domain rule", "KindSortOrder": 4, "TargetName": "Sharon is a Student", "TargetSubjectLabel": "Sharon", "TargetPropertyLabel": "is a", "TargetObjectText": "Student", "TargetIsConclusion": null, "TargetSubjectNodeKey": "Sharon", "TargetObjectNodeKey": "Student", "TargetFirstFiredOrderKey": 0.0, "FirstWords": "Sharon attends Stan", "SecondWords": null, "FirstIsInEffect": false, "FirstProperty": "attends", "FirstPropertyDomainClass": "Student", "FirstPropertyRangeClass": "School", "FirstSortOrder": 100224, "SecondIsInEffect": null, "FirstHoldsAfterRound1": null, "SecondHoldsAfterRound1": null, "FirstHoldsAfterRound2": null, "SecondHoldsAfterRound2": null, "FirstHoldsAfterRound3": null, "SecondHoldsAfterRound3": null, "FirstHoldsAfterRound4": null, "SecondHoldsAfterRound4": null, "FirstHoldsAfterRound5": null, "SecondHoldsAfterRound5": null, "FirstHolds": null, "SecondHolds": null, "TargetHolds": null, "TargetProperty": "isA", "FirstSnapPosition": 0.0, "SecondSnapPosition": null, "FiredInRound1Unit": 0, "FiredInRound2Unit": 0, "FiredInRound3Unit": 0, "FiredInRound4Unit": 0, "FiredInRound5Unit": 0, "FiredInRound6Unit": 0, "RoundOneSingleFiredUnit": 0, "RoundOneOrderKey": 1002244.0, "PendingUnit": 0, "FiredUnit": 0, "Round": 0, "OrderKey": 40000000.0, "IsChosen": false, "ChosenUnit": 0, "CardText": null, "Name": "domain:Sharon|attends|Stan>Sharon|isA|Student"},
+      {"FiringId": "domain:Sharon|attends|Shelly>Sharon|isA|Student", "Kind": "domain", "Rule": "domain", "Target": "Sharon|isA|Student", "First": "Sharon|attends|Shelly", "Second": null, "RuleEnabled": false, "KindWording": "domain rule", "KindSortOrder": 4, "TargetName": "Sharon is a Student", "TargetSubjectLabel": "Sharon", "TargetPropertyLabel": "is a", "TargetObjectText": "Student", "TargetIsConclusion": null, "TargetSubjectNodeKey": "Sharon", "TargetObjectNodeKey": "Student", "TargetFirstFiredOrderKey": 0.0, "FirstWords": "Sharon attends Shelly", "SecondWords": null, "FirstIsInEffect": false, "FirstProperty": "attends", "FirstPropertyDomainClass": "Student", "FirstPropertyRangeClass": "School", "FirstSortOrder": 100225, "SecondIsInEffect": null, "FirstHoldsAfterRound1": null, "SecondHoldsAfterRound1": null, "FirstHoldsAfterRound2": null, "SecondHoldsAfterRound2": null, "FirstHoldsAfterRound3": null, "SecondHoldsAfterRound3": null, "FirstHoldsAfterRound4": null, "SecondHoldsAfterRound4": null, "FirstHoldsAfterRound5": null, "SecondHoldsAfterRound5": null, "FirstHolds": null, "SecondHolds": null, "TargetHolds": null, "TargetProperty": "isA", "FirstSnapPosition": 0.0, "SecondSnapPosition": null, "FiredInRound1Unit": 0, "FiredInRound2Unit": 0, "FiredInRound3Unit": 0, "FiredInRound4Unit": 0, "FiredInRound5Unit": 0, "FiredInRound6Unit": 0, "RoundOneSingleFiredUnit": 0, "RoundOneOrderKey": 1002254.0, "PendingUnit": 0, "FiredUnit": 0, "Round": 0, "OrderKey": 40000000.0, "IsChosen": false, "ChosenUnit": 0, "CardText": null, "Name": "domain:Sharon|attends|Shelly>Sharon|isA|Student"},
+      {"FiringId": "domain:Sharon|attends|Kyle>Sharon|isA|Student", "Kind": "domain", "Rule": "domain", "Target": "Sharon|isA|Student", "First": "Sharon|attends|Kyle", "Second": null, "RuleEnabled": false, "KindWording": "domain rule", "KindSortOrder": 4, "TargetName": "Sharon is a Student", "TargetSubjectLabel": "Sharon", "TargetPropertyLabel": "is a", "TargetObjectText": "Student", "TargetIsConclusion": null, "TargetSubjectNodeKey": "Sharon", "TargetObjectNodeKey": "Student", "TargetFirstFiredOrderKey": 0.0, "FirstWords": "Sharon attends Kyle", "SecondWords": null, "FirstIsInEffect": false, "FirstProperty": "attends", "FirstPropertyDomainClass": "Student", "FirstPropertyRangeClass": "School", "FirstSortOrder": 100226, "SecondIsInEffect": null, "FirstHoldsAfterRound1": null, "SecondHoldsAfterRound1": null, "FirstHoldsAfterRound2": null, "SecondHoldsAfterRound2": null, "FirstHoldsAfterRound3": null, "SecondHoldsAfterRound3": null, "FirstHoldsAfterRound4": null, "SecondHoldsAfterRound4": null, "FirstHoldsAfterRound5": null, "SecondHoldsAfterRound5": null, "FirstHolds": null, "SecondHolds": null, "TargetHolds": null, "TargetProperty": "isA", "FirstSnapPosition": 0.0, "SecondSnapPosition": null, "FiredInRound1Unit": 0, "FiredInRound2Unit": 0, "FiredInRound3Unit": 0, "FiredInRound4Unit": 0, "FiredInRound5Unit": 0, "FiredInRound6Unit": 0, "RoundOneSingleFiredUnit": 0, "RoundOneOrderKey": 1002264.0, "PendingUnit": 0, "FiredUnit": 0, "Round": 0, "OrderKey": 40000000.0, "IsChosen": false, "ChosenUnit": 0, "CardText": null, "Name": "domain:Sharon|attends|Kyle>Sharon|isA|Student"},
+      {"FiringId": "domain:Sharon|attends|SouthParkElementary>Sharon|isA|Student", "Kind": "domain", "Rule": "domain", "Target": "Sharon|isA|Student", "First": "Sharon|attends|SouthParkElementary", "Second": null, "RuleEnabled": false, "KindWording": "domain rule", "KindSortOrder": 4, "TargetName": "Sharon is a Student", "TargetSubjectLabel": "Sharon", "TargetPropertyLabel": "is a", "TargetObjectText": "Student", "TargetIsConclusion": null, "TargetSubjectNodeKey": "Sharon", "TargetObjectNodeKey": "Student", "TargetFirstFiredOrderKey": 0.0, "FirstWords": "Sharon attends South Park Elementary", "SecondWords": null, "FirstIsInEffect": false, "FirstProperty": "attends", "FirstPropertyDomainClass": "Student", "FirstPropertyRangeClass": "School", "FirstSortOrder": 100227, "SecondIsInEffect": null, "FirstHoldsAfterRound1": null, "SecondHoldsAfterRound1": null, "FirstHoldsAfterRound2": null, "SecondHoldsAfterRound2": null, "FirstHoldsAfterRound3": null, "SecondHoldsAfterRound3": null, "FirstHoldsAfterRound4": null, "SecondHoldsAfterRound4": null, "FirstHoldsAfterRound5": null, "SecondHoldsAfterRound5": null, "FirstHolds": null, "SecondHolds": null, "TargetHolds": null, "TargetProperty": "isA", "FirstSnapPosition": 0.0, "SecondSnapPosition": null, "FiredInRound1Unit": 0, "FiredInRound2Unit": 0, "FiredInRound3Unit": 0, "FiredInRound4Unit": 0, "FiredInRound5Unit": 0, "FiredInRound6Unit": 0, "RoundOneSingleFiredUnit": 0, "RoundOneOrderKey": 1002274.0, "PendingUnit": 0, "FiredUnit": 0, "Round": 0, "OrderKey": 40000000.0, "IsChosen": false, "ChosenUnit": 0, "CardText": null, "Name": "domain:Sharon|attends|SouthParkElementary>Sharon|isA|Student"},
+      {"FiringId": "domain:Stan|attends|Marvin>Stan|isA|Student", "Kind": "domain", "Rule": "domain", "Target": "Stan|isA|Student", "First": "Stan|attends|Marvin", "Second": null, "RuleEnabled": false, "KindWording": "domain rule", "KindSortOrder": 4, "TargetName": "Stan is a Student", "TargetSubjectLabel": "Stan", "TargetPropertyLabel": "is a", "TargetObjectText": "Student", "TargetIsConclusion": null, "TargetSubjectNodeKey": "Stan", "TargetObjectNodeKey": "Student", "TargetFirstFiredOrderKey": 0.0, "FirstWords": "Stan attends Marvin", "SecondWords": null, "FirstIsInEffect": false, "FirstProperty": "attends", "FirstPropertyDomainClass": "Student", "FirstPropertyRangeClass": "School", "FirstSortOrder": 100228, "SecondIsInEffect": null, "FirstHoldsAfterRound1": null, "SecondHoldsAfterRound1": null, "FirstHoldsAfterRound2": null, "SecondHoldsAfterRound2": null, "FirstHoldsAfterRound3": null, "SecondHoldsAfterRound3": null, "FirstHoldsAfterRound4": null, "SecondHoldsAfterRound4": null, "FirstHoldsAfterRound5": null, "SecondHoldsAfterRound5": null, "FirstHolds": null, "SecondHolds": null, "TargetHolds": null, "TargetProperty": "isA", "FirstSnapPosition": 0.0, "SecondSnapPosition": null, "FiredInRound1Unit": 0, "FiredInRound2Unit": 0, "FiredInRound3Unit": 0, "FiredInRound4Unit": 0, "FiredInRound5Unit": 0, "FiredInRound6Unit": 0, "RoundOneSingleFiredUnit": 0, "RoundOneOrderKey": 1002284.0, "PendingUnit": 0, "FiredUnit": 0, "Round": 0, "OrderKey": 40000000.0, "IsChosen": false, "ChosenUnit": 0, "CardText": null, "Name": "domain:Stan|attends|Marvin>Stan|isA|Student"},
+      {"FiringId": "domain:Stan|attends|Randy>Stan|isA|Student", "Kind": "domain", "Rule": "domain", "Target": "Stan|isA|Student", "First": "Stan|attends|Randy", "Second": null, "RuleEnabled": false, "KindWording": "domain rule", "KindSortOrder": 4, "TargetName": "Stan is a Student", "TargetSubjectLabel": "Stan", "TargetPropertyLabel": "is a", "TargetObjectText": "Student", "TargetIsConclusion": null, "TargetSubjectNodeKey": "Stan", "TargetObjectNodeKey": "Student", "TargetFirstFiredOrderKey": 0.0, "FirstWords": "Stan attends Randy", "SecondWords": null, "FirstIsInEffect": false, "FirstProperty": "attends", "FirstPropertyDomainClass": "Student", "FirstPropertyRangeClass": "School", "FirstSortOrder": 100229, "SecondIsInEffect": null, "FirstHoldsAfterRound1": null, "SecondHoldsAfterRound1": null, "FirstHoldsAfterRound2": null, "SecondHoldsAfterRound2": null, "FirstHoldsAfterRound3": null, "SecondHoldsAfterRound3": null, "FirstHoldsAfterRound4": null, "SecondHoldsAfterRound4": null, "FirstHoldsAfterRound5": null, "SecondHoldsAfterRound5": null, "FirstHolds": null, "SecondHolds": null, "TargetHolds": null, "TargetProperty": "isA", "FirstSnapPosition": 0.0, "SecondSnapPosition": null, "FiredInRound1Unit": 0, "FiredInRound2Unit": 0, "FiredInRound3Unit": 0, "FiredInRound4Unit": 0, "FiredInRound5Unit": 0, "FiredInRound6Unit": 0, "RoundOneSingleFiredUnit": 0, "RoundOneOrderKey": 1002294.0, "PendingUnit": 0, "FiredUnit": 0, "Round": 0, "OrderKey": 40000000.0, "IsChosen": false, "ChosenUnit": 0, "CardText": null, "Name": "domain:Stan|attends|Randy>Stan|isA|Student"},
+      {"FiringId": "domain:Stan|attends|Sharon>Stan|isA|Student", "Kind": "domain", "Rule": "domain", "Target": "Stan|isA|Student", "First": "Stan|attends|Sharon", "Second": null, "RuleEnabled": false, "KindWording": "domain rule", "KindSortOrder": 4, "TargetName": "Stan is a Student", "TargetSubjectLabel": "Stan", "TargetPropertyLabel": "is a", "TargetObjectText": "Student", "TargetIsConclusion": null, "TargetSubjectNodeKey": "Stan", "TargetObjectNodeKey": "Student", "TargetFirstFiredOrderKey": 0.0, "FirstWords": "Stan attends Sharon", "SecondWords": null, "FirstIsInEffect": false, "FirstProperty": "attends", "FirstPropertyDomainClass": "Student", "FirstPropertyRangeClass": "School", "FirstSortOrder": 100230, "SecondIsInEffect": null, "FirstHoldsAfterRound1": null, "SecondHoldsAfterRound1": null, "FirstHoldsAfterRound2": null, "SecondHoldsAfterRound2": null, "FirstHoldsAfterRound3": null, "SecondHoldsAfterRound3": null, "FirstHoldsAfterRound4": null, "SecondHoldsAfterRound4": null, "FirstHoldsAfterRound5": null, "SecondHoldsAfterRound5": null, "FirstHolds": null, "SecondHolds": null, "TargetHolds": null, "TargetProperty": "isA", "FirstSnapPosition": 0.0, "SecondSnapPosition": null, "FiredInRound1Unit": 0, "FiredInRound2Unit": 0, "FiredInRound3Unit": 0, "FiredInRound4Unit": 0, "FiredInRound5Unit": 0, "FiredInRound6Unit": 0, "RoundOneSingleFiredUnit": 0, "RoundOneOrderKey": 1002304.0, "PendingUnit": 0, "FiredUnit": 0, "Round": 0, "OrderKey": 40000000.0, "IsChosen": false, "ChosenUnit": 0, "CardText": null, "Name": "domain:Stan|attends|Sharon>Stan|isA|Student"},
+      {"FiringId": "domain:Stan|attends|Shelly>Stan|isA|Student", "Kind": "domain", "Rule": "domain", "Target": "Stan|isA|Student", "First": "Stan|attends|Shelly", "Second": null, "RuleEnabled": false, "KindWording": "domain rule", "KindSortOrder": 4, "TargetName": "Stan is a Student", "TargetSubjectLabel": "Stan", "TargetPropertyLabel": "is a", "TargetObjectText": "Student", "TargetIsConclusion": null, "TargetSubjectNodeKey": "Stan", "TargetObjectNodeKey": "Student", "TargetFirstFiredOrderKey": 0.0, "FirstWords": "Stan attends Shelly", "SecondWords": null, "FirstIsInEffect": false, "FirstProperty": "attends", "FirstPropertyDomainClass": "Student", "FirstPropertyRangeClass": "School", "FirstSortOrder": 100231, "SecondIsInEffect": null, "FirstHoldsAfterRound1": null, "SecondHoldsAfterRound1": null, "FirstHoldsAfterRound2": null, "SecondHoldsAfterRound2": null, "FirstHoldsAfterRound3": null, "SecondHoldsAfterRound3": null, "FirstHoldsAfterRound4": null, "SecondHoldsAfterRound4": null, "FirstHoldsAfterRound5": null, "SecondHoldsAfterRound5": null, "FirstHolds": null, "SecondHolds": null, "TargetHolds": null, "TargetProperty": "isA", "FirstSnapPosition": 0.0, "SecondSnapPosition": null, "FiredInRound1Unit": 0, "FiredInRound2Unit": 0, "FiredInRound3Unit": 0, "FiredInRound4Unit": 0, "FiredInRound5Unit": 0, "FiredInRound6Unit": 0, "RoundOneSingleFiredUnit": 0, "RoundOneOrderKey": 1002314.0, "PendingUnit": 0, "FiredUnit": 0, "Round": 0, "OrderKey": 40000000.0, "IsChosen": false, "ChosenUnit": 0, "CardText": null, "Name": "domain:Stan|attends|Shelly>Stan|isA|Student"},
+      {"FiringId": "domain:Stan|attends|Kyle>Stan|isA|Student", "Kind": "domain", "Rule": "domain", "Target": "Stan|isA|Student", "First": "Stan|attends|Kyle", "Second": null, "RuleEnabled": false, "KindWording": "domain rule", "KindSortOrder": 4, "TargetName": "Stan is a Student", "TargetSubjectLabel": "Stan", "TargetPropertyLabel": "is a", "TargetObjectText": "Student", "TargetIsConclusion": null, "TargetSubjectNodeKey": "Stan", "TargetObjectNodeKey": "Student", "TargetFirstFiredOrderKey": 0.0, "FirstWords": "Stan attends Kyle", "SecondWords": null, "FirstIsInEffect": false, "FirstProperty": "attends", "FirstPropertyDomainClass": "Student", "FirstPropertyRangeClass": "School", "FirstSortOrder": 100232, "SecondIsInEffect": null, "FirstHoldsAfterRound1": null, "SecondHoldsAfterRound1": null, "FirstHoldsAfterRound2": null, "SecondHoldsAfterRound2": null, "FirstHoldsAfterRound3": null, "SecondHoldsAfterRound3": null, "FirstHoldsAfterRound4": null, "SecondHoldsAfterRound4": null, "FirstHoldsAfterRound5": null, "SecondHoldsAfterRound5": null, "FirstHolds": null, "SecondHolds": null, "TargetHolds": null, "TargetProperty": "isA", "FirstSnapPosition": 0.0, "SecondSnapPosition": null, "FiredInRound1Unit": 0, "FiredInRound2Unit": 0, "FiredInRound3Unit": 0, "FiredInRound4Unit": 0, "FiredInRound5Unit": 0, "FiredInRound6Unit": 0, "RoundOneSingleFiredUnit": 0, "RoundOneOrderKey": 1002324.0, "PendingUnit": 0, "FiredUnit": 0, "Round": 0, "OrderKey": 40000000.0, "IsChosen": false, "ChosenUnit": 0, "CardText": null, "Name": "domain:Stan|attends|Kyle>Stan|isA|Student"},
+      {"FiringId": "domain:Stan|attends|SouthParkElementary>Stan|isA|Student", "Kind": "domain", "Rule": "domain", "Target": "Stan|isA|Student", "First": "Stan|attends|SouthParkElementary", "Second": null, "RuleEnabled": false, "KindWording": "domain rule", "KindSortOrder": 4, "TargetName": "Stan is a Student", "TargetSubjectLabel": "Stan", "TargetPropertyLabel": "is a", "TargetObjectText": "Student", "TargetIsConclusion": null, "TargetSubjectNodeKey": "Stan", "TargetObjectNodeKey": "Student", "TargetFirstFiredOrderKey": 0.0, "FirstWords": "Stan attends South Park Elementary", "SecondWords": null, "FirstIsInEffect": true, "FirstProperty": "attends", "FirstPropertyDomainClass": "Student", "FirstPropertyRangeClass": "School", "FirstSortOrder": 6, "SecondIsInEffect": null, "FirstHoldsAfterRound1": true, "SecondHoldsAfterRound1": null, "FirstHoldsAfterRound2": true, "SecondHoldsAfterRound2": null, "FirstHoldsAfterRound3": true, "SecondHoldsAfterRound3": null, "FirstHoldsAfterRound4": true, "SecondHoldsAfterRound4": null, "FirstHoldsAfterRound5": true, "SecondHoldsAfterRound5": null, "FirstHolds": true, "SecondHolds": null, "TargetHolds": null, "TargetProperty": "isA", "FirstSnapPosition": 6.0, "SecondSnapPosition": null, "FiredInRound1Unit": 0, "FiredInRound2Unit": 0, "FiredInRound3Unit": 0, "FiredInRound4Unit": 0, "FiredInRound5Unit": 0, "FiredInRound6Unit": 0, "RoundOneSingleFiredUnit": 0, "RoundOneOrderKey": 64.0, "PendingUnit": 0, "FiredUnit": 0, "Round": 0, "OrderKey": 640000000.0, "IsChosen": false, "ChosenUnit": 0, "CardText": null, "Name": "domain:Stan|attends|SouthParkElementary>Stan|isA|Student"},
+      {"FiringId": "domain:Shelly|attends|Marvin>Shelly|isA|Student", "Kind": "domain", "Rule": "domain", "Target": "Shelly|isA|Student", "First": "Shelly|attends|Marvin", "Second": null, "RuleEnabled": false, "KindWording": "domain rule", "KindSortOrder": 4, "TargetName": "Shelly is a Student", "TargetSubjectLabel": "Shelly", "TargetPropertyLabel": "is a", "TargetObjectText": "Student", "TargetIsConclusion": null, "TargetSubjectNodeKey": "Shelly", "TargetObjectNodeKey": "Student", "TargetFirstFiredOrderKey": 0.0, "FirstWords": "Shelly attends Marvin", "SecondWords": null, "FirstIsInEffect": false, "FirstProperty": "attends", "FirstPropertyDomainClass": "Student", "FirstPropertyRangeClass": "School", "FirstSortOrder": 100234, "SecondIsInEffect": null, "FirstHoldsAfterRound1": null, "SecondHoldsAfterRound1": null, "FirstHoldsAfterRound2": null, "SecondHoldsAfterRound2": null, "FirstHoldsAfterRound3": null, "SecondHoldsAfterRound3": null, "FirstHoldsAfterRound4": null, "SecondHoldsAfterRound4": null, "FirstHoldsAfterRound5": null, "SecondHoldsAfterRound5": null, "FirstHolds": null, "SecondHolds": null, "TargetHolds": null, "TargetProperty": "isA", "FirstSnapPosition": 0.0, "SecondSnapPosition": null, "FiredInRound1Unit": 0, "FiredInRound2Unit": 0, "FiredInRound3Unit": 0, "FiredInRound4Unit": 0, "FiredInRound5Unit": 0, "FiredInRound6Unit": 0, "RoundOneSingleFiredUnit": 0, "RoundOneOrderKey": 1002344.0, "PendingUnit": 0, "FiredUnit": 0, "Round": 0, "OrderKey": 40000000.0, "IsChosen": false, "ChosenUnit": 0, "CardText": null, "Name": "domain:Shelly|attends|Marvin>Shelly|isA|Student"},
+      {"FiringId": "domain:Shelly|attends|Randy>Shelly|isA|Student", "Kind": "domain", "Rule": "domain", "Target": "Shelly|isA|Student", "First": "Shelly|attends|Randy", "Second": null, "RuleEnabled": false, "KindWording": "domain rule", "KindSortOrder": 4, "TargetName": "Shelly is a Student", "TargetSubjectLabel": "Shelly", "TargetPropertyLabel": "is a", "TargetObjectText": "Student", "TargetIsConclusion": null, "TargetSubjectNodeKey": "Shelly", "TargetObjectNodeKey": "Student", "TargetFirstFiredOrderKey": 0.0, "FirstWords": "Shelly attends Randy", "SecondWords": null, "FirstIsInEffect": false, "FirstProperty": "attends", "FirstPropertyDomainClass": "Student", "FirstPropertyRangeClass": "School", "FirstSortOrder": 100235, "SecondIsInEffect": null, "FirstHoldsAfterRound1": null, "SecondHoldsAfterRound1": null, "FirstHoldsAfterRound2": null, "SecondHoldsAfterRound2": null, "FirstHoldsAfterRound3": null, "SecondHoldsAfterRound3": null, "FirstHoldsAfterRound4": null, "SecondHoldsAfterRound4": null, "FirstHoldsAfterRound5": null, "SecondHoldsAfterRound5": null, "FirstHolds": null, "SecondHolds": null, "TargetHolds": null, "TargetProperty": "isA", "FirstSnapPosition": 0.0, "SecondSnapPosition": null, "FiredInRound1Unit": 0, "FiredInRound2Unit": 0, "FiredInRound3Unit": 0, "FiredInRound4Unit": 0, "FiredInRound5Unit": 0, "FiredInRound6Unit": 0, "RoundOneSingleFiredUnit": 0, "RoundOneOrderKey": 1002354.0, "PendingUnit": 0, "FiredUnit": 0, "Round": 0, "OrderKey": 40000000.0, "IsChosen": false, "ChosenUnit": 0, "CardText": null, "Name": "domain:Shelly|attends|Randy>Shelly|isA|Student"},
+      {"FiringId": "domain:Shelly|attends|Sharon>Shelly|isA|Student", "Kind": "domain", "Rule": "domain", "Target": "Shelly|isA|Student", "First": "Shelly|attends|Sharon", "Second": null, "RuleEnabled": false, "KindWording": "domain rule", "KindSortOrder": 4, "TargetName": "Shelly is a Student", "TargetSubjectLabel": "Shelly", "TargetPropertyLabel": "is a", "TargetObjectText": "Student", "TargetIsConclusion": null, "TargetSubjectNodeKey": "Shelly", "TargetObjectNodeKey": "Student", "TargetFirstFiredOrderKey": 0.0, "FirstWords": "Shelly attends Sharon", "SecondWords": null, "FirstIsInEffect": false, "FirstProperty": "attends", "FirstPropertyDomainClass": "Student", "FirstPropertyRangeClass": "School", "FirstSortOrder": 100236, "SecondIsInEffect": null, "FirstHoldsAfterRound1": null, "SecondHoldsAfterRound1": null, "FirstHoldsAfterRound2": null, "SecondHoldsAfterRound2": null, "FirstHoldsAfterRound3": null, "SecondHoldsAfterRound3": null, "FirstHoldsAfterRound4": null, "SecondHoldsAfterRound4": null, "FirstHoldsAfterRound5": null, "SecondHoldsAfterRound5": null, "FirstHolds": null, "SecondHolds": null, "TargetHolds": null, "TargetProperty": "isA", "FirstSnapPosition": 0.0, "SecondSnapPosition": null, "FiredInRound1Unit": 0, "FiredInRound2Unit": 0, "FiredInRound3Unit": 0, "FiredInRound4Unit": 0, "FiredInRound5Unit": 0, "FiredInRound6Unit": 0, "RoundOneSingleFiredUnit": 0, "RoundOneOrderKey": 1002364.0, "PendingUnit": 0, "FiredUnit": 0, "Round": 0, "OrderKey": 40000000.0, "IsChosen": false, "ChosenUnit": 0, "CardText": null, "Name": "domain:Shelly|attends|Sharon>Shelly|isA|Student"},
+      {"FiringId": "domain:Shelly|attends|Stan>Shelly|isA|Student", "Kind": "domain", "Rule": "domain", "Target": "Shelly|isA|Student", "First": "Shelly|attends|Stan", "Second": null, "RuleEnabled": false, "KindWording": "domain rule", "KindSortOrder": 4, "TargetName": "Shelly is a Student", "TargetSubjectLabel": "Shelly", "TargetPropertyLabel": "is a", "TargetObjectText": "Student", "TargetIsConclusion": null, "TargetSubjectNodeKey": "Shelly", "TargetObjectNodeKey": "Student", "TargetFirstFiredOrderKey": 0.0, "FirstWords": "Shelly attends Stan", "SecondWords": null, "FirstIsInEffect": false, "FirstProperty": "attends", "FirstPropertyDomainClass": "Student", "FirstPropertyRangeClass": "School", "FirstSortOrder": 100237, "SecondIsInEffect": null, "FirstHoldsAfterRound1": null, "SecondHoldsAfterRound1": null, "FirstHoldsAfterRound2": null, "SecondHoldsAfterRound2": null, "FirstHoldsAfterRound3": null, "SecondHoldsAfterRound3": null, "FirstHoldsAfterRound4": null, "SecondHoldsAfterRound4": null, "FirstHoldsAfterRound5": null, "SecondHoldsAfterRound5": null, "FirstHolds": null, "SecondHolds": null, "TargetHolds": null, "TargetProperty": "isA", "FirstSnapPosition": 0.0, "SecondSnapPosition": null, "FiredInRound1Unit": 0, "FiredInRound2Unit": 0, "FiredInRound3Unit": 0, "FiredInRound4Unit": 0, "FiredInRound5Unit": 0, "FiredInRound6Unit": 0, "RoundOneSingleFiredUnit": 0, "RoundOneOrderKey": 1002374.0, "PendingUnit": 0, "FiredUnit": 0, "Round": 0, "OrderKey": 40000000.0, "IsChosen": false, "ChosenUnit": 0, "CardText": null, "Name": "domain:Shelly|attends|Stan>Shelly|isA|Student"},
+      {"FiringId": "domain:Shelly|attends|Kyle>Shelly|isA|Student", "Kind": "domain", "Rule": "domain", "Target": "Shelly|isA|Student", "First": "Shelly|attends|Kyle", "Second": null, "RuleEnabled": false, "KindWording": "domain rule", "KindSortOrder": 4, "TargetName": "Shelly is a Student", "TargetSubjectLabel": "Shelly", "TargetPropertyLabel": "is a", "TargetObjectText": "Student", "TargetIsConclusion": null, "TargetSubjectNodeKey": "Shelly", "TargetObjectNodeKey": "Student", "TargetFirstFiredOrderKey": 0.0, "FirstWords": "Shelly attends Kyle", "SecondWords": null, "FirstIsInEffect": false, "FirstProperty": "attends", "FirstPropertyDomainClass": "Student", "FirstPropertyRangeClass": "School", "FirstSortOrder": 100238, "SecondIsInEffect": null, "FirstHoldsAfterRound1": null, "SecondHoldsAfterRound1": null, "FirstHoldsAfterRound2": null, "SecondHoldsAfterRound2": null, "FirstHoldsAfterRound3": null, "SecondHoldsAfterRound3": null, "FirstHoldsAfterRound4": null, "SecondHoldsAfterRound4": null, "FirstHoldsAfterRound5": null, "SecondHoldsAfterRound5": null, "FirstHolds": null, "SecondHolds": null, "TargetHolds": null, "TargetProperty": "isA", "FirstSnapPosition": 0.0, "SecondSnapPosition": null, "FiredInRound1Unit": 0, "FiredInRound2Unit": 0, "FiredInRound3Unit": 0, "FiredInRound4Unit": 0, "FiredInRound5Unit": 0, "FiredInRound6Unit": 0, "RoundOneSingleFiredUnit": 0, "RoundOneOrderKey": 1002384.0, "PendingUnit": 0, "FiredUnit": 0, "Round": 0, "OrderKey": 40000000.0, "IsChosen": false, "ChosenUnit": 0, "CardText": null, "Name": "domain:Shelly|attends|Kyle>Shelly|isA|Student"},
+      {"FiringId": "domain:Shelly|attends|SouthParkElementary>Shelly|isA|Student", "Kind": "domain", "Rule": "domain", "Target": "Shelly|isA|Student", "First": "Shelly|attends|SouthParkElementary", "Second": null, "RuleEnabled": false, "KindWording": "domain rule", "KindSortOrder": 4, "TargetName": "Shelly is a Student", "TargetSubjectLabel": "Shelly", "TargetPropertyLabel": "is a", "TargetObjectText": "Student", "TargetIsConclusion": null, "TargetSubjectNodeKey": "Shelly", "TargetObjectNodeKey": "Student", "TargetFirstFiredOrderKey": 0.0, "FirstWords": "Shelly attends South Park Elementary", "SecondWords": null, "FirstIsInEffect": false, "FirstProperty": "attends", "FirstPropertyDomainClass": "Student", "FirstPropertyRangeClass": "School", "FirstSortOrder": 100239, "SecondIsInEffect": null, "FirstHoldsAfterRound1": null, "SecondHoldsAfterRound1": null, "FirstHoldsAfterRound2": null, "SecondHoldsAfterRound2": null, "FirstHoldsAfterRound3": null, "SecondHoldsAfterRound3": null, "FirstHoldsAfterRound4": null, "SecondHoldsAfterRound4": null, "FirstHoldsAfterRound5": null, "SecondHoldsAfterRound5": null, "FirstHolds": null, "SecondHolds": null, "TargetHolds": null, "TargetProperty": "isA", "FirstSnapPosition": 0.0, "SecondSnapPosition": null, "FiredInRound1Unit": 0, "FiredInRound2Unit": 0, "FiredInRound3Unit": 0, "FiredInRound4Unit": 0, "FiredInRound5Unit": 0, "FiredInRound6Unit": 0, "RoundOneSingleFiredUnit": 0, "RoundOneOrderKey": 1002394.0, "PendingUnit": 0, "FiredUnit": 0, "Round": 0, "OrderKey": 40000000.0, "IsChosen": false, "ChosenUnit": 0, "CardText": null, "Name": "domain:Shelly|attends|SouthParkElementary>Shelly|isA|Student"},
+      {"FiringId": "domain:Kyle|attends|Marvin>Kyle|isA|Student", "Kind": "domain", "Rule": "domain", "Target": "Kyle|isA|Student", "First": "Kyle|attends|Marvin", "Second": null, "RuleEnabled": false, "KindWording": "domain rule", "KindSortOrder": 4, "TargetName": "Kyle is a Student", "TargetSubjectLabel": "Kyle", "TargetPropertyLabel": "is a", "TargetObjectText": "Student", "TargetIsConclusion": null, "TargetSubjectNodeKey": "Kyle", "TargetObjectNodeKey": "Student", "TargetFirstFiredOrderKey": 0.0, "FirstWords": "Kyle attends Marvin", "SecondWords": null, "FirstIsInEffect": false, "FirstProperty": "attends", "FirstPropertyDomainClass": "Student", "FirstPropertyRangeClass": "School", "FirstSortOrder": 100240, "SecondIsInEffect": null, "FirstHoldsAfterRound1": null, "SecondHoldsAfterRound1": null, "FirstHoldsAfterRound2": null, "SecondHoldsAfterRound2": null, "FirstHoldsAfterRound3": null, "SecondHoldsAfterRound3": null, "FirstHoldsAfterRound4": null, "SecondHoldsAfterRound4": null, "FirstHoldsAfterRound5": null, "SecondHoldsAfterRound5": null, "FirstHolds": null, "SecondHolds": null, "TargetHolds": null, "TargetProperty": "isA", "FirstSnapPosition": 0.0, "SecondSnapPosition": null, "FiredInRound1Unit": 0, "FiredInRound2Unit": 0, "FiredInRound3Unit": 0, "FiredInRound4Unit": 0, "FiredInRound5Unit": 0, "FiredInRound6Unit": 0, "RoundOneSingleFiredUnit": 0, "RoundOneOrderKey": 1002404.0, "PendingUnit": 0, "FiredUnit": 0, "Round": 0, "OrderKey": 40000000.0, "IsChosen": false, "ChosenUnit": 0, "CardText": null, "Name": "domain:Kyle|attends|Marvin>Kyle|isA|Student"},
+      {"FiringId": "domain:Kyle|attends|Randy>Kyle|isA|Student", "Kind": "domain", "Rule": "domain", "Target": "Kyle|isA|Student", "First": "Kyle|attends|Randy", "Second": null, "RuleEnabled": false, "KindWording": "domain rule", "KindSortOrder": 4, "TargetName": "Kyle is a Student", "TargetSubjectLabel": "Kyle", "TargetPropertyLabel": "is a", "TargetObjectText": "Student", "TargetIsConclusion": null, "TargetSubjectNodeKey": "Kyle", "TargetObjectNodeKey": "Student", "TargetFirstFiredOrderKey": 0.0, "FirstWords": "Kyle attends Randy", "SecondWords": null, "FirstIsInEffect": false, "FirstProperty": "attends", "FirstPropertyDomainClass": "Student", "FirstPropertyRangeClass": "School", "FirstSortOrder": 100241, "SecondIsInEffect": null, "FirstHoldsAfterRound1": null, "SecondHoldsAfterRound1": null, "FirstHoldsAfterRound2": null, "SecondHoldsAfterRound2": null, "FirstHoldsAfterRound3": null, "SecondHoldsAfterRound3": null, "FirstHoldsAfterRound4": null, "SecondHoldsAfterRound4": null, "FirstHoldsAfterRound5": null, "SecondHoldsAfterRound5": null, "FirstHolds": null, "SecondHolds": null, "TargetHolds": null, "TargetProperty": "isA", "FirstSnapPosition": 0.0, "SecondSnapPosition": null, "FiredInRound1Unit": 0, "FiredInRound2Unit": 0, "FiredInRound3Unit": 0, "FiredInRound4Unit": 0, "FiredInRound5Unit": 0, "FiredInRound6Unit": 0, "RoundOneSingleFiredUnit": 0, "RoundOneOrderKey": 1002414.0, "PendingUnit": 0, "FiredUnit": 0, "Round": 0, "OrderKey": 40000000.0, "IsChosen": false, "ChosenUnit": 0, "CardText": null, "Name": "domain:Kyle|attends|Randy>Kyle|isA|Student"},
+      {"FiringId": "domain:Kyle|attends|Sharon>Kyle|isA|Student", "Kind": "domain", "Rule": "domain", "Target": "Kyle|isA|Student", "First": "Kyle|attends|Sharon", "Second": null, "RuleEnabled": false, "KindWording": "domain rule", "KindSortOrder": 4, "TargetName": "Kyle is a Student", "TargetSubjectLabel": "Kyle", "TargetPropertyLabel": "is a", "TargetObjectText": "Student", "TargetIsConclusion": null, "TargetSubjectNodeKey": "Kyle", "TargetObjectNodeKey": "Student", "TargetFirstFiredOrderKey": 0.0, "FirstWords": "Kyle attends Sharon", "SecondWords": null, "FirstIsInEffect": false, "FirstProperty": "attends", "FirstPropertyDomainClass": "Student", "FirstPropertyRangeClass": "School", "FirstSortOrder": 100242, "SecondIsInEffect": null, "FirstHoldsAfterRound1": null, "SecondHoldsAfterRound1": null, "FirstHoldsAfterRound2": null, "SecondHoldsAfterRound2": null, "FirstHoldsAfterRound3": null, "SecondHoldsAfterRound3": null, "FirstHoldsAfterRound4": null, "SecondHoldsAfterRound4": null, "FirstHoldsAfterRound5": null, "SecondHoldsAfterRound5": null, "FirstHolds": null, "SecondHolds": null, "TargetHolds": null, "TargetProperty": "isA", "FirstSnapPosition": 0.0, "SecondSnapPosition": null, "FiredInRound1Unit": 0, "FiredInRound2Unit": 0, "FiredInRound3Unit": 0, "FiredInRound4Unit": 0, "FiredInRound5Unit": 0, "FiredInRound6Unit": 0, "RoundOneSingleFiredUnit": 0, "RoundOneOrderKey": 1002424.0, "PendingUnit": 0, "FiredUnit": 0, "Round": 0, "OrderKey": 40000000.0, "IsChosen": false, "ChosenUnit": 0, "CardText": null, "Name": "domain:Kyle|attends|Sharon>Kyle|isA|Student"},
+      {"FiringId": "domain:Kyle|attends|Stan>Kyle|isA|Student", "Kind": "domain", "Rule": "domain", "Target": "Kyle|isA|Student", "First": "Kyle|attends|Stan", "Second": null, "RuleEnabled": false, "KindWording": "domain rule", "KindSortOrder": 4, "TargetName": "Kyle is a Student", "TargetSubjectLabel": "Kyle", "TargetPropertyLabel": "is a", "TargetObjectText": "Student", "TargetIsConclusion": null, "TargetSubjectNodeKey": "Kyle", "TargetObjectNodeKey": "Student", "TargetFirstFiredOrderKey": 0.0, "FirstWords": "Kyle attends Stan", "SecondWords": null, "FirstIsInEffect": false, "FirstProperty": "attends", "FirstPropertyDomainClass": "Student", "FirstPropertyRangeClass": "School", "FirstSortOrder": 100243, "SecondIsInEffect": null, "FirstHoldsAfterRound1": null, "SecondHoldsAfterRound1": null, "FirstHoldsAfterRound2": null, "SecondHoldsAfterRound2": null, "FirstHoldsAfterRound3": null, "SecondHoldsAfterRound3": null, "FirstHoldsAfterRound4": null, "SecondHoldsAfterRound4": null, "FirstHoldsAfterRound5": null, "SecondHoldsAfterRound5": null, "FirstHolds": null, "SecondHolds": null, "TargetHolds": null, "TargetProperty": "isA", "FirstSnapPosition": 0.0, "SecondSnapPosition": null, "FiredInRound1Unit": 0, "FiredInRound2Unit": 0, "FiredInRound3Unit": 0, "FiredInRound4Unit": 0, "FiredInRound5Unit": 0, "FiredInRound6Unit": 0, "RoundOneSingleFiredUnit": 0, "RoundOneOrderKey": 1002434.0, "PendingUnit": 0, "FiredUnit": 0, "Round": 0, "OrderKey": 40000000.0, "IsChosen": false, "ChosenUnit": 0, "CardText": null, "Name": "domain:Kyle|attends|Stan>Kyle|isA|Student"},
+      {"FiringId": "domain:Kyle|attends|Shelly>Kyle|isA|Student", "Kind": "domain", "Rule": "domain", "Target": "Kyle|isA|Student", "First": "Kyle|attends|Shelly", "Second": null, "RuleEnabled": false, "KindWording": "domain rule", "KindSortOrder": 4, "TargetName": "Kyle is a Student", "TargetSubjectLabel": "Kyle", "TargetPropertyLabel": "is a", "TargetObjectText": "Student", "TargetIsConclusion": null, "TargetSubjectNodeKey": "Kyle", "TargetObjectNodeKey": "Student", "TargetFirstFiredOrderKey": 0.0, "FirstWords": "Kyle attends Shelly", "SecondWords": null, "FirstIsInEffect": false, "FirstProperty": "attends", "FirstPropertyDomainClass": "Student", "FirstPropertyRangeClass": "School", "FirstSortOrder": 100244, "SecondIsInEffect": null, "FirstHoldsAfterRound1": null, "SecondHoldsAfterRound1": null, "FirstHoldsAfterRound2": null, "SecondHoldsAfterRound2": null, "FirstHoldsAfterRound3": null, "SecondHoldsAfterRound3": null, "FirstHoldsAfterRound4": null, "SecondHoldsAfterRound4": null, "FirstHoldsAfterRound5": null, "SecondHoldsAfterRound5": null, "FirstHolds": null, "SecondHolds": null, "TargetHolds": null, "TargetProperty": "isA", "FirstSnapPosition": 0.0, "SecondSnapPosition": null, "FiredInRound1Unit": 0, "FiredInRound2Unit": 0, "FiredInRound3Unit": 0, "FiredInRound4Unit": 0, "FiredInRound5Unit": 0, "FiredInRound6Unit": 0, "RoundOneSingleFiredUnit": 0, "RoundOneOrderKey": 1002444.0, "PendingUnit": 0, "FiredUnit": 0, "Round": 0, "OrderKey": 40000000.0, "IsChosen": false, "ChosenUnit": 0, "CardText": null, "Name": "domain:Kyle|attends|Shelly>Kyle|isA|Student"},
+      {"FiringId": "domain:Kyle|attends|SouthParkElementary>Kyle|isA|Student", "Kind": "domain", "Rule": "domain", "Target": "Kyle|isA|Student", "First": "Kyle|attends|SouthParkElementary", "Second": null, "RuleEnabled": false, "KindWording": "domain rule", "KindSortOrder": 4, "TargetName": "Kyle is a Student", "TargetSubjectLabel": "Kyle", "TargetPropertyLabel": "is a", "TargetObjectText": "Student", "TargetIsConclusion": null, "TargetSubjectNodeKey": "Kyle", "TargetObjectNodeKey": "Student", "TargetFirstFiredOrderKey": 0.0, "FirstWords": "Kyle attends South Park Elementary", "SecondWords": null, "FirstIsInEffect": false, "FirstProperty": "attends", "FirstPropertyDomainClass": "Student", "FirstPropertyRangeClass": "School", "FirstSortOrder": 100245, "SecondIsInEffect": null, "FirstHoldsAfterRound1": null, "SecondHoldsAfterRound1": null, "FirstHoldsAfterRound2": null, "SecondHoldsAfterRound2": null, "FirstHoldsAfterRound3": null, "SecondHoldsAfterRound3": null, "FirstHoldsAfterRound4": null, "SecondHoldsAfterRound4": null, "FirstHoldsAfterRound5": null, "SecondHoldsAfterRound5": null, "FirstHolds": null, "SecondHolds": null, "TargetHolds": null, "TargetProperty": "isA", "FirstSnapPosition": 0.0, "SecondSnapPosition": null, "FiredInRound1Unit": 0, "FiredInRound2Unit": 0, "FiredInRound3Unit": 0, "FiredInRound4Unit": 0, "FiredInRound5Unit": 0, "FiredInRound6Unit": 0, "RoundOneSingleFiredUnit": 0, "RoundOneOrderKey": 1002454.0, "PendingUnit": 0, "FiredUnit": 0, "Round": 0, "OrderKey": 40000000.0, "IsChosen": false, "ChosenUnit": 0, "CardText": null, "Name": "domain:Kyle|attends|SouthParkElementary>Kyle|isA|Student"},
+      {"FiringId": "domain:SouthParkElementary|attends|Marvin>SouthParkElementary|isA|Student", "Kind": "domain", "Rule": "domain", "Target": "SouthParkElementary|isA|Student", "First": "SouthParkElementary|attends|Marvin", "Second": null, "RuleEnabled": false, "KindWording": "domain rule", "KindSortOrder": 4, "TargetName": "South Park Elementary is a Student", "TargetSubjectLabel": "South Park Elementary", "TargetPropertyLabel": "is a", "TargetObjectText": "Student", "TargetIsConclusion": null, "TargetSubjectNodeKey": "SouthParkElementary", "TargetObjectNodeKey": "Student", "TargetFirstFiredOrderKey": 0.0, "FirstWords": "South Park Elementary attends Marvin", "SecondWords": null, "FirstIsInEffect": false, "FirstProperty": "attends", "FirstPropertyDomainClass": "Student", "FirstPropertyRangeClass": "School", "FirstSortOrder": 100246, "SecondIsInEffect": null, "FirstHoldsAfterRound1": null, "SecondHoldsAfterRound1": null, "FirstHoldsAfterRound2": null, "SecondHoldsAfterRound2": null, "FirstHoldsAfterRound3": null, "SecondHoldsAfterRound3": null, "FirstHoldsAfterRound4": null, "SecondHoldsAfterRound4": null, "FirstHoldsAfterRound5": null, "SecondHoldsAfterRound5": null, "FirstHolds": null, "SecondHolds": null, "TargetHolds": null, "TargetProperty": "isA", "FirstSnapPosition": 0.0, "SecondSnapPosition": null, "FiredInRound1Unit": 0, "FiredInRound2Unit": 0, "FiredInRound3Unit": 0, "FiredInRound4Unit": 0, "FiredInRound5Unit": 0, "FiredInRound6Unit": 0, "RoundOneSingleFiredUnit": 0, "RoundOneOrderKey": 1002464.0, "PendingUnit": 0, "FiredUnit": 0, "Round": 0, "OrderKey": 40000000.0, "IsChosen": false, "ChosenUnit": 0, "CardText": null, "Name": "domain:SouthParkElementary|attends|Marvin>SouthParkElementary|isA|Student"},
+      {"FiringId": "domain:SouthParkElementary|attends|Randy>SouthParkElementary|isA|Student", "Kind": "domain", "Rule": "domain", "Target": "SouthParkElementary|isA|Student", "First": "SouthParkElementary|attends|Randy", "Second": null, "RuleEnabled": false, "KindWording": "domain rule", "KindSortOrder": 4, "TargetName": "South Park Elementary is a Student", "TargetSubjectLabel": "South Park Elementary", "TargetPropertyLabel": "is a", "TargetObjectText": "Student", "TargetIsConclusion": null, "TargetSubjectNodeKey": "SouthParkElementary", "TargetObjectNodeKey": "Student", "TargetFirstFiredOrderKey": 0.0, "FirstWords": "South Park Elementary attends Randy", "SecondWords": null, "FirstIsInEffect": false, "FirstProperty": "attends", "FirstPropertyDomainClass": "Student", "FirstPropertyRangeClass": "School", "FirstSortOrder": 100247, "SecondIsInEffect": null, "FirstHoldsAfterRound1": null, "SecondHoldsAfterRound1": null, "FirstHoldsAfterRound2": null, "SecondHoldsAfterRound2": null, "FirstHoldsAfterRound3": null, "SecondHoldsAfterRound3": null, "FirstHoldsAfterRound4": null, "SecondHoldsAfterRound4": null, "FirstHoldsAfterRound5": null, "SecondHoldsAfterRound5": null, "FirstHolds": null, "SecondHolds": null, "TargetHolds": null, "TargetProperty": "isA", "FirstSnapPosition": 0.0, "SecondSnapPosition": null, "FiredInRound1Unit": 0, "FiredInRound2Unit": 0, "FiredInRound3Unit": 0, "FiredInRound4Unit": 0, "FiredInRound5Unit": 0, "FiredInRound6Unit": 0, "RoundOneSingleFiredUnit": 0, "RoundOneOrderKey": 1002474.0, "PendingUnit": 0, "FiredUnit": 0, "Round": 0, "OrderKey": 40000000.0, "IsChosen": false, "ChosenUnit": 0, "CardText": null, "Name": "domain:SouthParkElementary|attends|Randy>SouthParkElementary|isA|Student"},
+      {"FiringId": "domain:SouthParkElementary|attends|Sharon>SouthParkElementary|isA|Student", "Kind": "domain", "Rule": "domain", "Target": "SouthParkElementary|isA|Student", "First": "SouthParkElementary|attends|Sharon", "Second": null, "RuleEnabled": false, "KindWording": "domain rule", "KindSortOrder": 4, "TargetName": "South Park Elementary is a Student", "TargetSubjectLabel": "South Park Elementary", "TargetPropertyLabel": "is a", "TargetObjectText": "Student", "TargetIsConclusion": null, "TargetSubjectNodeKey": "SouthParkElementary", "TargetObjectNodeKey": "Student", "TargetFirstFiredOrderKey": 0.0, "FirstWords": "South Park Elementary attends Sharon", "SecondWords": null, "FirstIsInEffect": false, "FirstProperty": "attends", "FirstPropertyDomainClass": "Student", "FirstPropertyRangeClass": "School", "FirstSortOrder": 100248, "SecondIsInEffect": null, "FirstHoldsAfterRound1": null, "SecondHoldsAfterRound1": null, "FirstHoldsAfterRound2": null, "SecondHoldsAfterRound2": null, "FirstHoldsAfterRound3": null, "SecondHoldsAfterRound3": null, "FirstHoldsAfterRound4": null, "SecondHoldsAfterRound4": null, "FirstHoldsAfterRound5": null, "SecondHoldsAfterRound5": null, "FirstHolds": null, "SecondHolds": null, "TargetHolds": null, "TargetProperty": "isA", "FirstSnapPosition": 0.0, "SecondSnapPosition": null, "FiredInRound1Unit": 0, "FiredInRound2Unit": 0, "FiredInRound3Unit": 0, "FiredInRound4Unit": 0, "FiredInRound5Unit": 0, "FiredInRound6Unit": 0, "RoundOneSingleFiredUnit": 0, "RoundOneOrderKey": 1002484.0, "PendingUnit": 0, "FiredUnit": 0, "Round": 0, "OrderKey": 40000000.0, "IsChosen": false, "ChosenUnit": 0, "CardText": null, "Name": "domain:SouthParkElementary|attends|Sharon>SouthParkElementary|isA|Student"},
+      {"FiringId": "domain:SouthParkElementary|attends|Stan>SouthParkElementary|isA|Student", "Kind": "domain", "Rule": "domain", "Target": "SouthParkElementary|isA|Student", "First": "SouthParkElementary|attends|Stan", "Second": null, "RuleEnabled": false, "KindWording": "domain rule", "KindSortOrder": 4, "TargetName": "South Park Elementary is a Student", "TargetSubjectLabel": "South Park Elementary", "TargetPropertyLabel": "is a", "TargetObjectText": "Student", "TargetIsConclusion": null, "TargetSubjectNodeKey": "SouthParkElementary", "TargetObjectNodeKey": "Student", "TargetFirstFiredOrderKey": 0.0, "FirstWords": "South Park Elementary attends Stan", "SecondWords": null, "FirstIsInEffect": false, "FirstProperty": "attends", "FirstPropertyDomainClass": "Student", "FirstPropertyRangeClass": "School", "FirstSortOrder": 100249, "SecondIsInEffect": null, "FirstHoldsAfterRound1": null, "SecondHoldsAfterRound1": null, "FirstHoldsAfterRound2": null, "SecondHoldsAfterRound2": null, "FirstHoldsAfterRound3": null, "SecondHoldsAfterRound3": null, "FirstHoldsAfterRound4": null, "SecondHoldsAfterRound4": null, "FirstHoldsAfterRound5": null, "SecondHoldsAfterRound5": null, "FirstHolds": null, "SecondHolds": null, "TargetHolds": null, "TargetProperty": "isA", "FirstSnapPosition": 0.0, "SecondSnapPosition": null, "FiredInRound1Unit": 0, "FiredInRound2Unit": 0, "FiredInRound3Unit": 0, "FiredInRound4Unit": 0, "FiredInRound5Unit": 0, "FiredInRound6Unit": 0, "RoundOneSingleFiredUnit": 0, "RoundOneOrderKey": 1002494.0, "PendingUnit": 0, "FiredUnit": 0, "Round": 0, "OrderKey": 40000000.0, "IsChosen": false, "ChosenUnit": 0, "CardText": null, "Name": "domain:SouthParkElementary|attends|Stan>SouthParkElementary|isA|Student"},
+      {"FiringId": "domain:SouthParkElementary|attends|Shelly>SouthParkElementary|isA|Student", "Kind": "domain", "Rule": "domain", "Target": "SouthParkElementary|isA|Student", "First": "SouthParkElementary|attends|Shelly", "Second": null, "RuleEnabled": false, "KindWording": "domain rule", "KindSortOrder": 4, "TargetName": "South Park Elementary is a Student", "TargetSubjectLabel": "South Park Elementary", "TargetPropertyLabel": "is a", "TargetObjectText": "Student", "TargetIsConclusion": null, "TargetSubjectNodeKey": "SouthParkElementary", "TargetObjectNodeKey": "Student", "TargetFirstFiredOrderKey": 0.0, "FirstWords": "South Park Elementary attends Shelly", "SecondWords": null, "FirstIsInEffect": false, "FirstProperty": "attends", "FirstPropertyDomainClass": "Student", "FirstPropertyRangeClass": "School", "FirstSortOrder": 100250, "SecondIsInEffect": null, "FirstHoldsAfterRound1": null, "SecondHoldsAfterRound1": null, "FirstHoldsAfterRound2": null, "SecondHoldsAfterRound2": null, "FirstHoldsAfterRound3": null, "SecondHoldsAfterRound3": null, "FirstHoldsAfterRound4": null, "SecondHoldsAfterRound4": null, "FirstHoldsAfterRound5": null, "SecondHoldsAfterRound5": null, "FirstHolds": null, "SecondHolds": null, "TargetHolds": null, "TargetProperty": "isA", "FirstSnapPosition": 0.0, "SecondSnapPosition": null, "FiredInRound1Unit": 0, "FiredInRound2Unit": 0, "FiredInRound3Unit": 0, "FiredInRound4Unit": 0, "FiredInRound5Unit": 0, "FiredInRound6Unit": 0, "RoundOneSingleFiredUnit": 0, "RoundOneOrderKey": 1002504.0, "PendingUnit": 0, "FiredUnit": 0, "Round": 0, "OrderKey": 40000000.0, "IsChosen": false, "ChosenUnit": 0, "CardText": null, "Name": "domain:SouthParkElementary|attends|Shelly>SouthParkElementary|isA|Student"},
+      {"FiringId": "domain:SouthParkElementary|attends|Kyle>SouthParkElementary|isA|Student", "Kind": "domain", "Rule": "domain", "Target": "SouthParkElementary|isA|Student", "First": "SouthParkElementary|attends|Kyle", "Second": null, "RuleEnabled": false, "KindWording": "domain rule", "KindSortOrder": 4, "TargetName": "South Park Elementary is a Student", "TargetSubjectLabel": "South Park Elementary", "TargetPropertyLabel": "is a", "TargetObjectText": "Student", "TargetIsConclusion": null, "TargetSubjectNodeKey": "SouthParkElementary", "TargetObjectNodeKey": "Student", "TargetFirstFiredOrderKey": 0.0, "FirstWords": "South Park Elementary attends Kyle", "SecondWords": null, "FirstIsInEffect": false, "FirstProperty": "attends", "FirstPropertyDomainClass": "Student", "FirstPropertyRangeClass": "School", "FirstSortOrder": 100251, "SecondIsInEffect": null, "FirstHoldsAfterRound1": null, "SecondHoldsAfterRound1": null, "FirstHoldsAfterRound2": null, "SecondHoldsAfterRound2": null, "FirstHoldsAfterRound3": null, "SecondHoldsAfterRound3": null, "FirstHoldsAfterRound4": null, "SecondHoldsAfterRound4": null, "FirstHoldsAfterRound5": null, "SecondHoldsAfterRound5": null, "FirstHolds": null, "SecondHolds": null, "TargetHolds": null, "TargetProperty": "isA", "FirstSnapPosition": 0.0, "SecondSnapPosition": null, "FiredInRound1Unit": 0, "FiredInRound2Unit": 0, "FiredInRound3Unit": 0, "FiredInRound4Unit": 0, "FiredInRound5Unit": 0, "FiredInRound6Unit": 0, "RoundOneSingleFiredUnit": 0, "RoundOneOrderKey": 1002514.0, "PendingUnit": 0, "FiredUnit": 0, "Round": 0, "OrderKey": 40000000.0, "IsChosen": false, "ChosenUnit": 0, "CardText": null, "Name": "domain:SouthParkElementary|attends|Kyle>SouthParkElementary|isA|Student"},
+      {"FiringId": "subclass:Marvin|isA|Student>Marvin|isA|Person", "Kind": "subclass", "Rule": "subclass", "Target": "Marvin|isA|Person", "First": "Marvin|isA|Student", "Second": null, "RuleEnabled": false, "KindWording": "subclass rule", "KindSortOrder": 9, "TargetName": "Marvin is a Person", "TargetSubjectLabel": "Marvin", "TargetPropertyLabel": "is a", "TargetObjectText": "Person", "TargetIsConclusion": null, "TargetSubjectNodeKey": "Marvin", "TargetObjectNodeKey": "Person", "TargetFirstFiredOrderKey": 0.0, "FirstWords": "Marvin is a Student", "SecondWords": null, "FirstIsInEffect": false, "FirstProperty": "isA", "FirstPropertyDomainClass": null, "FirstPropertyRangeClass": null, "FirstSortOrder": 100312, "SecondIsInEffect": null, "FirstHoldsAfterRound1": null, "SecondHoldsAfterRound1": null, "FirstHoldsAfterRound2": null, "SecondHoldsAfterRound2": null, "FirstHoldsAfterRound3": null, "SecondHoldsAfterRound3": null, "FirstHoldsAfterRound4": null, "SecondHoldsAfterRound4": null, "FirstHoldsAfterRound5": null, "SecondHoldsAfterRound5": null, "FirstHolds": null, "SecondHolds": null, "TargetHolds": null, "TargetProperty": "isA", "FirstSnapPosition": 0.0, "SecondSnapPosition": null, "FiredInRound1Unit": 0, "FiredInRound2Unit": 0, "FiredInRound3Unit": 0, "FiredInRound4Unit": 0, "FiredInRound5Unit": 0, "FiredInRound6Unit": 0, "RoundOneSingleFiredUnit": 0, "RoundOneOrderKey": 1003129.0, "PendingUnit": 0, "FiredUnit": 0, "Round": 0, "OrderKey": 90000000.0, "IsChosen": false, "ChosenUnit": 0, "CardText": null, "Name": "subclass:Marvin|isA|Student>Marvin|isA|Person"},
+      {"FiringId": "subclass:Randy|isA|Student>Randy|isA|Person", "Kind": "subclass", "Rule": "subclass", "Target": "Randy|isA|Person", "First": "Randy|isA|Student", "Second": null, "RuleEnabled": false, "KindWording": "subclass rule", "KindSortOrder": 9, "TargetName": "Randy is a Person", "TargetSubjectLabel": "Randy", "TargetPropertyLabel": "is a", "TargetObjectText": "Person", "TargetIsConclusion": null, "TargetSubjectNodeKey": "Randy", "TargetObjectNodeKey": "Person", "TargetFirstFiredOrderKey": 0.0, "FirstWords": "Randy is a Student", "SecondWords": null, "FirstIsInEffect": false, "FirstProperty": "isA", "FirstPropertyDomainClass": null, "FirstPropertyRangeClass": null, "FirstSortOrder": 100313, "SecondIsInEffect": null, "FirstHoldsAfterRound1": null, "SecondHoldsAfterRound1": null, "FirstHoldsAfterRound2": null, "SecondHoldsAfterRound2": null, "FirstHoldsAfterRound3": null, "SecondHoldsAfterRound3": null, "FirstHoldsAfterRound4": null, "SecondHoldsAfterRound4": null, "FirstHoldsAfterRound5": null, "SecondHoldsAfterRound5": null, "FirstHolds": null, "SecondHolds": null, "TargetHolds": null, "TargetProperty": "isA", "FirstSnapPosition": 0.0, "SecondSnapPosition": null, "FiredInRound1Unit": 0, "FiredInRound2Unit": 0, "FiredInRound3Unit": 0, "FiredInRound4Unit": 0, "FiredInRound5Unit": 0, "FiredInRound6Unit": 0, "RoundOneSingleFiredUnit": 0, "RoundOneOrderKey": 1003139.0, "PendingUnit": 0, "FiredUnit": 0, "Round": 0, "OrderKey": 90000000.0, "IsChosen": false, "ChosenUnit": 0, "CardText": null, "Name": "subclass:Randy|isA|Student>Randy|isA|Person"},
+      {"FiringId": "subclass:Sharon|isA|Student>Sharon|isA|Person", "Kind": "subclass", "Rule": "subclass", "Target": "Sharon|isA|Person", "First": "Sharon|isA|Student", "Second": null, "RuleEnabled": false, "KindWording": "subclass rule", "KindSortOrder": 9, "TargetName": "Sharon is a Person", "TargetSubjectLabel": "Sharon", "TargetPropertyLabel": "is a", "TargetObjectText": "Person", "TargetIsConclusion": null, "TargetSubjectNodeKey": "Sharon", "TargetObjectNodeKey": "Person", "TargetFirstFiredOrderKey": 0.0, "FirstWords": "Sharon is a Student", "SecondWords": null, "FirstIsInEffect": false, "FirstProperty": "isA", "FirstPropertyDomainClass": null, "FirstPropertyRangeClass": null, "FirstSortOrder": 100314, "SecondIsInEffect": null, "FirstHoldsAfterRound1": null, "SecondHoldsAfterRound1": null, "FirstHoldsAfterRound2": null, "SecondHoldsAfterRound2": null, "FirstHoldsAfterRound3": null, "SecondHoldsAfterRound3": null, "FirstHoldsAfterRound4": null, "SecondHoldsAfterRound4": null, "FirstHoldsAfterRound5": null, "SecondHoldsAfterRound5": null, "FirstHolds": null, "SecondHolds": null, "TargetHolds": null, "TargetProperty": "isA", "FirstSnapPosition": 0.0, "SecondSnapPosition": null, "FiredInRound1Unit": 0, "FiredInRound2Unit": 0, "FiredInRound3Unit": 0, "FiredInRound4Unit": 0, "FiredInRound5Unit": 0, "FiredInRound6Unit": 0, "RoundOneSingleFiredUnit": 0, "RoundOneOrderKey": 1003149.0, "PendingUnit": 0, "FiredUnit": 0, "Round": 0, "OrderKey": 90000000.0, "IsChosen": false, "ChosenUnit": 0, "CardText": null, "Name": "subclass:Sharon|isA|Student>Sharon|isA|Person"},
+      {"FiringId": "subclass:Stan|isA|Student>Stan|isA|Person", "Kind": "subclass", "Rule": "subclass", "Target": "Stan|isA|Person", "First": "Stan|isA|Student", "Second": null, "RuleEnabled": false, "KindWording": "subclass rule", "KindSortOrder": 9, "TargetName": "Stan is a Person", "TargetSubjectLabel": "Stan", "TargetPropertyLabel": "is a", "TargetObjectText": "Person", "TargetIsConclusion": null, "TargetSubjectNodeKey": "Stan", "TargetObjectNodeKey": "Person", "TargetFirstFiredOrderKey": 0.0, "FirstWords": "Stan is a Student", "SecondWords": null, "FirstIsInEffect": false, "FirstProperty": "isA", "FirstPropertyDomainClass": null, "FirstPropertyRangeClass": null, "FirstSortOrder": 100315, "SecondIsInEffect": null, "FirstHoldsAfterRound1": null, "SecondHoldsAfterRound1": null, "FirstHoldsAfterRound2": null, "SecondHoldsAfterRound2": null, "FirstHoldsAfterRound3": null, "SecondHoldsAfterRound3": null, "FirstHoldsAfterRound4": null, "SecondHoldsAfterRound4": null, "FirstHoldsAfterRound5": null, "SecondHoldsAfterRound5": null, "FirstHolds": null, "SecondHolds": null, "TargetHolds": true, "TargetProperty": "isA", "FirstSnapPosition": 0.0, "SecondSnapPosition": null, "FiredInRound1Unit": 0, "FiredInRound2Unit": 0, "FiredInRound3Unit": 0, "FiredInRound4Unit": 0, "FiredInRound5Unit": 0, "FiredInRound6Unit": 0, "RoundOneSingleFiredUnit": 0, "RoundOneOrderKey": 1003159.0, "PendingUnit": 0, "FiredUnit": 0, "Round": 0, "OrderKey": 90000000.0, "IsChosen": false, "ChosenUnit": 0, "CardText": null, "Name": "subclass:Stan|isA|Student>Stan|isA|Person"},
+      {"FiringId": "subclass:Shelly|isA|Student>Shelly|isA|Person", "Kind": "subclass", "Rule": "subclass", "Target": "Shelly|isA|Person", "First": "Shelly|isA|Student", "Second": null, "RuleEnabled": false, "KindWording": "subclass rule", "KindSortOrder": 9, "TargetName": "Shelly is a Person", "TargetSubjectLabel": "Shelly", "TargetPropertyLabel": "is a", "TargetObjectText": "Person", "TargetIsConclusion": null, "TargetSubjectNodeKey": "Shelly", "TargetObjectNodeKey": "Person", "TargetFirstFiredOrderKey": 0.0, "FirstWords": "Shelly is a Student", "SecondWords": null, "FirstIsInEffect": false, "FirstProperty": "isA", "FirstPropertyDomainClass": null, "FirstPropertyRangeClass": null, "FirstSortOrder": 100316, "SecondIsInEffect": null, "FirstHoldsAfterRound1": null, "SecondHoldsAfterRound1": null, "FirstHoldsAfterRound2": null, "SecondHoldsAfterRound2": null, "FirstHoldsAfterRound3": null, "SecondHoldsAfterRound3": null, "FirstHoldsAfterRound4": null, "SecondHoldsAfterRound4": null, "FirstHoldsAfterRound5": null, "SecondHoldsAfterRound5": null, "FirstHolds": null, "SecondHolds": null, "TargetHolds": null, "TargetProperty": "isA", "FirstSnapPosition": 0.0, "SecondSnapPosition": null, "FiredInRound1Unit": 0, "FiredInRound2Unit": 0, "FiredInRound3Unit": 0, "FiredInRound4Unit": 0, "FiredInRound5Unit": 0, "FiredInRound6Unit": 0, "RoundOneSingleFiredUnit": 0, "RoundOneOrderKey": 1003169.0, "PendingUnit": 0, "FiredUnit": 0, "Round": 0, "OrderKey": 90000000.0, "IsChosen": false, "ChosenUnit": 0, "CardText": null, "Name": "subclass:Shelly|isA|Student>Shelly|isA|Person"},
+      {"FiringId": "subclass:Kyle|isA|Student>Kyle|isA|Person", "Kind": "subclass", "Rule": "subclass", "Target": "Kyle|isA|Person", "First": "Kyle|isA|Student", "Second": null, "RuleEnabled": false, "KindWording": "subclass rule", "KindSortOrder": 9, "TargetName": "Kyle is a Person", "TargetSubjectLabel": "Kyle", "TargetPropertyLabel": "is a", "TargetObjectText": "Person", "TargetIsConclusion": null, "TargetSubjectNodeKey": "Kyle", "TargetObjectNodeKey": "Person", "TargetFirstFiredOrderKey": 0.0, "FirstWords": "Kyle is a Student", "SecondWords": null, "FirstIsInEffect": false, "FirstProperty": "isA", "FirstPropertyDomainClass": null, "FirstPropertyRangeClass": null, "FirstSortOrder": 100317, "SecondIsInEffect": null, "FirstHoldsAfterRound1": null, "SecondHoldsAfterRound1": null, "FirstHoldsAfterRound2": null, "SecondHoldsAfterRound2": null, "FirstHoldsAfterRound3": null, "SecondHoldsAfterRound3": null, "FirstHoldsAfterRound4": null, "SecondHoldsAfterRound4": null, "FirstHoldsAfterRound5": null, "SecondHoldsAfterRound5": null, "FirstHolds": null, "SecondHolds": null, "TargetHolds": null, "TargetProperty": "isA", "FirstSnapPosition": 0.0, "SecondSnapPosition": null, "FiredInRound1Unit": 0, "FiredInRound2Unit": 0, "FiredInRound3Unit": 0, "FiredInRound4Unit": 0, "FiredInRound5Unit": 0, "FiredInRound6Unit": 0, "RoundOneSingleFiredUnit": 0, "RoundOneOrderKey": 1003179.0, "PendingUnit": 0, "FiredUnit": 0, "Round": 0, "OrderKey": 90000000.0, "IsChosen": false, "ChosenUnit": 0, "CardText": null, "Name": "subclass:Kyle|isA|Student>Kyle|isA|Person"},
+      {"FiringId": "subclass:SouthParkElementary|isA|Student>SouthParkElementary|isA|Person", "Kind": "subclass", "Rule": "subclass", "Target": "SouthParkElementary|isA|Person", "First": "SouthParkElementary|isA|Student", "Second": null, "RuleEnabled": false, "KindWording": "subclass rule", "KindSortOrder": 9, "TargetName": "South Park Elementary is a Person", "TargetSubjectLabel": "South Park Elementary", "TargetPropertyLabel": "is a", "TargetObjectText": "Person", "TargetIsConclusion": null, "TargetSubjectNodeKey": "SouthParkElementary", "TargetObjectNodeKey": "Person", "TargetFirstFiredOrderKey": 0.0, "FirstWords": "South Park Elementary is a Student", "SecondWords": null, "FirstIsInEffect": false, "FirstProperty": "isA", "FirstPropertyDomainClass": null, "FirstPropertyRangeClass": null, "FirstSortOrder": 100318, "SecondIsInEffect": null, "FirstHoldsAfterRound1": null, "SecondHoldsAfterRound1": null, "FirstHoldsAfterRound2": null, "SecondHoldsAfterRound2": null, "FirstHoldsAfterRound3": null, "SecondHoldsAfterRound3": null, "FirstHoldsAfterRound4": null, "SecondHoldsAfterRound4": null, "FirstHoldsAfterRound5": null, "SecondHoldsAfterRound5": null, "FirstHolds": null, "SecondHolds": null, "TargetHolds": null, "TargetProperty": "isA", "FirstSnapPosition": 0.0, "SecondSnapPosition": null, "FiredInRound1Unit": 0, "FiredInRound2Unit": 0, "FiredInRound3Unit": 0, "FiredInRound4Unit": 0, "FiredInRound5Unit": 0, "FiredInRound6Unit": 0, "RoundOneSingleFiredUnit": 0, "RoundOneOrderKey": 1003189.0, "PendingUnit": 0, "FiredUnit": 0, "Round": 0, "OrderKey": 90000000.0, "IsChosen": false, "ChosenUnit": 0, "CardText": null, "Name": "subclass:SouthParkElementary|isA|Student>SouthParkElementary|isA|Person"},
+      {"FiringId": "domain:Stan|hasGradeLevel|4>Stan|isA|Student", "Kind": "domain", "Rule": "domain", "Target": "Stan|isA|Student", "First": "Stan|hasGradeLevel|4", "Second": null, "RuleEnabled": false, "KindWording": "domain rule", "KindSortOrder": 4, "TargetName": "Stan is a Student", "TargetSubjectLabel": "Stan", "TargetPropertyLabel": "is a", "TargetObjectText": "Student", "TargetIsConclusion": null, "TargetSubjectNodeKey": "Stan", "TargetObjectNodeKey": "Student", "TargetFirstFiredOrderKey": 0.0, "FirstWords": "Stan has grade level \"4\"^^xsd:integer", "SecondWords": null, "FirstIsInEffect": true, "FirstProperty": "hasGradeLevel", "FirstPropertyDomainClass": "Student", "FirstPropertyRangeClass": null, "FirstSortOrder": 8, "SecondIsInEffect": null, "FirstHoldsAfterRound1": true, "SecondHoldsAfterRound1": null, "FirstHoldsAfterRound2": true, "SecondHoldsAfterRound2": null, "FirstHoldsAfterRound3": true, "SecondHoldsAfterRound3": null, "FirstHoldsAfterRound4": true, "SecondHoldsAfterRound4": null, "FirstHoldsAfterRound5": true, "SecondHoldsAfterRound5": null, "FirstHolds": true, "SecondHolds": null, "TargetHolds": null, "TargetProperty": "isA", "FirstSnapPosition": 8.0, "SecondSnapPosition": null, "FiredInRound1Unit": 0, "FiredInRound2Unit": 0, "FiredInRound3Unit": 0, "FiredInRound4Unit": 0, "FiredInRound5Unit": 0, "FiredInRound6Unit": 0, "RoundOneSingleFiredUnit": 0, "RoundOneOrderKey": 84.0, "PendingUnit": 0, "FiredUnit": 0, "Round": 0, "OrderKey": 840000000.0, "IsChosen": false, "ChosenUnit": 0, "CardText": null, "Name": "domain:Stan|hasGradeLevel|4>Stan|isA|Student"},
+      {"FiringId": "domain:Stan|hasRole|Student>Stan|isA|Student", "Kind": "domain", "Rule": "domain", "Target": "Stan|isA|Student", "First": "Stan|hasRole|Student", "Second": null, "RuleEnabled": false, "KindWording": "domain rule", "KindSortOrder": 4, "TargetName": "Stan is a Student", "TargetSubjectLabel": "Stan", "TargetPropertyLabel": "is a", "TargetObjectText": "Student", "TargetIsConclusion": null, "TargetSubjectNodeKey": "Stan", "TargetObjectNodeKey": "Student", "TargetFirstFiredOrderKey": 0.0, "FirstWords": "Stan has role \"Student\"^^xsd:string", "SecondWords": null, "FirstIsInEffect": true, "FirstProperty": "hasRole", "FirstPropertyDomainClass": "Student", "FirstPropertyRangeClass": null, "FirstSortOrder": 9, "SecondIsInEffect": null, "FirstHoldsAfterRound1": true, "SecondHoldsAfterRound1": null, "FirstHoldsAfterRound2": true, "SecondHoldsAfterRound2": null, "FirstHoldsAfterRound3": true, "SecondHoldsAfterRound3": null, "FirstHoldsAfterRound4": true, "SecondHoldsAfterRound4": null, "FirstHoldsAfterRound5": true, "SecondHoldsAfterRound5": null, "FirstHolds": true, "SecondHolds": null, "TargetHolds": null, "TargetProperty": "isA", "FirstSnapPosition": 9.0, "SecondSnapPosition": null, "FiredInRound1Unit": 0, "FiredInRound2Unit": 0, "FiredInRound3Unit": 0, "FiredInRound4Unit": 0, "FiredInRound5Unit": 0, "FiredInRound6Unit": 0, "RoundOneSingleFiredUnit": 0, "RoundOneOrderKey": 94.0, "PendingUnit": 0, "FiredUnit": 0, "Round": 0, "OrderKey": 940000000.0, "IsChosen": false, "ChosenUnit": 0, "CardText": null, "Name": "domain:Stan|hasRole|Student>Stan|isA|Student"},
+      {"FiringId": "domain:Stan|hasGradeLevel|5>Stan|isA|Student", "Kind": "domain", "Rule": "domain", "Target": "Stan|isA|Student", "First": "Stan|hasGradeLevel|5", "Second": null, "RuleEnabled": false, "KindWording": "domain rule", "KindSortOrder": 4, "TargetName": "Stan is a Student", "TargetSubjectLabel": "Stan", "TargetPropertyLabel": "is a", "TargetObjectText": "Student", "TargetIsConclusion": null, "TargetSubjectNodeKey": "Stan", "TargetObjectNodeKey": "Student", "TargetFirstFiredOrderKey": 0.0, "FirstWords": "Stan has grade level \"5\"^^xsd:integer", "SecondWords": null, "FirstIsInEffect": false, "FirstProperty": "hasGradeLevel", "FirstPropertyDomainClass": "Student", "FirstPropertyRangeClass": null, "FirstSortOrder": 100269, "SecondIsInEffect": null, "FirstHoldsAfterRound1": null, "SecondHoldsAfterRound1": null, "FirstHoldsAfterRound2": null, "SecondHoldsAfterRound2": null, "FirstHoldsAfterRound3": null, "SecondHoldsAfterRound3": null, "FirstHoldsAfterRound4": null, "SecondHoldsAfterRound4": null, "FirstHoldsAfterRound5": null, "SecondHoldsAfterRound5": null, "FirstHolds": null, "SecondHolds": null, "TargetHolds": null, "TargetProperty": "isA", "FirstSnapPosition": 0.0, "SecondSnapPosition": null, "FiredInRound1Unit": 0, "FiredInRound2Unit": 0, "FiredInRound3Unit": 0, "FiredInRound4Unit": 0, "FiredInRound5Unit": 0, "FiredInRound6Unit": 0, "RoundOneSingleFiredUnit": 0, "RoundOneOrderKey": 1002694.0, "PendingUnit": 0, "FiredUnit": 0, "Round": 0, "OrderKey": 40000000.0, "IsChosen": false, "ChosenUnit": 0, "CardText": null, "Name": "domain:Stan|hasGradeLevel|5>Stan|isA|Student"}
     ]
   },
   "DisjointChecks": {
@@ -1694,7 +1709,9 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {"NodeLayoutId": "stan-details:literal|5|xsd:integer", "Layout": "stan-details", "NodeKey": "literal|5|xsd:integer", "X": 290, "Y": 85, "Name": "stan-details:literal|5|xsd:integer"},
       {"NodeLayoutId": "stan-details:literal|Student|xsd:string", "Layout": "stan-details", "NodeKey": "literal|Student|xsd:string", "X": 290, "Y": 245, "Name": "stan-details:literal|Student|xsd:string"},
       {"NodeLayoutId": "stan-details:School", "Layout": "stan-details", "NodeKey": "School", "X": 315, "Y": 405, "Name": "stan-details:School"},
-      {"NodeLayoutId": "stan-details:Person", "Layout": "stan-details", "NodeKey": "Person", "X": 100, "Y": 355, "Name": "stan-details:Person"}
+      {"NodeLayoutId": "stan-details:Person", "Layout": "stan-details", "NodeKey": "Person", "X": 100, "Y": 355, "Name": "stan-details:Person"},
+      {"NodeLayoutId": "default:Student", "Layout": "default", "NodeKey": "Student", "X": 120, "Y": 430, "Name": "default:Student"},
+      {"NodeLayoutId": "stan-details:Student", "Layout": "stan-details", "NodeKey": "Student", "X": 40, "Y": 260, "Name": "stan-details:Student"}
     ]
   },
   "LayoutSlots": {
@@ -2044,7 +2061,8 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {"PageTextId": "concepts-subproperty-of", "Text": "A kind of (subproperty of)", "Name": "concepts-subproperty-of"},
       {"PageTextId": "owl-import", "Text": "Import OWL", "Name": "owl-import"},
       {"PageTextId": "owl-imported", "Text": "The ontology was read from the file: {rows} of its rows changed. Review them, then save or discard.", "Name": "owl-imported"},
-      {"PageTextId": "owl-imported-same", "Text": "The file says what the ontology already says: nothing changed.", "Name": "owl-imported-same"}
+      {"PageTextId": "owl-imported-same", "Text": "The file says what the ontology already says: nothing changed.", "Name": "owl-imported-same"},
+      {"PageTextId": "footer-swap", "Text": "In this rebuild the Domain and range rule concludes Student where Talisman’s explainer concludes Person; Person is stated.", "Name": "footer-swap"}
     ]
   },
   "Engines": {
@@ -4327,7 +4345,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Statements",
         "field": "HoldsAfterRound1",
         "kind": "formula",
-        "rule": "A statement is considered to hold an after round1 if the IF of the OR of the is in effect and the count of firings in round1 is greater than 0 and true.",
+        "rule": "A statement is considered to hold an after round1 if at least one of the following holds: the in effect flag is set or the count of firings in round1 is greater than 0.",
         "mechanical": false,
         "refs": [
           {
@@ -4341,7 +4359,26 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "label": "count of firings in round1"
           }
         ],
-        "structure": null
+        "structure": {
+          "kind": "priority",
+          "headline": "A statement is considered to hold an after round1 if any of the following:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "any",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "the in effect flag is set"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "the count of firings in round1 is greater than 0"
+                }
+              ]
+            }
+          ]
+        }
       },
       "Statements.CountOfFiringsInRound2": {
         "table": "Statements",
@@ -4372,7 +4409,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Statements",
         "field": "HoldsAfterRound2",
         "kind": "formula",
-        "rule": "A statement is considered to hold an after round2 if the IF of the OR of the is in effect and the count of firings in round2 is greater than 0 and true.",
+        "rule": "A statement is considered to hold an after round2 if at least one of the following holds: the in effect flag is set or the count of firings in round2 is greater than 0.",
         "mechanical": false,
         "refs": [
           {
@@ -4386,7 +4423,26 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "label": "count of firings in round2"
           }
         ],
-        "structure": null
+        "structure": {
+          "kind": "priority",
+          "headline": "A statement is considered to hold an after round2 if any of the following:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "any",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "the in effect flag is set"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "the count of firings in round2 is greater than 0"
+                }
+              ]
+            }
+          ]
+        }
       },
       "Statements.CountOfFiringsInRound3": {
         "table": "Statements",
@@ -4417,7 +4473,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Statements",
         "field": "HoldsAfterRound3",
         "kind": "formula",
-        "rule": "A statement is considered to hold an after round3 if the IF of the OR of the is in effect and the count of firings in round3 is greater than 0 and true.",
+        "rule": "A statement is considered to hold an after round3 if at least one of the following holds: the in effect flag is set or the count of firings in round3 is greater than 0.",
         "mechanical": false,
         "refs": [
           {
@@ -4431,7 +4487,26 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "label": "count of firings in round3"
           }
         ],
-        "structure": null
+        "structure": {
+          "kind": "priority",
+          "headline": "A statement is considered to hold an after round3 if any of the following:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "any",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "the in effect flag is set"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "the count of firings in round3 is greater than 0"
+                }
+              ]
+            }
+          ]
+        }
       },
       "Statements.CountOfFiringsInRound4": {
         "table": "Statements",
@@ -4462,7 +4537,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Statements",
         "field": "HoldsAfterRound4",
         "kind": "formula",
-        "rule": "A statement is considered to hold an after round4 if the IF of the OR of the is in effect and the count of firings in round4 is greater than 0 and true.",
+        "rule": "A statement is considered to hold an after round4 if at least one of the following holds: the in effect flag is set or the count of firings in round4 is greater than 0.",
         "mechanical": false,
         "refs": [
           {
@@ -4476,7 +4551,26 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "label": "count of firings in round4"
           }
         ],
-        "structure": null
+        "structure": {
+          "kind": "priority",
+          "headline": "A statement is considered to hold an after round4 if any of the following:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "any",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "the in effect flag is set"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "the count of firings in round4 is greater than 0"
+                }
+              ]
+            }
+          ]
+        }
       },
       "Statements.CountOfFiringsInRound5": {
         "table": "Statements",
@@ -4507,7 +4601,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Statements",
         "field": "HoldsAfterRound5",
         "kind": "formula",
-        "rule": "A statement is considered to hold an after round5 if the IF of the OR of the is in effect and the count of firings in round5 is greater than 0 and true.",
+        "rule": "A statement is considered to hold an after round5 if at least one of the following holds: the in effect flag is set or the count of firings in round5 is greater than 0.",
         "mechanical": false,
         "refs": [
           {
@@ -4521,7 +4615,26 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "label": "count of firings in round5"
           }
         ],
-        "structure": null
+        "structure": {
+          "kind": "priority",
+          "headline": "A statement is considered to hold an after round5 if any of the following:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "any",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "the in effect flag is set"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "the count of firings in round5 is greater than 0"
+                }
+              ]
+            }
+          ]
+        }
       },
       "Statements.CountOfFiringsInRound6": {
         "table": "Statements",
@@ -4552,7 +4665,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Statements",
         "field": "Holds",
         "kind": "formula",
-        "rule": "A statement is considered to hold if the IF of the OR of the is in effect and the count of firings in round6 is greater than 0 and true.",
+        "rule": "A statement is considered to hold if at least one of the following holds: the in effect flag is set or the count of firings in round6 is greater than 0.",
         "mechanical": false,
         "refs": [
           {
@@ -4566,13 +4679,32 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "label": "count of firings in round6"
           }
         ],
-        "structure": null
+        "structure": {
+          "kind": "priority",
+          "headline": "A statement is considered to hold if any of the following:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "any",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "the in effect flag is set"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "the count of firings in round6 is greater than 0"
+                }
+              ]
+            }
+          ]
+        }
       },
       "Statements.IsConclusion": {
         "table": "Statements",
         "field": "IsConclusion",
         "kind": "formula",
-        "rule": "A statement is considered a conclusion if the IF of the AND of the holds and the in effect flag is not set and true.",
+        "rule": "A statement is considered a conclusion if all of the following hold: the holds flag is set and the in effect flag is not set.",
         "mechanical": false,
         "refs": [
           {
@@ -4586,7 +4718,26 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "label": "is in effect"
           }
         ],
-        "structure": null
+        "structure": {
+          "kind": "priority",
+          "headline": "A statement is considered a conclusion if all of the following:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "the holds flag is set"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "the in effect flag is not set"
+                }
+              ]
+            }
+          ]
+        }
       },
       "Statements.HoldsUnit": {
         "table": "Statements",
@@ -9765,7 +9916,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Statements",
         "field": "HoldsAfterRound1",
         "kind": "formula",
-        "rule": "يُعدّ سجل «statement» محققًا لشرط «holds after round1» إذا تحقق أنّ ناتج دالة «IF» مطبّقةً على ناتج دالة «OR» مطبّقةً على حقل «is in effect» وحقل «count of firings in round1» أكبر من 0 وصحيح.",
+        "rule": "يُعدّ سجل «statement» محققًا لشرط «holds after round1» إذا تحقق أنّ واحد على الأقل من الشروط الآتية متحقق: علامة «in effect» مفعّلة أو حقل «count of firings in round1» أكبر من 0.",
         "mechanical": false,
         "refs": [
           {
@@ -9779,7 +9930,26 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "label": "count of firings in round1"
           }
         ],
-        "structure": null,
+        "structure": {
+          "kind": "priority",
+          "headline": "يُعدّ سجل «statement» محققًا لشرط «holds after round1» إذا تحقق واحد على الأقل مما يلي:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "any",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "علامة «in effect» مفعّلة"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "حقل «count of firings in round1» أكبر من 0"
+                }
+              ]
+            }
+          ]
+        },
         "plain": "إذا تحقق أنّ is in effect أو count of firings in round1 أكبر من 0 فالناتج true()"
       },
       "Statements.CountOfFiringsInRound2": {
@@ -9812,7 +9982,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Statements",
         "field": "HoldsAfterRound2",
         "kind": "formula",
-        "rule": "يُعدّ سجل «statement» محققًا لشرط «holds after round2» إذا تحقق أنّ ناتج دالة «IF» مطبّقةً على ناتج دالة «OR» مطبّقةً على حقل «is in effect» وحقل «count of firings in round2» أكبر من 0 وصحيح.",
+        "rule": "يُعدّ سجل «statement» محققًا لشرط «holds after round2» إذا تحقق أنّ واحد على الأقل من الشروط الآتية متحقق: علامة «in effect» مفعّلة أو حقل «count of firings in round2» أكبر من 0.",
         "mechanical": false,
         "refs": [
           {
@@ -9826,7 +9996,26 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "label": "count of firings in round2"
           }
         ],
-        "structure": null,
+        "structure": {
+          "kind": "priority",
+          "headline": "يُعدّ سجل «statement» محققًا لشرط «holds after round2» إذا تحقق واحد على الأقل مما يلي:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "any",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "علامة «in effect» مفعّلة"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "حقل «count of firings in round2» أكبر من 0"
+                }
+              ]
+            }
+          ]
+        },
         "plain": "إذا تحقق أنّ is in effect أو count of firings in round2 أكبر من 0 فالناتج true()"
       },
       "Statements.CountOfFiringsInRound3": {
@@ -9859,7 +10048,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Statements",
         "field": "HoldsAfterRound3",
         "kind": "formula",
-        "rule": "يُعدّ سجل «statement» محققًا لشرط «holds after round3» إذا تحقق أنّ ناتج دالة «IF» مطبّقةً على ناتج دالة «OR» مطبّقةً على حقل «is in effect» وحقل «count of firings in round3» أكبر من 0 وصحيح.",
+        "rule": "يُعدّ سجل «statement» محققًا لشرط «holds after round3» إذا تحقق أنّ واحد على الأقل من الشروط الآتية متحقق: علامة «in effect» مفعّلة أو حقل «count of firings in round3» أكبر من 0.",
         "mechanical": false,
         "refs": [
           {
@@ -9873,7 +10062,26 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "label": "count of firings in round3"
           }
         ],
-        "structure": null,
+        "structure": {
+          "kind": "priority",
+          "headline": "يُعدّ سجل «statement» محققًا لشرط «holds after round3» إذا تحقق واحد على الأقل مما يلي:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "any",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "علامة «in effect» مفعّلة"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "حقل «count of firings in round3» أكبر من 0"
+                }
+              ]
+            }
+          ]
+        },
         "plain": "إذا تحقق أنّ is in effect أو count of firings in round3 أكبر من 0 فالناتج true()"
       },
       "Statements.CountOfFiringsInRound4": {
@@ -9906,7 +10114,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Statements",
         "field": "HoldsAfterRound4",
         "kind": "formula",
-        "rule": "يُعدّ سجل «statement» محققًا لشرط «holds after round4» إذا تحقق أنّ ناتج دالة «IF» مطبّقةً على ناتج دالة «OR» مطبّقةً على حقل «is in effect» وحقل «count of firings in round4» أكبر من 0 وصحيح.",
+        "rule": "يُعدّ سجل «statement» محققًا لشرط «holds after round4» إذا تحقق أنّ واحد على الأقل من الشروط الآتية متحقق: علامة «in effect» مفعّلة أو حقل «count of firings in round4» أكبر من 0.",
         "mechanical": false,
         "refs": [
           {
@@ -9920,7 +10128,26 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "label": "count of firings in round4"
           }
         ],
-        "structure": null,
+        "structure": {
+          "kind": "priority",
+          "headline": "يُعدّ سجل «statement» محققًا لشرط «holds after round4» إذا تحقق واحد على الأقل مما يلي:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "any",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "علامة «in effect» مفعّلة"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "حقل «count of firings in round4» أكبر من 0"
+                }
+              ]
+            }
+          ]
+        },
         "plain": "إذا تحقق أنّ is in effect أو count of firings in round4 أكبر من 0 فالناتج true()"
       },
       "Statements.CountOfFiringsInRound5": {
@@ -9953,7 +10180,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Statements",
         "field": "HoldsAfterRound5",
         "kind": "formula",
-        "rule": "يُعدّ سجل «statement» محققًا لشرط «holds after round5» إذا تحقق أنّ ناتج دالة «IF» مطبّقةً على ناتج دالة «OR» مطبّقةً على حقل «is in effect» وحقل «count of firings in round5» أكبر من 0 وصحيح.",
+        "rule": "يُعدّ سجل «statement» محققًا لشرط «holds after round5» إذا تحقق أنّ واحد على الأقل من الشروط الآتية متحقق: علامة «in effect» مفعّلة أو حقل «count of firings in round5» أكبر من 0.",
         "mechanical": false,
         "refs": [
           {
@@ -9967,7 +10194,26 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "label": "count of firings in round5"
           }
         ],
-        "structure": null,
+        "structure": {
+          "kind": "priority",
+          "headline": "يُعدّ سجل «statement» محققًا لشرط «holds after round5» إذا تحقق واحد على الأقل مما يلي:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "any",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "علامة «in effect» مفعّلة"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "حقل «count of firings in round5» أكبر من 0"
+                }
+              ]
+            }
+          ]
+        },
         "plain": "إذا تحقق أنّ is in effect أو count of firings in round5 أكبر من 0 فالناتج true()"
       },
       "Statements.CountOfFiringsInRound6": {
@@ -10000,7 +10246,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Statements",
         "field": "Holds",
         "kind": "formula",
-        "rule": "يُعدّ سجل «statement» محققًا لشرط «holds» إذا تحقق أنّ ناتج دالة «IF» مطبّقةً على ناتج دالة «OR» مطبّقةً على حقل «is in effect» وحقل «count of firings in round6» أكبر من 0 وصحيح.",
+        "rule": "يُعدّ سجل «statement» محققًا لشرط «holds» إذا تحقق أنّ واحد على الأقل من الشروط الآتية متحقق: علامة «in effect» مفعّلة أو حقل «count of firings in round6» أكبر من 0.",
         "mechanical": false,
         "refs": [
           {
@@ -10014,14 +10260,33 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "label": "count of firings in round6"
           }
         ],
-        "structure": null,
+        "structure": {
+          "kind": "priority",
+          "headline": "يُعدّ سجل «statement» محققًا لشرط «holds» إذا تحقق واحد على الأقل مما يلي:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "any",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "علامة «in effect» مفعّلة"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "حقل «count of firings in round6» أكبر من 0"
+                }
+              ]
+            }
+          ]
+        },
         "plain": "إذا تحقق أنّ is in effect أو count of firings in round6 أكبر من 0 فالناتج true()"
       },
       "Statements.IsConclusion": {
         "table": "Statements",
         "field": "IsConclusion",
         "kind": "formula",
-        "rule": "يُصنّف سجل «statement» على أنه «conclusion» إذا تحقق أنّ ناتج دالة «IF» مطبّقةً على ناتج دالة «AND» مطبّقةً على حقل «holds» وعلامة «in effect» غير مفعّلة وصحيح.",
+        "rule": "يُصنّف سجل «statement» على أنه «conclusion» إذا تحقق أنّ جميع الشروط الآتية متحققة: علامة «holds» مفعّلة وعلامة «in effect» غير مفعّلة.",
         "mechanical": false,
         "refs": [
           {
@@ -10035,7 +10300,26 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "label": "is in effect"
           }
         ],
-        "structure": null,
+        "structure": {
+          "kind": "priority",
+          "headline": "يُصنّف سجل «statement» على أنه «conclusion» إذا تحقق جميع ما يلي:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "علامة «holds» مفعّلة"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "علامة «in effect» غير مفعّلة"
+                }
+              ]
+            }
+          ]
+        },
         "plain": "إذا تحقق أنّ holds والشرط (is in effect) غير متحقق فالناتج true()"
       },
       "Statements.HoldsUnit": {
@@ -15316,7 +15600,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Statements",
         "field": "HoldsAfterRound1",
         "kind": "formula",
-        "rule": "Ein Statement gilt als After Round1 haltend, wenn der IF von der OR von der Is in Effect und der Count of Firings in Round1 größer ist als 0 und wahr.",
+        "rule": "Ein Statement gilt als After Round1 haltend, wenn mindestens eines des Folgenden gilt: das Kennzeichen „Is in Effect“ gesetzt ist oder der Count of Firings in Round1 größer ist als 0.",
         "mechanical": false,
         "refs": [
           {
@@ -15330,7 +15614,26 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "label": "count of firings in round1"
           }
         ],
-        "structure": null,
+        "structure": {
+          "kind": "priority",
+          "headline": "Ein Statement gilt als After Round1 haltend, wenn mindestens eines des Folgenden gilt:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "any",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "das Kennzeichen „Is in Effect“ gesetzt ist"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "der Count of Firings in Round1 größer ist als 0"
+                }
+              ]
+            }
+          ]
+        },
         "plain": "Wenn Is in Effect oder Count of Firings in Round1 größer als 0 ist, dann true()"
       },
       "Statements.CountOfFiringsInRound2": {
@@ -15363,7 +15666,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Statements",
         "field": "HoldsAfterRound2",
         "kind": "formula",
-        "rule": "Ein Statement gilt als After Round2 haltend, wenn der IF von der OR von der Is in Effect und der Count of Firings in Round2 größer ist als 0 und wahr.",
+        "rule": "Ein Statement gilt als After Round2 haltend, wenn mindestens eines des Folgenden gilt: das Kennzeichen „Is in Effect“ gesetzt ist oder der Count of Firings in Round2 größer ist als 0.",
         "mechanical": false,
         "refs": [
           {
@@ -15377,7 +15680,26 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "label": "count of firings in round2"
           }
         ],
-        "structure": null,
+        "structure": {
+          "kind": "priority",
+          "headline": "Ein Statement gilt als After Round2 haltend, wenn mindestens eines des Folgenden gilt:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "any",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "das Kennzeichen „Is in Effect“ gesetzt ist"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "der Count of Firings in Round2 größer ist als 0"
+                }
+              ]
+            }
+          ]
+        },
         "plain": "Wenn Is in Effect oder Count of Firings in Round2 größer als 0 ist, dann true()"
       },
       "Statements.CountOfFiringsInRound3": {
@@ -15410,7 +15732,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Statements",
         "field": "HoldsAfterRound3",
         "kind": "formula",
-        "rule": "Ein Statement gilt als After Round3 haltend, wenn der IF von der OR von der Is in Effect und der Count of Firings in Round3 größer ist als 0 und wahr.",
+        "rule": "Ein Statement gilt als After Round3 haltend, wenn mindestens eines des Folgenden gilt: das Kennzeichen „Is in Effect“ gesetzt ist oder der Count of Firings in Round3 größer ist als 0.",
         "mechanical": false,
         "refs": [
           {
@@ -15424,7 +15746,26 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "label": "count of firings in round3"
           }
         ],
-        "structure": null,
+        "structure": {
+          "kind": "priority",
+          "headline": "Ein Statement gilt als After Round3 haltend, wenn mindestens eines des Folgenden gilt:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "any",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "das Kennzeichen „Is in Effect“ gesetzt ist"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "der Count of Firings in Round3 größer ist als 0"
+                }
+              ]
+            }
+          ]
+        },
         "plain": "Wenn Is in Effect oder Count of Firings in Round3 größer als 0 ist, dann true()"
       },
       "Statements.CountOfFiringsInRound4": {
@@ -15457,7 +15798,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Statements",
         "field": "HoldsAfterRound4",
         "kind": "formula",
-        "rule": "Ein Statement gilt als After Round4 haltend, wenn der IF von der OR von der Is in Effect und der Count of Firings in Round4 größer ist als 0 und wahr.",
+        "rule": "Ein Statement gilt als After Round4 haltend, wenn mindestens eines des Folgenden gilt: das Kennzeichen „Is in Effect“ gesetzt ist oder der Count of Firings in Round4 größer ist als 0.",
         "mechanical": false,
         "refs": [
           {
@@ -15471,7 +15812,26 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "label": "count of firings in round4"
           }
         ],
-        "structure": null,
+        "structure": {
+          "kind": "priority",
+          "headline": "Ein Statement gilt als After Round4 haltend, wenn mindestens eines des Folgenden gilt:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "any",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "das Kennzeichen „Is in Effect“ gesetzt ist"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "der Count of Firings in Round4 größer ist als 0"
+                }
+              ]
+            }
+          ]
+        },
         "plain": "Wenn Is in Effect oder Count of Firings in Round4 größer als 0 ist, dann true()"
       },
       "Statements.CountOfFiringsInRound5": {
@@ -15504,7 +15864,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Statements",
         "field": "HoldsAfterRound5",
         "kind": "formula",
-        "rule": "Ein Statement gilt als After Round5 haltend, wenn der IF von der OR von der Is in Effect und der Count of Firings in Round5 größer ist als 0 und wahr.",
+        "rule": "Ein Statement gilt als After Round5 haltend, wenn mindestens eines des Folgenden gilt: das Kennzeichen „Is in Effect“ gesetzt ist oder der Count of Firings in Round5 größer ist als 0.",
         "mechanical": false,
         "refs": [
           {
@@ -15518,7 +15878,26 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "label": "count of firings in round5"
           }
         ],
-        "structure": null,
+        "structure": {
+          "kind": "priority",
+          "headline": "Ein Statement gilt als After Round5 haltend, wenn mindestens eines des Folgenden gilt:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "any",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "das Kennzeichen „Is in Effect“ gesetzt ist"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "der Count of Firings in Round5 größer ist als 0"
+                }
+              ]
+            }
+          ]
+        },
         "plain": "Wenn Is in Effect oder Count of Firings in Round5 größer als 0 ist, dann true()"
       },
       "Statements.CountOfFiringsInRound6": {
@@ -15551,7 +15930,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Statements",
         "field": "Holds",
         "kind": "formula",
-        "rule": "Ein Statement gilt als haltend, wenn der IF von der OR von der Is in Effect und der Count of Firings in Round6 größer ist als 0 und wahr.",
+        "rule": "Ein Statement gilt als haltend, wenn mindestens eines des Folgenden gilt: das Kennzeichen „Is in Effect“ gesetzt ist oder der Count of Firings in Round6 größer ist als 0.",
         "mechanical": false,
         "refs": [
           {
@@ -15565,14 +15944,33 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "label": "count of firings in round6"
           }
         ],
-        "structure": null,
+        "structure": {
+          "kind": "priority",
+          "headline": "Ein Statement gilt als haltend, wenn mindestens eines des Folgenden gilt:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "any",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "das Kennzeichen „Is in Effect“ gesetzt ist"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "der Count of Firings in Round6 größer ist als 0"
+                }
+              ]
+            }
+          ]
+        },
         "plain": "Wenn Is in Effect oder Count of Firings in Round6 größer als 0 ist, dann true()"
       },
       "Statements.IsConclusion": {
         "table": "Statements",
         "field": "IsConclusion",
         "kind": "formula",
-        "rule": "Ein Statement gilt als eine Conclusion, wenn der IF von der AND von der Holds und das Kennzeichen „Is in Effect“ nicht gesetzt ist und wahr.",
+        "rule": "Ein Statement gilt als eine Conclusion, wenn alles Folgende gilt: das Kennzeichen „Holds“ gesetzt ist und das Kennzeichen „Is in Effect“ nicht gesetzt ist.",
         "mechanical": false,
         "refs": [
           {
@@ -15586,7 +15984,26 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "label": "is in effect"
           }
         ],
-        "structure": null,
+        "structure": {
+          "kind": "priority",
+          "headline": "Ein Statement gilt als eine Conclusion, wenn alles Folgende gilt:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "das Kennzeichen „Holds“ gesetzt ist"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "das Kennzeichen „Is in Effect“ nicht gesetzt ist"
+                }
+              ]
+            }
+          ]
+        },
         "plain": "Wenn Holds und nicht Is in Effect, dann true()"
       },
       "Statements.HoldsUnit": {
@@ -20867,7 +21284,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Statements",
         "field": "HoldsAfterRound1",
         "kind": "formula",
-        "rule": "Un statement se considera que cumple: after round1 si el IF de el OR de el is in effect y el count of firings in round1 es mayor que 0 y verdadero.",
+        "rule": "Un statement se considera que cumple: after round1 si se cumple al menos una de las siguientes: el indicador «in effect» está activado o el count of firings in round1 es mayor que 0.",
         "mechanical": false,
         "refs": [
           {
@@ -20881,7 +21298,26 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "label": "count of firings in round1"
           }
         ],
-        "structure": null,
+        "structure": {
+          "kind": "priority",
+          "headline": "Un statement se considera que cumple: after round1 si se cumple al menos una de las siguientes:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "any",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "el indicador «in effect» está activado"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "el count of firings in round1 es mayor que 0"
+                }
+              ]
+            }
+          ]
+        },
         "plain": "Si is in effect o count of firings in round1 es mayor que 0, entonces true()"
       },
       "Statements.CountOfFiringsInRound2": {
@@ -20914,7 +21350,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Statements",
         "field": "HoldsAfterRound2",
         "kind": "formula",
-        "rule": "Un statement se considera que cumple: after round2 si el IF de el OR de el is in effect y el count of firings in round2 es mayor que 0 y verdadero.",
+        "rule": "Un statement se considera que cumple: after round2 si se cumple al menos una de las siguientes: el indicador «in effect» está activado o el count of firings in round2 es mayor que 0.",
         "mechanical": false,
         "refs": [
           {
@@ -20928,7 +21364,26 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "label": "count of firings in round2"
           }
         ],
-        "structure": null,
+        "structure": {
+          "kind": "priority",
+          "headline": "Un statement se considera que cumple: after round2 si se cumple al menos una de las siguientes:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "any",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "el indicador «in effect» está activado"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "el count of firings in round2 es mayor que 0"
+                }
+              ]
+            }
+          ]
+        },
         "plain": "Si is in effect o count of firings in round2 es mayor que 0, entonces true()"
       },
       "Statements.CountOfFiringsInRound3": {
@@ -20961,7 +21416,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Statements",
         "field": "HoldsAfterRound3",
         "kind": "formula",
-        "rule": "Un statement se considera que cumple: after round3 si el IF de el OR de el is in effect y el count of firings in round3 es mayor que 0 y verdadero.",
+        "rule": "Un statement se considera que cumple: after round3 si se cumple al menos una de las siguientes: el indicador «in effect» está activado o el count of firings in round3 es mayor que 0.",
         "mechanical": false,
         "refs": [
           {
@@ -20975,7 +21430,26 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "label": "count of firings in round3"
           }
         ],
-        "structure": null,
+        "structure": {
+          "kind": "priority",
+          "headline": "Un statement se considera que cumple: after round3 si se cumple al menos una de las siguientes:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "any",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "el indicador «in effect» está activado"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "el count of firings in round3 es mayor que 0"
+                }
+              ]
+            }
+          ]
+        },
         "plain": "Si is in effect o count of firings in round3 es mayor que 0, entonces true()"
       },
       "Statements.CountOfFiringsInRound4": {
@@ -21008,7 +21482,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Statements",
         "field": "HoldsAfterRound4",
         "kind": "formula",
-        "rule": "Un statement se considera que cumple: after round4 si el IF de el OR de el is in effect y el count of firings in round4 es mayor que 0 y verdadero.",
+        "rule": "Un statement se considera que cumple: after round4 si se cumple al menos una de las siguientes: el indicador «in effect» está activado o el count of firings in round4 es mayor que 0.",
         "mechanical": false,
         "refs": [
           {
@@ -21022,7 +21496,26 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "label": "count of firings in round4"
           }
         ],
-        "structure": null,
+        "structure": {
+          "kind": "priority",
+          "headline": "Un statement se considera que cumple: after round4 si se cumple al menos una de las siguientes:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "any",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "el indicador «in effect» está activado"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "el count of firings in round4 es mayor que 0"
+                }
+              ]
+            }
+          ]
+        },
         "plain": "Si is in effect o count of firings in round4 es mayor que 0, entonces true()"
       },
       "Statements.CountOfFiringsInRound5": {
@@ -21055,7 +21548,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Statements",
         "field": "HoldsAfterRound5",
         "kind": "formula",
-        "rule": "Un statement se considera que cumple: after round5 si el IF de el OR de el is in effect y el count of firings in round5 es mayor que 0 y verdadero.",
+        "rule": "Un statement se considera que cumple: after round5 si se cumple al menos una de las siguientes: el indicador «in effect» está activado o el count of firings in round5 es mayor que 0.",
         "mechanical": false,
         "refs": [
           {
@@ -21069,7 +21562,26 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "label": "count of firings in round5"
           }
         ],
-        "structure": null,
+        "structure": {
+          "kind": "priority",
+          "headline": "Un statement se considera que cumple: after round5 si se cumple al menos una de las siguientes:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "any",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "el indicador «in effect» está activado"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "el count of firings in round5 es mayor que 0"
+                }
+              ]
+            }
+          ]
+        },
         "plain": "Si is in effect o count of firings in round5 es mayor que 0, entonces true()"
       },
       "Statements.CountOfFiringsInRound6": {
@@ -21102,7 +21614,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Statements",
         "field": "Holds",
         "kind": "formula",
-        "rule": "Un statement se considera que cumple: si el IF de el OR de el is in effect y el count of firings in round6 es mayor que 0 y verdadero.",
+        "rule": "Un statement se considera que cumple: si se cumple al menos una de las siguientes: el indicador «in effect» está activado o el count of firings in round6 es mayor que 0.",
         "mechanical": false,
         "refs": [
           {
@@ -21116,14 +21628,33 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "label": "count of firings in round6"
           }
         ],
-        "structure": null,
+        "structure": {
+          "kind": "priority",
+          "headline": "Un statement se considera que cumple: si se cumple al menos una de las siguientes:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "any",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "el indicador «in effect» está activado"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "el count of firings in round6 es mayor que 0"
+                }
+              ]
+            }
+          ]
+        },
         "plain": "Si is in effect o count of firings in round6 es mayor que 0, entonces true()"
       },
       "Statements.IsConclusion": {
         "table": "Statements",
         "field": "IsConclusion",
         "kind": "formula",
-        "rule": "Un statement se considera un conclusion si el IF de el AND de el holds y el indicador «in effect» no está activado y verdadero.",
+        "rule": "Un statement se considera un conclusion si se cumple todo lo siguiente: el indicador «holds» está activado y el indicador «in effect» no está activado.",
         "mechanical": false,
         "refs": [
           {
@@ -21137,7 +21668,26 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "label": "is in effect"
           }
         ],
-        "structure": null,
+        "structure": {
+          "kind": "priority",
+          "headline": "Un statement se considera un conclusion si se cumple todo lo siguiente:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "el indicador «holds» está activado"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "el indicador «in effect» no está activado"
+                }
+              ]
+            }
+          ]
+        },
         "plain": "Si holds y no is in effect, entonces true()"
       },
       "Statements.HoldsUnit": {
@@ -26418,7 +26968,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Statements",
         "field": "HoldsAfterRound1",
         "kind": "formula",
-        "rule": "Un statement est considéré comme satisfaisant : after round1 si le IF de le OR de l'is in effect et le count of firings in round1 est supérieur à 0 et vrai.",
+        "rule": "Un statement est considéré comme satisfaisant : after round1 si au moins une des conditions suivantes est vraie : l'indicateur « in effect » est activé ou le count of firings in round1 est supérieur à 0.",
         "mechanical": false,
         "refs": [
           {
@@ -26432,7 +26982,26 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "label": "count of firings in round1"
           }
         ],
-        "structure": null,
+        "structure": {
+          "kind": "priority",
+          "headline": "Un statement est considéré comme satisfaisant : after round1 si au moins une des conditions suivantes est vraie :",
+          "cases": [],
+          "children": [
+            {
+              "kind": "any",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "l'indicateur « in effect » est activé"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "le count of firings in round1 est supérieur à 0"
+                }
+              ]
+            }
+          ]
+        },
         "plain": "Si is in effect ou count of firings in round1 est supérieur à 0, alors true()"
       },
       "Statements.CountOfFiringsInRound2": {
@@ -26465,7 +27034,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Statements",
         "field": "HoldsAfterRound2",
         "kind": "formula",
-        "rule": "Un statement est considéré comme satisfaisant : after round2 si le IF de le OR de l'is in effect et le count of firings in round2 est supérieur à 0 et vrai.",
+        "rule": "Un statement est considéré comme satisfaisant : after round2 si au moins une des conditions suivantes est vraie : l'indicateur « in effect » est activé ou le count of firings in round2 est supérieur à 0.",
         "mechanical": false,
         "refs": [
           {
@@ -26479,7 +27048,26 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "label": "count of firings in round2"
           }
         ],
-        "structure": null,
+        "structure": {
+          "kind": "priority",
+          "headline": "Un statement est considéré comme satisfaisant : after round2 si au moins une des conditions suivantes est vraie :",
+          "cases": [],
+          "children": [
+            {
+              "kind": "any",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "l'indicateur « in effect » est activé"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "le count of firings in round2 est supérieur à 0"
+                }
+              ]
+            }
+          ]
+        },
         "plain": "Si is in effect ou count of firings in round2 est supérieur à 0, alors true()"
       },
       "Statements.CountOfFiringsInRound3": {
@@ -26512,7 +27100,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Statements",
         "field": "HoldsAfterRound3",
         "kind": "formula",
-        "rule": "Un statement est considéré comme satisfaisant : after round3 si le IF de le OR de l'is in effect et le count of firings in round3 est supérieur à 0 et vrai.",
+        "rule": "Un statement est considéré comme satisfaisant : after round3 si au moins une des conditions suivantes est vraie : l'indicateur « in effect » est activé ou le count of firings in round3 est supérieur à 0.",
         "mechanical": false,
         "refs": [
           {
@@ -26526,7 +27114,26 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "label": "count of firings in round3"
           }
         ],
-        "structure": null,
+        "structure": {
+          "kind": "priority",
+          "headline": "Un statement est considéré comme satisfaisant : after round3 si au moins une des conditions suivantes est vraie :",
+          "cases": [],
+          "children": [
+            {
+              "kind": "any",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "l'indicateur « in effect » est activé"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "le count of firings in round3 est supérieur à 0"
+                }
+              ]
+            }
+          ]
+        },
         "plain": "Si is in effect ou count of firings in round3 est supérieur à 0, alors true()"
       },
       "Statements.CountOfFiringsInRound4": {
@@ -26559,7 +27166,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Statements",
         "field": "HoldsAfterRound4",
         "kind": "formula",
-        "rule": "Un statement est considéré comme satisfaisant : after round4 si le IF de le OR de l'is in effect et le count of firings in round4 est supérieur à 0 et vrai.",
+        "rule": "Un statement est considéré comme satisfaisant : after round4 si au moins une des conditions suivantes est vraie : l'indicateur « in effect » est activé ou le count of firings in round4 est supérieur à 0.",
         "mechanical": false,
         "refs": [
           {
@@ -26573,7 +27180,26 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "label": "count of firings in round4"
           }
         ],
-        "structure": null,
+        "structure": {
+          "kind": "priority",
+          "headline": "Un statement est considéré comme satisfaisant : after round4 si au moins une des conditions suivantes est vraie :",
+          "cases": [],
+          "children": [
+            {
+              "kind": "any",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "l'indicateur « in effect » est activé"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "le count of firings in round4 est supérieur à 0"
+                }
+              ]
+            }
+          ]
+        },
         "plain": "Si is in effect ou count of firings in round4 est supérieur à 0, alors true()"
       },
       "Statements.CountOfFiringsInRound5": {
@@ -26606,7 +27232,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Statements",
         "field": "HoldsAfterRound5",
         "kind": "formula",
-        "rule": "Un statement est considéré comme satisfaisant : after round5 si le IF de le OR de l'is in effect et le count of firings in round5 est supérieur à 0 et vrai.",
+        "rule": "Un statement est considéré comme satisfaisant : after round5 si au moins une des conditions suivantes est vraie : l'indicateur « in effect » est activé ou le count of firings in round5 est supérieur à 0.",
         "mechanical": false,
         "refs": [
           {
@@ -26620,7 +27246,26 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "label": "count of firings in round5"
           }
         ],
-        "structure": null,
+        "structure": {
+          "kind": "priority",
+          "headline": "Un statement est considéré comme satisfaisant : after round5 si au moins une des conditions suivantes est vraie :",
+          "cases": [],
+          "children": [
+            {
+              "kind": "any",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "l'indicateur « in effect » est activé"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "le count of firings in round5 est supérieur à 0"
+                }
+              ]
+            }
+          ]
+        },
         "plain": "Si is in effect ou count of firings in round5 est supérieur à 0, alors true()"
       },
       "Statements.CountOfFiringsInRound6": {
@@ -26653,7 +27298,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Statements",
         "field": "Holds",
         "kind": "formula",
-        "rule": "Un statement est considéré comme satisfaisant : si le IF de le OR de l'is in effect et le count of firings in round6 est supérieur à 0 et vrai.",
+        "rule": "Un statement est considéré comme satisfaisant : si au moins une des conditions suivantes est vraie : l'indicateur « in effect » est activé ou le count of firings in round6 est supérieur à 0.",
         "mechanical": false,
         "refs": [
           {
@@ -26667,14 +27312,33 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "label": "count of firings in round6"
           }
         ],
-        "structure": null,
+        "structure": {
+          "kind": "priority",
+          "headline": "Un statement est considéré comme satisfaisant : si au moins une des conditions suivantes est vraie :",
+          "cases": [],
+          "children": [
+            {
+              "kind": "any",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "l'indicateur « in effect » est activé"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "le count of firings in round6 est supérieur à 0"
+                }
+              ]
+            }
+          ]
+        },
         "plain": "Si is in effect ou count of firings in round6 est supérieur à 0, alors true()"
       },
       "Statements.IsConclusion": {
         "table": "Statements",
         "field": "IsConclusion",
         "kind": "formula",
-        "rule": "Un statement est considéré comme une conclusion si le IF de le AND de l'holds et l'indicateur « in effect » n'est pas activé et vrai.",
+        "rule": "Un statement est considéré comme une conclusion si tout ce qui suit est vrai : l'indicateur « holds » est activé et l'indicateur « in effect » n'est pas activé.",
         "mechanical": false,
         "refs": [
           {
@@ -26688,7 +27352,26 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "label": "is in effect"
           }
         ],
-        "structure": null,
+        "structure": {
+          "kind": "priority",
+          "headline": "Un statement est considéré comme une conclusion si tout ce qui suit est vrai :",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "l'indicateur « holds » est activé"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "l'indicateur « in effect » n'est pas activé"
+                }
+              ]
+            }
+          ]
+        },
         "plain": "Si holds et non is in effect, alors true()"
       },
       "Statements.HoldsUnit": {
@@ -31969,7 +32652,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Statements",
         "field": "HoldsAfterRound1",
         "kind": "formula",
-        "rule": "यदि is in effect और count of firings in round1 0 से अधिक है का OR और सत्य का IF, तो statement “after round1” की शर्त पूरी करने वाला माना जाता है।",
+        "rule": "यदि निम्नलिखित में से कम से कम एक सही है: “in effect” ध्वज लगा हुआ है या count of firings in round1 0 से अधिक है, तो statement “after round1” की शर्त पूरी करने वाला माना जाता है।",
         "mechanical": false,
         "refs": [
           {
@@ -31983,7 +32666,26 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "label": "count of firings in round1"
           }
         ],
-        "structure": null,
+        "structure": {
+          "kind": "priority",
+          "headline": "statement “after round1” की शर्त पूरी करने वाला माना जाता है, यदि निम्नलिखित में से कम से कम एक सही हो:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "any",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "“in effect” ध्वज लगा हुआ है"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "count of firings in round1 0 से अधिक है"
+                }
+              ]
+            }
+          ]
+        },
         "plain": "यदि is in effect या count of firings in round1 0 से अधिक है, तो true()"
       },
       "Statements.CountOfFiringsInRound2": {
@@ -32016,7 +32718,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Statements",
         "field": "HoldsAfterRound2",
         "kind": "formula",
-        "rule": "यदि is in effect और count of firings in round2 0 से अधिक है का OR और सत्य का IF, तो statement “after round2” की शर्त पूरी करने वाला माना जाता है।",
+        "rule": "यदि निम्नलिखित में से कम से कम एक सही है: “in effect” ध्वज लगा हुआ है या count of firings in round2 0 से अधिक है, तो statement “after round2” की शर्त पूरी करने वाला माना जाता है।",
         "mechanical": false,
         "refs": [
           {
@@ -32030,7 +32732,26 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "label": "count of firings in round2"
           }
         ],
-        "structure": null,
+        "structure": {
+          "kind": "priority",
+          "headline": "statement “after round2” की शर्त पूरी करने वाला माना जाता है, यदि निम्नलिखित में से कम से कम एक सही हो:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "any",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "“in effect” ध्वज लगा हुआ है"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "count of firings in round2 0 से अधिक है"
+                }
+              ]
+            }
+          ]
+        },
         "plain": "यदि is in effect या count of firings in round2 0 से अधिक है, तो true()"
       },
       "Statements.CountOfFiringsInRound3": {
@@ -32063,7 +32784,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Statements",
         "field": "HoldsAfterRound3",
         "kind": "formula",
-        "rule": "यदि is in effect और count of firings in round3 0 से अधिक है का OR और सत्य का IF, तो statement “after round3” की शर्त पूरी करने वाला माना जाता है।",
+        "rule": "यदि निम्नलिखित में से कम से कम एक सही है: “in effect” ध्वज लगा हुआ है या count of firings in round3 0 से अधिक है, तो statement “after round3” की शर्त पूरी करने वाला माना जाता है।",
         "mechanical": false,
         "refs": [
           {
@@ -32077,7 +32798,26 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "label": "count of firings in round3"
           }
         ],
-        "structure": null,
+        "structure": {
+          "kind": "priority",
+          "headline": "statement “after round3” की शर्त पूरी करने वाला माना जाता है, यदि निम्नलिखित में से कम से कम एक सही हो:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "any",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "“in effect” ध्वज लगा हुआ है"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "count of firings in round3 0 से अधिक है"
+                }
+              ]
+            }
+          ]
+        },
         "plain": "यदि is in effect या count of firings in round3 0 से अधिक है, तो true()"
       },
       "Statements.CountOfFiringsInRound4": {
@@ -32110,7 +32850,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Statements",
         "field": "HoldsAfterRound4",
         "kind": "formula",
-        "rule": "यदि is in effect और count of firings in round4 0 से अधिक है का OR और सत्य का IF, तो statement “after round4” की शर्त पूरी करने वाला माना जाता है।",
+        "rule": "यदि निम्नलिखित में से कम से कम एक सही है: “in effect” ध्वज लगा हुआ है या count of firings in round4 0 से अधिक है, तो statement “after round4” की शर्त पूरी करने वाला माना जाता है।",
         "mechanical": false,
         "refs": [
           {
@@ -32124,7 +32864,26 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "label": "count of firings in round4"
           }
         ],
-        "structure": null,
+        "structure": {
+          "kind": "priority",
+          "headline": "statement “after round4” की शर्त पूरी करने वाला माना जाता है, यदि निम्नलिखित में से कम से कम एक सही हो:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "any",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "“in effect” ध्वज लगा हुआ है"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "count of firings in round4 0 से अधिक है"
+                }
+              ]
+            }
+          ]
+        },
         "plain": "यदि is in effect या count of firings in round4 0 से अधिक है, तो true()"
       },
       "Statements.CountOfFiringsInRound5": {
@@ -32157,7 +32916,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Statements",
         "field": "HoldsAfterRound5",
         "kind": "formula",
-        "rule": "यदि is in effect और count of firings in round5 0 से अधिक है का OR और सत्य का IF, तो statement “after round5” की शर्त पूरी करने वाला माना जाता है।",
+        "rule": "यदि निम्नलिखित में से कम से कम एक सही है: “in effect” ध्वज लगा हुआ है या count of firings in round5 0 से अधिक है, तो statement “after round5” की शर्त पूरी करने वाला माना जाता है।",
         "mechanical": false,
         "refs": [
           {
@@ -32171,7 +32930,26 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "label": "count of firings in round5"
           }
         ],
-        "structure": null,
+        "structure": {
+          "kind": "priority",
+          "headline": "statement “after round5” की शर्त पूरी करने वाला माना जाता है, यदि निम्नलिखित में से कम से कम एक सही हो:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "any",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "“in effect” ध्वज लगा हुआ है"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "count of firings in round5 0 से अधिक है"
+                }
+              ]
+            }
+          ]
+        },
         "plain": "यदि is in effect या count of firings in round5 0 से अधिक है, तो true()"
       },
       "Statements.CountOfFiringsInRound6": {
@@ -32204,7 +32982,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Statements",
         "field": "Holds",
         "kind": "formula",
-        "rule": "यदि is in effect और count of firings in round6 0 से अधिक है का OR और सत्य का IF, तो statement “” की शर्त पूरी करने वाला माना जाता है।",
+        "rule": "यदि निम्नलिखित में से कम से कम एक सही है: “in effect” ध्वज लगा हुआ है या count of firings in round6 0 से अधिक है, तो statement “” की शर्त पूरी करने वाला माना जाता है।",
         "mechanical": false,
         "refs": [
           {
@@ -32218,14 +32996,33 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "label": "count of firings in round6"
           }
         ],
-        "structure": null,
+        "structure": {
+          "kind": "priority",
+          "headline": "statement “” की शर्त पूरी करने वाला माना जाता है, यदि निम्नलिखित में से कम से कम एक सही हो:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "any",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "“in effect” ध्वज लगा हुआ है"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "count of firings in round6 0 से अधिक है"
+                }
+              ]
+            }
+          ]
+        },
         "plain": "यदि is in effect या count of firings in round6 0 से अधिक है, तो true()"
       },
       "Statements.IsConclusion": {
         "table": "Statements",
         "field": "IsConclusion",
         "kind": "formula",
-        "rule": "यदि holds और “in effect” ध्वज लगा हुआ नहीं है का AND और सत्य का IF, तो statement “conclusion” माना जाता है।",
+        "rule": "यदि निम्नलिखित सभी सही हैं: “holds” ध्वज लगा हुआ है और “in effect” ध्वज लगा हुआ नहीं है, तो statement “conclusion” माना जाता है।",
         "mechanical": false,
         "refs": [
           {
@@ -32239,7 +33036,26 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "label": "is in effect"
           }
         ],
-        "structure": null,
+        "structure": {
+          "kind": "priority",
+          "headline": "statement “conclusion” माना जाता है, यदि निम्नलिखित सभी सही हों:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "“holds” ध्वज लगा हुआ है"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "“in effect” ध्वज लगा हुआ नहीं है"
+                }
+              ]
+            }
+          ]
+        },
         "plain": "यदि holds और is in effect नहीं, तो true()"
       },
       "Statements.HoldsUnit": {
@@ -37520,7 +38336,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Statements",
         "field": "HoldsAfterRound1",
         "kind": "formula",
-        "rule": "Setiap statement dianggap memenuhi kondisi “holds after round1” jika hasil fungsi IF atas hasil fungsi OR atas is in effect dan count of firings in round1 lebih dari 0 dan benar.",
+        "rule": "Setiap statement dianggap memenuhi kondisi “holds after round1” jika paling sedikit satu dari kondisi berikut terpenuhi: penanda “in effect” aktif atau count of firings in round1 lebih dari 0.",
         "mechanical": false,
         "refs": [
           {
@@ -37534,7 +38350,26 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "label": "count of firings in round1"
           }
         ],
-        "structure": null,
+        "structure": {
+          "kind": "priority",
+          "headline": "Setiap statement dianggap memenuhi kondisi “holds after round1” jika paling sedikit satu kondisi berikut terpenuhi:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "any",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "penanda “in effect” aktif"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "count of firings in round1 lebih dari 0"
+                }
+              ]
+            }
+          ]
+        },
         "plain": "Jika is in effect atau count of firings in round1 lebih dari 0 maka true()"
       },
       "Statements.CountOfFiringsInRound2": {
@@ -37567,7 +38402,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Statements",
         "field": "HoldsAfterRound2",
         "kind": "formula",
-        "rule": "Setiap statement dianggap memenuhi kondisi “holds after round2” jika hasil fungsi IF atas hasil fungsi OR atas is in effect dan count of firings in round2 lebih dari 0 dan benar.",
+        "rule": "Setiap statement dianggap memenuhi kondisi “holds after round2” jika paling sedikit satu dari kondisi berikut terpenuhi: penanda “in effect” aktif atau count of firings in round2 lebih dari 0.",
         "mechanical": false,
         "refs": [
           {
@@ -37581,7 +38416,26 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "label": "count of firings in round2"
           }
         ],
-        "structure": null,
+        "structure": {
+          "kind": "priority",
+          "headline": "Setiap statement dianggap memenuhi kondisi “holds after round2” jika paling sedikit satu kondisi berikut terpenuhi:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "any",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "penanda “in effect” aktif"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "count of firings in round2 lebih dari 0"
+                }
+              ]
+            }
+          ]
+        },
         "plain": "Jika is in effect atau count of firings in round2 lebih dari 0 maka true()"
       },
       "Statements.CountOfFiringsInRound3": {
@@ -37614,7 +38468,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Statements",
         "field": "HoldsAfterRound3",
         "kind": "formula",
-        "rule": "Setiap statement dianggap memenuhi kondisi “holds after round3” jika hasil fungsi IF atas hasil fungsi OR atas is in effect dan count of firings in round3 lebih dari 0 dan benar.",
+        "rule": "Setiap statement dianggap memenuhi kondisi “holds after round3” jika paling sedikit satu dari kondisi berikut terpenuhi: penanda “in effect” aktif atau count of firings in round3 lebih dari 0.",
         "mechanical": false,
         "refs": [
           {
@@ -37628,7 +38482,26 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "label": "count of firings in round3"
           }
         ],
-        "structure": null,
+        "structure": {
+          "kind": "priority",
+          "headline": "Setiap statement dianggap memenuhi kondisi “holds after round3” jika paling sedikit satu kondisi berikut terpenuhi:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "any",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "penanda “in effect” aktif"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "count of firings in round3 lebih dari 0"
+                }
+              ]
+            }
+          ]
+        },
         "plain": "Jika is in effect atau count of firings in round3 lebih dari 0 maka true()"
       },
       "Statements.CountOfFiringsInRound4": {
@@ -37661,7 +38534,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Statements",
         "field": "HoldsAfterRound4",
         "kind": "formula",
-        "rule": "Setiap statement dianggap memenuhi kondisi “holds after round4” jika hasil fungsi IF atas hasil fungsi OR atas is in effect dan count of firings in round4 lebih dari 0 dan benar.",
+        "rule": "Setiap statement dianggap memenuhi kondisi “holds after round4” jika paling sedikit satu dari kondisi berikut terpenuhi: penanda “in effect” aktif atau count of firings in round4 lebih dari 0.",
         "mechanical": false,
         "refs": [
           {
@@ -37675,7 +38548,26 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "label": "count of firings in round4"
           }
         ],
-        "structure": null,
+        "structure": {
+          "kind": "priority",
+          "headline": "Setiap statement dianggap memenuhi kondisi “holds after round4” jika paling sedikit satu kondisi berikut terpenuhi:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "any",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "penanda “in effect” aktif"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "count of firings in round4 lebih dari 0"
+                }
+              ]
+            }
+          ]
+        },
         "plain": "Jika is in effect atau count of firings in round4 lebih dari 0 maka true()"
       },
       "Statements.CountOfFiringsInRound5": {
@@ -37708,7 +38600,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Statements",
         "field": "HoldsAfterRound5",
         "kind": "formula",
-        "rule": "Setiap statement dianggap memenuhi kondisi “holds after round5” jika hasil fungsi IF atas hasil fungsi OR atas is in effect dan count of firings in round5 lebih dari 0 dan benar.",
+        "rule": "Setiap statement dianggap memenuhi kondisi “holds after round5” jika paling sedikit satu dari kondisi berikut terpenuhi: penanda “in effect” aktif atau count of firings in round5 lebih dari 0.",
         "mechanical": false,
         "refs": [
           {
@@ -37722,7 +38614,26 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "label": "count of firings in round5"
           }
         ],
-        "structure": null,
+        "structure": {
+          "kind": "priority",
+          "headline": "Setiap statement dianggap memenuhi kondisi “holds after round5” jika paling sedikit satu kondisi berikut terpenuhi:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "any",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "penanda “in effect” aktif"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "count of firings in round5 lebih dari 0"
+                }
+              ]
+            }
+          ]
+        },
         "plain": "Jika is in effect atau count of firings in round5 lebih dari 0 maka true()"
       },
       "Statements.CountOfFiringsInRound6": {
@@ -37755,7 +38666,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Statements",
         "field": "Holds",
         "kind": "formula",
-        "rule": "Setiap statement dianggap memenuhi kondisi “holds” jika hasil fungsi IF atas hasil fungsi OR atas is in effect dan count of firings in round6 lebih dari 0 dan benar.",
+        "rule": "Setiap statement dianggap memenuhi kondisi “holds” jika paling sedikit satu dari kondisi berikut terpenuhi: penanda “in effect” aktif atau count of firings in round6 lebih dari 0.",
         "mechanical": false,
         "refs": [
           {
@@ -37769,14 +38680,33 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "label": "count of firings in round6"
           }
         ],
-        "structure": null,
+        "structure": {
+          "kind": "priority",
+          "headline": "Setiap statement dianggap memenuhi kondisi “holds” jika paling sedikit satu kondisi berikut terpenuhi:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "any",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "penanda “in effect” aktif"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "count of firings in round6 lebih dari 0"
+                }
+              ]
+            }
+          ]
+        },
         "plain": "Jika is in effect atau count of firings in round6 lebih dari 0 maka true()"
       },
       "Statements.IsConclusion": {
         "table": "Statements",
         "field": "IsConclusion",
         "kind": "formula",
-        "rule": "Setiap statement dianggap “conclusion” jika hasil fungsi IF atas hasil fungsi AND atas holds dan penanda “in effect” tidak aktif dan benar.",
+        "rule": "Setiap statement dianggap “conclusion” jika semua kondisi berikut terpenuhi: penanda “holds” aktif dan penanda “in effect” tidak aktif.",
         "mechanical": false,
         "refs": [
           {
@@ -37790,7 +38720,26 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "label": "is in effect"
           }
         ],
-        "structure": null,
+        "structure": {
+          "kind": "priority",
+          "headline": "Setiap statement dianggap “conclusion” jika semua kondisi berikut terpenuhi:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "penanda “holds” aktif"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "penanda “in effect” tidak aktif"
+                }
+              ]
+            }
+          ]
+        },
         "plain": "Jika holds dan tidak benar bahwa is in effect maka true()"
       },
       "Statements.HoldsUnit": {
@@ -43071,7 +44020,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Statements",
         "field": "HoldsAfterRound1",
         "kind": "formula",
-        "rule": "Un statement è considerato come soddisfacente: after round1 se il IF di il OR di l'is in effect e il count of firings in round1 è maggiore di 0 e vero.",
+        "rule": "Un statement è considerato come soddisfacente: after round1 se vale almeno una delle seguenti: l'indicatore “in effect” è attivo o il count of firings in round1 è maggiore di 0.",
         "mechanical": false,
         "refs": [
           {
@@ -43085,7 +44034,26 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "label": "count of firings in round1"
           }
         ],
-        "structure": null,
+        "structure": {
+          "kind": "priority",
+          "headline": "Un statement è considerato come soddisfacente: after round1 se vale almeno una delle seguenti:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "any",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "l'indicatore “in effect” è attivo"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "il count of firings in round1 è maggiore di 0"
+                }
+              ]
+            }
+          ]
+        },
         "plain": "Se is in effect o count of firings in round1 è maggiore di 0, allora true()"
       },
       "Statements.CountOfFiringsInRound2": {
@@ -43118,7 +44086,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Statements",
         "field": "HoldsAfterRound2",
         "kind": "formula",
-        "rule": "Un statement è considerato come soddisfacente: after round2 se il IF di il OR di l'is in effect e il count of firings in round2 è maggiore di 0 e vero.",
+        "rule": "Un statement è considerato come soddisfacente: after round2 se vale almeno una delle seguenti: l'indicatore “in effect” è attivo o il count of firings in round2 è maggiore di 0.",
         "mechanical": false,
         "refs": [
           {
@@ -43132,7 +44100,26 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "label": "count of firings in round2"
           }
         ],
-        "structure": null,
+        "structure": {
+          "kind": "priority",
+          "headline": "Un statement è considerato come soddisfacente: after round2 se vale almeno una delle seguenti:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "any",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "l'indicatore “in effect” è attivo"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "il count of firings in round2 è maggiore di 0"
+                }
+              ]
+            }
+          ]
+        },
         "plain": "Se is in effect o count of firings in round2 è maggiore di 0, allora true()"
       },
       "Statements.CountOfFiringsInRound3": {
@@ -43165,7 +44152,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Statements",
         "field": "HoldsAfterRound3",
         "kind": "formula",
-        "rule": "Un statement è considerato come soddisfacente: after round3 se il IF di il OR di l'is in effect e il count of firings in round3 è maggiore di 0 e vero.",
+        "rule": "Un statement è considerato come soddisfacente: after round3 se vale almeno una delle seguenti: l'indicatore “in effect” è attivo o il count of firings in round3 è maggiore di 0.",
         "mechanical": false,
         "refs": [
           {
@@ -43179,7 +44166,26 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "label": "count of firings in round3"
           }
         ],
-        "structure": null,
+        "structure": {
+          "kind": "priority",
+          "headline": "Un statement è considerato come soddisfacente: after round3 se vale almeno una delle seguenti:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "any",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "l'indicatore “in effect” è attivo"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "il count of firings in round3 è maggiore di 0"
+                }
+              ]
+            }
+          ]
+        },
         "plain": "Se is in effect o count of firings in round3 è maggiore di 0, allora true()"
       },
       "Statements.CountOfFiringsInRound4": {
@@ -43212,7 +44218,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Statements",
         "field": "HoldsAfterRound4",
         "kind": "formula",
-        "rule": "Un statement è considerato come soddisfacente: after round4 se il IF di il OR di l'is in effect e il count of firings in round4 è maggiore di 0 e vero.",
+        "rule": "Un statement è considerato come soddisfacente: after round4 se vale almeno una delle seguenti: l'indicatore “in effect” è attivo o il count of firings in round4 è maggiore di 0.",
         "mechanical": false,
         "refs": [
           {
@@ -43226,7 +44232,26 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "label": "count of firings in round4"
           }
         ],
-        "structure": null,
+        "structure": {
+          "kind": "priority",
+          "headline": "Un statement è considerato come soddisfacente: after round4 se vale almeno una delle seguenti:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "any",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "l'indicatore “in effect” è attivo"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "il count of firings in round4 è maggiore di 0"
+                }
+              ]
+            }
+          ]
+        },
         "plain": "Se is in effect o count of firings in round4 è maggiore di 0, allora true()"
       },
       "Statements.CountOfFiringsInRound5": {
@@ -43259,7 +44284,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Statements",
         "field": "HoldsAfterRound5",
         "kind": "formula",
-        "rule": "Un statement è considerato come soddisfacente: after round5 se il IF di il OR di l'is in effect e il count of firings in round5 è maggiore di 0 e vero.",
+        "rule": "Un statement è considerato come soddisfacente: after round5 se vale almeno una delle seguenti: l'indicatore “in effect” è attivo o il count of firings in round5 è maggiore di 0.",
         "mechanical": false,
         "refs": [
           {
@@ -43273,7 +44298,26 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "label": "count of firings in round5"
           }
         ],
-        "structure": null,
+        "structure": {
+          "kind": "priority",
+          "headline": "Un statement è considerato come soddisfacente: after round5 se vale almeno una delle seguenti:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "any",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "l'indicatore “in effect” è attivo"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "il count of firings in round5 è maggiore di 0"
+                }
+              ]
+            }
+          ]
+        },
         "plain": "Se is in effect o count of firings in round5 è maggiore di 0, allora true()"
       },
       "Statements.CountOfFiringsInRound6": {
@@ -43306,7 +44350,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Statements",
         "field": "Holds",
         "kind": "formula",
-        "rule": "Un statement è considerato come soddisfacente: se il IF di il OR di l'is in effect e il count of firings in round6 è maggiore di 0 e vero.",
+        "rule": "Un statement è considerato come soddisfacente: se vale almeno una delle seguenti: l'indicatore “in effect” è attivo o il count of firings in round6 è maggiore di 0.",
         "mechanical": false,
         "refs": [
           {
@@ -43320,14 +44364,33 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "label": "count of firings in round6"
           }
         ],
-        "structure": null,
+        "structure": {
+          "kind": "priority",
+          "headline": "Un statement è considerato come soddisfacente: se vale almeno una delle seguenti:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "any",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "l'indicatore “in effect” è attivo"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "il count of firings in round6 è maggiore di 0"
+                }
+              ]
+            }
+          ]
+        },
         "plain": "Se is in effect o count of firings in round6 è maggiore di 0, allora true()"
       },
       "Statements.IsConclusion": {
         "table": "Statements",
         "field": "IsConclusion",
         "kind": "formula",
-        "rule": "Un statement è considerato un conclusion se il IF di il AND di il holds e l'indicatore “in effect” non è attivo e vero.",
+        "rule": "Un statement è considerato un conclusion se vale tutto quanto segue: l'indicatore “holds” è attivo e l'indicatore “in effect” non è attivo.",
         "mechanical": false,
         "refs": [
           {
@@ -43341,7 +44404,26 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "label": "is in effect"
           }
         ],
-        "structure": null,
+        "structure": {
+          "kind": "priority",
+          "headline": "Un statement è considerato un conclusion se vale tutto quanto segue:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "l'indicatore “holds” è attivo"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "l'indicatore “in effect” non è attivo"
+                }
+              ]
+            }
+          ]
+        },
         "plain": "Se holds e non is in effect, allora true()"
       },
       "Statements.HoldsUnit": {
@@ -48622,7 +49704,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Statements",
         "field": "HoldsAfterRound1",
         "kind": "formula",
-        "rule": "is in effectおよびcount of firings in round1 が 0 より大きい の ORおよび真 の IF場合、statementは「After Round1」を満たすと見なされます。",
+        "rule": "次のいずれかが成り立つ: フラグ「in effect」が設定されているまたはcount of firings in round1 が 0 より大きい場合、statementは「After Round1」を満たすと見なされます。",
         "mechanical": false,
         "refs": [
           {
@@ -48636,7 +49718,26 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "label": "count of firings in round1"
           }
         ],
-        "structure": null,
+        "structure": {
+          "kind": "priority",
+          "headline": "次のいずれかが成り立つ場合、statementは「After Round1」を満たすと見なされます:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "any",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "フラグ「in effect」が設定されている"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "count of firings in round1 が 0 より大きい"
+                }
+              ]
+            }
+          ]
+        },
         "plain": "Is in effectまたはcount of firings in round1 が 0 より大きいなら true()"
       },
       "Statements.CountOfFiringsInRound2": {
@@ -48669,7 +49770,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Statements",
         "field": "HoldsAfterRound2",
         "kind": "formula",
-        "rule": "is in effectおよびcount of firings in round2 が 0 より大きい の ORおよび真 の IF場合、statementは「After Round2」を満たすと見なされます。",
+        "rule": "次のいずれかが成り立つ: フラグ「in effect」が設定されているまたはcount of firings in round2 が 0 より大きい場合、statementは「After Round2」を満たすと見なされます。",
         "mechanical": false,
         "refs": [
           {
@@ -48683,7 +49784,26 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "label": "count of firings in round2"
           }
         ],
-        "structure": null,
+        "structure": {
+          "kind": "priority",
+          "headline": "次のいずれかが成り立つ場合、statementは「After Round2」を満たすと見なされます:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "any",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "フラグ「in effect」が設定されている"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "count of firings in round2 が 0 より大きい"
+                }
+              ]
+            }
+          ]
+        },
         "plain": "Is in effectまたはcount of firings in round2 が 0 より大きいなら true()"
       },
       "Statements.CountOfFiringsInRound3": {
@@ -48716,7 +49836,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Statements",
         "field": "HoldsAfterRound3",
         "kind": "formula",
-        "rule": "is in effectおよびcount of firings in round3 が 0 より大きい の ORおよび真 の IF場合、statementは「After Round3」を満たすと見なされます。",
+        "rule": "次のいずれかが成り立つ: フラグ「in effect」が設定されているまたはcount of firings in round3 が 0 より大きい場合、statementは「After Round3」を満たすと見なされます。",
         "mechanical": false,
         "refs": [
           {
@@ -48730,7 +49850,26 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "label": "count of firings in round3"
           }
         ],
-        "structure": null,
+        "structure": {
+          "kind": "priority",
+          "headline": "次のいずれかが成り立つ場合、statementは「After Round3」を満たすと見なされます:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "any",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "フラグ「in effect」が設定されている"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "count of firings in round3 が 0 より大きい"
+                }
+              ]
+            }
+          ]
+        },
         "plain": "Is in effectまたはcount of firings in round3 が 0 より大きいなら true()"
       },
       "Statements.CountOfFiringsInRound4": {
@@ -48763,7 +49902,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Statements",
         "field": "HoldsAfterRound4",
         "kind": "formula",
-        "rule": "is in effectおよびcount of firings in round4 が 0 より大きい の ORおよび真 の IF場合、statementは「After Round4」を満たすと見なされます。",
+        "rule": "次のいずれかが成り立つ: フラグ「in effect」が設定されているまたはcount of firings in round4 が 0 より大きい場合、statementは「After Round4」を満たすと見なされます。",
         "mechanical": false,
         "refs": [
           {
@@ -48777,7 +49916,26 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "label": "count of firings in round4"
           }
         ],
-        "structure": null,
+        "structure": {
+          "kind": "priority",
+          "headline": "次のいずれかが成り立つ場合、statementは「After Round4」を満たすと見なされます:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "any",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "フラグ「in effect」が設定されている"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "count of firings in round4 が 0 より大きい"
+                }
+              ]
+            }
+          ]
+        },
         "plain": "Is in effectまたはcount of firings in round4 が 0 より大きいなら true()"
       },
       "Statements.CountOfFiringsInRound5": {
@@ -48810,7 +49968,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Statements",
         "field": "HoldsAfterRound5",
         "kind": "formula",
-        "rule": "is in effectおよびcount of firings in round5 が 0 より大きい の ORおよび真 の IF場合、statementは「After Round5」を満たすと見なされます。",
+        "rule": "次のいずれかが成り立つ: フラグ「in effect」が設定されているまたはcount of firings in round5 が 0 より大きい場合、statementは「After Round5」を満たすと見なされます。",
         "mechanical": false,
         "refs": [
           {
@@ -48824,7 +49982,26 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "label": "count of firings in round5"
           }
         ],
-        "structure": null,
+        "structure": {
+          "kind": "priority",
+          "headline": "次のいずれかが成り立つ場合、statementは「After Round5」を満たすと見なされます:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "any",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "フラグ「in effect」が設定されている"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "count of firings in round5 が 0 より大きい"
+                }
+              ]
+            }
+          ]
+        },
         "plain": "Is in effectまたはcount of firings in round5 が 0 より大きいなら true()"
       },
       "Statements.CountOfFiringsInRound6": {
@@ -48857,7 +50034,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Statements",
         "field": "Holds",
         "kind": "formula",
-        "rule": "is in effectおよびcount of firings in round6 が 0 より大きい の ORおよび真 の IF場合、statementは「」を満たすと見なされます。",
+        "rule": "次のいずれかが成り立つ: フラグ「in effect」が設定されているまたはcount of firings in round6 が 0 より大きい場合、statementは「」を満たすと見なされます。",
         "mechanical": false,
         "refs": [
           {
@@ -48871,14 +50048,33 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "label": "count of firings in round6"
           }
         ],
-        "structure": null,
+        "structure": {
+          "kind": "priority",
+          "headline": "次のいずれかが成り立つ場合、statementは「」を満たすと見なされます:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "any",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "フラグ「in effect」が設定されている"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "count of firings in round6 が 0 より大きい"
+                }
+              ]
+            }
+          ]
+        },
         "plain": "Is in effectまたはcount of firings in round6 が 0 より大きいなら true()"
       },
       "Statements.IsConclusion": {
         "table": "Statements",
         "field": "IsConclusion",
         "kind": "formula",
-        "rule": "holdsおよびフラグ「in effect」が設定されていない の ANDおよび真 の IF場合、statementは「Conclusion」と見なされます。",
+        "rule": "次のすべてが成り立つ: フラグ「holds」が設定されているおよびフラグ「in effect」が設定されていない場合、statementは「Conclusion」と見なされます。",
         "mechanical": false,
         "refs": [
           {
@@ -48892,7 +50088,26 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "label": "is in effect"
           }
         ],
-        "structure": null,
+        "structure": {
+          "kind": "priority",
+          "headline": "次のすべてが成り立つ場合、statementは「Conclusion」と見なされます:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "フラグ「holds」が設定されている"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "フラグ「in effect」が設定されていない"
+                }
+              ]
+            }
+          ]
+        },
         "plain": "Holdsおよびis in effect でないなら true()"
       },
       "Statements.HoldsUnit": {
@@ -54173,7 +55388,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Statements",
         "field": "HoldsAfterRound1",
         "kind": "formula",
-        "rule": "‘is in effect’ 및 ‘count of firings in round1’ 값이 0보다 큰 경우에 대한 OR 함수의 결과 및 참에 대한 IF 함수의 결과, ‘statement’ 레코드는 ‘holds after round1’ 조건에 해당하는 것으로 간주됩니다.",
+        "rule": "다음 중 하나 이상에 해당하는 경우(‘in effect’ 플래그가 설정된 경우 또는 ‘count of firings in round1’ 값이 0보다 큰 경우), ‘statement’ 레코드는 ‘holds after round1’ 조건에 해당하는 것으로 간주됩니다.",
         "mechanical": false,
         "refs": [
           {
@@ -54187,7 +55402,26 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "label": "count of firings in round1"
           }
         ],
-        "structure": null,
+        "structure": {
+          "kind": "priority",
+          "headline": "다음 중 하나 이상에 해당하는 경우, ‘statement’ 레코드는 ‘holds after round1’ 조건에 해당하는 것으로 간주됩니다:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "any",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "‘in effect’ 플래그가 설정된 경우"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "‘count of firings in round1’ 값이 0보다 큰 경우"
+                }
+              ]
+            }
+          ]
+        },
         "plain": "조건(is in effect 또는 count of firings in round1 값이 0보다 큼)이 성립하면 true()"
       },
       "Statements.CountOfFiringsInRound2": {
@@ -54220,7 +55454,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Statements",
         "field": "HoldsAfterRound2",
         "kind": "formula",
-        "rule": "‘is in effect’ 및 ‘count of firings in round2’ 값이 0보다 큰 경우에 대한 OR 함수의 결과 및 참에 대한 IF 함수의 결과, ‘statement’ 레코드는 ‘holds after round2’ 조건에 해당하는 것으로 간주됩니다.",
+        "rule": "다음 중 하나 이상에 해당하는 경우(‘in effect’ 플래그가 설정된 경우 또는 ‘count of firings in round2’ 값이 0보다 큰 경우), ‘statement’ 레코드는 ‘holds after round2’ 조건에 해당하는 것으로 간주됩니다.",
         "mechanical": false,
         "refs": [
           {
@@ -54234,7 +55468,26 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "label": "count of firings in round2"
           }
         ],
-        "structure": null,
+        "structure": {
+          "kind": "priority",
+          "headline": "다음 중 하나 이상에 해당하는 경우, ‘statement’ 레코드는 ‘holds after round2’ 조건에 해당하는 것으로 간주됩니다:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "any",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "‘in effect’ 플래그가 설정된 경우"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "‘count of firings in round2’ 값이 0보다 큰 경우"
+                }
+              ]
+            }
+          ]
+        },
         "plain": "조건(is in effect 또는 count of firings in round2 값이 0보다 큼)이 성립하면 true()"
       },
       "Statements.CountOfFiringsInRound3": {
@@ -54267,7 +55520,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Statements",
         "field": "HoldsAfterRound3",
         "kind": "formula",
-        "rule": "‘is in effect’ 및 ‘count of firings in round3’ 값이 0보다 큰 경우에 대한 OR 함수의 결과 및 참에 대한 IF 함수의 결과, ‘statement’ 레코드는 ‘holds after round3’ 조건에 해당하는 것으로 간주됩니다.",
+        "rule": "다음 중 하나 이상에 해당하는 경우(‘in effect’ 플래그가 설정된 경우 또는 ‘count of firings in round3’ 값이 0보다 큰 경우), ‘statement’ 레코드는 ‘holds after round3’ 조건에 해당하는 것으로 간주됩니다.",
         "mechanical": false,
         "refs": [
           {
@@ -54281,7 +55534,26 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "label": "count of firings in round3"
           }
         ],
-        "structure": null,
+        "structure": {
+          "kind": "priority",
+          "headline": "다음 중 하나 이상에 해당하는 경우, ‘statement’ 레코드는 ‘holds after round3’ 조건에 해당하는 것으로 간주됩니다:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "any",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "‘in effect’ 플래그가 설정된 경우"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "‘count of firings in round3’ 값이 0보다 큰 경우"
+                }
+              ]
+            }
+          ]
+        },
         "plain": "조건(is in effect 또는 count of firings in round3 값이 0보다 큼)이 성립하면 true()"
       },
       "Statements.CountOfFiringsInRound4": {
@@ -54314,7 +55586,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Statements",
         "field": "HoldsAfterRound4",
         "kind": "formula",
-        "rule": "‘is in effect’ 및 ‘count of firings in round4’ 값이 0보다 큰 경우에 대한 OR 함수의 결과 및 참에 대한 IF 함수의 결과, ‘statement’ 레코드는 ‘holds after round4’ 조건에 해당하는 것으로 간주됩니다.",
+        "rule": "다음 중 하나 이상에 해당하는 경우(‘in effect’ 플래그가 설정된 경우 또는 ‘count of firings in round4’ 값이 0보다 큰 경우), ‘statement’ 레코드는 ‘holds after round4’ 조건에 해당하는 것으로 간주됩니다.",
         "mechanical": false,
         "refs": [
           {
@@ -54328,7 +55600,26 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "label": "count of firings in round4"
           }
         ],
-        "structure": null,
+        "structure": {
+          "kind": "priority",
+          "headline": "다음 중 하나 이상에 해당하는 경우, ‘statement’ 레코드는 ‘holds after round4’ 조건에 해당하는 것으로 간주됩니다:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "any",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "‘in effect’ 플래그가 설정된 경우"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "‘count of firings in round4’ 값이 0보다 큰 경우"
+                }
+              ]
+            }
+          ]
+        },
         "plain": "조건(is in effect 또는 count of firings in round4 값이 0보다 큼)이 성립하면 true()"
       },
       "Statements.CountOfFiringsInRound5": {
@@ -54361,7 +55652,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Statements",
         "field": "HoldsAfterRound5",
         "kind": "formula",
-        "rule": "‘is in effect’ 및 ‘count of firings in round5’ 값이 0보다 큰 경우에 대한 OR 함수의 결과 및 참에 대한 IF 함수의 결과, ‘statement’ 레코드는 ‘holds after round5’ 조건에 해당하는 것으로 간주됩니다.",
+        "rule": "다음 중 하나 이상에 해당하는 경우(‘in effect’ 플래그가 설정된 경우 또는 ‘count of firings in round5’ 값이 0보다 큰 경우), ‘statement’ 레코드는 ‘holds after round5’ 조건에 해당하는 것으로 간주됩니다.",
         "mechanical": false,
         "refs": [
           {
@@ -54375,7 +55666,26 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "label": "count of firings in round5"
           }
         ],
-        "structure": null,
+        "structure": {
+          "kind": "priority",
+          "headline": "다음 중 하나 이상에 해당하는 경우, ‘statement’ 레코드는 ‘holds after round5’ 조건에 해당하는 것으로 간주됩니다:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "any",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "‘in effect’ 플래그가 설정된 경우"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "‘count of firings in round5’ 값이 0보다 큰 경우"
+                }
+              ]
+            }
+          ]
+        },
         "plain": "조건(is in effect 또는 count of firings in round5 값이 0보다 큼)이 성립하면 true()"
       },
       "Statements.CountOfFiringsInRound6": {
@@ -54408,7 +55718,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Statements",
         "field": "Holds",
         "kind": "formula",
-        "rule": "‘is in effect’ 및 ‘count of firings in round6’ 값이 0보다 큰 경우에 대한 OR 함수의 결과 및 참에 대한 IF 함수의 결과, ‘statement’ 레코드는 ‘holds’ 조건에 해당하는 것으로 간주됩니다.",
+        "rule": "다음 중 하나 이상에 해당하는 경우(‘in effect’ 플래그가 설정된 경우 또는 ‘count of firings in round6’ 값이 0보다 큰 경우), ‘statement’ 레코드는 ‘holds’ 조건에 해당하는 것으로 간주됩니다.",
         "mechanical": false,
         "refs": [
           {
@@ -54422,14 +55732,33 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "label": "count of firings in round6"
           }
         ],
-        "structure": null,
+        "structure": {
+          "kind": "priority",
+          "headline": "다음 중 하나 이상에 해당하는 경우, ‘statement’ 레코드는 ‘holds’ 조건에 해당하는 것으로 간주됩니다:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "any",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "‘in effect’ 플래그가 설정된 경우"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "‘count of firings in round6’ 값이 0보다 큰 경우"
+                }
+              ]
+            }
+          ]
+        },
         "plain": "조건(is in effect 또는 count of firings in round6 값이 0보다 큼)이 성립하면 true()"
       },
       "Statements.IsConclusion": {
         "table": "Statements",
         "field": "IsConclusion",
         "kind": "formula",
-        "rule": "‘holds’ 및 ‘in effect’ 플래그가 설정되지 않은 경우에 대한 AND 함수의 결과 및 참에 대한 IF 함수의 결과, ‘statement’ 레코드는 ‘conclusion’에 해당하는 것으로 간주됩니다.",
+        "rule": "다음 모두에 해당하는 경우(‘holds’ 플래그가 설정된 경우 및 ‘in effect’ 플래그가 설정되지 않은 경우), ‘statement’ 레코드는 ‘conclusion’에 해당하는 것으로 간주됩니다.",
         "mechanical": false,
         "refs": [
           {
@@ -54443,7 +55772,26 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "label": "is in effect"
           }
         ],
-        "structure": null,
+        "structure": {
+          "kind": "priority",
+          "headline": "다음 모두에 해당하는 경우, ‘statement’ 레코드는 ‘conclusion’에 해당하는 것으로 간주됩니다:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "‘holds’ 플래그가 설정된 경우"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "‘in effect’ 플래그가 설정되지 않은 경우"
+                }
+              ]
+            }
+          ]
+        },
         "plain": "조건(holds 및 조건(is in effect)이 성립하지 않음)이 성립하면 true()"
       },
       "Statements.HoldsUnit": {
@@ -59724,7 +61072,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Statements",
         "field": "HoldsAfterRound1",
         "kind": "formula",
-        "rule": "Een statement geldt als voldoend aan: after round1 als de IF van de OR van de is in effect en de count of firings in round1 groter is dan 0 en waar.",
+        "rule": "Een statement geldt als voldoend aan: after round1 als ten minste één van het volgende geldt: de vlag ‘in effect’ is gezet of de count of firings in round1 groter is dan 0.",
         "mechanical": false,
         "refs": [
           {
@@ -59738,7 +61086,26 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "label": "count of firings in round1"
           }
         ],
-        "structure": null,
+        "structure": {
+          "kind": "priority",
+          "headline": "Een statement geldt als voldoend aan: after round1 als ten minste één van het volgende geldt:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "any",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "de vlag ‘in effect’ is gezet"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "de count of firings in round1 groter is dan 0"
+                }
+              ]
+            }
+          ]
+        },
         "plain": "Als is in effect of count of firings in round1 is groter dan 0, dan true()"
       },
       "Statements.CountOfFiringsInRound2": {
@@ -59771,7 +61138,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Statements",
         "field": "HoldsAfterRound2",
         "kind": "formula",
-        "rule": "Een statement geldt als voldoend aan: after round2 als de IF van de OR van de is in effect en de count of firings in round2 groter is dan 0 en waar.",
+        "rule": "Een statement geldt als voldoend aan: after round2 als ten minste één van het volgende geldt: de vlag ‘in effect’ is gezet of de count of firings in round2 groter is dan 0.",
         "mechanical": false,
         "refs": [
           {
@@ -59785,7 +61152,26 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "label": "count of firings in round2"
           }
         ],
-        "structure": null,
+        "structure": {
+          "kind": "priority",
+          "headline": "Een statement geldt als voldoend aan: after round2 als ten minste één van het volgende geldt:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "any",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "de vlag ‘in effect’ is gezet"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "de count of firings in round2 groter is dan 0"
+                }
+              ]
+            }
+          ]
+        },
         "plain": "Als is in effect of count of firings in round2 is groter dan 0, dan true()"
       },
       "Statements.CountOfFiringsInRound3": {
@@ -59818,7 +61204,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Statements",
         "field": "HoldsAfterRound3",
         "kind": "formula",
-        "rule": "Een statement geldt als voldoend aan: after round3 als de IF van de OR van de is in effect en de count of firings in round3 groter is dan 0 en waar.",
+        "rule": "Een statement geldt als voldoend aan: after round3 als ten minste één van het volgende geldt: de vlag ‘in effect’ is gezet of de count of firings in round3 groter is dan 0.",
         "mechanical": false,
         "refs": [
           {
@@ -59832,7 +61218,26 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "label": "count of firings in round3"
           }
         ],
-        "structure": null,
+        "structure": {
+          "kind": "priority",
+          "headline": "Een statement geldt als voldoend aan: after round3 als ten minste één van het volgende geldt:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "any",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "de vlag ‘in effect’ is gezet"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "de count of firings in round3 groter is dan 0"
+                }
+              ]
+            }
+          ]
+        },
         "plain": "Als is in effect of count of firings in round3 is groter dan 0, dan true()"
       },
       "Statements.CountOfFiringsInRound4": {
@@ -59865,7 +61270,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Statements",
         "field": "HoldsAfterRound4",
         "kind": "formula",
-        "rule": "Een statement geldt als voldoend aan: after round4 als de IF van de OR van de is in effect en de count of firings in round4 groter is dan 0 en waar.",
+        "rule": "Een statement geldt als voldoend aan: after round4 als ten minste één van het volgende geldt: de vlag ‘in effect’ is gezet of de count of firings in round4 groter is dan 0.",
         "mechanical": false,
         "refs": [
           {
@@ -59879,7 +61284,26 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "label": "count of firings in round4"
           }
         ],
-        "structure": null,
+        "structure": {
+          "kind": "priority",
+          "headline": "Een statement geldt als voldoend aan: after round4 als ten minste één van het volgende geldt:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "any",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "de vlag ‘in effect’ is gezet"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "de count of firings in round4 groter is dan 0"
+                }
+              ]
+            }
+          ]
+        },
         "plain": "Als is in effect of count of firings in round4 is groter dan 0, dan true()"
       },
       "Statements.CountOfFiringsInRound5": {
@@ -59912,7 +61336,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Statements",
         "field": "HoldsAfterRound5",
         "kind": "formula",
-        "rule": "Een statement geldt als voldoend aan: after round5 als de IF van de OR van de is in effect en de count of firings in round5 groter is dan 0 en waar.",
+        "rule": "Een statement geldt als voldoend aan: after round5 als ten minste één van het volgende geldt: de vlag ‘in effect’ is gezet of de count of firings in round5 groter is dan 0.",
         "mechanical": false,
         "refs": [
           {
@@ -59926,7 +61350,26 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "label": "count of firings in round5"
           }
         ],
-        "structure": null,
+        "structure": {
+          "kind": "priority",
+          "headline": "Een statement geldt als voldoend aan: after round5 als ten minste één van het volgende geldt:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "any",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "de vlag ‘in effect’ is gezet"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "de count of firings in round5 groter is dan 0"
+                }
+              ]
+            }
+          ]
+        },
         "plain": "Als is in effect of count of firings in round5 is groter dan 0, dan true()"
       },
       "Statements.CountOfFiringsInRound6": {
@@ -59959,7 +61402,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Statements",
         "field": "Holds",
         "kind": "formula",
-        "rule": "Een statement geldt als voldoend aan: als de IF van de OR van de is in effect en de count of firings in round6 groter is dan 0 en waar.",
+        "rule": "Een statement geldt als voldoend aan: als ten minste één van het volgende geldt: de vlag ‘in effect’ is gezet of de count of firings in round6 groter is dan 0.",
         "mechanical": false,
         "refs": [
           {
@@ -59973,14 +61416,33 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "label": "count of firings in round6"
           }
         ],
-        "structure": null,
+        "structure": {
+          "kind": "priority",
+          "headline": "Een statement geldt als voldoend aan: als ten minste één van het volgende geldt:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "any",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "de vlag ‘in effect’ is gezet"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "de count of firings in round6 groter is dan 0"
+                }
+              ]
+            }
+          ]
+        },
         "plain": "Als is in effect of count of firings in round6 is groter dan 0, dan true()"
       },
       "Statements.IsConclusion": {
         "table": "Statements",
         "field": "IsConclusion",
         "kind": "formula",
-        "rule": "Een statement geldt als een conclusion als de IF van de AND van de holds en de vlag ‘in effect’ niet is gezet en waar.",
+        "rule": "Een statement geldt als een conclusion als al het volgende geldt: de vlag ‘holds’ is gezet en de vlag ‘in effect’ niet is gezet.",
         "mechanical": false,
         "refs": [
           {
@@ -59994,7 +61456,26 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "label": "is in effect"
           }
         ],
-        "structure": null,
+        "structure": {
+          "kind": "priority",
+          "headline": "Een statement geldt als een conclusion als al het volgende geldt:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "de vlag ‘holds’ is gezet"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "de vlag ‘in effect’ niet is gezet"
+                }
+              ]
+            }
+          ]
+        },
         "plain": "Als holds en niet is in effect, dan true()"
       },
       "Statements.HoldsUnit": {
@@ -65275,7 +66756,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Statements",
         "field": "HoldsAfterRound1",
         "kind": "formula",
-        "rule": "Um statement é considerado como satisfazendo: after round1 se o IF de o OR de o is in effect e o count of firings in round1 é maior que 0 e verdadeiro.",
+        "rule": "Um statement é considerado como satisfazendo: after round1 se pelo menos uma das seguintes é verdadeira: o indicador “in effect” está ativado ou o count of firings in round1 é maior que 0.",
         "mechanical": false,
         "refs": [
           {
@@ -65289,7 +66770,26 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "label": "count of firings in round1"
           }
         ],
-        "structure": null,
+        "structure": {
+          "kind": "priority",
+          "headline": "Um statement é considerado como satisfazendo: after round1 se pelo menos um dos seguintes for verdadeiro:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "any",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "o indicador “in effect” está ativado"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "o count of firings in round1 é maior que 0"
+                }
+              ]
+            }
+          ]
+        },
         "plain": "Se is in effect ou count of firings in round1 é maior que 0, então true()"
       },
       "Statements.CountOfFiringsInRound2": {
@@ -65322,7 +66822,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Statements",
         "field": "HoldsAfterRound2",
         "kind": "formula",
-        "rule": "Um statement é considerado como satisfazendo: after round2 se o IF de o OR de o is in effect e o count of firings in round2 é maior que 0 e verdadeiro.",
+        "rule": "Um statement é considerado como satisfazendo: after round2 se pelo menos uma das seguintes é verdadeira: o indicador “in effect” está ativado ou o count of firings in round2 é maior que 0.",
         "mechanical": false,
         "refs": [
           {
@@ -65336,7 +66836,26 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "label": "count of firings in round2"
           }
         ],
-        "structure": null,
+        "structure": {
+          "kind": "priority",
+          "headline": "Um statement é considerado como satisfazendo: after round2 se pelo menos um dos seguintes for verdadeiro:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "any",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "o indicador “in effect” está ativado"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "o count of firings in round2 é maior que 0"
+                }
+              ]
+            }
+          ]
+        },
         "plain": "Se is in effect ou count of firings in round2 é maior que 0, então true()"
       },
       "Statements.CountOfFiringsInRound3": {
@@ -65369,7 +66888,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Statements",
         "field": "HoldsAfterRound3",
         "kind": "formula",
-        "rule": "Um statement é considerado como satisfazendo: after round3 se o IF de o OR de o is in effect e o count of firings in round3 é maior que 0 e verdadeiro.",
+        "rule": "Um statement é considerado como satisfazendo: after round3 se pelo menos uma das seguintes é verdadeira: o indicador “in effect” está ativado ou o count of firings in round3 é maior que 0.",
         "mechanical": false,
         "refs": [
           {
@@ -65383,7 +66902,26 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "label": "count of firings in round3"
           }
         ],
-        "structure": null,
+        "structure": {
+          "kind": "priority",
+          "headline": "Um statement é considerado como satisfazendo: after round3 se pelo menos um dos seguintes for verdadeiro:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "any",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "o indicador “in effect” está ativado"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "o count of firings in round3 é maior que 0"
+                }
+              ]
+            }
+          ]
+        },
         "plain": "Se is in effect ou count of firings in round3 é maior que 0, então true()"
       },
       "Statements.CountOfFiringsInRound4": {
@@ -65416,7 +66954,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Statements",
         "field": "HoldsAfterRound4",
         "kind": "formula",
-        "rule": "Um statement é considerado como satisfazendo: after round4 se o IF de o OR de o is in effect e o count of firings in round4 é maior que 0 e verdadeiro.",
+        "rule": "Um statement é considerado como satisfazendo: after round4 se pelo menos uma das seguintes é verdadeira: o indicador “in effect” está ativado ou o count of firings in round4 é maior que 0.",
         "mechanical": false,
         "refs": [
           {
@@ -65430,7 +66968,26 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "label": "count of firings in round4"
           }
         ],
-        "structure": null,
+        "structure": {
+          "kind": "priority",
+          "headline": "Um statement é considerado como satisfazendo: after round4 se pelo menos um dos seguintes for verdadeiro:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "any",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "o indicador “in effect” está ativado"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "o count of firings in round4 é maior que 0"
+                }
+              ]
+            }
+          ]
+        },
         "plain": "Se is in effect ou count of firings in round4 é maior que 0, então true()"
       },
       "Statements.CountOfFiringsInRound5": {
@@ -65463,7 +67020,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Statements",
         "field": "HoldsAfterRound5",
         "kind": "formula",
-        "rule": "Um statement é considerado como satisfazendo: after round5 se o IF de o OR de o is in effect e o count of firings in round5 é maior que 0 e verdadeiro.",
+        "rule": "Um statement é considerado como satisfazendo: after round5 se pelo menos uma das seguintes é verdadeira: o indicador “in effect” está ativado ou o count of firings in round5 é maior que 0.",
         "mechanical": false,
         "refs": [
           {
@@ -65477,7 +67034,26 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "label": "count of firings in round5"
           }
         ],
-        "structure": null,
+        "structure": {
+          "kind": "priority",
+          "headline": "Um statement é considerado como satisfazendo: after round5 se pelo menos um dos seguintes for verdadeiro:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "any",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "o indicador “in effect” está ativado"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "o count of firings in round5 é maior que 0"
+                }
+              ]
+            }
+          ]
+        },
         "plain": "Se is in effect ou count of firings in round5 é maior que 0, então true()"
       },
       "Statements.CountOfFiringsInRound6": {
@@ -65510,7 +67086,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Statements",
         "field": "Holds",
         "kind": "formula",
-        "rule": "Um statement é considerado como satisfazendo: se o IF de o OR de o is in effect e o count of firings in round6 é maior que 0 e verdadeiro.",
+        "rule": "Um statement é considerado como satisfazendo: se pelo menos uma das seguintes é verdadeira: o indicador “in effect” está ativado ou o count of firings in round6 é maior que 0.",
         "mechanical": false,
         "refs": [
           {
@@ -65524,14 +67100,33 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "label": "count of firings in round6"
           }
         ],
-        "structure": null,
+        "structure": {
+          "kind": "priority",
+          "headline": "Um statement é considerado como satisfazendo: se pelo menos um dos seguintes for verdadeiro:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "any",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "o indicador “in effect” está ativado"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "o count of firings in round6 é maior que 0"
+                }
+              ]
+            }
+          ]
+        },
         "plain": "Se is in effect ou count of firings in round6 é maior que 0, então true()"
       },
       "Statements.IsConclusion": {
         "table": "Statements",
         "field": "IsConclusion",
         "kind": "formula",
-        "rule": "Um statement é considerado um conclusion se o IF de o AND de o holds e o indicador “in effect” não está ativado e verdadeiro.",
+        "rule": "Um statement é considerado um conclusion se tudo o que segue é verdadeiro: o indicador “holds” está ativado e o indicador “in effect” não está ativado.",
         "mechanical": false,
         "refs": [
           {
@@ -65545,7 +67140,26 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "label": "is in effect"
           }
         ],
-        "structure": null,
+        "structure": {
+          "kind": "priority",
+          "headline": "Um statement é considerado um conclusion se tudo o que segue for verdadeiro:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "o indicador “holds” está ativado"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "o indicador “in effect” não está ativado"
+                }
+              ]
+            }
+          ]
+        },
         "plain": "Se holds e não is in effect, então true()"
       },
       "Statements.HoldsUnit": {
@@ -70826,7 +72440,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Statements",
         "field": "HoldsAfterRound1",
         "kind": "formula",
-        "rule": "Statement считается удовлетворяющим условию «after round1», если IF от OR от is in effect и count of firings in round1 больше 0 и истина.",
+        "rule": "Statement считается удовлетворяющим условию «after round1», если выполняется хотя бы одно из следующего: признак «in effect» установлен или count of firings in round1 больше 0.",
         "mechanical": false,
         "refs": [
           {
@@ -70840,7 +72454,26 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "label": "count of firings in round1"
           }
         ],
-        "structure": null,
+        "structure": {
+          "kind": "priority",
+          "headline": "Statement считается удовлетворяющим условию «after round1», если выполняется хотя бы одно из следующего:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "any",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "признак «in effect» установлен"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "count of firings in round1 больше 0"
+                }
+              ]
+            }
+          ]
+        },
         "plain": "Если is in effect или count of firings in round1 больше 0, то true()"
       },
       "Statements.CountOfFiringsInRound2": {
@@ -70873,7 +72506,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Statements",
         "field": "HoldsAfterRound2",
         "kind": "formula",
-        "rule": "Statement считается удовлетворяющим условию «after round2», если IF от OR от is in effect и count of firings in round2 больше 0 и истина.",
+        "rule": "Statement считается удовлетворяющим условию «after round2», если выполняется хотя бы одно из следующего: признак «in effect» установлен или count of firings in round2 больше 0.",
         "mechanical": false,
         "refs": [
           {
@@ -70887,7 +72520,26 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "label": "count of firings in round2"
           }
         ],
-        "structure": null,
+        "structure": {
+          "kind": "priority",
+          "headline": "Statement считается удовлетворяющим условию «after round2», если выполняется хотя бы одно из следующего:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "any",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "признак «in effect» установлен"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "count of firings in round2 больше 0"
+                }
+              ]
+            }
+          ]
+        },
         "plain": "Если is in effect или count of firings in round2 больше 0, то true()"
       },
       "Statements.CountOfFiringsInRound3": {
@@ -70920,7 +72572,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Statements",
         "field": "HoldsAfterRound3",
         "kind": "formula",
-        "rule": "Statement считается удовлетворяющим условию «after round3», если IF от OR от is in effect и count of firings in round3 больше 0 и истина.",
+        "rule": "Statement считается удовлетворяющим условию «after round3», если выполняется хотя бы одно из следующего: признак «in effect» установлен или count of firings in round3 больше 0.",
         "mechanical": false,
         "refs": [
           {
@@ -70934,7 +72586,26 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "label": "count of firings in round3"
           }
         ],
-        "structure": null,
+        "structure": {
+          "kind": "priority",
+          "headline": "Statement считается удовлетворяющим условию «after round3», если выполняется хотя бы одно из следующего:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "any",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "признак «in effect» установлен"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "count of firings in round3 больше 0"
+                }
+              ]
+            }
+          ]
+        },
         "plain": "Если is in effect или count of firings in round3 больше 0, то true()"
       },
       "Statements.CountOfFiringsInRound4": {
@@ -70967,7 +72638,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Statements",
         "field": "HoldsAfterRound4",
         "kind": "formula",
-        "rule": "Statement считается удовлетворяющим условию «after round4», если IF от OR от is in effect и count of firings in round4 больше 0 и истина.",
+        "rule": "Statement считается удовлетворяющим условию «after round4», если выполняется хотя бы одно из следующего: признак «in effect» установлен или count of firings in round4 больше 0.",
         "mechanical": false,
         "refs": [
           {
@@ -70981,7 +72652,26 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "label": "count of firings in round4"
           }
         ],
-        "structure": null,
+        "structure": {
+          "kind": "priority",
+          "headline": "Statement считается удовлетворяющим условию «after round4», если выполняется хотя бы одно из следующего:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "any",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "признак «in effect» установлен"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "count of firings in round4 больше 0"
+                }
+              ]
+            }
+          ]
+        },
         "plain": "Если is in effect или count of firings in round4 больше 0, то true()"
       },
       "Statements.CountOfFiringsInRound5": {
@@ -71014,7 +72704,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Statements",
         "field": "HoldsAfterRound5",
         "kind": "formula",
-        "rule": "Statement считается удовлетворяющим условию «after round5», если IF от OR от is in effect и count of firings in round5 больше 0 и истина.",
+        "rule": "Statement считается удовлетворяющим условию «after round5», если выполняется хотя бы одно из следующего: признак «in effect» установлен или count of firings in round5 больше 0.",
         "mechanical": false,
         "refs": [
           {
@@ -71028,7 +72718,26 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "label": "count of firings in round5"
           }
         ],
-        "structure": null,
+        "structure": {
+          "kind": "priority",
+          "headline": "Statement считается удовлетворяющим условию «after round5», если выполняется хотя бы одно из следующего:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "any",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "признак «in effect» установлен"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "count of firings in round5 больше 0"
+                }
+              ]
+            }
+          ]
+        },
         "plain": "Если is in effect или count of firings in round5 больше 0, то true()"
       },
       "Statements.CountOfFiringsInRound6": {
@@ -71061,7 +72770,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Statements",
         "field": "Holds",
         "kind": "formula",
-        "rule": "Statement считается удовлетворяющим условию «», если IF от OR от is in effect и count of firings in round6 больше 0 и истина.",
+        "rule": "Statement считается удовлетворяющим условию «», если выполняется хотя бы одно из следующего: признак «in effect» установлен или count of firings in round6 больше 0.",
         "mechanical": false,
         "refs": [
           {
@@ -71075,14 +72784,33 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "label": "count of firings in round6"
           }
         ],
-        "structure": null,
+        "structure": {
+          "kind": "priority",
+          "headline": "Statement считается удовлетворяющим условию «», если выполняется хотя бы одно из следующего:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "any",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "признак «in effect» установлен"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "count of firings in round6 больше 0"
+                }
+              ]
+            }
+          ]
+        },
         "plain": "Если is in effect или count of firings in round6 больше 0, то true()"
       },
       "Statements.IsConclusion": {
         "table": "Statements",
         "field": "IsConclusion",
         "kind": "formula",
-        "rule": "Statement считается «conclusion», если IF от AND от holds и признак «in effect» не установлен и истина.",
+        "rule": "Statement считается «conclusion», если выполняется всё следующее: признак «holds» установлен и признак «in effect» не установлен.",
         "mechanical": false,
         "refs": [
           {
@@ -71096,7 +72824,26 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "label": "is in effect"
           }
         ],
-        "structure": null,
+        "structure": {
+          "kind": "priority",
+          "headline": "Statement считается «conclusion», если выполняется всё следующее:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "признак «holds» установлен"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "признак «in effect» не установлен"
+                }
+              ]
+            }
+          ]
+        },
         "plain": "Если holds и не is in effect, то true()"
       },
       "Statements.HoldsUnit": {
@@ -76377,7 +78124,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Statements",
         "field": "HoldsAfterRound1",
         "kind": "formula",
-        "rule": "“statement” kaydı, “IF” işlevinin “OR” işlevinin “is in effect” alanı ve “count of firings in round1” alanı 0 değerinden büyük için verdiği sonuç ve doğru için verdiği sonuç ise “holds after round1” koşulunu sağlamış sayılır.",
+        "rule": "“statement” kaydı, “in effect” bayrağı etkin veya “count of firings in round1” alanı 0 değerinden büyük ise “holds after round1” koşulunu sağlamış sayılır.",
         "mechanical": false,
         "refs": [
           {
@@ -76391,7 +78138,26 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "label": "count of firings in round1"
           }
         ],
-        "structure": null,
+        "structure": {
+          "kind": "priority",
+          "headline": "“statement” kaydı, aşağıdakilerden en az biri sağlanıyor ise “holds after round1” koşulunu sağlamış sayılır:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "any",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "“in effect” bayrağı etkin"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "“count of firings in round1” alanı 0 değerinden büyük"
+                }
+              ]
+            }
+          ]
+        },
         "plain": "Is in effect veya count of firings in round1, 0 değerinden büyük ise true()"
       },
       "Statements.CountOfFiringsInRound2": {
@@ -76424,7 +78190,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Statements",
         "field": "HoldsAfterRound2",
         "kind": "formula",
-        "rule": "“statement” kaydı, “IF” işlevinin “OR” işlevinin “is in effect” alanı ve “count of firings in round2” alanı 0 değerinden büyük için verdiği sonuç ve doğru için verdiği sonuç ise “holds after round2” koşulunu sağlamış sayılır.",
+        "rule": "“statement” kaydı, “in effect” bayrağı etkin veya “count of firings in round2” alanı 0 değerinden büyük ise “holds after round2” koşulunu sağlamış sayılır.",
         "mechanical": false,
         "refs": [
           {
@@ -76438,7 +78204,26 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "label": "count of firings in round2"
           }
         ],
-        "structure": null,
+        "structure": {
+          "kind": "priority",
+          "headline": "“statement” kaydı, aşağıdakilerden en az biri sağlanıyor ise “holds after round2” koşulunu sağlamış sayılır:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "any",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "“in effect” bayrağı etkin"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "“count of firings in round2” alanı 0 değerinden büyük"
+                }
+              ]
+            }
+          ]
+        },
         "plain": "Is in effect veya count of firings in round2, 0 değerinden büyük ise true()"
       },
       "Statements.CountOfFiringsInRound3": {
@@ -76471,7 +78256,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Statements",
         "field": "HoldsAfterRound3",
         "kind": "formula",
-        "rule": "“statement” kaydı, “IF” işlevinin “OR” işlevinin “is in effect” alanı ve “count of firings in round3” alanı 0 değerinden büyük için verdiği sonuç ve doğru için verdiği sonuç ise “holds after round3” koşulunu sağlamış sayılır.",
+        "rule": "“statement” kaydı, “in effect” bayrağı etkin veya “count of firings in round3” alanı 0 değerinden büyük ise “holds after round3” koşulunu sağlamış sayılır.",
         "mechanical": false,
         "refs": [
           {
@@ -76485,7 +78270,26 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "label": "count of firings in round3"
           }
         ],
-        "structure": null,
+        "structure": {
+          "kind": "priority",
+          "headline": "“statement” kaydı, aşağıdakilerden en az biri sağlanıyor ise “holds after round3” koşulunu sağlamış sayılır:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "any",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "“in effect” bayrağı etkin"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "“count of firings in round3” alanı 0 değerinden büyük"
+                }
+              ]
+            }
+          ]
+        },
         "plain": "Is in effect veya count of firings in round3, 0 değerinden büyük ise true()"
       },
       "Statements.CountOfFiringsInRound4": {
@@ -76518,7 +78322,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Statements",
         "field": "HoldsAfterRound4",
         "kind": "formula",
-        "rule": "“statement” kaydı, “IF” işlevinin “OR” işlevinin “is in effect” alanı ve “count of firings in round4” alanı 0 değerinden büyük için verdiği sonuç ve doğru için verdiği sonuç ise “holds after round4” koşulunu sağlamış sayılır.",
+        "rule": "“statement” kaydı, “in effect” bayrağı etkin veya “count of firings in round4” alanı 0 değerinden büyük ise “holds after round4” koşulunu sağlamış sayılır.",
         "mechanical": false,
         "refs": [
           {
@@ -76532,7 +78336,26 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "label": "count of firings in round4"
           }
         ],
-        "structure": null,
+        "structure": {
+          "kind": "priority",
+          "headline": "“statement” kaydı, aşağıdakilerden en az biri sağlanıyor ise “holds after round4” koşulunu sağlamış sayılır:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "any",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "“in effect” bayrağı etkin"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "“count of firings in round4” alanı 0 değerinden büyük"
+                }
+              ]
+            }
+          ]
+        },
         "plain": "Is in effect veya count of firings in round4, 0 değerinden büyük ise true()"
       },
       "Statements.CountOfFiringsInRound5": {
@@ -76565,7 +78388,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Statements",
         "field": "HoldsAfterRound5",
         "kind": "formula",
-        "rule": "“statement” kaydı, “IF” işlevinin “OR” işlevinin “is in effect” alanı ve “count of firings in round5” alanı 0 değerinden büyük için verdiği sonuç ve doğru için verdiği sonuç ise “holds after round5” koşulunu sağlamış sayılır.",
+        "rule": "“statement” kaydı, “in effect” bayrağı etkin veya “count of firings in round5” alanı 0 değerinden büyük ise “holds after round5” koşulunu sağlamış sayılır.",
         "mechanical": false,
         "refs": [
           {
@@ -76579,7 +78402,26 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "label": "count of firings in round5"
           }
         ],
-        "structure": null,
+        "structure": {
+          "kind": "priority",
+          "headline": "“statement” kaydı, aşağıdakilerden en az biri sağlanıyor ise “holds after round5” koşulunu sağlamış sayılır:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "any",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "“in effect” bayrağı etkin"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "“count of firings in round5” alanı 0 değerinden büyük"
+                }
+              ]
+            }
+          ]
+        },
         "plain": "Is in effect veya count of firings in round5, 0 değerinden büyük ise true()"
       },
       "Statements.CountOfFiringsInRound6": {
@@ -76612,7 +78454,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Statements",
         "field": "Holds",
         "kind": "formula",
-        "rule": "“statement” kaydı, “IF” işlevinin “OR” işlevinin “is in effect” alanı ve “count of firings in round6” alanı 0 değerinden büyük için verdiği sonuç ve doğru için verdiği sonuç ise “holds” koşulunu sağlamış sayılır.",
+        "rule": "“statement” kaydı, “in effect” bayrağı etkin veya “count of firings in round6” alanı 0 değerinden büyük ise “holds” koşulunu sağlamış sayılır.",
         "mechanical": false,
         "refs": [
           {
@@ -76626,14 +78468,33 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "label": "count of firings in round6"
           }
         ],
-        "structure": null,
+        "structure": {
+          "kind": "priority",
+          "headline": "“statement” kaydı, aşağıdakilerden en az biri sağlanıyor ise “holds” koşulunu sağlamış sayılır:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "any",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "“in effect” bayrağı etkin"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "“count of firings in round6” alanı 0 değerinden büyük"
+                }
+              ]
+            }
+          ]
+        },
         "plain": "Is in effect veya count of firings in round6, 0 değerinden büyük ise true()"
       },
       "Statements.IsConclusion": {
         "table": "Statements",
         "field": "IsConclusion",
         "kind": "formula",
-        "rule": "“statement” kaydı, “IF” işlevinin “AND” işlevinin “holds” alanı ve “in effect” bayrağı etkin değil için verdiği sonuç ve doğru için verdiği sonuç ise “conclusion” sayılır.",
+        "rule": "“statement” kaydı, “holds” bayrağı etkin ve “in effect” bayrağı etkin değil ise “conclusion” sayılır.",
         "mechanical": false,
         "refs": [
           {
@@ -76647,7 +78508,26 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "label": "is in effect"
           }
         ],
-        "structure": null,
+        "structure": {
+          "kind": "priority",
+          "headline": "“statement” kaydı, aşağıdaki koşulların tümü sağlanıyor ise “conclusion” sayılır:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "“holds” bayrağı etkin"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "“in effect” bayrağı etkin değil"
+                }
+              ]
+            }
+          ]
+        },
         "plain": "Holds ve (is in effect) koşulu sağlanmıyor ise true()"
       },
       "Statements.HoldsUnit": {
@@ -81928,7 +83808,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Statements",
         "field": "HoldsAfterRound1",
         "kind": "formula",
-        "rule": "Mỗi statement được coi là thỏa điều kiện “holds after round1” nếu kết quả của hàm IF trên kết quả của hàm OR trên is in effect và count of firings in round1 lớn hơn 0 và đúng.",
+        "rule": "Mỗi statement được coi là thỏa điều kiện “holds after round1” nếu ít nhất một trong các điều kiện sau đúng: cờ “in effect” được bật hoặc count of firings in round1 lớn hơn 0.",
         "mechanical": false,
         "refs": [
           {
@@ -81942,7 +83822,26 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "label": "count of firings in round1"
           }
         ],
-        "structure": null,
+        "structure": {
+          "kind": "priority",
+          "headline": "Mỗi statement được coi là thỏa điều kiện “holds after round1” nếu ít nhất một trong các điều kiện sau đúng:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "any",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "cờ “in effect” được bật"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "count of firings in round1 lớn hơn 0"
+                }
+              ]
+            }
+          ]
+        },
         "plain": "Nếu is in effect hoặc count of firings in round1 lớn hơn 0 thì true()"
       },
       "Statements.CountOfFiringsInRound2": {
@@ -81975,7 +83874,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Statements",
         "field": "HoldsAfterRound2",
         "kind": "formula",
-        "rule": "Mỗi statement được coi là thỏa điều kiện “holds after round2” nếu kết quả của hàm IF trên kết quả của hàm OR trên is in effect và count of firings in round2 lớn hơn 0 và đúng.",
+        "rule": "Mỗi statement được coi là thỏa điều kiện “holds after round2” nếu ít nhất một trong các điều kiện sau đúng: cờ “in effect” được bật hoặc count of firings in round2 lớn hơn 0.",
         "mechanical": false,
         "refs": [
           {
@@ -81989,7 +83888,26 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "label": "count of firings in round2"
           }
         ],
-        "structure": null,
+        "structure": {
+          "kind": "priority",
+          "headline": "Mỗi statement được coi là thỏa điều kiện “holds after round2” nếu ít nhất một trong các điều kiện sau đúng:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "any",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "cờ “in effect” được bật"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "count of firings in round2 lớn hơn 0"
+                }
+              ]
+            }
+          ]
+        },
         "plain": "Nếu is in effect hoặc count of firings in round2 lớn hơn 0 thì true()"
       },
       "Statements.CountOfFiringsInRound3": {
@@ -82022,7 +83940,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Statements",
         "field": "HoldsAfterRound3",
         "kind": "formula",
-        "rule": "Mỗi statement được coi là thỏa điều kiện “holds after round3” nếu kết quả của hàm IF trên kết quả của hàm OR trên is in effect và count of firings in round3 lớn hơn 0 và đúng.",
+        "rule": "Mỗi statement được coi là thỏa điều kiện “holds after round3” nếu ít nhất một trong các điều kiện sau đúng: cờ “in effect” được bật hoặc count of firings in round3 lớn hơn 0.",
         "mechanical": false,
         "refs": [
           {
@@ -82036,7 +83954,26 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "label": "count of firings in round3"
           }
         ],
-        "structure": null,
+        "structure": {
+          "kind": "priority",
+          "headline": "Mỗi statement được coi là thỏa điều kiện “holds after round3” nếu ít nhất một trong các điều kiện sau đúng:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "any",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "cờ “in effect” được bật"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "count of firings in round3 lớn hơn 0"
+                }
+              ]
+            }
+          ]
+        },
         "plain": "Nếu is in effect hoặc count of firings in round3 lớn hơn 0 thì true()"
       },
       "Statements.CountOfFiringsInRound4": {
@@ -82069,7 +84006,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Statements",
         "field": "HoldsAfterRound4",
         "kind": "formula",
-        "rule": "Mỗi statement được coi là thỏa điều kiện “holds after round4” nếu kết quả của hàm IF trên kết quả của hàm OR trên is in effect và count of firings in round4 lớn hơn 0 và đúng.",
+        "rule": "Mỗi statement được coi là thỏa điều kiện “holds after round4” nếu ít nhất một trong các điều kiện sau đúng: cờ “in effect” được bật hoặc count of firings in round4 lớn hơn 0.",
         "mechanical": false,
         "refs": [
           {
@@ -82083,7 +84020,26 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "label": "count of firings in round4"
           }
         ],
-        "structure": null,
+        "structure": {
+          "kind": "priority",
+          "headline": "Mỗi statement được coi là thỏa điều kiện “holds after round4” nếu ít nhất một trong các điều kiện sau đúng:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "any",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "cờ “in effect” được bật"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "count of firings in round4 lớn hơn 0"
+                }
+              ]
+            }
+          ]
+        },
         "plain": "Nếu is in effect hoặc count of firings in round4 lớn hơn 0 thì true()"
       },
       "Statements.CountOfFiringsInRound5": {
@@ -82116,7 +84072,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Statements",
         "field": "HoldsAfterRound5",
         "kind": "formula",
-        "rule": "Mỗi statement được coi là thỏa điều kiện “holds after round5” nếu kết quả của hàm IF trên kết quả của hàm OR trên is in effect và count of firings in round5 lớn hơn 0 và đúng.",
+        "rule": "Mỗi statement được coi là thỏa điều kiện “holds after round5” nếu ít nhất một trong các điều kiện sau đúng: cờ “in effect” được bật hoặc count of firings in round5 lớn hơn 0.",
         "mechanical": false,
         "refs": [
           {
@@ -82130,7 +84086,26 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "label": "count of firings in round5"
           }
         ],
-        "structure": null,
+        "structure": {
+          "kind": "priority",
+          "headline": "Mỗi statement được coi là thỏa điều kiện “holds after round5” nếu ít nhất một trong các điều kiện sau đúng:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "any",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "cờ “in effect” được bật"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "count of firings in round5 lớn hơn 0"
+                }
+              ]
+            }
+          ]
+        },
         "plain": "Nếu is in effect hoặc count of firings in round5 lớn hơn 0 thì true()"
       },
       "Statements.CountOfFiringsInRound6": {
@@ -82163,7 +84138,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Statements",
         "field": "Holds",
         "kind": "formula",
-        "rule": "Mỗi statement được đánh dấu là “holds” nếu kết quả của hàm IF trên kết quả của hàm OR trên is in effect và count of firings in round6 lớn hơn 0 và đúng.",
+        "rule": "Mỗi statement được đánh dấu là “holds” nếu ít nhất một trong các điều kiện sau đúng: cờ “in effect” được bật hoặc count of firings in round6 lớn hơn 0.",
         "mechanical": false,
         "refs": [
           {
@@ -82177,14 +84152,33 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "label": "count of firings in round6"
           }
         ],
-        "structure": null,
+        "structure": {
+          "kind": "priority",
+          "headline": "Mỗi statement được đánh dấu là “holds” nếu ít nhất một trong các điều kiện sau đúng:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "any",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "cờ “in effect” được bật"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "count of firings in round6 lớn hơn 0"
+                }
+              ]
+            }
+          ]
+        },
         "plain": "Nếu is in effect hoặc count of firings in round6 lớn hơn 0 thì true()"
       },
       "Statements.IsConclusion": {
         "table": "Statements",
         "field": "IsConclusion",
         "kind": "formula",
-        "rule": "Mỗi statement được coi là “conclusion” nếu kết quả của hàm IF trên kết quả của hàm AND trên holds và cờ “in effect” không được bật và đúng.",
+        "rule": "Mỗi statement được coi là “conclusion” nếu tất cả các điều kiện sau đều đúng: cờ “holds” được bật và cờ “in effect” không được bật.",
         "mechanical": false,
         "refs": [
           {
@@ -82198,7 +84192,26 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "label": "is in effect"
           }
         ],
-        "structure": null,
+        "structure": {
+          "kind": "priority",
+          "headline": "Mỗi statement được coi là “conclusion” nếu tất cả các điều kiện sau đều đúng:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "cờ “holds” được bật"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "cờ “in effect” không được bật"
+                }
+              ]
+            }
+          ]
+        },
         "plain": "Nếu holds và không phải is in effect thì true()"
       },
       "Statements.HoldsUnit": {
@@ -87479,7 +89492,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Statements",
         "field": "HoldsAfterRound1",
         "kind": "formula",
-        "rule": "当is in effect且count of firings in round1大于0的OR且真的IF时,statement被视为满足“After Round1”。",
+        "rule": "当以下至少一项成立:标志“in effect”已设置或count of firings in round1大于0时,statement被视为满足“After Round1”。",
         "mechanical": false,
         "refs": [
           {
@@ -87493,7 +89506,26 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "label": "count of firings in round1"
           }
         ],
-        "structure": null,
+        "structure": {
+          "kind": "priority",
+          "headline": "当以下任一成立时,statement被视为满足“After Round1”:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "any",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "标志“in effect”已设置"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "count of firings in round1大于0"
+                }
+              ]
+            }
+          ]
+        },
         "plain": "若is in effect或count of firings in round1大于0,则true()"
       },
       "Statements.CountOfFiringsInRound2": {
@@ -87526,7 +89558,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Statements",
         "field": "HoldsAfterRound2",
         "kind": "formula",
-        "rule": "当is in effect且count of firings in round2大于0的OR且真的IF时,statement被视为满足“After Round2”。",
+        "rule": "当以下至少一项成立:标志“in effect”已设置或count of firings in round2大于0时,statement被视为满足“After Round2”。",
         "mechanical": false,
         "refs": [
           {
@@ -87540,7 +89572,26 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "label": "count of firings in round2"
           }
         ],
-        "structure": null,
+        "structure": {
+          "kind": "priority",
+          "headline": "当以下任一成立时,statement被视为满足“After Round2”:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "any",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "标志“in effect”已设置"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "count of firings in round2大于0"
+                }
+              ]
+            }
+          ]
+        },
         "plain": "若is in effect或count of firings in round2大于0,则true()"
       },
       "Statements.CountOfFiringsInRound3": {
@@ -87573,7 +89624,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Statements",
         "field": "HoldsAfterRound3",
         "kind": "formula",
-        "rule": "当is in effect且count of firings in round3大于0的OR且真的IF时,statement被视为满足“After Round3”。",
+        "rule": "当以下至少一项成立:标志“in effect”已设置或count of firings in round3大于0时,statement被视为满足“After Round3”。",
         "mechanical": false,
         "refs": [
           {
@@ -87587,7 +89638,26 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "label": "count of firings in round3"
           }
         ],
-        "structure": null,
+        "structure": {
+          "kind": "priority",
+          "headline": "当以下任一成立时,statement被视为满足“After Round3”:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "any",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "标志“in effect”已设置"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "count of firings in round3大于0"
+                }
+              ]
+            }
+          ]
+        },
         "plain": "若is in effect或count of firings in round3大于0,则true()"
       },
       "Statements.CountOfFiringsInRound4": {
@@ -87620,7 +89690,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Statements",
         "field": "HoldsAfterRound4",
         "kind": "formula",
-        "rule": "当is in effect且count of firings in round4大于0的OR且真的IF时,statement被视为满足“After Round4”。",
+        "rule": "当以下至少一项成立:标志“in effect”已设置或count of firings in round4大于0时,statement被视为满足“After Round4”。",
         "mechanical": false,
         "refs": [
           {
@@ -87634,7 +89704,26 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "label": "count of firings in round4"
           }
         ],
-        "structure": null,
+        "structure": {
+          "kind": "priority",
+          "headline": "当以下任一成立时,statement被视为满足“After Round4”:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "any",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "标志“in effect”已设置"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "count of firings in round4大于0"
+                }
+              ]
+            }
+          ]
+        },
         "plain": "若is in effect或count of firings in round4大于0,则true()"
       },
       "Statements.CountOfFiringsInRound5": {
@@ -87667,7 +89756,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Statements",
         "field": "HoldsAfterRound5",
         "kind": "formula",
-        "rule": "当is in effect且count of firings in round5大于0的OR且真的IF时,statement被视为满足“After Round5”。",
+        "rule": "当以下至少一项成立:标志“in effect”已设置或count of firings in round5大于0时,statement被视为满足“After Round5”。",
         "mechanical": false,
         "refs": [
           {
@@ -87681,7 +89770,26 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "label": "count of firings in round5"
           }
         ],
-        "structure": null,
+        "structure": {
+          "kind": "priority",
+          "headline": "当以下任一成立时,statement被视为满足“After Round5”:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "any",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "标志“in effect”已设置"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "count of firings in round5大于0"
+                }
+              ]
+            }
+          ]
+        },
         "plain": "若is in effect或count of firings in round5大于0,则true()"
       },
       "Statements.CountOfFiringsInRound6": {
@@ -87714,7 +89822,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Statements",
         "field": "Holds",
         "kind": "formula",
-        "rule": "当is in effect且count of firings in round6大于0的OR且真的IF时,statement被视为满足“”。",
+        "rule": "当以下至少一项成立:标志“in effect”已设置或count of firings in round6大于0时,statement被视为满足“”。",
         "mechanical": false,
         "refs": [
           {
@@ -87728,14 +89836,33 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "label": "count of firings in round6"
           }
         ],
-        "structure": null,
+        "structure": {
+          "kind": "priority",
+          "headline": "当以下任一成立时,statement被视为满足“”:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "any",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "标志“in effect”已设置"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "count of firings in round6大于0"
+                }
+              ]
+            }
+          ]
+        },
         "plain": "若is in effect或count of firings in round6大于0,则true()"
       },
       "Statements.IsConclusion": {
         "table": "Statements",
         "field": "IsConclusion",
         "kind": "formula",
-        "rule": "当holds且标志“in effect”未设置的AND且真的IF时,statement被视为“Conclusion”。",
+        "rule": "当以下全部成立:标志“holds”已设置且标志“in effect”未设置时,statement被视为“Conclusion”。",
         "mechanical": false,
         "refs": [
           {
@@ -87749,7 +89876,26 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "label": "is in effect"
           }
         ],
-        "structure": null,
+        "structure": {
+          "kind": "priority",
+          "headline": "当以下全部成立时,statement被视为“Conclusion”:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "标志“holds”已设置"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "标志“in effect”未设置"
+                }
+              ]
+            }
+          ]
+        },
         "plain": "若holds且并非is in effect,则true()"
       },
       "Statements.HoldsUnit": {
@@ -91216,4 +93362,4 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "ERBDiscountTiers": "ERB discount tier"
     }
   }
-}, stamp: "c10a4c98b10ea17b" };
+}, stamp: "264a73b7b842c035" };

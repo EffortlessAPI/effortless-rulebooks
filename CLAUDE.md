@@ -84,6 +84,37 @@ own Python, not copies:** each loads `orchestration/rulebook-to-ontology/runtime
 `rulebooktoontologyruntime` writes (`-p runtime=true`). Change the tool, publish it, build; never edit the runtime.
 The South Park app's `app/platform/` carries the same runtime (`testing/app/platform-copies.test.mjs`).
 
+## Any rulebook as LinkML: `rulebook-to-linkml` and `linkml-to-rulebook` (2026-12-06)
+
+Two catalog tools (Versioned-Stable-SSoTme-Tools, beside the ontology pair) own the LinkML mapping, and they are one
+mapping with two names (`linkml_form.py` in `rulebook-to-linkml`; the other forwards with `-p direction=to-rulebook`).
+Rulebook in, two files out: `<stem>.linkml.yaml` (a class per table, an attribute per field, the first field the
+`identifier`, a link a `range`, `nullable: false` on a stored field `required`) and `<stem>.data.json` (the rows, an
+instance of the schema that `linkml-validate` checks; `-p data=none` leaves it out). The rulebook comes back the same
+file, byte for byte, and the tool refuses to write a schema that would not give its rulebook back.
+
+- **A formula is carried, never translated.** LinkML has no lookup across classes and no aggregation, and its
+  `equals_expression` reads only the object's own slots. A derived field is an attribute with `erb:formula` and
+  `erb:fieldType` (the `erb:` prefix `rulebook-to-ontology` writes in OWL), and its "never blank" is `erb:nullable`:
+  rows are never required to state a computed value. Never add a partial translation to LinkML's expressions: that
+  would be an engine nothing grades.
+- **LinkML's validator is a closed-world check of a rulebook's rows against its own schema.** On 2026-12-07 every
+  rulebook of this repo (44) and of the tools' conformance corpus (27) came back from LinkML byte for byte and its
+  schema was accepted by LinkML's metamodel; the validator accepted the rows of 30 of the 44 (the three South Park
+  ones among them) and of 18 of the 27. What it found in the others: rows with keys no field declares (PKO's 24); a missing value where a stored field is
+  `nullable: false`; computed numbers baked into the rows as text (7,163 cells of the root rulebook, the
+  `ConsistencyFindings` counts first); and a bare date in a `datetime` field (star-trek's air dates: LinkML's
+  `datetime` is RFC 3339, stricter than the engines, which read a bare date as midnight UTC). The tool writes the
+  rows as they are, so none of it is hidden. Never loosen the tool to make a rulebook pass.
+- **LinkML in** is LinkML's own reading (`SchemaView`: imports, `is_a`, mixins, `slot_usage`) laid out as its own
+  relational mapping: a table per class with inherited slots, a table per enum and per multi-valued slot, and
+  everything the schema says kept key by key in `ERBLinkMLFacts`, so the same schema document is written back and a
+  change made in the tables is laid over it. LinkML data and a rulebook together (`-i data.json,rulebook.json`) lays
+  the data into that rulebook in place of its rows.
+- A project that wants the schema as a build output names the step `rulebooktolinkml` (South Park's `linkml/`). The
+  harness grades it as nothing. The South Park app's Excel and LinkML routes are one loop over its forms
+  (`FORMS` in its `app/server.js`).
+
 ## The ontology form: any rulebook in the South Park model, and back (2026-11-26)
 
 `oss-rulebook-to-ontology-rulebook` writes any rulebook in the ontology form of `rulebook-examples/talismans-southpark-ontology`
@@ -211,6 +242,18 @@ Every rulebook compiles to `vw_<entity>` views whose columns are exactly the ent
 # Every process names its project explicitly
 
 There is no repo-wide "active project" scratchpad. The user's message names the project (a slug, a URL, a pasted table); if absent, ask. CLI work (`orchestration/orchestrate.sh` and everything it shells out to) sets `ERB_DOMAIN=<slug>`; the React explorer carries `?domain=`.
+
+# The F of SDLAF is a side-effect-free function (2026-12-06)
+
+When this repo names the five primitives it says **Schema, Data, Lookups, Aggregations and side-effect-free Functions**.
+The conjecture asks only that F be a well-defined function with no side effects, and it has no one official name: it is
+a *formula* in Excel, a *calculated field* in Airtable and in a rulebook (whose key is `formula`), a *lambda* in AWS or in
+mathematics. Owner, 2026-12-06: those are the host's words for the same thing, like Deutschland and Germany, and a decade
+of CMCC writing uses them interchangeably, so the wider corpus is not to be "aligned". In this repo's documentation, state
+the conjecture with "side-effect-free function" and use the host's word when speaking of the host ("the formula in that
+cell", "a calculated field"). The word is not "function" alone: that reads as "any code in a functional language", and F
+is a field of the model, never a program beside it. Rulebook rows and generated files still say what they said before
+this date (the SDLAF town's description says "Formulas"); they change with their rulebook, at its next edit and build.
 
 # Formula dialect — traps the transpiler will not report
 

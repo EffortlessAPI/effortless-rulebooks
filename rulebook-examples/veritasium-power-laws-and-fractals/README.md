@@ -274,7 +274,7 @@ Those formulas are the **source of truth** for every platform.
 
 ### 5.2 CMCC: raw → lookup → calculated → aggregated
 
-This “raw / lookup / calculated / aggregated” shape is the same five-primitive decomposition CMCC points at (Schema, Data, Lookups, Aggregations, Formulas)—we’re using it here purely as a practical organizing principle.
+This “raw / lookup / calculated / aggregated” shape is the same five-primitive decomposition CMCC points at (Schema, Data, Lookups, Aggregations, side-effect-free Functions)—we’re using it here purely as a practical organizing principle.
 
 Because each field has a type, you get a clean pipeline:
 

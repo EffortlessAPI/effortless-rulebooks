@@ -65,6 +65,9 @@ svg#graph { margin-top: 6px; max-height: 640px; }
 svg.lighting .edge:not(.lit) { opacity: 0.14; }
 svg.lighting .node:not(.lit) { opacity: 0.4; }
 svg.lighting .edge.lit path:not(.hit) { stroke-width: 3; }
+/* a rule hovered: what it concluded stands out on the cards and in What follows, everything else it did not conclude steps back */
+body.rule-lighting .chip.concluded:not(.rule-lit), body.rule-lighting #inferences li:not(.rule-lit) { opacity: 0.3; }
+.chip.rule-lit, #inferences li.rule-lit { box-shadow: 0 0 0 2px var(--fx), 0 0 12px color-mix(in srgb, var(--fx) 45%, transparent); }
 .edge.con.fresh { animation: arrive 0.9s ease-out; }
 @keyframes arrive { 0% { opacity: 0; } 35% { opacity: 1; filter: drop-shadow(0 0 5px var(--fx)); } 100% { filter: none; } }
 @media (prefers-reduced-motion: reduce) { .edge.con.fresh { animation: none; } }
@@ -110,20 +113,22 @@ ul.rules li { display: block; }
 .avatar img.cropped { inset: auto; height: auto; object-fit: fill; }
 .avatar.nopic { display: inline-grid; place-items: center; background: var(--fx-soft); color: var(--ink); font-family: var(--display); font-weight: 700; font-size: 1.5rem; }
 .avatar.mid { width: 34px; height: 34px; border-width: 1.5px; font-size: 0.9rem; }
-.avatar.mini { width: 20px; height: 20px; border-width: 1px; font-size: 0.62rem; margin-left: -5px; }
+.avatar.mini { width: 16px; height: 16px; border-width: 1px; font-size: 0.62rem; margin-left: -5px; }
 
 /* ---- the people: a profile each */
 .adder { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 12px; }
 .adder input[type="text"] { width: 16em; }
 .adder select, .adder input[type="number"] { width: auto; padding: 4px 8px; font: inherit; font-size: 0.88rem; border-radius: 10px; border: 1px solid var(--line); background: var(--snow); color: var(--ink); }
 .adder input[type="number"] { width: 6em; }
-.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); gap: 10px; align-items: start; }
-.person { display: flex; flex-direction: column; gap: 5px; padding: 8px 10px; scroll-margin: 14px; transition: box-shadow 0.2s, border-color 0.2s; }
+.cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; align-items: start; }
+@media (max-width: 1000px) { .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 640px) { .cards { grid-template-columns: minmax(0, 1fr); } }
+.person { display: flex; flex-direction: column; gap: 5px; padding: 0 10px 8px; overflow: hidden; scroll-margin: 14px; transition: box-shadow 0.2s, border-color 0.2s; }
 .person.clash { border-color: var(--alarm); }
 .person.sel, .linkrow.sel { border-color: var(--fx); box-shadow: 0 0 0 3px color-mix(in srgb, var(--fx) 32%, transparent); }
 .person .alarm { margin: 0; font-size: 0.88rem; }
-.person-top { display: flex; gap: 9px; align-items: center; }
-.person .avatar { width: 40px; height: 40px; border-width: 1.5px; font-size: 1rem; }
+.person-top { display: flex; gap: 9px; align-items: center; margin: 0 -10px; padding: 6px 10px; background: var(--fx-soft); border-bottom: 2px solid var(--fx); }
+.person-top .avatar { width: 40px; height: 40px; border-width: 1.5px; font-size: 1rem; }
 button.face { flex: none; padding: 0; border: 0; border-radius: 50%; background: none; line-height: 0; }
 button.face[aria-pressed="true"] .avatar { border-color: var(--fx); box-shadow: 0 0 0 3px color-mix(in srgb, var(--fx) 35%, transparent); }
 .who { min-width: 0; flex: 1; }
@@ -131,7 +136,7 @@ button.face[aria-pressed="true"] .avatar { border-color: var(--fx); box-shadow: 
 .who input.name:hover, .who input.name:focus { border-color: var(--line); background: var(--snow); }
 .classes { display: flex; flex-wrap: wrap; align-items: center; gap: 3px 5px; margin-top: 1px; }
 .wording { color: var(--quiet); font-size: 0.86rem; }
-.chip { display: inline-flex; align-items: center; gap: 5px; border: 1px solid var(--line); border-radius: 999px; padding: 1px 10px; font-size: 0.82rem; background: var(--panel); color: var(--ink); }
+.chip { display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--line); border-radius: 999px; padding: 0 7px; font-size: 0.8rem; line-height: 1.35; background: var(--panel); color: var(--ink); }
 .chip small { font-size: 0.68rem; font-weight: 600; letter-spacing: 0.03em; text-transform: uppercase; color: var(--quiet); }
 /* a chip's mark (STATED, CONCLUDED, DEFINED) is set apart from its name by a rule, so "Person | CONCLUDED" never reads as one word (the teaser's frame review, 2026-12-04) */
 .chip > small { margin-left: 2px; padding-left: 7px; border-left: 1px solid color-mix(in srgb, currentColor 40%, transparent); }
@@ -150,8 +155,8 @@ button.chip { cursor: pointer; font-weight: 600; }
 .group { border-top: 1px solid var(--line); padding-top: 3px; }
 .group h4 { margin: 0; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase; color: var(--quiet); }
 .facts { list-style: none; margin: 0; padding: 0; font-size: 0.9rem; }
-.facts li { display: flex; flex-wrap: wrap; gap: 3px 5px; align-items: center; padding: 1px 0; }
-.facts .wording { min-width: 7em; }
+.facts li { display: flex; flex-wrap: wrap; gap: 2px 4px; align-items: center; padding: 0; }
+.facts .wording { font-size: 0.8rem; }
 .facts input[type="text"] { width: 5.5em; padding: 2px 8px; font-size: 0.88rem; }
 .person-more { border-top: 1px solid var(--line); padding-top: 3px; }
 .person-more > summary { cursor: pointer; list-style: none; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase; color: var(--quiet); }

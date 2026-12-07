@@ -19,8 +19,8 @@
     dcterms:title "Talisman's South Park ontology explainer, with a rulebook underneath" ;
     dcterms:description "Generated from a rulebook in the ontology form by the Effortless tool rulebook-to-ontology: every class, property, axiom and fact here is a row of that rulebook. The rulebook is a rebuild of https://southpark-ontology-explainer.jessica-tali-7056.chatgpt.site/, the work of Jessica Talisman, Intentional Arrangement: this file was written from the rebuild and is not the author's own." ;
     dcterms:source <https://southpark-ontology-explainer.jessica-tali-7056.chatgpt.site/>, <https://jessicatalisman.substack.com/p/what-is-an-ontology> ;
-    owl:versionIRI <https://effortlessapi.github.io/effortless-rulebooks/ns/southpark/version/934012a6fff820ae> ;
-    owl:versionInfo "934012a6fff820ae" .
+    owl:versionIRI <https://effortlessapi.github.io/effortless-rulebooks/ns/southpark/version/18435b9065009551> ;
+    owl:versionInfo "18435b9065009551" .
 
 dcterms:title a owl:AnnotationProperty .
 dcterms:description a owl:AnnotationProperty .
@@ -35,6 +35,10 @@ explainer:Person a owl:Class ;
 explainer:School a owl:Class ;
     rdfs:label "School" ;
     rdfs:subClassOf schema:School .
+
+southpark:Student a owl:Class ;
+    rdfs:label "Student" ;
+    rdfs:subClassOf explainer:Person .
 
 # Properties
 
@@ -59,7 +63,7 @@ southpark:isFriendOf a owl:ObjectProperty, owl:SymmetricProperty ;
 
 explainer:attends a owl:ObjectProperty ;
     rdfs:label "attends" ;
-    rdfs:domain explainer:Person ;
+    rdfs:domain southpark:Student ;
     rdfs:range explainer:School .
 
 southpark:hasAge a owl:DatatypeProperty ;
@@ -69,12 +73,12 @@ southpark:hasAge a owl:DatatypeProperty ;
 
 explainer:hasGradeLevel a owl:DatatypeProperty ;
     rdfs:label "has grade level" ;
-    rdfs:domain explainer:Person ;
+    rdfs:domain southpark:Student ;
     rdfs:range xsd:integer .
 
 explainer:hasRole a owl:DatatypeProperty ;
     rdfs:label "has role" ;
-    rdfs:domain explainer:Person ;
+    rdfs:domain southpark:Student ;
     rdfs:range xsd:string .
 
 southpark:isGrandparentOf a owl:ObjectProperty ;
@@ -110,10 +114,6 @@ southpark:Randy a owl:NamedIndividual ;
     southpark:isParentOf explainer:Stan, southpark:Shelly ;
     southpark:isSpouseOf southpark:Sharon .
 
-southpark:Sharon a owl:NamedIndividual ;
-    rdfs:label "Sharon" ;
-    rdfs:seeAlso <https://southpark.fandom.com/wiki/Sharon_Marsh> .
-
 explainer:Stan a owl:NamedIndividual, explainer:Person ;
     rdfs:label "Stan" ;
     rdfs:seeAlso <https://southpark.fandom.com/wiki/Stan_Marsh> ;
@@ -122,6 +122,10 @@ explainer:Stan a owl:NamedIndividual, explainer:Person ;
     southpark:hasAge "10"^^xsd:integer ;
     explainer:hasGradeLevel "4"^^xsd:integer ;
     explainer:hasRole "Student"^^xsd:string .
+
+southpark:Sharon a owl:NamedIndividual ;
+    rdfs:label "Sharon" ;
+    rdfs:seeAlso <https://southpark.fandom.com/wiki/Sharon_Marsh> .
 
 southpark:Shelly a owl:NamedIndividual ;
     rdfs:label "Shelly" ;
