@@ -293,10 +293,22 @@ app.get('/api/admin/jobs/:kind', route(async (req) => {
   return view;
 }));
 
+// The `effortless` command the jobs run. The app carries its own (the @effortlessapi/cli package in app/package.json,
+// so a published stage has it too: it needs no login, and fetches the catalog's tools when it first runs). A
+// machine's own is used when it is on the PATH; otherwise the app's is added after the PATH, and so is the folder of
+// the node running this app (the preview starts the app with a trimmed PATH that has neither).
+const cliEnv = () => {
+  const folders = String(process.env.PATH || '').split(path.delimiter).filter(Boolean);
+  if (folders.some((f) => fs.existsSync(path.join(f, 'effortless')))) return process.env;
+  const own = [path.join(path.dirname(fileURLToPath(import.meta.url)), 'node_modules', '.bin')];
+  try { own.push(path.dirname(fs.realpathSync(process.execPath))); } catch { /* no node of its own */ }
+  const found = own.filter((f) => fs.existsSync(path.join(f, 'effortless')));
+  return found.length ? { ...process.env, PATH: [...folders, ...found].join(path.delimiter) } : process.env;
+};
 function spawnLogged(cmd, args, cwd, logStream) {
   return new Promise((resolve) => {
     logStream.write(`\n$ ${cmd} ${args.join(' ')}   (in ${cwd})\n`);
-    const child = spawn(cmd, args, { cwd, stdio: ['ignore', 'pipe', 'pipe'] });
+    const child = spawn(cmd, args, { cwd, env: cliEnv(), stdio: ['ignore', 'pipe', 'pipe'] });
     child.stdout.pipe(logStream, { end: false });
     child.stderr.pipe(logStream, { end: false });
     child.on('error', (e) => { logStream.write(`${e.message}\n`); resolve(1); });
@@ -305,7 +317,7 @@ function spawnLogged(cmd, args, cwd, logStream) {
 }
 function effortless(args, cwd, timeoutMs = 420000) {
   return new Promise((resolve, reject) => {
-    const child = spawn('effortless', args, { cwd, stdio: ['ignore', 'pipe', 'pipe'] });
+    const child = spawn('effortless', args, { cwd, env: cliEnv(), stdio: ['ignore', 'pipe', 'pipe'] });
     let out = '';
     const timer = setTimeout(() => { child.kill('SIGKILL'); reject(new Error(`effortless ${args[0]} did not finish within ${timeoutMs / 1000}s`)); }, timeoutMs);
     child.stdout.on('data', (d) => { out += d; });
