@@ -208,6 +208,14 @@ project build, restart; the published site then needs a stage publish (productio
 - The "one value in every row" check (rules off and on) found 16 such fields in the ontology and 21 in the town;
   almost all are features that show only in other scenarios (contradiction, the big school, pending, facts to add).
   Do not remove a field for being constant on the seed.
+- 2026-12-07: step 3, first slice, in the tool only (commit after 8cd593db, pushed, NOT published): `ERBFields.Include`.
+  A domain model whose ERBFields has the column writes only the fields whose row says TRUE (`said.role` in
+  `domain_ontology.py`, `tests/test_include.py`). Tried on a copy of the town with its 10 rows TRUE: 851 triples ->
+  235 (250 lines), same closure. To land it: publish (his yes), add the `Include` column and TRUE on the town's 10
+  ERBFields rows, build the town and the project, run town-ontology, two-rulebooks, `testing/ontology/*`, restart the
+  app. What is left in that file to cut: 17 `prov:wasDerivedFrom` (check what tab 4's "where each came from" reads
+  before removing), the `Individuals_IsBigSchool` / `AttendsBigSchool` helper properties with their formula notes,
+  and the rows not in the current model (step 2).
 - Still open in step 1: rounds (above) and the fixed portrait crop. Steps 2 to 5 are untouched.
 
 ## Things to know before starting
