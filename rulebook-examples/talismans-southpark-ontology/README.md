@@ -308,6 +308,7 @@ version in [`app/public/rulespeak/`](app/public/rulespeak/)), then the reasoner 
 | Admin | Every table of the rulebook as an editable grid: rules, properties and their wiring, wording, layouts, buttons, the cast, the engines themselves. Edits apply at once on every engine. Save keeps the rows as the next version, in the app's database. | `/admin.html` |
 | The concept form | The same ontology as ordinary tables: a table of individuals, a table per class, a table or a column per property, with each property's attributes beside it. Add a person, a class, a relationship or a column there and the page shows it. | `/concepts.html` |
 | OWL, both ways | The ontology as the OWL an ontologist opens (Turtle): classes, properties with their axioms, individuals, the facts in effect, and the links to schema.org, FOAF and RELATIONSHIP. **Download as OWL** writes it from the rows as they are; **Import OWL** takes a Turtle file in as unsaved changes, and refuses by name what the model cannot hold. | More, in the header; [`ontology/`](ontology/effortless-rulebook.ttl); the [namespace](https://effortlessapi.github.io/effortless-rulebooks/ns/southpark) |
+| LinkML, both ways | The rulebook as a [LinkML](https://linkml.io) schema: a class per table, an attribute per field, a link as a range, and each lookup, aggregation and formula carried exactly as the rulebook writes it (`erb:formula`), since LinkML has no word for them. **LinkML schema** and **LinkML data** download the two files from the rows as they are (the data is an instance of the schema that LinkML's own validator accepts); **Import LinkML data** reads a data file back as unsaved changes. Each form has its own: the ontology form, the concept form (a class per class of the ontology), and the model. | More, in the header; [`linkml/`](linkml/effortless-rulebook.linkml.yaml); the catalog's `rulebook-to-linkml` and `linkml-to-rulebook` |
 | Ask HermiT | The exported OWL, with the axioms of the rules that are switched on, read by the HermiT reasoner; what it entails is held against what the page concludes, fact for fact. | "Ask HermiT", beside Compare |
 | Excel | Export the current rows as a workbook with every rule as a live formula (about 30 s). Edit it in Excel and import it again (about 2 s): the edits arrive as unsaved changes. The concept form and the model export and import their own workbooks the same way. | More, in the header |
 | Rulebook editor | The platform's generated editor for tables, fields and formulas, in its own container. A second one opens the concept rulebook and a third the model's. More links to the editor of the form the tab acts on and starts it when it is not running, and a Save made there comes back into the app: the rulebook file's as version 1, the concept rulebook's as the next version. | More, in the header |
@@ -317,9 +318,9 @@ The tools list itself is the rulebook's `RulebookTools` table, and the engines a
 
 **Both forms of the rulebook have the same tools.** The ontology form (things, properties,
 statements) and the concept form (the same facts as tables) each have their own explainer,
-documentation in 16 languages, Excel export and import, rulebook editor and rulebook file,
+documentation in 16 languages, Excel and LinkML export and import, rulebook editor and rulebook file,
 and both compare the engines. A tool row says which form it is about (`RulebookTools.Form`):
-the header's More lists the tools of the form the tab acts on: its Excel, the ontology as OWL, its
+the header's More lists the tools of the form the tab acts on: its Excel, the ontology as OWL, its LinkML, its
 rulebook editor, the explainer, the documentation, the file and the versions. The build makes the concept
 rulebook's documentation and explainer from the concept rulebook file, with the same two
 generators, into `concept-rulebook/rulespeak/` and `concept-rulebook/explainer/`.
@@ -615,7 +616,7 @@ the cube of the cast, once for the property chain and once for each transitive p
 | `Scenarios`, `ScenarioFactChanges`, `ScenarioRuleSettings` | 7, 6, 16 | Her seven buttons |
 | `NodeLayouts`, `LayoutSlots` | 28, 8 | Where the graph draws each node |
 | `PageTexts` | about 320 | Every string on the page and in the admin |
-| `Engines`, `RulebookTools` | 3, 25 | The engine switcher and each form's tools |
+| `Engines`, `RulebookTools` | 3, 28 | The engine switcher and each form's tools |
 
 The seed data is her page's starting state: the ten teaching facts on, every rule off. A
 value the page keeps one of per person (grade, role) is current when it was switched on

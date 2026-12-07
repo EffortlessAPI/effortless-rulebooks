@@ -884,6 +884,8 @@
       {"PageTextId": "imported-model", "Text": "The workbook was read. {rows} rows of Talisman's ontology changed to match it."},
       {"PageTextId": "import-stale", "Text": "The facts changed while the workbook was being read, so it was not loaded. Import it again."},
       {"PageTextId": "import-schema", "Text": "The workbook also changes the model itself ({count} fields or formulas). Those are not loaded here: change them in the rulebook."},
+      {"PageTextId": "imported-linkml", "Text": "The LinkML data was read. {rows} rows of Talisman's ontology changed to match it."},
+      {"PageTextId": "import-stale-linkml", "Text": "The facts changed while the LinkML data was being read, so it was not loaded. Import it again."},
       {"PageTextId": "aria-views", "Text": "Views of the town"},
       {"PageTextId": "aria-tabs", "Text": "What to show"},
       {"PageTextId": "aria-town", "Text": "The town, its graph and its rules"},

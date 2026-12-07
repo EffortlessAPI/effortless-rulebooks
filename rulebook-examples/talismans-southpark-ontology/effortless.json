@@ -57,6 +57,15 @@
     },
     {
       "IsSSoTTranspiler": false,
+      "Name": "rulebooktolinkml",
+      "RelativePath": "/linkml",
+      "CommandLine": "rulebook-to-linkml -i ../effortless-rulebook/effortless-rulebook.json -p data=none",
+      "IsDisabled": false,
+      "LastVersionUsed": "v2026.12.06.2304",
+      "Description": "The rulebook as a LinkML schema (linkml/effortless-rulebook.linkml.yaml): a class per table, an attribute per field, a range per link, each formula carried as it is written (erb:formula), under the ontology's own namespace. The schema alone: the rows are the rulebook's, and the app's More menu writes them as LinkML data on request. No conformance substrate grades it."
+    },
+    {
+      "IsSSoTTranspiler": false,
       "Name": "rulebooktopostgres",
       "RelativePath": "/postgres-bootstrap",
       "CommandLine": "rulebook-to-postgres -i ../effortless-rulebook/effortless-rulebook.json -p stage=dev -p database=erb_talismans_southpark_ontology -p memo_fields=Firings.RuleEnabled,Statements.IsInEffect,Statements.CountOfFiringsInRound1,Statements.CountOfFiringsInRound2,Statements.CountOfFiringsInRound3,Statements.CountOfFiringsInRound4,Statements.CountOfFiringsInRound5,Statements.CountOfFiringsInRound6,Statements.CountOfPendingFirings,Statements.FirstRoundOneOrderKey,Statements.FirstFiredOrderKey,Things.CountAsPlace,Things.CountOfChildren,Things.CountOfGrandchildren,Things.CountOfDescendants,Things.CountAsSubject,Things.CountAsObject,Graphs.CountOfStatedFacts,Graphs.CountOfConclusions,Graphs.CountOfViolations,Graphs.CountOfPendingConclusions,Graphs.CountOfFactsToAdd,Graphs.NextFactSortOrder,Graphs.MaxActivationSeq,Graphs.MaxListedSortOrder,Graphs.MaxSortOrder",

@@ -265,11 +265,11 @@ app.post('/api/admin/discard', route(() => write(async () => {
 })));
 
 // ------------------------------------------------------------------ jobs: the long admin actions, in the background
-// Rebuild, Excel export and Excel import take seconds to minutes. Each is a job: its POST
+// Rebuild, and each form's export and import (Excel, LinkML), take seconds to minutes. Each is a job: its POST
 // starts it and answers at once, GET /api/admin/jobs/<kind> says how it is going, and the
 // page polls that, so the page (and every other request) stays usable while it runs. One
 // job of each kind at a time; the last one's outcome stays readable until the next starts.
-const JOB_KINDS = new Set(['rebuild', 'export', 'import', 'concept-export', 'concept-import', 'model-export', 'model-import']);
+const JOB_KINDS = new Set(['rebuild', ...['', 'concept-', 'model-'].flatMap((form) => ['export', 'import', 'linkml-export', 'linkml-import'].map((job) => form + job))]);
 const jobs = {};
 function startJob(kind, run) {
   if (jobs[kind]?.running) throw new Error(`An ${kind} is already running`);
@@ -281,7 +281,7 @@ function startJob(kind, run) {
   return jobView(job);
 }
 function jobView(job) {
-  const { workbook, ...shown } = job;   // server-side paths stay here
+  const { downloads, ...shown } = job;   // server-side paths stay here
   const until = job.finishedAt ? Date.parse(job.finishedAt) : Date.now();
   return { ...shown, seconds: Math.round((until - Date.parse(job.startedAt)) / 1000) };
 }
@@ -336,27 +336,8 @@ app.post('/api/admin/jobs/rebuild', route(async () => {
   });
 }));
 
-// ------------------------------------------------------------------ Excel, both ways (the catalog's own tools)
-// Export: the live rows through rulebook-to-xlsx; when the job is done the page downloads the workbook.
-app.post('/api/admin/jobs/export', route(async () => {
-  const rulebook = liveRulebookText();
-  return startJob('export', async (job) => {
-    const dir = freshDir('xlsx-export');
-    fs.writeFileSync(path.join(dir, 'working-rulebook.json'), rulebook);
-    await effortless(['rulebook-to-xlsx', '-i', 'working-rulebook.json'], dir);
-    const made = fs.readdirSync(dir).filter((f) => f.endsWith('.xlsx'));
-    if (made.length !== 1) throw new Error(`rulebook-to-xlsx left ${made.length} workbooks in ${dir}, expected one`);
-    job.workbook = path.join(dir, made[0]);
-    return { file: `${SLUG}.xlsx`, bytes: fs.statSync(job.workbook).size };
-  });
-}));
-// The finished workbook of an export job (the ontology form's, or the concept form's).
-app.get('/api/admin/jobs/:kind/download', (req, res) => {
-  const kind = req.params.kind, job = jobs[kind];
-  if (!job || job.running || !job.ok || !job.workbook) return res.status(400).json({ error: job?.running ? 'The export is still running' : `There is no finished export: start one with POST /api/admin/jobs/${kind}` });
-  res.download(job.workbook, job.result.file);
-});
-
+// ------------------------------------------------------------------ a rulebook out to a file format, and back
+// Excel and LinkML, both ways, for each form: the routes are with the forms, further down (FORMS).
 // Tables, fields and formulas a workbook changed are reported, not applied: an import loads stored rows.
 function schemaDifferences(tables, imported) {
   const differs = [];
@@ -373,37 +354,7 @@ function schemaDifferences(tables, imported) {
   return differs;
 }
 
-// Import: the catalog's xlsx-to-rulebook syncs a workbook INTO a rulebook, so it is handed
-// the workbook and a copy of the live rulebook; what comes back is loaded as unsaved changes.
-// The tool runs outside the write queue, so edits are not held up meanwhile; if the rows
-// changed while it ran, loading its answer would undo that change, so the import refuses.
-const IMPORT_TIMEOUT_MS = Number(process.env.XLSX_IMPORT_TIMEOUT_MS || 240000);   // the tool answers this rulebook's workbook in about 2 s; a cold start adds up to a minute
-// The body is the workbook whatever its content-type, or none: a browser sends an ArrayBuffer
-// with NO content-type, and express.raw's '*/*' matches only a request that has one.
-app.post('/api/admin/jobs/import', express.raw({ type: () => true, limit: '30mb' }), route(async (req) => {
-  if (!Buffer.isBuffer(req.body) || req.body.length === 0) throw new Error('Send the workbook as the request body');
-  const workbook = req.body, rulebook = liveRulebookText(), version = ws.version;
-  return startJob('import', async () => {
-    const dir = freshDir('xlsx-import');
-    const target = path.join(dir, 'working-rulebook.json');
-    fs.writeFileSync(path.join(dir, 'upload.xlsx'), workbook);
-    fs.writeFileSync(target, rulebook);
-    await effortless(['xlsx-to-rulebook', '-i', 'upload.xlsx,working-rulebook.json'], dir, IMPORT_TIMEOUT_MS);
-    // The tool replaces the rulebook it was handed with the synced one and says what it did
-    // in xlsx-sync-summary.json (the same contract the generated rulebook editor's import uses).
-    const summaryFile = path.join(dir, 'xlsx-sync-summary.json');
-    if (!fs.existsSync(summaryFile)) throw new Error('xlsx-to-rulebook returned no xlsx-sync-summary.json: the installed tool predates workbook-into-rulebook sync');
-    const summary = JSON.parse(fs.readFileSync(summaryFile, 'utf8'));
-    const imported = readHub(target);
-    const schemaDiffers = schemaDifferences(ws.tables, imported);
-    return write(async () => {
-      if (ws.version !== version) throw new Error(explainer.text('admin-import-stale'));
-      ws.replaceAll(storedRows(imported));
-      const changes = ws.changes();
-      return { message: fill(explainer.text('admin-imported'), { rows: changes.total }), changes, schemaDiffers, summary };
-    });
-  });
-}));
+const IMPORT_TIMEOUT_MS = Number(process.env.XLSX_IMPORT_TIMEOUT_MS || 240000);   // a tool answers this rulebook in about 2 s; a cold start adds up to a minute
 
 // ------------------------------------------------------------------ the concept form: the same ontology as ordinary tables
 // The rulebook is in the ontology form (things, properties, statements). lib/concepts.mjs shows
@@ -756,40 +707,6 @@ async function takeFiles(engine) {
   }
 }
 
-// Excel, both ways, on the concept rulebook: the same catalog tools, handed the concept form.
-app.post('/api/admin/jobs/concept-export', route(async (req) => {
-  const { concepts: document } = await concepts.view(engineOf(req));
-  return startJob('concept-export', async (job) => {
-    const dir = freshDir('concept-xlsx-export');
-    fs.writeFileSync(path.join(dir, 'working-concepts.json'), JSON.stringify(document, null, 1));
-    await effortless(['rulebook-to-xlsx', '-i', 'working-concepts.json'], dir);
-    const made = fs.readdirSync(dir).filter((f) => f.endsWith('.xlsx'));
-    if (made.length !== 1) throw new Error(`rulebook-to-xlsx left ${made.length} workbooks in ${dir}, expected one`);
-    job.workbook = path.join(dir, made[0]);
-    return { file: `${SLUG}-concepts.xlsx`, bytes: fs.statSync(job.workbook).size };
-  });
-}));
-app.post('/api/admin/jobs/concept-import', express.raw({ type: () => true, limit: '30mb' }), route(async (req) => {
-  if (!Buffer.isBuffer(req.body) || req.body.length === 0) throw new Error('Send the workbook as the request body');
-  const engine = engineOf(req);
-  const workbook = req.body, { concepts: document } = await concepts.view(engine), version = ws.version;
-  return startJob('concept-import', async () => {
-    const dir = freshDir('concept-xlsx-import');
-    const target = path.join(dir, 'working-concepts.json');
-    fs.writeFileSync(path.join(dir, 'upload.xlsx'), workbook);
-    fs.writeFileSync(target, JSON.stringify(document, null, 1));
-    await effortless(['xlsx-to-rulebook', '-i', 'upload.xlsx,working-concepts.json'], dir, IMPORT_TIMEOUT_MS);
-    if (!fs.existsSync(path.join(dir, 'xlsx-sync-summary.json'))) throw new Error('xlsx-to-rulebook returned no xlsx-sync-summary.json: the installed tool predates workbook-into-rulebook sync');
-    const synced = JSON.parse(fs.readFileSync(target, 'utf8'));
-    return write(async () => {
-      if (ws.version !== version) throw new Error(explainer.text('admin-import-stale'));
-      const result = await concepts.lay(engine, synced);
-      const changes = ws.changes();
-      return { ...result, message: fill(explainer.text('admin-imported'), { rows: changes.total }), changes };
-    });
-  });
-}));
-
 // ------------------------------------------------------------------ the town: the SDLAF model of the same facts
 // The third view. Its rows are her stated facts as the SDLAF rulebook holds them (people,
 // parenthoods, marriages, enrollments), every other value is computed by the request's engine
@@ -870,42 +787,147 @@ app.post('/api/sdlaf/ontology/case', route(async (req) => {
   return { case: row, edits, ...(await townOntology.ask(townRows(), edits, townKey)) };
 }));
 
-// The model in Excel, both ways, by the same catalog tools and the same kind of job as the ontology's
-// workbook. What an imported workbook says is stated back as her facts, like any edit made on the page.
-app.post('/api/admin/jobs/model-export', route(async () => {
-  const rulebook = JSON.stringify(rulebookWithRows(model.hub, town.level().data), null, 1);
-  return startJob('model-export', async (job) => {
-    const dir = freshDir('model-xlsx-export');
-    fs.writeFileSync(path.join(dir, 'working-rulebook.json'), rulebook);
-    await effortless(['rulebook-to-xlsx', '-i', 'working-rulebook.json'], dir);
-    const made = fs.readdirSync(dir).filter((f) => f.endsWith('.xlsx'));
-    if (made.length !== 1) throw new Error(`rulebook-to-xlsx left ${made.length} workbooks in ${dir}, expected one`);
-    job.workbook = path.join(dir, made[0]);
-    return { file: `${SDLAF_SLUG}.xlsx`, bytes: fs.statSync(job.workbook).size };
-  });
-}));
-app.post('/api/admin/jobs/model-import', express.raw({ type: () => true, limit: '30mb' }), route(async (req) => {
-  if (!Buffer.isBuffer(req.body) || req.body.length === 0) throw new Error('Send the workbook as the request body');
-  const workbook = req.body, engine = engineOf(req), version = ws.version;
-  const rulebook = JSON.stringify(rulebookWithRows(model.hub, town.level().data), null, 1);
-  return startJob('model-import', async () => {
-    const dir = freshDir('model-xlsx-import');
-    const target = path.join(dir, 'working-rulebook.json');
-    fs.writeFileSync(path.join(dir, 'upload.xlsx'), workbook);
-    fs.writeFileSync(target, rulebook);
-    await effortless(['xlsx-to-rulebook', '-i', 'upload.xlsx,working-rulebook.json'], dir, IMPORT_TIMEOUT_MS);
-    const summaryFile = path.join(dir, 'xlsx-sync-summary.json');
-    if (!fs.existsSync(summaryFile)) throw new Error('xlsx-to-rulebook returned no xlsx-sync-summary.json: the installed tool predates workbook-into-rulebook sync');
-    const summary = JSON.parse(fs.readFileSync(summaryFile, 'utf8'));
-    const imported = readHub(target);
-    const schemaDiffers = schemaDifferences(model.tables, imported);
-    return write(async () => {
-      if (ws.version !== version) throw new Error(modelText('import-stale'));
-      const { wrote } = await town.lay(engine, storedRows(imported));
-      return { message: fill(modelText('imported-model'), { rows: wrote }), wrote, changes: ws.changes(), schemaDiffers, summary };
+// ------------------------------------------------------------------ each form out to a file format, and back (the catalog's own tools)
+// A form (the ontology form, the concept form, the town's model) is handed to a catalog tool as a rulebook file,
+// and a rulebook a tool writes back is taken the form's own way. One description of each form, used by every
+// format: Excel (rulebook-to-xlsx, xlsx-to-rulebook) and LinkML (rulebook-to-linkml, linkml-to-rulebook).
+//   rulebook(engine): the live rows as a rulebook, taken when the job is asked for (not when it gets round to it).
+//   take(engine, file, version, words, more): the rulebook a tool wrote, loaded as unsaved changes. The tool runs
+//   outside the write queue, so edits are not held up meanwhile; if the rows changed while it ran, loading its
+//   answer would undo that change, so the import refuses. Tables, fields and formulas a file changed are
+//   reported, not applied: an import loads stored rows.
+const FORMS = {
+  ontology: {
+    jobs: '', working: 'working-rulebook.json', name: () => SLUG, engine: () => null,
+    rulebook: async () => liveRulebookText(),
+    take(engine, file, version, words, more) {
+      const imported = readHub(file);
+      const schemaDiffers = schemaDifferences(ws.tables, imported);
+      return write(async () => {
+        if (ws.version !== version) throw new Error(explainer.text(words.stale));
+        ws.replaceAll(storedRows(imported));
+        const changes = ws.changes();
+        return { message: fill(explainer.text(words.imported), { rows: changes.total }), changes, schemaDiffers, ...more };
+      });
+    },
+  },
+  // The concept rulebook: an edit made in the file comes back as the matching change of the ontology's rows.
+  concept: {
+    jobs: 'concept-', working: 'working-concepts.json', name: () => `${SLUG}-concepts`, engine: (req) => engineOf(req),
+    rulebook: async (engine) => JSON.stringify((await concepts.view(engine)).concepts, null, 1),
+    take(engine, file, version, words) {
+      const synced = JSON.parse(fs.readFileSync(file, 'utf8'));
+      return write(async () => {
+        if (ws.version !== version) throw new Error(explainer.text(words.stale));
+        const result = await concepts.lay(engine, synced);
+        const changes = ws.changes();
+        return { ...result, message: fill(explainer.text(words.imported), { rows: changes.total }), changes };
+      });
+    },
+  },
+  // The town's model: what a file says is stated back as her facts, like any edit made on its page.
+  model: {
+    jobs: 'model-', working: 'working-rulebook.json', name: () => SDLAF_SLUG, engine: (req) => engineOf(req),
+    rulebook: async () => JSON.stringify(rulebookWithRows(model.hub, town.level().data), null, 1),
+    take(engine, file, version, words, more) {
+      const imported = readHub(file);
+      const schemaDiffers = schemaDifferences(model.tables, imported);
+      return write(async () => {
+        if (ws.version !== version) throw new Error(modelText(words.modelStale));
+        const { wrote } = await town.lay(engine, storedRows(imported));
+        return { message: fill(modelText(words.modelImported), { rows: wrote }), wrote, changes: ws.changes(), schemaDiffers, ...more };
+      });
+    },
+  },
+};
+// What an import says when it is done, or refused because the rows moved on: the ontology's PageTexts for the
+// ontology and concept forms, the model's own for the model.
+const WORDS = {
+  xlsx: { imported: 'admin-imported', stale: 'admin-import-stale', modelImported: 'imported-model', modelStale: 'import-stale' },
+  linkml: { imported: 'linkml-imported', stale: 'linkml-import-stale', modelImported: 'imported-linkml', modelStale: 'import-stale-linkml' },
+};
+for (const form of Object.values(FORMS)) {
+  const kind = (name) => `${form.jobs}${name}`;
+
+  // Excel out: the live rows through rulebook-to-xlsx; when the job is done the page downloads the workbook.
+  app.post(`/api/admin/jobs/${kind('export')}`, route(async (req) => {
+    const rulebook = await form.rulebook(form.engine(req));
+    return startJob(kind('export'), async (job) => {
+      const dir = freshDir(kind('xlsx-export'));
+      fs.writeFileSync(path.join(dir, form.working), rulebook);
+      await effortless(['rulebook-to-xlsx', '-i', form.working], dir);
+      const made = fs.readdirSync(dir).filter((f) => f.endsWith('.xlsx'));
+      if (made.length !== 1) throw new Error(`rulebook-to-xlsx left ${made.length} workbooks in ${dir}, expected one`);
+      const file = `${form.name()}.xlsx`;
+      job.downloads = { workbook: { path: path.join(dir, made[0]), name: file } };
+      return { file, bytes: fs.statSync(job.downloads.workbook.path).size };
     });
-  });
-}));
+  }));
+  // Excel in: the catalog's xlsx-to-rulebook syncs a workbook INTO a rulebook, so it is handed the workbook and a
+  // copy of the live rulebook. The body is the workbook whatever its content-type, or none: a browser sends an
+  // ArrayBuffer with NO content-type, and express.raw's '*/*' matches only a request that has one.
+  app.post(`/api/admin/jobs/${kind('import')}`, express.raw({ type: () => true, limit: '30mb' }), route(async (req) => {
+    if (!Buffer.isBuffer(req.body) || req.body.length === 0) throw new Error('Send the workbook as the request body');
+    const engine = form.engine(req);
+    const version = ws.version;     // before the rows are read: a change that lands meanwhile makes the import stale
+    const workbook = req.body, rulebook = await form.rulebook(engine);
+    return startJob(kind('import'), async () => {
+      const dir = freshDir(kind('xlsx-import'));
+      const target = path.join(dir, form.working);
+      fs.writeFileSync(path.join(dir, 'upload.xlsx'), workbook);
+      fs.writeFileSync(target, rulebook);
+      await effortless(['xlsx-to-rulebook', '-i', `upload.xlsx,${form.working}`], dir, IMPORT_TIMEOUT_MS);
+      // The tool replaces the rulebook it was handed with the synced one and says what it did
+      // in xlsx-sync-summary.json (the same contract the generated rulebook editor's import uses).
+      const summaryFile = path.join(dir, 'xlsx-sync-summary.json');
+      if (!fs.existsSync(summaryFile)) throw new Error('xlsx-to-rulebook returned no xlsx-sync-summary.json: the installed tool predates workbook-into-rulebook sync');
+      const summary = JSON.parse(fs.readFileSync(summaryFile, 'utf8'));
+      return form.take(engine, target, version, WORDS.xlsx, { summary });
+    });
+  }));
+
+  // LinkML out: the form's rulebook as a LinkML schema (a class per table, each formula carried as it is written),
+  // and its rows as LinkML data of that schema. The page downloads whichever of the two it asked for.
+  app.post(`/api/admin/jobs/${kind('linkml-export')}`, route(async (req) => {
+    const rulebook = await form.rulebook(form.engine(req));
+    return startJob(kind('linkml-export'), async (job) => {
+      const dir = freshDir(kind('linkml-export'));
+      fs.writeFileSync(path.join(dir, form.working), rulebook);
+      await effortless(['rulebook-to-linkml', '-i', form.working], dir);
+      const stem = form.working.replace(/\.json$/, '');
+      job.downloads = {
+        schema: { path: path.join(dir, `${stem}.linkml.yaml`), name: `${form.name()}.linkml.yaml` },
+        data: { path: path.join(dir, `${stem}.data.json`), name: `${form.name()}.data.json` },
+      };
+      for (const made of Object.values(job.downloads)) if (!fs.existsSync(made.path)) throw new Error(`rulebook-to-linkml did not write ${path.basename(made.path)} in ${dir}`);
+      return { files: { schema: job.downloads.schema.name, data: job.downloads.data.name } };
+    });
+  }));
+  // LinkML data in: linkml-to-rulebook lays LinkML data INTO a rulebook in place of its rows, so it is handed the
+  // data (JSON, or YAML when ?name= says so) and a copy of the live rulebook. The data file is the whole data.
+  app.post(`/api/admin/jobs/${kind('linkml-import')}`, express.raw({ type: () => true, limit: '30mb' }), route(async (req) => {
+    if (!Buffer.isBuffer(req.body) || req.body.length === 0) throw new Error('Send the LinkML data as the request body');
+    const upload = /\.ya?ml$/i.test(String(req.query.name ?? '')) ? 'upload.data.yaml' : 'upload.data.json';
+    const engine = form.engine(req);
+    const version = ws.version;
+    const data = req.body, rulebook = await form.rulebook(engine);
+    return startJob(kind('linkml-import'), async () => {
+      const dir = freshDir(kind('linkml-import'));
+      const target = path.join(dir, form.working);
+      fs.writeFileSync(path.join(dir, upload), data);
+      fs.writeFileSync(target, rulebook);
+      await effortless(['linkml-to-rulebook', '-i', `${upload},${form.working}`], dir, IMPORT_TIMEOUT_MS);
+      return form.take(engine, target, version, WORDS.linkml, {});
+    });
+  }));
+}
+// A finished export's file: the workbook, or (?file=schema | data) one of the two LinkML files.
+app.get('/api/admin/jobs/:kind/download', (req, res) => {
+  const kind = req.params.kind, job = jobs[kind];
+  const file = job && !job.running && job.ok ? job.downloads?.[String(req.query.file ?? 'workbook')] : null;
+  if (!file) return res.status(400).json({ error: job?.running ? 'The export is still running' : `There is no finished export of that file: start one with POST /api/admin/jobs/${kind}` });
+  res.download(file.path, file.name);
+});
 
 // ------------------------------------------------------------------ versions: switch to any, or back to only version 1
 // Switching to a version loads what it says into the rows: version 1 from the rulebook file, a later

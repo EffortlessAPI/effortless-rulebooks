@@ -126,6 +126,15 @@
       "LastVersionUsed": "v2026.12.03.2334",
       "LastUrl": "https://effortless-rulebook-to-ontology-v2026-12-03-2334-cmvbd4phczmeg.7pktzg2z971j0.cpln.app",
       "Description": "The town model as an ontology: its concept and ontology forms, OWL 2 RL in Turtle, SHACL shapes, and the tool's own runtime (runtime/) the app reads the town with."
+    },
+    {
+      "IsSSoTTranspiler": false,
+      "Name": "rulebooktolinkml",
+      "RelativePath": "/linkml",
+      "CommandLine": "rulebook-to-linkml -i ../effortless-rulebook/talismans-southpark-sdlaf-rulebook.json -p data=none",
+      "IsDisabled": false,
+      "LastVersionUsed": "v2026.12.06.2304",
+      "Description": "The town model as a LinkML schema (linkml/talismans-southpark-sdlaf-rulebook.linkml.yaml): a class per table, every lookup, aggregation and formula carried as it is written (erb:formula). The schema alone."
     }
   ],
   "ShowHidden": false,

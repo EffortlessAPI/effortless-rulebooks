@@ -199,6 +199,28 @@ is asked the same questions.
   (random towns, every rule, axioms the seed lacks; a few minutes; skipped with the reason when HermiT is not
   there). `python3 ../../scripts/tests/test_ontology_owl.py` and `test_owl_reasoner.py` hold the platform's side.
 
+## Each form out to a file format and back: Excel and LinkML (2026-12-06)
+
+`FORMS` in `app/server.js` is the one description of each form a catalog tool is handed (the ontology form, the
+concept form, the town's model): `rulebook(engine)` is its live rows as a rulebook, `take(...)` loads a rulebook a
+tool wrote back, the form's own way, as unsaved changes. Every format's routes are made from it in one loop. Until
+this date the Excel export and import were written out three times, once per form.
+
+- **Excel**: `rulebook-to-xlsx` and `xlsx-to-rulebook`. **LinkML**: `rulebook-to-linkml` (the form as a LinkML
+  schema and its rows as LinkML data, two downloads of one job: `?file=schema|data`) and `linkml-to-rulebook`
+  (handed LinkML data and the live rulebook: the data is the whole data, laid in place of the rows). The mapping is
+  the catalog tool's (Versioned-Stable-SSoTme-Tools, `tools/effortless/rulebook-to-linkml`, held there to LinkML's
+  own validator): never read or write LinkML in the app.
+- **A new format is two tools named in that loop**, with its words in `PageTexts` (`linkml-*`; the model's own two
+  are `imported-linkml` and `import-stale-linkml` in the town's `PageTexts`) and a `RulebookTools` row for each
+  form. Never add a format's routes to one form by hand.
+- **A formula is carried, never translated**: LinkML has no lookup across classes and no aggregation, so each
+  derived field is an attribute with `erb:formula` and `erb:fieldType`. Do not ask the tool for `equals_expression`:
+  a formula translated in part would be a fourth engine that nothing grades.
+- `linkml/` (and `talismans-southpark-sdlaf/linkml/`) is the build step `rulebooktolinkml`: the schema alone
+  (`-p data=none`), a build output.
+- `node --test testing/app/linkml.test.mjs` holds the three forms and the header's controls.
+
 ## This rulebook is also the definition of the ontology form
 
 `orchestration/ontology_form.py` (the tools `oss-rulebook-to-ontology-rulebook` and `oss-ontology-rulebook-to-rulebook`)
@@ -545,6 +567,8 @@ store and no rule engine. Its README maps each fact and rule to its field.
   Its `office/` is the school office page (2026-12-06), served at `/sdlaf-model/office/`: a page of the model's own, made
   from one sentence, that reads `/api/sdlaf`, holds no rules and names this model's tables (the one page that may: the
   app's tabs are drawn from `FactPatterns`). `node --test testing/app/office.test.mjs` holds it to the engine.
+- `linkml/` the rulebook as a LinkML schema (a build output of the catalog's `rulebook-to-linkml`, which no conformance
+  substrate grades).
 - `ontology/` the ontology as OWL (a build output of `oss-ontology-rulebook-to-owl`, which no conformance substrate
   grades). It was `owl/` for a few hours on 2026-12-01 and the open-source owl substrate was graded against this
   project at 74.8%, because the harness then took a step's folder name for the substrate; since 2026-12-02 a step is
