@@ -196,6 +196,20 @@ its own import when it declared `erb:closedWorldCharacteristic`. Test: `tests/te
 before, passes after; the other 59 tests of the tool still pass). To reach his app: publish (his yes), root build,
 project build, restart; the published site then needs a stage publish (production: his yes).
 
+## Progress
+
+- 2026-12-07: `rulebook-to-ontology` v2026.12.07.1458 published (the refusal message); the repo's runtime and the
+  app's copy carry it.
+- 2026-12-07: step 1, first slice: the 20 fields listed above are removed and both projects rebuilt; rounds, two-rulebooks,
+  readme, platform-copies, app, owl, concepts and town-ontology tests pass.
+- Tried and backed out: rounds 6 -> 3. `tools/set-rounds.py 3` works for the ontology, but the town has its own six
+  rounds (`Ancestries`, `AncestryPaths`) with no tool, and `rounds.test.mjs` and `two-rulebooks.test.mjs` prove lines
+  of five and six parents. Do the town and the tests together, then set 3.
+- The "one value in every row" check (rules off and on) found 16 such fields in the ontology and 21 in the town;
+  almost all are features that show only in other scenarios (contradiction, the big school, pending, facts to add).
+  Do not remove a field for being constant on the seed.
+- Still open in step 1: rounds (above) and the fixed portrait crop. Steps 2 to 5 are untouched.
+
 ## Things to know before starting
 
 - Three commits of another session sat unpushed on this repo's main on 2026-12-07 (Ask HermiT without Docker,
