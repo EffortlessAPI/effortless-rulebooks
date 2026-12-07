@@ -123,8 +123,8 @@
       "RelativePath": "/ontology",
       "CommandLine": "rulebook-to-ontology -i ../effortless-rulebook/talismans-southpark-sdlaf-rulebook.json -p runtime=true -p profile=exact-source",
       "IsDisabled": false,
-      "LastVersionUsed": "v2026.12.07.1458",
-      "LastUrl": "https://effortless-rulebook-to-ontology-v2026-12-07-1458-cmvbd4phczmeg.7pktzg2z971j0.cpln.app",
+      "LastVersionUsed": "v2026.12.07.1546",
+      "LastUrl": "https://effortless-rulebook-to-ontology-v2026-12-07-1546-cmvbd4phczmeg.7pktzg2z971j0.cpln.app",
       "Description": "The town model as an ontology: its concept and ontology forms, OWL 2 RL in Turtle, SHACL shapes, and the tool's own runtime (runtime/) the app reads the town with."
     },
     {

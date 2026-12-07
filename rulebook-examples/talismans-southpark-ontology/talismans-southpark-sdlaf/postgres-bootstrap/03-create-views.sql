@@ -559,7 +559,8 @@ SELECT
   t.some_values_from,                                                           -- rulebook-to-ontology column SomeValuesFrom.
   t.more_than_from,                                                             -- rulebook-to-ontology column MoreThanFrom: more than the number in this stored field of a one-row settings table (written in OWL as at least that number + 1).
   t.on_class,                                                                   -- rulebook-to-ontology column OnClass.
-  t.disjoint_classes                                                            -- rulebook-to-ontology column DisjointClasses: classes this field's class shares no member with.
+  t.disjoint_classes,                                                           -- rulebook-to-ontology column DisjointClasses: classes this field's class shares no member with.
+  t.include                                                                     -- Whether the field is conceptual: part of the town as an ontology, and so in the OWL and every export. A field with no row here, or whose row does not say TRUE, is administrative (a label for the page, a count for a card, the scaffolding of a rule) and is left out.
 FROM erb_fields t;
 
 -- ----------------------------------------------------------------------------

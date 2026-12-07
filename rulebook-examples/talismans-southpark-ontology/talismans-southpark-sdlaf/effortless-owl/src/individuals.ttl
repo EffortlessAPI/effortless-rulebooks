@@ -2282,7 +2282,8 @@ south-park-ontology-in-sdlaf:Individuals.Label a south-park-ontology-in-sdlaf:ER
     south-park-ontology-in-sdlaf:eRBFieldId "Individuals.Label" ;
     south-park-ontology-in-sdlaf:eRBTable "Individuals" ;
     south-park-ontology-in-sdlaf:fieldName "Label" ;
-    south-park-ontology-in-sdlaf:ontologyRole "label" .
+    south-park-ontology-in-sdlaf:ontologyRole "label" ;
+    south-park-ontology-in-sdlaf:include true .
 
 south-park-ontology-in-sdlaf:Individuals.IsAssertedPerson a south-park-ontology-in-sdlaf:ERBFields ;
     erb:key "Individuals.IsAssertedPerson" ;
@@ -2291,7 +2292,8 @@ south-park-ontology-in-sdlaf:Individuals.IsAssertedPerson a south-park-ontology-
     south-park-ontology-in-sdlaf:fieldName "IsAssertedPerson" ;
     south-park-ontology-in-sdlaf:ontologyRole "type" ;
     south-park-ontology-in-sdlaf:typeOf "Person" ;
-    south-park-ontology-in-sdlaf:disjointClasses "School" .
+    south-park-ontology-in-sdlaf:disjointClasses "School" ;
+    south-park-ontology-in-sdlaf:include true .
 
 south-park-ontology-in-sdlaf:Individuals.IsAssertedSchool a south-park-ontology-in-sdlaf:ERBFields ;
     erb:key "Individuals.IsAssertedSchool" ;
@@ -2299,7 +2301,8 @@ south-park-ontology-in-sdlaf:Individuals.IsAssertedSchool a south-park-ontology-
     south-park-ontology-in-sdlaf:eRBTable "Individuals" ;
     south-park-ontology-in-sdlaf:fieldName "IsAssertedSchool" ;
     south-park-ontology-in-sdlaf:ontologyRole "type" ;
-    south-park-ontology-in-sdlaf:typeOf "School" .
+    south-park-ontology-in-sdlaf:typeOf "School" ;
+    south-park-ontology-in-sdlaf:include true .
 
 south-park-ontology-in-sdlaf:Individuals.IsAssertedStudent a south-park-ontology-in-sdlaf:ERBFields ;
     erb:key "Individuals.IsAssertedStudent" ;
@@ -2308,7 +2311,8 @@ south-park-ontology-in-sdlaf:Individuals.IsAssertedStudent a south-park-ontology
     south-park-ontology-in-sdlaf:fieldName "IsAssertedStudent" ;
     south-park-ontology-in-sdlaf:ontologyRole "type" ;
     south-park-ontology-in-sdlaf:typeOf "Student" ;
-    south-park-ontology-in-sdlaf:subClassOf "Person" .
+    south-park-ontology-in-sdlaf:subClassOf "Person" ;
+    south-park-ontology-in-sdlaf:include true .
 
 south-park-ontology-in-sdlaf:Individuals.Age a south-park-ontology-in-sdlaf:ERBFields ;
     erb:key "Individuals.Age" ;
@@ -2316,7 +2320,8 @@ south-park-ontology-in-sdlaf:Individuals.Age a south-park-ontology-in-sdlaf:ERBF
     south-park-ontology-in-sdlaf:eRBTable "Individuals" ;
     south-park-ontology-in-sdlaf:fieldName "Age" ;
     south-park-ontology-in-sdlaf:ontologyRole "property" ;
-    south-park-ontology-in-sdlaf:ontologyLabel "hasAge" .
+    south-park-ontology-in-sdlaf:ontologyLabel "hasAge" ;
+    south-park-ontology-in-sdlaf:include true .
 
 south-park-ontology-in-sdlaf:Individuals.Portrait a south-park-ontology-in-sdlaf:ERBFields ;
     erb:key "Individuals.Portrait" ;
@@ -2324,21 +2329,24 @@ south-park-ontology-in-sdlaf:Individuals.Portrait a south-park-ontology-in-sdlaf
     south-park-ontology-in-sdlaf:eRBTable "Individuals" ;
     south-park-ontology-in-sdlaf:fieldName "Portrait" ;
     south-park-ontology-in-sdlaf:ontologyRole "seeAlso" ;
-    south-park-ontology-in-sdlaf:valueField "Page" .
+    south-park-ontology-in-sdlaf:valueField "Page" ;
+    south-park-ontology-in-sdlaf:include true .
 
 south-park-ontology-in-sdlaf:Individuals.SortOrder a south-park-ontology-in-sdlaf:ERBFields ;
     erb:key "Individuals.SortOrder" ;
     south-park-ontology-in-sdlaf:eRBFieldId "Individuals.SortOrder" ;
     south-park-ontology-in-sdlaf:eRBTable "Individuals" ;
     south-park-ontology-in-sdlaf:fieldName "SortOrder" ;
-    south-park-ontology-in-sdlaf:ontologyRole "none" .
+    south-park-ontology-in-sdlaf:ontologyRole "none" ;
+    south-park-ontology-in-sdlaf:include true .
 
 south-park-ontology-in-sdlaf:Individuals.Reasoning a south-park-ontology-in-sdlaf:ERBFields ;
     erb:key "Individuals.Reasoning" ;
     south-park-ontology-in-sdlaf:eRBFieldId "Individuals.Reasoning" ;
     south-park-ontology-in-sdlaf:eRBTable "Individuals" ;
     south-park-ontology-in-sdlaf:fieldName "Reasoning" ;
-    south-park-ontology-in-sdlaf:ontologyRole "none" .
+    south-park-ontology-in-sdlaf:ontologyRole "none" ;
+    south-park-ontology-in-sdlaf:include true .
 
 south-park-ontology-in-sdlaf:Individuals.IsBigSchool a south-park-ontology-in-sdlaf:ERBFields ;
     erb:key "Individuals.IsBigSchool" ;
@@ -2351,7 +2359,8 @@ south-park-ontology-in-sdlaf:Individuals.IsBigSchool a south-park-ontology-in-sd
     south-park-ontology-in-sdlaf:onProperty "attends" ;
     south-park-ontology-in-sdlaf:onInverse true ;
     south-park-ontology-in-sdlaf:moreThanFrom "Reasoning.BigSchoolMoreThan" ;
-    south-park-ontology-in-sdlaf:onClass "Student" .
+    south-park-ontology-in-sdlaf:onClass "Student" ;
+    south-park-ontology-in-sdlaf:include true .
 
 south-park-ontology-in-sdlaf:Individuals.AttendsBigSchool a south-park-ontology-in-sdlaf:ERBFields ;
     erb:key "Individuals.AttendsBigSchool" ;
@@ -2361,7 +2370,8 @@ south-park-ontology-in-sdlaf:Individuals.AttendsBigSchool a south-park-ontology-
     south-park-ontology-in-sdlaf:ontologyRole "type" ;
     south-park-ontology-in-sdlaf:typeOf "BigSchoolStudent" ;
     south-park-ontology-in-sdlaf:onProperty "attends" ;
-    south-park-ontology-in-sdlaf:someValuesFrom "BigSchool" .
+    south-park-ontology-in-sdlaf:someValuesFrom "BigSchool" ;
+    south-park-ontology-in-sdlaf:include true .
 
 # === Individuals: ERBTables ===
 

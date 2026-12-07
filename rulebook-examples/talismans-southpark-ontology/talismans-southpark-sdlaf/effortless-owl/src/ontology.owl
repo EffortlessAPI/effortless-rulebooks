@@ -874,6 +874,12 @@ south-park-ontology-in-sdlaf:inEffectField a owl:DatatypeProperty ;
     rdfs:label "InEffectField" ;
     rdfs:comment "For a record: the yes/no field that says this is the one in effect." .
 
+south-park-ontology-in-sdlaf:include a owl:DatatypeProperty ;
+    rdfs:domain south-park-ontology-in-sdlaf:ERBFields ;
+    rdfs:range xsd:boolean ;
+    rdfs:label "Include" ;
+    rdfs:comment "Whether the field is conceptual: part of the town as an ontology, and so in the OWL and every export. A field with no row here, or whose row does not say TRUE, is administrative (a label for the page, a count for a card, the scaffolding of a rule) and is left out." .
+
 south-park-ontology-in-sdlaf:individual a owl:ObjectProperty ;
     rdfs:range south-park-ontology-in-sdlaf:Individuals ;
     rdfs:label "Individual" .

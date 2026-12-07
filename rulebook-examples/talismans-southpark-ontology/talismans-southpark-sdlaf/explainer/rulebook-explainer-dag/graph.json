@@ -7621,6 +7621,13 @@
         "type": "raw",
         "nullable": true,
         "Description": "rulebook-to-ontology column DisjointClasses: classes this field's class shares no member with."
+      },
+      {
+        "name": "Include",
+        "datatype": "boolean",
+        "type": "raw",
+        "nullable": true,
+        "Description": "Whether the field is conceptual: part of the town as an ontology, and so in the OWL and every export. A field with no row here, or whose row does not say TRUE, is administrative (a label for the page, a count for a card, the scaffolding of a rule) and is left out."
       }
     ],
     "data": [
@@ -7640,7 +7647,8 @@
         "SomeValuesFrom": null,
         "MoreThanFrom": null,
         "OnClass": null,
-        "DisjointClasses": null
+        "DisjointClasses": null,
+        "Include": true
       },
       {
         "ERBFieldId": "Individuals.IsAssertedPerson",
@@ -7658,7 +7666,8 @@
         "SomeValuesFrom": null,
         "MoreThanFrom": null,
         "OnClass": null,
-        "DisjointClasses": "School"
+        "DisjointClasses": "School",
+        "Include": true
       },
       {
         "ERBFieldId": "Individuals.IsAssertedSchool",
@@ -7676,7 +7685,8 @@
         "SomeValuesFrom": null,
         "MoreThanFrom": null,
         "OnClass": null,
-        "DisjointClasses": null
+        "DisjointClasses": null,
+        "Include": true
       },
       {
         "ERBFieldId": "Individuals.IsAssertedStudent",
@@ -7694,7 +7704,8 @@
         "SomeValuesFrom": null,
         "MoreThanFrom": null,
         "OnClass": null,
-        "DisjointClasses": null
+        "DisjointClasses": null,
+        "Include": true
       },
       {
         "ERBFieldId": "Individuals.Age",
@@ -7712,7 +7723,8 @@
         "SomeValuesFrom": null,
         "MoreThanFrom": null,
         "OnClass": null,
-        "DisjointClasses": null
+        "DisjointClasses": null,
+        "Include": true
       },
       {
         "ERBFieldId": "Individuals.Portrait",
@@ -7730,7 +7742,8 @@
         "SomeValuesFrom": null,
         "MoreThanFrom": null,
         "OnClass": null,
-        "DisjointClasses": null
+        "DisjointClasses": null,
+        "Include": true
       },
       {
         "ERBFieldId": "Individuals.SortOrder",
@@ -7748,7 +7761,8 @@
         "SomeValuesFrom": null,
         "MoreThanFrom": null,
         "OnClass": null,
-        "DisjointClasses": null
+        "DisjointClasses": null,
+        "Include": true
       },
       {
         "ERBFieldId": "Individuals.Reasoning",
@@ -7766,7 +7780,8 @@
         "SomeValuesFrom": null,
         "MoreThanFrom": null,
         "OnClass": null,
-        "DisjointClasses": null
+        "DisjointClasses": null,
+        "Include": true
       },
       {
         "ERBFieldId": "Individuals.IsBigSchool",
@@ -7784,7 +7799,8 @@
         "SomeValuesFrom": null,
         "MoreThanFrom": "Reasoning.BigSchoolMoreThan",
         "OnClass": "Student",
-        "DisjointClasses": null
+        "DisjointClasses": null,
+        "Include": true
       },
       {
         "ERBFieldId": "Individuals.AttendsBigSchool",
@@ -7802,7 +7818,8 @@
         "SomeValuesFrom": "BigSchool",
         "MoreThanFrom": null,
         "OnClass": null,
-        "DisjointClasses": null
+        "DisjointClasses": null,
+        "Include": true
       }
     ]
   },

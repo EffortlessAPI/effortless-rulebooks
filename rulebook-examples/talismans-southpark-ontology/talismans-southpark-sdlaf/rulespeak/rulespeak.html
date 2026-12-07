@@ -19919,6 +19919,15 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
     </div>
     <p class="field-note elem elem-desc">rulebook-to-ontology column DisjointClasses: classes this field's class shares no member with.</p>
     </article>
+  <article class="field tone-raw" id="en-f-erbfields-include" data-entity="ERB Field" data-field="Include">
+    <div class="field-head">
+      <span class="field-glyph" title="Ground truth">●</span>
+      <span class="field-name">Include</span>
+      <span class="pill pill-type" title="Ground truth. Written directly to the database (datatype boolean); not computed from anything else. Everything derived ultimately traces back to values like this one.">Ground truth</span>
+      <span class="pill pill-muted">boolean</span>
+    </div>
+    <p class="field-note elem elem-desc">Whether the field is conceptual: part of the town as an ontology, and so in the OWL and every export. A field with no row here, or whose row does not say TRUE, is administrative (a label for the page, a count for a card, the scaffolding of a rule) and is left out.</p>
+    </article>
   <details class="entity-data elem elem-data" open>
     <summary>Example data</summary>
     <div class="sample-scroll">
@@ -19939,6 +19948,7 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
         <th>More Than From</th>
         <th>On Class</th>
         <th>Disjoint Classes</th>
+        <th>Include</th>
       </tr></thead>
       <tbody>
         <tr>
@@ -19957,6 +19967,7 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
           <td>—</td>
           <td>—</td>
           <td>—</td>
+          <td>true</td>
         </tr>
         <tr>
           <td>Individuals</td>
@@ -19974,6 +19985,7 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
           <td>—</td>
           <td>—</td>
           <td>School</td>
+          <td>true</td>
         </tr>
         <tr>
           <td>Individuals</td>
@@ -19991,6 +20003,7 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
           <td>—</td>
           <td>—</td>
           <td>—</td>
+          <td>true</td>
         </tr>
       </tbody>
     </table>

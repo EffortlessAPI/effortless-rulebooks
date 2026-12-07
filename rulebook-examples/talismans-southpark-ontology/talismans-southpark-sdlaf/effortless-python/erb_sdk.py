@@ -2156,7 +2156,7 @@ ERB_TABLES = [
      'aggregations': []},
     {'name': 'ERBFields', 'file': 'erb_fields', 'rulebook_rows': 10, 'key': 'erb_field_id',
      'compute': compute_erb_fields_fields,
-     'fields': ['erb_field_id', 'erb_table', 'field_name', 'ontology_role', 'ontology_label', 'type_of', 'value_field', 'sub_class_of', 'intersection_of', 'on_property', 'on_inverse', 'has_value', 'some_values_from', 'more_than_from', 'on_class', 'disjoint_classes'],
+     'fields': ['erb_field_id', 'erb_table', 'field_name', 'ontology_role', 'ontology_label', 'type_of', 'value_field', 'sub_class_of', 'intersection_of', 'on_property', 'on_inverse', 'has_value', 'some_values_from', 'more_than_from', 'on_class', 'disjoint_classes', 'include'],
      'datatypes': {},
      'calculated': set(),
      'lookups': [],

@@ -2128,6 +2128,9 @@ classes:
       DisjointClasses:
         description: 'rulebook-to-ontology column DisjointClasses: classes this field''s class shares no member with.'
         range: string
+      Include:
+        description: 'Whether the field is conceptual: part of the town as an ontology, and so in the OWL and every export. A field with no row here, or whose row does not say TRUE, is administrative (a label for the page, a count for a card, the scaffolding of a rule) and is left out.'
+        range: boolean
   Vocabularies:
     description: The vocabularies outside this ontology that its terms are written in or linked to. This rebuild added the table; her page links to none.
     attributes:

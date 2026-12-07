@@ -875,6 +875,12 @@ south-park-ontology-in-sdlaf:inEffectField a owl:DatatypeProperty ;
     rdfs:label "InEffectField" ;
     rdfs:comment "For a record: the yes/no field that says this is the one in effect." .
 
+south-park-ontology-in-sdlaf:include a owl:DatatypeProperty ;
+    rdfs:domain south-park-ontology-in-sdlaf:ERBFields ;
+    rdfs:range xsd:boolean ;
+    rdfs:label "Include" ;
+    rdfs:comment "Whether the field is conceptual: part of the town as an ontology, and so in the OWL and every export. A field with no row here, or whose row does not say TRUE, is administrative (a label for the page, a count for a card, the scaffolding of a rule) and is left out." .
+
 south-park-ontology-in-sdlaf:individual a owl:ObjectProperty ;
     rdfs:range south-park-ontology-in-sdlaf:Individuals ;
     rdfs:label "Individual" .
@@ -4309,7 +4315,8 @@ south-park-ontology-in-sdlaf:Individuals.Label a owl:NamedIndividual , south-par
     south-park-ontology-in-sdlaf:eRBFieldId "Individuals.Label" ;
     south-park-ontology-in-sdlaf:eRBTable "Individuals" ;
     south-park-ontology-in-sdlaf:fieldName "Label" ;
-    south-park-ontology-in-sdlaf:ontologyRole "label" .
+    south-park-ontology-in-sdlaf:ontologyRole "label" ;
+    south-park-ontology-in-sdlaf:include true .
 
 south-park-ontology-in-sdlaf:Individuals.IsAssertedPerson a owl:NamedIndividual , south-park-ontology-in-sdlaf:ERBFields ;
     erb:key "Individuals.IsAssertedPerson" ;
@@ -4318,7 +4325,8 @@ south-park-ontology-in-sdlaf:Individuals.IsAssertedPerson a owl:NamedIndividual 
     south-park-ontology-in-sdlaf:fieldName "IsAssertedPerson" ;
     south-park-ontology-in-sdlaf:ontologyRole "type" ;
     south-park-ontology-in-sdlaf:typeOf "Person" ;
-    south-park-ontology-in-sdlaf:disjointClasses "School" .
+    south-park-ontology-in-sdlaf:disjointClasses "School" ;
+    south-park-ontology-in-sdlaf:include true .
 
 south-park-ontology-in-sdlaf:Individuals.IsAssertedSchool a owl:NamedIndividual , south-park-ontology-in-sdlaf:ERBFields ;
     erb:key "Individuals.IsAssertedSchool" ;
@@ -4326,7 +4334,8 @@ south-park-ontology-in-sdlaf:Individuals.IsAssertedSchool a owl:NamedIndividual 
     south-park-ontology-in-sdlaf:eRBTable "Individuals" ;
     south-park-ontology-in-sdlaf:fieldName "IsAssertedSchool" ;
     south-park-ontology-in-sdlaf:ontologyRole "type" ;
-    south-park-ontology-in-sdlaf:typeOf "School" .
+    south-park-ontology-in-sdlaf:typeOf "School" ;
+    south-park-ontology-in-sdlaf:include true .
 
 south-park-ontology-in-sdlaf:Individuals.IsAssertedStudent a owl:NamedIndividual , south-park-ontology-in-sdlaf:ERBFields ;
     erb:key "Individuals.IsAssertedStudent" ;
@@ -4335,7 +4344,8 @@ south-park-ontology-in-sdlaf:Individuals.IsAssertedStudent a owl:NamedIndividual
     south-park-ontology-in-sdlaf:fieldName "IsAssertedStudent" ;
     south-park-ontology-in-sdlaf:ontologyRole "type" ;
     south-park-ontology-in-sdlaf:typeOf "Student" ;
-    south-park-ontology-in-sdlaf:subClassOf "Person" .
+    south-park-ontology-in-sdlaf:subClassOf "Person" ;
+    south-park-ontology-in-sdlaf:include true .
 
 south-park-ontology-in-sdlaf:Individuals.Age a owl:NamedIndividual , south-park-ontology-in-sdlaf:ERBFields ;
     erb:key "Individuals.Age" ;
@@ -4343,7 +4353,8 @@ south-park-ontology-in-sdlaf:Individuals.Age a owl:NamedIndividual , south-park-
     south-park-ontology-in-sdlaf:eRBTable "Individuals" ;
     south-park-ontology-in-sdlaf:fieldName "Age" ;
     south-park-ontology-in-sdlaf:ontologyRole "property" ;
-    south-park-ontology-in-sdlaf:ontologyLabel "hasAge" .
+    south-park-ontology-in-sdlaf:ontologyLabel "hasAge" ;
+    south-park-ontology-in-sdlaf:include true .
 
 south-park-ontology-in-sdlaf:Individuals.Portrait a owl:NamedIndividual , south-park-ontology-in-sdlaf:ERBFields ;
     erb:key "Individuals.Portrait" ;
@@ -4351,21 +4362,24 @@ south-park-ontology-in-sdlaf:Individuals.Portrait a owl:NamedIndividual , south-
     south-park-ontology-in-sdlaf:eRBTable "Individuals" ;
     south-park-ontology-in-sdlaf:fieldName "Portrait" ;
     south-park-ontology-in-sdlaf:ontologyRole "seeAlso" ;
-    south-park-ontology-in-sdlaf:valueField "Page" .
+    south-park-ontology-in-sdlaf:valueField "Page" ;
+    south-park-ontology-in-sdlaf:include true .
 
 south-park-ontology-in-sdlaf:Individuals.SortOrder a owl:NamedIndividual , south-park-ontology-in-sdlaf:ERBFields ;
     erb:key "Individuals.SortOrder" ;
     south-park-ontology-in-sdlaf:eRBFieldId "Individuals.SortOrder" ;
     south-park-ontology-in-sdlaf:eRBTable "Individuals" ;
     south-park-ontology-in-sdlaf:fieldName "SortOrder" ;
-    south-park-ontology-in-sdlaf:ontologyRole "none" .
+    south-park-ontology-in-sdlaf:ontologyRole "none" ;
+    south-park-ontology-in-sdlaf:include true .
 
 south-park-ontology-in-sdlaf:Individuals.Reasoning a owl:NamedIndividual , south-park-ontology-in-sdlaf:ERBFields ;
     erb:key "Individuals.Reasoning" ;
     south-park-ontology-in-sdlaf:eRBFieldId "Individuals.Reasoning" ;
     south-park-ontology-in-sdlaf:eRBTable "Individuals" ;
     south-park-ontology-in-sdlaf:fieldName "Reasoning" ;
-    south-park-ontology-in-sdlaf:ontologyRole "none" .
+    south-park-ontology-in-sdlaf:ontologyRole "none" ;
+    south-park-ontology-in-sdlaf:include true .
 
 south-park-ontology-in-sdlaf:Individuals.IsBigSchool a owl:NamedIndividual , south-park-ontology-in-sdlaf:ERBFields ;
     erb:key "Individuals.IsBigSchool" ;
@@ -4378,7 +4392,8 @@ south-park-ontology-in-sdlaf:Individuals.IsBigSchool a owl:NamedIndividual , sou
     south-park-ontology-in-sdlaf:onProperty "attends" ;
     south-park-ontology-in-sdlaf:onInverse true ;
     south-park-ontology-in-sdlaf:moreThanFrom "Reasoning.BigSchoolMoreThan" ;
-    south-park-ontology-in-sdlaf:onClass "Student" .
+    south-park-ontology-in-sdlaf:onClass "Student" ;
+    south-park-ontology-in-sdlaf:include true .
 
 south-park-ontology-in-sdlaf:Individuals.AttendsBigSchool a owl:NamedIndividual , south-park-ontology-in-sdlaf:ERBFields ;
     erb:key "Individuals.AttendsBigSchool" ;
@@ -4388,7 +4403,8 @@ south-park-ontology-in-sdlaf:Individuals.AttendsBigSchool a owl:NamedIndividual 
     south-park-ontology-in-sdlaf:ontologyRole "type" ;
     south-park-ontology-in-sdlaf:typeOf "BigSchoolStudent" ;
     south-park-ontology-in-sdlaf:onProperty "attends" ;
-    south-park-ontology-in-sdlaf:someValuesFrom "BigSchool" .
+    south-park-ontology-in-sdlaf:someValuesFrom "BigSchool" ;
+    south-park-ontology-in-sdlaf:include true .
 
 # === Individuals: ERBTables ===
 

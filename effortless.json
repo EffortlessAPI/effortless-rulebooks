@@ -15,7 +15,7 @@
       "RelativePath": "/orchestration/rulebook-to-ontology",
       "CommandLine": "rulebook-to-ontology -i ../../toy-rulebooks/a1-effortless-init-sample/effortless-rulebook/effortless-rulebook.json -p runtime=true",
       "IsDisabled": false,
-      "LastVersionUsed": "v2026.12.07.1458",
+      "LastVersionUsed": "v2026.12.07.1546",
       "LastUrl": "https://effortless-rulebook-to-ontology-v2026-12-03-2334-cmvbd4phczmeg.7pktzg2z971j0.cpln.app",
       "Description": "rulebook-to-ontology's own Python (runtime/), which orchestration/ontology_form.py, orchestration/ontology_owl.py and scripts/rulebook_layout.py load: the platform runs the catalog tool's mapping, never a copy of its own. The hello-world toy is its input, so its three forms are written beside it."
     },

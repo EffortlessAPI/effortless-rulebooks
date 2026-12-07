@@ -495,7 +495,8 @@
         "SomeValuesFrom": "https://example.org/south-park-ontology-in-sdlaf#someValuesFrom",
         "MoreThanFrom": "https://example.org/south-park-ontology-in-sdlaf#moreThanFrom",
         "OnClass": "https://example.org/south-park-ontology-in-sdlaf#onClass",
-        "DisjointClasses": "https://example.org/south-park-ontology-in-sdlaf#disjointClasses"
+        "DisjointClasses": "https://example.org/south-park-ontology-in-sdlaf#disjointClasses",
+        "Include": "https://example.org/south-park-ontology-in-sdlaf#include"
       }
     },
     "Vocabularies": {

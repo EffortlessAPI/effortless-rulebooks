@@ -2416,6 +2416,8 @@ export interface ERBFieldsRow {
   on_class: string | null;
   /** rulebook-to-ontology column DisjointClasses: classes this field's class shares no member with. */
   disjoint_classes: string | null;
+  /** Whether the field is conceptual: part of the town as an ontology, and so in the OWL and every export. A field with no row here, or whose row does not say TRUE, is administrative (a label for the page, a count for a card, the scaffolding of a rule) and is left out. */
+  include: boolean | null;
   _erb_errors?: Record<string, string>;
 }
 
@@ -2436,6 +2438,7 @@ const eRBFieldsFieldTypes: Record<string, FieldType> = {
   more_than_from: "*string",
   on_class: "*string",
   disjoint_classes: "*string",
+  include: "*bool",
 };
 
 /** Computes every calculated field of the row in dependency order. */
@@ -2937,8 +2940,8 @@ export const erbTables: TableSpec[] = [
     lookups: [],
     aggregations: [] },
   { name: "ERBFields", file: "erb_fields", rulebookRows: 10, fields: eRBFieldsFieldTypes,
-    columns: { erb_field_id: "ERBFieldId", erb_table: "ERBTable", field_name: "FieldName", ontology_role: "OntologyRole", ontology_label: "OntologyLabel", type_of: "TypeOf", value_field: "ValueField", sub_class_of: "SubClassOf", intersection_of: "IntersectionOf", on_property: "OnProperty", on_inverse: "OnInverse", has_value: "HasValue", some_values_from: "SomeValuesFrom", more_than_from: "MoreThanFrom", on_class: "OnClass", disjoint_classes: "DisjointClasses" },
-    stored: ["erb_field_id", "erb_table", "field_name", "ontology_role", "ontology_label", "type_of", "value_field", "sub_class_of", "intersection_of", "on_property", "on_inverse", "has_value", "some_values_from", "more_than_from", "on_class", "disjoint_classes"],
+    columns: { erb_field_id: "ERBFieldId", erb_table: "ERBTable", field_name: "FieldName", ontology_role: "OntologyRole", ontology_label: "OntologyLabel", type_of: "TypeOf", value_field: "ValueField", sub_class_of: "SubClassOf", intersection_of: "IntersectionOf", on_property: "OnProperty", on_inverse: "OnInverse", has_value: "HasValue", some_values_from: "SomeValuesFrom", more_than_from: "MoreThanFrom", on_class: "OnClass", disjoint_classes: "DisjointClasses", include: "Include" },
+    stored: ["erb_field_id", "erb_table", "field_name", "ontology_role", "ontology_label", "type_of", "value_field", "sub_class_of", "intersection_of", "on_property", "on_inverse", "has_value", "some_values_from", "more_than_from", "on_class", "disjoint_classes", "include"],
     compute: (row: any) => computeERBFields(row as ERBFieldsRow),
     calcs: [],
     lookups: [],
