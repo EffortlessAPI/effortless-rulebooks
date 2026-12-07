@@ -420,6 +420,7 @@ ROBOT_JAR_URL = f'https://github.com/ontodev/robot/releases/download/{ROBOT_VERS
 ROBOT_JAR_SHA256 = '53cd275c8e4c0dad1fc2c1c34174876795cd7d6b6926e1444adcbb0cb3c7ab26'
 ROBOT_LOCAL_HOME = Path(os.environ.get('ROBOT_LOCAL_HOME') or Path(tempfile.gettempdir()) / 'southpark-robot')
 _DOWNLOAD_SECONDS = 240
+_DOWNLOAD_AGENT = 'curl/8.7.1 (southpark-robot)'
 
 
 def _docker_ready() -> bool:
@@ -443,7 +444,9 @@ def _download(url: str, target: Path) -> None:
     import urllib.request
 
     def fetch(context=None):
-        with urllib.request.urlopen(url, timeout=_DOWNLOAD_SECONDS, context=context) as response, open(target, 'wb') as out:
+        # Adoptium answers 403 to Python's own "Python-urllib" User-Agent (and 200 to curl's): say what we are.
+        request = urllib.request.Request(url, headers={'User-Agent': _DOWNLOAD_AGENT})
+        with urllib.request.urlopen(request, timeout=_DOWNLOAD_SECONDS, context=context) as response, open(target, 'wb') as out:
             shutil.copyfileobj(response, out)
 
     try:
