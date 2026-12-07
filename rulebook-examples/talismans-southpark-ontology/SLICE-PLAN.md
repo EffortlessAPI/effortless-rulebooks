@@ -108,9 +108,8 @@ Stan, schools, ages, `BigSchool`, portraits, formulas or provenance.
 
 ## Steps, in order. Each is committed and tested on its own.
 
-**Before any step that builds or tests: the owner's app must be stopped** (it was running on 43210 all through
-2026-12-07; tests and builds are forbidden while he uses it, and a rulebook file changed under a running app is
-taken in as a new version 1 or raises a conflict). Ask him; do not stop it yourself.
+**The app on 43210 may always be stopped, built, tested and started again** (`CLAUDE.md`, owner 2026-12-07).
+Stop it before a build or a rulebook file change, and start it again with `./start.sh` afterwards.
 
 ### 1. Trim both rulebooks
 
