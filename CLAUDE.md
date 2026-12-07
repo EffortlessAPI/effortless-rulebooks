@@ -98,9 +98,10 @@ file, byte for byte, and the tool refuses to write a schema that would not give 
   `erb:fieldType` (the `erb:` prefix `rulebook-to-ontology` writes in OWL), and its "never blank" is `erb:nullable`:
   rows are never required to state a computed value. Never add a partial translation to LinkML's expressions: that
   would be an engine nothing grades.
-- **LinkML's validator is a closed-world check of a rulebook's rows against its own schema.** On 2026-12-06, 30 of
-  the 43 rulebooks of this repo it was run on had no issues, the three South Park ones among them (PKO was not run).
-  What it found in the other 13: rows with keys no field declares; a missing value where a stored field is
+- **LinkML's validator is a closed-world check of a rulebook's rows against its own schema.** On 2026-12-07 every
+  rulebook of this repo (44) and of the tools' conformance corpus (27) came back from LinkML byte for byte and its
+  schema was accepted by LinkML's metamodel; the validator accepted the rows of 30 of the 44 (the three South Park
+  ones among them) and of 18 of the 27. What it found in the others: rows with keys no field declares (PKO's 24); a missing value where a stored field is
   `nullable: false`; computed numbers baked into the rows as text (7,163 cells of the root rulebook, the
   `ConsistencyFindings` counts first); and a bare date in a `datetime` field (star-trek's air dates: LinkML's
   `datetime` is RFC 3339, stricter than the engines, which read a bare date as midnight UTC). The tool writes the
