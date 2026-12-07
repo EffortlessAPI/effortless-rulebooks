@@ -413,13 +413,6 @@ classes:
           erb:fieldType: calculated
           erb:nullable: false
           erb:formula: ={{Label}}
-      CountOfFirings:
-        description: Order 27. Rule applications that fired, counting every derivation.
-        range: integer
-        annotations:
-          erb:fieldType: aggregation
-          erb:nullable: false
-          erb:formula: =SUMIFS(Firings!{{FiredUnit}}, Firings!{{Rule}}, {{RuleId}})
   FiringKinds:
     description: The ways a rule can apply. Domain and range belong to one rule but are worded apart; 'disjoint' names the rule the disjointness checks answer to; 'subproperty' and 'transitive' are the two kinds this rebuild added.
     attributes:
@@ -1098,13 +1091,6 @@ classes:
           erb:fieldType: aggregation
           erb:nullable: false
           erb:formula: =MINIFS(Firings!{{OrderKey}}, Firings!{{Target}}, {{StatementId}}, Firings!{{FiredUnit}}, 1)
-      CountOfChosenFirings:
-        description: 'Order 36. Rule applications shown as this fact''s conclusion card: one for a conclusion, zero otherwise.'
-        range: integer
-        annotations:
-          erb:fieldType: aggregation
-          erb:nullable: false
-          erb:formula: =SUMIFS(Firings!{{ChosenUnit}}, Firings!{{Target}}, {{StatementId}})
       SubjectNodeKey:
         description: Order 1. The graph node this fact starts from.
         range: string
@@ -1119,12 +1105,6 @@ classes:
           erb:fieldType: calculated
           erb:nullable: false
           erb:formula: =IF({{ObjectThing}} = "", CONCAT("literal|", {{ObjectValue}}, "|", {{PropertyDatatype}}), {{ObjectThing}})
-      SubjectNodeKind:
-        description: Order 31. How the graph draws the subject.
-        range: string
-        annotations:
-          erb:fieldType: lookup
-          erb:formula: =INDEX(Things!{{NodeKind}}, MATCH({{Subject}}, Things!{{ThingId}}, 0))
       ObjectThingNodeKind:
         description: Order 31. How the graph draws the object thing.
         range: string
@@ -1223,12 +1203,6 @@ classes:
         annotations:
           erb:fieldType: lookup
           erb:formula: =INDEX(FiringKinds!{{SortOrder}}, MATCH({{Kind}}, FiringKinds!{{FiringKindId}}, 0))
-      TargetName:
-        description: Order 4. The concluded fact in words.
-        range: string
-        annotations:
-          erb:fieldType: lookup
-          erb:formula: =INDEX(Statements!{{Name}}, MATCH({{Target}}, Statements!{{StatementId}}, 0))
       TargetSubjectLabel:
         description: Order 2. The concluded fact's subject.
         range: string
@@ -1506,13 +1480,6 @@ classes:
           erb:fieldType: calculated
           erb:nullable: false
           erb:formula: =AND({{FiredUnit}} = 1, {{TargetIsConclusion}}, {{OrderKey}} = {{TargetFirstFiredOrderKey}})
-      ChosenUnit:
-        description: Order 35. 1 when this application is shown.
-        range: integer
-        annotations:
-          erb:fieldType: calculated
-          erb:nullable: false
-          erb:formula: =IF({{IsChosen}}, 1, 0)
       CardText:
         description: Order 35. The conclusion card's provenance line, in the page's wording.
         range: string
@@ -1630,13 +1597,6 @@ classes:
           erb:fieldType: calculated
           erb:nullable: false
           erb:formula: ={{Label}}
-      CountOfLinks:
-        description: Order 1. Terms of this ontology written in or linked to this vocabulary.
-        range: integer
-        annotations:
-          erb:fieldType: aggregation
-          erb:nullable: false
-          erb:formula: =COUNTIFS(VocabularyLinks!{{Vocabulary}}, Vocabularies!{{VocabularyId}})
   VocabularyLinks:
     description: 'How this ontology''s terms relate to terms defined elsewhere. A term her own Turtle model defines is written with her IRI (Relation ''is''); every other term is written in this ontology''s own namespace (__meta__ model_namespace) and may be linked to a wider vocabulary''s term. This rebuild added the table. No rule here concludes a fact in an outside vocabulary: the links are for whoever reads the exported OWL.'
     attributes:
@@ -1684,13 +1644,6 @@ classes:
         annotations:
           erb:fieldType: lookup
           erb:formula: =INDEX(Properties!{{Label}}, MATCH({{Property}}, Properties!{{PropertyId}}, 0))
-      Iri:
-        description: Order 2. The outside term's IRI.
-        range: string
-        annotations:
-          erb:fieldType: calculated
-          erb:nullable: false
-          erb:formula: =CONCAT({{Namespace}}, {{LocalName}})
       Curie:
         description: Order 1. The outside term as prefix:name.
         range: string

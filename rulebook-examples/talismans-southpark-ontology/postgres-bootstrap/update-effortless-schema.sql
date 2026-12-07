@@ -1462,16 +1462,6 @@ RETURNS TEXT AS $$
   SELECT ((SELECT NULLIF(label, '') FROM rules WHERE rule_id = p_rule_id))::text;
 $$ LANGUAGE sql STABLE;
 
--- calc_rules_count_of_firings
--- Field: Rules.CountOfFirings
--- Type: aggregation | DataType: integer | Returns: INTEGER
-
-
-CREATE OR REPLACE FUNCTION calc_rules_count_of_firings(p_rule_id TEXT)
-RETURNS INTEGER AS $$
-  SELECT ((SELECT COALESCE(SUM((((SELECT (calc_firings_fired_in_round6_unit(erb_r1.firing_id))::integer))::integer)::numeric), 0) FROM firings erb_r1 WHERE rule = p_rule_id))::integer;
-$$ LANGUAGE sql STABLE;
-
 -- calc_firing_kinds_rule_enabled
 -- Field: FiringKinds.RuleEnabled
 -- Type: lookup | DataType: boolean | Returns: BOOLEAN
@@ -2110,17 +2100,6 @@ RETURNS INTEGER AS $$
   SELECT (SELECT calc_graphs_next_fact_sort_order(graph_id) FROM graphs WHERE graph_id = (SELECT graph FROM statements WHERE statement_id = p_statement_id));
 $$ LANGUAGE sql STABLE;
 
--- calc_statements_subject_node_kind
--- Field: Statements.SubjectNodeKind
--- Type: lookup | DataType: string | Returns: TEXT
--- Lookup: NodeKind from related Things
-
-
-CREATE OR REPLACE FUNCTION calc_statements_subject_node_kind(p_statement_id TEXT)
-RETURNS TEXT AS $$
-  SELECT (SELECT calc_things_node_kind(thing_id) FROM things WHERE thing_id = (SELECT subject FROM statements WHERE statement_id = p_statement_id));
-$$ LANGUAGE sql STABLE;
-
 -- calc_statements_object_thing_node_kind
 -- Field: Statements.ObjectThingNodeKind
 -- Type: lookup | DataType: string | Returns: TEXT
@@ -2566,16 +2545,6 @@ RETURNS NUMERIC AS $$
   SELECT ((SELECT COALESCE(MIN((((SELECT ((COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT ((COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT (calc_firings_round(erb_r1.firing_id)) AS v OFFSET 0) __safe_numeric), 0) * COALESCE(1000000000000000, 0))) AS v OFFSET 0) __safe_numeric), 0) + COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT ((COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT ((COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT (calc_firings_first_snap_position(erb_r1.firing_id)) AS v OFFSET 0) __safe_numeric), 0) * COALESCE(100000000, 0))) AS v OFFSET 0) __safe_numeric), 0) + COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT ((COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT ((COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT (calc_firings_kind_sort_order(erb_r1.firing_id)) AS v OFFSET 0) __safe_numeric), 0) * COALESCE(10000000, 0))) AS v OFFSET 0) __safe_numeric), 0) + COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT (CASE WHEN ((NULLIF(erb_r1.second, '')) IS NULL OR (NULLIF(erb_r1.second, ''))::text = '') THEN (0)::text ELSE (calc_firings_second_snap_position(erb_r1.firing_id))::text END) AS v OFFSET 0) __safe_numeric), 0))) AS v OFFSET 0) __safe_numeric), 0))) AS v OFFSET 0) __safe_numeric), 0)))::numeric))::numeric)::numeric), 0) FROM firings erb_r1 WHERE target = p_statement_id AND ((SELECT (calc_firings_fired_in_round6_unit(erb_r1.firing_id))::integer))::integer = 1))::numeric;
 $$ LANGUAGE sql STABLE;
 
--- calc_statements_count_of_chosen_firings
--- Field: Statements.CountOfChosenFirings
--- Type: aggregation | DataType: integer | Returns: INTEGER
-
-
-CREATE OR REPLACE FUNCTION calc_statements_count_of_chosen_firings(p_statement_id TEXT)
-RETURNS INTEGER AS $$
-  SELECT ((SELECT COALESCE(SUM((((SELECT (CASE WHEN calc_firings_is_chosen(erb_r1.firing_id) THEN (1)::text ELSE (0)::text END)::integer))::integer)::numeric), 0) FROM firings erb_r1 WHERE target = p_statement_id))::integer;
-$$ LANGUAGE sql STABLE;
-
 -- calc_statements_subject_node_key
 -- Field: Statements.SubjectNodeKey
 -- Type: calculated | DataType: string | Returns: TEXT
@@ -2687,17 +2656,6 @@ $$ LANGUAGE sql STABLE;
 CREATE OR REPLACE FUNCTION calc_firings_kind_sort_order(p_firing_id TEXT)
 RETURNS INTEGER AS $$
   SELECT (SELECT sort_order::integer FROM firing_kinds WHERE firing_kind_id = (SELECT kind FROM firings WHERE firing_id = p_firing_id));
-$$ LANGUAGE sql STABLE;
-
--- calc_firings_target_name
--- Field: Firings.TargetName
--- Type: lookup | DataType: string | Returns: TEXT
--- Lookup: Name from related Statements
-
-
-CREATE OR REPLACE FUNCTION calc_firings_target_name(p_firing_id TEXT)
-RETURNS TEXT AS $$
-  SELECT (SELECT calc_statements_name(statement_id) FROM statements WHERE statement_id = (SELECT target FROM firings WHERE firing_id = p_firing_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_firings_target_subject_label
@@ -3234,16 +3192,6 @@ RETURNS BOOLEAN AS $$
   SELECT ((COALESCE(COALESCE((calc_firings_fired_unit(p_firing_id))::NUMERIC, 0) = 1, FALSE) AND COALESCE(calc_firings_target_is_conclusion(p_firing_id), FALSE) AND COALESCE(COALESCE(calc_firings_order_key(p_firing_id), 0) = COALESCE(calc_firings_target_first_fired_order_key(p_firing_id), 0), FALSE)));
 $$ LANGUAGE sql STABLE;
 
--- calc_firings_chosen_unit
--- Field: Firings.ChosenUnit
--- Type: calculated | DataType: integer | Returns: INTEGER
-
-
-CREATE OR REPLACE FUNCTION calc_firings_chosen_unit(p_firing_id TEXT)
-RETURNS INTEGER AS $$
-  SELECT (CASE WHEN calc_firings_is_chosen(p_firing_id) THEN (1)::text ELSE (0)::text END)::integer;
-$$ LANGUAGE sql STABLE;
-
 -- calc_firings_card_text
 -- Field: Firings.CardText
 -- Type: calculated | DataType: string | Returns: TEXT
@@ -3359,16 +3307,6 @@ RETURNS TEXT AS $$
   SELECT ((SELECT NULLIF(label, '') FROM vocabularies WHERE vocabulary_id = p_vocabulary_id))::text;
 $$ LANGUAGE sql STABLE;
 
--- calc_vocabularies_count_of_links
--- Field: Vocabularies.CountOfLinks
--- Type: aggregation | DataType: integer | Returns: INTEGER
-
-
-CREATE OR REPLACE FUNCTION calc_vocabularies_count_of_links(p_vocabulary_id TEXT)
-RETURNS INTEGER AS $$
-  SELECT ((SELECT COUNT(*) FROM vocabulary_links WHERE vocabulary = (SELECT NULLIF(vocabulary_id, '') FROM vocabularies WHERE vocabulary_id = p_vocabulary_id)))::integer;
-$$ LANGUAGE sql STABLE;
-
 -- calc_vocabulary_links_namespace
 -- Field: VocabularyLinks.Namespace
 -- Type: lookup | DataType: string | Returns: TEXT
@@ -3436,16 +3374,6 @@ $$ LANGUAGE sql STABLE;
 CREATE OR REPLACE FUNCTION get_vocabularies_sort_order(p_vocabulary_id TEXT)
 RETURNS INTEGER AS $$
   SELECT (SELECT sort_order FROM vocabularies WHERE vocabulary_id = p_vocabulary_id);
-$$ LANGUAGE sql STABLE;
-
--- calc_vocabulary_links_iri
--- Field: VocabularyLinks.Iri
--- Type: calculated | DataType: string | Returns: TEXT
-
-
-CREATE OR REPLACE FUNCTION calc_vocabulary_links_iri(p_vocabulary_link_id TEXT)
-RETURNS TEXT AS $$
-  SELECT (CONCAT(calc_vocabulary_links_namespace(p_vocabulary_link_id), (SELECT NULLIF(local_name, '') FROM vocabulary_links WHERE vocabulary_link_id = p_vocabulary_link_id)))::text;
 $$ LANGUAGE sql STABLE;
 
 -- calc_vocabulary_links_curie
@@ -4338,8 +4266,7 @@ SELECT
   t.is_enabled,                                                                 -- The rule's checkbox.
   t.sort_order,                                                                 -- Position in the rule list.
   t.is_addition,                                                                -- TRUE for a rule this rebuild added. Her page has the five where it is FALSE, and shows no other.
-  calc_rules_name(t.rule_id) AS name,                                           -- Order 1. The rule's name.
-  calc_rules_count_of_firings(t.rule_id) AS count_of_firings                    -- Order 27. Rule applications that fired, counting every derivation.
+  calc_rules_name(t.rule_id) AS name                                            -- Order 1. The rule's name.
 FROM rules t;
 
 -- ----------------------------------------------------------------------------
@@ -4526,10 +4453,8 @@ SELECT
   calc_statements_first_round_one_order_key(t.statement_id) AS first_round_one_order_key,-- Order 7. Order key of the first one-premise rule application that concludes this fact from a stated fact, in the first round.
   calc_statements_snap_position(t.statement_id) AS snap_position,               -- Order 29. Where the page's reasoner meets this fact as a premise: a stated fact at its list position; a fact a one-premise rule concluded from a stated fact after every stated fact, in the order it was concluded (her page's order); any other conclusion after those, by its round.
   calc_statements_first_fired_order_key(t.statement_id) AS first_fired_order_key,-- Order 32. Order key of the first rule application that concludes this fact, in the page reasoner's order.
-  calc_statements_count_of_chosen_firings(t.statement_id) AS count_of_chosen_firings,-- Order 36. Rule applications shown as this fact's conclusion card: one for a conclusion, zero otherwise.
   calc_statements_subject_node_key(t.statement_id) AS subject_node_key,         -- Order 1. The graph node this fact starts from.
   calc_statements_object_node_key(t.statement_id) AS object_node_key,           -- Order 2. The graph node this fact points at: the thing, or one node per value and datatype.
-  calc_statements_subject_node_kind(t.statement_id) AS subject_node_kind,       -- Order 31. How the graph draws the subject.
   calc_statements_object_thing_node_kind(t.statement_id) AS object_thing_node_kind,-- Order 31. How the graph draws the object thing.
   calc_statements_object_node_kind(t.statement_id) AS object_node_kind,         -- Order 32. How the graph draws the object: a value, a class, a place or a person.
   calc_statements_object_value_node_label(t.statement_id) AS object_value_node_label,-- Order 1. The small label under a value node.
@@ -4556,7 +4481,6 @@ SELECT
   calc_firings_rule_enabled(t.firing_id) AS rule_enabled,                       -- Order 1. Whether the rule is switched on.
   calc_firings_kind_wording(t.firing_id) AS kind_wording,                       -- Order 1. How the card names the rule.
   calc_firings_kind_sort_order(t.firing_id) AS kind_sort_order,                 -- Order 1. The kind's place in the reasoner's order.
-  calc_firings_target_name(t.firing_id) AS target_name,                         -- Order 4. The concluded fact in words.
   calc_firings_target_subject_label(t.firing_id) AS target_subject_label,       -- Order 2. The concluded fact's subject.
   calc_firings_target_property_label(t.firing_id) AS target_property_label,     -- Order 2. The concluded fact's property.
   calc_firings_target_object_text(t.firing_id) AS target_object_text,           -- Order 3. The concluded fact's object.
@@ -4601,7 +4525,6 @@ SELECT
   calc_firings_round(t.firing_id) AS round,                                     -- Order 26. The round in which this application first fires: 1 when every premise is a stated fact, 2 when a premise was concluded in the first round, and so on; 0 when it does not fire.
   calc_firings_order_key(t.firing_id) AS order_key,                             -- Order 31. The page reasoner's order: by round, then premise, then rule kind, then second premise.
   calc_firings_is_chosen(t.firing_id) AS is_chosen,                             -- Order 34. The application the conclusions panel shows for its fact: the first one in the reasoner's order.
-  calc_firings_chosen_unit(t.firing_id) AS chosen_unit,                         -- Order 35. 1 when this application is shown.
   calc_firings_card_text(t.firing_id) AS card_text,                             -- Order 35. The conclusion card's provenance line, in the page's wording.
   calc_firings_name(t.firing_id) AS name                                        -- Order 1. The application's key.
 FROM firings t;
@@ -4640,8 +4563,7 @@ SELECT
   t.namespace,                                                                  -- The IRI every term of the vocabulary starts with.
   t.homepage,                                                                   -- Where the vocabulary is described.
   t.sort_order,                                                                 -- Position in the list.
-  calc_vocabularies_name(t.vocabulary_id) AS name,                              -- Order 1. The vocabulary's name.
-  calc_vocabularies_count_of_links(t.vocabulary_id) AS count_of_links           -- Order 1. Terms of this ontology written in or linked to this vocabulary.
+  calc_vocabularies_name(t.vocabulary_id) AS name                               -- Order 1. The vocabulary's name.
 FROM vocabularies t;
 
 -- ----------------------------------------------------------------------------
@@ -4661,7 +4583,6 @@ SELECT
   calc_vocabulary_links_namespace(t.vocabulary_link_id) AS namespace,           -- Order 1. The vocabulary's namespace.
   calc_vocabulary_links_thing_label(t.vocabulary_link_id) AS thing_label,       -- Order 1. The thing's name.
   calc_vocabulary_links_property_label(t.vocabulary_link_id) AS property_label, -- Order 1. The property's wording.
-  calc_vocabulary_links_iri(t.vocabulary_link_id) AS iri,                       -- Order 2. The outside term's IRI.
   calc_vocabulary_links_curie(t.vocabulary_link_id) AS curie,                   -- Order 1. The outside term as prefix:name.
   calc_vocabulary_links_term_label(t.vocabulary_link_id) AS term_label,         -- Order 2. The name of the thing or property the link is about.
   calc_vocabulary_links_name(t.vocabulary_link_id) AS name                      -- Order 3. The link in words.

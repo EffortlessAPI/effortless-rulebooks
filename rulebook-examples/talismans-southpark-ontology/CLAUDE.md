@@ -20,8 +20,14 @@ engines. The README is the user-facing account; this file is how to work on it.
 **The tests run on demand, not after every change** (owner, 2026-11-29: "We don't need to run the app
 tests on every change. The tests can be on demand, or when needed."). Run the one test that covers what
 you changed, when you are about to commit it or when the owner asks; never the whole suite after each
-edit, and never while the owner is using the app on this machine (they start servers, a headless Chrome
-and builds, and `compare-with-her-app.mjs` writes the app's own database).
+edit.
+
+**You may always stop, build, test and start the app on this machine** (owner, 2026-12-07: "you should ALWAYS be
+able to restart the app. That's what debugging is for. We're on localhost."). A running app on 43210 is never a
+reason to hold back a build or a test, and never something to ask about: stop it, do the work, and start it again
+with `./start.sh` in the foreground (a detached one is refused by Postgres.app). Say in your report that you
+restarted it. Until this date this file said never to test while the owner was using the app, and a session waited
+on him. This is about this machine only: a published stage is production and needs his yes.
 
 - `node testing/her-app/compare-app-with-her-app.mjs --engine=all` runs her whole page
   script against a stub document and this project's real server side by side, gives both

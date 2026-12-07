@@ -333,8 +333,6 @@ export interface RulesRow {
   is_addition: boolean;
   /** Order 1. The rule's name. */
   name: string | null;
-  /** Order 27. Rule applications that fired, counting every derivation. */
-  count_of_firings: number | null;
   _erb_errors?: Record<string, string>;
 }
 
@@ -346,7 +344,6 @@ const rulesFieldTypes: Record<string, FieldType> = {
   sort_order: "int",
   is_addition: "bool",
   name: "*string",
-  count_of_firings: "*int",
 };
 
 /** Computes the Name calculated field.
@@ -900,14 +897,10 @@ export interface StatementsRow {
   snap_position: number | null;
   /** Order 32. Order key of the first rule application that concludes this fact, in the page reasoner's order. */
   first_fired_order_key: number | null;
-  /** Order 36. Rule applications shown as this fact's conclusion card: one for a conclusion, zero otherwise. */
-  count_of_chosen_firings: number | null;
   /** Order 1. The graph node this fact starts from. */
   subject_node_key: string | null;
   /** Order 2. The graph node this fact points at: the thing, or one node per value and datatype. */
   object_node_key: string | null;
-  /** Order 31. How the graph draws the subject. */
-  subject_node_kind: string | null;
   /** Order 31. How the graph draws the object thing. */
   object_thing_node_kind: string | null;
   /** Order 32. How the graph draws the object: a value, a class, a place or a person. */
@@ -988,10 +981,8 @@ const statementsFieldTypes: Record<string, FieldType> = {
   first_round_one_order_key: "*float64",
   snap_position: "*float64",
   first_fired_order_key: "*float64",
-  count_of_chosen_firings: "*int",
   subject_node_key: "*string",
   object_node_key: "*string",
-  subject_node_kind: "*string",
   object_thing_node_kind: "*string",
   object_node_kind: "*string",
   object_value_node_label: "*string",
@@ -1297,8 +1288,6 @@ export interface FiringsRow {
   kind_wording: string | null;
   /** Order 1. The kind's place in the reasoner's order. */
   kind_sort_order: number | null;
-  /** Order 4. The concluded fact in words. */
-  target_name: string | null;
   /** Order 2. The concluded fact's subject. */
   target_subject_label: string | null;
   /** Order 2. The concluded fact's property. */
@@ -1387,8 +1376,6 @@ export interface FiringsRow {
   order_key: number | null;
   /** Order 34. The application the conclusions panel shows for its fact: the first one in the reasoner's order. */
   is_chosen: boolean | null;
-  /** Order 35. 1 when this application is shown. */
-  chosen_unit: number | null;
   /** Order 35. The conclusion card's provenance line, in the page's wording. */
   card_text: string | null;
   /** Order 1. The application's key. */
@@ -1406,7 +1393,6 @@ const firingsFieldTypes: Record<string, FieldType> = {
   rule_enabled: "*bool",
   kind_wording: "*string",
   kind_sort_order: "*int",
-  target_name: "*string",
   target_subject_label: "*string",
   target_property_label: "*string",
   target_object_text: "*string",
@@ -1451,7 +1437,6 @@ const firingsFieldTypes: Record<string, FieldType> = {
   round: "*int",
   order_key: "*float64",
   is_chosen: "*bool",
-  chosen_unit: "*int",
   card_text: "*string",
   name: "*string",
 };
@@ -1547,13 +1532,6 @@ export function calcFiringsIsChosen(tc: FiringsRow): boolean | null {
   return toBoolPtr(erbAnd(erbBool3(erbEq(vInt(tc.fired_unit), vI(1))), erbBool3(vBool(tc.target_is_conclusion)), erbBool3(erbEq(vNum(tc.order_key), vNum(tc.target_first_fired_order_key)))));
 }
 
-/** Computes the ChosenUnit calculated field.
- *  Order 35. 1 when this application is shown.
- *  Formula: =IF({{IsChosen}}, 1, 0) */
-export function calcFiringsChosenUnit(tc: FiringsRow): number | null {
-  return toIntPtr(erbInteger(erbIf(erbBool3(vBool(tc.is_chosen)), () => vI(1), () => vI(0))));
-}
-
 /** Computes the CardText calculated field.
  *  Order 35. The conclusion card's provenance line, in the page's wording.
  *  Formula: =IF({{IsChosen}}, CONCAT("Worked out by the ", {{KindWording}}, " from “", {{FirstWords}}, "”", IF(OR({{Kind}} = "chain", {{Kind}} = "transitive"), CONCAT(" and “", {{SecondWords}}, "”"), IF({{Kind}} = "domain", CONCAT(" and “", {{FirstProperty}}, " has domain ", {{FirstPropertyDomainClass}}, "”"), IF({{Kind}} = "range", CONCAT(" and “", {{FirstProperty}}, " has range ", {{FirstPropertyRangeClass}}, "”"), IF({{Kind}} = "subproperty", CONCAT(" and “", {{FirstProperty}}, " is a subproperty of ", {{TargetProperty}}, "”"), "")))), "."), "") */
@@ -1589,7 +1567,6 @@ export function computeFirings(tc: FiringsRow): FiringsRow {
   // Level 4
   calcGuard(tc, firingsFieldTypes, "is_chosen", () => { tc.is_chosen = calcFiringsIsChosen(tc); });
   // Level 5
-  calcGuard(tc, firingsFieldTypes, "chosen_unit", () => { tc.chosen_unit = calcFiringsChosenUnit(tc); });
   calcGuard(tc, firingsFieldTypes, "card_text", () => { tc.card_text = calcFiringsCardText(tc); });
   return tc;
 }
@@ -1706,8 +1683,6 @@ export interface VocabulariesRow {
   sort_order: number;
   /** Order 1. The vocabulary's name. */
   name: string | null;
-  /** Order 1. Terms of this ontology written in or linked to this vocabulary. */
-  count_of_links: number | null;
   _erb_errors?: Record<string, string>;
 }
 
@@ -1718,7 +1693,6 @@ const vocabulariesFieldTypes: Record<string, FieldType> = {
   homepage: "*string",
   sort_order: "int",
   name: "*string",
-  count_of_links: "*int",
 };
 
 /** Computes the Name calculated field.
@@ -1767,8 +1741,6 @@ export interface VocabularyLinksRow {
   thing_label: string | null;
   /** Order 1. The property's wording. */
   property_label: string | null;
-  /** Order 2. The outside term's IRI. */
-  iri: string | null;
   /** Order 1. The outside term as prefix:name. */
   curie: string | null;
   /** Order 2. The name of the thing or property the link is about. */
@@ -1789,18 +1761,10 @@ const vocabularyLinksFieldTypes: Record<string, FieldType> = {
   namespace: "*string",
   thing_label: "*string",
   property_label: "*string",
-  iri: "*string",
   curie: "*string",
   term_label: "*string",
   name: "*string",
 };
-
-/** Computes the Iri calculated field.
- *  Order 2. The outside term's IRI.
- *  Formula: =CONCAT({{Namespace}}, {{LocalName}}) */
-export function calcVocabularyLinksIri(tc: VocabularyLinksRow): string | null {
-  return toStringPtr(erbConcat(erbText(vStr(tc.namespace)), erbText(vStrPlain(tc.local_name))));
-}
 
 /** Computes the Curie calculated field.
  *  Order 1. The outside term as prefix:name.
@@ -1826,7 +1790,6 @@ export function calcVocabularyLinksName(tc: VocabularyLinksRow): string | null {
 /** Computes every calculated field of the row in dependency order. */
 export function computeVocabularyLinks(tc: VocabularyLinksRow): VocabularyLinksRow {
   // Level 1
-  calcGuard(tc, vocabularyLinksFieldTypes, "iri", () => { tc.iri = calcVocabularyLinksIri(tc); });
   calcGuard(tc, vocabularyLinksFieldTypes, "curie", () => { tc.curie = calcVocabularyLinksCurie(tc); });
   calcGuard(tc, vocabularyLinksFieldTypes, "term_label", () => { tc.term_label = calcVocabularyLinksTermLabel(tc); });
   // Level 2
@@ -3309,7 +3272,7 @@ export function loadERBDiscountTiersRows(file: string): ERBDiscountTiersRow[] {
 }
 
 /** Bounds the runner's passes over the dataset. */
-export const calculatedFieldCount = 85;
+export const calculatedFieldCount = 83;
 
 /** Every table, in rulebook order. */
 export const erbTables: TableSpec[] = [
@@ -3346,14 +3309,13 @@ export const erbTables: TableSpec[] = [
       { field: "max_listed_sort_order", op: "MAX", table: "statements", target: "sort_order", criteria: [{ range: "graph", kind: "field", field: "graph_id" }, { range: "listed_unit", kind: "literal", literal: vI(1) }] },
       { field: "max_sort_order", op: "MAX", table: "statements", target: "sort_order", criteria: [{ range: "graph", kind: "field", field: "graph_id" }] },] },
   { name: "Rules", file: "rules", rulebookRows: 8, fields: rulesFieldTypes,
-    columns: { rule_id: "RuleId", label: "Label", explanation: "Explanation", is_enabled: "IsEnabled", sort_order: "SortOrder", is_addition: "IsAddition", name: "Name", count_of_firings: "CountOfFirings" },
+    columns: { rule_id: "RuleId", label: "Label", explanation: "Explanation", is_enabled: "IsEnabled", sort_order: "SortOrder", is_addition: "IsAddition", name: "Name" },
     stored: ["rule_id", "label", "explanation", "is_enabled", "sort_order", "is_addition"],
     compute: (row: any) => computeRules(row as RulesRow),
     calcs: [
       { field: "name", deps: ["label"], run: (tc: any) => calcGuard(tc, rulesFieldTypes, "name", () => { tc.name = calcRulesName(tc as RulesRow); }) },],
     lookups: [],
-    aggregations: [
-      { field: "count_of_firings", op: "SUM", table: "firings", target: "fired_unit", criteria: [{ range: "rule", kind: "field", field: "rule_id" }] },] },
+    aggregations: [] },
   { name: "FiringKinds", file: "firing_kinds", rulebookRows: 9, fields: firingKindsFieldTypes,
     columns: { firing_kind_id: "FiringKindId", rule: "Rule", wording: "Wording", sort_order: "SortOrder", name: "Name", rule_enabled: "RuleEnabled" },
     stored: ["firing_kind_id", "rule", "wording", "sort_order"],
@@ -3419,7 +3381,7 @@ export const erbTables: TableSpec[] = [
     lookups: [],
     aggregations: [] },
   { name: "Statements", file: "statements", rulebookRows: 319, fields: statementsFieldTypes,
-    columns: { statement_id: "StatementId", graph: "Graph", subject: "Subject", property: "Property", object_thing: "ObjectThing", object_value: "ObjectValue", is_listed: "IsListed", is_built_in: "IsBuiltIn", is_detail: "IsDetail", is_stated: "IsStated", activation_seq: "ActivationSeq", sort_order: "SortOrder", subject_label: "SubjectLabel", property_label: "PropertyLabel", object_label: "ObjectLabel", property_datatype: "PropertyDatatype", property_has_one_current_value: "PropertyHasOneCurrentValue", property_domain_class: "PropertyDomainClass", property_range_class: "PropertyRangeClass", literal_quote: "LiteralQuote", literal_type_marker: "LiteralTypeMarker", built_in_source_text: "BuiltInSourceText", user_source_text: "UserSourceText", next_fact_sort_order: "NextFactSortOrder", is_literal: "IsLiteral", object_text: "ObjectText", name: "Name", words: "Words", source: "Source", subject_property_key: "SubjectPropertyKey", latest_sibling_activation_seq: "LatestSiblingActivationSeq", is_in_effect_when_stated: "IsInEffectWhenStated", is_in_effect: "IsInEffect", listed_unit: "ListedUnit", in_effect_unit: "InEffectUnit", listed_off_unit: "ListedOffUnit", is_next_to_add: "IsNextToAdd", count_of_firings_in_round1: "CountOfFiringsInRound1", holds_after_round1: "HoldsAfterRound1", count_of_firings_in_round2: "CountOfFiringsInRound2", holds_after_round2: "HoldsAfterRound2", count_of_firings_in_round3: "CountOfFiringsInRound3", holds_after_round3: "HoldsAfterRound3", count_of_firings_in_round4: "CountOfFiringsInRound4", holds_after_round4: "HoldsAfterRound4", count_of_firings_in_round5: "CountOfFiringsInRound5", holds_after_round5: "HoldsAfterRound5", count_of_firings_in_round6: "CountOfFiringsInRound6", holds: "Holds", is_conclusion: "IsConclusion", holds_unit: "HoldsUnit", conclusion_unit: "ConclusionUnit", concluded_round: "ConcludedRound", ancestor_unit: "AncestorUnit", parent_unit: "ParentUnit", grandparent_unit: "GrandparentUnit", place_unit: "PlaceUnit", first_round_one_order_key: "FirstRoundOneOrderKey", snap_position: "SnapPosition", first_fired_order_key: "FirstFiredOrderKey", count_of_chosen_firings: "CountOfChosenFirings", subject_node_key: "SubjectNodeKey", object_node_key: "ObjectNodeKey", subject_node_kind: "SubjectNodeKind", object_thing_node_kind: "ObjectThingNodeKind", object_node_kind: "ObjectNodeKind", object_value_node_label: "ObjectValueNodeLabel", count_of_violations_as_first: "CountOfViolationsAsFirst", count_of_violations_as_second: "CountOfViolationsAsSecond", is_in_contradiction: "IsInContradiction", count_of_pending_firings: "CountOfPendingFirings", pending_unit: "PendingUnit" },
+    columns: { statement_id: "StatementId", graph: "Graph", subject: "Subject", property: "Property", object_thing: "ObjectThing", object_value: "ObjectValue", is_listed: "IsListed", is_built_in: "IsBuiltIn", is_detail: "IsDetail", is_stated: "IsStated", activation_seq: "ActivationSeq", sort_order: "SortOrder", subject_label: "SubjectLabel", property_label: "PropertyLabel", object_label: "ObjectLabel", property_datatype: "PropertyDatatype", property_has_one_current_value: "PropertyHasOneCurrentValue", property_domain_class: "PropertyDomainClass", property_range_class: "PropertyRangeClass", literal_quote: "LiteralQuote", literal_type_marker: "LiteralTypeMarker", built_in_source_text: "BuiltInSourceText", user_source_text: "UserSourceText", next_fact_sort_order: "NextFactSortOrder", is_literal: "IsLiteral", object_text: "ObjectText", name: "Name", words: "Words", source: "Source", subject_property_key: "SubjectPropertyKey", latest_sibling_activation_seq: "LatestSiblingActivationSeq", is_in_effect_when_stated: "IsInEffectWhenStated", is_in_effect: "IsInEffect", listed_unit: "ListedUnit", in_effect_unit: "InEffectUnit", listed_off_unit: "ListedOffUnit", is_next_to_add: "IsNextToAdd", count_of_firings_in_round1: "CountOfFiringsInRound1", holds_after_round1: "HoldsAfterRound1", count_of_firings_in_round2: "CountOfFiringsInRound2", holds_after_round2: "HoldsAfterRound2", count_of_firings_in_round3: "CountOfFiringsInRound3", holds_after_round3: "HoldsAfterRound3", count_of_firings_in_round4: "CountOfFiringsInRound4", holds_after_round4: "HoldsAfterRound4", count_of_firings_in_round5: "CountOfFiringsInRound5", holds_after_round5: "HoldsAfterRound5", count_of_firings_in_round6: "CountOfFiringsInRound6", holds: "Holds", is_conclusion: "IsConclusion", holds_unit: "HoldsUnit", conclusion_unit: "ConclusionUnit", concluded_round: "ConcludedRound", ancestor_unit: "AncestorUnit", parent_unit: "ParentUnit", grandparent_unit: "GrandparentUnit", place_unit: "PlaceUnit", first_round_one_order_key: "FirstRoundOneOrderKey", snap_position: "SnapPosition", first_fired_order_key: "FirstFiredOrderKey", subject_node_key: "SubjectNodeKey", object_node_key: "ObjectNodeKey", object_thing_node_kind: "ObjectThingNodeKind", object_node_kind: "ObjectNodeKind", object_value_node_label: "ObjectValueNodeLabel", count_of_violations_as_first: "CountOfViolationsAsFirst", count_of_violations_as_second: "CountOfViolationsAsSecond", is_in_contradiction: "IsInContradiction", count_of_pending_firings: "CountOfPendingFirings", pending_unit: "PendingUnit" },
     stored: ["statement_id", "graph", "subject", "property", "object_thing", "object_value", "is_listed", "is_built_in", "is_detail", "is_stated", "activation_seq", "sort_order"],
     compute: (row: any) => computeStatements(row as StatementsRow),
     calcs: [
@@ -3468,7 +3430,6 @@ export const erbTables: TableSpec[] = [
       { field: "built_in_source_text", target: "graphs", ret: "built_in_source_text", key: "graph", match: "graph_id" },
       { field: "user_source_text", target: "graphs", ret: "user_source_text", key: "graph", match: "graph_id" },
       { field: "next_fact_sort_order", target: "graphs", ret: "next_fact_sort_order", key: "graph", match: "graph_id" },
-      { field: "subject_node_kind", target: "things", ret: "node_kind", key: "subject", match: "thing_id" },
       { field: "object_thing_node_kind", target: "things", ret: "node_kind", key: "object_thing", match: "thing_id" },
       { field: "object_value_node_label", target: "properties", ret: "value_node_label", key: "property", match: "property_id" },],
     aggregations: [
@@ -3481,12 +3442,11 @@ export const erbTables: TableSpec[] = [
       { field: "count_of_firings_in_round6", op: "SUM", table: "firings", target: "fired_in_round6_unit", criteria: [{ range: "target", kind: "field", field: "statement_id" }] },
       { field: "first_round_one_order_key", op: "MIN", table: "firings", target: "round_one_order_key", criteria: [{ range: "target", kind: "field", field: "statement_id" }, { range: "round_one_single_fired_unit", kind: "literal", literal: vI(1) }] },
       { field: "first_fired_order_key", op: "MIN", table: "firings", target: "order_key", criteria: [{ range: "target", kind: "field", field: "statement_id" }, { range: "fired_unit", kind: "literal", literal: vI(1) }] },
-      { field: "count_of_chosen_firings", op: "SUM", table: "firings", target: "chosen_unit", criteria: [{ range: "target", kind: "field", field: "statement_id" }] },
       { field: "count_of_violations_as_first", op: "SUM", table: "disjoint_checks", target: "violation_unit", criteria: [{ range: "first", kind: "field", field: "statement_id" }] },
       { field: "count_of_violations_as_second", op: "SUM", table: "disjoint_checks", target: "violation_unit", criteria: [{ range: "second", kind: "field", field: "statement_id" }] },
       { field: "count_of_pending_firings", op: "SUM", table: "firings", target: "pending_unit", criteria: [{ range: "target", kind: "field", field: "statement_id" }] },] },
   { name: "Firings", file: "firings", rulebookRows: 724, fields: firingsFieldTypes,
-    columns: { firing_id: "FiringId", kind: "Kind", rule: "Rule", target: "Target", first: "First", second: "Second", rule_enabled: "RuleEnabled", kind_wording: "KindWording", kind_sort_order: "KindSortOrder", target_name: "TargetName", target_subject_label: "TargetSubjectLabel", target_property_label: "TargetPropertyLabel", target_object_text: "TargetObjectText", target_is_conclusion: "TargetIsConclusion", target_subject_node_key: "TargetSubjectNodeKey", target_object_node_key: "TargetObjectNodeKey", target_first_fired_order_key: "TargetFirstFiredOrderKey", first_words: "FirstWords", second_words: "SecondWords", first_is_in_effect: "FirstIsInEffect", first_property: "FirstProperty", first_property_domain_class: "FirstPropertyDomainClass", first_property_range_class: "FirstPropertyRangeClass", first_sort_order: "FirstSortOrder", second_is_in_effect: "SecondIsInEffect", first_holds_after_round1: "FirstHoldsAfterRound1", second_holds_after_round1: "SecondHoldsAfterRound1", first_holds_after_round2: "FirstHoldsAfterRound2", second_holds_after_round2: "SecondHoldsAfterRound2", first_holds_after_round3: "FirstHoldsAfterRound3", second_holds_after_round3: "SecondHoldsAfterRound3", first_holds_after_round4: "FirstHoldsAfterRound4", second_holds_after_round4: "SecondHoldsAfterRound4", first_holds_after_round5: "FirstHoldsAfterRound5", second_holds_after_round5: "SecondHoldsAfterRound5", first_holds: "FirstHolds", second_holds: "SecondHolds", target_holds: "TargetHolds", target_property: "TargetProperty", first_snap_position: "FirstSnapPosition", second_snap_position: "SecondSnapPosition", fired_in_round1_unit: "FiredInRound1Unit", fired_in_round2_unit: "FiredInRound2Unit", fired_in_round3_unit: "FiredInRound3Unit", fired_in_round4_unit: "FiredInRound4Unit", fired_in_round5_unit: "FiredInRound5Unit", fired_in_round6_unit: "FiredInRound6Unit", round_one_single_fired_unit: "RoundOneSingleFiredUnit", round_one_order_key: "RoundOneOrderKey", pending_unit: "PendingUnit", fired_unit: "FiredUnit", round: "Round", order_key: "OrderKey", is_chosen: "IsChosen", chosen_unit: "ChosenUnit", card_text: "CardText", name: "Name" },
+    columns: { firing_id: "FiringId", kind: "Kind", rule: "Rule", target: "Target", first: "First", second: "Second", rule_enabled: "RuleEnabled", kind_wording: "KindWording", kind_sort_order: "KindSortOrder", target_subject_label: "TargetSubjectLabel", target_property_label: "TargetPropertyLabel", target_object_text: "TargetObjectText", target_is_conclusion: "TargetIsConclusion", target_subject_node_key: "TargetSubjectNodeKey", target_object_node_key: "TargetObjectNodeKey", target_first_fired_order_key: "TargetFirstFiredOrderKey", first_words: "FirstWords", second_words: "SecondWords", first_is_in_effect: "FirstIsInEffect", first_property: "FirstProperty", first_property_domain_class: "FirstPropertyDomainClass", first_property_range_class: "FirstPropertyRangeClass", first_sort_order: "FirstSortOrder", second_is_in_effect: "SecondIsInEffect", first_holds_after_round1: "FirstHoldsAfterRound1", second_holds_after_round1: "SecondHoldsAfterRound1", first_holds_after_round2: "FirstHoldsAfterRound2", second_holds_after_round2: "SecondHoldsAfterRound2", first_holds_after_round3: "FirstHoldsAfterRound3", second_holds_after_round3: "SecondHoldsAfterRound3", first_holds_after_round4: "FirstHoldsAfterRound4", second_holds_after_round4: "SecondHoldsAfterRound4", first_holds_after_round5: "FirstHoldsAfterRound5", second_holds_after_round5: "SecondHoldsAfterRound5", first_holds: "FirstHolds", second_holds: "SecondHolds", target_holds: "TargetHolds", target_property: "TargetProperty", first_snap_position: "FirstSnapPosition", second_snap_position: "SecondSnapPosition", fired_in_round1_unit: "FiredInRound1Unit", fired_in_round2_unit: "FiredInRound2Unit", fired_in_round3_unit: "FiredInRound3Unit", fired_in_round4_unit: "FiredInRound4Unit", fired_in_round5_unit: "FiredInRound5Unit", fired_in_round6_unit: "FiredInRound6Unit", round_one_single_fired_unit: "RoundOneSingleFiredUnit", round_one_order_key: "RoundOneOrderKey", pending_unit: "PendingUnit", fired_unit: "FiredUnit", round: "Round", order_key: "OrderKey", is_chosen: "IsChosen", card_text: "CardText", name: "Name" },
     stored: ["firing_id", "kind", "rule", "target", "first", "second"],
     compute: (row: any) => computeFirings(row as FiringsRow),
     calcs: [
@@ -3504,13 +3464,11 @@ export const erbTables: TableSpec[] = [
       { field: "round", deps: ["fired_in_round1_unit", "fired_in_round2_unit", "fired_in_round3_unit", "fired_in_round4_unit", "fired_in_round5_unit", "fired_in_round6_unit"], run: (tc: any) => calcGuard(tc, firingsFieldTypes, "round", () => { tc.round = calcFiringsRound(tc as FiringsRow); }) },
       { field: "order_key", deps: ["round", "first_snap_position", "kind_sort_order", "second", "second_snap_position"], run: (tc: any) => calcGuard(tc, firingsFieldTypes, "order_key", () => { tc.order_key = calcFiringsOrderKey(tc as FiringsRow); }) },
       { field: "is_chosen", deps: ["fired_unit", "target_is_conclusion", "order_key", "target_first_fired_order_key"], run: (tc: any) => calcGuard(tc, firingsFieldTypes, "is_chosen", () => { tc.is_chosen = calcFiringsIsChosen(tc as FiringsRow); }) },
-      { field: "chosen_unit", deps: ["is_chosen"], run: (tc: any) => calcGuard(tc, firingsFieldTypes, "chosen_unit", () => { tc.chosen_unit = calcFiringsChosenUnit(tc as FiringsRow); }) },
       { field: "card_text", deps: ["is_chosen", "kind_wording", "first_words", "kind", "second_words", "first_property", "first_property_domain_class", "first_property_range_class", "target_property"], run: (tc: any) => calcGuard(tc, firingsFieldTypes, "card_text", () => { tc.card_text = calcFiringsCardText(tc as FiringsRow); }) },],
     lookups: [
       { field: "rule_enabled", target: "rules", ret: "is_enabled", key: "rule", match: "rule_id" },
       { field: "kind_wording", target: "firing_kinds", ret: "wording", key: "kind", match: "firing_kind_id" },
       { field: "kind_sort_order", target: "firing_kinds", ret: "sort_order", key: "kind", match: "firing_kind_id" },
-      { field: "target_name", target: "statements", ret: "name", key: "target", match: "statement_id" },
       { field: "target_subject_label", target: "statements", ret: "subject_label", key: "target", match: "statement_id" },
       { field: "target_property_label", target: "statements", ret: "property_label", key: "target", match: "statement_id" },
       { field: "target_object_text", target: "statements", ret: "object_text", key: "target", match: "statement_id" },
@@ -3559,20 +3517,18 @@ export const erbTables: TableSpec[] = [
       { field: "object_label", target: "statements", ret: "object_label", key: "first", match: "statement_id" },],
     aggregations: [] },
   { name: "Vocabularies", file: "vocabularies", rulebookRows: 4, fields: vocabulariesFieldTypes,
-    columns: { vocabulary_id: "VocabularyId", label: "Label", namespace: "Namespace", homepage: "Homepage", sort_order: "SortOrder", name: "Name", count_of_links: "CountOfLinks" },
+    columns: { vocabulary_id: "VocabularyId", label: "Label", namespace: "Namespace", homepage: "Homepage", sort_order: "SortOrder", name: "Name" },
     stored: ["vocabulary_id", "label", "namespace", "homepage", "sort_order"],
     compute: (row: any) => computeVocabularies(row as VocabulariesRow),
     calcs: [
       { field: "name", deps: ["label"], run: (tc: any) => calcGuard(tc, vocabulariesFieldTypes, "name", () => { tc.name = calcVocabulariesName(tc as VocabulariesRow); }) },],
     lookups: [],
-    aggregations: [
-      { field: "count_of_links", op: "COUNTIFS", table: "vocabulary_links", criteria: [{ range: "vocabulary", kind: "field", field: "vocabulary_id" }] },] },
+    aggregations: [] },
   { name: "VocabularyLinks", file: "vocabulary_links", rulebookRows: 17, fields: vocabularyLinksFieldTypes,
-    columns: { vocabulary_link_id: "VocabularyLinkId", thing: "Thing", property: "Property", relation: "Relation", vocabulary: "Vocabulary", local_name: "LocalName", sort_order: "SortOrder", namespace: "Namespace", thing_label: "ThingLabel", property_label: "PropertyLabel", iri: "Iri", curie: "Curie", term_label: "TermLabel", name: "Name" },
+    columns: { vocabulary_link_id: "VocabularyLinkId", thing: "Thing", property: "Property", relation: "Relation", vocabulary: "Vocabulary", local_name: "LocalName", sort_order: "SortOrder", namespace: "Namespace", thing_label: "ThingLabel", property_label: "PropertyLabel", curie: "Curie", term_label: "TermLabel", name: "Name" },
     stored: ["vocabulary_link_id", "thing", "property", "relation", "vocabulary", "local_name", "sort_order"],
     compute: (row: any) => computeVocabularyLinks(row as VocabularyLinksRow),
     calcs: [
-      { field: "iri", deps: ["namespace", "local_name"], run: (tc: any) => calcGuard(tc, vocabularyLinksFieldTypes, "iri", () => { tc.iri = calcVocabularyLinksIri(tc as VocabularyLinksRow); }) },
       { field: "curie", deps: ["vocabulary", "local_name"], run: (tc: any) => calcGuard(tc, vocabularyLinksFieldTypes, "curie", () => { tc.curie = calcVocabularyLinksCurie(tc as VocabularyLinksRow); }) },
       { field: "term_label", deps: ["thing", "property_label", "thing_label"], run: (tc: any) => calcGuard(tc, vocabularyLinksFieldTypes, "term_label", () => { tc.term_label = calcVocabularyLinksTermLabel(tc as VocabularyLinksRow); }) },
       { field: "name", deps: ["term_label", "relation", "curie"], run: (tc: any) => calcGuard(tc, vocabularyLinksFieldTypes, "name", () => { tc.name = calcVocabularyLinksName(tc as VocabularyLinksRow); }) },],
@@ -3630,7 +3586,7 @@ export const erbTables: TableSpec[] = [
       { field: "name", deps: ["layout_slot_id"], run: (tc: any) => calcGuard(tc, layoutSlotsFieldTypes, "name", () => { tc.name = calcLayoutSlotsName(tc as LayoutSlotsRow); }) },],
     lookups: [],
     aggregations: [] },
-  { name: "PageTexts", file: "page_texts", rulebookRows: 321, fields: pageTextsFieldTypes,
+  { name: "PageTexts", file: "page_texts", rulebookRows: 330, fields: pageTextsFieldTypes,
     columns: { page_text_id: "PageTextId", text: "Text", name: "Name" },
     stored: ["page_text_id", "text"],
     compute: (row: any) => computePageTexts(row as PageTextsRow),
@@ -3646,7 +3602,7 @@ export const erbTables: TableSpec[] = [
       { field: "name", deps: ["label"], run: (tc: any) => calcGuard(tc, enginesFieldTypes, "name", () => { tc.name = calcEnginesName(tc as EnginesRow); }) },],
     lookups: [],
     aggregations: [] },
-  { name: "RulebookTools", file: "rulebook_tools", rulebookRows: 25, fields: rulebookToolsFieldTypes,
+  { name: "RulebookTools", file: "rulebook_tools", rulebookRows: 28, fields: rulebookToolsFieldTypes,
     columns: { rulebook_tool_id: "RulebookToolId", label: "Label", adds: "Adds", href: "Href", link_text: "LinkText", sort_order: "SortOrder", form: "Form", name: "Name" },
     stored: ["rulebook_tool_id", "label", "adds", "href", "link_text", "sort_order", "form"],
     compute: (row: any) => computeRulebookTools(row as RulebookToolsRow),
