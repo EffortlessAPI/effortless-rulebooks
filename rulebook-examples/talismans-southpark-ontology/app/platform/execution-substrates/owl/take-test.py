@@ -411,26 +411,161 @@ class _RobotCouldNotFinish(Exception):
     """ROBOT ran out of time or of memory: the check did not finish. Never a pass, and not a failed ontology."""
 
 
-def _robot(src_dir: Path, out_dir: Path, *args: str):
-    """One ROBOT command. The build is mounted read-only at /work and ROBOT writes under /out, so nothing of
-    ROBOT's is ever left in the build's folder (an example's committed effortless-owl/src/)."""
-    name = f'owl-dl-check-{os.getpid()}-{len(list(Path(out_dir).iterdir()))}-{int(time.time() * 1000) % 100000}'
-    java = ['-e', f'ROBOT_JAVA_ARGS={ROBOT_JAVA_ARGS}'] if ROBOT_JAVA_ARGS else []
+# ROBOT without Docker. A published stage has no Docker and no Java, so ROBOT can also run as a plain Java process:
+# a private JRE (Eclipse Temurin 17, from Adoptium) and the pinned robot.jar are fetched once into a folder of the
+# machine's temporary space (ROBOT_LOCAL_HOME) and used from there. Docker stays the way where it is installed and has
+# the image (ROBOT_FORCE_LOCAL=1 takes the local one instead, for a test).
+ROBOT_VERSION = 'v1.9.11'
+ROBOT_JAR_URL = f'https://github.com/ontodev/robot/releases/download/{ROBOT_VERSION}/robot.jar'
+ROBOT_JAR_SHA256 = '53cd275c8e4c0dad1fc2c1c34174876795cd7d6b6926e1444adcbb0cb3c7ab26'
+ROBOT_LOCAL_HOME = Path(os.environ.get('ROBOT_LOCAL_HOME') or Path(tempfile.gettempdir()) / 'southpark-robot')
+_DOWNLOAD_SECONDS = 240
+
+
+def _docker_ready() -> bool:
+    if os.environ.get('ROBOT_FORCE_LOCAL') or shutil.which('docker') is None:
+        return False
     try:
-        done = subprocess.run(['docker', 'run', '--rm', '--name', name, *java,
-                               '-v', f'{src_dir.resolve()}:/work:ro', '-v', f'{Path(out_dir).resolve()}:/out',
-                               ROBOT_IMAGE, 'robot', *args],
+        return subprocess.run(['docker', 'image', 'inspect', ROBOT_IMAGE], capture_output=True, timeout=30).returncode == 0
+    except subprocess.TimeoutExpired:
+        return False
+
+
+def _download(url: str, target: Path) -> None:
+    import ssl
+    import urllib.error
+    import urllib.request
+    try:
+        with urllib.request.urlopen(url, timeout=_DOWNLOAD_SECONDS) as response, open(target, 'wb') as out:
+            shutil.copyfileobj(response, out)
+    except (ssl.SSLError, urllib.error.URLError) as e:
+        # A Python with no certificate store of its own (python.org's on a Mac) cannot verify the site: curl can.
+        if shutil.which('curl') is None or 'CERTIFICATE' not in str(e).upper():
+            raise
+        subprocess.run(['curl', '-fsSL', '--max-time', str(_DOWNLOAD_SECONDS), '-o', str(target), url], check=True)
+
+
+def _jre_url() -> str:
+    import platform
+    system = platform.system()
+    if system == 'Darwin':
+        os_name = 'mac'
+    elif system == 'Linux':
+        os_name = 'alpine-linux' if Path('/etc/alpine-release').exists() else 'linux'
+    else:
+        raise RuntimeError(f"no Java runtime is fetched for {system}")
+    machine = platform.machine().lower()
+    arch = {'x86_64': 'x64', 'amd64': 'x64', 'arm64': 'aarch64', 'aarch64': 'aarch64'}.get(machine)
+    if arch is None:
+        raise RuntimeError(f"no Java runtime is fetched for the processor {machine}")
+    return f'https://api.adoptium.net/v3/binary/latest/17/ga/{os_name}/{arch}/jre/hotspot/normal/eclipse'
+
+
+def _find_java(folder: Path):
+    for found in sorted(folder.glob('**/bin/java')):
+        if found.is_file() and os.access(found, os.X_OK):
+            return found
+    return None
+
+
+def _local_robot():
+    """(java, robot.jar) of the private copy, fetched on first use. Raises RuntimeError saying what is missing."""
+    import hashlib
+    import tarfile
+    jar = ROBOT_LOCAL_HOME / f'robot-{ROBOT_VERSION}.jar'
+    jre = ROBOT_LOCAL_HOME / 'jre'
+    java = _find_java(jre) if jre.is_dir() else None
+    if java is not None and jar.is_file():
+        return java, jar
+    ROBOT_LOCAL_HOME.mkdir(parents=True, exist_ok=True)
+    scratch = Path(tempfile.mkdtemp(prefix='fetch-', dir=ROBOT_LOCAL_HOME))
+    try:
+        if not jar.is_file():
+            try:
+                _download(ROBOT_JAR_URL, scratch / 'robot.jar')
+            except Exception as e:
+                raise RuntimeError(f"ROBOT could not be downloaded ({e})")
+            if hashlib.sha256((scratch / 'robot.jar').read_bytes()).hexdigest() != ROBOT_JAR_SHA256:
+                raise RuntimeError(f"the robot.jar that came from {ROBOT_JAR_URL} is not the one this app was tested with")
+            os.replace(scratch / 'robot.jar', jar)
+        if java is None:
+            try:
+                _download(_jre_url(), scratch / 'jre.tar.gz')
+                (scratch / 'jre').mkdir()
+                with tarfile.open(scratch / 'jre.tar.gz') as archive:
+                    try:
+                        archive.extractall(scratch / 'jre', filter='data')
+                    except TypeError:        # Python before the extraction filters
+                        archive.extractall(scratch / 'jre')
+            except Exception as e:
+                raise RuntimeError(f"a Java runtime could not be downloaded ({e})")
+            if _find_java(scratch / 'jre') is None:
+                raise RuntimeError("the Java runtime that was downloaded holds no java")
+            try:
+                os.replace(scratch / 'jre', jre)
+            except OSError:                  # another request put its copy there first
+                if not jre.is_dir():
+                    raise
+        java = _find_java(jre)
+        if java is None:
+            raise RuntimeError("the Java runtime that was downloaded holds no java")
+        return java, jar
+    finally:
+        shutil.rmtree(scratch, ignore_errors=True)
+
+
+def robot_available() -> tuple:
+    """(True, None), or (False, why ROBOT cannot run here): Docker with the image, else a Java process (fetched
+    on first use, so this can take a minute the first time)."""
+    if _docker_ready():
+        return True, None
+    try:
+        _local_robot()
+        return True, None
+    except RuntimeError as e:
+        return False, (f"HermiT runs through ROBOT, and there is no Docker with the {ROBOT_IMAGE} image here, "
+                       f"nor a private Java runtime: {e}")
+
+
+def _robot_local(src_dir: Path, out_dir: Path, *args: str):
+    java, jar = _local_robot()
+    swap = {'/work/': str(Path(src_dir).resolve()) + os.sep, '/out/': str(Path(out_dir).resolve()) + os.sep}
+    mapped = [next((swap[k] + a[len(k):] for k in swap if a.startswith(k)), a) for a in args]
+    try:
+        return subprocess.run([str(java), *ROBOT_JAVA_ARGS.split(), '-jar', str(jar), *mapped],
                               capture_output=True, text=True, timeout=ROBOT_TIMEOUT)
     except subprocess.TimeoutExpired:
-        # Stopping the docker command does not stop the container it started.
-        subprocess.run(['docker', 'kill', name], capture_output=True)
         raise _RobotCouldNotFinish(f"{args[0]} did not finish within {ROBOT_TIMEOUT} seconds "
                                    f"(ROBOT_TIMEOUT sets the limit, in seconds)")
+
+
+def _robot(src_dir: Path, out_dir: Path, *args: str):
+    """One ROBOT command. The build is read-only at /work and ROBOT writes under /out, so nothing of ROBOT's is
+    ever left in the build's folder (an example's committed effortless-owl/src/). In Docker those are mounts; as a
+    Java process they are the same two paths, swapped for the real folders."""
+    name = f'owl-dl-check-{os.getpid()}-{len(list(Path(out_dir).iterdir()))}-{int(time.time() * 1000) % 100000}'
+    java = ['-e', f'ROBOT_JAVA_ARGS={ROBOT_JAVA_ARGS}'] if ROBOT_JAVA_ARGS else []
+    if _docker_ready():
+        try:
+            done = subprocess.run(['docker', 'run', '--rm', '--name', name, *java,
+                                   '-v', f'{src_dir.resolve()}:/work:ro', '-v', f'{Path(out_dir).resolve()}:/out',
+                                   ROBOT_IMAGE, 'robot', *args],
+                                  capture_output=True, text=True, timeout=ROBOT_TIMEOUT)
+        except subprocess.TimeoutExpired:
+            # Stopping the docker command does not stop the container it started.
+            subprocess.run(['docker', 'kill', name], capture_output=True)
+            raise _RobotCouldNotFinish(f"{args[0]} did not finish within {ROBOT_TIMEOUT} seconds "
+                                       f"(ROBOT_TIMEOUT sets the limit, in seconds)")
+    else:
+        try:
+            done = _robot_local(src_dir, out_dir, *args)
+        except RuntimeError as e:
+            raise _RobotCouldNotFinish(str(e))
     # 137 is the container killed for the memory Docker gives it; the other is Java's own heap running out.
-    if done.returncode == 137 or 'OutOfMemoryError' in done.stdout + done.stderr:
+    if done.returncode in (137, -9) or 'OutOfMemoryError' in done.stdout + done.stderr:
         raise _RobotCouldNotFinish(f"{args[0]} ran out of memory"
                                    f"{' with ROBOT_JAVA_ARGS=' + ROBOT_JAVA_ARGS if ROBOT_JAVA_ARGS else ''} "
-                                   f"(ROBOT_JAVA_ARGS=-Xmx<n>G gives HermiT more heap, up to what Docker has)")
+                                   f"(ROBOT_JAVA_ARGS=-Xmx<n>G gives HermiT more heap, up to what the machine has)")
     return done
 
 
