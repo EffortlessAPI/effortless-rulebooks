@@ -3635,6 +3635,16 @@ south-park-ontology-in-sdlaf:import-schema a south-park-ontology-in-sdlaf:PageTe
     south-park-ontology-in-sdlaf:pageTextId "import-schema" ;
     south-park-ontology-in-sdlaf:text "The workbook also changes the model itself ({count} fields or formulas). Those are not loaded here: change them in the rulebook." .
 
+south-park-ontology-in-sdlaf:imported-linkml a south-park-ontology-in-sdlaf:PageTexts ;
+    erb:key "imported-linkml" ;
+    south-park-ontology-in-sdlaf:pageTextId "imported-linkml" ;
+    south-park-ontology-in-sdlaf:text "The LinkML data was read. {rows} rows of Talisman's ontology changed to match it." .
+
+south-park-ontology-in-sdlaf:import-stale-linkml a south-park-ontology-in-sdlaf:PageTexts ;
+    erb:key "import-stale-linkml" ;
+    south-park-ontology-in-sdlaf:pageTextId "import-stale-linkml" ;
+    south-park-ontology-in-sdlaf:text "The facts changed while the LinkML data was being read, so it was not loaded. Import it again." .
+
 south-park-ontology-in-sdlaf:aria-views a south-park-ontology-in-sdlaf:PageTexts ;
     erb:key "aria-views" ;
     south-park-ontology-in-sdlaf:pageTextId "aria-views" ;
@@ -4699,8 +4709,3 @@ south-park-ontology-in-sdlaf:a-student-is-a-person a south-park-ontology-in-sdla
     south-park-ontology-in-sdlaf:closedWorldSays "Nothing new to check: the rows hold one role for Butters, the one in effect." ;
     south-park-ontology-in-sdlaf:lesson "A class hierarchy carries membership upward: say what someone does in the words of the town (a role), and the class follows, and the broader class after it." ;
     south-park-ontology-in-sdlaf:sortOrder 6 .
-
-# === Junction-projected base edges (transitive closure seeds) ===
-south-park-ontology-in-sdlaf:Individuals-Marvin south-park-ontology-in-sdlaf:lineage south-park-ontology-in-sdlaf:Individuals-Randy .
-south-park-ontology-in-sdlaf:Individuals-Randy south-park-ontology-in-sdlaf:lineage south-park-ontology-in-sdlaf:Individuals-Stan .
-south-park-ontology-in-sdlaf:Individuals-Randy south-park-ontology-in-sdlaf:lineage south-park-ontology-in-sdlaf:Individuals-Shelly .

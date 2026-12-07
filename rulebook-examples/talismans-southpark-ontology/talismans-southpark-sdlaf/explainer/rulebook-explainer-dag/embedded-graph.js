@@ -2,7 +2,7 @@
 window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
   "$schema": "https://example.com/cmcc-schema/v1",
   "Name": "South Park ontology, in SDLAF",
-  "Description": "Jessica Talisman's South Park ontology as an ordinary rulebook: Schema, Data, Lookups, Aggregations and Formulas. Every fact her page can state is a row or a column of the table it is about (a person, a parenthood, a marriage, a friendship, an enrollment, a grade level), every one of her five rules is a field, and FactPatterns says where each kind of fact lives, so the same facts go to her ontology and come back. This rebuild added two rules to her five, here as in the ontology: Subproperty (a parent is an ancestor) and Transitive (an ancestor of an ancestor is an ancestor), in Ancestries and AncestryPaths.",
+  "Description": "Jessica Talisman's South Park ontology as an ordinary rulebook: Schema, Data, Lookups, Aggregations and side-effect-free Functions. Every fact her page can state is a row or a column of the table it is about (a person, a parenthood, a marriage, a friendship, an enrollment, a grade level), every one of her five rules is a field, and FactPatterns says where each kind of fact lives, so the same facts go to her ontology and come back. This rebuild added two rules to her five, here as in the ontology: Subproperty (a parent is an ancestor) and Transitive (an ancestor of an ancestor is an ancestor), in Ancestries and AncestryPaths.",
   "__meta__": {
     "Description": "Project-level metadata. Transpiler-ignored name/value rows.",
     "schema": [
@@ -24,7 +24,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {"MetaKey": "model_iri", "ValueType": "string", "StringValue": "https://effortlessapi.github.io/effortless-rulebooks/ns/southpark", "JsonValue": null},
       {"MetaKey": "model_prefix", "ValueType": "string", "StringValue": "southpark", "JsonValue": null},
       {"MetaKey": "image_credit", "ValueType": "string", "StringValue": "Character and location portraits are Fandom images, linked from each Things row; South Park is the work of Trey Parker and Matt Stone.", "JsonValue": null},
-      {"MetaKey": "title", "ValueType": "string", "StringValue": "Talisman's South Park ontology, as Schema, Data, Lookups, Aggregations and Formulas", "JsonValue": null}
+      {"MetaKey": "title", "ValueType": "string", "StringValue": "Talisman's South Park ontology, as Schema, Data, Lookups, Aggregations and side-effect-free Functions", "JsonValue": null}
     ]
   },
   "Reasoning": {
@@ -42,7 +42,6 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {"name": "SubpropertyIsOn", "datatype": "boolean", "type": "raw", "nullable": false, "Description": "The Subproperty rule, which this rebuild added: a parent is also an ancestor (isParentOf is a subproperty of isAncestorOf)."},
       {"name": "TransitiveIsOn", "datatype": "boolean", "type": "raw", "nullable": false, "Description": "The Transitive rule, which this rebuild added: an ancestor of an ancestor is an ancestor (isAncestorOf is transitive)."},
       {"name": "SubclassIsOn", "datatype": "boolean", "type": "raw", "nullable": false, "Description": "The Subclass rule, which this rebuild added: a member of a class is a member of the class it is a kind of (a Student is a Person)."},
-      {"name": "CountOfIndividuals", "datatype": "integer", "type": "aggregation", "nullable": false, "Description": "Individuals in the world.", "formula": "=COUNTIFS(Individuals!{{Reasoning}}, Reasoning!{{ReasoningId}})"},
       {"name": "CountOfPeople", "datatype": "integer", "type": "aggregation", "nullable": false, "Description": "Individuals known to be a Person, asserted or concluded.", "formula": "=COUNTIFS(Individuals!{{Reasoning}}, Reasoning!{{ReasoningId}}, Individuals!{{IsPerson}}, TRUE())"},
       {"name": "CountOfSchools", "datatype": "integer", "type": "aggregation", "nullable": false, "Description": "Individuals known to be a School, asserted or concluded.", "formula": "=COUNTIFS(Individuals!{{Reasoning}}, Reasoning!{{ReasoningId}}, Individuals!{{IsSchool}}, TRUE())"},
       {"name": "CountOfStatedParentOf", "datatype": "integer", "type": "aggregation", "nullable": false, "Description": "Stated isParentOf facts.", "formula": "=COUNTIFS(Parenthoods!{{Reasoning}}, Reasoning!{{ReasoningId}}, Parenthoods!{{IsStatedAsParentOf}}, TRUE())"},
@@ -168,8 +167,6 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {"name": "GrandparentCount", "datatype": "integer", "type": "aggregation", "nullable": false, "Description": "Grandparents the Property chain rule concludes.", "formula": "=COUNTIFS(Grandparenthoods!{{Grandchild}}, Individuals!{{IndividualId}}, Grandparenthoods!{{IsConcluded}}, TRUE())"},
       {"name": "DescendantCount", "datatype": "integer", "type": "aggregation", "nullable": false, "Description": "Everybody this individual is an ancestor of, stated or concluded by the Subproperty and Transitive rules: with both off and nothing stated, nobody.", "formula": "=COUNTIFS(Ancestries!{{Ancestor}}, Individuals!{{IndividualId}}, Ancestries!{{Holds}}, TRUE())"},
       {"name": "AncestorCount", "datatype": "integer", "type": "aggregation", "nullable": false, "Description": "Everybody who is an ancestor of this individual, stated or concluded by the Subproperty and Transitive rules.", "formula": "=COUNTIFS(Ancestries!{{Descendant}}, Individuals!{{IndividualId}}, Ancestries!{{Holds}}, TRUE())"},
-      {"name": "RecordedDescendantCount", "datatype": "integer", "type": "aggregation", "nullable": false, "Description": "Everybody below this individual in the family tree as recorded, at any depth: the closure of the parenthood rows (Parenthoods.LineageClosure), whatever the rule switches say. With Inverse, Subproperty and Transitive on and no ancestor stated outright it equals DescendantCount, which is the same answer reached in rounds: a test holds the two to each other.", "formula": "=COUNTIFS(vw_parenthoods_closure!{{FromId}}, Individuals!{{IndividualId}})"},
-      {"name": "RecordedAncestorCount", "datatype": "integer", "type": "aggregation", "nullable": false, "Description": "Everybody above this individual in the family tree as recorded, at any depth: the closure of the parenthood rows, whatever the rule switches say.", "formula": "=COUNTIFS(vw_parenthoods_closure!{{ToId}}, Individuals!{{IndividualId}})"},
       {"name": "StatedSpouseCount", "datatype": "integer", "type": "aggregation", "nullable": false, "Description": "Marriages this individual stated.", "formula": "=COUNTIFS(Marriages!{{PartnerA}}, Individuals!{{IndividualId}})"},
       {"name": "MirroredSpouseCount", "datatype": "integer", "type": "aggregation", "nullable": false, "Description": "Marriages stated by the other partner that the Symmetric rule mirrors to this one.", "formula": "=COUNTIFS(Marriages!{{PartnerB}}, Individuals!{{IndividualId}}, Marriages!{{MirrorIsConcluded}}, TRUE())"},
       {"name": "SpouseCount", "datatype": "integer", "type": "calculated", "nullable": true, "Description": "The is spouse of links this individual's card lists: the marriages it stated, and those stated by the other partner that the Symmetric rule concludes for it.", "formula": "={{StatedSpouseCount}} + {{MirroredSpouseCount}}"},
@@ -211,14 +208,12 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {"name": "ChildOfHolds", "datatype": "boolean", "type": "calculated", "nullable": true, "Description": "Her isChildOf fact holds: stated, or the Inverse rule reads it from the parent's statement.", "formula": "=IF(OR({{IsStatedAsChildOf}}, AND({{InverseIsOn}}, {{IsStatedAsParentOf}})), TRUE())"},
       {"name": "ParentOfIsConcluded", "datatype": "boolean", "type": "calculated", "nullable": true, "Description": "isParentOf is a conclusion here: it holds and nobody stated it.", "formula": "=IF(AND({{ParentOfHolds}}, NOT({{IsStatedAsParentOf}})), TRUE())"},
       {"name": "ChildOfIsConcluded", "datatype": "boolean", "type": "calculated", "nullable": true, "Description": "isChildOf is a conclusion here: it holds and nobody stated it.", "formula": "=IF(AND({{ChildOfHolds}}, NOT({{IsStatedAsChildOf}})), TRUE())"},
-      {"name": "ChildOfSentence", "datatype": "string", "type": "calculated", "nullable": true, "Description": "The parenthood in words, from the child's end.", "formula": "=CONCAT({{ChildLabel}}, \" is child of \", {{ParentLabel}})"},
       {"name": "ParentChildKey", "datatype": "string", "type": "calculated", "nullable": true, "Description": "The pair, parent first.", "formula": "=CONCAT({{Parent}}, \"|\", {{Child}})"},
       {"name": "ChildParentKey", "datatype": "string", "type": "calculated", "nullable": true, "Description": "The pair, child first.", "formula": "=CONCAT({{Child}}, \"|\", {{Parent}})"},
       {"name": "SpouseAsStatedCount", "datatype": "integer", "type": "aggregation", "nullable": false, "Description": "Marriages stated from this parent to this child.", "formula": "=COUNTIFS(Marriages!{{PairKey}}, {{ParentChildKey}})"},
       {"name": "SpouseAsMirroredCount", "datatype": "integer", "type": "aggregation", "nullable": false, "Description": "Marriages stated from this child to this parent, which the Symmetric rule mirrors.", "formula": "=COUNTIFS(Marriages!{{PairKey}}, {{ChildParentKey}})"},
       {"name": "ParentIsSpouseOfChild", "datatype": "boolean", "type": "calculated", "nullable": true, "Description": "The parent is also the child's spouse: stated, or mirrored by the Symmetric rule.", "formula": "=OR({{SpouseAsStatedCount}} > 0, AND({{SymmetricIsOn}}, {{SpouseAsMirroredCount}} > 0))"},
       {"name": "IsContradiction", "datatype": "boolean", "type": "calculated", "nullable": true, "Description": "The Disjoint rule objects: the parent is also the spouse of the same person.", "formula": "=IF(AND({{DisjointIsOn}}, {{ParentOfHolds}}, {{ParentIsSpouseOfChild}}), TRUE())"},
-      {"name": "LineageClosure", "datatype": "string", "type": "closure", "nullable": true, "Description": "The family tree as recorded: everybody a parenthood row leads to, at any depth (vw_parenthoods_closure: from_id, to_id, hop_distance, is_inferred). A true transitive closure, which each engine computes by its own means, with no rounds and no limit of depth. It reads every parenthood on record, whichever end stated it, and asks no rule. The Transitive RULE, which a switch turns on and off and which also reads stated ancestors, is Ancestries.", "EdgeTable": "Parenthoods", "FromColumn": "Parent", "ToColumn": "Child"},
       {"name": "IsSelfLink", "datatype": "boolean", "type": "calculated", "nullable": true, "formula": "=IF(AND({{ParentOfHolds}}, {{Parent}} = {{Child}}), TRUE())", "Description": "A contradiction: nobody is their own parent (isParentOf is irreflexive)."},
       {"name": "ReverseRowCount", "datatype": "integer", "type": "aggregation", "nullable": true, "formula": "=COUNTIFS(Parenthoods!{{ParentChildKey}}, {{ChildParentKey}}, Parenthoods!{{ParentOfHolds}}, TRUE())", "Description": "How many parenthoods run the other way between the same two people and hold as parent of."},
       {"name": "IsReversed", "datatype": "boolean", "type": "calculated", "nullable": true, "formula": "=IF(AND({{ParentOfHolds}}, {{ReverseRowCount}} > 0, {{Parent}} <> {{Child}}), TRUE())", "Description": "A contradiction: two people cannot each be the other's parent (isParentOf is asymmetric)."}
@@ -244,10 +239,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {"name": "ReverseKey", "datatype": "string", "type": "calculated", "nullable": true, "Description": "The same pair from the other end.", "formula": "=CONCAT({{PartnerB}}, \"|\", {{PartnerA}})"},
       {"name": "ReverseStatedCount", "datatype": "integer", "type": "aggregation", "nullable": false, "Description": "Rows stating the same link from the other end.", "formula": "=COUNTIFS(Marriages!{{PairKey}}, {{ReverseKey}})"},
       {"name": "ReverseIsStated", "datatype": "boolean", "type": "calculated", "nullable": true, "Description": "The other one stated it too.", "formula": "={{ReverseStatedCount}} > 0"},
-      {"name": "IsOnlyStatement", "datatype": "boolean", "type": "calculated", "nullable": true, "Description": "This is the only row for this pair.", "formula": "=NOT({{ReverseIsStated}})"},
-      {"name": "MirrorHolds", "datatype": "boolean", "type": "calculated", "nullable": true, "Description": "Her isSpouseOf fact holds from the other end too: stated there, or the Symmetric rule mirrors this row.", "formula": "=IF(OR({{SymmetricIsOn}}, {{ReverseIsStated}}), TRUE())"},
       {"name": "MirrorIsConcluded", "datatype": "boolean", "type": "calculated", "nullable": true, "Description": "The mirrored fact is a conclusion: the Symmetric rule is on and the other end did not state it.", "formula": "=IF(AND({{SymmetricIsOn}}, NOT({{ReverseIsStated}})), TRUE())"},
-      {"name": "MirrorSentence", "datatype": "string", "type": "calculated", "nullable": true, "Description": "The mirrored fact in words.", "formula": "=CONCAT({{PartnerBLabel}}, \" is spouse of \", {{PartnerALabel}})"},
       {"name": "IsSelfLink", "datatype": "boolean", "type": "calculated", "nullable": true, "formula": "=IF({{PartnerA}} = {{PartnerB}}, TRUE())", "Description": "A contradiction: nobody is linked to themselves this way (the property is irreflexive)."}
     ],
     "data": [
@@ -269,10 +261,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {"name": "ReverseKey", "datatype": "string", "type": "calculated", "nullable": true, "Description": "The same pair from the other end.", "formula": "=CONCAT({{FriendB}}, \"|\", {{FriendA}})"},
       {"name": "ReverseStatedCount", "datatype": "integer", "type": "aggregation", "nullable": false, "Description": "Rows stating the same link from the other end.", "formula": "=COUNTIFS(Friendships!{{PairKey}}, {{ReverseKey}})"},
       {"name": "ReverseIsStated", "datatype": "boolean", "type": "calculated", "nullable": true, "Description": "The other one stated it too.", "formula": "={{ReverseStatedCount}} > 0"},
-      {"name": "IsOnlyStatement", "datatype": "boolean", "type": "calculated", "nullable": true, "Description": "This is the only row for this pair.", "formula": "=NOT({{ReverseIsStated}})"},
-      {"name": "MirrorHolds", "datatype": "boolean", "type": "calculated", "nullable": true, "Description": "Her isFriendOf fact holds from the other end too: stated there, or the Symmetric rule mirrors this row.", "formula": "=IF(OR({{SymmetricIsOn}}, {{ReverseIsStated}}), TRUE())"},
       {"name": "MirrorIsConcluded", "datatype": "boolean", "type": "calculated", "nullable": true, "Description": "The mirrored fact is a conclusion: the Symmetric rule is on and the other end did not state it.", "formula": "=IF(AND({{SymmetricIsOn}}, NOT({{ReverseIsStated}})), TRUE())"},
-      {"name": "MirrorSentence", "datatype": "string", "type": "calculated", "nullable": true, "Description": "The mirrored fact in words.", "formula": "=CONCAT({{FriendBLabel}}, \" is friend of \", {{FriendALabel}})"},
       {"name": "IsSelfLink", "datatype": "boolean", "type": "calculated", "nullable": true, "formula": "=IF({{FriendA}} = {{FriendB}}, TRUE())", "Description": "A contradiction: nobody is linked to themselves this way (the property is irreflexive)."}
     ],
     "data": [
@@ -672,8 +661,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {"name": "StatedSeq", "datatype": "integer", "type": "raw", "nullable": false, "Description": "When it was stated: a later statement has a higher number."},
       {"name": "IsOn", "datatype": "boolean", "type": "raw", "nullable": false, "Description": "The statement is switched on. One switched off still counts as the latest: it replaces the earlier ones without being in effect itself."},
       {"name": "IndividualLatestSeq", "datatype": "integer", "type": "lookup", "nullable": true, "Description": "When the individual's latest record of this kind was stated.", "formula": "=INDEX(Individuals!{{LatestGradeLevelSeq}}, MATCH({{Individual}}, Individuals!{{IndividualId}}, 0))"},
-      {"name": "IsCurrent", "datatype": "boolean", "type": "calculated", "nullable": true, "Description": "This is the record in effect: the latest one stated, and switched on.", "formula": "=AND({{IsOn}}, {{StatedSeq}} = {{IndividualLatestSeq}})"},
-      {"name": "KeyIsCanonical", "datatype": "boolean", "type": "calculated", "nullable": true, "Description": "The key is individual|property|sequence, which the current-record lookup relies on.", "formula": "={{GradeLevelRecordId}} = CONCAT({{Individual}}, \"|hasGradeLevel|\", {{StatedSeq}})"}
+      {"name": "IsCurrent", "datatype": "boolean", "type": "calculated", "nullable": true, "Description": "This is the record in effect: the latest one stated, and switched on.", "formula": "=AND({{IsOn}}, {{StatedSeq}} = {{IndividualLatestSeq}})"}
     ],
     "data": [
       {"GradeLevelRecordId": "Stan|hasGradeLevel|8", "Reasoning": "south-park", "Individual": "Stan", "GradeLevel": 4, "StatedSeq": 8, "IsOn": true}
@@ -691,8 +679,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {"name": "StatedSeq", "datatype": "integer", "type": "raw", "nullable": false, "Description": "When it was stated: a later statement has a higher number."},
       {"name": "IsOn", "datatype": "boolean", "type": "raw", "nullable": false, "Description": "The statement is switched on. One switched off still counts as the latest: it replaces the earlier ones without being in effect itself."},
       {"name": "IndividualLatestSeq", "datatype": "integer", "type": "lookup", "nullable": true, "Description": "When the individual's latest record of this kind was stated.", "formula": "=INDEX(Individuals!{{LatestRoleSeq}}, MATCH({{Individual}}, Individuals!{{IndividualId}}, 0))"},
-      {"name": "IsCurrent", "datatype": "boolean", "type": "calculated", "nullable": true, "Description": "This is the record in effect: the latest one stated, and switched on.", "formula": "=AND({{IsOn}}, {{StatedSeq}} = {{IndividualLatestSeq}})"},
-      {"name": "KeyIsCanonical", "datatype": "boolean", "type": "calculated", "nullable": true, "Description": "The key is individual|property|sequence, which the current-record lookup relies on.", "formula": "={{RoleRecordId}} = CONCAT({{Individual}}, \"|hasRole|\", {{StatedSeq}})"}
+      {"name": "IsCurrent", "datatype": "boolean", "type": "calculated", "nullable": true, "Description": "This is the record in effect: the latest one stated, and switched on.", "formula": "=AND({{IsOn}}, {{StatedSeq}} = {{IndividualLatestSeq}})"}
     ],
     "data": [
       {"RoleRecordId": "Stan|hasRole|9", "Reasoning": "south-park", "Individual": "Stan", "Role": "Student", "StatedSeq": 9, "IsOn": true}
@@ -885,6 +872,8 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {"PageTextId": "imported-model", "Text": "The workbook was read. {rows} rows of Talisman's ontology changed to match it."},
       {"PageTextId": "import-stale", "Text": "The facts changed while the workbook was being read, so it was not loaded. Import it again."},
       {"PageTextId": "import-schema", "Text": "The workbook also changes the model itself ({count} fields or formulas). Those are not loaded here: change them in the rulebook."},
+      {"PageTextId": "imported-linkml", "Text": "The LinkML data was read. {rows} rows of Talisman's ontology changed to match it."},
+      {"PageTextId": "import-stale-linkml", "Text": "The facts changed while the LinkML data was being read, so it was not loaded. Import it again."},
       {"PageTextId": "aria-views", "Text": "Views of the town"},
       {"PageTextId": "aria-tabs", "Text": "What to show"},
       {"PageTextId": "aria-town", "Text": "The town, its graph and its rules"},
@@ -1171,26 +1160,6 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "table": "Reasoning",
             "field": "Label",
             "label": "label"
-          }
-        ],
-        "structure": null
-      },
-      "Reasoning.CountOfIndividuals": {
-        "table": "Reasoning",
-        "field": "CountOfIndividuals",
-        "kind": "rollup",
-        "rule": "A reasoning's count of individuals is the number of individuals related to the reasoning.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "Individuals",
-            "field": "Reasoning",
-            "label": "reasoning"
-          },
-          {
-            "table": "Reasoning",
-            "field": "ReasoningId",
-            "label": "reasoning ID"
           }
         ],
         "structure": null
@@ -3452,46 +3421,6 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         ],
         "structure": null
       },
-      "Individuals.RecordedDescendantCount": {
-        "table": "Individuals",
-        "field": "RecordedDescendantCount",
-        "kind": "rollup",
-        "rule": "An individual's recorded descendant count is the number of vw parenthoods closure related to the individual.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "vw_parenthoods_closure",
-            "field": "FromId",
-            "label": "from ID"
-          },
-          {
-            "table": "Individuals",
-            "field": "IndividualId",
-            "label": "individual ID"
-          }
-        ],
-        "structure": null
-      },
-      "Individuals.RecordedAncestorCount": {
-        "table": "Individuals",
-        "field": "RecordedAncestorCount",
-        "kind": "rollup",
-        "rule": "An individual's recorded ancestor count is the number of vw parenthoods closure related to the individual.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "vw_parenthoods_closure",
-            "field": "ToId",
-            "label": "to ID"
-          },
-          {
-            "table": "Individuals",
-            "field": "IndividualId",
-            "label": "individual ID"
-          }
-        ],
-        "structure": null
-      },
       "Individuals.StatedSpouseCount": {
         "table": "Individuals",
         "field": "StatedSpouseCount",
@@ -4113,26 +4042,6 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           ]
         }
       },
-      "Parenthoods.ChildOfSentence": {
-        "table": "Parenthoods",
-        "field": "ChildOfSentence",
-        "kind": "formula",
-        "rule": "A parenthood's child of sentence is computed as the child label, followed by “ is child of ”, followed by the parent label.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "Parenthoods",
-            "field": "ChildLabel",
-            "label": "child label"
-          },
-          {
-            "table": "Parenthoods",
-            "field": "ParentLabel",
-            "label": "parent label"
-          }
-        ],
-        "structure": null
-      },
       "Parenthoods.ParentChildKey": {
         "table": "Parenthoods",
         "field": "ParentChildKey",
@@ -4606,60 +4515,6 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         ],
         "structure": null
       },
-      "Marriages.IsOnlyStatement": {
-        "table": "Marriages",
-        "field": "IsOnlyStatement",
-        "kind": "formula",
-        "rule": "A marriage is considered only-statement if the reverse is stated flag is not set.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "Marriages",
-            "field": "ReverseIsStated",
-            "label": "reverse is stated"
-          }
-        ],
-        "structure": null
-      },
-      "Marriages.MirrorHolds": {
-        "table": "Marriages",
-        "field": "MirrorHolds",
-        "kind": "formula",
-        "rule": "A marriage is flagged mirror holds if at least one of the following holds: the symmetric is on flag is set or the reverse is stated flag is set.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "Marriages",
-            "field": "SymmetricIsOn",
-            "label": "symmetric is on"
-          },
-          {
-            "table": "Marriages",
-            "field": "ReverseIsStated",
-            "label": "reverse is stated"
-          }
-        ],
-        "structure": {
-          "kind": "priority",
-          "headline": "A marriage is flagged mirror holds if any of the following:",
-          "cases": [],
-          "children": [
-            {
-              "kind": "any",
-              "children": [
-                {
-                  "kind": "leaf",
-                  "text": "the symmetric is on flag is set"
-                },
-                {
-                  "kind": "leaf",
-                  "text": "the reverse is stated flag is set"
-                }
-              ]
-            }
-          ]
-        }
-      },
       "Marriages.MirrorIsConcluded": {
         "table": "Marriages",
         "field": "MirrorIsConcluded",
@@ -4698,26 +4553,6 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             }
           ]
         }
-      },
-      "Marriages.MirrorSentence": {
-        "table": "Marriages",
-        "field": "MirrorSentence",
-        "kind": "formula",
-        "rule": "A marriage's mirror sentence is computed as the partner b label, followed by “ is spouse of ”, followed by the partner a label.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "Marriages",
-            "field": "PartnerBLabel",
-            "label": "partner b label"
-          },
-          {
-            "table": "Marriages",
-            "field": "PartnerALabel",
-            "label": "partner a label"
-          }
-        ],
-        "structure": null
       },
       "Marriages.IsSelfLink": {
         "table": "Marriages",
@@ -4909,60 +4744,6 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         ],
         "structure": null
       },
-      "Friendships.IsOnlyStatement": {
-        "table": "Friendships",
-        "field": "IsOnlyStatement",
-        "kind": "formula",
-        "rule": "A friendship is considered only-statement if the reverse is stated flag is not set.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "Friendships",
-            "field": "ReverseIsStated",
-            "label": "reverse is stated"
-          }
-        ],
-        "structure": null
-      },
-      "Friendships.MirrorHolds": {
-        "table": "Friendships",
-        "field": "MirrorHolds",
-        "kind": "formula",
-        "rule": "A friendship is flagged mirror holds if at least one of the following holds: the symmetric is on flag is set or the reverse is stated flag is set.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "Friendships",
-            "field": "SymmetricIsOn",
-            "label": "symmetric is on"
-          },
-          {
-            "table": "Friendships",
-            "field": "ReverseIsStated",
-            "label": "reverse is stated"
-          }
-        ],
-        "structure": {
-          "kind": "priority",
-          "headline": "A friendship is flagged mirror holds if any of the following:",
-          "cases": [],
-          "children": [
-            {
-              "kind": "any",
-              "children": [
-                {
-                  "kind": "leaf",
-                  "text": "the symmetric is on flag is set"
-                },
-                {
-                  "kind": "leaf",
-                  "text": "the reverse is stated flag is set"
-                }
-              ]
-            }
-          ]
-        }
-      },
       "Friendships.MirrorIsConcluded": {
         "table": "Friendships",
         "field": "MirrorIsConcluded",
@@ -5001,26 +4782,6 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             }
           ]
         }
-      },
-      "Friendships.MirrorSentence": {
-        "table": "Friendships",
-        "field": "MirrorSentence",
-        "kind": "formula",
-        "rule": "A friendship's mirror sentence is computed as the friend b label, followed by “ is friend of ”, followed by the friend a label.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "Friendships",
-            "field": "FriendBLabel",
-            "label": "friend b label"
-          },
-          {
-            "table": "Friendships",
-            "field": "FriendALabel",
-            "label": "friend a label"
-          }
-        ],
-        "structure": null
       },
       "Friendships.IsSelfLink": {
         "table": "Friendships",
@@ -7445,31 +7206,6 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           ]
         }
       },
-      "GradeLevelRecords.KeyIsCanonical": {
-        "table": "GradeLevelRecords",
-        "field": "KeyIsCanonical",
-        "kind": "formula",
-        "rule": "A grade level record is flagged key is canonical if the grade level record ID is the individual, followed by “|hasGradeLevel|”, followed by the stated seq.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "GradeLevelRecords",
-            "field": "GradeLevelRecordId",
-            "label": "grade level record ID"
-          },
-          {
-            "table": "GradeLevelRecords",
-            "field": "Individual",
-            "label": "individual"
-          },
-          {
-            "table": "GradeLevelRecords",
-            "field": "StatedSeq",
-            "label": "stated seq"
-          }
-        ],
-        "structure": null
-      },
       "RoleRecords.Name": {
         "table": "RoleRecords",
         "field": "Name",
@@ -7583,31 +7319,6 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             }
           ]
         }
-      },
-      "RoleRecords.KeyIsCanonical": {
-        "table": "RoleRecords",
-        "field": "KeyIsCanonical",
-        "kind": "formula",
-        "rule": "A role record is flagged key is canonical if the role record ID is the individual, followed by “|hasRole|”, followed by the stated seq.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "RoleRecords",
-            "field": "RoleRecordId",
-            "label": "role record ID"
-          },
-          {
-            "table": "RoleRecords",
-            "field": "Individual",
-            "label": "individual"
-          },
-          {
-            "table": "RoleRecords",
-            "field": "StatedSeq",
-            "label": "stated seq"
-          }
-        ],
-        "structure": null
       },
       "OtherFacts.Name": {
         "table": "OtherFacts",
@@ -7830,4 +7541,4 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "WorldCases": "world case"
     }
   }
-}, stamp: "9fa0118e05b6aae6" };
+}, stamp: "cf1e506e839ea9c5" };

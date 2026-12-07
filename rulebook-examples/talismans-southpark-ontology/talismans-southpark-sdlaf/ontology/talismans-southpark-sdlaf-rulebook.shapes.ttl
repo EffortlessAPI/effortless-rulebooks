@@ -403,22 +403,6 @@
         sh:message "Individuals ancestor count must hold a value of type xsd:integer"
     ] .
 
-<https://effortlessapi.github.io/effortless-rulebooks/ns/southpark#shape-Individuals_RecordedDescendantCount> a sh:NodeShape ;
-    sh:targetSubjectsOf southpark:Individuals_RecordedDescendantCount ;
-    sh:property [
-        sh:path southpark:Individuals_RecordedDescendantCount ;
-        sh:datatype xsd:integer ;
-        sh:message "Individuals recorded descendant count must hold a value of type xsd:integer"
-    ] .
-
-<https://effortlessapi.github.io/effortless-rulebooks/ns/southpark#shape-Individuals_RecordedAncestorCount> a sh:NodeShape ;
-    sh:targetSubjectsOf southpark:Individuals_RecordedAncestorCount ;
-    sh:property [
-        sh:path southpark:Individuals_RecordedAncestorCount ;
-        sh:datatype xsd:integer ;
-        sh:message "Individuals recorded ancestor count must hold a value of type xsd:integer"
-    ] .
-
 <https://effortlessapi.github.io/effortless-rulebooks/ns/southpark#shape-Individuals_StatedSpouseCount> a sh:NodeShape ;
     sh:targetSubjectsOf southpark:Individuals_StatedSpouseCount ;
     sh:property [

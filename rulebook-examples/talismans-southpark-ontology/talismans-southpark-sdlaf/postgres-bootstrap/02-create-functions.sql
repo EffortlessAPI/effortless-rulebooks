@@ -160,16 +160,6 @@ RETURNS TEXT AS $$
   SELECT ((SELECT NULLIF(label, '') FROM reasoning WHERE reasoning_id = p_reasoning_id))::text;
 $$ LANGUAGE sql STABLE;
 
--- calc_reasoning_count_of_individuals
--- Field: Reasoning.CountOfIndividuals
--- Type: aggregation | DataType: integer | Returns: INTEGER
-
-
-CREATE OR REPLACE FUNCTION calc_reasoning_count_of_individuals(p_reasoning_id TEXT)
-RETURNS INTEGER AS $$
-  SELECT ((SELECT COUNT(*) FROM individuals WHERE reasoning = (SELECT NULLIF(reasoning_id, '') FROM reasoning WHERE reasoning_id = p_reasoning_id)))::integer;
-$$ LANGUAGE sql STABLE;
-
 -- calc_reasoning_count_of_people
 -- Field: Reasoning.CountOfPeople
 -- Type: aggregation | DataType: integer | Returns: INTEGER
@@ -1201,26 +1191,6 @@ RETURNS INTEGER AS $$
   SELECT ((SELECT COUNT(*) FROM ancestries erb_r1 WHERE descendant = (SELECT (SELECT NULLIF(individual_id, '') FROM individuals WHERE individual_id = p_individual_id)) AND ((SELECT (CASE WHEN (calc_ancestries_holds_after_round6(erb_r1.ancestry_id) = 'true') THEN TRUE ELSE NULL END)::boolean))::boolean = TRUE))::integer;
 $$ LANGUAGE sql STABLE;
 
--- calc_individuals_recorded_descendant_count
--- Field: Individuals.RecordedDescendantCount
--- Type: aggregation | DataType: integer | Returns: INTEGER
-
-
-CREATE OR REPLACE FUNCTION calc_individuals_recorded_descendant_count(p_individual_id TEXT)
-RETURNS INTEGER AS $$
-  SELECT ((SELECT COUNT(*) FROM vw_parenthoods_closure WHERE from_id = (SELECT NULLIF(individual_id, '') FROM individuals WHERE individual_id = p_individual_id)))::integer;
-$$ LANGUAGE sql STABLE;
-
--- calc_individuals_recorded_ancestor_count
--- Field: Individuals.RecordedAncestorCount
--- Type: aggregation | DataType: integer | Returns: INTEGER
-
-
-CREATE OR REPLACE FUNCTION calc_individuals_recorded_ancestor_count(p_individual_id TEXT)
-RETURNS INTEGER AS $$
-  SELECT ((SELECT COUNT(*) FROM vw_parenthoods_closure WHERE to_id = (SELECT NULLIF(individual_id, '') FROM individuals WHERE individual_id = p_individual_id)))::integer;
-$$ LANGUAGE sql STABLE;
-
 -- calc_individuals_stated_spouse_count
 -- Field: Individuals.StatedSpouseCount
 -- Type: aggregation | DataType: integer | Returns: INTEGER
@@ -1480,16 +1450,6 @@ RETURNS BOOLEAN AS $$
   SELECT (CASE WHEN (COALESCE(calc_parenthoods_child_of_holds(p_parenthood_id), FALSE) AND COALESCE(NOT (COALESCE(COALESCE((SELECT is_stated_as_child_of FROM parenthoods WHERE parenthood_id = p_parenthood_id), FALSE), FALSE)), FALSE)) THEN TRUE ELSE NULL END)::boolean;
 $$ LANGUAGE sql STABLE;
 
--- calc_parenthoods_child_of_sentence
--- Field: Parenthoods.ChildOfSentence
--- Type: calculated | DataType: string | Returns: TEXT
-
-
-CREATE OR REPLACE FUNCTION calc_parenthoods_child_of_sentence(p_parenthood_id TEXT)
-RETURNS TEXT AS $$
-  SELECT (CONCAT(calc_parenthoods_child_label(p_parenthood_id), ' is child of ', calc_parenthoods_parent_label(p_parenthood_id)))::text;
-$$ LANGUAGE sql STABLE;
-
 -- calc_parenthoods_parent_child_key
 -- Field: Parenthoods.ParentChildKey
 -- Type: calculated | DataType: string | Returns: TEXT
@@ -1663,26 +1623,6 @@ RETURNS BOOLEAN AS $$
   SELECT (COALESCE((calc_marriages_reverse_stated_count(p_marriage_id))::NUMERIC, 0) > 0)::boolean;
 $$ LANGUAGE sql STABLE;
 
--- calc_marriages_is_only_statement
--- Field: Marriages.IsOnlyStatement
--- Type: calculated | DataType: boolean | Returns: BOOLEAN
-
-
-CREATE OR REPLACE FUNCTION calc_marriages_is_only_statement(p_marriage_id TEXT)
-RETURNS BOOLEAN AS $$
-  SELECT (NOT (COALESCE(calc_marriages_reverse_is_stated(p_marriage_id), FALSE)))::boolean;
-$$ LANGUAGE sql STABLE;
-
--- calc_marriages_mirror_holds
--- Field: Marriages.MirrorHolds
--- Type: calculated | DataType: boolean | Returns: BOOLEAN
-
-
-CREATE OR REPLACE FUNCTION calc_marriages_mirror_holds(p_marriage_id TEXT)
-RETURNS BOOLEAN AS $$
-  SELECT (CASE WHEN (COALESCE(calc_marriages_symmetric_is_on(p_marriage_id), FALSE) OR COALESCE(calc_marriages_reverse_is_stated(p_marriage_id), FALSE)) THEN TRUE ELSE NULL END)::boolean;
-$$ LANGUAGE sql STABLE;
-
 -- calc_marriages_mirror_is_concluded
 -- Field: Marriages.MirrorIsConcluded
 -- Type: calculated | DataType: boolean | Returns: BOOLEAN
@@ -1691,16 +1631,6 @@ $$ LANGUAGE sql STABLE;
 CREATE OR REPLACE FUNCTION calc_marriages_mirror_is_concluded(p_marriage_id TEXT)
 RETURNS BOOLEAN AS $$
   SELECT (CASE WHEN (COALESCE(calc_marriages_symmetric_is_on(p_marriage_id), FALSE) AND COALESCE(NOT (COALESCE(calc_marriages_reverse_is_stated(p_marriage_id), FALSE)), FALSE)) THEN TRUE ELSE NULL END)::boolean;
-$$ LANGUAGE sql STABLE;
-
--- calc_marriages_mirror_sentence
--- Field: Marriages.MirrorSentence
--- Type: calculated | DataType: string | Returns: TEXT
-
-
-CREATE OR REPLACE FUNCTION calc_marriages_mirror_sentence(p_marriage_id TEXT)
-RETURNS TEXT AS $$
-  SELECT (CONCAT(calc_marriages_partner_b_label(p_marriage_id), ' is spouse of ', calc_marriages_partner_a_label(p_marriage_id)))::text;
 $$ LANGUAGE sql STABLE;
 
 -- calc_marriages_is_self_link
@@ -1796,26 +1726,6 @@ RETURNS BOOLEAN AS $$
   SELECT (COALESCE((calc_friendships_reverse_stated_count(p_friendship_id))::NUMERIC, 0) > 0)::boolean;
 $$ LANGUAGE sql STABLE;
 
--- calc_friendships_is_only_statement
--- Field: Friendships.IsOnlyStatement
--- Type: calculated | DataType: boolean | Returns: BOOLEAN
-
-
-CREATE OR REPLACE FUNCTION calc_friendships_is_only_statement(p_friendship_id TEXT)
-RETURNS BOOLEAN AS $$
-  SELECT (NOT (COALESCE(calc_friendships_reverse_is_stated(p_friendship_id), FALSE)))::boolean;
-$$ LANGUAGE sql STABLE;
-
--- calc_friendships_mirror_holds
--- Field: Friendships.MirrorHolds
--- Type: calculated | DataType: boolean | Returns: BOOLEAN
-
-
-CREATE OR REPLACE FUNCTION calc_friendships_mirror_holds(p_friendship_id TEXT)
-RETURNS BOOLEAN AS $$
-  SELECT (CASE WHEN (COALESCE(calc_friendships_symmetric_is_on(p_friendship_id), FALSE) OR COALESCE(calc_friendships_reverse_is_stated(p_friendship_id), FALSE)) THEN TRUE ELSE NULL END)::boolean;
-$$ LANGUAGE sql STABLE;
-
 -- calc_friendships_mirror_is_concluded
 -- Field: Friendships.MirrorIsConcluded
 -- Type: calculated | DataType: boolean | Returns: BOOLEAN
@@ -1824,16 +1734,6 @@ $$ LANGUAGE sql STABLE;
 CREATE OR REPLACE FUNCTION calc_friendships_mirror_is_concluded(p_friendship_id TEXT)
 RETURNS BOOLEAN AS $$
   SELECT (CASE WHEN (COALESCE(calc_friendships_symmetric_is_on(p_friendship_id), FALSE) AND COALESCE(NOT (COALESCE(calc_friendships_reverse_is_stated(p_friendship_id), FALSE)), FALSE)) THEN TRUE ELSE NULL END)::boolean;
-$$ LANGUAGE sql STABLE;
-
--- calc_friendships_mirror_sentence
--- Field: Friendships.MirrorSentence
--- Type: calculated | DataType: string | Returns: TEXT
-
-
-CREATE OR REPLACE FUNCTION calc_friendships_mirror_sentence(p_friendship_id TEXT)
-RETURNS TEXT AS $$
-  SELECT (CONCAT(calc_friendships_friend_b_label(p_friendship_id), ' is friend of ', calc_friendships_friend_a_label(p_friendship_id)))::text;
 $$ LANGUAGE sql STABLE;
 
 -- calc_friendships_is_self_link
@@ -2688,16 +2588,6 @@ RETURNS BOOLEAN AS $$
   SELECT ((COALESCE(COALESCE((SELECT is_on FROM grade_level_records WHERE grade_level_record_id = p_grade_level_record_id), FALSE), FALSE) AND COALESCE(COALESCE((SELECT stated_seq FROM grade_level_records WHERE grade_level_record_id = p_grade_level_record_id), 0) = COALESCE(calc_grade_level_records_individual_latest_seq(p_grade_level_record_id), 0), FALSE)))::boolean;
 $$ LANGUAGE sql STABLE;
 
--- calc_grade_level_records_key_is_canonical
--- Field: GradeLevelRecords.KeyIsCanonical
--- Type: calculated | DataType: boolean | Returns: BOOLEAN
-
-
-CREATE OR REPLACE FUNCTION calc_grade_level_records_key_is_canonical(p_grade_level_record_id TEXT)
-RETURNS BOOLEAN AS $$
-  SELECT (COALESCE((SELECT NULLIF(grade_level_record_id, '') FROM grade_level_records WHERE grade_level_record_id = p_grade_level_record_id), '') = COALESCE(CONCAT((SELECT NULLIF(individual, '') FROM grade_level_records WHERE grade_level_record_id = p_grade_level_record_id), '|hasGradeLevel|', (SELECT stated_seq FROM grade_level_records WHERE grade_level_record_id = p_grade_level_record_id)), ''))::boolean;
-$$ LANGUAGE sql STABLE;
-
 -- calc_role_records_individual_label
 -- Field: RoleRecords.IndividualLabel
 -- Type: lookup | DataType: string | Returns: TEXT
@@ -2738,16 +2628,6 @@ $$ LANGUAGE sql STABLE;
 CREATE OR REPLACE FUNCTION calc_role_records_is_current(p_role_record_id TEXT)
 RETURNS BOOLEAN AS $$
   SELECT ((COALESCE(COALESCE((SELECT is_on FROM role_records WHERE role_record_id = p_role_record_id), FALSE), FALSE) AND COALESCE(COALESCE((SELECT stated_seq FROM role_records WHERE role_record_id = p_role_record_id), 0) = COALESCE(calc_role_records_individual_latest_seq(p_role_record_id), 0), FALSE)))::boolean;
-$$ LANGUAGE sql STABLE;
-
--- calc_role_records_key_is_canonical
--- Field: RoleRecords.KeyIsCanonical
--- Type: calculated | DataType: boolean | Returns: BOOLEAN
-
-
-CREATE OR REPLACE FUNCTION calc_role_records_key_is_canonical(p_role_record_id TEXT)
-RETURNS BOOLEAN AS $$
-  SELECT (COALESCE((SELECT NULLIF(role_record_id, '') FROM role_records WHERE role_record_id = p_role_record_id), '') = COALESCE(CONCAT((SELECT NULLIF(individual, '') FROM role_records WHERE role_record_id = p_role_record_id), '|hasRole|', (SELECT stated_seq FROM role_records WHERE role_record_id = p_role_record_id)), ''))::boolean;
 $$ LANGUAGE sql STABLE;
 
 -- calc_other_facts_name

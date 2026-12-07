@@ -1267,6 +1267,12 @@ INSERT INTO page_texts (page_text_id, text)
 VALUES ('import-schema', 'The workbook also changes the model itself ({count} fields or formulas). Those are not loaded here: change them in the rulebook.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
+VALUES ('imported-linkml', 'The LinkML data was read. {rows} rows of Talisman''s ontology changed to match it.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('import-stale-linkml', 'The facts changed while the LinkML data was being read, so it was not loaded. Import it again.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
 VALUES ('aria-views', 'Views of the town') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)

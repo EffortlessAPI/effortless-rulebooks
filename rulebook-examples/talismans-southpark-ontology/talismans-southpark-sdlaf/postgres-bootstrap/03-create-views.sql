@@ -51,7 +51,6 @@ SELECT
   t.subproperty_is_on,                                                          -- The Subproperty rule, which this rebuild added: a parent is also an ancestor (isParentOf is a subproperty of isAncestorOf).
   t.transitive_is_on,                                                           -- The Transitive rule, which this rebuild added: an ancestor of an ancestor is an ancestor (isAncestorOf is transitive).
   t.subclass_is_on,                                                             -- The Subclass rule, which this rebuild added: a member of a class is a member of the class it is a kind of (a Student is a Person).
-  calc_reasoning_count_of_individuals(t.reasoning_id) AS count_of_individuals,  -- Individuals in the world.
   calc_reasoning_count_of_people(t.reasoning_id) AS count_of_people,            -- Individuals known to be a Person, asserted or concluded.
   calc_reasoning_count_of_schools(t.reasoning_id) AS count_of_schools,          -- Individuals known to be a School, asserted or concluded.
   calc_reasoning_count_of_stated_parent_of(t.reasoning_id) AS count_of_stated_parent_of,-- Stated isParentOf facts.
@@ -167,8 +166,6 @@ SELECT
   calc_individuals_grandparent_count(t.individual_id) AS grandparent_count,     -- Grandparents the Property chain rule concludes.
   calc_individuals_descendant_count(t.individual_id) AS descendant_count,       -- Everybody this individual is an ancestor of, stated or concluded by the Subproperty and Transitive rules: with both off and nothing stated, nobody.
   calc_individuals_ancestor_count(t.individual_id) AS ancestor_count,           -- Everybody who is an ancestor of this individual, stated or concluded by the Subproperty and Transitive rules.
-  calc_individuals_recorded_descendant_count(t.individual_id) AS recorded_descendant_count,-- Everybody below this individual in the family tree as recorded, at any depth: the closure of the parenthood rows (Parenthoods.LineageClosure), whatever the rule switches say. With Inverse, Subproperty and Transitive on and no ancestor stated outright it equals DescendantCount, which is the same answer reached in rounds: a test holds the two to each other.
-  calc_individuals_recorded_ancestor_count(t.individual_id) AS recorded_ancestor_count,-- Everybody above this individual in the family tree as recorded, at any depth: the closure of the parenthood rows, whatever the rule switches say.
   calc_individuals_stated_spouse_count(t.individual_id) AS stated_spouse_count, -- Marriages this individual stated.
   calc_individuals_mirrored_spouse_count(t.individual_id) AS mirrored_spouse_count,-- Marriages stated by the other partner that the Symmetric rule mirrors to this one.
   calc_individuals_spouse_count(t.individual_id) AS spouse_count,               -- The is spouse of links this individual's card lists: the marriages it stated, and those stated by the other partner that the Symmetric rule concludes for it.
@@ -205,7 +202,6 @@ SELECT
   calc_parenthoods_child_of_holds(t.parenthood_id) AS child_of_holds,           -- Her isChildOf fact holds: stated, or the Inverse rule reads it from the parent's statement.
   calc_parenthoods_parent_of_is_concluded(t.parenthood_id) AS parent_of_is_concluded,-- isParentOf is a conclusion here: it holds and nobody stated it.
   calc_parenthoods_child_of_is_concluded(t.parenthood_id) AS child_of_is_concluded,-- isChildOf is a conclusion here: it holds and nobody stated it.
-  calc_parenthoods_child_of_sentence(t.parenthood_id) AS child_of_sentence,     -- The parenthood in words, from the child's end.
   calc_parenthoods_parent_child_key(t.parenthood_id) AS parent_child_key,       -- The pair, parent first.
   calc_parenthoods_child_parent_key(t.parenthood_id) AS child_parent_key,       -- The pair, child first.
   calc_parenthoods_spouse_as_stated_count(t.parenthood_id) AS spouse_as_stated_count,-- Marriages stated from this parent to this child.
@@ -236,10 +232,7 @@ SELECT
   calc_marriages_reverse_key(t.marriage_id) AS reverse_key,                     -- The same pair from the other end.
   calc_marriages_reverse_stated_count(t.marriage_id) AS reverse_stated_count,   -- Rows stating the same link from the other end.
   calc_marriages_reverse_is_stated(t.marriage_id) AS reverse_is_stated,         -- The other one stated it too.
-  calc_marriages_is_only_statement(t.marriage_id) AS is_only_statement,         -- This is the only row for this pair.
-  calc_marriages_mirror_holds(t.marriage_id) AS mirror_holds,                   -- Her isSpouseOf fact holds from the other end too: stated there, or the Symmetric rule mirrors this row.
   calc_marriages_mirror_is_concluded(t.marriage_id) AS mirror_is_concluded,     -- The mirrored fact is a conclusion: the Symmetric rule is on and the other end did not state it.
-  calc_marriages_mirror_sentence(t.marriage_id) AS mirror_sentence,             -- The mirrored fact in words.
   calc_marriages_is_self_link(t.marriage_id) AS is_self_link                    -- A contradiction: nobody is linked to themselves this way (the property is irreflexive).
 FROM marriages t;
 
@@ -262,10 +255,7 @@ SELECT
   calc_friendships_reverse_key(t.friendship_id) AS reverse_key,                 -- The same pair from the other end.
   calc_friendships_reverse_stated_count(t.friendship_id) AS reverse_stated_count,-- Rows stating the same link from the other end.
   calc_friendships_reverse_is_stated(t.friendship_id) AS reverse_is_stated,     -- The other one stated it too.
-  calc_friendships_is_only_statement(t.friendship_id) AS is_only_statement,     -- This is the only row for this pair.
-  calc_friendships_mirror_holds(t.friendship_id) AS mirror_holds,               -- Her isFriendOf fact holds from the other end too: stated there, or the Symmetric rule mirrors this row.
   calc_friendships_mirror_is_concluded(t.friendship_id) AS mirror_is_concluded, -- The mirrored fact is a conclusion: the Symmetric rule is on and the other end did not state it.
-  calc_friendships_mirror_sentence(t.friendship_id) AS mirror_sentence,         -- The mirrored fact in words.
   calc_friendships_is_self_link(t.friendship_id) AS is_self_link                -- A contradiction: nobody is linked to themselves this way (the property is irreflexive).
 FROM friendships t;
 
@@ -415,8 +405,7 @@ SELECT
   t.stated_seq,                                                                 -- When it was stated: a later statement has a higher number.
   t.is_on,                                                                      -- The statement is switched on. One switched off still counts as the latest: it replaces the earlier ones without being in effect itself.
   calc_grade_level_records_individual_latest_seq(t.grade_level_record_id) AS individual_latest_seq,-- When the individual's latest record of this kind was stated.
-  calc_grade_level_records_is_current(t.grade_level_record_id) AS is_current,   -- This is the record in effect: the latest one stated, and switched on.
-  calc_grade_level_records_key_is_canonical(t.grade_level_record_id) AS key_is_canonical-- The key is individual|property|sequence, which the current-record lookup relies on.
+  calc_grade_level_records_is_current(t.grade_level_record_id) AS is_current    -- This is the record in effect: the latest one stated, and switched on.
 FROM grade_level_records t;
 
 -- ----------------------------------------------------------------------------
@@ -435,8 +424,7 @@ SELECT
   t.stated_seq,                                                                 -- When it was stated: a later statement has a higher number.
   t.is_on,                                                                      -- The statement is switched on. One switched off still counts as the latest: it replaces the earlier ones without being in effect itself.
   calc_role_records_individual_latest_seq(t.role_record_id) AS individual_latest_seq,-- When the individual's latest record of this kind was stated.
-  calc_role_records_is_current(t.role_record_id) AS is_current,                 -- This is the record in effect: the latest one stated, and switched on.
-  calc_role_records_key_is_canonical(t.role_record_id) AS key_is_canonical      -- The key is individual|property|sequence, which the current-record lookup relies on.
+  calc_role_records_is_current(t.role_record_id) AS is_current                  -- This is the record in effect: the latest one stated, and switched on.
 FROM role_records t;
 
 -- ----------------------------------------------------------------------------
@@ -623,57 +611,6 @@ SELECT
   t.lesson,                                                                     -- Why the two differ, or why they agree.
   t.sort_order                                                                  -- The order the cases are shown in.
 FROM world_cases t;
-
--- ----------------------------------------------------------------------------
--- vw_parenthoods_closure: The family tree as recorded: everybody a parenthood row leads to, at any depth (vw_parenthoods_closure: from_id, to_id, hop_distance, is_inferred). A true transitive closure, which each engine computes by its own means, with no rounds and no limit of depth. It reads every parenthood on record, whichever end stated it, and asks no rule. The Transitive RULE, which a switch turns on and off and which also reads stated ancestors, is Ancestries.
--- Cycle-safe transitive closure of parenthoods(parent -> child) [junction edge table].
--- Columns: from_id, to_id, hop_distance (shortest derivation), is_inferred
---          (TRUE iff no direct hop-1 edge asserts the pair).
--- ----------------------------------------------------------------------------
-DROP VIEW IF EXISTS vw_parenthoods_closure CASCADE;
-CREATE VIEW vw_parenthoods_closure WITH (security_invoker = ON) AS
-WITH RECURSIVE edges AS (
-    SELECT parent AS from_id, child AS to_id
-    FROM parenthoods
-    -- Treat NULL and empty-string FKs as 'no edge' (the transpiler stores absent
-    -- relationship values as '' rather than NULL, so both must be excluded).
-    WHERE parent IS NOT NULL AND parent <> '' AND child IS NOT NULL AND child <> ''
-),
-closure AS (
-    -- Base: the directly-asserted edges (hop 1).
-    SELECT
-        e.from_id,
-        e.to_id,
-        1 AS hop_distance,
-        ARRAY[e.from_id, e.to_id] AS path
-    FROM edges e
-    UNION ALL
-    -- Step: extend each path by one asserted edge. Interior nodes are never
-    -- revisited, so cyclic edge sets terminate (cycle-safe). Returning to the
-    -- path's own origin IS allowed, exactly once: it emits (x, x) for every x
-    -- that lies on a cycle, which is what transitive closure means. A path that
-    -- has closed back on its origin is complete and is not extended further.
-    SELECT
-        cl.from_id,
-        e.to_id,
-        cl.hop_distance + 1,
-        cl.path || e.to_id
-    FROM closure cl
-    JOIN edges e ON e.from_id = cl.to_id
-    WHERE cl.to_id <> cl.from_id
-      AND NOT (e.to_id = ANY(cl.path[2:]))
-)
-SELECT
-    cl.from_id,
-    cl.to_id,
-    MIN(cl.hop_distance) AS hop_distance,
-    NOT EXISTS (
-        SELECT 1 FROM edges e2
-        WHERE e2.from_id = cl.from_id AND e2.to_id = cl.to_id
-    ) AS is_inferred
-FROM closure cl
-GROUP BY cl.from_id, cl.to_id;
-
 
 -- ----------------------------------------------------------------------------
 -- vw_*_inferred: every fact of a relationship declared symmetric or with an inverse
