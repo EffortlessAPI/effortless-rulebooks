@@ -10,19 +10,19 @@ Tables with computed columns: Graphs, Rules, FiringKinds, Things, Portraits, Por
 Loading ontology and data...
    Loaded: /Users/eejai42/development/effortless-rulebooks/rulebook-examples/talismans-southpark-ontology/effortless-owl/src/ontology.owl
    Loaded: /Users/eejai42/development/effortless-rulebooks/rulebook-examples/talismans-southpark-ontology/effortless-owl/src/individuals.ttl
-   Total triples: 18123
+   Total triples: 18349
 
 Loading SHACL rules...
    Loaded: /Users/eejai42/development/effortless-rulebooks/rulebook-examples/talismans-southpark-ontology/effortless-owl/src/rules.shacl.ttl (180 rules)
 
 Executing SHACL-AF rules in sh:order...
    Completed 180 rules across 36 sh:order levels
-   Final triple count: 68076
+   Final triple count: 68308
 
 Extracting computed values...
    Graphs: 1 records (17 computed fields)
-   Rules: 7 records (2 computed fields)
-   FiringKinds: 8 records (2 computed fields)
+   Rules: 8 records (2 computed fields)
+   FiringKinds: 9 records (2 computed fields)
    Things: 9 records (16 computed fields)
    Portraits: 13 records (1 computed fields)
    PortraitAliases: 32 records (1 computed fields)
@@ -32,17 +32,17 @@ Extracting computed values...
    Firings: 717 records (51 computed fields)
    DisjointChecks: 42 records (8 computed fields)
    Vocabularies: 4 records (2 computed fields)
-   VocabularyLinks: 18 records (7 computed fields)
+   VocabularyLinks: 17 records (7 computed fields)
    Scenarios: 7 records (3 computed fields)
    ScenarioFactChanges: 6 records (1 computed fields)
-   ScenarioRuleSettings: 14 records (1 computed fields)
+   ScenarioRuleSettings: 16 records (1 computed fields)
    NodeLayouts: 26 records (1 computed fields)
    LayoutSlots: 8 records (1 computed fields)
-   PageTexts: 314 records (1 computed fields)
+   PageTexts: 320 records (1 computed fields)
    Engines: 3 records (1 computed fields)
    RulebookTools: 25 records (1 computed fields)
 
-Total: 1582 records extracted
+Total: 1591 records extracted
 Output: /Users/eejai42/development/effortless-rulebooks/rulebook-examples/talismans-southpark-ontology/testing/effortless-owl/test-answers/
 
 Description-logic check (ROBOT + HermiT)...

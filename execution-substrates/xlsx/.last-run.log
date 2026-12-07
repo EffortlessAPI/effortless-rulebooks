@@ -1,16 +1,61 @@
 === XLSX (Excel) Substrate Test Run ===
 
-Workbook: /Users/eejai42/development/effortless-rulebooks/toy-rulebooks/a1-effortless-init-sample/xlsx/a1-effortless-init-sample.xlsx
+Workbook: /Users/eejai42/development/effortless-rulebooks/toy-rulebooks/star-trek/xlsx/rulebook.xlsx
 
-  Processing hello_whos...
-Found 3 fields in test answers
-Primary key field: hello_who_id
-Reading from worksheet: HelloWhos
+  Processing crew_assignments...
+Found 9 fields in test answers
+Primary key field: crew_assignment_id
+Reading from worksheet: CrewAssignments
 Formulas computed by LibreOffice
-Found 3 columns, matched 3 to JSON fields
-Loaded 3 rows from xlsx
-Filled 3 null fields across 3 records
-Updated /Users/eejai42/development/effortless-rulebooks/toy-rulebooks/a1-effortless-init-sample/testing/xlsx/test-answers/hello_whos.json
+Found 9 columns, matched 9 to JSON fields
+Loaded 4 rows from xlsx
+Filled 16 null fields across 4 records
+Updated /Users/eejai42/development/effortless-rulebooks/toy-rulebooks/star-trek/testing/xlsx/test-answers/crew_assignments.json
 
-xlsx: Processed 1 entities from rulebook.xlsx
+  Processing episodes...
+Found 15 fields in test answers
+Primary key field: episode_id
+Reading from worksheet: Episodes
+Found 15 columns, matched 15 to JSON fields
+Loaded 893 rows from xlsx
+Filled 3572 null fields across 893 records
+Updated /Users/eejai42/development/effortless-rulebooks/toy-rulebooks/star-trek/testing/xlsx/test-answers/episodes.json
+
+  Processing movies...
+Found 11 fields in test answers
+Primary key field: movie_id
+Reading from worksheet: Movies
+Found 12 columns, matched 11 to JSON fields
+Loaded 4 rows from xlsx
+Filled 8 null fields across 4 records
+Updated /Users/eejai42/development/effortless-rulebooks/toy-rulebooks/star-trek/testing/xlsx/test-answers/movies.json
+
+  Processing ratings...
+Found 14 fields in test answers
+Primary key field: rating_id
+Reading from worksheet: Ratings
+Found 14 columns, matched 14 to JSON fields
+Loaded 13 rows from xlsx
+Filled 48 null fields across 13 records
+Updated /Users/eejai42/development/effortless-rulebooks/toy-rulebooks/star-trek/testing/xlsx/test-answers/ratings.json
+
+  Processing seasons...
+Found 14 fields in test answers
+Primary key field: season_id
+Reading from worksheet: Seasons
+Found 14 columns, matched 14 to JSON fields
+Loaded 44 rows from xlsx
+Filled 220 null fields across 44 records
+Updated /Users/eejai42/development/effortless-rulebooks/toy-rulebooks/star-trek/testing/xlsx/test-answers/seasons.json
+
+  Processing series...
+Found 18 fields in test answers
+Primary key field: serie_id
+Reading from worksheet: Series
+Found 18 columns, matched 18 to JSON fields
+Loaded 10 rows from xlsx
+Filled 80 null fields across 10 records
+Updated /Users/eejai42/development/effortless-rulebooks/toy-rulebooks/star-trek/testing/xlsx/test-answers/series.json
+
+xlsx: Processed 6 entities from rulebook.xlsx
 

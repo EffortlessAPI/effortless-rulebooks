@@ -1,0 +1,20 @@
+=== Effortless COBOL Substrate Test Run ===
+
+Program: /Users/eejai42/development/effortless-rulebooks/rulebook-examples/effortless-banking/cobol/src
+Rulebook: /Users/eejai42/development/effortless-rulebooks/rulebook-examples/effortless-banking/effortless-rulebook/effortless-banking-rulebook.json
+Clock: the real one
+  -> users: 5 records
+  -> businesses: 5 records
+  -> beneficial_owners: 5 records
+  -> contacts: 4 records
+  -> accounts: 5 records
+  -> loans: 3 records
+  -> covenants: 4 records
+  -> risk_rating_history: 5 records
+  -> documents: 5 records
+  -> interactions: 9 records
+  -> constraints: 5 records
+  -> __meta__: 10 records
+ERBBATCH: settled after +000000002 passes; +000000000 field error(s) (compile 1.13s, run 0.25s)
+effortless-cobol: Processed 12 entities, 65 total records
+
