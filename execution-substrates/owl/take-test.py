@@ -431,18 +431,36 @@ def _docker_ready() -> bool:
         return False
 
 
+_CA_FILES = ('/etc/ssl/cert.pem', '/etc/ssl/certs/ca-certificates.crt', '/etc/pki/tls/certs/ca-bundle.crt',
+             '/etc/ssl/ca-bundle.pem', '/opt/homebrew/etc/ca-certificates/cert.pem', '/usr/local/etc/openssl/cert.pem')
+
+
 def _download(url: str, target: Path) -> None:
+    """Fetch url into target. A Python with no certificate store of its own (python.org's on a Mac, a slim image)
+    cannot verify the site: the machine's own certificate file is then used, and curl (wherever it is) after that."""
     import ssl
     import urllib.error
     import urllib.request
-    try:
-        with urllib.request.urlopen(url, timeout=_DOWNLOAD_SECONDS) as response, open(target, 'wb') as out:
+
+    def fetch(context=None):
+        with urllib.request.urlopen(url, timeout=_DOWNLOAD_SECONDS, context=context) as response, open(target, 'wb') as out:
             shutil.copyfileobj(response, out)
-    except (ssl.SSLError, urllib.error.URLError) as e:
-        # A Python with no certificate store of its own (python.org's on a Mac) cannot verify the site: curl can.
-        if shutil.which('curl') is None or 'CERTIFICATE' not in str(e).upper():
+
+    try:
+        return fetch()
+    except (ssl.SSLError, urllib.error.URLError) as first:
+        if 'CERTIFICATE' not in str(first).upper():
             raise
-        subprocess.run(['curl', '-fsSL', '--max-time', str(_DOWNLOAD_SECONDS), '-o', str(target), url], check=True)
+        for ca in [os.environ.get('SSL_CERT_FILE')] + list(_CA_FILES):
+            if ca and Path(ca).is_file():
+                try:
+                    return fetch(ssl.create_default_context(cafile=ca))
+                except (ssl.SSLError, urllib.error.URLError):
+                    continue
+        curl = shutil.which('curl') or next((c for c in ('/usr/bin/curl', '/usr/local/bin/curl', '/opt/homebrew/bin/curl') if Path(c).exists()), None)
+        if curl is None:
+            raise first
+        subprocess.run([curl, '-fsSL', '--max-time', str(_DOWNLOAD_SECONDS), '-o', str(target), url], check=True)
 
 
 def _jre_url() -> str:

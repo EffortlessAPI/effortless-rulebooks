@@ -19,7 +19,7 @@ import { fileURLToPath } from 'node:url';
 import { execFile, execFileSync } from 'node:child_process';
 import { rulebookWithRows } from './hub.mjs';
 import { syncCandidates } from './candidates.mjs';
-import { pythonEnv, withDockerOnPath } from './engines.mjs';
+import { pythonEnv } from './engines.mjs';
 
 export function createConcepts({ ws, repoRoot }) {
   // The platform's mapping where the repository is checked out; this project's own copy (app/platform/) where
@@ -29,7 +29,7 @@ export function createConcepts({ ws, repoRoot }) {
   // One of the platform's scripts about the ontology form (the mapping itself, the form as OWL, a reasoner's reading of it).
   const scriptOf = (name) => path.join(useOwn ? ownFolder : path.join(repoRoot, 'orchestration'), name);
   const script = scriptOf('ontology_form.py');
-  const env = withDockerOnPath({ ...process.env, ...(useOwn ? { ONTOLOGY_FORM_TEMPLATE: ws.hub.path } : {}) });
+  const env = { ...process.env, ...(useOwn ? { ONTOLOGY_FORM_TEMPLATE: ws.hub.path } : {}) };
 
   // Whether the mapping can run here at all: python3 has to be there. Looked at once. (CONCEPTS_UNAVAILABLE=1 says no, for the tests.)
   let can = null;
