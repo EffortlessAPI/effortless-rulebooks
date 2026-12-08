@@ -3,82 +3,87 @@
 Written 2026-12-07 as a handoff. Nothing in this plan is built yet, except the one item under "Already done".
 Read this with `CLAUDE.md` here and at the repo root: every rule there still holds.
 
-## One model, ten forms: the user experience this plan now serves (owner, 2026-12-08)
+## The design, as agreed: One Model, Ten Forms (unified 2026-12-08)
 
-The design the owner approved ("it feels like we're ready to actually make this how the app works") is the page
-"One Model, Ten Forms": https://claude.ai/artifact/FsAiqkvCdci26XRyeMyWYb . It has a mock-up of every stop. In short:
+The one statement of what is being built. The page "One Model, Ten Forms"
+(https://claude.ai/artifact/FsAiqkvCdci26XRyeMyWYb) shows it stop by stop, with mock-ups, and says the same things;
+when the two disagree, fix both. Every decision below is the owner's, 2026-12-07 and 2026-12-08. This rewrite of the
+UI starts from this list, and the rest of this file (the slice mechanism, what was measured, the detailed steps) is
+how its first steps are done.
 
-- **One line of ten stops in the header**, replacing the two faces and the More menu: 1 Graph (her page), 2 OWL and
-  SHACL, 3 LinkML, 4 Ontology editor, 5 Concept editor, 6 Postgres database (today's town tab, shown as tables and
-  views), 7 Rulebook editor (the generated editor), 8 Concept Portal (the portal made for this town), 9 Excel,
-  10 Docs in 16 languages, then back to the Graph. The stops are rows of the rulebook.
-- **Every stop is the same page**: the stop's form on the left, her graph always in view on the right, and Download,
-  Upload, Save and continue. OWL, SHACL and LinkML are text edited on the page ("Apply the text"); SHACL is the last
-  of the three (reading an edited shape back is new work in the catalog tool). Docs is only read.
+**The app**
+- **The line of ten stops is where the app opens**: 1 Graph (her page), 2 OWL and SHACL, 3 LinkML, 4 Ontology
+  editor, 5 Concept editor, 6 Postgres database (today's town tab, shown as tables and views), 7 Rulebook editor (the
+  generated editor), 8 Concept Portal (the portal made for this town), 9 Excel, 10 Docs in 16 languages, then back
+  to the Graph. The stops are rows of the rulebook. Today's four tabs, the coin and Flip stay, as the previous app:
+  more ways to edit the same town, reachable, no longer where a visitor lands.
+- **Every stop is the same page.** The left-hand column is the stop's own editor. The right-hand column is always the
+  town's graph (today's tab 4 graph) with its own behaviour (drag one person onto another, click a link) and controls
+  that switch ways of looking at the data on and off: the one element that never changes, so every left side shows
+  itself to be one more view of exactly that graph. On stop 1 the left side is her page, and the two graphs mirror
+  each other. Each stop has Download and Upload where it has a file, and Next (vN).
+- **OWL and LinkML are text edited on the page** ("Apply the text"). **SHACL is shown and only read**: a shape is a
+  constraint, not the meaning, and many different rule sets satisfy the same shapes, so there is no deterministic
+  SHACL -> rulebook. That is a point the new series makes at its end, not a gap to close. (SHACL Advanced Features
+  do have rules, `sh:rule`; the point is about shapes, and the film must say so precisely.) Docs is only read.
 - **The screen shows everything; the files hold only what is switched on.** Every fact, class, property, axiom and
-  rule has a switch. Nothing is hidden or greyed on screen; a form or file includes only what is on.
-- **Start blank** (done 2026-12-08, see Progress): every switch off, nothing deleted, unsaved.
-- **Upload is a merge**: what a file names is switched on or added, the rest stays, off. A file uploaded unchanged
-  is recognised as its version ("this is v5, exactly").
-- **Save and continue saves a version**, named for its stop and its change.
-- **A version has two halves, rules and data**, each with a hash beside the whole's. Apply rules, Apply data, or
-  Apply both (today's Make current), so the rules of v18 can be run on the data of v3. Rules: the tables, fields
-  and formulas, plus the classes, properties, axioms and rule switches. Data: the individuals and the facts.
-  The rulebook says which rows are which. A version must therefore store its schema; applying rules whose
-  formulas differ is a build.
-- **The campaign's words stay out of the app** (espresso, coffee, shot, pour, glass, cup, milk, latte, barista, any
-  drink): they belong to the LinkedIn post only.
-- Order: a switch on every item and what is on computed in the rulebook; Start blank and uploads that merge; the
-  lap as one automated test (blank, one change at each stop, back at the graph with all of them, on each engine);
-  the header as the line of stops and the shared stop page; a version per stop, then the two halves; docs per
-  version; the rulebook editor showing only what is on (platform work, last).
+  rule has a switch. Nothing is hidden or greyed on screen; a form or a file includes only what is on.
+- **Start blank**: every switch off, nothing deleted, unsaved. Done (see Progress).
 
-## Decisions, 2026-12-08 (owner), on top of the page above
+**Versions**
+- **Ten versions exist from the start, one per stop**: the lap (Blank, One fact, Inverse, Stan, Grandparent, School,
+  Sharon, Shelly, Both ways, Mother). A stop opens on its own version. Its button, **Next (vN)**, goes to the next
+  stop and takes version N whole, so the page is then at vN with nothing unsaved; clicking a stop's chip does the
+  same. (Whole is assumed: the owner has not yet said whether Next takes only the rules.)
+- **One list of versions.** Picking a version from it asks: its rules, its data, or both (both is today's Make
+  current). That is a change, unsaved until Save makes it the next version ("Save changes: v17").
+- **A version has two halves, rules and data**, each with a hash beside the whole's. Rules: the tables, fields and
+  formulas, plus the classes, properties, axioms and rule switches. Data: the individuals and the facts. The
+  rulebook says which rows are which. A version therefore stores its schema, and applying rules whose formulas
+  differ is a build.
 
-- **The line of stops is the primary experience.** The app opens on it. Today's four tabs, the coin and Flip stay,
-  as the previous app: more ways to edit the same town, reachable but no longer where a visitor lands.
-- **The right-hand column of every stop is the town's graph (today's tab 4 graph)**, with its own behaviour (drag one
-  person onto another, click a link) and controls that switch ways of looking at the data on and off. It is the one
-  element that never changes from stop to stop; the left-hand column is the stop's own editor. So stop 1 shows her
-  graph and her options on the left and the town's graph on the right, and the two mirror each other; every other
-  stop shows that the left side is one more view of exactly that graph.
-- **Ten versions exist from the start, one per stop** (the lap of the page above: Blank, One fact, Inverse, ...). A
-  stop opens on its own version. The stop page's button is **Next (vN)**: it goes to the next stop AND to its
-  version. Clicking another stop's chip does the same for that stop. (Open: does Next apply version N whole, or its
-  rules half only? The lap adds data at some stops, so "whole" is assumed until the owner says otherwise.)
-- **SHACL stays read only.** Reverses the page's decision 3 of 2026-12-08. A SHACL shape is a constraint, not the
-  meaning: many different rule sets satisfy the same shapes, so there is no deterministic SHACL -> rulebook. That
-  is a point the series makes at its end, not a gap to close. (SHACL Advanced Features do have rules, `sh:rule`;
-  the point is about shapes, and the film must say so precisely.)
-- **The campaign** (the page's coffee post, and the new series of ten vertical shorts plus one lap video) is about
-  this line of stops; its words still stay out of the app.
-
-## How a form comes back (owner, 2026-12-08; on the page as "How a form comes back" and decisions 7-10)
-
-These are the DEFAULTS of every catalog tool that reads a form back in. Each may be a parameter of the tool; the app
-and the films call the tools with their defaults, and the app only decides which tool to call and when. Nothing of
-this section is built yet.
-
+**How a form comes back.** These are the DEFAULTS of every catalog tool that reads a form back in. Each may be a
+parameter of the tool; the app and the films call the tools with their defaults, and the app only decides which
+tool to call and when. Nothing of this is built yet.
 - **A merge, and the file wins.** What the file names is added or switched on; where the file and the rulebook
   disagree, about a fact or a rule, the file's reading is taken, without asking. What the file does not name stays.
-  "The UI resets the rulebook, but if we go out to owl and back, we don't lose all of the facts." This makes the
-  merge the default and "the file is the whole ontology" (today's `from_owl`, and the line under "The design" that a
-  file which does not say it is a slice is the whole) the option.
-- **A rule's answer beats a stated value.** A file carries the stated facts alone, or the stated facts and the
-  conclusions (an option of the writer). On the way in, a value a rule works out is never kept as stated: "facts
-  that are governed by inferences are discarded in favor of the inference rather than a stated value".
-- **Full URIs.** The rulebook holds the full URI of every term, assigned or imported. An incoming name that matches
-  an existing identity is that term; any other name is assigned a new URI.
-- **A new fact creates its place.** `{ "name": "foo", "description": "this is a foo", "newFieldB": "some value" }`
-  into a table of two fields makes it a table of three. Refusing instead may become a parameter; "for now, let's
-  make sure we at least get it working". A new field is a schema change, so it is a build.
-- **What is not the model stays home**: `ERBFields` / `ERBTables` `Include` is enough for now. Excluding every `ERB*`
-  table by default is a possible later rule.
-- **One list of versions.** Picking a version asks: its rules, its data, or both. That is a change of version, unsaved
-  until Save makes it the next one ("Save changes: v17"). This replaces the two pickers in the header.
-- Not yet answered: (1) does what the file does not name stay as it was, or stay but switched off (the page and "The
-  design" below say off)? (2) a stated fact whose rule is switched off in the receiving rulebook: kept as stated, or
-  dropped with nothing left to conclude it?
+  "The UI resets the rulebook, but if we go out to owl and back, we don't lose all of the facts." The merge is the
+  default; "the file is the whole ontology" (today's `from_owl`, and "The design" below) becomes the option.
+- **A rule's answer beats a stated value.** A file carries the stated facts alone, or with the conclusions (an option
+  of the writer). On the way in, a value a rule works out is never kept as stated.
+- **Full URIs.** The rulebook holds the full URI of every term, assigned or imported. An incoming name that matches an
+  existing identity is that term; any other name is given a new URI.
+- **A new fact makes its own place.** `{ "name": "foo", "description": "this is a foo", "newFieldB": "some value" }`
+  into a table of two fields makes it a table of three (a schema change, so a build). Refusing instead may become a
+  parameter later.
+- **What is not the model stays home**: `ERBFields` / `ERBTables` `Include` is enough for now.
+- **A file that comes back unchanged is recognised as its version** ("this is v5, exactly").
+
+**The campaign and the videos**
+- The coffee post (on the page) and the new series, ten vertical shorts (one per stop, probably music and captions,
+  no narration) and one lap video, are about this line of stops. The campaign's words (espresso, coffee, shot, pour,
+  glass, cup, milk, latte, barista, any drink) stay out of the app.
+- The five-part series "One Town, One Ontology" is frozen at take 5 and shows the previous app. The code it was filmed
+  on is tagged (`video/one-town-one-ontology/*`, see Progress); never move those tags.
+
+**Order of work** (each step tested and live on its own; the detailed steps 1 to 5 further down are how the first
+ones are done)
+1. Trim both rulebooks and mark the model with `Include` (step 1 below). Partly done: 20 fields removed, `Include` in
+   the town; the rounds (6 -> 3) and the fixed portrait crop are open.
+2. A switch on every item, and what is on computed in the rulebook (step 2); the minimal OWL (step 3, partly done).
+3. Coming back as the merge above, for OWL, LinkML and Excel (steps 4 and 5). Start blank is done.
+4. The lap as data and as one automated test: the ten versions, and the lap from Start blank back to the graph with
+   one change at each stop, on each engine. The films walk the same rows.
+5. The header as the line of stops, and the shared stop page with the town's graph on the right; the previous app
+   one click away.
+6. Next (vN); the one list of versions with rules, data or both; the two halves and their hashes.
+7. Docs per version; the rulebook editor showing only what is on (platform work, last).
+
+**Still open (the owner's to answer)**
+- Does Next (vN) take version N whole, or only its rules?
+- What a file does not name: stays as it was, or stays switched off? (The page and "The design" below say off.)
+- A stated fact whose rule is switched off in the receiving rulebook: kept as stated, or dropped?
+- Stops 6 and 7: two stops (the database, then the editor on it), as the page has it, or one?
 
 ## What the owner asked for (his words, 2026-12-07)
 
@@ -306,6 +311,11 @@ project build, restart; the published site then needs a stage publish (productio
 - Still open in step 1: rounds (above) and the fixed portrait crop. Steps 2 to 5 are untouched.
 - 2026-12-08: Start blank is live in the header of every tab (a `Scenarios` row, `blank`; see `CLAUDE.md`). The
   ten-stop design above is agreed; nothing else of it is built.
+
+- 2026-12-08: the plan and the page are one statement (the top of this file, "The design, as agreed"). The videos of the
+  previous app are frozen and their code is tagged: `video/one-town-one-ontology/app-parts-1-4` (3134bc0a),
+  `video/one-town-one-ontology/app-part-5` (aefda9b4), `video/one-town-four-ways/app` (3f6450b0) here, and
+  `video/one-town-one-ontology/take-5` in effortless-videos. Never move those tags; the rewrite can change anything.
 
 ## Things to know before starting
 
