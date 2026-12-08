@@ -251,8 +251,11 @@ project build, restart; the published site then needs a stage publish (productio
   two-rulebooks, town-page, owl, office, linkml, readme, platform-copies and `testing/ontology/*` pass.
   `ontology-to-rulebook` still pins rulebook-to-ontology v2026.12.03.2334 (the publish said BEHIND): publishing it
   with the new address needs the owner's yes.
-- A test rewrites `effortless-typescript/dist/erb_sdk.js` (seen twice after the app tests; restored with
-  `git checkout`). Not found yet which one: look at `git status` after running tests.
+- `effortless-typescript/dist/erb_sdk.js` changes after a build and the first app or test start: that is the
+  TypeScript engine compiling the newly generated `erb_sdk.ts` (`app/lib/engines.mjs`: it compiles when the sources
+  are newer than `dist/`). Commit it with the build, never restore it: a published stage runs the `dist/` it was
+  released with. (Found 2026-12-08; until then this note said a test rewrote it, and it was restored with
+  `git checkout`, which left the committed `dist/` older than its source.)
 - Still open in step 1: rounds (above) and the fixed portrait crop. Steps 2 to 5 are untouched.
 - 2026-12-08: Start blank is live in the header of every tab (a `Scenarios` row, `blank`; see `CLAUDE.md`). The
   ten-stop design above is agreed; nothing else of it is built.
