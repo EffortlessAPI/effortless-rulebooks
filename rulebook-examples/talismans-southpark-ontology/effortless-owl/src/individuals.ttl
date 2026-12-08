@@ -10196,6 +10196,21 @@ talismans-south-park-ontology-explainer:footer-swap a talismans-south-park-ontol
     talismans-south-park-ontology-explainer:pageTextId "footer-swap" ;
     talismans-south-park-ontology-explainer:text "In this rebuild the Domain and range rule concludes Student where Talisman’s explainer concludes Person; Person is stated." .
 
+talismans-south-park-ontology-explainer:bar-blank a talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "bar-blank" ;
+    talismans-south-park-ontology-explainer:pageTextId "bar-blank" ;
+    talismans-south-park-ontology-explainer:text "Start blank" .
+
+talismans-south-park-ontology-explainer:bar-blank-hint a talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "bar-blank-hint" ;
+    talismans-south-park-ontology-explainer:pageTextId "bar-blank-hint" ;
+    talismans-south-park-ontology-explainer:text "Switch every fact and every rule off, to build the town up from nothing. Nothing is removed, and nothing is saved until you save." .
+
+talismans-south-park-ontology-explainer:bar-blank-done a talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "bar-blank-done" ;
+    talismans-south-park-ontology-explainer:pageTextId "bar-blank-done" ;
+    talismans-south-park-ontology-explainer:text "Every fact and every rule is switched off. Nothing was removed." .
+
 # === Individuals: PortraitAliases ===
 
 talismans-south-park-ontology-explainer:marvin a talismans-south-park-ontology-explainer:PortraitAliases ;
@@ -11203,6 +11218,62 @@ talismans-south-park-ontology-explainer:grade-example-subclass a talismans-south
     talismans-south-park-ontology-explainer:rule talismans-south-park-ontology-explainer:Rules-subclass ;
     talismans-south-park-ontology-explainer:isEnabled false .
 
+talismans-south-park-ontology-explainer:blank-inverse a talismans-south-park-ontology-explainer:ScenarioRuleSettings ;
+    erb:key "blank:inverse" ;
+    talismans-south-park-ontology-explainer:scenarioRuleSettingId "blank:inverse" ;
+    talismans-south-park-ontology-explainer:scenario talismans-south-park-ontology-explainer:blank ;
+    talismans-south-park-ontology-explainer:rule talismans-south-park-ontology-explainer:Rules-inverse ;
+    talismans-south-park-ontology-explainer:isEnabled false .
+
+talismans-south-park-ontology-explainer:blank-symmetric a talismans-south-park-ontology-explainer:ScenarioRuleSettings ;
+    erb:key "blank:symmetric" ;
+    talismans-south-park-ontology-explainer:scenarioRuleSettingId "blank:symmetric" ;
+    talismans-south-park-ontology-explainer:scenario talismans-south-park-ontology-explainer:blank ;
+    talismans-south-park-ontology-explainer:rule talismans-south-park-ontology-explainer:Rules-symmetric ;
+    talismans-south-park-ontology-explainer:isEnabled false .
+
+talismans-south-park-ontology-explainer:blank-chain a talismans-south-park-ontology-explainer:ScenarioRuleSettings ;
+    erb:key "blank:chain" ;
+    talismans-south-park-ontology-explainer:scenarioRuleSettingId "blank:chain" ;
+    talismans-south-park-ontology-explainer:scenario talismans-south-park-ontology-explainer:blank ;
+    talismans-south-park-ontology-explainer:rule talismans-south-park-ontology-explainer:Rules-chain ;
+    talismans-south-park-ontology-explainer:isEnabled false .
+
+talismans-south-park-ontology-explainer:blank-domain a talismans-south-park-ontology-explainer:ScenarioRuleSettings ;
+    erb:key "blank:domain" ;
+    talismans-south-park-ontology-explainer:scenarioRuleSettingId "blank:domain" ;
+    talismans-south-park-ontology-explainer:scenario talismans-south-park-ontology-explainer:blank ;
+    talismans-south-park-ontology-explainer:rule talismans-south-park-ontology-explainer:Rules-domain ;
+    talismans-south-park-ontology-explainer:isEnabled false .
+
+talismans-south-park-ontology-explainer:blank-disjoint a talismans-south-park-ontology-explainer:ScenarioRuleSettings ;
+    erb:key "blank:disjoint" ;
+    talismans-south-park-ontology-explainer:scenarioRuleSettingId "blank:disjoint" ;
+    talismans-south-park-ontology-explainer:scenario talismans-south-park-ontology-explainer:blank ;
+    talismans-south-park-ontology-explainer:rule talismans-south-park-ontology-explainer:Rules-disjoint ;
+    talismans-south-park-ontology-explainer:isEnabled false .
+
+talismans-south-park-ontology-explainer:blank-subproperty a talismans-south-park-ontology-explainer:ScenarioRuleSettings ;
+    erb:key "blank:subproperty" ;
+    talismans-south-park-ontology-explainer:scenarioRuleSettingId "blank:subproperty" ;
+    talismans-south-park-ontology-explainer:scenario talismans-south-park-ontology-explainer:blank ;
+    talismans-south-park-ontology-explainer:rule talismans-south-park-ontology-explainer:Rules-subproperty ;
+    talismans-south-park-ontology-explainer:isEnabled false .
+
+talismans-south-park-ontology-explainer:blank-transitive a talismans-south-park-ontology-explainer:ScenarioRuleSettings ;
+    erb:key "blank:transitive" ;
+    talismans-south-park-ontology-explainer:scenarioRuleSettingId "blank:transitive" ;
+    talismans-south-park-ontology-explainer:scenario talismans-south-park-ontology-explainer:blank ;
+    talismans-south-park-ontology-explainer:rule talismans-south-park-ontology-explainer:Rules-transitive ;
+    talismans-south-park-ontology-explainer:isEnabled false .
+
+talismans-south-park-ontology-explainer:blank-subclass a talismans-south-park-ontology-explainer:ScenarioRuleSettings ;
+    erb:key "blank:subclass" ;
+    talismans-south-park-ontology-explainer:scenarioRuleSettingId "blank:subclass" ;
+    talismans-south-park-ontology-explainer:scenario talismans-south-park-ontology-explainer:blank ;
+    talismans-south-park-ontology-explainer:rule talismans-south-park-ontology-explainer:Rules-subclass ;
+    talismans-south-park-ontology-explainer:isEnabled false .
+
 # === Individuals: Scenarios ===
 
 talismans-south-park-ontology-explainer:stan-grade-five a talismans-south-park-ontology-explainer:Scenarios ;
@@ -11289,6 +11360,20 @@ talismans-south-park-ontology-explainer:reset-original a talismans-south-park-on
     talismans-south-park-ontology-explainer:buttonGroup "facts" ;
     talismans-south-park-ontology-explainer:isPrimary false ;
     talismans-south-park-ontology-explainer:factBaseline "built-in" ;
+    talismans-south-park-ontology-explainer:layout "default" ;
+    talismans-south-park-ontology-explainer:clearsSelection true ;
+    talismans-south-park-ontology-explainer:clearsFormMessage true .
+
+talismans-south-park-ontology-explainer:blank a talismans-south-park-ontology-explainer:Scenarios ;
+    erb:key "blank" ;
+    talismans-south-park-ontology-explainer:scenarioId "blank" ;
+    talismans-south-park-ontology-explainer:graph talismans-south-park-ontology-explainer:south-park ;
+    talismans-south-park-ontology-explainer:label "Start blank" ;
+    talismans-south-park-ontology-explainer:note "Every fact and every rule is switched off. Nothing is removed: each is still listed, with its switch." ;
+    talismans-south-park-ontology-explainer:sortOrder 8 ;
+    talismans-south-park-ontology-explainer:buttonGroup "header" ;
+    talismans-south-park-ontology-explainer:isPrimary false ;
+    talismans-south-park-ontology-explainer:factBaseline "all-off" ;
     talismans-south-park-ontology-explainer:layout "default" ;
     talismans-south-park-ontology-explainer:clearsSelection true ;
     talismans-south-park-ontology-explainer:clearsFormMessage true .

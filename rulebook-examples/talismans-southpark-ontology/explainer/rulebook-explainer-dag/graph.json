@@ -68659,6 +68659,22 @@
         "Name": "Reset example facts",
         "GraphHasFactsToAdd": false,
         "IsAvailable": true
+      },
+      {
+        "ScenarioId": "blank",
+        "Graph": "south-park",
+        "Label": "Start blank",
+        "Note": "Every fact and every rule is switched off. Nothing is removed: each is still listed, with its switch.",
+        "SortOrder": 8,
+        "ButtonGroup": "header",
+        "IsPrimary": false,
+        "FactBaseline": "all-off",
+        "Layout": "default",
+        "ClearsSelection": true,
+        "ClearsFormMessage": true,
+        "Name": "Start blank",
+        "GraphHasFactsToAdd": false,
+        "IsAvailable": true
       }
     ]
   },
@@ -68956,6 +68972,62 @@
         "Rule": "subclass",
         "IsEnabled": false,
         "Name": "grade-example:subclass"
+      },
+      {
+        "ScenarioRuleSettingId": "blank:inverse",
+        "Scenario": "blank",
+        "Rule": "inverse",
+        "IsEnabled": false,
+        "Name": "blank:inverse"
+      },
+      {
+        "ScenarioRuleSettingId": "blank:symmetric",
+        "Scenario": "blank",
+        "Rule": "symmetric",
+        "IsEnabled": false,
+        "Name": "blank:symmetric"
+      },
+      {
+        "ScenarioRuleSettingId": "blank:chain",
+        "Scenario": "blank",
+        "Rule": "chain",
+        "IsEnabled": false,
+        "Name": "blank:chain"
+      },
+      {
+        "ScenarioRuleSettingId": "blank:domain",
+        "Scenario": "blank",
+        "Rule": "domain",
+        "IsEnabled": false,
+        "Name": "blank:domain"
+      },
+      {
+        "ScenarioRuleSettingId": "blank:disjoint",
+        "Scenario": "blank",
+        "Rule": "disjoint",
+        "IsEnabled": false,
+        "Name": "blank:disjoint"
+      },
+      {
+        "ScenarioRuleSettingId": "blank:subproperty",
+        "Scenario": "blank",
+        "Rule": "subproperty",
+        "IsEnabled": false,
+        "Name": "blank:subproperty"
+      },
+      {
+        "ScenarioRuleSettingId": "blank:transitive",
+        "Scenario": "blank",
+        "Rule": "transitive",
+        "IsEnabled": false,
+        "Name": "blank:transitive"
+      },
+      {
+        "ScenarioRuleSettingId": "blank:subclass",
+        "Scenario": "blank",
+        "Rule": "subclass",
+        "IsEnabled": false,
+        "Name": "blank:subclass"
       }
     ]
   },
@@ -71008,6 +71080,21 @@
         "PageTextId": "footer-swap",
         "Text": "In this rebuild the Domain and range rule concludes Student where Talisman’s explainer concludes Person; Person is stated.",
         "Name": "footer-swap"
+      },
+      {
+        "PageTextId": "bar-blank",
+        "Text": "Start blank",
+        "Name": "bar-blank"
+      },
+      {
+        "PageTextId": "bar-blank-hint",
+        "Text": "Switch every fact and every rule off, to build the town up from nothing. Nothing is removed, and nothing is saved until you save.",
+        "Name": "bar-blank-hint"
+      },
+      {
+        "PageTextId": "bar-blank-done",
+        "Text": "Every fact and every rule is switched off. Nothing was removed.",
+        "Name": "bar-blank-done"
       }
     ]
   },

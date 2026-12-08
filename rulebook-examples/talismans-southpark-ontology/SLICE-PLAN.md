@@ -3,6 +3,36 @@
 Written 2026-12-07 as a handoff. Nothing in this plan is built yet, except the one item under "Already done".
 Read this with `CLAUDE.md` here and at the repo root: every rule there still holds.
 
+## One model, ten forms: the user experience this plan now serves (owner, 2026-12-08)
+
+The design the owner approved ("it feels like we're ready to actually make this how the app works") is the page
+"One Model, Ten Forms": https://claude.ai/artifact/FsAiqkvCdci26XRyeMyWYb . It has a mock-up of every stop. In short:
+
+- **One line of ten stops in the header**, replacing the two faces and the More menu: 1 Graph (her page), 2 OWL and
+  SHACL, 3 LinkML, 4 Ontology editor, 5 Concept editor, 6 Postgres database (today's town tab, shown as tables and
+  views), 7 Rulebook editor (the generated editor), 8 Concept Portal (the portal made for this town), 9 Excel,
+  10 Docs in 16 languages, then back to the Graph. The stops are rows of the rulebook.
+- **Every stop is the same page**: the stop's form on the left, her graph always in view on the right, and Download,
+  Upload, Save and continue. OWL, SHACL and LinkML are text edited on the page ("Apply the text"); SHACL is the last
+  of the three (reading an edited shape back is new work in the catalog tool). Docs is only read.
+- **The screen shows everything; the files hold only what is switched on.** Every fact, class, property, axiom and
+  rule has a switch. Nothing is hidden or greyed on screen; a form or file includes only what is on.
+- **Start blank** (done 2026-12-08, see Progress): every switch off, nothing deleted, unsaved.
+- **Upload is a merge**: what a file names is switched on or added, the rest stays, off. A file uploaded unchanged
+  is recognised as its version ("this is v5, exactly").
+- **Save and continue saves a version**, named for its stop and its change.
+- **A version has two halves, rules and data**, each with a hash beside the whole's. Apply rules, Apply data, or
+  Apply both (today's Make current), so the rules of v18 can be run on the data of v3. Rules: the tables, fields
+  and formulas, plus the classes, properties, axioms and rule switches. Data: the individuals and the facts.
+  The rulebook says which rows are which. A version must therefore store its schema; applying rules whose
+  formulas differ is a build.
+- **The campaign's words stay out of the app** (espresso, coffee, shot, pour, glass, cup, milk, latte, barista, any
+  drink): they belong to the LinkedIn post only.
+- Order: a switch on every item and what is on computed in the rulebook; Start blank and uploads that merge; the
+  lap as one automated test (blank, one change at each stop, back at the graph with all of them, on each engine);
+  the header as the line of stops and the shared stop page; a version per stop, then the two halves; docs per
+  version; the rulebook editor showing only what is on (platform work, last).
+
 ## What the owner asked for (his words, 2026-12-07)
 
 - "We have the whole town. Everything stays exactly as it is right now. EXCEPT that if the only thing that we have
@@ -224,6 +254,8 @@ project build, restart; the published site then needs a stage publish (productio
 - A test rewrites `effortless-typescript/dist/erb_sdk.js` (seen twice after the app tests; restored with
   `git checkout`). Not found yet which one: look at `git status` after running tests.
 - Still open in step 1: rounds (above) and the fixed portrait crop. Steps 2 to 5 are untouched.
+- 2026-12-08: Start blank is live in the header of every tab (a `Scenarios` row, `blank`; see `CLAUDE.md`). The
+  ten-stop design above is agreed; nothing else of it is built.
 
 ## Things to know before starting
 

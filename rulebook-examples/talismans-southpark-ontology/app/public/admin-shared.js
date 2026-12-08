@@ -234,6 +234,7 @@ window.RulebookAdmin = (function () {
         <nav class="steps" id="steps"></nav>
         <div class="hdr-actions">
           ${step > 1 ? '<button type="button" id="peek" class="peek-button" aria-pressed="false" aria-controls="peek-panel"><span class="peek-icon" aria-hidden="true"></span><span class="long" data-h="peek-button"></span></button>' : ''}
+          <button type="button" id="blank" data-h="bar-blank"></button>
           <a class="version" id="version" href="${withFrom('/versions.html')}" data-kind="page"></a>
           <span id="unsaved" class="savegroup">
             <button type="button" class="primary" id="save"></button>
@@ -453,6 +454,13 @@ window.RulebookAdmin = (function () {
         say(r.message + (r.model?.error ? ` ${r.model.error}` : ''));
       } finally { saving = false; if (state) show(state); }
     }));
+    // Start blank: the rulebook's own "blank" button (a Scenarios row: every fact off, every rule off). Nothing is
+    // removed and nothing is saved, so version 1 is one Discard away.
+    $('blank').addEventListener('click', () => act(async () => {
+      await api('POST', '/api/scenarios/blank/run');
+      await again();
+      say(T('bar-blank-done'));
+    }));
     $('discard').addEventListener('click', () => act(async () => {
       const r = await api('POST', '/api/admin/discard');
       $('changes').open = false;
@@ -569,6 +577,7 @@ window.RulebookAdmin = (function () {
       $('changes-open').setAttribute('aria-label', T('bar-changes-label'));
       $('changes-open').title = T('bar-changes-label');
       $('save').title = T('bar-save-hint');
+      $('blank').title = T('bar-blank-hint');
       $('compare').title = T('conformance-button');
       if ($('ask-reasoner')) $('ask-reasoner').title = T('reasoner-button');
       if ($('peek')) $('peek').title = T('peek-hint');

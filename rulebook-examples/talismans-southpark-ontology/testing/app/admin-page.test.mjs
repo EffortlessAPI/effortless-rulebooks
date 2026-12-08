@@ -387,3 +387,35 @@ test('The rulebook file page opens on what is stored, in the ontology\'s own tab
     await page.close();
   }
 });
+
+// The walk through the forms starts from nothing switched on. Start blank is in the header of every tab: it switches
+// every fact and every rule off, deletes nothing, and leaves the result as unsaved changes (version 1 is still there).
+test('Start blank, in the header of every tab: every fact and every rule is switched off, nothing is deleted, and it is not saved', async () => {
+  const port = 43285, hub = copyOfHub();
+  const app = await startApp({ engine: 'typescript', port, env: { RULEBOOK_PATH: hub } });
+  let page = await openPage(`http://127.0.0.1:${port}/sdlaf.html`);
+  try {
+    await app.api('POST', '/api/rules/inverse/switch', { on: true });
+    await app.api('POST', '/api/rules/transitive/switch', { on: true });
+    const before = await app.api('GET', '/api/page');
+    assert.ok(before.facts.some((f) => f.is_in_effect), 'the seed has facts stated');
+    await page.until(`document.querySelectorAll('#cards .person').length === 7 && document.getElementById('blank')`, 'the model\'s page, with Start blank in its header');
+    assert.equal(await page.run(`document.getElementById('blank').textContent`), 'Start blank');
+    await page.run(`document.getElementById('blank').click()`);
+    await page.until(`/switched off/.test(document.getElementById('message').textContent)`, 'the header says what it did');
+    const after = await app.api('GET', '/api/page');
+    assert.deepEqual(after.facts.filter((f) => f.is_in_effect).map((f) => f.statement_id), [], 'no fact is stated');
+    assert.equal(after.edges.length, 0, 'so nothing holds, and the graph is empty');
+    assert.deepEqual([...after.rules, ...after.addedRules].filter((r) => r.is_enabled).map((r) => r.rule_id), [], 'no rule is on, hers or ours');
+    assert.equal(after.facts.length, before.facts.length, 'every fact is still listed');
+    assert.equal(await page.run(`document.getElementById('unsaved').classList.contains('dirty')`), true, 'it is unsaved, so version 1 is one Discard away');
+    // Her explainer wears the same header.
+    await page.close();
+    page = await openPage(`http://127.0.0.1:${port}/`);
+    await page.until(`document.body.dataset.engine && document.getElementById('blank')`, 'her explainer');
+    assert.equal(await page.run(`document.querySelectorAll('#facts input[data-fact]:checked').length`), 0, 'her page shows no fact switched on');
+  } finally {
+    app.stop();
+    await page.close();
+  }
+});

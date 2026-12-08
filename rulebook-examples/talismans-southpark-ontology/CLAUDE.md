@@ -563,6 +563,11 @@ store and no rule engine. Its README maps each fact and rule to its field.
   `sub-*` in `PageTexts`; `node --test testing/app/admin-page.test.mjs` holds "a change made
   anywhere is saved from anywhere". The count to save (`unsavedTotal`) is the ontology's rows
   plus the model's that follow them; a Save and a file taken in (`takeHub`) settle both.
+- **Start blank is a row, not code** (2026-12-08). The header's Start blank (`#blank`, on every tab) runs the
+  `Scenarios` row `blank`: fact baseline `all-off` and a `ScenarioRuleSettings` row per rule, off. Its `ButtonGroup`
+  is `header`, a group her page does not draw, so tab 1 keeps her seven buttons. A rule added to `Rules` needs its
+  `blank:<rule>` row, or Start blank leaves it on: `node --test testing/app/admin-page.test.mjs` holds that every
+  rule is off afterwards. It is the first step of the walk in `SLICE-PLAN.md` ("One model, ten forms").
 - **Nothing in the server waits on another process without a time limit.** `layOut`
   (`app/lib/hub.mjs`) runs `scripts/rulebook_layout.py` synchronously inside Make v1 (it ran inside every Save then); on
   2026-11-27 it piped the document to the script's stdin, the pipe stalled twice while the

@@ -1612,7 +1612,8 @@
       {"ScenarioId": "all", "Graph": "south-park", "Label": "Add all current facts", "Note": null, "SortOrder": 4, "ButtonGroup": "facts", "IsPrimary": false, "FactBaseline": "activate-all", "Layout": null, "ClearsSelection": false, "ClearsFormMessage": false, "Name": "Add all current facts", "GraphHasFactsToAdd": false, "IsAvailable": true},
       {"ScenarioId": "clear", "Graph": "south-park", "Label": "Clear the graph", "Note": null, "SortOrder": 5, "ButtonGroup": "facts", "IsPrimary": false, "FactBaseline": "all-off", "Layout": null, "ClearsSelection": true, "ClearsFormMessage": false, "Name": "Clear the graph", "GraphHasFactsToAdd": false, "IsAvailable": true},
       {"ScenarioId": "grade-example", "Graph": "south-park", "Label": "Show Stan’s details", "Note": null, "SortOrder": 6, "ButtonGroup": "facts", "IsPrimary": false, "FactBaseline": "built-in-detail", "Layout": "stan-details", "ClearsSelection": true, "ClearsFormMessage": true, "Name": "Show Stan’s details", "GraphHasFactsToAdd": false, "IsAvailable": true},
-      {"ScenarioId": "reset-original", "Graph": "south-park", "Label": "Reset example facts", "Note": null, "SortOrder": 7, "ButtonGroup": "facts", "IsPrimary": false, "FactBaseline": "built-in", "Layout": "default", "ClearsSelection": true, "ClearsFormMessage": true, "Name": "Reset example facts", "GraphHasFactsToAdd": false, "IsAvailable": true}
+      {"ScenarioId": "reset-original", "Graph": "south-park", "Label": "Reset example facts", "Note": null, "SortOrder": 7, "ButtonGroup": "facts", "IsPrimary": false, "FactBaseline": "built-in", "Layout": "default", "ClearsSelection": true, "ClearsFormMessage": true, "Name": "Reset example facts", "GraphHasFactsToAdd": false, "IsAvailable": true},
+      {"ScenarioId": "blank", "Graph": "south-park", "Label": "Start blank", "Note": "Every fact and every rule is switched off. Nothing is removed: each is still listed, with its switch.", "SortOrder": 8, "ButtonGroup": "header", "IsPrimary": false, "FactBaseline": "all-off", "Layout": "default", "ClearsSelection": true, "ClearsFormMessage": true, "Name": "Start blank", "GraphHasFactsToAdd": false, "IsAvailable": true}
     ]
   },
   "ScenarioFactChanges": {
@@ -1662,7 +1663,15 @@
       {"ScenarioRuleSettingId": "grade-example:subproperty", "Scenario": "grade-example", "Rule": "subproperty", "IsEnabled": false, "Name": "grade-example:subproperty"},
       {"ScenarioRuleSettingId": "grade-example:transitive", "Scenario": "grade-example", "Rule": "transitive", "IsEnabled": false, "Name": "grade-example:transitive"},
       {"ScenarioRuleSettingId": "reset-original:subclass", "Scenario": "reset-original", "Rule": "subclass", "IsEnabled": false, "Name": "reset-original:subclass"},
-      {"ScenarioRuleSettingId": "grade-example:subclass", "Scenario": "grade-example", "Rule": "subclass", "IsEnabled": false, "Name": "grade-example:subclass"}
+      {"ScenarioRuleSettingId": "grade-example:subclass", "Scenario": "grade-example", "Rule": "subclass", "IsEnabled": false, "Name": "grade-example:subclass"},
+      {"ScenarioRuleSettingId": "blank:inverse", "Scenario": "blank", "Rule": "inverse", "IsEnabled": false, "Name": "blank:inverse"},
+      {"ScenarioRuleSettingId": "blank:symmetric", "Scenario": "blank", "Rule": "symmetric", "IsEnabled": false, "Name": "blank:symmetric"},
+      {"ScenarioRuleSettingId": "blank:chain", "Scenario": "blank", "Rule": "chain", "IsEnabled": false, "Name": "blank:chain"},
+      {"ScenarioRuleSettingId": "blank:domain", "Scenario": "blank", "Rule": "domain", "IsEnabled": false, "Name": "blank:domain"},
+      {"ScenarioRuleSettingId": "blank:disjoint", "Scenario": "blank", "Rule": "disjoint", "IsEnabled": false, "Name": "blank:disjoint"},
+      {"ScenarioRuleSettingId": "blank:subproperty", "Scenario": "blank", "Rule": "subproperty", "IsEnabled": false, "Name": "blank:subproperty"},
+      {"ScenarioRuleSettingId": "blank:transitive", "Scenario": "blank", "Rule": "transitive", "IsEnabled": false, "Name": "blank:transitive"},
+      {"ScenarioRuleSettingId": "blank:subclass", "Scenario": "blank", "Rule": "subclass", "IsEnabled": false, "Name": "blank:subclass"}
     ]
   },
   "NodeLayouts": {
@@ -2063,7 +2072,10 @@
       {"PageTextId": "linkml-import-running", "Text": "Reading LinkML… {seconds} s", "Name": "linkml-import-running"},
       {"PageTextId": "linkml-imported", "Text": "Imported {rows} changed rows from the LinkML data. Review them, then save.", "Name": "linkml-imported"},
       {"PageTextId": "linkml-import-stale", "Text": "The rows changed while the LinkML data was being read (an edit, a click on the explainer, or Discard), so nothing was imported: importing now would undo that change. Import the file again.", "Name": "linkml-import-stale"},
-      {"PageTextId": "footer-swap", "Text": "In this rebuild the Domain and range rule concludes Student where Talisman’s explainer concludes Person; Person is stated.", "Name": "footer-swap"}
+      {"PageTextId": "footer-swap", "Text": "In this rebuild the Domain and range rule concludes Student where Talisman’s explainer concludes Person; Person is stated.", "Name": "footer-swap"},
+      {"PageTextId": "bar-blank", "Text": "Start blank", "Name": "bar-blank"},
+      {"PageTextId": "bar-blank-hint", "Text": "Switch every fact and every rule off, to build the town up from nothing. Nothing is removed, and nothing is saved until you save.", "Name": "bar-blank-hint"},
+      {"PageTextId": "bar-blank-done", "Text": "Every fact and every rule is switched off. Nothing was removed.", "Name": "bar-blank-done"}
     ]
   },
   "Engines": {

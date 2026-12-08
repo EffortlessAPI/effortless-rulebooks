@@ -3681,6 +3681,9 @@ VALUES ('grade-example', 'south-park', 'Show Stan’s details', NULL, 6, 'facts'
 INSERT INTO scenarios (scenario_id, graph, label, note, sort_order, button_group, is_primary, fact_baseline, layout, clears_selection, clears_form_message)
 VALUES ('reset-original', 'south-park', 'Reset example facts', NULL, 7, 'facts', FALSE, 'built-in', 'default', TRUE, TRUE) ON CONFLICT (scenario_id) DO UPDATE SET graph = EXCLUDED.graph, label = EXCLUDED.label, note = EXCLUDED.note, sort_order = EXCLUDED.sort_order, button_group = EXCLUDED.button_group, is_primary = EXCLUDED.is_primary, fact_baseline = EXCLUDED.fact_baseline, layout = EXCLUDED.layout, clears_selection = EXCLUDED.clears_selection, clears_form_message = EXCLUDED.clears_form_message;
 
+INSERT INTO scenarios (scenario_id, graph, label, note, sort_order, button_group, is_primary, fact_baseline, layout, clears_selection, clears_form_message)
+VALUES ('blank', 'south-park', 'Start blank', 'Every fact and every rule is switched off. Nothing is removed: each is still listed, with its switch.', 8, 'header', FALSE, 'all-off', 'default', TRUE, TRUE) ON CONFLICT (scenario_id) DO UPDATE SET graph = EXCLUDED.graph, label = EXCLUDED.label, note = EXCLUDED.note, sort_order = EXCLUDED.sort_order, button_group = EXCLUDED.button_group, is_primary = EXCLUDED.is_primary, fact_baseline = EXCLUDED.fact_baseline, layout = EXCLUDED.layout, clears_selection = EXCLUDED.clears_selection, clears_form_message = EXCLUDED.clears_form_message;
+
 -- ----------------------------------------------------------------------------
 -- ScenarioFactChanges: Fact changes a button makes after its baseline. A blank object key matches every listed value of the property.
 -- ----------------------------------------------------------------------------
@@ -3752,6 +3755,30 @@ VALUES ('reset-original:subclass', 'reset-original', 'subclass', FALSE) ON CONFL
 
 INSERT INTO scenario_rule_settings (scenario_rule_setting_id, scenario, rule, is_enabled)
 VALUES ('grade-example:subclass', 'grade-example', 'subclass', FALSE) ON CONFLICT (scenario_rule_setting_id) DO UPDATE SET scenario = EXCLUDED.scenario, rule = EXCLUDED.rule, is_enabled = EXCLUDED.is_enabled;
+
+INSERT INTO scenario_rule_settings (scenario_rule_setting_id, scenario, rule, is_enabled)
+VALUES ('blank:inverse', 'blank', 'inverse', FALSE) ON CONFLICT (scenario_rule_setting_id) DO UPDATE SET scenario = EXCLUDED.scenario, rule = EXCLUDED.rule, is_enabled = EXCLUDED.is_enabled;
+
+INSERT INTO scenario_rule_settings (scenario_rule_setting_id, scenario, rule, is_enabled)
+VALUES ('blank:symmetric', 'blank', 'symmetric', FALSE) ON CONFLICT (scenario_rule_setting_id) DO UPDATE SET scenario = EXCLUDED.scenario, rule = EXCLUDED.rule, is_enabled = EXCLUDED.is_enabled;
+
+INSERT INTO scenario_rule_settings (scenario_rule_setting_id, scenario, rule, is_enabled)
+VALUES ('blank:chain', 'blank', 'chain', FALSE) ON CONFLICT (scenario_rule_setting_id) DO UPDATE SET scenario = EXCLUDED.scenario, rule = EXCLUDED.rule, is_enabled = EXCLUDED.is_enabled;
+
+INSERT INTO scenario_rule_settings (scenario_rule_setting_id, scenario, rule, is_enabled)
+VALUES ('blank:domain', 'blank', 'domain', FALSE) ON CONFLICT (scenario_rule_setting_id) DO UPDATE SET scenario = EXCLUDED.scenario, rule = EXCLUDED.rule, is_enabled = EXCLUDED.is_enabled;
+
+INSERT INTO scenario_rule_settings (scenario_rule_setting_id, scenario, rule, is_enabled)
+VALUES ('blank:disjoint', 'blank', 'disjoint', FALSE) ON CONFLICT (scenario_rule_setting_id) DO UPDATE SET scenario = EXCLUDED.scenario, rule = EXCLUDED.rule, is_enabled = EXCLUDED.is_enabled;
+
+INSERT INTO scenario_rule_settings (scenario_rule_setting_id, scenario, rule, is_enabled)
+VALUES ('blank:subproperty', 'blank', 'subproperty', FALSE) ON CONFLICT (scenario_rule_setting_id) DO UPDATE SET scenario = EXCLUDED.scenario, rule = EXCLUDED.rule, is_enabled = EXCLUDED.is_enabled;
+
+INSERT INTO scenario_rule_settings (scenario_rule_setting_id, scenario, rule, is_enabled)
+VALUES ('blank:transitive', 'blank', 'transitive', FALSE) ON CONFLICT (scenario_rule_setting_id) DO UPDATE SET scenario = EXCLUDED.scenario, rule = EXCLUDED.rule, is_enabled = EXCLUDED.is_enabled;
+
+INSERT INTO scenario_rule_settings (scenario_rule_setting_id, scenario, rule, is_enabled)
+VALUES ('blank:subclass', 'blank', 'subclass', FALSE) ON CONFLICT (scenario_rule_setting_id) DO UPDATE SET scenario = EXCLUDED.scenario, rule = EXCLUDED.rule, is_enabled = EXCLUDED.is_enabled;
 
 -- ----------------------------------------------------------------------------
 -- NodeLayouts: Node positions in the graph's 380 by 480 drawing, one set per layout.
@@ -4859,6 +4886,15 @@ VALUES ('linkml-import-stale', 'The rows changed while the LinkML data was being
 
 INSERT INTO page_texts (page_text_id, text)
 VALUES ('footer-swap', 'In this rebuild the Domain and range rule concludes Student where Talisman’s explainer concludes Person; Person is stated.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('bar-blank', 'Start blank') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('bar-blank-hint', 'Switch every fact and every rule off, to build the town up from nothing. Nothing is removed, and nothing is saved until you save.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('bar-blank-done', 'Every fact and every rule is switched off. Nothing was removed.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 -- ----------------------------------------------------------------------------
 -- Engines: The execution engines the page can be computed by. Each is a build output of this rulebook.
