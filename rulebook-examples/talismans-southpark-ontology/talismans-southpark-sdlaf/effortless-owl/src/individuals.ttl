@@ -4250,6 +4250,51 @@ south-park-ontology-in-sdlaf:link-instead a south-park-ontology-in-sdlaf:PageTex
     south-park-ontology-in-sdlaf:pageTextId "link-instead" ;
     south-park-ontology-in-sdlaf:text "{sentence}, instead of {old}" .
 
+south-park-ontology-in-sdlaf:bench-title a south-park-ontology-in-sdlaf:PageTexts ;
+    erb:key "bench-title" ;
+    south-park-ontology-in-sdlaf:pageTextId "bench-title" ;
+    south-park-ontology-in-sdlaf:text "Not linked to anyone yet: drag one onto somebody" .
+
+south-park-ontology-in-sdlaf:key-help-graph a south-park-ontology-in-sdlaf:PageTexts ;
+    erb:key "key-help-graph" ;
+    south-park-ontology-in-sdlaf:pageTextId "key-help-graph" ;
+    south-park-ontology-in-sdlaf:text "Drag from one person to another to link them. Click a link to change it or take it away. Point at someone and press the pencil to edit them and their facts." .
+
+south-park-ontology-in-sdlaf:node-edit a south-park-ontology-in-sdlaf:PageTexts ;
+    erb:key "node-edit" ;
+    south-park-ontology-in-sdlaf:pageTextId "node-edit" ;
+    south-park-ontology-in-sdlaf:text "Edit {name} and their facts" .
+
+south-park-ontology-in-sdlaf:link-retarget a south-park-ontology-in-sdlaf:PageTexts ;
+    erb:key "link-retarget" ;
+    south-park-ontology-in-sdlaf:pageTextId "link-retarget" ;
+    south-park-ontology-in-sdlaf:text "{start} someone else:" .
+
+south-park-ontology-in-sdlaf:tables-rows a south-park-ontology-in-sdlaf:PageTexts ;
+    erb:key "tables-rows" ;
+    south-park-ontology-in-sdlaf:pageTextId "tables-rows" ;
+    south-park-ontology-in-sdlaf:text "{count} rows" .
+
+south-park-ontology-in-sdlaf:tables-hidden a south-park-ontology-in-sdlaf:PageTexts ;
+    erb:key "tables-hidden" ;
+    south-park-ontology-in-sdlaf:pageTextId "tables-hidden" ;
+    south-park-ontology-in-sdlaf:text "{count} candidate rows that nothing uses are not shown" .
+
+south-park-ontology-in-sdlaf:tables-filter a south-park-ontology-in-sdlaf:PageTexts ;
+    erb:key "tables-filter" ;
+    south-park-ontology-in-sdlaf:pageTextId "tables-filter" ;
+    south-park-ontology-in-sdlaf:text "Only the rows in use" .
+
+south-park-ontology-in-sdlaf:tables-own a south-park-ontology-in-sdlaf:PageTexts ;
+    erb:key "tables-own" ;
+    south-park-ontology-in-sdlaf:pageTextId "tables-own" ;
+    south-park-ontology-in-sdlaf:text "The town" .
+
+south-park-ontology-in-sdlaf:tables-other a south-park-ontology-in-sdlaf:PageTexts ;
+    erb:key "tables-other" ;
+    south-park-ontology-in-sdlaf:pageTextId "tables-other" ;
+    south-park-ontology-in-sdlaf:text "Behind the page" .
+
 # === Individuals: Parenthoods ===
 
 south-park-ontology-in-sdlaf:Marvin-isParentOf-Randy a south-park-ontology-in-sdlaf:Parenthoods ;

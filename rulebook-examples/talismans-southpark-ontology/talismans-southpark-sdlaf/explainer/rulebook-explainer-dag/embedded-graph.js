@@ -971,7 +971,16 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {"PageTextId": "defined-tag", "Text": "defined"},
       {"PageTextId": "setting-BigSchoolMoreThan", "Text": "A big school has more students than"},
       {"PageTextId": "settings-title", "Text": "The town's settings: values the rules read, never lines of code"},
-      {"PageTextId": "link-instead", "Text": "{sentence}, instead of {old}"}
+      {"PageTextId": "link-instead", "Text": "{sentence}, instead of {old}"},
+      {"PageTextId": "bench-title", "Text": "Not linked to anyone yet: drag one onto somebody"},
+      {"PageTextId": "key-help-graph", "Text": "Drag from one person to another to link them. Click a link to change it or take it away. Point at someone and press the pencil to edit them and their facts."},
+      {"PageTextId": "node-edit", "Text": "Edit {name} and their facts"},
+      {"PageTextId": "link-retarget", "Text": "{start} someone else:"},
+      {"PageTextId": "tables-rows", "Text": "{count} rows"},
+      {"PageTextId": "tables-hidden", "Text": "{count} candidate rows that nothing uses are not shown"},
+      {"PageTextId": "tables-filter", "Text": "Only the rows in use"},
+      {"PageTextId": "tables-own", "Text": "The town"},
+      {"PageTextId": "tables-other", "Text": "Behind the page"}
     ]
   },
   "ERBTables": {
@@ -6939,4 +6948,4 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "WorldCases": "world case"
     }
   }
-}, stamp: "74a53a544484de44" };
+}, stamp: "0d4ebf480764c8df" };

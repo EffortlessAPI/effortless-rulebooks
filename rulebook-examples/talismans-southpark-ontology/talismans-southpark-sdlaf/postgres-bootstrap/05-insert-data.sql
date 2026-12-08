@@ -1629,6 +1629,33 @@ VALUES ('settings-title', 'The town''s settings: values the rules read, never li
 INSERT INTO page_texts (page_text_id, text)
 VALUES ('link-instead', '{sentence}, instead of {old}') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('bench-title', 'Not linked to anyone yet: drag one onto somebody') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('key-help-graph', 'Drag from one person to another to link them. Click a link to change it or take it away. Point at someone and press the pencil to edit them and their facts.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('node-edit', 'Edit {name} and their facts') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('link-retarget', '{start} someone else:') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('tables-rows', '{count} rows') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('tables-hidden', '{count} candidate rows that nothing uses are not shown') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('tables-filter', 'Only the rows in use') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('tables-own', 'The town') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('tables-other', 'Behind the page') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
 -- ----------------------------------------------------------------------------
 -- ERBTables: The Schema module's row per table, with what each table is in the ontology: the town model says here how rulebook-to-ontology reads it (as her ontology's classes, properties and facts).
 -- ----------------------------------------------------------------------------

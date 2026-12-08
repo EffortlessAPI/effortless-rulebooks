@@ -5,7 +5,7 @@
 //
 // Run: node --test testing/app/stops-page.test.mjs
 // The app runs on temporary copies of the committed rulebooks; SOUTHPARK_HUB names another copy of the ontology
-// rulebook (the file being worked on, before it is committed).
+// rulebook and SOUTHPARK_SDLAF of the town's (the files being worked on, before they are committed).
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -15,8 +15,11 @@ import { openPage } from './browser.mjs';
 
 const HUB = process.env.SOUTHPARK_HUB ? path.resolve(process.env.SOUTHPARK_HUB) : committedHub();
 function copyOfHub() {
-  const file = path.join(tempDir('southpark-stops-'), path.basename(HUB));
+  const dir = tempDir('southpark-stops-');
+  const file = path.join(dir, path.basename(HUB));
   fs.copyFileSync(HUB, file);
+  // The app copies the committed town model beside the hub by itself; one named by SOUTHPARK_SDLAF is put there first.
+  if (process.env.SOUTHPARK_SDLAF) fs.copyFileSync(path.resolve(process.env.SOUTHPARK_SDLAF), path.join(dir, path.basename(process.env.SOUTHPARK_SDLAF)));
   return file;
 }
 const PORT = 43270;
@@ -191,5 +194,128 @@ test('LinkML: the schema and the data are on the page, and a fact typed into the
     await page.until(`!document.getElementById('save').disabled`, 'the header of the stop offers to save it');
     await page.until(inFrame('stop-editor', `d.getElementById('data-text').value.includes('Kyle|isFriendOf|Shelly') && !d.getElementById('refresh').disabled`), 'the data is written again from the rows, with the fact in it');
     assert.equal(await page.run(inFrame('stop-editor', `d.getElementById('schema-text').tagName`)), 'PRE', 'the schema is read, not edited');
+  } finally { await page.close(); app.stop(); }
+});
+
+// The town's graph beside a stop is where the town is edited by hand (owner, 2026-12-08: "the right hand graph is like
+// jessica's graph ON CRACK ... the format on the left side just follows along").
+test('the graph beside a stop: from blank, a drag draws a link and a menu states it; a link is changed, pointed elsewhere and binned; a pencil opens a card', async () => {
+  const app = await startApp({ engine: 'typescript', port: PORT, env: env() });
+  await app.api('POST', '/api/scenarios/blank/run');
+  const page = await openPage(`${BASE}/v2/?stop=graph`);
+  const town = (expression) => inFrame('stop-town', expression);
+  const centre = (id) => town(`(() => { const b = d.querySelector('#graph [data-node="${id}"] circle.shape').getBoundingClientRect(); return [b.x + b.width / 2, b.y + b.height / 2]; })()`);
+  const fire = (type, at, target) => town(`(() => { const [x, y] = ${JSON.stringify(at)}; d.querySelector('${target}').dispatchEvent(new PointerEvent('${type}', { bubbles: true, clientX: x, clientY: y, pointerId: 1, button: 0 })); return true; })()`);
+  const stated = async () => (await app.api('GET', '/api/page')).facts.filter((f) => f.is_in_effect).map((f) => `${f.subject} ${f.property} ${f.object_text}`).sort();
+  const menu = (expression) => town(`(() => { const m = d.getElementById('link-menu'); return m && !m.hidden ? (${expression}) : null; })()`);
+  try {
+    await page.until(town(`d.querySelectorAll('#graph .node.waiting').length === 7`), 'a blank town: nobody is linked, so all seven wait under the picture');
+    assert.deepEqual(await stated(), []);
+    assert.equal(await page.run(town(`getComputedStyle(d.querySelector('#rules .rule-desc')).display`)), 'none', 'the rule switches are drawn without their descriptions');
+
+    // Marvin dragged to Randy: a line follows the pointer, nobody moves, and the menu asks which link.
+    const marvin = await page.run(centre('Marvin')), randy = await page.run(centre('Randy'));
+    await page.run(fire('pointerdown', marvin, '#graph [data-node="Marvin"] circle.shape'));
+    await page.run(fire('pointermove', [(marvin[0] + randy[0]) / 2, marvin[1] + 12], '#graph'));
+    await page.run(fire('pointermove', randy, '#graph'));
+    assert.ok(await page.run(town(`!!d.querySelector('#graph #rubber') && d.querySelector('#graph [data-node="Randy"]').classList.contains('target')`)), 'the link to be is drawn, ending on Randy');
+    assert.deepEqual(await page.run(centre('Marvin')), marvin, 'Marvin has not moved');
+    await page.run(fire('pointerup', randy, '#graph'));
+    await page.until(menu(`m.classList.contains('compact') && [...m.querySelectorAll('[data-link-as]')].some((b) => b.textContent === 'Marvin is parent of Randy')`), 'the menu offers Marvin is parent of Randy');
+    assert.equal(await page.run(town(`d.querySelector('#graph #rubber')`)), null, 'the drawn line is gone once dropped');
+    // A click anywhere else closes it, and so does Escape; nothing is stated.
+    await page.run(fire('pointerdown', [5, 5], 'body'));
+    assert.equal(await page.run(menu('true')), null, 'a click elsewhere closes the menu');
+    assert.deepEqual(await stated(), []);
+    await page.run(fire('pointerdown', marvin, '#graph [data-node="Marvin"] circle.shape'));
+    await page.run(fire('pointermove', randy, '#graph'));
+    await page.run(fire('pointerup', randy, '#graph'));
+    await page.until(menu('true'), 'the menu again');
+    await page.run(town(`d.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true })) || true`));
+    assert.equal(await page.run(menu('true')), null, 'Escape closes the menu');
+    // Third time, the link is picked.
+    await page.run(fire('pointerdown', marvin, '#graph [data-node="Marvin"] circle.shape'));
+    await page.run(fire('pointermove', randy, '#graph'));
+    await page.run(fire('pointerup', randy, '#graph'));
+    await page.until(menu('true'), 'the menu a third time');
+    await page.run(menu(`[...m.querySelectorAll('[data-link-as]')].find((b) => b.textContent === 'Marvin is parent of Randy').click() || true`));
+    await page.until(town(`d.querySelectorAll('#graph .node.waiting').length === 5 && d.querySelectorAll('#graph .edge').length === 1`), 'two people and one link in the picture; five still wait');
+    assert.deepEqual(await stated(), ['Marvin isParentOf Randy']);
+    // The left side follows: her page lists the fact as stated.
+    await page.until(inFrame('stop-editor', `[...d.querySelectorAll('#facts input[type="checkbox"]')].filter((x) => x.checked).length === 1`), 'her page, on the left, shows the one fact ticked');
+
+    // The link clicked: its menu has a bin and an x, the other kinds it can be, and somebody else to point it at.
+    const clickEdge = () => page.run(town(`(() => { const hit = d.querySelector('#graph .edge[data-state="stated"] path.hit'); const b = hit.getBoundingClientRect(); hit.dispatchEvent(new MouseEvent('click', { bubbles: true, clientX: b.x + b.width / 2, clientY: b.y + b.height / 2 })); return true; })()`));
+    await clickEdge();
+    await page.until(menu(`!!m.querySelector('[data-link-remove]') && !!m.querySelector('[data-link-cancel]') && !!m.querySelector('[data-link-to]')`), 'the link\'s menu: a bin, an x and someone else to point at');
+    assert.ok(await page.run(menu(`m.querySelector('[data-link-remove]').getAttribute('aria-label') && m.querySelector('[data-link-cancel]').getAttribute('aria-label')`)), 'the bin and the x say what they do');
+    await page.run(menu(`(() => { const sel = m.querySelector('[data-link-to]'); sel.value = 'Stan'; sel.dispatchEvent(new Event('change', { bubbles: true })); return true; })()`));
+    await page.until(town(`!!d.querySelector('#graph .edge[data-s="Marvin"][data-o="Stan"]')`), 'the link now points at Stan');
+    assert.deepEqual(await stated(), ['Marvin isParentOf Stan']);
+    await clickEdge();
+    await page.until(menu(`[...m.querySelectorAll('[data-link-as]')].some((b) => b.textContent === 'is friend of')`), 'the other kinds of link it can become');
+    await page.run(menu(`[...m.querySelectorAll('[data-link-as]')].find((b) => b.textContent === 'is friend of').click() || true`));
+    await page.until(town(`!!d.querySelector('#graph .edge[data-edge="Marvin|isFriendOf|Stan"]')`), 'it is a friendship now');
+    assert.deepEqual(await stated(), ['Marvin isFriendOf Stan']);
+
+    // The pencil on a person opens their card over the graph; a fact stated there is in the picture; Escape closes it.
+    await page.run(fire('pointerdown', marvin, '#graph [data-edit-person="Kyle"]'));
+    await page.until(town(`d.getElementById('person-pop')?.open && !!d.querySelector('#person-pop .person[data-id="Kyle"] form[data-add]')`), 'Kyle\'s card, with its State a fact form');
+    await page.run(town(`(() => {
+      const form = d.querySelector('#person-pop .person[data-id="Kyle"] form[data-add]');
+      const select = form.querySelector('select');
+      select.value = [...select.options].find((o) => o.textContent.trim() === 'is friend of').value;
+      select.dispatchEvent(new Event('change', { bubbles: true }));
+      form.querySelector('input[type="text"]').value = 'Shelly';
+      form.querySelector('button[type="submit"]').click();
+      return true;
+    })()`));
+    await page.until(town(`!!d.querySelector('#graph .edge[data-edge="Kyle|isFriendOf|Shelly"]') || d.getElementById('message').classList.contains('bad')`), 'the fact is in the picture, or the graph says why not');
+    assert.equal(await page.run(town(`d.getElementById('message').classList.contains('bad') ? d.getElementById('message').textContent : ''`)), '', 'no error is shown in the graph');
+    assert.ok(await page.run(town(`d.getElementById('person-pop').open && !!d.querySelector('#person-pop .person[data-id="Kyle"]')`)), 'and the card is still open, drawn again');
+    assert.deepEqual(await stated(), ['Kyle isFriendOf Shelly', 'Marvin isFriendOf Stan']);
+    await page.run(town(`d.getElementById('person-pop').close() || true`));
+
+    // The bin takes a link away, and whoever it leaves unlinked waits under the picture again.
+    await page.run(town(`(() => { const hit = d.querySelector('#graph .edge[data-edge="Kyle|isFriendOf|Shelly"] path.hit'); const b = hit.getBoundingClientRect(); hit.dispatchEvent(new MouseEvent('click', { bubbles: true, clientX: b.x + b.width / 2, clientY: b.y + b.height / 2 })); return true; })()`));
+    await page.until(menu(`!!m.querySelector('[data-link-remove]')`), 'the menu of Kyle\'s friendship');
+    await page.run(menu(`m.querySelector('[data-link-remove]').click() || true`));
+    await page.until(town(`!d.querySelector('#graph .edge[data-edge="Kyle|isFriendOf|Shelly"]') && d.querySelector('#graph [data-node="Kyle"]').classList.contains('waiting')`), 'the link is gone and Kyle waits again');
+    assert.deepEqual(await stated(), ['Marvin isFriendOf Stan']);
+    assert.equal(await page.run(town(`d.getElementById('message').classList.contains('bad') ? d.getElementById('message').textContent : ''`)), '', 'no error is shown in the graph');
+    await noError(page);
+  } finally { await page.close(); app.stop(); }
+});
+
+test('the Postgres stop: the whole model as a database tool shows it, one table at a time, without the candidate rows nothing uses', async () => {
+  const app = await startApp({ engine: 'typescript', port: PORT, env: env() });
+  const page = await openPage(`${BASE}/v2/?stop=postgres`);
+  const left = (expression) => inFrame('stop-editor', expression);
+  const show = (name) => page.run(left(`d.querySelector('#model-index [data-show-table="${name}"]').click() || true`));
+  try {
+    await page.until(left(`d.querySelectorAll('#model-index [data-show-table]').length > 5 && !!d.querySelector('#model table.rows')`), 'the list of tables, and one table in view');
+    assert.equal(await page.run(left(`getComputedStyle(d.getElementById('tabs')).display`)), 'none', 'the whole model is the content: no tabs');
+    assert.equal(await page.run(left(`d.querySelectorAll('#model table.rows').length`)), 1, 'one table at a time');
+    assert.ok(await page.run(left(`d.querySelector('[data-only-used]').checked`)), 'only the rows in use, to begin with');
+    // A table of candidate rows: only the ones a fact uses are listed, and the page says how many are left out.
+    await show('Grandparenthoods');
+    await page.until(left(`d.querySelector('#model table.rows').dataset.table === 'Grandparenthoods'`), 'the grandparenthoods');
+    const all = (await app.api('GET', '/api/sdlaf')).tables.Grandparenthoods.rows.length;
+    assert.ok(all > 0);
+    assert.equal(await page.run(left(`d.querySelectorAll('#model table.rows tbody tr[data-key]').length`)), 0, 'no rule is on, so no candidate grandparenthood is in use');
+    assert.match(await page.run(left(`d.querySelector('#model .table-count').textContent`)), new RegExp(`${all} candidate rows`));
+    await page.run(left(`d.querySelector('[data-only-used]').click() || true`));
+    await page.until(left(`d.querySelectorAll('#model table.rows tbody tr[data-key]').length === ${all}`), 'with the filter off, every candidate row');
+    await page.run(left(`d.querySelector('[data-only-used]').click() || true`));
+    // A row edited on the left is on the graph at once: the chain rule, switched on in the Reasoning table.
+    await page.run(inFrame('stop-town', `d.querySelector('#rules input[data-rule="ChainIsOn"]').click() || true`));
+    await page.until(left(`d.querySelector('#model table.rows').dataset.table === 'Grandparenthoods' && d.querySelectorAll('#model table.rows tbody tr[data-key]').length === 2`), 'the two grandparenthoods the chain rule concludes are now in use, and listed');
+    // A stored table: a row typed in on the left is a link on the graph.
+    await show('Friendships');
+    await page.until(left(`d.querySelector('#model table.rows').dataset.table === 'Friendships' && !!d.querySelector('#model tr.new [data-new-cell="FriendA"]')`), 'the friendships, with a row to fill in');
+    await page.run(left(`(() => { const tr = d.querySelector('#model tr.new'); tr.querySelector('[data-new-cell="FriendshipId"]').value = 'Kyle|isFriendOf|Shelly'; tr.querySelector('[data-new-cell="FriendA"]').value = 'Kyle'; tr.querySelector('[data-new-cell="FriendB"]').value = 'Shelly'; tr.querySelector('[data-insert]').click(); return true; })()`));
+    await page.until(inFrame('stop-town', `!!d.querySelector('#graph .edge[data-edge="Kyle|isFriendOf|Shelly"]')`), 'the graph beside it draws the new friendship');
+    assert.equal(await page.run(left(`d.getElementById('message').classList.contains('bad') ? d.getElementById('message').textContent : ''`)), '', 'no error is shown');
+    await page.until(left(`d.querySelectorAll('#model table.rows tbody tr[data-key]').length === 2`), 'and the table lists it');
   } finally { await page.close(); app.stop(); }
 });

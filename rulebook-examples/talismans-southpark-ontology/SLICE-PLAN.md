@@ -464,21 +464,16 @@ project build, restart; the published site then needs a stage publish (productio
   on every item, the merge on the way back, and the graph's controls for ways of looking at the data.
   **A stage publish from main now shows the line of stops, not the previous app**: Part A's "the published site
   shows the legacy app until Part B ships" holds only while nothing is published, or by publishing a tagged commit.
-- 2026-12-08, Part B: the LinkML stop is live (schema read, data edited on the page). **Written and tested, NOT
-  landed: the town's graph edited by hand, and the Postgres stop as a database tool** (owner, 2026-12-08: "the right
-  hand graph is like jessica's graph ON CRACK"). Beside a stop (`?frame=graph`): a drag from one person to another
-  draws the link to be and nobody moves; the link chooser is a small menu (an x, a bin, Escape, a click elsewhere);
-  a pencil on each person opens their card over the graph; a link's menu changes its kind or points it at someone
-  else; whoever no link names waits in a row under the picture; the rule switches have no descriptions. The Postgres
-  stop (`?frame=tables`): the whole model, one table at a time from a list, candidate rows nothing uses left out by
-  default. All of it is switched on only when the town page is framed, so tab 4 of the previous app is unchanged.
-  It needs 9 new rows in the TOWN rulebook's `PageTexts` and a build of the town, and on 2026-12-08 the town's
-  rulebook file held an unsaved row of the owner's (a fourth parenthood, written by the town's rulebook editor from
-  stop 7), so it was not touched. The change is kept on this machine as `.git/southpark-pending/graph-slice.patch`
-  (`app/public/sdlaf.js`, `app/public/v2/framed.css`, two tests in `stops-page.test.mjs`) with
-  `add-town-words.py <the town's rulebook file>` beside it: apply both, build the town, restart the app, run
-  `node --test testing/app/stops-page.test.mjs`.
-  Not in it yet: a new person made from the graph, dragging from the ring only, SQL names on the Postgres stop.
+- 2026-12-08, Part B, live: the LinkML stop (schema read, data edited on the page); **the town's graph edited by
+  hand, and the Postgres stop as a database tool** (owner: "the right hand graph is like jessica's graph ON
+  CRACK"). Beside a stop (`?frame=graph`): a drag from one person to another draws the link to be and nobody moves;
+  the link chooser is a small menu (an x, a bin, Escape, a click elsewhere); a pencil on each person opens their card
+  over the graph; a link's menu changes its kind or points it at someone else; whoever no link names waits in a row
+  under the picture; the rule switches have no descriptions. The Postgres stop (`?frame=tables`): the whole model,
+  one table at a time from a list, candidate rows nothing uses left out by default. All of it is switched on only
+  when the town page is framed, so tab 4 of the previous app is unchanged. Its words are 9 rows of the town's
+  `PageTexts`. Not in it yet: a new person made from the graph, dragging from the ring only, SQL names on the
+  Postgres stop.
 - Opening stop 7 starts the town's rulebook editor, and the editor rewrites the town's rulebook file with computed
   values baked in (528 lines on 2026-12-08), which the running app then reports as a file saved from outside. That
   is the editor's long-standing behaviour, but a stop now reaches it with one click: to settle.
