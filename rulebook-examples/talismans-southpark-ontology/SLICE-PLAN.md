@@ -53,6 +53,33 @@ The design the owner approved ("it feels like we're ready to actually make this 
 - **The campaign** (the page's coffee post, and the new series of ten vertical shorts plus one lap video) is about
   this line of stops; its words still stay out of the app.
 
+## How a form comes back (owner, 2026-12-08; on the page as "How a form comes back" and decisions 7-10)
+
+These are the DEFAULTS of every catalog tool that reads a form back in. Each may be a parameter of the tool; the app
+and the films call the tools with their defaults, and the app only decides which tool to call and when. Nothing of
+this section is built yet.
+
+- **A merge, and the file wins.** What the file names is added or switched on; where the file and the rulebook
+  disagree, about a fact or a rule, the file's reading is taken, without asking. What the file does not name stays.
+  "The UI resets the rulebook, but if we go out to owl and back, we don't lose all of the facts." This makes the
+  merge the default and "the file is the whole ontology" (today's `from_owl`, and the line under "The design" that a
+  file which does not say it is a slice is the whole) the option.
+- **A rule's answer beats a stated value.** A file carries the stated facts alone, or the stated facts and the
+  conclusions (an option of the writer). On the way in, a value a rule works out is never kept as stated: "facts
+  that are governed by inferences are discarded in favor of the inference rather than a stated value".
+- **Full URIs.** The rulebook holds the full URI of every term, assigned or imported. An incoming name that matches
+  an existing identity is that term; any other name is assigned a new URI.
+- **A new fact creates its place.** `{ "name": "foo", "description": "this is a foo", "newFieldB": "some value" }`
+  into a table of two fields makes it a table of three. Refusing instead may become a parameter; "for now, let's
+  make sure we at least get it working". A new field is a schema change, so it is a build.
+- **What is not the model stays home**: `ERBFields` / `ERBTables` `Include` is enough for now. Excluding every `ERB*`
+  table by default is a possible later rule.
+- **One list of versions.** Picking a version asks: its rules, its data, or both. That is a change of version, unsaved
+  until Save makes it the next one ("Save changes: v17"). This replaces the two pickers in the header.
+- Not yet answered: (1) does what the file does not name stay as it was, or stay but switched off (the page and "The
+  design" below say off)? (2) a stated fact whose rule is switched off in the receiving rulebook: kept as stated, or
+  dropped with nothing left to conclude it?
+
 ## What the owner asked for (his words, 2026-12-07)
 
 - "We have the whole town. Everything stays exactly as it is right now. EXCEPT that if the only thing that we have
