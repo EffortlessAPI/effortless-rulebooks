@@ -674,7 +674,7 @@ _ƒ обозначает вычисляемый столбец._
 |---|---|---|---|---|---|---|---|---|
 | 1 | Graph | Graph | Talisman's explainer: the cast, the links between them and what follows. | A fact, by the form or by dragging one person onto another; a rule, by its switch. | /v1/index.html?frame=editor | ontology | — | Graph |
 | 2 | OWL and SHACL | OWL and SHACL | The Turtle an ontologist opens, edited on the page, and the SHACL checks beside it, which are only read. | An axiom or a fact, typed into the text, or into the file in a tool such as Protégé. | /v2/stop-owl.html?frame=editor | ontology | owl | OWL and SHACL |
-| 3 | LinkML | LinkML | The same model as a LinkML schema and its data. | An individual or a fact, in the data file. | /v2/stop-file.html?stop=linkml&frame=editor | concept | linkml | LinkML |
+| 3 | LinkML | LinkML | The same model as a LinkML schema and its data; the data is edited on the page. | An individual or a fact, in the data file. | /v2/stop-linkml.html?stop=linkml&frame=editor | concept | linkml | LinkML |
 
 _ƒ обозначает вычисляемый столбец._
 

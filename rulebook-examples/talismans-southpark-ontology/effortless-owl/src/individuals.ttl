@@ -10296,6 +10296,26 @@ talismans-south-park-ontology-explainer:settings-previous-link a talismans-south
     talismans-south-park-ontology-explainer:pageTextId "settings-previous-link" ;
     talismans-south-park-ontology-explainer:text "Open the previous app" .
 
+talismans-south-park-ontology-explainer:stop-linkml-schema a talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "stop-linkml-schema" ;
+    talismans-south-park-ontology-explainer:pageTextId "stop-linkml-schema" ;
+    talismans-south-park-ontology-explainer:text "The schema (read here)" .
+
+talismans-south-park-ontology-explainer:stop-linkml-data a talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "stop-linkml-data" ;
+    talismans-south-park-ontology-explainer:pageTextId "stop-linkml-data" ;
+    talismans-south-park-ontology-explainer:text "The data" .
+
+talismans-south-park-ontology-explainer:stop-linkml-refresh a talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "stop-linkml-refresh" ;
+    talismans-south-park-ontology-explainer:pageTextId "stop-linkml-refresh" ;
+    talismans-south-park-ontology-explainer:text "Write the LinkML again" .
+
+talismans-south-park-ontology-explainer:stop-linkml-hint a talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "stop-linkml-hint" ;
+    talismans-south-park-ontology-explainer:pageTextId "stop-linkml-hint" ;
+    talismans-south-park-ontology-explainer:text "The data is taken the way an uploaded data file is: it is the whole data, laid in place of the rows, and it arrives as unsaved changes. The schema is written from the rulebook." .
+
 talismans-south-park-ontology-explainer:bar-blank-hint a talismans-south-park-ontology-explainer:PageTexts ;
     erb:key "bar-blank-hint" ;
     talismans-south-park-ontology-explainer:pageTextId "bar-blank-hint" ;
@@ -15933,9 +15953,9 @@ talismans-south-park-ontology-explainer:Stops-linkml a talismans-south-park-onto
     talismans-south-park-ontology-explainer:number 3 ;
     talismans-south-park-ontology-explainer:label "LinkML" ;
     talismans-south-park-ontology-explainer:chipLabel "LinkML" ;
-    talismans-south-park-ontology-explainer:shows "The same model as a LinkML schema and its data." ;
+    talismans-south-park-ontology-explainer:shows "The same model as a LinkML schema and its data; the data is edited on the page." ;
     talismans-south-park-ontology-explainer:adds "An individual or a fact, in the data file." ;
-    talismans-south-park-ontology-explainer:editorPath "/v2/stop-file.html?stop=linkml&frame=editor" ;
+    talismans-south-park-ontology-explainer:editorPath "/v2/stop-linkml.html?stop=linkml&frame=editor" ;
     talismans-south-park-ontology-explainer:form "concept" ;
     talismans-south-park-ontology-explainer:fileKind "linkml" .
 

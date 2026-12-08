@@ -44,8 +44,8 @@ change made on either side is on the other. The stops are rows of the rulebook's
 
 This is being built stop by stop ([SLICE-PLAN.md](SLICE-PLAN.md) is the design and says what is done). Today the
 line, the shared page and the graph beside every stop are there; on the OWL stop the Turtle is edited on the page
-(Apply the text) and the SHACL is only read; the LinkML and Excel stops send their file out and take it back with
-the buttons under them; the other stops show the page the app already had for that form.
+(Apply the text) and the SHACL is only read; on the LinkML stop the data is edited on the page beside its schema;
+the Excel stop sends its file out and takes it back with the buttons under it; the other stops show the page the app already had for that form.
 
 The app described in the rest of this file, the four tabs with her page and the town as two sides of one coin, is
 the previous app. It is still here, on the same town, one click from Settings in the header. The line of stops is

@@ -2073,6 +2073,10 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {"PageTextId": "settings-previous-title", "Text": "The previous app", "Name": "settings-previous-title"},
       {"PageTextId": "settings-previous-text", "Text": "Before the line of stops this app was four tabs: Talisman's explainer and the town as two sides of one coin, with the concept form, the ontology form and OWL and SHACL down the line. The five-part series One Town, One Ontology shows it. It is still here, on the same town: a change made there is on every stop.", "Name": "settings-previous-text"},
       {"PageTextId": "settings-previous-link", "Text": "Open the previous app", "Name": "settings-previous-link"},
+      {"PageTextId": "stop-linkml-schema", "Text": "The schema (read here)", "Name": "stop-linkml-schema"},
+      {"PageTextId": "stop-linkml-data", "Text": "The data", "Name": "stop-linkml-data"},
+      {"PageTextId": "stop-linkml-refresh", "Text": "Write the LinkML again", "Name": "stop-linkml-refresh"},
+      {"PageTextId": "stop-linkml-hint", "Text": "The data is taken the way an uploaded data file is: it is the whole data, laid in place of the rows, and it arrives as unsaved changes. The schema is written from the rulebook.", "Name": "stop-linkml-hint"},
       {"PageTextId": "bar-blank-hint", "Text": "Switch every fact and every rule off, to build the town up from nothing. Nothing is removed, and nothing is saved until you save.", "Name": "bar-blank-hint"},
       {"PageTextId": "bar-blank-done", "Text": "Every fact and every rule is switched off. Nothing was removed.", "Name": "bar-blank-done"}
     ]
@@ -2154,7 +2158,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
     "data": [
       {"StopId": "graph", "Number": 1, "Label": "Graph", "ChipLabel": "Graph", "Shows": "Talisman's explainer: the cast, the links between them and what follows.", "Adds": "A fact, by the form or by dragging one person onto another; a rule, by its switch.", "EditorPath": "/v1/index.html?frame=editor", "Form": "ontology", "FileKind": null, "Name": "Graph"},
       {"StopId": "owl", "Number": 2, "Label": "OWL and SHACL", "ChipLabel": "OWL and SHACL", "Shows": "The Turtle an ontologist opens, edited on the page, and the SHACL checks beside it, which are only read.", "Adds": "An axiom or a fact, typed into the text, or into the file in a tool such as Protégé.", "EditorPath": "/v2/stop-owl.html?frame=editor", "Form": "ontology", "FileKind": "owl", "Name": "OWL and SHACL"},
-      {"StopId": "linkml", "Number": 3, "Label": "LinkML", "ChipLabel": "LinkML", "Shows": "The same model as a LinkML schema and its data.", "Adds": "An individual or a fact, in the data file.", "EditorPath": "/v2/stop-file.html?stop=linkml&frame=editor", "Form": "concept", "FileKind": "linkml", "Name": "LinkML"},
+      {"StopId": "linkml", "Number": 3, "Label": "LinkML", "ChipLabel": "LinkML", "Shows": "The same model as a LinkML schema and its data; the data is edited on the page.", "Adds": "An individual or a fact, in the data file.", "EditorPath": "/v2/stop-linkml.html?stop=linkml&frame=editor", "Form": "concept", "FileKind": "linkml", "Name": "LinkML"},
       {"StopId": "ontology", "Number": 4, "Label": "Ontology editor", "ChipLabel": "Ontology", "Shows": "The OWL as tables: things, properties, statements, axioms and rules.", "Adds": "A property, an axiom or a statement.", "EditorPath": "/v1/admin.html?frame=editor", "Form": "ontology", "FileKind": null, "Name": "Ontology editor"},
       {"StopId": "concepts", "Number": 5, "Label": "Concept editor", "ChipLabel": "Concepts", "Shows": "A table per class and per property, as a domain expert would lay it out.", "Adds": "A class, a property or a row.", "EditorPath": "/v1/concepts.html?frame=editor", "Form": "concept", "FileKind": null, "Name": "Concept editor"},
       {"StopId": "postgres", "Number": 6, "Label": "Postgres database", "ChipLabel": "Postgres", "Shows": "The town as the tables of the database generated from the rulebook, where a fact is a row and a rule is a column.", "Adds": "A row: a person, or a link between two people.", "EditorPath": "/v1/sdlaf.html?frame=tables", "Form": "sdlaf", "FileKind": null, "Name": "Postgres database"},
@@ -79460,4 +79464,4 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "ERBDiscountTiers": "ERB discount tier"
     }
   }
-}, stamp: "2cfb2cd2dc919e40" };
+}, stamp: "0b896f1a1221f521" };

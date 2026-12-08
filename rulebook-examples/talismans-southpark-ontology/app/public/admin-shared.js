@@ -195,10 +195,12 @@ window.RulebookAdmin = (function () {
       if (job.running) { setTimeout(() => watch(kind, true).catch((e) => say(e.message, true)), 1000); return; }
       if (announce && job.finishedAt) job.ok ? await kinds[kind].done(job) : say(kinds[kind].failed(job), true);
     }
-    async function start(kind, body) {
+    // asked: the job's kind, with anything the request adds after it (?name=data.json says what an upload is).
+    async function start(asked, body) {
+      const kind = asked.split('?')[0];
       say('');
       try {
-        await api('POST', `/api/admin/jobs/${kind}`, null, body);
+        await api('POST', `/api/admin/jobs/${asked}`, null, body);
         if (kinds[kind].started) kinds[kind].started();
         await watch(kind, true);
       } catch (e) { console.error(e); say(e.message, true); }
@@ -679,5 +681,5 @@ window.RulebookAdmin = (function () {
     };
   }
 
-  return { esc, isMeta, steps, line, header, showVersion, nameKinds, showConflict, toolList, compareEngines, changeLines, jobs };
+  return { esc, isMeta, steps, line, header, formJobs: FORM_JOBS, showVersion, nameKinds, showConflict, toolList, compareEngines, changeLines, jobs };
 })();

@@ -62518,6 +62518,26 @@
         "Name": "settings-previous-link"
       },
       {
+        "PageTextId": "stop-linkml-schema",
+        "Text": "The schema (read here)",
+        "Name": "stop-linkml-schema"
+      },
+      {
+        "PageTextId": "stop-linkml-data",
+        "Text": "The data",
+        "Name": "stop-linkml-data"
+      },
+      {
+        "PageTextId": "stop-linkml-refresh",
+        "Text": "Write the LinkML again",
+        "Name": "stop-linkml-refresh"
+      },
+      {
+        "PageTextId": "stop-linkml-hint",
+        "Text": "The data is taken the way an uploaded data file is: it is the whole data, laid in place of the rows, and it arrives as unsaved changes. The schema is written from the rulebook.",
+        "Name": "stop-linkml-hint"
+      },
+      {
         "PageTextId": "bar-blank-hint",
         "Text": "Switch every fact and every rule off, to build the town up from nothing. Nothing is removed, and nothing is saved until you save.",
         "Name": "bar-blank-hint"
@@ -63062,9 +63082,9 @@
         "Number": 3,
         "Label": "LinkML",
         "ChipLabel": "LinkML",
-        "Shows": "The same model as a LinkML schema and its data.",
+        "Shows": "The same model as a LinkML schema and its data; the data is edited on the page.",
         "Adds": "An individual or a fact, in the data file.",
-        "EditorPath": "/v2/stop-file.html?stop=linkml&frame=editor",
+        "EditorPath": "/v2/stop-linkml.html?stop=linkml&frame=editor",
         "Form": "concept",
         "FileKind": "linkml",
         "Name": "LinkML"

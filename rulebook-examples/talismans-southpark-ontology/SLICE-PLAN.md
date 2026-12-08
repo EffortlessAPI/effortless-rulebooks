@@ -454,8 +454,9 @@ project build, restart; the published site then needs a stage publish (productio
   `testing/app/stops-page.test.mjs`. What each stop's left side is TODAY, and what it still lacks against the design:
   1 Graph: her page, whole. 2 OWL and SHACL: the ontology's Turtle edited on the page with Apply the text (today's
   import: the text is the whole ontology, not yet the merge), the town's SHACL read only; Ask HermiT is in the
-  header. 3 LinkML: the stop's words and its file buttons only; the schema and data as text edited on the page are
-  to build. 4 and 5: the ontology and concept forms, whole. 6 Postgres: the town page without its graph; the tables
+  header. 3 LinkML: the concept form's schema (read) and data (edited on the page, Apply the text: today's import,
+  the data is the whole data, not yet the merge); the schema is not edited on the page yet, because only data comes
+  back through `linkml-to-rulebook`. 4 and 5: the ontology and concept forms, whole. 6 Postgres: the town page without its graph; the tables
   and views with their SQL are to build. 7 Rulebook editor: the town's generated editor, started by opening the
   stop. 8 Concept Portal: the school office page stands in (see the open question). 9 Excel: the stop's words and
   its file buttons; the preview of the workbook is to build. 10 Docs: the town's documentation.

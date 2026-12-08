@@ -374,9 +374,15 @@ previous app. And, the same day: "the new app should be at a different route. Li
   and its own header is unchanged.
 - **Stops made for the line** are `v2/stop-*.html` with their script: `stop-owl` (the ontology's Turtle edited on the
   page: Apply the text is `POST /api/owl/import`, the platform's one reader; the SHACL beside it is the town's and
-  only read) and `stop-file` (a stop whose form is a file worked on in a tool of its own).
+  only read), `stop-linkml` (the stop's form as a LinkML schema and data, written by the server's `linkml-export`
+  job from the live rows; the data is edited on the page and Apply the text is the `linkml-import` job, the same
+  two jobs the header's More starts; the schema is read) and `stop-file` (a stop whose form is a file worked on in a
+  tool of its own).
 - The line's words are `line-*`, `stop-*` and `settings-*` in `PageTexts`. The campaign's words (the drinks of the
   coffee post, see `SLICE-PLAN.md`) never appear in the app.
+- **A job that takes a file may say what the file is after its kind** (`linkml-import?name=data.json`):
+  `RulebookAdmin.jobs` finds the job by the kind alone. Until 2026-12-08 it looked the whole address up, so the
+  header's own Import LinkML data ran the job, showed an error and never loaded the result.
 - `node --test testing/app/stops-page.test.mjs` holds all of it in headless Chrome.
 
 ## Four tabs, four sides of one town, and the SDLAF model: `talismans-southpark-sdlaf/` (2026-11-29)

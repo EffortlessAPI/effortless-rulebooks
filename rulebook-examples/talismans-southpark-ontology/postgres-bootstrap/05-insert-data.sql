@@ -4948,6 +4948,18 @@ INSERT INTO page_texts (page_text_id, text)
 VALUES ('settings-previous-link', 'Open the previous app') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
+VALUES ('stop-linkml-schema', 'The schema (read here)') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('stop-linkml-data', 'The data') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('stop-linkml-refresh', 'Write the LinkML again') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('stop-linkml-hint', 'The data is taken the way an uploaded data file is: it is the whole data, laid in place of the rows, and it arrives as unsaved changes. The schema is written from the rulebook.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
 VALUES ('bar-blank-hint', 'Switch every fact and every rule off, to build the town up from nothing. Nothing is removed, and nothing is saved until you save.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
@@ -5062,7 +5074,7 @@ INSERT INTO stops (stop_id, number, label, chip_label, shows, adds, editor_path,
 VALUES ('owl', 2, 'OWL and SHACL', 'OWL and SHACL', 'The Turtle an ontologist opens, edited on the page, and the SHACL checks beside it, which are only read.', 'An axiom or a fact, typed into the text, or into the file in a tool such as Protégé.', '/v2/stop-owl.html?frame=editor', 'ontology', 'owl') ON CONFLICT (stop_id) DO UPDATE SET number = EXCLUDED.number, label = EXCLUDED.label, chip_label = EXCLUDED.chip_label, shows = EXCLUDED.shows, adds = EXCLUDED.adds, editor_path = EXCLUDED.editor_path, form = EXCLUDED.form, file_kind = EXCLUDED.file_kind;
 
 INSERT INTO stops (stop_id, number, label, chip_label, shows, adds, editor_path, form, file_kind)
-VALUES ('linkml', 3, 'LinkML', 'LinkML', 'The same model as a LinkML schema and its data.', 'An individual or a fact, in the data file.', '/v2/stop-file.html?stop=linkml&frame=editor', 'concept', 'linkml') ON CONFLICT (stop_id) DO UPDATE SET number = EXCLUDED.number, label = EXCLUDED.label, chip_label = EXCLUDED.chip_label, shows = EXCLUDED.shows, adds = EXCLUDED.adds, editor_path = EXCLUDED.editor_path, form = EXCLUDED.form, file_kind = EXCLUDED.file_kind;
+VALUES ('linkml', 3, 'LinkML', 'LinkML', 'The same model as a LinkML schema and its data; the data is edited on the page.', 'An individual or a fact, in the data file.', '/v2/stop-linkml.html?stop=linkml&frame=editor', 'concept', 'linkml') ON CONFLICT (stop_id) DO UPDATE SET number = EXCLUDED.number, label = EXCLUDED.label, chip_label = EXCLUDED.chip_label, shows = EXCLUDED.shows, adds = EXCLUDED.adds, editor_path = EXCLUDED.editor_path, form = EXCLUDED.form, file_kind = EXCLUDED.file_kind;
 
 INSERT INTO stops (stop_id, number, label, chip_label, shows, adds, editor_path, form, file_kind)
 VALUES ('ontology', 4, 'Ontology editor', 'Ontology', 'The OWL as tables: things, properties, statements, axioms and rules.', 'A property, an axiom or a statement.', '/v1/admin.html?frame=editor', 'ontology', NULL) ON CONFLICT (stop_id) DO UPDATE SET number = EXCLUDED.number, label = EXCLUDED.label, chip_label = EXCLUDED.chip_label, shows = EXCLUDED.shows, adds = EXCLUDED.adds, editor_path = EXCLUDED.editor_path, form = EXCLUDED.form, file_kind = EXCLUDED.file_kind;

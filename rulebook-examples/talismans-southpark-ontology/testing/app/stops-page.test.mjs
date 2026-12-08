@@ -166,3 +166,30 @@ test('OWL and SHACL: the Turtle is edited on the page and Apply the text takes i
     assert.equal(await page.run(inFrame('stop-editor', `d.getElementById('tab-shacl').querySelectorAll('textarea, button, input').length`)), 0, 'nothing on the SHACL tab can be edited');
   } finally { await page.close(); app.stop(); }
 });
+
+test('LinkML: the schema and the data are on the page, and a fact typed into the data is taken with Apply the text', async () => {
+  const app = await startApp({ engine: 'typescript', port: PORT, env: env() });
+  const page = await openPage(`${BASE}/v2/?stop=linkml`, { timeoutMs: 90000 });
+  const stated = async () => (await app.api('GET', '/api/page')).facts.filter((f) => f.is_in_effect).map((f) => `${f.subject} ${f.property} ${f.object_text}`);
+  try {
+    await page.until(inFrame('stop-editor', `d.getElementById('schema-text').textContent.includes('classes:') && d.getElementById('data-text').value.includes('"isFriendOf"')`), 'the LinkML schema and data, written by the tool from the live rows');
+    assert.ok(await page.run(inFrame('stop-editor', `d.getElementById('apply').disabled`)), 'nothing to apply before an edit');
+    assert.ok(!(await stated()).includes('Kyle isFriendOf Shelly'));
+    // One more row in the data: Kyle is friend of Shelly.
+    await page.run(inFrame('stop-editor', `(() => {
+      const t = d.getElementById('data-text'), data = JSON.parse(t.value);
+      data.isFriendOf.push({ isFriendOfId: 'Kyle|isFriendOf|Shelly', Subject: 'Kyle', Object: 'Shelly' });
+      t.value = JSON.stringify(data, null, 2);
+      t.dispatchEvent(new Event('input', { bubbles: true }));
+      return true;
+    })()`));
+    assert.equal(await page.run(inFrame('stop-editor', `d.getElementById('apply').disabled`)), false, 'an edit can be applied');
+    await page.run(inFrame('stop-editor', `d.getElementById('apply').click()`));
+    await page.until(inFrame('stop-editor', `!d.getElementById('data-text').classList.contains('edited') && (d.getElementById('message').classList.contains('bad') || d.getElementById('message').textContent)`), 'the data is taken, or refused in words');
+    assert.equal(await page.run(inFrame('stop-editor', `d.getElementById('message').classList.contains('bad') ? d.getElementById('message').textContent : ''`)), '', 'no refusal');
+    assert.ok((await stated()).includes('Kyle isFriendOf Shelly'), `the fact is stated in the town: ${(await stated()).join('; ')}`);
+    await page.until(`!document.getElementById('save').disabled`, 'the header of the stop offers to save it');
+    await page.until(inFrame('stop-editor', `d.getElementById('data-text').value.includes('Kyle|isFriendOf|Shelly') && !d.getElementById('refresh').disabled`), 'the data is written again from the rows, with the fact in it');
+    assert.equal(await page.run(inFrame('stop-editor', `d.getElementById('schema-text').tagName`)), 'PRE', 'the schema is read, not edited');
+  } finally { await page.close(); app.stop(); }
+});

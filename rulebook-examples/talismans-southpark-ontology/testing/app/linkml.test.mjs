@@ -203,3 +203,35 @@ test('the header\'s More menu: LinkML schema and data to download, LinkML data t
     await page.close();
   }
 });
+
+// Until 2026-12-08 the header's own Import LinkML data ran the job on the server and then showed "Cannot read
+// properties of undefined (reading 'started')": the upload names its file after the job's kind
+// (linkml-import?name=data.json) and the page looked the whole address up among its jobs, so it never watched the
+// job and never loaded what it took in. Found by the LinkML stop of the line, which starts the same job.
+test('the header\'s Import LinkML data: a data file picked there is taken, and the page says what the tool answered', async () => {
+  const port = 43278, base = `http://127.0.0.1:${port}`;
+  const app = await startApp({ port, engine: 'typescript', env: { RULEBOOK_PATH: copyOfHub('southpark-linkml-upload-') } });
+  const page = await openPage(`${base}/admin.html`, { timeoutMs: 60000 });
+  try {
+    await page.until(`document.getElementById('linkml-import-text').textContent && !document.body.classList.contains('busy')`, 'the ontology form, loaded');
+    // The form's own data, with one fact switched on in it, picked in the header's file control as a reader would.
+    const out = await job(base, 'linkml-export');
+    assert.ok(out.ok, out.error);
+    const data = JSON.parse(await (await fetch(`${base}/api/admin/jobs/linkml-export/download?file=data`)).text());
+    const fact = data.Statements.find((s) => s.StatementId === 'Kyle|isFriendOf|Shelly');
+    assert.ok(fact && !fact.IsStated, 'the candidate fact is there, not stated');
+    fact.IsStated = true;
+    await page.run(`(() => {
+      const picked = new DataTransfer();
+      picked.items.add(new File([${JSON.stringify(JSON.stringify(data))}], 'data.json', { type: 'application/json' }));
+      const input = document.getElementById('linkml-import');
+      input.files = picked.files;
+      input.dispatchEvent(new Event('change', { bubbles: true }));
+      return true;
+    })()`);
+    await page.until(`document.getElementById('message').textContent && !document.getElementById('linkml-import').disabled`, 'the header says how the import ended');
+    assert.equal(await page.run(`document.getElementById('message').classList.contains('bad') ? document.getElementById('message').textContent : ''`), '', 'no error is shown');
+    assert.match(await page.run(`document.getElementById('message').textContent`), /^Imported \d+ changed rows from the LinkML data/);
+    await page.until(`!document.getElementById('save').disabled`, 'and the page has loaded the change: there is something to save');
+  } finally { await page.close(); app.stop(); }
+});
