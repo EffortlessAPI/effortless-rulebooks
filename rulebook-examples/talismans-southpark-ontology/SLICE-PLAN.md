@@ -474,6 +474,14 @@ project build, restart; the published site then needs a stage publish (productio
   when the town page is framed, so tab 4 of the previous app is unchanged. Its words are 9 rows of the town's
   `PageTexts`. Not in it yet: a new person made from the graph, dragging from the ring only, SQL names on the
   Postgres stop.
+- 2026-12-08, Part B, live: the line of stops is drawn over the LEFT side of a stop (it picks the editor there); the
+  graph on the right has the room, with the rule switches, what follows and the how-to in pop-ups opened from a bar
+  that says which rules are on; a tap on a person opens their card. **The lap is one test**,
+  `testing/app/lap.test.mjs` (order of work 4, first form): Start blank, then a change at stops 1, 2, 3, 4, 5, 6 and
+  8 made the way each stop makes it, and after every change OWL, LinkML data and the workbook go out and come back
+  unchanged: 35 checks pass. Its four `todo`s are the list of what is still missing for the lap as designed: a rule
+  switched on from the Turtle (needs the switch on every item), a row saved in the generated editor taken in (stop
+  7), rows typed into the town's workbook (stop 9), and an upload as a merge.
 - Opening stop 7 starts the town's rulebook editor, and the editor rewrites the town's rulebook file with computed
   values baked in (528 lines on 2026-12-08), which the running app then reports as a file saved from outside. That
   is the editor's long-standing behaviour, but a stop now reaches it with one click: to settle.

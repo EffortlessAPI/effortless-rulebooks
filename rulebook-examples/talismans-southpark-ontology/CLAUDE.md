@@ -394,6 +394,11 @@ previous app. And, the same day: "the new app should be at a different route. Li
   `RulebookAdmin.jobs` finds the job by the kind alone. Until 2026-12-08 it looked the whole address up, so the
   header's own Import LinkML data ran the job, showed an error and never loaded the result.
 - `node --test testing/app/stops-page.test.mjs` holds all of it in headless Chrome.
+- **`node --test testing/app/lap.test.mjs` is the lap** (several minutes): from Start blank, one change at each stop,
+  made the way that stop makes it, and after EVERY change the ontology's OWL, the concept form's LinkML data and the
+  town's workbook each go out and come straight back with no error and nothing changed. A stop that gains a way to
+  change the town gains its step there; what a stop cannot do yet is a `todo` in that file with the reason, never a
+  gap. Run it before a change to an export, an import, `FORMS`, `sdlaf.mjs` or either rulebook's facts is pushed.
 
 ## Four tabs, four sides of one town, and the SDLAF model: `talismans-southpark-sdlaf/` (2026-11-29)
 
