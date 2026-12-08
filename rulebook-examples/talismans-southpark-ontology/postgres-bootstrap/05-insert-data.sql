@@ -4840,7 +4840,7 @@ INSERT INTO page_texts (page_text_id, text)
 VALUES ('owl-check-unavailable', 'HermiT could not be asked: {reason}') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
-VALUES ('owl-download', 'Download as OWL') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+VALUES ('owl-download', 'Download the ontology as OWL') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
 VALUES ('concepts-transitive', 'Transitive: carries along itself (an ancestor of an ancestor is an ancestor)') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;

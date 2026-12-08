@@ -3988,7 +3988,7 @@ south-park-ontology-in-sdlaf:ontology-hint a south-park-ontology-in-sdlaf:PageTe
 south-park-ontology-in-sdlaf:ontology-download-owl a south-park-ontology-in-sdlaf:PageTexts ;
     erb:key "ontology-download-owl" ;
     south-park-ontology-in-sdlaf:pageTextId "ontology-download-owl" ;
-    south-park-ontology-in-sdlaf:text "Download the town as OWL (Turtle)" .
+    south-park-ontology-in-sdlaf:text "Download the town's model as OWL (read only)" .
 
 south-park-ontology-in-sdlaf:ontology-download-shacl a south-park-ontology-in-sdlaf:PageTexts ;
     erb:key "ontology-download-shacl" ;

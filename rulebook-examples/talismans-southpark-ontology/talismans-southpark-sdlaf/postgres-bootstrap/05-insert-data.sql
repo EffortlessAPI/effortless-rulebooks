@@ -1471,7 +1471,7 @@ INSERT INTO page_texts (page_text_id, text)
 VALUES ('ontology-hint', 'The town read by rulebook-to-ontology: what its tables and fields are as OWL 2 RL, said by the town''s own rows about them, and the same town read in the open world and in the closed world. Edit the town anywhere, and it is here at once.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
-VALUES ('ontology-download-owl', 'Download the town as OWL (Turtle)') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+VALUES ('ontology-download-owl', 'Download the town''s model as OWL (read only)') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
 VALUES ('ontology-download-shacl', 'Download its SHACL checks') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;

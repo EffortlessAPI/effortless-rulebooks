@@ -6750,7 +6750,7 @@
       },
       {
         "PageTextId": "ontology-download-owl",
-        "Text": "Download the town as OWL (Turtle)"
+        "Text": "Download the town's model as OWL (read only)"
       },
       {
         "PageTextId": "ontology-download-shacl",

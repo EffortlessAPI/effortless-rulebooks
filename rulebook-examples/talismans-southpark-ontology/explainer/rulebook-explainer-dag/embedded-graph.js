@@ -2058,7 +2058,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {"PageTextId": "owl-check-self", "Text": "HermiT also concludes {count} links from a thing to itself ({facts}). Her page’s reasoner never concludes one, so this page does not.", "Name": "owl-check-self"},
       {"PageTextId": "owl-check-after-self", "Text": "And {count} more that may follow from those links ({facts}).", "Name": "owl-check-after-self"},
       {"PageTextId": "owl-check-unavailable", "Text": "HermiT could not be asked: {reason}", "Name": "owl-check-unavailable"},
-      {"PageTextId": "owl-download", "Text": "Download as OWL", "Name": "owl-download"},
+      {"PageTextId": "owl-download", "Text": "Download the ontology as OWL", "Name": "owl-download"},
       {"PageTextId": "concepts-transitive", "Text": "Transitive: carries along itself (an ancestor of an ancestor is an ancestor)", "Name": "concepts-transitive"},
       {"PageTextId": "concepts-subproperty-of", "Text": "A kind of (subproperty of)", "Name": "concepts-subproperty-of"},
       {"PageTextId": "owl-import", "Text": "Import OWL", "Name": "owl-import"},
@@ -90522,4 +90522,4 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "ERBDiscountTiers": "ERB discount tier"
     }
   }
-}, stamp: "7d437f75bec45293" };
+}, stamp: "8a828c2c8fbbe773" };

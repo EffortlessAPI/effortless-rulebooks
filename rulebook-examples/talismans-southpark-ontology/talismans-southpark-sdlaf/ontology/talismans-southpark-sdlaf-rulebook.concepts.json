@@ -939,7 +939,7 @@
       {"PageTextId": "group-Ancestries", "Text": "Family"},
       {"PageTextId": "grid-candidates", "Text": "{count} candidate rows"},
       {"PageTextId": "ontology-hint", "Text": "The town read by rulebook-to-ontology: what its tables and fields are as OWL 2 RL, said by the town's own rows about them, and the same town read in the open world and in the closed world. Edit the town anywhere, and it is here at once."},
-      {"PageTextId": "ontology-download-owl", "Text": "Download the town as OWL (Turtle)"},
+      {"PageTextId": "ontology-download-owl", "Text": "Download the town's model as OWL (read only)"},
       {"PageTextId": "ontology-download-shacl", "Text": "Download its SHACL checks"},
       {"PageTextId": "ontology-terms-title", "Text": "Properties, and where each came from"},
       {"PageTextId": "ontology-terms-hint", "Text": "Each property and its axioms, as the tool wrote them from the town. One cell per individual makes a property functional; a table of links, such as the parenthoods, makes a property, with what the model says it means."},

@@ -12629,7 +12629,7 @@ talismans-south-park-ontology-explainer:owl-check-unavailable a owl:NamedIndivid
 talismans-south-park-ontology-explainer:owl-download a owl:NamedIndividual , talismans-south-park-ontology-explainer:PageTexts ;
     erb:key "owl-download" ;
     talismans-south-park-ontology-explainer:pageTextId "owl-download" ;
-    talismans-south-park-ontology-explainer:text "Download as OWL" .
+    talismans-south-park-ontology-explainer:text "Download the ontology as OWL" .
 
 talismans-south-park-ontology-explainer:concepts-transitive a owl:NamedIndividual , talismans-south-park-ontology-explainer:PageTexts ;
     erb:key "concepts-transitive" ;
