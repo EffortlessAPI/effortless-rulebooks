@@ -1095,7 +1095,7 @@ def compute_grandparenthoods_fields(record: dict) -> dict:
 
 # =============================================================================
 # ANCESTRIES
-# Her fact isAncestorOf, which this rebuild added: one candidate row for every ordered pair of individuals (a formula cannot add a row). The pair holds when somebody stated it (IsStated), when the Subproperty rule is on and the first is known to be the second's parent, or when the Transitive rule joins two ancestries that meet (AncestryPaths). The Transitive rule is applied in six rounds, each doubling the reach, and Reasoning.IsComplete says whether a seventh would add anything. A closure field would say the same in one line, but its edges would have to be the parenthoods that hold, which is computed, and a workbook cannot close over a computed column.
+# Her fact isAncestorOf, which this rebuild added: one candidate row for every ordered pair of individuals (a formula cannot add a row). The pair holds when somebody stated it (IsStated), when the Subproperty rule is on and the first is known to be the second's parent, or when the Transitive rule joins two ancestries that meet (AncestryPaths). The Transitive rule is applied in three rounds, each doubling the reach, and Reasoning.IsComplete says whether a fourth would add anything. A closure field would say the same in one line, but its edges would have to be the parenthoods that hold, which is computed, and a workbook cannot close over a computed column.
 # =============================================================================
 
 # Level 1
@@ -1126,7 +1126,7 @@ def calc_ancestries_follows_from_parenthood(subproperty_is_on, holding_parenthoo
 
 def calc_ancestries_is_pending(count_of_pending_paths):
     """
-    True when the Transitive rule concludes this ancestry and six rounds did not reach it.
+    True when the Transitive rule concludes this ancestry and three rounds did not reach it.
     
     Formula: ={{CountOfPendingPaths}} > 0
     """
@@ -1174,45 +1174,15 @@ def calc_ancestries_holds_after_round3(holds_after_round2, count_of_paths_in_rou
 
 # Level 6
 
-def calc_ancestries_holds_after_round4(holds_after_round3, count_of_paths_in_round4):
-    """
-    TRUE when the ancestry holds by the end of the fourth round: every line of up to 16 links. TRUE or not known, never FALSE.
-    
-    Formula: =IF(OR({{HoldsAfterRound3}}, {{CountOfPathsInRound4}} > 0), TRUE())
-    """
-    return (True if _erb.erb_bool3(_erb.erb_or(_erb.erb_bool3(holds_after_round3), _erb.erb_bool3(_erb.erb_cmp(count_of_paths_in_round4, '>', 0)))) else None)
-
-# Level 7
-
-def calc_ancestries_holds_after_round5(holds_after_round4, count_of_paths_in_round5):
-    """
-    TRUE when the ancestry holds by the end of the fifth round: every line of up to 32 links. TRUE or not known, never FALSE.
-    
-    Formula: =IF(OR({{HoldsAfterRound4}}, {{CountOfPathsInRound5}} > 0), TRUE())
-    """
-    return (True if _erb.erb_bool3(_erb.erb_or(_erb.erb_bool3(holds_after_round4), _erb.erb_bool3(_erb.erb_cmp(count_of_paths_in_round5, '>', 0)))) else None)
-
-# Level 8
-
-def calc_ancestries_holds_after_round6(holds_after_round5, count_of_paths_in_round6):
-    """
-    TRUE when the ancestry holds by the end of the sixth round: every line of up to 64 links. TRUE or not known, never FALSE.
-    
-    Formula: =IF(OR({{HoldsAfterRound5}}, {{CountOfPathsInRound6}} > 0), TRUE())
-    """
-    return (True if _erb.erb_bool3(_erb.erb_or(_erb.erb_bool3(holds_after_round5), _erb.erb_bool3(_erb.erb_cmp(count_of_paths_in_round6, '>', 0)))) else None)
-
-# Level 9
-
-def calc_ancestries_holds(holds_after_round6):
+def calc_ancestries_holds(holds_after_round3):
     """
     Her fact isAncestorOf: TRUE when stated, or concluded by the Subproperty or the Transitive rule. TRUE or not known, never FALSE.
     
-    Formula: =IF({{HoldsAfterRound6}}, TRUE())
+    Formula: =IF({{HoldsAfterRound3}}, TRUE())
     """
-    return (True if _erb.erb_bool3(holds_after_round6) else None)
+    return (True if _erb.erb_bool3(holds_after_round3) else None)
 
-# Level 10
+# Level 7
 
 def calc_ancestries_is_concluded(holds, is_stated):
     """
@@ -1222,7 +1192,7 @@ def calc_ancestries_is_concluded(holds, is_stated):
     """
     return (True if _erb.erb_bool3(_erb.erb_and(_erb.erb_bool3(holds), _erb.erb_bool3(_erb.erb_not((is_stated is True))))) else None)
 
-# Level 11
+# Level 8
 
 def calc_ancestries_is_concluded_from_parenthood(is_concluded, follows_from_parenthood):
     """
@@ -1245,7 +1215,7 @@ def compute_ancestries_fields(record: dict) -> dict:
     """
     Compute all calculated fields for Ancestries.
     
-    Her fact isAncestorOf, which this rebuild added: one candidate row for every ordered pair of individuals (a formula cannot add a row). The pair holds when somebody stated it (IsStated), when the Subproperty rule is on and the first is known to be the second's parent, or when the Transitive rule joins two ancestries that meet (AncestryPaths). The Transitive rule is applied in six rounds, each doubling the reach, and Reasoning.IsComplete says whether a seventh would add anything. A closure field would say the same in one line, but its edges would have to be the parenthoods that hold, which is computed, and a workbook cannot close over a computed column.
+    Her fact isAncestorOf, which this rebuild added: one candidate row for every ordered pair of individuals (a formula cannot add a row). The pair holds when somebody stated it (IsStated), when the Subproperty rule is on and the first is known to be the second's parent, or when the Transitive rule joins two ancestries that meet (AncestryPaths). The Transitive rule is applied in three rounds, each doubling the reach, and Reasoning.IsComplete says whether a fourth would add anything. A closure field would say the same in one line, but its edges would have to be the parenthoods that hold, which is computed, and a workbook cannot close over a computed column.
     """
     result = dict(record)
 
@@ -1301,40 +1271,19 @@ def compute_ancestries_fields(record: dict) -> dict:
 
     # Level 6 calculations
     try:
-        result['holds_after_round4'] = calc_ancestries_holds_after_round4(result.get('holds_after_round3'), result.get('count_of_paths_in_round4'))
-    except Exception as _field_exc:
-        result['holds_after_round4'] = None
-        result.setdefault('_erb_errors', {})['holds_after_round4'] = str(_field_exc)
-
-    # Level 7 calculations
-    try:
-        result['holds_after_round5'] = calc_ancestries_holds_after_round5(result.get('holds_after_round4'), result.get('count_of_paths_in_round5'))
-    except Exception as _field_exc:
-        result['holds_after_round5'] = None
-        result.setdefault('_erb_errors', {})['holds_after_round5'] = str(_field_exc)
-
-    # Level 8 calculations
-    try:
-        result['holds_after_round6'] = calc_ancestries_holds_after_round6(result.get('holds_after_round5'), result.get('count_of_paths_in_round6'))
-    except Exception as _field_exc:
-        result['holds_after_round6'] = None
-        result.setdefault('_erb_errors', {})['holds_after_round6'] = str(_field_exc)
-
-    # Level 9 calculations
-    try:
-        result['holds'] = calc_ancestries_holds(result.get('holds_after_round6'))
+        result['holds'] = calc_ancestries_holds(result.get('holds_after_round3'))
     except Exception as _field_exc:
         result['holds'] = None
         result.setdefault('_erb_errors', {})['holds'] = str(_field_exc)
 
-    # Level 10 calculations
+    # Level 7 calculations
     try:
         result['is_concluded'] = calc_ancestries_is_concluded(result.get('holds'), result.get('is_stated'))
     except Exception as _field_exc:
         result['is_concluded'] = None
         result.setdefault('_erb_errors', {})['is_concluded'] = str(_field_exc)
 
-    # Level 11 calculations
+    # Level 8 calculations
     try:
         result['is_concluded_from_parenthood'] = calc_ancestries_is_concluded_from_parenthood(result.get('is_concluded'), result.get('follows_from_parenthood'))
     except Exception as _field_exc:
@@ -1355,7 +1304,7 @@ def compute_ancestries_fields(record: dict) -> dict:
 
 # =============================================================================
 # ANCESTRYPATHS
-# Her Transitive rule (an ancestor of an ancestor is an ancestor), as rows: two ancestries that meet in the middle are a candidate for the ancestry they make up. Each round reads what held after the round before, so the reach doubles: two links, four, eight, up to 64 after the sixth. A path whose halves hold while its whole does not is pending, and Reasoning counts those.
+# Her Transitive rule (an ancestor of an ancestor is an ancestor), as rows: two ancestries that meet in the middle are a candidate for the ancestry they make up. Each round reads what held after the round before, so the reach doubles: two links after the first, four after the second, up to 8 after the third. A path whose halves hold while its whole does not is pending, and Reasoning counts those.
 # =============================================================================
 
 # Level 1
@@ -1392,33 +1341,9 @@ def calc_ancestry_paths_fires_in_round3_unit(transitive_is_on, upper_holds_after
     """
     return _erb.erb_integer((1 if _erb.erb_bool3(_erb.erb_and(_erb.erb_bool3(transitive_is_on), _erb.erb_bool3(upper_holds_after_round2), _erb.erb_bool3(lower_holds_after_round2))) else 0))
 
-def calc_ancestry_paths_fires_in_round4_unit(transitive_is_on, upper_holds_after_round3, lower_holds_after_round3):
-    """
-    1 when the Transitive rule is on and both halves hold going into the fourth round.
-    
-    Formula: =IF(AND({{TransitiveIsOn}}, {{UpperHoldsAfterRound3}}, {{LowerHoldsAfterRound3}}), 1, 0)
-    """
-    return _erb.erb_integer((1 if _erb.erb_bool3(_erb.erb_and(_erb.erb_bool3(transitive_is_on), _erb.erb_bool3(upper_holds_after_round3), _erb.erb_bool3(lower_holds_after_round3))) else 0))
-
-def calc_ancestry_paths_fires_in_round5_unit(transitive_is_on, upper_holds_after_round4, lower_holds_after_round4):
-    """
-    1 when the Transitive rule is on and both halves hold going into the fifth round.
-    
-    Formula: =IF(AND({{TransitiveIsOn}}, {{UpperHoldsAfterRound4}}, {{LowerHoldsAfterRound4}}), 1, 0)
-    """
-    return _erb.erb_integer((1 if _erb.erb_bool3(_erb.erb_and(_erb.erb_bool3(transitive_is_on), _erb.erb_bool3(upper_holds_after_round4), _erb.erb_bool3(lower_holds_after_round4))) else 0))
-
-def calc_ancestry_paths_fires_in_round6_unit(transitive_is_on, upper_holds_after_round5, lower_holds_after_round5):
-    """
-    1 when the Transitive rule is on and both halves hold going into the sixth round.
-    
-    Formula: =IF(AND({{TransitiveIsOn}}, {{UpperHoldsAfterRound5}}, {{LowerHoldsAfterRound5}}), 1, 0)
-    """
-    return _erb.erb_integer((1 if _erb.erb_bool3(_erb.erb_and(_erb.erb_bool3(transitive_is_on), _erb.erb_bool3(upper_holds_after_round5), _erb.erb_bool3(lower_holds_after_round5))) else 0))
-
 def calc_ancestry_paths_pending_unit(transitive_is_on, upper_holds, lower_holds, whole_holds):
     """
-    1 when the Transitive rule is on and both halves hold, and the whole does not: six rounds were not enough to reach it.
+    1 when the Transitive rule is on and both halves hold, and the whole does not: three rounds were not enough to reach it.
     
     Formula: =IF(AND({{TransitiveIsOn}}, {{UpperHolds}}, {{LowerHolds}}, NOT({{WholeHolds}})), 1, 0)
     """
@@ -1429,7 +1354,7 @@ def compute_ancestry_paths_fields(record: dict) -> dict:
     """
     Compute all calculated fields for AncestryPaths.
     
-    Her Transitive rule (an ancestor of an ancestor is an ancestor), as rows: two ancestries that meet in the middle are a candidate for the ancestry they make up. Each round reads what held after the round before, so the reach doubles: two links, four, eight, up to 64 after the sixth. A path whose halves hold while its whole does not is pending, and Reasoning counts those.
+    Her Transitive rule (an ancestor of an ancestor is an ancestor), as rows: two ancestries that meet in the middle are a candidate for the ancestry they make up. Each round reads what held after the round before, so the reach doubles: two links after the first, four after the second, up to 8 after the third. A path whose halves hold while its whole does not is pending, and Reasoning counts those.
     """
     result = dict(record)
 
@@ -1454,21 +1379,6 @@ def compute_ancestry_paths_fields(record: dict) -> dict:
     except Exception as _field_exc:
         result['fires_in_round3_unit'] = None
         result.setdefault('_erb_errors', {})['fires_in_round3_unit'] = str(_field_exc)
-    try:
-        result['fires_in_round4_unit'] = calc_ancestry_paths_fires_in_round4_unit(result.get('transitive_is_on'), result.get('upper_holds_after_round3'), result.get('lower_holds_after_round3'))
-    except Exception as _field_exc:
-        result['fires_in_round4_unit'] = None
-        result.setdefault('_erb_errors', {})['fires_in_round4_unit'] = str(_field_exc)
-    try:
-        result['fires_in_round5_unit'] = calc_ancestry_paths_fires_in_round5_unit(result.get('transitive_is_on'), result.get('upper_holds_after_round4'), result.get('lower_holds_after_round4'))
-    except Exception as _field_exc:
-        result['fires_in_round5_unit'] = None
-        result.setdefault('_erb_errors', {})['fires_in_round5_unit'] = str(_field_exc)
-    try:
-        result['fires_in_round6_unit'] = calc_ancestry_paths_fires_in_round6_unit(result.get('transitive_is_on'), result.get('upper_holds_after_round5'), result.get('lower_holds_after_round5'))
-    except Exception as _field_exc:
-        result['fires_in_round6_unit'] = None
-        result.setdefault('_erb_errors', {})['fires_in_round6_unit'] = str(_field_exc)
     try:
         result['pending_unit'] = calc_ancestry_paths_pending_unit(result.get('transitive_is_on'), result.get('upper_holds'), result.get('lower_holds'), result.get('whole_holds'))
     except Exception as _field_exc:
@@ -1899,7 +1809,7 @@ _ERB_COMPUTE_BY_NAME = {
 
 
 # calculated_field_count bounds the runner's passes over the dataset.
-CALCULATED_FIELD_COUNT = 94
+CALCULATED_FIELD_COUNT = 88
 
 # ERB_TABLES is every table, in rulebook order.
 ERB_TABLES = [
@@ -2058,9 +1968,9 @@ ERB_TABLES = [
         {'field': 'first_holding_path', 'op': 'MIN', 'table': 'grandparenthoods', 'target': 'path_number', 'criteria': [('pair_key', 'field', 'pair_key'), ('holds_unit', 'literal', 1)], 'suffix': None, 'empty': 0},]},
     {'name': 'Ancestries', 'file': 'ancestries', 'rulebook_rows': 42, 'key': 'ancestry_id',
      'compute': compute_ancestries_fields,
-     'fields': ['ancestry_id', 'name', 'reasoning', 'ancestor', 'descendant', 'pair_number', 'is_stated', 'ancestor_label', 'descendant_label', 'subproperty_is_on', 'pair_key', 'holding_parenthood_count', 'follows_from_parenthood', 'holds_directly', 'count_of_paths_in_round1', 'holds_after_round1', 'count_of_paths_in_round2', 'holds_after_round2', 'count_of_paths_in_round3', 'holds_after_round3', 'count_of_paths_in_round4', 'holds_after_round4', 'count_of_paths_in_round5', 'holds_after_round5', 'count_of_paths_in_round6', 'holds_after_round6', 'holds', 'is_concluded', 'is_concluded_from_parenthood', 'is_concluded_through_others', 'count_of_pending_paths', 'is_pending'],
-     'datatypes': {'name': 'string', 'ancestor_label': 'string', 'descendant_label': 'string', 'subproperty_is_on': 'boolean', 'pair_key': 'string', 'holding_parenthood_count': 'integer', 'follows_from_parenthood': 'boolean', 'holds_directly': 'boolean', 'count_of_paths_in_round1': 'integer', 'holds_after_round1': 'boolean', 'count_of_paths_in_round2': 'integer', 'holds_after_round2': 'boolean', 'count_of_paths_in_round3': 'integer', 'holds_after_round3': 'boolean', 'count_of_paths_in_round4': 'integer', 'holds_after_round4': 'boolean', 'count_of_paths_in_round5': 'integer', 'holds_after_round5': 'boolean', 'count_of_paths_in_round6': 'integer', 'holds_after_round6': 'boolean', 'holds': 'boolean', 'is_concluded': 'boolean', 'is_concluded_from_parenthood': 'boolean', 'is_concluded_through_others': 'boolean', 'count_of_pending_paths': 'integer', 'is_pending': 'boolean'},
-     'calculated': {'follows_from_parenthood', 'holds', 'holds_after_round1', 'holds_after_round2', 'holds_after_round3', 'holds_after_round4', 'holds_after_round5', 'holds_after_round6', 'holds_directly', 'is_concluded', 'is_concluded_from_parenthood', 'is_concluded_through_others', 'is_pending', 'name', 'pair_key'},
+     'fields': ['ancestry_id', 'name', 'reasoning', 'ancestor', 'descendant', 'pair_number', 'is_stated', 'ancestor_label', 'descendant_label', 'subproperty_is_on', 'pair_key', 'holding_parenthood_count', 'follows_from_parenthood', 'holds_directly', 'count_of_paths_in_round1', 'holds_after_round1', 'count_of_paths_in_round2', 'holds_after_round2', 'count_of_paths_in_round3', 'holds_after_round3', 'holds', 'is_concluded', 'is_concluded_from_parenthood', 'is_concluded_through_others', 'count_of_pending_paths', 'is_pending'],
+     'datatypes': {'name': 'string', 'ancestor_label': 'string', 'descendant_label': 'string', 'subproperty_is_on': 'boolean', 'pair_key': 'string', 'holding_parenthood_count': 'integer', 'follows_from_parenthood': 'boolean', 'holds_directly': 'boolean', 'count_of_paths_in_round1': 'integer', 'holds_after_round1': 'boolean', 'count_of_paths_in_round2': 'integer', 'holds_after_round2': 'boolean', 'count_of_paths_in_round3': 'integer', 'holds_after_round3': 'boolean', 'holds': 'boolean', 'is_concluded': 'boolean', 'is_concluded_from_parenthood': 'boolean', 'is_concluded_through_others': 'boolean', 'count_of_pending_paths': 'integer', 'is_pending': 'boolean'},
+     'calculated': {'follows_from_parenthood', 'holds', 'holds_after_round1', 'holds_after_round2', 'holds_after_round3', 'holds_directly', 'is_concluded', 'is_concluded_from_parenthood', 'is_concluded_through_others', 'is_pending', 'name', 'pair_key'},
      'lookups': [
         {'field': 'ancestor_label', 'target': 'individuals', 'return': 'label', 'key': 'ancestor', 'match': 'individual_id'},
         {'field': 'descendant_label', 'target': 'individuals', 'return': 'label', 'key': 'descendant', 'match': 'individual_id'},
@@ -2070,15 +1980,12 @@ ERB_TABLES = [
         {'field': 'count_of_paths_in_round1', 'op': 'SUM', 'table': 'ancestry_paths', 'target': 'fires_in_round1_unit', 'criteria': [('whole', 'raw_field', 'ancestry_id')], 'suffix': None},
         {'field': 'count_of_paths_in_round2', 'op': 'SUM', 'table': 'ancestry_paths', 'target': 'fires_in_round2_unit', 'criteria': [('whole', 'raw_field', 'ancestry_id')], 'suffix': None},
         {'field': 'count_of_paths_in_round3', 'op': 'SUM', 'table': 'ancestry_paths', 'target': 'fires_in_round3_unit', 'criteria': [('whole', 'raw_field', 'ancestry_id')], 'suffix': None},
-        {'field': 'count_of_paths_in_round4', 'op': 'SUM', 'table': 'ancestry_paths', 'target': 'fires_in_round4_unit', 'criteria': [('whole', 'raw_field', 'ancestry_id')], 'suffix': None},
-        {'field': 'count_of_paths_in_round5', 'op': 'SUM', 'table': 'ancestry_paths', 'target': 'fires_in_round5_unit', 'criteria': [('whole', 'raw_field', 'ancestry_id')], 'suffix': None},
-        {'field': 'count_of_paths_in_round6', 'op': 'SUM', 'table': 'ancestry_paths', 'target': 'fires_in_round6_unit', 'criteria': [('whole', 'raw_field', 'ancestry_id')], 'suffix': None},
         {'field': 'count_of_pending_paths', 'op': 'SUM', 'table': 'ancestry_paths', 'target': 'pending_unit', 'criteria': [('whole', 'raw_field', 'ancestry_id')], 'suffix': None},]},
     {'name': 'AncestryPaths', 'file': 'ancestry_paths', 'rulebook_rows': 210, 'key': 'ancestry_path_id',
      'compute': compute_ancestry_paths_fields,
-     'fields': ['ancestry_path_id', 'name', 'reasoning', 'upper', 'lower', 'whole', 'path_number', 'ancestor_label', 'middle_label', 'descendant_label', 'transitive_is_on', 'upper_holds_directly', 'lower_holds_directly', 'upper_holds_after_round1', 'lower_holds_after_round1', 'upper_holds_after_round2', 'lower_holds_after_round2', 'upper_holds_after_round3', 'lower_holds_after_round3', 'upper_holds_after_round4', 'lower_holds_after_round4', 'upper_holds_after_round5', 'lower_holds_after_round5', 'upper_holds', 'lower_holds', 'whole_holds', 'fires_in_round1_unit', 'fires_in_round2_unit', 'fires_in_round3_unit', 'fires_in_round4_unit', 'fires_in_round5_unit', 'fires_in_round6_unit', 'pending_unit'],
-     'datatypes': {'name': 'string', 'ancestor_label': 'string', 'middle_label': 'string', 'descendant_label': 'string', 'transitive_is_on': 'boolean', 'upper_holds_directly': 'boolean', 'lower_holds_directly': 'boolean', 'upper_holds_after_round1': 'boolean', 'lower_holds_after_round1': 'boolean', 'upper_holds_after_round2': 'boolean', 'lower_holds_after_round2': 'boolean', 'upper_holds_after_round3': 'boolean', 'lower_holds_after_round3': 'boolean', 'upper_holds_after_round4': 'boolean', 'lower_holds_after_round4': 'boolean', 'upper_holds_after_round5': 'boolean', 'lower_holds_after_round5': 'boolean', 'upper_holds': 'boolean', 'lower_holds': 'boolean', 'whole_holds': 'boolean', 'fires_in_round1_unit': 'integer', 'fires_in_round2_unit': 'integer', 'fires_in_round3_unit': 'integer', 'fires_in_round4_unit': 'integer', 'fires_in_round5_unit': 'integer', 'fires_in_round6_unit': 'integer', 'pending_unit': 'integer'},
-     'calculated': {'fires_in_round1_unit', 'fires_in_round2_unit', 'fires_in_round3_unit', 'fires_in_round4_unit', 'fires_in_round5_unit', 'fires_in_round6_unit', 'name', 'pending_unit'},
+     'fields': ['ancestry_path_id', 'name', 'reasoning', 'upper', 'lower', 'whole', 'path_number', 'ancestor_label', 'middle_label', 'descendant_label', 'transitive_is_on', 'upper_holds_directly', 'lower_holds_directly', 'upper_holds_after_round1', 'lower_holds_after_round1', 'upper_holds_after_round2', 'lower_holds_after_round2', 'upper_holds', 'lower_holds', 'whole_holds', 'fires_in_round1_unit', 'fires_in_round2_unit', 'fires_in_round3_unit', 'pending_unit'],
+     'datatypes': {'name': 'string', 'ancestor_label': 'string', 'middle_label': 'string', 'descendant_label': 'string', 'transitive_is_on': 'boolean', 'upper_holds_directly': 'boolean', 'lower_holds_directly': 'boolean', 'upper_holds_after_round1': 'boolean', 'lower_holds_after_round1': 'boolean', 'upper_holds_after_round2': 'boolean', 'lower_holds_after_round2': 'boolean', 'upper_holds': 'boolean', 'lower_holds': 'boolean', 'whole_holds': 'boolean', 'fires_in_round1_unit': 'integer', 'fires_in_round2_unit': 'integer', 'fires_in_round3_unit': 'integer', 'pending_unit': 'integer'},
+     'calculated': {'fires_in_round1_unit', 'fires_in_round2_unit', 'fires_in_round3_unit', 'name', 'pending_unit'},
      'lookups': [
         {'field': 'ancestor_label', 'target': 'ancestries', 'return': 'ancestor_label', 'key': 'upper', 'match': 'ancestry_id'},
         {'field': 'middle_label', 'target': 'ancestries', 'return': 'descendant_label', 'key': 'upper', 'match': 'ancestry_id'},
@@ -2090,12 +1997,6 @@ ERB_TABLES = [
         {'field': 'lower_holds_after_round1', 'target': 'ancestries', 'return': 'holds_after_round1', 'key': 'lower', 'match': 'ancestry_id'},
         {'field': 'upper_holds_after_round2', 'target': 'ancestries', 'return': 'holds_after_round2', 'key': 'upper', 'match': 'ancestry_id'},
         {'field': 'lower_holds_after_round2', 'target': 'ancestries', 'return': 'holds_after_round2', 'key': 'lower', 'match': 'ancestry_id'},
-        {'field': 'upper_holds_after_round3', 'target': 'ancestries', 'return': 'holds_after_round3', 'key': 'upper', 'match': 'ancestry_id'},
-        {'field': 'lower_holds_after_round3', 'target': 'ancestries', 'return': 'holds_after_round3', 'key': 'lower', 'match': 'ancestry_id'},
-        {'field': 'upper_holds_after_round4', 'target': 'ancestries', 'return': 'holds_after_round4', 'key': 'upper', 'match': 'ancestry_id'},
-        {'field': 'lower_holds_after_round4', 'target': 'ancestries', 'return': 'holds_after_round4', 'key': 'lower', 'match': 'ancestry_id'},
-        {'field': 'upper_holds_after_round5', 'target': 'ancestries', 'return': 'holds_after_round5', 'key': 'upper', 'match': 'ancestry_id'},
-        {'field': 'lower_holds_after_round5', 'target': 'ancestries', 'return': 'holds_after_round5', 'key': 'lower', 'match': 'ancestry_id'},
         {'field': 'upper_holds', 'target': 'ancestries', 'return': 'holds', 'key': 'upper', 'match': 'ancestry_id'},
         {'field': 'lower_holds', 'target': 'ancestries', 'return': 'holds', 'key': 'lower', 'match': 'ancestry_id'},
         {'field': 'whole_holds', 'target': 'ancestries', 'return': 'holds', 'key': 'whole', 'match': 'ancestry_id'},],

@@ -125,7 +125,8 @@ afterwards (the admin's write path and the Add fact form do). After editing `Thi
 Her page's reasoner is a loop: apply every rule to everything known, again, until nothing is new. A
 rulebook's fields form a DAG, so the loop is unrolled: `Firings.FiredInRound<n>Unit` reads the premises'
 `HoldsAfterRound<n-1>`, `Statements.CountOfFiringsInRound<n>` counts them, and a fact holds after round n when
-it is in effect or that count is not zero (`HoldsAfterRound1` to `5`; the sixth is `Holds`). A rule application
+it is in effect or that count is not zero (`HoldsAfterRound1` and `2`; the third is `Holds`: three rounds since
+2026-12-08, owner: "we're only ever using 3"). A rule application
 that fires in one round fires in every later one, so no round reads the same fact's earlier "holds": what the
 explainer opens behind a conclusion is its rule application and its premises, never a ladder of rounds. There is no stratum by kind of rule any more: until this date inverse and symmetric
 ran first, then the chain, then domain and range, and wiring that fed an earlier stratum (an inverse
@@ -137,10 +138,12 @@ of a symmetric property, a chain over a chained property) gave a wrong answer in
   what the stated facts entail. Not zero is said on every engine and on the page (`incomplete-note`):
   never make a page that shows conclusions without it, and never "fix" a red count by hiding it. More
   rounds are more fields: `python3 tools/set-rounds.py 8` writes them (five fields a round, the Postgres
-  step's `memo_fields`, and `Graphs.Rounds`, the number the page's wording reads), then build. Never
-  write a round's fields by hand.
+  step's `memo_fields`, and `Graphs.Rounds`, the number the page's wording reads), and the town's
+  Transitive rule to the same number (`Ancestries`, `AncestryPaths`); then build the town and this project.
+  Never write a round's fields by hand, and never give the two different numbers.
 - **A two-premise rule doubles its reach each round** (both premises may be conclusions), so a
-  transitive property reaches 2^(n-1) links by round n: an ancestor 32 parents away at the outside.
+  transitive property reaches 2^(n-1) links by round n: an ancestor four parents away at the outside, three when a
+  link is stated from the child's end (the Inverse rule takes a round). The town's rounds reach 2^n links.
 - **Her order is kept.** `Firings.Round` is the round an application first fires in, and `OrderKey` /
   `SnapPosition` place a conclusion where her loop finds it. Her five rules never conclude anything
   after round 2, so her cards are in her order exactly; later rounds are ordered by round, then by

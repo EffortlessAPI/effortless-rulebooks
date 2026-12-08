@@ -21,12 +21,12 @@ _Jessica Talisman's South Park Ontology Explainer, as a rulebook: the page's ten
 | Rounds | Een gedefinieerd attribuut. | _How many times over every rule is applied (tools/set-rounds.py writes the fields of each round and this number)._ |
 | Name | Gelijk aan label. | _Order 1. Display name of the graph._ |
 | Count of Stated Facts | Het totaal van in effect unit over de statements gekoppeld aan de graph. | _Order 5. Facts that are switched on and in effect._ |
-| Count of Conclusions | Het totaal van conclusion unit over de statements gekoppeld aan de graph. | _Order 30. Facts that hold only because an enabled rule concluded them._ |
-| Count of Violations | Het totaal van violation unit over de disjoint checks gekoppeld aan de graph. | _Order 30. Disjointness checks that found both links between the same pair._ |
-| Is Consistent | Waar wanneer de count of violations 0 is. | _Order 31. True when no enabled disjointness rule is violated._ |
-| Count of Pending Conclusions | Het totaal van pending unit over de statements gekoppeld aan de graph. | _Order 32. Facts the rules that are on conclude and six rounds did not reach._ |
-| Is Complete | Waar wanneer de count of pending conclusions 0 is. | _Order 33. True when nothing is left to conclude: no rule that is on has premises that hold and a conclusion that does not. The facts that hold are then exactly what the stated facts and those rules entail._ |
-| Conclusions Message | Bepaald op prioriteit: de no conclusions text als de count of conclusions 0 is; in alle andere gevallen een lege tekenreeks. | _Order 31. The empty-state message for the conclusions panel, blank when there are conclusions._ |
+| Count of Conclusions | Het totaal van conclusion unit over de statements gekoppeld aan de graph. | _Order 18. Facts that hold only because an enabled rule concluded them._ |
+| Count of Violations | Het totaal van violation unit over de disjoint checks gekoppeld aan de graph. | _Order 18. Disjointness checks that found both links between the same pair._ |
+| Is Consistent | Waar wanneer de count of violations 0 is. | _Order 19. True when no enabled disjointness rule is violated._ |
+| Count of Pending Conclusions | Het totaal van pending unit over de statements gekoppeld aan de graph. | _Order 20. Facts the rules that are on conclude and three rounds did not reach._ |
+| Is Complete | Waar wanneer de count of pending conclusions 0 is. | _Order 21. True when nothing is left to conclude: no rule that is on has premises that hold and a conclusion that does not. The facts that hold are then exactly what the stated facts and those rules entail._ |
+| Conclusions Message | Bepaald op prioriteit: de no conclusions text als de count of conclusions 0 is; in alle andere gevallen een lege tekenreeks. | _Order 19. The empty-state message for the conclusions panel, blank when there are conclusions._ |
 | Count of Facts to Add | Het totaal van listed off unit over de statements gekoppeld aan de graph. | _Order 5. Listed facts that are not in effect; the Add next fact button is enabled while this is above zero._ |
 | Has Facts to Add | Waar wanneer de count of facts to add groter is dan 0. | _Order 6. True while some listed fact can still be added._ |
 | Next Fact Sort Order | De laagste waarde van sort order over de statements van de graph die listed off unit zijn. | _Order 5. List position of the first listed fact that is not in effect._ |
@@ -42,7 +42,7 @@ _Jessica Talisman's South Park Ontology Explainer, as a rulebook: the page's ten
 
 | Label | Literal Quote | Literal Type Marker | Built in Source Text | User Source Text | No Conclusions Text | Rounds | Name ƒ | Count of Stated Facts ƒ | Count of Conclusions ƒ | Count of Violations ƒ | Is Consistent ƒ | Count of Pending Conclusions ƒ | Is Complete ƒ | Conclusions Message ƒ | Count of Facts to Add ƒ | Has Facts to Add ƒ | Next Fact Sort Order ƒ | Max Activation Seq ƒ | Next Activation Seq ƒ | Max Listed Sort Order ƒ | Next Listed Sort Order ƒ | Max Sort Order ƒ | Next Candidate Sort Order ƒ |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| South Park | " | ^^ | Stated as a teaching example on this page. | Stated by you on this page. | These facts and selected rules add no further conclusions. Try another fact or rule. | 6 | South Park | 10 | 0 | 0 | true | 0 | true | These facts and selected rules add no further conclusions. Try another fact or rule. | 0 | false | 0 | 10 | 11 | 10 | 11 | 100318 | 100319 |
+| South Park | " | ^^ | Stated as a teaching example on this page. | Stated by you on this page. | These facts and selected rules add no further conclusions. Try another fact or rule. | 3 | South Park | 10 | 0 | 0 | true | 0 | true | These facts and selected rules add no further conclusions. Try another fact or rule. | 0 | false | 0 | 10 | 11 | 10 | 11 | 100318 | 100319 |
 
 _ƒ markeert een berekende kolom._
 
@@ -109,14 +109,14 @@ _ƒ markeert een berekende kolom._
 | Portrait Height | Overgenomen van de gekoppelde portrait. | _Order 1. The original image's height in pixels._ |
 | Name | Gelijk aan label. | _Order 1. The thing's name._ |
 | Node Key | Gelijk aan thing ID. | _Order 1. The key the graph draws this thing under._ |
-| Count of Children | Het totaal van parent unit over de statements gekoppeld aan de thing. | _Order 29. People this thing is a parent of, stated or concluded._ |
-| Count of Grandchildren | Het totaal van grandparent unit over de statements gekoppeld aan de thing. | _Order 29. People this thing is a grandparent of._ |
-| Count of Descendants | Het totaal van ancestor unit over de statements gekoppeld aan de thing. | _Order 29. People this thing is an ancestor of._ |
-| Count As Place | Het totaal van place unit over de statements gekoppeld aan de thing. | _Order 29. Holding attends facts whose object is this thing._ |
-| Count As Subject | Het totaal van holds unit over de statements gekoppeld aan de thing. | _Order 29. Holding facts about this thing._ |
-| Count As Object | Het totaal van holds unit over de statements gekoppeld aan de thing. | _Order 29. Holding facts that point at this thing._ |
-| Is in Graph | Waar wanneer ten minste één van het volgende geldt: de count as subject groter is dan 0 of de count as object groter is dan 0. | _Order 30. True when the graph draws this thing._ |
-| Node Kind | Bepaald op prioriteit: een lege tekenreeks als de kind leeg is; ‘class’ als de kind ‘class’ is; ‘place’ als de count as place groter is dan 0; in alle andere gevallen ‘person’. | _Order 30. How the graph draws the thing: a class, a place someone attends, or a person._ |
+| Count of Children | Het totaal van parent unit over de statements gekoppeld aan de thing. | _Order 17. People this thing is a parent of, stated or concluded._ |
+| Count of Grandchildren | Het totaal van grandparent unit over de statements gekoppeld aan de thing. | _Order 17. People this thing is a grandparent of._ |
+| Count of Descendants | Het totaal van ancestor unit over de statements gekoppeld aan de thing. | _Order 17. People this thing is an ancestor of._ |
+| Count As Place | Het totaal van place unit over de statements gekoppeld aan de thing. | _Order 17. Holding attends facts whose object is this thing._ |
+| Count As Subject | Het totaal van holds unit over de statements gekoppeld aan de thing. | _Order 17. Holding facts about this thing._ |
+| Count As Object | Het totaal van holds unit over de statements gekoppeld aan de thing. | _Order 17. Holding facts that point at this thing._ |
+| Is in Graph | Waar wanneer ten minste één van het volgende geldt: de count as subject groter is dan 0 of de count as object groter is dan 0. | _Order 18. True when the graph draws this thing._ |
+| Node Kind | Bepaald op prioriteit: een lege tekenreeks als de kind leeg is; ‘class’ als de kind ‘class’ is; ‘place’ als de count as place groter is dan 0; in alle andere gevallen ‘person’. | _Order 18. How the graph draws the thing: a class, a place someone attends, or a person._ |
 
 <details open>
 <summary>Voorbeeldgegevens</summary>
@@ -274,43 +274,37 @@ _ƒ markeert een berekende kolom._
 | Count of Firings in Round2 | Het totaal van fired in round2 unit over de firings gekoppeld aan het statement. | _Order 10. Rule applications that conclude this fact by the second round: those whose premises hold after the round before. One that fires in a round fires in every later round._ |
 | Holds After Round2 | Waar wanneer ten minste één van het volgende geldt: de vlag ‘in effect’ is gezet of de count of firings in round2 groter is dan 0. | _Order 11. TRUE when the fact is in effect or a rule has concluded it by the end of the second round. Blank when nothing states or concludes it: not known, never FALSE (open world: removing a statement does not say that its opposite is true)._ |
 | Count of Firings in Round3 | Het totaal van fired in round3 unit over de firings gekoppeld aan het statement. | _Order 14. Rule applications that conclude this fact by the third round: those whose premises hold after the round before. One that fires in a round fires in every later round._ |
-| Holds After Round3 | Waar wanneer ten minste één van het volgende geldt: de vlag ‘in effect’ is gezet of de count of firings in round3 groter is dan 0. | _Order 15. TRUE when the fact is in effect or a rule has concluded it by the end of the third round. Blank when nothing states or concludes it: not known, never FALSE (open world: removing a statement does not say that its opposite is true)._ |
-| Count of Firings in Round4 | Het totaal van fired in round4 unit over de firings gekoppeld aan het statement. | _Order 18. Rule applications that conclude this fact by the fourth round: those whose premises hold after the round before. One that fires in a round fires in every later round._ |
-| Holds After Round4 | Waar wanneer ten minste één van het volgende geldt: de vlag ‘in effect’ is gezet of de count of firings in round4 groter is dan 0. | _Order 19. TRUE when the fact is in effect or a rule has concluded it by the end of the fourth round. Blank when nothing states or concludes it: not known, never FALSE (open world: removing a statement does not say that its opposite is true)._ |
-| Count of Firings in Round5 | Het totaal van fired in round5 unit over de firings gekoppeld aan het statement. | _Order 22. Rule applications that conclude this fact by the fifth round: those whose premises hold after the round before. One that fires in a round fires in every later round._ |
-| Holds After Round5 | Waar wanneer ten minste één van het volgende geldt: de vlag ‘in effect’ is gezet of de count of firings in round5 groter is dan 0. | _Order 23. TRUE when the fact is in effect or a rule has concluded it by the end of the fifth round. Blank when nothing states or concludes it: not known, never FALSE (open world: removing a statement does not say that its opposite is true)._ |
-| Count of Firings in Round6 | Het totaal van fired in round6 unit over de firings gekoppeld aan het statement. | _Order 26. Rule applications that conclude this fact by the sixth round: those whose premises hold after the round before. One that fires in a round fires in every later round._ |
-| Holds | Waar wanneer ten minste één van het volgende geldt: de vlag ‘in effect’ is gezet of de count of firings in round6 groter is dan 0. | _Order 27. TRUE when in effect or concluded by an enabled rule; the graph draws it. Every rule is applied to everything known, six times over, as her page's own reasoner loops (CountOfFiringsInRound1 to 6); Graphs.IsComplete says whether one more round would add anything. Blank when nothing states or concludes it: not known, never FALSE (open world: removing a statement does not say that its opposite is true)._ |
-| Is Conclusion | Waar wanneer al het volgende geldt: de vlag ‘holds’ is gezet en de vlag ‘in effect’ niet is gezet. | _Order 28. TRUE when the fact holds only because a rule concluded it; drawn dashed. Blank otherwise: a stated fact is not a conclusion, and a fact nothing concludes is not known (never FALSE)._ |
-| Holds Unit | Bepaald op prioriteit: 1 als de vlag ‘holds’ is gezet; in alle andere gevallen 0. | _Order 28. 1 when the fact holds._ |
-| Conclusion Unit | Bepaald op prioriteit: 1 als de vlag ‘conclusion’ is gezet; in alle andere gevallen 0. | _Order 29. 1 when the fact is a conclusion._ |
-| Concluded Round | Bepaald op prioriteit: 0 als de vlag ‘in effect’ is gezet; 1 als de vlag ‘holds after round1’ is gezet; 2 als de vlag ‘holds after round2’ is gezet; 3 als de vlag ‘holds after round3’ is gezet; 4 als de vlag ‘holds after round4’ is gezet; 5 als de vlag ‘holds after round5’ is gezet; 6 als de vlag ‘holds’ is gezet; in alle andere gevallen 0. | _Order 28. The round in which a rule first concluded this fact; 0 for a fact that is in effect, or not known._ |
-| Ancestor Unit | Bepaald op prioriteit: 1 als al het volgende geldt: de vlag ‘holds’ is gezet en de property ‘isAncestorOf’ is; in alle andere gevallen 0. | _Order 28. 1 for a holding ancestor link._ |
-| Parent Unit | Bepaald op prioriteit: 1 als al het volgende geldt: de vlag ‘holds’ is gezet en de property ‘isParentOf’ is; in alle andere gevallen 0. | _Order 28. 1 for a holding parent link._ |
-| Grandparent Unit | Bepaald op prioriteit: 1 als al het volgende geldt: de vlag ‘holds’ is gezet en de property ‘isGrandparentOf’ is; in alle andere gevallen 0. | _Order 28. 1 for a holding grandparent link._ |
-| Place Unit | Bepaald op prioriteit: 1 als al het volgende geldt: de vlag ‘holds’ is gezet en de property ‘attends’ is; in alle andere gevallen 0. | _Order 28. 1 for a holding attends link._ |
+| Holds | Waar wanneer ten minste één van het volgende geldt: de vlag ‘in effect’ is gezet of de count of firings in round3 groter is dan 0. | _Order 15. TRUE when in effect or concluded by an enabled rule; the graph draws it. Every rule is applied to everything known, three times over, as her page's own reasoner loops (CountOfFiringsInRound1 to 3); Graphs.IsComplete says whether one more round would add anything. Blank when nothing states or concludes it: not known, never FALSE (open world: removing a statement does not say that its opposite is true)._ |
+| Is Conclusion | Waar wanneer al het volgende geldt: de vlag ‘holds’ is gezet en de vlag ‘in effect’ niet is gezet. | _Order 16. TRUE when the fact holds only because a rule concluded it; drawn dashed. Blank otherwise: a stated fact is not a conclusion, and a fact nothing concludes is not known (never FALSE)._ |
+| Holds Unit | Bepaald op prioriteit: 1 als de vlag ‘holds’ is gezet; in alle andere gevallen 0. | _Order 16. 1 when the fact holds._ |
+| Conclusion Unit | Bepaald op prioriteit: 1 als de vlag ‘conclusion’ is gezet; in alle andere gevallen 0. | _Order 17. 1 when the fact is a conclusion._ |
+| Concluded Round | Bepaald op prioriteit: 0 als de vlag ‘in effect’ is gezet; 1 als de vlag ‘holds after round1’ is gezet; 2 als de vlag ‘holds after round2’ is gezet; 3 als de vlag ‘holds’ is gezet; in alle andere gevallen 0. | _Order 16. The round in which a rule first concluded this fact; 0 for a fact that is in effect, or not known._ |
+| Ancestor Unit | Bepaald op prioriteit: 1 als al het volgende geldt: de vlag ‘holds’ is gezet en de property ‘isAncestorOf’ is; in alle andere gevallen 0. | _Order 16. 1 for a holding ancestor link._ |
+| Parent Unit | Bepaald op prioriteit: 1 als al het volgende geldt: de vlag ‘holds’ is gezet en de property ‘isParentOf’ is; in alle andere gevallen 0. | _Order 16. 1 for a holding parent link._ |
+| Grandparent Unit | Bepaald op prioriteit: 1 als al het volgende geldt: de vlag ‘holds’ is gezet en de property ‘isGrandparentOf’ is; in alle andere gevallen 0. | _Order 16. 1 for a holding grandparent link._ |
+| Place Unit | Bepaald op prioriteit: 1 als al het volgende geldt: de vlag ‘holds’ is gezet en de property ‘attends’ is; in alle andere gevallen 0. | _Order 16. 1 for a holding attends link._ |
 | First Round One Order Key | De laagste waarde van round one order key over de firings van het statement die round one single fired unit zijn. | _Order 7. Order key of the first one-premise rule application that concludes this fact from a stated fact, in the first round._ |
-| Snap Position | Bepaald op prioriteit: de sort order als de vlag ‘in effect’ is gezet; 100000 plus de first round one order key als de first round one order key groter is dan 0; de concluded round maal 1000000 plus de sort order als de vlag ‘holds’ is gezet; in alle andere gevallen 0. | _Order 29. Where the page's reasoner meets this fact as a premise: a stated fact at its list position; a fact a one-premise rule concluded from a stated fact after every stated fact, in the order it was concluded (her page's order); any other conclusion after those, by its round._ |
-| First Fired Order Key | De laagste waarde van order key over de firings van het statement die fired unit zijn. | _Order 32. Order key of the first rule application that concludes this fact, in the page reasoner's order._ |
+| Snap Position | Bepaald op prioriteit: de sort order als de vlag ‘in effect’ is gezet; 100000 plus de first round one order key als de first round one order key groter is dan 0; de concluded round maal 1000000 plus de sort order als de vlag ‘holds’ is gezet; in alle andere gevallen 0. | _Order 17. Where the page's reasoner meets this fact as a premise: a stated fact at its list position; a fact a one-premise rule concluded from a stated fact after every stated fact, in the order it was concluded (her page's order); any other conclusion after those, by its round._ |
+| First Fired Order Key | De laagste waarde van order key over de firings van het statement die fired unit zijn. | _Order 20. Order key of the first rule application that concludes this fact, in the page reasoner's order._ |
 | Subject Node Key | Gelijk aan subject. | _Order 1. The graph node this fact starts from._ |
 | Object Node Key | Bepaald op prioriteit: ‘literal|’, gevolgd door de object value, gevolgd door ‘|’, gevolgd door de property datatype als de object thing leeg is; in alle andere gevallen de object thing. | _Order 2. The graph node this fact points at: the thing, or one node per value and datatype._ |
-| Object Thing Node Kind | Overgenomen van de gekoppelde object thing. | _Order 31. How the graph draws the object thing._ |
-| Object Node Kind | Bepaald op prioriteit: ‘value’ als de object thing leeg is; in alle andere gevallen de object thing node kind. | _Order 32. How the graph draws the object: a value, a class, a place or a person._ |
+| Object Thing Node Kind | Overgenomen van de gekoppelde object thing. | _Order 19. How the graph draws the object thing._ |
+| Object Node Kind | Bepaald op prioriteit: ‘value’ als de object thing leeg is; in alle andere gevallen de object thing node kind. | _Order 20. How the graph draws the object: a value, a class, a place or a person._ |
 | Object Value Node Label | Overgenomen van de gekoppelde property. | _Order 1. The small label under a value node._ |
-| Count of Violations As First | Het totaal van violation unit over de disjoint checks gekoppeld aan het statement. | _Order 30. Violated disjointness checks naming this fact first._ |
-| Count of Violations As Second | Het totaal van violation unit over de disjoint checks gekoppeld aan het statement. | _Order 30. Violated disjointness checks naming this fact second._ |
-| Is in Contradiction | Waar wanneer ten minste één van het volgende geldt: de count of violations as first groter is dan 0 of de count of violations as second groter is dan 0. | _Order 31. Part of a contradiction the disjoint rule found; drawn in the alarm colour._ |
-| Count of Pending Firings | Het totaal van pending unit over de firings gekoppeld aan het statement. | _Order 30. Rule applications whose premises hold while this fact does not: what a further round would conclude._ |
-| Pending Unit | Bepaald op prioriteit: 1 als de count of pending firings groter is dan 0; in alle andere gevallen 0. | _Order 31. 1 when the rules that are on conclude this fact, and six rounds did not reach it._ |
+| Count of Violations As First | Het totaal van violation unit over de disjoint checks gekoppeld aan het statement. | _Order 18. Violated disjointness checks naming this fact first._ |
+| Count of Violations As Second | Het totaal van violation unit over de disjoint checks gekoppeld aan het statement. | _Order 18. Violated disjointness checks naming this fact second._ |
+| Is in Contradiction | Waar wanneer ten minste één van het volgende geldt: de count of violations as first groter is dan 0 of de count of violations as second groter is dan 0. | _Order 19. Part of a contradiction the disjoint rule found; drawn in the alarm colour._ |
+| Count of Pending Firings | Het totaal van pending unit over de firings gekoppeld aan het statement. | _Order 18. Rule applications whose premises hold while this fact does not: what a further round would conclude._ |
+| Pending Unit | Bepaald op prioriteit: 1 als de count of pending firings groter is dan 0; in alle andere gevallen 0. | _Order 19. 1 when the rules that are on conclude this fact, and three rounds did not reach it._ |
 
 <details open>
 <summary>Voorbeeldgegevens</summary>
 
-| Object Value | Is Listed | Is Built in | Is Detail | Is Stated | Activation Seq | Sort Order | Subject Label ƒ | Property Label ƒ | Object Label ƒ | Property Datatype ƒ | Property Has One Current Value ƒ | Property Domain Class ƒ | Property Range Class ƒ | Literal Quote ƒ | Literal Type Marker ƒ | Built in Source Text ƒ | User Source Text ƒ | Next Fact Sort Order ƒ | Is Literal ƒ | Object Text ƒ | Name ƒ | Words ƒ | Source ƒ | Subject Property Key ƒ | Latest Sibling Activation Seq ƒ | Is in Effect When Stated ƒ | Is in Effect ƒ | Listed Unit ƒ | In Effect Unit ƒ | Listed Off Unit ƒ | Is Next to Add ƒ | Count of Firings in Round1 ƒ | Holds After Round1 ƒ | Count of Firings in Round2 ƒ | Holds After Round2 ƒ | Count of Firings in Round3 ƒ | Holds After Round3 ƒ | Count of Firings in Round4 ƒ | Holds After Round4 ƒ | Count of Firings in Round5 ƒ | Holds After Round5 ƒ | Count of Firings in Round6 ƒ | Holds ƒ | Is Conclusion ƒ | Holds Unit ƒ | Conclusion Unit ƒ | Concluded Round ƒ | Ancestor Unit ƒ | Parent Unit ƒ | Grandparent Unit ƒ | Place Unit ƒ | First Round One Order Key ƒ | Snap Position ƒ | First Fired Order Key ƒ | Subject Node Key ƒ | Object Node Key ƒ | Object Thing Node Kind ƒ | Object Node Kind ƒ | Object Value Node Label ƒ | Count of Violations As First ƒ | Count of Violations As Second ƒ | Is in Contradiction ƒ | Count of Pending Firings ƒ | Pending Unit ƒ |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| — | true | true | false | true | 1 | 1 | Marvin | is parent of | Randy | — | false | — | — | " | ^^ | Stated as a teaching example on this page. | Stated by you on this page. | 0 | false | Randy | Marvin is parent of Randy | Marvin is parent of Randy | Stated as a teaching example on this page. | Marvin\|isParentOf | 1 | true | true | 1 | 1 | 0 | false | 0 | true | 0 | true | 0 | true | 0 | true | 0 | true | 0 | true | — | 1 | 0 | 0 | 0 | 1 | 0 | 0 | 0.0 | 1.0 | 0.0 | Marvin | Randy | person | person | — | 0 | 0 | false | 0 | 0 |
-| — | false | false | false | false | 0 | 100001 | Marvin | is parent of | Sharon | — | false | — | — | " | ^^ | Stated as a teaching example on this page. | Stated by you on this page. | 0 | false | Sharon | Marvin is parent of Sharon | Marvin is parent of Sharon | Stated by you on this page. | Marvin\|isParentOf | 1 | false | false | 0 | 0 | 0 | false | 0 | — | 0 | — | 0 | — | 0 | — | 0 | — | 0 | — | — | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0.0 | 0.0 | 0.0 | Marvin | Sharon | person | person | — | 0 | 0 | false | 0 | 0 |
-| — | false | false | false | false | 0 | 100002 | Marvin | is parent of | Stan | — | false | — | — | " | ^^ | Stated as a teaching example on this page. | Stated by you on this page. | 0 | false | Stan | Marvin is parent of Stan | Marvin is parent of Stan | Stated by you on this page. | Marvin\|isParentOf | 1 | false | false | 0 | 0 | 0 | false | 0 | — | 0 | — | 0 | — | 0 | — | 0 | — | 0 | — | — | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0.0 | 0.0 | 0.0 | Marvin | Stan | person | person | — | 0 | 0 | false | 0 | 0 |
+| Object Value | Is Listed | Is Built in | Is Detail | Is Stated | Activation Seq | Sort Order | Subject Label ƒ | Property Label ƒ | Object Label ƒ | Property Datatype ƒ | Property Has One Current Value ƒ | Property Domain Class ƒ | Property Range Class ƒ | Literal Quote ƒ | Literal Type Marker ƒ | Built in Source Text ƒ | User Source Text ƒ | Next Fact Sort Order ƒ | Is Literal ƒ | Object Text ƒ | Name ƒ | Words ƒ | Source ƒ | Subject Property Key ƒ | Latest Sibling Activation Seq ƒ | Is in Effect When Stated ƒ | Is in Effect ƒ | Listed Unit ƒ | In Effect Unit ƒ | Listed Off Unit ƒ | Is Next to Add ƒ | Count of Firings in Round1 ƒ | Holds After Round1 ƒ | Count of Firings in Round2 ƒ | Holds After Round2 ƒ | Count of Firings in Round3 ƒ | Holds ƒ | Is Conclusion ƒ | Holds Unit ƒ | Conclusion Unit ƒ | Concluded Round ƒ | Ancestor Unit ƒ | Parent Unit ƒ | Grandparent Unit ƒ | Place Unit ƒ | First Round One Order Key ƒ | Snap Position ƒ | First Fired Order Key ƒ | Subject Node Key ƒ | Object Node Key ƒ | Object Thing Node Kind ƒ | Object Node Kind ƒ | Object Value Node Label ƒ | Count of Violations As First ƒ | Count of Violations As Second ƒ | Is in Contradiction ƒ | Count of Pending Firings ƒ | Pending Unit ƒ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| — | true | true | false | true | 1 | 1 | Marvin | is parent of | Randy | — | false | — | — | " | ^^ | Stated as a teaching example on this page. | Stated by you on this page. | 0 | false | Randy | Marvin is parent of Randy | Marvin is parent of Randy | Stated as a teaching example on this page. | Marvin\|isParentOf | 1 | true | true | 1 | 1 | 0 | false | 0 | true | 0 | true | 0 | true | — | 1 | 0 | 0 | 0 | 1 | 0 | 0 | 0.0 | 1.0 | 0.0 | Marvin | Randy | person | person | — | 0 | 0 | false | 0 | 0 |
+| — | false | false | false | false | 0 | 100001 | Marvin | is parent of | Sharon | — | false | — | — | " | ^^ | Stated as a teaching example on this page. | Stated by you on this page. | 0 | false | Sharon | Marvin is parent of Sharon | Marvin is parent of Sharon | Stated by you on this page. | Marvin\|isParentOf | 1 | false | false | 0 | 0 | 0 | false | 0 | — | 0 | — | 0 | — | — | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0.0 | 0.0 | 0.0 | Marvin | Sharon | person | person | — | 0 | 0 | false | 0 | 0 |
+| — | false | false | false | false | 0 | 100002 | Marvin | is parent of | Stan | — | false | — | — | " | ^^ | Stated as a teaching example on this page. | Stated by you on this page. | 0 | false | Stan | Marvin is parent of Stan | Marvin is parent of Stan | Stated by you on this page. | Marvin\|isParentOf | 1 | false | false | 0 | 0 | 0 | false | 0 | — | 0 | — | 0 | — | — | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0.0 | 0.0 | 0.0 | Marvin | Stan | person | person | — | 0 | 0 | false | 0 | 0 |
 
 _ƒ markeert een berekende kolom._
 
@@ -330,10 +324,10 @@ _ƒ markeert een berekende kolom._
 | Target Subject Label | Overgenomen van de gekoppelde target. | _Order 2. The concluded fact's subject._ |
 | Target Property Label | Overgenomen van de gekoppelde target. | _Order 2. The concluded fact's property._ |
 | Target Object Text | Overgenomen van de gekoppelde target. | _Order 3. The concluded fact's object._ |
-| Target is Conclusion | Waar wanneer de gekoppelde target is een conclusion. | _Order 29. Whether the concluded fact is new._ |
+| Target is Conclusion | Waar wanneer de gekoppelde target is een conclusion. | _Order 17. Whether the concluded fact is new._ |
 | Target Subject Node Key | Overgenomen van de gekoppelde target. | _Order 2. The concluded fact's subject node._ |
 | Target Object Node Key | Overgenomen van de gekoppelde target. | _Order 3. The concluded fact's object node._ |
-| Target First Fired Order Key | Overgenomen van de gekoppelde target. | _Order 33. The order key of the concluded fact's first application._ |
+| Target First Fired Order Key | Overgenomen van de gekoppelde target. | _Order 21. The order key of the concluded fact's first application._ |
 | First Words | Overgenomen van de gekoppelde first. | _Order 3. The premise as the card quotes it._ |
 | Second Words | Overgenomen van de gekoppelde second. | _Order 3. The second premise as the card quotes it._ |
 | First is in Effect | Waar wanneer de gekoppelde first is in effect. | _Order 4. Whether the premise is in effect._ |
@@ -346,42 +340,33 @@ _ƒ markeert een berekende kolom._
 | Second Holds After Round1 | Waar wanneer de gekoppelde second is holds after round1. | _Order 8. Whether the second premise holds after the first round._ |
 | First Holds After Round2 | Waar wanneer de gekoppelde first is holds after round2. | _Order 12. Whether the premise holds after the second round._ |
 | Second Holds After Round2 | Waar wanneer de gekoppelde second is holds after round2. | _Order 12. Whether the second premise holds after the second round._ |
-| First Holds After Round3 | Waar wanneer de gekoppelde first is holds after round3. | _Order 16. Whether the premise holds after the third round._ |
-| Second Holds After Round3 | Waar wanneer de gekoppelde second is holds after round3. | _Order 16. Whether the second premise holds after the third round._ |
-| First Holds After Round4 | Waar wanneer de gekoppelde first is holds after round4. | _Order 20. Whether the premise holds after the fourth round._ |
-| Second Holds After Round4 | Waar wanneer de gekoppelde second is holds after round4. | _Order 20. Whether the second premise holds after the fourth round._ |
-| First Holds After Round5 | Waar wanneer de gekoppelde first is holds after round5. | _Order 24. Whether the premise holds after the fifth round._ |
-| Second Holds After Round5 | Waar wanneer de gekoppelde second is holds after round5. | _Order 24. Whether the second premise holds after the fifth round._ |
-| First Holds | Waar wanneer de gekoppelde first is holds. | _Order 28. Whether the premise holds._ |
-| Second Holds | Waar wanneer de gekoppelde second is holds. | _Order 28. Whether the second premise holds._ |
-| Target Holds | Waar wanneer de gekoppelde target is holds. | _Order 28. Whether the concluded fact holds._ |
+| First Holds | Waar wanneer de gekoppelde first is holds. | _Order 16. Whether the premise holds._ |
+| Second Holds | Waar wanneer de gekoppelde second is holds. | _Order 16. Whether the second premise holds._ |
+| Target Holds | Waar wanneer de gekoppelde target is holds. | _Order 16. Whether the concluded fact holds._ |
 | Target Property | Overgenomen van de gekoppelde target. | _Order 1. The concluded fact's property key, as the card's axiom names it._ |
-| First Snap Position | Overgenomen van de gekoppelde first. | _Order 30. Where the reasoner meets the premise._ |
-| Second Snap Position | Overgenomen van de gekoppelde second. | _Order 30. Where the reasoner meets the second premise._ |
+| First Snap Position | Overgenomen van de gekoppelde first. | _Order 18. Where the reasoner meets the premise._ |
+| Second Snap Position | Overgenomen van de gekoppelde second. | _Order 18. Where the reasoner meets the second premise._ |
 | Fired in Round1 Unit | Bepaald op prioriteit: 1 als al het volgende geldt: de vlag ‘rule enabled’ is gezet; de vlag ‘first is in effect’ is gezet; en ten minste één van het volgende geldt: de second leeg is of de vlag ‘second is in effect’ is gezet; in alle andere gevallen 0. | _Order 5. 1 when the rule is on and this application's premises are among facts that are in effect: it fires in the first round._ |
 | Fired in Round2 Unit | Bepaald op prioriteit: 1 als al het volgende geldt: de vlag ‘rule enabled’ is gezet; de vlag ‘first holds after round1’ is gezet; en ten minste één van het volgende geldt: de second leeg is of de vlag ‘second holds after round1’ is gezet; in alle andere gevallen 0. | _Order 9. 1 when the rule is on and this application's premises are among what holds after the first round: it fires in the second round._ |
 | Fired in Round3 Unit | Bepaald op prioriteit: 1 als al het volgende geldt: de vlag ‘rule enabled’ is gezet; de vlag ‘first holds after round2’ is gezet; en ten minste één van het volgende geldt: de second leeg is of de vlag ‘second holds after round2’ is gezet; in alle andere gevallen 0. | _Order 13. 1 when the rule is on and this application's premises are among what holds after the second round: it fires in the third round._ |
-| Fired in Round4 Unit | Bepaald op prioriteit: 1 als al het volgende geldt: de vlag ‘rule enabled’ is gezet; de vlag ‘first holds after round3’ is gezet; en ten minste één van het volgende geldt: de second leeg is of de vlag ‘second holds after round3’ is gezet; in alle andere gevallen 0. | _Order 17. 1 when the rule is on and this application's premises are among what holds after the third round: it fires in the fourth round._ |
-| Fired in Round5 Unit | Bepaald op prioriteit: 1 als al het volgende geldt: de vlag ‘rule enabled’ is gezet; de vlag ‘first holds after round4’ is gezet; en ten minste één van het volgende geldt: de second leeg is of de vlag ‘second holds after round4’ is gezet; in alle andere gevallen 0. | _Order 21. 1 when the rule is on and this application's premises are among what holds after the fourth round: it fires in the fifth round._ |
-| Fired in Round6 Unit | Bepaald op prioriteit: 1 als al het volgende geldt: de vlag ‘rule enabled’ is gezet; de vlag ‘first holds after round5’ is gezet; en ten minste één van het volgende geldt: de second leeg is of de vlag ‘second holds after round5’ is gezet; in alle andere gevallen 0. | _Order 25. 1 when the rule is on and this application's premises are among what holds after the fifth round: it fires in the sixth round._ |
 | Round One Single Fired Unit | Bepaald op prioriteit: 1 als al het volgende geldt: de fired in round1 unit 1 is en de second leeg is; in alle andere gevallen 0. | _Order 6. 1 when this is a one-premise application that fires from a stated fact, in the first round._ |
 | Round One Order Key | Berekend als de first sort order maal 10 plus de kind sort order. | _Order 2. For a one-premise application: its place in the reasoner's first round._ |
-| Pending Unit | Bepaald op prioriteit: 1 als al het volgende geldt: de vlag ‘rule enabled’ is gezet; de vlag ‘first holds’ is gezet; ten minste één van het volgende geldt: de second leeg is of de vlag ‘second holds’ is gezet; en de vlag ‘target holds’ niet is gezet; in alle andere gevallen 0. | _Order 29. 1 when the rule is on and the premises hold, and the conclusion does not: six rounds were not enough to reach it._ |
-| Fired Unit | Gelijk aan fired in round6 unit. | _Order 26. 1 when this application fires in one of the six rounds._ |
-| Round | Bepaald op prioriteit: 1 als de fired in round1 unit 1 is; 2 als de fired in round2 unit 1 is; 3 als de fired in round3 unit 1 is; 4 als de fired in round4 unit 1 is; 5 als de fired in round5 unit 1 is; 6 als de fired in round6 unit 1 is; in alle andere gevallen 0. | _Order 26. The round in which this application first fires: 1 when every premise is a stated fact, 2 when a premise was concluded in the first round, and so on; 0 when it does not fire._ |
-| Order Key | Berekend als de round maal 1000000000000000 plus de first snap position maal 100000000 plus de kind sort order maal 10000000 plus 0 als de second leeg is, in alle andere gevallen de second snap position. | _Order 31. The page reasoner's order: by round, then premise, then rule kind, then second premise._ |
-| Is Chosen | Waar wanneer al het volgende geldt: de fired unit 1 is; de vlag ‘target is conclusion’ is gezet; en de order key de target first fired order key is. | _Order 34. The application the conclusions panel shows for its fact: the first one in the reasoner's order._ |
-| Card Text | Bepaald op prioriteit: ‘Worked out by the ’, gevolgd door de kind wording, gevolgd door ‘ from “’, gevolgd door de first words, gevolgd door ‘”’, gevolgd door ‘ and “’, gevolgd door de second words, gevolgd door ‘”’ als ten minste één van het volgende geldt: de kind ‘chain’ is of de kind ‘transitive’ is, in alle andere gevallen ‘ and “’, gevolgd door de first property, gevolgd door ‘ has domain ’, gevolgd door de first property domain class, gevolgd door ‘”’ als de kind ‘domain’ is, in alle andere gevallen ‘ and “’, gevolgd door de first property, gevolgd door ‘ has range ’, gevolgd door de first property range class, gevolgd door ‘”’ als de kind ‘range’ is, in alle andere gevallen ‘ and “’, gevolgd door de first property, gevolgd door ‘ is a subproperty of ’, gevolgd door de target property, gevolgd door ‘”’, gevolgd door een punt als de vlag ‘chosen’ is gezet; in alle andere gevallen een lege tekenreeks. ⚠︎ mechanisch <!-- rulespeak:reword --> | _Order 35. The conclusion card's provenance line, in the page's wording._ |
+| Pending Unit | Bepaald op prioriteit: 1 als al het volgende geldt: de vlag ‘rule enabled’ is gezet; de vlag ‘first holds’ is gezet; ten minste één van het volgende geldt: de second leeg is of de vlag ‘second holds’ is gezet; en de vlag ‘target holds’ niet is gezet; in alle andere gevallen 0. | _Order 17. 1 when the rule is on and the premises hold, and the conclusion does not: three rounds were not enough to reach it._ |
+| Fired Unit | Gelijk aan fired in round3 unit. | _Order 14. 1 when this application fires in one of the three rounds._ |
+| Round | Bepaald op prioriteit: 1 als de fired in round1 unit 1 is; 2 als de fired in round2 unit 1 is; 3 als de fired in round3 unit 1 is; in alle andere gevallen 0. | _Order 14. The round in which this application first fires: 1 when every premise is a stated fact, 2 when a premise was concluded in the first round, and so on; 0 when it does not fire._ |
+| Order Key | Berekend als de round maal 1000000000000000 plus de first snap position maal 100000000 plus de kind sort order maal 10000000 plus 0 als de second leeg is, in alle andere gevallen de second snap position. | _Order 19. The page reasoner's order: by round, then premise, then rule kind, then second premise._ |
+| Is Chosen | Waar wanneer al het volgende geldt: de fired unit 1 is; de vlag ‘target is conclusion’ is gezet; en de order key de target first fired order key is. | _Order 22. The application the conclusions panel shows for its fact: the first one in the reasoner's order._ |
+| Card Text | Bepaald op prioriteit: ‘Worked out by the ’, gevolgd door de kind wording, gevolgd door ‘ from “’, gevolgd door de first words, gevolgd door ‘”’, gevolgd door ‘ and “’, gevolgd door de second words, gevolgd door ‘”’ als ten minste één van het volgende geldt: de kind ‘chain’ is of de kind ‘transitive’ is, in alle andere gevallen ‘ and “’, gevolgd door de first property, gevolgd door ‘ has domain ’, gevolgd door de first property domain class, gevolgd door ‘”’ als de kind ‘domain’ is, in alle andere gevallen ‘ and “’, gevolgd door de first property, gevolgd door ‘ has range ’, gevolgd door de first property range class, gevolgd door ‘”’ als de kind ‘range’ is, in alle andere gevallen ‘ and “’, gevolgd door de first property, gevolgd door ‘ is a subproperty of ’, gevolgd door de target property, gevolgd door ‘”’, gevolgd door een punt als de vlag ‘chosen’ is gezet; in alle andere gevallen een lege tekenreeks. ⚠︎ mechanisch <!-- rulespeak:reword --> | _Order 23. The conclusion card's provenance line, in the page's wording._ |
 | Name | Gelijk aan firing ID. | _Order 1. The application's key._ |
 
 <details open>
 <summary>Voorbeeldgegevens</summary>
 
-| Rule Enabled ƒ | Kind Wording ƒ | Kind Sort Order ƒ | Target Subject Label ƒ | Target Property Label ƒ | Target Object Text ƒ | Target is Conclusion ƒ | Target Subject Node Key ƒ | Target Object Node Key ƒ | Target First Fired Order Key ƒ | First Words ƒ | Second Words ƒ | First is in Effect ƒ | First Property ƒ | First Property Domain Class ƒ | First Property Range Class ƒ | First Sort Order ƒ | Second is in Effect ƒ | First Holds After Round1 ƒ | Second Holds After Round1 ƒ | First Holds After Round2 ƒ | Second Holds After Round2 ƒ | First Holds After Round3 ƒ | Second Holds After Round3 ƒ | First Holds After Round4 ƒ | Second Holds After Round4 ƒ | First Holds After Round5 ƒ | Second Holds After Round5 ƒ | First Holds ƒ | Second Holds ƒ | Target Holds ƒ | Target Property ƒ | First Snap Position ƒ | Second Snap Position ƒ | Fired in Round1 Unit ƒ | Fired in Round2 Unit ƒ | Fired in Round3 Unit ƒ | Fired in Round4 Unit ƒ | Fired in Round5 Unit ƒ | Fired in Round6 Unit ƒ | Round One Single Fired Unit ƒ | Round One Order Key ƒ | Pending Unit ƒ | Fired Unit ƒ | Round ƒ | Order Key ƒ | Is Chosen ƒ | Card Text ƒ | Name ƒ |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| false | inverse rule | 1 | Randy | is child of | Marvin | — | Randy | Marvin | 0.0 | Marvin is parent of Randy | — | true | isParentOf | — | — | 1 | — | true | — | true | — | true | — | true | — | true | — | true | — | — | isChildOf | 1.0 | — | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 11.0 | 0 | 0 | 0 | 110000000.0 | false | — | inverse:Marvin\|isParentOf\|Randy>Randy\|isChildOf\|Marvin |
-| false | inverse rule | 1 | Sharon | is child of | Marvin | — | Sharon | Marvin | 0.0 | Marvin is parent of Sharon | — | false | isParentOf | — | — | 100001 | — | — | — | — | — | — | — | — | — | — | — | — | — | — | isChildOf | 0.0 | — | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1000011.0 | 0 | 0 | 0 | 10000000.0 | false | — | inverse:Marvin\|isParentOf\|Sharon>Sharon\|isChildOf\|Marvin |
-| false | inverse rule | 1 | Stan | is child of | Marvin | — | Stan | Marvin | 0.0 | Marvin is parent of Stan | — | false | isParentOf | — | — | 100002 | — | — | — | — | — | — | — | — | — | — | — | — | — | — | isChildOf | 0.0 | — | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1000021.0 | 0 | 0 | 0 | 10000000.0 | false | — | inverse:Marvin\|isParentOf\|Stan>Stan\|isChildOf\|Marvin |
+| Rule Enabled ƒ | Kind Wording ƒ | Kind Sort Order ƒ | Target Subject Label ƒ | Target Property Label ƒ | Target Object Text ƒ | Target is Conclusion ƒ | Target Subject Node Key ƒ | Target Object Node Key ƒ | Target First Fired Order Key ƒ | First Words ƒ | Second Words ƒ | First is in Effect ƒ | First Property ƒ | First Property Domain Class ƒ | First Property Range Class ƒ | First Sort Order ƒ | Second is in Effect ƒ | First Holds After Round1 ƒ | Second Holds After Round1 ƒ | First Holds After Round2 ƒ | Second Holds After Round2 ƒ | First Holds ƒ | Second Holds ƒ | Target Holds ƒ | Target Property ƒ | First Snap Position ƒ | Second Snap Position ƒ | Fired in Round1 Unit ƒ | Fired in Round2 Unit ƒ | Fired in Round3 Unit ƒ | Round One Single Fired Unit ƒ | Round One Order Key ƒ | Pending Unit ƒ | Fired Unit ƒ | Round ƒ | Order Key ƒ | Is Chosen ƒ | Card Text ƒ | Name ƒ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| false | inverse rule | 1 | Randy | is child of | Marvin | — | Randy | Marvin | 0.0 | Marvin is parent of Randy | — | true | isParentOf | — | — | 1 | — | true | — | true | — | true | — | — | isChildOf | 1.0 | — | 0 | 0 | 0 | 0 | 11.0 | 0 | 0 | 0 | 110000000.0 | false | — | inverse:Marvin\|isParentOf\|Randy>Randy\|isChildOf\|Marvin |
+| false | inverse rule | 1 | Sharon | is child of | Marvin | — | Sharon | Marvin | 0.0 | Marvin is parent of Sharon | — | false | isParentOf | — | — | 100001 | — | — | — | — | — | — | — | — | isChildOf | 0.0 | — | 0 | 0 | 0 | 0 | 1000011.0 | 0 | 0 | 0 | 10000000.0 | false | — | inverse:Marvin\|isParentOf\|Sharon>Sharon\|isChildOf\|Marvin |
+| false | inverse rule | 1 | Stan | is child of | Marvin | — | Stan | Marvin | 0.0 | Marvin is parent of Stan | — | false | isParentOf | — | — | 100002 | — | — | — | — | — | — | — | — | isChildOf | 0.0 | — | 0 | 0 | 0 | 0 | 1000021.0 | 0 | 0 | 0 | 10000000.0 | false | — | inverse:Marvin\|isParentOf\|Stan>Stan\|isChildOf\|Marvin |
 
 _ƒ markeert een berekende kolom._
 
@@ -395,12 +380,12 @@ _ƒ markeert een berekende kolom._
 | First | Een gedefinieerd attribuut. | _The first link._ |
 | Second | Een gedefinieerd attribuut. | _The disjoint link between the same pair, in the same direction._ |
 | Rule Enabled | Waar wanneer de gekoppelde rule is enabled. | _Order 1. Whether the disjointness rule is on._ |
-| First Holds | Waar wanneer de gekoppelde first is holds. | _Order 28. Whether the first link holds._ |
-| Second Holds | Waar wanneer de gekoppelde second is holds. | _Order 28. Whether the second link holds._ |
+| First Holds | Waar wanneer de gekoppelde first is holds. | _Order 16. Whether the first link holds._ |
+| Second Holds | Waar wanneer de gekoppelde second is holds. | _Order 16. Whether the second link holds._ |
 | Subject Label | Overgenomen van de gekoppelde first. | _Order 2. The person recorded with both links._ |
 | Object Label | Overgenomen van de gekoppelde first. | _Order 2. The other person._ |
-| Violation Unit | Bepaald op prioriteit: 1 als al het volgende geldt: de vlag ‘rule enabled’ is gezet; de vlag ‘first holds’ is gezet; en de vlag ‘second holds’ is gezet; in alle andere gevallen 0. | _Order 29. 1 when both links hold._ |
-| Alarm Text | Bepaald op prioriteit: ‘Contradiction found. ’, gevolgd door de subject label, gevolgd door ‘ is recorded as both parent and spouse of ’, gevolgd door de object label, gevolgd door ‘. Check those facts and the selected disjoint rule.’ als de violation unit 1 is; in alle andere gevallen een lege tekenreeks. | _Order 30. The page's contradiction alert, blank when there is none._ |
+| Violation Unit | Bepaald op prioriteit: 1 als al het volgende geldt: de vlag ‘rule enabled’ is gezet; de vlag ‘first holds’ is gezet; en de vlag ‘second holds’ is gezet; in alle andere gevallen 0. | _Order 17. 1 when both links hold._ |
+| Alarm Text | Bepaald op prioriteit: ‘Contradiction found. ’, gevolgd door de subject label, gevolgd door ‘ is recorded as both parent and spouse of ’, gevolgd door de object label, gevolgd door ‘. Check those facts and the selected disjoint rule.’ als de violation unit 1 is; in alle andere gevallen een lege tekenreeks. | _Order 18. The page's contradiction alert, blank when there is none._ |
 | Name | Gelijk aan disjoint check ID. | _Order 1. The check's key._ |
 
 <details open>
@@ -1200,109 +1185,94 @@ formulering trouw maar houterig is — een signaal voor optionele herformulering
 | **DR-68 Count of Firings in Round2** | Een statement: count of firings in round2 is het totaal van fired in round2 unit over de firings gekoppeld aan het statement. |
 | **DR-69 Holds After Round2** | Een statement geldt als voldoend aan: after round2 als ten minste één van het volgende geldt: de vlag ‘in effect’ is gezet of de count of firings in round2 groter is dan 0. |
 | **DR-70 Count of Firings in Round3** | Een statement: count of firings in round3 is het totaal van fired in round3 unit over de firings gekoppeld aan het statement. |
-| **DR-71 Holds After Round3** | Een statement geldt als voldoend aan: after round3 als ten minste één van het volgende geldt: de vlag ‘in effect’ is gezet of de count of firings in round3 groter is dan 0. |
-| **DR-72 Count of Firings in Round4** | Een statement: count of firings in round4 is het totaal van fired in round4 unit over de firings gekoppeld aan het statement. |
-| **DR-73 Holds After Round4** | Een statement geldt als voldoend aan: after round4 als ten minste één van het volgende geldt: de vlag ‘in effect’ is gezet of de count of firings in round4 groter is dan 0. |
-| **DR-74 Count of Firings in Round5** | Een statement: count of firings in round5 is het totaal van fired in round5 unit over de firings gekoppeld aan het statement. |
-| **DR-75 Holds After Round5** | Een statement geldt als voldoend aan: after round5 als ten minste één van het volgende geldt: de vlag ‘in effect’ is gezet of de count of firings in round5 groter is dan 0. |
-| **DR-76 Count of Firings in Round6** | Een statement: count of firings in round6 is het totaal van fired in round6 unit over de firings gekoppeld aan het statement. |
-| **DR-77 Holds** | Een statement geldt als voldoend aan: als ten minste één van het volgende geldt: de vlag ‘in effect’ is gezet of de count of firings in round6 groter is dan 0. |
-| **DR-78 Is Conclusion** | Een statement geldt als een conclusion als al het volgende geldt: de vlag ‘holds’ is gezet en de vlag ‘in effect’ niet is gezet. |
-| **DR-79 Holds Unit** | Het veld ‘holds unit’ van het statement wordt bepaald volgens de volgende prioriteit:<br>1. 1, als de vlag ‘holds’ is gezet;<br>2. in alle andere gevallen 0. |
-| **DR-80 Conclusion Unit** | Het veld ‘conclusion unit’ van het statement wordt bepaald volgens de volgende prioriteit:<br>1. 1, als de vlag ‘conclusion’ is gezet;<br>2. in alle andere gevallen 0. |
-| **DR-81 Concluded Round** | Het veld ‘concluded round’ van het statement wordt bepaald volgens de volgende prioriteit:<br>1. 0, als de vlag ‘in effect’ is gezet;<br>2. 1, als de vlag ‘holds after round1’ is gezet;<br>3. 2, als de vlag ‘holds after round2’ is gezet;<br>4. 3, als de vlag ‘holds after round3’ is gezet;<br>5. 4, als de vlag ‘holds after round4’ is gezet;<br>6. 5, als de vlag ‘holds after round5’ is gezet;<br>7. 6, als de vlag ‘holds’ is gezet;<br>8. in alle andere gevallen 0. |
-| **DR-82 Ancestor Unit** | Het veld ‘ancestor unit’ van het statement wordt bepaald volgens de volgende prioriteit:<br>1. 1, als al het volgende geldt: de vlag ‘holds’ is gezet en de property ‘isAncestorOf’ is;<br>2. in alle andere gevallen 0. |
-| **DR-83 Parent Unit** | Het veld ‘parent unit’ van het statement wordt bepaald volgens de volgende prioriteit:<br>1. 1, als al het volgende geldt: de vlag ‘holds’ is gezet en de property ‘isParentOf’ is;<br>2. in alle andere gevallen 0. |
-| **DR-84 Grandparent Unit** | Het veld ‘grandparent unit’ van het statement wordt bepaald volgens de volgende prioriteit:<br>1. 1, als al het volgende geldt: de vlag ‘holds’ is gezet en de property ‘isGrandparentOf’ is;<br>2. in alle andere gevallen 0. |
-| **DR-85 Place Unit** | Het veld ‘place unit’ van het statement wordt bepaald volgens de volgende prioriteit:<br>1. 1, als al het volgende geldt: de vlag ‘holds’ is gezet en de property ‘attends’ is;<br>2. in alle andere gevallen 0. |
-| **DR-86 First Round One Order Key** | Een statement: first round one order key is de laagste waarde van round one order key over de firings van het statement die round one single fired unit zijn. |
-| **DR-87 Snap Position** | Het veld ‘snap position’ van het statement wordt bepaald volgens de volgende prioriteit:<br>1. de sort order, als de vlag ‘in effect’ is gezet;<br>2. 100000 plus de first round one order key, als de first round one order key groter is dan 0;<br>3. de concluded round maal 1000000 plus de sort order, als de vlag ‘holds’ is gezet;<br>4. in alle andere gevallen 0. |
-| **DR-88 First Fired Order Key** | Een statement: first fired order key is de laagste waarde van order key over de firings van het statement die fired unit zijn. |
-| **DR-89 Subject Node Key** | Een statement: subject node key is gelijk aan subject. |
-| **DR-90 Object Node Key** | Het veld ‘object node key’ van het statement wordt bepaald volgens de volgende prioriteit:<br>1. ‘literal|’, gevolgd door de object value, gevolgd door ‘|’, gevolgd door de property datatype, als de object thing leeg is;<br>2. in alle andere gevallen de object thing. |
-| **DR-91 Object Thing Node Kind** | Een statement: object thing node kind — overgenomen van de gekoppelde object thing. |
-| **DR-92 Object Node Kind** | Het veld ‘object node kind’ van het statement wordt bepaald volgens de volgende prioriteit:<br>1. ‘value’, als de object thing leeg is;<br>2. in alle andere gevallen de object thing node kind. |
-| **DR-93 Object Value Node Label** | Een statement: object value node label — overgenomen van de gekoppelde property. |
-| **DR-94 Count of Violations As First** | Een statement: count of violations as first is het totaal van violation unit over de disjoint checks gekoppeld aan het statement. |
-| **DR-95 Count of Violations As Second** | Een statement: count of violations as second is het totaal van violation unit over de disjoint checks gekoppeld aan het statement. |
-| **DR-96 Is in Contradiction** | Een statement geldt als in contradiction als ten minste één van het volgende geldt: de count of violations as first groter is dan 0 of de count of violations as second groter is dan 0. |
-| **DR-97 Count of Pending Firings** | Een statement: count of pending firings is het totaal van pending unit over de firings gekoppeld aan het statement. |
-| **DR-98 Pending Unit** | Het veld ‘pending unit’ van het statement wordt bepaald volgens de volgende prioriteit:<br>1. 1, als de count of pending firings groter is dan 0;<br>2. in alle andere gevallen 0. |
-| **DR-99 Rule Enabled** | Een firing: rule enabled geldt wanneer de gekoppelde rule is enabled. |
-| **DR-100 Kind Wording** | Een firing: kind wording — overgenomen van de gekoppelde kind. |
-| **DR-101 Kind Sort Order** | Een firing: kind sort order — overgenomen van de gekoppelde kind. |
-| **DR-102 Target Subject Label** | Een firing: target subject label — overgenomen van de gekoppelde target. |
-| **DR-103 Target Property Label** | Een firing: target property label — overgenomen van de gekoppelde target. |
-| **DR-104 Target Object Text** | Een firing: target object text — overgenomen van de gekoppelde target. |
-| **DR-105 Target is Conclusion** | Een firing: target is conclusion is waar wanneer de gekoppelde target is een conclusion. |
-| **DR-106 Target Subject Node Key** | Een firing: target subject node key — overgenomen van de gekoppelde target. |
-| **DR-107 Target Object Node Key** | Een firing: target object node key — overgenomen van de gekoppelde target. |
-| **DR-108 Target First Fired Order Key** | Een firing: target first fired order key — overgenomen van de gekoppelde target. |
-| **DR-109 First Words** | Een firing: first words — overgenomen van de gekoppelde first. |
-| **DR-110 Second Words** | Een firing: second words — overgenomen van de gekoppelde second. |
-| **DR-111 First is in Effect** | Een firing: first is in effect geldt wanneer de gekoppelde first is in effect. |
-| **DR-112 First Property** | Een firing: first property — overgenomen van de gekoppelde first. |
-| **DR-113 First Property Domain Class** | Een firing: first property domain class — overgenomen van de gekoppelde first. |
-| **DR-114 First Property Range Class** | Een firing: first property range class — overgenomen van de gekoppelde first. |
-| **DR-115 First Sort Order** | Een firing: first sort order — overgenomen van de gekoppelde first. |
-| **DR-116 Second is in Effect** | Een firing: second is in effect geldt wanneer de gekoppelde second is in effect. |
-| **DR-117 First Holds After Round1** | Een firing: first holds after round1 geldt wanneer de gekoppelde first is holds after round1. |
-| **DR-118 Second Holds After Round1** | Een firing: second holds after round1 geldt wanneer de gekoppelde second is holds after round1. |
-| **DR-119 First Holds After Round2** | Een firing: first holds after round2 geldt wanneer de gekoppelde first is holds after round2. |
-| **DR-120 Second Holds After Round2** | Een firing: second holds after round2 geldt wanneer de gekoppelde second is holds after round2. |
-| **DR-121 First Holds After Round3** | Een firing: first holds after round3 geldt wanneer de gekoppelde first is holds after round3. |
-| **DR-122 Second Holds After Round3** | Een firing: second holds after round3 geldt wanneer de gekoppelde second is holds after round3. |
-| **DR-123 First Holds After Round4** | Een firing: first holds after round4 geldt wanneer de gekoppelde first is holds after round4. |
-| **DR-124 Second Holds After Round4** | Een firing: second holds after round4 geldt wanneer de gekoppelde second is holds after round4. |
-| **DR-125 First Holds After Round5** | Een firing: first holds after round5 geldt wanneer de gekoppelde first is holds after round5. |
-| **DR-126 Second Holds After Round5** | Een firing: second holds after round5 geldt wanneer de gekoppelde second is holds after round5. |
-| **DR-127 First Holds** | Een firing: first holds geldt wanneer de gekoppelde first is holds. |
-| **DR-128 Second Holds** | Een firing: second holds geldt wanneer de gekoppelde second is holds. |
-| **DR-129 Target Holds** | Een firing: target holds geldt wanneer de gekoppelde target is holds. |
-| **DR-130 Target Property** | Een firing: target property — overgenomen van de gekoppelde target. |
-| **DR-131 First Snap Position** | Een firing: first snap position — overgenomen van de gekoppelde first. |
-| **DR-132 Second Snap Position** | Een firing: second snap position — overgenomen van de gekoppelde second. |
-| **DR-133 Fired in Round1 Unit** | Het veld ‘fired in round1 unit’ van de firing wordt bepaald volgens de volgende prioriteit:<br>1. 1, als al het volgende geldt: de vlag ‘rule enabled’ is gezet; de vlag ‘first is in effect’ is gezet; en ten minste één van het volgende geldt: de second leeg is of de vlag ‘second is in effect’ is gezet;<br>2. in alle andere gevallen 0. |
-| **DR-134 Fired in Round2 Unit** | Het veld ‘fired in round2 unit’ van de firing wordt bepaald volgens de volgende prioriteit:<br>1. 1, als al het volgende geldt: de vlag ‘rule enabled’ is gezet; de vlag ‘first holds after round1’ is gezet; en ten minste één van het volgende geldt: de second leeg is of de vlag ‘second holds after round1’ is gezet;<br>2. in alle andere gevallen 0. |
-| **DR-135 Fired in Round3 Unit** | Het veld ‘fired in round3 unit’ van de firing wordt bepaald volgens de volgende prioriteit:<br>1. 1, als al het volgende geldt: de vlag ‘rule enabled’ is gezet; de vlag ‘first holds after round2’ is gezet; en ten minste één van het volgende geldt: de second leeg is of de vlag ‘second holds after round2’ is gezet;<br>2. in alle andere gevallen 0. |
-| **DR-136 Fired in Round4 Unit** | Het veld ‘fired in round4 unit’ van de firing wordt bepaald volgens de volgende prioriteit:<br>1. 1, als al het volgende geldt: de vlag ‘rule enabled’ is gezet; de vlag ‘first holds after round3’ is gezet; en ten minste één van het volgende geldt: de second leeg is of de vlag ‘second holds after round3’ is gezet;<br>2. in alle andere gevallen 0. |
-| **DR-137 Fired in Round5 Unit** | Het veld ‘fired in round5 unit’ van de firing wordt bepaald volgens de volgende prioriteit:<br>1. 1, als al het volgende geldt: de vlag ‘rule enabled’ is gezet; de vlag ‘first holds after round4’ is gezet; en ten minste één van het volgende geldt: de second leeg is of de vlag ‘second holds after round4’ is gezet;<br>2. in alle andere gevallen 0. |
-| **DR-138 Fired in Round6 Unit** | Het veld ‘fired in round6 unit’ van de firing wordt bepaald volgens de volgende prioriteit:<br>1. 1, als al het volgende geldt: de vlag ‘rule enabled’ is gezet; de vlag ‘first holds after round5’ is gezet; en ten minste één van het volgende geldt: de second leeg is of de vlag ‘second holds after round5’ is gezet;<br>2. in alle andere gevallen 0. |
-| **DR-139 Round One Single Fired Unit** | Het veld ‘round one single fired unit’ van de firing wordt bepaald volgens de volgende prioriteit:<br>1. 1, als al het volgende geldt: de fired in round1 unit 1 is en de second leeg is;<br>2. in alle andere gevallen 0. |
-| **DR-140 Round One Order Key** | Een firing: round one order key wordt berekend als de first sort order maal 10 plus de kind sort order. |
-| **DR-141 Pending Unit** | Het veld ‘pending unit’ van de firing wordt bepaald volgens de volgende prioriteit:<br>1. 1, als al het volgende geldt: de vlag ‘rule enabled’ is gezet; de vlag ‘first holds’ is gezet; ten minste één van het volgende geldt: de second leeg is of de vlag ‘second holds’ is gezet; en de vlag ‘target holds’ niet is gezet;<br>2. in alle andere gevallen 0. |
-| **DR-142 Fired Unit** | Een firing: fired unit is gelijk aan fired in round6 unit. |
-| **DR-143 Round** | Het veld ‘round’ van de firing wordt bepaald volgens de volgende prioriteit:<br>1. 1, als de fired in round1 unit 1 is;<br>2. 2, als de fired in round2 unit 1 is;<br>3. 3, als de fired in round3 unit 1 is;<br>4. 4, als de fired in round4 unit 1 is;<br>5. 5, als de fired in round5 unit 1 is;<br>6. 6, als de fired in round6 unit 1 is;<br>7. in alle andere gevallen 0. |
-| **DR-144 Order Key** | Een firing: order key wordt berekend als de round maal 1000000000000000 plus de first snap position maal 100000000 plus de kind sort order maal 10000000 plus 0 als de second leeg is, in alle andere gevallen de second snap position. |
-| **DR-145 Is Chosen** | Een firing geldt als een chosen als al het volgende geldt: de fired unit 1 is; de vlag ‘target is conclusion’ is gezet; en de order key de target first fired order key is. |
-| **DR-146 Card Text** | Het veld ‘card text’ van de firing wordt bepaald volgens de volgende prioriteit:<br>1. ‘Worked out by the ’, gevolgd door de kind wording, gevolgd door ‘ from “’, gevolgd door de first words, gevolgd door ‘”’, gevolgd door ‘ and “’, gevolgd door de second words, gevolgd door ‘”’ als ten minste één van het volgende geldt: de kind ‘chain’ is of de kind ‘transitive’ is, in alle andere gevallen ‘ and “’, gevolgd door de first property, gevolgd door ‘ has domain ’, gevolgd door de first property domain class, gevolgd door ‘”’ als de kind ‘domain’ is, in alle andere gevallen ‘ and “’, gevolgd door de first property, gevolgd door ‘ has range ’, gevolgd door de first property range class, gevolgd door ‘”’ als de kind ‘range’ is, in alle andere gevallen ‘ and “’, gevolgd door de first property, gevolgd door ‘ is a subproperty of ’, gevolgd door de target property, gevolgd door ‘”’, gevolgd door een punt, als de vlag ‘chosen’ is gezet;<br>2. in alle andere gevallen een lege tekenreeks. ⚠︎ mechanisch <!-- rulespeak:reword --> |
-| **DR-147 Name** | Een firing: name is gelijk aan firing ID. |
-| **DR-148 Rule Enabled** | Een disjoint check: rule enabled geldt wanneer de gekoppelde rule is enabled. |
-| **DR-149 First Holds** | Een disjoint check: first holds geldt wanneer de gekoppelde first is holds. |
-| **DR-150 Second Holds** | Een disjoint check: second holds geldt wanneer de gekoppelde second is holds. |
-| **DR-151 Subject Label** | Een disjoint check: subject label — overgenomen van de gekoppelde first. |
-| **DR-152 Object Label** | Een disjoint check: object label — overgenomen van de gekoppelde first. |
-| **DR-153 Violation Unit** | Het veld ‘violation unit’ van de disjoint check wordt bepaald volgens de volgende prioriteit:<br>1. 1, als al het volgende geldt: de vlag ‘rule enabled’ is gezet; de vlag ‘first holds’ is gezet; en de vlag ‘second holds’ is gezet;<br>2. in alle andere gevallen 0. |
-| **DR-154 Alarm Text** | Het veld ‘alarm text’ van de disjoint check wordt bepaald volgens de volgende prioriteit:<br>1. ‘Contradiction found. ’, gevolgd door de subject label, gevolgd door ‘ is recorded as both parent and spouse of ’, gevolgd door de object label, gevolgd door ‘. Check those facts and the selected disjoint rule.’, als de violation unit 1 is;<br>2. in alle andere gevallen een lege tekenreeks. |
-| **DR-155 Name** | Een disjoint check: name is gelijk aan disjoint check ID. |
-| **DR-156 Name** | Een vocabulary: name is gelijk aan label. |
-| **DR-157 Namespace** | Een vocabulary link: namespace — overgenomen van de gekoppelde vocabulary. |
-| **DR-158 Thing Label** | Een vocabulary link: thing label — overgenomen van de gekoppelde thing. |
-| **DR-159 Property Label** | Een vocabulary link: property label — overgenomen van de gekoppelde property. |
-| **DR-160 Curie** | Een vocabulary link: curie wordt berekend als de vocabulary, gevolgd door ‘:’, gevolgd door de local name. |
-| **DR-161 Term Label** | Het veld ‘term label’ van de vocabulary link wordt bepaald volgens de volgende prioriteit:<br>1. de property label, als de thing leeg is;<br>2. in alle andere gevallen de thing label. |
-| **DR-162 Name** | Een vocabulary link: name wordt berekend als de term label, gevolgd door een spatie, gevolgd door de relation, gevolgd door een spatie, gevolgd door de curie. |
-| **DR-163 Name** | Een scenario: name is gelijk aan label. |
-| **DR-164 Graph Has Facts to Add** | Een scenario: graph has facts to add is waar wanneer de gekoppelde graph heeft een facts to add. |
-| **DR-165 Is Available** | Een scenario geldt als available als ten minste één van het volgende geldt: de fact baseline niet ‘next’ is of de vlag ‘graph has facts to add’ is gezet. |
-| **DR-166 Name** | Een scenario fact change: name is gelijk aan scenario fact change ID. |
-| **DR-167 Name** | Een scenario rule setting: name is gelijk aan scenario rule setting ID. |
-| **DR-168 Name** | Een node layout: name is gelijk aan node layout ID. |
-| **DR-169 Name** | Een layout slot: name is gelijk aan layout slot ID. |
-| **DR-170 Name** | Een page text: name is gelijk aan page text ID. |
-| **DR-171 Name** | Een engine: name is gelijk aan label. |
-| **DR-172 Name** | Een rulebook tool: name is gelijk aan label. |
-| **DR-173 Name** | Een rulebook version: name wordt berekend als ‘v’, gevolgd door de number. |
+| **DR-71 Holds** | Een statement geldt als voldoend aan: als ten minste één van het volgende geldt: de vlag ‘in effect’ is gezet of de count of firings in round3 groter is dan 0. |
+| **DR-72 Is Conclusion** | Een statement geldt als een conclusion als al het volgende geldt: de vlag ‘holds’ is gezet en de vlag ‘in effect’ niet is gezet. |
+| **DR-73 Holds Unit** | Het veld ‘holds unit’ van het statement wordt bepaald volgens de volgende prioriteit:<br>1. 1, als de vlag ‘holds’ is gezet;<br>2. in alle andere gevallen 0. |
+| **DR-74 Conclusion Unit** | Het veld ‘conclusion unit’ van het statement wordt bepaald volgens de volgende prioriteit:<br>1. 1, als de vlag ‘conclusion’ is gezet;<br>2. in alle andere gevallen 0. |
+| **DR-75 Concluded Round** | Het veld ‘concluded round’ van het statement wordt bepaald volgens de volgende prioriteit:<br>1. 0, als de vlag ‘in effect’ is gezet;<br>2. 1, als de vlag ‘holds after round1’ is gezet;<br>3. 2, als de vlag ‘holds after round2’ is gezet;<br>4. 3, als de vlag ‘holds’ is gezet;<br>5. in alle andere gevallen 0. |
+| **DR-76 Ancestor Unit** | Het veld ‘ancestor unit’ van het statement wordt bepaald volgens de volgende prioriteit:<br>1. 1, als al het volgende geldt: de vlag ‘holds’ is gezet en de property ‘isAncestorOf’ is;<br>2. in alle andere gevallen 0. |
+| **DR-77 Parent Unit** | Het veld ‘parent unit’ van het statement wordt bepaald volgens de volgende prioriteit:<br>1. 1, als al het volgende geldt: de vlag ‘holds’ is gezet en de property ‘isParentOf’ is;<br>2. in alle andere gevallen 0. |
+| **DR-78 Grandparent Unit** | Het veld ‘grandparent unit’ van het statement wordt bepaald volgens de volgende prioriteit:<br>1. 1, als al het volgende geldt: de vlag ‘holds’ is gezet en de property ‘isGrandparentOf’ is;<br>2. in alle andere gevallen 0. |
+| **DR-79 Place Unit** | Het veld ‘place unit’ van het statement wordt bepaald volgens de volgende prioriteit:<br>1. 1, als al het volgende geldt: de vlag ‘holds’ is gezet en de property ‘attends’ is;<br>2. in alle andere gevallen 0. |
+| **DR-80 First Round One Order Key** | Een statement: first round one order key is de laagste waarde van round one order key over de firings van het statement die round one single fired unit zijn. |
+| **DR-81 Snap Position** | Het veld ‘snap position’ van het statement wordt bepaald volgens de volgende prioriteit:<br>1. de sort order, als de vlag ‘in effect’ is gezet;<br>2. 100000 plus de first round one order key, als de first round one order key groter is dan 0;<br>3. de concluded round maal 1000000 plus de sort order, als de vlag ‘holds’ is gezet;<br>4. in alle andere gevallen 0. |
+| **DR-82 First Fired Order Key** | Een statement: first fired order key is de laagste waarde van order key over de firings van het statement die fired unit zijn. |
+| **DR-83 Subject Node Key** | Een statement: subject node key is gelijk aan subject. |
+| **DR-84 Object Node Key** | Het veld ‘object node key’ van het statement wordt bepaald volgens de volgende prioriteit:<br>1. ‘literal|’, gevolgd door de object value, gevolgd door ‘|’, gevolgd door de property datatype, als de object thing leeg is;<br>2. in alle andere gevallen de object thing. |
+| **DR-85 Object Thing Node Kind** | Een statement: object thing node kind — overgenomen van de gekoppelde object thing. |
+| **DR-86 Object Node Kind** | Het veld ‘object node kind’ van het statement wordt bepaald volgens de volgende prioriteit:<br>1. ‘value’, als de object thing leeg is;<br>2. in alle andere gevallen de object thing node kind. |
+| **DR-87 Object Value Node Label** | Een statement: object value node label — overgenomen van de gekoppelde property. |
+| **DR-88 Count of Violations As First** | Een statement: count of violations as first is het totaal van violation unit over de disjoint checks gekoppeld aan het statement. |
+| **DR-89 Count of Violations As Second** | Een statement: count of violations as second is het totaal van violation unit over de disjoint checks gekoppeld aan het statement. |
+| **DR-90 Is in Contradiction** | Een statement geldt als in contradiction als ten minste één van het volgende geldt: de count of violations as first groter is dan 0 of de count of violations as second groter is dan 0. |
+| **DR-91 Count of Pending Firings** | Een statement: count of pending firings is het totaal van pending unit over de firings gekoppeld aan het statement. |
+| **DR-92 Pending Unit** | Het veld ‘pending unit’ van het statement wordt bepaald volgens de volgende prioriteit:<br>1. 1, als de count of pending firings groter is dan 0;<br>2. in alle andere gevallen 0. |
+| **DR-93 Rule Enabled** | Een firing: rule enabled geldt wanneer de gekoppelde rule is enabled. |
+| **DR-94 Kind Wording** | Een firing: kind wording — overgenomen van de gekoppelde kind. |
+| **DR-95 Kind Sort Order** | Een firing: kind sort order — overgenomen van de gekoppelde kind. |
+| **DR-96 Target Subject Label** | Een firing: target subject label — overgenomen van de gekoppelde target. |
+| **DR-97 Target Property Label** | Een firing: target property label — overgenomen van de gekoppelde target. |
+| **DR-98 Target Object Text** | Een firing: target object text — overgenomen van de gekoppelde target. |
+| **DR-99 Target is Conclusion** | Een firing: target is conclusion is waar wanneer de gekoppelde target is een conclusion. |
+| **DR-100 Target Subject Node Key** | Een firing: target subject node key — overgenomen van de gekoppelde target. |
+| **DR-101 Target Object Node Key** | Een firing: target object node key — overgenomen van de gekoppelde target. |
+| **DR-102 Target First Fired Order Key** | Een firing: target first fired order key — overgenomen van de gekoppelde target. |
+| **DR-103 First Words** | Een firing: first words — overgenomen van de gekoppelde first. |
+| **DR-104 Second Words** | Een firing: second words — overgenomen van de gekoppelde second. |
+| **DR-105 First is in Effect** | Een firing: first is in effect geldt wanneer de gekoppelde first is in effect. |
+| **DR-106 First Property** | Een firing: first property — overgenomen van de gekoppelde first. |
+| **DR-107 First Property Domain Class** | Een firing: first property domain class — overgenomen van de gekoppelde first. |
+| **DR-108 First Property Range Class** | Een firing: first property range class — overgenomen van de gekoppelde first. |
+| **DR-109 First Sort Order** | Een firing: first sort order — overgenomen van de gekoppelde first. |
+| **DR-110 Second is in Effect** | Een firing: second is in effect geldt wanneer de gekoppelde second is in effect. |
+| **DR-111 First Holds After Round1** | Een firing: first holds after round1 geldt wanneer de gekoppelde first is holds after round1. |
+| **DR-112 Second Holds After Round1** | Een firing: second holds after round1 geldt wanneer de gekoppelde second is holds after round1. |
+| **DR-113 First Holds After Round2** | Een firing: first holds after round2 geldt wanneer de gekoppelde first is holds after round2. |
+| **DR-114 Second Holds After Round2** | Een firing: second holds after round2 geldt wanneer de gekoppelde second is holds after round2. |
+| **DR-115 First Holds** | Een firing: first holds geldt wanneer de gekoppelde first is holds. |
+| **DR-116 Second Holds** | Een firing: second holds geldt wanneer de gekoppelde second is holds. |
+| **DR-117 Target Holds** | Een firing: target holds geldt wanneer de gekoppelde target is holds. |
+| **DR-118 Target Property** | Een firing: target property — overgenomen van de gekoppelde target. |
+| **DR-119 First Snap Position** | Een firing: first snap position — overgenomen van de gekoppelde first. |
+| **DR-120 Second Snap Position** | Een firing: second snap position — overgenomen van de gekoppelde second. |
+| **DR-121 Fired in Round1 Unit** | Het veld ‘fired in round1 unit’ van de firing wordt bepaald volgens de volgende prioriteit:<br>1. 1, als al het volgende geldt: de vlag ‘rule enabled’ is gezet; de vlag ‘first is in effect’ is gezet; en ten minste één van het volgende geldt: de second leeg is of de vlag ‘second is in effect’ is gezet;<br>2. in alle andere gevallen 0. |
+| **DR-122 Fired in Round2 Unit** | Het veld ‘fired in round2 unit’ van de firing wordt bepaald volgens de volgende prioriteit:<br>1. 1, als al het volgende geldt: de vlag ‘rule enabled’ is gezet; de vlag ‘first holds after round1’ is gezet; en ten minste één van het volgende geldt: de second leeg is of de vlag ‘second holds after round1’ is gezet;<br>2. in alle andere gevallen 0. |
+| **DR-123 Fired in Round3 Unit** | Het veld ‘fired in round3 unit’ van de firing wordt bepaald volgens de volgende prioriteit:<br>1. 1, als al het volgende geldt: de vlag ‘rule enabled’ is gezet; de vlag ‘first holds after round2’ is gezet; en ten minste één van het volgende geldt: de second leeg is of de vlag ‘second holds after round2’ is gezet;<br>2. in alle andere gevallen 0. |
+| **DR-124 Round One Single Fired Unit** | Het veld ‘round one single fired unit’ van de firing wordt bepaald volgens de volgende prioriteit:<br>1. 1, als al het volgende geldt: de fired in round1 unit 1 is en de second leeg is;<br>2. in alle andere gevallen 0. |
+| **DR-125 Round One Order Key** | Een firing: round one order key wordt berekend als de first sort order maal 10 plus de kind sort order. |
+| **DR-126 Pending Unit** | Het veld ‘pending unit’ van de firing wordt bepaald volgens de volgende prioriteit:<br>1. 1, als al het volgende geldt: de vlag ‘rule enabled’ is gezet; de vlag ‘first holds’ is gezet; ten minste één van het volgende geldt: de second leeg is of de vlag ‘second holds’ is gezet; en de vlag ‘target holds’ niet is gezet;<br>2. in alle andere gevallen 0. |
+| **DR-127 Fired Unit** | Een firing: fired unit is gelijk aan fired in round3 unit. |
+| **DR-128 Round** | Het veld ‘round’ van de firing wordt bepaald volgens de volgende prioriteit:<br>1. 1, als de fired in round1 unit 1 is;<br>2. 2, als de fired in round2 unit 1 is;<br>3. 3, als de fired in round3 unit 1 is;<br>4. in alle andere gevallen 0. |
+| **DR-129 Order Key** | Een firing: order key wordt berekend als de round maal 1000000000000000 plus de first snap position maal 100000000 plus de kind sort order maal 10000000 plus 0 als de second leeg is, in alle andere gevallen de second snap position. |
+| **DR-130 Is Chosen** | Een firing geldt als een chosen als al het volgende geldt: de fired unit 1 is; de vlag ‘target is conclusion’ is gezet; en de order key de target first fired order key is. |
+| **DR-131 Card Text** | Het veld ‘card text’ van de firing wordt bepaald volgens de volgende prioriteit:<br>1. ‘Worked out by the ’, gevolgd door de kind wording, gevolgd door ‘ from “’, gevolgd door de first words, gevolgd door ‘”’, gevolgd door ‘ and “’, gevolgd door de second words, gevolgd door ‘”’ als ten minste één van het volgende geldt: de kind ‘chain’ is of de kind ‘transitive’ is, in alle andere gevallen ‘ and “’, gevolgd door de first property, gevolgd door ‘ has domain ’, gevolgd door de first property domain class, gevolgd door ‘”’ als de kind ‘domain’ is, in alle andere gevallen ‘ and “’, gevolgd door de first property, gevolgd door ‘ has range ’, gevolgd door de first property range class, gevolgd door ‘”’ als de kind ‘range’ is, in alle andere gevallen ‘ and “’, gevolgd door de first property, gevolgd door ‘ is a subproperty of ’, gevolgd door de target property, gevolgd door ‘”’, gevolgd door een punt, als de vlag ‘chosen’ is gezet;<br>2. in alle andere gevallen een lege tekenreeks. ⚠︎ mechanisch <!-- rulespeak:reword --> |
+| **DR-132 Name** | Een firing: name is gelijk aan firing ID. |
+| **DR-133 Rule Enabled** | Een disjoint check: rule enabled geldt wanneer de gekoppelde rule is enabled. |
+| **DR-134 First Holds** | Een disjoint check: first holds geldt wanneer de gekoppelde first is holds. |
+| **DR-135 Second Holds** | Een disjoint check: second holds geldt wanneer de gekoppelde second is holds. |
+| **DR-136 Subject Label** | Een disjoint check: subject label — overgenomen van de gekoppelde first. |
+| **DR-137 Object Label** | Een disjoint check: object label — overgenomen van de gekoppelde first. |
+| **DR-138 Violation Unit** | Het veld ‘violation unit’ van de disjoint check wordt bepaald volgens de volgende prioriteit:<br>1. 1, als al het volgende geldt: de vlag ‘rule enabled’ is gezet; de vlag ‘first holds’ is gezet; en de vlag ‘second holds’ is gezet;<br>2. in alle andere gevallen 0. |
+| **DR-139 Alarm Text** | Het veld ‘alarm text’ van de disjoint check wordt bepaald volgens de volgende prioriteit:<br>1. ‘Contradiction found. ’, gevolgd door de subject label, gevolgd door ‘ is recorded as both parent and spouse of ’, gevolgd door de object label, gevolgd door ‘. Check those facts and the selected disjoint rule.’, als de violation unit 1 is;<br>2. in alle andere gevallen een lege tekenreeks. |
+| **DR-140 Name** | Een disjoint check: name is gelijk aan disjoint check ID. |
+| **DR-141 Name** | Een vocabulary: name is gelijk aan label. |
+| **DR-142 Namespace** | Een vocabulary link: namespace — overgenomen van de gekoppelde vocabulary. |
+| **DR-143 Thing Label** | Een vocabulary link: thing label — overgenomen van de gekoppelde thing. |
+| **DR-144 Property Label** | Een vocabulary link: property label — overgenomen van de gekoppelde property. |
+| **DR-145 Curie** | Een vocabulary link: curie wordt berekend als de vocabulary, gevolgd door ‘:’, gevolgd door de local name. |
+| **DR-146 Term Label** | Het veld ‘term label’ van de vocabulary link wordt bepaald volgens de volgende prioriteit:<br>1. de property label, als de thing leeg is;<br>2. in alle andere gevallen de thing label. |
+| **DR-147 Name** | Een vocabulary link: name wordt berekend als de term label, gevolgd door een spatie, gevolgd door de relation, gevolgd door een spatie, gevolgd door de curie. |
+| **DR-148 Name** | Een scenario: name is gelijk aan label. |
+| **DR-149 Graph Has Facts to Add** | Een scenario: graph has facts to add is waar wanneer de gekoppelde graph heeft een facts to add. |
+| **DR-150 Is Available** | Een scenario geldt als available als ten minste één van het volgende geldt: de fact baseline niet ‘next’ is of de vlag ‘graph has facts to add’ is gezet. |
+| **DR-151 Name** | Een scenario fact change: name is gelijk aan scenario fact change ID. |
+| **DR-152 Name** | Een scenario rule setting: name is gelijk aan scenario rule setting ID. |
+| **DR-153 Name** | Een node layout: name is gelijk aan node layout ID. |
+| **DR-154 Name** | Een layout slot: name is gelijk aan layout slot ID. |
+| **DR-155 Name** | Een page text: name is gelijk aan page text ID. |
+| **DR-156 Name** | Een engine: name is gelijk aan label. |
+| **DR-157 Name** | Een rulebook tool: name is gelijk aan label. |
+| **DR-158 Name** | Een rulebook version: name wordt berekend als ‘v’, gevolgd door de number. |
 
 ## 5 Herleidbaarheid naar het schema
 
@@ -1381,17 +1351,11 @@ dezelfde logica die het regelboek opslaat, geschreven voor een zakelijke lezer._
 | **Statements.CountOfFiringsInRound2** | rollup | `Sum(Firings.FiredInRound2Unit via Target)` |
 | **Statements.HoldsAfterRound2** | formule | `If(Or(IsInEffect, CountOfFiringsInRound2 > 0), True())` |
 | **Statements.CountOfFiringsInRound3** | rollup | `Sum(Firings.FiredInRound3Unit via Target)` |
-| **Statements.HoldsAfterRound3** | formule | `If(Or(IsInEffect, CountOfFiringsInRound3 > 0), True())` |
-| **Statements.CountOfFiringsInRound4** | rollup | `Sum(Firings.FiredInRound4Unit via Target)` |
-| **Statements.HoldsAfterRound4** | formule | `If(Or(IsInEffect, CountOfFiringsInRound4 > 0), True())` |
-| **Statements.CountOfFiringsInRound5** | rollup | `Sum(Firings.FiredInRound5Unit via Target)` |
-| **Statements.HoldsAfterRound5** | formule | `If(Or(IsInEffect, CountOfFiringsInRound5 > 0), True())` |
-| **Statements.CountOfFiringsInRound6** | rollup | `Sum(Firings.FiredInRound6Unit via Target)` |
-| **Statements.Holds** | formule | `If(Or(IsInEffect, CountOfFiringsInRound6 > 0), True())` |
+| **Statements.Holds** | formule | `If(Or(IsInEffect, CountOfFiringsInRound3 > 0), True())` |
 | **Statements.IsConclusion** | formule | `If(And(Holds, Not(IsInEffect)), True())` |
 | **Statements.HoldsUnit** | formule | `If(Holds, 1, 0)` |
 | **Statements.ConclusionUnit** | formule | `If(IsConclusion, 1, 0)` |
-| **Statements.ConcludedRound** | formule | `If(IsInEffect, 0, If(HoldsAfterRound1, 1, If(HoldsAfterRound2, 2, If(HoldsAfterRound3, 3, If(HoldsAfterRound4, 4, If(HoldsAfterRound5, 5, If(Holds, 6, 0)))))))` |
+| **Statements.ConcludedRound** | formule | `If(IsInEffect, 0, If(HoldsAfterRound1, 1, If(HoldsAfterRound2, 2, If(Holds, 3, 0))))` |
 | **Statements.AncestorUnit** | formule | `If(And(Holds, Property = "isAncestorOf"), 1, 0)` |
 | **Statements.ParentUnit** | formule | `If(And(Holds, Property = "isParentOf"), 1, 0)` |
 | **Statements.GrandparentUnit** | formule | `If(And(Holds, Property = "isGrandparentOf"), 1, 0)` |
@@ -1431,12 +1395,6 @@ dezelfde logica die het regelboek opslaat, geschreven voor een zakelijke lezer._
 | **Firings.SecondHoldsAfterRound1** | opzoekwaarde | `Lookup(Statements.HoldsAfterRound1 via Second)` |
 | **Firings.FirstHoldsAfterRound2** | opzoekwaarde | `Lookup(Statements.HoldsAfterRound2 via First)` |
 | **Firings.SecondHoldsAfterRound2** | opzoekwaarde | `Lookup(Statements.HoldsAfterRound2 via Second)` |
-| **Firings.FirstHoldsAfterRound3** | opzoekwaarde | `Lookup(Statements.HoldsAfterRound3 via First)` |
-| **Firings.SecondHoldsAfterRound3** | opzoekwaarde | `Lookup(Statements.HoldsAfterRound3 via Second)` |
-| **Firings.FirstHoldsAfterRound4** | opzoekwaarde | `Lookup(Statements.HoldsAfterRound4 via First)` |
-| **Firings.SecondHoldsAfterRound4** | opzoekwaarde | `Lookup(Statements.HoldsAfterRound4 via Second)` |
-| **Firings.FirstHoldsAfterRound5** | opzoekwaarde | `Lookup(Statements.HoldsAfterRound5 via First)` |
-| **Firings.SecondHoldsAfterRound5** | opzoekwaarde | `Lookup(Statements.HoldsAfterRound5 via Second)` |
 | **Firings.FirstHolds** | opzoekwaarde | `Lookup(Statements.Holds via First)` |
 | **Firings.SecondHolds** | opzoekwaarde | `Lookup(Statements.Holds via Second)` |
 | **Firings.TargetHolds** | opzoekwaarde | `Lookup(Statements.Holds via Target)` |
@@ -1446,14 +1404,11 @@ dezelfde logica die het regelboek opslaat, geschreven voor een zakelijke lezer._
 | **Firings.FiredInRound1Unit** | formule | `If(And(RuleEnabled, FirstIsInEffect, Or(Second = "", SecondIsInEffect)), 1, 0)` |
 | **Firings.FiredInRound2Unit** | formule | `If(And(RuleEnabled, FirstHoldsAfterRound1, Or(Second = "", SecondHoldsAfterRound1)), 1, 0)` |
 | **Firings.FiredInRound3Unit** | formule | `If(And(RuleEnabled, FirstHoldsAfterRound2, Or(Second = "", SecondHoldsAfterRound2)), 1, 0)` |
-| **Firings.FiredInRound4Unit** | formule | `If(And(RuleEnabled, FirstHoldsAfterRound3, Or(Second = "", SecondHoldsAfterRound3)), 1, 0)` |
-| **Firings.FiredInRound5Unit** | formule | `If(And(RuleEnabled, FirstHoldsAfterRound4, Or(Second = "", SecondHoldsAfterRound4)), 1, 0)` |
-| **Firings.FiredInRound6Unit** | formule | `If(And(RuleEnabled, FirstHoldsAfterRound5, Or(Second = "", SecondHoldsAfterRound5)), 1, 0)` |
 | **Firings.RoundOneSingleFiredUnit** | formule | `If(And(FiredInRound1Unit = 1, Second = ""), 1, 0)` |
 | **Firings.RoundOneOrderKey** | formule | `FirstSortOrder * 10 + KindSortOrder` |
 | **Firings.PendingUnit** | formule | `If(And(RuleEnabled, FirstHolds, Or(Second = "", SecondHolds), Not(TargetHolds)), 1, 0)` |
-| **Firings.FiredUnit** | formule | `FiredInRound6Unit` |
-| **Firings.Round** | formule | `If(FiredInRound1Unit = 1, 1, If(FiredInRound2Unit = 1, 2, If(FiredInRound3Unit = 1, 3, If(FiredInRound4Unit = 1, 4, If(FiredInRound5Unit = 1, 5, If(FiredInRound6Unit = 1, 6, 0))))))` |
+| **Firings.FiredUnit** | formule | `FiredInRound3Unit` |
+| **Firings.Round** | formule | `If(FiredInRound1Unit = 1, 1, If(FiredInRound2Unit = 1, 2, If(FiredInRound3Unit = 1, 3, 0)))` |
 | **Firings.OrderKey** | formule | `Round * 1000000000000000 + FirstSnapPosition * 100000000 + KindSortOrder * 10000000 + If(Second = "", 0, SecondSnapPosition)` |
 | **Firings.IsChosen** | formule | `And(FiredUnit = 1, TargetIsConclusion, OrderKey = TargetFirstFiredOrderKey)` |
 | **Firings.CardText** | formule | `If(IsChosen, Concat("Worked out by the ", KindWording, " from “", FirstWords, "”", If(Or(Kind = "chain", Kind = "transitive"), Concat(" and “", SecondWords, "”"), If(Kind = "domain", Concat(" and “", FirstProperty, " has domain ", FirstPropertyDomainClass, "”"), If(Kind = "range", Concat(" and “", FirstProperty, " has range ", FirstPropertyRangeClass, "”"), If(Kind = "subproperty", Concat(" and “", FirstProperty, " is a subproperty of ", TargetProperty, "”"), "")))), "."), "")` |

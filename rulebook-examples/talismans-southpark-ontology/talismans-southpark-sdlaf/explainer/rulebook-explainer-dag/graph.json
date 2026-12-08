@@ -474,7 +474,7 @@
         "datatype": "integer",
         "type": "aggregation",
         "nullable": false,
-        "Description": "Ancestors the Transitive rule concludes and six rounds did not reach (a line of more than 64 links).",
+        "Description": "Ancestors the Transitive rule concludes and three rounds did not reach (a line of more than 8 links).",
         "formula": "=COUNTIFS(Ancestries!{{Reasoning}}, Reasoning!{{ReasoningId}}, Ancestries!{{IsPending}}, TRUE())"
       },
       {
@@ -2060,7 +2060,7 @@
     ]
   },
   "Ancestries": {
-    "Description": "Her fact isAncestorOf, which this rebuild added: one candidate row for every ordered pair of individuals (a formula cannot add a row). The pair holds when somebody stated it (IsStated), when the Subproperty rule is on and the first is known to be the second's parent, or when the Transitive rule joins two ancestries that meet (AncestryPaths). The Transitive rule is applied in six rounds, each doubling the reach, and Reasoning.IsComplete says whether a seventh would add anything. A closure field would say the same in one line, but its edges would have to be the parenthoods that hold, which is computed, and a workbook cannot close over a computed column.",
+    "Description": "Her fact isAncestorOf, which this rebuild added: one candidate row for every ordered pair of individuals (a formula cannot add a row). The pair holds when somebody stated it (IsStated), when the Subproperty rule is on and the first is known to be the second's parent, or when the Transitive rule joins two ancestries that meet (AncestryPaths). The Transitive rule is applied in three rounds, each doubling the reach, and Reasoning.IsComplete says whether a fourth would add anything. A closure field would say the same in one line, but its edges would have to be the parenthoods that hold, which is computed, and a workbook cannot close over a computed column.",
     "schema": [
       {
         "name": "AncestryId",
@@ -2220,60 +2220,12 @@
         "formula": "=IF(OR({{HoldsAfterRound2}}, {{CountOfPathsInRound3}} > 0), TRUE())"
       },
       {
-        "name": "CountOfPathsInRound4",
-        "datatype": "integer",
-        "type": "aggregation",
-        "nullable": false,
-        "Description": "Paths that conclude this ancestry in the fourth round.",
-        "formula": "=SUMIFS(AncestryPaths!{{FiresInRound4Unit}}, AncestryPaths!{{Whole}}, Ancestries!{{AncestryId}})"
-      },
-      {
-        "name": "HoldsAfterRound4",
-        "datatype": "boolean",
-        "type": "calculated",
-        "nullable": true,
-        "Description": "TRUE when the ancestry holds by the end of the fourth round: every line of up to 16 links. TRUE or not known, never FALSE.",
-        "formula": "=IF(OR({{HoldsAfterRound3}}, {{CountOfPathsInRound4}} > 0), TRUE())"
-      },
-      {
-        "name": "CountOfPathsInRound5",
-        "datatype": "integer",
-        "type": "aggregation",
-        "nullable": false,
-        "Description": "Paths that conclude this ancestry in the fifth round.",
-        "formula": "=SUMIFS(AncestryPaths!{{FiresInRound5Unit}}, AncestryPaths!{{Whole}}, Ancestries!{{AncestryId}})"
-      },
-      {
-        "name": "HoldsAfterRound5",
-        "datatype": "boolean",
-        "type": "calculated",
-        "nullable": true,
-        "Description": "TRUE when the ancestry holds by the end of the fifth round: every line of up to 32 links. TRUE or not known, never FALSE.",
-        "formula": "=IF(OR({{HoldsAfterRound4}}, {{CountOfPathsInRound5}} > 0), TRUE())"
-      },
-      {
-        "name": "CountOfPathsInRound6",
-        "datatype": "integer",
-        "type": "aggregation",
-        "nullable": false,
-        "Description": "Paths that conclude this ancestry in the sixth round.",
-        "formula": "=SUMIFS(AncestryPaths!{{FiresInRound6Unit}}, AncestryPaths!{{Whole}}, Ancestries!{{AncestryId}})"
-      },
-      {
-        "name": "HoldsAfterRound6",
-        "datatype": "boolean",
-        "type": "calculated",
-        "nullable": true,
-        "Description": "TRUE when the ancestry holds by the end of the sixth round: every line of up to 64 links. TRUE or not known, never FALSE.",
-        "formula": "=IF(OR({{HoldsAfterRound5}}, {{CountOfPathsInRound6}} > 0), TRUE())"
-      },
-      {
         "name": "Holds",
         "datatype": "boolean",
         "type": "calculated",
         "nullable": true,
         "Description": "Her fact isAncestorOf: TRUE when stated, or concluded by the Subproperty or the Transitive rule. TRUE or not known, never FALSE.",
-        "formula": "=IF({{HoldsAfterRound6}}, TRUE())"
+        "formula": "=IF({{HoldsAfterRound3}}, TRUE())"
       },
       {
         "name": "IsConcluded",
@@ -2312,7 +2264,7 @@
         "datatype": "boolean",
         "type": "calculated",
         "nullable": false,
-        "Description": "True when the Transitive rule concludes this ancestry and six rounds did not reach it.",
+        "Description": "True when the Transitive rule concludes this ancestry and three rounds did not reach it.",
         "formula": "={{CountOfPendingPaths}} > 0"
       }
     ],
@@ -2656,7 +2608,7 @@
     ]
   },
   "AncestryPaths": {
-    "Description": "Her Transitive rule (an ancestor of an ancestor is an ancestor), as rows: two ancestries that meet in the middle are a candidate for the ancestry they make up. Each round reads what held after the round before, so the reach doubles: two links, four, eight, up to 64 after the sixth. A path whose halves hold while its whole does not is pending, and Reasoning counts those.",
+    "Description": "Her Transitive rule (an ancestor of an ancestor is an ancestor), as rows: two ancestries that meet in the middle are a candidate for the ancestry they make up. Each round reads what held after the round before, so the reach doubles: two links after the first, four after the second, up to 8 after the third. A path whose halves hold while its whole does not is pending, and Reasoning counts those.",
     "schema": [
       {
         "name": "AncestryPathId",
@@ -2793,54 +2745,6 @@
         "formula": "=INDEX(Ancestries!{{HoldsAfterRound2}}, MATCH({{Lower}}, Ancestries!{{AncestryId}}, 0))"
       },
       {
-        "name": "UpperHoldsAfterRound3",
-        "datatype": "boolean",
-        "type": "lookup",
-        "nullable": true,
-        "Description": "Whether the upper ancestry holds after the third round.",
-        "formula": "=INDEX(Ancestries!{{HoldsAfterRound3}}, MATCH({{Upper}}, Ancestries!{{AncestryId}}, 0))"
-      },
-      {
-        "name": "LowerHoldsAfterRound3",
-        "datatype": "boolean",
-        "type": "lookup",
-        "nullable": true,
-        "Description": "Whether the lower ancestry holds after the third round.",
-        "formula": "=INDEX(Ancestries!{{HoldsAfterRound3}}, MATCH({{Lower}}, Ancestries!{{AncestryId}}, 0))"
-      },
-      {
-        "name": "UpperHoldsAfterRound4",
-        "datatype": "boolean",
-        "type": "lookup",
-        "nullable": true,
-        "Description": "Whether the upper ancestry holds after the fourth round.",
-        "formula": "=INDEX(Ancestries!{{HoldsAfterRound4}}, MATCH({{Upper}}, Ancestries!{{AncestryId}}, 0))"
-      },
-      {
-        "name": "LowerHoldsAfterRound4",
-        "datatype": "boolean",
-        "type": "lookup",
-        "nullable": true,
-        "Description": "Whether the lower ancestry holds after the fourth round.",
-        "formula": "=INDEX(Ancestries!{{HoldsAfterRound4}}, MATCH({{Lower}}, Ancestries!{{AncestryId}}, 0))"
-      },
-      {
-        "name": "UpperHoldsAfterRound5",
-        "datatype": "boolean",
-        "type": "lookup",
-        "nullable": true,
-        "Description": "Whether the upper ancestry holds after the fifth round.",
-        "formula": "=INDEX(Ancestries!{{HoldsAfterRound5}}, MATCH({{Upper}}, Ancestries!{{AncestryId}}, 0))"
-      },
-      {
-        "name": "LowerHoldsAfterRound5",
-        "datatype": "boolean",
-        "type": "lookup",
-        "nullable": true,
-        "Description": "Whether the lower ancestry holds after the fifth round.",
-        "formula": "=INDEX(Ancestries!{{HoldsAfterRound5}}, MATCH({{Lower}}, Ancestries!{{AncestryId}}, 0))"
-      },
-      {
         "name": "UpperHolds",
         "datatype": "boolean",
         "type": "lookup",
@@ -2889,35 +2793,11 @@
         "formula": "=IF(AND({{TransitiveIsOn}}, {{UpperHoldsAfterRound2}}, {{LowerHoldsAfterRound2}}), 1, 0)"
       },
       {
-        "name": "FiresInRound4Unit",
-        "datatype": "integer",
-        "type": "calculated",
-        "nullable": false,
-        "Description": "1 when the Transitive rule is on and both halves hold going into the fourth round.",
-        "formula": "=IF(AND({{TransitiveIsOn}}, {{UpperHoldsAfterRound3}}, {{LowerHoldsAfterRound3}}), 1, 0)"
-      },
-      {
-        "name": "FiresInRound5Unit",
-        "datatype": "integer",
-        "type": "calculated",
-        "nullable": false,
-        "Description": "1 when the Transitive rule is on and both halves hold going into the fifth round.",
-        "formula": "=IF(AND({{TransitiveIsOn}}, {{UpperHoldsAfterRound4}}, {{LowerHoldsAfterRound4}}), 1, 0)"
-      },
-      {
-        "name": "FiresInRound6Unit",
-        "datatype": "integer",
-        "type": "calculated",
-        "nullable": false,
-        "Description": "1 when the Transitive rule is on and both halves hold going into the sixth round.",
-        "formula": "=IF(AND({{TransitiveIsOn}}, {{UpperHoldsAfterRound5}}, {{LowerHoldsAfterRound5}}), 1, 0)"
-      },
-      {
         "name": "PendingUnit",
         "datatype": "integer",
         "type": "calculated",
         "nullable": false,
-        "Description": "1 when the Transitive rule is on and both halves hold, and the whole does not: six rounds were not enough to reach it.",
+        "Description": "1 when the Transitive rule is on and both halves hold, and the whole does not: three rounds were not enough to reach it.",
         "formula": "=IF(AND({{TransitiveIsOn}}, {{UpperHolds}}, {{LowerHolds}}, NOT({{WholeHolds}})), 1, 0)"
       }
     ],

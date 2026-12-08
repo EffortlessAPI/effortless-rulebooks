@@ -8258,7 +8258,7 @@ talismans-south-park-ontology-explainer:south-park a talismans-south-park-ontolo
     talismans-south-park-ontology-explainer:builtInSourceText "Stated as a teaching example on this page." ;
     talismans-south-park-ontology-explainer:userSourceText "Stated by you on this page." ;
     talismans-south-park-ontology-explainer:noConclusionsText "These facts and selected rules add no further conclusions. Try another fact or rule." ;
-    talismans-south-park-ontology-explainer:rounds 6 .
+    talismans-south-park-ontology-explainer:rounds 3 .
 
 # === Individuals: LayoutSlots ===
 

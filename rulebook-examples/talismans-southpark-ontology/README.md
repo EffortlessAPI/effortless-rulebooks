@@ -132,7 +132,7 @@ rows come from. Whether a candidate holds is a formula over them.
 
 **Every rule is applied to everything known, in rounds**, the way her page's own reasoner loops until nothing is new.
 A rulebook's fields form a DAG, so the loop is unrolled: `HoldsAfterRound1` is the stated facts plus whatever one rule
-application concludes from them, `HoldsAfterRound2` reads round 1, and so on to round 6. There is no order among the
+application concludes from them, `HoldsAfterRound2` reads round 1, and so on to round 3. There is no order among the
 kinds of rule: an inverse of a symmetric property, a chain over a chained property and a subproperty of a subproperty
 all work, because each round applies all of them.
 
@@ -140,9 +140,10 @@ all work, because each round applies all of them.
 and whose conclusion does not, and `Graphs.IsComplete` is true when there is none. At that point the facts that hold
 are closed under every rule that is switched on: they are the least fixpoint, which for these axioms is the set of
 class and property assertions about named individuals that OWL entails, with the one exception set out below (no
-conclusion links a thing to itself). When six rounds are not enough the page says how many
+conclusion links a thing to itself). When three rounds are not enough the page says how many
 facts are still to come; it never shows a list as finished that is not. (`python3 tools/set-rounds.py 8` writes more
-rounds. A two-premise rule doubles its reach each round, so a transitive property reaches 32 links by round 6.)
+rounds. A two-premise rule doubles its reach each round, so a transitive property reaches 4 links by round 3. Three
+since 2026-12-08: her five rules never conclude anything after the second.)
 
 The formulas are compiled three ways, and the app can switch between them: Postgres views, a generated TypeScript
 library, and generated OWL with SHACL rules. **That third engine is not the file above.** It encodes the rulebook's
@@ -635,8 +636,8 @@ Park: whether a fact is listed, stated or in effect, a rule switched on, a contr
 found. [`testing/app/open-world.test.mjs`](testing/app/open-world.test.mjs) holds it on
 every engine.
 
-Every rule is applied to everything known, six times over, the way her reasoner loops, and
-`Graphs.IsComplete` counts what a seventh round would add (see [How it reasons](#how-it-reasons)).
+Every rule is applied to everything known, three times over, the way her reasoner loops, and
+`Graphs.IsComplete` counts what a fourth round would add (see [How it reasons](#how-it-reasons)).
 The conclusions are ordered the way her reasoner finds them: a conclusion whose premises are all
 stated facts first, then those that needed a concluded fact (`Firings.Round`, `OrderKey`). Her five
 rules never conclude anything after the second round, so her cards come in her order exactly.

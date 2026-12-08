@@ -10,7 +10,7 @@
 -- Graphs: The explainer page as one graph: its wording variables and its totals.
 -- ----------------------------------------------------------------------------
 INSERT INTO graphs (graph_id, label, literal_quote, literal_type_marker, built_in_source_text, user_source_text, no_conclusions_text, rounds)
-VALUES ('south-park', 'South Park', '"', '^^', 'Stated as a teaching example on this page.', 'Stated by you on this page.', 'These facts and selected rules add no further conclusions. Try another fact or rule.', 6) ON CONFLICT (graph_id) DO UPDATE SET label = EXCLUDED.label, literal_quote = EXCLUDED.literal_quote, literal_type_marker = EXCLUDED.literal_type_marker, built_in_source_text = EXCLUDED.built_in_source_text, user_source_text = EXCLUDED.user_source_text, no_conclusions_text = EXCLUDED.no_conclusions_text, rounds = EXCLUDED.rounds;
+VALUES ('south-park', 'South Park', '"', '^^', 'Stated as a teaching example on this page.', 'Stated by you on this page.', 'These facts and selected rules add no further conclusions. Try another fact or rule.', 3) ON CONFLICT (graph_id) DO UPDATE SET label = EXCLUDED.label, literal_quote = EXCLUDED.literal_quote, literal_type_marker = EXCLUDED.literal_type_marker, built_in_source_text = EXCLUDED.built_in_source_text, user_source_text = EXCLUDED.user_source_text, no_conclusions_text = EXCLUDED.no_conclusions_text, rounds = EXCLUDED.rounds;
 
 -- ----------------------------------------------------------------------------
 -- Rules: The rule switches: the five of her page, and the two this rebuild added (IsAddition).

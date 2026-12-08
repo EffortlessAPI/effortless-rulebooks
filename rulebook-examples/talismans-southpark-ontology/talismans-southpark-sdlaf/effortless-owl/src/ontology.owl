@@ -24,12 +24,12 @@ erb:key a owl:DatatypeProperty ;
 # === Class: Ancestries ===
 south-park-ontology-in-sdlaf:Ancestries a owl:Class ;
     rdfs:label "Ancestries" ;
-    rdfs:comment "Her fact isAncestorOf, which this rebuild added: one candidate row for every ordered pair of individuals (a formula cannot add a row). The pair holds when somebody stated it (IsStated), when the Subproperty rule is on and the first is known to be the second's parent, or when the Transitive rule joins two ancestries that meet (AncestryPaths). The Transitive rule is applied in six rounds, each doubling the reach, and Reasoning.IsComplete says whether a seventh would add anything. A closure field would say the same in one line, but its edges would have to be the parenthoods that hold, which is computed, and a workbook cannot close over a computed column." .
+    rdfs:comment "Her fact isAncestorOf, which this rebuild added: one candidate row for every ordered pair of individuals (a formula cannot add a row). The pair holds when somebody stated it (IsStated), when the Subproperty rule is on and the first is known to be the second's parent, or when the Transitive rule joins two ancestries that meet (AncestryPaths). The Transitive rule is applied in three rounds, each doubling the reach, and Reasoning.IsComplete says whether a fourth would add anything. A closure field would say the same in one line, but its edges would have to be the parenthoods that hold, which is computed, and a workbook cannot close over a computed column." .
 
 # === Class: AncestryPaths ===
 south-park-ontology-in-sdlaf:AncestryPaths a owl:Class ;
     rdfs:label "AncestryPaths" ;
-    rdfs:comment "Her Transitive rule (an ancestor of an ancestor is an ancestor), as rows: two ancestries that meet in the middle are a candidate for the ancestry they make up. Each round reads what held after the round before, so the reach doubles: two links, four, eight, up to 64 after the sixth. A path whose halves hold while its whole does not is pending, and Reasoning counts those." .
+    rdfs:comment "Her Transitive rule (an ancestor of an ancestor is an ancestor), as rows: two ancestries that meet in the middle are a candidate for the ancestry they make up. Each round reads what held after the round before, so the reach doubles: two links after the first, four after the second, up to 8 after the third. A path whose halves hold while its whole does not is pending, and Reasoning counts those." .
 
 # === Class: ERBFields ===
 south-park-ontology-in-sdlaf:ERBFields a owl:Class ;
@@ -348,29 +348,11 @@ south-park-ontology-in-sdlaf:countOfPathsInRound3 a owl:DatatypeProperty ;
     rdfs:label "CountOfPathsInRound3" ;
     rdfs:comment "Paths that conclude this ancestry in the third round." .
 
-south-park-ontology-in-sdlaf:countOfPathsInRound4 a owl:DatatypeProperty ;
-    rdfs:domain south-park-ontology-in-sdlaf:Ancestries ;
-    rdfs:range xsd:integer ;
-    rdfs:label "CountOfPathsInRound4" ;
-    rdfs:comment "Paths that conclude this ancestry in the fourth round." .
-
-south-park-ontology-in-sdlaf:countOfPathsInRound5 a owl:DatatypeProperty ;
-    rdfs:domain south-park-ontology-in-sdlaf:Ancestries ;
-    rdfs:range xsd:integer ;
-    rdfs:label "CountOfPathsInRound5" ;
-    rdfs:comment "Paths that conclude this ancestry in the fifth round." .
-
-south-park-ontology-in-sdlaf:countOfPathsInRound6 a owl:DatatypeProperty ;
-    rdfs:domain south-park-ontology-in-sdlaf:Ancestries ;
-    rdfs:range xsd:integer ;
-    rdfs:label "CountOfPathsInRound6" ;
-    rdfs:comment "Paths that conclude this ancestry in the sixth round." .
-
 south-park-ontology-in-sdlaf:countOfPendingAncestries a owl:DatatypeProperty ;
     rdfs:domain south-park-ontology-in-sdlaf:Reasoning ;
     rdfs:range xsd:integer ;
     rdfs:label "CountOfPendingAncestries" ;
-    rdfs:comment "Ancestors the Transitive rule concludes and six rounds did not reach (a line of more than 64 links)." .
+    rdfs:comment "Ancestors the Transitive rule concludes and three rounds did not reach (a line of more than 8 links)." .
 
 south-park-ontology-in-sdlaf:countOfPendingPaths a owl:DatatypeProperty ;
     rdfs:domain south-park-ontology-in-sdlaf:Ancestries ;
@@ -632,24 +614,6 @@ south-park-ontology-in-sdlaf:firesInRound3Unit a owl:DatatypeProperty ;
     rdfs:label "FiresInRound3Unit" ;
     rdfs:comment "1 when the Transitive rule is on and both halves hold going into the third round." .
 
-south-park-ontology-in-sdlaf:firesInRound4Unit a owl:DatatypeProperty ;
-    rdfs:domain south-park-ontology-in-sdlaf:AncestryPaths ;
-    rdfs:range xsd:integer ;
-    rdfs:label "FiresInRound4Unit" ;
-    rdfs:comment "1 when the Transitive rule is on and both halves hold going into the fourth round." .
-
-south-park-ontology-in-sdlaf:firesInRound5Unit a owl:DatatypeProperty ;
-    rdfs:domain south-park-ontology-in-sdlaf:AncestryPaths ;
-    rdfs:range xsd:integer ;
-    rdfs:label "FiresInRound5Unit" ;
-    rdfs:comment "1 when the Transitive rule is on and both halves hold going into the fifth round." .
-
-south-park-ontology-in-sdlaf:firesInRound6Unit a owl:DatatypeProperty ;
-    rdfs:domain south-park-ontology-in-sdlaf:AncestryPaths ;
-    rdfs:range xsd:integer ;
-    rdfs:label "FiresInRound6Unit" ;
-    rdfs:comment "1 when the Transitive rule is on and both halves hold going into the sixth round." .
-
 south-park-ontology-in-sdlaf:firstHoldingPath a owl:DatatypeProperty ;
     rdfs:domain south-park-ontology-in-sdlaf:Grandparenthoods ;
     rdfs:range xsd:integer ;
@@ -826,24 +790,6 @@ south-park-ontology-in-sdlaf:holdsAfterRound3 a owl:DatatypeProperty ;
     rdfs:label "HoldsAfterRound3" ;
     rdfs:comment "TRUE when the ancestry holds by the end of the third round: every line of up to 8 links. TRUE or not known, never FALSE." .
 
-south-park-ontology-in-sdlaf:holdsAfterRound4 a owl:DatatypeProperty ;
-    rdfs:domain south-park-ontology-in-sdlaf:Ancestries ;
-    rdfs:range xsd:boolean ;
-    rdfs:label "HoldsAfterRound4" ;
-    rdfs:comment "TRUE when the ancestry holds by the end of the fourth round: every line of up to 16 links. TRUE or not known, never FALSE." .
-
-south-park-ontology-in-sdlaf:holdsAfterRound5 a owl:DatatypeProperty ;
-    rdfs:domain south-park-ontology-in-sdlaf:Ancestries ;
-    rdfs:range xsd:boolean ;
-    rdfs:label "HoldsAfterRound5" ;
-    rdfs:comment "TRUE when the ancestry holds by the end of the fifth round: every line of up to 32 links. TRUE or not known, never FALSE." .
-
-south-park-ontology-in-sdlaf:holdsAfterRound6 a owl:DatatypeProperty ;
-    rdfs:domain south-park-ontology-in-sdlaf:Ancestries ;
-    rdfs:range xsd:boolean ;
-    rdfs:label "HoldsAfterRound6" ;
-    rdfs:comment "TRUE when the ancestry holds by the end of the sixth round: every line of up to 64 links. TRUE or not known, never FALSE." .
-
 south-park-ontology-in-sdlaf:holdsDirectly a owl:DatatypeProperty ;
     rdfs:domain south-park-ontology-in-sdlaf:Ancestries ;
     rdfs:range xsd:boolean ;
@@ -1014,7 +960,7 @@ south-park-ontology-in-sdlaf:isPending a owl:DatatypeProperty ;
     rdfs:domain south-park-ontology-in-sdlaf:Ancestries ;
     rdfs:range xsd:boolean ;
     rdfs:label "IsPending" ;
-    rdfs:comment "True when the Transitive rule concludes this ancestry and six rounds did not reach it." .
+    rdfs:comment "True when the Transitive rule concludes this ancestry and three rounds did not reach it." .
 
 south-park-ontology-in-sdlaf:isPerson a owl:DatatypeProperty ;
     rdfs:domain south-park-ontology-in-sdlaf:Individuals ;
@@ -1189,24 +1135,6 @@ south-park-ontology-in-sdlaf:lowerHoldsAfterRound2 a owl:DatatypeProperty ;
     rdfs:range xsd:boolean ;
     rdfs:label "LowerHoldsAfterRound2" ;
     rdfs:comment "Whether the lower ancestry holds after the second round." .
-
-south-park-ontology-in-sdlaf:lowerHoldsAfterRound3 a owl:DatatypeProperty ;
-    rdfs:domain south-park-ontology-in-sdlaf:AncestryPaths ;
-    rdfs:range xsd:boolean ;
-    rdfs:label "LowerHoldsAfterRound3" ;
-    rdfs:comment "Whether the lower ancestry holds after the third round." .
-
-south-park-ontology-in-sdlaf:lowerHoldsAfterRound4 a owl:DatatypeProperty ;
-    rdfs:domain south-park-ontology-in-sdlaf:AncestryPaths ;
-    rdfs:range xsd:boolean ;
-    rdfs:label "LowerHoldsAfterRound4" ;
-    rdfs:comment "Whether the lower ancestry holds after the fourth round." .
-
-south-park-ontology-in-sdlaf:lowerHoldsAfterRound5 a owl:DatatypeProperty ;
-    rdfs:domain south-park-ontology-in-sdlaf:AncestryPaths ;
-    rdfs:range xsd:boolean ;
-    rdfs:label "LowerHoldsAfterRound5" ;
-    rdfs:comment "Whether the lower ancestry holds after the fifth round." .
 
 south-park-ontology-in-sdlaf:lowerHoldsDirectly a owl:DatatypeProperty ;
     rdfs:domain south-park-ontology-in-sdlaf:AncestryPaths ;
@@ -1450,7 +1378,7 @@ south-park-ontology-in-sdlaf:pendingUnit a owl:DatatypeProperty ;
     rdfs:domain south-park-ontology-in-sdlaf:AncestryPaths ;
     rdfs:range xsd:integer ;
     rdfs:label "PendingUnit" ;
-    rdfs:comment "1 when the Transitive rule is on and both halves hold, and the whole does not: six rounds were not enough to reach it." .
+    rdfs:comment "1 when the Transitive rule is on and both halves hold, and the whole does not: three rounds were not enough to reach it." .
 
 south-park-ontology-in-sdlaf:portrait a owl:ObjectProperty ;
     rdfs:domain south-park-ontology-in-sdlaf:Individuals ;
@@ -1797,24 +1725,6 @@ south-park-ontology-in-sdlaf:upperHoldsAfterRound2 a owl:DatatypeProperty ;
     rdfs:range xsd:boolean ;
     rdfs:label "UpperHoldsAfterRound2" ;
     rdfs:comment "Whether the upper ancestry holds after the second round." .
-
-south-park-ontology-in-sdlaf:upperHoldsAfterRound3 a owl:DatatypeProperty ;
-    rdfs:domain south-park-ontology-in-sdlaf:AncestryPaths ;
-    rdfs:range xsd:boolean ;
-    rdfs:label "UpperHoldsAfterRound3" ;
-    rdfs:comment "Whether the upper ancestry holds after the third round." .
-
-south-park-ontology-in-sdlaf:upperHoldsAfterRound4 a owl:DatatypeProperty ;
-    rdfs:domain south-park-ontology-in-sdlaf:AncestryPaths ;
-    rdfs:range xsd:boolean ;
-    rdfs:label "UpperHoldsAfterRound4" ;
-    rdfs:comment "Whether the upper ancestry holds after the fourth round." .
-
-south-park-ontology-in-sdlaf:upperHoldsAfterRound5 a owl:DatatypeProperty ;
-    rdfs:domain south-park-ontology-in-sdlaf:AncestryPaths ;
-    rdfs:range xsd:boolean ;
-    rdfs:label "UpperHoldsAfterRound5" ;
-    rdfs:comment "Whether the upper ancestry holds after the fifth round." .
 
 south-park-ontology-in-sdlaf:upperHoldsDirectly a owl:DatatypeProperty ;
     rdfs:domain south-park-ontology-in-sdlaf:AncestryPaths ;

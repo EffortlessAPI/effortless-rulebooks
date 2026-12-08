@@ -214,7 +214,7 @@ COMMENT ON COLUMN grandparenthoods.lower_link IS 'The parenthood nearer the gran
 COMMENT ON COLUMN grandparenthoods.path_number IS 'A number of its own for each candidate, to tell two paths between the same two people apart.';
 
 -- ----------------------------------------------------------------------------
--- Ancestries: Her fact isAncestorOf, which this rebuild added: one candidate row for every ordered pair of individuals (a formula cannot add a row). The pair holds when somebody stated it (IsStated), when the Subproperty rule is on and the first is known to be the second's parent, or when the Transitive rule joins two ancestries that meet (AncestryPaths). The Transitive rule is applied in six rounds, each doubling the reach, and Reasoning.IsComplete says whether a seventh would add anything. A closure field would say the same in one line, but its edges would have to be the parenthoods that hold, which is computed, and a workbook cannot close over a computed column.
+-- Ancestries: Her fact isAncestorOf, which this rebuild added: one candidate row for every ordered pair of individuals (a formula cannot add a row). The pair holds when somebody stated it (IsStated), when the Subproperty rule is on and the first is known to be the second's parent, or when the Transitive rule joins two ancestries that meet (AncestryPaths). The Transitive rule is applied in three rounds, each doubling the reach, and Reasoning.IsComplete says whether a fourth would add anything. A closure field would say the same in one line, but its edges would have to be the parenthoods that hold, which is computed, and a workbook cannot close over a computed column.
 -- ----------------------------------------------------------------------------
 CREATE TABLE ancestries (
   ancestry_id                         TEXT                 PRIMARY KEY,         -- Key of the candidate: her fact's own key, ancestor|isAncestorOf|descendant.
@@ -224,7 +224,7 @@ CREATE TABLE ancestries (
   pair_number                         INTEGER             ,                     -- A number of its own for each candidate.
   is_stated                           BOOLEAN                                   -- Her fact isAncestorOf, stated outright. Nobody has to state one: the Subproperty and Transitive rules conclude them.
 );
-COMMENT ON TABLE ancestries IS 'Her fact isAncestorOf, which this rebuild added: one candidate row for every ordered pair of individuals (a formula cannot add a row). The pair holds when somebody stated it (IsStated), when the Subproperty rule is on and the first is known to be the second''s parent, or when the Transitive rule joins two ancestries that meet (AncestryPaths). The Transitive rule is applied in six rounds, each doubling the reach, and Reasoning.IsComplete says whether a seventh would add anything. A closure field would say the same in one line, but its edges would have to be the parenthoods that hold, which is computed, and a workbook cannot close over a computed column.';
+COMMENT ON TABLE ancestries IS 'Her fact isAncestorOf, which this rebuild added: one candidate row for every ordered pair of individuals (a formula cannot add a row). The pair holds when somebody stated it (IsStated), when the Subproperty rule is on and the first is known to be the second''s parent, or when the Transitive rule joins two ancestries that meet (AncestryPaths). The Transitive rule is applied in three rounds, each doubling the reach, and Reasoning.IsComplete says whether a fourth would add anything. A closure field would say the same in one line, but its edges would have to be the parenthoods that hold, which is computed, and a workbook cannot close over a computed column.';
 COMMENT ON COLUMN ancestries.ancestry_id IS 'Key of the candidate: her fact''s own key, ancestor|isAncestorOf|descendant.';
 COMMENT ON COLUMN ancestries.reasoning IS 'The world this row belongs to.';
 COMMENT ON COLUMN ancestries.ancestor IS 'The one who would be the ancestor.';
@@ -233,7 +233,7 @@ COMMENT ON COLUMN ancestries.pair_number IS 'A number of its own for each candid
 COMMENT ON COLUMN ancestries.is_stated IS 'Her fact isAncestorOf, stated outright. Nobody has to state one: the Subproperty and Transitive rules conclude them.';
 
 -- ----------------------------------------------------------------------------
--- AncestryPaths: Her Transitive rule (an ancestor of an ancestor is an ancestor), as rows: two ancestries that meet in the middle are a candidate for the ancestry they make up. Each round reads what held after the round before, so the reach doubles: two links, four, eight, up to 64 after the sixth. A path whose halves hold while its whole does not is pending, and Reasoning counts those.
+-- AncestryPaths: Her Transitive rule (an ancestor of an ancestor is an ancestor), as rows: two ancestries that meet in the middle are a candidate for the ancestry they make up. Each round reads what held after the round before, so the reach doubles: two links after the first, four after the second, up to 8 after the third. A path whose halves hold while its whole does not is pending, and Reasoning counts those.
 -- ----------------------------------------------------------------------------
 CREATE TABLE ancestry_paths (
   ancestry_path_id                    TEXT                 PRIMARY KEY,         -- Key of the candidate: the upper ancestry then the lower one.
@@ -243,7 +243,7 @@ CREATE TABLE ancestry_paths (
   whole                               TEXT                ,                     -- The ancestry the two make up: from the upper one's ancestor to the lower one's descendant.
   path_number                         INTEGER                                   -- A number of its own for each candidate.
 );
-COMMENT ON TABLE ancestry_paths IS 'Her Transitive rule (an ancestor of an ancestor is an ancestor), as rows: two ancestries that meet in the middle are a candidate for the ancestry they make up. Each round reads what held after the round before, so the reach doubles: two links, four, eight, up to 64 after the sixth. A path whose halves hold while its whole does not is pending, and Reasoning counts those.';
+COMMENT ON TABLE ancestry_paths IS 'Her Transitive rule (an ancestor of an ancestor is an ancestor), as rows: two ancestries that meet in the middle are a candidate for the ancestry they make up. Each round reads what held after the round before, so the reach doubles: two links after the first, four after the second, up to 8 after the third. A path whose halves hold while its whole does not is pending, and Reasoning counts those.';
 COMMENT ON COLUMN ancestry_paths.ancestry_path_id IS 'Key of the candidate: the upper ancestry then the lower one.';
 COMMENT ON COLUMN ancestry_paths.reasoning IS 'The world this row belongs to.';
 COMMENT ON COLUMN ancestry_paths.upper IS 'The ancestry nearer the ancestor: from the ancestor to the one in the middle.';

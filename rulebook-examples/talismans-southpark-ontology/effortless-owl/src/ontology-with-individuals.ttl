@@ -282,7 +282,7 @@ talismans-south-park-ontology-explainer:alarmText a owl:DatatypeProperty ;
     rdfs:domain talismans-south-park-ontology-explainer:DisjointChecks ;
     rdfs:range xsd:string ;
     rdfs:label "AlarmText" ;
-    rdfs:comment "Order 30. The page's contradiction alert, blank when there is none." .
+    rdfs:comment "Order 18. The page's contradiction alert, blank when there is none." .
 
 talismans-south-park-ontology-explainer:amount a owl:DatatypeProperty ;
     rdfs:domain talismans-south-park-ontology-explainer:ERBProposalLines ;
@@ -294,7 +294,7 @@ talismans-south-park-ontology-explainer:ancestorUnit a owl:DatatypeProperty ;
     rdfs:domain talismans-south-park-ontology-explainer:Statements ;
     rdfs:range xsd:integer ;
     rdfs:label "AncestorUnit" ;
-    rdfs:comment "Order 28. 1 for a holding ancestor link." .
+    rdfs:comment "Order 16. 1 for a holding ancestor link." .
 
 talismans-south-park-ontology-explainer:baseNumber a owl:DatatypeProperty ;
     rdfs:domain talismans-south-park-ontology-explainer:RulebookVersions ;
@@ -332,7 +332,7 @@ talismans-south-park-ontology-explainer:cardText a owl:DatatypeProperty ;
     rdfs:domain talismans-south-park-ontology-explainer:Firings ;
     rdfs:range xsd:string ;
     rdfs:label "CardText" ;
-    rdfs:comment "Order 35. The conclusion card's provenance line, in the page's wording." .
+    rdfs:comment "Order 23. The conclusion card's provenance line, in the page's wording." .
 
 talismans-south-park-ontology-explainer:claimPath a owl:DatatypeProperty ;
     rdfs:domain talismans-south-park-ontology-explainer:ERBContextVariables ;
@@ -372,55 +372,55 @@ talismans-south-park-ontology-explainer:concludedRound a owl:DatatypeProperty ;
     rdfs:domain talismans-south-park-ontology-explainer:Statements ;
     rdfs:range xsd:integer ;
     rdfs:label "ConcludedRound" ;
-    rdfs:comment "Order 28. The round in which a rule first concluded this fact; 0 for a fact that is in effect, or not known." .
+    rdfs:comment "Order 16. The round in which a rule first concluded this fact; 0 for a fact that is in effect, or not known." .
 
 talismans-south-park-ontology-explainer:conclusionUnit a owl:DatatypeProperty ;
     rdfs:domain talismans-south-park-ontology-explainer:Statements ;
     rdfs:range xsd:integer ;
     rdfs:label "ConclusionUnit" ;
-    rdfs:comment "Order 29. 1 when the fact is a conclusion." .
+    rdfs:comment "Order 17. 1 when the fact is a conclusion." .
 
 talismans-south-park-ontology-explainer:conclusionsMessage a owl:DatatypeProperty ;
     rdfs:domain talismans-south-park-ontology-explainer:Graphs ;
     rdfs:range xsd:string ;
     rdfs:label "ConclusionsMessage" ;
-    rdfs:comment "Order 31. The empty-state message for the conclusions panel, blank when there are conclusions." .
+    rdfs:comment "Order 19. The empty-state message for the conclusions panel, blank when there are conclusions." .
 
 talismans-south-park-ontology-explainer:countAsObject a owl:DatatypeProperty ;
     rdfs:domain talismans-south-park-ontology-explainer:Things ;
     rdfs:range xsd:integer ;
     rdfs:label "CountAsObject" ;
-    rdfs:comment "Order 29. Holding facts that point at this thing." .
+    rdfs:comment "Order 17. Holding facts that point at this thing." .
 
 talismans-south-park-ontology-explainer:countAsPlace a owl:DatatypeProperty ;
     rdfs:domain talismans-south-park-ontology-explainer:Things ;
     rdfs:range xsd:integer ;
     rdfs:label "CountAsPlace" ;
-    rdfs:comment "Order 29. Holding attends facts whose object is this thing." .
+    rdfs:comment "Order 17. Holding attends facts whose object is this thing." .
 
 talismans-south-park-ontology-explainer:countAsSubject a owl:DatatypeProperty ;
     rdfs:domain talismans-south-park-ontology-explainer:Things ;
     rdfs:range xsd:integer ;
     rdfs:label "CountAsSubject" ;
-    rdfs:comment "Order 29. Holding facts about this thing." .
+    rdfs:comment "Order 17. Holding facts about this thing." .
 
 talismans-south-park-ontology-explainer:countOfChildren a owl:DatatypeProperty ;
     rdfs:domain talismans-south-park-ontology-explainer:Things ;
     rdfs:range xsd:integer ;
     rdfs:label "CountOfChildren" ;
-    rdfs:comment "Order 29. People this thing is a parent of, stated or concluded." .
+    rdfs:comment "Order 17. People this thing is a parent of, stated or concluded." .
 
 talismans-south-park-ontology-explainer:countOfConclusions a owl:DatatypeProperty ;
     rdfs:domain talismans-south-park-ontology-explainer:Graphs ;
     rdfs:range xsd:integer ;
     rdfs:label "CountOfConclusions" ;
-    rdfs:comment "Order 30. Facts that hold only because an enabled rule concluded them." .
+    rdfs:comment "Order 18. Facts that hold only because an enabled rule concluded them." .
 
 talismans-south-park-ontology-explainer:countOfDescendants a owl:DatatypeProperty ;
     rdfs:domain talismans-south-park-ontology-explainer:Things ;
     rdfs:range xsd:integer ;
     rdfs:label "CountOfDescendants" ;
-    rdfs:comment "Order 29. People this thing is an ancestor of." .
+    rdfs:comment "Order 17. People this thing is an ancestor of." .
 
 talismans-south-park-ontology-explainer:countOfFactsToAdd a owl:DatatypeProperty ;
     rdfs:domain talismans-south-park-ontology-explainer:Graphs ;
@@ -446,41 +446,23 @@ talismans-south-park-ontology-explainer:countOfFiringsInRound3 a owl:DatatypePro
     rdfs:label "CountOfFiringsInRound3" ;
     rdfs:comment "Order 14. Rule applications that conclude this fact by the third round: those whose premises hold after the round before. One that fires in a round fires in every later round." .
 
-talismans-south-park-ontology-explainer:countOfFiringsInRound4 a owl:DatatypeProperty ;
-    rdfs:domain talismans-south-park-ontology-explainer:Statements ;
-    rdfs:range xsd:integer ;
-    rdfs:label "CountOfFiringsInRound4" ;
-    rdfs:comment "Order 18. Rule applications that conclude this fact by the fourth round: those whose premises hold after the round before. One that fires in a round fires in every later round." .
-
-talismans-south-park-ontology-explainer:countOfFiringsInRound5 a owl:DatatypeProperty ;
-    rdfs:domain talismans-south-park-ontology-explainer:Statements ;
-    rdfs:range xsd:integer ;
-    rdfs:label "CountOfFiringsInRound5" ;
-    rdfs:comment "Order 22. Rule applications that conclude this fact by the fifth round: those whose premises hold after the round before. One that fires in a round fires in every later round." .
-
-talismans-south-park-ontology-explainer:countOfFiringsInRound6 a owl:DatatypeProperty ;
-    rdfs:domain talismans-south-park-ontology-explainer:Statements ;
-    rdfs:range xsd:integer ;
-    rdfs:label "CountOfFiringsInRound6" ;
-    rdfs:comment "Order 26. Rule applications that conclude this fact by the sixth round: those whose premises hold after the round before. One that fires in a round fires in every later round." .
-
 talismans-south-park-ontology-explainer:countOfGrandchildren a owl:DatatypeProperty ;
     rdfs:domain talismans-south-park-ontology-explainer:Things ;
     rdfs:range xsd:integer ;
     rdfs:label "CountOfGrandchildren" ;
-    rdfs:comment "Order 29. People this thing is a grandparent of." .
+    rdfs:comment "Order 17. People this thing is a grandparent of." .
 
 talismans-south-park-ontology-explainer:countOfPendingConclusions a owl:DatatypeProperty ;
     rdfs:domain talismans-south-park-ontology-explainer:Graphs ;
     rdfs:range xsd:integer ;
     rdfs:label "CountOfPendingConclusions" ;
-    rdfs:comment "Order 32. Facts the rules that are on conclude and six rounds did not reach." .
+    rdfs:comment "Order 20. Facts the rules that are on conclude and three rounds did not reach." .
 
 talismans-south-park-ontology-explainer:countOfPendingFirings a owl:DatatypeProperty ;
     rdfs:domain talismans-south-park-ontology-explainer:Statements ;
     rdfs:range xsd:integer ;
     rdfs:label "CountOfPendingFirings" ;
-    rdfs:comment "Order 30. Rule applications whose premises hold while this fact does not: what a further round would conclude." .
+    rdfs:comment "Order 18. Rule applications whose premises hold while this fact does not: what a further round would conclude." .
 
 talismans-south-park-ontology-explainer:countOfStatedFacts a owl:DatatypeProperty ;
     rdfs:domain talismans-south-park-ontology-explainer:Graphs ;
@@ -492,19 +474,19 @@ talismans-south-park-ontology-explainer:countOfViolations a owl:DatatypeProperty
     rdfs:domain talismans-south-park-ontology-explainer:Graphs ;
     rdfs:range xsd:integer ;
     rdfs:label "CountOfViolations" ;
-    rdfs:comment "Order 30. Disjointness checks that found both links between the same pair." .
+    rdfs:comment "Order 18. Disjointness checks that found both links between the same pair." .
 
 talismans-south-park-ontology-explainer:countOfViolationsAsFirst a owl:DatatypeProperty ;
     rdfs:domain talismans-south-park-ontology-explainer:Statements ;
     rdfs:range xsd:integer ;
     rdfs:label "CountOfViolationsAsFirst" ;
-    rdfs:comment "Order 30. Violated disjointness checks naming this fact first." .
+    rdfs:comment "Order 18. Violated disjointness checks naming this fact first." .
 
 talismans-south-park-ontology-explainer:countOfViolationsAsSecond a owl:DatatypeProperty ;
     rdfs:domain talismans-south-park-ontology-explainer:Statements ;
     rdfs:range xsd:integer ;
     rdfs:label "CountOfViolationsAsSecond" ;
-    rdfs:comment "Order 30. Violated disjointness checks naming this fact second." .
+    rdfs:comment "Order 18. Violated disjointness checks naming this fact second." .
 
 talismans-south-park-ontology-explainer:criteriaAccepted a owl:DatatypeProperty ;
     rdfs:domain talismans-south-park-ontology-explainer:ERBStatusSnapshots ;
@@ -828,29 +810,11 @@ talismans-south-park-ontology-explainer:firedInRound3Unit a owl:DatatypeProperty
     rdfs:label "FiredInRound3Unit" ;
     rdfs:comment "Order 13. 1 when the rule is on and this application's premises are among what holds after the second round: it fires in the third round." .
 
-talismans-south-park-ontology-explainer:firedInRound4Unit a owl:DatatypeProperty ;
-    rdfs:domain talismans-south-park-ontology-explainer:Firings ;
-    rdfs:range xsd:integer ;
-    rdfs:label "FiredInRound4Unit" ;
-    rdfs:comment "Order 17. 1 when the rule is on and this application's premises are among what holds after the third round: it fires in the fourth round." .
-
-talismans-south-park-ontology-explainer:firedInRound5Unit a owl:DatatypeProperty ;
-    rdfs:domain talismans-south-park-ontology-explainer:Firings ;
-    rdfs:range xsd:integer ;
-    rdfs:label "FiredInRound5Unit" ;
-    rdfs:comment "Order 21. 1 when the rule is on and this application's premises are among what holds after the fourth round: it fires in the fifth round." .
-
-talismans-south-park-ontology-explainer:firedInRound6Unit a owl:DatatypeProperty ;
-    rdfs:domain talismans-south-park-ontology-explainer:Firings ;
-    rdfs:range xsd:integer ;
-    rdfs:label "FiredInRound6Unit" ;
-    rdfs:comment "Order 25. 1 when the rule is on and this application's premises are among what holds after the fifth round: it fires in the sixth round." .
-
 talismans-south-park-ontology-explainer:firedUnit a owl:DatatypeProperty ;
     rdfs:domain talismans-south-park-ontology-explainer:Firings ;
     rdfs:range xsd:integer ;
     rdfs:label "FiredUnit" ;
-    rdfs:comment "Order 26. 1 when this application fires in one of the six rounds." .
+    rdfs:comment "Order 14. 1 when this application fires in one of the three rounds." .
 
 talismans-south-park-ontology-explainer:firingId a owl:DatatypeProperty ;
     rdfs:domain talismans-south-park-ontology-explainer:Firings ;
@@ -871,7 +835,7 @@ talismans-south-park-ontology-explainer:firstFiredOrderKey a owl:DatatypePropert
     rdfs:domain talismans-south-park-ontology-explainer:Statements ;
     rdfs:range xsd:decimal ;
     rdfs:label "FirstFiredOrderKey" ;
-    rdfs:comment "Order 32. Order key of the first rule application that concludes this fact, in the page reasoner's order." .
+    rdfs:comment "Order 20. Order key of the first rule application that concludes this fact, in the page reasoner's order." .
 
 talismans-south-park-ontology-explainer:firstHolds a owl:DatatypeProperty ;
     rdfs:range xsd:boolean ;
@@ -888,24 +852,6 @@ talismans-south-park-ontology-explainer:firstHoldsAfterRound2 a owl:DatatypeProp
     rdfs:range xsd:boolean ;
     rdfs:label "FirstHoldsAfterRound2" ;
     rdfs:comment "Order 12. Whether the premise holds after the second round." .
-
-talismans-south-park-ontology-explainer:firstHoldsAfterRound3 a owl:DatatypeProperty ;
-    rdfs:domain talismans-south-park-ontology-explainer:Firings ;
-    rdfs:range xsd:boolean ;
-    rdfs:label "FirstHoldsAfterRound3" ;
-    rdfs:comment "Order 16. Whether the premise holds after the third round." .
-
-talismans-south-park-ontology-explainer:firstHoldsAfterRound4 a owl:DatatypeProperty ;
-    rdfs:domain talismans-south-park-ontology-explainer:Firings ;
-    rdfs:range xsd:boolean ;
-    rdfs:label "FirstHoldsAfterRound4" ;
-    rdfs:comment "Order 20. Whether the premise holds after the fourth round." .
-
-talismans-south-park-ontology-explainer:firstHoldsAfterRound5 a owl:DatatypeProperty ;
-    rdfs:domain talismans-south-park-ontology-explainer:Firings ;
-    rdfs:range xsd:boolean ;
-    rdfs:label "FirstHoldsAfterRound5" ;
-    rdfs:comment "Order 24. Whether the premise holds after the fifth round." .
 
 talismans-south-park-ontology-explainer:firstIsInEffect a owl:DatatypeProperty ;
     rdfs:domain talismans-south-park-ontology-explainer:Firings ;
@@ -941,7 +887,7 @@ talismans-south-park-ontology-explainer:firstSnapPosition a owl:DatatypeProperty
     rdfs:domain talismans-south-park-ontology-explainer:Firings ;
     rdfs:range xsd:decimal ;
     rdfs:label "FirstSnapPosition" ;
-    rdfs:comment "Order 30. Where the reasoner meets the premise." .
+    rdfs:comment "Order 18. Where the reasoner meets the premise." .
 
 talismans-south-park-ontology-explainer:firstSortOrder a owl:DatatypeProperty ;
     rdfs:domain talismans-south-park-ontology-explainer:Firings ;
@@ -965,7 +911,7 @@ talismans-south-park-ontology-explainer:grandparentUnit a owl:DatatypeProperty ;
     rdfs:domain talismans-south-park-ontology-explainer:Statements ;
     rdfs:range xsd:integer ;
     rdfs:label "GrandparentUnit" ;
-    rdfs:comment "Order 28. 1 for a holding grandparent link." .
+    rdfs:comment "Order 16. 1 for a holding grandparent link." .
 
 talismans-south-park-ontology-explainer:graph a owl:ObjectProperty ;
     rdfs:range talismans-south-park-ontology-explainer:Graphs ;
@@ -1011,7 +957,7 @@ talismans-south-park-ontology-explainer:holds a owl:DatatypeProperty ;
     rdfs:domain talismans-south-park-ontology-explainer:Statements ;
     rdfs:range xsd:boolean ;
     rdfs:label "Holds" ;
-    rdfs:comment "Order 27. TRUE when in effect or concluded by an enabled rule; the graph draws it. Every rule is applied to everything known, six times over, as her page's own reasoner loops (CountOfFiringsInRound1 to 6); Graphs.IsComplete says whether one more round would add anything. Blank when nothing states or concludes it: not known, never FALSE (open world: removing a statement does not say that its opposite is true)." .
+    rdfs:comment "Order 15. TRUE when in effect or concluded by an enabled rule; the graph draws it. Every rule is applied to everything known, three times over, as her page's own reasoner loops (CountOfFiringsInRound1 to 3); Graphs.IsComplete says whether one more round would add anything. Blank when nothing states or concludes it: not known, never FALSE (open world: removing a statement does not say that its opposite is true)." .
 
 talismans-south-park-ontology-explainer:holdsAfterRound1 a owl:DatatypeProperty ;
     rdfs:domain talismans-south-park-ontology-explainer:Statements ;
@@ -1025,29 +971,11 @@ talismans-south-park-ontology-explainer:holdsAfterRound2 a owl:DatatypeProperty 
     rdfs:label "HoldsAfterRound2" ;
     rdfs:comment "Order 11. TRUE when the fact is in effect or a rule has concluded it by the end of the second round. Blank when nothing states or concludes it: not known, never FALSE (open world: removing a statement does not say that its opposite is true)." .
 
-talismans-south-park-ontology-explainer:holdsAfterRound3 a owl:DatatypeProperty ;
-    rdfs:domain talismans-south-park-ontology-explainer:Statements ;
-    rdfs:range xsd:boolean ;
-    rdfs:label "HoldsAfterRound3" ;
-    rdfs:comment "Order 15. TRUE when the fact is in effect or a rule has concluded it by the end of the third round. Blank when nothing states or concludes it: not known, never FALSE (open world: removing a statement does not say that its opposite is true)." .
-
-talismans-south-park-ontology-explainer:holdsAfterRound4 a owl:DatatypeProperty ;
-    rdfs:domain talismans-south-park-ontology-explainer:Statements ;
-    rdfs:range xsd:boolean ;
-    rdfs:label "HoldsAfterRound4" ;
-    rdfs:comment "Order 19. TRUE when the fact is in effect or a rule has concluded it by the end of the fourth round. Blank when nothing states or concludes it: not known, never FALSE (open world: removing a statement does not say that its opposite is true)." .
-
-talismans-south-park-ontology-explainer:holdsAfterRound5 a owl:DatatypeProperty ;
-    rdfs:domain talismans-south-park-ontology-explainer:Statements ;
-    rdfs:range xsd:boolean ;
-    rdfs:label "HoldsAfterRound5" ;
-    rdfs:comment "Order 23. TRUE when the fact is in effect or a rule has concluded it by the end of the fifth round. Blank when nothing states or concludes it: not known, never FALSE (open world: removing a statement does not say that its opposite is true)." .
-
 talismans-south-park-ontology-explainer:holdsUnit a owl:DatatypeProperty ;
     rdfs:domain talismans-south-park-ontology-explainer:Statements ;
     rdfs:range xsd:integer ;
     rdfs:label "HoldsUnit" ;
-    rdfs:comment "Order 28. 1 when the fact holds." .
+    rdfs:comment "Order 16. 1 when the fact holds." .
 
 talismans-south-park-ontology-explainer:homepage a owl:DatatypeProperty ;
     rdfs:domain talismans-south-park-ontology-explainer:Vocabularies ;
@@ -1135,25 +1063,25 @@ talismans-south-park-ontology-explainer:isChosen a owl:DatatypeProperty ;
     rdfs:domain talismans-south-park-ontology-explainer:Firings ;
     rdfs:range xsd:boolean ;
     rdfs:label "IsChosen" ;
-    rdfs:comment "Order 34. The application the conclusions panel shows for its fact: the first one in the reasoner's order." .
+    rdfs:comment "Order 22. The application the conclusions panel shows for its fact: the first one in the reasoner's order." .
 
 talismans-south-park-ontology-explainer:isComplete a owl:DatatypeProperty ;
     rdfs:domain talismans-south-park-ontology-explainer:Graphs ;
     rdfs:range xsd:boolean ;
     rdfs:label "IsComplete" ;
-    rdfs:comment "Order 33. True when nothing is left to conclude: no rule that is on has premises that hold and a conclusion that does not. The facts that hold are then exactly what the stated facts and those rules entail." .
+    rdfs:comment "Order 21. True when nothing is left to conclude: no rule that is on has premises that hold and a conclusion that does not. The facts that hold are then exactly what the stated facts and those rules entail." .
 
 talismans-south-park-ontology-explainer:isConclusion a owl:DatatypeProperty ;
     rdfs:domain talismans-south-park-ontology-explainer:Statements ;
     rdfs:range xsd:boolean ;
     rdfs:label "IsConclusion" ;
-    rdfs:comment "Order 28. TRUE when the fact holds only because a rule concluded it; drawn dashed. Blank otherwise: a stated fact is not a conclusion, and a fact nothing concludes is not known (never FALSE)." .
+    rdfs:comment "Order 16. TRUE when the fact holds only because a rule concluded it; drawn dashed. Blank otherwise: a stated fact is not a conclusion, and a fact nothing concludes is not known (never FALSE)." .
 
 talismans-south-park-ontology-explainer:isConsistent a owl:DatatypeProperty ;
     rdfs:domain talismans-south-park-ontology-explainer:Graphs ;
     rdfs:range xsd:boolean ;
     rdfs:label "IsConsistent" ;
-    rdfs:comment "Order 31. True when no enabled disjointness rule is violated." .
+    rdfs:comment "Order 19. True when no enabled disjointness rule is violated." .
 
 talismans-south-park-ontology-explainer:isCurrentBid a owl:DatatypeProperty ;
     rdfs:domain talismans-south-park-ontology-explainer:ERBBuildPhases ;
@@ -1187,7 +1115,7 @@ talismans-south-park-ontology-explainer:isInContradiction a owl:DatatypeProperty
     rdfs:domain talismans-south-park-ontology-explainer:Statements ;
     rdfs:range xsd:boolean ;
     rdfs:label "IsInContradiction" ;
-    rdfs:comment "Order 31. Part of a contradiction the disjoint rule found; drawn in the alarm colour." .
+    rdfs:comment "Order 19. Part of a contradiction the disjoint rule found; drawn in the alarm colour." .
 
 talismans-south-park-ontology-explainer:isInEffect a owl:DatatypeProperty ;
     rdfs:domain talismans-south-park-ontology-explainer:Statements ;
@@ -1205,7 +1133,7 @@ talismans-south-park-ontology-explainer:isInGraph a owl:DatatypeProperty ;
     rdfs:domain talismans-south-park-ontology-explainer:Things ;
     rdfs:range xsd:boolean ;
     rdfs:label "IsInGraph" ;
-    rdfs:comment "Order 30. True when the graph draws this thing." .
+    rdfs:comment "Order 18. True when the graph draws this thing." .
 
 talismans-south-park-ontology-explainer:isInScope a owl:DatatypeProperty ;
     rdfs:domain talismans-south-park-ontology-explainer:ERBUserStories ;
@@ -1473,7 +1401,7 @@ talismans-south-park-ontology-explainer:nodeKind a owl:DatatypeProperty ;
     rdfs:domain talismans-south-park-ontology-explainer:Things ;
     rdfs:range xsd:string ;
     rdfs:label "NodeKind" ;
-    rdfs:comment "Order 30. How the graph draws the thing: a class, a place someone attends, or a person." .
+    rdfs:comment "Order 18. How the graph draws the thing: a class, a place someone attends, or a person." .
 
 talismans-south-park-ontology-explainer:nodeLayoutId a owl:DatatypeProperty ;
     rdfs:domain talismans-south-park-ontology-explainer:NodeLayouts ;
@@ -1517,7 +1445,7 @@ talismans-south-park-ontology-explainer:objectNodeKind a owl:DatatypeProperty ;
     rdfs:domain talismans-south-park-ontology-explainer:Statements ;
     rdfs:range xsd:string ;
     rdfs:label "ObjectNodeKind" ;
-    rdfs:comment "Order 32. How the graph draws the object: a value, a class, a place or a person." .
+    rdfs:comment "Order 20. How the graph draws the object: a value, a class, a place or a person." .
 
 talismans-south-park-ontology-explainer:objectText a owl:DatatypeProperty ;
     rdfs:domain talismans-south-park-ontology-explainer:Statements ;
@@ -1535,7 +1463,7 @@ talismans-south-park-ontology-explainer:objectThingNodeKind a owl:DatatypeProper
     rdfs:domain talismans-south-park-ontology-explainer:Statements ;
     rdfs:range xsd:string ;
     rdfs:label "ObjectThingNodeKind" ;
-    rdfs:comment "Order 31. How the graph draws the object thing." .
+    rdfs:comment "Order 19. How the graph draws the object thing." .
 
 talismans-south-park-ontology-explainer:objectValue a owl:DatatypeProperty ;
     rdfs:domain talismans-south-park-ontology-explainer:Statements ;
@@ -1553,7 +1481,7 @@ talismans-south-park-ontology-explainer:orderKey a owl:DatatypeProperty ;
     rdfs:domain talismans-south-park-ontology-explainer:Firings ;
     rdfs:range xsd:decimal ;
     rdfs:label "OrderKey" ;
-    rdfs:comment "Order 31. The page reasoner's order: by round, then premise, then rule kind, then second premise." .
+    rdfs:comment "Order 19. The page reasoner's order: by round, then premise, then rule kind, then second premise." .
 
 talismans-south-park-ontology-explainer:page a owl:DatatypeProperty ;
     rdfs:domain talismans-south-park-ontology-explainer:Portraits ;
@@ -1571,7 +1499,7 @@ talismans-south-park-ontology-explainer:parentUnit a owl:DatatypeProperty ;
     rdfs:domain talismans-south-park-ontology-explainer:Statements ;
     rdfs:range xsd:integer ;
     rdfs:label "ParentUnit" ;
-    rdfs:comment "Order 28. 1 for a holding parent link." .
+    rdfs:comment "Order 16. 1 for a holding parent link." .
 
 talismans-south-park-ontology-explainer:pendingUnit a owl:DatatypeProperty ;
     rdfs:range xsd:integer ;
@@ -1597,7 +1525,7 @@ talismans-south-park-ontology-explainer:placeUnit a owl:DatatypeProperty ;
     rdfs:domain talismans-south-park-ontology-explainer:Statements ;
     rdfs:range xsd:integer ;
     rdfs:label "PlaceUnit" ;
-    rdfs:comment "Order 28. 1 for a holding attends link." .
+    rdfs:comment "Order 16. 1 for a holding attends link." .
 
 talismans-south-park-ontology-explainer:portrait a owl:ObjectProperty ;
     rdfs:range talismans-south-park-ontology-explainer:Portraits ;
@@ -1787,7 +1715,7 @@ talismans-south-park-ontology-explainer:round a owl:DatatypeProperty ;
     rdfs:domain talismans-south-park-ontology-explainer:Firings ;
     rdfs:range xsd:integer ;
     rdfs:label "Round" ;
-    rdfs:comment "Order 26. The round in which this application first fires: 1 when every premise is a stated fact, 2 when a premise was concluded in the first round, and so on; 0 when it does not fire." .
+    rdfs:comment "Order 14. The round in which this application first fires: 1 when every premise is a stated fact, 2 when a premise was concluded in the first round, and so on; 0 when it does not fire." .
 
 talismans-south-park-ontology-explainer:roundOneOrderKey a owl:DatatypeProperty ;
     rdfs:domain talismans-south-park-ontology-explainer:Firings ;
@@ -1904,24 +1832,6 @@ talismans-south-park-ontology-explainer:secondHoldsAfterRound2 a owl:DatatypePro
     rdfs:label "SecondHoldsAfterRound2" ;
     rdfs:comment "Order 12. Whether the second premise holds after the second round." .
 
-talismans-south-park-ontology-explainer:secondHoldsAfterRound3 a owl:DatatypeProperty ;
-    rdfs:domain talismans-south-park-ontology-explainer:Firings ;
-    rdfs:range xsd:boolean ;
-    rdfs:label "SecondHoldsAfterRound3" ;
-    rdfs:comment "Order 16. Whether the second premise holds after the third round." .
-
-talismans-south-park-ontology-explainer:secondHoldsAfterRound4 a owl:DatatypeProperty ;
-    rdfs:domain talismans-south-park-ontology-explainer:Firings ;
-    rdfs:range xsd:boolean ;
-    rdfs:label "SecondHoldsAfterRound4" ;
-    rdfs:comment "Order 20. Whether the second premise holds after the fourth round." .
-
-talismans-south-park-ontology-explainer:secondHoldsAfterRound5 a owl:DatatypeProperty ;
-    rdfs:domain talismans-south-park-ontology-explainer:Firings ;
-    rdfs:range xsd:boolean ;
-    rdfs:label "SecondHoldsAfterRound5" ;
-    rdfs:comment "Order 24. Whether the second premise holds after the fifth round." .
-
 talismans-south-park-ontology-explainer:secondIsInEffect a owl:DatatypeProperty ;
     rdfs:domain talismans-south-park-ontology-explainer:Firings ;
     rdfs:range xsd:boolean ;
@@ -1932,7 +1842,7 @@ talismans-south-park-ontology-explainer:secondSnapPosition a owl:DatatypePropert
     rdfs:domain talismans-south-park-ontology-explainer:Firings ;
     rdfs:range xsd:decimal ;
     rdfs:label "SecondSnapPosition" ;
-    rdfs:comment "Order 30. Where the reasoner meets the second premise." .
+    rdfs:comment "Order 18. Where the reasoner meets the second premise." .
 
 talismans-south-park-ontology-explainer:secondWords a owl:DatatypeProperty ;
     rdfs:domain talismans-south-park-ontology-explainer:Firings ;
@@ -1972,7 +1882,7 @@ talismans-south-park-ontology-explainer:snapPosition a owl:DatatypeProperty ;
     rdfs:domain talismans-south-park-ontology-explainer:Statements ;
     rdfs:range xsd:decimal ;
     rdfs:label "SnapPosition" ;
-    rdfs:comment "Order 29. Where the page's reasoner meets this fact as a premise: a stated fact at its list position; a fact a one-premise rule concluded from a stated fact after every stated fact, in the order it was concluded (her page's order); any other conclusion after those, by its round." .
+    rdfs:comment "Order 17. Where the page's reasoner meets this fact as a premise: a stated fact at its list position; a fact a one-premise rule concluded from a stated fact after every stated fact, in the order it was concluded (her page's order); any other conclusion after those, by its round." .
 
 talismans-south-park-ontology-explainer:sortOrder a owl:DatatypeProperty ;
     rdfs:range xsd:integer ;
@@ -2060,19 +1970,19 @@ talismans-south-park-ontology-explainer:targetFirstFiredOrderKey a owl:DatatypeP
     rdfs:domain talismans-south-park-ontology-explainer:Firings ;
     rdfs:range xsd:decimal ;
     rdfs:label "TargetFirstFiredOrderKey" ;
-    rdfs:comment "Order 33. The order key of the concluded fact's first application." .
+    rdfs:comment "Order 21. The order key of the concluded fact's first application." .
 
 talismans-south-park-ontology-explainer:targetHolds a owl:DatatypeProperty ;
     rdfs:domain talismans-south-park-ontology-explainer:Firings ;
     rdfs:range xsd:boolean ;
     rdfs:label "TargetHolds" ;
-    rdfs:comment "Order 28. Whether the concluded fact holds." .
+    rdfs:comment "Order 16. Whether the concluded fact holds." .
 
 talismans-south-park-ontology-explainer:targetIsConclusion a owl:DatatypeProperty ;
     rdfs:domain talismans-south-park-ontology-explainer:Firings ;
     rdfs:range xsd:boolean ;
     rdfs:label "TargetIsConclusion" ;
-    rdfs:comment "Order 29. Whether the concluded fact is new." .
+    rdfs:comment "Order 17. Whether the concluded fact is new." .
 
 talismans-south-park-ontology-explainer:targetObjectNodeKey a owl:DatatypeProperty ;
     rdfs:domain talismans-south-park-ontology-explainer:Firings ;
@@ -2188,7 +2098,7 @@ talismans-south-park-ontology-explainer:violationUnit a owl:DatatypeProperty ;
     rdfs:domain talismans-south-park-ontology-explainer:DisjointChecks ;
     rdfs:range xsd:integer ;
     rdfs:label "ViolationUnit" ;
-    rdfs:comment "Order 29. 1 when both links hold." .
+    rdfs:comment "Order 17. 1 when both links hold." .
 
 talismans-south-park-ontology-explainer:vocabulary a owl:ObjectProperty ;
     rdfs:domain talismans-south-park-ontology-explainer:VocabularyLinks ;
@@ -10768,7 +10678,7 @@ talismans-south-park-ontology-explainer:south-park a owl:NamedIndividual , talis
     talismans-south-park-ontology-explainer:builtInSourceText "Stated as a teaching example on this page." ;
     talismans-south-park-ontology-explainer:userSourceText "Stated by you on this page." ;
     talismans-south-park-ontology-explainer:noConclusionsText "These facts and selected rules add no further conclusions. Try another fact or rule." ;
-    talismans-south-park-ontology-explainer:rounds 6 .
+    talismans-south-park-ontology-explainer:rounds 3 .
 
 # === Individuals: LayoutSlots ===
 

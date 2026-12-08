@@ -296,12 +296,6 @@
         "HoldsAfterRound2": "https://example.org/south-park-ontology-in-sdlaf#holdsAfterRound2",
         "CountOfPathsInRound3": "https://example.org/south-park-ontology-in-sdlaf#countOfPathsInRound3",
         "HoldsAfterRound3": "https://example.org/south-park-ontology-in-sdlaf#holdsAfterRound3",
-        "CountOfPathsInRound4": "https://example.org/south-park-ontology-in-sdlaf#countOfPathsInRound4",
-        "HoldsAfterRound4": "https://example.org/south-park-ontology-in-sdlaf#holdsAfterRound4",
-        "CountOfPathsInRound5": "https://example.org/south-park-ontology-in-sdlaf#countOfPathsInRound5",
-        "HoldsAfterRound5": "https://example.org/south-park-ontology-in-sdlaf#holdsAfterRound5",
-        "CountOfPathsInRound6": "https://example.org/south-park-ontology-in-sdlaf#countOfPathsInRound6",
-        "HoldsAfterRound6": "https://example.org/south-park-ontology-in-sdlaf#holdsAfterRound6",
         "Holds": "https://example.org/south-park-ontology-in-sdlaf#holds",
         "IsConcluded": "https://example.org/south-park-ontology-in-sdlaf#isConcluded",
         "IsConcludedFromParenthood": "https://example.org/south-park-ontology-in-sdlaf#isConcludedFromParenthood",
@@ -331,21 +325,12 @@
         "LowerHoldsAfterRound1": "https://example.org/south-park-ontology-in-sdlaf#lowerHoldsAfterRound1",
         "UpperHoldsAfterRound2": "https://example.org/south-park-ontology-in-sdlaf#upperHoldsAfterRound2",
         "LowerHoldsAfterRound2": "https://example.org/south-park-ontology-in-sdlaf#lowerHoldsAfterRound2",
-        "UpperHoldsAfterRound3": "https://example.org/south-park-ontology-in-sdlaf#upperHoldsAfterRound3",
-        "LowerHoldsAfterRound3": "https://example.org/south-park-ontology-in-sdlaf#lowerHoldsAfterRound3",
-        "UpperHoldsAfterRound4": "https://example.org/south-park-ontology-in-sdlaf#upperHoldsAfterRound4",
-        "LowerHoldsAfterRound4": "https://example.org/south-park-ontology-in-sdlaf#lowerHoldsAfterRound4",
-        "UpperHoldsAfterRound5": "https://example.org/south-park-ontology-in-sdlaf#upperHoldsAfterRound5",
-        "LowerHoldsAfterRound5": "https://example.org/south-park-ontology-in-sdlaf#lowerHoldsAfterRound5",
         "UpperHolds": "https://example.org/south-park-ontology-in-sdlaf#upperHolds",
         "LowerHolds": "https://example.org/south-park-ontology-in-sdlaf#lowerHolds",
         "WholeHolds": "https://example.org/south-park-ontology-in-sdlaf#wholeHolds",
         "FiresInRound1Unit": "https://example.org/south-park-ontology-in-sdlaf#firesInRound1Unit",
         "FiresInRound2Unit": "https://example.org/south-park-ontology-in-sdlaf#firesInRound2Unit",
         "FiresInRound3Unit": "https://example.org/south-park-ontology-in-sdlaf#firesInRound3Unit",
-        "FiresInRound4Unit": "https://example.org/south-park-ontology-in-sdlaf#firesInRound4Unit",
-        "FiresInRound5Unit": "https://example.org/south-park-ontology-in-sdlaf#firesInRound5Unit",
-        "FiresInRound6Unit": "https://example.org/south-park-ontology-in-sdlaf#firesInRound6Unit",
         "PendingUnit": "https://example.org/south-park-ontology-in-sdlaf#pendingUnit"
       }
     },
@@ -543,8 +528,8 @@
   },
   "junctions": {},
   "conclusionsFromAbsence": {
-    "derivedFields": 218,
-    "fromAbsence": 142,
+    "derivedFields": 203,
+    "fromAbsence": 127,
     "neverFromAbsence": 76,
     "tablesCountedWithoutBeingDeclaredComplete": [
       "Ancestries",
@@ -605,48 +590,6 @@
       },
       {
         "table": "Ancestries",
-        "field": "CountOfPathsInRound4",
-        "restsOn": [
-          {
-            "kind": "rollup",
-            "over": "AncestryPaths",
-            "declaredComplete": false
-          }
-        ],
-        "inherits": [
-          "AncestryPaths.FiresInRound4Unit"
-        ]
-      },
-      {
-        "table": "Ancestries",
-        "field": "CountOfPathsInRound5",
-        "restsOn": [
-          {
-            "kind": "rollup",
-            "over": "AncestryPaths",
-            "declaredComplete": false
-          }
-        ],
-        "inherits": [
-          "AncestryPaths.FiresInRound5Unit"
-        ]
-      },
-      {
-        "table": "Ancestries",
-        "field": "CountOfPathsInRound6",
-        "restsOn": [
-          {
-            "kind": "rollup",
-            "over": "AncestryPaths",
-            "declaredComplete": false
-          }
-        ],
-        "inherits": [
-          "AncestryPaths.FiresInRound6Unit"
-        ]
-      },
-      {
-        "table": "Ancestries",
         "field": "CountOfPendingPaths",
         "restsOn": [
           {
@@ -684,7 +627,7 @@
         "field": "Holds",
         "restsOn": [],
         "inherits": [
-          "Ancestries.HoldsAfterRound6"
+          "Ancestries.HoldsAfterRound3"
         ]
       },
       {
@@ -712,33 +655,6 @@
         "inherits": [
           "Ancestries.CountOfPathsInRound3",
           "Ancestries.HoldsAfterRound2"
-        ]
-      },
-      {
-        "table": "Ancestries",
-        "field": "HoldsAfterRound4",
-        "restsOn": [],
-        "inherits": [
-          "Ancestries.CountOfPathsInRound4",
-          "Ancestries.HoldsAfterRound3"
-        ]
-      },
-      {
-        "table": "Ancestries",
-        "field": "HoldsAfterRound5",
-        "restsOn": [],
-        "inherits": [
-          "Ancestries.CountOfPathsInRound5",
-          "Ancestries.HoldsAfterRound4"
-        ]
-      },
-      {
-        "table": "Ancestries",
-        "field": "HoldsAfterRound6",
-        "restsOn": [],
-        "inherits": [
-          "Ancestries.CountOfPathsInRound6",
-          "Ancestries.HoldsAfterRound5"
         ]
       },
       {
@@ -812,33 +728,6 @@
       },
       {
         "table": "AncestryPaths",
-        "field": "FiresInRound4Unit",
-        "restsOn": [],
-        "inherits": [
-          "AncestryPaths.LowerHoldsAfterRound3",
-          "AncestryPaths.UpperHoldsAfterRound3"
-        ]
-      },
-      {
-        "table": "AncestryPaths",
-        "field": "FiresInRound5Unit",
-        "restsOn": [],
-        "inherits": [
-          "AncestryPaths.LowerHoldsAfterRound4",
-          "AncestryPaths.UpperHoldsAfterRound4"
-        ]
-      },
-      {
-        "table": "AncestryPaths",
-        "field": "FiresInRound6Unit",
-        "restsOn": [],
-        "inherits": [
-          "AncestryPaths.LowerHoldsAfterRound5",
-          "AncestryPaths.UpperHoldsAfterRound5"
-        ]
-      },
-      {
-        "table": "AncestryPaths",
         "field": "LowerHolds",
         "restsOn": [],
         "inherits": [
@@ -859,30 +748,6 @@
         "restsOn": [],
         "inherits": [
           "Ancestries.HoldsAfterRound2"
-        ]
-      },
-      {
-        "table": "AncestryPaths",
-        "field": "LowerHoldsAfterRound3",
-        "restsOn": [],
-        "inherits": [
-          "Ancestries.HoldsAfterRound3"
-        ]
-      },
-      {
-        "table": "AncestryPaths",
-        "field": "LowerHoldsAfterRound4",
-        "restsOn": [],
-        "inherits": [
-          "Ancestries.HoldsAfterRound4"
-        ]
-      },
-      {
-        "table": "AncestryPaths",
-        "field": "LowerHoldsAfterRound5",
-        "restsOn": [],
-        "inherits": [
-          "Ancestries.HoldsAfterRound5"
         ]
       },
       {
@@ -925,30 +790,6 @@
         "restsOn": [],
         "inherits": [
           "Ancestries.HoldsAfterRound2"
-        ]
-      },
-      {
-        "table": "AncestryPaths",
-        "field": "UpperHoldsAfterRound3",
-        "restsOn": [],
-        "inherits": [
-          "Ancestries.HoldsAfterRound3"
-        ]
-      },
-      {
-        "table": "AncestryPaths",
-        "field": "UpperHoldsAfterRound4",
-        "restsOn": [],
-        "inherits": [
-          "Ancestries.HoldsAfterRound4"
-        ]
-      },
-      {
-        "table": "AncestryPaths",
-        "field": "UpperHoldsAfterRound5",
-        "restsOn": [],
-        "inherits": [
-          "Ancestries.HoldsAfterRound5"
         ]
       },
       {

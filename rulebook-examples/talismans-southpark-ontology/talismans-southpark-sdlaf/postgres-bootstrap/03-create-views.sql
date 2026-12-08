@@ -84,7 +84,7 @@ SELECT
   calc_reasoning_count_of_self_parenthoods(t.reasoning_id) AS count_of_self_parenthoods,-- Parenthoods of someone with themselves.
   calc_reasoning_count_of_big_schools(t.reasoning_id) AS count_of_big_schools,  -- How many big schools the town has.
   calc_reasoning_is_consistent(t.reasoning_id) AS is_consistent,                -- No contradiction of her disjoint rule, and nothing the ontology's axioms forbid.
-  calc_reasoning_count_of_pending_ancestries(t.reasoning_id) AS count_of_pending_ancestries,-- Ancestors the Transitive rule concludes and six rounds did not reach (a line of more than 64 links).
+  calc_reasoning_count_of_pending_ancestries(t.reasoning_id) AS count_of_pending_ancestries,-- Ancestors the Transitive rule concludes and three rounds did not reach (a line of more than 8 links).
   calc_reasoning_is_complete(t.reasoning_id) AS is_complete,                    -- True when nothing is left to conclude: no two ancestries that hold meet without the ancestry they make up holding too.
   calc_reasoning_summary(t.reasoning_id) AS summary                             -- The whole world in one line.
 FROM reasoning t;
@@ -307,7 +307,7 @@ SELECT
 FROM grandparenthoods t;
 
 -- ----------------------------------------------------------------------------
--- vw_ancestries: Her fact isAncestorOf, which this rebuild added: one candidate row for every ordered pair of individuals (a formula cannot add a row). The pair holds when somebody stated it (IsStated), when the Subproperty rule is on and the first is known to be the second's parent, or when the Transitive rule joins two ancestries that meet (AncestryPaths). The Transitive rule is applied in six rounds, each doubling the reach, and Reasoning.IsComplete says whether a seventh would add anything. A closure field would say the same in one line, but its edges would have to be the parenthoods that hold, which is computed, and a workbook cannot close over a computed column.
+-- vw_ancestries: Her fact isAncestorOf, which this rebuild added: one candidate row for every ordered pair of individuals (a formula cannot add a row). The pair holds when somebody stated it (IsStated), when the Subproperty rule is on and the first is known to be the second's parent, or when the Transitive rule joins two ancestries that meet (AncestryPaths). The Transitive rule is applied in three rounds, each doubling the reach, and Reasoning.IsComplete says whether a fourth would add anything. A closure field would say the same in one line, but its edges would have to be the parenthoods that hold, which is computed, and a workbook cannot close over a computed column.
 -- Combines base table columns with calculated/lookup/aggregation fields.
 -- ----------------------------------------------------------------------------
 DROP VIEW IF EXISTS vw_ancestries CASCADE;
@@ -333,22 +333,16 @@ SELECT
   calc_ancestries_holds_after_round2(t.ancestry_id) AS holds_after_round2,      -- TRUE when the ancestry holds by the end of the second round: every line of up to 4 links. TRUE or not known, never FALSE.
   calc_ancestries_count_of_paths_in_round3(t.ancestry_id) AS count_of_paths_in_round3,-- Paths that conclude this ancestry in the third round.
   calc_ancestries_holds_after_round3(t.ancestry_id) AS holds_after_round3,      -- TRUE when the ancestry holds by the end of the third round: every line of up to 8 links. TRUE or not known, never FALSE.
-  calc_ancestries_count_of_paths_in_round4(t.ancestry_id) AS count_of_paths_in_round4,-- Paths that conclude this ancestry in the fourth round.
-  calc_ancestries_holds_after_round4(t.ancestry_id) AS holds_after_round4,      -- TRUE when the ancestry holds by the end of the fourth round: every line of up to 16 links. TRUE or not known, never FALSE.
-  calc_ancestries_count_of_paths_in_round5(t.ancestry_id) AS count_of_paths_in_round5,-- Paths that conclude this ancestry in the fifth round.
-  calc_ancestries_holds_after_round5(t.ancestry_id) AS holds_after_round5,      -- TRUE when the ancestry holds by the end of the fifth round: every line of up to 32 links. TRUE or not known, never FALSE.
-  calc_ancestries_count_of_paths_in_round6(t.ancestry_id) AS count_of_paths_in_round6,-- Paths that conclude this ancestry in the sixth round.
-  calc_ancestries_holds_after_round6(t.ancestry_id) AS holds_after_round6,      -- TRUE when the ancestry holds by the end of the sixth round: every line of up to 64 links. TRUE or not known, never FALSE.
   calc_ancestries_holds(t.ancestry_id) AS holds,                                -- Her fact isAncestorOf: TRUE when stated, or concluded by the Subproperty or the Transitive rule. TRUE or not known, never FALSE.
   calc_ancestries_is_concluded(t.ancestry_id) AS is_concluded,                  -- TRUE when the ancestry holds and nobody stated it.
   calc_ancestries_is_concluded_from_parenthood(t.ancestry_id) AS is_concluded_from_parenthood,-- A conclusion of the Subproperty rule: the ancestor is the descendant's parent.
   calc_ancestries_is_concluded_through_others(t.ancestry_id) AS is_concluded_through_others,-- A conclusion of the Transitive rule: an ancestor of an ancestor.
   calc_ancestries_count_of_pending_paths(t.ancestry_id) AS count_of_pending_paths,-- Paths whose two halves hold while this ancestry does not: what a further round would conclude.
-  calc_ancestries_is_pending(t.ancestry_id) AS is_pending                       -- True when the Transitive rule concludes this ancestry and six rounds did not reach it.
+  calc_ancestries_is_pending(t.ancestry_id) AS is_pending                       -- True when the Transitive rule concludes this ancestry and three rounds did not reach it.
 FROM ancestries t;
 
 -- ----------------------------------------------------------------------------
--- vw_ancestry_paths: Her Transitive rule (an ancestor of an ancestor is an ancestor), as rows: two ancestries that meet in the middle are a candidate for the ancestry they make up. Each round reads what held after the round before, so the reach doubles: two links, four, eight, up to 64 after the sixth. A path whose halves hold while its whole does not is pending, and Reasoning counts those.
+-- vw_ancestry_paths: Her Transitive rule (an ancestor of an ancestor is an ancestor), as rows: two ancestries that meet in the middle are a candidate for the ancestry they make up. Each round reads what held after the round before, so the reach doubles: two links after the first, four after the second, up to 8 after the third. A path whose halves hold while its whole does not is pending, and Reasoning counts those.
 -- Combines base table columns with calculated/lookup/aggregation fields.
 -- ----------------------------------------------------------------------------
 DROP VIEW IF EXISTS vw_ancestry_paths CASCADE;
@@ -371,22 +365,13 @@ SELECT
   calc_ancestry_paths_lower_holds_after_round1(t.ancestry_path_id) AS lower_holds_after_round1,-- Whether the lower ancestry holds after the first round.
   calc_ancestry_paths_upper_holds_after_round2(t.ancestry_path_id) AS upper_holds_after_round2,-- Whether the upper ancestry holds after the second round.
   calc_ancestry_paths_lower_holds_after_round2(t.ancestry_path_id) AS lower_holds_after_round2,-- Whether the lower ancestry holds after the second round.
-  calc_ancestry_paths_upper_holds_after_round3(t.ancestry_path_id) AS upper_holds_after_round3,-- Whether the upper ancestry holds after the third round.
-  calc_ancestry_paths_lower_holds_after_round3(t.ancestry_path_id) AS lower_holds_after_round3,-- Whether the lower ancestry holds after the third round.
-  calc_ancestry_paths_upper_holds_after_round4(t.ancestry_path_id) AS upper_holds_after_round4,-- Whether the upper ancestry holds after the fourth round.
-  calc_ancestry_paths_lower_holds_after_round4(t.ancestry_path_id) AS lower_holds_after_round4,-- Whether the lower ancestry holds after the fourth round.
-  calc_ancestry_paths_upper_holds_after_round5(t.ancestry_path_id) AS upper_holds_after_round5,-- Whether the upper ancestry holds after the fifth round.
-  calc_ancestry_paths_lower_holds_after_round5(t.ancestry_path_id) AS lower_holds_after_round5,-- Whether the lower ancestry holds after the fifth round.
   calc_ancestry_paths_upper_holds(t.ancestry_path_id) AS upper_holds,           -- Whether the upper ancestry holds.
   calc_ancestry_paths_lower_holds(t.ancestry_path_id) AS lower_holds,           -- Whether the lower ancestry holds.
   calc_ancestry_paths_whole_holds(t.ancestry_path_id) AS whole_holds,           -- Whether the ancestry the two make up holds.
   calc_ancestry_paths_fires_in_round1_unit(t.ancestry_path_id) AS fires_in_round1_unit,-- 1 when the Transitive rule is on and both halves hold going into the first round.
   calc_ancestry_paths_fires_in_round2_unit(t.ancestry_path_id) AS fires_in_round2_unit,-- 1 when the Transitive rule is on and both halves hold going into the second round.
   calc_ancestry_paths_fires_in_round3_unit(t.ancestry_path_id) AS fires_in_round3_unit,-- 1 when the Transitive rule is on and both halves hold going into the third round.
-  calc_ancestry_paths_fires_in_round4_unit(t.ancestry_path_id) AS fires_in_round4_unit,-- 1 when the Transitive rule is on and both halves hold going into the fourth round.
-  calc_ancestry_paths_fires_in_round5_unit(t.ancestry_path_id) AS fires_in_round5_unit,-- 1 when the Transitive rule is on and both halves hold going into the fifth round.
-  calc_ancestry_paths_fires_in_round6_unit(t.ancestry_path_id) AS fires_in_round6_unit,-- 1 when the Transitive rule is on and both halves hold going into the sixth round.
-  calc_ancestry_paths_pending_unit(t.ancestry_path_id) AS pending_unit          -- 1 when the Transitive rule is on and both halves hold, and the whole does not: six rounds were not enough to reach it.
+  calc_ancestry_paths_pending_unit(t.ancestry_path_id) AS pending_unit          -- 1 when the Transitive rule is on and both halves hold, and the whole does not: three rounds were not enough to reach it.
 FROM ancestry_paths t;
 
 -- ----------------------------------------------------------------------------

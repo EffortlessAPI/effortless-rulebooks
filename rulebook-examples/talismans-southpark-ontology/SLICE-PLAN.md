@@ -128,7 +128,7 @@ tool to call and when. Nothing of this is built yet.
 **Order of work** (each step tested and live on its own; the detailed steps 1 to 5 further down are how the first
 ones are done)
 1. Trim both rulebooks and mark the model with `Include` (step 1 below; Part A does it). Partly done: 20 fields removed, `Include` in
-   the town; the rounds (6 -> 3) and the fixed portrait crop are open.
+   the town, three rounds in both; the fixed portrait crop is open.
 2. A switch on every item, and what is on computed in the rulebook (step 2); the minimal OWL (step 3, partly done).
 3. Coming back as the merge above, for OWL, LinkML and Excel (steps 4 and 5). Start blank is done.
 4. The lap as data and as one automated test: the ten versions, and the lap from Start blank back to the graph with
@@ -418,7 +418,14 @@ project build, restart; the published site then needs a stage publish (productio
   are newer than `dist/`). Commit it with the build, never restore it: a published stage runs the `dist/` it was
   released with. (Found 2026-12-08; until then this note said a test rewrote it, and it was restored with
   `git checkout`, which left the committed `dist/` older than its source.)
-- Still open in step 1: rounds (above) and the fixed portrait crop. Steps 2 to 5 are untouched.
+- Still open in step 1: the fixed portrait crop. Steps 2 to 5 are untouched.
+- 2026-12-08 (Part A): three rounds, in both rulebooks. `tools/set-rounds.py` writes the town's Transitive rounds too, so
+  the two always have the same number (a test holds it). Her ontology's three rounds reach a line of four parents
+  (three when a link is stated from the child's end); the town's reach eight links. The two say the same whenever her
+  ontology finishes; the random walks of `two-rulebooks.test.mjs` now meet states it does not finish (long lines and
+  loops), and there they hold that it says so and that the town concluded everything it did. The two OWL downloads
+  are named apart (step 5's labels). `talismans-southpark-sdlaf/testing/test_sdlaf.py` had read fields the trim of
+  2026-12-07 removed (the closure, the sentences); it reads the kept ones now.
 - 2026-12-08: Start blank is live in the header of every tab (a `Scenarios` row, `blank`; see `CLAUDE.md`). The
   ten-stop design above is agreed; nothing else of it is built.
 

@@ -56,7 +56,7 @@ _Jessica Talisman's South Park ontology as an ordinary rulebook: Schema, Data, L
 | Count of Self Parenthoods | The number of the reasoning's parenthoods that are self links. | _Parenthoods of someone with themselves._ |
 | Count of Big Schools | The number of the reasoning's individuals that are big schools. | _How many big schools the town has._ |
 | Is Consistent | True when all of the following hold: the count of contradictions is 0 and the count of axiom violations is 0. | _No contradiction of her disjoint rule, and nothing the ontology's axioms forbid._ |
-| Count of Pending Ancestries | The number of the reasoning's ancestries that are pending. | _Ancestors the Transitive rule concludes and six rounds did not reach (a line of more than 64 links)._ |
+| Count of Pending Ancestries | The number of the reasoning's ancestries that are pending. | _Ancestors the Transitive rule concludes and three rounds did not reach (a line of more than 8 links)._ |
 | Is Complete | True when the count of pending ancestries is 0. | _True when nothing is left to conclude: no two ancestries that hold meet without the ancestry they make up holding too._ |
 | Summary | Computed as the count of stated facts, followed by “ stated facts, ”, followed by the count of conclusions, followed by “ conclusions, ”, followed by the count of contradictions, followed by “ contradictions”. | _The whole world in one line._ |
 
@@ -333,7 +333,7 @@ _ƒ marks a computed column._
 
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
-| **Ancestry** | Her fact isAncestorOf, which this rebuild added: one candidate row for every ordered pair of individuals (a formula cannot add a row). The pair holds when somebody stated it (IsStated), when the Subproperty rule is on and the first is known to be the second's parent, or when the Transitive rule joins two ancestries that meet (AncestryPaths). The Transitive rule is applied in six rounds, each doubling the reach, and Reasoning.IsComplete says whether a seventh would add anything. A closure field would say the same in one line, but its edges would have to be the parenthoods that hold, which is computed, and a workbook cannot close over a computed column. | — |
+| **Ancestry** | Her fact isAncestorOf, which this rebuild added: one candidate row for every ordered pair of individuals (a formula cannot add a row). The pair holds when somebody stated it (IsStated), when the Subproperty rule is on and the first is known to be the second's parent, or when the Transitive rule joins two ancestries that meet (AncestryPaths). The Transitive rule is applied in three rounds, each doubling the reach, and Reasoning.IsComplete says whether a fourth would add anything. A closure field would say the same in one line, but its edges would have to be the parenthoods that hold, which is computed, and a workbook cannot close over a computed column. | — |
 | Name | Computed as the ancestor label, followed by “ is ancestor of ”, followed by the descendant label. | _The ancestry in words._ |
 | Reasoning | A defined attribute. | _The world this row belongs to._ |
 | Ancestor | A defined attribute. | _The one who would be the ancestor._ |
@@ -353,27 +353,21 @@ _ƒ marks a computed column._
 | Holds After Round2 | True when at least one of the following holds: the holds after round1 flag is set or the count of paths in round2 is greater than 0. | _TRUE when the ancestry holds by the end of the second round: every line of up to 4 links. TRUE or not known, never FALSE._ |
 | Count of Paths in Round3 | The total fires in round3 unit across the ancestry paths related to the ancestry. | _Paths that conclude this ancestry in the third round._ |
 | Holds After Round3 | True when at least one of the following holds: the holds after round2 flag is set or the count of paths in round3 is greater than 0. | _TRUE when the ancestry holds by the end of the third round: every line of up to 8 links. TRUE or not known, never FALSE._ |
-| Count of Paths in Round4 | The total fires in round4 unit across the ancestry paths related to the ancestry. | _Paths that conclude this ancestry in the fourth round._ |
-| Holds After Round4 | True when at least one of the following holds: the holds after round3 flag is set or the count of paths in round4 is greater than 0. | _TRUE when the ancestry holds by the end of the fourth round: every line of up to 16 links. TRUE or not known, never FALSE._ |
-| Count of Paths in Round5 | The total fires in round5 unit across the ancestry paths related to the ancestry. | _Paths that conclude this ancestry in the fifth round._ |
-| Holds After Round5 | True when at least one of the following holds: the holds after round4 flag is set or the count of paths in round5 is greater than 0. | _TRUE when the ancestry holds by the end of the fifth round: every line of up to 32 links. TRUE or not known, never FALSE._ |
-| Count of Paths in Round6 | The total fires in round6 unit across the ancestry paths related to the ancestry. | _Paths that conclude this ancestry in the sixth round._ |
-| Holds After Round6 | True when at least one of the following holds: the holds after round5 flag is set or the count of paths in round6 is greater than 0. | _TRUE when the ancestry holds by the end of the sixth round: every line of up to 64 links. TRUE or not known, never FALSE._ |
-| Holds | True when the holds after round6 flag is set. | _Her fact isAncestorOf: TRUE when stated, or concluded by the Subproperty or the Transitive rule. TRUE or not known, never FALSE._ |
+| Holds | True when the holds after round3 flag is set. | _Her fact isAncestorOf: TRUE when stated, or concluded by the Subproperty or the Transitive rule. TRUE or not known, never FALSE._ |
 | Is Concluded | True when all of the following hold: the holds flag is set and the stated flag is not set. | _TRUE when the ancestry holds and nobody stated it._ |
 | Is Concluded From Parenthood | True when all of the following hold: the concluded flag is set and the follows from parenthood flag is set. | _A conclusion of the Subproperty rule: the ancestor is the descendant's parent._ |
 | Is Concluded Through Others | True when all of the following hold: the concluded flag is set and the follows from parenthood flag is not set. | _A conclusion of the Transitive rule: an ancestor of an ancestor._ |
 | Count of Pending Paths | The total pending unit across the ancestry paths related to the ancestry. | _Paths whose two halves hold while this ancestry does not: what a further round would conclude._ |
-| Is Pending | True when the count of pending paths is greater than 0. | _True when the Transitive rule concludes this ancestry and six rounds did not reach it._ |
+| Is Pending | True when the count of pending paths is greater than 0. | _True when the Transitive rule concludes this ancestry and three rounds did not reach it._ |
 
 <details open>
 <summary>Example data</summary>
 
-| Name ƒ | Pair Number | Is Stated | Ancestor Label ƒ | Descendant Label ƒ | Subproperty is on ƒ | Pair Key ƒ | Holding Parenthood Count ƒ | Follows From Parenthood ƒ | Holds Directly ƒ | Count of Paths in Round1 ƒ | Holds After Round1 ƒ | Count of Paths in Round2 ƒ | Holds After Round2 ƒ | Count of Paths in Round3 ƒ | Holds After Round3 ƒ | Count of Paths in Round4 ƒ | Holds After Round4 ƒ | Count of Paths in Round5 ƒ | Holds After Round5 ƒ | Count of Paths in Round6 ƒ | Holds After Round6 ƒ | Holds ƒ | Is Concluded ƒ | Is Concluded From Parenthood ƒ | Is Concluded Through Others ƒ | Count of Pending Paths ƒ | Is Pending ƒ |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Marvin is ancestor of Randy | 2 | false | Marvin | Randy | false | Marvin\|Randy | 1 | false | — | 0 | — | 0 | — | 0 | — | 0 | — | 0 | — | 0 | — | — | — | — | — | 0 | false |
-| Marvin is ancestor of Stan | 3 | false | Marvin | Stan | false | Marvin\|Stan | 0 | false | — | 0 | — | 0 | — | 0 | — | 0 | — | 0 | — | 0 | — | — | — | — | — | 0 | false |
-| Marvin is ancestor of Sharon | 4 | false | Marvin | Sharon | false | Marvin\|Sharon | 0 | false | — | 0 | — | 0 | — | 0 | — | 0 | — | 0 | — | 0 | — | — | — | — | — | 0 | false |
+| Name ƒ | Pair Number | Is Stated | Ancestor Label ƒ | Descendant Label ƒ | Subproperty is on ƒ | Pair Key ƒ | Holding Parenthood Count ƒ | Follows From Parenthood ƒ | Holds Directly ƒ | Count of Paths in Round1 ƒ | Holds After Round1 ƒ | Count of Paths in Round2 ƒ | Holds After Round2 ƒ | Count of Paths in Round3 ƒ | Holds After Round3 ƒ | Holds ƒ | Is Concluded ƒ | Is Concluded From Parenthood ƒ | Is Concluded Through Others ƒ | Count of Pending Paths ƒ | Is Pending ƒ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Marvin is ancestor of Randy | 2 | false | Marvin | Randy | false | Marvin\|Randy | 1 | false | — | 0 | — | 0 | — | 0 | — | — | — | — | — | 0 | false |
+| Marvin is ancestor of Stan | 3 | false | Marvin | Stan | false | Marvin\|Stan | 0 | false | — | 0 | — | 0 | — | 0 | — | — | — | — | — | 0 | false |
+| Marvin is ancestor of Sharon | 4 | false | Marvin | Sharon | false | Marvin\|Sharon | 0 | false | — | 0 | — | 0 | — | 0 | — | — | — | — | — | 0 | false |
 
 _ƒ marks a computed column._
 
@@ -381,7 +375,7 @@ _ƒ marks a computed column._
 
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
-| **Ancestry Path** | Her Transitive rule (an ancestor of an ancestor is an ancestor), as rows: two ancestries that meet in the middle are a candidate for the ancestry they make up. Each round reads what held after the round before, so the reach doubles: two links, four, eight, up to 64 after the sixth. A path whose halves hold while its whole does not is pending, and Reasoning counts those. | — |
+| **Ancestry Path** | Her Transitive rule (an ancestor of an ancestor is an ancestor), as rows: two ancestries that meet in the middle are a candidate for the ancestry they make up. Each round reads what held after the round before, so the reach doubles: two links after the first, four after the second, up to 8 after the third. A path whose halves hold while its whole does not is pending, and Reasoning counts those. | — |
 | Name | Computed as the ancestor label, followed by “ is ancestor of ”, followed by the descendant label, followed by “ through ”, followed by the middle label. | _The path in words._ |
 | Reasoning | A defined attribute. | _The world this row belongs to._ |
 | Upper | A defined attribute. | _The ancestry nearer the ancestor: from the ancestor to the one in the middle._ |
@@ -398,31 +392,22 @@ _ƒ marks a computed column._
 | Lower Holds After Round1 | True when the linked lower is holds after round1. | _Whether the lower ancestry holds after the first round._ |
 | Upper Holds After Round2 | True when the linked upper is holds after round2. | _Whether the upper ancestry holds after the second round._ |
 | Lower Holds After Round2 | True when the linked lower is holds after round2. | _Whether the lower ancestry holds after the second round._ |
-| Upper Holds After Round3 | True when the linked upper is holds after round3. | _Whether the upper ancestry holds after the third round._ |
-| Lower Holds After Round3 | True when the linked lower is holds after round3. | _Whether the lower ancestry holds after the third round._ |
-| Upper Holds After Round4 | True when the linked upper is holds after round4. | _Whether the upper ancestry holds after the fourth round._ |
-| Lower Holds After Round4 | True when the linked lower is holds after round4. | _Whether the lower ancestry holds after the fourth round._ |
-| Upper Holds After Round5 | True when the linked upper is holds after round5. | _Whether the upper ancestry holds after the fifth round._ |
-| Lower Holds After Round5 | True when the linked lower is holds after round5. | _Whether the lower ancestry holds after the fifth round._ |
 | Upper Holds | True when the linked upper is holds. | _Whether the upper ancestry holds._ |
 | Lower Holds | True when the linked lower is holds. | _Whether the lower ancestry holds._ |
 | Whole Holds | True when the linked whole is holds. | _Whether the ancestry the two make up holds._ |
 | Fires in Round1 Unit | Determined by priority: 1 if all of the following hold: the transitive is on flag is set; the upper holds directly flag is set; and the lower holds directly flag is set; in all other cases, 0. | _1 when the Transitive rule is on and both halves hold going into the first round._ |
 | Fires in Round2 Unit | Determined by priority: 1 if all of the following hold: the transitive is on flag is set; the upper holds after round1 flag is set; and the lower holds after round1 flag is set; in all other cases, 0. | _1 when the Transitive rule is on and both halves hold going into the second round._ |
 | Fires in Round3 Unit | Determined by priority: 1 if all of the following hold: the transitive is on flag is set; the upper holds after round2 flag is set; and the lower holds after round2 flag is set; in all other cases, 0. | _1 when the Transitive rule is on and both halves hold going into the third round._ |
-| Fires in Round4 Unit | Determined by priority: 1 if all of the following hold: the transitive is on flag is set; the upper holds after round3 flag is set; and the lower holds after round3 flag is set; in all other cases, 0. | _1 when the Transitive rule is on and both halves hold going into the fourth round._ |
-| Fires in Round5 Unit | Determined by priority: 1 if all of the following hold: the transitive is on flag is set; the upper holds after round4 flag is set; and the lower holds after round4 flag is set; in all other cases, 0. | _1 when the Transitive rule is on and both halves hold going into the fifth round._ |
-| Fires in Round6 Unit | Determined by priority: 1 if all of the following hold: the transitive is on flag is set; the upper holds after round5 flag is set; and the lower holds after round5 flag is set; in all other cases, 0. | _1 when the Transitive rule is on and both halves hold going into the sixth round._ |
-| Pending Unit | Determined by priority: 1 if all of the following hold: the transitive is on flag is set; the upper holds flag is set; the lower holds flag is set; and the whole holds flag is not set; in all other cases, 0. | _1 when the Transitive rule is on and both halves hold, and the whole does not: six rounds were not enough to reach it._ |
+| Pending Unit | Determined by priority: 1 if all of the following hold: the transitive is on flag is set; the upper holds flag is set; the lower holds flag is set; and the whole holds flag is not set; in all other cases, 0. | _1 when the Transitive rule is on and both halves hold, and the whole does not: three rounds were not enough to reach it._ |
 
 <details open>
 <summary>Example data</summary>
 
-| Name ƒ | Path Number | Ancestor Label ƒ | Middle Label ƒ | Descendant Label ƒ | Transitive is on ƒ | Upper Holds Directly ƒ | Lower Holds Directly ƒ | Upper Holds After Round1 ƒ | Lower Holds After Round1 ƒ | Upper Holds After Round2 ƒ | Lower Holds After Round2 ƒ | Upper Holds After Round3 ƒ | Lower Holds After Round3 ƒ | Upper Holds After Round4 ƒ | Lower Holds After Round4 ƒ | Upper Holds After Round5 ƒ | Lower Holds After Round5 ƒ | Upper Holds ƒ | Lower Holds ƒ | Whole Holds ƒ | Fires in Round1 Unit ƒ | Fires in Round2 Unit ƒ | Fires in Round3 Unit ƒ | Fires in Round4 Unit ƒ | Fires in Round5 Unit ƒ | Fires in Round6 Unit ƒ | Pending Unit ƒ |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Marvin is ancestor of Stan through Randy | 8 | Marvin | Randy | Stan | false | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| Marvin is ancestor of Sharon through Randy | 9 | Marvin | Randy | Sharon | false | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| Marvin is ancestor of Shelly through Randy | 10 | Marvin | Randy | Shelly | false | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Name ƒ | Path Number | Ancestor Label ƒ | Middle Label ƒ | Descendant Label ƒ | Transitive is on ƒ | Upper Holds Directly ƒ | Lower Holds Directly ƒ | Upper Holds After Round1 ƒ | Lower Holds After Round1 ƒ | Upper Holds After Round2 ƒ | Lower Holds After Round2 ƒ | Upper Holds ƒ | Lower Holds ƒ | Whole Holds ƒ | Fires in Round1 Unit ƒ | Fires in Round2 Unit ƒ | Fires in Round3 Unit ƒ | Pending Unit ƒ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Marvin is ancestor of Stan through Randy | 8 | Marvin | Randy | Stan | false | — | — | — | — | — | — | — | — | — | 0 | 0 | 0 | 0 |
+| Marvin is ancestor of Sharon through Randy | 9 | Marvin | Randy | Sharon | false | — | — | — | — | — | — | — | — | — | 0 | 0 | 0 | 0 |
+| Marvin is ancestor of Shelly through Randy | 10 | Marvin | Randy | Shelly | false | — | — | — | — | — | — | — | — | — | 0 | 0 | 0 | 0 |
 
 _ƒ marks a computed column._
 
@@ -933,59 +918,44 @@ but clunky — a flag for an optional downstream reword pass, not a defect._
 | **DR-163 Holds After Round2** | An ancestry is considered to hold an after round2 if at least one of the following holds: the holds after round1 flag is set or the count of paths in round2 is greater than 0. |
 | **DR-164 Count of Paths in Round3** | An ancestry's count of paths in round3 is the total fires in round3 unit across the ancestry paths related to the ancestry. |
 | **DR-165 Holds After Round3** | An ancestry is considered to hold an after round3 if at least one of the following holds: the holds after round2 flag is set or the count of paths in round3 is greater than 0. |
-| **DR-166 Count of Paths in Round4** | An ancestry's count of paths in round4 is the total fires in round4 unit across the ancestry paths related to the ancestry. |
-| **DR-167 Holds After Round4** | An ancestry is considered to hold an after round4 if at least one of the following holds: the holds after round3 flag is set or the count of paths in round4 is greater than 0. |
-| **DR-168 Count of Paths in Round5** | An ancestry's count of paths in round5 is the total fires in round5 unit across the ancestry paths related to the ancestry. |
-| **DR-169 Holds After Round5** | An ancestry is considered to hold an after round5 if at least one of the following holds: the holds after round4 flag is set or the count of paths in round5 is greater than 0. |
-| **DR-170 Count of Paths in Round6** | An ancestry's count of paths in round6 is the total fires in round6 unit across the ancestry paths related to the ancestry. |
-| **DR-171 Holds After Round6** | An ancestry is considered to hold an after round6 if at least one of the following holds: the holds after round5 flag is set or the count of paths in round6 is greater than 0. |
-| **DR-172 Holds** | An ancestry is considered to hold only if the ancestry is considered to hold an after round6. |
-| **DR-173 Is Concluded** | An ancestry is considered concluded if all of the following hold: the holds flag is set and the stated flag is not set. |
-| **DR-174 Is Concluded From Parenthood** | An ancestry is considered a concluded from parenthood if all of the following hold: the concluded flag is set and the follows from parenthood flag is set. |
-| **DR-175 Is Concluded Through Others** | An ancestry is considered a concluded through others if all of the following hold: the concluded flag is set and the follows from parenthood flag is not set. |
-| **DR-176 Count of Pending Paths** | An ancestry's count of pending paths is the total pending unit across the ancestry paths related to the ancestry. |
-| **DR-177 Is Pending** | An ancestry is considered pending if the count of pending paths is greater than 0. |
-| **DR-178 Name** | An ancestry path's name is computed as the ancestor label, followed by “ is ancestor of ”, followed by the descendant label, followed by “ through ”, followed by the middle label. |
-| **DR-179 Ancestor Label** | An ancestry path's ancestor label — taken from the linked upper. |
-| **DR-180 Middle Label** | An ancestry path's middle label is the descendant label of the ancestry path's upper. |
-| **DR-181 Descendant Label** | An ancestry path's descendant label — taken from the linked lower. |
-| **DR-182 Transitive is on** | An ancestry path's transitive is on when the linked reasoning is on. |
-| **DR-183 Upper Holds Directly** | An ancestry path's upper holds directly when the linked upper is holds directly. |
-| **DR-184 Lower Holds Directly** | An ancestry path's lower holds directly when the linked lower is holds directly. |
-| **DR-185 Upper Holds After Round1** | An ancestry path's upper holds after round1 when the linked upper is holds after round1. |
-| **DR-186 Lower Holds After Round1** | An ancestry path's lower holds after round1 when the linked lower is holds after round1. |
-| **DR-187 Upper Holds After Round2** | An ancestry path's upper holds after round2 when the linked upper is holds after round2. |
-| **DR-188 Lower Holds After Round2** | An ancestry path's lower holds after round2 when the linked lower is holds after round2. |
-| **DR-189 Upper Holds After Round3** | An ancestry path's upper holds after round3 when the linked upper is holds after round3. |
-| **DR-190 Lower Holds After Round3** | An ancestry path's lower holds after round3 when the linked lower is holds after round3. |
-| **DR-191 Upper Holds After Round4** | An ancestry path's upper holds after round4 when the linked upper is holds after round4. |
-| **DR-192 Lower Holds After Round4** | An ancestry path's lower holds after round4 when the linked lower is holds after round4. |
-| **DR-193 Upper Holds After Round5** | An ancestry path's upper holds after round5 when the linked upper is holds after round5. |
-| **DR-194 Lower Holds After Round5** | An ancestry path's lower holds after round5 when the linked lower is holds after round5. |
-| **DR-195 Upper Holds** | An ancestry path's upper holds when the linked upper is holds. |
-| **DR-196 Lower Holds** | An ancestry path's lower holds when the linked lower is holds. |
-| **DR-197 Whole Holds** | An ancestry path's whole holds when the linked whole is holds. |
-| **DR-198 Fires in Round1 Unit** | The ancestry path's fires in round1 unit is determined by the following priority:<br>1. 1, if all of the following hold: the transitive is on flag is set; the upper holds directly flag is set; and the lower holds directly flag is set;<br>2. in all other cases, 0. |
-| **DR-199 Fires in Round2 Unit** | The ancestry path's fires in round2 unit is determined by the following priority:<br>1. 1, if all of the following hold: the transitive is on flag is set; the upper holds after round1 flag is set; and the lower holds after round1 flag is set;<br>2. in all other cases, 0. |
-| **DR-200 Fires in Round3 Unit** | The ancestry path's fires in round3 unit is determined by the following priority:<br>1. 1, if all of the following hold: the transitive is on flag is set; the upper holds after round2 flag is set; and the lower holds after round2 flag is set;<br>2. in all other cases, 0. |
-| **DR-201 Fires in Round4 Unit** | The ancestry path's fires in round4 unit is determined by the following priority:<br>1. 1, if all of the following hold: the transitive is on flag is set; the upper holds after round3 flag is set; and the lower holds after round3 flag is set;<br>2. in all other cases, 0. |
-| **DR-202 Fires in Round5 Unit** | The ancestry path's fires in round5 unit is determined by the following priority:<br>1. 1, if all of the following hold: the transitive is on flag is set; the upper holds after round4 flag is set; and the lower holds after round4 flag is set;<br>2. in all other cases, 0. |
-| **DR-203 Fires in Round6 Unit** | The ancestry path's fires in round6 unit is determined by the following priority:<br>1. 1, if all of the following hold: the transitive is on flag is set; the upper holds after round5 flag is set; and the lower holds after round5 flag is set;<br>2. in all other cases, 0. |
-| **DR-204 Pending Unit** | The ancestry path's pending unit is determined by the following priority:<br>1. 1, if all of the following hold: the transitive is on flag is set; the upper holds flag is set; the lower holds flag is set; and the whole holds flag is not set;<br>2. in all other cases, 0. |
-| **DR-205 Name** | A grade level record's name is computed as the individual label, followed by “ has grade level ”, followed by the grade level. |
-| **DR-206 Individual Label** | A grade level record's individual label — taken from the linked individual. |
-| **DR-207 Individual Latest Seq** | A grade level record's individual latest seq is the latest grade level seq of the grade level record's individual. |
-| **DR-208 Is Current** | A grade level record is considered current if all of the following hold: the on flag is set and the stated seq is the individual latest seq. |
-| **DR-209 Name** | A role record's name is computed as the individual label, followed by “ has role ”, followed by the role. |
-| **DR-210 Individual Label** | A role record's individual label — taken from the linked individual. |
-| **DR-211 Individual Latest Seq** | A role record's individual latest seq is the latest role seq of the role record's individual. |
-| **DR-212 Is Current** | A role record is considered current if all of the following hold: the on flag is set and the stated seq is the individual latest seq. |
-| **DR-213 Name** | An other fact's name is computed as the subject, followed by a space, followed by the property, followed by a space, followed by the object text. |
-| **DR-214 Name** | An other property's name is the same as its label. |
-| **DR-215 Value is Individual** | An other property is flagged value is individual if the property kind is “object”. |
-| **DR-216 Count of Stated Facts** | An other property's count of stated facts is the number of other facts related to the other property. |
-| **DR-217 Name** | A fact pattern's name is the same as its fact pattern ID. |
-| **DR-218 Name** | A page text's name is the same as its page text ID. |
+| **DR-166 Holds** | An ancestry is considered to hold only if the ancestry is considered to hold an after round3. |
+| **DR-167 Is Concluded** | An ancestry is considered concluded if all of the following hold: the holds flag is set and the stated flag is not set. |
+| **DR-168 Is Concluded From Parenthood** | An ancestry is considered a concluded from parenthood if all of the following hold: the concluded flag is set and the follows from parenthood flag is set. |
+| **DR-169 Is Concluded Through Others** | An ancestry is considered a concluded through others if all of the following hold: the concluded flag is set and the follows from parenthood flag is not set. |
+| **DR-170 Count of Pending Paths** | An ancestry's count of pending paths is the total pending unit across the ancestry paths related to the ancestry. |
+| **DR-171 Is Pending** | An ancestry is considered pending if the count of pending paths is greater than 0. |
+| **DR-172 Name** | An ancestry path's name is computed as the ancestor label, followed by “ is ancestor of ”, followed by the descendant label, followed by “ through ”, followed by the middle label. |
+| **DR-173 Ancestor Label** | An ancestry path's ancestor label — taken from the linked upper. |
+| **DR-174 Middle Label** | An ancestry path's middle label is the descendant label of the ancestry path's upper. |
+| **DR-175 Descendant Label** | An ancestry path's descendant label — taken from the linked lower. |
+| **DR-176 Transitive is on** | An ancestry path's transitive is on when the linked reasoning is on. |
+| **DR-177 Upper Holds Directly** | An ancestry path's upper holds directly when the linked upper is holds directly. |
+| **DR-178 Lower Holds Directly** | An ancestry path's lower holds directly when the linked lower is holds directly. |
+| **DR-179 Upper Holds After Round1** | An ancestry path's upper holds after round1 when the linked upper is holds after round1. |
+| **DR-180 Lower Holds After Round1** | An ancestry path's lower holds after round1 when the linked lower is holds after round1. |
+| **DR-181 Upper Holds After Round2** | An ancestry path's upper holds after round2 when the linked upper is holds after round2. |
+| **DR-182 Lower Holds After Round2** | An ancestry path's lower holds after round2 when the linked lower is holds after round2. |
+| **DR-183 Upper Holds** | An ancestry path's upper holds when the linked upper is holds. |
+| **DR-184 Lower Holds** | An ancestry path's lower holds when the linked lower is holds. |
+| **DR-185 Whole Holds** | An ancestry path's whole holds when the linked whole is holds. |
+| **DR-186 Fires in Round1 Unit** | The ancestry path's fires in round1 unit is determined by the following priority:<br>1. 1, if all of the following hold: the transitive is on flag is set; the upper holds directly flag is set; and the lower holds directly flag is set;<br>2. in all other cases, 0. |
+| **DR-187 Fires in Round2 Unit** | The ancestry path's fires in round2 unit is determined by the following priority:<br>1. 1, if all of the following hold: the transitive is on flag is set; the upper holds after round1 flag is set; and the lower holds after round1 flag is set;<br>2. in all other cases, 0. |
+| **DR-188 Fires in Round3 Unit** | The ancestry path's fires in round3 unit is determined by the following priority:<br>1. 1, if all of the following hold: the transitive is on flag is set; the upper holds after round2 flag is set; and the lower holds after round2 flag is set;<br>2. in all other cases, 0. |
+| **DR-189 Pending Unit** | The ancestry path's pending unit is determined by the following priority:<br>1. 1, if all of the following hold: the transitive is on flag is set; the upper holds flag is set; the lower holds flag is set; and the whole holds flag is not set;<br>2. in all other cases, 0. |
+| **DR-190 Name** | A grade level record's name is computed as the individual label, followed by “ has grade level ”, followed by the grade level. |
+| **DR-191 Individual Label** | A grade level record's individual label — taken from the linked individual. |
+| **DR-192 Individual Latest Seq** | A grade level record's individual latest seq is the latest grade level seq of the grade level record's individual. |
+| **DR-193 Is Current** | A grade level record is considered current if all of the following hold: the on flag is set and the stated seq is the individual latest seq. |
+| **DR-194 Name** | A role record's name is computed as the individual label, followed by “ has role ”, followed by the role. |
+| **DR-195 Individual Label** | A role record's individual label — taken from the linked individual. |
+| **DR-196 Individual Latest Seq** | A role record's individual latest seq is the latest role seq of the role record's individual. |
+| **DR-197 Is Current** | A role record is considered current if all of the following hold: the on flag is set and the stated seq is the individual latest seq. |
+| **DR-198 Name** | An other fact's name is computed as the subject, followed by a space, followed by the property, followed by a space, followed by the object text. |
+| **DR-199 Name** | An other property's name is the same as its label. |
+| **DR-200 Value is Individual** | An other property is flagged value is individual if the property kind is “object”. |
+| **DR-201 Count of Stated Facts** | An other property's count of stated facts is the number of other facts related to the other property. |
+| **DR-202 Name** | A fact pattern's name is the same as its fact pattern ID. |
+| **DR-203 Name** | A page text's name is the same as its page text ID. |
 
 ## 5 Traceability to Schema
 
@@ -1159,13 +1129,7 @@ the same logic the rulebook stores, written for a business reader._
 | **Ancestries.HoldsAfterRound2** | formula | `If(Or(HoldsAfterRound1, CountOfPathsInRound2 > 0), True())` |
 | **Ancestries.CountOfPathsInRound3** | rollup | `Sum(AncestryPaths.FiresInRound3Unit via Whole)` |
 | **Ancestries.HoldsAfterRound3** | formula | `If(Or(HoldsAfterRound2, CountOfPathsInRound3 > 0), True())` |
-| **Ancestries.CountOfPathsInRound4** | rollup | `Sum(AncestryPaths.FiresInRound4Unit via Whole)` |
-| **Ancestries.HoldsAfterRound4** | formula | `If(Or(HoldsAfterRound3, CountOfPathsInRound4 > 0), True())` |
-| **Ancestries.CountOfPathsInRound5** | rollup | `Sum(AncestryPaths.FiresInRound5Unit via Whole)` |
-| **Ancestries.HoldsAfterRound5** | formula | `If(Or(HoldsAfterRound4, CountOfPathsInRound5 > 0), True())` |
-| **Ancestries.CountOfPathsInRound6** | rollup | `Sum(AncestryPaths.FiresInRound6Unit via Whole)` |
-| **Ancestries.HoldsAfterRound6** | formula | `If(Or(HoldsAfterRound5, CountOfPathsInRound6 > 0), True())` |
-| **Ancestries.Holds** | formula | `If(HoldsAfterRound6, True())` |
+| **Ancestries.Holds** | formula | `If(HoldsAfterRound3, True())` |
 | **Ancestries.IsConcluded** | formula | `If(And(Holds, Not(IsStated)), True())` |
 | **Ancestries.IsConcludedFromParenthood** | formula | `If(And(IsConcluded, FollowsFromParenthood), True())` |
 | **Ancestries.IsConcludedThroughOthers** | formula | `If(And(IsConcluded, Not(FollowsFromParenthood)), True())` |
@@ -1182,21 +1146,12 @@ the same logic the rulebook stores, written for a business reader._
 | **AncestryPaths.LowerHoldsAfterRound1** | lookup | `Lookup(Ancestries.HoldsAfterRound1 via Lower)` |
 | **AncestryPaths.UpperHoldsAfterRound2** | lookup | `Lookup(Ancestries.HoldsAfterRound2 via Upper)` |
 | **AncestryPaths.LowerHoldsAfterRound2** | lookup | `Lookup(Ancestries.HoldsAfterRound2 via Lower)` |
-| **AncestryPaths.UpperHoldsAfterRound3** | lookup | `Lookup(Ancestries.HoldsAfterRound3 via Upper)` |
-| **AncestryPaths.LowerHoldsAfterRound3** | lookup | `Lookup(Ancestries.HoldsAfterRound3 via Lower)` |
-| **AncestryPaths.UpperHoldsAfterRound4** | lookup | `Lookup(Ancestries.HoldsAfterRound4 via Upper)` |
-| **AncestryPaths.LowerHoldsAfterRound4** | lookup | `Lookup(Ancestries.HoldsAfterRound4 via Lower)` |
-| **AncestryPaths.UpperHoldsAfterRound5** | lookup | `Lookup(Ancestries.HoldsAfterRound5 via Upper)` |
-| **AncestryPaths.LowerHoldsAfterRound5** | lookup | `Lookup(Ancestries.HoldsAfterRound5 via Lower)` |
 | **AncestryPaths.UpperHolds** | lookup | `Lookup(Ancestries.Holds via Upper)` |
 | **AncestryPaths.LowerHolds** | lookup | `Lookup(Ancestries.Holds via Lower)` |
 | **AncestryPaths.WholeHolds** | lookup | `Lookup(Ancestries.Holds via Whole)` |
 | **AncestryPaths.FiresInRound1Unit** | formula | `If(And(TransitiveIsOn, UpperHoldsDirectly, LowerHoldsDirectly), 1, 0)` |
 | **AncestryPaths.FiresInRound2Unit** | formula | `If(And(TransitiveIsOn, UpperHoldsAfterRound1, LowerHoldsAfterRound1), 1, 0)` |
 | **AncestryPaths.FiresInRound3Unit** | formula | `If(And(TransitiveIsOn, UpperHoldsAfterRound2, LowerHoldsAfterRound2), 1, 0)` |
-| **AncestryPaths.FiresInRound4Unit** | formula | `If(And(TransitiveIsOn, UpperHoldsAfterRound3, LowerHoldsAfterRound3), 1, 0)` |
-| **AncestryPaths.FiresInRound5Unit** | formula | `If(And(TransitiveIsOn, UpperHoldsAfterRound4, LowerHoldsAfterRound4), 1, 0)` |
-| **AncestryPaths.FiresInRound6Unit** | formula | `If(And(TransitiveIsOn, UpperHoldsAfterRound5, LowerHoldsAfterRound5), 1, 0)` |
 | **AncestryPaths.PendingUnit** | formula | `If(And(TransitiveIsOn, UpperHolds, LowerHolds, Not(WholeHolds)), 1, 0)` |
 | **GradeLevelRecords.Name** | formula | `Concat(IndividualLabel, " has grade level ", GradeLevel)` |
 | **GradeLevelRecords.IndividualLabel** | lookup | `Lookup(Individuals.Label via Individual)` |

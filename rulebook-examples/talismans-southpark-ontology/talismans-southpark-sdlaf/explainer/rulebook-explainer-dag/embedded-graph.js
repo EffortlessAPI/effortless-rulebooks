@@ -75,7 +75,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {"name": "CountOfSelfParenthoods", "datatype": "integer", "type": "aggregation", "nullable": true, "formula": "=COUNTIFS(Parenthoods!{{Reasoning}}, Reasoning!{{ReasoningId}}, Parenthoods!{{IsSelfLink}}, TRUE())", "Description": "Parenthoods of someone with themselves."},
       {"name": "CountOfBigSchools", "datatype": "integer", "type": "aggregation", "nullable": true, "formula": "=COUNTIFS(Individuals!{{Reasoning}}, Reasoning!{{ReasoningId}}, Individuals!{{IsBigSchool}}, TRUE())", "Description": "How many big schools the town has."},
       {"name": "IsConsistent", "datatype": "boolean", "type": "calculated", "nullable": true, "Description": "No contradiction of her disjoint rule, and nothing the ontology's axioms forbid.", "formula": "=AND({{CountOfContradictions}} = 0, {{CountOfAxiomViolations}} = 0)"},
-      {"name": "CountOfPendingAncestries", "datatype": "integer", "type": "aggregation", "nullable": false, "Description": "Ancestors the Transitive rule concludes and six rounds did not reach (a line of more than 64 links).", "formula": "=COUNTIFS(Ancestries!{{Reasoning}}, Reasoning!{{ReasoningId}}, Ancestries!{{IsPending}}, TRUE())"},
+      {"name": "CountOfPendingAncestries", "datatype": "integer", "type": "aggregation", "nullable": false, "Description": "Ancestors the Transitive rule concludes and three rounds did not reach (a line of more than 8 links).", "formula": "=COUNTIFS(Ancestries!{{Reasoning}}, Reasoning!{{ReasoningId}}, Ancestries!{{IsPending}}, TRUE())"},
       {"name": "IsComplete", "datatype": "boolean", "type": "calculated", "nullable": false, "Description": "True when nothing is left to conclude: no two ancestries that hold meet without the ancestry they make up holding too.", "formula": "={{CountOfPendingAncestries}} = 0"},
       {"name": "Summary", "datatype": "string", "type": "calculated", "nullable": true, "Description": "The whole world in one line.", "formula": "=CONCAT({{CountOfStatedFacts}}, \" stated facts, \", {{CountOfConclusions}}, \" conclusions, \", {{CountOfContradictions}}, \" contradictions\")"}
     ],
@@ -319,7 +319,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
     ]
   },
   "Ancestries": {
-    "Description": "Her fact isAncestorOf, which this rebuild added: one candidate row for every ordered pair of individuals (a formula cannot add a row). The pair holds when somebody stated it (IsStated), when the Subproperty rule is on and the first is known to be the second's parent, or when the Transitive rule joins two ancestries that meet (AncestryPaths). The Transitive rule is applied in six rounds, each doubling the reach, and Reasoning.IsComplete says whether a seventh would add anything. A closure field would say the same in one line, but its edges would have to be the parenthoods that hold, which is computed, and a workbook cannot close over a computed column.",
+    "Description": "Her fact isAncestorOf, which this rebuild added: one candidate row for every ordered pair of individuals (a formula cannot add a row). The pair holds when somebody stated it (IsStated), when the Subproperty rule is on and the first is known to be the second's parent, or when the Transitive rule joins two ancestries that meet (AncestryPaths). The Transitive rule is applied in three rounds, each doubling the reach, and Reasoning.IsComplete says whether a fourth would add anything. A closure field would say the same in one line, but its edges would have to be the parenthoods that hold, which is computed, and a workbook cannot close over a computed column.",
     "schema": [
       {"name": "AncestryId", "datatype": "string", "type": "raw", "nullable": false, "Description": "Key of the candidate: her fact's own key, ancestor|isAncestorOf|descendant."},
       {"name": "Name", "datatype": "string", "type": "calculated", "nullable": true, "Description": "The ancestry in words.", "formula": "=CONCAT({{AncestorLabel}}, \" is ancestor of \", {{DescendantLabel}})"},
@@ -341,18 +341,12 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {"name": "HoldsAfterRound2", "datatype": "boolean", "type": "calculated", "nullable": true, "Description": "TRUE when the ancestry holds by the end of the second round: every line of up to 4 links. TRUE or not known, never FALSE.", "formula": "=IF(OR({{HoldsAfterRound1}}, {{CountOfPathsInRound2}} > 0), TRUE())"},
       {"name": "CountOfPathsInRound3", "datatype": "integer", "type": "aggregation", "nullable": false, "Description": "Paths that conclude this ancestry in the third round.", "formula": "=SUMIFS(AncestryPaths!{{FiresInRound3Unit}}, AncestryPaths!{{Whole}}, Ancestries!{{AncestryId}})"},
       {"name": "HoldsAfterRound3", "datatype": "boolean", "type": "calculated", "nullable": true, "Description": "TRUE when the ancestry holds by the end of the third round: every line of up to 8 links. TRUE or not known, never FALSE.", "formula": "=IF(OR({{HoldsAfterRound2}}, {{CountOfPathsInRound3}} > 0), TRUE())"},
-      {"name": "CountOfPathsInRound4", "datatype": "integer", "type": "aggregation", "nullable": false, "Description": "Paths that conclude this ancestry in the fourth round.", "formula": "=SUMIFS(AncestryPaths!{{FiresInRound4Unit}}, AncestryPaths!{{Whole}}, Ancestries!{{AncestryId}})"},
-      {"name": "HoldsAfterRound4", "datatype": "boolean", "type": "calculated", "nullable": true, "Description": "TRUE when the ancestry holds by the end of the fourth round: every line of up to 16 links. TRUE or not known, never FALSE.", "formula": "=IF(OR({{HoldsAfterRound3}}, {{CountOfPathsInRound4}} > 0), TRUE())"},
-      {"name": "CountOfPathsInRound5", "datatype": "integer", "type": "aggregation", "nullable": false, "Description": "Paths that conclude this ancestry in the fifth round.", "formula": "=SUMIFS(AncestryPaths!{{FiresInRound5Unit}}, AncestryPaths!{{Whole}}, Ancestries!{{AncestryId}})"},
-      {"name": "HoldsAfterRound5", "datatype": "boolean", "type": "calculated", "nullable": true, "Description": "TRUE when the ancestry holds by the end of the fifth round: every line of up to 32 links. TRUE or not known, never FALSE.", "formula": "=IF(OR({{HoldsAfterRound4}}, {{CountOfPathsInRound5}} > 0), TRUE())"},
-      {"name": "CountOfPathsInRound6", "datatype": "integer", "type": "aggregation", "nullable": false, "Description": "Paths that conclude this ancestry in the sixth round.", "formula": "=SUMIFS(AncestryPaths!{{FiresInRound6Unit}}, AncestryPaths!{{Whole}}, Ancestries!{{AncestryId}})"},
-      {"name": "HoldsAfterRound6", "datatype": "boolean", "type": "calculated", "nullable": true, "Description": "TRUE when the ancestry holds by the end of the sixth round: every line of up to 64 links. TRUE or not known, never FALSE.", "formula": "=IF(OR({{HoldsAfterRound5}}, {{CountOfPathsInRound6}} > 0), TRUE())"},
-      {"name": "Holds", "datatype": "boolean", "type": "calculated", "nullable": true, "Description": "Her fact isAncestorOf: TRUE when stated, or concluded by the Subproperty or the Transitive rule. TRUE or not known, never FALSE.", "formula": "=IF({{HoldsAfterRound6}}, TRUE())"},
+      {"name": "Holds", "datatype": "boolean", "type": "calculated", "nullable": true, "Description": "Her fact isAncestorOf: TRUE when stated, or concluded by the Subproperty or the Transitive rule. TRUE or not known, never FALSE.", "formula": "=IF({{HoldsAfterRound3}}, TRUE())"},
       {"name": "IsConcluded", "datatype": "boolean", "type": "calculated", "nullable": true, "Description": "TRUE when the ancestry holds and nobody stated it.", "formula": "=IF(AND({{Holds}}, NOT({{IsStated}})), TRUE())"},
       {"name": "IsConcludedFromParenthood", "datatype": "boolean", "type": "calculated", "nullable": true, "Description": "A conclusion of the Subproperty rule: the ancestor is the descendant's parent.", "formula": "=IF(AND({{IsConcluded}}, {{FollowsFromParenthood}}), TRUE())"},
       {"name": "IsConcludedThroughOthers", "datatype": "boolean", "type": "calculated", "nullable": true, "Description": "A conclusion of the Transitive rule: an ancestor of an ancestor.", "formula": "=IF(AND({{IsConcluded}}, NOT({{FollowsFromParenthood}})), TRUE())"},
       {"name": "CountOfPendingPaths", "datatype": "integer", "type": "aggregation", "nullable": false, "Description": "Paths whose two halves hold while this ancestry does not: what a further round would conclude.", "formula": "=SUMIFS(AncestryPaths!{{PendingUnit}}, AncestryPaths!{{Whole}}, Ancestries!{{AncestryId}})"},
-      {"name": "IsPending", "datatype": "boolean", "type": "calculated", "nullable": false, "Description": "True when the Transitive rule concludes this ancestry and six rounds did not reach it.", "formula": "={{CountOfPendingPaths}} > 0"}
+      {"name": "IsPending", "datatype": "boolean", "type": "calculated", "nullable": false, "Description": "True when the Transitive rule concludes this ancestry and three rounds did not reach it.", "formula": "={{CountOfPendingPaths}} > 0"}
     ],
     "data": [
       {"AncestryId": "Marvin|isAncestorOf|Randy", "Reasoning": "south-park", "Ancestor": "Marvin", "Descendant": "Randy", "PairNumber": 2, "IsStated": false},
@@ -400,7 +394,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
     ]
   },
   "AncestryPaths": {
-    "Description": "Her Transitive rule (an ancestor of an ancestor is an ancestor), as rows: two ancestries that meet in the middle are a candidate for the ancestry they make up. Each round reads what held after the round before, so the reach doubles: two links, four, eight, up to 64 after the sixth. A path whose halves hold while its whole does not is pending, and Reasoning counts those.",
+    "Description": "Her Transitive rule (an ancestor of an ancestor is an ancestor), as rows: two ancestries that meet in the middle are a candidate for the ancestry they make up. Each round reads what held after the round before, so the reach doubles: two links after the first, four after the second, up to 8 after the third. A path whose halves hold while its whole does not is pending, and Reasoning counts those.",
     "schema": [
       {"name": "AncestryPathId", "datatype": "string", "type": "raw", "nullable": false, "Description": "Key of the candidate: the upper ancestry then the lower one."},
       {"name": "Name", "datatype": "string", "type": "calculated", "nullable": true, "Description": "The path in words.", "formula": "=CONCAT({{AncestorLabel}}, \" is ancestor of \", {{DescendantLabel}}, \" through \", {{MiddleLabel}})"},
@@ -419,22 +413,13 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {"name": "LowerHoldsAfterRound1", "datatype": "boolean", "type": "lookup", "nullable": true, "Description": "Whether the lower ancestry holds after the first round.", "formula": "=INDEX(Ancestries!{{HoldsAfterRound1}}, MATCH({{Lower}}, Ancestries!{{AncestryId}}, 0))"},
       {"name": "UpperHoldsAfterRound2", "datatype": "boolean", "type": "lookup", "nullable": true, "Description": "Whether the upper ancestry holds after the second round.", "formula": "=INDEX(Ancestries!{{HoldsAfterRound2}}, MATCH({{Upper}}, Ancestries!{{AncestryId}}, 0))"},
       {"name": "LowerHoldsAfterRound2", "datatype": "boolean", "type": "lookup", "nullable": true, "Description": "Whether the lower ancestry holds after the second round.", "formula": "=INDEX(Ancestries!{{HoldsAfterRound2}}, MATCH({{Lower}}, Ancestries!{{AncestryId}}, 0))"},
-      {"name": "UpperHoldsAfterRound3", "datatype": "boolean", "type": "lookup", "nullable": true, "Description": "Whether the upper ancestry holds after the third round.", "formula": "=INDEX(Ancestries!{{HoldsAfterRound3}}, MATCH({{Upper}}, Ancestries!{{AncestryId}}, 0))"},
-      {"name": "LowerHoldsAfterRound3", "datatype": "boolean", "type": "lookup", "nullable": true, "Description": "Whether the lower ancestry holds after the third round.", "formula": "=INDEX(Ancestries!{{HoldsAfterRound3}}, MATCH({{Lower}}, Ancestries!{{AncestryId}}, 0))"},
-      {"name": "UpperHoldsAfterRound4", "datatype": "boolean", "type": "lookup", "nullable": true, "Description": "Whether the upper ancestry holds after the fourth round.", "formula": "=INDEX(Ancestries!{{HoldsAfterRound4}}, MATCH({{Upper}}, Ancestries!{{AncestryId}}, 0))"},
-      {"name": "LowerHoldsAfterRound4", "datatype": "boolean", "type": "lookup", "nullable": true, "Description": "Whether the lower ancestry holds after the fourth round.", "formula": "=INDEX(Ancestries!{{HoldsAfterRound4}}, MATCH({{Lower}}, Ancestries!{{AncestryId}}, 0))"},
-      {"name": "UpperHoldsAfterRound5", "datatype": "boolean", "type": "lookup", "nullable": true, "Description": "Whether the upper ancestry holds after the fifth round.", "formula": "=INDEX(Ancestries!{{HoldsAfterRound5}}, MATCH({{Upper}}, Ancestries!{{AncestryId}}, 0))"},
-      {"name": "LowerHoldsAfterRound5", "datatype": "boolean", "type": "lookup", "nullable": true, "Description": "Whether the lower ancestry holds after the fifth round.", "formula": "=INDEX(Ancestries!{{HoldsAfterRound5}}, MATCH({{Lower}}, Ancestries!{{AncestryId}}, 0))"},
       {"name": "UpperHolds", "datatype": "boolean", "type": "lookup", "nullable": true, "Description": "Whether the upper ancestry holds.", "formula": "=INDEX(Ancestries!{{Holds}}, MATCH({{Upper}}, Ancestries!{{AncestryId}}, 0))"},
       {"name": "LowerHolds", "datatype": "boolean", "type": "lookup", "nullable": true, "Description": "Whether the lower ancestry holds.", "formula": "=INDEX(Ancestries!{{Holds}}, MATCH({{Lower}}, Ancestries!{{AncestryId}}, 0))"},
       {"name": "WholeHolds", "datatype": "boolean", "type": "lookup", "nullable": true, "Description": "Whether the ancestry the two make up holds.", "formula": "=INDEX(Ancestries!{{Holds}}, MATCH({{Whole}}, Ancestries!{{AncestryId}}, 0))"},
       {"name": "FiresInRound1Unit", "datatype": "integer", "type": "calculated", "nullable": false, "Description": "1 when the Transitive rule is on and both halves hold going into the first round.", "formula": "=IF(AND({{TransitiveIsOn}}, {{UpperHoldsDirectly}}, {{LowerHoldsDirectly}}), 1, 0)"},
       {"name": "FiresInRound2Unit", "datatype": "integer", "type": "calculated", "nullable": false, "Description": "1 when the Transitive rule is on and both halves hold going into the second round.", "formula": "=IF(AND({{TransitiveIsOn}}, {{UpperHoldsAfterRound1}}, {{LowerHoldsAfterRound1}}), 1, 0)"},
       {"name": "FiresInRound3Unit", "datatype": "integer", "type": "calculated", "nullable": false, "Description": "1 when the Transitive rule is on and both halves hold going into the third round.", "formula": "=IF(AND({{TransitiveIsOn}}, {{UpperHoldsAfterRound2}}, {{LowerHoldsAfterRound2}}), 1, 0)"},
-      {"name": "FiresInRound4Unit", "datatype": "integer", "type": "calculated", "nullable": false, "Description": "1 when the Transitive rule is on and both halves hold going into the fourth round.", "formula": "=IF(AND({{TransitiveIsOn}}, {{UpperHoldsAfterRound3}}, {{LowerHoldsAfterRound3}}), 1, 0)"},
-      {"name": "FiresInRound5Unit", "datatype": "integer", "type": "calculated", "nullable": false, "Description": "1 when the Transitive rule is on and both halves hold going into the fifth round.", "formula": "=IF(AND({{TransitiveIsOn}}, {{UpperHoldsAfterRound4}}, {{LowerHoldsAfterRound4}}), 1, 0)"},
-      {"name": "FiresInRound6Unit", "datatype": "integer", "type": "calculated", "nullable": false, "Description": "1 when the Transitive rule is on and both halves hold going into the sixth round.", "formula": "=IF(AND({{TransitiveIsOn}}, {{UpperHoldsAfterRound5}}, {{LowerHoldsAfterRound5}}), 1, 0)"},
-      {"name": "PendingUnit", "datatype": "integer", "type": "calculated", "nullable": false, "Description": "1 when the Transitive rule is on and both halves hold, and the whole does not: six rounds were not enough to reach it.", "formula": "=IF(AND({{TransitiveIsOn}}, {{UpperHolds}}, {{LowerHolds}}, NOT({{WholeHolds}})), 1, 0)"}
+      {"name": "PendingUnit", "datatype": "integer", "type": "calculated", "nullable": false, "Description": "1 when the Transitive rule is on and both halves hold, and the whole does not: three rounds were not enough to reach it.", "formula": "=IF(AND({{TransitiveIsOn}}, {{UpperHolds}}, {{LowerHolds}}, NOT({{WholeHolds}})), 1, 0)"}
     ],
     "data": [
       {"AncestryPathId": "Marvin|isAncestorOf|Randy then Randy|isAncestorOf|Stan", "Reasoning": "south-park", "Upper": "Marvin|isAncestorOf|Randy", "Lower": "Randy|isAncestorOf|Stan", "Whole": "Marvin|isAncestorOf|Stan", "PathNumber": 8},
@@ -5835,209 +5820,17 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           ]
         }
       },
-      "Ancestries.CountOfPathsInRound4": {
+      "Ancestries.Holds": {
         "table": "Ancestries",
-        "field": "CountOfPathsInRound4",
-        "kind": "rollup",
-        "rule": "An ancestry's count of paths in round4 is the total fires in round4 unit across the ancestry paths related to the ancestry.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "AncestryPaths",
-            "field": "FiresInRound4Unit",
-            "label": "fires in round4 unit"
-          },
-          {
-            "table": "AncestryPaths",
-            "field": "Whole",
-            "label": "whole"
-          },
-          {
-            "table": "Ancestries",
-            "field": "AncestryId",
-            "label": "ancestry ID"
-          }
-        ],
-        "structure": null
-      },
-      "Ancestries.HoldsAfterRound4": {
-        "table": "Ancestries",
-        "field": "HoldsAfterRound4",
+        "field": "Holds",
         "kind": "formula",
-        "rule": "An ancestry is considered to hold an after round4 if at least one of the following holds: the holds after round3 flag is set or the count of paths in round4 is greater than 0.",
+        "rule": "An ancestry is considered to hold only if the ancestry is considered to hold an after round3.",
         "mechanical": false,
         "refs": [
           {
             "table": "Ancestries",
             "field": "HoldsAfterRound3",
             "label": "holds after round3"
-          },
-          {
-            "table": "Ancestries",
-            "field": "CountOfPathsInRound4",
-            "label": "count of paths in round4"
-          }
-        ],
-        "structure": {
-          "kind": "priority",
-          "headline": "An ancestry is considered to hold an after round4 if any of the following:",
-          "cases": [],
-          "children": [
-            {
-              "kind": "any",
-              "children": [
-                {
-                  "kind": "leaf",
-                  "text": "the holds after round3 flag is set"
-                },
-                {
-                  "kind": "leaf",
-                  "text": "the count of paths in round4 is greater than 0"
-                }
-              ]
-            }
-          ]
-        }
-      },
-      "Ancestries.CountOfPathsInRound5": {
-        "table": "Ancestries",
-        "field": "CountOfPathsInRound5",
-        "kind": "rollup",
-        "rule": "An ancestry's count of paths in round5 is the total fires in round5 unit across the ancestry paths related to the ancestry.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "AncestryPaths",
-            "field": "FiresInRound5Unit",
-            "label": "fires in round5 unit"
-          },
-          {
-            "table": "AncestryPaths",
-            "field": "Whole",
-            "label": "whole"
-          },
-          {
-            "table": "Ancestries",
-            "field": "AncestryId",
-            "label": "ancestry ID"
-          }
-        ],
-        "structure": null
-      },
-      "Ancestries.HoldsAfterRound5": {
-        "table": "Ancestries",
-        "field": "HoldsAfterRound5",
-        "kind": "formula",
-        "rule": "An ancestry is considered to hold an after round5 if at least one of the following holds: the holds after round4 flag is set or the count of paths in round5 is greater than 0.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "Ancestries",
-            "field": "HoldsAfterRound4",
-            "label": "holds after round4"
-          },
-          {
-            "table": "Ancestries",
-            "field": "CountOfPathsInRound5",
-            "label": "count of paths in round5"
-          }
-        ],
-        "structure": {
-          "kind": "priority",
-          "headline": "An ancestry is considered to hold an after round5 if any of the following:",
-          "cases": [],
-          "children": [
-            {
-              "kind": "any",
-              "children": [
-                {
-                  "kind": "leaf",
-                  "text": "the holds after round4 flag is set"
-                },
-                {
-                  "kind": "leaf",
-                  "text": "the count of paths in round5 is greater than 0"
-                }
-              ]
-            }
-          ]
-        }
-      },
-      "Ancestries.CountOfPathsInRound6": {
-        "table": "Ancestries",
-        "field": "CountOfPathsInRound6",
-        "kind": "rollup",
-        "rule": "An ancestry's count of paths in round6 is the total fires in round6 unit across the ancestry paths related to the ancestry.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "AncestryPaths",
-            "field": "FiresInRound6Unit",
-            "label": "fires in round6 unit"
-          },
-          {
-            "table": "AncestryPaths",
-            "field": "Whole",
-            "label": "whole"
-          },
-          {
-            "table": "Ancestries",
-            "field": "AncestryId",
-            "label": "ancestry ID"
-          }
-        ],
-        "structure": null
-      },
-      "Ancestries.HoldsAfterRound6": {
-        "table": "Ancestries",
-        "field": "HoldsAfterRound6",
-        "kind": "formula",
-        "rule": "An ancestry is considered to hold an after round6 if at least one of the following holds: the holds after round5 flag is set or the count of paths in round6 is greater than 0.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "Ancestries",
-            "field": "HoldsAfterRound5",
-            "label": "holds after round5"
-          },
-          {
-            "table": "Ancestries",
-            "field": "CountOfPathsInRound6",
-            "label": "count of paths in round6"
-          }
-        ],
-        "structure": {
-          "kind": "priority",
-          "headline": "An ancestry is considered to hold an after round6 if any of the following:",
-          "cases": [],
-          "children": [
-            {
-              "kind": "any",
-              "children": [
-                {
-                  "kind": "leaf",
-                  "text": "the holds after round5 flag is set"
-                },
-                {
-                  "kind": "leaf",
-                  "text": "the count of paths in round6 is greater than 0"
-                }
-              ]
-            }
-          ]
-        }
-      },
-      "Ancestries.Holds": {
-        "table": "Ancestries",
-        "field": "Holds",
-        "kind": "formula",
-        "rule": "An ancestry is considered to hold only if the ancestry is considered to hold an after round6.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "Ancestries",
-            "field": "HoldsAfterRound6",
-            "label": "holds after round6"
           }
         ],
         "structure": null
@@ -6474,156 +6267,6 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         ],
         "structure": null
       },
-      "AncestryPaths.UpperHoldsAfterRound3": {
-        "table": "AncestryPaths",
-        "field": "UpperHoldsAfterRound3",
-        "kind": "lookup",
-        "rule": "An ancestry path's upper holds after round3 when the linked upper is holds after round3.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "Ancestries",
-            "field": "HoldsAfterRound3",
-            "label": "holds after round3"
-          },
-          {
-            "table": "AncestryPaths",
-            "field": "Upper",
-            "label": "upper"
-          },
-          {
-            "table": "Ancestries",
-            "field": "AncestryId",
-            "label": "ancestry ID"
-          }
-        ],
-        "structure": null
-      },
-      "AncestryPaths.LowerHoldsAfterRound3": {
-        "table": "AncestryPaths",
-        "field": "LowerHoldsAfterRound3",
-        "kind": "lookup",
-        "rule": "An ancestry path's lower holds after round3 when the linked lower is holds after round3.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "Ancestries",
-            "field": "HoldsAfterRound3",
-            "label": "holds after round3"
-          },
-          {
-            "table": "AncestryPaths",
-            "field": "Lower",
-            "label": "lower"
-          },
-          {
-            "table": "Ancestries",
-            "field": "AncestryId",
-            "label": "ancestry ID"
-          }
-        ],
-        "structure": null
-      },
-      "AncestryPaths.UpperHoldsAfterRound4": {
-        "table": "AncestryPaths",
-        "field": "UpperHoldsAfterRound4",
-        "kind": "lookup",
-        "rule": "An ancestry path's upper holds after round4 when the linked upper is holds after round4.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "Ancestries",
-            "field": "HoldsAfterRound4",
-            "label": "holds after round4"
-          },
-          {
-            "table": "AncestryPaths",
-            "field": "Upper",
-            "label": "upper"
-          },
-          {
-            "table": "Ancestries",
-            "field": "AncestryId",
-            "label": "ancestry ID"
-          }
-        ],
-        "structure": null
-      },
-      "AncestryPaths.LowerHoldsAfterRound4": {
-        "table": "AncestryPaths",
-        "field": "LowerHoldsAfterRound4",
-        "kind": "lookup",
-        "rule": "An ancestry path's lower holds after round4 when the linked lower is holds after round4.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "Ancestries",
-            "field": "HoldsAfterRound4",
-            "label": "holds after round4"
-          },
-          {
-            "table": "AncestryPaths",
-            "field": "Lower",
-            "label": "lower"
-          },
-          {
-            "table": "Ancestries",
-            "field": "AncestryId",
-            "label": "ancestry ID"
-          }
-        ],
-        "structure": null
-      },
-      "AncestryPaths.UpperHoldsAfterRound5": {
-        "table": "AncestryPaths",
-        "field": "UpperHoldsAfterRound5",
-        "kind": "lookup",
-        "rule": "An ancestry path's upper holds after round5 when the linked upper is holds after round5.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "Ancestries",
-            "field": "HoldsAfterRound5",
-            "label": "holds after round5"
-          },
-          {
-            "table": "AncestryPaths",
-            "field": "Upper",
-            "label": "upper"
-          },
-          {
-            "table": "Ancestries",
-            "field": "AncestryId",
-            "label": "ancestry ID"
-          }
-        ],
-        "structure": null
-      },
-      "AncestryPaths.LowerHoldsAfterRound5": {
-        "table": "AncestryPaths",
-        "field": "LowerHoldsAfterRound5",
-        "kind": "lookup",
-        "rule": "An ancestry path's lower holds after round5 when the linked lower is holds after round5.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "Ancestries",
-            "field": "HoldsAfterRound5",
-            "label": "holds after round5"
-          },
-          {
-            "table": "AncestryPaths",
-            "field": "Lower",
-            "label": "lower"
-          },
-          {
-            "table": "Ancestries",
-            "field": "AncestryId",
-            "label": "ancestry ID"
-          }
-        ],
-        "structure": null
-      },
       "AncestryPaths.UpperHolds": {
         "table": "AncestryPaths",
         "field": "UpperHolds",
@@ -6852,171 +6495,6 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
                   {
                     "kind": "leaf",
                     "text": "the lower holds after round2 flag is set"
-                  }
-                ]
-              }
-            },
-            {
-              "value": "0",
-              "when": null
-            }
-          ],
-          "children": null
-        }
-      },
-      "AncestryPaths.FiresInRound4Unit": {
-        "table": "AncestryPaths",
-        "field": "FiresInRound4Unit",
-        "kind": "formula",
-        "rule": "The ancestry path's fires in round4 unit is determined by the following priority:\n1. 1, if all of the following hold: the transitive is on flag is set; the upper holds after round3 flag is set; and the lower holds after round3 flag is set;\n2. in all other cases, 0.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "AncestryPaths",
-            "field": "TransitiveIsOn",
-            "label": "transitive is on"
-          },
-          {
-            "table": "AncestryPaths",
-            "field": "UpperHoldsAfterRound3",
-            "label": "upper holds after round3"
-          },
-          {
-            "table": "AncestryPaths",
-            "field": "LowerHoldsAfterRound3",
-            "label": "lower holds after round3"
-          }
-        ],
-        "structure": {
-          "kind": "priority",
-          "headline": "The ancestry path's fires in round4 unit is determined by the following priority:",
-          "cases": [
-            {
-              "value": "1",
-              "when": {
-                "kind": "all",
-                "children": [
-                  {
-                    "kind": "leaf",
-                    "text": "the transitive is on flag is set"
-                  },
-                  {
-                    "kind": "leaf",
-                    "text": "the upper holds after round3 flag is set"
-                  },
-                  {
-                    "kind": "leaf",
-                    "text": "the lower holds after round3 flag is set"
-                  }
-                ]
-              }
-            },
-            {
-              "value": "0",
-              "when": null
-            }
-          ],
-          "children": null
-        }
-      },
-      "AncestryPaths.FiresInRound5Unit": {
-        "table": "AncestryPaths",
-        "field": "FiresInRound5Unit",
-        "kind": "formula",
-        "rule": "The ancestry path's fires in round5 unit is determined by the following priority:\n1. 1, if all of the following hold: the transitive is on flag is set; the upper holds after round4 flag is set; and the lower holds after round4 flag is set;\n2. in all other cases, 0.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "AncestryPaths",
-            "field": "TransitiveIsOn",
-            "label": "transitive is on"
-          },
-          {
-            "table": "AncestryPaths",
-            "field": "UpperHoldsAfterRound4",
-            "label": "upper holds after round4"
-          },
-          {
-            "table": "AncestryPaths",
-            "field": "LowerHoldsAfterRound4",
-            "label": "lower holds after round4"
-          }
-        ],
-        "structure": {
-          "kind": "priority",
-          "headline": "The ancestry path's fires in round5 unit is determined by the following priority:",
-          "cases": [
-            {
-              "value": "1",
-              "when": {
-                "kind": "all",
-                "children": [
-                  {
-                    "kind": "leaf",
-                    "text": "the transitive is on flag is set"
-                  },
-                  {
-                    "kind": "leaf",
-                    "text": "the upper holds after round4 flag is set"
-                  },
-                  {
-                    "kind": "leaf",
-                    "text": "the lower holds after round4 flag is set"
-                  }
-                ]
-              }
-            },
-            {
-              "value": "0",
-              "when": null
-            }
-          ],
-          "children": null
-        }
-      },
-      "AncestryPaths.FiresInRound6Unit": {
-        "table": "AncestryPaths",
-        "field": "FiresInRound6Unit",
-        "kind": "formula",
-        "rule": "The ancestry path's fires in round6 unit is determined by the following priority:\n1. 1, if all of the following hold: the transitive is on flag is set; the upper holds after round5 flag is set; and the lower holds after round5 flag is set;\n2. in all other cases, 0.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "AncestryPaths",
-            "field": "TransitiveIsOn",
-            "label": "transitive is on"
-          },
-          {
-            "table": "AncestryPaths",
-            "field": "UpperHoldsAfterRound5",
-            "label": "upper holds after round5"
-          },
-          {
-            "table": "AncestryPaths",
-            "field": "LowerHoldsAfterRound5",
-            "label": "lower holds after round5"
-          }
-        ],
-        "structure": {
-          "kind": "priority",
-          "headline": "The ancestry path's fires in round6 unit is determined by the following priority:",
-          "cases": [
-            {
-              "value": "1",
-              "when": {
-                "kind": "all",
-                "children": [
-                  {
-                    "kind": "leaf",
-                    "text": "the transitive is on flag is set"
-                  },
-                  {
-                    "kind": "leaf",
-                    "text": "the upper holds after round5 flag is set"
-                  },
-                  {
-                    "kind": "leaf",
-                    "text": "the lower holds after round5 flag is set"
                   }
                 ]
               }
@@ -7542,4 +7020,4 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "WorldCases": "world case"
     }
   }
-}, stamp: "b3a176897504f63c" };
+}, stamp: "a5efb725129a5d2a" };

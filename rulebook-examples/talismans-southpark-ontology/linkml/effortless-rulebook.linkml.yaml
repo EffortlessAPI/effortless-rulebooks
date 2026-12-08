@@ -275,42 +275,42 @@ classes:
           erb:nullable: false
           erb:formula: =SUMIFS(Statements!{{InEffectUnit}}, Statements!{{Graph}}, {{GraphId}})
       CountOfConclusions:
-        description: Order 30. Facts that hold only because an enabled rule concluded them.
+        description: Order 18. Facts that hold only because an enabled rule concluded them.
         range: integer
         annotations:
           erb:fieldType: aggregation
           erb:nullable: false
           erb:formula: =SUMIFS(Statements!{{ConclusionUnit}}, Statements!{{Graph}}, {{GraphId}})
       CountOfViolations:
-        description: Order 30. Disjointness checks that found both links between the same pair.
+        description: Order 18. Disjointness checks that found both links between the same pair.
         range: integer
         annotations:
           erb:fieldType: aggregation
           erb:nullable: false
           erb:formula: =SUMIFS(DisjointChecks!{{ViolationUnit}}, DisjointChecks!{{Graph}}, {{GraphId}})
       IsConsistent:
-        description: Order 31. True when no enabled disjointness rule is violated.
+        description: Order 19. True when no enabled disjointness rule is violated.
         range: boolean
         annotations:
           erb:fieldType: calculated
           erb:nullable: false
           erb:formula: ={{CountOfViolations}} = 0
       CountOfPendingConclusions:
-        description: Order 32. Facts the rules that are on conclude and six rounds did not reach.
+        description: Order 20. Facts the rules that are on conclude and three rounds did not reach.
         range: integer
         annotations:
           erb:fieldType: aggregation
           erb:nullable: false
           erb:formula: =SUMIFS(Statements!{{PendingUnit}}, Statements!{{Graph}}, {{GraphId}})
       IsComplete:
-        description: 'Order 33. True when nothing is left to conclude: no rule that is on has premises that hold and a conclusion that does not. The facts that hold are then exactly what the stated facts and those rules entail.'
+        description: 'Order 21. True when nothing is left to conclude: no rule that is on has premises that hold and a conclusion that does not. The facts that hold are then exactly what the stated facts and those rules entail.'
         range: boolean
         annotations:
           erb:fieldType: calculated
           erb:nullable: false
           erb:formula: ={{CountOfPendingConclusions}} = 0
       ConclusionsMessage:
-        description: Order 31. The empty-state message for the conclusions panel, blank when there are conclusions.
+        description: Order 19. The empty-state message for the conclusions panel, blank when there are conclusions.
         range: string
         annotations:
           erb:fieldType: calculated
@@ -521,56 +521,56 @@ classes:
           erb:nullable: false
           erb:formula: ={{ThingId}}
       CountOfChildren:
-        description: Order 29. People this thing is a parent of, stated or concluded.
+        description: Order 17. People this thing is a parent of, stated or concluded.
         range: integer
         annotations:
           erb:fieldType: aggregation
           erb:nullable: false
           erb:formula: =SUMIFS(Statements!{{ParentUnit}}, Statements!{{Subject}}, {{ThingId}})
       CountOfGrandchildren:
-        description: Order 29. People this thing is a grandparent of.
+        description: Order 17. People this thing is a grandparent of.
         range: integer
         annotations:
           erb:fieldType: aggregation
           erb:nullable: false
           erb:formula: =SUMIFS(Statements!{{GrandparentUnit}}, Statements!{{Subject}}, {{ThingId}})
       CountOfDescendants:
-        description: Order 29. People this thing is an ancestor of.
+        description: Order 17. People this thing is an ancestor of.
         range: integer
         annotations:
           erb:fieldType: aggregation
           erb:nullable: false
           erb:formula: =SUMIFS(Statements!{{AncestorUnit}}, Statements!{{Subject}}, {{ThingId}})
       CountAsPlace:
-        description: Order 29. Holding attends facts whose object is this thing.
+        description: Order 17. Holding attends facts whose object is this thing.
         range: integer
         annotations:
           erb:fieldType: aggregation
           erb:nullable: false
           erb:formula: =SUMIFS(Statements!{{PlaceUnit}}, Statements!{{ObjectThing}}, {{ThingId}})
       CountAsSubject:
-        description: Order 29. Holding facts about this thing.
+        description: Order 17. Holding facts about this thing.
         range: integer
         annotations:
           erb:fieldType: aggregation
           erb:nullable: false
           erb:formula: =SUMIFS(Statements!{{HoldsUnit}}, Statements!{{Subject}}, {{ThingId}})
       CountAsObject:
-        description: Order 29. Holding facts that point at this thing.
+        description: Order 17. Holding facts that point at this thing.
         range: integer
         annotations:
           erb:fieldType: aggregation
           erb:nullable: false
           erb:formula: =SUMIFS(Statements!{{HoldsUnit}}, Statements!{{ObjectThing}}, {{ThingId}})
       IsInGraph:
-        description: Order 30. True when the graph draws this thing.
+        description: Order 18. True when the graph draws this thing.
         range: boolean
         annotations:
           erb:fieldType: calculated
           erb:nullable: false
           erb:formula: =OR({{CountAsSubject}} > 0, {{CountAsObject}} > 0)
       NodeKind:
-        description: 'Order 30. How the graph draws the thing: a class, a place someone attends, or a person.'
+        description: 'Order 18. How the graph draws the thing: a class, a place someone attends, or a person.'
         range: string
         annotations:
           erb:fieldType: calculated
@@ -973,98 +973,62 @@ classes:
         annotations:
           erb:fieldType: aggregation
           erb:formula: =SUMIFS(Firings!{{FiredInRound3Unit}}, Firings!{{Target}}, {{StatementId}})
-      HoldsAfterRound3:
-        description: 'Order 15. TRUE when the fact is in effect or a rule has concluded it by the end of the third round. Blank when nothing states or concludes it: not known, never FALSE (open world: removing a statement does not say that its opposite is true).'
+      Holds:
+        description: 'Order 15. TRUE when in effect or concluded by an enabled rule; the graph draws it. Every rule is applied to everything known, three times over, as her page''s own reasoner loops (CountOfFiringsInRound1 to 3); Graphs.IsComplete says whether one more round would add anything. Blank when nothing states or concludes it: not known, never FALSE (open world: removing a statement does not say that its opposite is true).'
         range: boolean
         annotations:
           erb:fieldType: calculated
           erb:formula: =IF(OR({{IsInEffect}}, {{CountOfFiringsInRound3}} > 0), TRUE())
-      CountOfFiringsInRound4:
-        description: 'Order 18. Rule applications that conclude this fact by the fourth round: those whose premises hold after the round before. One that fires in a round fires in every later round.'
-        range: integer
-        annotations:
-          erb:fieldType: aggregation
-          erb:formula: =SUMIFS(Firings!{{FiredInRound4Unit}}, Firings!{{Target}}, {{StatementId}})
-      HoldsAfterRound4:
-        description: 'Order 19. TRUE when the fact is in effect or a rule has concluded it by the end of the fourth round. Blank when nothing states or concludes it: not known, never FALSE (open world: removing a statement does not say that its opposite is true).'
-        range: boolean
-        annotations:
-          erb:fieldType: calculated
-          erb:formula: =IF(OR({{IsInEffect}}, {{CountOfFiringsInRound4}} > 0), TRUE())
-      CountOfFiringsInRound5:
-        description: 'Order 22. Rule applications that conclude this fact by the fifth round: those whose premises hold after the round before. One that fires in a round fires in every later round.'
-        range: integer
-        annotations:
-          erb:fieldType: aggregation
-          erb:formula: =SUMIFS(Firings!{{FiredInRound5Unit}}, Firings!{{Target}}, {{StatementId}})
-      HoldsAfterRound5:
-        description: 'Order 23. TRUE when the fact is in effect or a rule has concluded it by the end of the fifth round. Blank when nothing states or concludes it: not known, never FALSE (open world: removing a statement does not say that its opposite is true).'
-        range: boolean
-        annotations:
-          erb:fieldType: calculated
-          erb:formula: =IF(OR({{IsInEffect}}, {{CountOfFiringsInRound5}} > 0), TRUE())
-      CountOfFiringsInRound6:
-        description: 'Order 26. Rule applications that conclude this fact by the sixth round: those whose premises hold after the round before. One that fires in a round fires in every later round.'
-        range: integer
-        annotations:
-          erb:fieldType: aggregation
-          erb:formula: =SUMIFS(Firings!{{FiredInRound6Unit}}, Firings!{{Target}}, {{StatementId}})
-      Holds:
-        description: 'Order 27. TRUE when in effect or concluded by an enabled rule; the graph draws it. Every rule is applied to everything known, six times over, as her page''s own reasoner loops (CountOfFiringsInRound1 to 6); Graphs.IsComplete says whether one more round would add anything. Blank when nothing states or concludes it: not known, never FALSE (open world: removing a statement does not say that its opposite is true).'
-        range: boolean
-        annotations:
-          erb:fieldType: calculated
-          erb:formula: =IF(OR({{IsInEffect}}, {{CountOfFiringsInRound6}} > 0), TRUE())
       IsConclusion:
-        description: 'Order 28. TRUE when the fact holds only because a rule concluded it; drawn dashed. Blank otherwise: a stated fact is not a conclusion, and a fact nothing concludes is not known (never FALSE).'
+        description: 'Order 16. TRUE when the fact holds only because a rule concluded it; drawn dashed. Blank otherwise: a stated fact is not a conclusion, and a fact nothing concludes is not known (never FALSE).'
         range: boolean
         annotations:
           erb:fieldType: calculated
           erb:formula: =IF(AND({{Holds}}, NOT({{IsInEffect}})), TRUE())
       HoldsUnit:
-        description: Order 28. 1 when the fact holds.
+        description: Order 16. 1 when the fact holds.
         range: integer
         annotations:
           erb:fieldType: calculated
           erb:nullable: false
           erb:formula: =IF({{Holds}}, 1, 0)
       ConclusionUnit:
-        description: Order 29. 1 when the fact is a conclusion.
+        description: Order 17. 1 when the fact is a conclusion.
         range: integer
         annotations:
           erb:fieldType: calculated
           erb:nullable: false
           erb:formula: =IF({{IsConclusion}}, 1, 0)
       ConcludedRound:
-        description: Order 28. The round in which a rule first concluded this fact; 0 for a fact that is in effect, or not known.
+        description: Order 16. The round in which a rule first concluded this fact; 0 for a fact that is in effect, or not known.
         range: integer
         annotations:
           erb:fieldType: calculated
           erb:nullable: false
-          erb:formula: =IF({{IsInEffect}}, 0, IF({{HoldsAfterRound1}}, 1, IF({{HoldsAfterRound2}}, 2, IF({{HoldsAfterRound3}}, 3, IF({{HoldsAfterRound4}}, 4, IF({{HoldsAfterRound5}}, 5, IF({{Holds}}, 6, 0)))))))
+          erb:formula: =IF({{IsInEffect}}, 0, IF({{HoldsAfterRound1}}, 1, IF({{HoldsAfterRound2}}, 2, IF({{Holds}}, 3, 0))))
       AncestorUnit:
-        description: Order 28. 1 for a holding ancestor link.
+        description: Order 16. 1 for a holding ancestor link.
         range: integer
         annotations:
           erb:fieldType: calculated
           erb:nullable: false
           erb:formula: =IF(AND({{Holds}}, {{Property}} = "isAncestorOf"), 1, 0)
       ParentUnit:
-        description: Order 28. 1 for a holding parent link.
+        description: Order 16. 1 for a holding parent link.
         range: integer
         annotations:
           erb:fieldType: calculated
           erb:nullable: false
           erb:formula: =IF(AND({{Holds}}, {{Property}} = "isParentOf"), 1, 0)
       GrandparentUnit:
-        description: Order 28. 1 for a holding grandparent link.
+        description: Order 16. 1 for a holding grandparent link.
         range: integer
         annotations:
           erb:fieldType: calculated
           erb:nullable: false
           erb:formula: =IF(AND({{Holds}}, {{Property}} = "isGrandparentOf"), 1, 0)
       PlaceUnit:
-        description: Order 28. 1 for a holding attends link.
+        description: Order 16. 1 for a holding attends link.
         range: integer
         annotations:
           erb:fieldType: calculated
@@ -1078,14 +1042,14 @@ classes:
           erb:nullable: false
           erb:formula: =MINIFS(Firings!{{RoundOneOrderKey}}, Firings!{{Target}}, {{StatementId}}, Firings!{{RoundOneSingleFiredUnit}}, 1)
       SnapPosition:
-        description: 'Order 29. Where the page''s reasoner meets this fact as a premise: a stated fact at its list position; a fact a one-premise rule concluded from a stated fact after every stated fact, in the order it was concluded (her page''s order); any other conclusion after those, by its round.'
+        description: 'Order 17. Where the page''s reasoner meets this fact as a premise: a stated fact at its list position; a fact a one-premise rule concluded from a stated fact after every stated fact, in the order it was concluded (her page''s order); any other conclusion after those, by its round.'
         range: float
         annotations:
           erb:fieldType: calculated
           erb:nullable: false
           erb:formula: =IF({{IsInEffect}}, {{SortOrder}}, IF({{FirstRoundOneOrderKey}} > 0, 100000 + {{FirstRoundOneOrderKey}}, IF({{Holds}}, ({{ConcludedRound}} * 1000000) + {{SortOrder}}, 0)))
       FirstFiredOrderKey:
-        description: Order 32. Order key of the first rule application that concludes this fact, in the page reasoner's order.
+        description: Order 20. Order key of the first rule application that concludes this fact, in the page reasoner's order.
         range: float
         annotations:
           erb:fieldType: aggregation
@@ -1106,13 +1070,13 @@ classes:
           erb:nullable: false
           erb:formula: =IF({{ObjectThing}} = "", CONCAT("literal|", {{ObjectValue}}, "|", {{PropertyDatatype}}), {{ObjectThing}})
       ObjectThingNodeKind:
-        description: Order 31. How the graph draws the object thing.
+        description: Order 19. How the graph draws the object thing.
         range: string
         annotations:
           erb:fieldType: lookup
           erb:formula: =INDEX(Things!{{NodeKind}}, MATCH({{ObjectThing}}, Things!{{ThingId}}, 0))
       ObjectNodeKind:
-        description: 'Order 32. How the graph draws the object: a value, a class, a place or a person.'
+        description: 'Order 20. How the graph draws the object: a value, a class, a place or a person.'
         range: string
         annotations:
           erb:fieldType: calculated
@@ -1125,35 +1089,35 @@ classes:
           erb:fieldType: lookup
           erb:formula: =INDEX(Properties!{{ValueNodeLabel}}, MATCH({{Property}}, Properties!{{PropertyId}}, 0))
       CountOfViolationsAsFirst:
-        description: Order 30. Violated disjointness checks naming this fact first.
+        description: Order 18. Violated disjointness checks naming this fact first.
         range: integer
         annotations:
           erb:fieldType: aggregation
           erb:nullable: false
           erb:formula: =SUMIFS(DisjointChecks!{{ViolationUnit}}, DisjointChecks!{{First}}, {{StatementId}})
       CountOfViolationsAsSecond:
-        description: Order 30. Violated disjointness checks naming this fact second.
+        description: Order 18. Violated disjointness checks naming this fact second.
         range: integer
         annotations:
           erb:fieldType: aggregation
           erb:nullable: false
           erb:formula: =SUMIFS(DisjointChecks!{{ViolationUnit}}, DisjointChecks!{{Second}}, {{StatementId}})
       IsInContradiction:
-        description: Order 31. Part of a contradiction the disjoint rule found; drawn in the alarm colour.
+        description: Order 19. Part of a contradiction the disjoint rule found; drawn in the alarm colour.
         range: boolean
         annotations:
           erb:fieldType: calculated
           erb:nullable: false
           erb:formula: =OR({{CountOfViolationsAsFirst}} > 0, {{CountOfViolationsAsSecond}} > 0)
       CountOfPendingFirings:
-        description: 'Order 30. Rule applications whose premises hold while this fact does not: what a further round would conclude.'
+        description: 'Order 18. Rule applications whose premises hold while this fact does not: what a further round would conclude.'
         range: integer
         annotations:
           erb:fieldType: aggregation
           erb:nullable: false
           erb:formula: =SUMIFS(Firings!{{PendingUnit}}, Firings!{{Target}}, {{StatementId}})
       PendingUnit:
-        description: Order 31. 1 when the rules that are on conclude this fact, and six rounds did not reach it.
+        description: Order 19. 1 when the rules that are on conclude this fact, and three rounds did not reach it.
         range: integer
         annotations:
           erb:fieldType: calculated
@@ -1222,7 +1186,7 @@ classes:
           erb:fieldType: lookup
           erb:formula: =INDEX(Statements!{{ObjectText}}, MATCH({{Target}}, Statements!{{StatementId}}, 0))
       TargetIsConclusion:
-        description: Order 29. Whether the concluded fact is new.
+        description: Order 17. Whether the concluded fact is new.
         range: boolean
         annotations:
           erb:fieldType: lookup
@@ -1240,7 +1204,7 @@ classes:
           erb:fieldType: lookup
           erb:formula: =INDEX(Statements!{{ObjectNodeKey}}, MATCH({{Target}}, Statements!{{StatementId}}, 0))
       TargetFirstFiredOrderKey:
-        description: Order 33. The order key of the concluded fact's first application.
+        description: Order 21. The order key of the concluded fact's first application.
         range: float
         annotations:
           erb:fieldType: lookup
@@ -1317,56 +1281,20 @@ classes:
         annotations:
           erb:fieldType: lookup
           erb:formula: =INDEX(Statements!{{HoldsAfterRound2}}, MATCH({{Second}}, Statements!{{StatementId}}, 0))
-      FirstHoldsAfterRound3:
-        description: Order 16. Whether the premise holds after the third round.
-        range: boolean
-        annotations:
-          erb:fieldType: lookup
-          erb:formula: =INDEX(Statements!{{HoldsAfterRound3}}, MATCH({{First}}, Statements!{{StatementId}}, 0))
-      SecondHoldsAfterRound3:
-        description: Order 16. Whether the second premise holds after the third round.
-        range: boolean
-        annotations:
-          erb:fieldType: lookup
-          erb:formula: =INDEX(Statements!{{HoldsAfterRound3}}, MATCH({{Second}}, Statements!{{StatementId}}, 0))
-      FirstHoldsAfterRound4:
-        description: Order 20. Whether the premise holds after the fourth round.
-        range: boolean
-        annotations:
-          erb:fieldType: lookup
-          erb:formula: =INDEX(Statements!{{HoldsAfterRound4}}, MATCH({{First}}, Statements!{{StatementId}}, 0))
-      SecondHoldsAfterRound4:
-        description: Order 20. Whether the second premise holds after the fourth round.
-        range: boolean
-        annotations:
-          erb:fieldType: lookup
-          erb:formula: =INDEX(Statements!{{HoldsAfterRound4}}, MATCH({{Second}}, Statements!{{StatementId}}, 0))
-      FirstHoldsAfterRound5:
-        description: Order 24. Whether the premise holds after the fifth round.
-        range: boolean
-        annotations:
-          erb:fieldType: lookup
-          erb:formula: =INDEX(Statements!{{HoldsAfterRound5}}, MATCH({{First}}, Statements!{{StatementId}}, 0))
-      SecondHoldsAfterRound5:
-        description: Order 24. Whether the second premise holds after the fifth round.
-        range: boolean
-        annotations:
-          erb:fieldType: lookup
-          erb:formula: =INDEX(Statements!{{HoldsAfterRound5}}, MATCH({{Second}}, Statements!{{StatementId}}, 0))
       FirstHolds:
-        description: Order 28. Whether the premise holds.
+        description: Order 16. Whether the premise holds.
         range: boolean
         annotations:
           erb:fieldType: lookup
           erb:formula: =INDEX(Statements!{{Holds}}, MATCH({{First}}, Statements!{{StatementId}}, 0))
       SecondHolds:
-        description: Order 28. Whether the second premise holds.
+        description: Order 16. Whether the second premise holds.
         range: boolean
         annotations:
           erb:fieldType: lookup
           erb:formula: =INDEX(Statements!{{Holds}}, MATCH({{Second}}, Statements!{{StatementId}}, 0))
       TargetHolds:
-        description: Order 28. Whether the concluded fact holds.
+        description: Order 16. Whether the concluded fact holds.
         range: boolean
         annotations:
           erb:fieldType: lookup
@@ -1378,13 +1306,13 @@ classes:
           erb:fieldType: lookup
           erb:formula: =INDEX(Statements!{{Property}}, MATCH({{Target}}, Statements!{{StatementId}}, 0))
       FirstSnapPosition:
-        description: Order 30. Where the reasoner meets the premise.
+        description: Order 18. Where the reasoner meets the premise.
         range: float
         annotations:
           erb:fieldType: lookup
           erb:formula: =INDEX(Statements!{{SnapPosition}}, MATCH({{First}}, Statements!{{StatementId}}, 0))
       SecondSnapPosition:
-        description: Order 30. Where the reasoner meets the second premise.
+        description: Order 18. Where the reasoner meets the second premise.
         range: float
         annotations:
           erb:fieldType: lookup
@@ -1410,27 +1338,6 @@ classes:
           erb:fieldType: calculated
           erb:nullable: false
           erb:formula: =IF(AND({{RuleEnabled}}, {{FirstHoldsAfterRound2}}, OR({{Second}} = "", {{SecondHoldsAfterRound2}})), 1, 0)
-      FiredInRound4Unit:
-        description: 'Order 17. 1 when the rule is on and this application''s premises are among what holds after the third round: it fires in the fourth round.'
-        range: integer
-        annotations:
-          erb:fieldType: calculated
-          erb:nullable: false
-          erb:formula: =IF(AND({{RuleEnabled}}, {{FirstHoldsAfterRound3}}, OR({{Second}} = "", {{SecondHoldsAfterRound3}})), 1, 0)
-      FiredInRound5Unit:
-        description: 'Order 21. 1 when the rule is on and this application''s premises are among what holds after the fourth round: it fires in the fifth round.'
-        range: integer
-        annotations:
-          erb:fieldType: calculated
-          erb:nullable: false
-          erb:formula: =IF(AND({{RuleEnabled}}, {{FirstHoldsAfterRound4}}, OR({{Second}} = "", {{SecondHoldsAfterRound4}})), 1, 0)
-      FiredInRound6Unit:
-        description: 'Order 25. 1 when the rule is on and this application''s premises are among what holds after the fifth round: it fires in the sixth round.'
-        range: integer
-        annotations:
-          erb:fieldType: calculated
-          erb:nullable: false
-          erb:formula: =IF(AND({{RuleEnabled}}, {{FirstHoldsAfterRound5}}, OR({{Second}} = "", {{SecondHoldsAfterRound5}})), 1, 0)
       RoundOneSingleFiredUnit:
         description: Order 6. 1 when this is a one-premise application that fires from a stated fact, in the first round.
         range: integer
@@ -1446,42 +1353,42 @@ classes:
           erb:nullable: false
           erb:formula: =({{FirstSortOrder}} * 10) + {{KindSortOrder}}
       PendingUnit:
-        description: 'Order 29. 1 when the rule is on and the premises hold, and the conclusion does not: six rounds were not enough to reach it.'
+        description: 'Order 17. 1 when the rule is on and the premises hold, and the conclusion does not: three rounds were not enough to reach it.'
         range: integer
         annotations:
           erb:fieldType: calculated
           erb:nullable: false
           erb:formula: =IF(AND({{RuleEnabled}}, {{FirstHolds}}, OR({{Second}} = "", {{SecondHolds}}), NOT({{TargetHolds}})), 1, 0)
       FiredUnit:
-        description: Order 26. 1 when this application fires in one of the six rounds.
+        description: Order 14. 1 when this application fires in one of the three rounds.
         range: integer
         annotations:
           erb:fieldType: calculated
           erb:nullable: false
-          erb:formula: ={{FiredInRound6Unit}}
+          erb:formula: ={{FiredInRound3Unit}}
       Round:
-        description: 'Order 26. The round in which this application first fires: 1 when every premise is a stated fact, 2 when a premise was concluded in the first round, and so on; 0 when it does not fire.'
+        description: 'Order 14. The round in which this application first fires: 1 when every premise is a stated fact, 2 when a premise was concluded in the first round, and so on; 0 when it does not fire.'
         range: integer
         annotations:
           erb:fieldType: calculated
           erb:nullable: false
-          erb:formula: =IF({{FiredInRound1Unit}} = 1, 1, IF({{FiredInRound2Unit}} = 1, 2, IF({{FiredInRound3Unit}} = 1, 3, IF({{FiredInRound4Unit}} = 1, 4, IF({{FiredInRound5Unit}} = 1, 5, IF({{FiredInRound6Unit}} = 1, 6, 0))))))
+          erb:formula: =IF({{FiredInRound1Unit}} = 1, 1, IF({{FiredInRound2Unit}} = 1, 2, IF({{FiredInRound3Unit}} = 1, 3, 0)))
       OrderKey:
-        description: 'Order 31. The page reasoner''s order: by round, then premise, then rule kind, then second premise.'
+        description: 'Order 19. The page reasoner''s order: by round, then premise, then rule kind, then second premise.'
         range: float
         annotations:
           erb:fieldType: calculated
           erb:nullable: false
           erb:formula: =({{Round}} * 1000000000000000) + ({{FirstSnapPosition}} * 100000000) + ({{KindSortOrder}} * 10000000) + IF({{Second}} = "", 0, {{SecondSnapPosition}})
       IsChosen:
-        description: 'Order 34. The application the conclusions panel shows for its fact: the first one in the reasoner''s order.'
+        description: 'Order 22. The application the conclusions panel shows for its fact: the first one in the reasoner''s order.'
         range: boolean
         annotations:
           erb:fieldType: calculated
           erb:nullable: false
           erb:formula: =AND({{FiredUnit}} = 1, {{TargetIsConclusion}}, {{OrderKey}} = {{TargetFirstFiredOrderKey}})
       CardText:
-        description: Order 35. The conclusion card's provenance line, in the page's wording.
+        description: Order 23. The conclusion card's provenance line, in the page's wording.
         range: string
         annotations:
           erb:fieldType: calculated
@@ -1524,13 +1431,13 @@ classes:
           erb:fieldType: lookup
           erb:formula: =INDEX(Rules!{{IsEnabled}}, MATCH({{Rule}}, Rules!{{RuleId}}, 0))
       FirstHolds:
-        description: Order 28. Whether the first link holds.
+        description: Order 16. Whether the first link holds.
         range: boolean
         annotations:
           erb:fieldType: lookup
           erb:formula: =INDEX(Statements!{{Holds}}, MATCH({{First}}, Statements!{{StatementId}}, 0))
       SecondHolds:
-        description: Order 28. Whether the second link holds.
+        description: Order 16. Whether the second link holds.
         range: boolean
         annotations:
           erb:fieldType: lookup
@@ -1548,14 +1455,14 @@ classes:
           erb:fieldType: lookup
           erb:formula: =INDEX(Statements!{{ObjectLabel}}, MATCH({{First}}, Statements!{{StatementId}}, 0))
       ViolationUnit:
-        description: Order 29. 1 when both links hold.
+        description: Order 17. 1 when both links hold.
         range: integer
         annotations:
           erb:fieldType: calculated
           erb:nullable: false
           erb:formula: =IF(AND({{RuleEnabled}}, {{FirstHolds}}, {{SecondHolds}}), 1, 0)
       AlarmText:
-        description: Order 30. The page's contradiction alert, blank when there is none.
+        description: Order 18. The page's contradiction alert, blank when there is none.
         range: string
         annotations:
           erb:fieldType: calculated

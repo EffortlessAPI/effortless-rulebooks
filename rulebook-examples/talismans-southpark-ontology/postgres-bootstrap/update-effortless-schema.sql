@@ -2365,66 +2365,6 @@ RETURNS INTEGER AS $$
   SELECT ((SELECT COALESCE(SUM((((SELECT (CASE WHEN (COALESCE(calc_firings_rule_enabled(erb_r1.firing_id), FALSE) AND COALESCE((calc_firings_first_holds_after_round2(erb_r1.firing_id) = 'true'), FALSE) AND COALESCE((COALESCE(((NULLIF(erb_r1.second, '')) IS NULL OR (NULLIF(erb_r1.second, ''))::text = ''), FALSE) OR COALESCE((calc_firings_second_holds_after_round2(erb_r1.firing_id) = 'true'), FALSE)), FALSE)) THEN (1)::text ELSE (0)::text END)::integer))::integer)::numeric), 0) FROM firings erb_r1 WHERE target = p_statement_id))::integer;
 $$ LANGUAGE sql STABLE;
 
--- calc_statements_holds_after_round3
--- Field: Statements.HoldsAfterRound3
--- Type: calculated | DataType: boolean | Returns: BOOLEAN
-
-
-CREATE OR REPLACE FUNCTION calc_statements_holds_after_round3(p_statement_id TEXT)
-RETURNS BOOLEAN AS $$
-  SELECT (CASE WHEN (COALESCE(calc_statements_is_in_effect(p_statement_id), FALSE) OR COALESCE(COALESCE((calc_statements_count_of_firings_in_round3(p_statement_id))::NUMERIC, 0) > 0, FALSE)) THEN TRUE ELSE NULL END)::boolean;
-$$ LANGUAGE sql STABLE;
-
--- calc_statements_count_of_firings_in_round4
--- Field: Statements.CountOfFiringsInRound4
--- Type: aggregation | DataType: integer | Returns: INTEGER
-
-
-CREATE OR REPLACE FUNCTION calc_statements_count_of_firings_in_round4(p_statement_id TEXT)
-RETURNS INTEGER AS $$
-  SELECT ((SELECT COALESCE(SUM((((SELECT (CASE WHEN (COALESCE(calc_firings_rule_enabled(erb_r1.firing_id), FALSE) AND COALESCE((calc_firings_first_holds_after_round3(erb_r1.firing_id) = 'true'), FALSE) AND COALESCE((COALESCE(((NULLIF(erb_r1.second, '')) IS NULL OR (NULLIF(erb_r1.second, ''))::text = ''), FALSE) OR COALESCE((calc_firings_second_holds_after_round3(erb_r1.firing_id) = 'true'), FALSE)), FALSE)) THEN (1)::text ELSE (0)::text END)::integer))::integer)::numeric), 0) FROM firings erb_r1 WHERE target = p_statement_id))::integer;
-$$ LANGUAGE sql STABLE;
-
--- calc_statements_holds_after_round4
--- Field: Statements.HoldsAfterRound4
--- Type: calculated | DataType: boolean | Returns: BOOLEAN
-
-
-CREATE OR REPLACE FUNCTION calc_statements_holds_after_round4(p_statement_id TEXT)
-RETURNS BOOLEAN AS $$
-  SELECT (CASE WHEN (COALESCE(calc_statements_is_in_effect(p_statement_id), FALSE) OR COALESCE(COALESCE((calc_statements_count_of_firings_in_round4(p_statement_id))::NUMERIC, 0) > 0, FALSE)) THEN TRUE ELSE NULL END)::boolean;
-$$ LANGUAGE sql STABLE;
-
--- calc_statements_count_of_firings_in_round5
--- Field: Statements.CountOfFiringsInRound5
--- Type: aggregation | DataType: integer | Returns: INTEGER
-
-
-CREATE OR REPLACE FUNCTION calc_statements_count_of_firings_in_round5(p_statement_id TEXT)
-RETURNS INTEGER AS $$
-  SELECT ((SELECT COALESCE(SUM((((SELECT (CASE WHEN (COALESCE(calc_firings_rule_enabled(erb_r1.firing_id), FALSE) AND COALESCE((calc_firings_first_holds_after_round4(erb_r1.firing_id) = 'true'), FALSE) AND COALESCE((COALESCE(((NULLIF(erb_r1.second, '')) IS NULL OR (NULLIF(erb_r1.second, ''))::text = ''), FALSE) OR COALESCE((calc_firings_second_holds_after_round4(erb_r1.firing_id) = 'true'), FALSE)), FALSE)) THEN (1)::text ELSE (0)::text END)::integer))::integer)::numeric), 0) FROM firings erb_r1 WHERE target = p_statement_id))::integer;
-$$ LANGUAGE sql STABLE;
-
--- calc_statements_holds_after_round5
--- Field: Statements.HoldsAfterRound5
--- Type: calculated | DataType: boolean | Returns: BOOLEAN
-
-
-CREATE OR REPLACE FUNCTION calc_statements_holds_after_round5(p_statement_id TEXT)
-RETURNS BOOLEAN AS $$
-  SELECT (CASE WHEN (COALESCE(calc_statements_is_in_effect(p_statement_id), FALSE) OR COALESCE(COALESCE((calc_statements_count_of_firings_in_round5(p_statement_id))::NUMERIC, 0) > 0, FALSE)) THEN TRUE ELSE NULL END)::boolean;
-$$ LANGUAGE sql STABLE;
-
--- calc_statements_count_of_firings_in_round6
--- Field: Statements.CountOfFiringsInRound6
--- Type: aggregation | DataType: integer | Returns: INTEGER
-
-
-CREATE OR REPLACE FUNCTION calc_statements_count_of_firings_in_round6(p_statement_id TEXT)
-RETURNS INTEGER AS $$
-  SELECT ((SELECT COALESCE(SUM((((SELECT (CASE WHEN (COALESCE(calc_firings_rule_enabled(erb_r1.firing_id), FALSE) AND COALESCE((calc_firings_first_holds_after_round5(erb_r1.firing_id) = 'true'), FALSE) AND COALESCE((COALESCE(((NULLIF(erb_r1.second, '')) IS NULL OR (NULLIF(erb_r1.second, ''))::text = ''), FALSE) OR COALESCE((calc_firings_second_holds_after_round5(erb_r1.firing_id) = 'true'), FALSE)), FALSE)) THEN (1)::text ELSE (0)::text END)::integer))::integer)::numeric), 0) FROM firings erb_r1 WHERE target = p_statement_id))::integer;
-$$ LANGUAGE sql STABLE;
-
 -- calc_statements_holds
 -- Field: Statements.Holds
 -- Type: calculated | DataType: boolean | Returns: BOOLEAN
@@ -2432,7 +2372,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_statements_holds(p_statement_id TEXT)
 RETURNS BOOLEAN AS $$
-  SELECT (CASE WHEN (COALESCE(calc_statements_is_in_effect(p_statement_id), FALSE) OR COALESCE(COALESCE((calc_statements_count_of_firings_in_round6(p_statement_id))::NUMERIC, 0) > 0, FALSE)) THEN TRUE ELSE NULL END)::boolean;
+  SELECT (CASE WHEN (COALESCE(calc_statements_is_in_effect(p_statement_id), FALSE) OR COALESCE(COALESCE((calc_statements_count_of_firings_in_round3(p_statement_id))::NUMERIC, 0) > 0, FALSE)) THEN TRUE ELSE NULL END)::boolean;
 $$ LANGUAGE sql STABLE;
 
 -- calc_statements_is_conclusion
@@ -2472,7 +2412,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_statements_concluded_round(p_statement_id TEXT)
 RETURNS INTEGER AS $$
-  SELECT (CASE WHEN calc_statements_is_in_effect(p_statement_id) THEN (0)::text ELSE (CASE WHEN (calc_statements_holds_after_round1(p_statement_id) = 'true') THEN (1)::text ELSE (CASE WHEN (calc_statements_holds_after_round2(p_statement_id) = 'true') THEN (2)::text ELSE (CASE WHEN (calc_statements_holds_after_round3(p_statement_id) = 'true') THEN (3)::text ELSE (CASE WHEN (calc_statements_holds_after_round4(p_statement_id) = 'true') THEN (4)::text ELSE (CASE WHEN (calc_statements_holds_after_round5(p_statement_id) = 'true') THEN (5)::text ELSE (CASE WHEN calc_statements_holds(p_statement_id) THEN (6)::text ELSE (0)::text END)::text END)::text END)::text END)::text END)::text END)::text END)::integer;
+  SELECT (CASE WHEN calc_statements_is_in_effect(p_statement_id) THEN (0)::text ELSE (CASE WHEN (calc_statements_holds_after_round1(p_statement_id) = 'true') THEN (1)::text ELSE (CASE WHEN (calc_statements_holds_after_round2(p_statement_id) = 'true') THEN (2)::text ELSE (CASE WHEN calc_statements_holds(p_statement_id) THEN (3)::text ELSE (0)::text END)::text END)::text END)::text END)::integer;
 $$ LANGUAGE sql STABLE;
 
 -- calc_statements_ancestor_unit
@@ -2542,7 +2482,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_statements_first_fired_order_key(p_statement_id TEXT)
 RETURNS NUMERIC AS $$
-  SELECT ((SELECT COALESCE(MIN((((SELECT ((COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT ((COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT (calc_firings_round(erb_r1.firing_id)) AS v OFFSET 0) __safe_numeric), 0) * COALESCE(1000000000000000, 0))) AS v OFFSET 0) __safe_numeric), 0) + COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT ((COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT ((COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT (calc_firings_first_snap_position(erb_r1.firing_id)) AS v OFFSET 0) __safe_numeric), 0) * COALESCE(100000000, 0))) AS v OFFSET 0) __safe_numeric), 0) + COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT ((COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT ((COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT (calc_firings_kind_sort_order(erb_r1.firing_id)) AS v OFFSET 0) __safe_numeric), 0) * COALESCE(10000000, 0))) AS v OFFSET 0) __safe_numeric), 0) + COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT (CASE WHEN ((NULLIF(erb_r1.second, '')) IS NULL OR (NULLIF(erb_r1.second, ''))::text = '') THEN (0)::text ELSE (calc_firings_second_snap_position(erb_r1.firing_id))::text END) AS v OFFSET 0) __safe_numeric), 0))) AS v OFFSET 0) __safe_numeric), 0))) AS v OFFSET 0) __safe_numeric), 0)))::numeric))::numeric)::numeric), 0) FROM firings erb_r1 WHERE target = p_statement_id AND ((SELECT (calc_firings_fired_in_round6_unit(erb_r1.firing_id))::integer))::integer = 1))::numeric;
+  SELECT ((SELECT COALESCE(MIN((((SELECT ((COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT ((COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT (calc_firings_round(erb_r1.firing_id)) AS v OFFSET 0) __safe_numeric), 0) * COALESCE(1000000000000000, 0))) AS v OFFSET 0) __safe_numeric), 0) + COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT ((COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT ((COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT (calc_firings_first_snap_position(erb_r1.firing_id)) AS v OFFSET 0) __safe_numeric), 0) * COALESCE(100000000, 0))) AS v OFFSET 0) __safe_numeric), 0) + COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT ((COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT ((COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT (calc_firings_kind_sort_order(erb_r1.firing_id)) AS v OFFSET 0) __safe_numeric), 0) * COALESCE(10000000, 0))) AS v OFFSET 0) __safe_numeric), 0) + COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT (CASE WHEN ((NULLIF(erb_r1.second, '')) IS NULL OR (NULLIF(erb_r1.second, ''))::text = '') THEN (0)::text ELSE (calc_firings_second_snap_position(erb_r1.firing_id))::text END) AS v OFFSET 0) __safe_numeric), 0))) AS v OFFSET 0) __safe_numeric), 0))) AS v OFFSET 0) __safe_numeric), 0)))::numeric))::numeric)::numeric), 0) FROM firings erb_r1 WHERE target = p_statement_id AND ((SELECT (calc_firings_fired_in_round3_unit(erb_r1.firing_id))::integer))::integer = 1))::numeric;
 $$ LANGUAGE sql STABLE;
 
 -- calc_statements_subject_node_key
@@ -2867,72 +2807,6 @@ RETURNS BOOLEAN AS $$
   SELECT (SELECT calc_statements_holds_after_round2(statement_id) FROM statements WHERE statement_id = (SELECT second FROM firings WHERE firing_id = p_firing_id));
 $$ LANGUAGE sql STABLE;
 
--- calc_firings_first_holds_after_round3
--- Field: Firings.FirstHoldsAfterRound3
--- Type: lookup | DataType: boolean | Returns: BOOLEAN
--- Lookup: HoldsAfterRound3 from related Statements
-
-
-CREATE OR REPLACE FUNCTION calc_firings_first_holds_after_round3(p_firing_id TEXT)
-RETURNS BOOLEAN AS $$
-  SELECT (SELECT calc_statements_holds_after_round3(statement_id) FROM statements WHERE statement_id = (SELECT first FROM firings WHERE firing_id = p_firing_id));
-$$ LANGUAGE sql STABLE;
-
--- calc_firings_second_holds_after_round3
--- Field: Firings.SecondHoldsAfterRound3
--- Type: lookup | DataType: boolean | Returns: BOOLEAN
--- Lookup: HoldsAfterRound3 from related Statements
-
-
-CREATE OR REPLACE FUNCTION calc_firings_second_holds_after_round3(p_firing_id TEXT)
-RETURNS BOOLEAN AS $$
-  SELECT (SELECT calc_statements_holds_after_round3(statement_id) FROM statements WHERE statement_id = (SELECT second FROM firings WHERE firing_id = p_firing_id));
-$$ LANGUAGE sql STABLE;
-
--- calc_firings_first_holds_after_round4
--- Field: Firings.FirstHoldsAfterRound4
--- Type: lookup | DataType: boolean | Returns: BOOLEAN
--- Lookup: HoldsAfterRound4 from related Statements
-
-
-CREATE OR REPLACE FUNCTION calc_firings_first_holds_after_round4(p_firing_id TEXT)
-RETURNS BOOLEAN AS $$
-  SELECT (SELECT calc_statements_holds_after_round4(statement_id) FROM statements WHERE statement_id = (SELECT first FROM firings WHERE firing_id = p_firing_id));
-$$ LANGUAGE sql STABLE;
-
--- calc_firings_second_holds_after_round4
--- Field: Firings.SecondHoldsAfterRound4
--- Type: lookup | DataType: boolean | Returns: BOOLEAN
--- Lookup: HoldsAfterRound4 from related Statements
-
-
-CREATE OR REPLACE FUNCTION calc_firings_second_holds_after_round4(p_firing_id TEXT)
-RETURNS BOOLEAN AS $$
-  SELECT (SELECT calc_statements_holds_after_round4(statement_id) FROM statements WHERE statement_id = (SELECT second FROM firings WHERE firing_id = p_firing_id));
-$$ LANGUAGE sql STABLE;
-
--- calc_firings_first_holds_after_round5
--- Field: Firings.FirstHoldsAfterRound5
--- Type: lookup | DataType: boolean | Returns: BOOLEAN
--- Lookup: HoldsAfterRound5 from related Statements
-
-
-CREATE OR REPLACE FUNCTION calc_firings_first_holds_after_round5(p_firing_id TEXT)
-RETURNS BOOLEAN AS $$
-  SELECT (SELECT calc_statements_holds_after_round5(statement_id) FROM statements WHERE statement_id = (SELECT first FROM firings WHERE firing_id = p_firing_id));
-$$ LANGUAGE sql STABLE;
-
--- calc_firings_second_holds_after_round5
--- Field: Firings.SecondHoldsAfterRound5
--- Type: lookup | DataType: boolean | Returns: BOOLEAN
--- Lookup: HoldsAfterRound5 from related Statements
-
-
-CREATE OR REPLACE FUNCTION calc_firings_second_holds_after_round5(p_firing_id TEXT)
-RETURNS BOOLEAN AS $$
-  SELECT (SELECT calc_statements_holds_after_round5(statement_id) FROM statements WHERE statement_id = (SELECT second FROM firings WHERE firing_id = p_firing_id));
-$$ LANGUAGE sql STABLE;
-
 -- calc_firings_first_holds
 -- Field: Firings.FirstHolds
 -- Type: lookup | DataType: boolean | Returns: BOOLEAN
@@ -3092,36 +2966,6 @@ RETURNS INTEGER AS $$
   SELECT (CASE WHEN (COALESCE(calc_firings_rule_enabled(p_firing_id), FALSE) AND COALESCE((calc_firings_first_holds_after_round2(p_firing_id) = 'true'), FALSE) AND COALESCE((COALESCE((((SELECT NULLIF(second, '') FROM firings WHERE firing_id = p_firing_id)) IS NULL OR ((SELECT NULLIF(second, '') FROM firings WHERE firing_id = p_firing_id))::text = ''), FALSE) OR COALESCE((calc_firings_second_holds_after_round2(p_firing_id) = 'true'), FALSE)), FALSE)) THEN (1)::text ELSE (0)::text END)::integer;
 $$ LANGUAGE sql STABLE;
 
--- calc_firings_fired_in_round4_unit
--- Field: Firings.FiredInRound4Unit
--- Type: calculated | DataType: integer | Returns: INTEGER
-
-
-CREATE OR REPLACE FUNCTION calc_firings_fired_in_round4_unit(p_firing_id TEXT)
-RETURNS INTEGER AS $$
-  SELECT (CASE WHEN (COALESCE(calc_firings_rule_enabled(p_firing_id), FALSE) AND COALESCE((calc_firings_first_holds_after_round3(p_firing_id) = 'true'), FALSE) AND COALESCE((COALESCE((((SELECT NULLIF(second, '') FROM firings WHERE firing_id = p_firing_id)) IS NULL OR ((SELECT NULLIF(second, '') FROM firings WHERE firing_id = p_firing_id))::text = ''), FALSE) OR COALESCE((calc_firings_second_holds_after_round3(p_firing_id) = 'true'), FALSE)), FALSE)) THEN (1)::text ELSE (0)::text END)::integer;
-$$ LANGUAGE sql STABLE;
-
--- calc_firings_fired_in_round5_unit
--- Field: Firings.FiredInRound5Unit
--- Type: calculated | DataType: integer | Returns: INTEGER
-
-
-CREATE OR REPLACE FUNCTION calc_firings_fired_in_round5_unit(p_firing_id TEXT)
-RETURNS INTEGER AS $$
-  SELECT (CASE WHEN (COALESCE(calc_firings_rule_enabled(p_firing_id), FALSE) AND COALESCE((calc_firings_first_holds_after_round4(p_firing_id) = 'true'), FALSE) AND COALESCE((COALESCE((((SELECT NULLIF(second, '') FROM firings WHERE firing_id = p_firing_id)) IS NULL OR ((SELECT NULLIF(second, '') FROM firings WHERE firing_id = p_firing_id))::text = ''), FALSE) OR COALESCE((calc_firings_second_holds_after_round4(p_firing_id) = 'true'), FALSE)), FALSE)) THEN (1)::text ELSE (0)::text END)::integer;
-$$ LANGUAGE sql STABLE;
-
--- calc_firings_fired_in_round6_unit
--- Field: Firings.FiredInRound6Unit
--- Type: calculated | DataType: integer | Returns: INTEGER
-
-
-CREATE OR REPLACE FUNCTION calc_firings_fired_in_round6_unit(p_firing_id TEXT)
-RETURNS INTEGER AS $$
-  SELECT (CASE WHEN (COALESCE(calc_firings_rule_enabled(p_firing_id), FALSE) AND COALESCE((calc_firings_first_holds_after_round5(p_firing_id) = 'true'), FALSE) AND COALESCE((COALESCE((((SELECT NULLIF(second, '') FROM firings WHERE firing_id = p_firing_id)) IS NULL OR ((SELECT NULLIF(second, '') FROM firings WHERE firing_id = p_firing_id))::text = ''), FALSE) OR COALESCE((calc_firings_second_holds_after_round5(p_firing_id) = 'true'), FALSE)), FALSE)) THEN (1)::text ELSE (0)::text END)::integer;
-$$ LANGUAGE sql STABLE;
-
 -- calc_firings_round_one_single_fired_unit
 -- Field: Firings.RoundOneSingleFiredUnit
 -- Type: calculated | DataType: integer | Returns: INTEGER
@@ -3159,7 +3003,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_firings_fired_unit(p_firing_id TEXT)
 RETURNS INTEGER AS $$
-  SELECT (calc_firings_fired_in_round6_unit(p_firing_id))::integer;
+  SELECT (calc_firings_fired_in_round3_unit(p_firing_id))::integer;
 $$ LANGUAGE sql STABLE;
 
 -- calc_firings_round
@@ -3169,7 +3013,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_firings_round(p_firing_id TEXT)
 RETURNS INTEGER AS $$
-  SELECT (CASE WHEN COALESCE((calc_firings_fired_in_round1_unit(p_firing_id))::NUMERIC, 0) = 1 THEN (1)::text ELSE (CASE WHEN COALESCE((calc_firings_fired_in_round2_unit(p_firing_id))::NUMERIC, 0) = 1 THEN (2)::text ELSE (CASE WHEN COALESCE((calc_firings_fired_in_round3_unit(p_firing_id))::NUMERIC, 0) = 1 THEN (3)::text ELSE (CASE WHEN COALESCE((calc_firings_fired_in_round4_unit(p_firing_id))::NUMERIC, 0) = 1 THEN (4)::text ELSE (CASE WHEN COALESCE((calc_firings_fired_in_round5_unit(p_firing_id))::NUMERIC, 0) = 1 THEN (5)::text ELSE (CASE WHEN COALESCE((calc_firings_fired_in_round6_unit(p_firing_id))::NUMERIC, 0) = 1 THEN (6)::text ELSE (0)::text END)::text END)::text END)::text END)::text END)::text END)::integer;
+  SELECT (CASE WHEN COALESCE((calc_firings_fired_in_round1_unit(p_firing_id))::NUMERIC, 0) = 1 THEN (1)::text ELSE (CASE WHEN COALESCE((calc_firings_fired_in_round2_unit(p_firing_id))::NUMERIC, 0) = 1 THEN (2)::text ELSE (CASE WHEN COALESCE((calc_firings_fired_in_round3_unit(p_firing_id))::NUMERIC, 0) = 1 THEN (3)::text ELSE (0)::text END)::text END)::text END)::integer;
 $$ LANGUAGE sql STABLE;
 
 -- calc_firings_order_key
@@ -4236,12 +4080,12 @@ SELECT
   t.rounds,                                                                     -- How many times over every rule is applied (tools/set-rounds.py writes the fields of each round and this number).
   calc_graphs_name(t.graph_id) AS name,                                         -- Order 1. Display name of the graph.
   calc_graphs_count_of_stated_facts(t.graph_id) AS count_of_stated_facts,       -- Order 5. Facts that are switched on and in effect.
-  calc_graphs_count_of_conclusions(t.graph_id) AS count_of_conclusions,         -- Order 30. Facts that hold only because an enabled rule concluded them.
-  calc_graphs_count_of_violations(t.graph_id) AS count_of_violations,           -- Order 30. Disjointness checks that found both links between the same pair.
-  calc_graphs_is_consistent(t.graph_id) AS is_consistent,                       -- Order 31. True when no enabled disjointness rule is violated.
-  calc_graphs_count_of_pending_conclusions(t.graph_id) AS count_of_pending_conclusions,-- Order 32. Facts the rules that are on conclude and six rounds did not reach.
-  calc_graphs_is_complete(t.graph_id) AS is_complete,                           -- Order 33. True when nothing is left to conclude: no rule that is on has premises that hold and a conclusion that does not. The facts that hold are then exactly what the stated facts and those rules entail.
-  calc_graphs_conclusions_message(t.graph_id) AS conclusions_message,           -- Order 31. The empty-state message for the conclusions panel, blank when there are conclusions.
+  calc_graphs_count_of_conclusions(t.graph_id) AS count_of_conclusions,         -- Order 18. Facts that hold only because an enabled rule concluded them.
+  calc_graphs_count_of_violations(t.graph_id) AS count_of_violations,           -- Order 18. Disjointness checks that found both links between the same pair.
+  calc_graphs_is_consistent(t.graph_id) AS is_consistent,                       -- Order 19. True when no enabled disjointness rule is violated.
+  calc_graphs_count_of_pending_conclusions(t.graph_id) AS count_of_pending_conclusions,-- Order 20. Facts the rules that are on conclude and three rounds did not reach.
+  calc_graphs_is_complete(t.graph_id) AS is_complete,                           -- Order 21. True when nothing is left to conclude: no rule that is on has premises that hold and a conclusion that does not. The facts that hold are then exactly what the stated facts and those rules entail.
+  calc_graphs_conclusions_message(t.graph_id) AS conclusions_message,           -- Order 19. The empty-state message for the conclusions panel, blank when there are conclusions.
   calc_graphs_count_of_facts_to_add(t.graph_id) AS count_of_facts_to_add,       -- Order 5. Listed facts that are not in effect; the Add next fact button is enabled while this is above zero.
   calc_graphs_has_facts_to_add(t.graph_id) AS has_facts_to_add,                 -- Order 6. True while some listed fact can still be added.
   calc_graphs_next_fact_sort_order(t.graph_id) AS next_fact_sort_order,         -- Order 5. List position of the first listed fact that is not in effect.
@@ -4305,14 +4149,14 @@ SELECT
   calc_things_portrait_height(t.thing_id) AS portrait_height,                   -- Order 1. The original image's height in pixels.
   calc_things_name(t.thing_id) AS name,                                         -- Order 1. The thing's name.
   calc_things_node_key(t.thing_id) AS node_key,                                 -- Order 1. The key the graph draws this thing under.
-  calc_things_count_of_children(t.thing_id) AS count_of_children,               -- Order 29. People this thing is a parent of, stated or concluded.
-  calc_things_count_of_grandchildren(t.thing_id) AS count_of_grandchildren,     -- Order 29. People this thing is a grandparent of.
-  calc_things_count_of_descendants(t.thing_id) AS count_of_descendants,         -- Order 29. People this thing is an ancestor of.
-  calc_things_count_as_place(t.thing_id) AS count_as_place,                     -- Order 29. Holding attends facts whose object is this thing.
-  calc_things_count_as_subject(t.thing_id) AS count_as_subject,                 -- Order 29. Holding facts about this thing.
-  calc_things_count_as_object(t.thing_id) AS count_as_object,                   -- Order 29. Holding facts that point at this thing.
-  calc_things_is_in_graph(t.thing_id) AS is_in_graph,                           -- Order 30. True when the graph draws this thing.
-  calc_things_node_kind(t.thing_id) AS node_kind                                -- Order 30. How the graph draws the thing: a class, a place someone attends, or a person.
+  calc_things_count_of_children(t.thing_id) AS count_of_children,               -- Order 17. People this thing is a parent of, stated or concluded.
+  calc_things_count_of_grandchildren(t.thing_id) AS count_of_grandchildren,     -- Order 17. People this thing is a grandparent of.
+  calc_things_count_of_descendants(t.thing_id) AS count_of_descendants,         -- Order 17. People this thing is an ancestor of.
+  calc_things_count_as_place(t.thing_id) AS count_as_place,                     -- Order 17. Holding attends facts whose object is this thing.
+  calc_things_count_as_subject(t.thing_id) AS count_as_subject,                 -- Order 17. Holding facts about this thing.
+  calc_things_count_as_object(t.thing_id) AS count_as_object,                   -- Order 17. Holding facts that point at this thing.
+  calc_things_is_in_graph(t.thing_id) AS is_in_graph,                           -- Order 18. True when the graph draws this thing.
+  calc_things_node_kind(t.thing_id) AS node_kind                                -- Order 18. How the graph draws the thing: a class, a place someone attends, or a person.
 FROM things t;
 
 -- ----------------------------------------------------------------------------
@@ -4435,34 +4279,28 @@ SELECT
   calc_statements_count_of_firings_in_round2(t.statement_id) AS count_of_firings_in_round2,-- Order 10. Rule applications that conclude this fact by the second round: those whose premises hold after the round before. One that fires in a round fires in every later round.
   calc_statements_holds_after_round2(t.statement_id) AS holds_after_round2,     -- Order 11. TRUE when the fact is in effect or a rule has concluded it by the end of the second round. Blank when nothing states or concludes it: not known, never FALSE (open world: removing a statement does not say that its opposite is true).
   calc_statements_count_of_firings_in_round3(t.statement_id) AS count_of_firings_in_round3,-- Order 14. Rule applications that conclude this fact by the third round: those whose premises hold after the round before. One that fires in a round fires in every later round.
-  calc_statements_holds_after_round3(t.statement_id) AS holds_after_round3,     -- Order 15. TRUE when the fact is in effect or a rule has concluded it by the end of the third round. Blank when nothing states or concludes it: not known, never FALSE (open world: removing a statement does not say that its opposite is true).
-  calc_statements_count_of_firings_in_round4(t.statement_id) AS count_of_firings_in_round4,-- Order 18. Rule applications that conclude this fact by the fourth round: those whose premises hold after the round before. One that fires in a round fires in every later round.
-  calc_statements_holds_after_round4(t.statement_id) AS holds_after_round4,     -- Order 19. TRUE when the fact is in effect or a rule has concluded it by the end of the fourth round. Blank when nothing states or concludes it: not known, never FALSE (open world: removing a statement does not say that its opposite is true).
-  calc_statements_count_of_firings_in_round5(t.statement_id) AS count_of_firings_in_round5,-- Order 22. Rule applications that conclude this fact by the fifth round: those whose premises hold after the round before. One that fires in a round fires in every later round.
-  calc_statements_holds_after_round5(t.statement_id) AS holds_after_round5,     -- Order 23. TRUE when the fact is in effect or a rule has concluded it by the end of the fifth round. Blank when nothing states or concludes it: not known, never FALSE (open world: removing a statement does not say that its opposite is true).
-  calc_statements_count_of_firings_in_round6(t.statement_id) AS count_of_firings_in_round6,-- Order 26. Rule applications that conclude this fact by the sixth round: those whose premises hold after the round before. One that fires in a round fires in every later round.
-  calc_statements_holds(t.statement_id) AS holds,                               -- Order 27. TRUE when in effect or concluded by an enabled rule; the graph draws it. Every rule is applied to everything known, six times over, as her page's own reasoner loops (CountOfFiringsInRound1 to 6); Graphs.IsComplete says whether one more round would add anything. Blank when nothing states or concludes it: not known, never FALSE (open world: removing a statement does not say that its opposite is true).
-  calc_statements_is_conclusion(t.statement_id) AS is_conclusion,               -- Order 28. TRUE when the fact holds only because a rule concluded it; drawn dashed. Blank otherwise: a stated fact is not a conclusion, and a fact nothing concludes is not known (never FALSE).
-  calc_statements_holds_unit(t.statement_id) AS holds_unit,                     -- Order 28. 1 when the fact holds.
-  calc_statements_conclusion_unit(t.statement_id) AS conclusion_unit,           -- Order 29. 1 when the fact is a conclusion.
-  calc_statements_concluded_round(t.statement_id) AS concluded_round,           -- Order 28. The round in which a rule first concluded this fact; 0 for a fact that is in effect, or not known.
-  calc_statements_ancestor_unit(t.statement_id) AS ancestor_unit,               -- Order 28. 1 for a holding ancestor link.
-  calc_statements_parent_unit(t.statement_id) AS parent_unit,                   -- Order 28. 1 for a holding parent link.
-  calc_statements_grandparent_unit(t.statement_id) AS grandparent_unit,         -- Order 28. 1 for a holding grandparent link.
-  calc_statements_place_unit(t.statement_id) AS place_unit,                     -- Order 28. 1 for a holding attends link.
+  calc_statements_holds(t.statement_id) AS holds,                               -- Order 15. TRUE when in effect or concluded by an enabled rule; the graph draws it. Every rule is applied to everything known, three times over, as her page's own reasoner loops (CountOfFiringsInRound1 to 3); Graphs.IsComplete says whether one more round would add anything. Blank when nothing states or concludes it: not known, never FALSE (open world: removing a statement does not say that its opposite is true).
+  calc_statements_is_conclusion(t.statement_id) AS is_conclusion,               -- Order 16. TRUE when the fact holds only because a rule concluded it; drawn dashed. Blank otherwise: a stated fact is not a conclusion, and a fact nothing concludes is not known (never FALSE).
+  calc_statements_holds_unit(t.statement_id) AS holds_unit,                     -- Order 16. 1 when the fact holds.
+  calc_statements_conclusion_unit(t.statement_id) AS conclusion_unit,           -- Order 17. 1 when the fact is a conclusion.
+  calc_statements_concluded_round(t.statement_id) AS concluded_round,           -- Order 16. The round in which a rule first concluded this fact; 0 for a fact that is in effect, or not known.
+  calc_statements_ancestor_unit(t.statement_id) AS ancestor_unit,               -- Order 16. 1 for a holding ancestor link.
+  calc_statements_parent_unit(t.statement_id) AS parent_unit,                   -- Order 16. 1 for a holding parent link.
+  calc_statements_grandparent_unit(t.statement_id) AS grandparent_unit,         -- Order 16. 1 for a holding grandparent link.
+  calc_statements_place_unit(t.statement_id) AS place_unit,                     -- Order 16. 1 for a holding attends link.
   calc_statements_first_round_one_order_key(t.statement_id) AS first_round_one_order_key,-- Order 7. Order key of the first one-premise rule application that concludes this fact from a stated fact, in the first round.
-  calc_statements_snap_position(t.statement_id) AS snap_position,               -- Order 29. Where the page's reasoner meets this fact as a premise: a stated fact at its list position; a fact a one-premise rule concluded from a stated fact after every stated fact, in the order it was concluded (her page's order); any other conclusion after those, by its round.
-  calc_statements_first_fired_order_key(t.statement_id) AS first_fired_order_key,-- Order 32. Order key of the first rule application that concludes this fact, in the page reasoner's order.
+  calc_statements_snap_position(t.statement_id) AS snap_position,               -- Order 17. Where the page's reasoner meets this fact as a premise: a stated fact at its list position; a fact a one-premise rule concluded from a stated fact after every stated fact, in the order it was concluded (her page's order); any other conclusion after those, by its round.
+  calc_statements_first_fired_order_key(t.statement_id) AS first_fired_order_key,-- Order 20. Order key of the first rule application that concludes this fact, in the page reasoner's order.
   calc_statements_subject_node_key(t.statement_id) AS subject_node_key,         -- Order 1. The graph node this fact starts from.
   calc_statements_object_node_key(t.statement_id) AS object_node_key,           -- Order 2. The graph node this fact points at: the thing, or one node per value and datatype.
-  calc_statements_object_thing_node_kind(t.statement_id) AS object_thing_node_kind,-- Order 31. How the graph draws the object thing.
-  calc_statements_object_node_kind(t.statement_id) AS object_node_kind,         -- Order 32. How the graph draws the object: a value, a class, a place or a person.
+  calc_statements_object_thing_node_kind(t.statement_id) AS object_thing_node_kind,-- Order 19. How the graph draws the object thing.
+  calc_statements_object_node_kind(t.statement_id) AS object_node_kind,         -- Order 20. How the graph draws the object: a value, a class, a place or a person.
   calc_statements_object_value_node_label(t.statement_id) AS object_value_node_label,-- Order 1. The small label under a value node.
-  calc_statements_count_of_violations_as_first(t.statement_id) AS count_of_violations_as_first,-- Order 30. Violated disjointness checks naming this fact first.
-  calc_statements_count_of_violations_as_second(t.statement_id) AS count_of_violations_as_second,-- Order 30. Violated disjointness checks naming this fact second.
-  calc_statements_is_in_contradiction(t.statement_id) AS is_in_contradiction,   -- Order 31. Part of a contradiction the disjoint rule found; drawn in the alarm colour.
-  calc_statements_count_of_pending_firings(t.statement_id) AS count_of_pending_firings,-- Order 30. Rule applications whose premises hold while this fact does not: what a further round would conclude.
-  calc_statements_pending_unit(t.statement_id) AS pending_unit                  -- Order 31. 1 when the rules that are on conclude this fact, and six rounds did not reach it.
+  calc_statements_count_of_violations_as_first(t.statement_id) AS count_of_violations_as_first,-- Order 18. Violated disjointness checks naming this fact first.
+  calc_statements_count_of_violations_as_second(t.statement_id) AS count_of_violations_as_second,-- Order 18. Violated disjointness checks naming this fact second.
+  calc_statements_is_in_contradiction(t.statement_id) AS is_in_contradiction,   -- Order 19. Part of a contradiction the disjoint rule found; drawn in the alarm colour.
+  calc_statements_count_of_pending_firings(t.statement_id) AS count_of_pending_firings,-- Order 18. Rule applications whose premises hold while this fact does not: what a further round would conclude.
+  calc_statements_pending_unit(t.statement_id) AS pending_unit                  -- Order 19. 1 when the rules that are on conclude this fact, and three rounds did not reach it.
 FROM statements t;
 
 -- ----------------------------------------------------------------------------
@@ -4484,10 +4322,10 @@ SELECT
   calc_firings_target_subject_label(t.firing_id) AS target_subject_label,       -- Order 2. The concluded fact's subject.
   calc_firings_target_property_label(t.firing_id) AS target_property_label,     -- Order 2. The concluded fact's property.
   calc_firings_target_object_text(t.firing_id) AS target_object_text,           -- Order 3. The concluded fact's object.
-  calc_firings_target_is_conclusion(t.firing_id) AS target_is_conclusion,       -- Order 29. Whether the concluded fact is new.
+  calc_firings_target_is_conclusion(t.firing_id) AS target_is_conclusion,       -- Order 17. Whether the concluded fact is new.
   calc_firings_target_subject_node_key(t.firing_id) AS target_subject_node_key, -- Order 2. The concluded fact's subject node.
   calc_firings_target_object_node_key(t.firing_id) AS target_object_node_key,   -- Order 3. The concluded fact's object node.
-  calc_firings_target_first_fired_order_key(t.firing_id) AS target_first_fired_order_key,-- Order 33. The order key of the concluded fact's first application.
+  calc_firings_target_first_fired_order_key(t.firing_id) AS target_first_fired_order_key,-- Order 21. The order key of the concluded fact's first application.
   calc_firings_first_words(t.firing_id) AS first_words,                         -- Order 3. The premise as the card quotes it.
   calc_firings_second_words(t.firing_id) AS second_words,                       -- Order 3. The second premise as the card quotes it.
   calc_firings_first_is_in_effect(t.firing_id) AS first_is_in_effect,           -- Order 4. Whether the premise is in effect.
@@ -4500,32 +4338,23 @@ SELECT
   calc_firings_second_holds_after_round1(t.firing_id) AS second_holds_after_round1,-- Order 8. Whether the second premise holds after the first round.
   calc_firings_first_holds_after_round2(t.firing_id) AS first_holds_after_round2,-- Order 12. Whether the premise holds after the second round.
   calc_firings_second_holds_after_round2(t.firing_id) AS second_holds_after_round2,-- Order 12. Whether the second premise holds after the second round.
-  calc_firings_first_holds_after_round3(t.firing_id) AS first_holds_after_round3,-- Order 16. Whether the premise holds after the third round.
-  calc_firings_second_holds_after_round3(t.firing_id) AS second_holds_after_round3,-- Order 16. Whether the second premise holds after the third round.
-  calc_firings_first_holds_after_round4(t.firing_id) AS first_holds_after_round4,-- Order 20. Whether the premise holds after the fourth round.
-  calc_firings_second_holds_after_round4(t.firing_id) AS second_holds_after_round4,-- Order 20. Whether the second premise holds after the fourth round.
-  calc_firings_first_holds_after_round5(t.firing_id) AS first_holds_after_round5,-- Order 24. Whether the premise holds after the fifth round.
-  calc_firings_second_holds_after_round5(t.firing_id) AS second_holds_after_round5,-- Order 24. Whether the second premise holds after the fifth round.
-  calc_firings_first_holds(t.firing_id) AS first_holds,                         -- Order 28. Whether the premise holds.
-  calc_firings_second_holds(t.firing_id) AS second_holds,                       -- Order 28. Whether the second premise holds.
-  calc_firings_target_holds(t.firing_id) AS target_holds,                       -- Order 28. Whether the concluded fact holds.
+  calc_firings_first_holds(t.firing_id) AS first_holds,                         -- Order 16. Whether the premise holds.
+  calc_firings_second_holds(t.firing_id) AS second_holds,                       -- Order 16. Whether the second premise holds.
+  calc_firings_target_holds(t.firing_id) AS target_holds,                       -- Order 16. Whether the concluded fact holds.
   calc_firings_target_property(t.firing_id) AS target_property,                 -- Order 1. The concluded fact's property key, as the card's axiom names it.
-  calc_firings_first_snap_position(t.firing_id) AS first_snap_position,         -- Order 30. Where the reasoner meets the premise.
-  calc_firings_second_snap_position(t.firing_id) AS second_snap_position,       -- Order 30. Where the reasoner meets the second premise.
+  calc_firings_first_snap_position(t.firing_id) AS first_snap_position,         -- Order 18. Where the reasoner meets the premise.
+  calc_firings_second_snap_position(t.firing_id) AS second_snap_position,       -- Order 18. Where the reasoner meets the second premise.
   calc_firings_fired_in_round1_unit(t.firing_id) AS fired_in_round1_unit,       -- Order 5. 1 when the rule is on and this application's premises are among facts that are in effect: it fires in the first round.
   calc_firings_fired_in_round2_unit(t.firing_id) AS fired_in_round2_unit,       -- Order 9. 1 when the rule is on and this application's premises are among what holds after the first round: it fires in the second round.
   calc_firings_fired_in_round3_unit(t.firing_id) AS fired_in_round3_unit,       -- Order 13. 1 when the rule is on and this application's premises are among what holds after the second round: it fires in the third round.
-  calc_firings_fired_in_round4_unit(t.firing_id) AS fired_in_round4_unit,       -- Order 17. 1 when the rule is on and this application's premises are among what holds after the third round: it fires in the fourth round.
-  calc_firings_fired_in_round5_unit(t.firing_id) AS fired_in_round5_unit,       -- Order 21. 1 when the rule is on and this application's premises are among what holds after the fourth round: it fires in the fifth round.
-  calc_firings_fired_in_round6_unit(t.firing_id) AS fired_in_round6_unit,       -- Order 25. 1 when the rule is on and this application's premises are among what holds after the fifth round: it fires in the sixth round.
   calc_firings_round_one_single_fired_unit(t.firing_id) AS round_one_single_fired_unit,-- Order 6. 1 when this is a one-premise application that fires from a stated fact, in the first round.
   calc_firings_round_one_order_key(t.firing_id) AS round_one_order_key,         -- Order 2. For a one-premise application: its place in the reasoner's first round.
-  calc_firings_pending_unit(t.firing_id) AS pending_unit,                       -- Order 29. 1 when the rule is on and the premises hold, and the conclusion does not: six rounds were not enough to reach it.
-  calc_firings_fired_unit(t.firing_id) AS fired_unit,                           -- Order 26. 1 when this application fires in one of the six rounds.
-  calc_firings_round(t.firing_id) AS round,                                     -- Order 26. The round in which this application first fires: 1 when every premise is a stated fact, 2 when a premise was concluded in the first round, and so on; 0 when it does not fire.
-  calc_firings_order_key(t.firing_id) AS order_key,                             -- Order 31. The page reasoner's order: by round, then premise, then rule kind, then second premise.
-  calc_firings_is_chosen(t.firing_id) AS is_chosen,                             -- Order 34. The application the conclusions panel shows for its fact: the first one in the reasoner's order.
-  calc_firings_card_text(t.firing_id) AS card_text,                             -- Order 35. The conclusion card's provenance line, in the page's wording.
+  calc_firings_pending_unit(t.firing_id) AS pending_unit,                       -- Order 17. 1 when the rule is on and the premises hold, and the conclusion does not: three rounds were not enough to reach it.
+  calc_firings_fired_unit(t.firing_id) AS fired_unit,                           -- Order 14. 1 when this application fires in one of the three rounds.
+  calc_firings_round(t.firing_id) AS round,                                     -- Order 14. The round in which this application first fires: 1 when every premise is a stated fact, 2 when a premise was concluded in the first round, and so on; 0 when it does not fire.
+  calc_firings_order_key(t.firing_id) AS order_key,                             -- Order 19. The page reasoner's order: by round, then premise, then rule kind, then second premise.
+  calc_firings_is_chosen(t.firing_id) AS is_chosen,                             -- Order 22. The application the conclusions panel shows for its fact: the first one in the reasoner's order.
+  calc_firings_card_text(t.firing_id) AS card_text,                             -- Order 23. The conclusion card's provenance line, in the page's wording.
   calc_firings_name(t.firing_id) AS name                                        -- Order 1. The application's key.
 FROM firings t;
 
@@ -4542,12 +4371,12 @@ SELECT
   t.first,                                                                      -- The first link.
   t.second,                                                                     -- The disjoint link between the same pair, in the same direction.
   calc_disjoint_checks_rule_enabled(t.disjoint_check_id) AS rule_enabled,       -- Order 1. Whether the disjointness rule is on.
-  calc_disjoint_checks_first_holds(t.disjoint_check_id) AS first_holds,         -- Order 28. Whether the first link holds.
-  calc_disjoint_checks_second_holds(t.disjoint_check_id) AS second_holds,       -- Order 28. Whether the second link holds.
+  calc_disjoint_checks_first_holds(t.disjoint_check_id) AS first_holds,         -- Order 16. Whether the first link holds.
+  calc_disjoint_checks_second_holds(t.disjoint_check_id) AS second_holds,       -- Order 16. Whether the second link holds.
   calc_disjoint_checks_subject_label(t.disjoint_check_id) AS subject_label,     -- Order 2. The person recorded with both links.
   calc_disjoint_checks_object_label(t.disjoint_check_id) AS object_label,       -- Order 2. The other person.
-  calc_disjoint_checks_violation_unit(t.disjoint_check_id) AS violation_unit,   -- Order 29. 1 when both links hold.
-  calc_disjoint_checks_alarm_text(t.disjoint_check_id) AS alarm_text,           -- Order 30. The page's contradiction alert, blank when there is none.
+  calc_disjoint_checks_violation_unit(t.disjoint_check_id) AS violation_unit,   -- Order 17. 1 when both links hold.
+  calc_disjoint_checks_alarm_text(t.disjoint_check_id) AS alarm_text,           -- Order 18. The page's contradiction alert, blank when there is none.
   calc_disjoint_checks_name(t.disjoint_check_id) AS name                        -- Order 1. The check's key.
 FROM disjoint_checks t;
 
