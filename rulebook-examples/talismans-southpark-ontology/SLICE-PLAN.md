@@ -133,7 +133,7 @@ tool to call and when. Nothing of this is built yet.
 **Order of work** (each step tested and live on its own; the detailed steps 1 to 5 further down are how the first
 ones are done)
 1. Trim both rulebooks and mark the model with `Include` (step 1 below; Part A does it). Partly done: 20 fields removed, `Include` in
-   the town, three rounds in both; the fixed portrait crop is open.
+   the town, three rounds in both, one fixed crop for every picture.
 2. A switch on every item, and what is on computed in the rulebook (step 2); the minimal OWL (step 3, partly done).
 3. Coming back as the merge above, for OWL, LinkML and Excel (steps 4 and 5). Start blank is done.
 4. The lap as data and as one automated test: the ten versions, and the lap from Start blank back to the graph with
@@ -370,7 +370,7 @@ Tool: `/Users/eejai42/development/api.effortlessapi.com/Versioned-Stable-SSoTme-
 rulebook the tools are handed (`rulebook(engine)`), so `rulebook-to-xlsx` and `rulebook-to-linkml` need no change
 for the export. `take(...)` is where a slice coming back is merged. If a tool must change, change the tool. Never
 loosen `rulebook-to-linkml`'s "gives the rulebook back byte for byte" for a whole rulebook; a slice is a different,
-declared thing. `rulebook-to-xlsx` had a fix that was not published (see memory): check before relying on it.
+declared thing. `rulebook-to-xlsx`'s last fix is published (v2026.12.03.2331; checked 2026-12-08, nothing newer in its source).
 
 #### 5. OWL back in on the town's page, Compare, Ask HermiT (Part B; the two "OWL" labels are Part A's)
 
@@ -423,7 +423,12 @@ project build, restart; the published site then needs a stage publish (productio
   are newer than `dist/`). Commit it with the build, never restore it: a published stage runs the `dist/` it was
   released with. (Found 2026-12-08; until then this note said a test rewrote it, and it was restored with
   `git checkout`, which left the committed `dist/` older than its source.)
-- Still open in step 1: the fixed portrait crop. Steps 2 to 5 are untouched.
+- Step 1 is done (2026-12-08, Part A): the fixed portrait crop landed with the rounds. Steps 2 to 5 are untouched.
+- 2026-12-08 (Part A): one fixed crop for every picture (as wide as the circle, from the top): `Portraits.Crop`, `Width`,
+  `Height` and their three lookups are gone from both rulebooks, and `testing/app/portraits.test.mjs` holds it on her
+  graph and the town's. `ontology-to-rulebook` v2026.12.08.1605 is published (owner's yes) and forwards to
+  rulebook-to-ontology v2026.12.07.1546. `rulebook-to-xlsx` needed no publish. `versions.test.mjs` compares the rules
+  by name (tab 1 lists the chain second, owner 2026-12-03) and gives the town's file the switch its test turns on.
 - 2026-12-08 (Part A): three rounds, in both rulebooks. `tools/set-rounds.py` writes the town's Transitive rounds too, so
   the two always have the same number (a test holds it). Her ontology's three rounds reach a line of four parents
   (three when a link is stated from the child's end); the town's reach eight links. The two say the same whenever her

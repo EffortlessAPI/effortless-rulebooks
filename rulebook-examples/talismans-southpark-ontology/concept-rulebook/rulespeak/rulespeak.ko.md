@@ -137,20 +137,17 @@ _This ontology in the concept form: a table of individuals, a table per class, a
 | Display Name | 정의된 속성입니다. | _The name on the portrait's Fandom page._ |
 | Page | 정의된 속성입니다. | _The Fandom page credited for the portrait._ |
 | Image | 정의된 속성입니다. | _The original Fandom image._ |
-| Crop | 정의된 속성입니다. | _The crop as an SVG viewBox: x y width height._ |
-| Width | 정의된 속성입니다. | _The original image's width in pixels._ |
-| Height | 정의된 속성입니다. | _The original image's height in pixels._ |
 | Sort Order | 정의된 속성입니다. | _Position in the credits._ |
 | Name | 같은 레코드의 ‘display name’ 값과 같습니다. | _Order 1. The portrait's name._ |
 
 <details open>
 <summary>예시 데이터</summary>
 
-| Display Name | Page | Image | Crop | Width | Height | Sort Order | Name ƒ |
-|---|---|---|---|---|---|---|---|
-| Marvin Marsh | https://southpark.fandom.com/wiki/Marvin_Marsh | https://static.wikia.nocookie.net/southpark/images/d/db/Marsh-family-grandpa-marsh-w-purple-blanket.png/revision/latest | 48 -5 280 280 | 375 | 536 | 1 | Marvin Marsh |
-| Randy Marsh | https://southpark.fandom.com/wiki/Randy_Marsh | https://static.wikia.nocookie.net/southparkfanon/images/d/d6/Randy_Marsh.png/revision/latest | 0 -10 428 428 | 428 | 1057 | 2 | Randy Marsh |
-| Sharon Marsh | https://southpark.fandom.com/wiki/Sharon_Marsh | https://static.wikia.nocookie.net/southpark/images/9/99/Sharon_Marsh.png/revision/latest | 20 -10 390 390 | 439 | 1049 | 3 | Sharon Marsh |
+| Display Name | Page | Image | Sort Order | Name ƒ |
+|---|---|---|---|---|
+| Marvin Marsh | https://southpark.fandom.com/wiki/Marvin_Marsh | https://static.wikia.nocookie.net/southpark/images/d/db/Marsh-family-grandpa-marsh-w-purple-blanket.png/revision/latest | 1 | Marvin Marsh |
+| Randy Marsh | https://southpark.fandom.com/wiki/Randy_Marsh | https://static.wikia.nocookie.net/southparkfanon/images/d/d6/Randy_Marsh.png/revision/latest | 2 | Randy Marsh |
+| Sharon Marsh | https://southpark.fandom.com/wiki/Sharon_Marsh | https://static.wikia.nocookie.net/southpark/images/9/99/Sharon_Marsh.png/revision/latest | 3 | Sharon Marsh |
 
 _ƒ 표시는 계산된 열을 나타냅니다._
 
@@ -281,7 +278,7 @@ Constraints 테이블에서 도출되며, 각 의미적 규칙은 룰북이 이�
 - ‘is grandparent of’ 레코드는 ‘object’ 필드를 통해 ‘thing’ 레코드를 정확히 하나 참조**해야 합니다**.
 - ‘is ancestor of’ 레코드는 ‘subject’ 필드를 통해 ‘thing’ 레코드를 정확히 하나 참조**해야 합니다**.
 - ‘is ancestor of’ 레코드는 ‘object’ 필드를 통해 ‘thing’ 레코드를 정확히 하나 참조**해야 합니다**.
-- ‘portrait’ 레코드는 ‘display name’, ‘page’, ‘image’, ‘crop’, ‘width’, ‘height’ 및 ‘sort order’ 값을 포함**해야 합니다**.
+- ‘portrait’ 레코드는 ‘display name’, ‘page’, ‘image’ 및 ‘sort order’ 값을 포함**해야 합니다**.
 
 ## 4 정의 규칙
 

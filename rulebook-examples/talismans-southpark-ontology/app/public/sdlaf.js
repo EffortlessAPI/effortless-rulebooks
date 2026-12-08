@@ -148,23 +148,17 @@
     return t.rows.filter((r) => String(r[p.SubjectField]) === subject).map((r) => ({ table: t.name, key: r[t.key], property: r[p.PropertyField], text: String(r[p.ObjectField]) }));
   });
 
-  // ---- pictures: the linked image, cropped as the individual's own row says (its lookups of its
-  // picture's row). Nothing is downloaded.
+  // ---- pictures: the linked image (the individual's lookups of its picture's row), with one crop for
+  // everybody: as wide as the circle, from the top. Nothing is downloaded.
   function portraitOf(row) {
     if (isBlank(row.PortraitImage)) return null;
-    return { DisplayName: row.PortraitName, Page: row.PortraitPage, Crop: row.PortraitCrop, Width: row.PortraitWidth, Height: row.PortraitHeight };
+    return { DisplayName: row.PortraitName, Page: row.PortraitPage };
   }
-  const cropOf = (portrait) => {
-    const [x, y, w, h] = String(portrait?.Crop ?? '').split(/\s+/).map(Number);
-    return [x, y, w, h].every(Number.isFinite) && w > 0 && h > 0 && portrait.Width > 0 ? { x, y, w, h } : null;
-  };
   const initial = (row) => [...String(row.Label || row[things().key])][0].toUpperCase();
   function avatar(row, size = '') {
     if (!row) return '';
     if (!row.PortraitImage) return `<span class="avatar nopic ${size}" aria-hidden="true">${esc(initial(row))}</span>`;
-    const portrait = portraitOf(row), crop = cropOf(portrait);
-    const place = crop ? ` class="cropped" style="width:${(portrait.Width / crop.w * 100).toFixed(2)}%;left:${(-crop.x / crop.w * 100).toFixed(2)}%;top:${(-crop.y / crop.h * 100).toFixed(2)}%"` : '';
-    return `<span class="avatar ${size}" data-initial="${esc(initial(row))}" aria-hidden="true"><img src="${esc(row.PortraitImage)}" alt="" referrerpolicy="no-referrer" loading="lazy"${place}></span>`;
+    return `<span class="avatar ${size}" data-initial="${esc(initial(row))}" aria-hidden="true"><img src="${esc(row.PortraitImage)}" alt="" referrerpolicy="no-referrer" loading="lazy"></span>`;
   }
   const triple = (s, wording, o) => `<span class="triple"><b>${esc(s)}</b><i>${esc(wording)}</i><b>${esc(o)}</b></span>`;
   // A derived value the explainer opens: hover it for its rule and the values it came from, down to what was stated.
@@ -352,7 +346,6 @@
     rows.forEach((row, i) => {
       const id = String(row[t.key]), [x, y] = pos[id], r = radius[id];
       const classes = classesOf(row).filter((c) => c.state !== 'off');
-      const portrait = portraitOf(row), crop = cropOf(portrait);
       const known = [
         ...classes.map((c) => (c.state === 'defined' ? `${c.c.Wording} ${className(c.c)}` : classText(c.c))),
         ...kind('attribute').filter((a) => !isBlank(row[a.ObjectField])).map((a) => `${a.Wording} ${row[a.ObjectField]}`),
@@ -362,8 +355,7 @@
       drawn.add(`who ${id}`);
       const letter = `<text class="initial"${row.PortraitImage ? ' style="display:none"' : ''} x="${x}" y="${y + 7}" text-anchor="middle">${esc(initial(row))}</text>`;
       const face = !row.PortraitImage ? '' : `<circle class="picture-backdrop" cx="${x}" cy="${y}" r="${r}"/><g class="node-picture" clip-path="url(#face-${i})" aria-hidden="true">` +
-        (crop ? `<svg x="${x - r}" y="${y - r}" width="${r * 2}" height="${r * 2}" viewBox="${crop.x} ${crop.y} ${crop.w} ${crop.h}" preserveAspectRatio="xMidYMid meet"><image href="${esc(row.PortraitImage)}" x="0" y="0" width="${portrait.Width}" height="${portrait.Height}"/></svg>`
-              : `<image href="${esc(row.PortraitImage)}" x="${x - r}" y="${y - r}" width="${r * 2}" height="${r * 2}" preserveAspectRatio="xMidYMin slice"/>`) + '</g>';
+        `<image href="${esc(row.PortraitImage)}" x="${x - r}" y="${y - r}" width="${r * 2}" height="${r * 2}" preserveAspectRatio="xMidYMin slice"/></g>`;
       const long = row.Label.split(' ').length > 2;
       const nameY = y + r + 15;
       const kinds = classes.length ? `<text class="kind" x="${x}" y="${nameY + (long ? 27 : 13)}" text-anchor="middle">` +

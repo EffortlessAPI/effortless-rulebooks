@@ -492,24 +492,6 @@ classes:
         annotations:
           erb:fieldType: lookup
           erb:formula: =INDEX(Portraits!{{Image}}, MATCH({{Portrait}}, Portraits!{{PortraitId}}, 0))
-      PortraitCrop:
-        description: Order 1. The portrait's crop as an SVG viewBox.
-        range: string
-        annotations:
-          erb:fieldType: lookup
-          erb:formula: =INDEX(Portraits!{{Crop}}, MATCH({{Portrait}}, Portraits!{{PortraitId}}, 0))
-      PortraitWidth:
-        description: Order 1. The original image's width in pixels.
-        range: integer
-        annotations:
-          erb:fieldType: lookup
-          erb:formula: =INDEX(Portraits!{{Width}}, MATCH({{Portrait}}, Portraits!{{PortraitId}}, 0))
-      PortraitHeight:
-        description: Order 1. The original image's height in pixels.
-        range: integer
-        annotations:
-          erb:fieldType: lookup
-          erb:formula: =INDEX(Portraits!{{Height}}, MATCH({{Portrait}}, Portraits!{{PortraitId}}, 0))
       Name:
         description: Order 1. The thing's name.
         range: string
@@ -598,18 +580,6 @@ classes:
       Image:
         description: The original Fandom image.
         range: string
-        required: true
-      Crop:
-        description: 'The crop as an SVG viewBox: x y width height.'
-        range: string
-        required: true
-      Width:
-        description: The original image's width in pixels.
-        range: integer
-        required: true
-      Height:
-        description: The original image's height in pixels.
-        range: integer
         required: true
       SortOrder:
         description: Position in the credits.

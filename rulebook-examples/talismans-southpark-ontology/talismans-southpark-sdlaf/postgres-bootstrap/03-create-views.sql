@@ -101,9 +101,6 @@ SELECT
   t.display_name,                                                               -- The name on the portrait's Fandom page.
   t.page,                                                                       -- The Fandom page credited for the portrait.
   t.image,                                                                      -- The original Fandom image.
-  t.crop,                                                                       -- The crop as an SVG viewBox: x y width height.
-  t.width,                                                                      -- The original image's width in pixels.
-  t.height,                                                                     -- The original image's height in pixels.
   t.sort_order                                                                  -- Position in the credits.
 FROM portraits t;
 
@@ -123,9 +120,6 @@ SELECT
   calc_individuals_portrait_image(t.individual_id) AS portrait_image,           -- The picture's address.
   calc_individuals_portrait_name(t.individual_id) AS portrait_name,             -- Whose picture it is.
   calc_individuals_portrait_page(t.individual_id) AS portrait_page,             -- The page the picture is linked from.
-  calc_individuals_portrait_crop(t.individual_id) AS portrait_crop,             -- The part of the picture to show: x y width height.
-  calc_individuals_portrait_width(t.individual_id) AS portrait_width,           -- The picture's width.
-  calc_individuals_portrait_height(t.individual_id) AS portrait_height,         -- The picture's height.
   calc_individuals_symmetric_is_on(t.individual_id) AS symmetric_is_on,         -- The Symmetric rule's switch.
   calc_individuals_domain_range_is_on(t.individual_id) AS domain_range_is_on,   -- The Domain and range rule's switch.
   calc_individuals_subclass_is_on(t.individual_id) AS subclass_is_on,           -- The Subclass rule's switch.

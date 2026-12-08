@@ -15,44 +15,44 @@ VALUES ('south-park', 'South Park', 3, FALSE, FALSE, FALSE, FALSE, FALSE, FALSE,
 -- ----------------------------------------------------------------------------
 -- Portraits: The picture of each individual, linked from its Fandom page (never downloaded).
 -- ----------------------------------------------------------------------------
-INSERT INTO portraits (portrait_id, display_name, page, image, crop, width, height, sort_order)
-VALUES ('Marvin', 'Marvin Marsh', 'https://southpark.fandom.com/wiki/Marvin_Marsh', 'https://static.wikia.nocookie.net/southpark/images/d/db/Marsh-family-grandpa-marsh-w-purple-blanket.png/revision/latest', '48 -5 280 280', 375, 536, 1) ON CONFLICT (portrait_id) DO UPDATE SET display_name = EXCLUDED.display_name, page = EXCLUDED.page, image = EXCLUDED.image, crop = EXCLUDED.crop, width = EXCLUDED.width, height = EXCLUDED.height, sort_order = EXCLUDED.sort_order;
+INSERT INTO portraits (portrait_id, display_name, page, image, sort_order)
+VALUES ('Marvin', 'Marvin Marsh', 'https://southpark.fandom.com/wiki/Marvin_Marsh', 'https://static.wikia.nocookie.net/southpark/images/d/db/Marsh-family-grandpa-marsh-w-purple-blanket.png/revision/latest', 1) ON CONFLICT (portrait_id) DO UPDATE SET display_name = EXCLUDED.display_name, page = EXCLUDED.page, image = EXCLUDED.image, sort_order = EXCLUDED.sort_order;
 
-INSERT INTO portraits (portrait_id, display_name, page, image, crop, width, height, sort_order)
-VALUES ('Randy', 'Randy Marsh', 'https://southpark.fandom.com/wiki/Randy_Marsh', 'https://static.wikia.nocookie.net/southparkfanon/images/d/d6/Randy_Marsh.png/revision/latest', '0 -10 428 428', 428, 1057, 2) ON CONFLICT (portrait_id) DO UPDATE SET display_name = EXCLUDED.display_name, page = EXCLUDED.page, image = EXCLUDED.image, crop = EXCLUDED.crop, width = EXCLUDED.width, height = EXCLUDED.height, sort_order = EXCLUDED.sort_order;
+INSERT INTO portraits (portrait_id, display_name, page, image, sort_order)
+VALUES ('Randy', 'Randy Marsh', 'https://southpark.fandom.com/wiki/Randy_Marsh', 'https://static.wikia.nocookie.net/southparkfanon/images/d/d6/Randy_Marsh.png/revision/latest', 2) ON CONFLICT (portrait_id) DO UPDATE SET display_name = EXCLUDED.display_name, page = EXCLUDED.page, image = EXCLUDED.image, sort_order = EXCLUDED.sort_order;
 
-INSERT INTO portraits (portrait_id, display_name, page, image, crop, width, height, sort_order)
-VALUES ('Sharon', 'Sharon Marsh', 'https://southpark.fandom.com/wiki/Sharon_Marsh', 'https://static.wikia.nocookie.net/southpark/images/9/99/Sharon_Marsh.png/revision/latest', '20 -10 390 390', 439, 1049, 3) ON CONFLICT (portrait_id) DO UPDATE SET display_name = EXCLUDED.display_name, page = EXCLUDED.page, image = EXCLUDED.image, crop = EXCLUDED.crop, width = EXCLUDED.width, height = EXCLUDED.height, sort_order = EXCLUDED.sort_order;
+INSERT INTO portraits (portrait_id, display_name, page, image, sort_order)
+VALUES ('Sharon', 'Sharon Marsh', 'https://southpark.fandom.com/wiki/Sharon_Marsh', 'https://static.wikia.nocookie.net/southpark/images/9/99/Sharon_Marsh.png/revision/latest', 3) ON CONFLICT (portrait_id) DO UPDATE SET display_name = EXCLUDED.display_name, page = EXCLUDED.page, image = EXCLUDED.image, sort_order = EXCLUDED.sort_order;
 
-INSERT INTO portraits (portrait_id, display_name, page, image, crop, width, height, sort_order)
-VALUES ('Stan', 'Stan Marsh', 'https://southpark.fandom.com/wiki/Stan_Marsh', 'https://static.wikia.nocookie.net/southpark/images/c/c6/Stan-marsh-0.png/revision/latest', '-35 -10 735 735', 663, 1037, 4) ON CONFLICT (portrait_id) DO UPDATE SET display_name = EXCLUDED.display_name, page = EXCLUDED.page, image = EXCLUDED.image, crop = EXCLUDED.crop, width = EXCLUDED.width, height = EXCLUDED.height, sort_order = EXCLUDED.sort_order;
+INSERT INTO portraits (portrait_id, display_name, page, image, sort_order)
+VALUES ('Stan', 'Stan Marsh', 'https://southpark.fandom.com/wiki/Stan_Marsh', 'https://static.wikia.nocookie.net/southpark/images/c/c6/Stan-marsh-0.png/revision/latest', 4) ON CONFLICT (portrait_id) DO UPDATE SET display_name = EXCLUDED.display_name, page = EXCLUDED.page, image = EXCLUDED.image, sort_order = EXCLUDED.sort_order;
 
-INSERT INTO portraits (portrait_id, display_name, page, image, crop, width, height, sort_order)
-VALUES ('Shelly', 'Shelley Marsh', 'https://southpark.fandom.com/wiki/Shelley_Marsh', 'https://static.wikia.nocookie.net/southpark/images/3/3b/Shelly.png/revision/latest', '-20 -10 760 760', 720, 1064, 5) ON CONFLICT (portrait_id) DO UPDATE SET display_name = EXCLUDED.display_name, page = EXCLUDED.page, image = EXCLUDED.image, crop = EXCLUDED.crop, width = EXCLUDED.width, height = EXCLUDED.height, sort_order = EXCLUDED.sort_order;
+INSERT INTO portraits (portrait_id, display_name, page, image, sort_order)
+VALUES ('Shelly', 'Shelley Marsh', 'https://southpark.fandom.com/wiki/Shelley_Marsh', 'https://static.wikia.nocookie.net/southpark/images/3/3b/Shelly.png/revision/latest', 5) ON CONFLICT (portrait_id) DO UPDATE SET display_name = EXCLUDED.display_name, page = EXCLUDED.page, image = EXCLUDED.image, sort_order = EXCLUDED.sort_order;
 
-INSERT INTO portraits (portrait_id, display_name, page, image, crop, width, height, sort_order)
-VALUES ('Kyle', 'Kyle Broflovski', 'https://southpark.fandom.com/wiki/Kyle_Broflovski', 'https://static.wikia.nocookie.net/southpark/images/9/95/Kyle-broflovski.png/revision/latest?cb=20190411033301', '-20 -10 790 790', 753, 935, 6) ON CONFLICT (portrait_id) DO UPDATE SET display_name = EXCLUDED.display_name, page = EXCLUDED.page, image = EXCLUDED.image, crop = EXCLUDED.crop, width = EXCLUDED.width, height = EXCLUDED.height, sort_order = EXCLUDED.sort_order;
+INSERT INTO portraits (portrait_id, display_name, page, image, sort_order)
+VALUES ('Kyle', 'Kyle Broflovski', 'https://southpark.fandom.com/wiki/Kyle_Broflovski', 'https://static.wikia.nocookie.net/southpark/images/9/95/Kyle-broflovski.png/revision/latest?cb=20190411033301', 6) ON CONFLICT (portrait_id) DO UPDATE SET display_name = EXCLUDED.display_name, page = EXCLUDED.page, image = EXCLUDED.image, sort_order = EXCLUDED.sort_order;
 
-INSERT INTO portraits (portrait_id, display_name, page, image, crop, width, height, sort_order)
-VALUES ('SouthParkElementary', 'South Park Elementary', 'https://southpark.fandom.com/wiki/South_Park_Elementary', 'https://static.wikia.nocookie.net/southpark/images/1/12/School_7.png/revision/latest?cb=20180414152359', '420 0 1080 1080', 1920, 1080, 7) ON CONFLICT (portrait_id) DO UPDATE SET display_name = EXCLUDED.display_name, page = EXCLUDED.page, image = EXCLUDED.image, crop = EXCLUDED.crop, width = EXCLUDED.width, height = EXCLUDED.height, sort_order = EXCLUDED.sort_order;
+INSERT INTO portraits (portrait_id, display_name, page, image, sort_order)
+VALUES ('SouthParkElementary', 'South Park Elementary', 'https://southpark.fandom.com/wiki/South_Park_Elementary', 'https://static.wikia.nocookie.net/southpark/images/1/12/School_7.png/revision/latest?cb=20180414152359', 7) ON CONFLICT (portrait_id) DO UPDATE SET display_name = EXCLUDED.display_name, page = EXCLUDED.page, image = EXCLUDED.image, sort_order = EXCLUDED.sort_order;
 
-INSERT INTO portraits (portrait_id, display_name, page, image, crop, width, height, sort_order)
-VALUES ('Kenny', 'Kenny McCormick', 'https://southpark.fandom.com/wiki/Kenny_McCormick', 'https://static.wikia.nocookie.net/southpark/images/f/f3/Kenny-mccormick.png/revision/latest', '10 0 840 840', 858, 948, 8) ON CONFLICT (portrait_id) DO UPDATE SET display_name = EXCLUDED.display_name, page = EXCLUDED.page, image = EXCLUDED.image, crop = EXCLUDED.crop, width = EXCLUDED.width, height = EXCLUDED.height, sort_order = EXCLUDED.sort_order;
+INSERT INTO portraits (portrait_id, display_name, page, image, sort_order)
+VALUES ('Kenny', 'Kenny McCormick', 'https://southpark.fandom.com/wiki/Kenny_McCormick', 'https://static.wikia.nocookie.net/southpark/images/f/f3/Kenny-mccormick.png/revision/latest', 8) ON CONFLICT (portrait_id) DO UPDATE SET display_name = EXCLUDED.display_name, page = EXCLUDED.page, image = EXCLUDED.image, sort_order = EXCLUDED.sort_order;
 
-INSERT INTO portraits (portrait_id, display_name, page, image, crop, width, height, sort_order)
-VALUES ('Butters', 'Butters Stotch', 'https://southpark.fandom.com/wiki/Butters_Stotch', 'https://static.wikia.nocookie.net/southpark/images/0/06/ButtersStotch.png/revision/latest', '-20 -10 670 670', 627, 992, 9) ON CONFLICT (portrait_id) DO UPDATE SET display_name = EXCLUDED.display_name, page = EXCLUDED.page, image = EXCLUDED.image, crop = EXCLUDED.crop, width = EXCLUDED.width, height = EXCLUDED.height, sort_order = EXCLUDED.sort_order;
+INSERT INTO portraits (portrait_id, display_name, page, image, sort_order)
+VALUES ('Butters', 'Butters Stotch', 'https://southpark.fandom.com/wiki/Butters_Stotch', 'https://static.wikia.nocookie.net/southpark/images/0/06/ButtersStotch.png/revision/latest', 9) ON CONFLICT (portrait_id) DO UPDATE SET display_name = EXCLUDED.display_name, page = EXCLUDED.page, image = EXCLUDED.image, sort_order = EXCLUDED.sort_order;
 
-INSERT INTO portraits (portrait_id, display_name, page, image, crop, width, height, sort_order)
-VALUES ('Ike', 'Ike Broflovski', 'https://southpark.fandom.com/wiki/Ike_Broflovski', 'https://static.wikia.nocookie.net/southpark/images/b/b7/Ike.png/revision/latest', '-10 -10 405 405', 385, 480, 10) ON CONFLICT (portrait_id) DO UPDATE SET display_name = EXCLUDED.display_name, page = EXCLUDED.page, image = EXCLUDED.image, crop = EXCLUDED.crop, width = EXCLUDED.width, height = EXCLUDED.height, sort_order = EXCLUDED.sort_order;
+INSERT INTO portraits (portrait_id, display_name, page, image, sort_order)
+VALUES ('Ike', 'Ike Broflovski', 'https://southpark.fandom.com/wiki/Ike_Broflovski', 'https://static.wikia.nocookie.net/southpark/images/b/b7/Ike.png/revision/latest', 10) ON CONFLICT (portrait_id) DO UPDATE SET display_name = EXCLUDED.display_name, page = EXCLUDED.page, image = EXCLUDED.image, sort_order = EXCLUDED.sort_order;
 
-INSERT INTO portraits (portrait_id, display_name, page, image, crop, width, height, sort_order)
-VALUES ('Cartman', 'Eric Cartman', 'https://southpark.fandom.com/wiki/Eric_Cartman', 'https://static.wikia.nocookie.net/southpark/images/c/c4/Eric-cartman.png/revision/latest', '100 -10 800 800', 968, 891, 11) ON CONFLICT (portrait_id) DO UPDATE SET display_name = EXCLUDED.display_name, page = EXCLUDED.page, image = EXCLUDED.image, crop = EXCLUDED.crop, width = EXCLUDED.width, height = EXCLUDED.height, sort_order = EXCLUDED.sort_order;
+INSERT INTO portraits (portrait_id, display_name, page, image, sort_order)
+VALUES ('Cartman', 'Eric Cartman', 'https://southpark.fandom.com/wiki/Eric_Cartman', 'https://static.wikia.nocookie.net/southpark/images/c/c4/Eric-cartman.png/revision/latest', 11) ON CONFLICT (portrait_id) DO UPDATE SET display_name = EXCLUDED.display_name, page = EXCLUDED.page, image = EXCLUDED.image, sort_order = EXCLUDED.sort_order;
 
-INSERT INTO portraits (portrait_id, display_name, page, image, crop, width, height, sort_order)
-VALUES ('Sheila', 'Sheila Broflovski', 'https://southpark.fandom.com/wiki/Sheila_Broflovski', 'https://static.wikia.nocookie.net/southparkfanon/images/5/53/SheilaBroflovski.png/revision/latest', '50 0 1400 1400', 1500, 2427, 12) ON CONFLICT (portrait_id) DO UPDATE SET display_name = EXCLUDED.display_name, page = EXCLUDED.page, image = EXCLUDED.image, crop = EXCLUDED.crop, width = EXCLUDED.width, height = EXCLUDED.height, sort_order = EXCLUDED.sort_order;
+INSERT INTO portraits (portrait_id, display_name, page, image, sort_order)
+VALUES ('Sheila', 'Sheila Broflovski', 'https://southpark.fandom.com/wiki/Sheila_Broflovski', 'https://static.wikia.nocookie.net/southparkfanon/images/5/53/SheilaBroflovski.png/revision/latest', 12) ON CONFLICT (portrait_id) DO UPDATE SET display_name = EXCLUDED.display_name, page = EXCLUDED.page, image = EXCLUDED.image, sort_order = EXCLUDED.sort_order;
 
-INSERT INTO portraits (portrait_id, display_name, page, image, crop, width, height, sort_order)
-VALUES ('Gerald', 'Gerald Broflovski', 'https://southpark.fandom.com/wiki/Gerald_Broflovski', 'https://static.wikia.nocookie.net/southpark/images/3/36/Gerald-broflovski.png/revision/latest', '-5 -10 420 420', 410, 1038, 13) ON CONFLICT (portrait_id) DO UPDATE SET display_name = EXCLUDED.display_name, page = EXCLUDED.page, image = EXCLUDED.image, crop = EXCLUDED.crop, width = EXCLUDED.width, height = EXCLUDED.height, sort_order = EXCLUDED.sort_order;
+INSERT INTO portraits (portrait_id, display_name, page, image, sort_order)
+VALUES ('Gerald', 'Gerald Broflovski', 'https://southpark.fandom.com/wiki/Gerald_Broflovski', 'https://static.wikia.nocookie.net/southpark/images/3/36/Gerald-broflovski.png/revision/latest', 13) ON CONFLICT (portrait_id) DO UPDATE SET display_name = EXCLUDED.display_name, page = EXCLUDED.page, image = EXCLUDED.image, sort_order = EXCLUDED.sort_order;
 
 -- ----------------------------------------------------------------------------
 -- Individuals: Every individual of the world (owl:Thing). What is said about one individual alone is a column of its row: its age, and whether it is asserted to be a Person or a School. Whether it IS a Person or a School is a formula, because the Domain and range rule can conclude it. Everything it is linked to (parents, children, grandchildren, descendants, spouses, friends, schools, students) rolls up here.

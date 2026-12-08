@@ -91,25 +91,22 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {"name": "DisplayName", "datatype": "string", "type": "raw", "nullable": false, "Description": "The name on the portrait's Fandom page."},
       {"name": "Page", "datatype": "string", "type": "raw", "nullable": false, "Description": "The Fandom page credited for the portrait."},
       {"name": "Image", "datatype": "string", "type": "raw", "nullable": false, "Description": "The original Fandom image."},
-      {"name": "Crop", "datatype": "string", "type": "raw", "nullable": false, "Description": "The crop as an SVG viewBox: x y width height."},
-      {"name": "Width", "datatype": "integer", "type": "raw", "nullable": false, "Description": "The original image's width in pixels."},
-      {"name": "Height", "datatype": "integer", "type": "raw", "nullable": false, "Description": "The original image's height in pixels."},
       {"name": "SortOrder", "datatype": "integer", "type": "raw", "nullable": false, "Description": "Position in the credits."}
     ],
     "data": [
-      {"PortraitId": "Marvin", "DisplayName": "Marvin Marsh", "Page": "https://southpark.fandom.com/wiki/Marvin_Marsh", "Image": "https://static.wikia.nocookie.net/southpark/images/d/db/Marsh-family-grandpa-marsh-w-purple-blanket.png/revision/latest", "Crop": "48 -5 280 280", "Width": 375, "Height": 536, "SortOrder": 1},
-      {"PortraitId": "Randy", "DisplayName": "Randy Marsh", "Page": "https://southpark.fandom.com/wiki/Randy_Marsh", "Image": "https://static.wikia.nocookie.net/southparkfanon/images/d/d6/Randy_Marsh.png/revision/latest", "Crop": "0 -10 428 428", "Width": 428, "Height": 1057, "SortOrder": 2},
-      {"PortraitId": "Sharon", "DisplayName": "Sharon Marsh", "Page": "https://southpark.fandom.com/wiki/Sharon_Marsh", "Image": "https://static.wikia.nocookie.net/southpark/images/9/99/Sharon_Marsh.png/revision/latest", "Crop": "20 -10 390 390", "Width": 439, "Height": 1049, "SortOrder": 3},
-      {"PortraitId": "Stan", "DisplayName": "Stan Marsh", "Page": "https://southpark.fandom.com/wiki/Stan_Marsh", "Image": "https://static.wikia.nocookie.net/southpark/images/c/c6/Stan-marsh-0.png/revision/latest", "Crop": "-35 -10 735 735", "Width": 663, "Height": 1037, "SortOrder": 4},
-      {"PortraitId": "Shelly", "DisplayName": "Shelley Marsh", "Page": "https://southpark.fandom.com/wiki/Shelley_Marsh", "Image": "https://static.wikia.nocookie.net/southpark/images/3/3b/Shelly.png/revision/latest", "Crop": "-20 -10 760 760", "Width": 720, "Height": 1064, "SortOrder": 5},
-      {"PortraitId": "Kyle", "DisplayName": "Kyle Broflovski", "Page": "https://southpark.fandom.com/wiki/Kyle_Broflovski", "Image": "https://static.wikia.nocookie.net/southpark/images/9/95/Kyle-broflovski.png/revision/latest?cb=20190411033301", "Crop": "-20 -10 790 790", "Width": 753, "Height": 935, "SortOrder": 6},
-      {"PortraitId": "SouthParkElementary", "DisplayName": "South Park Elementary", "Page": "https://southpark.fandom.com/wiki/South_Park_Elementary", "Image": "https://static.wikia.nocookie.net/southpark/images/1/12/School_7.png/revision/latest?cb=20180414152359", "Crop": "420 0 1080 1080", "Width": 1920, "Height": 1080, "SortOrder": 7},
-      {"PortraitId": "Kenny", "DisplayName": "Kenny McCormick", "Page": "https://southpark.fandom.com/wiki/Kenny_McCormick", "Image": "https://static.wikia.nocookie.net/southpark/images/f/f3/Kenny-mccormick.png/revision/latest", "Crop": "10 0 840 840", "Width": 858, "Height": 948, "SortOrder": 8},
-      {"PortraitId": "Butters", "DisplayName": "Butters Stotch", "Page": "https://southpark.fandom.com/wiki/Butters_Stotch", "Image": "https://static.wikia.nocookie.net/southpark/images/0/06/ButtersStotch.png/revision/latest", "Crop": "-20 -10 670 670", "Width": 627, "Height": 992, "SortOrder": 9},
-      {"PortraitId": "Ike", "DisplayName": "Ike Broflovski", "Page": "https://southpark.fandom.com/wiki/Ike_Broflovski", "Image": "https://static.wikia.nocookie.net/southpark/images/b/b7/Ike.png/revision/latest", "Crop": "-10 -10 405 405", "Width": 385, "Height": 480, "SortOrder": 10},
-      {"PortraitId": "Cartman", "DisplayName": "Eric Cartman", "Page": "https://southpark.fandom.com/wiki/Eric_Cartman", "Image": "https://static.wikia.nocookie.net/southpark/images/c/c4/Eric-cartman.png/revision/latest", "Crop": "100 -10 800 800", "Width": 968, "Height": 891, "SortOrder": 11},
-      {"PortraitId": "Sheila", "DisplayName": "Sheila Broflovski", "Page": "https://southpark.fandom.com/wiki/Sheila_Broflovski", "Image": "https://static.wikia.nocookie.net/southparkfanon/images/5/53/SheilaBroflovski.png/revision/latest", "Crop": "50 0 1400 1400", "Width": 1500, "Height": 2427, "SortOrder": 12},
-      {"PortraitId": "Gerald", "DisplayName": "Gerald Broflovski", "Page": "https://southpark.fandom.com/wiki/Gerald_Broflovski", "Image": "https://static.wikia.nocookie.net/southpark/images/3/36/Gerald-broflovski.png/revision/latest", "Crop": "-5 -10 420 420", "Width": 410, "Height": 1038, "SortOrder": 13}
+      {"PortraitId": "Marvin", "DisplayName": "Marvin Marsh", "Page": "https://southpark.fandom.com/wiki/Marvin_Marsh", "Image": "https://static.wikia.nocookie.net/southpark/images/d/db/Marsh-family-grandpa-marsh-w-purple-blanket.png/revision/latest", "SortOrder": 1},
+      {"PortraitId": "Randy", "DisplayName": "Randy Marsh", "Page": "https://southpark.fandom.com/wiki/Randy_Marsh", "Image": "https://static.wikia.nocookie.net/southparkfanon/images/d/d6/Randy_Marsh.png/revision/latest", "SortOrder": 2},
+      {"PortraitId": "Sharon", "DisplayName": "Sharon Marsh", "Page": "https://southpark.fandom.com/wiki/Sharon_Marsh", "Image": "https://static.wikia.nocookie.net/southpark/images/9/99/Sharon_Marsh.png/revision/latest", "SortOrder": 3},
+      {"PortraitId": "Stan", "DisplayName": "Stan Marsh", "Page": "https://southpark.fandom.com/wiki/Stan_Marsh", "Image": "https://static.wikia.nocookie.net/southpark/images/c/c6/Stan-marsh-0.png/revision/latest", "SortOrder": 4},
+      {"PortraitId": "Shelly", "DisplayName": "Shelley Marsh", "Page": "https://southpark.fandom.com/wiki/Shelley_Marsh", "Image": "https://static.wikia.nocookie.net/southpark/images/3/3b/Shelly.png/revision/latest", "SortOrder": 5},
+      {"PortraitId": "Kyle", "DisplayName": "Kyle Broflovski", "Page": "https://southpark.fandom.com/wiki/Kyle_Broflovski", "Image": "https://static.wikia.nocookie.net/southpark/images/9/95/Kyle-broflovski.png/revision/latest?cb=20190411033301", "SortOrder": 6},
+      {"PortraitId": "SouthParkElementary", "DisplayName": "South Park Elementary", "Page": "https://southpark.fandom.com/wiki/South_Park_Elementary", "Image": "https://static.wikia.nocookie.net/southpark/images/1/12/School_7.png/revision/latest?cb=20180414152359", "SortOrder": 7},
+      {"PortraitId": "Kenny", "DisplayName": "Kenny McCormick", "Page": "https://southpark.fandom.com/wiki/Kenny_McCormick", "Image": "https://static.wikia.nocookie.net/southpark/images/f/f3/Kenny-mccormick.png/revision/latest", "SortOrder": 8},
+      {"PortraitId": "Butters", "DisplayName": "Butters Stotch", "Page": "https://southpark.fandom.com/wiki/Butters_Stotch", "Image": "https://static.wikia.nocookie.net/southpark/images/0/06/ButtersStotch.png/revision/latest", "SortOrder": 9},
+      {"PortraitId": "Ike", "DisplayName": "Ike Broflovski", "Page": "https://southpark.fandom.com/wiki/Ike_Broflovski", "Image": "https://static.wikia.nocookie.net/southpark/images/b/b7/Ike.png/revision/latest", "SortOrder": 10},
+      {"PortraitId": "Cartman", "DisplayName": "Eric Cartman", "Page": "https://southpark.fandom.com/wiki/Eric_Cartman", "Image": "https://static.wikia.nocookie.net/southpark/images/c/c4/Eric-cartman.png/revision/latest", "SortOrder": 11},
+      {"PortraitId": "Sheila", "DisplayName": "Sheila Broflovski", "Page": "https://southpark.fandom.com/wiki/Sheila_Broflovski", "Image": "https://static.wikia.nocookie.net/southparkfanon/images/5/53/SheilaBroflovski.png/revision/latest", "SortOrder": 12},
+      {"PortraitId": "Gerald", "DisplayName": "Gerald Broflovski", "Page": "https://southpark.fandom.com/wiki/Gerald_Broflovski", "Image": "https://static.wikia.nocookie.net/southpark/images/3/36/Gerald-broflovski.png/revision/latest", "SortOrder": 13}
     ]
   },
   "Individuals": {
@@ -124,9 +121,6 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {"name": "PortraitImage", "datatype": "string", "type": "lookup", "nullable": true, "Description": "The picture's address.", "formula": "=INDEX(Portraits!{{Image}}, MATCH({{Portrait}}, Portraits!{{PortraitId}}, 0))"},
       {"name": "PortraitName", "datatype": "string", "type": "lookup", "nullable": true, "Description": "Whose picture it is.", "formula": "=INDEX(Portraits!{{DisplayName}}, MATCH({{Portrait}}, Portraits!{{PortraitId}}, 0))"},
       {"name": "PortraitPage", "datatype": "string", "type": "lookup", "nullable": true, "Description": "The page the picture is linked from.", "formula": "=INDEX(Portraits!{{Page}}, MATCH({{Portrait}}, Portraits!{{PortraitId}}, 0))"},
-      {"name": "PortraitCrop", "datatype": "string", "type": "lookup", "nullable": true, "Description": "The part of the picture to show: x y width height.", "formula": "=INDEX(Portraits!{{Crop}}, MATCH({{Portrait}}, Portraits!{{PortraitId}}, 0))"},
-      {"name": "PortraitWidth", "datatype": "integer", "type": "lookup", "nullable": true, "Description": "The picture's width.", "formula": "=INDEX(Portraits!{{Width}}, MATCH({{Portrait}}, Portraits!{{PortraitId}}, 0))"},
-      {"name": "PortraitHeight", "datatype": "integer", "type": "lookup", "nullable": true, "Description": "The picture's height.", "formula": "=INDEX(Portraits!{{Height}}, MATCH({{Portrait}}, Portraits!{{PortraitId}}, 0))"},
       {"name": "SymmetricIsOn", "datatype": "boolean", "type": "lookup", "nullable": true, "Description": "The Symmetric rule's switch.", "formula": "=INDEX(Reasoning!{{SymmetricIsOn}}, MATCH({{Reasoning}}, Reasoning!{{ReasoningId}}, 0))"},
       {"name": "DomainRangeIsOn", "datatype": "boolean", "type": "lookup", "nullable": true, "Description": "The Domain and range rule's switch.", "formula": "=INDEX(Reasoning!{{DomainRangeIsOn}}, MATCH({{Reasoning}}, Reasoning!{{ReasoningId}}, 0))"},
       {"name": "SubclassIsOn", "datatype": "boolean", "type": "lookup", "nullable": true, "Description": "The Subclass rule's switch.", "formula": "=INDEX(Reasoning!{{SubclassIsOn}}, MATCH({{Reasoning}}, Reasoning!{{ReasoningId}}, 0))"},
@@ -2205,81 +2199,6 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "table": "Portraits",
             "field": "Page",
             "label": "page"
-          },
-          {
-            "table": "Individuals",
-            "field": "Portrait",
-            "label": "portrait"
-          },
-          {
-            "table": "Portraits",
-            "field": "PortraitId",
-            "label": "portrait ID"
-          }
-        ],
-        "structure": null
-      },
-      "Individuals.PortraitCrop": {
-        "table": "Individuals",
-        "field": "PortraitCrop",
-        "kind": "lookup",
-        "rule": "An individual's portrait crop — taken from the linked portrait.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "Portraits",
-            "field": "Crop",
-            "label": "crop"
-          },
-          {
-            "table": "Individuals",
-            "field": "Portrait",
-            "label": "portrait"
-          },
-          {
-            "table": "Portraits",
-            "field": "PortraitId",
-            "label": "portrait ID"
-          }
-        ],
-        "structure": null
-      },
-      "Individuals.PortraitWidth": {
-        "table": "Individuals",
-        "field": "PortraitWidth",
-        "kind": "lookup",
-        "rule": "An individual's portrait width — taken from the linked portrait.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "Portraits",
-            "field": "Width",
-            "label": "width"
-          },
-          {
-            "table": "Individuals",
-            "field": "Portrait",
-            "label": "portrait"
-          },
-          {
-            "table": "Portraits",
-            "field": "PortraitId",
-            "label": "portrait ID"
-          }
-        ],
-        "structure": null
-      },
-      "Individuals.PortraitHeight": {
-        "table": "Individuals",
-        "field": "PortraitHeight",
-        "kind": "lookup",
-        "rule": "An individual's portrait height — taken from the linked portrait.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "Portraits",
-            "field": "Height",
-            "label": "height"
           },
           {
             "table": "Individuals",
@@ -6911,7 +6830,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "A reasoning **must** have a label and a big school more than, and record whether it is on; whether it is on; whether it is on; whether it is on; whether it is on; whether it is on; whether it is on; and whether it is on."
       ],
       "Portraits": [
-        "A portrait **must** have a display name; a page; an image; a crop; a width; a height; and a sort order."
+        "A portrait **must** have a display name; a page; an image; and a sort order."
       ],
       "Individuals": [
         "An individual **must** reference exactly one reasoning.",
@@ -7020,4 +6939,4 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "WorldCases": "world case"
     }
   }
-}, stamp: "a5efb725129a5d2a" };
+}, stamp: "74a53a544484de44" };

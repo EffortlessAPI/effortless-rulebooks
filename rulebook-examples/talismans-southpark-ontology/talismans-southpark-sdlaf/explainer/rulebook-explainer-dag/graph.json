@@ -550,27 +550,6 @@
         "Description": "The original Fandom image."
       },
       {
-        "name": "Crop",
-        "datatype": "string",
-        "type": "raw",
-        "nullable": false,
-        "Description": "The crop as an SVG viewBox: x y width height."
-      },
-      {
-        "name": "Width",
-        "datatype": "integer",
-        "type": "raw",
-        "nullable": false,
-        "Description": "The original image's width in pixels."
-      },
-      {
-        "name": "Height",
-        "datatype": "integer",
-        "type": "raw",
-        "nullable": false,
-        "Description": "The original image's height in pixels."
-      },
-      {
         "name": "SortOrder",
         "datatype": "integer",
         "type": "raw",
@@ -584,9 +563,6 @@
         "DisplayName": "Marvin Marsh",
         "Page": "https://southpark.fandom.com/wiki/Marvin_Marsh",
         "Image": "https://static.wikia.nocookie.net/southpark/images/d/db/Marsh-family-grandpa-marsh-w-purple-blanket.png/revision/latest",
-        "Crop": "48 -5 280 280",
-        "Width": 375,
-        "Height": 536,
         "SortOrder": 1
       },
       {
@@ -594,9 +570,6 @@
         "DisplayName": "Randy Marsh",
         "Page": "https://southpark.fandom.com/wiki/Randy_Marsh",
         "Image": "https://static.wikia.nocookie.net/southparkfanon/images/d/d6/Randy_Marsh.png/revision/latest",
-        "Crop": "0 -10 428 428",
-        "Width": 428,
-        "Height": 1057,
         "SortOrder": 2
       },
       {
@@ -604,9 +577,6 @@
         "DisplayName": "Sharon Marsh",
         "Page": "https://southpark.fandom.com/wiki/Sharon_Marsh",
         "Image": "https://static.wikia.nocookie.net/southpark/images/9/99/Sharon_Marsh.png/revision/latest",
-        "Crop": "20 -10 390 390",
-        "Width": 439,
-        "Height": 1049,
         "SortOrder": 3
       },
       {
@@ -614,9 +584,6 @@
         "DisplayName": "Stan Marsh",
         "Page": "https://southpark.fandom.com/wiki/Stan_Marsh",
         "Image": "https://static.wikia.nocookie.net/southpark/images/c/c6/Stan-marsh-0.png/revision/latest",
-        "Crop": "-35 -10 735 735",
-        "Width": 663,
-        "Height": 1037,
         "SortOrder": 4
       },
       {
@@ -624,9 +591,6 @@
         "DisplayName": "Shelley Marsh",
         "Page": "https://southpark.fandom.com/wiki/Shelley_Marsh",
         "Image": "https://static.wikia.nocookie.net/southpark/images/3/3b/Shelly.png/revision/latest",
-        "Crop": "-20 -10 760 760",
-        "Width": 720,
-        "Height": 1064,
         "SortOrder": 5
       },
       {
@@ -634,9 +598,6 @@
         "DisplayName": "Kyle Broflovski",
         "Page": "https://southpark.fandom.com/wiki/Kyle_Broflovski",
         "Image": "https://static.wikia.nocookie.net/southpark/images/9/95/Kyle-broflovski.png/revision/latest?cb=20190411033301",
-        "Crop": "-20 -10 790 790",
-        "Width": 753,
-        "Height": 935,
         "SortOrder": 6
       },
       {
@@ -644,9 +605,6 @@
         "DisplayName": "South Park Elementary",
         "Page": "https://southpark.fandom.com/wiki/South_Park_Elementary",
         "Image": "https://static.wikia.nocookie.net/southpark/images/1/12/School_7.png/revision/latest?cb=20180414152359",
-        "Crop": "420 0 1080 1080",
-        "Width": 1920,
-        "Height": 1080,
         "SortOrder": 7
       },
       {
@@ -654,9 +612,6 @@
         "DisplayName": "Kenny McCormick",
         "Page": "https://southpark.fandom.com/wiki/Kenny_McCormick",
         "Image": "https://static.wikia.nocookie.net/southpark/images/f/f3/Kenny-mccormick.png/revision/latest",
-        "Crop": "10 0 840 840",
-        "Width": 858,
-        "Height": 948,
         "SortOrder": 8
       },
       {
@@ -664,9 +619,6 @@
         "DisplayName": "Butters Stotch",
         "Page": "https://southpark.fandom.com/wiki/Butters_Stotch",
         "Image": "https://static.wikia.nocookie.net/southpark/images/0/06/ButtersStotch.png/revision/latest",
-        "Crop": "-20 -10 670 670",
-        "Width": 627,
-        "Height": 992,
         "SortOrder": 9
       },
       {
@@ -674,9 +626,6 @@
         "DisplayName": "Ike Broflovski",
         "Page": "https://southpark.fandom.com/wiki/Ike_Broflovski",
         "Image": "https://static.wikia.nocookie.net/southpark/images/b/b7/Ike.png/revision/latest",
-        "Crop": "-10 -10 405 405",
-        "Width": 385,
-        "Height": 480,
         "SortOrder": 10
       },
       {
@@ -684,9 +633,6 @@
         "DisplayName": "Eric Cartman",
         "Page": "https://southpark.fandom.com/wiki/Eric_Cartman",
         "Image": "https://static.wikia.nocookie.net/southpark/images/c/c4/Eric-cartman.png/revision/latest",
-        "Crop": "100 -10 800 800",
-        "Width": 968,
-        "Height": 891,
         "SortOrder": 11
       },
       {
@@ -694,9 +640,6 @@
         "DisplayName": "Sheila Broflovski",
         "Page": "https://southpark.fandom.com/wiki/Sheila_Broflovski",
         "Image": "https://static.wikia.nocookie.net/southparkfanon/images/5/53/SheilaBroflovski.png/revision/latest",
-        "Crop": "50 0 1400 1400",
-        "Width": 1500,
-        "Height": 2427,
         "SortOrder": 12
       },
       {
@@ -704,9 +647,6 @@
         "DisplayName": "Gerald Broflovski",
         "Page": "https://southpark.fandom.com/wiki/Gerald_Broflovski",
         "Image": "https://static.wikia.nocookie.net/southpark/images/3/36/Gerald-broflovski.png/revision/latest",
-        "Crop": "-5 -10 420 420",
-        "Width": 410,
-        "Height": 1038,
         "SortOrder": 13
       }
     ]
@@ -782,30 +722,6 @@
         "nullable": true,
         "Description": "The page the picture is linked from.",
         "formula": "=INDEX(Portraits!{{Page}}, MATCH({{Portrait}}, Portraits!{{PortraitId}}, 0))"
-      },
-      {
-        "name": "PortraitCrop",
-        "datatype": "string",
-        "type": "lookup",
-        "nullable": true,
-        "Description": "The part of the picture to show: x y width height.",
-        "formula": "=INDEX(Portraits!{{Crop}}, MATCH({{Portrait}}, Portraits!{{PortraitId}}, 0))"
-      },
-      {
-        "name": "PortraitWidth",
-        "datatype": "integer",
-        "type": "lookup",
-        "nullable": true,
-        "Description": "The picture's width.",
-        "formula": "=INDEX(Portraits!{{Width}}, MATCH({{Portrait}}, Portraits!{{PortraitId}}, 0))"
-      },
-      {
-        "name": "PortraitHeight",
-        "datatype": "integer",
-        "type": "lookup",
-        "nullable": true,
-        "Description": "The picture's height.",
-        "formula": "=INDEX(Portraits!{{Height}}, MATCH({{Portrait}}, Portraits!{{PortraitId}}, 0))"
       },
       {
         "name": "SymmetricIsOn",

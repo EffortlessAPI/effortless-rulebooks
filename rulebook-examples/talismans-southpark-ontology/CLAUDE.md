@@ -437,8 +437,9 @@ store and no rule engine. Its README maps each fact and rule to its field.
   switched off (so the record tables keep switched-off rows).
 - **The model's page (`app/public/sdlaf.js`) is drawn from `FactPatterns` and the rows.** Which
   rule answers for a conclusion, which count rolls it up and which totals head the page are
-  columns and rows of `FactPatterns` (`Rule`, `CountField`, kind `total`); a picture's crop is a
-  lookup on `Individuals`. When the page wants to show something the rows do not say, add the
+  columns and rows of `FactPatterns` (`Rule`, `CountField`, kind `total`); a picture is a lookup
+  on `Individuals`, drawn with the one crop every picture has (2026-12-08: as wide as the circle, from the top,
+  `xMidYMin slice`; `testing/app/portraits.test.mjs`). When the page wants to show something the rows do not say, add the
   field to the SDLAF rulebook; never read it out of a formula's text or join rows in the page.
   Its words are the SDLAF rulebook's own `PageTexts` (optional `group-<Table>` and
   `stat-<Field>` rows name a table or a count in plain words).

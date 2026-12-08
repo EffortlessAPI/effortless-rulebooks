@@ -91,9 +91,6 @@
         "PortraitName": "https://example.org/talismans-south-park-ontology-explainer#portraitName",
         "PortraitPage": "https://example.org/talismans-south-park-ontology-explainer#portraitPage",
         "PortraitImage": "https://example.org/talismans-south-park-ontology-explainer#portraitImage",
-        "PortraitCrop": "https://example.org/talismans-south-park-ontology-explainer#portraitCrop",
-        "PortraitWidth": "https://example.org/talismans-south-park-ontology-explainer#portraitWidth",
-        "PortraitHeight": "https://example.org/talismans-south-park-ontology-explainer#portraitHeight",
         "Name": "https://example.org/talismans-south-park-ontology-explainer#name",
         "NodeKey": "https://example.org/talismans-south-park-ontology-explainer#nodeKey",
         "CountOfChildren": "https://example.org/talismans-south-park-ontology-explainer#countOfChildren",
@@ -114,9 +111,6 @@
         "DisplayName": "https://example.org/talismans-south-park-ontology-explainer#displayName",
         "Page": "https://example.org/talismans-south-park-ontology-explainer#page",
         "Image": "https://example.org/talismans-south-park-ontology-explainer#image",
-        "Crop": "https://example.org/talismans-south-park-ontology-explainer#crop",
-        "Width": "https://example.org/talismans-south-park-ontology-explainer#width",
-        "Height": "https://example.org/talismans-south-park-ontology-explainer#height",
         "SortOrder": "https://example.org/talismans-south-park-ontology-explainer#sortOrder",
         "Name": "https://example.org/talismans-south-park-ontology-explainer#name"
       }
@@ -766,9 +760,9 @@
   },
   "junctions": {},
   "conclusionsFromAbsence": {
-    "derivedFields": 159,
+    "derivedFields": 156,
     "fromAbsence": 95,
-    "neverFromAbsence": 64,
+    "neverFromAbsence": 61,
     "tablesCountedWithoutBeingDeclaredComplete": [
       "DisjointChecks",
       "Firings",

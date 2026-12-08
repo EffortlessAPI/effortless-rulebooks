@@ -2920,63 +2920,6 @@ talismans-south-park-ontology-explainer-shapes:Things_PortraitImage a sh:NodeSha
             }
         """ ;
     ] .
-talismans-south-park-ontology-explainer-shapes:Things_PortraitCrop a sh:NodeShape ;
-    sh:targetClass talismans-south-park-ontology-explainer:Things ;
-    sh:order 1 ;
-    sh:rule [
-        a sh:SPARQLRule ;
-        rdfs:label "rule_Things_PortraitCrop" ;
-        sh:construct """
-            PREFIX talismans-south-park-ontology-explainer: <https://example.org/talismans-south-park-ontology-explainer#>
-            PREFIX erb: <https://effortlessapi.com/ns/erb#>
-            CONSTRUCT {
-                $this talismans-south-park-ontology-explainer:portraitCrop ?_result .
-            }
-            WHERE {
-    $this a talismans-south-park-ontology-explainer:Things .
-                OPTIONAL { $this talismans-south-park-ontology-explainer:portrait ?j0 . OPTIONAL { ?j0 erb:key ?j2_of . } BIND(COALESCE(?j2_of, STR(?j0)) AS ?j2) ?j1 erb:key ?j2 ; a talismans-south-park-ontology-explainer:Portraits . OPTIONAL { ?j1 talismans-south-park-ontology-explainer:crop ?j3 . } }
-                BIND(?j3 AS ?_result)
-            }
-        """ ;
-    ] .
-talismans-south-park-ontology-explainer-shapes:Things_PortraitWidth a sh:NodeShape ;
-    sh:targetClass talismans-south-park-ontology-explainer:Things ;
-    sh:order 1 ;
-    sh:rule [
-        a sh:SPARQLRule ;
-        rdfs:label "rule_Things_PortraitWidth" ;
-        sh:construct """
-            PREFIX talismans-south-park-ontology-explainer: <https://example.org/talismans-south-park-ontology-explainer#>
-            PREFIX erb: <https://effortlessapi.com/ns/erb#>
-            CONSTRUCT {
-                $this talismans-south-park-ontology-explainer:portraitWidth ?_result .
-            }
-            WHERE {
-    $this a talismans-south-park-ontology-explainer:Things .
-                OPTIONAL { $this talismans-south-park-ontology-explainer:portrait ?j0 . OPTIONAL { ?j0 erb:key ?j2_of . } BIND(COALESCE(?j2_of, STR(?j0)) AS ?j2) ?j1 erb:key ?j2 ; a talismans-south-park-ontology-explainer:Portraits . OPTIONAL { ?j1 talismans-south-park-ontology-explainer:width ?j3 . } }
-                BIND(?j3 AS ?_result)
-            }
-        """ ;
-    ] .
-talismans-south-park-ontology-explainer-shapes:Things_PortraitHeight a sh:NodeShape ;
-    sh:targetClass talismans-south-park-ontology-explainer:Things ;
-    sh:order 1 ;
-    sh:rule [
-        a sh:SPARQLRule ;
-        rdfs:label "rule_Things_PortraitHeight" ;
-        sh:construct """
-            PREFIX talismans-south-park-ontology-explainer: <https://example.org/talismans-south-park-ontology-explainer#>
-            PREFIX erb: <https://effortlessapi.com/ns/erb#>
-            CONSTRUCT {
-                $this talismans-south-park-ontology-explainer:portraitHeight ?_result .
-            }
-            WHERE {
-    $this a talismans-south-park-ontology-explainer:Things .
-                OPTIONAL { $this talismans-south-park-ontology-explainer:portrait ?j0 . OPTIONAL { ?j0 erb:key ?j2_of . } BIND(COALESCE(?j2_of, STR(?j0)) AS ?j2) ?j1 erb:key ?j2 ; a talismans-south-park-ontology-explainer:Portraits . OPTIONAL { ?j1 talismans-south-park-ontology-explainer:height ?j3 . } }
-                BIND(?j3 AS ?_result)
-            }
-        """ ;
-    ] .
 talismans-south-park-ontology-explainer-shapes:Things_Name a sh:NodeShape ;
     sh:targetClass talismans-south-park-ontology-explainer:Things ;
     sh:order 1 ;
@@ -3499,4 +3442,4 @@ talismans-south-park-ontology-explainer-shapes:VocabularyLinksCardinality a sh:N
     sh:property [ sh:path talismans-south-park-ontology-explainer:thing ; sh:maxCount 1 ] ;
     sh:property [ sh:path talismans-south-park-ontology-explainer:vocabulary ; sh:maxCount 1 ] .
 
-# Generated 159 SHACL rules
+# Generated 156 SHACL rules

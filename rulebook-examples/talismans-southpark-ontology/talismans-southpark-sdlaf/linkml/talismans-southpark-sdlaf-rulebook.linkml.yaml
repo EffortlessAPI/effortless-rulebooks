@@ -462,18 +462,6 @@ classes:
         description: The original Fandom image.
         range: string
         required: true
-      Crop:
-        description: 'The crop as an SVG viewBox: x y width height.'
-        range: string
-        required: true
-      Width:
-        description: The original image's width in pixels.
-        range: integer
-        required: true
-      Height:
-        description: The original image's height in pixels.
-        range: integer
-        required: true
       SortOrder:
         description: Position in the credits.
         range: integer
@@ -524,24 +512,6 @@ classes:
         annotations:
           erb:fieldType: lookup
           erb:formula: =INDEX(Portraits!{{Page}}, MATCH({{Portrait}}, Portraits!{{PortraitId}}, 0))
-      PortraitCrop:
-        description: 'The part of the picture to show: x y width height.'
-        range: string
-        annotations:
-          erb:fieldType: lookup
-          erb:formula: =INDEX(Portraits!{{Crop}}, MATCH({{Portrait}}, Portraits!{{PortraitId}}, 0))
-      PortraitWidth:
-        description: The picture's width.
-        range: integer
-        annotations:
-          erb:fieldType: lookup
-          erb:formula: =INDEX(Portraits!{{Width}}, MATCH({{Portrait}}, Portraits!{{PortraitId}}, 0))
-      PortraitHeight:
-        description: The picture's height.
-        range: integer
-        annotations:
-          erb:fieldType: lookup
-          erb:formula: =INDEX(Portraits!{{Height}}, MATCH({{Portrait}}, Portraits!{{PortraitId}}, 0))
       SymmetricIsOn:
         description: The Symmetric rule's switch.
         range: boolean

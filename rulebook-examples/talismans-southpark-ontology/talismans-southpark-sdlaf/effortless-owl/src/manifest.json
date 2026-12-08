@@ -85,9 +85,6 @@
         "DisplayName": "https://example.org/south-park-ontology-in-sdlaf#displayName",
         "Page": "https://example.org/south-park-ontology-in-sdlaf#page",
         "Image": "https://example.org/south-park-ontology-in-sdlaf#image",
-        "Crop": "https://example.org/south-park-ontology-in-sdlaf#crop",
-        "Width": "https://example.org/south-park-ontology-in-sdlaf#width",
-        "Height": "https://example.org/south-park-ontology-in-sdlaf#height",
         "SortOrder": "https://example.org/south-park-ontology-in-sdlaf#sortOrder"
       }
     },
@@ -104,9 +101,6 @@
         "PortraitImage": "https://example.org/south-park-ontology-in-sdlaf#portraitImage",
         "PortraitName": "https://example.org/south-park-ontology-in-sdlaf#portraitName",
         "PortraitPage": "https://example.org/south-park-ontology-in-sdlaf#portraitPage",
-        "PortraitCrop": "https://example.org/south-park-ontology-in-sdlaf#portraitCrop",
-        "PortraitWidth": "https://example.org/south-park-ontology-in-sdlaf#portraitWidth",
-        "PortraitHeight": "https://example.org/south-park-ontology-in-sdlaf#portraitHeight",
         "SymmetricIsOn": "https://example.org/south-park-ontology-in-sdlaf#symmetricIsOn",
         "DomainRangeIsOn": "https://example.org/south-park-ontology-in-sdlaf#domainRangeIsOn",
         "SubclassIsOn": "https://example.org/south-park-ontology-in-sdlaf#subclassIsOn",
@@ -528,9 +522,9 @@
   },
   "junctions": {},
   "conclusionsFromAbsence": {
-    "derivedFields": 203,
+    "derivedFields": 200,
     "fromAbsence": 127,
-    "neverFromAbsence": 76,
+    "neverFromAbsence": 73,
     "tablesCountedWithoutBeingDeclaredComplete": [
       "Ancestries",
       "AncestryPaths",

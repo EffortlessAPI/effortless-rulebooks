@@ -137,20 +137,17 @@ _This ontology in the concept form: a table of individuals, a table per class, a
 | Display Name | 定義済みの属性。 | _The name on the portrait's Fandom page._ |
 | Page | 定義済みの属性。 | _The Fandom page credited for the portrait._ |
 | Image | 定義済みの属性。 | _The original Fandom image._ |
-| Crop | 定義済みの属性。 | _The crop as an SVG viewBox: x y width height._ |
-| Width | 定義済みの属性。 | _The original image's width in pixels._ |
-| Height | 定義済みの属性。 | _The original image's height in pixels._ |
 | Sort Order | 定義済みの属性。 | _Position in the credits._ |
 | Name | display name と同じ。 | _Order 1. The portrait's name._ |
 
 <details open>
 <summary>サンプルデータ</summary>
 
-| Display Name | Page | Image | Crop | Width | Height | Sort Order | Name ƒ |
-|---|---|---|---|---|---|---|---|
-| Marvin Marsh | https://southpark.fandom.com/wiki/Marvin_Marsh | https://static.wikia.nocookie.net/southpark/images/d/db/Marsh-family-grandpa-marsh-w-purple-blanket.png/revision/latest | 48 -5 280 280 | 375 | 536 | 1 | Marvin Marsh |
-| Randy Marsh | https://southpark.fandom.com/wiki/Randy_Marsh | https://static.wikia.nocookie.net/southparkfanon/images/d/d6/Randy_Marsh.png/revision/latest | 0 -10 428 428 | 428 | 1057 | 2 | Randy Marsh |
-| Sharon Marsh | https://southpark.fandom.com/wiki/Sharon_Marsh | https://static.wikia.nocookie.net/southpark/images/9/99/Sharon_Marsh.png/revision/latest | 20 -10 390 390 | 439 | 1049 | 3 | Sharon Marsh |
+| Display Name | Page | Image | Sort Order | Name ƒ |
+|---|---|---|---|---|
+| Marvin Marsh | https://southpark.fandom.com/wiki/Marvin_Marsh | https://static.wikia.nocookie.net/southpark/images/d/db/Marsh-family-grandpa-marsh-w-purple-blanket.png/revision/latest | 1 | Marvin Marsh |
+| Randy Marsh | https://southpark.fandom.com/wiki/Randy_Marsh | https://static.wikia.nocookie.net/southparkfanon/images/d/d6/Randy_Marsh.png/revision/latest | 2 | Randy Marsh |
+| Sharon Marsh | https://southpark.fandom.com/wiki/Sharon_Marsh | https://static.wikia.nocookie.net/southpark/images/9/99/Sharon_Marsh.png/revision/latest | 3 | Sharon Marsh |
 
 _ƒ は計算列を示します。_
 
@@ -281,7 +278,7 @@ _運用ルールは、ビジネスが**義務付ける**こと、**禁止する*
 - is grandparent ofは、objectとして「thing」をちょうど 1 件参照し**なければなりません**。
 - is ancestor ofは、subjectとして「thing」をちょうど 1 件参照し**なければなりません**。
 - is ancestor ofは、objectとして「thing」をちょうど 1 件参照し**なければなりません**。
-- portraitは display name、page、image、crop、width、height、およびsort order を持た**なければなりません**。
+- portraitは display name、page、image、およびsort order を持た**なければなりません**。
 
 ## 4 定義ルール
 

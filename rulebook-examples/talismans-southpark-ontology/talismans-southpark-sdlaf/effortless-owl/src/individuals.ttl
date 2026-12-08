@@ -4287,9 +4287,6 @@ south-park-ontology-in-sdlaf:Portraits-Marvin a south-park-ontology-in-sdlaf:Por
     south-park-ontology-in-sdlaf:displayName "Marvin Marsh" ;
     south-park-ontology-in-sdlaf:page "https://southpark.fandom.com/wiki/Marvin_Marsh" ;
     south-park-ontology-in-sdlaf:image "https://static.wikia.nocookie.net/southpark/images/d/db/Marsh-family-grandpa-marsh-w-purple-blanket.png/revision/latest" ;
-    south-park-ontology-in-sdlaf:crop "48 -5 280 280" ;
-    south-park-ontology-in-sdlaf:width 375 ;
-    south-park-ontology-in-sdlaf:height 536 ;
     south-park-ontology-in-sdlaf:sortOrder 1 .
 
 south-park-ontology-in-sdlaf:Portraits-Randy a south-park-ontology-in-sdlaf:Portraits ;
@@ -4298,9 +4295,6 @@ south-park-ontology-in-sdlaf:Portraits-Randy a south-park-ontology-in-sdlaf:Port
     south-park-ontology-in-sdlaf:displayName "Randy Marsh" ;
     south-park-ontology-in-sdlaf:page "https://southpark.fandom.com/wiki/Randy_Marsh" ;
     south-park-ontology-in-sdlaf:image "https://static.wikia.nocookie.net/southparkfanon/images/d/d6/Randy_Marsh.png/revision/latest" ;
-    south-park-ontology-in-sdlaf:crop "0 -10 428 428" ;
-    south-park-ontology-in-sdlaf:width 428 ;
-    south-park-ontology-in-sdlaf:height 1057 ;
     south-park-ontology-in-sdlaf:sortOrder 2 .
 
 south-park-ontology-in-sdlaf:Portraits-Sharon a south-park-ontology-in-sdlaf:Portraits ;
@@ -4309,9 +4303,6 @@ south-park-ontology-in-sdlaf:Portraits-Sharon a south-park-ontology-in-sdlaf:Por
     south-park-ontology-in-sdlaf:displayName "Sharon Marsh" ;
     south-park-ontology-in-sdlaf:page "https://southpark.fandom.com/wiki/Sharon_Marsh" ;
     south-park-ontology-in-sdlaf:image "https://static.wikia.nocookie.net/southpark/images/9/99/Sharon_Marsh.png/revision/latest" ;
-    south-park-ontology-in-sdlaf:crop "20 -10 390 390" ;
-    south-park-ontology-in-sdlaf:width 439 ;
-    south-park-ontology-in-sdlaf:height 1049 ;
     south-park-ontology-in-sdlaf:sortOrder 3 .
 
 south-park-ontology-in-sdlaf:Portraits-Stan a south-park-ontology-in-sdlaf:Portraits ;
@@ -4320,9 +4311,6 @@ south-park-ontology-in-sdlaf:Portraits-Stan a south-park-ontology-in-sdlaf:Portr
     south-park-ontology-in-sdlaf:displayName "Stan Marsh" ;
     south-park-ontology-in-sdlaf:page "https://southpark.fandom.com/wiki/Stan_Marsh" ;
     south-park-ontology-in-sdlaf:image "https://static.wikia.nocookie.net/southpark/images/c/c6/Stan-marsh-0.png/revision/latest" ;
-    south-park-ontology-in-sdlaf:crop "-35 -10 735 735" ;
-    south-park-ontology-in-sdlaf:width 663 ;
-    south-park-ontology-in-sdlaf:height 1037 ;
     south-park-ontology-in-sdlaf:sortOrder 4 .
 
 south-park-ontology-in-sdlaf:Portraits-Shelly a south-park-ontology-in-sdlaf:Portraits ;
@@ -4331,9 +4319,6 @@ south-park-ontology-in-sdlaf:Portraits-Shelly a south-park-ontology-in-sdlaf:Por
     south-park-ontology-in-sdlaf:displayName "Shelley Marsh" ;
     south-park-ontology-in-sdlaf:page "https://southpark.fandom.com/wiki/Shelley_Marsh" ;
     south-park-ontology-in-sdlaf:image "https://static.wikia.nocookie.net/southpark/images/3/3b/Shelly.png/revision/latest" ;
-    south-park-ontology-in-sdlaf:crop "-20 -10 760 760" ;
-    south-park-ontology-in-sdlaf:width 720 ;
-    south-park-ontology-in-sdlaf:height 1064 ;
     south-park-ontology-in-sdlaf:sortOrder 5 .
 
 south-park-ontology-in-sdlaf:Portraits-Kyle a south-park-ontology-in-sdlaf:Portraits ;
@@ -4342,9 +4327,6 @@ south-park-ontology-in-sdlaf:Portraits-Kyle a south-park-ontology-in-sdlaf:Portr
     south-park-ontology-in-sdlaf:displayName "Kyle Broflovski" ;
     south-park-ontology-in-sdlaf:page "https://southpark.fandom.com/wiki/Kyle_Broflovski" ;
     south-park-ontology-in-sdlaf:image "https://static.wikia.nocookie.net/southpark/images/9/95/Kyle-broflovski.png/revision/latest?cb=20190411033301" ;
-    south-park-ontology-in-sdlaf:crop "-20 -10 790 790" ;
-    south-park-ontology-in-sdlaf:width 753 ;
-    south-park-ontology-in-sdlaf:height 935 ;
     south-park-ontology-in-sdlaf:sortOrder 6 .
 
 south-park-ontology-in-sdlaf:Portraits-SouthParkElementary a south-park-ontology-in-sdlaf:Portraits ;
@@ -4353,9 +4335,6 @@ south-park-ontology-in-sdlaf:Portraits-SouthParkElementary a south-park-ontology
     south-park-ontology-in-sdlaf:displayName "South Park Elementary" ;
     south-park-ontology-in-sdlaf:page "https://southpark.fandom.com/wiki/South_Park_Elementary" ;
     south-park-ontology-in-sdlaf:image "https://static.wikia.nocookie.net/southpark/images/1/12/School_7.png/revision/latest?cb=20180414152359" ;
-    south-park-ontology-in-sdlaf:crop "420 0 1080 1080" ;
-    south-park-ontology-in-sdlaf:width 1920 ;
-    south-park-ontology-in-sdlaf:height 1080 ;
     south-park-ontology-in-sdlaf:sortOrder 7 .
 
 south-park-ontology-in-sdlaf:Kenny a south-park-ontology-in-sdlaf:Portraits ;
@@ -4364,9 +4343,6 @@ south-park-ontology-in-sdlaf:Kenny a south-park-ontology-in-sdlaf:Portraits ;
     south-park-ontology-in-sdlaf:displayName "Kenny McCormick" ;
     south-park-ontology-in-sdlaf:page "https://southpark.fandom.com/wiki/Kenny_McCormick" ;
     south-park-ontology-in-sdlaf:image "https://static.wikia.nocookie.net/southpark/images/f/f3/Kenny-mccormick.png/revision/latest" ;
-    south-park-ontology-in-sdlaf:crop "10 0 840 840" ;
-    south-park-ontology-in-sdlaf:width 858 ;
-    south-park-ontology-in-sdlaf:height 948 ;
     south-park-ontology-in-sdlaf:sortOrder 8 .
 
 south-park-ontology-in-sdlaf:Butters a south-park-ontology-in-sdlaf:Portraits ;
@@ -4375,9 +4351,6 @@ south-park-ontology-in-sdlaf:Butters a south-park-ontology-in-sdlaf:Portraits ;
     south-park-ontology-in-sdlaf:displayName "Butters Stotch" ;
     south-park-ontology-in-sdlaf:page "https://southpark.fandom.com/wiki/Butters_Stotch" ;
     south-park-ontology-in-sdlaf:image "https://static.wikia.nocookie.net/southpark/images/0/06/ButtersStotch.png/revision/latest" ;
-    south-park-ontology-in-sdlaf:crop "-20 -10 670 670" ;
-    south-park-ontology-in-sdlaf:width 627 ;
-    south-park-ontology-in-sdlaf:height 992 ;
     south-park-ontology-in-sdlaf:sortOrder 9 .
 
 south-park-ontology-in-sdlaf:Ike a south-park-ontology-in-sdlaf:Portraits ;
@@ -4386,9 +4359,6 @@ south-park-ontology-in-sdlaf:Ike a south-park-ontology-in-sdlaf:Portraits ;
     south-park-ontology-in-sdlaf:displayName "Ike Broflovski" ;
     south-park-ontology-in-sdlaf:page "https://southpark.fandom.com/wiki/Ike_Broflovski" ;
     south-park-ontology-in-sdlaf:image "https://static.wikia.nocookie.net/southpark/images/b/b7/Ike.png/revision/latest" ;
-    south-park-ontology-in-sdlaf:crop "-10 -10 405 405" ;
-    south-park-ontology-in-sdlaf:width 385 ;
-    south-park-ontology-in-sdlaf:height 480 ;
     south-park-ontology-in-sdlaf:sortOrder 10 .
 
 south-park-ontology-in-sdlaf:Cartman a south-park-ontology-in-sdlaf:Portraits ;
@@ -4397,9 +4367,6 @@ south-park-ontology-in-sdlaf:Cartman a south-park-ontology-in-sdlaf:Portraits ;
     south-park-ontology-in-sdlaf:displayName "Eric Cartman" ;
     south-park-ontology-in-sdlaf:page "https://southpark.fandom.com/wiki/Eric_Cartman" ;
     south-park-ontology-in-sdlaf:image "https://static.wikia.nocookie.net/southpark/images/c/c4/Eric-cartman.png/revision/latest" ;
-    south-park-ontology-in-sdlaf:crop "100 -10 800 800" ;
-    south-park-ontology-in-sdlaf:width 968 ;
-    south-park-ontology-in-sdlaf:height 891 ;
     south-park-ontology-in-sdlaf:sortOrder 11 .
 
 south-park-ontology-in-sdlaf:Sheila a south-park-ontology-in-sdlaf:Portraits ;
@@ -4408,9 +4375,6 @@ south-park-ontology-in-sdlaf:Sheila a south-park-ontology-in-sdlaf:Portraits ;
     south-park-ontology-in-sdlaf:displayName "Sheila Broflovski" ;
     south-park-ontology-in-sdlaf:page "https://southpark.fandom.com/wiki/Sheila_Broflovski" ;
     south-park-ontology-in-sdlaf:image "https://static.wikia.nocookie.net/southparkfanon/images/5/53/SheilaBroflovski.png/revision/latest" ;
-    south-park-ontology-in-sdlaf:crop "50 0 1400 1400" ;
-    south-park-ontology-in-sdlaf:width 1500 ;
-    south-park-ontology-in-sdlaf:height 2427 ;
     south-park-ontology-in-sdlaf:sortOrder 12 .
 
 south-park-ontology-in-sdlaf:Gerald a south-park-ontology-in-sdlaf:Portraits ;
@@ -4419,9 +4383,6 @@ south-park-ontology-in-sdlaf:Gerald a south-park-ontology-in-sdlaf:Portraits ;
     south-park-ontology-in-sdlaf:displayName "Gerald Broflovski" ;
     south-park-ontology-in-sdlaf:page "https://southpark.fandom.com/wiki/Gerald_Broflovski" ;
     south-park-ontology-in-sdlaf:image "https://static.wikia.nocookie.net/southpark/images/3/36/Gerald-broflovski.png/revision/latest" ;
-    south-park-ontology-in-sdlaf:crop "-5 -10 420 420" ;
-    south-park-ontology-in-sdlaf:width 410 ;
-    south-park-ontology-in-sdlaf:height 1038 ;
     south-park-ontology-in-sdlaf:sortOrder 13 .
 
 # === Individuals: Reasoning ===

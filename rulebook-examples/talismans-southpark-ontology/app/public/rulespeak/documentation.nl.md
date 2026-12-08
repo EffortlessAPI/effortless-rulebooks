@@ -104,9 +104,6 @@ _ƒ markeert een berekende kolom._
 | Portrait Name | De display name van de gekoppelde portrait van de thing. | _Order 1. The name on the portrait's Fandom page._ |
 | Portrait Page | Overgenomen van de gekoppelde portrait. | _Order 1. The Fandom page credited for the portrait._ |
 | Portrait Image | Overgenomen van de gekoppelde portrait. | _Order 1. The original Fandom image._ |
-| Portrait Crop | Overgenomen van de gekoppelde portrait. | _Order 1. The portrait's crop as an SVG viewBox._ |
-| Portrait Width | Overgenomen van de gekoppelde portrait. | _Order 1. The original image's width in pixels._ |
-| Portrait Height | Overgenomen van de gekoppelde portrait. | _Order 1. The original image's height in pixels._ |
 | Name | Gelijk aan label. | _Order 1. The thing's name._ |
 | Node Key | Gelijk aan thing ID. | _Order 1. The key the graph draws this thing under._ |
 | Count of Children | Het totaal van parent unit over de statements gekoppeld aan de thing. | _Order 17. People this thing is a parent of, stated or concluded._ |
@@ -121,11 +118,11 @@ _ƒ markeert een berekende kolom._
 <details open>
 <summary>Voorbeeldgegevens</summary>
 
-| Label | Kind | Sort Order | Sub Class of | Portrait Name ƒ | Portrait Page ƒ | Portrait Image ƒ | Portrait Crop ƒ | Portrait Width ƒ | Portrait Height ƒ | Name ƒ | Node Key ƒ | Count of Children ƒ | Count of Grandchildren ƒ | Count of Descendants ƒ | Count As Place ƒ | Count As Subject ƒ | Count As Object ƒ | Is in Graph ƒ | Node Kind ƒ |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Marvin | individual | 1 | — | Marvin Marsh | https://southpark.fandom.com/wiki/Marvin_Marsh | https://static.wikia.nocookie.net/southpark/images/d/db/Marsh-family-grandpa-marsh-w-purple-blanket.png/revision/latest | 48 -5 280 280 | 375 | 536 | Marvin | Marvin | 1 | 0 | 0 | 0 | 1 | 0 | true | person |
-| Randy | individual | 2 | — | Randy Marsh | https://southpark.fandom.com/wiki/Randy_Marsh | https://static.wikia.nocookie.net/southparkfanon/images/d/d6/Randy_Marsh.png/revision/latest | 0 -10 428 428 | 428 | 1057 | Randy | Randy | 2 | 0 | 0 | 0 | 3 | 1 | true | person |
-| Sharon | individual | 4 | — | Sharon Marsh | https://southpark.fandom.com/wiki/Sharon_Marsh | https://static.wikia.nocookie.net/southpark/images/9/99/Sharon_Marsh.png/revision/latest | 20 -10 390 390 | 439 | 1049 | Sharon | Sharon | 0 | 0 | 0 | 0 | 0 | 1 | true | person |
+| Label | Kind | Sort Order | Sub Class of | Portrait Name ƒ | Portrait Page ƒ | Portrait Image ƒ | Name ƒ | Node Key ƒ | Count of Children ƒ | Count of Grandchildren ƒ | Count of Descendants ƒ | Count As Place ƒ | Count As Subject ƒ | Count As Object ƒ | Is in Graph ƒ | Node Kind ƒ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Marvin | individual | 1 | — | Marvin Marsh | https://southpark.fandom.com/wiki/Marvin_Marsh | https://static.wikia.nocookie.net/southpark/images/d/db/Marsh-family-grandpa-marsh-w-purple-blanket.png/revision/latest | Marvin | Marvin | 1 | 0 | 0 | 0 | 1 | 0 | true | person |
+| Randy | individual | 2 | — | Randy Marsh | https://southpark.fandom.com/wiki/Randy_Marsh | https://static.wikia.nocookie.net/southparkfanon/images/d/d6/Randy_Marsh.png/revision/latest | Randy | Randy | 2 | 0 | 0 | 0 | 3 | 1 | true | person |
+| Sharon | individual | 4 | — | Sharon Marsh | https://southpark.fandom.com/wiki/Sharon_Marsh | https://static.wikia.nocookie.net/southpark/images/9/99/Sharon_Marsh.png/revision/latest | Sharon | Sharon | 0 | 0 | 0 | 0 | 0 | 1 | true | person |
 
 _ƒ markeert een berekende kolom._
 
@@ -137,20 +134,17 @@ _ƒ markeert een berekende kolom._
 | Display Name | Een gedefinieerd attribuut. | _The name on the portrait's Fandom page._ |
 | Page | Een gedefinieerd attribuut. | _The Fandom page credited for the portrait._ |
 | Image | Een gedefinieerd attribuut. | _The original Fandom image._ |
-| Crop | Een gedefinieerd attribuut. | _The crop as an SVG viewBox: x y width height._ |
-| Width | Een gedefinieerd attribuut. | _The original image's width in pixels._ |
-| Height | Een gedefinieerd attribuut. | _The original image's height in pixels._ |
 | Sort Order | Een gedefinieerd attribuut. | _Position in the credits._ |
 | Name | Gelijk aan display name. | _Order 1. The portrait's name._ |
 
 <details open>
 <summary>Voorbeeldgegevens</summary>
 
-| Display Name | Page | Image | Crop | Width | Height | Sort Order | Name ƒ |
-|---|---|---|---|---|---|---|---|
-| Marvin Marsh | https://southpark.fandom.com/wiki/Marvin_Marsh | https://static.wikia.nocookie.net/southpark/images/d/db/Marsh-family-grandpa-marsh-w-purple-blanket.png/revision/latest | 48 -5 280 280 | 375 | 536 | 1 | Marvin Marsh |
-| Randy Marsh | https://southpark.fandom.com/wiki/Randy_Marsh | https://static.wikia.nocookie.net/southparkfanon/images/d/d6/Randy_Marsh.png/revision/latest | 0 -10 428 428 | 428 | 1057 | 2 | Randy Marsh |
-| Sharon Marsh | https://southpark.fandom.com/wiki/Sharon_Marsh | https://static.wikia.nocookie.net/southpark/images/9/99/Sharon_Marsh.png/revision/latest | 20 -10 390 390 | 439 | 1049 | 3 | Sharon Marsh |
+| Display Name | Page | Image | Sort Order | Name ƒ |
+|---|---|---|---|---|
+| Marvin Marsh | https://southpark.fandom.com/wiki/Marvin_Marsh | https://static.wikia.nocookie.net/southpark/images/d/db/Marsh-family-grandpa-marsh-w-purple-blanket.png/revision/latest | 1 | Marvin Marsh |
+| Randy Marsh | https://southpark.fandom.com/wiki/Randy_Marsh | https://static.wikia.nocookie.net/southparkfanon/images/d/d6/Randy_Marsh.png/revision/latest | 2 | Randy Marsh |
+| Sharon Marsh | https://southpark.fandom.com/wiki/Sharon_Marsh | https://static.wikia.nocookie.net/southpark/images/9/99/Sharon_Marsh.png/revision/latest | 3 | Sharon Marsh |
 
 _ƒ markeert een berekende kolom._
 
@@ -1091,7 +1085,7 @@ boolean die het regelboek al berekent (verwezen als DR-N in de definitieregels).
 - Een firing kind **moet** naar precies één rule verwijzen.
 - Een firing kind **moet** een wording en een sort order hebben.
 - Een thing **moet** een label; een kind; en een sort order hebben.
-- Een portrait **moet** een display name; een page; een image; een crop; een width; een height; en een sort order hebben.
+- Een portrait **moet** een display name; een page; een image; en een sort order hebben.
 - Een portrait aliase **moet** naar precies één portrait verwijzen.
 - Een property **moet** een label; een property kind; en een sort order hebben, en vastleggen of het is user addable; of het heeft een one current value; of het is symmetric; en of het is transitive.
 - Een property axiom **moet** naar precies één firing kind verwijzen als zijn kind.
@@ -1165,142 +1159,139 @@ formulering trouw maar houterig is — een signaal voor optionele herformulering
 | **DR-21 Portrait Name** | Een thing: portrait name is de display name van de gekoppelde portrait. |
 | **DR-22 Portrait Page** | Een thing: portrait page — overgenomen van de gekoppelde portrait. |
 | **DR-23 Portrait Image** | Een thing: portrait image — overgenomen van de gekoppelde portrait. |
-| **DR-24 Portrait Crop** | Een thing: portrait crop — overgenomen van de gekoppelde portrait. |
-| **DR-25 Portrait Width** | Een thing: portrait width — overgenomen van de gekoppelde portrait. |
-| **DR-26 Portrait Height** | Een thing: portrait height — overgenomen van de gekoppelde portrait. |
-| **DR-27 Name** | Een thing: name is gelijk aan label. |
-| **DR-28 Node Key** | Een thing: node key is gelijk aan thing ID. |
-| **DR-29 Count of Children** | Een thing: count of children is het totaal van parent unit over de statements gekoppeld aan de thing. |
-| **DR-30 Count of Grandchildren** | Een thing: count of grandchildren is het totaal van grandparent unit over de statements gekoppeld aan de thing. |
-| **DR-31 Count of Descendants** | Een thing: count of descendants is het totaal van ancestor unit over de statements gekoppeld aan de thing. |
-| **DR-32 Count As Place** | Een thing: count as place is het totaal van place unit over de statements gekoppeld aan de thing. |
-| **DR-33 Count As Subject** | Een thing: count as subject is het totaal van holds unit over de statements gekoppeld aan de thing. |
-| **DR-34 Count As Object** | Een thing: count as object is het totaal van holds unit over de statements gekoppeld aan de thing. |
-| **DR-35 Is in Graph** | Een thing geldt als in graph als ten minste één van het volgende geldt: de count as subject groter is dan 0 of de count as object groter is dan 0. |
-| **DR-36 Node Kind** | Het veld ‘node kind’ van de thing wordt bepaald volgens de volgende prioriteit:<br>1. een lege tekenreeks, als de kind leeg is;<br>2. ‘class’, als de kind ‘class’ is;<br>3. ‘place’, als de count as place groter is dan 0;<br>4. in alle andere gevallen ‘person’. |
-| **DR-37 Name** | Een portrait: name is gelijk aan display name. |
-| **DR-38 Name** | Een portrait aliase: name is gelijk aan portrait alias ID. |
-| **DR-39 Name** | Een property: name is gelijk aan label. |
-| **DR-40 Name** | Een property axiom: name is gelijk aan property axiom ID. |
-| **DR-41 Subject Label** | Een statement: subject label — overgenomen van de gekoppelde subject. |
-| **DR-42 Property Label** | Een statement: property label — overgenomen van de gekoppelde property. |
-| **DR-43 Object Label** | Een statement: object label — overgenomen van de gekoppelde object thing. |
-| **DR-44 Property Datatype** | Een statement: property datatype — overgenomen van de gekoppelde property. |
-| **DR-45 Property Has One Current Value** | Een statement: property has one current value is waar wanneer de gekoppelde property heeft een one current value. |
-| **DR-46 Property Domain Class** | Een statement: property domain class — overgenomen van de gekoppelde property. |
-| **DR-47 Property Range Class** | Een statement: property range class — overgenomen van de gekoppelde property. |
-| **DR-48 Literal Quote** | Een statement: literal quote — overgenomen van de gekoppelde graph. |
-| **DR-49 Literal Type Marker** | Een statement: literal type marker — overgenomen van de gekoppelde graph. |
-| **DR-50 Built in Source Text** | Een statement: built in source text — overgenomen van de gekoppelde graph. |
-| **DR-51 User Source Text** | Een statement: user source text — overgenomen van de gekoppelde graph. |
-| **DR-52 Next Fact Sort Order** | Een statement: next fact sort order — overgenomen van de gekoppelde graph. |
-| **DR-53 Is Literal** | Een statement geldt als literal als de object thing leeg is. |
-| **DR-54 Object Text** | Het veld ‘object text’ van het statement wordt bepaald volgens de volgende prioriteit:<br>1. de object value, als de object thing leeg is;<br>2. in alle andere gevallen de object label. |
-| **DR-55 Name** | Een statement: name wordt berekend als de subject label, gevolgd door een spatie, gevolgd door de property label, gevolgd door een spatie, gevolgd door de object text. |
-| **DR-56 Words** | Een statement: words wordt berekend als de subject label, gevolgd door een spatie, gevolgd door de property label, gevolgd door een spatie, gevolgd door de literal quote, gevolgd door de object value, gevolgd door de literal quote, gevolgd door de literal type marker, gevolgd door de property datatype als de object thing leeg is, in alle andere gevallen de object label. ⚠︎ mechanisch <!-- rulespeak:reword --> |
-| **DR-57 Source** | Het veld ‘source’ van het statement wordt bepaald volgens de volgende prioriteit:<br>1. de built in source text, als de vlag ‘built in’ is gezet;<br>2. in alle andere gevallen de user source text. |
-| **DR-58 Subject Property Key** | Een statement: subject property key wordt berekend als de subject, gevolgd door ‘|’, gevolgd door de property. |
-| **DR-59 Latest Sibling Activation Seq** | Een statement: latest sibling activation seq is de hoogste waarde van activation seq over de statements gekoppeld aan het statement. |
-| **DR-60 Is in Effect When Stated** | Een statement geldt als in effect when stated als al het volgende geldt: de activation seq groter is dan 0 en ten minste één van het volgende geldt: de vlag ‘property has one current value’ niet is gezet of de activation seq de latest sibling activation seq is. |
-| **DR-61 Is in Effect** | Een statement geldt als in effect als al het volgende geldt: de vlag ‘stated’ is gezet en ten minste één van het volgende geldt: de vlag ‘property has one current value’ niet is gezet of de activation seq de latest sibling activation seq is. |
-| **DR-62 Listed Unit** | Het veld ‘listed unit’ van het statement wordt bepaald volgens de volgende prioriteit:<br>1. 1, als de vlag ‘listed’ is gezet;<br>2. in alle andere gevallen 0. |
-| **DR-63 In Effect Unit** | Het veld ‘in effect unit’ van het statement wordt bepaald volgens de volgende prioriteit:<br>1. 1, als de vlag ‘in effect’ is gezet;<br>2. in alle andere gevallen 0. |
-| **DR-64 Listed Off Unit** | Het veld ‘listed off unit’ van het statement wordt bepaald volgens de volgende prioriteit:<br>1. 1, als al het volgende geldt: de vlag ‘listed’ is gezet en de vlag ‘in effect’ niet is gezet;<br>2. in alle andere gevallen 0. |
-| **DR-65 Is Next to Add** | Een statement geldt als een next to add als al het volgende geldt: de listed off unit 1 is en de sort order de next fact sort order is. |
-| **DR-66 Count of Firings in Round1** | Een statement: count of firings in round1 is het totaal van fired in round1 unit over de firings gekoppeld aan het statement. |
-| **DR-67 Holds After Round1** | Een statement geldt als voldoend aan: after round1 als ten minste één van het volgende geldt: de vlag ‘in effect’ is gezet of de count of firings in round1 groter is dan 0. |
-| **DR-68 Count of Firings in Round2** | Een statement: count of firings in round2 is het totaal van fired in round2 unit over de firings gekoppeld aan het statement. |
-| **DR-69 Holds After Round2** | Een statement geldt als voldoend aan: after round2 als ten minste één van het volgende geldt: de vlag ‘in effect’ is gezet of de count of firings in round2 groter is dan 0. |
-| **DR-70 Count of Firings in Round3** | Een statement: count of firings in round3 is het totaal van fired in round3 unit over de firings gekoppeld aan het statement. |
-| **DR-71 Holds** | Een statement geldt als voldoend aan: als ten minste één van het volgende geldt: de vlag ‘in effect’ is gezet of de count of firings in round3 groter is dan 0. |
-| **DR-72 Is Conclusion** | Een statement geldt als een conclusion als al het volgende geldt: de vlag ‘holds’ is gezet en de vlag ‘in effect’ niet is gezet. |
-| **DR-73 Holds Unit** | Het veld ‘holds unit’ van het statement wordt bepaald volgens de volgende prioriteit:<br>1. 1, als de vlag ‘holds’ is gezet;<br>2. in alle andere gevallen 0. |
-| **DR-74 Conclusion Unit** | Het veld ‘conclusion unit’ van het statement wordt bepaald volgens de volgende prioriteit:<br>1. 1, als de vlag ‘conclusion’ is gezet;<br>2. in alle andere gevallen 0. |
-| **DR-75 Concluded Round** | Het veld ‘concluded round’ van het statement wordt bepaald volgens de volgende prioriteit:<br>1. 0, als de vlag ‘in effect’ is gezet;<br>2. 1, als de vlag ‘holds after round1’ is gezet;<br>3. 2, als de vlag ‘holds after round2’ is gezet;<br>4. 3, als de vlag ‘holds’ is gezet;<br>5. in alle andere gevallen 0. |
-| **DR-76 Ancestor Unit** | Het veld ‘ancestor unit’ van het statement wordt bepaald volgens de volgende prioriteit:<br>1. 1, als al het volgende geldt: de vlag ‘holds’ is gezet en de property ‘isAncestorOf’ is;<br>2. in alle andere gevallen 0. |
-| **DR-77 Parent Unit** | Het veld ‘parent unit’ van het statement wordt bepaald volgens de volgende prioriteit:<br>1. 1, als al het volgende geldt: de vlag ‘holds’ is gezet en de property ‘isParentOf’ is;<br>2. in alle andere gevallen 0. |
-| **DR-78 Grandparent Unit** | Het veld ‘grandparent unit’ van het statement wordt bepaald volgens de volgende prioriteit:<br>1. 1, als al het volgende geldt: de vlag ‘holds’ is gezet en de property ‘isGrandparentOf’ is;<br>2. in alle andere gevallen 0. |
-| **DR-79 Place Unit** | Het veld ‘place unit’ van het statement wordt bepaald volgens de volgende prioriteit:<br>1. 1, als al het volgende geldt: de vlag ‘holds’ is gezet en de property ‘attends’ is;<br>2. in alle andere gevallen 0. |
-| **DR-80 First Round One Order Key** | Een statement: first round one order key is de laagste waarde van round one order key over de firings van het statement die round one single fired unit zijn. |
-| **DR-81 Snap Position** | Het veld ‘snap position’ van het statement wordt bepaald volgens de volgende prioriteit:<br>1. de sort order, als de vlag ‘in effect’ is gezet;<br>2. 100000 plus de first round one order key, als de first round one order key groter is dan 0;<br>3. de concluded round maal 1000000 plus de sort order, als de vlag ‘holds’ is gezet;<br>4. in alle andere gevallen 0. |
-| **DR-82 First Fired Order Key** | Een statement: first fired order key is de laagste waarde van order key over de firings van het statement die fired unit zijn. |
-| **DR-83 Subject Node Key** | Een statement: subject node key is gelijk aan subject. |
-| **DR-84 Object Node Key** | Het veld ‘object node key’ van het statement wordt bepaald volgens de volgende prioriteit:<br>1. ‘literal|’, gevolgd door de object value, gevolgd door ‘|’, gevolgd door de property datatype, als de object thing leeg is;<br>2. in alle andere gevallen de object thing. |
-| **DR-85 Object Thing Node Kind** | Een statement: object thing node kind — overgenomen van de gekoppelde object thing. |
-| **DR-86 Object Node Kind** | Het veld ‘object node kind’ van het statement wordt bepaald volgens de volgende prioriteit:<br>1. ‘value’, als de object thing leeg is;<br>2. in alle andere gevallen de object thing node kind. |
-| **DR-87 Object Value Node Label** | Een statement: object value node label — overgenomen van de gekoppelde property. |
-| **DR-88 Count of Violations As First** | Een statement: count of violations as first is het totaal van violation unit over de disjoint checks gekoppeld aan het statement. |
-| **DR-89 Count of Violations As Second** | Een statement: count of violations as second is het totaal van violation unit over de disjoint checks gekoppeld aan het statement. |
-| **DR-90 Is in Contradiction** | Een statement geldt als in contradiction als ten minste één van het volgende geldt: de count of violations as first groter is dan 0 of de count of violations as second groter is dan 0. |
-| **DR-91 Count of Pending Firings** | Een statement: count of pending firings is het totaal van pending unit over de firings gekoppeld aan het statement. |
-| **DR-92 Pending Unit** | Het veld ‘pending unit’ van het statement wordt bepaald volgens de volgende prioriteit:<br>1. 1, als de count of pending firings groter is dan 0;<br>2. in alle andere gevallen 0. |
-| **DR-93 Rule Enabled** | Een firing: rule enabled geldt wanneer de gekoppelde rule is enabled. |
-| **DR-94 Kind Wording** | Een firing: kind wording — overgenomen van de gekoppelde kind. |
-| **DR-95 Kind Sort Order** | Een firing: kind sort order — overgenomen van de gekoppelde kind. |
-| **DR-96 Target Subject Label** | Een firing: target subject label — overgenomen van de gekoppelde target. |
-| **DR-97 Target Property Label** | Een firing: target property label — overgenomen van de gekoppelde target. |
-| **DR-98 Target Object Text** | Een firing: target object text — overgenomen van de gekoppelde target. |
-| **DR-99 Target is Conclusion** | Een firing: target is conclusion is waar wanneer de gekoppelde target is een conclusion. |
-| **DR-100 Target Subject Node Key** | Een firing: target subject node key — overgenomen van de gekoppelde target. |
-| **DR-101 Target Object Node Key** | Een firing: target object node key — overgenomen van de gekoppelde target. |
-| **DR-102 Target First Fired Order Key** | Een firing: target first fired order key — overgenomen van de gekoppelde target. |
-| **DR-103 First Words** | Een firing: first words — overgenomen van de gekoppelde first. |
-| **DR-104 Second Words** | Een firing: second words — overgenomen van de gekoppelde second. |
-| **DR-105 First is in Effect** | Een firing: first is in effect geldt wanneer de gekoppelde first is in effect. |
-| **DR-106 First Property** | Een firing: first property — overgenomen van de gekoppelde first. |
-| **DR-107 First Property Domain Class** | Een firing: first property domain class — overgenomen van de gekoppelde first. |
-| **DR-108 First Property Range Class** | Een firing: first property range class — overgenomen van de gekoppelde first. |
-| **DR-109 First Sort Order** | Een firing: first sort order — overgenomen van de gekoppelde first. |
-| **DR-110 Second is in Effect** | Een firing: second is in effect geldt wanneer de gekoppelde second is in effect. |
-| **DR-111 First Holds After Round1** | Een firing: first holds after round1 geldt wanneer de gekoppelde first is holds after round1. |
-| **DR-112 Second Holds After Round1** | Een firing: second holds after round1 geldt wanneer de gekoppelde second is holds after round1. |
-| **DR-113 First Holds After Round2** | Een firing: first holds after round2 geldt wanneer de gekoppelde first is holds after round2. |
-| **DR-114 Second Holds After Round2** | Een firing: second holds after round2 geldt wanneer de gekoppelde second is holds after round2. |
-| **DR-115 First Holds** | Een firing: first holds geldt wanneer de gekoppelde first is holds. |
-| **DR-116 Second Holds** | Een firing: second holds geldt wanneer de gekoppelde second is holds. |
-| **DR-117 Target Holds** | Een firing: target holds geldt wanneer de gekoppelde target is holds. |
-| **DR-118 Target Property** | Een firing: target property — overgenomen van de gekoppelde target. |
-| **DR-119 First Snap Position** | Een firing: first snap position — overgenomen van de gekoppelde first. |
-| **DR-120 Second Snap Position** | Een firing: second snap position — overgenomen van de gekoppelde second. |
-| **DR-121 Fired in Round1 Unit** | Het veld ‘fired in round1 unit’ van de firing wordt bepaald volgens de volgende prioriteit:<br>1. 1, als al het volgende geldt: de vlag ‘rule enabled’ is gezet; de vlag ‘first is in effect’ is gezet; en ten minste één van het volgende geldt: de second leeg is of de vlag ‘second is in effect’ is gezet;<br>2. in alle andere gevallen 0. |
-| **DR-122 Fired in Round2 Unit** | Het veld ‘fired in round2 unit’ van de firing wordt bepaald volgens de volgende prioriteit:<br>1. 1, als al het volgende geldt: de vlag ‘rule enabled’ is gezet; de vlag ‘first holds after round1’ is gezet; en ten minste één van het volgende geldt: de second leeg is of de vlag ‘second holds after round1’ is gezet;<br>2. in alle andere gevallen 0. |
-| **DR-123 Fired in Round3 Unit** | Het veld ‘fired in round3 unit’ van de firing wordt bepaald volgens de volgende prioriteit:<br>1. 1, als al het volgende geldt: de vlag ‘rule enabled’ is gezet; de vlag ‘first holds after round2’ is gezet; en ten minste één van het volgende geldt: de second leeg is of de vlag ‘second holds after round2’ is gezet;<br>2. in alle andere gevallen 0. |
-| **DR-124 Round One Single Fired Unit** | Het veld ‘round one single fired unit’ van de firing wordt bepaald volgens de volgende prioriteit:<br>1. 1, als al het volgende geldt: de fired in round1 unit 1 is en de second leeg is;<br>2. in alle andere gevallen 0. |
-| **DR-125 Round One Order Key** | Een firing: round one order key wordt berekend als de first sort order maal 10 plus de kind sort order. |
-| **DR-126 Pending Unit** | Het veld ‘pending unit’ van de firing wordt bepaald volgens de volgende prioriteit:<br>1. 1, als al het volgende geldt: de vlag ‘rule enabled’ is gezet; de vlag ‘first holds’ is gezet; ten minste één van het volgende geldt: de second leeg is of de vlag ‘second holds’ is gezet; en de vlag ‘target holds’ niet is gezet;<br>2. in alle andere gevallen 0. |
-| **DR-127 Fired Unit** | Een firing: fired unit is gelijk aan fired in round3 unit. |
-| **DR-128 Round** | Het veld ‘round’ van de firing wordt bepaald volgens de volgende prioriteit:<br>1. 1, als de fired in round1 unit 1 is;<br>2. 2, als de fired in round2 unit 1 is;<br>3. 3, als de fired in round3 unit 1 is;<br>4. in alle andere gevallen 0. |
-| **DR-129 Order Key** | Een firing: order key wordt berekend als de round maal 1000000000000000 plus de first snap position maal 100000000 plus de kind sort order maal 10000000 plus 0 als de second leeg is, in alle andere gevallen de second snap position. |
-| **DR-130 Is Chosen** | Een firing geldt als een chosen als al het volgende geldt: de fired unit 1 is; de vlag ‘target is conclusion’ is gezet; en de order key de target first fired order key is. |
-| **DR-131 Card Text** | Het veld ‘card text’ van de firing wordt bepaald volgens de volgende prioriteit:<br>1. ‘Worked out by the ’, gevolgd door de kind wording, gevolgd door ‘ from “’, gevolgd door de first words, gevolgd door ‘”’, gevolgd door ‘ and “’, gevolgd door de second words, gevolgd door ‘”’ als ten minste één van het volgende geldt: de kind ‘chain’ is of de kind ‘transitive’ is, in alle andere gevallen ‘ and “’, gevolgd door de first property, gevolgd door ‘ has domain ’, gevolgd door de first property domain class, gevolgd door ‘”’ als de kind ‘domain’ is, in alle andere gevallen ‘ and “’, gevolgd door de first property, gevolgd door ‘ has range ’, gevolgd door de first property range class, gevolgd door ‘”’ als de kind ‘range’ is, in alle andere gevallen ‘ and “’, gevolgd door de first property, gevolgd door ‘ is a subproperty of ’, gevolgd door de target property, gevolgd door ‘”’, gevolgd door een punt, als de vlag ‘chosen’ is gezet;<br>2. in alle andere gevallen een lege tekenreeks. ⚠︎ mechanisch <!-- rulespeak:reword --> |
-| **DR-132 Name** | Een firing: name is gelijk aan firing ID. |
-| **DR-133 Rule Enabled** | Een disjoint check: rule enabled geldt wanneer de gekoppelde rule is enabled. |
-| **DR-134 First Holds** | Een disjoint check: first holds geldt wanneer de gekoppelde first is holds. |
-| **DR-135 Second Holds** | Een disjoint check: second holds geldt wanneer de gekoppelde second is holds. |
-| **DR-136 Subject Label** | Een disjoint check: subject label — overgenomen van de gekoppelde first. |
-| **DR-137 Object Label** | Een disjoint check: object label — overgenomen van de gekoppelde first. |
-| **DR-138 Violation Unit** | Het veld ‘violation unit’ van de disjoint check wordt bepaald volgens de volgende prioriteit:<br>1. 1, als al het volgende geldt: de vlag ‘rule enabled’ is gezet; de vlag ‘first holds’ is gezet; en de vlag ‘second holds’ is gezet;<br>2. in alle andere gevallen 0. |
-| **DR-139 Alarm Text** | Het veld ‘alarm text’ van de disjoint check wordt bepaald volgens de volgende prioriteit:<br>1. ‘Contradiction found. ’, gevolgd door de subject label, gevolgd door ‘ is recorded as both parent and spouse of ’, gevolgd door de object label, gevolgd door ‘. Check those facts and the selected disjoint rule.’, als de violation unit 1 is;<br>2. in alle andere gevallen een lege tekenreeks. |
-| **DR-140 Name** | Een disjoint check: name is gelijk aan disjoint check ID. |
-| **DR-141 Name** | Een vocabulary: name is gelijk aan label. |
-| **DR-142 Namespace** | Een vocabulary link: namespace — overgenomen van de gekoppelde vocabulary. |
-| **DR-143 Thing Label** | Een vocabulary link: thing label — overgenomen van de gekoppelde thing. |
-| **DR-144 Property Label** | Een vocabulary link: property label — overgenomen van de gekoppelde property. |
-| **DR-145 Curie** | Een vocabulary link: curie wordt berekend als de vocabulary, gevolgd door ‘:’, gevolgd door de local name. |
-| **DR-146 Term Label** | Het veld ‘term label’ van de vocabulary link wordt bepaald volgens de volgende prioriteit:<br>1. de property label, als de thing leeg is;<br>2. in alle andere gevallen de thing label. |
-| **DR-147 Name** | Een vocabulary link: name wordt berekend als de term label, gevolgd door een spatie, gevolgd door de relation, gevolgd door een spatie, gevolgd door de curie. |
-| **DR-148 Name** | Een scenario: name is gelijk aan label. |
-| **DR-149 Graph Has Facts to Add** | Een scenario: graph has facts to add is waar wanneer de gekoppelde graph heeft een facts to add. |
-| **DR-150 Is Available** | Een scenario geldt als available als ten minste één van het volgende geldt: de fact baseline niet ‘next’ is of de vlag ‘graph has facts to add’ is gezet. |
-| **DR-151 Name** | Een scenario fact change: name is gelijk aan scenario fact change ID. |
-| **DR-152 Name** | Een scenario rule setting: name is gelijk aan scenario rule setting ID. |
-| **DR-153 Name** | Een node layout: name is gelijk aan node layout ID. |
-| **DR-154 Name** | Een layout slot: name is gelijk aan layout slot ID. |
-| **DR-155 Name** | Een page text: name is gelijk aan page text ID. |
-| **DR-156 Name** | Een engine: name is gelijk aan label. |
-| **DR-157 Name** | Een rulebook tool: name is gelijk aan label. |
-| **DR-158 Name** | Een stop: name is gelijk aan label. |
-| **DR-159 Name** | Een rulebook version: name wordt berekend als ‘v’, gevolgd door de number. |
+| **DR-24 Name** | Een thing: name is gelijk aan label. |
+| **DR-25 Node Key** | Een thing: node key is gelijk aan thing ID. |
+| **DR-26 Count of Children** | Een thing: count of children is het totaal van parent unit over de statements gekoppeld aan de thing. |
+| **DR-27 Count of Grandchildren** | Een thing: count of grandchildren is het totaal van grandparent unit over de statements gekoppeld aan de thing. |
+| **DR-28 Count of Descendants** | Een thing: count of descendants is het totaal van ancestor unit over de statements gekoppeld aan de thing. |
+| **DR-29 Count As Place** | Een thing: count as place is het totaal van place unit over de statements gekoppeld aan de thing. |
+| **DR-30 Count As Subject** | Een thing: count as subject is het totaal van holds unit over de statements gekoppeld aan de thing. |
+| **DR-31 Count As Object** | Een thing: count as object is het totaal van holds unit over de statements gekoppeld aan de thing. |
+| **DR-32 Is in Graph** | Een thing geldt als in graph als ten minste één van het volgende geldt: de count as subject groter is dan 0 of de count as object groter is dan 0. |
+| **DR-33 Node Kind** | Het veld ‘node kind’ van de thing wordt bepaald volgens de volgende prioriteit:<br>1. een lege tekenreeks, als de kind leeg is;<br>2. ‘class’, als de kind ‘class’ is;<br>3. ‘place’, als de count as place groter is dan 0;<br>4. in alle andere gevallen ‘person’. |
+| **DR-34 Name** | Een portrait: name is gelijk aan display name. |
+| **DR-35 Name** | Een portrait aliase: name is gelijk aan portrait alias ID. |
+| **DR-36 Name** | Een property: name is gelijk aan label. |
+| **DR-37 Name** | Een property axiom: name is gelijk aan property axiom ID. |
+| **DR-38 Subject Label** | Een statement: subject label — overgenomen van de gekoppelde subject. |
+| **DR-39 Property Label** | Een statement: property label — overgenomen van de gekoppelde property. |
+| **DR-40 Object Label** | Een statement: object label — overgenomen van de gekoppelde object thing. |
+| **DR-41 Property Datatype** | Een statement: property datatype — overgenomen van de gekoppelde property. |
+| **DR-42 Property Has One Current Value** | Een statement: property has one current value is waar wanneer de gekoppelde property heeft een one current value. |
+| **DR-43 Property Domain Class** | Een statement: property domain class — overgenomen van de gekoppelde property. |
+| **DR-44 Property Range Class** | Een statement: property range class — overgenomen van de gekoppelde property. |
+| **DR-45 Literal Quote** | Een statement: literal quote — overgenomen van de gekoppelde graph. |
+| **DR-46 Literal Type Marker** | Een statement: literal type marker — overgenomen van de gekoppelde graph. |
+| **DR-47 Built in Source Text** | Een statement: built in source text — overgenomen van de gekoppelde graph. |
+| **DR-48 User Source Text** | Een statement: user source text — overgenomen van de gekoppelde graph. |
+| **DR-49 Next Fact Sort Order** | Een statement: next fact sort order — overgenomen van de gekoppelde graph. |
+| **DR-50 Is Literal** | Een statement geldt als literal als de object thing leeg is. |
+| **DR-51 Object Text** | Het veld ‘object text’ van het statement wordt bepaald volgens de volgende prioriteit:<br>1. de object value, als de object thing leeg is;<br>2. in alle andere gevallen de object label. |
+| **DR-52 Name** | Een statement: name wordt berekend als de subject label, gevolgd door een spatie, gevolgd door de property label, gevolgd door een spatie, gevolgd door de object text. |
+| **DR-53 Words** | Een statement: words wordt berekend als de subject label, gevolgd door een spatie, gevolgd door de property label, gevolgd door een spatie, gevolgd door de literal quote, gevolgd door de object value, gevolgd door de literal quote, gevolgd door de literal type marker, gevolgd door de property datatype als de object thing leeg is, in alle andere gevallen de object label. ⚠︎ mechanisch <!-- rulespeak:reword --> |
+| **DR-54 Source** | Het veld ‘source’ van het statement wordt bepaald volgens de volgende prioriteit:<br>1. de built in source text, als de vlag ‘built in’ is gezet;<br>2. in alle andere gevallen de user source text. |
+| **DR-55 Subject Property Key** | Een statement: subject property key wordt berekend als de subject, gevolgd door ‘|’, gevolgd door de property. |
+| **DR-56 Latest Sibling Activation Seq** | Een statement: latest sibling activation seq is de hoogste waarde van activation seq over de statements gekoppeld aan het statement. |
+| **DR-57 Is in Effect When Stated** | Een statement geldt als in effect when stated als al het volgende geldt: de activation seq groter is dan 0 en ten minste één van het volgende geldt: de vlag ‘property has one current value’ niet is gezet of de activation seq de latest sibling activation seq is. |
+| **DR-58 Is in Effect** | Een statement geldt als in effect als al het volgende geldt: de vlag ‘stated’ is gezet en ten minste één van het volgende geldt: de vlag ‘property has one current value’ niet is gezet of de activation seq de latest sibling activation seq is. |
+| **DR-59 Listed Unit** | Het veld ‘listed unit’ van het statement wordt bepaald volgens de volgende prioriteit:<br>1. 1, als de vlag ‘listed’ is gezet;<br>2. in alle andere gevallen 0. |
+| **DR-60 In Effect Unit** | Het veld ‘in effect unit’ van het statement wordt bepaald volgens de volgende prioriteit:<br>1. 1, als de vlag ‘in effect’ is gezet;<br>2. in alle andere gevallen 0. |
+| **DR-61 Listed Off Unit** | Het veld ‘listed off unit’ van het statement wordt bepaald volgens de volgende prioriteit:<br>1. 1, als al het volgende geldt: de vlag ‘listed’ is gezet en de vlag ‘in effect’ niet is gezet;<br>2. in alle andere gevallen 0. |
+| **DR-62 Is Next to Add** | Een statement geldt als een next to add als al het volgende geldt: de listed off unit 1 is en de sort order de next fact sort order is. |
+| **DR-63 Count of Firings in Round1** | Een statement: count of firings in round1 is het totaal van fired in round1 unit over de firings gekoppeld aan het statement. |
+| **DR-64 Holds After Round1** | Een statement geldt als voldoend aan: after round1 als ten minste één van het volgende geldt: de vlag ‘in effect’ is gezet of de count of firings in round1 groter is dan 0. |
+| **DR-65 Count of Firings in Round2** | Een statement: count of firings in round2 is het totaal van fired in round2 unit over de firings gekoppeld aan het statement. |
+| **DR-66 Holds After Round2** | Een statement geldt als voldoend aan: after round2 als ten minste één van het volgende geldt: de vlag ‘in effect’ is gezet of de count of firings in round2 groter is dan 0. |
+| **DR-67 Count of Firings in Round3** | Een statement: count of firings in round3 is het totaal van fired in round3 unit over de firings gekoppeld aan het statement. |
+| **DR-68 Holds** | Een statement geldt als voldoend aan: als ten minste één van het volgende geldt: de vlag ‘in effect’ is gezet of de count of firings in round3 groter is dan 0. |
+| **DR-69 Is Conclusion** | Een statement geldt als een conclusion als al het volgende geldt: de vlag ‘holds’ is gezet en de vlag ‘in effect’ niet is gezet. |
+| **DR-70 Holds Unit** | Het veld ‘holds unit’ van het statement wordt bepaald volgens de volgende prioriteit:<br>1. 1, als de vlag ‘holds’ is gezet;<br>2. in alle andere gevallen 0. |
+| **DR-71 Conclusion Unit** | Het veld ‘conclusion unit’ van het statement wordt bepaald volgens de volgende prioriteit:<br>1. 1, als de vlag ‘conclusion’ is gezet;<br>2. in alle andere gevallen 0. |
+| **DR-72 Concluded Round** | Het veld ‘concluded round’ van het statement wordt bepaald volgens de volgende prioriteit:<br>1. 0, als de vlag ‘in effect’ is gezet;<br>2. 1, als de vlag ‘holds after round1’ is gezet;<br>3. 2, als de vlag ‘holds after round2’ is gezet;<br>4. 3, als de vlag ‘holds’ is gezet;<br>5. in alle andere gevallen 0. |
+| **DR-73 Ancestor Unit** | Het veld ‘ancestor unit’ van het statement wordt bepaald volgens de volgende prioriteit:<br>1. 1, als al het volgende geldt: de vlag ‘holds’ is gezet en de property ‘isAncestorOf’ is;<br>2. in alle andere gevallen 0. |
+| **DR-74 Parent Unit** | Het veld ‘parent unit’ van het statement wordt bepaald volgens de volgende prioriteit:<br>1. 1, als al het volgende geldt: de vlag ‘holds’ is gezet en de property ‘isParentOf’ is;<br>2. in alle andere gevallen 0. |
+| **DR-75 Grandparent Unit** | Het veld ‘grandparent unit’ van het statement wordt bepaald volgens de volgende prioriteit:<br>1. 1, als al het volgende geldt: de vlag ‘holds’ is gezet en de property ‘isGrandparentOf’ is;<br>2. in alle andere gevallen 0. |
+| **DR-76 Place Unit** | Het veld ‘place unit’ van het statement wordt bepaald volgens de volgende prioriteit:<br>1. 1, als al het volgende geldt: de vlag ‘holds’ is gezet en de property ‘attends’ is;<br>2. in alle andere gevallen 0. |
+| **DR-77 First Round One Order Key** | Een statement: first round one order key is de laagste waarde van round one order key over de firings van het statement die round one single fired unit zijn. |
+| **DR-78 Snap Position** | Het veld ‘snap position’ van het statement wordt bepaald volgens de volgende prioriteit:<br>1. de sort order, als de vlag ‘in effect’ is gezet;<br>2. 100000 plus de first round one order key, als de first round one order key groter is dan 0;<br>3. de concluded round maal 1000000 plus de sort order, als de vlag ‘holds’ is gezet;<br>4. in alle andere gevallen 0. |
+| **DR-79 First Fired Order Key** | Een statement: first fired order key is de laagste waarde van order key over de firings van het statement die fired unit zijn. |
+| **DR-80 Subject Node Key** | Een statement: subject node key is gelijk aan subject. |
+| **DR-81 Object Node Key** | Het veld ‘object node key’ van het statement wordt bepaald volgens de volgende prioriteit:<br>1. ‘literal|’, gevolgd door de object value, gevolgd door ‘|’, gevolgd door de property datatype, als de object thing leeg is;<br>2. in alle andere gevallen de object thing. |
+| **DR-82 Object Thing Node Kind** | Een statement: object thing node kind — overgenomen van de gekoppelde object thing. |
+| **DR-83 Object Node Kind** | Het veld ‘object node kind’ van het statement wordt bepaald volgens de volgende prioriteit:<br>1. ‘value’, als de object thing leeg is;<br>2. in alle andere gevallen de object thing node kind. |
+| **DR-84 Object Value Node Label** | Een statement: object value node label — overgenomen van de gekoppelde property. |
+| **DR-85 Count of Violations As First** | Een statement: count of violations as first is het totaal van violation unit over de disjoint checks gekoppeld aan het statement. |
+| **DR-86 Count of Violations As Second** | Een statement: count of violations as second is het totaal van violation unit over de disjoint checks gekoppeld aan het statement. |
+| **DR-87 Is in Contradiction** | Een statement geldt als in contradiction als ten minste één van het volgende geldt: de count of violations as first groter is dan 0 of de count of violations as second groter is dan 0. |
+| **DR-88 Count of Pending Firings** | Een statement: count of pending firings is het totaal van pending unit over de firings gekoppeld aan het statement. |
+| **DR-89 Pending Unit** | Het veld ‘pending unit’ van het statement wordt bepaald volgens de volgende prioriteit:<br>1. 1, als de count of pending firings groter is dan 0;<br>2. in alle andere gevallen 0. |
+| **DR-90 Rule Enabled** | Een firing: rule enabled geldt wanneer de gekoppelde rule is enabled. |
+| **DR-91 Kind Wording** | Een firing: kind wording — overgenomen van de gekoppelde kind. |
+| **DR-92 Kind Sort Order** | Een firing: kind sort order — overgenomen van de gekoppelde kind. |
+| **DR-93 Target Subject Label** | Een firing: target subject label — overgenomen van de gekoppelde target. |
+| **DR-94 Target Property Label** | Een firing: target property label — overgenomen van de gekoppelde target. |
+| **DR-95 Target Object Text** | Een firing: target object text — overgenomen van de gekoppelde target. |
+| **DR-96 Target is Conclusion** | Een firing: target is conclusion is waar wanneer de gekoppelde target is een conclusion. |
+| **DR-97 Target Subject Node Key** | Een firing: target subject node key — overgenomen van de gekoppelde target. |
+| **DR-98 Target Object Node Key** | Een firing: target object node key — overgenomen van de gekoppelde target. |
+| **DR-99 Target First Fired Order Key** | Een firing: target first fired order key — overgenomen van de gekoppelde target. |
+| **DR-100 First Words** | Een firing: first words — overgenomen van de gekoppelde first. |
+| **DR-101 Second Words** | Een firing: second words — overgenomen van de gekoppelde second. |
+| **DR-102 First is in Effect** | Een firing: first is in effect geldt wanneer de gekoppelde first is in effect. |
+| **DR-103 First Property** | Een firing: first property — overgenomen van de gekoppelde first. |
+| **DR-104 First Property Domain Class** | Een firing: first property domain class — overgenomen van de gekoppelde first. |
+| **DR-105 First Property Range Class** | Een firing: first property range class — overgenomen van de gekoppelde first. |
+| **DR-106 First Sort Order** | Een firing: first sort order — overgenomen van de gekoppelde first. |
+| **DR-107 Second is in Effect** | Een firing: second is in effect geldt wanneer de gekoppelde second is in effect. |
+| **DR-108 First Holds After Round1** | Een firing: first holds after round1 geldt wanneer de gekoppelde first is holds after round1. |
+| **DR-109 Second Holds After Round1** | Een firing: second holds after round1 geldt wanneer de gekoppelde second is holds after round1. |
+| **DR-110 First Holds After Round2** | Een firing: first holds after round2 geldt wanneer de gekoppelde first is holds after round2. |
+| **DR-111 Second Holds After Round2** | Een firing: second holds after round2 geldt wanneer de gekoppelde second is holds after round2. |
+| **DR-112 First Holds** | Een firing: first holds geldt wanneer de gekoppelde first is holds. |
+| **DR-113 Second Holds** | Een firing: second holds geldt wanneer de gekoppelde second is holds. |
+| **DR-114 Target Holds** | Een firing: target holds geldt wanneer de gekoppelde target is holds. |
+| **DR-115 Target Property** | Een firing: target property — overgenomen van de gekoppelde target. |
+| **DR-116 First Snap Position** | Een firing: first snap position — overgenomen van de gekoppelde first. |
+| **DR-117 Second Snap Position** | Een firing: second snap position — overgenomen van de gekoppelde second. |
+| **DR-118 Fired in Round1 Unit** | Het veld ‘fired in round1 unit’ van de firing wordt bepaald volgens de volgende prioriteit:<br>1. 1, als al het volgende geldt: de vlag ‘rule enabled’ is gezet; de vlag ‘first is in effect’ is gezet; en ten minste één van het volgende geldt: de second leeg is of de vlag ‘second is in effect’ is gezet;<br>2. in alle andere gevallen 0. |
+| **DR-119 Fired in Round2 Unit** | Het veld ‘fired in round2 unit’ van de firing wordt bepaald volgens de volgende prioriteit:<br>1. 1, als al het volgende geldt: de vlag ‘rule enabled’ is gezet; de vlag ‘first holds after round1’ is gezet; en ten minste één van het volgende geldt: de second leeg is of de vlag ‘second holds after round1’ is gezet;<br>2. in alle andere gevallen 0. |
+| **DR-120 Fired in Round3 Unit** | Het veld ‘fired in round3 unit’ van de firing wordt bepaald volgens de volgende prioriteit:<br>1. 1, als al het volgende geldt: de vlag ‘rule enabled’ is gezet; de vlag ‘first holds after round2’ is gezet; en ten minste één van het volgende geldt: de second leeg is of de vlag ‘second holds after round2’ is gezet;<br>2. in alle andere gevallen 0. |
+| **DR-121 Round One Single Fired Unit** | Het veld ‘round one single fired unit’ van de firing wordt bepaald volgens de volgende prioriteit:<br>1. 1, als al het volgende geldt: de fired in round1 unit 1 is en de second leeg is;<br>2. in alle andere gevallen 0. |
+| **DR-122 Round One Order Key** | Een firing: round one order key wordt berekend als de first sort order maal 10 plus de kind sort order. |
+| **DR-123 Pending Unit** | Het veld ‘pending unit’ van de firing wordt bepaald volgens de volgende prioriteit:<br>1. 1, als al het volgende geldt: de vlag ‘rule enabled’ is gezet; de vlag ‘first holds’ is gezet; ten minste één van het volgende geldt: de second leeg is of de vlag ‘second holds’ is gezet; en de vlag ‘target holds’ niet is gezet;<br>2. in alle andere gevallen 0. |
+| **DR-124 Fired Unit** | Een firing: fired unit is gelijk aan fired in round3 unit. |
+| **DR-125 Round** | Het veld ‘round’ van de firing wordt bepaald volgens de volgende prioriteit:<br>1. 1, als de fired in round1 unit 1 is;<br>2. 2, als de fired in round2 unit 1 is;<br>3. 3, als de fired in round3 unit 1 is;<br>4. in alle andere gevallen 0. |
+| **DR-126 Order Key** | Een firing: order key wordt berekend als de round maal 1000000000000000 plus de first snap position maal 100000000 plus de kind sort order maal 10000000 plus 0 als de second leeg is, in alle andere gevallen de second snap position. |
+| **DR-127 Is Chosen** | Een firing geldt als een chosen als al het volgende geldt: de fired unit 1 is; de vlag ‘target is conclusion’ is gezet; en de order key de target first fired order key is. |
+| **DR-128 Card Text** | Het veld ‘card text’ van de firing wordt bepaald volgens de volgende prioriteit:<br>1. ‘Worked out by the ’, gevolgd door de kind wording, gevolgd door ‘ from “’, gevolgd door de first words, gevolgd door ‘”’, gevolgd door ‘ and “’, gevolgd door de second words, gevolgd door ‘”’ als ten minste één van het volgende geldt: de kind ‘chain’ is of de kind ‘transitive’ is, in alle andere gevallen ‘ and “’, gevolgd door de first property, gevolgd door ‘ has domain ’, gevolgd door de first property domain class, gevolgd door ‘”’ als de kind ‘domain’ is, in alle andere gevallen ‘ and “’, gevolgd door de first property, gevolgd door ‘ has range ’, gevolgd door de first property range class, gevolgd door ‘”’ als de kind ‘range’ is, in alle andere gevallen ‘ and “’, gevolgd door de first property, gevolgd door ‘ is a subproperty of ’, gevolgd door de target property, gevolgd door ‘”’, gevolgd door een punt, als de vlag ‘chosen’ is gezet;<br>2. in alle andere gevallen een lege tekenreeks. ⚠︎ mechanisch <!-- rulespeak:reword --> |
+| **DR-129 Name** | Een firing: name is gelijk aan firing ID. |
+| **DR-130 Rule Enabled** | Een disjoint check: rule enabled geldt wanneer de gekoppelde rule is enabled. |
+| **DR-131 First Holds** | Een disjoint check: first holds geldt wanneer de gekoppelde first is holds. |
+| **DR-132 Second Holds** | Een disjoint check: second holds geldt wanneer de gekoppelde second is holds. |
+| **DR-133 Subject Label** | Een disjoint check: subject label — overgenomen van de gekoppelde first. |
+| **DR-134 Object Label** | Een disjoint check: object label — overgenomen van de gekoppelde first. |
+| **DR-135 Violation Unit** | Het veld ‘violation unit’ van de disjoint check wordt bepaald volgens de volgende prioriteit:<br>1. 1, als al het volgende geldt: de vlag ‘rule enabled’ is gezet; de vlag ‘first holds’ is gezet; en de vlag ‘second holds’ is gezet;<br>2. in alle andere gevallen 0. |
+| **DR-136 Alarm Text** | Het veld ‘alarm text’ van de disjoint check wordt bepaald volgens de volgende prioriteit:<br>1. ‘Contradiction found. ’, gevolgd door de subject label, gevolgd door ‘ is recorded as both parent and spouse of ’, gevolgd door de object label, gevolgd door ‘. Check those facts and the selected disjoint rule.’, als de violation unit 1 is;<br>2. in alle andere gevallen een lege tekenreeks. |
+| **DR-137 Name** | Een disjoint check: name is gelijk aan disjoint check ID. |
+| **DR-138 Name** | Een vocabulary: name is gelijk aan label. |
+| **DR-139 Namespace** | Een vocabulary link: namespace — overgenomen van de gekoppelde vocabulary. |
+| **DR-140 Thing Label** | Een vocabulary link: thing label — overgenomen van de gekoppelde thing. |
+| **DR-141 Property Label** | Een vocabulary link: property label — overgenomen van de gekoppelde property. |
+| **DR-142 Curie** | Een vocabulary link: curie wordt berekend als de vocabulary, gevolgd door ‘:’, gevolgd door de local name. |
+| **DR-143 Term Label** | Het veld ‘term label’ van de vocabulary link wordt bepaald volgens de volgende prioriteit:<br>1. de property label, als de thing leeg is;<br>2. in alle andere gevallen de thing label. |
+| **DR-144 Name** | Een vocabulary link: name wordt berekend als de term label, gevolgd door een spatie, gevolgd door de relation, gevolgd door een spatie, gevolgd door de curie. |
+| **DR-145 Name** | Een scenario: name is gelijk aan label. |
+| **DR-146 Graph Has Facts to Add** | Een scenario: graph has facts to add is waar wanneer de gekoppelde graph heeft een facts to add. |
+| **DR-147 Is Available** | Een scenario geldt als available als ten minste één van het volgende geldt: de fact baseline niet ‘next’ is of de vlag ‘graph has facts to add’ is gezet. |
+| **DR-148 Name** | Een scenario fact change: name is gelijk aan scenario fact change ID. |
+| **DR-149 Name** | Een scenario rule setting: name is gelijk aan scenario rule setting ID. |
+| **DR-150 Name** | Een node layout: name is gelijk aan node layout ID. |
+| **DR-151 Name** | Een layout slot: name is gelijk aan layout slot ID. |
+| **DR-152 Name** | Een page text: name is gelijk aan page text ID. |
+| **DR-153 Name** | Een engine: name is gelijk aan label. |
+| **DR-154 Name** | Een rulebook tool: name is gelijk aan label. |
+| **DR-155 Name** | Een stop: name is gelijk aan label. |
+| **DR-156 Name** | Een rulebook version: name wordt berekend als ‘v’, gevolgd door de number. |
 
 ## 5 Herleidbaarheid naar het schema
 
@@ -1332,9 +1323,6 @@ dezelfde logica die het regelboek opslaat, geschreven voor een zakelijke lezer._
 | **Things.PortraitName** | opzoekwaarde | `Lookup(Portraits.DisplayName via Portrait)` |
 | **Things.PortraitPage** | opzoekwaarde | `Lookup(Portraits.Page via Portrait)` |
 | **Things.PortraitImage** | opzoekwaarde | `Lookup(Portraits.Image via Portrait)` |
-| **Things.PortraitCrop** | opzoekwaarde | `Lookup(Portraits.Crop via Portrait)` |
-| **Things.PortraitWidth** | opzoekwaarde | `Lookup(Portraits.Width via Portrait)` |
-| **Things.PortraitHeight** | opzoekwaarde | `Lookup(Portraits.Height via Portrait)` |
 | **Things.Name** | formule | `Label` |
 | **Things.NodeKey** | formule | `ThingId` |
 | **Things.CountOfChildren** | rollup | `Sum(Statements.ParentUnit via Subject)` |

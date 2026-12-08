@@ -17,7 +17,7 @@ const FACT_FIELDS = ['StatementId', 'Subject', 'Property', 'SubjectLabel', 'Prop
 const EDGE_FIELDS = ['StatementId', 'SubjectNodeKey', 'ObjectNodeKey', 'SubjectLabel', 'PropertyLabel', 'ObjectText', 'IsLiteral', 'Property',
   'PropertyDatatype', 'ObjectNodeKind', 'ObjectValueNodeLabel', 'IsConclusion', 'IsInContradiction', 'Source', 'SortOrder', 'FirstFiredOrderKey'];
 const THING_FIELDS = ['ThingId', 'Label', 'Kind', 'NodeKey', 'NodeKind', 'IsInGraph', 'CountOfChildren', 'CountOfGrandchildren', 'CountOfDescendants',
-  'PortraitName', 'PortraitPage', 'PortraitImage', 'PortraitCrop', 'PortraitWidth', 'PortraitHeight', 'SortOrder'];
+  'PortraitName', 'PortraitPage', 'PortraitImage', 'SortOrder'];
 const CONCLUSION_FIELDS = ['FiringId', 'Rule', 'Target', 'TargetSubjectLabel', 'TargetPropertyLabel', 'TargetObjectText', 'TargetSubjectNodeKey',
   'TargetObjectNodeKey', 'CardText', 'OrderKey'];
 

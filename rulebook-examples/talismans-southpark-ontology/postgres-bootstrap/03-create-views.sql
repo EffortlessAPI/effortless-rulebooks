@@ -136,9 +136,6 @@ SELECT
   calc_things_portrait_name(t.thing_id) AS portrait_name,                       -- Order 1. The name on the portrait's Fandom page.
   calc_things_portrait_page(t.thing_id) AS portrait_page,                       -- Order 1. The Fandom page credited for the portrait.
   calc_things_portrait_image(t.thing_id) AS portrait_image,                     -- Order 1. The original Fandom image.
-  calc_things_portrait_crop(t.thing_id) AS portrait_crop,                       -- Order 1. The portrait's crop as an SVG viewBox.
-  calc_things_portrait_width(t.thing_id) AS portrait_width,                     -- Order 1. The original image's width in pixels.
-  calc_things_portrait_height(t.thing_id) AS portrait_height,                   -- Order 1. The original image's height in pixels.
   calc_things_name(t.thing_id) AS name,                                         -- Order 1. The thing's name.
   calc_things_node_key(t.thing_id) AS node_key,                                 -- Order 1. The key the graph draws this thing under.
   calc_things_count_of_children(t.thing_id) AS count_of_children,               -- Order 17. People this thing is a parent of, stated or concluded.
@@ -162,9 +159,6 @@ SELECT
   t.display_name,                                                               -- The name on the portrait's Fandom page.
   t.page,                                                                       -- The Fandom page credited for the portrait.
   t.image,                                                                      -- The original Fandom image.
-  t.crop,                                                                       -- The crop as an SVG viewBox: x y width height.
-  t.width,                                                                      -- The original image's width in pixels.
-  t.height,                                                                     -- The original image's height in pixels.
   t.sort_order,                                                                 -- Position in the credits.
   calc_portraits_name(t.portrait_id) AS name                                    -- Order 1. The portrait's name.
 FROM portraits t;

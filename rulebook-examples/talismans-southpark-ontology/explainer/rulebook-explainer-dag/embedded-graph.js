@@ -115,9 +115,6 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {"name": "PortraitName", "datatype": "string", "type": "lookup", "nullable": true, "Description": "Order 1. The name on the portrait's Fandom page.", "formula": "=INDEX(Portraits!{{DisplayName}}, MATCH({{Portrait}}, Portraits!{{PortraitId}}, 0))"},
       {"name": "PortraitPage", "datatype": "string", "type": "lookup", "nullable": true, "Description": "Order 1. The Fandom page credited for the portrait.", "formula": "=INDEX(Portraits!{{Page}}, MATCH({{Portrait}}, Portraits!{{PortraitId}}, 0))"},
       {"name": "PortraitImage", "datatype": "string", "type": "lookup", "nullable": true, "Description": "Order 1. The original Fandom image.", "formula": "=INDEX(Portraits!{{Image}}, MATCH({{Portrait}}, Portraits!{{PortraitId}}, 0))"},
-      {"name": "PortraitCrop", "datatype": "string", "type": "lookup", "nullable": true, "Description": "Order 1. The portrait's crop as an SVG viewBox.", "formula": "=INDEX(Portraits!{{Crop}}, MATCH({{Portrait}}, Portraits!{{PortraitId}}, 0))"},
-      {"name": "PortraitWidth", "datatype": "integer", "type": "lookup", "nullable": true, "Description": "Order 1. The original image's width in pixels.", "formula": "=INDEX(Portraits!{{Width}}, MATCH({{Portrait}}, Portraits!{{PortraitId}}, 0))"},
-      {"name": "PortraitHeight", "datatype": "integer", "type": "lookup", "nullable": true, "Description": "Order 1. The original image's height in pixels.", "formula": "=INDEX(Portraits!{{Height}}, MATCH({{Portrait}}, Portraits!{{PortraitId}}, 0))"},
       {"name": "Name", "datatype": "string", "type": "calculated", "nullable": false, "Description": "Order 1. The thing's name.", "formula": "={{Label}}"},
       {"name": "NodeKey", "datatype": "string", "type": "calculated", "nullable": false, "Description": "Order 1. The key the graph draws this thing under.", "formula": "={{ThingId}}"},
       {"name": "CountOfChildren", "datatype": "integer", "type": "aggregation", "nullable": false, "Description": "Order 17. People this thing is a parent of, stated or concluded.", "formula": "=SUMIFS(Statements!{{ParentUnit}}, Statements!{{Subject}}, {{ThingId}})"},
@@ -130,16 +127,16 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {"name": "NodeKind", "datatype": "string", "type": "calculated", "nullable": false, "Description": "Order 18. How the graph draws the thing: a class, a place someone attends, or a person.", "formula": "=IF({{Kind}} = \"\", \"\", IF({{Kind}} = \"class\", \"class\", IF({{CountAsPlace}} > 0, \"place\", \"person\")))"}
     ],
     "data": [
-      {"ThingId": "Marvin", "Label": "Marvin", "Kind": "individual", "SortOrder": 1, "Portrait": "Marvin", "SubClassOf": null, "PortraitName": "Marvin Marsh", "PortraitPage": "https://southpark.fandom.com/wiki/Marvin_Marsh", "PortraitImage": "https://static.wikia.nocookie.net/southpark/images/d/db/Marsh-family-grandpa-marsh-w-purple-blanket.png/revision/latest", "PortraitCrop": "48 -5 280 280", "PortraitWidth": 375, "PortraitHeight": 536, "Name": "Marvin", "NodeKey": "Marvin", "CountOfChildren": 1, "CountOfGrandchildren": 0, "CountOfDescendants": 0, "CountAsPlace": 0, "CountAsSubject": 1, "CountAsObject": 0, "IsInGraph": true, "NodeKind": "person"},
-      {"ThingId": "Randy", "Label": "Randy", "Kind": "individual", "SortOrder": 2, "Portrait": "Randy", "SubClassOf": null, "PortraitName": "Randy Marsh", "PortraitPage": "https://southpark.fandom.com/wiki/Randy_Marsh", "PortraitImage": "https://static.wikia.nocookie.net/southparkfanon/images/d/d6/Randy_Marsh.png/revision/latest", "PortraitCrop": "0 -10 428 428", "PortraitWidth": 428, "PortraitHeight": 1057, "Name": "Randy", "NodeKey": "Randy", "CountOfChildren": 2, "CountOfGrandchildren": 0, "CountOfDescendants": 0, "CountAsPlace": 0, "CountAsSubject": 3, "CountAsObject": 1, "IsInGraph": true, "NodeKind": "person"},
-      {"ThingId": "Sharon", "Label": "Sharon", "Kind": "individual", "SortOrder": 4, "Portrait": "Sharon", "SubClassOf": null, "PortraitName": "Sharon Marsh", "PortraitPage": "https://southpark.fandom.com/wiki/Sharon_Marsh", "PortraitImage": "https://static.wikia.nocookie.net/southpark/images/9/99/Sharon_Marsh.png/revision/latest", "PortraitCrop": "20 -10 390 390", "PortraitWidth": 439, "PortraitHeight": 1049, "Name": "Sharon", "NodeKey": "Sharon", "CountOfChildren": 0, "CountOfGrandchildren": 0, "CountOfDescendants": 0, "CountAsPlace": 0, "CountAsSubject": 0, "CountAsObject": 1, "IsInGraph": true, "NodeKind": "person"},
-      {"ThingId": "Stan", "Label": "Stan", "Kind": "individual", "SortOrder": 3, "Portrait": "Stan", "SubClassOf": null, "PortraitName": "Stan Marsh", "PortraitPage": "https://southpark.fandom.com/wiki/Stan_Marsh", "PortraitImage": "https://static.wikia.nocookie.net/southpark/images/c/c6/Stan-marsh-0.png/revision/latest", "PortraitCrop": "-35 -10 735 735", "PortraitWidth": 663, "PortraitHeight": 1037, "Name": "Stan", "NodeKey": "Stan", "CountOfChildren": 0, "CountOfGrandchildren": 0, "CountOfDescendants": 0, "CountAsPlace": 0, "CountAsSubject": 6, "CountAsObject": 1, "IsInGraph": true, "NodeKind": "person"},
-      {"ThingId": "Shelly", "Label": "Shelly", "Kind": "individual", "SortOrder": 5, "Portrait": "Shelly", "SubClassOf": null, "PortraitName": "Shelley Marsh", "PortraitPage": "https://southpark.fandom.com/wiki/Shelley_Marsh", "PortraitImage": "https://static.wikia.nocookie.net/southpark/images/3/3b/Shelly.png/revision/latest", "PortraitCrop": "-20 -10 760 760", "PortraitWidth": 720, "PortraitHeight": 1064, "Name": "Shelly", "NodeKey": "Shelly", "CountOfChildren": 0, "CountOfGrandchildren": 0, "CountOfDescendants": 0, "CountAsPlace": 0, "CountAsSubject": 0, "CountAsObject": 1, "IsInGraph": true, "NodeKind": "person"},
-      {"ThingId": "Kyle", "Label": "Kyle", "Kind": "individual", "SortOrder": 6, "Portrait": "Kyle", "SubClassOf": null, "PortraitName": "Kyle Broflovski", "PortraitPage": "https://southpark.fandom.com/wiki/Kyle_Broflovski", "PortraitImage": "https://static.wikia.nocookie.net/southpark/images/9/95/Kyle-broflovski.png/revision/latest?cb=20190411033301", "PortraitCrop": "-20 -10 790 790", "PortraitWidth": 753, "PortraitHeight": 935, "Name": "Kyle", "NodeKey": "Kyle", "CountOfChildren": 0, "CountOfGrandchildren": 0, "CountOfDescendants": 0, "CountAsPlace": 0, "CountAsSubject": 0, "CountAsObject": 1, "IsInGraph": true, "NodeKind": "person"},
-      {"ThingId": "SouthParkElementary", "Label": "South Park Elementary", "Kind": "individual", "SortOrder": 7, "Portrait": "SouthParkElementary", "SubClassOf": null, "PortraitName": "South Park Elementary", "PortraitPage": "https://southpark.fandom.com/wiki/South_Park_Elementary", "PortraitImage": "https://static.wikia.nocookie.net/southpark/images/1/12/School_7.png/revision/latest?cb=20180414152359", "PortraitCrop": "420 0 1080 1080", "PortraitWidth": 1920, "PortraitHeight": 1080, "Name": "South Park Elementary", "NodeKey": "SouthParkElementary", "CountOfChildren": 0, "CountOfGrandchildren": 0, "CountOfDescendants": 0, "CountAsPlace": 1, "CountAsSubject": 0, "CountAsObject": 1, "IsInGraph": true, "NodeKind": "place"},
-      {"ThingId": "Person", "Label": "Person", "Kind": "class", "SortOrder": 8, "Portrait": null, "SubClassOf": null, "PortraitName": null, "PortraitPage": null, "PortraitImage": null, "PortraitCrop": null, "PortraitWidth": null, "PortraitHeight": null, "Name": "Person", "NodeKey": "Person", "CountOfChildren": 0, "CountOfGrandchildren": 0, "CountOfDescendants": 0, "CountAsPlace": 0, "CountAsSubject": 0, "CountAsObject": 1, "IsInGraph": true, "NodeKind": "class"},
-      {"ThingId": "School", "Label": "School", "Kind": "class", "SortOrder": 9, "Portrait": null, "SubClassOf": null, "PortraitName": null, "PortraitPage": null, "PortraitImage": null, "PortraitCrop": null, "PortraitWidth": null, "PortraitHeight": null, "Name": "School", "NodeKey": "School", "CountOfChildren": 0, "CountOfGrandchildren": 0, "CountOfDescendants": 0, "CountAsPlace": 0, "CountAsSubject": 0, "CountAsObject": 0, "IsInGraph": false, "NodeKind": "class"},
-      {"ThingId": "Student", "Label": "Student", "Kind": "class", "SortOrder": 10, "Portrait": null, "SubClassOf": "Person", "PortraitName": null, "PortraitPage": null, "PortraitImage": null, "PortraitCrop": null, "PortraitWidth": null, "PortraitHeight": null, "Name": "Student", "NodeKey": "Student", "CountOfChildren": 0, "CountOfGrandchildren": 0, "CountOfDescendants": 0, "CountAsPlace": 0, "CountAsSubject": 0, "CountAsObject": 0, "IsInGraph": false, "NodeKind": "class"}
+      {"ThingId": "Marvin", "Label": "Marvin", "Kind": "individual", "SortOrder": 1, "Portrait": "Marvin", "SubClassOf": null, "PortraitName": "Marvin Marsh", "PortraitPage": "https://southpark.fandom.com/wiki/Marvin_Marsh", "PortraitImage": "https://static.wikia.nocookie.net/southpark/images/d/db/Marsh-family-grandpa-marsh-w-purple-blanket.png/revision/latest", "Name": "Marvin", "NodeKey": "Marvin", "CountOfChildren": 1, "CountOfGrandchildren": 0, "CountOfDescendants": 0, "CountAsPlace": 0, "CountAsSubject": 1, "CountAsObject": 0, "IsInGraph": true, "NodeKind": "person"},
+      {"ThingId": "Randy", "Label": "Randy", "Kind": "individual", "SortOrder": 2, "Portrait": "Randy", "SubClassOf": null, "PortraitName": "Randy Marsh", "PortraitPage": "https://southpark.fandom.com/wiki/Randy_Marsh", "PortraitImage": "https://static.wikia.nocookie.net/southparkfanon/images/d/d6/Randy_Marsh.png/revision/latest", "Name": "Randy", "NodeKey": "Randy", "CountOfChildren": 2, "CountOfGrandchildren": 0, "CountOfDescendants": 0, "CountAsPlace": 0, "CountAsSubject": 3, "CountAsObject": 1, "IsInGraph": true, "NodeKind": "person"},
+      {"ThingId": "Sharon", "Label": "Sharon", "Kind": "individual", "SortOrder": 4, "Portrait": "Sharon", "SubClassOf": null, "PortraitName": "Sharon Marsh", "PortraitPage": "https://southpark.fandom.com/wiki/Sharon_Marsh", "PortraitImage": "https://static.wikia.nocookie.net/southpark/images/9/99/Sharon_Marsh.png/revision/latest", "Name": "Sharon", "NodeKey": "Sharon", "CountOfChildren": 0, "CountOfGrandchildren": 0, "CountOfDescendants": 0, "CountAsPlace": 0, "CountAsSubject": 0, "CountAsObject": 1, "IsInGraph": true, "NodeKind": "person"},
+      {"ThingId": "Stan", "Label": "Stan", "Kind": "individual", "SortOrder": 3, "Portrait": "Stan", "SubClassOf": null, "PortraitName": "Stan Marsh", "PortraitPage": "https://southpark.fandom.com/wiki/Stan_Marsh", "PortraitImage": "https://static.wikia.nocookie.net/southpark/images/c/c6/Stan-marsh-0.png/revision/latest", "Name": "Stan", "NodeKey": "Stan", "CountOfChildren": 0, "CountOfGrandchildren": 0, "CountOfDescendants": 0, "CountAsPlace": 0, "CountAsSubject": 6, "CountAsObject": 1, "IsInGraph": true, "NodeKind": "person"},
+      {"ThingId": "Shelly", "Label": "Shelly", "Kind": "individual", "SortOrder": 5, "Portrait": "Shelly", "SubClassOf": null, "PortraitName": "Shelley Marsh", "PortraitPage": "https://southpark.fandom.com/wiki/Shelley_Marsh", "PortraitImage": "https://static.wikia.nocookie.net/southpark/images/3/3b/Shelly.png/revision/latest", "Name": "Shelly", "NodeKey": "Shelly", "CountOfChildren": 0, "CountOfGrandchildren": 0, "CountOfDescendants": 0, "CountAsPlace": 0, "CountAsSubject": 0, "CountAsObject": 1, "IsInGraph": true, "NodeKind": "person"},
+      {"ThingId": "Kyle", "Label": "Kyle", "Kind": "individual", "SortOrder": 6, "Portrait": "Kyle", "SubClassOf": null, "PortraitName": "Kyle Broflovski", "PortraitPage": "https://southpark.fandom.com/wiki/Kyle_Broflovski", "PortraitImage": "https://static.wikia.nocookie.net/southpark/images/9/95/Kyle-broflovski.png/revision/latest?cb=20190411033301", "Name": "Kyle", "NodeKey": "Kyle", "CountOfChildren": 0, "CountOfGrandchildren": 0, "CountOfDescendants": 0, "CountAsPlace": 0, "CountAsSubject": 0, "CountAsObject": 1, "IsInGraph": true, "NodeKind": "person"},
+      {"ThingId": "SouthParkElementary", "Label": "South Park Elementary", "Kind": "individual", "SortOrder": 7, "Portrait": "SouthParkElementary", "SubClassOf": null, "PortraitName": "South Park Elementary", "PortraitPage": "https://southpark.fandom.com/wiki/South_Park_Elementary", "PortraitImage": "https://static.wikia.nocookie.net/southpark/images/1/12/School_7.png/revision/latest?cb=20180414152359", "Name": "South Park Elementary", "NodeKey": "SouthParkElementary", "CountOfChildren": 0, "CountOfGrandchildren": 0, "CountOfDescendants": 0, "CountAsPlace": 1, "CountAsSubject": 0, "CountAsObject": 1, "IsInGraph": true, "NodeKind": "place"},
+      {"ThingId": "Person", "Label": "Person", "Kind": "class", "SortOrder": 8, "Portrait": null, "SubClassOf": null, "PortraitName": null, "PortraitPage": null, "PortraitImage": null, "Name": "Person", "NodeKey": "Person", "CountOfChildren": 0, "CountOfGrandchildren": 0, "CountOfDescendants": 0, "CountAsPlace": 0, "CountAsSubject": 0, "CountAsObject": 1, "IsInGraph": true, "NodeKind": "class"},
+      {"ThingId": "School", "Label": "School", "Kind": "class", "SortOrder": 9, "Portrait": null, "SubClassOf": null, "PortraitName": null, "PortraitPage": null, "PortraitImage": null, "Name": "School", "NodeKey": "School", "CountOfChildren": 0, "CountOfGrandchildren": 0, "CountOfDescendants": 0, "CountAsPlace": 0, "CountAsSubject": 0, "CountAsObject": 0, "IsInGraph": false, "NodeKind": "class"},
+      {"ThingId": "Student", "Label": "Student", "Kind": "class", "SortOrder": 10, "Portrait": null, "SubClassOf": "Person", "PortraitName": null, "PortraitPage": null, "PortraitImage": null, "Name": "Student", "NodeKey": "Student", "CountOfChildren": 0, "CountOfGrandchildren": 0, "CountOfDescendants": 0, "CountAsPlace": 0, "CountAsSubject": 0, "CountAsObject": 0, "IsInGraph": false, "NodeKind": "class"}
     ]
   },
   "Portraits": {
@@ -149,26 +146,23 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {"name": "DisplayName", "datatype": "string", "type": "raw", "nullable": false, "Description": "The name on the portrait's Fandom page."},
       {"name": "Page", "datatype": "string", "type": "raw", "nullable": false, "Description": "The Fandom page credited for the portrait."},
       {"name": "Image", "datatype": "string", "type": "raw", "nullable": false, "Description": "The original Fandom image."},
-      {"name": "Crop", "datatype": "string", "type": "raw", "nullable": false, "Description": "The crop as an SVG viewBox: x y width height."},
-      {"name": "Width", "datatype": "integer", "type": "raw", "nullable": false, "Description": "The original image's width in pixels."},
-      {"name": "Height", "datatype": "integer", "type": "raw", "nullable": false, "Description": "The original image's height in pixels."},
       {"name": "SortOrder", "datatype": "integer", "type": "raw", "nullable": false, "Description": "Position in the credits."},
       {"name": "Name", "datatype": "string", "type": "calculated", "nullable": false, "Description": "Order 1. The portrait's name.", "formula": "={{DisplayName}}"}
     ],
     "data": [
-      {"PortraitId": "Marvin", "DisplayName": "Marvin Marsh", "Page": "https://southpark.fandom.com/wiki/Marvin_Marsh", "Image": "https://static.wikia.nocookie.net/southpark/images/d/db/Marsh-family-grandpa-marsh-w-purple-blanket.png/revision/latest", "Crop": "48 -5 280 280", "Width": 375, "Height": 536, "SortOrder": 1, "Name": "Marvin Marsh"},
-      {"PortraitId": "Randy", "DisplayName": "Randy Marsh", "Page": "https://southpark.fandom.com/wiki/Randy_Marsh", "Image": "https://static.wikia.nocookie.net/southparkfanon/images/d/d6/Randy_Marsh.png/revision/latest", "Crop": "0 -10 428 428", "Width": 428, "Height": 1057, "SortOrder": 2, "Name": "Randy Marsh"},
-      {"PortraitId": "Sharon", "DisplayName": "Sharon Marsh", "Page": "https://southpark.fandom.com/wiki/Sharon_Marsh", "Image": "https://static.wikia.nocookie.net/southpark/images/9/99/Sharon_Marsh.png/revision/latest", "Crop": "20 -10 390 390", "Width": 439, "Height": 1049, "SortOrder": 3, "Name": "Sharon Marsh"},
-      {"PortraitId": "Stan", "DisplayName": "Stan Marsh", "Page": "https://southpark.fandom.com/wiki/Stan_Marsh", "Image": "https://static.wikia.nocookie.net/southpark/images/c/c6/Stan-marsh-0.png/revision/latest", "Crop": "-35 -10 735 735", "Width": 663, "Height": 1037, "SortOrder": 4, "Name": "Stan Marsh"},
-      {"PortraitId": "Shelly", "DisplayName": "Shelley Marsh", "Page": "https://southpark.fandom.com/wiki/Shelley_Marsh", "Image": "https://static.wikia.nocookie.net/southpark/images/3/3b/Shelly.png/revision/latest", "Crop": "-20 -10 760 760", "Width": 720, "Height": 1064, "SortOrder": 5, "Name": "Shelley Marsh"},
-      {"PortraitId": "Kyle", "DisplayName": "Kyle Broflovski", "Page": "https://southpark.fandom.com/wiki/Kyle_Broflovski", "Image": "https://static.wikia.nocookie.net/southpark/images/9/95/Kyle-broflovski.png/revision/latest?cb=20190411033301", "Crop": "-20 -10 790 790", "Width": 753, "Height": 935, "SortOrder": 6, "Name": "Kyle Broflovski"},
-      {"PortraitId": "SouthParkElementary", "DisplayName": "South Park Elementary", "Page": "https://southpark.fandom.com/wiki/South_Park_Elementary", "Image": "https://static.wikia.nocookie.net/southpark/images/1/12/School_7.png/revision/latest?cb=20180414152359", "Crop": "420 0 1080 1080", "Width": 1920, "Height": 1080, "SortOrder": 7, "Name": "South Park Elementary"},
-      {"PortraitId": "Kenny", "DisplayName": "Kenny McCormick", "Page": "https://southpark.fandom.com/wiki/Kenny_McCormick", "Image": "https://static.wikia.nocookie.net/southpark/images/f/f3/Kenny-mccormick.png/revision/latest", "Crop": "10 0 840 840", "Width": 858, "Height": 948, "SortOrder": 8, "Name": "Kenny McCormick"},
-      {"PortraitId": "Butters", "DisplayName": "Butters Stotch", "Page": "https://southpark.fandom.com/wiki/Butters_Stotch", "Image": "https://static.wikia.nocookie.net/southpark/images/0/06/ButtersStotch.png/revision/latest", "Crop": "-20 -10 670 670", "Width": 627, "Height": 992, "SortOrder": 9, "Name": "Butters Stotch"},
-      {"PortraitId": "Ike", "DisplayName": "Ike Broflovski", "Page": "https://southpark.fandom.com/wiki/Ike_Broflovski", "Image": "https://static.wikia.nocookie.net/southpark/images/b/b7/Ike.png/revision/latest", "Crop": "-10 -10 405 405", "Width": 385, "Height": 480, "SortOrder": 10, "Name": "Ike Broflovski"},
-      {"PortraitId": "Cartman", "DisplayName": "Eric Cartman", "Page": "https://southpark.fandom.com/wiki/Eric_Cartman", "Image": "https://static.wikia.nocookie.net/southpark/images/c/c4/Eric-cartman.png/revision/latest", "Crop": "100 -10 800 800", "Width": 968, "Height": 891, "SortOrder": 11, "Name": "Eric Cartman"},
-      {"PortraitId": "Sheila", "DisplayName": "Sheila Broflovski", "Page": "https://southpark.fandom.com/wiki/Sheila_Broflovski", "Image": "https://static.wikia.nocookie.net/southparkfanon/images/5/53/SheilaBroflovski.png/revision/latest", "Crop": "50 0 1400 1400", "Width": 1500, "Height": 2427, "SortOrder": 12, "Name": "Sheila Broflovski"},
-      {"PortraitId": "Gerald", "DisplayName": "Gerald Broflovski", "Page": "https://southpark.fandom.com/wiki/Gerald_Broflovski", "Image": "https://static.wikia.nocookie.net/southpark/images/3/36/Gerald-broflovski.png/revision/latest", "Crop": "-5 -10 420 420", "Width": 410, "Height": 1038, "SortOrder": 13, "Name": "Gerald Broflovski"}
+      {"PortraitId": "Marvin", "DisplayName": "Marvin Marsh", "Page": "https://southpark.fandom.com/wiki/Marvin_Marsh", "Image": "https://static.wikia.nocookie.net/southpark/images/d/db/Marsh-family-grandpa-marsh-w-purple-blanket.png/revision/latest", "SortOrder": 1, "Name": "Marvin Marsh"},
+      {"PortraitId": "Randy", "DisplayName": "Randy Marsh", "Page": "https://southpark.fandom.com/wiki/Randy_Marsh", "Image": "https://static.wikia.nocookie.net/southparkfanon/images/d/d6/Randy_Marsh.png/revision/latest", "SortOrder": 2, "Name": "Randy Marsh"},
+      {"PortraitId": "Sharon", "DisplayName": "Sharon Marsh", "Page": "https://southpark.fandom.com/wiki/Sharon_Marsh", "Image": "https://static.wikia.nocookie.net/southpark/images/9/99/Sharon_Marsh.png/revision/latest", "SortOrder": 3, "Name": "Sharon Marsh"},
+      {"PortraitId": "Stan", "DisplayName": "Stan Marsh", "Page": "https://southpark.fandom.com/wiki/Stan_Marsh", "Image": "https://static.wikia.nocookie.net/southpark/images/c/c6/Stan-marsh-0.png/revision/latest", "SortOrder": 4, "Name": "Stan Marsh"},
+      {"PortraitId": "Shelly", "DisplayName": "Shelley Marsh", "Page": "https://southpark.fandom.com/wiki/Shelley_Marsh", "Image": "https://static.wikia.nocookie.net/southpark/images/3/3b/Shelly.png/revision/latest", "SortOrder": 5, "Name": "Shelley Marsh"},
+      {"PortraitId": "Kyle", "DisplayName": "Kyle Broflovski", "Page": "https://southpark.fandom.com/wiki/Kyle_Broflovski", "Image": "https://static.wikia.nocookie.net/southpark/images/9/95/Kyle-broflovski.png/revision/latest?cb=20190411033301", "SortOrder": 6, "Name": "Kyle Broflovski"},
+      {"PortraitId": "SouthParkElementary", "DisplayName": "South Park Elementary", "Page": "https://southpark.fandom.com/wiki/South_Park_Elementary", "Image": "https://static.wikia.nocookie.net/southpark/images/1/12/School_7.png/revision/latest?cb=20180414152359", "SortOrder": 7, "Name": "South Park Elementary"},
+      {"PortraitId": "Kenny", "DisplayName": "Kenny McCormick", "Page": "https://southpark.fandom.com/wiki/Kenny_McCormick", "Image": "https://static.wikia.nocookie.net/southpark/images/f/f3/Kenny-mccormick.png/revision/latest", "SortOrder": 8, "Name": "Kenny McCormick"},
+      {"PortraitId": "Butters", "DisplayName": "Butters Stotch", "Page": "https://southpark.fandom.com/wiki/Butters_Stotch", "Image": "https://static.wikia.nocookie.net/southpark/images/0/06/ButtersStotch.png/revision/latest", "SortOrder": 9, "Name": "Butters Stotch"},
+      {"PortraitId": "Ike", "DisplayName": "Ike Broflovski", "Page": "https://southpark.fandom.com/wiki/Ike_Broflovski", "Image": "https://static.wikia.nocookie.net/southpark/images/b/b7/Ike.png/revision/latest", "SortOrder": 10, "Name": "Ike Broflovski"},
+      {"PortraitId": "Cartman", "DisplayName": "Eric Cartman", "Page": "https://southpark.fandom.com/wiki/Eric_Cartman", "Image": "https://static.wikia.nocookie.net/southpark/images/c/c4/Eric-cartman.png/revision/latest", "SortOrder": 11, "Name": "Eric Cartman"},
+      {"PortraitId": "Sheila", "DisplayName": "Sheila Broflovski", "Page": "https://southpark.fandom.com/wiki/Sheila_Broflovski", "Image": "https://static.wikia.nocookie.net/southparkfanon/images/5/53/SheilaBroflovski.png/revision/latest", "SortOrder": 12, "Name": "Sheila Broflovski"},
+      {"PortraitId": "Gerald", "DisplayName": "Gerald Broflovski", "Page": "https://southpark.fandom.com/wiki/Gerald_Broflovski", "Image": "https://static.wikia.nocookie.net/southpark/images/3/36/Gerald-broflovski.png/revision/latest", "SortOrder": 13, "Name": "Gerald Broflovski"}
     ]
   },
   "PortraitAliases": {
@@ -3141,81 +3135,6 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "table": "Portraits",
             "field": "Image",
             "label": "image"
-          },
-          {
-            "table": "Things",
-            "field": "Portrait",
-            "label": "portrait"
-          },
-          {
-            "table": "Portraits",
-            "field": "PortraitId",
-            "label": "portrait ID"
-          }
-        ],
-        "structure": null
-      },
-      "Things.PortraitCrop": {
-        "table": "Things",
-        "field": "PortraitCrop",
-        "kind": "lookup",
-        "rule": "A thing's portrait crop — taken from the linked portrait.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "Portraits",
-            "field": "Crop",
-            "label": "crop"
-          },
-          {
-            "table": "Things",
-            "field": "Portrait",
-            "label": "portrait"
-          },
-          {
-            "table": "Portraits",
-            "field": "PortraitId",
-            "label": "portrait ID"
-          }
-        ],
-        "structure": null
-      },
-      "Things.PortraitWidth": {
-        "table": "Things",
-        "field": "PortraitWidth",
-        "kind": "lookup",
-        "rule": "A thing's portrait width — taken from the linked portrait.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "Portraits",
-            "field": "Width",
-            "label": "width"
-          },
-          {
-            "table": "Things",
-            "field": "Portrait",
-            "label": "portrait"
-          },
-          {
-            "table": "Portraits",
-            "field": "PortraitId",
-            "label": "portrait ID"
-          }
-        ],
-        "structure": null
-      },
-      "Things.PortraitHeight": {
-        "table": "Things",
-        "field": "PortraitHeight",
-        "kind": "lookup",
-        "rule": "A thing's portrait height — taken from the linked portrait.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "Portraits",
-            "field": "Height",
-            "label": "height"
           },
           {
             "table": "Things",
@@ -7244,7 +7163,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "A thing **must** have a label; a kind; and a sort order."
       ],
       "Portraits": [
-        "A portrait **must** have a display name; a page; an image; a crop; a width; a height; and a sort order."
+        "A portrait **must** have a display name; a page; an image; and a sort order."
       ],
       "PortraitAliases": [
         "A portrait aliase **must** reference exactly one portrait."
@@ -7907,84 +7826,6 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         ],
         "structure": null,
         "plain": "حقل «image» من السجل المرتبط عبر «portrait»"
-      },
-      "Things.PortraitCrop": {
-        "table": "Things",
-        "field": "PortraitCrop",
-        "kind": "lookup",
-        "rule": "حقل «portrait crop» في سجل «thing» مأخوذ من السجل المرتبط به عبر حقل «portrait».",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "Portraits",
-            "field": "Crop",
-            "label": "crop"
-          },
-          {
-            "table": "Things",
-            "field": "Portrait",
-            "label": "portrait"
-          },
-          {
-            "table": "Portraits",
-            "field": "PortraitId",
-            "label": "portrait ID"
-          }
-        ],
-        "structure": null,
-        "plain": "حقل «crop» من السجل المرتبط عبر «portrait»"
-      },
-      "Things.PortraitWidth": {
-        "table": "Things",
-        "field": "PortraitWidth",
-        "kind": "lookup",
-        "rule": "حقل «portrait width» في سجل «thing» مأخوذ من السجل المرتبط به عبر حقل «portrait».",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "Portraits",
-            "field": "Width",
-            "label": "width"
-          },
-          {
-            "table": "Things",
-            "field": "Portrait",
-            "label": "portrait"
-          },
-          {
-            "table": "Portraits",
-            "field": "PortraitId",
-            "label": "portrait ID"
-          }
-        ],
-        "structure": null,
-        "plain": "حقل «width» من السجل المرتبط عبر «portrait»"
-      },
-      "Things.PortraitHeight": {
-        "table": "Things",
-        "field": "PortraitHeight",
-        "kind": "lookup",
-        "rule": "حقل «portrait height» في سجل «thing» مأخوذ من السجل المرتبط به عبر حقل «portrait».",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "Portraits",
-            "field": "Height",
-            "label": "height"
-          },
-          {
-            "table": "Things",
-            "field": "Portrait",
-            "label": "portrait"
-          },
-          {
-            "table": "Portraits",
-            "field": "PortraitId",
-            "label": "portrait ID"
-          }
-        ],
-        "structure": null,
-        "plain": "حقل «height» من السجل المرتبط عبر «portrait»"
       },
       "Things.Name": {
         "table": "Things",
@@ -12133,7 +11974,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "في كل سجل «thing»، **يجب أن** تُحدّد قيمة حقل «label»، وحقل «kind»، وحقل «sort order»."
       ],
       "Portraits": [
-        "في كل سجل «portrait»، **يجب أن** تُحدّد قيمة حقل «display name»، وحقل «page»، وحقل «image»، وحقل «crop»، وحقل «width»، وحقل «height»، وحقل «sort order»."
+        "في كل سجل «portrait»، **يجب أن** تُحدّد قيمة حقل «display name»، وحقل «page»، وحقل «image»، وحقل «sort order»."
       ],
       "PortraitAliases": [
         "**يجب أن** يشير كل سجل «portrait aliase» إلى سجل «portrait» واحد فقط."
@@ -12796,84 +12637,6 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         ],
         "structure": null,
         "plain": "Der Image des verknüpften Portrait"
-      },
-      "Things.PortraitCrop": {
-        "table": "Things",
-        "field": "PortraitCrop",
-        "kind": "lookup",
-        "rule": "Ein Thing: Portrait Crop — aus dem zugehörigen Portrait übernommen.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "Portraits",
-            "field": "Crop",
-            "label": "crop"
-          },
-          {
-            "table": "Things",
-            "field": "Portrait",
-            "label": "portrait"
-          },
-          {
-            "table": "Portraits",
-            "field": "PortraitId",
-            "label": "portrait ID"
-          }
-        ],
-        "structure": null,
-        "plain": "Der Crop des verknüpften Portrait"
-      },
-      "Things.PortraitWidth": {
-        "table": "Things",
-        "field": "PortraitWidth",
-        "kind": "lookup",
-        "rule": "Ein Thing: Portrait Width — aus dem zugehörigen Portrait übernommen.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "Portraits",
-            "field": "Width",
-            "label": "width"
-          },
-          {
-            "table": "Things",
-            "field": "Portrait",
-            "label": "portrait"
-          },
-          {
-            "table": "Portraits",
-            "field": "PortraitId",
-            "label": "portrait ID"
-          }
-        ],
-        "structure": null,
-        "plain": "Der Width des verknüpften Portrait"
-      },
-      "Things.PortraitHeight": {
-        "table": "Things",
-        "field": "PortraitHeight",
-        "kind": "lookup",
-        "rule": "Ein Thing: Portrait Height — aus dem zugehörigen Portrait übernommen.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "Portraits",
-            "field": "Height",
-            "label": "height"
-          },
-          {
-            "table": "Things",
-            "field": "Portrait",
-            "label": "portrait"
-          },
-          {
-            "table": "Portraits",
-            "field": "PortraitId",
-            "label": "portrait ID"
-          }
-        ],
-        "structure": null,
-        "plain": "Der Height des verknüpften Portrait"
       },
       "Things.Name": {
         "table": "Things",
@@ -17022,7 +16785,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "Ein Thing **muss** ein Label; ein Kind; und ein Sort Order haben."
       ],
       "Portraits": [
-        "Ein Portrait **muss** eine Display Name; eine Page; eine Image; ein Crop; ein Width; ein Height; und ein Sort Order haben."
+        "Ein Portrait **muss** eine Display Name; eine Page; eine Image; und ein Sort Order haben."
       ],
       "PortraitAliases": [
         "Eine Portrait Aliase **muss** auf genau einen Portrait verweisen."
@@ -17685,84 +17448,6 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         ],
         "structure": null,
         "plain": "El image del portrait vinculado"
-      },
-      "Things.PortraitCrop": {
-        "table": "Things",
-        "field": "PortraitCrop",
-        "kind": "lookup",
-        "rule": "Un thing: portrait crop — tomado del portrait vinculado.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "Portraits",
-            "field": "Crop",
-            "label": "crop"
-          },
-          {
-            "table": "Things",
-            "field": "Portrait",
-            "label": "portrait"
-          },
-          {
-            "table": "Portraits",
-            "field": "PortraitId",
-            "label": "portrait ID"
-          }
-        ],
-        "structure": null,
-        "plain": "El crop del portrait vinculado"
-      },
-      "Things.PortraitWidth": {
-        "table": "Things",
-        "field": "PortraitWidth",
-        "kind": "lookup",
-        "rule": "Un thing: portrait width — tomado del portrait vinculado.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "Portraits",
-            "field": "Width",
-            "label": "width"
-          },
-          {
-            "table": "Things",
-            "field": "Portrait",
-            "label": "portrait"
-          },
-          {
-            "table": "Portraits",
-            "field": "PortraitId",
-            "label": "portrait ID"
-          }
-        ],
-        "structure": null,
-        "plain": "El width del portrait vinculado"
-      },
-      "Things.PortraitHeight": {
-        "table": "Things",
-        "field": "PortraitHeight",
-        "kind": "lookup",
-        "rule": "Un thing: portrait height — tomado del portrait vinculado.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "Portraits",
-            "field": "Height",
-            "label": "height"
-          },
-          {
-            "table": "Things",
-            "field": "Portrait",
-            "label": "portrait"
-          },
-          {
-            "table": "Portraits",
-            "field": "PortraitId",
-            "label": "portrait ID"
-          }
-        ],
-        "structure": null,
-        "plain": "El height del portrait vinculado"
       },
       "Things.Name": {
         "table": "Things",
@@ -21911,7 +21596,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "Un thing **debe** tener un label; un kind; y un sort order."
       ],
       "Portraits": [
-        "Un portrait **debe** tener un display name; un page; un image; un crop; un width; un height; y un sort order."
+        "Un portrait **debe** tener un display name; un page; un image; y un sort order."
       ],
       "PortraitAliases": [
         "Un portrait aliase **debe** referenciar exactamente un portrait."
@@ -22574,84 +22259,6 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         ],
         "structure": null,
         "plain": "Le image du portrait lié"
-      },
-      "Things.PortraitCrop": {
-        "table": "Things",
-        "field": "PortraitCrop",
-        "kind": "lookup",
-        "rule": "Un thing : portrait crop — repris du portrait lié.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "Portraits",
-            "field": "Crop",
-            "label": "crop"
-          },
-          {
-            "table": "Things",
-            "field": "Portrait",
-            "label": "portrait"
-          },
-          {
-            "table": "Portraits",
-            "field": "PortraitId",
-            "label": "portrait ID"
-          }
-        ],
-        "structure": null,
-        "plain": "Le crop du portrait lié"
-      },
-      "Things.PortraitWidth": {
-        "table": "Things",
-        "field": "PortraitWidth",
-        "kind": "lookup",
-        "rule": "Un thing : portrait width — repris du portrait lié.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "Portraits",
-            "field": "Width",
-            "label": "width"
-          },
-          {
-            "table": "Things",
-            "field": "Portrait",
-            "label": "portrait"
-          },
-          {
-            "table": "Portraits",
-            "field": "PortraitId",
-            "label": "portrait ID"
-          }
-        ],
-        "structure": null,
-        "plain": "Le width du portrait lié"
-      },
-      "Things.PortraitHeight": {
-        "table": "Things",
-        "field": "PortraitHeight",
-        "kind": "lookup",
-        "rule": "Un thing : portrait height — repris du portrait lié.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "Portraits",
-            "field": "Height",
-            "label": "height"
-          },
-          {
-            "table": "Things",
-            "field": "Portrait",
-            "label": "portrait"
-          },
-          {
-            "table": "Portraits",
-            "field": "PortraitId",
-            "label": "portrait ID"
-          }
-        ],
-        "structure": null,
-        "plain": "Le height du portrait lié"
       },
       "Things.Name": {
         "table": "Things",
@@ -26800,7 +26407,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "Un thing **doit** avoir un label; un kind; et un sort order."
       ],
       "Portraits": [
-        "Un portrait **doit** avoir un display name; un page; un image; un crop; un width; un height; et un sort order."
+        "Un portrait **doit** avoir un display name; un page; un image; et un sort order."
       ],
       "PortraitAliases": [
         "Un portrait aliase **doit** référencer exactement un portrait."
@@ -27463,84 +27070,6 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         ],
         "structure": null,
         "plain": "लिंक किए गए “portrait” का image"
-      },
-      "Things.PortraitCrop": {
-        "table": "Things",
-        "field": "PortraitCrop",
-        "kind": "lookup",
-        "rule": "thing का “portrait crop” — लिंक किए गए “portrait” से लिया जाता है।",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "Portraits",
-            "field": "Crop",
-            "label": "crop"
-          },
-          {
-            "table": "Things",
-            "field": "Portrait",
-            "label": "portrait"
-          },
-          {
-            "table": "Portraits",
-            "field": "PortraitId",
-            "label": "portrait ID"
-          }
-        ],
-        "structure": null,
-        "plain": "लिंक किए गए “portrait” का crop"
-      },
-      "Things.PortraitWidth": {
-        "table": "Things",
-        "field": "PortraitWidth",
-        "kind": "lookup",
-        "rule": "thing का “portrait width” — लिंक किए गए “portrait” से लिया जाता है।",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "Portraits",
-            "field": "Width",
-            "label": "width"
-          },
-          {
-            "table": "Things",
-            "field": "Portrait",
-            "label": "portrait"
-          },
-          {
-            "table": "Portraits",
-            "field": "PortraitId",
-            "label": "portrait ID"
-          }
-        ],
-        "structure": null,
-        "plain": "लिंक किए गए “portrait” का width"
-      },
-      "Things.PortraitHeight": {
-        "table": "Things",
-        "field": "PortraitHeight",
-        "kind": "lookup",
-        "rule": "thing का “portrait height” — लिंक किए गए “portrait” से लिया जाता है।",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "Portraits",
-            "field": "Height",
-            "label": "height"
-          },
-          {
-            "table": "Things",
-            "field": "Portrait",
-            "label": "portrait"
-          },
-          {
-            "table": "Portraits",
-            "field": "PortraitId",
-            "label": "portrait ID"
-          }
-        ],
-        "structure": null,
-        "plain": "लिंक किए गए “portrait” का height"
       },
       "Things.Name": {
         "table": "Things",
@@ -31689,7 +31218,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "thing को label, kind और sort order रखना **अनिवार्य** है।"
       ],
       "Portraits": [
-        "portrait को display name, page, image, crop, width, height और sort order रखना **अनिवार्य** है।"
+        "portrait को display name, page, image और sort order रखना **अनिवार्य** है।"
       ],
       "PortraitAliases": [
         "portrait aliase को ठीक एक “portrait” का संदर्भ देना **अनिवार्य** है।"
@@ -32352,84 +31881,6 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         ],
         "structure": null,
         "plain": "Image dari portrait yang tertaut"
-      },
-      "Things.PortraitCrop": {
-        "table": "Things",
-        "field": "PortraitCrop",
-        "kind": "lookup",
-        "rule": "Untuk setiap thing, portrait crop diambil dari portrait yang tertaut.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "Portraits",
-            "field": "Crop",
-            "label": "crop"
-          },
-          {
-            "table": "Things",
-            "field": "Portrait",
-            "label": "portrait"
-          },
-          {
-            "table": "Portraits",
-            "field": "PortraitId",
-            "label": "portrait ID"
-          }
-        ],
-        "structure": null,
-        "plain": "Crop dari portrait yang tertaut"
-      },
-      "Things.PortraitWidth": {
-        "table": "Things",
-        "field": "PortraitWidth",
-        "kind": "lookup",
-        "rule": "Untuk setiap thing, portrait width diambil dari portrait yang tertaut.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "Portraits",
-            "field": "Width",
-            "label": "width"
-          },
-          {
-            "table": "Things",
-            "field": "Portrait",
-            "label": "portrait"
-          },
-          {
-            "table": "Portraits",
-            "field": "PortraitId",
-            "label": "portrait ID"
-          }
-        ],
-        "structure": null,
-        "plain": "Width dari portrait yang tertaut"
-      },
-      "Things.PortraitHeight": {
-        "table": "Things",
-        "field": "PortraitHeight",
-        "kind": "lookup",
-        "rule": "Untuk setiap thing, portrait height diambil dari portrait yang tertaut.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "Portraits",
-            "field": "Height",
-            "label": "height"
-          },
-          {
-            "table": "Things",
-            "field": "Portrait",
-            "label": "portrait"
-          },
-          {
-            "table": "Portraits",
-            "field": "PortraitId",
-            "label": "portrait ID"
-          }
-        ],
-        "structure": null,
-        "plain": "Height dari portrait yang tertaut"
       },
       "Things.Name": {
         "table": "Things",
@@ -36578,7 +36029,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "Setiap thing **harus** memiliki label, kind, dan sort order."
       ],
       "Portraits": [
-        "Setiap portrait **harus** memiliki display name, page, image, crop, width, height, dan sort order."
+        "Setiap portrait **harus** memiliki display name, page, image, dan sort order."
       ],
       "PortraitAliases": [
         "Setiap portrait aliase **harus** merujuk pada tepat satu portrait."
@@ -37241,84 +36692,6 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         ],
         "structure": null,
         "plain": "Il image del portrait collegato"
-      },
-      "Things.PortraitCrop": {
-        "table": "Things",
-        "field": "PortraitCrop",
-        "kind": "lookup",
-        "rule": "Un thing: portrait crop — ripreso dal portrait collegato.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "Portraits",
-            "field": "Crop",
-            "label": "crop"
-          },
-          {
-            "table": "Things",
-            "field": "Portrait",
-            "label": "portrait"
-          },
-          {
-            "table": "Portraits",
-            "field": "PortraitId",
-            "label": "portrait ID"
-          }
-        ],
-        "structure": null,
-        "plain": "Il crop del portrait collegato"
-      },
-      "Things.PortraitWidth": {
-        "table": "Things",
-        "field": "PortraitWidth",
-        "kind": "lookup",
-        "rule": "Un thing: portrait width — ripreso dal portrait collegato.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "Portraits",
-            "field": "Width",
-            "label": "width"
-          },
-          {
-            "table": "Things",
-            "field": "Portrait",
-            "label": "portrait"
-          },
-          {
-            "table": "Portraits",
-            "field": "PortraitId",
-            "label": "portrait ID"
-          }
-        ],
-        "structure": null,
-        "plain": "Il width del portrait collegato"
-      },
-      "Things.PortraitHeight": {
-        "table": "Things",
-        "field": "PortraitHeight",
-        "kind": "lookup",
-        "rule": "Un thing: portrait height — ripreso dal portrait collegato.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "Portraits",
-            "field": "Height",
-            "label": "height"
-          },
-          {
-            "table": "Things",
-            "field": "Portrait",
-            "label": "portrait"
-          },
-          {
-            "table": "Portraits",
-            "field": "PortraitId",
-            "label": "portrait ID"
-          }
-        ],
-        "structure": null,
-        "plain": "Il height del portrait collegato"
       },
       "Things.Name": {
         "table": "Things",
@@ -41467,7 +40840,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "Un thing **deve** avere un label; un kind; e un sort order."
       ],
       "Portraits": [
-        "Un portrait **deve** avere un display name; un page; un image; un crop; un width; un height; e un sort order."
+        "Un portrait **deve** avere un display name; un page; un image; e un sort order."
       ],
       "PortraitAliases": [
         "Un portrait aliase **deve** referenziare esattamente un portrait."
@@ -42130,84 +41503,6 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         ],
         "structure": null,
         "plain": "リンクされた「portrait」の image"
-      },
-      "Things.PortraitCrop": {
-        "table": "Things",
-        "field": "PortraitCrop",
-        "kind": "lookup",
-        "rule": "thingの「portrait crop」— リンクされた「portrait」から取得されます。",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "Portraits",
-            "field": "Crop",
-            "label": "crop"
-          },
-          {
-            "table": "Things",
-            "field": "Portrait",
-            "label": "portrait"
-          },
-          {
-            "table": "Portraits",
-            "field": "PortraitId",
-            "label": "portrait ID"
-          }
-        ],
-        "structure": null,
-        "plain": "リンクされた「portrait」の crop"
-      },
-      "Things.PortraitWidth": {
-        "table": "Things",
-        "field": "PortraitWidth",
-        "kind": "lookup",
-        "rule": "thingの「portrait width」— リンクされた「portrait」から取得されます。",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "Portraits",
-            "field": "Width",
-            "label": "width"
-          },
-          {
-            "table": "Things",
-            "field": "Portrait",
-            "label": "portrait"
-          },
-          {
-            "table": "Portraits",
-            "field": "PortraitId",
-            "label": "portrait ID"
-          }
-        ],
-        "structure": null,
-        "plain": "リンクされた「portrait」の width"
-      },
-      "Things.PortraitHeight": {
-        "table": "Things",
-        "field": "PortraitHeight",
-        "kind": "lookup",
-        "rule": "thingの「portrait height」— リンクされた「portrait」から取得されます。",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "Portraits",
-            "field": "Height",
-            "label": "height"
-          },
-          {
-            "table": "Things",
-            "field": "Portrait",
-            "label": "portrait"
-          },
-          {
-            "table": "Portraits",
-            "field": "PortraitId",
-            "label": "portrait ID"
-          }
-        ],
-        "structure": null,
-        "plain": "リンクされた「portrait」の height"
       },
       "Things.Name": {
         "table": "Things",
@@ -46356,7 +45651,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "thingは label、kind、およびsort order を持た**なければなりません**。"
       ],
       "Portraits": [
-        "portraitは display name、page、image、crop、width、height、およびsort order を持た**なければなりません**。"
+        "portraitは display name、page、image、およびsort order を持た**なければなりません**。"
       ],
       "PortraitAliases": [
         "portrait aliaseは「portrait」をちょうど 1 件参照し**なければなりません**。"
@@ -47019,84 +46314,6 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         ],
         "structure": null,
         "plain": "연결된 portrait 레코드의 image"
-      },
-      "Things.PortraitCrop": {
-        "table": "Things",
-        "field": "PortraitCrop",
-        "kind": "lookup",
-        "rule": "‘thing’ 레코드의 ‘portrait crop’ 값은 연결된 ‘portrait’ 레코드에서 가져옵니다.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "Portraits",
-            "field": "Crop",
-            "label": "crop"
-          },
-          {
-            "table": "Things",
-            "field": "Portrait",
-            "label": "portrait"
-          },
-          {
-            "table": "Portraits",
-            "field": "PortraitId",
-            "label": "portrait ID"
-          }
-        ],
-        "structure": null,
-        "plain": "연결된 portrait 레코드의 crop"
-      },
-      "Things.PortraitWidth": {
-        "table": "Things",
-        "field": "PortraitWidth",
-        "kind": "lookup",
-        "rule": "‘thing’ 레코드의 ‘portrait width’ 값은 연결된 ‘portrait’ 레코드에서 가져옵니다.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "Portraits",
-            "field": "Width",
-            "label": "width"
-          },
-          {
-            "table": "Things",
-            "field": "Portrait",
-            "label": "portrait"
-          },
-          {
-            "table": "Portraits",
-            "field": "PortraitId",
-            "label": "portrait ID"
-          }
-        ],
-        "structure": null,
-        "plain": "연결된 portrait 레코드의 width"
-      },
-      "Things.PortraitHeight": {
-        "table": "Things",
-        "field": "PortraitHeight",
-        "kind": "lookup",
-        "rule": "‘thing’ 레코드의 ‘portrait height’ 값은 연결된 ‘portrait’ 레코드에서 가져옵니다.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "Portraits",
-            "field": "Height",
-            "label": "height"
-          },
-          {
-            "table": "Things",
-            "field": "Portrait",
-            "label": "portrait"
-          },
-          {
-            "table": "Portraits",
-            "field": "PortraitId",
-            "label": "portrait ID"
-          }
-        ],
-        "structure": null,
-        "plain": "연결된 portrait 레코드의 height"
       },
       "Things.Name": {
         "table": "Things",
@@ -51245,7 +50462,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "‘thing’ 레코드는 ‘label’, ‘kind’ 및 ‘sort order’ 값을 포함**해야 합니다**."
       ],
       "Portraits": [
-        "‘portrait’ 레코드는 ‘display name’, ‘page’, ‘image’, ‘crop’, ‘width’, ‘height’ 및 ‘sort order’ 값을 포함**해야 합니다**."
+        "‘portrait’ 레코드는 ‘display name’, ‘page’, ‘image’ 및 ‘sort order’ 값을 포함**해야 합니다**."
       ],
       "PortraitAliases": [
         "‘portrait aliase’ 레코드는 ‘portrait’ 레코드를 정확히 하나 참조**해야 합니다**."
@@ -51908,84 +51125,6 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         ],
         "structure": null,
         "plain": "De image van de gekoppelde portrait"
-      },
-      "Things.PortraitCrop": {
-        "table": "Things",
-        "field": "PortraitCrop",
-        "kind": "lookup",
-        "rule": "Een thing: portrait crop — overgenomen van de gekoppelde portrait.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "Portraits",
-            "field": "Crop",
-            "label": "crop"
-          },
-          {
-            "table": "Things",
-            "field": "Portrait",
-            "label": "portrait"
-          },
-          {
-            "table": "Portraits",
-            "field": "PortraitId",
-            "label": "portrait ID"
-          }
-        ],
-        "structure": null,
-        "plain": "De crop van de gekoppelde portrait"
-      },
-      "Things.PortraitWidth": {
-        "table": "Things",
-        "field": "PortraitWidth",
-        "kind": "lookup",
-        "rule": "Een thing: portrait width — overgenomen van de gekoppelde portrait.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "Portraits",
-            "field": "Width",
-            "label": "width"
-          },
-          {
-            "table": "Things",
-            "field": "Portrait",
-            "label": "portrait"
-          },
-          {
-            "table": "Portraits",
-            "field": "PortraitId",
-            "label": "portrait ID"
-          }
-        ],
-        "structure": null,
-        "plain": "De width van de gekoppelde portrait"
-      },
-      "Things.PortraitHeight": {
-        "table": "Things",
-        "field": "PortraitHeight",
-        "kind": "lookup",
-        "rule": "Een thing: portrait height — overgenomen van de gekoppelde portrait.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "Portraits",
-            "field": "Height",
-            "label": "height"
-          },
-          {
-            "table": "Things",
-            "field": "Portrait",
-            "label": "portrait"
-          },
-          {
-            "table": "Portraits",
-            "field": "PortraitId",
-            "label": "portrait ID"
-          }
-        ],
-        "structure": null,
-        "plain": "De height van de gekoppelde portrait"
       },
       "Things.Name": {
         "table": "Things",
@@ -56134,7 +55273,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "Een thing **moet** een label; een kind; en een sort order hebben."
       ],
       "Portraits": [
-        "Een portrait **moet** een display name; een page; een image; een crop; een width; een height; en een sort order hebben."
+        "Een portrait **moet** een display name; een page; een image; en een sort order hebben."
       ],
       "PortraitAliases": [
         "Een portrait aliase **moet** naar precies één portrait verwijzen."
@@ -56797,84 +55936,6 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         ],
         "structure": null,
         "plain": "O image do portrait vinculado"
-      },
-      "Things.PortraitCrop": {
-        "table": "Things",
-        "field": "PortraitCrop",
-        "kind": "lookup",
-        "rule": "Um thing: portrait crop — obtido do portrait vinculado.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "Portraits",
-            "field": "Crop",
-            "label": "crop"
-          },
-          {
-            "table": "Things",
-            "field": "Portrait",
-            "label": "portrait"
-          },
-          {
-            "table": "Portraits",
-            "field": "PortraitId",
-            "label": "portrait ID"
-          }
-        ],
-        "structure": null,
-        "plain": "O crop do portrait vinculado"
-      },
-      "Things.PortraitWidth": {
-        "table": "Things",
-        "field": "PortraitWidth",
-        "kind": "lookup",
-        "rule": "Um thing: portrait width — obtido do portrait vinculado.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "Portraits",
-            "field": "Width",
-            "label": "width"
-          },
-          {
-            "table": "Things",
-            "field": "Portrait",
-            "label": "portrait"
-          },
-          {
-            "table": "Portraits",
-            "field": "PortraitId",
-            "label": "portrait ID"
-          }
-        ],
-        "structure": null,
-        "plain": "O width do portrait vinculado"
-      },
-      "Things.PortraitHeight": {
-        "table": "Things",
-        "field": "PortraitHeight",
-        "kind": "lookup",
-        "rule": "Um thing: portrait height — obtido do portrait vinculado.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "Portraits",
-            "field": "Height",
-            "label": "height"
-          },
-          {
-            "table": "Things",
-            "field": "Portrait",
-            "label": "portrait"
-          },
-          {
-            "table": "Portraits",
-            "field": "PortraitId",
-            "label": "portrait ID"
-          }
-        ],
-        "structure": null,
-        "plain": "O height do portrait vinculado"
       },
       "Things.Name": {
         "table": "Things",
@@ -61023,7 +60084,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "Um thing **deve** ter um label; um kind; e um sort order."
       ],
       "Portraits": [
-        "Um portrait **deve** ter um display name; um page; um image; um crop; um width; um height; e um sort order."
+        "Um portrait **deve** ter um display name; um page; um image; e um sort order."
       ],
       "PortraitAliases": [
         "Um portrait aliase **deve** referenciar exatamente um portrait."
@@ -61686,84 +60747,6 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         ],
         "structure": null,
         "plain": "Image связанного «portrait»"
-      },
-      "Things.PortraitCrop": {
-        "table": "Things",
-        "field": "PortraitCrop",
-        "kind": "lookup",
-        "rule": "Thing: «portrait crop» — берётся из связанного «portrait».",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "Portraits",
-            "field": "Crop",
-            "label": "crop"
-          },
-          {
-            "table": "Things",
-            "field": "Portrait",
-            "label": "portrait"
-          },
-          {
-            "table": "Portraits",
-            "field": "PortraitId",
-            "label": "portrait ID"
-          }
-        ],
-        "structure": null,
-        "plain": "Crop связанного «portrait»"
-      },
-      "Things.PortraitWidth": {
-        "table": "Things",
-        "field": "PortraitWidth",
-        "kind": "lookup",
-        "rule": "Thing: «portrait width» — берётся из связанного «portrait».",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "Portraits",
-            "field": "Width",
-            "label": "width"
-          },
-          {
-            "table": "Things",
-            "field": "Portrait",
-            "label": "portrait"
-          },
-          {
-            "table": "Portraits",
-            "field": "PortraitId",
-            "label": "portrait ID"
-          }
-        ],
-        "structure": null,
-        "plain": "Width связанного «portrait»"
-      },
-      "Things.PortraitHeight": {
-        "table": "Things",
-        "field": "PortraitHeight",
-        "kind": "lookup",
-        "rule": "Thing: «portrait height» — берётся из связанного «portrait».",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "Portraits",
-            "field": "Height",
-            "label": "height"
-          },
-          {
-            "table": "Things",
-            "field": "Portrait",
-            "label": "portrait"
-          },
-          {
-            "table": "Portraits",
-            "field": "PortraitId",
-            "label": "portrait ID"
-          }
-        ],
-        "structure": null,
-        "plain": "Height связанного «portrait»"
       },
       "Things.Name": {
         "table": "Things",
@@ -65912,7 +64895,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "Thing **обязан** иметь label; kind; и sort order."
       ],
       "Portraits": [
-        "Portrait **обязан** иметь display name; page; image; crop; width; height; и sort order."
+        "Portrait **обязан** иметь display name; page; image; и sort order."
       ],
       "PortraitAliases": [
         "Portrait aliase **обязан** ссылаться ровно на один «portrait»."
@@ -66575,84 +65558,6 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         ],
         "structure": null,
         "plain": "Bağlı portrait kaydının image değeri"
-      },
-      "Things.PortraitCrop": {
-        "table": "Things",
-        "field": "PortraitCrop",
-        "kind": "lookup",
-        "rule": "“thing” kaydının “portrait crop” alanı, “portrait” alanı üzerinden bağlı kayıttan alınır.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "Portraits",
-            "field": "Crop",
-            "label": "crop"
-          },
-          {
-            "table": "Things",
-            "field": "Portrait",
-            "label": "portrait"
-          },
-          {
-            "table": "Portraits",
-            "field": "PortraitId",
-            "label": "portrait ID"
-          }
-        ],
-        "structure": null,
-        "plain": "Bağlı portrait kaydının crop değeri"
-      },
-      "Things.PortraitWidth": {
-        "table": "Things",
-        "field": "PortraitWidth",
-        "kind": "lookup",
-        "rule": "“thing” kaydının “portrait width” alanı, “portrait” alanı üzerinden bağlı kayıttan alınır.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "Portraits",
-            "field": "Width",
-            "label": "width"
-          },
-          {
-            "table": "Things",
-            "field": "Portrait",
-            "label": "portrait"
-          },
-          {
-            "table": "Portraits",
-            "field": "PortraitId",
-            "label": "portrait ID"
-          }
-        ],
-        "structure": null,
-        "plain": "Bağlı portrait kaydının width değeri"
-      },
-      "Things.PortraitHeight": {
-        "table": "Things",
-        "field": "PortraitHeight",
-        "kind": "lookup",
-        "rule": "“thing” kaydının “portrait height” alanı, “portrait” alanı üzerinden bağlı kayıttan alınır.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "Portraits",
-            "field": "Height",
-            "label": "height"
-          },
-          {
-            "table": "Things",
-            "field": "Portrait",
-            "label": "portrait"
-          },
-          {
-            "table": "Portraits",
-            "field": "PortraitId",
-            "label": "portrait ID"
-          }
-        ],
-        "structure": null,
-        "plain": "Bağlı portrait kaydının height değeri"
       },
       "Things.Name": {
         "table": "Things",
@@ -70801,7 +69706,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "“thing” kaydı, “label” alanı, “kind” alanı ve “sort order” alanı dolu olmak **zorundadır**."
       ],
       "Portraits": [
-        "“portrait” kaydı, “display name” alanı, “page” alanı, “image” alanı, “crop” alanı, “width” alanı, “height” alanı ve “sort order” alanı dolu olmak **zorundadır**."
+        "“portrait” kaydı, “display name” alanı, “page” alanı, “image” alanı ve “sort order” alanı dolu olmak **zorundadır**."
       ],
       "PortraitAliases": [
         "“portrait aliase” kaydı, tam olarak bir “portrait” kaydına referans vermek **zorundadır**."
@@ -71464,84 +70369,6 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         ],
         "structure": null,
         "plain": "Image của bản ghi liên kết qua portrait"
-      },
-      "Things.PortraitCrop": {
-        "table": "Things",
-        "field": "PortraitCrop",
-        "kind": "lookup",
-        "rule": "Trường “portrait crop” của mỗi thing được lấy từ bản ghi liên kết qua trường “portrait”.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "Portraits",
-            "field": "Crop",
-            "label": "crop"
-          },
-          {
-            "table": "Things",
-            "field": "Portrait",
-            "label": "portrait"
-          },
-          {
-            "table": "Portraits",
-            "field": "PortraitId",
-            "label": "portrait ID"
-          }
-        ],
-        "structure": null,
-        "plain": "Crop của bản ghi liên kết qua portrait"
-      },
-      "Things.PortraitWidth": {
-        "table": "Things",
-        "field": "PortraitWidth",
-        "kind": "lookup",
-        "rule": "Trường “portrait width” của mỗi thing được lấy từ bản ghi liên kết qua trường “portrait”.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "Portraits",
-            "field": "Width",
-            "label": "width"
-          },
-          {
-            "table": "Things",
-            "field": "Portrait",
-            "label": "portrait"
-          },
-          {
-            "table": "Portraits",
-            "field": "PortraitId",
-            "label": "portrait ID"
-          }
-        ],
-        "structure": null,
-        "plain": "Width của bản ghi liên kết qua portrait"
-      },
-      "Things.PortraitHeight": {
-        "table": "Things",
-        "field": "PortraitHeight",
-        "kind": "lookup",
-        "rule": "Trường “portrait height” của mỗi thing được lấy từ bản ghi liên kết qua trường “portrait”.",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "Portraits",
-            "field": "Height",
-            "label": "height"
-          },
-          {
-            "table": "Things",
-            "field": "Portrait",
-            "label": "portrait"
-          },
-          {
-            "table": "Portraits",
-            "field": "PortraitId",
-            "label": "portrait ID"
-          }
-        ],
-        "structure": null,
-        "plain": "Height của bản ghi liên kết qua portrait"
       },
       "Things.Name": {
         "table": "Things",
@@ -75690,7 +74517,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "Mỗi thing **phải** có label, kind và sort order."
       ],
       "Portraits": [
-        "Mỗi portrait **phải** có display name, page, image, crop, width, height và sort order."
+        "Mỗi portrait **phải** có display name, page, image và sort order."
       ],
       "PortraitAliases": [
         "Mỗi portrait aliase **phải** tham chiếu đến đúng một portrait."
@@ -76353,84 +75180,6 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         ],
         "structure": null,
         "plain": "所关联的“portrait”的image"
-      },
-      "Things.PortraitCrop": {
-        "table": "Things",
-        "field": "PortraitCrop",
-        "kind": "lookup",
-        "rule": "thing的“portrait crop”——取自所关联的“portrait”。",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "Portraits",
-            "field": "Crop",
-            "label": "crop"
-          },
-          {
-            "table": "Things",
-            "field": "Portrait",
-            "label": "portrait"
-          },
-          {
-            "table": "Portraits",
-            "field": "PortraitId",
-            "label": "portrait ID"
-          }
-        ],
-        "structure": null,
-        "plain": "所关联的“portrait”的crop"
-      },
-      "Things.PortraitWidth": {
-        "table": "Things",
-        "field": "PortraitWidth",
-        "kind": "lookup",
-        "rule": "thing的“portrait width”——取自所关联的“portrait”。",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "Portraits",
-            "field": "Width",
-            "label": "width"
-          },
-          {
-            "table": "Things",
-            "field": "Portrait",
-            "label": "portrait"
-          },
-          {
-            "table": "Portraits",
-            "field": "PortraitId",
-            "label": "portrait ID"
-          }
-        ],
-        "structure": null,
-        "plain": "所关联的“portrait”的width"
-      },
-      "Things.PortraitHeight": {
-        "table": "Things",
-        "field": "PortraitHeight",
-        "kind": "lookup",
-        "rule": "thing的“portrait height”——取自所关联的“portrait”。",
-        "mechanical": false,
-        "refs": [
-          {
-            "table": "Portraits",
-            "field": "Height",
-            "label": "height"
-          },
-          {
-            "table": "Things",
-            "field": "Portrait",
-            "label": "portrait"
-          },
-          {
-            "table": "Portraits",
-            "field": "PortraitId",
-            "label": "portrait ID"
-          }
-        ],
-        "structure": null,
-        "plain": "所关联的“portrait”的height"
       },
       "Things.Name": {
         "table": "Things",
@@ -80579,7 +79328,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "thing**必须**具有label、kind,且sort order。"
       ],
       "Portraits": [
-        "portrait**必须**具有display name、page、image、crop、width、height,且sort order。"
+        "portrait**必须**具有display name、page、image,且sort order。"
       ],
       "PortraitAliases": [
         "portrait aliase**必须**恰好引用一个“portrait”。"
@@ -80711,4 +79460,4 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "ERBDiscountTiers": "ERB discount tier"
     }
   }
-}, stamp: "4d05118f7024464e" };
+}, stamp: "2cfb2cd2dc919e40" };

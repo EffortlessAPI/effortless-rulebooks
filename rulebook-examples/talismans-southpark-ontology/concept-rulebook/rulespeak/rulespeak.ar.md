@@ -137,20 +137,17 @@ _This ontology in the concept form: a table of individuals, a table per class, a
 | Display Name | سمة معرّفة. | _The name on the portrait's Fandom page._ |
 | Page | سمة معرّفة. | _The Fandom page credited for the portrait._ |
 | Image | سمة معرّفة. | _The original Fandom image._ |
-| Crop | سمة معرّفة. | _The crop as an SVG viewBox: x y width height._ |
-| Width | سمة معرّفة. | _The original image's width in pixels._ |
-| Height | سمة معرّفة. | _The original image's height in pixels._ |
 | Sort Order | سمة معرّفة. | _Position in the credits._ |
 | Name | يطابق حقل «display name» في السجل نفسه. | _Order 1. The portrait's name._ |
 
 <details open>
 <summary>بيانات توضيحية</summary>
 
-| Display Name | Page | Image | Crop | Width | Height | Sort Order | Name ƒ |
-|---|---|---|---|---|---|---|---|
-| Marvin Marsh | https://southpark.fandom.com/wiki/Marvin_Marsh | https://static.wikia.nocookie.net/southpark/images/d/db/Marsh-family-grandpa-marsh-w-purple-blanket.png/revision/latest | 48 -5 280 280 | 375 | 536 | 1 | Marvin Marsh |
-| Randy Marsh | https://southpark.fandom.com/wiki/Randy_Marsh | https://static.wikia.nocookie.net/southparkfanon/images/d/d6/Randy_Marsh.png/revision/latest | 0 -10 428 428 | 428 | 1057 | 2 | Randy Marsh |
-| Sharon Marsh | https://southpark.fandom.com/wiki/Sharon_Marsh | https://static.wikia.nocookie.net/southpark/images/9/99/Sharon_Marsh.png/revision/latest | 20 -10 390 390 | 439 | 1049 | 3 | Sharon Marsh |
+| Display Name | Page | Image | Sort Order | Name ƒ |
+|---|---|---|---|---|
+| Marvin Marsh | https://southpark.fandom.com/wiki/Marvin_Marsh | https://static.wikia.nocookie.net/southpark/images/d/db/Marsh-family-grandpa-marsh-w-purple-blanket.png/revision/latest | 1 | Marvin Marsh |
+| Randy Marsh | https://southpark.fandom.com/wiki/Randy_Marsh | https://static.wikia.nocookie.net/southparkfanon/images/d/d6/Randy_Marsh.png/revision/latest | 2 | Randy Marsh |
+| Sharon Marsh | https://southpark.fandom.com/wiki/Sharon_Marsh | https://static.wikia.nocookie.net/southpark/images/9/99/Sharon_Marsh.png/revision/latest | 3 | Sharon Marsh |
 
 _ƒ تدل على عمود محسوب._
 
@@ -281,7 +278,7 @@ _القواعد التشغيلية تبيّن ما **يوجبه** العمل و�
 - **يجب أن** يشير كل سجل «is grandparent of» إلى سجل «thing» واحد فقط عبر حقل «object».
 - **يجب أن** يشير كل سجل «is ancestor of» إلى سجل «thing» واحد فقط عبر حقل «subject».
 - **يجب أن** يشير كل سجل «is ancestor of» إلى سجل «thing» واحد فقط عبر حقل «object».
-- في كل سجل «portrait»، **يجب أن** تُحدّد قيمة حقل «display name»، وحقل «page»، وحقل «image»، وحقل «crop»، وحقل «width»، وحقل «height»، وحقل «sort order».
+- في كل سجل «portrait»، **يجب أن** تُحدّد قيمة حقل «display name»، وحقل «page»، وحقل «image»، وحقل «sort order».
 
 ## 4 القواعد التعريفية
 

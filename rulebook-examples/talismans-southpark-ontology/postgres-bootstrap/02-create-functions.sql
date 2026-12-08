@@ -429,39 +429,6 @@ RETURNS TEXT AS $$
   SELECT (SELECT image::text FROM portraits WHERE portrait_id = (SELECT portrait FROM things WHERE thing_id = p_thing_id));
 $$ LANGUAGE sql STABLE;
 
--- calc_things_portrait_crop
--- Field: Things.PortraitCrop
--- Type: lookup | DataType: string | Returns: TEXT
--- Lookup: Crop from related Portraits
-
-
-CREATE OR REPLACE FUNCTION calc_things_portrait_crop(p_thing_id TEXT)
-RETURNS TEXT AS $$
-  SELECT (SELECT crop::text FROM portraits WHERE portrait_id = (SELECT portrait FROM things WHERE thing_id = p_thing_id));
-$$ LANGUAGE sql STABLE;
-
--- calc_things_portrait_width
--- Field: Things.PortraitWidth
--- Type: lookup | DataType: integer | Returns: INTEGER
--- Lookup: Width from related Portraits
-
-
-CREATE OR REPLACE FUNCTION calc_things_portrait_width(p_thing_id TEXT)
-RETURNS INTEGER AS $$
-  SELECT (SELECT width::integer FROM portraits WHERE portrait_id = (SELECT portrait FROM things WHERE thing_id = p_thing_id));
-$$ LANGUAGE sql STABLE;
-
--- calc_things_portrait_height
--- Field: Things.PortraitHeight
--- Type: lookup | DataType: integer | Returns: INTEGER
--- Lookup: Height from related Portraits
-
-
-CREATE OR REPLACE FUNCTION calc_things_portrait_height(p_thing_id TEXT)
-RETURNS INTEGER AS $$
-  SELECT (SELECT height::integer FROM portraits WHERE portrait_id = (SELECT portrait FROM things WHERE thing_id = p_thing_id));
-$$ LANGUAGE sql STABLE;
-
 -- get_portraits_display_name
 -- Helper function: Get DisplayName from Portraits by PortraitId
 -- Used for join-free cross-table references in aggregations
@@ -487,33 +454,6 @@ $$ LANGUAGE sql STABLE;
 CREATE OR REPLACE FUNCTION get_portraits_image(p_portrait_id TEXT)
 RETURNS TEXT AS $$
   SELECT (SELECT image FROM portraits WHERE portrait_id = p_portrait_id);
-$$ LANGUAGE sql STABLE;
-
--- get_portraits_crop
--- Helper function: Get Crop from Portraits by PortraitId
--- Used for join-free cross-table references in aggregations
-
-CREATE OR REPLACE FUNCTION get_portraits_crop(p_portrait_id TEXT)
-RETURNS TEXT AS $$
-  SELECT (SELECT crop FROM portraits WHERE portrait_id = p_portrait_id);
-$$ LANGUAGE sql STABLE;
-
--- get_portraits_width
--- Helper function: Get Width from Portraits by PortraitId
--- Used for join-free cross-table references in aggregations
-
-CREATE OR REPLACE FUNCTION get_portraits_width(p_portrait_id TEXT)
-RETURNS INTEGER AS $$
-  SELECT (SELECT width FROM portraits WHERE portrait_id = p_portrait_id);
-$$ LANGUAGE sql STABLE;
-
--- get_portraits_height
--- Helper function: Get Height from Portraits by PortraitId
--- Used for join-free cross-table references in aggregations
-
-CREATE OR REPLACE FUNCTION get_portraits_height(p_portrait_id TEXT)
-RETURNS INTEGER AS $$
-  SELECT (SELECT height FROM portraits WHERE portrait_id = p_portrait_id);
 $$ LANGUAGE sql STABLE;
 
 -- get_portraits_sort_order

@@ -515,12 +515,6 @@ talismans-south-park-ontology-explainer:criterion a owl:DatatypeProperty ;
     rdfs:label "Criterion" ;
     rdfs:comment "The testable statement." .
 
-talismans-south-park-ontology-explainer:crop a owl:DatatypeProperty ;
-    rdfs:domain talismans-south-park-ontology-explainer:Portraits ;
-    rdfs:range xsd:string ;
-    rdfs:label "Crop" ;
-    rdfs:comment "The crop as an SVG viewBox: x y width height." .
-
 talismans-south-park-ontology-explainer:curie a owl:DatatypeProperty ;
     rdfs:domain talismans-south-park-ontology-explainer:VocabularyLinks ;
     rdfs:range xsd:string ;
@@ -965,12 +959,6 @@ talismans-south-park-ontology-explainer:hash a owl:DatatypeProperty ;
     rdfs:range xsd:string ;
     rdfs:label "Hash" ;
     rdfs:comment "SHA-256 of what the version says: every table's fields and stored rows, without the __meta__ rows that only name the version (rulebook-version, version-name). Two versions that say the same have the same hash." .
-
-talismans-south-park-ontology-explainer:height a owl:DatatypeProperty ;
-    rdfs:domain talismans-south-park-ontology-explainer:Portraits ;
-    rdfs:range xsd:integer ;
-    rdfs:label "Height" ;
-    rdfs:comment "The original image's height in pixels." .
 
 talismans-south-park-ontology-explainer:holds a owl:DatatypeProperty ;
     rdfs:domain talismans-south-park-ontology-explainer:Statements ;
@@ -1554,18 +1542,6 @@ talismans-south-park-ontology-explainer:portraitAliasId a owl:DatatypeProperty ;
     rdfs:label "PortraitAliasId" ;
     rdfs:comment "Key: the name in lower case with single spaces." .
 
-talismans-south-park-ontology-explainer:portraitCrop a owl:DatatypeProperty ;
-    rdfs:domain talismans-south-park-ontology-explainer:Things ;
-    rdfs:range xsd:string ;
-    rdfs:label "PortraitCrop" ;
-    rdfs:comment "Order 1. The portrait's crop as an SVG viewBox." .
-
-talismans-south-park-ontology-explainer:portraitHeight a owl:DatatypeProperty ;
-    rdfs:domain talismans-south-park-ontology-explainer:Things ;
-    rdfs:range xsd:integer ;
-    rdfs:label "PortraitHeight" ;
-    rdfs:comment "Order 1. The original image's height in pixels." .
-
 talismans-south-park-ontology-explainer:portraitId a owl:DatatypeProperty ;
     rdfs:domain talismans-south-park-ontology-explainer:Portraits ;
     rdfs:range xsd:string ;
@@ -1589,12 +1565,6 @@ talismans-south-park-ontology-explainer:portraitPage a owl:DatatypeProperty ;
     rdfs:range xsd:string ;
     rdfs:label "PortraitPage" ;
     rdfs:comment "Order 1. The Fandom page credited for the portrait." .
-
-talismans-south-park-ontology-explainer:portraitWidth a owl:DatatypeProperty ;
-    rdfs:domain talismans-south-park-ontology-explainer:Things ;
-    rdfs:range xsd:integer ;
-    rdfs:label "PortraitWidth" ;
-    rdfs:comment "Order 1. The original image's width in pixels." .
 
 talismans-south-park-ontology-explainer:price a owl:DatatypeProperty ;
     rdfs:domain talismans-south-park-ontology-explainer:ERBUserStories ;
@@ -2146,12 +2116,6 @@ talismans-south-park-ontology-explainer:vocabularyLinkId a owl:DatatypeProperty 
     rdfs:range xsd:string ;
     rdfs:label "VocabularyLinkId" ;
     rdfs:comment "Key: term~prefix:name." .
-
-talismans-south-park-ontology-explainer:width a owl:DatatypeProperty ;
-    rdfs:domain talismans-south-park-ontology-explainer:Portraits ;
-    rdfs:range xsd:integer ;
-    rdfs:label "Width" ;
-    rdfs:comment "The original image's width in pixels." .
 
 talismans-south-park-ontology-explainer:wording a owl:DatatypeProperty ;
     rdfs:domain talismans-south-park-ontology-explainer:FiringKinds ;

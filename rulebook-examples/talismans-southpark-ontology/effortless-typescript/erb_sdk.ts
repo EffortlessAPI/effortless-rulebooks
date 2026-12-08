@@ -440,12 +440,6 @@ export interface ThingsRow {
   portrait_page: string | null;
   /** Order 1. The original Fandom image. */
   portrait_image: string | null;
-  /** Order 1. The portrait's crop as an SVG viewBox. */
-  portrait_crop: string | null;
-  /** Order 1. The original image's width in pixels. */
-  portrait_width: number | null;
-  /** Order 1. The original image's height in pixels. */
-  portrait_height: number | null;
   /** Order 1. The thing's name. */
   name: string | null;
   /** Order 1. The key the graph draws this thing under. */
@@ -479,9 +473,6 @@ const thingsFieldTypes: Record<string, FieldType> = {
   portrait_name: "*string",
   portrait_page: "*string",
   portrait_image: "*string",
-  portrait_crop: "*string",
-  portrait_width: "*int",
-  portrait_height: "*int",
   name: "*string",
   node_key: "*string",
   count_of_children: "*int",
@@ -552,12 +543,6 @@ export interface PortraitsRow {
   page: string;
   /** The original Fandom image. */
   image: string;
-  /** The crop as an SVG viewBox: x y width height. */
-  crop: string;
-  /** The original image's width in pixels. */
-  width: number;
-  /** The original image's height in pixels. */
-  height: number;
   /** Position in the credits. */
   sort_order: number;
   /** Order 1. The portrait's name. */
@@ -570,9 +555,6 @@ const portraitsFieldTypes: Record<string, FieldType> = {
   display_name: "string",
   page: "string",
   image: "string",
-  crop: "string",
-  width: "int",
-  height: "int",
   sort_order: "int",
   name: "*string",
 };
@@ -3295,7 +3277,7 @@ export const erbTables: TableSpec[] = [
       { field: "rule_enabled", target: "rules", ret: "is_enabled", key: "rule", match: "rule_id" },],
     aggregations: [] },
   { name: "Things", file: "things", rulebookRows: 10, fields: thingsFieldTypes,
-    columns: { thing_id: "ThingId", label: "Label", kind: "Kind", sort_order: "SortOrder", portrait: "Portrait", sub_class_of: "SubClassOf", portrait_name: "PortraitName", portrait_page: "PortraitPage", portrait_image: "PortraitImage", portrait_crop: "PortraitCrop", portrait_width: "PortraitWidth", portrait_height: "PortraitHeight", name: "Name", node_key: "NodeKey", count_of_children: "CountOfChildren", count_of_grandchildren: "CountOfGrandchildren", count_of_descendants: "CountOfDescendants", count_as_place: "CountAsPlace", count_as_subject: "CountAsSubject", count_as_object: "CountAsObject", is_in_graph: "IsInGraph", node_kind: "NodeKind" },
+    columns: { thing_id: "ThingId", label: "Label", kind: "Kind", sort_order: "SortOrder", portrait: "Portrait", sub_class_of: "SubClassOf", portrait_name: "PortraitName", portrait_page: "PortraitPage", portrait_image: "PortraitImage", name: "Name", node_key: "NodeKey", count_of_children: "CountOfChildren", count_of_grandchildren: "CountOfGrandchildren", count_of_descendants: "CountOfDescendants", count_as_place: "CountAsPlace", count_as_subject: "CountAsSubject", count_as_object: "CountAsObject", is_in_graph: "IsInGraph", node_kind: "NodeKind" },
     stored: ["thing_id", "label", "kind", "sort_order", "portrait", "sub_class_of"],
     compute: (row: any) => computeThings(row as ThingsRow),
     calcs: [
@@ -3306,10 +3288,7 @@ export const erbTables: TableSpec[] = [
     lookups: [
       { field: "portrait_name", target: "portraits", ret: "display_name", key: "portrait", match: "portrait_id" },
       { field: "portrait_page", target: "portraits", ret: "page", key: "portrait", match: "portrait_id" },
-      { field: "portrait_image", target: "portraits", ret: "image", key: "portrait", match: "portrait_id" },
-      { field: "portrait_crop", target: "portraits", ret: "crop", key: "portrait", match: "portrait_id" },
-      { field: "portrait_width", target: "portraits", ret: "width", key: "portrait", match: "portrait_id" },
-      { field: "portrait_height", target: "portraits", ret: "height", key: "portrait", match: "portrait_id" },],
+      { field: "portrait_image", target: "portraits", ret: "image", key: "portrait", match: "portrait_id" },],
     aggregations: [
       { field: "count_of_children", op: "SUM", table: "statements", target: "parent_unit", criteria: [{ range: "subject", kind: "field", field: "thing_id" }] },
       { field: "count_of_grandchildren", op: "SUM", table: "statements", target: "grandparent_unit", criteria: [{ range: "subject", kind: "field", field: "thing_id" }] },
@@ -3318,8 +3297,8 @@ export const erbTables: TableSpec[] = [
       { field: "count_as_subject", op: "SUM", table: "statements", target: "holds_unit", criteria: [{ range: "subject", kind: "field", field: "thing_id" }] },
       { field: "count_as_object", op: "SUM", table: "statements", target: "holds_unit", criteria: [{ range: "object_thing", kind: "field", field: "thing_id" }] },] },
   { name: "Portraits", file: "portraits", rulebookRows: 13, fields: portraitsFieldTypes,
-    columns: { portrait_id: "PortraitId", display_name: "DisplayName", page: "Page", image: "Image", crop: "Crop", width: "Width", height: "Height", sort_order: "SortOrder", name: "Name" },
-    stored: ["portrait_id", "display_name", "page", "image", "crop", "width", "height", "sort_order"],
+    columns: { portrait_id: "PortraitId", display_name: "DisplayName", page: "Page", image: "Image", sort_order: "SortOrder", name: "Name" },
+    stored: ["portrait_id", "display_name", "page", "image", "sort_order"],
     compute: (row: any) => computePortraits(row as PortraitsRow),
     calcs: [
       { field: "name", deps: ["display_name"], run: (tc: any) => calcGuard(tc, portraitsFieldTypes, "name", () => { tc.name = calcPortraitsName(tc as PortraitsRow); }) },],

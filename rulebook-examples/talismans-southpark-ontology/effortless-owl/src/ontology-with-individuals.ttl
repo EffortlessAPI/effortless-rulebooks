@@ -515,12 +515,6 @@ talismans-south-park-ontology-explainer:criterion a owl:DatatypeProperty ;
     rdfs:label "Criterion" ;
     rdfs:comment "The testable statement." .
 
-talismans-south-park-ontology-explainer:crop a owl:DatatypeProperty ;
-    rdfs:domain talismans-south-park-ontology-explainer:Portraits ;
-    rdfs:range xsd:string ;
-    rdfs:label "Crop" ;
-    rdfs:comment "The crop as an SVG viewBox: x y width height." .
-
 talismans-south-park-ontology-explainer:curie a owl:DatatypeProperty ;
     rdfs:domain talismans-south-park-ontology-explainer:VocabularyLinks ;
     rdfs:range xsd:string ;
@@ -965,12 +959,6 @@ talismans-south-park-ontology-explainer:hash a owl:DatatypeProperty ;
     rdfs:range xsd:string ;
     rdfs:label "Hash" ;
     rdfs:comment "SHA-256 of what the version says: every table's fields and stored rows, without the __meta__ rows that only name the version (rulebook-version, version-name). Two versions that say the same have the same hash." .
-
-talismans-south-park-ontology-explainer:height a owl:DatatypeProperty ;
-    rdfs:domain talismans-south-park-ontology-explainer:Portraits ;
-    rdfs:range xsd:integer ;
-    rdfs:label "Height" ;
-    rdfs:comment "The original image's height in pixels." .
 
 talismans-south-park-ontology-explainer:holds a owl:DatatypeProperty ;
     rdfs:domain talismans-south-park-ontology-explainer:Statements ;
@@ -1554,18 +1542,6 @@ talismans-south-park-ontology-explainer:portraitAliasId a owl:DatatypeProperty ;
     rdfs:label "PortraitAliasId" ;
     rdfs:comment "Key: the name in lower case with single spaces." .
 
-talismans-south-park-ontology-explainer:portraitCrop a owl:DatatypeProperty ;
-    rdfs:domain talismans-south-park-ontology-explainer:Things ;
-    rdfs:range xsd:string ;
-    rdfs:label "PortraitCrop" ;
-    rdfs:comment "Order 1. The portrait's crop as an SVG viewBox." .
-
-talismans-south-park-ontology-explainer:portraitHeight a owl:DatatypeProperty ;
-    rdfs:domain talismans-south-park-ontology-explainer:Things ;
-    rdfs:range xsd:integer ;
-    rdfs:label "PortraitHeight" ;
-    rdfs:comment "Order 1. The original image's height in pixels." .
-
 talismans-south-park-ontology-explainer:portraitId a owl:DatatypeProperty ;
     rdfs:domain talismans-south-park-ontology-explainer:Portraits ;
     rdfs:range xsd:string ;
@@ -1589,12 +1565,6 @@ talismans-south-park-ontology-explainer:portraitPage a owl:DatatypeProperty ;
     rdfs:range xsd:string ;
     rdfs:label "PortraitPage" ;
     rdfs:comment "Order 1. The Fandom page credited for the portrait." .
-
-talismans-south-park-ontology-explainer:portraitWidth a owl:DatatypeProperty ;
-    rdfs:domain talismans-south-park-ontology-explainer:Things ;
-    rdfs:range xsd:integer ;
-    rdfs:label "PortraitWidth" ;
-    rdfs:comment "Order 1. The original image's width in pixels." .
 
 talismans-south-park-ontology-explainer:price a owl:DatatypeProperty ;
     rdfs:domain talismans-south-park-ontology-explainer:ERBUserStories ;
@@ -2146,12 +2116,6 @@ talismans-south-park-ontology-explainer:vocabularyLinkId a owl:DatatypeProperty 
     rdfs:range xsd:string ;
     rdfs:label "VocabularyLinkId" ;
     rdfs:comment "Key: term~prefix:name." .
-
-talismans-south-park-ontology-explainer:width a owl:DatatypeProperty ;
-    rdfs:domain talismans-south-park-ontology-explainer:Portraits ;
-    rdfs:range xsd:integer ;
-    rdfs:label "Width" ;
-    rdfs:comment "The original image's width in pixels." .
 
 talismans-south-park-ontology-explainer:wording a owl:DatatypeProperty ;
     rdfs:domain talismans-south-park-ontology-explainer:FiringKinds ;
@@ -12930,9 +12894,6 @@ talismans-south-park-ontology-explainer:Portraits-Marvin a owl:NamedIndividual ,
     talismans-south-park-ontology-explainer:displayName "Marvin Marsh" ;
     talismans-south-park-ontology-explainer:page "https://southpark.fandom.com/wiki/Marvin_Marsh" ;
     talismans-south-park-ontology-explainer:image "https://static.wikia.nocookie.net/southpark/images/d/db/Marsh-family-grandpa-marsh-w-purple-blanket.png/revision/latest" ;
-    talismans-south-park-ontology-explainer:crop "48 -5 280 280" ;
-    talismans-south-park-ontology-explainer:width 375 ;
-    talismans-south-park-ontology-explainer:height 536 ;
     talismans-south-park-ontology-explainer:sortOrder 1 .
 
 talismans-south-park-ontology-explainer:Portraits-Randy a owl:NamedIndividual , talismans-south-park-ontology-explainer:Portraits ;
@@ -12941,9 +12902,6 @@ talismans-south-park-ontology-explainer:Portraits-Randy a owl:NamedIndividual , 
     talismans-south-park-ontology-explainer:displayName "Randy Marsh" ;
     talismans-south-park-ontology-explainer:page "https://southpark.fandom.com/wiki/Randy_Marsh" ;
     talismans-south-park-ontology-explainer:image "https://static.wikia.nocookie.net/southparkfanon/images/d/d6/Randy_Marsh.png/revision/latest" ;
-    talismans-south-park-ontology-explainer:crop "0 -10 428 428" ;
-    talismans-south-park-ontology-explainer:width 428 ;
-    talismans-south-park-ontology-explainer:height 1057 ;
     talismans-south-park-ontology-explainer:sortOrder 2 .
 
 talismans-south-park-ontology-explainer:Portraits-Sharon a owl:NamedIndividual , talismans-south-park-ontology-explainer:Portraits ;
@@ -12952,9 +12910,6 @@ talismans-south-park-ontology-explainer:Portraits-Sharon a owl:NamedIndividual ,
     talismans-south-park-ontology-explainer:displayName "Sharon Marsh" ;
     talismans-south-park-ontology-explainer:page "https://southpark.fandom.com/wiki/Sharon_Marsh" ;
     talismans-south-park-ontology-explainer:image "https://static.wikia.nocookie.net/southpark/images/9/99/Sharon_Marsh.png/revision/latest" ;
-    talismans-south-park-ontology-explainer:crop "20 -10 390 390" ;
-    talismans-south-park-ontology-explainer:width 439 ;
-    talismans-south-park-ontology-explainer:height 1049 ;
     talismans-south-park-ontology-explainer:sortOrder 3 .
 
 talismans-south-park-ontology-explainer:Portraits-Stan a owl:NamedIndividual , talismans-south-park-ontology-explainer:Portraits ;
@@ -12963,9 +12918,6 @@ talismans-south-park-ontology-explainer:Portraits-Stan a owl:NamedIndividual , t
     talismans-south-park-ontology-explainer:displayName "Stan Marsh" ;
     talismans-south-park-ontology-explainer:page "https://southpark.fandom.com/wiki/Stan_Marsh" ;
     talismans-south-park-ontology-explainer:image "https://static.wikia.nocookie.net/southpark/images/c/c6/Stan-marsh-0.png/revision/latest" ;
-    talismans-south-park-ontology-explainer:crop "-35 -10 735 735" ;
-    talismans-south-park-ontology-explainer:width 663 ;
-    talismans-south-park-ontology-explainer:height 1037 ;
     talismans-south-park-ontology-explainer:sortOrder 4 .
 
 talismans-south-park-ontology-explainer:Portraits-Shelly a owl:NamedIndividual , talismans-south-park-ontology-explainer:Portraits ;
@@ -12974,9 +12926,6 @@ talismans-south-park-ontology-explainer:Portraits-Shelly a owl:NamedIndividual ,
     talismans-south-park-ontology-explainer:displayName "Shelley Marsh" ;
     talismans-south-park-ontology-explainer:page "https://southpark.fandom.com/wiki/Shelley_Marsh" ;
     talismans-south-park-ontology-explainer:image "https://static.wikia.nocookie.net/southpark/images/3/3b/Shelly.png/revision/latest" ;
-    talismans-south-park-ontology-explainer:crop "-20 -10 760 760" ;
-    talismans-south-park-ontology-explainer:width 720 ;
-    talismans-south-park-ontology-explainer:height 1064 ;
     talismans-south-park-ontology-explainer:sortOrder 5 .
 
 talismans-south-park-ontology-explainer:Portraits-Kyle a owl:NamedIndividual , talismans-south-park-ontology-explainer:Portraits ;
@@ -12985,9 +12934,6 @@ talismans-south-park-ontology-explainer:Portraits-Kyle a owl:NamedIndividual , t
     talismans-south-park-ontology-explainer:displayName "Kyle Broflovski" ;
     talismans-south-park-ontology-explainer:page "https://southpark.fandom.com/wiki/Kyle_Broflovski" ;
     talismans-south-park-ontology-explainer:image "https://static.wikia.nocookie.net/southpark/images/9/95/Kyle-broflovski.png/revision/latest?cb=20190411033301" ;
-    talismans-south-park-ontology-explainer:crop "-20 -10 790 790" ;
-    talismans-south-park-ontology-explainer:width 753 ;
-    talismans-south-park-ontology-explainer:height 935 ;
     talismans-south-park-ontology-explainer:sortOrder 6 .
 
 talismans-south-park-ontology-explainer:Portraits-SouthParkElementary a owl:NamedIndividual , talismans-south-park-ontology-explainer:Portraits ;
@@ -12996,9 +12942,6 @@ talismans-south-park-ontology-explainer:Portraits-SouthParkElementary a owl:Name
     talismans-south-park-ontology-explainer:displayName "South Park Elementary" ;
     talismans-south-park-ontology-explainer:page "https://southpark.fandom.com/wiki/South_Park_Elementary" ;
     talismans-south-park-ontology-explainer:image "https://static.wikia.nocookie.net/southpark/images/1/12/School_7.png/revision/latest?cb=20180414152359" ;
-    talismans-south-park-ontology-explainer:crop "420 0 1080 1080" ;
-    talismans-south-park-ontology-explainer:width 1920 ;
-    talismans-south-park-ontology-explainer:height 1080 ;
     talismans-south-park-ontology-explainer:sortOrder 7 .
 
 talismans-south-park-ontology-explainer:Kenny a owl:NamedIndividual , talismans-south-park-ontology-explainer:Portraits ;
@@ -13007,9 +12950,6 @@ talismans-south-park-ontology-explainer:Kenny a owl:NamedIndividual , talismans-
     talismans-south-park-ontology-explainer:displayName "Kenny McCormick" ;
     talismans-south-park-ontology-explainer:page "https://southpark.fandom.com/wiki/Kenny_McCormick" ;
     talismans-south-park-ontology-explainer:image "https://static.wikia.nocookie.net/southpark/images/f/f3/Kenny-mccormick.png/revision/latest" ;
-    talismans-south-park-ontology-explainer:crop "10 0 840 840" ;
-    talismans-south-park-ontology-explainer:width 858 ;
-    talismans-south-park-ontology-explainer:height 948 ;
     talismans-south-park-ontology-explainer:sortOrder 8 .
 
 talismans-south-park-ontology-explainer:Butters a owl:NamedIndividual , talismans-south-park-ontology-explainer:Portraits ;
@@ -13018,9 +12958,6 @@ talismans-south-park-ontology-explainer:Butters a owl:NamedIndividual , talisman
     talismans-south-park-ontology-explainer:displayName "Butters Stotch" ;
     talismans-south-park-ontology-explainer:page "https://southpark.fandom.com/wiki/Butters_Stotch" ;
     talismans-south-park-ontology-explainer:image "https://static.wikia.nocookie.net/southpark/images/0/06/ButtersStotch.png/revision/latest" ;
-    talismans-south-park-ontology-explainer:crop "-20 -10 670 670" ;
-    talismans-south-park-ontology-explainer:width 627 ;
-    talismans-south-park-ontology-explainer:height 992 ;
     talismans-south-park-ontology-explainer:sortOrder 9 .
 
 talismans-south-park-ontology-explainer:Ike a owl:NamedIndividual , talismans-south-park-ontology-explainer:Portraits ;
@@ -13029,9 +12966,6 @@ talismans-south-park-ontology-explainer:Ike a owl:NamedIndividual , talismans-so
     talismans-south-park-ontology-explainer:displayName "Ike Broflovski" ;
     talismans-south-park-ontology-explainer:page "https://southpark.fandom.com/wiki/Ike_Broflovski" ;
     talismans-south-park-ontology-explainer:image "https://static.wikia.nocookie.net/southpark/images/b/b7/Ike.png/revision/latest" ;
-    talismans-south-park-ontology-explainer:crop "-10 -10 405 405" ;
-    talismans-south-park-ontology-explainer:width 385 ;
-    talismans-south-park-ontology-explainer:height 480 ;
     talismans-south-park-ontology-explainer:sortOrder 10 .
 
 talismans-south-park-ontology-explainer:Cartman a owl:NamedIndividual , talismans-south-park-ontology-explainer:Portraits ;
@@ -13040,9 +12974,6 @@ talismans-south-park-ontology-explainer:Cartman a owl:NamedIndividual , talisman
     talismans-south-park-ontology-explainer:displayName "Eric Cartman" ;
     talismans-south-park-ontology-explainer:page "https://southpark.fandom.com/wiki/Eric_Cartman" ;
     talismans-south-park-ontology-explainer:image "https://static.wikia.nocookie.net/southpark/images/c/c4/Eric-cartman.png/revision/latest" ;
-    talismans-south-park-ontology-explainer:crop "100 -10 800 800" ;
-    talismans-south-park-ontology-explainer:width 968 ;
-    talismans-south-park-ontology-explainer:height 891 ;
     talismans-south-park-ontology-explainer:sortOrder 11 .
 
 talismans-south-park-ontology-explainer:Sheila a owl:NamedIndividual , talismans-south-park-ontology-explainer:Portraits ;
@@ -13051,9 +12982,6 @@ talismans-south-park-ontology-explainer:Sheila a owl:NamedIndividual , talismans
     talismans-south-park-ontology-explainer:displayName "Sheila Broflovski" ;
     talismans-south-park-ontology-explainer:page "https://southpark.fandom.com/wiki/Sheila_Broflovski" ;
     talismans-south-park-ontology-explainer:image "https://static.wikia.nocookie.net/southparkfanon/images/5/53/SheilaBroflovski.png/revision/latest" ;
-    talismans-south-park-ontology-explainer:crop "50 0 1400 1400" ;
-    talismans-south-park-ontology-explainer:width 1500 ;
-    talismans-south-park-ontology-explainer:height 2427 ;
     talismans-south-park-ontology-explainer:sortOrder 12 .
 
 talismans-south-park-ontology-explainer:Gerald a owl:NamedIndividual , talismans-south-park-ontology-explainer:Portraits ;
@@ -13062,9 +12990,6 @@ talismans-south-park-ontology-explainer:Gerald a owl:NamedIndividual , talismans
     talismans-south-park-ontology-explainer:displayName "Gerald Broflovski" ;
     talismans-south-park-ontology-explainer:page "https://southpark.fandom.com/wiki/Gerald_Broflovski" ;
     talismans-south-park-ontology-explainer:image "https://static.wikia.nocookie.net/southpark/images/3/36/Gerald-broflovski.png/revision/latest" ;
-    talismans-south-park-ontology-explainer:crop "-5 -10 420 420" ;
-    talismans-south-park-ontology-explainer:width 410 ;
-    talismans-south-park-ontology-explainer:height 1038 ;
     talismans-south-park-ontology-explainer:sortOrder 13 .
 
 # === Individuals: Properties ===

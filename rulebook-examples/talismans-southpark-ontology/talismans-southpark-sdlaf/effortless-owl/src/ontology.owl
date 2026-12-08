@@ -472,12 +472,6 @@ south-park-ontology-in-sdlaf:countOfStudentConclusions a owl:DatatypeProperty ;
     rdfs:label "CountOfStudentConclusions" ;
     rdfs:comment "Individuals concluded (not asserted) to be a Student: by the Domain and range rule." .
 
-south-park-ontology-in-sdlaf:crop a owl:DatatypeProperty ;
-    rdfs:domain south-park-ontology-in-sdlaf:Portraits ;
-    rdfs:range xsd:string ;
-    rdfs:label "Crop" ;
-    rdfs:comment "The crop as an SVG viewBox: x y width height." .
-
 south-park-ontology-in-sdlaf:currentBy a owl:DatatypeProperty ;
     rdfs:domain south-park-ontology-in-sdlaf:ERBTables ;
     rdfs:range xsd:string ;
@@ -755,12 +749,6 @@ south-park-ontology-in-sdlaf:hasValue a owl:DatatypeProperty ;
     rdfs:range xsd:string ;
     rdfs:label "HasValue" ;
     rdfs:comment "rulebook-to-ontology column HasValue." .
-
-south-park-ontology-in-sdlaf:height a owl:DatatypeProperty ;
-    rdfs:domain south-park-ontology-in-sdlaf:Portraits ;
-    rdfs:range xsd:integer ;
-    rdfs:label "Height" ;
-    rdfs:comment "The original image's height in pixels." .
 
 south-park-ontology-in-sdlaf:holdingParenthoodCount a owl:DatatypeProperty ;
     rdfs:domain south-park-ontology-in-sdlaf:Ancestries ;
@@ -1386,18 +1374,6 @@ south-park-ontology-in-sdlaf:portrait a owl:ObjectProperty ;
     rdfs:label "Portrait" ;
     rdfs:comment "The individual's picture." .
 
-south-park-ontology-in-sdlaf:portraitCrop a owl:DatatypeProperty ;
-    rdfs:domain south-park-ontology-in-sdlaf:Individuals ;
-    rdfs:range xsd:string ;
-    rdfs:label "PortraitCrop" ;
-    rdfs:comment "The part of the picture to show: x y width height." .
-
-south-park-ontology-in-sdlaf:portraitHeight a owl:DatatypeProperty ;
-    rdfs:domain south-park-ontology-in-sdlaf:Individuals ;
-    rdfs:range xsd:integer ;
-    rdfs:label "PortraitHeight" ;
-    rdfs:comment "The picture's height." .
-
 south-park-ontology-in-sdlaf:portraitId a owl:DatatypeProperty ;
     rdfs:domain south-park-ontology-in-sdlaf:Portraits ;
     rdfs:range xsd:string ;
@@ -1421,12 +1397,6 @@ south-park-ontology-in-sdlaf:portraitPage a owl:DatatypeProperty ;
     rdfs:range xsd:string ;
     rdfs:label "PortraitPage" ;
     rdfs:comment "The page the picture is linked from." .
-
-south-park-ontology-in-sdlaf:portraitWidth a owl:DatatypeProperty ;
-    rdfs:domain south-park-ontology-in-sdlaf:Individuals ;
-    rdfs:range xsd:integer ;
-    rdfs:label "PortraitWidth" ;
-    rdfs:comment "The picture's width." .
 
 south-park-ontology-in-sdlaf:property a owl:DatatypeProperty ;
     rdfs:range xsd:string ;
@@ -1783,12 +1753,6 @@ south-park-ontology-in-sdlaf:wholeHolds a owl:DatatypeProperty ;
     rdfs:range xsd:boolean ;
     rdfs:label "WholeHolds" ;
     rdfs:comment "Whether the ancestry the two make up holds." .
-
-south-park-ontology-in-sdlaf:width a owl:DatatypeProperty ;
-    rdfs:domain south-park-ontology-in-sdlaf:Portraits ;
-    rdfs:range xsd:integer ;
-    rdfs:label "Width" ;
-    rdfs:comment "The original image's width in pixels." .
 
 south-park-ontology-in-sdlaf:wording a owl:DatatypeProperty ;
     rdfs:domain south-park-ontology-in-sdlaf:FactPatterns ;
