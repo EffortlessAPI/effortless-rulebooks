@@ -1656,6 +1656,18 @@ VALUES ('tables-own', 'The town') ON CONFLICT (page_text_id) DO UPDATE SET text 
 INSERT INTO page_texts (page_text_id, text)
 VALUES ('tables-other', 'Behind the page') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('pop-rules', 'Rules on: {rules}') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('pop-rules-none', 'Rules: none on') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('pop-follows', 'What follows: {count}') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('pop-help', 'How to edit the graph') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
 -- ----------------------------------------------------------------------------
 -- ERBTables: The Schema module's row per table, with what each table is in the ontology: the town model says here how rulebook-to-ontology reads it (as her ontology's classes, properties and facts).
 -- ----------------------------------------------------------------------------

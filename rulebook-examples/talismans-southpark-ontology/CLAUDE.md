@@ -357,7 +357,8 @@ previous app. And, the same day: "the new app should be at a different route. Li
   page its left side shows, the form it acts on, the kind of file it has). `GET /api/stops` gives them in order.
   A new stop, another order or another left side is a row, never code.
 - **Every stop is one page**, `/v2/?stop=<StopId>` (`app/public/v2/index.html`, `stops.js`): the header with the line of stops
-  as its first row (`RulebookAdmin.header` with `stops` and `stop`), the stop's own editor in the left frame
+  over its LEFT side (`RulebookAdmin.header` with `stops`, `stop` and `lineEl`: the line picks the editor on the left,
+  and the header over both sides keeps what is the whole town's), the stop's own editor in the left frame
   (`Stops.EditorPath`, a page of `/v1/` or of `/v2/`), the town's graph in the right frame on every stop (`/v1/sdlaf.html?frame=graph`), and under
   them the stop's file buttons and Next. The page decides nothing about the town.
 - **A page inside a stop is the same page, framed** (`?frame=editor`, `?frame=graph`, `?frame=tables`;
@@ -368,7 +369,9 @@ previous app. And, the same day: "the new app should be at a different route. Li
 - **The town's graph beside a stop is where the town is edited by hand** (`sdlaf.js`, `GRAPH`: `?frame=graph`):
   a drag draws the link to be (`rubber`) and nobody is moved; the link menu is a small menu with an x and a bin;
   a pencil on a person opens their card over the graph (`popPerson`: the People tab's own card, so every control of
-  it works there); whoever no link names waits under the picture. **The Postgres stop is the town's whole model**
+  it works there; a tap on the person opens it too); whoever no link names waits under the picture; the rule
+  switches and what follows are pop-ups opened from the bar over the graph, which says which rules are on
+  (`body[data-pop-open]`; never `data-pop` on the body: the buttons carry that). **The Postgres stop is the town's whole model**
   (`TABLES`: `?frame=tables`): one table at a time, and a candidate row is listed only when a fact pattern of its
   table marks it (`tableView`). Both are the town page itself with a mode, never a copy, and neither changes tab 4
   of the previous app; their looks are in `v2/framed.css`, their words in the town's `PageTexts`.

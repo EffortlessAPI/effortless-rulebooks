@@ -20,7 +20,7 @@
   const frames = [$('stop-editor'), $('stop-town')];
   const tell = (message, except) => { for (const f of frames) if (f.contentWindow && f.contentWindow !== except) f.contentWindow.postMessage(message, location.origin); };
   const H = window.RulebookAdmin.header({
-    el: $('app-header'), step: 0, form: stop.Form, stops, stop: stop.StopId,
+    el: $('app-header'), step: 0, form: stop.Form, stops, stop: stop.StopId, lineEl: $('stop-line'),
     onEngine: async (engine) => tell({ type: 'erb-engine', engine }),
     reload: async () => tell({ type: 'erb-look' }),
   });

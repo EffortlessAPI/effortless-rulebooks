@@ -456,6 +456,17 @@
       const cls = p.Property === 'concluded' ? 'concluded' : p.Property === 'contradiction' ? `clash${w[f.name] > 0 ? ' some' : ''}` : '';
       return `<div class="${cls}" title="${esc(f.description)}"><dt>${esc(p.Wording)}</dt><dd>${townCount(f.name, esc(w[f.name]))}</dd></div>`;
     }).join('');
+    // Beside a stop the graph has the room: the rule switches and what follows are pop-ups, opened from a bar that
+    // says how the town stands (which rules are on; the count of conclusions is the tile that opens them).
+    if (GRAPH) {
+      let bar = document.getElementById('graph-bar');
+      if (!bar) { bar = document.createElement('div'); bar.id = 'graph-bar'; bar.className = 'graph-bar'; document.querySelector('.stage-head').after(bar); }
+      const on = kind('switch').filter((p) => w[p.ObjectField] === true);
+      const open = document.body.dataset.popOpen || '';
+      bar.innerHTML = `<button type="button" class="pop-open${on.length ? ' some' : ''}" data-pop="rules" aria-expanded="${open === 'rules'}">${esc(on.length ? T('pop-rules', { rules: on.map((p) => p.Wording).join(', ') }) : T('pop-rules-none'))}</button>` +
+        `<button type="button" class="pop-open" data-pop="follows" aria-expanded="${open === 'follows'}">${esc(T('pop-follows', { count: V.conclusions.length + F.clashes.length }))}</button>` +
+        `<button type="button" class="pop-open quiet" data-pop="help" aria-expanded="${open === 'help'}" title="${esc(T('pop-help'))}" aria-label="${esc(T('pop-help'))}">?</button>`;
+    }
     // A contradiction is an alarm; so is a conclusion the rounds did not reach (a pending pattern's count), never passed over.
     $('alarms').innerHTML = F.clashes.map((c) => `<div class="alarm">${esc(T('contradiction', { sentence: c.sentence }))}</div>`).join('') +
       kind('pending').filter((p) => w[p.ObjectField] > 0).map((p) => `<div class="alarm pending">${townCount(p.ObjectField, esc(T('incomplete-note', { count: w[p.ObjectField], what: p.Wording })))}</div>`).join('');
@@ -999,7 +1010,7 @@
       return onto ? linkMenu(id, onto, e) : null;
     }
     drag = null;
-    if (!wasMoved) return select(id, 'graph');
+    if (!wasMoved) return GRAPH ? popPerson(id) : select(id, 'graph');   // beside a stop a tap opens their card
     // Dropped onto somebody else: link the two (the person goes back to where they stood).
     const [px, py] = svgPoint(e);
     const onto = Object.keys(G.pos).find((other) => other !== id && Math.hypot(G.pos[other][0] - px, G.pos[other][1] - py) <= G.radius[other] + 6);
@@ -1077,6 +1088,19 @@
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { const m = document.getElementById('link-menu'); if (m) m.hidden = true; } });
   // Beside a stop the menu goes when a click lands anywhere else (the click that opens it is on the graph, and
   // comes before the menu is shown).
+  // Beside a stop: one pop-up at a time (the rules, what follows, how to edit), opened from the bar over the graph;
+  // a click outside it or Escape closes it. A rule ticked in it stays open, so several can be set.
+  if (GRAPH) {
+    const pop = (name) => { document.body.dataset.popOpen = name; for (const b of document.querySelectorAll('button[data-pop]')) b.setAttribute('aria-expanded', String(b.dataset.pop === name)); };
+    document.addEventListener('click', (e) => {
+      const opener = e.target.closest('button[data-pop]');
+      const open = document.body.dataset.popOpen || '';
+      if (opener) return pop(open === opener.dataset.pop ? '' : opener.dataset.pop);
+      if (open && !e.target.closest('.rulebox, .follows, .key')) pop('');
+      return null;
+    });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && document.body.dataset.popOpen) pop(''); });
+  }
   if (GRAPH) document.addEventListener('pointerdown', (e) => {
     const m = document.getElementById('link-menu');
     if (m && !m.hidden && !m.contains(e.target)) m.hidden = true;

@@ -236,7 +236,9 @@ window.RulebookAdmin = (function () {
   const PEEK = 'southpark.peek';
   // stops: the page is one of the line of stops (or its settings): row 1 is the line, with `stop` the one shown,
   // in place of the tabs of the previous app, and the picture has no button (the town's graph is on the page).
-  function header({ el, step, form = 'ontology', engine: asked = null, onEngine = async () => {}, reload = async () => {}, quiet = () => false, stops = null, stop = null }) {
+  // lineEl: where the line is drawn when it is not the header's first row. A stop draws it over its left side: the
+  // line picks which editor is on the left, and the town's graph on the right is the same on every stop.
+  function header({ el, step, form = 'ontology', engine: asked = null, onEngine = async () => {}, reload = async () => {}, quiet = () => false, stops = null, stop = null, lineEl = null }) {
     const $ = (id) => document.getElementById(id);
     let texts = {}, engines = [], defaultId = null, engineId = asked || localStorage.getItem('erb.backend'), state = null, shown = '', told = 0, saving = false;
     const from = Number(new URLSearchParams(location.search).get('from'));
@@ -420,7 +422,7 @@ window.RulebookAdmin = (function () {
       const now = rowsMark(s), seen = readSeen();
       for (const n of ALL_TABS) if (!(n in seen) || n === step) seen[n] = now;
       writeSeen(seen);
-      if (stops) line($('steps'), texts, stops, stop);
+      if (stops) line(lineEl || $('steps'), texts, stops, stop);
       else steps($('steps'), texts, step, related, new Set(ALL_TABS.filter((n) => seen[n] !== now)));
       if (before && before !== now) peekRedraw();
       // Inside a stop, the stop's page hears that the rows moved on, and has the pages beside this one look at once.

@@ -40,3 +40,10 @@ body.stops:not(.settings):not(.stop-editor) { height: 100vh; display: grid; grid
 .stop-two section { min-width: 0; display: flex; flex-direction: column; gap: 6px; }
 .stop-two .stop-tabs b { font-family: var(--display); }
 @media (max-width: 700px) { .stop-two { grid-template-columns: 1fr; } }
+
+/* The line of stops sits over the left side of a stop: it picks the editor shown there. The header above both
+   sides keeps what belongs to the whole town (the version, Save, More, the engine). */
+#stop-line { padding: 8px 12px; background: var(--panel); border-bottom: 1px solid var(--line); }
+body.stops .app-header .hdr-row > .steps:empty { display: none; }
+body.stops .app-header .hdr-actions { margin-left: 0; flex-wrap: wrap; }
+body.stops .app-header .hdr-row { justify-content: space-between; }

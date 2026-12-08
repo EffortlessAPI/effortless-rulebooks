@@ -4295,6 +4295,26 @@ south-park-ontology-in-sdlaf:tables-other a south-park-ontology-in-sdlaf:PageTex
     south-park-ontology-in-sdlaf:pageTextId "tables-other" ;
     south-park-ontology-in-sdlaf:text "Behind the page" .
 
+south-park-ontology-in-sdlaf:pop-rules a south-park-ontology-in-sdlaf:PageTexts ;
+    erb:key "pop-rules" ;
+    south-park-ontology-in-sdlaf:pageTextId "pop-rules" ;
+    south-park-ontology-in-sdlaf:text "Rules on: {rules}" .
+
+south-park-ontology-in-sdlaf:pop-rules-none a south-park-ontology-in-sdlaf:PageTexts ;
+    erb:key "pop-rules-none" ;
+    south-park-ontology-in-sdlaf:pageTextId "pop-rules-none" ;
+    south-park-ontology-in-sdlaf:text "Rules: none on" .
+
+south-park-ontology-in-sdlaf:pop-follows a south-park-ontology-in-sdlaf:PageTexts ;
+    erb:key "pop-follows" ;
+    south-park-ontology-in-sdlaf:pageTextId "pop-follows" ;
+    south-park-ontology-in-sdlaf:text "What follows: {count}" .
+
+south-park-ontology-in-sdlaf:pop-help a south-park-ontology-in-sdlaf:PageTexts ;
+    erb:key "pop-help" ;
+    south-park-ontology-in-sdlaf:pageTextId "pop-help" ;
+    south-park-ontology-in-sdlaf:text "How to edit the graph" .
+
 # === Individuals: Parenthoods ===
 
 south-park-ontology-in-sdlaf:Marvin-isParentOf-Randy a south-park-ontology-in-sdlaf:Parenthoods ;

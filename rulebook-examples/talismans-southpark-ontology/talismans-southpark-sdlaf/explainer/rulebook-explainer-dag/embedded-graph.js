@@ -980,7 +980,11 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {"PageTextId": "tables-hidden", "Text": "{count} candidate rows that nothing uses are not shown"},
       {"PageTextId": "tables-filter", "Text": "Only the rows in use"},
       {"PageTextId": "tables-own", "Text": "The town"},
-      {"PageTextId": "tables-other", "Text": "Behind the page"}
+      {"PageTextId": "tables-other", "Text": "Behind the page"},
+      {"PageTextId": "pop-rules", "Text": "Rules on: {rules}"},
+      {"PageTextId": "pop-rules-none", "Text": "Rules: none on"},
+      {"PageTextId": "pop-follows", "Text": "What follows: {count}"},
+      {"PageTextId": "pop-help", "Text": "How to edit the graph"}
     ]
   },
   "ERBTables": {
@@ -6948,4 +6952,4 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "WorldCases": "world case"
     }
   }
-}, stamp: "0d4ebf480764c8df" };
+}, stamp: "07f5d54f54b10bff" };
