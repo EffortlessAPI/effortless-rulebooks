@@ -1,15 +1,74 @@
-# The slice plan: every export is only what the selected facts and axioms use
+# The South Park app: the legacy app, and the change to One Model, Ten Forms
 
-Written 2026-12-07 as a handoff. Nothing in this plan is built yet, except the one item under "Already done".
-Read this with `CLAUDE.md` here and at the repo root: every rule there still holds.
+Two parts of work on one app, from 2026-12-08 (owner). Read this with `CLAUDE.md` here and at the repo root: every rule
+there still holds.
 
-## The design, as agreed: One Model, Ten Forms (unified 2026-12-08)
+- **Part A, the legacy app**: the app exactly as the five-part series "One Town, One Ontology" shows it (her page, the
+  coin and Flip, the four tabs, the More menu). It is finished as that app and stays inside the new one as "the
+  previous app". Done by the session that made the five-part series.
+- **Part B, One Model, Ten Forms**: the same app with a different landing experience (the line of ten stops), and the
+  new ten-part video series about it. Done by a new session.
+
+The two run at once, on one repo. The rules for that are under "Working together", and they are not optional.
+
+## Working together
+
+- **Branches are allowed, main stays a straight line.** Work on `main`, or on a short branch of your own. Rebase onto
+  `origin/main` when you start, and again before every push; land on `main` as a fast-forward (`git pull --rebase`,
+  then `git push origin HEAD:main`). Never a merge commit (root `CLAUDE.md`). Push every stable slice, and at least
+  once a day: a branch that sits is work the other part cannot see.
+- **Commit only your own files, by name.** Never `git add -A`, never `git stash`, never `git checkout --` a file you
+  did not change: the other part's uncommitted work is in the same folder.
+- **Shared files** (the two rulebooks, `app/server.js`, `app/lib/*`, `app/public/admin-shared.js`, `start.sh`,
+  `effortless.json`): pull right before editing, make one small change, test it, commit and push at once.
+- **Who owns what.** Part A: the legacy pages (`app/public/index.html` and `app.js`, `admin.*`, `concepts.*`,
+  `sdlaf.*`, `owl.html`, `versions.*`) and their tests, and the five-part series' films. Part B: the new pages (the
+  line of stops, the shared stop page, the stop editors), the lap's ten versions, the version halves, and the ten-part
+  series. Part B never changes how a legacy page behaves without asking Part A first (a line in this file, or the
+  owner); the legacy pages keep their addresses.
+- **One build at a time on this machine** (every `effortless build` goes through `:4242`): before a build, check that
+  none is running (`pgrep -fl "effortless build"`). **The app on 43210** may be stopped and started by either part
+  (`CLAUDE.md`); say so in this file's Progress when a restart may have cut into the other part's test.
+- **This file**: each part keeps its own section and its own Progress lines; the shared sections below are edited by
+  either, after a pull.
+
+## Part A: the legacy app (the five-part series app)
+
+The app as filmed in "One Town, One Ontology" parts 1 to 5, take 5. Its code is tagged and the tags never move:
+`video/one-town-one-ontology/app-parts-1-4` (3134bc0a), `video/one-town-one-ontology/app-part-5` (aefda9b4) and
+`video/one-town-four-ways/app` (3f6450b0, the 32-minute film) in this repo; `video/one-town-one-ontology/take-5` in
+effortless-videos (the scripts and film directions; `series/26-one-town-five-days/PUBLISHING.md` says how to re-film a
+part). The videos are frozen; the owner uploads them.
+
+What Part A does, in order:
+1. **Keep it working, and reachable from the new landing.** The four tabs, the coin, Flip and the More menu behave as
+   the films show; their pages keep their addresses, so a viewer of the series who opens the app finds what they saw.
+   When Part B's landing ships, the previous app is one click from it.
+2. **Finish step 1 below** (trim both rulebooks): the rounds, six to three, with the town's own rounds and the tests
+   that prove long lines; and one fixed crop for the pictures. Both parts read these rulebooks, so land it in small
+   commits.
+3. **The legacy fixes already named in this file**: the two downloads both labelled "OWL" get different names (step 5);
+   `ontology-to-rulebook` published with the new runtime address (the owner's yes); the unpublished `rulebook-to-xlsx`
+   fix checked and published (the owner's yes).
+4. **The published site** shows the legacy app as the series does until Part B ships (a stage publish is production:
+   the owner's yes each time).
+
+Not Part A's: anything of the line of stops, the versions per stop, the merge on upload, or the ten-part series.
+
+## Part B: One Model, Ten Forms, and the ten-part series
+
+Part B is the design below ("The design, as agreed"), its order of work and open questions, and the ten-part series
+plan after it. The slice mechanism further down (steps 2 to 5: the in-model fields, the minimal OWL, the slices of
+Excel, LinkML and the file, OWL back in) is Part B's first work. Start by reading the page
+https://claude.ai/artifact/FsAiqkvCdci26XRyeMyWYb whole: it has a mock-up of every stop.
+
+### The design, as agreed: One Model, Ten Forms (unified 2026-12-08)
 
 The one statement of what is being built. The page "One Model, Ten Forms"
 (https://claude.ai/artifact/FsAiqkvCdci26XRyeMyWYb) shows it stop by stop, with mock-ups, and says the same things;
 when the two disagree, fix both. Every decision below is the owner's, 2026-12-07 and 2026-12-08. This rewrite of the
-UI starts from this list, and the rest of this file (the slice mechanism, what was measured, the detailed steps) is
-how its first steps are done.
+UI starts from this list, and the shared sections of this file (the slice mechanism, what was measured, the detailed
+steps) are how its first steps are done.
 
 **The app**
 - **The line of ten stops is where the app opens**: 1 Graph (her page), 2 OWL and SHACL, 3 LinkML, 4 Ontology
@@ -68,7 +127,7 @@ tool to call and when. Nothing of this is built yet.
 
 **Order of work** (each step tested and live on its own; the detailed steps 1 to 5 further down are how the first
 ones are done)
-1. Trim both rulebooks and mark the model with `Include` (step 1 below). Partly done: 20 fields removed, `Include` in
+1. Trim both rulebooks and mark the model with `Include` (step 1 below; Part A does it). Partly done: 20 fields removed, `Include` in
    the town; the rounds (6 -> 3) and the fixed portrait crop are open.
 2. A switch on every item, and what is on computed in the rulebook (step 2); the minimal OWL (step 3, partly done).
 3. Coming back as the merge above, for OWL, LinkML and Excel (steps 4 and 5). Start blank is done.
@@ -85,7 +144,58 @@ ones are done)
 - A stated fact whose rule is switched off in the receiving rulebook: kept as stated, or dropped?
 - Stops 6 and 7: two stops (the database, then the editor on it), as the page has it, or one?
 
-## What the owner asked for (his words, 2026-12-07)
+### The ten-part series: One Model, Ten Forms (Part B)
+
+A NEW series, not a continuation of "One Town, One Ontology": the same app with its new landing experience. The
+five-part series stays as it is, the record of the legacy app.
+
+- **Where**: effortless-videos, `series/27-one-model-ten-forms/` (the next free number; the name is the owner's to
+  change, "Ontology Portability" is the campaign's). Each video is an Effortless project of its own, made by the
+  `effortless-video` skill and its rules (the repo's `CLAUDE.md` is binding).
+- **Shape**: taken from the short the owner pointed at, "Small Changes, Different Types of Coffee"
+  (https://www.youtube.com/shorts/y4KNBRnzzMM, by another channel): one base, one small change each time, a different
+  drink each time. Its shape only: none of its footage or music.
+- **Ten vertical shorts, one per stop** (1080 x 1920, 30 to 60 seconds, music and captions, no narration). Each opens
+  on its stop at the stop's own version, makes the one change of the lap at that stop in the stop's editor, lets the
+  town's graph answer beside it, and ends on Next (vN), which is the next short's first frame.
+- **One lap video** (1920 x 1080, 6 to 8 minutes, narrated in the house voice): Start blank, the ten stops one change
+  each, back at the graph with all of them; Compare, then Ask HermiT (the spine of both series). Credits Jessica
+  Talisman's article and explainer, as the five-part series does.
+- **The ending, short 11 or the lap's last minute: SHACL.** Every form came back except one: a shape checks the data,
+  and many different rule sets satisfy the same shapes, so it cannot be turned back into the rule it checks. Show it:
+  one shape, two different rules that both satisfy it. Say it precisely: SHACL's Advanced Features do have rules
+  (`sh:rule`); the point is about shapes.
+
+| Short | Stop | Opens on | The one change (the lap) | The graph then shows | Drink |
+|---|---|---|---|---|---|
+| 1 | Graph | v2 Blank | Marvin is parent of Randy | two people, one link | Espresso |
+| 2 | OWL and SHACL | v3 One fact | two lines of Turtle: child of is the inverse of parent of | Randy is child of Marvin, concluded; HermiT agrees | Doppio |
+| 3 | LinkML | v4 Inverse | Randy is parent of Stan, in the data | Stan is child of Randy | Macchiato |
+| 4 | Ontology editor | v5 Stan | the chain axiom row | Marvin is grandparent of Stan | Piccolo |
+| 5 | Concept editor | v6 Grandparent | the property attends; Stan attends South Park Elementary | Stan is a Student | Cortado |
+| 6 | Postgres database | v7 School | Sharon dragged onto Randy: spouse | Sharon is spouse of Randy | Flat white |
+| 7 | Rulebook editor | v8 Sharon | a row: Randy is parent of Shelly | Shelly is child of Randy; Marvin her grandparent | Cappuccino |
+| 8 | Concept Portal | v9 Shelly | the symmetric rule switched on | Randy is spouse of Sharon | Latte |
+| 9 | Excel | v10 Both ways | two rows: Sharon is parent of Stan and of Shelly | each is child of Sharon | Cafe au lait |
+| 10 | Docs | v11 Mother | nothing: read in Dutch, German, Japanese | back at the graph, everything is there | Iced latte |
+
+(The page's lap table is the source of this one; if the lap changes, both change.)
+
+- **Before filming** (each is a step of Part B's order of work, or the video repo's): the lap as data with its test
+  (step 4), the line of stops and the stop page (step 5) and Next (vN) (step 6) are live; the film tooling in
+  effortless-videos can stage and render a vertical frame (it is 1920 x 1080 only today: extend the existing stage and
+  render, never a second copy of them); a music track the owner is licensed to use; the app commit filmed is pinned
+  and tagged (`video/one-model-ten-forms/app`) as the five-part series' was. The framing check applies to every take.
+- **The owner decides**: the series' name; whether the drinks are named on screen (they are campaign words: in the
+  videos and the post, never in the app); the music; whether the lap is narrated. Nothing is published without his
+  yes.
+- **The coffee post** (on the page) goes out when the line of stops is live, and links short 1.
+
+## Shared ground: the slice mechanism (both parts)
+
+What follows is the slice plan of 2026-12-07, kept whole. Step 1 is Part A's; steps 2 to 5 are Part B's.
+
+### What the owner asked for (his words, 2026-12-07)
 
 - "We have the whole town. Everything stays exactly as it is right now. EXCEPT that if the only thing that we have
   is Marvin is Randy's parent, then everything else should get as small as it can."
@@ -105,7 +215,7 @@ ones are done)
 - Later, not now: the same selection could isolate each user in their own rows ("right now if I change the town,
   everyone sees the new town"). Do not build this without asking; it needs sign-in.
 
-## What was measured (so nobody measures it again)
+### What was measured (so nobody measures it again)
 
 **The town's OWL** (`talismans-southpark-sdlaf/ontology/talismans-southpark-sdlaf-rulebook.ttl`, also the download
 `/api/sdlaf/ontology.ttl`): 881 triples.
@@ -152,7 +262,7 @@ formula DAG; conservative, because a name that appears anywhere counts as read):
 
 That is only 20 fields. The name search cannot find the real bulk, so step 1 needs the stronger tests below.
 
-## The design
+### The design
 
 One mechanism, three parts. The rulebook stays whole; a **slice** is what leaves it.
 
@@ -188,12 +298,12 @@ layout and wording. No self links ("just follow hers").
 header, `isParentOf`, two individuals, one fact. Inverse on: plus `isChildOf` and one `owl:inverseOf`. Nothing about
 Stan, schools, ages, `BigSchool`, portraits, formulas or provenance.
 
-## Steps, in order. Each is committed and tested on its own.
+### Steps, in order. Each is committed and tested on its own.
 
 **The app on 43210 may always be stopped, built, tested and started again** (`CLAUDE.md`, owner 2026-12-07).
 Stop it before a build or a rulebook file change, and start it again with `./start.sh` afterwards.
 
-### 1. Trim both rulebooks
+#### 1. Trim both rulebooks (Part A)
 
 - For every derived field, three questions: does a page, a `FactPatterns` row, a `PageTexts` placeholder, the
   platform mapping (`orchestration/rulebook-to-ontology/runtime/ontology_form.py` reads the ontology's model tables)
@@ -217,7 +327,7 @@ Stop it before a build or a rulebook file change, and start it again with `./sta
   test of what changed, `readme.test.mjs` (the README states counts). Regenerate answer keys
   (`orchestration/regenerate-answer-keys.sh`) since fields went. `tools/publish-namespace.py` if the OWL changed.
 
-### 2. The in-model fields and the two columns
+#### 2. The in-model fields and the two columns (Part B)
 
 - Add the computed fields to both rulebooks (formula traps in the root `CLAUDE.md`: no `ISBLANK`, guard blanks for
   OWL, `COUNTIFS` not `COUNTIF`, open world: TRUE or blank, never FALSE, for anything about the cast).
@@ -227,7 +337,7 @@ Stop it before a build or a rulebook file change, and start it again with `./sta
 - The column list of the tool is the docstring of `domain_ontology.py`: add the new columns there and to the
   README's support table (`tests/test_support_table.py` checks every row of it).
 
-### 3. Minimal OWL from `rulebook-to-ontology`
+#### 3. Minimal OWL from `rulebook-to-ontology` (Part B)
 
 Tool: `/Users/eejai42/development/api.effortlessapi.com/Versioned-Stable-SSoTme-Tools/tools/effortless/rulebook-to-ontology`
 (Python under `workload/python/`; tests are scripts: `python3 tests/test_<name>.py`, all green and under 15 s on
@@ -249,7 +359,7 @@ Tool: `/Users/eejai42/development/api.effortlessapi.com/Versioned-Stable-SSoTme-
   `orchestration/rulebook-to-ontology/runtime/`; the project build writes the town's `ontology/runtime/` and the
   app's `app/platform/` (`testing/app/platform-copies.test.mjs`).
 
-### 4. Excel, LinkML and the rulebook file
+#### 4. Excel, LinkML and the rulebook file (Part B)
 
 `FORMS` in `app/server.js` is the one place each form is handed to a catalog tool: make the slice there, once, as the
 rulebook the tools are handed (`rulebook(engine)`), so `rulebook-to-xlsx` and `rulebook-to-linkml` need no change
@@ -257,7 +367,7 @@ for the export. `take(...)` is where a slice coming back is merged. If a tool mu
 loosen `rulebook-to-linkml`'s "gives the rulebook back byte for byte" for a whole rulebook; a slice is a different,
 declared thing. `rulebook-to-xlsx` had a fix that was not published (see memory): check before relying on it.
 
-### 5. OWL back in on the town's page, Compare, Ask HermiT
+#### 5. OWL back in on the town's page, Compare, Ask HermiT (Part B; the two "OWL" labels are Part A's)
 
 - The town's OWL download has no import, and tabs 1-3 refuse it (see "Already done"). `ontology-to-rulebook` only
   makes a NEW rulebook from Turtle; what is missing is "lay a Turtle file over the rulebook of tables it came from"
@@ -269,7 +379,7 @@ declared thing. `rulebook-to-xlsx` had a fix that was not published (see memory)
 - Compare and Ask HermiT on the slice; say on the page how many facts were compared.
 - The rulebook editor and tabs 2-3 showing only the selected part is the same filter, read from the same fields.
 
-## Already done (2026-12-07)
+### Already done (2026-12-07)
 
 `rulebook-to-ontology`, commit `8cd593db`, pushed, **not published**. An import that refuses the ontology of a
 rulebook of tables now says so in its first line, and no longer lists the tool's own `erb:` declarations as refusals:
@@ -278,7 +388,7 @@ its own import when it declared `erb:closedWorldCharacteristic`. Test: `tests/te
 before, passes after; the other 59 tests of the tool still pass). To reach his app: publish (his yes), root build,
 project build, restart; the published site then needs a stage publish (production: his yes).
 
-## Progress
+### Progress
 
 - 2026-12-07: `rulebook-to-ontology` v2026.12.07.1458 published (the refusal message); the repo's runtime and the
   app's copy carry it.
@@ -317,7 +427,7 @@ project build, restart; the published site then needs a stage publish (productio
   `video/one-town-one-ontology/app-part-5` (aefda9b4), `video/one-town-four-ways/app` (3f6450b0) here, and
   `video/one-town-one-ontology/take-5` in effortless-videos. Never move those tags; the rewrite can change anything.
 
-## Things to know before starting
+### Things to know before starting
 
 - Three commits of another session sat unpushed on this repo's main on 2026-12-07 (Ask HermiT without Docker,
   `9ff74200`, `f3104e40`, `664eed3e`). Look at `git status -sb` first and say what is there.

@@ -568,6 +568,10 @@ store and no rule engine. Its README maps each fact and rule to its field.
   is `header`, a group her page does not draw, so tab 1 keeps her seven buttons. A rule added to `Rules` needs its
   `blank:<rule>` row, or Start blank leaves it on: `node --test testing/app/admin-page.test.mjs` holds that every
   rule is off afterwards. It is the first step of the walk in `SLICE-PLAN.md` ("One model, ten forms").
+- **Two parts of work run on this app at once (owner, 2026-12-08)**: Part A keeps the legacy app (as the five-part
+  series films it), Part B builds One Model, Ten Forms (the line of ten stops) and its ten-part series.
+  `SLICE-PLAN.md` says who owns which files and how both land on `main` ("Working together": rebase, fast-forward,
+  push every stable slice, commit only your own files). Read it before changing a page.
 - **Nothing in the server waits on another process without a time limit.** `layOut`
   (`app/lib/hub.mjs`) runs `scripts/rulebook_layout.py` synchronously inside Make v1 (it ran inside every Save then); on
   2026-11-27 it piped the document to the script's stdin, the pipe stalled twice while the
