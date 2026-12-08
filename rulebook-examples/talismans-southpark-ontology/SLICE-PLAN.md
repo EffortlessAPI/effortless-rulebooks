@@ -33,6 +33,26 @@ The design the owner approved ("it feels like we're ready to actually make this 
   the header as the line of stops and the shared stop page; a version per stop, then the two halves; docs per
   version; the rulebook editor showing only what is on (platform work, last).
 
+## Decisions, 2026-12-08 (owner), on top of the page above
+
+- **The line of stops is the primary experience.** The app opens on it. Today's four tabs, the coin and Flip stay,
+  as the previous app: more ways to edit the same town, reachable but no longer where a visitor lands.
+- **The right-hand column of every stop is the town's graph (today's tab 4 graph)**, with its own behaviour (drag one
+  person onto another, click a link) and controls that switch ways of looking at the data on and off. It is the one
+  element that never changes from stop to stop; the left-hand column is the stop's own editor. So stop 1 shows her
+  graph and her options on the left and the town's graph on the right, and the two mirror each other; every other
+  stop shows that the left side is one more view of exactly that graph.
+- **Ten versions exist from the start, one per stop** (the lap of the page above: Blank, One fact, Inverse, ...). A
+  stop opens on its own version. The stop page's button is **Next (vN)**: it goes to the next stop AND to its
+  version. Clicking another stop's chip does the same for that stop. (Open: does Next apply version N whole, or its
+  rules half only? The lap adds data at some stops, so "whole" is assumed until the owner says otherwise.)
+- **SHACL stays read only.** Reverses the page's decision 3 of 2026-12-08. A SHACL shape is a constraint, not the
+  meaning: many different rule sets satisfy the same shapes, so there is no deterministic SHACL -> rulebook. That
+  is a point the series makes at its end, not a gap to close. (SHACL Advanced Features do have rules, `sh:rule`;
+  the point is about shapes, and the film must say so precisely.)
+- **The campaign** (the page's coffee post, and the new series of ten vertical shorts plus one lap video) is about
+  this line of stops; its words still stay out of the app.
+
 ## What the owner asked for (his words, 2026-12-07)
 
 - "We have the whole town. Everything stays exactly as it is right now. EXCEPT that if the only thing that we have
