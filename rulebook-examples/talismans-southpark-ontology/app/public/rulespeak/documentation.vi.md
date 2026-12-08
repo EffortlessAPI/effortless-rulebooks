@@ -662,6 +662,32 @@ _ƒ đánh dấu cột được tính._
 
 | Thuật ngữ | Mô tả | Ghi chú diễn giải |
 |------|-------------|-------------------|
+| **Stop** | The line of stops, where the app opens: the forms one rulebook is shown in, in walking order. Every stop is the same page: its own editor on the left, the town's graph on the right. | — |
+| Number | Thuộc tính đã được định nghĩa. | _The stop's place in the line, from 1. The line returns to its first stop after its last._ |
+| Label | Thuộc tính đã được định nghĩa. | _The stop's name._ |
+| Chip Label | Thuộc tính đã được định nghĩa. | _The stop's name in the line of stops in the header, where there is little room._ |
+| Shows | Thuộc tính đã được định nghĩa. | _What a reader sees at this stop: the form the rulebook is shown in._ |
+| Adds | Thuộc tính đã được định nghĩa. | _What a reader can add at this stop._ |
+| Editor Path | Thuộc tính đã được định nghĩa. | _The page of this app the stop shows on its left side: the stop's own editor. The town's graph is on the right of every stop._ |
+| Form | Thuộc tính đã được định nghĩa. | _Which form of the rulebook the stop acts on (ontology, concept or sdlaf): the header's engines, tools and files are that form's._ |
+| File Kind | Thuộc tính đã được định nghĩa. | _The kind of file the stop sends out and takes back (owl, linkml or excel); blank for a stop that is edited in place or only read._ |
+| Name | Có cùng giá trị với trường “label” của chính stop đó. | _Order 1. The stop's name._ |
+
+<details open>
+<summary>Dữ liệu mẫu</summary>
+
+| Number | Label | Chip Label | Shows | Adds | Editor Path | Form | File Kind | Name ƒ |
+|---|---|---|---|---|---|---|---|---|
+| 1 | Graph | Graph | Talisman's explainer: the cast, the links between them and what follows. | A fact, by the form or by dragging one person onto another; a rule, by its switch. | /v1/index.html?frame=editor | ontology | — | Graph |
+| 2 | OWL and SHACL | OWL and SHACL | The Turtle an ontologist opens, edited on the page, and the SHACL checks beside it, which are only read. | An axiom or a fact, typed into the text, or into the file in a tool such as Protégé. | /v2/stop-owl.html?frame=editor | ontology | owl | OWL and SHACL |
+| 3 | LinkML | LinkML | The same model as a LinkML schema and its data. | An individual or a fact, in the data file. | /v2/stop-file.html?stop=linkml&frame=editor | concept | linkml | LinkML |
+
+_ƒ đánh dấu cột được tính._
+
+</details>
+
+| Thuật ngữ | Mô tả | Ghi chú diễn giải |
+|------|-------------|-------------------|
 | **Rulebook Version** | The versions of the rulebook after version 1, one row per version. Version 1 is this rulebook file, what the platform builds; every later version is a Save in the app, kept here, in the app's own database, and never in this file. A database the build loads again from this file has none (Dev's versions go with it); a published stage's database keeps its own. The app reads them from the view and writes the base table, and keeps the table out of the town: its rows are no change to save, no engine mirrors them, and Excel and the concept form leave it out. Make v1 writes a version into the rulebook file as the new version 1. | — |
 | Number | Thuộc tính đã được định nghĩa. | _The version's number, 2 or more (version 1 is the rulebook file). A Save whose rows say what a kept version says is that version again and adds no row._ |
 | Version Name | Thuộc tính đã được định nghĩa. | _The name the version was saved under; blank when it was given none._ |
@@ -1104,6 +1130,7 @@ quy tắc ngữ nghĩa bắt nguồn từ bảng Constraints, mỗi quy tắc c�
 - Mỗi page text **phải** có text.
 - Mỗi engine **phải** có label, substrate, description và sort order, đồng thời được ghi nhận rõ là “default” hay không.
 - Mỗi rulebook tool **phải** có label, adds, sort order và form.
+- Mỗi stop **phải** có number, label, chip label, shows, adds, editor path và form.
 
 ## 4 Quy tắc định nghĩa
 
@@ -1272,7 +1299,8 @@ nhưng còn vụng — đó là gợi ý cho một lượt biên tập lại (kh
 | **DR-155 Name** | Trường “name” của mỗi page text có cùng giá trị với trường “page text ID” của chính page text đó. |
 | **DR-156 Name** | Trường “name” của mỗi engine có cùng giá trị với trường “label” của chính engine đó. |
 | **DR-157 Name** | Trường “name” của mỗi rulebook tool có cùng giá trị với trường “label” của chính rulebook tool đó. |
-| **DR-158 Name** | Trường “name” của mỗi rulebook version được tính bằng “v”, tiếp theo là number. |
+| **DR-158 Name** | Trường “name” của mỗi stop có cùng giá trị với trường “label” của chính stop đó. |
+| **DR-159 Name** | Trường “name” của mỗi rulebook version được tính bằng “v”, tiếp theo là number. |
 
 ## 5 Truy vết đến lược đồ
 
@@ -1438,6 +1466,7 @@ cùng một logic mà bộ quy tắc lưu trữ, được viết cho người đ
 | **PageTexts.Name** | công thức | `PageTextId` |
 | **Engines.Name** | công thức | `Label` |
 | **RulebookTools.Name** | công thức | `Label` |
+| **Stops.Name** | công thức | `Label` |
 | **RulebookVersions.Name** | công thức | `Concat("v", Number)` |
 
 ---

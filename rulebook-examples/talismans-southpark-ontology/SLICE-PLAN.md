@@ -17,6 +17,11 @@ The two run at once, on one repo. The rules for that are under "Working together
   `origin/main` when you start, and again before every push; land on `main` as a fast-forward (`git pull --rebase`,
   then `git push origin HEAD:main`). Never a merge commit (root `CLAUDE.md`). Push every stable slice, and at least
   once a day: a branch that sits is work the other part cannot see.
+- **One feature or big step is ONE commit on main** (owner, 2026-12-08: "Squash all of your commits before each
+  merge, and then rebase it so that main is clean"). Both parts work in the one checkout, and one working tree
+  cannot hold two branches, so a part's slice is either never committed until it is whole, or its commits are
+  squashed into one before the push. Never rebase, reset or switch branch while the other part's uncommitted work is
+  in the tree; say in a message to the other session when you build, and when you are done.
 - **Commit only your own files, by name.** Never `git add -A`, never `git stash`, never `git checkout --` a file you
   did not change: the other part's uncommitted work is in the same folder.
 - **Shared files** (the two rulebooks, `app/server.js`, `app/lib/*`, `app/public/admin-shared.js`, `start.sh`,
@@ -433,6 +438,28 @@ project build, restart; the published site then needs a stage publish (productio
   previous app are frozen and their code is tagged: `video/one-town-one-ontology/app-parts-1-4` (3134bc0a),
   `video/one-town-one-ontology/app-part-5` (aefda9b4), `video/one-town-four-ways/app` (3f6450b0) here, and
   `video/one-town-one-ontology/take-5` in effortless-videos. Never move those tags; the rewrite can change anything.
+
+- 2026-12-08, Part B, order of work 5 (first slice, live): **the app opens on the line of stops.** `Stops` is a table
+  of the ontology rulebook (10 rows); `/v2/?stop=<StopId>` is the one page every stop is (its editor in the
+  left frame, the town's graph in the right one on every stop, the file buttons and Next under them). The new app
+  is `/v2/` (`app/public/v2/`) and the previous app is `/v1/` (owner, 2026-12-08: "the new app should be at a
+  different route. Like /v1/ old pages, /v2/ new pages"); the previous app's pages also keep their old addresses,
+  a bare `/` goes to `/v2/`, and Settings in the header of the line leads to `/v1/`. A page inside a
+  stop is the page the app already had, framed (`?frame=`), and a change on one side is on the other at once.
+  `testing/app/stops-page.test.mjs`. What each stop's left side is TODAY, and what it still lacks against the design:
+  1 Graph: her page, whole. 2 OWL and SHACL: the ontology's Turtle edited on the page with Apply the text (today's
+  import: the text is the whole ontology, not yet the merge), the town's SHACL read only; Ask HermiT is in the
+  header. 3 LinkML: the stop's words and its file buttons only; the schema and data as text edited on the page are
+  to build. 4 and 5: the ontology and concept forms, whole. 6 Postgres: the town page without its graph; the tables
+  and views with their SQL are to build. 7 Rulebook editor: the town's generated editor, started by opening the
+  stop. 8 Concept Portal: the school office page stands in (see the open question). 9 Excel: the stop's words and
+  its file buttons; the preview of the workbook is to build. 10 Docs: the town's documentation.
+  Not built: Next (vN) and the lap's versions (Next only goes to the next stop), the size under each chip, a switch
+  on every item, the merge on the way back, and the graph's controls for ways of looking at the data.
+  **A stage publish from main now shows the line of stops, not the previous app**: Part A's "the published site
+  shows the legacy app until Part B ships" holds only while nothing is published, or by publishing a tagged commit.
+- Open, the owner's: **which page is the Concept Portal** (stop 8)? The plan says it exists "on the same Postgres
+  database"; the nearest page in the repo is the school office (`/sdlaf-model/office/`), which stop 8 shows today.
 
 ### Things to know before starting
 

@@ -1609,6 +1609,44 @@ def compute_rulebook_tools_fields(record: dict) -> dict:
     return result
 
 # =============================================================================
+# STOPS
+# The line of stops, where the app opens: the forms one rulebook is shown in, in walking order. Every stop is the same page: its own editor on the left, the town's graph on the right.
+# =============================================================================
+
+# Level 1
+
+def calc_stops_name(label):
+    """
+    Order 1. The stop's name.
+    
+    Formula: ={{Label}}
+    """
+    return label
+
+
+def compute_stops_fields(record: dict) -> dict:
+    """
+    Compute all calculated fields for Stops.
+    
+    The line of stops, where the app opens: the forms one rulebook is shown in, in walking order. Every stop is the same page: its own editor on the left, the town's graph on the right.
+    """
+    result = dict(record)
+
+    # Level 1 calculations
+    try:
+        result['name'] = calc_stops_name(result.get('label'))
+    except Exception as _field_exc:
+        result['name'] = None
+        result.setdefault('_erb_errors', {})['name'] = str(_field_exc)
+
+    # Convert empty strings to None for string fields
+    for key in ['name']:
+        if result.get(key) == '':
+            result[key] = None
+
+    return result
+
+# =============================================================================
 # RULEBOOKVERSIONS
 # The versions of the rulebook after version 1, one row per version. Version 1 is this rulebook file, what the platform builds; every later version is a Save in the app, kept here, in the app's own database, and never in this file. A database the build loads again from this file has none (Dev's versions go with it); a published stage's database keeps its own. The app reads them from the view and writes the base table, and keeps the table out of the town: its rows are no change to save, no engine mirrors them, and Excel and the concept form leave it out. Make v1 writes a version into the rulebook file as the new version 1.
 # =============================================================================
@@ -2029,6 +2067,8 @@ _ERB_COMPUTE_BY_NAME = {
     'engines': compute_engines_fields,
     'RulebookTools': compute_rulebook_tools_fields,
     'rulebook_tools': compute_rulebook_tools_fields,
+    'Stops': compute_stops_fields,
+    'stops': compute_stops_fields,
     'RulebookVersions': compute_rulebook_versions_fields,
     'rulebook_versions': compute_rulebook_versions_fields,
     'ERBTables': compute_erb_tables_fields,
@@ -2080,7 +2120,7 @@ _ERB_COMPUTE_BY_NAME = {
 
 
 # calculated_field_count bounds the runner's passes over the dataset.
-CALCULATED_FIELD_COUNT = 77
+CALCULATED_FIELD_COUNT = 78
 
 # ERB_TABLES is every table, in rulebook order.
 ERB_TABLES = [
@@ -2306,7 +2346,7 @@ ERB_TABLES = [
      'calculated': {'name'},
      'lookups': [],
      'aggregations': []},
-    {'name': 'PageTexts', 'file': 'page_texts', 'rulebook_rows': 333, 'key': 'page_text_id',
+    {'name': 'PageTexts', 'file': 'page_texts', 'rulebook_rows': 352, 'key': 'page_text_id',
      'compute': compute_page_texts_fields,
      'fields': ['page_text_id', 'text', 'name'],
      'datatypes': {'name': 'string'},
@@ -2323,6 +2363,13 @@ ERB_TABLES = [
     {'name': 'RulebookTools', 'file': 'rulebook_tools', 'rulebook_rows': 28, 'key': 'rulebook_tool_id',
      'compute': compute_rulebook_tools_fields,
      'fields': ['rulebook_tool_id', 'label', 'adds', 'href', 'link_text', 'sort_order', 'form', 'name'],
+     'datatypes': {'name': 'string'},
+     'calculated': {'name'},
+     'lookups': [],
+     'aggregations': []},
+    {'name': 'Stops', 'file': 'stops', 'rulebook_rows': 10, 'key': 'stop_id',
+     'compute': compute_stops_fields,
+     'fields': ['stop_id', 'number', 'label', 'chip_label', 'shows', 'adds', 'editor_path', 'form', 'file_kind', 'name'],
      'datatypes': {'name': 'string'},
      'calculated': {'name'},
      'lookups': [],

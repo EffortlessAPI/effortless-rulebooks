@@ -9,7 +9,7 @@ description: 'Jessica Talisman''s South Park Ontology Explainer, as a rulebook: 
 annotations:
   erb:schema: https://example.com/cmcc-schema/v1
   erb:json: '{"_meta": {"erb": {"modules": {"schema": {"enabled": true}, "security": {"identity": "jwt", "enabled": true}, "delivery": {"enabled": true}}}}}'
-  erb:keys: $schema Name Description __meta__ Graphs Rules FiringKinds Things Portraits PortraitAliases Properties PropertyAxioms Statements Firings DisjointChecks Vocabularies VocabularyLinks CompetencyQuestions Scenarios ScenarioFactChanges ScenarioRuleSettings NodeLayouts LayoutSlots PageTexts Engines RulebookTools RulebookVersions ERBTables ERBFields ERBRoles ERBUsers ERBRoleTablePermissions ERBRoleFieldPermissions ERBContextVariables ERBPackages ERBEpics ERBFeatures ERBEffortClasses ERBDeliveryDisciplines ERBBuildPhases ERBUserStories ERBAcceptanceCriteria ERBProposalSections ERBStatusSnapshots ERBStoryDependencies ERBProposalLines ERBDiscountTiers _meta
+  erb:keys: $schema Name Description __meta__ Graphs Rules FiringKinds Things Portraits PortraitAliases Properties PropertyAxioms Statements Firings DisjointChecks Vocabularies VocabularyLinks CompetencyQuestions Scenarios ScenarioFactChanges ScenarioRuleSettings NodeLayouts LayoutSlots PageTexts Engines RulebookTools Stops RulebookVersions ERBTables ERBFields ERBRoles ERBUsers ERBRoleTablePermissions ERBRoleFieldPermissions ERBContextVariables ERBPackages ERBEpics ERBFeatures ERBEffortClasses ERBDeliveryDisciplines ERBBuildPhases ERBUserStories ERBAcceptanceCriteria ERBProposalSections ERBStatusSnapshots ERBStoryDependencies ERBProposalLines ERBDiscountTiers _meta
 prefixes:
   linkml: https://w3id.org/linkml/
   southpark: https://effortlessapi.github.io/effortless-rulebooks/ns/southpark#
@@ -115,6 +115,10 @@ classes:
         inlined_as_list: true
       RulebookTools:
         range: RulebookTools
+        multivalued: true
+        inlined_as_list: true
+      Stops:
+        range: Stops
         multivalued: true
         inlined_as_list: true
       RulebookVersions:
@@ -1882,6 +1886,51 @@ classes:
         required: true
       Name:
         description: Order 1. The tool's name.
+        range: string
+        annotations:
+          erb:fieldType: calculated
+          erb:nullable: false
+          erb:formula: ={{Label}}
+  Stops:
+    description: 'The line of stops, where the app opens: the forms one rulebook is shown in, in walking order. Every stop is the same page: its own editor on the left, the town''s graph on the right.'
+    attributes:
+      StopId:
+        description: Key of the stop; the address of its page names it (/v2/?stop=<StopId>).
+        range: string
+        identifier: true
+      Number:
+        description: The stop's place in the line, from 1. The line returns to its first stop after its last.
+        range: integer
+        required: true
+      Label:
+        description: The stop's name.
+        range: string
+        required: true
+      ChipLabel:
+        description: The stop's name in the line of stops in the header, where there is little room.
+        range: string
+        required: true
+      Shows:
+        description: 'What a reader sees at this stop: the form the rulebook is shown in.'
+        range: string
+        required: true
+      Adds:
+        description: What a reader can add at this stop.
+        range: string
+        required: true
+      EditorPath:
+        description: 'The page of this app the stop shows on its left side: the stop''s own editor. The town''s graph is on the right of every stop.'
+        range: string
+        required: true
+      Form:
+        description: 'Which form of the rulebook the stop acts on (ontology, concept or sdlaf): the header''s engines, tools and files are that form''s.'
+        range: string
+        required: true
+      FileKind:
+        description: The kind of file the stop sends out and takes back (owl, linkml or excel); blank for a stop that is edited in place or only read.
+        range: string
+      Name:
+        description: Order 1. The stop's name.
         range: string
         annotations:
           erb:fieldType: calculated

@@ -1941,7 +1941,7 @@ talismans-south-park-ontology-explainer:ej-effortlessapi.com a talismans-south-p
 
 # === Individuals: Engines ===
 
-talismans-south-park-ontology-explainer:postgres a talismans-south-park-ontology-explainer:Engines ;
+talismans-south-park-ontology-explainer:Engines-postgres a talismans-south-park-ontology-explainer:Engines ;
     erb:key "postgres" ;
     talismans-south-park-ontology-explainer:engineId "postgres" ;
     talismans-south-park-ontology-explainer:label "Postgres views" ;
@@ -10201,6 +10201,101 @@ talismans-south-park-ontology-explainer:bar-blank a talismans-south-park-ontolog
     talismans-south-park-ontology-explainer:pageTextId "bar-blank" ;
     talismans-south-park-ontology-explainer:text "Start blank" .
 
+talismans-south-park-ontology-explainer:line-label a talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "line-label" ;
+    talismans-south-park-ontology-explainer:pageTextId "line-label" ;
+    talismans-south-park-ontology-explainer:text "One model, ten forms:" .
+
+talismans-south-park-ontology-explainer:line-settings a talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "line-settings" ;
+    talismans-south-park-ontology-explainer:pageTextId "line-settings" ;
+    talismans-south-park-ontology-explainer:text "Settings" .
+
+talismans-south-park-ontology-explainer:stop-page-title a talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "stop-page-title" ;
+    talismans-south-park-ontology-explainer:pageTextId "stop-page-title" ;
+    talismans-south-park-ontology-explainer:text "South Park: {stop}" .
+
+talismans-south-park-ontology-explainer:stop-graph-label a talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "stop-graph-label" ;
+    talismans-south-park-ontology-explainer:pageTextId "stop-graph-label" ;
+    talismans-south-park-ontology-explainer:text "The town's graph, always in view" .
+
+talismans-south-park-ontology-explainer:stop-adds a talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "stop-adds" ;
+    talismans-south-park-ontology-explainer:pageTextId "stop-adds" ;
+    talismans-south-park-ontology-explainer:text "What you can add here: {adds}" .
+
+talismans-south-park-ontology-explainer:stop-next a talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "stop-next" ;
+    talismans-south-park-ontology-explainer:pageTextId "stop-next" ;
+    talismans-south-park-ontology-explainer:text "Next: {stop}" .
+
+talismans-south-park-ontology-explainer:stop-next-first a talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "stop-next-first" ;
+    talismans-south-park-ontology-explainer:pageTextId "stop-next-first" ;
+    talismans-south-park-ontology-explainer:text "Back to the {stop}" .
+
+talismans-south-park-ontology-explainer:stop-file-hint a talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "stop-file-hint" ;
+    talismans-south-park-ontology-explainer:pageTextId "stop-file-hint" ;
+    talismans-south-park-ontology-explainer:text "Download the file with the buttons under this stop, change it in a tool of your own and upload it again: the graph beside this page follows." .
+
+talismans-south-park-ontology-explainer:stop-owl-tab-owl a talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "stop-owl-tab-owl" ;
+    talismans-south-park-ontology-explainer:pageTextId "stop-owl-tab-owl" ;
+    talismans-south-park-ontology-explainer:text "OWL" .
+
+talismans-south-park-ontology-explainer:stop-owl-tab-shacl a talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "stop-owl-tab-shacl" ;
+    talismans-south-park-ontology-explainer:pageTextId "stop-owl-tab-shacl" ;
+    talismans-south-park-ontology-explainer:text "SHACL (read only)" .
+
+talismans-south-park-ontology-explainer:stop-owl-lines a talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "stop-owl-lines" ;
+    talismans-south-park-ontology-explainer:pageTextId "stop-owl-lines" ;
+    talismans-south-park-ontology-explainer:text "{count} lines" .
+
+talismans-south-park-ontology-explainer:stop-owl-apply a talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "stop-owl-apply" ;
+    talismans-south-park-ontology-explainer:pageTextId "stop-owl-apply" ;
+    talismans-south-park-ontology-explainer:text "Apply the text" .
+
+talismans-south-park-ontology-explainer:stop-owl-undo a talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "stop-owl-undo" ;
+    talismans-south-park-ontology-explainer:pageTextId "stop-owl-undo" ;
+    talismans-south-park-ontology-explainer:text "Undo my edits" .
+
+talismans-south-park-ontology-explainer:stop-owl-apply-hint a talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "stop-owl-apply-hint" ;
+    talismans-south-park-ontology-explainer:pageTextId "stop-owl-apply-hint" ;
+    talismans-south-park-ontology-explainer:text "The text is taken the way an uploaded file is: it is the whole ontology, and it arrives as unsaved changes. A line that cannot be read is named, and nothing is taken until it is fixed." .
+
+talismans-south-park-ontology-explainer:stop-owl-shacl-hint a talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "stop-owl-shacl-hint" ;
+    talismans-south-park-ontology-explainer:pageTextId "stop-owl-shacl-hint" ;
+    talismans-south-park-ontology-explainer:text "The checks the build writes from the town's model. A shape checks the data in hand; it cannot say what follows, so it is only read." .
+
+talismans-south-park-ontology-explainer:settings-title a talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "settings-title" ;
+    talismans-south-park-ontology-explainer:pageTextId "settings-title" ;
+    talismans-south-park-ontology-explainer:text "Settings" .
+
+talismans-south-park-ontology-explainer:settings-previous-title a talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "settings-previous-title" ;
+    talismans-south-park-ontology-explainer:pageTextId "settings-previous-title" ;
+    talismans-south-park-ontology-explainer:text "The previous app" .
+
+talismans-south-park-ontology-explainer:settings-previous-text a talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "settings-previous-text" ;
+    talismans-south-park-ontology-explainer:pageTextId "settings-previous-text" ;
+    talismans-south-park-ontology-explainer:text "Before the line of stops this app was four tabs: Talisman's explainer and the town as two sides of one coin, with the concept form, the ontology form and OWL and SHACL down the line. The five-part series One Town, One Ontology shows it. It is still here, on the same town: a change made there is on every stop." .
+
+talismans-south-park-ontology-explainer:settings-previous-link a talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "settings-previous-link" ;
+    talismans-south-park-ontology-explainer:pageTextId "settings-previous-link" ;
+    talismans-south-park-ontology-explainer:text "Open the previous app" .
+
 talismans-south-park-ontology-explainer:bar-blank-hint a talismans-south-park-ontology-explainer:PageTexts ;
     erb:key "bar-blank-hint" ;
     talismans-south-park-ontology-explainer:pageTextId "bar-blank-hint" ;
@@ -10735,7 +10830,7 @@ talismans-south-park-ontology-explainer:RulebookTools-explainer a talismans-sout
     talismans-south-park-ontology-explainer:sortOrder 3 ;
     talismans-south-park-ontology-explainer:form "ontology" .
 
-talismans-south-park-ontology-explainer:docs a talismans-south-park-ontology-explainer:RulebookTools ;
+talismans-south-park-ontology-explainer:RulebookTools-docs a talismans-south-park-ontology-explainer:RulebookTools ;
     erb:key "docs" ;
     talismans-south-park-ontology-explainer:rulebookToolId "docs" ;
     talismans-south-park-ontology-explainer:label "Documentation in 16 languages" ;
@@ -10755,7 +10850,7 @@ talismans-south-park-ontology-explainer:RulebookTools-admin a talismans-south-pa
     talismans-south-park-ontology-explainer:sortOrder 5 ;
     talismans-south-park-ontology-explainer:form "ontology" .
 
-talismans-south-park-ontology-explainer:concepts a talismans-south-park-ontology-explainer:RulebookTools ;
+talismans-south-park-ontology-explainer:RulebookTools-concepts a talismans-south-park-ontology-explainer:RulebookTools ;
     erb:key "concepts" ;
     talismans-south-park-ontology-explainer:rulebookToolId "concepts" ;
     talismans-south-park-ontology-explainer:label "The concept form" ;
@@ -10781,7 +10876,7 @@ talismans-south-park-ontology-explainer:RulebookTools-owl a talismans-south-park
     talismans-south-park-ontology-explainer:sortOrder 8 ;
     talismans-south-park-ontology-explainer:form "ontology" .
 
-talismans-south-park-ontology-explainer:linkml a talismans-south-park-ontology-explainer:RulebookTools ;
+talismans-south-park-ontology-explainer:RulebookTools-linkml a talismans-south-park-ontology-explainer:RulebookTools ;
     erb:key "linkml" ;
     talismans-south-park-ontology-explainer:rulebookToolId "linkml" ;
     talismans-south-park-ontology-explainer:label "LinkML, both ways" ;
@@ -10799,7 +10894,7 @@ talismans-south-park-ontology-explainer:editor a talismans-south-park-ontology-e
     talismans-south-park-ontology-explainer:sortOrder 10 ;
     talismans-south-park-ontology-explainer:form "ontology" .
 
-talismans-south-park-ontology-explainer:rulebook a talismans-south-park-ontology-explainer:RulebookTools ;
+talismans-south-park-ontology-explainer:RulebookTools-rulebook a talismans-south-park-ontology-explainer:RulebookTools ;
     erb:key "rulebook" ;
     talismans-south-park-ontology-explainer:rulebookToolId "rulebook" ;
     talismans-south-park-ontology-explainer:label "The rulebook" ;
@@ -15845,6 +15940,121 @@ talismans-south-park-ontology-explainer:SouthParkElementary-isA-Student a talism
     talismans-south-park-ontology-explainer:isStated false ;
     talismans-south-park-ontology-explainer:activationSeq 0 ;
     talismans-south-park-ontology-explainer:sortOrder 100318 .
+
+# === Individuals: Stops ===
+
+talismans-south-park-ontology-explainer:graph a talismans-south-park-ontology-explainer:Stops ;
+    erb:key "graph" ;
+    talismans-south-park-ontology-explainer:stopId "graph" ;
+    talismans-south-park-ontology-explainer:number 1 ;
+    talismans-south-park-ontology-explainer:label "Graph" ;
+    talismans-south-park-ontology-explainer:chipLabel "Graph" ;
+    talismans-south-park-ontology-explainer:shows "Talisman's explainer: the cast, the links between them and what follows." ;
+    talismans-south-park-ontology-explainer:adds "A fact, by the form or by dragging one person onto another; a rule, by its switch." ;
+    talismans-south-park-ontology-explainer:editorPath "/v1/index.html?frame=editor" ;
+    talismans-south-park-ontology-explainer:form "ontology" .
+
+talismans-south-park-ontology-explainer:Stops-owl a talismans-south-park-ontology-explainer:Stops ;
+    erb:key "owl" ;
+    talismans-south-park-ontology-explainer:stopId "owl" ;
+    talismans-south-park-ontology-explainer:number 2 ;
+    talismans-south-park-ontology-explainer:label "OWL and SHACL" ;
+    talismans-south-park-ontology-explainer:chipLabel "OWL and SHACL" ;
+    talismans-south-park-ontology-explainer:shows "The Turtle an ontologist opens, edited on the page, and the SHACL checks beside it, which are only read." ;
+    talismans-south-park-ontology-explainer:adds "An axiom or a fact, typed into the text, or into the file in a tool such as Protégé." ;
+    talismans-south-park-ontology-explainer:editorPath "/v2/stop-owl.html?frame=editor" ;
+    talismans-south-park-ontology-explainer:form "ontology" ;
+    talismans-south-park-ontology-explainer:fileKind "owl" .
+
+talismans-south-park-ontology-explainer:Stops-linkml a talismans-south-park-ontology-explainer:Stops ;
+    erb:key "linkml" ;
+    talismans-south-park-ontology-explainer:stopId "linkml" ;
+    talismans-south-park-ontology-explainer:number 3 ;
+    talismans-south-park-ontology-explainer:label "LinkML" ;
+    talismans-south-park-ontology-explainer:chipLabel "LinkML" ;
+    talismans-south-park-ontology-explainer:shows "The same model as a LinkML schema and its data." ;
+    talismans-south-park-ontology-explainer:adds "An individual or a fact, in the data file." ;
+    talismans-south-park-ontology-explainer:editorPath "/v2/stop-file.html?stop=linkml&frame=editor" ;
+    talismans-south-park-ontology-explainer:form "concept" ;
+    talismans-south-park-ontology-explainer:fileKind "linkml" .
+
+talismans-south-park-ontology-explainer:ontology a talismans-south-park-ontology-explainer:Stops ;
+    erb:key "ontology" ;
+    talismans-south-park-ontology-explainer:stopId "ontology" ;
+    talismans-south-park-ontology-explainer:number 4 ;
+    talismans-south-park-ontology-explainer:label "Ontology editor" ;
+    talismans-south-park-ontology-explainer:chipLabel "Ontology" ;
+    talismans-south-park-ontology-explainer:shows "The OWL as tables: things, properties, statements, axioms and rules." ;
+    talismans-south-park-ontology-explainer:adds "A property, an axiom or a statement." ;
+    talismans-south-park-ontology-explainer:editorPath "/v1/admin.html?frame=editor" ;
+    talismans-south-park-ontology-explainer:form "ontology" .
+
+talismans-south-park-ontology-explainer:Stops-concepts a talismans-south-park-ontology-explainer:Stops ;
+    erb:key "concepts" ;
+    talismans-south-park-ontology-explainer:stopId "concepts" ;
+    talismans-south-park-ontology-explainer:number 5 ;
+    talismans-south-park-ontology-explainer:label "Concept editor" ;
+    talismans-south-park-ontology-explainer:chipLabel "Concepts" ;
+    talismans-south-park-ontology-explainer:shows "A table per class and per property, as a domain expert would lay it out." ;
+    talismans-south-park-ontology-explainer:adds "A class, a property or a row." ;
+    talismans-south-park-ontology-explainer:editorPath "/v1/concepts.html?frame=editor" ;
+    talismans-south-park-ontology-explainer:form "concept" .
+
+talismans-south-park-ontology-explainer:Stops-postgres a talismans-south-park-ontology-explainer:Stops ;
+    erb:key "postgres" ;
+    talismans-south-park-ontology-explainer:stopId "postgres" ;
+    talismans-south-park-ontology-explainer:number 6 ;
+    talismans-south-park-ontology-explainer:label "Postgres database" ;
+    talismans-south-park-ontology-explainer:chipLabel "Postgres" ;
+    talismans-south-park-ontology-explainer:shows "The town as the tables of the database generated from the rulebook, where a fact is a row and a rule is a column." ;
+    talismans-south-park-ontology-explainer:adds "A row: a person, or a link between two people." ;
+    talismans-south-park-ontology-explainer:editorPath "/v1/sdlaf.html?frame=tables" ;
+    talismans-south-park-ontology-explainer:form "sdlaf" .
+
+talismans-south-park-ontology-explainer:Stops-rulebook a talismans-south-park-ontology-explainer:Stops ;
+    erb:key "rulebook" ;
+    talismans-south-park-ontology-explainer:stopId "rulebook" ;
+    talismans-south-park-ontology-explainer:number 7 ;
+    talismans-south-park-ontology-explainer:label "Rulebook editor" ;
+    talismans-south-park-ontology-explainer:chipLabel "Rulebook" ;
+    talismans-south-park-ontology-explainer:shows "The general-purpose editor every Effortless rulebook gets, on the town's rulebook: a tool that knows nothing about the town edits it." ;
+    talismans-south-park-ontology-explainer:adds "A row, a field or a formula; its own Save brings it back." ;
+    talismans-south-park-ontology-explainer:editorPath "/v1/editor.html?form=sdlaf&frame=editor" ;
+    talismans-south-park-ontology-explainer:form "sdlaf" .
+
+talismans-south-park-ontology-explainer:portal a talismans-south-park-ontology-explainer:Stops ;
+    erb:key "portal" ;
+    talismans-south-park-ontology-explainer:stopId "portal" ;
+    talismans-south-park-ontology-explainer:number 8 ;
+    talismans-south-park-ontology-explainer:label "Concept Portal" ;
+    talismans-south-park-ontology-explainer:chipLabel "Concept Portal" ;
+    talismans-south-park-ontology-explainer:shows "A page made for this town, on the same model: screens named for what people do, not for tables." ;
+    talismans-south-park-ontology-explainer:adds "Whatever its screens allow." ;
+    talismans-south-park-ontology-explainer:editorPath "/sdlaf-model/office/" ;
+    talismans-south-park-ontology-explainer:form "sdlaf" .
+
+talismans-south-park-ontology-explainer:excel a talismans-south-park-ontology-explainer:Stops ;
+    erb:key "excel" ;
+    talismans-south-park-ontology-explainer:stopId "excel" ;
+    talismans-south-park-ontology-explainer:number 9 ;
+    talismans-south-park-ontology-explainer:label "Excel" ;
+    talismans-south-park-ontology-explainer:chipLabel "Excel" ;
+    talismans-south-park-ontology-explainer:shows "The workbook: a sheet per table, and every rule a live formula." ;
+    talismans-south-park-ontology-explainer:adds "A row or a cell, in Excel." ;
+    talismans-south-park-ontology-explainer:editorPath "/v2/stop-file.html?stop=excel&frame=editor" ;
+    talismans-south-park-ontology-explainer:form "sdlaf" ;
+    talismans-south-park-ontology-explainer:fileKind "excel" .
+
+talismans-south-park-ontology-explainer:Stops-docs a talismans-south-park-ontology-explainer:Stops ;
+    erb:key "docs" ;
+    talismans-south-park-ontology-explainer:stopId "docs" ;
+    talismans-south-park-ontology-explainer:number 10 ;
+    talismans-south-park-ontology-explainer:label "Docs" ;
+    talismans-south-park-ontology-explainer:chipLabel "Docs" ;
+    talismans-south-park-ontology-explainer:shows "The rules in plain language, in 16 languages." ;
+    talismans-south-park-ontology-explainer:adds "Nothing: this stop is only read." ;
+    talismans-south-park-ontology-explainer:editorPath "/sdlaf-model/rulespeak/rulespeak.html" ;
+    talismans-south-park-ontology-explainer:form "sdlaf" .
 
 # === Individuals: Things ===
 

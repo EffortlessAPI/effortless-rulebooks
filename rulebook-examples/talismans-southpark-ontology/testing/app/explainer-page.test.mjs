@@ -48,7 +48,7 @@ test('Tab 1 is one page: her explainer, with the header, on the engine picked th
 // (2026-12-01: two rules her page does not have, Subproperty and Transitive, and the ancestor they conclude.)
 test('Tab 1 lists the two added rules apart from her five, and marks what they conclude', async () => {
   const app = await startApp({ engine: 'typescript', port: PORT, env });
-  const page = await openPage(`http://127.0.0.1:${PORT}/`);
+  const page = await openPage(`http://127.0.0.1:${PORT}/index.html`);
   try {
     await page.until(`document.querySelectorAll('#rules input[data-rule]').length`, 'her rules');
     assert.equal(await page.run(`document.querySelectorAll('#rules input[data-rule]').length`), 5, 'her five rules, and no other, in her list');
@@ -83,7 +83,7 @@ test('Tab 1 lists the two added rules apart from her five, and marks what they c
 // The header's Ask HermiT, and the OWL file in and out, on tab 1 as on the editors.
 test('The header asks HermiT and offers the ontology as OWL', async () => {
   const app = await startApp({ engine: 'typescript', port: PORT, env });
-  const page = await openPage(`http://127.0.0.1:${PORT}/`, { timeoutMs: 120000 });
+  const page = await openPage(`http://127.0.0.1:${PORT}/index.html`, { timeoutMs: 120000 });
   try {
     await page.until(`document.getElementById('ask-reasoner') && document.getElementById('ask-reasoner').textContent && document.querySelector('#rules input[data-rule="inverse"]')`, 'the Ask HermiT button, and her rules');
     assert.equal(await page.run(`document.getElementById('ask-reasoner').textContent`), 'Ask HermiT');
@@ -105,7 +105,7 @@ test('The header asks HermiT and offers the ontology as OWL', async () => {
 // not highlighted in the graph." Picking someone in the graph dims, in the list of facts, every fact the graph dims.
 test('Tab 1: picking someone in the graph dims the facts about everyone else, in the list too', async () => {
   const app = await startApp({ engine: 'typescript', port: PORT, env });
-  const page = await openPage(`http://127.0.0.1:${PORT}/`);
+  const page = await openPage(`http://127.0.0.1:${PORT}/index.html`);
   const dimmed = `[...document.querySelectorAll('#facts input[data-fact]')].filter((b) => b.closest('li').classList.contains('dim')).map((b) => b.dataset.fact).sort()`;
   const pick = (who) => page.run(`document.querySelector('#graph [data-node="${who}"]').dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true }))`);
   try {
@@ -133,7 +133,7 @@ test('Tab 1: picking someone in the graph dims the facts about everyone else, in
 // at its own point along the pair, so no two labels of one pair overlap, whichever way the pair runs.
 test('Tab 1: the words on two links between the same two people never sit on each other', async () => {
   const app = await startApp({ engine: 'typescript', port: PORT, env });
-  const page = await openPage(`http://127.0.0.1:${PORT}/`);
+  const page = await openPage(`http://127.0.0.1:${PORT}/index.html`);
   try {
     for (const rule of ['inverse', 'symmetric', 'chain', 'domain']) await app.api('POST', `/api/rules/${rule}/switch`, { on: true });
     // a family drawn as a tree: each parent straight above the child (the layout the teaser film used)

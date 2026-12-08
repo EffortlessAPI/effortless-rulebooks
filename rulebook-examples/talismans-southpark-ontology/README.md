@@ -34,6 +34,24 @@ python3 ../../scripts/erb_project.py talismans-southpark-ontology --reset-db   #
 ./start.sh --editor                                                            # optional: the rulebook editor, http://localhost:43612 (the admin's link starts it too)
 ```
 
+## The line of stops: one model, ten forms
+
+The app opens on a line of ten stops, each a form the one rulebook is shown in: 1 Graph (her page), 2 OWL and
+SHACL, 3 LinkML, 4 Ontology editor, 5 Concept editor, 6 Postgres database, 7 Rulebook editor, 8 Concept Portal,
+9 Excel, 10 Docs, and back to the Graph. Every stop is the same page: the stop's own editor on the left and, on the
+right of every stop, the town's graph, so each editor shows itself to be one more view of exactly that graph. A
+change made on either side is on the other. The stops are rows of the rulebook's `Stops` table.
+
+This is being built stop by stop ([SLICE-PLAN.md](SLICE-PLAN.md) is the design and says what is done). Today the
+line, the shared page and the graph beside every stop are there; on the OWL stop the Turtle is edited on the page
+(Apply the text) and the SHACL is only read; the LinkML and Excel stops send their file out and take it back with
+the buttons under them; the other stops show the page the app already had for that form.
+
+The app described in the rest of this file, the four tabs with her page and the town as two sides of one coin, is
+the previous app. It is still here, on the same town, one click from Settings in the header. The line of stops is
+under `/v2/` and the previous app under `/v1/` (its pages also keep the addresses they always had, such as
+`/index.html` for her page); the bare address goes to `/v2/`.
+
 ## Two sides of one coin, and the forms down the line
 
 Talisman's explainer and the town are two sides of one coin: the same town, seen from either side. **Flip**
@@ -616,8 +634,9 @@ the cube of the cast, once for the property chain and once for each transitive p
 | `DisjointChecks` | 42 | Every pair the disjoint rule watches |
 | `Scenarios`, `ScenarioFactChanges`, `ScenarioRuleSettings` | 8, 6, 24 | Her seven buttons, and the header's Start blank |
 | `NodeLayouts`, `LayoutSlots` | 28, 8 | Where the graph draws each node |
-| `PageTexts` | about 320 | Every string on the page and in the admin |
+| `PageTexts` | about 350 | Every string on the page and in the admin |
 | `Engines`, `RulebookTools` | 3, 28 | The engine switcher and each form's tools |
+| `Stops` | 10 | The line of stops the app opens on: each form the rulebook is shown in, the page its left side shows and the file it has |
 
 The seed data is her page's starting state: the ten teaching facts on, every rule off. A
 value the page keeps one of per person (grade, role) is current when it was switched on

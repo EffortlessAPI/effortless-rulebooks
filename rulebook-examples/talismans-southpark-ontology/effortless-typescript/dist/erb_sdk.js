@@ -1113,6 +1113,34 @@ export function computeRulebookTools(tc) {
 export function loadRulebookToolsRows(file) {
     return loadRows(file, { fields: rulebookToolsFieldTypes });
 }
+const stopsFieldTypes = {
+    stop_id: "string",
+    number: "int",
+    label: "string",
+    chip_label: "string",
+    shows: "string",
+    adds: "string",
+    editor_path: "string",
+    form: "string",
+    file_kind: "*string",
+    name: "*string",
+};
+/** Computes the Name calculated field.
+ *  Order 1. The stop's name.
+ *  Formula: ={{Label}} */
+export function calcStopsName(tc) {
+    return toStringPtr(vStrPlain(tc.label));
+}
+/** Computes every calculated field of the row in dependency order. */
+export function computeStops(tc) {
+    // Level 1
+    calcGuard(tc, stopsFieldTypes, "name", () => { tc.name = calcStopsName(tc); });
+    return tc;
+}
+/** Reads Stops rows from a JSON array file. */
+export function loadStopsRows(file) {
+    return loadRows(file, { fields: stopsFieldTypes });
+}
 const rulebookVersionsFieldTypes = {
     rulebook_version_id: "string",
     number: "*int",
@@ -1496,7 +1524,7 @@ export function loadERBDiscountTiersRows(file) {
     return loadRows(file, { fields: eRBDiscountTiersFieldTypes });
 }
 /** Bounds the runner's passes over the dataset. */
-export const calculatedFieldCount = 77;
+export const calculatedFieldCount = 78;
 /** Every table, in rulebook order. */
 export const erbTables = [
     { name: "__meta__", file: "__meta__", rulebookRows: 11, fields: __meta__FieldTypes,
@@ -1823,7 +1851,7 @@ export const erbTables = [
         ],
         lookups: [],
         aggregations: [] },
-    { name: "PageTexts", file: "page_texts", rulebookRows: 333, fields: pageTextsFieldTypes,
+    { name: "PageTexts", file: "page_texts", rulebookRows: 352, fields: pageTextsFieldTypes,
         columns: { page_text_id: "PageTextId", text: "Text", name: "Name" },
         stored: ["page_text_id", "text"],
         compute: (row) => computePageTexts(row),
@@ -1847,6 +1875,15 @@ export const erbTables = [
         compute: (row) => computeRulebookTools(row),
         calcs: [
             { field: "name", deps: ["label"], run: (tc) => calcGuard(tc, rulebookToolsFieldTypes, "name", () => { tc.name = calcRulebookToolsName(tc); }) },
+        ],
+        lookups: [],
+        aggregations: [] },
+    { name: "Stops", file: "stops", rulebookRows: 10, fields: stopsFieldTypes,
+        columns: { stop_id: "StopId", number: "Number", label: "Label", chip_label: "ChipLabel", shows: "Shows", adds: "Adds", editor_path: "EditorPath", form: "Form", file_kind: "FileKind", name: "Name" },
+        stored: ["stop_id", "number", "label", "chip_label", "shows", "adds", "editor_path", "form", "file_kind"],
+        compute: (row) => computeStops(row),
+        calcs: [
+            { field: "name", deps: ["label"], run: (tc) => calcGuard(tc, stopsFieldTypes, "name", () => { tc.name = calcStopsName(tc); }) },
         ],
         lookups: [],
         aggregations: [] },

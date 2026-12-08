@@ -457,6 +457,22 @@
         "Name": "https://example.org/talismans-south-park-ontology-explainer#name"
       }
     },
+    "Stops": {
+      "class": "https://example.org/talismans-south-park-ontology-explainer#Stops",
+      "keyField": "StopId",
+      "fields": {
+        "StopId": "https://example.org/talismans-south-park-ontology-explainer#stopId",
+        "Number": "https://example.org/talismans-south-park-ontology-explainer#number",
+        "Label": "https://example.org/talismans-south-park-ontology-explainer#label",
+        "ChipLabel": "https://example.org/talismans-south-park-ontology-explainer#chipLabel",
+        "Shows": "https://example.org/talismans-south-park-ontology-explainer#shows",
+        "Adds": "https://example.org/talismans-south-park-ontology-explainer#adds",
+        "EditorPath": "https://example.org/talismans-south-park-ontology-explainer#editorPath",
+        "Form": "https://example.org/talismans-south-park-ontology-explainer#form",
+        "FileKind": "https://example.org/talismans-south-park-ontology-explainer#fileKind",
+        "Name": "https://example.org/talismans-south-park-ontology-explainer#name"
+      }
+    },
     "RulebookVersions": {
       "class": "https://example.org/talismans-south-park-ontology-explainer#RulebookVersions",
       "keyField": "RulebookVersionId",
@@ -750,9 +766,9 @@
   },
   "junctions": {},
   "conclusionsFromAbsence": {
-    "derivedFields": 158,
+    "derivedFields": 159,
     "fromAbsence": 95,
-    "neverFromAbsence": 63,
+    "neverFromAbsence": 64,
     "tablesCountedWithoutBeingDeclaredComplete": [
       "DisjointChecks",
       "Firings",

@@ -3,6 +3,20 @@
 // header every page wears, escaping, what each kind of control does, the list of unsaved changes,
 // Compare the engines, and watching a server job.
 window.RulebookAdmin = (function () {
+  // The app has two sets of pages. /v2/ is the line of stops, where the app opens (app/public/v2/). /v1/ is the
+  // previous app, the four tabs: the pages of this folder, which also answer at the addresses they always had (/,
+  // /admin.html ...). A reader who came in under /v1/ stays there: every link this header draws to a page of the
+  // previous app wears the prefix the page itself was opened with.
+  const V1 = location.pathname.startsWith('/v1/') ? '/v1' : '';
+  // A page shown inside a stop of the line (/v2/ puts it in a frame and adds ?frame=editor, or ?frame=graph
+  // for the town's graph alone): it is the same page with the same header at work (its words, its engine, its
+  // look at how things stand), but the header's own rows are not drawn there, since the stop's page has them.
+  // What changes for a framed page is in framed.css; a link in it opens in the whole window.
+  const FRAME = new URLSearchParams(location.search).get('frame');
+  if (FRAME) {
+    document.documentElement.classList.add('framed', `framed-${FRAME}`);
+    document.head.insertAdjacentHTML('beforeend', '<link rel="stylesheet" href="/v2/framed.css"><base target="_top">');
+  }
   const esc = (t) => String(t ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const fillIn = (text, values) => (values ? text.replace(/\{(\w+)\}/g, (_, k) => values[k]) : text);
   // The ERB* tables and __meta__ are the rulebook's bookkeeping, not the town: every list of tables keeps them apart.
@@ -20,8 +34,8 @@ window.RulebookAdmin = (function () {
   // build writes (5). Each acts on one form of the rulebook (her page is computed from the ontology). current 0:
   // a page that is no tab (versions, a file, starting an editor); related is then the tab it belongs to, drawn
   // with a thin line. changed: the tabs whose rows changed since this reader last looked at them (a dot).
-  const TABS = { 1: { href: '/', form: 'ontology' }, 2: { href: '/admin.html', form: 'ontology' }, 3: { href: '/concepts.html', form: 'concept' },
-    4: { href: '/sdlaf.html', form: 'sdlaf' }, 5: { href: '/owl.html', form: 'sdlaf' } };
+  const TABS = { 1: { href: `${V1}/index.html`, form: 'ontology' }, 2: { href: `${V1}/admin.html`, form: 'ontology' }, 3: { href: `${V1}/concepts.html`, form: 'concept' },
+    4: { href: `${V1}/sdlaf.html`, form: 'sdlaf' }, 5: { href: `${V1}/owl.html`, form: 'sdlaf' } };
   const COIN = [1, 4];
   const DOWN_THE_LINE = [3, 2, 5];
   const ALL_TABS = [...COIN, ...DOWN_THE_LINE];
@@ -41,6 +55,19 @@ window.RulebookAdmin = (function () {
     el.setAttribute('aria-label', S('step-label'));
     el.innerHTML = `<span class="coin-group">${item(COIN[0])}${flip}${item(COIN[1])}</span>` +
       `<span class="down-the-line"><span class="steps-label">${esc(S('step-down-label'))}</span>${DOWN_THE_LINE.map(item).join('')}</span>`;
+  }
+
+  // The line of stops (the rulebook's Stops rows, in order): where the app opens. here: the stop this page shows.
+  function line(el, texts, stops, here) {
+    const S = (key) => { if (texts[key] == null) throw new Error(`The rulebook has no page text "${key}"`); return texts[key]; };
+    el.classList.add('line');
+    el.setAttribute('aria-label', S('line-label'));
+    el.innerHTML = stops.map((s) => {
+      const words = `<b><span class="n">${esc(s.Number)}</span> <span class="long">${esc(s.ChipLabel)}</span></b>`;
+      return s.StopId === here
+        ? `<span class="step here" aria-current="page" data-stop="${esc(s.StopId)}" title="${esc(s.Shows)}">${words}</span>`
+        : `<a class="step" href="/v2/?stop=${encodeURIComponent(s.StopId)}" data-stop="${esc(s.StopId)}" title="${esc(s.Shows)}">${words}</a>`;
+    }).join('');
   }
 
   // Each control says what kind it is (data-kind: page, newtab, download, upload); the
@@ -88,7 +115,7 @@ window.RulebookAdmin = (function () {
       if (t.href === 'editor') {
         link = `<a href="${esc(editorHref(editor))}" target="_blank" rel="noopener" data-kind="newtab">${esc(t.link_text)}</a><span class="off">${esc(editorNote(editor, T))}</span>`;
       } else if (t.href) {
-        link = /^\/(admin|concepts|sdlaf|file)\.html/.test(t.href) ? `<a href="${esc(t.href)}" data-kind="page">${esc(t.link_text)}</a>`
+        link = /^\/(admin|concepts|sdlaf|file)\.html/.test(t.href) ? `<a href="${esc(V1 + t.href)}" data-kind="page">${esc(t.link_text)}</a>`
                                                            : `<a href="${esc(t.href)}" target="_blank" rel="noopener" data-kind="newtab">${esc(t.link_text)}</a>`;
       }
       return `<li data-tool="${esc(t.rulebook_tool_id)}"><b>${esc(t.label)}</b><span>${esc(t.adds)}</span>${link}</li>`;
@@ -205,12 +232,14 @@ window.RulebookAdmin = (function () {
   const readSeen = () => { try { return JSON.parse(sessionStorage.getItem(SEEN) || '{}'); } catch { return {}; } };
   const writeSeen = (seen) => { try { sessionStorage.setItem(SEEN, JSON.stringify(seen)); } catch { /* a private window: no dots */ } };
   const PEEK = 'southpark.peek';
-  function header({ el, step, form = 'ontology', engine: asked = null, onEngine = async () => {}, reload = async () => {}, quiet = () => false }) {
+  // stops: the page is one of the line of stops (or its settings): row 1 is the line, with `stop` the one shown,
+  // in place of the tabs of the previous app, and the picture has no button (the town's graph is on the page).
+  function header({ el, step, form = 'ontology', engine: asked = null, onEngine = async () => {}, reload = async () => {}, quiet = () => false, stops = null, stop = null }) {
     const $ = (id) => document.getElementById(id);
     let texts = {}, engines = [], defaultId = null, engineId = asked || localStorage.getItem('erb.backend'), state = null, shown = '', told = 0, saving = false;
     const from = Number(new URLSearchParams(location.search).get('from'));
     const related = step ? 0 : (TABS[from] ? from : FORM_TAB[form]);
-    const withFrom = (href) => (/^\/(file|editor|versions)\.html/.test(href) ? `${href}${href.includes('?') ? '&' : '?'}from=${step || related}` : href);
+    const withFrom = (href) => (/^\/(file|editor|versions)\.html/.test(href) ? `${V1}${href}${href.includes('?') ? '&' : '?'}from=${step || related}` : href);
     const T = (key, values) => {
       if (texts[key] == null) throw new Error(`The rulebook has no page text "${key}"`);
       return fillIn(texts[key], values);
@@ -276,7 +305,8 @@ window.RulebookAdmin = (function () {
                 <a href="${withFrom('/versions.html')}" data-kind="page" data-h="bar-versions-link"></a></div>
               <p class="kinds-key" aria-hidden="true"><span data-kind-key="page" data-h="kind-page"></span><span data-kind-key="newtab" data-h="kind-newtab"></span><span data-kind-key="download" data-h="kind-download"></span><span data-kind-key="upload" data-h="kind-upload"></span></p>
             </div>
-          </details>
+          </details>${stops ? `
+          <a id="settings" href="/v2/settings.html" data-kind="page" data-h="line-settings"></a>` : ''}
         </div>
       </div>
       <div class="bar" id="bar">
@@ -325,7 +355,7 @@ window.RulebookAdmin = (function () {
       peek.className = 'peek-panel';
       peek.setAttribute('aria-label', T('peek-button'));
       peek.innerHTML = `<div class="peek-head"><b id="peek-title"></b><span id="peek-redrawn" class="peek-redrawn"></span>
-          <a href="/" data-kind="page" data-h="peek-open-tab"></a><button type="button" class="x" id="peek-close" aria-label="${esc(T('bar-close'))}">×</button></div>
+          <a href="${V1}/index.html" data-kind="page" data-h="peek-open-tab"></a><button type="button" class="x" id="peek-close" aria-label="${esc(T('bar-close'))}">×</button></div>
         <iframe id="peek-frame" title="${esc(T('peek-button'))}" src="/?embed=1&engine=${encodeURIComponent(peekEngine())}"></iframe>`;
       for (const x of peek.querySelectorAll('[data-h]')) x.textContent = T(x.dataset.h);
       nameKinds(T, texts, peek);
@@ -388,8 +418,11 @@ window.RulebookAdmin = (function () {
       const now = rowsMark(s), seen = readSeen();
       for (const n of ALL_TABS) if (!(n in seen) || n === step) seen[n] = now;
       writeSeen(seen);
-      steps($('steps'), texts, step, related, new Set(ALL_TABS.filter((n) => seen[n] !== now)));
+      if (stops) line($('steps'), texts, stops, stop);
+      else steps($('steps'), texts, step, related, new Set(ALL_TABS.filter((n) => seen[n] !== now)));
       if (before && before !== now) peekRedraw();
+      // Inside a stop, the stop's page hears that the rows moved on, and has the pages beside this one look at once.
+      if (before && before !== now && FRAME) parent.postMessage({ type: 'erb-changed' }, location.origin);
     }
     async function refresh() { show(await api('GET', '/api/admin/changes')); }
     // The page and the bar, loaded again.
@@ -616,7 +649,7 @@ window.RulebookAdmin = (function () {
       const a = document.activeElement;
       return !!a && !el.contains(a) && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName) && a.type !== 'checkbox';
     };
-    setInterval(async () => {
+    async function look() {
       if (!state) return;
       try {
         const now = await api('GET', '/api/admin/changes');
@@ -627,16 +660,24 @@ window.RulebookAdmin = (function () {
         if (now.news && now.news.id !== told) say(now.news.message, now.news.bad);
         told = now.news?.id ?? 0;
       } catch (e) { console.error(e); }
-    }, 3000);
+    }
+    setInterval(look, 3000);
+    // A page inside a stop is told by the stop's page to look now (a page beside it changed the rows), and which
+    // engine was picked in the header there.
+    if (FRAME) window.addEventListener('message', (e) => {
+      if (e.origin !== location.origin) return;
+      if (e.data?.type === 'erb-look') look();
+      if (e.data?.type === 'erb-engine' && e.data.engine !== engineId) ready.then(() => choose(e.data.engine));
+    });
 
     return {
       ready,
       engine: () => engineId,
       defaultId: () => defaultId,
-      T, say, refresh,
+      T, say, refresh, look,
       timing: (ms) => { $('engine-timing').textContent = ms == null ? '' : T('engine-timing', { ms }); },
     };
   }
 
-  return { esc, isMeta, steps, header, showVersion, nameKinds, showConflict, toolList, compareEngines, changeLines, jobs };
+  return { esc, isMeta, steps, line, header, showVersion, nameKinds, showConflict, toolList, compareEngines, changeLines, jobs };
 })();

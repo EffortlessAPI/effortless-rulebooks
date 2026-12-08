@@ -1,0 +1,168 @@
+// The line of stops (/v2/: app/public/v2/, the rulebook's Stops rows): where the app opens. In a real browser:
+// every stop is the same page, with its own editor on the left and the town's graph on the right; a change made on
+// one side is on the other; a stop's file goes out and comes back with the buttons under it; and the previous app
+// (the four tabs) is one click from the settings.
+//
+// Run: node --test testing/app/stops-page.test.mjs
+// The app runs on temporary copies of the committed rulebooks; SOUTHPARK_HUB names another copy of the ontology
+// rulebook (the file being worked on, before it is committed).
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import { startApp, committedHub, tempDir } from '../her-app/lib.mjs';
+import { openPage } from './browser.mjs';
+
+const HUB = process.env.SOUTHPARK_HUB ? path.resolve(process.env.SOUTHPARK_HUB) : committedHub();
+function copyOfHub() {
+  const file = path.join(tempDir('southpark-stops-'), path.basename(HUB));
+  fs.copyFileSync(HUB, file);
+  return file;
+}
+const PORT = 43270;
+const BASE = `http://127.0.0.1:${PORT}`;
+// The stop Rulebook editor starts the town's editor by being opened. Here a stand-in is started in its place (a page
+// on a port of the test's own), never the project's container.
+const EDITOR_PORT = PORT + 3;
+function launcher() {
+  const file = path.join(tempDir('southpark-stops-launcher-'), 'start.sh');
+  fs.writeFileSync(file, `#!/usr/bin/env bash\nexec node -e "require('http').createServer((q, s) => s.end('the rulebook editor, standing in')).listen(${EDITOR_PORT})"\n`);
+  return file;
+}
+const env = () => ({ RULEBOOK_PATH: copyOfHub(), SDLAF_DATABASE_URL: 'postgresql://postgres@localhost:5432/erb_talismans_southpark_sdlaf_never',
+  START_SCRIPT: launcher(), SDLAF_EDITOR_UI_PORT: String(EDITOR_PORT), EDITOR_START_LIMIT_MS: '20000' });
+const stopsOf = () => JSON.parse(fs.readFileSync(HUB, 'utf8')).Stops.data;
+// Something in one of the stop's two frames: an expression over `d`, the frame's document.
+const inFrame = (id, expression) => `(() => { const d = document.getElementById('${id}').contentDocument; return d && d.readyState === 'complete' ? (${expression}) : null; })()`;
+const noError = async (page) => assert.equal(await page.run(`document.getElementById('message').classList.contains('bad') ? document.getElementById('message').textContent : ''`), '', 'no error is shown');
+
+test('the app opens on the line of stops, and her page keeps an address of its own', async () => {
+  const app = await startApp({ engine: 'typescript', port: PORT, env: env() });
+  try {
+    const bare = await fetch(`${BASE}/`, { redirect: 'manual' });
+    assert.equal(bare.status, 302);
+    assert.equal(bare.headers.get('location'), '/v2/');
+    for (const hers of ['/v1/', '/v1/index.html', '/index.html', '/?step=1', '/?embed=1']) {
+      const res = await fetch(BASE + hers, { redirect: 'manual' });
+      assert.equal(res.status, 200, `${hers} is her page`);
+      assert.match(await res.text(), /id="graph"/, `${hers} is her page`);
+    }
+    const { stops } = await app.api('GET', '/api/stops');
+    assert.deepEqual(stops.map((s) => s.StopId), stopsOf().sort((a, b) => a.Number - b.Number).map((s) => s.StopId), 'the stops are the rulebook\'s rows, in their order');
+    assert.deepEqual(stops.map((s) => s.Number), stops.map((_, i) => i + 1), 'numbered from 1 with no gap');
+    for (const s of stops) {
+      const res = await fetch(BASE + s.EditorPath, { redirect: 'manual' });
+      assert.equal(res.status, 200, `the page ${s.StopId} shows on its left (${s.EditorPath}) answers`);
+    }
+  } finally { app.stop(); }
+});
+
+test('every stop is the same page: its editor on the left, the town\'s graph on the right, the next stop one click away', async () => {
+  const app = await startApp({ engine: 'typescript', port: PORT, env: env() });
+  const { stops } = await app.api('GET', '/api/stops');
+  let page = await openPage(`${BASE}/`);
+  try {
+    await page.until(`document.querySelectorAll('#steps.line .step').length === ${stops.length}`, 'the line of stops in the header');
+    assert.equal(await page.run(`document.querySelector('#steps [aria-current="page"]').dataset.stop`), stops[0].StopId, 'the app opens on the first stop');
+    await page.close(); page = null;
+    for (const [i, stop] of stops.entries()) {
+      const next = stops[(i + 1) % stops.length];
+      page = await openPage(`${BASE}/v2/?stop=${stop.StopId}`);
+      await page.until(`document.getElementById('next').getAttribute('href')`, `${stop.StopId}: the page is drawn`);
+      assert.equal(await page.run(`document.querySelector('#steps [aria-current="page"]').dataset.stop`), stop.StopId);
+      assert.equal(await page.run(`document.getElementById('stop-name').textContent`), `${stop.Number} ${stop.Label}`);
+      assert.equal(await page.run(`document.getElementById('stop-editor').getAttribute('src')`), stop.EditorPath, `${stop.StopId}: the left side is the page its row names`);
+      assert.equal(await page.run(`document.getElementById('next').getAttribute('href')`), `/v2/?stop=${next.StopId}`, `${stop.StopId}: Next goes to ${next.StopId}`);
+      assert.ok((await page.run(`document.getElementById('next').textContent`)).includes(next.Label));
+      await page.until(inFrame('stop-town', `d.querySelectorAll('#graph image').length === 7`), `${stop.StopId}: the town's graph, with its seven portraits, on the right`);
+      assert.equal(await page.run(inFrame('stop-town', `getComputedStyle(d.querySelector('.town-main')).display`)), 'none', 'the graph alone: the town\'s cards are not drawn beside it');
+      assert.equal(await page.run(inFrame('stop-town', `getComputedStyle(d.querySelector('.app-header .hdr-row')).display`)), 'none', 'a page in a frame draws no header rows of its own');
+      // The stop's file: a button for each of the header's own controls, wearing its words.
+      const wanted = { owl: ['owl-download', 'owl-import'], linkml: ['linkml-schema', 'linkml-data', 'linkml-import'], excel: ['export', 'import'] }[stop.FileKind] || [];
+      assert.deepEqual(await page.run(`[...document.querySelectorAll('#stop-files button')].map((b) => b.dataset.file)`), wanted, `${stop.StopId}: its file's buttons`);
+      assert.ok(await page.run(`[...document.querySelectorAll('#stop-files button')].every((b) => b.textContent.trim().length > 3)`), 'each button says what it does');
+      await noError(page);
+      await page.close(); page = null;
+    }
+  } finally { if (page) await page.close(); app.stop(); }
+});
+
+test('a change on one side of a stop is on the other: a rule ticked on the town\'s graph is ticked on her page, and can be saved from the header', async () => {
+  const app = await startApp({ engine: 'typescript', port: PORT, env: env() });
+  const page = await openPage(`${BASE}/v2/?stop=graph`);
+  try {
+    await page.until(inFrame('stop-town', `d.querySelector('#rules input[data-rule="InverseIsOn"]')`), 'the rule switches under the town\'s graph');
+    await page.until(inFrame('stop-editor', `d.querySelectorAll('#rules input[type="checkbox"]').length > 0`), 'her page, on the left');
+    assert.equal(await page.run(inFrame('stop-editor', `[...d.querySelectorAll('#rules input[type="checkbox"]')].filter((x) => x.checked).length`)), 0, 'her page starts with every rule off');
+    assert.ok(await page.run(`document.getElementById('save').disabled`), 'nothing to save yet');
+    await page.run(inFrame('stop-town', `d.querySelector('#rules input[data-rule="InverseIsOn"]').click()`));
+    await page.until(inFrame('stop-editor', `[...d.querySelectorAll('#rules input[type="checkbox"]')].filter((x) => x.checked).length === 1`), 'her page shows the rule ticked');
+    await page.until(`!document.getElementById('save').disabled`, 'the header of the stop offers to save it');
+    assert.ok((await app.api('GET', '/api/page')).rules.find((r) => r.rule_id === 'inverse').is_enabled);
+    // And the other way: the rule unticked on her page is unticked under the town's graph.
+    await page.run(inFrame('stop-editor', `[...d.querySelectorAll('#rules input[type="checkbox"]')].find((x) => x.checked).click()`));
+    await page.until(inFrame('stop-town', `!d.querySelector('#rules input[data-rule="InverseIsOn"]').checked`), 'the town\'s graph shows the rule off again');
+    await noError(page);
+  } finally { await page.close(); app.stop(); }
+});
+
+test('the settings lead back to the previous app, whose first tab is her page', async () => {
+  const app = await startApp({ engine: 'typescript', port: PORT, env: env() });
+  let page = await openPage(`${BASE}/v2/`);
+  try {
+    await page.until(`document.getElementById('settings')?.textContent`, 'Settings, in the header of the line');
+    assert.equal(await page.run(`document.getElementById('settings').getAttribute('href')`), '/v2/settings.html');
+    await page.close();
+    page = await openPage(`${BASE}/v2/settings.html`);
+    await page.until(`document.getElementById('previous').textContent`, 'the link to the previous app');
+    assert.equal(await page.run(`document.getElementById('previous').getAttribute('href')`), '/v1/');
+    assert.ok(await page.run(`document.querySelectorAll('#steps.line .step').length`) > 0, 'the settings wear the line of stops');
+    await page.close();
+    page = await openPage(`${BASE}/v1/admin.html`);
+    await page.until(`document.querySelector('#steps a[data-step="1"]')`, 'the previous app\'s tabs');
+    assert.equal(await page.run(`document.querySelector('#steps a[data-step="1"]').getAttribute('href')`), '/v1/index.html', 'its first tab is her page, under /v1/ like the page it is on');
+    assert.equal(await page.run(`document.querySelector('#steps a[data-step="4"]').getAttribute('href')`), '/v1/sdlaf.html', 'and so is every other tab');
+    assert.equal(await page.run(`document.getElementById('settings')`), null, 'and it wears its own header');
+    // The addresses of before still answer, and their tabs stay where they were.
+    await page.close();
+    page = await openPage(`${BASE}/admin.html`);
+    await page.until(`document.querySelector('#steps a[data-step="1"]')`, 'the previous app at its old address');
+    assert.equal(await page.run(`document.querySelector('#steps a[data-step="1"]').getAttribute('href')`), '/index.html');
+    assert.equal((await fetch(`${BASE}/v1/v2/`)).status, 404, 'the new pages are not under /v1/');
+  } finally { await page.close(); app.stop(); }
+});
+
+test('OWL and SHACL: the Turtle is edited on the page and Apply the text takes it in; a text that cannot be read takes nothing; the SHACL is only read', async () => {
+  const app = await startApp({ engine: 'typescript', port: PORT, env: env() });
+  const page = await openPage(`${BASE}/v2/?stop=owl`);
+  const type = (text) => inFrame('stop-editor', `(() => { const t = d.getElementById('owl-text'); t.value = ${text}; t.dispatchEvent(new Event('input', { bubbles: true })); return true; })()`);
+  const message = inFrame('stop-editor', `d.getElementById('message').textContent`);
+  try {
+    await page.until(inFrame('stop-editor', `d.getElementById('owl-text').value.includes('owl:Ontology')`), 'the ontology as Turtle, in the text box');
+    assert.ok(await page.run(inFrame('stop-editor', `d.getElementById('apply').disabled`)), 'nothing to apply before an edit');
+    const before = (await app.api('GET', '/api/admin/changes')).unsavedTotal;
+
+    // A text that cannot be read: said in the stop's own editor, and nothing is taken.
+    await page.run(type(`t.value + '\\nthis is not turtle'`));
+    assert.equal(await page.run(inFrame('stop-editor', `d.getElementById('apply').disabled`)), false, 'an edit can be applied');
+    await page.run(inFrame('stop-editor', `d.getElementById('apply').click()`));
+    await page.until(inFrame('stop-editor', `d.getElementById('message').classList.contains('bad')`), 'the refusal is shown');
+    assert.equal((await app.api('GET', '/api/admin/changes')).unsavedTotal, before, 'and nothing was taken');
+    await page.run(inFrame('stop-editor', `d.getElementById('undo').click()`));
+    assert.ok(await page.run(inFrame('stop-editor', `d.getElementById('apply').disabled && !d.getElementById('owl-text').value.includes('not turtle')`)), 'Undo my edits gives the text back');
+
+    // One more fact, typed in: Kyle is friend of Shelly.
+    await page.run(type(`t.value + '\\nsouthpark:Kyle southpark:isFriendOf southpark:Shelly .\\n'`));
+    await page.run(inFrame('stop-editor', `d.getElementById('apply').click()`));
+    await page.until(inFrame('stop-editor', `!d.getElementById('message').classList.contains('bad') && d.getElementById('apply').disabled && d.getElementById('message').textContent`), `the text is taken (its message: ${await page.run(message)})`);
+    const facts = (await app.api('GET', '/api/page')).facts.filter((f) => f.is_in_effect).map((f) => `${f.subject} ${f.property} ${f.object_text}`);
+    assert.ok(facts.includes('Kyle isFriendOf Shelly'), `the fact is stated in the town: ${facts.join('; ')}`);
+    await page.until(`!document.getElementById('save').disabled`, 'the header of the stop offers to save it');
+    await page.until(inFrame('stop-editor', `/isFriendOf[^.]*southpark:Shelly/.test(d.getElementById('owl-text').value)`), 'the text is the server\'s again, with the fact in it');
+
+    // The SHACL: shown, and no way to change it.
+    await page.run(inFrame('stop-editor', `d.querySelector('[data-tab="shacl"]').click()`));
+    await page.until(inFrame('stop-editor', `d.getElementById('shacl-text').textContent.includes('sh:NodeShape')`), 'the SHACL checks');
+    assert.equal(await page.run(inFrame('stop-editor', `d.getElementById('tab-shacl').querySelectorAll('textarea, button, input').length`)), 0, 'nothing on the SHACL tab can be edited');
+  } finally { await page.close(); app.stop(); }
+});

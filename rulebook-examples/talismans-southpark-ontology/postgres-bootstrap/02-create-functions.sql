@@ -2300,6 +2300,16 @@ RETURNS TEXT AS $$
   SELECT ((SELECT NULLIF(label, '') FROM rulebook_tools WHERE rulebook_tool_id = p_rulebook_tool_id))::text;
 $$ LANGUAGE sql STABLE;
 
+-- calc_stops_name
+-- Field: Stops.Name
+-- Type: calculated | DataType: string | Returns: TEXT
+
+
+CREATE OR REPLACE FUNCTION calc_stops_name(p_stop_id TEXT)
+RETURNS TEXT AS $$
+  SELECT ((SELECT NULLIF(label, '') FROM stops WHERE stop_id = p_stop_id))::text;
+$$ LANGUAGE sql STABLE;
+
 -- calc_rulebook_versions_name
 -- Field: RulebookVersions.Name
 -- Type: calculated | DataType: string | Returns: TEXT
@@ -3131,6 +3141,7 @@ DROP TRIGGER IF EXISTS erb_memo_invalidate ON layout_slots;
 DROP TRIGGER IF EXISTS erb_memo_invalidate ON page_texts;
 DROP TRIGGER IF EXISTS erb_memo_invalidate ON engines;
 DROP TRIGGER IF EXISTS erb_memo_invalidate ON rulebook_tools;
+DROP TRIGGER IF EXISTS erb_memo_invalidate ON stops;
 DROP TRIGGER IF EXISTS erb_memo_invalidate ON rulebook_versions;
 DROP TRIGGER IF EXISTS erb_memo_invalidate ON erb_tables;
 DROP TRIGGER IF EXISTS erb_memo_invalidate ON erb_fields;

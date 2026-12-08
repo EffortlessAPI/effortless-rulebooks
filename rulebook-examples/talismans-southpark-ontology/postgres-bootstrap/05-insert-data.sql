@@ -4891,6 +4891,63 @@ INSERT INTO page_texts (page_text_id, text)
 VALUES ('bar-blank', 'Start blank') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
+VALUES ('line-label', 'One model, ten forms:') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('line-settings', 'Settings') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('stop-page-title', 'South Park: {stop}') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('stop-graph-label', 'The town''s graph, always in view') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('stop-adds', 'What you can add here: {adds}') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('stop-next', 'Next: {stop}') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('stop-next-first', 'Back to the {stop}') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('stop-file-hint', 'Download the file with the buttons under this stop, change it in a tool of your own and upload it again: the graph beside this page follows.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('stop-owl-tab-owl', 'OWL') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('stop-owl-tab-shacl', 'SHACL (read only)') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('stop-owl-lines', '{count} lines') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('stop-owl-apply', 'Apply the text') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('stop-owl-undo', 'Undo my edits') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('stop-owl-apply-hint', 'The text is taken the way an uploaded file is: it is the whole ontology, and it arrives as unsaved changes. A line that cannot be read is named, and nothing is taken until it is fixed.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('stop-owl-shacl-hint', 'The checks the build writes from the town''s model. A shape checks the data in hand; it cannot say what follows, so it is only read.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('settings-title', 'Settings') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('settings-previous-title', 'The previous app') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('settings-previous-text', 'Before the line of stops this app was four tabs: Talisman''s explainer and the town as two sides of one coin, with the concept form, the ontology form and OWL and SHACL down the line. The five-part series One Town, One Ontology shows it. It is still here, on the same town: a change made there is on every stop.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('settings-previous-link', 'Open the previous app') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
 VALUES ('bar-blank-hint', 'Switch every fact and every rule off, to build the town up from nothing. Nothing is removed, and nothing is saved until you save.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
@@ -4994,6 +5051,39 @@ VALUES ('sdlaf-editor', 'Rulebook editor', 'The generated editor for tables, fie
 
 INSERT INTO rulebook_tools (rulebook_tool_id, label, adds, href, link_text, sort_order, form)
 VALUES ('sdlaf-rulebook', 'The rulebook', 'One JSON file holds the model''s rulebook, one field or one row per line. Save writes it with the ontology''s.', '/file.html?form=sdlaf', 'Open the file', 10, 'sdlaf') ON CONFLICT (rulebook_tool_id) DO UPDATE SET label = EXCLUDED.label, adds = EXCLUDED.adds, href = EXCLUDED.href, link_text = EXCLUDED.link_text, sort_order = EXCLUDED.sort_order, form = EXCLUDED.form;
+
+-- ----------------------------------------------------------------------------
+-- Stops: The line of stops, where the app opens: the forms one rulebook is shown in, in walking order. Every stop is the same page: its own editor on the left, the town's graph on the right.
+-- ----------------------------------------------------------------------------
+INSERT INTO stops (stop_id, number, label, chip_label, shows, adds, editor_path, form, file_kind)
+VALUES ('graph', 1, 'Graph', 'Graph', 'Talisman''s explainer: the cast, the links between them and what follows.', 'A fact, by the form or by dragging one person onto another; a rule, by its switch.', '/v1/index.html?frame=editor', 'ontology', NULL) ON CONFLICT (stop_id) DO UPDATE SET number = EXCLUDED.number, label = EXCLUDED.label, chip_label = EXCLUDED.chip_label, shows = EXCLUDED.shows, adds = EXCLUDED.adds, editor_path = EXCLUDED.editor_path, form = EXCLUDED.form, file_kind = EXCLUDED.file_kind;
+
+INSERT INTO stops (stop_id, number, label, chip_label, shows, adds, editor_path, form, file_kind)
+VALUES ('owl', 2, 'OWL and SHACL', 'OWL and SHACL', 'The Turtle an ontologist opens, edited on the page, and the SHACL checks beside it, which are only read.', 'An axiom or a fact, typed into the text, or into the file in a tool such as Protégé.', '/v2/stop-owl.html?frame=editor', 'ontology', 'owl') ON CONFLICT (stop_id) DO UPDATE SET number = EXCLUDED.number, label = EXCLUDED.label, chip_label = EXCLUDED.chip_label, shows = EXCLUDED.shows, adds = EXCLUDED.adds, editor_path = EXCLUDED.editor_path, form = EXCLUDED.form, file_kind = EXCLUDED.file_kind;
+
+INSERT INTO stops (stop_id, number, label, chip_label, shows, adds, editor_path, form, file_kind)
+VALUES ('linkml', 3, 'LinkML', 'LinkML', 'The same model as a LinkML schema and its data.', 'An individual or a fact, in the data file.', '/v2/stop-file.html?stop=linkml&frame=editor', 'concept', 'linkml') ON CONFLICT (stop_id) DO UPDATE SET number = EXCLUDED.number, label = EXCLUDED.label, chip_label = EXCLUDED.chip_label, shows = EXCLUDED.shows, adds = EXCLUDED.adds, editor_path = EXCLUDED.editor_path, form = EXCLUDED.form, file_kind = EXCLUDED.file_kind;
+
+INSERT INTO stops (stop_id, number, label, chip_label, shows, adds, editor_path, form, file_kind)
+VALUES ('ontology', 4, 'Ontology editor', 'Ontology', 'The OWL as tables: things, properties, statements, axioms and rules.', 'A property, an axiom or a statement.', '/v1/admin.html?frame=editor', 'ontology', NULL) ON CONFLICT (stop_id) DO UPDATE SET number = EXCLUDED.number, label = EXCLUDED.label, chip_label = EXCLUDED.chip_label, shows = EXCLUDED.shows, adds = EXCLUDED.adds, editor_path = EXCLUDED.editor_path, form = EXCLUDED.form, file_kind = EXCLUDED.file_kind;
+
+INSERT INTO stops (stop_id, number, label, chip_label, shows, adds, editor_path, form, file_kind)
+VALUES ('concepts', 5, 'Concept editor', 'Concepts', 'A table per class and per property, as a domain expert would lay it out.', 'A class, a property or a row.', '/v1/concepts.html?frame=editor', 'concept', NULL) ON CONFLICT (stop_id) DO UPDATE SET number = EXCLUDED.number, label = EXCLUDED.label, chip_label = EXCLUDED.chip_label, shows = EXCLUDED.shows, adds = EXCLUDED.adds, editor_path = EXCLUDED.editor_path, form = EXCLUDED.form, file_kind = EXCLUDED.file_kind;
+
+INSERT INTO stops (stop_id, number, label, chip_label, shows, adds, editor_path, form, file_kind)
+VALUES ('postgres', 6, 'Postgres database', 'Postgres', 'The town as the tables of the database generated from the rulebook, where a fact is a row and a rule is a column.', 'A row: a person, or a link between two people.', '/v1/sdlaf.html?frame=tables', 'sdlaf', NULL) ON CONFLICT (stop_id) DO UPDATE SET number = EXCLUDED.number, label = EXCLUDED.label, chip_label = EXCLUDED.chip_label, shows = EXCLUDED.shows, adds = EXCLUDED.adds, editor_path = EXCLUDED.editor_path, form = EXCLUDED.form, file_kind = EXCLUDED.file_kind;
+
+INSERT INTO stops (stop_id, number, label, chip_label, shows, adds, editor_path, form, file_kind)
+VALUES ('rulebook', 7, 'Rulebook editor', 'Rulebook', 'The general-purpose editor every Effortless rulebook gets, on the town''s rulebook: a tool that knows nothing about the town edits it.', 'A row, a field or a formula; its own Save brings it back.', '/v1/editor.html?form=sdlaf&frame=editor', 'sdlaf', NULL) ON CONFLICT (stop_id) DO UPDATE SET number = EXCLUDED.number, label = EXCLUDED.label, chip_label = EXCLUDED.chip_label, shows = EXCLUDED.shows, adds = EXCLUDED.adds, editor_path = EXCLUDED.editor_path, form = EXCLUDED.form, file_kind = EXCLUDED.file_kind;
+
+INSERT INTO stops (stop_id, number, label, chip_label, shows, adds, editor_path, form, file_kind)
+VALUES ('portal', 8, 'Concept Portal', 'Concept Portal', 'A page made for this town, on the same model: screens named for what people do, not for tables.', 'Whatever its screens allow.', '/sdlaf-model/office/', 'sdlaf', NULL) ON CONFLICT (stop_id) DO UPDATE SET number = EXCLUDED.number, label = EXCLUDED.label, chip_label = EXCLUDED.chip_label, shows = EXCLUDED.shows, adds = EXCLUDED.adds, editor_path = EXCLUDED.editor_path, form = EXCLUDED.form, file_kind = EXCLUDED.file_kind;
+
+INSERT INTO stops (stop_id, number, label, chip_label, shows, adds, editor_path, form, file_kind)
+VALUES ('excel', 9, 'Excel', 'Excel', 'The workbook: a sheet per table, and every rule a live formula.', 'A row or a cell, in Excel.', '/v2/stop-file.html?stop=excel&frame=editor', 'sdlaf', 'excel') ON CONFLICT (stop_id) DO UPDATE SET number = EXCLUDED.number, label = EXCLUDED.label, chip_label = EXCLUDED.chip_label, shows = EXCLUDED.shows, adds = EXCLUDED.adds, editor_path = EXCLUDED.editor_path, form = EXCLUDED.form, file_kind = EXCLUDED.file_kind;
+
+INSERT INTO stops (stop_id, number, label, chip_label, shows, adds, editor_path, form, file_kind)
+VALUES ('docs', 10, 'Docs', 'Docs', 'The rules in plain language, in 16 languages.', 'Nothing: this stop is only read.', '/sdlaf-model/rulespeak/rulespeak.html', 'sdlaf', NULL) ON CONFLICT (stop_id) DO UPDATE SET number = EXCLUDED.number, label = EXCLUDED.label, chip_label = EXCLUDED.chip_label, shows = EXCLUDED.shows, adds = EXCLUDED.adds, editor_path = EXCLUDED.editor_path, form = EXCLUDED.form, file_kind = EXCLUDED.file_kind;
 
 -- ----------------------------------------------------------------------------
 -- ERBRoles: A named role that users hold. Its default CRUD and default row filter apply to every table unless an ERBRoleTablePermissions row overrides them. Each role becomes a database role and gets its own schema of permitted views.

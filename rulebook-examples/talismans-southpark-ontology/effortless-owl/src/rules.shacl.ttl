@@ -2842,6 +2842,26 @@ talismans-south-park-ontology-explainer-shapes:Statements_PendingUnit a sh:NodeS
         """ ;
     ] .
 
+# === Rules for Stops ===
+talismans-south-park-ontology-explainer-shapes:Stops_Name a sh:NodeShape ;
+    sh:targetClass talismans-south-park-ontology-explainer:Stops ;
+    sh:order 1 ;
+    sh:rule [
+        a sh:SPARQLRule ;
+        rdfs:label "rule_Stops_Name" ;
+        sh:construct """
+            PREFIX talismans-south-park-ontology-explainer: <https://example.org/talismans-south-park-ontology-explainer#>
+            CONSTRUCT {
+                $this talismans-south-park-ontology-explainer:name ?_result .
+            }
+            WHERE {
+    $this a talismans-south-park-ontology-explainer:Stops .
+    OPTIONAL { $this talismans-south-park-ontology-explainer:label ?label . }
+                BIND(?label AS ?_result)
+            }
+        """ ;
+    ] .
+
 # === Rules for Things ===
 talismans-south-park-ontology-explainer-shapes:Things_PortraitName a sh:NodeShape ;
     sh:targetClass talismans-south-park-ontology-explainer:Things ;
@@ -3479,4 +3499,4 @@ talismans-south-park-ontology-explainer-shapes:VocabularyLinksCardinality a sh:N
     sh:property [ sh:path talismans-south-park-ontology-explainer:thing ; sh:maxCount 1 ] ;
     sh:property [ sh:path talismans-south-park-ontology-explainer:vocabulary ; sh:maxCount 1 ] .
 
-# Generated 158 SHACL rules
+# Generated 159 SHACL rules

@@ -134,7 +134,7 @@ test('One header on every page: a change made anywhere is saved from anywhere', 
     assert.equal((await app.api('GET', '/api/page')).rules.find((r) => r.rule_id === 'inverse').is_enabled, true, 'and the rows, version 2, have the rule on');
     // Her explainer, tab 1, wears the same header: a fact switched there is saved from there.
     await page.close();
-    page = await openPage(`http://127.0.0.1:${port}/`);
+    page = await openPage(`http://127.0.0.1:${port}/index.html`);
     await page.until(`document.body.dataset.engine && document.querySelectorAll('#facts input[data-fact]').length`, 'her explainer');
     assert.equal((await page.run(barOf)).shown, true, 'the engine row is on her explainer');
     await page.run(`document.querySelector('#facts input[data-fact]').click()`);
@@ -411,7 +411,7 @@ test('Start blank, in the header of every tab: every fact and every rule is swit
     assert.equal(await page.run(`document.getElementById('unsaved').classList.contains('dirty')`), true, 'it is unsaved, so version 1 is one Discard away');
     // Her explainer wears the same header.
     await page.close();
-    page = await openPage(`http://127.0.0.1:${port}/`);
+    page = await openPage(`http://127.0.0.1:${port}/index.html`);
     await page.until(`document.body.dataset.engine && document.getElementById('blank')`, 'her explainer');
     assert.equal(await page.run(`document.querySelectorAll('#facts input[data-fact]:checked').length`), 0, 'her page shows no fact switched on');
   } finally {

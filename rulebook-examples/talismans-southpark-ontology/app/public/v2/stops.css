@@ -1,0 +1,38 @@
+/* The line of stops (stops.html, settings.html and the stops' own editors): where the app opens. */
+.steps.line { gap: 4px; }
+.steps.line .step { padding: 5px 11px; min-height: 32px; }
+.steps.line .step .n { color: var(--quiet); font-weight: 700; }
+.steps.line .step.here .n { color: inherit; }
+.steps.line .step.here { color: var(--panel); }
+@media (max-width: 1100px) { .steps.line .step:not(.here) .long { display: none; } }
+
+body.stops { margin: 0; }
+body.stops:not(.settings):not(.stop-editor) { height: 100vh; display: grid; grid-template-rows: auto minmax(0, 1fr) auto; overflow: hidden; }
+.stop-page { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); min-height: 0; }
+.stop-pane { display: flex; flex-direction: column; min-width: 0; min-height: 0; }
+.stop-pane + .stop-pane { border-left: 1px solid var(--line); }
+.stop-label { margin: 0; padding: 6px 16px; display: flex; gap: 10px; align-items: baseline; border-bottom: 1px solid var(--line); background: var(--panel); font-size: 0.85rem; color: var(--quiet); }
+.stop-label b { font-family: var(--display); color: var(--ink); font-size: 0.95rem; white-space: nowrap; }
+.stop-pane iframe { flex: 1; width: 100%; min-height: 0; border: 0; background: var(--snow); }
+.stop-foot { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; padding: 8px 16px; border-top: 1px solid var(--line); background: var(--panel); }
+.stop-foot .hint { margin: 0; flex: 1; min-width: 0; }
+.stop-files { display: inline-flex; flex-wrap: wrap; gap: 8px; }
+.stop-foot .next { margin-left: auto; padding: 7px 16px; border-radius: 10px; background: var(--ink); color: var(--panel); font-weight: 600; text-decoration: none; white-space: nowrap; }
+.stop-foot .next:hover { background: var(--fx-base); }
+@media (max-width: 880px) {
+  body.stops:not(.settings):not(.stop-editor) { height: auto; display: block; overflow: auto; }
+  .stop-page { display: block; }
+  .stop-pane + .stop-pane { border-left: 0; border-top: 1px solid var(--line); }
+  .stop-pane iframe { height: 80vh; }
+}
+
+/* A stop's own editor, in the left frame. */
+.stop-text { padding: 10px 16px 16px; display: flex; flex-direction: column; gap: 10px; }
+.stop-tabs { margin: 0; display: flex; gap: 6px; align-items: center; }
+.stop-tabs .hint { margin: 0 0 0 auto; }
+.stop-text textarea, .stop-text pre.turtle { width: 100%; box-sizing: border-box; height: calc(100vh - 170px); min-height: 240px; margin: 0; padding: 12px; border: 1px solid var(--line); border-radius: 10px;
+  background: var(--panel); color: var(--ink); font: 0.82rem/1.5 ui-monospace, "SF Mono", Menlo, monospace; white-space: pre; overflow: auto; resize: none; tab-size: 4; }
+.stop-text textarea.edited { border-color: var(--fx-base); box-shadow: inset 4px 0 0 var(--fx-base); }
+.stop-actions { margin: 0; display: flex; gap: 8px 12px; align-items: center; flex-wrap: wrap; }
+.stop-actions .hint { margin: 0; flex: 1; min-width: 200px; }
+.settings h1 { font-family: var(--display); font-size: 1.6rem; margin: 0; }

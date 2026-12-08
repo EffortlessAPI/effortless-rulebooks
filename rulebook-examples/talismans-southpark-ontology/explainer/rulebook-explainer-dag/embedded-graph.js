@@ -2060,6 +2060,25 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {"PageTextId": "linkml-import-stale", "Text": "The rows changed while the LinkML data was being read (an edit, a click on the explainer, or Discard), so nothing was imported: importing now would undo that change. Import the file again.", "Name": "linkml-import-stale"},
       {"PageTextId": "footer-swap", "Text": "In this rebuild the Domain and range rule concludes Student where Talisman’s explainer concludes Person; Person is stated.", "Name": "footer-swap"},
       {"PageTextId": "bar-blank", "Text": "Start blank", "Name": "bar-blank"},
+      {"PageTextId": "line-label", "Text": "One model, ten forms:", "Name": "line-label"},
+      {"PageTextId": "line-settings", "Text": "Settings", "Name": "line-settings"},
+      {"PageTextId": "stop-page-title", "Text": "South Park: {stop}", "Name": "stop-page-title"},
+      {"PageTextId": "stop-graph-label", "Text": "The town's graph, always in view", "Name": "stop-graph-label"},
+      {"PageTextId": "stop-adds", "Text": "What you can add here: {adds}", "Name": "stop-adds"},
+      {"PageTextId": "stop-next", "Text": "Next: {stop}", "Name": "stop-next"},
+      {"PageTextId": "stop-next-first", "Text": "Back to the {stop}", "Name": "stop-next-first"},
+      {"PageTextId": "stop-file-hint", "Text": "Download the file with the buttons under this stop, change it in a tool of your own and upload it again: the graph beside this page follows.", "Name": "stop-file-hint"},
+      {"PageTextId": "stop-owl-tab-owl", "Text": "OWL", "Name": "stop-owl-tab-owl"},
+      {"PageTextId": "stop-owl-tab-shacl", "Text": "SHACL (read only)", "Name": "stop-owl-tab-shacl"},
+      {"PageTextId": "stop-owl-lines", "Text": "{count} lines", "Name": "stop-owl-lines"},
+      {"PageTextId": "stop-owl-apply", "Text": "Apply the text", "Name": "stop-owl-apply"},
+      {"PageTextId": "stop-owl-undo", "Text": "Undo my edits", "Name": "stop-owl-undo"},
+      {"PageTextId": "stop-owl-apply-hint", "Text": "The text is taken the way an uploaded file is: it is the whole ontology, and it arrives as unsaved changes. A line that cannot be read is named, and nothing is taken until it is fixed.", "Name": "stop-owl-apply-hint"},
+      {"PageTextId": "stop-owl-shacl-hint", "Text": "The checks the build writes from the town's model. A shape checks the data in hand; it cannot say what follows, so it is only read.", "Name": "stop-owl-shacl-hint"},
+      {"PageTextId": "settings-title", "Text": "Settings", "Name": "settings-title"},
+      {"PageTextId": "settings-previous-title", "Text": "The previous app", "Name": "settings-previous-title"},
+      {"PageTextId": "settings-previous-text", "Text": "Before the line of stops this app was four tabs: Talisman's explainer and the town as two sides of one coin, with the concept form, the ontology form and OWL and SHACL down the line. The five-part series One Town, One Ontology shows it. It is still here, on the same town: a change made there is on every stop.", "Name": "settings-previous-text"},
+      {"PageTextId": "settings-previous-link", "Text": "Open the previous app", "Name": "settings-previous-link"},
       {"PageTextId": "bar-blank-hint", "Text": "Switch every fact and every rule off, to build the town up from nothing. Nothing is removed, and nothing is saved until you save.", "Name": "bar-blank-hint"},
       {"PageTextId": "bar-blank-done", "Text": "Every fact and every rule is switched off. Nothing was removed.", "Name": "bar-blank-done"}
     ]
@@ -2122,6 +2141,33 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {"RulebookToolId": "sdlaf-linkml", "Label": "LinkML, both ways", "Adds": "The model as a LinkML schema, every lookup, aggregation and formula carried as it is written, and its rows as LinkML data. Import the data again: the edits come back as her facts.", "Href": null, "LinkText": null, "SortOrder": 8, "Form": "sdlaf", "Name": "LinkML, both ways"},
       {"RulebookToolId": "sdlaf-editor", "Label": "Rulebook editor", "Adds": "The generated editor for tables, fields and formulas, opened on the model's rulebook, with its own database and API.", "Href": "editor", "LinkText": "Open the model's rulebook editor", "SortOrder": 9, "Form": "sdlaf", "Name": "Rulebook editor"},
       {"RulebookToolId": "sdlaf-rulebook", "Label": "The rulebook", "Adds": "One JSON file holds the model's rulebook, one field or one row per line. Save writes it with the ontology's.", "Href": "/file.html?form=sdlaf", "LinkText": "Open the file", "SortOrder": 10, "Form": "sdlaf", "Name": "The rulebook"}
+    ]
+  },
+  "Stops": {
+    "Description": "The line of stops, where the app opens: the forms one rulebook is shown in, in walking order. Every stop is the same page: its own editor on the left, the town's graph on the right.",
+    "schema": [
+      {"name": "StopId", "datatype": "string", "type": "raw", "nullable": false, "Description": "Key of the stop; the address of its page names it (/v2/?stop=<StopId>)."},
+      {"name": "Number", "datatype": "integer", "type": "raw", "nullable": false, "Description": "The stop's place in the line, from 1. The line returns to its first stop after its last."},
+      {"name": "Label", "datatype": "string", "type": "raw", "nullable": false, "Description": "The stop's name."},
+      {"name": "ChipLabel", "datatype": "string", "type": "raw", "nullable": false, "Description": "The stop's name in the line of stops in the header, where there is little room."},
+      {"name": "Shows", "datatype": "string", "type": "raw", "nullable": false, "Description": "What a reader sees at this stop: the form the rulebook is shown in."},
+      {"name": "Adds", "datatype": "string", "type": "raw", "nullable": false, "Description": "What a reader can add at this stop."},
+      {"name": "EditorPath", "datatype": "string", "type": "raw", "nullable": false, "Description": "The page of this app the stop shows on its left side: the stop's own editor. The town's graph is on the right of every stop."},
+      {"name": "Form", "datatype": "string", "type": "raw", "nullable": false, "Description": "Which form of the rulebook the stop acts on (ontology, concept or sdlaf): the header's engines, tools and files are that form's."},
+      {"name": "FileKind", "datatype": "string", "type": "raw", "nullable": true, "Description": "The kind of file the stop sends out and takes back (owl, linkml or excel); blank for a stop that is edited in place or only read."},
+      {"name": "Name", "datatype": "string", "type": "calculated", "nullable": false, "Description": "Order 1. The stop's name.", "formula": "={{Label}}"}
+    ],
+    "data": [
+      {"StopId": "graph", "Number": 1, "Label": "Graph", "ChipLabel": "Graph", "Shows": "Talisman's explainer: the cast, the links between them and what follows.", "Adds": "A fact, by the form or by dragging one person onto another; a rule, by its switch.", "EditorPath": "/v1/index.html?frame=editor", "Form": "ontology", "FileKind": null, "Name": "Graph"},
+      {"StopId": "owl", "Number": 2, "Label": "OWL and SHACL", "ChipLabel": "OWL and SHACL", "Shows": "The Turtle an ontologist opens, edited on the page, and the SHACL checks beside it, which are only read.", "Adds": "An axiom or a fact, typed into the text, or into the file in a tool such as Protégé.", "EditorPath": "/v2/stop-owl.html?frame=editor", "Form": "ontology", "FileKind": "owl", "Name": "OWL and SHACL"},
+      {"StopId": "linkml", "Number": 3, "Label": "LinkML", "ChipLabel": "LinkML", "Shows": "The same model as a LinkML schema and its data.", "Adds": "An individual or a fact, in the data file.", "EditorPath": "/v2/stop-file.html?stop=linkml&frame=editor", "Form": "concept", "FileKind": "linkml", "Name": "LinkML"},
+      {"StopId": "ontology", "Number": 4, "Label": "Ontology editor", "ChipLabel": "Ontology", "Shows": "The OWL as tables: things, properties, statements, axioms and rules.", "Adds": "A property, an axiom or a statement.", "EditorPath": "/v1/admin.html?frame=editor", "Form": "ontology", "FileKind": null, "Name": "Ontology editor"},
+      {"StopId": "concepts", "Number": 5, "Label": "Concept editor", "ChipLabel": "Concepts", "Shows": "A table per class and per property, as a domain expert would lay it out.", "Adds": "A class, a property or a row.", "EditorPath": "/v1/concepts.html?frame=editor", "Form": "concept", "FileKind": null, "Name": "Concept editor"},
+      {"StopId": "postgres", "Number": 6, "Label": "Postgres database", "ChipLabel": "Postgres", "Shows": "The town as the tables of the database generated from the rulebook, where a fact is a row and a rule is a column.", "Adds": "A row: a person, or a link between two people.", "EditorPath": "/v1/sdlaf.html?frame=tables", "Form": "sdlaf", "FileKind": null, "Name": "Postgres database"},
+      {"StopId": "rulebook", "Number": 7, "Label": "Rulebook editor", "ChipLabel": "Rulebook", "Shows": "The general-purpose editor every Effortless rulebook gets, on the town's rulebook: a tool that knows nothing about the town edits it.", "Adds": "A row, a field or a formula; its own Save brings it back.", "EditorPath": "/v1/editor.html?form=sdlaf&frame=editor", "Form": "sdlaf", "FileKind": null, "Name": "Rulebook editor"},
+      {"StopId": "portal", "Number": 8, "Label": "Concept Portal", "ChipLabel": "Concept Portal", "Shows": "A page made for this town, on the same model: screens named for what people do, not for tables.", "Adds": "Whatever its screens allow.", "EditorPath": "/sdlaf-model/office/", "Form": "sdlaf", "FileKind": null, "Name": "Concept Portal"},
+      {"StopId": "excel", "Number": 9, "Label": "Excel", "ChipLabel": "Excel", "Shows": "The workbook: a sheet per table, and every rule a live formula.", "Adds": "A row or a cell, in Excel.", "EditorPath": "/v2/stop-file.html?stop=excel&frame=editor", "Form": "sdlaf", "FileKind": "excel", "Name": "Excel"},
+      {"StopId": "docs", "Number": 10, "Label": "Docs", "ChipLabel": "Docs", "Shows": "The rules in plain language, in 16 languages.", "Adds": "Nothing: this stop is only read.", "EditorPath": "/sdlaf-model/rulespeak/rulespeak.html", "Form": "sdlaf", "FileKind": null, "Name": "Docs"}
     ]
   },
   "RulebookVersions": {
@@ -7151,6 +7197,21 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         ],
         "structure": null
       },
+      "Stops.Name": {
+        "table": "Stops",
+        "field": "Name",
+        "kind": "formula",
+        "rule": "A stop's name is the same as its label.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Stops",
+            "field": "Label",
+            "label": "label"
+          }
+        ],
+        "structure": null
+      },
       "RulebookVersions.Name": {
         "table": "RulebookVersions",
         "field": "Name",
@@ -7256,6 +7317,9 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       ],
       "RulebookTools": [
         "A rulebook tool **must** have a label; an adds; a sort order; and a form."
+      ],
+      "Stops": [
+        "A stop **must** have a number; a label; a chip label; a shows; an adds; an editor path; and a form."
       ]
     },
     "connectors": {
@@ -7288,6 +7352,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "PageTexts": "page text",
       "Engines": "engine",
       "RulebookTools": "rulebook tool",
+      "Stops": "stop",
       "RulebookVersions": "rulebook version",
       "ERBTables": "ERB table",
       "ERBFields": "ERB field",
@@ -12019,6 +12084,22 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "structure": null,
         "plain": "Label"
       },
+      "Stops.Name": {
+        "table": "Stops",
+        "field": "Name",
+        "kind": "formula",
+        "rule": "حقل «name» في سجل «stop» يطابق حقل «label» في السجل نفسه.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Stops",
+            "field": "Label",
+            "label": "label"
+          }
+        ],
+        "structure": null,
+        "plain": "Label"
+      },
       "RulebookVersions.Name": {
         "table": "RulebookVersions",
         "field": "Name",
@@ -12125,6 +12206,9 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       ],
       "RulebookTools": [
         "في كل سجل «rulebook tool»، **يجب أن** تُحدّد قيمة حقل «label»، وحقل «adds»، وحقل «sort order»، وحقل «form»."
+      ],
+      "Stops": [
+        "في كل سجل «stop»، **يجب أن** تُحدّد قيمة حقل «number»، وحقل «label»، وحقل «chip label»، وحقل «shows»، وحقل «adds»، وحقل «editor path»، وحقل «form»."
       ]
     },
     "connectors": {
@@ -12157,6 +12241,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "PageTexts": "page text",
       "Engines": "engine",
       "RulebookTools": "rulebook tool",
+      "Stops": "stop",
       "RulebookVersions": "rulebook version",
       "ERBTables": "ERB table",
       "ERBFields": "ERB field",
@@ -16888,6 +16973,22 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "structure": null,
         "plain": "Label"
       },
+      "Stops.Name": {
+        "table": "Stops",
+        "field": "Name",
+        "kind": "formula",
+        "rule": "Ein Stop: Name entspricht Label.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Stops",
+            "field": "Label",
+            "label": "label"
+          }
+        ],
+        "structure": null,
+        "plain": "Label"
+      },
       "RulebookVersions.Name": {
         "table": "RulebookVersions",
         "field": "Name",
@@ -16994,6 +17095,9 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       ],
       "RulebookTools": [
         "Ein Rulebook Tool **muss** ein Label; ein Adds; ein Sort Order; und ein Form haben."
+      ],
+      "Stops": [
+        "Ein Stop **muss** ein Number; ein Label; ein Chip Label; ein Shows; ein Adds; ein Editor Path; und ein Form haben."
       ]
     },
     "connectors": {
@@ -17026,6 +17130,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "PageTexts": "Page Text",
       "Engines": "Engine",
       "RulebookTools": "Rulebook Tool",
+      "Stops": "Stop",
       "RulebookVersions": "Rulebook Version",
       "ERBTables": "ERB Table",
       "ERBFields": "ERB Field",
@@ -21757,6 +21862,22 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "structure": null,
         "plain": "Label"
       },
+      "Stops.Name": {
+        "table": "Stops",
+        "field": "Name",
+        "kind": "formula",
+        "rule": "Un stop: name es igual a label.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Stops",
+            "field": "Label",
+            "label": "label"
+          }
+        ],
+        "structure": null,
+        "plain": "Label"
+      },
       "RulebookVersions.Name": {
         "table": "RulebookVersions",
         "field": "Name",
@@ -21863,6 +21984,9 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       ],
       "RulebookTools": [
         "Un rulebook tool **debe** tener un label; un adds; un sort order; y un form."
+      ],
+      "Stops": [
+        "Un stop **debe** tener un number; un label; un chip label; un shows; un adds; un editor path; y un form."
       ]
     },
     "connectors": {
@@ -21895,6 +22019,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "PageTexts": "page text",
       "Engines": "engine",
       "RulebookTools": "rulebook tool",
+      "Stops": "stop",
       "RulebookVersions": "rulebook version",
       "ERBTables": "ERB table",
       "ERBFields": "ERB field",
@@ -26626,6 +26751,22 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "structure": null,
         "plain": "Label"
       },
+      "Stops.Name": {
+        "table": "Stops",
+        "field": "Name",
+        "kind": "formula",
+        "rule": "Un stop : name est identique à label.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Stops",
+            "field": "Label",
+            "label": "label"
+          }
+        ],
+        "structure": null,
+        "plain": "Label"
+      },
       "RulebookVersions.Name": {
         "table": "RulebookVersions",
         "field": "Name",
@@ -26732,6 +26873,9 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       ],
       "RulebookTools": [
         "Un rulebook tool **doit** avoir un label; un adds; un sort order; et un form."
+      ],
+      "Stops": [
+        "Un stop **doit** avoir un number; un label; un chip label; un shows; un adds; un editor path; et un form."
       ]
     },
     "connectors": {
@@ -26764,6 +26908,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "PageTexts": "page text",
       "Engines": "engine",
       "RulebookTools": "rulebook tool",
+      "Stops": "stop",
       "RulebookVersions": "rulebook version",
       "ERBTables": "ERB table",
       "ERBFields": "ERB field",
@@ -31495,6 +31640,22 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "structure": null,
         "plain": "Label"
       },
+      "Stops.Name": {
+        "table": "Stops",
+        "field": "Name",
+        "kind": "formula",
+        "rule": "stop का “name” उसके “label” के समान है।",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Stops",
+            "field": "Label",
+            "label": "label"
+          }
+        ],
+        "structure": null,
+        "plain": "Label"
+      },
       "RulebookVersions.Name": {
         "table": "RulebookVersions",
         "field": "Name",
@@ -31601,6 +31762,9 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       ],
       "RulebookTools": [
         "rulebook tool को label, adds, sort order और form रखना **अनिवार्य** है।"
+      ],
+      "Stops": [
+        "stop को number, label, chip label, shows, adds, editor path और form रखना **अनिवार्य** है।"
       ]
     },
     "connectors": {
@@ -31633,6 +31797,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "PageTexts": "page text",
       "Engines": "engine",
       "RulebookTools": "rulebook tool",
+      "Stops": "stop",
       "RulebookVersions": "rulebook version",
       "ERBTables": "ERB table",
       "ERBFields": "ERB field",
@@ -36364,6 +36529,22 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "structure": null,
         "plain": "Label"
       },
+      "Stops.Name": {
+        "table": "Stops",
+        "field": "Name",
+        "kind": "formula",
+        "rule": "Untuk setiap stop, name sama dengan label.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Stops",
+            "field": "Label",
+            "label": "label"
+          }
+        ],
+        "structure": null,
+        "plain": "Label"
+      },
       "RulebookVersions.Name": {
         "table": "RulebookVersions",
         "field": "Name",
@@ -36470,6 +36651,9 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       ],
       "RulebookTools": [
         "Setiap rulebook tool **harus** memiliki label, adds, sort order, dan form."
+      ],
+      "Stops": [
+        "Setiap stop **harus** memiliki number, label, chip label, shows, adds, editor path, dan form."
       ]
     },
     "connectors": {
@@ -36502,6 +36686,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "PageTexts": "page text",
       "Engines": "engine",
       "RulebookTools": "rulebook tool",
+      "Stops": "stop",
       "RulebookVersions": "rulebook version",
       "ERBTables": "ERB table",
       "ERBFields": "ERB field",
@@ -41233,6 +41418,22 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "structure": null,
         "plain": "Label"
       },
+      "Stops.Name": {
+        "table": "Stops",
+        "field": "Name",
+        "kind": "formula",
+        "rule": "Un stop: name è uguale a label.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Stops",
+            "field": "Label",
+            "label": "label"
+          }
+        ],
+        "structure": null,
+        "plain": "Label"
+      },
       "RulebookVersions.Name": {
         "table": "RulebookVersions",
         "field": "Name",
@@ -41339,6 +41540,9 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       ],
       "RulebookTools": [
         "Un rulebook tool **deve** avere un label; un adds; un sort order; e un form."
+      ],
+      "Stops": [
+        "Un stop **deve** avere un number; un label; un chip label; un shows; un adds; un editor path; e un form."
       ]
     },
     "connectors": {
@@ -41371,6 +41575,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "PageTexts": "page text",
       "Engines": "engine",
       "RulebookTools": "rulebook tool",
+      "Stops": "stop",
       "RulebookVersions": "rulebook version",
       "ERBTables": "ERB table",
       "ERBFields": "ERB field",
@@ -46102,6 +46307,22 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "structure": null,
         "plain": "Label"
       },
+      "Stops.Name": {
+        "table": "Stops",
+        "field": "Name",
+        "kind": "formula",
+        "rule": "stopの「name」は label と同じです。",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Stops",
+            "field": "Label",
+            "label": "label"
+          }
+        ],
+        "structure": null,
+        "plain": "Label"
+      },
       "RulebookVersions.Name": {
         "table": "RulebookVersions",
         "field": "Name",
@@ -46208,6 +46429,9 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       ],
       "RulebookTools": [
         "rulebook toolは label、adds、sort order、およびform を持た**なければなりません**。"
+      ],
+      "Stops": [
+        "stopは number、label、chip label、shows、adds、editor path、およびform を持た**なければなりません**。"
       ]
     },
     "connectors": {
@@ -46240,6 +46464,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "PageTexts": "page text",
       "Engines": "engine",
       "RulebookTools": "rulebook tool",
+      "Stops": "stop",
       "RulebookVersions": "rulebook version",
       "ERBTables": "ERB table",
       "ERBFields": "ERB field",
@@ -50971,6 +51196,22 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "structure": null,
         "plain": "Label"
       },
+      "Stops.Name": {
+        "table": "Stops",
+        "field": "Name",
+        "kind": "formula",
+        "rule": "‘stop’ 레코드의 ‘name’ 값은 같은 레코드의 ‘label’ 값과 같습니다.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Stops",
+            "field": "Label",
+            "label": "label"
+          }
+        ],
+        "structure": null,
+        "plain": "Label"
+      },
       "RulebookVersions.Name": {
         "table": "RulebookVersions",
         "field": "Name",
@@ -51077,6 +51318,9 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       ],
       "RulebookTools": [
         "‘rulebook tool’ 레코드는 ‘label’, ‘adds’, ‘sort order’ 및 ‘form’ 값을 포함**해야 합니다**."
+      ],
+      "Stops": [
+        "‘stop’ 레코드는 ‘number’, ‘label’, ‘chip label’, ‘shows’, ‘adds’, ‘editor path’ 및 ‘form’ 값을 포함**해야 합니다**."
       ]
     },
     "connectors": {
@@ -51109,6 +51353,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "PageTexts": "page text",
       "Engines": "engine",
       "RulebookTools": "rulebook tool",
+      "Stops": "stop",
       "RulebookVersions": "rulebook version",
       "ERBTables": "ERB table",
       "ERBFields": "ERB field",
@@ -55840,6 +56085,22 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "structure": null,
         "plain": "Label"
       },
+      "Stops.Name": {
+        "table": "Stops",
+        "field": "Name",
+        "kind": "formula",
+        "rule": "Een stop: name is gelijk aan label.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Stops",
+            "field": "Label",
+            "label": "label"
+          }
+        ],
+        "structure": null,
+        "plain": "Label"
+      },
       "RulebookVersions.Name": {
         "table": "RulebookVersions",
         "field": "Name",
@@ -55946,6 +56207,9 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       ],
       "RulebookTools": [
         "Een rulebook tool **moet** een label; een adds; een sort order; en een form hebben."
+      ],
+      "Stops": [
+        "Een stop **moet** een number; een label; een chip label; een shows; een adds; een editor path; en een form hebben."
       ]
     },
     "connectors": {
@@ -55978,6 +56242,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "PageTexts": "page text",
       "Engines": "engine",
       "RulebookTools": "rulebook tool",
+      "Stops": "stop",
       "RulebookVersions": "rulebook version",
       "ERBTables": "ERB table",
       "ERBFields": "ERB field",
@@ -60709,6 +60974,22 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "structure": null,
         "plain": "Label"
       },
+      "Stops.Name": {
+        "table": "Stops",
+        "field": "Name",
+        "kind": "formula",
+        "rule": "Um stop: name é igual a label.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Stops",
+            "field": "Label",
+            "label": "label"
+          }
+        ],
+        "structure": null,
+        "plain": "Label"
+      },
       "RulebookVersions.Name": {
         "table": "RulebookVersions",
         "field": "Name",
@@ -60815,6 +61096,9 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       ],
       "RulebookTools": [
         "Um rulebook tool **deve** ter um label; um adds; um sort order; e um form."
+      ],
+      "Stops": [
+        "Um stop **deve** ter um number; um label; um chip label; um shows; um adds; um editor path; e um form."
       ]
     },
     "connectors": {
@@ -60847,6 +61131,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "PageTexts": "page text",
       "Engines": "engine",
       "RulebookTools": "rulebook tool",
+      "Stops": "stop",
       "RulebookVersions": "rulebook version",
       "ERBTables": "ERB table",
       "ERBFields": "ERB field",
@@ -65578,6 +65863,22 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "structure": null,
         "plain": "Label"
       },
+      "Stops.Name": {
+        "table": "Stops",
+        "field": "Name",
+        "kind": "formula",
+        "rule": "Stop: «name» совпадает с label.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Stops",
+            "field": "Label",
+            "label": "label"
+          }
+        ],
+        "structure": null,
+        "plain": "Label"
+      },
       "RulebookVersions.Name": {
         "table": "RulebookVersions",
         "field": "Name",
@@ -65684,6 +65985,9 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       ],
       "RulebookTools": [
         "Rulebook tool **обязан** иметь label; adds; sort order; и form."
+      ],
+      "Stops": [
+        "Stop **обязан** иметь number; label; chip label; shows; adds; editor path; и form."
       ]
     },
     "connectors": {
@@ -65716,6 +66020,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "PageTexts": "page text",
       "Engines": "engine",
       "RulebookTools": "rulebook tool",
+      "Stops": "stop",
       "RulebookVersions": "rulebook version",
       "ERBTables": "ERB table",
       "ERBFields": "ERB field",
@@ -70447,6 +70752,22 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "structure": null,
         "plain": "Label"
       },
+      "Stops.Name": {
+        "table": "Stops",
+        "field": "Name",
+        "kind": "formula",
+        "rule": "“stop” kaydının “name” alanı, “label” alanı ile aynı değeri taşır.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Stops",
+            "field": "Label",
+            "label": "label"
+          }
+        ],
+        "structure": null,
+        "plain": "Label"
+      },
       "RulebookVersions.Name": {
         "table": "RulebookVersions",
         "field": "Name",
@@ -70553,6 +70874,9 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       ],
       "RulebookTools": [
         "“rulebook tool” kaydı, “label” alanı, “adds” alanı, “sort order” alanı ve “form” alanı dolu olmak **zorundadır**."
+      ],
+      "Stops": [
+        "“stop” kaydı, “number” alanı, “label” alanı, “chip label” alanı, “shows” alanı, “adds” alanı, “editor path” alanı ve “form” alanı dolu olmak **zorundadır**."
       ]
     },
     "connectors": {
@@ -70585,6 +70909,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "PageTexts": "page text",
       "Engines": "engine",
       "RulebookTools": "rulebook tool",
+      "Stops": "stop",
       "RulebookVersions": "rulebook version",
       "ERBTables": "ERB table",
       "ERBFields": "ERB field",
@@ -75316,6 +75641,22 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "structure": null,
         "plain": "Label"
       },
+      "Stops.Name": {
+        "table": "Stops",
+        "field": "Name",
+        "kind": "formula",
+        "rule": "Trường “name” của mỗi stop có cùng giá trị với trường “label” của chính stop đó.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Stops",
+            "field": "Label",
+            "label": "label"
+          }
+        ],
+        "structure": null,
+        "plain": "Label"
+      },
       "RulebookVersions.Name": {
         "table": "RulebookVersions",
         "field": "Name",
@@ -75422,6 +75763,9 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       ],
       "RulebookTools": [
         "Mỗi rulebook tool **phải** có label, adds, sort order và form."
+      ],
+      "Stops": [
+        "Mỗi stop **phải** có number, label, chip label, shows, adds, editor path và form."
       ]
     },
     "connectors": {
@@ -75454,6 +75798,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "PageTexts": "page text",
       "Engines": "engine",
       "RulebookTools": "rulebook tool",
+      "Stops": "stop",
       "RulebookVersions": "rulebook version",
       "ERBTables": "ERB table",
       "ERBFields": "ERB field",
@@ -80185,6 +80530,22 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "structure": null,
         "plain": "Label"
       },
+      "Stops.Name": {
+        "table": "Stops",
+        "field": "Name",
+        "kind": "formula",
+        "rule": "stop的“name”与 label 相同。",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Stops",
+            "field": "Label",
+            "label": "label"
+          }
+        ],
+        "structure": null,
+        "plain": "Label"
+      },
       "RulebookVersions.Name": {
         "table": "RulebookVersions",
         "field": "Name",
@@ -80291,6 +80652,9 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       ],
       "RulebookTools": [
         "rulebook tool**必须**具有label、adds、sort order,且form。"
+      ],
+      "Stops": [
+        "stop**必须**具有number、label、chip label、shows、adds、editor path,且form。"
       ]
     },
     "connectors": {
@@ -80323,6 +80687,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "PageTexts": "page text",
       "Engines": "engine",
       "RulebookTools": "rulebook tool",
+      "Stops": "stop",
       "RulebookVersions": "rulebook version",
       "ERBTables": "ERB table",
       "ERBFields": "ERB field",
@@ -80346,4 +80711,4 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "ERBDiscountTiers": "ERB discount tier"
     }
   }
-}, stamp: "a59d541cdf5e717e" };
+}, stamp: "4d05118f7024464e" };

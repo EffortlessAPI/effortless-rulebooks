@@ -662,6 +662,32 @@ _ƒ indica una colonna calcolata._
 
 | Termine | Descrizione | Commento narrativo |
 |------|-------------|-------------------|
+| **Stop** | The line of stops, where the app opens: the forms one rulebook is shown in, in walking order. Every stop is the same page: its own editor on the left, the town's graph on the right. | — |
+| Number | Un attributo definito. | _The stop's place in the line, from 1. The line returns to its first stop after its last._ |
+| Label | Un attributo definito. | _The stop's name._ |
+| Chip Label | Un attributo definito. | _The stop's name in the line of stops in the header, where there is little room._ |
+| Shows | Un attributo definito. | _What a reader sees at this stop: the form the rulebook is shown in._ |
+| Adds | Un attributo definito. | _What a reader can add at this stop._ |
+| Editor Path | Un attributo definito. | _The page of this app the stop shows on its left side: the stop's own editor. The town's graph is on the right of every stop._ |
+| Form | Un attributo definito. | _Which form of the rulebook the stop acts on (ontology, concept or sdlaf): the header's engines, tools and files are that form's._ |
+| File Kind | Un attributo definito. | _The kind of file the stop sends out and takes back (owl, linkml or excel); blank for a stop that is edited in place or only read._ |
+| Name | Uguale a label. | _Order 1. The stop's name._ |
+
+<details open>
+<summary>Dati di esempio</summary>
+
+| Number | Label | Chip Label | Shows | Adds | Editor Path | Form | File Kind | Name ƒ |
+|---|---|---|---|---|---|---|---|---|
+| 1 | Graph | Graph | Talisman's explainer: the cast, the links between them and what follows. | A fact, by the form or by dragging one person onto another; a rule, by its switch. | /v1/index.html?frame=editor | ontology | — | Graph |
+| 2 | OWL and SHACL | OWL and SHACL | The Turtle an ontologist opens, edited on the page, and the SHACL checks beside it, which are only read. | An axiom or a fact, typed into the text, or into the file in a tool such as Protégé. | /v2/stop-owl.html?frame=editor | ontology | owl | OWL and SHACL |
+| 3 | LinkML | LinkML | The same model as a LinkML schema and its data. | An individual or a fact, in the data file. | /v2/stop-file.html?stop=linkml&frame=editor | concept | linkml | LinkML |
+
+_ƒ indica una colonna calcolata._
+
+</details>
+
+| Termine | Descrizione | Commento narrativo |
+|------|-------------|-------------------|
 | **Rulebook Version** | The versions of the rulebook after version 1, one row per version. Version 1 is this rulebook file, what the platform builds; every later version is a Save in the app, kept here, in the app's own database, and never in this file. A database the build loads again from this file has none (Dev's versions go with it); a published stage's database keeps its own. The app reads them from the view and writes the base table, and keeps the table out of the town: its rows are no change to save, no engine mirrors them, and Excel and the concept form leave it out. Make v1 writes a version into the rulebook file as the new version 1. | — |
 | Number | Un attributo definito. | _The version's number, 2 or more (version 1 is the rulebook file). A Save whose rows say what a kept version says is that version again and adds no row._ |
 | Version Name | Un attributo definito. | _The name the version was saved under; blank when it was given none._ |
@@ -1104,6 +1130,7 @@ il libro delle regole già calcola (referenziato come DR-N nelle regole definito
 - Un page text **deve** avere un text.
 - Un engine **deve** avere un label; un substrate; un description; e un sort order, e registrare se è un default.
 - Un rulebook tool **deve** avere un label; un adds; un sort order; e un form.
+- Un stop **deve** avere un number; un label; un chip label; un shows; un adds; un editor path; e un form.
 
 ## 4 Regole definitorie
 
@@ -1272,7 +1299,8 @@ legnosa — un segnale per una riscrittura opzionale, non un difetto._
 | **DR-155 Name** | Un page text: name è uguale a page text ID. |
 | **DR-156 Name** | Un engine: name è uguale a label. |
 | **DR-157 Name** | Un rulebook tool: name è uguale a label. |
-| **DR-158 Name** | Un rulebook version: name è calcolato come «v», seguito da il number. |
+| **DR-158 Name** | Un stop: name è uguale a label. |
+| **DR-159 Name** | Un rulebook version: name è calcolato come «v», seguito da il number. |
 
 ## 5 Tracciabilità allo schema
 
@@ -1438,6 +1466,7 @@ la stessa logica che il libro delle regole memorizza, scritta per un lettore di 
 | **PageTexts.Name** | formula | `PageTextId` |
 | **Engines.Name** | formula | `Label` |
 | **RulebookTools.Name** | formula | `Label` |
+| **Stops.Name** | formula | `Label` |
 | **RulebookVersions.Name** | formula | `Concat("v", Number)` |
 
 ---

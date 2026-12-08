@@ -2195,6 +2195,68 @@ export function loadRulebookToolsRows(file: string): RulebookToolsRow[] {
 }
 
 // =============================================================================
+// STOPS TABLE
+// The line of stops, where the app opens: the forms one rulebook is shown in, in walking order. Every stop is the same page: its own editor on the left, the town's graph on the right.
+// =============================================================================
+
+/** A row in the Stops table. */
+export interface StopsRow {
+  /** Key of the stop; the address of its page names it (/v2/?stop=<StopId>). */
+  stop_id: string;
+  /** The stop's place in the line, from 1. The line returns to its first stop after its last. */
+  number: number;
+  /** The stop's name. */
+  label: string;
+  /** The stop's name in the line of stops in the header, where there is little room. */
+  chip_label: string;
+  /** What a reader sees at this stop: the form the rulebook is shown in. */
+  shows: string;
+  /** What a reader can add at this stop. */
+  adds: string;
+  /** The page of this app the stop shows on its left side: the stop's own editor. The town's graph is on the right of every stop. */
+  editor_path: string;
+  /** Which form of the rulebook the stop acts on (ontology, concept or sdlaf): the header's engines, tools and files are that form's. */
+  form: string;
+  /** The kind of file the stop sends out and takes back (owl, linkml or excel); blank for a stop that is edited in place or only read. */
+  file_kind: string | null;
+  /** Order 1. The stop's name. */
+  name: string | null;
+  _erb_errors?: Record<string, string>;
+}
+
+const stopsFieldTypes: Record<string, FieldType> = {
+  stop_id: "string",
+  number: "int",
+  label: "string",
+  chip_label: "string",
+  shows: "string",
+  adds: "string",
+  editor_path: "string",
+  form: "string",
+  file_kind: "*string",
+  name: "*string",
+};
+
+/** Computes the Name calculated field.
+ *  Order 1. The stop's name.
+ *  Formula: ={{Label}} */
+export function calcStopsName(tc: StopsRow): string | null {
+  return toStringPtr(vStrPlain(tc.label));
+}
+
+/** Computes every calculated field of the row in dependency order. */
+export function computeStops(tc: StopsRow): StopsRow {
+  // Level 1
+  calcGuard(tc, stopsFieldTypes, "name", () => { tc.name = calcStopsName(tc); });
+  return tc;
+}
+
+/** Reads Stops rows from a JSON array file. */
+export function loadStopsRows(file: string): StopsRow[] {
+  return loadRows(file, { fields: stopsFieldTypes }) as unknown as StopsRow[];
+}
+
+// =============================================================================
 // RULEBOOKVERSIONS TABLE
 // The versions of the rulebook after version 1, one row per version. Version 1 is this rulebook file, what the platform builds; every later version is a Save in the app, kept here, in the app's own database, and never in this file. A database the build loads again from this file has none (Dev's versions go with it); a published stage's database keeps its own. The app reads them from the view and writes the base table, and keeps the table out of the town: its rows are no change to save, no engine mirrors them, and Excel and the concept form leave it out. Make v1 writes a version into the rulebook file as the new version 1.
 // =============================================================================
@@ -3179,7 +3241,7 @@ export function loadERBDiscountTiersRows(file: string): ERBDiscountTiersRow[] {
 }
 
 /** Bounds the runner's passes over the dataset. */
-export const calculatedFieldCount = 77;
+export const calculatedFieldCount = 78;
 
 /** Every table, in rulebook order. */
 export const erbTables: TableSpec[] = [
@@ -3478,7 +3540,7 @@ export const erbTables: TableSpec[] = [
       { field: "name", deps: ["layout_slot_id"], run: (tc: any) => calcGuard(tc, layoutSlotsFieldTypes, "name", () => { tc.name = calcLayoutSlotsName(tc as LayoutSlotsRow); }) },],
     lookups: [],
     aggregations: [] },
-  { name: "PageTexts", file: "page_texts", rulebookRows: 333, fields: pageTextsFieldTypes,
+  { name: "PageTexts", file: "page_texts", rulebookRows: 352, fields: pageTextsFieldTypes,
     columns: { page_text_id: "PageTextId", text: "Text", name: "Name" },
     stored: ["page_text_id", "text"],
     compute: (row: any) => computePageTexts(row as PageTextsRow),
@@ -3500,6 +3562,14 @@ export const erbTables: TableSpec[] = [
     compute: (row: any) => computeRulebookTools(row as RulebookToolsRow),
     calcs: [
       { field: "name", deps: ["label"], run: (tc: any) => calcGuard(tc, rulebookToolsFieldTypes, "name", () => { tc.name = calcRulebookToolsName(tc as RulebookToolsRow); }) },],
+    lookups: [],
+    aggregations: [] },
+  { name: "Stops", file: "stops", rulebookRows: 10, fields: stopsFieldTypes,
+    columns: { stop_id: "StopId", number: "Number", label: "Label", chip_label: "ChipLabel", shows: "Shows", adds: "Adds", editor_path: "EditorPath", form: "Form", file_kind: "FileKind", name: "Name" },
+    stored: ["stop_id", "number", "label", "chip_label", "shows", "adds", "editor_path", "form", "file_kind"],
+    compute: (row: any) => computeStops(row as StopsRow),
+    calcs: [
+      { field: "name", deps: ["label"], run: (tc: any) => calcGuard(tc, stopsFieldTypes, "name", () => { tc.name = calcStopsName(tc as StopsRow); }) },],
     lookups: [],
     aggregations: [] },
   { name: "RulebookVersions", file: "rulebook_versions", rulebookRows: 0, fields: rulebookVersionsFieldTypes,

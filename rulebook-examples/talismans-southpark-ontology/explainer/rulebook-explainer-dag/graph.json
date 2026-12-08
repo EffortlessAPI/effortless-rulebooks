@@ -62537,6 +62537,101 @@
         "Name": "bar-blank"
       },
       {
+        "PageTextId": "line-label",
+        "Text": "One model, ten forms:",
+        "Name": "line-label"
+      },
+      {
+        "PageTextId": "line-settings",
+        "Text": "Settings",
+        "Name": "line-settings"
+      },
+      {
+        "PageTextId": "stop-page-title",
+        "Text": "South Park: {stop}",
+        "Name": "stop-page-title"
+      },
+      {
+        "PageTextId": "stop-graph-label",
+        "Text": "The town's graph, always in view",
+        "Name": "stop-graph-label"
+      },
+      {
+        "PageTextId": "stop-adds",
+        "Text": "What you can add here: {adds}",
+        "Name": "stop-adds"
+      },
+      {
+        "PageTextId": "stop-next",
+        "Text": "Next: {stop}",
+        "Name": "stop-next"
+      },
+      {
+        "PageTextId": "stop-next-first",
+        "Text": "Back to the {stop}",
+        "Name": "stop-next-first"
+      },
+      {
+        "PageTextId": "stop-file-hint",
+        "Text": "Download the file with the buttons under this stop, change it in a tool of your own and upload it again: the graph beside this page follows.",
+        "Name": "stop-file-hint"
+      },
+      {
+        "PageTextId": "stop-owl-tab-owl",
+        "Text": "OWL",
+        "Name": "stop-owl-tab-owl"
+      },
+      {
+        "PageTextId": "stop-owl-tab-shacl",
+        "Text": "SHACL (read only)",
+        "Name": "stop-owl-tab-shacl"
+      },
+      {
+        "PageTextId": "stop-owl-lines",
+        "Text": "{count} lines",
+        "Name": "stop-owl-lines"
+      },
+      {
+        "PageTextId": "stop-owl-apply",
+        "Text": "Apply the text",
+        "Name": "stop-owl-apply"
+      },
+      {
+        "PageTextId": "stop-owl-undo",
+        "Text": "Undo my edits",
+        "Name": "stop-owl-undo"
+      },
+      {
+        "PageTextId": "stop-owl-apply-hint",
+        "Text": "The text is taken the way an uploaded file is: it is the whole ontology, and it arrives as unsaved changes. A line that cannot be read is named, and nothing is taken until it is fixed.",
+        "Name": "stop-owl-apply-hint"
+      },
+      {
+        "PageTextId": "stop-owl-shacl-hint",
+        "Text": "The checks the build writes from the town's model. A shape checks the data in hand; it cannot say what follows, so it is only read.",
+        "Name": "stop-owl-shacl-hint"
+      },
+      {
+        "PageTextId": "settings-title",
+        "Text": "Settings",
+        "Name": "settings-title"
+      },
+      {
+        "PageTextId": "settings-previous-title",
+        "Text": "The previous app",
+        "Name": "settings-previous-title"
+      },
+      {
+        "PageTextId": "settings-previous-text",
+        "Text": "Before the line of stops this app was four tabs: Talisman's explainer and the town as two sides of one coin, with the concept form, the ontology form and OWL and SHACL down the line. The five-part series One Town, One Ontology shows it. It is still here, on the same town: a change made there is on every stop.",
+        "Name": "settings-previous-text"
+      },
+      {
+        "PageTextId": "settings-previous-link",
+        "Text": "Open the previous app",
+        "Name": "settings-previous-link"
+      },
+      {
         "PageTextId": "bar-blank-hint",
         "Text": "Switch every fact and every rule off, to build the town up from nothing. Nothing is removed, and nothing is saved until you save.",
         "Name": "bar-blank-hint"
@@ -62973,6 +63068,204 @@
         "SortOrder": 10,
         "Form": "sdlaf",
         "Name": "The rulebook"
+      }
+    ]
+  },
+  "Stops": {
+    "Description": "The line of stops, where the app opens: the forms one rulebook is shown in, in walking order. Every stop is the same page: its own editor on the left, the town's graph on the right.",
+    "schema": [
+      {
+        "name": "StopId",
+        "datatype": "string",
+        "type": "raw",
+        "nullable": false,
+        "Description": "Key of the stop; the address of its page names it (/v2/?stop=<StopId>)."
+      },
+      {
+        "name": "Number",
+        "datatype": "integer",
+        "type": "raw",
+        "nullable": false,
+        "Description": "The stop's place in the line, from 1. The line returns to its first stop after its last."
+      },
+      {
+        "name": "Label",
+        "datatype": "string",
+        "type": "raw",
+        "nullable": false,
+        "Description": "The stop's name."
+      },
+      {
+        "name": "ChipLabel",
+        "datatype": "string",
+        "type": "raw",
+        "nullable": false,
+        "Description": "The stop's name in the line of stops in the header, where there is little room."
+      },
+      {
+        "name": "Shows",
+        "datatype": "string",
+        "type": "raw",
+        "nullable": false,
+        "Description": "What a reader sees at this stop: the form the rulebook is shown in."
+      },
+      {
+        "name": "Adds",
+        "datatype": "string",
+        "type": "raw",
+        "nullable": false,
+        "Description": "What a reader can add at this stop."
+      },
+      {
+        "name": "EditorPath",
+        "datatype": "string",
+        "type": "raw",
+        "nullable": false,
+        "Description": "The page of this app the stop shows on its left side: the stop's own editor. The town's graph is on the right of every stop."
+      },
+      {
+        "name": "Form",
+        "datatype": "string",
+        "type": "raw",
+        "nullable": false,
+        "Description": "Which form of the rulebook the stop acts on (ontology, concept or sdlaf): the header's engines, tools and files are that form's."
+      },
+      {
+        "name": "FileKind",
+        "datatype": "string",
+        "type": "raw",
+        "nullable": true,
+        "Description": "The kind of file the stop sends out and takes back (owl, linkml or excel); blank for a stop that is edited in place or only read."
+      },
+      {
+        "name": "Name",
+        "datatype": "string",
+        "type": "calculated",
+        "nullable": false,
+        "Description": "Order 1. The stop's name.",
+        "formula": "={{Label}}"
+      }
+    ],
+    "data": [
+      {
+        "StopId": "graph",
+        "Number": 1,
+        "Label": "Graph",
+        "ChipLabel": "Graph",
+        "Shows": "Talisman's explainer: the cast, the links between them and what follows.",
+        "Adds": "A fact, by the form or by dragging one person onto another; a rule, by its switch.",
+        "EditorPath": "/v1/index.html?frame=editor",
+        "Form": "ontology",
+        "FileKind": null,
+        "Name": "Graph"
+      },
+      {
+        "StopId": "owl",
+        "Number": 2,
+        "Label": "OWL and SHACL",
+        "ChipLabel": "OWL and SHACL",
+        "Shows": "The Turtle an ontologist opens, edited on the page, and the SHACL checks beside it, which are only read.",
+        "Adds": "An axiom or a fact, typed into the text, or into the file in a tool such as Protégé.",
+        "EditorPath": "/v2/stop-owl.html?frame=editor",
+        "Form": "ontology",
+        "FileKind": "owl",
+        "Name": "OWL and SHACL"
+      },
+      {
+        "StopId": "linkml",
+        "Number": 3,
+        "Label": "LinkML",
+        "ChipLabel": "LinkML",
+        "Shows": "The same model as a LinkML schema and its data.",
+        "Adds": "An individual or a fact, in the data file.",
+        "EditorPath": "/v2/stop-file.html?stop=linkml&frame=editor",
+        "Form": "concept",
+        "FileKind": "linkml",
+        "Name": "LinkML"
+      },
+      {
+        "StopId": "ontology",
+        "Number": 4,
+        "Label": "Ontology editor",
+        "ChipLabel": "Ontology",
+        "Shows": "The OWL as tables: things, properties, statements, axioms and rules.",
+        "Adds": "A property, an axiom or a statement.",
+        "EditorPath": "/v1/admin.html?frame=editor",
+        "Form": "ontology",
+        "FileKind": null,
+        "Name": "Ontology editor"
+      },
+      {
+        "StopId": "concepts",
+        "Number": 5,
+        "Label": "Concept editor",
+        "ChipLabel": "Concepts",
+        "Shows": "A table per class and per property, as a domain expert would lay it out.",
+        "Adds": "A class, a property or a row.",
+        "EditorPath": "/v1/concepts.html?frame=editor",
+        "Form": "concept",
+        "FileKind": null,
+        "Name": "Concept editor"
+      },
+      {
+        "StopId": "postgres",
+        "Number": 6,
+        "Label": "Postgres database",
+        "ChipLabel": "Postgres",
+        "Shows": "The town as the tables of the database generated from the rulebook, where a fact is a row and a rule is a column.",
+        "Adds": "A row: a person, or a link between two people.",
+        "EditorPath": "/v1/sdlaf.html?frame=tables",
+        "Form": "sdlaf",
+        "FileKind": null,
+        "Name": "Postgres database"
+      },
+      {
+        "StopId": "rulebook",
+        "Number": 7,
+        "Label": "Rulebook editor",
+        "ChipLabel": "Rulebook",
+        "Shows": "The general-purpose editor every Effortless rulebook gets, on the town's rulebook: a tool that knows nothing about the town edits it.",
+        "Adds": "A row, a field or a formula; its own Save brings it back.",
+        "EditorPath": "/v1/editor.html?form=sdlaf&frame=editor",
+        "Form": "sdlaf",
+        "FileKind": null,
+        "Name": "Rulebook editor"
+      },
+      {
+        "StopId": "portal",
+        "Number": 8,
+        "Label": "Concept Portal",
+        "ChipLabel": "Concept Portal",
+        "Shows": "A page made for this town, on the same model: screens named for what people do, not for tables.",
+        "Adds": "Whatever its screens allow.",
+        "EditorPath": "/sdlaf-model/office/",
+        "Form": "sdlaf",
+        "FileKind": null,
+        "Name": "Concept Portal"
+      },
+      {
+        "StopId": "excel",
+        "Number": 9,
+        "Label": "Excel",
+        "ChipLabel": "Excel",
+        "Shows": "The workbook: a sheet per table, and every rule a live formula.",
+        "Adds": "A row or a cell, in Excel.",
+        "EditorPath": "/v2/stop-file.html?stop=excel&frame=editor",
+        "Form": "sdlaf",
+        "FileKind": "excel",
+        "Name": "Excel"
+      },
+      {
+        "StopId": "docs",
+        "Number": 10,
+        "Label": "Docs",
+        "ChipLabel": "Docs",
+        "Shows": "The rules in plain language, in 16 languages.",
+        "Adds": "Nothing: this stop is only read.",
+        "EditorPath": "/sdlaf-model/rulespeak/rulespeak.html",
+        "Form": "sdlaf",
+        "FileKind": null,
+        "Name": "Docs"
       }
     ]
   },

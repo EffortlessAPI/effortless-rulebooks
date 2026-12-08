@@ -339,6 +339,46 @@ said was a school" says Stan is one first.
 `FactPatterns`); click a stated link to change it or take it away. Each is a `town.edit`, stated as her facts.
 Its words are the town's `PageTexts` (`link-*`). `testing/app/town-ontology.test.mjs` drives it in headless Chrome.
 
+## Two sets of pages: /v2/ is the line of stops, where the app opens; /v1/ is the previous app (2026-12-08)
+
+Owner, 2026-12-08: "The line of ten stops is where the app opens"; the four tabs, the coin and Flip stay as the
+previous app. And, the same day: "the new app should be at a different route. Like /v1/ old pages, /v2/ new pages".
+`SLICE-PLAN.md` ("One Model, Ten Forms") is the design and its order of work; this is what is built.
+
+- **`/v2/` is the new app**: every page made for the line of stops is a file of `app/public/v2/` and nowhere else.
+  **`/v1/` is the previous app**: the pages of `app/public/` itself (the four tabs, versions, a file, starting an
+  editor), which also answer at the addresses they always had (`/index.html`, `/admin.html`, `/?step=1`,
+  `/?embed=1`), so a link of before and a film's address still work. A reader who came in under `/v1/` stays there
+  (`V1` in `admin-shared.js` prefixes the header's links to pages of the previous app). A bare `/` goes to `/v2/`.
+  `admin-shared.js` and `style.css` are shared by both and stay at the root. A new page of the line goes in `v2/`;
+  never add one to the root.
+
+- **The stops are rows**: the rulebook's `Stops` table (number, names, what it shows, what can be added there, the
+  page its left side shows, the form it acts on, the kind of file it has). `GET /api/stops` gives them in order.
+  A new stop, another order or another left side is a row, never code.
+- **Every stop is one page**, `/v2/?stop=<StopId>` (`app/public/v2/index.html`, `stops.js`): the header with the line of stops
+  as its first row (`RulebookAdmin.header` with `stops` and `stop`), the stop's own editor in the left frame
+  (`Stops.EditorPath`, a page of `/v1/` or of `/v2/`), the town's graph in the right frame on every stop (`/v1/sdlaf.html?frame=graph`), and under
+  them the stop's file buttons and Next. The page decides nothing about the town.
+- **A page inside a stop is the same page, framed** (`?frame=editor`, `?frame=graph`, `?frame=tables`;
+  `admin-shared.js` `FRAME`, `v2/framed.css`): its header is at work (words, engine, the look at how things stand) but
+  only its tray is drawn. It tells the stop's page when it changed the rows (`erb-changed`), and the stop's page has
+  the page beside it look at once (`erb-look`) and hands on the engine picked in the header (`erb-engine`). Never
+  write a second copy of a page for a stop: frame the one there is, and put what differs in `framed.css`.
+- **A stop's file goes out and comes back through the header's own controls** for the stop's form (the ones in
+  More): the buttons under a stop press them (`FILES` in `stops.js`). There is one export and one import of each
+  format, the `FORMS` loop in `server.js`.
+- **Her page is `/v1/` (and `/index.html`)**, never the bare `/`: the previous app's first tab and every test of
+  her page say `/index.html`.
+- **The previous app is one click from the settings** (`/v2/settings.html`, Settings in the header of the line),
+  and its own header is unchanged.
+- **Stops made for the line** are `v2/stop-*.html` with their script: `stop-owl` (the ontology's Turtle edited on the
+  page: Apply the text is `POST /api/owl/import`, the platform's one reader; the SHACL beside it is the town's and
+  only read) and `stop-file` (a stop whose form is a file worked on in a tool of its own).
+- The line's words are `line-*`, `stop-*` and `settings-*` in `PageTexts`. The campaign's words (the drinks of the
+  coffee post, see `SLICE-PLAN.md`) never appear in the app.
+- `node --test testing/app/stops-page.test.mjs` holds all of it in headless Chrome.
+
 ## Four tabs, four sides of one town, and the SDLAF model: `talismans-southpark-sdlaf/` (2026-11-29)
 
 The app is four tabs, ordered from her page to the model, with the same header on every page
