@@ -164,6 +164,13 @@ app.post('/api/facts', action((req, engine) => explainer.addFact(engine, req.bod
 app.post('/api/rules/:id/switch', action((req) => explainer.switchRule(req.params.id, !!req.body.on)));
 app.post('/api/scenarios/:id/run', action((req, engine) => explainer.runScenario(engine, req.params.id)));
 app.post('/api/conformance', route(() => engines.compare()));
+// The line of stops, where the app opens: the rulebook's Stops rows in their order (/v2/ draws one; the
+// header of a stop draws the line). A rulebook with no stops says so.
+app.get('/api/stops', route(async (req) => {
+  const stops = (await engineOf(req).read('Stops', ['StopId', 'Number', 'Name', 'Label', 'ChipLabel', 'Shows', 'Adds', 'EditorPath', 'Form', 'FileKind'])).sort((a, b) => a.Number - b.Number);
+  if (!stops.length) throw new Error('The rulebook has no Stops rows: there is no line of stops to show');
+  return { stops };
+}));
 app.get('/api/tools', route(async (req) => ({ tools: explainer.tools(String(req.query.form ?? '')) })));   // one form's tools panel
 
 // ------------------------------------------------------------------ admin: every table, every row
@@ -1137,6 +1144,12 @@ app.use('/sdlaf-model/explainer/rulebook-explainer-dag/typescript', (req, res, n
   express.static(path.join(SDLAF_DIR, 'effortless-typescript'), { maxAge: 0 }));
 // (office: the school office page, a page of the model's own made by Claude from one sentence; it reads /api/sdlaf and holds no rules)
 for (const folder of ['rulespeak', 'explainer', 'office']) app.use(`/sdlaf-model/${folder}`, express.static(path.join(SDLAF_DIR, folder), { maxAge: 0 }));
+// Two sets of pages (owner, 2026-12-08: "the new app should be at a different route. Like /v1/ old pages, /v2/ new
+// pages"). /v2/ is the line of stops (public/v2/), and the app opens there. /v1/ is the previous app, the four tabs:
+// the pages of public/ itself, which also keep the addresses they always had (/index.html, /admin.html, and / with
+// anything after it: /?step=1, /?embed=1), so a link of before and a film's address still answer.
+app.get('/', (req, res, next) => (Object.keys(req.query).length ? next() : res.redirect('/v2/')));
+app.use('/v1', (req, res, next) => (req.path.startsWith('/v2') || req.path.startsWith('/v1') ? res.status(404).end() : next()), express.static(path.join(HERE, 'public')));
 app.use('/', express.static(path.join(HERE, 'public')));
 
 app.listen(PORT, '127.0.0.1', () => console.log(`South Park explainer on http://localhost:${PORT} (rulebook ${path.relative(REPO, HUB)}, database ${DATABASE_URL})`));

@@ -2,7 +2,7 @@
 //
 // Owner, 2026-12-03: TypeScript went from 85 ms to 1.3 s on the published site; "there is no javascript operation
 // that can happen on a dataset this small that requires 1s". The rounds of reasoning (2026-12-01) made the chain
-// Statements -> Firings -> Statements six rounds deep, and the generated runtime recomputed every field of every table
+// Statements -> Firings -> Statements round after round, and the generated runtime recomputed every field of every table
 // until nothing changed: one whole pass per level, four passes on the seed and more on a town that concludes more.
 // rulebook-to-typescript v2026.12.03.1205 computes each field once, after what it reads. This holds the engine the
 // app runs (effortless-typescript/dist) to that: one pass on the committed rulebook with every rule switched on, and

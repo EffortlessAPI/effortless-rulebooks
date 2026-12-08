@@ -246,7 +246,7 @@ export interface ReasoningRow {
   count_of_big_schools: number | null;
   /** No contradiction of her disjoint rule, and nothing the ontology's axioms forbid. */
   is_consistent: boolean | null;
-  /** Ancestors the Transitive rule concludes and six rounds did not reach (a line of more than 64 links). */
+  /** Ancestors the Transitive rule concludes and three rounds did not reach (a line of more than 8 links). */
   count_of_pending_ancestries: number | null;
   /** True when nothing is left to conclude: no two ancestries that hold meet without the ancestry they make up holding too. */
   is_complete: boolean | null;
@@ -391,12 +391,6 @@ export interface PortraitsRow {
   page: string;
   /** The original Fandom image. */
   image: string;
-  /** The crop as an SVG viewBox: x y width height. */
-  crop: string;
-  /** The original image's width in pixels. */
-  width: number;
-  /** The original image's height in pixels. */
-  height: number;
   /** Position in the credits. */
   sort_order: number;
   _erb_errors?: Record<string, string>;
@@ -408,9 +402,6 @@ const portraitsFieldTypes: Record<string, FieldType> = {
   display_name: "string",
   page: "string",
   image: "string",
-  crop: "string",
-  width: "int",
-  height: "int",
   sort_order: "int",
 };
 
@@ -458,12 +449,6 @@ export interface IndividualsRow {
   portrait_name: string | null;
   /** The page the picture is linked from. */
   portrait_page: string | null;
-  /** The part of the picture to show: x y width height. */
-  portrait_crop: string | null;
-  /** The picture's width. */
-  portrait_width: number | null;
-  /** The picture's height. */
-  portrait_height: number | null;
   /** The Symmetric rule's switch. */
   symmetric_is_on: boolean | null;
   /** The Domain and range rule's switch. */
@@ -579,9 +564,6 @@ const individualsFieldTypes: Record<string, FieldType> = {
   portrait_image: "*string",
   portrait_name: "*string",
   portrait_page: "*string",
-  portrait_crop: "*string",
-  portrait_width: "*int",
-  portrait_height: "*int",
   symmetric_is_on: "*bool",
   domain_range_is_on: "*bool",
   subclass_is_on: "*bool",
@@ -1448,7 +1430,7 @@ export function loadGrandparenthoodsRows(file: string): GrandparenthoodsRow[] {
 
 // =============================================================================
 // ANCESTRIES TABLE
-// Her fact isAncestorOf, which this rebuild added: one candidate row for every ordered pair of individuals (a formula cannot add a row). The pair holds when somebody stated it (IsStated), when the Subproperty rule is on and the first is known to be the second's parent, or when the Transitive rule joins two ancestries that meet (AncestryPaths). The Transitive rule is applied in six rounds, each doubling the reach, and Reasoning.IsComplete says whether a seventh would add anything. A closure field would say the same in one line, but its edges would have to be the parenthoods that hold, which is computed, and a workbook cannot close over a computed column.
+// Her fact isAncestorOf, which this rebuild added: one candidate row for every ordered pair of individuals (a formula cannot add a row). The pair holds when somebody stated it (IsStated), when the Subproperty rule is on and the first is known to be the second's parent, or when the Transitive rule joins two ancestries that meet (AncestryPaths). The Transitive rule is applied in three rounds, each doubling the reach, and Reasoning.IsComplete says whether a fourth would add anything. A closure field would say the same in one line, but its edges would have to be the parenthoods that hold, which is computed, and a workbook cannot close over a computed column.
 // =============================================================================
 
 /** A row in the Ancestries table. */
@@ -1493,18 +1475,6 @@ export interface AncestriesRow {
   count_of_paths_in_round3: number | null;
   /** TRUE when the ancestry holds by the end of the third round: every line of up to 8 links. TRUE or not known, never FALSE. */
   holds_after_round3: boolean | null;
-  /** Paths that conclude this ancestry in the fourth round. */
-  count_of_paths_in_round4: number | null;
-  /** TRUE when the ancestry holds by the end of the fourth round: every line of up to 16 links. TRUE or not known, never FALSE. */
-  holds_after_round4: boolean | null;
-  /** Paths that conclude this ancestry in the fifth round. */
-  count_of_paths_in_round5: number | null;
-  /** TRUE when the ancestry holds by the end of the fifth round: every line of up to 32 links. TRUE or not known, never FALSE. */
-  holds_after_round5: boolean | null;
-  /** Paths that conclude this ancestry in the sixth round. */
-  count_of_paths_in_round6: number | null;
-  /** TRUE when the ancestry holds by the end of the sixth round: every line of up to 64 links. TRUE or not known, never FALSE. */
-  holds_after_round6: boolean | null;
   /** Her fact isAncestorOf: TRUE when stated, or concluded by the Subproperty or the Transitive rule. TRUE or not known, never FALSE. */
   holds: boolean | null;
   /** TRUE when the ancestry holds and nobody stated it. */
@@ -1515,7 +1485,7 @@ export interface AncestriesRow {
   is_concluded_through_others: boolean | null;
   /** Paths whose two halves hold while this ancestry does not: what a further round would conclude. */
   count_of_pending_paths: number | null;
-  /** True when the Transitive rule concludes this ancestry and six rounds did not reach it. */
+  /** True when the Transitive rule concludes this ancestry and three rounds did not reach it. */
   is_pending: boolean | null;
   _erb_errors?: Record<string, string>;
 }
@@ -1541,12 +1511,6 @@ const ancestriesFieldTypes: Record<string, FieldType> = {
   holds_after_round2: "*bool",
   count_of_paths_in_round3: "*int",
   holds_after_round3: "*bool",
-  count_of_paths_in_round4: "*int",
-  holds_after_round4: "*bool",
-  count_of_paths_in_round5: "*int",
-  holds_after_round5: "*bool",
-  count_of_paths_in_round6: "*int",
-  holds_after_round6: "*bool",
   holds: "*bool",
   is_concluded: "*bool",
   is_concluded_from_parenthood: "*bool",
@@ -1604,32 +1568,11 @@ export function calcAncestriesHoldsAfterRound3(tc: AncestriesRow): boolean | nul
   return toBoolPtr(erbIf(erbBool3(erbOr(erbBool3(vBool(tc.holds_after_round2)), erbBool3(erbCmp(vInt(tc.count_of_paths_in_round3), ">", vI(0))))), () => vB(true), () => Null));
 }
 
-/** Computes the HoldsAfterRound4 calculated field.
- *  TRUE when the ancestry holds by the end of the fourth round: every line of up to 16 links. TRUE or not known, never FALSE.
- *  Formula: =IF(OR({{HoldsAfterRound3}}, {{CountOfPathsInRound4}} > 0), TRUE()) */
-export function calcAncestriesHoldsAfterRound4(tc: AncestriesRow): boolean | null {
-  return toBoolPtr(erbIf(erbBool3(erbOr(erbBool3(vBool(tc.holds_after_round3)), erbBool3(erbCmp(vInt(tc.count_of_paths_in_round4), ">", vI(0))))), () => vB(true), () => Null));
-}
-
-/** Computes the HoldsAfterRound5 calculated field.
- *  TRUE when the ancestry holds by the end of the fifth round: every line of up to 32 links. TRUE or not known, never FALSE.
- *  Formula: =IF(OR({{HoldsAfterRound4}}, {{CountOfPathsInRound5}} > 0), TRUE()) */
-export function calcAncestriesHoldsAfterRound5(tc: AncestriesRow): boolean | null {
-  return toBoolPtr(erbIf(erbBool3(erbOr(erbBool3(vBool(tc.holds_after_round4)), erbBool3(erbCmp(vInt(tc.count_of_paths_in_round5), ">", vI(0))))), () => vB(true), () => Null));
-}
-
-/** Computes the HoldsAfterRound6 calculated field.
- *  TRUE when the ancestry holds by the end of the sixth round: every line of up to 64 links. TRUE or not known, never FALSE.
- *  Formula: =IF(OR({{HoldsAfterRound5}}, {{CountOfPathsInRound6}} > 0), TRUE()) */
-export function calcAncestriesHoldsAfterRound6(tc: AncestriesRow): boolean | null {
-  return toBoolPtr(erbIf(erbBool3(erbOr(erbBool3(vBool(tc.holds_after_round5)), erbBool3(erbCmp(vInt(tc.count_of_paths_in_round6), ">", vI(0))))), () => vB(true), () => Null));
-}
-
 /** Computes the Holds calculated field.
  *  Her fact isAncestorOf: TRUE when stated, or concluded by the Subproperty or the Transitive rule. TRUE or not known, never FALSE.
- *  Formula: =IF({{HoldsAfterRound6}}, TRUE()) */
+ *  Formula: =IF({{HoldsAfterRound3}}, TRUE()) */
 export function calcAncestriesHolds(tc: AncestriesRow): boolean | null {
-  return toBoolPtr(erbIf(erbBool3(vBool(tc.holds_after_round6)), () => vB(true), () => Null));
+  return toBoolPtr(erbIf(erbBool3(vBool(tc.holds_after_round3)), () => vB(true), () => Null));
 }
 
 /** Computes the IsConcluded calculated field.
@@ -1654,7 +1597,7 @@ export function calcAncestriesIsConcludedThroughOthers(tc: AncestriesRow): boole
 }
 
 /** Computes the IsPending calculated field.
- *  True when the Transitive rule concludes this ancestry and six rounds did not reach it.
+ *  True when the Transitive rule concludes this ancestry and three rounds did not reach it.
  *  Formula: ={{CountOfPendingPaths}} > 0 */
 export function calcAncestriesIsPending(tc: AncestriesRow): boolean | null {
   return toBoolPtr(erbCmp(vInt(tc.count_of_pending_paths), ">", vI(0)));
@@ -1676,16 +1619,10 @@ export function computeAncestries(tc: AncestriesRow): AncestriesRow {
   // Level 5
   calcGuard(tc, ancestriesFieldTypes, "holds_after_round3", () => { tc.holds_after_round3 = calcAncestriesHoldsAfterRound3(tc); });
   // Level 6
-  calcGuard(tc, ancestriesFieldTypes, "holds_after_round4", () => { tc.holds_after_round4 = calcAncestriesHoldsAfterRound4(tc); });
-  // Level 7
-  calcGuard(tc, ancestriesFieldTypes, "holds_after_round5", () => { tc.holds_after_round5 = calcAncestriesHoldsAfterRound5(tc); });
-  // Level 8
-  calcGuard(tc, ancestriesFieldTypes, "holds_after_round6", () => { tc.holds_after_round6 = calcAncestriesHoldsAfterRound6(tc); });
-  // Level 9
   calcGuard(tc, ancestriesFieldTypes, "holds", () => { tc.holds = calcAncestriesHolds(tc); });
-  // Level 10
+  // Level 7
   calcGuard(tc, ancestriesFieldTypes, "is_concluded", () => { tc.is_concluded = calcAncestriesIsConcluded(tc); });
-  // Level 11
+  // Level 8
   calcGuard(tc, ancestriesFieldTypes, "is_concluded_from_parenthood", () => { tc.is_concluded_from_parenthood = calcAncestriesIsConcludedFromParenthood(tc); });
   calcGuard(tc, ancestriesFieldTypes, "is_concluded_through_others", () => { tc.is_concluded_through_others = calcAncestriesIsConcludedThroughOthers(tc); });
   return tc;
@@ -1698,7 +1635,7 @@ export function loadAncestriesRows(file: string): AncestriesRow[] {
 
 // =============================================================================
 // ANCESTRYPATHS TABLE
-// Her Transitive rule (an ancestor of an ancestor is an ancestor), as rows: two ancestries that meet in the middle are a candidate for the ancestry they make up. Each round reads what held after the round before, so the reach doubles: two links, four, eight, up to 64 after the sixth. A path whose halves hold while its whole does not is pending, and Reasoning counts those.
+// Her Transitive rule (an ancestor of an ancestor is an ancestor), as rows: two ancestries that meet in the middle are a candidate for the ancestry they make up. Each round reads what held after the round before, so the reach doubles: two links after the first, four after the second, up to 8 after the third. A path whose halves hold while its whole does not is pending, and Reasoning counts those.
 // =============================================================================
 
 /** A row in the AncestryPaths table. */
@@ -1737,18 +1674,6 @@ export interface AncestryPathsRow {
   upper_holds_after_round2: boolean | null;
   /** Whether the lower ancestry holds after the second round. */
   lower_holds_after_round2: boolean | null;
-  /** Whether the upper ancestry holds after the third round. */
-  upper_holds_after_round3: boolean | null;
-  /** Whether the lower ancestry holds after the third round. */
-  lower_holds_after_round3: boolean | null;
-  /** Whether the upper ancestry holds after the fourth round. */
-  upper_holds_after_round4: boolean | null;
-  /** Whether the lower ancestry holds after the fourth round. */
-  lower_holds_after_round4: boolean | null;
-  /** Whether the upper ancestry holds after the fifth round. */
-  upper_holds_after_round5: boolean | null;
-  /** Whether the lower ancestry holds after the fifth round. */
-  lower_holds_after_round5: boolean | null;
   /** Whether the upper ancestry holds. */
   upper_holds: boolean | null;
   /** Whether the lower ancestry holds. */
@@ -1761,13 +1686,7 @@ export interface AncestryPathsRow {
   fires_in_round2_unit: number | null;
   /** 1 when the Transitive rule is on and both halves hold going into the third round. */
   fires_in_round3_unit: number | null;
-  /** 1 when the Transitive rule is on and both halves hold going into the fourth round. */
-  fires_in_round4_unit: number | null;
-  /** 1 when the Transitive rule is on and both halves hold going into the fifth round. */
-  fires_in_round5_unit: number | null;
-  /** 1 when the Transitive rule is on and both halves hold going into the sixth round. */
-  fires_in_round6_unit: number | null;
-  /** 1 when the Transitive rule is on and both halves hold, and the whole does not: six rounds were not enough to reach it. */
+  /** 1 when the Transitive rule is on and both halves hold, and the whole does not: three rounds were not enough to reach it. */
   pending_unit: number | null;
   _erb_errors?: Record<string, string>;
 }
@@ -1790,21 +1709,12 @@ const ancestryPathsFieldTypes: Record<string, FieldType> = {
   lower_holds_after_round1: "*bool",
   upper_holds_after_round2: "*bool",
   lower_holds_after_round2: "*bool",
-  upper_holds_after_round3: "*bool",
-  lower_holds_after_round3: "*bool",
-  upper_holds_after_round4: "*bool",
-  lower_holds_after_round4: "*bool",
-  upper_holds_after_round5: "*bool",
-  lower_holds_after_round5: "*bool",
   upper_holds: "*bool",
   lower_holds: "*bool",
   whole_holds: "*bool",
   fires_in_round1_unit: "*int",
   fires_in_round2_unit: "*int",
   fires_in_round3_unit: "*int",
-  fires_in_round4_unit: "*int",
-  fires_in_round5_unit: "*int",
-  fires_in_round6_unit: "*int",
   pending_unit: "*int",
 };
 
@@ -1836,29 +1746,8 @@ export function calcAncestryPathsFiresInRound3Unit(tc: AncestryPathsRow): number
   return toIntPtr(erbInteger(erbIf(erbBool3(erbAnd(erbBool3(vBool(tc.transitive_is_on)), erbBool3(vBool(tc.upper_holds_after_round2)), erbBool3(vBool(tc.lower_holds_after_round2)))), () => vI(1), () => vI(0))));
 }
 
-/** Computes the FiresInRound4Unit calculated field.
- *  1 when the Transitive rule is on and both halves hold going into the fourth round.
- *  Formula: =IF(AND({{TransitiveIsOn}}, {{UpperHoldsAfterRound3}}, {{LowerHoldsAfterRound3}}), 1, 0) */
-export function calcAncestryPathsFiresInRound4Unit(tc: AncestryPathsRow): number | null {
-  return toIntPtr(erbInteger(erbIf(erbBool3(erbAnd(erbBool3(vBool(tc.transitive_is_on)), erbBool3(vBool(tc.upper_holds_after_round3)), erbBool3(vBool(tc.lower_holds_after_round3)))), () => vI(1), () => vI(0))));
-}
-
-/** Computes the FiresInRound5Unit calculated field.
- *  1 when the Transitive rule is on and both halves hold going into the fifth round.
- *  Formula: =IF(AND({{TransitiveIsOn}}, {{UpperHoldsAfterRound4}}, {{LowerHoldsAfterRound4}}), 1, 0) */
-export function calcAncestryPathsFiresInRound5Unit(tc: AncestryPathsRow): number | null {
-  return toIntPtr(erbInteger(erbIf(erbBool3(erbAnd(erbBool3(vBool(tc.transitive_is_on)), erbBool3(vBool(tc.upper_holds_after_round4)), erbBool3(vBool(tc.lower_holds_after_round4)))), () => vI(1), () => vI(0))));
-}
-
-/** Computes the FiresInRound6Unit calculated field.
- *  1 when the Transitive rule is on and both halves hold going into the sixth round.
- *  Formula: =IF(AND({{TransitiveIsOn}}, {{UpperHoldsAfterRound5}}, {{LowerHoldsAfterRound5}}), 1, 0) */
-export function calcAncestryPathsFiresInRound6Unit(tc: AncestryPathsRow): number | null {
-  return toIntPtr(erbInteger(erbIf(erbBool3(erbAnd(erbBool3(vBool(tc.transitive_is_on)), erbBool3(vBool(tc.upper_holds_after_round5)), erbBool3(vBool(tc.lower_holds_after_round5)))), () => vI(1), () => vI(0))));
-}
-
 /** Computes the PendingUnit calculated field.
- *  1 when the Transitive rule is on and both halves hold, and the whole does not: six rounds were not enough to reach it.
+ *  1 when the Transitive rule is on and both halves hold, and the whole does not: three rounds were not enough to reach it.
  *  Formula: =IF(AND({{TransitiveIsOn}}, {{UpperHolds}}, {{LowerHolds}}, NOT({{WholeHolds}})), 1, 0) */
 export function calcAncestryPathsPendingUnit(tc: AncestryPathsRow): number | null {
   return toIntPtr(erbInteger(erbIf(erbBool3(erbAnd(erbBool3(vBool(tc.transitive_is_on)), erbBool3(vBool(tc.upper_holds)), erbBool3(vBool(tc.lower_holds)), erbBool3(erbNot(erbBool3(vBool(tc.whole_holds)))))), () => vI(1), () => vI(0))));
@@ -1871,9 +1760,6 @@ export function computeAncestryPaths(tc: AncestryPathsRow): AncestryPathsRow {
   calcGuard(tc, ancestryPathsFieldTypes, "fires_in_round1_unit", () => { tc.fires_in_round1_unit = calcAncestryPathsFiresInRound1Unit(tc); });
   calcGuard(tc, ancestryPathsFieldTypes, "fires_in_round2_unit", () => { tc.fires_in_round2_unit = calcAncestryPathsFiresInRound2Unit(tc); });
   calcGuard(tc, ancestryPathsFieldTypes, "fires_in_round3_unit", () => { tc.fires_in_round3_unit = calcAncestryPathsFiresInRound3Unit(tc); });
-  calcGuard(tc, ancestryPathsFieldTypes, "fires_in_round4_unit", () => { tc.fires_in_round4_unit = calcAncestryPathsFiresInRound4Unit(tc); });
-  calcGuard(tc, ancestryPathsFieldTypes, "fires_in_round5_unit", () => { tc.fires_in_round5_unit = calcAncestryPathsFiresInRound5Unit(tc); });
-  calcGuard(tc, ancestryPathsFieldTypes, "fires_in_round6_unit", () => { tc.fires_in_round6_unit = calcAncestryPathsFiresInRound6Unit(tc); });
   calcGuard(tc, ancestryPathsFieldTypes, "pending_unit", () => { tc.pending_unit = calcAncestryPathsPendingUnit(tc); });
   return tc;
 }
@@ -2590,7 +2476,7 @@ export function loadWorldCasesRows(file: string): WorldCasesRow[] {
 }
 
 /** Bounds the runner's passes over the dataset. */
-export const calculatedFieldCount = 94;
+export const calculatedFieldCount = 88;
 
 /** Every table, in rulebook order. */
 export const erbTables: TableSpec[] = [
@@ -2647,15 +2533,15 @@ export const erbTables: TableSpec[] = [
       { field: "count_of_big_schools", op: "COUNTIFS", table: "individuals", criteria: [{ range: "reasoning", kind: "field", field: "reasoning_id" }, { range: "is_big_school", kind: "literal", literal: vB(true) }] },
       { field: "count_of_pending_ancestries", op: "COUNTIFS", table: "ancestries", criteria: [{ range: "reasoning", kind: "field", field: "reasoning_id" }, { range: "is_pending", kind: "literal", literal: vB(true) }] },] },
   { name: "Portraits", file: "portraits", rulebookRows: 13, fields: portraitsFieldTypes,
-    columns: { portrait_id: "PortraitId", name: "Name", display_name: "DisplayName", page: "Page", image: "Image", crop: "Crop", width: "Width", height: "Height", sort_order: "SortOrder" },
-    stored: ["portrait_id", "display_name", "page", "image", "crop", "width", "height", "sort_order"],
+    columns: { portrait_id: "PortraitId", name: "Name", display_name: "DisplayName", page: "Page", image: "Image", sort_order: "SortOrder" },
+    stored: ["portrait_id", "display_name", "page", "image", "sort_order"],
     compute: (row: any) => computePortraits(row as PortraitsRow),
     calcs: [
       { field: "name", deps: ["display_name"], run: (tc: any) => calcGuard(tc, portraitsFieldTypes, "name", () => { tc.name = calcPortraitsName(tc as PortraitsRow); }) },],
     lookups: [],
     aggregations: [] },
   { name: "Individuals", file: "individuals", rulebookRows: 7, fields: individualsFieldTypes,
-    columns: { individual_id: "IndividualId", name: "Name", label: "Label", sort_order: "SortOrder", reasoning: "Reasoning", portrait: "Portrait", portrait_image: "PortraitImage", portrait_name: "PortraitName", portrait_page: "PortraitPage", portrait_crop: "PortraitCrop", portrait_width: "PortraitWidth", portrait_height: "PortraitHeight", symmetric_is_on: "SymmetricIsOn", domain_range_is_on: "DomainRangeIsOn", subclass_is_on: "SubclassIsOn", is_asserted_person: "IsAssertedPerson", is_asserted_school: "IsAssertedSchool", is_asserted_student: "IsAssertedStudent", age: "Age", has_age: "HasAge", stated_fact_count: "StatedFactCount", count_of_grade_level_records: "CountOfGradeLevelRecords", latest_grade_level_seq: "LatestGradeLevelSeq", latest_grade_level_record: "LatestGradeLevelRecord", has_grade_level: "HasGradeLevel", current_grade_level_record: "CurrentGradeLevelRecord", grade_level: "GradeLevel", count_of_role_records: "CountOfRoleRecords", latest_role_seq: "LatestRoleSeq", latest_role_record: "LatestRoleRecord", has_role: "HasRole", current_role_record: "CurrentRoleRecord", role: "Role", school_count: "SchoolCount", student_count: "StudentCount", has_student_evidence: "HasStudentEvidence", is_student_by_domain: "IsStudentByDomain", is_student: "IsStudent", is_student_concluded: "IsStudentConcluded", is_person_by_subclass: "IsPersonBySubclass", is_person: "IsPerson", is_person_concluded: "IsPersonConcluded", is_school_by_range: "IsSchoolByRange", is_school: "IsSchool", is_school_concluded: "IsSchoolConcluded", classes: "Classes", child_count: "ChildCount", parent_count: "ParentCount", grandchild_count: "GrandchildCount", grandparent_count: "GrandparentCount", descendant_count: "DescendantCount", ancestor_count: "AncestorCount", stated_spouse_count: "StatedSpouseCount", mirrored_spouse_count: "MirroredSpouseCount", spouse_count: "SpouseCount", stated_friend_count: "StatedFriendCount", mirrored_friend_count: "MirroredFriendCount", friend_count: "FriendCount", big_school_more_than: "BigSchoolMoreThan", is_big_school: "IsBigSchool", big_school_enrollment_count: "BigSchoolEnrollmentCount", attends_big_school: "AttendsBigSchool", is_person_and_school: "IsPersonAndSchool" },
+    columns: { individual_id: "IndividualId", name: "Name", label: "Label", sort_order: "SortOrder", reasoning: "Reasoning", portrait: "Portrait", portrait_image: "PortraitImage", portrait_name: "PortraitName", portrait_page: "PortraitPage", symmetric_is_on: "SymmetricIsOn", domain_range_is_on: "DomainRangeIsOn", subclass_is_on: "SubclassIsOn", is_asserted_person: "IsAssertedPerson", is_asserted_school: "IsAssertedSchool", is_asserted_student: "IsAssertedStudent", age: "Age", has_age: "HasAge", stated_fact_count: "StatedFactCount", count_of_grade_level_records: "CountOfGradeLevelRecords", latest_grade_level_seq: "LatestGradeLevelSeq", latest_grade_level_record: "LatestGradeLevelRecord", has_grade_level: "HasGradeLevel", current_grade_level_record: "CurrentGradeLevelRecord", grade_level: "GradeLevel", count_of_role_records: "CountOfRoleRecords", latest_role_seq: "LatestRoleSeq", latest_role_record: "LatestRoleRecord", has_role: "HasRole", current_role_record: "CurrentRoleRecord", role: "Role", school_count: "SchoolCount", student_count: "StudentCount", has_student_evidence: "HasStudentEvidence", is_student_by_domain: "IsStudentByDomain", is_student: "IsStudent", is_student_concluded: "IsStudentConcluded", is_person_by_subclass: "IsPersonBySubclass", is_person: "IsPerson", is_person_concluded: "IsPersonConcluded", is_school_by_range: "IsSchoolByRange", is_school: "IsSchool", is_school_concluded: "IsSchoolConcluded", classes: "Classes", child_count: "ChildCount", parent_count: "ParentCount", grandchild_count: "GrandchildCount", grandparent_count: "GrandparentCount", descendant_count: "DescendantCount", ancestor_count: "AncestorCount", stated_spouse_count: "StatedSpouseCount", mirrored_spouse_count: "MirroredSpouseCount", spouse_count: "SpouseCount", stated_friend_count: "StatedFriendCount", mirrored_friend_count: "MirroredFriendCount", friend_count: "FriendCount", big_school_more_than: "BigSchoolMoreThan", is_big_school: "IsBigSchool", big_school_enrollment_count: "BigSchoolEnrollmentCount", attends_big_school: "AttendsBigSchool", is_person_and_school: "IsPersonAndSchool" },
     stored: ["individual_id", "label", "sort_order", "reasoning", "portrait", "is_asserted_person", "is_asserted_school", "is_asserted_student", "age"],
     compute: (row: any) => computeIndividuals(row as IndividualsRow),
     calcs: [
@@ -2686,9 +2572,6 @@ export const erbTables: TableSpec[] = [
       { field: "portrait_image", target: "portraits", ret: "image", key: "portrait", match: "portrait_id" },
       { field: "portrait_name", target: "portraits", ret: "display_name", key: "portrait", match: "portrait_id" },
       { field: "portrait_page", target: "portraits", ret: "page", key: "portrait", match: "portrait_id" },
-      { field: "portrait_crop", target: "portraits", ret: "crop", key: "portrait", match: "portrait_id" },
-      { field: "portrait_width", target: "portraits", ret: "width", key: "portrait", match: "portrait_id" },
-      { field: "portrait_height", target: "portraits", ret: "height", key: "portrait", match: "portrait_id" },
       { field: "symmetric_is_on", target: "reasoning", ret: "symmetric_is_on", key: "reasoning", match: "reasoning_id" },
       { field: "domain_range_is_on", target: "reasoning", ret: "domain_range_is_on", key: "reasoning", match: "reasoning_id" },
       { field: "subclass_is_on", target: "reasoning", ret: "subclass_is_on", key: "reasoning", match: "reasoning_id" },
@@ -2810,7 +2693,7 @@ export const erbTables: TableSpec[] = [
     aggregations: [
       { field: "first_holding_path", op: "MIN", table: "grandparenthoods", target: "path_number", criteria: [{ range: "pair_key", kind: "field", field: "pair_key" }, { range: "holds_unit", kind: "literal", literal: vI(1) }] },] },
   { name: "Ancestries", file: "ancestries", rulebookRows: 42, fields: ancestriesFieldTypes,
-    columns: { ancestry_id: "AncestryId", name: "Name", reasoning: "Reasoning", ancestor: "Ancestor", descendant: "Descendant", pair_number: "PairNumber", is_stated: "IsStated", ancestor_label: "AncestorLabel", descendant_label: "DescendantLabel", subproperty_is_on: "SubpropertyIsOn", pair_key: "PairKey", holding_parenthood_count: "HoldingParenthoodCount", follows_from_parenthood: "FollowsFromParenthood", holds_directly: "HoldsDirectly", count_of_paths_in_round1: "CountOfPathsInRound1", holds_after_round1: "HoldsAfterRound1", count_of_paths_in_round2: "CountOfPathsInRound2", holds_after_round2: "HoldsAfterRound2", count_of_paths_in_round3: "CountOfPathsInRound3", holds_after_round3: "HoldsAfterRound3", count_of_paths_in_round4: "CountOfPathsInRound4", holds_after_round4: "HoldsAfterRound4", count_of_paths_in_round5: "CountOfPathsInRound5", holds_after_round5: "HoldsAfterRound5", count_of_paths_in_round6: "CountOfPathsInRound6", holds_after_round6: "HoldsAfterRound6", holds: "Holds", is_concluded: "IsConcluded", is_concluded_from_parenthood: "IsConcludedFromParenthood", is_concluded_through_others: "IsConcludedThroughOthers", count_of_pending_paths: "CountOfPendingPaths", is_pending: "IsPending" },
+    columns: { ancestry_id: "AncestryId", name: "Name", reasoning: "Reasoning", ancestor: "Ancestor", descendant: "Descendant", pair_number: "PairNumber", is_stated: "IsStated", ancestor_label: "AncestorLabel", descendant_label: "DescendantLabel", subproperty_is_on: "SubpropertyIsOn", pair_key: "PairKey", holding_parenthood_count: "HoldingParenthoodCount", follows_from_parenthood: "FollowsFromParenthood", holds_directly: "HoldsDirectly", count_of_paths_in_round1: "CountOfPathsInRound1", holds_after_round1: "HoldsAfterRound1", count_of_paths_in_round2: "CountOfPathsInRound2", holds_after_round2: "HoldsAfterRound2", count_of_paths_in_round3: "CountOfPathsInRound3", holds_after_round3: "HoldsAfterRound3", holds: "Holds", is_concluded: "IsConcluded", is_concluded_from_parenthood: "IsConcludedFromParenthood", is_concluded_through_others: "IsConcludedThroughOthers", count_of_pending_paths: "CountOfPendingPaths", is_pending: "IsPending" },
     stored: ["ancestry_id", "reasoning", "ancestor", "descendant", "pair_number", "is_stated"],
     compute: (row: any) => computeAncestries(row as AncestriesRow),
     calcs: [
@@ -2822,10 +2705,7 @@ export const erbTables: TableSpec[] = [
       { field: "holds_after_round1", deps: ["holds_directly", "count_of_paths_in_round1"], run: (tc: any) => calcGuard(tc, ancestriesFieldTypes, "holds_after_round1", () => { tc.holds_after_round1 = calcAncestriesHoldsAfterRound1(tc as AncestriesRow); }) },
       { field: "holds_after_round2", deps: ["holds_after_round1", "count_of_paths_in_round2"], run: (tc: any) => calcGuard(tc, ancestriesFieldTypes, "holds_after_round2", () => { tc.holds_after_round2 = calcAncestriesHoldsAfterRound2(tc as AncestriesRow); }) },
       { field: "holds_after_round3", deps: ["holds_after_round2", "count_of_paths_in_round3"], run: (tc: any) => calcGuard(tc, ancestriesFieldTypes, "holds_after_round3", () => { tc.holds_after_round3 = calcAncestriesHoldsAfterRound3(tc as AncestriesRow); }) },
-      { field: "holds_after_round4", deps: ["holds_after_round3", "count_of_paths_in_round4"], run: (tc: any) => calcGuard(tc, ancestriesFieldTypes, "holds_after_round4", () => { tc.holds_after_round4 = calcAncestriesHoldsAfterRound4(tc as AncestriesRow); }) },
-      { field: "holds_after_round5", deps: ["holds_after_round4", "count_of_paths_in_round5"], run: (tc: any) => calcGuard(tc, ancestriesFieldTypes, "holds_after_round5", () => { tc.holds_after_round5 = calcAncestriesHoldsAfterRound5(tc as AncestriesRow); }) },
-      { field: "holds_after_round6", deps: ["holds_after_round5", "count_of_paths_in_round6"], run: (tc: any) => calcGuard(tc, ancestriesFieldTypes, "holds_after_round6", () => { tc.holds_after_round6 = calcAncestriesHoldsAfterRound6(tc as AncestriesRow); }) },
-      { field: "holds", deps: ["holds_after_round6"], run: (tc: any) => calcGuard(tc, ancestriesFieldTypes, "holds", () => { tc.holds = calcAncestriesHolds(tc as AncestriesRow); }) },
+      { field: "holds", deps: ["holds_after_round3"], run: (tc: any) => calcGuard(tc, ancestriesFieldTypes, "holds", () => { tc.holds = calcAncestriesHolds(tc as AncestriesRow); }) },
       { field: "is_concluded", deps: ["holds", "is_stated"], run: (tc: any) => calcGuard(tc, ancestriesFieldTypes, "is_concluded", () => { tc.is_concluded = calcAncestriesIsConcluded(tc as AncestriesRow); }) },
       { field: "is_concluded_from_parenthood", deps: ["is_concluded", "follows_from_parenthood"], run: (tc: any) => calcGuard(tc, ancestriesFieldTypes, "is_concluded_from_parenthood", () => { tc.is_concluded_from_parenthood = calcAncestriesIsConcludedFromParenthood(tc as AncestriesRow); }) },
       { field: "is_concluded_through_others", deps: ["is_concluded", "follows_from_parenthood"], run: (tc: any) => calcGuard(tc, ancestriesFieldTypes, "is_concluded_through_others", () => { tc.is_concluded_through_others = calcAncestriesIsConcludedThroughOthers(tc as AncestriesRow); }) },],
@@ -2838,12 +2718,9 @@ export const erbTables: TableSpec[] = [
       { field: "count_of_paths_in_round1", op: "SUM", table: "ancestry_paths", target: "fires_in_round1_unit", criteria: [{ range: "whole", kind: "field", field: "ancestry_id" }] },
       { field: "count_of_paths_in_round2", op: "SUM", table: "ancestry_paths", target: "fires_in_round2_unit", criteria: [{ range: "whole", kind: "field", field: "ancestry_id" }] },
       { field: "count_of_paths_in_round3", op: "SUM", table: "ancestry_paths", target: "fires_in_round3_unit", criteria: [{ range: "whole", kind: "field", field: "ancestry_id" }] },
-      { field: "count_of_paths_in_round4", op: "SUM", table: "ancestry_paths", target: "fires_in_round4_unit", criteria: [{ range: "whole", kind: "field", field: "ancestry_id" }] },
-      { field: "count_of_paths_in_round5", op: "SUM", table: "ancestry_paths", target: "fires_in_round5_unit", criteria: [{ range: "whole", kind: "field", field: "ancestry_id" }] },
-      { field: "count_of_paths_in_round6", op: "SUM", table: "ancestry_paths", target: "fires_in_round6_unit", criteria: [{ range: "whole", kind: "field", field: "ancestry_id" }] },
       { field: "count_of_pending_paths", op: "SUM", table: "ancestry_paths", target: "pending_unit", criteria: [{ range: "whole", kind: "field", field: "ancestry_id" }] },] },
   { name: "AncestryPaths", file: "ancestry_paths", rulebookRows: 210, fields: ancestryPathsFieldTypes,
-    columns: { ancestry_path_id: "AncestryPathId", name: "Name", reasoning: "Reasoning", upper: "Upper", lower: "Lower", whole: "Whole", path_number: "PathNumber", ancestor_label: "AncestorLabel", middle_label: "MiddleLabel", descendant_label: "DescendantLabel", transitive_is_on: "TransitiveIsOn", upper_holds_directly: "UpperHoldsDirectly", lower_holds_directly: "LowerHoldsDirectly", upper_holds_after_round1: "UpperHoldsAfterRound1", lower_holds_after_round1: "LowerHoldsAfterRound1", upper_holds_after_round2: "UpperHoldsAfterRound2", lower_holds_after_round2: "LowerHoldsAfterRound2", upper_holds_after_round3: "UpperHoldsAfterRound3", lower_holds_after_round3: "LowerHoldsAfterRound3", upper_holds_after_round4: "UpperHoldsAfterRound4", lower_holds_after_round4: "LowerHoldsAfterRound4", upper_holds_after_round5: "UpperHoldsAfterRound5", lower_holds_after_round5: "LowerHoldsAfterRound5", upper_holds: "UpperHolds", lower_holds: "LowerHolds", whole_holds: "WholeHolds", fires_in_round1_unit: "FiresInRound1Unit", fires_in_round2_unit: "FiresInRound2Unit", fires_in_round3_unit: "FiresInRound3Unit", fires_in_round4_unit: "FiresInRound4Unit", fires_in_round5_unit: "FiresInRound5Unit", fires_in_round6_unit: "FiresInRound6Unit", pending_unit: "PendingUnit" },
+    columns: { ancestry_path_id: "AncestryPathId", name: "Name", reasoning: "Reasoning", upper: "Upper", lower: "Lower", whole: "Whole", path_number: "PathNumber", ancestor_label: "AncestorLabel", middle_label: "MiddleLabel", descendant_label: "DescendantLabel", transitive_is_on: "TransitiveIsOn", upper_holds_directly: "UpperHoldsDirectly", lower_holds_directly: "LowerHoldsDirectly", upper_holds_after_round1: "UpperHoldsAfterRound1", lower_holds_after_round1: "LowerHoldsAfterRound1", upper_holds_after_round2: "UpperHoldsAfterRound2", lower_holds_after_round2: "LowerHoldsAfterRound2", upper_holds: "UpperHolds", lower_holds: "LowerHolds", whole_holds: "WholeHolds", fires_in_round1_unit: "FiresInRound1Unit", fires_in_round2_unit: "FiresInRound2Unit", fires_in_round3_unit: "FiresInRound3Unit", pending_unit: "PendingUnit" },
     stored: ["ancestry_path_id", "reasoning", "upper", "lower", "whole", "path_number"],
     compute: (row: any) => computeAncestryPaths(row as AncestryPathsRow),
     calcs: [
@@ -2851,9 +2728,6 @@ export const erbTables: TableSpec[] = [
       { field: "fires_in_round1_unit", deps: ["transitive_is_on", "upper_holds_directly", "lower_holds_directly"], run: (tc: any) => calcGuard(tc, ancestryPathsFieldTypes, "fires_in_round1_unit", () => { tc.fires_in_round1_unit = calcAncestryPathsFiresInRound1Unit(tc as AncestryPathsRow); }) },
       { field: "fires_in_round2_unit", deps: ["transitive_is_on", "upper_holds_after_round1", "lower_holds_after_round1"], run: (tc: any) => calcGuard(tc, ancestryPathsFieldTypes, "fires_in_round2_unit", () => { tc.fires_in_round2_unit = calcAncestryPathsFiresInRound2Unit(tc as AncestryPathsRow); }) },
       { field: "fires_in_round3_unit", deps: ["transitive_is_on", "upper_holds_after_round2", "lower_holds_after_round2"], run: (tc: any) => calcGuard(tc, ancestryPathsFieldTypes, "fires_in_round3_unit", () => { tc.fires_in_round3_unit = calcAncestryPathsFiresInRound3Unit(tc as AncestryPathsRow); }) },
-      { field: "fires_in_round4_unit", deps: ["transitive_is_on", "upper_holds_after_round3", "lower_holds_after_round3"], run: (tc: any) => calcGuard(tc, ancestryPathsFieldTypes, "fires_in_round4_unit", () => { tc.fires_in_round4_unit = calcAncestryPathsFiresInRound4Unit(tc as AncestryPathsRow); }) },
-      { field: "fires_in_round5_unit", deps: ["transitive_is_on", "upper_holds_after_round4", "lower_holds_after_round4"], run: (tc: any) => calcGuard(tc, ancestryPathsFieldTypes, "fires_in_round5_unit", () => { tc.fires_in_round5_unit = calcAncestryPathsFiresInRound5Unit(tc as AncestryPathsRow); }) },
-      { field: "fires_in_round6_unit", deps: ["transitive_is_on", "upper_holds_after_round5", "lower_holds_after_round5"], run: (tc: any) => calcGuard(tc, ancestryPathsFieldTypes, "fires_in_round6_unit", () => { tc.fires_in_round6_unit = calcAncestryPathsFiresInRound6Unit(tc as AncestryPathsRow); }) },
       { field: "pending_unit", deps: ["transitive_is_on", "upper_holds", "lower_holds", "whole_holds"], run: (tc: any) => calcGuard(tc, ancestryPathsFieldTypes, "pending_unit", () => { tc.pending_unit = calcAncestryPathsPendingUnit(tc as AncestryPathsRow); }) },],
     lookups: [
       { field: "ancestor_label", target: "ancestries", ret: "ancestor_label", key: "upper", match: "ancestry_id" },
@@ -2866,12 +2740,6 @@ export const erbTables: TableSpec[] = [
       { field: "lower_holds_after_round1", target: "ancestries", ret: "holds_after_round1", key: "lower", match: "ancestry_id" },
       { field: "upper_holds_after_round2", target: "ancestries", ret: "holds_after_round2", key: "upper", match: "ancestry_id" },
       { field: "lower_holds_after_round2", target: "ancestries", ret: "holds_after_round2", key: "lower", match: "ancestry_id" },
-      { field: "upper_holds_after_round3", target: "ancestries", ret: "holds_after_round3", key: "upper", match: "ancestry_id" },
-      { field: "lower_holds_after_round3", target: "ancestries", ret: "holds_after_round3", key: "lower", match: "ancestry_id" },
-      { field: "upper_holds_after_round4", target: "ancestries", ret: "holds_after_round4", key: "upper", match: "ancestry_id" },
-      { field: "lower_holds_after_round4", target: "ancestries", ret: "holds_after_round4", key: "lower", match: "ancestry_id" },
-      { field: "upper_holds_after_round5", target: "ancestries", ret: "holds_after_round5", key: "upper", match: "ancestry_id" },
-      { field: "lower_holds_after_round5", target: "ancestries", ret: "holds_after_round5", key: "lower", match: "ancestry_id" },
       { field: "upper_holds", target: "ancestries", ret: "holds", key: "upper", match: "ancestry_id" },
       { field: "lower_holds", target: "ancestries", ret: "holds", key: "lower", match: "ancestry_id" },
       { field: "whole_holds", target: "ancestries", ret: "holds", key: "whole", match: "ancestry_id" },],
@@ -2924,7 +2792,7 @@ export const erbTables: TableSpec[] = [
       { field: "name", deps: ["fact_pattern_id"], run: (tc: any) => calcGuard(tc, factPatternsFieldTypes, "name", () => { tc.name = calcFactPatternsName(tc as FactPatternsRow); }) },],
     lookups: [],
     aggregations: [] },
-  { name: "PageTexts", file: "page_texts", rulebookRows: 194, fields: pageTextsFieldTypes,
+  { name: "PageTexts", file: "page_texts", rulebookRows: 207, fields: pageTextsFieldTypes,
     columns: { page_text_id: "PageTextId", name: "Name", text: "Text" },
     stored: ["page_text_id", "text"],
     compute: (row: any) => computePageTexts(row as PageTextsRow),

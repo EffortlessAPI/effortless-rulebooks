@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>South Park: settings</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/v2/stops.css">
+</head>
+<!-- Settings of the line of stops. The one thing here today: the way back to the previous app (the four tabs the
+     five-part series shows), which stays on the same town. Every word is a PageTexts row. -->
+<body class="stops settings">
+<div id="app-header"></div>
+<div class="wrap">
+  <h1 data-text="settings-title"></h1>
+  <section class="card" id="previous-app">
+    <h2 data-text="settings-previous-title"></h2>
+    <p data-text="settings-previous-text"></p>
+    <p><a id="previous" href="/v1/" data-kind="page" data-text="settings-previous-link"></a></p>
+  </section>
+</div>
+<script src="/admin-shared.js"></script>
+<script src="/v2/settings.js"></script>
+</body>
+</html>

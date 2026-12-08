@@ -11,18 +11,12 @@ BEGIN
   DELETE FROM erb_memo_ancestries_count_of_paths_in_round1;
   DELETE FROM erb_memo_ancestries_count_of_paths_in_round2;
   DELETE FROM erb_memo_ancestries_count_of_paths_in_round3;
-  DELETE FROM erb_memo_ancestries_count_of_paths_in_round4;
-  DELETE FROM erb_memo_ancestries_count_of_paths_in_round5;
-  DELETE FROM erb_memo_ancestries_count_of_paths_in_round6;
   DELETE FROM erb_memo_ancestries_holding_parenthood_count;
   DELETE FROM erb_memo_ancestries_count_of_pending_paths;
   INSERT INTO erb_memo_ancestries_holding_parenthood_count(id, val) SELECT c.ancestry_id::text, calc_ancestries_holding_parenthood_count__compute(c.ancestry_id) FROM ancestries c;
   INSERT INTO erb_memo_ancestries_count_of_paths_in_round1(id, val) SELECT c.ancestry_id::text, calc_ancestries_count_of_paths_in_round1__compute(c.ancestry_id) FROM ancestries c;
   INSERT INTO erb_memo_ancestries_count_of_paths_in_round2(id, val) SELECT c.ancestry_id::text, calc_ancestries_count_of_paths_in_round2__compute(c.ancestry_id) FROM ancestries c;
   INSERT INTO erb_memo_ancestries_count_of_paths_in_round3(id, val) SELECT c.ancestry_id::text, calc_ancestries_count_of_paths_in_round3__compute(c.ancestry_id) FROM ancestries c;
-  INSERT INTO erb_memo_ancestries_count_of_paths_in_round4(id, val) SELECT c.ancestry_id::text, calc_ancestries_count_of_paths_in_round4__compute(c.ancestry_id) FROM ancestries c;
-  INSERT INTO erb_memo_ancestries_count_of_paths_in_round5(id, val) SELECT c.ancestry_id::text, calc_ancestries_count_of_paths_in_round5__compute(c.ancestry_id) FROM ancestries c;
-  INSERT INTO erb_memo_ancestries_count_of_paths_in_round6(id, val) SELECT c.ancestry_id::text, calc_ancestries_count_of_paths_in_round6__compute(c.ancestry_id) FROM ancestries c;
   INSERT INTO erb_memo_ancestries_count_of_pending_paths(id, val) SELECT c.ancestry_id::text, calc_ancestries_count_of_pending_paths__compute(c.ancestry_id) FROM ancestries c;
 END $$;
 

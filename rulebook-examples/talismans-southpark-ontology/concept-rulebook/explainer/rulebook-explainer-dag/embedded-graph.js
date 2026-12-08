@@ -172,26 +172,23 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {"name": "DisplayName", "datatype": "string", "type": "raw", "nullable": false, "Description": "The name on the portrait's Fandom page."},
       {"name": "Page", "datatype": "string", "type": "raw", "nullable": false, "Description": "The Fandom page credited for the portrait."},
       {"name": "Image", "datatype": "string", "type": "raw", "nullable": false, "Description": "The original Fandom image."},
-      {"name": "Crop", "datatype": "string", "type": "raw", "nullable": false, "Description": "The crop as an SVG viewBox: x y width height."},
-      {"name": "Width", "datatype": "integer", "type": "raw", "nullable": false, "Description": "The original image's width in pixels."},
-      {"name": "Height", "datatype": "integer", "type": "raw", "nullable": false, "Description": "The original image's height in pixels."},
       {"name": "SortOrder", "datatype": "integer", "type": "raw", "nullable": false, "Description": "Position in the credits."},
       {"name": "Name", "datatype": "string", "type": "calculated", "nullable": false, "Description": "Order 1. The portrait's name.", "formula": "={{DisplayName}}"}
     ],
     "data": [
-      {"PortraitId": "Marvin", "DisplayName": "Marvin Marsh", "Page": "https://southpark.fandom.com/wiki/Marvin_Marsh", "Image": "https://static.wikia.nocookie.net/southpark/images/d/db/Marsh-family-grandpa-marsh-w-purple-blanket.png/revision/latest", "Crop": "48 -5 280 280", "Width": 375, "Height": 536, "SortOrder": 1, "Name": "Marvin Marsh"},
-      {"PortraitId": "Randy", "DisplayName": "Randy Marsh", "Page": "https://southpark.fandom.com/wiki/Randy_Marsh", "Image": "https://static.wikia.nocookie.net/southparkfanon/images/d/d6/Randy_Marsh.png/revision/latest", "Crop": "0 -10 428 428", "Width": 428, "Height": 1057, "SortOrder": 2, "Name": "Randy Marsh"},
-      {"PortraitId": "Sharon", "DisplayName": "Sharon Marsh", "Page": "https://southpark.fandom.com/wiki/Sharon_Marsh", "Image": "https://static.wikia.nocookie.net/southpark/images/9/99/Sharon_Marsh.png/revision/latest", "Crop": "20 -10 390 390", "Width": 439, "Height": 1049, "SortOrder": 3, "Name": "Sharon Marsh"},
-      {"PortraitId": "Stan", "DisplayName": "Stan Marsh", "Page": "https://southpark.fandom.com/wiki/Stan_Marsh", "Image": "https://static.wikia.nocookie.net/southpark/images/c/c6/Stan-marsh-0.png/revision/latest", "Crop": "-35 -10 735 735", "Width": 663, "Height": 1037, "SortOrder": 4, "Name": "Stan Marsh"},
-      {"PortraitId": "Shelly", "DisplayName": "Shelley Marsh", "Page": "https://southpark.fandom.com/wiki/Shelley_Marsh", "Image": "https://static.wikia.nocookie.net/southpark/images/3/3b/Shelly.png/revision/latest", "Crop": "-20 -10 760 760", "Width": 720, "Height": 1064, "SortOrder": 5, "Name": "Shelley Marsh"},
-      {"PortraitId": "Kyle", "DisplayName": "Kyle Broflovski", "Page": "https://southpark.fandom.com/wiki/Kyle_Broflovski", "Image": "https://static.wikia.nocookie.net/southpark/images/9/95/Kyle-broflovski.png/revision/latest?cb=20190411033301", "Crop": "-20 -10 790 790", "Width": 753, "Height": 935, "SortOrder": 6, "Name": "Kyle Broflovski"},
-      {"PortraitId": "SouthParkElementary", "DisplayName": "South Park Elementary", "Page": "https://southpark.fandom.com/wiki/South_Park_Elementary", "Image": "https://static.wikia.nocookie.net/southpark/images/1/12/School_7.png/revision/latest?cb=20180414152359", "Crop": "420 0 1080 1080", "Width": 1920, "Height": 1080, "SortOrder": 7, "Name": "South Park Elementary"},
-      {"PortraitId": "Kenny", "DisplayName": "Kenny McCormick", "Page": "https://southpark.fandom.com/wiki/Kenny_McCormick", "Image": "https://static.wikia.nocookie.net/southpark/images/f/f3/Kenny-mccormick.png/revision/latest", "Crop": "10 0 840 840", "Width": 858, "Height": 948, "SortOrder": 8, "Name": "Kenny McCormick"},
-      {"PortraitId": "Butters", "DisplayName": "Butters Stotch", "Page": "https://southpark.fandom.com/wiki/Butters_Stotch", "Image": "https://static.wikia.nocookie.net/southpark/images/0/06/ButtersStotch.png/revision/latest", "Crop": "-20 -10 670 670", "Width": 627, "Height": 992, "SortOrder": 9, "Name": "Butters Stotch"},
-      {"PortraitId": "Ike", "DisplayName": "Ike Broflovski", "Page": "https://southpark.fandom.com/wiki/Ike_Broflovski", "Image": "https://static.wikia.nocookie.net/southpark/images/b/b7/Ike.png/revision/latest", "Crop": "-10 -10 405 405", "Width": 385, "Height": 480, "SortOrder": 10, "Name": "Ike Broflovski"},
-      {"PortraitId": "Cartman", "DisplayName": "Eric Cartman", "Page": "https://southpark.fandom.com/wiki/Eric_Cartman", "Image": "https://static.wikia.nocookie.net/southpark/images/c/c4/Eric-cartman.png/revision/latest", "Crop": "100 -10 800 800", "Width": 968, "Height": 891, "SortOrder": 11, "Name": "Eric Cartman"},
-      {"PortraitId": "Sheila", "DisplayName": "Sheila Broflovski", "Page": "https://southpark.fandom.com/wiki/Sheila_Broflovski", "Image": "https://static.wikia.nocookie.net/southparkfanon/images/5/53/SheilaBroflovski.png/revision/latest", "Crop": "50 0 1400 1400", "Width": 1500, "Height": 2427, "SortOrder": 12, "Name": "Sheila Broflovski"},
-      {"PortraitId": "Gerald", "DisplayName": "Gerald Broflovski", "Page": "https://southpark.fandom.com/wiki/Gerald_Broflovski", "Image": "https://static.wikia.nocookie.net/southpark/images/3/36/Gerald-broflovski.png/revision/latest", "Crop": "-5 -10 420 420", "Width": 410, "Height": 1038, "SortOrder": 13, "Name": "Gerald Broflovski"}
+      {"PortraitId": "Marvin", "DisplayName": "Marvin Marsh", "Page": "https://southpark.fandom.com/wiki/Marvin_Marsh", "Image": "https://static.wikia.nocookie.net/southpark/images/d/db/Marsh-family-grandpa-marsh-w-purple-blanket.png/revision/latest", "SortOrder": 1, "Name": "Marvin Marsh"},
+      {"PortraitId": "Randy", "DisplayName": "Randy Marsh", "Page": "https://southpark.fandom.com/wiki/Randy_Marsh", "Image": "https://static.wikia.nocookie.net/southparkfanon/images/d/d6/Randy_Marsh.png/revision/latest", "SortOrder": 2, "Name": "Randy Marsh"},
+      {"PortraitId": "Sharon", "DisplayName": "Sharon Marsh", "Page": "https://southpark.fandom.com/wiki/Sharon_Marsh", "Image": "https://static.wikia.nocookie.net/southpark/images/9/99/Sharon_Marsh.png/revision/latest", "SortOrder": 3, "Name": "Sharon Marsh"},
+      {"PortraitId": "Stan", "DisplayName": "Stan Marsh", "Page": "https://southpark.fandom.com/wiki/Stan_Marsh", "Image": "https://static.wikia.nocookie.net/southpark/images/c/c6/Stan-marsh-0.png/revision/latest", "SortOrder": 4, "Name": "Stan Marsh"},
+      {"PortraitId": "Shelly", "DisplayName": "Shelley Marsh", "Page": "https://southpark.fandom.com/wiki/Shelley_Marsh", "Image": "https://static.wikia.nocookie.net/southpark/images/3/3b/Shelly.png/revision/latest", "SortOrder": 5, "Name": "Shelley Marsh"},
+      {"PortraitId": "Kyle", "DisplayName": "Kyle Broflovski", "Page": "https://southpark.fandom.com/wiki/Kyle_Broflovski", "Image": "https://static.wikia.nocookie.net/southpark/images/9/95/Kyle-broflovski.png/revision/latest?cb=20190411033301", "SortOrder": 6, "Name": "Kyle Broflovski"},
+      {"PortraitId": "SouthParkElementary", "DisplayName": "South Park Elementary", "Page": "https://southpark.fandom.com/wiki/South_Park_Elementary", "Image": "https://static.wikia.nocookie.net/southpark/images/1/12/School_7.png/revision/latest?cb=20180414152359", "SortOrder": 7, "Name": "South Park Elementary"},
+      {"PortraitId": "Kenny", "DisplayName": "Kenny McCormick", "Page": "https://southpark.fandom.com/wiki/Kenny_McCormick", "Image": "https://static.wikia.nocookie.net/southpark/images/f/f3/Kenny-mccormick.png/revision/latest", "SortOrder": 8, "Name": "Kenny McCormick"},
+      {"PortraitId": "Butters", "DisplayName": "Butters Stotch", "Page": "https://southpark.fandom.com/wiki/Butters_Stotch", "Image": "https://static.wikia.nocookie.net/southpark/images/0/06/ButtersStotch.png/revision/latest", "SortOrder": 9, "Name": "Butters Stotch"},
+      {"PortraitId": "Ike", "DisplayName": "Ike Broflovski", "Page": "https://southpark.fandom.com/wiki/Ike_Broflovski", "Image": "https://static.wikia.nocookie.net/southpark/images/b/b7/Ike.png/revision/latest", "SortOrder": 10, "Name": "Ike Broflovski"},
+      {"PortraitId": "Cartman", "DisplayName": "Eric Cartman", "Page": "https://southpark.fandom.com/wiki/Eric_Cartman", "Image": "https://static.wikia.nocookie.net/southpark/images/c/c4/Eric-cartman.png/revision/latest", "SortOrder": 11, "Name": "Eric Cartman"},
+      {"PortraitId": "Sheila", "DisplayName": "Sheila Broflovski", "Page": "https://southpark.fandom.com/wiki/Sheila_Broflovski", "Image": "https://static.wikia.nocookie.net/southparkfanon/images/5/53/SheilaBroflovski.png/revision/latest", "SortOrder": 12, "Name": "Sheila Broflovski"},
+      {"PortraitId": "Gerald", "DisplayName": "Gerald Broflovski", "Page": "https://southpark.fandom.com/wiki/Gerald_Broflovski", "Image": "https://static.wikia.nocookie.net/southpark/images/3/36/Gerald-broflovski.png/revision/latest", "SortOrder": 13, "Name": "Gerald Broflovski"}
     ]
   },
   "ERBTables": {
@@ -311,9 +308,6 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {"ERBFieldId": "Portraits.DisplayName", "ERBTable": "Portraits", "FieldName": "DisplayName", "FieldType": "raw", "Datatype": "string", "IsPrimaryKey": false, "Description": "The name on the portrait's Fandom page.", "Label": null, "IsUserAddable": null, "IsSymmetric": null, "IsTransitive": null, "SortOrder": null, "ValueNodeLabel": null, "CurrentValueWording": null, "InputName": null, "RecordKind": null, "RecordOrder": null, "InverseOf": null, "SubPropertyOf": null, "ChainFirst": null, "ChainSecond": null, "DisjointWith": null},
       {"ERBFieldId": "Portraits.Page", "ERBTable": "Portraits", "FieldName": "Page", "FieldType": "raw", "Datatype": "string", "IsPrimaryKey": false, "Description": "The Fandom page credited for the portrait.", "Label": null, "IsUserAddable": null, "IsSymmetric": null, "IsTransitive": null, "SortOrder": null, "ValueNodeLabel": null, "CurrentValueWording": null, "InputName": null, "RecordKind": null, "RecordOrder": null, "InverseOf": null, "SubPropertyOf": null, "ChainFirst": null, "ChainSecond": null, "DisjointWith": null},
       {"ERBFieldId": "Portraits.Image", "ERBTable": "Portraits", "FieldName": "Image", "FieldType": "raw", "Datatype": "string", "IsPrimaryKey": false, "Description": "The original Fandom image.", "Label": null, "IsUserAddable": null, "IsSymmetric": null, "IsTransitive": null, "SortOrder": null, "ValueNodeLabel": null, "CurrentValueWording": null, "InputName": null, "RecordKind": null, "RecordOrder": null, "InverseOf": null, "SubPropertyOf": null, "ChainFirst": null, "ChainSecond": null, "DisjointWith": null},
-      {"ERBFieldId": "Portraits.Crop", "ERBTable": "Portraits", "FieldName": "Crop", "FieldType": "raw", "Datatype": "string", "IsPrimaryKey": false, "Description": "The crop as an SVG viewBox: x y width height.", "Label": null, "IsUserAddable": null, "IsSymmetric": null, "IsTransitive": null, "SortOrder": null, "ValueNodeLabel": null, "CurrentValueWording": null, "InputName": null, "RecordKind": null, "RecordOrder": null, "InverseOf": null, "SubPropertyOf": null, "ChainFirst": null, "ChainSecond": null, "DisjointWith": null},
-      {"ERBFieldId": "Portraits.Width", "ERBTable": "Portraits", "FieldName": "Width", "FieldType": "raw", "Datatype": "integer", "IsPrimaryKey": false, "Description": "The original image's width in pixels.", "Label": null, "IsUserAddable": null, "IsSymmetric": null, "IsTransitive": null, "SortOrder": null, "ValueNodeLabel": null, "CurrentValueWording": null, "InputName": null, "RecordKind": null, "RecordOrder": null, "InverseOf": null, "SubPropertyOf": null, "ChainFirst": null, "ChainSecond": null, "DisjointWith": null},
-      {"ERBFieldId": "Portraits.Height", "ERBTable": "Portraits", "FieldName": "Height", "FieldType": "raw", "Datatype": "integer", "IsPrimaryKey": false, "Description": "The original image's height in pixels.", "Label": null, "IsUserAddable": null, "IsSymmetric": null, "IsTransitive": null, "SortOrder": null, "ValueNodeLabel": null, "CurrentValueWording": null, "InputName": null, "RecordKind": null, "RecordOrder": null, "InverseOf": null, "SubPropertyOf": null, "ChainFirst": null, "ChainSecond": null, "DisjointWith": null},
       {"ERBFieldId": "Portraits.SortOrder", "ERBTable": "Portraits", "FieldName": "SortOrder", "FieldType": "raw", "Datatype": "integer", "IsPrimaryKey": false, "Description": "Position in the credits.", "Label": null, "IsUserAddable": null, "IsSymmetric": null, "IsTransitive": null, "SortOrder": null, "ValueNodeLabel": null, "CurrentValueWording": null, "InputName": null, "RecordKind": null, "RecordOrder": null, "InverseOf": null, "SubPropertyOf": null, "ChainFirst": null, "ChainSecond": null, "DisjointWith": null},
       {"ERBFieldId": "Portraits.Name", "ERBTable": "Portraits", "FieldName": "Name", "FieldType": "calculated", "Datatype": "string", "IsPrimaryKey": false, "Description": "Order 1. The portrait's name.", "Label": null, "IsUserAddable": null, "IsSymmetric": null, "IsTransitive": null, "SortOrder": null, "ValueNodeLabel": null, "CurrentValueWording": null, "InputName": null, "RecordKind": null, "RecordOrder": null, "InverseOf": null, "SubPropertyOf": null, "ChainFirst": null, "ChainSecond": null, "DisjointWith": null},
       {"ERBFieldId": "ERBTables.ERBTableId", "ERBTable": "ERBTables", "FieldName": "ERBTableId", "FieldType": "raw", "Datatype": "string", "IsPrimaryKey": true, "Description": "The concept table's name: this row's key.", "Label": null, "IsUserAddable": null, "IsSymmetric": null, "IsTransitive": null, "SortOrder": null, "ValueNodeLabel": null, "CurrentValueWording": null, "InputName": null, "RecordKind": null, "RecordOrder": null, "InverseOf": null, "SubPropertyOf": null, "ChainFirst": null, "ChainSecond": null, "DisjointWith": null},
@@ -450,7 +444,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "An is ancestor of **must** reference exactly one thing as its object."
       ],
       "Portraits": [
-        "A portrait **must** have a display name; a page; an image; a crop; a width; a height; and a sort order."
+        "A portrait **must** have a display name; a page; an image; and a sort order."
       ]
     },
     "connectors": {
@@ -547,7 +541,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "**يجب أن** يشير كل سجل «is ancestor of» إلى سجل «thing» واحد فقط عبر حقل «object»."
       ],
       "Portraits": [
-        "في كل سجل «portrait»، **يجب أن** تُحدّد قيمة حقل «display name»، وحقل «page»، وحقل «image»، وحقل «crop»، وحقل «width»، وحقل «height»، وحقل «sort order»."
+        "في كل سجل «portrait»، **يجب أن** تُحدّد قيمة حقل «display name»، وحقل «page»، وحقل «image»، وحقل «sort order»."
       ]
     },
     "connectors": {
@@ -644,7 +638,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "Ein is Ancestor of **muss** auf genau einen Thing als seinen Object verweisen."
       ],
       "Portraits": [
-        "Ein Portrait **muss** eine Display Name; eine Page; eine Image; ein Crop; ein Width; ein Height; und ein Sort Order haben."
+        "Ein Portrait **muss** eine Display Name; eine Page; eine Image; und ein Sort Order haben."
       ]
     },
     "connectors": {
@@ -741,7 +735,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "Un is ancestor of **debe** referenciar exactamente un thing como su object."
       ],
       "Portraits": [
-        "Un portrait **debe** tener un display name; un page; un image; un crop; un width; un height; y un sort order."
+        "Un portrait **debe** tener un display name; un page; un image; y un sort order."
       ]
     },
     "connectors": {
@@ -838,7 +832,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "Un is ancestor of **doit** référencer exactement un thing comme son object."
       ],
       "Portraits": [
-        "Un portrait **doit** avoir un display name; un page; un image; un crop; un width; un height; et un sort order."
+        "Un portrait **doit** avoir un display name; un page; un image; et un sort order."
       ]
     },
     "connectors": {
@@ -935,7 +929,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "is ancestor of को अपने “object” के रूप में ठीक एक “thing” का संदर्भ देना **अनिवार्य** है।"
       ],
       "Portraits": [
-        "portrait को display name, page, image, crop, width, height और sort order रखना **अनिवार्य** है।"
+        "portrait को display name, page, image और sort order रखना **अनिवार्य** है।"
       ]
     },
     "connectors": {
@@ -1032,7 +1026,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "Setiap is ancestor of **harus** merujuk pada tepat satu thing sebagai object."
       ],
       "Portraits": [
-        "Setiap portrait **harus** memiliki display name, page, image, crop, width, height, dan sort order."
+        "Setiap portrait **harus** memiliki display name, page, image, dan sort order."
       ]
     },
     "connectors": {
@@ -1129,7 +1123,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "Un is ancestor of **deve** referenziare esattamente un thing come suo object."
       ],
       "Portraits": [
-        "Un portrait **deve** avere un display name; un page; un image; un crop; un width; un height; e un sort order."
+        "Un portrait **deve** avere un display name; un page; un image; e un sort order."
       ]
     },
     "connectors": {
@@ -1226,7 +1220,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "is ancestor ofは、objectとして「thing」をちょうど 1 件参照し**なければなりません**。"
       ],
       "Portraits": [
-        "portraitは display name、page、image、crop、width、height、およびsort order を持た**なければなりません**。"
+        "portraitは display name、page、image、およびsort order を持た**なければなりません**。"
       ]
     },
     "connectors": {
@@ -1323,7 +1317,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "‘is ancestor of’ 레코드는 ‘object’ 필드를 통해 ‘thing’ 레코드를 정확히 하나 참조**해야 합니다**."
       ],
       "Portraits": [
-        "‘portrait’ 레코드는 ‘display name’, ‘page’, ‘image’, ‘crop’, ‘width’, ‘height’ 및 ‘sort order’ 값을 포함**해야 합니다**."
+        "‘portrait’ 레코드는 ‘display name’, ‘page’, ‘image’ 및 ‘sort order’ 값을 포함**해야 합니다**."
       ]
     },
     "connectors": {
@@ -1420,7 +1414,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "Een is ancestor of **moet** naar precies één thing verwijzen als zijn object."
       ],
       "Portraits": [
-        "Een portrait **moet** een display name; een page; een image; een crop; een width; een height; en een sort order hebben."
+        "Een portrait **moet** een display name; een page; een image; en een sort order hebben."
       ]
     },
     "connectors": {
@@ -1517,7 +1511,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "Um is ancestor of **deve** referenciar exatamente um thing como seu object."
       ],
       "Portraits": [
-        "Um portrait **deve** ter um display name; um page; um image; um crop; um width; um height; e um sort order."
+        "Um portrait **deve** ter um display name; um page; um image; e um sort order."
       ]
     },
     "connectors": {
@@ -1614,7 +1608,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "Is ancestor of **обязан** ссылаться ровно на один «thing» в роли «object»."
       ],
       "Portraits": [
-        "Portrait **обязан** иметь display name; page; image; crop; width; height; и sort order."
+        "Portrait **обязан** иметь display name; page; image; и sort order."
       ]
     },
     "connectors": {
@@ -1711,7 +1705,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "“is ancestor of” kaydı, “object” alanı aracılığıyla tam olarak bir “thing” kaydına referans vermek **zorundadır**."
       ],
       "Portraits": [
-        "“portrait” kaydı, “display name” alanı, “page” alanı, “image” alanı, “crop” alanı, “width” alanı, “height” alanı ve “sort order” alanı dolu olmak **zorundadır**."
+        "“portrait” kaydı, “display name” alanı, “page” alanı, “image” alanı ve “sort order” alanı dolu olmak **zorundadır**."
       ]
     },
     "connectors": {
@@ -1808,7 +1802,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "Mỗi is ancestor of **phải** tham chiếu đến đúng một thing với vai trò object."
       ],
       "Portraits": [
-        "Mỗi portrait **phải** có display name, page, image, crop, width, height và sort order."
+        "Mỗi portrait **phải** có display name, page, image và sort order."
       ]
     },
     "connectors": {
@@ -1905,7 +1899,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "is ancestor of**必须**恰好引用一个“thing”作为其object。"
       ],
       "Portraits": [
-        "portrait**必须**具有display name、page、image、crop、width、height,且sort order。"
+        "portrait**必须**具有display name、page、image,且sort order。"
       ]
     },
     "connectors": {
@@ -1933,4 +1927,4 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "ERBFields": "ERB field"
     }
   }
-}, stamp: "bb266d5c914603fc" };
+}, stamp: "3432dbc58fd78430" };

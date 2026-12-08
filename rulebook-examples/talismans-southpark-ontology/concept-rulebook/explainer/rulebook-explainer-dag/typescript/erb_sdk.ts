@@ -560,12 +560,6 @@ export interface PortraitsRow {
   page: string;
   /** The original Fandom image. */
   image: string;
-  /** The crop as an SVG viewBox: x y width height. */
-  crop: string;
-  /** The original image's width in pixels. */
-  width: number;
-  /** The original image's height in pixels. */
-  height: number;
   /** Position in the credits. */
   sort_order: number;
   /** Order 1. The portrait's name. */
@@ -578,9 +572,6 @@ const portraitsFieldTypes: Record<string, FieldType> = {
   display_name: "string",
   page: "string",
   image: "string",
-  crop: "string",
-  width: "int",
-  height: "int",
   sort_order: "int",
   name: "*string",
 };
@@ -886,8 +877,8 @@ export const erbTables: TableSpec[] = [
     lookups: [],
     aggregations: [] },
   { name: "Portraits", file: "portraits", rulebookRows: 13, fields: portraitsFieldTypes,
-    columns: { portrait_id: "PortraitId", display_name: "DisplayName", page: "Page", image: "Image", crop: "Crop", width: "Width", height: "Height", sort_order: "SortOrder", name: "Name" },
-    stored: ["portrait_id", "display_name", "page", "image", "crop", "width", "height", "sort_order"],
+    columns: { portrait_id: "PortraitId", display_name: "DisplayName", page: "Page", image: "Image", sort_order: "SortOrder", name: "Name" },
+    stored: ["portrait_id", "display_name", "page", "image", "sort_order"],
     compute: (row: any) => computePortraits(row as PortraitsRow),
     calcs: [
       { field: "name", deps: ["display_name"], run: (tc: any) => calcGuard(tc, portraitsFieldTypes, "name", () => { tc.name = calcPortraitsName(tc as PortraitsRow); }) },],
@@ -900,7 +891,7 @@ export const erbTables: TableSpec[] = [
     calcs: [],
     lookups: [],
     aggregations: [] },
-  { name: "ERBFields", file: "erb_fields", rulebookRows: 95, fields: eRBFieldsFieldTypes,
+  { name: "ERBFields", file: "erb_fields", rulebookRows: 92, fields: eRBFieldsFieldTypes,
     columns: { erb_field_id: "ERBFieldId", erb_table: "ERBTable", field_name: "FieldName", field_type: "FieldType", datatype: "Datatype", is_primary_key: "IsPrimaryKey", description: "Description", label: "Label", is_user_addable: "IsUserAddable", is_symmetric: "IsSymmetric", is_transitive: "IsTransitive", sort_order: "SortOrder", value_node_label: "ValueNodeLabel", current_value_wording: "CurrentValueWording", input_name: "InputName", record_kind: "RecordKind", record_order: "RecordOrder", inverse_of: "InverseOf", sub_property_of: "SubPropertyOf", chain_first: "ChainFirst", chain_second: "ChainSecond", disjoint_with: "DisjointWith" },
     stored: ["erb_field_id", "erb_table", "field_name", "field_type", "datatype", "is_primary_key", "description", "label", "is_user_addable", "is_symmetric", "is_transitive", "sort_order", "value_node_label", "current_value_wording", "input_name", "record_kind", "record_order", "inverse_of", "sub_property_of", "chain_first", "chain_second", "disjoint_with"],
     compute: (row: any) => computeERBFields(row as ERBFieldsRow),

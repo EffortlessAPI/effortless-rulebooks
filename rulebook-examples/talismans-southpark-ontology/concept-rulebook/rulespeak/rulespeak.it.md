@@ -138,20 +138,17 @@ _This ontology in the concept form: a table of individuals, a table per class, a
 | Display Name | Un attributo definito. | _The name on the portrait's Fandom page._ |
 | Page | Un attributo definito. | _The Fandom page credited for the portrait._ |
 | Image | Un attributo definito. | _The original Fandom image._ |
-| Crop | Un attributo definito. | _The crop as an SVG viewBox: x y width height._ |
-| Width | Un attributo definito. | _The original image's width in pixels._ |
-| Height | Un attributo definito. | _The original image's height in pixels._ |
 | Sort Order | Un attributo definito. | _Position in the credits._ |
 | Name | Uguale a display name. | _Order 1. The portrait's name._ |
 
 <details open>
 <summary>Dati di esempio</summary>
 
-| Display Name | Page | Image | Crop | Width | Height | Sort Order | Name ƒ |
-|---|---|---|---|---|---|---|---|
-| Marvin Marsh | https://southpark.fandom.com/wiki/Marvin_Marsh | https://static.wikia.nocookie.net/southpark/images/d/db/Marsh-family-grandpa-marsh-w-purple-blanket.png/revision/latest | 48 -5 280 280 | 375 | 536 | 1 | Marvin Marsh |
-| Randy Marsh | https://southpark.fandom.com/wiki/Randy_Marsh | https://static.wikia.nocookie.net/southparkfanon/images/d/d6/Randy_Marsh.png/revision/latest | 0 -10 428 428 | 428 | 1057 | 2 | Randy Marsh |
-| Sharon Marsh | https://southpark.fandom.com/wiki/Sharon_Marsh | https://static.wikia.nocookie.net/southpark/images/9/99/Sharon_Marsh.png/revision/latest | 20 -10 390 390 | 439 | 1049 | 3 | Sharon Marsh |
+| Display Name | Page | Image | Sort Order | Name ƒ |
+|---|---|---|---|---|
+| Marvin Marsh | https://southpark.fandom.com/wiki/Marvin_Marsh | https://static.wikia.nocookie.net/southpark/images/d/db/Marsh-family-grandpa-marsh-w-purple-blanket.png/revision/latest | 1 | Marvin Marsh |
+| Randy Marsh | https://southpark.fandom.com/wiki/Randy_Marsh | https://static.wikia.nocookie.net/southparkfanon/images/d/d6/Randy_Marsh.png/revision/latest | 2 | Randy Marsh |
+| Sharon Marsh | https://southpark.fandom.com/wiki/Sharon_Marsh | https://static.wikia.nocookie.net/southpark/images/9/99/Sharon_Marsh.png/revision/latest | 3 | Sharon Marsh |
 
 _ƒ indica una colonna calcolata._
 
@@ -282,7 +279,7 @@ il libro delle regole già calcola (referenziato come DR-N nelle regole definito
 - Un is grandparent of **deve** referenziare esattamente un thing come suo object.
 - Un is ancestor of **deve** referenziare esattamente un thing come suo subject.
 - Un is ancestor of **deve** referenziare esattamente un thing come suo object.
-- Un portrait **deve** avere un display name; un page; un image; un crop; un width; un height; e un sort order.
+- Un portrait **deve** avere un display name; un page; un image; e un sort order.
 
 ## 4 Regole definitorie
 

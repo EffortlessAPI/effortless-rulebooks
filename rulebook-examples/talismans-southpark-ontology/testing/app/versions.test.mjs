@@ -23,12 +23,13 @@ const CONCEPT_NAME = 'talismans-southpark-ontology-concepts.json';
 const NO_MODEL_DATABASE = 'postgresql://postgres@localhost:5432/erb_talismans_southpark_sdlaf_never';
 const PORT = 43299;
 
-// An app on the committed three files, in a folder of its own. env: more settings (DATABASE_URL to
-// start again on the database of an app before).
-async function app({ dir, hubText, env = {} } = {}) {
+// An app on the committed three files, in a folder of its own. hubText and modelText: the ontology's and the town's
+// file as a test writes them. env: more settings (DATABASE_URL to start again on the database of an app before).
+async function app({ dir, hubText, modelText, env = {} } = {}) {
   dir ??= tempDir('southpark-versions-');
   const hub = path.join(dir, HUB_NAME);
   if (!fs.existsSync(hub)) fs.writeFileSync(hub, hubText ?? fs.readFileSync(committedHub(), 'utf8'));
+  if (modelText && !fs.existsSync(path.join(dir, MODEL_NAME))) fs.writeFileSync(path.join(dir, MODEL_NAME), modelText);
   for (const [name, source] of [[MODEL_NAME, `talismans-southpark-sdlaf/effortless-rulebook/${MODEL_NAME}`], [CONCEPT_NAME, `concept-rulebook/${CONCEPT_NAME}`]]) {
     if (!fs.existsSync(path.join(dir, name))) fs.copyFileSync(committed(source), path.join(dir, name));
   }
@@ -223,7 +224,9 @@ test('version 1 is her page as it opens: Marvin is Randy\'s parent, and every ru
     await ours.reset();
     const mine = readOurs(ours);
     assert.deepEqual(mine.facts, hers.facts);
-    assert.deepEqual(mine.rules, hers.rules);
+    // By name: tab 1 lists the property chain second, as the film does, where her page lists it third (owner,
+    // 2026-12-03; Rules.SortOrder). compare-app-with-her-app.mjs compares the switches the same way.
+    assert.deepEqual(mine.rules.slice().sort(), hers.rules.slice().sort());
     assert.ok(mine.facts.includes('[x] Marvin is parent of Randy') && mine.rules.every((r) => r.startsWith('[ ]')));
     const v = await a.api('GET', '/api/versions');
     assert.deepEqual([v.current, v.versions.map((x) => x.number)], [1, [1]], 'and the app opens on it as version 1');
@@ -320,11 +323,15 @@ test('a cell changed a to b to c and back to a is version 1 again; the next chan
 // Version 1 is the file as the app finds it, whatever number its __meta__ carries (on 2026-11-29 the
 // project's file said 9, from the days when Save wrote it). Found 2026-11-28: Reset as the first thing
 // done kept the file the app had found as a version, so version 1 was not the only one left.
+// Version 1 is the files the app finds, the town's with the ontology's: the town's file is where the facts and the rule
+// switches come from (its first look lays them over the ontology's rows), so the switch is on in both, as Make v1 writes it.
 test('the file the app finds is version 1, whatever number it carries; reset as the first thing leaves only version 1', async () => {
   const doc = JSON.parse(fs.readFileSync(committedHub(), 'utf8'));
   doc.__meta__.data.find((r) => r.MetaKey === 'rulebook-version').StringValue = '7';
   doc.Rules.data.find((r) => r.RuleId === 'chain').IsEnabled = true;
-  const a = await app({ hubText: JSON.stringify(doc) });
+  const model = JSON.parse(fs.readFileSync(committed(`talismans-southpark-sdlaf/effortless-rulebook/${MODEL_NAME}`), 'utf8'));
+  model.Reasoning.data[0].ChainIsOn = true;
+  const a = await app({ hubText: JSON.stringify(doc), modelText: JSON.stringify(model) });
   try {
     let v = await a.api('GET', '/api/versions');
     assert.deepEqual([v.current, v.versions.map((x) => x.number)], [1, [1]]);

@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>South Park: LinkML</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/v2/stops.css">
+</head>
+<!-- The left side of the stop LinkML: the form's schema and its rows as LinkML, written by the catalog tool on the
+     server (rulebook-to-linkml) from the live rows. The data is edited on the page: Apply the text hands it back
+     the way an uploaded data file is handed back (linkml-to-rulebook). The schema is read here.
+     Every word is a PageTexts row. -->
+<body class="stops stop-editor">
+<div id="app-header"></div>
+<div class="stop-text">
+  <div class="stop-two">
+    <section>
+      <p class="stop-tabs"><b data-text="stop-linkml-schema"></b><span id="schema-lines" class="hint"></span></p>
+      <pre id="schema-text" class="turtle"></pre>
+    </section>
+    <section>
+      <p class="stop-tabs"><b data-text="stop-linkml-data"></b><span id="data-lines" class="hint"></span></p>
+      <textarea id="data-text" spellcheck="false" autocomplete="off" autocapitalize="off"></textarea>
+    </section>
+  </div>
+  <p class="stop-actions"><button type="button" class="primary" id="apply" disabled><span id="apply-text"></span></button>
+    <button type="button" id="undo" data-text="stop-owl-undo" disabled></button>
+    <button type="button" id="refresh"><span id="refresh-text"></span></button>
+    <span class="hint" data-text="stop-linkml-hint"></span></p>
+</div>
+<script src="/admin-shared.js"></script>
+<script src="/v2/stop-linkml.js"></script>
+</body>
+</html>

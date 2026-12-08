@@ -1,7 +1,7 @@
 // Open world, as her page puts it: "Removing a statement alone does not say that its
 // opposite is true." A fact about the cast is TRUE when it is stated or a rule concludes
 // it, and otherwise not known (blank), never FALSE. Statements.Holds, each round's
-// HoldsAfterRound1 to 5 and IsConclusion say so, and every engine computes them the same way
+// HoldsAfterRound<n> (as many as tools/set-rounds.py wrote) and IsConclusion say so, and every engine computes them the same way
 // (2026-11-27; the rounds, 2026-12-01). Counts, cards and alarms read a blank as FALSE in a predicate
 // (erbBlankLogic=coerce), so a rule fires only from facts that are known and the page is
 // unchanged (compare-app-with-her-app.mjs holds that).
@@ -21,7 +21,7 @@ function copyOfHub() {
   fs.copyFileSync(HUB, file);
   return file;
 }
-const FIELDS = ['HoldsAfterRound1', 'HoldsAfterRound2', 'HoldsAfterRound3', 'HoldsAfterRound4', 'HoldsAfterRound5', 'Holds', 'IsConclusion'];
+const FIELDS = [...JSON.parse(fs.readFileSync(HUB, 'utf8')).Statements.schema.map((f) => f.name).filter((name) => /^HoldsAfterRound\d+$/.test(name)), 'Holds', 'IsConclusion'];
 
 test('the rulebook never states that a fact about the cast is false', () => {
   const book = JSON.parse(fs.readFileSync(HUB, 'utf8'));

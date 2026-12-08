@@ -125,7 +125,8 @@ afterwards (the admin's write path and the Add fact form do). After editing `Thi
 Her page's reasoner is a loop: apply every rule to everything known, again, until nothing is new. A
 rulebook's fields form a DAG, so the loop is unrolled: `Firings.FiredInRound<n>Unit` reads the premises'
 `HoldsAfterRound<n-1>`, `Statements.CountOfFiringsInRound<n>` counts them, and a fact holds after round n when
-it is in effect or that count is not zero (`HoldsAfterRound1` to `5`; the sixth is `Holds`). A rule application
+it is in effect or that count is not zero (`HoldsAfterRound1` and `2`; the third is `Holds`: three rounds since
+2026-12-08, owner: "we're only ever using 3"). A rule application
 that fires in one round fires in every later one, so no round reads the same fact's earlier "holds": what the
 explainer opens behind a conclusion is its rule application and its premises, never a ladder of rounds. There is no stratum by kind of rule any more: until this date inverse and symmetric
 ran first, then the chain, then domain and range, and wiring that fed an earlier stratum (an inverse
@@ -137,10 +138,12 @@ of a symmetric property, a chain over a chained property) gave a wrong answer in
   what the stated facts entail. Not zero is said on every engine and on the page (`incomplete-note`):
   never make a page that shows conclusions without it, and never "fix" a red count by hiding it. More
   rounds are more fields: `python3 tools/set-rounds.py 8` writes them (five fields a round, the Postgres
-  step's `memo_fields`, and `Graphs.Rounds`, the number the page's wording reads), then build. Never
-  write a round's fields by hand.
+  step's `memo_fields`, and `Graphs.Rounds`, the number the page's wording reads), and the town's
+  Transitive rule to the same number (`Ancestries`, `AncestryPaths`); then build the town and this project.
+  Never write a round's fields by hand, and never give the two different numbers.
 - **A two-premise rule doubles its reach each round** (both premises may be conclusions), so a
-  transitive property reaches 2^(n-1) links by round n: an ancestor 32 parents away at the outside.
+  transitive property reaches 2^(n-1) links by round n: an ancestor four parents away at the outside, three when a
+  link is stated from the child's end (the Inverse rule takes a round). The town's rounds reach 2^n links.
 - **Her order is kept.** `Firings.Round` is the round an application first fires in, and `OrderKey` /
   `SnapPosition` place a conclusion where her loop finds it. Her five rules never conclude anything
   after round 2, so her cards are in her order exactly; later rounds are ordered by round, then by
@@ -336,6 +339,67 @@ said was a school" says Stan is one first.
 `FactPatterns`); click a stated link to change it or take it away. Each is a `town.edit`, stated as her facts.
 Its words are the town's `PageTexts` (`link-*`). `testing/app/town-ontology.test.mjs` drives it in headless Chrome.
 
+## Two sets of pages: /v2/ is the line of stops, where the app opens; /v1/ is the previous app (2026-12-08)
+
+Owner, 2026-12-08: "The line of ten stops is where the app opens"; the four tabs, the coin and Flip stay as the
+previous app. And, the same day: "the new app should be at a different route. Like /v1/ old pages, /v2/ new pages".
+`SLICE-PLAN.md` ("One Model, Ten Forms") is the design and its order of work; this is what is built.
+
+- **`/v2/` is the new app**: every page made for the line of stops is a file of `app/public/v2/` and nowhere else.
+  **`/v1/` is the previous app**: the pages of `app/public/` itself (the four tabs, versions, a file, starting an
+  editor), which also answer at the addresses they always had (`/index.html`, `/admin.html`, `/?step=1`,
+  `/?embed=1`), so a link of before and a film's address still work. A reader who came in under `/v1/` stays there
+  (`V1` in `admin-shared.js` prefixes the header's links to pages of the previous app). A bare `/` goes to `/v2/`.
+  `admin-shared.js` and `style.css` are shared by both and stay at the root. A new page of the line goes in `v2/`;
+  never add one to the root.
+
+- **The stops are rows**: the rulebook's `Stops` table (number, names, what it shows, what can be added there, the
+  page its left side shows, the form it acts on, the kind of file it has). `GET /api/stops` gives them in order.
+  A new stop, another order or another left side is a row, never code.
+- **Every stop is one page**, `/v2/?stop=<StopId>` (`app/public/v2/index.html`, `stops.js`): the header with the line of stops
+  over its LEFT side (`RulebookAdmin.header` with `stops`, `stop` and `lineEl`: the line picks the editor on the left,
+  and the header over both sides keeps what is the whole town's), the stop's own editor in the left frame
+  (`Stops.EditorPath`, a page of `/v1/` or of `/v2/`), the town's graph in the right frame on every stop (`/v1/sdlaf.html?frame=graph`), and under
+  them the stop's file buttons and Next. The page decides nothing about the town.
+- **A page inside a stop is the same page, framed** (`?frame=editor`, `?frame=graph`, `?frame=tables`;
+  `admin-shared.js` `FRAME`, `v2/framed.css`): its header is at work (words, engine, the look at how things stand) but
+  only its tray is drawn. It tells the stop's page when it changed the rows (`erb-changed`), and the stop's page has
+  the page beside it look at once (`erb-look`) and hands on the engine picked in the header (`erb-engine`). Never
+  write a second copy of a page for a stop: frame the one there is, and put what differs in `framed.css`.
+- **The town's graph beside a stop is where the town is edited by hand** (`sdlaf.js`, `GRAPH`: `?frame=graph`):
+  a drag draws the link to be (`rubber`) and nobody is moved; the link menu is a small menu with an x and a bin;
+  a pencil on a person opens their card over the graph (`popPerson`: the People tab's own card, so every control of
+  it works there; a tap on the person opens it too); whoever no link names waits under the picture; the rule
+  switches and what follows are pop-ups opened from the bar over the graph, which says which rules are on
+  (`body[data-pop-open]`; never `data-pop` on the body: the buttons carry that). **The Postgres stop is the town's whole model**
+  (`TABLES`: `?frame=tables`): one table at a time, and a candidate row is listed only when a fact pattern of its
+  table marks it (`tableView`). Both are the town page itself with a mode, never a copy, and neither changes tab 4
+  of the previous app; their looks are in `v2/framed.css`, their words in the town's `PageTexts`.
+- **A stop's file goes out and comes back through the header's own controls** for the stop's form (the ones in
+  More): the buttons under a stop press them (`FILES` in `stops.js`). There is one export and one import of each
+  format, the `FORMS` loop in `server.js`.
+- **Her page is `/v1/` (and `/index.html`)**, never the bare `/`: the previous app's first tab and every test of
+  her page say `/index.html`.
+- **The previous app is one click from the settings** (`/v2/settings.html`, Settings in the header of the line),
+  and its own header is unchanged.
+- **Stops made for the line** are `v2/stop-*.html` with their script: `stop-owl` (the ontology's Turtle edited on the
+  page: Apply the text is `POST /api/owl/import`, the platform's one reader; the SHACL beside it is the town's and
+  only read), `stop-linkml` (the stop's form as a LinkML schema and data, written by the server's `linkml-export`
+  job from the live rows; the data is edited on the page and Apply the text is the `linkml-import` job, the same
+  two jobs the header's More starts; the schema is read) and `stop-file` (a stop whose form is a file worked on in a
+  tool of its own).
+- The line's words are `line-*`, `stop-*` and `settings-*` in `PageTexts`. The campaign's words (the drinks of the
+  coffee post, see `SLICE-PLAN.md`) never appear in the app.
+- **A job that takes a file may say what the file is after its kind** (`linkml-import?name=data.json`):
+  `RulebookAdmin.jobs` finds the job by the kind alone. Until 2026-12-08 it looked the whole address up, so the
+  header's own Import LinkML data ran the job, showed an error and never loaded the result.
+- `node --test testing/app/stops-page.test.mjs` holds all of it in headless Chrome.
+- **`node --test testing/app/lap.test.mjs` is the lap** (several minutes): from Start blank, one change at each stop,
+  made the way that stop makes it, and after EVERY change the ontology's OWL, the concept form's LinkML data and the
+  town's workbook each go out and come straight back with no error and nothing changed. A stop that gains a way to
+  change the town gains its step there; what a stop cannot do yet is a `todo` in that file with the reason, never a
+  gap. Run it before a change to an export, an import, `FORMS`, `sdlaf.mjs` or either rulebook's facts is pushed.
+
 ## Four tabs, four sides of one town, and the SDLAF model: `talismans-southpark-sdlaf/` (2026-11-29)
 
 The app is four tabs, ordered from her page to the model, with the same header on every page
@@ -394,8 +458,9 @@ store and no rule engine. Its README maps each fact and rule to its field.
   switched off (so the record tables keep switched-off rows).
 - **The model's page (`app/public/sdlaf.js`) is drawn from `FactPatterns` and the rows.** Which
   rule answers for a conclusion, which count rolls it up and which totals head the page are
-  columns and rows of `FactPatterns` (`Rule`, `CountField`, kind `total`); a picture's crop is a
-  lookup on `Individuals`. When the page wants to show something the rows do not say, add the
+  columns and rows of `FactPatterns` (`Rule`, `CountField`, kind `total`); a picture is a lookup
+  on `Individuals`, drawn with the one crop every picture has (2026-12-08: as wide as the circle, from the top,
+  `xMidYMin slice`; `testing/app/portraits.test.mjs`). When the page wants to show something the rows do not say, add the
   field to the SDLAF rulebook; never read it out of a formula's text or join rows in the page.
   Its words are the SDLAF rulebook's own `PageTexts` (optional `group-<Table>` and
   `stat-<Field>` rows name a table or a count in plain words).
@@ -563,6 +628,15 @@ store and no rule engine. Its README maps each fact and rule to its field.
   `sub-*` in `PageTexts`; `node --test testing/app/admin-page.test.mjs` holds "a change made
   anywhere is saved from anywhere". The count to save (`unsavedTotal`) is the ontology's rows
   plus the model's that follow them; a Save and a file taken in (`takeHub`) settle both.
+- **Start blank is a row, not code** (2026-12-08). The header's Start blank (`#blank`, on every tab) runs the
+  `Scenarios` row `blank`: fact baseline `all-off` and a `ScenarioRuleSettings` row per rule, off. Its `ButtonGroup`
+  is `header`, a group her page does not draw, so tab 1 keeps her seven buttons. A rule added to `Rules` needs its
+  `blank:<rule>` row, or Start blank leaves it on: `node --test testing/app/admin-page.test.mjs` holds that every
+  rule is off afterwards. It is the first step of the walk in `SLICE-PLAN.md` ("One model, ten forms").
+- **Two parts of work run on this app at once (owner, 2026-12-08)**: Part A keeps the legacy app (as the five-part
+  series films it), Part B builds One Model, Ten Forms (the line of ten stops) and its ten-part series.
+  `SLICE-PLAN.md` says who owns which files and how both land on `main` ("Working together": rebase, fast-forward,
+  push every stable slice, commit only your own files). Read it before changing a page.
 - **Nothing in the server waits on another process without a time limit.** `layOut`
   (`app/lib/hub.mjs`) runs `scripts/rulebook_layout.py` synchronously inside Make v1 (it ran inside every Save then); on
   2026-11-27 it piped the document to the script's stdin, the pipe stalled twice while the

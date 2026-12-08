@@ -47,7 +47,7 @@ def sql(script: str) -> list[list[str]]:
     The build caches the round counts of the ancestries (memo_fields in effortless.json) and fills the cache again when
     a write is committed (a deferred trigger). Nothing here is committed, so the transaction asks for its deferred
     triggers at once: a read then finds the cache as a committed write would leave it. Without it every read computes
-    the six rounds from nothing, one inside the other, which takes minutes for a line of five parents."""
+    the rounds from nothing, one inside the other, which takes minutes for a line of five parents."""
     run = subprocess.run(["psql", DB, "-v", "ON_ERROR_STOP=1", "-AtqF", "\t", "-c", f"begin; set constraints all immediate; {script}; rollback;"],
                          capture_output=True, text=True)
     if run.returncode != 0:
@@ -90,7 +90,7 @@ class AsHerPageStates(unittest.TestCase):
         inferred = sorted(f"vw_{to_snake_case(r['ERBTableId'])}_inferred" for r in rulebook["ERBTables"]["data"]
                           if r.get("OntologyRole") == "relationship" and (r.get("IsSymmetric") is True or (r.get("InverseLabel") or "") != ""))
         self.assertEqual(sorted(v for v in views if v.endswith("_inferred")), inferred)
-        self.assertEqual(len(views), len(tables) + 1 + len(inferred), views)   # one for each table, the closure of the parenthood rows (the family tree as recorded), and the inferred links
+        self.assertEqual(len(views), len(tables) + len(inferred), views)   # one for each table, and the inferred links
         for v in views:
             sql(f"select * from {v}")
 
@@ -98,10 +98,10 @@ class AsHerPageStates(unittest.TestCase):
         self.assertEqual(sql(f"{HER_FIVE_ON}; {SUMMARY}"), [["10 stated facts, 9 conclusions, 0 contradictions", "t"]])
 
     def test_each_conclusion(self):
-        self.assertEqual(sql(f"{HER_FIVE_ON}; select child_of_sentence from vw_parenthoods where child_of_is_concluded order by 1"),
+        self.assertEqual(sql(f"{HER_FIVE_ON}; select concat(child_label, ' is child of ', parent_label) from vw_parenthoods where child_of_is_concluded order by 1"),
                          [["Randy is child of Marvin"], ["Shelly is child of Randy"], ["Stan is child of Randy"]])
-        self.assertEqual(sql(f"{HER_FIVE_ON}; select mirror_sentence from vw_marriages where mirror_is_concluded union all "
-                             f"select mirror_sentence from vw_friendships where mirror_is_concluded"),
+        self.assertEqual(sql(f"{HER_FIVE_ON}; select concat(partner_b_label, ' is spouse of ', partner_a_label) from vw_marriages where mirror_is_concluded union all "
+                             f"select concat(friend_b_label, ' is friend of ', friend_a_label) from vw_friendships where mirror_is_concluded"),
                          [["Sharon is spouse of Randy"], ["Kyle is friend of Stan"]])
         self.assertEqual(sql(f"{HER_FIVE_ON}; select name from vw_grandparenthoods where is_concluded order by 1"),
                          [["Marvin is grandparent of Shelly"], ["Marvin is grandparent of Stan"]])
@@ -236,14 +236,8 @@ class TheAddedRules(unittest.TestCase):
         self.assertEqual(sql(f"{ALL_ON}; {A_LINE_OF_FIVE}; select ancestor_count from vw_individuals where individual_id = 'SouthParkElementary'"), [["5"]])
         self.assertEqual(sql(f"{ALL_ON}; {A_LINE_OF_FIVE}; select count_of_pending_ancestries, is_complete from vw_reasoning"), [["0", "t"]])
         self.assertEqual(sql(f"{ALL_ON}; {A_LINE_OF_FIVE}; update reasoning set inverse_is_on = false; select count(*) from vw_ancestries where holds"), [["12"]])
-        # The same answer by another road: the closure of the parenthood rows (a recursive query, no rounds). With Inverse,
-        # Subproperty and Transitive on and no ancestor stated outright, what the rounds conclude is what the closure holds,
-        # person by person, however long the line.
-        self.assertEqual(sql(f"{ALL_ON}; {A_LINE_OF_FIVE}; select count(*), count(*) filter (where descendant_count = recorded_descendant_count "
-                             f"and ancestor_count = recorded_ancestor_count), max(recorded_descendant_count) from vw_individuals"), [["7", "7", "6"]])
-        self.assertEqual(sql(f"{ALL_ON}; {A_LINE_OF_FIVE}; select count(*), max(hop_distance) from vw_parenthoods_closure"), [["17", "5"]])
-        # The closure asks no rule: with every switch off it is the family tree as recorded, and the rules' own counts are zero.
-        self.assertEqual(sql(f"{A_LINE_OF_FIVE}; select recorded_descendant_count, descendant_count from vw_individuals where individual_id = 'Marvin'"), [["6", "0"]])
+        # With every switch off the rules conclude no ancestor, however long the line.
+        self.assertEqual(sql(f"{A_LINE_OF_FIVE}; select descendant_count from vw_individuals where individual_id = 'Marvin'"), [["0"]])
         # Five links take three rounds of doubling (2, 4, 8): the far end holds after the third and not after the second.
         self.assertEqual(sql(f"{ALL_ON}; {A_LINE_OF_FIVE}; select coalesce(holds_after_round2::text, ''), coalesce(holds_after_round3::text, '') "
                              f"from vw_ancestries where ancestry_id = 'Marvin|isAncestorOf|SouthParkElementary'"), [["", "true"]])

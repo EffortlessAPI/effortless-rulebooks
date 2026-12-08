@@ -138,20 +138,17 @@ _This ontology in the concept form: a table of individuals, a table per class, a
 | Display Name | एक परिभाषित विशेषता। | _The name on the portrait's Fandom page._ |
 | Page | एक परिभाषित विशेषता। | _The Fandom page credited for the portrait._ |
 | Image | एक परिभाषित विशेषता। | _The original Fandom image._ |
-| Crop | एक परिभाषित विशेषता। | _The crop as an SVG viewBox: x y width height._ |
-| Width | एक परिभाषित विशेषता। | _The original image's width in pixels._ |
-| Height | एक परिभाषित विशेषता। | _The original image's height in pixels._ |
 | Sort Order | एक परिभाषित विशेषता। | _Position in the credits._ |
 | Name | उसके “display name” के समान। | _Order 1. The portrait's name._ |
 
 <details open>
 <summary>उदाहरण डेटा</summary>
 
-| Display Name | Page | Image | Crop | Width | Height | Sort Order | Name ƒ |
-|---|---|---|---|---|---|---|---|
-| Marvin Marsh | https://southpark.fandom.com/wiki/Marvin_Marsh | https://static.wikia.nocookie.net/southpark/images/d/db/Marsh-family-grandpa-marsh-w-purple-blanket.png/revision/latest | 48 -5 280 280 | 375 | 536 | 1 | Marvin Marsh |
-| Randy Marsh | https://southpark.fandom.com/wiki/Randy_Marsh | https://static.wikia.nocookie.net/southparkfanon/images/d/d6/Randy_Marsh.png/revision/latest | 0 -10 428 428 | 428 | 1057 | 2 | Randy Marsh |
-| Sharon Marsh | https://southpark.fandom.com/wiki/Sharon_Marsh | https://static.wikia.nocookie.net/southpark/images/9/99/Sharon_Marsh.png/revision/latest | 20 -10 390 390 | 439 | 1049 | 3 | Sharon Marsh |
+| Display Name | Page | Image | Sort Order | Name ƒ |
+|---|---|---|---|---|
+| Marvin Marsh | https://southpark.fandom.com/wiki/Marvin_Marsh | https://static.wikia.nocookie.net/southpark/images/d/db/Marsh-family-grandpa-marsh-w-purple-blanket.png/revision/latest | 1 | Marvin Marsh |
+| Randy Marsh | https://southpark.fandom.com/wiki/Randy_Marsh | https://static.wikia.nocookie.net/southparkfanon/images/d/d6/Randy_Marsh.png/revision/latest | 2 | Randy Marsh |
+| Sharon Marsh | https://southpark.fandom.com/wiki/Sharon_Marsh | https://static.wikia.nocookie.net/southpark/images/9/99/Sharon_Marsh.png/revision/latest | 3 | Sharon Marsh |
 
 _ƒ परिकलित स्तंभ को चिह्नित करता है।_
 
@@ -282,7 +279,7 @@ _प्रवर्तनकारी नियम बताते हैं क
 - is grandparent of को अपने “object” के रूप में ठीक एक “thing” का संदर्भ देना **अनिवार्य** है।
 - is ancestor of को अपने “subject” के रूप में ठीक एक “thing” का संदर्भ देना **अनिवार्य** है।
 - is ancestor of को अपने “object” के रूप में ठीक एक “thing” का संदर्भ देना **अनिवार्य** है।
-- portrait को display name, page, image, crop, width, height और sort order रखना **अनिवार्य** है।
+- portrait को display name, page, image और sort order रखना **अनिवार्य** है।
 
 ## 4 परिभाषात्मक नियम
 

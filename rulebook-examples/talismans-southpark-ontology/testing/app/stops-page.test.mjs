@@ -1,0 +1,352 @@
+// The line of stops (/v2/: app/public/v2/, the rulebook's Stops rows): where the app opens. In a real browser:
+// every stop is the same page, with its own editor on the left and the town's graph on the right; a change made on
+// one side is on the other; a stop's file goes out and comes back with the buttons under it; and the previous app
+// (the four tabs) is one click from the settings.
+//
+// Run: node --test testing/app/stops-page.test.mjs
+// The app runs on temporary copies of the committed rulebooks; SOUTHPARK_HUB names another copy of the ontology
+// rulebook and SOUTHPARK_SDLAF of the town's (the files being worked on, before they are committed).
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import { startApp, committedHub, tempDir } from '../her-app/lib.mjs';
+import { openPage } from './browser.mjs';
+
+const HUB = process.env.SOUTHPARK_HUB ? path.resolve(process.env.SOUTHPARK_HUB) : committedHub();
+function copyOfHub() {
+  const dir = tempDir('southpark-stops-');
+  const file = path.join(dir, path.basename(HUB));
+  fs.copyFileSync(HUB, file);
+  // The app copies the committed town model beside the hub by itself; one named by SOUTHPARK_SDLAF is put there first.
+  if (process.env.SOUTHPARK_SDLAF) fs.copyFileSync(path.resolve(process.env.SOUTHPARK_SDLAF), path.join(dir, path.basename(process.env.SOUTHPARK_SDLAF)));
+  return file;
+}
+const PORT = 43270;
+const BASE = `http://127.0.0.1:${PORT}`;
+// The stop Rulebook editor starts the town's editor by being opened. Here a stand-in is started in its place (a page
+// on a port of the test's own), never the project's container.
+const EDITOR_PORT = PORT + 3;
+function launcher() {
+  const file = path.join(tempDir('southpark-stops-launcher-'), 'start.sh');
+  fs.writeFileSync(file, `#!/usr/bin/env bash\nexec node -e "require('http').createServer((q, s) => s.end('the rulebook editor, standing in')).listen(${EDITOR_PORT})"\n`);
+  return file;
+}
+const env = () => ({ RULEBOOK_PATH: copyOfHub(), SDLAF_DATABASE_URL: 'postgresql://postgres@localhost:5432/erb_talismans_southpark_sdlaf_never',
+  START_SCRIPT: launcher(), SDLAF_EDITOR_UI_PORT: String(EDITOR_PORT), EDITOR_START_LIMIT_MS: '20000' });
+const stopsOf = () => JSON.parse(fs.readFileSync(HUB, 'utf8')).Stops.data;
+// Something in one of the stop's two frames: an expression over `d`, the frame's document.
+const inFrame = (id, expression) => `(() => { const d = document.getElementById('${id}').contentDocument; return d && d.readyState === 'complete' ? (${expression}) : null; })()`;
+const noError = async (page) => assert.equal(await page.run(`document.getElementById('message').classList.contains('bad') ? document.getElementById('message').textContent : ''`), '', 'no error is shown');
+
+test('the app opens on the line of stops, and her page keeps an address of its own', async () => {
+  const app = await startApp({ engine: 'typescript', port: PORT, env: env() });
+  try {
+    const bare = await fetch(`${BASE}/`, { redirect: 'manual' });
+    assert.equal(bare.status, 302);
+    assert.equal(bare.headers.get('location'), '/v2/');
+    for (const hers of ['/v1/', '/v1/index.html', '/index.html', '/?step=1', '/?embed=1']) {
+      const res = await fetch(BASE + hers, { redirect: 'manual' });
+      assert.equal(res.status, 200, `${hers} is her page`);
+      assert.match(await res.text(), /id="graph"/, `${hers} is her page`);
+    }
+    const { stops } = await app.api('GET', '/api/stops');
+    assert.deepEqual(stops.map((s) => s.StopId), stopsOf().sort((a, b) => a.Number - b.Number).map((s) => s.StopId), 'the stops are the rulebook\'s rows, in their order');
+    assert.deepEqual(stops.map((s) => s.Number), stops.map((_, i) => i + 1), 'numbered from 1 with no gap');
+    for (const s of stops) {
+      const res = await fetch(BASE + s.EditorPath, { redirect: 'manual' });
+      assert.equal(res.status, 200, `the page ${s.StopId} shows on its left (${s.EditorPath}) answers`);
+    }
+  } finally { app.stop(); }
+});
+
+test('every stop is the same page: its editor on the left, the town\'s graph on the right, the next stop one click away', async () => {
+  const app = await startApp({ engine: 'typescript', port: PORT, env: env() });
+  const { stops } = await app.api('GET', '/api/stops');
+  let page = await openPage(`${BASE}/`);
+  try {
+    await page.until(`document.querySelectorAll('#stop-line.line .step').length === ${stops.length}`, 'the line of stops');
+    assert.equal(await page.run(`document.querySelector('#stop-line [aria-current="page"]').dataset.stop`), stops[0].StopId, 'the app opens on the first stop');
+    // The line picks the editor on the left, so it is drawn over the left side; the header over both sides has none.
+    assert.ok(await page.run(`document.getElementById('stop-left').contains(document.getElementById('stop-line')) && !document.getElementById('app-header').querySelector('.step')`), 'the line of stops is over the left side, not in the header');
+    await page.close(); page = null;
+    for (const [i, stop] of stops.entries()) {
+      const next = stops[(i + 1) % stops.length];
+      page = await openPage(`${BASE}/v2/?stop=${stop.StopId}`);
+      await page.until(`document.getElementById('next').getAttribute('href')`, `${stop.StopId}: the page is drawn`);
+      assert.equal(await page.run(`document.querySelector('#stop-line [aria-current="page"]').dataset.stop`), stop.StopId);
+      assert.equal(await page.run(`document.getElementById('stop-name').textContent`), `${stop.Number} ${stop.Label}`);
+      assert.equal(await page.run(`document.getElementById('stop-editor').getAttribute('src')`), stop.EditorPath, `${stop.StopId}: the left side is the page its row names`);
+      assert.equal(await page.run(`document.getElementById('next').getAttribute('href')`), `/v2/?stop=${next.StopId}`, `${stop.StopId}: Next goes to ${next.StopId}`);
+      assert.ok((await page.run(`document.getElementById('next').textContent`)).includes(next.Label));
+      await page.until(inFrame('stop-town', `d.querySelectorAll('#graph image').length === 7`), `${stop.StopId}: the town's graph, with its seven portraits, on the right`);
+      assert.equal(await page.run(inFrame('stop-town', `getComputedStyle(d.querySelector('.town-main')).display`)), 'none', 'the graph alone: the town\'s cards are not drawn beside it');
+      assert.equal(await page.run(inFrame('stop-town', `getComputedStyle(d.querySelector('.app-header .hdr-row')).display`)), 'none', 'a page in a frame draws no header rows of its own');
+      // The stop's file: a button for each of the header's own controls, wearing its words.
+      const wanted = { owl: ['owl-download', 'owl-import'], linkml: ['linkml-schema', 'linkml-data', 'linkml-import'], excel: ['export', 'import'] }[stop.FileKind] || [];
+      assert.deepEqual(await page.run(`[...document.querySelectorAll('#stop-files button')].map((b) => b.dataset.file)`), wanted, `${stop.StopId}: its file's buttons`);
+      assert.ok(await page.run(`[...document.querySelectorAll('#stop-files button')].every((b) => b.textContent.trim().length > 3)`), 'each button says what it does');
+      await noError(page);
+      await page.close(); page = null;
+    }
+  } finally { if (page) await page.close(); app.stop(); }
+});
+
+test('a change on one side of a stop is on the other: a rule ticked on the town\'s graph is ticked on her page, and can be saved from the header', async () => {
+  const app = await startApp({ engine: 'typescript', port: PORT, env: env() });
+  const page = await openPage(`${BASE}/v2/?stop=graph`);
+  try {
+    await page.until(inFrame('stop-town', `d.querySelector('#rules input[data-rule="InverseIsOn"]')`), 'the rule switches under the town\'s graph');
+    await page.until(inFrame('stop-editor', `d.querySelectorAll('#rules input[type="checkbox"]').length > 0`), 'her page, on the left');
+    assert.equal(await page.run(inFrame('stop-editor', `[...d.querySelectorAll('#rules input[type="checkbox"]')].filter((x) => x.checked).length`)), 0, 'her page starts with every rule off');
+    assert.ok(await page.run(`document.getElementById('save').disabled`), 'nothing to save yet');
+    await page.run(inFrame('stop-town', `d.querySelector('#rules input[data-rule="InverseIsOn"]').click()`));
+    await page.until(inFrame('stop-editor', `[...d.querySelectorAll('#rules input[type="checkbox"]')].filter((x) => x.checked).length === 1`), 'her page shows the rule ticked');
+    await page.until(`!document.getElementById('save').disabled`, 'the header of the stop offers to save it');
+    assert.ok((await app.api('GET', '/api/page')).rules.find((r) => r.rule_id === 'inverse').is_enabled);
+    // And the other way: the rule unticked on her page is unticked under the town's graph.
+    await page.run(inFrame('stop-editor', `[...d.querySelectorAll('#rules input[type="checkbox"]')].find((x) => x.checked).click()`));
+    await page.until(inFrame('stop-town', `!d.querySelector('#rules input[data-rule="InverseIsOn"]').checked`), 'the town\'s graph shows the rule off again');
+    await noError(page);
+  } finally { await page.close(); app.stop(); }
+});
+
+test('the settings lead back to the previous app, whose first tab is her page', async () => {
+  const app = await startApp({ engine: 'typescript', port: PORT, env: env() });
+  let page = await openPage(`${BASE}/v2/`);
+  try {
+    await page.until(`document.getElementById('settings')?.textContent`, 'Settings, in the header of the line');
+    assert.equal(await page.run(`document.getElementById('settings').getAttribute('href')`), '/v2/settings.html');
+    await page.close();
+    page = await openPage(`${BASE}/v2/settings.html`);
+    await page.until(`document.getElementById('previous').textContent`, 'the link to the previous app');
+    assert.equal(await page.run(`document.getElementById('previous').getAttribute('href')`), '/v1/');
+    assert.ok(await page.run(`document.querySelectorAll('#steps.line .step').length`) > 0, 'the settings wear the line of stops');
+    await page.close();
+    page = await openPage(`${BASE}/v1/admin.html`);
+    await page.until(`document.querySelector('#steps a[data-step="1"]')`, 'the previous app\'s tabs');
+    assert.equal(await page.run(`document.querySelector('#steps a[data-step="1"]').getAttribute('href')`), '/v1/index.html', 'its first tab is her page, under /v1/ like the page it is on');
+    assert.equal(await page.run(`document.querySelector('#steps a[data-step="4"]').getAttribute('href')`), '/v1/sdlaf.html', 'and so is every other tab');
+    assert.equal(await page.run(`document.getElementById('settings')`), null, 'and it wears its own header');
+    // The addresses of before still answer, and their tabs stay where they were.
+    await page.close();
+    page = await openPage(`${BASE}/admin.html`);
+    await page.until(`document.querySelector('#steps a[data-step="1"]')`, 'the previous app at its old address');
+    assert.equal(await page.run(`document.querySelector('#steps a[data-step="1"]').getAttribute('href')`), '/index.html');
+    assert.equal((await fetch(`${BASE}/v1/v2/`)).status, 404, 'the new pages are not under /v1/');
+  } finally { await page.close(); app.stop(); }
+});
+
+test('OWL and SHACL: the Turtle is edited on the page and Apply the text takes it in; a text that cannot be read takes nothing; the SHACL is only read', async () => {
+  const app = await startApp({ engine: 'typescript', port: PORT, env: env() });
+  const page = await openPage(`${BASE}/v2/?stop=owl`);
+  const type = (text) => inFrame('stop-editor', `(() => { const t = d.getElementById('owl-text'); t.value = ${text}; t.dispatchEvent(new Event('input', { bubbles: true })); return true; })()`);
+  const message = inFrame('stop-editor', `d.getElementById('message').textContent`);
+  try {
+    await page.until(inFrame('stop-editor', `d.getElementById('owl-text').value.includes('owl:Ontology')`), 'the ontology as Turtle, in the text box');
+    assert.ok(await page.run(inFrame('stop-editor', `d.getElementById('apply').disabled`)), 'nothing to apply before an edit');
+    const before = (await app.api('GET', '/api/admin/changes')).unsavedTotal;
+
+    // A text that cannot be read: said in the stop's own editor, and nothing is taken.
+    await page.run(type(`t.value + '\\nthis is not turtle'`));
+    assert.equal(await page.run(inFrame('stop-editor', `d.getElementById('apply').disabled`)), false, 'an edit can be applied');
+    await page.run(inFrame('stop-editor', `d.getElementById('apply').click()`));
+    await page.until(inFrame('stop-editor', `d.getElementById('message').classList.contains('bad')`), 'the refusal is shown');
+    assert.equal((await app.api('GET', '/api/admin/changes')).unsavedTotal, before, 'and nothing was taken');
+    await page.run(inFrame('stop-editor', `d.getElementById('undo').click()`));
+    assert.ok(await page.run(inFrame('stop-editor', `d.getElementById('apply').disabled && !d.getElementById('owl-text').value.includes('not turtle')`)), 'Undo my edits gives the text back');
+
+    // One more fact, typed in: Kyle is friend of Shelly.
+    await page.run(type(`t.value + '\\nsouthpark:Kyle southpark:isFriendOf southpark:Shelly .\\n'`));
+    await page.run(inFrame('stop-editor', `d.getElementById('apply').click()`));
+    await page.until(inFrame('stop-editor', `!d.getElementById('message').classList.contains('bad') && d.getElementById('apply').disabled && d.getElementById('message').textContent`), `the text is taken (its message: ${await page.run(message)})`);
+    const facts = (await app.api('GET', '/api/page')).facts.filter((f) => f.is_in_effect).map((f) => `${f.subject} ${f.property} ${f.object_text}`);
+    assert.ok(facts.includes('Kyle isFriendOf Shelly'), `the fact is stated in the town: ${facts.join('; ')}`);
+    await page.until(`!document.getElementById('save').disabled`, 'the header of the stop offers to save it');
+    await page.until(inFrame('stop-editor', `/isFriendOf[^.]*southpark:Shelly/.test(d.getElementById('owl-text').value)`), 'the text is the server\'s again, with the fact in it');
+
+    // The SHACL: shown, and no way to change it.
+    await page.run(inFrame('stop-editor', `d.querySelector('[data-tab="shacl"]').click()`));
+    await page.until(inFrame('stop-editor', `d.getElementById('shacl-text').textContent.includes('sh:NodeShape')`), 'the SHACL checks');
+    assert.equal(await page.run(inFrame('stop-editor', `d.getElementById('tab-shacl').querySelectorAll('textarea, button, input').length`)), 0, 'nothing on the SHACL tab can be edited');
+  } finally { await page.close(); app.stop(); }
+});
+
+test('LinkML: the schema and the data are on the page, and a fact typed into the data is taken with Apply the text', async () => {
+  const app = await startApp({ engine: 'typescript', port: PORT, env: env() });
+  const page = await openPage(`${BASE}/v2/?stop=linkml`, { timeoutMs: 90000 });
+  const stated = async () => (await app.api('GET', '/api/page')).facts.filter((f) => f.is_in_effect).map((f) => `${f.subject} ${f.property} ${f.object_text}`);
+  try {
+    await page.until(inFrame('stop-editor', `d.getElementById('schema-text').textContent.includes('classes:') && d.getElementById('data-text').value.includes('"isFriendOf"')`), 'the LinkML schema and data, written by the tool from the live rows');
+    assert.ok(await page.run(inFrame('stop-editor', `d.getElementById('apply').disabled`)), 'nothing to apply before an edit');
+    assert.ok(!(await stated()).includes('Kyle isFriendOf Shelly'));
+    // One more row in the data: Kyle is friend of Shelly.
+    await page.run(inFrame('stop-editor', `(() => {
+      const t = d.getElementById('data-text'), data = JSON.parse(t.value);
+      data.isFriendOf.push({ isFriendOfId: 'Kyle|isFriendOf|Shelly', Subject: 'Kyle', Object: 'Shelly' });
+      t.value = JSON.stringify(data, null, 2);
+      t.dispatchEvent(new Event('input', { bubbles: true }));
+      return true;
+    })()`));
+    assert.equal(await page.run(inFrame('stop-editor', `d.getElementById('apply').disabled`)), false, 'an edit can be applied');
+    await page.run(inFrame('stop-editor', `d.getElementById('apply').click()`));
+    await page.until(inFrame('stop-editor', `!d.getElementById('data-text').classList.contains('edited') && (d.getElementById('message').classList.contains('bad') || d.getElementById('message').textContent)`), 'the data is taken, or refused in words');
+    assert.equal(await page.run(inFrame('stop-editor', `d.getElementById('message').classList.contains('bad') ? d.getElementById('message').textContent : ''`)), '', 'no refusal');
+    assert.ok((await stated()).includes('Kyle isFriendOf Shelly'), `the fact is stated in the town: ${(await stated()).join('; ')}`);
+    await page.until(`!document.getElementById('save').disabled`, 'the header of the stop offers to save it');
+    await page.until(inFrame('stop-editor', `d.getElementById('data-text').value.includes('Kyle|isFriendOf|Shelly') && !d.getElementById('refresh').disabled`), 'the data is written again from the rows, with the fact in it');
+    assert.equal(await page.run(inFrame('stop-editor', `d.getElementById('schema-text').tagName`)), 'PRE', 'the schema is read, not edited');
+  } finally { await page.close(); app.stop(); }
+});
+
+// The town's graph beside a stop is where the town is edited by hand (owner, 2026-12-08: "the right hand graph is like
+// jessica's graph ON CRACK ... the format on the left side just follows along").
+test('the graph beside a stop: from blank, a drag draws a link and a menu states it; a link is changed, pointed elsewhere and binned; a pencil opens a card', async () => {
+  const app = await startApp({ engine: 'typescript', port: PORT, env: env() });
+  await app.api('POST', '/api/scenarios/blank/run');
+  const page = await openPage(`${BASE}/v2/?stop=graph`);
+  const town = (expression) => inFrame('stop-town', expression);
+  const centre = (id) => town(`(() => { const b = d.querySelector('#graph [data-node="${id}"] circle.shape').getBoundingClientRect(); return [b.x + b.width / 2, b.y + b.height / 2]; })()`);
+  const fire = (type, at, target) => town(`(() => { const [x, y] = ${JSON.stringify(at)}; d.querySelector('${target}').dispatchEvent(new PointerEvent('${type}', { bubbles: true, clientX: x, clientY: y, pointerId: 1, button: 0 })); return true; })()`);
+  const stated = async () => (await app.api('GET', '/api/page')).facts.filter((f) => f.is_in_effect).map((f) => `${f.subject} ${f.property} ${f.object_text}`).sort();
+  const menu = (expression) => town(`(() => { const m = d.getElementById('link-menu'); return m && !m.hidden ? (${expression}) : null; })()`);
+  try {
+    await page.until(town(`d.querySelectorAll('#graph .node.waiting').length === 7`), 'a blank town: nobody is linked, so all seven wait under the picture');
+    assert.deepEqual(await stated(), []);
+    assert.equal(await page.run(town(`getComputedStyle(d.querySelector('#rules .rule-desc')).display`)), 'none', 'the rule switches are drawn without their descriptions');
+
+    // Marvin dragged to Randy: a line follows the pointer, nobody moves, and the menu asks which link.
+    const marvin = await page.run(centre('Marvin')), randy = await page.run(centre('Randy'));
+    await page.run(fire('pointerdown', marvin, '#graph [data-node="Marvin"] circle.shape'));
+    await page.run(fire('pointermove', [(marvin[0] + randy[0]) / 2, marvin[1] + 12], '#graph'));
+    await page.run(fire('pointermove', randy, '#graph'));
+    assert.ok(await page.run(town(`!!d.querySelector('#graph #rubber') && d.querySelector('#graph [data-node="Randy"]').classList.contains('target')`)), 'the link to be is drawn, ending on Randy');
+    assert.deepEqual(await page.run(centre('Marvin')), marvin, 'Marvin has not moved');
+    await page.run(fire('pointerup', randy, '#graph'));
+    await page.until(menu(`m.classList.contains('compact') && [...m.querySelectorAll('[data-link-as]')].some((b) => b.textContent === 'Marvin is parent of Randy')`), 'the menu offers Marvin is parent of Randy');
+    assert.equal(await page.run(town(`d.querySelector('#graph #rubber')`)), null, 'the drawn line is gone once dropped');
+    // A click anywhere else closes it, and so does Escape; nothing is stated.
+    await page.run(fire('pointerdown', [5, 5], 'body'));
+    assert.equal(await page.run(menu('true')), null, 'a click elsewhere closes the menu');
+    assert.deepEqual(await stated(), []);
+    await page.run(fire('pointerdown', marvin, '#graph [data-node="Marvin"] circle.shape'));
+    await page.run(fire('pointermove', randy, '#graph'));
+    await page.run(fire('pointerup', randy, '#graph'));
+    await page.until(menu('true'), 'the menu again');
+    await page.run(town(`d.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true })) || true`));
+    assert.equal(await page.run(menu('true')), null, 'Escape closes the menu');
+    // Third time, the link is picked.
+    await page.run(fire('pointerdown', marvin, '#graph [data-node="Marvin"] circle.shape'));
+    await page.run(fire('pointermove', randy, '#graph'));
+    await page.run(fire('pointerup', randy, '#graph'));
+    await page.until(menu('true'), 'the menu a third time');
+    await page.run(menu(`[...m.querySelectorAll('[data-link-as]')].find((b) => b.textContent === 'Marvin is parent of Randy').click() || true`));
+    await page.until(town(`d.querySelectorAll('#graph .node.waiting').length === 5 && d.querySelectorAll('#graph .edge').length === 1`), 'two people and one link in the picture; five still wait');
+    assert.deepEqual(await stated(), ['Marvin isParentOf Randy']);
+    // The left side follows: her page lists the fact as stated.
+    await page.until(inFrame('stop-editor', `[...d.querySelectorAll('#facts input[type="checkbox"]')].filter((x) => x.checked).length === 1`), 'her page, on the left, shows the one fact ticked');
+
+    // The link clicked: its menu has a bin and an x, the other kinds it can be, and somebody else to point it at.
+    const clickEdge = () => page.run(town(`(() => { const hit = d.querySelector('#graph .edge[data-state="stated"] path.hit'); const b = hit.getBoundingClientRect(); hit.dispatchEvent(new MouseEvent('click', { bubbles: true, clientX: b.x + b.width / 2, clientY: b.y + b.height / 2 })); return true; })()`));
+    await clickEdge();
+    await page.until(menu(`!!m.querySelector('[data-link-remove]') && !!m.querySelector('[data-link-cancel]') && !!m.querySelector('[data-link-to]')`), 'the link\'s menu: a bin, an x and someone else to point at');
+    assert.ok(await page.run(menu(`m.querySelector('[data-link-remove]').getAttribute('aria-label') && m.querySelector('[data-link-cancel]').getAttribute('aria-label')`)), 'the bin and the x say what they do');
+    await page.run(menu(`(() => { const sel = m.querySelector('[data-link-to]'); sel.value = 'Stan'; sel.dispatchEvent(new Event('change', { bubbles: true })); return true; })()`));
+    await page.until(town(`!!d.querySelector('#graph .edge[data-s="Marvin"][data-o="Stan"]')`), 'the link now points at Stan');
+    assert.deepEqual(await stated(), ['Marvin isParentOf Stan']);
+    await clickEdge();
+    await page.until(menu(`[...m.querySelectorAll('[data-link-as]')].some((b) => b.textContent === 'is friend of')`), 'the other kinds of link it can become');
+    await page.run(menu(`[...m.querySelectorAll('[data-link-as]')].find((b) => b.textContent === 'is friend of').click() || true`));
+    await page.until(town(`!!d.querySelector('#graph .edge[data-edge="Marvin|isFriendOf|Stan"]')`), 'it is a friendship now');
+    assert.deepEqual(await stated(), ['Marvin isFriendOf Stan']);
+
+    // The graph has the room: the rule switches and what follows are pop-ups, opened from the bar that says how the town stands.
+    const shown = (selector) => town(`getComputedStyle(d.querySelector('${selector}')).display !== 'none'`);
+    assert.equal(await page.run(shown('.rulebox')), false, 'the rule switches are not on the page until asked for');
+    assert.equal(await page.run(town(`d.querySelector('#graph-bar [data-pop="rules"]').textContent`)), 'Rules: none on');
+    await page.run(town(`d.querySelector('#graph-bar [data-pop="rules"]').click() || true`));
+    assert.equal(await page.run(shown('.rulebox')), true, 'Rules opens them');
+    await page.run(town(`d.querySelector('#rules input[data-rule="SymmetricIsOn"]').click() || true`));
+    await page.until(town(`d.querySelector('#graph-bar [data-pop="rules"]').textContent === 'Rules on: Symmetric'`), 'the bar says which rule is on');
+    assert.equal(await page.run(shown('.rulebox')), true, 'and the pop-up stays open for the next switch');
+    await page.until(town(`!!d.querySelector('#graph .edge.con[data-edge="Stan|isFriendOf|Marvin"]')`), 'the graph draws what the rule concludes');
+    assert.equal(await page.run(town(`d.querySelector('#graph-bar [data-pop="follows"]').textContent`)), 'What follows: 1');
+    await page.run(town(`d.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true })) || true`));
+    assert.equal(await page.run(shown('.rulebox')), false, 'Escape closes it');
+    await page.run(town(`d.querySelector('#graph-bar [data-pop="follows"]').click() || true`));
+    assert.ok(await page.run(town(`getComputedStyle(d.querySelector('.town-main')).display !== 'none' && d.querySelectorAll('#inferences li[data-light]').length === 1`)), 'What follows lists the conclusion');
+    await page.run(fire('pointerdown', [3, 3], 'body'));
+    await page.run(town(`d.body.click() || true`));
+    assert.equal(await page.run(town(`getComputedStyle(d.querySelector('.town-main')).display`)), 'none', 'a click elsewhere closes it');
+    await page.run(town(`d.querySelector('#graph-bar [data-pop="rules"]').click() || true`));
+    await page.run(town(`d.querySelector('#rules input[data-rule="SymmetricIsOn"]').click() || true`));
+    await page.until(town(`d.querySelector('#graph-bar [data-pop="rules"]').textContent === 'Rules: none on'`), 'the rule is off again');
+    await page.run(town(`d.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true })) || true`));
+    // A tap on a person opens their card too.
+    const stan = await page.run(centre('Stan'));
+    await page.run(fire('pointerdown', stan, '#graph [data-node="Stan"] circle.shape'));
+    await page.run(fire('pointerup', stan, '#graph'));
+    await page.until(town(`d.getElementById('person-pop')?.open && !!d.querySelector('#person-pop .person[data-id="Stan"]')`), 'a tap on Stan opens his card');
+    await page.run(town(`d.getElementById('person-pop').close() || true`));
+
+    // The pencil on a person opens their card over the graph; a fact stated there is in the picture; Escape closes it.
+    await page.run(fire('pointerdown', marvin, '#graph [data-edit-person="Kyle"]'));
+    await page.until(town(`d.getElementById('person-pop')?.open && !!d.querySelector('#person-pop .person[data-id="Kyle"] form[data-add]')`), 'Kyle\'s card, with its State a fact form');
+    await page.run(town(`(() => {
+      const form = d.querySelector('#person-pop .person[data-id="Kyle"] form[data-add]');
+      const select = form.querySelector('select');
+      select.value = [...select.options].find((o) => o.textContent.trim() === 'is friend of').value;
+      select.dispatchEvent(new Event('change', { bubbles: true }));
+      form.querySelector('input[type="text"]').value = 'Shelly';
+      form.querySelector('button[type="submit"]').click();
+      return true;
+    })()`));
+    await page.until(town(`!!d.querySelector('#graph .edge[data-edge="Kyle|isFriendOf|Shelly"]') || d.getElementById('message').classList.contains('bad')`), 'the fact is in the picture, or the graph says why not');
+    assert.equal(await page.run(town(`d.getElementById('message').classList.contains('bad') ? d.getElementById('message').textContent : ''`)), '', 'no error is shown in the graph');
+    assert.ok(await page.run(town(`d.getElementById('person-pop').open && !!d.querySelector('#person-pop .person[data-id="Kyle"]')`)), 'and the card is still open, drawn again');
+    assert.deepEqual(await stated(), ['Kyle isFriendOf Shelly', 'Marvin isFriendOf Stan']);
+    await page.run(town(`d.getElementById('person-pop').close() || true`));
+
+    // The bin takes a link away, and whoever it leaves unlinked waits under the picture again.
+    await page.run(town(`(() => { const hit = d.querySelector('#graph .edge[data-edge="Kyle|isFriendOf|Shelly"] path.hit'); const b = hit.getBoundingClientRect(); hit.dispatchEvent(new MouseEvent('click', { bubbles: true, clientX: b.x + b.width / 2, clientY: b.y + b.height / 2 })); return true; })()`));
+    await page.until(menu(`!!m.querySelector('[data-link-remove]')`), 'the menu of Kyle\'s friendship');
+    await page.run(menu(`m.querySelector('[data-link-remove]').click() || true`));
+    await page.until(town(`!d.querySelector('#graph .edge[data-edge="Kyle|isFriendOf|Shelly"]') && d.querySelector('#graph [data-node="Kyle"]').classList.contains('waiting')`), 'the link is gone and Kyle waits again');
+    assert.deepEqual(await stated(), ['Marvin isFriendOf Stan']);
+    assert.equal(await page.run(town(`d.getElementById('message').classList.contains('bad') ? d.getElementById('message').textContent : ''`)), '', 'no error is shown in the graph');
+    await noError(page);
+  } finally { await page.close(); app.stop(); }
+});
+
+test('the Postgres stop: the whole model as a database tool shows it, one table at a time, without the candidate rows nothing uses', async () => {
+  const app = await startApp({ engine: 'typescript', port: PORT, env: env() });
+  const page = await openPage(`${BASE}/v2/?stop=postgres`);
+  const left = (expression) => inFrame('stop-editor', expression);
+  const show = (name) => page.run(left(`d.querySelector('#model-index [data-show-table="${name}"]').click() || true`));
+  try {
+    await page.until(left(`d.querySelectorAll('#model-index [data-show-table]').length > 5 && !!d.querySelector('#model table.rows')`), 'the list of tables, and one table in view');
+    assert.equal(await page.run(left(`getComputedStyle(d.getElementById('tabs')).display`)), 'none', 'the whole model is the content: no tabs');
+    assert.equal(await page.run(left(`d.querySelectorAll('#model table.rows').length`)), 1, 'one table at a time');
+    assert.ok(await page.run(left(`d.querySelector('[data-only-used]').checked`)), 'only the rows in use, to begin with');
+    // A table of candidate rows: only the ones a fact uses are listed, and the page says how many are left out.
+    await show('Grandparenthoods');
+    await page.until(left(`d.querySelector('#model table.rows').dataset.table === 'Grandparenthoods'`), 'the grandparenthoods');
+    const all = (await app.api('GET', '/api/sdlaf')).tables.Grandparenthoods.rows.length;
+    assert.ok(all > 0);
+    assert.equal(await page.run(left(`d.querySelectorAll('#model table.rows tbody tr[data-key]').length`)), 0, 'no rule is on, so no candidate grandparenthood is in use');
+    assert.match(await page.run(left(`d.querySelector('#model .table-count').textContent`)), new RegExp(`${all} candidate rows`));
+    await page.run(left(`d.querySelector('[data-only-used]').click() || true`));
+    await page.until(left(`d.querySelectorAll('#model table.rows tbody tr[data-key]').length === ${all}`), 'with the filter off, every candidate row');
+    await page.run(left(`d.querySelector('[data-only-used]').click() || true`));
+    // A row edited on the left is on the graph at once: the chain rule, switched on in the Reasoning table.
+    await page.run(inFrame('stop-town', `d.querySelector('#rules input[data-rule="ChainIsOn"]').click() || true`));
+    await page.until(left(`d.querySelector('#model table.rows').dataset.table === 'Grandparenthoods' && d.querySelectorAll('#model table.rows tbody tr[data-key]').length === 2`), 'the two grandparenthoods the chain rule concludes are now in use, and listed');
+    // A stored table: a row typed in on the left is a link on the graph.
+    await show('Friendships');
+    await page.until(left(`d.querySelector('#model table.rows').dataset.table === 'Friendships' && !!d.querySelector('#model tr.new [data-new-cell="FriendA"]')`), 'the friendships, with a row to fill in');
+    await page.run(left(`(() => { const tr = d.querySelector('#model tr.new'); tr.querySelector('[data-new-cell="FriendshipId"]').value = 'Kyle|isFriendOf|Shelly'; tr.querySelector('[data-new-cell="FriendA"]').value = 'Kyle'; tr.querySelector('[data-new-cell="FriendB"]').value = 'Shelly'; tr.querySelector('[data-insert]').click(); return true; })()`));
+    await page.until(inFrame('stop-town', `!!d.querySelector('#graph .edge[data-edge="Kyle|isFriendOf|Shelly"]')`), 'the graph beside it draws the new friendship');
+    assert.equal(await page.run(left(`d.getElementById('message').classList.contains('bad') ? d.getElementById('message').textContent : ''`)), '', 'no error is shown');
+    await page.until(left(`d.querySelectorAll('#model table.rows tbody tr[data-key]').length === 2`), 'and the table lists it');
+  } finally { await page.close(); app.stop(); }
+});

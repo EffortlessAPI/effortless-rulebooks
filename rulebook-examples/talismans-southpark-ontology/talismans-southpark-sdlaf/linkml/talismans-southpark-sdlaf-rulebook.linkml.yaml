@@ -417,7 +417,7 @@ classes:
           erb:fieldType: calculated
           erb:formula: =AND({{CountOfContradictions}} = 0, {{CountOfAxiomViolations}} = 0)
       CountOfPendingAncestries:
-        description: Ancestors the Transitive rule concludes and six rounds did not reach (a line of more than 64 links).
+        description: Ancestors the Transitive rule concludes and three rounds did not reach (a line of more than 8 links).
         range: integer
         annotations:
           erb:fieldType: aggregation
@@ -461,18 +461,6 @@ classes:
       Image:
         description: The original Fandom image.
         range: string
-        required: true
-      Crop:
-        description: 'The crop as an SVG viewBox: x y width height.'
-        range: string
-        required: true
-      Width:
-        description: The original image's width in pixels.
-        range: integer
-        required: true
-      Height:
-        description: The original image's height in pixels.
-        range: integer
         required: true
       SortOrder:
         description: Position in the credits.
@@ -524,24 +512,6 @@ classes:
         annotations:
           erb:fieldType: lookup
           erb:formula: =INDEX(Portraits!{{Page}}, MATCH({{Portrait}}, Portraits!{{PortraitId}}, 0))
-      PortraitCrop:
-        description: 'The part of the picture to show: x y width height.'
-        range: string
-        annotations:
-          erb:fieldType: lookup
-          erb:formula: =INDEX(Portraits!{{Crop}}, MATCH({{Portrait}}, Portraits!{{PortraitId}}, 0))
-      PortraitWidth:
-        description: The picture's width.
-        range: integer
-        annotations:
-          erb:fieldType: lookup
-          erb:formula: =INDEX(Portraits!{{Width}}, MATCH({{Portrait}}, Portraits!{{PortraitId}}, 0))
-      PortraitHeight:
-        description: The picture's height.
-        range: integer
-        annotations:
-          erb:fieldType: lookup
-          erb:formula: =INDEX(Portraits!{{Height}}, MATCH({{Portrait}}, Portraits!{{PortraitId}}, 0))
       SymmetricIsOn:
         description: The Symmetric rule's switch.
         range: boolean
@@ -1333,7 +1303,7 @@ classes:
           erb:fieldType: calculated
           erb:formula: =IF(AND({{Holds}}, {{PathNumber}} = {{FirstHoldingPath}}), TRUE())
   Ancestries:
-    description: 'Her fact isAncestorOf, which this rebuild added: one candidate row for every ordered pair of individuals (a formula cannot add a row). The pair holds when somebody stated it (IsStated), when the Subproperty rule is on and the first is known to be the second''s parent, or when the Transitive rule joins two ancestries that meet (AncestryPaths). The Transitive rule is applied in six rounds, each doubling the reach, and Reasoning.IsComplete says whether a seventh would add anything. A closure field would say the same in one line, but its edges would have to be the parenthoods that hold, which is computed, and a workbook cannot close over a computed column.'
+    description: 'Her fact isAncestorOf, which this rebuild added: one candidate row for every ordered pair of individuals (a formula cannot add a row). The pair holds when somebody stated it (IsStated), when the Subproperty rule is on and the first is known to be the second''s parent, or when the Transitive rule joins two ancestries that meet (AncestryPaths). The Transitive rule is applied in three rounds, each doubling the reach, and Reasoning.IsComplete says whether a fourth would add anything. A closure field would say the same in one line, but its edges would have to be the parenthoods that hold, which is computed, and a workbook cannot close over a computed column.'
     attributes:
       AncestryId:
         description: 'Key of the candidate: her fact''s own key, ancestor|isAncestorOf|descendant.'
@@ -1448,51 +1418,12 @@ classes:
         annotations:
           erb:fieldType: calculated
           erb:formula: =IF(OR({{HoldsAfterRound2}}, {{CountOfPathsInRound3}} > 0), TRUE())
-      CountOfPathsInRound4:
-        description: Paths that conclude this ancestry in the fourth round.
-        range: integer
-        annotations:
-          erb:fieldType: aggregation
-          erb:nullable: false
-          erb:formula: =SUMIFS(AncestryPaths!{{FiresInRound4Unit}}, AncestryPaths!{{Whole}}, Ancestries!{{AncestryId}})
-      HoldsAfterRound4:
-        description: 'TRUE when the ancestry holds by the end of the fourth round: every line of up to 16 links. TRUE or not known, never FALSE.'
-        range: boolean
-        annotations:
-          erb:fieldType: calculated
-          erb:formula: =IF(OR({{HoldsAfterRound3}}, {{CountOfPathsInRound4}} > 0), TRUE())
-      CountOfPathsInRound5:
-        description: Paths that conclude this ancestry in the fifth round.
-        range: integer
-        annotations:
-          erb:fieldType: aggregation
-          erb:nullable: false
-          erb:formula: =SUMIFS(AncestryPaths!{{FiresInRound5Unit}}, AncestryPaths!{{Whole}}, Ancestries!{{AncestryId}})
-      HoldsAfterRound5:
-        description: 'TRUE when the ancestry holds by the end of the fifth round: every line of up to 32 links. TRUE or not known, never FALSE.'
-        range: boolean
-        annotations:
-          erb:fieldType: calculated
-          erb:formula: =IF(OR({{HoldsAfterRound4}}, {{CountOfPathsInRound5}} > 0), TRUE())
-      CountOfPathsInRound6:
-        description: Paths that conclude this ancestry in the sixth round.
-        range: integer
-        annotations:
-          erb:fieldType: aggregation
-          erb:nullable: false
-          erb:formula: =SUMIFS(AncestryPaths!{{FiresInRound6Unit}}, AncestryPaths!{{Whole}}, Ancestries!{{AncestryId}})
-      HoldsAfterRound6:
-        description: 'TRUE when the ancestry holds by the end of the sixth round: every line of up to 64 links. TRUE or not known, never FALSE.'
-        range: boolean
-        annotations:
-          erb:fieldType: calculated
-          erb:formula: =IF(OR({{HoldsAfterRound5}}, {{CountOfPathsInRound6}} > 0), TRUE())
       Holds:
         description: 'Her fact isAncestorOf: TRUE when stated, or concluded by the Subproperty or the Transitive rule. TRUE or not known, never FALSE.'
         range: boolean
         annotations:
           erb:fieldType: calculated
-          erb:formula: =IF({{HoldsAfterRound6}}, TRUE())
+          erb:formula: =IF({{HoldsAfterRound3}}, TRUE())
       IsConcluded:
         description: TRUE when the ancestry holds and nobody stated it.
         range: boolean
@@ -1519,14 +1450,14 @@ classes:
           erb:nullable: false
           erb:formula: =SUMIFS(AncestryPaths!{{PendingUnit}}, AncestryPaths!{{Whole}}, Ancestries!{{AncestryId}})
       IsPending:
-        description: True when the Transitive rule concludes this ancestry and six rounds did not reach it.
+        description: True when the Transitive rule concludes this ancestry and three rounds did not reach it.
         range: boolean
         annotations:
           erb:fieldType: calculated
           erb:nullable: false
           erb:formula: ={{CountOfPendingPaths}} > 0
   AncestryPaths:
-    description: 'Her Transitive rule (an ancestor of an ancestor is an ancestor), as rows: two ancestries that meet in the middle are a candidate for the ancestry they make up. Each round reads what held after the round before, so the reach doubles: two links, four, eight, up to 64 after the sixth. A path whose halves hold while its whole does not is pending, and Reasoning counts those.'
+    description: 'Her Transitive rule (an ancestor of an ancestor is an ancestor), as rows: two ancestries that meet in the middle are a candidate for the ancestry they make up. Each round reads what held after the round before, so the reach doubles: two links after the first, four after the second, up to 8 after the third. A path whose halves hold while its whole does not is pending, and Reasoning counts those.'
     attributes:
       AncestryPathId:
         description: 'Key of the candidate: the upper ancestry then the lower one.'
@@ -1618,42 +1549,6 @@ classes:
         annotations:
           erb:fieldType: lookup
           erb:formula: =INDEX(Ancestries!{{HoldsAfterRound2}}, MATCH({{Lower}}, Ancestries!{{AncestryId}}, 0))
-      UpperHoldsAfterRound3:
-        description: Whether the upper ancestry holds after the third round.
-        range: boolean
-        annotations:
-          erb:fieldType: lookup
-          erb:formula: =INDEX(Ancestries!{{HoldsAfterRound3}}, MATCH({{Upper}}, Ancestries!{{AncestryId}}, 0))
-      LowerHoldsAfterRound3:
-        description: Whether the lower ancestry holds after the third round.
-        range: boolean
-        annotations:
-          erb:fieldType: lookup
-          erb:formula: =INDEX(Ancestries!{{HoldsAfterRound3}}, MATCH({{Lower}}, Ancestries!{{AncestryId}}, 0))
-      UpperHoldsAfterRound4:
-        description: Whether the upper ancestry holds after the fourth round.
-        range: boolean
-        annotations:
-          erb:fieldType: lookup
-          erb:formula: =INDEX(Ancestries!{{HoldsAfterRound4}}, MATCH({{Upper}}, Ancestries!{{AncestryId}}, 0))
-      LowerHoldsAfterRound4:
-        description: Whether the lower ancestry holds after the fourth round.
-        range: boolean
-        annotations:
-          erb:fieldType: lookup
-          erb:formula: =INDEX(Ancestries!{{HoldsAfterRound4}}, MATCH({{Lower}}, Ancestries!{{AncestryId}}, 0))
-      UpperHoldsAfterRound5:
-        description: Whether the upper ancestry holds after the fifth round.
-        range: boolean
-        annotations:
-          erb:fieldType: lookup
-          erb:formula: =INDEX(Ancestries!{{HoldsAfterRound5}}, MATCH({{Upper}}, Ancestries!{{AncestryId}}, 0))
-      LowerHoldsAfterRound5:
-        description: Whether the lower ancestry holds after the fifth round.
-        range: boolean
-        annotations:
-          erb:fieldType: lookup
-          erb:formula: =INDEX(Ancestries!{{HoldsAfterRound5}}, MATCH({{Lower}}, Ancestries!{{AncestryId}}, 0))
       UpperHolds:
         description: Whether the upper ancestry holds.
         range: boolean
@@ -1693,29 +1588,8 @@ classes:
           erb:fieldType: calculated
           erb:nullable: false
           erb:formula: =IF(AND({{TransitiveIsOn}}, {{UpperHoldsAfterRound2}}, {{LowerHoldsAfterRound2}}), 1, 0)
-      FiresInRound4Unit:
-        description: 1 when the Transitive rule is on and both halves hold going into the fourth round.
-        range: integer
-        annotations:
-          erb:fieldType: calculated
-          erb:nullable: false
-          erb:formula: =IF(AND({{TransitiveIsOn}}, {{UpperHoldsAfterRound3}}, {{LowerHoldsAfterRound3}}), 1, 0)
-      FiresInRound5Unit:
-        description: 1 when the Transitive rule is on and both halves hold going into the fifth round.
-        range: integer
-        annotations:
-          erb:fieldType: calculated
-          erb:nullable: false
-          erb:formula: =IF(AND({{TransitiveIsOn}}, {{UpperHoldsAfterRound4}}, {{LowerHoldsAfterRound4}}), 1, 0)
-      FiresInRound6Unit:
-        description: 1 when the Transitive rule is on and both halves hold going into the sixth round.
-        range: integer
-        annotations:
-          erb:fieldType: calculated
-          erb:nullable: false
-          erb:formula: =IF(AND({{TransitiveIsOn}}, {{UpperHoldsAfterRound5}}, {{LowerHoldsAfterRound5}}), 1, 0)
       PendingUnit:
-        description: '1 when the Transitive rule is on and both halves hold, and the whole does not: six rounds were not enough to reach it.'
+        description: '1 when the Transitive rule is on and both halves hold, and the whole does not: three rounds were not enough to reach it.'
         range: integer
         annotations:
           erb:fieldType: calculated
