@@ -1776,6 +1776,9 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {"PageTextId": "mode-tools", "Text": "With the rulebook tools", "Name": "mode-tools"},
       {"PageTextId": "engine-label", "Text": "Computed by", "Name": "engine-label"},
       {"PageTextId": "engine-timing", "Text": "{ms} ms", "Name": "engine-timing"},
+      {"PageTextId": "engine-short-postgres", "Text": "Postgres", "Name": "engine-short-postgres"},
+      {"PageTextId": "engine-short-typescript", "Text": "TypeScript", "Name": "engine-short-typescript"},
+      {"PageTextId": "engine-short-owl", "Text": "OWL & SHACL", "Name": "engine-short-owl"},
       {"PageTextId": "engine-unavailable", "Text": "{engine} is not available: {reason}", "Name": "engine-unavailable"},
       {"PageTextId": "conformance-button", "Text": "Compare the engines", "Name": "conformance-button"},
       {"PageTextId": "conformance-running", "Text": "Comparing the engines on the current facts...", "Name": "conformance-running"},
@@ -79473,4 +79476,4 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "ERBDiscountTiers": "ERB discount tier"
     }
   }
-}, stamp: "8581dd87f74dd228" };
+}, stamp: "39f7dc721d54f266" };

@@ -351,7 +351,6 @@ window.RulebookAdmin = (function () {
         <div class="bar" id="bar">
           <span class="engine-label" data-h="engine-label"></span>
           <span id="engines" class="engine-choices switch"></span>
-          <span id="engine-timing" class="engine-timing"></span>
           <button type="button" id="compare" class="small" data-h="bar-compare"></button>${form === 'sdlaf' ? '' : `
           <button type="button" id="ask-reasoner" class="small" data-h="bar-reasoner"></button>`}
         </div>
@@ -427,9 +426,13 @@ window.RulebookAdmin = (function () {
       if (message && !bad) fade = setTimeout(() => { if (m.textContent === message) m.textContent = ''; }, 12000);
     }
 
+    // The switch names each engine in a word or two (PageTexts engine-short-<id>; its whole name and what it is are
+    // its hover), and the engine that computed the page wears how long it took.
+    let took = null;
     function renderEngines() {
       $('engines').innerHTML = engines.map((e) =>
-        `<button type="button" data-engine="${esc(e.id)}" aria-pressed="${e.id === engineId}"${e.ok ? '' : ' disabled'} title="${esc(e.ok ? e.description : T('engine-unavailable', { engine: e.label, reason: e.reason }))}">${esc(e.label)}</button>`).join('');
+        `<button type="button" data-engine="${esc(e.id)}" aria-pressed="${e.id === engineId}"${e.ok ? '' : ' disabled'} title="${esc(e.ok ? `${e.label}: ${e.description}` : T('engine-unavailable', { engine: e.label, reason: e.reason }))}">` +
+        `${esc(texts[`engine-short-${e.id}`] ?? e.label)}${e.id === engineId && took != null ? ` <small class="ms">${esc(T('engine-timing', { ms: took }))}</small>` : ''}</button>`).join('');
     }
 
     // ---- the picture: her page, beside any other tab, redrawn whenever the rows change
@@ -531,6 +534,7 @@ window.RulebookAdmin = (function () {
     async function choose(id) {
       const was = engineId;
       engineId = id;
+      took = null;
       renderEngines();
       $('conformance').className = ''; $('conformance').textContent = '';
       say('');
@@ -776,7 +780,7 @@ window.RulebookAdmin = (function () {
       engine: () => engineId,
       defaultId: () => defaultId,
       T, say, refresh, look,
-      timing: (ms) => { $('engine-timing').textContent = ms == null ? '' : T('engine-timing', { ms }); },
+      timing: (ms) => { took = ms; renderEngines(); if (FRAME) parent.postMessage({ type: 'erb-timing', ms }, location.origin); },
     };
   }
 

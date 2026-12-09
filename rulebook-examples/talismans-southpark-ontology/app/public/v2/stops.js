@@ -18,6 +18,7 @@
   const next = stops[(stops.indexOf(stop) + 1) % stops.length];
 
   const frames = [$('stop-editor'), $('stop-town')];
+  let timed = false;                   // the left side has said how long its engine took
   const tell = (message, except) => { for (const f of frames) if (f.contentWindow && f.contentWindow !== except) f.contentWindow.postMessage(message, location.origin); };
   const H = window.RulebookAdmin.header({
     el: $('app-header'), step: 0, form: stop.Form, stops, stop: stop.StopId,
@@ -25,6 +26,14 @@
     reload: async () => tell({ type: 'erb-look' }),
   });
   window.addEventListener('message', (e) => {
+    // How long the engine took: the page on the left says (it is the stop's own form); the town's graph, when the
+    // left side computes nothing itself (a text, a file).
+    if (e.origin === location.origin && e.data?.type === 'erb-timing') {
+      const left = e.source === $('stop-editor').contentWindow;
+      if (left) timed = true;
+      if (left || !timed) H.timing(e.data.ms);
+      return null;
+    }
     // Whoever the graph picked: the page on the other side finds them.
     if (e.origin === location.origin && e.data?.type === 'erb-select') return tell(e.data, e.source);
     if (e.origin !== location.origin || e.data?.type !== 'erb-changed') return;

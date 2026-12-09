@@ -357,6 +357,7 @@ body.admin.concepts { --fx: var(--concept); --fx-soft: var(--concept-soft); }
 .band .bar .switch > button { color: #fff; }
 .band .bar .switch > button[aria-pressed="true"] { background: #fff; color: var(--band); }
 .band .bar .switch > button:disabled { opacity: 0.45; }
+.bar .switch > button .ms { font-weight: 500; font-size: 0.78em; opacity: 0.75; margin-left: 2px; }
 .band .pop-body { color: var(--ink); }
 
 /* The tabs: the one you are on is filled with its form's colour; a dot says its rows changed since you looked. */

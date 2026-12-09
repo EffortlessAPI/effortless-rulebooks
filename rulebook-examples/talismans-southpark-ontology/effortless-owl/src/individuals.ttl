@@ -8811,6 +8811,21 @@ talismans-south-park-ontology-explainer:engine-timing a talismans-south-park-ont
     talismans-south-park-ontology-explainer:pageTextId "engine-timing" ;
     talismans-south-park-ontology-explainer:text "{ms} ms" .
 
+talismans-south-park-ontology-explainer:engine-short-postgres a talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "engine-short-postgres" ;
+    talismans-south-park-ontology-explainer:pageTextId "engine-short-postgres" ;
+    talismans-south-park-ontology-explainer:text "Postgres" .
+
+talismans-south-park-ontology-explainer:engine-short-typescript a talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "engine-short-typescript" ;
+    talismans-south-park-ontology-explainer:pageTextId "engine-short-typescript" ;
+    talismans-south-park-ontology-explainer:text "TypeScript" .
+
+talismans-south-park-ontology-explainer:engine-short-owl a talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "engine-short-owl" ;
+    talismans-south-park-ontology-explainer:pageTextId "engine-short-owl" ;
+    talismans-south-park-ontology-explainer:text "OWL & SHACL" .
+
 talismans-south-park-ontology-explainer:engine-unavailable a talismans-south-park-ontology-explainer:PageTexts ;
     erb:key "engine-unavailable" ;
     talismans-south-park-ontology-explainer:pageTextId "engine-unavailable" ;

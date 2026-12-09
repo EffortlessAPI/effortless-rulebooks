@@ -124,6 +124,11 @@ test('one Effortless header on both apps: each names itself, More is the same in
     assert.equal(await page.run(`document.getElementById('app-header').dataset.app`), 'v2');
     assert.deepEqual(await page.run(`[document.querySelector('#brand .brand-name').textContent, document.getElementById('brand-app').textContent, document.getElementById('brand').getAttribute('href')]`), [texts.brand, texts['brand-v2'], '/v2/']);
     assert.deepEqual(await page.run(onBand), ['unsaved', 'more-menu']);
+    // The engines in a word or two each; the one that computed the page wears how long it took.
+    await page.until(`!!document.querySelector('#engines [aria-pressed="true"] .ms')`, 'the engine at work says how long it took');
+    assert.deepEqual(await page.run(`[...document.querySelectorAll('#engines [data-engine]')].map((b) => b.firstChild.textContent.trim())`), ['Postgres', 'TypeScript', 'OWL & SHACL']);
+    assert.match(await page.run(`document.querySelector('#engines [aria-pressed="true"] .ms').textContent`), /^\d+ ms$/);
+    assert.ok(await page.run(`[...document.querySelectorAll('#engines [data-engine]')].every((b) => b.title.length > 30) && document.querySelectorAll('#engines .ms').length === 1`), 'each says its whole name and what it is on hover; only one wears a time');
     assert.ok(await page.run(`document.getElementById('unsaved').contains(document.getElementById('version')) && document.getElementById('unsaved').contains(document.getElementById('save'))`), 'the version and Save are one control');
     assert.ok(await page.run(`document.getElementById('more-menu').contains(document.getElementById('blank'))`), 'Start blank is in More');
     assert.deepEqual(await page.run(cards), [['v2', '/v2/', 'page', texts['brand-v2'], true], ['v1', '/v1/', null, texts['brand-v1'], true]], 'More: the two apps, this one marked, the other a link');
@@ -365,6 +370,14 @@ test('the graph beside a stop: from blank, an arrow drawn from a ring states a l
     await page.run(town(`d.querySelector('#rules input[data-rule="DomainRangeIsOn"]').click() || true`));
     await page.until(town(`!!d.querySelector('#graph .node.class-node[data-node="class:Student"]') && !!d.querySelector('#graph .edge.con[data-s="Stan"][data-o="class:Student"]')`), 'Student is a node, and Stan is one by a dashed line');
     assert.ok(await page.run(town(`!d.querySelector('#graph .node.class-node .ring') && !d.querySelector('#graph .node.class-node [data-edit-person]')`)), 'a class has no ring and no pencil');
+    // Whoever is picked shows their values beside them (an age is a value, not a link to somebody).
+    await app.api('POST', '/api/admin/tables/Statements/rows', { Graph: 'south-park', Subject: 'Stan', Property: 'hasAge', ObjectValue: '10', IsStated: true });
+    await page.until(town(`d.querySelector('#graph [data-node="Stan"] title').textContent.includes('10')`), 'Stan has an age');
+    assert.equal(await page.run(town(`d.querySelector('#graph .node-values')`)), null, 'nobody is picked: no values are drawn');
+    const stanNow = await page.run(centre('Stan'));
+    await page.run(fire('pointerdown', stanNow, '#graph [data-node="Stan"] circle.shape'));
+    await page.run(fire('pointerup', stanNow, '#graph'));
+    await page.until(town(`d.querySelector('#graph .node-values[data-values-of="Stan"]')?.textContent.includes('10')`), 'picked, Stan shows his age beside him');
     await noError(page);
   } finally { await page.close(); app.stop(); }
 });

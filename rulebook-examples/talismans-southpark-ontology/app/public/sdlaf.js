@@ -382,14 +382,23 @@
     }
 
     // The people: the same portrait circles as her graph, with what each is known to be underneath.
+    let valuesOf = '';
     rows.forEach((row, i) => {
       const id = String(row[t.key]), [x, y] = pos[id], r = radius[id];
       const classes = classesOf(row).filter((c) => c.state !== 'off');
-      const known = [
-        ...classes.map((c) => (c.state === 'defined' ? `${c.c.Wording} ${className(c.c)}` : classText(c.c))),
-        ...kind('attribute').filter((a) => !isBlank(row[a.ObjectField])).map((a) => `${a.Wording} ${row[a.ObjectField]}`),
-        ...kind('record').flatMap((p) => table(p.TableName).rows.filter((x) => x[p.SubjectField] === id && x[p.InEffectField] === true).map((x) => `${p.Wording} ${x[p.ObjectField]}`)),
+      // What is said of them that is a value, not a link to somebody: an attribute of their own row, a record in effect.
+      const values = [
+        ...kind('attribute').filter((a) => !isBlank(row[a.ObjectField])).map((a) => [a.Wording, row[a.ObjectField]]),
+        ...kind('record').flatMap((p) => table(p.TableName).rows.filter((x) => x[p.SubjectField] === id && x[p.InEffectField] === true).map((x) => [p.Wording, x[p.ObjectField]])),
       ];
+      const known = [...classes.map((c) => (c.state === 'defined' ? `${c.c.Wording} ${className(c.c)}` : classText(c.c))), ...values.map((v) => v.join(' '))];
+      // Beside a stop, whoever is picked shows their values beside them (her page draws each as a node of its own).
+      if (GRAPH && selected === id && values.length) {
+        const w = Math.max(...values.map(([p, v]) => `${p} ${v}`.length)) * 6.1 + 16, h = values.length * 15 + 8;
+        const left = x + r + 12 + w > W ? x - r - 12 - w : x + r + 12, top = Math.max(4, Math.min(H - h - 4, y - h / 2));
+        valuesOf = `<g class="node-values" data-values-of="${esc(id)}"><rect x="${left}" y="${top}" width="${w}" height="${h}" rx="7"/>` +
+          values.map(([p, v], n) => `<text x="${left + 8}" y="${top + 16 + n * 15}">${esc(p)} <tspan>${esc(v)}</tspan></text>`).join('') + '</g>';
+      }
       // Beside a stop: the ring round an individual, where a link to somebody is drawn from (the middle moves them),
       // and the mark that opens their card (their name, what they are, their facts) over the graph.
       const more = !GRAPH || row.isClass ? '' : `<circle class="ring" data-link-from="${esc(id)}" cx="${x}" cy="${y}" r="${r + 6}"><title>${esc(T('link-from', { name: row.Label }))}</title></circle><g class="node-edit" data-edit-person="${esc(id)}" role="button" aria-label="${esc(T('node-edit', { name: row.Label }))}"><title>${esc(T('node-edit', { name: row.Label }))}</title>` +
@@ -408,7 +417,7 @@
         `<title>${esc([row.Label, ...known].join(' · '))}</title>${face}<circle class="shape" cx="${x}" cy="${y}" r="${r}"/>${letter}` +
         `<text x="${x}" y="${nameY}" text-anchor="middle">${long ? twoLines(row.Label, x) : esc(row.Label)}</text>${kinds}${more}</g>`;
     });
-    out += bench;
+    out += bench + valuesOf;
     svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
     svg.setAttribute('aria-label', T('aria-graph', { summary: world().Summary }));
     svg.innerHTML = out;

@@ -74,6 +74,11 @@ html.framed-graph #graph .node { cursor: grab; }
 #graph .node:hover .node-edit, #graph .node:focus .node-edit, #graph .node.sel .node-edit { opacity: 1; }
 #graph .node-edit circle { fill: var(--fx); stroke: var(--panel); stroke-width: 1.5; }
 #graph .node-edit path { fill: var(--panel); stroke: none; }
+/* The values of whoever is picked, beside them. */
+#graph .node-values { pointer-events: none; }
+#graph .node-values rect { fill: var(--panel); stroke: var(--fx); stroke-width: 1.2; filter: drop-shadow(0 2px 4px rgb(0 0 0 / 0.18)); }
+#graph .node-values text { font-size: 11px; fill: var(--quiet); stroke: none; }
+#graph .node-values tspan { font-weight: 700; fill: var(--ink); }
 /* A class, as a node of the graph (what somebody is, stated or concluded). */
 #graph .node.class-node .shape { stroke-dasharray: 4 3; fill: var(--panel); }
 #graph .node.class-node text.initial { fill: var(--quiet); }

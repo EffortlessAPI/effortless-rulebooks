@@ -61033,6 +61033,21 @@
         "Name": "engine-timing"
       },
       {
+        "PageTextId": "engine-short-postgres",
+        "Text": "Postgres",
+        "Name": "engine-short-postgres"
+      },
+      {
+        "PageTextId": "engine-short-typescript",
+        "Text": "TypeScript",
+        "Name": "engine-short-typescript"
+      },
+      {
+        "PageTextId": "engine-short-owl",
+        "Text": "OWL & SHACL",
+        "Name": "engine-short-owl"
+      },
+      {
         "PageTextId": "engine-unavailable",
         "Text": "{engine} is not available: {reason}",
         "Name": "engine-unavailable"
