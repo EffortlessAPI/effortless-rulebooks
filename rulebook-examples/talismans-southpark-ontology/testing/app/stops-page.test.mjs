@@ -351,6 +351,34 @@ test('the graph beside a stop: from blank, an arrow drawn from a ring states a l
   } finally { await page.close(); app.stop(); }
 });
 
+// Owner, 2026-12-09: the versions page, opened from the line of stops, wore the previous app's header.
+test('a page that is no stop and no tab (the versions, a file) stays in the app it was opened from, and is the line of stops when opened cold', async () => {
+  const app = await startApp({ engine: 'typescript', port: PORT, env: env() });
+  const { stops } = await app.api('GET', '/api/stops');
+  const owl = stops.find((s) => s.StopId === 'owl');
+  const here = `[document.getElementById('app-header').dataset.app, document.querySelectorAll('#steps.line .step').length, document.getElementById('back').getAttribute('href'), document.getElementById('back').textContent]`;
+  const page = await openPage(`${BASE}/versions.html`);
+  try {
+    // Opened cold: the line of stops, where the app opens.
+    await page.until(`document.getElementById('back')?.textContent && document.querySelector('#steps .step')`, 'the versions page');
+    assert.deepEqual(await page.run(here), ['v2', stops.length, `/v2/?stop=${stops[0].StopId}`, `Back to ${stops[0].Label}`]);
+    // From a stop, through the header's version: still the line of stops, and Back goes to that stop.
+    await page.run(`location.href = '/v2/?stop=owl'`);
+    await page.until(`document.body.dataset.stop === 'owl' && document.getElementById('version').textContent`, 'the OWL stop');
+    await page.run(`document.getElementById('version').click()`);
+    await page.until(`location.pathname === '/versions.html' && document.getElementById('back')?.textContent`, 'the versions, from the stop');
+    assert.deepEqual(await page.run(here), ['v2', stops.length, '/v2/?stop=owl', `Back to ${owl.Label}`]);
+    assert.equal(await page.run(`document.getElementById('to-v2')`), null);
+    // From a tab of the previous app: the previous app's header, and Back goes to a tab.
+    await page.run(`location.href = '/admin.html'`);
+    await page.until(`document.querySelector('#steps a[data-step="1"]') && document.getElementById('version').textContent`, 'a tab of the previous app');
+    await page.run(`document.getElementById('version').click()`);
+    await page.until(`location.pathname === '/versions.html' && document.getElementById('back')?.textContent`, 'the versions, from the tab');
+    assert.deepEqual(await page.run(`[document.getElementById('app-header').dataset.app, document.querySelectorAll('#steps.line .step').length, document.getElementById('back').getAttribute('href')]`), ['v1', 0, '/admin.html']);
+    await noError(page);
+  } finally { await page.close(); app.stop(); }
+});
+
 test('the two sides of a stop are resized by the bar between them, either can have the whole page, and the next stop keeps it', async () => {
   const app = await startApp({ engine: 'typescript', port: PORT, env: env() });
   const page = await openPage(`${BASE}/v2/?stop=graph`);

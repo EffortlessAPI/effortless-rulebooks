@@ -234,6 +234,7 @@ window.RulebookAdmin = (function () {
   const readSeen = () => { try { return JSON.parse(sessionStorage.getItem(SEEN) || '{}'); } catch { return {}; } };
   const writeSeen = (seen) => { try { sessionStorage.setItem(SEEN, JSON.stringify(seen)); } catch { /* a private window: no dots */ } };
   const PEEK = 'southpark.peek';
+  const AT = 'southpark.at';
   // The header is one Effortless band on every page of both apps: the mark and the app's name, the engine, the
   // version with Save, and More; under them the app's own way round (the line of stops, or the four tabs). The two
   // apps wear it in two colours (data-app). More is the same in both: its first two cards are the two apps, each a
@@ -273,13 +274,20 @@ window.RulebookAdmin = (function () {
     el.className = 'app-header';
     el.dataset.step = String(step);
     el.dataset.form = form;
-    const app = stops ? 'v2' : 'v1';
+    // Which of the two apps this page is in. A stop is the line of stops; a tab, or any page under /v1/, is the
+    // previous app. A page that is neither (the versions, a file, starting an editor) belongs to the app the reader
+    // came from, remembered for this browser tab; with nothing remembered it is the line of stops, where the app opens.
+    const lone = !stops && !step;
+    let at = null;
+    try { at = JSON.parse(sessionStorage.getItem(AT) || 'null'); } catch { /* a private window: nothing remembered */ }
+    const app = stops ? 'v2' : step || V1 ? 'v1' : (at?.app === 'v1' ? 'v1' : 'v2');
+    if (!lone && !FRAME) { try { sessionStorage.setItem(AT, JSON.stringify({ app, stop })); } catch { /* not kept */ } }
     el.dataset.app = app;
     el.setAttribute('role', 'banner');
     const card = (which, href) => `<a class="app-card" data-app="${which}" href="${href}"${which === app ? ' aria-current="page"' : ' data-kind="page"'}>${PICTURE[which]}
                   <b data-h="brand-${which}"></b><span data-h="app-${which}-text"></span><i data-h="${which === app ? 'app-here' : 'app-open'}"></i></a>`;
     el.innerHTML = `<div class="band"><div class="hdr-in">
-        <a class="brand" id="brand" href="${stops ? '/v2/' : `${V1}/index.html`}">${MARK}<span class="brand-name" data-h="brand"></span><span class="brand-app" id="brand-app"></span></a>${stops ? '' : `
+        <a class="brand" id="brand" href="${app === 'v2' ? '/v2/' : `${V1}/index.html`}">${MARK}<span class="brand-name" data-h="brand"></span><span class="brand-app" id="brand-app"></span></a>${app === 'v2' ? '' : `
         <a class="to-v2" id="to-v2" href="/v2/" data-kind="page"></a>`}
         <div class="bar" id="bar">
           <span class="engine-label" data-h="engine-label"></span>
@@ -441,7 +449,7 @@ window.RulebookAdmin = (function () {
       const now = rowsMark(s), seen = readSeen();
       for (const n of ALL_TABS) if (!(n in seen) || n === step) seen[n] = now;
       writeSeen(seen);
-      if (stops) line($('steps'), texts, stops, stop);
+      if (app === 'v2') line($('steps'), texts, stops, stop);
       else steps($('steps'), texts, step, related, new Set(ALL_TABS.filter((n) => seen[n] !== now)));
       if (before && before !== now) peekRedraw();
       // Inside a stop, the stop's page hears that the rows moved on, and has the pages beside this one look at once.
@@ -624,6 +632,11 @@ window.RulebookAdmin = (function () {
         if (!res.ok) throw new Error(json.error || `/api/frame answered ${res.status}`);
         return json;
       });
+      if (app === 'v2' && !stops) {
+        const res = await fetch('/api/stops'), body = await res.json();
+        if (!res.ok) throw new Error(body.error || `/api/stops answered ${res.status}`);
+        stops = body.stops;
+      }
       texts = f.texts;
       engines = f.engines;
       defaultId = f.defaultId;
@@ -650,10 +663,11 @@ window.RulebookAdmin = (function () {
       const more = f.tools.filter((t) => t.href && t.href !== 'editor' && !/^\/(admin|concepts|sdlaf)\.html/.test(t.href) && !t.href.startsWith('/?'))
         .map((t) => ({ ...t, href: withFrom(t.href) }));
       $('tools').innerHTML = toolList(more, { T, editor: f.editor });
-      // A page that is no tab goes back to the tab it belongs to.
+      // A page that is no tab goes back to the tab it belongs to; in the line of stops, to the stop it was opened from.
       if (!step && $('back')) {
-        $('back').href = TABS[related].href;
-        $('back').textContent = T('back-to', { tab: T(`step-${related}`) });
+        const from = app === 'v2' ? stops.find((x) => x.StopId === at?.stop) || stops[0] : null;
+        $('back').href = from ? `/v2/?stop=${encodeURIComponent(from.StopId)}` : TABS[related].href;
+        $('back').textContent = T('back-to', { tab: from ? from.Label : T(`step-${related}`) });
       }
       nameKinds(T, texts, el);
       if ($('to-v2')) $('to-v2').title = T('brand-to-v2-hint');

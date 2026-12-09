@@ -133,7 +133,7 @@ exec node -e "require('http').createServer((q, s) => s.end('the rulebook editor'
 // is no answer: the editor is the point of the demo).
 test('on a machine with no docker, a rulebook editor runs here, under /editor/<form>/ of the app', async () => {
   const dir = tempDir('southpark-no-docker-');
-  const ports = { '--editor': 43271, '--concept-editor': 43272, '--sdlaf-editor': 43273 };
+  const ports = { '--editor': 43255, '--concept-editor': 43256, '--sdlaf-editor': 43257 };
   // The stand-in for ./start.sh: it notes how it was called and the path it was told, and serves
   // that path on the form's UI port as an editor does: its boot status, and anything else echoed.
   const launcher = path.join(dir, 'start.sh');
@@ -162,10 +162,10 @@ require("http").createServer((q, s) => {
   const notRunnable = path.join(dir, 'not-runnable');
   fs.mkdirSync(notRunnable);
   fs.writeFileSync(path.join(notRunnable, 'docker'), 'not a program', { mode: 0o644 });
-  const app = await startApp({ engine: 'typescript', port: 43270, env: {
+  const app = await startApp({ engine: 'typescript', port: 43259, env: {
     RULEBOOK_PATH: copyOfHub(), START_SCRIPT: launcher, EDITOR_START_LIMIT_MS: '5000', PATH: [bin, lookalikes, notRunnable, '/bin'].join(path.delimiter),
     RULEBOOK_EDITOR_UI_PORT: String(ports['--editor']), CONCEPT_EDITOR_UI_PORT: String(ports['--concept-editor']), SDLAF_EDITOR_UI_PORT: String(ports['--sdlaf-editor']) } });
-  const APP = 'http://127.0.0.1:43270';
+  const APP = 'http://127.0.0.1:43259';
   const until = async (form, state) => {
     for (let i = 0; i < 40; i++) {
       const editor = await app.api('GET', `/api/editor?form=${form}`);

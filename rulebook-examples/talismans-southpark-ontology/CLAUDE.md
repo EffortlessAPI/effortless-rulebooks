@@ -388,6 +388,11 @@ previous app. And, the same day: "the new app should be at a different route. Li
   link to one another. A shared more button."): More opens on two cards with a picture each, the app you are in and
   the other one, and the previous app's band also carries the link to the line of stops in plain sight (`#to-v2`).
   There is no settings page: More is where the settings are.
+- **A page that is no stop and no tab stays in the app it was opened from** (the versions, a file, starting an
+  editor; owner, 2026-12-09: the versions page opened from a stop wore the previous app's header). The header
+  remembers the app and the stop for the browser tab (`southpark.at` in `sessionStorage`); with nothing remembered
+  such a page is the line of stops, and under `/v1/` it is the previous app. Its Back goes to the stop, or the tab,
+  it was opened from.
 - **Stops made for the line** are `v2/stop-*.html` with their script: `stop-owl` (the ontology's Turtle edited on the
   page: Apply the text is `POST /api/owl/import`, the platform's one reader; the SHACL beside it is the town's and
   only read), `stop-linkml` (the stop's form as a LinkML schema and data, written by the server's `linkml-export`
