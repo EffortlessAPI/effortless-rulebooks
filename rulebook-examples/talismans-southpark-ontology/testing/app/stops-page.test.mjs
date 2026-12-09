@@ -1,7 +1,7 @@
 // The line of stops (/v2/: app/public/v2/, the rulebook's Stops rows): where the app opens. In a real browser:
 // every stop is the same page, with its own editor on the left and the town's graph on the right; a change made on
 // one side is on the other; a stop's file goes out and comes back with the buttons under it; and the previous app
-// (the four tabs) is one click from the settings.
+// (the four tabs) is one click away in More, and it links back.
 //
 // Run: node --test testing/app/stops-page.test.mjs
 // The app runs on temporary copies of the committed rulebooks; SOUTHPARK_HUB names another copy of the ontology
@@ -22,7 +22,7 @@ function copyOfHub() {
   if (process.env.SOUTHPARK_SDLAF) fs.copyFileSync(path.resolve(process.env.SOUTHPARK_SDLAF), path.join(dir, path.basename(process.env.SOUTHPARK_SDLAF)));
   return file;
 }
-const PORT = 43270;
+const PORT = 43262;
 const BASE = `http://127.0.0.1:${PORT}`;
 // The stop Rulebook editor starts the town's editor by being opened. Here a stand-in is started in its place (a page
 // on a port of the test's own), never the project's container.
@@ -65,23 +65,23 @@ test('every stop is the same page: its editor on the left, the town\'s graph on 
   const { stops } = await app.api('GET', '/api/stops');
   let page = await openPage(`${BASE}/`);
   try {
-    await page.until(`document.querySelectorAll('#stop-line.line .step').length === ${stops.length}`, 'the line of stops');
-    assert.equal(await page.run(`document.querySelector('#stop-line [aria-current="page"]').dataset.stop`), stops[0].StopId, 'the app opens on the first stop');
-    // The line picks the editor on the left, so it is drawn over the left side; the header over both sides has none.
-    assert.ok(await page.run(`document.getElementById('stop-left').contains(document.getElementById('stop-line')) && !document.getElementById('app-header').querySelector('.step')`), 'the line of stops is over the left side, not in the header');
+    await page.until(`document.querySelectorAll('#steps.line .step').length === ${stops.length}`, 'the line of stops');
+    assert.equal(await page.run(`document.querySelector('#steps [aria-current="page"]').dataset.stop`), stops[0].StopId, 'the app opens on the first stop');
+    // One Effortless header: the line of stops is in its band with the version, Save and More, and nowhere else.
+    assert.ok(await page.run(`document.querySelector('#app-header .band').contains(document.getElementById('steps')) && document.querySelectorAll('.steps').length === 1`), 'the line of stops is in the header\'s band');
     await page.close(); page = null;
     for (const [i, stop] of stops.entries()) {
       const next = stops[(i + 1) % stops.length];
       page = await openPage(`${BASE}/v2/?stop=${stop.StopId}`);
       await page.until(`document.getElementById('next').getAttribute('href')`, `${stop.StopId}: the page is drawn`);
-      assert.equal(await page.run(`document.querySelector('#stop-line [aria-current="page"]').dataset.stop`), stop.StopId);
+      assert.equal(await page.run(`document.querySelector('#steps [aria-current="page"]').dataset.stop`), stop.StopId);
       assert.equal(await page.run(`document.getElementById('stop-name').textContent`), `${stop.Number} ${stop.Label}`);
       assert.equal(await page.run(`document.getElementById('stop-editor').getAttribute('src')`), stop.EditorPath, `${stop.StopId}: the left side is the page its row names`);
       assert.equal(await page.run(`document.getElementById('next').getAttribute('href')`), `/v2/?stop=${next.StopId}`, `${stop.StopId}: Next goes to ${next.StopId}`);
       assert.ok((await page.run(`document.getElementById('next').textContent`)).includes(next.Label));
       await page.until(inFrame('stop-town', `d.querySelectorAll('#graph image').length === 7`), `${stop.StopId}: the town's graph, with its seven portraits, on the right`);
       assert.equal(await page.run(inFrame('stop-town', `getComputedStyle(d.querySelector('.town-main')).display`)), 'none', 'the graph alone: the town\'s cards are not drawn beside it');
-      assert.equal(await page.run(inFrame('stop-town', `getComputedStyle(d.querySelector('.app-header .hdr-row')).display`)), 'none', 'a page in a frame draws no header rows of its own');
+      assert.equal(await page.run(inFrame('stop-town', `getComputedStyle(d.querySelector('.app-header .band')).display`)), 'none', 'a page in a frame draws no header band of its own');
       // The stop's file: a button for each of the header's own controls, wearing its words.
       const wanted = { owl: ['owl-download', 'owl-import'], linkml: ['linkml-schema', 'linkml-data', 'linkml-import'], excel: ['export', 'import'] }[stop.FileKind] || [];
       assert.deepEqual(await page.run(`[...document.querySelectorAll('#stop-files button')].map((b) => b.dataset.file)`), wanted, `${stop.StopId}: its file's buttons`);
@@ -111,23 +111,42 @@ test('a change on one side of a stop is on the other: a rule ticked on the town\
   } finally { await page.close(); app.stop(); }
 });
 
-test('the settings lead back to the previous app, whose first tab is her page', async () => {
+test('one Effortless header on both apps: each names itself, More is the same in both and links each to the other, and the previous app says where the new one is', async () => {
   const app = await startApp({ engine: 'typescript', port: PORT, env: env() });
+  const { texts } = await app.api('GET', '/api/page');
+  // What stands on the band beside the name: the version with Save (one control) and More. No button of its own for
+  // Start blank or for settings: both are in More.
+  const onBand = `[...document.querySelector('#app-header .hdr-actions').children].map((c) => c.id)`;
+  const cards = `[...document.querySelectorAll('#more-menu .app-card')].map((c) => [c.dataset.app, c.getAttribute('href'), c.getAttribute('aria-current'), c.querySelector('b').textContent, !!c.querySelector('svg')])`;
   let page = await openPage(`${BASE}/v2/`);
   try {
-    await page.until(`document.getElementById('settings')?.textContent`, 'Settings, in the header of the line');
-    assert.equal(await page.run(`document.getElementById('settings').getAttribute('href')`), '/v2/settings.html');
-    await page.close();
-    page = await openPage(`${BASE}/v2/settings.html`);
-    await page.until(`document.getElementById('previous').textContent`, 'the link to the previous app');
-    assert.equal(await page.run(`document.getElementById('previous').getAttribute('href')`), '/v1/');
-    assert.ok(await page.run(`document.querySelectorAll('#steps.line .step').length`) > 0, 'the settings wear the line of stops');
+    await page.until(`document.getElementById('brand-app')?.textContent`, 'the header of the line of stops');
+    assert.equal(await page.run(`document.getElementById('app-header').dataset.app`), 'v2');
+    assert.deepEqual(await page.run(`[document.querySelector('#brand .brand-name').textContent, document.getElementById('brand-app').textContent, document.getElementById('brand').getAttribute('href')]`), [texts.brand, texts['brand-v2'], '/v2/']);
+    assert.deepEqual(await page.run(onBand), ['unsaved', 'more-menu']);
+    assert.ok(await page.run(`document.getElementById('unsaved').contains(document.getElementById('version')) && document.getElementById('unsaved').contains(document.getElementById('save'))`), 'the version and Save are one control');
+    assert.ok(await page.run(`document.getElementById('more-menu').contains(document.getElementById('blank'))`), 'Start blank is in More');
+    assert.deepEqual(await page.run(cards), [['v2', '/v2/', 'page', texts['brand-v2'], true], ['v1', '/v1/', null, texts['brand-v1'], true]], 'More: the two apps, this one marked, the other a link');
+    assert.equal(await page.run(`document.getElementById('to-v2')`), null);
+    assert.equal((await fetch(`${BASE}/v2/settings.html`)).status, 404, 'there is no settings page beside More');
+    // The other card goes to the previous app, which wears the same header in its own colour.
+    await page.run(`document.querySelector('#more-menu .app-card[data-app="v1"]').click()`);
+    await page.until(`location.pathname === '/v1/' && document.getElementById('brand-app')?.textContent`, 'the previous app, from More');
+    assert.equal(await page.run(`document.getElementById('app-header').dataset.app`), 'v1');
+    assert.deepEqual(await page.run(`[document.getElementById('brand-app').textContent, document.getElementById('brand').getAttribute('href')]`), [texts['brand-v1'], '/v1/index.html']);
+    assert.deepEqual(await page.run(onBand), ['unsaved', 'more-menu']);
+    assert.deepEqual(await page.run(cards), [['v2', '/v2/', null, texts['brand-v2'], true], ['v1', '/v1/', 'page', texts['brand-v1'], true]], 'the same More, the other one marked');
+    assert.notEqual(await page.run(`getComputedStyle(document.querySelector('#app-header .band')).backgroundImage`), 'none', 'the header is a band of its own, not the page\'s plain background');
+    // And on the band itself, in plain sight: the way to the line of stops.
+    assert.equal(await page.run(`document.getElementById('to-v2').getAttribute('href')`), '/v2/');
+    assert.ok(await page.run(`document.getElementById('to-v2').textContent`).then((t) => t.includes(texts['brand-v2'])), 'it names the new app');
+    await page.run(`document.getElementById('to-v2').click()`);
+    await page.until(`location.pathname === '/v2/' && document.querySelector('#steps.line .step')`, 'back on the line of stops');
     await page.close();
     page = await openPage(`${BASE}/v1/admin.html`);
     await page.until(`document.querySelector('#steps a[data-step="1"]')`, 'the previous app\'s tabs');
     assert.equal(await page.run(`document.querySelector('#steps a[data-step="1"]').getAttribute('href')`), '/v1/index.html', 'its first tab is her page, under /v1/ like the page it is on');
     assert.equal(await page.run(`document.querySelector('#steps a[data-step="4"]').getAttribute('href')`), '/v1/sdlaf.html', 'and so is every other tab');
-    assert.equal(await page.run(`document.getElementById('settings')`), null, 'and it wears its own header');
     // The addresses of before still answer, and their tabs stay where they were.
     await page.close();
     page = await openPage(`${BASE}/admin.html`);

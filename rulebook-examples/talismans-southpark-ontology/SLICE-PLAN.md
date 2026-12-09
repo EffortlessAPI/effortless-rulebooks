@@ -449,7 +449,7 @@ project build, restart; the published site then needs a stage publish (productio
   left frame, the town's graph in the right one on every stop, the file buttons and Next under them). The new app
   is `/v2/` (`app/public/v2/`) and the previous app is `/v1/` (owner, 2026-12-08: "the new app should be at a
   different route. Like /v1/ old pages, /v2/ new pages"); the previous app's pages also keep their old addresses,
-  a bare `/` goes to `/v2/`, and Settings in the header of the line leads to `/v1/`. A page inside a
+  a bare `/` goes to `/v2/`, and More in the header leads to `/v1/` and back (see 2026-12-09 below). A page inside a
   stop is the page the app already had, framed (`?frame=`), and a change on one side is on the other at once.
   `testing/app/stops-page.test.mjs`. What each stop's left side is TODAY, and what it still lacks against the design:
   1 Graph: her page, whole. 2 OWL and SHACL: the ontology's Turtle edited on the page with Apply the text (today's
@@ -474,6 +474,13 @@ project build, restart; the published site then needs a stage publish (productio
   when the town page is framed, so tab 4 of the previous app is unchanged. Its words are 9 rows of the town's
   `PageTexts`. Not in it yet: a new person made from the graph, dragging from the ring only, SQL names on the
   Postgres stop.
+- 2026-12-09, Part B, live: **one Effortless header on both apps** (owner: the plain header looked like part of
+  her page; four buttons where two would do; no clear way from `/v1/` to `/v2/`). The header is a band in a colour
+  no page uses, indigo on `/v2/` and deep teal on `/v1/`: the mark and the app's name, the engine, the version with
+  Save as one control, and More; the line of stops (or the four tabs) is its second row. More is the same in both
+  and opens on two picture cards, the two apps, each a link to the other; Start blank is in More; the settings page
+  is gone; `/v1/` carries "New: One model, ten forms" on its band. This replaces "over the LEFT side" of the line
+  below. `admin-shared.js` and `style.css` (shared with Part A) changed for it.
 - 2026-12-08, Part B, live: the line of stops is drawn over the LEFT side of a stop (it picks the editor there); the
   graph on the right has the room, with the rule switches, what follows and the how-to in pop-ups opened from a bar
   that says which rules are on; a tap on a person opens their card. **The lap is one test**,

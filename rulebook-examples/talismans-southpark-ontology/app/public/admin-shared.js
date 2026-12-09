@@ -234,11 +234,23 @@ window.RulebookAdmin = (function () {
   const readSeen = () => { try { return JSON.parse(sessionStorage.getItem(SEEN) || '{}'); } catch { return {}; } };
   const writeSeen = (seen) => { try { sessionStorage.setItem(SEEN, JSON.stringify(seen)); } catch { /* a private window: no dots */ } };
   const PEEK = 'southpark.peek';
-  // stops: the page is one of the line of stops (or its settings): row 1 is the line, with `stop` the one shown,
+  // The header is one Effortless band on every page of both apps: the mark and the app's name, the engine, the
+  // version with Save, and More; under them the app's own way round (the line of stops, or the four tabs). The two
+  // apps wear it in two colours (data-app). More is the same in both: its first two cards are the two apps, each a
+  // link to the other, and Start blank is there.
+  // stops: the page is one of the line of stops: the band's second row is the line, with `stop` the one shown,
   // in place of the tabs of the previous app, and the picture has no button (the town's graph is on the page).
-  // lineEl: where the line is drawn when it is not the header's first row. A stop draws it over its left side: the
-  // line picks which editor is on the left, and the town's graph on the right is the same on every stop.
-  function header({ el, step, form = 'ontology', engine: asked = null, onEngine = async () => {}, reload = async () => {}, quiet = () => false, stops = null, stop = null, lineEl = null }) {
+  const MARK = '<svg class="brand-mark" viewBox="0 0 28 28" aria-hidden="true"><rect x="1" y="1" width="26" height="26" rx="7" fill="currentColor"/><path d="M9 8h11M9 14h8M9 20h11" stroke="var(--band)" stroke-width="3" stroke-linecap="round"/></svg>';
+  // The two apps, as small pictures: a line of stops over two panes, and a coin with the forms down the line.
+  const PICTURE = {
+    v2: '<svg viewBox="0 0 96 54" aria-hidden="true"><path d="M8 9h80" stroke="currentColor" stroke-width="1.5"/>' +
+      [0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map((i) => `<circle cx="${8 + i * 8.9}" cy="9" r="3.2" fill="${i === 2 ? 'currentColor' : 'var(--panel)'}" stroke="currentColor" stroke-width="1.5"/>`).join('') +
+      '<rect x="4" y="19" width="54" height="31" rx="3" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 27h30M10 33h40M10 39h22" stroke="currentColor" stroke-width="1.5" opacity=".55"/>' +
+      '<rect x="62" y="19" width="30" height="31" rx="3" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M77 27v8M77 35l-7 8M77 35l7 8" stroke="currentColor" stroke-width="1.3"/><circle cx="77" cy="26" r="3" fill="currentColor"/><circle cx="77" cy="35" r="3" fill="currentColor"/><circle cx="70" cy="44" r="3" fill="currentColor"/><circle cx="84" cy="44" r="3" fill="currentColor"/></svg>',
+    v1: '<svg viewBox="0 0 96 54" aria-hidden="true"><rect x="4" y="4" width="34" height="11" rx="5.5" fill="currentColor"/><circle cx="46" cy="9.5" r="5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M46 4.5a5 5 0 0 1 0 10z" fill="currentColor"/><rect x="54" y="4" width="38" height="11" rx="5.5" fill="none" stroke="currentColor" stroke-width="1.5"/>' +
+      '<rect x="4" y="21" width="88" height="29" rx="3" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="24" cy="31" r="4" fill="currentColor"/><circle cx="48" cy="40" r="4" fill="currentColor"/><circle cx="72" cy="31" r="4" fill="currentColor"/><path d="M27 33l18 6M52 39l17-7" stroke="currentColor" stroke-width="1.3"/></svg>',
+  };
+  function header({ el, step, form = 'ontology', engine: asked = null, onEngine = async () => {}, reload = async () => {}, quiet = () => false, stops = null, stop = null }) {
     const $ = (id) => document.getElementById(id);
     let texts = {}, engines = [], defaultId = null, engineId = asked || localStorage.getItem('erb.backend'), state = null, shown = '', told = 0, saving = false;
     const from = Number(new URLSearchParams(location.search).get('from'));
@@ -261,15 +273,25 @@ window.RulebookAdmin = (function () {
     el.className = 'app-header';
     el.dataset.step = String(step);
     el.dataset.form = form;
+    const app = stops ? 'v2' : 'v1';
+    el.dataset.app = app;
     el.setAttribute('role', 'banner');
-    el.innerHTML = `<div class="hdr-in">
-      <div class="hdr-row">
-        <nav class="steps" id="steps"></nav>
+    const card = (which, href) => `<a class="app-card" data-app="${which}" href="${href}"${which === app ? ' aria-current="page"' : ' data-kind="page"'}>${PICTURE[which]}
+                  <b data-h="brand-${which}"></b><span data-h="app-${which}-text"></span><i data-h="${which === app ? 'app-here' : 'app-open'}"></i></a>`;
+    el.innerHTML = `<div class="band"><div class="hdr-in">
+        <a class="brand" id="brand" href="${stops ? '/v2/' : `${V1}/index.html`}">${MARK}<span class="brand-name" data-h="brand"></span><span class="brand-app" id="brand-app"></span></a>${stops ? '' : `
+        <a class="to-v2" id="to-v2" href="/v2/" data-kind="page"></a>`}
+        <div class="bar" id="bar">
+          <span class="engine-label" data-h="engine-label"></span>
+          <span id="engines" class="engine-choices switch"></span>
+          <span id="engine-timing" class="engine-timing"></span>
+          <button type="button" id="compare" class="small" data-h="bar-compare"></button>${form === 'sdlaf' ? '' : `
+          <button type="button" id="ask-reasoner" class="small" data-h="bar-reasoner"></button>`}
+        </div>
         <div class="hdr-actions">
           ${step > 1 ? '<button type="button" id="peek" class="peek-button" aria-pressed="false" aria-controls="peek-panel"><span class="peek-icon" aria-hidden="true"></span><span class="long" data-h="peek-button"></span></button>' : ''}
-          <button type="button" id="blank" data-h="bar-blank"></button>
-          <a class="version" id="version" href="${withFrom('/versions.html')}" data-kind="page"></a>
           <span id="unsaved" class="savegroup">
+            <a class="version" id="version" href="${withFrom('/versions.html')}" data-kind="page"></a>
             <button type="button" class="primary" id="save"></button>
             <details class="pop" id="changes"><summary id="changes-open"><span class="caret" aria-hidden="true">▾</span></summary>
               <div class="pop-body">
@@ -285,6 +307,11 @@ window.RulebookAdmin = (function () {
           </span>
           <details class="pop" id="more-menu"><summary data-h="bar-more"></summary>
             <div class="pop-body wide">
+              <section class="apps" id="apps">
+                <h3 data-h="apps-heading"></h3>
+                <div class="app-cards">${card('v2', '/v2/')}${card('v1', '/v1/')}</div>
+              </section>
+              <p class="more-blank"><button type="button" id="blank" data-h="bar-blank"></button><span data-h="bar-blank-hint"></span></p>
               <h3 id="more-heading"></h3>
               <section class="more-quick" id="excel-menu">
                 <div class="pop-actions">
@@ -309,25 +336,17 @@ window.RulebookAdmin = (function () {
                 <a href="${withFrom('/versions.html')}" data-kind="page" data-h="bar-versions-link"></a></div>
               <p class="kinds-key" aria-hidden="true"><span data-kind-key="page" data-h="kind-page"></span><span data-kind-key="newtab" data-h="kind-newtab"></span><span data-kind-key="download" data-h="kind-download"></span><span data-kind-key="upload" data-h="kind-upload"></span></p>
             </div>
-          </details>${stops ? `
-          <a id="settings" href="/v2/settings.html" data-kind="page" data-h="line-settings"></a>` : ''}
+          </details>
         </div>
-      </div>
-      <div class="bar" id="bar">
-        <span class="engine-label" data-h="engine-label"></span>
-        <span id="engines" class="engine-choices switch"></span>
-        <span id="engine-timing" class="engine-timing"></span>
-        <button type="button" id="compare" class="small" data-h="bar-compare"></button>${form === 'sdlaf' ? '' : `
-        <button type="button" id="ask-reasoner" class="small" data-h="bar-reasoner"></button>`}
-      </div>
+        <nav class="steps" id="steps"></nav>
+      </div></div>
       <div class="tray" id="tray">
         <div id="message" class="form-message" role="status" aria-live="polite"></div>
         <div id="conflict" class="conflict effortless-note" role="alert" hidden></div>
         <div id="conformance" role="status" aria-live="polite"></div>
         <p id="file-note" class="file-note" hidden><span id="file-note-text"></span> <button type="button" id="write-file" data-h="concepts-write-file"></button></p>
         <pre id="buildlog" hidden></pre>
-      </div>
-    </div>`;
+      </div>`;
     // The page's own content starts below the header while it stays in view.
     new ResizeObserver(() => document.documentElement.style.setProperty('--header-h', `${el.offsetHeight}px`)).observe(el);
 
@@ -422,7 +441,7 @@ window.RulebookAdmin = (function () {
       const now = rowsMark(s), seen = readSeen();
       for (const n of ALL_TABS) if (!(n in seen) || n === step) seen[n] = now;
       writeSeen(seen);
-      if (stops) line(lineEl || $('steps'), texts, stops, stop);
+      if (stops) line($('steps'), texts, stops, stop);
       else steps($('steps'), texts, step, related, new Set(ALL_TABS.filter((n) => seen[n] !== now)));
       if (before && before !== now) peekRedraw();
       // Inside a stop, the stop's page hears that the rows moved on, and has the pages beside this one look at once.
@@ -494,6 +513,7 @@ window.RulebookAdmin = (function () {
     // Start blank: the rulebook's own "blank" button (a Scenarios row: every fact off, every rule off). Nothing is
     // removed and nothing is saved, so version 1 is one Discard away.
     $('blank').addEventListener('click', () => act(async () => {
+      $('more-menu').open = false;
       await api('POST', '/api/scenarios/blank/run');
       await again();
       say(T('bar-blank-done'));
@@ -614,7 +634,9 @@ window.RulebookAdmin = (function () {
       $('changes-open').setAttribute('aria-label', T('bar-changes-label'));
       $('changes-open').title = T('bar-changes-label');
       $('save').title = T('bar-save-hint');
-      $('blank').title = T('bar-blank-hint');
+      $('brand-app').textContent = T(`brand-${app}`);
+      $('brand').title = T('brand-home-hint', { app: T(`brand-${app}`) });
+      if ($('to-v2')) { $('to-v2').textContent = T('brand-to-v2', { app: T('brand-v2') }); }
       $('compare').title = T('conformance-button');
       if ($('ask-reasoner')) $('ask-reasoner').title = T('reasoner-button');
       if ($('peek')) $('peek').title = T('peek-hint');
@@ -634,6 +656,7 @@ window.RulebookAdmin = (function () {
         $('back').textContent = T('back-to', { tab: T(`step-${related}`) });
       }
       nameKinds(T, texts, el);
+      if ($('to-v2')) $('to-v2').title = T('brand-to-v2-hint');
       if (!step && $('back')) nameKinds(T, texts, $('back').parentElement);
       renderEngines();
       show(f);

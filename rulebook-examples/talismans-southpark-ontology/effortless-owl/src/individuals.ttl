@@ -10206,10 +10206,60 @@ talismans-south-park-ontology-explainer:line-label a talismans-south-park-ontolo
     talismans-south-park-ontology-explainer:pageTextId "line-label" ;
     talismans-south-park-ontology-explainer:text "One model, ten forms:" .
 
-talismans-south-park-ontology-explainer:line-settings a talismans-south-park-ontology-explainer:PageTexts ;
-    erb:key "line-settings" ;
-    talismans-south-park-ontology-explainer:pageTextId "line-settings" ;
-    talismans-south-park-ontology-explainer:text "Settings" .
+talismans-south-park-ontology-explainer:brand a talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "brand" ;
+    talismans-south-park-ontology-explainer:pageTextId "brand" ;
+    talismans-south-park-ontology-explainer:text "Effortless" .
+
+talismans-south-park-ontology-explainer:brand-v2 a talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "brand-v2" ;
+    talismans-south-park-ontology-explainer:pageTextId "brand-v2" ;
+    talismans-south-park-ontology-explainer:text "One model, ten forms" .
+
+talismans-south-park-ontology-explainer:brand-v1 a talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "brand-v1" ;
+    talismans-south-park-ontology-explainer:pageTextId "brand-v1" ;
+    talismans-south-park-ontology-explainer:text "One town, four sides" .
+
+talismans-south-park-ontology-explainer:brand-home-hint a talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "brand-home-hint" ;
+    talismans-south-park-ontology-explainer:pageTextId "brand-home-hint" ;
+    talismans-south-park-ontology-explainer:text "{app}: back to where it starts" .
+
+talismans-south-park-ontology-explainer:brand-to-v2 a talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "brand-to-v2" ;
+    talismans-south-park-ontology-explainer:pageTextId "brand-to-v2" ;
+    talismans-south-park-ontology-explainer:text "New: {app}" .
+
+talismans-south-park-ontology-explainer:brand-to-v2-hint a talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "brand-to-v2-hint" ;
+    talismans-south-park-ontology-explainer:pageTextId "brand-to-v2-hint" ;
+    talismans-south-park-ontology-explainer:text "The new way through this town: a line of ten stops, each showing the model in one more form with the town's graph beside it." .
+
+talismans-south-park-ontology-explainer:apps-heading a talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "apps-heading" ;
+    talismans-south-park-ontology-explainer:pageTextId "apps-heading" ;
+    talismans-south-park-ontology-explainer:text "Two ways through the same town" .
+
+talismans-south-park-ontology-explainer:app-v2-text a talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "app-v2-text" ;
+    talismans-south-park-ontology-explainer:pageTextId "app-v2-text" ;
+    talismans-south-park-ontology-explainer:text "A line of ten stops. Each shows the model in one more form, with the town's graph beside it." .
+
+talismans-south-park-ontology-explainer:app-v1-text a talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "app-v1-text" ;
+    talismans-south-park-ontology-explainer:pageTextId "app-v1-text" ;
+    talismans-south-park-ontology-explainer:text "Four tabs: Talisman's explainer and the town as two sides of one coin, then the forms down the line. The five-part series One Town, One Ontology shows this one." .
+
+talismans-south-park-ontology-explainer:app-here a talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "app-here" ;
+    talismans-south-park-ontology-explainer:pageTextId "app-here" ;
+    talismans-south-park-ontology-explainer:text "You are here" .
+
+talismans-south-park-ontology-explainer:app-open a talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "app-open" ;
+    talismans-south-park-ontology-explainer:pageTextId "app-open" ;
+    talismans-south-park-ontology-explainer:text "Open" .
 
 talismans-south-park-ontology-explainer:stop-page-title a talismans-south-park-ontology-explainer:PageTexts ;
     erb:key "stop-page-title" ;
@@ -10275,26 +10325,6 @@ talismans-south-park-ontology-explainer:stop-owl-shacl-hint a talismans-south-pa
     erb:key "stop-owl-shacl-hint" ;
     talismans-south-park-ontology-explainer:pageTextId "stop-owl-shacl-hint" ;
     talismans-south-park-ontology-explainer:text "The checks the build writes from the town's model. A shape checks the data in hand; it cannot say what follows, so it is only read." .
-
-talismans-south-park-ontology-explainer:settings-title a talismans-south-park-ontology-explainer:PageTexts ;
-    erb:key "settings-title" ;
-    talismans-south-park-ontology-explainer:pageTextId "settings-title" ;
-    talismans-south-park-ontology-explainer:text "Settings" .
-
-talismans-south-park-ontology-explainer:settings-previous-title a talismans-south-park-ontology-explainer:PageTexts ;
-    erb:key "settings-previous-title" ;
-    talismans-south-park-ontology-explainer:pageTextId "settings-previous-title" ;
-    talismans-south-park-ontology-explainer:text "The previous app" .
-
-talismans-south-park-ontology-explainer:settings-previous-text a talismans-south-park-ontology-explainer:PageTexts ;
-    erb:key "settings-previous-text" ;
-    talismans-south-park-ontology-explainer:pageTextId "settings-previous-text" ;
-    talismans-south-park-ontology-explainer:text "Before the line of stops this app was four tabs: Talisman's explainer and the town as two sides of one coin, with the concept form, the ontology form and OWL and SHACL down the line. The five-part series One Town, One Ontology shows it. It is still here, on the same town: a change made there is on every stop." .
-
-talismans-south-park-ontology-explainer:settings-previous-link a talismans-south-park-ontology-explainer:PageTexts ;
-    erb:key "settings-previous-link" ;
-    talismans-south-park-ontology-explainer:pageTextId "settings-previous-link" ;
-    talismans-south-park-ontology-explainer:text "Open the previous app" .
 
 talismans-south-park-ontology-explainer:stop-linkml-schema a talismans-south-park-ontology-explainer:PageTexts ;
     erb:key "stop-linkml-schema" ;

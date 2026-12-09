@@ -48,7 +48,7 @@ line, the shared page and the graph beside every stop are there; on the OWL stop
 the Excel stop sends its file out and takes it back with the buttons under it; the other stops show the page the app already had for that form.
 
 The app described in the rest of this file, the four tabs with her page and the town as two sides of one coin, is
-the previous app. It is still here, on the same town, one click from Settings in the header. The line of stops is
+the previous app. It is still here, on the same town, one click from More in the header, which shows the two apps side by side on every page of both. The line of stops is
 under `/v2/` and the previous app under `/v1/` (its pages also keep the addresses they always had, such as
 `/index.html` for her page); the bare address goes to `/v2/`.
 
@@ -346,11 +346,12 @@ generators, into `concept-rulebook/rulespeak/` and `concept-rulebook/explainer/`
 
 ### What is hers, what Effortless added, and what each control does
 
-- **One header on every page** (2026-11-29). Row 1 is the four tabs, then Graph (her graph
-  beside the other tabs), the version, Save (with what is unsaved, a name for the version,
-  Discard and the versions beside it) and More (the tab's Excel, rulebook editor,
-  documentation, explainer, file and the versions). Row 2 is which engine computes, and
-  Compare. One Save keeps every form's rows as the next version, so a change made on any tab is
+- **One header on every page** (2026-11-29; one Effortless band since 2026-12-09). On the band: the app's name,
+  which engine computes and Compare, Graph (her graph beside the other tabs), and one control for the version and Save
+  (with what is unsaved, a name for the version,
+  Discard and the versions beside it) and More (the two apps, Start blank, the tab's Excel, rulebook editor,
+  documentation, explainer, file and the versions). Its second row is the four tabs, or the line of stops.
+  One Save keeps every form's rows as the next version, so a change made on any tab is
   saved from any tab. What there is to say (a saved message, a conflict, how the engines compare) appears
   under them. The header stays at the top while the page scrolls.
 - **One colour marks what Effortless added.** Save, the version, Graph and the notes inside

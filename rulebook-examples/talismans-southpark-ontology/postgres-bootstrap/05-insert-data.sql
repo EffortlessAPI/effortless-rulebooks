@@ -4894,7 +4894,37 @@ INSERT INTO page_texts (page_text_id, text)
 VALUES ('line-label', 'One model, ten forms:') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
-VALUES ('line-settings', 'Settings') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+VALUES ('brand', 'Effortless') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('brand-v2', 'One model, ten forms') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('brand-v1', 'One town, four sides') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('brand-home-hint', '{app}: back to where it starts') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('brand-to-v2', 'New: {app}') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('brand-to-v2-hint', 'The new way through this town: a line of ten stops, each showing the model in one more form with the town''s graph beside it.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('apps-heading', 'Two ways through the same town') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('app-v2-text', 'A line of ten stops. Each shows the model in one more form, with the town''s graph beside it.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('app-v1-text', 'Four tabs: Talisman''s explainer and the town as two sides of one coin, then the forms down the line. The five-part series One Town, One Ontology shows this one.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('app-here', 'You are here') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('app-open', 'Open') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
 VALUES ('stop-page-title', 'South Park: {stop}') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
@@ -4934,18 +4964,6 @@ VALUES ('stop-owl-apply-hint', 'The text is taken the way an uploaded file is: i
 
 INSERT INTO page_texts (page_text_id, text)
 VALUES ('stop-owl-shacl-hint', 'The checks the build writes from the town''s model. A shape checks the data in hand; it cannot say what follows, so it is only read.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
-
-INSERT INTO page_texts (page_text_id, text)
-VALUES ('settings-title', 'Settings') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
-
-INSERT INTO page_texts (page_text_id, text)
-VALUES ('settings-previous-title', 'The previous app') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
-
-INSERT INTO page_texts (page_text_id, text)
-VALUES ('settings-previous-text', 'Before the line of stops this app was four tabs: Talisman''s explainer and the town as two sides of one coin, with the concept form, the ontology form and OWL and SHACL down the line. The five-part series One Town, One Ontology shows it. It is still here, on the same town: a change made there is on every stop.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
-
-INSERT INTO page_texts (page_text_id, text)
-VALUES ('settings-previous-link', 'Open the previous app') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
 VALUES ('stop-linkml-schema', 'The schema (read here)') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;

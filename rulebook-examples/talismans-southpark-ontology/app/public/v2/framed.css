@@ -1,7 +1,6 @@
 /* A page shown inside a stop of the line (admin-shared.js adds this sheet when the address says ?frame=):
    the stop's page has the header's rows, so here only its tray is drawn (what an action answered, a conflict). */
-html.framed .app-header .hdr-row, html.framed .app-header .bar { display: none; }
-html.framed .app-header .hdr-in { padding-top: 0; padding-bottom: 0; }
+html.framed .app-header .band { display: none; }
 html.framed .backline { display: none; }
 /* ?frame=graph: the town's graph alone (its key, its alarms and the rule switches under it), on the right of every stop. */
 html.framed-graph .town-head, html.framed-graph #tabs, html.framed-graph #tab-model, html.framed-graph .town-foot { display: none; }

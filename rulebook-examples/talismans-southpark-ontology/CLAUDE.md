@@ -357,8 +357,7 @@ previous app. And, the same day: "the new app should be at a different route. Li
   page its left side shows, the form it acts on, the kind of file it has). `GET /api/stops` gives them in order.
   A new stop, another order or another left side is a row, never code.
 - **Every stop is one page**, `/v2/?stop=<StopId>` (`app/public/v2/index.html`, `stops.js`): the header with the line of stops
-  over its LEFT side (`RulebookAdmin.header` with `stops`, `stop` and `lineEl`: the line picks the editor on the left,
-  and the header over both sides keeps what is the whole town's), the stop's own editor in the left frame
+  as the second row of its band (`RulebookAdmin.header` with `stops` and `stop`), the stop's own editor in the left frame
   (`Stops.EditorPath`, a page of `/v1/` or of `/v2/`), the town's graph in the right frame on every stop (`/v1/sdlaf.html?frame=graph`), and under
   them the stop's file buttons and Next. The page decides nothing about the town.
 - **A page inside a stop is the same page, framed** (`?frame=editor`, `?frame=graph`, `?frame=tables`;
@@ -380,15 +379,17 @@ previous app. And, the same day: "the new app should be at a different route. Li
   format, the `FORMS` loop in `server.js`.
 - **Her page is `/v1/` (and `/index.html`)**, never the bare `/`: the previous app's first tab and every test of
   her page say `/index.html`.
-- **The previous app is one click from the settings** (`/v2/settings.html`, Settings in the header of the line),
-  and its own header is unchanged.
+- **The two apps link to each other from the same More** (owner, 2026-12-09: "The versions need to consistently
+  link to one another. A shared more button."): More opens on two cards with a picture each, the app you are in and
+  the other one, and the previous app's band also carries the link to the line of stops in plain sight (`#to-v2`).
+  There is no settings page: More is where the settings are.
 - **Stops made for the line** are `v2/stop-*.html` with their script: `stop-owl` (the ontology's Turtle edited on the
   page: Apply the text is `POST /api/owl/import`, the platform's one reader; the SHACL beside it is the town's and
   only read), `stop-linkml` (the stop's form as a LinkML schema and data, written by the server's `linkml-export`
   job from the live rows; the data is edited on the page and Apply the text is the `linkml-import` job, the same
   two jobs the header's More starts; the schema is read) and `stop-file` (a stop whose form is a file worked on in a
   tool of its own).
-- The line's words are `line-*`, `stop-*` and `settings-*` in `PageTexts`. The campaign's words (the drinks of the
+- The line's words are `line-*`, `stop-*`, `brand*` and `app-*` in `PageTexts`. The campaign's words (the drinks of the
   coffee post, see `SLICE-PLAN.md`) never appear in the app.
 - **A job that takes a file may say what the file is after its kind** (`linkml-import?name=data.json`):
   `RulebookAdmin.jobs` finds the job by the kind alone. Until 2026-12-08 it looked the whole address up, so the
@@ -614,10 +615,14 @@ store and no rule engine. Its README maps each fact and rule to its field.
 - **One header on every page** (owner, 2026-11-28: "the header being consistent across the whole
   UI/UX", with the engine, saving the changes "from anywhere anytime there are changes", Excel and
   the rulebook editor in it). `RulebookAdmin.header` (`admin-shared.js`) draws it into each page's
-  `#app-header`: row 1 is the four tabs, then Graph (tabs 2-4), the version, Save with its list of
-  what is unsaved, and More (the form's Excel both ways, its rulebook editor, documentation,
-  explainer and file, and the versions); row 2 is the engine and Compare; then the tray (`#message`,
-  `#conflict`, `#conformance`). A page that is no tab (versions, a file, starting an editor) goes
+  `#app-header` as ONE Effortless band (owner, 2026-12-09: the plain header "SORT of LOOKS like it is part of the
+  legacy app itself"; "The pills and the save, versions, settings, more are just a single Effortless Header"): the
+  mark, Effortless and the app's name; the engine and Compare; Graph (tabs 2-4); the version with Save and its list
+  of what is unsaved, as one control; and More (the two apps, Start blank, the form's Excel both ways, its rulebook
+  editor, documentation, explainer and file, and the versions). Its second row is the app's way round: the line of
+  stops on `/v2/`, the four tabs on `/v1/`. The two apps wear the band in two colours (`data-app`, `.band` in
+  `style.css`); neither is the colour of the page under it. Never put a control on the band that More can hold, and
+  never style a page's own content like the band. Under it, the tray (`#message`, `#conflict`, `#conformance`). A page that is no tab (versions, a file, starting an editor) goes
   back to the tab it came from (`?from=`, the header's `#back`). Owner, 2026-11-29: "the 'more' tab
   can expand a popup with all of the OTHER places to go based on which of the 4 tabs we're on". `GET /api/frame?form=` gives it everything in one request: the
   ontology's `PageTexts`, the form's engines (the model computes on its own), its tools and
@@ -628,7 +633,7 @@ store and no rule engine. Its README maps each fact and rule to its field.
   `sub-*` in `PageTexts`; `node --test testing/app/admin-page.test.mjs` holds "a change made
   anywhere is saved from anywhere". The count to save (`unsavedTotal`) is the ontology's rows
   plus the model's that follow them; a Save and a file taken in (`takeHub`) settle both.
-- **Start blank is a row, not code** (2026-12-08). The header's Start blank (`#blank`, on every tab) runs the
+- **Start blank is a row, not code** (2026-12-08). Start blank (`#blank`, in the header's More on every page) runs the
   `Scenarios` row `blank`: fact baseline `all-off` and a `ScenarioRuleSettings` row per rule, off. Its `ButtonGroup`
   is `header`, a group her page does not draw, so tab 1 keeps her seven buttons. A rule added to `Rules` needs its
   `blank:<rule>` row, or Start blank leaves it on: `node --test testing/app/admin-page.test.mjs` holds that every

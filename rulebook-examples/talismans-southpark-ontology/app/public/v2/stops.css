@@ -1,13 +1,17 @@
-/* The line of stops (stops.html, settings.html and the stops' own editors): where the app opens. */
-.steps.line { gap: 4px; }
-.steps.line .step { padding: 5px 11px; min-height: 32px; }
-.steps.line .step .n { color: var(--quiet); font-weight: 700; }
-.steps.line .step.here .n { color: inherit; }
-.steps.line .step.here { color: var(--panel); }
-@media (max-width: 1100px) { .steps.line .step:not(.here) .long { display: none; } }
+/* The line of stops (the second row of the header's band, on every page of /v2/): ten numbered stops joined by a
+   line, the one shown filled. */
+.band .steps.line { gap: 6px 0; }
+.band .steps.line .step { position: relative; margin-right: 12px; padding: 3px 12px 3px 4px; min-height: 30px; background: transparent; color: #fff; border-color: rgb(255 255 255 / 0.3); }
+.band .steps.line .step:not(:last-child)::after { content: ""; position: absolute; left: 100%; top: 50%; width: 13px; border-top: 1px solid rgb(255 255 255 / 0.45); }
+.band .steps.line .step b { display: inline-flex; align-items: center; gap: 7px; font-size: 0.88rem; }
+.band .steps.line .step .n { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: rgb(255 255 255 / 0.2); font-size: 0.76rem; font-weight: 700; }
+.band .steps.line a.step:hover { background: var(--glass); border-color: #fff; color: #fff; }
+.band .steps.line .step.here { background: #fff; border-color: #fff; color: var(--band); box-shadow: none; }
+.band .steps.line .step.here .n { background: var(--band); color: #fff; }
+@media (max-width: 1180px) { .band .steps.line .step:not(.here) .long { display: none; } .band .steps.line .step:not(.here) { padding-right: 4px; } .band .steps.line .step.here .long { display: inline; } }
 
 body.stops { margin: 0; }
-body.stops:not(.settings):not(.stop-editor) { height: 100vh; display: grid; grid-template-rows: auto minmax(0, 1fr) auto; overflow: hidden; }
+body.stops:not(.stop-editor) { height: 100vh; display: grid; grid-template-rows: auto minmax(0, 1fr) auto; overflow: hidden; }
 .stop-page { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); min-height: 0; }
 .stop-pane { display: flex; flex-direction: column; min-width: 0; min-height: 0; }
 .stop-pane + .stop-pane { border-left: 1px solid var(--line); }
@@ -20,7 +24,7 @@ body.stops:not(.settings):not(.stop-editor) { height: 100vh; display: grid; grid
 .stop-foot .next { margin-left: auto; padding: 7px 16px; border-radius: 10px; background: var(--ink); color: var(--panel); font-weight: 600; text-decoration: none; white-space: nowrap; }
 .stop-foot .next:hover { background: var(--fx-base); }
 @media (max-width: 880px) {
-  body.stops:not(.settings):not(.stop-editor) { height: auto; display: block; overflow: auto; }
+  body.stops:not(.stop-editor) { height: auto; display: block; overflow: auto; }
   .stop-page { display: block; }
   .stop-pane + .stop-pane { border-left: 0; border-top: 1px solid var(--line); }
   .stop-pane iframe { height: 80vh; }
@@ -35,15 +39,7 @@ body.stops:not(.settings):not(.stop-editor) { height: 100vh; display: grid; grid
 .stop-text textarea.edited { border-color: var(--fx-base); box-shadow: inset 4px 0 0 var(--fx-base); }
 .stop-actions { margin: 0; display: flex; gap: 8px 12px; align-items: center; flex-wrap: wrap; }
 .stop-actions .hint { margin: 0; flex: 1; min-width: 200px; }
-.settings h1 { font-family: var(--display); font-size: 1.6rem; margin: 0; }
 .stop-two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; }
 .stop-two section { min-width: 0; display: flex; flex-direction: column; gap: 6px; }
 .stop-two .stop-tabs b { font-family: var(--display); }
 @media (max-width: 700px) { .stop-two { grid-template-columns: 1fr; } }
-
-/* The line of stops sits over the left side of a stop: it picks the editor shown there. The header above both
-   sides keeps what belongs to the whole town (the version, Save, More, the engine). */
-#stop-line { padding: 8px 12px; background: var(--panel); border-bottom: 1px solid var(--line); }
-body.stops .app-header .hdr-row > .steps:empty { display: none; }
-body.stops .app-header .hdr-actions { margin-left: 0; flex-wrap: wrap; }
-body.stops .app-header .hdr-row { justify-content: space-between; }
