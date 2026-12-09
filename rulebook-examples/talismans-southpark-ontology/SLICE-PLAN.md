@@ -158,9 +158,14 @@ placeholders, one short per form. The videos are designed from conversations in 
 here: the files named `Same Coffee Every Cup*` in `bootstrap/` are ignored by git. The campaign's ten forms are now:
 Effortless Rulebook (the espresso), Knowledge graph, OWL + SHACL, LinkML, Ontology editor, Postgres database,
 Rulebook editor, Concept Portal, Excel, Docs. The concept editor is gone from the campaign ("basically a duplication
-of the concept portal"), the rulebook is first, and the product is written EffortlessAPI. **Not decided: whether the
-app's line of stops follows** (it has the graph first and Concepts fifth, `Stops` rows). Until the owner says, the
-table below and the app keep their order, and a short is not scripted from that table.
+of the concept portal"), the rulebook is first, and the product is written EffortlessAPI. **Decided (owner, 2026-12-09): the
+app's line of stops follows the campaign's list** (it still has the graph first and Concepts fifth, `Stops` rows; the
+change is a `Stops` edit and is Part B's to make, not made yet). The reason: the series must be able to make one short
+per stop. A short is a pour, a zoom into the app, and one ping-pong (a change on one side, the graph or the editor,
+shows flowing to the other); it need not be one short per stop, and a form such as OWL may just explore. **Docs is
+handled specially** (it is read-only, so it does not pour back like the rest; the film's "pours back" badge and the
+footer "Every form pours back" must change for it, not made yet). The title's wording ("Same ontology in every form")
+is changed by about 10%, wording not yet chosen. A short is not scripted from the table below until the order is level.
 
 A NEW series, not a continuation of "One Town, One Ontology": the same app with its new landing experience. The
 five-part series stays as it is, the record of the legacy app.
