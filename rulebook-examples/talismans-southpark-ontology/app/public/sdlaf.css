@@ -65,6 +65,9 @@ svg#graph { margin-top: 6px; max-height: 640px; }
 svg.lighting .edge:not(.lit) { opacity: 0.14; }
 svg.lighting .node:not(.lit) { opacity: 0.4; }
 svg.lighting .edge.lit path:not(.hit) { stroke-width: 3; }
+/* A rule or a conclusion pointed at overrides, for as long as it is pointed at, whoever is picked: what it concluded
+   is full strength even when the pick had stepped it back. */
+svg.lighting .edge.lit, svg.lighting .node.lit { opacity: 1; }
 /* a rule hovered: what it concluded stands out on the cards and in What follows, everything else it did not conclude steps back */
 body.rule-lighting .chip.concluded:not(.rule-lit), body.rule-lighting #inferences li:not(.rule-lit) { opacity: 0.3; }
 .chip.rule-lit, #inferences li.rule-lit { box-shadow: 0 0 0 2px var(--fx), 0 0 12px color-mix(in srgb, var(--fx) 45%, transparent); }

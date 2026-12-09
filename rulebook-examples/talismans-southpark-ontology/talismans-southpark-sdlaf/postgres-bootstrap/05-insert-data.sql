@@ -1660,6 +1660,9 @@ INSERT INTO page_texts (page_text_id, text)
 VALUES ('link-from', 'Drag from this ring to somebody to link {name} to them') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
+VALUES ('follows-resize', 'Drag to give What follows more or less room; double-click to put it back') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
 VALUES ('pop-help', 'How to edit the graph') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 -- ----------------------------------------------------------------------------

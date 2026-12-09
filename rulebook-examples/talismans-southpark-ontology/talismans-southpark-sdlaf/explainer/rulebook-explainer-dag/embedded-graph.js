@@ -982,6 +982,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {"PageTextId": "tables-own", "Text": "The town"},
       {"PageTextId": "tables-other", "Text": "Behind the page"},
       {"PageTextId": "link-from", "Text": "Drag from this ring to somebody to link {name} to them"},
+      {"PageTextId": "follows-resize", "Text": "Drag to give What follows more or less room; double-click to put it back"},
       {"PageTextId": "pop-help", "Text": "How to edit the graph"}
     ]
   },
@@ -6950,4 +6951,4 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "WorldCases": "world case"
     }
   }
-}, stamp: "e43ad414bb2d2dee" };
+}, stamp: "4cea71e2113dd7c0" };

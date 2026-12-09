@@ -9,7 +9,7 @@ html.framed-graph .town-head, html.framed-graph #tabs, html.framed-graph #tab-mo
    room: in a frame too short for all of it the page scrolls, and the graph stays at the top. */
 html.framed-graph, html.framed-graph body { height: 100%; }
 html.framed-graph body { margin: 0; padding: 0; display: flex; flex-direction: column; overflow: hidden auto; }
-html.framed-graph .town-grid { flex: 1 0 auto; display: grid; grid-template-columns: minmax(0, 1fr) minmax(120px, 21%); grid-template-rows: auto minmax(300px, 1fr) auto auto auto; gap: 0 8px; padding: 8px 10px 6px; align-items: stretch; }
+html.framed-graph .town-grid { flex: 1 0 auto; display: grid; grid-template-columns: minmax(0, 1fr) var(--follows, minmax(200px, 34%)); grid-template-rows: auto minmax(300px, 1fr) auto auto auto; gap: 0 8px; padding: 8px 10px 6px; align-items: stretch; }
 html.framed-graph .stage { display: contents; }
 html.framed-graph .stage > * { grid-column: 1 / -1; }
 html.framed-graph .stage > svg#graph { grid-column: 1; grid-row: 2; width: 100%; height: 100%; min-height: 300px; margin: 0; }
@@ -26,20 +26,24 @@ html.framed-graph .key [data-text="key-help-graph"] { display: none; }
 html.framed-graph body[data-pop-open="help"] .key [data-text="key-help-graph"] { display: block; flex-basis: 100%; }
 /* What follows: plain small text in the colour of a conclusion, the two ends of each in bold; the rule that drew it
    shows on hover, and pointing at one lights it in the graph. The panel is as tall as the graph and scrolls. */
-html.framed-graph .town-main { display: block; grid-column: 2; grid-row: 2; height: 0; min-height: 100%; overflow: hidden auto; padding: 0 0 0 8px; border-left: 1px solid var(--line); }
+html.framed-graph .town-main { display: block; grid-column: 2; grid-row: 2; height: 0; min-height: 100%; overflow: hidden auto; padding: 0 0 0 8px; border-left: 4px solid var(--line); position: relative; }
+html.framed-graph .town-main:hover, html.framed-graph body.resizing-follows .town-main { border-left-color: var(--fx); }
+/* The bar down the panel's edge: dragged to give what follows more or less room. */
+.follows-bar { position: absolute; left: -6px; top: 0; bottom: 0; width: 10px; cursor: col-resize; z-index: 2; touch-action: none; }
+body.resizing-follows { cursor: col-resize; user-select: none; }
 html.framed-graph .town-main > :not(.follows) { display: none; }
 html.framed-graph .follows { border: 0; padding: 0; background: transparent; box-shadow: none; }
 html.framed-graph .follows h2 { position: sticky; top: 0; margin: 0 0 4px; padding-bottom: 2px; background: var(--snow); font-size: 0.66rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--quiet); }
 html.framed-graph .follows .hint { display: none; }
 html.framed-graph .follows .inferred { display: block; }
-html.framed-graph .inferred li { display: block; padding: 1px 0; border: 0; border-radius: 0; background: none; font-size: 10pt; line-height: 1.3; color: var(--fx); cursor: default; }
+html.framed-graph .inferred li { display: block; padding: 1px 0; border: 0; border-radius: 0; background: none; font-size: 10pt; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; line-height: 1.3; color: var(--fx); cursor: default; }
 html.framed-graph .inferred li.clash { color: var(--alarm); background: none; }
 html.framed-graph .inferred li:hover { background: var(--fx-soft); }
 html.framed-graph .inferred .by { display: none; margin: 0 0 0 4px; padding: 0 5px; font-size: 0.62rem; }
 html.framed-graph .inferred li:hover .by { display: inline-block; }
 html.framed-graph .inferred .triple { display: inline; font-size: inherit; }
 html.framed-graph .inferred .triple > * { display: inline; color: inherit; }
-html.framed-graph .inferred .triple b { font-weight: 700; }
+html.framed-graph .inferred .triple b { font-weight: 800; color: var(--ink); }
 html.framed-graph .inferred .triple i { font-weight: 400; }
 html.framed-graph .inferred .triple i::before, html.framed-graph .inferred .triple i::after { content: " "; }
 /* The rule switches: always there under the graph, a name and a tick each; what a rule says is its hover. */
@@ -163,3 +167,21 @@ html.framed-editor #grid th, html.framed-editor #grid td { padding: 3px 6px; }
 #grid button.bin { padding: 3px 5px; line-height: 0; border-color: transparent; background: transparent; color: var(--quiet); }
 #grid button.bin:hover { color: var(--alarm); border-color: var(--alarm); }
 #grid button.bin svg { fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+
+/* ---- Who is picked stands out: the others step back, the links they have are strong, and nobody wears a border until
+   there is something to say with it. ---- */
+html.framed-graph #graph .node .shape { stroke: color-mix(in srgb, var(--ink) 30%, transparent); stroke-width: 1.1; }
+html.framed-graph #graph .node.sel .shape { stroke: var(--fx); stroke-width: 5; filter: drop-shadow(0 0 7px var(--fx)); }
+html.framed-graph #graph .node.sel > text:not(.initial):not(.kind) { font-weight: 800; font-size: 14px; fill: var(--fx); }
+html.framed-graph #graph .node.near .shape { stroke: var(--fx); stroke-width: 2.6; }
+html.framed-graph #graph .node.dim { opacity: 0.14; }
+html.framed-graph #graph .edge.dim { opacity: 0.07; }
+html.framed-graph #graph .edge.incident path:not(.hit) { stroke-width: 3; }
+html.framed-graph #graph .edge.incident text { font-weight: 800; font-size: 11px; }
+html.framed-graph #graph .node.target .shape { stroke: var(--fx); stroke-width: 4; }
+html.framed-graph #graph .node.bad .shape { stroke: var(--alarm); stroke-width: 3; }
+html.framed-graph #graph .node.hot .shape { stroke: var(--fx); stroke-width: 3.5; }
+/* A rule or conclusion pointed at, for as long as it is: what it concluded is full strength whoever is picked. */
+html.framed-graph #graph.lighting .edge.lit, html.framed-graph #graph.lighting .node.lit { opacity: 1; }
+html.framed-graph #graph.lighting .edge:not(.lit) { opacity: 0.07; }
+html.framed-graph #graph.lighting .node:not(.lit) { opacity: 0.25; }

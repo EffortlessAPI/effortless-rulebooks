@@ -4300,6 +4300,11 @@ south-park-ontology-in-sdlaf:link-from a south-park-ontology-in-sdlaf:PageTexts 
     south-park-ontology-in-sdlaf:pageTextId "link-from" ;
     south-park-ontology-in-sdlaf:text "Drag from this ring to somebody to link {name} to them" .
 
+south-park-ontology-in-sdlaf:follows-resize a south-park-ontology-in-sdlaf:PageTexts ;
+    erb:key "follows-resize" ;
+    south-park-ontology-in-sdlaf:pageTextId "follows-resize" ;
+    south-park-ontology-in-sdlaf:text "Drag to give What follows more or less room; double-click to put it back" .
+
 south-park-ontology-in-sdlaf:pop-help a south-park-ontology-in-sdlaf:PageTexts ;
     erb:key "pop-help" ;
     south-park-ontology-in-sdlaf:pageTextId "pop-help" ;
