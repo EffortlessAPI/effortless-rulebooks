@@ -372,17 +372,17 @@ test('the graph beside a stop: from blank, an arrow drawn from a ring states a l
     assert.ok(await page.run(town(`!d.querySelector('#graph .node.class-node .ring') && !d.querySelector('#graph .node.class-node [data-edit-person]')`)), 'a class has no ring and no pencil');
     // A rule pointed at overrides, for as long as it is pointed at, whoever is picked (Marvin is picked; the rule's
     // conclusions are full strength though they are not his); and What follows can be given more room.
-    await page.run(town(`d.querySelector('#rules input[data-rule="InverseIsOn"]').click() || true`));
-    await page.until(town(`!!d.querySelector('#graph .edge.con')`), 'a rule on, concluding');
-    const marvinPick = await page.run(centre('Marvin'));
-    await page.run(fire('pointerdown', marvinPick, '#graph [data-node="Marvin"] circle.shape'));
+    await page.run(town(`d.querySelector('#rules input[data-rule="SymmetricIsOn"]').click() || true`));
+    await page.until(town(`!!d.querySelector('#graph .edge.con[data-rules="symmetric"]')`), 'a rule on, concluding');
+    const marvinPick = await page.run(centre('SouthParkElementary'));
+    await page.run(fire('pointerdown', marvinPick, '#graph [data-node="SouthParkElementary"] circle.shape'));
     await page.run(fire('pointerup', marvinPick, '#graph'));
-    await page.until(town(`d.querySelector('#graph [data-node="Marvin"]').classList.contains('sel') && !!d.querySelector('#graph .node.near')`), 'Marvin picked: his neighbours are marked');
+    await page.until(town(`d.querySelector('#graph [data-node="SouthParkElementary"]').classList.contains('sel') && !!d.querySelector('#graph .node.near')`), 'the school picked: its neighbours are marked');
     const opacities = town(`(() => { const o = (q) => getComputedStyle(d.querySelector(q)).opacity; return [o('#graph .node.sel'), o('#graph .node.dim')]; })()`);
     const [pickedOpacity, dimOpacity] = await page.run(opacities);
     assert.ok(pickedOpacity === '1' && Number(dimOpacity) < 0.3, `the picked is full, the rest stepped back (${pickedOpacity}, ${dimOpacity})`);
-    await page.run(town(`d.querySelector('#rules li[data-light^="rule:"]').dispatchEvent(new PointerEvent('pointerover', { bubbles: true })) || true`));
-    await page.until(town(`d.getElementById('graph').classList.contains('lighting') && [...d.querySelectorAll('#graph .edge.dim.lit')].every((e) => getComputedStyle(e).opacity === '1')`), 'a rule pointed at: what it concluded is full strength, though the pick had stepped it back');
+    await page.run(town(`d.querySelector('#rules li[data-light^="rule:symmetric"]').dispatchEvent(new PointerEvent('pointerover', { bubbles: true })) || true`));
+    await page.until(town(`d.getElementById('graph').classList.contains('lighting') && d.querySelectorAll('#graph .edge.dim.lit').length > 0 && [...d.querySelectorAll('#graph .edge.dim.lit')].every((e) => getComputedStyle(e).opacity === '1')`), 'a rule pointed at: what it concluded is full strength, though the pick had stepped it back');
     await page.run(town(`d.body.dispatchEvent(new PointerEvent('pointerover', { bubbles: true })) || true`));
     const width = () => page.run(town(`Math.round(d.querySelector('.town-main').getBoundingClientRect().width)`));
     const before = await width();
@@ -394,8 +394,8 @@ test('the graph beside a stop: from blank, an arrow drawn from a ring states a l
     await barFire('pointerup', bar[0] - 100);
     assert.ok(Math.abs((await width()) - (before + 100)) < 12, `What follows was dragged wider (${before} to ${await width()})`);
     await page.run(fire('pointerdown', [3, 3], '#graph'));
-    await page.run(town(`d.querySelector('#rules input[data-rule="InverseIsOn"]').click() || true`));
-    await page.until(town(`!d.querySelector('#graph .edge.con')`), 'the rule off again');
+    await page.run(town(`d.querySelector('#rules input[data-rule="SymmetricIsOn"]').click() || true`));
+    await page.until(town(`!d.querySelector('#graph .edge.con[data-rules="symmetric"]')`), 'the rule off again');
     // Whoever is picked shows their values beside them (an age is a value, not a link to somebody).
     await app.api('POST', '/api/admin/tables/Statements/rows', { Graph: 'south-park', Subject: 'Stan', Property: 'hasAge', ObjectValue: '10', IsStated: true });
     await page.until(town(`d.querySelector('#graph [data-node="Stan"] title').textContent.includes('10')`), 'Stan has an age');

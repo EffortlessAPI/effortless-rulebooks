@@ -369,7 +369,11 @@ previous app. And, the same day: "the new app should be at a different route. Li
   owner, 2026-12-09). The totals; under them the graph, which keeps its room and stays at the top (a frame too
   short scrolls), with what follows as a narrow panel to its right that scrolls on its own (small plain text in the
   conclusion's colour, its two ends in bold, the rule on hover; there only while something follows); then the rule
-  switches, always there (a name and a tick; what a rule says is its hover, the label's `title`). **Hover is how this
+  switches, always there (a name and a tick; what a rule says is its hover, the label's `title`). **What follows is resizable** (the bar down its
+  edge, `.follows-bar`, kept as `southpark.follows`; double-click puts it back) and starts wide enough for most of
+  its lines on one line. **Who is picked stands out** (the rest step back, their links are strong, nobody wears a
+  border until there is something to say with it) and **a rule or conclusion pointed at overrides the pick** for as
+  long as it is pointed at (`#graph.lighting` in `framed.css`: `.lit` is full strength whoever is picked). **Hover is how this
   app says more without taking room**: a new explanation is a hover, not a paragraph. What somebody is (stated, or
   concluded by Domain and range or Subclass) is a node of its own with an "is a" line, as on her page (`class:<Name>`
   nodes; no ring, no pencil). Whoever is picked on the graph is found on the page beside it (`erb-select`, relayed

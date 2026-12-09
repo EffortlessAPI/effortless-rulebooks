@@ -1149,7 +1149,7 @@
     bar.setAttribute('role', 'separator');
     main.prepend(bar);
     const drag = (e) => put(grid.getBoundingClientRect().right - 10 - e.clientX);
-    bar.addEventListener('pointerdown', (e) => { e.preventDefault(); bar.setPointerCapture(e.pointerId); document.body.classList.add('resizing-follows'); bar.addEventListener('pointermove', drag); });
+    bar.addEventListener('pointerdown', (e) => { e.preventDefault(); try { bar.setPointerCapture(e.pointerId); } catch (err) { /* capture is optional */ } document.body.classList.add('resizing-follows'); bar.addEventListener('pointermove', drag); });
     bar.addEventListener('pointerup', () => {
       bar.removeEventListener('pointermove', drag);
       document.body.classList.remove('resizing-follows');
