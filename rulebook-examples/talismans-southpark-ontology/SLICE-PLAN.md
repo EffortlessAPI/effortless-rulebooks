@@ -485,6 +485,11 @@ project build, restart; the published site then needs a stage publish (productio
   when the town page is framed, so tab 4 of the previous app is unchanged. Its words are 9 rows of the town's
   `PageTexts`. Not in it yet: a new person made from the graph, dragging from the ring only, SQL names on the
   Postgres stop.
+- 2026-12-09, Part B, live: **the town's graph beside a stop, second pass** (owner): the rule switches are always
+  under the graph with no descriptions (hover says what a rule does); what follows is small labels down the right
+  side; a person is moved by the middle and picked by a click, and a link is an arrow drawn from the ring round
+  them, edge to edge; the pencil pointed at opens the card beside the person; the bar between the two sides resizes
+  them and either side can have the whole page, kept from stop to stop. Her page's rules say what they do on hover.
 - 2026-12-09, Part B, live: **one Effortless header on both apps** (owner: the plain header looked like part of
   her page; four buttons where two would do; no clear way from `/v1/` to `/v2/`). The header is a band in a colour
   no page uses, indigo on `/v2/` and deep teal on `/v1/`: the mark and the app's name, the engine, the version with

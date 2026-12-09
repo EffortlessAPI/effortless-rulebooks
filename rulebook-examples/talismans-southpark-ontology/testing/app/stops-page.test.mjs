@@ -220,7 +220,7 @@ test('LinkML: the schema and the data are on the page, and a fact typed into the
 
 // The town's graph beside a stop is where the town is edited by hand (owner, 2026-12-08: "the right hand graph is like
 // jessica's graph ON CRACK ... the format on the left side just follows along").
-test('the graph beside a stop: from blank, a drag draws a link and a menu states it; a link is changed, pointed elsewhere and binned; a pencil opens a card', async () => {
+test('the graph beside a stop: from blank, an arrow drawn from a ring states a link through a menu; a link is changed, pointed elsewhere and binned; the rules stay under it and what follows beside it; a person is moved and picked; a pencil pointed at opens a card', async () => {
   const app = await startApp({ engine: 'typescript', port: PORT, env: env() });
   await app.api('POST', '/api/scenarios/blank/run');
   const page = await openPage(`${BASE}/v2/?stop=graph`);
@@ -234,12 +234,16 @@ test('the graph beside a stop: from blank, a drag draws a link and a menu states
     assert.deepEqual(await stated(), []);
     assert.equal(await page.run(town(`getComputedStyle(d.querySelector('#rules .rule-desc')).display`)), 'none', 'the rule switches are drawn without their descriptions');
 
-    // Marvin dragged to Randy: a line follows the pointer, nobody moves, and the menu asks which link.
+    // From the ring round Marvin to Randy: an arrow follows the pointer, nobody moves, and the menu asks which link.
     const marvin = await page.run(centre('Marvin')), randy = await page.run(centre('Randy'));
-    await page.run(fire('pointerdown', marvin, '#graph [data-node="Marvin"] circle.shape'));
+    await page.run(fire('pointerdown', marvin, '#graph [data-node="Marvin"] .ring'));
     await page.run(fire('pointermove', [(marvin[0] + randy[0]) / 2, marvin[1] + 12], '#graph'));
     await page.run(fire('pointermove', randy, '#graph'));
     assert.ok(await page.run(town(`!!d.querySelector('#graph #rubber') && d.querySelector('#graph [data-node="Randy"]').classList.contains('target')`)), 'the link to be is drawn, ending on Randy');
+    // The arrow runs from the edge of Marvin to the edge of Randy, not centre to centre.
+    assert.ok(await page.run(town(`(() => { const l = d.querySelector('#graph #rubber'), g = (id) => { const c = d.querySelector('#graph [data-node="' + id + '"] circle.shape'); return [+c.getAttribute('cx'), +c.getAttribute('cy'), +c.getAttribute('r')]; };
+      const far = (x, y, [cx, cy, r]) => Math.hypot(x - cx, y - cy) >= r - 0.5 && Math.hypot(x - cx, y - cy) <= r + 6;
+      return l.getAttribute('marker-end').includes('arrow') && far(+l.getAttribute('x1'), +l.getAttribute('y1'), g('Marvin')) && far(+l.getAttribute('x2'), +l.getAttribute('y2'), g('Randy')); })()`)), 'an arrow, from edge to edge');
     assert.deepEqual(await page.run(centre('Marvin')), marvin, 'Marvin has not moved');
     await page.run(fire('pointerup', randy, '#graph'));
     await page.until(menu(`m.classList.contains('compact') && [...m.querySelectorAll('[data-link-as]')].some((b) => b.textContent === 'Marvin is parent of Randy')`), 'the menu offers Marvin is parent of Randy');
@@ -248,14 +252,14 @@ test('the graph beside a stop: from blank, a drag draws a link and a menu states
     await page.run(fire('pointerdown', [5, 5], 'body'));
     assert.equal(await page.run(menu('true')), null, 'a click elsewhere closes the menu');
     assert.deepEqual(await stated(), []);
-    await page.run(fire('pointerdown', marvin, '#graph [data-node="Marvin"] circle.shape'));
+    await page.run(fire('pointerdown', marvin, '#graph [data-node="Marvin"] .ring'));
     await page.run(fire('pointermove', randy, '#graph'));
     await page.run(fire('pointerup', randy, '#graph'));
     await page.until(menu('true'), 'the menu again');
     await page.run(town(`d.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true })) || true`));
     assert.equal(await page.run(menu('true')), null, 'Escape closes the menu');
     // Third time, the link is picked.
-    await page.run(fire('pointerdown', marvin, '#graph [data-node="Marvin"] circle.shape'));
+    await page.run(fire('pointerdown', marvin, '#graph [data-node="Marvin"] .ring'));
     await page.run(fire('pointermove', randy, '#graph'));
     await page.run(fire('pointerup', randy, '#graph'));
     await page.until(menu('true'), 'the menu a third time');
@@ -279,36 +283,46 @@ test('the graph beside a stop: from blank, a drag draws a link and a menu states
     await page.until(town(`!!d.querySelector('#graph .edge[data-edge="Marvin|isFriendOf|Stan"]')`), 'it is a friendship now');
     assert.deepEqual(await stated(), ['Marvin isFriendOf Stan']);
 
-    // The graph has the room: the rule switches and what follows are pop-ups, opened from the bar that says how the town stands.
+    // The rule switches are always under the graph, a name and a tick each (what a rule says is its hover); what
+    // follows is a list of small labels beside the graph, there only while something follows.
     const shown = (selector) => town(`getComputedStyle(d.querySelector('${selector}')).display !== 'none'`);
-    assert.equal(await page.run(shown('.rulebox')), false, 'the rule switches are not on the page until asked for');
-    assert.equal(await page.run(town(`d.querySelector('#graph-bar [data-pop="rules"]').textContent`)), 'Rules: none on');
-    await page.run(town(`d.querySelector('#graph-bar [data-pop="rules"]').click() || true`));
-    assert.equal(await page.run(shown('.rulebox')), true, 'Rules opens them');
+    assert.equal(await page.run(shown('.rulebox')), true, 'the rule switches are on the page');
+    assert.ok(await page.run(town(`[...d.querySelectorAll('#rules label.row:has([data-rule])')].every((l) => l.title.length > 20)`)), 'each rule says what it does on hover');
+    assert.equal(await page.run(shown('.town-main')), false, 'nothing follows yet, so there is no list');
+    assert.ok(await page.run(town(`d.querySelector('.rulebox').getBoundingClientRect().bottom <= innerHeight + 1 && d.documentElement.scrollHeight <= innerHeight + 1`)), 'the graph page fits its frame: the rules are in view without scrolling');
     await page.run(town(`d.querySelector('#rules input[data-rule="SymmetricIsOn"]').click() || true`));
-    await page.until(town(`d.querySelector('#graph-bar [data-pop="rules"]').textContent === 'Rules on: Symmetric'`), 'the bar says which rule is on');
-    assert.equal(await page.run(shown('.rulebox')), true, 'and the pop-up stays open for the next switch');
     await page.until(town(`!!d.querySelector('#graph .edge.con[data-edge="Stan|isFriendOf|Marvin"]')`), 'the graph draws what the rule concludes');
-    assert.equal(await page.run(town(`d.querySelector('#graph-bar [data-pop="follows"]').textContent`)), 'What follows: 1');
-    await page.run(town(`d.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true })) || true`));
-    assert.equal(await page.run(shown('.rulebox')), false, 'Escape closes it');
-    await page.run(town(`d.querySelector('#graph-bar [data-pop="follows"]').click() || true`));
-    assert.ok(await page.run(town(`getComputedStyle(d.querySelector('.town-main')).display !== 'none' && d.querySelectorAll('#inferences li[data-light]').length === 1`)), 'What follows lists the conclusion');
-    await page.run(fire('pointerdown', [3, 3], 'body'));
-    await page.run(town(`d.body.click() || true`));
-    assert.equal(await page.run(town(`getComputedStyle(d.querySelector('.town-main')).display`)), 'none', 'a click elsewhere closes it');
-    await page.run(town(`d.querySelector('#graph-bar [data-pop="rules"]').click() || true`));
+    await page.until(town(`getComputedStyle(d.querySelector('.town-main')).display !== 'none' && d.querySelectorAll('#inferences li[data-light]').length === 1`), 'What follows lists the conclusion beside the graph');
+    assert.ok(await page.run(town(`(() => { const g = d.getElementById('graph').getBoundingClientRect(), f = d.querySelector('.town-main').getBoundingClientRect(); return f.left >= g.right - 1 && f.width < g.width; })()`)), 'down the right side of the graph, narrower than it');
     await page.run(town(`d.querySelector('#rules input[data-rule="SymmetricIsOn"]').click() || true`));
-    await page.until(town(`d.querySelector('#graph-bar [data-pop="rules"]').textContent === 'Rules: none on'`), 'the rule is off again');
-    await page.run(town(`d.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true })) || true`));
-    // A tap on a person opens their card too.
+    await page.until(town(`!d.querySelector('#graph .edge.con') && getComputedStyle(d.querySelector('.town-main')).display === 'none'`), 'the rule is off again and the list is gone');
+    // A click in the middle of a person picks them, as on the town's own page; a click on the canvas lets go.
     const stan = await page.run(centre('Stan'));
     await page.run(fire('pointerdown', stan, '#graph [data-node="Stan"] circle.shape'));
     await page.run(fire('pointerup', stan, '#graph'));
-    await page.until(town(`d.getElementById('person-pop')?.open && !!d.querySelector('#person-pop .person[data-id="Stan"]')`), 'a tap on Stan opens his card');
-    await page.run(town(`d.getElementById('person-pop').close() || true`));
+    await page.until(town(`d.querySelector('#graph [data-node="Stan"]').classList.contains('sel')`), 'a click on Stan picks him');
+    assert.ok(await page.run(town(`!d.getElementById('person-pop')?.open`)), 'and opens no card');
+    await page.run(fire('pointerdown', [3, 3], '#graph'));
+    await page.until(town(`!d.querySelector('#graph .node.sel')`), 'a click on the canvas lets go of him');
+    // Dragged by the middle, a person moves and stays there; nothing is stated.
+    await page.run(fire('pointerdown', stan, '#graph [data-node="Stan"] circle.shape'));
+    await page.run(fire('pointermove', [stan[0] + 30, stan[1] + 40], '#graph'));
+    await page.run(fire('pointerup', [stan[0] + 30, stan[1] + 40], '#graph'));
+    const put = await page.run(centre('Stan'));
+    assert.ok(Math.abs(put[0] - stan[0] - 30) < 3 && Math.abs(put[1] - stan[1] - 40) < 3, `Stan is where he was put (${stan} to ${put})`);
+    assert.equal(await page.run(menu('true')), null, 'moving somebody opens no menu');
+    assert.deepEqual(await stated(), ['Marvin isFriendOf Stan']);
 
-    // The pencil on a person opens their card over the graph; a fact stated there is in the picture; Escape closes it.
+    // The pencil on a person, pointed at: their card opens beside them; a click outside it closes it, and so does Close.
+    await page.run(fire('pointerover', marvin, '#graph [data-edit-person="Kyle"]'));
+    await page.until(town(`d.getElementById('person-pop')?.open && !!d.querySelector('#person-pop .person[data-id="Kyle"]')`), 'pointing at the pencil opens Kyle\'s card');
+    assert.equal(await page.run(town(`getComputedStyle(d.getElementById('person-pop')).position`)), 'fixed', 'beside the graph, not a page-wide dialog');
+    await page.run(fire('pointerdown', [3, 3], 'body'));
+    assert.ok(await page.run(town(`!d.getElementById('person-pop').open`)), 'a click outside closes it');
+    await page.run(fire('pointerover', marvin, '#graph [data-edit-person="Kyle"]'));
+    await page.until(town(`d.getElementById('person-pop')?.open`), 'the card again');
+    await page.run(town(`d.querySelector('#person-pop .pop-close button').click() || true`));
+    assert.ok(await page.run(town(`!d.getElementById('person-pop').open`)), 'Close closes it');
     await page.run(fire('pointerdown', marvin, '#graph [data-edit-person="Kyle"]'));
     await page.until(town(`d.getElementById('person-pop')?.open && !!d.querySelector('#person-pop .person[data-id="Kyle"] form[data-add]')`), 'Kyle\'s card, with its State a fact form');
     await page.run(town(`(() => {
@@ -333,6 +347,43 @@ test('the graph beside a stop: from blank, a drag draws a link and a menu states
     await page.until(town(`!d.querySelector('#graph .edge[data-edge="Kyle|isFriendOf|Shelly"]') && d.querySelector('#graph [data-node="Kyle"]').classList.contains('waiting')`), 'the link is gone and Kyle waits again');
     assert.deepEqual(await stated(), ['Marvin isFriendOf Stan']);
     assert.equal(await page.run(town(`d.getElementById('message').classList.contains('bad') ? d.getElementById('message').textContent : ''`)), '', 'no error is shown in the graph');
+    await noError(page);
+  } finally { await page.close(); app.stop(); }
+});
+
+test('the two sides of a stop are resized by the bar between them, either can have the whole page, and the next stop keeps it', async () => {
+  const app = await startApp({ engine: 'typescript', port: PORT, env: env() });
+  const page = await openPage(`${BASE}/v2/?stop=graph`);
+  const widths = `(() => { const w = (id) => Math.round(document.getElementById(id).getBoundingClientRect().width); return [w('stop-left'), w('stop-right'), Math.round(document.querySelector('.stop-page').getBoundingClientRect().width)]; })()`;
+  const fire = (type, x) => page.run(`document.getElementById('splitter').dispatchEvent(new PointerEvent('${type}', { bubbles: true, clientX: ${x}, clientY: 300, pointerId: 1, button: 0 })) || true`);
+  try {
+    await page.size(1400, 800);
+    await page.until(`document.getElementById('splitter').title && document.querySelector('.max[data-max="left"]').title`, 'the bar between the sides and the two buttons, each saying what it does');
+    const [left, right, all] = await page.run(widths);
+    assert.ok(left > right && right > 200, `both sides are there (${left}, ${right})`);
+    // The bar dragged to 40% of the page.
+    await fire('pointerdown', left);
+    assert.equal(await page.run(`getComputedStyle(document.getElementById('stop-editor')).pointerEvents`), 'none', 'while it is dragged the frames do not take the pointer');
+    await fire('pointermove', Math.round(all * 0.4));
+    await fire('pointerup', Math.round(all * 0.4));
+    const [l2, r2] = await page.run(widths);
+    assert.ok(Math.abs(l2 - all * 0.4) < 12 && r2 > l2, `the left side is 40% of the page now (${l2} of ${all})`);
+    assert.equal(await page.run(`getComputedStyle(document.getElementById('stop-editor')).pointerEvents`), 'auto');
+    // Another stop, in the same browser: the same share.
+    await page.run(`location.href = '/v2/?stop=owl'`);
+    await page.until(`document.body.dataset.stop === 'owl' && document.getElementById('splitter').title`, 'the next stop');
+    assert.ok(Math.abs((await page.run(widths))[0] - l2) < 3, 'the next stop keeps where the bar was put');
+    // The town's graph given the whole page, and that is kept too; the same button gives both sides back.
+    await page.run(`document.querySelector('.max[data-max="right"]').click()`);
+    assert.deepEqual(await page.run(`[getComputedStyle(document.getElementById('stop-left')).display, document.querySelector('.max[data-max="right"]').getAttribute('aria-pressed')]`), ['none', 'true']);
+    assert.ok((await page.run(widths))[1] >= all - 2, 'the graph has the whole page');
+    await page.run(`location.href = '/v2/?stop=linkml'`);
+    await page.until(`document.body.dataset.stop === 'linkml' && document.getElementById('splitter').title`, 'a third stop');
+    assert.equal(await page.run(`getComputedStyle(document.getElementById('stop-left')).display`), 'none', 'still the graph alone');
+    await page.run(`document.querySelector('.max[data-max="right"]').click()`);
+    assert.ok(Math.abs((await page.run(widths))[0] - l2) < 3, 'both sides again, shared as before');
+    await page.run(`document.querySelector('.max[data-max="left"]').click()`);
+    assert.equal(await page.run(`getComputedStyle(document.getElementById('stop-right')).display`), 'none', 'the left side can have the whole page too');
     await noError(page);
   } finally { await page.close(); app.stop(); }
 });

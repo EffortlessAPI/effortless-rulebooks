@@ -971,8 +971,8 @@
       {"PageTextId": "setting-BigSchoolMoreThan", "Text": "A big school has more students than"},
       {"PageTextId": "settings-title", "Text": "The town's settings: values the rules read, never lines of code"},
       {"PageTextId": "link-instead", "Text": "{sentence}, instead of {old}"},
-      {"PageTextId": "bench-title", "Text": "Not linked to anyone yet: drag one onto somebody"},
-      {"PageTextId": "key-help-graph", "Text": "Drag from one person to another to link them. Click a link to change it or take it away. Point at someone and press the pencil to edit them and their facts."},
+      {"PageTextId": "bench-title", "Text": "Not linked to anyone yet: drag from the ring around one of them to somebody"},
+      {"PageTextId": "key-help-graph", "Text": "Drag a person to move them. Drag from the ring around a person to another to state a link between them. Click a link to change it or take it away. Click a person to pick them, and anywhere else to let go. Point at a person's pencil to edit them and their facts."},
       {"PageTextId": "node-edit", "Text": "Edit {name} and their facts"},
       {"PageTextId": "link-retarget", "Text": "{start} someone else:"},
       {"PageTextId": "tables-rows", "Text": "{count} rows"},
@@ -980,9 +980,7 @@
       {"PageTextId": "tables-filter", "Text": "Only the rows in use"},
       {"PageTextId": "tables-own", "Text": "The town"},
       {"PageTextId": "tables-other", "Text": "Behind the page"},
-      {"PageTextId": "pop-rules", "Text": "Rules on: {rules}"},
-      {"PageTextId": "pop-rules-none", "Text": "Rules: none on"},
-      {"PageTextId": "pop-follows", "Text": "What follows: {count}"},
+      {"PageTextId": "link-from", "Text": "Drag from this ring to somebody to link {name} to them"},
       {"PageTextId": "pop-help", "Text": "How to edit the graph"}
     ]
   },

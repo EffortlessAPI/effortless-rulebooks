@@ -10271,6 +10271,21 @@ talismans-south-park-ontology-explainer:stop-graph-label a talismans-south-park-
     talismans-south-park-ontology-explainer:pageTextId "stop-graph-label" ;
     talismans-south-park-ontology-explainer:text "The town's graph, always in view" .
 
+talismans-south-park-ontology-explainer:stop-maximize a talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "stop-maximize" ;
+    talismans-south-park-ontology-explainer:pageTextId "stop-maximize" ;
+    talismans-south-park-ontology-explainer:text "Give this side the whole page" .
+
+talismans-south-park-ontology-explainer:stop-restore a talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "stop-restore" ;
+    talismans-south-park-ontology-explainer:pageTextId "stop-restore" ;
+    talismans-south-park-ontology-explainer:text "Show both sides again" .
+
+talismans-south-park-ontology-explainer:stop-resize a talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "stop-resize" ;
+    talismans-south-park-ontology-explainer:pageTextId "stop-resize" ;
+    talismans-south-park-ontology-explainer:text "Drag to give one side more room; double-click to put it back" .
+
 talismans-south-park-ontology-explainer:stop-adds a talismans-south-park-ontology-explainer:PageTexts ;
     erb:key "stop-adds" ;
     talismans-south-park-ontology-explainer:pageTextId "stop-adds" ;

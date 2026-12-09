@@ -62493,6 +62493,21 @@
         "Name": "stop-graph-label"
       },
       {
+        "PageTextId": "stop-maximize",
+        "Text": "Give this side the whole page",
+        "Name": "stop-maximize"
+      },
+      {
+        "PageTextId": "stop-restore",
+        "Text": "Show both sides again",
+        "Name": "stop-restore"
+      },
+      {
+        "PageTextId": "stop-resize",
+        "Text": "Drag to give one side more room; double-click to put it back",
+        "Name": "stop-resize"
+      },
+      {
         "PageTextId": "stop-adds",
         "Text": "What you can add here: {adds}",
         "Name": "stop-adds"

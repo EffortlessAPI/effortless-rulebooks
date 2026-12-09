@@ -2068,6 +2068,9 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {"PageTextId": "app-open", "Text": "Open", "Name": "app-open"},
       {"PageTextId": "stop-page-title", "Text": "South Park: {stop}", "Name": "stop-page-title"},
       {"PageTextId": "stop-graph-label", "Text": "The town's graph, always in view", "Name": "stop-graph-label"},
+      {"PageTextId": "stop-maximize", "Text": "Give this side the whole page", "Name": "stop-maximize"},
+      {"PageTextId": "stop-restore", "Text": "Show both sides again", "Name": "stop-restore"},
+      {"PageTextId": "stop-resize", "Text": "Drag to give one side more room; double-click to put it back", "Name": "stop-resize"},
       {"PageTextId": "stop-adds", "Text": "What you can add here: {adds}", "Name": "stop-adds"},
       {"PageTextId": "stop-next", "Text": "Next: {stop}", "Name": "stop-next"},
       {"PageTextId": "stop-next-first", "Text": "Back to the {stop}", "Name": "stop-next-first"},
@@ -79470,4 +79473,4 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "ERBDiscountTiers": "ERB discount tier"
     }
   }
-}, stamp: "1b5b2042d296346f" };
+}, stamp: "8581dd87f74dd228" };

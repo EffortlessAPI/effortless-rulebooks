@@ -12,9 +12,21 @@
 
 body.stops { margin: 0; }
 body.stops:not(.stop-editor) { height: 100vh; display: grid; grid-template-rows: auto minmax(0, 1fr) auto; overflow: hidden; }
-.stop-page { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); min-height: 0; }
+.stop-page { display: grid; grid-template-columns: var(--left, 62%) 7px minmax(0, 1fr); min-height: 0; }
+/* The two sides: the bar between them is dragged to give one more room, and either can have the whole page. Where
+   it was put is kept from stop to stop. */
+.splitter { cursor: col-resize; background: var(--line); position: relative; touch-action: none; }
+.splitter::after { content: ""; position: absolute; left: 2px; top: calc(50% - 16px); width: 3px; height: 32px; border-radius: 2px; background: var(--quiet); opacity: 0.6; }
+.splitter:hover, .splitter:focus-visible, body.resizing .splitter { background: var(--fx-base); outline: none; }
+.splitter:hover::after, body.resizing .splitter::after { background: #fff; opacity: 1; }
+body.resizing { cursor: col-resize; user-select: none; }
+body.resizing iframe { pointer-events: none; }
+body[data-max="left"] .stop-page, body[data-max="right"] .stop-page { grid-template-columns: minmax(0, 1fr); }
+body[data-max="left"] #stop-right, body[data-max="right"] #stop-left, body[data-max] .splitter { display: none; }
+.stop-label .max { margin-left: auto; align-self: center; flex: none; padding: 2px 5px; line-height: 0; border: 1px solid var(--line); border-radius: 6px; background: var(--panel); color: var(--quiet); cursor: pointer; }
+.stop-label .max:hover, .stop-label .max[aria-pressed="true"] { border-color: var(--fx-base); color: var(--fx-base); }
+.stop-label .max svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
 .stop-pane { display: flex; flex-direction: column; min-width: 0; min-height: 0; }
-.stop-pane + .stop-pane { border-left: 1px solid var(--line); }
 .stop-label { margin: 0; padding: 6px 16px; display: flex; gap: 10px; align-items: baseline; border-bottom: 1px solid var(--line); background: var(--panel); font-size: 0.85rem; color: var(--quiet); }
 .stop-label b { font-family: var(--display); color: var(--ink); font-size: 0.95rem; white-space: nowrap; }
 .stop-pane iframe { flex: 1; width: 100%; min-height: 0; border: 0; background: var(--snow); }
@@ -26,7 +38,8 @@ body.stops:not(.stop-editor) { height: 100vh; display: grid; grid-template-rows:
 @media (max-width: 880px) {
   body.stops:not(.stop-editor) { height: auto; display: block; overflow: auto; }
   .stop-page { display: block; }
-  .stop-pane + .stop-pane { border-left: 0; border-top: 1px solid var(--line); }
+  .splitter { display: none; }
+  #stop-right { border-top: 1px solid var(--line); }
   .stop-pane iframe { height: 80vh; }
 }
 

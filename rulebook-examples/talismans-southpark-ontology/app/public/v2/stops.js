@@ -45,6 +45,46 @@
   $('next').href = `/v2/?stop=${encodeURIComponent(next.StopId)}`;
   $('next').textContent = T(next === stops[0] ? 'stop-next-first' : 'stop-next', { stop: next.Label });
 
+  // The two sides: how the page is shared between them, and whether one has all of it, kept in this browser so it
+  // is the same on the next stop. Drag the bar (or the arrow keys on it); double-click puts it back.
+  const SPLIT = 'southpark.stops.split';
+  let split = { left: null, max: '' };
+  try { split = { ...split, ...JSON.parse(localStorage.getItem(SPLIT) || '{}') }; } catch { /* a private window: not kept */ }
+  const page = document.querySelector('.stop-page'), bar = $('splitter');
+  const share = () => {
+    if (split.left) page.style.setProperty('--left', `${split.left}%`); else page.style.removeProperty('--left');
+    if (split.max) document.body.dataset.max = split.max; else delete document.body.dataset.max;
+    for (const b of document.querySelectorAll('.max')) {
+      const on = split.max === b.dataset.max;
+      b.setAttribute('aria-pressed', String(on));
+      b.title = T(on ? 'stop-restore' : 'stop-maximize');
+      b.setAttribute('aria-label', b.title);
+    }
+    try { localStorage.setItem(SPLIT, JSON.stringify(split)); } catch { /* not kept */ }
+  };
+  const put = (percent) => { split.left = Math.round(Math.max(20, Math.min(80, percent)) * 10) / 10; share(); };
+  bar.title = T('stop-resize');
+  bar.setAttribute('aria-label', bar.title);
+  bar.addEventListener('pointerdown', (e) => {
+    e.preventDefault();
+    try { bar.setPointerCapture(e.pointerId); } catch { /* capture is optional */ }
+    document.body.classList.add('resizing');
+  });
+  bar.addEventListener('pointermove', (e) => {
+    if (!document.body.classList.contains('resizing')) return;
+    const box = page.getBoundingClientRect();
+    put(((e.clientX - box.left) / box.width) * 100);
+  });
+  for (const type of ['pointerup', 'pointercancel']) bar.addEventListener(type, () => document.body.classList.remove('resizing'));
+  bar.addEventListener('dblclick', () => { split.left = null; share(); });
+  bar.addEventListener('keydown', (e) => {
+    if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+    const box = page.getBoundingClientRect();
+    put(($('stop-left').getBoundingClientRect().width / box.width) * 100 + (e.key === 'ArrowLeft' ? -3 : 3));
+  });
+  for (const b of document.querySelectorAll('.max')) b.addEventListener('click', () => { split.max = split.max === b.dataset.max ? '' : b.dataset.max; share(); });
+  share();
+
   // The stop's file goes out and comes back through the header's own controls for the stop's form (they are in
   // More): each button here presses one of them, and wears its words and its state (a job running).
   const FILES = { owl: ['owl-download', 'owl-import'], linkml: ['linkml-schema', 'linkml-data', 'linkml-import'], excel: ['export', 'import'] };

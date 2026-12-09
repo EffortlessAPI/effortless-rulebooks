@@ -4253,12 +4253,12 @@ south-park-ontology-in-sdlaf:link-instead a south-park-ontology-in-sdlaf:PageTex
 south-park-ontology-in-sdlaf:bench-title a south-park-ontology-in-sdlaf:PageTexts ;
     erb:key "bench-title" ;
     south-park-ontology-in-sdlaf:pageTextId "bench-title" ;
-    south-park-ontology-in-sdlaf:text "Not linked to anyone yet: drag one onto somebody" .
+    south-park-ontology-in-sdlaf:text "Not linked to anyone yet: drag from the ring around one of them to somebody" .
 
 south-park-ontology-in-sdlaf:key-help-graph a south-park-ontology-in-sdlaf:PageTexts ;
     erb:key "key-help-graph" ;
     south-park-ontology-in-sdlaf:pageTextId "key-help-graph" ;
-    south-park-ontology-in-sdlaf:text "Drag from one person to another to link them. Click a link to change it or take it away. Point at someone and press the pencil to edit them and their facts." .
+    south-park-ontology-in-sdlaf:text "Drag a person to move them. Drag from the ring around a person to another to state a link between them. Click a link to change it or take it away. Click a person to pick them, and anywhere else to let go. Point at a person's pencil to edit them and their facts." .
 
 south-park-ontology-in-sdlaf:node-edit a south-park-ontology-in-sdlaf:PageTexts ;
     erb:key "node-edit" ;
@@ -4295,20 +4295,10 @@ south-park-ontology-in-sdlaf:tables-other a south-park-ontology-in-sdlaf:PageTex
     south-park-ontology-in-sdlaf:pageTextId "tables-other" ;
     south-park-ontology-in-sdlaf:text "Behind the page" .
 
-south-park-ontology-in-sdlaf:pop-rules a south-park-ontology-in-sdlaf:PageTexts ;
-    erb:key "pop-rules" ;
-    south-park-ontology-in-sdlaf:pageTextId "pop-rules" ;
-    south-park-ontology-in-sdlaf:text "Rules on: {rules}" .
-
-south-park-ontology-in-sdlaf:pop-rules-none a south-park-ontology-in-sdlaf:PageTexts ;
-    erb:key "pop-rules-none" ;
-    south-park-ontology-in-sdlaf:pageTextId "pop-rules-none" ;
-    south-park-ontology-in-sdlaf:text "Rules: none on" .
-
-south-park-ontology-in-sdlaf:pop-follows a south-park-ontology-in-sdlaf:PageTexts ;
-    erb:key "pop-follows" ;
-    south-park-ontology-in-sdlaf:pageTextId "pop-follows" ;
-    south-park-ontology-in-sdlaf:text "What follows: {count}" .
+south-park-ontology-in-sdlaf:link-from a south-park-ontology-in-sdlaf:PageTexts ;
+    erb:key "link-from" ;
+    south-park-ontology-in-sdlaf:pageTextId "link-from" ;
+    south-park-ontology-in-sdlaf:text "Drag from this ring to somebody to link {name} to them" .
 
 south-park-ontology-in-sdlaf:pop-help a south-park-ontology-in-sdlaf:PageTexts ;
     erb:key "pop-help" ;

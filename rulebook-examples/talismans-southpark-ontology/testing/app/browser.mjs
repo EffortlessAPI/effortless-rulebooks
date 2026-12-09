@@ -73,6 +73,8 @@ export async function openPage(url, { timeoutMs = 20000 } = {}) {
       const { data } = await send('Page.captureScreenshot', { format: 'png' }, sessionId);
       fs.writeFileSync(file, Buffer.from(data, 'base64'));
     };
-    return { run, until, close, shot };
+    // The page as wide and as tall as a given window (a test of a layout says which).
+    const size = (width, height) => send('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: 1, mobile: false }, sessionId);
+    return { run, until, close, shot, size };
   } catch (e) { await close(); throw e; }
 }

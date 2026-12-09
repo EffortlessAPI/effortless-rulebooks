@@ -1630,10 +1630,10 @@ INSERT INTO page_texts (page_text_id, text)
 VALUES ('link-instead', '{sentence}, instead of {old}') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
-VALUES ('bench-title', 'Not linked to anyone yet: drag one onto somebody') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+VALUES ('bench-title', 'Not linked to anyone yet: drag from the ring around one of them to somebody') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
-VALUES ('key-help-graph', 'Drag from one person to another to link them. Click a link to change it or take it away. Point at someone and press the pencil to edit them and their facts.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+VALUES ('key-help-graph', 'Drag a person to move them. Drag from the ring around a person to another to state a link between them. Click a link to change it or take it away. Click a person to pick them, and anywhere else to let go. Point at a person''s pencil to edit them and their facts.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
 VALUES ('node-edit', 'Edit {name} and their facts') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
@@ -1657,13 +1657,7 @@ INSERT INTO page_texts (page_text_id, text)
 VALUES ('tables-other', 'Behind the page') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
-VALUES ('pop-rules', 'Rules on: {rules}') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
-
-INSERT INTO page_texts (page_text_id, text)
-VALUES ('pop-rules-none', 'Rules: none on') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
-
-INSERT INTO page_texts (page_text_id, text)
-VALUES ('pop-follows', 'What follows: {count}') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+VALUES ('link-from', 'Drag from this ring to somebody to link {name} to them') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
 VALUES ('pop-help', 'How to edit the graph') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
