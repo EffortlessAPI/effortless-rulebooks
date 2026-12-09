@@ -281,10 +281,21 @@
   function drawGraph() {
     const t = things();
     const rows = t.rows.slice().sort((a, b) => (a.SortOrder ?? 0) - (b.SortOrder ?? 0));
+    const people = rows.map((r) => String(r[t.key]));
+    const said = new Set(people);
+    const edges = F.facts.filter((f) => said.has(f.s) && said.has(f.o) && f.s !== f.o);
+    // Beside a stop, what somebody is (stated, or concluded by Domain and range or Subclass) is drawn as on her
+    // page: the class is a node of its own and "is a" a line to it, dashed while a rule concludes it.
+    const classLabel = new Map();
+    if (GRAPH) for (const row of rows.slice()) for (const k of classesOf(row)) {
+      if (k.state !== 'stated' && k.state !== 'concluded') continue;
+      const cid = `class:${k.c.ObjectClass}`;
+      if (!classLabel.has(cid)) { classLabel.set(cid, k.c.ObjectClass); rows.push({ [t.key]: cid, Label: k.c.ObjectClass, isClass: true }); }
+      edges.push({ id: `${row[t.key]}|${k.c.Property}|${k.c.ObjectClass}`, s: String(row[t.key]), o: cid, p: k.c, state: k.state, rules: k.rules, bad: false });
+    }
     const ids = rows.map((r) => String(r[t.key]));
     const here = new Set(ids);
     if (selected && !here.has(selected)) selected = null;
-    const edges = F.facts.filter((f) => here.has(f.s) && here.has(f.o) && f.s !== f.o);
     // Beside a stop, the picture holds whoever a link names; the others wait in a row under it, to be dragged in.
     const linked = new Set(edges.flatMap((e) => [e.s, e.o]));
     const waiting = GRAPH ? ids.filter((id) => !linked.has(id)) : [];
@@ -304,7 +315,7 @@
       const r = radius[id];
       pos[id] = [Math.max(r + 4, Math.min(W - r - 4, moved[id][0])), Math.max(r + 4, Math.min(H - r - 36, moved[id][1]))];
     }
-    G = { pos, radius, W, H };
+    G = { pos, radius, W, H, classes: new Set(classLabel.keys()) };
     const before = new Set(drawn);                 // what the last drawing showed: anything else fades in
     drawn.clear();
 
@@ -358,7 +369,7 @@
         }
         taken.push(best.box);
         const lx = best.x, ly = best.y;
-        const sentence = `${nameOf(e.s)} ${e.p.Wording} ${nameOf(e.o)}`;
+        const sentence = `${nameOf(e.s)} ${e.p.Wording} ${classLabel.get(e.o) ?? nameOf(e.o)}`;
         const why = e.state === 'stated' ? T('stated-tag') : T('concluded-by', { rule: ruleNames(e.rules) });
         const key = `${e.state} ${e.id}`;
         const cls = ['edge', e.state === 'concluded' ? 'con' : '', e.bad ? 'bad' : '', selected && e.s !== selected && e.o !== selected ? 'dim' : '', before.has(key) ? '' : 'fresh'].filter(Boolean).join(' ');
@@ -381,17 +392,18 @@
       ];
       // Beside a stop: the ring round an individual, where a link to somebody is drawn from (the middle moves them),
       // and the mark that opens their card (their name, what they are, their facts) over the graph.
-      const more = !GRAPH ? '' : `<circle class="ring" data-link-from="${esc(id)}" cx="${x}" cy="${y}" r="${r + 6}"><title>${esc(T('link-from', { name: row.Label }))}</title></circle><g class="node-edit" data-edit-person="${esc(id)}" role="button" aria-label="${esc(T('node-edit', { name: row.Label }))}"><title>${esc(T('node-edit', { name: row.Label }))}</title>` +
+      const more = !GRAPH || row.isClass ? '' : `<circle class="ring" data-link-from="${esc(id)}" cx="${x}" cy="${y}" r="${r + 6}"><title>${esc(T('link-from', { name: row.Label }))}</title></circle><g class="node-edit" data-edit-person="${esc(id)}" role="button" aria-label="${esc(T('node-edit', { name: row.Label }))}"><title>${esc(T('node-edit', { name: row.Label }))}</title>` +
         `<circle cx="${x + r * 0.74}" cy="${y - r * 0.74}" r="9"/><path d="M${x + r * 0.74 - 4} ${y - r * 0.74 + 4}l1-3.4 5.2-5.2 2.4 2.4-5.2 5.2z"/></g>`;
-      const cls = ['node', waiting.includes(id) ? 'waiting' : '', row.PortraitImage ? 'has-picture' : 'nopic', selected === id ? 'sel' : '', selected && !near.has(id) ? 'dim' : '', inClash.has(id) ? 'bad' : '', classes.some((c) => c.state === 'defined' && kind('defined').find((d) => d === c.c)?.CountField) ? 'defined' : '', before.has(`who ${id}`) ? '' : 'fresh'].filter(Boolean).join(' ');
+      const cls = ['node', row.isClass ? 'class-node' : '', waiting.includes(id) ? 'waiting' : '', row.PortraitImage ? 'has-picture' : 'nopic', selected === id ? 'sel' : '', selected && !near.has(id) ? 'dim' : '', inClash.has(id) ? 'bad' : '', classes.some((c) => c.state === 'defined' && kind('defined').find((d) => d === c.c)?.CountField) ? 'defined' : '', before.has(`who ${id}`) ? '' : 'fresh'].filter(Boolean).join(' ');
       drawn.add(`who ${id}`);
       const letter = `<text class="initial"${row.PortraitImage ? ' style="display:none"' : ''} x="${x}" y="${y + 7}" text-anchor="middle">${esc(initial(row))}</text>`;
       const face = !row.PortraitImage ? '' : `<circle class="picture-backdrop" cx="${x}" cy="${y}" r="${r}"/><g class="node-picture" clip-path="url(#face-${i})" aria-hidden="true">` +
         `<image href="${esc(row.PortraitImage)}" x="${x - r}" y="${y - r}" width="${r * 2}" height="${r * 2}" preserveAspectRatio="xMidYMin slice"/></g>`;
       const long = row.Label.split(' ').length > 2;
       const nameY = y + r + 15;
-      const kinds = classes.length ? `<text class="kind" x="${x}" y="${nameY + (long ? 27 : 13)}" text-anchor="middle">` +
-        classes.map((c, n) => `${n ? '<tspan> · </tspan>' : ''}<tspan class="${c.state}">${esc(c.state === 'defined' ? className(c.c) : c.c.ObjectClass)}</tspan>`).join('') + '</text>' : '';
+      const under = GRAPH ? classes.filter((c) => c.state === 'defined') : classes;   // beside a stop the other classes are nodes
+      const kinds = under.length ? `<text class="kind" x="${x}" y="${nameY + (long ? 27 : 13)}" text-anchor="middle">` +
+        under.map((c, n) => `${n ? '<tspan> · </tspan>' : ''}<tspan class="${c.state}">${esc(c.state === 'defined' ? className(c.c) : c.c.ObjectClass)}</tspan>`).join('') + '</text>' : '';
       out += `<g class="${cls}" data-node="${esc(id)}" data-rules="${esc(ruleIds(classes.flatMap((c) => c.rules)))}" tabindex="0" role="button" aria-pressed="${selected === id}" aria-label="${esc(row.Label)}">` +
         `<title>${esc([row.Label, ...known].join(' · '))}</title>${face}<circle class="shape" cx="${x}" cy="${y}" r="${r}"/>${letter}` +
         `<text x="${x}" y="${nameY}" text-anchor="middle">${long ? twoLines(row.Label, x) : esc(row.Label)}</text>${kinds}${more}</g>`;
@@ -431,6 +443,11 @@
     selected = selected === id ? null : id;
     drawGraph();
     markSelected();
+    // Beside a stop: the page on the other side finds whoever was picked (or lets go).
+    if (GRAPH && from === 'graph') {
+      const isClass = selected && G.classes.has(selected), name = isClass ? selected.slice('class:'.length) : selected;
+      parent.postMessage({ type: 'erb-select', id: name, label: selected && !isClass ? nameOf(selected) : name }, location.origin);
+    }
     if (!selected) return;
     const target = tab === 'people' ? document.querySelector(`.person[data-id="${CSS.escape(selected)}"]`) : document.querySelector('.linkrow.sel');
     const behavior = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
@@ -973,7 +990,7 @@
     for (const g of svg.querySelectorAll('.node.target')) g.classList.remove('target');
     if (!to) { if (line) line.remove(); return null; }
     if (!line) { line = document.createElementNS('http://www.w3.org/2000/svg', 'line'); line.id = 'rubber'; line.setAttribute('marker-end', 'url(#arrow-rubber)'); svg.appendChild(line); }
-    const onto = Object.keys(G.pos).find((other) => other !== drag.id && Math.hypot(G.pos[other][0] - to[0], G.pos[other][1] - to[1]) <= G.radius[other] + 10);
+    const onto = Object.keys(G.pos).find((other) => other !== drag.id && !G.classes.has(other) && Math.hypot(G.pos[other][0] - to[0], G.pos[other][1] - to[1]) <= G.radius[other] + 10);
     const end = onto ? edgePoint(G.pos[onto], G.radius[onto] + 3, G.pos[drag.id]) : to;
     const start = edgePoint(G.pos[drag.id], G.radius[drag.id], end);
     for (const [k, v] of Object.entries({ x1: start[0], y1: start[1], x2: end[0], y2: end[1] })) line.setAttribute(k, v);

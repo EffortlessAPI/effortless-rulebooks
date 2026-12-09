@@ -485,6 +485,11 @@ project build, restart; the published site then needs a stage publish (productio
   when the town page is framed, so tab 4 of the previous app is unchanged. Its words are 9 rows of the town's
   `PageTexts`. Not in it yet: a new person made from the graph, dragging from the ring only, SQL names on the
   Postgres stop.
+- 2026-12-09, Part B, live: third pass, same day (owner): a page that is no stop stays in the app it was opened
+  from (the versions page wore the previous app's header); a new fact in the ontology form has its graph chosen, its
+  id made from its three parts, and is listed and stated (`KEY_PARTS`, `NEW_ROW` in `candidates.mjs`); what somebody
+  is, is a node of the town's graph; whoever is picked there is found on the left side; all text on a stop is
+  coloured as code; what follows is a scrolling panel beside the graph, which never gives up its room.
 - 2026-12-09, Part B, live: **the town's graph beside a stop, second pass** (owner): the rule switches are always
   under the graph with no descriptions (hover says what a rule does); what follows is small labels down the right
   side; a person is moved by the middle and picked by a click, and a link is an arrow drawn from the ring round

@@ -162,6 +162,11 @@ test('OWL and SHACL: the Turtle is edited on the page and Apply the text takes i
   const type = (text) => inFrame('stop-editor', `(() => { const t = d.getElementById('owl-text'); t.value = ${text}; t.dispatchEvent(new Event('input', { bubbles: true })); return true; })()`);
   const message = inFrame('stop-editor', `d.getElementById('message').textContent`);
   try {
+    await page.until(inFrame('stop-editor', `d.getElementById('owl-text').value.includes('owl:Ontology') && !!d.querySelector('.code-sheet .j-key')`), 'the Turtle, coloured by what each piece is');
+    assert.ok(await page.run(inFrame('stop-editor', `(() => { const sheet = d.querySelector('.code-sheet'); return sheet.textContent === d.getElementById('owl-text').value && !!sheet.querySelector('.j-str') && !!sheet.querySelector('.c-iri') && getComputedStyle(d.getElementById('owl-text')).color === 'rgba(0, 0, 0, 0)'; })()`)), 'the sheet under the box says what the box says');
+    // Whoever the town's graph picks: the line of the text that is about them.
+    await page.run(`document.getElementById('stop-editor').contentWindow.postMessage({ type: 'erb-select', id: 'Stan', label: 'Stan' }, location.origin) || true`);
+    await page.until(inFrame('stop-editor', `/^\\S*:Stan a /.test(d.querySelector('.code-sheet .ln.found')?.textContent || '')`), 'the line that is about Stan is marked');
     await page.until(inFrame('stop-editor', `d.getElementById('owl-text').value.includes('owl:Ontology')`), 'the ontology as Turtle, in the text box');
     assert.ok(await page.run(inFrame('stop-editor', `d.getElementById('apply').disabled`)), 'nothing to apply before an edit');
     const before = (await app.api('GET', '/api/admin/changes')).unsavedTotal;
@@ -289,11 +294,15 @@ test('the graph beside a stop: from blank, an arrow drawn from a ring states a l
     assert.equal(await page.run(shown('.rulebox')), true, 'the rule switches are on the page');
     assert.ok(await page.run(town(`[...d.querySelectorAll('#rules label.row:has([data-rule])')].every((l) => l.title.length > 20)`)), 'each rule says what it does on hover');
     assert.equal(await page.run(shown('.town-main')), false, 'nothing follows yet, so there is no list');
-    assert.ok(await page.run(town(`d.querySelector('.rulebox').getBoundingClientRect().bottom <= innerHeight + 1 && d.documentElement.scrollHeight <= innerHeight + 1`)), 'the graph page fits its frame: the rules are in view without scrolling');
+    const room = await page.run(town(`(() => { const g = d.getElementById('graph').getBoundingClientRect(), r = d.querySelector('.rulebox').getBoundingClientRect(); return [Math.round(g.top), Math.round(g.height), Math.round(r.top - g.bottom)]; })()`));
+    assert.ok(room[0] < 140 && room[1] >= 280 && room[2] >= 0, `the graph is at the top with its room, however short the frame; the rules are under it (top, height, rules below: ${room})`);
     await page.run(town(`d.querySelector('#rules input[data-rule="SymmetricIsOn"]').click() || true`));
     await page.until(town(`!!d.querySelector('#graph .edge.con[data-edge="Stan|isFriendOf|Marvin"]')`), 'the graph draws what the rule concludes');
     await page.until(town(`getComputedStyle(d.querySelector('.town-main')).display !== 'none' && d.querySelectorAll('#inferences li[data-light]').length === 1`), 'What follows lists the conclusion beside the graph');
     assert.ok(await page.run(town(`(() => { const g = d.getElementById('graph').getBoundingClientRect(), f = d.querySelector('.town-main').getBoundingClientRect(); return f.left >= g.right - 1 && f.width < g.width; })()`)), 'down the right side of the graph, narrower than it');
+    const panel = await page.run(town(`(() => { const g = d.getElementById('graph').getBoundingClientRect(), f = d.querySelector('.town-main').getBoundingClientRect(), li = d.querySelector('#inferences li[data-light]'), c = getComputedStyle(li);
+      return [Math.round(f.top - g.top), Math.round(f.bottom - g.bottom), getComputedStyle(d.querySelector('.town-main')).overflowY, c.backgroundColor, parseFloat(c.fontSize) < 14, Number(getComputedStyle(li.querySelector('b')).fontWeight) >= 700]; })()`));
+    assert.deepEqual(panel, [0, 0, 'auto', 'rgba(0, 0, 0, 0)', true, true], 'a panel as tall as the graph that scrolls; each conclusion small plain text with its two ends in bold');
     await page.run(town(`d.querySelector('#rules input[data-rule="SymmetricIsOn"]').click() || true`));
     await page.until(town(`!d.querySelector('#graph .edge.con') && getComputedStyle(d.querySelector('.town-main')).display === 'none'`), 'the rule is off again and the list is gone');
     // A click in the middle of a person picks them, as on the town's own page; a click on the canvas lets go.
@@ -301,9 +310,11 @@ test('the graph beside a stop: from blank, an arrow drawn from a ring states a l
     await page.run(fire('pointerdown', stan, '#graph [data-node="Stan"] circle.shape'));
     await page.run(fire('pointerup', stan, '#graph'));
     await page.until(town(`d.querySelector('#graph [data-node="Stan"]').classList.contains('sel')`), 'a click on Stan picks him');
+    await page.until(inFrame('stop-editor', `!!d.querySelector('.erb-found') && d.querySelector('.erb-found').textContent.includes('Stan')`), 'and the page on the left finds Stan and marks him');
     assert.ok(await page.run(town(`!d.getElementById('person-pop')?.open`)), 'and opens no card');
     await page.run(fire('pointerdown', [3, 3], '#graph'));
     await page.until(town(`!d.querySelector('#graph .node.sel')`), 'a click on the canvas lets go of him');
+    await page.until(inFrame('stop-editor', `!d.querySelector('.erb-found')`), 'and the left side lets go too');
     // Dragged by the middle, a person moves and stays there; nothing is stated.
     await page.run(fire('pointerdown', stan, '#graph [data-node="Stan"] circle.shape'));
     await page.run(fire('pointermove', [stan[0] + 30, stan[1] + 40], '#graph'));
@@ -347,6 +358,13 @@ test('the graph beside a stop: from blank, an arrow drawn from a ring states a l
     await page.until(town(`!d.querySelector('#graph .edge[data-edge="Kyle|isFriendOf|Shelly"]') && d.querySelector('#graph [data-node="Kyle"]').classList.contains('waiting')`), 'the link is gone and Kyle waits again');
     assert.deepEqual(await stated(), ['Marvin isFriendOf Stan']);
     assert.equal(await page.run(town(`d.getElementById('message').classList.contains('bad') ? d.getElementById('message').textContent : ''`)), '', 'no error is shown in the graph');
+    // What somebody is, is a node of its own, as on her page: stated, or concluded by Domain and range (a dashed line).
+    assert.equal(await page.run(town(`d.querySelectorAll('#graph .node.class-node').length`)), 0, 'nobody is anything yet');
+    await app.api('POST', '/api/admin/tables/Statements/rows', { Graph: 'south-park', Subject: 'Stan', Property: 'attends', ObjectThing: 'SouthParkElementary', IsStated: true });
+    await page.until(town(`!!d.querySelector('#graph .edge[data-edge="Stan|attends|SouthParkElementary"]')`), 'Stan attends the school');
+    await page.run(town(`d.querySelector('#rules input[data-rule="DomainRangeIsOn"]').click() || true`));
+    await page.until(town(`!!d.querySelector('#graph .node.class-node[data-node="class:Student"]') && !!d.querySelector('#graph .edge.con[data-s="Stan"][data-o="class:Student"]')`), 'Student is a node, and Stan is one by a dashed line');
+    assert.ok(await page.run(town(`!d.querySelector('#graph .node.class-node .ring') && !d.querySelector('#graph .node.class-node [data-edit-person]')`)), 'a class has no ring and no pencil');
     await noError(page);
   } finally { await page.close(); app.stop(); }
 });

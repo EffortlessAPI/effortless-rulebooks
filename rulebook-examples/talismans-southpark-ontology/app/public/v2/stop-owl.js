@@ -6,6 +6,9 @@
   const $ = (id) => document.getElementById(id);
   let fromServer = '';                 // the Turtle as last read
   let tab = 'owl';
+  const owl = window.CodeView.edit($('owl-text'), 'turtle'), shacl = window.CodeView.read($('shacl-text'), 'turtle');
+  // Whoever the town's graph picked: the line of the text that is about them.
+  window.erbReveal = ({ id, label }) => (tab === 'owl' ? owl : shacl).reveal(id ? [id, label] : null);
   const edited = () => $('owl-text').value !== fromServer;
   const H = window.RulebookAdmin.header({
     el: $('app-header'), step: 0, form: 'ontology',
@@ -24,12 +27,12 @@
   function mark() {
     $('owl-text').classList.toggle('edited', edited());
     $('apply').disabled = $('undo').disabled = !edited();
-    const shown = tab === 'owl' ? $('owl-text').value : $('shacl-text').textContent;
+    const shown = tab === 'owl' ? $('owl-text').value : shacl.text();
     $('lines').textContent = shown ? H.T('stop-owl-lines', { count: lines(shown) }) : '';
   }
   async function load() {
-    if (!edited()) { fromServer = await read('/api/owl/ontology.ttl?view=1'); $('owl-text').value = fromServer; }
-    if (tab === 'shacl') $('shacl-text').textContent = await read('/api/sdlaf/shapes.ttl');
+    if (!edited()) { fromServer = await read('/api/owl/ontology.ttl?view=1'); owl.set(fromServer); }
+    if (tab === 'shacl') shacl.set(await read('/api/sdlaf/shapes.ttl'));
     mark();
   }
   const act = async (fn) => { try { await fn(); } catch (e) { console.error(e); H.say(e.message, true); } };
@@ -43,7 +46,7 @@
     await load();
   }));
   $('owl-text').addEventListener('input', mark);
-  $('undo').addEventListener('click', () => { $('owl-text').value = fromServer; mark(); });
+  $('undo').addEventListener('click', () => { owl.set(fromServer); mark(); });
   $('apply').addEventListener('click', () => act(async () => {
     const res = await fetch('/api/owl/import', { method: 'POST', headers: { 'content-type': 'text/turtle', 'X-ERB-Backend': H.engine() }, body: $('owl-text').value });
     const r = await res.json();

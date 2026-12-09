@@ -366,9 +366,15 @@ previous app. And, the same day: "the new app should be at a different route. Li
   the page beside it look at once (`erb-look`) and hands on the engine picked in the header (`erb-engine`). Never
   write a second copy of a page for a stop: frame the one there is, and put what differs in `framed.css`.
 - **The town's graph beside a stop is where the town is edited by hand** (`sdlaf.js`, `GRAPH`: `?frame=graph`;
-  owner, 2026-12-09). The page is as tall as its frame: the totals, the graph with the room, the rule switches always
-  under it (a name and a tick; what a rule says is its hover, the label's `title`), and what follows as small labels
-  down the right side, there only while something follows. A person dragged by the middle moves and stays; a click in
+  owner, 2026-12-09). The totals; under them the graph, which keeps its room and stays at the top (a frame too
+  short scrolls), with what follows as a narrow panel to its right that scrolls on its own (small plain text in the
+  conclusion's colour, its two ends in bold, the rule on hover; there only while something follows); then the rule
+  switches, always there (a name and a tick; what a rule says is its hover, the label's `title`). **Hover is how this
+  app says more without taking room**: a new explanation is a hover, not a paragraph. What somebody is (stated, or
+  concluded by Domain and range or Subclass) is a node of its own with an "is a" line, as on her page (`class:<Name>`
+  nodes; no ring, no pencil). Whoever is picked on the graph is found on the page beside it (`erb-select`, relayed
+  by the stop's page; `reveal` in `admin-shared.js` searches any page, and a page of text answers with its own
+  `window.erbReveal`). A person dragged by the middle moves and stays; a click in
   the middle picks them and a click on the canvas lets go, as on the town's own page; an arrow drawn from the RING
   round a person (`.ring`, `data-link-from`) is the link to be (`rubber`: edge to edge), and the menu it opens is a
   small menu with an x and a bin; the pencil on a person, pointed at, opens their card beside them (`popPerson`: the
@@ -393,6 +399,9 @@ previous app. And, the same day: "the new app should be at a different route. Li
   remembers the app and the stop for the browser tab (`southpark.at` in `sessionStorage`); with nothing remembered
   such a page is the line of stops, and under `/v1/` it is the previous app. Its Back goes to the stop, or the tab,
   it was opened from.
+- **Text on a stop is shown as code** (`v2/code.js`, `CodeView`: Turtle, YAML, JSON coloured by what each piece
+  is; `read` for a text that is read, `edit` for a textarea, which keeps its id and value over a coloured sheet).
+  A new text view uses it; never a bare `<pre>` or `<textarea>`.
 - **Stops made for the line** are `v2/stop-*.html` with their script: `stop-owl` (the ontology's Turtle edited on the
   page: Apply the text is `POST /api/owl/import`, the platform's one reader; the SHACL beside it is the town's and
   only read), `stop-linkml` (the stop's form as a LinkML schema and data, written by the server's `linkml-export`

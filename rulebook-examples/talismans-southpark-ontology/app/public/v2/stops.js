@@ -25,6 +25,8 @@
     reload: async () => tell({ type: 'erb-look' }),
   });
   window.addEventListener('message', (e) => {
+    // Whoever the graph picked: the page on the other side finds them.
+    if (e.origin === location.origin && e.data?.type === 'erb-select') return tell(e.data, e.source);
     if (e.origin !== location.origin || e.data?.type !== 'erb-changed') return;
     tell({ type: 'erb-look' }, e.source);
     H.look();

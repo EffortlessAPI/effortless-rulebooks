@@ -70,6 +70,26 @@ window.RulebookAdmin = (function () {
     }).join('');
   }
 
+  // Inside a stop: whoever the town's graph picked is found on this page, brought into view and marked ({ id, label };
+  // no id: the mark goes). A page that shows text has its own way (window.erbReveal); any other page is searched for
+  // the first thing that names them: a node of a graph, a card, a cell, a box holding that value.
+  function reveal({ id, label }) {
+    for (const el of document.querySelectorAll('.erb-found')) el.classList.remove('erb-found');
+    if (!id) return null;
+    const names = new Set([String(id), String(label ?? id)]);
+    const seen = (el) => el.getClientRects().length > 0 && !el.closest('#app-header, [hidden]');
+    const says = (el) => (el.matches('input, select, textarea') ? el.value : el.childElementCount ? null : el.textContent.trim());
+    const all = [...document.querySelectorAll('body *:not(script):not(style):not(option)')].filter(seen);
+    const found = all.find((el) => el.dataset && (el.dataset.node === String(id) || el.dataset.id === String(id)))
+      || all.find((el) => names.has(says(el)))
+      || all.find((el) => (says(el) || '').startsWith(`${id}|`));
+    if (!found) return null;
+    const whole = found.closest('g.node, tr, li, .person') || found;
+    whole.classList.add('erb-found');
+    whole.scrollIntoView({ block: 'center', inline: 'nearest', behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    return whole;
+  }
+
   // Each control says what kind it is (data-kind: page, newtab, download, upload); the
   // stylesheet draws the kind's mark and this gives it the kind's words on hover.
   function nameKinds(T, texts, root = document) {
@@ -708,6 +728,7 @@ window.RulebookAdmin = (function () {
     if (FRAME) window.addEventListener('message', (e) => {
       if (e.origin !== location.origin) return;
       if (e.data?.type === 'erb-look') look();
+      if (e.data?.type === 'erb-select') (window.erbReveal || reveal)(e.data);
       if (e.data?.type === 'erb-engine' && e.data.engine !== engineId) ready.then(() => choose(e.data.engine));
     });
 

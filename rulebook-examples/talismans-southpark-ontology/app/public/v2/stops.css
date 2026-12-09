@@ -47,12 +47,26 @@ body[data-max="left"] #stop-right, body[data-max="right"] #stop-left, body[data-
 .stop-text { padding: 10px 16px 16px; display: flex; flex-direction: column; gap: 10px; }
 .stop-tabs { margin: 0; display: flex; gap: 6px; align-items: center; }
 .stop-tabs .hint { margin: 0 0 0 auto; }
-.stop-text textarea, .stop-text pre.turtle { width: 100%; box-sizing: border-box; height: calc(100vh - 170px); min-height: 240px; margin: 0; padding: 12px; border: 1px solid var(--line); border-radius: 10px;
+.stop-text textarea, .stop-text pre.turtle, .stop-text pre.code { width: 100%; box-sizing: border-box; height: calc(100vh - 170px); min-height: 240px; margin: 0; padding: 12px; border: 1px solid var(--line); border-radius: 10px;
   background: var(--panel); color: var(--ink); font: 0.82rem/1.5 ui-monospace, "SF Mono", Menlo, monospace; white-space: pre; overflow: auto; resize: none; tab-size: 4; }
 .stop-text textarea.edited { border-color: var(--fx-base); box-shadow: inset 4px 0 0 var(--fx-base); }
+/* Text as code (v2/code.js): each piece in the colour of what it is. A text that is typed in is a see-through box
+   over a sheet that carries the colours, the two kept in step. */
+.code { --j-str: #1f6b4f; --j-num: #b4530f; --j-lit: #a8201a; --j-punct: var(--quiet); }
+@media (prefers-color-scheme: dark) { .code { --j-str: #8fd8b4; --j-num: #ffb27a; --j-lit: #ff9d96; } }
+.code .c-iri { color: var(--onto); }
+.code .c-note { color: var(--quiet); font-style: italic; }
+.code .j-key, .code .j-bool { font-weight: 500; }
+.code .ln.found { background: color-mix(in srgb, var(--fx-base) 22%, transparent); box-shadow: -12px 0 0 color-mix(in srgb, var(--fx-base) 22%, transparent), inset 3px 0 0 var(--fx-base); }
+.code-edit { position: relative; height: calc(100vh - 170px); min-height: 240px; }
+.stop-text .code-edit > pre.code-sheet, .stop-text .code-edit > textarea { position: absolute; inset: 0; height: 100%; min-height: 0; }
+.stop-text .code-edit > pre.code-sheet { overflow: hidden; pointer-events: none; }
+.stop-text .code-edit > textarea { background: transparent; color: transparent; caret-color: var(--ink); }
+.stop-text .code-edit > textarea::selection { background: color-mix(in srgb, var(--fx-base) 30%, transparent); color: transparent; }
 .stop-actions { margin: 0; display: flex; gap: 8px 12px; align-items: center; flex-wrap: wrap; }
 .stop-actions .hint { margin: 0; flex: 1; min-width: 200px; }
 .stop-two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; }
 .stop-two section { min-width: 0; display: flex; flex-direction: column; gap: 6px; }
 .stop-two .stop-tabs b { font-family: var(--display); }
 @media (max-width: 700px) { .stop-two { grid-template-columns: 1fr; } }
+.stop-text pre.code { position: relative; }

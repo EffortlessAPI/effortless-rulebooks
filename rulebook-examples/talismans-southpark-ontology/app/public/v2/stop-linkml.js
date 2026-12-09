@@ -13,6 +13,9 @@
   const [, , EXPORT, IMPORT] = window.RulebookAdmin.formJobs[stop.Form];
 
   let fromServer = '';                 // the data as last written
+  const schema = window.CodeView.read($('schema-text'), 'yaml'), data = window.CodeView.edit($('data-text'), 'json');
+  // Whoever the town's graph picked: the line of the data, and of the schema, that names them.
+  window.erbReveal = ({ id, label }) => { schema.reveal(id ? [id, label] : null, true); data.reveal(id ? [`"${id}"`, id, label] : null); };
   let writing = false;                 // the tool is writing the LinkML of the rows
   let taking = false;                  // the tool is taking the reader's data in
   const edited = () => $('data-text').value !== fromServer;
@@ -31,7 +34,7 @@
   function mark() {
     $('data-text').classList.toggle('edited', edited());
     $('apply').disabled = $('undo').disabled = !edited() || taking;
-    $('schema-lines').textContent = $('schema-text').textContent ? H.T('stop-owl-lines', { count: lines($('schema-text').textContent) }) : '';
+    $('schema-lines').textContent = schema.text() ? H.T('stop-owl-lines', { count: lines(schema.text()) }) : '';
     $('data-lines').textContent = $('data-text').value ? H.T('stop-owl-lines', { count: lines($('data-text').value) }) : '';
   }
   async function file(which) {
@@ -44,8 +47,8 @@
       control: 'refresh', text: 'refresh-text', label: 'stop-linkml-refresh', running: 'linkml-export-running',
       render(job) { writing = job.running; mark(); },
       async done() {
-        $('schema-text').textContent = await file('schema');
-        if (!edited()) { fromServer = await file('data'); $('data-text').value = fromServer; }
+        schema.set(await file('schema'));
+        if (!edited()) { fromServer = await file('data'); data.set(fromServer); }
         mark();
       },
       failed: (job) => job.error,
@@ -69,7 +72,7 @@
     await J.start(EXPORT);
   }
   $('data-text').addEventListener('input', mark);
-  $('undo').addEventListener('click', () => { $('data-text').value = fromServer; mark(); });
+  $('undo').addEventListener('click', () => { data.set(fromServer); mark(); });
   $('refresh').addEventListener('click', () => { writing = false; write(); });
   $('apply').addEventListener('click', () => J.start(`${IMPORT}?name=data.json`, new TextEncoder().encode($('data-text').value)));
 
