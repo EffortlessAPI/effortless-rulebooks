@@ -61,6 +61,33 @@ test('Add a row: open the new line, click into it, fill it in, add it', async ()
 
 // The rulebook file saved from outside while there are unsaved changes here: the page offers the
 // choice of which version to keep, and each button does what it says.
+// Owner, 2026-12-09: a fact added in the ontology form asked for its id and its graph, and then was nowhere to be seen.
+test('Add a row to Statements: the one graph is chosen, the id is made from the subject, the property and the object, and the fact is listed and stated', async () => {
+  const port = 43284;
+  const app = await startApp({ engine: 'typescript', port, env: { RULEBOOK_PATH: copyOfHub() } });
+  const page = await openPage(`http://127.0.0.1:${port}/admin.html`);
+  const cell = (f) => `document.querySelector('#new-row [data-new="${f}"]')`;
+  try {
+    await page.until(idle, 'the admin page, loaded');
+    await page.run(`document.querySelector('#tables [data-table="Statements"]').click()`);
+    await page.until(`document.getElementById('table-name').textContent === 'Statements' && !document.body.classList.contains('busy')`, 'the Statements table');
+    await page.run(`document.getElementById('add-row').click()`);
+    assert.equal(await page.run(`${cell('Graph')}.value`), 'south-park', 'the one graph there is, is chosen');
+    assert.deepEqual(await page.run(`[${cell('IsListed')}.checked, ${cell('IsStated')}.checked, ${cell('StatementId')}.readOnly, ${cell('StatementId')}.value]`), [true, true, true, ''], 'listed and stated to start with; the id is not typed');
+    await page.run(`(() => { for (const [f, v] of [['Subject', 'Kyle'], ['Property', 'isFriendOf'], ['ObjectThing', 'Shelly']]) { const el = ${cell("' + f + '")}; el.value = v; el.dispatchEvent(new Event('change', { bubbles: true })); } })()`);
+    assert.equal(await page.run(`${cell('StatementId')}.value`), 'Kyle|isFriendOf|Shelly', 'the id is made from the other three');
+    await page.run(`document.getElementById('new-row-add').click()`);
+    await page.until(`[...document.querySelectorAll('#grid tbody code')].some((c) => c.textContent === 'Kyle|isFriendOf|Shelly') || document.getElementById('message').classList.contains('bad')`, 'the added fact in the grid, as the grid opens (facts that hold)');
+    assert.equal(await page.run(`document.getElementById('message').classList.contains('bad') ? document.getElementById('message').textContent : ''`), '', 'no error is shown');
+    const fact = (await app.api('GET', '/api/page')).facts.find((f) => f.statement_id === 'Kyle|isFriendOf|Shelly');
+    assert.ok(fact && fact.is_in_effect, 'her page lists the fact, in effect');
+    // Sent with no id at all (another client of the API): the server makes the same one, and says what is missing.
+    const made = await app.api('POST', '/api/admin/tables/Statements/rows', { Graph: 'south-park', Subject: 'Kyle', Property: 'hasAge', ObjectValue: '9' });
+    assert.equal(made.row.StatementId, 'Kyle|hasAge|9');
+    await assert.rejects(app.api('POST', '/api/admin/tables/Statements/rows', { Graph: 'south-park', Subject: 'Shelly' }), /needs Subject, Property, ObjectThing or ObjectValue/);
+  } finally { await page.close(); app.stop(); }
+});
+
 test('A conflict: the page asks which version to keep, and keeps the one chosen', async () => {
   const port = 43294, hub = copyOfHub();
   const read = () => JSON.parse(fs.readFileSync(hub, 'utf8'));

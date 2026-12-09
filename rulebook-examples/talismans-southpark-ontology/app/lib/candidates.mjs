@@ -12,7 +12,20 @@
 // application is a row whether or not its premises hold, and the rulebook's
 // formulas say in which round it fires.
 
-const statementId = (s, p, o) => `${s}|${p}|${o}`;
+// A fact's key is what it says: its subject, its property and its object (a thing, or else a value). The admin's
+// new row shows the key made from those parts, and a row sent with no key is given it (keyFor).
+export const KEY_PARTS = { Statements: { parts: [['Subject'], ['Property'], ['ObjectThing', 'ObjectValue']], separator: '|' } };
+const statementId = (s, p, o) => [s, p, o].join(KEY_PARTS.Statements.separator);
+// How the admin's new row of a table starts: a fact typed in there is one somebody is stating, so it is listed and
+// stated unless its boxes are cleared (unlisted and switched off it is in no list, and looked as if it was not added).
+export const NEW_ROW = { Statements: { IsListed: true, IsStated: true } };
+// The key of a row of a table whose key is made from its parts; null when a part is still blank.
+export function keyFor(table, values) {
+  const made = KEY_PARTS[table];
+  if (!made) return null;
+  const said = made.parts.map((names) => names.map((n) => values[n]).find((v) => v != null && String(v) !== ''));
+  return said.some((v) => v === undefined) ? null : said.join(made.separator);
+}
 
 export function expectedCandidates(ws) {
   const things = ws.rows('Things');

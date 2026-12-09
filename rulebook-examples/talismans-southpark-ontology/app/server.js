@@ -14,7 +14,7 @@ import { fileURLToPath } from 'node:url';
 import { Workspace } from './lib/workspace.mjs';
 import { createEngines, display } from './lib/engines.mjs';
 import { createExplainer } from './lib/explainer.mjs';
-import { syncCandidates } from './lib/candidates.mjs';
+import { syncCandidates, KEY_PARTS, NEW_ROW, keyFor } from './lib/candidates.mjs';
 import { createConcepts } from './lib/concepts.mjs';
 import { createOwl } from './lib/owl.mjs';
 import { createSdlaf, outcome, patterns } from './lib/sdlaf.mjs';
@@ -174,7 +174,7 @@ app.get('/api/stops', route(async (req) => {
 app.get('/api/tools', route(async (req) => ({ tools: explainer.tools(String(req.query.form ?? '')) })));   // one form's tools panel
 
 // ------------------------------------------------------------------ admin: every table, every row
-const tableInfo = (t) => ({ name: t.name, description: t.description, key: t.key, rowCount: ws.rows(t.name).length,
+const tableInfo = (t) => ({ name: t.name, description: t.description, key: t.key, keyFrom: KEY_PARTS[t.name] || null, newRow: NEW_ROW[t.name] || {}, rowCount: ws.rows(t.name).length,
   fields: t.fields.map((f) => ({ name: f.name, type: f.type, datatype: f.datatype, stored: f.stored, relatedTo: f.relatedTo, formula: f.formula, description: f.description })) });
 
 // What the rows are against the version they are at and the rulebook's files: what differs from that
@@ -205,7 +205,7 @@ app.get('/api/admin/tables/:table', route(async (req) => {
 const adminWrite = (fn) => route((req) => write(async () => {
   const table = ws.table(req.params.table).name;
   const next = CANDIDATE_SOURCES.has(table) ? await explainer.nextNumbers(engineOf(req)) : null;
-  const result = (await fn(req, table)) || {};
+  const result = (await fn(req, table, next)) || {};
   const candidates = next ? syncCandidates(ws, next.candidate) : null;
   return { ...result, candidates: candidates && { added: candidates.added, removed: candidates.removed }, changes: ws.changes() };
 }));
@@ -216,7 +216,24 @@ app.post('/api/admin/tables/:table/bulk', adminWrite((req, table) => {
   return { rows: req.body.length };
 }));
 app.patch('/api/admin/tables/:table/rows/:key', adminWrite((req, table) => ({ row: ws.patch(table, req.params.key, req.body) })));
-app.post('/api/admin/tables/:table/rows', adminWrite((req, table) => ({ row: ws.insert(table, req.body) })));
+// A new row of a table whose key is made from its parts may come without it: the key is made here.
+// A fact (a row of Statements) that is to be stated is stated the way the Add fact form states one
+// (explainer.stateFact): every candidate fact has a row already, so "adding" one is listing it and switching it on.
+app.post('/api/admin/tables/:table/rows', adminWrite(async (req, table, next) => {
+  const key = ws.table(table).key, values = { ...req.body };
+  if (KEY_PARTS[table] && (values[key] == null || values[key] === '')) {
+    values[key] = keyFor(table, values);
+    if (values[key] === null) throw new Error(`A new row of ${table} needs ${KEY_PARTS[table].parts.map((names) => names.join(' or ')).join(', ')}: its ${key} is made from them`);
+  }
+  if (table === 'Statements' && values.IsStated === true) {
+    const property = ws.get('Properties', values.Property);
+    if (!property) throw new Error(`The rulebook has no property "${values.Property}"`);
+    const object = values.ObjectThing == null || values.ObjectThing === '' ? null : values.ObjectThing;
+    const { id } = explainer.stateFact(next || await explainer.nextNumbers(engineOf(req)), values.Subject, property, object, values.ObjectValue);
+    return { row: ws.get(table, id) };
+  }
+  return { row: ws.insert(table, values) };
+}));
 app.delete('/api/admin/tables/:table/rows/:key', adminWrite((req, table) => { ws.remove(table, req.params.key); }));
 
 // How things stand. The pages ask every few seconds, which is also when a file saved from outside is taken in.

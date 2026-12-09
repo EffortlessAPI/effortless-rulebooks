@@ -170,10 +170,24 @@
     if ($('new-row')) return;
     const cells = table.fields.filter((f) => f.stored || $('show-computed').checked).map((f) => {
       if (!f.stored) return '<td class="computed"></td>';
-      if (f.name === table.key) return `<td><input type="text" data-new="${esc(f.name)}" placeholder="${esc(f.name)}"></td>`;
+      // A key made from other fields (the server says which: keyFrom) is shown as it will be, not typed.
+      if (f.name === table.key) return `<td><input type="text" data-new="${esc(f.name)}" placeholder="${esc(f.name)}"${table.keyFrom ? ' readonly tabindex="-1"' : ''}></td>`;
       return `<td>${editor(table, f, {}, '').replace(/data-field=/g, 'data-new=')}</td>`;
     }).join('');
     $('grid').querySelector('tbody').insertAdjacentHTML('afterbegin', `<tr id="new-row"><td><button type="button" class="primary" id="new-row-add">${esc(T('admin-add-row'))}</button></td>${cells}</tr>`);
+    // How a new row of this table starts (the server says: newRow), then a link with one thing to choose is chosen
+    // (the one graph there is).
+    for (const [name, value] of Object.entries(table.newRow || {})) {
+      const input = $('new-row').querySelector(`[data-new="${CSS.escape(name)}"]`);
+      if (input && input.type === 'checkbox') input.checked = value === true; else if (input) input.value = value;
+    }
+    for (const select of $('new-row').querySelectorAll('select[data-new]')) if (select.options.length === 2) select.selectedIndex = 1;
+    if (table.keyFrom) {
+      const part = (names) => names.map((n) => $('new-row').querySelector(`[data-new="${CSS.escape(n)}"]`)?.value).find((v) => v);
+      const key = () => { const said = table.keyFrom.parts.map(part); $('new-row').querySelector(`[data-new="${CSS.escape(table.key)}"]`).value = said.every(Boolean) ? said.join(table.keyFrom.separator) : ''; };
+      $('new-row').addEventListener('input', key);
+      $('new-row').addEventListener('change', key);
+    }
     $('new-row-add').addEventListener('click', () => {
       const values = {};
       for (const input of $('new-row').querySelectorAll('[data-new]')) values[input.dataset.new] = input.type === 'checkbox' ? input.checked : input.value;
