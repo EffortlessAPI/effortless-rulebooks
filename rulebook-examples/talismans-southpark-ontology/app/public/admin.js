@@ -142,6 +142,18 @@
     }
   }
   const tableNow = () => tables.find((t) => t.name === current);
+  // Inside a stop: whoever the town's graph picked filters this table to them, by the first of its pick lists that
+  // offers them (a fact's subject; for a class, its object); a click on the graph's canvas takes the filter off. A
+  // table with no such pick list is searched for them instead, as any page is.
+  let pickedBy = null;
+  window.erbReveal = ({ id, label }) => {
+    const list = (field) => $('facets').querySelector(`select[data-facet="${CSS.escape(field)}"]`);
+    if (pickedBy) { facets[pickedBy] = ''; if (list(pickedBy)) list(pickedBy).value = ''; pickedBy = null; }
+    const offers = id ? [...$('facets').querySelectorAll('select[data-facet]')].find((s) => [...s.options].some((o) => o.value === String(id))) : null;
+    if (offers) { pickedBy = offers.dataset.facet; offers.value = String(id); facets[pickedBy] = String(id); }
+    renderGrid(tableNow());
+    RA.reveal(offers ? {} : { id, label });
+  };
 
   async function afterWrite(result) {
     if (result && result.candidates && (result.candidates.added || result.candidates.removed)) say(T('admin-candidates', result.candidates));

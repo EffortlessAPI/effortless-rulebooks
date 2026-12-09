@@ -85,6 +85,12 @@ test('Add a row to Statements: the one graph is chosen, the id is made from the 
     const made = await app.api('POST', '/api/admin/tables/Statements/rows', { Graph: 'south-park', Subject: 'Kyle', Property: 'hasAge', ObjectValue: '9' });
     assert.equal(made.row.StatementId, 'Kyle|hasAge|9');
     await assert.rejects(app.api('POST', '/api/admin/tables/Statements/rows', { Graph: 'south-park', Subject: 'Shelly' }), /needs Subject, Property, ObjectThing or ObjectValue/);
+    // A fact that has its row already, sent as a new row with its box cleared or not said: it is stated, as the next in the sequence.
+    const seq = async (id) => (await app.api('GET', '/api/admin/tables/Statements')).rows.find((r) => r.StatementId === id);
+    const before = await seq('Kyle|isFriendOf|Shelly');
+    const again = await app.api('POST', '/api/admin/tables/Statements/rows', { Graph: 'south-park', Subject: 'Shelly', Property: 'isFriendOf', ObjectThing: 'Marvin' });
+    assert.deepEqual([again.row.StatementId, again.row.IsStated, again.row.IsListed], ['Shelly|isFriendOf|Marvin', true, true], 'a candidate sent as a new row is stated, not refused');
+    assert.ok(again.row.ActivationSeq > before.ActivationSeq, 'after the fact stated before it');
   } finally { await page.close(); app.stop(); }
 });
 

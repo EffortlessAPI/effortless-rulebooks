@@ -431,6 +431,16 @@ test('a table editor inside a stop gives the rows the room: one line of tools, a
     await page.run(left(`d.querySelector('[data-switch="show-id"]').click() || true`));
     await page.run(left(`d.getElementById('add-row').click() || true`));
     assert.equal(await page.run(shown('#grid thead th')), true, 'and it shows while a row is being added');
+    // Whoever the town's graph picks filters the facts to them (their subject); the canvas takes the filter off.
+    await page.run(left(`d.querySelector('#new-row')?.remove() || true`));
+    const rowsNow = left(`d.querySelectorAll('#grid tbody tr').length`);
+    const all = await page.run(rowsNow);
+    await page.run(`document.getElementById('stop-editor').contentWindow.postMessage({ type: 'erb-select', id: 'Randy', label: 'Randy' }, location.origin) || true`);
+    await page.until(left(`d.querySelector('select[data-facet="Subject"]').value === 'Randy'`), 'the Subject filter is Randy');
+    const randys = await page.run(rowsNow);
+    assert.ok(randys > 0 && randys < all && await page.run(left(`[...d.querySelectorAll('#grid tbody tr select[data-field="Subject"]')].every((s) => s.value === 'Randy')`)), `only Randy's facts (${randys} of ${all})`);
+    await page.run(`document.getElementById('stop-editor').contentWindow.postMessage({ type: 'erb-select', id: null, label: null }, location.origin) || true`);
+    await page.until(left(`d.querySelector('select[data-facet="Subject"]').value === '' && d.querySelectorAll('#grid tbody tr').length === ${all}`), 'the canvas clicked: every fact again');
     // The list of tables is put away, and stays away on the next table editor.
     assert.equal(await page.run(shown('#tables')), true);
     await page.run(left(`d.querySelector('[data-switch="hide-nav"]').click() || true`));

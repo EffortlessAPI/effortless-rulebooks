@@ -225,7 +225,9 @@ app.post('/api/admin/tables/:table/rows', adminWrite(async (req, table, next) =>
     values[key] = keyFor(table, values);
     if (values[key] === null) throw new Error(`A new row of ${table} needs ${KEY_PARTS[table].parts.map((names) => names.join(' or ')).join(', ')}: its ${key} is made from them`);
   }
-  if (table === 'Statements' && values.IsStated === true) {
+  // A fact that has its row already (every candidate has one) is not refused as a second row: it is stated, as the
+  // next one in the sequence.
+  if (table === 'Statements' && (values.IsStated === true || ws.get(table, values[key]))) {
     const property = ws.get('Properties', values.Property);
     if (!property) throw new Error(`The rulebook has no property "${values.Property}"`);
     const object = values.ObjectThing == null || values.ObjectThing === '' ? null : values.ObjectThing;

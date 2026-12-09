@@ -784,5 +784,5 @@ window.RulebookAdmin = (function () {
     };
   }
 
-  return { rowOf, binCell, esc, isMeta, steps, line, header, formJobs: FORM_JOBS, showVersion, nameKinds, showConflict, toolList, compareEngines, changeLines, jobs };
+  return { rowOf, binCell, reveal, esc, isMeta, steps, line, header, formJobs: FORM_JOBS, showVersion, nameKinds, showConflict, toolList, compareEngines, changeLines, jobs };
 })();
