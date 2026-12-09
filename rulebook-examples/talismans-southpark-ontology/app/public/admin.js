@@ -3,6 +3,7 @@
 // chosen engine computes them. Save keeps the rows as the next version, in the app's database.
 (function () {
   const $ = (id) => document.getElementById(id);
+  const RA = window.RulebookAdmin;
   const { esc, nameKinds, isMeta } = window.RulebookAdmin;   // shared with the other pages (isMeta: the rulebook's bookkeeping tables)
   const MAX_ROWS = 200, MAX_OPTIONS = 80;
   let texts = {}, live = {}, tables = [], current = null, rows = [], explainerReady = false;
@@ -125,13 +126,13 @@
     const matching = needle ? own.filter((row) => fields.some((f) => String(row[f.name] ?? '').toLowerCase().includes(needle))) : own;
     const shown = matching.slice(0, MAX_ROWS);
     $('row-count').textContent = T('admin-rows', { shown: shown.length, total: rows.length });
-    const head = '<thead><tr><th></th>' + fields.map((f) =>
-      `<th class="${f.stored ? '' : 'computed'}" title="${esc(f.description)}${f.formula ? `\n${esc(f.formula)}` : ''}">${esc(f.name)}<small>${esc(f.stored ? f.datatype : f.type)}</small></th>`).join('') + '</tr></thead>';
+    const head = '<thead><tr>' + RA.rowOf('<th class="row-end"></th>', fields.map((f) =>
+      `<th class="${f.stored ? '' : 'computed'}" title="${esc(f.description)}${f.formula ? `\n${esc(f.formula)}` : ''}">${esc(f.name)}<small>${esc(f.stored ? f.datatype : f.type)}</small></th>`).join('')) + '</tr></thead>';
     const body = shown.map((row) => {
       const key = String(row[table.key]);
-      return `<tr><td><button type="button" class="x" data-delete="${esc(key)}">${esc(T('admin-delete-row'))}</button></td>` + fields.map((f) =>
+      return '<tr>' + RA.rowOf(RA.binCell(key, T('admin-delete-row')), fields.map((f) =>
         f.stored ? `<td>${editor(table, f, row, key)}</td>`
-                 : `<td class="computed"><span data-er-dag="${esc(table.name)}.${esc(f.name)}" data-er-row="${esc(key)}">${esc(row[f.name])}</span></td>`).join('') + '</tr>';
+                 : `<td class="computed"><span data-er-dag="${esc(table.name)}.${esc(f.name)}" data-er-row="${esc(key)}">${esc(row[f.name])}</span></td>`).join('')) + '</tr>';
     }).join('');
     $('grid').innerHTML = head + '<tbody>' + body + '</tbody>';
     if (showComputed && window.EffortlessExplainer) {
@@ -174,7 +175,7 @@
       if (f.name === table.key) return `<td><input type="text" data-new="${esc(f.name)}" placeholder="${esc(f.name)}"${table.keyFrom ? ' readonly tabindex="-1"' : ''}></td>`;
       return `<td>${editor(table, f, {}, '').replace(/data-field=/g, 'data-new=')}</td>`;
     }).join('');
-    $('grid').querySelector('tbody').insertAdjacentHTML('afterbegin', `<tr id="new-row"><td><button type="button" class="primary" id="new-row-add">${esc(T('admin-add-row'))}</button></td>${cells}</tr>`);
+    $('grid').querySelector('tbody').insertAdjacentHTML('afterbegin', `<tr id="new-row">${RA.rowOf(`<td class="row-end"><button type="button" class="primary" id="new-row-add">${esc(T('admin-add-row'))}</button></td>`, cells)}</tr>`);
     // How a new row of this table starts (the server says: newRow), then a link with one thing to choose is chosen
     // (the one graph there is).
     for (const [name, value] of Object.entries(table.newRow || {})) {

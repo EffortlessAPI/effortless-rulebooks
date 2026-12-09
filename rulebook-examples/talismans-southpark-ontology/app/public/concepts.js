@@ -7,6 +7,7 @@
 // edits and the server answers with the concept rulebook as it now reads.
 (function () {
   const $ = (id) => document.getElementById(id);
+  const RA = window.RulebookAdmin;
   const { esc, nameKinds } = window.RulebookAdmin;
   const MAX_ROWS = 300;
   const GROUPS = ['individuals', 'class', 'relationship', 'values', 'attributes', 'support', 'meta'];
@@ -205,13 +206,12 @@
     const shown = matching.slice(0, MAX_ROWS);
     $('row-count').textContent = T('admin-rows', { shown: shown.length, total: rows.length });
     $('add-row').hidden = fixedRows;
-    const head = '<thead><tr><th></th>' + fields.map((f) =>
-      `<th title="${esc(f.Description)}">${esc(f.name)}<small>${esc(f.type === 'relationship' ? `→ ${f.RelatedTo}` : f.datatype)}</small></th>`).join('') + '</tr></thead>';
+    const head = '<thead><tr>' + RA.rowOf('<th class="row-end"></th>', fields.map((f) =>
+      `<th title="${esc(f.Description)}">${esc(f.name)}<small>${esc(f.type === 'relationship' ? `→ ${f.RelatedTo}` : f.datatype)}</small></th>`).join('')) + '</tr></thead>';
     const body = shown.map((row) => {
       const key = String(row[t.key]);
-      const first = fixedRows || (name === '__meta__' && row.MetaKey === 'ontology-form') ? '<td></td>'
-        : `<td><button type="button" class="x" data-delete="${esc(key)}">${esc(T('admin-delete-row'))}</button></td>`;
-      return `<tr>${first}${fields.map((f) => `<td>${cell(name, f, row, key, false)}</td>`).join('')}</tr>`;
+      const first = fixedRows || (name === '__meta__' && row.MetaKey === 'ontology-form') ? '<td class="row-end"></td>' : RA.binCell(key, T('admin-delete-row'));
+      return `<tr>${RA.rowOf(first, fields.map((f) => `<td>${cell(name, f, row, key, false)}</td>`).join(''))}</tr>`;
     }).join('');
     $('grid').innerHTML = head + '<tbody>' + body + '</tbody>';
   }
@@ -272,7 +272,7 @@
     if ($('new-row')) return;
     const name = current, wanted = new Set(asked(name).map((f) => f.name));
     const cells = stored(name).map((f) => `<td>${wanted.has(f.name) ? cell(name, f, {}, '', true) : ''}</td>`).join('');
-    $('grid').querySelector('tbody').insertAdjacentHTML('afterbegin', `<tr id="new-row"><td><button type="button" class="primary" id="new-row-add">${esc(T('admin-add-row'))}</button></td>${cells}</tr>`);
+    $('grid').querySelector('tbody').insertAdjacentHTML('afterbegin', `<tr id="new-row">${RA.rowOf(`<td class="row-end"><button type="button" class="primary" id="new-row-add">${esc(T('admin-add-row'))}</button></td>`, cells)}</tr>`);
     $('new-row-add').addEventListener('click', () => {
       const values = {};
       for (const input of $('new-row').querySelectorAll('[data-new]')) values[input.dataset.new] = input.type === 'checkbox' ? input.checked : input.value;

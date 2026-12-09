@@ -124,3 +124,37 @@ html.framed-tables .gridwrap { overflow: auto; max-height: calc(100vh - 120px); 
 /* What the town's graph has picked, found on the page beside it. */
 .erb-found { outline: 3px solid var(--fx-base, #5746d8); outline-offset: 2px; border-radius: 4px; }
 svg .erb-found .shape { stroke: var(--fx-base, #5746d8); stroke-width: 4; }
+
+/* ---- ?frame=editor: an editor of tables (the ontology form, the concept form) inside a stop ----
+   The rows have the room. The page's opening paragraph and the table's description are not drawn (the stop says what
+   the page is; a table's description is on its name's hover); the name, the filters and Add a row are one line; the
+   list of tables is narrow and can be put away; the key column and the card of what the table is show when asked. */
+html.framed-editor body.admin .wrap { max-width: none; padding: 8px 10px 16px; }
+html.framed-editor .page-intro, html.framed-editor #table-description { display: none; }
+html.framed-editor .admin-grid { grid-template-columns: 168px minmax(0, 1fr); gap: 10px; align-items: start; }
+html.framed-editor.hide-nav .admin-grid { grid-template-columns: minmax(0, 1fr); }
+html.framed-editor.hide-nav #tables { display: none; }
+html.framed-editor .table-list { padding: 6px; gap: 1px; font-size: 0.84rem; position: sticky; top: 6px; max-height: calc(100vh - 12px); overflow: auto; }
+html.framed-editor .table-list button { padding: 3px 8px; font-size: 0.84rem; border-radius: 7px; }
+html.framed-editor .table-list .group-title { margin: 8px 0 1px; padding: 0 8px; font-size: 0.66rem; }
+html.framed-editor .table-card { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; padding: 8px 10px; }
+html.framed-editor .table-card[hidden] { display: none; }
+html.framed-editor .table-card > .scroll { flex: 1 1 100%; min-width: 0; }
+html.framed-editor #table-name { margin: 0; font-size: 1.02rem; cursor: help; }
+html.framed-editor .table-tools { flex: 1; margin: 0; gap: 6px; font-size: 0.84rem; }
+html.framed-editor .table-tools #filter { width: 150px; padding: 4px 8px; font-size: 0.84rem; }
+html.framed-editor .table-tools .facets { display: contents; }
+html.framed-editor .table-tools select { width: auto; max-width: 140px; padding: 4px 6px; font-size: 0.84rem; }
+html.framed-editor .table-tools #add-row { padding: 4px 10px; font-size: 0.84rem; }
+.editor-switches { display: inline-flex; gap: 3px; }
+.editor-switches button { min-width: 28px; padding: 3px 6px; font-size: 0.86rem; line-height: 1.2; border-color: var(--line); color: var(--quiet); }
+.editor-switches button[aria-pressed="true"] { border-color: var(--fx); background: var(--fx-soft); color: var(--fx); }
+html.framed-editor #about { display: none; padding: 10px 12px; }
+html.framed-editor.show-about #about, html.framed-editor .concept-main:has(.table-card[hidden]) #about { display: block; }
+/* The key column: shown when asked, and while a row is being added (a new row may need its key typed). */
+html.framed-editor:not(.show-id) #grid:not(:has(#new-row)) :is(th, td):first-child { display: none; }
+html.framed-editor #grid th, html.framed-editor #grid td { padding: 3px 6px; }
+#grid .row-end { width: 1%; white-space: nowrap; text-align: right; }
+#grid button.bin { padding: 3px 5px; line-height: 0; border-color: transparent; background: transparent; color: var(--quiet); }
+#grid button.bin:hover { color: var(--alarm); border-color: var(--alarm); }
+#grid button.bin svg { fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }

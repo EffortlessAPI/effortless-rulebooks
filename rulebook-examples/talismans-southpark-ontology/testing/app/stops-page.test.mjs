@@ -397,6 +397,48 @@ test('a page that is no stop and no tab (the versions, a file) stays in the app 
   } finally { await page.close(); app.stop(); }
 });
 
+// Owner, 2026-12-09: the table editors inside a stop spent inches on paragraphs and a wide list before the rows.
+test('a table editor inside a stop gives the rows the room: one line of tools, a bin at the end of each row, the key column and the list of tables shown or put away, and kept', async () => {
+  const app = await startApp({ engine: 'typescript', port: PORT, env: env() });
+  const page = await openPage(`${BASE}/v2/?stop=ontology`);
+  const left = (expression) => inFrame('stop-editor', expression);
+  const shown = (q) => left(`!!d.querySelector('${q}') && getComputedStyle(d.querySelector('${q}')).display !== 'none'`);
+  try {
+    await page.size(1400, 800);
+    await page.until(left(`!!d.querySelector('#grid tbody tr') && !!d.querySelector('.editor-switches') && !!d.getElementById('table-name').title`), 'the ontology form, in the stop, with its switches');
+    assert.deepEqual(await page.run(left(`[getComputedStyle(d.querySelector('.page-intro')).display, getComputedStyle(d.getElementById('table-description')).display, d.getElementById('table-name').title === d.getElementById('table-description').textContent]`)), ['none', 'none', true], 'no paragraphs over the rows: what the table is, is on its name\'s hover');
+    assert.ok(await page.run(left(`d.querySelector('#grid tbody tr').getBoundingClientRect().top < 200`)), 'the first row is near the top of the page');
+    // The bin ends the row and says what it does; the key column is put away until asked for.
+    assert.ok(await page.run(left(`(() => { const row = d.querySelector('#grid tbody tr'), bin = row.querySelector('button.bin[data-delete]'); return row.lastElementChild.contains(bin) && !!bin.querySelector('svg') && bin.title.length > 3; })()`)), 'a bin at the end of each row');
+    const key = await page.run(left(`d.querySelector('#grid thead th').firstChild.textContent`));
+    assert.equal(await page.run(shown('#grid thead th')), false, `the key column (${key}) is not shown`);
+    assert.equal(await page.run(left(`d.querySelector('[data-switch="show-id"]').title`)), key, 'its switch is named by the key field');
+    await page.run(left(`d.querySelector('[data-switch="show-id"]').click() || true`));
+    assert.equal(await page.run(shown('#grid thead th')), true, 'asked for, it shows');
+    await page.run(left(`d.querySelector('[data-switch="show-id"]').click() || true`));
+    await page.run(left(`d.getElementById('add-row').click() || true`));
+    assert.equal(await page.run(shown('#grid thead th')), true, 'and it shows while a row is being added');
+    // The list of tables is put away, and stays away on the next table editor.
+    assert.equal(await page.run(shown('#tables')), true);
+    await page.run(left(`d.querySelector('[data-switch="hide-nav"]').click() || true`));
+    assert.equal(await page.run(shown('#tables')), false, 'the list of tables is put away');
+    await page.run(`location.href = '/v2/?stop=concepts'`);
+    await page.until(`document.body.dataset.stop === 'concepts'`, 'the concept form\'s stop');
+    await page.until(left(`!!d.querySelector('#grid tbody tr') && !!d.querySelector('.editor-switches')`), 'the concept form, in the stop');
+    assert.equal(await page.run(shown('#tables')), false, 'still put away');
+    assert.equal(await page.run(shown('#about')), false, 'what the table is (its card) is closed until asked for');
+    await page.run(left(`d.querySelector('[data-switch="show-about"]').click() || true`));
+    assert.equal(await page.run(shown('#about')), true);
+    // The page on its own (the previous app's tab) is as it was: words, and Delete leading the row.
+    const tab = await openPage(`${BASE}/admin.html`);
+    try {
+      await tab.until(`!!document.querySelector('#grid tbody tr')`, 'the ontology form as a tab');
+      assert.ok(await tab.run(`!document.querySelector('.editor-switches') && document.querySelector('#grid tbody tr').firstElementChild.querySelector('[data-delete]').textContent.length > 3`));
+    } finally { await tab.close(); }
+    await noError(page);
+  } finally { await page.close(); app.stop(); }
+});
+
 test('the two sides of a stop are resized by the bar between them, either can have the whole page, and the next stop keeps it', async () => {
   const app = await startApp({ engine: 'typescript', port: PORT, env: env() });
   const page = await openPage(`${BASE}/v2/?stop=graph`);

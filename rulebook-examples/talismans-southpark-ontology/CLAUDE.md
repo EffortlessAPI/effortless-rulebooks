@@ -399,6 +399,13 @@ previous app. And, the same day: "the new app should be at a different route. Li
   remembers the app and the stop for the browser tab (`southpark.at` in `sessionStorage`); with nothing remembered
   such a page is the line of stops, and under `/v1/` it is the previous app. Its Back goes to the stop, or the tab,
   it was opened from.
+- **A table editor inside a stop gives the rows the room** (owner, 2026-12-09; `?frame=editor` on the ontology
+  form and the concept form: `compactEditor`, `rowOf` and `binCell` in `admin-shared.js`, the last section of
+  `v2/framed.css`). No paragraph over the rows (a table's description is its name's hover); the name, the filters and
+  Add a row are one line; a bin ends each row; three switches lead the tools, kept in the browser
+  (`southpark.editor`): the list of tables, the card of what the table is, the key column (which also shows while a
+  row is added). Each switch is named by what it switches (the list's and the card's own labels, the key field's
+  name), so they need no words of their own. The same pages as tabs of the previous app are as they were.
 - **Text on a stop is shown as code** (`v2/code.js`, `CodeView`: Turtle, YAML, JSON coloured by what each piece
   is; `read` for a text that is read, `edit` for a textarea, which keeps its id and value over a coloured sheet).
   A new text view uses it; never a bare `<pre>` or `<textarea>`.

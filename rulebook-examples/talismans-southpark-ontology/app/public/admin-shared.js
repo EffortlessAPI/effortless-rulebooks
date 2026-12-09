@@ -17,6 +17,45 @@ window.RulebookAdmin = (function () {
     document.documentElement.classList.add('framed', `framed-${FRAME}`);
     document.head.insertAdjacentHTML('beforeend', '<link rel="stylesheet" href="/v2/framed.css"><base target="_top">');
   }
+  // A grid inside a stop: what is done to a row (take it away; Add, on the new line) is at the END of the row, and
+  // taking away is a bin. Anywhere else it leads the row, in words. lead: the cell's html; cells: the row's others.
+  const rowOf = (lead, cells) => (FRAME ? cells + lead : lead + cells);
+  const binCell = (key, words) => (FRAME
+    ? `<td class="row-end"><button type="button" class="x bin" data-delete="${esc(key)}" title="${esc(words)}" aria-label="${esc(words)}"><svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path d="M3 4.5h10M6.5 4.5V3h3v1.5M4.5 4.5l.6 8.5h5.8l.6-8.5M6.8 7v4M9.2 7v4"/></svg></button></td>`
+    : `<td><button type="button" class="x" data-delete="${esc(key)}">${esc(words)}</button></td>`);
+  // An editor of tables inside a stop (the ontology form, the concept form) keeps its room for the rows: three small
+  // switches lead its toolbar, kept in this browser. The list of tables beside the grid can be put away; what the
+  // table is (the concept form's card) opens when asked; the key column shows when asked (and while a row is added).
+  // Each switch is named by what it switches: the list's own label, the card's, and the key field's name.
+  function compactEditor() {
+    const tools = document.querySelector('.table-tools'), list = document.getElementById('tables'), about = document.getElementById('about');
+    if (FRAME !== 'editor' || !tools || !list) return;
+    const KEPT = 'southpark.editor';
+    let kept = {};
+    try { kept = JSON.parse(localStorage.getItem(KEPT) || '{}'); } catch { /* a private window: not kept */ }
+    const box = document.createElement('span'), shows = [];
+    box.className = 'editor-switches';
+    const add = (cls, glyph, name, on) => {
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'small'; b.textContent = glyph; b.dataset.switch = cls;
+      const show = () => { document.documentElement.classList.toggle(cls, !!kept[cls]); b.setAttribute('aria-pressed', String(on ? !kept[cls] : !!kept[cls])); b.title = name(); b.setAttribute('aria-label', b.title); };
+      b.addEventListener('click', () => { kept[cls] = !kept[cls]; try { localStorage.setItem(KEPT, JSON.stringify(kept)); } catch { /* not kept */ } show(); });
+      shows.push(show);
+      show();
+      box.append(b);
+    };
+    add('hide-nav', '\u2630', () => list.getAttribute('aria-label') || '', true);
+    if (about) add('show-about', '\u24D8', () => about.getAttribute('aria-label') || '');
+    add('show-id', '#', () => document.querySelector('#grid thead th:not(.row-end)')?.firstChild?.textContent || '');
+    tools.prepend(box);
+    // The key field's name comes with the grid: the switches are named again whenever it is drawn.
+    const grid = document.getElementById('grid');
+    if (grid) new MutationObserver(() => shows.forEach((show) => show())).observe(grid, { childList: true });
+    // What the table is, in words: on its name's hover, not a paragraph over the grid.
+    const name = document.getElementById('table-name'), said = document.getElementById('table-description');
+    if (name && said) new MutationObserver(() => { name.title = said.textContent; }).observe(said, { childList: true, characterData: true, subtree: true });
+  }
+  compactEditor();
   const esc = (t) => String(t ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const fillIn = (text, values) => (values ? text.replace(/\{(\w+)\}/g, (_, k) => values[k]) : text);
   // The ERB* tables and __meta__ are the rulebook's bookkeeping, not the town: every list of tables keeps them apart.
@@ -741,5 +780,5 @@ window.RulebookAdmin = (function () {
     };
   }
 
-  return { esc, isMeta, steps, line, header, formJobs: FORM_JOBS, showVersion, nameKinds, showConflict, toolList, compareEngines, changeLines, jobs };
+  return { rowOf, binCell, esc, isMeta, steps, line, header, formJobs: FORM_JOBS, showVersion, nameKinds, showConflict, toolList, compareEngines, changeLines, jobs };
 })();
