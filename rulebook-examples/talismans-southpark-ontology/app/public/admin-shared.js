@@ -356,6 +356,10 @@ window.RulebookAdmin = (function () {
         </div>
         <div class="hdr-actions">
           ${step > 1 ? '<button type="button" id="peek" class="peek-button" aria-pressed="false" aria-controls="peek-panel"><span class="peek-icon" aria-hidden="true"></span><span class="long" data-h="peek-button"></span></button>' : ''}
+          <span class="undoredo">
+            <button type="button" id="undo" class="small icon" disabled><svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path d="M6 3L2.5 6.5 6 10M3 6.5h6.5a3.5 3.5 0 0 1 0 7H7"/></svg></button>
+            <button type="button" id="redo" class="small icon" disabled><svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path d="M10 3l3.5 3.5L10 10M13 6.5H6.5a3.5 3.5 0 0 0 0 7H9"/></svg></button>
+          </span>
           <span id="unsaved" class="savegroup">
             <a class="version" id="version" href="${withFrom('/versions.html')}" data-kind="page"></a>
             <button type="button" class="primary" id="save"></button>
@@ -365,7 +369,6 @@ window.RulebookAdmin = (function () {
                 <p id="nothing-unsaved" class="hint" data-h="bar-nothing-unsaved"></p>
                 <ul id="change-list"></ul>
                 <p id="model-rows" class="hint"></p>
-                <label class="pop-field"><span data-h="versions-name-label"></span><input type="text" id="version-name" autocomplete="off"></label>
                 <div class="pop-actions"><button type="button" class="danger" id="discard" data-h="admin-discard"></button>
                   <a href="${withFrom('/versions.html')}" data-kind="page" data-h="bar-versions-link"></a></div>
               </div>
@@ -513,6 +516,7 @@ window.RulebookAdmin = (function () {
       writeSeen(seen);
       if (app === 'v2') line($('steps'), texts, stops, stop);
       else steps($('steps'), texts, step, related, new Set(ALL_TABS.filter((n) => seen[n] !== now)));
+      if (!before || before !== now) loadEdits();
       if (before && before !== now) peekRedraw();
       // Inside a stop, the stop's page hears that the rows moved on, and has the pages beside this one look at once.
       if (before && before !== now && FRAME) parent.postMessage({ type: 'erb-changed' }, location.origin);
@@ -570,17 +574,51 @@ window.RulebookAdmin = (function () {
         say(r.message);
       }));
     }
-    $('save').addEventListener('click', () => act(async () => {
-      saving = true; show(state);
-      try {
-        const r = await api('POST', '/api/admin/save', { name: $('version-name').value });
-        $('version-name').value = '';
-        $('changes').open = false;
-        saving = false;
-        await again();
-        say(r.message + (r.model?.error ? ` ${r.model.error}` : ''));
-      } finally { saving = false; if (state) show(state); }
-    }));
+    // Save: what is typed into a text of this page that is not taken in yet is taken in first (the stop's Apply, which
+    // is what Save means for a text); then the Versions page, where this version is named and kept as the next one.
+    // Ctrl or Command S is the same. The page you were on is where you come back to.
+    const pages = () => [window, ...[...document.querySelectorAll('iframe')].map((f) => { try { return f.contentWindow; } catch { return null; } })].filter(Boolean);
+    const saveText = () => pages().some((w) => { try { return typeof w.erbSave === 'function' && w.erbSave() === true; } catch { return false; } });
+    function goSave() {
+      if (saveText()) return;
+      if (!state?.unsavedTotal) return say(T('admin-nothing-to-save'));
+      const here = window.top.location;
+      if (here.pathname === '/versions.html') { window.top.document.getElementById('version-name')?.focus(); return; }
+      window.top.location.href = `${withFrom('/versions.html')}${withFrom('/versions.html').includes('?') ? '&' : '?'}save=1&return=${encodeURIComponent(here.pathname + here.search)}`;
+    }
+    $('save').addEventListener('click', goSave);
+    // Undo and Redo: the change last made is taken back, or done again, as one (the server's RulebookEdits record).
+    let edits = { undo: null, redo: null };
+    const editWords = (d) => {
+      if (!d) return '';
+      const what = d.shown.map((e) => T(`edit-${e.op}`, { key: e.key, table: e.table, fields: e.fields.join(', ') })).join('; ');
+      return !what ? T('edit-derived', { count: d.total }) : d.more ? T('edit-more', { what, count: d.more }) : what;
+    };
+    async function loadEdits() {
+      try { edits = await api('GET', '/api/edits'); } catch (e) { console.error(e); return; }
+      for (const way of ['undo', 'redo']) {
+        const b = $(way), d = edits[way];
+        b.disabled = !d || saving;
+        b.title = d ? T(`${way}-hint`, { what: editWords(d) }) : T(`${way}-none`);
+        b.setAttribute('aria-label', b.title);
+      }
+    }
+    const stepEdit = (way) => act(async () => {
+      if (!edits[way]) return;
+      const r = await api('POST', `/api/edits/${way}`);
+      await again();
+      say(T(`${way}-done`, { what: editWords(r.what) }));
+    });
+    $('undo').addEventListener('click', () => stepEdit('undo'));
+    $('redo').addEventListener('click', () => stepEdit('redo'));
+    document.addEventListener('keydown', (e) => {
+      if (!(e.metaKey || e.ctrlKey) || e.altKey) return;
+      const key = e.key.toLowerCase();
+      if (key === 's') { e.preventDefault(); goSave(); return; }
+      // A text being typed in keeps its own undo.
+      const t = e.target, typed = t.isContentEditable || t.tagName === 'TEXTAREA' || t.tagName === 'SELECT' || (t.tagName === 'INPUT' && !['checkbox', 'radio', 'button', 'submit'].includes(t.type));
+      if ((key === 'z' || key === 'y') && !typed) { e.preventDefault(); stepEdit(key === 'y' || e.shiftKey ? 'redo' : 'undo'); }
+    });
     // Start blank: the rulebook's own "blank" button (a Scenarios row: every fact off, every rule off). Nothing is
     // removed and nothing is saved, so version 1 is one Discard away.
     $('blank').addEventListener('click', () => act(async () => {
@@ -710,6 +748,7 @@ window.RulebookAdmin = (function () {
       $('changes-open').setAttribute('aria-label', T('bar-changes-label'));
       $('changes-open').title = T('bar-changes-label');
       $('save').title = T('bar-save-hint');
+      $('undo').title = T('undo-none'); $('redo').title = T('redo-none');
       $('brand-app').textContent = T(`brand-${app}`);
       $('brand').title = T('brand-home-hint', { app: T(`brand-${app}`) });
       if ($('to-v2')) { $('to-v2').textContent = T('brand-to-v2', { app: T('brand-v2') }); }

@@ -2298,6 +2298,74 @@ export function loadRulebookVersionsRows(file: string): RulebookVersionsRow[] {
 }
 
 // =============================================================================
+// RULEBOOKEDITS TABLE
+// The edits made to the rows since they were last a saved version, one row per changed row, so that Undo and Redo can take them back and forward change by change. The rows themselves are in the running app (they are the unsaved changes); this is their record, kept in the app's own database beside the versions, and never in this file. A Save, a Discard, a Switch, a file taken in and a database loaded again start the record over. The app reads and writes it with plain SQL and keeps the table out of the town: its rows are no change to save, no engine mirrors them, and Excel and the concept form leave it out.
+// =============================================================================
+
+/** A row in the RulebookEdits table. */
+export interface RulebookEditsRow {
+  /** Key of the row: an id the app gives each edit. */
+  rulebook_edit_id: string;
+  /** The state of the rows this edit was made on (an id the app makes each time the rows become a saved version, are discarded or are loaded again). An edit of another baseline is of no use: its rows are gone. */
+  baseline: string | null;
+  /** The number of the change this row is part of. One change by the reader (a row removed, a triple stated, a file taken in) may touch many rows, and Undo and Redo take it back or forward as one. */
+  change_number: number | null;
+  /** The order of this row inside its change. */
+  step_in_change: number | null;
+  /** The table whose row was changed. */
+  table_name: string | null;
+  /** The key of the row that was changed. */
+  row_key: string | null;
+  /** The row as it was, as JSON text; blank when the change added it. */
+  before_json: string | null;
+  /** The row as it became, as JSON text; blank when the change removed it. */
+  after_json: string | null;
+  /** Where the row stands among its table's rows, so that a row taken away comes back in its place. */
+  row_index: number | null;
+  /** True while the change is taken back (it is what Redo does again). A new change drops the ones that are taken back. */
+  is_undone: boolean | null;
+  /** When the change was made. */
+  edited_at: string | null;
+  /** Order 1. The row as the list of edits names it. */
+  name: string | null;
+  _erb_errors?: Record<string, string>;
+}
+
+const rulebookEditsFieldTypes: Record<string, FieldType> = {
+  rulebook_edit_id: "string",
+  baseline: "*string",
+  change_number: "*int",
+  step_in_change: "*int",
+  table_name: "*string",
+  row_key: "*string",
+  before_json: "*string",
+  after_json: "*string",
+  row_index: "*int",
+  is_undone: "*bool",
+  edited_at: "*string",
+  name: "*string",
+};
+
+/** Computes the Name calculated field.
+ *  Order 1. The row as the list of edits names it.
+ *  Formula: =CONCAT({{TableName}}, " ", {{RowKey}}) */
+export function calcRulebookEditsName(tc: RulebookEditsRow): string | null {
+  return toStringPtr(erbConcat(erbText(vStr(tc.table_name)), vS(" "), erbText(vStr(tc.row_key))));
+}
+
+/** Computes every calculated field of the row in dependency order. */
+export function computeRulebookEdits(tc: RulebookEditsRow): RulebookEditsRow {
+  // Level 1
+  calcGuard(tc, rulebookEditsFieldTypes, "name", () => { tc.name = calcRulebookEditsName(tc); });
+  return tc;
+}
+
+/** Reads RulebookEdits rows from a JSON array file. */
+export function loadRulebookEditsRows(file: string): RulebookEditsRow[] {
+  return loadRows(file, { fields: rulebookEditsFieldTypes }) as unknown as RulebookEditsRow[];
+}
+
+// =============================================================================
 // ERBTABLES TABLE
 // One row per table in this rulebook, mirrored from its structure by the Sync step. Security permissions and delivery features point at these rows rather than at bare table names.
 // =============================================================================
@@ -3223,7 +3291,7 @@ export function loadERBDiscountTiersRows(file: string): ERBDiscountTiersRow[] {
 }
 
 /** Bounds the runner's passes over the dataset. */
-export const calculatedFieldCount = 78;
+export const calculatedFieldCount = 79;
 
 /** Every table, in rulebook order. */
 export const erbTables: TableSpec[] = [
@@ -3519,7 +3587,7 @@ export const erbTables: TableSpec[] = [
       { field: "name", deps: ["layout_slot_id"], run: (tc: any) => calcGuard(tc, layoutSlotsFieldTypes, "name", () => { tc.name = calcLayoutSlotsName(tc as LayoutSlotsRow); }) },],
     lookups: [],
     aggregations: [] },
-  { name: "PageTexts", file: "page_texts", rulebookRows: 368, fields: pageTextsFieldTypes,
+  { name: "PageTexts", file: "page_texts", rulebookRows: 391, fields: pageTextsFieldTypes,
     columns: { page_text_id: "PageTextId", text: "Text", name: "Name" },
     stored: ["page_text_id", "text"],
     compute: (row: any) => computePageTexts(row as PageTextsRow),
@@ -3557,6 +3625,14 @@ export const erbTables: TableSpec[] = [
     compute: (row: any) => computeRulebookVersions(row as RulebookVersionsRow),
     calcs: [
       { field: "name", deps: ["number"], run: (tc: any) => calcGuard(tc, rulebookVersionsFieldTypes, "name", () => { tc.name = calcRulebookVersionsName(tc as RulebookVersionsRow); }) },],
+    lookups: [],
+    aggregations: [] },
+  { name: "RulebookEdits", file: "rulebook_edits", rulebookRows: 0, fields: rulebookEditsFieldTypes,
+    columns: { rulebook_edit_id: "RulebookEditId", baseline: "Baseline", change_number: "ChangeNumber", step_in_change: "StepInChange", table_name: "TableName", row_key: "RowKey", before_json: "BeforeJson", after_json: "AfterJson", row_index: "RowIndex", is_undone: "IsUndone", edited_at: "EditedAt", name: "Name" },
+    stored: ["rulebook_edit_id", "baseline", "change_number", "step_in_change", "table_name", "row_key", "before_json", "after_json", "row_index", "is_undone", "edited_at"],
+    compute: (row: any) => computeRulebookEdits(row as RulebookEditsRow),
+    calcs: [
+      { field: "name", deps: ["table_name", "row_key"], run: (tc: any) => calcGuard(tc, rulebookEditsFieldTypes, "name", () => { tc.name = calcRulebookEditsName(tc as RulebookEditsRow); }) },],
     lookups: [],
     aggregations: [] },
   { name: "ERBTables", file: "erb_tables", rulebookRows: 0, fields: eRBTablesFieldTypes,

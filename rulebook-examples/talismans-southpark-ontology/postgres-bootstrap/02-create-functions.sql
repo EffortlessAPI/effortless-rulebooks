@@ -2260,6 +2260,16 @@ RETURNS TEXT AS $$
   SELECT (CONCAT('v', (SELECT number FROM rulebook_versions WHERE rulebook_version_id = p_rulebook_version_id)))::text;
 $$ LANGUAGE sql STABLE;
 
+-- calc_rulebook_edits_name
+-- Field: RulebookEdits.Name
+-- Type: calculated | DataType: string | Returns: TEXT
+
+
+CREATE OR REPLACE FUNCTION calc_rulebook_edits_name(p_rulebook_edit_id TEXT)
+RETURNS TEXT AS $$
+  SELECT (CONCAT((SELECT NULLIF(table_name, '') FROM rulebook_edits WHERE rulebook_edit_id = p_rulebook_edit_id), ' ', (SELECT NULLIF(row_key, '') FROM rulebook_edits WHERE rulebook_edit_id = p_rulebook_edit_id)))::text;
+$$ LANGUAGE sql STABLE;
+
 -- get_erb_tables_table_name
 -- Helper function: Get TableName from ERBTables by ERBTableId
 -- Used for join-free cross-table references in aggregations
@@ -3083,6 +3093,7 @@ DROP TRIGGER IF EXISTS erb_memo_invalidate ON engines;
 DROP TRIGGER IF EXISTS erb_memo_invalidate ON rulebook_tools;
 DROP TRIGGER IF EXISTS erb_memo_invalidate ON stops;
 DROP TRIGGER IF EXISTS erb_memo_invalidate ON rulebook_versions;
+DROP TRIGGER IF EXISTS erb_memo_invalidate ON rulebook_edits;
 DROP TRIGGER IF EXISTS erb_memo_invalidate ON erb_tables;
 DROP TRIGGER IF EXISTS erb_memo_invalidate ON erb_fields;
 DROP TRIGGER IF EXISTS erb_memo_invalidate ON erb_roles;

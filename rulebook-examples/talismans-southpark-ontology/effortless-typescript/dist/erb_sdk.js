@@ -1162,6 +1162,36 @@ export function computeRulebookVersions(tc) {
 export function loadRulebookVersionsRows(file) {
     return loadRows(file, { fields: rulebookVersionsFieldTypes });
 }
+const rulebookEditsFieldTypes = {
+    rulebook_edit_id: "string",
+    baseline: "*string",
+    change_number: "*int",
+    step_in_change: "*int",
+    table_name: "*string",
+    row_key: "*string",
+    before_json: "*string",
+    after_json: "*string",
+    row_index: "*int",
+    is_undone: "*bool",
+    edited_at: "*string",
+    name: "*string",
+};
+/** Computes the Name calculated field.
+ *  Order 1. The row as the list of edits names it.
+ *  Formula: =CONCAT({{TableName}}, " ", {{RowKey}}) */
+export function calcRulebookEditsName(tc) {
+    return toStringPtr(erbConcat(erbText(vStr(tc.table_name)), vS(" "), erbText(vStr(tc.row_key))));
+}
+/** Computes every calculated field of the row in dependency order. */
+export function computeRulebookEdits(tc) {
+    // Level 1
+    calcGuard(tc, rulebookEditsFieldTypes, "name", () => { tc.name = calcRulebookEditsName(tc); });
+    return tc;
+}
+/** Reads RulebookEdits rows from a JSON array file. */
+export function loadRulebookEditsRows(file) {
+    return loadRows(file, { fields: rulebookEditsFieldTypes });
+}
 const eRBTablesFieldTypes = {
     erb_table_id: "string",
     table_name: "*string",
@@ -1518,7 +1548,7 @@ export function loadERBDiscountTiersRows(file) {
     return loadRows(file, { fields: eRBDiscountTiersFieldTypes });
 }
 /** Bounds the runner's passes over the dataset. */
-export const calculatedFieldCount = 78;
+export const calculatedFieldCount = 79;
 /** Every table, in rulebook order. */
 export const erbTables = [
     { name: "__meta__", file: "__meta__", rulebookRows: 11, fields: __meta__FieldTypes,
@@ -1842,7 +1872,7 @@ export const erbTables = [
         ],
         lookups: [],
         aggregations: [] },
-    { name: "PageTexts", file: "page_texts", rulebookRows: 365, fields: pageTextsFieldTypes,
+    { name: "PageTexts", file: "page_texts", rulebookRows: 391, fields: pageTextsFieldTypes,
         columns: { page_text_id: "PageTextId", text: "Text", name: "Name" },
         stored: ["page_text_id", "text"],
         compute: (row) => computePageTexts(row),
@@ -1884,6 +1914,15 @@ export const erbTables = [
         compute: (row) => computeRulebookVersions(row),
         calcs: [
             { field: "name", deps: ["number"], run: (tc) => calcGuard(tc, rulebookVersionsFieldTypes, "name", () => { tc.name = calcRulebookVersionsName(tc); }) },
+        ],
+        lookups: [],
+        aggregations: [] },
+    { name: "RulebookEdits", file: "rulebook_edits", rulebookRows: 0, fields: rulebookEditsFieldTypes,
+        columns: { rulebook_edit_id: "RulebookEditId", baseline: "Baseline", change_number: "ChangeNumber", step_in_change: "StepInChange", table_name: "TableName", row_key: "RowKey", before_json: "BeforeJson", after_json: "AfterJson", row_index: "RowIndex", is_undone: "IsUndone", edited_at: "EditedAt", name: "Name" },
+        stored: ["rulebook_edit_id", "baseline", "change_number", "step_in_change", "table_name", "row_key", "before_json", "after_json", "row_index", "is_undone", "edited_at"],
+        compute: (row) => computeRulebookEdits(row),
+        calcs: [
+            { field: "name", deps: ["table_name", "row_key"], run: (tc) => calcGuard(tc, rulebookEditsFieldTypes, "name", () => { tc.name = calcRulebookEditsName(tc); }) },
         ],
         lookups: [],
         aggregations: [] },

@@ -1965,6 +1965,29 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {"PageTextId": "versions-make-first-confirm", "Text": "Make version {number} the new version 1? It is written into the rulebook file (and the concept and model files), and the platform builds it. The versions kept so far are set aside, not deleted.", "Name": "versions-make-first-confirm"},
       {"PageTextId": "versions-make-first-done", "Text": "Version {number} is now version 1: written into the rulebook file, the concept file and the model file. Reset goes back to it. The earlier versions are set aside.", "Name": "versions-make-first-done"},
       {"PageTextId": "versions-make-first-already", "Text": "This is already version 1.", "Name": "versions-make-first-already"},
+      {"PageTextId": "versions-name-required", "Text": "A version needs a name: say what this one is.", "Name": "versions-name-required"},
+      {"PageTextId": "versions-name-placeholder", "Text": "Name this version", "Name": "versions-name-placeholder"},
+      {"PageTextId": "versions-save-new", "Text": "Save v{number}", "Name": "versions-save-new"},
+      {"PageTextId": "versions-pending", "Text": "{count} changes, not saved yet", "Name": "versions-pending"},
+      {"PageTextId": "versions-locked", "Text": "Save these changes as v{number}, or discard them, before anything else here: switching, making v1 and resetting wait until you do.", "Name": "versions-locked"},
+      {"PageTextId": "versions-twin-pending", "Text": "These say the same as v{number}: saving goes back to it, under its name.", "Name": "versions-twin-pending"},
+      {"PageTextId": "versions-name-from-file", "Text": "Taken in from {file}", "Name": "versions-name-from-file"},
+      {"PageTextId": "versions-name-conflict", "Text": "Kept over the changed {file}", "Name": "versions-name-conflict"},
+      {"PageTextId": "bar-undo", "Text": "Undo", "Name": "bar-undo"},
+      {"PageTextId": "bar-redo", "Text": "Redo", "Name": "bar-redo"},
+      {"PageTextId": "undo-hint", "Text": "Undo: {what}", "Name": "undo-hint"},
+      {"PageTextId": "redo-hint", "Text": "Redo: {what}", "Name": "redo-hint"},
+      {"PageTextId": "undo-none", "Text": "Nothing to undo", "Name": "undo-none"},
+      {"PageTextId": "redo-none", "Text": "Nothing to redo", "Name": "redo-none"},
+      {"PageTextId": "undo-done", "Text": "Undone: {what}.", "Name": "undo-done"},
+      {"PageTextId": "redo-done", "Text": "Redone: {what}.", "Name": "redo-done"},
+      {"PageTextId": "undo-nothing", "Text": "There is nothing to undo.", "Name": "undo-nothing"},
+      {"PageTextId": "redo-nothing", "Text": "There is nothing to redo.", "Name": "redo-nothing"},
+      {"PageTextId": "edit-added", "Text": "added {key} to {table}", "Name": "edit-added"},
+      {"PageTextId": "edit-removed", "Text": "removed {key} from {table}", "Name": "edit-removed"},
+      {"PageTextId": "edit-changed", "Text": "changed {fields} of {key} in {table}", "Name": "edit-changed"},
+      {"PageTextId": "edit-more", "Text": "{what}, and {count} more", "Name": "edit-more"},
+      {"PageTextId": "edit-derived", "Text": "{count} rows the rules read", "Name": "edit-derived"},
       {"PageTextId": "conflict-unsaved", "Text": "{file} changed on disk since this app loaded it (saved from its rulebook editor, or by hand), and this app has {count} unsaved changes. Which version do you want to keep?", "Name": "conflict-unsaved"},
       {"PageTextId": "conflict-saved", "Text": "{file} changed on disk and this app did not load it by itself. Which version do you want to keep?", "Name": "conflict-saved"},
       {"PageTextId": "conflict-keep-mine", "Text": "Keep this app's version: save it as a version in this app's database, and take the file as version 1", "Name": "conflict-keep-mine"},
@@ -2008,7 +2031,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {"PageTextId": "step-changed", "Text": "Changed since you last looked here", "Name": "step-changed"},
       {"PageTextId": "bar-more-heading-explainer", "Text": "Talisman's explainer is computed from the ontology rulebook", "Name": "bar-more-heading-explainer"},
       {"PageTextId": "version-label-short", "Text": "v{number}", "Name": "version-label-short"},
-      {"PageTextId": "bar-save-hint", "Text": "Saves the rows as the next version, in this app's database. No rulebook file is written: Make v1 on the Versions page does that.", "Name": "bar-save-hint"},
+      {"PageTextId": "bar-save-hint", "Text": "Opens the Versions page, where this version is named and saved as the next one, in this app's database. No rulebook file is written: Make v1 there does that. Ctrl or Command S does the same.", "Name": "bar-save-hint"},
       {"PageTextId": "peek-button", "Text": "Graph", "Name": "peek-button"},
       {"PageTextId": "peek-hint", "Text": "Keep Talisman's graph open beside any tab: change something and watch it redraw.", "Name": "peek-hint"},
       {"PageTextId": "peek-title", "Text": "Talisman's graph, computed by {engine}", "Name": "peek-title"},
@@ -2192,6 +2215,24 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {"name": "SetAsideAt", "datatype": "datetime", "type": "raw", "nullable": true, "Description": "Blank while the row is a version. Set when Make v1 made a version the new version 1: the versions kept until then are set aside, not deleted, and the Versions page no longer lists them."},
       {"name": "RowsJson", "datatype": "string", "type": "raw", "nullable": true, "Description": "The version's stored rows as JSON text: each table's name and its rows, stored fields only."},
       {"name": "Name", "datatype": "string", "type": "calculated", "nullable": false, "Description": "Order 1. The version as the Versions page names it.", "formula": "=CONCAT(\"v\", {{Number}})"}
+    ],
+    "data": []
+  },
+  "RulebookEdits": {
+    "Description": "The edits made to the rows since they were last a saved version, one row per changed row, so that Undo and Redo can take them back and forward change by change. The rows themselves are in the running app (they are the unsaved changes); this is their record, kept in the app's own database beside the versions, and never in this file. A Save, a Discard, a Switch, a file taken in and a database loaded again start the record over. The app reads and writes it with plain SQL and keeps the table out of the town: its rows are no change to save, no engine mirrors them, and Excel and the concept form leave it out.",
+    "schema": [
+      {"name": "RulebookEditId", "datatype": "string", "type": "raw", "nullable": false, "Description": "Key of the row: an id the app gives each edit."},
+      {"name": "Baseline", "datatype": "string", "type": "raw", "nullable": true, "Description": "The state of the rows this edit was made on (an id the app makes each time the rows become a saved version, are discarded or are loaded again). An edit of another baseline is of no use: its rows are gone."},
+      {"name": "ChangeNumber", "datatype": "integer", "type": "raw", "nullable": true, "Description": "The number of the change this row is part of. One change by the reader (a row removed, a triple stated, a file taken in) may touch many rows, and Undo and Redo take it back or forward as one."},
+      {"name": "StepInChange", "datatype": "integer", "type": "raw", "nullable": true, "Description": "The order of this row inside its change."},
+      {"name": "TableName", "datatype": "string", "type": "raw", "nullable": true, "Description": "The table whose row was changed."},
+      {"name": "RowKey", "datatype": "string", "type": "raw", "nullable": true, "Description": "The key of the row that was changed."},
+      {"name": "BeforeJson", "datatype": "string", "type": "raw", "nullable": true, "Description": "The row as it was, as JSON text; blank when the change added it."},
+      {"name": "AfterJson", "datatype": "string", "type": "raw", "nullable": true, "Description": "The row as it became, as JSON text; blank when the change removed it."},
+      {"name": "RowIndex", "datatype": "integer", "type": "raw", "nullable": true, "Description": "Where the row stands among its table's rows, so that a row taken away comes back in its place."},
+      {"name": "IsUndone", "datatype": "boolean", "type": "raw", "nullable": true, "Description": "True while the change is taken back (it is what Redo does again). A new change drops the ones that are taken back."},
+      {"name": "EditedAt", "datatype": "datetime", "type": "raw", "nullable": true, "Description": "When the change was made."},
+      {"name": "Name", "datatype": "string", "type": "calculated", "nullable": false, "Description": "Order 1. The row as the list of edits names it.", "formula": "=CONCAT({{TableName}}, \" \", {{RowKey}})"}
     ],
     "data": []
   },
@@ -7161,6 +7202,26 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           }
         ],
         "structure": null
+      },
+      "RulebookEdits.Name": {
+        "table": "RulebookEdits",
+        "field": "Name",
+        "kind": "formula",
+        "rule": "A rulebook edit's name is computed as the table name, followed by a space, followed by the row key.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "RulebookEdits",
+            "field": "TableName",
+            "label": "table name"
+          },
+          {
+            "table": "RulebookEdits",
+            "field": "RowKey",
+            "label": "row key"
+          }
+        ],
+        "structure": null
       }
     },
     "obligations": [],
@@ -7289,6 +7350,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "RulebookTools": "rulebook tool",
       "Stops": "stop",
       "RulebookVersions": "rulebook version",
+      "RulebookEdits": "rulebook edit",
       "ERBTables": "ERB table",
       "ERBFields": "ERB field",
       "ERBRoles": "ERB role",
@@ -11972,6 +12034,27 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         ],
         "structure": null,
         "plain": "\"v\" ثم number"
+      },
+      "RulebookEdits.Name": {
+        "table": "RulebookEdits",
+        "field": "Name",
+        "kind": "formula",
+        "rule": "حقل «name» في سجل «rulebook edit» يُحسب على النحو الآتي: حقل «table name»، ثم مسافة، ثم حقل «row key».",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "RulebookEdits",
+            "field": "TableName",
+            "label": "table name"
+          },
+          {
+            "table": "RulebookEdits",
+            "field": "RowKey",
+            "label": "row key"
+          }
+        ],
+        "structure": null,
+        "plain": "Table name، ثم \" \"، ثم row key"
       }
     },
     "obligations": [],
@@ -12100,6 +12183,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "RulebookTools": "rulebook tool",
       "Stops": "stop",
       "RulebookVersions": "rulebook version",
+      "RulebookEdits": "rulebook edit",
       "ERBTables": "ERB table",
       "ERBFields": "ERB field",
       "ERBRoles": "ERB role",
@@ -16783,6 +16867,27 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         ],
         "structure": null,
         "plain": "\"v\" verbunden mit Number"
+      },
+      "RulebookEdits.Name": {
+        "table": "RulebookEdits",
+        "field": "Name",
+        "kind": "formula",
+        "rule": "Ein Rulebook Edit: Name wird berechnet als die Table Name, gefolgt von ein Leerzeichen, gefolgt von der Row Key.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "RulebookEdits",
+            "field": "TableName",
+            "label": "table name"
+          },
+          {
+            "table": "RulebookEdits",
+            "field": "RowKey",
+            "label": "row key"
+          }
+        ],
+        "structure": null,
+        "plain": "Table Name, \" \", verbunden mit Row Key"
       }
     },
     "obligations": [],
@@ -16911,6 +17016,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "RulebookTools": "Rulebook Tool",
       "Stops": "Stop",
       "RulebookVersions": "Rulebook Version",
+      "RulebookEdits": "Rulebook Edit",
       "ERBTables": "ERB Table",
       "ERBFields": "ERB Field",
       "ERBRoles": "ERB Role",
@@ -21594,6 +21700,27 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         ],
         "structure": null,
         "plain": "\"v\" unido con number"
+      },
+      "RulebookEdits.Name": {
+        "table": "RulebookEdits",
+        "field": "Name",
+        "kind": "formula",
+        "rule": "Un rulebook edit: name se calcula como el table name, seguido de un espacio, seguido de el row key.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "RulebookEdits",
+            "field": "TableName",
+            "label": "table name"
+          },
+          {
+            "table": "RulebookEdits",
+            "field": "RowKey",
+            "label": "row key"
+          }
+        ],
+        "structure": null,
+        "plain": "Table name, \" \", unido con row key"
       }
     },
     "obligations": [],
@@ -21722,6 +21849,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "RulebookTools": "rulebook tool",
       "Stops": "stop",
       "RulebookVersions": "rulebook version",
+      "RulebookEdits": "rulebook edit",
       "ERBTables": "ERB table",
       "ERBFields": "ERB field",
       "ERBRoles": "ERB role",
@@ -26405,6 +26533,27 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         ],
         "structure": null,
         "plain": "\"v\" joint à number"
+      },
+      "RulebookEdits.Name": {
+        "table": "RulebookEdits",
+        "field": "Name",
+        "kind": "formula",
+        "rule": "Un rulebook edit : name est calculé comme le table name, suivi de une espace, suivi de le row key.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "RulebookEdits",
+            "field": "TableName",
+            "label": "table name"
+          },
+          {
+            "table": "RulebookEdits",
+            "field": "RowKey",
+            "label": "row key"
+          }
+        ],
+        "structure": null,
+        "plain": "Table name, \" \", joint à row key"
       }
     },
     "obligations": [],
@@ -26533,6 +26682,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "RulebookTools": "rulebook tool",
       "Stops": "stop",
       "RulebookVersions": "rulebook version",
+      "RulebookEdits": "rulebook edit",
       "ERBTables": "ERB table",
       "ERBFields": "ERB field",
       "ERBRoles": "ERB role",
@@ -31216,6 +31366,27 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         ],
         "structure": null,
         "plain": "\"v\" से जुड़ा हुआ number"
+      },
+      "RulebookEdits.Name": {
+        "table": "RulebookEdits",
+        "field": "Name",
+        "kind": "formula",
+        "rule": "rulebook edit का “name” table name, उसके बाद एक रिक्त स्थान, उसके बाद row key के रूप में गणना किया जाता है।",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "RulebookEdits",
+            "field": "TableName",
+            "label": "table name"
+          },
+          {
+            "table": "RulebookEdits",
+            "field": "RowKey",
+            "label": "row key"
+          }
+        ],
+        "structure": null,
+        "plain": "Table name, \" \" से जुड़ा हुआ row key"
       }
     },
     "obligations": [],
@@ -31344,6 +31515,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "RulebookTools": "rulebook tool",
       "Stops": "stop",
       "RulebookVersions": "rulebook version",
+      "RulebookEdits": "rulebook edit",
       "ERBTables": "ERB table",
       "ERBFields": "ERB field",
       "ERBRoles": "ERB role",
@@ -36027,6 +36199,27 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         ],
         "structure": null,
         "plain": "\"v\" digabung dengan number"
+      },
+      "RulebookEdits.Name": {
+        "table": "RulebookEdits",
+        "field": "Name",
+        "kind": "formula",
+        "rule": "Untuk setiap rulebook edit, name dihitung sebagai table name, diikuti spasi, diikuti row key.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "RulebookEdits",
+            "field": "TableName",
+            "label": "table name"
+          },
+          {
+            "table": "RulebookEdits",
+            "field": "RowKey",
+            "label": "row key"
+          }
+        ],
+        "structure": null,
+        "plain": "Table name, \" \", digabung dengan row key"
       }
     },
     "obligations": [],
@@ -36155,6 +36348,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "RulebookTools": "rulebook tool",
       "Stops": "stop",
       "RulebookVersions": "rulebook version",
+      "RulebookEdits": "rulebook edit",
       "ERBTables": "ERB table",
       "ERBFields": "ERB field",
       "ERBRoles": "ERB role",
@@ -40838,6 +41032,27 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         ],
         "structure": null,
         "plain": "\"v\" unito a number"
+      },
+      "RulebookEdits.Name": {
+        "table": "RulebookEdits",
+        "field": "Name",
+        "kind": "formula",
+        "rule": "Un rulebook edit: name è calcolato come il table name, seguito da uno spazio, seguito da il row key.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "RulebookEdits",
+            "field": "TableName",
+            "label": "table name"
+          },
+          {
+            "table": "RulebookEdits",
+            "field": "RowKey",
+            "label": "row key"
+          }
+        ],
+        "structure": null,
+        "plain": "Table name, \" \", unito a row key"
       }
     },
     "obligations": [],
@@ -40966,6 +41181,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "RulebookTools": "rulebook tool",
       "Stops": "stop",
       "RulebookVersions": "rulebook version",
+      "RulebookEdits": "rulebook edit",
       "ERBTables": "ERB table",
       "ERBFields": "ERB field",
       "ERBRoles": "ERB role",
@@ -45649,6 +45865,27 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         ],
         "structure": null,
         "plain": "\"v\"と連結してnumber"
+      },
+      "RulebookEdits.Name": {
+        "table": "RulebookEdits",
+        "field": "Name",
+        "kind": "formula",
+        "rule": "rulebook editの「name」は table name、続いて 空白 1 つ、続いて row key として計算されます。",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "RulebookEdits",
+            "field": "TableName",
+            "label": "table name"
+          },
+          {
+            "table": "RulebookEdits",
+            "field": "RowKey",
+            "label": "row key"
+          }
+        ],
+        "structure": null,
+        "plain": "Table name、\" \"、と連結してrow key"
       }
     },
     "obligations": [],
@@ -45777,6 +46014,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "RulebookTools": "rulebook tool",
       "Stops": "stop",
       "RulebookVersions": "rulebook version",
+      "RulebookEdits": "rulebook edit",
       "ERBTables": "ERB table",
       "ERBFields": "ERB field",
       "ERBRoles": "ERB role",
@@ -50460,6 +50698,27 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         ],
         "structure": null,
         "plain": "\"v\" 이어서 number"
+      },
+      "RulebookEdits.Name": {
+        "table": "RulebookEdits",
+        "field": "Name",
+        "kind": "formula",
+        "rule": "‘rulebook edit’ 레코드의 ‘name’ 값은 다음과 같이 계산됩니다: ‘table name’, 이어서 공백 한 칸, 이어서 ‘row key’.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "RulebookEdits",
+            "field": "TableName",
+            "label": "table name"
+          },
+          {
+            "table": "RulebookEdits",
+            "field": "RowKey",
+            "label": "row key"
+          }
+        ],
+        "structure": null,
+        "plain": "Table name 이어서 \" \" 이어서 row key"
       }
     },
     "obligations": [],
@@ -50588,6 +50847,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "RulebookTools": "rulebook tool",
       "Stops": "stop",
       "RulebookVersions": "rulebook version",
+      "RulebookEdits": "rulebook edit",
       "ERBTables": "ERB table",
       "ERBFields": "ERB field",
       "ERBRoles": "ERB role",
@@ -55271,6 +55531,27 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         ],
         "structure": null,
         "plain": "\"v\" samengevoegd met number"
+      },
+      "RulebookEdits.Name": {
+        "table": "RulebookEdits",
+        "field": "Name",
+        "kind": "formula",
+        "rule": "Een rulebook edit: name wordt berekend als de table name, gevolgd door een spatie, gevolgd door de row key.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "RulebookEdits",
+            "field": "TableName",
+            "label": "table name"
+          },
+          {
+            "table": "RulebookEdits",
+            "field": "RowKey",
+            "label": "row key"
+          }
+        ],
+        "structure": null,
+        "plain": "Table name, \" \", samengevoegd met row key"
       }
     },
     "obligations": [],
@@ -55399,6 +55680,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "RulebookTools": "rulebook tool",
       "Stops": "stop",
       "RulebookVersions": "rulebook version",
+      "RulebookEdits": "rulebook edit",
       "ERBTables": "ERB table",
       "ERBFields": "ERB field",
       "ERBRoles": "ERB role",
@@ -60082,6 +60364,27 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         ],
         "structure": null,
         "plain": "\"v\" unido a number"
+      },
+      "RulebookEdits.Name": {
+        "table": "RulebookEdits",
+        "field": "Name",
+        "kind": "formula",
+        "rule": "Um rulebook edit: name é calculado como o table name, seguido de um espaço, seguido de o row key.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "RulebookEdits",
+            "field": "TableName",
+            "label": "table name"
+          },
+          {
+            "table": "RulebookEdits",
+            "field": "RowKey",
+            "label": "row key"
+          }
+        ],
+        "structure": null,
+        "plain": "Table name, \" \", unido a row key"
       }
     },
     "obligations": [],
@@ -60210,6 +60513,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "RulebookTools": "rulebook tool",
       "Stops": "stop",
       "RulebookVersions": "rulebook version",
+      "RulebookEdits": "rulebook edit",
       "ERBTables": "ERB table",
       "ERBFields": "ERB field",
       "ERBRoles": "ERB role",
@@ -64893,6 +65197,27 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         ],
         "structure": null,
         "plain": "\"v\" соединено с number"
+      },
+      "RulebookEdits.Name": {
+        "table": "RulebookEdits",
+        "field": "Name",
+        "kind": "formula",
+        "rule": "Rulebook edit: «name» вычисляется как table name, затем пробел, затем row key.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "RulebookEdits",
+            "field": "TableName",
+            "label": "table name"
+          },
+          {
+            "table": "RulebookEdits",
+            "field": "RowKey",
+            "label": "row key"
+          }
+        ],
+        "structure": null,
+        "plain": "Table name, \" \", соединено с row key"
       }
     },
     "obligations": [],
@@ -65021,6 +65346,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "RulebookTools": "rulebook tool",
       "Stops": "stop",
       "RulebookVersions": "rulebook version",
+      "RulebookEdits": "rulebook edit",
       "ERBTables": "ERB table",
       "ERBFields": "ERB field",
       "ERBRoles": "ERB role",
@@ -69704,6 +70030,27 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         ],
         "structure": null,
         "plain": "\"v\" ve ardından number"
+      },
+      "RulebookEdits.Name": {
+        "table": "RulebookEdits",
+        "field": "Name",
+        "kind": "formula",
+        "rule": "“rulebook edit” kaydının “name” alanı, “table name” alanı, ardından bir boşluk, ardından “row key” alanı olarak hesaplanır.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "RulebookEdits",
+            "field": "TableName",
+            "label": "table name"
+          },
+          {
+            "table": "RulebookEdits",
+            "field": "RowKey",
+            "label": "row key"
+          }
+        ],
+        "structure": null,
+        "plain": "Table name, \" \" ve ardından row key"
       }
     },
     "obligations": [],
@@ -69832,6 +70179,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "RulebookTools": "rulebook tool",
       "Stops": "stop",
       "RulebookVersions": "rulebook version",
+      "RulebookEdits": "rulebook edit",
       "ERBTables": "ERB table",
       "ERBFields": "ERB field",
       "ERBRoles": "ERB role",
@@ -74515,6 +74863,27 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         ],
         "structure": null,
         "plain": "\"v\" nối với number"
+      },
+      "RulebookEdits.Name": {
+        "table": "RulebookEdits",
+        "field": "Name",
+        "kind": "formula",
+        "rule": "Trường “name” của mỗi rulebook edit được tính bằng table name, tiếp theo là dấu cách, tiếp theo là row key.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "RulebookEdits",
+            "field": "TableName",
+            "label": "table name"
+          },
+          {
+            "table": "RulebookEdits",
+            "field": "RowKey",
+            "label": "row key"
+          }
+        ],
+        "structure": null,
+        "plain": "Table name nối với \" \" nối với row key"
       }
     },
     "obligations": [],
@@ -74643,6 +75012,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "RulebookTools": "rulebook tool",
       "Stops": "stop",
       "RulebookVersions": "rulebook version",
+      "RulebookEdits": "rulebook edit",
       "ERBTables": "ERB table",
       "ERBFields": "ERB field",
       "ERBRoles": "ERB role",
@@ -79326,6 +79696,27 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         ],
         "structure": null,
         "plain": "\"v\"拼接number"
+      },
+      "RulebookEdits.Name": {
+        "table": "RulebookEdits",
+        "field": "Name",
+        "kind": "formula",
+        "rule": "rulebook edit的“name”按 table name,接着是一个空格,接着是row key 计算。",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "RulebookEdits",
+            "field": "TableName",
+            "label": "table name"
+          },
+          {
+            "table": "RulebookEdits",
+            "field": "RowKey",
+            "label": "row key"
+          }
+        ],
+        "structure": null,
+        "plain": "Table name、\" \",拼接row key"
       }
     },
     "obligations": [],
@@ -79454,6 +79845,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "RulebookTools": "rulebook tool",
       "Stops": "stop",
       "RulebookVersions": "rulebook version",
+      "RulebookEdits": "rulebook edit",
       "ERBTables": "ERB table",
       "ERBFields": "ERB field",
       "ERBRoles": "ERB role",
@@ -79476,4 +79868,4 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "ERBDiscountTiers": "ERB discount tier"
     }
   }
-}, stamp: "39f7dc721d54f266" };
+}, stamp: "b05984cbbc9cf844" };

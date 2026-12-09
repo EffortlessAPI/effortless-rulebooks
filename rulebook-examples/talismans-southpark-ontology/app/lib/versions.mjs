@@ -17,14 +17,13 @@
 // The rows are read from the table's view and written to its base table, both found in the database
 // by name (as the Postgres engine finds every table), with plain SQL.
 import crypto from 'node:crypto';
-import pg from 'pg';
 import { contentOf, storedRows } from './hub.mjs';
+import { openTable } from './dbtable.mjs';
 
 export const VERSION_KEY = 'rulebook-version';
 export const NAME_KEY = 'version-name';
 const TABLE = 'RulebookVersions';
 const FIELDS = ['RulebookVersionId', 'Number', 'VersionName', 'Hash', 'SavedAt', 'BaseNumber', 'SetAsideAt', 'RowsJson'];
-const norm = (name) => name.toLowerCase().replace(/_/g, '');
 
 // The hash of what a rulebook says. hub: the parsed file (its tables); rows: the stored rows by
 // table, the file's own or rows not written yet (a Save asks what it is about to keep).
@@ -36,33 +35,7 @@ export function contentHash(hub, rows = storedRows(hub)) {
 
 // The versions after 1, in the database at databaseUrl.
 export function createVersions({ databaseUrl }) {
-  const pool = new pg.Pool({ connectionString: databaseUrl, max: 2, connectionTimeoutMillis: 8000 });
-  pool.on('error', () => {});   // a dropped idle connection is reported by the next query
-  let names = null;             // { base, view, col: { field: column } }
-
-  // The table's base table, view and columns, read from the database. A database built from a
-  // rulebook without the table (before 2026-11-29) is said, in words that say what to do.
-  async function mapping() {
-    if (names) return names;
-    let result;
-    try {
-      result = await pool.query("SELECT table_name, column_name FROM information_schema.columns WHERE table_schema = 'public'");
-    } catch (e) {
-      throw new Error(`The versions after version 1 are kept in this app's database, and ${databaseUrl} cannot be reached: ${e.message}`);
-    }
-    const byRelation = {};
-    for (const { table_name, column_name } of result.rows) (byRelation[table_name] ||= []).push(column_name);
-    const base = Object.keys(byRelation).find((r) => !r.startsWith('vw_') && norm(r) === norm(TABLE));
-    const view = Object.keys(byRelation).find((r) => r.startsWith('vw_') && norm(r.slice(3)) === norm(TABLE));
-    if (!base || !view) throw new Error(`The database at ${databaseUrl} has no ${TABLE} table, where this app keeps the versions after version 1: the rulebook file has had that table since 2026-11-29, so build the project from it (effortless build) and start the app again`);
-    const col = Object.fromEntries(FIELDS.map((f) => {
-      const c = byRelation[base].find((x) => norm(x) === norm(f));
-      if (!c || !byRelation[view].includes(c)) throw new Error(`${base} has no column for ${TABLE}.${f}: the database is from another build; load it again`);
-      return [f, c];
-    }));
-    names = { base, view, col };
-    return names;
-  }
+  const { pool, mapping } = openTable({ databaseUrl, table: TABLE, fields: FIELDS });
 
   // The versions that are versions (not set aside by Make v1), by number.
   async function list() {

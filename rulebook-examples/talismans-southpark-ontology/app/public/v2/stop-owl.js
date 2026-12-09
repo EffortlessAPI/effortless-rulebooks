@@ -45,6 +45,9 @@
     $('tab-shacl').hidden = tab !== 'shacl';
     await load();
   }));
+  // Save (Ctrl or Command S, or the header's Save) takes in the text that is typed here and not applied yet; the next
+  // Save goes on to the Versions page.
+  window.erbSave = () => { if (!edited()) return false; $('apply').click(); return true; };
   $('owl-text').addEventListener('input', mark);
   $('undo').addEventListener('click', () => { owl.set(fromServer); mark(); });
   $('apply').addEventListener('click', () => act(async () => {

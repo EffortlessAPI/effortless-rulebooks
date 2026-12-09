@@ -693,6 +693,21 @@ _ƒ は計算列を示します。_
 
 | 用語 | 説明 | 補足コメント |
 |------|-------------|-------------------|
+| **Rulebook Edit** | The edits made to the rows since they were last a saved version, one row per changed row, so that Undo and Redo can take them back and forward change by change. The rows themselves are in the running app (they are the unsaved changes); this is their record, kept in the app's own database beside the versions, and never in this file. A Save, a Discard, a Switch, a file taken in and a database loaded again start the record over. The app reads and writes it with plain SQL and keeps the table out of the town: its rows are no change to save, no engine mirrors them, and Excel and the concept form leave it out. | — |
+| Baseline | 定義済みの属性。 | _The state of the rows this edit was made on (an id the app makes each time the rows become a saved version, are discarded or are loaded again). An edit of another baseline is of no use: its rows are gone._ |
+| Change Number | 定義済みの属性。 | _The number of the change this row is part of. One change by the reader (a row removed, a triple stated, a file taken in) may touch many rows, and Undo and Redo take it back or forward as one._ |
+| Step in Change | 定義済みの属性。 | _The order of this row inside its change._ |
+| Table Name | 定義済みの属性。 | _The table whose row was changed._ |
+| Row Key | 定義済みの属性。 | _The key of the row that was changed._ |
+| Before JSON | 定義済みの属性。 | _The row as it was, as JSON text; blank when the change added it._ |
+| After JSON | 定義済みの属性。 | _The row as it became, as JSON text; blank when the change removed it._ |
+| Row Index | 定義済みの属性。 | _Where the row stands among its table's rows, so that a row taken away comes back in its place._ |
+| Is Undone | 空文字列とき真。 | _True while the change is taken back (it is what Redo does again). A new change drops the ones that are taken back._ |
+| Edited At | 定義済みの属性。 | _When the change was made._ |
+| Name | table name、続いて 空白 1 つ、続いて row key として計算。 | _Order 1. The row as the list of edits names it._ |
+
+| 用語 | 説明 | 補足コメント |
+|------|-------------|-------------------|
 | **ERB Table** | One row per table in this rulebook, mirrored from its structure by the Sync step. Security permissions and delivery features point at these rows rather than at bare table names. | — |
 | Table Name | 定義済みの属性。 | _The rulebook table name again, kept as a plain column so it can be displayed and filtered like any other field._ |
 | Description | 定義済みの属性。 | _What this table holds. Copied from the rulebook on first sync and never overwritten afterwards, so edits made here stick._ |
@@ -1290,6 +1305,7 @@ _すべての文はビジネスドメインの真実を表し、手続きでも�
 | **DR-154 Name** | rulebook toolの「name」は label と同じです。 |
 | **DR-155 Name** | stopの「name」は label と同じです。 |
 | **DR-156 Name** | rulebook versionの「name」は 「v」、続いて number として計算されます。 |
+| **DR-157 Name** | rulebook editの「name」は table name、続いて 空白 1 つ、続いて row key として計算されます。 |
 
 ## 5 スキーマへのトレーサビリティ
 
@@ -1454,6 +1470,7 @@ _式の列は ドキュメント 記法によるルールの定義です —
 | **RulebookTools.Name** | 数式 | `Label` |
 | **Stops.Name** | 数式 | `Label` |
 | **RulebookVersions.Name** | 数式 | `Concat("v", Number)` |
+| **RulebookEdits.Name** | 数式 | `Concat(TableName, " ", RowKey)` |
 
 ---
 

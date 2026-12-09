@@ -14,7 +14,8 @@ import { fileURLToPath } from 'node:url';
 import { Workspace } from './lib/workspace.mjs';
 import { createEngines, display } from './lib/engines.mjs';
 import { createExplainer } from './lib/explainer.mjs';
-import { syncCandidates, KEY_PARTS, NEW_ROW, keyFor } from './lib/candidates.mjs';
+import { syncCandidates, KEY_PARTS, NEW_ROW, keyFor, isDerivedEntry } from './lib/candidates.mjs';
+import { createEdits } from './lib/edits.mjs';
 import { createConcepts } from './lib/concepts.mjs';
 import { createOwl } from './lib/owl.mjs';
 import { createSdlaf, outcome, patterns } from './lib/sdlaf.mjs';
@@ -61,6 +62,8 @@ const SDLAF_EDITOR_UI_PORT = Number(process.env.SDLAF_EDITOR_UI_PORT || 43632);
 // Dev's goes when the build loads it again, a published stage's stays), never in a file. Only Make v1
 // writes the rulebook file, the concept file and the model file.
 const versions = createVersions({ databaseUrl: DATABASE_URL });
+// The edits since the rows were last a saved version, so Undo and Redo go change by change (lib/edits.mjs).
+const edits = createEdits({ databaseUrl: DATABASE_URL });
 const ws = new Workspace(HUB);
 // Version 1 as the rows have it: what Switch and Reset go back to, with its hash and its name.
 let first = null;
@@ -106,12 +109,19 @@ const CANDIDATE_SOURCES = new Set(['Things', 'Properties', 'PropertyAxioms', 'Fi
 const engineOf = (req) => engines.get(req.get('X-ERB-Backend') || req.query.backend || engines.defaultId());
 const fill = (template, values) => template.replace(/\{(\w+)\}/g, (_, k) => values[k]);
 
-// Writes run one at a time, and a write that fails is undone.
+// Writes run one at a time, and a write that fails is undone. A write that changed the rows is an edit, recorded so
+// it can be taken back (Undo, Redo); one that made the rows a new baseline (a Save, a Discard, a Switch: the rows
+// are a saved version again) starts the record over. log: false for Undo and Redo themselves.
 let writing = Promise.resolve();
-function write(fn) {
+async function recordEdit(before) {
+  if (ws.baseline !== before.baseline) return edits.clear();
+  const entries = ws.diffSince(before);
+  return entries.length ? edits.record(ws.baseline, entries) : null;
+}
+function write(fn, { log = true } = {}) {
   const run = writing.catch(() => {}).then(async () => {
     const snapshot = ws.snapshot(), modelSnapshot = model.snapshot(), was = first, conceptWas = conceptFileVersion, modelWas = modelFileVersion;
-    try { return await fn(); } catch (e) { ws.restore(snapshot); model.restore(modelSnapshot); first = was; conceptFileVersion = conceptWas; modelFileVersion = modelWas; town.forget(); throw e; }
+    try { const result = await fn(); if (log) await recordEdit(snapshot); return result; } catch (e) { ws.restore(snapshot); model.restore(modelSnapshot); first = was; conceptFileVersion = conceptWas; modelFileVersion = modelWas; town.forget(); throw e; }
   });
   writing = run;
   return run;
@@ -259,6 +269,28 @@ function nameVersion(name) {
   else if (row) ws.remove('__meta__', NAME_KEY);
 }
 app.post('/api/admin/save', route((req) => write(() => saveAll(req))));
+// Undo and Redo: the change last made is taken back, or the one taken back is done again, as one. The state says
+// what each would do, in rows (the page words it), and how many changes there are to go back through.
+const describe = (change) => {
+  if (!change) return null;
+  const mine = change.entries.filter((e) => !isDerivedEntry(e));
+  return { number: change.number, derived: change.entries.length - mine.length, more: Math.max(0, mine.length - 3), total: change.entries.length,
+    shown: mine.slice(0, 3).map((e) => ({ table: e.table, key: e.key, op: e.before === null ? 'added' : e.after === null ? 'removed' : 'changed',
+      fields: e.before && e.after ? Object.keys(e.after).filter((f) => (e.before[f] ?? null) !== (e.after[f] ?? null)) : [] })) };
+};
+const editsView = async () => { const s = await edits.state(ws.baseline); return { undo: describe(s.undo), redo: describe(s.redo), undoCount: s.undoCount, redoCount: s.redoCount }; };
+app.get('/api/edits', route(async () => editsView()));
+for (const [way, undo] of [['undo', true], ['redo', false]]) {
+  app.post(`/api/edits/${way}`, route(() => write(async () => {
+    const state = await edits.state(ws.baseline), change = undo ? state.undo : state.redo;
+    if (!change) throw new Error(explainer.text(`${way}-nothing`));
+    ws.applyEntries(change.entries, undo);
+    await edits.mark(ws.baseline, change.number, undo);
+    town.forget();
+    engines.forgetSchema();
+    return { ...(await editsView()), what: describe(change), changes: ws.changes() };
+  }, { log: false })));
+}
 // A Save keeps the rows as the next version in this app's database and writes no file. Rows that say
 // what a version says are that version (1, the file, among them), under the name it was first saved
 // with. force: keep them although nothing differs from the version they are at (a conflict kept as
@@ -268,6 +300,8 @@ async function saveAll(req, { force = false } = {}) {
   if (!rows && !force) return { rows: 0, version: was, file: hubName, message: explainer.text('admin-nothing-to-save'), model: { rows: 0, version: was, file: modelFileName, error: null } };
   const hash = contentHash(ws.hub, ws.data);
   const same = await versionOfHash(hash);
+  // A version is named: a Save with no name is refused (rows that say what a version says are that version, and its name).
+  if (!same && !String(req.body?.name ?? '').trim()) throw new Error(explainer.text('versions-name-required'));
   nameVersion(same ? same.name : req.body?.name);
   const number = same ? same.number : await versions.next(was);
   if (!same) {
@@ -665,7 +699,7 @@ app.post('/api/admin/conflict', route((req) => write(async () => {
     conceptFileVersion = null;
     kept = explainer.text('conflict-file-kept');
   } catch (e) { kept = fill(explainer.text('conflict-file-not-kept'), { reason: e.message }); }
-  const saved = await saveAll(req, { force: true });
+  const saved = await saveAll({ body: { name: fill(explainer.text('versions-name-conflict'), { file: hubName }) } }, { force: true });
   return { ...saved, message: [fill(explainer.text('conflict-kept-mine'), { file: hubName, number: saved.version }), kept].filter(Boolean).join(' '), ...fileState() };
 })));
 
@@ -711,7 +745,7 @@ async function takeFiles(engine) {
         const { wrote } = await town.lay(engine, storedRows(readHub(SDLAF_FILE)));
         model.takeFile({ keepRows: true });                              // the file is what this app compares with now
         const rows = ws.changes().total;
-        if (rows) await saveAll({ body: {} });                           // the next version, in the database
+        if (rows) await saveAll({ body: { name: fill(explainer.text('versions-name-from-file'), { file }) } });   // the next version, in the database
         modelFileVersion = ws.rulebookVersion();
         if (rows) tell('model', fill(explainer.text('file-taken-model'), { file, rows, number: ws.rulebookVersion() }));
         return;
@@ -728,7 +762,7 @@ async function takeFiles(engine) {
       }
       await concepts.lay(engine, document);
       const rows = ws.changes().total;
-      if (rows) await saveAll({ body: {} });                             // the next version, in the database
+      if (rows) await saveAll({ body: { name: fill(explainer.text('versions-name-from-file'), { file: conceptFileName }) } });   // the next version, in the database
       conceptFileSeen = w.hash;
       conceptFileHeld = null;
       conceptFileVersion = ws.rulebookVersion();
@@ -982,7 +1016,13 @@ async function becomeVersion(n, engine) {
   model.settle(n);
 }
 const versionsView = async () => ({ current: ws.rulebookVersion(), hash: contentHash(ws.hub, ws.saved), name: ws.get('__meta__', NAME_KEY)?.StringValue ?? null,
-  unsaved: ws.changes().total, versions: await versionList(), conflict: conflict() });
+  unsaved: ws.changes().total, versions: await versionList(), conflict: conflict(), pending: await pendingVersion() });
+// What a Save would make of the unsaved rows: the next version (its number), or, when they say what a version says, that version.
+const pendingVersion = async () => {
+  if (!ws.changes().total) return null;
+  const twin = await versionOfHash(contentHash(ws.hub, ws.data));
+  return { number: twin ? twin.number : await versions.next(ws.rulebookVersion()), twin: twin ? twin.number : null };
+};
 const needVersion = async (n, given) => { if (!(await versionList()).some((v) => v.number === n)) throw new Error(`There is no version ${given}`); };
 app.get('/api/versions', route(async (req) => { await takeFiles(engineOf(req)); return versionsView(); }));
 app.post('/api/versions/:number/switch', route((req) => write(async () => {
@@ -993,6 +1033,7 @@ app.post('/api/versions/:number/switch', route((req) => write(async () => {
   return { ...(await versionsView()), message: fill(explainer.text('versions-switched'), { number: n }) };
 })));
 app.post('/api/versions/reset', route((req) => write(async () => {
+  if (ws.changes().total) throw new Error(fill(explainer.text('versions-unsaved'), { count: ws.changes().total }));
   await versions.forgetAll();
   await becomeVersion(1, engineOf(req));
   return { ...(await versionsView()), message: explainer.text('versions-reset-done') };

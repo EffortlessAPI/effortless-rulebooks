@@ -1685,6 +1685,44 @@ def compute_rulebook_versions_fields(record: dict) -> dict:
     return result
 
 # =============================================================================
+# RULEBOOKEDITS
+# The edits made to the rows since they were last a saved version, one row per changed row, so that Undo and Redo can take them back and forward change by change. The rows themselves are in the running app (they are the unsaved changes); this is their record, kept in the app's own database beside the versions, and never in this file. A Save, a Discard, a Switch, a file taken in and a database loaded again start the record over. The app reads and writes it with plain SQL and keeps the table out of the town: its rows are no change to save, no engine mirrors them, and Excel and the concept form leave it out.
+# =============================================================================
+
+# Level 1
+
+def calc_rulebook_edits_name(table_name, row_key):
+    """
+    Order 1. The row as the list of edits names it.
+    
+    Formula: =CONCAT({{TableName}}, " ", {{RowKey}})
+    """
+    return (_erb.erb_text(table_name) + ' ' + _erb.erb_text(row_key))
+
+
+def compute_rulebook_edits_fields(record: dict) -> dict:
+    """
+    Compute all calculated fields for RulebookEdits.
+    
+    The edits made to the rows since they were last a saved version, one row per changed row, so that Undo and Redo can take them back and forward change by change. The rows themselves are in the running app (they are the unsaved changes); this is their record, kept in the app's own database beside the versions, and never in this file. A Save, a Discard, a Switch, a file taken in and a database loaded again start the record over. The app reads and writes it with plain SQL and keeps the table out of the town: its rows are no change to save, no engine mirrors them, and Excel and the concept form leave it out.
+    """
+    result = dict(record)
+
+    # Level 1 calculations
+    try:
+        result['name'] = calc_rulebook_edits_name(result.get('table_name'), result.get('row_key'))
+    except Exception as _field_exc:
+        result['name'] = None
+        result.setdefault('_erb_errors', {})['name'] = str(_field_exc)
+
+    # Convert empty strings to None for string fields
+    for key in ['name']:
+        if result.get(key) == '':
+            result[key] = None
+
+    return result
+
+# =============================================================================
 # ERBTABLES
 # One row per table in this rulebook, mirrored from its structure by the Sync step. Security permissions and delivery features point at these rows rather than at bare table names.
 # =============================================================================
@@ -2071,6 +2109,8 @@ _ERB_COMPUTE_BY_NAME = {
     'stops': compute_stops_fields,
     'RulebookVersions': compute_rulebook_versions_fields,
     'rulebook_versions': compute_rulebook_versions_fields,
+    'RulebookEdits': compute_rulebook_edits_fields,
+    'rulebook_edits': compute_rulebook_edits_fields,
     'ERBTables': compute_erb_tables_fields,
     'erb_tables': compute_erb_tables_fields,
     'ERBFields': compute_erb_fields_fields,
@@ -2120,7 +2160,7 @@ _ERB_COMPUTE_BY_NAME = {
 
 
 # calculated_field_count bounds the runner's passes over the dataset.
-CALCULATED_FIELD_COUNT = 78
+CALCULATED_FIELD_COUNT = 79
 
 # ERB_TABLES is every table, in rulebook order.
 ERB_TABLES = [
@@ -2343,7 +2383,7 @@ ERB_TABLES = [
      'calculated': {'name'},
      'lookups': [],
      'aggregations': []},
-    {'name': 'PageTexts', 'file': 'page_texts', 'rulebook_rows': 368, 'key': 'page_text_id',
+    {'name': 'PageTexts', 'file': 'page_texts', 'rulebook_rows': 391, 'key': 'page_text_id',
      'compute': compute_page_texts_fields,
      'fields': ['page_text_id', 'text', 'name'],
      'datatypes': {'name': 'string'},
@@ -2374,6 +2414,13 @@ ERB_TABLES = [
     {'name': 'RulebookVersions', 'file': 'rulebook_versions', 'rulebook_rows': 0, 'key': 'rulebook_version_id',
      'compute': compute_rulebook_versions_fields,
      'fields': ['rulebook_version_id', 'number', 'version_name', 'hash', 'saved_at', 'base_number', 'set_aside_at', 'rows_json', 'name'],
+     'datatypes': {'name': 'string'},
+     'calculated': {'name'},
+     'lookups': [],
+     'aggregations': []},
+    {'name': 'RulebookEdits', 'file': 'rulebook_edits', 'rulebook_rows': 0, 'key': 'rulebook_edit_id',
+     'compute': compute_rulebook_edits_fields,
+     'fields': ['rulebook_edit_id', 'baseline', 'change_number', 'step_in_change', 'table_name', 'row_key', 'before_json', 'after_json', 'row_index', 'is_undone', 'edited_at', 'name'],
      'datatypes': {'name': 'string'},
      'calculated': {'name'},
      'lookups': [],

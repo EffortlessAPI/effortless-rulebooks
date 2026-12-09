@@ -13,7 +13,7 @@ const STORED_TYPES = new Set(['raw', 'relationship']);
 // after version 1 (lib/versions.mjs). The build makes them in every database like any table; here they
 // are no part of the town: not read as rows, not hashed, not saved, not mirrored by an engine (each
 // engine computes ws.tables), and not handed to Excel or the concept form (rulebookWithRows).
-export const DATABASE_TABLES = new Set(['RulebookVersions']);
+export const DATABASE_TABLES = new Set(['RulebookVersions', 'RulebookEdits']);
 const hashOf = (text) => crypto.createHash('sha256').update(text).digest('hex');
 
 // A rulebook as the text of its file: standard JSON with single-line leaves (one field or one

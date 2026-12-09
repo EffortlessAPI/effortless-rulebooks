@@ -9,7 +9,7 @@ description: 'Jessica Talisman''s South Park Ontology Explainer, as a rulebook: 
 annotations:
   erb:schema: https://example.com/cmcc-schema/v1
   erb:json: '{"_meta": {"erb": {"modules": {"schema": {"enabled": true}, "security": {"identity": "jwt", "enabled": true}, "delivery": {"enabled": true}}}}}'
-  erb:keys: $schema Name Description __meta__ Graphs Rules FiringKinds Things Portraits PortraitAliases Properties PropertyAxioms Statements Firings DisjointChecks Vocabularies VocabularyLinks CompetencyQuestions Scenarios ScenarioFactChanges ScenarioRuleSettings NodeLayouts LayoutSlots PageTexts Engines RulebookTools Stops RulebookVersions ERBTables ERBFields ERBRoles ERBUsers ERBRoleTablePermissions ERBRoleFieldPermissions ERBContextVariables ERBPackages ERBEpics ERBFeatures ERBEffortClasses ERBDeliveryDisciplines ERBBuildPhases ERBUserStories ERBAcceptanceCriteria ERBProposalSections ERBStatusSnapshots ERBStoryDependencies ERBProposalLines ERBDiscountTiers _meta
+  erb:keys: $schema Name Description __meta__ Graphs Rules FiringKinds Things Portraits PortraitAliases Properties PropertyAxioms Statements Firings DisjointChecks Vocabularies VocabularyLinks CompetencyQuestions Scenarios ScenarioFactChanges ScenarioRuleSettings NodeLayouts LayoutSlots PageTexts Engines RulebookTools Stops RulebookVersions RulebookEdits ERBTables ERBFields ERBRoles ERBUsers ERBRoleTablePermissions ERBRoleFieldPermissions ERBContextVariables ERBPackages ERBEpics ERBFeatures ERBEffortClasses ERBDeliveryDisciplines ERBBuildPhases ERBUserStories ERBAcceptanceCriteria ERBProposalSections ERBStatusSnapshots ERBStoryDependencies ERBProposalLines ERBDiscountTiers _meta
 prefixes:
   linkml: https://w3id.org/linkml/
   southpark: https://effortlessapi.github.io/effortless-rulebooks/ns/southpark#
@@ -123,6 +123,10 @@ classes:
         inlined_as_list: true
       RulebookVersions:
         range: RulebookVersions
+        multivalued: true
+        inlined_as_list: true
+      RulebookEdits:
+        range: RulebookEdits
         multivalued: true
         inlined_as_list: true
       ERBTables:
@@ -1941,6 +1945,50 @@ classes:
           erb:fieldType: calculated
           erb:nullable: false
           erb:formula: =CONCAT("v", {{Number}})
+  RulebookEdits:
+    description: 'The edits made to the rows since they were last a saved version, one row per changed row, so that Undo and Redo can take them back and forward change by change. The rows themselves are in the running app (they are the unsaved changes); this is their record, kept in the app''s own database beside the versions, and never in this file. A Save, a Discard, a Switch, a file taken in and a database loaded again start the record over. The app reads and writes it with plain SQL and keeps the table out of the town: its rows are no change to save, no engine mirrors them, and Excel and the concept form leave it out.'
+    attributes:
+      RulebookEditId:
+        description: 'Key of the row: an id the app gives each edit.'
+        range: string
+        identifier: true
+      Baseline:
+        description: 'The state of the rows this edit was made on (an id the app makes each time the rows become a saved version, are discarded or are loaded again). An edit of another baseline is of no use: its rows are gone.'
+        range: string
+      ChangeNumber:
+        description: The number of the change this row is part of. One change by the reader (a row removed, a triple stated, a file taken in) may touch many rows, and Undo and Redo take it back or forward as one.
+        range: integer
+      StepInChange:
+        description: The order of this row inside its change.
+        range: integer
+      TableName:
+        description: The table whose row was changed.
+        range: string
+      RowKey:
+        description: The key of the row that was changed.
+        range: string
+      BeforeJson:
+        description: The row as it was, as JSON text; blank when the change added it.
+        range: string
+      AfterJson:
+        description: The row as it became, as JSON text; blank when the change removed it.
+        range: string
+      RowIndex:
+        description: Where the row stands among its table's rows, so that a row taken away comes back in its place.
+        range: integer
+      IsUndone:
+        description: True while the change is taken back (it is what Redo does again). A new change drops the ones that are taken back.
+        range: boolean
+      EditedAt:
+        description: When the change was made.
+        range: datetime
+      Name:
+        description: Order 1. The row as the list of edits names it.
+        range: string
+        annotations:
+          erb:fieldType: calculated
+          erb:nullable: false
+          erb:formula: =CONCAT({{TableName}}, " ", {{RowKey}})
   ERBTables:
     description: One row per table in this rulebook, mirrored from its structure by the Sync step. Security permissions and delivery features point at these rows rather than at bare table names.
     attributes:

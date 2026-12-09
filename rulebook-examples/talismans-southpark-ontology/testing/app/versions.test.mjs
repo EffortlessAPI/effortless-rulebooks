@@ -81,7 +81,7 @@ test('saves are versions, named by a hash; any of them can be switched to, and r
     await a.api('POST', '/api/admin/save', { name: 'Kenny moves in' });
     // Version 3: the Inverse rule on, from the model's page, no name.
     await a.api('POST', '/api/sdlaf/edit', { edits: [{ op: 'patch', table: 'Reasoning', key: 'south-park', values: { InverseIsOn: true } }] });
-    await a.api('POST', '/api/admin/save', {});
+    await a.api('POST', '/api/admin/save', { name: 'A test' });
     v = await a.api('GET', '/api/versions');
     assert.deepEqual(v.versions.map((x) => [x.number, x.name]), [[1, null], [2, 'Kenny moves in'], [3, null]]);
     assert.equal(v.current, 3);
@@ -112,9 +112,9 @@ test('saves are versions, named by a hash; any of them can be switched to, and r
     // A town that says what version 1 says has version 1's hash, whatever its number.
     await a.api('POST', '/api/versions/1/switch');
     await a.api('POST', '/api/rules/inverse/switch', { on: true });
-    await a.api('POST', '/api/admin/save', {});
+    await a.api('POST', '/api/admin/save', { name: 'A test' });
     await a.api('POST', '/api/rules/inverse/switch', { on: false });
-    await a.api('POST', '/api/admin/save', {});
+    await a.api('POST', '/api/admin/save', { name: 'A test' });
     v = await a.api('GET', '/api/versions');
     assert.deepEqual([v.current, v.hash, v.versions.map((x) => x.number)], [1, original.hash, [1, 2, 3, 4]], 'saying what version 1 says is version 1 again');
 
@@ -177,7 +177,7 @@ test('Make v1 writes the three files as version 1, sets the earlier versions asi
     await a.api('POST', '/api/facts', { subject: 'Kenny', property: 'isFriendOf', object: 'Stan' });
     await a.api('POST', '/api/admin/save', { name: 'Kenny moves in' });
     await a.api('POST', '/api/sdlaf/edit', { edits: [{ op: 'patch', table: 'Reasoning', key: 'south-park', values: { InverseIsOn: true } }] });
-    await a.api('POST', '/api/admin/save', {});
+    await a.api('POST', '/api/admin/save', { name: 'A test' });
     let v = await a.api('GET', '/api/versions');
     assert.equal(v.current, 3);
     const stable = await listed(a), stableTown = await town(a), stableHash = v.hash;
@@ -203,7 +203,7 @@ test('Make v1 writes the three files as version 1, sets the earlier versions asi
     // A change after it is version 2; reset goes back to the new version 1, not to the repo's.
     const files = look(a.files);
     await a.api('POST', '/api/facts', { subject: 'Butters', property: 'isFriendOf', object: 'Stan' });
-    await a.api('POST', '/api/admin/save', {});
+    await a.api('POST', '/api/admin/save', { name: 'A test' });
     v = await a.api('GET', '/api/versions');
     assert.deepEqual([v.current, v.versions.map((x) => x.number)], [2, [1, 2]]);
     v = await a.api('POST', '/api/versions/reset');
@@ -242,7 +242,7 @@ test('version 1 is her page as it opens: Marvin is Randy\'s parent, and every ru
 // number, a hash seen before is the number it had (the widget on effortlessapi.com's How it works).
 test('a version is its hash: going back to what a version says is that version again, with its number and its name', async () => {
   const a = await app();
-  const save = async (name) => { await a.api('POST', '/api/admin/save', name ? { name } : {}); return a.api('GET', '/api/versions'); };
+  const save = async (name) => { await a.api('POST', '/api/admin/save', { name: name || 'A test' }); return a.api('GET', '/api/versions'); };
   const at = (v) => [v.current, v.hash];
   const marvin = encodeURIComponent('Marvin|isParentOf|Randy');
   try {
@@ -295,7 +295,7 @@ test('a version is its hash: going back to what a version says is that version a
 test('a cell changed a to b to c and back to a is version 1 again; the next change is version 4', async () => {
   const a = await app();
   const edit = (text) => a.api('PATCH', '/api/admin/tables/PageTexts/rows/' + encodeURIComponent(key), { Text: text });
-  const save = async () => { await a.api('POST', '/api/admin/save', {}); return a.api('GET', '/api/versions'); };
+  const save = async () => { await a.api('POST', '/api/admin/save', { name: 'A test' }); return a.api('GET', '/api/versions'); };
   let key;
   try {
     const v1 = await a.api('GET', '/api/versions');

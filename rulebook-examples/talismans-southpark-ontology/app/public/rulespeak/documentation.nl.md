@@ -694,6 +694,21 @@ _ƒ markeert een berekende kolom._
 
 | Term | Beschrijving | Toelichting |
 |------|-------------|-------------------|
+| **Rulebook Edit** | The edits made to the rows since they were last a saved version, one row per changed row, so that Undo and Redo can take them back and forward change by change. The rows themselves are in the running app (they are the unsaved changes); this is their record, kept in the app's own database beside the versions, and never in this file. A Save, a Discard, a Switch, a file taken in and a database loaded again start the record over. The app reads and writes it with plain SQL and keeps the table out of the town: its rows are no change to save, no engine mirrors them, and Excel and the concept form leave it out. | — |
+| Baseline | Een gedefinieerd attribuut. | _The state of the rows this edit was made on (an id the app makes each time the rows become a saved version, are discarded or are loaded again). An edit of another baseline is of no use: its rows are gone._ |
+| Change Number | Een gedefinieerd attribuut. | _The number of the change this row is part of. One change by the reader (a row removed, a triple stated, a file taken in) may touch many rows, and Undo and Redo take it back or forward as one._ |
+| Step in Change | Een gedefinieerd attribuut. | _The order of this row inside its change._ |
+| Table Name | Een gedefinieerd attribuut. | _The table whose row was changed._ |
+| Row Key | Een gedefinieerd attribuut. | _The key of the row that was changed._ |
+| Before JSON | Een gedefinieerd attribuut. | _The row as it was, as JSON text; blank when the change added it._ |
+| After JSON | Een gedefinieerd attribuut. | _The row as it became, as JSON text; blank when the change removed it._ |
+| Row Index | Een gedefinieerd attribuut. | _Where the row stands among its table's rows, so that a row taken away comes back in its place._ |
+| Is Undone | Waar wanneer een lege tekenreeks. | _True while the change is taken back (it is what Redo does again). A new change drops the ones that are taken back._ |
+| Edited At | Een gedefinieerd attribuut. | _When the change was made._ |
+| Name | Berekend als de table name, gevolgd door een spatie, gevolgd door de row key. | _Order 1. The row as the list of edits names it._ |
+
+| Term | Beschrijving | Toelichting |
+|------|-------------|-------------------|
 | **ERB Table** | One row per table in this rulebook, mirrored from its structure by the Sync step. Security permissions and delivery features point at these rows rather than at bare table names. | — |
 | Table Name | Een gedefinieerd attribuut. | _The rulebook table name again, kept as a plain column so it can be displayed and filtered like any other field._ |
 | Description | Een gedefinieerd attribuut. | _What this table holds. Copied from the rulebook on first sync and never overwritten afterwards, so edits made here stick._ |
@@ -1292,6 +1307,7 @@ formulering trouw maar houterig is — een signaal voor optionele herformulering
 | **DR-154 Name** | Een rulebook tool: name is gelijk aan label. |
 | **DR-155 Name** | Een stop: name is gelijk aan label. |
 | **DR-156 Name** | Een rulebook version: name wordt berekend als ‘v’, gevolgd door de number. |
+| **DR-157 Name** | Een rulebook edit: name wordt berekend als de table name, gevolgd door een spatie, gevolgd door de row key. |
 
 ## 5 Herleidbaarheid naar het schema
 
@@ -1456,6 +1472,7 @@ dezelfde logica die het regelboek opslaat, geschreven voor een zakelijke lezer._
 | **RulebookTools.Name** | formule | `Label` |
 | **Stops.Name** | formule | `Label` |
 | **RulebookVersions.Name** | formule | `Concat("v", Number)` |
+| **RulebookEdits.Name** | formule | `Concat(TableName, " ", RowKey)` |
 
 ---
 

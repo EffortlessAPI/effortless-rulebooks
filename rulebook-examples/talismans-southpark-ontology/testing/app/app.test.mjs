@@ -154,7 +154,7 @@ for (const engine of ['typescript', 'owl', 'postgres']) {
       assert.ok(page.conclusions.some((c) => c.card_text.startsWith('Worked out by the both-ways rule from')));
       // 4. Save keeps it all as the next version (in the app's database, not the file); Discard after a further edit returns to what was saved.
       const version = (await api('GET', '/api/page')).version;
-      const saved = await api('POST', '/api/admin/save');
+      const saved = await api('POST', '/api/admin/save', { name: 'A test' });
       assert.ok(saved.rows > 100);
       assert.equal(saved.version, version + 1, 'Save answers with the version it made');
       assert.equal((await api('GET', '/api/page')).version, version + 1, 'and the page shows it');

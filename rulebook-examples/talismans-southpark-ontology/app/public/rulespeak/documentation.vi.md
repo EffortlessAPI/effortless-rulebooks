@@ -694,6 +694,21 @@ _ƒ đánh dấu cột được tính._
 
 | Thuật ngữ | Mô tả | Ghi chú diễn giải |
 |------|-------------|-------------------|
+| **Rulebook Edit** | The edits made to the rows since they were last a saved version, one row per changed row, so that Undo and Redo can take them back and forward change by change. The rows themselves are in the running app (they are the unsaved changes); this is their record, kept in the app's own database beside the versions, and never in this file. A Save, a Discard, a Switch, a file taken in and a database loaded again start the record over. The app reads and writes it with plain SQL and keeps the table out of the town: its rows are no change to save, no engine mirrors them, and Excel and the concept form leave it out. | — |
+| Baseline | Thuộc tính đã được định nghĩa. | _The state of the rows this edit was made on (an id the app makes each time the rows become a saved version, are discarded or are loaded again). An edit of another baseline is of no use: its rows are gone._ |
+| Change Number | Thuộc tính đã được định nghĩa. | _The number of the change this row is part of. One change by the reader (a row removed, a triple stated, a file taken in) may touch many rows, and Undo and Redo take it back or forward as one._ |
+| Step in Change | Thuộc tính đã được định nghĩa. | _The order of this row inside its change._ |
+| Table Name | Thuộc tính đã được định nghĩa. | _The table whose row was changed._ |
+| Row Key | Thuộc tính đã được định nghĩa. | _The key of the row that was changed._ |
+| Before JSON | Thuộc tính đã được định nghĩa. | _The row as it was, as JSON text; blank when the change added it._ |
+| After JSON | Thuộc tính đã được định nghĩa. | _The row as it became, as JSON text; blank when the change removed it._ |
+| Row Index | Thuộc tính đã được định nghĩa. | _Where the row stands among its table's rows, so that a row taken away comes back in its place._ |
+| Is Undone | Đúng khi chuỗi rỗng. | _True while the change is taken back (it is what Redo does again). A new change drops the ones that are taken back._ |
+| Edited At | Thuộc tính đã được định nghĩa. | _When the change was made._ |
+| Name | Được tính bằng table name, tiếp theo là dấu cách, tiếp theo là row key. | _Order 1. The row as the list of edits names it._ |
+
+| Thuật ngữ | Mô tả | Ghi chú diễn giải |
+|------|-------------|-------------------|
 | **ERB Table** | One row per table in this rulebook, mirrored from its structure by the Sync step. Security permissions and delivery features point at these rows rather than at bare table names. | — |
 | Table Name | Thuộc tính đã được định nghĩa. | _The rulebook table name again, kept as a plain column so it can be displayed and filtered like any other field._ |
 | Description | Thuộc tính đã được định nghĩa. | _What this table holds. Copied from the rulebook on first sync and never overwritten afterwards, so edits made here stick._ |
@@ -1292,6 +1307,7 @@ nhưng còn vụng — đó là gợi ý cho một lượt biên tập lại (kh
 | **DR-154 Name** | Trường “name” của mỗi rulebook tool có cùng giá trị với trường “label” của chính rulebook tool đó. |
 | **DR-155 Name** | Trường “name” của mỗi stop có cùng giá trị với trường “label” của chính stop đó. |
 | **DR-156 Name** | Trường “name” của mỗi rulebook version được tính bằng “v”, tiếp theo là number. |
+| **DR-157 Name** | Trường “name” của mỗi rulebook edit được tính bằng table name, tiếp theo là dấu cách, tiếp theo là row key. |
 
 ## 5 Truy vết đến lược đồ
 
@@ -1456,6 +1472,7 @@ cùng một logic mà bộ quy tắc lưu trữ, được viết cho người đ
 | **RulebookTools.Name** | công thức | `Label` |
 | **Stops.Name** | công thức | `Label` |
 | **RulebookVersions.Name** | công thức | `Concat("v", Number)` |
+| **RulebookEdits.Name** | công thức | `Concat(TableName, " ", RowKey)` |
 
 ---
 

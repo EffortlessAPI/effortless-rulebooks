@@ -9756,6 +9756,121 @@ talismans-south-park-ontology-explainer:versions-make-first-already a talismans-
     talismans-south-park-ontology-explainer:pageTextId "versions-make-first-already" ;
     talismans-south-park-ontology-explainer:text "This is already version 1." .
 
+talismans-south-park-ontology-explainer:versions-name-required a talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "versions-name-required" ;
+    talismans-south-park-ontology-explainer:pageTextId "versions-name-required" ;
+    talismans-south-park-ontology-explainer:text "A version needs a name: say what this one is." .
+
+talismans-south-park-ontology-explainer:versions-name-placeholder a talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "versions-name-placeholder" ;
+    talismans-south-park-ontology-explainer:pageTextId "versions-name-placeholder" ;
+    talismans-south-park-ontology-explainer:text "Name this version" .
+
+talismans-south-park-ontology-explainer:versions-save-new a talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "versions-save-new" ;
+    talismans-south-park-ontology-explainer:pageTextId "versions-save-new" ;
+    talismans-south-park-ontology-explainer:text "Save v{number}" .
+
+talismans-south-park-ontology-explainer:versions-pending a talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "versions-pending" ;
+    talismans-south-park-ontology-explainer:pageTextId "versions-pending" ;
+    talismans-south-park-ontology-explainer:text "{count} changes, not saved yet" .
+
+talismans-south-park-ontology-explainer:versions-locked a talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "versions-locked" ;
+    talismans-south-park-ontology-explainer:pageTextId "versions-locked" ;
+    talismans-south-park-ontology-explainer:text "Save these changes as v{number}, or discard them, before anything else here: switching, making v1 and resetting wait until you do." .
+
+talismans-south-park-ontology-explainer:versions-twin-pending a talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "versions-twin-pending" ;
+    talismans-south-park-ontology-explainer:pageTextId "versions-twin-pending" ;
+    talismans-south-park-ontology-explainer:text "These say the same as v{number}: saving goes back to it, under its name." .
+
+talismans-south-park-ontology-explainer:versions-name-from-file a talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "versions-name-from-file" ;
+    talismans-south-park-ontology-explainer:pageTextId "versions-name-from-file" ;
+    talismans-south-park-ontology-explainer:text "Taken in from {file}" .
+
+talismans-south-park-ontology-explainer:versions-name-conflict a talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "versions-name-conflict" ;
+    talismans-south-park-ontology-explainer:pageTextId "versions-name-conflict" ;
+    talismans-south-park-ontology-explainer:text "Kept over the changed {file}" .
+
+talismans-south-park-ontology-explainer:bar-undo a talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "bar-undo" ;
+    talismans-south-park-ontology-explainer:pageTextId "bar-undo" ;
+    talismans-south-park-ontology-explainer:text "Undo" .
+
+talismans-south-park-ontology-explainer:bar-redo a talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "bar-redo" ;
+    talismans-south-park-ontology-explainer:pageTextId "bar-redo" ;
+    talismans-south-park-ontology-explainer:text "Redo" .
+
+talismans-south-park-ontology-explainer:undo-hint a talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "undo-hint" ;
+    talismans-south-park-ontology-explainer:pageTextId "undo-hint" ;
+    talismans-south-park-ontology-explainer:text "Undo: {what}" .
+
+talismans-south-park-ontology-explainer:redo-hint a talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "redo-hint" ;
+    talismans-south-park-ontology-explainer:pageTextId "redo-hint" ;
+    talismans-south-park-ontology-explainer:text "Redo: {what}" .
+
+talismans-south-park-ontology-explainer:undo-none a talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "undo-none" ;
+    talismans-south-park-ontology-explainer:pageTextId "undo-none" ;
+    talismans-south-park-ontology-explainer:text "Nothing to undo" .
+
+talismans-south-park-ontology-explainer:redo-none a talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "redo-none" ;
+    talismans-south-park-ontology-explainer:pageTextId "redo-none" ;
+    talismans-south-park-ontology-explainer:text "Nothing to redo" .
+
+talismans-south-park-ontology-explainer:undo-done a talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "undo-done" ;
+    talismans-south-park-ontology-explainer:pageTextId "undo-done" ;
+    talismans-south-park-ontology-explainer:text "Undone: {what}." .
+
+talismans-south-park-ontology-explainer:redo-done a talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "redo-done" ;
+    talismans-south-park-ontology-explainer:pageTextId "redo-done" ;
+    talismans-south-park-ontology-explainer:text "Redone: {what}." .
+
+talismans-south-park-ontology-explainer:undo-nothing a talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "undo-nothing" ;
+    talismans-south-park-ontology-explainer:pageTextId "undo-nothing" ;
+    talismans-south-park-ontology-explainer:text "There is nothing to undo." .
+
+talismans-south-park-ontology-explainer:redo-nothing a talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "redo-nothing" ;
+    talismans-south-park-ontology-explainer:pageTextId "redo-nothing" ;
+    talismans-south-park-ontology-explainer:text "There is nothing to redo." .
+
+talismans-south-park-ontology-explainer:edit-added a talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "edit-added" ;
+    talismans-south-park-ontology-explainer:pageTextId "edit-added" ;
+    talismans-south-park-ontology-explainer:text "added {key} to {table}" .
+
+talismans-south-park-ontology-explainer:edit-removed a talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "edit-removed" ;
+    talismans-south-park-ontology-explainer:pageTextId "edit-removed" ;
+    talismans-south-park-ontology-explainer:text "removed {key} from {table}" .
+
+talismans-south-park-ontology-explainer:edit-changed a talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "edit-changed" ;
+    talismans-south-park-ontology-explainer:pageTextId "edit-changed" ;
+    talismans-south-park-ontology-explainer:text "changed {fields} of {key} in {table}" .
+
+talismans-south-park-ontology-explainer:edit-more a talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "edit-more" ;
+    talismans-south-park-ontology-explainer:pageTextId "edit-more" ;
+    talismans-south-park-ontology-explainer:text "{what}, and {count} more" .
+
+talismans-south-park-ontology-explainer:edit-derived a talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "edit-derived" ;
+    talismans-south-park-ontology-explainer:pageTextId "edit-derived" ;
+    talismans-south-park-ontology-explainer:text "{count} rows the rules read" .
+
 talismans-south-park-ontology-explainer:conflict-unsaved a talismans-south-park-ontology-explainer:PageTexts ;
     erb:key "conflict-unsaved" ;
     talismans-south-park-ontology-explainer:pageTextId "conflict-unsaved" ;
@@ -9974,7 +10089,7 @@ talismans-south-park-ontology-explainer:version-label-short a talismans-south-pa
 talismans-south-park-ontology-explainer:bar-save-hint a talismans-south-park-ontology-explainer:PageTexts ;
     erb:key "bar-save-hint" ;
     talismans-south-park-ontology-explainer:pageTextId "bar-save-hint" ;
-    talismans-south-park-ontology-explainer:text "Saves the rows as the next version, in this app's database. No rulebook file is written: Make v1 on the Versions page does that." .
+    talismans-south-park-ontology-explainer:text "Opens the Versions page, where this version is named and saved as the next one, in this app's database. No rulebook file is written: Make v1 there does that. Ctrl or Command S does the same." .
 
 talismans-south-park-ontology-explainer:peek-button a talismans-south-park-ontology-explainer:PageTexts ;
     erb:key "peek-button" ;

@@ -19,6 +19,12 @@ const statementId = (s, p, o) => [s, p, o].join(KEY_PARTS.Statements.separator);
 // How the admin's new row of a table starts: a fact typed in there is one somebody is stating, so it is listed and
 // stated unless its boxes are cleared (unlisted and switched off it is in no list, and looked as if it was not added).
 export const NEW_ROW = { Statements: { IsListed: true, IsStated: true } };
+// A changed row that the reader did not make: a candidate the rules read (a rule application, a disjointness check),
+// or a candidate fact added or taken away with a thing, a property or an axiom. Undo and Redo describe a change by
+// the rows that are not these.
+export const DERIVED_TABLES = new Set(['Firings', 'DisjointChecks']);
+export const isDerivedEntry = (e) => DERIVED_TABLES.has(e.table)
+  || (e.table === 'Statements' && (e.before === null || e.after === null) && !(e.before ?? e.after).IsStated && !(e.before ?? e.after).IsListed);
 // The key of a row of a table whose key is made from its parts; null when a part is still blank.
 export function keyFor(table, values) {
   const made = KEY_PARTS[table];

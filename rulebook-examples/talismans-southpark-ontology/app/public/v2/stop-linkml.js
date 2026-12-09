@@ -71,6 +71,8 @@
     writing = true;
     await J.start(EXPORT);
   }
+  // Save takes in the data that is typed here and not applied yet; the next Save goes on to the Versions page.
+  window.erbSave = () => { if (!edited()) return false; $('apply').click(); return true; };
   $('data-text').addEventListener('input', mark);
   $('undo').addEventListener('click', () => { data.set(fromServer); mark(); });
   $('refresh').addEventListener('click', () => { writing = false; write(); });

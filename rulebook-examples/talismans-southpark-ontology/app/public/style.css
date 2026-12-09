@@ -534,3 +534,15 @@ button.danger { border-color: #b3261e; color: #b3261e; }
 .conflict { margin: 10px 0; color: var(--ink); }
 .conflict p { margin: 0 0 8px; max-width: 72ch; }
 .conflict-choices { display: flex; flex-wrap: wrap; gap: 8px; }
+
+/* Undo and Redo, on the header's band beside the version and Save. */
+.undoredo { display: inline-flex; gap: 2px; }
+.app-header .undoredo button { padding: 5px 7px; line-height: 0; border-radius: 9px; background: var(--glass, transparent); border: 1px solid var(--edge, var(--line)); color: #fff; }
+.app-header .undoredo button:hover:not(:disabled) { background: rgb(255 255 255 / 0.28); }
+.app-header .undoredo button:disabled { opacity: 0.4; cursor: default; }
+.undoredo svg { fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+/* The next version on the Versions page: a row of its own, to be named and saved. */
+.versions-list tr.pending td { background: color-mix(in srgb, var(--spark, #ffc857) 22%, var(--panel)); }
+.versions-list tr.pending input { width: 100%; }
+.versions-list tr.pending input:invalid { border-color: var(--alarm); }
+.versions-locked { color: var(--alarm); font-weight: 600; }
