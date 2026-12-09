@@ -82,7 +82,7 @@ test('Ctrl or Command S: a text typed on the stop is taken in first, then Save g
     assert.equal(prevented, true, 'the browser does not save the page');
     await page.until(`!document.getElementById('save').disabled`, 'the text was taken in: there is something to save');
     assert.equal(await page.run(`location.pathname`), '/v2/', 'and the stop stays');
-    assert.ok(await page.run(inFrame('stop-editor', `d.getElementById('apply').disabled`)), 'nothing is left to apply');
+    await page.until(inFrame('stop-editor', `d.getElementById('apply').disabled && !d.getElementById('data-text').classList.contains('edited')`), 'nothing is left to apply');
     // Pressed again, from the top page: the Versions page.
     await key(page, 's', { ctrlKey: true });
     await page.until(`location.pathname === '/versions.html' && !!document.getElementById('version-name')`, 'the Versions page');
@@ -102,10 +102,10 @@ test('Undo and Redo: the two buttons and Ctrl or Command Z take the last change 
     assert.ok(await page.run(`document.getElementById('undo').disabled`));
     await app.api('POST', '/api/facts', { subject: 'Kyle', property: 'isFriendOf', object: 'Shelly' });
     await page.until(`!document.getElementById('undo').disabled`, 'the change can be undone');
-    assert.equal(await page.run(`document.getElementById('undo').title`), 'Undo: changed IsStated of Kyle|isFriendOf|Shelly in Statements');
+    assert.equal(await page.run(`document.getElementById('undo').title`), 'Undo: changed IsListed, IsStated, ActivationSeq, SortOrder of Kyle|isFriendOf|Shelly in Statements');
     await page.run(`document.getElementById('undo').click()`);
     await page.until(`document.getElementById('undo').disabled && !document.getElementById('redo').disabled && document.getElementById('save').disabled`, 'taken back: nothing to save, and it can be done again');
-    assert.match(await page.run(`document.getElementById('redo').title`), /^Redo: changed IsStated of Kyle\|isFriendOf\|Shelly/);
+    assert.match(await page.run(`document.getElementById('redo').title`), /^Redo: changed IsListed, IsStated, ActivationSeq, SortOrder of Kyle\|isFriendOf\|Shelly/);
     assert.equal(await app.api('GET', '/api/admin/changes').then((s) => s.unsavedTotal), 0);
     // The key does the same, and the town's graph beside the stop follows.
     await key(page, 'z', { metaKey: true, shiftKey: true });

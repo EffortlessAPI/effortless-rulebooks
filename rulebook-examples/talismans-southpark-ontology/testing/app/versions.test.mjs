@@ -79,14 +79,14 @@ test('saves are versions, named by a hash; any of them can be switched to, and r
     // Version 2: Kenny moves in, named.
     await a.api('POST', '/api/facts', { subject: 'Kenny', property: 'isFriendOf', object: 'Stan' });
     await a.api('POST', '/api/admin/save', { name: 'Kenny moves in' });
-    // Version 3: the Inverse rule on, from the model's page, no name.
+    // Version 3: the Inverse rule on, from the model's page (a version is always named).
     await a.api('POST', '/api/sdlaf/edit', { edits: [{ op: 'patch', table: 'Reasoning', key: 'south-park', values: { InverseIsOn: true } }] });
     await a.api('POST', '/api/admin/save', { name: 'A test' });
     v = await a.api('GET', '/api/versions');
-    assert.deepEqual(v.versions.map((x) => [x.number, x.name]), [[1, null], [2, 'Kenny moves in'], [3, null]]);
+    assert.deepEqual(v.versions.map((x) => [x.number, x.name]), [[1, null], [2, 'Kenny moves in'], [3, 'A test']]);
     assert.equal(v.current, 3);
     assert.equal(new Set(v.versions.map((x) => x.hash)).size, 3, 'three different towns, three hashes');
-    assert.deepEqual(kept(a), ['2|Kenny moves in|f', '3||f']);
+    assert.deepEqual(kept(a), ['2|Kenny moves in|f', '3|A test|f']);
     const third = { hash: v.hash, facts: await listed(a), town: await town(a) };
     assert.equal(third.town, '11 stated facts, 3 conclusions, 0 contradictions');
 
@@ -120,7 +120,9 @@ test('saves are versions, named by a hash; any of them can be switched to, and r
 
     // Reset: only version 1 is left, in the database too, and the town is the file's.
     await a.api('POST', '/api/versions/3/switch');
-    await a.api('POST', '/api/facts', { subject: 'Butters', property: 'isFriendOf', object: 'Kyle' });   // unsaved: it goes too
+    await a.api('POST', '/api/facts', { subject: 'Butters', property: 'isFriendOf', object: 'Kyle' });   // unsaved: nothing else works until it is saved or discarded
+    await assert.rejects(a.api('POST', '/api/versions/reset'), /not saved yet/);
+    await a.api('POST', '/api/admin/discard');
     v = await a.api('POST', '/api/versions/reset');
     assert.deepEqual([v.current, v.unsaved, v.versions.map((x) => x.number)], [1, 0, [1]]);
     assert.deepEqual(kept(a), []);
@@ -188,7 +190,7 @@ test('Make v1 writes the three files as version 1, sets the earlier versions asi
     assert.deepEqual([v.current, v.versions.map((x) => x.number)], [1, [1]], 'version 3 is version 1, and the only one');
     assert.equal(v.hash, stableHash, 'what the rules say did not change');
     assert.deepEqual(await listed(a), stable);
-    assert.deepEqual(kept(a), ['2|Kenny moves in|t', '3||t'], 'the earlier versions are set aside, not deleted');
+    assert.deepEqual(kept(a), ['2|Kenny moves in|t', '3|A test|t'], 'the earlier versions are set aside, not deleted');
 
     // The three files say it, each as version 1.
     const [hub, model, concepts] = a.files;
@@ -273,7 +275,7 @@ test('a version is its hash: going back to what a version says is that version a
     await a.api('POST', '/api/rules/inverse/switch', { on: true });
     let v = await save();
     assert.deepEqual(at(v), at(v2), 'the same change is the same version');
-    assert.deepEqual(v.versions.map((x) => [x.number, x.name]), [[1, null], [2, 'Inverse on'], [3, null]]);
+    assert.deepEqual(v.versions.map((x) => [x.number, x.name]), [[1, null], [2, 'Inverse on'], [3, 'A test']]);
     assert.equal(v.name, 'Inverse on');
 
     // Both kinds of change, then her Reset: version 1.

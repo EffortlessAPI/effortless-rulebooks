@@ -161,8 +161,11 @@ test('One header on every page: a change made anywhere is saved from anywhere', 
     page = await openPage(`http://127.0.0.1:${port}/concepts.html`);
     await page.until(`document.getElementById('save').textContent === ${JSON.stringify(counted)}`, 'the same count on the concept form');
     assert.equal(await page.run(`document.querySelector('#steps [aria-current="page"] .long').textContent`), '1 · The concept form');
+    // Save opens the Versions page, where the version is named; saved there, it comes back to the concept form.
     await page.run(`document.getElementById('save').click()`);
-    await page.until(`!document.getElementById('unsaved').classList.contains('dirty') && /Saved/.test(document.getElementById('message').textContent)`, 'saved');
+    await page.until(`location.pathname === '/versions.html' && !!document.getElementById('version-name')`, 'the Versions page asks for a name');
+    await page.run(`(() => { const n = document.getElementById('version-name'); n.value = 'The rule on'; n.dispatchEvent(new Event('input', { bubbles: true })); document.getElementById('save-new').click(); })()`);
+    await page.until(`location.pathname === '/concepts.html' && !document.getElementById('unsaved').classList.contains('dirty') && document.getElementById('save').textContent === 'Saved'`, 'saved, and back on the concept form');
     assert.equal(read().Rules.data.find((r) => r.RuleId === 'inverse').IsEnabled, false, 'the file is not written (Save keeps a version in the app\'s database)');
     assert.equal((await app.api('GET', '/api/page')).rules.find((r) => r.rule_id === 'inverse').is_enabled, true, 'and the rows, version 2, have the rule on');
     // Her explainer, tab 1, wears the same header: a fact switched there is saved from there.

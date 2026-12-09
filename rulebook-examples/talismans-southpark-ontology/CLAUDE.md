@@ -535,6 +535,22 @@ store and no rule engine. Its README maps each fact and rule to its field.
   of this app), `"newtab"` (opens beside it) or `"back"`; a button that moves a file carries
   `"download"` or `"upload"`. The stylesheet draws the mark and `nameKinds` gives it its
   words (`kind-*` in `PageTexts`). Never make a link look like a button, or a button like a link.
+- **A version is named, and Save is the Versions page; Undo and Redo go change by change** (owner, 2026-12-09).
+  The header's Save and Ctrl or Command S (`goSave` in `admin-shared.js`; a text typed on a stop is taken in first,
+  through `window.erbSave`) open `/versions.html?save=1&return=<the page you were on>`, where the next version is a
+  row of its own (`versions.pending` from `GET /api/versions`): a name is required (the server refuses a Save with
+  none, `versions-name-required`; rows that say what a version says are that version and need none; a version
+  taken in from a file names itself), Save v<n> goes back to `return`, and Switch, Make v1 and Reset wait (the
+  server refuses them too) until the changes are saved or discarded. **Undo and Redo** are `RulebookEdits`, a
+  table of the rulebook kept in the app's database like `RulebookVersions` (`DATABASE_TABLES` in `hub.mjs`; one
+  shared reader of such tables, `lib/dbtable.mjs`; the record is `lib/edits.mjs`): `write()` in `server.js` diffs
+  the rows before and after each write (`Workspace.diffSince`) and records it as one change; `POST
+  /api/edits/undo|redo` applies it the other way (`applyEntries`). A change that makes the rows a new baseline
+  (a Save, a Discard, a Switch, a file taken in) starts the record over (`Workspace.baseline`); a new change
+  drops what was taken back. Because every write records, **a write needs the database**: with it unreachable the
+  change is refused and undone, in words. The rows a change made only for the rules to read (candidates) are
+  counted apart from the ones the reader changed (`isDerivedEntry`). `testing/app/undo.test.mjs` and
+  `save-flow.test.mjs` hold it.
 - **The rulebook's versions: version 1 is the file, the rest are rows of the app's database**
   (`app/lib/versions.mjs`, `/versions.html`; owner, 2026-11-29: "THE PLATFORM and THE RUNNING APP
   are two VERY DIFFERENT things ... v2, v3, v4 are EPHEMERAL at the project level"). Version 1 is

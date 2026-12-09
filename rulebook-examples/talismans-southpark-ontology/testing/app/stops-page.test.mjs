@@ -123,7 +123,7 @@ test('one Effortless header on both apps: each names itself, More is the same in
     await page.until(`document.getElementById('brand-app')?.textContent`, 'the header of the line of stops');
     assert.equal(await page.run(`document.getElementById('app-header').dataset.app`), 'v2');
     assert.deepEqual(await page.run(`[document.querySelector('#brand .brand-name').textContent, document.getElementById('brand-app').textContent, document.getElementById('brand').getAttribute('href')]`), [texts.brand, texts['brand-v2'], '/v2/']);
-    assert.deepEqual(await page.run(onBand), ['unsaved', 'more-menu']);
+    assert.deepEqual(await page.run(onBand), ['undoredo', 'unsaved', 'more-menu']);
     // The engines in a word or two each; the one that computed the page wears how long it took.
     await page.until(`!!document.querySelector('#engines [aria-pressed="true"] .ms')`, 'the engine at work says how long it took');
     assert.deepEqual(await page.run(`[...document.querySelectorAll('#engines [data-engine]')].map((b) => b.firstChild.textContent.trim())`), ['Postgres', 'TypeScript', 'OWL & SHACL']);
@@ -139,7 +139,7 @@ test('one Effortless header on both apps: each names itself, More is the same in
     await page.until(`location.pathname === '/v1/' && document.getElementById('brand-app')?.textContent`, 'the previous app, from More');
     assert.equal(await page.run(`document.getElementById('app-header').dataset.app`), 'v1');
     assert.deepEqual(await page.run(`[document.getElementById('brand-app').textContent, document.getElementById('brand').getAttribute('href')]`), [texts['brand-v1'], '/v1/index.html']);
-    assert.deepEqual(await page.run(onBand), ['unsaved', 'more-menu']);
+    assert.deepEqual(await page.run(onBand), ['undoredo', 'unsaved', 'more-menu']);
     assert.deepEqual(await page.run(cards), [['v2', '/v2/', null, texts['brand-v2'], true], ['v1', '/v1/', 'page', texts['brand-v1'], true]], 'the same More, the other one marked');
     assert.notEqual(await page.run(`getComputedStyle(document.querySelector('#app-header .band')).backgroundImage`), 'none', 'the header is a band of its own, not the page\'s plain background');
     // And on the band itself, in plain sight: the way to the line of stops.

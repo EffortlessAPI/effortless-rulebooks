@@ -371,7 +371,12 @@ generators, into `concept-rulebook/rulespeak/` and `concept-rulebook/explainer/`
   versions go when its database is loaded again from the rulebook file (a build, Rebuild), a
   published site's stay in its database. With unsaved changes the label says so, because the
   page is then no longer that version. Rows that say what a version says are that version (each
-  is named by a hash of what it says). `/versions.html` switches to any version, resets to only
+  is named by a hash of what it says). **Save opens `/versions.html`, where the next version is a row
+  of its own and must be named**; saved there, it comes back to the page you were on. Nothing else on
+  that page works until the changes are saved or discarded. Ctrl or Command S is Save (a text typed on
+  a stop is taken in first). **Undo and Redo** (the two buttons beside the version, Ctrl or Command Z)
+  take the last change back and do it again, change by change, back to the last saved version: the
+  record is the `RulebookEdits` table of the app's database. `/versions.html` switches to any version, resets to only
   version 1, and **Make v1** makes a version the new version 1: the one thing that writes the
   rulebook file, the concept rulebook file and the model's file, so the platform builds it. The
   versions kept until then are set aside in the database, not deleted.
@@ -635,8 +640,9 @@ the cube of the cast, once for the property chain and once for each transitive p
 | `DisjointChecks` | 42 | Every pair the disjoint rule watches |
 | `Scenarios`, `ScenarioFactChanges`, `ScenarioRuleSettings` | 8, 6, 24 | Her seven buttons, and the header's Start blank |
 | `NodeLayouts`, `LayoutSlots` | 28, 8 | Where the graph draws each node |
-| `PageTexts` | about 350 | Every string on the page and in the admin |
+| `PageTexts` | about 390 | Every string on the page and in the admin |
 | `Engines`, `RulebookTools` | 3, 28 | The engine switcher and each form's tools |
+| `RulebookEdits` | 0 | The record of the edits since the rows were last a saved version, kept in the app's database so Undo and Redo go change by change (like `RulebookVersions`, no part of the town) |
 | `Stops` | 10 | The line of stops the app opens on: each form the rulebook is shown in, the page its left side shows and the file it has |
 
 The seed data is her page's starting state: the ten teaching facts on, every rule off. A

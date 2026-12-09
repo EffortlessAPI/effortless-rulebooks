@@ -437,10 +437,11 @@ test('the first look at the concept rulebook file does not need the default engi
     assert.equal((await fetch(`http://127.0.0.1:${port}/api/rows`)).status, 200);          // as a page starts: no engine named
     const state = await app.api('GET', '/api/admin/changes');
     assert.deepEqual([state.file.exists, state.file.changedOnDisk, state.file.why, state.news], [true, false, null, null]);
-    // Without the database there is nowhere to keep a version: Save says so, and writes no file.
+    // Without the database there is nowhere to keep a version or the record of an edit: a change says so, is not
+    // made, and no file is written.
     const before = fs.readFileSync(conceptFileOf(hub), 'utf8');
-    await app.api('POST', '/api/rules/inverse/switch', { on: true });
-    await assert.rejects(app.api('POST', '/api/admin/save', { name: 'A test' }), /kept in this app's database, and .*erb_no_such_database cannot be reached/);
+    await assert.rejects(app.api('POST', '/api/rules/inverse/switch', { on: true }), /kept in this app's database, and .*erb_no_such_database cannot be reached/);
+    assert.equal((await app.api('GET', '/api/admin/changes')).unsavedTotal, 0, 'the change was undone with the write that failed');
     assert.equal(fs.readFileSync(conceptFileOf(hub), 'utf8'), before);
   } finally {
     app.stop();
