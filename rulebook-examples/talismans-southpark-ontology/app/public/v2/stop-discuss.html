@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>South Park: a stop</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/v2/stops.css">
+</head>
+<!-- The left side of the Discuss stop: a conversation that changes the town (POST /api/discuss). What it says and what it
+     did come from the server; this page only shows them. Every word is a PageTexts row. -->
+<body class="stops stop-editor stop-discuss">
+<div id="app-header"></div>
+<main class="chat">
+  <ol id="log" aria-live="polite"></ol>
+  <form id="ask">
+    <textarea id="said" rows="2" autocomplete="off"></textarea>
+    <div class="chat-buttons"><button type="submit" id="send"></button><button type="button" id="clear" class="quiet"></button></div>
+  </form>
+</main>
+<script src="/admin-shared.js"></script>
+<script src="/v2/stop-discuss.js"></script>
+</body>
+</html>

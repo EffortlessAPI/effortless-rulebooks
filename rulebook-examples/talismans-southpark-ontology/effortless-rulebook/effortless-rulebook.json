@@ -2099,6 +2099,14 @@
       {"PageTextId": "stop-adds", "Text": "What you can add here: {adds}", "Name": "stop-adds"},
       {"PageTextId": "stop-next", "Text": "Next: {stop}", "Name": "stop-next"},
       {"PageTextId": "stop-next-first", "Text": "Back to the {stop}", "Name": "stop-next-first"},
+      {"PageTextId": "stop-discuss-hello", "Text": "Tell me what should change in the town, in your own words: a new person, a fact, a rule switched on, a setting, a property schools should have. I change the model and the town editor beside this shows it.", "Name": "stop-discuss-hello"},
+      {"PageTextId": "stop-discuss-placeholder", "Text": "What should change?", "Name": "stop-discuss-placeholder"},
+      {"PageTextId": "stop-discuss-send", "Text": "Send", "Name": "stop-discuss-send"},
+      {"PageTextId": "stop-discuss-working", "Text": "Changing the town…", "Name": "stop-discuss-working"},
+      {"PageTextId": "stop-discuss-changed", "Text": "Changed", "Name": "stop-discuss-changed"},
+      {"PageTextId": "stop-discuss-clear", "Text": "New conversation", "Name": "stop-discuss-clear"},
+      {"PageTextId": "stop-discuss-you", "Text": "You", "Name": "stop-discuss-you"},
+      {"PageTextId": "stop-discuss-bot", "Text": "The town", "Name": "stop-discuss-bot"},
       {"PageTextId": "stop-drop", "Text": "Drop the workbook here, or click to choose it", "Name": "stop-drop"},
       {"PageTextId": "stop-file-hint", "Text": "Download the file with the buttons under this stop, change it in a tool of your own and upload it again: the graph beside this page follows.", "Name": "stop-file-hint"},
       {"PageTextId": "stop-owl-tab-owl", "Text": "OWL", "Name": "stop-owl-tab-owl"},
@@ -2201,7 +2209,8 @@
       {"StopId": "rulebook", "Number": 7, "Label": "Rulebook editor", "ChipLabel": "Rulebook", "Shows": "The general-purpose editor every Effortless rulebook gets, on the town's rulebook: a tool that knows nothing about the town edits it.", "Adds": "A row, a field or a formula; its own Save brings it back.", "EditorPath": "/v1/editor.html?form=sdlaf&frame=editor", "Form": "sdlaf", "FileKind": null, "OpensAlone": null, "Name": "Rulebook editor"},
       {"StopId": "portal", "Number": 8, "Label": "Bespoke App", "ChipLabel": "Bespoke App", "Shows": "A page made for this town, on the same model: South Park Street, where who lives where and who goes to school, on foot or by bus, is worked out in the page from the town's facts.", "Adds": "A person, a marriage, a parent or a school place, on the graph beside it: the street rearranges itself.", "EditorPath": "/sdlaf-model/street/", "Form": "sdlaf", "FileKind": null, "OpensAlone": null, "Name": "Bespoke App"},
       {"StopId": "excel", "Number": 9, "Label": "Excel", "ChipLabel": "Excel", "Shows": "The workbook: a sheet per table, and every rule a live formula.", "Adds": "A row or a cell, in Excel.", "EditorPath": "/v2/stop-file.html?stop=excel&frame=editor", "Form": "sdlaf", "FileKind": "excel", "OpensAlone": null, "Name": "Excel"},
-      {"StopId": "docs", "Number": 10, "Label": "Docs", "ChipLabel": "Docs", "Shows": "The rules in plain language, in 16 languages.", "Adds": "Nothing: this stop is only read.", "EditorPath": "/town-docs/documentation.html", "Form": "sdlaf", "FileKind": null, "OpensAlone": null, "Name": "Docs"}
+      {"StopId": "docs", "Number": 10, "Label": "Docs", "ChipLabel": "Docs", "Shows": "The rules in plain language, in 16 languages.", "Adds": "Nothing: this stop is only read.", "EditorPath": "/town-docs/documentation.html", "Form": "sdlaf", "FileKind": null, "OpensAlone": null, "Name": "Docs"},
+      {"StopId": "discuss", "Number": 11, "Label": "Discuss", "ChipLabel": "Discuss", "Shows": "A conversation about the town: say in words what should change and the model changes, with the town's graph beside it.", "Adds": "Anything, in words: a person, a fact, a rule, a setting, a kind of fact the town has no property for yet.", "EditorPath": "/v2/stop-discuss.html?frame=editor", "Form": "ontology", "FileKind": null, "OpensAlone": null, "Name": "Discuss"}
     ]
   },
   "RulebookVersions": {

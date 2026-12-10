@@ -76,3 +76,19 @@ body[data-max="left"] #stop-right, body[data-max="right"] #stop-left, body[data-
 .file-actions .dropbox { align-self: stretch; display: flex; align-items: center; justify-content: center; min-height: 140px; padding: 16px; border: 2px dashed var(--line); border-radius: 14px; color: var(--quiet); text-align: center; cursor: pointer; }
 .file-actions .dropbox:hover, .file-actions .dropbox.over { border-color: var(--fx-base); color: var(--fx-base); background: color-mix(in srgb, var(--fx-base) 8%, transparent); }
 .file-actions .dropbox.off { opacity: 0.45; cursor: default; }
+
+/* The Discuss stop's conversation. */
+.chat { display: flex; flex-direction: column; height: calc(100vh - 20px); min-height: 320px; padding: 10px 16px 14px; gap: 10px; }
+.chat ol { flex: 1; margin: 0; padding: 0; list-style: none; overflow: auto; display: flex; flex-direction: column; gap: 10px; }
+.turn { max-width: 92%; padding: 8px 12px; border-radius: 14px; border: 1px solid var(--line); background: var(--panel); }
+.turn.user { align-self: flex-end; background: color-mix(in srgb, var(--fx-base) 12%, var(--panel)); }
+.turn b { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--quiet); }
+.turn p { margin: 2px 0 0; white-space: normal; }
+.turn.working { opacity: 0.7; font-style: italic; }
+.did { margin: 8px 0 0; padding: 6px 0 0; border-top: 1px dashed var(--line); list-style: none; display: grid; gap: 3px; font-size: 0.86rem; }
+.did-title { font-weight: 600; color: var(--fx-base); }
+.did .bad { color: #a8201a; }
+#ask { display: flex; gap: 8px; align-items: flex-end; }
+#ask textarea { flex: 1; resize: none; font: inherit; padding: 8px 10px; border: 1px solid var(--line); border-radius: 10px; background: var(--panel); color: var(--ink); }
+.chat-buttons { display: flex; flex-direction: column; gap: 6px; }
+.chat-buttons .quiet { font-size: 0.8rem; }

@@ -20,6 +20,7 @@ import { createConcepts } from './lib/concepts.mjs';
 import { createOwl } from './lib/owl.mjs';
 import { createSdlaf, outcome, patterns } from './lib/sdlaf.mjs';
 import { createTownOntology } from './lib/town-ontology.mjs';
+import { createDiscuss } from './lib/discuss.mjs';
 import { createVersions, contentHash, NAME_KEY, VERSION_KEY } from './lib/versions.mjs';
 import { rulebookWithRows, readHub, storedRows, layOut } from './lib/hub.mjs';
 
@@ -840,6 +841,52 @@ app.post('/api/sdlaf/edit', route((req) => write(async () => {
   const result = await town.edit(engineOf(req), req.body.edits);
   return { ...result, view: await townView(req) };
 })));
+// The conversation (the Discuss stop): a language model that changes the town with the operations below, which are the ones the
+// pages use. Each is one write, so each is one change that can be undone and saved.
+const discuss = createDiscuss({
+  actionsFor: (req) => {
+    const engine = engineOf(req);
+    const sentence = (f) => `${f.subject_label} ${f.property_label} ${f.object_text}`;
+    return {
+      async describe() {
+        const page = await explainer.page(engine), view = await townView(req), s = town.level(), P = patterns(s);
+        const things = view.tables[P.things.TableName];
+        const classes = [...P.of('class'), ...P.of('conclusion'), ...P.of('defined')].filter((p) => p.ObjectClass && p.TableName === things.name);
+        return JSON.stringify({
+          individuals: things.rows.map((r) => ({ id: r[things.key], name: r.Label, classes: [...new Set(classes.filter((p) => r[p.FlagField] === true).map((p) => p.ObjectClass))] })),
+          stated_facts: page.facts.filter((f) => f.is_in_effect).map((f) => ({ id: f.statement_id, sentence: sentence(f) })),
+          rules: [...page.rules, ...page.addedRules].map((r) => ({ id: r.rule_id, name: r.label, on: r.is_enabled, says: r.explanation })),
+          concluded: view.conclusions, contradictions: view.contradictions,
+          properties: ws.rows('Properties').map((p) => ({ id: p.PropertyId, label: p.Label, holds: p.PropertyKind === 'datatype' ? 'a value' : 'a link to another individual' })),
+          settings: P.of('setting').map((p) => ({ name: p.Property, says: p.Wording, value: s.rows(p.TableName)[0][p.ObjectField] })),
+        });
+      },
+      stateFact: ({ subject, property, object }) => write(async () => {
+        const named = (x) => ws.get('Things', x)?.Label ?? x;      // an id from describe_town is as good as a name
+        const r = await explainer.addFact(engine, { subject: named(subject), property, object: ws.get('Properties', property)?.PropertyKind === 'datatype' ? object : named(object) }, { anyProperty: true });
+        town.level();
+        return r.added ? `Stated: ${subject} ${ws.get('Properties', property).Label} ${object}${r.message ? ` (${r.message})` : ''}` : (r.message || 'Nothing was stated: a fact needs a subject, a property and an object, and a thing cannot be linked to itself');
+      }),
+      unstateFact: ({ statement_id }) => write(async () => { await explainer.switchFact(engine, statement_id, false); town.level(); return `Switched off: ${statement_id}`; }),
+      switchRule: ({ rule, on }) => write(async () => { explainer.switchRule(rule, on); town.level(); return `The ${rule} rule is ${on ? 'on' : 'off'}`; }),
+      addPerson: ({ name }) => write(async () => { const r = await explainer.addThing(engine, name); town.level(); return r.created ? `Added ${name}` : `${name} is already in the town`; }),
+      addProperty: ({ label, type, applies_to }) => write(async () => {
+        const id = String(label).toLowerCase().split(/[^a-z0-9]+/).filter(Boolean).map((w, i) => (i ? w[0].toUpperCase() + w.slice(1) : w)).join('');
+        await concepts.edit(engine, [{ op: 'addColumn', table: applies_to === 'school' ? 'School' : 'Person', name: id, label, ...(type === 'link' ? { object: 'Things' } : { datatype: type === 'number' ? 'integer' : 'string' }) }]);
+        town.level();
+        return `Added the property ${id} ("${label}"): state facts with it using the id ${id}`;
+      }),
+      setSetting: ({ name, value }) => write(async () => {
+        const s = town.level(), p = patterns(s).of('setting').find((x) => x.Property === name);
+        if (!p) throw new Error(`There is no setting ${name}`);
+        const t = s.tables[p.TableName];
+        await town.edit(engine, [{ op: 'patch', table: t.name, key: s.rows(t.name)[0][t.key], values: { [p.ObjectField]: Number(value) } }]);
+        return `${p.Wording} ${value}`;
+      }),
+    };
+  },
+});
+app.post('/api/discuss', route((req) => discuss.chat(req.body.messages, req)));
 // The model's stored rows, for the explainer's witness on the model's page (as /api/rows is for her page's).
 app.get('/api/sdlaf/rows', route(async () => town.level().data));
 app.post('/api/sdlaf/conformance', route(async () => { town.level(); return modelEngines.compare(); }));
