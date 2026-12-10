@@ -423,6 +423,12 @@ previous app. And, the same day: "the new app should be at a different route. Li
   to the town on any tab is on the street within seconds. `node --test testing/app/street.test.mjs` holds the rules (Node, on
   rows made for the purpose) and the day (a real browser, on the real model). The school office page stays in `office/`,
   unlinked from the line.
+- **A property whose values are individuals is a link on the town editor** (2026-12-10; owner: a sibling added through Discuss "did not
+  show up in the UI at all"). One of her properties the model has no table for (`FactPatterns` kind `properties`, `ValueIsIndividual`)
+  is stated as an other fact; `otherLinks()` in `sdlaf.js` makes a link pattern from that row and the property's own (same fields,
+  `PropertyField` set), so the graph draws it, a drop of one person on another offers it, the cards list it and it is stated and taken
+  away like any link. Open: the Symmetric rule's mirror of such a property (the model has no field that concludes it, as
+  `Friendships.MirrorIsConcluded` does for friends), so Shelly's card does not say "is sibling of Stan" yet. `testing/app/other-links.test.mjs`.
 - **Discuss (stop 11, after Docs) is a conversation that changes the town** (owner, 2026-12-10: "we talk to the chatbot about the
   conceptual changes, and it updates the model"). `v2/stop-discuss.*` is the left side; `POST /api/discuss` (`lib/discuss.mjs`) runs a
   language model with seven tools (describe the town; state or unstate a fact; switch a rule; add a person; add a property for people

@@ -147,11 +147,12 @@
       for (const r of t.rows) {
         if (state === 'stated' ? !(isBlank(p.FlagField) || r[p.FlagField] === true) : r[p.FlagField] !== true) continue;
         if (isBlank(r[p.SubjectField]) || isBlank(r[p.ObjectField])) continue;
+        if (!isBlank(p.PropertyField) && r[p.PropertyField] !== p.Property) continue;      // one property's rows of a table that holds several
         const s = String(r[p.SubjectField]), o = String(r[p.ObjectField]), id = factId(s, p.Property, o);
         facts.push({ id, state, p, key: r[t.key], s, o, bad: clashing.has(id), rules: state === 'concluded' ? rulesOf.get(p.FactPatternId) : [] });
       }
     };
-    for (const p of kind('link')) gather(p, 'stated');
+    for (const p of linkKinds()) gather(p, 'stated');
     for (const p of kind('conclusion')) if (isBlank(p.ObjectClass)) gather(p, 'concluded');
     return { facts, clashes, clashing, rulesOf, is: (id, state) => facts.some((f) => f.id === id && f.state === state) };
   }
@@ -172,9 +173,20 @@
   function otherProps() {
     return kind('properties').flatMap((p) => {
       const t = table(p.TableName);
-      return t.rows.map((r) => ({ id: String(r[t.key]), wording: r[p.ObjectField], individuals: r[p.FlagField] === true }));
+      return t.rows.map((r) => ({ id: String(r[t.key]), wording: r[p.ObjectField], individuals: r[p.FlagField] === true, symmetric: !isBlank(p.SubjectField) && r[p.SubjectField] === true }));
     });
   }
+  // A property of hers whose values are individuals (a sibling, a mentor) and that the model has no table for is a link like
+  // any other: drawn on the graph, offered when one person is dropped on another, listed on the cards, stated and taken away
+  // the same ways. It is stated as an other fact (kind other), so each is a link pattern made here from that row and its
+  // property's: the same fields, with the property's own name.
+  const otherLinks = () => otherProps().filter((op) => op.individuals).map((op) => {
+    const o = kind('other')[0];
+    return { FactPatternId: `other:${op.id}`, Kind: 'link', Property: op.id, Wording: op.wording, InverseWording: op.symmetric ? op.wording : null, TableName: o.TableName, SubjectField: o.SubjectField, ObjectField: o.ObjectField,
+      FlagField: null, PropertyField: o.PropertyField, SeqField: o.SeqField, IsAddition: false };
+  });
+  const linkKinds = () => [...kind('link'), ...otherLinks()];
+  const patternById = (id) => [...V.patterns, ...otherLinks()].find((p) => p.FactPatternId === id);
   const otherFacts = (subject) => kind('other').flatMap((p) => {
     const t = table(p.TableName);
     return t.rows.filter((r) => String(r[p.SubjectField]) === subject).map((r) => ({ table: t.name, key: r[t.key], property: r[p.PropertyField], text: String(r[p.ObjectField]) }));
@@ -598,7 +610,7 @@
       return groups.get(g).get(wording);
     };
     const line = (p) => lineIn(p.TableName, p.Wording);
-    for (const p of [...kind('link'), ...kind('conclusion').filter((c) => isBlank(c.ObjectClass)), ...kind('record'), ...kind('attribute')]) line(p);
+    for (const p of [...linkKinds(), ...kind('conclusion').filter((c) => isBlank(c.ObjectClass)), ...kind('record'), ...kind('attribute')]) line(p);
     const put = (p, html) => line(p).push(html);
     for (const f of F.facts) {
       if (f.s !== id) continue;
@@ -630,8 +642,8 @@
     // Her properties with no column here: a value one sits with the attributes (a box to state it
     // while nothing is stated), an individual one with the other facts. Each stated fact is a chip.
     const mine = otherFacts(id);
-    for (const op of otherProps()) {
-      const chips = lineIn(op.individuals ? kind('other')[0].TableName : t.name, op.wording);
+    for (const op of otherProps().filter((x) => !x.individuals)) {      // (a property whose values are individuals is a link: its facts are above)
+      const chips = lineIn(t.name, op.wording);
       const stated = mine.filter((f) => f.property === op.id);
       for (const f of stated) {
         chips.push(`<span class="chip stated" title="${esc(T('stated-tag'))}">${op.individuals ? avatar(person(f.text), 'mini') + esc(nameOf(f.text)) : esc(f.text)}` +
@@ -699,20 +711,23 @@
   function stateLink(pattern, subject, object, edits) {
     const tt = table(pattern.TableName);
     if (object === subject) throw new Error(T('same-person'));
-    const there = tt.rows.find((r) => r[pattern.SubjectField] === subject && r[pattern.ObjectField] === object);
+    const ofProperty = (r) => isBlank(pattern.PropertyField) || r[pattern.PropertyField] === pattern.Property;
+    const there = tt.rows.find((r) => r[pattern.SubjectField] === subject && r[pattern.ObjectField] === object && ofProperty(r));
     if (there && !isBlank(pattern.FlagField)) edits.push({ op: 'patch', table: tt.name, key: there[tt.key], values: { [pattern.FlagField]: true } });
     else if (!there) edits.push({ op: 'insert', table: tt.name, values: { [tt.key]: `${subject}|${pattern.Property}|${object}`, ...worldLink(tt),
-      [pattern.SubjectField]: subject, [pattern.ObjectField]: object, ...(isBlank(pattern.FlagField) ? {} : { [pattern.FlagField]: true }) } });
+      [pattern.SubjectField]: subject, [pattern.ObjectField]: object, ...(isBlank(pattern.FlagField) ? {} : { [pattern.FlagField]: true }),
+      ...(isBlank(pattern.PropertyField) ? {} : { [pattern.PropertyField]: pattern.Property, [pattern.SeqField]: nextSeq(kind('other')[0]) }) } });
   }
+  // The number the next other fact is stated with: after every other fact and every record.
+  const nextSeq = (o) => Math.max(0, ...table(o.TableName).rows.map((r) => r[o.SeqField]), ...kind('record').flatMap((p) => table(p.TableName).rows.map((r) => r[p.SeqField]))) + 1;
   // The edits that state a fact with one of her properties the model has no column for: an other fact.
   function stateOther(propertyId, subject, text, edits) {
     const op = otherProps().find((x) => x.id === propertyId);
     const o = kind('other')[0], tt = table(o.TableName);
     const object = op.individuals ? named(text, edits) : text;
     if (op.individuals && object === subject) throw new Error(T('same-person'));
-    const seq = Math.max(0, ...tt.rows.map((r) => r[o.SeqField]), ...kind('record').flatMap((p) => table(p.TableName).rows.map((r) => r[p.SeqField]))) + 1;
     edits.push({ op: 'insert', table: tt.name, values: { [tt.key]: factId(subject, propertyId, object), ...worldLink(tt),
-      [o.SubjectField]: subject, [o.PropertyField]: propertyId, [o.ObjectField]: object, [o.SeqField]: seq } });
+      [o.SubjectField]: subject, [o.PropertyField]: propertyId, [o.ObjectField]: object, [o.SeqField]: nextSeq(o) } });
   }
   // The edits that state one fact of a pattern about a subject, from what a reader typed.
   function stating(pattern, subject, text, edits) {
@@ -1010,12 +1025,12 @@
     if (personCard && d.flag && d.on !== undefined && !d.recordSwitch) return edit([{ op: 'patch', table: things().name, key: personCard.dataset.id, values: { [d.flag]: d.on === '1' } }]);
     if (d.recordSwitch) return edit([{ op: 'patch', table: d.recordSwitch, key: d.key, values: { [d.flag]: d.on === '1' } }]);
     if (d.unstate) {
-      const p = V.patterns.find((x) => x.FactPatternId === d.unstate);
+      const p = patternById(d.unstate);
       return edit([isBlank(p.FlagField) ? { op: 'remove', table: p.TableName, key: d.key } : { op: 'patch', table: p.TableName, key: d.key, values: { [p.FlagField]: false } }]);
     }
     if (d.stateLink) {
       const edits = [];
-      try { stateLink(V.patterns.find((x) => x.FactPatternId === d.stateLink), d.s, d.o, edits); } catch (err) { return say(err.message, true); }
+      try { stateLink(patternById(d.stateLink), d.s, d.o, edits); } catch (err) { return say(err.message, true); }
       return edits.length ? edit(edits) : null;
     }
     if (d.remove) return edit([{ op: 'remove', table: d.remove, key: d.key }]);
@@ -1116,7 +1131,7 @@
       menu.className = 'link-menu card';
       document.body.appendChild(menu);
     }
-    const options = kind('link').filter((p) => !fact || p.FactPatternId !== fact.p.FactPatternId);
+    const options = linkKinds().filter((p) => !fact || p.FactPatternId !== fact.p.FactPatternId);
     // Beside a stop it is a small menu: an x to leave it, a bin to take the link away, and for a link already
     // there, the others it could point at.
     menu.classList.toggle('compact', GRAPH);
@@ -1159,7 +1174,7 @@
       if (fact) unstate(fact);
       if (b.dataset.linkInstead) unstate(F.facts.find((f) => f.state === 'stated' && String(f.key) === b.dataset.linkInstead));
       if (b.dataset.linkAs) {
-        try { stateLink(kind('link').find((p) => p.FactPatternId === b.dataset.linkAs), s, o, edits); } catch (err) { return say(err.message, true); }
+        try { stateLink(linkKinds().find((p) => p.FactPatternId === b.dataset.linkAs), s, o, edits); } catch (err) { return say(err.message, true); }
       }
       return edits.length ? edit(edits) : null;
     };
