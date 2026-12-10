@@ -3365,6 +3365,11 @@ south-park-ontology-in-sdlaf:inferences-hint a south-park-ontology-in-sdlaf:Page
     south-park-ontology-in-sdlaf:pageTextId "inferences-hint" ;
     south-park-ontology-in-sdlaf:text "Facts nobody stated, concluded by the rules that are on." .
 
+south-park-ontology-in-sdlaf:defined-title a south-park-ontology-in-sdlaf:PageTexts ;
+    erb:key "defined-title" ;
+    south-park-ontology-in-sdlaf:pageTextId "defined-title" ;
+    south-park-ontology-in-sdlaf:text "What is defined" .
+
 south-park-ontology-in-sdlaf:none-concluded a south-park-ontology-in-sdlaf:PageTexts ;
     erb:key "none-concluded" ;
     south-park-ontology-in-sdlaf:pageTextId "none-concluded" ;
@@ -4335,6 +4340,14 @@ south-park-ontology-in-sdlaf:Randy-isParentOf-Shelly a south-park-ontology-in-sd
     south-park-ontology-in-sdlaf:parenthoodId "Randy|isParentOf|Shelly" ;
     south-park-ontology-in-sdlaf:reasoning south-park-ontology-in-sdlaf:south-park ;
     south-park-ontology-in-sdlaf:parent south-park-ontology-in-sdlaf:Individuals-Randy ;
+    south-park-ontology-in-sdlaf:child south-park-ontology-in-sdlaf:Individuals-Shelly ;
+    south-park-ontology-in-sdlaf:isStatedAsParentOf true ;
+    south-park-ontology-in-sdlaf:isStatedAsChildOf false .
+
+south-park-ontology-in-sdlaf:Stan-isParentOf-Kyle a south-park-ontology-in-sdlaf:Parenthoods ;
+    erb:key "Stan|isParentOf|Kyle" ;
+    south-park-ontology-in-sdlaf:parenthoodId "Stan|isParentOf|Kyle" ;
+    south-park-ontology-in-sdlaf:parent south-park-ontology-in-sdlaf:Individuals-Stan ;
     south-park-ontology-in-sdlaf:child south-park-ontology-in-sdlaf:Individuals-Shelly ;
     south-park-ontology-in-sdlaf:isStatedAsParentOf true ;
     south-park-ontology-in-sdlaf:isStatedAsChildOf false .

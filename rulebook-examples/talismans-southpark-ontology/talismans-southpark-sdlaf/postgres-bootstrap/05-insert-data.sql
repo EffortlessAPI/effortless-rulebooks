@@ -90,6 +90,9 @@ VALUES ('Randy|isParentOf|Stan', 'south-park', 'Randy', 'Stan', TRUE, FALSE) ON 
 INSERT INTO parenthoods (parenthood_id, reasoning, parent, child, is_stated_as_parent_of, is_stated_as_child_of)
 VALUES ('Randy|isParentOf|Shelly', 'south-park', 'Randy', 'Shelly', TRUE, FALSE) ON CONFLICT (parenthood_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, parent = EXCLUDED.parent, child = EXCLUDED.child, is_stated_as_parent_of = EXCLUDED.is_stated_as_parent_of, is_stated_as_child_of = EXCLUDED.is_stated_as_child_of;
 
+INSERT INTO parenthoods (parenthood_id, reasoning, parent, child, is_stated_as_parent_of, is_stated_as_child_of)
+VALUES ('Stan|isParentOf|Kyle', NULL, 'Stan', 'Shelly', TRUE, FALSE) ON CONFLICT (parenthood_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, parent = EXCLUDED.parent, child = EXCLUDED.child, is_stated_as_parent_of = EXCLUDED.is_stated_as_parent_of, is_stated_as_child_of = EXCLUDED.is_stated_as_child_of;
+
 -- ----------------------------------------------------------------------------
 -- Marriages: One row per stated isSpouseOf fact. A marriage has no direction: her Symmetric rule is the same row read from its second partner's end, a conclusion unless that partner stated it too.
 -- ----------------------------------------------------------------------------
@@ -1097,6 +1100,9 @@ VALUES ('inferences-title', 'What follows') ON CONFLICT (page_text_id) DO UPDATE
 
 INSERT INTO page_texts (page_text_id, text)
 VALUES ('inferences-hint', 'Facts nobody stated, concluded by the rules that are on.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('defined-title', 'What is defined') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
 VALUES ('none-concluded', 'Nothing is concluded yet. Switch a rule on.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;

@@ -396,6 +396,11 @@ test('the graph beside a stop: from blank, an arrow drawn from a ring states a l
     await page.run(fire('pointerdown', [3, 3], '#graph'));
     await page.run(town(`d.querySelector('#rules input[data-rule="SymmetricIsOn"]').click() || true`));
     await page.until(town(`!d.querySelector('#graph .edge.con[data-rules="symmetric"]')`), 'the rule off again');
+    // Every line of What follows says why on hover: the rule that concluded it and what the rulebook says that rule is
+    // (the school is a School by the range of attends); What is defined says how, by the field that decides it.
+    await page.until(town(`!!d.querySelector('#inferences li[data-light="fact:SouthParkElementary|isA|School"]')`), 'the school is a School');
+    assert.match(await page.run(town(`d.querySelector('#inferences li[data-light="fact:SouthParkElementary|isA|School"]').title`)), /Domain and range.*the place attended is a School/);
+    await page.run(town(`d.querySelector('#rules input[data-rule="SymmetricIsOn"]') && true`));
     // Whoever is picked shows their values beside them (an age is a value, not a link to somebody).
     await app.api('POST', '/api/admin/tables/Statements/rows', { Graph: 'south-park', Subject: 'Stan', Property: 'hasAge', ObjectValue: '10', IsStated: true });
     await page.until(town(`d.querySelector('#graph [data-node="Stan"] title').textContent.includes('10')`), 'Stan has an age');

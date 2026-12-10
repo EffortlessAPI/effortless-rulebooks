@@ -534,9 +534,22 @@
       const rules = pattern ? F.rulesOf.get(pattern.FactPatternId) : [];
       const sentence = triple(nameOf(s), pattern ? pattern.Wording : p, pattern && !isBlank(pattern.ObjectClass) ? pattern.ObjectClass : nameOf(o));
       const key = fact ? fact.key : (pattern && !isBlank(pattern.ObjectClass) ? s : null);
-      return `<li data-light="fact:${esc(id)}"${ruleAttr(rules)}>${key === null ? sentence : dag((fact ? fact.p : pattern).TableName, (fact ? fact.p : pattern).FlagField, key, sentence)}${by(rules)}</li>`;
+      // Why: the rules that concluded it, each as the rulebook describes it (hover, after a pause).
+      const why = [rules.length ? T('concluded-by', { rule: ruleNames(rules) }) : '', ...rules.map((r) => fields.find((f) => f.name === r.ObjectField)?.description)].filter(Boolean).join(' ');
+      return `<li data-light="fact:${esc(id)}"${ruleAttr(rules)} title="${esc(why)}">${key === null ? sentence : dag((fact ? fact.p : pattern).TableName, (fact ? fact.p : pattern).FlagField, key, sentence)}${by(rules)}</li>`;
     });
     $('inferences').innerHTML = [...clashes, ...concluded].join('') || `<li class="none">${esc(T('none-concluded'))}</li>`;
+    // What the town defines (FactPatterns kind defined: a class its own formulas decide, never stated and never concluded
+    // by a rule): each individual that is one now, as a sentence of its own, under What follows.
+    const defined = kind('defined').flatMap((c) => things().rows.filter((r) => r[c.FlagField] === true).map((r) => {
+      const id = String(r[things().key]);
+      // How: the field the town's rulebook decides it by, as the rulebook describes it (hover, after a pause).
+      const how = table(c.TableName).fields.find((f) => f.name === c.FlagField)?.description ?? '';
+      return `<li data-light="who:${esc(id)}" title="${esc(how)}">${dag(c.TableName, c.FlagField, id, triple(esc(r.Label), c.Wording, className(c)))}</li>`;
+    }));
+    $('defined-title').hidden = $('defined').hidden = !defined.length;
+    $('defined').innerHTML = defined.join('');
+    document.querySelector('.town-grid').classList.toggle('nothing-follows', !concluded.length && !clashes.length && !defined.length);
 
     // The rest of the town's counts (the ones a rule already shows are beside that rule).
     const shown = new Set([...counted.values()].filter(Boolean).map((f) => f.name));
