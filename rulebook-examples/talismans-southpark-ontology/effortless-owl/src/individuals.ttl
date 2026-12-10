@@ -16108,7 +16108,8 @@ talismans-south-park-ontology-explainer:graph a talismans-south-park-ontology-ex
     talismans-south-park-ontology-explainer:shows "Talisman's explainer: the cast, the links between them and what follows." ;
     talismans-south-park-ontology-explainer:adds "A fact, by the form or by dragging one person onto another; a rule, by its switch." ;
     talismans-south-park-ontology-explainer:editorPath "/v1/index.html?frame=editor" ;
-    talismans-south-park-ontology-explainer:form "ontology" .
+    talismans-south-park-ontology-explainer:form "ontology" ;
+    talismans-south-park-ontology-explainer:opensAlone "left" .
 
 talismans-south-park-ontology-explainer:Stops-owl a talismans-south-park-ontology-explainer:Stops ;
     erb:key "owl" ;

@@ -2406,7 +2406,7 @@ ERB_TABLES = [
      'aggregations': []},
     {'name': 'Stops', 'file': 'stops', 'rulebook_rows': 10, 'key': 'stop_id',
      'compute': compute_stops_fields,
-     'fields': ['stop_id', 'number', 'label', 'chip_label', 'shows', 'adds', 'editor_path', 'form', 'file_kind', 'name'],
+     'fields': ['stop_id', 'number', 'label', 'chip_label', 'shows', 'adds', 'editor_path', 'form', 'file_kind', 'opens_alone', 'name'],
      'datatypes': {'name': 'string'},
      'calculated': {'name'},
      'lookups': [],

@@ -567,6 +567,7 @@ SELECT
   t.editor_path,                                                                -- The page of this app the stop shows on its left side: the stop's own editor. The town's graph is on the right of every stop.
   t.form,                                                                       -- Which form of the rulebook the stop acts on (ontology, concept or sdlaf): the header's engines, tools and files are that form's.
   t.file_kind,                                                                  -- The kind of file the stop sends out and takes back (owl, linkml or excel); blank for a stop that is edited in place or only read.
+  t.opens_alone,                                                                -- Which side of the stop opens with the whole page, until a reader shares it out in this browser (left or right; blank for both sides). The Graph stop opens on its own left side, her page, because the town's graph on the right is a graph of the same town.
   calc_stops_name(t.stop_id) AS name                                            -- Order 1. The stop's name.
 FROM stops t;
 
