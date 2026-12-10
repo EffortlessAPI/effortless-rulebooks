@@ -41,6 +41,11 @@ SHACL, 3 LinkML, 4 Ontology editor, 5 Concept editor, 6 Postgres database, 7 Rul
 9 Excel, 10 Docs, and back to the Graph. Every stop is the same page: the stop's own editor on the left and, on the
 right of every stop, the town's graph, so each editor shows itself to be one more view of exactly that graph. A
 change made on either side is on the other. The stops are rows of the rulebook's `Stops` table.
+The Bespoke App is **South Park Street**: a purely client-side page that arranges the town's day from its facts. Spouses
+live together, with their children who go to school; grandparents, children with no parent in town and children who are not
+in a school each have a house of their own. Children walk to their school and back every day, unless it is a big school (the
+model says so, from the number of students): then a bus takes them all. Add a spouse, a parent or a place at a school and the
+street rearranges itself. Docs is the model's documentation in all 16 languages, with a language picker.
 
 This is being built stop by stop ([SLICE-PLAN.md](SLICE-PLAN.md) is the design and says what is done). Today the
 line, the shared page and the graph beside every stop are there; on the OWL stop the Turtle is edited on the page

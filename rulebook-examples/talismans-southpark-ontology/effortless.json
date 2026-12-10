@@ -127,6 +127,16 @@
     },
     {
       "IsSSoTTranspiler": false,
+      "Name": "townrulebooktodocumentation",
+      "RelativePath": "/app/public/town-docs",
+      "CommandLine": "rulebook-to-documentation -i ../../../talismans-southpark-sdlaf/effortless-rulebook/talismans-southpark-sdlaf-rulebook.json -p languages=all -p rulespeak=true",
+      "IsDisabled": false,
+      "LastVersionUsed": "v2026.12.04.1411",
+      "LastUrl": "https://effortless-rulebook-to-documenta-v2026-12-04-1411-cmvbd4phczmeg.7pktzg2z971j0.cpln.app",
+      "Description": "The town model's rules in plain language, in 16 languages, with the language picker (the Docs stop, /town-docs/documentation.html). Written inside the app's folder for the same reason as the ontology's: the page is 25 MB, is not committed, and a published stage only has what the steps inside the app's folder make at publish. The model's own folder keeps its English page (rulebooktorulespeak there)."
+    },
+    {
+      "IsSSoTTranspiler": false,
       "Name": "rulebooktoexplainerdag",
       "RelativePath": "/explainer",
       "CommandLine": "rulebook-to-explainer-dag -i ../effortless-rulebook/effortless-rulebook.json -p languages=all",

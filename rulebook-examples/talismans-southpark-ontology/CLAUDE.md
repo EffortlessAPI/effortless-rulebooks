@@ -413,6 +413,25 @@ previous app. And, the same day: "the new app should be at a different route. Li
 - **Text on a stop is shown as code** (`v2/code.js`, `CodeView`: Turtle, YAML, JSON coloured by what each piece
   is; `read` for a text that is read, `edit` for a textarea, which keeps its id and value over a coloured sheet).
   A new text view uses it; never a bare `<pre>` or `<textarea>`.
+- **The Bespoke App (stop 8) is South Park Street** (2026-12-10; `talismans-southpark-sdlaf/street/`, served at
+  `/sdlaf-model/street/`: a page of the model's own, like the office, so it may name the model's tables). It does something
+  with the town other than edit it, and everything it does is client-side orchestration of facts the model already says
+  (`GET /api/sdlaf`): `plan.js` decides who lives with whom (spouses together; a child who has a parent and attends a school
+  lives at that parent's; everybody else has a house of their own) and `street.js` runs the day (who walks, who rides the
+  school bus when `IsBigSchool` says the school is big, back home in the afternoon). It states no fact and holds no rule of the
+  ontology: a place somebody attends that is not known to be a school yet is no house and no school, and is said so. A change
+  to the town on any tab is on the street within seconds. `node --test testing/app/street.test.mjs` holds the rules (Node, on
+  rows made for the purpose) and the day (a real browser, on the real model). The school office page stays in `office/`,
+  unlinked from the line.
+- **The model's rulebook editor follows the town** (2026-12-10): the editor's own database is kept level with the live rows
+  (`followTownEditor` in `server.js`, over `mirrorOf` in `lib/engines.mjs`, the Postgres engine's own mirror) after every
+  write and at every look of the header (`GET /api/admin/changes` says how it stands as `editor`). It writes no file. An editor
+  that is not running is no error; one rebuilt from the file loads the file's rows and the next look puts the town's back.
+  Tests start the app with `SDLAF_EDITOR_PG_PORT=1` (`startApp`) so they never touch a real editor's database.
+- **Docs (stop 10) is the model's documentation in all 16 languages**, with the language picker: the build step
+  `townrulebooktodocumentation` runs `rulebook-to-documentation -p languages=all -p rulespeak=true` on the model's rulebook and
+  writes `app/public/town-docs/` (the 25 MB `documentation.html` is not committed, like the ontology's; a published stage makes
+  it at publish because it is inside the app's folder). The model's own folder keeps its English `rulespeak.html`.
 - **Stops made for the line** are `v2/stop-*.html` with their script: `stop-owl` (the ontology's Turtle edited on the
   page: Apply the text is `POST /api/owl/import`, the platform's one reader; the SHACL beside it is the town's and
   only read), `stop-linkml` (the stop's form as a LinkML schema and data, written by the server's `linkml-export`

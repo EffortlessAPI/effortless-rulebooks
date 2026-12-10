@@ -1219,7 +1219,7 @@ const WITNESS_SOURCES = new Set(['erb_runtime.ts', 'erb_sdk.ts']);
 app.use('/sdlaf-model/explainer/rulebook-explainer-dag/typescript', (req, res, next) => (WITNESS_SOURCES.has(req.path.slice(1)) ? next() : res.status(404).end()),
   express.static(path.join(SDLAF_DIR, 'effortless-typescript'), { maxAge: 0 }));
 // (office: the school office page, a page of the model's own made by Claude from one sentence; it reads /api/sdlaf and holds no rules)
-for (const folder of ['rulespeak', 'explainer', 'office']) app.use(`/sdlaf-model/${folder}`, express.static(path.join(SDLAF_DIR, folder), { maxAge: 0 }));
+for (const folder of ['rulespeak', 'explainer', 'office', 'street']) app.use(`/sdlaf-model/${folder}`, express.static(path.join(SDLAF_DIR, folder), { maxAge: 0 }));
 // Two sets of pages (owner, 2026-12-08: "the new app should be at a different route. Like /v1/ old pages, /v2/ new
 // pages"). /v2/ is the line of stops (public/v2/), and the app opens there. /v1/ is the previous app, the four tabs:
 // the pages of public/ itself, which also keep the addresses they always had (/index.html, /admin.html, and / with
