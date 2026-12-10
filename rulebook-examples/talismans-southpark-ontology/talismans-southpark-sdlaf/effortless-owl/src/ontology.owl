@@ -1872,7 +1872,7 @@ south-park-ontology-in-sdlaf:Parenthoods
     rdfs:subClassOf [ a owl:Restriction ; owl:onProperty south-park-ontology-in-sdlaf:child ; owl:maxCardinality "1"^^xsd:nonNegativeInteger ] ;
     owl:hasKey ( erb:key ) .
 
-[] a owl:AllDifferent ; owl:distinctMembers ( south-park-ontology-in-sdlaf:Marvin-isParentOf-Randy south-park-ontology-in-sdlaf:Randy-isParentOf-Stan south-park-ontology-in-sdlaf:Randy-isParentOf-Shelly south-park-ontology-in-sdlaf:Stan-isParentOf-Kyle ) .
+[] a owl:AllDifferent ; owl:distinctMembers ( south-park-ontology-in-sdlaf:Marvin-isParentOf-Randy south-park-ontology-in-sdlaf:Randy-isParentOf-Stan south-park-ontology-in-sdlaf:Randy-isParentOf-Shelly ) .
 
 south-park-ontology-in-sdlaf:Portraits
     owl:hasKey ( erb:key ) .

@@ -4344,14 +4344,6 @@ south-park-ontology-in-sdlaf:Randy-isParentOf-Shelly a south-park-ontology-in-sd
     south-park-ontology-in-sdlaf:isStatedAsParentOf true ;
     south-park-ontology-in-sdlaf:isStatedAsChildOf false .
 
-south-park-ontology-in-sdlaf:Stan-isParentOf-Kyle a south-park-ontology-in-sdlaf:Parenthoods ;
-    erb:key "Stan|isParentOf|Kyle" ;
-    south-park-ontology-in-sdlaf:parenthoodId "Stan|isParentOf|Kyle" ;
-    south-park-ontology-in-sdlaf:parent south-park-ontology-in-sdlaf:Individuals-Stan ;
-    south-park-ontology-in-sdlaf:child south-park-ontology-in-sdlaf:Individuals-Shelly ;
-    south-park-ontology-in-sdlaf:isStatedAsParentOf true ;
-    south-park-ontology-in-sdlaf:isStatedAsChildOf false .
-
 # === Individuals: Portraits ===
 
 south-park-ontology-in-sdlaf:Portraits-Marvin a south-park-ontology-in-sdlaf:Portraits ;

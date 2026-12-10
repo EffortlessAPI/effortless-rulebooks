@@ -90,9 +90,6 @@ VALUES ('Randy|isParentOf|Stan', 'south-park', 'Randy', 'Stan', TRUE, FALSE) ON 
 INSERT INTO parenthoods (parenthood_id, reasoning, parent, child, is_stated_as_parent_of, is_stated_as_child_of)
 VALUES ('Randy|isParentOf|Shelly', 'south-park', 'Randy', 'Shelly', TRUE, FALSE) ON CONFLICT (parenthood_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, parent = EXCLUDED.parent, child = EXCLUDED.child, is_stated_as_parent_of = EXCLUDED.is_stated_as_parent_of, is_stated_as_child_of = EXCLUDED.is_stated_as_child_of;
 
-INSERT INTO parenthoods (parenthood_id, reasoning, parent, child, is_stated_as_parent_of, is_stated_as_child_of)
-VALUES ('Stan|isParentOf|Kyle', NULL, 'Stan', 'Shelly', TRUE, FALSE) ON CONFLICT (parenthood_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, parent = EXCLUDED.parent, child = EXCLUDED.child, is_stated_as_parent_of = EXCLUDED.is_stated_as_parent_of, is_stated_as_child_of = EXCLUDED.is_stated_as_child_of;
-
 -- ----------------------------------------------------------------------------
 -- Marriages: One row per stated isSpouseOf fact. A marriage has no direction: her Symmetric rule is the same row read from its second partner's end, a conclusion unless that partner stated it too.
 -- ----------------------------------------------------------------------------

@@ -23,8 +23,8 @@
     dcterms:source <https://southpark-ontology-explainer.jessica-tali-7056.chatgpt.site/>, <https://jessicatalisman.substack.com/p/what-is-an-ontology> ;
     erb:translationSummary "0 dl, 0 shacl, 0 sparql-only, 2 untranslated" ;
     rdfs:comment "Outside OWL 2 RL (inside OWL 2 DL): the definition of southpark:BigSchool (a minimum cardinality); the definition of southpark:BigSchoolStudent (an existential, owl:someValuesFrom, in an equivalence)." ;
-    owl:versionIRI <https://effortlessapi.github.io/effortless-rulebooks/ns/southpark/version/d47e2b26f47f3949> ;
-    owl:versionInfo "d47e2b26f47f3949" .
+    owl:versionIRI <https://effortlessapi.github.io/effortless-rulebooks/ns/southpark/version/c174efd61429a95d> ;
+    owl:versionInfo "c174efd61429a95d" .
 
 dcterms:title a owl:AnnotationProperty .
 dcterms:description a owl:AnnotationProperty .
@@ -232,7 +232,6 @@ southpark:Randy a owl:NamedIndividual ;
 explainer:Stan a owl:NamedIndividual, explainer:Person ;
     rdfs:label "Stan" ;
     southpark:hasAge "10"^^xsd:integer ;
-    southpark:isParentOf southpark:Shelly ;
     southpark:isFriendOf southpark:Kyle ;
     explainer:attends explainer:SouthParkElementary ;
     explainer:hasGradeLevel "4"^^xsd:integer ;

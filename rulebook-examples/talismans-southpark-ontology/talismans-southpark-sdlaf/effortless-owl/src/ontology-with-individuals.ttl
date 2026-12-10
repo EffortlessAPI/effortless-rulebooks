@@ -1873,7 +1873,7 @@ south-park-ontology-in-sdlaf:Parenthoods
     rdfs:subClassOf [ a owl:Restriction ; owl:onProperty south-park-ontology-in-sdlaf:child ; owl:maxCardinality "1"^^xsd:nonNegativeInteger ] ;
     owl:hasKey ( erb:key ) .
 
-[] a owl:AllDifferent ; owl:distinctMembers ( south-park-ontology-in-sdlaf:Marvin-isParentOf-Randy south-park-ontology-in-sdlaf:Randy-isParentOf-Stan south-park-ontology-in-sdlaf:Randy-isParentOf-Shelly south-park-ontology-in-sdlaf:Stan-isParentOf-Kyle ) .
+[] a owl:AllDifferent ; owl:distinctMembers ( south-park-ontology-in-sdlaf:Marvin-isParentOf-Randy south-park-ontology-in-sdlaf:Randy-isParentOf-Stan south-park-ontology-in-sdlaf:Randy-isParentOf-Shelly ) .
 
 south-park-ontology-in-sdlaf:Portraits
     owl:hasKey ( erb:key ) .
@@ -6247,14 +6247,6 @@ south-park-ontology-in-sdlaf:Randy-isParentOf-Shelly a owl:NamedIndividual , sou
     south-park-ontology-in-sdlaf:parenthoodId "Randy|isParentOf|Shelly" ;
     south-park-ontology-in-sdlaf:reasoning south-park-ontology-in-sdlaf:south-park ;
     south-park-ontology-in-sdlaf:parent south-park-ontology-in-sdlaf:Individuals-Randy ;
-    south-park-ontology-in-sdlaf:child south-park-ontology-in-sdlaf:Individuals-Shelly ;
-    south-park-ontology-in-sdlaf:isStatedAsParentOf true ;
-    south-park-ontology-in-sdlaf:isStatedAsChildOf false .
-
-south-park-ontology-in-sdlaf:Stan-isParentOf-Kyle a owl:NamedIndividual , south-park-ontology-in-sdlaf:Parenthoods ;
-    erb:key "Stan|isParentOf|Kyle" ;
-    south-park-ontology-in-sdlaf:parenthoodId "Stan|isParentOf|Kyle" ;
-    south-park-ontology-in-sdlaf:parent south-park-ontology-in-sdlaf:Individuals-Stan ;
     south-park-ontology-in-sdlaf:child south-park-ontology-in-sdlaf:Individuals-Shelly ;
     south-park-ontology-in-sdlaf:isStatedAsParentOf true ;
     south-park-ontology-in-sdlaf:isStatedAsChildOf false .
