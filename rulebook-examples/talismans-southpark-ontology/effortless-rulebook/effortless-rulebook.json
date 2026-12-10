@@ -2065,7 +2065,6 @@
       { "PageTextId": "app-v1-text", "Text": "Four tabs: Talisman's explainer and the town as two sides of one coin, then the forms down the line. The five-part series One Town, One Ontology shows this one.", "Name": "app-v1-text" },
       { "PageTextId": "app-here", "Text": "You are here", "Name": "app-here" },
       { "PageTextId": "app-open", "Text": "Open", "Name": "app-open" },
-      { "PageTextId": "more-blank-text", "Text": "Switch every fact and every rule off, and build the town up from nothing.", "Name": "more-blank-text" },
       { "PageTextId": "stop-page-title", "Text": "South Park: {stop}", "Name": "stop-page-title" },
       { "PageTextId": "stop-graph-label", "Text": "The town's graph, always in view", "Name": "stop-graph-label" },
       { "PageTextId": "stop-adds", "Text": "What you can add here: {adds}", "Name": "stop-adds" },
