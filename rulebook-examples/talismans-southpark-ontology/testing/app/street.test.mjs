@@ -66,7 +66,9 @@ test('the day on the street, on the real model: on foot to a small school, by bu
     await app.api('POST', '/api/rules/domain/switch', { on: true });
     await page.until(`window.street && street.plan()?.schools.length === 1`, 'a street with a school');
     assert.ok(await page.run(`!!document.querySelector('.school[data-school="SouthParkElementary"] .playground') && !document.querySelector('.building')`), 'once it is a school it has a playground, and is no plain building');
-    assert.ok(await page.run(`(() => { const s = document.querySelector('.school > rect').getBoundingClientRect(), p = document.querySelector('.playground').getBoundingClientRect(); return p.x >= s.right - 20 && p.width > 100; })()`), 'beside the building');
+    assert.ok(await page.run(`(() => { const s = document.querySelector('.school > rect').getBoundingClientRect(), p = document.querySelector('.playground').getBoundingClientRect(); return p.x >= s.right - 20 && p.width > 60; })()`), 'beside the building');
+    const yard = `(() => { const st = document.querySelector('#street'); return document.querySelector('.playground').getBoundingClientRect().width / (st.getBoundingClientRect().width / st.viewBox.baseVal.width); })()`;
+    const small = await page.run(yard);
     await page.run(`street.setTime(0.05)`);
     const p = await page.run(`street.plan()`);
     assert.deepEqual(homes(p), ['Kyle', 'Marvin+Randy+Sharon+Shelly+Stan'], 'Randy and Sharon are married, their children live with them (Stan goes to school, Shelly does not) and Randy lives with his parent');
@@ -115,6 +117,7 @@ test('the day on the street, on the real model: on foot to a small school, by bu
     assert.match(await page.run(`document.querySelector('.school .neon.flicker-on')?.style.animationDelay || 'none'`), /^-\d+ms$/, 'the redrawn sign carries on from where it was');
     // A big school is bigger than a small one, and has a parking lot in front of its playground, where the bus waits when it is not in use.
     assert.equal(await page.run(`document.querySelectorAll('.school.big .parking-lot').length`), 1, 'a big school has a lot');
+    assert.ok(await page.run(yard) > small * 1.3, 'the big school\'s playground is bigger than the small school\'s was');
     const wall = await page.run(`(() => { const r = document.querySelector('.school > rect'); return [r.width.baseVal.value, r.height.baseVal.value]; })()`);
     assert.ok(wall[0] >= 340 && wall[1] >= 120, `a big school is bigger than the 230 x 84 of a small one: ${wall}`);
     const lot = await page.run(`(() => { const l = document.querySelector('.parking-lot rect').getBoundingClientRect(), p = document.querySelector('.playground rect').getBoundingClientRect(); return [l.x, l.right, p.x, p.right, l.y, p.bottom]; })()`);
@@ -177,6 +180,7 @@ test('children at school are dragged from one school to another: the town change
     assert.equal(await page.run(`document.querySelectorAll('.person .badge').length`), 0, 'so nobody wears the bus');
     assert.equal(await page.run(`document.querySelectorAll('.parking-lot').length`), 0, 'the lot goes with it');
     assert.ok(await page.run(`[...document.querySelectorAll('.neon')].every((n) => n.dataset.neon === 'off')`), 'and the sign flickers out');
+    await new Promise((r) => setTimeout(r, 900));          // Kyle walks to his new school before he is picked up again
     // And back: the first school has three again, the sign flickers on, the three wear the bus.
     const [bx, by] = await centre('.person[data-person="Kyle"] .ring');
     const [sx, sy] = await centre(`.school[data-school="${SPE}"] > rect`);
