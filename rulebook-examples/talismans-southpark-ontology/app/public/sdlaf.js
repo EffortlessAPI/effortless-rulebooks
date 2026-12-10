@@ -29,7 +29,7 @@
   const FRAMED = new URLSearchParams(location.search).get('frame');
   const GRAPH = FRAMED === 'graph', TABLES = FRAMED === 'tables';
   if (TABLES) tab = 'model';
-  let shownTable = null;                         // ?frame=tables: the table in view
+  let shownTable = window.RulebookAdmin.recall('town:@table') || null;                         // ?frame=tables: the table in view
   let onlyUsed = true;                           // ?frame=tables: candidate rows nothing uses are left out
   let popped = null;                             // ?frame=graph: the individual whose card is open over the graph
   // Beside a stop the key under the graph says what a hand does there (its own PageTexts row).
@@ -858,7 +858,7 @@
     const adder = generated ? '' : `<tr class="new">${t.fields.map((f) => (f.stored
       ? `<td>${control(f, f.relatedTo === worldTable().name ? worldKey() : null, `data-new-cell="${esc(f.name)}" placeholder="${esc(f.name)}" aria-label="${esc(f.name)}"`)}</td>` : '<td></td>')).join('')}` +
       `<td><button type="button" class="small" data-insert="${esc(name)}">${esc(T('add-row'))}</button></td></tr>`;
-    const rowsHtml = `<div class="gridwrap"><table class="rows" data-table="${esc(name)}"><thead><tr>${head}<th></th></tr></thead><tbody>${body}${adder}</tbody></table></div>`;
+    const rowsHtml = `<div class="gridwrap" data-scroll-key="town:${esc(name)}"><table class="rows" data-table="${esc(name)}"><thead><tr>${head}<th></th></tr></thead><tbody>${body}${adder}</tbody></table></div>`;
     return `<div class="tablehead" id="table-${esc(name)}"><h3>${esc(name)}</h3><p>${esc(t.description)}</p></div>` +
       (folded ? `<details class="candidates" data-grid="${esc(name)}" open><summary>${esc(T('grid-candidates', { count: t.rows.length }))}</summary>${rowsHtml}</details>` : rowsHtml);
   }
@@ -875,7 +875,7 @@
     const left = t.rows.length - rows.length;
     return `<div class="tablehead" id="table-${esc(name)}"><h3>${esc(name)}</h3><p>${esc(t.description)}</p>` +
       `<p class="table-count">${esc(T('tables-rows', { count: rows.length }))}${left ? ` · ${esc(T('tables-hidden', { count: left }))}` : ''}</p></div>` +
-      `<div class="gridwrap"><table class="rows" data-table="${esc(name)}"><thead><tr>${head}<th></th></tr></thead><tbody>${body}${adder}</tbody></table></div>`;
+      `<div class="gridwrap" data-scroll-key="town:${esc(name)}"><table class="rows" data-table="${esc(name)}"><thead><tr>${head}<th></th></tr></thead><tbody>${body}${adder}</tbody></table></div>`;
   }
   function renderGrids() {
     const names = Object.keys(V.tables);
@@ -887,11 +887,14 @@
       const item = (n) => `<button type="button" data-show-table="${esc(n)}" aria-pressed="${n === shownTable}"><span>${esc(n)}</span><small>${V.tables[n].rows.length}</small></button>`;
       $('model-index').innerHTML = `<label class="only-used"><input type="checkbox" data-only-used ${onlyUsed ? 'checked' : ''}> ${esc(T('tables-filter'))}</label>` +
         `<span class="list-title">${esc(T('tables-own'))}</span>${own.map(item).join('')}<span class="list-title">${esc(T('tables-other'))}</span>${rest.map(item).join('')}`;
+      window.RulebookAdmin.remember('town:@table', shownTable);
       $('model').innerHTML = grid(shownTable);
+      window.RulebookAdmin.restoreScroll($('model'));
       return;
     }
     $('model-index').innerHTML = `<span>${esc(T('model-index'))}</span>` + names.map((n) => `<a href="#table-${esc(n)}">${esc(n)}</a>`).join('');
     $('model').innerHTML = names.map(grid).join('');
+    window.RulebookAdmin.restoreScroll($('model'));
   }
 
   // ---- everything the model knows about one individual, by how it is known

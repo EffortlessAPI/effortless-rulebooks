@@ -186,3 +186,9 @@ html.framed-graph #graph .node.hot .shape { stroke: var(--fx); stroke-width: 3.5
 html.framed-graph #graph.lighting .edge.lit, html.framed-graph #graph.lighting .node.lit { opacity: 1; }
 html.framed-graph #graph.lighting .edge:not(.lit) { opacity: 0.07; }
 html.framed-graph #graph.lighting .node:not(.lit) { opacity: 0.25; }
+
+/* The key column of a table editor inside a stop is hidden unless it is switched on: the pinned column is then the next one. */
+html.framed-editor:not(.show-id) #grid:not(:has(#new-row)) .pin-next { position: sticky; left: 0; z-index: 2; background: var(--panel); box-shadow: 1px 0 0 var(--line); }
+html.framed-editor:not(.show-id) #grid:not(:has(#new-row)) th.pin-next { z-index: 4; }
+/* the stripes of the Postgres stop's tables are see-through; a pinned cell must not be */
+html.framed-tables #model table.rows tbody tr:nth-child(even) td:first-child { background: color-mix(in srgb, var(--snow) 60%, var(--panel)); }

@@ -550,3 +550,8 @@ button.danger { border-color: #b3261e; color: #b3261e; }
 /* The line of stops has the Excel and the OWL files under the stop itself (the buttons in the footer, and the drop box on the
    Excel stop): More does not offer them again. The controls stay in the header, since the stop's buttons press them. */
 #more-menu[data-app="v2"] #export, #more-menu[data-app="v2"] #import-label, #more-menu[data-app="v2"] #owl-menu { display: none; }
+
+/* ---- the first column of every grid stays in view when the grid is scrolled sideways (the key, or its name) ---- */
+#grid .pin, table.rows :is(th, td):first-child { position: sticky; left: 0; z-index: 2; background: var(--panel); box-shadow: 1px 0 0 var(--line); }
+#grid th.pin, table.rows th:first-child { z-index: 4; }
+#new-row td.pin, table.rows tr.new td:first-child { background: var(--flare-soft, var(--panel)); }

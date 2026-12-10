@@ -20,6 +20,30 @@ window.RulebookAdmin = (function () {
   // A grid inside a stop: what is done to a row (take it away; Add, on the new line) is at the END of the row, and
   // taking away is a bin. Anywhere else it leads the row, in words. lead: the cell's html; cells: the row's others.
   const rowOf = (lead, cells) => (FRAME ? cells + lead : lead + cells);
+  // The first data column of a grid stays in view when the grid is scrolled sideways: the cells of the key (or, where the key
+  // column is not shown, of the next one) carry these classes (style.css, framed.css).
+  const pin = (i) => (i === 0 ? ' pin' : i === 1 ? ' pin-next' : '');
+  // Where each grid was scrolled, and which table was open, kept in this browser (F5, another stop and back). A scroller names
+  // itself with data-scroll-key; restoreScroll() puts each one back where it was left, and a scroll saves its place.
+  const MEMORY = 'southpark.grids';
+  const memory = () => { try { return JSON.parse(localStorage.getItem(MEMORY) || '{}'); } catch { return {}; } };
+  const remember = (key, value) => { const m = memory(); m[key] = value; try { localStorage.setItem(MEMORY, JSON.stringify(m)); } catch { /* a private window: not kept */ } };
+  const recall = (key) => memory()[key];
+  const saving = new Map();
+  document.addEventListener('scroll', (e) => {
+    const el = e.target, key = el.dataset?.scrollKey;
+    if (!key) return;
+    if (el._restored && el.scrollLeft === el._restored.x && el.scrollTop === el._restored.y) { el._restored = null; return; }   // the scroll that restoring made is not a reader's
+    clearTimeout(saving.get(el));
+    saving.set(el, setTimeout(() => remember(key, { x: Math.round(el.scrollLeft), y: Math.round(el.scrollTop) }), 120));
+  }, true);
+  function restoreScroll(root = document) {
+    for (const el of root.querySelectorAll('[data-scroll-key]')) {
+      const at = recall(el.dataset.scrollKey) || { x: 0, y: 0 };
+      el.scrollLeft = at.x; el.scrollTop = at.y;
+      el._restored = { x: el.scrollLeft, y: el.scrollTop };
+    }
+  }
   const binCell = (key, words) => (FRAME
     ? `<td class="row-end"><button type="button" class="x bin" data-delete="${esc(key)}" title="${esc(words)}" aria-label="${esc(words)}"><svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path d="M3 4.5h10M6.5 4.5V3h3v1.5M4.5 4.5l.6 8.5h5.8l.6-8.5M6.8 7v4M9.2 7v4"/></svg></button></td>`
     : `<td><button type="button" class="x" data-delete="${esc(key)}">${esc(words)}</button></td>`);
@@ -823,5 +847,5 @@ window.RulebookAdmin = (function () {
     };
   }
 
-  return { rowOf, binCell, reveal, esc, isMeta, steps, line, header, formJobs: FORM_JOBS, showVersion, nameKinds, showConflict, toolList, compareEngines, changeLines, jobs };
+  return { rowOf, binCell, pin, remember, recall, restoreScroll, reveal, esc, isMeta, steps, line, header, formJobs: FORM_JOBS, showVersion, nameKinds, showConflict, toolList, compareEngines, changeLines, jobs };
 })();

@@ -602,6 +602,49 @@ test('the Excel stop has the download and a drop box on its own page, the footer
   } finally { await page.close(); app.stop(); }
 });
 
+test('every grid keeps its first column in view when scrolled sideways, and remembers its table and where it was scrolled', async () => {
+  const app = await startApp({ engine: 'typescript', port: PORT, env: env() });
+  const page = await openPage(`${BASE}/v2/?stop=postgres`);
+  const left = (expression) => inFrame('stop-editor', expression);
+  const pinned = (cell) => `(() => { const w = d.querySelector('.gridwrap'), c = w.querySelector('${cell}'); return [Math.round(c.getBoundingClientRect().left - w.getBoundingClientRect().left), Math.round(w.scrollLeft), w.scrollWidth > w.clientWidth + 100]; })()`;
+  try {
+    await page.size(1400, 800);
+    await page.until(left(`d.querySelector('#model-index [data-show-table="Individuals"]')`), 'the list of the model\'s tables');
+    await page.run(left(`d.querySelector('#model-index [data-show-table="Individuals"]').click()`));
+    await page.until(left(`d.querySelector('.gridwrap[data-scroll-key="town:Individuals"] tbody tr')`), 'the Individuals table');
+    const [at0, , wide] = await page.run(left(pinned('tbody tr:first-child td:first-child')));
+    assert.equal(wide, true, 'the table is wider than the window: it scrolls sideways');
+    // Scrolled across, the first cell (Stan, Marvin...) is still where it was.
+    await page.run(left(`(() => { const w = d.querySelector('.gridwrap'); w.scrollLeft = 600; w.scrollTop = 20; return true; })()`));
+    await new Promise((r) => setTimeout(r, 400));
+    const [at, scrolled] = await page.run(left(pinned('tbody tr:first-child td:first-child')));
+    assert.ok(scrolled >= 500, `it was scrolled (${scrolled})`);
+    assert.ok(Math.abs(at - at0) <= 2, `the first column stays where it was (${at0} then ${at})`);
+    assert.ok(Math.abs((await page.run(left(`Math.round(d.querySelector('.gridwrap thead th:first-child').getBoundingClientRect().left - d.querySelector('.gridwrap').getBoundingClientRect().left)`))) - at0) <= 2, 'and so does its heading');
+    // F5: the same table, scrolled to the same place.
+    const where = await page.run(left(`[Math.round(d.querySelector('.gridwrap').scrollLeft), Math.round(d.querySelector('.gridwrap').scrollTop)]`));   // (a table of seven rows has no room to scroll down)
+    await new Promise((r) => setTimeout(r, 300));
+    await page.run(`location.reload(); true`);
+    await page.until(left(`d.querySelector('.gridwrap[data-scroll-key="town:Individuals"] tbody tr')`), 'the same table again');
+    await page.until(left(`d.querySelector('.gridwrap').scrollLeft > 500`), 'the scroll put back');
+    assert.deepEqual(await page.run(left(`[Math.round(d.querySelector('.gridwrap').scrollLeft), Math.round(d.querySelector('.gridwrap').scrollTop)]`)), where);
+    // Another table has a place of its own.
+    await page.run(left(`d.querySelector('#model-index [data-show-table="Parenthoods"]').click()`));
+    await page.until(left(`d.querySelector('.gridwrap[data-scroll-key="town:Parenthoods"]')`), 'another table');
+    assert.equal(await page.run(left(`Math.round(d.querySelector('.gridwrap').scrollLeft)`)), 0, 'which was not scrolled');
+    // The ontology form's grid (its key column is hidden inside a stop: the next one is pinned) and the concept form's.
+    await page.run(`location.href = '/v2/?stop=ontology'`);
+    await page.until(left(`d.querySelector('#grid tbody tr td')`), 'the ontology form\'s grid');
+    await page.run(left(`(d.documentElement.classList.add('show-id'), true)`));
+    assert.equal(await page.run(left(`getComputedStyle(d.querySelector('#grid tbody td.pin')).position`)), 'sticky', 'with its key column shown, the key is pinned');
+    await page.run(left(`(d.documentElement.classList.remove('show-id'), true)`));
+    assert.equal(await page.run(left(`getComputedStyle(d.querySelector('#grid tbody td.pin-next')).position`)), 'sticky', 'with it hidden, the next column is');
+    await page.run(`location.href = '/v2/?stop=concepts'`);
+    await page.until(left(`d.querySelector('#grid tbody td.pin-next')`), 'the concept form\'s grid');
+    assert.equal(await page.run(left(`getComputedStyle(d.querySelector('#grid tbody td.pin-next')).position`)), 'sticky');
+  } finally { await page.close(); app.stop(); }
+});
+
 test('the Postgres stop: the whole model as a database tool shows it, one table at a time, without the candidate rows nothing uses', async () => {
   const app = await startApp({ engine: 'typescript', port: PORT, env: env() });
   const page = await openPage(`${BASE}/v2/?stop=postgres`);
