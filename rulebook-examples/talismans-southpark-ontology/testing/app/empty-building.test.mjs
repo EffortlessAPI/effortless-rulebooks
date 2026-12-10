@@ -24,3 +24,19 @@ for (const engine of ['typescript', 'postgres', 'owl']) {
     } finally { app.stop(); }
   });
 }
+
+test('the card says it beside School, and the chip goes when somebody attends', async () => {
+  const { openPage } = await import('./browser.mjs');
+  const app = await startApp({ engine: 'typescript', port: 43272 });
+  const page = await openPage('http://127.0.0.1:43272/sdlaf.html?backend=typescript');
+  const card = `(document.querySelector('.person[data-id="${NORTH}"]')?.textContent || '')`;
+  try {
+    await app.api('POST', '/api/sdlaf/edit', { edits: [{ op: 'insert', table: 'Individuals', values: { IndividualId: NORTH, Label: 'North Park Elementary', Reasoning: 'south-park', SortOrder: 9, IsAssertedSchool: true } }] });
+    await page.run('location.reload()');
+    await page.until(`${card}.includes('Empty building')`, 'the chip');
+    assert.match(await page.run(card), /School.*Empty building|Empty building.*School/s);
+    await app.api('POST', '/api/sdlaf/edit', { edits: [{ op: 'insert', table: 'Enrollments', values: { EnrollmentId: `Kyle|attends|${NORTH}`, Reasoning: 'south-park', Student: 'Kyle', School: NORTH } }] });
+    await page.run('location.reload()');
+    await page.until(`document.querySelector('.person[data-id="${NORTH}"]') && !${card}.includes('Empty building')`, 'the chip gone');
+  } finally { await page.close(); app.stop(); }
+});
