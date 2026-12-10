@@ -57,7 +57,7 @@ test('the Symmetric rule concludes the mirror of a symmetric property the model 
     assert.ok((await concluded()).includes('Shelly|isSiblingOf|Stan'), 'and so does the town');
     const town = await app.api('GET', '/api/sdlaf');
     assert.equal(town.tables.Reasoning.rows[0].CountOfMirroredOtherFacts, 1, 'counted with the other conclusions');
-    assert.match(town.tables.Reasoning.rows[0].Summary, /1 conclusions/);
+    assert.match(town.tables.Reasoning.rows[0].Summary, /3 conclusions/, 'the seed\'s spouse and friend mirrors and this one');
     // Stated both ways: nothing to conclude.
     await app.api('POST', '/api/sdlaf/edit', { edits: [{ op: 'insert', table: 'OtherFacts', values: { OtherFactId: 'Shelly|isSiblingOf|Stan', Reasoning: 'south-park', Subject: 'Shelly', Property: 'isSiblingOf', ObjectText: 'Stan', StatedSeq: 2 } }] });
     assert.ok(!(await concluded()).includes('Shelly|isSiblingOf|Stan'), 'a mirror that is stated is not concluded');
