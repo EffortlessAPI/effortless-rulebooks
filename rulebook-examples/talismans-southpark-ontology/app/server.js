@@ -58,7 +58,7 @@ if (SDLAF_FILE !== SDLAF_SOURCE && !fs.existsSync(SDLAF_FILE)) fs.copyFileSync(S
 const SDLAF_DATABASE_URL = process.env.SDLAF_DATABASE_URL || `postgresql://postgres@localhost:5432/erb_${SDLAF_SLUG.replace(/-/g, '_')}`;
 const SDLAF_EDITOR_UI_PORT = Number(process.env.SDLAF_EDITOR_UI_PORT || 43632);
 // The model's rulebook editor has a database of its own (pinned in the model's start.sh); the town's rows are kept in it
-// (followTownEditor), so the editor shows the town as it is now and not the file's.
+// (followTownEditor, when the editor is opened), so the editor shows the town as it is now and not the file's.
 const SDLAF_EDITOR_PG_PORT = Number(process.env.SDLAF_EDITOR_PG_PORT || 43633);
 
 // The versions of the rulebook (lib/versions.mjs): version 1 is the rulebook file as this app finds
@@ -89,9 +89,11 @@ const owl = createOwl({ ws, concepts });
 const model = new Workspace(SDLAF_FILE);
 const modelEngines = createEngines({ ws: model, projectDir: SDLAF_DIR, repoRoot: REPO, databaseUrl: SDLAF_DATABASE_URL, engineRows: () => ws.rows('Engines') });
 const town = createSdlaf({ hub: ws, sdlaf: model, explainer, syncCandidates });
-// The model's rulebook editor follows the town: its database is kept level with the town's live rows after every
-// change and at every look (a rebuild of the editor loads the file again, and the next look puts the rows back). An editor
-// that is not running has nothing to follow, which is no error; any other failure is said once and is in /api/health.
+// The model's rulebook editor follows the town, but only when somebody goes to it (owner, 2026-12-10: "leave the editor out of all
+// updates except when the rulebook tab is selected directly"): its database is made level with the town's live rows when the editor's
+// page is opened (GET and POST /api/editor, which the stop and the More link go through), not after every change. A rebuild of the
+// editor loads the file again, and the next opening puts the rows back. An editor that is not running has nothing to follow, which
+// is no error; any other failure is said once and is in /api/health.
 const townEditor = mirrorOf({ ws: model, databaseUrl: process.env.SDLAF_EDITOR_DATABASE_URL || `postgresql://postgres@127.0.0.1:${SDLAF_EDITOR_PG_PORT}/effortless-rulebook`, slug: SDLAF_SLUG });
 const editorFollows = { state: 'not running', error: null, at: null };
 // An editor whose database was built before the town's schema changed (a column, a table) cannot hold the town's rows: it is asked to
@@ -149,7 +151,7 @@ async function recordEdit(before) {
 function write(fn, { log = true } = {}) {
   const run = writing.catch(() => {}).then(async () => {
     const snapshot = ws.snapshot(), modelSnapshot = model.snapshot(), was = first, conceptWas = conceptFileVersion, modelWas = modelFileVersion;
-    try { const result = await fn(); if (log) await recordEdit(snapshot); followTownEditor(); return result; } catch (e) { ws.restore(snapshot); model.restore(modelSnapshot); first = was; conceptFileVersion = conceptWas; modelFileVersion = modelWas; town.forget(); throw e; }
+    try { const result = await fn(); if (log) await recordEdit(snapshot); return result; } catch (e) { ws.restore(snapshot); model.restore(modelSnapshot); first = was; conceptFileVersion = conceptWas; modelFileVersion = modelWas; town.forget(); throw e; }
   });
   writing = run;
   return run;
@@ -277,7 +279,7 @@ app.post('/api/admin/tables/:table/rows', adminWrite(async (req, table, next) =>
 app.delete('/api/admin/tables/:table/rows/:key', adminWrite((req, table) => { ws.remove(table, req.params.key); }));
 
 // How things stand. The pages ask every few seconds, which is also when a file saved from outside is taken in.
-app.get('/api/admin/changes', route(async (req) => { await takeFiles(engineOf(req)); followTownEditor(); return { ...fileState(), pending: await pendingVersion(), editor: { ...editorFollows } }; }));
+app.get('/api/admin/changes', route(async (req) => { await takeFiles(engineOf(req)); return { ...fileState(), pending: await pendingVersion(), editor: { ...editorFollows } }; }));
 // The header every page wears (RulebookAdmin.header in admin-shared.js), in one request: its words
 // (the ontology rulebook's PageTexts, on every page), the engines of the form the page acts on (the
 // model computes on its own), that form's tools and rulebook editor, and how things stand.
@@ -1174,7 +1176,7 @@ const editorAt = (form, flag, port) => {
 const EDITORS = {
   ontology: editorAt('ontology', '--editor', EDITOR_UI_PORT),
   concept: editorAt('concept', '--concept-editor', CONCEPT_EDITOR_UI_PORT),
-  sdlaf: editorAt('sdlaf', '--sdlaf-editor', SDLAF_EDITOR_UI_PORT),
+  sdlaf: { ...editorAt('sdlaf', '--sdlaf-editor', SDLAF_EDITOR_UI_PORT), follows: true },
 };
 const editorOf = (req) => {
   const editor = EDITORS[String(req.query.form ?? '')];
@@ -1210,10 +1212,12 @@ async function editorAnswers(editor) {
 // running | starting (its launcher is at work: how long, and its last lines) | failed (the launcher gave up: why) | stopped
 async function editorState(editor) {
   const { form, url } = editor;
-  if (await editorAnswers(editor)) return { form, url, state: 'running' };
-  if (editor.launcher) return { form, url, state: 'starting', seconds: Math.round((Date.now() - editor.startedAt) / 1000), tail: editor.tail.slice(-4) };
-  if (editor.failed) return { form, url, state: 'failed', reason: editor.failed };
-  return { form, url, state: 'stopped' };
+  // follows: the editor is made level with the town when it is opened, so a link to it goes through its page (editor.html)
+  const more = editor.follows ? { follows: true } : {};
+  if (await editorAnswers(editor)) return { form, url, state: 'running', ...more };
+  if (editor.launcher) return { form, url, state: 'starting', seconds: Math.round((Date.now() - editor.startedAt) / 1000), tail: editor.tail.slice(-4), ...more };
+  if (editor.failed) return { form, url, state: 'failed', reason: editor.failed, ...more };
+  return { form, url, state: 'stopped', ...more };
 }
 // One launcher at a time: each runs the effortless CLI in this project before it starts its container.
 // A launcher has done its work when its editor answers. It is left following the container's log
@@ -1228,7 +1232,7 @@ function startEditor(editor) {
   editor.launcher = launching.then(() => new Promise((resolve) => {
     fs.mkdirSync(RUN_DIR, { recursive: true });
     const log = fs.createWriteStream(path.join(RUN_DIR, `editor-${editor.form}.log`));
-    const env = editor.base ? { ...process.env, EDITOR_BASE_PATH: editor.base } : process.env;
+    const env = editor.base ? { ...cliEnv(), EDITOR_BASE_PATH: editor.base } : cliEnv();   // the editor without Docker runs the `effortless` command: the app's own, as the jobs' are
     const child = spawn('bash', [START_SCRIPT, editor.flag], { cwd: PROJECT, env, stdio: ['ignore', 'pipe', 'pipe'] });
     editor.child = child;
     const keep = (data) => { log.write(data); editor.tail = [...editor.tail, ...String(data).split('\n').map((l) => l.trim()).filter(Boolean)].slice(-12); };
@@ -1263,11 +1267,17 @@ function startEditor(editor) {
 // The launchers go with the app, however it is stopped.
 process.on('exit', () => { for (const editor of Object.values(EDITORS)) editor.child?.kill(); });
 for (const signal of ['SIGINT', 'SIGTERM', 'SIGHUP']) process.on(signal, () => process.exit(0));
-app.get('/api/editor', route((req) => editorState(editorOf(req))));
+// An editor that follows the town is made level with it when it is opened, before the page goes there (editor.js asks here).
+async function openedEditor(editor) {
+  const state = await editorState(editor);
+  if (state.state === 'running' && editor.follows) await followTownEditor();
+  return state;
+}
+app.get('/api/editor', route((req) => openedEditor(editorOf(req))));
 app.post('/api/editor/start', route(async (req) => {
   const editor = editorOf(req);
   if (!(await editorAnswers(editor))) startEditor(editor);
-  return editorState(editor);
+  return openedEditor(editor);
 }));
 
 app.use('/rulebook-explainer-dag', express.static(path.join(PROJECT, 'explainer/rulebook-explainer-dag'), { maxAge: 0 }));

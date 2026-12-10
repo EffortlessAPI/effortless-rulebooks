@@ -439,11 +439,17 @@ previous app. And, the same day: "the new app should be at a different route. Li
   an error that says so, with no other route and no stand-in. `DISCUSS_API_URL` names another Messages-API address and exists only so
   `testing/app/discuss.test.mjs` can stand in for the service (nothing in a test uses a key or costs anything). A property added by
   the conversation or from a card is the concept form's `addColumn` (`Person` or `School`), never a table made by code.
-- **The model's rulebook editor follows the town** (2026-12-10): the editor's own database is kept level with the live rows
-  (`followTownEditor` in `server.js`, over `mirrorOf` in `lib/engines.mjs`, the Postgres engine's own mirror) after every
-  write and at every look of the header (`GET /api/admin/changes` says how it stands as `editor`). It writes no file. An editor
-  that is not running is no error; one rebuilt from the file loads the file's rows and the next look puts the town's back.
-  Tests start the app with `SDLAF_EDITOR_PG_PORT=1` (`startApp`) so they never touch a real editor's database.
+- **The model's rulebook editor is made level with the town when it is opened, and at no other time** (2026-12-10; owner: "leave the
+  editor out of all updates except when the rulebook tab is selected directly", after keeping it level on every write had it in the way
+  and the editor stopped starting): `followTownEditor` in `server.js` (over `mirrorOf` in `lib/engines.mjs`, the Postgres engine's own
+  mirror) runs when `GET` or `POST /api/editor` is asked for that form (`openedEditor`), which `editor.html` does when the stop or a
+  link opens it, before the page goes to the editor. The state of an editor that follows says `follows: true`, so the header's
+  link to it goes through `editor.html` even while it runs (`editorHref`). No write and no look of the header touches the editor's
+  database (`GET /api/admin/changes` says how it stood at the last opening as `editor`). It writes no file. An editor that is not
+  running is no error; one rebuilt from the file loads the file's rows and the next opening puts the town's back; one built before
+  the town's schema changed is asked to rebuild once. Tests start the app with `SDLAF_EDITOR_PG_PORT=1` (`startApp`) so they never
+  touch a real editor's database. **An editor's launcher is given the app's own `effortless` command** (`cliEnv`, as the jobs are):
+  without Docker `edit-rulebook.sh --host` needs it, and a preview's trimmed PATH has none.
 - **Docs (stop 10) is the model's documentation in all 16 languages**, with the language picker: the build step
   `townrulebooktodocumentation` runs `rulebook-to-documentation -p languages=all -p rulespeak=true` on the model's rulebook and
   writes `app/public/town-docs/` (the 25 MB `documentation.html` is not committed, like the ontology's; a published stage makes

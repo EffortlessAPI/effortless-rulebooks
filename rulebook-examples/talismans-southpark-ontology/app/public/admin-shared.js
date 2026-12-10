@@ -205,7 +205,8 @@ window.RulebookAdmin = (function () {
   // A form's rulebook editor (the generated editor, in a container of its own) is always a
   // link: straight to the editor when it is running, otherwise to the page of this app that
   // starts it and goes there when it answers.
-  const editorHref = (editor) => (editor.state === 'running' ? editor.url : `/editor.html?form=${encodeURIComponent(editor.form)}`);
+  // A running editor is linked to directly, except one that follows the town: that is made level when it is opened, which its page does.
+  const editorHref = (editor) => (editor.state === 'running' && !editor.follows ? editor.url : `/editor.html?form=${encodeURIComponent(editor.form)}`);
   const editorNote = (editor, T) => (editor.state === 'running' ? '' : T('editor-starts'));
 
   // A conflict: the rulebook file changed on disk and was not taken in by itself (the server's
