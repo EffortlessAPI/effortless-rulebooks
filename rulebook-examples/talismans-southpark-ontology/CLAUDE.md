@@ -614,6 +614,14 @@ store and no rule engine. Its README maps each fact and rule to its field.
   the town (not rows, not hashed, not mirrored by an engine, not in Excel or the concept form).
   `.rulebook-versions/` on disk was the store until 2026-11-29 and is no longer read. The committed
   rulebook files carry version 1: keep it so.
+- **Take data and Take rules (versions page, 2026-12-10)**: `POST /api/versions/<n>/take/data|rules` (`takeFromVersion` in `server.js`) lays
+  just a version's facts over today's rules, or just its rules over today's facts, as unsaved changes (no `settle`), so Save names the
+  combination as the next version, or goes to the version that already says the same (the pending row's `twin`). Which tables are the
+  facts and which the rules are the `__meta__` rows `version-fact-tables` and `version-rule-tables`, read from **version 1** (a saved
+  version's own `__meta__` is its content and may predate them); every other table (words, layout) is untouched. After the rows are laid
+  `syncCandidates` runs; stated facts it would drop (`lostStated`: no property or person left to stand on) make the take refuse, by name,
+  with nothing changed. Known limit: Switch lays a version's `PageTexts` too, so a saved version that predates a new page text lacks it.
+  `testing/app/take-versions.test.mjs`.
 - **What a reader opens with the explainer is the rule, never the sentence that words it** (owner, 2026-11-30: the film
   drilled into "Marvin is grandparent of Stan" and spent its layers on how the English is spelled). A conclusion is marked
   as the fact that holds (`Statements.Holds` on tab 1; the conclusion flag its `FactPatterns` row names on tab 4); the card

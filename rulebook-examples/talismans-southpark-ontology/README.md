@@ -386,7 +386,11 @@ generators, into `concept-rulebook/rulespeak/` and `concept-rulebook/explainer/`
   a stop is taken in first). **Undo and Redo** (the two buttons beside the version, Ctrl or Command Z)
   take the last change back and do it again, change by change, back to the last saved version: the
   record is the `RulebookEdits` table of the app's database. `/versions.html` switches to any version, resets to only
-  version 1, and **Make v1** makes a version the new version 1: the one thing that writes the
+  version 1, and takes **just the data or just the rules** of a version (**Take data** keeps today's rules and makes the facts
+  a version's; **Take rules** keeps today's facts and makes the rules a version's): the result is unsaved changes, and saving
+  names the new combination, which has a hash of its own. A take that would leave a stated fact with no property or person
+  to stand on is refused, by name. Which tables are the facts and which the rules are `__meta__` rows (`version-fact-tables`,
+  `version-rule-tables`). **Make v1** makes a version the new version 1: the one thing that writes the
   rulebook file, the concept rulebook file and the model's file, so the platform builds it. The
   versions kept until then are set aside in the database, not deleted.
 

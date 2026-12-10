@@ -1101,6 +1101,30 @@ async function becomeVersion(n, engine) {
   town.level();
   model.settle(n);
 }
+// Take a version's facts, or its rules, and keep the other half as it is now: "Take data" and "Take rules" on the versions page
+// (owner, 2026-12-10: take the data from the current situation and apply different rules from a version, or the other way round).
+// Which tables are the facts and which the rules are rows of version 1's __meta__ (version-fact-tables, version-rule-tables):
+// a version's other tables (the words, the layout) are untouched. The result is unsaved changes, like an Excel import: its hash is
+// the new combination's, and Save names it as the next version (or goes to the version that already says the same).
+const PARTS = { data: 'version-fact-tables', rules: 'version-rule-tables' };
+async function takeFromVersion(n, part, engine) {
+  const key = PARTS[part];
+  if (!key) throw new Error(`There is no ${JSON.stringify(part)} to take from a version: it is ${Object.keys(PARTS).join(' or ')}`);
+  const declared = first.rows.__meta__.find((r) => r.MetaKey === key);
+  if (!declared) throw new Error(`The rulebook's __meta__ has no row ${key}: it says which tables are the ${part} a version holds`);
+  const taken = new Set(JSON.parse(declared.JsonValue));
+  for (const t of taken) if (!ws.tables[t]) throw new Error(`__meta__ ${key} names a table the rulebook does not have: ${t}`);
+  const theirs = n === 1 ? first.rows : await versions.read(n);
+  ws.replaceAll(Object.fromEntries(Object.keys(ws.tables).map((name) => [name, taken.has(name) && theirs[name] ? theirs[name] : ws.rows(name)])));
+  const { lostStated } = syncCandidates(ws, (await explainer.nextNumbers(engine)).candidate);
+  if (lostStated.length) {
+    throw new Error(fill(explainer.text('versions-take-lost'), { part: explainer.text(`versions-part-${part}`), number: n, count: lostStated.length, facts: lostStated.slice(0, 4).join(', ') + (lostStated.length > 4 ? ', ...' : '') }));
+  }
+  engines.forgetSchema();
+  town.forget();
+  town.level();
+  return ws.changes().total;
+}
 const versionsView = async () => ({ current: ws.rulebookVersion(), hash: contentHash(ws.hub, ws.saved), name: ws.get('__meta__', NAME_KEY)?.StringValue ?? null,
   unsaved: ws.changes().total, versions: await versionList(), conflict: conflict(), pending: await pendingVersion() });
 // What a Save would make of the unsaved rows: the next version (its number), or, when they say what a version says, that version.
@@ -1117,6 +1141,14 @@ app.post('/api/versions/:number/switch', route((req) => write(async () => {
   if (ws.changes().total) throw new Error(fill(explainer.text('versions-unsaved'), { count: ws.changes().total }));
   await becomeVersion(n, engineOf(req));
   return { ...(await versionsView()), message: fill(explainer.text('versions-switched'), { number: n }) };
+})));
+app.post('/api/versions/:number/take/:part', route((req) => write(async () => {
+  const n = Number(req.params.number), part = req.params.part;
+  await needVersion(n, req.params.number);
+  if (ws.changes().total) throw new Error(fill(explainer.text('versions-unsaved'), { count: ws.changes().total }));
+  const changed = await takeFromVersion(n, part, engineOf(req));
+  const message = changed ? fill(explainer.text(`versions-took-${part}`), { number: n }) : fill(explainer.text('versions-took-nothing'), { part: explainer.text(`versions-part-${part}`), number: n });
+  return { ...(await versionsView()), message };
 })));
 app.post('/api/versions/reset', route((req) => write(async () => {
   if (ws.changes().total) throw new Error(fill(explainer.text('versions-unsaved'), { count: ws.changes().total }));

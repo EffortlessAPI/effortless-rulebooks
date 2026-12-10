@@ -43,7 +43,8 @@
       const when = v.savedAt ? new Date(v.savedAt).toLocaleString() : '';
       const off = p ? ' disabled' : '';
       const first = v.number === 1 ? '' : ` <button type="button" data-first="${v.number}"${off}>${esc(T('versions-make-first'))}</button>`;
-      const action = (here ? `<span class="off">${esc(T('versions-here'))}</span>` : `<button type="button" data-switch="${v.number}"${off}>${esc(T('versions-switch'))}</button>`) + first;
+      const take = here ? '' : ['data', 'rules'].map((part) => ` <button type="button" data-take="${part}" data-version="${v.number}" title="${esc(T(`versions-take-${part}-hint`))}"${off}>${esc(T(`versions-take-${part}`))}</button>`).join('');
+      const action = (here ? `<span class="off">${esc(T('versions-here'))}</span>` : `<button type="button" data-switch="${v.number}"${off}>${esc(T('versions-switch'))}</button>`) + take + first;
       return `<tr class="${here ? 'here' : ''}"><td><b>v${esc(v.number)}</b></td><td>${esc(name)}</td><td><code title="${esc(v.hash)}">${esc(short(v.hash))}</code></td><td>${esc(when)}</td><td>${action}</td></tr>`;
     }).join('');
     $('reset').disabled = !!p;
@@ -89,6 +90,12 @@
       if (!window.confirm(T('versions-make-first-confirm', { number: f.dataset.first }))) return;
       f.disabled = true;
       try { const r = await api('POST', `/api/versions/${f.dataset.first}/make-first`); V = r; render(); await H.refresh(); say(r.message); } catch (err) { say(err.message, true); f.disabled = false; }
+      return;
+    }
+    const t = e.target.closest('[data-take]');
+    if (t) {
+      t.disabled = true;
+      try { const r = await api('POST', `/api/versions/${t.dataset.version}/take/${t.dataset.take}`); V = r; render(); await H.refresh(); say(r.message); } catch (err) { say(err.message, true); t.disabled = false; }
       return;
     }
     const b = e.target.closest('[data-switch]');
