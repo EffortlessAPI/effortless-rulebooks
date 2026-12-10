@@ -96,6 +96,23 @@
       await H.refresh();   // the bar's count of what is unsaved
     } catch (e) { console.error(e); say(e.message, true); await load(); }
   }
+  // A new property of the town, added on a card: her ontology's own way of adding one (the concept form's column, for a
+  // person or for a school: the platform's mapping makes it), and every card can then state it.
+  const camel = (text) => text.toLowerCase().split(/[^a-z0-9]+/).filter(Boolean).map((w, i) => (i ? w[0].toUpperCase() + w.slice(1) : w)).join('');
+  async function addProperty(form) {
+    const label = form.querySelector('input').value.trim(), type = form.querySelector('select').value;
+    const row = person(form.closest('.person').dataset.id), name = camel(label);
+    if (!label) return;
+    say('');
+    try {
+      if (!/^[a-z]/.test(name)) throw new Error(T('add-property-name'));
+      const home = classesOf(row).some(({ c, state }) => c.ObjectClass === 'School' && state !== 'off') ? 'School' : 'Person';
+      await api('POST', '/api/concepts/edit', [{ op: 'addColumn', table: home, name, label, ...(type === 'link' ? { object: 'Things' } : { datatype: type }) }]);
+      await load();
+      await H.refresh();
+      say(T('add-property-done', { name: label }));
+    } catch (e) { console.error(e); say(e.message, true); await load(); }
+  }
   async function load() {
     V = await api('GET', '/api/sdlaf');
     render();
@@ -650,6 +667,11 @@
           <input type="text" list="names" placeholder="${esc(T('add-fact-placeholder'))}" aria-label="${esc(T('add-fact-placeholder'))}">
           <button type="submit" class="small">${esc(T('add-fact-button'))}</button>
         </form>
+        <form class="person-actions" data-add-property>
+          <input type="text" placeholder="${esc(T('add-property-name'))}" aria-label="${esc(T('add-property-title'))}">
+          <select aria-label="${esc(T('add-property-title'))}"><option value="string">${esc(T('add-property-text'))}</option><option value="integer">${esc(T('add-property-number'))}</option><option value="link">${esc(T('add-property-person'))}</option></select>
+          <button type="submit" class="small">${esc(T('add-property-button'))}</button>
+        </form>
         <div class="person-foot">
           <button type="button" class="small" data-details>${esc(T('details-button'))}</button>
           <button type="button" class="small danger" data-remove-person>${esc(T('remove-person'))}</button>
@@ -964,6 +986,9 @@
         const subject = e.target.closest('.person').dataset.id;
         if (select.value.startsWith('other:')) stateOther(select.value.slice(6), subject, text, edits);
         else stating(V.patterns.find((p) => p.FactPatternId === select.value), subject, text, edits);
+      } else if (e.target.dataset.addProperty !== undefined) {
+        addProperty(e.target);
+        return;
       } else if (e.target.dataset.addLink !== undefined) {
         const form = e.target.elements, pattern = V.patterns.find((p) => p.FactPatternId === form.pattern.value);
         if (form.object) stateLink(pattern, form.subject.value, form.object.value, edits);

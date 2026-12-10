@@ -238,6 +238,45 @@ test('the town: a property added in her ontology, and a value stated with it, sh
   }
 });
 
+// Owner, 2026-12-10: "the town editor should be able to handle some basic changes to the rulebook, such as additional
+// properties that a person or a school might have; the profile card should be able to show them." A card adds one
+// (the concept form's column, made by the platform's mapping), for a person or, from a school's card, for a school.
+test('the town: a property added from a card, for a person or for a school, is on every card and can be stated there', async () => {
+  const app = await startApp({ engine: 'typescript', port: PORT, env: env() });
+  await app.api('POST', '/api/rules/domain/switch', { on: true });          // Stan attends South Park Elementary: a school, by the rule
+  const page = await openPage(`http://127.0.0.1:${PORT}/sdlaf.html?backend=typescript`);
+  const lineOf = (who, wording) => `[...document.querySelectorAll('.person[data-id="${who}"] .facts li')].find((li) => li.querySelector('.wording').textContent === '${wording}')`;
+  const add = (who, name, type) => page.run(`(() => { const form = document.querySelector('.person[data-id="${who}"] form[data-add-property]'); form.closest('details').open = true;
+    form.querySelector('input').value = ${JSON.stringify(name)}; form.querySelector('select').value = '${type}'; form.requestSubmit(); return true; })()`);
+  try {
+    await page.until(`document.querySelectorAll('#cards .person').length === 7 && document.querySelector('.person[data-id="SouthParkElementary"] form[data-add-property]')`, 'the cards, each with its form to add a property');
+    await add('Stan', 'favorite color', 'string');
+    await page.until(`!!${lineOf('Kyle', 'favorite color')}?.querySelector('input[data-other="favoriteColor"]')`, 'the new property on another card');
+    await noError(page);
+    assert.equal(await page.run(`!!${lineOf('SouthParkElementary', 'favorite color')}`), true, 'and on the school\'s');
+    // State it on Stan's card: it is her fact.
+    await page.run(`(() => { const box = ${lineOf('Stan', 'favorite color')}.querySelector('input'); box.value = 'Blue'; box.dispatchEvent(new Event('change', { bubbles: true })); })()`);
+    await page.until(`${lineOf('Stan', 'favorite color')}?.querySelector('.chip')?.textContent.startsWith('Blue')`, 'Stan\'s color, stated');
+    // A property of schools, added from the school's card.
+    await add('SouthParkElementary', 'students allowed', 'integer');
+    await page.until(`!!${lineOf('SouthParkElementary', 'students allowed')}?.querySelector('input[data-other="studentsAllowed"]')`, 'a number property on the school\'s card');
+    await noError(page);
+    const properties = (await app.api('GET', '/api/admin/tables/Properties')).rows;
+    assert.equal(properties.find((p) => p.PropertyId === 'favoriteColor').DomainClass, 'Person', 'a person\'s property is about Person');
+    assert.equal(properties.find((p) => p.PropertyId === 'studentsAllowed').DomainClass, 'School', 'and the school\'s about School');
+    const facts = (await app.api('GET', '/api/page')).facts.filter((f) => f.is_in_effect).map((f) => f.statement_id);
+    assert.ok(facts.includes('Stan|favoriteColor|Blue'), 'her page has the value');
+    // A name nothing can be made of is said, and a name already taken is refused in words.
+    await add('Kyle', '!!', 'string');
+    await page.until(`document.getElementById('message').classList.contains('bad')`, 'a name that is no name is said');
+    await add('Kyle', 'favorite color', 'string');
+    await page.until(`/already/i.test(document.getElementById('message').textContent)`, 'a property that is already there is refused');
+  } finally {
+    app.stop();
+    await page.close();
+  }
+});
+
 // Owner, 2026-12-03: "Stan shows 2 friends, but only lists 1 of them ... the count and the UI need to go together.
 // Stan doesn't have 2 friends if symmetry is not turned on - he only has 1." A card's count of a link is the number
 // of those links its card lists: the facts that hold from this individual's side, stated or concluded by a rule that
