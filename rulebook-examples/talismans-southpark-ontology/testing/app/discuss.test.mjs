@@ -105,17 +105,17 @@ test('the Discuss stop: say what should change, the reply and what changed are o
     await page.size(1400, 800);
     const stops = (await app.api('GET', '/api/stops')).stops;
     assert.deepEqual(stops.slice(-2).map((s) => [s.Number, s.StopId]), [[10, 'docs'], [11, 'discuss']], 'Discuss is the eleventh stop, after Docs');
-    await page.until(left(`document.getElementById('said') && document.getElementById('send').textContent && document.querySelector('.turn.assistant')`), 'the conversation, with its greeting');
-    await page.until(right(`document.querySelector('#graph [data-node="Kyle"]')`), 'the town beside it');
-    assert.equal(await page.run(right(`!!document.querySelector('#graph [data-node="Ike"]')`)), false, 'Ike is not in the town yet');
-    await page.run(left(`(() => { const box = document.getElementById('said'); box.value = 'Kyle has a little brother, Ike'; document.getElementById('ask').requestSubmit(); return true; })()`));
-    await page.until(left(`document.querySelector('.turn.assistant:last-child p')?.textContent.includes('Ike is Kyle')`), 'the reply');
-    assert.match(await page.run(left(`document.querySelector('.did li[data-tool="state_fact"]').textContent`)), /Stated: Kyle is parent of Ike/, 'what was changed is said under it');
-    await page.until(right(`document.querySelector('#graph [data-node="Ike"]')`), 'Ike in the town\'s graph, without anybody touching it');
+    await page.until(left(`d.getElementById('said') && d.getElementById('send').textContent && d.querySelector('.turn.assistant')`), 'the conversation, with its greeting');
+    await page.until(right(`d.querySelector('#graph [data-node="Kyle"]')`), 'the town beside it');
+    assert.equal(await page.run(right(`!!d.querySelector('#graph [data-node="Ike"]')`)), false, 'Ike is not in the town yet');
+    await page.run(left(`(() => { const box = d.getElementById('said'); box.value = 'Kyle has a little brother, Ike'; d.getElementById('ask').requestSubmit(); return true; })()`));
+    await page.until(left(`d.querySelector('.turn.assistant:last-child p')?.textContent.includes('Ike is Kyle')`), 'the reply');
+    assert.match(await page.run(left(`d.querySelector('.did li[data-tool="state_fact"]').textContent`)), /Stated: Kyle is parent of Ike/, 'what was changed is said under it');
+    await page.until(right(`d.querySelector('#graph [data-node="Ike"]')`), 'Ike in the town\'s graph, without anybody touching it');
     // The conversation is kept for this tab: another stop and back is the same words.
     await page.run(`location.href = '/v2/?stop=docs'`);
     await page.until(`document.body.dataset.stop === 'docs'`, 'the Docs stop');
     await page.run(`location.href = '/v2/?stop=discuss'`);
-    await page.until(left(`document.querySelectorAll('.turn.user').length === 1`), 'the same conversation');
+    await page.until(left(`d.querySelectorAll('.turn.user').length === 1`), 'the same conversation');
   } finally { await page.close(); app.stop(); model.stop(); }
 });

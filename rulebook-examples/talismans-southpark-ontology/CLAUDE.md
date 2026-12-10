@@ -423,6 +423,16 @@ previous app. And, the same day: "the new app should be at a different route. Li
   to the town on any tab is on the street within seconds. `node --test testing/app/street.test.mjs` holds the rules (Node, on
   rows made for the purpose) and the day (a real browser, on the real model). The school office page stays in `office/`,
   unlinked from the line.
+- **Discuss (stop 11, after Docs) is a conversation that changes the town** (owner, 2026-12-10: "we talk to the chatbot about the
+  conceptual changes, and it updates the model"). `v2/stop-discuss.*` is the left side; `POST /api/discuss` (`lib/discuss.mjs`) runs a
+  language model with seven tools (describe the town; state or unstate a fact; switch a rule; add a person; add a property for people
+  or for schools; set a setting). Each tool is an operation the pages already use, handed in by `server.js` (`explainer.addFact`,
+  `switchFact`, `switchRule`, `addThing`, `concepts.edit` addColumn, `town.edit`) and each is one `write()`, so what the chat did is
+  undone and saved like any other change; the model decides nothing the pages cannot. **The model is reached with
+  `ANTHROPIC_API_KEY` from the app's environment, read when a message is sent (owner's explicit yes, 2026-12-10)**; a missing key is
+  an error that says so, with no other route and no stand-in. `DISCUSS_API_URL` names another Messages-API address and exists only so
+  `testing/app/discuss.test.mjs` can stand in for the service (nothing in a test uses a key or costs anything). A property added by
+  the conversation or from a card is the concept form's `addColumn` (`Person` or `School`), never a table made by code.
 - **The model's rulebook editor follows the town** (2026-12-10): the editor's own database is kept level with the live rows
   (`followTownEditor` in `server.js`, over `mirrorOf` in `lib/engines.mjs`, the Postgres engine's own mirror) after every
   write and at every look of the header (`GET /api/admin/changes` says how it stands as `editor`). It writes no file. An editor

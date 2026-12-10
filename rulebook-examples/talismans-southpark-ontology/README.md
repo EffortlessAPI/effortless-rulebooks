@@ -46,6 +46,10 @@ live together, with their children who go to school; grandparents, children with
 in a school each have a house of their own. Children walk to their school and back every day, unless it is a big school (the
 model says so, from the number of students): then a bus takes them all. Add a spouse, a parent or a place at a school and the
 street rearranges itself. Docs is the model's documentation in all 16 languages, with a language picker.
+The eleventh stop, **Discuss**, is a conversation: say in words what should change (a person, a fact, a rule switched on, a
+setting, a kind of fact schools should have) and a language model changes the model with the same operations the pages use,
+while the town editor beside it shows the change. It needs `ANTHROPIC_API_KEY` in the environment `./start.sh` runs in. A card
+in the town editor can also add a property (text, number or a link) for people or for schools, and every card then shows it.
 
 This is being built stop by stop ([SLICE-PLAN.md](SLICE-PLAN.md) is the design and says what is done). Today the
 line, the shared page and the graph beside every stop are there; on the OWL stop the Turtle is edited on the page
@@ -648,7 +652,7 @@ the cube of the cast, once for the property chain and once for each transitive p
 | `PageTexts` | about 390 | Every string on the page and in the admin |
 | `Engines`, `RulebookTools` | 3, 28 | The engine switcher and each form's tools |
 | `RulebookEdits` | 0 | The record of the edits since the rows were last a saved version, kept in the app's database so Undo and Redo go change by change (like `RulebookVersions`, no part of the town) |
-| `Stops` | 10 | The line of stops the app opens on: each form the rulebook is shown in, the page its left side shows and the file it has |
+| `Stops` | 11 | The line of stops the app opens on: each form the rulebook is shown in (and, last, the conversation), the page its left side shows and the file it has |
 
 The seed data is her page's starting state: the ten teaching facts on, every rule off. A
 value the page keeps one of per person (grade, role) is current when it was switched on
