@@ -398,7 +398,7 @@
     const body = await res.json();
     if (!res.ok) throw new Error(body.error || `/api/sdlaf/edit answered ${res.status}`);
     await refresh();
-    if (window.parent !== window) window.parent.postMessage({ type: 'erb-changed' }, location.origin);       // the town's graph beside this page looks at once
+    if (window.parent !== window) window.parent.postMessage({ type: 'erb-changed', reload: true }, location.origin);       // the town's graph beside this page draws again at once
   }
   // The marriages of somebody who is at home with a spouse are taken away: they live in a house of their own from then on.
   async function separate(id) {
@@ -514,7 +514,7 @@
       const body = await res.json();
       if (!res.ok) throw new Error(body.error || `/api/sdlaf/edit answered ${res.status}`);
       await refresh();
-      if (window.parent !== window) window.parent.postMessage({ type: 'erb-changed' }, location.origin);
+      if (window.parent !== window) window.parent.postMessage({ type: 'erb-changed', reload: true }, location.origin);
     } catch (err) { console.error(err); say(err.message); e.target.value = lastView.tables.Reasoning.rows[0].BigSchoolAtLeast; }
   });
   const guard = () => refresh().catch((e) => { console.error(e); say(e.message); });

@@ -928,7 +928,8 @@ window.RulebookAdmin = (function () {
     if (FRAME) document.addEventListener('pointerdown', () => parent.postMessage({ type: 'erb-pointer' }, location.origin), true);
     if (FRAME) window.addEventListener('message', (e) => {
       if (e.origin !== location.origin) return;
-      if (e.data?.type === 'erb-look') look();
+      // A look asks whether the rows moved on; a forced one (the street changed a setting of the town, which the mark of the rows does not count) draws again.
+      if (e.data?.type === 'erb-look') { if (e.data.force) ready.then(again); else look(); }
       if (e.data?.type === 'erb-select') (window.erbReveal || reveal)(e.data);
       if (e.data?.type === 'erb-engine' && e.data.engine !== engineId) ready.then(() => choose(e.data.engine));
     });

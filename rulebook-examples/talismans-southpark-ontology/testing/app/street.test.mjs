@@ -350,6 +350,10 @@ test('the header of the street sets what a big school is; an avatar has the town
     await street.run(inStreet(`(() => { const box = d.getElementById('big-at-least'); box.value = '1'; box.dispatchEvent(new Event('change', { bubbles: true })); return true; })()`));
     await street.until(inStreet(`w.street.plan().schools[0].big === true`), 'with a minimum of one it is');
     assert.equal((await app.api('GET', '/api/sdlaf')).tables.Reasoning.rows[0].BigSchoolAtLeast, 1, 'the town says so too');
+    // And the graph beside it shows it without anybody leaving the stop: the school is a Big school there.
+    // (at once: within a second, not at the next of the page's own looks every few seconds, which does not see a setting of the town change)
+    await new Promise((r) => setTimeout(r, 1000));
+    assert.ok(await street.run(inGraph(`/Big.{0,2}school/.test(d.querySelector('#defined')?.textContent || '')`)), 'the graph beside the street shows it');
     await street.run(inStreet(`(() => { const box = d.getElementById('big-at-least'); box.value = '0'; box.dispatchEvent(new Event('change', { bubbles: true })); return true; })()`));
     await street.until(inStreet(`d.getElementById('message').textContent.includes('at least 1')`), 'a minimum of nothing is refused, in words');
     assert.equal(await street.run(inStreet(`d.getElementById('big-at-least').value`)), '1', 'and the box goes back to what the town says');
