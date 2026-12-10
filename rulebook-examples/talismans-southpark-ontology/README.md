@@ -36,16 +36,16 @@ python3 ../../scripts/erb_project.py talismans-southpark-ontology --reset-db   #
 
 ## The line of stops: one model, ten forms
 
-The app opens on a line of ten stops, each a form the one rulebook is shown in: 1 Graph (her page), 2 OWL and
-SHACL, 3 LinkML, 4 Ontology editor, 5 Concept editor, 6 Postgres database, 7 Rulebook editor, 8 Schooling,
-9 Excel, 10 Docs, and back to the Graph. Every stop is the same page: the stop's own editor on the left and, on the
+The app opens on a line of ten stops, each a form the one rulebook is shown in: 1 South Park (the street), 2 Graph (her
+page), 3 OWL and SHACL, 4 LinkML, 5 Ontology editor, 6 Concept editor, 7 Postgres database, 8 Rulebook editor,
+9 Excel, 10 Docs, and back to South Park. Every stop is the same page: the stop's own editor on the left and, on the
 right of every stop, the town's graph, so each editor shows itself to be one more view of exactly that graph. A
 change made on either side is on the other. The stops are rows of the rulebook's `Stops` table.
-The Schooling stop is **South Park Street**: a purely client-side page that arranges the town's day from its facts. Spouses
+The first stop, **South Park**, is South Park Street: a purely client-side page that arranges the town's day from its facts. Spouses
 live together, with their children who go to school; grandparents, children with no parent in town and children who are not
 in a school each have a house of their own. Children walk to their school and back every day, unless it is a big school (the
 model says so, from the number of students): then a bus takes them all. Add a spouse, a parent or a place at a school and the
-street rearranges itself. Docs is the model's documentation in all 16 languages, with a language picker.
+street rearranges itself. The day starts at 4x and an FF button runs it at 10x; a school that is big wears a neon BIG sign in the middle of the building, which flickers on or out when the school becomes or stops being big. Docs is the model's documentation in all 16 languages, with a language picker.
 The **Discuss** button at the right end of the line is a conversation, in a small panel under it that goes as soon as anything else is clicked: say in words what should change (a person, a fact, a rule switched on, a
 setting, a kind of fact schools should have) and a language model changes the model with the same operations the pages use,
 while the town editor beside it shows the change (the conversation is kept for the browser tab). It needs `ANTHROPIC_API_KEY` in the environment `./start.sh` runs in. A card

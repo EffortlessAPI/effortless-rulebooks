@@ -76,10 +76,10 @@ UI starts from this list, and the shared sections of this file (the slice mechan
 steps) are how its first steps are done.
 
 **The app**
-- **The line of ten stops is where the app opens**: 1 Graph (her page), 2 OWL and SHACL, 3 LinkML, 4 Ontology
-  editor, 5 Concept editor, 6 Postgres database (today's town tab, shown as tables and views), 7 Rulebook editor (the
-  generated editor), 8 Schooling (the portal made for this town), 9 Excel, 10 Docs in 16 languages, then back
-  to the Graph. The stops are rows of the rulebook. Today's four tabs, the coin and Flip stay, as the previous app:
+- **The line of ten stops is where the app opens**: 1 South Park (the street made for this town; first since 2026-12-10, it was stop 8), 2 Graph (her page),
+  3 OWL and SHACL, 4 LinkML, 5 Ontology editor, 6 Concept editor, 7 Postgres database (today's town tab, shown as tables
+  and views), 8 Rulebook editor (the generated editor), 9 Excel, 10 Docs in 16 languages, then back
+  to South Park. The stops are rows of the rulebook. Today's four tabs, the coin and Flip stay, as the previous app:
   more ways to edit the same town, reachable, no longer where a visitor lands.
 - **Every stop is the same page.** The left-hand column is the stop's own editor. The right-hand column is always the
   town's graph (today's tab 4 graph) with its own behaviour (drag one person onto another, click a link) and controls

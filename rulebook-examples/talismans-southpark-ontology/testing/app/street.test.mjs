@@ -1,4 +1,4 @@
-// South Park Street, the Schooling stop (talismans-southpark-sdlaf/street/, served at /sdlaf-model/street/): who lives with
+// South Park Street, the South Park stop (talismans-southpark-sdlaf/street/, served at /sdlaf-model/street/): who lives with
 // whom and who goes to which school on foot or by bus is worked out in the page from the town model's rows. Held here:
 // the rules of the street on rows made for the purpose (plan.js, in Node), and the day in a real browser on the real
 // model: who is where at which time, who walks and who rides, and the street rearranging itself when the town changes.
@@ -59,6 +59,14 @@ test('the day on the street, on the real model: on foot to a small school, by bu
     const p = await page.run(`street.plan()`);
     assert.deepEqual(homes(p), ['Kyle', 'Marvin+Randy+Sharon+Shelly+Stan'], 'Randy and Sharon are married, their children live with them (Stan goes to school, Shelly does not) and Randy lives with his parent');
     assert.equal(p.schools[0].big, false);
+    // The day runs at 4x to begin with; FF makes it 10x and pressing it again gives the chosen speed back.
+    const speedOf = () => page.run(`[street.speed(), document.getElementById('ff').getAttribute('aria-pressed')].join()`);
+    assert.equal(await speedOf(), '4,false', 'it starts on 4x');
+    await page.run(`document.getElementById('ff').click()`);
+    assert.equal(await speedOf(), '10,true', 'FF is 10x');
+    await page.run(`document.getElementById('ff').click()`);
+    assert.equal(await speedOf(), '4,false', 'and back');
+    assert.equal(await page.run(`document.querySelectorAll('.neon').length`), 0, 'a school that is not big has no neon sign');
     // One student: he walks. At home at dawn, on the sidewalk on the way, at school during the day, on the sidewalk again, and home.
     assert.equal((await at('Stan', 0.05)).mode, 'home');
     const out = await at('Stan', 0.2);
@@ -75,6 +83,12 @@ test('the day on the street, on the real model: on foot to a small school, by bu
     // Three more students make it a big school (the model says so: at least 3): a bus takes all of them.
     for (const who of ['Kyle', 'Shelly', 'Randy']) await app.api('POST', '/api/sdlaf/edit', { edits: [{ op: 'insert', table: 'Enrollments', values: { EnrollmentId: `${who}|attends|${SPE}`, Reasoning: 'south-park', Student: who, School: SPE } }] });
     await page.until(`street.plan().schools[0]?.big === true`, 'the street follows the town: a big school');
+    // BIG is a neon sign in the middle of the building, and it flickers on as the school becomes big.
+    await page.until(`document.querySelector('.school .neon.flicker-on[data-neon="on"]')`, 'the neon sign flickers on');
+    assert.equal(await page.run(`document.querySelector('.school .neon text').textContent`), 'BIG');
+    assert.ok(await page.run(`(() => { const s = document.querySelector('.school').getBoundingClientRect(), n = document.querySelector('.school .neon').getBoundingClientRect(); return Math.abs((n.x + n.width / 2) - (s.x + s.width / 2)) < 3 && n.y > s.y && n.bottom < s.bottom; })()`), 'in the middle of the building');
+    assert.ok(!(await page.run(`document.querySelector('.school .sign').textContent`)).includes('BIG'), 'and no longer in the school\'s name line');
+    assert.notEqual(await page.run(`getComputedStyle(document.querySelector('.school .neon')).animationName`), 'none', 'a flicker is playing');
     await page.run(`street.setTime(0.05)`);
     assert.deepEqual(homes(await page.run(`street.plan()`)), ['Kyle', 'Marvin+Randy+Sharon+Shelly+Stan'], 'every child lives with their parents, so going to school or not changes nothing about who lives where');
     const modes = async (t) => Object.fromEntries(await Promise.all(['Stan', 'Kyle', 'Shelly', 'Randy', 'Marvin'].map(async (w) => [w, (await at(w, t)).mode])));
@@ -89,6 +103,9 @@ test('the day on the street, on the real model: on foot to a small school, by bu
     // The bus is on the road, and nobody who rides is on the sidewalk.
     const ride = await page.run(`(() => { for (const t of [0.2, 0.25, 0.65]) for (const id of ['Stan', 'Kyle', 'Shelly', 'Randy']) { const w = street.where(id, t); if (w.mode === 'ride') return w; } return null; })()`);
     assert.ok(ride && ride.y > 300 && ride.y < 352, 'a rider is on the road');
+    // Two students leaving take the school below three again (the model's own line): the sign flickers out.
+    await app.api('POST', '/api/sdlaf/edit', { edits: ['Randy', 'Kyle'].map((who) => ({ op: 'remove', table: 'Enrollments', key: `${who}|attends|${SPE}` })) });
+    await page.until(`street.plan().schools[0]?.big === false && document.querySelector('.school .neon.flicker-off[data-neon="off"]')`, 'the neon sign flickers out');
     // The page says why somebody lives where they do, in the model's own words.
     assert.match((await page.run(`street.plan().why.Kyle.join(' ')`)), /no parent/);
   } finally { await page.close(); app.stop(); }

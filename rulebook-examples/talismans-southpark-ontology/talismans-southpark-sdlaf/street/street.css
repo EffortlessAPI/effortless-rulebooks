@@ -6,6 +6,7 @@ h2 { margin: 0 0 6px; font-size: 0.95rem; }
 .lede { margin: 4px 0 10px; color: var(--quiet); max-width: 70ch; }
 .controls { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center; margin-bottom: 8px; }
 .controls button { font: inherit; font-weight: 600; padding: 5px 14px; border-radius: 9px; border: 1px solid var(--ink); background: var(--panel); cursor: pointer; }
+.controls button[aria-pressed=true]#ff { background: var(--ink); color: var(--panel); }
 .controls input[type=range] { flex: 1; min-width: 160px; max-width: 360px; }
 .controls output { font-variant-numeric: tabular-nums; font-weight: 600; min-width: 22ch; }
 #message { min-height: 1.3em; margin: 0; color: #a8201a; }
@@ -30,6 +31,16 @@ h2 { margin: 0 0 6px; font-size: 0.95rem; }
 .window { fill: #cfe8ff; stroke: #1c2a3a; stroke-width: 1.5; }
 .night .window.occupied { fill: #ffd86b; }
 .bus .label { font: 700 9px Figtree, system-ui, sans-serif; fill: #1c2a3a; text-anchor: middle; }
+/* The BIG neon sign in the middle of a big school: a dark plate, a tube and the word, glowing; brighter at night. */
+.neon .plate { fill: #1b1530; stroke: #1c2a3a; stroke-width: 1.5; }
+.neon .tube { fill: none; stroke: #ff4fd8; stroke-width: 1.6; filter: drop-shadow(0 0 3px #ff2bd0); }
+.neon text { font: 800 19px Figtree, system-ui, sans-serif; letter-spacing: 1px; fill: #ffe9fb; text-anchor: middle; filter: drop-shadow(0 0 2px #ff4fd8) drop-shadow(0 0 6px #ff2bd0); }
+.night .neon .tube, .night .neon text { filter: drop-shadow(0 0 3px #ff4fd8) drop-shadow(0 0 9px #ff2bd0) drop-shadow(0 0 18px #ff2bd0); }
+.neon.flicker-on { animation: neon-on 1.6s steps(1, end) both; }
+.neon.flicker-off { animation: neon-off 1.4s steps(1, end) forwards; }
+@keyframes neon-on { 0% { opacity: 0; } 10% { opacity: 1; } 14% { opacity: 0.15; } 20% { opacity: 1; } 26% { opacity: 0; } 40% { opacity: 0.8; } 46% { opacity: 0.1; } 58% { opacity: 1; } 64% { opacity: 0.3; } 72%, 100% { opacity: 1; } }
+@keyframes neon-off { 0% { opacity: 1; } 12% { opacity: 0.2; } 20% { opacity: 1; } 34% { opacity: 0.1; } 44% { opacity: 0.7; } 56% { opacity: 0; } 66% { opacity: 0.5; } 76%, 100% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .neon.flicker-on, .neon.flicker-off { animation-duration: 0.01s; } }
 @media (prefers-color-scheme: dark) {
   :root { color-scheme: dark; --ink: #e8eef6; --quiet: #9fb0c3; --line: #33465a; --panel: #162231; }
   body { background: #0e1722; }

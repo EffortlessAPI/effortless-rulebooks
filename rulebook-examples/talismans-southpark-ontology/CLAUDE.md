@@ -413,7 +413,7 @@ previous app. And, the same day: "the new app should be at a different route. Li
 - **Text on a stop is shown as code** (`v2/code.js`, `CodeView`: Turtle, YAML, JSON coloured by what each piece
   is; `read` for a text that is read, `edit` for a textarea, which keeps its id and value over a coloured sheet).
   A new text view uses it; never a bare `<pre>` or `<textarea>`.
-- **Schooling (stop 8; the Bespoke App until 2026-12-10, when the owner renamed it) is South Park Street** (2026-12-10; `talismans-southpark-sdlaf/street/`, served at
+- **South Park (stop 1; the Bespoke App, then Schooling, on 2026-12-10, when the owner made it the first stop and named it for the town; StopId `southpark`) is South Park Street** (2026-12-10; `talismans-southpark-sdlaf/street/`, served at
   `/sdlaf-model/street/`: a page of the model's own, like the office, so it may name the model's tables). It does something
   with the town other than edit it, and everything it does is client-side orchestration of facts the model already says
   (`GET /api/sdlaf`): `plan.js` decides who lives with whom (spouses together; every child lives with their parents, at a school or not

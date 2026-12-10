@@ -24,9 +24,10 @@
   // ---------------------------------------------------------------------------------------------- the street
   const H = 470, WALK_Y = 292, CURB_Y = 302, LANE_Y = 330, LAWN_Y = 274, DOOR_Y = 250;
   const PALETTE = ['#f2b8a2', '#a9d3ff', '#c9e4a3', '#f7e08a', '#d9b8f0', '#9fe0d6'];
-  let plan = null, L = null, playing = true, speed = 1, u = 0.05, day = 1, last = 0;
+  let plan = null, L = null, playing = true, chosen = 4, fast = false, speed = 4, u = 0.05, day = 1, last = 0;
   const people = new Map();          // id -> { g, cur: {x, y}, lit }
   let buses = [];                    // one per big school
+  const wasBig = new Map();          // school id -> was it big when the street was last drawn (the neon sign flickers when that changes)
 
   const polyLength = (poly) => poly.slice(1).reduce((n, p, i) => n + Math.hypot(p.x - poly[i].x, p.y - poly[i].y), 0);
   function along(poly, f) {
@@ -161,7 +162,18 @@
       for (let wx = s.x + 16; wx < s.x + s.w - 30; wx += 44) if (Math.abs(wx + 11 - s.cx) > 26) mk('rect', { class: 'window', x: wx, y: 184, width: 22, height: 22 }, g);
       mk('line', { x1: s.cx, x2: s.cx, y1: 160, y2: 120, stroke: '#1c2a3a', 'stroke-width': 2 }, g);
       mk('polygon', { points: `${s.cx},120 ${s.cx + 30},129 ${s.cx},138`, fill: s.big ? '#d83a2e' : '#4b32c3' }, g);
-      const sign = mk('text', { class: 'sign', x: s.cx, y: 154 }, g); sign.textContent = trim(`${s.label}${s.big ? ' · BIG' : ''}`, 34);
+      const sign = mk('text', { class: 'sign', x: s.cx, y: 154 }, g); sign.textContent = trim(s.label, 34);
+      // BIG is a neon sign in the middle of the building. When the school becomes big it flickers on; when it stops being big it
+      // flickers out (and stays dark until the street is drawn again). The first drawing shows it as it is, with no flicker.
+      const before = wasBig.get(s.id), changed = before !== undefined && before !== s.big;
+      if (s.big || changed) {
+        const n = mk('g', { class: `neon${changed ? (s.big ? ' flicker-on' : ' flicker-off') : ''}`, 'data-neon': s.big ? 'on' : 'off' }, g);
+        mk('rect', { class: 'plate', x: s.cx - 25, y: 178, width: 50, height: 28, rx: 4 }, n);
+        mk('rect', { class: 'tube', x: s.cx - 22, y: 181, width: 44, height: 22, rx: 3 }, n);
+        const word = mk('text', { x: s.cx, y: 198 }, n); word.textContent = 'BIG';
+        mk('title', {}, n).textContent = 'A big school: a bus takes the children there and back';
+      }
+      wasBig.set(s.id, s.big);
     }
     buses = [...L.buses.values()].map((b) => {
       const g = mk('g', { class: 'bus', 'data-bus': b.school.id }, layers.buses);
@@ -260,13 +272,18 @@
   }
   const guard = () => refresh().catch((e) => { console.error(e); say(e.message); });
   $('play').addEventListener('click', () => { playing = !playing; $('play').textContent = playing ? 'Pause' : 'Play'; $('play').setAttribute('aria-pressed', String(playing)); });
-  $('speed').addEventListener('change', (e) => { speed = Number(e.target.value); });
+  // The day starts at 4x; FF holds it at 10x until it is pressed again, and then it is the chosen speed once more.
+  const setSpeed = () => { speed = fast ? 10 : chosen; $('ff').setAttribute('aria-pressed', String(fast)); };
+  $('speed').addEventListener('change', (e) => { chosen = Number(e.target.value); setSpeed(); });
+  $('ff').addEventListener('click', () => { fast = !fast; setSpeed(); });
+  setSpeed();
   $('clock').addEventListener('input', (e) => { u = Number(e.target.value); });
   window.addEventListener('message', (e) => { if (e.origin === location.origin && e.data?.type === 'erb-look') guard(); });
   setInterval(guard, 2500);
   // For the tests: the day set by hand, and where somebody is right now (not where they are being drawn on the way).
   window.street = {
     setTime(at) { u = at; playing = false; $('play').textContent = 'Play'; for (const p of people.values()) p.cur = null; },
+    speed: () => speed,
     where: (id, at = u) => where(id, at),
     plan: () => plan,
     layout: () => L,
