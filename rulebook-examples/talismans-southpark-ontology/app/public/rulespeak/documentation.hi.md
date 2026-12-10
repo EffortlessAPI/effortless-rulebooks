@@ -665,16 +665,17 @@ _ƒ परिकलित स्तंभ को चिह्नित करत
 | Editor Path | एक परिभाषित विशेषता। | _The page of this app the stop shows on its left side: the stop's own editor. The town's graph is on the right of every stop._ |
 | Form | एक परिभाषित विशेषता। | _Which form of the rulebook the stop acts on (ontology, concept or sdlaf): the header's engines, tools and files are that form's._ |
 | File Kind | एक परिभाषित विशेषता। | _The kind of file the stop sends out and takes back (owl, linkml or excel); blank for a stop that is edited in place or only read._ |
+| Opens Alone | एक परिभाषित विशेषता। | _Which side of the stop opens with the whole page, until a reader shares it out in this browser (left or right; blank for both sides). The Graph stop opens on its own left side, her page, because the town's graph on the right is a graph of the same town._ |
 | Name | उसके “label” के समान। | _Order 1. The stop's name._ |
 
 <details open>
 <summary>उदाहरण डेटा</summary>
 
-| Number | Label | Chip Label | Shows | Adds | Editor Path | Form | File Kind | Name ƒ |
-|---|---|---|---|---|---|---|---|---|
-| 1 | Graph | Graph | Talisman's explainer: the cast, the links between them and what follows. | A fact, by the form or by dragging one person onto another; a rule, by its switch. | /v1/index.html?frame=editor | ontology | — | Graph |
-| 2 | OWL and SHACL | OWL and SHACL | The Turtle an ontologist opens, edited on the page, and the SHACL checks beside it, which are only read. | An axiom or a fact, typed into the text, or into the file in a tool such as Protégé. | /v2/stop-owl.html?frame=editor | ontology | owl | OWL and SHACL |
-| 3 | LinkML | LinkML | The same model as a LinkML schema and its data; the data is edited on the page. | An individual or a fact, in the data file. | /v2/stop-linkml.html?stop=linkml&frame=editor | concept | linkml | LinkML |
+| Number | Label | Chip Label | Shows | Adds | Editor Path | Form | File Kind | Opens Alone | Name ƒ |
+|---|---|---|---|---|---|---|---|---|---|
+| 1 | Graph | Graph | Talisman's explainer: the cast, the links between them and what follows. | A fact, by the form or by dragging one person onto another; a rule, by its switch. | /v1/index.html?frame=editor | ontology | — | left | Graph |
+| 2 | OWL and SHACL | OWL and SHACL | The Turtle an ontologist opens, edited on the page, and the SHACL checks beside it, which are only read. | An axiom or a fact, typed into the text, or into the file in a tool such as Protégé. | /v2/stop-owl.html?frame=editor | ontology | owl | — | OWL and SHACL |
+| 3 | LinkML | LinkML | The same model as a LinkML schema and its data; the data is edited on the page. | An individual or a fact, in the data file. | /v2/stop-linkml.html?stop=linkml&frame=editor | concept | linkml | — | LinkML |
 
 _ƒ परिकलित स्तंभ को चिह्नित करता है।_
 

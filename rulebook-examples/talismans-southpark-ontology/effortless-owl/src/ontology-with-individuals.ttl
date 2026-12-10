@@ -1523,6 +1523,12 @@ talismans-south-park-ontology-explainer:objectValueNodeLabel a owl:DatatypePrope
     rdfs:label "ObjectValueNodeLabel" ;
     rdfs:comment "Order 1. The small label under a value node." .
 
+talismans-south-park-ontology-explainer:opensAlone a owl:DatatypeProperty ;
+    rdfs:domain talismans-south-park-ontology-explainer:Stops ;
+    rdfs:range xsd:string ;
+    rdfs:label "OpensAlone" ;
+    rdfs:comment "Which side of the stop opens with the whole page, until a reader shares it out in this browser (left or right; blank for both sides). The Graph stop opens on its own left side, her page, because the town's graph on the right is a graph of the same town." .
+
 talismans-south-park-ontology-explainer:orderKey a owl:DatatypeProperty ;
     rdfs:domain talismans-south-park-ontology-explainer:Firings ;
     rdfs:range xsd:decimal ;
@@ -18584,7 +18590,8 @@ talismans-south-park-ontology-explainer:graph a owl:NamedIndividual , talismans-
     talismans-south-park-ontology-explainer:shows "Talisman's explainer: the cast, the links between them and what follows." ;
     talismans-south-park-ontology-explainer:adds "A fact, by the form or by dragging one person onto another; a rule, by its switch." ;
     talismans-south-park-ontology-explainer:editorPath "/v1/index.html?frame=editor" ;
-    talismans-south-park-ontology-explainer:form "ontology" .
+    talismans-south-park-ontology-explainer:form "ontology" ;
+    talismans-south-park-ontology-explainer:opensAlone "left" .
 
 talismans-south-park-ontology-explainer:Stops-owl a owl:NamedIndividual , talismans-south-park-ontology-explainer:Stops ;
     erb:key "owl" ;

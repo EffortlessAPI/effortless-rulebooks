@@ -464,6 +464,7 @@
         "EditorPath": "https://example.org/talismans-south-park-ontology-explainer#editorPath",
         "Form": "https://example.org/talismans-south-park-ontology-explainer#form",
         "FileKind": "https://example.org/talismans-south-park-ontology-explainer#fileKind",
+        "OpensAlone": "https://example.org/talismans-south-park-ontology-explainer#opensAlone",
         "Name": "https://example.org/talismans-south-park-ontology-explainer#name"
       }
     },

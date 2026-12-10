@@ -1903,6 +1903,9 @@ classes:
       FileKind:
         description: The kind of file the stop sends out and takes back (owl, linkml or excel); blank for a stop that is edited in place or only read.
         range: string
+      OpensAlone:
+        description: Which side of the stop opens with the whole page, until a reader shares it out in this browser (left or right; blank for both sides). The Graph stop opens on its own left side, her page, because the town's graph on the right is a graph of the same town.
+        range: string
       Name:
         description: Order 1. The stop's name.
         range: string

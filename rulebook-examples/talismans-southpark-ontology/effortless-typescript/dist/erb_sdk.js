@@ -1117,6 +1117,7 @@ const stopsFieldTypes = {
     editor_path: "string",
     form: "string",
     file_kind: "*string",
+    opens_alone: "*string",
     name: "*string",
 };
 /** Computes the Name calculated field.
@@ -1900,8 +1901,8 @@ export const erbTables = [
         lookups: [],
         aggregations: [] },
     { name: "Stops", file: "stops", rulebookRows: 10, fields: stopsFieldTypes,
-        columns: { stop_id: "StopId", number: "Number", label: "Label", chip_label: "ChipLabel", shows: "Shows", adds: "Adds", editor_path: "EditorPath", form: "Form", file_kind: "FileKind", name: "Name" },
-        stored: ["stop_id", "number", "label", "chip_label", "shows", "adds", "editor_path", "form", "file_kind"],
+        columns: { stop_id: "StopId", number: "Number", label: "Label", chip_label: "ChipLabel", shows: "Shows", adds: "Adds", editor_path: "EditorPath", form: "Form", file_kind: "FileKind", opens_alone: "OpensAlone", name: "Name" },
+        stored: ["stop_id", "number", "label", "chip_label", "shows", "adds", "editor_path", "form", "file_kind", "opens_alone"],
         compute: (row) => computeStops(row),
         calcs: [
             { field: "name", deps: ["label"], run: (tc) => calcGuard(tc, stopsFieldTypes, "name", () => { tc.name = calcStopsName(tc); }) },

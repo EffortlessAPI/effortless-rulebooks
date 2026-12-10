@@ -2201,6 +2201,8 @@ export interface StopsRow {
   form: string;
   /** The kind of file the stop sends out and takes back (owl, linkml or excel); blank for a stop that is edited in place or only read. */
   file_kind: string | null;
+  /** Which side of the stop opens with the whole page, until a reader shares it out in this browser (left or right; blank for both sides). The Graph stop opens on its own left side, her page, because the town's graph on the right is a graph of the same town. */
+  opens_alone: string | null;
   /** Order 1. The stop's name. */
   name: string | null;
   _erb_errors?: Record<string, string>;
@@ -2216,6 +2218,7 @@ const stopsFieldTypes: Record<string, FieldType> = {
   editor_path: "string",
   form: "string",
   file_kind: "*string",
+  opens_alone: "*string",
   name: "*string",
 };
 
@@ -3612,8 +3615,8 @@ export const erbTables: TableSpec[] = [
     lookups: [],
     aggregations: [] },
   { name: "Stops", file: "stops", rulebookRows: 10, fields: stopsFieldTypes,
-    columns: { stop_id: "StopId", number: "Number", label: "Label", chip_label: "ChipLabel", shows: "Shows", adds: "Adds", editor_path: "EditorPath", form: "Form", file_kind: "FileKind", name: "Name" },
-    stored: ["stop_id", "number", "label", "chip_label", "shows", "adds", "editor_path", "form", "file_kind"],
+    columns: { stop_id: "StopId", number: "Number", label: "Label", chip_label: "ChipLabel", shows: "Shows", adds: "Adds", editor_path: "EditorPath", form: "Form", file_kind: "FileKind", opens_alone: "OpensAlone", name: "Name" },
+    stored: ["stop_id", "number", "label", "chip_label", "shows", "adds", "editor_path", "form", "file_kind", "opens_alone"],
     compute: (row: any) => computeStops(row as StopsRow),
     calcs: [
       { field: "name", deps: ["label"], run: (tc: any) => calcGuard(tc, stopsFieldTypes, "name", () => { tc.name = calcStopsName(tc as StopsRow); }) },],

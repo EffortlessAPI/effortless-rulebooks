@@ -63219,6 +63219,13 @@
         "Description": "The kind of file the stop sends out and takes back (owl, linkml or excel); blank for a stop that is edited in place or only read."
       },
       {
+        "name": "OpensAlone",
+        "datatype": "string",
+        "type": "raw",
+        "nullable": true,
+        "Description": "Which side of the stop opens with the whole page, until a reader shares it out in this browser (left or right; blank for both sides). The Graph stop opens on its own left side, her page, because the town's graph on the right is a graph of the same town."
+      },
+      {
         "name": "Name",
         "datatype": "string",
         "type": "calculated",
@@ -63238,6 +63245,7 @@
         "EditorPath": "/v1/index.html?frame=editor",
         "Form": "ontology",
         "FileKind": null,
+        "OpensAlone": "left",
         "Name": "Graph"
       },
       {
@@ -63250,6 +63258,7 @@
         "EditorPath": "/v2/stop-owl.html?frame=editor",
         "Form": "ontology",
         "FileKind": "owl",
+        "OpensAlone": null,
         "Name": "OWL and SHACL"
       },
       {
@@ -63262,6 +63271,7 @@
         "EditorPath": "/v2/stop-linkml.html?stop=linkml&frame=editor",
         "Form": "concept",
         "FileKind": "linkml",
+        "OpensAlone": null,
         "Name": "LinkML"
       },
       {
@@ -63274,6 +63284,7 @@
         "EditorPath": "/v1/admin.html?frame=editor",
         "Form": "ontology",
         "FileKind": null,
+        "OpensAlone": null,
         "Name": "Ontology editor"
       },
       {
@@ -63286,6 +63297,7 @@
         "EditorPath": "/v1/concepts.html?frame=editor",
         "Form": "concept",
         "FileKind": null,
+        "OpensAlone": null,
         "Name": "Concept editor"
       },
       {
@@ -63298,6 +63310,7 @@
         "EditorPath": "/v1/sdlaf.html?frame=tables",
         "Form": "sdlaf",
         "FileKind": null,
+        "OpensAlone": null,
         "Name": "Postgres database"
       },
       {
@@ -63310,6 +63323,7 @@
         "EditorPath": "/v1/editor.html?form=sdlaf&frame=editor",
         "Form": "sdlaf",
         "FileKind": null,
+        "OpensAlone": null,
         "Name": "Rulebook editor"
       },
       {
@@ -63322,6 +63336,7 @@
         "EditorPath": "/sdlaf-model/office/",
         "Form": "sdlaf",
         "FileKind": null,
+        "OpensAlone": null,
         "Name": "Concept Portal"
       },
       {
@@ -63334,6 +63349,7 @@
         "EditorPath": "/v2/stop-file.html?stop=excel&frame=editor",
         "Form": "sdlaf",
         "FileKind": "excel",
+        "OpensAlone": null,
         "Name": "Excel"
       },
       {
@@ -63346,6 +63362,7 @@
         "EditorPath": "/sdlaf-model/rulespeak/rulespeak.html",
         "Form": "sdlaf",
         "FileKind": null,
+        "OpensAlone": null,
         "Name": "Docs"
       }
     ]
