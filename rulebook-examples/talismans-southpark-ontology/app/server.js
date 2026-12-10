@@ -12,7 +12,7 @@ import { spawn } from 'node:child_process';
 import http from 'node:http';
 import { fileURLToPath } from 'node:url';
 import { Workspace } from './lib/workspace.mjs';
-import { createEngines, display } from './lib/engines.mjs';
+import { createEngines, mirrorOf, display } from './lib/engines.mjs';
 import { createExplainer } from './lib/explainer.mjs';
 import { syncCandidates, KEY_PARTS, NEW_ROW, keyFor, isDerivedEntry } from './lib/candidates.mjs';
 import { createEdits } from './lib/edits.mjs';
@@ -56,6 +56,9 @@ const SDLAF_FILE = process.env.SDLAF_RULEBOOK_PATH || (process.env.RULEBOOK_PATH
 if (SDLAF_FILE !== SDLAF_SOURCE && !fs.existsSync(SDLAF_FILE)) fs.copyFileSync(SDLAF_SOURCE, SDLAF_FILE);
 const SDLAF_DATABASE_URL = process.env.SDLAF_DATABASE_URL || `postgresql://postgres@localhost:5432/erb_${SDLAF_SLUG.replace(/-/g, '_')}`;
 const SDLAF_EDITOR_UI_PORT = Number(process.env.SDLAF_EDITOR_UI_PORT || 43632);
+// The model's rulebook editor has a database of its own (pinned in the model's start.sh); the town's rows are kept in it
+// (followTownEditor), so the editor shows the town as it is now and not the file's.
+const SDLAF_EDITOR_PG_PORT = Number(process.env.SDLAF_EDITOR_PG_PORT || 43633);
 
 // The versions of the rulebook (lib/versions.mjs): version 1 is the rulebook file as this app finds
 // it, what the platform builds; every later one is a Save, kept in this app's database (DATABASE_URL:
@@ -85,6 +88,19 @@ const owl = createOwl({ ws, concepts });
 const model = new Workspace(SDLAF_FILE);
 const modelEngines = createEngines({ ws: model, projectDir: SDLAF_DIR, repoRoot: REPO, databaseUrl: SDLAF_DATABASE_URL, engineRows: () => ws.rows('Engines') });
 const town = createSdlaf({ hub: ws, sdlaf: model, explainer, syncCandidates });
+// The model's rulebook editor follows the town: its database is kept level with the town's live rows after every
+// change and at every look (a rebuild of the editor loads the file again, and the next look puts the rows back). An editor
+// that is not running has nothing to follow, which is no error; any other failure is said once and is in /api/health.
+const townEditor = mirrorOf({ ws: model, databaseUrl: process.env.SDLAF_EDITOR_DATABASE_URL || `postgresql://postgres@127.0.0.1:${SDLAF_EDITOR_PG_PORT}/effortless-rulebook`, slug: SDLAF_SLUG });
+const editorFollows = { state: 'not running', error: null, at: null };
+function followTownEditor() {
+  town.level();
+  return townEditor.sync().then(() => { Object.assign(editorFollows, { state: 'level', error: null, at: new Date().toISOString() }); }, (e) => {
+    const down = e.code === 'ECONNREFUSED' || /ECONNREFUSED/.test(e.message);
+    if (!down && editorFollows.error !== e.message) console.error(`The model's rulebook editor could not be kept level with the town: ${e.message}`);
+    Object.assign(editorFollows, down ? { state: 'not running', error: null } : { state: 'failed', error: e.message });
+  });
+}
 // The rows as the files say them: version 1, whatever number the file's __meta__ carries, and the
 // model's rows as the ontology's make them. At the start, and after a rebuild.
 function startFromFiles() {
@@ -121,7 +137,7 @@ async function recordEdit(before) {
 function write(fn, { log = true } = {}) {
   const run = writing.catch(() => {}).then(async () => {
     const snapshot = ws.snapshot(), modelSnapshot = model.snapshot(), was = first, conceptWas = conceptFileVersion, modelWas = modelFileVersion;
-    try { const result = await fn(); if (log) await recordEdit(snapshot); return result; } catch (e) { ws.restore(snapshot); model.restore(modelSnapshot); first = was; conceptFileVersion = conceptWas; modelFileVersion = modelWas; town.forget(); throw e; }
+    try { const result = await fn(); if (log) await recordEdit(snapshot); followTownEditor(); return result; } catch (e) { ws.restore(snapshot); model.restore(modelSnapshot); first = was; conceptFileVersion = conceptWas; modelFileVersion = modelWas; town.forget(); throw e; }
   });
   writing = run;
   return run;
@@ -249,7 +265,7 @@ app.post('/api/admin/tables/:table/rows', adminWrite(async (req, table, next) =>
 app.delete('/api/admin/tables/:table/rows/:key', adminWrite((req, table) => { ws.remove(table, req.params.key); }));
 
 // How things stand. The pages ask every few seconds, which is also when a file saved from outside is taken in.
-app.get('/api/admin/changes', route(async (req) => { await takeFiles(engineOf(req)); return fileState(); }));
+app.get('/api/admin/changes', route(async (req) => { await takeFiles(engineOf(req)); followTownEditor(); return { ...fileState(), editor: { ...editorFollows } }; }));
 // The header every page wears (RulebookAdmin.header in admin-shared.js), in one request: its words
 // (the ontology rulebook's PageTexts, on every page), the engines of the form the page acts on (the
 // model computes on its own), that form's tools and rulebook editor, and how things stand.

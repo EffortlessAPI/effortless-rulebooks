@@ -70,3 +70,9 @@ body[data-max="left"] #stop-right, body[data-max="right"] #stop-left, body[data-
 .stop-two .stop-tabs b { font-family: var(--display); }
 @media (max-width: 700px) { .stop-two { grid-template-columns: 1fr; } }
 .stop-text pre.code { position: relative; }
+
+/* The Excel stop's own download and drop box. */
+.file-actions { display: flex; flex-direction: column; gap: 12px; align-items: flex-start; }
+.file-actions .dropbox { align-self: stretch; display: flex; align-items: center; justify-content: center; min-height: 140px; padding: 16px; border: 2px dashed var(--line); border-radius: 14px; color: var(--quiet); text-align: center; cursor: pointer; }
+.file-actions .dropbox:hover, .file-actions .dropbox.over { border-color: var(--fx-base); color: var(--fx-base); background: color-mix(in srgb, var(--fx-base) 8%, transparent); }
+.file-actions .dropbox.off { opacity: 0.45; cursor: default; }

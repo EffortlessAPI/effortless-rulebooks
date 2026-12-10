@@ -578,6 +578,30 @@ test('a text typed on a stop goes where the caret is, the colours stay under it,
   } finally { await page.close(); app.stop(); }
 });
 
+test('the Excel stop has the download and a drop box on its own page, the footer has the buttons, and More does not offer Excel or OWL again', async () => {
+  const app = await startApp({ engine: 'typescript', port: PORT, env: env() });
+  const page = await openPage(`${BASE}/v2/?stop=excel`);
+  const hidden = (id) => `(!document.getElementById('${id}') || getComputedStyle(document.getElementById('${id}')).display === 'none')`;   // the model's header has no OWL group at all
+  try {
+    await page.size(1400, 800);
+    await page.until(inFrame('stop-editor', `d.getElementById('file-download')?.textContent && d.getElementById('drop')?.textContent`), 'the download and the drop box, in words');
+    await page.until(`document.querySelectorAll('#stop-files [data-file]').length === 2`, 'the two buttons under the stop');
+    assert.deepEqual(await page.run(`[${hidden('export')}, ${hidden('import-label')}, ${hidden('owl-menu')}]`), [true, true, true], 'More offers no Excel and no OWL: the stop has them');
+    assert.equal(await page.run(`getComputedStyle(document.getElementById('linkml-menu')).display !== 'none'`), true, 'the rest of More is as it was');
+    await page.run(`location.href = '/v2/?stop=owl'`);
+    await page.until(`document.body.dataset.stop === 'owl' && document.getElementById('owl-menu')`, 'the OWL stop');
+    assert.equal(await page.run(hidden('owl-menu')), true, 'and More offers no OWL on the OWL stop either');
+    await page.run(`location.href = '/v2/?stop=excel'`);
+    await page.until(inFrame('stop-editor', `d.getElementById('file-download')?.textContent`), 'the Excel stop again');
+    // A file dropped on the box is handed to the one import: the header's own control sees it as a chosen file.
+    assert.equal(await page.run(`(() => { const d = document.getElementById('stop-editor').contentDocument; window.handed = []; d.getElementById('import').addEventListener('change', (e) => window.handed.push(e.target.files[0]?.name)); const handed = new DataTransfer(); handed.items.add(new File(['not a workbook'], 'town.xlsx')); d.getElementById('drop').dispatchEvent(new DragEvent('drop', { bubbles: true, cancelable: true, dataTransfer: handed })); return true; })()`), true);
+    assert.deepEqual(await page.run(`window.handed`), ['town.xlsx'], 'the dropped file reached the import');
+    // The stop's own download is the header's export: pressing it starts the job (its button is busy while it runs).
+    await page.run(`document.getElementById('stop-editor').contentDocument.getElementById('file-download').click()`);
+    await page.until(inFrame('stop-editor', `d.getElementById('message').textContent !== '' || d.getElementById('export').disabled`), 'the export job started');
+  } finally { await page.close(); app.stop(); }
+});
+
 test('the Postgres stop: the whole model as a database tool shows it, one table at a time, without the candidate rows nothing uses', async () => {
   const app = await startApp({ engine: 'typescript', port: PORT, env: env() });
   const page = await openPage(`${BASE}/v2/?stop=postgres`);

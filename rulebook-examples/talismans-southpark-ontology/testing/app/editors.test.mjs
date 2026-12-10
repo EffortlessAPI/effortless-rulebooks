@@ -22,6 +22,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
+import { execFileSync } from 'node:child_process';
 import path from 'node:path';
 import { PROJECT, startApp, committed, committedHub, tempDir } from '../her-app/lib.mjs';
 
@@ -580,4 +581,32 @@ test('the model rulebook saved from its editor is taken in as the next version, 
   } finally {
     app.stop();
   }
+});
+
+// The model's rulebook editor follows along: its database holds the town's rows as they are now, after every change
+// on any tab, and again after the editor was rebuilt from the file (which loads the file's rows). A stand-in database
+// is made the way the editor's is (the model's own reset script), never the real editor's.
+test('the model\'s rulebook editor follows the town: a change on any tab is in its database, and a rebuild of the editor is put right again', async () => {
+  const name = 'erb_talismans_southpark_sdlaf_editor_test';
+  const url = `postgresql://postgres@localhost:5432/${name}`;
+  const psql = (...args) => execFileSync('psql', ['-X', '-q', '-At', '-d', 'postgres', ...args], { encoding: 'utf8' });
+  const load = () => { psql('-c', `drop database if exists ${name} with (force)`); psql('-c', `create database ${name}`); execFileSync('bash', [path.join(PROJECT, 'talismans-southpark-sdlaf/postgres-bootstrap/reset-rulebook-db.sh'), url], { cwd: path.join(PROJECT, 'talismans-southpark-sdlaf'), stdio: 'ignore' }); };
+  const inEditor = (sql) => execFileSync('psql', ['-X', '-q', '-At', url, '-c', sql], { encoding: 'utf8' }).trim();
+  const copy = copyOfHub();
+  load();
+  const app = await startApp({ port: 43296, engine: 'typescript', env: { RULEBOOK_PATH: copy, SDLAF_EDITOR_DATABASE_URL: url } });
+  try {
+    assert.equal(inEditor("select count(*) from marriages where partner_a = 'Stan' and partner_b = 'Randy'"), '0');
+    // A change on tab 4 (the town's own rows) and one on tab 1 (her facts): both are in the editor's database.
+    await app.api('POST', '/api/sdlaf/edit', { edits: [{ op: 'insert', table: 'Marriages', values: { MarriageId: 'new-pair', Reasoning: 'south-park', PartnerA: 'Stan', PartnerB: 'Randy' } }] });
+    for (let i = 0; i < 40 && inEditor("select count(*) from marriages where partner_a = 'Stan' and partner_b = 'Randy'") === '0'; i++) await sleep(250);
+    assert.equal(inEditor("select count(*) from marriages where partner_a = 'Stan' and partner_b = 'Randy'"), '1', 'the change on the town\'s tab is in the editor');
+    // The editor rebuilt from the file loads the file's rows; the next look puts the town's back.
+    load();
+    assert.equal(inEditor("select count(*) from marriages where partner_a = 'Stan' and partner_b = 'Randy'"), '0');
+    await app.api('GET', '/api/admin/changes');
+    for (let i = 0; i < 40 && inEditor("select count(*) from marriages where partner_a = 'Stan' and partner_b = 'Randy'") === '0'; i++) await sleep(250);
+    assert.equal(inEditor("select count(*) from marriages where partner_a = 'Stan' and partner_b = 'Randy'"), '1', 'after the editor was rebuilt, the next look puts the town back');
+    assert.equal((await app.api('GET', '/api/admin/changes')).editor.state, 'level');
+  } finally { app.stop(); }
 });

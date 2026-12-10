@@ -155,7 +155,7 @@ test('the lap: one change at each stop, and after each the town goes out as OWL,
 
     // The town's rule switches, as the pop-up over the graph sets them: Symmetric.
     concluded.push('Randy|isSpouseOf|Sharon');
-    await stop('8 Concept Portal', () => api('POST', '/api/sdlaf/edit', { edits: [{ op: 'patch', table: 'Reasoning', key: 'south-park', values: { SymmetricIsOn: true } }] }), { stated, concluded });
+    await stop('8 Bespoke App', () => api('POST', '/api/sdlaf/edit', { edits: [{ op: 'patch', table: 'Reasoning', key: 'south-park', values: { SymmetricIsOn: true } }] }), { stated, concluded });
 
     await t.test('10 Docs: the rules in plain language are there to read', async () => {
       const { stops } = await api('GET', '/api/stops');

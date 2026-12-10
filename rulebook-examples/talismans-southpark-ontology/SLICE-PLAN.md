@@ -78,7 +78,7 @@ steps) are how its first steps are done.
 **The app**
 - **The line of ten stops is where the app opens**: 1 Graph (her page), 2 OWL and SHACL, 3 LinkML, 4 Ontology
   editor, 5 Concept editor, 6 Postgres database (today's town tab, shown as tables and views), 7 Rulebook editor (the
-  generated editor), 8 Concept Portal (the portal made for this town), 9 Excel, 10 Docs in 16 languages, then back
+  generated editor), 8 Bespoke App (the portal made for this town), 9 Excel, 10 Docs in 16 languages, then back
   to the Graph. The stops are rows of the rulebook. Today's four tabs, the coin and Flip stay, as the previous app:
   more ways to edit the same town, reachable, no longer where a visitor lands.
 - **Every stop is the same page.** The left-hand column is the stop's own editor. The right-hand column is always the
@@ -157,7 +157,7 @@ base film (the coffee video, v7, with its source in `film/`, a music cut and a n
 placeholders, one short per form. The videos are designed from conversations in this project and kept there, never
 here: the files named `Same Coffee Every Cup*` in `bootstrap/` are ignored by git. The campaign's ten forms are now:
 Effortless Rulebook (the espresso), Knowledge graph, OWL + SHACL, LinkML, Ontology editor, Postgres database,
-Rulebook editor, Concept Portal, Excel, Docs. The concept editor is gone from the campaign ("basically a duplication
+Rulebook editor, Bespoke App, Excel, Docs. The concept editor is gone from the campaign ("basically a duplication
 of the concept portal"), the rulebook is first, and the product is written EffortlessAPI. **Decided (owner, 2026-12-09): the
 app's line of stops follows the campaign's list** (it still has the graph first and Concepts fifth, `Stops` rows; the
 change is a `Stops` edit and is Part B's to make, not made yet). The reason: the series must be able to make one short
@@ -196,7 +196,7 @@ five-part series stays as it is, the record of the legacy app.
 | 5 | Concept editor | v6 Grandparent | the property attends; Stan attends South Park Elementary | Stan is a Student | Cortado |
 | 6 | Postgres database | v7 School | Sharon dragged onto Randy: spouse | Sharon is spouse of Randy | Flat white |
 | 7 | Rulebook editor | v8 Sharon | a row: Randy is parent of Shelly | Shelly is child of Randy; Marvin her grandparent | Cappuccino |
-| 8 | Concept Portal | v9 Shelly | the symmetric rule switched on | Randy is spouse of Sharon | Latte |
+| 8 | Bespoke App | v9 Shelly | the symmetric rule switched on | Randy is spouse of Sharon | Latte |
 | 9 | Excel | v10 Both ways | two rows: Sharon is parent of Stan and of Shelly | each is child of Sharon | Cafe au lait |
 | 10 | Docs | v11 Mother | nothing: read in Dutch, German, Japanese | back at the graph, everything is there | Iced latte |
 
@@ -474,7 +474,7 @@ project build, restart; the published site then needs a stage publish (productio
   the data is the whole data, not yet the merge); the schema is not edited on the page yet, because only data comes
   back through `linkml-to-rulebook`. 4 and 5: the ontology and concept forms, whole. 6 Postgres: the town page without its graph; the tables
   and views with their SQL are to build. 7 Rulebook editor: the town's generated editor, started by opening the
-  stop. 8 Concept Portal: the school office page stands in (see the open question). 9 Excel: the stop's words and
+  stop. 8 Bespoke App: the school office page stands in (see the open question). 9 Excel: the stop's words and
   its file buttons; the preview of the workbook is to build. 10 Docs: the town's documentation.
   Not built: Next (vN) and the lap's versions (Next only goes to the next stop), the size under each chip, a switch
   on every item, the merge on the way back, and the graph's controls for ways of looking at the data.
@@ -518,7 +518,7 @@ project build, restart; the published site then needs a stage publish (productio
 - Opening stop 7 starts the town's rulebook editor, and the editor rewrites the town's rulebook file with computed
   values baked in (528 lines on 2026-12-08), which the running app then reports as a file saved from outside. That
   is the editor's long-standing behaviour, but a stop now reaches it with one click: to settle.
-- Open, the owner's: **which page is the Concept Portal** (stop 8)? The plan says it exists "on the same Postgres
+- Open, the owner's: **which page is the Bespoke App** (stop 8)? The plan says it exists "on the same Postgres
   database"; the nearest page in the repo is the school office (`/sdlaf-model/office/`), which stop 8 shows today.
 
 ### Things to know before starting

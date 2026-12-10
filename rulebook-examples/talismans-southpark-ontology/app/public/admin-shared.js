@@ -374,7 +374,7 @@ window.RulebookAdmin = (function () {
               </div>
             </details>
           </span>
-          <details class="pop" id="more-menu"><summary data-h="bar-more"></summary>
+          <details class="pop" id="more-menu" data-app="${app}"><summary data-h="bar-more"></summary>
             <div class="pop-body wide">
               <section class="apps" id="apps">
                 <h3 data-h="apps-heading"></h3>

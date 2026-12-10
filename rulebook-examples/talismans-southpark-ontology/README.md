@@ -37,7 +37,7 @@ python3 ../../scripts/erb_project.py talismans-southpark-ontology --reset-db   #
 ## The line of stops: one model, ten forms
 
 The app opens on a line of ten stops, each a form the one rulebook is shown in: 1 Graph (her page), 2 OWL and
-SHACL, 3 LinkML, 4 Ontology editor, 5 Concept editor, 6 Postgres database, 7 Rulebook editor, 8 Concept Portal,
+SHACL, 3 LinkML, 4 Ontology editor, 5 Concept editor, 6 Postgres database, 7 Rulebook editor, 8 Bespoke App,
 9 Excel, 10 Docs, and back to the Graph. Every stop is the same page: the stop's own editor on the left and, on the
 right of every stop, the town's graph, so each editor shows itself to be one more view of exactly that graph. A
 change made on either side is on the other. The stops are rows of the rulebook's `Stops` table.
