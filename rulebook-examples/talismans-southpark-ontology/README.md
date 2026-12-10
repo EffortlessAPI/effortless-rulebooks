@@ -48,7 +48,7 @@ line, the shared page and the graph beside every stop are there; on the OWL stop
 the Excel stop sends its file out and takes it back with the buttons under it; the other stops show the page the app already had for that form.
 
 The app described in the rest of this file, the four tabs with her page and the town as two sides of one coin, is
-the previous app. It is still here, on the same town, one click from Settings in the header. The line of stops is
+the previous app. It is still here, on the same town, one click from More in the header, which shows the two apps side by side on every page of both. The line of stops is
 under `/v2/` and the previous app under `/v1/` (its pages also keep the addresses they always had, such as
 `/index.html` for her page); the bare address goes to `/v2/`.
 
@@ -346,11 +346,12 @@ generators, into `concept-rulebook/rulespeak/` and `concept-rulebook/explainer/`
 
 ### What is hers, what Effortless added, and what each control does
 
-- **One header on every page** (2026-11-29). Row 1 is the four tabs, then Graph (her graph
-  beside the other tabs), the version, Save (with what is unsaved, a name for the version,
-  Discard and the versions beside it) and More (the tab's Excel, rulebook editor,
-  documentation, explainer, file and the versions). Row 2 is which engine computes, and
-  Compare. One Save keeps every form's rows as the next version, so a change made on any tab is
+- **One header on every page** (2026-11-29; one Effortless band since 2026-12-09). On the band: the app's name,
+  which engine computes and Compare, Graph (her graph beside the other tabs), and one control for the version and Save
+  (with what is unsaved, a name for the version,
+  Discard and the versions beside it) and More (the two apps, Start blank, the tab's Excel, rulebook editor,
+  documentation, explainer, file and the versions). Its second row is the four tabs, or the line of stops.
+  One Save keeps every form's rows as the next version, so a change made on any tab is
   saved from any tab. What there is to say (a saved message, a conflict, how the engines compare) appears
   under them. The header stays at the top while the page scrolls.
 - **One colour marks what Effortless added.** Save, the version, Graph and the notes inside
@@ -370,7 +371,12 @@ generators, into `concept-rulebook/rulespeak/` and `concept-rulebook/explainer/`
   versions go when its database is loaded again from the rulebook file (a build, Rebuild), a
   published site's stay in its database. With unsaved changes the label says so, because the
   page is then no longer that version. Rows that say what a version says are that version (each
-  is named by a hash of what it says). `/versions.html` switches to any version, resets to only
+  is named by a hash of what it says). **Save opens `/versions.html`, where the next version is a row
+  of its own and must be named**; saved there, it comes back to the page you were on. Nothing else on
+  that page works until the changes are saved or discarded. Ctrl or Command S is Save (a text typed on
+  a stop is taken in first). **Undo and Redo** (the two buttons beside the version, Ctrl or Command Z)
+  take the last change back and do it again, change by change, back to the last saved version: the
+  record is the `RulebookEdits` table of the app's database. `/versions.html` switches to any version, resets to only
   version 1, and **Make v1** makes a version the new version 1: the one thing that writes the
   rulebook file, the concept rulebook file and the model's file, so the platform builds it. The
   versions kept until then are set aside in the database, not deleted.
@@ -634,8 +640,9 @@ the cube of the cast, once for the property chain and once for each transitive p
 | `DisjointChecks` | 42 | Every pair the disjoint rule watches |
 | `Scenarios`, `ScenarioFactChanges`, `ScenarioRuleSettings` | 8, 6, 24 | Her seven buttons, and the header's Start blank |
 | `NodeLayouts`, `LayoutSlots` | 28, 8 | Where the graph draws each node |
-| `PageTexts` | about 350 | Every string on the page and in the admin |
+| `PageTexts` | about 390 | Every string on the page and in the admin |
 | `Engines`, `RulebookTools` | 3, 28 | The engine switcher and each form's tools |
+| `RulebookEdits` | 0 | The record of the edits since the rows were last a saved version, kept in the app's database so Undo and Redo go change by change (like `RulebookVersions`, no part of the town) |
 | `Stops` | 10 | The line of stops the app opens on: each form the rulebook is shown in, the page its left side shows and the file it has |
 
 The seed data is her page's starting state: the ten teaching facts on, every rule off. A

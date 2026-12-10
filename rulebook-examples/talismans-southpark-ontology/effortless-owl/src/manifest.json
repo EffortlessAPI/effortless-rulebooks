@@ -482,6 +482,24 @@
         "Name": "https://example.org/talismans-south-park-ontology-explainer#name"
       }
     },
+    "RulebookEdits": {
+      "class": "https://example.org/talismans-south-park-ontology-explainer#RulebookEdits",
+      "keyField": "RulebookEditId",
+      "fields": {
+        "RulebookEditId": "https://example.org/talismans-south-park-ontology-explainer#rulebookEditId",
+        "Baseline": "https://example.org/talismans-south-park-ontology-explainer#baseline",
+        "ChangeNumber": "https://example.org/talismans-south-park-ontology-explainer#changeNumber",
+        "StepInChange": "https://example.org/talismans-south-park-ontology-explainer#stepInChange",
+        "TableName": "https://example.org/talismans-south-park-ontology-explainer#tableName",
+        "RowKey": "https://example.org/talismans-south-park-ontology-explainer#rowKey",
+        "BeforeJson": "https://example.org/talismans-south-park-ontology-explainer#beforeJson",
+        "AfterJson": "https://example.org/talismans-south-park-ontology-explainer#afterJson",
+        "RowIndex": "https://example.org/talismans-south-park-ontology-explainer#rowIndex",
+        "IsUndone": "https://example.org/talismans-south-park-ontology-explainer#isUndone",
+        "EditedAt": "https://example.org/talismans-south-park-ontology-explainer#editedAt",
+        "Name": "https://example.org/talismans-south-park-ontology-explainer#name"
+      }
+    },
     "ERBTables": {
       "class": "https://example.org/talismans-south-park-ontology-explainer#ERBTables",
       "keyField": "ERBTableId",
@@ -760,9 +778,9 @@
   },
   "junctions": {},
   "conclusionsFromAbsence": {
-    "derivedFields": 156,
+    "derivedFields": 157,
     "fromAbsence": 95,
-    "neverFromAbsence": 61,
+    "neverFromAbsence": 62,
     "tablesCountedWithoutBeingDeclaredComplete": [
       "DisjointChecks",
       "Firings",

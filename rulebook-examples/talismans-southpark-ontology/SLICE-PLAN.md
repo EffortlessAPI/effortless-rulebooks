@@ -151,6 +151,22 @@ ones are done)
 
 ### The ten-part series: One Model, Ten Forms (Part B)
 
+**The series exists, and the campaign's list of ten changed (owner, 2026-12-09).** `effortless-videos`,
+`series/27-one-model-ten-forms/` (its `README.md` is the series' own account): `00-same-coffee-in-every-cup` is the
+base film (the coffee video, v7, with its source in `film/`, a music cut and a narrated cut), and `01` to `10` are
+placeholders, one short per form. The videos are designed from conversations in this project and kept there, never
+here: the files named `Same Coffee Every Cup*` in `bootstrap/` are ignored by git. The campaign's ten forms are now:
+Effortless Rulebook (the espresso), Knowledge graph, OWL + SHACL, LinkML, Ontology editor, Postgres database,
+Rulebook editor, Concept Portal, Excel, Docs. The concept editor is gone from the campaign ("basically a duplication
+of the concept portal"), the rulebook is first, and the product is written EffortlessAPI. **Decided (owner, 2026-12-09): the
+app's line of stops follows the campaign's list** (it still has the graph first and Concepts fifth, `Stops` rows; the
+change is a `Stops` edit and is Part B's to make, not made yet). The reason: the series must be able to make one short
+per stop. A short is a pour, a zoom into the app, and one ping-pong (a change on one side, the graph or the editor,
+shows flowing to the other); it need not be one short per stop, and a form such as OWL may just explore. **Docs is
+handled specially** (it is read-only, so it does not pour back like the rest; the film's "pours back" badge and the
+footer "Every form pours back" must change for it, not made yet). The title's wording ("Same ontology in every form")
+is changed by about 10%, wording not yet chosen. A short is not scripted from the table below until the order is level.
+
 A NEW series, not a continuation of "One Town, One Ontology": the same app with its new landing experience. The
 five-part series stays as it is, the record of the legacy app.
 
@@ -449,7 +465,7 @@ project build, restart; the published site then needs a stage publish (productio
   left frame, the town's graph in the right one on every stop, the file buttons and Next under them). The new app
   is `/v2/` (`app/public/v2/`) and the previous app is `/v1/` (owner, 2026-12-08: "the new app should be at a
   different route. Like /v1/ old pages, /v2/ new pages"); the previous app's pages also keep their old addresses,
-  a bare `/` goes to `/v2/`, and Settings in the header of the line leads to `/v1/`. A page inside a
+  a bare `/` goes to `/v2/`, and More in the header leads to `/v1/` and back (see 2026-12-09 below). A page inside a
   stop is the page the app already had, framed (`?frame=`), and a change on one side is on the other at once.
   `testing/app/stops-page.test.mjs`. What each stop's left side is TODAY, and what it still lacks against the design:
   1 Graph: her page, whole. 2 OWL and SHACL: the ontology's Turtle edited on the page with Apply the text (today's
@@ -474,6 +490,23 @@ project build, restart; the published site then needs a stage publish (productio
   when the town page is framed, so tab 4 of the previous app is unchanged. Its words are 9 rows of the town's
   `PageTexts`. Not in it yet: a new person made from the graph, dragging from the ring only, SQL names on the
   Postgres stop.
+- 2026-12-09, Part B, live: third pass, same day (owner): a page that is no stop stays in the app it was opened
+  from (the versions page wore the previous app's header); a new fact in the ontology form has its graph chosen, its
+  id made from its three parts, and is listed and stated (`KEY_PARTS`, `NEW_ROW` in `candidates.mjs`); what somebody
+  is, is a node of the town's graph; whoever is picked there is found on the left side; all text on a stop is
+  coloured as code; what follows is a scrolling panel beside the graph, which never gives up its room.
+- 2026-12-09, Part B, live: **the town's graph beside a stop, second pass** (owner): the rule switches are always
+  under the graph with no descriptions (hover says what a rule does); what follows is small labels down the right
+  side; a person is moved by the middle and picked by a click, and a link is an arrow drawn from the ring round
+  them, edge to edge; the pencil pointed at opens the card beside the person; the bar between the two sides resizes
+  them and either side can have the whole page, kept from stop to stop. Her page's rules say what they do on hover.
+- 2026-12-09, Part B, live: **one Effortless header on both apps** (owner: the plain header looked like part of
+  her page; four buttons where two would do; no clear way from `/v1/` to `/v2/`). The header is a band in a colour
+  no page uses, indigo on `/v2/` and deep teal on `/v1/`: the mark and the app's name, the engine, the version with
+  Save as one control, and More; the line of stops (or the four tabs) is its second row. More is the same in both
+  and opens on two picture cards, the two apps, each a link to the other; Start blank is in More; the settings page
+  is gone; `/v1/` carries "New: One model, ten forms" on its band. This replaces "over the LEFT side" of the line
+  below. `admin-shared.js` and `style.css` (shared with Part A) changed for it.
 - 2026-12-08, Part B, live: the line of stops is drawn over the LEFT side of a stop (it picks the editor there); the
   graph on the right has the room, with the rule switches, what follows and the how-to in pop-ups opened from a bar
   that says which rules are on; a tap on a person opens their card. **The lap is one test**,

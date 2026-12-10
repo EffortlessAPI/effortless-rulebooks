@@ -694,6 +694,21 @@ _ƒ indica una columna calculada._
 
 | Término | Descripción | Comentario narrativo |
 |------|-------------|-------------------|
+| **Rulebook Edit** | The edits made to the rows since they were last a saved version, one row per changed row, so that Undo and Redo can take them back and forward change by change. The rows themselves are in the running app (they are the unsaved changes); this is their record, kept in the app's own database beside the versions, and never in this file. A Save, a Discard, a Switch, a file taken in and a database loaded again start the record over. The app reads and writes it with plain SQL and keeps the table out of the town: its rows are no change to save, no engine mirrors them, and Excel and the concept form leave it out. | — |
+| Baseline | Un atributo definido. | _The state of the rows this edit was made on (an id the app makes each time the rows become a saved version, are discarded or are loaded again). An edit of another baseline is of no use: its rows are gone._ |
+| Change Number | Un atributo definido. | _The number of the change this row is part of. One change by the reader (a row removed, a triple stated, a file taken in) may touch many rows, and Undo and Redo take it back or forward as one._ |
+| Step in Change | Un atributo definido. | _The order of this row inside its change._ |
+| Table Name | Un atributo definido. | _The table whose row was changed._ |
+| Row Key | Un atributo definido. | _The key of the row that was changed._ |
+| Before JSON | Un atributo definido. | _The row as it was, as JSON text; blank when the change added it._ |
+| After JSON | Un atributo definido. | _The row as it became, as JSON text; blank when the change removed it._ |
+| Row Index | Un atributo definido. | _Where the row stands among its table's rows, so that a row taken away comes back in its place._ |
+| Is Undone | Verdadero cuando una cadena vacía. | _True while the change is taken back (it is what Redo does again). A new change drops the ones that are taken back._ |
+| Edited At | Un atributo definido. | _When the change was made._ |
+| Name | Calculado como el table name, seguido de un espacio, seguido de el row key. | _Order 1. The row as the list of edits names it._ |
+
+| Término | Descripción | Comentario narrativo |
+|------|-------------|-------------------|
 | **ERB Table** | One row per table in this rulebook, mirrored from its structure by the Sync step. Security permissions and delivery features point at these rows rather than at bare table names. | — |
 | Table Name | Un atributo definido. | _The rulebook table name again, kept as a plain column so it can be displayed and filtered like any other field._ |
 | Description | Un atributo definido. | _What this table holds. Copied from the rulebook on first sync and never overwritten afterwards, so edits made here stick._ |
@@ -1292,6 +1307,7 @@ tosca — una señal para una reescritura opcional, no un defecto._
 | **DR-154 Name** | Un rulebook tool: name es igual a label. |
 | **DR-155 Name** | Un stop: name es igual a label. |
 | **DR-156 Name** | Un rulebook version: name se calcula como «v», seguido de el number. |
+| **DR-157 Name** | Un rulebook edit: name se calcula como el table name, seguido de un espacio, seguido de el row key. |
 
 ## 5 Trazabilidad al esquema
 
@@ -1456,6 +1472,7 @@ la misma lógica que almacena el libro de reglas, escrita para un lector de nego
 | **RulebookTools.Name** | fórmula | `Label` |
 | **Stops.Name** | fórmula | `Label` |
 | **RulebookVersions.Name** | fórmula | `Concat("v", Number)` |
+| **RulebookEdits.Name** | fórmula | `Concat(TableName, " ", RowKey)` |
 
 ---
 

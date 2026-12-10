@@ -694,6 +694,21 @@ _ƒ обозначает вычисляемый столбец._
 
 | Термин | Описание | Пояснение |
 |------|-------------|-------------------|
+| **Rulebook Edit** | The edits made to the rows since they were last a saved version, one row per changed row, so that Undo and Redo can take them back and forward change by change. The rows themselves are in the running app (they are the unsaved changes); this is their record, kept in the app's own database beside the versions, and never in this file. A Save, a Discard, a Switch, a file taken in and a database loaded again start the record over. The app reads and writes it with plain SQL and keeps the table out of the town: its rows are no change to save, no engine mirrors them, and Excel and the concept form leave it out. | — |
+| Baseline | Определённый атрибут. | _The state of the rows this edit was made on (an id the app makes each time the rows become a saved version, are discarded or are loaded again). An edit of another baseline is of no use: its rows are gone._ |
+| Change Number | Определённый атрибут. | _The number of the change this row is part of. One change by the reader (a row removed, a triple stated, a file taken in) may touch many rows, and Undo and Redo take it back or forward as one._ |
+| Step in Change | Определённый атрибут. | _The order of this row inside its change._ |
+| Table Name | Определённый атрибут. | _The table whose row was changed._ |
+| Row Key | Определённый атрибут. | _The key of the row that was changed._ |
+| Before JSON | Определённый атрибут. | _The row as it was, as JSON text; blank when the change added it._ |
+| After JSON | Определённый атрибут. | _The row as it became, as JSON text; blank when the change removed it._ |
+| Row Index | Определённый атрибут. | _Where the row stands among its table's rows, so that a row taken away comes back in its place._ |
+| Is Undone | Истинно, когда пустая строка. | _True while the change is taken back (it is what Redo does again). A new change drops the ones that are taken back._ |
+| Edited At | Определённый атрибут. | _When the change was made._ |
+| Name | Вычисляется как table name, затем пробел, затем row key. | _Order 1. The row as the list of edits names it._ |
+
+| Термин | Описание | Пояснение |
+|------|-------------|-------------------|
 | **ERB Table** | One row per table in this rulebook, mirrored from its structure by the Sync step. Security permissions and delivery features point at these rows rather than at bare table names. | — |
 | Table Name | Определённый атрибут. | _The rulebook table name again, kept as a plain column so it can be displayed and filtered like any other field._ |
 | Description | Определённый атрибут. | _What this table holds. Copied from the rulebook on first sync and never overwritten afterwards, so edits made here stick._ |
@@ -1292,6 +1307,7 @@ _Все утверждения выражают истины предметно�
 | **DR-154 Name** | Rulebook tool: «name» совпадает с label. |
 | **DR-155 Name** | Stop: «name» совпадает с label. |
 | **DR-156 Name** | Rulebook version: «name» вычисляется как «v», затем number. |
+| **DR-157 Name** | Rulebook edit: «name» вычисляется как table name, затем пробел, затем row key. |
 
 ## 5 Прослеживаемость к схеме
 
@@ -1456,6 +1472,7 @@ _Колонка выражения — определение правила в 
 | **RulebookTools.Name** | формула | `Label` |
 | **Stops.Name** | формула | `Label` |
 | **RulebookVersions.Name** | формула | `Concat("v", Number)` |
+| **RulebookEdits.Name** | формула | `Concat(TableName, " ", RowKey)` |
 
 ---
 

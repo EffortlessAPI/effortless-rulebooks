@@ -4057,6 +4057,15 @@ INSERT INTO page_texts (page_text_id, text)
 VALUES ('engine-timing', '{ms} ms') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
+VALUES ('engine-short-postgres', 'Postgres') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('engine-short-typescript', 'TypeScript') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('engine-short-owl', 'OWL & SHACL') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
 VALUES ('engine-unavailable', '{engine} is not available: {reason}') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
@@ -4615,6 +4624,75 @@ INSERT INTO page_texts (page_text_id, text)
 VALUES ('versions-make-first-already', 'This is already version 1.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
+VALUES ('versions-name-required', 'A version needs a name: say what this one is.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('versions-name-placeholder', 'Name this version') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('versions-save-new', 'Save v{number}') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('versions-pending', '{count} changes, not saved yet') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('versions-locked', 'Save these changes as v{number}, or discard them, before anything else here: switching, making v1 and resetting wait until you do.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('versions-twin-pending', 'These say the same as v{number}: saving goes back to it, under its name.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('versions-name-from-file', 'Taken in from {file}') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('versions-name-conflict', 'Kept over the changed {file}') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('bar-undo', 'Undo') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('bar-redo', 'Redo') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('undo-hint', 'Undo: {what}') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('redo-hint', 'Redo: {what}') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('undo-none', 'Nothing to undo') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('redo-none', 'Nothing to redo') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('undo-done', 'Undone: {what}.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('redo-done', 'Redone: {what}.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('undo-nothing', 'There is nothing to undo.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('redo-nothing', 'There is nothing to redo.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('edit-added', 'added {key} to {table}') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('edit-removed', 'removed {key} from {table}') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('edit-changed', 'changed {fields} of {key} in {table}') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('edit-more', '{what}, and {count} more') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('edit-derived', '{count} rows the rules read') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
 VALUES ('conflict-unsaved', '{file} changed on disk since this app loaded it (saved from its rulebook editor, or by hand), and this app has {count} unsaved changes. Which version do you want to keep?') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
@@ -4744,7 +4822,7 @@ INSERT INTO page_texts (page_text_id, text)
 VALUES ('version-label-short', 'v{number}') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
-VALUES ('bar-save-hint', 'Saves the rows as the next version, in this app''s database. No rulebook file is written: Make v1 on the Versions page does that.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+VALUES ('bar-save-hint', 'Opens the Versions page, where this version is named and saved as the next one, in this app''s database. No rulebook file is written: Make v1 there does that. Ctrl or Command S does the same.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
 VALUES ('peek-button', 'Graph') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
@@ -4894,13 +4972,52 @@ INSERT INTO page_texts (page_text_id, text)
 VALUES ('line-label', 'One model, ten forms:') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
-VALUES ('line-settings', 'Settings') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+VALUES ('brand', 'Effortless') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('brand-v2', 'One model, ten forms') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('brand-v1', 'One town, four sides') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('brand-home-hint', '{app}: back to where it starts') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('brand-to-v2', 'New: {app}') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('brand-to-v2-hint', 'The new way through this town: a line of ten stops, each showing the model in one more form with the town''s graph beside it.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('apps-heading', 'Two ways through the same town') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('app-v2-text', 'A line of ten stops. Each shows the model in one more form, with the town''s graph beside it.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('app-v1-text', 'Four tabs: Talisman''s explainer and the town as two sides of one coin, then the forms down the line. The five-part series One Town, One Ontology shows this one.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('app-here', 'You are here') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('app-open', 'Open') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
 VALUES ('stop-page-title', 'South Park: {stop}') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
 VALUES ('stop-graph-label', 'The town''s graph, always in view') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('stop-maximize', 'Give this side the whole page') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('stop-restore', 'Show both sides again') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('stop-resize', 'Drag to give one side more room; double-click to put it back') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
 VALUES ('stop-adds', 'What you can add here: {adds}') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
@@ -4934,18 +5051,6 @@ VALUES ('stop-owl-apply-hint', 'The text is taken the way an uploaded file is: i
 
 INSERT INTO page_texts (page_text_id, text)
 VALUES ('stop-owl-shacl-hint', 'The checks the build writes from the town''s model. A shape checks the data in hand; it cannot say what follows, so it is only read.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
-
-INSERT INTO page_texts (page_text_id, text)
-VALUES ('settings-title', 'Settings') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
-
-INSERT INTO page_texts (page_text_id, text)
-VALUES ('settings-previous-title', 'The previous app') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
-
-INSERT INTO page_texts (page_text_id, text)
-VALUES ('settings-previous-text', 'Before the line of stops this app was four tabs: Talisman''s explainer and the town as two sides of one coin, with the concept form, the ontology form and OWL and SHACL down the line. The five-part series One Town, One Ontology shows it. It is still here, on the same town: a change made there is on every stop.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
-
-INSERT INTO page_texts (page_text_id, text)
-VALUES ('settings-previous-link', 'Open the previous app') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
 VALUES ('stop-linkml-schema', 'The schema (read here)') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;

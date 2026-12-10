@@ -413,7 +413,7 @@ test('a change made in any view of the app shows in the others, Save keeps it as
     // Save: one town, one version of both (in the app's database); Make v1 writes it into the two files, and they say the same.
     const before = (await app.api('GET', '/api/admin/changes'));
     assert.ok(before.changes.total > 0 && before.model.changes > 0);
-    const saved = await app.api('POST', '/api/admin/save');
+    const saved = await app.api('POST', '/api/admin/save', { name: 'A test' });
     assert.ok(saved.rows > 0 && saved.model.rows > 0, saved.message);
     assert.equal(saved.model.version, saved.version, 'the model is the same version as the rulebook');
     const after = await app.api('GET', '/api/admin/changes');

@@ -281,10 +281,21 @@
   function drawGraph() {
     const t = things();
     const rows = t.rows.slice().sort((a, b) => (a.SortOrder ?? 0) - (b.SortOrder ?? 0));
+    const people = rows.map((r) => String(r[t.key]));
+    const said = new Set(people);
+    const edges = F.facts.filter((f) => said.has(f.s) && said.has(f.o) && f.s !== f.o);
+    // Beside a stop, what somebody is (stated, or concluded by Domain and range or Subclass) is drawn as on her
+    // page: the class is a node of its own and "is a" a line to it, dashed while a rule concludes it.
+    const classLabel = new Map();
+    if (GRAPH) for (const row of rows.slice()) for (const k of classesOf(row)) {
+      if (k.state !== 'stated' && k.state !== 'concluded') continue;
+      const cid = `class:${k.c.ObjectClass}`;
+      if (!classLabel.has(cid)) { classLabel.set(cid, k.c.ObjectClass); rows.push({ [t.key]: cid, Label: k.c.ObjectClass, isClass: true }); }
+      edges.push({ id: `${row[t.key]}|${k.c.Property}|${k.c.ObjectClass}`, s: String(row[t.key]), o: cid, p: k.c, state: k.state, rules: k.rules, bad: false });
+    }
     const ids = rows.map((r) => String(r[t.key]));
     const here = new Set(ids);
     if (selected && !here.has(selected)) selected = null;
-    const edges = F.facts.filter((f) => here.has(f.s) && here.has(f.o) && f.s !== f.o);
     // Beside a stop, the picture holds whoever a link names; the others wait in a row under it, to be dragged in.
     const linked = new Set(edges.flatMap((e) => [e.s, e.o]));
     const waiting = GRAPH ? ids.filter((id) => !linked.has(id)) : [];
@@ -300,11 +311,11 @@
       H = benchTop + 30 + Math.ceil(waiting.length / per) * 84;
     }
     for (const id of ids) {
-      if (!moved[id] || GRAPH) continue;           // beside a stop a drag draws a link; nobody is moved
+      if (!moved[id]) continue;
       const r = radius[id];
       pos[id] = [Math.max(r + 4, Math.min(W - r - 4, moved[id][0])), Math.max(r + 4, Math.min(H - r - 36, moved[id][1]))];
     }
-    G = { pos, radius, W, H };
+    G = { pos, radius, W, H, classes: new Set(classLabel.keys()) };
     const before = new Set(drawn);                 // what the last drawing showed: anything else fades in
     drawn.clear();
 
@@ -314,7 +325,7 @@
 
     const marker = (id, size, colour) => `<marker id="${id}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="${size}" markerHeight="${size}" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="${colour}"/></marker>`;
     const bench = waiting.length ? `<g class="bench"><line x1="16" y1="${benchTop + 4}" x2="${W - 16}" y2="${benchTop + 4}"/><text x="16" y="${benchTop + 22}">${esc(T('bench-title'))}</text></g>` : '';
-    let out = `<defs>${marker('arrow-stated', 7, 'var(--ink)')}${marker('arrow-concluded', 6, 'var(--fx)')}${marker('arrow-bad', 5, 'var(--alarm)')}` +
+    let out = `<defs>${marker('arrow-stated', 7, 'var(--ink)')}${marker('arrow-concluded', 6, 'var(--fx)')}${marker('arrow-bad', 5, 'var(--alarm)')}${marker('arrow-rubber', 6, 'var(--fx)')}` +
       ids.map((id, i) => `<clipPath id="face-${i}" clipPathUnits="userSpaceOnUse"><circle cx="${pos[id][0]}" cy="${pos[id][1]}" r="${radius[id] - 1}"/></clipPath>`).join('') + '</defs>';
 
     // A line's label looks for a place along its line that is clear of the people, their names and the labels before it.
@@ -358,10 +369,10 @@
         }
         taken.push(best.box);
         const lx = best.x, ly = best.y;
-        const sentence = `${nameOf(e.s)} ${e.p.Wording} ${nameOf(e.o)}`;
+        const sentence = `${nameOf(e.s)} ${e.p.Wording} ${classLabel.get(e.o) ?? nameOf(e.o)}`;
         const why = e.state === 'stated' ? T('stated-tag') : T('concluded-by', { rule: ruleNames(e.rules) });
         const key = `${e.state} ${e.id}`;
-        const cls = ['edge', e.state === 'concluded' ? 'con' : '', e.bad ? 'bad' : '', selected && e.s !== selected && e.o !== selected ? 'dim' : '', before.has(key) ? '' : 'fresh'].filter(Boolean).join(' ');
+        const cls = ['edge', e.state === 'concluded' ? 'con' : '', e.bad ? 'bad' : '', selected && e.s !== selected && e.o !== selected ? 'dim' : '', selected && (e.s === selected || e.o === selected) ? 'incident' : '', before.has(key) ? '' : 'fresh'].filter(Boolean).join(' ');
         drawn.add(key);
         const d = `M${from[0].toFixed(1)} ${from[1].toFixed(1)}Q${c[0].toFixed(1)} ${c[1].toFixed(1)} ${to[0].toFixed(1)} ${to[1].toFixed(1)}`;
         out += `<g class="${cls}" data-edge="${esc(e.id)}" data-state="${e.state}" data-s="${esc(e.s)}" data-o="${esc(e.o)}" data-rules="${esc(ruleIds(e.rules))}">` +
@@ -371,31 +382,42 @@
     }
 
     // The people: the same portrait circles as her graph, with what each is known to be underneath.
+    let valuesOf = '';
     rows.forEach((row, i) => {
       const id = String(row[t.key]), [x, y] = pos[id], r = radius[id];
       const classes = classesOf(row).filter((c) => c.state !== 'off');
-      const known = [
-        ...classes.map((c) => (c.state === 'defined' ? `${c.c.Wording} ${className(c.c)}` : classText(c.c))),
-        ...kind('attribute').filter((a) => !isBlank(row[a.ObjectField])).map((a) => `${a.Wording} ${row[a.ObjectField]}`),
-        ...kind('record').flatMap((p) => table(p.TableName).rows.filter((x) => x[p.SubjectField] === id && x[p.InEffectField] === true).map((x) => `${p.Wording} ${x[p.ObjectField]}`)),
+      // What is said of them that is a value, not a link to somebody: an attribute of their own row, a record in effect.
+      const values = [
+        ...kind('attribute').filter((a) => !isBlank(row[a.ObjectField])).map((a) => [a.Wording, row[a.ObjectField]]),
+        ...kind('record').flatMap((p) => table(p.TableName).rows.filter((x) => x[p.SubjectField] === id && x[p.InEffectField] === true).map((x) => [p.Wording, x[p.ObjectField]])),
       ];
-      // Beside a stop, the mark that opens this individual's card (their name, what they are, their facts) over the graph.
-      const more = !GRAPH ? '' : `<g class="node-edit" data-edit-person="${esc(id)}" role="button" aria-label="${esc(T('node-edit', { name: row.Label }))}"><title>${esc(T('node-edit', { name: row.Label }))}</title>` +
+      const known = [...classes.map((c) => (c.state === 'defined' ? `${c.c.Wording} ${className(c.c)}` : classText(c.c))), ...values.map((v) => v.join(' '))];
+      // Beside a stop, whoever is picked shows their values beside them (her page draws each as a node of its own).
+      if (GRAPH && selected === id && values.length) {
+        const w = Math.max(...values.map(([p, v]) => `${p} ${v}`.length)) * 6.1 + 16, h = values.length * 15 + 8;
+        const left = x + r + 12 + w > W ? x - r - 12 - w : x + r + 12, top = Math.max(4, Math.min(H - h - 4, y - h / 2));
+        valuesOf = `<g class="node-values" data-values-of="${esc(id)}"><rect x="${left}" y="${top}" width="${w}" height="${h}" rx="7"/>` +
+          values.map(([p, v], n) => `<text x="${left + 8}" y="${top + 16 + n * 15}">${esc(p)} <tspan>${esc(v)}</tspan></text>`).join('') + '</g>';
+      }
+      // Beside a stop: the ring round an individual, where a link to somebody is drawn from (the middle moves them),
+      // and the mark that opens their card (their name, what they are, their facts) over the graph.
+      const more = !GRAPH || row.isClass ? '' : `<circle class="ring" data-link-from="${esc(id)}" cx="${x}" cy="${y}" r="${r + 6}"><title>${esc(T('link-from', { name: row.Label }))}</title></circle><g class="node-edit" data-edit-person="${esc(id)}" role="button" aria-label="${esc(T('node-edit', { name: row.Label }))}"><title>${esc(T('node-edit', { name: row.Label }))}</title>` +
         `<circle cx="${x + r * 0.74}" cy="${y - r * 0.74}" r="9"/><path d="M${x + r * 0.74 - 4} ${y - r * 0.74 + 4}l1-3.4 5.2-5.2 2.4 2.4-5.2 5.2z"/></g>`;
-      const cls = ['node', waiting.includes(id) ? 'waiting' : '', row.PortraitImage ? 'has-picture' : 'nopic', selected === id ? 'sel' : '', selected && !near.has(id) ? 'dim' : '', inClash.has(id) ? 'bad' : '', classes.some((c) => c.state === 'defined' && kind('defined').find((d) => d === c.c)?.CountField) ? 'defined' : '', before.has(`who ${id}`) ? '' : 'fresh'].filter(Boolean).join(' ');
+      const cls = ['node', row.isClass ? 'class-node' : '', waiting.includes(id) ? 'waiting' : '', row.PortraitImage ? 'has-picture' : 'nopic', selected === id ? 'sel' : '', selected && !near.has(id) ? 'dim' : '', selected && selected !== id && near.has(id) ? 'near' : '', inClash.has(id) ? 'bad' : '', classes.some((c) => c.state === 'defined' && kind('defined').find((d) => d === c.c)?.CountField) ? 'defined' : '', before.has(`who ${id}`) ? '' : 'fresh'].filter(Boolean).join(' ');
       drawn.add(`who ${id}`);
       const letter = `<text class="initial"${row.PortraitImage ? ' style="display:none"' : ''} x="${x}" y="${y + 7}" text-anchor="middle">${esc(initial(row))}</text>`;
       const face = !row.PortraitImage ? '' : `<circle class="picture-backdrop" cx="${x}" cy="${y}" r="${r}"/><g class="node-picture" clip-path="url(#face-${i})" aria-hidden="true">` +
         `<image href="${esc(row.PortraitImage)}" x="${x - r}" y="${y - r}" width="${r * 2}" height="${r * 2}" preserveAspectRatio="xMidYMin slice"/></g>`;
       const long = row.Label.split(' ').length > 2;
       const nameY = y + r + 15;
-      const kinds = classes.length ? `<text class="kind" x="${x}" y="${nameY + (long ? 27 : 13)}" text-anchor="middle">` +
-        classes.map((c, n) => `${n ? '<tspan> · </tspan>' : ''}<tspan class="${c.state}">${esc(c.state === 'defined' ? className(c.c) : c.c.ObjectClass)}</tspan>`).join('') + '</text>' : '';
+      const under = GRAPH ? classes.filter((c) => c.state === 'defined') : classes;   // beside a stop the other classes are nodes
+      const kinds = under.length ? `<text class="kind" x="${x}" y="${nameY + (long ? 27 : 13)}" text-anchor="middle">` +
+        under.map((c, n) => `${n ? '<tspan> · </tspan>' : ''}<tspan class="${c.state}">${esc(c.state === 'defined' ? className(c.c) : c.c.ObjectClass)}</tspan>`).join('') + '</text>' : '';
       out += `<g class="${cls}" data-node="${esc(id)}" data-rules="${esc(ruleIds(classes.flatMap((c) => c.rules)))}" tabindex="0" role="button" aria-pressed="${selected === id}" aria-label="${esc(row.Label)}">` +
         `<title>${esc([row.Label, ...known].join(' · '))}</title>${face}<circle class="shape" cx="${x}" cy="${y}" r="${r}"/>${letter}` +
         `<text x="${x}" y="${nameY}" text-anchor="middle">${long ? twoLines(row.Label, x) : esc(row.Label)}</text>${kinds}${more}</g>`;
     });
-    out += bench;
+    out += bench + valuesOf;
     svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
     svg.setAttribute('aria-label', T('aria-graph', { summary: world().Summary }));
     svg.innerHTML = out;
@@ -430,6 +452,11 @@
     selected = selected === id ? null : id;
     drawGraph();
     markSelected();
+    // Beside a stop: the page on the other side finds whoever was picked (or lets go).
+    if (GRAPH && from === 'graph') {
+      const isClass = selected && G.classes.has(selected), name = isClass ? selected.slice('class:'.length) : selected;
+      parent.postMessage({ type: 'erb-select', id: name, label: selected && !isClass ? nameOf(selected) : name }, location.origin);
+    }
     if (!selected) return;
     const target = tab === 'people' ? document.querySelector(`.person[data-id="${CSS.escape(selected)}"]`) : document.querySelector('.linkrow.sel');
     const behavior = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
@@ -456,16 +483,14 @@
       const cls = p.Property === 'concluded' ? 'concluded' : p.Property === 'contradiction' ? `clash${w[f.name] > 0 ? ' some' : ''}` : '';
       return `<div class="${cls}" title="${esc(f.description)}"><dt>${esc(p.Wording)}</dt><dd>${townCount(f.name, esc(w[f.name]))}</dd></div>`;
     }).join('');
-    // Beside a stop the graph has the room: the rule switches and what follows are pop-ups, opened from a bar that
-    // says how the town stands (which rules are on; the count of conclusions is the tile that opens them).
-    if (GRAPH) {
-      let bar = document.getElementById('graph-bar');
-      if (!bar) { bar = document.createElement('div'); bar.id = 'graph-bar'; bar.className = 'graph-bar'; document.querySelector('.stage-head').after(bar); }
-      const on = kind('switch').filter((p) => w[p.ObjectField] === true);
-      const open = document.body.dataset.popOpen || '';
-      bar.innerHTML = `<button type="button" class="pop-open${on.length ? ' some' : ''}" data-pop="rules" aria-expanded="${open === 'rules'}">${esc(on.length ? T('pop-rules', { rules: on.map((p) => p.Wording).join(', ') }) : T('pop-rules-none'))}</button>` +
-        `<button type="button" class="pop-open" data-pop="follows" aria-expanded="${open === 'follows'}">${esc(T('pop-follows', { count: V.conclusions.length + F.clashes.length }))}</button>` +
-        `<button type="button" class="pop-open quiet" data-pop="help" aria-expanded="${open === 'help'}" title="${esc(T('pop-help'))}" aria-label="${esc(T('pop-help'))}">?</button>`;
+    // Beside a stop the rule switches stay under the graph and what follows is a list beside it; the how-to is one
+    // pop-up, opened from the question mark.
+    if (GRAPH) { const bar = document.querySelector('.follows-bar'); if (bar) bar.title = T('follows-resize'); }
+    if (GRAPH && !document.getElementById('graph-bar')) {
+      const bar = document.createElement('div');
+      bar.id = 'graph-bar'; bar.className = 'graph-bar';
+      bar.innerHTML = `<button type="button" class="pop-open quiet" data-pop="help" aria-expanded="false" title="${esc(T('pop-help'))}" aria-label="${esc(T('pop-help'))}">?</button>`;
+      $('headline').after(bar);
     }
     // A contradiction is an alarm; so is a conclusion the rounds did not reach (a pending pattern's count), never passed over.
     $('alarms').innerHTML = F.clashes.map((c) => `<div class="alarm">${esc(T('contradiction', { sentence: c.sentence }))}</div>`).join('') +
@@ -509,9 +534,22 @@
       const rules = pattern ? F.rulesOf.get(pattern.FactPatternId) : [];
       const sentence = triple(nameOf(s), pattern ? pattern.Wording : p, pattern && !isBlank(pattern.ObjectClass) ? pattern.ObjectClass : nameOf(o));
       const key = fact ? fact.key : (pattern && !isBlank(pattern.ObjectClass) ? s : null);
-      return `<li data-light="fact:${esc(id)}"${ruleAttr(rules)}>${key === null ? sentence : dag((fact ? fact.p : pattern).TableName, (fact ? fact.p : pattern).FlagField, key, sentence)}${by(rules)}</li>`;
+      // Why: the rules that concluded it, each as the rulebook describes it (hover, after a pause).
+      const why = [rules.length ? T('concluded-by', { rule: ruleNames(rules) }) : '', ...rules.map((r) => fields.find((f) => f.name === r.ObjectField)?.description)].filter(Boolean).join(' ');
+      return `<li data-light="fact:${esc(id)}"${ruleAttr(rules)} title="${esc(why)}">${key === null ? sentence : dag((fact ? fact.p : pattern).TableName, (fact ? fact.p : pattern).FlagField, key, sentence)}${by(rules)}</li>`;
     });
     $('inferences').innerHTML = [...clashes, ...concluded].join('') || `<li class="none">${esc(T('none-concluded'))}</li>`;
+    // What the town defines (FactPatterns kind defined: a class its own formulas decide, never stated and never concluded
+    // by a rule): each individual that is one now, as a sentence of its own, under What follows.
+    const defined = kind('defined').flatMap((c) => things().rows.filter((r) => r[c.FlagField] === true).map((r) => {
+      const id = String(r[things().key]);
+      // How: the field the town's rulebook decides it by, as the rulebook describes it (hover, after a pause).
+      const how = table(c.TableName).fields.find((f) => f.name === c.FlagField)?.description ?? '';
+      return `<li data-light="who:${esc(id)}" title="${esc(how)}">${dag(c.TableName, c.FlagField, id, triple(esc(r.Label), c.Wording, className(c)))}</li>`;
+    }));
+    $('defined-title').hidden = $('defined').hidden = !defined.length;
+    $('defined').innerHTML = defined.join('');
+    document.querySelector('.town-grid').classList.toggle('nothing-follows', !concluded.length && !clashes.length && !defined.length);
 
     // The rest of the town's counts (the ones a rule already shows are beside that rule).
     const shown = new Set([...counted.values()].filter(Boolean).map((f) => f.name));
@@ -968,26 +1006,38 @@
     const m = svg.getScreenCTM();
     return m ? [(e.clientX - m.e) / m.a, (e.clientY - m.f) / m.d] : [0, 0];
   }
-  // Beside a stop: the line from the person being dragged to the pointer, and the person it would land on.
+  // Beside a stop: the link about to be stated, an arrow from the edge of the one it starts at to the pointer; at
+  // the edge of somebody else it ends on their edge, and they are the one it would name.
   function rubber(to) {
     let line = svg.querySelector('#rubber');
     for (const g of svg.querySelectorAll('.node.target')) g.classList.remove('target');
     if (!to) { if (line) line.remove(); return null; }
-    if (!line) { line = document.createElementNS('http://www.w3.org/2000/svg', 'line'); line.id = 'rubber'; svg.appendChild(line); }
-    const [x, y] = G.pos[drag.id];
-    const onto = Object.keys(G.pos).find((other) => other !== drag.id && Math.hypot(G.pos[other][0] - to[0], G.pos[other][1] - to[1]) <= G.radius[other] + 6);
-    const end = onto ? G.pos[onto] : to;
-    for (const [k, v] of Object.entries({ x1: x, y1: y, x2: end[0], y2: end[1] })) line.setAttribute(k, v);
+    if (!line) { line = document.createElementNS('http://www.w3.org/2000/svg', 'line'); line.id = 'rubber'; line.setAttribute('marker-end', 'url(#arrow-rubber)'); svg.appendChild(line); }
+    const onto = Object.keys(G.pos).find((other) => other !== drag.id && !G.classes.has(other) && Math.hypot(G.pos[other][0] - to[0], G.pos[other][1] - to[1]) <= G.radius[other] + 10);
+    const end = onto ? edgePoint(G.pos[onto], G.radius[onto] + 3, G.pos[drag.id]) : to;
+    const start = edgePoint(G.pos[drag.id], G.radius[drag.id], end);
+    for (const [k, v] of Object.entries({ x1: start[0], y1: start[1], x2: end[0], y2: end[1] })) line.setAttribute(k, v);
     if (onto) svg.querySelector(`[data-node="${CSS.escape(onto)}"]`)?.classList.add('target');
     return onto;
   }
+  // The pencil pointed at: after a moment, that individual's card opens beside them.
+  let hover = null;
+  svg.addEventListener('pointerover', (e) => {
+    const pencil = e.target.closest('[data-edit-person]');
+    if (!pencil || drag) return;
+    const id = pencil.getAttribute('data-edit-person'), at = pencil.getBoundingClientRect();
+    clearTimeout(hover);
+    hover = setTimeout(() => popPerson(id, at), 220);
+  });
+  svg.addEventListener('pointerout', (e) => { if (e.target.closest('[data-edit-person]')) clearTimeout(hover); });
   svg.addEventListener('pointerdown', (e) => {
     const pencil = e.target.closest('[data-edit-person]');
-    if (pencil) { e.preventDefault(); return popPerson(pencil.getAttribute('data-edit-person')); }
+    if (pencil) { e.preventDefault(); clearTimeout(hover); return popPerson(pencil.getAttribute('data-edit-person'), pencil.getBoundingClientRect()); }
     const g = e.target.closest('[data-node]');
     if (!g) { if (selected) select(null, 'graph'); return; }
     const id = g.getAttribute('data-node'), pt = svgPoint(e);
-    drag = { id, dx: G.pos[id][0] - pt[0], dy: G.pos[id][1] - pt[1], sx: e.clientX, sy: e.clientY, moved: false };
+    // From the ring a link is drawn; from the middle the person is moved (or, with no drag, picked).
+    drag = { id, link: !!e.target.closest('[data-link-from]'), dx: G.pos[id][0] - pt[0], dy: G.pos[id][1] - pt[1], sx: e.clientX, sy: e.clientY, moved: false };
     try { svg.setPointerCapture(e.pointerId); } catch (err) { /* capture is optional */ }
     e.preventDefault();
   });
@@ -996,21 +1046,22 @@
     if (!drag.moved && Math.abs(e.clientX - drag.sx) + Math.abs(e.clientY - drag.sy) < 5) return;
     drag.moved = true;
     const pt = svgPoint(e);
-    if (GRAPH) { rubber(pt); return; }
+    if (drag.link) { rubber(pt); return; }
     moved[drag.id] = [Math.round(pt[0] + drag.dx), Math.round(pt[1] + drag.dy)];
     drawGraph();
   });
   svg.addEventListener('pointerup', (e) => {
     if (!drag) return;
-    const { id, moved: wasMoved } = drag;
-    if (GRAPH && wasMoved) {
+    const { id, moved: wasMoved, link } = drag;
+    if (link && wasMoved) {
       const onto = rubber(svgPoint(e));
       rubber(null);
       drag = null;
       return onto ? linkMenu(id, onto, e) : null;
     }
     drag = null;
-    if (!wasMoved) return GRAPH ? popPerson(id) : select(id, 'graph');   // beside a stop a tap opens their card
+    if (!wasMoved) return select(id, 'graph');
+    if (GRAPH) return null;                        // beside a stop a person moved stays where they were put: links are drawn from the ring
     // Dropped onto somebody else: link the two (the person goes back to where they stood).
     const [px, py] = svgPoint(e);
     const onto = Object.keys(G.pos).find((other) => other !== id && Math.hypot(G.pos[other][0] - px, G.pos[other][1] - py) <= G.radius[other] + 6);
@@ -1096,10 +1147,28 @@
       const opener = e.target.closest('button[data-pop]');
       const open = document.body.dataset.popOpen || '';
       if (opener) return pop(open === opener.dataset.pop ? '' : opener.dataset.pop);
-      if (open && !e.target.closest('.rulebox, .follows, .key')) pop('');
+      if (open && !e.target.closest('.key')) pop('');
       return null;
     });
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && document.body.dataset.popOpen) pop(''); });
+  }
+  // Beside a stop: the bar down the edge of What follows is dragged to give it more or less room; kept in this browser.
+  if (GRAPH) {
+    const KEPT = 'southpark.follows', grid = document.querySelector('.town-grid'), main = document.querySelector('.town-main');
+    const put = (px) => { if (px) grid.style.setProperty('--follows', `${Math.round(Math.max(160, Math.min(grid.getBoundingClientRect().width - 260, px)))}px`); };
+    try { put(Number(localStorage.getItem(KEPT)) || 0); } catch { /* a private window: not kept */ }
+    const bar = document.createElement('div');
+    bar.className = 'follows-bar';
+    bar.setAttribute('role', 'separator');
+    main.prepend(bar);
+    const drag = (e) => put(grid.getBoundingClientRect().right - 10 - e.clientX);
+    bar.addEventListener('pointerdown', (e) => { e.preventDefault(); try { bar.setPointerCapture(e.pointerId); } catch (err) { /* capture is optional */ } document.body.classList.add('resizing-follows'); bar.addEventListener('pointermove', drag); });
+    bar.addEventListener('pointerup', () => {
+      bar.removeEventListener('pointermove', drag);
+      document.body.classList.remove('resizing-follows');
+      try { localStorage.setItem(KEPT, String(parseInt(getComputedStyle(main).width, 10))); } catch { /* not kept */ }
+    });
+    bar.addEventListener('dblclick', () => { grid.style.removeProperty('--follows'); try { localStorage.removeItem(KEPT); } catch { /* not kept */ } });
   }
   if (GRAPH) document.addEventListener('pointerdown', (e) => {
     const m = document.getElementById('link-menu');
@@ -1109,21 +1178,30 @@
   // ---- beside a stop: one individual's card over the graph (the card of the People tab, with its own controls:
   // the name, what they are, each fact with its x, State a fact, everything known, remove). Escape or a click
   // outside closes it; every edit made in it redraws the graph under it and the card itself.
-  function popPerson(id) {
+  function popPerson(id, at = null) {
     let pop = document.getElementById('person-pop');
     if (!pop) {
       pop = document.createElement('dialog');
       pop.id = 'person-pop';
       pop.className = 'person-pop';
       document.body.appendChild(pop);
-      pop.addEventListener('click', (e) => { if (e.target === pop) pop.close(); });
       pop.addEventListener('close', () => { popped = null; });
     }
     popped = id;
     openMore.add(id);                              // its State a fact form is open: that is what it was opened for
     fillPop();
-    if (!pop.open) pop.showModal();
+    if (!pop.open) pop.show();
+    // Beside what opened it, wherever there is room for it.
+    const w = pop.offsetWidth, h = pop.offsetHeight, a = at || { left: innerWidth / 2, right: innerWidth / 2, top: 40 };
+    pop.style.left = `${Math.max(8, a.right + 10 + w <= innerWidth ? a.right + 10 : Math.min(innerWidth - w - 8, a.left - 10 - w))}px`;
+    pop.style.top = `${Math.max(8, Math.min(innerHeight - h - 8, a.top - 20))}px`;
   }
+  // It goes with its Close, with Escape, or with a click anywhere outside it.
+  document.addEventListener('pointerdown', (e) => {
+    const pop = document.getElementById('person-pop');
+    if (pop && pop.open && !pop.contains(e.target) && !e.target.closest('[data-edit-person], #link-menu, #detail')) pop.close();
+  }, true);
+  document.addEventListener('keydown', (e) => { const pop = document.getElementById('person-pop'); if (e.key === 'Escape' && pop && pop.open) pop.close(); });
   function fillPop() {
     const pop = document.getElementById('person-pop');
     if (!pop || popped === null) return;
@@ -1131,7 +1209,7 @@
     if (!row) { pop.close(); return; }
     pop.innerHTML = `<form method="dialog" class="pop-close"><button class="x" title="${esc(T('close'))}" aria-label="${esc(T('close'))}">×</button></form>${card(row)}`;
   }
-  svg.addEventListener('pointercancel', () => { if (drag && GRAPH) rubber(null); drag = null; });
+  svg.addEventListener('pointercancel', () => { if (drag && drag.link) rubber(null); drag = null; });
   svg.addEventListener('keydown', (e) => {
     const g = e.target.closest('[data-node]');
     if (g && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); select(g.getAttribute('data-node'), 'graph'); }

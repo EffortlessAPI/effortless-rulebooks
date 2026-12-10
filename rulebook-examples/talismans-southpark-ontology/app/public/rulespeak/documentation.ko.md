@@ -693,6 +693,21 @@ _ƒ 표시는 계산된 열을 나타냅니다._
 
 | 용어 | 설명 | 부연 설명 |
 |------|-------------|-------------------|
+| **Rulebook Edit** | The edits made to the rows since they were last a saved version, one row per changed row, so that Undo and Redo can take them back and forward change by change. The rows themselves are in the running app (they are the unsaved changes); this is their record, kept in the app's own database beside the versions, and never in this file. A Save, a Discard, a Switch, a file taken in and a database loaded again start the record over. The app reads and writes it with plain SQL and keeps the table out of the town: its rows are no change to save, no engine mirrors them, and Excel and the concept form leave it out. | — |
+| Baseline | 정의된 속성입니다. | _The state of the rows this edit was made on (an id the app makes each time the rows become a saved version, are discarded or are loaded again). An edit of another baseline is of no use: its rows are gone._ |
+| Change Number | 정의된 속성입니다. | _The number of the change this row is part of. One change by the reader (a row removed, a triple stated, a file taken in) may touch many rows, and Undo and Redo take it back or forward as one._ |
+| Step in Change | 정의된 속성입니다. | _The order of this row inside its change._ |
+| Table Name | 정의된 속성입니다. | _The table whose row was changed._ |
+| Row Key | 정의된 속성입니다. | _The key of the row that was changed._ |
+| Before JSON | 정의된 속성입니다. | _The row as it was, as JSON text; blank when the change added it._ |
+| After JSON | 정의된 속성입니다. | _The row as it became, as JSON text; blank when the change removed it._ |
+| Row Index | 정의된 속성입니다. | _Where the row stands among its table's rows, so that a row taken away comes back in its place._ |
+| Is Undone | 빈 문자열에 참입니다. | _True while the change is taken back (it is what Redo does again). A new change drops the ones that are taken back._ |
+| Edited At | 정의된 속성입니다. | _When the change was made._ |
+| Name | 다음과 같이 계산됩니다: ‘table name’, 이어서 공백 한 칸, 이어서 ‘row key’. | _Order 1. The row as the list of edits names it._ |
+
+| 용어 | 설명 | 부연 설명 |
+|------|-------------|-------------------|
 | **ERB Table** | One row per table in this rulebook, mirrored from its structure by the Sync step. Security permissions and delivery features point at these rows rather than at bare table names. | — |
 | Table Name | 정의된 속성입니다. | _The rulebook table name again, kept as a plain column so it can be displayed and filtered like any other field._ |
 | Description | 정의된 속성입니다. | _What this table holds. Copied from the rulebook on first sync and never overwritten afterwards, so edits made here stick._ |
@@ -1290,6 +1305,7 @@ _모든 문장은 비즈니스 영역에서 성립하는 사실을 서술하며,
 | **DR-154 Name** | ‘rulebook tool’ 레코드의 ‘name’ 값은 같은 레코드의 ‘label’ 값과 같습니다. |
 | **DR-155 Name** | ‘stop’ 레코드의 ‘name’ 값은 같은 레코드의 ‘label’ 값과 같습니다. |
 | **DR-156 Name** | ‘rulebook version’ 레코드의 ‘name’ 값은 다음과 같이 계산됩니다: “v”, 이어서 ‘number’. |
+| **DR-157 Name** | ‘rulebook edit’ 레코드의 ‘name’ 값은 다음과 같이 계산됩니다: ‘table name’, 이어서 공백 한 칸, 이어서 ‘row key’. |
 
 ## 5 스키마 추적성
 
@@ -1454,6 +1470,7 @@ _표현식 열은 문서 표기법으로 적은 규칙의 정의입니다.
 | **RulebookTools.Name** | 수식 | `Label` |
 | **Stops.Name** | 수식 | `Label` |
 | **RulebookVersions.Name** | 수식 | `Concat("v", Number)` |
+| **RulebookEdits.Name** | 수식 | `Concat(TableName, " ", RowKey)` |
 
 ---
 

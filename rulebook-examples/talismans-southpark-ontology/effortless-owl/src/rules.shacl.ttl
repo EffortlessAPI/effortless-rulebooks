@@ -1567,6 +1567,28 @@ talismans-south-park-ontology-explainer-shapes:PropertyAxioms_Name a sh:NodeShap
         """ ;
     ] .
 
+# === Rules for RulebookEdits ===
+talismans-south-park-ontology-explainer-shapes:RulebookEdits_Name a sh:NodeShape ;
+    sh:targetClass talismans-south-park-ontology-explainer:RulebookEdits ;
+    sh:order 1 ;
+    sh:rule [
+        a sh:SPARQLRule ;
+        rdfs:label "rule_RulebookEdits_Name" ;
+        sh:construct """
+            PREFIX talismans-south-park-ontology-explainer: <https://example.org/talismans-south-park-ontology-explainer#>
+            PREFIX erb: <https://effortlessapi.com/ns/erb#>
+            CONSTRUCT {
+                $this talismans-south-park-ontology-explainer:name ?_result .
+            }
+            WHERE {
+    $this a talismans-south-park-ontology-explainer:RulebookEdits .
+    OPTIONAL { $this talismans-south-park-ontology-explainer:rowKey ?row_key . OPTIONAL { ?row_key erb:key ?row_key__key . } }
+    OPTIONAL { $this talismans-south-park-ontology-explainer:tableName ?table_name . OPTIONAL { ?table_name erb:key ?table_name__key . } }
+                BIND(CONCAT(COALESCE(COALESCE(?table_name__key, IF(isIRI(?table_name), REPLACE(STR(?table_name), "^.*[#/]", ""), STR(?table_name))), ""), " ", COALESCE(COALESCE(?row_key__key, IF(isIRI(?row_key), REPLACE(STR(?row_key), "^.*[#/]", ""), STR(?row_key))), "")) AS ?_result)
+            }
+        """ ;
+    ] .
+
 # === Rules for RulebookTools ===
 talismans-south-park-ontology-explainer-shapes:RulebookTools_Name a sh:NodeShape ;
     sh:targetClass talismans-south-park-ontology-explainer:RulebookTools ;
@@ -3442,4 +3464,4 @@ talismans-south-park-ontology-explainer-shapes:VocabularyLinksCardinality a sh:N
     sh:property [ sh:path talismans-south-park-ontology-explainer:thing ; sh:maxCount 1 ] ;
     sh:property [ sh:path talismans-south-park-ontology-explainer:vocabulary ; sh:maxCount 1 ] .
 
-# Generated 156 SHACL rules
+# Generated 157 SHACL rules

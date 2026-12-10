@@ -174,7 +174,7 @@ for (const engine of ['typescript', 'postgres', 'owl']) {
       assert.equal((await api('GET', '/api/admin/changes')).changes.total, before);
 
       // 9. Save keeps the next version (no file); Make v1 writes it into the rulebook file, and the concept form of the saved rows is the same.
-      const saved = await api('POST', '/api/admin/save');
+      const saved = await api('POST', '/api/admin/save', { name: 'A test' });
       assert.ok(saved.rows > 0);
       await api('POST', `/api/versions/${saved.version}/make-first`);
       const onDisk = JSON.parse(fs.readFileSync(file, 'utf8'));
@@ -298,7 +298,7 @@ test('the concept rulebook file: Make v1 writes it, an edit made in it is loaded
 
     // Save keeps the next version and writes no file; Make v1 writes the rulebook, and its concept form beside it.
     await api('POST', '/api/concepts/edit', [{ op: 'insert', table: 'Things', values: { ThingId: 'Butters', Label: 'Butters' } }]);
-    let saved = await api('POST', '/api/admin/save');
+    let saved = await api('POST', '/api/admin/save', { name: 'A test' });
     assert.equal(saved.version, 2);
     assert.equal(fs.existsSync(conceptFile), false, 'Save writes no concept file');
     const made = await api('POST', '/api/versions/2/make-first');
@@ -329,7 +329,7 @@ test('the concept rulebook file: Make v1 writes it, an edit made in it is loaded
     assert.ok(view.changes.total > 0 && !view.changes.tables.Properties, 'it waits: the unsaved change here is still the only one');
 
     // Save leaves a file it has not seen alone (it writes none).
-    saved = await api('POST', '/api/admin/save');
+    saved = await api('POST', '/api/admin/save', { name: 'A test' });
     assert.equal(saved.version, 2);
     assert.ok(JSON.parse(fs.readFileSync(conceptFile, 'utf8')).Concert, 'the edit is still in the file');
 
@@ -348,7 +348,7 @@ test('the concept rulebook file: Make v1 writes it, an edit made in it is loaded
     assert.ok(facts(page).includes('Stan nickname Stan the Man') && facts(page).includes('Butters is friend of Kyle'));
 
     // Saved, and made version 1, the file is written again, as the concept form of what was saved.
-    saved = await api('POST', '/api/admin/save');
+    saved = await api('POST', '/api/admin/save', { name: 'A test' });
     assert.equal(saved.version, 3);
     await api('POST', '/api/versions/3/make-first');
     view = await api('GET', '/api/concepts');

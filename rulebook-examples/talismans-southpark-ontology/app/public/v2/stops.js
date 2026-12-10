@@ -18,13 +18,24 @@
   const next = stops[(stops.indexOf(stop) + 1) % stops.length];
 
   const frames = [$('stop-editor'), $('stop-town')];
+  let timed = false;                   // the left side has said how long its engine took
   const tell = (message, except) => { for (const f of frames) if (f.contentWindow && f.contentWindow !== except) f.contentWindow.postMessage(message, location.origin); };
   const H = window.RulebookAdmin.header({
-    el: $('app-header'), step: 0, form: stop.Form, stops, stop: stop.StopId, lineEl: $('stop-line'),
+    el: $('app-header'), step: 0, form: stop.Form, stops, stop: stop.StopId,
     onEngine: async (engine) => tell({ type: 'erb-engine', engine }),
     reload: async () => tell({ type: 'erb-look' }),
   });
   window.addEventListener('message', (e) => {
+    // How long the engine took: the page on the left says (it is the stop's own form); the town's graph, when the
+    // left side computes nothing itself (a text, a file).
+    if (e.origin === location.origin && e.data?.type === 'erb-timing') {
+      const left = e.source === $('stop-editor').contentWindow;
+      if (left) timed = true;
+      if (left || !timed) H.timing(e.data.ms);
+      return null;
+    }
+    // Whoever the graph picked: the page on the other side finds them.
+    if (e.origin === location.origin && e.data?.type === 'erb-select') return tell(e.data, e.source);
     if (e.origin !== location.origin || e.data?.type !== 'erb-changed') return;
     tell({ type: 'erb-look' }, e.source);
     H.look();
@@ -44,6 +55,46 @@
   $('stop-town').src = '/v1/sdlaf.html?frame=graph';
   $('next').href = `/v2/?stop=${encodeURIComponent(next.StopId)}`;
   $('next').textContent = T(next === stops[0] ? 'stop-next-first' : 'stop-next', { stop: next.Label });
+
+  // The two sides: how the page is shared between them, and whether one has all of it, kept in this browser so it
+  // is the same on the next stop. Drag the bar (or the arrow keys on it); double-click puts it back.
+  const SPLIT = 'southpark.stops.split';
+  let split = { left: null, max: '' };
+  try { split = { ...split, ...JSON.parse(localStorage.getItem(SPLIT) || '{}') }; } catch { /* a private window: not kept */ }
+  const page = document.querySelector('.stop-page'), bar = $('splitter');
+  const share = () => {
+    if (split.left) page.style.setProperty('--left', `${split.left}%`); else page.style.removeProperty('--left');
+    if (split.max) document.body.dataset.max = split.max; else delete document.body.dataset.max;
+    for (const b of document.querySelectorAll('.max')) {
+      const on = split.max === b.dataset.max;
+      b.setAttribute('aria-pressed', String(on));
+      b.title = T(on ? 'stop-restore' : 'stop-maximize');
+      b.setAttribute('aria-label', b.title);
+    }
+    try { localStorage.setItem(SPLIT, JSON.stringify(split)); } catch { /* not kept */ }
+  };
+  const put = (percent) => { split.left = Math.round(Math.max(20, Math.min(80, percent)) * 10) / 10; share(); };
+  bar.title = T('stop-resize');
+  bar.setAttribute('aria-label', bar.title);
+  bar.addEventListener('pointerdown', (e) => {
+    e.preventDefault();
+    try { bar.setPointerCapture(e.pointerId); } catch { /* capture is optional */ }
+    document.body.classList.add('resizing');
+  });
+  bar.addEventListener('pointermove', (e) => {
+    if (!document.body.classList.contains('resizing')) return;
+    const box = page.getBoundingClientRect();
+    put(((e.clientX - box.left) / box.width) * 100);
+  });
+  for (const type of ['pointerup', 'pointercancel']) bar.addEventListener(type, () => document.body.classList.remove('resizing'));
+  bar.addEventListener('dblclick', () => { split.left = null; share(); });
+  bar.addEventListener('keydown', (e) => {
+    if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+    const box = page.getBoundingClientRect();
+    put(($('stop-left').getBoundingClientRect().width / box.width) * 100 + (e.key === 'ArrowLeft' ? -3 : 3));
+  });
+  for (const b of document.querySelectorAll('.max')) b.addEventListener('click', () => { split.max = split.max === b.dataset.max ? '' : b.dataset.max; share(); });
+  share();
 
   // The stop's file goes out and comes back through the header's own controls for the stop's form (they are in
   // More): each button here presses one of them, and wears its words and its state (a job running).

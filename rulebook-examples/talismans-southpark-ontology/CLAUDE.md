@@ -357,8 +357,7 @@ previous app. And, the same day: "the new app should be at a different route. Li
   page its left side shows, the form it acts on, the kind of file it has). `GET /api/stops` gives them in order.
   A new stop, another order or another left side is a row, never code.
 - **Every stop is one page**, `/v2/?stop=<StopId>` (`app/public/v2/index.html`, `stops.js`): the header with the line of stops
-  over its LEFT side (`RulebookAdmin.header` with `stops`, `stop` and `lineEl`: the line picks the editor on the left,
-  and the header over both sides keeps what is the whole town's), the stop's own editor in the left frame
+  as the second row of its band (`RulebookAdmin.header` with `stops` and `stop`), the stop's own editor in the left frame
   (`Stops.EditorPath`, a page of `/v1/` or of `/v2/`), the town's graph in the right frame on every stop (`/v1/sdlaf.html?frame=graph`), and under
   them the stop's file buttons and Next. The page decides nothing about the town.
 - **A page inside a stop is the same page, framed** (`?frame=editor`, `?frame=graph`, `?frame=tables`;
@@ -366,12 +365,27 @@ previous app. And, the same day: "the new app should be at a different route. Li
   only its tray is drawn. It tells the stop's page when it changed the rows (`erb-changed`), and the stop's page has
   the page beside it look at once (`erb-look`) and hands on the engine picked in the header (`erb-engine`). Never
   write a second copy of a page for a stop: frame the one there is, and put what differs in `framed.css`.
-- **The town's graph beside a stop is where the town is edited by hand** (`sdlaf.js`, `GRAPH`: `?frame=graph`):
-  a drag draws the link to be (`rubber`) and nobody is moved; the link menu is a small menu with an x and a bin;
-  a pencil on a person opens their card over the graph (`popPerson`: the People tab's own card, so every control of
-  it works there; a tap on the person opens it too); whoever no link names waits under the picture; the rule
-  switches and what follows are pop-ups opened from the bar over the graph, which says which rules are on
-  (`body[data-pop-open]`; never `data-pop` on the body: the buttons carry that). **The Postgres stop is the town's whole model**
+- **The town's graph beside a stop is where the town is edited by hand** (`sdlaf.js`, `GRAPH`: `?frame=graph`;
+  owner, 2026-12-09). The totals; under them the graph, which keeps its room and stays at the top (a frame too
+  short scrolls), with what follows as a narrow panel to its right that scrolls on its own (small plain text in the
+  conclusion's colour, its two ends in bold, the rule on hover; there only while something follows); then the rule
+  switches, always there (a name and a tick; what a rule says is its hover, the label's `title`). **What follows is resizable** (the bar down its
+  edge, `.follows-bar`, kept as `southpark.follows`; double-click puts it back) and starts wide enough for most of
+  its lines on one line. **Who is picked stands out** (the rest step back, their links are strong, nobody wears a
+  border until there is something to say with it) and **a rule or conclusion pointed at overrides the pick** for as
+  long as it is pointed at (`#graph.lighting` in `framed.css`: `.lit` is full strength whoever is picked). **Hover is how this
+  app says more without taking room**: a new explanation is a hover, not a paragraph. What somebody is (stated, or
+  concluded by Domain and range or Subclass) is a node of its own with an "is a" line, as on her page (`class:<Name>`
+  nodes; no ring, no pencil). Whoever is picked on the graph is found on the page beside it (`erb-select`, relayed
+  by the stop's page; `reveal` in `admin-shared.js` searches any page, and a page of text answers with its own
+  `window.erbReveal`). A person dragged by the middle moves and stays; a click in
+  the middle picks them and a click on the canvas lets go, as on the town's own page; an arrow drawn from the RING
+  round a person (`.ring`, `data-link-from`) is the link to be (`rubber`: edge to edge), and the menu it opens is a
+  small menu with an x and a bin; the pencil on a person, pointed at, opens their card beside them (`popPerson`: the
+  People tab's own card, not modal; Close, Escape or a click outside closes it); whoever no link names waits under
+  the picture; the how-to is the one pop-up (`body[data-pop-open]`; never `data-pop` on the body: the buttons carry
+  that). **The two sides of a stop are resized by the bar between them, and either can have the whole page**
+  (`stops.js`: kept in the browser as `southpark.stops.split`, so the next stop is the same). **The Postgres stop is the town's whole model**
   (`TABLES`: `?frame=tables`): one table at a time, and a candidate row is listed only when a fact pattern of its
   table marks it (`tableView`). Both are the town page itself with a mode, never a copy, and neither changes tab 4
   of the previous app; their looks are in `v2/framed.css`, their words in the town's `PageTexts`.
@@ -380,15 +394,32 @@ previous app. And, the same day: "the new app should be at a different route. Li
   format, the `FORMS` loop in `server.js`.
 - **Her page is `/v1/` (and `/index.html`)**, never the bare `/`: the previous app's first tab and every test of
   her page say `/index.html`.
-- **The previous app is one click from the settings** (`/v2/settings.html`, Settings in the header of the line),
-  and its own header is unchanged.
+- **The two apps link to each other from the same More** (owner, 2026-12-09: "The versions need to consistently
+  link to one another. A shared more button."): More opens on two cards with a picture each, the app you are in and
+  the other one, and the previous app's band also carries the link to the line of stops in plain sight (`#to-v2`).
+  There is no settings page: More is where the settings are.
+- **A page that is no stop and no tab stays in the app it was opened from** (the versions, a file, starting an
+  editor; owner, 2026-12-09: the versions page opened from a stop wore the previous app's header). The header
+  remembers the app and the stop for the browser tab (`southpark.at` in `sessionStorage`); with nothing remembered
+  such a page is the line of stops, and under `/v1/` it is the previous app. Its Back goes to the stop, or the tab,
+  it was opened from.
+- **A table editor inside a stop gives the rows the room** (owner, 2026-12-09; `?frame=editor` on the ontology
+  form and the concept form: `compactEditor`, `rowOf` and `binCell` in `admin-shared.js`, the last section of
+  `v2/framed.css`). No paragraph over the rows (a table's description is its name's hover); the name, the filters and
+  Add a row are one line; a bin ends each row; three switches lead the tools, kept in the browser
+  (`southpark.editor`): the list of tables, the card of what the table is, the key column (which also shows while a
+  row is added). Each switch is named by what it switches (the list's and the card's own labels, the key field's
+  name), so they need no words of their own. The same pages as tabs of the previous app are as they were.
+- **Text on a stop is shown as code** (`v2/code.js`, `CodeView`: Turtle, YAML, JSON coloured by what each piece
+  is; `read` for a text that is read, `edit` for a textarea, which keeps its id and value over a coloured sheet).
+  A new text view uses it; never a bare `<pre>` or `<textarea>`.
 - **Stops made for the line** are `v2/stop-*.html` with their script: `stop-owl` (the ontology's Turtle edited on the
   page: Apply the text is `POST /api/owl/import`, the platform's one reader; the SHACL beside it is the town's and
   only read), `stop-linkml` (the stop's form as a LinkML schema and data, written by the server's `linkml-export`
   job from the live rows; the data is edited on the page and Apply the text is the `linkml-import` job, the same
   two jobs the header's More starts; the schema is read) and `stop-file` (a stop whose form is a file worked on in a
   tool of its own).
-- The line's words are `line-*`, `stop-*` and `settings-*` in `PageTexts`. The campaign's words (the drinks of the
+- The line's words are `line-*`, `stop-*`, `brand*` and `app-*` in `PageTexts`. The campaign's words (the drinks of the
   coffee post, see `SLICE-PLAN.md`) never appear in the app.
 - **A job that takes a file may say what the file is after its kind** (`linkml-import?name=data.json`):
   `RulebookAdmin.jobs` finds the job by the kind alone. Until 2026-12-08 it looked the whole address up, so the
@@ -504,6 +535,22 @@ store and no rule engine. Its README maps each fact and rule to its field.
   of this app), `"newtab"` (opens beside it) or `"back"`; a button that moves a file carries
   `"download"` or `"upload"`. The stylesheet draws the mark and `nameKinds` gives it its
   words (`kind-*` in `PageTexts`). Never make a link look like a button, or a button like a link.
+- **A version is named, and Save is the Versions page; Undo and Redo go change by change** (owner, 2026-12-09).
+  The header's Save and Ctrl or Command S (`goSave` in `admin-shared.js`; a text typed on a stop is taken in first,
+  through `window.erbSave`) open `/versions.html?save=1&return=<the page you were on>`, where the next version is a
+  row of its own (`versions.pending` from `GET /api/versions`): a name is required (the server refuses a Save with
+  none, `versions-name-required`; rows that say what a version says are that version and need none; a version
+  taken in from a file names itself), Save v<n> goes back to `return`, and Switch, Make v1 and Reset wait (the
+  server refuses them too) until the changes are saved or discarded. **Undo and Redo** are `RulebookEdits`, a
+  table of the rulebook kept in the app's database like `RulebookVersions` (`DATABASE_TABLES` in `hub.mjs`; one
+  shared reader of such tables, `lib/dbtable.mjs`; the record is `lib/edits.mjs`): `write()` in `server.js` diffs
+  the rows before and after each write (`Workspace.diffSince`) and records it as one change; `POST
+  /api/edits/undo|redo` applies it the other way (`applyEntries`). A change that makes the rows a new baseline
+  (a Save, a Discard, a Switch, a file taken in) starts the record over (`Workspace.baseline`); a new change
+  drops what was taken back. Because every write records, **a write needs the database**: with it unreachable the
+  change is refused and undone, in words. The rows a change made only for the rules to read (candidates) are
+  counted apart from the ones the reader changed (`isDerivedEntry`). `testing/app/undo.test.mjs` and
+  `save-flow.test.mjs` hold it.
 - **The rulebook's versions: version 1 is the file, the rest are rows of the app's database**
   (`app/lib/versions.mjs`, `/versions.html`; owner, 2026-11-29: "THE PLATFORM and THE RUNNING APP
   are two VERY DIFFERENT things ... v2, v3, v4 are EPHEMERAL at the project level"). Version 1 is
@@ -614,10 +661,14 @@ store and no rule engine. Its README maps each fact and rule to its field.
 - **One header on every page** (owner, 2026-11-28: "the header being consistent across the whole
   UI/UX", with the engine, saving the changes "from anywhere anytime there are changes", Excel and
   the rulebook editor in it). `RulebookAdmin.header` (`admin-shared.js`) draws it into each page's
-  `#app-header`: row 1 is the four tabs, then Graph (tabs 2-4), the version, Save with its list of
-  what is unsaved, and More (the form's Excel both ways, its rulebook editor, documentation,
-  explainer and file, and the versions); row 2 is the engine and Compare; then the tray (`#message`,
-  `#conflict`, `#conformance`). A page that is no tab (versions, a file, starting an editor) goes
+  `#app-header` as ONE Effortless band (owner, 2026-12-09: the plain header "SORT of LOOKS like it is part of the
+  legacy app itself"; "The pills and the save, versions, settings, more are just a single Effortless Header"): the
+  mark, Effortless and the app's name; the engine and Compare; Graph (tabs 2-4); the version with Save and its list
+  of what is unsaved, as one control; and More (the two apps, Start blank, the form's Excel both ways, its rulebook
+  editor, documentation, explainer and file, and the versions). Its second row is the app's way round: the line of
+  stops on `/v2/`, the four tabs on `/v1/`. The two apps wear the band in two colours (`data-app`, `.band` in
+  `style.css`); neither is the colour of the page under it. Never put a control on the band that More can hold, and
+  never style a page's own content like the band. Under it, the tray (`#message`, `#conflict`, `#conformance`). A page that is no tab (versions, a file, starting an editor) goes
   back to the tab it came from (`?from=`, the header's `#back`). Owner, 2026-11-29: "the 'more' tab
   can expand a popup with all of the OTHER places to go based on which of the 4 tabs we're on". `GET /api/frame?form=` gives it everything in one request: the
   ontology's `PageTexts`, the form's engines (the model computes on its own), its tools and
@@ -628,7 +679,7 @@ store and no rule engine. Its README maps each fact and rule to its field.
   `sub-*` in `PageTexts`; `node --test testing/app/admin-page.test.mjs` holds "a change made
   anywhere is saved from anywhere". The count to save (`unsavedTotal`) is the ontology's rows
   plus the model's that follow them; a Save and a file taken in (`takeHub`) settle both.
-- **Start blank is a row, not code** (2026-12-08). The header's Start blank (`#blank`, on every tab) runs the
+- **Start blank is a row, not code** (2026-12-08). Start blank (`#blank`, in the header's More on every page) runs the
   `Scenarios` row `blank`: fact baseline `all-off` and a `ScenarioRuleSettings` row per rule, off. Its `ButtonGroup`
   is `header`, a group her page does not draw, so tab 1 keeps her seven buttons. A rule added to `Rules` needs its
   `blank:<rule>` row, or Start blank leaves it on: `node --test testing/app/admin-page.test.mjs` holds that every

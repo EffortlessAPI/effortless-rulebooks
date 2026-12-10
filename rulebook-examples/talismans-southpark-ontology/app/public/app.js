@@ -228,7 +228,7 @@
       '</label>' + (f.is_built_in ? '' : `<button type="button" class="x" data-remove="${esc(f.statement_id)}" aria-label="${esc(T('remove-label'))}">${esc(T('remove'))}</button>`) +
       '</li>').join('');
     const ruleRow = (r) =>
-      `<li><label class="row"><input type="checkbox" data-rule="${esc(r.rule_id)}"${r.is_enabled ? ' checked' : ''}>` +
+      `<li><label class="row" title="${esc(r.explanation)}"><input type="checkbox" data-rule="${esc(r.rule_id)}"${r.is_enabled ? ' checked' : ''}>` +
       `<span><span class="rule-name">${esc(r.label)}</span><span class="rule-desc">${esc(r.explanation)}</span></span></label></li>`;
     $('rules').innerHTML = P.rules.map(ruleRow).join('');
     // The rules this rebuild added, inside her card and marked as ours: her five stay the list above.
