@@ -81,6 +81,26 @@ test('the conversation changes the town with the pages\' own operations, says wh
   } finally { app.stop(); model.stop(); }
 });
 
+test('a link the conversation adds can be symmetric: the symmetric rule concludes the other direction', async () => {
+  const model = await fakeModel((req) => {
+    const results = lastResults(req);
+    if (!results.length) return calls(use('s1', 'add_property', { label: 'is sibling of', type: 'link', applies_to: 'person', symmetric: true }));
+    if (results.some((r) => r.tool_use_id === 's1')) return calls(use('s2', 'state_fact', { subject: 'Stan', property: 'isSiblingOf', object: 'Shelly' }), use('s3', 'switch_rule', { rule: 'symmetric', on: true }));
+    return says('Siblings go both ways.');
+  });
+  const app = await startApp({ engine: 'typescript', port: PORT, env: env() });
+  try {
+    const r = await app.api('POST', '/api/discuss', { messages: [{ role: 'user', content: 'Stan and Shelly are siblings, and siblings are symmetric.' }] });
+    assert.deepEqual(r.actions.map((a) => [a.tool, a.error]), [['add_property', false], ['state_fact', false], ['switch_rule', false]], JSON.stringify(r.actions));
+    const page = await app.api('GET', '/api/page');
+    const prop = (await app.api('GET', '/api/admin/tables/Properties')).rows.find((x) => x.PropertyId === 'isSiblingOf');
+    assert.ok(prop && prop.IsSymmetric === true, 'the property is symmetric: ' + JSON.stringify(prop));
+    assert.ok(page.facts.some((f) => f.statement_id === 'Stan|isSiblingOf|Shelly' && f.is_in_effect), 'the stated link');
+    assert.ok(page.conclusions.some((c) => c.rule === 'symmetric' && c.target === 'Shelly|isSiblingOf|Stan'), 'and the symmetric rule concludes the other direction');
+    assert.ok(page.edges.some((e) => e.statement_id === 'Shelly|isSiblingOf|Stan' && e.is_conclusion), 'which the graph draws');
+  } finally { app.stop(); model.stop(); }
+});
+
 test('without ANTHROPIC_API_KEY there is no conversation, and the error says why; a service that refuses is reported as it said', async () => {
   const model = await fakeModel(() => ({ status: 401, body: { error: { message: 'invalid x-api-key' } } }));
   let app = await startApp({ engine: 'typescript', port: PORT, env: env({ ANTHROPIC_API_KEY: '' }) });

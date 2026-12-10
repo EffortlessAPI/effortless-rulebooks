@@ -881,9 +881,19 @@ const discuss = createDiscuss({
       unstateFact: ({ statement_id }) => write(async () => { await explainer.switchFact(engine, statement_id, false); town.level(); return `Switched off: ${statement_id}`; }),
       switchRule: ({ rule, on }) => write(async () => { explainer.switchRule(rule, on); town.level(); return `The ${rule} rule is ${on ? 'on' : 'off'}`; }),
       addPerson: ({ name }) => write(async () => { const r = await explainer.addThing(engine, name); town.level(); return r.created ? `Added ${name}` : `${name} is already in the town`; }),
-      addProperty: ({ label, type, applies_to }) => write(async () => {
+      addProperty: ({ label, type, applies_to, symmetric, transitive }) => write(async () => {
         const id = String(label).toLowerCase().split(/[^a-z0-9]+/).filter(Boolean).map((w, i) => (i ? w[0].toUpperCase() + w.slice(1) : w)).join('');
-        await concepts.edit(engine, [{ op: 'addColumn', table: applies_to === 'school' ? 'School' : 'Person', name: id, label, ...(type === 'link' ? { object: 'Things' } : { datatype: type === 'number' ? 'integer' : 'string' }) }]);
+        const home = applies_to === 'school' ? 'School' : 'Person';
+        // Symmetric and transitive are what a link of many people can be (a column holds one current value): such a link is a
+        // property of its own with a table of facts, and the two are its attributes, the checkboxes of the concept form.
+        const traits = { ...(symmetric ? { IsSymmetric: true } : {}), ...(transitive ? { IsTransitive: true } : {}) };
+        if (Object.keys(traits).length) {
+          if (type !== 'link') throw new Error('Only a link between individuals can be symmetric or transitive');
+          await concepts.edit(engine, [{ op: 'addProperty', name: id, label, subject: home, object: 'Things' }, { op: 'patch', table: 'ERBTables', key: id, values: traits }]);
+          town.level();
+          return `Added the property ${id} ("${label}"), a link${symmetric ? ' that is symmetric' : ''}${transitive ? ' that is transitive' : ''}: state facts with it using the id ${id}, and switch the ${[symmetric && 'symmetric', transitive && 'transitive'].filter(Boolean).join(' and ')} rule on to see what it concludes`;
+        }
+        await concepts.edit(engine, [{ op: 'addColumn', table: home, name: id, label, ...(type === 'link' ? { object: 'Things' } : { datatype: type === 'number' ? 'integer' : 'string' }) }]);
         town.level();
         return `Added the property ${id} ("${label}"): state facts with it using the id ${id}`;
       }),
