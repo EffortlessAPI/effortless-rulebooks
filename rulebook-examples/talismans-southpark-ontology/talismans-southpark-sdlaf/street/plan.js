@@ -3,15 +3,18 @@
 // whom, who attends which school, whether a school is big) and arranges the town's day from them. It decides nothing
 // about the facts themselves, and it holds no rule of the ontology.
 //
-//   plan(view) -> { people, households, schools, structures, homeOf, attends, why }
+//   plan(view, { apart }) -> { people, households, schools, structures, homeOf, attends, shared, spouseOf, why }
+// `apart` lists the people who were taken out of their house (the street keeps them): they and their spouse live in two houses.
 // where `view` is the model's own answer (GET /api/sdlaf): { tables: { Individuals: { rows }, ... } }.
 //
 // The street's rules:
-//   * spouses live together;
-//   * a child (someone with a parent in town) lives at home with their parents, whether or not they go to a school;
+//   * spouses live together (unless one was taken out of the house: then a house each);
+//   * a child (someone with a parent in town) lives at home with their parents, whether or not they go to a school, unless they are a
+//     parent too: then they live with their own family, so a grandparent lives alone;
+//   * a child whose parents live in two houses is in one or the other (`shared`: the street picks, at random);
 //   * everybody else has a house of their own: someone with no parent, child or spouse in town.
 (function (root, factory) { if (typeof module === 'object' && module.exports) module.exports = factory(); else root.StreetPlan = factory(); })(this, function () {
-  function plan(view) {
+  function plan(view, options = {}) {
     const rows = (name) => { if (!view.tables[name]) throw new Error(`The town model has no table ${name}`); return view.tables[name].rows; };
     const individuals = rows('Individuals');
     const schoolIds = new Set(individuals.filter((p) => p.IsSchool === true).map((p) => p.IndividualId));
@@ -35,19 +38,49 @@
     const attends = new Map();
     for (const r of rows('Enrollments')) if (schoolIds.has(r.School) && person.has(r.Student) && !attends.has(r.Student)) attends.set(r.Student, r.School);
 
-    // Households: the people joined by the two rules above.
+    // Households: the people joined by the rules above, in two steps: spouses first (but not a spouse who was taken out of the house: `apart`),
+    // then each child to a parent. A child who is a parent themselves lives with their own family, so a grandparent lives alone. A child
+    // whose parents (or a parent and the parent's spouse, who live apart) are in two houses lives in one of them or the other: `shared`.
     const group = new Map(people.map((p) => [p.IndividualId, p.IndividualId]));
     const find = (id) => { while (group.get(id) !== id) { group.set(id, group.get(group.get(id))); id = group.get(id); } return id; };
     const join = (a, b) => { group.set(find(a), find(b)); };
     const why = new Map(people.map((p) => [p.IndividualId, []]));
+    const apart = new Set(options.apart || []);
+    const apartFrom = (a, b) => apart.has(a) || apart.has(b);
     for (const p of people) {
       const id = p.IndividualId;
-      for (const s of spouses.get(id)) { join(id, s); why.get(id).push(`spouse of ${label(s)}: they live together`); }
-      const school = attends.has(id) ? ` and goes to ${label(attends.get(id))}` : '';
-      for (const home of parentsOf.get(id)) {
-        join(id, home);
-        why.get(id).push(`child of ${label(home)}${school}: lives at home`);
-        why.get(home).push(`${label(id)}, a child${school ? ' who goes to ' + label(attends.get(id)) : ''}, lives here`);
+      for (const s of spouses.get(id)) {
+        if (apartFrom(id, s)) why.get(id).push(`spouse of ${label(s)}, but they live apart: a house each`);
+        else { join(id, s); why.get(id).push(`spouse of ${label(s)}: they live together`); }
+      }
+    }
+    const isParent = new Set([...parentsOf.values()].flat());
+    const sharedWith = new Map();                       // child -> the people whose houses they may live in, the first being the default
+    for (const p of people) {
+      const id = p.IndividualId, school = attends.has(id) ? ` and goes to ${label(attends.get(id))}` : '';
+      const parents = parentsOf.get(id);
+      if (!parents.length) continue;
+      if (isParent.has(id)) {
+        why.get(id).push(`child of ${parents.map(label).join(' and ')}, but a parent too: lives with their own family${school}`);
+        for (const home of parents) why.get(home).push(`${label(id)} has a family of their own: a grandparent lives alone`);
+        continue;
+      }
+      // Every house the child may live in: each parent's, and the house of a parent's spouse who lives apart from them.
+      const options_ = [];
+      for (const home of parents) {
+        options_.push(home);
+        for (const s of spouses.get(home)) if (apartFrom(home, s)) options_.push(s);
+      }
+      const roots = new Map();
+      for (const o of options_) if (!roots.has(find(o))) roots.set(find(o), o);
+      const houses = [...roots.values()];
+      join(id, houses[0]);
+      why.get(id).push(`child of ${label(houses[0])}${school}: lives at home`);
+      why.get(houses[0]).push(`${label(id)}, a child${school ? ' who goes to ' + label(attends.get(id)) : ''}, lives here`);
+      if (houses.length > 1) {
+        sharedWith.set(id, houses);
+        why.get(id).push(`their parents live apart: ${label(id)} is at ${houses.map(label).join(' or ')}'s house, by chance`);
+        for (const h of houses.slice(1)) why.get(h).push(`${label(id)} may be here: their parents live apart`);
       }
     }
     const order = new Map(people.map((p, i) => [p.IndividualId, i]));
@@ -61,8 +94,12 @@
     households.forEach((h, i) => h.members.forEach((m) => homeOf.set(m, i)));
 
     // Why somebody lives alone is said in the street's own words: nobody here is their parent, child or spouse.
-    for (const h of households) if (h.members.length === 1) why.get(h.members[0]).push('no parent, child or spouse in town: a house of their own');
+    for (const h of households) if (h.members.length === 1 && !why.get(h.members[0]).length) why.get(h.members[0]).push('no parent, child or spouse in town: a house of their own');
 
+    // The houses a child may be at, as indexes of `households` (the default one first), for each child whose parents live apart.
+    const shared = {};
+    for (const [child, houses] of sharedWith) { const idx = [...new Set(houses.map((h) => homeOf.get(h)))]; if (idx.length > 1) shared[child] = idx; }
+    const spouseOf = Object.fromEntries([...spouses].map(([k, v]) => [k, v]));
     const schools = individuals.filter((p) => schoolIds.has(p.IndividualId)).map((s) => {
       const students = people.filter((p) => attends.get(p.IndividualId) === s.IndividualId).map((p) => p.IndividualId);
       return { id: s.IndividualId, label: s.Label, image: s.PortraitImage ?? null, students, big: s.IsBigSchool === true, atLeast: s.BigSchoolAtLeast ?? null };
@@ -74,7 +111,7 @@
       ? { id: p.IndividualId, kind: 'school', label: p.Label }
       : { id: p.IndividualId, kind: 'building', label: p.Label }));
     return { structures, unknown: unknown.map((p) => ({ id: p.IndividualId, label: p.Label })), people: people.map((p) => ({ id: p.IndividualId, label: p.Label, image: p.PortraitImage ?? null, bigSchool: p.AttendsBigSchool === true })), households, schools,
-      homeOf: Object.fromEntries(homeOf), attends: Object.fromEntries(attends), why: Object.fromEntries([...why].map(([k, v]) => [k, v])) };
+      homeOf: Object.fromEntries(homeOf), shared, spouseOf, parents: Object.fromEntries(parentsOf), apart: [...apart], attends: Object.fromEntries(attends), why: Object.fromEntries([...why].map(([k, v]) => [k, v])) };
   }
   return { plan };
 });

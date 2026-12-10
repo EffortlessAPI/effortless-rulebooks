@@ -57,9 +57,13 @@
   }
 
   function layout() {
-    const houses = plan.households.map((h) => ({ ...h, w: Math.max(130, h.members.length * 38 + 30) }));
+    // A child whose parents live apart may be at either house: each has a place for them (a guest where they do not live by default),
+    // and which house they are at is chosen at random whenever the street is laid out and at every new day.
+    const guests = plan.households.map(() => []);
+    for (const [child, idx] of Object.entries(plan.shared)) for (const i of idx.slice(1)) guests[i].push(child);
+    const houses = plan.households.map((h, i) => ({ ...h, guests: guests[i], w: Math.max(130, (h.members.length + guests[i].length) * 38 + 30) }));
     let x = 40;
-    houses.forEach((h, i) => { h.i = i; h.x = x; h.cx = x + h.w / 2; x += h.w + 30; h.spots = Object.fromEntries(h.members.map((m, j) => [m, { x: h.cx + (j - (h.members.length - 1) / 2) * Math.min(38, (h.w - 30) / Math.max(1, h.members.length)), y: LAWN_Y }])); });
+    houses.forEach((h, i) => { const all = [...h.members, ...h.guests]; h.i = i; h.x = x; h.cx = x + h.w / 2; x += h.w + 30; h.spots = Object.fromEntries(all.map((m, j) => [m, { x: h.cx + (j - (all.length - 1) / 2) * Math.min(38, (h.w - 30) / Math.max(1, all.length)), y: LAWN_Y }])); });
     x += 40;
     // The street's other structures, in the cast's order: a school has a playground beside it, a plain building has none.
     const schoolOf = new Map(plan.schools.map((s) => [s.id, s]));
@@ -71,6 +75,7 @@
     schools.forEach((s) => { s.spots = Object.fromEntries(s.students.map((m, j) => [m, { x: s.cx + (j - (s.students.length - 1) / 2) * Math.min(34, (s.w - 50) / Math.max(1, s.students.length)), y: LAWN_Y }])); });
     L = { W: Math.max(960, x), houses, schools, buildings, home: new Map(), school: new Map(), paths: new Map(), buses: new Map() };
     houses.forEach((h) => h.members.forEach((m) => L.home.set(m, h)));
+    for (const [child, idx] of Object.entries(plan.shared)) L.home.set(child, houses[idx[Math.floor(Math.random() * idx.length)]]);
     schools.forEach((s) => s.students.forEach((m) => L.school.set(m, s)));
     // Who walks and who rides
     const longest = [];
@@ -80,7 +85,16 @@
       L.paths.set(m, walk);
       longest.push(polyLength(walk));
     }
-    L.pace = Math.max(300, ...longest) / 0.15;       // how far somebody walks in a whole day
+    L.pace = Math.max(300, ...longest) / 0.12;       // how far somebody walks in a whole day: the longest walk takes 0.12 of it, so a parent can go and come back
+    // One of the parents walks with the children who do not ride a bus: a parent of the house they are at who is not at school
+    // themselves, one school each (the first child's), and back home when the child is at school; and to school again for the walk home.
+    L.escort = new Map();
+    for (const s of schools.filter((z) => !L.buses.has(z.id) && !z.big)) for (const m of s.students) {
+      const mine = (plan.parents[m] || []).find((p) => L.home.get(p) === L.home.get(m) && !L.school.has(p) && !L.escort.has(p));
+      if (!mine) continue;
+      const kid = L.paths.get(m), a = L.home.get(mine).spots[mine], end = kid.at(-1);
+      L.escort.set(mine, { kid: m, school: s.id, time: polyLength(kid) / L.pace, path: [a, { x: a.x, y: WALK_Y }, { x: end.x + 26, y: WALK_Y }] });
+    }
     for (const s of schools.filter((z) => z.big && z.students.length)) {
       const stops = [...new Set(s.students.map((m) => L.home.get(m).i))].sort((p, q) => houses[p].cx - houses[q].cx);
       const at = (i) => ({ x: houses[i].cx, key: i, dwell: true });
@@ -114,7 +128,18 @@
 
   // Where somebody is at the moment u of the day, and how they got there: 'home', 'walk', 'ride' (on the bus) or 'school'.
   function where(id, at) {
-    const home = L.home.get(id), a = home.spots[id], s = L.school.get(id);
+    const home = L.home.get(id), a = home.spots[id], s = L.school.get(id), esc = L.escort.get(id);
+    // A parent who walks a child to school: with them there, back home, to school again at the bell and home with them.
+    if (esc) {
+      const { path, time } = esc, back = [...path].reverse();
+      if (at < ARRIVE - time) return { ...a, mode: 'home', s: 1 };
+      if (at < ARRIVE) return { ...along(path, (at - (ARRIVE - time)) / time), mode: 'walk', s: 1 };
+      if (at < ARRIVE + time) return { ...along(back, (at - ARRIVE) / time), mode: 'walk', s: 1 };
+      if (at < BELL - time) return { ...a, mode: 'home', s: 1 };
+      if (at < BELL) return { ...along(path, (at - (BELL - time)) / time), mode: 'walk', s: 1 };
+      if (at < BELL + time) return { ...along(back, (at - BELL) / time), mode: 'walk', s: 1 };
+      return { ...a, mode: 'home', s: 1 };
+    }
     if (!s) return { ...a, mode: 'home', s: 1 };
     const b = s.spots[id], bus = L.buses.get(s.id);
     if (!bus) {
@@ -300,17 +325,30 @@
       } else if (!q.bigSchool && badge) badge.remove();
     }
   }
-  // Drag a child who is at school onto another school: they go to that one from then on, and what is big is worked out again
-  // at once (the town's own rows say so, on the engine picked in the header). A drop anywhere else puts them back.
+  // Dragging, in two ways. A child who is at school is dragged onto another school: they go to that one from then on, and what is big is
+  // worked out again at once (the town's own rows say so, on the engine picked in the header). A spouse who is at home is dragged out of
+  // the house: they go into a house of their own (the street remembers it, in this browser: the town says nothing about where people
+  // live), and onto their spouse's house again: they are back together. A drop anywhere else puts them back.
   let drag = null, lastView = null;
   const toSvg = (e) => { const m = svg.getScreenCTM().inverse(), pt = svg.createSVGPoint(); pt.x = e.clientX; pt.y = e.clientY; const r = pt.matrixTransform(m); return { x: r.x, y: r.y }; };
-  const schoolAt = (e) => document.elementsFromPoint(e.clientX, e.clientY).map((el) => el.closest?.('.school')).find(Boolean)?.dataset.school || null;
+  const under = (e, selector) => document.elementsFromPoint(e.clientX, e.clientY).map((el) => el.closest?.(selector)).find(Boolean) || null;
+  const schoolAt = (e) => under(e, '.school')?.dataset.school || null;
+  const houseAt = (e) => { const h = under(e, '.house'); return h ? Number(h.dataset.house) : null; };
+  const APART_KEY = 'southpark.street.apart';
+  let apart = new Set();
+  try { apart = new Set(JSON.parse(localStorage.getItem(APART_KEY) || '[]')); } catch { /* not kept */ }
+  const keepApart = () => { try { localStorage.setItem(APART_KEY, JSON.stringify([...apart])); } catch { /* not kept */ } };
+  const spousesHere = (id) => (plan.spouseOf[id] || []).filter((sp) => L.home.get(sp) && L.home.get(sp) === L.home.get(id));
+  const spousesAway = (id) => (plan.spouseOf[id] || []).filter((sp) => L.home.get(sp) && L.home.get(sp) !== L.home.get(id));
   function startDrag(id, e) {
-    if (e.button !== 0 || drag || !where(id, u).mode.startsWith('school')) return;
-    const p = people.get(id), from = L.school.get(id)?.id;
-    if (!p || !from) return;
+    if (e.button !== 0 || drag || !L || !plan) return;
+    const p = people.get(id), mode = where(id, u).mode;
+    let kind = null, from = null;
+    if (mode === 'school') { kind = 'school'; from = L.school.get(id)?.id; }
+    else if (mode === 'home') { if (spousesHere(id).length || (apart.has(id) && spousesAway(id).length)) { kind = 'house'; from = L.home.get(id).i; } }
+    if (!p || !kind || from === null || from === undefined) return;
     e.preventDefault();
-    drag = { id, from, pointer: e.pointerId, pos: toSvg(e) };
+    drag = { id, kind, from, pointer: e.pointerId, pos: toSvg(e) };
     p.g.classList.add('dragging');
     layers.people.append(p.g);
     svg.setPointerCapture(e.pointerId);
@@ -319,18 +357,34 @@
   svg.addEventListener('pointermove', (e) => {
     if (!drag || e.pointerId !== drag.pointer) return;
     drag.pos = toSvg(e);
-    const over = schoolAt(e);
-    for (const el of svg.querySelectorAll('.school')) el.classList.toggle('drop', !!over && el.dataset.school === over && over !== drag.from);
+    const school = drag.kind === 'school' ? schoolAt(e) : null, house = drag.kind === 'house' ? houseAt(e) : null;
+    for (const el of svg.querySelectorAll('.school')) el.classList.toggle('drop', !!school && el.dataset.school === school && school !== drag.from);
+    // Back together: the house of the spouse they live apart from lights up.
+    const together = drag.kind === 'house' && apart.has(drag.id) ? new Set(spousesAway(drag.id).map((sp) => L.home.get(sp).i)) : new Set();
+    for (const el of svg.querySelectorAll('.house')) el.classList.toggle('drop', house !== null && Number(el.dataset.house) === house && together.has(house));
   });
   const endDrag = async (e) => {
     if (!drag || e.pointerId !== drag.pointer) return;
-    const { id, from } = drag, p = people.get(id), target = e.type === 'pointerup' ? schoolAt(e) : null;
-    for (const el of svg.querySelectorAll('.school.drop')) el.classList.remove('drop');
+    const { id, from, kind } = drag, p = people.get(id), dropped = e.type === 'pointerup';
+    const target = dropped ? (kind === 'school' ? schoolAt(e) : houseAt(e)) : null;
+    for (const el of svg.querySelectorAll('.drop')) el.classList.remove('drop');
     svg.classList.remove('dragging');
     try { svg.releasePointerCapture(e.pointerId); } catch { /* already let go */ }
-    if (!target || target === from) { drag = null; p?.g.classList.remove('dragging'); return; }
-    p.hold = true;                       // stays where it was dropped until the town has answered
-    try { await moveStudent(id, from, target); } catch (err) { console.error(err); say(err.message); } finally { drag = null; p.hold = false; p.g.classList.remove('dragging'); }
+    const done = () => { drag = null; p.hold = false; p.g.classList.remove('dragging'); };
+    if (kind === 'school') {
+      if (!target || target === from) { drag = null; p?.g.classList.remove('dragging'); return; }
+      p.hold = true;                       // stays where it was dropped until the town has answered
+      try { await moveStudent(id, from, target); } catch (err) { console.error(err); say(err.message); } finally { done(); }
+      return;
+    }
+    // A house: out of it (anywhere but their own house, or back on the house of the spouse they live apart from).
+    const leaving = dropped && !apart.has(id) && spousesHere(id).length > 0 && target !== from;
+    const returning = dropped && apart.has(id) && target !== null && target !== from && spousesAway(id).some((sp) => L.home.get(sp).i === target);
+    if (!leaving && !returning) { drag = null; p?.g.classList.remove('dragging'); return; }
+    p.hold = true;
+    if (leaving) apart.add(id); else apart.delete(id);
+    keepApart();
+    try { apply(lastView); } catch (err) { console.error(err); say(err.message); } finally { done(); }
   };
   svg.addEventListener('pointerup', endDrag);
   svg.addEventListener('pointercancel', endDrag);
@@ -364,7 +418,11 @@
   function frame(now) {
     const dt = Math.min(0.1, (now - last) / 1000 || 0);
     last = now;
-    if (playing && plan) { u += (dt * speed) / 60; if (u >= 1) { u -= 1; day++; } }
+    if (playing && plan) {
+      u += (dt * speed) / 60;
+      // A new day: the children whose parents live apart are at one house or the other again, by chance.
+      if (u >= 1) { u -= 1; day++; if (L && Object.keys(plan.shared).length) { layout(); drawStatic(); } }
+    }
     if (plan && L) render(dt);
     requestAnimationFrame(frame);
   }
@@ -401,17 +459,24 @@
 
   // ---------------------------------------------------------------------------------------------- the town
   let seen = '';
+  // The street for a view of the town (and for the people taken out of their houses).
+  function apply(view) {
+    lastView = view;
+    // Somebody taken out of the house who has no spouse any more is not apart from anybody.
+    const spouses = new Set(view.tables.Marriages.rows.flatMap((r) => [r.PartnerA, r.PartnerB]));
+    apart = new Set([...apart].filter((id) => spouses.has(id)));
+    const next = window.StreetPlan.plan(view, { apart: [...apart] }), key = JSON.stringify(next);
+    if (key === seen) return;
+    seen = key; plan = next;
+    $('hint').textContent = plan.unknown.length ? `${plan.unknown.map((p) => p.label).join(' and ')} ${plan.unknown.length === 1 ? 'is' : 'are'} attended, but nothing says ${plan.unknown.length === 1 ? 'it is a school' : 'they are schools'} yet: a rule concludes that (the Domain and range rule). Until then nobody walks there.` : '';
+    layout(); drawStatic(); syncPeople(); notes();
+    say('');
+  }
   async function refresh() {
     const res = await fetch('/api/sdlaf', { headers: engine() ? { 'X-ERB-Backend': engine() } : {} });
     const view = await res.json();
     if (!res.ok) throw new Error(view.error || `/api/sdlaf answered ${res.status}`);
-    const next = window.StreetPlan.plan(view), key = JSON.stringify(next);
-    lastView = view;
-    if (key === seen) return;
-    seen = key; plan = next; lastView = view;
-    $('hint').textContent = plan.unknown.length ? `${plan.unknown.map((p) => p.label).join(' and ')} ${plan.unknown.length === 1 ? 'is' : 'are'} attended, but nothing says ${plan.unknown.length === 1 ? 'it is a school' : 'they are schools'} yet: a rule concludes that (the Domain and range rule). Until then nobody walks there.` : '';
-    layout(); drawStatic(); syncPeople(); notes();
-    say('');
+    apply(view);
   }
   const guard = () => refresh().catch((e) => { console.error(e); say(e.message); });
   $('play').addEventListener('click', () => { playing = !playing; $('play').textContent = playing ? 'Pause' : 'Play'; $('play').setAttribute('aria-pressed', String(playing)); });
@@ -432,6 +497,7 @@
     plan: () => plan,
     layout: () => L,
     busAt: (bus, at = u) => busAt(bus, at),
+    apart: () => [...apart],
     drop: (id, school) => moveStudent(id, L.school.get(id).id, school),
     redraw() { layout(); drawStatic(); syncPeople(); notes(); },
   };

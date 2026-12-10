@@ -429,6 +429,12 @@ previous app. And, the same day: "the new app should be at a different route. Li
   writes. A child whose school is big wears a bus badge, read from the model's `AttendsBigSchool` (`plan.people[].bigSchool`). The speed is 4x with
   FF for 10x, kept in `localStorage` (`southpark.street.fast`); there is no speed to choose. `testing/app/street.test.mjs` drags with the mouse
   (`drag` in `testing/app/browser.mjs`). Open: the same badge on the graph's nodes and the cards of the town page (`FactPatterns` would name it).
+- **Who lives where on the street (2026-12-10)**: `plan.js` joins spouses (unless `apart`), then each child to a parent, except a child who is a parent
+  too (so a grandparent lives alone); a child whose parents live in two houses is `shared` between them and the street picks the house at
+  random at every layout and every new day. `apart` (a spouse dragged out of the house, onto the sky or any other house; back on their spouse's
+  house to undo) is the street's own state in `localStorage` (`southpark.street.apart`): the town has no fact for where people live, so none
+  is written. One parent of the house a walking child is at, who is not at school, walks with them (`L.escort`: there, home, to school at the
+  bell, home together; the walk takes at most 0.12 of the day so there is time to go and come back).
 - **Street structures (2026-12-10)**: every individual that is not a person is a structure (`plan.structures`: `kind` `school` for a place known
   to be a school, `building` for a place somebody attends that nothing says is a school yet; the street draws a plain building for the
   latter and used to draw nothing). A kind is one entry of `STRUCTURES` in `street.js` and a `kind` in `plan.js`; a school has a

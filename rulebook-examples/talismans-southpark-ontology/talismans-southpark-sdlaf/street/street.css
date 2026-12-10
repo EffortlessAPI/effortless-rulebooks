@@ -26,7 +26,8 @@ h2 { margin: 0 0 6px; font-size: 0.95rem; }
 .person[data-mode=school] { cursor: grab; }
 .person.dragging { cursor: grabbing; pointer-events: none; filter: drop-shadow(0 6px 6px rgb(0 0 0 / 0.35)); }
 #street.dragging { cursor: grabbing; touch-action: none; }
-.school.drop > rect:first-of-type { stroke: #4b32c3; stroke-width: 5; }
+.school.drop > rect:first-of-type, .house.drop > rect:first-of-type { stroke: #4b32c3; stroke-width: 5; }
+.person[data-mode=home] { cursor: grab; }
 .person text { font: 600 10px Figtree, system-ui, sans-serif; fill: #1c2a3a; paint-order: stroke; stroke: #ffffffcc; stroke-width: 3px; text-anchor: middle; }
 .person .ring { fill: #fff; stroke: #1c2a3a; stroke-width: 2; }
 .person.lit .ring { stroke: var(--accent); stroke-width: 4; }
