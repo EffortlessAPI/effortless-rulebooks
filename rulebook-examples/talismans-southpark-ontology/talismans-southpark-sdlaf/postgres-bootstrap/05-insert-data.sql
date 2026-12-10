@@ -1044,6 +1044,9 @@ VALUES ('defined:isA:BigSchoolStudent', 'defined', 'isA', 'BigSchoolStudent', 'i
 INSERT INTO fact_patterns (fact_pattern_id, kind, property, object_class, wording, inverse_wording, table_name, subject_field, object_field, flag_field, in_effect_field, seq_field, property_field, source_table, start_field, end_field, whole_field, rule, count_field, is_addition, sort_order)
 VALUES ('setting:BigSchoolMoreThan', 'setting', 'BigSchoolMoreThan', NULL, 'A big school has more students than', NULL, 'Reasoning', NULL, 'BigSchoolMoreThan', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, TRUE, 46) ON CONFLICT (fact_pattern_id) DO UPDATE SET kind = EXCLUDED.kind, property = EXCLUDED.property, object_class = EXCLUDED.object_class, wording = EXCLUDED.wording, inverse_wording = EXCLUDED.inverse_wording, table_name = EXCLUDED.table_name, subject_field = EXCLUDED.subject_field, object_field = EXCLUDED.object_field, flag_field = EXCLUDED.flag_field, in_effect_field = EXCLUDED.in_effect_field, seq_field = EXCLUDED.seq_field, property_field = EXCLUDED.property_field, source_table = EXCLUDED.source_table, start_field = EXCLUDED.start_field, end_field = EXCLUDED.end_field, whole_field = EXCLUDED.whole_field, rule = EXCLUDED.rule, count_field = EXCLUDED.count_field, is_addition = EXCLUDED.is_addition, sort_order = EXCLUDED.sort_order;
 
+INSERT INTO fact_patterns (fact_pattern_id, kind, property, object_class, wording, inverse_wording, table_name, subject_field, object_field, flag_field, in_effect_field, seq_field, property_field, source_table, start_field, end_field, whole_field, rule, count_field, is_addition, sort_order)
+VALUES ('concluded:other:symmetric', 'conclusion', NULL, NULL, 'other symmetric links', NULL, 'OtherFacts', 'ObjectText', 'Subject', 'MirrorIsConcluded', NULL, NULL, 'Property', NULL, NULL, NULL, NULL, 'symmetric', 'CountOfMirroredOtherFacts', FALSE, 47) ON CONFLICT (fact_pattern_id) DO UPDATE SET kind = EXCLUDED.kind, property = EXCLUDED.property, object_class = EXCLUDED.object_class, wording = EXCLUDED.wording, inverse_wording = EXCLUDED.inverse_wording, table_name = EXCLUDED.table_name, subject_field = EXCLUDED.subject_field, object_field = EXCLUDED.object_field, flag_field = EXCLUDED.flag_field, in_effect_field = EXCLUDED.in_effect_field, seq_field = EXCLUDED.seq_field, property_field = EXCLUDED.property_field, source_table = EXCLUDED.source_table, start_field = EXCLUDED.start_field, end_field = EXCLUDED.end_field, whole_field = EXCLUDED.whole_field, rule = EXCLUDED.rule, count_field = EXCLUDED.count_field, is_addition = EXCLUDED.is_addition, sort_order = EXCLUDED.sort_order;
+
 -- ----------------------------------------------------------------------------
 -- PageTexts: The wording of this model's own pages in the South Park app (headings, button labels, hints). A page shows no word that is not a row here or a name in this rulebook.
 -- ----------------------------------------------------------------------------
@@ -1322,6 +1325,27 @@ VALUES ('add-fact-who', 'Who') ON CONFLICT (page_text_id) DO UPDATE SET text = E
 
 INSERT INTO page_texts (page_text_id, text)
 VALUES ('add-fact-whom', 'Whom') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('add-property-title', 'Add a property') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('add-property-name', 'name it, like favorite color') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('add-property-text', 'text') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('add-property-number', 'number') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('add-property-person', 'another person or place') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('add-property-button', 'Add property') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('add-property-done', '{name} is a property of the town now: every card can state it') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
 VALUES ('add-fact-value', 'What value') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;

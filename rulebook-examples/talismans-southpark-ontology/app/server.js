@@ -94,12 +94,23 @@ const town = createSdlaf({ hub: ws, sdlaf: model, explainer, syncCandidates });
 // that is not running has nothing to follow, which is no error; any other failure is said once and is in /api/health.
 const townEditor = mirrorOf({ ws: model, databaseUrl: process.env.SDLAF_EDITOR_DATABASE_URL || `postgresql://postgres@127.0.0.1:${SDLAF_EDITOR_PG_PORT}/effortless-rulebook`, slug: SDLAF_SLUG });
 const editorFollows = { state: 'not running', error: null, at: null };
+// An editor whose database was built before the town's schema changed (a column, a table) cannot hold the town's rows: it is asked to
+// rebuild from the file, once, and the next look finds it level. The rebuild is the editor's own (its Rebuild button), never ours.
+const SDLAF_EDITOR_API = process.env.SDLAF_EDITOR_API_URL || `http://127.0.0.1:${process.env.SDLAF_EDITOR_API_PORT || 43631}`;
+let editorRebuildAsked = false;
 function followTownEditor() {
   town.level();
-  return townEditor.sync().then(() => { Object.assign(editorFollows, { state: 'level', error: null, at: new Date().toISOString() }); }, (e) => {
+  return townEditor.sync().then(() => { editorRebuildAsked = false; Object.assign(editorFollows, { state: 'level', error: null, at: new Date().toISOString() }); }, (e) => {
     const down = e.code === 'ECONNREFUSED' || /ECONNREFUSED/.test(e.message);
+    const outdated = /the database is from another build/.test(e.message);
     if (!down && editorFollows.error !== e.message) console.error(`The model's rulebook editor could not be kept level with the town: ${e.message}`);
-    Object.assign(editorFollows, down ? { state: 'not running', error: null } : { state: 'failed', error: e.message });
+    if (outdated && !editorRebuildAsked) {
+      editorRebuildAsked = true;
+      fetch(`${SDLAF_EDITOR_API}/api/admin/run-build`, { method: 'POST' })
+        .then((r) => { if (!r.ok) throw new Error(`answered ${r.status}`); })
+        .catch((err) => { editorRebuildAsked = false; console.error(`The model's rulebook editor is out of date and could not be asked to rebuild (${SDLAF_EDITOR_API}/api/admin/run-build ${err.message})`); });
+    }
+    Object.assign(editorFollows, down ? { state: 'not running', error: null } : { state: outdated ? 'rebuilding' : 'failed', error: e.message });
   });
 }
 // The rows as the files say them: version 1, whatever number the file's __meta__ carries, and the
@@ -870,9 +881,19 @@ const discuss = createDiscuss({
       unstateFact: ({ statement_id }) => write(async () => { await explainer.switchFact(engine, statement_id, false); town.level(); return `Switched off: ${statement_id}`; }),
       switchRule: ({ rule, on }) => write(async () => { explainer.switchRule(rule, on); town.level(); return `The ${rule} rule is ${on ? 'on' : 'off'}`; }),
       addPerson: ({ name }) => write(async () => { const r = await explainer.addThing(engine, name); town.level(); return r.created ? `Added ${name}` : `${name} is already in the town`; }),
-      addProperty: ({ label, type, applies_to }) => write(async () => {
+      addProperty: ({ label, type, applies_to, symmetric, transitive }) => write(async () => {
         const id = String(label).toLowerCase().split(/[^a-z0-9]+/).filter(Boolean).map((w, i) => (i ? w[0].toUpperCase() + w.slice(1) : w)).join('');
-        await concepts.edit(engine, [{ op: 'addColumn', table: applies_to === 'school' ? 'School' : 'Person', name: id, label, ...(type === 'link' ? { object: 'Things' } : { datatype: type === 'number' ? 'integer' : 'string' }) }]);
+        const home = applies_to === 'school' ? 'School' : 'Person';
+        // Symmetric and transitive are what a link of many people can be (a column holds one current value): such a link is a
+        // property of its own with a table of facts, and the two are its attributes, the checkboxes of the concept form.
+        const traits = { ...(symmetric ? { IsSymmetric: true } : {}), ...(transitive ? { IsTransitive: true } : {}) };
+        if (Object.keys(traits).length) {
+          if (type !== 'link') throw new Error('Only a link between individuals can be symmetric or transitive');
+          await concepts.edit(engine, [{ op: 'addProperty', name: id, label, subject: home, object: 'Things' }, { op: 'patch', table: 'ERBTables', key: id, values: traits }]);
+          town.level();
+          return `Added the property ${id} ("${label}"), a link${symmetric ? ' that is symmetric' : ''}${transitive ? ' that is transitive' : ''}: state facts with it using the id ${id}, and switch the ${[symmetric && 'symmetric', transitive && 'transitive'].filter(Boolean).join(' and ')} rule on to see what it concludes`;
+        }
+        await concepts.edit(engine, [{ op: 'addColumn', table: home, name: id, label, ...(type === 'link' ? { object: 'Things' } : { datatype: type === 'number' ? 'integer' : 'string' }) }]);
         town.level();
         return `Added the property ${id} ("${label}"): state facts with it using the id ${id}`;
       }),

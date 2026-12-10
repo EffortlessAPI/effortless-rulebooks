@@ -610,3 +610,30 @@ test('the model\'s rulebook editor follows the town: a change on any tab is in i
     assert.equal((await app.api('GET', '/api/admin/changes')).editor.state, 'level');
   } finally { app.stop(); }
 });
+
+// An editor built before the town's schema changed cannot hold the town's rows (found 2026-12-10, when a column was added to the
+// model: its editor's database lacked it and the app said "reload it" at every look). The editor is asked to rebuild, once.
+test('a model rulebook editor whose database is from an older build is asked to rebuild, once, and is level again after it', async () => {
+  const name = 'erb_talismans_southpark_sdlaf_editor_old_test';
+  const url = `postgresql://postgres@localhost:5432/${name}`;
+  const psql = (...args) => execFileSync('psql', ['-X', '-q', '-At', '-d', 'postgres', ...args], { encoding: 'utf8' });
+  const load = () => { psql('-c', `drop database if exists ${name} with (force)`); psql('-c', `create database ${name}`); execFileSync('bash', [path.join(PROJECT, 'talismans-southpark-sdlaf/postgres-bootstrap/reset-rulebook-db.sh'), url], { cwd: path.join(PROJECT, 'talismans-southpark-sdlaf'), stdio: 'ignore' }); };
+  load();
+  execFileSync('psql', ['-X', '-q', url, '-c', 'ALTER TABLE reasoning DROP COLUMN big_school_more_than CASCADE; CREATE VIEW vw_reasoning AS SELECT * FROM reasoning'], { stdio: 'ignore' });   // a database from before the column: its view has no column for it
+  const asked = [];
+  const { createServer } = await import('node:http');
+  const editor = createServer((req, res) => { asked.push(`${req.method} ${req.url}`); res.end('{}'); });
+  await new Promise((r) => editor.listen(43297, '127.0.0.1', r));
+  const app = await startApp({ port: 43295, engine: 'typescript', env: { RULEBOOK_PATH: copyOfHub(), SDLAF_EDITOR_DATABASE_URL: url, SDLAF_EDITOR_API_URL: 'http://127.0.0.1:43297' } });
+  try {
+    for (let i = 0; i < 3; i++) { const r = await app.api('GET', '/api/admin/changes'); await sleep(300); assert.ok(r.editor); }
+    for (let i = 0; i < 30 && !asked.length; i++) await sleep(200);
+    assert.deepEqual(asked, ['POST /api/admin/run-build'], 'the editor is asked to rebuild, once, however many looks there are');
+    assert.equal((await app.api('GET', '/api/admin/changes')).editor.state, 'rebuilding');
+    // The editor rebuilt (its database is the file's again): the next look puts the town in it.
+    load();
+    await app.api('GET', '/api/admin/changes');
+    for (let i = 0; i < 40 && (await app.api('GET', '/api/admin/changes')).editor.state !== 'level'; i++) await sleep(250);
+    assert.equal((await app.api('GET', '/api/admin/changes')).editor.state, 'level');
+  } finally { app.stop(); editor.close(); }
+});

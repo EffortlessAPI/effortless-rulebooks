@@ -59,13 +59,14 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {"name": "CountOfParentOfConclusions", "datatype": "integer", "type": "aggregation", "nullable": false, "Description": "isParentOf facts the Inverse rule concludes.", "formula": "=COUNTIFS(Parenthoods!{{Reasoning}}, Reasoning!{{ReasoningId}}, Parenthoods!{{ParentOfIsConcluded}}, TRUE())"},
       {"name": "CountOfMirroredMarriages", "datatype": "integer", "type": "aggregation", "nullable": false, "Description": "isSpouseOf facts the Symmetric rule concludes.", "formula": "=COUNTIFS(Marriages!{{Reasoning}}, Reasoning!{{ReasoningId}}, Marriages!{{MirrorIsConcluded}}, TRUE())"},
       {"name": "CountOfMirroredFriendships", "datatype": "integer", "type": "aggregation", "nullable": false, "Description": "isFriendOf facts the Symmetric rule concludes.", "formula": "=COUNTIFS(Friendships!{{Reasoning}}, Reasoning!{{ReasoningId}}, Friendships!{{MirrorIsConcluded}}, TRUE())"},
+      {"name": "CountOfMirroredOtherFacts", "datatype": "integer", "type": "aggregation", "nullable": false, "Description": "Facts about her other properties that the Symmetric rule concludes.", "formula": "=COUNTIFS(OtherFacts!{{Reasoning}}, Reasoning!{{ReasoningId}}, OtherFacts!{{MirrorIsConcluded}}, TRUE())"},
       {"name": "CountOfGrandparentConclusions", "datatype": "integer", "type": "aggregation", "nullable": false, "Description": "isGrandparentOf facts the Property chain rule concludes, each pair once.", "formula": "=COUNTIFS(Grandparenthoods!{{Reasoning}}, Reasoning!{{ReasoningId}}, Grandparenthoods!{{IsConcluded}}, TRUE())"},
       {"name": "CountOfPersonConclusions", "datatype": "integer", "type": "aggregation", "nullable": false, "Description": "Individuals concluded (not asserted) to be a Person: by the Subclass rule, from being a Student.", "formula": "=COUNTIFS(Individuals!{{Reasoning}}, Reasoning!{{ReasoningId}}, Individuals!{{IsPersonConcluded}}, TRUE())"},
       {"name": "CountOfStudentConclusions", "datatype": "integer", "type": "aggregation", "nullable": false, "Description": "Individuals concluded (not asserted) to be a Student: by the Domain and range rule.", "formula": "=COUNTIFS(Individuals!{{Reasoning}}, Reasoning!{{ReasoningId}}, Individuals!{{IsStudentConcluded}}, TRUE())"},
       {"name": "CountOfSchoolConclusions", "datatype": "integer", "type": "aggregation", "nullable": false, "Description": "Individuals concluded (not asserted) to be a School.", "formula": "=COUNTIFS(Individuals!{{Reasoning}}, Reasoning!{{ReasoningId}}, Individuals!{{IsSchoolConcluded}}, TRUE())"},
       {"name": "CountOfAncestorsFromParenthoods", "datatype": "integer", "type": "aggregation", "nullable": false, "Description": "Ancestors the Subproperty rule concludes: a parent, whom nobody stated to be an ancestor.", "formula": "=COUNTIFS(Ancestries!{{Reasoning}}, Reasoning!{{ReasoningId}}, Ancestries!{{IsConcludedFromParenthood}}, TRUE())"},
       {"name": "CountOfAncestorsThroughOthers", "datatype": "integer", "type": "aggregation", "nullable": false, "Description": "Ancestors the Transitive rule concludes: an ancestor of an ancestor.", "formula": "=COUNTIFS(Ancestries!{{Reasoning}}, Reasoning!{{ReasoningId}}, Ancestries!{{IsConcludedThroughOthers}}, TRUE())"},
-      {"name": "CountOfConclusions", "datatype": "integer", "type": "calculated", "nullable": true, "Description": "Every fact the rules conclude that nobody stated.", "formula": "={{CountOfChildOfConclusions}} + {{CountOfParentOfConclusions}} + {{CountOfMirroredMarriages}} + {{CountOfMirroredFriendships}} + {{CountOfGrandparentConclusions}} + {{CountOfAncestorsFromParenthoods}} + {{CountOfAncestorsThroughOthers}} + {{CountOfPersonConclusions}} + {{CountOfStudentConclusions}} + {{CountOfSchoolConclusions}}"},
+      {"name": "CountOfConclusions", "datatype": "integer", "type": "calculated", "nullable": true, "Description": "Every fact the rules conclude that nobody stated.", "formula": "={{CountOfChildOfConclusions}} + {{CountOfParentOfConclusions}} + {{CountOfMirroredMarriages}} + {{CountOfMirroredFriendships}} + {{CountOfGrandparentConclusions}} + {{CountOfAncestorsFromParenthoods}} + {{CountOfAncestorsThroughOthers}} + {{CountOfPersonConclusions}} + {{CountOfStudentConclusions}} + {{CountOfSchoolConclusions}} + {{CountOfMirroredOtherFacts}}"},
       {"name": "CountOfContradictions", "datatype": "integer", "type": "aggregation", "nullable": false, "Description": "Parenthoods the Disjoint rule objects to.", "formula": "=COUNTIFS(Parenthoods!{{Reasoning}}, Reasoning!{{ReasoningId}}, Parenthoods!{{IsContradiction}}, TRUE())"},
       {"name": "CountOfPersonSchools", "datatype": "integer", "type": "aggregation", "nullable": true, "formula": "=COUNTIFS(Individuals!{{Reasoning}}, Reasoning!{{ReasoningId}}, Individuals!{{IsPersonAndSchool}}, TRUE())", "Description": "Individuals that are both a person and a school."},
       {"name": "CountOfAxiomViolations", "datatype": "integer", "type": "calculated", "nullable": true, "formula": "={{CountOfSelfParenthoods}} + {{CountOfReversedParenthoods}} + {{CountOfSelfMarriages}} + {{CountOfSelfFriendships}} + {{CountOfPersonSchools}}", "Description": "What the ontology's own axioms forbid and the rows state anyway: self links, parenthoods both ways, a person that is a school. Her explainer refuses a self link without a word; here it is counted."},
@@ -673,7 +674,15 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {"name": "Subject", "datatype": "string", "type": "raw", "nullable": false, "Description": "The subject's key in her ontology."},
       {"name": "Property", "datatype": "string", "type": "raw", "nullable": false, "Description": "The property's key in her ontology."},
       {"name": "ObjectText", "datatype": "string", "type": "raw", "nullable": false, "Description": "The object's key, or the value."},
-      {"name": "StatedSeq", "datatype": "integer", "type": "raw", "nullable": false, "Description": "When it was stated."}
+      {"name": "StatedSeq", "datatype": "integer", "type": "raw", "nullable": false, "Description": "When it was stated."},
+      {"name": "SymmetricIsOn", "datatype": "boolean", "type": "lookup", "nullable": true, "Description": "The Symmetric rule's switch.", "formula": "=INDEX(Reasoning!{{SymmetricIsOn}}, MATCH({{Reasoning}}, Reasoning!{{ReasoningId}}, 0))"},
+      {"name": "PropertyIsSymmetric", "datatype": "boolean", "type": "lookup", "nullable": true, "Description": "Whether the fact's property is symmetric.", "formula": "=INDEX(OtherProperties!{{IsSymmetric}}, MATCH({{Property}}, OtherProperties!{{OtherPropertyId}}, 0))"},
+      {"name": "PropertyIsIndividual", "datatype": "boolean", "type": "lookup", "nullable": true, "Description": "Whether the fact's property takes individuals as its values (a link) and not a text or a number.", "formula": "=INDEX(OtherProperties!{{ValueIsIndividual}}, MATCH({{Property}}, OtherProperties!{{OtherPropertyId}}, 0))"},
+      {"name": "PairKey", "datatype": "string", "type": "calculated", "nullable": true, "Description": "The fact as one text: its property, its subject and its object.", "formula": "=CONCAT({{Property}}, \"|\", {{Subject}}, \"|\", {{ObjectText}})"},
+      {"name": "ReverseKey", "datatype": "string", "type": "calculated", "nullable": true, "Description": "The same fact read from the other end.", "formula": "=CONCAT({{Property}}, \"|\", {{ObjectText}}, \"|\", {{Subject}})"},
+      {"name": "ReverseStatedCount", "datatype": "integer", "type": "aggregation", "nullable": false, "Description": "Facts stating the same link from the other end.", "formula": "=COUNTIFS(OtherFacts!{{PairKey}}, {{ReverseKey}})"},
+      {"name": "ReverseIsStated", "datatype": "boolean", "type": "calculated", "nullable": true, "Description": "The other end states it too.", "formula": "={{ReverseStatedCount}} > 0"},
+      {"name": "MirrorIsConcluded", "datatype": "boolean", "type": "calculated", "nullable": true, "Description": "The mirrored fact is a conclusion: the property is a symmetric link, the Symmetric rule is on and the other end did not state it.", "formula": "=IF(AND({{SymmetricIsOn}}, {{PropertyIsSymmetric}}, {{PropertyIsIndividual}}, NOT({{ReverseIsStated}})), TRUE())"}
     ],
     "data": []
   },
@@ -689,6 +698,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {"name": "DomainClass", "datatype": "string", "type": "raw", "nullable": true, "Description": "The class of what the property is about, if her ontology says one."},
       {"name": "RangeClass", "datatype": "string", "type": "raw", "nullable": true, "Description": "The class of the individual an object property points at, if her ontology says one."},
       {"name": "HasOneCurrentValue", "datatype": "boolean", "type": "raw", "nullable": false, "Description": "Her ontology keeps one current value of the property per individual."},
+      {"name": "IsSymmetric", "datatype": "boolean", "type": "raw", "nullable": true, "Description": "Whether the property is symmetric in her ontology: with the Symmetric rule on, a fact stated one way is concluded the other (OtherFacts MirrorIsConcluded)."},
       {"name": "SortOrder", "datatype": "integer", "type": "raw", "nullable": false, "Description": "Position among her properties."},
       {"name": "ValueIsIndividual", "datatype": "boolean", "type": "calculated", "nullable": true, "Description": "Its values are individuals of the town (an object property), not values such as a colour.", "formula": "=IF({{PropertyKind}} = \"object\", TRUE())"},
       {"name": "CountOfStatedFacts", "datatype": "integer", "type": "aggregation", "nullable": false, "Description": "Stated facts that use the property.", "formula": "=COUNTIFS(OtherFacts!{{Property}}, OtherProperties!{{OtherPropertyId}})"}
@@ -767,7 +777,8 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {"FactPatternId": "properties", "Kind": "properties", "Property": null, "ObjectClass": null, "Wording": null, "InverseWording": null, "TableName": "OtherProperties", "SubjectField": null, "ObjectField": "Label", "FlagField": "ValueIsIndividual", "InEffectField": null, "SeqField": null, "PropertyField": null, "SourceTable": null, "StartField": null, "EndField": null, "WholeField": null, "Rule": null, "CountField": null, "IsAddition": false, "SortOrder": 43},
       {"FactPatternId": "defined:isA:BigSchool", "Kind": "defined", "Property": "isA", "ObjectClass": "BigSchool", "Wording": "is a", "InverseWording": null, "TableName": "Individuals", "SubjectField": "IndividualId", "ObjectField": null, "FlagField": "IsBigSchool", "InEffectField": null, "SeqField": null, "PropertyField": null, "SourceTable": null, "StartField": null, "EndField": null, "WholeField": null, "Rule": null, "CountField": "CountOfBigSchools", "IsAddition": true, "SortOrder": 44},
       {"FactPatternId": "defined:isA:BigSchoolStudent", "Kind": "defined", "Property": "isA", "ObjectClass": "BigSchoolStudent", "Wording": "is a", "InverseWording": null, "TableName": "Individuals", "SubjectField": "IndividualId", "ObjectField": null, "FlagField": "AttendsBigSchool", "InEffectField": null, "SeqField": null, "PropertyField": null, "SourceTable": null, "StartField": null, "EndField": null, "WholeField": null, "Rule": null, "CountField": null, "IsAddition": true, "SortOrder": 45},
-      {"FactPatternId": "setting:BigSchoolMoreThan", "Kind": "setting", "Property": "BigSchoolMoreThan", "ObjectClass": null, "Wording": "A big school has more students than", "InverseWording": null, "TableName": "Reasoning", "SubjectField": null, "ObjectField": "BigSchoolMoreThan", "FlagField": null, "InEffectField": null, "SeqField": null, "PropertyField": null, "SourceTable": null, "StartField": null, "EndField": null, "WholeField": null, "Rule": null, "CountField": null, "IsAddition": true, "SortOrder": 46}
+      {"FactPatternId": "setting:BigSchoolMoreThan", "Kind": "setting", "Property": "BigSchoolMoreThan", "ObjectClass": null, "Wording": "A big school has more students than", "InverseWording": null, "TableName": "Reasoning", "SubjectField": null, "ObjectField": "BigSchoolMoreThan", "FlagField": null, "InEffectField": null, "SeqField": null, "PropertyField": null, "SourceTable": null, "StartField": null, "EndField": null, "WholeField": null, "Rule": null, "CountField": null, "IsAddition": true, "SortOrder": 46},
+      {"FactPatternId": "concluded:other:symmetric", "Kind": "conclusion", "Property": null, "ObjectClass": null, "Wording": "other symmetric links", "InverseWording": null, "TableName": "OtherFacts", "SubjectField": "ObjectText", "ObjectField": "Subject", "FlagField": "MirrorIsConcluded", "InEffectField": null, "SeqField": null, "PropertyField": "Property", "SourceTable": null, "StartField": null, "EndField": null, "WholeField": null, "Rule": "symmetric", "CountField": "CountOfMirroredOtherFacts", "IsAddition": false, "SortOrder": 47}
     ]
   },
   "PageTexts": {
@@ -870,6 +881,13 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {"PageTextId": "add-fact-title", "Text": "State a fact"},
       {"PageTextId": "add-fact-who", "Text": "Who"},
       {"PageTextId": "add-fact-whom", "Text": "Whom"},
+      {"PageTextId": "add-property-title", "Text": "Add a property", "Name": "add-property-title"},
+      {"PageTextId": "add-property-name", "Text": "name it, like favorite color", "Name": "add-property-name"},
+      {"PageTextId": "add-property-text", "Text": "text", "Name": "add-property-text"},
+      {"PageTextId": "add-property-number", "Text": "number", "Name": "add-property-number"},
+      {"PageTextId": "add-property-person", "Text": "another person or place", "Name": "add-property-person"},
+      {"PageTextId": "add-property-button", "Text": "Add property", "Name": "add-property-button"},
+      {"PageTextId": "add-property-done", "Text": "{name} is a property of the town now: every card can state it", "Name": "add-property-done"},
       {"PageTextId": "add-fact-value", "Text": "What value"},
       {"PageTextId": "group-Parenthoods", "Text": "Family"},
       {"PageTextId": "group-Grandparenthoods", "Text": "Family"},
@@ -1597,6 +1615,31 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         ],
         "structure": null
       },
+      "Reasoning.CountOfMirroredOtherFacts": {
+        "table": "Reasoning",
+        "field": "CountOfMirroredOtherFacts",
+        "kind": "rollup",
+        "rule": "A reasoning's count of mirrored other facts is the number of the reasoning's other facts that are mirror is concluded.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "OtherFacts",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          },
+          {
+            "table": "OtherFacts",
+            "field": "MirrorIsConcluded",
+            "label": "mirror is concluded"
+          }
+        ],
+        "structure": null
+      },
       "Reasoning.CountOfGrandparentConclusions": {
         "table": "Reasoning",
         "field": "CountOfGrandparentConclusions",
@@ -1751,7 +1794,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Reasoning",
         "field": "CountOfConclusions",
         "kind": "formula",
-        "rule": "A reasoning's count of conclusions is computed as the count of child of conclusions plus the count of parent of conclusions plus the count of mirrored marriages plus the count of mirrored friendships plus the count of grandparent conclusions plus the count of ancestors from parenthoods plus the count of ancestors through others plus the count of person conclusions plus the count of student conclusions plus the count of school conclusions.",
+        "rule": "A reasoning's count of conclusions is computed as the count of child of conclusions plus the count of parent of conclusions plus the count of mirrored marriages plus the count of mirrored friendships plus the count of grandparent conclusions plus the count of ancestors from parenthoods plus the count of ancestors through others plus the count of person conclusions plus the count of student conclusions plus the count of school conclusions plus the count of mirrored other facts.",
         "mechanical": false,
         "refs": [
           {
@@ -1803,6 +1846,11 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
             "table": "Reasoning",
             "field": "CountOfSchoolConclusions",
             "label": "count of school conclusions"
+          },
+          {
+            "table": "Reasoning",
+            "field": "CountOfMirroredOtherFacts",
+            "label": "count of mirrored other facts"
           }
         ],
         "structure": null
@@ -6756,6 +6804,223 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         ],
         "structure": null
       },
+      "OtherFacts.SymmetricIsOn": {
+        "table": "OtherFacts",
+        "field": "SymmetricIsOn",
+        "kind": "lookup",
+        "rule": "An other fact's symmetric is on when the linked reasoning is on.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Reasoning",
+            "field": "SymmetricIsOn",
+            "label": "symmetric is on"
+          },
+          {
+            "table": "OtherFacts",
+            "field": "Reasoning",
+            "label": "reasoning"
+          },
+          {
+            "table": "Reasoning",
+            "field": "ReasoningId",
+            "label": "reasoning ID"
+          }
+        ],
+        "structure": null
+      },
+      "OtherFacts.PropertyIsSymmetric": {
+        "table": "OtherFacts",
+        "field": "PropertyIsSymmetric",
+        "kind": "lookup",
+        "rule": "An other fact's property is symmetric when the linked property is symmetric.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "OtherProperties",
+            "field": "IsSymmetric",
+            "label": "is symmetric"
+          },
+          {
+            "table": "OtherFacts",
+            "field": "Property",
+            "label": "property"
+          },
+          {
+            "table": "OtherProperties",
+            "field": "OtherPropertyId",
+            "label": "other property ID"
+          }
+        ],
+        "structure": null
+      },
+      "OtherFacts.PropertyIsIndividual": {
+        "table": "OtherFacts",
+        "field": "PropertyIsIndividual",
+        "kind": "lookup",
+        "rule": "An other fact's property is individual is true when the other fact's property is an individual.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "OtherProperties",
+            "field": "ValueIsIndividual",
+            "label": "value is individual"
+          },
+          {
+            "table": "OtherFacts",
+            "field": "Property",
+            "label": "property"
+          },
+          {
+            "table": "OtherProperties",
+            "field": "OtherPropertyId",
+            "label": "other property ID"
+          }
+        ],
+        "structure": null
+      },
+      "OtherFacts.PairKey": {
+        "table": "OtherFacts",
+        "field": "PairKey",
+        "kind": "formula",
+        "rule": "An other fact's pair key is computed as the property, followed by “|”, followed by the subject, followed by “|”, followed by the object text.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "OtherFacts",
+            "field": "Property",
+            "label": "property"
+          },
+          {
+            "table": "OtherFacts",
+            "field": "Subject",
+            "label": "subject"
+          },
+          {
+            "table": "OtherFacts",
+            "field": "ObjectText",
+            "label": "object text"
+          }
+        ],
+        "structure": null
+      },
+      "OtherFacts.ReverseKey": {
+        "table": "OtherFacts",
+        "field": "ReverseKey",
+        "kind": "formula",
+        "rule": "An other fact's reverse key is computed as the property, followed by “|”, followed by the object text, followed by “|”, followed by the subject.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "OtherFacts",
+            "field": "Property",
+            "label": "property"
+          },
+          {
+            "table": "OtherFacts",
+            "field": "ObjectText",
+            "label": "object text"
+          },
+          {
+            "table": "OtherFacts",
+            "field": "Subject",
+            "label": "subject"
+          }
+        ],
+        "structure": null
+      },
+      "OtherFacts.ReverseStatedCount": {
+        "table": "OtherFacts",
+        "field": "ReverseStatedCount",
+        "kind": "rollup",
+        "rule": "An other fact's reverse stated count is the number of other facts related to the other fact.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "OtherFacts",
+            "field": "PairKey",
+            "label": "pair key"
+          },
+          {
+            "table": "OtherFacts",
+            "field": "ReverseKey",
+            "label": "reverse key"
+          }
+        ],
+        "structure": null
+      },
+      "OtherFacts.ReverseIsStated": {
+        "table": "OtherFacts",
+        "field": "ReverseIsStated",
+        "kind": "formula",
+        "rule": "An other fact is flagged reverse is stated if the reverse stated count is greater than 0.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "OtherFacts",
+            "field": "ReverseStatedCount",
+            "label": "reverse stated count"
+          }
+        ],
+        "structure": null
+      },
+      "OtherFacts.MirrorIsConcluded": {
+        "table": "OtherFacts",
+        "field": "MirrorIsConcluded",
+        "kind": "formula",
+        "rule": "An other fact is flagged mirror is concluded if all of the following hold: the symmetric is on flag is set; the property is symmetric flag is set; the property is individual flag is set; and the reverse is stated flag is not set.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "OtherFacts",
+            "field": "SymmetricIsOn",
+            "label": "symmetric is on"
+          },
+          {
+            "table": "OtherFacts",
+            "field": "PropertyIsSymmetric",
+            "label": "property is symmetric"
+          },
+          {
+            "table": "OtherFacts",
+            "field": "PropertyIsIndividual",
+            "label": "property is individual"
+          },
+          {
+            "table": "OtherFacts",
+            "field": "ReverseIsStated",
+            "label": "reverse is stated"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "An other fact is flagged mirror is concluded if all of the following:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "the symmetric is on flag is set"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "the property is symmetric flag is set"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "the property is individual flag is set"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "the reverse is stated flag is not set"
+                }
+              ]
+            }
+          ]
+        }
+      },
       "OtherProperties.Name": {
         "table": "OtherProperties",
         "field": "Name",
@@ -6952,4 +7217,4 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "WorldCases": "world case"
     }
   }
-}, stamp: "10de48768fab5f77" };
+}, stamp: "4ab3d4622fdf714e" };

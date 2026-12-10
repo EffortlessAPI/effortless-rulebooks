@@ -55,6 +55,7 @@
         "CountOfParentOfConclusions": "https://example.org/south-park-ontology-in-sdlaf#countOfParentOfConclusions",
         "CountOfMirroredMarriages": "https://example.org/south-park-ontology-in-sdlaf#countOfMirroredMarriages",
         "CountOfMirroredFriendships": "https://example.org/south-park-ontology-in-sdlaf#countOfMirroredFriendships",
+        "CountOfMirroredOtherFacts": "https://example.org/south-park-ontology-in-sdlaf#countOfMirroredOtherFacts",
         "CountOfGrandparentConclusions": "https://example.org/south-park-ontology-in-sdlaf#countOfGrandparentConclusions",
         "CountOfPersonConclusions": "https://example.org/south-park-ontology-in-sdlaf#countOfPersonConclusions",
         "CountOfStudentConclusions": "https://example.org/south-park-ontology-in-sdlaf#countOfStudentConclusions",
@@ -370,7 +371,15 @@
         "Subject": "https://example.org/south-park-ontology-in-sdlaf#subject",
         "Property": "https://example.org/south-park-ontology-in-sdlaf#property",
         "ObjectText": "https://example.org/south-park-ontology-in-sdlaf#objectText",
-        "StatedSeq": "https://example.org/south-park-ontology-in-sdlaf#statedSeq"
+        "StatedSeq": "https://example.org/south-park-ontology-in-sdlaf#statedSeq",
+        "SymmetricIsOn": "https://example.org/south-park-ontology-in-sdlaf#symmetricIsOn",
+        "PropertyIsSymmetric": "https://example.org/south-park-ontology-in-sdlaf#propertyIsSymmetric",
+        "PropertyIsIndividual": "https://example.org/south-park-ontology-in-sdlaf#propertyIsIndividual",
+        "PairKey": "https://example.org/south-park-ontology-in-sdlaf#pairKey",
+        "ReverseKey": "https://example.org/south-park-ontology-in-sdlaf#reverseKey",
+        "ReverseStatedCount": "https://example.org/south-park-ontology-in-sdlaf#reverseStatedCount",
+        "ReverseIsStated": "https://example.org/south-park-ontology-in-sdlaf#reverseIsStated",
+        "MirrorIsConcluded": "https://example.org/south-park-ontology-in-sdlaf#mirrorIsConcluded"
       }
     },
     "OtherProperties": {
@@ -386,6 +395,7 @@
         "DomainClass": "https://example.org/south-park-ontology-in-sdlaf#domainClass",
         "RangeClass": "https://example.org/south-park-ontology-in-sdlaf#rangeClass",
         "HasOneCurrentValue": "https://example.org/south-park-ontology-in-sdlaf#hasOneCurrentValue",
+        "IsSymmetric": "https://example.org/south-park-ontology-in-sdlaf#isSymmetric",
         "SortOrder": "https://example.org/south-park-ontology-in-sdlaf#sortOrder",
         "ValueIsIndividual": "https://example.org/south-park-ontology-in-sdlaf#valueIsIndividual",
         "CountOfStatedFacts": "https://example.org/south-park-ontology-in-sdlaf#countOfStatedFacts"
@@ -522,9 +532,9 @@
   },
   "junctions": {},
   "conclusionsFromAbsence": {
-    "derivedFields": 200,
-    "fromAbsence": 127,
-    "neverFromAbsence": 73,
+    "derivedFields": 209,
+    "fromAbsence": 131,
+    "neverFromAbsence": 78,
     "tablesCountedWithoutBeingDeclaredComplete": [
       "Ancestries",
       "AncestryPaths",
@@ -1345,6 +1355,34 @@
         "inherits": []
       },
       {
+        "table": "OtherFacts",
+        "field": "MirrorIsConcluded",
+        "restsOn": [],
+        "inherits": [
+          "OtherFacts.ReverseIsStated"
+        ]
+      },
+      {
+        "table": "OtherFacts",
+        "field": "ReverseIsStated",
+        "restsOn": [],
+        "inherits": [
+          "OtherFacts.ReverseStatedCount"
+        ]
+      },
+      {
+        "table": "OtherFacts",
+        "field": "ReverseStatedCount",
+        "restsOn": [
+          {
+            "kind": "rollup",
+            "over": "OtherFacts",
+            "declaredComplete": false
+          }
+        ],
+        "inherits": []
+      },
+      {
         "table": "OtherProperties",
         "field": "CountOfStatedFacts",
         "restsOn": [
@@ -1494,6 +1532,7 @@
           "Reasoning.CountOfGrandparentConclusions",
           "Reasoning.CountOfMirroredFriendships",
           "Reasoning.CountOfMirroredMarriages",
+          "Reasoning.CountOfMirroredOtherFacts",
           "Reasoning.CountOfParentOfConclusions",
           "Reasoning.CountOfPersonConclusions",
           "Reasoning.CountOfSchoolConclusions",
@@ -1582,6 +1621,20 @@
         ],
         "inherits": [
           "Marriages.MirrorIsConcluded"
+        ]
+      },
+      {
+        "table": "Reasoning",
+        "field": "CountOfMirroredOtherFacts",
+        "restsOn": [
+          {
+            "kind": "rollup",
+            "over": "OtherFacts",
+            "declaredComplete": false
+          }
+        ],
+        "inherits": [
+          "OtherFacts.MirrorIsConcluded"
         ]
       },
       {
