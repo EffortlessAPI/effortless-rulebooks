@@ -168,7 +168,7 @@ test('OWL and SHACL: the Turtle is edited on the page and Apply the text takes i
   const message = inFrame('stop-editor', `d.getElementById('message').textContent`);
   try {
     await page.until(inFrame('stop-editor', `d.getElementById('owl-text').value.includes('owl:Ontology') && !!d.querySelector('.code-sheet .j-key')`), 'the Turtle, coloured by what each piece is');
-    assert.ok(await page.run(inFrame('stop-editor', `(() => { const sheet = d.querySelector('.code-sheet'); return sheet.textContent === d.getElementById('owl-text').value && !!sheet.querySelector('.j-str') && !!sheet.querySelector('.c-iri') && getComputedStyle(d.getElementById('owl-text')).color === 'rgba(0, 0, 0, 0)'; })()`)), 'the sheet under the box says what the box says');
+    assert.ok(await page.run(inFrame('stop-editor', `(() => { const sheet = d.querySelector('.code-sheet'); return sheet.textContent === d.getElementById('owl-text').value + '\\n' && !!sheet.querySelector('.j-str') && !!sheet.querySelector('.c-iri') && getComputedStyle(d.getElementById('owl-text')).color === 'rgba(0, 0, 0, 0)'; })()`)), 'the sheet under the box says what the box says');
     // Whoever the town's graph picks: the line of the text that is about them.
     await page.run(`document.getElementById('stop-editor').contentWindow.postMessage({ type: 'erb-select', id: 'Stan', label: 'Stan' }, location.origin) || true`);
     await page.until(inFrame('stop-editor', `/^\\S*:Stan a /.test(d.querySelector('.code-sheet .ln.found')?.textContent || '')`), 'the line that is about Stan is marked');
@@ -234,6 +234,9 @@ test('the graph beside a stop: from blank, an arrow drawn from a ring states a l
   const app = await startApp({ engine: 'typescript', port: PORT, env: env() });
   await app.api('POST', '/api/scenarios/blank/run');
   const page = await openPage(`${BASE}/v2/?stop=graph`);
+  // The Graph stop opens on her page alone; this test is about the town's graph beside it, so both sides are asked for.
+  await page.until(`document.body.dataset.stop === 'graph'`, 'the Graph stop');
+  await page.run(`localStorage.setItem('southpark.stops.split.graph', JSON.stringify({ left: null, max: '' })); location.reload(); true`);
   const town = (expression) => inFrame('stop-town', expression);
   const centre = (id) => town(`(() => { const b = d.querySelector('#graph [data-node="${id}"] circle.shape').getBoundingClientRect(); return [b.x + b.width / 2, b.y + b.height / 2]; })()`);
   const fire = (type, at, target) => town(`(() => { const [x, y] = ${JSON.stringify(at)}; d.querySelector('${target}').dispatchEvent(new PointerEvent('${type}', { bubbles: true, clientX: x, clientY: y, pointerId: 1, button: 0 })); return true; })()`);
