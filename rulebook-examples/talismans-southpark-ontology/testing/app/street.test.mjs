@@ -226,6 +226,27 @@ test('children at school are dragged from one school to another: the town change
   } finally { await page.close(); app.stop(); }
 });
 
+test('a school nobody attends is the empty building, shuttered on the street, and whoever is dropped on it attends it', async () => {
+  const app = await startApp({ engine: 'typescript', port: 43273 });
+  const page = await openPage('http://127.0.0.1:43273/sdlaf-model/street/');
+  const NORTH = 'NorthParkElementary';
+  const centre = (selector) => page.run(`(() => { const r = document.querySelector(${JSON.stringify(selector)}).getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 2]; })()`);
+  try {
+    await page.size(1500, 800);
+    await app.api('POST', '/api/scenarios/all/run', {});
+    await app.api('POST', '/api/rules/domain/switch', { on: true });
+    await app.api('POST', '/api/sdlaf/edit', { edits: [{ op: 'insert', table: 'Individuals', values: { IndividualId: NORTH, Label: 'North Park Elementary', Reasoning: 'south-park', SortOrder: 9, IsAssertedSchool: true } }] });
+    await page.until(`document.querySelector('.school.empty[data-school="${NORTH}"]')`, 'the empty building is drawn shuttered');
+    await page.run(`street.setTime(0.05)`);
+    await new Promise((r) => setTimeout(r, 900));
+    const [mx, my] = await centre('.person[data-person="Marvin"] .ring');
+    const [nx, ny] = await centre(`.school[data-school="${NORTH}"] > rect`);
+    await page.drag(mx, my, nx, ny);
+    await page.until(`street.plan().attends.Marvin === '${NORTH}'`, 'Marvin attends it');
+    await page.until(`!document.querySelector('.school.empty[data-school="${NORTH}"]')`, 'and it is no longer empty');
+  } finally { await page.close(); app.stop(); }
+});
+
 test('one of the parents walks with the children who do not ride a bus: there, home, to school again at the bell and home with them', async () => {
   const app = await startApp({ engine: 'typescript', port: 43269 });
   const page = await openPage('http://127.0.0.1:43269/sdlaf-model/street/');

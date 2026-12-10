@@ -438,7 +438,7 @@ previous app. And, the same day: "the new app should be at a different route. Li
 - **Empty building (2026-12-10)**: a defined class of the town model (`Individuals.IsEmptyBuilding`: a school nobody attends; `FactPatterns` row
   `defined:isA:EmptyBuilding`, words `class-name-EmptyBuilding`), shown beside School on a card like Big school, never stated, and the same on all
   three engines (`testing/app/empty-building.test.mjs`). It is the town's alone: her ontology has no closed-world "nobody attends", and the town's
-  `ERBFields` has no row for it (OWL cannot conclude absence), so the town's OWL does not carry it.
+  `ERBFields` has no row for it (OWL cannot conclude absence), so the town's OWL does not carry it. On the street (`plan.schools[].empty`) it is a shuttered school that takes a drop like any other; a place nothing says is a school (no class stated or concluded) is drawn as a person, so it must be stated a School first.
 - **Street structures (2026-12-10)**: every individual that is not a person is a structure (`plan.structures`: `kind` `school` for a place known
   to be a school, `building` for a place somebody attends that nothing says is a school yet; the street draws a plain building for the
   latter and used to draw nothing). A kind is one entry of `STRUCTURES` in `street.js` and a `kind` in `plan.js`; a school has a

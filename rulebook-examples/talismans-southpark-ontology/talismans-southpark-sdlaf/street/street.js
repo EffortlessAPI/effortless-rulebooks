@@ -176,7 +176,9 @@
   const STRUCTURES = {
     school(s) {
       // A big school is bigger: two floors, wider (layout), a taller flagpole; the neon sign hangs in the middle of the front.
-      const g = mk('g', { class: `school${s.big ? ' big' : ''}`, 'data-school': s.id }, layers.places), top = s.big ? 122 : 168, roof = top - 8;
+      // A school nobody attends is the town's "Empty building" (Individuals.IsEmptyBuilding): shuttered, and it takes whoever is dropped on it.
+      const g = mk('g', { class: `school${s.big ? ' big' : ''}${s.empty ? ' empty' : ''}`, 'data-school': s.id }, layers.places), top = s.big ? 122 : 168, roof = top - 8;
+      if (s.empty) mk('title', {}, g).textContent = `${s.label}: an empty building, nobody attends yet. Drop somebody here and they will.`;
       mk('rect', { x: s.x, y: top, width: s.w, height: 252 - top, fill: '#b4573d', stroke: '#1c2a3a', 'stroke-width': 2 }, g);
       mk('rect', { x: s.x - 6, y: roof, width: s.w + 12, height: 12, fill: '#6b3a2b', stroke: '#1c2a3a', 'stroke-width': 2 }, g);
       mk('rect', { x: s.cx - (s.big ? 16 : 12), y: DOOR_Y - (s.big ? 44 : 36), width: s.big ? 32 : 24, height: s.big ? 44 : 36, fill: '#7a4a2b', stroke: '#1c2a3a', 'stroke-width': 1.5 }, g);
