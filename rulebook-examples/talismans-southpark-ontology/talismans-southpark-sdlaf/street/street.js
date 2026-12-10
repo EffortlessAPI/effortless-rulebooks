@@ -23,7 +23,7 @@
 
   // ---------------------------------------------------------------------------------------------- the street
   // People stand with their feet on the lawn's edge and the sidewalk: a head is 17 above the body's 45 below the middle of it.
-  const H = 368, WALK_Y = 256, CURB_Y = 258, LANE_Y = 330, LAWN_Y = 252, DOOR_Y = 250, PARK_Y = 276, INSIDE_Y = 212;
+  const H = 368, WALK_Y = 256, CURB_Y = 258, LANE_Y = 330, LAWN_Y = 252, DOOR_Y = 250, PARK_Y = 276, HOUSE_TOP = 154, FLOOR_Y = 204, UP_Y = 184, DOWN_Y = 232, INSIDE = 0.58;
   const PALETTE = ['#f2b8a2', '#a9d3ff', '#c9e4a3', '#f7e08a', '#d9b8f0', '#9fe0d6'];
   let plan = null, L = null, playing = true, fast = false, speed = 4, u = 0.05, day = 1, last = 0;
   const people = new Map();          // id -> { g, cur: {x, y}, lit }
@@ -75,6 +75,18 @@
     const schools = structures.filter((st) => st.kind === 'school'), buildings = structures.filter((st) => st.kind !== 'school');
     schools.forEach((s) => { s.spots = Object.fromEntries(s.students.map((m, j) => [m, { x: s.cx + (j - (s.students.length - 1) / 2) * Math.min(34, (s.w - 50) / Math.max(1, s.students.length)), y: LAWN_Y }])); });
     L = { W: Math.max(960, x), houses, schools, buildings, home: new Map(), school: new Map(), paths: new Map(), buses: new Map() };
+    // Where each lives inside a house (up to four): children upstairs, parents downstairs, in the corners; anybody over that shares a corner.
+    for (const h of houses) {
+      const kids = [...h.members, ...h.guests].filter((m) => (plan.parents[m] || []).some((p) => h.members.includes(p) || h.guests.includes(p)) || h.guests.includes(m));
+      const adults = [...h.members, ...h.guests].filter((m) => !kids.includes(m));
+      const corner = (right, up) => ({ x: right ? h.x + h.w - 28 : h.x + 28, y: up ? UP_Y : DOWN_Y });
+      const slots = { down: [corner(false, false), corner(true, false), corner(true, true), corner(false, true)], up: [corner(false, true), corner(true, true), corner(true, false), corner(false, false)] };
+      h.nests = {};
+      const taken = [];
+      const give = (m, order) => { const i = order.findIndex((c) => !taken.includes(c)); const c = order[i === -1 ? taken.length % 4 : i]; taken.push(c); h.nests[m] = c; };
+      for (const m of adults) give(m, slots.down);
+      for (const m of kids) give(m, slots.up);
+    }
     houses.forEach((h) => h.members.forEach((m) => L.home.set(m, h)));
     for (const [child, idx] of Object.entries(plan.shared)) L.home.set(child, houses[idx[Math.floor(Math.random() * idx.length)]]);
     schools.forEach((s) => s.students.forEach((m) => L.school.set(m, s)));
@@ -269,11 +281,13 @@
     drawTrees();
     for (const h of L.houses) {
       const g = mk('g', { class: 'house', 'data-house': h.i }, layers.places);
-      mk('rect', { x: h.x + 6, y: 252 - 74, width: h.w - 12, height: 74, fill: PALETTE[h.i % PALETTE.length], stroke: '#1c2a3a', 'stroke-width': 2 }, g);
-      mk('polygon', { points: `${h.x - 6},180 ${h.cx},136 ${h.x + h.w + 6},180`, fill: '#8a4b3a', stroke: '#1c2a3a', 'stroke-width': 2 }, g);
-      mk('polygon', { points: `${h.cx - 30},158 ${h.cx},136 ${h.cx + 30},158`, fill: '#fff' }, g);
+      // Two floors, for up to four people: the children upstairs, the parents downstairs, in the corners (see `nests`).
+      mk('rect', { x: h.x + 6, y: HOUSE_TOP, width: h.w - 12, height: 252 - HOUSE_TOP, fill: PALETTE[h.i % PALETTE.length], stroke: '#1c2a3a', 'stroke-width': 2 }, g);
+      mk('line', { x1: h.x + 6, x2: h.x + h.w - 6, y1: FLOOR_Y, y2: FLOOR_Y, stroke: '#1c2a3a', 'stroke-width': 1, 'stroke-opacity': 0.35 }, g);
+      mk('polygon', { points: `${h.x - 6},${HOUSE_TOP + 2} ${h.cx},${HOUSE_TOP - 44} ${h.x + h.w + 6},${HOUSE_TOP + 2}`, fill: '#8a4b3a', stroke: '#1c2a3a', 'stroke-width': 2 }, g);
+      mk('polygon', { points: `${h.cx - 30},${HOUSE_TOP - 22} ${h.cx},${HOUSE_TOP - 44} ${h.cx + 30},${HOUSE_TOP - 22}`, fill: '#fff' }, g);
       mk('rect', { x: h.cx - 9, y: DOOR_Y - 30, width: 18, height: 30, fill: '#7a4a2b', stroke: '#1c2a3a', 'stroke-width': 1.5 }, g);
-      h.windows = [h.x + 18, h.x + h.w - 40].map((wx) => mk('rect', { class: 'window', x: wx, y: 196, width: 22, height: 18 }, g));
+      h.windows = [h.x + 14, h.x + h.w - 36].map((wx) => mk('rect', { class: 'window', x: wx, y: HOUSE_TOP + 14, width: 22, height: 20 }, g));
     }
     for (const st of [...L.schools, ...L.buildings]) STRUCTURES[st.kind](st);
     buses = [...L.buses.values()].map((b) => {
@@ -313,6 +327,8 @@
         const initial = mk('text', { class: 'initial', y: 5 }, body); initial.textContent = String(q.label).slice(0, 1);
         if (q.image) { const img = mk('image', { href: q.image, x: -16, y: -16, width: 32, height: 32, preserveAspectRatio: 'xMidYMin slice', 'clip-path': 'url(#face)' }, body); img.setAttribute('referrerpolicy', 'no-referrer'); }
         const name = mk('text', { class: 'name', y: 52 }, g); name.textContent = q.label;
+        // Inside the house, where they are small, the name is bigger in proportion and white, so it stands out against the wall.
+        const inside = mk('text', { class: 'name-in', y: 35 }, g); inside.textContent = q.label;
         mk('title', {}, g);
         // The pencil, as on the town's graph: pointed at (or pressed), that person's card opens beside them there. It is only offered
         // where there is a graph to open it on (this page in a stop).
@@ -489,7 +505,7 @@
       // At home they live in the house, small: a little version of themselves behind the wall. To go out they come to the front door and
       // come out of it, growing a body as they do; to go home they walk to the door and shrink back in. (Where they are, `where`, is the
       // street's; this is how they are drawn getting there.)
-      const house = L.home.get(id), nest = { x: house.spots[id].x, y: INSIDE_Y }, door = { x: house.cx, y: DOOR_Y - 2 };
+      const house = L.home.get(id), nest = house.nests[id], door = { x: house.cx, y: DOOR_Y - 2 };
       if (!p.cur) { p.cur = t.mode === 'home' ? { ...nest } : { x: t.x, y: t.y }; p.inside = t.mode === 'home'; }
       const near = (a, b) => Math.hypot(a.x - b.x, a.y - b.y) < 7;
       let goal = t;
@@ -498,12 +514,13 @@
       if (drag?.id === id) p.cur = { x: drag.pos.x, y: drag.pos.y - 6 };            // carried by the pointer
       else if (!p.hold) { p.cur.x += (goal.x - p.cur.x) * alpha; p.cur.y += (goal.y - p.cur.y) * alpha; }
       // How big they are comes from how far out of the house they are: small inside, full size on the lawn.
-      const grown = drag?.id === id ? 1 : Math.max(0, Math.min(1, (p.cur.y - INSIDE_Y) / (LAWN_Y - INSIDE_Y))), size = 0.34 + 0.66 * grown;
+      const grown = drag?.id === id ? 1 : Math.max(0, Math.min(1, (p.cur.y - nest.y) / (LAWN_Y - nest.y))), size = INSIDE + (1 - INSIDE) * grown;
       p.parts.torso.setAttribute('opacity', String(Math.max(0, Math.min(1, (grown - 0.45) / 0.4))));
       p.g.classList.toggle('tiny', grown < 0.6);
       const bob = t.mode === 'walk' ? Math.sin(performance.now() / 70 + id.length) * 2 : 0;
       p.g.setAttribute('transform', `translate(${p.cur.x.toFixed(1)} ${(p.cur.y + bob).toFixed(1)}) scale(${drag?.id === id ? 1.15 : size * t.s})`);
       p.g.querySelector('.name').style.display = t.mode === 'ride' || grown < 0.85 ? 'none' : '';
+      p.g.querySelector('.name-in').style.display = t.mode === 'ride' || grown >= 0.85 ? 'none' : '';
       p.g.dataset.mode = t.mode;
       // Walking: legs and arms swing, the other way round from each other; standing or riding, they hang still.
       const swing = t.mode === 'walk' ? Math.sin(performance.now() / 95 + id.length * 1.7) * 28 : 0;

@@ -64,4 +64,4 @@ h2 { margin: 0 0 6px; font-size: 0.95rem; }
   .notes li.lit { background: #2a2a55; }
 }
 
-.person.tiny .pencil { display: none; }
+.person .name-in { font: 700 15px Figtree, system-ui, sans-serif; fill: #fff; stroke: #1c2a3a; stroke-width: 4px; paint-order: stroke; text-anchor: middle; stroke-linejoin: round; }

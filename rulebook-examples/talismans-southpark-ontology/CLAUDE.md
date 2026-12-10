@@ -443,7 +443,8 @@ previous app. And, the same day: "the new app should be at a different route. Li
   own colour, arms and legs that swing while they walk). At home they are a small version of themselves behind the wall of their house; to go out
   they come to the front door and out of it, growing and growing a body (their size and the body's opacity follow how far out of the house they are:
   `INSIDE_Y`..`LAWN_Y`), and to go home they walk to the door and shrink back in (`render`). `where()` still answers where somebody stands (the
-  lawn); the drawing alone does the door. Feet are on the lawn and sidewalk (`LAWN_Y`, `WALK_Y`, `CURB_Y` are the head's height).
+  lawn); the drawing alone does the door. A house has two floors for up to four people (`nests` in `layout`): the children (and the guests, children
+  of parents who live apart) upstairs, the adults downstairs, in the corners; they are 0.58 of full size (`INSIDE`) and labelled in white (`.name-in`). Feet are on the lawn and sidewalk (`LAWN_Y`, `WALK_Y`, `CURB_Y` are the head's height).
 - **Street structures (2026-12-10)**: every individual that is not a person is a structure (`plan.structures`: `kind` `school` for a place known
   to be a school, `building` for a place somebody attends that nothing says is a school yet; the street draws a plain building for the
   latter and used to draw nothing). A kind is one entry of `STRUCTURES` in `street.js` and a `kind` in `plan.js`; a school has a
