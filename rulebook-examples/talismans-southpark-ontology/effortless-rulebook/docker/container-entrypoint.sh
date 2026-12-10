@@ -331,7 +331,12 @@ fi
 #            writes into the Explainer DAG's own folder, right after that step.
 #            Added only where no step of that name exists; one that is there,
 #            enabled or not, is the project's own and is left alone.
-PIPELINE_DEFAULTS_VERSION=11
+# Version 12: the Explainer DAG step bakes English only again (-p languages=en;
+#            owner, 2026-12-10). Every language made embedded-graph.js 11 MB for one
+#            project (10 MB of it fifteen languages nobody read), and every app
+#            loads that file on every visit. Only the untouched v7 default
+#            (languages=all) is rewritten; a project's own list survives.
+PIPELINE_DEFAULTS_VERSION=12
 if ! node - "$EFFORTLESS_ROOT_TARGET/effortless.json" "$PIPELINE_DEFAULTS_VERSION" <<'NODE'
 const fs = require('fs');
 const file = process.argv[2];
@@ -512,6 +517,16 @@ if (currentVersion < targetVersion) {
     console.log('[entrypoint] added the TypeScript build step: the explainer\'s witness is computed by it');
   }
 
+  if (currentVersion < 12) {
+    const explainer = byName.get('rulebooktoexplainerdag');
+    const command = String((explainer && explainer.CommandLine) || '');
+    if (command.startsWith('rulebook-to-explainer-dag ') && /(^|\s)-p\s+languages=all(\s|$)/.test(command)) {
+      explainer.CommandLine = command.replace(/((^|\s)-p\s+languages=)all(\s|$)/, '$1en$3');
+      console.log('[entrypoint] the Explainer DAG step bakes English only: every app loads that file on every visit');
+    } else {
+      console.log('[entrypoint] preserved customized Explainer DAG command while advancing defaults to v12');
+    }
+  }
 
   if (marker) marker.Value = String(targetVersion);
   else settings.push({ Name: 'editor-pipeline-defaults-version', Value: String(targetVersion) });
