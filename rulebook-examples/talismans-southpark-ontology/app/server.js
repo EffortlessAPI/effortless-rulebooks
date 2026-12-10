@@ -177,7 +177,7 @@ app.post('/api/conformance', route(() => engines.compare()));
 // The line of stops, where the app opens: the rulebook's Stops rows in their order (/v2/ draws one; the
 // header of a stop draws the line). A rulebook with no stops says so.
 app.get('/api/stops', route(async (req) => {
-  const stops = (await engineOf(req).read('Stops', ['StopId', 'Number', 'Name', 'Label', 'ChipLabel', 'Shows', 'Adds', 'EditorPath', 'Form', 'FileKind'])).sort((a, b) => a.Number - b.Number);
+  const stops = (await engineOf(req).read('Stops', ['StopId', 'Number', 'Name', 'Label', 'ChipLabel', 'Shows', 'Adds', 'EditorPath', 'Form', 'FileKind', 'OpensAlone'])).sort((a, b) => a.Number - b.Number);
   if (!stops.length) throw new Error('The rulebook has no Stops rows: there is no line of stops to show');
   return { stops };
 }));

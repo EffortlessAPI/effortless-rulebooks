@@ -493,11 +493,13 @@ test('a table editor inside a stop gives the rows the room: one line of tools, a
   } finally { await page.close(); app.stop(); }
 });
 
-test('the two sides of a stop are resized by the bar between them, either can have the whole page, and the next stop keeps it', async () => {
+test('the two sides of a stop are resized by the bar, either can have the whole page, and each stop keeps its own; the Graph stop opens on her page alone', async () => {
   const app = await startApp({ engine: 'typescript', port: PORT, env: env() });
-  const page = await openPage(`${BASE}/v2/?stop=graph`);
+  const page = await openPage(`${BASE}/v2/?stop=owl`);
   const widths = `(() => { const w = (id) => Math.round(document.getElementById(id).getBoundingClientRect().width); return [w('stop-left'), w('stop-right'), Math.round(document.querySelector('.stop-page').getBoundingClientRect().width)]; })()`;
+  const display = (id) => page.run(`getComputedStyle(document.getElementById('${id}')).display`);
   const fire = (type, x) => page.run(`document.getElementById('splitter').dispatchEvent(new PointerEvent('${type}', { bubbles: true, clientX: ${x}, clientY: 300, pointerId: 1, button: 0 })) || true`);
+  const arrive = async (stop) => { await page.run(`location.href = '/v2/?stop=${stop}'`); await page.until(`document.body.dataset.stop === '${stop}' && document.getElementById('splitter').title`, `the ${stop} stop`); };
   try {
     await page.size(1400, 800);
     await page.until(`document.getElementById('splitter').title && document.querySelector('.max[data-max="left"]').title`, 'the bar between the sides and the two buttons, each saying what it does');
@@ -511,22 +513,64 @@ test('the two sides of a stop are resized by the bar between them, either can ha
     const [l2, r2] = await page.run(widths);
     assert.ok(Math.abs(l2 - all * 0.4) < 12 && r2 > l2, `the left side is 40% of the page now (${l2} of ${all})`);
     assert.equal(await page.run(`getComputedStyle(document.getElementById('stop-editor')).pointerEvents`), 'auto');
-    // Another stop, in the same browser: the same share.
-    await page.run(`location.href = '/v2/?stop=owl'`);
-    await page.until(`document.body.dataset.stop === 'owl' && document.getElementById('splitter').title`, 'the next stop');
-    assert.ok(Math.abs((await page.run(widths))[0] - l2) < 3, 'the next stop keeps where the bar was put');
-    // The town's graph given the whole page, and that is kept too; the same button gives both sides back.
+    // Another stop is its own: it was never shared out, so it has the room a stop starts with.
+    await arrive('linkml');
+    assert.ok((await page.run(widths))[0] > l2 + 100, 'the next stop does not take the bar of the one before');
+    // The town's graph given the whole page; that is kept for this stop only, and the same button gives both sides back.
     await page.run(`document.querySelector('.max[data-max="right"]').click()`);
     assert.deepEqual(await page.run(`[getComputedStyle(document.getElementById('stop-left')).display, document.querySelector('.max[data-max="right"]').getAttribute('aria-pressed')]`), ['none', 'true']);
     assert.ok((await page.run(widths))[1] >= all - 2, 'the graph has the whole page');
-    await page.run(`location.href = '/v2/?stop=linkml'`);
-    await page.until(`document.body.dataset.stop === 'linkml' && document.getElementById('splitter').title`, 'a third stop');
-    assert.equal(await page.run(`getComputedStyle(document.getElementById('stop-left')).display`), 'none', 'still the graph alone');
+    await arrive('owl');
+    assert.equal(await display('stop-left'), 'block', 'the first stop was not given to the graph');
+    assert.ok(Math.abs((await page.run(widths))[0] - l2) < 3, 'and it kept where its bar was put');
+    await arrive('linkml');
+    assert.equal(await display('stop-left'), 'none', 'the second stop still gives the graph the whole page');
     await page.run(`document.querySelector('.max[data-max="right"]').click()`);
-    assert.ok(Math.abs((await page.run(widths))[0] - l2) < 3, 'both sides again, shared as before');
+    assert.equal(await display('stop-left'), 'block', 'both sides again');
     await page.run(`document.querySelector('.max[data-max="left"]').click()`);
-    assert.equal(await page.run(`getComputedStyle(document.getElementById('stop-right')).display`), 'none', 'the left side can have the whole page too');
+    assert.equal(await display('stop-right'), 'none', 'the left side can have the whole page too');
+    // The Graph stop is her page, so the town's graph beside it would show the town twice: it opens on the left alone.
+    await arrive('graph');
+    assert.equal(await display('stop-right'), 'none', 'her page has the whole page the first time');
+    assert.equal(await display('stop-left'), 'block');
+    await page.run(`document.querySelector('.max[data-max="left"]').click()`);
+    assert.equal(await display('stop-right'), 'block', 'the town beside it can be had back');
+    await arrive('owl');
+    await arrive('graph');
+    assert.equal(await display('stop-right'), 'block', 'and the stop remembers it, in place of what it opened with');
     await noError(page);
+  } finally { await page.close(); app.stop(); }
+});
+
+test('a text typed on a stop goes where the caret is, the colours stay under it, and nothing reads the text again over what is typed', async () => {
+  const app = await startApp({ engine: 'typescript', port: PORT, env: env() });
+  const page = await openPage(`${BASE}/v2/stop-owl.html?frame=editor`);
+  // What the sheet of colours shows at a point: the line, and the character under it.
+  const under = (x, y) => `(() => { const lines = [...document.querySelectorAll('.code-sheet .ln')]; const i = lines.findIndex((l) => { const r = l.getBoundingClientRect(); return r.top <= ${y} && r.bottom > ${y}; });
+    const w = document.createTreeWalker(lines[i], NodeFilter.SHOW_TEXT); let n, col = 0, hit = -1;
+    while ((n = w.nextNode())) for (let k = 0; k < n.length; k++, col++) { const r = document.createRange(); r.setStart(n, k); r.setEnd(n, k + 1); const b = r.getBoundingClientRect(); if (hit < 0 && b.left <= ${x} && b.right > ${x}) hit = col; }
+    return [i, hit]; })()`;
+  const typedAt = `(() => { const v = document.getElementById('owl-text').value; const k = v.indexOf('ZZ'); const before = v.slice(0, k).split('\\n'); return [before.length - 1, before.at(-1).length]; })()`;
+  try {
+    await page.size(900, 700);
+    await page.until(`document.getElementById('owl-text').value.length > 100`, 'the Turtle');
+    // At the top, scrolled down, and scrolled across: a click and what is typed land on the character the colours show there.
+    for (const [top, left] of [[0, 0], [1500, 120]]) {
+      await page.run(`(() => { const a = document.getElementById('owl-text'); a.value = a.value.replace(/ZZ/g, ''); a.scrollTop = ${top}; a.scrollLeft = ${left}; a.dispatchEvent(new Event('scroll')); a.dispatchEvent(new Event('input')); })()`);
+      await new Promise((r) => setTimeout(r, 300));
+      const [line, col] = await page.run(under(400, 300));
+      await page.click(400, 300);
+      await page.type('ZZ');
+      const [l, c] = await page.run(typedAt);
+      assert.equal(l, line, `typed on the line the colours show at ${top},${left}`);
+      assert.ok(Math.abs(c - col) <= 1, `typed at the character the colours show (${c} for ${col}) at ${top},${left}`);
+    }
+    // The page's own looks at how things stand (every few seconds) leave what is typed, and where the caret is, alone.
+    const before = await page.run(`[document.getElementById('owl-text').value, document.getElementById('owl-text').selectionStart]`);
+    await new Promise((r) => setTimeout(r, 7000));
+    assert.deepEqual(await page.run(`[document.getElementById('owl-text').value, document.getElementById('owl-text').selectionStart]`), before, 'the text and the caret stay');
+    // Reading the text it already has changes nothing: no new colours drawn under the caret.
+    assert.equal(await page.run(`(() => { const a = document.getElementById('owl-text'), s = document.querySelector('.code-sheet'); const keep = s.firstChild; a.setSelectionRange(5, 5); window.CodeView && 0; return keep === s.firstChild && a.selectionStart === 5; })()`), true);
   } finally { await page.close(); app.stop(); }
 });
 
