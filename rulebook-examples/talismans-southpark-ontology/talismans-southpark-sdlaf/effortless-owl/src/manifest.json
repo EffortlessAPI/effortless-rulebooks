@@ -150,6 +150,7 @@
         "FriendCount": "https://example.org/south-park-ontology-in-sdlaf#friendCount",
         "BigSchoolAtLeast": "https://example.org/south-park-ontology-in-sdlaf#bigSchoolAtLeast",
         "IsBigSchool": "https://example.org/south-park-ontology-in-sdlaf#isBigSchool",
+        "IsEmptyBuilding": "https://example.org/south-park-ontology-in-sdlaf#isEmptyBuilding",
         "BigSchoolEnrollmentCount": "https://example.org/south-park-ontology-in-sdlaf#bigSchoolEnrollmentCount",
         "AttendsBigSchool": "https://example.org/south-park-ontology-in-sdlaf#attendsBigSchool",
         "IsPersonAndSchool": "https://example.org/south-park-ontology-in-sdlaf#isPersonAndSchool"
@@ -532,8 +533,8 @@
   },
   "junctions": {},
   "conclusionsFromAbsence": {
-    "derivedFields": 209,
-    "fromAbsence": 131,
+    "derivedFields": 210,
+    "fromAbsence": 132,
     "neverFromAbsence": 78,
     "tablesCountedWithoutBeingDeclaredComplete": [
       "Ancestries",
@@ -1083,6 +1084,15 @@
       {
         "table": "Individuals",
         "field": "IsBigSchool",
+        "restsOn": [],
+        "inherits": [
+          "Individuals.IsSchool",
+          "Individuals.StudentCount"
+        ]
+      },
+      {
+        "table": "Individuals",
+        "field": "IsEmptyBuilding",
         "restsOn": [],
         "inherits": [
           "Individuals.IsSchool",

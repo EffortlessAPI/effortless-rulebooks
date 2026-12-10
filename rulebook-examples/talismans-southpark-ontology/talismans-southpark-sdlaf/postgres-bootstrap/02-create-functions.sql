@@ -1211,6 +1211,16 @@ RETURNS BOOLEAN AS $$
   SELECT (CASE WHEN (COALESCE(calc_individuals_is_school(p_individual_id), FALSE) AND COALESCE(COALESCE(calc_individuals_student_count(p_individual_id), 0) >= COALESCE(calc_individuals_big_school_at_least(p_individual_id), 0), FALSE)) THEN TRUE ELSE NULL END)::boolean;
 $$ LANGUAGE sql STABLE;
 
+-- calc_individuals_is_empty_building
+-- Field: Individuals.IsEmptyBuilding
+-- Type: calculated | DataType: boolean | Returns: BOOLEAN
+
+
+CREATE OR REPLACE FUNCTION calc_individuals_is_empty_building(p_individual_id TEXT)
+RETURNS BOOLEAN AS $$
+  SELECT (CASE WHEN (COALESCE(calc_individuals_is_school(p_individual_id), FALSE) AND COALESCE(COALESCE((calc_individuals_student_count(p_individual_id))::NUMERIC, 0) = 0, FALSE)) THEN TRUE ELSE NULL END)::boolean;
+$$ LANGUAGE sql STABLE;
+
 -- calc_individuals_big_school_enrollment_count
 -- Field: Individuals.BigSchoolEnrollmentCount
 -- Type: aggregation | DataType: integer | Returns: INTEGER

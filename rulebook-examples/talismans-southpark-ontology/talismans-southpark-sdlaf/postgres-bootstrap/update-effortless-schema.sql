@@ -1902,6 +1902,16 @@ RETURNS BOOLEAN AS $$
   SELECT (CASE WHEN (COALESCE(calc_individuals_is_school(p_individual_id), FALSE) AND COALESCE(COALESCE(calc_individuals_student_count(p_individual_id), 0) >= COALESCE(calc_individuals_big_school_at_least(p_individual_id), 0), FALSE)) THEN TRUE ELSE NULL END)::boolean;
 $$ LANGUAGE sql STABLE;
 
+-- calc_individuals_is_empty_building
+-- Field: Individuals.IsEmptyBuilding
+-- Type: calculated | DataType: boolean | Returns: BOOLEAN
+
+
+CREATE OR REPLACE FUNCTION calc_individuals_is_empty_building(p_individual_id TEXT)
+RETURNS BOOLEAN AS $$
+  SELECT (CASE WHEN (COALESCE(calc_individuals_is_school(p_individual_id), FALSE) AND COALESCE(COALESCE((calc_individuals_student_count(p_individual_id))::NUMERIC, 0) = 0, FALSE)) THEN TRUE ELSE NULL END)::boolean;
+$$ LANGUAGE sql STABLE;
+
 -- calc_individuals_big_school_enrollment_count
 -- Field: Individuals.BigSchoolEnrollmentCount
 -- Type: aggregation | DataType: integer | Returns: INTEGER
@@ -3580,6 +3590,7 @@ SELECT
   calc_individuals_friend_count(t.individual_id) AS friend_count,               -- The is friend of links this individual's card lists: the friendships it stated, and those stated by the other friend that the Symmetric rule concludes for it.
   calc_individuals_big_school_at_least(t.individual_id) AS big_school_at_least, -- The town's setting BigSchoolAtLeast, from the one Reasoning row.
   calc_individuals_is_big_school(t.individual_id) AS is_big_school,             -- A big school: a school with at least as many students as the town's setting (each who attends it is a Student, by the domain of attends). Open world: TRUE, or not known.
+  calc_individuals_is_empty_building(t.individual_id) AS is_empty_building,     -- An empty building: a school nobody attends. Defined by the town from what is stated, so it follows the students, and never stated.
   calc_individuals_big_school_enrollment_count(t.individual_id) AS big_school_enrollment_count,-- How many big schools this individual attends.
   calc_individuals_attends_big_school(t.individual_id) AS attends_big_school,   -- Attends at least one big school.
   calc_individuals_is_person_and_school(t.individual_id) AS is_person_and_school-- A contradiction: nothing is both a person and a school (the classes are disjoint, and a Student is a kind of Person, so a student that is a school counts too).

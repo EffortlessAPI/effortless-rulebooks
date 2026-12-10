@@ -2544,6 +2544,25 @@ south-park-ontology-in-sdlaf-shapes:Individuals_IsBigSchool a sh:NodeShape ;
             }
         """ ;
     ] .
+south-park-ontology-in-sdlaf-shapes:Individuals_IsEmptyBuilding a sh:NodeShape ;
+    sh:targetClass south-park-ontology-in-sdlaf:Individuals ;
+    sh:order 4 ;
+    sh:rule [
+        a sh:SPARQLRule ;
+        rdfs:label "rule_Individuals_IsEmptyBuilding" ;
+        sh:construct """
+            PREFIX south-park-ontology-in-sdlaf: <https://example.org/south-park-ontology-in-sdlaf#>
+            CONSTRUCT {
+                $this south-park-ontology-in-sdlaf:isEmptyBuilding ?_result .
+            }
+            WHERE {
+    $this a south-park-ontology-in-sdlaf:Individuals .
+    OPTIONAL { $this south-park-ontology-in-sdlaf:isSchool ?is_school . }
+    OPTIONAL { $this south-park-ontology-in-sdlaf:studentCount ?student_count . }
+                BIND(IF(COALESCE((COALESCE(?is_school, false) && COALESCE((COALESCE(?student_count, 0) = 0), false)), false), true, "") AS ?_result)
+            }
+        """ ;
+    ] .
 south-park-ontology-in-sdlaf-shapes:Individuals_BigSchoolEnrollmentCount a sh:NodeShape ;
     sh:targetClass south-park-ontology-in-sdlaf:Individuals ;
     sh:order 6 ;
@@ -4623,4 +4642,4 @@ south-park-ontology-in-sdlaf-shapes:VocabularyLinksCardinality a sh:NodeShape ;
     sh:targetClass south-park-ontology-in-sdlaf:VocabularyLinks ;
     sh:property [ sh:path south-park-ontology-in-sdlaf:vocabulary ; sh:maxCount 1 ] .
 
-# Generated 209 SHACL rules
+# Generated 210 SHACL rules

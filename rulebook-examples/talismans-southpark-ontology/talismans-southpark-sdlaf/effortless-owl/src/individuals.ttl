@@ -3108,6 +3108,19 @@ south-park-ontology-in-sdlaf:defined-isA-BigSchoolStudent a south-park-ontology-
     south-park-ontology-in-sdlaf:isAddition true ;
     south-park-ontology-in-sdlaf:sortOrder 45 .
 
+south-park-ontology-in-sdlaf:defined-isA-EmptyBuilding a south-park-ontology-in-sdlaf:FactPatterns ;
+    erb:key "defined:isA:EmptyBuilding" ;
+    south-park-ontology-in-sdlaf:factPatternId "defined:isA:EmptyBuilding" ;
+    south-park-ontology-in-sdlaf:kind "defined" ;
+    south-park-ontology-in-sdlaf:property "isA" ;
+    south-park-ontology-in-sdlaf:objectClass "EmptyBuilding" ;
+    south-park-ontology-in-sdlaf:wording "is a" ;
+    south-park-ontology-in-sdlaf:tableName "Individuals" ;
+    south-park-ontology-in-sdlaf:subjectField "IndividualId" ;
+    south-park-ontology-in-sdlaf:flagField "IsEmptyBuilding" ;
+    south-park-ontology-in-sdlaf:isAddition true ;
+    south-park-ontology-in-sdlaf:sortOrder 48 .
+
 south-park-ontology-in-sdlaf:FactPatterns-setting-BigSchoolAtLeast a south-park-ontology-in-sdlaf:FactPatterns ;
     erb:key "setting:BigSchoolAtLeast" ;
     south-park-ontology-in-sdlaf:factPatternId "setting:BigSchoolAtLeast" ;
@@ -4279,6 +4292,11 @@ south-park-ontology-in-sdlaf:class-name-BigSchoolStudent a south-park-ontology-i
     erb:key "class-name-BigSchoolStudent" ;
     south-park-ontology-in-sdlaf:pageTextId "class-name-BigSchoolStudent" ;
     south-park-ontology-in-sdlaf:text "At a big school" .
+
+south-park-ontology-in-sdlaf:class-name-EmptyBuilding a south-park-ontology-in-sdlaf:PageTexts ;
+    erb:key "class-name-EmptyBuilding" ;
+    south-park-ontology-in-sdlaf:pageTextId "class-name-EmptyBuilding" ;
+    south-park-ontology-in-sdlaf:text "Empty building" .
 
 south-park-ontology-in-sdlaf:class-defined a south-park-ontology-in-sdlaf:PageTexts ;
     erb:key "class-defined" ;

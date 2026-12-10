@@ -816,6 +816,13 @@ classes:
           erb:fieldType: calculated
           erb:formula: =IF(AND({{IsSchool}}, {{StudentCount}} >= {{BigSchoolAtLeast}}), TRUE())
           erb:keys: name datatype type nullable formula Description
+      IsEmptyBuilding:
+        description: 'An empty building: a school nobody attends. Defined by the town from what is stated, so it follows the students, and never stated.'
+        range: boolean
+        annotations:
+          erb:fieldType: calculated
+          erb:formula: =IF(AND({{IsSchool}}, {{StudentCount}} = 0), TRUE())
+          erb:keys: name datatype type nullable formula Description
       BigSchoolEnrollmentCount:
         description: How many big schools this individual attends.
         range: integer

@@ -170,6 +170,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {"name": "FriendCount", "datatype": "integer", "type": "calculated", "nullable": true, "Description": "The is friend of links this individual's card lists: the friendships it stated, and those stated by the other friend that the Symmetric rule concludes for it.", "formula": "={{StatedFriendCount}} + {{MirroredFriendCount}}"},
       {"name": "BigSchoolAtLeast", "datatype": "integer", "type": "lookup", "nullable": true, "formula": "=INDEX(Reasoning!{{BigSchoolAtLeast}}, MATCH({{Reasoning}}, Reasoning!{{ReasoningId}}, 0))", "Description": "The town's setting BigSchoolAtLeast, from the one Reasoning row."},
       {"name": "IsBigSchool", "datatype": "boolean", "type": "calculated", "nullable": true, "formula": "=IF(AND({{IsSchool}}, {{StudentCount}} >= {{BigSchoolAtLeast}}), TRUE())", "Description": "A big school: a school with at least as many students as the town's setting (each who attends it is a Student, by the domain of attends). Open world: TRUE, or not known."},
+      {"name": "IsEmptyBuilding", "datatype": "boolean", "type": "calculated", "nullable": true, "formula": "=IF(AND({{IsSchool}}, {{StudentCount}} = 0), TRUE())", "Description": "An empty building: a school nobody attends. Defined by the town from what is stated, so it follows the students, and never stated."},
       {"name": "BigSchoolEnrollmentCount", "datatype": "integer", "type": "aggregation", "nullable": true, "formula": "=COUNTIFS(Enrollments!{{Student}}, Individuals!{{IndividualId}}, Enrollments!{{SchoolIsBig}}, TRUE())", "Description": "How many big schools this individual attends."},
       {"name": "AttendsBigSchool", "datatype": "boolean", "type": "calculated", "nullable": true, "formula": "=IF({{BigSchoolEnrollmentCount}} > 0, TRUE())", "Description": "Attends at least one big school."},
       {"name": "IsPersonAndSchool", "datatype": "boolean", "type": "calculated", "nullable": true, "formula": "=IF(AND(OR({{IsPerson}}, {{IsStudent}}), {{IsSchool}}), TRUE())", "Description": "A contradiction: nothing is both a person and a school (the classes are disjoint, and a Student is a kind of Person, so a student that is a school counts too)."}
@@ -777,6 +778,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {"FactPatternId": "properties", "Kind": "properties", "Property": null, "ObjectClass": null, "Wording": null, "InverseWording": null, "TableName": "OtherProperties", "SubjectField": null, "ObjectField": "Label", "FlagField": "ValueIsIndividual", "InEffectField": null, "SeqField": null, "PropertyField": null, "SourceTable": null, "StartField": null, "EndField": null, "WholeField": null, "Rule": null, "CountField": null, "IsAddition": false, "SortOrder": 43},
       {"FactPatternId": "defined:isA:BigSchool", "Kind": "defined", "Property": "isA", "ObjectClass": "BigSchool", "Wording": "is a", "InverseWording": null, "TableName": "Individuals", "SubjectField": "IndividualId", "ObjectField": null, "FlagField": "IsBigSchool", "InEffectField": null, "SeqField": null, "PropertyField": null, "SourceTable": null, "StartField": null, "EndField": null, "WholeField": null, "Rule": null, "CountField": "CountOfBigSchools", "IsAddition": true, "SortOrder": 44},
       {"FactPatternId": "defined:isA:BigSchoolStudent", "Kind": "defined", "Property": "isA", "ObjectClass": "BigSchoolStudent", "Wording": "is a", "InverseWording": null, "TableName": "Individuals", "SubjectField": "IndividualId", "ObjectField": null, "FlagField": "AttendsBigSchool", "InEffectField": null, "SeqField": null, "PropertyField": null, "SourceTable": null, "StartField": null, "EndField": null, "WholeField": null, "Rule": null, "CountField": null, "IsAddition": true, "SortOrder": 45},
+      {"FactPatternId": "defined:isA:EmptyBuilding", "Kind": "defined", "Property": "isA", "ObjectClass": "EmptyBuilding", "Wording": "is a", "InverseWording": null, "TableName": "Individuals", "SubjectField": "IndividualId", "ObjectField": null, "FlagField": "IsEmptyBuilding", "InEffectField": null, "SeqField": null, "PropertyField": null, "SourceTable": null, "StartField": null, "EndField": null, "WholeField": null, "Rule": null, "CountField": null, "IsAddition": true, "SortOrder": 48},
       {"FactPatternId": "setting:BigSchoolAtLeast", "Kind": "setting", "Property": "BigSchoolAtLeast", "ObjectClass": null, "Wording": "A big school has at least", "InverseWording": null, "TableName": "Reasoning", "SubjectField": null, "ObjectField": "BigSchoolAtLeast", "FlagField": null, "InEffectField": null, "SeqField": null, "PropertyField": null, "SourceTable": null, "StartField": null, "EndField": null, "WholeField": null, "Rule": null, "CountField": null, "IsAddition": true, "SortOrder": 46},
       {"FactPatternId": "concluded:other:symmetric", "Kind": "conclusion", "Property": null, "ObjectClass": null, "Wording": "other symmetric links", "InverseWording": null, "TableName": "OtherFacts", "SubjectField": "ObjectText", "ObjectField": "Subject", "FlagField": "MirrorIsConcluded", "InEffectField": null, "SeqField": null, "PropertyField": "Property", "SourceTable": null, "StartField": null, "EndField": null, "WholeField": null, "Rule": "symmetric", "CountField": "CountOfMirroredOtherFacts", "IsAddition": false, "SortOrder": 47}
     ]
@@ -986,6 +988,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {"PageTextId": "onto-asymmetric", "Text": "asymmetric: never both ways"},
       {"PageTextId": "class-name-BigSchool", "Text": "Big school"},
       {"PageTextId": "class-name-BigSchoolStudent", "Text": "At a big school"},
+      {"PageTextId": "class-name-EmptyBuilding", "Text": "Empty building"},
       {"PageTextId": "class-defined", "Text": "Defined by the town: concluded from what it is, never stated. Talisman's explainer has no word for it."},
       {"PageTextId": "defined-tag", "Text": "defined"},
       {"PageTextId": "setting-BigSchoolAtLeast", "Text": "A big school has at least"},
@@ -3580,6 +3583,45 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
                 {
                   "kind": "leaf",
                   "text": "the student count is at least the big school at least"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "Individuals.IsEmptyBuilding": {
+        "table": "Individuals",
+        "field": "IsEmptyBuilding",
+        "kind": "formula",
+        "rule": "An individual is considered empty-building if all of the following hold: the school flag is set and the student count is 0.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "IsSchool",
+            "label": "is school"
+          },
+          {
+            "table": "Individuals",
+            "field": "StudentCount",
+            "label": "student count"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "An individual is considered empty-building if all of the following:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "the school flag is set"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "the student count is 0"
                 }
               ]
             }
@@ -7217,4 +7259,4 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "WorldCases": "world case"
     }
   }
-}, stamp: "0b5bdd50f6143463" };
+}, stamp: "2a47becf7423b7e6" };

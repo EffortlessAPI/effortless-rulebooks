@@ -1112,6 +1112,14 @@
         "Description": "A big school: a school with at least as many students as the town's setting (each who attends it is a Student, by the domain of attends). Open world: TRUE, or not known."
       },
       {
+        "name": "IsEmptyBuilding",
+        "datatype": "boolean",
+        "type": "calculated",
+        "nullable": true,
+        "formula": "=IF(AND({{IsSchool}}, {{StudentCount}} = 0), TRUE())",
+        "Description": "An empty building: a school nobody attends. Defined by the town from what is stated, so it follows the students, and never stated."
+      },
+      {
         "name": "BigSchoolEnrollmentCount",
         "datatype": "integer",
         "type": "aggregation",
@@ -6008,6 +6016,29 @@
         "SortOrder": 45
       },
       {
+        "FactPatternId": "defined:isA:EmptyBuilding",
+        "Kind": "defined",
+        "Property": "isA",
+        "ObjectClass": "EmptyBuilding",
+        "Wording": "is a",
+        "InverseWording": null,
+        "TableName": "Individuals",
+        "SubjectField": "IndividualId",
+        "ObjectField": null,
+        "FlagField": "IsEmptyBuilding",
+        "InEffectField": null,
+        "SeqField": null,
+        "PropertyField": null,
+        "SourceTable": null,
+        "StartField": null,
+        "EndField": null,
+        "WholeField": null,
+        "Rule": null,
+        "CountField": null,
+        "IsAddition": true,
+        "SortOrder": 48
+      },
+      {
         "FactPatternId": "setting:BigSchoolAtLeast",
         "Kind": "setting",
         "Property": "BigSchoolAtLeast",
@@ -6877,6 +6908,10 @@
       {
         "PageTextId": "class-name-BigSchoolStudent",
         "Text": "At a big school"
+      },
+      {
+        "PageTextId": "class-name-EmptyBuilding",
+        "Text": "Empty building"
       },
       {
         "PageTextId": "class-defined",
