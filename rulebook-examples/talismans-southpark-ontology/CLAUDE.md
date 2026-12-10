@@ -413,7 +413,7 @@ previous app. And, the same day: "the new app should be at a different route. Li
 - **Text on a stop is shown as code** (`v2/code.js`, `CodeView`: Turtle, YAML, JSON coloured by what each piece
   is; `read` for a text that is read, `edit` for a textarea, which keeps its id and value over a coloured sheet).
   A new text view uses it; never a bare `<pre>` or `<textarea>`.
-- **The Bespoke App (stop 8) is South Park Street** (2026-12-10; `talismans-southpark-sdlaf/street/`, served at
+- **Schooling (stop 8; the Bespoke App until 2026-12-10, when the owner renamed it) is South Park Street** (2026-12-10; `talismans-southpark-sdlaf/street/`, served at
   `/sdlaf-model/street/`: a page of the model's own, like the office, so it may name the model's tables). It does something
   with the town other than edit it, and everything it does is client-side orchestration of facts the model already says
   (`GET /api/sdlaf`): `plan.js` decides who lives with whom (spouses together; a child who has a parent and attends a school
@@ -429,8 +429,8 @@ previous app. And, the same day: "the new app should be at a different route. Li
   `PropertyField` set), so the graph draws it, a drop of one person on another offers it, the cards list it and it is stated and taken
   away like any link. Open: the Symmetric rule's mirror of such a property (the model has no field that concludes it, as
   `Friendships.MirrorIsConcluded` does for friends), so Shelly's card does not say "is sibling of Stan" yet. `testing/app/other-links.test.mjs`.
-- **Discuss (stop 11, after Docs) is a conversation that changes the town** (owner, 2026-12-10: "we talk to the chatbot about the
-  conceptual changes, and it updates the model"). `v2/stop-discuss.*` is the left side; `POST /api/discuss` (`lib/discuss.mjs`) runs a
+- **Discuss is a conversation that changes the town, and a button, not a stop** (owner, 2026-12-10: "back to 10 tabs + a chat icon on the right"; it was stop 11 for a day). `chatButton` in `admin-shared.js` ends the second row of the band on every page of `/v2/` and opens a small panel under it holding `v2/stop-discuss.html?frame=editor`; the panel goes on a click anywhere else (another frame tells the page with `erb-pointer`, as every framed page does; the window losing focus and Escape do too) and comes back with the conversation, which the page keeps loaded and the tab keeps (`sessionStorage`). Its words are `chat-*` in `PageTexts`. A stop's hover is `Label: Shows`, so a stop that is only its number when the band narrows still says its whole name. `testing/app/discuss.test.mjs` drives it with real clicks. (owner, 2026-12-10: "we talk to the chatbot about the
+  conceptual changes, and it updates the model"). `v2/stop-discuss.*` is the panel's page; `POST /api/discuss` (`lib/discuss.mjs`) runs a
   language model with seven tools (describe the town; state or unstate a fact; switch a rule; add a person; add a property for people
   or for schools; set a setting). Each tool is an operation the pages already use, handed in by `server.js` (`explainer.addFact`,
   `switchFact`, `switchRule`, `addThing`, `concepts.edit` addColumn, `town.edit`) and each is one `write()`, so what the chat did is

@@ -1,4 +1,4 @@
-// South Park Street, the Bespoke App (talismans-southpark-sdlaf/street/, served at /sdlaf-model/street/): who lives with
+// South Park Street, the Schooling stop (talismans-southpark-sdlaf/street/, served at /sdlaf-model/street/): who lives with
 // whom and who goes to which school on foot or by bus is worked out in the page from the town model's rows. Held here:
 // the rules of the street on rows made for the purpose (plan.js, in Node), and the day in a real browser on the real
 // model: who is where at which time, who walks and who rides, and the street rearranging itself when the town changes.

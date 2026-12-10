@@ -121,16 +121,59 @@ window.RulebookAdmin = (function () {
   }
 
   // The line of stops (the rulebook's Stops rows, in order): where the app opens. here: the stop this page shows.
+  // Each stop's hover is its whole name and then what it shows: when the band narrows a stop is only its number.
+  // The chat button ends the row; it is kept from one drawing to the next (the conversation is a frame in it).
   function line(el, texts, stops, here) {
     const S = (key) => { if (texts[key] == null) throw new Error(`The rulebook has no page text "${key}"`); return texts[key]; };
     el.classList.add('line');
     el.setAttribute('aria-label', S('line-label'));
-    el.innerHTML = stops.map((s) => {
+    let list = el.querySelector('.line-stops');
+    if (!list) { list = document.createElement('span'); list.className = 'line-stops'; el.prepend(list); }
+    list.innerHTML = stops.map((s) => {
       const words = `<b><span class="n">${esc(s.Number)}</span> <span class="long">${esc(s.ChipLabel)}</span></b>`;
+      const hover = esc(`${s.Label}: ${s.Shows}`);
       return s.StopId === here
-        ? `<span class="step here" aria-current="page" data-stop="${esc(s.StopId)}" title="${esc(s.Shows)}">${words}</span>`
-        : `<a class="step" href="/v2/?stop=${encodeURIComponent(s.StopId)}" data-stop="${esc(s.StopId)}" title="${esc(s.Shows)}">${words}</a>`;
+        ? `<span class="step here" aria-current="page" data-stop="${esc(s.StopId)}" title="${hover}">${words}</span>`
+        : `<a class="step" href="/v2/?stop=${encodeURIComponent(s.StopId)}" data-stop="${esc(s.StopId)}" title="${hover}" aria-label="${esc(s.Label)}">${words}</a>`;
     }).join('');
+    if (!FRAME && !el.querySelector('.chat-wrap')) chatButton(el, S);
+  }
+
+  // The conversation that changes the town: a button at the right end of the line and, under it, a small panel holding the
+  // chat page (/v2/stop-discuss.html, in a frame). The panel goes as soon as anything else is clicked (a click in another
+  // frame is the window losing its focus), and comes back as it was: the page stays loaded, hidden, and keeps its words.
+  function chatButton(el, S) {
+    const wrap = document.createElement('span');
+    wrap.className = 'chat-wrap';
+    wrap.innerHTML = `<button type="button" class="chat-open" aria-haspopup="dialog" aria-expanded="false" title="${esc(S('chat-hint'))}" aria-label="${esc(S('chat-open'))}">` +
+      '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 3h12v8H7l-3 3v-3H2z"/></svg>' +
+      `<span class="long">${esc(S('chat-open'))}</span></button><div class="chat-pop" role="dialog" aria-label="${esc(S('chat-open'))}" hidden></div>`;
+    el.append(wrap);
+    const button = wrap.querySelector('button'), pop = wrap.querySelector('.chat-pop');
+    let frame = null;
+    const open = (on) => {
+      if (on && !frame) {
+        frame = document.createElement('iframe');
+        frame.title = S('chat-open');
+        frame.src = '/v2/stop-discuss.html?frame=editor';
+        pop.append(frame);
+      }
+      pop.hidden = !on;
+      button.setAttribute('aria-expanded', String(on));
+      wrap.classList.toggle('open', on);
+      if (on) frame.contentWindow?.postMessage({ type: 'erb-focus' }, location.origin);
+    };
+    button.addEventListener('click', () => open(pop.hidden));
+    document.addEventListener('pointerdown', (e) => { if (!pop.hidden && !wrap.contains(e.target)) open(false); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !pop.hidden) { open(false); button.focus(); } });
+    // Focus moved into another frame (the graph, a stop's editor): that is a click away from the panel.
+    window.addEventListener('blur', () => setTimeout(() => { if (!pop.hidden && document.activeElement !== frame) open(false); }, 0));
+    window.addEventListener('message', (e) => {
+      if (e.origin === location.origin && e.data?.type === 'erb-pointer' && !pop.hidden && (!frame || e.source !== frame.contentWindow)) open(false);
+      if (e.origin !== location.origin || !frame || e.source !== frame.contentWindow) return;
+      if (e.data?.type === 'erb-chat-close') { open(false); button.focus(); }
+      if (e.data?.type === 'erb-chat-busy') wrap.classList.toggle('working', !!e.data.busy);
+    });
   }
 
   // Inside a stop: whoever the town's graph picked is found on this page, brought into view and marked ({ id, label };
@@ -831,6 +874,8 @@ window.RulebookAdmin = (function () {
     setInterval(look, 3000);
     // A page inside a stop is told by the stop's page to look now (a page beside it changed the rows), and which
     // engine was picked in the header there.
+    // And a press anywhere in it is told to the page around it: the chat panel there goes on a click in any other frame.
+    if (FRAME) document.addEventListener('pointerdown', () => parent.postMessage({ type: 'erb-pointer' }, location.origin), true);
     if (FRAME) window.addEventListener('message', (e) => {
       if (e.origin !== location.origin) return;
       if (e.data?.type === 'erb-look') look();
