@@ -118,7 +118,7 @@ test('the day on the street, on the real model: on foot to a small school, by bu
     assert.equal((await at('Stan', 0.05)).mode, 'home');
     const out = await at('Stan', 0.2);
     assert.equal(out.mode, 'walk');
-    assert.equal(out.y, 292, 'on the sidewalk');
+    assert.equal(out.y, 256, 'on the sidewalk');
     const school = await page.run(`street.layout().schools[0].cx`);
     assert.equal((await at('Stan', 0.4)).mode, 'school');
     assert.ok(Math.abs((await at('Stan', 0.4)).x - school) < 40, 'at the school');

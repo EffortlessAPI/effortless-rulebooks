@@ -63,3 +63,5 @@ h2 { margin: 0 0 6px; font-size: 0.95rem; }
   .tag { background: #4d3d00; color: #ffe08a; } .tag.walk { background: #17402a; color: #9be3b4; }
   .notes li.lit { background: #2a2a55; }
 }
+
+.person.tiny .pencil { display: none; }

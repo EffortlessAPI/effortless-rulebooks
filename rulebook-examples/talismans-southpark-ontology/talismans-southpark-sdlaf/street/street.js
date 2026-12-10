@@ -22,7 +22,8 @@
   const skyOf = (hour) => { const h = hour % 24; for (let i = 1; i < SKY.length; i++) if (h <= SKY[i][0]) return mix(SKY[i - 1][1], SKY[i][1], (h - SKY[i - 1][0]) / (SKY[i][0] - SKY[i - 1][0])); return SKY.at(-1)[1]; };
 
   // ---------------------------------------------------------------------------------------------- the street
-  const H = 368, WALK_Y = 292, CURB_Y = 302, LANE_Y = 330, LAWN_Y = 274, DOOR_Y = 250, PARK_Y = 276;
+  // People stand with their feet on the lawn's edge and the sidewalk: a head is 17 above the body's 45 below the middle of it.
+  const H = 368, WALK_Y = 256, CURB_Y = 258, LANE_Y = 330, LAWN_Y = 252, DOOR_Y = 250, PARK_Y = 276, INSIDE_Y = 212;
   const PALETTE = ['#f2b8a2', '#a9d3ff', '#c9e4a3', '#f7e08a', '#d9b8f0', '#9fe0d6'];
   let plan = null, L = null, playing = true, fast = false, speed = 4, u = 0.05, day = 1, last = 0;
   const people = new Map();          // id -> { g, cur: {x, y}, lit }
@@ -285,17 +286,33 @@
     });
   }
 
+  const COATS = ['#e8573b', '#3b8ee8', '#46b36b', '#f0b429', '#a05bd6', '#2fb5b0', '#e86aa6', '#8a6d3b'];
+  function bodyOf(outer, id) {
+    const parent = mk('g', { class: 'torso' }, outer);
+    const sum = [...String(id)].reduce((n, c) => n + c.charCodeAt(0), 0), coat = COATS[sum % COATS.length], ink = { stroke: '#1c2a3a', 'stroke-width': 1.4, 'stroke-linejoin': 'round' };
+    const limb = (name, x, y, rect, fill) => { const l = mk('g', { class: name, transform: `translate(${x} ${y})` }, parent); for (const r of rect) mk(r[0], { ...r[1], fill, ...ink }, l); return l; };
+    // legs first (behind the coat), then the coat, then the arms over it
+    const legL = limb('leg', -4, 33, [['rect', { x: -2.5, y: 0, width: 5, height: 9, rx: 1.5 }], ['rect', { x: -3.5, y: 8, width: 8, height: 4, rx: 2 }]], '#34495e');
+    const legR = limb('leg', 4, 33, [['rect', { x: -2.5, y: 0, width: 5, height: 9, rx: 1.5 }], ['rect', { x: -3.5, y: 8, width: 8, height: 4, rx: 2 }]], '#34495e');
+    mk('rect', { class: 'coat', x: -10, y: 14, width: 20, height: 22, rx: 7, fill: coat, ...ink }, parent);
+    const armL = limb('arm', -9, 17, [['rect', { x: -3, y: -1, width: 5, height: 13, rx: 2.5 }], ['circle', { cx: -0.5, cy: 13, r: 2.6 }]], coat);
+    const armR = limb('arm', 9, 17, [['rect', { x: -2, y: -1, width: 5, height: 13, rx: 2.5 }], ['circle', { cx: 0.5, cy: 13, r: 2.6 }]], coat);
+    return { torso: parent, legL, legR, armL, armR };
+  }
   function syncPeople() {
     for (const [id, p] of people) if (!plan.people.some((q) => q.id === id)) { p.g.remove(); people.delete(id); }
     for (const q of plan.people) {
       let p = people.get(q.id);
       if (!p) {
         const g = mk('g', { class: 'person', 'data-person': q.id }, layers.people);
+        // A body under the head (South Park's: a big head on a small body): a coat, arms and legs that swing when they walk. It is drawn
+        // first, so the head is over it; the colour of the coat is the person's own, from their name.
+        const parts = bodyOf(g, q.id);
         const body = mk('g', { class: 'body' }, g);
         mk('circle', { class: 'ring', r: 17 }, body);
         const initial = mk('text', { class: 'initial', y: 5 }, body); initial.textContent = String(q.label).slice(0, 1);
         if (q.image) { const img = mk('image', { href: q.image, x: -16, y: -16, width: 32, height: 32, preserveAspectRatio: 'xMidYMin slice', 'clip-path': 'url(#face)' }, body); img.setAttribute('referrerpolicy', 'no-referrer'); }
-        const name = mk('text', { class: 'name', y: 31 }, g); name.textContent = q.label;
+        const name = mk('text', { class: 'name', y: 52 }, g); name.textContent = q.label;
         mk('title', {}, g);
         // The pencil, as on the town's graph: pointed at (or pressed), that person's card opens beside them there. It is only offered
         // where there is a graph to open it on (this page in a stop).
@@ -313,7 +330,7 @@
         g.addEventListener('pointerdown', (e) => startDrag(q.id, e));
         g.addEventListener('pointerenter', () => highlight(q.id, true));
         g.addEventListener('pointerleave', () => highlight(q.id, false));
-        p = { g, cur: null };
+        p = { g, cur: null, parts };
         people.set(q.id, p);
       }
       p.g.querySelector('title').textContent = `${q.label}: ${(plan.why[q.id] || []).join('; ')}`;
@@ -469,13 +486,29 @@
     for (const [id, p] of people) {
       const t = where(id, u);
       if (t.mode === 'home') home.add(L.home.get(id).i);
-      if (!p.cur) p.cur = { x: t.x, y: t.y };
+      // At home they live in the house, small: a little version of themselves behind the wall. To go out they come to the front door and
+      // come out of it, growing a body as they do; to go home they walk to the door and shrink back in. (Where they are, `where`, is the
+      // street's; this is how they are drawn getting there.)
+      const house = L.home.get(id), nest = { x: house.spots[id].x, y: INSIDE_Y }, door = { x: house.cx, y: DOOR_Y - 2 };
+      if (!p.cur) { p.cur = t.mode === 'home' ? { ...nest } : { x: t.x, y: t.y }; p.inside = t.mode === 'home'; }
+      const near = (a, b) => Math.hypot(a.x - b.x, a.y - b.y) < 7;
+      let goal = t;
+      if (t.mode === 'home') { goal = p.inside ? nest : door; if (!p.inside && near(p.cur, door)) p.inside = true; }
+      else if (p.inside) { goal = door; if (near(p.cur, door)) p.inside = false; }
       if (drag?.id === id) p.cur = { x: drag.pos.x, y: drag.pos.y - 6 };            // carried by the pointer
-      else if (!p.hold) { p.cur.x += (t.x - p.cur.x) * alpha; p.cur.y += (t.y - p.cur.y) * alpha; }
+      else if (!p.hold) { p.cur.x += (goal.x - p.cur.x) * alpha; p.cur.y += (goal.y - p.cur.y) * alpha; }
+      // How big they are comes from how far out of the house they are: small inside, full size on the lawn.
+      const grown = drag?.id === id ? 1 : Math.max(0, Math.min(1, (p.cur.y - INSIDE_Y) / (LAWN_Y - INSIDE_Y))), size = 0.34 + 0.66 * grown;
+      p.parts.torso.setAttribute('opacity', String(Math.max(0, Math.min(1, (grown - 0.45) / 0.4))));
+      p.g.classList.toggle('tiny', grown < 0.6);
       const bob = t.mode === 'walk' ? Math.sin(performance.now() / 70 + id.length) * 2 : 0;
-      p.g.setAttribute('transform', `translate(${p.cur.x.toFixed(1)} ${(p.cur.y + bob).toFixed(1)}) scale(${drag?.id === id ? 1.15 : t.s})`);
-      p.g.querySelector('.name').style.display = t.mode === 'ride' ? 'none' : '';
+      p.g.setAttribute('transform', `translate(${p.cur.x.toFixed(1)} ${(p.cur.y + bob).toFixed(1)}) scale(${drag?.id === id ? 1.15 : size * t.s})`);
+      p.g.querySelector('.name').style.display = t.mode === 'ride' || grown < 0.85 ? 'none' : '';
       p.g.dataset.mode = t.mode;
+      // Walking: legs and arms swing, the other way round from each other; standing or riding, they hang still.
+      const swing = t.mode === 'walk' ? Math.sin(performance.now() / 95 + id.length * 1.7) * 28 : 0;
+      p.parts.legL.setAttribute('transform', `translate(-4 33) rotate(${swing})`); p.parts.legR.setAttribute('transform', `translate(4 33) rotate(${-swing})`);
+      p.parts.armL.setAttribute('transform', `translate(-9 17) rotate(${-swing * 0.8})`); p.parts.armR.setAttribute('transform', `translate(9 17) rotate(${swing * 0.8})`);
     }
     for (const h of L.houses) for (const w of h.windows) w.classList.toggle('occupied', home.has(h.i));
     for (const { g, bus } of buses) {
