@@ -41,3 +41,25 @@ test('a property whose values are individuals is offered on a drop, drawn, liste
     assert.ok(!(await stated()).includes('Stan isSiblingOf Shelly'), 'and from her facts');
   } finally { await page.close(); app.stop(); }
 });
+
+// The Symmetric rule reads a symmetric property of hers that the model has no table for like it reads friends and spouses: with the
+// rule on, a sibling stated one way is concluded the other (owner, 2026-12-10: "Why isn't the sibling symmetry working?").
+test('the Symmetric rule concludes the mirror of a symmetric property the model has no table for, in the town and on her page', async () => {
+  const app = await startApp({ engine: 'typescript', port: PORT });
+  try {
+    await app.api('POST', '/api/concepts/edit', [{ op: 'addProperty', name: 'isSiblingOf', label: 'is sibling of' }, { op: 'patch', table: 'ERBTables', key: 'isSiblingOf', values: { IsSymmetric: true } }]);
+    await app.api('POST', '/api/sdlaf/edit', { edits: [{ op: 'insert', table: 'OtherFacts', values: { OtherFactId: 'Stan|isSiblingOf|Shelly', Reasoning: 'south-park', Subject: 'Stan', Property: 'isSiblingOf', ObjectText: 'Shelly', StatedSeq: 1 } }] });
+    const concluded = async () => (await app.api('GET', '/api/sdlaf')).conclusions;
+    const hers = async () => (await app.api('GET', '/api/page')).edges.filter((e) => e.is_conclusion).map((e) => `${e.subject_label} ${e.property_label} ${e.object_text}`);
+    assert.ok(!(await concluded()).includes('Shelly|isSiblingOf|Stan'), 'the rule is off: nothing is concluded');
+    await app.api('POST', '/api/rules/symmetric/switch', { on: true });
+    assert.ok((await hers()).includes('Shelly is sibling of Stan'), 'her page concludes it');
+    assert.ok((await concluded()).includes('Shelly|isSiblingOf|Stan'), 'and so does the town');
+    const town = await app.api('GET', '/api/sdlaf');
+    assert.equal(town.tables.Reasoning.rows[0].CountOfMirroredOtherFacts, 1, 'counted with the other conclusions');
+    assert.match(town.tables.Reasoning.rows[0].Summary, /1 conclusions/);
+    // Stated both ways: nothing to conclude.
+    await app.api('POST', '/api/sdlaf/edit', { edits: [{ op: 'insert', table: 'OtherFacts', values: { OtherFactId: 'Shelly|isSiblingOf|Stan', Reasoning: 'south-park', Subject: 'Shelly', Property: 'isSiblingOf', ObjectText: 'Stan', StatedSeq: 2 } }] });
+    assert.ok(!(await concluded()).includes('Shelly|isSiblingOf|Stan'), 'a mirror that is stated is not concluded');
+  } finally { app.stop(); }
+});

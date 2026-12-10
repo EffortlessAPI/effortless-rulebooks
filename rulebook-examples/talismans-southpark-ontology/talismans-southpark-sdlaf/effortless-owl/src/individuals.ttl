@@ -3119,6 +3119,21 @@ south-park-ontology-in-sdlaf:FactPatterns-setting-BigSchoolMoreThan a south-park
     south-park-ontology-in-sdlaf:isAddition true ;
     south-park-ontology-in-sdlaf:sortOrder 46 .
 
+south-park-ontology-in-sdlaf:concluded-other-symmetric a south-park-ontology-in-sdlaf:FactPatterns ;
+    erb:key "concluded:other:symmetric" ;
+    south-park-ontology-in-sdlaf:factPatternId "concluded:other:symmetric" ;
+    south-park-ontology-in-sdlaf:kind "conclusion" ;
+    south-park-ontology-in-sdlaf:wording "other symmetric links" ;
+    south-park-ontology-in-sdlaf:tableName "OtherFacts" ;
+    south-park-ontology-in-sdlaf:subjectField "ObjectText" ;
+    south-park-ontology-in-sdlaf:objectField "Subject" ;
+    south-park-ontology-in-sdlaf:flagField "MirrorIsConcluded" ;
+    south-park-ontology-in-sdlaf:propertyField "Property" ;
+    south-park-ontology-in-sdlaf:rule "symmetric" ;
+    south-park-ontology-in-sdlaf:countField "CountOfMirroredOtherFacts" ;
+    south-park-ontology-in-sdlaf:isAddition false ;
+    south-park-ontology-in-sdlaf:sortOrder 47 .
+
 # === Individuals: Friendships ===
 
 south-park-ontology-in-sdlaf:Stan-isFriendOf-Kyle a south-park-ontology-in-sdlaf:Friendships ;
@@ -3739,6 +3754,41 @@ south-park-ontology-in-sdlaf:add-fact-whom a south-park-ontology-in-sdlaf:PageTe
     erb:key "add-fact-whom" ;
     south-park-ontology-in-sdlaf:pageTextId "add-fact-whom" ;
     south-park-ontology-in-sdlaf:text "Whom" .
+
+south-park-ontology-in-sdlaf:add-property-title a south-park-ontology-in-sdlaf:PageTexts ;
+    erb:key "add-property-title" ;
+    south-park-ontology-in-sdlaf:pageTextId "add-property-title" ;
+    south-park-ontology-in-sdlaf:text "Add a property" .
+
+south-park-ontology-in-sdlaf:add-property-name a south-park-ontology-in-sdlaf:PageTexts ;
+    erb:key "add-property-name" ;
+    south-park-ontology-in-sdlaf:pageTextId "add-property-name" ;
+    south-park-ontology-in-sdlaf:text "name it, like favorite color" .
+
+south-park-ontology-in-sdlaf:add-property-text a south-park-ontology-in-sdlaf:PageTexts ;
+    erb:key "add-property-text" ;
+    south-park-ontology-in-sdlaf:pageTextId "add-property-text" ;
+    south-park-ontology-in-sdlaf:text "text" .
+
+south-park-ontology-in-sdlaf:add-property-number a south-park-ontology-in-sdlaf:PageTexts ;
+    erb:key "add-property-number" ;
+    south-park-ontology-in-sdlaf:pageTextId "add-property-number" ;
+    south-park-ontology-in-sdlaf:text "number" .
+
+south-park-ontology-in-sdlaf:add-property-person a south-park-ontology-in-sdlaf:PageTexts ;
+    erb:key "add-property-person" ;
+    south-park-ontology-in-sdlaf:pageTextId "add-property-person" ;
+    south-park-ontology-in-sdlaf:text "another person or place" .
+
+south-park-ontology-in-sdlaf:add-property-button a south-park-ontology-in-sdlaf:PageTexts ;
+    erb:key "add-property-button" ;
+    south-park-ontology-in-sdlaf:pageTextId "add-property-button" ;
+    south-park-ontology-in-sdlaf:text "Add property" .
+
+south-park-ontology-in-sdlaf:add-property-done a south-park-ontology-in-sdlaf:PageTexts ;
+    erb:key "add-property-done" ;
+    south-park-ontology-in-sdlaf:pageTextId "add-property-done" ;
+    south-park-ontology-in-sdlaf:text "{name} is a property of the town now: every card can state it" .
 
 south-park-ontology-in-sdlaf:add-fact-value a south-park-ontology-in-sdlaf:PageTexts ;
     erb:key "add-fact-value" ;

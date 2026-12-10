@@ -306,6 +306,13 @@ classes:
           erb:fieldType: aggregation
           erb:nullable: false
           erb:formula: =COUNTIFS(Friendships!{{Reasoning}}, Reasoning!{{ReasoningId}}, Friendships!{{MirrorIsConcluded}}, TRUE())
+      CountOfMirroredOtherFacts:
+        description: Facts about her other properties that the Symmetric rule concludes.
+        range: integer
+        annotations:
+          erb:fieldType: aggregation
+          erb:nullable: false
+          erb:formula: =COUNTIFS(OtherFacts!{{Reasoning}}, Reasoning!{{ReasoningId}}, OtherFacts!{{MirrorIsConcluded}}, TRUE())
       CountOfGrandparentConclusions:
         description: isGrandparentOf facts the Property chain rule concludes, each pair once.
         range: integer
@@ -353,7 +360,7 @@ classes:
         range: integer
         annotations:
           erb:fieldType: calculated
-          erb:formula: ={{CountOfChildOfConclusions}} + {{CountOfParentOfConclusions}} + {{CountOfMirroredMarriages}} + {{CountOfMirroredFriendships}} + {{CountOfGrandparentConclusions}} + {{CountOfAncestorsFromParenthoods}} + {{CountOfAncestorsThroughOthers}} + {{CountOfPersonConclusions}} + {{CountOfStudentConclusions}} + {{CountOfSchoolConclusions}}
+          erb:formula: ={{CountOfChildOfConclusions}} + {{CountOfParentOfConclusions}} + {{CountOfMirroredMarriages}} + {{CountOfMirroredFriendships}} + {{CountOfGrandparentConclusions}} + {{CountOfAncestorsFromParenthoods}} + {{CountOfAncestorsThroughOthers}} + {{CountOfPersonConclusions}} + {{CountOfStudentConclusions}} + {{CountOfSchoolConclusions}} + {{CountOfMirroredOtherFacts}}
       CountOfContradictions:
         description: Parenthoods the Disjoint rule objects to.
         range: integer
@@ -1730,6 +1737,55 @@ classes:
         description: When it was stated.
         range: integer
         required: true
+      SymmetricIsOn:
+        description: The Symmetric rule's switch.
+        range: boolean
+        annotations:
+          erb:fieldType: lookup
+          erb:formula: =INDEX(Reasoning!{{SymmetricIsOn}}, MATCH({{Reasoning}}, Reasoning!{{ReasoningId}}, 0))
+      PropertyIsSymmetric:
+        description: Whether the fact's property is symmetric.
+        range: boolean
+        annotations:
+          erb:fieldType: lookup
+          erb:formula: =INDEX(OtherProperties!{{IsSymmetric}}, MATCH({{Property}}, OtherProperties!{{OtherPropertyId}}, 0))
+      PropertyIsIndividual:
+        description: Whether the fact's property takes individuals as its values (a link) and not a text or a number.
+        range: boolean
+        annotations:
+          erb:fieldType: lookup
+          erb:formula: =INDEX(OtherProperties!{{ValueIsIndividual}}, MATCH({{Property}}, OtherProperties!{{OtherPropertyId}}, 0))
+      PairKey:
+        description: 'The fact as one text: its property, its subject and its object.'
+        range: string
+        annotations:
+          erb:fieldType: calculated
+          erb:formula: =CONCAT({{Property}}, "|", {{Subject}}, "|", {{ObjectText}})
+      ReverseKey:
+        description: The same fact read from the other end.
+        range: string
+        annotations:
+          erb:fieldType: calculated
+          erb:formula: =CONCAT({{Property}}, "|", {{ObjectText}}, "|", {{Subject}})
+      ReverseStatedCount:
+        description: Facts stating the same link from the other end.
+        range: integer
+        annotations:
+          erb:fieldType: aggregation
+          erb:nullable: false
+          erb:formula: =COUNTIFS(OtherFacts!{{PairKey}}, {{ReverseKey}})
+      ReverseIsStated:
+        description: The other end states it too.
+        range: boolean
+        annotations:
+          erb:fieldType: calculated
+          erb:formula: ={{ReverseStatedCount}} > 0
+      MirrorIsConcluded:
+        description: 'The mirrored fact is a conclusion: the property is a symmetric link, the Symmetric rule is on and the other end did not state it.'
+        range: boolean
+        annotations:
+          erb:fieldType: calculated
+          erb:formula: =IF(AND({{SymmetricIsOn}}, {{PropertyIsSymmetric}}, {{PropertyIsIndividual}}, NOT({{ReverseIsStated}})), TRUE())
   OtherProperties:
     description: 'Her properties that no FactPatterns row gives a table or a column: a property added in her ontology or its concept form (favoriteColor, say). Each is a row here, as her Properties table has it, so this model can say whatever her ontology can; the values stated with it are OtherFacts. The rows follow her ontology (it is where a property is added, renamed or removed). Give a property a column or a table and a FactPatterns row, and it leaves this table.'
     attributes:
@@ -1768,6 +1824,9 @@ classes:
         description: Her ontology keeps one current value of the property per individual.
         range: boolean
         required: true
+      IsSymmetric:
+        description: 'Whether the property is symmetric in her ontology: with the Symmetric rule on, a fact stated one way is concluded the other (OtherFacts MirrorIsConcluded).'
+        range: boolean
       SortOrder:
         description: Position among her properties.
         range: integer

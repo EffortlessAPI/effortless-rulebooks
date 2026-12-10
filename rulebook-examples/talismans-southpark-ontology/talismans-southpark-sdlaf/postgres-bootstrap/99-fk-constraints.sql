@@ -120,6 +120,9 @@ ALTER TABLE role_records ADD CONSTRAINT fk_role_records_individual
 ALTER TABLE other_facts DROP CONSTRAINT IF EXISTS fk_other_facts_reasoning;
 ALTER TABLE other_facts ADD CONSTRAINT fk_other_facts_reasoning
   FOREIGN KEY (reasoning) REFERENCES reasoning (reasoning_id);
+ALTER TABLE other_facts DROP CONSTRAINT IF EXISTS fk_other_facts_property;
+ALTER TABLE other_facts ADD CONSTRAINT fk_other_facts_property
+  FOREIGN KEY (property) REFERENCES other_properties (other_property_id);
 
 -- OtherProperties
 ALTER TABLE other_properties DROP CONSTRAINT IF EXISTS fk_other_properties_reasoning;
@@ -131,4 +134,4 @@ ALTER TABLE vocabulary_links DROP CONSTRAINT IF EXISTS fk_vocabulary_links_vocab
 ALTER TABLE vocabulary_links ADD CONSTRAINT fk_vocabulary_links_vocabulary
   FOREIGN KEY (vocabulary) REFERENCES vocabularies (vocabulary_id);
 
--- 31 FK constraint(s) declared (off unless EFFORTLESS_ENFORCE_FKS=true).
+-- 32 FK constraint(s) declared (off unless EFFORTLESS_ENFORCE_FKS=true).

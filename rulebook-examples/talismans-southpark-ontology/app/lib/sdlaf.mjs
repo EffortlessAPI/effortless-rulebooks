@@ -366,7 +366,7 @@ export function outcome(sdlaf, rows) {
   for (const f of said.facts) if (f.kind !== 'record') inEffect.add(factId(f.subject, f.property, f.object ?? f.value));
   for (const f of said.others) inEffect.add(factId(f.subject, f.property, f.text));
   for (const p of P.of('record')) for (const r of rows[p.TableName]) if (on(r[p.InEffectField])) inEffect.add(factId(r[p.SubjectField], p.Property, spoken(r[p.ObjectField])));
-  for (const p of P.of('conclusion')) for (const r of rows[p.TableName]) if (on(r[p.FlagField])) conclusions.add(factId(r[p.SubjectField], p.Property, blank(p.ObjectClass) ? r[p.ObjectField] : p.ObjectClass));
+  for (const p of P.of('conclusion')) for (const r of rows[p.TableName]) if (on(r[p.FlagField])) conclusions.add(factId(r[p.SubjectField], blank(p.PropertyField) ? p.Property : r[p.PropertyField], blank(p.ObjectClass) ? r[p.ObjectField] : p.ObjectClass));
   for (const p of P.of('contradiction')) {
     const [first, second] = String(p.Property).split('~');
     for (const r of rows[p.TableName]) if (on(r[p.FlagField])) contradictions.add(`${factId(r[p.SubjectField], first, r[p.ObjectField])}~${second}`);

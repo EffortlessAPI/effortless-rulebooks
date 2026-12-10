@@ -68,6 +68,7 @@ SELECT
   calc_reasoning_count_of_parent_of_conclusions(t.reasoning_id) AS count_of_parent_of_conclusions,-- isParentOf facts the Inverse rule concludes.
   calc_reasoning_count_of_mirrored_marriages(t.reasoning_id) AS count_of_mirrored_marriages,-- isSpouseOf facts the Symmetric rule concludes.
   calc_reasoning_count_of_mirrored_friendships(t.reasoning_id) AS count_of_mirrored_friendships,-- isFriendOf facts the Symmetric rule concludes.
+  calc_reasoning_count_of_mirrored_other_facts(t.reasoning_id) AS count_of_mirrored_other_facts,-- Facts about her other properties that the Symmetric rule concludes.
   calc_reasoning_count_of_grandparent_conclusions(t.reasoning_id) AS count_of_grandparent_conclusions,-- isGrandparentOf facts the Property chain rule concludes, each pair once.
   calc_reasoning_count_of_person_conclusions(t.reasoning_id) AS count_of_person_conclusions,-- Individuals concluded (not asserted) to be a Person: by the Subclass rule, from being a Student.
   calc_reasoning_count_of_student_conclusions(t.reasoning_id) AS count_of_student_conclusions,-- Individuals concluded (not asserted) to be a Student: by the Domain and range rule.
@@ -419,7 +420,15 @@ SELECT
   t.subject,                                                                    -- The subject's key in her ontology.
   t.property,                                                                   -- The property's key in her ontology.
   t.object_text,                                                                -- The object's key, or the value.
-  t.stated_seq                                                                  -- When it was stated.
+  t.stated_seq,                                                                 -- When it was stated.
+  calc_other_facts_symmetric_is_on(t.other_fact_id) AS symmetric_is_on,         -- The Symmetric rule's switch.
+  calc_other_facts_property_is_symmetric(t.other_fact_id) AS property_is_symmetric,-- Whether the fact's property is symmetric.
+  calc_other_facts_property_is_individual(t.other_fact_id) AS property_is_individual,-- Whether the fact's property takes individuals as its values (a link) and not a text or a number.
+  calc_other_facts_pair_key(t.other_fact_id) AS pair_key,                       -- The fact as one text: its property, its subject and its object.
+  calc_other_facts_reverse_key(t.other_fact_id) AS reverse_key,                 -- The same fact read from the other end.
+  calc_other_facts_reverse_stated_count(t.other_fact_id) AS reverse_stated_count,-- Facts stating the same link from the other end.
+  calc_other_facts_reverse_is_stated(t.other_fact_id) AS reverse_is_stated,     -- The other end states it too.
+  calc_other_facts_mirror_is_concluded(t.other_fact_id) AS mirror_is_concluded  -- The mirrored fact is a conclusion: the property is a symmetric link, the Symmetric rule is on and the other end did not state it.
 FROM other_facts t;
 
 -- ----------------------------------------------------------------------------
@@ -438,6 +447,7 @@ SELECT
   t.domain_class,                                                               -- The class of what the property is about, if her ontology says one.
   t.range_class,                                                                -- The class of the individual an object property points at, if her ontology says one.
   t.has_one_current_value,                                                      -- Her ontology keeps one current value of the property per individual.
+  t.is_symmetric,                                                               -- Whether the property is symmetric in her ontology: with the Symmetric rule on, a fact stated one way is concluded the other (OtherFacts MirrorIsConcluded).
   t.sort_order,                                                                 -- Position among her properties.
   calc_other_properties_value_is_individual(t.other_property_id) AS value_is_individual,-- Its values are individuals of the town (an object property), not values such as a colour.
   calc_other_properties_count_of_stated_facts(t.other_property_id) AS count_of_stated_facts-- Stated facts that use the property.

@@ -2835,6 +2835,171 @@ south-park-ontology-in-sdlaf-shapes:OtherFacts_Name a sh:NodeShape ;
             }
         """ ;
     ] .
+south-park-ontology-in-sdlaf-shapes:OtherFacts_SymmetricIsOn a sh:NodeShape ;
+    sh:targetClass south-park-ontology-in-sdlaf:OtherFacts ;
+    sh:order 1 ;
+    sh:rule [
+        a sh:SPARQLRule ;
+        rdfs:label "rule_OtherFacts_SymmetricIsOn" ;
+        sh:construct """
+            PREFIX south-park-ontology-in-sdlaf: <https://example.org/south-park-ontology-in-sdlaf#>
+            PREFIX erb: <https://effortlessapi.com/ns/erb#>
+            CONSTRUCT {
+                $this south-park-ontology-in-sdlaf:symmetricIsOn ?_result .
+            }
+            WHERE {
+    $this a south-park-ontology-in-sdlaf:OtherFacts .
+                OPTIONAL { $this south-park-ontology-in-sdlaf:reasoning ?j0 . OPTIONAL { ?j0 erb:key ?j2_of . } BIND(COALESCE(?j2_of, STR(?j0)) AS ?j2) ?j1 erb:key ?j2 ; a south-park-ontology-in-sdlaf:Reasoning . OPTIONAL { ?j1 south-park-ontology-in-sdlaf:symmetricIsOn ?j3 . } }
+                BIND(?j3 AS ?_result)
+            }
+        """ ;
+    ] .
+south-park-ontology-in-sdlaf-shapes:OtherFacts_PropertyIsSymmetric a sh:NodeShape ;
+    sh:targetClass south-park-ontology-in-sdlaf:OtherFacts ;
+    sh:order 1 ;
+    sh:rule [
+        a sh:SPARQLRule ;
+        rdfs:label "rule_OtherFacts_PropertyIsSymmetric" ;
+        sh:construct """
+            PREFIX south-park-ontology-in-sdlaf: <https://example.org/south-park-ontology-in-sdlaf#>
+            PREFIX erb: <https://effortlessapi.com/ns/erb#>
+            CONSTRUCT {
+                $this south-park-ontology-in-sdlaf:propertyIsSymmetric ?_result .
+            }
+            WHERE {
+    $this a south-park-ontology-in-sdlaf:OtherFacts .
+                OPTIONAL { $this south-park-ontology-in-sdlaf:property ?j0 . OPTIONAL { ?j0 erb:key ?j2_of . } BIND(COALESCE(?j2_of, STR(?j0)) AS ?j2) ?j1 erb:key ?j2 ; a south-park-ontology-in-sdlaf:OtherProperties . OPTIONAL { ?j1 south-park-ontology-in-sdlaf:isSymmetric ?j3 . } }
+                BIND(?j3 AS ?_result)
+            }
+        """ ;
+    ] .
+south-park-ontology-in-sdlaf-shapes:OtherFacts_PropertyIsIndividual a sh:NodeShape ;
+    sh:targetClass south-park-ontology-in-sdlaf:OtherFacts ;
+    sh:order 2 ;
+    sh:rule [
+        a sh:SPARQLRule ;
+        rdfs:label "rule_OtherFacts_PropertyIsIndividual" ;
+        sh:construct """
+            PREFIX south-park-ontology-in-sdlaf: <https://example.org/south-park-ontology-in-sdlaf#>
+            PREFIX erb: <https://effortlessapi.com/ns/erb#>
+            CONSTRUCT {
+                $this south-park-ontology-in-sdlaf:propertyIsIndividual ?_result .
+            }
+            WHERE {
+    $this a south-park-ontology-in-sdlaf:OtherFacts .
+                OPTIONAL { $this south-park-ontology-in-sdlaf:property ?j0 . OPTIONAL { ?j0 erb:key ?j2_of . } BIND(COALESCE(?j2_of, STR(?j0)) AS ?j2) ?j1 erb:key ?j2 ; a south-park-ontology-in-sdlaf:OtherProperties . OPTIONAL { ?j1 south-park-ontology-in-sdlaf:valueIsIndividual ?j3 . } }
+                BIND(?j3 AS ?_result)
+            }
+        """ ;
+    ] .
+south-park-ontology-in-sdlaf-shapes:OtherFacts_PairKey a sh:NodeShape ;
+    sh:targetClass south-park-ontology-in-sdlaf:OtherFacts ;
+    sh:order 1 ;
+    sh:rule [
+        a sh:SPARQLRule ;
+        rdfs:label "rule_OtherFacts_PairKey" ;
+        sh:construct """
+            PREFIX south-park-ontology-in-sdlaf: <https://example.org/south-park-ontology-in-sdlaf#>
+            PREFIX erb: <https://effortlessapi.com/ns/erb#>
+            CONSTRUCT {
+                $this south-park-ontology-in-sdlaf:pairKey ?_result .
+            }
+            WHERE {
+    $this a south-park-ontology-in-sdlaf:OtherFacts .
+    OPTIONAL { $this south-park-ontology-in-sdlaf:objectText ?object_text . OPTIONAL { ?object_text erb:key ?object_text__key . } }
+    OPTIONAL { $this south-park-ontology-in-sdlaf:property ?property . OPTIONAL { ?property erb:key ?property__key . } }
+    OPTIONAL { $this south-park-ontology-in-sdlaf:subject ?subject . OPTIONAL { ?subject erb:key ?subject__key . } }
+                BIND(CONCAT(COALESCE(COALESCE(?property__key, IF(isIRI(?property), REPLACE(STR(?property), "^.*[#/]", ""), STR(?property))), ""), "|", COALESCE(COALESCE(?subject__key, IF(isIRI(?subject), REPLACE(STR(?subject), "^.*[#/]", ""), STR(?subject))), ""), "|", COALESCE(COALESCE(?object_text__key, IF(isIRI(?object_text), REPLACE(STR(?object_text), "^.*[#/]", ""), STR(?object_text))), "")) AS ?_result)
+            }
+        """ ;
+    ] .
+south-park-ontology-in-sdlaf-shapes:OtherFacts_ReverseKey a sh:NodeShape ;
+    sh:targetClass south-park-ontology-in-sdlaf:OtherFacts ;
+    sh:order 1 ;
+    sh:rule [
+        a sh:SPARQLRule ;
+        rdfs:label "rule_OtherFacts_ReverseKey" ;
+        sh:construct """
+            PREFIX south-park-ontology-in-sdlaf: <https://example.org/south-park-ontology-in-sdlaf#>
+            PREFIX erb: <https://effortlessapi.com/ns/erb#>
+            CONSTRUCT {
+                $this south-park-ontology-in-sdlaf:reverseKey ?_result .
+            }
+            WHERE {
+    $this a south-park-ontology-in-sdlaf:OtherFacts .
+    OPTIONAL { $this south-park-ontology-in-sdlaf:objectText ?object_text . OPTIONAL { ?object_text erb:key ?object_text__key . } }
+    OPTIONAL { $this south-park-ontology-in-sdlaf:property ?property . OPTIONAL { ?property erb:key ?property__key . } }
+    OPTIONAL { $this south-park-ontology-in-sdlaf:subject ?subject . OPTIONAL { ?subject erb:key ?subject__key . } }
+                BIND(CONCAT(COALESCE(COALESCE(?property__key, IF(isIRI(?property), REPLACE(STR(?property), "^.*[#/]", ""), STR(?property))), ""), "|", COALESCE(COALESCE(?object_text__key, IF(isIRI(?object_text), REPLACE(STR(?object_text), "^.*[#/]", ""), STR(?object_text))), ""), "|", COALESCE(COALESCE(?subject__key, IF(isIRI(?subject), REPLACE(STR(?subject), "^.*[#/]", ""), STR(?subject))), "")) AS ?_result)
+            }
+        """ ;
+    ] .
+south-park-ontology-in-sdlaf-shapes:OtherFacts_ReverseStatedCount a sh:NodeShape ;
+    sh:targetClass south-park-ontology-in-sdlaf:OtherFacts ;
+    sh:order 2 ;
+    sh:rule [
+        a sh:SPARQLRule ;
+        rdfs:label "rule_OtherFacts_ReverseStatedCount" ;
+        sh:construct """
+            PREFIX south-park-ontology-in-sdlaf: <https://example.org/south-park-ontology-in-sdlaf#>
+            PREFIX erb: <https://effortlessapi.com/ns/erb#>
+            CONSTRUCT {
+                $this south-park-ontology-in-sdlaf:reverseStatedCount ?_result .
+            }
+            WHERE {
+    $this a south-park-ontology-in-sdlaf:OtherFacts .
+                OPTIONAL {
+                    SELECT $this (COUNT(?child) AS ?_agg1) WHERE {
+                        $this a south-park-ontology-in-sdlaf:OtherFacts .
+                    ?child a south-park-ontology-in-sdlaf:OtherFacts .
+                    ?child south-park-ontology-in-sdlaf:pairKey ?backfk . OPTIONAL { ?backfk erb:key ?backfk__key . }
+                    $this south-park-ontology-in-sdlaf:reverseKey ?backpv . OPTIONAL { ?backpv erb:key ?backpv__key . }
+                    FILTER(COALESCE(?backfk__key, STR(?backfk)) = COALESCE(?backpv__key, STR(?backpv)))
+                    } GROUP BY $this
+                }
+                BIND(COALESCE(?_agg1, 0) AS ?_result)
+            }
+        """ ;
+    ] .
+south-park-ontology-in-sdlaf-shapes:OtherFacts_ReverseIsStated a sh:NodeShape ;
+    sh:targetClass south-park-ontology-in-sdlaf:OtherFacts ;
+    sh:order 3 ;
+    sh:rule [
+        a sh:SPARQLRule ;
+        rdfs:label "rule_OtherFacts_ReverseIsStated" ;
+        sh:construct """
+            PREFIX south-park-ontology-in-sdlaf: <https://example.org/south-park-ontology-in-sdlaf#>
+            CONSTRUCT {
+                $this south-park-ontology-in-sdlaf:reverseIsStated ?_result .
+            }
+            WHERE {
+    $this a south-park-ontology-in-sdlaf:OtherFacts .
+    OPTIONAL { $this south-park-ontology-in-sdlaf:reverseStatedCount ?reverse_stated_count . }
+                BIND((COALESCE(?reverse_stated_count, 0) > 0) AS ?_result)
+            }
+        """ ;
+    ] .
+south-park-ontology-in-sdlaf-shapes:OtherFacts_MirrorIsConcluded a sh:NodeShape ;
+    sh:targetClass south-park-ontology-in-sdlaf:OtherFacts ;
+    sh:order 4 ;
+    sh:rule [
+        a sh:SPARQLRule ;
+        rdfs:label "rule_OtherFacts_MirrorIsConcluded" ;
+        sh:construct """
+            PREFIX south-park-ontology-in-sdlaf: <https://example.org/south-park-ontology-in-sdlaf#>
+            CONSTRUCT {
+                $this south-park-ontology-in-sdlaf:mirrorIsConcluded ?_result .
+            }
+            WHERE {
+    $this a south-park-ontology-in-sdlaf:OtherFacts .
+    OPTIONAL { $this south-park-ontology-in-sdlaf:propertyIsIndividual ?property_is_individual . }
+    OPTIONAL { $this south-park-ontology-in-sdlaf:propertyIsSymmetric ?property_is_symmetric . }
+    OPTIONAL { $this south-park-ontology-in-sdlaf:reverseIsStated ?reverse_is_stated . }
+    OPTIONAL { $this south-park-ontology-in-sdlaf:symmetricIsOn ?symmetric_is_on . }
+                BIND(IF(COALESCE((COALESCE(?symmetric_is_on, false) && COALESCE(?property_is_symmetric, false) && COALESCE(?property_is_individual, false) && COALESCE((!(COALESCE(?reverse_is_stated, false))), false)), false), true, "") AS ?_result)
+            }
+        """ ;
+    ] .
 
 # === Rules for OtherProperties ===
 south-park-ontology-in-sdlaf-shapes:OtherProperties_Name a sh:NodeShape ;
@@ -3811,6 +3976,33 @@ south-park-ontology-in-sdlaf-shapes:Reasoning_CountOfMirroredFriendships a sh:No
             }
         """ ;
     ] .
+south-park-ontology-in-sdlaf-shapes:Reasoning_CountOfMirroredOtherFacts a sh:NodeShape ;
+    sh:targetClass south-park-ontology-in-sdlaf:Reasoning ;
+    sh:order 5 ;
+    sh:rule [
+        a sh:SPARQLRule ;
+        rdfs:label "rule_Reasoning_CountOfMirroredOtherFacts" ;
+        sh:construct """
+            PREFIX south-park-ontology-in-sdlaf: <https://example.org/south-park-ontology-in-sdlaf#>
+            PREFIX erb: <https://effortlessapi.com/ns/erb#>
+            CONSTRUCT {
+                $this south-park-ontology-in-sdlaf:countOfMirroredOtherFacts ?_result .
+            }
+            WHERE {
+    $this a south-park-ontology-in-sdlaf:Reasoning .
+                OPTIONAL {
+                    SELECT $this (COUNT(?child) AS ?_agg1) WHERE {
+                        $this a south-park-ontology-in-sdlaf:Reasoning .
+                    ?child a south-park-ontology-in-sdlaf:OtherFacts .
+                    ?child south-park-ontology-in-sdlaf:reasoning $this .
+                    OPTIONAL { ?child south-park-ontology-in-sdlaf:mirrorIsConcluded ?c2 . OPTIONAL { ?c2 erb:key ?c2__key . } }
+                    FILTER(BOUND(?c2) && ?c2 = true)
+                    } GROUP BY $this
+                }
+                BIND(COALESCE(?_agg1, 0) AS ?_result)
+            }
+        """ ;
+    ] .
 south-park-ontology-in-sdlaf-shapes:Reasoning_CountOfGrandparentConclusions a sh:NodeShape ;
     sh:targetClass south-park-ontology-in-sdlaf:Reasoning ;
     sh:order 8 ;
@@ -3992,11 +4184,12 @@ south-park-ontology-in-sdlaf-shapes:Reasoning_CountOfConclusions a sh:NodeShape 
     OPTIONAL { $this south-park-ontology-in-sdlaf:countOfGrandparentConclusions ?count_of_grandparent_conclusions . }
     OPTIONAL { $this south-park-ontology-in-sdlaf:countOfMirroredFriendships ?count_of_mirrored_friendships . }
     OPTIONAL { $this south-park-ontology-in-sdlaf:countOfMirroredMarriages ?count_of_mirrored_marriages . }
+    OPTIONAL { $this south-park-ontology-in-sdlaf:countOfMirroredOtherFacts ?count_of_mirrored_other_facts . }
     OPTIONAL { $this south-park-ontology-in-sdlaf:countOfParentOfConclusions ?count_of_parent_of_conclusions . }
     OPTIONAL { $this south-park-ontology-in-sdlaf:countOfPersonConclusions ?count_of_person_conclusions . }
     OPTIONAL { $this south-park-ontology-in-sdlaf:countOfSchoolConclusions ?count_of_school_conclusions . }
     OPTIONAL { $this south-park-ontology-in-sdlaf:countOfStudentConclusions ?count_of_student_conclusions . }
-                BIND(ROUND((((((((((COALESCE(?count_of_child_of_conclusions, 0) + COALESCE(?count_of_parent_of_conclusions, 0)) + COALESCE(?count_of_mirrored_marriages, 0)) + COALESCE(?count_of_mirrored_friendships, 0)) + COALESCE(?count_of_grandparent_conclusions, 0)) + COALESCE(?count_of_ancestors_from_parenthoods, 0)) + COALESCE(?count_of_ancestors_through_others, 0)) + COALESCE(?count_of_person_conclusions, 0)) + COALESCE(?count_of_student_conclusions, 0)) + COALESCE(?count_of_school_conclusions, 0))) AS ?_result)
+                BIND(ROUND(((((((((((COALESCE(?count_of_child_of_conclusions, 0) + COALESCE(?count_of_parent_of_conclusions, 0)) + COALESCE(?count_of_mirrored_marriages, 0)) + COALESCE(?count_of_mirrored_friendships, 0)) + COALESCE(?count_of_grandparent_conclusions, 0)) + COALESCE(?count_of_ancestors_from_parenthoods, 0)) + COALESCE(?count_of_ancestors_through_others, 0)) + COALESCE(?count_of_person_conclusions, 0)) + COALESCE(?count_of_student_conclusions, 0)) + COALESCE(?count_of_school_conclusions, 0)) + COALESCE(?count_of_mirrored_other_facts, 0))) AS ?_result)
             }
         """ ;
     ] .
@@ -4430,4 +4623,4 @@ south-park-ontology-in-sdlaf-shapes:VocabularyLinksCardinality a sh:NodeShape ;
     sh:targetClass south-park-ontology-in-sdlaf:VocabularyLinks ;
     sh:property [ sh:path south-park-ontology-in-sdlaf:vocabulary ; sh:maxCount 1 ] .
 
-# Generated 200 SHACL rules
+# Generated 209 SHACL rules

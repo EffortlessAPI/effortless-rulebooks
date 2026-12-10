@@ -142,14 +142,21 @@
       }
     }
     const facts = [];
+    const links = new Map(otherLinks().map((l) => [l.Property, l]));
     const gather = (p, state) => {
       const t = table(p.TableName);
       for (const r of t.rows) {
         if (state === 'stated' ? !(isBlank(p.FlagField) || r[p.FlagField] === true) : r[p.FlagField] !== true) continue;
         if (isBlank(r[p.SubjectField]) || isBlank(r[p.ObjectField])) continue;
-        if (!isBlank(p.PropertyField) && r[p.PropertyField] !== p.Property) continue;      // one property's rows of a table that holds several
-        const s = String(r[p.SubjectField]), o = String(r[p.ObjectField]), id = factId(s, p.Property, o);
-        facts.push({ id, state, p, key: r[t.key], s, o, bad: clashing.has(id), rules: state === 'concluded' ? rulesOf.get(p.FactPatternId) : [] });
+        // A table that holds the facts of several properties (the other facts): a link pattern is one property's rows; a conclusion
+        // pattern reads the property from each row, and says it as that property does.
+        let q = p;
+        if (!isBlank(p.PropertyField)) {
+          if (state === 'stated') { if (r[p.PropertyField] !== p.Property) continue; }
+          else { const l = links.get(r[p.PropertyField]); if (!l) continue; q = { ...p, Property: l.Property, Wording: l.Wording, InverseWording: l.InverseWording }; }
+        }
+        const s = String(r[p.SubjectField]), o = String(r[p.ObjectField]), id = factId(s, q.Property, o);
+        facts.push({ id, state, p: q, key: r[t.key], s, o, bad: clashing.has(id), rules: state === 'concluded' ? rulesOf.get(p.FactPatternId) : [] });
       }
     };
     for (const p of linkKinds()) gather(p, 'stated');
@@ -173,7 +180,7 @@
   function otherProps() {
     return kind('properties').flatMap((p) => {
       const t = table(p.TableName);
-      return t.rows.map((r) => ({ id: String(r[t.key]), wording: r[p.ObjectField], individuals: r[p.FlagField] === true, symmetric: !isBlank(p.SubjectField) && r[p.SubjectField] === true }));
+      return t.rows.map((r) => ({ id: String(r[t.key]), wording: r[p.ObjectField], individuals: r[p.FlagField] === true }));
     });
   }
   // A property of hers whose values are individuals (a sibling, a mentor) and that the model has no table for is a link like
@@ -182,7 +189,7 @@
   // property's: the same fields, with the property's own name.
   const otherLinks = () => otherProps().filter((op) => op.individuals).map((op) => {
     const o = kind('other')[0];
-    return { FactPatternId: `other:${op.id}`, Kind: 'link', Property: op.id, Wording: op.wording, InverseWording: op.symmetric ? op.wording : null, TableName: o.TableName, SubjectField: o.SubjectField, ObjectField: o.ObjectField,
+    return { FactPatternId: `other:${op.id}`, Kind: 'link', Property: op.id, Wording: op.wording, InverseWording: null, TableName: o.TableName, SubjectField: o.SubjectField, ObjectField: o.ObjectField,
       FlagField: null, PropertyField: o.PropertyField, SeqField: o.SeqField, IsAddition: false };
   });
   const linkKinds = () => [...kind('link'), ...otherLinks()];

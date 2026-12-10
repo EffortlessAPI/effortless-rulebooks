@@ -79,13 +79,13 @@ def calc_reasoning_count_of_stated_facts(count_of_stated_parent_of, count_of_sta
     """
     return _erb.erb_integer(_erb.erb_add(_erb.erb_add(_erb.erb_add(_erb.erb_add(_erb.erb_add(_erb.erb_add(_erb.erb_add(_erb.erb_add(_erb.erb_add(count_of_stated_parent_of, count_of_stated_child_of), count_of_stated_marriages), count_of_stated_friendships), count_of_stated_enrollments), count_of_stated_ancestries), count_of_stated_individual_facts), count_of_current_grade_levels), count_of_current_roles), count_of_other_facts))
 
-def calc_reasoning_count_of_conclusions(count_of_child_of_conclusions, count_of_parent_of_conclusions, count_of_mirrored_marriages, count_of_mirrored_friendships, count_of_grandparent_conclusions, count_of_ancestors_from_parenthoods, count_of_ancestors_through_others, count_of_person_conclusions, count_of_student_conclusions, count_of_school_conclusions):
+def calc_reasoning_count_of_conclusions(count_of_child_of_conclusions, count_of_parent_of_conclusions, count_of_mirrored_marriages, count_of_mirrored_friendships, count_of_grandparent_conclusions, count_of_ancestors_from_parenthoods, count_of_ancestors_through_others, count_of_person_conclusions, count_of_student_conclusions, count_of_school_conclusions, count_of_mirrored_other_facts):
     """
     Every fact the rules conclude that nobody stated.
     
-    Formula: ={{CountOfChildOfConclusions}} + {{CountOfParentOfConclusions}} + {{CountOfMirroredMarriages}} + {{CountOfMirroredFriendships}} + {{CountOfGrandparentConclusions}} + {{CountOfAncestorsFromParenthoods}} + {{CountOfAncestorsThroughOthers}} + {{CountOfPersonConclusions}} + {{CountOfStudentConclusions}} + {{CountOfSchoolConclusions}}
+    Formula: ={{CountOfChildOfConclusions}} + {{CountOfParentOfConclusions}} + {{CountOfMirroredMarriages}} + {{CountOfMirroredFriendships}} + {{CountOfGrandparentConclusions}} + {{CountOfAncestorsFromParenthoods}} + {{CountOfAncestorsThroughOthers}} + {{CountOfPersonConclusions}} + {{CountOfStudentConclusions}} + {{CountOfSchoolConclusions}} + {{CountOfMirroredOtherFacts}}
     """
-    return _erb.erb_integer(_erb.erb_add(_erb.erb_add(_erb.erb_add(_erb.erb_add(_erb.erb_add(_erb.erb_add(_erb.erb_add(_erb.erb_add(_erb.erb_add(count_of_child_of_conclusions, count_of_parent_of_conclusions), count_of_mirrored_marriages), count_of_mirrored_friendships), count_of_grandparent_conclusions), count_of_ancestors_from_parenthoods), count_of_ancestors_through_others), count_of_person_conclusions), count_of_student_conclusions), count_of_school_conclusions))
+    return _erb.erb_integer(_erb.erb_add(_erb.erb_add(_erb.erb_add(_erb.erb_add(_erb.erb_add(_erb.erb_add(_erb.erb_add(_erb.erb_add(_erb.erb_add(_erb.erb_add(count_of_child_of_conclusions, count_of_parent_of_conclusions), count_of_mirrored_marriages), count_of_mirrored_friendships), count_of_grandparent_conclusions), count_of_ancestors_from_parenthoods), count_of_ancestors_through_others), count_of_person_conclusions), count_of_student_conclusions), count_of_school_conclusions), count_of_mirrored_other_facts))
 
 def calc_reasoning_count_of_axiom_violations(count_of_self_parenthoods, count_of_reversed_parenthoods, count_of_self_marriages, count_of_self_friendships, count_of_person_schools):
     """
@@ -142,7 +142,7 @@ def compute_reasoning_fields(record: dict) -> dict:
         result['count_of_stated_facts'] = None
         result.setdefault('_erb_errors', {})['count_of_stated_facts'] = str(_field_exc)
     try:
-        result['count_of_conclusions'] = calc_reasoning_count_of_conclusions(result.get('count_of_child_of_conclusions'), result.get('count_of_parent_of_conclusions'), result.get('count_of_mirrored_marriages'), result.get('count_of_mirrored_friendships'), result.get('count_of_grandparent_conclusions'), result.get('count_of_ancestors_from_parenthoods'), result.get('count_of_ancestors_through_others'), result.get('count_of_person_conclusions'), result.get('count_of_student_conclusions'), result.get('count_of_school_conclusions'))
+        result['count_of_conclusions'] = calc_reasoning_count_of_conclusions(result.get('count_of_child_of_conclusions'), result.get('count_of_parent_of_conclusions'), result.get('count_of_mirrored_marriages'), result.get('count_of_mirrored_friendships'), result.get('count_of_grandparent_conclusions'), result.get('count_of_ancestors_from_parenthoods'), result.get('count_of_ancestors_through_others'), result.get('count_of_person_conclusions'), result.get('count_of_student_conclusions'), result.get('count_of_school_conclusions'), result.get('count_of_mirrored_other_facts'))
     except Exception as _field_exc:
         result['count_of_conclusions'] = None
         result.setdefault('_erb_errors', {})['count_of_conclusions'] = str(_field_exc)
@@ -1509,6 +1509,40 @@ def calc_other_facts_name(subject, property, object_text):
     """
     return (_erb.erb_text(subject) + ' ' + _erb.erb_text(property) + ' ' + _erb.erb_text(object_text))
 
+def calc_other_facts_pair_key(property, subject, object_text):
+    """
+    The fact as one text: its property, its subject and its object.
+    
+    Formula: =CONCAT({{Property}}, "|", {{Subject}}, "|", {{ObjectText}})
+    """
+    return (_erb.erb_text(property) + '|' + _erb.erb_text(subject) + '|' + _erb.erb_text(object_text))
+
+def calc_other_facts_reverse_key(property, object_text, subject):
+    """
+    The same fact read from the other end.
+    
+    Formula: =CONCAT({{Property}}, "|", {{ObjectText}}, "|", {{Subject}})
+    """
+    return (_erb.erb_text(property) + '|' + _erb.erb_text(object_text) + '|' + _erb.erb_text(subject))
+
+def calc_other_facts_reverse_is_stated(reverse_stated_count):
+    """
+    The other end states it too.
+    
+    Formula: ={{ReverseStatedCount}} > 0
+    """
+    return _erb.erb_cmp(reverse_stated_count, '>', 0)
+
+# Level 2
+
+def calc_other_facts_mirror_is_concluded(symmetric_is_on, property_is_symmetric, property_is_individual, reverse_is_stated):
+    """
+    The mirrored fact is a conclusion: the property is a symmetric link, the Symmetric rule is on and the other end did not state it.
+    
+    Formula: =IF(AND({{SymmetricIsOn}}, {{PropertyIsSymmetric}}, {{PropertyIsIndividual}}, NOT({{ReverseIsStated}})), TRUE())
+    """
+    return (True if _erb.erb_bool3(_erb.erb_and(_erb.erb_bool3(symmetric_is_on), _erb.erb_bool3(property_is_symmetric), _erb.erb_bool3(property_is_individual), _erb.erb_bool3(_erb.erb_not(_erb.erb_bool3(reverse_is_stated))))) else None)
+
 
 def compute_other_facts_fields(record: dict) -> dict:
     """
@@ -1524,9 +1558,31 @@ def compute_other_facts_fields(record: dict) -> dict:
     except Exception as _field_exc:
         result['name'] = None
         result.setdefault('_erb_errors', {})['name'] = str(_field_exc)
+    try:
+        result['pair_key'] = calc_other_facts_pair_key(result.get('property'), result.get('subject'), result.get('object_text'))
+    except Exception as _field_exc:
+        result['pair_key'] = None
+        result.setdefault('_erb_errors', {})['pair_key'] = str(_field_exc)
+    try:
+        result['reverse_key'] = calc_other_facts_reverse_key(result.get('property'), result.get('object_text'), result.get('subject'))
+    except Exception as _field_exc:
+        result['reverse_key'] = None
+        result.setdefault('_erb_errors', {})['reverse_key'] = str(_field_exc)
+    try:
+        result['reverse_is_stated'] = calc_other_facts_reverse_is_stated(result.get('reverse_stated_count'))
+    except Exception as _field_exc:
+        result['reverse_is_stated'] = None
+        result.setdefault('_erb_errors', {})['reverse_is_stated'] = str(_field_exc)
+
+    # Level 2 calculations
+    try:
+        result['mirror_is_concluded'] = calc_other_facts_mirror_is_concluded(result.get('symmetric_is_on'), result.get('property_is_symmetric'), result.get('property_is_individual'), result.get('reverse_is_stated'))
+    except Exception as _field_exc:
+        result['mirror_is_concluded'] = None
+        result.setdefault('_erb_errors', {})['mirror_is_concluded'] = str(_field_exc)
 
     # Convert empty strings to None for string fields
-    for key in ['name']:
+    for key in ['name', 'pair_key', 'reverse_key']:
         if result.get(key) == '':
             result[key] = None
 
@@ -1809,7 +1865,7 @@ _ERB_COMPUTE_BY_NAME = {
 
 
 # calculated_field_count bounds the runner's passes over the dataset.
-CALCULATED_FIELD_COUNT = 88
+CALCULATED_FIELD_COUNT = 92
 
 # ERB_TABLES is every table, in rulebook order.
 ERB_TABLES = [
@@ -1822,8 +1878,8 @@ ERB_TABLES = [
      'aggregations': []},
     {'name': 'Reasoning', 'file': 'reasoning', 'rulebook_rows': 1, 'key': 'reasoning_id',
      'compute': compute_reasoning_fields,
-     'fields': ['reasoning_id', 'name', 'label', 'big_school_more_than', 'inverse_is_on', 'symmetric_is_on', 'chain_is_on', 'domain_range_is_on', 'disjoint_is_on', 'subproperty_is_on', 'transitive_is_on', 'subclass_is_on', 'count_of_people', 'count_of_schools', 'count_of_stated_parent_of', 'count_of_stated_child_of', 'count_of_stated_marriages', 'count_of_stated_friendships', 'count_of_stated_enrollments', 'count_of_stated_individual_facts', 'count_of_current_grade_levels', 'count_of_current_roles', 'count_of_other_facts', 'count_of_stated_ancestries', 'count_of_stated_facts', 'count_of_child_of_conclusions', 'count_of_parent_of_conclusions', 'count_of_mirrored_marriages', 'count_of_mirrored_friendships', 'count_of_grandparent_conclusions', 'count_of_person_conclusions', 'count_of_student_conclusions', 'count_of_school_conclusions', 'count_of_ancestors_from_parenthoods', 'count_of_ancestors_through_others', 'count_of_conclusions', 'count_of_contradictions', 'count_of_person_schools', 'count_of_axiom_violations', 'count_of_self_friendships', 'count_of_self_marriages', 'count_of_reversed_parenthoods', 'count_of_self_parenthoods', 'count_of_big_schools', 'is_consistent', 'count_of_pending_ancestries', 'is_complete', 'summary'],
-     'datatypes': {'name': 'string', 'count_of_people': 'integer', 'count_of_schools': 'integer', 'count_of_stated_parent_of': 'integer', 'count_of_stated_child_of': 'integer', 'count_of_stated_marriages': 'integer', 'count_of_stated_friendships': 'integer', 'count_of_stated_enrollments': 'integer', 'count_of_stated_individual_facts': 'integer', 'count_of_current_grade_levels': 'integer', 'count_of_current_roles': 'integer', 'count_of_other_facts': 'integer', 'count_of_stated_ancestries': 'integer', 'count_of_stated_facts': 'integer', 'count_of_child_of_conclusions': 'integer', 'count_of_parent_of_conclusions': 'integer', 'count_of_mirrored_marriages': 'integer', 'count_of_mirrored_friendships': 'integer', 'count_of_grandparent_conclusions': 'integer', 'count_of_person_conclusions': 'integer', 'count_of_student_conclusions': 'integer', 'count_of_school_conclusions': 'integer', 'count_of_ancestors_from_parenthoods': 'integer', 'count_of_ancestors_through_others': 'integer', 'count_of_conclusions': 'integer', 'count_of_contradictions': 'integer', 'count_of_person_schools': 'integer', 'count_of_axiom_violations': 'integer', 'count_of_self_friendships': 'integer', 'count_of_self_marriages': 'integer', 'count_of_reversed_parenthoods': 'integer', 'count_of_self_parenthoods': 'integer', 'count_of_big_schools': 'integer', 'is_consistent': 'boolean', 'count_of_pending_ancestries': 'integer', 'is_complete': 'boolean', 'summary': 'string'},
+     'fields': ['reasoning_id', 'name', 'label', 'big_school_more_than', 'inverse_is_on', 'symmetric_is_on', 'chain_is_on', 'domain_range_is_on', 'disjoint_is_on', 'subproperty_is_on', 'transitive_is_on', 'subclass_is_on', 'count_of_people', 'count_of_schools', 'count_of_stated_parent_of', 'count_of_stated_child_of', 'count_of_stated_marriages', 'count_of_stated_friendships', 'count_of_stated_enrollments', 'count_of_stated_individual_facts', 'count_of_current_grade_levels', 'count_of_current_roles', 'count_of_other_facts', 'count_of_stated_ancestries', 'count_of_stated_facts', 'count_of_child_of_conclusions', 'count_of_parent_of_conclusions', 'count_of_mirrored_marriages', 'count_of_mirrored_friendships', 'count_of_mirrored_other_facts', 'count_of_grandparent_conclusions', 'count_of_person_conclusions', 'count_of_student_conclusions', 'count_of_school_conclusions', 'count_of_ancestors_from_parenthoods', 'count_of_ancestors_through_others', 'count_of_conclusions', 'count_of_contradictions', 'count_of_person_schools', 'count_of_axiom_violations', 'count_of_self_friendships', 'count_of_self_marriages', 'count_of_reversed_parenthoods', 'count_of_self_parenthoods', 'count_of_big_schools', 'is_consistent', 'count_of_pending_ancestries', 'is_complete', 'summary'],
+     'datatypes': {'name': 'string', 'count_of_people': 'integer', 'count_of_schools': 'integer', 'count_of_stated_parent_of': 'integer', 'count_of_stated_child_of': 'integer', 'count_of_stated_marriages': 'integer', 'count_of_stated_friendships': 'integer', 'count_of_stated_enrollments': 'integer', 'count_of_stated_individual_facts': 'integer', 'count_of_current_grade_levels': 'integer', 'count_of_current_roles': 'integer', 'count_of_other_facts': 'integer', 'count_of_stated_ancestries': 'integer', 'count_of_stated_facts': 'integer', 'count_of_child_of_conclusions': 'integer', 'count_of_parent_of_conclusions': 'integer', 'count_of_mirrored_marriages': 'integer', 'count_of_mirrored_friendships': 'integer', 'count_of_mirrored_other_facts': 'integer', 'count_of_grandparent_conclusions': 'integer', 'count_of_person_conclusions': 'integer', 'count_of_student_conclusions': 'integer', 'count_of_school_conclusions': 'integer', 'count_of_ancestors_from_parenthoods': 'integer', 'count_of_ancestors_through_others': 'integer', 'count_of_conclusions': 'integer', 'count_of_contradictions': 'integer', 'count_of_person_schools': 'integer', 'count_of_axiom_violations': 'integer', 'count_of_self_friendships': 'integer', 'count_of_self_marriages': 'integer', 'count_of_reversed_parenthoods': 'integer', 'count_of_self_parenthoods': 'integer', 'count_of_big_schools': 'integer', 'is_consistent': 'boolean', 'count_of_pending_ancestries': 'integer', 'is_complete': 'boolean', 'summary': 'string'},
      'calculated': {'count_of_axiom_violations', 'count_of_conclusions', 'count_of_stated_facts', 'is_complete', 'is_consistent', 'name', 'summary'},
      'lookups': [],
      'aggregations': [
@@ -1843,6 +1899,7 @@ ERB_TABLES = [
         {'field': 'count_of_parent_of_conclusions', 'op': 'COUNTIFS', 'table': 'parenthoods', 'criteria': [('reasoning', 'raw_field', 'reasoning_id'), ('parent_of_is_concluded', 'literal', True)]},
         {'field': 'count_of_mirrored_marriages', 'op': 'COUNTIFS', 'table': 'marriages', 'criteria': [('reasoning', 'raw_field', 'reasoning_id'), ('mirror_is_concluded', 'literal', True)]},
         {'field': 'count_of_mirrored_friendships', 'op': 'COUNTIFS', 'table': 'friendships', 'criteria': [('reasoning', 'raw_field', 'reasoning_id'), ('mirror_is_concluded', 'literal', True)]},
+        {'field': 'count_of_mirrored_other_facts', 'op': 'COUNTIFS', 'table': 'other_facts', 'criteria': [('reasoning', 'raw_field', 'reasoning_id'), ('mirror_is_concluded', 'literal', True)]},
         {'field': 'count_of_grandparent_conclusions', 'op': 'COUNTIFS', 'table': 'grandparenthoods', 'criteria': [('reasoning', 'raw_field', 'reasoning_id'), ('is_concluded', 'literal', True)]},
         {'field': 'count_of_person_conclusions', 'op': 'COUNTIFS', 'table': 'individuals', 'criteria': [('reasoning', 'raw_field', 'reasoning_id'), ('is_person_concluded', 'literal', True)]},
         {'field': 'count_of_student_conclusions', 'op': 'COUNTIFS', 'table': 'individuals', 'criteria': [('reasoning', 'raw_field', 'reasoning_id'), ('is_student_concluded', 'literal', True)]},
@@ -2018,27 +2075,31 @@ ERB_TABLES = [
      'aggregations': []},
     {'name': 'OtherFacts', 'file': 'other_facts', 'rulebook_rows': 0, 'key': 'other_fact_id',
      'compute': compute_other_facts_fields,
-     'fields': ['other_fact_id', 'name', 'reasoning', 'subject', 'property', 'object_text', 'stated_seq'],
-     'datatypes': {'name': 'string'},
-     'calculated': {'name'},
-     'lookups': [],
-     'aggregations': []},
+     'fields': ['other_fact_id', 'name', 'reasoning', 'subject', 'property', 'object_text', 'stated_seq', 'symmetric_is_on', 'property_is_symmetric', 'property_is_individual', 'pair_key', 'reverse_key', 'reverse_stated_count', 'reverse_is_stated', 'mirror_is_concluded'],
+     'datatypes': {'name': 'string', 'symmetric_is_on': 'boolean', 'property_is_symmetric': 'boolean', 'property_is_individual': 'boolean', 'pair_key': 'string', 'reverse_key': 'string', 'reverse_stated_count': 'integer', 'reverse_is_stated': 'boolean', 'mirror_is_concluded': 'boolean'},
+     'calculated': {'mirror_is_concluded', 'name', 'pair_key', 'reverse_is_stated', 'reverse_key'},
+     'lookups': [
+        {'field': 'symmetric_is_on', 'target': 'reasoning', 'return': 'symmetric_is_on', 'key': 'reasoning', 'match': 'reasoning_id'},
+        {'field': 'property_is_symmetric', 'target': 'other_properties', 'return': 'is_symmetric', 'key': 'property', 'match': 'other_property_id'},
+        {'field': 'property_is_individual', 'target': 'other_properties', 'return': 'value_is_individual', 'key': 'property', 'match': 'other_property_id'},],
+     'aggregations': [
+        {'field': 'reverse_stated_count', 'op': 'COUNTIFS', 'table': 'other_facts', 'criteria': [('pair_key', 'field', 'reverse_key')]},]},
     {'name': 'OtherProperties', 'file': 'other_properties', 'rulebook_rows': 0, 'key': 'other_property_id',
      'compute': compute_other_properties_fields,
-     'fields': ['other_property_id', 'name', 'reasoning', 'label', 'property_kind', 'datatype', 'domain_class', 'range_class', 'has_one_current_value', 'sort_order', 'value_is_individual', 'count_of_stated_facts'],
+     'fields': ['other_property_id', 'name', 'reasoning', 'label', 'property_kind', 'datatype', 'domain_class', 'range_class', 'has_one_current_value', 'is_symmetric', 'sort_order', 'value_is_individual', 'count_of_stated_facts'],
      'datatypes': {'name': 'string', 'value_is_individual': 'boolean', 'count_of_stated_facts': 'integer'},
      'calculated': {'name', 'value_is_individual'},
      'lookups': [],
      'aggregations': [
         {'field': 'count_of_stated_facts', 'op': 'COUNTIFS', 'table': 'other_facts', 'criteria': [('property', 'raw_field', 'other_property_id')]},]},
-    {'name': 'FactPatterns', 'file': 'fact_patterns', 'rulebook_rows': 46, 'key': 'fact_pattern_id',
+    {'name': 'FactPatterns', 'file': 'fact_patterns', 'rulebook_rows': 47, 'key': 'fact_pattern_id',
      'compute': compute_fact_patterns_fields,
      'fields': ['fact_pattern_id', 'name', 'kind', 'property', 'object_class', 'wording', 'inverse_wording', 'table_name', 'subject_field', 'object_field', 'flag_field', 'in_effect_field', 'seq_field', 'property_field', 'source_table', 'start_field', 'end_field', 'whole_field', 'rule', 'count_field', 'is_addition', 'sort_order'],
      'datatypes': {'name': 'string'},
      'calculated': {'name'},
      'lookups': [],
      'aggregations': []},
-    {'name': 'PageTexts', 'file': 'page_texts', 'rulebook_rows': 207, 'key': 'page_text_id',
+    {'name': 'PageTexts', 'file': 'page_texts', 'rulebook_rows': 214, 'key': 'page_text_id',
      'compute': compute_page_texts_fields,
      'fields': ['page_text_id', 'name', 'text'],
      'datatypes': {'name': 'string'},

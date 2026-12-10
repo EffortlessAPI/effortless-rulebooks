@@ -342,6 +342,14 @@
         "formula": "=COUNTIFS(Friendships!{{Reasoning}}, Reasoning!{{ReasoningId}}, Friendships!{{MirrorIsConcluded}}, TRUE())"
       },
       {
+        "name": "CountOfMirroredOtherFacts",
+        "datatype": "integer",
+        "type": "aggregation",
+        "nullable": false,
+        "Description": "Facts about her other properties that the Symmetric rule concludes.",
+        "formula": "=COUNTIFS(OtherFacts!{{Reasoning}}, Reasoning!{{ReasoningId}}, OtherFacts!{{MirrorIsConcluded}}, TRUE())"
+      },
+      {
         "name": "CountOfGrandparentConclusions",
         "datatype": "integer",
         "type": "aggregation",
@@ -395,7 +403,7 @@
         "type": "calculated",
         "nullable": true,
         "Description": "Every fact the rules conclude that nobody stated.",
-        "formula": "={{CountOfChildOfConclusions}} + {{CountOfParentOfConclusions}} + {{CountOfMirroredMarriages}} + {{CountOfMirroredFriendships}} + {{CountOfGrandparentConclusions}} + {{CountOfAncestorsFromParenthoods}} + {{CountOfAncestorsThroughOthers}} + {{CountOfPersonConclusions}} + {{CountOfStudentConclusions}} + {{CountOfSchoolConclusions}}"
+        "formula": "={{CountOfChildOfConclusions}} + {{CountOfParentOfConclusions}} + {{CountOfMirroredMarriages}} + {{CountOfMirroredFriendships}} + {{CountOfGrandparentConclusions}} + {{CountOfAncestorsFromParenthoods}} + {{CountOfAncestorsThroughOthers}} + {{CountOfPersonConclusions}} + {{CountOfStudentConclusions}} + {{CountOfSchoolConclusions}} + {{CountOfMirroredOtherFacts}}"
       },
       {
         "name": "CountOfContradictions",
@@ -4635,6 +4643,70 @@
         "type": "raw",
         "nullable": false,
         "Description": "When it was stated."
+      },
+      {
+        "name": "SymmetricIsOn",
+        "datatype": "boolean",
+        "type": "lookup",
+        "nullable": true,
+        "Description": "The Symmetric rule's switch.",
+        "formula": "=INDEX(Reasoning!{{SymmetricIsOn}}, MATCH({{Reasoning}}, Reasoning!{{ReasoningId}}, 0))"
+      },
+      {
+        "name": "PropertyIsSymmetric",
+        "datatype": "boolean",
+        "type": "lookup",
+        "nullable": true,
+        "Description": "Whether the fact's property is symmetric.",
+        "formula": "=INDEX(OtherProperties!{{IsSymmetric}}, MATCH({{Property}}, OtherProperties!{{OtherPropertyId}}, 0))"
+      },
+      {
+        "name": "PropertyIsIndividual",
+        "datatype": "boolean",
+        "type": "lookup",
+        "nullable": true,
+        "Description": "Whether the fact's property takes individuals as its values (a link) and not a text or a number.",
+        "formula": "=INDEX(OtherProperties!{{ValueIsIndividual}}, MATCH({{Property}}, OtherProperties!{{OtherPropertyId}}, 0))"
+      },
+      {
+        "name": "PairKey",
+        "datatype": "string",
+        "type": "calculated",
+        "nullable": true,
+        "Description": "The fact as one text: its property, its subject and its object.",
+        "formula": "=CONCAT({{Property}}, \"|\", {{Subject}}, \"|\", {{ObjectText}})"
+      },
+      {
+        "name": "ReverseKey",
+        "datatype": "string",
+        "type": "calculated",
+        "nullable": true,
+        "Description": "The same fact read from the other end.",
+        "formula": "=CONCAT({{Property}}, \"|\", {{ObjectText}}, \"|\", {{Subject}})"
+      },
+      {
+        "name": "ReverseStatedCount",
+        "datatype": "integer",
+        "type": "aggregation",
+        "nullable": false,
+        "Description": "Facts stating the same link from the other end.",
+        "formula": "=COUNTIFS(OtherFacts!{{PairKey}}, {{ReverseKey}})"
+      },
+      {
+        "name": "ReverseIsStated",
+        "datatype": "boolean",
+        "type": "calculated",
+        "nullable": true,
+        "Description": "The other end states it too.",
+        "formula": "={{ReverseStatedCount}} > 0"
+      },
+      {
+        "name": "MirrorIsConcluded",
+        "datatype": "boolean",
+        "type": "calculated",
+        "nullable": true,
+        "Description": "The mirrored fact is a conclusion: the property is a symmetric link, the Symmetric rule is on and the other end did not state it.",
+        "formula": "=IF(AND({{SymmetricIsOn}}, {{PropertyIsSymmetric}}, {{PropertyIsIndividual}}, NOT({{ReverseIsStated}})), TRUE())"
       }
     ],
     "data": []
@@ -4706,6 +4778,13 @@
         "type": "raw",
         "nullable": false,
         "Description": "Her ontology keeps one current value of the property per individual."
+      },
+      {
+        "name": "IsSymmetric",
+        "datatype": "boolean",
+        "type": "raw",
+        "nullable": true,
+        "Description": "Whether the property is symmetric in her ontology: with the Symmetric rule on, a fact stated one way is concluded the other (OtherFacts MirrorIsConcluded)."
       },
       {
         "name": "SortOrder",
@@ -5950,6 +6029,29 @@
         "CountField": null,
         "IsAddition": true,
         "SortOrder": 46
+      },
+      {
+        "FactPatternId": "concluded:other:symmetric",
+        "Kind": "conclusion",
+        "Property": null,
+        "ObjectClass": null,
+        "Wording": "other symmetric links",
+        "InverseWording": null,
+        "TableName": "OtherFacts",
+        "SubjectField": "ObjectText",
+        "ObjectField": "Subject",
+        "FlagField": "MirrorIsConcluded",
+        "InEffectField": null,
+        "SeqField": null,
+        "PropertyField": "Property",
+        "SourceTable": null,
+        "StartField": null,
+        "EndField": null,
+        "WholeField": null,
+        "Rule": "symmetric",
+        "CountField": "CountOfMirroredOtherFacts",
+        "IsAddition": false,
+        "SortOrder": 47
       }
     ]
   },
@@ -6348,6 +6450,41 @@
       {
         "PageTextId": "add-fact-whom",
         "Text": "Whom"
+      },
+      {
+        "PageTextId": "add-property-title",
+        "Text": "Add a property",
+        "Name": "add-property-title"
+      },
+      {
+        "PageTextId": "add-property-name",
+        "Text": "name it, like favorite color",
+        "Name": "add-property-name"
+      },
+      {
+        "PageTextId": "add-property-text",
+        "Text": "text",
+        "Name": "add-property-text"
+      },
+      {
+        "PageTextId": "add-property-number",
+        "Text": "number",
+        "Name": "add-property-number"
+      },
+      {
+        "PageTextId": "add-property-person",
+        "Text": "another person or place",
+        "Name": "add-property-person"
+      },
+      {
+        "PageTextId": "add-property-button",
+        "Text": "Add property",
+        "Name": "add-property-button"
+      },
+      {
+        "PageTextId": "add-property-done",
+        "Text": "{name} is a property of the town now: every card can state it",
+        "Name": "add-property-done"
       },
       {
         "PageTextId": "add-fact-value",
