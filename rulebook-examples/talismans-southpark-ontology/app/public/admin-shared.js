@@ -429,17 +429,22 @@ window.RulebookAdmin = (function () {
           </span>
           <span id="unsaved" class="savegroup">
             <a class="version" id="version" href="${withFrom('/versions.html')}" data-kind="page"></a>
-            <button type="button" class="primary" id="save"></button>
-            <details class="pop" id="changes"><summary id="changes-open"><span class="caret" aria-hidden="true">▾</span></summary>
-              <div class="pop-body">
+            <span class="save-wrap">
+              <button type="button" class="primary" id="save"><span id="save-label"></span></button>
+              <button type="button" class="primary caret" id="save-caret" aria-expanded="false" aria-controls="save-pop"><span class="caret-mark" aria-hidden="true"></span><span id="save-badge" class="badge" hidden></span></button>
+              <div class="pop-body save-pop" id="save-pop" hidden>
                 <h3 data-h="admin-changes-heading"></h3>
                 <p id="nothing-unsaved" class="hint" data-h="bar-nothing-unsaved"></p>
                 <ul id="change-list"></ul>
                 <p id="model-rows" class="hint"></p>
-                <div class="pop-actions"><button type="button" class="danger" id="discard" data-h="admin-discard"></button>
+                <label class="pop-field" id="save-name-field"><span data-h="versions-col-name"></span>
+                  <input type="text" id="save-name" required autocomplete="off"></label>
+                <p id="save-twin" class="hint" hidden></p>
+                <div class="pop-actions"><button type="button" class="primary" id="save-now" disabled></button>
+                  <button type="button" class="danger" id="discard" data-h="admin-discard"></button>
                   <a href="${withFrom('/versions.html')}" data-kind="page" data-h="bar-versions-link"></a></div>
               </div>
-            </details>
+            </span>
           </span>
           <details class="pop" id="more-menu" data-app="${app}"><summary data-h="bar-more"></summary>
             <div class="pop-body wide">
@@ -556,15 +561,26 @@ window.RulebookAdmin = (function () {
       state = s;
       shown = mark(s);
       const total = s.unsavedTotal;
-      const save = $('save');
-      save.textContent = saving ? T('bar-saving') : s.conflict ? T('bar-conflict') : total === 1 ? T('bar-save-one') : total ? T('bar-save-count', { count: total }) : T('bar-saved');
-      save.disabled = saving || !total || !!s.conflict;
+      const save = $('save'), next = s.pending?.number ?? s.version + 1, twin = s.pending?.twin;
+      // The pill says which version Save makes and carries the count as a badge (10+ past ten).
+      $('save-label').textContent = saving ? T('bar-saving') : s.conflict ? T('bar-conflict') : total ? T('versions-save-new', { number: next }) : T('bar-saved');
+      $('save-badge').hidden = !total || saving || !!s.conflict;
+      $('save-badge').textContent = total > 10 ? T('bar-badge-more') : String(total);
+      $('save-caret').setAttribute('aria-label', total ? (total === 1 ? T('bar-save-one') : T('bar-save-count', { count: total })) : $('save-label').textContent);
+      save.disabled = $('save-caret').disabled = saving || !total || !!s.conflict;
+      if (save.disabled) saveOpen(false);
       $('unsaved').classList.toggle('dirty', total > 0);
       $('unsaved').classList.toggle('conflicted', !!s.conflict);
       $('discard').disabled = saving || (!total && !s.hubChangedOnDisk);
       $('nothing-unsaved').hidden = total > 0;
       $('change-list').innerHTML = changeLines(s.changes).join('');
       $('model-rows').textContent = s.model.changes ? T('bar-model-rows', { count: s.model.changes }) : '';
+      // Naming the version: a version that says what an earlier one says needs no name (the same rule as the versions page).
+      $('save-name-field').hidden = !!twin;
+      $('save-twin').hidden = !twin;
+      $('save-twin').textContent = twin ? T('versions-twin-pending', { number: twin }) : '';
+      $('save-now').textContent = T('versions-save-new', { number: next });
+      $('save-now').disabled = saving || !total || !!s.conflict || (!twin && !$('save-name').value.trim());
       // The version, short (the dashed edge says it has unsaved changes; hovering says so in words).
       $('version').innerHTML = `<span class="long">${esc(T('version-label', { number: s.version }))}</span><span class="short">${esc(T('version-label-short', { number: s.version }))}</span>`;
       $('version').title = T(total ? 'version-label-unsaved' : 'version-hint', { number: s.version });
@@ -642,10 +658,23 @@ window.RulebookAdmin = (function () {
       }));
     }
     // Save: what is typed into a text of this page that is not taken in yet is taken in first (the stop's Apply, which
-    // is what Save means for a text); then the Versions page, where this version is named and kept as the next one.
-    // Ctrl or Command S is the same. The page you were on is where you come back to.
+    // is what Save means for a text); then the main part of the button goes to the Versions page, where the next version
+    // is a row of its own to name (the page you were on is where you come back to). The little arrow on its right opens
+    // the list of what is unsaved under the pill, with the name, Save, Discard and the link to the versions, and the
+    // version is named and kept right there. Ctrl or Command S is the main part.
     const pages = () => [window, ...[...document.querySelectorAll('iframe')].map((f) => { try { return f.contentWindow; } catch { return null; } })].filter(Boolean);
     const saveText = () => pages().some((w) => { try { return typeof w.erbSave === 'function' && w.erbSave() === true; } catch { return false; } });
+    function saveOpen(open) {
+      const pop = $('save-pop');
+      if (pop.hidden === !open) return;
+      pop.hidden = !open;
+      $('save-caret').setAttribute('aria-expanded', String(open));
+      if (!open) return;
+      pop.classList.toggle('from-left', $('save').getBoundingClientRect().left + $('save').offsetWidth / 2 < window.innerWidth / 2);
+      for (const o of el.querySelectorAll('details.pop[open]')) o.open = false;
+      const name = $('save-name');
+      (name.closest('[hidden]') ? $('save-now') : name).focus();
+    }
     function goSave() {
       if (saveText()) return;
       if (!state?.unsavedTotal) return say(T('admin-nothing-to-save'));
@@ -654,6 +683,22 @@ window.RulebookAdmin = (function () {
       window.top.location.href = `${withFrom('/versions.html')}${withFrom('/versions.html').includes('?') ? '&' : '?'}save=1&return=${encodeURIComponent(here.pathname + here.search)}`;
     }
     $('save').addEventListener('click', goSave);
+    $('save-caret').addEventListener('click', () => { if (!state?.unsavedTotal) return say(T('admin-nothing-to-save')); saveOpen($('save-pop').hidden); });
+    $('save-name').addEventListener('input', () => { $('save-now').disabled = saving || !state?.unsavedTotal || !!state?.conflict || (!state?.pending?.twin && !$('save-name').value.trim()); });
+    $('save-name').addEventListener('keydown', (e) => { if (e.key === 'Enter' && !$('save-now').disabled) $('save-now').click(); });
+    $('save-now').addEventListener('click', () => act(async () => {
+      const twin = state?.pending?.twin, name = $('save-name');
+      if (!twin && !name.value.trim()) { say(T('versions-name-required'), true); name.focus(); return; }
+      saving = true; show(state);
+      try {
+        const r = await api('POST', '/api/admin/save', { name: twin ? '' : name.value });
+        name.value = '';
+        saving = false;
+        saveOpen(false);
+        await again();
+        say(r.message);
+      } finally { if (saving) { saving = false; show(state); } }
+    }));
     // Undo and Redo: the change last made is taken back, or done again, as one (the server's RulebookEdits record).
     let edits = { undo: null, redo: null };
     const editWords = (d) => {
@@ -696,25 +741,30 @@ window.RulebookAdmin = (function () {
     }));
     $('discard').addEventListener('click', () => act(async () => {
       const r = await api('POST', '/api/admin/discard');
-      $('changes').open = false;
+      saveOpen(false);
       await again();
       say(r.message);
     }));
+    // A click in a frame of the page (another document) closes the list of what is unsaved too.
+    window.addEventListener('message', (e) => { if (e.origin === location.origin && e.data?.type === 'erb-pointer') saveOpen(false); });
     // One menu open at a time; a click outside or Escape closes it (and the picture).
     document.addEventListener('click', (e) => {
       for (const d of el.querySelectorAll('details.pop[open]')) if (!d.contains(e.target)) d.open = false;
+      if (!$('save-pop').hidden && !e.target.closest('.save-wrap')) saveOpen(false);
     });
     document.addEventListener('keydown', (e) => {
       if (e.key !== 'Escape') return;
-      const open = el.querySelectorAll('details.pop[open]');
+      const open = el.querySelectorAll('details.pop[open]'), saveWasOpen = !$('save-pop').hidden;
       for (const d of open) d.open = false;
-      if (!open.length && peek) peekOpen(false);
+      saveOpen(false);
+      if (!open.length && !saveWasOpen && peek) peekOpen(false);
     });
     // A menu opens under its button, toward the middle of the page, so it never runs off the screen.
     for (const d of el.querySelectorAll('details.pop')) {
       d.addEventListener('toggle', () => {
         if (!d.open) return;
         for (const o of el.querySelectorAll('details.pop[open]')) if (o !== d) o.open = false;
+        saveOpen(false);
         const body = d.querySelector('.pop-body');
         body.classList.toggle('from-left', d.getBoundingClientRect().left + d.offsetWidth / 2 < window.innerWidth / 2);
       });
@@ -812,9 +862,8 @@ window.RulebookAdmin = (function () {
       if (!mine) throw new Error(engines.map((e) => `${e.label}: ${e.reason}`).join(' | '));
       engineId = mine.id;
       for (const x of el.querySelectorAll('[data-h]')) x.textContent = T(x.dataset.h);
-      $('changes-open').setAttribute('aria-label', T('bar-changes-label'));
-      $('changes-open').title = T('bar-changes-label');
       $('save').title = T('bar-save-hint');
+      $('save-caret').title = T('bar-save-list-hint');
       $('undo').title = T('undo-none'); $('redo').title = T('redo-none');
       $('brand-app').textContent = T(`brand-${app}`);
       $('brand').title = T('brand-home-hint', { app: T(`brand-${app}`) });

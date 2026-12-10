@@ -416,8 +416,8 @@ previous app. And, the same day: "the new app should be at a different route. Li
 - **Schooling (stop 8; the Bespoke App until 2026-12-10, when the owner renamed it) is South Park Street** (2026-12-10; `talismans-southpark-sdlaf/street/`, served at
   `/sdlaf-model/street/`: a page of the model's own, like the office, so it may name the model's tables). It does something
   with the town other than edit it, and everything it does is client-side orchestration of facts the model already says
-  (`GET /api/sdlaf`): `plan.js` decides who lives with whom (spouses together; a child who has a parent and attends a school
-  lives at that parent's; everybody else has a house of their own) and `street.js` runs the day (who walks, who rides the
+  (`GET /api/sdlaf`): `plan.js` decides who lives with whom (spouses together; every child lives with their parents, at a school or not
+  (owner, 2026-12-10); everybody else has a house of their own) and `street.js` runs the day (who walks, who rides the
   school bus when `IsBigSchool` says the school is big, back home in the afternoon). It states no fact and holds no rule of the
   ontology: a place somebody attends that is not known to be a school yet is no house and no school, and is said so. A change
   to the town on any tab is on the street within seconds. `node --test testing/app/street.test.mjs` holds the rules (Node, on
@@ -571,8 +571,10 @@ store and no rule engine. Its README maps each fact and rule to its field.
   `"download"` or `"upload"`. The stylesheet draws the mark and `nameKinds` gives it its
   words (`kind-*` in `PageTexts`). Never make a link look like a button, or a button like a link.
 - **A version is named, and Save is the Versions page; Undo and Redo go change by change** (owner, 2026-12-09).
-  The header's Save and Ctrl or Command S (`goSave` in `admin-shared.js`; a text typed on a stop is taken in first,
-  through `window.erbSave`) open `/versions.html?save=1&return=<the page you were on>`, where the next version is a
+  The header's Save is a split button, "Save v<n>" (the next version, `pending.number`) and a ▾ that carries the red count
+  of unsaved changes (10+ past ten; owner, 2026-12-10). The ▾ opens a popup in place (the change list, the name field focused,
+  Save, Discard, a link to the versions page); the main part and Ctrl or Command S (`goSave` in `admin-shared.js`; a text
+  typed on a stop is taken in first, through `window.erbSave`) open `/versions.html?save=1&return=<the page you were on>`, where the next version is a
   row of its own (`versions.pending` from `GET /api/versions`): a name is required (the server refuses a Save with
   none, `versions-name-required`; rows that say what a version says are that version and need none; a version
   taken in from a file names itself), Save v<n> goes back to `return`, and Switch, Make v1 and Reset wait (the

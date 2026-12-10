@@ -277,7 +277,7 @@ app.post('/api/admin/tables/:table/rows', adminWrite(async (req, table, next) =>
 app.delete('/api/admin/tables/:table/rows/:key', adminWrite((req, table) => { ws.remove(table, req.params.key); }));
 
 // How things stand. The pages ask every few seconds, which is also when a file saved from outside is taken in.
-app.get('/api/admin/changes', route(async (req) => { await takeFiles(engineOf(req)); followTownEditor(); return { ...fileState(), editor: { ...editorFollows } }; }));
+app.get('/api/admin/changes', route(async (req) => { await takeFiles(engineOf(req)); followTownEditor(); return { ...fileState(), pending: await pendingVersion(), editor: { ...editorFollows } }; }));
 // The header every page wears (RulebookAdmin.header in admin-shared.js), in one request: its words
 // (the ontology rulebook's PageTexts, on every page), the engines of the form the page acts on (the
 // model computes on its own), that form's tools and rulebook editor, and how things stand.
@@ -287,7 +287,7 @@ app.get('/api/frame', route(async (req) => {
   await takeFiles(engineOf(req));
   return { texts: Object.fromEntries(ws.rows('PageTexts').map((r) => [r.PageTextId, r.Text])),
     engines: await (form === 'sdlaf' ? modelEngines : engines).list(), defaultId: engines.defaultId(),
-    tools: explainer.tools(form), editor: await editorState(editor), ...fileState() };
+    tools: explainer.tools(form), editor: await editorState(editor), ...fileState(), pending: await pendingVersion() };
 }));
 // A Save makes the next version; req.body.name names it (a version saved with no name has none).
 function nameVersion(name) {

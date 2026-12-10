@@ -8,9 +8,8 @@
 //
 // The street's rules:
 //   * spouses live together;
-//   * a child (someone with a parent in town) who attends a school lives at home with that parent;
-//   * everybody else has a house of their own: grandparents, children with no parent in town, and children who do
-//     not attend a school.
+//   * a child (someone with a parent in town) lives at home with their parents, whether or not they go to a school;
+//   * everybody else has a house of their own: someone with no parent, child or spouse in town.
 (function (root, factory) { if (typeof module === 'object' && module.exports) module.exports = factory(); else root.StreetPlan = factory(); })(this, function () {
   function plan(view) {
     const rows = (name) => { if (!view.tables[name]) throw new Error(`The town model has no table ${name}`); return view.tables[name].rows; };
@@ -44,11 +43,11 @@
     for (const p of people) {
       const id = p.IndividualId;
       for (const s of spouses.get(id)) { join(id, s); why.get(id).push(`spouse of ${label(s)}: they live together`); }
-      const home = parentsOf.get(id)[0];
-      if (home && attends.has(id)) {
+      const school = attends.has(id) ? ` and goes to ${label(attends.get(id))}` : '';
+      for (const home of parentsOf.get(id)) {
         join(id, home);
-        why.get(id).push(`child of ${label(home)} and goes to ${label(attends.get(id))}: lives at home`);
-        why.get(home).push(`${label(id)}, a child who goes to ${label(attends.get(id))}, lives here`);
+        why.get(id).push(`child of ${label(home)}${school}: lives at home`);
+        why.get(home).push(`${label(id)}, a child${school ? ' who goes to ' + label(attends.get(id)) : ''}, lives here`);
       }
     }
     const order = new Map(people.map((p, i) => [p.IndividualId, i]));
@@ -61,16 +60,8 @@
     const homeOf = new Map();
     households.forEach((h, i) => h.members.forEach((m) => homeOf.set(m, i)));
 
-    // Why somebody lives alone is said in the street's own words.
-    const hasChildWithChild = (id) => people.some((c) => parentsOf.get(c.IndividualId).includes(id) && people.some((g) => parentsOf.get(g.IndividualId).includes(c.IndividualId)));
-    for (const h of households) {
-      if (h.members.length !== 1) continue;
-      const id = h.members[0];
-      why.get(id).push(hasChildWithChild(id) ? 'a grandparent: lives alone'
-        : !parentsOf.get(id).length ? 'no parent in town: a house of their own'
-        : attends.has(id) ? 'a house of their own'
-        : 'a child who is not in a school: a house of their own');
-    }
+    // Why somebody lives alone is said in the street's own words: nobody here is their parent, child or spouse.
+    for (const h of households) if (h.members.length === 1) why.get(h.members[0]).push('no parent, child or spouse in town: a house of their own');
 
     const schools = individuals.filter((p) => schoolIds.has(p.IndividualId)).map((s) => {
       const students = people.filter((p) => attends.get(p.IndividualId) === s.IndividualId).map((p) => p.IndividualId);

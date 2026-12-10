@@ -140,13 +140,13 @@ test('One header on every page: a change made anywhere is saved from anywhere', 
   const port = 43279, hub = copyOfHub();
   const read = () => JSON.parse(fs.readFileSync(hub, 'utf8'));
   const app = await startApp({ engine: 'typescript', port, env: { RULEBOOK_PATH: hub } });
-  const barOf = `(() => ({ save: document.getElementById('save').textContent, dirty: document.getElementById('unsaved').classList.contains('dirty'),
+  const barOf = `(() => ({ save: document.getElementById('save-label').textContent, badge: document.getElementById('save-badge').hidden ? '' : document.getElementById('save-badge').textContent, dirty: document.getElementById('unsaved').classList.contains('dirty'),
     disabled: document.getElementById('save').disabled, shown: !!document.getElementById('bar').offsetParent,
     form: document.getElementById('more-heading').textContent, engines: document.querySelectorAll('#engines [data-engine]').length }))()`;
   let page = await openPage(`http://127.0.0.1:${port}/admin.html`);
   try {
     await page.until(idle, 'the admin page, loaded');
-    assert.deepEqual(await page.run(barOf), { save: 'Saved', dirty: false, disabled: true, shown: true, form: 'The ontology form: everything else', engines: 3 });
+    assert.deepEqual(await page.run(barOf), { save: 'Saved', badge: '', dirty: false, disabled: true, shown: true, form: 'The ontology form: everything else', engines: 3 });
     // A change made on the model's page...
     await page.close();
     page = await openPage(`http://127.0.0.1:${port}/sdlaf.html`);
@@ -154,18 +154,22 @@ test('One header on every page: a change made anywhere is saved from anywhere', 
     assert.equal((await page.run(barOf)).form, 'The town as a model: everything else', 'More acts on the model there');
     await page.run(`document.querySelector('#rules input[data-rule="InverseIsOn"]').click()`);
     await page.until(`document.getElementById('unsaved').classList.contains('dirty')`, 'the bar counts the change');
-    const counted = (await page.run(barOf)).save;
-    assert.match(counted, /^Save \d+ changes?$/);
+    const counted = await page.run(barOf);
+    assert.match(counted.save, /^Save v\d+$/, 'the pill says which version Save makes');
+    assert.match(counted.badge, /^\d+$/, 'and the badge counts the changes');
     // ...is counted in the bar of the concept form, and saved from there.
     await page.close();
     page = await openPage(`http://127.0.0.1:${port}/concepts.html`);
-    await page.until(`document.getElementById('save').textContent === ${JSON.stringify(counted)}`, 'the same count on the concept form');
+    await page.until(`document.getElementById('save-label').textContent === ${JSON.stringify(counted.save)} && document.getElementById('save-badge').textContent === ${JSON.stringify(counted.badge)}`, 'the same count on the concept form');
     assert.equal(await page.run(`document.querySelector('#steps [aria-current="page"] .long').textContent`), '1 · The concept form');
-    // Save opens the Versions page, where the version is named; saved there, it comes back to the concept form.
-    await page.run(`document.getElementById('save').click()`);
-    await page.until(`location.pathname === '/versions.html' && !!document.getElementById('version-name')`, 'the Versions page asks for a name');
-    await page.run(`(() => { const n = document.getElementById('version-name'); n.value = 'The rule on'; n.dispatchEvent(new Event('input', { bubbles: true })); document.getElementById('save-new').click(); })()`);
-    await page.until(`location.pathname === '/concepts.html' && !document.getElementById('unsaved').classList.contains('dirty') && document.getElementById('save').textContent === 'Saved'`, 'saved, and back on the concept form');
+    // Save opens the list of what is unsaved under the pill, with the name in focus; named and saved right there, with no navigation.
+    await page.run(`document.getElementById('save-caret').click()`);
+    await page.until(`!document.getElementById('save-pop').hidden && document.activeElement.id === 'save-name'`, 'the list opens and asks for a name');
+    assert.equal(await page.run(`location.pathname`), '/concepts.html');
+    assert.equal(await page.run(`document.getElementById('save-now').disabled`), true, 'a version needs a name');
+    await page.run(`(() => { const n = document.getElementById('save-name'); n.value = 'The rule on'; n.dispatchEvent(new Event('input', { bubbles: true })); document.getElementById('save-now').click(); })()`);
+    await page.until(`!document.getElementById('unsaved').classList.contains('dirty') && document.getElementById('save-label').textContent === 'Saved' && document.getElementById('save-pop').hidden`, 'saved, and still on the concept form');
+    assert.equal(await page.run(`location.pathname`), '/concepts.html');
     assert.equal(read().Rules.data.find((r) => r.RuleId === 'inverse').IsEnabled, false, 'the file is not written (Save keeps a version in the app\'s database)');
     assert.equal((await app.api('GET', '/api/page')).rules.find((r) => r.rule_id === 'inverse').is_enabled, true, 'and the rows, version 2, have the rule on');
     // Her explainer, tab 1, wears the same header: a fact switched there is saved from there.
@@ -174,7 +178,7 @@ test('One header on every page: a change made anywhere is saved from anywhere', 
     await page.until(`document.body.dataset.engine && document.querySelectorAll('#facts input[data-fact]').length`, 'her explainer');
     assert.equal((await page.run(barOf)).shown, true, 'the engine row is on her explainer');
     await page.run(`document.querySelector('#facts input[data-fact]').click()`);
-    await page.until(`/^Save \\d+ changes?$/.test(document.getElementById('save').textContent)`, 'tab 1 counts its change');
+    await page.until(`/^Save v\\d+$/.test(document.getElementById('save-label').textContent) && !document.getElementById('save-badge').hidden`, 'tab 1 counts its change');
   } finally {
     app.stop();
     await page.close();
