@@ -162,8 +162,8 @@ export interface ReasoningRow {
   name: string | null;
   /** The name the page shows. */
   label: string;
-  /** A setting of the town: a school with more than this many students is a big school. */
-  big_school_more_than: number;
+  /** A setting of the town: a school with at least this many students is a big school. */
+  big_school_at_least: number;
   /** Her Inverse rule: a parenthood stated from one end is also true from the other. */
   inverse_is_on: boolean;
   /** Her Symmetric rule: a marriage or a friendship is true for both people. */
@@ -261,7 +261,7 @@ const reasoningFieldTypes: Record<string, FieldType> = {
   reasoning_id: "string",
   name: "*string",
   label: "string",
-  big_school_more_than: "int",
+  big_school_at_least: "int",
   inverse_is_on: "bool",
   symmetric_is_on: "bool",
   chain_is_on: "bool",
@@ -544,9 +544,9 @@ export interface IndividualsRow {
   mirrored_friend_count: number | null;
   /** The is friend of links this individual's card lists: the friendships it stated, and those stated by the other friend that the Symmetric rule concludes for it. */
   friend_count: number | null;
-  /** The town's setting BigSchoolMoreThan, from the one Reasoning row. */
-  big_school_more_than: number | null;
-  /** A big school: a school with more students than the town's setting (each who attends it is a Student, by the domain of attends). Open world: TRUE, or not known. */
+  /** The town's setting BigSchoolAtLeast, from the one Reasoning row. */
+  big_school_at_least: number | null;
+  /** A big school: a school with at least as many students as the town's setting (each who attends it is a Student, by the domain of attends). Open world: TRUE, or not known. */
   is_big_school: boolean | null;
   /** How many big schools this individual attends. */
   big_school_enrollment_count: number | null;
@@ -613,7 +613,7 @@ const individualsFieldTypes: Record<string, FieldType> = {
   stated_friend_count: "*int",
   mirrored_friend_count: "*int",
   friend_count: "*int",
-  big_school_more_than: "*int",
+  big_school_at_least: "*int",
   is_big_school: "*bool",
   big_school_enrollment_count: "*int",
   attends_big_school: "*bool",
@@ -761,10 +761,10 @@ export function calcIndividualsFriendCount(tc: IndividualsRow): number | null {
 }
 
 /** Computes the IsBigSchool calculated field.
- *  A big school: a school with more students than the town's setting (each who attends it is a Student, by the domain of attends). Open world: TRUE, or not known.
- *  Formula: =IF(AND({{IsSchool}}, {{StudentCount}} > {{BigSchoolMoreThan}}), TRUE()) */
+ *  A big school: a school with at least as many students as the town's setting (each who attends it is a Student, by the domain of attends). Open world: TRUE, or not known.
+ *  Formula: =IF(AND({{IsSchool}}, {{StudentCount}} >= {{BigSchoolAtLeast}}), TRUE()) */
 export function calcIndividualsIsBigSchool(tc: IndividualsRow): boolean | null {
-  return toBoolPtr(erbIf(erbBool3(erbAnd(erbBool3(vBool(tc.is_school)), erbBool3(erbCmp(vInt(tc.student_count), ">", vInt(tc.big_school_more_than))))), () => vB(true), () => Null));
+  return toBoolPtr(erbIf(erbBool3(erbAnd(erbBool3(vBool(tc.is_school)), erbBool3(erbCmp(vInt(tc.student_count), ">=", vInt(tc.big_school_at_least))))), () => vB(true), () => Null));
 }
 
 /** Computes the AttendsBigSchool calculated field.
@@ -2359,8 +2359,8 @@ export interface ERBFieldsRow {
   has_value: string | null;
   /** rulebook-to-ontology column SomeValuesFrom. */
   some_values_from: string | null;
-  /** rulebook-to-ontology column MoreThanFrom: more than the number in this stored field of a one-row settings table (written in OWL as at least that number + 1). */
-  more_than_from: string | null;
+  /** rulebook-to-ontology column MinCountFrom: at least the number in this stored field of a one-row settings table (written in OWL as at least that number). */
+  min_count_from: string | null;
   /** rulebook-to-ontology column OnClass. */
   on_class: string | null;
   /** rulebook-to-ontology column DisjointClasses: classes this field's class shares no member with. */
@@ -2384,7 +2384,7 @@ const eRBFieldsFieldTypes: Record<string, FieldType> = {
   on_inverse: "*bool",
   has_value: "*string",
   some_values_from: "*string",
-  more_than_from: "*string",
+  min_count_from: "*string",
   on_class: "*string",
   disjoint_classes: "*string",
   include: "*bool",
@@ -2552,8 +2552,8 @@ export const erbTables: TableSpec[] = [
     lookups: [],
     aggregations: [] },
   { name: "Reasoning", file: "reasoning", rulebookRows: 1, fields: reasoningFieldTypes,
-    columns: { reasoning_id: "ReasoningId", name: "Name", label: "Label", big_school_more_than: "BigSchoolMoreThan", inverse_is_on: "InverseIsOn", symmetric_is_on: "SymmetricIsOn", chain_is_on: "ChainIsOn", domain_range_is_on: "DomainRangeIsOn", disjoint_is_on: "DisjointIsOn", subproperty_is_on: "SubpropertyIsOn", transitive_is_on: "TransitiveIsOn", subclass_is_on: "SubclassIsOn", count_of_people: "CountOfPeople", count_of_schools: "CountOfSchools", count_of_stated_parent_of: "CountOfStatedParentOf", count_of_stated_child_of: "CountOfStatedChildOf", count_of_stated_marriages: "CountOfStatedMarriages", count_of_stated_friendships: "CountOfStatedFriendships", count_of_stated_enrollments: "CountOfStatedEnrollments", count_of_stated_individual_facts: "CountOfStatedIndividualFacts", count_of_current_grade_levels: "CountOfCurrentGradeLevels", count_of_current_roles: "CountOfCurrentRoles", count_of_other_facts: "CountOfOtherFacts", count_of_stated_ancestries: "CountOfStatedAncestries", count_of_stated_facts: "CountOfStatedFacts", count_of_child_of_conclusions: "CountOfChildOfConclusions", count_of_parent_of_conclusions: "CountOfParentOfConclusions", count_of_mirrored_marriages: "CountOfMirroredMarriages", count_of_mirrored_friendships: "CountOfMirroredFriendships", count_of_mirrored_other_facts: "CountOfMirroredOtherFacts", count_of_grandparent_conclusions: "CountOfGrandparentConclusions", count_of_person_conclusions: "CountOfPersonConclusions", count_of_student_conclusions: "CountOfStudentConclusions", count_of_school_conclusions: "CountOfSchoolConclusions", count_of_ancestors_from_parenthoods: "CountOfAncestorsFromParenthoods", count_of_ancestors_through_others: "CountOfAncestorsThroughOthers", count_of_conclusions: "CountOfConclusions", count_of_contradictions: "CountOfContradictions", count_of_person_schools: "CountOfPersonSchools", count_of_axiom_violations: "CountOfAxiomViolations", count_of_self_friendships: "CountOfSelfFriendships", count_of_self_marriages: "CountOfSelfMarriages", count_of_reversed_parenthoods: "CountOfReversedParenthoods", count_of_self_parenthoods: "CountOfSelfParenthoods", count_of_big_schools: "CountOfBigSchools", is_consistent: "IsConsistent", count_of_pending_ancestries: "CountOfPendingAncestries", is_complete: "IsComplete", summary: "Summary" },
-    stored: ["reasoning_id", "label", "big_school_more_than", "inverse_is_on", "symmetric_is_on", "chain_is_on", "domain_range_is_on", "disjoint_is_on", "subproperty_is_on", "transitive_is_on", "subclass_is_on"],
+    columns: { reasoning_id: "ReasoningId", name: "Name", label: "Label", big_school_at_least: "BigSchoolAtLeast", inverse_is_on: "InverseIsOn", symmetric_is_on: "SymmetricIsOn", chain_is_on: "ChainIsOn", domain_range_is_on: "DomainRangeIsOn", disjoint_is_on: "DisjointIsOn", subproperty_is_on: "SubpropertyIsOn", transitive_is_on: "TransitiveIsOn", subclass_is_on: "SubclassIsOn", count_of_people: "CountOfPeople", count_of_schools: "CountOfSchools", count_of_stated_parent_of: "CountOfStatedParentOf", count_of_stated_child_of: "CountOfStatedChildOf", count_of_stated_marriages: "CountOfStatedMarriages", count_of_stated_friendships: "CountOfStatedFriendships", count_of_stated_enrollments: "CountOfStatedEnrollments", count_of_stated_individual_facts: "CountOfStatedIndividualFacts", count_of_current_grade_levels: "CountOfCurrentGradeLevels", count_of_current_roles: "CountOfCurrentRoles", count_of_other_facts: "CountOfOtherFacts", count_of_stated_ancestries: "CountOfStatedAncestries", count_of_stated_facts: "CountOfStatedFacts", count_of_child_of_conclusions: "CountOfChildOfConclusions", count_of_parent_of_conclusions: "CountOfParentOfConclusions", count_of_mirrored_marriages: "CountOfMirroredMarriages", count_of_mirrored_friendships: "CountOfMirroredFriendships", count_of_mirrored_other_facts: "CountOfMirroredOtherFacts", count_of_grandparent_conclusions: "CountOfGrandparentConclusions", count_of_person_conclusions: "CountOfPersonConclusions", count_of_student_conclusions: "CountOfStudentConclusions", count_of_school_conclusions: "CountOfSchoolConclusions", count_of_ancestors_from_parenthoods: "CountOfAncestorsFromParenthoods", count_of_ancestors_through_others: "CountOfAncestorsThroughOthers", count_of_conclusions: "CountOfConclusions", count_of_contradictions: "CountOfContradictions", count_of_person_schools: "CountOfPersonSchools", count_of_axiom_violations: "CountOfAxiomViolations", count_of_self_friendships: "CountOfSelfFriendships", count_of_self_marriages: "CountOfSelfMarriages", count_of_reversed_parenthoods: "CountOfReversedParenthoods", count_of_self_parenthoods: "CountOfSelfParenthoods", count_of_big_schools: "CountOfBigSchools", is_consistent: "IsConsistent", count_of_pending_ancestries: "CountOfPendingAncestries", is_complete: "IsComplete", summary: "Summary" },
+    stored: ["reasoning_id", "label", "big_school_at_least", "inverse_is_on", "symmetric_is_on", "chain_is_on", "domain_range_is_on", "disjoint_is_on", "subproperty_is_on", "transitive_is_on", "subclass_is_on"],
     compute: (row: any) => computeReasoning(row as ReasoningRow),
     calcs: [
       { field: "name", deps: ["label"], run: (tc: any) => calcGuard(tc, reasoningFieldTypes, "name", () => { tc.name = calcReasoningName(tc as ReasoningRow); }) },
@@ -2605,7 +2605,7 @@ export const erbTables: TableSpec[] = [
     lookups: [],
     aggregations: [] },
   { name: "Individuals", file: "individuals", rulebookRows: 7, fields: individualsFieldTypes,
-    columns: { individual_id: "IndividualId", name: "Name", label: "Label", sort_order: "SortOrder", reasoning: "Reasoning", portrait: "Portrait", portrait_image: "PortraitImage", portrait_name: "PortraitName", portrait_page: "PortraitPage", symmetric_is_on: "SymmetricIsOn", domain_range_is_on: "DomainRangeIsOn", subclass_is_on: "SubclassIsOn", is_asserted_person: "IsAssertedPerson", is_asserted_school: "IsAssertedSchool", is_asserted_student: "IsAssertedStudent", age: "Age", has_age: "HasAge", stated_fact_count: "StatedFactCount", count_of_grade_level_records: "CountOfGradeLevelRecords", latest_grade_level_seq: "LatestGradeLevelSeq", latest_grade_level_record: "LatestGradeLevelRecord", has_grade_level: "HasGradeLevel", current_grade_level_record: "CurrentGradeLevelRecord", grade_level: "GradeLevel", count_of_role_records: "CountOfRoleRecords", latest_role_seq: "LatestRoleSeq", latest_role_record: "LatestRoleRecord", has_role: "HasRole", current_role_record: "CurrentRoleRecord", role: "Role", school_count: "SchoolCount", student_count: "StudentCount", has_student_evidence: "HasStudentEvidence", is_student_by_domain: "IsStudentByDomain", is_student: "IsStudent", is_student_concluded: "IsStudentConcluded", is_person_by_subclass: "IsPersonBySubclass", is_person: "IsPerson", is_person_concluded: "IsPersonConcluded", is_school_by_range: "IsSchoolByRange", is_school: "IsSchool", is_school_concluded: "IsSchoolConcluded", classes: "Classes", child_count: "ChildCount", parent_count: "ParentCount", grandchild_count: "GrandchildCount", grandparent_count: "GrandparentCount", descendant_count: "DescendantCount", ancestor_count: "AncestorCount", stated_spouse_count: "StatedSpouseCount", mirrored_spouse_count: "MirroredSpouseCount", spouse_count: "SpouseCount", stated_friend_count: "StatedFriendCount", mirrored_friend_count: "MirroredFriendCount", friend_count: "FriendCount", big_school_more_than: "BigSchoolMoreThan", is_big_school: "IsBigSchool", big_school_enrollment_count: "BigSchoolEnrollmentCount", attends_big_school: "AttendsBigSchool", is_person_and_school: "IsPersonAndSchool" },
+    columns: { individual_id: "IndividualId", name: "Name", label: "Label", sort_order: "SortOrder", reasoning: "Reasoning", portrait: "Portrait", portrait_image: "PortraitImage", portrait_name: "PortraitName", portrait_page: "PortraitPage", symmetric_is_on: "SymmetricIsOn", domain_range_is_on: "DomainRangeIsOn", subclass_is_on: "SubclassIsOn", is_asserted_person: "IsAssertedPerson", is_asserted_school: "IsAssertedSchool", is_asserted_student: "IsAssertedStudent", age: "Age", has_age: "HasAge", stated_fact_count: "StatedFactCount", count_of_grade_level_records: "CountOfGradeLevelRecords", latest_grade_level_seq: "LatestGradeLevelSeq", latest_grade_level_record: "LatestGradeLevelRecord", has_grade_level: "HasGradeLevel", current_grade_level_record: "CurrentGradeLevelRecord", grade_level: "GradeLevel", count_of_role_records: "CountOfRoleRecords", latest_role_seq: "LatestRoleSeq", latest_role_record: "LatestRoleRecord", has_role: "HasRole", current_role_record: "CurrentRoleRecord", role: "Role", school_count: "SchoolCount", student_count: "StudentCount", has_student_evidence: "HasStudentEvidence", is_student_by_domain: "IsStudentByDomain", is_student: "IsStudent", is_student_concluded: "IsStudentConcluded", is_person_by_subclass: "IsPersonBySubclass", is_person: "IsPerson", is_person_concluded: "IsPersonConcluded", is_school_by_range: "IsSchoolByRange", is_school: "IsSchool", is_school_concluded: "IsSchoolConcluded", classes: "Classes", child_count: "ChildCount", parent_count: "ParentCount", grandchild_count: "GrandchildCount", grandparent_count: "GrandparentCount", descendant_count: "DescendantCount", ancestor_count: "AncestorCount", stated_spouse_count: "StatedSpouseCount", mirrored_spouse_count: "MirroredSpouseCount", spouse_count: "SpouseCount", stated_friend_count: "StatedFriendCount", mirrored_friend_count: "MirroredFriendCount", friend_count: "FriendCount", big_school_at_least: "BigSchoolAtLeast", is_big_school: "IsBigSchool", big_school_enrollment_count: "BigSchoolEnrollmentCount", attends_big_school: "AttendsBigSchool", is_person_and_school: "IsPersonAndSchool" },
     stored: ["individual_id", "label", "sort_order", "reasoning", "portrait", "is_asserted_person", "is_asserted_school", "is_asserted_student", "age"],
     compute: (row: any) => computeIndividuals(row as IndividualsRow),
     calcs: [
@@ -2626,7 +2626,7 @@ export const erbTables: TableSpec[] = [
       { field: "is_school_concluded", deps: ["is_school_by_range", "is_asserted_school"], run: (tc: any) => calcGuard(tc, individualsFieldTypes, "is_school_concluded", () => { tc.is_school_concluded = calcIndividualsIsSchoolConcluded(tc as IndividualsRow); }) },
       { field: "is_student", deps: ["is_asserted_student", "is_student_by_domain"], run: (tc: any) => calcGuard(tc, individualsFieldTypes, "is_student", () => { tc.is_student = calcIndividualsIsStudent(tc as IndividualsRow); }) },
       { field: "is_student_concluded", deps: ["is_student_by_domain", "is_asserted_student"], run: (tc: any) => calcGuard(tc, individualsFieldTypes, "is_student_concluded", () => { tc.is_student_concluded = calcIndividualsIsStudentConcluded(tc as IndividualsRow); }) },
-      { field: "is_big_school", deps: ["is_school", "student_count", "big_school_more_than"], run: (tc: any) => calcGuard(tc, individualsFieldTypes, "is_big_school", () => { tc.is_big_school = calcIndividualsIsBigSchool(tc as IndividualsRow); }) },
+      { field: "is_big_school", deps: ["is_school", "student_count", "big_school_at_least"], run: (tc: any) => calcGuard(tc, individualsFieldTypes, "is_big_school", () => { tc.is_big_school = calcIndividualsIsBigSchool(tc as IndividualsRow); }) },
       { field: "is_person_by_subclass", deps: ["subclass_is_on", "is_student"], run: (tc: any) => calcGuard(tc, individualsFieldTypes, "is_person_by_subclass", () => { tc.is_person_by_subclass = calcIndividualsIsPersonBySubclass(tc as IndividualsRow); }) },
       { field: "is_person", deps: ["is_asserted_person", "is_person_by_subclass"], run: (tc: any) => calcGuard(tc, individualsFieldTypes, "is_person", () => { tc.is_person = calcIndividualsIsPerson(tc as IndividualsRow); }) },
       { field: "is_person_concluded", deps: ["is_person_by_subclass", "is_asserted_person"], run: (tc: any) => calcGuard(tc, individualsFieldTypes, "is_person_concluded", () => { tc.is_person_concluded = calcIndividualsIsPersonConcluded(tc as IndividualsRow); }) },
@@ -2643,7 +2643,7 @@ export const erbTables: TableSpec[] = [
       { field: "grade_level", target: "grade_level_records", ret: "grade_level", key: "current_grade_level_record", match: "grade_level_record_id" },
       { field: "has_role", target: "role_records", ret: "is_on", key: "latest_role_record", match: "role_record_id" },
       { field: "role", target: "role_records", ret: "role", key: "current_role_record", match: "role_record_id" },
-      { field: "big_school_more_than", target: "reasoning", ret: "big_school_more_than", key: "reasoning", match: "reasoning_id" },],
+      { field: "big_school_at_least", target: "reasoning", ret: "big_school_at_least", key: "reasoning", match: "reasoning_id" },],
     aggregations: [
       { field: "count_of_grade_level_records", op: "COUNTIFS", table: "grade_level_records", criteria: [{ range: "individual", kind: "field", field: "individual_id" }] },
       { field: "latest_grade_level_seq", op: "MAX", table: "grade_level_records", target: "stated_seq", criteria: [{ range: "individual", kind: "field", field: "individual_id" }] },
@@ -2880,8 +2880,8 @@ export const erbTables: TableSpec[] = [
     lookups: [],
     aggregations: [] },
   { name: "ERBFields", file: "erb_fields", rulebookRows: 10, fields: eRBFieldsFieldTypes,
-    columns: { erb_field_id: "ERBFieldId", erb_table: "ERBTable", field_name: "FieldName", ontology_role: "OntologyRole", ontology_label: "OntologyLabel", type_of: "TypeOf", value_field: "ValueField", sub_class_of: "SubClassOf", intersection_of: "IntersectionOf", on_property: "OnProperty", on_inverse: "OnInverse", has_value: "HasValue", some_values_from: "SomeValuesFrom", more_than_from: "MoreThanFrom", on_class: "OnClass", disjoint_classes: "DisjointClasses", include: "Include" },
-    stored: ["erb_field_id", "erb_table", "field_name", "ontology_role", "ontology_label", "type_of", "value_field", "sub_class_of", "intersection_of", "on_property", "on_inverse", "has_value", "some_values_from", "more_than_from", "on_class", "disjoint_classes", "include"],
+    columns: { erb_field_id: "ERBFieldId", erb_table: "ERBTable", field_name: "FieldName", ontology_role: "OntologyRole", ontology_label: "OntologyLabel", type_of: "TypeOf", value_field: "ValueField", sub_class_of: "SubClassOf", intersection_of: "IntersectionOf", on_property: "OnProperty", on_inverse: "OnInverse", has_value: "HasValue", some_values_from: "SomeValuesFrom", min_count_from: "MinCountFrom", on_class: "OnClass", disjoint_classes: "DisjointClasses", include: "Include" },
+    stored: ["erb_field_id", "erb_table", "field_name", "ontology_role", "ontology_label", "type_of", "value_field", "sub_class_of", "intersection_of", "on_property", "on_inverse", "has_value", "some_values_from", "min_count_from", "on_class", "disjoint_classes", "include"],
     compute: (row: any) => computeERBFields(row as ERBFieldsRow),
     calcs: [],
     lookups: [],

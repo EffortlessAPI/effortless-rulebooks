@@ -87,7 +87,7 @@
     "Individuals.StatedFriendCount": 83,
     "Individuals.MirroredFriendCount": 84,
     "Individuals.FriendCount": 85,
-    "Individuals.BigSchoolMoreThan": 86,
+    "Individuals.BigSchoolAtLeast": 86,
     "Individuals.IsBigSchool": 87,
     "Individuals.BigSchoolEnrollmentCount": 88,
     "Individuals.AttendsBigSchool": 89,

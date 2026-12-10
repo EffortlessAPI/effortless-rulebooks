@@ -152,8 +152,8 @@ classes:
         description: The name the page shows.
         range: string
         required: true
-      BigSchoolMoreThan:
-        description: 'A setting of the town: a school with more than this many students is a big school.'
+      BigSchoolAtLeast:
+        description: 'A setting of the town: a school with at least this many students is a big school.'
         range: integer
         required: true
       InverseIsOn:
@@ -802,19 +802,19 @@ classes:
         annotations:
           erb:fieldType: calculated
           erb:formula: ={{StatedFriendCount}} + {{MirroredFriendCount}}
-      BigSchoolMoreThan:
-        description: The town's setting BigSchoolMoreThan, from the one Reasoning row.
+      BigSchoolAtLeast:
+        description: The town's setting BigSchoolAtLeast, from the one Reasoning row.
         range: integer
         annotations:
           erb:fieldType: lookup
-          erb:formula: =INDEX(Reasoning!{{BigSchoolMoreThan}}, MATCH({{Reasoning}}, Reasoning!{{ReasoningId}}, 0))
+          erb:formula: =INDEX(Reasoning!{{BigSchoolAtLeast}}, MATCH({{Reasoning}}, Reasoning!{{ReasoningId}}, 0))
           erb:keys: name datatype type nullable formula Description
       IsBigSchool:
-        description: 'A big school: a school with more students than the town''s setting (each who attends it is a Student, by the domain of attends). Open world: TRUE, or not known.'
+        description: 'A big school: a school with at least as many students as the town''s setting (each who attends it is a Student, by the domain of attends). Open world: TRUE, or not known.'
         range: boolean
         annotations:
           erb:fieldType: calculated
-          erb:formula: =IF(AND({{IsSchool}}, {{StudentCount}} > {{BigSchoolMoreThan}}), TRUE())
+          erb:formula: =IF(AND({{IsSchool}}, {{StudentCount}} >= {{BigSchoolAtLeast}}), TRUE())
           erb:keys: name datatype type nullable formula Description
       BigSchoolEnrollmentCount:
         description: How many big schools this individual attends.
@@ -2052,8 +2052,8 @@ classes:
       SomeValuesFrom:
         description: rulebook-to-ontology column SomeValuesFrom.
         range: string
-      MoreThanFrom:
-        description: 'rulebook-to-ontology column MoreThanFrom: more than the number in this stored field of a one-row settings table (written in OWL as at least that number + 1).'
+      MinCountFrom:
+        description: 'rulebook-to-ontology column MinCountFrom: at least the number in this stored field of a one-row settings table (written in OWL as at least that number).'
         range: string
       OnClass:
         description: rulebook-to-ontology column OnClass.

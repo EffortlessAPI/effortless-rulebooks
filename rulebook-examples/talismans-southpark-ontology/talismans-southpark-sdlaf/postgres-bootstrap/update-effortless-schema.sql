@@ -85,7 +85,7 @@ END $$;
 CREATE TABLE reasoning (
   reasoning_id                        TEXT                 PRIMARY KEY,         -- Key of the world.
   label                               TEXT                ,                     -- The name the page shows.
-  big_school_more_than                INTEGER             ,                     -- A setting of the town: a school with more than this many students is a big school.
+  big_school_at_least                 INTEGER             ,                     -- A setting of the town: a school with at least this many students is a big school.
   inverse_is_on                       BOOLEAN             ,                     -- Her Inverse rule: a parenthood stated from one end is also true from the other.
   symmetric_is_on                     BOOLEAN             ,                     -- Her Symmetric rule: a marriage or a friendship is true for both people.
   chain_is_on                         BOOLEAN             ,                     -- Her Property chain rule: a parent of a parent is a grandparent.
@@ -98,7 +98,7 @@ CREATE TABLE reasoning (
 COMMENT ON TABLE reasoning IS 'The one world the rules reason over, and the switch of each rule: her five, and the two this rebuild added (Subproperty and Transitive). Every table links here, so each rule''s switch is one lookup away from the field it gates, and every count of the world rolls up to this row.';
 COMMENT ON COLUMN reasoning.reasoning_id IS 'Key of the world.';
 COMMENT ON COLUMN reasoning.label IS 'The name the page shows.';
-COMMENT ON COLUMN reasoning.big_school_more_than IS 'A setting of the town: a school with more than this many students is a big school.';
+COMMENT ON COLUMN reasoning.big_school_at_least IS 'A setting of the town: a school with at least this many students is a big school.';
 COMMENT ON COLUMN reasoning.inverse_is_on IS 'Her Inverse rule: a parenthood stated from one end is also true from the other.';
 COMMENT ON COLUMN reasoning.symmetric_is_on IS 'Her Symmetric rule: a marriage or a friendship is true for both people.';
 COMMENT ON COLUMN reasoning.chain_is_on IS 'Her Property chain rule: a parent of a parent is a grandparent.';
@@ -479,7 +479,7 @@ CREATE TABLE erb_fields (
   on_inverse                          BOOLEAN             ,                     -- rulebook-to-ontology column OnInverse.
   has_value                           TEXT                ,                     -- rulebook-to-ontology column HasValue.
   some_values_from                    TEXT                ,                     -- rulebook-to-ontology column SomeValuesFrom.
-  more_than_from                      TEXT                ,                     -- rulebook-to-ontology column MoreThanFrom: more than the number in this stored field of a one-row settings table (written in OWL as at least that number + 1).
+  min_count_from                      TEXT                ,                     -- rulebook-to-ontology column MinCountFrom: at least the number in this stored field of a one-row settings table (written in OWL as at least that number).
   on_class                            TEXT                ,                     -- rulebook-to-ontology column OnClass.
   disjoint_classes                    TEXT                ,                     -- rulebook-to-ontology column DisjointClasses: classes this field's class shares no member with.
   include                             BOOLEAN                                   -- Whether the field is conceptual: part of the town as an ontology, and so in the OWL and every export. A field with no row here, or whose row does not say TRUE, is administrative (a label for the page, a count for a card, the scaffolding of a rule) and is left out.
@@ -498,7 +498,7 @@ COMMENT ON COLUMN erb_fields.on_property IS 'rulebook-to-ontology column OnPrope
 COMMENT ON COLUMN erb_fields.on_inverse IS 'rulebook-to-ontology column OnInverse.';
 COMMENT ON COLUMN erb_fields.has_value IS 'rulebook-to-ontology column HasValue.';
 COMMENT ON COLUMN erb_fields.some_values_from IS 'rulebook-to-ontology column SomeValuesFrom.';
-COMMENT ON COLUMN erb_fields.more_than_from IS 'rulebook-to-ontology column MoreThanFrom: more than the number in this stored field of a one-row settings table (written in OWL as at least that number + 1).';
+COMMENT ON COLUMN erb_fields.min_count_from IS 'rulebook-to-ontology column MinCountFrom: at least the number in this stored field of a one-row settings table (written in OWL as at least that number).';
 COMMENT ON COLUMN erb_fields.on_class IS 'rulebook-to-ontology column OnClass.';
 COMMENT ON COLUMN erb_fields.disjoint_classes IS 'rulebook-to-ontology column DisjointClasses: classes this field''s class shares no member with.';
 COMMENT ON COLUMN erb_fields.include IS 'Whether the field is conceptual: part of the town as an ontology, and so in the OWL and every export. A field with no row here, or whose row does not say TRUE, is administrative (a label for the page, a count for a card, the scaffolding of a rule) and is left out.';
@@ -1178,7 +1178,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_reasoning_count_of_big_schools(p_reasoning_id TEXT)
 RETURNS INTEGER AS $$
-  SELECT ((SELECT COUNT(*) FROM individuals erb_r1 WHERE reasoning = (SELECT (SELECT NULLIF(reasoning_id, '') FROM reasoning WHERE reasoning_id = p_reasoning_id)) AND ((SELECT (CASE WHEN (COALESCE(calc_individuals_is_school(erb_r1.individual_id), FALSE) AND COALESCE(COALESCE(calc_individuals_student_count(erb_r1.individual_id), 0) > COALESCE(calc_individuals_big_school_more_than(erb_r1.individual_id), 0), FALSE)) THEN TRUE ELSE NULL END)::boolean))::boolean = TRUE))::integer;
+  SELECT ((SELECT COUNT(*) FROM individuals erb_r1 WHERE reasoning = (SELECT (SELECT NULLIF(reasoning_id, '') FROM reasoning WHERE reasoning_id = p_reasoning_id)) AND ((SELECT (CASE WHEN (COALESCE(calc_individuals_is_school(erb_r1.individual_id), FALSE) AND COALESCE(COALESCE(calc_individuals_student_count(erb_r1.individual_id), 0) >= COALESCE(calc_individuals_big_school_at_least(erb_r1.individual_id), 0), FALSE)) THEN TRUE ELSE NULL END)::boolean))::boolean = TRUE))::integer;
 $$ LANGUAGE sql STABLE;
 
 -- calc_reasoning_is_consistent
@@ -1341,15 +1341,15 @@ RETURNS TEXT AS $$
   SELECT (SELECT role::text FROM role_records WHERE role_record_id = calc_individuals_current_role_record(p_individual_id));
 $$ LANGUAGE sql STABLE;
 
--- calc_individuals_big_school_more_than
--- Field: Individuals.BigSchoolMoreThan
+-- calc_individuals_big_school_at_least
+-- Field: Individuals.BigSchoolAtLeast
 -- Type: lookup | DataType: integer | Returns: INTEGER
--- Lookup: BigSchoolMoreThan from related Reasoning
+-- Lookup: BigSchoolAtLeast from related Reasoning
 
 
-CREATE OR REPLACE FUNCTION calc_individuals_big_school_more_than(p_individual_id TEXT)
+CREATE OR REPLACE FUNCTION calc_individuals_big_school_at_least(p_individual_id TEXT)
 RETURNS INTEGER AS $$
-  SELECT (SELECT big_school_more_than::integer FROM reasoning WHERE reasoning_id = (SELECT reasoning FROM individuals WHERE individual_id = p_individual_id));
+  SELECT (SELECT big_school_at_least::integer FROM reasoning WHERE reasoning_id = (SELECT reasoning FROM individuals WHERE individual_id = p_individual_id));
 $$ LANGUAGE sql STABLE;
 
 -- get_reasoning_label
@@ -1361,13 +1361,13 @@ RETURNS TEXT AS $$
   SELECT (SELECT label FROM reasoning WHERE reasoning_id = p_reasoning_id);
 $$ LANGUAGE sql STABLE;
 
--- get_reasoning_big_school_more_than
--- Helper function: Get BigSchoolMoreThan from Reasoning by ReasoningId
+-- get_reasoning_big_school_at_least
+-- Helper function: Get BigSchoolAtLeast from Reasoning by ReasoningId
 -- Used for join-free cross-table references in aggregations
 
-CREATE OR REPLACE FUNCTION get_reasoning_big_school_more_than(p_reasoning_id TEXT)
+CREATE OR REPLACE FUNCTION get_reasoning_big_school_at_least(p_reasoning_id TEXT)
 RETURNS INTEGER AS $$
-  SELECT (SELECT big_school_more_than FROM reasoning WHERE reasoning_id = p_reasoning_id);
+  SELECT (SELECT big_school_at_least FROM reasoning WHERE reasoning_id = p_reasoning_id);
 $$ LANGUAGE sql STABLE;
 
 -- get_reasoning_inverse_is_on
@@ -1899,7 +1899,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_individuals_is_big_school(p_individual_id TEXT)
 RETURNS BOOLEAN AS $$
-  SELECT (CASE WHEN (COALESCE(calc_individuals_is_school(p_individual_id), FALSE) AND COALESCE(COALESCE(calc_individuals_student_count(p_individual_id), 0) > COALESCE(calc_individuals_big_school_more_than(p_individual_id), 0), FALSE)) THEN TRUE ELSE NULL END)::boolean;
+  SELECT (CASE WHEN (COALESCE(calc_individuals_is_school(p_individual_id), FALSE) AND COALESCE(COALESCE(calc_individuals_student_count(p_individual_id), 0) >= COALESCE(calc_individuals_big_school_at_least(p_individual_id), 0), FALSE)) THEN TRUE ELSE NULL END)::boolean;
 $$ LANGUAGE sql STABLE;
 
 -- calc_individuals_big_school_enrollment_count
@@ -3453,7 +3453,7 @@ SELECT
   t.reasoning_id,                                                               -- Key of the world.
   calc_reasoning_name(t.reasoning_id) AS name,                                  -- The world's name.
   t.label,                                                                      -- The name the page shows.
-  t.big_school_more_than,                                                       -- A setting of the town: a school with more than this many students is a big school.
+  t.big_school_at_least,                                                        -- A setting of the town: a school with at least this many students is a big school.
   t.inverse_is_on,                                                              -- Her Inverse rule: a parenthood stated from one end is also true from the other.
   t.symmetric_is_on,                                                            -- Her Symmetric rule: a marriage or a friendship is true for both people.
   t.chain_is_on,                                                                -- Her Property chain rule: a parent of a parent is a grandparent.
@@ -3578,8 +3578,8 @@ SELECT
   calc_individuals_stated_friend_count(t.individual_id) AS stated_friend_count, -- Friendships this individual stated.
   calc_individuals_mirrored_friend_count(t.individual_id) AS mirrored_friend_count,-- Friendships stated by the other friend that the Symmetric rule mirrors to this one.
   calc_individuals_friend_count(t.individual_id) AS friend_count,               -- The is friend of links this individual's card lists: the friendships it stated, and those stated by the other friend that the Symmetric rule concludes for it.
-  calc_individuals_big_school_more_than(t.individual_id) AS big_school_more_than,-- The town's setting BigSchoolMoreThan, from the one Reasoning row.
-  calc_individuals_is_big_school(t.individual_id) AS is_big_school,             -- A big school: a school with more students than the town's setting (each who attends it is a Student, by the domain of attends). Open world: TRUE, or not known.
+  calc_individuals_big_school_at_least(t.individual_id) AS big_school_at_least, -- The town's setting BigSchoolAtLeast, from the one Reasoning row.
+  calc_individuals_is_big_school(t.individual_id) AS is_big_school,             -- A big school: a school with at least as many students as the town's setting (each who attends it is a Student, by the domain of attends). Open world: TRUE, or not known.
   calc_individuals_big_school_enrollment_count(t.individual_id) AS big_school_enrollment_count,-- How many big schools this individual attends.
   calc_individuals_attends_big_school(t.individual_id) AS attends_big_school,   -- Attends at least one big school.
   calc_individuals_is_person_and_school(t.individual_id) AS is_person_and_school-- A contradiction: nothing is both a person and a school (the classes are disjoint, and a Student is a kind of Person, so a student that is a school counts too).
@@ -3957,7 +3957,7 @@ SELECT
   t.on_inverse,                                                                 -- rulebook-to-ontology column OnInverse.
   t.has_value,                                                                  -- rulebook-to-ontology column HasValue.
   t.some_values_from,                                                           -- rulebook-to-ontology column SomeValuesFrom.
-  t.more_than_from,                                                             -- rulebook-to-ontology column MoreThanFrom: more than the number in this stored field of a one-row settings table (written in OWL as at least that number + 1).
+  t.min_count_from,                                                             -- rulebook-to-ontology column MinCountFrom: at least the number in this stored field of a one-row settings table (written in OWL as at least that number).
   t.on_class,                                                                   -- rulebook-to-ontology column OnClass.
   t.disjoint_classes,                                                           -- rulebook-to-ontology column DisjointClasses: classes this field's class shares no member with.
   t.include                                                                     -- Whether the field is conceptual: part of the town as an ontology, and so in the OWL and every export. A field with no row here, or whose row does not say TRUE, is administrative (a label for the page, a count for a card, the scaffolding of a rule) and is left out.

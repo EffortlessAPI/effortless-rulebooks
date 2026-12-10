@@ -203,7 +203,7 @@
     $('lives').innerHTML = plan.households.map((h) => `<li data-lives="${esc(h.members.join(' '))}"><b>${esc(h.label)}</b><small>${h.members.map((m) => `${esc(name(m))}: ${esc((plan.why[m] || [''])[0])}`).join(' · ')}</small></li>`).join('')
       || '<li>Nobody lives on this street yet.</li>';
     $('schools').innerHTML = plan.schools.map((s) => `<li data-lives="${esc(s.students.join(' '))}"><b>${esc(s.label)}</b><span class="tag ${s.big ? '' : 'walk'}">${s.big ? 'bus' : 'on foot'}</span>
-      <small>${!s.students.length ? 'Nobody goes here yet.' : s.big ? `A big school${s.moreThan != null ? ` (more than ${esc(s.moreThan)} students)` : ''}: a bus takes ${s.students.map((m) => esc(name(m))).join(', ')} there and back.` : `${s.students.map((m) => esc(name(m))).join(', ')} walk${s.students.length === 1 ? 's' : ''} there and back.`}</small></li>`).join('')
+      <small>${!s.students.length ? 'Nobody goes here yet.' : s.big ? `A big school${s.atLeast != null ? ` (${esc(s.atLeast)} students or more)` : ''}: a bus takes ${s.students.map((m) => esc(name(m))).join(', ')} there and back.` : `${s.students.map((m) => esc(name(m))).join(', ')} walk${s.students.length === 1 ? 's' : ''} there and back.`}</small></li>`).join('')
       || '<li>There is no school in town yet: a place becomes one when somebody attends it, once the rule that concludes it is on.</li>';
     $('schools').innerHTML += plan.unknown.map((p) => `<li><b>${esc(p.label)}</b><small>Somebody attends it, but nothing says it is a school yet, so nobody walks there.</small></li>`).join('');
   }

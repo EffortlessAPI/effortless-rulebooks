@@ -44,9 +44,9 @@ test('the conversation changes the town with the pages\' own operations, says wh
     if (names.includes('t1')) {
       const town = JSON.parse(results[0].content);
       assert.ok(town.individuals.some((i) => i.id === 'Stan'), 'the model is told who is in the town');
-      assert.ok(town.rules.some((r) => r.id === 'inverse' && r.on === false) && town.settings.some((s) => s.name === 'BigSchoolMoreThan'), 'its rules and its settings');
+      assert.ok(town.rules.some((r) => r.id === 'inverse' && r.on === false) && town.settings.some((s) => s.name === 'BigSchoolAtLeast'), 'its rules and its settings');
       return calls(use('t2', 'add_person', { name: 'Ike' }), use('t3', 'state_fact', { subject: 'Kyle', property: 'isParentOf', object: 'Ike' }),
-        use('t4', 'switch_rule', { rule: 'inverse', on: true }), use('t5', 'set_setting', { name: 'BigSchoolMoreThan', value: 5 }),
+        use('t4', 'switch_rule', { rule: 'inverse', on: true }), use('t5', 'set_setting', { name: 'BigSchoolAtLeast', value: 5 }),
         use('t6', 'add_property', { label: 'school mascot', type: 'text', applies_to: 'school' }));
     }
     if (names.includes('t6')) return calls(use('t7', 'state_fact', { subject: 'SouthParkElementary', property: 'schoolMascot', object: 'Cows' }), use('t8', 'state_fact', { subject: 'Nobody', property: 'nonsense', object: 'x' }));
@@ -70,7 +70,7 @@ test('the conversation changes the town with the pages\' own operations, says wh
     assert.ok(page.rules.find((x) => x.rule_id === 'inverse').is_enabled, 'the rule is on');
     const town = await app.api('GET', '/api/sdlaf');
     assert.ok(town.tables.Individuals.rows.some((i) => i.IndividualId === 'Ike'), 'the town has Ike');
-    assert.equal(town.tables.Reasoning.rows[0].BigSchoolMoreThan, 5, 'and the setting');
+    assert.equal(town.tables.Reasoning.rows[0].BigSchoolAtLeast, 5, 'and the setting');
     assert.ok(town.tables.OtherProperties.rows.some((p) => p.OtherPropertyId === 'schoolMascot'), 'and the property');
     const after = await app.api('GET', '/api/admin/changes');
     assert.ok(after.unsaved > before.unsaved || (after.changes ?? 0) > (before.changes ?? 0) || JSON.stringify(after) !== JSON.stringify(before), 'the changes are unsaved changes, the reader\'s to save');

@@ -456,18 +456,18 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
       </div>
     </details>
     </article>
-  <article class="field tone-raw" id="en-f-reasoning-bigschoolmorethan" data-entity="Reasoning" data-field="Big School More Than">
+  <article class="field tone-raw" id="en-f-reasoning-bigschoolatleast" data-entity="Reasoning" data-field="Big School At Least">
     <div class="field-head">
       <span class="field-glyph" title="Ground truth">●</span>
-      <span class="field-name">Big School More Than</span>
+      <span class="field-name">Big School At Least</span>
       <span class="pill pill-type" title="Ground truth. Written directly to the database (datatype integer); not computed from anything else. Everything derived ultimately traces back to values like this one.">Ground truth</span>
       <span class="pill pill-muted">integer</span>
     </div>
-    <p class="field-note elem elem-desc">A setting of the town: a school with more than this many students is a big school.</p>
+    <p class="field-note elem elem-desc">A setting of the town: a school with at least this many students is a big school.</p>
     <details class="prov prov-consumers elem elem-consumers" open>
       <summary>Consumers <span class="count">1 direct</span> <span class="count count-muted">+5 transitive</span> <span class="prov-hint">rules that read this one</span></summary>
       <div class="prov-pills">
-        <a class="ref-pill tone-lookup" href="#en-f-individuals-bigschoolmorethan">↗ Big School More Than <span class="ref-pill-tbl">Individual</span></a>
+        <a class="ref-pill tone-lookup" href="#en-f-individuals-bigschoolatleast">↗ Big School At Least <span class="ref-pill-tbl">Individual</span></a>
         <a class="ref-pill tone-rel faded" href="#en-f-individuals-isbigschool">Is Big School <span class="ref-pill-tbl">Individual</span></a>
         <a class="ref-pill tone-rel faded" href="#en-f-reasoning-countofbigschools">Count of Big Schools <span class="ref-pill-tbl">Reasoning</span></a>
         <a class="ref-pill tone-rel faded" href="#en-f-enrollments-schoolisbig">School is Big <span class="ref-pill-tbl">Enrollment</span></a>
@@ -2926,7 +2926,7 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
         </span>
         <a class="input tone-calc" href="#en-f-individuals-isbigschool">
           <span class="input-head"><span class="input-glyph">ƒ</span><span class="input-name">Is Big School</span><span class="input-table">Individual</span></span>
-          <span class="input-en">If is school and student count is greater than big school more than then true().</span>
+          <span class="input-en">If is school and student count is at least big school at least then true().</span>
         </a>
       </div>
     </details>
@@ -2939,7 +2939,7 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
         <a class="ref-pill tone-raw" href="#en-f-reasoning-domainrangeison">● Domain Range is on <span class="ref-pill-tbl">Reasoning</span></a>
         <a class="ref-pill tone-rel" href="#en-f-enrollments-school">⇢ School <span class="ref-pill-tbl">Enrollment</span></a>
         <span class="ref-pill tone-raw">● Individual ID <span class="ref-pill-tbl">Individual</span></span>
-        <a class="ref-pill tone-raw" href="#en-f-reasoning-bigschoolmorethan">● Big School More Than <span class="ref-pill-tbl">Reasoning</span></a>
+        <a class="ref-pill tone-raw" href="#en-f-reasoning-bigschoolatleast">● Big School At Least <span class="ref-pill-tbl">Reasoning</span></a>
       </div>
     </details>
     </article>
@@ -3260,7 +3260,7 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
       <thead><tr>
         <th class="sample-derived">Name<span class="sample-fx">ƒ</span></th>
         <th>Label</th>
-        <th>Big School More Than</th>
+        <th>Big School At Least</th>
         <th>Inverse is on</th>
         <th>Symmetric is on</th>
         <th>Chain is on</th>
@@ -3623,7 +3623,7 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
         <a class="ref-pill tone-lookup" href="#en-f-individuals-symmetricison">↗ Symmetric is on <span class="ref-pill-tbl">Individual</span></a>
         <a class="ref-pill tone-lookup" href="#en-f-individuals-domainrangeison">↗ Domain Range is on <span class="ref-pill-tbl">Individual</span></a>
         <a class="ref-pill tone-lookup" href="#en-f-individuals-subclassison">↗ Subclass is on <span class="ref-pill-tbl">Individual</span></a>
-        <a class="ref-pill tone-lookup" href="#en-f-individuals-bigschoolmorethan">↗ Big School More Than <span class="ref-pill-tbl">Individual</span></a>
+        <a class="ref-pill tone-lookup" href="#en-f-individuals-bigschoolatleast">↗ Big School At Least <span class="ref-pill-tbl">Individual</span></a>
         <a class="ref-pill tone-rel faded" href="#en-f-reasoning-countofstatedfacts">Count of Stated Facts <span class="ref-pill-tbl">Reasoning</span></a>
         <a class="ref-pill tone-rel faded" href="#en-f-reasoning-countofconclusions">Count of Conclusions <span class="ref-pill-tbl">Reasoning</span></a>
         <a class="ref-pill tone-rel faded" href="#en-f-reasoning-countofaxiomviolations">Count of Axiom Violations <span class="ref-pill-tbl">Reasoning</span></a>
@@ -6631,36 +6631,36 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
       </div>
     </details>
     </article>
-  <article class="field tone-lookup" id="en-f-individuals-bigschoolmorethan" data-entity="Individual" data-field="Big School More Than">
+  <article class="field tone-lookup" id="en-f-individuals-bigschoolatleast" data-entity="Individual" data-field="Big School At Least">
     <div class="field-head">
       <span class="field-glyph" title="Lookup">↗</span>
-      <span class="field-name">Big School More Than</span>
+      <span class="field-name">Big School At Least</span>
       <span class="pill pill-type">Lookup</span>
       <span class="pill pill-depth">1 hop from ground truth</span>
       <span class="pill pill-muted">integer</span>
       <span class="pill pill-dr">DR-86</span>
     </div>
-    <p class="field-note elem elem-desc">The town's setting BigSchoolMoreThan, from the one Reasoning row.</p>
+    <p class="field-note elem elem-desc">The town's setting BigSchoolAtLeast, from the one Reasoning row.</p>
     <div class="narr-views">
       <div class="view elem elem-rulespeak">
         <span class="view-label">In Docs</span>
-        <p class="view-body">An individual's <a class="ref" href="#en-f-individuals-bigschoolmorethan">big school more than</a> — taken from the linked <a class="ref" href="#en-f-individuals-reasoning">reasoning</a>.</p>
+        <p class="view-body">An individual's <a class="ref" href="#en-f-individuals-bigschoolatleast">big school at least</a> — taken from the linked <a class="ref" href="#en-f-individuals-reasoning">reasoning</a>.</p>
       </div>
       <div class="view elem elem-english">
         <span class="view-label">In plain words</span>
-        <p class="view-body">The <a class="ref" href="#en-f-reasoning-bigschoolmorethan">big school more than</a> of the linked <a class="ref" href="#en-f-individuals-reasoning">reasoning</a>.</p>
+        <p class="view-body">The <a class="ref" href="#en-f-reasoning-bigschoolatleast">big school at least</a> of the linked <a class="ref" href="#en-f-individuals-reasoning">reasoning</a>.</p>
       </div>
       <div class="view elem elem-formula">
         <span class="view-label">As a formula</span>
-        <div class="view-body fx"><span class="fx-eq">= </span>INDEX(<a class="fx-chip" href="#en-f-reasoning-bigschoolmorethan">Big School More Than</a>, MATCH(<a class="fx-chip" href="#en-f-individuals-reasoning">Reasoning</a>, <span class="fx-chip">Reasoning ID</span>, 0))</div>
+        <div class="view-body fx"><span class="fx-eq">= </span>INDEX(<a class="fx-chip" href="#en-f-reasoning-bigschoolatleast">Big School At Least</a>, MATCH(<a class="fx-chip" href="#en-f-individuals-reasoning">Reasoning</a>, <span class="fx-chip">Reasoning ID</span>, 0))</div>
       </div>
     </div>
     <details class="prov prov-inputs elem elem-inputs" open>
       <summary>Inputs <span class="count">3</span> <span class="prov-hint">fields this rule reads</span></summary>
       <div class="prov-grid">
-        <a class="input tone-raw" href="#en-f-reasoning-bigschoolmorethan">
-          <span class="input-head"><span class="input-glyph">●</span><span class="input-name">Big School More Than</span><span class="input-table">Reasoning</span></span>
-          <span class="input-en muted">A setting of the town: a school with more than this many students is a big school.</span>
+        <a class="input tone-raw" href="#en-f-reasoning-bigschoolatleast">
+          <span class="input-head"><span class="input-glyph">●</span><span class="input-name">Big School At Least</span><span class="input-table">Reasoning</span></span>
+          <span class="input-en muted">A setting of the town: a school with at least this many students is a big school.</span>
         </a>
         <a class="input tone-rel" href="#en-f-individuals-reasoning">
           <span class="input-head"><span class="input-glyph">⇢</span><span class="input-name">Reasoning</span><span class="input-table">Individual</span></span>
@@ -6685,7 +6685,7 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
     <details class="prov prov-leaves elem elem-inputs">
       <summary>Ground truth at the leaves <span class="count">3</span> <span class="prov-hint">the raw values this ultimately depends on</span></summary>
       <div class="prov-pills">
-        <a class="ref-pill tone-raw" href="#en-f-reasoning-bigschoolmorethan">● Big School More Than <span class="ref-pill-tbl">Reasoning</span></a>
+        <a class="ref-pill tone-raw" href="#en-f-reasoning-bigschoolatleast">● Big School At Least <span class="ref-pill-tbl">Reasoning</span></a>
         <a class="ref-pill tone-rel" href="#en-f-individuals-reasoning">⇢ Reasoning <span class="ref-pill-tbl">Individual</span></a>
         <span class="ref-pill tone-raw">● Reasoning ID <span class="ref-pill-tbl">Reasoning</span></span>
       </div>
@@ -6700,19 +6700,19 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
       <span class="pill pill-muted">boolean</span>
       <span class="pill pill-dr">DR-87</span>
     </div>
-    <p class="field-note elem elem-desc">A big school: a school with more students than the town's setting (each who attends it is a Student, by the domain of attends). Open world: TRUE, or not known.</p>
+    <p class="field-note elem elem-desc">A big school: a school with at least as many students as the town's setting (each who attends it is a Student, by the domain of attends). Open world: TRUE, or not known.</p>
     <div class="narr-views">
       <div class="view elem elem-rulespeak">
         <span class="view-label">In Docs</span>
-        <div class="view-body"><p class="rt-headline">An individual is considered a big school if all of the following:</p><ol class="rt-priority"><ul class="rt-group"><li>the <a class="ref" href="#en-f-individuals-isschool">school</a> flag is set</li><li>the <a class="ref" href="#en-f-individuals-studentcount">student count</a> is greater than the <a class="ref" href="#en-f-individuals-bigschoolmorethan">big school more than</a></li></ul></ol></div>
+        <div class="view-body"><p class="rt-headline">An individual is considered a big school if all of the following:</p><ol class="rt-priority"><ul class="rt-group"><li>the <a class="ref" href="#en-f-individuals-isschool">school</a> flag is set</li><li>the <a class="ref" href="#en-f-individuals-studentcount">student count</a> is at least the <a class="ref" href="#en-f-individuals-bigschoolatleast">big school at least</a></li></ul></ol></div>
       </div>
       <div class="view elem elem-english">
         <span class="view-label">In plain words</span>
-        <p class="view-body">If <a class="ref" href="#en-f-individuals-isschool">is school</a> and <a class="ref" href="#en-f-individuals-studentcount">student count</a> is greater than <a class="ref" href="#en-f-individuals-bigschoolmorethan">big school more than</a> then true().</p>
+        <p class="view-body">If <a class="ref" href="#en-f-individuals-isschool">is school</a> and <a class="ref" href="#en-f-individuals-studentcount">student count</a> is at least <a class="ref" href="#en-f-individuals-bigschoolatleast">big school at least</a> then true().</p>
       </div>
       <div class="view elem elem-formula">
         <span class="view-label">As a formula</span>
-        <div class="view-body fx"><span class="fx-eq">= </span>IF(AND(<a class="fx-chip" href="#en-f-individuals-isschool">Is School</a>, <a class="fx-chip" href="#en-f-individuals-studentcount">Student Count</a> &gt; <a class="fx-chip" href="#en-f-individuals-bigschoolmorethan">Big School More Than</a>), TRUE())</div>
+        <div class="view-body fx"><span class="fx-eq">= </span>IF(AND(<a class="fx-chip" href="#en-f-individuals-isschool">Is School</a>, <a class="fx-chip" href="#en-f-individuals-studentcount">Student Count</a> &gt;= <a class="fx-chip" href="#en-f-individuals-bigschoolatleast">Big School At Least</a>), TRUE())</div>
       </div>
     </div>
     <details class="prov prov-inputs elem elem-inputs" open>
@@ -6726,9 +6726,9 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
           <span class="input-head"><span class="input-glyph">Σ</span><span class="input-name">Student Count</span><span class="input-table">Individual</span></span>
           <span class="input-en">Count of enrollments whose school is individual ID.</span>
         </a>
-        <a class="input tone-lookup" href="#en-f-individuals-bigschoolmorethan">
-          <span class="input-head"><span class="input-glyph">↗</span><span class="input-name">Big School More Than</span><span class="input-table">Individual</span></span>
-          <span class="input-en">The big school more than of the linked reasoning.</span>
+        <a class="input tone-lookup" href="#en-f-individuals-bigschoolatleast">
+          <span class="input-head"><span class="input-glyph">↗</span><span class="input-name">Big School At Least</span><span class="input-table">Individual</span></span>
+          <span class="input-en">The big school at least of the linked reasoning.</span>
         </a>
       </div>
     </details>
@@ -6750,7 +6750,7 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
         <span class="ref-pill tone-raw">● Reasoning ID <span class="ref-pill-tbl">Reasoning</span></span>
         <a class="ref-pill tone-rel" href="#en-f-enrollments-school">⇢ School <span class="ref-pill-tbl">Enrollment</span></a>
         <span class="ref-pill tone-raw">● Individual ID <span class="ref-pill-tbl">Individual</span></span>
-        <a class="ref-pill tone-raw" href="#en-f-reasoning-bigschoolmorethan">● Big School More Than <span class="ref-pill-tbl">Reasoning</span></a>
+        <a class="ref-pill tone-raw" href="#en-f-reasoning-bigschoolatleast">● Big School At Least <span class="ref-pill-tbl">Reasoning</span></a>
       </div>
     </details>
     </article>
@@ -6811,7 +6811,7 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
         <a class="ref-pill tone-rel" href="#en-f-individuals-reasoning">⇢ Reasoning <span class="ref-pill-tbl">Individual</span></a>
         <span class="ref-pill tone-raw">● Reasoning ID <span class="ref-pill-tbl">Reasoning</span></span>
         <a class="ref-pill tone-rel" href="#en-f-enrollments-school">⇢ School <span class="ref-pill-tbl">Enrollment</span></a>
-        <a class="ref-pill tone-raw" href="#en-f-reasoning-bigschoolmorethan">● Big School More Than <span class="ref-pill-tbl">Reasoning</span></a>
+        <a class="ref-pill tone-raw" href="#en-f-reasoning-bigschoolatleast">● Big School At Least <span class="ref-pill-tbl">Reasoning</span></a>
       </div>
     </details>
     </article>
@@ -6858,7 +6858,7 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
         <a class="ref-pill tone-rel" href="#en-f-individuals-reasoning">⇢ Reasoning <span class="ref-pill-tbl">Individual</span></a>
         <span class="ref-pill tone-raw">● Reasoning ID <span class="ref-pill-tbl">Reasoning</span></span>
         <a class="ref-pill tone-rel" href="#en-f-enrollments-school">⇢ School <span class="ref-pill-tbl">Enrollment</span></a>
-        <a class="ref-pill tone-raw" href="#en-f-reasoning-bigschoolmorethan">● Big School More Than <span class="ref-pill-tbl">Reasoning</span></a>
+        <a class="ref-pill tone-raw" href="#en-f-reasoning-bigschoolatleast">● Big School At Least <span class="ref-pill-tbl">Reasoning</span></a>
       </div>
     </details>
     </article>
@@ -6992,7 +6992,7 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
         <th class="sample-derived">Stated Friend Count<span class="sample-fx">ƒ</span></th>
         <th class="sample-derived">Mirrored Friend Count<span class="sample-fx">ƒ</span></th>
         <th class="sample-derived">Friend Count<span class="sample-fx">ƒ</span></th>
-        <th class="sample-derived">Big School More Than<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Big School At Least<span class="sample-fx">ƒ</span></th>
         <th class="sample-derived">Is Big School<span class="sample-fx">ƒ</span></th>
         <th class="sample-derived">Big School Enrollment Count<span class="sample-fx">ƒ</span></th>
         <th class="sample-derived">Attends Big School<span class="sample-fx">ƒ</span></th>
@@ -10663,7 +10663,7 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
       <div class="prov-grid">
         <a class="input tone-calc" href="#en-f-individuals-isbigschool">
           <span class="input-head"><span class="input-glyph">ƒ</span><span class="input-name">Is Big School</span><span class="input-table">Individual</span></span>
-          <span class="input-en">If is school and student count is greater than big school more than then true().</span>
+          <span class="input-en">If is school and student count is at least big school at least then true().</span>
         </a>
         <a class="input tone-rel" href="#en-f-enrollments-school">
           <span class="input-head"><span class="input-glyph">⇢</span><span class="input-name">School</span><span class="input-table">Enrollment</span></span>
@@ -10691,7 +10691,7 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
         <span class="ref-pill tone-raw">● Reasoning ID <span class="ref-pill-tbl">Reasoning</span></span>
         <a class="ref-pill tone-rel" href="#en-f-enrollments-school">⇢ School <span class="ref-pill-tbl">Enrollment</span></a>
         <span class="ref-pill tone-raw">● Individual ID <span class="ref-pill-tbl">Individual</span></span>
-        <a class="ref-pill tone-raw" href="#en-f-reasoning-bigschoolmorethan">● Big School More Than <span class="ref-pill-tbl">Reasoning</span></a>
+        <a class="ref-pill tone-raw" href="#en-f-reasoning-bigschoolatleast">● Big School At Least <span class="ref-pill-tbl">Reasoning</span></a>
       </div>
     </details>
     </article>
@@ -18223,14 +18223,14 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
     </div>
     <p class="field-note elem elem-desc">rulebook-to-ontology column SomeValuesFrom.</p>
     </article>
-  <article class="field tone-raw" id="en-f-erbfields-morethanfrom" data-entity="ERB Field" data-field="More Than From">
+  <article class="field tone-raw" id="en-f-erbfields-mincountfrom" data-entity="ERB Field" data-field="Min Count From">
     <div class="field-head">
       <span class="field-glyph" title="Ground truth">●</span>
-      <span class="field-name">More Than From</span>
+      <span class="field-name">Min Count From</span>
       <span class="pill pill-type" title="Ground truth. Written directly to the database (datatype string); not computed from anything else. Everything derived ultimately traces back to values like this one.">Ground truth</span>
       <span class="pill pill-muted">string</span>
     </div>
-    <p class="field-note elem elem-desc">rulebook-to-ontology column MoreThanFrom: more than the number in this stored field of a one-row settings table (written in OWL as at least that number + 1).</p>
+    <p class="field-note elem elem-desc">rulebook-to-ontology column MinCountFrom: at least the number in this stored field of a one-row settings table (written in OWL as at least that number).</p>
     </article>
   <article class="field tone-raw" id="en-f-erbfields-onclass" data-entity="ERB Field" data-field="On Class">
     <div class="field-head">
@@ -18276,7 +18276,7 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
         <th>On Inverse</th>
         <th>Has Value</th>
         <th>Some Values From</th>
-        <th>More Than From</th>
+        <th>Min Count From</th>
         <th>On Class</th>
         <th>Disjoint Classes</th>
         <th>Include</th>

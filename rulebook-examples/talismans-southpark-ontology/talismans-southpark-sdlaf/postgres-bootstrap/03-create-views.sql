@@ -42,7 +42,7 @@ SELECT
   t.reasoning_id,                                                               -- Key of the world.
   calc_reasoning_name(t.reasoning_id) AS name,                                  -- The world's name.
   t.label,                                                                      -- The name the page shows.
-  t.big_school_more_than,                                                       -- A setting of the town: a school with more than this many students is a big school.
+  t.big_school_at_least,                                                        -- A setting of the town: a school with at least this many students is a big school.
   t.inverse_is_on,                                                              -- Her Inverse rule: a parenthood stated from one end is also true from the other.
   t.symmetric_is_on,                                                            -- Her Symmetric rule: a marriage or a friendship is true for both people.
   t.chain_is_on,                                                                -- Her Property chain rule: a parent of a parent is a grandparent.
@@ -167,8 +167,8 @@ SELECT
   calc_individuals_stated_friend_count(t.individual_id) AS stated_friend_count, -- Friendships this individual stated.
   calc_individuals_mirrored_friend_count(t.individual_id) AS mirrored_friend_count,-- Friendships stated by the other friend that the Symmetric rule mirrors to this one.
   calc_individuals_friend_count(t.individual_id) AS friend_count,               -- The is friend of links this individual's card lists: the friendships it stated, and those stated by the other friend that the Symmetric rule concludes for it.
-  calc_individuals_big_school_more_than(t.individual_id) AS big_school_more_than,-- The town's setting BigSchoolMoreThan, from the one Reasoning row.
-  calc_individuals_is_big_school(t.individual_id) AS is_big_school,             -- A big school: a school with more students than the town's setting (each who attends it is a Student, by the domain of attends). Open world: TRUE, or not known.
+  calc_individuals_big_school_at_least(t.individual_id) AS big_school_at_least, -- The town's setting BigSchoolAtLeast, from the one Reasoning row.
+  calc_individuals_is_big_school(t.individual_id) AS is_big_school,             -- A big school: a school with at least as many students as the town's setting (each who attends it is a Student, by the domain of attends). Open world: TRUE, or not known.
   calc_individuals_big_school_enrollment_count(t.individual_id) AS big_school_enrollment_count,-- How many big schools this individual attends.
   calc_individuals_attends_big_school(t.individual_id) AS attends_big_school,   -- Attends at least one big school.
   calc_individuals_is_person_and_school(t.individual_id) AS is_person_and_school-- A contradiction: nothing is both a person and a school (the classes are disjoint, and a Student is a kind of Person, so a student that is a school counts too).
@@ -546,7 +546,7 @@ SELECT
   t.on_inverse,                                                                 -- rulebook-to-ontology column OnInverse.
   t.has_value,                                                                  -- rulebook-to-ontology column HasValue.
   t.some_values_from,                                                           -- rulebook-to-ontology column SomeValuesFrom.
-  t.more_than_from,                                                             -- rulebook-to-ontology column MoreThanFrom: more than the number in this stored field of a one-row settings table (written in OWL as at least that number + 1).
+  t.min_count_from,                                                             -- rulebook-to-ontology column MinCountFrom: at least the number in this stored field of a one-row settings table (written in OWL as at least that number).
   t.on_class,                                                                   -- rulebook-to-ontology column OnClass.
   t.disjoint_classes,                                                           -- rulebook-to-ontology column DisjointClasses: classes this field's class shares no member with.
   t.include                                                                     -- Whether the field is conceptual: part of the town as an ontology, and so in the OWL and every export. A field with no row here, or whose row does not say TRUE, is administrative (a label for the page, a count for a card, the scaffolding of a rule) and is left out.

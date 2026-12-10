@@ -74,7 +74,7 @@
 
     const schools = individuals.filter((p) => schoolIds.has(p.IndividualId)).map((s) => {
       const students = people.filter((p) => attends.get(p.IndividualId) === s.IndividualId).map((p) => p.IndividualId);
-      return { id: s.IndividualId, label: s.Label, image: s.PortraitImage ?? null, students, big: s.IsBigSchool === true, moreThan: s.BigSchoolMoreThan ?? null };
+      return { id: s.IndividualId, label: s.Label, image: s.PortraitImage ?? null, students, big: s.IsBigSchool === true, atLeast: s.BigSchoolAtLeast ?? null };
     });
     return { unknown: unknown.map((p) => ({ id: p.IndividualId, label: p.Label })), people: people.map((p) => ({ id: p.IndividualId, label: p.Label, image: p.PortraitImage ?? null })), households, schools,
       homeOf: Object.fromEntries(homeOf), attends: Object.fromEntries(attends), why: Object.fromEntries([...why].map(([k, v]) => [k, v])) };

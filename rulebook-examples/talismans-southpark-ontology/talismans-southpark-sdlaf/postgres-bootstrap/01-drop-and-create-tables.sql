@@ -61,7 +61,7 @@ END $$;
 CREATE TABLE reasoning (
   reasoning_id                        TEXT                 PRIMARY KEY,         -- Key of the world.
   label                               TEXT                ,                     -- The name the page shows.
-  big_school_more_than                INTEGER             ,                     -- A setting of the town: a school with more than this many students is a big school.
+  big_school_at_least                 INTEGER             ,                     -- A setting of the town: a school with at least this many students is a big school.
   inverse_is_on                       BOOLEAN             ,                     -- Her Inverse rule: a parenthood stated from one end is also true from the other.
   symmetric_is_on                     BOOLEAN             ,                     -- Her Symmetric rule: a marriage or a friendship is true for both people.
   chain_is_on                         BOOLEAN             ,                     -- Her Property chain rule: a parent of a parent is a grandparent.
@@ -74,7 +74,7 @@ CREATE TABLE reasoning (
 COMMENT ON TABLE reasoning IS 'The one world the rules reason over, and the switch of each rule: her five, and the two this rebuild added (Subproperty and Transitive). Every table links here, so each rule''s switch is one lookup away from the field it gates, and every count of the world rolls up to this row.';
 COMMENT ON COLUMN reasoning.reasoning_id IS 'Key of the world.';
 COMMENT ON COLUMN reasoning.label IS 'The name the page shows.';
-COMMENT ON COLUMN reasoning.big_school_more_than IS 'A setting of the town: a school with more than this many students is a big school.';
+COMMENT ON COLUMN reasoning.big_school_at_least IS 'A setting of the town: a school with at least this many students is a big school.';
 COMMENT ON COLUMN reasoning.inverse_is_on IS 'Her Inverse rule: a parenthood stated from one end is also true from the other.';
 COMMENT ON COLUMN reasoning.symmetric_is_on IS 'Her Symmetric rule: a marriage or a friendship is true for both people.';
 COMMENT ON COLUMN reasoning.chain_is_on IS 'Her Property chain rule: a parent of a parent is a grandparent.';
@@ -455,7 +455,7 @@ CREATE TABLE erb_fields (
   on_inverse                          BOOLEAN             ,                     -- rulebook-to-ontology column OnInverse.
   has_value                           TEXT                ,                     -- rulebook-to-ontology column HasValue.
   some_values_from                    TEXT                ,                     -- rulebook-to-ontology column SomeValuesFrom.
-  more_than_from                      TEXT                ,                     -- rulebook-to-ontology column MoreThanFrom: more than the number in this stored field of a one-row settings table (written in OWL as at least that number + 1).
+  min_count_from                      TEXT                ,                     -- rulebook-to-ontology column MinCountFrom: at least the number in this stored field of a one-row settings table (written in OWL as at least that number).
   on_class                            TEXT                ,                     -- rulebook-to-ontology column OnClass.
   disjoint_classes                    TEXT                ,                     -- rulebook-to-ontology column DisjointClasses: classes this field's class shares no member with.
   include                             BOOLEAN                                   -- Whether the field is conceptual: part of the town as an ontology, and so in the OWL and every export. A field with no row here, or whose row does not say TRUE, is administrative (a label for the page, a count for a card, the scaffolding of a rule) and is left out.
@@ -474,7 +474,7 @@ COMMENT ON COLUMN erb_fields.on_property IS 'rulebook-to-ontology column OnPrope
 COMMENT ON COLUMN erb_fields.on_inverse IS 'rulebook-to-ontology column OnInverse.';
 COMMENT ON COLUMN erb_fields.has_value IS 'rulebook-to-ontology column HasValue.';
 COMMENT ON COLUMN erb_fields.some_values_from IS 'rulebook-to-ontology column SomeValuesFrom.';
-COMMENT ON COLUMN erb_fields.more_than_from IS 'rulebook-to-ontology column MoreThanFrom: more than the number in this stored field of a one-row settings table (written in OWL as at least that number + 1).';
+COMMENT ON COLUMN erb_fields.min_count_from IS 'rulebook-to-ontology column MinCountFrom: at least the number in this stored field of a one-row settings table (written in OWL as at least that number).';
 COMMENT ON COLUMN erb_fields.on_class IS 'rulebook-to-ontology column OnClass.';
 COMMENT ON COLUMN erb_fields.disjoint_classes IS 'rulebook-to-ontology column DisjointClasses: classes this field''s class shares no member with.';
 COMMENT ON COLUMN erb_fields.include IS 'Whether the field is conceptual: part of the town as an ontology, and so in the OWL and every export. A field with no row here, or whose row does not say TRUE, is administrative (a label for the page, a count for a card, the scaffolding of a rule) and is left out.';

@@ -16,7 +16,7 @@ const SPE = 'SouthParkElementary';
 
 // A town as the model answers it, with only the columns the street reads.
 function town({ people, schools = [], parents = [], spouses = [], attends = [], big = [] }) {
-  const ind = [...people, ...schools].map((id, i) => ({ IndividualId: id, Label: id, SortOrder: i, IsSchool: schools.includes(id) ? true : null, IsBigSchool: big.includes(id) ? true : null, BigSchoolMoreThan: 3 }));
+  const ind = [...people, ...schools].map((id, i) => ({ IndividualId: id, Label: id, SortOrder: i, IsSchool: schools.includes(id) ? true : null, IsBigSchool: big.includes(id) ? true : null, BigSchoolAtLeast: 3 }));
   return { tables: { Individuals: { rows: ind },
     Parenthoods: { rows: parents.map(([parent, child]) => ({ Parent: parent, Child: child, ParentOfHolds: true })) },
     Marriages: { rows: spouses.map(([a, b]) => ({ PartnerA: a, PartnerB: b })) },
@@ -71,7 +71,7 @@ test('the day on the street, on the real model: on foot to a small school, by bu
     // Everybody who does not go to school stays at home all day.
     for (const who of ['Marvin', 'Sharon', 'Shelly', 'Kyle']) for (const t of [0.05, 0.2, 0.4, 0.6, 0.9]) assert.equal((await at(who, t)).mode, 'home', `${who} is at home at ${t}`);
 
-    // Three more students make it a big school (the model says so: more than 3): a bus takes all of them.
+    // Three more students make it a big school (the model says so: at least 3): a bus takes all of them.
     for (const who of ['Kyle', 'Shelly', 'Randy']) await app.api('POST', '/api/sdlaf/edit', { edits: [{ op: 'insert', table: 'Enrollments', values: { EnrollmentId: `${who}|attends|${SPE}`, Reasoning: 'south-park', Student: who, School: SPE } }] });
     await page.until(`street.plan().schools[0]?.big === true`, 'the street follows the town: a big school');
     await page.run(`street.setTime(0.05)`);

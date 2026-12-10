@@ -2505,21 +2505,21 @@ south-park-ontology-in-sdlaf-shapes:Individuals_FriendCount a sh:NodeShape ;
             }
         """ ;
     ] .
-south-park-ontology-in-sdlaf-shapes:Individuals_BigSchoolMoreThan a sh:NodeShape ;
+south-park-ontology-in-sdlaf-shapes:Individuals_BigSchoolAtLeast a sh:NodeShape ;
     sh:targetClass south-park-ontology-in-sdlaf:Individuals ;
     sh:order 1 ;
     sh:rule [
         a sh:SPARQLRule ;
-        rdfs:label "rule_Individuals_BigSchoolMoreThan" ;
+        rdfs:label "rule_Individuals_BigSchoolAtLeast" ;
         sh:construct """
             PREFIX south-park-ontology-in-sdlaf: <https://example.org/south-park-ontology-in-sdlaf#>
             PREFIX erb: <https://effortlessapi.com/ns/erb#>
             CONSTRUCT {
-                $this south-park-ontology-in-sdlaf:bigSchoolMoreThan ?_result .
+                $this south-park-ontology-in-sdlaf:bigSchoolAtLeast ?_result .
             }
             WHERE {
     $this a south-park-ontology-in-sdlaf:Individuals .
-                OPTIONAL { $this south-park-ontology-in-sdlaf:reasoning ?j0 . OPTIONAL { ?j0 erb:key ?j2_of . } BIND(COALESCE(?j2_of, STR(?j0)) AS ?j2) ?j1 erb:key ?j2 ; a south-park-ontology-in-sdlaf:Reasoning . OPTIONAL { ?j1 south-park-ontology-in-sdlaf:bigSchoolMoreThan ?j3 . } }
+                OPTIONAL { $this south-park-ontology-in-sdlaf:reasoning ?j0 . OPTIONAL { ?j0 erb:key ?j2_of . } BIND(COALESCE(?j2_of, STR(?j0)) AS ?j2) ?j1 erb:key ?j2 ; a south-park-ontology-in-sdlaf:Reasoning . OPTIONAL { ?j1 south-park-ontology-in-sdlaf:bigSchoolAtLeast ?j3 . } }
                 BIND(?j3 AS ?_result)
             }
         """ ;
@@ -2537,10 +2537,10 @@ south-park-ontology-in-sdlaf-shapes:Individuals_IsBigSchool a sh:NodeShape ;
             }
             WHERE {
     $this a south-park-ontology-in-sdlaf:Individuals .
-    OPTIONAL { $this south-park-ontology-in-sdlaf:bigSchoolMoreThan ?big_school_more_than . }
+    OPTIONAL { $this south-park-ontology-in-sdlaf:bigSchoolAtLeast ?big_school_at_least . }
     OPTIONAL { $this south-park-ontology-in-sdlaf:isSchool ?is_school . }
     OPTIONAL { $this south-park-ontology-in-sdlaf:studentCount ?student_count . }
-                BIND(IF(COALESCE((COALESCE(?is_school, false) && COALESCE((COALESCE(?student_count, 0) > COALESCE(?big_school_more_than, 0)), false)), false), true, "") AS ?_result)
+                BIND(IF(COALESCE((COALESCE(?is_school, false) && COALESCE((COALESCE(?student_count, 0) >= COALESCE(?big_school_at_least, 0)), false)), false), true, "") AS ?_result)
             }
         """ ;
     ] .
