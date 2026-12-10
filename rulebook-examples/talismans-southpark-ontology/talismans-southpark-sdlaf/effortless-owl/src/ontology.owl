@@ -24,12 +24,12 @@ erb:key a owl:DatatypeProperty ;
 # === Class: Ancestries ===
 south-park-ontology-in-sdlaf:Ancestries a owl:Class ;
     rdfs:label "Ancestries" ;
-    rdfs:comment "Her fact isAncestorOf, which this rebuild added: one candidate row for every ordered pair of individuals (a formula cannot add a row). The pair holds when somebody stated it (IsStated), when the Subproperty rule is on and the first is known to be the second's parent, or when the Transitive rule joins two ancestries that meet (AncestryPaths). The Transitive rule is applied in six rounds, each doubling the reach, and Reasoning.IsComplete says whether a seventh would add anything. A closure field would say the same in one line, but its edges would have to be the parenthoods that hold, which is computed, and a workbook cannot close over a computed column." .
+    rdfs:comment "Her fact isAncestorOf, which this rebuild added: one candidate row for every ordered pair of individuals (a formula cannot add a row). The pair holds when somebody stated it (IsStated), when the Subproperty rule is on and the first is known to be the second's parent, or when the Transitive rule joins two ancestries that meet (AncestryPaths). The Transitive rule is applied in three rounds, each doubling the reach, and Reasoning.IsComplete says whether a fourth would add anything. A closure field would say the same in one line, but its edges would have to be the parenthoods that hold, which is computed, and a workbook cannot close over a computed column." .
 
 # === Class: AncestryPaths ===
 south-park-ontology-in-sdlaf:AncestryPaths a owl:Class ;
     rdfs:label "AncestryPaths" ;
-    rdfs:comment "Her Transitive rule (an ancestor of an ancestor is an ancestor), as rows: two ancestries that meet in the middle are a candidate for the ancestry they make up. Each round reads what held after the round before, so the reach doubles: two links, four, eight, up to 64 after the sixth. A path whose halves hold while its whole does not is pending, and Reasoning counts those." .
+    rdfs:comment "Her Transitive rule (an ancestor of an ancestor is an ancestor), as rows: two ancestries that meet in the middle are a candidate for the ancestry they make up. Each round reads what held after the round before, so the reach doubles: two links after the first, four after the second, up to 8 after the third. A path whose halves hold while its whole does not is pending, and Reasoning counts those." .
 
 # === Class: ERBFields ===
 south-park-ontology-in-sdlaf:ERBFields a owl:Class ;
@@ -348,29 +348,11 @@ south-park-ontology-in-sdlaf:countOfPathsInRound3 a owl:DatatypeProperty ;
     rdfs:label "CountOfPathsInRound3" ;
     rdfs:comment "Paths that conclude this ancestry in the third round." .
 
-south-park-ontology-in-sdlaf:countOfPathsInRound4 a owl:DatatypeProperty ;
-    rdfs:domain south-park-ontology-in-sdlaf:Ancestries ;
-    rdfs:range xsd:integer ;
-    rdfs:label "CountOfPathsInRound4" ;
-    rdfs:comment "Paths that conclude this ancestry in the fourth round." .
-
-south-park-ontology-in-sdlaf:countOfPathsInRound5 a owl:DatatypeProperty ;
-    rdfs:domain south-park-ontology-in-sdlaf:Ancestries ;
-    rdfs:range xsd:integer ;
-    rdfs:label "CountOfPathsInRound5" ;
-    rdfs:comment "Paths that conclude this ancestry in the fifth round." .
-
-south-park-ontology-in-sdlaf:countOfPathsInRound6 a owl:DatatypeProperty ;
-    rdfs:domain south-park-ontology-in-sdlaf:Ancestries ;
-    rdfs:range xsd:integer ;
-    rdfs:label "CountOfPathsInRound6" ;
-    rdfs:comment "Paths that conclude this ancestry in the sixth round." .
-
 south-park-ontology-in-sdlaf:countOfPendingAncestries a owl:DatatypeProperty ;
     rdfs:domain south-park-ontology-in-sdlaf:Reasoning ;
     rdfs:range xsd:integer ;
     rdfs:label "CountOfPendingAncestries" ;
-    rdfs:comment "Ancestors the Transitive rule concludes and six rounds did not reach (a line of more than 64 links)." .
+    rdfs:comment "Ancestors the Transitive rule concludes and three rounds did not reach (a line of more than 8 links)." .
 
 south-park-ontology-in-sdlaf:countOfPendingPaths a owl:DatatypeProperty ;
     rdfs:domain south-park-ontology-in-sdlaf:Ancestries ;
@@ -489,12 +471,6 @@ south-park-ontology-in-sdlaf:countOfStudentConclusions a owl:DatatypeProperty ;
     rdfs:range xsd:integer ;
     rdfs:label "CountOfStudentConclusions" ;
     rdfs:comment "Individuals concluded (not asserted) to be a Student: by the Domain and range rule." .
-
-south-park-ontology-in-sdlaf:crop a owl:DatatypeProperty ;
-    rdfs:domain south-park-ontology-in-sdlaf:Portraits ;
-    rdfs:range xsd:string ;
-    rdfs:label "Crop" ;
-    rdfs:comment "The crop as an SVG viewBox: x y width height." .
 
 south-park-ontology-in-sdlaf:currentBy a owl:DatatypeProperty ;
     rdfs:domain south-park-ontology-in-sdlaf:ERBTables ;
@@ -631,24 +607,6 @@ south-park-ontology-in-sdlaf:firesInRound3Unit a owl:DatatypeProperty ;
     rdfs:range xsd:integer ;
     rdfs:label "FiresInRound3Unit" ;
     rdfs:comment "1 when the Transitive rule is on and both halves hold going into the third round." .
-
-south-park-ontology-in-sdlaf:firesInRound4Unit a owl:DatatypeProperty ;
-    rdfs:domain south-park-ontology-in-sdlaf:AncestryPaths ;
-    rdfs:range xsd:integer ;
-    rdfs:label "FiresInRound4Unit" ;
-    rdfs:comment "1 when the Transitive rule is on and both halves hold going into the fourth round." .
-
-south-park-ontology-in-sdlaf:firesInRound5Unit a owl:DatatypeProperty ;
-    rdfs:domain south-park-ontology-in-sdlaf:AncestryPaths ;
-    rdfs:range xsd:integer ;
-    rdfs:label "FiresInRound5Unit" ;
-    rdfs:comment "1 when the Transitive rule is on and both halves hold going into the fifth round." .
-
-south-park-ontology-in-sdlaf:firesInRound6Unit a owl:DatatypeProperty ;
-    rdfs:domain south-park-ontology-in-sdlaf:AncestryPaths ;
-    rdfs:range xsd:integer ;
-    rdfs:label "FiresInRound6Unit" ;
-    rdfs:comment "1 when the Transitive rule is on and both halves hold going into the sixth round." .
 
 south-park-ontology-in-sdlaf:firstHoldingPath a owl:DatatypeProperty ;
     rdfs:domain south-park-ontology-in-sdlaf:Grandparenthoods ;
@@ -792,12 +750,6 @@ south-park-ontology-in-sdlaf:hasValue a owl:DatatypeProperty ;
     rdfs:label "HasValue" ;
     rdfs:comment "rulebook-to-ontology column HasValue." .
 
-south-park-ontology-in-sdlaf:height a owl:DatatypeProperty ;
-    rdfs:domain south-park-ontology-in-sdlaf:Portraits ;
-    rdfs:range xsd:integer ;
-    rdfs:label "Height" ;
-    rdfs:comment "The original image's height in pixels." .
-
 south-park-ontology-in-sdlaf:holdingParenthoodCount a owl:DatatypeProperty ;
     rdfs:domain south-park-ontology-in-sdlaf:Ancestries ;
     rdfs:range xsd:integer ;
@@ -825,24 +777,6 @@ south-park-ontology-in-sdlaf:holdsAfterRound3 a owl:DatatypeProperty ;
     rdfs:range xsd:boolean ;
     rdfs:label "HoldsAfterRound3" ;
     rdfs:comment "TRUE when the ancestry holds by the end of the third round: every line of up to 8 links. TRUE or not known, never FALSE." .
-
-south-park-ontology-in-sdlaf:holdsAfterRound4 a owl:DatatypeProperty ;
-    rdfs:domain south-park-ontology-in-sdlaf:Ancestries ;
-    rdfs:range xsd:boolean ;
-    rdfs:label "HoldsAfterRound4" ;
-    rdfs:comment "TRUE when the ancestry holds by the end of the fourth round: every line of up to 16 links. TRUE or not known, never FALSE." .
-
-south-park-ontology-in-sdlaf:holdsAfterRound5 a owl:DatatypeProperty ;
-    rdfs:domain south-park-ontology-in-sdlaf:Ancestries ;
-    rdfs:range xsd:boolean ;
-    rdfs:label "HoldsAfterRound5" ;
-    rdfs:comment "TRUE when the ancestry holds by the end of the fifth round: every line of up to 32 links. TRUE or not known, never FALSE." .
-
-south-park-ontology-in-sdlaf:holdsAfterRound6 a owl:DatatypeProperty ;
-    rdfs:domain south-park-ontology-in-sdlaf:Ancestries ;
-    rdfs:range xsd:boolean ;
-    rdfs:label "HoldsAfterRound6" ;
-    rdfs:comment "TRUE when the ancestry holds by the end of the sixth round: every line of up to 64 links. TRUE or not known, never FALSE." .
 
 south-park-ontology-in-sdlaf:holdsDirectly a owl:DatatypeProperty ;
     rdfs:domain south-park-ontology-in-sdlaf:Ancestries ;
@@ -1014,7 +948,7 @@ south-park-ontology-in-sdlaf:isPending a owl:DatatypeProperty ;
     rdfs:domain south-park-ontology-in-sdlaf:Ancestries ;
     rdfs:range xsd:boolean ;
     rdfs:label "IsPending" ;
-    rdfs:comment "True when the Transitive rule concludes this ancestry and six rounds did not reach it." .
+    rdfs:comment "True when the Transitive rule concludes this ancestry and three rounds did not reach it." .
 
 south-park-ontology-in-sdlaf:isPerson a owl:DatatypeProperty ;
     rdfs:domain south-park-ontology-in-sdlaf:Individuals ;
@@ -1189,24 +1123,6 @@ south-park-ontology-in-sdlaf:lowerHoldsAfterRound2 a owl:DatatypeProperty ;
     rdfs:range xsd:boolean ;
     rdfs:label "LowerHoldsAfterRound2" ;
     rdfs:comment "Whether the lower ancestry holds after the second round." .
-
-south-park-ontology-in-sdlaf:lowerHoldsAfterRound3 a owl:DatatypeProperty ;
-    rdfs:domain south-park-ontology-in-sdlaf:AncestryPaths ;
-    rdfs:range xsd:boolean ;
-    rdfs:label "LowerHoldsAfterRound3" ;
-    rdfs:comment "Whether the lower ancestry holds after the third round." .
-
-south-park-ontology-in-sdlaf:lowerHoldsAfterRound4 a owl:DatatypeProperty ;
-    rdfs:domain south-park-ontology-in-sdlaf:AncestryPaths ;
-    rdfs:range xsd:boolean ;
-    rdfs:label "LowerHoldsAfterRound4" ;
-    rdfs:comment "Whether the lower ancestry holds after the fourth round." .
-
-south-park-ontology-in-sdlaf:lowerHoldsAfterRound5 a owl:DatatypeProperty ;
-    rdfs:domain south-park-ontology-in-sdlaf:AncestryPaths ;
-    rdfs:range xsd:boolean ;
-    rdfs:label "LowerHoldsAfterRound5" ;
-    rdfs:comment "Whether the lower ancestry holds after the fifth round." .
 
 south-park-ontology-in-sdlaf:lowerHoldsDirectly a owl:DatatypeProperty ;
     rdfs:domain south-park-ontology-in-sdlaf:AncestryPaths ;
@@ -1450,25 +1366,13 @@ south-park-ontology-in-sdlaf:pendingUnit a owl:DatatypeProperty ;
     rdfs:domain south-park-ontology-in-sdlaf:AncestryPaths ;
     rdfs:range xsd:integer ;
     rdfs:label "PendingUnit" ;
-    rdfs:comment "1 when the Transitive rule is on and both halves hold, and the whole does not: six rounds were not enough to reach it." .
+    rdfs:comment "1 when the Transitive rule is on and both halves hold, and the whole does not: three rounds were not enough to reach it." .
 
 south-park-ontology-in-sdlaf:portrait a owl:ObjectProperty ;
     rdfs:domain south-park-ontology-in-sdlaf:Individuals ;
     rdfs:range south-park-ontology-in-sdlaf:Portraits ;
     rdfs:label "Portrait" ;
     rdfs:comment "The individual's picture." .
-
-south-park-ontology-in-sdlaf:portraitCrop a owl:DatatypeProperty ;
-    rdfs:domain south-park-ontology-in-sdlaf:Individuals ;
-    rdfs:range xsd:string ;
-    rdfs:label "PortraitCrop" ;
-    rdfs:comment "The part of the picture to show: x y width height." .
-
-south-park-ontology-in-sdlaf:portraitHeight a owl:DatatypeProperty ;
-    rdfs:domain south-park-ontology-in-sdlaf:Individuals ;
-    rdfs:range xsd:integer ;
-    rdfs:label "PortraitHeight" ;
-    rdfs:comment "The picture's height." .
 
 south-park-ontology-in-sdlaf:portraitId a owl:DatatypeProperty ;
     rdfs:domain south-park-ontology-in-sdlaf:Portraits ;
@@ -1493,12 +1397,6 @@ south-park-ontology-in-sdlaf:portraitPage a owl:DatatypeProperty ;
     rdfs:range xsd:string ;
     rdfs:label "PortraitPage" ;
     rdfs:comment "The page the picture is linked from." .
-
-south-park-ontology-in-sdlaf:portraitWidth a owl:DatatypeProperty ;
-    rdfs:domain south-park-ontology-in-sdlaf:Individuals ;
-    rdfs:range xsd:integer ;
-    rdfs:label "PortraitWidth" ;
-    rdfs:comment "The picture's width." .
 
 south-park-ontology-in-sdlaf:property a owl:DatatypeProperty ;
     rdfs:range xsd:string ;
@@ -1798,24 +1696,6 @@ south-park-ontology-in-sdlaf:upperHoldsAfterRound2 a owl:DatatypeProperty ;
     rdfs:label "UpperHoldsAfterRound2" ;
     rdfs:comment "Whether the upper ancestry holds after the second round." .
 
-south-park-ontology-in-sdlaf:upperHoldsAfterRound3 a owl:DatatypeProperty ;
-    rdfs:domain south-park-ontology-in-sdlaf:AncestryPaths ;
-    rdfs:range xsd:boolean ;
-    rdfs:label "UpperHoldsAfterRound3" ;
-    rdfs:comment "Whether the upper ancestry holds after the third round." .
-
-south-park-ontology-in-sdlaf:upperHoldsAfterRound4 a owl:DatatypeProperty ;
-    rdfs:domain south-park-ontology-in-sdlaf:AncestryPaths ;
-    rdfs:range xsd:boolean ;
-    rdfs:label "UpperHoldsAfterRound4" ;
-    rdfs:comment "Whether the upper ancestry holds after the fourth round." .
-
-south-park-ontology-in-sdlaf:upperHoldsAfterRound5 a owl:DatatypeProperty ;
-    rdfs:domain south-park-ontology-in-sdlaf:AncestryPaths ;
-    rdfs:range xsd:boolean ;
-    rdfs:label "UpperHoldsAfterRound5" ;
-    rdfs:comment "Whether the upper ancestry holds after the fifth round." .
-
 south-park-ontology-in-sdlaf:upperHoldsDirectly a owl:DatatypeProperty ;
     rdfs:domain south-park-ontology-in-sdlaf:AncestryPaths ;
     rdfs:range xsd:boolean ;
@@ -1873,12 +1753,6 @@ south-park-ontology-in-sdlaf:wholeHolds a owl:DatatypeProperty ;
     rdfs:range xsd:boolean ;
     rdfs:label "WholeHolds" ;
     rdfs:comment "Whether the ancestry the two make up holds." .
-
-south-park-ontology-in-sdlaf:width a owl:DatatypeProperty ;
-    rdfs:domain south-park-ontology-in-sdlaf:Portraits ;
-    rdfs:range xsd:integer ;
-    rdfs:label "Width" ;
-    rdfs:comment "The original image's width in pixels." .
 
 south-park-ontology-in-sdlaf:wording a owl:DatatypeProperty ;
     rdfs:domain south-park-ontology-in-sdlaf:FactPatterns ;
@@ -1988,7 +1862,7 @@ south-park-ontology-in-sdlaf:OtherProperties
 south-park-ontology-in-sdlaf:PageTexts
     owl:hasKey ( erb:key ) .
 
-[] a owl:AllDifferent ; owl:distinctMembers ( south-park-ontology-in-sdlaf:title south-park-ontology-in-sdlaf:lede south-park-ontology-in-sdlaf:engine-label south-park-ontology-in-sdlaf:engine-ms south-park-ontology-in-sdlaf:compare south-park-ontology-in-sdlaf:compare-running south-park-ontology-in-sdlaf:compare-agree south-park-ontology-in-sdlaf:compare-differ south-park-ontology-in-sdlaf:save-clean south-park-ontology-in-sdlaf:save-dirty south-park-ontology-in-sdlaf:saved-model south-park-ontology-in-sdlaf:version-label south-park-ontology-in-sdlaf:world-title south-park-ontology-in-sdlaf:rules-title south-park-ontology-in-sdlaf:rules-hint south-park-ontology-in-sdlaf:inferences-title south-park-ontology-in-sdlaf:inferences-hint south-park-ontology-in-sdlaf:none-concluded south-park-ontology-in-sdlaf:contradiction south-park-ontology-in-sdlaf:concluded-tag south-park-ontology-in-sdlaf:class-stated south-park-ontology-in-sdlaf:class-concluded south-park-ontology-in-sdlaf:class-off south-park-ontology-in-sdlaf:record-current south-park-ontology-in-sdlaf:record-replaced south-park-ontology-in-sdlaf:record-off south-park-ontology-in-sdlaf:tools-title south-park-ontology-in-sdlaf:tool-editor south-park-ontology-in-sdlaf:tool-docs south-park-ontology-in-sdlaf:tool-explainer south-park-ontology-in-sdlaf:tool-file south-park-ontology-in-sdlaf:tab-people south-park-ontology-in-sdlaf:tab-relationships south-park-ontology-in-sdlaf:tab-model south-park-ontology-in-sdlaf:new-person-label south-park-ontology-in-sdlaf:new-person-button south-park-ontology-in-sdlaf:already-here south-park-ontology-in-sdlaf:name-label south-park-ontology-in-sdlaf:add-fact-what south-park-ontology-in-sdlaf:add-fact-placeholder south-park-ontology-in-sdlaf:add-fact-button south-park-ontology-in-sdlaf:same-person south-park-ontology-in-sdlaf:not-a-number south-park-ontology-in-sdlaf:details-button south-park-ontology-in-sdlaf:details-title south-park-ontology-in-sdlaf:details-hint south-park-ontology-in-sdlaf:detail-raw south-park-ontology-in-sdlaf:detail-relationship south-park-ontology-in-sdlaf:detail-lookup south-park-ontology-in-sdlaf:detail-aggregation south-park-ontology-in-sdlaf:detail-calculated south-park-ontology-in-sdlaf:remove south-park-ontology-in-sdlaf:remove-person south-park-ontology-in-sdlaf:close south-park-ontology-in-sdlaf:add-row south-park-ontology-in-sdlaf:relationships-hint south-park-ontology-in-sdlaf:model-hint south-park-ontology-in-sdlaf:kind-raw south-park-ontology-in-sdlaf:kind-relationship south-park-ontology-in-sdlaf:kind-lookup south-park-ontology-in-sdlaf:kind-aggregation south-park-ontology-in-sdlaf:kind-calculated south-park-ontology-in-sdlaf:kind-closure south-park-ontology-in-sdlaf:value-yes south-park-ontology-in-sdlaf:value-no south-park-ontology-in-sdlaf:export-button south-park-ontology-in-sdlaf:export-running south-park-ontology-in-sdlaf:export-done south-park-ontology-in-sdlaf:import-button south-park-ontology-in-sdlaf:import-running south-park-ontology-in-sdlaf:imported-model south-park-ontology-in-sdlaf:import-stale south-park-ontology-in-sdlaf:import-schema south-park-ontology-in-sdlaf:imported-linkml south-park-ontology-in-sdlaf:import-stale-linkml south-park-ontology-in-sdlaf:aria-views south-park-ontology-in-sdlaf:aria-tabs south-park-ontology-in-sdlaf:aria-town south-park-ontology-in-sdlaf:aria-graph south-park-ontology-in-sdlaf:key-stated south-park-ontology-in-sdlaf:key-concluded south-park-ontology-in-sdlaf:key-contradiction south-park-ontology-in-sdlaf:key-help south-park-ontology-in-sdlaf:stated-tag south-park-ontology-in-sdlaf:concluded-by south-park-ontology-in-sdlaf:rule-effects south-park-ontology-in-sdlaf:show-in-graph south-park-ontology-in-sdlaf:numbers-title south-park-ontology-in-sdlaf:add-fact-title south-park-ontology-in-sdlaf:add-fact-who south-park-ontology-in-sdlaf:add-fact-whom south-park-ontology-in-sdlaf:add-fact-value south-park-ontology-in-sdlaf:group-Parenthoods south-park-ontology-in-sdlaf:group-Grandparenthoods south-park-ontology-in-sdlaf:group-Marriages south-park-ontology-in-sdlaf:group-Friendships south-park-ontology-in-sdlaf:group-Enrollments south-park-ontology-in-sdlaf:group-GradeLevelRecords south-park-ontology-in-sdlaf:group-RoleRecords south-park-ontology-in-sdlaf:group-Individuals south-park-ontology-in-sdlaf:stat-ChildCount south-park-ontology-in-sdlaf:stat-ParentCount south-park-ontology-in-sdlaf:stat-GrandchildCount south-park-ontology-in-sdlaf:stat-GrandparentCount south-park-ontology-in-sdlaf:stat-DescendantCount south-park-ontology-in-sdlaf:stat-AncestorCount south-park-ontology-in-sdlaf:stat-SpouseCount south-park-ontology-in-sdlaf:stat-FriendCount south-park-ontology-in-sdlaf:stat-SchoolCount south-park-ontology-in-sdlaf:stat-StudentCount south-park-ontology-in-sdlaf:stat-ChildCount-one south-park-ontology-in-sdlaf:stat-ParentCount-one south-park-ontology-in-sdlaf:stat-GrandchildCount-one south-park-ontology-in-sdlaf:stat-GrandparentCount-one south-park-ontology-in-sdlaf:stat-DescendantCount-one south-park-ontology-in-sdlaf:stat-AncestorCount-one south-park-ontology-in-sdlaf:stat-SpouseCount-one south-park-ontology-in-sdlaf:stat-FriendCount-one south-park-ontology-in-sdlaf:stat-SchoolCount-one south-park-ontology-in-sdlaf:stat-StudentCount-one south-park-ontology-in-sdlaf:count-CountOfPeople south-park-ontology-in-sdlaf:count-CountOfSchools south-park-ontology-in-sdlaf:record-tag-current south-park-ontology-in-sdlaf:record-tag-replaced south-park-ontology-in-sdlaf:record-tag-off south-park-ontology-in-sdlaf:record-on south-park-ontology-in-sdlaf:pairs-none south-park-ontology-in-sdlaf:pair-from south-park-ontology-in-sdlaf:no-rows south-park-ontology-in-sdlaf:model-index south-park-ontology-in-sdlaf:credits-summary south-park-ontology-in-sdlaf:credits-note south-park-ontology-in-sdlaf:reset-button south-park-ontology-in-sdlaf:reset-confirm south-park-ontology-in-sdlaf:detail-other south-park-ontology-in-sdlaf:detail-other-rule south-park-ontology-in-sdlaf:rules-added-title south-park-ontology-in-sdlaf:incomplete-note south-park-ontology-in-sdlaf:group-Ancestries south-park-ontology-in-sdlaf:grid-candidates south-park-ontology-in-sdlaf:ontology-hint south-park-ontology-in-sdlaf:ontology-download-owl south-park-ontology-in-sdlaf:ontology-download-shacl south-park-ontology-in-sdlaf:ontology-terms-title south-park-ontology-in-sdlaf:ontology-terms-hint south-park-ontology-in-sdlaf:ontology-worlds-title south-park-ontology-in-sdlaf:ontology-worlds-hint south-park-ontology-in-sdlaf:cases-title south-park-ontology-in-sdlaf:cases-hint south-park-ontology-in-sdlaf:onto-links south-park-ontology-in-sdlaf:onto-holds south-park-ontology-in-sdlaf:onto-functional south-park-ontology-in-sdlaf:onto-one-current south-park-ontology-in-sdlaf:onto-symmetric south-park-ontology-in-sdlaf:onto-transitive south-park-ontology-in-sdlaf:onto-inverse south-park-ontology-in-sdlaf:onto-subproperty south-park-ontology-in-sdlaf:onto-chain south-park-ontology-in-sdlaf:onto-disjoint south-park-ontology-in-sdlaf:onto-domain south-park-ontology-in-sdlaf:onto-range south-park-ontology-in-sdlaf:onto-from south-park-ontology-in-sdlaf:onto-edit-hint south-park-ontology-in-sdlaf:world-open south-park-ontology-in-sdlaf:world-closed south-park-ontology-in-sdlaf:world-closed-after south-park-ontology-in-sdlaf:world-consistent south-park-ontology-in-sdlaf:world-inconsistent south-park-ontology-in-sdlaf:world-concluded south-park-ontology-in-sdlaf:world-no-violations south-park-ontology-in-sdlaf:case-ask south-park-ontology-in-sdlaf:case-asking south-park-ontology-in-sdlaf:case-nothing south-park-ontology-in-sdlaf:case-edits south-park-ontology-in-sdlaf:case-as-is south-park-ontology-in-sdlaf:case-added south-park-ontology-in-sdlaf:case-gone south-park-ontology-in-sdlaf:case-violations-now south-park-ontology-in-sdlaf:link-menu-title south-park-ontology-in-sdlaf:link-change-title south-park-ontology-in-sdlaf:link-remove south-park-ontology-in-sdlaf:link-cancel south-park-ontology-in-sdlaf:owl-title south-park-ontology-in-sdlaf:owl-lede south-park-ontology-in-sdlaf:owl-files-title south-park-ontology-in-sdlaf:onto-irreflexive south-park-ontology-in-sdlaf:onto-asymmetric south-park-ontology-in-sdlaf:class-name-BigSchool south-park-ontology-in-sdlaf:class-name-BigSchoolStudent south-park-ontology-in-sdlaf:class-defined south-park-ontology-in-sdlaf:defined-tag south-park-ontology-in-sdlaf:PageTexts-setting-BigSchoolMoreThan south-park-ontology-in-sdlaf:settings-title south-park-ontology-in-sdlaf:link-instead ) .
+[] a owl:AllDifferent ; owl:distinctMembers ( south-park-ontology-in-sdlaf:title south-park-ontology-in-sdlaf:lede south-park-ontology-in-sdlaf:engine-label south-park-ontology-in-sdlaf:engine-ms south-park-ontology-in-sdlaf:compare south-park-ontology-in-sdlaf:compare-running south-park-ontology-in-sdlaf:compare-agree south-park-ontology-in-sdlaf:compare-differ south-park-ontology-in-sdlaf:save-clean south-park-ontology-in-sdlaf:save-dirty south-park-ontology-in-sdlaf:saved-model south-park-ontology-in-sdlaf:version-label south-park-ontology-in-sdlaf:world-title south-park-ontology-in-sdlaf:rules-title south-park-ontology-in-sdlaf:rules-hint south-park-ontology-in-sdlaf:inferences-title south-park-ontology-in-sdlaf:inferences-hint south-park-ontology-in-sdlaf:defined-title south-park-ontology-in-sdlaf:none-concluded south-park-ontology-in-sdlaf:contradiction south-park-ontology-in-sdlaf:concluded-tag south-park-ontology-in-sdlaf:class-stated south-park-ontology-in-sdlaf:class-concluded south-park-ontology-in-sdlaf:class-off south-park-ontology-in-sdlaf:record-current south-park-ontology-in-sdlaf:record-replaced south-park-ontology-in-sdlaf:record-off south-park-ontology-in-sdlaf:tools-title south-park-ontology-in-sdlaf:tool-editor south-park-ontology-in-sdlaf:tool-docs south-park-ontology-in-sdlaf:tool-explainer south-park-ontology-in-sdlaf:tool-file south-park-ontology-in-sdlaf:tab-people south-park-ontology-in-sdlaf:tab-relationships south-park-ontology-in-sdlaf:tab-model south-park-ontology-in-sdlaf:new-person-label south-park-ontology-in-sdlaf:new-person-button south-park-ontology-in-sdlaf:already-here south-park-ontology-in-sdlaf:name-label south-park-ontology-in-sdlaf:add-fact-what south-park-ontology-in-sdlaf:add-fact-placeholder south-park-ontology-in-sdlaf:add-fact-button south-park-ontology-in-sdlaf:same-person south-park-ontology-in-sdlaf:not-a-number south-park-ontology-in-sdlaf:details-button south-park-ontology-in-sdlaf:details-title south-park-ontology-in-sdlaf:details-hint south-park-ontology-in-sdlaf:detail-raw south-park-ontology-in-sdlaf:detail-relationship south-park-ontology-in-sdlaf:detail-lookup south-park-ontology-in-sdlaf:detail-aggregation south-park-ontology-in-sdlaf:detail-calculated south-park-ontology-in-sdlaf:remove south-park-ontology-in-sdlaf:remove-person south-park-ontology-in-sdlaf:close south-park-ontology-in-sdlaf:add-row south-park-ontology-in-sdlaf:relationships-hint south-park-ontology-in-sdlaf:model-hint south-park-ontology-in-sdlaf:kind-raw south-park-ontology-in-sdlaf:kind-relationship south-park-ontology-in-sdlaf:kind-lookup south-park-ontology-in-sdlaf:kind-aggregation south-park-ontology-in-sdlaf:kind-calculated south-park-ontology-in-sdlaf:kind-closure south-park-ontology-in-sdlaf:value-yes south-park-ontology-in-sdlaf:value-no south-park-ontology-in-sdlaf:export-button south-park-ontology-in-sdlaf:export-running south-park-ontology-in-sdlaf:export-done south-park-ontology-in-sdlaf:import-button south-park-ontology-in-sdlaf:import-running south-park-ontology-in-sdlaf:imported-model south-park-ontology-in-sdlaf:import-stale south-park-ontology-in-sdlaf:import-schema south-park-ontology-in-sdlaf:imported-linkml south-park-ontology-in-sdlaf:import-stale-linkml south-park-ontology-in-sdlaf:aria-views south-park-ontology-in-sdlaf:aria-tabs south-park-ontology-in-sdlaf:aria-town south-park-ontology-in-sdlaf:aria-graph south-park-ontology-in-sdlaf:key-stated south-park-ontology-in-sdlaf:key-concluded south-park-ontology-in-sdlaf:key-contradiction south-park-ontology-in-sdlaf:key-help south-park-ontology-in-sdlaf:stated-tag south-park-ontology-in-sdlaf:concluded-by south-park-ontology-in-sdlaf:rule-effects south-park-ontology-in-sdlaf:show-in-graph south-park-ontology-in-sdlaf:numbers-title south-park-ontology-in-sdlaf:add-fact-title south-park-ontology-in-sdlaf:add-fact-who south-park-ontology-in-sdlaf:add-fact-whom south-park-ontology-in-sdlaf:add-fact-value south-park-ontology-in-sdlaf:group-Parenthoods south-park-ontology-in-sdlaf:group-Grandparenthoods south-park-ontology-in-sdlaf:group-Marriages south-park-ontology-in-sdlaf:group-Friendships south-park-ontology-in-sdlaf:group-Enrollments south-park-ontology-in-sdlaf:group-GradeLevelRecords south-park-ontology-in-sdlaf:group-RoleRecords south-park-ontology-in-sdlaf:group-Individuals south-park-ontology-in-sdlaf:stat-ChildCount south-park-ontology-in-sdlaf:stat-ParentCount south-park-ontology-in-sdlaf:stat-GrandchildCount south-park-ontology-in-sdlaf:stat-GrandparentCount south-park-ontology-in-sdlaf:stat-DescendantCount south-park-ontology-in-sdlaf:stat-AncestorCount south-park-ontology-in-sdlaf:stat-SpouseCount south-park-ontology-in-sdlaf:stat-FriendCount south-park-ontology-in-sdlaf:stat-SchoolCount south-park-ontology-in-sdlaf:stat-StudentCount south-park-ontology-in-sdlaf:stat-ChildCount-one south-park-ontology-in-sdlaf:stat-ParentCount-one south-park-ontology-in-sdlaf:stat-GrandchildCount-one south-park-ontology-in-sdlaf:stat-GrandparentCount-one south-park-ontology-in-sdlaf:stat-DescendantCount-one south-park-ontology-in-sdlaf:stat-AncestorCount-one south-park-ontology-in-sdlaf:stat-SpouseCount-one south-park-ontology-in-sdlaf:stat-FriendCount-one south-park-ontology-in-sdlaf:stat-SchoolCount-one south-park-ontology-in-sdlaf:stat-StudentCount-one south-park-ontology-in-sdlaf:count-CountOfPeople south-park-ontology-in-sdlaf:count-CountOfSchools south-park-ontology-in-sdlaf:record-tag-current south-park-ontology-in-sdlaf:record-tag-replaced south-park-ontology-in-sdlaf:record-tag-off south-park-ontology-in-sdlaf:record-on south-park-ontology-in-sdlaf:pairs-none south-park-ontology-in-sdlaf:pair-from south-park-ontology-in-sdlaf:no-rows south-park-ontology-in-sdlaf:model-index south-park-ontology-in-sdlaf:credits-summary south-park-ontology-in-sdlaf:credits-note south-park-ontology-in-sdlaf:reset-button south-park-ontology-in-sdlaf:reset-confirm south-park-ontology-in-sdlaf:detail-other south-park-ontology-in-sdlaf:detail-other-rule south-park-ontology-in-sdlaf:rules-added-title south-park-ontology-in-sdlaf:incomplete-note south-park-ontology-in-sdlaf:group-Ancestries south-park-ontology-in-sdlaf:grid-candidates south-park-ontology-in-sdlaf:ontology-hint south-park-ontology-in-sdlaf:ontology-download-owl south-park-ontology-in-sdlaf:ontology-download-shacl south-park-ontology-in-sdlaf:ontology-terms-title south-park-ontology-in-sdlaf:ontology-terms-hint south-park-ontology-in-sdlaf:ontology-worlds-title south-park-ontology-in-sdlaf:ontology-worlds-hint south-park-ontology-in-sdlaf:cases-title south-park-ontology-in-sdlaf:cases-hint south-park-ontology-in-sdlaf:onto-links south-park-ontology-in-sdlaf:onto-holds south-park-ontology-in-sdlaf:onto-functional south-park-ontology-in-sdlaf:onto-one-current south-park-ontology-in-sdlaf:onto-symmetric south-park-ontology-in-sdlaf:onto-transitive south-park-ontology-in-sdlaf:onto-inverse south-park-ontology-in-sdlaf:onto-subproperty south-park-ontology-in-sdlaf:onto-chain south-park-ontology-in-sdlaf:onto-disjoint south-park-ontology-in-sdlaf:onto-domain south-park-ontology-in-sdlaf:onto-range south-park-ontology-in-sdlaf:onto-from south-park-ontology-in-sdlaf:onto-edit-hint south-park-ontology-in-sdlaf:world-open south-park-ontology-in-sdlaf:world-closed south-park-ontology-in-sdlaf:world-closed-after south-park-ontology-in-sdlaf:world-consistent south-park-ontology-in-sdlaf:world-inconsistent south-park-ontology-in-sdlaf:world-concluded south-park-ontology-in-sdlaf:world-no-violations south-park-ontology-in-sdlaf:case-ask south-park-ontology-in-sdlaf:case-asking south-park-ontology-in-sdlaf:case-nothing south-park-ontology-in-sdlaf:case-edits south-park-ontology-in-sdlaf:case-as-is south-park-ontology-in-sdlaf:case-added south-park-ontology-in-sdlaf:case-gone south-park-ontology-in-sdlaf:case-violations-now south-park-ontology-in-sdlaf:link-menu-title south-park-ontology-in-sdlaf:link-change-title south-park-ontology-in-sdlaf:link-remove south-park-ontology-in-sdlaf:link-cancel south-park-ontology-in-sdlaf:owl-title south-park-ontology-in-sdlaf:owl-lede south-park-ontology-in-sdlaf:owl-files-title south-park-ontology-in-sdlaf:onto-irreflexive south-park-ontology-in-sdlaf:onto-asymmetric south-park-ontology-in-sdlaf:class-name-BigSchool south-park-ontology-in-sdlaf:class-name-BigSchoolStudent south-park-ontology-in-sdlaf:class-defined south-park-ontology-in-sdlaf:defined-tag south-park-ontology-in-sdlaf:PageTexts-setting-BigSchoolMoreThan south-park-ontology-in-sdlaf:settings-title south-park-ontology-in-sdlaf:link-instead south-park-ontology-in-sdlaf:bench-title south-park-ontology-in-sdlaf:key-help-graph south-park-ontology-in-sdlaf:node-edit south-park-ontology-in-sdlaf:link-retarget south-park-ontology-in-sdlaf:tables-rows south-park-ontology-in-sdlaf:tables-hidden south-park-ontology-in-sdlaf:tables-filter south-park-ontology-in-sdlaf:tables-own south-park-ontology-in-sdlaf:tables-other south-park-ontology-in-sdlaf:link-from south-park-ontology-in-sdlaf:follows-resize south-park-ontology-in-sdlaf:pop-help ) .
 
 south-park-ontology-in-sdlaf:Parenthoods
     rdfs:subClassOf [ a owl:Restriction ; owl:onProperty south-park-ontology-in-sdlaf:reasoning ; owl:someValuesFrom south-park-ontology-in-sdlaf:Reasoning ] ;

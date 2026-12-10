@@ -27,7 +27,7 @@ talismans-south-park-ontology-explainer-shapes:DisjointChecks_RuleEnabled a sh:N
     ] .
 talismans-south-park-ontology-explainer-shapes:DisjointChecks_FirstHolds a sh:NodeShape ;
     sh:targetClass talismans-south-park-ontology-explainer:DisjointChecks ;
-    sh:order 28 ;
+    sh:order 16 ;
     sh:rule [
         a sh:SPARQLRule ;
         rdfs:label "rule_DisjointChecks_FirstHolds" ;
@@ -46,7 +46,7 @@ talismans-south-park-ontology-explainer-shapes:DisjointChecks_FirstHolds a sh:No
     ] .
 talismans-south-park-ontology-explainer-shapes:DisjointChecks_SecondHolds a sh:NodeShape ;
     sh:targetClass talismans-south-park-ontology-explainer:DisjointChecks ;
-    sh:order 28 ;
+    sh:order 16 ;
     sh:rule [
         a sh:SPARQLRule ;
         rdfs:label "rule_DisjointChecks_SecondHolds" ;
@@ -103,7 +103,7 @@ talismans-south-park-ontology-explainer-shapes:DisjointChecks_ObjectLabel a sh:N
     ] .
 talismans-south-park-ontology-explainer-shapes:DisjointChecks_ViolationUnit a sh:NodeShape ;
     sh:targetClass talismans-south-park-ontology-explainer:DisjointChecks ;
-    sh:order 29 ;
+    sh:order 17 ;
     sh:rule [
         a sh:SPARQLRule ;
         rdfs:label "rule_DisjointChecks_ViolationUnit" ;
@@ -123,7 +123,7 @@ talismans-south-park-ontology-explainer-shapes:DisjointChecks_ViolationUnit a sh
     ] .
 talismans-south-park-ontology-explainer-shapes:DisjointChecks_AlarmText a sh:NodeShape ;
     sh:targetClass talismans-south-park-ontology-explainer:DisjointChecks ;
-    sh:order 30 ;
+    sh:order 18 ;
     sh:rule [
         a sh:SPARQLRule ;
         rdfs:label "rule_DisjointChecks_AlarmText" ;
@@ -337,7 +337,7 @@ talismans-south-park-ontology-explainer-shapes:Firings_TargetObjectText a sh:Nod
     ] .
 talismans-south-park-ontology-explainer-shapes:Firings_TargetIsConclusion a sh:NodeShape ;
     sh:targetClass talismans-south-park-ontology-explainer:Firings ;
-    sh:order 29 ;
+    sh:order 17 ;
     sh:rule [
         a sh:SPARQLRule ;
         rdfs:label "rule_Firings_TargetIsConclusion" ;
@@ -394,7 +394,7 @@ talismans-south-park-ontology-explainer-shapes:Firings_TargetObjectNodeKey a sh:
     ] .
 talismans-south-park-ontology-explainer-shapes:Firings_TargetFirstFiredOrderKey a sh:NodeShape ;
     sh:targetClass talismans-south-park-ontology-explainer:Firings ;
-    sh:order 33 ;
+    sh:order 21 ;
     sh:rule [
         a sh:SPARQLRule ;
         rdfs:label "rule_Firings_TargetFirstFiredOrderKey" ;
@@ -639,123 +639,9 @@ talismans-south-park-ontology-explainer-shapes:Firings_SecondHoldsAfterRound2 a 
             }
         """ ;
     ] .
-talismans-south-park-ontology-explainer-shapes:Firings_FirstHoldsAfterRound3 a sh:NodeShape ;
-    sh:targetClass talismans-south-park-ontology-explainer:Firings ;
-    sh:order 16 ;
-    sh:rule [
-        a sh:SPARQLRule ;
-        rdfs:label "rule_Firings_FirstHoldsAfterRound3" ;
-        sh:construct """
-            PREFIX talismans-south-park-ontology-explainer: <https://example.org/talismans-south-park-ontology-explainer#>
-            PREFIX erb: <https://effortlessapi.com/ns/erb#>
-            CONSTRUCT {
-                $this talismans-south-park-ontology-explainer:firstHoldsAfterRound3 ?_result .
-            }
-            WHERE {
-    $this a talismans-south-park-ontology-explainer:Firings .
-                OPTIONAL { $this talismans-south-park-ontology-explainer:first ?j0 . OPTIONAL { ?j0 erb:key ?j2_of . } BIND(COALESCE(?j2_of, STR(?j0)) AS ?j2) ?j1 erb:key ?j2 ; a talismans-south-park-ontology-explainer:Statements . OPTIONAL { ?j1 talismans-south-park-ontology-explainer:holdsAfterRound3 ?j3 . } }
-                BIND(?j3 AS ?_result)
-            }
-        """ ;
-    ] .
-talismans-south-park-ontology-explainer-shapes:Firings_SecondHoldsAfterRound3 a sh:NodeShape ;
-    sh:targetClass talismans-south-park-ontology-explainer:Firings ;
-    sh:order 16 ;
-    sh:rule [
-        a sh:SPARQLRule ;
-        rdfs:label "rule_Firings_SecondHoldsAfterRound3" ;
-        sh:construct """
-            PREFIX talismans-south-park-ontology-explainer: <https://example.org/talismans-south-park-ontology-explainer#>
-            PREFIX erb: <https://effortlessapi.com/ns/erb#>
-            CONSTRUCT {
-                $this talismans-south-park-ontology-explainer:secondHoldsAfterRound3 ?_result .
-            }
-            WHERE {
-    $this a talismans-south-park-ontology-explainer:Firings .
-                OPTIONAL { $this talismans-south-park-ontology-explainer:second ?j0 . OPTIONAL { ?j0 erb:key ?j2_of . } BIND(COALESCE(?j2_of, STR(?j0)) AS ?j2) ?j1 erb:key ?j2 ; a talismans-south-park-ontology-explainer:Statements . OPTIONAL { ?j1 talismans-south-park-ontology-explainer:holdsAfterRound3 ?j3 . } }
-                BIND(?j3 AS ?_result)
-            }
-        """ ;
-    ] .
-talismans-south-park-ontology-explainer-shapes:Firings_FirstHoldsAfterRound4 a sh:NodeShape ;
-    sh:targetClass talismans-south-park-ontology-explainer:Firings ;
-    sh:order 20 ;
-    sh:rule [
-        a sh:SPARQLRule ;
-        rdfs:label "rule_Firings_FirstHoldsAfterRound4" ;
-        sh:construct """
-            PREFIX talismans-south-park-ontology-explainer: <https://example.org/talismans-south-park-ontology-explainer#>
-            PREFIX erb: <https://effortlessapi.com/ns/erb#>
-            CONSTRUCT {
-                $this talismans-south-park-ontology-explainer:firstHoldsAfterRound4 ?_result .
-            }
-            WHERE {
-    $this a talismans-south-park-ontology-explainer:Firings .
-                OPTIONAL { $this talismans-south-park-ontology-explainer:first ?j0 . OPTIONAL { ?j0 erb:key ?j2_of . } BIND(COALESCE(?j2_of, STR(?j0)) AS ?j2) ?j1 erb:key ?j2 ; a talismans-south-park-ontology-explainer:Statements . OPTIONAL { ?j1 talismans-south-park-ontology-explainer:holdsAfterRound4 ?j3 . } }
-                BIND(?j3 AS ?_result)
-            }
-        """ ;
-    ] .
-talismans-south-park-ontology-explainer-shapes:Firings_SecondHoldsAfterRound4 a sh:NodeShape ;
-    sh:targetClass talismans-south-park-ontology-explainer:Firings ;
-    sh:order 20 ;
-    sh:rule [
-        a sh:SPARQLRule ;
-        rdfs:label "rule_Firings_SecondHoldsAfterRound4" ;
-        sh:construct """
-            PREFIX talismans-south-park-ontology-explainer: <https://example.org/talismans-south-park-ontology-explainer#>
-            PREFIX erb: <https://effortlessapi.com/ns/erb#>
-            CONSTRUCT {
-                $this talismans-south-park-ontology-explainer:secondHoldsAfterRound4 ?_result .
-            }
-            WHERE {
-    $this a talismans-south-park-ontology-explainer:Firings .
-                OPTIONAL { $this talismans-south-park-ontology-explainer:second ?j0 . OPTIONAL { ?j0 erb:key ?j2_of . } BIND(COALESCE(?j2_of, STR(?j0)) AS ?j2) ?j1 erb:key ?j2 ; a talismans-south-park-ontology-explainer:Statements . OPTIONAL { ?j1 talismans-south-park-ontology-explainer:holdsAfterRound4 ?j3 . } }
-                BIND(?j3 AS ?_result)
-            }
-        """ ;
-    ] .
-talismans-south-park-ontology-explainer-shapes:Firings_FirstHoldsAfterRound5 a sh:NodeShape ;
-    sh:targetClass talismans-south-park-ontology-explainer:Firings ;
-    sh:order 24 ;
-    sh:rule [
-        a sh:SPARQLRule ;
-        rdfs:label "rule_Firings_FirstHoldsAfterRound5" ;
-        sh:construct """
-            PREFIX talismans-south-park-ontology-explainer: <https://example.org/talismans-south-park-ontology-explainer#>
-            PREFIX erb: <https://effortlessapi.com/ns/erb#>
-            CONSTRUCT {
-                $this talismans-south-park-ontology-explainer:firstHoldsAfterRound5 ?_result .
-            }
-            WHERE {
-    $this a talismans-south-park-ontology-explainer:Firings .
-                OPTIONAL { $this talismans-south-park-ontology-explainer:first ?j0 . OPTIONAL { ?j0 erb:key ?j2_of . } BIND(COALESCE(?j2_of, STR(?j0)) AS ?j2) ?j1 erb:key ?j2 ; a talismans-south-park-ontology-explainer:Statements . OPTIONAL { ?j1 talismans-south-park-ontology-explainer:holdsAfterRound5 ?j3 . } }
-                BIND(?j3 AS ?_result)
-            }
-        """ ;
-    ] .
-talismans-south-park-ontology-explainer-shapes:Firings_SecondHoldsAfterRound5 a sh:NodeShape ;
-    sh:targetClass talismans-south-park-ontology-explainer:Firings ;
-    sh:order 24 ;
-    sh:rule [
-        a sh:SPARQLRule ;
-        rdfs:label "rule_Firings_SecondHoldsAfterRound5" ;
-        sh:construct """
-            PREFIX talismans-south-park-ontology-explainer: <https://example.org/talismans-south-park-ontology-explainer#>
-            PREFIX erb: <https://effortlessapi.com/ns/erb#>
-            CONSTRUCT {
-                $this talismans-south-park-ontology-explainer:secondHoldsAfterRound5 ?_result .
-            }
-            WHERE {
-    $this a talismans-south-park-ontology-explainer:Firings .
-                OPTIONAL { $this talismans-south-park-ontology-explainer:second ?j0 . OPTIONAL { ?j0 erb:key ?j2_of . } BIND(COALESCE(?j2_of, STR(?j0)) AS ?j2) ?j1 erb:key ?j2 ; a talismans-south-park-ontology-explainer:Statements . OPTIONAL { ?j1 talismans-south-park-ontology-explainer:holdsAfterRound5 ?j3 . } }
-                BIND(?j3 AS ?_result)
-            }
-        """ ;
-    ] .
 talismans-south-park-ontology-explainer-shapes:Firings_FirstHolds a sh:NodeShape ;
     sh:targetClass talismans-south-park-ontology-explainer:Firings ;
-    sh:order 28 ;
+    sh:order 16 ;
     sh:rule [
         a sh:SPARQLRule ;
         rdfs:label "rule_Firings_FirstHolds" ;
@@ -774,7 +660,7 @@ talismans-south-park-ontology-explainer-shapes:Firings_FirstHolds a sh:NodeShape
     ] .
 talismans-south-park-ontology-explainer-shapes:Firings_SecondHolds a sh:NodeShape ;
     sh:targetClass talismans-south-park-ontology-explainer:Firings ;
-    sh:order 28 ;
+    sh:order 16 ;
     sh:rule [
         a sh:SPARQLRule ;
         rdfs:label "rule_Firings_SecondHolds" ;
@@ -793,7 +679,7 @@ talismans-south-park-ontology-explainer-shapes:Firings_SecondHolds a sh:NodeShap
     ] .
 talismans-south-park-ontology-explainer-shapes:Firings_TargetHolds a sh:NodeShape ;
     sh:targetClass talismans-south-park-ontology-explainer:Firings ;
-    sh:order 28 ;
+    sh:order 16 ;
     sh:rule [
         a sh:SPARQLRule ;
         rdfs:label "rule_Firings_TargetHolds" ;
@@ -831,7 +717,7 @@ talismans-south-park-ontology-explainer-shapes:Firings_TargetProperty a sh:NodeS
     ] .
 talismans-south-park-ontology-explainer-shapes:Firings_FirstSnapPosition a sh:NodeShape ;
     sh:targetClass talismans-south-park-ontology-explainer:Firings ;
-    sh:order 30 ;
+    sh:order 18 ;
     sh:rule [
         a sh:SPARQLRule ;
         rdfs:label "rule_Firings_FirstSnapPosition" ;
@@ -850,7 +736,7 @@ talismans-south-park-ontology-explainer-shapes:Firings_FirstSnapPosition a sh:No
     ] .
 talismans-south-park-ontology-explainer-shapes:Firings_SecondSnapPosition a sh:NodeShape ;
     sh:targetClass talismans-south-park-ontology-explainer:Firings ;
-    sh:order 30 ;
+    sh:order 18 ;
     sh:rule [
         a sh:SPARQLRule ;
         rdfs:label "rule_Firings_SecondSnapPosition" ;
@@ -933,72 +819,6 @@ talismans-south-park-ontology-explainer-shapes:Firings_FiredInRound3Unit a sh:No
             }
         """ ;
     ] .
-talismans-south-park-ontology-explainer-shapes:Firings_FiredInRound4Unit a sh:NodeShape ;
-    sh:targetClass talismans-south-park-ontology-explainer:Firings ;
-    sh:order 17 ;
-    sh:rule [
-        a sh:SPARQLRule ;
-        rdfs:label "rule_Firings_FiredInRound4Unit" ;
-        sh:construct """
-            PREFIX talismans-south-park-ontology-explainer: <https://example.org/talismans-south-park-ontology-explainer#>
-            PREFIX erb: <https://effortlessapi.com/ns/erb#>
-            CONSTRUCT {
-                $this talismans-south-park-ontology-explainer:firedInRound4Unit ?_result .
-            }
-            WHERE {
-    $this a talismans-south-park-ontology-explainer:Firings .
-    OPTIONAL { $this talismans-south-park-ontology-explainer:firstHoldsAfterRound3 ?first_holds_after_round3 . }
-    OPTIONAL { $this talismans-south-park-ontology-explainer:ruleEnabled ?rule_enabled . }
-    OPTIONAL { $this talismans-south-park-ontology-explainer:second ?second . OPTIONAL { ?second erb:key ?second__key . } }
-    OPTIONAL { $this talismans-south-park-ontology-explainer:secondHoldsAfterRound3 ?second_holds_after_round3 . }
-                BIND(ROUND(IF(COALESCE((COALESCE(?rule_enabled, false) && COALESCE(?first_holds_after_round3, false) && COALESCE((COALESCE((COALESCE(?second__key, COALESCE(IF(isIRI(?second), REPLACE(STR(?second), "^.*[#/]", ""), STR(?second)), "")) = ""), false) || COALESCE(?second_holds_after_round3, false)), false)), false), 1, 0)) AS ?_result)
-            }
-        """ ;
-    ] .
-talismans-south-park-ontology-explainer-shapes:Firings_FiredInRound5Unit a sh:NodeShape ;
-    sh:targetClass talismans-south-park-ontology-explainer:Firings ;
-    sh:order 21 ;
-    sh:rule [
-        a sh:SPARQLRule ;
-        rdfs:label "rule_Firings_FiredInRound5Unit" ;
-        sh:construct """
-            PREFIX talismans-south-park-ontology-explainer: <https://example.org/talismans-south-park-ontology-explainer#>
-            PREFIX erb: <https://effortlessapi.com/ns/erb#>
-            CONSTRUCT {
-                $this talismans-south-park-ontology-explainer:firedInRound5Unit ?_result .
-            }
-            WHERE {
-    $this a talismans-south-park-ontology-explainer:Firings .
-    OPTIONAL { $this talismans-south-park-ontology-explainer:firstHoldsAfterRound4 ?first_holds_after_round4 . }
-    OPTIONAL { $this talismans-south-park-ontology-explainer:ruleEnabled ?rule_enabled . }
-    OPTIONAL { $this talismans-south-park-ontology-explainer:second ?second . OPTIONAL { ?second erb:key ?second__key . } }
-    OPTIONAL { $this talismans-south-park-ontology-explainer:secondHoldsAfterRound4 ?second_holds_after_round4 . }
-                BIND(ROUND(IF(COALESCE((COALESCE(?rule_enabled, false) && COALESCE(?first_holds_after_round4, false) && COALESCE((COALESCE((COALESCE(?second__key, COALESCE(IF(isIRI(?second), REPLACE(STR(?second), "^.*[#/]", ""), STR(?second)), "")) = ""), false) || COALESCE(?second_holds_after_round4, false)), false)), false), 1, 0)) AS ?_result)
-            }
-        """ ;
-    ] .
-talismans-south-park-ontology-explainer-shapes:Firings_FiredInRound6Unit a sh:NodeShape ;
-    sh:targetClass talismans-south-park-ontology-explainer:Firings ;
-    sh:order 25 ;
-    sh:rule [
-        a sh:SPARQLRule ;
-        rdfs:label "rule_Firings_FiredInRound6Unit" ;
-        sh:construct """
-            PREFIX talismans-south-park-ontology-explainer: <https://example.org/talismans-south-park-ontology-explainer#>
-            PREFIX erb: <https://effortlessapi.com/ns/erb#>
-            CONSTRUCT {
-                $this talismans-south-park-ontology-explainer:firedInRound6Unit ?_result .
-            }
-            WHERE {
-    $this a talismans-south-park-ontology-explainer:Firings .
-    OPTIONAL { $this talismans-south-park-ontology-explainer:firstHoldsAfterRound5 ?first_holds_after_round5 . }
-    OPTIONAL { $this talismans-south-park-ontology-explainer:ruleEnabled ?rule_enabled . }
-    OPTIONAL { $this talismans-south-park-ontology-explainer:second ?second . OPTIONAL { ?second erb:key ?second__key . } }
-    OPTIONAL { $this talismans-south-park-ontology-explainer:secondHoldsAfterRound5 ?second_holds_after_round5 . }
-                BIND(ROUND(IF(COALESCE((COALESCE(?rule_enabled, false) && COALESCE(?first_holds_after_round5, false) && COALESCE((COALESCE((COALESCE(?second__key, COALESCE(IF(isIRI(?second), REPLACE(STR(?second), "^.*[#/]", ""), STR(?second)), "")) = ""), false) || COALESCE(?second_holds_after_round5, false)), false)), false), 1, 0)) AS ?_result)
-            }
-        """ ;
-    ] .
 talismans-south-park-ontology-explainer-shapes:Firings_RoundOneSingleFiredUnit a sh:NodeShape ;
     sh:targetClass talismans-south-park-ontology-explainer:Firings ;
     sh:order 6 ;
@@ -1040,7 +860,7 @@ talismans-south-park-ontology-explainer-shapes:Firings_RoundOneOrderKey a sh:Nod
     ] .
 talismans-south-park-ontology-explainer-shapes:Firings_PendingUnit a sh:NodeShape ;
     sh:targetClass talismans-south-park-ontology-explainer:Firings ;
-    sh:order 29 ;
+    sh:order 17 ;
     sh:rule [
         a sh:SPARQLRule ;
         rdfs:label "rule_Firings_PendingUnit" ;
@@ -1063,7 +883,7 @@ talismans-south-park-ontology-explainer-shapes:Firings_PendingUnit a sh:NodeShap
     ] .
 talismans-south-park-ontology-explainer-shapes:Firings_FiredUnit a sh:NodeShape ;
     sh:targetClass talismans-south-park-ontology-explainer:Firings ;
-    sh:order 26 ;
+    sh:order 14 ;
     sh:rule [
         a sh:SPARQLRule ;
         rdfs:label "rule_Firings_FiredUnit" ;
@@ -1074,14 +894,14 @@ talismans-south-park-ontology-explainer-shapes:Firings_FiredUnit a sh:NodeShape 
             }
             WHERE {
     $this a talismans-south-park-ontology-explainer:Firings .
-    OPTIONAL { $this talismans-south-park-ontology-explainer:firedInRound6Unit ?fired_in_round6_unit . }
-                BIND(ROUND(?fired_in_round6_unit) AS ?_result)
+    OPTIONAL { $this talismans-south-park-ontology-explainer:firedInRound3Unit ?fired_in_round3_unit . }
+                BIND(ROUND(?fired_in_round3_unit) AS ?_result)
             }
         """ ;
     ] .
 talismans-south-park-ontology-explainer-shapes:Firings_Round a sh:NodeShape ;
     sh:targetClass talismans-south-park-ontology-explainer:Firings ;
-    sh:order 26 ;
+    sh:order 14 ;
     sh:rule [
         a sh:SPARQLRule ;
         rdfs:label "rule_Firings_Round" ;
@@ -1095,16 +915,13 @@ talismans-south-park-ontology-explainer-shapes:Firings_Round a sh:NodeShape ;
     OPTIONAL { $this talismans-south-park-ontology-explainer:firedInRound1Unit ?fired_in_round1_unit . }
     OPTIONAL { $this talismans-south-park-ontology-explainer:firedInRound2Unit ?fired_in_round2_unit . }
     OPTIONAL { $this talismans-south-park-ontology-explainer:firedInRound3Unit ?fired_in_round3_unit . }
-    OPTIONAL { $this talismans-south-park-ontology-explainer:firedInRound4Unit ?fired_in_round4_unit . }
-    OPTIONAL { $this talismans-south-park-ontology-explainer:firedInRound5Unit ?fired_in_round5_unit . }
-    OPTIONAL { $this talismans-south-park-ontology-explainer:firedInRound6Unit ?fired_in_round6_unit . }
-                BIND(ROUND(IF(COALESCE((COALESCE(?fired_in_round1_unit, 0) = 1), false), 1, IF(COALESCE((COALESCE(?fired_in_round2_unit, 0) = 1), false), 2, IF(COALESCE((COALESCE(?fired_in_round3_unit, 0) = 1), false), 3, IF(COALESCE((COALESCE(?fired_in_round4_unit, 0) = 1), false), 4, IF(COALESCE((COALESCE(?fired_in_round5_unit, 0) = 1), false), 5, IF(COALESCE((COALESCE(?fired_in_round6_unit, 0) = 1), false), 6, 0))))))) AS ?_result)
+                BIND(ROUND(IF(COALESCE((COALESCE(?fired_in_round1_unit, 0) = 1), false), 1, IF(COALESCE((COALESCE(?fired_in_round2_unit, 0) = 1), false), 2, IF(COALESCE((COALESCE(?fired_in_round3_unit, 0) = 1), false), 3, 0)))) AS ?_result)
             }
         """ ;
     ] .
 talismans-south-park-ontology-explainer-shapes:Firings_OrderKey a sh:NodeShape ;
     sh:targetClass talismans-south-park-ontology-explainer:Firings ;
-    sh:order 31 ;
+    sh:order 19 ;
     sh:rule [
         a sh:SPARQLRule ;
         rdfs:label "rule_Firings_OrderKey" ;
@@ -1127,7 +944,7 @@ talismans-south-park-ontology-explainer-shapes:Firings_OrderKey a sh:NodeShape ;
     ] .
 talismans-south-park-ontology-explainer-shapes:Firings_IsChosen a sh:NodeShape ;
     sh:targetClass talismans-south-park-ontology-explainer:Firings ;
-    sh:order 34 ;
+    sh:order 22 ;
     sh:rule [
         a sh:SPARQLRule ;
         rdfs:label "rule_Firings_IsChosen" ;
@@ -1148,7 +965,7 @@ talismans-south-park-ontology-explainer-shapes:Firings_IsChosen a sh:NodeShape ;
     ] .
 talismans-south-park-ontology-explainer-shapes:Firings_CardText a sh:NodeShape ;
     sh:targetClass talismans-south-park-ontology-explainer:Firings ;
-    sh:order 35 ;
+    sh:order 23 ;
     sh:rule [
         a sh:SPARQLRule ;
         rdfs:label "rule_Firings_CardText" ;
@@ -1242,7 +1059,7 @@ talismans-south-park-ontology-explainer-shapes:Graphs_CountOfStatedFacts a sh:No
     ] .
 talismans-south-park-ontology-explainer-shapes:Graphs_CountOfConclusions a sh:NodeShape ;
     sh:targetClass talismans-south-park-ontology-explainer:Graphs ;
-    sh:order 30 ;
+    sh:order 18 ;
     sh:rule [
         a sh:SPARQLRule ;
         rdfs:label "rule_Graphs_CountOfConclusions" ;
@@ -1271,7 +1088,7 @@ talismans-south-park-ontology-explainer-shapes:Graphs_CountOfConclusions a sh:No
     ] .
 talismans-south-park-ontology-explainer-shapes:Graphs_CountOfViolations a sh:NodeShape ;
     sh:targetClass talismans-south-park-ontology-explainer:Graphs ;
-    sh:order 30 ;
+    sh:order 18 ;
     sh:rule [
         a sh:SPARQLRule ;
         rdfs:label "rule_Graphs_CountOfViolations" ;
@@ -1300,7 +1117,7 @@ talismans-south-park-ontology-explainer-shapes:Graphs_CountOfViolations a sh:Nod
     ] .
 talismans-south-park-ontology-explainer-shapes:Graphs_IsConsistent a sh:NodeShape ;
     sh:targetClass talismans-south-park-ontology-explainer:Graphs ;
-    sh:order 31 ;
+    sh:order 19 ;
     sh:rule [
         a sh:SPARQLRule ;
         rdfs:label "rule_Graphs_IsConsistent" ;
@@ -1318,7 +1135,7 @@ talismans-south-park-ontology-explainer-shapes:Graphs_IsConsistent a sh:NodeShap
     ] .
 talismans-south-park-ontology-explainer-shapes:Graphs_CountOfPendingConclusions a sh:NodeShape ;
     sh:targetClass talismans-south-park-ontology-explainer:Graphs ;
-    sh:order 32 ;
+    sh:order 20 ;
     sh:rule [
         a sh:SPARQLRule ;
         rdfs:label "rule_Graphs_CountOfPendingConclusions" ;
@@ -1347,7 +1164,7 @@ talismans-south-park-ontology-explainer-shapes:Graphs_CountOfPendingConclusions 
     ] .
 talismans-south-park-ontology-explainer-shapes:Graphs_IsComplete a sh:NodeShape ;
     sh:targetClass talismans-south-park-ontology-explainer:Graphs ;
-    sh:order 33 ;
+    sh:order 21 ;
     sh:rule [
         a sh:SPARQLRule ;
         rdfs:label "rule_Graphs_IsComplete" ;
@@ -1365,7 +1182,7 @@ talismans-south-park-ontology-explainer-shapes:Graphs_IsComplete a sh:NodeShape 
     ] .
 talismans-south-park-ontology-explainer-shapes:Graphs_ConclusionsMessage a sh:NodeShape ;
     sh:targetClass talismans-south-park-ontology-explainer:Graphs ;
-    sh:order 31 ;
+    sh:order 19 ;
     sh:rule [
         a sh:SPARQLRule ;
         rdfs:label "rule_Graphs_ConclusionsMessage" ;
@@ -1746,6 +1563,28 @@ talismans-south-park-ontology-explainer-shapes:PropertyAxioms_Name a sh:NodeShap
     $this a talismans-south-park-ontology-explainer:PropertyAxioms .
     OPTIONAL { $this talismans-south-park-ontology-explainer:propertyAxiomId ?property_axiom_id . }
                 BIND(?property_axiom_id AS ?_result)
+            }
+        """ ;
+    ] .
+
+# === Rules for RulebookEdits ===
+talismans-south-park-ontology-explainer-shapes:RulebookEdits_Name a sh:NodeShape ;
+    sh:targetClass talismans-south-park-ontology-explainer:RulebookEdits ;
+    sh:order 1 ;
+    sh:rule [
+        a sh:SPARQLRule ;
+        rdfs:label "rule_RulebookEdits_Name" ;
+        sh:construct """
+            PREFIX talismans-south-park-ontology-explainer: <https://example.org/talismans-south-park-ontology-explainer#>
+            PREFIX erb: <https://effortlessapi.com/ns/erb#>
+            CONSTRUCT {
+                $this talismans-south-park-ontology-explainer:name ?_result .
+            }
+            WHERE {
+    $this a talismans-south-park-ontology-explainer:RulebookEdits .
+    OPTIONAL { $this talismans-south-park-ontology-explainer:rowKey ?row_key . OPTIONAL { ?row_key erb:key ?row_key__key . } }
+    OPTIONAL { $this talismans-south-park-ontology-explainer:tableName ?table_name . OPTIONAL { ?table_name erb:key ?table_name__key . } }
+                BIND(CONCAT(COALESCE(COALESCE(?table_name__key, IF(isIRI(?table_name), REPLACE(STR(?table_name), "^.*[#/]", ""), STR(?table_name))), ""), " ", COALESCE(COALESCE(?row_key__key, IF(isIRI(?row_key), REPLACE(STR(?row_key), "^.*[#/]", ""), STR(?row_key))), "")) AS ?_result)
             }
         """ ;
     ] .
@@ -2540,153 +2379,9 @@ talismans-south-park-ontology-explainer-shapes:Statements_CountOfFiringsInRound3
             }
         """ ;
     ] .
-talismans-south-park-ontology-explainer-shapes:Statements_HoldsAfterRound3 a sh:NodeShape ;
-    sh:targetClass talismans-south-park-ontology-explainer:Statements ;
-    sh:order 15 ;
-    sh:rule [
-        a sh:SPARQLRule ;
-        rdfs:label "rule_Statements_HoldsAfterRound3" ;
-        sh:construct """
-            PREFIX talismans-south-park-ontology-explainer: <https://example.org/talismans-south-park-ontology-explainer#>
-            CONSTRUCT {
-                $this talismans-south-park-ontology-explainer:holdsAfterRound3 ?_result .
-            }
-            WHERE {
-    $this a talismans-south-park-ontology-explainer:Statements .
-    OPTIONAL { $this talismans-south-park-ontology-explainer:countOfFiringsInRound3 ?count_of_firings_in_round3 . }
-    OPTIONAL { $this talismans-south-park-ontology-explainer:isInEffect ?is_in_effect . }
-                BIND(IF(COALESCE((COALESCE(?is_in_effect, false) || COALESCE((COALESCE(?count_of_firings_in_round3, 0) > 0), false)), false), true, "") AS ?_result)
-            }
-        """ ;
-    ] .
-talismans-south-park-ontology-explainer-shapes:Statements_CountOfFiringsInRound4 a sh:NodeShape ;
-    sh:targetClass talismans-south-park-ontology-explainer:Statements ;
-    sh:order 18 ;
-    sh:rule [
-        a sh:SPARQLRule ;
-        rdfs:label "rule_Statements_CountOfFiringsInRound4" ;
-        sh:construct """
-            PREFIX talismans-south-park-ontology-explainer: <https://example.org/talismans-south-park-ontology-explainer#>
-            PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
-            CONSTRUCT {
-                $this talismans-south-park-ontology-explainer:countOfFiringsInRound4 ?_result .
-            }
-            WHERE {
-    $this a talismans-south-park-ontology-explainer:Statements .
-                OPTIONAL {
-                    SELECT $this (SUM(?cval) AS ?_agg1) WHERE {
-                        SELECT $this ?child (MAX(?sumval) AS ?cval) WHERE {
-                        $this a talismans-south-park-ontology-explainer:Statements .
-                    ?child a talismans-south-park-ontology-explainer:Firings .
-                    ?child talismans-south-park-ontology-explainer:target $this .
-                    OPTIONAL { ?child talismans-south-park-ontology-explainer:firedInRound4Unit ?sumraw . }
-                    BIND(IF(BOUND(?sumraw), xsd:double(STR(?sumraw)), 0.0) AS ?sumval)
-                        } GROUP BY $this ?child
-                    } GROUP BY $this
-                }
-                BIND(COALESCE(?_agg1, 0) AS ?_result)
-            }
-        """ ;
-    ] .
-talismans-south-park-ontology-explainer-shapes:Statements_HoldsAfterRound4 a sh:NodeShape ;
-    sh:targetClass talismans-south-park-ontology-explainer:Statements ;
-    sh:order 19 ;
-    sh:rule [
-        a sh:SPARQLRule ;
-        rdfs:label "rule_Statements_HoldsAfterRound4" ;
-        sh:construct """
-            PREFIX talismans-south-park-ontology-explainer: <https://example.org/talismans-south-park-ontology-explainer#>
-            CONSTRUCT {
-                $this talismans-south-park-ontology-explainer:holdsAfterRound4 ?_result .
-            }
-            WHERE {
-    $this a talismans-south-park-ontology-explainer:Statements .
-    OPTIONAL { $this talismans-south-park-ontology-explainer:countOfFiringsInRound4 ?count_of_firings_in_round4 . }
-    OPTIONAL { $this talismans-south-park-ontology-explainer:isInEffect ?is_in_effect . }
-                BIND(IF(COALESCE((COALESCE(?is_in_effect, false) || COALESCE((COALESCE(?count_of_firings_in_round4, 0) > 0), false)), false), true, "") AS ?_result)
-            }
-        """ ;
-    ] .
-talismans-south-park-ontology-explainer-shapes:Statements_CountOfFiringsInRound5 a sh:NodeShape ;
-    sh:targetClass talismans-south-park-ontology-explainer:Statements ;
-    sh:order 22 ;
-    sh:rule [
-        a sh:SPARQLRule ;
-        rdfs:label "rule_Statements_CountOfFiringsInRound5" ;
-        sh:construct """
-            PREFIX talismans-south-park-ontology-explainer: <https://example.org/talismans-south-park-ontology-explainer#>
-            PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
-            CONSTRUCT {
-                $this talismans-south-park-ontology-explainer:countOfFiringsInRound5 ?_result .
-            }
-            WHERE {
-    $this a talismans-south-park-ontology-explainer:Statements .
-                OPTIONAL {
-                    SELECT $this (SUM(?cval) AS ?_agg1) WHERE {
-                        SELECT $this ?child (MAX(?sumval) AS ?cval) WHERE {
-                        $this a talismans-south-park-ontology-explainer:Statements .
-                    ?child a talismans-south-park-ontology-explainer:Firings .
-                    ?child talismans-south-park-ontology-explainer:target $this .
-                    OPTIONAL { ?child talismans-south-park-ontology-explainer:firedInRound5Unit ?sumraw . }
-                    BIND(IF(BOUND(?sumraw), xsd:double(STR(?sumraw)), 0.0) AS ?sumval)
-                        } GROUP BY $this ?child
-                    } GROUP BY $this
-                }
-                BIND(COALESCE(?_agg1, 0) AS ?_result)
-            }
-        """ ;
-    ] .
-talismans-south-park-ontology-explainer-shapes:Statements_HoldsAfterRound5 a sh:NodeShape ;
-    sh:targetClass talismans-south-park-ontology-explainer:Statements ;
-    sh:order 23 ;
-    sh:rule [
-        a sh:SPARQLRule ;
-        rdfs:label "rule_Statements_HoldsAfterRound5" ;
-        sh:construct """
-            PREFIX talismans-south-park-ontology-explainer: <https://example.org/talismans-south-park-ontology-explainer#>
-            CONSTRUCT {
-                $this talismans-south-park-ontology-explainer:holdsAfterRound5 ?_result .
-            }
-            WHERE {
-    $this a talismans-south-park-ontology-explainer:Statements .
-    OPTIONAL { $this talismans-south-park-ontology-explainer:countOfFiringsInRound5 ?count_of_firings_in_round5 . }
-    OPTIONAL { $this talismans-south-park-ontology-explainer:isInEffect ?is_in_effect . }
-                BIND(IF(COALESCE((COALESCE(?is_in_effect, false) || COALESCE((COALESCE(?count_of_firings_in_round5, 0) > 0), false)), false), true, "") AS ?_result)
-            }
-        """ ;
-    ] .
-talismans-south-park-ontology-explainer-shapes:Statements_CountOfFiringsInRound6 a sh:NodeShape ;
-    sh:targetClass talismans-south-park-ontology-explainer:Statements ;
-    sh:order 26 ;
-    sh:rule [
-        a sh:SPARQLRule ;
-        rdfs:label "rule_Statements_CountOfFiringsInRound6" ;
-        sh:construct """
-            PREFIX talismans-south-park-ontology-explainer: <https://example.org/talismans-south-park-ontology-explainer#>
-            PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
-            CONSTRUCT {
-                $this talismans-south-park-ontology-explainer:countOfFiringsInRound6 ?_result .
-            }
-            WHERE {
-    $this a talismans-south-park-ontology-explainer:Statements .
-                OPTIONAL {
-                    SELECT $this (SUM(?cval) AS ?_agg1) WHERE {
-                        SELECT $this ?child (MAX(?sumval) AS ?cval) WHERE {
-                        $this a talismans-south-park-ontology-explainer:Statements .
-                    ?child a talismans-south-park-ontology-explainer:Firings .
-                    ?child talismans-south-park-ontology-explainer:target $this .
-                    OPTIONAL { ?child talismans-south-park-ontology-explainer:firedInRound6Unit ?sumraw . }
-                    BIND(IF(BOUND(?sumraw), xsd:double(STR(?sumraw)), 0.0) AS ?sumval)
-                        } GROUP BY $this ?child
-                    } GROUP BY $this
-                }
-                BIND(COALESCE(?_agg1, 0) AS ?_result)
-            }
-        """ ;
-    ] .
 talismans-south-park-ontology-explainer-shapes:Statements_Holds a sh:NodeShape ;
     sh:targetClass talismans-south-park-ontology-explainer:Statements ;
-    sh:order 27 ;
+    sh:order 15 ;
     sh:rule [
         a sh:SPARQLRule ;
         rdfs:label "rule_Statements_Holds" ;
@@ -2697,15 +2392,15 @@ talismans-south-park-ontology-explainer-shapes:Statements_Holds a sh:NodeShape ;
             }
             WHERE {
     $this a talismans-south-park-ontology-explainer:Statements .
-    OPTIONAL { $this talismans-south-park-ontology-explainer:countOfFiringsInRound6 ?count_of_firings_in_round6 . }
+    OPTIONAL { $this talismans-south-park-ontology-explainer:countOfFiringsInRound3 ?count_of_firings_in_round3 . }
     OPTIONAL { $this talismans-south-park-ontology-explainer:isInEffect ?is_in_effect . }
-                BIND(IF(COALESCE((COALESCE(?is_in_effect, false) || COALESCE((COALESCE(?count_of_firings_in_round6, 0) > 0), false)), false), true, "") AS ?_result)
+                BIND(IF(COALESCE((COALESCE(?is_in_effect, false) || COALESCE((COALESCE(?count_of_firings_in_round3, 0) > 0), false)), false), true, "") AS ?_result)
             }
         """ ;
     ] .
 talismans-south-park-ontology-explainer-shapes:Statements_IsConclusion a sh:NodeShape ;
     sh:targetClass talismans-south-park-ontology-explainer:Statements ;
-    sh:order 28 ;
+    sh:order 16 ;
     sh:rule [
         a sh:SPARQLRule ;
         rdfs:label "rule_Statements_IsConclusion" ;
@@ -2724,7 +2419,7 @@ talismans-south-park-ontology-explainer-shapes:Statements_IsConclusion a sh:Node
     ] .
 talismans-south-park-ontology-explainer-shapes:Statements_HoldsUnit a sh:NodeShape ;
     sh:targetClass talismans-south-park-ontology-explainer:Statements ;
-    sh:order 28 ;
+    sh:order 16 ;
     sh:rule [
         a sh:SPARQLRule ;
         rdfs:label "rule_Statements_HoldsUnit" ;
@@ -2742,7 +2437,7 @@ talismans-south-park-ontology-explainer-shapes:Statements_HoldsUnit a sh:NodeSha
     ] .
 talismans-south-park-ontology-explainer-shapes:Statements_ConclusionUnit a sh:NodeShape ;
     sh:targetClass talismans-south-park-ontology-explainer:Statements ;
-    sh:order 29 ;
+    sh:order 17 ;
     sh:rule [
         a sh:SPARQLRule ;
         rdfs:label "rule_Statements_ConclusionUnit" ;
@@ -2760,7 +2455,7 @@ talismans-south-park-ontology-explainer-shapes:Statements_ConclusionUnit a sh:No
     ] .
 talismans-south-park-ontology-explainer-shapes:Statements_ConcludedRound a sh:NodeShape ;
     sh:targetClass talismans-south-park-ontology-explainer:Statements ;
-    sh:order 28 ;
+    sh:order 16 ;
     sh:rule [
         a sh:SPARQLRule ;
         rdfs:label "rule_Statements_ConcludedRound" ;
@@ -2774,17 +2469,14 @@ talismans-south-park-ontology-explainer-shapes:Statements_ConcludedRound a sh:No
     OPTIONAL { $this talismans-south-park-ontology-explainer:holds ?holds . }
     OPTIONAL { $this talismans-south-park-ontology-explainer:holdsAfterRound1 ?holds_after_round1 . }
     OPTIONAL { $this talismans-south-park-ontology-explainer:holdsAfterRound2 ?holds_after_round2 . }
-    OPTIONAL { $this talismans-south-park-ontology-explainer:holdsAfterRound3 ?holds_after_round3 . }
-    OPTIONAL { $this talismans-south-park-ontology-explainer:holdsAfterRound4 ?holds_after_round4 . }
-    OPTIONAL { $this talismans-south-park-ontology-explainer:holdsAfterRound5 ?holds_after_round5 . }
     OPTIONAL { $this talismans-south-park-ontology-explainer:isInEffect ?is_in_effect . }
-                BIND(ROUND(IF(COALESCE(?is_in_effect, false), 0, IF(COALESCE(?holds_after_round1, false), 1, IF(COALESCE(?holds_after_round2, false), 2, IF(COALESCE(?holds_after_round3, false), 3, IF(COALESCE(?holds_after_round4, false), 4, IF(COALESCE(?holds_after_round5, false), 5, IF(COALESCE(?holds, false), 6, 0)))))))) AS ?_result)
+                BIND(ROUND(IF(COALESCE(?is_in_effect, false), 0, IF(COALESCE(?holds_after_round1, false), 1, IF(COALESCE(?holds_after_round2, false), 2, IF(COALESCE(?holds, false), 3, 0))))) AS ?_result)
             }
         """ ;
     ] .
 talismans-south-park-ontology-explainer-shapes:Statements_AncestorUnit a sh:NodeShape ;
     sh:targetClass talismans-south-park-ontology-explainer:Statements ;
-    sh:order 28 ;
+    sh:order 16 ;
     sh:rule [
         a sh:SPARQLRule ;
         rdfs:label "rule_Statements_AncestorUnit" ;
@@ -2804,7 +2496,7 @@ talismans-south-park-ontology-explainer-shapes:Statements_AncestorUnit a sh:Node
     ] .
 talismans-south-park-ontology-explainer-shapes:Statements_ParentUnit a sh:NodeShape ;
     sh:targetClass talismans-south-park-ontology-explainer:Statements ;
-    sh:order 28 ;
+    sh:order 16 ;
     sh:rule [
         a sh:SPARQLRule ;
         rdfs:label "rule_Statements_ParentUnit" ;
@@ -2824,7 +2516,7 @@ talismans-south-park-ontology-explainer-shapes:Statements_ParentUnit a sh:NodeSh
     ] .
 talismans-south-park-ontology-explainer-shapes:Statements_GrandparentUnit a sh:NodeShape ;
     sh:targetClass talismans-south-park-ontology-explainer:Statements ;
-    sh:order 28 ;
+    sh:order 16 ;
     sh:rule [
         a sh:SPARQLRule ;
         rdfs:label "rule_Statements_GrandparentUnit" ;
@@ -2844,7 +2536,7 @@ talismans-south-park-ontology-explainer-shapes:Statements_GrandparentUnit a sh:N
     ] .
 talismans-south-park-ontology-explainer-shapes:Statements_PlaceUnit a sh:NodeShape ;
     sh:targetClass talismans-south-park-ontology-explainer:Statements ;
-    sh:order 28 ;
+    sh:order 16 ;
     sh:rule [
         a sh:SPARQLRule ;
         rdfs:label "rule_Statements_PlaceUnit" ;
@@ -2897,7 +2589,7 @@ talismans-south-park-ontology-explainer-shapes:Statements_FirstRoundOneOrderKey 
     ] .
 talismans-south-park-ontology-explainer-shapes:Statements_SnapPosition a sh:NodeShape ;
     sh:targetClass talismans-south-park-ontology-explainer:Statements ;
-    sh:order 29 ;
+    sh:order 17 ;
     sh:rule [
         a sh:SPARQLRule ;
         rdfs:label "rule_Statements_SnapPosition" ;
@@ -2919,7 +2611,7 @@ talismans-south-park-ontology-explainer-shapes:Statements_SnapPosition a sh:Node
     ] .
 talismans-south-park-ontology-explainer-shapes:Statements_FirstFiredOrderKey a sh:NodeShape ;
     sh:targetClass talismans-south-park-ontology-explainer:Statements ;
-    sh:order 32 ;
+    sh:order 20 ;
     sh:rule [
         a sh:SPARQLRule ;
         rdfs:label "rule_Statements_FirstFiredOrderKey" ;
@@ -2991,7 +2683,7 @@ talismans-south-park-ontology-explainer-shapes:Statements_ObjectNodeKey a sh:Nod
     ] .
 talismans-south-park-ontology-explainer-shapes:Statements_ObjectThingNodeKind a sh:NodeShape ;
     sh:targetClass talismans-south-park-ontology-explainer:Statements ;
-    sh:order 31 ;
+    sh:order 19 ;
     sh:rule [
         a sh:SPARQLRule ;
         rdfs:label "rule_Statements_ObjectThingNodeKind" ;
@@ -3010,7 +2702,7 @@ talismans-south-park-ontology-explainer-shapes:Statements_ObjectThingNodeKind a 
     ] .
 talismans-south-park-ontology-explainer-shapes:Statements_ObjectNodeKind a sh:NodeShape ;
     sh:targetClass talismans-south-park-ontology-explainer:Statements ;
-    sh:order 32 ;
+    sh:order 20 ;
     sh:rule [
         a sh:SPARQLRule ;
         rdfs:label "rule_Statements_ObjectNodeKind" ;
@@ -3049,7 +2741,7 @@ talismans-south-park-ontology-explainer-shapes:Statements_ObjectValueNodeLabel a
     ] .
 talismans-south-park-ontology-explainer-shapes:Statements_CountOfViolationsAsFirst a sh:NodeShape ;
     sh:targetClass talismans-south-park-ontology-explainer:Statements ;
-    sh:order 30 ;
+    sh:order 18 ;
     sh:rule [
         a sh:SPARQLRule ;
         rdfs:label "rule_Statements_CountOfViolationsAsFirst" ;
@@ -3078,7 +2770,7 @@ talismans-south-park-ontology-explainer-shapes:Statements_CountOfViolationsAsFir
     ] .
 talismans-south-park-ontology-explainer-shapes:Statements_CountOfViolationsAsSecond a sh:NodeShape ;
     sh:targetClass talismans-south-park-ontology-explainer:Statements ;
-    sh:order 30 ;
+    sh:order 18 ;
     sh:rule [
         a sh:SPARQLRule ;
         rdfs:label "rule_Statements_CountOfViolationsAsSecond" ;
@@ -3107,7 +2799,7 @@ talismans-south-park-ontology-explainer-shapes:Statements_CountOfViolationsAsSec
     ] .
 talismans-south-park-ontology-explainer-shapes:Statements_IsInContradiction a sh:NodeShape ;
     sh:targetClass talismans-south-park-ontology-explainer:Statements ;
-    sh:order 31 ;
+    sh:order 19 ;
     sh:rule [
         a sh:SPARQLRule ;
         rdfs:label "rule_Statements_IsInContradiction" ;
@@ -3126,7 +2818,7 @@ talismans-south-park-ontology-explainer-shapes:Statements_IsInContradiction a sh
     ] .
 talismans-south-park-ontology-explainer-shapes:Statements_CountOfPendingFirings a sh:NodeShape ;
     sh:targetClass talismans-south-park-ontology-explainer:Statements ;
-    sh:order 30 ;
+    sh:order 18 ;
     sh:rule [
         a sh:SPARQLRule ;
         rdfs:label "rule_Statements_CountOfPendingFirings" ;
@@ -3155,7 +2847,7 @@ talismans-south-park-ontology-explainer-shapes:Statements_CountOfPendingFirings 
     ] .
 talismans-south-park-ontology-explainer-shapes:Statements_PendingUnit a sh:NodeShape ;
     sh:targetClass talismans-south-park-ontology-explainer:Statements ;
-    sh:order 31 ;
+    sh:order 19 ;
     sh:rule [
         a sh:SPARQLRule ;
         rdfs:label "rule_Statements_PendingUnit" ;
@@ -3168,6 +2860,26 @@ talismans-south-park-ontology-explainer-shapes:Statements_PendingUnit a sh:NodeS
     $this a talismans-south-park-ontology-explainer:Statements .
     OPTIONAL { $this talismans-south-park-ontology-explainer:countOfPendingFirings ?count_of_pending_firings . }
                 BIND(ROUND(IF(COALESCE((COALESCE(?count_of_pending_firings, 0) > 0), false), 1, 0)) AS ?_result)
+            }
+        """ ;
+    ] .
+
+# === Rules for Stops ===
+talismans-south-park-ontology-explainer-shapes:Stops_Name a sh:NodeShape ;
+    sh:targetClass talismans-south-park-ontology-explainer:Stops ;
+    sh:order 1 ;
+    sh:rule [
+        a sh:SPARQLRule ;
+        rdfs:label "rule_Stops_Name" ;
+        sh:construct """
+            PREFIX talismans-south-park-ontology-explainer: <https://example.org/talismans-south-park-ontology-explainer#>
+            CONSTRUCT {
+                $this talismans-south-park-ontology-explainer:name ?_result .
+            }
+            WHERE {
+    $this a talismans-south-park-ontology-explainer:Stops .
+    OPTIONAL { $this talismans-south-park-ontology-explainer:label ?label . }
+                BIND(?label AS ?_result)
             }
         """ ;
     ] .
@@ -3230,63 +2942,6 @@ talismans-south-park-ontology-explainer-shapes:Things_PortraitImage a sh:NodeSha
             }
         """ ;
     ] .
-talismans-south-park-ontology-explainer-shapes:Things_PortraitCrop a sh:NodeShape ;
-    sh:targetClass talismans-south-park-ontology-explainer:Things ;
-    sh:order 1 ;
-    sh:rule [
-        a sh:SPARQLRule ;
-        rdfs:label "rule_Things_PortraitCrop" ;
-        sh:construct """
-            PREFIX talismans-south-park-ontology-explainer: <https://example.org/talismans-south-park-ontology-explainer#>
-            PREFIX erb: <https://effortlessapi.com/ns/erb#>
-            CONSTRUCT {
-                $this talismans-south-park-ontology-explainer:portraitCrop ?_result .
-            }
-            WHERE {
-    $this a talismans-south-park-ontology-explainer:Things .
-                OPTIONAL { $this talismans-south-park-ontology-explainer:portrait ?j0 . OPTIONAL { ?j0 erb:key ?j2_of . } BIND(COALESCE(?j2_of, STR(?j0)) AS ?j2) ?j1 erb:key ?j2 ; a talismans-south-park-ontology-explainer:Portraits . OPTIONAL { ?j1 talismans-south-park-ontology-explainer:crop ?j3 . } }
-                BIND(?j3 AS ?_result)
-            }
-        """ ;
-    ] .
-talismans-south-park-ontology-explainer-shapes:Things_PortraitWidth a sh:NodeShape ;
-    sh:targetClass talismans-south-park-ontology-explainer:Things ;
-    sh:order 1 ;
-    sh:rule [
-        a sh:SPARQLRule ;
-        rdfs:label "rule_Things_PortraitWidth" ;
-        sh:construct """
-            PREFIX talismans-south-park-ontology-explainer: <https://example.org/talismans-south-park-ontology-explainer#>
-            PREFIX erb: <https://effortlessapi.com/ns/erb#>
-            CONSTRUCT {
-                $this talismans-south-park-ontology-explainer:portraitWidth ?_result .
-            }
-            WHERE {
-    $this a talismans-south-park-ontology-explainer:Things .
-                OPTIONAL { $this talismans-south-park-ontology-explainer:portrait ?j0 . OPTIONAL { ?j0 erb:key ?j2_of . } BIND(COALESCE(?j2_of, STR(?j0)) AS ?j2) ?j1 erb:key ?j2 ; a talismans-south-park-ontology-explainer:Portraits . OPTIONAL { ?j1 talismans-south-park-ontology-explainer:width ?j3 . } }
-                BIND(?j3 AS ?_result)
-            }
-        """ ;
-    ] .
-talismans-south-park-ontology-explainer-shapes:Things_PortraitHeight a sh:NodeShape ;
-    sh:targetClass talismans-south-park-ontology-explainer:Things ;
-    sh:order 1 ;
-    sh:rule [
-        a sh:SPARQLRule ;
-        rdfs:label "rule_Things_PortraitHeight" ;
-        sh:construct """
-            PREFIX talismans-south-park-ontology-explainer: <https://example.org/talismans-south-park-ontology-explainer#>
-            PREFIX erb: <https://effortlessapi.com/ns/erb#>
-            CONSTRUCT {
-                $this talismans-south-park-ontology-explainer:portraitHeight ?_result .
-            }
-            WHERE {
-    $this a talismans-south-park-ontology-explainer:Things .
-                OPTIONAL { $this talismans-south-park-ontology-explainer:portrait ?j0 . OPTIONAL { ?j0 erb:key ?j2_of . } BIND(COALESCE(?j2_of, STR(?j0)) AS ?j2) ?j1 erb:key ?j2 ; a talismans-south-park-ontology-explainer:Portraits . OPTIONAL { ?j1 talismans-south-park-ontology-explainer:height ?j3 . } }
-                BIND(?j3 AS ?_result)
-            }
-        """ ;
-    ] .
 talismans-south-park-ontology-explainer-shapes:Things_Name a sh:NodeShape ;
     sh:targetClass talismans-south-park-ontology-explainer:Things ;
     sh:order 1 ;
@@ -3325,7 +2980,7 @@ talismans-south-park-ontology-explainer-shapes:Things_NodeKey a sh:NodeShape ;
     ] .
 talismans-south-park-ontology-explainer-shapes:Things_CountOfChildren a sh:NodeShape ;
     sh:targetClass talismans-south-park-ontology-explainer:Things ;
-    sh:order 29 ;
+    sh:order 17 ;
     sh:rule [
         a sh:SPARQLRule ;
         rdfs:label "rule_Things_CountOfChildren" ;
@@ -3354,7 +3009,7 @@ talismans-south-park-ontology-explainer-shapes:Things_CountOfChildren a sh:NodeS
     ] .
 talismans-south-park-ontology-explainer-shapes:Things_CountOfGrandchildren a sh:NodeShape ;
     sh:targetClass talismans-south-park-ontology-explainer:Things ;
-    sh:order 29 ;
+    sh:order 17 ;
     sh:rule [
         a sh:SPARQLRule ;
         rdfs:label "rule_Things_CountOfGrandchildren" ;
@@ -3383,7 +3038,7 @@ talismans-south-park-ontology-explainer-shapes:Things_CountOfGrandchildren a sh:
     ] .
 talismans-south-park-ontology-explainer-shapes:Things_CountOfDescendants a sh:NodeShape ;
     sh:targetClass talismans-south-park-ontology-explainer:Things ;
-    sh:order 29 ;
+    sh:order 17 ;
     sh:rule [
         a sh:SPARQLRule ;
         rdfs:label "rule_Things_CountOfDescendants" ;
@@ -3412,7 +3067,7 @@ talismans-south-park-ontology-explainer-shapes:Things_CountOfDescendants a sh:No
     ] .
 talismans-south-park-ontology-explainer-shapes:Things_CountAsPlace a sh:NodeShape ;
     sh:targetClass talismans-south-park-ontology-explainer:Things ;
-    sh:order 29 ;
+    sh:order 17 ;
     sh:rule [
         a sh:SPARQLRule ;
         rdfs:label "rule_Things_CountAsPlace" ;
@@ -3441,7 +3096,7 @@ talismans-south-park-ontology-explainer-shapes:Things_CountAsPlace a sh:NodeShap
     ] .
 talismans-south-park-ontology-explainer-shapes:Things_CountAsSubject a sh:NodeShape ;
     sh:targetClass talismans-south-park-ontology-explainer:Things ;
-    sh:order 29 ;
+    sh:order 17 ;
     sh:rule [
         a sh:SPARQLRule ;
         rdfs:label "rule_Things_CountAsSubject" ;
@@ -3470,7 +3125,7 @@ talismans-south-park-ontology-explainer-shapes:Things_CountAsSubject a sh:NodeSh
     ] .
 talismans-south-park-ontology-explainer-shapes:Things_CountAsObject a sh:NodeShape ;
     sh:targetClass talismans-south-park-ontology-explainer:Things ;
-    sh:order 29 ;
+    sh:order 17 ;
     sh:rule [
         a sh:SPARQLRule ;
         rdfs:label "rule_Things_CountAsObject" ;
@@ -3499,7 +3154,7 @@ talismans-south-park-ontology-explainer-shapes:Things_CountAsObject a sh:NodeSha
     ] .
 talismans-south-park-ontology-explainer-shapes:Things_IsInGraph a sh:NodeShape ;
     sh:targetClass talismans-south-park-ontology-explainer:Things ;
-    sh:order 30 ;
+    sh:order 18 ;
     sh:rule [
         a sh:SPARQLRule ;
         rdfs:label "rule_Things_IsInGraph" ;
@@ -3518,7 +3173,7 @@ talismans-south-park-ontology-explainer-shapes:Things_IsInGraph a sh:NodeShape ;
     ] .
 talismans-south-park-ontology-explainer-shapes:Things_NodeKind a sh:NodeShape ;
     sh:targetClass talismans-south-park-ontology-explainer:Things ;
-    sh:order 30 ;
+    sh:order 18 ;
     sh:rule [
         a sh:SPARQLRule ;
         rdfs:label "rule_Things_NodeKind" ;
@@ -3809,4 +3464,4 @@ talismans-south-park-ontology-explainer-shapes:VocabularyLinksCardinality a sh:N
     sh:property [ sh:path talismans-south-park-ontology-explainer:thing ; sh:maxCount 1 ] ;
     sh:property [ sh:path talismans-south-park-ontology-explainer:vocabulary ; sh:maxCount 1 ] .
 
-# Generated 173 SHACL rules
+# Generated 157 SHACL rules

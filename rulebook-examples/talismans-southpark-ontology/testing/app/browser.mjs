@@ -73,6 +73,13 @@ export async function openPage(url, { timeoutMs = 20000 } = {}) {
       const { data } = await send('Page.captureScreenshot', { format: 'png' }, sessionId);
       fs.writeFileSync(file, Buffer.from(data, 'base64'));
     };
-    return { run, until, close, shot };
+    // The page as wide and as tall as a given window (a test of a layout says which).
+    const size = (width, height) => send('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: 1, mobile: false }, sessionId);
+    // What a person does with the mouse and the keyboard: a click at a point of the page, and text typed where the caret is.
+    const click = async (x, y) => {
+      for (const type of ['mouseMoved', 'mousePressed', 'mouseReleased']) await send('Input.dispatchMouseEvent', { type, x, y, button: 'left', buttons: type === 'mousePressed' ? 1 : 0, clickCount: 1 }, sessionId);
+    };
+    const type = async (text) => { for (const ch of text) { await send('Input.insertText', { text: ch }, sessionId); await new Promise((r) => setTimeout(r, 30)); } };
+    return { run, until, close, shot, size, click, type };
   } catch (e) { await close(); throw e; }
 }

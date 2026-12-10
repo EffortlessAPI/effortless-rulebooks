@@ -1,0 +1,275 @@
+// South Park Street (see index.html). The facts come from the town model (GET /api/sdlaf); plan.js works out who lives
+// with whom and who goes to which school; this file draws the street and runs the day: nothing is stored, and nothing
+// about the facts is decided here. A change to the town (any tab, the graph beside this page) is picked up within a
+// couple of seconds and the people walk to their new places.
+(function () {
+  const SVG = 'http://www.w3.org/2000/svg';
+  const $ = (id) => document.getElementById(id);
+  const mk = (name, attrs = {}, parent) => { const e = document.createElementNS(SVG, name); for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v); if (parent) parent.append(e); return e; };
+  const esc = (t) => String(t ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const engine = () => localStorage.getItem('erb.backend') || '';
+  const say = (text) => { $('message').textContent = text || ''; };
+
+  // ---------------------------------------------------------------------------------------------- the day
+  // u is the day, from 0 to 1. The clock runs unevenly (the night is short), so the day is a list of (u, hour) points.
+  const CLOCK = [[0, 6.5], [0.10, 7], [0.30, 8.5], [0.55, 15], [0.75, 16.5], [1, 30.5]];
+  const GO = 0.10, ARRIVE = 0.285, IN_CLASS = 0.30, BELL = 0.55, HOME_BY = 0.75;
+  const hourOf = (u) => { for (let i = 1; i < CLOCK.length; i++) if (u <= CLOCK[i][0]) { const [u0, h0] = CLOCK[i - 1], [u1, h1] = CLOCK[i]; return h0 + ((u - u0) / (u1 - u0)) * (h1 - h0); } return CLOCK.at(-1)[1]; };
+  const clamp01 = (x) => Math.max(0, Math.min(1, x));
+  const phaseOf = (u) => (u < GO ? 'Waking up' : u < IN_CLASS ? 'Heading to school' : u < BELL ? 'At school' : u < HOME_BY ? 'Heading home' : 'Evening at home');
+  const SKY = [[0, '#142041'], [5, '#142041'], [6.5, '#f4a96b'], [8, '#8ecbff'], [16, '#8ecbff'], [17.8, '#f19a6e'], [19.3, '#142041'], [24, '#142041']];
+  const mix = (a, b, f) => { const c = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16)); const [x, y] = [c(a), c(b)]; return `rgb(${x.map((v, i) => Math.round(v + (y[i] - v) * f)).join(',')})`; };
+  const skyOf = (hour) => { const h = hour % 24; for (let i = 1; i < SKY.length; i++) if (h <= SKY[i][0]) return mix(SKY[i - 1][1], SKY[i][1], (h - SKY[i - 1][0]) / (SKY[i][0] - SKY[i - 1][0])); return SKY.at(-1)[1]; };
+
+  // ---------------------------------------------------------------------------------------------- the street
+  const H = 470, WALK_Y = 292, CURB_Y = 302, LANE_Y = 330, LAWN_Y = 274, DOOR_Y = 250;
+  const PALETTE = ['#f2b8a2', '#a9d3ff', '#c9e4a3', '#f7e08a', '#d9b8f0', '#9fe0d6'];
+  let plan = null, L = null, playing = true, speed = 1, u = 0.05, day = 1, last = 0;
+  const people = new Map();          // id -> { g, cur: {x, y}, lit }
+  let buses = [];                    // one per big school
+
+  const polyLength = (poly) => poly.slice(1).reduce((n, p, i) => n + Math.hypot(p.x - poly[i].x, p.y - poly[i].y), 0);
+  function along(poly, f) {
+    let left = clamp01(f) * polyLength(poly);
+    for (let i = 1; i < poly.length; i++) {
+      const d = Math.hypot(poly[i].x - poly[i - 1].x, poly[i].y - poly[i - 1].y);
+      if (left <= d || i === poly.length - 1) { const k = d ? Math.min(1, left / d) : 1; return { x: poly[i - 1].x + (poly[i].x - poly[i - 1].x) * k, y: poly[i - 1].y + (poly[i].y - poly[i - 1].y) * k }; }
+      left -= d;
+    }
+    return poly.at(-1);
+  }
+
+  // A route for a bus: the points it visits in order (a point with a `key` is a stop with people getting on or off), driven between
+  // u0 and u1. Every stop takes the same time, the drives take as long as their length.
+  function route(points, u0, u1) {
+    const DWELL = 170;
+    const raw = points.slice(1).reduce((n, p, i) => n + Math.abs(p.x - points[i].x), 0) + points.filter((p) => p.dwell).length * DWELL;
+    const scale = (u1 - u0) / (raw || 1);
+    const frames = [{ u: u0, x: points[0].x }], dwells = new Map();
+    let t = u0;
+    points.forEach((p, i) => {
+      if (i) { t += Math.abs(p.x - points[i - 1].x) * scale; frames.push({ u: t, x: p.x }); }
+      if (p.dwell) { const a = t; t += DWELL * scale; frames.push({ u: t, x: p.x }); dwells.set(p.key, [a, t]); }
+    });
+    return { frames, dwells, x(at) { if (at <= frames[0].u) return frames[0].x; for (let i = 1; i < frames.length; i++) if (at <= frames[i].u) { const [a, b] = [frames[i - 1], frames[i]]; return b.u === a.u ? b.x : a.x + ((at - a.u) / (b.u - a.u)) * (b.x - a.x); } return frames.at(-1).x; } };
+  }
+
+  function layout() {
+    const houses = plan.households.map((h) => ({ ...h, w: Math.max(130, h.members.length * 38 + 30) }));
+    let x = 40;
+    houses.forEach((h, i) => { h.i = i; h.x = x; h.cx = x + h.w / 2; x += h.w + 30; h.spots = Object.fromEntries(h.members.map((m, j) => [m, { x: h.cx + (j - (h.members.length - 1) / 2) * Math.min(38, (h.w - 30) / Math.max(1, h.members.length)), y: LAWN_Y }])); });
+    x += 40;
+    const schools = plan.schools.map((s) => ({ ...s, w: Math.max(230, s.students.length * 36 + 50) }));
+    schools.forEach((s) => { s.x = x; s.cx = x + s.w / 2; x += s.w + 40; s.spots = Object.fromEntries(s.students.map((m, j) => [m, { x: s.cx + (j - (s.students.length - 1) / 2) * Math.min(34, (s.w - 50) / Math.max(1, s.students.length)), y: LAWN_Y }])); });
+    L = { W: Math.max(960, x), houses, schools, home: new Map(), school: new Map(), paths: new Map(), buses: new Map() };
+    houses.forEach((h) => h.members.forEach((m) => L.home.set(m, h)));
+    schools.forEach((s) => s.students.forEach((m) => L.school.set(m, s)));
+    // Who walks and who rides
+    const longest = [];
+    for (const s of schools) for (const m of s.students) {
+      const a = L.home.get(m).spots[m], b = s.spots[m];
+      const walk = [a, { x: a.x, y: WALK_Y }, { x: b.x, y: WALK_Y }, b];
+      L.paths.set(m, walk);
+      longest.push(polyLength(walk));
+    }
+    L.pace = Math.max(300, ...longest) / 0.15;       // how far somebody walks in a whole day
+    for (const s of schools.filter((z) => z.big && z.students.length)) {
+      const stops = [...new Set(s.students.map((m) => L.home.get(m).i))].sort((p, q) => houses[p].cx - houses[q].cx);
+      const at = (i) => ({ x: houses[i].cx, key: i, dwell: true });
+      L.buses.set(s.id, {
+        school: s,
+        morning: route([{ x: s.cx }, ...stops.map(at), { x: s.cx }], GO, ARRIVE),
+        afternoon: route([{ x: s.cx, key: 'school', dwell: true }, ...[...stops].reverse().map(at), { x: s.cx }], BELL, HOME_BY),
+      });
+    }
+  }
+
+  // Where somebody is at the moment u of the day, and how they got there: 'home', 'walk', 'ride' (on the bus) or 'school'.
+  function where(id, at) {
+    const home = L.home.get(id), a = home.spots[id], s = L.school.get(id);
+    if (!s) return { ...a, mode: 'home', s: 1 };
+    const b = s.spots[id], bus = L.buses.get(s.id);
+    if (!bus) {
+      const path = L.paths.get(id), time = polyLength(path) / L.pace;
+      if (at < ARRIVE - time) return { ...a, mode: 'home', s: 1 };
+      if (at < ARRIVE) return { ...along(path, (at - (ARRIVE - time)) / time), mode: 'walk', s: 1 };
+      if (at < BELL) return { ...b, mode: 'school', s: 1 };
+      if (at < BELL + time) return { ...along([...path].reverse(), (at - BELL) / time), mode: 'walk', s: 1 };
+      return { ...a, mode: 'home', s: 1 };
+    }
+    const slot = s.students.indexOf(id), ride = (x) => ({ x: x - 27 + (slot % 6) * 11, y: LANE_Y - 7, mode: 'ride', s: 0.5 });
+    const [ma, mb] = bus.morning.dwells.get(home.i), [aa, ab] = bus.afternoon.dwells.get(home.i), [sa, sb] = bus.afternoon.dwells.get('school');
+    const onTime = (a0, b0, f) => a0 + (b0 - a0) * f;
+    if (at < onTime(ma, mb, 0.6)) return at < ma ? { ...a, mode: 'home', s: 1 } : { ...along([a, { x: a.x, y: WALK_Y }, { x: home.cx, y: CURB_Y }], (at - ma) / ((mb - ma) * 0.6)), mode: 'walk', s: 1 };
+    if (at < ARRIVE) return ride(bus.morning.x(at));
+    if (at < ARRIVE + 0.014) return { ...along([{ x: s.cx, y: CURB_Y }, { x: b.x, y: WALK_Y }, b], (at - ARRIVE) / 0.014), mode: 'walk', s: 1 };
+    if (at < BELL) return { ...b, mode: 'school', s: 1 };
+    if (at < onTime(sa, sb, 0.6)) return { ...along([b, { x: b.x, y: WALK_Y }, { x: s.cx, y: CURB_Y }], (at - BELL) / ((sb - sa) * 0.6)), mode: 'walk', s: 1 };
+    if (at < aa) return ride(bus.afternoon.x(at));
+    if (at < onTime(aa, ab, 0.85)) return { ...along([{ x: home.cx, y: CURB_Y }, { x: a.x, y: WALK_Y }, a], (at - aa) / ((ab - aa) * 0.85)), mode: 'walk', s: 1 };
+    return { ...a, mode: 'home', s: 1 };
+  }
+
+  // ---------------------------------------------------------------------------------------------- drawing
+  const svg = $('street');
+  const layers = {};
+  for (const name of ['back', 'ground', 'places', 'buses', 'people']) layers[name] = mk('g', { id: `layer-${name}` }, svg);
+  const defs = mk('defs', {}, svg);
+  const clip = mk('clipPath', { id: 'face' }, defs); mk('circle', { r: 16 }, clip);
+  const clear = (g) => { while (g.firstChild) g.removeChild(g.firstChild); };
+  const trim = (t, n) => (t.length > n ? `${t.slice(0, n - 1)}…` : t);
+
+  function drawStatic() {
+    for (const n of ['back', 'ground', 'places', 'buses']) clear(layers[n]);
+    svg.setAttribute('viewBox', `0 0 ${L.W} ${H}`);
+    const sky = mk('rect', { id: 'sky', x: 0, y: 0, width: L.W, height: 300, fill: '#8ecbff' }, layers.back);
+    mk('circle', { id: 'sun', r: 22, fill: '#ffe27a' }, layers.back);
+    const ranges = [['#9fb3c8', 80, 150], ['#7f97b0', 110, 120]];
+    ranges.forEach(([colour, step, height], r) => {
+      const pts = [`0,250`];
+      for (let x = -40, k = r * 3; x < L.W + step; x += step, k++) { const peak = height * (0.55 + 0.45 * Math.abs(Math.sin(k * 1.7))); pts.push(`${x + step / 2},${250 - peak}`, `${x + step},250`); }
+      mk('polygon', { points: pts.join(' '), fill: colour }, layers.back);
+      for (let x = -40, k = r * 3; x < L.W + step; x += step, k++) { const peak = height * (0.55 + 0.45 * Math.abs(Math.sin(k * 1.7))); mk('polygon', { points: `${x + step / 2},${250 - peak} ${x + step / 2 - 16},${250 - peak + 26} ${x + step / 2 + 16},${250 - peak + 26}`, fill: '#fff' }, layers.back); }
+    });
+    // ground: lawns, sidewalk, road, the far side
+    mk('rect', { x: 0, y: 250, width: L.W, height: 36, fill: '#f4f8fb' }, layers.ground);
+    mk('rect', { x: 0, y: 286, width: L.W, height: 14, fill: '#dfe7ef' }, layers.ground);
+    mk('rect', { x: 0, y: 300, width: L.W, height: 52, fill: '#4a5562' }, layers.ground);
+    mk('line', { x1: 0, x2: L.W, y1: 326, y2: 326, stroke: '#f4d35e', 'stroke-width': 3, 'stroke-dasharray': '26 18' }, layers.ground);
+    mk('rect', { x: 0, y: 352, width: L.W, height: 12, fill: '#dfe7ef' }, layers.ground);
+    mk('rect', { x: 0, y: 364, width: L.W, height: H - 364, fill: '#f8fbfd' }, layers.ground);
+    for (let x = 60; x < L.W; x += 170) {
+      const g = mk('g', { transform: `translate(${x + ((x / 170) % 2) * 40} ${400 + ((x / 170) % 3) * 12})` }, layers.ground);
+      mk('rect', { x: -4, y: 20, width: 8, height: 16, fill: '#6b4a2b' }, g);
+      for (const [dy, w] of [[8, 30], [-6, 24], [-18, 17]]) mk('polygon', { points: `0,${dy - 18} ${-w / 2},${dy + 8} ${w / 2},${dy + 8}`, fill: '#2f6b4f' }, g);
+      mk('polygon', { points: '0,-36 -7,-24 7,-24', fill: '#fff' }, g);
+    }
+    for (const h of L.houses) {
+      const g = mk('g', { class: 'house', 'data-house': h.i }, layers.places);
+      mk('rect', { x: h.x + 6, y: 252 - 74, width: h.w - 12, height: 74, fill: PALETTE[h.i % PALETTE.length], stroke: '#1c2a3a', 'stroke-width': 2 }, g);
+      mk('polygon', { points: `${h.x - 6},180 ${h.cx},136 ${h.x + h.w + 6},180`, fill: '#8a4b3a', stroke: '#1c2a3a', 'stroke-width': 2 }, g);
+      mk('polygon', { points: `${h.cx - 30},158 ${h.cx},136 ${h.cx + 30},158`, fill: '#fff' }, g);
+      mk('rect', { x: h.cx - 9, y: DOOR_Y - 30, width: 18, height: 30, fill: '#7a4a2b', stroke: '#1c2a3a', 'stroke-width': 1.5 }, g);
+      h.windows = [h.x + 18, h.x + h.w - 40].map((wx) => mk('rect', { class: 'window', x: wx, y: 196, width: 22, height: 18 }, g));
+      const sign = mk('text', { class: 'sign', x: h.cx, y: 128 }, g); sign.textContent = trim(h.label, 24);
+    }
+    for (const s of L.schools) {
+      const g = mk('g', { class: 'school', 'data-school': s.id }, layers.places);
+      mk('rect', { x: s.x, y: 168, width: s.w, height: 84, fill: '#b4573d', stroke: '#1c2a3a', 'stroke-width': 2 }, g);
+      mk('rect', { x: s.x - 6, y: 160, width: s.w + 12, height: 12, fill: '#6b3a2b', stroke: '#1c2a3a', 'stroke-width': 2 }, g);
+      mk('rect', { x: s.cx - 12, y: DOOR_Y - 36, width: 24, height: 36, fill: '#7a4a2b', stroke: '#1c2a3a', 'stroke-width': 1.5 }, g);
+      for (let wx = s.x + 16; wx < s.x + s.w - 30; wx += 44) if (Math.abs(wx + 11 - s.cx) > 26) mk('rect', { class: 'window', x: wx, y: 184, width: 22, height: 22 }, g);
+      mk('line', { x1: s.cx, x2: s.cx, y1: 160, y2: 120, stroke: '#1c2a3a', 'stroke-width': 2 }, g);
+      mk('polygon', { points: `${s.cx},120 ${s.cx + 30},129 ${s.cx},138`, fill: s.big ? '#d83a2e' : '#4b32c3' }, g);
+      const sign = mk('text', { class: 'sign', x: s.cx, y: 154 }, g); sign.textContent = trim(`${s.label}${s.big ? ' · BIG' : ''}`, 34);
+    }
+    buses = [...L.buses.values()].map((b) => {
+      const g = mk('g', { class: 'bus', 'data-bus': b.school.id }, layers.buses);
+      mk('rect', { x: -42, y: -22, width: 84, height: 30, rx: 7, fill: '#f6c21a', stroke: '#1c2a3a', 'stroke-width': 2 }, g);
+      for (let i = 0; i < 6; i++) mk('rect', { x: -36 + i * 12, y: -18, width: 9, height: 12, fill: '#cfe8ff', stroke: '#1c2a3a', 'stroke-width': 1 }, g);
+      for (const wx of [-26, 26]) mk('circle', { cx: wx, cy: 9, r: 6, fill: '#1c2a3a' }, g);
+      g.setAttribute('transform', `translate(${b.school.cx} ${LANE_Y})`);
+      return { g, bus: b };
+    });
+  }
+
+  function syncPeople() {
+    for (const [id, p] of people) if (!plan.people.some((q) => q.id === id)) { p.g.remove(); people.delete(id); }
+    for (const q of plan.people) {
+      let p = people.get(q.id);
+      if (!p) {
+        const g = mk('g', { class: 'person', 'data-person': q.id }, layers.people);
+        const body = mk('g', { class: 'body' }, g);
+        mk('circle', { class: 'ring', r: 17 }, body);
+        const initial = mk('text', { class: 'initial', y: 5 }, body); initial.textContent = String(q.label).slice(0, 1);
+        if (q.image) { const img = mk('image', { href: q.image, x: -16, y: -16, width: 32, height: 32, preserveAspectRatio: 'xMidYMin slice', 'clip-path': 'url(#face)' }, body); img.setAttribute('referrerpolicy', 'no-referrer'); }
+        const name = mk('text', { class: 'name', y: 31 }, g); name.textContent = q.label;
+        mk('title', {}, g);
+        g.addEventListener('pointerenter', () => highlight(q.id, true));
+        g.addEventListener('pointerleave', () => highlight(q.id, false));
+        p = { g, cur: null };
+        people.set(q.id, p);
+      }
+      p.g.querySelector('title').textContent = `${q.label}: ${(plan.why[q.id] || []).join('; ')}`;
+    }
+  }
+  function highlight(id, on) {
+    people.get(id)?.g.classList.toggle('lit', on);
+    for (const li of document.querySelectorAll(`[data-lives~="${CSS.escape(id)}"]`)) li.classList.toggle('lit', on);
+  }
+
+  function notes() {
+    const name = (id) => plan.people.find((p) => p.id === id).label;
+    $('lives').innerHTML = plan.households.map((h) => `<li data-lives="${esc(h.members.join(' '))}"><b>${esc(h.label)}</b><small>${h.members.map((m) => `${esc(name(m))}: ${esc((plan.why[m] || [''])[0])}`).join(' · ')}</small></li>`).join('')
+      || '<li>Nobody lives on this street yet.</li>';
+    $('schools').innerHTML = plan.schools.map((s) => `<li data-lives="${esc(s.students.join(' '))}"><b>${esc(s.label)}</b><span class="tag ${s.big ? '' : 'walk'}">${s.big ? 'bus' : 'on foot'}</span>
+      <small>${!s.students.length ? 'Nobody goes here yet.' : s.big ? `A big school${s.moreThan != null ? ` (more than ${esc(s.moreThan)} students)` : ''}: a bus takes ${s.students.map((m) => esc(name(m))).join(', ')} there and back.` : `${s.students.map((m) => esc(name(m))).join(', ')} walk${s.students.length === 1 ? 's' : ''} there and back.`}</small></li>`).join('')
+      || '<li>There is no school in town yet: a place becomes one when somebody attends it, once the rule that concludes it is on.</li>';
+    $('schools').innerHTML += plan.unknown.map((p) => `<li><b>${esc(p.label)}</b><small>Somebody attends it, but nothing says it is a school yet, so nobody walks there.</small></li>`).join('');
+  }
+
+  function frame(now) {
+    const dt = Math.min(0.1, (now - last) / 1000 || 0);
+    last = now;
+    if (playing && plan) { u += (dt * speed) / 60; if (u >= 1) { u -= 1; day++; } }
+    if (plan && L) render(dt);
+    requestAnimationFrame(frame);
+  }
+  function render(dt) {
+    const hour = hourOf(u), night = hour % 24 >= 18.8 || hour % 24 < 5.6;
+    svg.classList.toggle('night', night);
+    $('sky')?.setAttribute('fill', skyOf(hour));
+    const sun = $('sun');
+    if (sun) {
+      const h = hour % 24, daytime = h >= 6 && h <= 18.5, f = daytime ? (h - 6) / 12.5 : ((h < 6 ? h + 24 : h) - 18.5) / 11.5;
+      sun.setAttribute('fill', daytime ? '#ffe27a' : '#f4f1d0');
+      sun.setAttribute('cx', 40 + f * (L.W - 80)); sun.setAttribute('cy', 150 - Math.sin(Math.PI * clamp01(f)) * 100);
+    }
+    $('when').textContent = `Day ${day} · ${String(Math.floor(hour % 24)).padStart(2, '0')}:${String(Math.floor((hour % 1) * 60)).padStart(2, '0')} · ${phaseOf(u)}`;
+    if (document.activeElement !== $('clock')) $('clock').value = u;
+    const alpha = 1 - Math.exp(-dt * 14), home = new Set();
+    for (const [id, p] of people) {
+      const t = where(id, u);
+      if (t.mode === 'home') home.add(L.home.get(id).i);
+      if (!p.cur) p.cur = { x: t.x, y: t.y };
+      p.cur.x += (t.x - p.cur.x) * alpha; p.cur.y += (t.y - p.cur.y) * alpha;
+      const bob = t.mode === 'walk' ? Math.sin(performance.now() / 70 + id.length) * 2 : 0;
+      p.g.setAttribute('transform', `translate(${p.cur.x.toFixed(1)} ${(p.cur.y + bob).toFixed(1)}) scale(${t.s})`);
+      p.g.querySelector('.name').style.display = t.mode === 'ride' ? 'none' : '';
+      p.g.dataset.mode = t.mode;
+    }
+    for (const h of L.houses) for (const w of h.windows) w.classList.toggle('occupied', home.has(h.i));
+    for (const { g, bus } of buses) {
+      const x = u < GO ? bus.school.cx : u < ARRIVE ? bus.morning.x(u) : u < BELL ? bus.school.cx : u < HOME_BY ? bus.afternoon.x(u) : bus.school.cx;
+      g.setAttribute('transform', `translate(${x.toFixed(1)} ${LANE_Y})`);
+    }
+  }
+
+  // ---------------------------------------------------------------------------------------------- the town
+  let seen = '';
+  async function refresh() {
+    const res = await fetch('/api/sdlaf', { headers: engine() ? { 'X-ERB-Backend': engine() } : {} });
+    const view = await res.json();
+    if (!res.ok) throw new Error(view.error || `/api/sdlaf answered ${res.status}`);
+    const next = window.StreetPlan.plan(view), key = JSON.stringify(next);
+    if (key === seen) return;
+    seen = key; plan = next;
+    $('hint').textContent = plan.unknown.length ? `${plan.unknown.map((p) => p.label).join(' and ')} ${plan.unknown.length === 1 ? 'is' : 'are'} attended, but nothing says ${plan.unknown.length === 1 ? 'it is a school' : 'they are schools'} yet: a rule concludes that (the Domain and range rule). Until then nobody walks there.` : '';
+    layout(); drawStatic(); syncPeople(); notes();
+    say('');
+  }
+  const guard = () => refresh().catch((e) => { console.error(e); say(e.message); });
+  $('play').addEventListener('click', () => { playing = !playing; $('play').textContent = playing ? 'Pause' : 'Play'; $('play').setAttribute('aria-pressed', String(playing)); });
+  $('speed').addEventListener('change', (e) => { speed = Number(e.target.value); });
+  $('clock').addEventListener('input', (e) => { u = Number(e.target.value); });
+  window.addEventListener('message', (e) => { if (e.origin === location.origin && e.data?.type === 'erb-look') guard(); });
+  setInterval(guard, 2500);
+  // For the tests: the day set by hand, and where somebody is right now (not where they are being drawn on the way).
+  window.street = {
+    setTime(at) { u = at; playing = false; $('play').textContent = 'Play'; for (const p of people.values()) p.cur = null; },
+    where: (id, at = u) => where(id, at),
+    plan: () => plan,
+    layout: () => L,
+  };
+  guard().then(() => requestAnimationFrame(frame));
+})();

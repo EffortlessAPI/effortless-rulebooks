@@ -1,0 +1,94 @@
+// South Park Street, the Bespoke App (talismans-southpark-sdlaf/street/, served at /sdlaf-model/street/): who lives with
+// whom and who goes to which school on foot or by bus is worked out in the page from the town model's rows. Held here:
+// the rules of the street on rows made for the purpose (plan.js, in Node), and the day in a real browser on the real
+// model: who is where at which time, who walks and who rides, and the street rearranging itself when the town changes.
+//
+// Run: node --test testing/app/street.test.mjs   (needs the town model built: its generated TypeScript)
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { createRequire } from 'node:module';
+import path from 'node:path';
+import { PROJECT, startApp } from '../her-app/lib.mjs';
+import { openPage } from './browser.mjs';
+
+const { plan } = createRequire(import.meta.url)(path.join(PROJECT, 'talismans-southpark-sdlaf/street/plan.js'));
+const SPE = 'SouthParkElementary';
+
+// A town as the model answers it, with only the columns the street reads.
+function town({ people, schools = [], parents = [], spouses = [], attends = [], big = [] }) {
+  const ind = [...people, ...schools].map((id, i) => ({ IndividualId: id, Label: id, SortOrder: i, IsSchool: schools.includes(id) ? true : null, IsBigSchool: big.includes(id) ? true : null, BigSchoolMoreThan: 3 }));
+  return { tables: { Individuals: { rows: ind },
+    Parenthoods: { rows: parents.map(([parent, child]) => ({ Parent: parent, Child: child, ParentOfHolds: true })) },
+    Marriages: { rows: spouses.map(([a, b]) => ({ PartnerA: a, PartnerB: b })) },
+    Enrollments: { rows: attends.map(([student, school]) => ({ Student: student, School: school })) } } };
+}
+const homes = (p) => p.households.map((h) => [...h.members].sort().join('+')).sort();
+
+test('the rules of the street: spouses live together with the children who go to school; everybody else has a house of their own', () => {
+  const p = plan(town({ people: ['Marvin', 'Randy', 'Sharon', 'Stan', 'Shelly', 'Kyle'], schools: ['School'],
+    parents: [['Marvin', 'Randy'], ['Randy', 'Stan'], ['Randy', 'Shelly']], spouses: [['Randy', 'Sharon']], attends: [['Stan', 'School']] }));
+  assert.deepEqual(homes(p), ['Kyle', 'Marvin', 'Randy+Sharon+Stan', 'Shelly'], 'Stan goes to school so he lives at home; Shelly does not, so she has a house; the grandparent and the child with no parent live alone');
+  assert.match(p.why.Marvin[0], /grandparent/);
+  assert.match(p.why.Kyle[0], /no parent/);
+  assert.match(p.why.Shelly[0], /not in a school/);
+  assert.deepEqual(p.schools.map((s) => [s.id, s.students, s.big]), [['School', ['Stan'], false]]);
+  // A child who goes to school and whose parent is not married joins that parent; spouses of a child who goes to school come along.
+  const q = plan(town({ people: ['A', 'B', 'C', 'D'], schools: ['S'], parents: [['A', 'B']], spouses: [['B', 'C']], attends: [['B', 'S']] }));
+  assert.deepEqual(homes(q), ['A+B+C', 'D']);
+  // A child who attends a place nothing says is a school yet is nobody's schoolchild, and the place is no house.
+  const s = town({ people: ['A', 'B', 'Place'], parents: [['A', 'B']], attends: [['B', 'Place']] });
+  assert.deepEqual(homes(plan(s)), ['A', 'B']);
+  assert.deepEqual(plan(s).unknown.map((x) => x.id), ['Place']);
+  // A parent whose link does not hold (a rule that is off) is not a parent.
+  const t = town({ people: ['A', 'B'], schools: ['S'], parents: [['A', 'B']], attends: [['B', 'S']] });
+  t.tables.Parenthoods.rows[0].ParentOfHolds = null;
+  assert.deepEqual(homes(plan(t)), ['A', 'B']);
+});
+
+test('the day on the street, on the real model: on foot to a small school, by bus to a big one, back home in the afternoon; the street follows the town', async () => {
+  const app = await startApp({ engine: 'typescript', port: 43267 });
+  const page = await openPage('http://127.0.0.1:43267/sdlaf-model/street/');
+  const at = (id, t) => page.run(`street.where(${JSON.stringify(id)}, ${t})`);
+  try {
+    // her seed with every teaching fact in effect and the Domain and range rule on: Stan attends South Park Elementary, so it is a school
+    await app.api('POST', '/api/scenarios/all/run', {});
+    await app.api('POST', '/api/rules/domain/switch', { on: true });
+    await page.until(`window.street && street.plan()?.schools.length === 1`, 'a street with a school');
+    await page.run(`street.setTime(0.05)`);
+    const p = await page.run(`street.plan()`);
+    assert.deepEqual(homes(p), ['Kyle', 'Marvin', 'Randy+Sharon+Stan', 'Shelly'], 'Randy and Sharon are married and Stan, who goes to school, lives with them');
+    assert.equal(p.schools[0].big, false);
+    // One student: he walks. At home at dawn, on the sidewalk on the way, at school during the day, on the sidewalk again, and home.
+    assert.equal((await at('Stan', 0.05)).mode, 'home');
+    const out = await at('Stan', 0.2);
+    assert.equal(out.mode, 'walk');
+    assert.equal(out.y, 292, 'on the sidewalk');
+    const school = await page.run(`street.layout().schools[0].cx`);
+    assert.equal((await at('Stan', 0.4)).mode, 'school');
+    assert.ok(Math.abs((await at('Stan', 0.4)).x - school) < 40, 'at the school');
+    assert.equal((await at('Stan', 0.6)).mode, 'walk');
+    assert.equal((await at('Stan', 0.9)).mode, 'home');
+    // Everybody who does not go to school stays at home all day.
+    for (const who of ['Marvin', 'Sharon', 'Shelly', 'Kyle']) for (const t of [0.05, 0.2, 0.4, 0.6, 0.9]) assert.equal((await at(who, t)).mode, 'home', `${who} is at home at ${t}`);
+
+    // Three more students make it a big school (the model says so: more than 3): a bus takes all of them.
+    for (const who of ['Kyle', 'Shelly', 'Randy']) await app.api('POST', '/api/sdlaf/edit', { edits: [{ op: 'insert', table: 'Enrollments', values: { EnrollmentId: `${who}|attends|${SPE}`, Reasoning: 'south-park', Student: who, School: SPE } }] });
+    await page.until(`street.plan().schools[0]?.big === true`, 'the street follows the town: a big school');
+    await page.run(`street.setTime(0.05)`);
+    assert.deepEqual(homes(await page.run(`street.plan()`)), ['Kyle', 'Marvin+Randy+Sharon+Shelly+Stan'], 'Randy goes to school and has a parent, so he lives at his parent\'s; Shelly goes too, so she is at her parent\'s');
+    const modes = async (t) => Object.fromEntries(await Promise.all(['Stan', 'Kyle', 'Shelly', 'Randy', 'Marvin'].map(async (w) => [w, (await at(w, t)).mode])));
+    assert.deepEqual(await modes(0.05), { Stan: 'home', Kyle: 'home', Shelly: 'home', Randy: 'home', Marvin: 'home' });
+    const morning = await modes(0.25);
+    assert.ok(['Stan', 'Kyle', 'Shelly', 'Randy'].every((w) => morning[w] === 'ride' || morning[w] === 'walk') && ['Stan', 'Kyle', 'Shelly', 'Randy'].some((w) => morning[w] === 'ride'), `the students are on the bus: ${JSON.stringify(morning)}`);
+    assert.equal(morning.Marvin, 'home', 'and the one who does not go to school stays');
+    assert.deepEqual(await modes(0.4), { Stan: 'school', Kyle: 'school', Shelly: 'school', Randy: 'school', Marvin: 'home' });
+    const back = await modes(0.65);
+    assert.ok(['Stan', 'Kyle', 'Shelly', 'Randy'].some((w) => back[w] === 'ride'), `and home again on the bus: ${JSON.stringify(back)}`);
+    assert.deepEqual(await modes(0.9), { Stan: 'home', Kyle: 'home', Shelly: 'home', Randy: 'home', Marvin: 'home' });
+    // The bus is on the road, and nobody who rides is on the sidewalk.
+    const ride = await page.run(`(() => { for (const t of [0.2, 0.25, 0.65]) for (const id of ['Stan', 'Kyle', 'Shelly', 'Randy']) { const w = street.where(id, t); if (w.mode === 'ride') return w; } return null; })()`);
+    assert.ok(ride && ride.y > 300 && ride.y < 352, 'a rider is on the road');
+    // The page says why somebody lives where they do, in the model's own words.
+    assert.match((await page.run(`street.plan().why.Kyle.join(' ')`)), /no parent/);
+  } finally { await page.close(); app.stop(); }
+});

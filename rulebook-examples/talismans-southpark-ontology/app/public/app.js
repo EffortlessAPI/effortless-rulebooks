@@ -180,8 +180,9 @@
         cls += ' has-picture';
         const t = d.picture;
         inner = `<circle class="picture-backdrop" cx="${p[0]}" cy="${p[1]}" r="${d.r}"/>${icon}` +
-          `<g class="node-picture" clip-path="url(#${d.clip})" aria-hidden="true"><svg x="${p[0] - d.r}" y="${p[1] - d.r}" width="${d.r * 2}" height="${d.r * 2}" ` +
-          `viewBox="${esc(t.portrait_crop)}" preserveAspectRatio="xMidYMid meet"><image href="${esc(t.portrait_image)}" x="0" y="0" width="${t.portrait_width}" height="${t.portrait_height}"/></svg></g>` +
+          // One crop for every picture: as wide as the circle, from the top.
+          `<g class="node-picture" clip-path="url(#${d.clip})" aria-hidden="true"><image href="${esc(t.portrait_image)}" x="${p[0] - d.r}" y="${p[1] - d.r}" ` +
+          `width="${d.r * 2}" height="${d.r * 2}" preserveAspectRatio="xMidYMin slice"/></g>` +
           `<circle class="shape" cx="${p[0]}" cy="${p[1]}" r="${d.r}"/>`;
       } else {
         inner = `<circle class="shape" cx="${p[0]}" cy="${p[1]}" r="${d.r}"/>` +
@@ -227,7 +228,7 @@
       '</label>' + (f.is_built_in ? '' : `<button type="button" class="x" data-remove="${esc(f.statement_id)}" aria-label="${esc(T('remove-label'))}">${esc(T('remove'))}</button>`) +
       '</li>').join('');
     const ruleRow = (r) =>
-      `<li><label class="row"><input type="checkbox" data-rule="${esc(r.rule_id)}"${r.is_enabled ? ' checked' : ''}>` +
+      `<li><label class="row" title="${esc(r.explanation)}"><input type="checkbox" data-rule="${esc(r.rule_id)}"${r.is_enabled ? ' checked' : ''}>` +
       `<span><span class="rule-name">${esc(r.label)}</span><span class="rule-desc">${esc(r.explanation)}</span></span></label></li>`;
     $('rules').innerHTML = P.rules.map(ruleRow).join('');
     // The rules this rebuild added, inside her card and marked as ours: her five stay the list above.

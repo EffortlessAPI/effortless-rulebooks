@@ -1,0 +1,38 @@
+:root { color-scheme: light; --ink: #1c2a3a; --quiet: #5b6b7d; --line: #cdd8e3; --panel: #fff; --accent: #4b32c3; font: 15px/1.45 Figtree, system-ui, sans-serif; }
+* { box-sizing: border-box; }
+body { margin: 0; padding: 12px 16px 24px; background: #eef3f8; color: var(--ink); }
+h1 { margin: 0; font-size: 1.35rem; }
+h2 { margin: 0 0 6px; font-size: 0.95rem; }
+.lede { margin: 4px 0 10px; color: var(--quiet); max-width: 70ch; }
+.controls { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center; margin-bottom: 8px; }
+.controls button { font: inherit; font-weight: 600; padding: 5px 14px; border-radius: 9px; border: 1px solid var(--ink); background: var(--panel); cursor: pointer; }
+.controls input[type=range] { flex: 1; min-width: 160px; max-width: 360px; }
+.controls output { font-variant-numeric: tabular-nums; font-weight: 600; min-width: 22ch; }
+#message { min-height: 1.3em; margin: 0; color: #a8201a; }
+.hint { min-height: 0; margin: 0 0 8px; color: var(--quiet); font-size: 0.9rem; }
+.hint:empty { display: none; }
+#street { width: 100%; height: auto; display: block; border-radius: 14px; border: 1px solid var(--line); background: #fff; }
+.notes { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; margin-top: 12px; }
+.notes section { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 10px 14px; }
+.notes ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 6px; }
+.notes li { padding: 4px 6px; border-radius: 8px; }
+.notes li.lit { background: #ece8ff; }
+.notes li small { display: block; color: var(--quiet); }
+.notes b { font-weight: 600; }
+.tag { display: inline-block; padding: 0 7px; border-radius: 999px; font-size: 0.75rem; font-weight: 600; background: #fff3c4; color: #6b4e00; margin-left: 6px; }
+.tag.walk { background: #dff3e6; color: #17603a; }
+.person { cursor: default; }
+.person text { font: 600 10px Figtree, system-ui, sans-serif; fill: #1c2a3a; paint-order: stroke; stroke: #ffffffcc; stroke-width: 3px; text-anchor: middle; }
+.person .ring { fill: #fff; stroke: #1c2a3a; stroke-width: 2; }
+.person.lit .ring { stroke: var(--accent); stroke-width: 4; }
+.person .initial { font: 700 14px Figtree, system-ui, sans-serif; fill: #1c2a3a; stroke: none; text-anchor: middle; }
+.sign { font: 700 11px Figtree, system-ui, sans-serif; fill: #1c2a3a; text-anchor: middle; }
+.window { fill: #cfe8ff; stroke: #1c2a3a; stroke-width: 1.5; }
+.night .window.occupied { fill: #ffd86b; }
+.bus .label { font: 700 9px Figtree, system-ui, sans-serif; fill: #1c2a3a; text-anchor: middle; }
+@media (prefers-color-scheme: dark) {
+  :root { color-scheme: dark; --ink: #e8eef6; --quiet: #9fb0c3; --line: #33465a; --panel: #162231; }
+  body { background: #0e1722; }
+  .tag { background: #4d3d00; color: #ffe08a; } .tag.walk { background: #17402a; color: #9be3b4; }
+  .notes li.lit { background: #2a2a55; }
+}

@@ -3,6 +3,7 @@
 // chosen engine computes them. Save keeps the rows as the next version, in the app's database.
 (function () {
   const $ = (id) => document.getElementById(id);
+  const RA = window.RulebookAdmin;
   const { esc, nameKinds, isMeta } = window.RulebookAdmin;   // shared with the other pages (isMeta: the rulebook's bookkeeping tables)
   const MAX_ROWS = 200, MAX_OPTIONS = 80;
   let texts = {}, live = {}, tables = [], current = null, rows = [], explainerReady = false;
@@ -91,6 +92,7 @@
   };
   async function loadTable(name) {
     current = name;
+    RA.remember('admin:@table', name);
     const computed = $('show-computed').checked || hasStatus(tables.find((t) => t.name === name)) ? '1' : '0';
     const r = await api('GET', `/api/admin/tables/${encodeURIComponent(name)}?computed=${computed}`);
     rows = r.rows;
@@ -125,15 +127,17 @@
     const matching = needle ? own.filter((row) => fields.some((f) => String(row[f.name] ?? '').toLowerCase().includes(needle))) : own;
     const shown = matching.slice(0, MAX_ROWS);
     $('row-count').textContent = T('admin-rows', { shown: shown.length, total: rows.length });
-    const head = '<thead><tr><th></th>' + fields.map((f) =>
-      `<th class="${f.stored ? '' : 'computed'}" title="${esc(f.description)}${f.formula ? `\n${esc(f.formula)}` : ''}">${esc(f.name)}<small>${esc(f.stored ? f.datatype : f.type)}</small></th>`).join('') + '</tr></thead>';
+    const head = '<thead><tr>' + RA.rowOf('<th class="row-end"></th>', fields.map((f, i) =>
+      `<th class="${f.stored ? '' : 'computed'}${RA.pin(i)}" title="${esc(f.description)}${f.formula ? `\n${esc(f.formula)}` : ''}">${esc(f.name)}<small>${esc(f.stored ? f.datatype : f.type)}</small></th>`).join('')) + '</tr></thead>';
     const body = shown.map((row) => {
       const key = String(row[table.key]);
-      return `<tr><td><button type="button" class="x" data-delete="${esc(key)}">${esc(T('admin-delete-row'))}</button></td>` + fields.map((f) =>
-        f.stored ? `<td>${editor(table, f, row, key)}</td>`
-                 : `<td class="computed"><span data-er-dag="${esc(table.name)}.${esc(f.name)}" data-er-row="${esc(key)}">${esc(row[f.name])}</span></td>`).join('') + '</tr>';
+      return '<tr>' + RA.rowOf(RA.binCell(key, T('admin-delete-row')), fields.map((f, i) =>
+        f.stored ? `<td class="${RA.pin(i).trim()}">${editor(table, f, row, key)}</td>`
+                 : `<td class="computed${RA.pin(i)}"><span data-er-dag="${esc(table.name)}.${esc(f.name)}" data-er-row="${esc(key)}">${esc(row[f.name])}</span></td>`).join('')) + '</tr>';
     }).join('');
     $('grid').innerHTML = head + '<tbody>' + body + '</tbody>';
+    $('grid').closest('.scroll').dataset.scrollKey = `admin:${table.name}`;
+    RA.restoreScroll();
     if (showComputed && window.EffortlessExplainer) {
       if (!explainerReady) { window.EffortlessExplainer.init({ mode: 'modal', corner: 'bottom-right' }); explainerReady = true; }
       else window.EffortlessExplainer.enhanceCells(document);
@@ -141,6 +145,18 @@
     }
   }
   const tableNow = () => tables.find((t) => t.name === current);
+  // Inside a stop: whoever the town's graph picked filters this table to them, by the first of its pick lists that
+  // offers them (a fact's subject; for a class, its object); a click on the graph's canvas takes the filter off. A
+  // table with no such pick list is searched for them instead, as any page is.
+  let pickedBy = null;
+  window.erbReveal = ({ id, label }) => {
+    const list = (field) => $('facets').querySelector(`select[data-facet="${CSS.escape(field)}"]`);
+    if (pickedBy) { facets[pickedBy] = ''; if (list(pickedBy)) list(pickedBy).value = ''; pickedBy = null; }
+    const offers = id ? [...$('facets').querySelectorAll('select[data-facet]')].find((s) => [...s.options].some((o) => o.value === String(id))) : null;
+    if (offers) { pickedBy = offers.dataset.facet; offers.value = String(id); facets[pickedBy] = String(id); }
+    renderGrid(tableNow());
+    RA.reveal(offers ? {} : { id, label });
+  };
 
   async function afterWrite(result) {
     if (result && result.candidates && (result.candidates.added || result.candidates.removed)) say(T('admin-candidates', result.candidates));
@@ -170,10 +186,24 @@
     if ($('new-row')) return;
     const cells = table.fields.filter((f) => f.stored || $('show-computed').checked).map((f) => {
       if (!f.stored) return '<td class="computed"></td>';
-      if (f.name === table.key) return `<td><input type="text" data-new="${esc(f.name)}" placeholder="${esc(f.name)}"></td>`;
+      // A key made from other fields (the server says which: keyFrom) is shown as it will be, not typed.
+      if (f.name === table.key) return `<td><input type="text" data-new="${esc(f.name)}" placeholder="${esc(f.name)}"${table.keyFrom ? ' readonly tabindex="-1"' : ''}></td>`;
       return `<td>${editor(table, f, {}, '').replace(/data-field=/g, 'data-new=')}</td>`;
     }).join('');
-    $('grid').querySelector('tbody').insertAdjacentHTML('afterbegin', `<tr id="new-row"><td><button type="button" class="primary" id="new-row-add">${esc(T('admin-add-row'))}</button></td>${cells}</tr>`);
+    $('grid').querySelector('tbody').insertAdjacentHTML('afterbegin', `<tr id="new-row">${RA.rowOf(`<td class="row-end"><button type="button" class="primary" id="new-row-add">${esc(T('admin-add-row'))}</button></td>`, cells)}</tr>`);
+    // How a new row of this table starts (the server says: newRow), then a link with one thing to choose is chosen
+    // (the one graph there is).
+    for (const [name, value] of Object.entries(table.newRow || {})) {
+      const input = $('new-row').querySelector(`[data-new="${CSS.escape(name)}"]`);
+      if (input && input.type === 'checkbox') input.checked = value === true; else if (input) input.value = value;
+    }
+    for (const select of $('new-row').querySelectorAll('select[data-new]')) if (select.options.length === 2) select.selectedIndex = 1;
+    if (table.keyFrom) {
+      const part = (names) => names.map((n) => $('new-row').querySelector(`[data-new="${CSS.escape(n)}"]`)?.value).find((v) => v);
+      const key = () => { const said = table.keyFrom.parts.map(part); $('new-row').querySelector(`[data-new="${CSS.escape(table.key)}"]`).value = said.every(Boolean) ? said.join(table.keyFrom.separator) : ''; };
+      $('new-row').addEventListener('input', key);
+      $('new-row').addEventListener('change', key);
+    }
     $('new-row-add').addEventListener('click', () => {
       const values = {};
       for (const input of $('new-row').querySelectorAll('[data-new]')) values[input.dataset.new] = input.type === 'checkbox' ? input.checked : input.value;
@@ -192,6 +222,7 @@
   (async () => {
     await H.ready;
     await loadTables();
-    await loadTable(tables.find((t) => t.name === 'Statements') ? 'Statements' : tables[0].name);
+    const kept = RA.recall('admin:@table');
+    await loadTable(tables.find((t) => t.name === kept) ? kept : tables.find((t) => t.name === 'Statements') ? 'Statements' : tables[0].name);
   })().catch((e) => { console.error(e); say(e.message, true); });
 })();

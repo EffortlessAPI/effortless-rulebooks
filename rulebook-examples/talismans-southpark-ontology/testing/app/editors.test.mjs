@@ -22,6 +22,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
+import { execFileSync } from 'node:child_process';
 import path from 'node:path';
 import { PROJECT, startApp, committed, committedHub, tempDir } from '../her-app/lib.mjs';
 
@@ -133,7 +134,7 @@ exec node -e "require('http').createServer((q, s) => s.end('the rulebook editor'
 // is no answer: the editor is the point of the demo).
 test('on a machine with no docker, a rulebook editor runs here, under /editor/<form>/ of the app', async () => {
   const dir = tempDir('southpark-no-docker-');
-  const ports = { '--editor': 43271, '--concept-editor': 43272, '--sdlaf-editor': 43273 };
+  const ports = { '--editor': 43255, '--concept-editor': 43256, '--sdlaf-editor': 43257 };
   // The stand-in for ./start.sh: it notes how it was called and the path it was told, and serves
   // that path on the form's UI port as an editor does: its boot status, and anything else echoed.
   const launcher = path.join(dir, 'start.sh');
@@ -162,10 +163,10 @@ require("http").createServer((q, s) => {
   const notRunnable = path.join(dir, 'not-runnable');
   fs.mkdirSync(notRunnable);
   fs.writeFileSync(path.join(notRunnable, 'docker'), 'not a program', { mode: 0o644 });
-  const app = await startApp({ engine: 'typescript', port: 43270, env: {
+  const app = await startApp({ engine: 'typescript', port: 43259, env: {
     RULEBOOK_PATH: copyOfHub(), START_SCRIPT: launcher, EDITOR_START_LIMIT_MS: '5000', PATH: [bin, lookalikes, notRunnable, '/bin'].join(path.delimiter),
     RULEBOOK_EDITOR_UI_PORT: String(ports['--editor']), CONCEPT_EDITOR_UI_PORT: String(ports['--concept-editor']), SDLAF_EDITOR_UI_PORT: String(ports['--sdlaf-editor']) } });
-  const APP = 'http://127.0.0.1:43270';
+  const APP = 'http://127.0.0.1:43259';
   const until = async (form, state) => {
     for (let i = 0; i < 40; i++) {
       const editor = await app.api('GET', `/api/editor?form=${form}`);
@@ -259,7 +260,7 @@ test('a concept rulebook saved from its editor is taken in as the next version, 
 
     // 4. Saved here meanwhile, the rows have moved on: the file was saved from an earlier version,
     //    and laying it over this one would undo the save. It is the reader's to load.
-    const saved = await api('POST', '/api/admin/save');
+    const saved = await api('POST', '/api/admin/save', { name: 'A test' });
     assert.equal(saved.version, 3);
     state = await api('GET', '/api/admin/changes');
     assert.deepEqual([state.version, state.changes.total, state.file.changedOnDisk], [3, 0, true]);
@@ -302,7 +303,7 @@ test('a concept rulebook saved from its editor is taken in as the next version, 
     assert.deepEqual([state.version, state.changes.total, state.file.changedOnDisk], [1, 0, true]);
     assert.match(state.file.why, /already said something other than the rulebook when this app started/);
     await app.api('POST', '/api/rules/symmetric/switch', { on: true });
-    await app.api('POST', '/api/admin/save');
+    await app.api('POST', '/api/admin/save', { name: 'A test' });
     assert.equal(fs.readFileSync(conceptFile, 'utf8'), edited, 'and Save does not overwrite it');
     //    One that agrees with the rulebook is the app's own: nothing waits.
     await app.api('POST', '/api/versions/1/switch');
@@ -360,7 +361,7 @@ test('a rulebook saved from its editor is taken in as version 1, and no file is 
 
     // 3. Taken in while the rows are a later version: the file is version 1 again, and the versions kept stay.
     await api('POST', '/api/rules/inverse/switch', { on: true });
-    assert.equal((await api('POST', '/api/admin/save')).version, 2);
+    assert.equal((await api('POST', '/api/admin/save', { name: 'A test' })).version, 2);
     document = read(hub);
     document.Things.data.find((t) => t.ThingId === 'Marvin').Label = 'Marvin';
     document.__meta__.data.find((r) => r.MetaKey === 'rulebook-version').StringValue = '40';   // whatever number it carries
@@ -437,10 +438,11 @@ test('the first look at the concept rulebook file does not need the default engi
     assert.equal((await fetch(`http://127.0.0.1:${port}/api/rows`)).status, 200);          // as a page starts: no engine named
     const state = await app.api('GET', '/api/admin/changes');
     assert.deepEqual([state.file.exists, state.file.changedOnDisk, state.file.why, state.news], [true, false, null, null]);
-    // Without the database there is nowhere to keep a version: Save says so, and writes no file.
+    // Without the database there is nowhere to keep a version or the record of an edit: a change says so, is not
+    // made, and no file is written.
     const before = fs.readFileSync(conceptFileOf(hub), 'utf8');
-    await app.api('POST', '/api/rules/inverse/switch', { on: true });
-    await assert.rejects(app.api('POST', '/api/admin/save'), /kept in this app's database, and .*erb_no_such_database cannot be reached/);
+    await assert.rejects(app.api('POST', '/api/rules/inverse/switch', { on: true }), /kept in this app's database, and .*erb_no_such_database cannot be reached/);
+    assert.equal((await app.api('GET', '/api/admin/changes')).unsavedTotal, 0, 'the change was undone with the write that failed');
     assert.equal(fs.readFileSync(conceptFileOf(hub), 'utf8'), before);
   } finally {
     app.stop();
@@ -463,7 +465,7 @@ test('where the mapping cannot run, a concept file that differs is no notice and
       assert.deepEqual([state.file.exists, state.file.changedOnDisk, state.file.why, state.news], [true, false, null, null]);
     }
     await app.api('POST', '/api/rules/inverse/switch', { on: true });
-    const saved = await app.api('POST', '/api/admin/save');
+    const saved = await app.api('POST', '/api/admin/save', { name: 'A test' });
     assert.equal(fs.readFileSync(conceptFileOf(hub), 'utf8'), before, 'the file is left alone');
     assert.equal(saved.message.includes('concept'), false, 'and Save does not mention it');
   } finally {
@@ -579,4 +581,32 @@ test('the model rulebook saved from its editor is taken in as the next version, 
   } finally {
     app.stop();
   }
+});
+
+// The model's rulebook editor follows along: its database holds the town's rows as they are now, after every change
+// on any tab, and again after the editor was rebuilt from the file (which loads the file's rows). A stand-in database
+// is made the way the editor's is (the model's own reset script), never the real editor's.
+test('the model\'s rulebook editor follows the town: a change on any tab is in its database, and a rebuild of the editor is put right again', async () => {
+  const name = 'erb_talismans_southpark_sdlaf_editor_test';
+  const url = `postgresql://postgres@localhost:5432/${name}`;
+  const psql = (...args) => execFileSync('psql', ['-X', '-q', '-At', '-d', 'postgres', ...args], { encoding: 'utf8' });
+  const load = () => { psql('-c', `drop database if exists ${name} with (force)`); psql('-c', `create database ${name}`); execFileSync('bash', [path.join(PROJECT, 'talismans-southpark-sdlaf/postgres-bootstrap/reset-rulebook-db.sh'), url], { cwd: path.join(PROJECT, 'talismans-southpark-sdlaf'), stdio: 'ignore' }); };
+  const inEditor = (sql) => execFileSync('psql', ['-X', '-q', '-At', url, '-c', sql], { encoding: 'utf8' }).trim();
+  const copy = copyOfHub();
+  load();
+  const app = await startApp({ port: 43296, engine: 'typescript', env: { RULEBOOK_PATH: copy, SDLAF_EDITOR_DATABASE_URL: url } });
+  try {
+    assert.equal(inEditor("select count(*) from marriages where partner_a = 'Stan' and partner_b = 'Randy'"), '0');
+    // A change on tab 4 (the town's own rows) and one on tab 1 (her facts): both are in the editor's database.
+    await app.api('POST', '/api/sdlaf/edit', { edits: [{ op: 'insert', table: 'Marriages', values: { MarriageId: 'new-pair', Reasoning: 'south-park', PartnerA: 'Stan', PartnerB: 'Randy' } }] });
+    for (let i = 0; i < 40 && inEditor("select count(*) from marriages where partner_a = 'Stan' and partner_b = 'Randy'") === '0'; i++) await sleep(250);
+    assert.equal(inEditor("select count(*) from marriages where partner_a = 'Stan' and partner_b = 'Randy'"), '1', 'the change on the town\'s tab is in the editor');
+    // The editor rebuilt from the file loads the file's rows; the next look puts the town's back.
+    load();
+    assert.equal(inEditor("select count(*) from marriages where partner_a = 'Stan' and partner_b = 'Randy'"), '0');
+    await app.api('GET', '/api/admin/changes');
+    for (let i = 0; i < 40 && inEditor("select count(*) from marriages where partner_a = 'Stan' and partner_b = 'Randy'") === '0'; i++) await sleep(250);
+    assert.equal(inEditor("select count(*) from marriages where partner_a = 'Stan' and partner_b = 'Randy'"), '1', 'after the editor was rebuilt, the next look puts the town back');
+    assert.equal((await app.api('GET', '/api/admin/changes')).editor.state, 'level');
+  } finally { app.stop(); }
 });

@@ -186,9 +186,6 @@ const thingsFieldTypes = {
     portrait_name: "*string",
     portrait_page: "*string",
     portrait_image: "*string",
-    portrait_crop: "*string",
-    portrait_width: "*int",
-    portrait_height: "*int",
     name: "*string",
     node_key: "*string",
     count_of_children: "*int",
@@ -242,9 +239,6 @@ const portraitsFieldTypes = {
     display_name: "string",
     page: "string",
     image: "string",
-    crop: "string",
-    width: "int",
-    height: "int",
     sort_order: "int",
     name: "*string",
 };
@@ -1113,6 +1107,34 @@ export function computeRulebookTools(tc) {
 export function loadRulebookToolsRows(file) {
     return loadRows(file, { fields: rulebookToolsFieldTypes });
 }
+const stopsFieldTypes = {
+    stop_id: "string",
+    number: "int",
+    label: "string",
+    chip_label: "string",
+    shows: "string",
+    adds: "string",
+    editor_path: "string",
+    form: "string",
+    file_kind: "*string",
+    name: "*string",
+};
+/** Computes the Name calculated field.
+ *  Order 1. The stop's name.
+ *  Formula: ={{Label}} */
+export function calcStopsName(tc) {
+    return toStringPtr(vStrPlain(tc.label));
+}
+/** Computes every calculated field of the row in dependency order. */
+export function computeStops(tc) {
+    // Level 1
+    calcGuard(tc, stopsFieldTypes, "name", () => { tc.name = calcStopsName(tc); });
+    return tc;
+}
+/** Reads Stops rows from a JSON array file. */
+export function loadStopsRows(file) {
+    return loadRows(file, { fields: stopsFieldTypes });
+}
 const rulebookVersionsFieldTypes = {
     rulebook_version_id: "string",
     number: "*int",
@@ -1139,6 +1161,36 @@ export function computeRulebookVersions(tc) {
 /** Reads RulebookVersions rows from a JSON array file. */
 export function loadRulebookVersionsRows(file) {
     return loadRows(file, { fields: rulebookVersionsFieldTypes });
+}
+const rulebookEditsFieldTypes = {
+    rulebook_edit_id: "string",
+    baseline: "*string",
+    change_number: "*int",
+    step_in_change: "*int",
+    table_name: "*string",
+    row_key: "*string",
+    before_json: "*string",
+    after_json: "*string",
+    row_index: "*int",
+    is_undone: "*bool",
+    edited_at: "*string",
+    name: "*string",
+};
+/** Computes the Name calculated field.
+ *  Order 1. The row as the list of edits names it.
+ *  Formula: =CONCAT({{TableName}}, " ", {{RowKey}}) */
+export function calcRulebookEditsName(tc) {
+    return toStringPtr(erbConcat(erbText(vStr(tc.table_name)), vS(" "), erbText(vStr(tc.row_key))));
+}
+/** Computes every calculated field of the row in dependency order. */
+export function computeRulebookEdits(tc) {
+    // Level 1
+    calcGuard(tc, rulebookEditsFieldTypes, "name", () => { tc.name = calcRulebookEditsName(tc); });
+    return tc;
+}
+/** Reads RulebookEdits rows from a JSON array file. */
+export function loadRulebookEditsRows(file) {
+    return loadRows(file, { fields: rulebookEditsFieldTypes });
 }
 const eRBTablesFieldTypes = {
     erb_table_id: "string",
@@ -1496,7 +1548,7 @@ export function loadERBDiscountTiersRows(file) {
     return loadRows(file, { fields: eRBDiscountTiersFieldTypes });
 }
 /** Bounds the runner's passes over the dataset. */
-export const calculatedFieldCount = 77;
+export const calculatedFieldCount = 79;
 /** Every table, in rulebook order. */
 export const erbTables = [
     { name: "__meta__", file: "__meta__", rulebookRows: 11, fields: __meta__FieldTypes,
@@ -1555,7 +1607,7 @@ export const erbTables = [
         ],
         aggregations: [] },
     { name: "Things", file: "things", rulebookRows: 10, fields: thingsFieldTypes,
-        columns: { thing_id: "ThingId", label: "Label", kind: "Kind", sort_order: "SortOrder", portrait: "Portrait", sub_class_of: "SubClassOf", portrait_name: "PortraitName", portrait_page: "PortraitPage", portrait_image: "PortraitImage", portrait_crop: "PortraitCrop", portrait_width: "PortraitWidth", portrait_height: "PortraitHeight", name: "Name", node_key: "NodeKey", count_of_children: "CountOfChildren", count_of_grandchildren: "CountOfGrandchildren", count_of_descendants: "CountOfDescendants", count_as_place: "CountAsPlace", count_as_subject: "CountAsSubject", count_as_object: "CountAsObject", is_in_graph: "IsInGraph", node_kind: "NodeKind" },
+        columns: { thing_id: "ThingId", label: "Label", kind: "Kind", sort_order: "SortOrder", portrait: "Portrait", sub_class_of: "SubClassOf", portrait_name: "PortraitName", portrait_page: "PortraitPage", portrait_image: "PortraitImage", name: "Name", node_key: "NodeKey", count_of_children: "CountOfChildren", count_of_grandchildren: "CountOfGrandchildren", count_of_descendants: "CountOfDescendants", count_as_place: "CountAsPlace", count_as_subject: "CountAsSubject", count_as_object: "CountAsObject", is_in_graph: "IsInGraph", node_kind: "NodeKind" },
         stored: ["thing_id", "label", "kind", "sort_order", "portrait", "sub_class_of"],
         compute: (row) => computeThings(row),
         calcs: [
@@ -1568,9 +1620,6 @@ export const erbTables = [
             { field: "portrait_name", target: "portraits", ret: "display_name", key: "portrait", match: "portrait_id" },
             { field: "portrait_page", target: "portraits", ret: "page", key: "portrait", match: "portrait_id" },
             { field: "portrait_image", target: "portraits", ret: "image", key: "portrait", match: "portrait_id" },
-            { field: "portrait_crop", target: "portraits", ret: "crop", key: "portrait", match: "portrait_id" },
-            { field: "portrait_width", target: "portraits", ret: "width", key: "portrait", match: "portrait_id" },
-            { field: "portrait_height", target: "portraits", ret: "height", key: "portrait", match: "portrait_id" },
         ],
         aggregations: [
             { field: "count_of_children", op: "SUM", table: "statements", target: "parent_unit", criteria: [{ range: "subject", kind: "field", field: "thing_id" }] },
@@ -1581,8 +1630,8 @@ export const erbTables = [
             { field: "count_as_object", op: "SUM", table: "statements", target: "holds_unit", criteria: [{ range: "object_thing", kind: "field", field: "thing_id" }] },
         ] },
     { name: "Portraits", file: "portraits", rulebookRows: 13, fields: portraitsFieldTypes,
-        columns: { portrait_id: "PortraitId", display_name: "DisplayName", page: "Page", image: "Image", crop: "Crop", width: "Width", height: "Height", sort_order: "SortOrder", name: "Name" },
-        stored: ["portrait_id", "display_name", "page", "image", "crop", "width", "height", "sort_order"],
+        columns: { portrait_id: "PortraitId", display_name: "DisplayName", page: "Page", image: "Image", sort_order: "SortOrder", name: "Name" },
+        stored: ["portrait_id", "display_name", "page", "image", "sort_order"],
         compute: (row) => computePortraits(row),
         calcs: [
             { field: "name", deps: ["display_name"], run: (tc) => calcGuard(tc, portraitsFieldTypes, "name", () => { tc.name = calcPortraitsName(tc); }) },
@@ -1775,7 +1824,7 @@ export const erbTables = [
         calcs: [],
         lookups: [],
         aggregations: [] },
-    { name: "Scenarios", file: "scenarios", rulebookRows: 7, fields: scenariosFieldTypes,
+    { name: "Scenarios", file: "scenarios", rulebookRows: 8, fields: scenariosFieldTypes,
         columns: { scenario_id: "ScenarioId", graph: "Graph", label: "Label", note: "Note", sort_order: "SortOrder", button_group: "ButtonGroup", is_primary: "IsPrimary", fact_baseline: "FactBaseline", layout: "Layout", clears_selection: "ClearsSelection", clears_form_message: "ClearsFormMessage", name: "Name", graph_has_facts_to_add: "GraphHasFactsToAdd", is_available: "IsAvailable" },
         stored: ["scenario_id", "graph", "label", "note", "sort_order", "button_group", "is_primary", "fact_baseline", "layout", "clears_selection", "clears_form_message"],
         compute: (row) => computeScenarios(row),
@@ -1796,7 +1845,7 @@ export const erbTables = [
         ],
         lookups: [],
         aggregations: [] },
-    { name: "ScenarioRuleSettings", file: "scenario_rule_settings", rulebookRows: 16, fields: scenarioRuleSettingsFieldTypes,
+    { name: "ScenarioRuleSettings", file: "scenario_rule_settings", rulebookRows: 24, fields: scenarioRuleSettingsFieldTypes,
         columns: { scenario_rule_setting_id: "ScenarioRuleSettingId", scenario: "Scenario", rule: "Rule", is_enabled: "IsEnabled", name: "Name" },
         stored: ["scenario_rule_setting_id", "scenario", "rule", "is_enabled"],
         compute: (row) => computeScenarioRuleSettings(row),
@@ -1823,7 +1872,7 @@ export const erbTables = [
         ],
         lookups: [],
         aggregations: [] },
-    { name: "PageTexts", file: "page_texts", rulebookRows: 330, fields: pageTextsFieldTypes,
+    { name: "PageTexts", file: "page_texts", rulebookRows: 391, fields: pageTextsFieldTypes,
         columns: { page_text_id: "PageTextId", text: "Text", name: "Name" },
         stored: ["page_text_id", "text"],
         compute: (row) => computePageTexts(row),
@@ -1850,12 +1899,30 @@ export const erbTables = [
         ],
         lookups: [],
         aggregations: [] },
+    { name: "Stops", file: "stops", rulebookRows: 10, fields: stopsFieldTypes,
+        columns: { stop_id: "StopId", number: "Number", label: "Label", chip_label: "ChipLabel", shows: "Shows", adds: "Adds", editor_path: "EditorPath", form: "Form", file_kind: "FileKind", name: "Name" },
+        stored: ["stop_id", "number", "label", "chip_label", "shows", "adds", "editor_path", "form", "file_kind"],
+        compute: (row) => computeStops(row),
+        calcs: [
+            { field: "name", deps: ["label"], run: (tc) => calcGuard(tc, stopsFieldTypes, "name", () => { tc.name = calcStopsName(tc); }) },
+        ],
+        lookups: [],
+        aggregations: [] },
     { name: "RulebookVersions", file: "rulebook_versions", rulebookRows: 0, fields: rulebookVersionsFieldTypes,
         columns: { rulebook_version_id: "RulebookVersionId", number: "Number", version_name: "VersionName", hash: "Hash", saved_at: "SavedAt", base_number: "BaseNumber", set_aside_at: "SetAsideAt", rows_json: "RowsJson", name: "Name" },
         stored: ["rulebook_version_id", "number", "version_name", "hash", "saved_at", "base_number", "set_aside_at", "rows_json"],
         compute: (row) => computeRulebookVersions(row),
         calcs: [
             { field: "name", deps: ["number"], run: (tc) => calcGuard(tc, rulebookVersionsFieldTypes, "name", () => { tc.name = calcRulebookVersionsName(tc); }) },
+        ],
+        lookups: [],
+        aggregations: [] },
+    { name: "RulebookEdits", file: "rulebook_edits", rulebookRows: 0, fields: rulebookEditsFieldTypes,
+        columns: { rulebook_edit_id: "RulebookEditId", baseline: "Baseline", change_number: "ChangeNumber", step_in_change: "StepInChange", table_name: "TableName", row_key: "RowKey", before_json: "BeforeJson", after_json: "AfterJson", row_index: "RowIndex", is_undone: "IsUndone", edited_at: "EditedAt", name: "Name" },
+        stored: ["rulebook_edit_id", "baseline", "change_number", "step_in_change", "table_name", "row_key", "before_json", "after_json", "row_index", "is_undone", "edited_at"],
+        compute: (row) => computeRulebookEdits(row),
+        calcs: [
+            { field: "name", deps: ["table_name", "row_key"], run: (tc) => calcGuard(tc, rulebookEditsFieldTypes, "name", () => { tc.name = calcRulebookEditsName(tc); }) },
         ],
         lookups: [],
         aggregations: [] },

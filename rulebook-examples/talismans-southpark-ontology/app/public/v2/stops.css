@@ -1,0 +1,94 @@
+/* The line of stops (the second row of the header's band, on every page of /v2/): ten numbered stops joined by a
+   line, the one shown filled. */
+.band .steps.line { gap: 6px 0; }
+.band .steps.line .step { position: relative; margin-right: 12px; padding: 3px 12px 3px 4px; min-height: 30px; background: transparent; color: #fff; border-color: rgb(255 255 255 / 0.3); }
+.band .steps.line .step:not(:last-child)::after { content: ""; position: absolute; left: 100%; top: 50%; width: 13px; border-top: 1px solid rgb(255 255 255 / 0.45); }
+.band .steps.line .step b { display: inline-flex; align-items: center; gap: 7px; font-size: 0.88rem; }
+.band .steps.line .step .n { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: rgb(255 255 255 / 0.2); font-size: 0.76rem; font-weight: 700; }
+.band .steps.line a.step:hover { background: var(--glass); border-color: #fff; color: #fff; }
+.band .steps.line .step.here { background: #fff; border-color: #fff; color: var(--band); box-shadow: none; }
+.band .steps.line .step.here .n { background: var(--band); color: #fff; }
+@media (max-width: 1180px) { .band .steps.line .step:not(.here) .long { display: none; } .band .steps.line .step:not(.here) { padding-right: 4px; } .band .steps.line .step.here .long { display: inline; } }
+
+body.stops { margin: 0; }
+body.stops:not(.stop-editor) { height: 100vh; display: grid; grid-template-rows: auto minmax(0, 1fr) auto; overflow: hidden; }
+.stop-page { display: grid; grid-template-columns: var(--left, 62%) 7px minmax(0, 1fr); min-height: 0; }
+/* The two sides: the bar between them is dragged to give one more room, and either can have the whole page. Where
+   it was put is kept from stop to stop. */
+.splitter { cursor: col-resize; background: var(--line); position: relative; touch-action: none; }
+.splitter::after { content: ""; position: absolute; left: 2px; top: calc(50% - 16px); width: 3px; height: 32px; border-radius: 2px; background: var(--quiet); opacity: 0.6; }
+.splitter:hover, .splitter:focus-visible, body.resizing .splitter { background: var(--fx-base); outline: none; }
+.splitter:hover::after, body.resizing .splitter::after { background: #fff; opacity: 1; }
+body.resizing { cursor: col-resize; user-select: none; }
+body.resizing iframe { pointer-events: none; }
+body[data-max="left"] .stop-page, body[data-max="right"] .stop-page { grid-template-columns: minmax(0, 1fr); }
+body[data-max="left"] #stop-right, body[data-max="right"] #stop-left, body[data-max] .splitter { display: none; }
+.stop-label .max { margin-left: auto; align-self: center; flex: none; padding: 2px 5px; line-height: 0; border: 1px solid var(--line); border-radius: 6px; background: var(--panel); color: var(--quiet); cursor: pointer; }
+.stop-label .max:hover, .stop-label .max[aria-pressed="true"] { border-color: var(--fx-base); color: var(--fx-base); }
+.stop-label .max svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.stop-pane { display: flex; flex-direction: column; min-width: 0; min-height: 0; }
+.stop-label { margin: 0; padding: 6px 16px; display: flex; gap: 10px; align-items: baseline; border-bottom: 1px solid var(--line); background: var(--panel); font-size: 0.85rem; color: var(--quiet); }
+.stop-label b { font-family: var(--display); color: var(--ink); font-size: 0.95rem; white-space: nowrap; }
+.stop-pane iframe { flex: 1; width: 100%; min-height: 0; border: 0; background: var(--snow); }
+.stop-foot { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; padding: 8px 16px; border-top: 1px solid var(--line); background: var(--panel); }
+.stop-foot .hint { margin: 0; flex: 1; min-width: 0; }
+.stop-files { display: inline-flex; flex-wrap: wrap; gap: 8px; }
+.stop-foot .next { margin-left: auto; padding: 7px 16px; border-radius: 10px; background: var(--ink); color: var(--panel); font-weight: 600; text-decoration: none; white-space: nowrap; }
+.stop-foot .next:hover { background: var(--fx-base); }
+@media (max-width: 880px) {
+  body.stops:not(.stop-editor) { height: auto; display: block; overflow: auto; }
+  .stop-page { display: block; }
+  .splitter { display: none; }
+  #stop-right { border-top: 1px solid var(--line); }
+  .stop-pane iframe { height: 80vh; }
+}
+
+/* A stop's own editor, in the left frame. */
+.stop-text { padding: 10px 16px 16px; display: flex; flex-direction: column; gap: 10px; }
+.stop-tabs { margin: 0; display: flex; gap: 6px; align-items: center; }
+.stop-tabs .hint { margin: 0 0 0 auto; }
+.stop-text textarea, .stop-text pre.turtle, .stop-text pre.code { width: 100%; box-sizing: border-box; height: calc(100vh - 170px); min-height: 240px; margin: 0; padding: 12px; border: 1px solid var(--line); border-radius: 10px;
+  background: var(--panel); color: var(--ink); font: 0.82rem/1.5 ui-monospace, "SF Mono", Menlo, monospace; white-space: pre; overflow: auto; resize: none; tab-size: 4; }
+.stop-text textarea.edited { border-color: var(--fx-base); box-shadow: inset 4px 0 0 var(--fx-base); }
+/* Text as code (v2/code.js): each piece in the colour of what it is. A text that is typed in is a see-through box
+   over a sheet that carries the colours, the two kept in step. */
+.code { --j-str: #1f6b4f; --j-num: #b4530f; --j-lit: #a8201a; --j-punct: var(--quiet); }
+@media (prefers-color-scheme: dark) { .code { --j-str: #8fd8b4; --j-num: #ffb27a; --j-lit: #ff9d96; } }
+.code .c-iri { color: var(--onto); }
+.code .c-note { color: var(--quiet); font-style: italic; }
+.code .j-key, .code .j-bool { font-weight: 500; }
+.code .ln.found { background: color-mix(in srgb, var(--fx-base) 22%, transparent); box-shadow: -12px 0 0 color-mix(in srgb, var(--fx-base) 22%, transparent), inset 3px 0 0 var(--fx-base); }
+.code-edit { position: relative; height: calc(100vh - 170px); min-height: 240px; }
+.stop-text .code-edit > pre.code-sheet, .stop-text .code-edit > textarea { position: absolute; inset: 0; height: 100%; min-height: 0; }
+.stop-text .code-edit > pre.code-sheet { overflow: hidden; pointer-events: none; }
+.stop-text .code-edit > textarea { background: transparent; color: transparent; caret-color: var(--ink); }
+.stop-text .code-edit > textarea::selection { background: color-mix(in srgb, var(--fx-base) 30%, transparent); color: transparent; }
+.stop-actions { margin: 0; display: flex; gap: 8px 12px; align-items: center; flex-wrap: wrap; }
+.stop-actions .hint { margin: 0; flex: 1; min-width: 200px; }
+.stop-two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; }
+.stop-two section { min-width: 0; display: flex; flex-direction: column; gap: 6px; }
+.stop-two .stop-tabs b { font-family: var(--display); }
+@media (max-width: 700px) { .stop-two { grid-template-columns: 1fr; } }
+.stop-text pre.code { position: relative; }
+
+/* The Excel stop's own download and drop box. */
+.file-actions { display: flex; flex-direction: column; gap: 12px; align-items: flex-start; }
+.file-actions .dropbox { align-self: stretch; display: flex; align-items: center; justify-content: center; min-height: 140px; padding: 16px; border: 2px dashed var(--line); border-radius: 14px; color: var(--quiet); text-align: center; cursor: pointer; }
+.file-actions .dropbox:hover, .file-actions .dropbox.over { border-color: var(--fx-base); color: var(--fx-base); background: color-mix(in srgb, var(--fx-base) 8%, transparent); }
+.file-actions .dropbox.off { opacity: 0.45; cursor: default; }
+
+/* The Discuss stop's conversation. */
+.chat { display: flex; flex-direction: column; height: calc(100vh - 20px); min-height: 320px; padding: 10px 16px 14px; gap: 10px; }
+.chat ol { flex: 1; margin: 0; padding: 0; list-style: none; overflow: auto; display: flex; flex-direction: column; gap: 10px; }
+.turn { max-width: 92%; padding: 8px 12px; border-radius: 14px; border: 1px solid var(--line); background: var(--panel); }
+.turn.user { align-self: flex-end; background: color-mix(in srgb, var(--fx-base) 12%, var(--panel)); }
+.turn b { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--quiet); }
+.turn p { margin: 2px 0 0; white-space: normal; }
+.turn.working { opacity: 0.7; font-style: italic; }
+.did { margin: 8px 0 0; padding: 6px 0 0; border-top: 1px dashed var(--line); list-style: none; display: grid; gap: 3px; font-size: 0.86rem; }
+.did-title { font-weight: 600; color: var(--fx-base); }
+.did .bad { color: #a8201a; }
+#ask { display: flex; gap: 8px; align-items: flex-end; }
+#ask textarea { flex: 1; resize: none; font: inherit; padding: 8px 10px; border: 1px solid var(--line); border-radius: 10px; background: var(--panel); color: var(--ink); }
+.chat-buttons { display: flex; flex-direction: column; gap: 6px; }
+.chat-buttons .quiet { font-size: 0.8rem; }

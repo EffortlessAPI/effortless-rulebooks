@@ -474,7 +474,7 @@
         "datatype": "integer",
         "type": "aggregation",
         "nullable": false,
-        "Description": "Ancestors the Transitive rule concludes and six rounds did not reach (a line of more than 64 links).",
+        "Description": "Ancestors the Transitive rule concludes and three rounds did not reach (a line of more than 8 links).",
         "formula": "=COUNTIFS(Ancestries!{{Reasoning}}, Reasoning!{{ReasoningId}}, Ancestries!{{IsPending}}, TRUE())"
       },
       {
@@ -550,27 +550,6 @@
         "Description": "The original Fandom image."
       },
       {
-        "name": "Crop",
-        "datatype": "string",
-        "type": "raw",
-        "nullable": false,
-        "Description": "The crop as an SVG viewBox: x y width height."
-      },
-      {
-        "name": "Width",
-        "datatype": "integer",
-        "type": "raw",
-        "nullable": false,
-        "Description": "The original image's width in pixels."
-      },
-      {
-        "name": "Height",
-        "datatype": "integer",
-        "type": "raw",
-        "nullable": false,
-        "Description": "The original image's height in pixels."
-      },
-      {
         "name": "SortOrder",
         "datatype": "integer",
         "type": "raw",
@@ -584,9 +563,6 @@
         "DisplayName": "Marvin Marsh",
         "Page": "https://southpark.fandom.com/wiki/Marvin_Marsh",
         "Image": "https://static.wikia.nocookie.net/southpark/images/d/db/Marsh-family-grandpa-marsh-w-purple-blanket.png/revision/latest",
-        "Crop": "48 -5 280 280",
-        "Width": 375,
-        "Height": 536,
         "SortOrder": 1
       },
       {
@@ -594,9 +570,6 @@
         "DisplayName": "Randy Marsh",
         "Page": "https://southpark.fandom.com/wiki/Randy_Marsh",
         "Image": "https://static.wikia.nocookie.net/southparkfanon/images/d/d6/Randy_Marsh.png/revision/latest",
-        "Crop": "0 -10 428 428",
-        "Width": 428,
-        "Height": 1057,
         "SortOrder": 2
       },
       {
@@ -604,9 +577,6 @@
         "DisplayName": "Sharon Marsh",
         "Page": "https://southpark.fandom.com/wiki/Sharon_Marsh",
         "Image": "https://static.wikia.nocookie.net/southpark/images/9/99/Sharon_Marsh.png/revision/latest",
-        "Crop": "20 -10 390 390",
-        "Width": 439,
-        "Height": 1049,
         "SortOrder": 3
       },
       {
@@ -614,9 +584,6 @@
         "DisplayName": "Stan Marsh",
         "Page": "https://southpark.fandom.com/wiki/Stan_Marsh",
         "Image": "https://static.wikia.nocookie.net/southpark/images/c/c6/Stan-marsh-0.png/revision/latest",
-        "Crop": "-35 -10 735 735",
-        "Width": 663,
-        "Height": 1037,
         "SortOrder": 4
       },
       {
@@ -624,9 +591,6 @@
         "DisplayName": "Shelley Marsh",
         "Page": "https://southpark.fandom.com/wiki/Shelley_Marsh",
         "Image": "https://static.wikia.nocookie.net/southpark/images/3/3b/Shelly.png/revision/latest",
-        "Crop": "-20 -10 760 760",
-        "Width": 720,
-        "Height": 1064,
         "SortOrder": 5
       },
       {
@@ -634,9 +598,6 @@
         "DisplayName": "Kyle Broflovski",
         "Page": "https://southpark.fandom.com/wiki/Kyle_Broflovski",
         "Image": "https://static.wikia.nocookie.net/southpark/images/9/95/Kyle-broflovski.png/revision/latest?cb=20190411033301",
-        "Crop": "-20 -10 790 790",
-        "Width": 753,
-        "Height": 935,
         "SortOrder": 6
       },
       {
@@ -644,9 +605,6 @@
         "DisplayName": "South Park Elementary",
         "Page": "https://southpark.fandom.com/wiki/South_Park_Elementary",
         "Image": "https://static.wikia.nocookie.net/southpark/images/1/12/School_7.png/revision/latest?cb=20180414152359",
-        "Crop": "420 0 1080 1080",
-        "Width": 1920,
-        "Height": 1080,
         "SortOrder": 7
       },
       {
@@ -654,9 +612,6 @@
         "DisplayName": "Kenny McCormick",
         "Page": "https://southpark.fandom.com/wiki/Kenny_McCormick",
         "Image": "https://static.wikia.nocookie.net/southpark/images/f/f3/Kenny-mccormick.png/revision/latest",
-        "Crop": "10 0 840 840",
-        "Width": 858,
-        "Height": 948,
         "SortOrder": 8
       },
       {
@@ -664,9 +619,6 @@
         "DisplayName": "Butters Stotch",
         "Page": "https://southpark.fandom.com/wiki/Butters_Stotch",
         "Image": "https://static.wikia.nocookie.net/southpark/images/0/06/ButtersStotch.png/revision/latest",
-        "Crop": "-20 -10 670 670",
-        "Width": 627,
-        "Height": 992,
         "SortOrder": 9
       },
       {
@@ -674,9 +626,6 @@
         "DisplayName": "Ike Broflovski",
         "Page": "https://southpark.fandom.com/wiki/Ike_Broflovski",
         "Image": "https://static.wikia.nocookie.net/southpark/images/b/b7/Ike.png/revision/latest",
-        "Crop": "-10 -10 405 405",
-        "Width": 385,
-        "Height": 480,
         "SortOrder": 10
       },
       {
@@ -684,9 +633,6 @@
         "DisplayName": "Eric Cartman",
         "Page": "https://southpark.fandom.com/wiki/Eric_Cartman",
         "Image": "https://static.wikia.nocookie.net/southpark/images/c/c4/Eric-cartman.png/revision/latest",
-        "Crop": "100 -10 800 800",
-        "Width": 968,
-        "Height": 891,
         "SortOrder": 11
       },
       {
@@ -694,9 +640,6 @@
         "DisplayName": "Sheila Broflovski",
         "Page": "https://southpark.fandom.com/wiki/Sheila_Broflovski",
         "Image": "https://static.wikia.nocookie.net/southparkfanon/images/5/53/SheilaBroflovski.png/revision/latest",
-        "Crop": "50 0 1400 1400",
-        "Width": 1500,
-        "Height": 2427,
         "SortOrder": 12
       },
       {
@@ -704,9 +647,6 @@
         "DisplayName": "Gerald Broflovski",
         "Page": "https://southpark.fandom.com/wiki/Gerald_Broflovski",
         "Image": "https://static.wikia.nocookie.net/southpark/images/3/36/Gerald-broflovski.png/revision/latest",
-        "Crop": "-5 -10 420 420",
-        "Width": 410,
-        "Height": 1038,
         "SortOrder": 13
       }
     ]
@@ -782,30 +722,6 @@
         "nullable": true,
         "Description": "The page the picture is linked from.",
         "formula": "=INDEX(Portraits!{{Page}}, MATCH({{Portrait}}, Portraits!{{PortraitId}}, 0))"
-      },
-      {
-        "name": "PortraitCrop",
-        "datatype": "string",
-        "type": "lookup",
-        "nullable": true,
-        "Description": "The part of the picture to show: x y width height.",
-        "formula": "=INDEX(Portraits!{{Crop}}, MATCH({{Portrait}}, Portraits!{{PortraitId}}, 0))"
-      },
-      {
-        "name": "PortraitWidth",
-        "datatype": "integer",
-        "type": "lookup",
-        "nullable": true,
-        "Description": "The picture's width.",
-        "formula": "=INDEX(Portraits!{{Width}}, MATCH({{Portrait}}, Portraits!{{PortraitId}}, 0))"
-      },
-      {
-        "name": "PortraitHeight",
-        "datatype": "integer",
-        "type": "lookup",
-        "nullable": true,
-        "Description": "The picture's height.",
-        "formula": "=INDEX(Portraits!{{Height}}, MATCH({{Portrait}}, Portraits!{{PortraitId}}, 0))"
       },
       {
         "name": "SymmetricIsOn",
@@ -2060,7 +1976,7 @@
     ]
   },
   "Ancestries": {
-    "Description": "Her fact isAncestorOf, which this rebuild added: one candidate row for every ordered pair of individuals (a formula cannot add a row). The pair holds when somebody stated it (IsStated), when the Subproperty rule is on and the first is known to be the second's parent, or when the Transitive rule joins two ancestries that meet (AncestryPaths). The Transitive rule is applied in six rounds, each doubling the reach, and Reasoning.IsComplete says whether a seventh would add anything. A closure field would say the same in one line, but its edges would have to be the parenthoods that hold, which is computed, and a workbook cannot close over a computed column.",
+    "Description": "Her fact isAncestorOf, which this rebuild added: one candidate row for every ordered pair of individuals (a formula cannot add a row). The pair holds when somebody stated it (IsStated), when the Subproperty rule is on and the first is known to be the second's parent, or when the Transitive rule joins two ancestries that meet (AncestryPaths). The Transitive rule is applied in three rounds, each doubling the reach, and Reasoning.IsComplete says whether a fourth would add anything. A closure field would say the same in one line, but its edges would have to be the parenthoods that hold, which is computed, and a workbook cannot close over a computed column.",
     "schema": [
       {
         "name": "AncestryId",
@@ -2220,60 +2136,12 @@
         "formula": "=IF(OR({{HoldsAfterRound2}}, {{CountOfPathsInRound3}} > 0), TRUE())"
       },
       {
-        "name": "CountOfPathsInRound4",
-        "datatype": "integer",
-        "type": "aggregation",
-        "nullable": false,
-        "Description": "Paths that conclude this ancestry in the fourth round.",
-        "formula": "=SUMIFS(AncestryPaths!{{FiresInRound4Unit}}, AncestryPaths!{{Whole}}, Ancestries!{{AncestryId}})"
-      },
-      {
-        "name": "HoldsAfterRound4",
-        "datatype": "boolean",
-        "type": "calculated",
-        "nullable": true,
-        "Description": "TRUE when the ancestry holds by the end of the fourth round: every line of up to 16 links. TRUE or not known, never FALSE.",
-        "formula": "=IF(OR({{HoldsAfterRound3}}, {{CountOfPathsInRound4}} > 0), TRUE())"
-      },
-      {
-        "name": "CountOfPathsInRound5",
-        "datatype": "integer",
-        "type": "aggregation",
-        "nullable": false,
-        "Description": "Paths that conclude this ancestry in the fifth round.",
-        "formula": "=SUMIFS(AncestryPaths!{{FiresInRound5Unit}}, AncestryPaths!{{Whole}}, Ancestries!{{AncestryId}})"
-      },
-      {
-        "name": "HoldsAfterRound5",
-        "datatype": "boolean",
-        "type": "calculated",
-        "nullable": true,
-        "Description": "TRUE when the ancestry holds by the end of the fifth round: every line of up to 32 links. TRUE or not known, never FALSE.",
-        "formula": "=IF(OR({{HoldsAfterRound4}}, {{CountOfPathsInRound5}} > 0), TRUE())"
-      },
-      {
-        "name": "CountOfPathsInRound6",
-        "datatype": "integer",
-        "type": "aggregation",
-        "nullable": false,
-        "Description": "Paths that conclude this ancestry in the sixth round.",
-        "formula": "=SUMIFS(AncestryPaths!{{FiresInRound6Unit}}, AncestryPaths!{{Whole}}, Ancestries!{{AncestryId}})"
-      },
-      {
-        "name": "HoldsAfterRound6",
-        "datatype": "boolean",
-        "type": "calculated",
-        "nullable": true,
-        "Description": "TRUE when the ancestry holds by the end of the sixth round: every line of up to 64 links. TRUE or not known, never FALSE.",
-        "formula": "=IF(OR({{HoldsAfterRound5}}, {{CountOfPathsInRound6}} > 0), TRUE())"
-      },
-      {
         "name": "Holds",
         "datatype": "boolean",
         "type": "calculated",
         "nullable": true,
         "Description": "Her fact isAncestorOf: TRUE when stated, or concluded by the Subproperty or the Transitive rule. TRUE or not known, never FALSE.",
-        "formula": "=IF({{HoldsAfterRound6}}, TRUE())"
+        "formula": "=IF({{HoldsAfterRound3}}, TRUE())"
       },
       {
         "name": "IsConcluded",
@@ -2312,7 +2180,7 @@
         "datatype": "boolean",
         "type": "calculated",
         "nullable": false,
-        "Description": "True when the Transitive rule concludes this ancestry and six rounds did not reach it.",
+        "Description": "True when the Transitive rule concludes this ancestry and three rounds did not reach it.",
         "formula": "={{CountOfPendingPaths}} > 0"
       }
     ],
@@ -2656,7 +2524,7 @@
     ]
   },
   "AncestryPaths": {
-    "Description": "Her Transitive rule (an ancestor of an ancestor is an ancestor), as rows: two ancestries that meet in the middle are a candidate for the ancestry they make up. Each round reads what held after the round before, so the reach doubles: two links, four, eight, up to 64 after the sixth. A path whose halves hold while its whole does not is pending, and Reasoning counts those.",
+    "Description": "Her Transitive rule (an ancestor of an ancestor is an ancestor), as rows: two ancestries that meet in the middle are a candidate for the ancestry they make up. Each round reads what held after the round before, so the reach doubles: two links after the first, four after the second, up to 8 after the third. A path whose halves hold while its whole does not is pending, and Reasoning counts those.",
     "schema": [
       {
         "name": "AncestryPathId",
@@ -2793,54 +2661,6 @@
         "formula": "=INDEX(Ancestries!{{HoldsAfterRound2}}, MATCH({{Lower}}, Ancestries!{{AncestryId}}, 0))"
       },
       {
-        "name": "UpperHoldsAfterRound3",
-        "datatype": "boolean",
-        "type": "lookup",
-        "nullable": true,
-        "Description": "Whether the upper ancestry holds after the third round.",
-        "formula": "=INDEX(Ancestries!{{HoldsAfterRound3}}, MATCH({{Upper}}, Ancestries!{{AncestryId}}, 0))"
-      },
-      {
-        "name": "LowerHoldsAfterRound3",
-        "datatype": "boolean",
-        "type": "lookup",
-        "nullable": true,
-        "Description": "Whether the lower ancestry holds after the third round.",
-        "formula": "=INDEX(Ancestries!{{HoldsAfterRound3}}, MATCH({{Lower}}, Ancestries!{{AncestryId}}, 0))"
-      },
-      {
-        "name": "UpperHoldsAfterRound4",
-        "datatype": "boolean",
-        "type": "lookup",
-        "nullable": true,
-        "Description": "Whether the upper ancestry holds after the fourth round.",
-        "formula": "=INDEX(Ancestries!{{HoldsAfterRound4}}, MATCH({{Upper}}, Ancestries!{{AncestryId}}, 0))"
-      },
-      {
-        "name": "LowerHoldsAfterRound4",
-        "datatype": "boolean",
-        "type": "lookup",
-        "nullable": true,
-        "Description": "Whether the lower ancestry holds after the fourth round.",
-        "formula": "=INDEX(Ancestries!{{HoldsAfterRound4}}, MATCH({{Lower}}, Ancestries!{{AncestryId}}, 0))"
-      },
-      {
-        "name": "UpperHoldsAfterRound5",
-        "datatype": "boolean",
-        "type": "lookup",
-        "nullable": true,
-        "Description": "Whether the upper ancestry holds after the fifth round.",
-        "formula": "=INDEX(Ancestries!{{HoldsAfterRound5}}, MATCH({{Upper}}, Ancestries!{{AncestryId}}, 0))"
-      },
-      {
-        "name": "LowerHoldsAfterRound5",
-        "datatype": "boolean",
-        "type": "lookup",
-        "nullable": true,
-        "Description": "Whether the lower ancestry holds after the fifth round.",
-        "formula": "=INDEX(Ancestries!{{HoldsAfterRound5}}, MATCH({{Lower}}, Ancestries!{{AncestryId}}, 0))"
-      },
-      {
         "name": "UpperHolds",
         "datatype": "boolean",
         "type": "lookup",
@@ -2889,35 +2709,11 @@
         "formula": "=IF(AND({{TransitiveIsOn}}, {{UpperHoldsAfterRound2}}, {{LowerHoldsAfterRound2}}), 1, 0)"
       },
       {
-        "name": "FiresInRound4Unit",
-        "datatype": "integer",
-        "type": "calculated",
-        "nullable": false,
-        "Description": "1 when the Transitive rule is on and both halves hold going into the fourth round.",
-        "formula": "=IF(AND({{TransitiveIsOn}}, {{UpperHoldsAfterRound3}}, {{LowerHoldsAfterRound3}}), 1, 0)"
-      },
-      {
-        "name": "FiresInRound5Unit",
-        "datatype": "integer",
-        "type": "calculated",
-        "nullable": false,
-        "Description": "1 when the Transitive rule is on and both halves hold going into the fifth round.",
-        "formula": "=IF(AND({{TransitiveIsOn}}, {{UpperHoldsAfterRound4}}, {{LowerHoldsAfterRound4}}), 1, 0)"
-      },
-      {
-        "name": "FiresInRound6Unit",
-        "datatype": "integer",
-        "type": "calculated",
-        "nullable": false,
-        "Description": "1 when the Transitive rule is on and both halves hold going into the sixth round.",
-        "formula": "=IF(AND({{TransitiveIsOn}}, {{UpperHoldsAfterRound5}}, {{LowerHoldsAfterRound5}}), 1, 0)"
-      },
-      {
         "name": "PendingUnit",
         "datatype": "integer",
         "type": "calculated",
         "nullable": false,
-        "Description": "1 when the Transitive rule is on and both halves hold, and the whole does not: six rounds were not enough to reach it.",
+        "Description": "1 when the Transitive rule is on and both halves hold, and the whole does not: three rounds were not enough to reach it.",
         "formula": "=IF(AND({{TransitiveIsOn}}, {{UpperHolds}}, {{LowerHolds}}, NOT({{WholeHolds}})), 1, 0)"
       }
     ],
@@ -6253,6 +6049,11 @@
         "Text": "Facts nobody stated, concluded by the rules that are on."
       },
       {
+        "PageTextId": "defined-title",
+        "Name": "defined-title",
+        "Text": "What is defined"
+      },
+      {
         "PageTextId": "none-concluded",
         "Text": "Nothing is concluded yet. Switch a rule on."
       },
@@ -6750,7 +6551,7 @@
       },
       {
         "PageTextId": "ontology-download-owl",
-        "Text": "Download the town as OWL (Turtle)"
+        "Text": "Download the town's model as OWL (read only)"
       },
       {
         "PageTextId": "ontology-download-shacl",
@@ -6959,6 +6760,54 @@
       {
         "PageTextId": "link-instead",
         "Text": "{sentence}, instead of {old}"
+      },
+      {
+        "PageTextId": "bench-title",
+        "Text": "Not linked to anyone yet: drag from the ring around one of them to somebody"
+      },
+      {
+        "PageTextId": "key-help-graph",
+        "Text": "Drag a person to move them. Drag from the ring around a person to another to state a link between them. Click a link to change it or take it away. Click a person to pick them, and anywhere else to let go. Point at a person's pencil to edit them and their facts."
+      },
+      {
+        "PageTextId": "node-edit",
+        "Text": "Edit {name} and their facts"
+      },
+      {
+        "PageTextId": "link-retarget",
+        "Text": "{start} someone else:"
+      },
+      {
+        "PageTextId": "tables-rows",
+        "Text": "{count} rows"
+      },
+      {
+        "PageTextId": "tables-hidden",
+        "Text": "{count} candidate rows that nothing uses are not shown"
+      },
+      {
+        "PageTextId": "tables-filter",
+        "Text": "Only the rows in use"
+      },
+      {
+        "PageTextId": "tables-own",
+        "Text": "The town"
+      },
+      {
+        "PageTextId": "tables-other",
+        "Text": "Behind the page"
+      },
+      {
+        "PageTextId": "link-from",
+        "Text": "Drag from this ring to somebody to link {name} to them"
+      },
+      {
+        "PageTextId": "follows-resize",
+        "Text": "Drag to give What follows more or less room; double-click to put it back"
+      },
+      {
+        "PageTextId": "pop-help",
+        "Text": "How to edit the graph"
       }
     ]
   },

@@ -10,7 +10,7 @@
 -- Graphs: The explainer page as one graph: its wording variables and its totals.
 -- ----------------------------------------------------------------------------
 INSERT INTO graphs (graph_id, label, literal_quote, literal_type_marker, built_in_source_text, user_source_text, no_conclusions_text, rounds)
-VALUES ('south-park', 'South Park', '"', '^^', 'Stated as a teaching example on this page.', 'Stated by you on this page.', 'These facts and selected rules add no further conclusions. Try another fact or rule.', 6) ON CONFLICT (graph_id) DO UPDATE SET label = EXCLUDED.label, literal_quote = EXCLUDED.literal_quote, literal_type_marker = EXCLUDED.literal_type_marker, built_in_source_text = EXCLUDED.built_in_source_text, user_source_text = EXCLUDED.user_source_text, no_conclusions_text = EXCLUDED.no_conclusions_text, rounds = EXCLUDED.rounds;
+VALUES ('south-park', 'South Park', '"', '^^', 'Stated as a teaching example on this page.', 'Stated by you on this page.', 'These facts and selected rules add no further conclusions. Try another fact or rule.', 3) ON CONFLICT (graph_id) DO UPDATE SET label = EXCLUDED.label, literal_quote = EXCLUDED.literal_quote, literal_type_marker = EXCLUDED.literal_type_marker, built_in_source_text = EXCLUDED.built_in_source_text, user_source_text = EXCLUDED.user_source_text, no_conclusions_text = EXCLUDED.no_conclusions_text, rounds = EXCLUDED.rounds;
 
 -- ----------------------------------------------------------------------------
 -- Rules: The rule switches: the five of her page, and the two this rebuild added (IsAddition).
@@ -105,44 +105,44 @@ VALUES ('Student', 'Student', 'class', 10, NULL, 'Person') ON CONFLICT (thing_id
 -- ----------------------------------------------------------------------------
 -- Portraits: The page's Fandom portraits, including those for characters a reader may add.
 -- ----------------------------------------------------------------------------
-INSERT INTO portraits (portrait_id, display_name, page, image, crop, width, height, sort_order)
-VALUES ('Marvin', 'Marvin Marsh', 'https://southpark.fandom.com/wiki/Marvin_Marsh', 'https://static.wikia.nocookie.net/southpark/images/d/db/Marsh-family-grandpa-marsh-w-purple-blanket.png/revision/latest', '48 -5 280 280', 375, 536, 1) ON CONFLICT (portrait_id) DO UPDATE SET display_name = EXCLUDED.display_name, page = EXCLUDED.page, image = EXCLUDED.image, crop = EXCLUDED.crop, width = EXCLUDED.width, height = EXCLUDED.height, sort_order = EXCLUDED.sort_order;
+INSERT INTO portraits (portrait_id, display_name, page, image, sort_order)
+VALUES ('Marvin', 'Marvin Marsh', 'https://southpark.fandom.com/wiki/Marvin_Marsh', 'https://static.wikia.nocookie.net/southpark/images/d/db/Marsh-family-grandpa-marsh-w-purple-blanket.png/revision/latest', 1) ON CONFLICT (portrait_id) DO UPDATE SET display_name = EXCLUDED.display_name, page = EXCLUDED.page, image = EXCLUDED.image, sort_order = EXCLUDED.sort_order;
 
-INSERT INTO portraits (portrait_id, display_name, page, image, crop, width, height, sort_order)
-VALUES ('Randy', 'Randy Marsh', 'https://southpark.fandom.com/wiki/Randy_Marsh', 'https://static.wikia.nocookie.net/southparkfanon/images/d/d6/Randy_Marsh.png/revision/latest', '0 -10 428 428', 428, 1057, 2) ON CONFLICT (portrait_id) DO UPDATE SET display_name = EXCLUDED.display_name, page = EXCLUDED.page, image = EXCLUDED.image, crop = EXCLUDED.crop, width = EXCLUDED.width, height = EXCLUDED.height, sort_order = EXCLUDED.sort_order;
+INSERT INTO portraits (portrait_id, display_name, page, image, sort_order)
+VALUES ('Randy', 'Randy Marsh', 'https://southpark.fandom.com/wiki/Randy_Marsh', 'https://static.wikia.nocookie.net/southparkfanon/images/d/d6/Randy_Marsh.png/revision/latest', 2) ON CONFLICT (portrait_id) DO UPDATE SET display_name = EXCLUDED.display_name, page = EXCLUDED.page, image = EXCLUDED.image, sort_order = EXCLUDED.sort_order;
 
-INSERT INTO portraits (portrait_id, display_name, page, image, crop, width, height, sort_order)
-VALUES ('Sharon', 'Sharon Marsh', 'https://southpark.fandom.com/wiki/Sharon_Marsh', 'https://static.wikia.nocookie.net/southpark/images/9/99/Sharon_Marsh.png/revision/latest', '20 -10 390 390', 439, 1049, 3) ON CONFLICT (portrait_id) DO UPDATE SET display_name = EXCLUDED.display_name, page = EXCLUDED.page, image = EXCLUDED.image, crop = EXCLUDED.crop, width = EXCLUDED.width, height = EXCLUDED.height, sort_order = EXCLUDED.sort_order;
+INSERT INTO portraits (portrait_id, display_name, page, image, sort_order)
+VALUES ('Sharon', 'Sharon Marsh', 'https://southpark.fandom.com/wiki/Sharon_Marsh', 'https://static.wikia.nocookie.net/southpark/images/9/99/Sharon_Marsh.png/revision/latest', 3) ON CONFLICT (portrait_id) DO UPDATE SET display_name = EXCLUDED.display_name, page = EXCLUDED.page, image = EXCLUDED.image, sort_order = EXCLUDED.sort_order;
 
-INSERT INTO portraits (portrait_id, display_name, page, image, crop, width, height, sort_order)
-VALUES ('Stan', 'Stan Marsh', 'https://southpark.fandom.com/wiki/Stan_Marsh', 'https://static.wikia.nocookie.net/southpark/images/c/c6/Stan-marsh-0.png/revision/latest', '-35 -10 735 735', 663, 1037, 4) ON CONFLICT (portrait_id) DO UPDATE SET display_name = EXCLUDED.display_name, page = EXCLUDED.page, image = EXCLUDED.image, crop = EXCLUDED.crop, width = EXCLUDED.width, height = EXCLUDED.height, sort_order = EXCLUDED.sort_order;
+INSERT INTO portraits (portrait_id, display_name, page, image, sort_order)
+VALUES ('Stan', 'Stan Marsh', 'https://southpark.fandom.com/wiki/Stan_Marsh', 'https://static.wikia.nocookie.net/southpark/images/c/c6/Stan-marsh-0.png/revision/latest', 4) ON CONFLICT (portrait_id) DO UPDATE SET display_name = EXCLUDED.display_name, page = EXCLUDED.page, image = EXCLUDED.image, sort_order = EXCLUDED.sort_order;
 
-INSERT INTO portraits (portrait_id, display_name, page, image, crop, width, height, sort_order)
-VALUES ('Shelly', 'Shelley Marsh', 'https://southpark.fandom.com/wiki/Shelley_Marsh', 'https://static.wikia.nocookie.net/southpark/images/3/3b/Shelly.png/revision/latest', '-20 -10 760 760', 720, 1064, 5) ON CONFLICT (portrait_id) DO UPDATE SET display_name = EXCLUDED.display_name, page = EXCLUDED.page, image = EXCLUDED.image, crop = EXCLUDED.crop, width = EXCLUDED.width, height = EXCLUDED.height, sort_order = EXCLUDED.sort_order;
+INSERT INTO portraits (portrait_id, display_name, page, image, sort_order)
+VALUES ('Shelly', 'Shelley Marsh', 'https://southpark.fandom.com/wiki/Shelley_Marsh', 'https://static.wikia.nocookie.net/southpark/images/3/3b/Shelly.png/revision/latest', 5) ON CONFLICT (portrait_id) DO UPDATE SET display_name = EXCLUDED.display_name, page = EXCLUDED.page, image = EXCLUDED.image, sort_order = EXCLUDED.sort_order;
 
-INSERT INTO portraits (portrait_id, display_name, page, image, crop, width, height, sort_order)
-VALUES ('Kyle', 'Kyle Broflovski', 'https://southpark.fandom.com/wiki/Kyle_Broflovski', 'https://static.wikia.nocookie.net/southpark/images/9/95/Kyle-broflovski.png/revision/latest?cb=20190411033301', '-20 -10 790 790', 753, 935, 6) ON CONFLICT (portrait_id) DO UPDATE SET display_name = EXCLUDED.display_name, page = EXCLUDED.page, image = EXCLUDED.image, crop = EXCLUDED.crop, width = EXCLUDED.width, height = EXCLUDED.height, sort_order = EXCLUDED.sort_order;
+INSERT INTO portraits (portrait_id, display_name, page, image, sort_order)
+VALUES ('Kyle', 'Kyle Broflovski', 'https://southpark.fandom.com/wiki/Kyle_Broflovski', 'https://static.wikia.nocookie.net/southpark/images/9/95/Kyle-broflovski.png/revision/latest?cb=20190411033301', 6) ON CONFLICT (portrait_id) DO UPDATE SET display_name = EXCLUDED.display_name, page = EXCLUDED.page, image = EXCLUDED.image, sort_order = EXCLUDED.sort_order;
 
-INSERT INTO portraits (portrait_id, display_name, page, image, crop, width, height, sort_order)
-VALUES ('SouthParkElementary', 'South Park Elementary', 'https://southpark.fandom.com/wiki/South_Park_Elementary', 'https://static.wikia.nocookie.net/southpark/images/1/12/School_7.png/revision/latest?cb=20180414152359', '420 0 1080 1080', 1920, 1080, 7) ON CONFLICT (portrait_id) DO UPDATE SET display_name = EXCLUDED.display_name, page = EXCLUDED.page, image = EXCLUDED.image, crop = EXCLUDED.crop, width = EXCLUDED.width, height = EXCLUDED.height, sort_order = EXCLUDED.sort_order;
+INSERT INTO portraits (portrait_id, display_name, page, image, sort_order)
+VALUES ('SouthParkElementary', 'South Park Elementary', 'https://southpark.fandom.com/wiki/South_Park_Elementary', 'https://static.wikia.nocookie.net/southpark/images/1/12/School_7.png/revision/latest?cb=20180414152359', 7) ON CONFLICT (portrait_id) DO UPDATE SET display_name = EXCLUDED.display_name, page = EXCLUDED.page, image = EXCLUDED.image, sort_order = EXCLUDED.sort_order;
 
-INSERT INTO portraits (portrait_id, display_name, page, image, crop, width, height, sort_order)
-VALUES ('Kenny', 'Kenny McCormick', 'https://southpark.fandom.com/wiki/Kenny_McCormick', 'https://static.wikia.nocookie.net/southpark/images/f/f3/Kenny-mccormick.png/revision/latest', '10 0 840 840', 858, 948, 8) ON CONFLICT (portrait_id) DO UPDATE SET display_name = EXCLUDED.display_name, page = EXCLUDED.page, image = EXCLUDED.image, crop = EXCLUDED.crop, width = EXCLUDED.width, height = EXCLUDED.height, sort_order = EXCLUDED.sort_order;
+INSERT INTO portraits (portrait_id, display_name, page, image, sort_order)
+VALUES ('Kenny', 'Kenny McCormick', 'https://southpark.fandom.com/wiki/Kenny_McCormick', 'https://static.wikia.nocookie.net/southpark/images/f/f3/Kenny-mccormick.png/revision/latest', 8) ON CONFLICT (portrait_id) DO UPDATE SET display_name = EXCLUDED.display_name, page = EXCLUDED.page, image = EXCLUDED.image, sort_order = EXCLUDED.sort_order;
 
-INSERT INTO portraits (portrait_id, display_name, page, image, crop, width, height, sort_order)
-VALUES ('Butters', 'Butters Stotch', 'https://southpark.fandom.com/wiki/Butters_Stotch', 'https://static.wikia.nocookie.net/southpark/images/0/06/ButtersStotch.png/revision/latest', '-20 -10 670 670', 627, 992, 9) ON CONFLICT (portrait_id) DO UPDATE SET display_name = EXCLUDED.display_name, page = EXCLUDED.page, image = EXCLUDED.image, crop = EXCLUDED.crop, width = EXCLUDED.width, height = EXCLUDED.height, sort_order = EXCLUDED.sort_order;
+INSERT INTO portraits (portrait_id, display_name, page, image, sort_order)
+VALUES ('Butters', 'Butters Stotch', 'https://southpark.fandom.com/wiki/Butters_Stotch', 'https://static.wikia.nocookie.net/southpark/images/0/06/ButtersStotch.png/revision/latest', 9) ON CONFLICT (portrait_id) DO UPDATE SET display_name = EXCLUDED.display_name, page = EXCLUDED.page, image = EXCLUDED.image, sort_order = EXCLUDED.sort_order;
 
-INSERT INTO portraits (portrait_id, display_name, page, image, crop, width, height, sort_order)
-VALUES ('Ike', 'Ike Broflovski', 'https://southpark.fandom.com/wiki/Ike_Broflovski', 'https://static.wikia.nocookie.net/southpark/images/b/b7/Ike.png/revision/latest', '-10 -10 405 405', 385, 480, 10) ON CONFLICT (portrait_id) DO UPDATE SET display_name = EXCLUDED.display_name, page = EXCLUDED.page, image = EXCLUDED.image, crop = EXCLUDED.crop, width = EXCLUDED.width, height = EXCLUDED.height, sort_order = EXCLUDED.sort_order;
+INSERT INTO portraits (portrait_id, display_name, page, image, sort_order)
+VALUES ('Ike', 'Ike Broflovski', 'https://southpark.fandom.com/wiki/Ike_Broflovski', 'https://static.wikia.nocookie.net/southpark/images/b/b7/Ike.png/revision/latest', 10) ON CONFLICT (portrait_id) DO UPDATE SET display_name = EXCLUDED.display_name, page = EXCLUDED.page, image = EXCLUDED.image, sort_order = EXCLUDED.sort_order;
 
-INSERT INTO portraits (portrait_id, display_name, page, image, crop, width, height, sort_order)
-VALUES ('Cartman', 'Eric Cartman', 'https://southpark.fandom.com/wiki/Eric_Cartman', 'https://static.wikia.nocookie.net/southpark/images/c/c4/Eric-cartman.png/revision/latest', '100 -10 800 800', 968, 891, 11) ON CONFLICT (portrait_id) DO UPDATE SET display_name = EXCLUDED.display_name, page = EXCLUDED.page, image = EXCLUDED.image, crop = EXCLUDED.crop, width = EXCLUDED.width, height = EXCLUDED.height, sort_order = EXCLUDED.sort_order;
+INSERT INTO portraits (portrait_id, display_name, page, image, sort_order)
+VALUES ('Cartman', 'Eric Cartman', 'https://southpark.fandom.com/wiki/Eric_Cartman', 'https://static.wikia.nocookie.net/southpark/images/c/c4/Eric-cartman.png/revision/latest', 11) ON CONFLICT (portrait_id) DO UPDATE SET display_name = EXCLUDED.display_name, page = EXCLUDED.page, image = EXCLUDED.image, sort_order = EXCLUDED.sort_order;
 
-INSERT INTO portraits (portrait_id, display_name, page, image, crop, width, height, sort_order)
-VALUES ('Sheila', 'Sheila Broflovski', 'https://southpark.fandom.com/wiki/Sheila_Broflovski', 'https://static.wikia.nocookie.net/southparkfanon/images/5/53/SheilaBroflovski.png/revision/latest', '50 0 1400 1400', 1500, 2427, 12) ON CONFLICT (portrait_id) DO UPDATE SET display_name = EXCLUDED.display_name, page = EXCLUDED.page, image = EXCLUDED.image, crop = EXCLUDED.crop, width = EXCLUDED.width, height = EXCLUDED.height, sort_order = EXCLUDED.sort_order;
+INSERT INTO portraits (portrait_id, display_name, page, image, sort_order)
+VALUES ('Sheila', 'Sheila Broflovski', 'https://southpark.fandom.com/wiki/Sheila_Broflovski', 'https://static.wikia.nocookie.net/southparkfanon/images/5/53/SheilaBroflovski.png/revision/latest', 12) ON CONFLICT (portrait_id) DO UPDATE SET display_name = EXCLUDED.display_name, page = EXCLUDED.page, image = EXCLUDED.image, sort_order = EXCLUDED.sort_order;
 
-INSERT INTO portraits (portrait_id, display_name, page, image, crop, width, height, sort_order)
-VALUES ('Gerald', 'Gerald Broflovski', 'https://southpark.fandom.com/wiki/Gerald_Broflovski', 'https://static.wikia.nocookie.net/southpark/images/3/36/Gerald-broflovski.png/revision/latest', '-5 -10 420 420', 410, 1038, 13) ON CONFLICT (portrait_id) DO UPDATE SET display_name = EXCLUDED.display_name, page = EXCLUDED.page, image = EXCLUDED.image, crop = EXCLUDED.crop, width = EXCLUDED.width, height = EXCLUDED.height, sort_order = EXCLUDED.sort_order;
+INSERT INTO portraits (portrait_id, display_name, page, image, sort_order)
+VALUES ('Gerald', 'Gerald Broflovski', 'https://southpark.fandom.com/wiki/Gerald_Broflovski', 'https://static.wikia.nocookie.net/southpark/images/3/36/Gerald-broflovski.png/revision/latest', 13) ON CONFLICT (portrait_id) DO UPDATE SET display_name = EXCLUDED.display_name, page = EXCLUDED.page, image = EXCLUDED.image, sort_order = EXCLUDED.sort_order;
 
 -- ----------------------------------------------------------------------------
 -- PortraitAliases: The names a portrait answers to. A new thing whose name matches an alias gets that portrait.
@@ -3681,6 +3681,9 @@ VALUES ('grade-example', 'south-park', 'Show Stan’s details', NULL, 6, 'facts'
 INSERT INTO scenarios (scenario_id, graph, label, note, sort_order, button_group, is_primary, fact_baseline, layout, clears_selection, clears_form_message)
 VALUES ('reset-original', 'south-park', 'Reset example facts', NULL, 7, 'facts', FALSE, 'built-in', 'default', TRUE, TRUE) ON CONFLICT (scenario_id) DO UPDATE SET graph = EXCLUDED.graph, label = EXCLUDED.label, note = EXCLUDED.note, sort_order = EXCLUDED.sort_order, button_group = EXCLUDED.button_group, is_primary = EXCLUDED.is_primary, fact_baseline = EXCLUDED.fact_baseline, layout = EXCLUDED.layout, clears_selection = EXCLUDED.clears_selection, clears_form_message = EXCLUDED.clears_form_message;
 
+INSERT INTO scenarios (scenario_id, graph, label, note, sort_order, button_group, is_primary, fact_baseline, layout, clears_selection, clears_form_message)
+VALUES ('blank', 'south-park', 'Start blank', 'Every fact and every rule is switched off. Nothing is removed: each is still listed, with its switch.', 8, 'header', FALSE, 'all-off', 'default', TRUE, TRUE) ON CONFLICT (scenario_id) DO UPDATE SET graph = EXCLUDED.graph, label = EXCLUDED.label, note = EXCLUDED.note, sort_order = EXCLUDED.sort_order, button_group = EXCLUDED.button_group, is_primary = EXCLUDED.is_primary, fact_baseline = EXCLUDED.fact_baseline, layout = EXCLUDED.layout, clears_selection = EXCLUDED.clears_selection, clears_form_message = EXCLUDED.clears_form_message;
+
 -- ----------------------------------------------------------------------------
 -- ScenarioFactChanges: Fact changes a button makes after its baseline. A blank object key matches every listed value of the property.
 -- ----------------------------------------------------------------------------
@@ -3752,6 +3755,30 @@ VALUES ('reset-original:subclass', 'reset-original', 'subclass', FALSE) ON CONFL
 
 INSERT INTO scenario_rule_settings (scenario_rule_setting_id, scenario, rule, is_enabled)
 VALUES ('grade-example:subclass', 'grade-example', 'subclass', FALSE) ON CONFLICT (scenario_rule_setting_id) DO UPDATE SET scenario = EXCLUDED.scenario, rule = EXCLUDED.rule, is_enabled = EXCLUDED.is_enabled;
+
+INSERT INTO scenario_rule_settings (scenario_rule_setting_id, scenario, rule, is_enabled)
+VALUES ('blank:inverse', 'blank', 'inverse', FALSE) ON CONFLICT (scenario_rule_setting_id) DO UPDATE SET scenario = EXCLUDED.scenario, rule = EXCLUDED.rule, is_enabled = EXCLUDED.is_enabled;
+
+INSERT INTO scenario_rule_settings (scenario_rule_setting_id, scenario, rule, is_enabled)
+VALUES ('blank:symmetric', 'blank', 'symmetric', FALSE) ON CONFLICT (scenario_rule_setting_id) DO UPDATE SET scenario = EXCLUDED.scenario, rule = EXCLUDED.rule, is_enabled = EXCLUDED.is_enabled;
+
+INSERT INTO scenario_rule_settings (scenario_rule_setting_id, scenario, rule, is_enabled)
+VALUES ('blank:chain', 'blank', 'chain', FALSE) ON CONFLICT (scenario_rule_setting_id) DO UPDATE SET scenario = EXCLUDED.scenario, rule = EXCLUDED.rule, is_enabled = EXCLUDED.is_enabled;
+
+INSERT INTO scenario_rule_settings (scenario_rule_setting_id, scenario, rule, is_enabled)
+VALUES ('blank:domain', 'blank', 'domain', FALSE) ON CONFLICT (scenario_rule_setting_id) DO UPDATE SET scenario = EXCLUDED.scenario, rule = EXCLUDED.rule, is_enabled = EXCLUDED.is_enabled;
+
+INSERT INTO scenario_rule_settings (scenario_rule_setting_id, scenario, rule, is_enabled)
+VALUES ('blank:disjoint', 'blank', 'disjoint', FALSE) ON CONFLICT (scenario_rule_setting_id) DO UPDATE SET scenario = EXCLUDED.scenario, rule = EXCLUDED.rule, is_enabled = EXCLUDED.is_enabled;
+
+INSERT INTO scenario_rule_settings (scenario_rule_setting_id, scenario, rule, is_enabled)
+VALUES ('blank:subproperty', 'blank', 'subproperty', FALSE) ON CONFLICT (scenario_rule_setting_id) DO UPDATE SET scenario = EXCLUDED.scenario, rule = EXCLUDED.rule, is_enabled = EXCLUDED.is_enabled;
+
+INSERT INTO scenario_rule_settings (scenario_rule_setting_id, scenario, rule, is_enabled)
+VALUES ('blank:transitive', 'blank', 'transitive', FALSE) ON CONFLICT (scenario_rule_setting_id) DO UPDATE SET scenario = EXCLUDED.scenario, rule = EXCLUDED.rule, is_enabled = EXCLUDED.is_enabled;
+
+INSERT INTO scenario_rule_settings (scenario_rule_setting_id, scenario, rule, is_enabled)
+VALUES ('blank:subclass', 'blank', 'subclass', FALSE) ON CONFLICT (scenario_rule_setting_id) DO UPDATE SET scenario = EXCLUDED.scenario, rule = EXCLUDED.rule, is_enabled = EXCLUDED.is_enabled;
 
 -- ----------------------------------------------------------------------------
 -- NodeLayouts: Node positions in the graph's 380 by 480 drawing, one set per layout.
@@ -4028,6 +4055,15 @@ VALUES ('engine-label', 'Computed by') ON CONFLICT (page_text_id) DO UPDATE SET 
 
 INSERT INTO page_texts (page_text_id, text)
 VALUES ('engine-timing', '{ms} ms') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('engine-short-postgres', 'Postgres') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('engine-short-typescript', 'TypeScript') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('engine-short-owl', 'OWL & SHACL') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
 VALUES ('engine-unavailable', '{engine} is not available: {reason}') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
@@ -4588,6 +4624,75 @@ INSERT INTO page_texts (page_text_id, text)
 VALUES ('versions-make-first-already', 'This is already version 1.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
+VALUES ('versions-name-required', 'A version needs a name: say what this one is.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('versions-name-placeholder', 'Name this version') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('versions-save-new', 'Save v{number}') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('versions-pending', '{count} changes, not saved yet') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('versions-locked', 'Save these changes as v{number}, or discard them, before anything else here: switching, making v1 and resetting wait until you do.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('versions-twin-pending', 'These say the same as v{number}: saving goes back to it, under its name.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('versions-name-from-file', 'Taken in from {file}') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('versions-name-conflict', 'Kept over the changed {file}') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('bar-undo', 'Undo') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('bar-redo', 'Redo') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('undo-hint', 'Undo: {what}') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('redo-hint', 'Redo: {what}') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('undo-none', 'Nothing to undo') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('redo-none', 'Nothing to redo') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('undo-done', 'Undone: {what}.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('redo-done', 'Redone: {what}.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('undo-nothing', 'There is nothing to undo.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('redo-nothing', 'There is nothing to redo.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('edit-added', 'added {key} to {table}') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('edit-removed', 'removed {key} from {table}') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('edit-changed', 'changed {fields} of {key} in {table}') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('edit-more', '{what}, and {count} more') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('edit-derived', '{count} rows the rules read') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
 VALUES ('conflict-unsaved', '{file} changed on disk since this app loaded it (saved from its rulebook editor, or by hand), and this app has {count} unsaved changes. Which version do you want to keep?') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
@@ -4717,7 +4822,7 @@ INSERT INTO page_texts (page_text_id, text)
 VALUES ('version-label-short', 'v{number}') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
-VALUES ('bar-save-hint', 'Saves the rows as the next version, in this app''s database. No rulebook file is written: Make v1 on the Versions page does that.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+VALUES ('bar-save-hint', 'Opens the Versions page, where this version is named and saved as the next one, in this app''s database. No rulebook file is written: Make v1 there does that. Ctrl or Command S does the same.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
 VALUES ('peek-button', 'Graph') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
@@ -4813,7 +4918,7 @@ INSERT INTO page_texts (page_text_id, text)
 VALUES ('owl-check-unavailable', 'HermiT could not be asked: {reason}') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
-VALUES ('owl-download', 'Download as OWL') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+VALUES ('owl-download', 'Download the ontology as OWL') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
 VALUES ('concepts-transitive', 'Transitive: carries along itself (an ancestor of an ancestor is an ancestor)') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
@@ -4859,6 +4964,111 @@ VALUES ('linkml-import-stale', 'The rows changed while the LinkML data was being
 
 INSERT INTO page_texts (page_text_id, text)
 VALUES ('footer-swap', 'In this rebuild the Domain and range rule concludes Student where Talisman’s explainer concludes Person; Person is stated.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('bar-blank', 'Start blank') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('line-label', 'One model, ten forms:') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('brand', 'Effortless') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('brand-v2', 'One model, ten forms') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('brand-v1', 'One town, four sides') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('brand-home-hint', '{app}: back to where it starts') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('brand-to-v2', 'New: {app}') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('brand-to-v2-hint', 'The new way through this town: a line of ten stops, each showing the model in one more form with the town''s graph beside it.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('apps-heading', 'Two ways through the same town') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('app-v2-text', 'A line of ten stops. Each shows the model in one more form, with the town''s graph beside it.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('app-v1-text', 'Four tabs: Talisman''s explainer and the town as two sides of one coin, then the forms down the line. The five-part series One Town, One Ontology shows this one.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('app-here', 'You are here') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('app-open', 'Open') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('stop-page-title', 'South Park: {stop}') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('stop-graph-label', 'The town''s graph, always in view') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('stop-maximize', 'Give this side the whole page') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('stop-restore', 'Show both sides again') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('stop-resize', 'Drag to give one side more room; double-click to put it back') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('stop-adds', 'What you can add here: {adds}') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('stop-next', 'Next: {stop}') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('stop-next-first', 'Back to the {stop}') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('stop-file-hint', 'Download the file with the buttons under this stop, change it in a tool of your own and upload it again: the graph beside this page follows.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('stop-owl-tab-owl', 'OWL') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('stop-owl-tab-shacl', 'SHACL (read only)') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('stop-owl-lines', '{count} lines') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('stop-owl-apply', 'Apply the text') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('stop-owl-undo', 'Undo my edits') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('stop-owl-apply-hint', 'The text is taken the way an uploaded file is: it is the whole ontology, and it arrives as unsaved changes. A line that cannot be read is named, and nothing is taken until it is fixed.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('stop-owl-shacl-hint', 'The checks the build writes from the town''s model. A shape checks the data in hand; it cannot say what follows, so it is only read.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('stop-linkml-schema', 'The schema (read here)') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('stop-linkml-data', 'The data') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('stop-linkml-refresh', 'Write the LinkML again') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('stop-linkml-hint', 'The data is taken the way an uploaded data file is: it is the whole data, laid in place of the rows, and it arrives as unsaved changes. The schema is written from the rulebook.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('bar-blank-hint', 'Switch every fact and every rule off, to build the town up from nothing. Nothing is removed, and nothing is saved until you save.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('bar-blank-done', 'Every fact and every rule is switched off. Nothing was removed.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 -- ----------------------------------------------------------------------------
 -- Engines: The execution engines the page can be computed by. Each is a build output of this rulebook.
@@ -4958,6 +5168,39 @@ VALUES ('sdlaf-editor', 'Rulebook editor', 'The generated editor for tables, fie
 
 INSERT INTO rulebook_tools (rulebook_tool_id, label, adds, href, link_text, sort_order, form)
 VALUES ('sdlaf-rulebook', 'The rulebook', 'One JSON file holds the model''s rulebook, one field or one row per line. Save writes it with the ontology''s.', '/file.html?form=sdlaf', 'Open the file', 10, 'sdlaf') ON CONFLICT (rulebook_tool_id) DO UPDATE SET label = EXCLUDED.label, adds = EXCLUDED.adds, href = EXCLUDED.href, link_text = EXCLUDED.link_text, sort_order = EXCLUDED.sort_order, form = EXCLUDED.form;
+
+-- ----------------------------------------------------------------------------
+-- Stops: The line of stops, where the app opens: the forms one rulebook is shown in, in walking order. Every stop is the same page: its own editor on the left, the town's graph on the right.
+-- ----------------------------------------------------------------------------
+INSERT INTO stops (stop_id, number, label, chip_label, shows, adds, editor_path, form, file_kind)
+VALUES ('graph', 1, 'Graph', 'Graph', 'Talisman''s explainer: the cast, the links between them and what follows.', 'A fact, by the form or by dragging one person onto another; a rule, by its switch.', '/v1/index.html?frame=editor', 'ontology', NULL) ON CONFLICT (stop_id) DO UPDATE SET number = EXCLUDED.number, label = EXCLUDED.label, chip_label = EXCLUDED.chip_label, shows = EXCLUDED.shows, adds = EXCLUDED.adds, editor_path = EXCLUDED.editor_path, form = EXCLUDED.form, file_kind = EXCLUDED.file_kind;
+
+INSERT INTO stops (stop_id, number, label, chip_label, shows, adds, editor_path, form, file_kind)
+VALUES ('owl', 2, 'OWL and SHACL', 'OWL and SHACL', 'The Turtle an ontologist opens, edited on the page, and the SHACL checks beside it, which are only read.', 'An axiom or a fact, typed into the text, or into the file in a tool such as Protégé.', '/v2/stop-owl.html?frame=editor', 'ontology', 'owl') ON CONFLICT (stop_id) DO UPDATE SET number = EXCLUDED.number, label = EXCLUDED.label, chip_label = EXCLUDED.chip_label, shows = EXCLUDED.shows, adds = EXCLUDED.adds, editor_path = EXCLUDED.editor_path, form = EXCLUDED.form, file_kind = EXCLUDED.file_kind;
+
+INSERT INTO stops (stop_id, number, label, chip_label, shows, adds, editor_path, form, file_kind)
+VALUES ('linkml', 3, 'LinkML', 'LinkML', 'The same model as a LinkML schema and its data; the data is edited on the page.', 'An individual or a fact, in the data file.', '/v2/stop-linkml.html?stop=linkml&frame=editor', 'concept', 'linkml') ON CONFLICT (stop_id) DO UPDATE SET number = EXCLUDED.number, label = EXCLUDED.label, chip_label = EXCLUDED.chip_label, shows = EXCLUDED.shows, adds = EXCLUDED.adds, editor_path = EXCLUDED.editor_path, form = EXCLUDED.form, file_kind = EXCLUDED.file_kind;
+
+INSERT INTO stops (stop_id, number, label, chip_label, shows, adds, editor_path, form, file_kind)
+VALUES ('ontology', 4, 'Ontology editor', 'Ontology', 'The OWL as tables: things, properties, statements, axioms and rules.', 'A property, an axiom or a statement.', '/v1/admin.html?frame=editor', 'ontology', NULL) ON CONFLICT (stop_id) DO UPDATE SET number = EXCLUDED.number, label = EXCLUDED.label, chip_label = EXCLUDED.chip_label, shows = EXCLUDED.shows, adds = EXCLUDED.adds, editor_path = EXCLUDED.editor_path, form = EXCLUDED.form, file_kind = EXCLUDED.file_kind;
+
+INSERT INTO stops (stop_id, number, label, chip_label, shows, adds, editor_path, form, file_kind)
+VALUES ('concepts', 5, 'Concept editor', 'Concepts', 'A table per class and per property, as a domain expert would lay it out.', 'A class, a property or a row.', '/v1/concepts.html?frame=editor', 'concept', NULL) ON CONFLICT (stop_id) DO UPDATE SET number = EXCLUDED.number, label = EXCLUDED.label, chip_label = EXCLUDED.chip_label, shows = EXCLUDED.shows, adds = EXCLUDED.adds, editor_path = EXCLUDED.editor_path, form = EXCLUDED.form, file_kind = EXCLUDED.file_kind;
+
+INSERT INTO stops (stop_id, number, label, chip_label, shows, adds, editor_path, form, file_kind)
+VALUES ('postgres', 6, 'Postgres database', 'Postgres', 'The town as the tables of the database generated from the rulebook, where a fact is a row and a rule is a column.', 'A row: a person, or a link between two people.', '/v1/sdlaf.html?frame=tables', 'sdlaf', NULL) ON CONFLICT (stop_id) DO UPDATE SET number = EXCLUDED.number, label = EXCLUDED.label, chip_label = EXCLUDED.chip_label, shows = EXCLUDED.shows, adds = EXCLUDED.adds, editor_path = EXCLUDED.editor_path, form = EXCLUDED.form, file_kind = EXCLUDED.file_kind;
+
+INSERT INTO stops (stop_id, number, label, chip_label, shows, adds, editor_path, form, file_kind)
+VALUES ('rulebook', 7, 'Rulebook editor', 'Rulebook', 'The general-purpose editor every Effortless rulebook gets, on the town''s rulebook: a tool that knows nothing about the town edits it.', 'A row, a field or a formula; its own Save brings it back.', '/v1/editor.html?form=sdlaf&frame=editor', 'sdlaf', NULL) ON CONFLICT (stop_id) DO UPDATE SET number = EXCLUDED.number, label = EXCLUDED.label, chip_label = EXCLUDED.chip_label, shows = EXCLUDED.shows, adds = EXCLUDED.adds, editor_path = EXCLUDED.editor_path, form = EXCLUDED.form, file_kind = EXCLUDED.file_kind;
+
+INSERT INTO stops (stop_id, number, label, chip_label, shows, adds, editor_path, form, file_kind)
+VALUES ('portal', 8, 'Concept Portal', 'Concept Portal', 'A page made for this town, on the same model: screens named for what people do, not for tables.', 'Whatever its screens allow.', '/sdlaf-model/office/', 'sdlaf', NULL) ON CONFLICT (stop_id) DO UPDATE SET number = EXCLUDED.number, label = EXCLUDED.label, chip_label = EXCLUDED.chip_label, shows = EXCLUDED.shows, adds = EXCLUDED.adds, editor_path = EXCLUDED.editor_path, form = EXCLUDED.form, file_kind = EXCLUDED.file_kind;
+
+INSERT INTO stops (stop_id, number, label, chip_label, shows, adds, editor_path, form, file_kind)
+VALUES ('excel', 9, 'Excel', 'Excel', 'The workbook: a sheet per table, and every rule a live formula.', 'A row or a cell, in Excel.', '/v2/stop-file.html?stop=excel&frame=editor', 'sdlaf', 'excel') ON CONFLICT (stop_id) DO UPDATE SET number = EXCLUDED.number, label = EXCLUDED.label, chip_label = EXCLUDED.chip_label, shows = EXCLUDED.shows, adds = EXCLUDED.adds, editor_path = EXCLUDED.editor_path, form = EXCLUDED.form, file_kind = EXCLUDED.file_kind;
+
+INSERT INTO stops (stop_id, number, label, chip_label, shows, adds, editor_path, form, file_kind)
+VALUES ('docs', 10, 'Docs', 'Docs', 'The rules in plain language, in 16 languages.', 'Nothing: this stop is only read.', '/sdlaf-model/rulespeak/rulespeak.html', 'sdlaf', NULL) ON CONFLICT (stop_id) DO UPDATE SET number = EXCLUDED.number, label = EXCLUDED.label, chip_label = EXCLUDED.chip_label, shows = EXCLUDED.shows, adds = EXCLUDED.adds, editor_path = EXCLUDED.editor_path, form = EXCLUDED.form, file_kind = EXCLUDED.file_kind;
 
 -- ----------------------------------------------------------------------------
 -- ERBRoles: A named role that users hold. Its default CRUD and default row filter apply to every table unless an ERBRoleTablePermissions row overrides them. Each role becomes a database role and gets its own schema of permitted views.

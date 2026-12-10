@@ -69,7 +69,7 @@
       "IsSSoTTranspiler": false,
       "Name": "rulebooktopostgres",
       "RelativePath": "/postgres-bootstrap",
-      "CommandLine": "rulebook-to-postgres -i ../effortless-rulebook/effortless-rulebook.json -p stage=dev -p database=erb_talismans_southpark_ontology -p memo_fields=Firings.RuleEnabled,Statements.IsInEffect,Statements.CountOfFiringsInRound1,Statements.CountOfFiringsInRound2,Statements.CountOfFiringsInRound3,Statements.CountOfFiringsInRound4,Statements.CountOfFiringsInRound5,Statements.CountOfFiringsInRound6,Statements.CountOfPendingFirings,Statements.FirstRoundOneOrderKey,Statements.FirstFiredOrderKey,Things.CountAsPlace,Things.CountOfChildren,Things.CountOfGrandchildren,Things.CountOfDescendants,Things.CountAsSubject,Things.CountAsObject,Graphs.CountOfStatedFacts,Graphs.CountOfConclusions,Graphs.CountOfViolations,Graphs.CountOfPendingConclusions,Graphs.CountOfFactsToAdd,Graphs.NextFactSortOrder,Graphs.MaxActivationSeq,Graphs.MaxListedSortOrder,Graphs.MaxSortOrder",
+      "CommandLine": "rulebook-to-postgres -i ../effortless-rulebook/effortless-rulebook.json -p stage=dev -p database=erb_talismans_southpark_ontology -p memo_fields=Firings.RuleEnabled,Statements.IsInEffect,Statements.CountOfFiringsInRound1,Statements.CountOfFiringsInRound2,Statements.CountOfFiringsInRound3,Statements.CountOfPendingFirings,Statements.FirstRoundOneOrderKey,Statements.FirstFiredOrderKey,Things.CountAsPlace,Things.CountOfChildren,Things.CountOfGrandchildren,Things.CountOfDescendants,Things.CountAsSubject,Things.CountAsObject,Graphs.CountOfStatedFacts,Graphs.CountOfConclusions,Graphs.CountOfViolations,Graphs.CountOfPendingConclusions,Graphs.CountOfFactsToAdd,Graphs.NextFactSortOrder,Graphs.MaxActivationSeq,Graphs.MaxListedSortOrder,Graphs.MaxSortOrder",
       "IsDisabled": false,
       "LastVersionUsed": "v2026.12.04.0140",
       "LastUrl": "https://effortless-rulebook-to-postgres-v2026-12-04-0140-cmvbd4phczmeg.7pktzg2z971j0.cpln.app",
@@ -124,6 +124,16 @@
       "LastVersionUsed": "v2026.12.04.1411",
       "LastUrl": "https://effortless-rulebook-to-documenta-v2026-12-04-1411-cmvbd4phczmeg.7pktzg2z971j0.cpln.app",
       "Description": "Every rule in plain language, in 16 languages (documentation.html and documentation.<language>.md). The step keeps its name, which the canonical project shape looks for; it names rulebook-to-documentation itself, the tool rulebook-to-rulespeak forwards to. It writes inside the app's folder because the 28 MB page is not committed: a published stage has only what is committed and what the steps inside the app's folder make at publish, and from the project root the page was missing there (404, found 2026-12-02)."
+    },
+    {
+      "IsSSoTTranspiler": false,
+      "Name": "townrulebooktodocumentation",
+      "RelativePath": "/app/public/town-docs",
+      "CommandLine": "rulebook-to-documentation -i ../../../talismans-southpark-sdlaf/effortless-rulebook/talismans-southpark-sdlaf-rulebook.json -p languages=all -p rulespeak=true",
+      "IsDisabled": false,
+      "LastVersionUsed": "v2026.12.04.1411",
+      "LastUrl": "https://effortless-rulebook-to-documenta-v2026-12-04-1411-cmvbd4phczmeg.7pktzg2z971j0.cpln.app",
+      "Description": "The town model's rules in plain language, in 16 languages, with the language picker (the Docs stop, /town-docs/documentation.html). Written inside the app's folder for the same reason as the ontology's: the page is 25 MB, is not committed, and a published stage only has what the steps inside the app's folder make at publish. The model's own folder keeps its English page (rulebooktorulespeak there)."
     },
     {
       "IsSSoTTranspiler": false,

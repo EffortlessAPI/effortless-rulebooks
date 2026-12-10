@@ -411,6 +411,11 @@ class PostgresEngine {
   tookMs(started) { return Date.now() - started; }
 }
 
+// The live rows mirrored into another database built from the same rulebook (a rulebook editor's own: it
+// shows its base tables, so it follows along when they are level with the rows here). The same mirror the
+// Postgres engine writes, never a second one.
+export const mirrorOf = (options) => new PostgresEngine(options);
+
 // ---------------------------------------------------------------------------
 // One rulebook's engines: ws holds its live rows, projectDir its generated substrates and
 // databaseUrl its database. Which engines there are is the Engines table of the app's

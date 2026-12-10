@@ -62,7 +62,7 @@ const wording = (cells) => cells.filter((c) => WORDING.test(c.field)).map((c) =>
 test('tab 1: a conclusion opens onto the rule behind it, not the words of its card', async () => {
   const PORT = 43281;
   const app = await startApp({ engine: 'typescript', port: PORT, env });
-  const page = await openPage(`http://127.0.0.1:${PORT}/`);
+  const page = await openPage(`http://127.0.0.1:${PORT}/index.html`);
   try {
     await app.api('POST', '/api/rules/chain/switch', { on: true });
     await page.until(`document.body.dataset.engine && document.querySelector('#steps [aria-current="page"]')`, 'her page');

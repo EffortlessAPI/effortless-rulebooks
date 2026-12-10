@@ -1,0 +1,194 @@
+/* A page shown inside a stop of the line (admin-shared.js adds this sheet when the address says ?frame=):
+   the stop's page has the header's rows, so here only its tray is drawn (what an action answered, a conflict). */
+html.framed .app-header .band { display: none; }
+html.framed .backline { display: none; }
+/* ?frame=graph: the town's graph alone (its key, its alarms and the rule switches under it), on the right of every stop. */
+html.framed-graph .town-head, html.framed-graph #tabs, html.framed-graph #tab-model, html.framed-graph .town-foot { display: none; }
+/* The town's totals on top; under them the graph, with what follows as a narrow list to its right (a panel of its
+   own that scrolls, there only while something follows); then the key and the rule switches. The graph keeps its
+   room: in a frame too short for all of it the page scrolls, and the graph stays at the top. */
+html.framed-graph, html.framed-graph body { height: 100%; }
+html.framed-graph body { margin: 0; padding: 0; display: flex; flex-direction: column; overflow: hidden auto; }
+html.framed-graph .town-grid { flex: 1 0 auto; display: grid; grid-template-columns: minmax(0, 1fr) var(--follows, minmax(200px, 34%)); grid-template-rows: auto minmax(300px, 1fr) auto auto auto; gap: 0 8px; padding: 8px 10px 6px; align-items: stretch; }
+html.framed-graph .stage { display: contents; }
+html.framed-graph .stage > * { grid-column: 1 / -1; }
+html.framed-graph .stage > svg#graph { grid-column: 1; grid-row: 2; width: 100%; height: 100%; min-height: 300px; margin: 0; }
+html.framed-graph .town-grid.nothing-follows .stage > svg#graph { grid-column: 1 / -1; }
+html.framed-graph .town-grid.nothing-follows .town-main { display: none; }
+html.framed-graph .stage-head { flex-wrap: nowrap; align-items: flex-start; }
+html.framed-graph .stage-head h2 { display: none; }
+html.framed-graph .headline div { min-width: 0; flex-direction: row; align-items: baseline; gap: 6px; padding: 2px 10px; }
+html.framed-graph .headline dd { font-size: 1.05rem; }
+.graph-bar { margin-left: auto; flex: none; }
+.graph-bar .pop-open { width: 26px; padding: 3px 0; font-size: 0.82rem; font-weight: 600; border-radius: 999px; border: 1px solid var(--line); background: var(--panel); color: var(--quiet); }
+.graph-bar .pop-open[aria-expanded="true"] { background: var(--ink); border-color: var(--ink); color: var(--panel); }
+html.framed-graph .key [data-text="key-help-graph"] { display: none; }
+html.framed-graph body[data-pop-open="help"] .key [data-text="key-help-graph"] { display: block; flex-basis: 100%; }
+/* What follows: plain small text in the colour of a conclusion, the two ends of each in bold; the rule that drew it
+   shows on hover, and pointing at one lights it in the graph. The panel is as tall as the graph and scrolls. */
+html.framed-graph .town-main { display: block; grid-column: 2; grid-row: 2; height: 0; min-height: 100%; overflow: hidden auto; padding: 0 0 0 8px; border-left: 4px solid var(--line); position: relative; }
+html.framed-graph .town-main:hover, html.framed-graph body.resizing-follows .town-main { border-left-color: var(--fx); }
+/* The bar down the panel's edge: dragged to give what follows more or less room. */
+.follows-bar { position: absolute; left: -6px; top: 0; bottom: 0; width: 10px; cursor: col-resize; z-index: 2; touch-action: none; }
+body.resizing-follows { cursor: col-resize; user-select: none; }
+html.framed-graph .town-main > :not(.follows):not(.follows-bar) { display: none; }
+html.framed-graph .follows { border: 0; padding: 0; background: transparent; box-shadow: none; }
+html.framed-graph .follows .defined-title { margin: 8px 0 4px; font-size: 0.66rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--quiet); border-top: 1px dashed var(--line); padding-top: 6px; }
+html.framed-graph .follows h2 { position: sticky; top: 0; margin: 0 0 4px; padding-bottom: 2px; background: var(--snow); font-size: 0.66rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--quiet); }
+html.framed-graph .follows .hint { display: none; }
+html.framed-graph .follows .inferred { display: block; }
+html.framed-graph .inferred li { display: block; padding: 1px 0; border: 0; border-radius: 0; background: none; font-size: 10pt; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; line-height: 1.3; color: var(--fx); cursor: default; }
+html.framed-graph .inferred li.clash { color: var(--alarm); background: none; }
+html.framed-graph .inferred li:hover { background: var(--fx-soft); }
+html.framed-graph .inferred .by { display: none; margin: 0 0 0 4px; padding: 0 5px; font-size: 0.62rem; }
+html.framed-graph .inferred li:hover .by { display: inline-block; }
+html.framed-graph .inferred .triple { display: inline; font-size: inherit; }
+html.framed-graph .inferred .triple > * { display: inline; color: inherit; }
+html.framed-graph .inferred .triple b { font-weight: 800; color: var(--ink); }
+html.framed-graph .inferred .triple i { font-weight: 400; }
+html.framed-graph .inferred .triple i::before, html.framed-graph .inferred .triple i::after { content: " "; }
+/* The rule switches: always there under the graph, a name and a tick each; what a rule says is its hover. */
+html.framed-graph .rulebox { margin: 4px 0 0; padding: 6px 0 0; border-top: 1px solid var(--line); }
+html.framed-graph .rulebox h3, html.framed-graph .rulebox .hint, html.framed-graph .rules .rule-desc { display: none; }
+html.framed-graph ul.rules { display: flex; flex-direction: row; flex-wrap: wrap; gap: 4px 5px; align-items: center; margin-top: 0; }
+html.framed-graph ul.rules li { flex: none; }
+html.framed-graph ul.rules li.rules-added { margin: 0 2px 0 6px; padding: 0; border: 0; font-size: 0.68rem; }
+html.framed-graph .rules label.row { height: auto; padding: 1px 9px 1px 7px; gap: 5px; border-radius: 999px; font-size: 0.8rem; align-items: center; }
+html.framed-graph .rules label.row > span { display: inline-flex; align-items: center; gap: 5px; }
+html.framed-graph .rules .effects { display: inline-flex; gap: 3px; margin: 0; }
+html.framed-graph .rules .effect { font-size: 0; padding: 0; border: 0; background: none; }
+html.framed-graph .rules .effect:not(.some) { display: none; }
+html.framed-graph .rules .effect b { font-size: 0.72rem; padding: 0 5px; border-radius: 999px; background: var(--fx); color: var(--on-accent); }
+html.framed-graph .rules .effect.clash b { background: var(--alarm); }
+html.framed-graph .rules .setting .setting-value { width: 3.6em; margin: 0 2px; padding: 0 4px; }
+html.framed-graph .town .key, html.framed-graph .key { font-size: 0.74rem; padding-top: 2px; margin-top: 0; }
+/* ?frame=tables: the town without its graph, which is beside it. */
+html.framed-tables .town-head, html.framed-tables .town-grid { display: none; }
+
+/* ---- ?frame=graph: the town's graph beside a stop, edited by hand ---- */
+html.framed-graph .key [data-text="key-help"] { flex-basis: 100%; }
+/* The link about to be stated: an arrow from the edge of one person to the pointer, or to the edge of the other. */
+#graph #rubber { stroke: var(--fx); stroke-width: 2.5; stroke-dasharray: 6 5; stroke-linecap: round; pointer-events: none; }
+#graph .node.target .shape { stroke: var(--fx); stroke-width: 4; }
+html.framed-graph #graph .node { cursor: grab; }
+/* The ring round a person: where a link is drawn from. It shows when the pointer is on them. */
+#graph .ring { fill: none; stroke: transparent; stroke-width: 11; pointer-events: stroke; cursor: crosshair; }
+#graph .node:hover .ring { stroke: color-mix(in srgb, var(--fx) 22%, transparent); }
+#graph .ring:hover { stroke: color-mix(in srgb, var(--fx) 50%, transparent); }
+#graph .node-edit { opacity: 0; cursor: pointer; transition: opacity .12s; }
+#graph .node:hover .node-edit, #graph .node:focus .node-edit, #graph .node.sel .node-edit { opacity: 1; }
+#graph .node-edit circle { fill: var(--fx); stroke: var(--panel); stroke-width: 1.5; }
+#graph .node-edit path { fill: var(--panel); stroke: none; }
+/* The values of whoever is picked, beside them. */
+#graph .node-values { pointer-events: none; }
+#graph .node-values rect { fill: var(--panel); stroke: var(--fx); stroke-width: 1.2; filter: drop-shadow(0 2px 4px rgb(0 0 0 / 0.18)); }
+#graph .node-values text { font-size: 11px; fill: var(--quiet); stroke: none; }
+#graph .node-values tspan { font-weight: 700; fill: var(--ink); }
+/* A class, as a node of the graph (what somebody is, stated or concluded). */
+#graph .node.class-node .shape { stroke-dasharray: 4 3; fill: var(--panel); }
+#graph .node.class-node text.initial { fill: var(--quiet); }
+#graph .bench line { stroke: var(--line); stroke-dasharray: 3 5; }
+#graph .bench text { font-size: 11px; fill: var(--quiet); stroke: none; }
+#graph .node.waiting { opacity: 0.8; }
+#graph .node.waiting text { font-size: 11px; }
+/* The link menu, as a small menu: its title with an x (and a bin for a link that is there), then the choices. */
+.link-menu.compact { gap: 2px; padding: 8px; min-width: 200px; border-radius: 10px; }
+.link-menu.compact .menu-title { display: flex; align-items: center; gap: 4px; margin: 0 0 4px; padding-bottom: 6px; border-bottom: 1px solid var(--line); font-size: 0.9rem; }
+.link-menu.compact .menu-title span { flex: 1; min-width: 0; }
+.link-menu.compact button { border: 0; background: transparent; padding: 5px 8px; border-radius: 7px; font-weight: 500; font-size: 0.9rem; }
+.link-menu.compact button:hover { background: var(--fx-soft); }
+.link-menu.compact button.icon { flex: none; padding: 4px; line-height: 0; color: var(--quiet); }
+.link-menu.compact button.icon svg { fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.link-menu.compact button.icon.danger { color: var(--alarm); }
+.link-menu.compact .menu-retarget { display: flex; flex-direction: column; gap: 3px; margin-top: 4px; padding: 6px 8px 2px; border-top: 1px solid var(--line); font-size: 0.82rem; color: var(--quiet); }
+/* One individual's card, beside them on the graph: it opens when their pencil is pointed at. */
+dialog.person-pop { position: fixed; margin: 0; z-index: 45; border: 1px solid var(--line); border-radius: 14px; padding: 0; width: min(360px, calc(100vw - 16px)); max-height: calc(100vh - 16px); overflow: auto;
+  background: var(--panel); color: var(--ink); box-shadow: 0 12px 36px rgba(0,0,0,.28); }
+dialog.person-pop .person.card { border: 0; margin: 0; }
+dialog.person-pop .pop-close { position: absolute; top: 6px; right: 6px; margin: 0; z-index: 1; }
+
+/* ---- ?frame=tables: the whole model, as a database tool shows a database ---- */
+html.framed-tables #tabs, html.framed-tables .town-main, html.framed-tables .town-foot, html.framed-tables [data-text="model-hint"] { display: none; }
+html.framed-tables #tab-model { display: grid; grid-template-columns: 210px minmax(0, 1fr); gap: 0; margin: 0; min-height: 100vh; }
+html.framed-tables #model-index { display: flex; flex-direction: column; align-items: stretch; gap: 1px; padding: 10px 8px; margin: 0; border-right: 1px solid var(--line); background: var(--panel);
+  font: 0.8rem/1.3 ui-monospace, "SF Mono", Menlo, monospace; position: sticky; top: 0; align-self: start; max-height: 100vh; overflow: auto; }
+html.framed-tables #model-index .only-used { font-family: var(--body); font-size: 0.8rem; padding: 2px 6px 8px; color: var(--ink); }
+html.framed-tables #model-index .list-title { margin: 8px 6px 3px; font-family: var(--body); font-size: 0.68rem; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase; color: var(--quiet); }
+html.framed-tables #model-index button { display: flex; justify-content: space-between; gap: 8px; border: 0; background: transparent; padding: 4px 8px; border-radius: 6px; font: inherit; font-weight: 500; text-align: left; color: var(--ink); }
+html.framed-tables #model-index button small { color: var(--quiet); font-variant-numeric: tabular-nums; }
+html.framed-tables #model-index button:hover { background: var(--sdlaf-soft); }
+html.framed-tables #model-index button[aria-pressed="true"] { background: var(--sdlaf); color: var(--panel); }
+html.framed-tables #model-index button[aria-pressed="true"] span, html.framed-tables #model-index button[aria-pressed="true"] small { color: var(--panel); }
+html.framed-tables #model { padding: 10px 14px 20px; min-width: 0; }
+html.framed-tables #model .tablehead h3 { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 1rem; }
+html.framed-tables #model .table-count { margin: 2px 0 8px; font-size: 0.8rem; color: var(--quiet); }
+html.framed-tables #model table.rows { font: 0.78rem/1.35 ui-monospace, "SF Mono", Menlo, monospace; border-collapse: collapse; }
+html.framed-tables #model table.rows th { position: sticky; top: 0; background: var(--panel); white-space: nowrap; text-align: left; padding: 4px 8px; border-bottom: 2px solid var(--line); }
+html.framed-tables #model table.rows td { padding: 2px 8px; border-bottom: 1px solid color-mix(in srgb, var(--line) 55%, transparent); white-space: nowrap; }
+html.framed-tables #model table.rows tbody tr:nth-child(even) td { background: color-mix(in srgb, var(--snow) 60%, transparent); }
+html.framed-tables #model table.rows td input[type="text"], html.framed-tables #model table.rows td input[type="number"], html.framed-tables #model table.rows td select { font: inherit; padding: 1px 4px; border: 1px solid transparent; border-radius: 4px; background: transparent; }
+html.framed-tables #model table.rows td input:focus, html.framed-tables #model table.rows td select:focus { border-color: var(--sdlaf); background: var(--panel); }
+html.framed-tables .gridwrap { overflow: auto; max-height: calc(100vh - 120px); border: 1px solid var(--line); border-radius: 8px; background: var(--panel); }
+@media (max-width: 700px) { html.framed-tables #tab-model { grid-template-columns: 1fr; } html.framed-tables #model-index { position: static; max-height: none; border-right: 0; border-bottom: 1px solid var(--line); } }
+
+/* What the town's graph has picked, found on the page beside it. */
+.erb-found { outline: 3px solid var(--fx-base, #5746d8); outline-offset: 2px; border-radius: 4px; }
+svg .erb-found .shape { stroke: var(--fx-base, #5746d8); stroke-width: 4; }
+
+/* ---- ?frame=editor: an editor of tables (the ontology form, the concept form) inside a stop ----
+   The rows have the room. The page's opening paragraph and the table's description are not drawn (the stop says what
+   the page is; a table's description is on its name's hover); the name, the filters and Add a row are one line; the
+   list of tables is narrow and can be put away; the key column and the card of what the table is show when asked. */
+html.framed-editor body.admin .wrap { max-width: none; padding: 8px 10px 16px; }
+html.framed-editor .page-intro, html.framed-editor #table-description { display: none; }
+html.framed-editor .admin-grid { grid-template-columns: 168px minmax(0, 1fr); gap: 10px; align-items: start; }
+html.framed-editor.hide-nav .admin-grid { grid-template-columns: minmax(0, 1fr); }
+html.framed-editor.hide-nav #tables { display: none; }
+html.framed-editor .table-list { padding: 6px; gap: 1px; font-size: 0.84rem; position: sticky; top: 6px; max-height: calc(100vh - 12px); overflow: auto; }
+html.framed-editor .table-list button { padding: 3px 8px; font-size: 0.84rem; border-radius: 7px; }
+html.framed-editor .table-list .group-title { margin: 8px 0 1px; padding: 0 8px; font-size: 0.66rem; }
+html.framed-editor .table-card { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; padding: 8px 10px; }
+html.framed-editor .table-card[hidden] { display: none; }
+html.framed-editor .table-card > .scroll { flex: 1 1 100%; min-width: 0; }
+html.framed-editor #table-name { margin: 0; font-size: 1.02rem; cursor: help; }
+html.framed-editor .table-tools { flex: 1; margin: 0; gap: 6px; font-size: 0.84rem; }
+html.framed-editor .table-tools #filter { width: 150px; padding: 4px 8px; font-size: 0.84rem; }
+html.framed-editor .table-tools .facets { display: contents; }
+html.framed-editor .table-tools select { width: auto; max-width: 140px; padding: 4px 6px; font-size: 0.84rem; }
+html.framed-editor .table-tools #add-row { padding: 4px 10px; font-size: 0.84rem; }
+.editor-switches { display: inline-flex; gap: 3px; }
+.editor-switches button { min-width: 28px; padding: 3px 6px; font-size: 0.86rem; line-height: 1.2; border-color: var(--line); color: var(--quiet); }
+.editor-switches button[aria-pressed="true"] { border-color: var(--fx); background: var(--fx-soft); color: var(--fx); }
+html.framed-editor #about { display: none; padding: 10px 12px; }
+html.framed-editor.show-about #about, html.framed-editor .concept-main:has(.table-card[hidden]) #about { display: block; }
+/* The key column: shown when asked, and while a row is being added (a new row may need its key typed). */
+html.framed-editor:not(.show-id) #grid:not(:has(#new-row)) :is(th, td):first-child { display: none; }
+html.framed-editor #grid th, html.framed-editor #grid td { padding: 3px 6px; }
+#grid .row-end { width: 1%; white-space: nowrap; text-align: right; }
+#grid button.bin { padding: 3px 5px; line-height: 0; border-color: transparent; background: transparent; color: var(--quiet); }
+#grid button.bin:hover { color: var(--alarm); border-color: var(--alarm); }
+#grid button.bin svg { fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+
+/* ---- Who is picked stands out: the others step back, the links they have are strong, and nobody wears a border until
+   there is something to say with it. ---- */
+html.framed-graph #graph .node .shape { stroke: color-mix(in srgb, var(--ink) 30%, transparent); stroke-width: 1.1; }
+html.framed-graph #graph .node.sel .shape { stroke: var(--fx); stroke-width: 5; filter: drop-shadow(0 0 7px var(--fx)); }
+html.framed-graph #graph .node.sel > text:not(.initial):not(.kind) { font-weight: 800; font-size: 14px; fill: var(--fx); }
+html.framed-graph #graph .node.near .shape { stroke: var(--fx); stroke-width: 2.6; }
+html.framed-graph #graph .node.dim { opacity: 0.14; }
+html.framed-graph #graph .edge.dim { opacity: 0.07; }
+html.framed-graph #graph .edge.incident path:not(.hit) { stroke-width: 3; }
+html.framed-graph #graph .edge.incident text { font-weight: 800; font-size: 11px; }
+html.framed-graph #graph .node.target .shape { stroke: var(--fx); stroke-width: 4; }
+html.framed-graph #graph .node.bad .shape { stroke: var(--alarm); stroke-width: 3; }
+html.framed-graph #graph .node.hot .shape { stroke: var(--fx); stroke-width: 3.5; }
+/* A rule or conclusion pointed at, for as long as it is: what it concluded is full strength whoever is picked. */
+html.framed-graph #graph.lighting .edge.lit, html.framed-graph #graph.lighting .node.lit { opacity: 1; }
+html.framed-graph #graph.lighting .edge:not(.lit) { opacity: 0.07; }
+html.framed-graph #graph.lighting .node:not(.lit) { opacity: 0.25; }
+
+/* The key column of a table editor inside a stop is hidden unless it is switched on: the pinned column is then the next one. */
+html.framed-editor:not(.show-id) #grid:not(:has(#new-row)) .pin-next { position: sticky; left: 0; z-index: 2; background: var(--panel); box-shadow: 1px 0 0 var(--line); }
+html.framed-editor:not(.show-id) #grid:not(:has(#new-row)) th.pin-next { z-index: 4; }
+/* the stripes of the Postgres stop's tables are see-through; a pinned cell must not be */
+html.framed-tables #model table.rows tbody tr:nth-child(even) td:first-child { background: color-mix(in srgb, var(--snow) 60%, var(--panel)); }

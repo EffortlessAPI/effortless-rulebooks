@@ -309,24 +309,56 @@ body.admin.concepts { --fx: var(--concept); --fx-soft: var(--concept-soft); }
 .j-punct { color: var(--j-punct); }
 
 /* ---- The header every page wears (RulebookAdmin.header in admin-shared.js) ----
-   Row 1: the four tabs (four sides of one town, each in its form's colour), then the picture of her
-   page, the version, Save with what is unsaved, and More. Row 2: the engine and Compare, slim.
-   Under them, the tray. It stays at the top while the page scrolls. */
+   One Effortless band, on every page of both apps, in a colour the pages under it never use: the mark and the
+   app's name, the engine, the version with Save, More; under them the app's way round (the line of stops, or the
+   four tabs). The line of stops wears it in indigo, the previous app in deep teal (data-app). Under the band, the
+   tray. It stays at the top while the page scrolls. */
 .app-header { --fx: var(--fx-base); --fx-soft: var(--fx-base-soft); position: sticky; top: 0; z-index: 30;
   background: var(--snow); border-bottom: 1px solid var(--line); box-shadow: 0 6px 16px -14px rgb(0 0 0 / 0.5); }
 .app-header[data-form="ontology"] { --form: var(--onto); --form-soft: var(--onto-soft); }
 .app-header[data-form="concept"] { --form: var(--concept); --form-soft: var(--concept-soft); }
 .app-header[data-form="sdlaf"] { --form: var(--sdlaf); --form-soft: var(--sdlaf-soft); }
-.hdr-in { max-width: 1500px; margin: 0 auto; padding: 8px 16px; display: flex; flex-direction: column; gap: 6px; }
-body.town .hdr-in { padding-left: 0; padding-right: 0; }
+.band { --band: #1d1670; --band-2: #4534c4; --spark: #ffc857; --glass: rgb(255 255 255 / 0.14); --edge: rgb(255 255 255 / 0.4);
+  background: linear-gradient(100deg, var(--band), var(--band-2)); color: #fff; border-bottom: 3px solid var(--spark); }
+.app-header[data-app="v1"] .band { --band: #0c2a33; --band-2: #17635a; }
+.hdr-in { padding: 8px 16px 9px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
 .app-header button { padding: 5px 12px; font-size: 0.88rem; border-radius: 9px; }
 .app-header .buttonish { padding: 5px 12px; font-size: 0.88rem; border-radius: 9px; border-color: var(--fx); }
 .app-header button:not(.primary):not(.danger) { border-color: var(--fx); }
 .app-header button.primary { background: var(--fx); border-color: var(--fx); color: var(--on-accent); }
 .app-header .short { display: none; }
 
-.hdr-row { display: flex; align-items: center; gap: 8px 16px; flex-wrap: wrap; }
+/* The mark, Effortless, and which of the two apps this is: a link to where that app starts. */
+.app-header .brand { display: inline-flex; align-items: center; gap: 9px; color: #fff; text-decoration: none; white-space: nowrap; }
+.brand-mark { width: 26px; height: 26px; color: var(--spark); flex: none; }
+.brand-name { font-family: var(--display); font-weight: 700; font-size: 1.05rem; letter-spacing: 0.01em; }
+.brand-app { padding-left: 10px; border-left: 1px solid var(--edge); font-family: var(--display); font-weight: 600; font-size: 0.95rem; color: rgb(255 255 255 / 0.88); }
+.brand:hover .brand-app { color: #fff; text-decoration: underline; }
+/* On the previous app: the way to the line of stops, where the app opens. */
+.app-header .to-v2 { padding: 3px 12px; border-radius: 999px; background: var(--spark); color: #1d1670; font-weight: 700; font-size: 0.85rem; white-space: nowrap; }
+.to-v2:hover { background: #fff; }
+
 .hdr-actions { margin-left: auto; display: flex; align-items: center; gap: 10px; flex: none; }
+.band .steps { flex: 1 1 100%; }
+.band .steps .steps-label { color: rgb(255 255 255 / 0.78); }
+.band .steps .step { border-color: var(--edge); }
+.band .steps .step.here { box-shadow: 0 0 0 2px #fff; }
+.band .steps .coin-group, .band .steps .down-the-line { border-color: var(--edge); }
+.band .steps .flip { color: rgb(255 255 255 / 0.85); }
+.band .steps .flip:hover { color: #fff; background: var(--glass); }
+.band .steps .changed { background: var(--spark); box-shadow: 0 0 0 2px var(--band); }
+/* What stands on the band is glass: white words, a pale edge. What opens from it (a menu) is a panel again. */
+.app-header .band .bar > button, .app-header .band button.peek-button { background: var(--glass); border-color: var(--edge); color: #fff; }
+.app-header .band .bar > button:hover, .app-header .band button.peek-button:hover { background: rgb(255 255 255 / 0.26); }
+.app-header .band button.peek-button[aria-pressed="true"] { background: #fff; color: var(--band); }
+.band .bar { border-left: 0; padding: 0 0 0 6px; }
+.band .engine-label, .band .engine-timing { color: rgb(255 255 255 / 0.8); }
+.band .bar .switch { background: var(--glass); border-color: transparent; }
+.band .bar .switch > button { color: #fff; }
+.band .bar .switch > button[aria-pressed="true"] { background: #fff; color: var(--band); }
+.band .bar .switch > button:disabled { opacity: 0.45; }
+.bar .switch > button .ms { font-weight: 500; font-size: 0.78em; opacity: 0.75; margin-left: 2px; }
+.band .pop-body { color: var(--ink); }
 
 /* The tabs: the one you are on is filled with its form's colour; a dot says its rows changed since you looked. */
 .steps { display: flex; align-items: center; gap: 6px 6px; min-width: 0; flex-wrap: wrap; }
@@ -380,23 +412,28 @@ body.embed .wrap > header, body.embed .side, body.embed footer, body.embed #app-
 body.embed .grid { display: block; }
 body.embed .stage { position: static; margin: 0; }
 
-/* Save, and beside it the list of what is unsaved (with a name for the version, Discard and the versions). */
-.savegroup { display: inline-flex; align-items: stretch; }
-.savegroup > #save { border-radius: 9px 0 0 9px; white-space: nowrap; }
+/* One control for the versions: which version the rows are at (a link to the versions), Save, and the list of
+   what is unsaved (with a name for the version, Discard and the versions). Amber when there is something to save. */
+.savegroup { display: inline-flex; align-items: stretch; border: 1px solid var(--edge); border-radius: 10px; background: var(--glass); }
+.savegroup.dirty { border-style: dashed; border-color: var(--spark); }
+.app-header .savegroup > .version { display: flex; align-items: center; padding: 5px 12px; border: 0; border-radius: 9px 0 0 9px; background: transparent; color: #fff;
+  font-size: 0.88rem; font-weight: 600; white-space: nowrap; }
+.app-header .savegroup > #save { border: 0; border-left: 1px solid var(--edge); border-radius: 0; background: transparent; color: rgb(255 255 255 / 0.75); white-space: nowrap; }
+.app-header .savegroup.dirty > #save { background: var(--spark); color: #1d1670; }
 .savegroup > details { display: flex; }
-.savegroup > details > summary { display: flex; align-items: center; padding: 0 10px; font-size: 1rem; color: var(--fx); background: var(--panel);
-  border: 1px solid var(--fx); border-left: 0; border-radius: 0 9px 9px 0; }
-.savegroup.dirty > details > summary { background: var(--fx); color: var(--on-accent); border-left: 1px solid color-mix(in srgb, var(--on-accent) 40%, var(--fx)); }
-.savegroup.conflicted > details > summary { background: var(--alarm); border-color: var(--alarm); color: var(--on-accent); }
-.app-header .version { white-space: nowrap; }
+.savegroup .caret { color: #fff; }
+.savegroup > details > summary { display: flex; align-items: center; padding: 0 10px; font-size: 1rem; color: #fff; border-left: 1px solid var(--edge); border-radius: 0 9px 9px 0; }
+.savegroup > details[open] > summary, .savegroup > details > summary:hover { background: rgb(255 255 255 / 0.26); }
+.savegroup.conflicted > #save, .savegroup.conflicted > details > summary { background: var(--alarm); color: var(--on-accent); }
 
 /* A menu of the header: it opens under its button, over the page. */
 details.pop { position: relative; }
 details.pop > summary { list-style: none; cursor: pointer; font-weight: 600; font-size: 0.88rem; }
 details.pop > summary::-webkit-details-marker { display: none; }
-#more-menu > summary { padding: 5px 12px; border: 1px solid var(--fx); border-radius: 9px; white-space: nowrap; }
+#more-menu > summary { padding: 5px 12px; border: 1px solid var(--edge); border-radius: 9px; white-space: nowrap; background: var(--glass); color: #fff; }
+#more-menu > summary::before { content: "\2630\00a0\00a0"; }
 #more-menu > summary::after { content: "\00a0\25be"; }
-#more-menu[open] > summary { background: var(--fx-soft); }
+#more-menu[open] > summary, #more-menu > summary:hover { background: #fff; color: var(--band); }
 #more-menu.news > summary { box-shadow: 0 0 0 3px var(--flare); }
 .pop-body { position: absolute; right: 0; top: calc(100% + 6px); z-index: 40; width: min(420px, calc(100vw - 32px)); max-height: 70vh; overflow: auto;
   padding: 12px 14px; display: flex; flex-direction: column; gap: 10px; background: var(--panel); border: 1px solid var(--line);
@@ -407,6 +444,23 @@ details.pop > summary::-webkit-details-marker { display: none; }
 .pop-body .hint { margin: 0; }
 .pop-body .tool-list { grid-template-columns: 1fr; gap: 8px; }
 .pop-body .kinds-key { margin: 0; }
+/* More opens on the two apps, each a card with its picture: the one you are in, and the way to the other. */
+.app-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 8px; }
+.app-header .app-card { --mine: #4534c4; display: flex; flex-direction: column; gap: 4px; padding: 12px 14px; border: 1.5px solid var(--line); border-radius: 12px;
+  color: var(--ink); text-decoration: none; background: var(--panel); }
+.app-header .app-card[data-app="v1"] { --mine: #17635a; }
+.app-card svg { width: 112px; height: 63px; color: var(--mine); margin-bottom: 4px; }
+.app-card b { font-family: var(--display); font-size: 1rem; }
+.app-card span { flex: 1; font-size: 0.8rem; color: var(--quiet); line-height: 1.35; }
+.app-card i { font-style: normal; font-weight: 700; font-size: 0.82rem; color: var(--mine); }
+.app-card[data-kind="page"] i { text-decoration: underline; }
+.app-card[data-kind="page"]::after { content: none; }
+.app-card[data-kind="page"] i::after { content: "\00a0\2192"; }
+.app-card[data-kind="page"]:hover { border-color: var(--mine); box-shadow: 0 0 0 3px color-mix(in srgb, var(--mine) 18%, transparent); }
+.app-card[aria-current="page"] { border-color: var(--mine); background: color-mix(in srgb, var(--mine) 7%, var(--panel)); }
+@media (max-width: 620px) { .app-cards { grid-template-columns: 1fr; } }
+.more-blank { margin: 0; display: flex; gap: 12px; align-items: center; font-size: 0.82rem; color: var(--quiet); }
+.more-blank button { flex: none; }
 /* More: the form's own things first (Excel both ways, its rulebook editor), in the form's colour. */
 #more-menu .pop-body { border-top-color: var(--form, var(--fx)); }
 .more-quick { --fx: var(--form, var(--fx-base)); --fx-soft: var(--form-soft, var(--fx-base-soft)); display: flex; flex-direction: column; gap: 8px; padding: 10px 12px;
@@ -420,7 +474,7 @@ details.pop > summary::-webkit-details-marker { display: none; }
 #change-list:empty, #model-rows:empty { display: none; }
 
 /* The tray: what there is to say, under the header's rows. Each part shows only when it has something. */
-.tray { display: flex; flex-direction: column; gap: 6px; }
+.tray { display: flex; flex-direction: column; gap: 6px; padding: 6px 16px; }
 .tray:not(:has(> :not(:empty):not([hidden]))) { display: none; }
 .tray > * { margin: 0; }
 .tray .form-message { padding: 6px 12px; border-radius: 10px; background: var(--fx-soft); font-size: 0.9rem; }
@@ -432,10 +486,18 @@ details.pop > summary::-webkit-details-marker { display: none; }
 #buildlog { max-height: 25vh; overflow: auto; font-size: 0.78rem; padding: 8px 10px; border-radius: 10px; background: var(--panel); border: 1px solid var(--line); }
 
 /* As the page narrows, words give way first; the tabs, Save, More and the engines stay. */
-@media (max-width: 1279px) {
-  .steps .steps-label, .peek-button .long { display: none; }
+@media (max-width: 1400px) {
+  .bar .engine-label { display: none; }
   .app-header .version .long { display: none; }
   .app-header .version .short { display: inline; }
+}
+@media (max-width: 1279px) {
+  .steps .steps-label, .peek-button .long { display: none; }
+}
+/* Narrower still: the engine has a row of its own, between the name and the way round. */
+@media (max-width: 1180px) {
+  .band .bar { order: 2; flex: 1 1 100%; padding-left: 0; }
+  .band .steps { order: 3; }
 }
 @media (max-width: 1080px) {
   .steps .long { display: none; }
@@ -445,13 +507,13 @@ details.pop > summary::-webkit-details-marker { display: none; }
 @media (max-width: 760px) {
   .hdr-in { padding: 6px 12px; gap: 6px; }
   /* Two lines on a phone: the tabs, then Save, More and the rest; the engines below scroll sideways. */
-  .hdr-row { flex-wrap: wrap; }
   .steps { flex: 1 1 100%; }
   .steps { gap: 3px; }
   .steps .step { flex: 1 1 auto; justify-content: center; padding: 6px 7px; min-width: 0; }
   .steps b { font-size: 0.76rem; overflow: hidden; text-overflow: ellipsis; }
   .steps .changed { top: 1px; right: 2px; }
   .hdr-actions { margin-left: 0; flex: 1 1 100%; justify-content: flex-end; }
+  .brand-app, .to-v2 { font-size: 0.8rem; }
   .bar { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
   .bar .switch { flex-wrap: nowrap; flex: none; }
   .bar .switch > button, .bar > button { white-space: nowrap; flex: none; }
@@ -472,3 +534,24 @@ button.danger { border-color: #b3261e; color: #b3261e; }
 .conflict { margin: 10px 0; color: var(--ink); }
 .conflict p { margin: 0 0 8px; max-width: 72ch; }
 .conflict-choices { display: flex; flex-wrap: wrap; gap: 8px; }
+
+/* Undo and Redo, on the header's band beside the version and Save. */
+.undoredo { display: inline-flex; gap: 2px; }
+.app-header .undoredo button { padding: 5px 7px; line-height: 0; border-radius: 9px; background: var(--glass, transparent); border: 1px solid var(--edge, var(--line)); color: #fff; }
+.app-header .undoredo button:hover:not(:disabled) { background: rgb(255 255 255 / 0.28); }
+.app-header .undoredo button:disabled { opacity: 0.4; cursor: default; }
+.undoredo svg { fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+/* The next version on the Versions page: a row of its own, to be named and saved. */
+.versions-list tr.pending td { background: color-mix(in srgb, var(--spark, #ffc857) 22%, var(--panel)); }
+.versions-list tr.pending input { width: 100%; }
+.versions-list tr.pending input:invalid { border-color: var(--alarm); }
+.versions-locked { color: var(--alarm); font-weight: 600; }
+
+/* The line of stops has the Excel and the OWL files under the stop itself (the buttons in the footer, and the drop box on the
+   Excel stop): More does not offer them again. The controls stay in the header, since the stop's buttons press them. */
+#more-menu[data-app="v2"] #export, #more-menu[data-app="v2"] #import-label, #more-menu[data-app="v2"] #owl-menu { display: none; }
+
+/* ---- the first column of every grid stays in view when the grid is scrolled sideways (the key, or its name) ---- */
+#grid .pin, table.rows :is(th, td):first-child { position: sticky; left: 0; z-index: 2; background: var(--panel); box-shadow: 1px 0 0 var(--line); }
+#grid th.pin, table.rows th:first-child { z-index: 4; }
+#new-row td.pin, table.rows tr.new td:first-child { background: var(--flare-soft, var(--panel)); }
