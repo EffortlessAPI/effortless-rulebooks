@@ -28,6 +28,7 @@ h2 { margin: 0 0 6px; font-size: 0.95rem; }
 .person.lit .ring { stroke: var(--accent); stroke-width: 4; }
 .person .initial { font: 700 14px Figtree, system-ui, sans-serif; fill: #1c2a3a; stroke: none; text-anchor: middle; }
 .sign { font: 700 11px Figtree, system-ui, sans-serif; fill: #1c2a3a; text-anchor: middle; }
+.lot-sign { font: 700 9px Figtree, system-ui, sans-serif; fill: #f4f8fb; text-anchor: middle; letter-spacing: 2px; }
 .building .sign { fill: #3a3f4a; }
 .window { fill: #cfe8ff; stroke: #1c2a3a; stroke-width: 1.5; }
 .night .window.occupied { fill: #ffd86b; }

@@ -102,6 +102,15 @@ test('the day on the street, on the real model: on foot to a small school, by bu
     // A drawing of the street while it goes on (anything else changing) joins it part way: it is not cut short.
     await page.run(`street.redraw()`);
     assert.match(await page.run(`document.querySelector('.school .neon.flicker-on')?.style.animationDelay || 'none'`), /^-\d+ms$/, 'the redrawn sign carries on from where it was');
+    // A big school is bigger than a small one, and has a parking lot in front of its playground, where the bus waits when it is not in use.
+    assert.equal(await page.run(`document.querySelectorAll('.school.big .parking-lot').length`), 1, 'a big school has a lot');
+    const wall = await page.run(`(() => { const r = document.querySelector('.school > rect'); return [r.width.baseVal.value, r.height.baseVal.value]; })()`);
+    assert.ok(wall[0] >= 340 && wall[1] >= 120, `a big school is bigger than the 230 x 84 of a small one: ${wall}`);
+    const lot = await page.run(`(() => { const l = document.querySelector('.parking-lot rect').getBoundingClientRect(), p = document.querySelector('.playground rect').getBoundingClientRect(); return [l.x, l.right, p.x, p.right, l.y, p.bottom]; })()`);
+    assert.ok(Math.abs(lot[0] - lot[2]) < 2 && Math.abs(lot[1] - lot[3]) < 2 && lot[4] >= lot[5] - 6, `the lot is in front of the playground (under it): ${lot}`);
+    const park = await page.run(`(() => { const b = street.layout().buses.values().next().value; return [street.busAt(b, 0.02), street.busAt(b, 0.4), street.busAt(b, 0.2), street.busAt(b, 0.9), b.park]; })()`);
+    assert.deepEqual([park[0], park[1], park[3]], [park[4], park[4], park[4]], 'the bus is in the lot at dawn, in the middle of the school day and in the evening');
+    assert.equal(park[2].y, 330, 'and on the road when it is carrying children');
     await page.run(`street.setTime(0.05)`);
     assert.deepEqual(homes(await page.run(`street.plan()`)), ['Kyle', 'Marvin+Randy+Sharon+Shelly+Stan'], 'every child lives with their parents, so going to school or not changes nothing about who lives where');
     const modes = async (t) => Object.fromEntries(await Promise.all(['Stan', 'Kyle', 'Shelly', 'Randy', 'Marvin'].map(async (w) => [w, (await at(w, t)).mode])));
