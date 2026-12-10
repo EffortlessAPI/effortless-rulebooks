@@ -28,6 +28,7 @@
   const people = new Map();          // id -> { g, cur: {x, y}, lit }
   let buses = [];                    // one per big school
   const wasBig = new Map();          // school id -> was it big when the street was last drawn (the neon sign flickers when that changes)
+  const flickering = new Map();      // school id -> { on, at }: a flicker that began at `at` (performance.now())
 
   const polyLength = (poly) => poly.slice(1).reduce((n, p, i) => n + Math.hypot(p.x - poly[i].x, p.y - poly[i].y), 0);
   function along(poly, f) {
@@ -60,9 +61,15 @@
     let x = 40;
     houses.forEach((h, i) => { h.i = i; h.x = x; h.cx = x + h.w / 2; x += h.w + 30; h.spots = Object.fromEntries(h.members.map((m, j) => [m, { x: h.cx + (j - (h.members.length - 1) / 2) * Math.min(38, (h.w - 30) / Math.max(1, h.members.length)), y: LAWN_Y }])); });
     x += 40;
-    const schools = plan.schools.map((s) => ({ ...s, w: Math.max(230, s.students.length * 36 + 50) }));
-    schools.forEach((s) => { s.x = x; s.cx = x + s.w / 2; x += s.w + 40; s.spots = Object.fromEntries(s.students.map((m, j) => [m, { x: s.cx + (j - (s.students.length - 1) / 2) * Math.min(34, (s.w - 50) / Math.max(1, s.students.length)), y: LAWN_Y }])); });
-    L = { W: Math.max(960, x), houses, schools, home: new Map(), school: new Map(), paths: new Map(), buses: new Map() };
+    // The street's other structures, in the cast's order: a school has a playground beside it, a plain building has none.
+    const schoolOf = new Map(plan.schools.map((s) => [s.id, s]));
+    const structures = plan.structures.map((st) => (st.kind === 'school'
+      ? { ...schoolOf.get(st.id), kind: 'school', w: Math.max(230, schoolOf.get(st.id).students.length * 36 + 50), play: 150 }
+      : { ...st, w: 190, play: 0 }));
+    for (const st of structures) { st.x = x; st.cx = x + st.w / 2; x += st.w + (st.play ? st.play + 10 : 0) + 40; }
+    const schools = structures.filter((st) => st.kind === 'school'), buildings = structures.filter((st) => st.kind !== 'school');
+    schools.forEach((s) => { s.spots = Object.fromEntries(s.students.map((m, j) => [m, { x: s.cx + (j - (s.students.length - 1) / 2) * Math.min(34, (s.w - 50) / Math.max(1, s.students.length)), y: LAWN_Y }])); });
+    L = { W: Math.max(960, x), houses, schools, buildings, home: new Map(), school: new Map(), paths: new Map(), buses: new Map() };
     houses.forEach((h) => h.members.forEach((m) => L.home.set(m, h)));
     schools.forEach((s) => s.students.forEach((m) => L.school.set(m, s)));
     // Who walks and who rides
@@ -120,6 +127,70 @@
   const clear = (g) => { while (g.firstChild) g.removeChild(g.firstChild); };
   const trim = (t, n) => (t.length > n ? `${t.slice(0, n - 1)}…` : t);
 
+  // How each kind of structure is drawn (a new kind of structure is one more entry, and a `kind` in plan.js).
+  const STRUCTURES = {
+    school(s) {
+      const g = mk('g', { class: 'school', 'data-school': s.id }, layers.places);
+      mk('rect', { x: s.x, y: 168, width: s.w, height: 84, fill: '#b4573d', stroke: '#1c2a3a', 'stroke-width': 2 }, g);
+      mk('rect', { x: s.x - 6, y: 160, width: s.w + 12, height: 12, fill: '#6b3a2b', stroke: '#1c2a3a', 'stroke-width': 2 }, g);
+      mk('rect', { x: s.cx - 12, y: DOOR_Y - 36, width: 24, height: 36, fill: '#7a4a2b', stroke: '#1c2a3a', 'stroke-width': 1.5 }, g);
+      for (let wx = s.x + 16; wx < s.x + s.w - 30; wx += 44) if (Math.abs(wx + 11 - s.cx) > 26) mk('rect', { class: 'window', x: wx, y: 184, width: 22, height: 22 }, g);
+      mk('line', { x1: s.cx, x2: s.cx, y1: 160, y2: 120, stroke: '#1c2a3a', 'stroke-width': 2 }, g);
+      mk('polygon', { points: `${s.cx},120 ${s.cx + 30},129 ${s.cx},138`, fill: s.big ? '#d83a2e' : '#4b32c3' }, g);
+      const sign = mk('text', { class: 'sign', x: s.cx, y: 154 }, g); sign.textContent = trim(s.label, 34);
+      playground(g, s.x + s.w + 10);
+      neon(g, s);
+    },
+    building(b) {
+      const g = mk('g', { class: 'building', 'data-building': b.id }, layers.places);
+      mk('rect', { x: b.x, y: 178, width: b.w, height: 74, fill: '#cdbf9f', stroke: '#1c2a3a', 'stroke-width': 2 }, g);
+      mk('rect', { x: b.x - 5, y: 170, width: b.w + 10, height: 10, fill: '#7c7566', stroke: '#1c2a3a', 'stroke-width': 2 }, g);
+      mk('rect', { x: b.cx - 11, y: DOOR_Y - 32, width: 22, height: 32, fill: '#5b6b7d', stroke: '#1c2a3a', 'stroke-width': 1.5 }, g);
+      for (const wx of [b.x + 16, b.x + b.w - 40]) mk('rect', { class: 'window', x: wx, y: 192, width: 24, height: 22 }, g);
+      const sign = mk('text', { class: 'sign', x: b.cx, y: 164 }, g); sign.textContent = trim(b.label, 26);
+      mk('title', {}, g).textContent = `${b.label}: a building. Nothing says it is a school yet.`;
+    },
+  };
+  // A school's playground, beside the building: a fence round a yard with swings, a slide and a seesaw.
+  function playground(parent, x0) {
+    const g = mk('g', { class: 'playground' }, parent), ink = { stroke: '#1c2a3a', 'stroke-width': 2, 'stroke-linecap': 'round' };
+    mk('title', {}, g).textContent = 'The playground';
+    mk('rect', { x: x0, y: 236, width: 150, height: 16, fill: '#e9d9a8' }, g);                         // the sand
+    for (let i = 0; i <= 10; i++) mk('line', { x1: x0 + i * 15, x2: x0 + i * 15, y1: 238, y2: 252, ...ink, 'stroke-width': 1.5 }, g);
+    mk('line', { x1: x0, x2: x0 + 150, y1: 242, y2: 242, ...ink, 'stroke-width': 1.5 }, g);           // the fence
+    // swings
+    mk('polyline', { points: `${x0 + 8},236 ${x0 + 28},204 ${x0 + 48},236`, fill: 'none', ...ink }, g);
+    mk('line', { x1: x0 + 28, x2: x0 + 28, y1: 204, y2: 204, ...ink }, g);
+    mk('line', { x1: x0 + 14, x2: x0 + 42, y1: 206, y2: 206, ...ink }, g);
+    for (const sx of [x0 + 20, x0 + 36]) { mk('line', { x1: sx, x2: sx, y1: 206, y2: 226, ...ink, 'stroke-width': 1 }, g); mk('rect', { x: sx - 5, y: 226, width: 10, height: 3, fill: '#d83a2e', stroke: '#1c2a3a', 'stroke-width': 1 }, g); }
+    // slide
+    mk('rect', { x: x0 + 70, y: 208, width: 16, height: 28, fill: '#f6c21a', stroke: '#1c2a3a', 'stroke-width': 2 }, g);
+    mk('polygon', { points: `${x0 + 86},212 ${x0 + 112},236 ${x0 + 104},236 ${x0 + 86},222`, fill: '#4b9bd8', stroke: '#1c2a3a', 'stroke-width': 2 }, g);
+    mk('line', { x1: x0 + 70, x2: x0 + 86, y1: 208, y2: 208, ...ink }, g);
+    // seesaw
+    mk('polygon', { points: `${x0 + 122},236 ${x0 + 128},226 ${x0 + 134},236`, fill: '#6b4a2b', stroke: '#1c2a3a', 'stroke-width': 1.5 }, g);
+    mk('line', { x1: x0 + 114, x2: x0 + 142, y1: 230, y2: 222, ...ink, 'stroke-width': 3 }, g);
+  }
+  // BIG is a neon sign in the middle of the building. When the school becomes big it flickers on, when it stops being big it flickers
+  // out (and stays dark until the street is drawn again): for FLICKER_MS, and a drawing of the street while it is going on joins it
+  // part way, so the flicker is not cut short by whatever else changed. The first drawing shows the sign as it is, with no flicker.
+  const FLICKER_MS = 1500;
+  function neon(parent, s) {
+    const before = wasBig.get(s.id), now = performance.now();
+    if (before !== undefined && before !== s.big) flickering.set(s.id, { on: s.big, at: now });
+    wasBig.set(s.id, s.big);
+    const f = flickering.get(s.id), going = f && now - f.at < FLICKER_MS;
+    if (f && !going) flickering.delete(s.id);
+    if (!s.big && !going) return;
+    const lit = going ? f.on : s.big;
+    const n = mk('g', { class: `neon${going ? (lit ? ' flicker-on' : ' flicker-off') : ''}`, 'data-neon': lit ? 'on' : 'off' }, parent);
+    if (going) n.style.animationDelay = `-${Math.round(now - f.at)}ms`;
+    mk('rect', { class: 'plate', x: s.cx - 25, y: 178, width: 50, height: 28, rx: 4 }, n);
+    mk('rect', { class: 'tube', x: s.cx - 22, y: 181, width: 44, height: 22, rx: 3 }, n);
+    const word = mk('text', { x: s.cx, y: 198 }, n); word.textContent = 'BIG';
+    mk('title', {}, n).textContent = 'A big school: a bus takes the children there and back';
+  }
+
   function drawStatic() {
     for (const n of ['back', 'ground', 'places', 'buses']) clear(layers[n]);
     svg.setAttribute('viewBox', `0 0 ${L.W} ${H}`);
@@ -154,27 +225,7 @@
       h.windows = [h.x + 18, h.x + h.w - 40].map((wx) => mk('rect', { class: 'window', x: wx, y: 196, width: 22, height: 18 }, g));
       const sign = mk('text', { class: 'sign', x: h.cx, y: 128 }, g); sign.textContent = trim(h.label, 24);
     }
-    for (const s of L.schools) {
-      const g = mk('g', { class: 'school', 'data-school': s.id }, layers.places);
-      mk('rect', { x: s.x, y: 168, width: s.w, height: 84, fill: '#b4573d', stroke: '#1c2a3a', 'stroke-width': 2 }, g);
-      mk('rect', { x: s.x - 6, y: 160, width: s.w + 12, height: 12, fill: '#6b3a2b', stroke: '#1c2a3a', 'stroke-width': 2 }, g);
-      mk('rect', { x: s.cx - 12, y: DOOR_Y - 36, width: 24, height: 36, fill: '#7a4a2b', stroke: '#1c2a3a', 'stroke-width': 1.5 }, g);
-      for (let wx = s.x + 16; wx < s.x + s.w - 30; wx += 44) if (Math.abs(wx + 11 - s.cx) > 26) mk('rect', { class: 'window', x: wx, y: 184, width: 22, height: 22 }, g);
-      mk('line', { x1: s.cx, x2: s.cx, y1: 160, y2: 120, stroke: '#1c2a3a', 'stroke-width': 2 }, g);
-      mk('polygon', { points: `${s.cx},120 ${s.cx + 30},129 ${s.cx},138`, fill: s.big ? '#d83a2e' : '#4b32c3' }, g);
-      const sign = mk('text', { class: 'sign', x: s.cx, y: 154 }, g); sign.textContent = trim(s.label, 34);
-      // BIG is a neon sign in the middle of the building. When the school becomes big it flickers on; when it stops being big it
-      // flickers out (and stays dark until the street is drawn again). The first drawing shows it as it is, with no flicker.
-      const before = wasBig.get(s.id), changed = before !== undefined && before !== s.big;
-      if (s.big || changed) {
-        const n = mk('g', { class: `neon${changed ? (s.big ? ' flicker-on' : ' flicker-off') : ''}`, 'data-neon': s.big ? 'on' : 'off' }, g);
-        mk('rect', { class: 'plate', x: s.cx - 25, y: 178, width: 50, height: 28, rx: 4 }, n);
-        mk('rect', { class: 'tube', x: s.cx - 22, y: 181, width: 44, height: 22, rx: 3 }, n);
-        const word = mk('text', { x: s.cx, y: 198 }, n); word.textContent = 'BIG';
-        mk('title', {}, n).textContent = 'A big school: a bus takes the children there and back';
-      }
-      wasBig.set(s.id, s.big);
-    }
+    for (const st of [...L.schools, ...L.buildings]) STRUCTURES[st.kind](st);
     buses = [...L.buses.values()].map((b) => {
       const g = mk('g', { class: 'bus', 'data-bus': b.school.id }, layers.buses);
       mk('rect', { x: -42, y: -22, width: 84, height: 30, rx: 7, fill: '#f6c21a', stroke: '#1c2a3a', 'stroke-width': 2 }, g);
@@ -287,6 +338,7 @@
     where: (id, at = u) => where(id, at),
     plan: () => plan,
     layout: () => L,
+    redraw() { layout(); drawStatic(); syncPeople(); notes(); },
   };
   guard().then(() => requestAnimationFrame(frame));
 })();

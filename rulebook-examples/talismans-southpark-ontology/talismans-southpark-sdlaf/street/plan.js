@@ -3,7 +3,7 @@
 // whom, who attends which school, whether a school is big) and arranges the town's day from them. It decides nothing
 // about the facts themselves, and it holds no rule of the ontology.
 //
-//   plan(view) -> { people, households, schools, homeOf, attends, why }
+//   plan(view) -> { people, households, schools, structures, homeOf, attends, why }
 // where `view` is the model's own answer (GET /api/sdlaf): { tables: { Individuals: { rows }, ... } }.
 //
 // The street's rules:
@@ -67,7 +67,13 @@
       const students = people.filter((p) => attends.get(p.IndividualId) === s.IndividualId).map((p) => p.IndividualId);
       return { id: s.IndividualId, label: s.Label, image: s.PortraitImage ?? null, students, big: s.IsBigSchool === true, atLeast: s.BigSchoolAtLeast ?? null };
     });
-    return { unknown: unknown.map((p) => ({ id: p.IndividualId, label: p.Label })), people: people.map((p) => ({ id: p.IndividualId, label: p.Label, image: p.PortraitImage ?? null })), households, schools,
+    // Every thing that is not a person is a structure on the street, in the cast's order: a school (a place that is known to be one) or,
+    // until something says more, a plain building (a place somebody attends that is no school yet). A new kind of structure is a new
+    // `kind` here and a way of drawing it in street.js (STRUCTURES).
+    const structures = individuals.filter((p) => schoolIds.has(p.IndividualId) || places.has(p.IndividualId)).map((p) => (schoolIds.has(p.IndividualId)
+      ? { id: p.IndividualId, kind: 'school', label: p.Label }
+      : { id: p.IndividualId, kind: 'building', label: p.Label }));
+    return { structures, unknown: unknown.map((p) => ({ id: p.IndividualId, label: p.Label })), people: people.map((p) => ({ id: p.IndividualId, label: p.Label, image: p.PortraitImage ?? null })), households, schools,
       homeOf: Object.fromEntries(homeOf), attends: Object.fromEntries(attends), why: Object.fromEntries([...why].map(([k, v]) => [k, v])) };
   }
   return { plan };

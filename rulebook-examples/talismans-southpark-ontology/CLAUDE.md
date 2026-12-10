@@ -423,6 +423,11 @@ previous app. And, the same day: "the new app should be at a different route. Li
   to the town on any tab is on the street within seconds. `node --test testing/app/street.test.mjs` holds the rules (Node, on
   rows made for the purpose) and the day (a real browser, on the real model). The school office page stays in `office/`,
   unlinked from the line.
+- **Street structures (2026-12-10)**: every individual that is not a person is a structure (`plan.structures`: `kind` `school` for a place known
+  to be a school, `building` for a place somebody attends that nothing says is a school yet; the street draws a plain building for the
+  latter and used to draw nothing). A kind is one entry of `STRUCTURES` in `street.js` and a `kind` in `plan.js`; a school has a
+  playground. The BIG neon sign flickers for 1500 ms (`FLICKER_MS`, `neon-on` and `neon-off`) and a redraw of the street joins a flicker
+  part way (`flickering`, a negative `animation-delay`): until 2026-12-10 the next redraw (any change to the town) cut it to a ~250 ms blink.
 - **A property whose values are individuals is a link on the town editor** (2026-12-10; owner: a sibling added through Discuss "did not
   show up in the UI at all"). One of her properties the model has no table for (`FactPatterns` kind `properties`, `ValueIsIndividual`)
   is stated as an other fact; `otherLinks()` in `sdlaf.js` makes a link pattern from that row and the property's own (same fields,

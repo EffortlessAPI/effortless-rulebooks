@@ -28,6 +28,7 @@ h2 { margin: 0 0 6px; font-size: 0.95rem; }
 .person.lit .ring { stroke: var(--accent); stroke-width: 4; }
 .person .initial { font: 700 14px Figtree, system-ui, sans-serif; fill: #1c2a3a; stroke: none; text-anchor: middle; }
 .sign { font: 700 11px Figtree, system-ui, sans-serif; fill: #1c2a3a; text-anchor: middle; }
+.building .sign { fill: #3a3f4a; }
 .window { fill: #cfe8ff; stroke: #1c2a3a; stroke-width: 1.5; }
 .night .window.occupied { fill: #ffd86b; }
 .bus .label { font: 700 9px Figtree, system-ui, sans-serif; fill: #1c2a3a; text-anchor: middle; }
@@ -36,11 +37,12 @@ h2 { margin: 0 0 6px; font-size: 0.95rem; }
 .neon .tube { fill: none; stroke: #ff4fd8; stroke-width: 1.6; filter: drop-shadow(0 0 3px #ff2bd0); }
 .neon text { font: 800 19px Figtree, system-ui, sans-serif; letter-spacing: 1px; fill: #ffe9fb; text-anchor: middle; filter: drop-shadow(0 0 2px #ff4fd8) drop-shadow(0 0 6px #ff2bd0); }
 .night .neon .tube, .night .neon text { filter: drop-shadow(0 0 3px #ff4fd8) drop-shadow(0 0 9px #ff2bd0) drop-shadow(0 0 18px #ff2bd0); }
-.neon.flicker-on { animation: neon-on 1.6s steps(1, end) both; }
-.neon.flicker-off { animation: neon-off 1.4s steps(1, end) forwards; }
-@keyframes neon-on { 0% { opacity: 0; } 10% { opacity: 1; } 14% { opacity: 0.15; } 20% { opacity: 1; } 26% { opacity: 0; } 40% { opacity: 0.8; } 46% { opacity: 0.1; } 58% { opacity: 1; } 64% { opacity: 0.3; } 72%, 100% { opacity: 1; } }
-@keyframes neon-off { 0% { opacity: 1; } 12% { opacity: 0.2; } 20% { opacity: 1; } 34% { opacity: 0.1; } 44% { opacity: 0.7; } 56% { opacity: 0; } 66% { opacity: 0.5; } 76%, 100% { opacity: 0; } }
-@media (prefers-reduced-motion: reduce) { .neon.flicker-on, .neon.flicker-off { animation-duration: 0.01s; } }
+.neon.flicker-on { animation: neon-on 1500ms steps(1, end) both; }
+.neon.flicker-off { animation: neon-off 1500ms steps(1, end) forwards; }
+/* A flicker: the tube catches and drops out many times over the 1500 ms, quickly (about 45 ms a step), never one slow blink. */
+@keyframes neon-on { 0% { opacity: 0; } 5% { opacity: 1; } 8% { opacity: 0.1; } 12% { opacity: 0.9; } 14% { opacity: 0; } 20% { opacity: 1; } 23% { opacity: 0.15; } 28% { opacity: 0; } 31% { opacity: 0.85; } 34% { opacity: 0.05; } 40% { opacity: 1; } 43% { opacity: 0.3; } 47% { opacity: 1; } 52% { opacity: 0; } 55% { opacity: 0.7; } 58% { opacity: 0.1; } 64% { opacity: 1; } 68% { opacity: 0.4; } 72% { opacity: 1; } 78% { opacity: 0.6; } 82%, 100% { opacity: 1; } }
+@keyframes neon-off { 0% { opacity: 1; } 6% { opacity: 0.2; } 9% { opacity: 1; } 15% { opacity: 0.1; } 19% { opacity: 0.8; } 24% { opacity: 0; } 28% { opacity: 0.6; } 33% { opacity: 0; } 38% { opacity: 0.9; } 41% { opacity: 0.1; } 47% { opacity: 0.7; } 51% { opacity: 0; } 57% { opacity: 0.4; } 60% { opacity: 0; } 66% { opacity: 0.3; } 70%, 100% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .neon.flicker-on, .neon.flicker-off { animation-duration: 0.01s; animation-delay: 0s !important; } }
 @media (prefers-color-scheme: dark) {
   :root { color-scheme: dark; --ink: #e8eef6; --quiet: #9fb0c3; --line: #33465a; --panel: #162231; }
   body { background: #0e1722; }

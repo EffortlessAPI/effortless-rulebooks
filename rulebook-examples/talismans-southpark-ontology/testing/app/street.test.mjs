@@ -36,6 +36,10 @@ test('the rules of the street: spouses live together, every child lives with the
   // A child joins their parent whether or not the parent is married; the spouse of a child comes along.
   const q = plan(town({ people: ['A', 'B', 'C', 'D'], schools: ['S'], parents: [['A', 'B']], spouses: [['B', 'C']], attends: [['B', 'S']] }));
   assert.deepEqual(homes(q), ['A+B+C', 'D']);
+  // Every thing that is not a person is a structure, in the cast's order: a school, or a plain building until something says it is a school.
+  assert.deepEqual(p.structures.map((x) => [x.id, x.kind]), [['School', 'school']]);
+  const w = plan(town({ people: ['A', 'B', 'Place', 'Hall'], schools: ['School'], attends: [['B', 'Place'], ['A', 'School']] }));
+  assert.deepEqual(w.structures.map((x) => [x.id, x.kind]), [['Place', 'building'], ['School', 'school']], 'a place somebody attends is a building, and stays one until it is a school');
   // A child who attends a place nothing says is a school yet is nobody's schoolchild, and the place is no house; the child still lives with the parent.
   const s = town({ people: ['A', 'B', 'Place'], parents: [['A', 'B']], attends: [['B', 'Place']] });
   assert.deepEqual(homes(plan(s)), ['A+B']);
@@ -53,8 +57,13 @@ test('the day on the street, on the real model: on foot to a small school, by bu
   try {
     // her seed with every teaching fact in effect and the Domain and range rule on: Stan attends South Park Elementary, so it is a school
     await app.api('POST', '/api/scenarios/all/run', {});
+    // Until the rule that concludes it is on, the place Stan attends is a building: drawn, with no playground and no neon.
+    await page.until(`window.street && street.plan()?.structures.length === 1 && document.querySelector('.building[data-building="SouthParkElementary"]')`, 'the place Stan attends, as a building');
+    assert.equal(await page.run(`document.querySelectorAll('.school, .playground').length`), 0, 'a building has no playground');
     await app.api('POST', '/api/rules/domain/switch', { on: true });
     await page.until(`window.street && street.plan()?.schools.length === 1`, 'a street with a school');
+    assert.ok(await page.run(`!!document.querySelector('.school[data-school="SouthParkElementary"] .playground') && !document.querySelector('.building')`), 'once it is a school it has a playground, and is no plain building');
+    assert.ok(await page.run(`(() => { const s = document.querySelector('.school > rect').getBoundingClientRect(), p = document.querySelector('.playground').getBoundingClientRect(); return p.x >= s.right - 20 && p.width > 100; })()`), 'beside the building');
     await page.run(`street.setTime(0.05)`);
     const p = await page.run(`street.plan()`);
     assert.deepEqual(homes(p), ['Kyle', 'Marvin+Randy+Sharon+Shelly+Stan'], 'Randy and Sharon are married, their children live with them (Stan goes to school, Shelly does not) and Randy lives with his parent');
@@ -86,9 +95,13 @@ test('the day on the street, on the real model: on foot to a small school, by bu
     // BIG is a neon sign in the middle of the building, and it flickers on as the school becomes big.
     await page.until(`document.querySelector('.school .neon.flicker-on[data-neon="on"]')`, 'the neon sign flickers on');
     assert.equal(await page.run(`document.querySelector('.school .neon text').textContent`), 'BIG');
-    assert.ok(await page.run(`(() => { const s = document.querySelector('.school').getBoundingClientRect(), n = document.querySelector('.school .neon').getBoundingClientRect(); return Math.abs((n.x + n.width / 2) - (s.x + s.width / 2)) < 3 && n.y > s.y && n.bottom < s.bottom; })()`), 'in the middle of the building');
+    assert.ok(await page.run(`(() => { const s = document.querySelector('.school > rect').getBoundingClientRect(), n = document.querySelector('.school .neon').getBoundingClientRect(); return Math.abs((n.x + n.width / 2) - (s.x + s.width / 2)) < 3 && n.y > s.y && n.bottom < s.bottom; })()`), 'in the middle of the building');
     assert.ok(!(await page.run(`document.querySelector('.school .sign').textContent`)).includes('BIG'), 'and no longer in the school\'s name line');
     assert.notEqual(await page.run(`getComputedStyle(document.querySelector('.school .neon')).animationName`), 'none', 'a flicker is playing');
+    assert.equal(await page.run(`getComputedStyle(document.querySelector('.school .neon')).animationDuration`), '1.5s', 'a flicker of 1500 ms, not a blink');
+    // A drawing of the street while it goes on (anything else changing) joins it part way: it is not cut short.
+    await page.run(`street.redraw()`);
+    assert.match(await page.run(`document.querySelector('.school .neon.flicker-on')?.style.animationDelay || 'none'`), /^-\d+ms$/, 'the redrawn sign carries on from where it was');
     await page.run(`street.setTime(0.05)`);
     assert.deepEqual(homes(await page.run(`street.plan()`)), ['Kyle', 'Marvin+Randy+Sharon+Shelly+Stan'], 'every child lives with their parents, so going to school or not changes nothing about who lives where');
     const modes = async (t) => Object.fromEntries(await Promise.all(['Stan', 'Kyle', 'Shelly', 'Randy', 'Marvin'].map(async (w) => [w, (await at(w, t)).mode])));
