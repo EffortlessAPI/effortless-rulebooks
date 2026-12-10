@@ -3,7 +3,7 @@
 // whom, who attends which school, whether a school is big) and arranges the town's day from them. It decides nothing
 // about the facts themselves, and it holds no rule of the ontology.
 //
-//   plan(view, { apart }) -> { people, households, schools, structures, homeOf, attends, shared, spouseOf, why }
+//   plan(view, { apart }) -> { people, households, schools, structures, empty, homeOf, attends, shared, spouseOf, why }
 // `apart` lists the people who were taken out of their house (the street keeps them): they and their spouse live in two houses.
 // where `view` is the model's own answer (GET /api/sdlaf): { tables: { Individuals: { rows }, ... } }.
 //
@@ -21,7 +21,11 @@
     // A place somebody attends that nothing says is a school yet (a rule concludes it) is no house and no person: it is said so.
     const attended = new Set(rows('Enrollments').map((r) => r.School));
     const unknown = individuals.filter((p) => attended.has(p.IndividualId) && !schoolIds.has(p.IndividualId));
-    const places = new Set(unknown.map((p) => p.IndividualId));
+    // An individual with nothing about it (not known to be a person or a student, no portrait, no parent, child, spouse, friend or school, nothing
+    // stated on it) is not a person yet: it is an empty building, until something is said about it (a thing typed in is one).
+    const nothing = (p) => !(p.IsPerson === true || p.IsStudent === true || p.PortraitImage || ['StatedFactCount', 'ChildCount', 'ParentCount', 'SpouseCount', 'FriendCount', 'SchoolCount', 'StudentCount'].some((f) => Number(p[f]) > 0));
+    const empty = individuals.filter((p) => !schoolIds.has(p.IndividualId) && !attended.has(p.IndividualId) && nothing(p));
+    const places = new Set([...unknown, ...empty].map((p) => p.IndividualId));
     const people = individuals.filter((p) => !schoolIds.has(p.IndividualId) && !places.has(p.IndividualId));
     const person = new Map(people.map((p) => [p.IndividualId, p]));
     const label = (id) => (person.get(id) || individuals.find((p) => p.IndividualId === id) || { Label: id }).Label;
@@ -102,16 +106,17 @@
     const spouseOf = Object.fromEntries([...spouses].map(([k, v]) => [k, v]));
     const schools = individuals.filter((p) => schoolIds.has(p.IndividualId)).map((s) => {
       const students = people.filter((p) => attends.get(p.IndividualId) === s.IndividualId).map((p) => p.IndividualId);
-      return { id: s.IndividualId, label: s.Label, image: s.PortraitImage ?? null, students, big: s.IsBigSchool === true, atLeast: s.BigSchoolAtLeast ?? null,
+      return { id: s.IndividualId, label: s.Label, image: s.PortraitImage ?? null, students, empty: students.length === 0, big: s.IsBigSchool === true, atLeast: s.BigSchoolAtLeast ?? null,
         empty: s.IsEmptyBuilding === true };
     });
     // Every thing that is not a person is a structure on the street, in the cast's order: a school (a place that is known to be one) or,
     // until something says more, a plain building (a place somebody attends that is no school yet). A new kind of structure is a new
     // `kind` here and a way of drawing it in street.js (STRUCTURES).
+    const emptyIds = new Set(empty.map((p) => p.IndividualId));
     const structures = individuals.filter((p) => schoolIds.has(p.IndividualId) || places.has(p.IndividualId)).map((p) => (schoolIds.has(p.IndividualId)
       ? { id: p.IndividualId, kind: 'school', label: p.Label }
-      : { id: p.IndividualId, kind: 'building', label: p.Label }));
-    return { structures, unknown: unknown.map((p) => ({ id: p.IndividualId, label: p.Label })), people: people.map((p) => ({ id: p.IndividualId, label: p.Label, image: p.PortraitImage ?? null, bigSchool: p.AttendsBigSchool === true })), households, schools,
+      : { id: p.IndividualId, kind: 'building', label: p.Label, empty: emptyIds.has(p.IndividualId) }));
+    return { structures, empty: empty.map((p) => ({ id: p.IndividualId, label: p.Label })), unknown: unknown.map((p) => ({ id: p.IndividualId, label: p.Label, students: rows('Enrollments').filter((r) => r.School === p.IndividualId).map((r) => r.Student) })), people: people.map((p) => ({ id: p.IndividualId, label: p.Label, image: p.PortraitImage ?? null, bigSchool: p.AttendsBigSchool === true })), households, schools,
       homeOf: Object.fromEntries(homeOf), shared, spouseOf, parents: Object.fromEntries(parentsOf), apart: [...apart], attends: Object.fromEntries(attends), why: Object.fromEntries([...why].map(([k, v]) => [k, v])) };
   }
   return { plan };

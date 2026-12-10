@@ -808,6 +808,7 @@
       {"PageTextId": "inferences-title", "Text": "What follows"},
       {"PageTextId": "inferences-hint", "Text": "Facts nobody stated, concluded by the rules that are on."},
       {"PageTextId": "defined-title", "Name": "defined-title", "Text": "What is defined"},
+      {"PageTextId": "stated-title", "Name": "stated-title", "Text": "What is stated"},
       {"PageTextId": "none-concluded", "Text": "Nothing is concluded yet. Switch a rule on."},
       {"PageTextId": "contradiction", "Text": "Contradiction: {sentence}."},
       {"PageTextId": "concluded-tag", "Text": "concluded"},

@@ -15,8 +15,8 @@ const { plan } = createRequire(import.meta.url)(path.join(PROJECT, 'talismans-so
 const SPE = 'SouthParkElementary';
 
 // A town as the model answers it, with only the columns the street reads.
-function town({ people, schools = [], parents = [], spouses = [], attends = [], big = [] }) {
-  const ind = [...people, ...schools].map((id, i) => ({ IndividualId: id, Label: id, SortOrder: i, IsSchool: schools.includes(id) ? true : null, IsBigSchool: big.includes(id) ? true : null, BigSchoolAtLeast: 3, AttendsBigSchool: attends.some(([who, school]) => who === id && big.includes(school)) ? true : null }));
+function town({ people, schools = [], parents = [], spouses = [], attends = [], big = [], bare = [] }) {
+  const ind = [...people, ...schools].map((id, i) => ({ IndividualId: id, Label: id, SortOrder: i, IsSchool: schools.includes(id) ? true : null, IsBigSchool: big.includes(id) ? true : null, StatedFactCount: schools.includes(id) || bare.includes(id) ? 0 : 1, BigSchoolAtLeast: 3, AttendsBigSchool: attends.some(([who, school]) => who === id && big.includes(school)) ? true : null }));
   return { tables: { Individuals: { rows: ind },
     Parenthoods: { rows: parents.map(([parent, child]) => ({ Parent: parent, Child: child, ParentOfHolds: true })) },
     Marriages: { rows: spouses.map(([a, b]) => ({ PartnerA: a, PartnerB: b })) },
@@ -51,6 +51,11 @@ test('the rules of the street: spouses live together, every child lives with the
   // Grandparents live alone: somebody who is a child and a parent lives with their own family.
   const g = plan(town({ people: ['G', 'P', 'Q', 'C'], parents: [['G', 'P'], ['P', 'C']], spouses: [['P', 'Q']] }));
   assert.deepEqual(homes(g), ['C+P+Q', 'G']);
+  // An individual with nothing about it is no person: it is an empty building, drawn and listed as one (a thing typed in is one).
+  const e = plan(town({ people: ['A', 'Annex'], bare: ['Annex'] }));
+  assert.deepEqual(e.people.map((x) => x.id), ['A']);
+  assert.deepEqual(e.empty.map((x) => x.id), ['Annex']);
+  assert.deepEqual(e.structures.map((x) => [x.id, x.kind, x.empty]), [['Annex', 'building', true]]);
   // A child at a big school carries the badge (the model's own AttendsBigSchool); a child at a small one, or at none, does not.
   const b = plan(town({ people: ['A', 'B', 'C'], schools: ['Big', 'Small'], attends: [['A', 'Big'], ['B', 'Small']], big: ['Big'] }));
   assert.deepEqual(b.people.map((x) => [x.id, x.bigSchool]), [['A', true], ['B', false], ['C', false]]);
@@ -71,6 +76,7 @@ test('the day on the street, on the real model: on foot to a small school, by bu
   try {
     // her seed with every teaching fact in effect and the Domain and range rule on: Stan attends South Park Elementary, so it is a school
     await app.api('POST', '/api/scenarios/all/run', {});
+    await app.api('POST', '/api/rules/domain/switch', { on: false });     // (it is on to begin with)
     // Until the rule that concludes it is on, the place Stan attends is a building: drawn, with no playground and no neon.
     await page.until(`window.street && street.plan()?.structures.length === 1 && document.querySelector('.building[data-building="SouthParkElementary"]')`, 'the place Stan attends, as a building');
     assert.equal(await page.run(`document.querySelectorAll('.school, .playground').length`), 0, 'a building has no playground');
@@ -80,6 +86,14 @@ test('the day on the street, on the real model: on foot to a small school, by bu
     assert.ok(await page.run(`(() => { const s = document.querySelector('.school > rect').getBoundingClientRect(), p = document.querySelector('.playground').getBoundingClientRect(); return p.x >= s.right - 20 && p.width > 60; })()`), 'beside the building');
     const yard = `(() => { const st = document.querySelector('#street'); return document.querySelector('.playground').getBoundingClientRect().width / (st.getBoundingClientRect().width / st.viewBox.baseVal.width); })()`;
     const small = await page.run(yard);
+    // A thing with nothing about it is an empty building, drawn and listed; a school is listed with how many students it has.
+    await app.api('POST', '/api/sdlaf/edit', { edits: [{ op: 'insert', table: 'Individuals', values: { IndividualId: 'Annex', Label: 'Annex', Reasoning: 'south-park', SortOrder: 20 } }] });
+    await page.until(`document.querySelector('.building[data-building="Annex"]')`, 'the new thing, as a building');
+    assert.match(await page.run(`document.getElementById('schools').textContent`), /Annex\s*empty building/);
+    assert.match(await page.run(`document.getElementById('schools').textContent`), /South Park Elementary\s*on foot\s*1 student: Stan/);
+    assert.ok(!(await page.run(`document.getElementById('lives').textContent`)).includes('Annex'), 'and it is no household');
+    await app.api('POST', '/api/sdlaf/edit', { edits: [{ op: 'remove', table: 'Individuals', key: 'Annex' }] });
+    await page.until(`!document.querySelector('.building[data-building="Annex"]')`, 'and gone again');
     await page.run(`street.setTime(0.05)`);
     const p = await page.run(`street.plan()`);
     assert.deepEqual(homes(p), ['Kyle', 'Marvin', 'Randy+Sharon+Shelly+Stan'], 'Randy and Sharon are married and their children live with them (Stan goes to school, Shelly does not); Marvin, a grandparent, lives alone');
@@ -130,7 +144,8 @@ test('the day on the street, on the real model: on foot to a small school, by bu
     assert.equal(await page.run(`document.querySelectorAll('.school.big .parking-lot').length`), 1, 'a big school has a lot');
     assert.ok(await page.run(yard) > small * 1.3, 'the big school\'s playground is bigger than the small school\'s was');
     const wall = await page.run(`(() => { const r = document.querySelector('.school > rect'); return [r.width.baseVal.value, r.height.baseVal.value]; })()`);
-    assert.ok(wall[0] >= 340 && wall[1] >= 120, `a big school is bigger than the 230 x 84 of a small one: ${wall}`);
+    assert.equal(await page.run(`document.querySelector('.school.big > rect').getAttribute('fill')`), '#a8412f', 'a big school is brick red');
+    assert.ok(wall[0] >= 340 && wall[1] >= 120, `a big school is bigger than a small one: ${wall}`);
     const lot = await page.run(`(() => { const l = document.querySelector('.parking-lot rect').getBoundingClientRect(), p = document.querySelector('.playground rect').getBoundingClientRect(); return [l.x, l.right, p.x, p.right, l.y, p.bottom]; })()`);
     assert.ok(Math.abs(lot[0] - lot[2]) < 2 && Math.abs(lot[1] - lot[3]) < 2 && lot[4] >= lot[5] - 6, `the lot is in front of the playground (under it): ${lot}`);
     const park = await page.run(`(() => { const b = street.layout().buses.values().next().value; return [street.busAt(b, 0.02), street.busAt(b, 0.4), street.busAt(b, 0.2), street.busAt(b, 0.9), b.park]; })()`);
@@ -255,36 +270,34 @@ test('a school nobody attends is the empty building, shuttered on the street, an
   } finally { await page.close(); app.stop(); }
 });
 
-test('one of the parents walks with the children who do not ride a bus: there, home, to school again at the bell and home with them', async () => {
+test('nobody walks a child to school: a parent stays at home all day, and a school\'s name is in blue under it while a house has no name', async () => {
   const app = await startApp({ engine: 'typescript', port: 43269 });
   const page = await openPage('http://127.0.0.1:43269/sdlaf-model/street/');
   try {
     await app.api('POST', '/api/scenarios/all/run', {});
     await app.api('POST', '/api/rules/domain/switch', { on: true });
     await page.until(`window.street && street.plan()?.schools.length === 1`, 'a street with a small school');
-    const esc = await page.run(`(() => { const e = street.layout().escort.get('Randy'); return e && { kid: e.kid, time: e.time }; })()`);
-    assert.equal(esc?.kid, 'Stan', 'Randy, Stan\'s parent, walks with him');
     const at = (id, t) => page.run(`street.where(${JSON.stringify(id)}, ${t})`);
-    const BELL = 0.55, ARRIVE = 0.285, time = esc.time;
-    const there = await at('Randy', ARRIVE - time / 2), kid = await at('Stan', ARRIVE - time / 2);
-    assert.equal(there.mode, 'walk'); assert.equal(kid.mode, 'walk');
-    assert.ok(Math.abs(there.x - kid.x) < 50, 'side by side on the way to school');
-    assert.equal((await at('Randy', ARRIVE + time / 2)).mode, 'walk', 'and walking back alone once Stan is there');
-    assert.equal((await at('Randy', (ARRIVE + time + BELL - time) / 2)).mode, 'home', 'home during the day');
-    assert.equal((await at('Randy', BELL - time / 2)).mode, 'walk', 'back to school to meet him at the bell');
-    const back = await at('Randy', BELL + time / 2), kidBack = await at('Stan', BELL + time / 2);
-    assert.ok(back.mode === 'walk' && kidBack.mode === 'walk' && Math.abs(back.x - kidBack.x) < 50, 'and the two walk home together');
-    assert.equal((await at('Randy', 0.9)).mode, 'home');
-    // Nobody else goes: Sharon and Shelly stay at home all day, and a child who rides a bus has no parent along.
-    for (const t of [0.2, 0.4, 0.6]) for (const who of ['Sharon', 'Shelly', 'Marvin']) assert.equal((await at(who, t)).mode, 'home', `${who} at ${t}`);
+    // Stan walks to school and back; his parents and everybody else stay at home all day.
+    assert.equal((await at('Stan', 0.28)).mode, 'walk', 'Stan walks to school');
+    for (const t of [0.1, 0.2, 0.28, 0.4, 0.55, 0.6, 0.9]) for (const who of ['Randy', 'Sharon', 'Shelly', 'Marvin']) assert.equal((await at(who, t)).mode, 'home', `${who} at ${t}`);
+    assert.equal(await page.run(`street.layout().escort`), undefined, 'there is no escort at all');
+    // The school's name: white and bold, on the dark bar across the top of its building. The houses carry no name. A small school is a small
+    // kind of building (lower and narrower, another colour than a big one), not only a smaller copy.
+    const name = await page.run(`(() => { const g = document.querySelector('.school'), t = g.querySelector('.school-name'), s = getComputedStyle(t), bar = g.querySelectorAll(':scope > rect')[1], tb = t.getBoundingClientRect(), bb = bar.getBoundingClientRect(); return { fill: s.fill, weight: s.fontWeight, bar: bar.getAttribute('fill'), inside: tb.x >= bb.x && tb.right <= bb.right && tb.y >= bb.y && tb.bottom <= bb.bottom, wall: g.querySelector(':scope > rect').getAttribute('fill'), height: g.querySelector(':scope > rect').height.baseVal.value }; })()`);
+    assert.equal(name.fill, 'rgb(255, 255, 255)'); assert.ok(Number(name.weight) >= 700); assert.equal(name.bar, '#1c2a3a'); assert.ok(name.inside, 'the name is on the dark bar');
+    assert.ok(name.height < 84, `a small school is a low building: ${name.height}`);
+    assert.notEqual(name.wall, '#a8412f', 'a small school is not the big school\'s colour');
+    assert.equal(await page.run(`document.querySelectorAll('.house .sign').length`), 0, 'a house has no name on it');
   } finally { await page.close(); app.stop(); }
 });
 
-test('a spouse dragged out of the house has a house of their own and the children are at one house or the other, by chance; dragged back, they are together again', async () => {
-  const app = await startApp({ engine: 'typescript', port: 43270 });
-  const page = await openPage('http://127.0.0.1:43270/sdlaf-model/street/');
+test('a spouse dragged out of the house is no longer married and has a house of their own; dragged back onto her husband\'s house, they are spouses again', async () => {
+  const app = await startApp({ engine: 'typescript', port: 43298 });
+  const page = await openPage('http://127.0.0.1:43298/sdlaf-model/street/');
   const centre = (selector) => page.run(`(() => { const r = document.querySelector(${JSON.stringify(selector)}).getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 2]; })()`);
   const homes = () => page.run(`street.plan().households.map((h) => [...h.members].sort().join('+')).sort()`);
+  const married = async () => (await app.api('GET', '/api/sdlaf')).tables.Marriages.rows.map((r) => [r.PartnerA, r.PartnerB].sort().join('+'));
   try {
     await page.size(1500, 800);
     await app.api('POST', '/api/scenarios/all/run', {});
@@ -294,21 +307,18 @@ test('a spouse dragged out of the house has a house of their own and the childre
     await page.until(`document.querySelector('.person[data-person="Sharon"]')?.dataset.mode === 'home'`, 'Sharon at home');
     await new Promise((r) => setTimeout(r, 900));
     assert.deepEqual(await homes(), ['Kyle', 'Marvin', 'Randy+Sharon+Shelly+Stan'], 'a grandparent lives alone, the married couple with their children');
-    // Out of the house, into the sky: a house of her own.
+    assert.deepEqual(await married(), ['Randy+Sharon']);
+    // Out of the house, into the sky: the marriage is gone, so she has a house of her own.
     const [sx, sy] = await centre('.person[data-person="Sharon"] .ring');
     const sky = await page.run(`(() => { const r = document.getElementById('street').getBoundingClientRect(); return [r.x + 30, r.y + 30]; })()`);
     await page.drag(sx, sy, sky[0], sky[1]);
     await page.until(`street.plan().households.some((h) => h.members.join() === 'Sharon')`, 'Sharon has a house of her own');
     assert.deepEqual(await homes(), ['Kyle', 'Marvin', 'Randy+Shelly+Stan', 'Sharon']);
-    assert.deepEqual(await page.run(`street.apart()`), ['Sharon']);
-    // The children are at one house or the other: both happen, over many layouts (a new one is made every new day).
-    const seen = await page.run(`(() => { const seen = new Set(); for (let i = 0; i < 40; i++) { street.redraw(); seen.add(street.layout().home.get('Stan').i); } return seen.size; })()`);
-    assert.equal(seen, 2, 'Stan is at his father\'s house or at his mother\'s, by chance');
-    assert.ok(await page.run(`street.plan().why.Stan.join(' ').includes('their parents live apart')`), 'and the street says why');
-    // It is kept: loaded again, she is still in her own house.
+    assert.deepEqual(await married(), [], 'the town says they are not married: it is a fact, not a mark of the street');
+    // It is the town's: loaded again, she is still in her own house.
     await page.run(`window.__before = true; location.reload()`);
-    await page.until(`!window.__before && typeof window.street?.plan === 'function' && street.plan()?.households.some((h) => h.members.join() === 'Sharon')`, 'still apart after a reload');
-    // Dragged back onto her husband's house, they live together again.
+    await page.until(`!window.__before && typeof window.street?.plan === 'function' && street.plan()?.households.some((h) => h.members.join() === 'Sharon')`, 'still on her own after a reload');
+    // Dragged onto Randy's house, they are married again and live together.
     await page.run(`street.setTime(0.05)`);
     await new Promise((r) => setTimeout(r, 900));
     const [ax, ay] = await centre('.person[data-person="Sharon"] .ring');
@@ -316,11 +326,11 @@ test('a spouse dragged out of the house has a house of their own and the childre
     const [hx, hy] = await centre(`.house[data-house="${randy}"] > rect`);
     await page.drag(ax, ay, hx, hy);
     await page.until(`street.plan().households.some((h) => [...h.members].sort().join('+') === 'Randy+Sharon+Shelly+Stan')`, 'together again');
-    assert.deepEqual(await page.run(`street.apart()`), []);
+    assert.deepEqual(await married(), ['Randy+Sharon']);
     // Somebody who lives alone cannot be dragged out of a house they share with nobody.
     const [mx, my] = await centre('.person[data-person="Marvin"] .ring');
     await page.drag(mx, my, sky[0], sky[1]);
-    assert.deepEqual(await page.run(`street.apart()`), [], 'Marvin has no spouse to live apart from');
+    assert.deepEqual(await married(), ['Randy+Sharon'], 'Marvin has no spouse to leave');
   } finally { await page.close(); app.stop(); }
 });
 

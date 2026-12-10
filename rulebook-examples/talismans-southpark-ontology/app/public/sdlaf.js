@@ -574,6 +574,13 @@
       const why = [rules.length ? T('concluded-by', { rule: ruleNames(rules) }) : '', ...rules.map((r) => fields.find((f) => f.name === r.ObjectField)?.description)].filter(Boolean).join(' ');
       return `<li data-light="fact:${esc(id)}"${ruleAttr(rules)} title="${esc(why)}">${key === null ? sentence : dag((fact ? fact.p : pattern).TableName, (fact ? fact.p : pattern).FlagField, key, sentence)}${by(rules)}</li>`;
     });
+    // The facts that are on, above what follows from them: each stated fact in effect, as a sentence (hover: it is stated).
+    const stated = F.facts.filter((f) => f.state === 'stated').map((f) => {
+      const sentence = triple(nameOf(f.s), f.p.Wording, !isBlank(f.p.ObjectClass) ? f.p.ObjectClass : nameOf(f.o));
+      return `<li data-light="fact:${esc(f.id)}" title="${esc(T('stated-tag'))}">${sentence}</li>`;
+    });
+    $('stated-title').hidden = $('stated').hidden = !stated.length;
+    $('stated').innerHTML = stated.join('');
     $('inferences').innerHTML = [...clashes, ...concluded].join('') || `<li class="none">${esc(T('none-concluded'))}</li>`;
     // What the town defines (FactPatterns kind defined: a class its own formulas decide, never stated and never concluded
     // by a rule): each individual that is one now, as a sentence of its own, under What follows.
@@ -585,7 +592,7 @@
     }));
     $('defined-title').hidden = $('defined').hidden = !defined.length;
     $('defined').innerHTML = defined.join('');
-    document.querySelector('.town-grid').classList.toggle('nothing-follows', !concluded.length && !clashes.length && !defined.length);
+    document.querySelector('.town-grid').classList.toggle('nothing-follows', !stated.length && !concluded.length && !clashes.length && !defined.length);
 
     // The rest of the town's counts (the ones a rule already shows are beside that rule).
     const shown = new Set([...counted.values()].filter(Boolean).map((f) => f.name));

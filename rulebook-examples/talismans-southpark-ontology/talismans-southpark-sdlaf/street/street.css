@@ -22,6 +22,7 @@ h2 { margin: 0 0 6px; font-size: 0.95rem; }
 .notes li small { display: block; color: var(--quiet); }
 .notes b { font-weight: 600; }
 .tag { display: inline-block; padding: 0 7px; border-radius: 999px; font-size: 0.75rem; font-weight: 600; background: #fff3c4; color: #6b4e00; margin-left: 6px; }
+.tag.empty { background: #e6e9ef; color: #4a5562; }
 .tag.walk { background: #dff3e6; color: #17603a; }
 .person { cursor: default; }
 .person.dragging { cursor: grabbing; pointer-events: none; filter: drop-shadow(0 6px 6px rgb(0 0 0 / 0.35)); }
@@ -39,6 +40,7 @@ h2 { margin: 0 0 6px; font-size: 0.95rem; }
 .sign { font: 700 11px Figtree, system-ui, sans-serif; fill: #1c2a3a; text-anchor: middle; }
 .lot-sign { font: 700 9px Figtree, system-ui, sans-serif; fill: #f4f8fb; text-anchor: middle; letter-spacing: 2px; }
 .building .sign { fill: #3a3f4a; }
+.school .school-name { font: 800 13px Figtree, system-ui, sans-serif; fill: #fff; }
 .window { fill: #cfe8ff; stroke: #1c2a3a; stroke-width: 1.5; }
 .empty .window { fill: #6b5a48; }
 .empty .sign { opacity: .6; }

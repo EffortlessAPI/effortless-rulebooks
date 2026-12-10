@@ -68,7 +68,7 @@
     // The street's other structures, in the cast's order: a school has a playground beside it, a plain building has none.
     const schoolOf = new Map(plan.schools.map((s) => [s.id, s]));
     const structures = plan.structures.map((st) => (st.kind === 'school'
-      ? { ...schoolOf.get(st.id), kind: 'school', w: Math.max(230, schoolOf.get(st.id).students.length * 36 + 50) + (schoolOf.get(st.id).big ? 110 : 0), play: schoolOf.get(st.id).big ? 150 : 100 }
+      ? { ...schoolOf.get(st.id), kind: 'school', w: schoolOf.get(st.id).big ? Math.max(230, schoolOf.get(st.id).students.length * 36 + 50) + 110 : Math.max(190, schoolOf.get(st.id).students.length * 36 + 50), play: schoolOf.get(st.id).big ? 150 : 100 }
       : { ...st, w: 190, play: 0 }));
     for (const st of structures) { st.x = x; st.cx = x + st.w / 2; x += st.w + (st.play ? st.play + 10 : 0) + 40; }
     const schools = structures.filter((st) => st.kind === 'school'), buildings = structures.filter((st) => st.kind !== 'school');
@@ -85,16 +85,7 @@
       L.paths.set(m, walk);
       longest.push(polyLength(walk));
     }
-    L.pace = Math.max(300, ...longest) / 0.12;       // how far somebody walks in a whole day: the longest walk takes 0.12 of it, so a parent can go and come back
-    // One of the parents walks with the children who do not ride a bus: a parent of the house they are at who is not at school
-    // themselves, one school each (the first child's), and back home when the child is at school; and to school again for the walk home.
-    L.escort = new Map();
-    for (const s of schools.filter((z) => !L.buses.has(z.id) && !z.big)) for (const m of s.students) {
-      const mine = (plan.parents[m] || []).find((p) => L.home.get(p) === L.home.get(m) && !L.school.has(p) && !L.escort.has(p));
-      if (!mine) continue;
-      const kid = L.paths.get(m), a = L.home.get(mine).spots[mine], end = kid.at(-1);
-      L.escort.set(mine, { kid: m, school: s.id, time: polyLength(kid) / L.pace, path: [a, { x: a.x, y: WALK_Y }, { x: end.x + 26, y: WALK_Y }] });
-    }
+    L.pace = Math.max(300, ...longest) / 0.12;       // how far somebody walks in a whole day: the longest walk takes 0.12 of it
     for (const s of schools.filter((z) => z.big && z.students.length)) {
       const stops = [...new Set(s.students.map((m) => L.home.get(m).i))].sort((p, q) => houses[p].cx - houses[q].cx);
       const at = (i) => ({ x: houses[i].cx, key: i, dwell: true });
@@ -128,18 +119,7 @@
 
   // Where somebody is at the moment u of the day, and how they got there: 'home', 'walk', 'ride' (on the bus) or 'school'.
   function where(id, at) {
-    const home = L.home.get(id), a = home.spots[id], s = L.school.get(id), esc = L.escort.get(id);
-    // A parent who walks a child to school: with them there, back home, to school again at the bell and home with them.
-    if (esc) {
-      const { path, time } = esc, back = [...path].reverse();
-      if (at < ARRIVE - time) return { ...a, mode: 'home', s: 1 };
-      if (at < ARRIVE) return { ...along(path, (at - (ARRIVE - time)) / time), mode: 'walk', s: 1 };
-      if (at < ARRIVE + time) return { ...along(back, (at - ARRIVE) / time), mode: 'walk', s: 1 };
-      if (at < BELL - time) return { ...a, mode: 'home', s: 1 };
-      if (at < BELL) return { ...along(path, (at - (BELL - time)) / time), mode: 'walk', s: 1 };
-      if (at < BELL + time) return { ...along(back, (at - BELL) / time), mode: 'walk', s: 1 };
-      return { ...a, mode: 'home', s: 1 };
-    }
+    const home = L.home.get(id), a = home.spots[id], s = L.school.get(id);
     if (!s) return { ...a, mode: 'home', s: 1 };
     const b = s.spots[id], bus = L.buses.get(s.id);
     if (!bus) {
@@ -175,21 +155,22 @@
   // How each kind of structure is drawn (a new kind of structure is one more entry, and a `kind` in plan.js).
   const STRUCTURES = {
     school(s) {
-      // A big school is bigger: two floors, wider (layout), a taller flagpole; the neon sign hangs in the middle of the front.
+      // A small school is a small kind of building: one low floor, narrow, sandy. A big school is another kind: two floors, wider (layout),
+      // brick red, a taller flagpole, the neon sign in the middle of the front. Each carries its name in white on the dark bar across its top.
       // A school nobody attends is the town's "Empty building" (Individuals.IsEmptyBuilding): shuttered, and it takes whoever is dropped on it.
-      const g = mk('g', { class: `school${s.big ? ' big' : ''}${s.empty ? ' empty' : ''}`, 'data-school': s.id }, layers.places), top = s.big ? 122 : 168, roof = top - 8;
+      const g = mk('g', { class: `school${s.big ? ' big' : ''}${s.empty ? ' empty' : ''}`, 'data-school': s.id }, layers.places), top = s.big ? 122 : 186, roof = top - 14;
       if (s.empty) mk('title', {}, g).textContent = `${s.label}: an empty building, nobody attends yet. Drop somebody here and they will.`;
-      mk('rect', { x: s.x, y: top, width: s.w, height: 252 - top, fill: '#b4573d', stroke: '#1c2a3a', 'stroke-width': 2 }, g);
-      mk('rect', { x: s.x - 6, y: roof, width: s.w + 12, height: 12, fill: '#6b3a2b', stroke: '#1c2a3a', 'stroke-width': 2 }, g);
+      mk('rect', { x: s.x, y: top, width: s.w, height: 252 - top, fill: s.big ? '#a8412f' : '#e3c27a', stroke: '#1c2a3a', 'stroke-width': 2 }, g);
+      mk('rect', { x: s.x - 6, y: roof, width: s.w + 12, height: 26, fill: '#1c2a3a', stroke: '#1c2a3a', 'stroke-width': 2 }, g);
+      const sign = mk('text', { class: 'sign school-name', x: s.cx, y: roof + 18 }, g); sign.textContent = trim(s.label, Math.floor(s.w / 8));      // on the dark bar
       mk('rect', { x: s.cx - (s.big ? 16 : 12), y: DOOR_Y - (s.big ? 44 : 36), width: s.big ? 32 : 24, height: s.big ? 44 : 36, fill: '#7a4a2b', stroke: '#1c2a3a', 'stroke-width': 1.5 }, g);
-      const rows = s.big ? [top + 14, top + 82] : [184];
+      const rows = s.big ? [top + 20, top + 86] : [top + 22];
       for (const wy of rows) for (let wx = s.x + 16; wx < s.x + s.w - 30; wx += 44) if (Math.abs(wx + 11 - s.cx) > (s.big ? 38 : 26)) mk('rect', { class: 'window', x: wx, y: wy, width: 22, height: 22 }, g);
       mk('line', { x1: s.cx, x2: s.cx, y1: roof, y2: roof - 40, stroke: '#1c2a3a', 'stroke-width': 2 }, g);
       mk('polygon', { points: `${s.cx},${roof - 40} ${s.cx + 30},${roof - 31} ${s.cx},${roof - 22}`, fill: s.big ? '#d83a2e' : '#4b32c3' }, g);
-      const sign = mk('text', { class: 'sign', x: s.cx, y: roof - 6 }, g); sign.textContent = trim(s.label, 34);
       playground(g, s.x + s.w + 10, s.play / 150);
       if (s.big) parkingLot(g, s.x + s.w + 10);
-      neon(g, s, s.big ? top + 44 : 178);
+      neon(g, s, s.big ? top + 44 : top + 12);
     },
     building(b) {
       const g = mk('g', { class: 'building', 'data-building': b.id }, layers.places);
@@ -198,7 +179,7 @@
       mk('rect', { x: b.cx - 11, y: DOOR_Y - 32, width: 22, height: 32, fill: '#5b6b7d', stroke: '#1c2a3a', 'stroke-width': 1.5 }, g);
       for (const wx of [b.x + 16, b.x + b.w - 40]) mk('rect', { class: 'window', x: wx, y: 192, width: 24, height: 22 }, g);
       const sign = mk('text', { class: 'sign', x: b.cx, y: 164 }, g); sign.textContent = trim(b.label, 26);
-      mk('title', {}, g).textContent = `${b.label}: a building. Nothing says it is a school yet.`;
+      mk('title', {}, g).textContent = b.empty ? `${b.label}: an empty building. Nothing is known about it yet: say something about it and it becomes more.` : `${b.label}: a building. Nothing says it is a school yet.`;
     },
   };
   // A school's playground, beside the building: a fence round a yard with swings, a slide and a seesaw. A small school's is a smaller one
@@ -292,7 +273,6 @@
       mk('polygon', { points: `${h.cx - 30},158 ${h.cx},136 ${h.cx + 30},158`, fill: '#fff' }, g);
       mk('rect', { x: h.cx - 9, y: DOOR_Y - 30, width: 18, height: 30, fill: '#7a4a2b', stroke: '#1c2a3a', 'stroke-width': 1.5 }, g);
       h.windows = [h.x + 18, h.x + h.w - 40].map((wx) => mk('rect', { class: 'window', x: wx, y: 196, width: 22, height: 18 }, g));
-      const sign = mk('text', { class: 'sign', x: h.cx, y: 128 }, g); sign.textContent = trim(h.label, 24);
     }
     for (const st of [...L.schools, ...L.buildings]) STRUCTURES[st.kind](st);
     buses = [...L.buses.values()].map((b) => {
@@ -349,24 +329,25 @@
       } else if (!q.bigSchool && badge) badge.remove();
     }
   }
-  // Dragging, in two ways. A child who is at school is dragged onto another school: they go to that one from then on, and what is big is
-  // worked out again at once (the town's own rows say so, on the engine picked in the header). A spouse who is at home is dragged out of
-  // the house: they go into a house of their own (the street remembers it, in this browser: the town says nothing about where people
-  // live), and onto their spouse's house again: they are back together. A drop anywhere else puts them back.
+  // Dragging, in two ways. Anybody dragged onto a school or any other building attends it from then on, and what is big is worked out
+  // again at once (the town's own rows say so, on the engine picked in the header). Who lives in which house is who is married: a spouse
+  // who is at home is dragged out of the house and the marriage is gone (the town's own row, so every tab says it); somebody who has no
+  // spouse is dragged onto a house and is married to the one who lives there with no spouse. A drop anywhere else puts them back.
   let drag = null, lastView = null;
   const toSvg = (e) => { const m = svg.getScreenCTM().inverse(), pt = svg.createSVGPoint(); pt.x = e.clientX; pt.y = e.clientY; const r = pt.matrixTransform(m); return { x: r.x, y: r.y }; };
   const under = (e, selector) => document.elementsFromPoint(e.clientX, e.clientY).map((el) => el.closest?.(selector)).find(Boolean) || null;
   const placeIdOf = (el) => el.dataset.school || el.dataset.building;
   const placeAt = (e) => { const el = under(e, '.school, .building'); return el ? placeIdOf(el) : null; };
   const houseAt = (e) => { const h = under(e, '.house'); return h ? Number(h.dataset.house) : null; };
-  const APART_KEY = 'southpark.street.apart';
-  let apart = new Set();
-  try { apart = new Set(JSON.parse(localStorage.getItem(APART_KEY) || '[]')); } catch { /* not kept */ }
-  const keepApart = () => { try { localStorage.setItem(APART_KEY, JSON.stringify([...apart])); } catch { /* not kept */ } };
-  const spousesHere = (id) => (plan.spouseOf[id] || []).filter((sp) => L.home.get(sp) && L.home.get(sp) === L.home.get(id));
-  const spousesAway = (id) => (plan.spouseOf[id] || []).filter((sp) => L.home.get(sp) && L.home.get(sp) !== L.home.get(id));
-  // Anyone can be dragged: onto a school or any other building, they attend it from then on; out of the house (a spouse at home), they
-  // live apart; onto their spouse's house, together again. Where the drop is decides which.
+  const spousesHere = (id) => (plan.spouseOf[id] || []).filter((sp) => L.home.get(sp) && L.home.get(sp).i === L.home.get(id)?.i);
+  // Who somebody dropped on a house would be married to: a grown-up of that house with no spouse, who is no parent or child of theirs.
+  const partnerAt = (id, house) => {
+    if (house === null || !plan || !plan.households[house]) return null;
+    const members = plan.households[house].members;
+    const related = (a, b) => (plan.parents[a] || []).includes(b) || (plan.parents[b] || []).includes(a);
+    return members.find((m) => m !== id && !(plan.spouseOf[m] || []).length && !related(id, m) && !(plan.parents[m] || []).some((q) => members.includes(q))) ?? null;
+  };
+  const canMarry = (id, house) => house !== null && house !== drag.home && !(plan.spouseOf[id] || []).length && partnerAt(id, house) !== null;
   function startDrag(id, e) {
     if (e.button !== 0 || drag || !L || !plan) return;
     const p = people.get(id);
@@ -383,14 +364,14 @@
     drag.pos = toSvg(e);
     const place = placeAt(e), house = houseAt(e);
     for (const el of svg.querySelectorAll('.school, .building')) el.classList.toggle('drop', !!place && placeIdOf(el) === place && place !== drag.from);
-    // Back together: the house of the spouse they live apart from lights up.
-    const together = apart.has(drag.id) ? new Set(spousesAway(drag.id).map((sp) => L.home.get(sp).i)) : new Set();
-    for (const el of svg.querySelectorAll('.house')) el.classList.toggle('drop', !place && house !== null && Number(el.dataset.house) === house && together.has(house));
+    // A house that would take them in as a spouse lights up.
+    for (const el of svg.querySelectorAll('.house')) el.classList.toggle('drop', !place && house !== null && Number(el.dataset.house) === house && canMarry(drag.id, house));
   });
   const endDrag = async (e) => {
     if (!drag || e.pointerId !== drag.pointer) return;
     const { id, from, home, mode } = drag, p = people.get(id), dropped = e.type === 'pointerup';
     const place = dropped ? placeAt(e) : null, house = dropped ? houseAt(e) : null;
+    const marry = dropped && !place && canMarry(id, house) ? partnerAt(id, house) : null;
     for (const el of svg.querySelectorAll('.drop')) el.classList.remove('drop');
     svg.classList.remove('dragging');
     try { svg.releasePointerCapture(e.pointerId); } catch { /* already let go */ }
@@ -402,18 +383,33 @@
       try { await moveStudent(id, from, place); } catch (err) { console.error(err); say(err.message); } finally { done(); }
       return;
     }
-    // Not onto a building: out of the house (a spouse who is at home, dropped anywhere but their own house), or back on the house of
-    // the spouse they live apart from.
-    const leaving = dropped && mode === 'home' && !apart.has(id) && spousesHere(id).length > 0 && house !== home;
-    const returning = dropped && apart.has(id) && house !== null && house !== home && spousesAway(id).some((sp) => L.home.get(sp).i === house);
-    if (!leaving && !returning) return putBack();
-    p.hold = true;
-    if (leaving) apart.add(id); else apart.delete(id);
-    keepApart();
-    try { apply(lastView); } catch (err) { console.error(err); say(err.message); } finally { done(); }
+    // Not onto a building: out of the house (a spouse who is at home, dropped anywhere but their own house), or onto the house of
+    // somebody they can be married to.
+    const leaving = dropped && mode === 'home' && spousesHere(id).length > 0 && house !== home;
+    if (!leaving && marry === null) return putBack();
+    p.hold = true;                         // stays where it was dropped until the town has answered
+    try { await (leaving ? separate(id) : marryTo(id, marry)); } catch (err) { console.error(err); say(err.message); } finally { done(); }
   };
   svg.addEventListener('pointerup', endDrag);
   svg.addEventListener('pointercancel', endDrag);
+  // One request to the town: its edits, then the street and the graph beside it look again at once.
+  async function postEdits(edits) {
+    const res = await fetch('/api/sdlaf/edit', { method: 'POST', headers: { 'content-type': 'application/json', ...(engine() ? { 'X-ERB-Backend': engine() } : {}) }, body: JSON.stringify({ edits }) });
+    const body = await res.json();
+    if (!res.ok) throw new Error(body.error || `/api/sdlaf/edit answered ${res.status}`);
+    await refresh();
+    if (window.parent !== window) window.parent.postMessage({ type: 'erb-changed' }, location.origin);       // the town's graph beside this page looks at once
+  }
+  // The marriages of somebody who is at home with a spouse are taken away: they live in a house of their own from then on.
+  async function separate(id) {
+    const here = new Set(spousesHere(id));
+    const edits = lastView.tables.Marriages.rows.filter((r) => (r.PartnerA === id && here.has(r.PartnerB)) || (r.PartnerB === id && here.has(r.PartnerA))).map((r) => ({ op: 'remove', table: 'Marriages', key: r.MarriageId }));
+    if (edits.length) await postEdits(edits);
+  }
+  async function marryTo(id, partner) {
+    const reasoning = lastView.tables.Individuals.rows.find((r) => r.IndividualId === id).Reasoning;
+    await postEdits([{ op: 'insert', table: 'Marriages', values: { MarriageId: `${partner}|isSpouseOf|${id}`, Reasoning: reasoning, PartnerA: partner, PartnerB: id } }]);
+  }
   async function moveStudent(id, from, to) {
     // They attend the place they were dropped on, and no other: every other row of theirs goes (a place that is no school yet counts too,
     // which `from` does not know), and one is added unless they attend it already. Nothing to change is no request.
@@ -424,11 +420,7 @@
     const reasoning = mine[0]?.Reasoning ?? lastView.tables.Individuals.rows.find((r) => r.IndividualId === id).Reasoning;
     if (!mine.some((r) => r.School === to)) edits.push({ op: 'insert', table: 'Enrollments', values: { EnrollmentId: `${id}|attends|${to}`, Reasoning: reasoning, Student: id, School: to } });
     if (!edits.length) return;
-    const res = await fetch('/api/sdlaf/edit', { method: 'POST', headers: { 'content-type': 'application/json', ...(engine() ? { 'X-ERB-Backend': engine() } : {}) }, body: JSON.stringify({ edits }) });
-    const body = await res.json();
-    if (!res.ok) throw new Error(body.error || `/api/sdlaf/edit answered ${res.status}`);
-    await refresh();
-    if (window.parent !== window) window.parent.postMessage({ type: 'erb-changed' }, location.origin);       // the town's graph beside this page looks at once
+    await postEdits(edits);
   }
   function highlight(id, on) {
     people.get(id)?.g.classList.toggle('lit', on);
@@ -439,10 +431,15 @@
     const name = (id) => plan.people.find((p) => p.id === id).label;
     $('lives').innerHTML = plan.households.map((h) => `<li data-lives="${esc(h.members.join(' '))}"><b>${esc(h.label)}</b><small>${h.members.map((m) => `${esc(name(m))}: ${esc((plan.why[m] || [''])[0])}`).join(' · ')}</small></li>`).join('')
       || '<li>Nobody lives on this street yet.</li>';
-    $('schools').innerHTML = plan.schools.map((s) => `<li data-lives="${esc(s.students.join(' '))}"><b>${esc(s.label)}</b><span class="tag ${s.big ? '' : 'walk'}">${s.big ? 'bus' : 'on foot'}</span>
-      <small>${!s.students.length ? 'Nobody goes here yet.' : s.big ? `A big school${s.atLeast != null ? ` (${esc(s.atLeast)} students or more)` : ''}: a bus takes ${s.students.map((m) => esc(name(m))).join(', ')} there and back.` : `${s.students.map((m) => esc(name(m))).join(', ')} walk${s.students.length === 1 ? 's' : ''} there and back.`}</small></li>`).join('')
-      || '<li>There is no school in town yet: a place becomes one when somebody attends it, once the rule that concludes it is on.</li>';
-    $('schools').innerHTML += plan.unknown.map((p) => `<li><b>${esc(p.label)}</b><small>Somebody attends it, but nothing says it is a school yet, so nobody walks there.</small></li>`).join('');
+    // Every school and building, with how many go there: a school by its students (and whether it sends a bus), a place somebody
+    // attends that nothing says is a school, and the empty buildings: individuals nothing is known about.
+    const count = (n) => `${n} student${n === 1 ? '' : 's'}`;
+    const names = (ids) => ids.map((m) => esc(plan.people.find((p) => p.id === m)?.label ?? m)).join(', ');
+    $('schools').innerHTML = plan.schools.map((s) => `<li data-lives="${esc(s.students.join(' '))}"><b>${esc(s.label)}</b><span class="tag ${s.students.length ? (s.big ? '' : 'walk') : 'empty'}">${!s.students.length ? 'empty building' : s.big ? 'bus' : 'on foot'}</span>
+      <small>${!s.students.length ? 'A school, and nobody goes here yet: 0 students.' : `${count(s.students.length)}: ${names(s.students)}. ${s.big ? `A big school${s.atLeast != null ? ` (${esc(s.atLeast)} students or more)` : ''}: a bus takes them there and back.` : `${s.students.length === 1 ? 'Walks' : 'They walk'} there and back${s.atLeast != null ? ` (it takes ${esc(s.atLeast)} for a bus)` : ''}.`}`}</small></li>`).join('')
+      + plan.unknown.map((p) => `<li data-lives="${esc(p.students.join(' '))}"><b>${esc(p.label)}</b><span class="tag">building</span><small>${count(p.students.length)} attend${p.students.length === 1 ? 's' : ''} it (${names(p.students)}), but nothing says it is a school yet, so nobody walks there.</small></li>`).join('')
+      + plan.empty.map((p) => `<li><b>${esc(p.label)}</b><span class="tag empty">empty building</span><small>Nothing is known about it: it is no person and nobody goes there. Say something about it (a student attends it, a fact is stated) and it becomes more.</small></li>`).join('')
+      || '<li>There is no school or building in town yet: a place becomes a school when somebody attends it, once the rule that concludes it is on.</li>';
   }
 
   function frame(now) {
@@ -489,13 +486,10 @@
 
   // ---------------------------------------------------------------------------------------------- the town
   let seen = '';
-  // The street for a view of the town (and for the people taken out of their houses).
+  // The street for a view of the town.
   function apply(view) {
     lastView = view;
-    // Somebody taken out of the house who has no spouse any more is not apart from anybody.
-    const spouses = new Set(view.tables.Marriages.rows.flatMap((r) => [r.PartnerA, r.PartnerB]));
-    apart = new Set([...apart].filter((id) => spouses.has(id)));
-    const next = window.StreetPlan.plan(view, { apart: [...apart] }), key = JSON.stringify(next);
+    const next = window.StreetPlan.plan(view), key = JSON.stringify(next);
     if (key === seen) return;
     seen = key; plan = next;
     // The setting shows what the town says (unless it is being typed).
@@ -542,7 +536,6 @@
     plan: () => plan,
     layout: () => L,
     busAt: (bus, at = u) => busAt(bus, at),
-    apart: () => [...apart],
     drop: (id, school) => moveStudent(id, plan.attends[id] ?? null, school),
     redraw() { layout(); drawStatic(); syncPeople(); notes(); },
   };

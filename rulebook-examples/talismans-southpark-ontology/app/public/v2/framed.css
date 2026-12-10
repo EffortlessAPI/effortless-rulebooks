@@ -38,6 +38,8 @@ html.framed-graph .follows h2 { position: sticky; top: 0; margin: 0 0 4px; paddi
 html.framed-graph .follows .hint { display: none; }
 html.framed-graph .follows .inferred { display: block; }
 html.framed-graph .inferred li { display: block; padding: 1px 0; border: 0; border-radius: 0; background: none; font-size: 10pt; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; line-height: 1.3; color: var(--fx); cursor: default; }
+html.framed-graph .inferred.stated li { color: var(--ink); }
+html.framed-graph .follows #follows-title { margin-top: 8px; }
 html.framed-graph .inferred li.clash { color: var(--alarm); background: none; }
 html.framed-graph .inferred li:hover { background: var(--fx-soft); }
 html.framed-graph .inferred .by { display: none; margin: 0 0 0 4px; padding: 0 5px; font-size: 0.62rem; }
