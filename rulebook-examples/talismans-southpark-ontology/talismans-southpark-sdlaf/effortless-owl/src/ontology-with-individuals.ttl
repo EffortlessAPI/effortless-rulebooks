@@ -6457,7 +6457,7 @@ south-park-ontology-in-sdlaf:south-park a owl:NamedIndividual , south-park-ontol
     south-park-ontology-in-sdlaf:inverseIsOn false ;
     south-park-ontology-in-sdlaf:symmetricIsOn false ;
     south-park-ontology-in-sdlaf:chainIsOn false ;
-    south-park-ontology-in-sdlaf:domainRangeIsOn false ;
+    south-park-ontology-in-sdlaf:domainRangeIsOn true ;
     south-park-ontology-in-sdlaf:disjointIsOn false ;
     south-park-ontology-in-sdlaf:subpropertyIsOn false ;
     south-park-ontology-in-sdlaf:transitiveIsOn false ;

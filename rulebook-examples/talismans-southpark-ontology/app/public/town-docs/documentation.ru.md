@@ -14,7 +14,7 @@ _Jessica Talisman's South Park ontology as an ordinary rulebook: Schema, Data, L
 | **Reasoning** | The one world the rules reason over, and the switch of each rule: her five, and the two this rebuild added (Subproperty and Transitive). Every table links here, so each rule's switch is one lookup away from the field it gates, and every count of the world rolls up to this row. | — |
 | Name | Совпадает с label. | _The world's name._ |
 | Label | Определённый атрибут. | _The name the page shows._ |
-| Big School More Than | Определённый атрибут. | _A setting of the town: a school with more than this many students is a big school._ |
+| Big School At Least | Определённый атрибут. | _A setting of the town: a school with at least this many students is a big school._ |
 | Inverse is on | Истинно, когда пустая строка. | _Her Inverse rule: a parenthood stated from one end is also true from the other._ |
 | Symmetric is on | Истинно, когда пустая строка. | _Her Symmetric rule: a marriage or a friendship is true for both people._ |
 | Chain is on | Истинно, когда пустая строка. | _Her Property chain rule: a parent of a parent is a grandparent._ |
@@ -40,13 +40,14 @@ _Jessica Talisman's South Park ontology as an ordinary rulebook: Schema, Data, L
 | Count of Parent of Conclusions | Число записей «parenthoods» (reasoning), которые являются «parent of is concluded». | _isParentOf facts the Inverse rule concludes._ |
 | Count of Mirrored Marriages | Число записей «marriages» (reasoning), которые являются «mirror is concluded». | _isSpouseOf facts the Symmetric rule concludes._ |
 | Count of Mirrored Friendships | Число записей «friendships» (reasoning), которые являются «mirror is concluded». | _isFriendOf facts the Symmetric rule concludes._ |
+| Count of Mirrored Other Facts | Число записей «other facts» (reasoning), которые являются «mirror is concluded». | _Facts about her other properties that the Symmetric rule concludes._ |
 | Count of Grandparent Conclusions | Число записей «grandparenthoods» (reasoning), которые являются «concluded». | _isGrandparentOf facts the Property chain rule concludes, each pair once._ |
 | Count of Person Conclusions | Число записей «individuals» (reasoning), которые являются «person concluded». | _Individuals concluded (not asserted) to be a Person: by the Subclass rule, from being a Student._ |
 | Count of Student Conclusions | Число записей «individuals» (reasoning), которые являются «student concluded». | _Individuals concluded (not asserted) to be a Student: by the Domain and range rule._ |
 | Count of School Conclusions | Число записей «individuals» (reasoning), которые являются «school concluded». | _Individuals concluded (not asserted) to be a School._ |
 | Count of Ancestors From Parenthoods | Число записей «ancestries» (reasoning), которые являются «concluded from parenthood». | _Ancestors the Subproperty rule concludes: a parent, whom nobody stated to be an ancestor._ |
 | Count of Ancestors Through Others | Число записей «ancestries» (reasoning), которые являются «concluded through others». | _Ancestors the Transitive rule concludes: an ancestor of an ancestor._ |
-| Count of Conclusions | Вычисляется как count of child of conclusions плюс count of parent of conclusions плюс count of mirrored marriages плюс count of mirrored friendships плюс count of grandparent conclusions плюс count of ancestors from parenthoods плюс count of ancestors through others плюс count of person conclusions плюс count of student conclusions плюс count of school conclusions. | _Every fact the rules conclude that nobody stated._ |
+| Count of Conclusions | Вычисляется как count of child of conclusions плюс count of parent of conclusions плюс count of mirrored marriages плюс count of mirrored friendships плюс count of grandparent conclusions плюс count of ancestors from parenthoods плюс count of ancestors through others плюс count of person conclusions плюс count of student conclusions плюс count of school conclusions плюс count of mirrored other facts. | _Every fact the rules conclude that nobody stated._ |
 | Count of Contradictions | Число записей «parenthoods» (reasoning), которые являются «contradiction». | _Parenthoods the Disjoint rule objects to._ |
 | Count of Person Schools | Число записей «individuals» (reasoning), которые являются «person and school». | _Individuals that are both a person and a school._ |
 | Count of Axiom Violations | Вычисляется как count of self parenthoods плюс count of reversed parenthoods плюс count of self marriages плюс count of self friendships плюс count of person schools. | _What the ontology's own axioms forbid and the rows state anyway: self links, parenthoods both ways, a person that is a school. Her explainer refuses a self link without a word; here it is counted._ |
@@ -63,9 +64,9 @@ _Jessica Talisman's South Park ontology as an ordinary rulebook: Schema, Data, L
 <details open>
 <summary>Примеры данных</summary>
 
-| Name ƒ | Label | Big School More Than | Inverse is on | Symmetric is on | Chain is on | Domain Range is on | Disjoint is on | Subproperty is on | Transitive is on | Subclass is on | Count of People ƒ | Count of Schools ƒ | Count of Stated Parent of ƒ | Count of Stated Child of ƒ | Count of Stated Marriages ƒ | Count of Stated Friendships ƒ | Count of Stated Enrollments ƒ | Count of Stated Individual Facts ƒ | Count of Current Grade Levels ƒ | Count of Current Roles ƒ | Count of Other Facts ƒ | Count of Stated Ancestries ƒ | Count of Stated Facts ƒ | Count of Child of Conclusions ƒ | Count of Parent of Conclusions ƒ | Count of Mirrored Marriages ƒ | Count of Mirrored Friendships ƒ | Count of Grandparent Conclusions ƒ | Count of Person Conclusions ƒ | Count of Student Conclusions ƒ | Count of School Conclusions ƒ | Count of Ancestors From Parenthoods ƒ | Count of Ancestors Through Others ƒ | Count of Conclusions ƒ | Count of Contradictions ƒ | Count of Person Schools ƒ | Count of Axiom Violations ƒ | Count of Self Friendships ƒ | Count of Self Marriages ƒ | Count of Reversed Parenthoods ƒ | Count of Self Parenthoods ƒ | Count of Big Schools ƒ | Is Consistent ƒ | Count of Pending Ancestries ƒ | Is Complete ƒ | Summary ƒ |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| South Park | South Park | 3 | false | false | false | false | false | false | false | false | 1 | 0 | 3 | 0 | 1 | 1 | 1 | 2 | 1 | 1 | 0 | 0 | 10 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | true | 0 | true | 10 stated facts, 0 conclusions, 0 contradictions |
+| Name ƒ | Label | Big School At Least | Inverse is on | Symmetric is on | Chain is on | Domain Range is on | Disjoint is on | Subproperty is on | Transitive is on | Subclass is on | Count of People ƒ | Count of Schools ƒ | Count of Stated Parent of ƒ | Count of Stated Child of ƒ | Count of Stated Marriages ƒ | Count of Stated Friendships ƒ | Count of Stated Enrollments ƒ | Count of Stated Individual Facts ƒ | Count of Current Grade Levels ƒ | Count of Current Roles ƒ | Count of Other Facts ƒ | Count of Stated Ancestries ƒ | Count of Stated Facts ƒ | Count of Child of Conclusions ƒ | Count of Parent of Conclusions ƒ | Count of Mirrored Marriages ƒ | Count of Mirrored Friendships ƒ | Count of Mirrored Other Facts ƒ | Count of Grandparent Conclusions ƒ | Count of Person Conclusions ƒ | Count of Student Conclusions ƒ | Count of School Conclusions ƒ | Count of Ancestors From Parenthoods ƒ | Count of Ancestors Through Others ƒ | Count of Conclusions ƒ | Count of Contradictions ƒ | Count of Person Schools ƒ | Count of Axiom Violations ƒ | Count of Self Friendships ƒ | Count of Self Marriages ƒ | Count of Reversed Parenthoods ƒ | Count of Self Parenthoods ƒ | Count of Big Schools ƒ | Is Consistent ƒ | Count of Pending Ancestries ƒ | Is Complete ƒ | Summary ƒ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| South Park | South Park | 3 | false | false | false | true | false | false | false | false | 1 | 1 | 3 | 0 | 1 | 1 | 1 | 2 | 1 | 1 | 0 | 0 | 10 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 1 | 0 | 0 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | true | 0 | true | 10 stated facts, 2 conclusions, 0 contradictions |
 
 _ƒ обозначает вычисляемый столбец._
 
@@ -150,8 +151,9 @@ _ƒ обозначает вычисляемый столбец._
 | Stated Friend Count | Число записей «friendships», связанных с individual. | _Friendships this individual stated._ |
 | Mirrored Friend Count | Число записей «friendships» (individual), которые являются «mirror is concluded». | _Friendships stated by the other friend that the Symmetric rule mirrors to this one._ |
 | Friend Count | Вычисляется как stated friend count плюс mirrored friend count. | _The is friend of links this individual's card lists: the friendships it stated, and those stated by the other friend that the Symmetric rule concludes for it._ |
-| Big School More Than | Берётся из связанного «reasoning». | _The town's setting BigSchoolMoreThan, from the one Reasoning row._ |
-| Is Big School | Истинно, когда выполняется всё следующее: признак «school» установлен и student count больше big school more than. | _A big school: a school with more students than the town's setting (each who attends it is a Student, by the domain of attends). Open world: TRUE, or not known._ |
+| Big School At Least | Берётся из связанного «reasoning». | _The town's setting BigSchoolAtLeast, from the one Reasoning row._ |
+| Is Big School | Истинно, когда выполняется всё следующее: признак «school» установлен и student count не меньше big school at least. | _A big school: a school with at least as many students as the town's setting (each who attends it is a Student, by the domain of attends). Open world: TRUE, or not known._ |
+| Is Empty Building | Истинно, когда выполняется всё следующее: признак «school» установлен и student count равно 0. | _An empty building: a school nobody attends. Defined by the town from what is stated, so it follows the students, and never stated._ |
 | Big School Enrollment Count | Число записей «enrollments» (individual), которые являются «school is big». | _How many big schools this individual attends._ |
 | Attends Big School | Истинно, когда big school enrollment count больше 0. | _Attends at least one big school._ |
 | Is Person and School | Истинно, когда выполняется всё следующее: выполняется хотя бы одно из следующего: признак «person» установлен или признак «student» установлен и признак «school» установлен. | _A contradiction: nothing is both a person and a school (the classes are disjoint, and a Student is a kind of Person, so a student that is a school counts too)._ |
@@ -159,11 +161,11 @@ _ƒ обозначает вычисляемый столбец._
 <details open>
 <summary>Примеры данных</summary>
 
-| Name ƒ | Label | Sort Order | Portrait Image ƒ | Portrait Name ƒ | Portrait Page ƒ | Symmetric is on ƒ | Domain Range is on ƒ | Subclass is on ƒ | Is Asserted Person | Is Asserted School | Is Asserted Student | Age | Has Age ƒ | Stated Fact Count ƒ | Count of Grade Level Records ƒ | Latest Grade Level Seq ƒ | Latest Grade Level Record ƒ | Has Grade Level ƒ | Current Grade Level Record ƒ | Grade Level ƒ | Count of Role Records ƒ | Latest Role Seq ƒ | Latest Role Record ƒ | Has Role ƒ | Current Role Record ƒ | Role ƒ | School Count ƒ | Student Count ƒ | Has Student Evidence ƒ | Is Student by Domain ƒ | Is Student ƒ | Is Student Concluded ƒ | Is Person by Subclass ƒ | Is Person ƒ | Is Person Concluded ƒ | Is School by Range ƒ | Is School ƒ | Is School Concluded ƒ | Classes ƒ | Child Count ƒ | Parent Count ƒ | Grandchild Count ƒ | Grandparent Count ƒ | Descendant Count ƒ | Ancestor Count ƒ | Stated Spouse Count ƒ | Mirrored Spouse Count ƒ | Spouse Count ƒ | Stated Friend Count ƒ | Mirrored Friend Count ƒ | Friend Count ƒ | Big School More Than ƒ | Is Big School ƒ | Big School Enrollment Count ƒ | Attends Big School ƒ | Is Person and School ƒ |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Marvin | Marvin | 1 | https://static.wikia.nocookie.net/southpark/images/d/db/Marsh-family-grandpa-marsh-w-purple-blanket.png/revision/latest | Marvin Marsh | https://southpark.fandom.com/wiki/Marvin_Marsh | false | false | false | false | false | false | — | false | 0 | 0 | 0 | — | — | — | — | 0 | 0 | — | — | — | — | 0 | 0 | false | false | — | — | false | — | — | false | — | — | — | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 3 | — | 0 | — | — |
-| Randy | Randy | 2 | https://static.wikia.nocookie.net/southparkfanon/images/d/d6/Randy_Marsh.png/revision/latest | Randy Marsh | https://southpark.fandom.com/wiki/Randy_Marsh | false | false | false | false | false | false | — | false | 0 | 0 | 0 | — | — | — | — | 0 | 0 | — | — | — | — | 0 | 0 | false | false | — | — | false | — | — | false | — | — | — | 2 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 1 | 0 | 0 | 0 | 3 | — | 0 | — | — |
-| Stan | Stan | 3 | https://static.wikia.nocookie.net/southpark/images/c/c6/Stan-marsh-0.png/revision/latest | Stan Marsh | https://southpark.fandom.com/wiki/Stan_Marsh | false | false | false | true | false | false | 10 | true | 2 | 1 | 8 | Stan\|hasGradeLevel\|8 | true | Stan\|hasGradeLevel\|8 | 4 | 1 | 9 | Stan\|hasRole\|9 | true | Stan\|hasRole\|9 | Student | 1 | 0 | true | false | — | — | false | true | — | false | — | — | Person | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 1 | 3 | — | 0 | — | — |
+| Name ƒ | Label | Sort Order | Portrait Image ƒ | Portrait Name ƒ | Portrait Page ƒ | Symmetric is on ƒ | Domain Range is on ƒ | Subclass is on ƒ | Is Asserted Person | Is Asserted School | Is Asserted Student | Age | Has Age ƒ | Stated Fact Count ƒ | Count of Grade Level Records ƒ | Latest Grade Level Seq ƒ | Latest Grade Level Record ƒ | Has Grade Level ƒ | Current Grade Level Record ƒ | Grade Level ƒ | Count of Role Records ƒ | Latest Role Seq ƒ | Latest Role Record ƒ | Has Role ƒ | Current Role Record ƒ | Role ƒ | School Count ƒ | Student Count ƒ | Has Student Evidence ƒ | Is Student by Domain ƒ | Is Student ƒ | Is Student Concluded ƒ | Is Person by Subclass ƒ | Is Person ƒ | Is Person Concluded ƒ | Is School by Range ƒ | Is School ƒ | Is School Concluded ƒ | Classes ƒ | Child Count ƒ | Parent Count ƒ | Grandchild Count ƒ | Grandparent Count ƒ | Descendant Count ƒ | Ancestor Count ƒ | Stated Spouse Count ƒ | Mirrored Spouse Count ƒ | Spouse Count ƒ | Stated Friend Count ƒ | Mirrored Friend Count ƒ | Friend Count ƒ | Big School At Least ƒ | Is Big School ƒ | Is Empty Building ƒ | Big School Enrollment Count ƒ | Attends Big School ƒ | Is Person and School ƒ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Marvin | Marvin | 1 | https://static.wikia.nocookie.net/southpark/images/d/db/Marsh-family-grandpa-marsh-w-purple-blanket.png/revision/latest | Marvin Marsh | https://southpark.fandom.com/wiki/Marvin_Marsh | false | true | false | false | false | false | — | false | 0 | 0 | 0 | — | — | — | — | 0 | 0 | — | — | — | — | 0 | 0 | false | false | — | — | false | — | — | false | — | — | — | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 3 | — | — | 0 | — | — |
+| Randy | Randy | 2 | https://static.wikia.nocookie.net/southparkfanon/images/d/d6/Randy_Marsh.png/revision/latest | Randy Marsh | https://southpark.fandom.com/wiki/Randy_Marsh | false | true | false | false | false | false | — | false | 0 | 0 | 0 | — | — | — | — | 0 | 0 | — | — | — | — | 0 | 0 | false | false | — | — | false | — | — | false | — | — | — | 2 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 1 | 0 | 0 | 0 | 3 | — | — | 0 | — | — |
+| Stan | Stan | 3 | https://static.wikia.nocookie.net/southpark/images/c/c6/Stan-marsh-0.png/revision/latest | Stan Marsh | https://southpark.fandom.com/wiki/Stan_Marsh | false | true | false | true | false | false | 10 | true | 2 | 1 | 8 | Stan\|hasGradeLevel\|8 | true | Stan\|hasGradeLevel\|8 | 4 | 1 | 9 | Stan\|hasRole\|9 | true | Stan\|hasRole\|9 | Student | 1 | 0 | true | true | true | true | false | true | — | false | — | — | Person, Student | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 1 | 3 | — | — | 0 | — | — |
 
 _ƒ обозначает вычисляемый столбец._
 
@@ -464,6 +466,14 @@ _ƒ обозначает вычисляемый столбец._
 | Property | Определённый атрибут. | _The property's key in her ontology._ |
 | Object Text | Определённый атрибут. | _The object's key, or the value._ |
 | Stated Seq | Определённый атрибут. | _When it was stated._ |
+| Symmetric is on | Истинно, когда связанный «reasoning» является «on». | _The Symmetric rule's switch._ |
+| Property is Symmetric | Истинно, когда связанный «property» является «symmetric». | _Whether the fact's property is symmetric._ |
+| Property is Individual | Истинно, когда связанный «property» является «individual». | _Whether the fact's property takes individuals as its values (a link) and not a text or a number._ |
+| Pair Key | Вычисляется как property, затем «|», затем subject, затем «|», затем object text. | _The fact as one text: its property, its subject and its object._ |
+| Reverse Key | Вычисляется как property, затем «|», затем object text, затем «|», затем subject. | _The same fact read from the other end._ |
+| Reverse Stated Count | Число записей «other facts», связанных с other fact. | _Facts stating the same link from the other end._ |
+| Reverse is Stated | Истинно, когда reverse stated count больше 0. | _The other end states it too._ |
+| Mirror is Concluded | Истинно, когда выполняется всё следующее: признак «symmetric is on» установлен; признак «property is symmetric» установлен; признак «property is individual» установлен; и признак «reverse is stated» не установлен. | _The mirrored fact is a conclusion: the property is a symmetric link, the Symmetric rule is on and the other end did not state it._ |
 
 | Термин | Описание | Пояснение |
 |------|-------------|-------------------|
@@ -476,6 +486,7 @@ _ƒ обозначает вычисляемый столбец._
 | Domain Class | Определённый атрибут. | _The class of what the property is about, if her ontology says one._ |
 | Range Class | Определённый атрибут. | _The class of the individual an object property points at, if her ontology says one._ |
 | Has One Current Value | Истинно, когда пустая строка. | _Her ontology keeps one current value of the property per individual._ |
+| Is Symmetric | Истинно, когда пустая строка. | _Whether the property is symmetric in her ontology: with the Symmetric rule on, a fact stated one way is concluded the other (OtherFacts MirrorIsConcluded)._ |
 | Sort Order | Определённый атрибут. | _Position among her properties._ |
 | Value is Individual | Истинно, когда property kind равно «object». | _Its values are individuals of the town (an object property), not values such as a colour._ |
 | Count of Stated Facts | Число записей «other facts», связанных с other property. | _Stated facts that use the property._ |
@@ -587,7 +598,7 @@ _ƒ обозначает вычисляемый столбец._
 | On Inverse | Истинно, когда пустая строка. | _rulebook-to-ontology column OnInverse._ |
 | Has Value | Определённый атрибут. | _rulebook-to-ontology column HasValue._ |
 | Some Values From | Определённый атрибут. | _rulebook-to-ontology column SomeValuesFrom._ |
-| More Than From | Определённый атрибут. | _rulebook-to-ontology column MoreThanFrom: more than the number in this stored field of a one-row settings table (written in OWL as at least that number + 1)._ |
+| Min Count From | Определённый атрибут. | _rulebook-to-ontology column MinCountFrom: at least the number in this stored field of a one-row settings table (written in OWL as at least that number)._ |
 | On Class | Определённый атрибут. | _rulebook-to-ontology column OnClass._ |
 | Disjoint Classes | Определённый атрибут. | _rulebook-to-ontology column DisjointClasses: classes this field's class shares no member with._ |
 | Include | Истинно, когда пустая строка. | _Whether the field is conceptual: part of the town as an ontology, and so in the OWL and every export. A field with no row here, or whose row does not say TRUE, is administrative (a label for the page, a count for a card, the scaffolding of a rule) and is left out._ |
@@ -595,7 +606,7 @@ _ƒ обозначает вычисляемый столбец._
 <details open>
 <summary>Примеры данных</summary>
 
-| ERB Table | Field Name | Ontology Role | Ontology Label | Type of | Value Field | Sub Class of | Intersection of | On Property | On Inverse | Has Value | Some Values From | More Than From | On Class | Disjoint Classes | Include |
+| ERB Table | Field Name | Ontology Role | Ontology Label | Type of | Value Field | Sub Class of | Intersection of | On Property | On Inverse | Has Value | Some Values From | Min Count From | On Class | Disjoint Classes | Include |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | Individuals | Label | label | — | — | — | — | — | — | — | — | — | — | — | — | true |
 | Individuals | IsAssertedPerson | type | — | Person | — | — | — | — | — | — | — | — | — | School | true |
@@ -691,7 +702,7 @@ _Оперативные правила формулируют, что бизне
 
 ### Структурные ограничения (из схемы)
 
-- Reasoning **обязан** иметь label и big school more than, а также фиксировать то, он является «on» ли; то, он является «on» ли; то, он является «on» ли; то, он является «on» ли; то, он является «on» ли; то, он является «on» ли; то, он является «on» ли; и то, он является «on» ли.
+- Reasoning **обязан** иметь label и big school at least, а также фиксировать то, он является «on» ли; то, он является «on» ли; то, он является «on» ли; то, он является «on» ли; то, он является «on» ли; то, он является «on» ли; то, он является «on» ли; и то, он является «on» ли.
 - Portrait **обязан** иметь display name; page; image; и sort order.
 - Individual **обязан** ссылаться ровно на один «reasoning».
 - Individual **обязан** иметь label и sort order, а также фиксировать то, он является «asserted person» ли; то, он является «asserted school» ли; и то, он является «asserted student» ли.
@@ -765,188 +776,198 @@ _Все утверждения выражают истины предметно�
 | **DR-16 Count of Parent of Conclusions** | Reasoning: «count of parent of conclusions» — это число записей «parenthoods» (reasoning), которые являются «parent of is concluded». |
 | **DR-17 Count of Mirrored Marriages** | Reasoning: «count of mirrored marriages» — это число записей «marriages» (reasoning), которые являются «mirror is concluded». |
 | **DR-18 Count of Mirrored Friendships** | Reasoning: «count of mirrored friendships» — это число записей «friendships» (reasoning), которые являются «mirror is concluded». |
-| **DR-19 Count of Grandparent Conclusions** | Reasoning: «count of grandparent conclusions» — это число записей «grandparenthoods» (reasoning), которые являются «concluded». |
-| **DR-20 Count of Person Conclusions** | Reasoning: «count of person conclusions» — это число записей «individuals» (reasoning), которые являются «person concluded». |
-| **DR-21 Count of Student Conclusions** | Reasoning: «count of student conclusions» — это число записей «individuals» (reasoning), которые являются «student concluded». |
-| **DR-22 Count of School Conclusions** | Reasoning: «count of school conclusions» — это число записей «individuals» (reasoning), которые являются «school concluded». |
-| **DR-23 Count of Ancestors From Parenthoods** | Reasoning: «count of ancestors from parenthoods» — это число записей «ancestries» (reasoning), которые являются «concluded from parenthood». |
-| **DR-24 Count of Ancestors Through Others** | Reasoning: «count of ancestors through others» — это число записей «ancestries» (reasoning), которые являются «concluded through others». |
-| **DR-25 Count of Conclusions** | Reasoning: «count of conclusions» вычисляется как count of child of conclusions плюс count of parent of conclusions плюс count of mirrored marriages плюс count of mirrored friendships плюс count of grandparent conclusions плюс count of ancestors from parenthoods плюс count of ancestors through others плюс count of person conclusions плюс count of student conclusions плюс count of school conclusions. |
-| **DR-26 Count of Contradictions** | Reasoning: «count of contradictions» — это число записей «parenthoods» (reasoning), которые являются «contradiction». |
-| **DR-27 Count of Person Schools** | Reasoning: «count of person schools» — это число записей «individuals» (reasoning), которые являются «person and school». |
-| **DR-28 Count of Axiom Violations** | Reasoning: «count of axiom violations» вычисляется как count of self parenthoods плюс count of reversed parenthoods плюс count of self marriages плюс count of self friendships плюс count of person schools. |
-| **DR-29 Count of Self Friendships** | Reasoning: «count of self friendships» — это число записей «friendships» (reasoning), которые являются «self link». |
-| **DR-30 Count of Self Marriages** | Reasoning: «count of self marriages» — это число записей «marriages» (reasoning), которые являются «self link». |
-| **DR-31 Count of Reversed Parenthoods** | Reasoning: «count of reversed parenthoods» — это число записей «parenthoods» (reasoning), которые являются «reversed». |
-| **DR-32 Count of Self Parenthoods** | Reasoning: «count of self parenthoods» — это число записей «parenthoods» (reasoning), которые являются «self link». |
-| **DR-33 Count of Big Schools** | Reasoning: «count of big schools» — это число записей «individuals» (reasoning), которые являются «big school». |
-| **DR-34 Is Consistent** | Reasoning считается «consistent», если выполняется всё следующее: count of contradictions равно 0 и count of axiom violations равно 0. |
-| **DR-35 Count of Pending Ancestries** | Reasoning: «count of pending ancestries» — это число записей «ancestries» (reasoning), которые являются «pending». |
-| **DR-36 Is Complete** | Reasoning считается «complete», если count of pending ancestries равно 0. |
-| **DR-37 Summary** | Reasoning: «summary» вычисляется как count of stated facts, затем « stated facts, », затем count of conclusions, затем « conclusions, », затем count of contradictions, затем « contradictions». |
-| **DR-38 Name** | Portrait: «name» совпадает с display name. |
-| **DR-39 Name** | Individual: «name» совпадает с label. |
-| **DR-40 Portrait Image** | Individual: «portrait image» — берётся из связанного «portrait». |
-| **DR-41 Portrait Name** | Individual: «portrait name» — это «display name» связанного «portrait». |
-| **DR-42 Portrait Page** | Individual: «portrait page» — берётся из связанного «portrait». |
-| **DR-43 Symmetric is on** | Individual: «symmetric is on» истинно, когда связанный «reasoning» является «on». |
-| **DR-44 Domain Range is on** | Individual: «domain range is on» истинно, когда связанный «reasoning» является «on». |
-| **DR-45 Subclass is on** | Individual: «subclass is on» истинно, когда связанный «reasoning» является «on». |
-| **DR-46 Has Age** | Individual считается имеющим «age», если age имеет значение. |
-| **DR-47 Stated Fact Count** | Individual: «stated fact count» вычисляется как число выполняющихся условий из следующих: признак «asserted person» установлен; признак «asserted student» установлен; признак «asserted school» установлен; и признак «age» установлен. |
-| **DR-48 Count of Grade Level Records** | Individual: «count of grade level records» — это число записей «grade level records», связанных с individual. |
-| **DR-49 Latest Grade Level Seq** | Individual: «latest grade level seq» — это наибольшее значение «stated seq» по записям «grade level records», связанным с individual. |
-| **DR-50 Latest Grade Level Record** | Поле «latest grade level record» (Individual) определяется по следующему приоритету:<br>1. individual ID, затем «|hasGradeLevel|», затем latest grade level seq, если count of grade level records больше 0;<br>2. во всех остальных случаях — пустая строка. |
-| **DR-51 Has Grade Level** | Individual: «has grade level» истинно, когда связанный «latest grade level record» является «on». |
-| **DR-52 Current Grade Level Record** | Поле «current grade level record» (Individual) определяется по следующему приоритету:<br>1. latest grade level record, если признак «grade level» установлен;<br>2. во всех остальных случаях — пустая строка. |
-| **DR-53 Grade Level** | Individual: «grade level» — берётся из связанного «current grade level record». |
-| **DR-54 Count of Role Records** | Individual: «count of role records» — это число записей «role records», связанных с individual. |
-| **DR-55 Latest Role Seq** | Individual: «latest role seq» — это наибольшее значение «stated seq» по записям «role records», связанным с individual. |
-| **DR-56 Latest Role Record** | Поле «latest role record» (Individual) определяется по следующему приоритету:<br>1. individual ID, затем «|hasRole|», затем latest role seq, если count of role records больше 0;<br>2. во всех остальных случаях — пустая строка. |
-| **DR-57 Has Role** | Individual: «has role» истинно, когда связанный «latest role record» является «on». |
-| **DR-58 Current Role Record** | Поле «current role record» (Individual) определяется по следующему приоритету:<br>1. latest role record, если признак «role» установлен;<br>2. во всех остальных случаях — пустая строка. |
-| **DR-59 Role** | Individual: «role» — берётся из связанного «current role record». |
-| **DR-60 School Count** | Individual: «school count» — это число записей «enrollments», связанных с individual. |
-| **DR-61 Student Count** | Individual: «student count» — это число записей «enrollments», связанных с individual. |
-| **DR-62 Has Student Evidence** | Individual считается имеющим «student evidence», если выполняется хотя бы одно из следующего: school count больше 0; признак «grade level» установлен; или признак «role» установлен. |
-| **DR-63 Is Student by Domain** | Individual считается «student by domain», если выполняется всё следующее: признак «domain range is on» установлен и признак «student evidence» установлен. |
-| **DR-64 Is Student** | Individual считается «student», если выполняется хотя бы одно из следующего: признак «asserted student» установлен или признак «student by domain» установлен. |
-| **DR-65 Is Student Concluded** | Individual считается «student concluded», если выполняется всё следующее: признак «student by domain» установлен и признак «asserted student» не установлен. |
-| **DR-66 Is Person by Subclass** | Individual считается «person by subclass», если выполняется всё следующее: признак «subclass is on» установлен и признак «student» установлен. |
-| **DR-67 Is Person** | Individual считается «person», если выполняется хотя бы одно из следующего: признак «asserted person» установлен или признак «person by subclass» установлен. |
-| **DR-68 Is Person Concluded** | Individual считается «person concluded», если выполняется всё следующее: признак «person by subclass» установлен и признак «asserted person» не установлен. |
-| **DR-69 Is School by Range** | Individual считается «school by range», если выполняется всё следующее: признак «domain range is on» установлен и student count больше 0. |
-| **DR-70 Is School** | Individual считается «school», если выполняется хотя бы одно из следующего: признак «asserted school» установлен или признак «school by range» установлен. |
-| **DR-71 Is School Concluded** | Individual считается «school concluded», если выполняется всё следующее: признак «school by range» установлен и признак «asserted school» не установлен. |
-| **DR-72 Classes** | Поле «classes» (Individual) определяется по следующему приоритету:<br>1. «Person, Student, School», если признак «school» установлен, во всех остальных случаях — «Person, Student», если признак «student» установлен, во всех остальных случаях — «Person, School», если признак «school» установлен, во всех остальных случаях — «Person», если признак «person» установлен;<br>2. «Student, School», если признак «school» установлен, во всех остальных случаях — «Student», если признак «student» установлен;<br>3. «School», если признак «school» установлен;<br>4. во всех остальных случаях — пустая строка. |
-| **DR-73 Child Count** | Individual: «child count» — это число записей «parenthoods» (individual), которые являются «parent of holds». |
-| **DR-74 Parent Count** | Individual: «parent count» — это число записей «parenthoods» (individual), которые являются «child of holds». |
-| **DR-75 Grandchild Count** | Individual: «grandchild count» — это число записей «grandparenthoods» (individual), которые являются «concluded». |
-| **DR-76 Grandparent Count** | Individual: «grandparent count» — это число записей «grandparenthoods» (individual), которые являются «concluded». |
-| **DR-77 Descendant Count** | Individual: «descendant count» — это число записей «ancestries» (individual), которые удовлетворяют условию «». |
-| **DR-78 Ancestor Count** | Individual: «ancestor count» — это число записей «ancestries» (individual), которые удовлетворяют условию «». |
-| **DR-79 Stated Spouse Count** | Individual: «stated spouse count» — это число записей «marriages», связанных с individual. |
-| **DR-80 Mirrored Spouse Count** | Individual: «mirrored spouse count» — это число записей «marriages» (individual), которые являются «mirror is concluded». |
-| **DR-81 Spouse Count** | Individual: «spouse count» вычисляется как stated spouse count плюс mirrored spouse count. |
-| **DR-82 Stated Friend Count** | Individual: «stated friend count» — это число записей «friendships», связанных с individual. |
-| **DR-83 Mirrored Friend Count** | Individual: «mirrored friend count» — это число записей «friendships» (individual), которые являются «mirror is concluded». |
-| **DR-84 Friend Count** | Individual: «friend count» вычисляется как stated friend count плюс mirrored friend count. |
-| **DR-85 Big School More Than** | Individual: «big school more than» — берётся из связанного «reasoning». |
-| **DR-86 Is Big School** | Individual считается «big school», если выполняется всё следующее: признак «school» установлен и student count больше big school more than. |
-| **DR-87 Big School Enrollment Count** | Individual: «big school enrollment count» — это число записей «enrollments» (individual), которые являются «school is big». |
-| **DR-88 Attends Big School** | Individual считается удовлетворяющим условию «big school», если big school enrollment count больше 0. |
-| **DR-89 Is Person and School** | Individual считается «person and school», если выполняется всё следующее: выполняется хотя бы одно из следующего: признак «person» установлен или признак «student» установлен и признак «school» установлен. |
-| **DR-90 Name** | Parenthood: «name» вычисляется как parent label, затем « is parent of », затем child label. |
-| **DR-91 Parent Label** | Parenthood: «parent label» — берётся из связанного «parent». |
-| **DR-92 Child Label** | Parenthood: «child label» — берётся из связанного «child». |
-| **DR-93 Inverse is on** | Parenthood: «inverse is on» истинно, когда связанный «reasoning» является «on». |
-| **DR-94 Symmetric is on** | Parenthood: «symmetric is on» истинно, когда связанный «reasoning» является «on». |
-| **DR-95 Disjoint is on** | Parenthood: «disjoint is on» истинно, когда связанный «reasoning» является «on». |
-| **DR-96 Parent of Holds** | Parenthood помечается как «parent of holds», если выполняется хотя бы одно из следующего: признак «stated as parent of» установлен или выполняется всё следующее: признак «inverse is on» установлен и признак «stated as child of» установлен. |
-| **DR-97 Child of Holds** | Parenthood помечается как «child of holds», если выполняется хотя бы одно из следующего: признак «stated as child of» установлен или выполняется всё следующее: признак «inverse is on» установлен и признак «stated as parent of» установлен. |
-| **DR-98 Parent of is Concluded** | Parenthood помечается как «parent of is concluded», если выполняется всё следующее: признак «parent of holds» установлен и признак «stated as parent of» не установлен. |
-| **DR-99 Child of is Concluded** | Parenthood помечается как «child of is concluded», если выполняется всё следующее: признак «child of holds» установлен и признак «stated as child of» не установлен. |
-| **DR-100 Parent Child Key** | Parenthood: «parent child key» вычисляется как parent, затем «|», затем child. |
-| **DR-101 Child Parent Key** | Parenthood: «child parent key» вычисляется как child, затем «|», затем parent. |
-| **DR-102 Spouse As Stated Count** | Parenthood: «spouse as stated count» — это число записей «marriages», связанных с parenthood. |
-| **DR-103 Spouse As Mirrored Count** | Parenthood: «spouse as mirrored count» — это число записей «marriages», связанных с parenthood. |
-| **DR-104 Parent is Spouse of Child** | Parenthood помечается как «parent is spouse of child», если выполняется хотя бы одно из следующего: spouse as stated count больше 0 или выполняется всё следующее: признак «symmetric is on» установлен и spouse as mirrored count больше 0. |
-| **DR-105 Is Contradiction** | Parenthood считается «contradiction», если выполняется всё следующее: признак «disjoint is on» установлен; признак «parent of holds» установлен; и признак «parent is spouse of child» установлен. |
-| **DR-106 Is Self Link** | Parenthood считается «self link», если выполняется всё следующее: признак «parent of holds» установлен и parent равно child. |
-| **DR-107 Reverse Row Count** | Parenthood: «reverse row count» — это число записей «parenthoods» (parenthood), которые являются «parent of holds». |
-| **DR-108 Is Reversed** | Parenthood считается «reversed», если выполняется всё следующее: признак «parent of holds» установлен; reverse row count больше 0; и parent не равно child. |
-| **DR-109 Name** | Marriage: «name» вычисляется как partner a label, затем « is spouse of », затем partner b label. |
-| **DR-110 Partner a Label** | Marriage: «partner a label» — берётся из связанного «partner a». |
-| **DR-111 Partner B Label** | Marriage: «partner b label» — берётся из связанного «partner b». |
-| **DR-112 Symmetric is on** | Marriage: «symmetric is on» истинно, когда связанный «reasoning» является «on». |
-| **DR-113 Pair Key** | Marriage: «pair key» вычисляется как partner a, затем «|», затем partner b. |
-| **DR-114 Reverse Key** | Marriage: «reverse key» вычисляется как partner b, затем «|», затем partner a. |
-| **DR-115 Reverse Stated Count** | Marriage: «reverse stated count» — это число записей «marriages», связанных с marriage. |
-| **DR-116 Reverse is Stated** | Marriage помечается как «reverse is stated», если reverse stated count больше 0. |
-| **DR-117 Mirror is Concluded** | Marriage помечается как «mirror is concluded», если выполняется всё следующее: признак «symmetric is on» установлен и признак «reverse is stated» не установлен. |
-| **DR-118 Is Self Link** | Marriage считается «self link», если partner a равно partner b. |
-| **DR-119 Name** | Friendship: «name» вычисляется как friend a label, затем « is friend of », затем friend b label. |
-| **DR-120 Friend a Label** | Friendship: «friend a label» — берётся из связанного «friend a». |
-| **DR-121 Friend B Label** | Friendship: «friend b label» — берётся из связанного «friend b». |
-| **DR-122 Symmetric is on** | Friendship: «symmetric is on» истинно, когда связанный «reasoning» является «on». |
-| **DR-123 Pair Key** | Friendship: «pair key» вычисляется как friend a, затем «|», затем friend b. |
-| **DR-124 Reverse Key** | Friendship: «reverse key» вычисляется как friend b, затем «|», затем friend a. |
-| **DR-125 Reverse Stated Count** | Friendship: «reverse stated count» — это число записей «friendships», связанных с friendship. |
-| **DR-126 Reverse is Stated** | Friendship помечается как «reverse is stated», если reverse stated count больше 0. |
-| **DR-127 Mirror is Concluded** | Friendship помечается как «mirror is concluded», если выполняется всё следующее: признак «symmetric is on» установлен и признак «reverse is stated» не установлен. |
-| **DR-128 Is Self Link** | Friendship считается «self link», если friend a равно friend b. |
-| **DR-129 Name** | Enrollment: «name» вычисляется как student label, затем « attends », затем school label. |
-| **DR-130 Student Label** | Enrollment: «student label» — берётся из связанного «student». |
-| **DR-131 School Label** | Enrollment: «school label» — берётся из связанного «school». |
-| **DR-132 School is Big** | Enrollment: «school is big» истинно, когда связанный «school» является «big school». |
-| **DR-133 Name** | Поле «name» (Grandparenthood) определяется по следующему приоритету:<br>1. grandparent label, затем « is grandparent of », затем grandchild label, если признак «links» установлен;<br>2. во всех остальных случаях — «(», затем upper link, затем « does not lead to », затем lower link, затем «)». |
-| **DR-134 Grandparent** | Grandparenthood: «grandparent» — берётся из связанного «upper link». |
-| **DR-135 Upper Child** | Grandparenthood: «upper child» — берётся из связанного «upper link». |
-| **DR-136 Lower Parent** | Grandparenthood: «lower parent» — берётся из связанного «lower link». |
-| **DR-137 Grandchild** | Grandparenthood: «grandchild» — берётся из связанного «lower link». |
-| **DR-138 Grandparent Label** | Grandparenthood: «grandparent label» — берётся из связанного «upper link». |
-| **DR-139 Grandchild Label** | Grandparenthood: «grandchild label» — берётся из связанного «lower link». |
-| **DR-140 Upper Holds** | Grandparenthood: «upper holds» истинно, когда связанный «upper link» является «parent of holds». |
-| **DR-141 Lower Holds** | Grandparenthood: «lower holds» истинно, когда связанный «lower link» является «parent of holds». |
-| **DR-142 Links** | Grandparenthood считается удовлетворяющим условию «», если выполняется всё следующее: upper child равно lower parent и grandparent не равно grandchild. |
-| **DR-143 Chain is on** | Grandparenthood: «chain is on» истинно, когда связанный «reasoning» является «on». |
-| **DR-144 Holds** | Grandparenthood считается удовлетворяющим условию «», если выполняется всё следующее: признак «links» установлен; признак «chain is on» установлен; признак «upper holds» установлен; и признак «lower holds» установлен. |
-| **DR-145 Holds Unit** | Поле «holds unit» (Grandparenthood) определяется по следующему приоритету:<br>1. 1, если признак «holds» установлен;<br>2. во всех остальных случаях — 0. |
-| **DR-146 Pair Key** | Поле «pair key» (Grandparenthood) определяется по следующему приоритету:<br>1. grandparent, затем «|isGrandparentOf|», затем grandchild, если признак «links» установлен;<br>2. во всех остальных случаях — пустая строка. |
-| **DR-147 First Holding Path** | Grandparenthood: «first holding path» — это наименьшее значение «path number» по записям «grandparenthoods» (grandparenthood), которые удовлетворяют условию «unit». |
-| **DR-148 Is Concluded** | Grandparenthood считается «concluded», если выполняется всё следующее: признак «holds» установлен и path number равно first holding path. |
-| **DR-149 Name** | Ancestry: «name» вычисляется как ancestor label, затем « is ancestor of », затем descendant label. |
-| **DR-150 Ancestor Label** | Ancestry: «ancestor label» — берётся из связанного «ancestor». |
-| **DR-151 Descendant Label** | Ancestry: «descendant label» — берётся из связанного «descendant». |
-| **DR-152 Subproperty is on** | Ancestry: «subproperty is on» истинно, когда связанный «reasoning» является «on». |
-| **DR-153 Pair Key** | Ancestry: «pair key» вычисляется как ancestor, затем «|», затем descendant. |
-| **DR-154 Holding Parenthood Count** | Ancestry: «holding parenthood count» — это число записей «parenthoods» (ancestry), которые являются «parent of holds». |
-| **DR-155 Follows From Parenthood** | Ancestry считается удовлетворяющим условию «from parenthood», если выполняется всё следующее: признак «subproperty is on» установлен и holding parenthood count больше 0. |
-| **DR-156 Holds Directly** | Ancestry считается удовлетворяющим условию «directly», если выполняется хотя бы одно из следующего: признак «stated» установлен или признак «follows from parenthood» установлен. |
-| **DR-157 Count of Paths in Round1** | Ancestry: «count of paths in round1» — это сумма «fires in round1 unit» по записям «ancestry paths», связанным с ancestry. |
-| **DR-158 Holds After Round1** | Ancestry считается удовлетворяющим условию «after round1», если выполняется хотя бы одно из следующего: признак «holds directly» установлен или count of paths in round1 больше 0. |
-| **DR-159 Count of Paths in Round2** | Ancestry: «count of paths in round2» — это сумма «fires in round2 unit» по записям «ancestry paths», связанным с ancestry. |
-| **DR-160 Holds After Round2** | Ancestry считается удовлетворяющим условию «after round2», если выполняется хотя бы одно из следующего: признак «holds after round1» установлен или count of paths in round2 больше 0. |
-| **DR-161 Count of Paths in Round3** | Ancestry: «count of paths in round3» — это сумма «fires in round3 unit» по записям «ancestry paths», связанным с ancestry. |
-| **DR-162 Holds After Round3** | Ancestry считается удовлетворяющим условию «after round3», если выполняется хотя бы одно из следующего: признак «holds after round2» установлен или count of paths in round3 больше 0. |
-| **DR-163 Holds** | Ancestry считается удовлетворяющим условию «» только если ancestry считается удовлетворяющим условию «after round3». |
-| **DR-164 Is Concluded** | Ancestry считается «concluded», если выполняется всё следующее: признак «holds» установлен и признак «stated» не установлен. |
-| **DR-165 Is Concluded From Parenthood** | Ancestry считается «concluded from parenthood», если выполняется всё следующее: признак «concluded» установлен и признак «follows from parenthood» установлен. |
-| **DR-166 Is Concluded Through Others** | Ancestry считается «concluded through others», если выполняется всё следующее: признак «concluded» установлен и признак «follows from parenthood» не установлен. |
-| **DR-167 Count of Pending Paths** | Ancestry: «count of pending paths» — это сумма «pending unit» по записям «ancestry paths», связанным с ancestry. |
-| **DR-168 Is Pending** | Ancestry считается «pending», если count of pending paths больше 0. |
-| **DR-169 Name** | Ancestry path: «name» вычисляется как ancestor label, затем « is ancestor of », затем descendant label, затем « through », затем middle label. |
-| **DR-170 Ancestor Label** | Ancestry path: «ancestor label» — берётся из связанного «upper». |
-| **DR-171 Middle Label** | Ancestry path: «middle label» — это «descendant label» связанного «upper». |
-| **DR-172 Descendant Label** | Ancestry path: «descendant label» — берётся из связанного «lower». |
-| **DR-173 Transitive is on** | Ancestry path: «transitive is on» истинно, когда связанный «reasoning» является «on». |
-| **DR-174 Upper Holds Directly** | Ancestry path: «upper holds directly» истинно, когда связанный «upper» является «holds directly». |
-| **DR-175 Lower Holds Directly** | Ancestry path: «lower holds directly» истинно, когда связанный «lower» является «holds directly». |
-| **DR-176 Upper Holds After Round1** | Ancestry path: «upper holds after round1» истинно, когда связанный «upper» является «holds after round1». |
-| **DR-177 Lower Holds After Round1** | Ancestry path: «lower holds after round1» истинно, когда связанный «lower» является «holds after round1». |
-| **DR-178 Upper Holds After Round2** | Ancestry path: «upper holds after round2» истинно, когда связанный «upper» является «holds after round2». |
-| **DR-179 Lower Holds After Round2** | Ancestry path: «lower holds after round2» истинно, когда связанный «lower» является «holds after round2». |
-| **DR-180 Upper Holds** | Ancestry path: «upper holds» истинно, когда связанный «upper» является «holds». |
-| **DR-181 Lower Holds** | Ancestry path: «lower holds» истинно, когда связанный «lower» является «holds». |
-| **DR-182 Whole Holds** | Ancestry path: «whole holds» истинно, когда связанный «whole» является «holds». |
-| **DR-183 Fires in Round1 Unit** | Поле «fires in round1 unit» (Ancestry path) определяется по следующему приоритету:<br>1. 1, если выполняется всё следующее: признак «transitive is on» установлен; признак «upper holds directly» установлен; и признак «lower holds directly» установлен;<br>2. во всех остальных случаях — 0. |
-| **DR-184 Fires in Round2 Unit** | Поле «fires in round2 unit» (Ancestry path) определяется по следующему приоритету:<br>1. 1, если выполняется всё следующее: признак «transitive is on» установлен; признак «upper holds after round1» установлен; и признак «lower holds after round1» установлен;<br>2. во всех остальных случаях — 0. |
-| **DR-185 Fires in Round3 Unit** | Поле «fires in round3 unit» (Ancestry path) определяется по следующему приоритету:<br>1. 1, если выполняется всё следующее: признак «transitive is on» установлен; признак «upper holds after round2» установлен; и признак «lower holds after round2» установлен;<br>2. во всех остальных случаях — 0. |
-| **DR-186 Pending Unit** | Поле «pending unit» (Ancestry path) определяется по следующему приоритету:<br>1. 1, если выполняется всё следующее: признак «transitive is on» установлен; признак «upper holds» установлен; признак «lower holds» установлен; и признак «whole holds» не установлен;<br>2. во всех остальных случаях — 0. |
-| **DR-187 Name** | Grade level record: «name» вычисляется как individual label, затем « has grade level », затем grade level. |
-| **DR-188 Individual Label** | Grade level record: «individual label» — берётся из связанного «individual». |
-| **DR-189 Individual Latest Seq** | Grade level record: «individual latest seq» — это «latest grade level seq» связанного «individual». |
-| **DR-190 Is Current** | Grade level record считается «current», если выполняется всё следующее: признак «on» установлен и stated seq равно individual latest seq. |
-| **DR-191 Name** | Role record: «name» вычисляется как individual label, затем « has role », затем role. |
-| **DR-192 Individual Label** | Role record: «individual label» — берётся из связанного «individual». |
-| **DR-193 Individual Latest Seq** | Role record: «individual latest seq» — это «latest role seq» связанного «individual». |
-| **DR-194 Is Current** | Role record считается «current», если выполняется всё следующее: признак «on» установлен и stated seq равно individual latest seq. |
-| **DR-195 Name** | Other fact: «name» вычисляется как subject, затем пробел, затем property, затем пробел, затем object text. |
-| **DR-196 Name** | Other property: «name» совпадает с label. |
-| **DR-197 Value is Individual** | Other property помечается как «value is individual», если property kind равно «object». |
-| **DR-198 Count of Stated Facts** | Other property: «count of stated facts» — это число записей «other facts», связанных с other property. |
-| **DR-199 Name** | Fact pattern: «name» совпадает с fact pattern ID. |
-| **DR-200 Name** | Page text: «name» совпадает с page text ID. |
+| **DR-19 Count of Mirrored Other Facts** | Reasoning: «count of mirrored other facts» — это число записей «other facts» (reasoning), которые являются «mirror is concluded». |
+| **DR-20 Count of Grandparent Conclusions** | Reasoning: «count of grandparent conclusions» — это число записей «grandparenthoods» (reasoning), которые являются «concluded». |
+| **DR-21 Count of Person Conclusions** | Reasoning: «count of person conclusions» — это число записей «individuals» (reasoning), которые являются «person concluded». |
+| **DR-22 Count of Student Conclusions** | Reasoning: «count of student conclusions» — это число записей «individuals» (reasoning), которые являются «student concluded». |
+| **DR-23 Count of School Conclusions** | Reasoning: «count of school conclusions» — это число записей «individuals» (reasoning), которые являются «school concluded». |
+| **DR-24 Count of Ancestors From Parenthoods** | Reasoning: «count of ancestors from parenthoods» — это число записей «ancestries» (reasoning), которые являются «concluded from parenthood». |
+| **DR-25 Count of Ancestors Through Others** | Reasoning: «count of ancestors through others» — это число записей «ancestries» (reasoning), которые являются «concluded through others». |
+| **DR-26 Count of Conclusions** | Reasoning: «count of conclusions» вычисляется как count of child of conclusions плюс count of parent of conclusions плюс count of mirrored marriages плюс count of mirrored friendships плюс count of grandparent conclusions плюс count of ancestors from parenthoods плюс count of ancestors through others плюс count of person conclusions плюс count of student conclusions плюс count of school conclusions плюс count of mirrored other facts. |
+| **DR-27 Count of Contradictions** | Reasoning: «count of contradictions» — это число записей «parenthoods» (reasoning), которые являются «contradiction». |
+| **DR-28 Count of Person Schools** | Reasoning: «count of person schools» — это число записей «individuals» (reasoning), которые являются «person and school». |
+| **DR-29 Count of Axiom Violations** | Reasoning: «count of axiom violations» вычисляется как count of self parenthoods плюс count of reversed parenthoods плюс count of self marriages плюс count of self friendships плюс count of person schools. |
+| **DR-30 Count of Self Friendships** | Reasoning: «count of self friendships» — это число записей «friendships» (reasoning), которые являются «self link». |
+| **DR-31 Count of Self Marriages** | Reasoning: «count of self marriages» — это число записей «marriages» (reasoning), которые являются «self link». |
+| **DR-32 Count of Reversed Parenthoods** | Reasoning: «count of reversed parenthoods» — это число записей «parenthoods» (reasoning), которые являются «reversed». |
+| **DR-33 Count of Self Parenthoods** | Reasoning: «count of self parenthoods» — это число записей «parenthoods» (reasoning), которые являются «self link». |
+| **DR-34 Count of Big Schools** | Reasoning: «count of big schools» — это число записей «individuals» (reasoning), которые являются «big school». |
+| **DR-35 Is Consistent** | Reasoning считается «consistent», если выполняется всё следующее: count of contradictions равно 0 и count of axiom violations равно 0. |
+| **DR-36 Count of Pending Ancestries** | Reasoning: «count of pending ancestries» — это число записей «ancestries» (reasoning), которые являются «pending». |
+| **DR-37 Is Complete** | Reasoning считается «complete», если count of pending ancestries равно 0. |
+| **DR-38 Summary** | Reasoning: «summary» вычисляется как count of stated facts, затем « stated facts, », затем count of conclusions, затем « conclusions, », затем count of contradictions, затем « contradictions». |
+| **DR-39 Name** | Portrait: «name» совпадает с display name. |
+| **DR-40 Name** | Individual: «name» совпадает с label. |
+| **DR-41 Portrait Image** | Individual: «portrait image» — берётся из связанного «portrait». |
+| **DR-42 Portrait Name** | Individual: «portrait name» — это «display name» связанного «portrait». |
+| **DR-43 Portrait Page** | Individual: «portrait page» — берётся из связанного «portrait». |
+| **DR-44 Symmetric is on** | Individual: «symmetric is on» истинно, когда связанный «reasoning» является «on». |
+| **DR-45 Domain Range is on** | Individual: «domain range is on» истинно, когда связанный «reasoning» является «on». |
+| **DR-46 Subclass is on** | Individual: «subclass is on» истинно, когда связанный «reasoning» является «on». |
+| **DR-47 Has Age** | Individual считается имеющим «age», если age имеет значение. |
+| **DR-48 Stated Fact Count** | Individual: «stated fact count» вычисляется как число выполняющихся условий из следующих: признак «asserted person» установлен; признак «asserted student» установлен; признак «asserted school» установлен; и признак «age» установлен. |
+| **DR-49 Count of Grade Level Records** | Individual: «count of grade level records» — это число записей «grade level records», связанных с individual. |
+| **DR-50 Latest Grade Level Seq** | Individual: «latest grade level seq» — это наибольшее значение «stated seq» по записям «grade level records», связанным с individual. |
+| **DR-51 Latest Grade Level Record** | Поле «latest grade level record» (Individual) определяется по следующему приоритету:<br>1. individual ID, затем «|hasGradeLevel|», затем latest grade level seq, если count of grade level records больше 0;<br>2. во всех остальных случаях — пустая строка. |
+| **DR-52 Has Grade Level** | Individual: «has grade level» истинно, когда связанный «latest grade level record» является «on». |
+| **DR-53 Current Grade Level Record** | Поле «current grade level record» (Individual) определяется по следующему приоритету:<br>1. latest grade level record, если признак «grade level» установлен;<br>2. во всех остальных случаях — пустая строка. |
+| **DR-54 Grade Level** | Individual: «grade level» — берётся из связанного «current grade level record». |
+| **DR-55 Count of Role Records** | Individual: «count of role records» — это число записей «role records», связанных с individual. |
+| **DR-56 Latest Role Seq** | Individual: «latest role seq» — это наибольшее значение «stated seq» по записям «role records», связанным с individual. |
+| **DR-57 Latest Role Record** | Поле «latest role record» (Individual) определяется по следующему приоритету:<br>1. individual ID, затем «|hasRole|», затем latest role seq, если count of role records больше 0;<br>2. во всех остальных случаях — пустая строка. |
+| **DR-58 Has Role** | Individual: «has role» истинно, когда связанный «latest role record» является «on». |
+| **DR-59 Current Role Record** | Поле «current role record» (Individual) определяется по следующему приоритету:<br>1. latest role record, если признак «role» установлен;<br>2. во всех остальных случаях — пустая строка. |
+| **DR-60 Role** | Individual: «role» — берётся из связанного «current role record». |
+| **DR-61 School Count** | Individual: «school count» — это число записей «enrollments», связанных с individual. |
+| **DR-62 Student Count** | Individual: «student count» — это число записей «enrollments», связанных с individual. |
+| **DR-63 Has Student Evidence** | Individual считается имеющим «student evidence», если выполняется хотя бы одно из следующего: school count больше 0; признак «grade level» установлен; или признак «role» установлен. |
+| **DR-64 Is Student by Domain** | Individual считается «student by domain», если выполняется всё следующее: признак «domain range is on» установлен и признак «student evidence» установлен. |
+| **DR-65 Is Student** | Individual считается «student», если выполняется хотя бы одно из следующего: признак «asserted student» установлен или признак «student by domain» установлен. |
+| **DR-66 Is Student Concluded** | Individual считается «student concluded», если выполняется всё следующее: признак «student by domain» установлен и признак «asserted student» не установлен. |
+| **DR-67 Is Person by Subclass** | Individual считается «person by subclass», если выполняется всё следующее: признак «subclass is on» установлен и признак «student» установлен. |
+| **DR-68 Is Person** | Individual считается «person», если выполняется хотя бы одно из следующего: признак «asserted person» установлен или признак «person by subclass» установлен. |
+| **DR-69 Is Person Concluded** | Individual считается «person concluded», если выполняется всё следующее: признак «person by subclass» установлен и признак «asserted person» не установлен. |
+| **DR-70 Is School by Range** | Individual считается «school by range», если выполняется всё следующее: признак «domain range is on» установлен и student count больше 0. |
+| **DR-71 Is School** | Individual считается «school», если выполняется хотя бы одно из следующего: признак «asserted school» установлен или признак «school by range» установлен. |
+| **DR-72 Is School Concluded** | Individual считается «school concluded», если выполняется всё следующее: признак «school by range» установлен и признак «asserted school» не установлен. |
+| **DR-73 Classes** | Поле «classes» (Individual) определяется по следующему приоритету:<br>1. «Person, Student, School», если признак «school» установлен, во всех остальных случаях — «Person, Student», если признак «student» установлен, во всех остальных случаях — «Person, School», если признак «school» установлен, во всех остальных случаях — «Person», если признак «person» установлен;<br>2. «Student, School», если признак «school» установлен, во всех остальных случаях — «Student», если признак «student» установлен;<br>3. «School», если признак «school» установлен;<br>4. во всех остальных случаях — пустая строка. |
+| **DR-74 Child Count** | Individual: «child count» — это число записей «parenthoods» (individual), которые являются «parent of holds». |
+| **DR-75 Parent Count** | Individual: «parent count» — это число записей «parenthoods» (individual), которые являются «child of holds». |
+| **DR-76 Grandchild Count** | Individual: «grandchild count» — это число записей «grandparenthoods» (individual), которые являются «concluded». |
+| **DR-77 Grandparent Count** | Individual: «grandparent count» — это число записей «grandparenthoods» (individual), которые являются «concluded». |
+| **DR-78 Descendant Count** | Individual: «descendant count» — это число записей «ancestries» (individual), которые удовлетворяют условию «». |
+| **DR-79 Ancestor Count** | Individual: «ancestor count» — это число записей «ancestries» (individual), которые удовлетворяют условию «». |
+| **DR-80 Stated Spouse Count** | Individual: «stated spouse count» — это число записей «marriages», связанных с individual. |
+| **DR-81 Mirrored Spouse Count** | Individual: «mirrored spouse count» — это число записей «marriages» (individual), которые являются «mirror is concluded». |
+| **DR-82 Spouse Count** | Individual: «spouse count» вычисляется как stated spouse count плюс mirrored spouse count. |
+| **DR-83 Stated Friend Count** | Individual: «stated friend count» — это число записей «friendships», связанных с individual. |
+| **DR-84 Mirrored Friend Count** | Individual: «mirrored friend count» — это число записей «friendships» (individual), которые являются «mirror is concluded». |
+| **DR-85 Friend Count** | Individual: «friend count» вычисляется как stated friend count плюс mirrored friend count. |
+| **DR-86 Big School At Least** | Individual: «big school at least» — берётся из связанного «reasoning». |
+| **DR-87 Is Big School** | Individual считается «big school», если выполняется всё следующее: признак «school» установлен и student count не меньше big school at least. |
+| **DR-88 Is Empty Building** | Individual считается «empty building», если выполняется всё следующее: признак «school» установлен и student count равно 0. |
+| **DR-89 Big School Enrollment Count** | Individual: «big school enrollment count» — это число записей «enrollments» (individual), которые являются «school is big». |
+| **DR-90 Attends Big School** | Individual считается удовлетворяющим условию «big school», если big school enrollment count больше 0. |
+| **DR-91 Is Person and School** | Individual считается «person and school», если выполняется всё следующее: выполняется хотя бы одно из следующего: признак «person» установлен или признак «student» установлен и признак «school» установлен. |
+| **DR-92 Name** | Parenthood: «name» вычисляется как parent label, затем « is parent of », затем child label. |
+| **DR-93 Parent Label** | Parenthood: «parent label» — берётся из связанного «parent». |
+| **DR-94 Child Label** | Parenthood: «child label» — берётся из связанного «child». |
+| **DR-95 Inverse is on** | Parenthood: «inverse is on» истинно, когда связанный «reasoning» является «on». |
+| **DR-96 Symmetric is on** | Parenthood: «symmetric is on» истинно, когда связанный «reasoning» является «on». |
+| **DR-97 Disjoint is on** | Parenthood: «disjoint is on» истинно, когда связанный «reasoning» является «on». |
+| **DR-98 Parent of Holds** | Parenthood помечается как «parent of holds», если выполняется хотя бы одно из следующего: признак «stated as parent of» установлен или выполняется всё следующее: признак «inverse is on» установлен и признак «stated as child of» установлен. |
+| **DR-99 Child of Holds** | Parenthood помечается как «child of holds», если выполняется хотя бы одно из следующего: признак «stated as child of» установлен или выполняется всё следующее: признак «inverse is on» установлен и признак «stated as parent of» установлен. |
+| **DR-100 Parent of is Concluded** | Parenthood помечается как «parent of is concluded», если выполняется всё следующее: признак «parent of holds» установлен и признак «stated as parent of» не установлен. |
+| **DR-101 Child of is Concluded** | Parenthood помечается как «child of is concluded», если выполняется всё следующее: признак «child of holds» установлен и признак «stated as child of» не установлен. |
+| **DR-102 Parent Child Key** | Parenthood: «parent child key» вычисляется как parent, затем «|», затем child. |
+| **DR-103 Child Parent Key** | Parenthood: «child parent key» вычисляется как child, затем «|», затем parent. |
+| **DR-104 Spouse As Stated Count** | Parenthood: «spouse as stated count» — это число записей «marriages», связанных с parenthood. |
+| **DR-105 Spouse As Mirrored Count** | Parenthood: «spouse as mirrored count» — это число записей «marriages», связанных с parenthood. |
+| **DR-106 Parent is Spouse of Child** | Parenthood помечается как «parent is spouse of child», если выполняется хотя бы одно из следующего: spouse as stated count больше 0 или выполняется всё следующее: признак «symmetric is on» установлен и spouse as mirrored count больше 0. |
+| **DR-107 Is Contradiction** | Parenthood считается «contradiction», если выполняется всё следующее: признак «disjoint is on» установлен; признак «parent of holds» установлен; и признак «parent is spouse of child» установлен. |
+| **DR-108 Is Self Link** | Parenthood считается «self link», если выполняется всё следующее: признак «parent of holds» установлен и parent равно child. |
+| **DR-109 Reverse Row Count** | Parenthood: «reverse row count» — это число записей «parenthoods» (parenthood), которые являются «parent of holds». |
+| **DR-110 Is Reversed** | Parenthood считается «reversed», если выполняется всё следующее: признак «parent of holds» установлен; reverse row count больше 0; и parent не равно child. |
+| **DR-111 Name** | Marriage: «name» вычисляется как partner a label, затем « is spouse of », затем partner b label. |
+| **DR-112 Partner a Label** | Marriage: «partner a label» — берётся из связанного «partner a». |
+| **DR-113 Partner B Label** | Marriage: «partner b label» — берётся из связанного «partner b». |
+| **DR-114 Symmetric is on** | Marriage: «symmetric is on» истинно, когда связанный «reasoning» является «on». |
+| **DR-115 Pair Key** | Marriage: «pair key» вычисляется как partner a, затем «|», затем partner b. |
+| **DR-116 Reverse Key** | Marriage: «reverse key» вычисляется как partner b, затем «|», затем partner a. |
+| **DR-117 Reverse Stated Count** | Marriage: «reverse stated count» — это число записей «marriages», связанных с marriage. |
+| **DR-118 Reverse is Stated** | Marriage помечается как «reverse is stated», если reverse stated count больше 0. |
+| **DR-119 Mirror is Concluded** | Marriage помечается как «mirror is concluded», если выполняется всё следующее: признак «symmetric is on» установлен и признак «reverse is stated» не установлен. |
+| **DR-120 Is Self Link** | Marriage считается «self link», если partner a равно partner b. |
+| **DR-121 Name** | Friendship: «name» вычисляется как friend a label, затем « is friend of », затем friend b label. |
+| **DR-122 Friend a Label** | Friendship: «friend a label» — берётся из связанного «friend a». |
+| **DR-123 Friend B Label** | Friendship: «friend b label» — берётся из связанного «friend b». |
+| **DR-124 Symmetric is on** | Friendship: «symmetric is on» истинно, когда связанный «reasoning» является «on». |
+| **DR-125 Pair Key** | Friendship: «pair key» вычисляется как friend a, затем «|», затем friend b. |
+| **DR-126 Reverse Key** | Friendship: «reverse key» вычисляется как friend b, затем «|», затем friend a. |
+| **DR-127 Reverse Stated Count** | Friendship: «reverse stated count» — это число записей «friendships», связанных с friendship. |
+| **DR-128 Reverse is Stated** | Friendship помечается как «reverse is stated», если reverse stated count больше 0. |
+| **DR-129 Mirror is Concluded** | Friendship помечается как «mirror is concluded», если выполняется всё следующее: признак «symmetric is on» установлен и признак «reverse is stated» не установлен. |
+| **DR-130 Is Self Link** | Friendship считается «self link», если friend a равно friend b. |
+| **DR-131 Name** | Enrollment: «name» вычисляется как student label, затем « attends », затем school label. |
+| **DR-132 Student Label** | Enrollment: «student label» — берётся из связанного «student». |
+| **DR-133 School Label** | Enrollment: «school label» — берётся из связанного «school». |
+| **DR-134 School is Big** | Enrollment: «school is big» истинно, когда связанный «school» является «big school». |
+| **DR-135 Name** | Поле «name» (Grandparenthood) определяется по следующему приоритету:<br>1. grandparent label, затем « is grandparent of », затем grandchild label, если признак «links» установлен;<br>2. во всех остальных случаях — «(», затем upper link, затем « does not lead to », затем lower link, затем «)». |
+| **DR-136 Grandparent** | Grandparenthood: «grandparent» — берётся из связанного «upper link». |
+| **DR-137 Upper Child** | Grandparenthood: «upper child» — берётся из связанного «upper link». |
+| **DR-138 Lower Parent** | Grandparenthood: «lower parent» — берётся из связанного «lower link». |
+| **DR-139 Grandchild** | Grandparenthood: «grandchild» — берётся из связанного «lower link». |
+| **DR-140 Grandparent Label** | Grandparenthood: «grandparent label» — берётся из связанного «upper link». |
+| **DR-141 Grandchild Label** | Grandparenthood: «grandchild label» — берётся из связанного «lower link». |
+| **DR-142 Upper Holds** | Grandparenthood: «upper holds» истинно, когда связанный «upper link» является «parent of holds». |
+| **DR-143 Lower Holds** | Grandparenthood: «lower holds» истинно, когда связанный «lower link» является «parent of holds». |
+| **DR-144 Links** | Grandparenthood считается удовлетворяющим условию «», если выполняется всё следующее: upper child равно lower parent и grandparent не равно grandchild. |
+| **DR-145 Chain is on** | Grandparenthood: «chain is on» истинно, когда связанный «reasoning» является «on». |
+| **DR-146 Holds** | Grandparenthood считается удовлетворяющим условию «», если выполняется всё следующее: признак «links» установлен; признак «chain is on» установлен; признак «upper holds» установлен; и признак «lower holds» установлен. |
+| **DR-147 Holds Unit** | Поле «holds unit» (Grandparenthood) определяется по следующему приоритету:<br>1. 1, если признак «holds» установлен;<br>2. во всех остальных случаях — 0. |
+| **DR-148 Pair Key** | Поле «pair key» (Grandparenthood) определяется по следующему приоритету:<br>1. grandparent, затем «|isGrandparentOf|», затем grandchild, если признак «links» установлен;<br>2. во всех остальных случаях — пустая строка. |
+| **DR-149 First Holding Path** | Grandparenthood: «first holding path» — это наименьшее значение «path number» по записям «grandparenthoods» (grandparenthood), которые удовлетворяют условию «unit». |
+| **DR-150 Is Concluded** | Grandparenthood считается «concluded», если выполняется всё следующее: признак «holds» установлен и path number равно first holding path. |
+| **DR-151 Name** | Ancestry: «name» вычисляется как ancestor label, затем « is ancestor of », затем descendant label. |
+| **DR-152 Ancestor Label** | Ancestry: «ancestor label» — берётся из связанного «ancestor». |
+| **DR-153 Descendant Label** | Ancestry: «descendant label» — берётся из связанного «descendant». |
+| **DR-154 Subproperty is on** | Ancestry: «subproperty is on» истинно, когда связанный «reasoning» является «on». |
+| **DR-155 Pair Key** | Ancestry: «pair key» вычисляется как ancestor, затем «|», затем descendant. |
+| **DR-156 Holding Parenthood Count** | Ancestry: «holding parenthood count» — это число записей «parenthoods» (ancestry), которые являются «parent of holds». |
+| **DR-157 Follows From Parenthood** | Ancestry считается удовлетворяющим условию «from parenthood», если выполняется всё следующее: признак «subproperty is on» установлен и holding parenthood count больше 0. |
+| **DR-158 Holds Directly** | Ancestry считается удовлетворяющим условию «directly», если выполняется хотя бы одно из следующего: признак «stated» установлен или признак «follows from parenthood» установлен. |
+| **DR-159 Count of Paths in Round1** | Ancestry: «count of paths in round1» — это сумма «fires in round1 unit» по записям «ancestry paths», связанным с ancestry. |
+| **DR-160 Holds After Round1** | Ancestry считается удовлетворяющим условию «after round1», если выполняется хотя бы одно из следующего: признак «holds directly» установлен или count of paths in round1 больше 0. |
+| **DR-161 Count of Paths in Round2** | Ancestry: «count of paths in round2» — это сумма «fires in round2 unit» по записям «ancestry paths», связанным с ancestry. |
+| **DR-162 Holds After Round2** | Ancestry считается удовлетворяющим условию «after round2», если выполняется хотя бы одно из следующего: признак «holds after round1» установлен или count of paths in round2 больше 0. |
+| **DR-163 Count of Paths in Round3** | Ancestry: «count of paths in round3» — это сумма «fires in round3 unit» по записям «ancestry paths», связанным с ancestry. |
+| **DR-164 Holds After Round3** | Ancestry считается удовлетворяющим условию «after round3», если выполняется хотя бы одно из следующего: признак «holds after round2» установлен или count of paths in round3 больше 0. |
+| **DR-165 Holds** | Ancestry считается удовлетворяющим условию «» только если ancestry считается удовлетворяющим условию «after round3». |
+| **DR-166 Is Concluded** | Ancestry считается «concluded», если выполняется всё следующее: признак «holds» установлен и признак «stated» не установлен. |
+| **DR-167 Is Concluded From Parenthood** | Ancestry считается «concluded from parenthood», если выполняется всё следующее: признак «concluded» установлен и признак «follows from parenthood» установлен. |
+| **DR-168 Is Concluded Through Others** | Ancestry считается «concluded through others», если выполняется всё следующее: признак «concluded» установлен и признак «follows from parenthood» не установлен. |
+| **DR-169 Count of Pending Paths** | Ancestry: «count of pending paths» — это сумма «pending unit» по записям «ancestry paths», связанным с ancestry. |
+| **DR-170 Is Pending** | Ancestry считается «pending», если count of pending paths больше 0. |
+| **DR-171 Name** | Ancestry path: «name» вычисляется как ancestor label, затем « is ancestor of », затем descendant label, затем « through », затем middle label. |
+| **DR-172 Ancestor Label** | Ancestry path: «ancestor label» — берётся из связанного «upper». |
+| **DR-173 Middle Label** | Ancestry path: «middle label» — это «descendant label» связанного «upper». |
+| **DR-174 Descendant Label** | Ancestry path: «descendant label» — берётся из связанного «lower». |
+| **DR-175 Transitive is on** | Ancestry path: «transitive is on» истинно, когда связанный «reasoning» является «on». |
+| **DR-176 Upper Holds Directly** | Ancestry path: «upper holds directly» истинно, когда связанный «upper» является «holds directly». |
+| **DR-177 Lower Holds Directly** | Ancestry path: «lower holds directly» истинно, когда связанный «lower» является «holds directly». |
+| **DR-178 Upper Holds After Round1** | Ancestry path: «upper holds after round1» истинно, когда связанный «upper» является «holds after round1». |
+| **DR-179 Lower Holds After Round1** | Ancestry path: «lower holds after round1» истинно, когда связанный «lower» является «holds after round1». |
+| **DR-180 Upper Holds After Round2** | Ancestry path: «upper holds after round2» истинно, когда связанный «upper» является «holds after round2». |
+| **DR-181 Lower Holds After Round2** | Ancestry path: «lower holds after round2» истинно, когда связанный «lower» является «holds after round2». |
+| **DR-182 Upper Holds** | Ancestry path: «upper holds» истинно, когда связанный «upper» является «holds». |
+| **DR-183 Lower Holds** | Ancestry path: «lower holds» истинно, когда связанный «lower» является «holds». |
+| **DR-184 Whole Holds** | Ancestry path: «whole holds» истинно, когда связанный «whole» является «holds». |
+| **DR-185 Fires in Round1 Unit** | Поле «fires in round1 unit» (Ancestry path) определяется по следующему приоритету:<br>1. 1, если выполняется всё следующее: признак «transitive is on» установлен; признак «upper holds directly» установлен; и признак «lower holds directly» установлен;<br>2. во всех остальных случаях — 0. |
+| **DR-186 Fires in Round2 Unit** | Поле «fires in round2 unit» (Ancestry path) определяется по следующему приоритету:<br>1. 1, если выполняется всё следующее: признак «transitive is on» установлен; признак «upper holds after round1» установлен; и признак «lower holds after round1» установлен;<br>2. во всех остальных случаях — 0. |
+| **DR-187 Fires in Round3 Unit** | Поле «fires in round3 unit» (Ancestry path) определяется по следующему приоритету:<br>1. 1, если выполняется всё следующее: признак «transitive is on» установлен; признак «upper holds after round2» установлен; и признак «lower holds after round2» установлен;<br>2. во всех остальных случаях — 0. |
+| **DR-188 Pending Unit** | Поле «pending unit» (Ancestry path) определяется по следующему приоритету:<br>1. 1, если выполняется всё следующее: признак «transitive is on» установлен; признак «upper holds» установлен; признак «lower holds» установлен; и признак «whole holds» не установлен;<br>2. во всех остальных случаях — 0. |
+| **DR-189 Name** | Grade level record: «name» вычисляется как individual label, затем « has grade level », затем grade level. |
+| **DR-190 Individual Label** | Grade level record: «individual label» — берётся из связанного «individual». |
+| **DR-191 Individual Latest Seq** | Grade level record: «individual latest seq» — это «latest grade level seq» связанного «individual». |
+| **DR-192 Is Current** | Grade level record считается «current», если выполняется всё следующее: признак «on» установлен и stated seq равно individual latest seq. |
+| **DR-193 Name** | Role record: «name» вычисляется как individual label, затем « has role », затем role. |
+| **DR-194 Individual Label** | Role record: «individual label» — берётся из связанного «individual». |
+| **DR-195 Individual Latest Seq** | Role record: «individual latest seq» — это «latest role seq» связанного «individual». |
+| **DR-196 Is Current** | Role record считается «current», если выполняется всё следующее: признак «on» установлен и stated seq равно individual latest seq. |
+| **DR-197 Name** | Other fact: «name» вычисляется как subject, затем пробел, затем property, затем пробел, затем object text. |
+| **DR-198 Symmetric is on** | Other fact: «symmetric is on» истинно, когда связанный «reasoning» является «on». |
+| **DR-199 Property is Symmetric** | Other fact: «property is symmetric» истинно, когда связанный «property» является «symmetric». |
+| **DR-200 Property is Individual** | Other fact: «property is individual» истинно, когда связанный «property» является «individual». |
+| **DR-201 Pair Key** | Other fact: «pair key» вычисляется как property, затем «|», затем subject, затем «|», затем object text. |
+| **DR-202 Reverse Key** | Other fact: «reverse key» вычисляется как property, затем «|», затем object text, затем «|», затем subject. |
+| **DR-203 Reverse Stated Count** | Other fact: «reverse stated count» — это число записей «other facts», связанных с other fact. |
+| **DR-204 Reverse is Stated** | Other fact помечается как «reverse is stated», если reverse stated count больше 0. |
+| **DR-205 Mirror is Concluded** | Other fact помечается как «mirror is concluded», если выполняется всё следующее: признак «symmetric is on» установлен; признак «property is symmetric» установлен; признак «property is individual» установлен; и признак «reverse is stated» не установлен. |
+| **DR-206 Name** | Other property: «name» совпадает с label. |
+| **DR-207 Value is Individual** | Other property помечается как «value is individual», если property kind равно «object». |
+| **DR-208 Count of Stated Facts** | Other property: «count of stated facts» — это число записей «other facts», связанных с other property. |
+| **DR-209 Name** | Fact pattern: «name» совпадает с fact pattern ID. |
+| **DR-210 Name** | Page text: «name» совпадает с page text ID. |
 
 ## 5 Прослеживаемость к схеме
 
@@ -973,13 +994,14 @@ _Колонка выражения — определение правила в 
 | **Reasoning.CountOfParentOfConclusions** | свёртка | `Count(Parenthoods via Reasoning)` |
 | **Reasoning.CountOfMirroredMarriages** | свёртка | `Count(Marriages via Reasoning)` |
 | **Reasoning.CountOfMirroredFriendships** | свёртка | `Count(Friendships via Reasoning)` |
+| **Reasoning.CountOfMirroredOtherFacts** | свёртка | `Count(OtherFacts via Reasoning)` |
 | **Reasoning.CountOfGrandparentConclusions** | свёртка | `Count(Grandparenthoods via Reasoning)` |
 | **Reasoning.CountOfPersonConclusions** | свёртка | `Count(Individuals via Reasoning)` |
 | **Reasoning.CountOfStudentConclusions** | свёртка | `Count(Individuals via Reasoning)` |
 | **Reasoning.CountOfSchoolConclusions** | свёртка | `Count(Individuals via Reasoning)` |
 | **Reasoning.CountOfAncestorsFromParenthoods** | свёртка | `Count(Ancestries via Reasoning)` |
 | **Reasoning.CountOfAncestorsThroughOthers** | свёртка | `Count(Ancestries via Reasoning)` |
-| **Reasoning.CountOfConclusions** | формула | `CountOfChildOfConclusions + CountOfParentOfConclusions + CountOfMirroredMarriages + CountOfMirroredFriendships + CountOfGrandparentConclusions + CountOfAncestorsFromParenthoods + CountOfAncestorsThroughOthers + CountOfPersonConclusions + CountOfStudentConclusions + CountOfSchoolConclusions` |
+| **Reasoning.CountOfConclusions** | формула | `CountOfChildOfConclusions + CountOfParentOfConclusions + CountOfMirroredMarriages + CountOfMirroredFriendships + CountOfGrandparentConclusions + CountOfAncestorsFromParenthoods + CountOfAncestorsThroughOthers + CountOfPersonConclusions + CountOfStudentConclusions + CountOfSchoolConclusions + CountOfMirroredOtherFacts` |
 | **Reasoning.CountOfContradictions** | свёртка | `Count(Parenthoods via Reasoning)` |
 | **Reasoning.CountOfPersonSchools** | свёртка | `Count(Individuals via Reasoning)` |
 | **Reasoning.CountOfAxiomViolations** | формула | `CountOfSelfParenthoods + CountOfReversedParenthoods + CountOfSelfMarriages + CountOfSelfFriendships + CountOfPersonSchools` |
@@ -1039,8 +1061,9 @@ _Колонка выражения — определение правила в 
 | **Individuals.StatedFriendCount** | свёртка | `Count(Friendships via FriendA)` |
 | **Individuals.MirroredFriendCount** | свёртка | `Count(Friendships via FriendB)` |
 | **Individuals.FriendCount** | формула | `StatedFriendCount + MirroredFriendCount` |
-| **Individuals.BigSchoolMoreThan** | подстановка | `Lookup(Reasoning.BigSchoolMoreThan via Reasoning)` |
-| **Individuals.IsBigSchool** | формула | `If(And(IsSchool, StudentCount > BigSchoolMoreThan), True())` |
+| **Individuals.BigSchoolAtLeast** | подстановка | `Lookup(Reasoning.BigSchoolAtLeast via Reasoning)` |
+| **Individuals.IsBigSchool** | формула | `If(And(IsSchool, StudentCount >= BigSchoolAtLeast), True())` |
+| **Individuals.IsEmptyBuilding** | формула | `If(And(IsSchool, StudentCount = 0), True())` |
 | **Individuals.BigSchoolEnrollmentCount** | свёртка | `Count(Enrollments via Student)` |
 | **Individuals.AttendsBigSchool** | формула | `If(BigSchoolEnrollmentCount > 0, True())` |
 | **Individuals.IsPersonAndSchool** | формула | `If(And(Or(IsPerson, IsStudent), IsSchool), True())` |
@@ -1150,6 +1173,14 @@ _Колонка выражения — определение правила в 
 | **RoleRecords.IndividualLatestSeq** | подстановка | `Lookup(Individuals.LatestRoleSeq via Individual)` |
 | **RoleRecords.IsCurrent** | формула | `And(IsOn, StatedSeq = IndividualLatestSeq)` |
 | **OtherFacts.Name** | формула | `Concat(Subject, " ", Property, " ", ObjectText)` |
+| **OtherFacts.SymmetricIsOn** | подстановка | `Lookup(Reasoning.SymmetricIsOn via Reasoning)` |
+| **OtherFacts.PropertyIsSymmetric** | подстановка | `Lookup(OtherProperties.IsSymmetric via Property)` |
+| **OtherFacts.PropertyIsIndividual** | подстановка | `Lookup(OtherProperties.ValueIsIndividual via Property)` |
+| **OtherFacts.PairKey** | формула | `Concat(Property, "\|", Subject, "\|", ObjectText)` |
+| **OtherFacts.ReverseKey** | формула | `Concat(Property, "\|", ObjectText, "\|", Subject)` |
+| **OtherFacts.ReverseStatedCount** | свёртка | `Count(OtherFacts via PairKey)` |
+| **OtherFacts.ReverseIsStated** | формула | `ReverseStatedCount > 0` |
+| **OtherFacts.MirrorIsConcluded** | формула | `If(And(SymmetricIsOn, PropertyIsSymmetric, PropertyIsIndividual, Not(ReverseIsStated)), True())` |
 | **OtherProperties.Name** | формула | `Label` |
 | **OtherProperties.ValueIsIndividual** | формула | `If(PropertyKind = "object", True())` |
 | **OtherProperties.CountOfStatedFacts** | свёртка | `Count(OtherFacts via Property)` |

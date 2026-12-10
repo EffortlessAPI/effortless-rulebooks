@@ -22,7 +22,7 @@
   const skyOf = (hour) => { const h = hour % 24; for (let i = 1; i < SKY.length; i++) if (h <= SKY[i][0]) return mix(SKY[i - 1][1], SKY[i][1], (h - SKY[i - 1][0]) / (SKY[i][0] - SKY[i - 1][0])); return SKY.at(-1)[1]; };
 
   // ---------------------------------------------------------------------------------------------- the street
-  const H = 470, WALK_Y = 292, CURB_Y = 302, LANE_Y = 330, LAWN_Y = 274, DOOR_Y = 250, PARK_Y = 276;
+  const H = 368, WALK_Y = 292, CURB_Y = 302, LANE_Y = 330, LAWN_Y = 274, DOOR_Y = 250, PARK_Y = 276;
   const PALETTE = ['#f2b8a2', '#a9d3ff', '#c9e4a3', '#f7e08a', '#d9b8f0', '#9fe0d6'];
   let plan = null, L = null, playing = true, fast = false, speed = 4, u = 0.05, day = 1, last = 0;
   const people = new Map();          // id -> { g, cur: {x, y}, lit }
@@ -251,6 +251,20 @@
     mk('title', {}, n).textContent = 'A big school: a bus takes the children there and back';
   }
 
+  // The trees are under the summary, a strip of their own, so the street, the day and the summary fit the screen together.
+  function drawTrees() {
+    const t = $('trees');
+    t.setAttribute('viewBox', `0 0 ${L.W} 84`);
+    while (t.firstChild) t.removeChild(t.firstChild);
+    mk('rect', { x: 0, y: 0, width: L.W, height: 84, fill: '#f8fbfd' }, t);
+    for (let x = 60; x < L.W; x += 170) {
+      const g = mk('g', { transform: `translate(${x + ((x / 170) % 2) * 40} ${46 + ((x / 170) % 3) * 8})` }, t);
+      mk('rect', { x: -4, y: 20, width: 8, height: 16, fill: '#6b4a2b' }, g);
+      for (const [dy, w] of [[8, 30], [-6, 24], [-18, 17]]) mk('polygon', { points: `0,${dy - 18} ${-w / 2},${dy + 8} ${w / 2},${dy + 8}`, fill: '#2f6b4f' }, g);
+      mk('polygon', { points: '0,-36 -7,-24 7,-24', fill: '#fff' }, g);
+    }
+  }
+
   function drawStatic() {
     for (const n of ['back', 'ground', 'places', 'buses']) clear(layers[n]);
     svg.setAttribute('viewBox', `0 0 ${L.W} ${H}`);
@@ -270,12 +284,7 @@
     mk('line', { x1: 0, x2: L.W, y1: 326, y2: 326, stroke: '#f4d35e', 'stroke-width': 3, 'stroke-dasharray': '26 18' }, layers.ground);
     mk('rect', { x: 0, y: 352, width: L.W, height: 12, fill: '#dfe7ef' }, layers.ground);
     mk('rect', { x: 0, y: 364, width: L.W, height: H - 364, fill: '#f8fbfd' }, layers.ground);
-    for (let x = 60; x < L.W; x += 170) {
-      const g = mk('g', { transform: `translate(${x + ((x / 170) % 2) * 40} ${400 + ((x / 170) % 3) * 12})` }, layers.ground);
-      mk('rect', { x: -4, y: 20, width: 8, height: 16, fill: '#6b4a2b' }, g);
-      for (const [dy, w] of [[8, 30], [-6, 24], [-18, 17]]) mk('polygon', { points: `0,${dy - 18} ${-w / 2},${dy + 8} ${w / 2},${dy + 8}`, fill: '#2f6b4f' }, g);
-      mk('polygon', { points: '0,-36 -7,-24 7,-24', fill: '#fff' }, g);
-    }
+    drawTrees();
     for (const h of L.houses) {
       const g = mk('g', { class: 'house', 'data-house': h.i }, layers.places);
       mk('rect', { x: h.x + 6, y: 252 - 74, width: h.w - 12, height: 74, fill: PALETTE[h.i % PALETTE.length], stroke: '#1c2a3a', 'stroke-width': 2 }, g);
@@ -308,6 +317,19 @@
         if (q.image) { const img = mk('image', { href: q.image, x: -16, y: -16, width: 32, height: 32, preserveAspectRatio: 'xMidYMin slice', 'clip-path': 'url(#face)' }, body); img.setAttribute('referrerpolicy', 'no-referrer'); }
         const name = mk('text', { class: 'name', y: 31 }, g); name.textContent = q.label;
         mk('title', {}, g);
+        // The pencil, as on the town's graph: pointed at (or pressed), that person's card opens beside them there. It is only offered
+        // where there is a graph to open it on (this page in a stop).
+        if (window.parent !== window) {
+          const pencil = mk('g', { class: 'pencil', transform: 'translate(13 -13)' }, g);
+          mk('circle', { r: 9, fill: '#17635a', stroke: '#fff', 'stroke-width': 1.5 }, pencil);
+          mk('path', { d: 'M-4 4 L-3 1 L2 -4 L4 -2 L-1 3 Z M1 -3 L3 -1', fill: '#fff', stroke: '#fff', 'stroke-width': 0.8, 'stroke-linejoin': 'round' }, pencil);
+          mk('title', {}, pencil).textContent = `Edit ${q.label}`;
+          let wait = null;
+          const open = () => window.parent.postMessage({ type: 'erb-card', id: q.id, label: q.label }, location.origin);
+          pencil.addEventListener('pointerenter', () => { clearTimeout(wait); wait = setTimeout(open, 220); });
+          pencil.addEventListener('pointerleave', () => clearTimeout(wait));
+          pencil.addEventListener('pointerdown', (e) => { e.stopPropagation(); clearTimeout(wait); open(); });
+        }
         g.addEventListener('pointerdown', (e) => startDrag(q.id, e));
         g.addEventListener('pointerenter', () => highlight(q.id, true));
         g.addEventListener('pointerleave', () => highlight(q.id, false));
@@ -393,14 +415,15 @@
   svg.addEventListener('pointerup', endDrag);
   svg.addEventListener('pointercancel', endDrag);
   async function moveStudent(id, from, to) {
+    // They attend the place they were dropped on, and no other: every other row of theirs goes (a place that is no school yet counts too,
+    // which `from` does not know), and one is added unless they attend it already. Nothing to change is no request.
     const rows = lastView.tables.Enrollments.rows;
-    const old = from === null ? null : rows.find((r) => r.Student === id && r.School === from);
-    if (from !== null && !old) throw new Error(`The town has no row that says ${id} attends ${from}`);
-    const there = rows.some((r) => r.Student === id && r.School === to);
-    const edits = old ? [{ op: 'remove', table: 'Enrollments', key: old.EnrollmentId }] : [];
+    const mine = rows.filter((r) => r.Student === id);
+    const edits = mine.filter((r) => r.School !== to).map((r) => ({ op: 'remove', table: 'Enrollments', key: r.EnrollmentId }));
     // The world a new row belongs to is the town's one (every row of the town says it).
-    const reasoning = old?.Reasoning ?? lastView.tables.Individuals.rows.find((r) => r.IndividualId === id).Reasoning;
-    if (!there) edits.push({ op: 'insert', table: 'Enrollments', values: { EnrollmentId: `${id}|attends|${to}`, Reasoning: reasoning, Student: id, School: to } });
+    const reasoning = mine[0]?.Reasoning ?? lastView.tables.Individuals.rows.find((r) => r.IndividualId === id).Reasoning;
+    if (!mine.some((r) => r.School === to)) edits.push({ op: 'insert', table: 'Enrollments', values: { EnrollmentId: `${id}|attends|${to}`, Reasoning: reasoning, Student: id, School: to } });
+    if (!edits.length) return;
     const res = await fetch('/api/sdlaf/edit', { method: 'POST', headers: { 'content-type': 'application/json', ...(engine() ? { 'X-ERB-Backend': engine() } : {}) }, body: JSON.stringify({ edits }) });
     const body = await res.json();
     if (!res.ok) throw new Error(body.error || `/api/sdlaf/edit answered ${res.status}`);
@@ -475,6 +498,8 @@
     const next = window.StreetPlan.plan(view, { apart: [...apart] }), key = JSON.stringify(next);
     if (key === seen) return;
     seen = key; plan = next;
+    // The setting shows what the town says (unless it is being typed).
+    if (document.activeElement !== $('big-at-least')) $('big-at-least').value = view.tables.Reasoning.rows[0].BigSchoolAtLeast;
     $('hint').textContent = plan.unknown.length ? `${plan.unknown.map((p) => p.label).join(' and ')} ${plan.unknown.length === 1 ? 'is' : 'are'} attended, but nothing says ${plan.unknown.length === 1 ? 'it is a school' : 'they are schools'} yet: a rule concludes that (the Domain and range rule). Until then nobody walks there.` : '';
     layout(); drawStatic(); syncPeople(); notes();
     say('');
@@ -485,6 +510,19 @@
     if (!res.ok) throw new Error(view.error || `/api/sdlaf answered ${res.status}`);
     apply(view);
   }
+  // What a big school is: how many students make one, the town's own setting, changed here and in the town's graph alike.
+  $('big-at-least').addEventListener('change', async (e) => {
+    const n = Number(e.target.value);
+    try {
+      if (!Number.isInteger(n) || n < 1) throw new Error('A big school needs at least 1 student: a whole number');
+      const world = lastView.tables.Reasoning.rows[0].ReasoningId;
+      const res = await fetch('/api/sdlaf/edit', { method: 'POST', headers: { 'content-type': 'application/json', ...(engine() ? { 'X-ERB-Backend': engine() } : {}) }, body: JSON.stringify({ edits: [{ op: 'patch', table: 'Reasoning', key: world, values: { BigSchoolAtLeast: n } }] }) });
+      const body = await res.json();
+      if (!res.ok) throw new Error(body.error || `/api/sdlaf/edit answered ${res.status}`);
+      await refresh();
+      if (window.parent !== window) window.parent.postMessage({ type: 'erb-changed' }, location.origin);
+    } catch (err) { console.error(err); say(err.message); e.target.value = lastView.tables.Reasoning.rows[0].BigSchoolAtLeast; }
+  });
   const guard = () => refresh().catch((e) => { console.error(e); say(e.message); });
   $('play').addEventListener('click', () => { playing = !playing; $('play').textContent = playing ? 'Pause' : 'Play'; $('play').setAttribute('aria-pressed', String(playing)); });
   // The day runs at 4x; FF makes it 10x until it is pressed again. The choice is kept in this browser.

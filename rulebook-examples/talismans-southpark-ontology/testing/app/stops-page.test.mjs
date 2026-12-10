@@ -287,9 +287,17 @@ test('the graph beside a stop: from blank, an arrow drawn from a ring states a l
     await clickEdge();
     await page.until(menu(`!!m.querySelector('[data-link-remove]') && !!m.querySelector('[data-link-cancel]') && !!m.querySelector('[data-link-to]')`), 'the link\'s menu: a bin, an x and someone else to point at');
     assert.ok(await page.run(menu(`m.querySelector('[data-link-remove]').getAttribute('aria-label') && m.querySelector('[data-link-cancel]').getAttribute('aria-label')`)), 'the bin and the x say what they do');
+    // A name typed there that nobody has is a new thing, made and linked to: not a string, a thing like any other (it has a card and a node).
+    await page.run(menu(`(() => { const sel = m.querySelector('[data-link-to]'); sel.value = 'North Park High'; sel.dispatchEvent(new Event('change', { bubbles: true })); return true; })()`));
+    await page.until(town(`!!d.querySelector('#graph .edge[data-s="Marvin"][data-o="NorthParkHigh"]')`), 'the link points at the new thing');
+    const made = (await app.api('GET', '/api/sdlaf')).tables.Individuals.rows.find((r) => r.IndividualId === 'NorthParkHigh');
+    assert.equal(made?.Label, 'North Park High', 'North Park High is an individual of the town');
+    await clickEdge();
+    await page.until(menu(`!!m.querySelector('[data-link-to]')`), 'the menu again');
     await page.run(menu(`(() => { const sel = m.querySelector('[data-link-to]'); sel.value = 'Stan'; sel.dispatchEvent(new Event('change', { bubbles: true })); return true; })()`));
     await page.until(town(`!!d.querySelector('#graph .edge[data-s="Marvin"][data-o="Stan"]')`), 'the link now points at Stan');
     assert.deepEqual(await stated(), ['Marvin isParentOf Stan']);
+    await app.api('POST', '/api/sdlaf/edit', { edits: [{ op: 'remove', table: 'Individuals', key: 'NorthParkHigh' }] });   // the new thing was only to see it made
     await clickEdge();
     await page.until(menu(`[...m.querySelectorAll('[data-link-as]')].some((b) => b.textContent === 'is friend of')`), 'the other kinds of link it can become');
     await page.run(menu(`[...m.querySelectorAll('[data-link-as]')].find((b) => b.textContent === 'is friend of').click() || true`));

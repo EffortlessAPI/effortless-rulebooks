@@ -223,6 +223,14 @@ test('children at school are dragged from one school to another: the town change
     await page.until(`street.plan().unknown.length === 1`, 'the street looks again');
     const after2 = await attends();
     assert.ok(after2.includes(`Marvin>${SPE}`) && !after2.includes(`Marvin>${NORTH}`), `Marvin moved to the building: ${after2}`);
+    // Dropped on the place they already attend (a building, so it is no school of theirs yet): nothing to change, and no complaint.
+    await new Promise((r) => setTimeout(r, 900));
+    const [k2x, k2y] = await centre('.person[data-person="Kyle"] .ring');
+    const [bx3, by3] = await centre(`.building[data-building="${SPE}"] > rect`);
+    await page.drag(k2x, k2y, bx3, by3);
+    await new Promise((r) => setTimeout(r, 800));
+    assert.equal(await page.run(`document.getElementById('message').textContent`), '', 'no error');
+    assert.deepEqual(await attends(), after2, 'and nothing changed');
   } finally { await page.close(); app.stop(); }
 });
 
@@ -314,4 +322,31 @@ test('a spouse dragged out of the house has a house of their own and the childre
     await page.drag(mx, my, sky[0], sky[1]);
     assert.deepEqual(await page.run(`street.apart()`), [], 'Marvin has no spouse to live apart from');
   } finally { await page.close(); app.stop(); }
+});
+
+test('the header of the street sets what a big school is; an avatar has the town\'s pencil and opens the same card on the graph beside it', async () => {
+  const app = await startApp({ engine: 'typescript', port: 43273 });
+  const street = await openPage('http://127.0.0.1:43273/v2/?stop=southpark');
+  const inStreet = (expression) => `(() => { const w = document.getElementById('stop-editor').contentWindow, d = w && w.document; return d && d.readyState === 'complete' && w.street && w.street.plan() ? (${expression}) : null; })()`;
+  const inGraph = (expression) => `(() => { const d = document.getElementById('stop-town').contentDocument; return d && d.readyState === 'complete' ? (${expression}) : null; })()`;
+  try {
+    await street.size(1500, 900);
+    await app.api('POST', '/api/scenarios/all/run', {});
+    await app.api('POST', '/api/rules/domain/switch', { on: true });
+    await street.until(inStreet(`w.street.plan().schools.length === 1`), 'a street with a school');
+    // What it takes to be a big school: a setting in the page's header, the town's own.
+    assert.equal(await street.run(inStreet(`d.getElementById('big-at-least').value`)), '3', 'it shows what the town says');
+    assert.equal(await street.run(inStreet(`w.street.plan().schools[0].big`)), false, 'one student is not a big school');
+    await street.run(inStreet(`(() => { const box = d.getElementById('big-at-least'); box.value = '1'; box.dispatchEvent(new Event('change', { bubbles: true })); return true; })()`));
+    await street.until(inStreet(`w.street.plan().schools[0].big === true`), 'with a minimum of one it is');
+    assert.equal((await app.api('GET', '/api/sdlaf')).tables.Reasoning.rows[0].BigSchoolAtLeast, 1, 'the town says so too');
+    await street.run(inStreet(`(() => { const box = d.getElementById('big-at-least'); box.value = '0'; box.dispatchEvent(new Event('change', { bubbles: true })); return true; })()`));
+    await street.until(inStreet(`d.getElementById('message').textContent.includes('at least 1')`), 'a minimum of nothing is refused, in words');
+    assert.equal(await street.run(inStreet(`d.getElementById('big-at-least').value`)), '1', 'and the box goes back to what the town says');
+    // The pencil on an avatar: pointed at, that person\'s card opens beside them on the graph.
+    await street.until(inGraph(`!!d.querySelector('#graph [data-node="Kyle"]')`), 'the graph');
+    assert.equal(await street.run(inGraph(`!!d.getElementById('person-pop')?.open`)), false);
+    await street.run(inStreet(`d.querySelector('.person[data-person="Kyle"] .pencil').dispatchEvent(new PointerEvent('pointerenter', { bubbles: false }))`));
+    await street.until(inGraph(`d.getElementById('person-pop')?.open && d.querySelector('#person-pop input.name')?.value === 'Kyle'`), 'Kyle\'s card, on the graph');
+  } finally { await street.close(); app.stop(); }
 });

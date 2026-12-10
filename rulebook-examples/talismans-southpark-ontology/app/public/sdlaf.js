@@ -795,7 +795,7 @@
       : `<input type="hidden" name="pattern" value="${esc(links[0].FactPatternId)}"><span class="wording">${esc(links[0].Wording)}</span>`;
     return `<section class="rel">${sectionHead(name)}<ul class="linkrows">${rows || none()}</ul>
       <form class="adder" data-add-link><select name="subject" aria-label="${esc(T('add-fact-who'))}">${whoOptions()}</select>${pick}
-      <select name="object" aria-label="${esc(T('add-fact-whom'))}">${whoOptions()}</select><button type="submit" class="small">${esc(T('add-fact-button'))}</button></form></section>`;
+      <input type="text" name="object" list="names" autocomplete="off" placeholder="${esc(T('add-fact-placeholder'))}" aria-label="${esc(T('add-fact-whom'))}"><button type="submit" class="small">${esc(T('add-fact-button'))}</button></form></section>`;
   }
   // Candidate rows (every ordered pair of another table's rows): the ones a rule concludes from, then the rest in the model's own words.
   function pairsSection(p) {
@@ -1016,7 +1016,7 @@
         return;
       } else if (e.target.dataset.addLink !== undefined) {
         const form = e.target.elements, pattern = V.patterns.find((p) => p.FactPatternId === form.pattern.value);
-        if (form.object) stateLink(pattern, form.subject.value, form.object.value, edits);
+        if (form.object) { if (form.object.value.trim()) stateLink(pattern, form.subject.value, named(form.object.value.trim(), edits), edits); }
         else if (form.value.value.trim()) stating(pattern, form.subject.value, form.value.value.trim(), edits);
       }
       if (edits.length) edit(edits);
@@ -1142,8 +1142,8 @@
     // Beside a stop it is a small menu: an x to leave it, a bin to take the link away, and for a link already
     // there, the others it could point at.
     menu.classList.toggle('compact', GRAPH);
-    const others = !GRAPH || !fact ? '' : `<label class="menu-retarget"><span>${esc(T('link-retarget', { start: `${nameOf(s)} ${fact.p.Wording}` }))}</span><select data-link-to><option value=""></option>` +
-      things().rows.filter((r) => ![s, o].includes(String(r[things().key]))).map((r) => `<option value="${esc(r[things().key])}">${esc(r.Label)}</option>`).join('') + '</select></label>';
+    const others = !GRAPH || !fact ? '' : `<label class="menu-retarget"><span>${esc(T('link-retarget', { start: `${nameOf(s)} ${fact.p.Wording}` }))}</span><input type="text" data-link-to list="link-names" autocomplete="off" placeholder="${esc(T('add-fact-placeholder'))}">` +
+      `<datalist id="link-names">${things().rows.filter((r) => ![s, o].includes(String(r[things().key]))).map((r) => `<option value="${esc(r.Label)}">`).join('')}</datalist></label>`;
     const icon = (d) => `<svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path d="${d}"/></svg>`;
     if (GRAPH) menu.innerHTML = `<p class="menu-title"><span>${esc(fact ? `${nameOf(s)} ${fact.p.Wording} ${nameOf(o)}` : T('link-menu-title', { s: nameOf(s), o: nameOf(o) }))}</span>` +
       (fact ? `<button type="button" class="icon danger" data-link-remove="1" title="${esc(T('link-remove'))}" aria-label="${esc(T('link-remove'))}">${icon('M3 4.5h10M6.5 4.5V3h3v1.5M4.5 4.5l.6 8.5h5.8l.6-8.5M6.8 7v4M9.2 7v4')}</button>` : '') +
@@ -1163,11 +1163,12 @@
     menu.hidden = false;
     // The same link pointed at somebody else: the one there is taken away and the new one stated, in one edit.
     menu.onchange = (ev) => {
-      const to = ev.target.closest('[data-link-to]')?.value;
-      if (!to || !fact) return null;
+      // Typed: a name that is somebody's is them; a name nobody has is a new thing, made here and then linked to, like any other.
+      const typed = ev.target.closest('[data-link-to]')?.value.trim();
+      if (!typed || !fact) return null;
       menu.hidden = true;
       const edits = [isBlank(fact.p.FlagField) ? { op: 'remove', table: fact.p.TableName, key: fact.key } : { op: 'patch', table: fact.p.TableName, key: fact.key, values: { [fact.p.FlagField]: false } }];
-      try { stateLink(fact.p, s, to, edits); } catch (err) { return say(err.message, true); }
+      try { stateLink(fact.p, s, named(typed, edits), edits); } catch (err) { return say(err.message, true); }
       return edit(edits);
     };
     menu.onclick = (ev) => {
@@ -1246,6 +1247,11 @@
     pop.style.left = `${Math.max(8, a.right + 10 + w <= innerWidth ? a.right + 10 : Math.min(innerWidth - w - 8, a.left - 10 - w))}px`;
     pop.style.top = `${Math.max(8, Math.min(innerHeight - h - 8, a.top - 20))}px`;
   }
+  // Asked by another page of the stop (the street's pencil on an avatar): that individual's card opens beside them on the graph.
+  window.addEventListener('message', (e) => {
+    if (!GRAPH || e.origin !== location.origin || e.data?.type !== 'erb-card' || !person(e.data.id)) return;
+    popPerson(e.data.id, svg.querySelector(`[data-node="${CSS.escape(e.data.id)}"]`)?.getBoundingClientRect() ?? null);
+  });
   // It goes with its Close, with Escape, or with a click anywhere outside it.
   document.addEventListener('pointerdown', (e) => {
     const pop = document.getElementById('person-pop');

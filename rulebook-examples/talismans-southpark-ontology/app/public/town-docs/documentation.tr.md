@@ -14,7 +14,7 @@ _Jessica Talisman's South Park ontology as an ordinary rulebook: Schema, Data, L
 | **Reasoning** | The one world the rules reason over, and the switch of each rule: her five, and the two this rebuild added (Subproperty and Transitive). Every table links here, so each rule's switch is one lookup away from the field it gates, and every count of the world rolls up to this row. | — |
 | Name | “label” alanı ile aynı değeri taşır. | _The world's name._ |
 | Label | Tanımlı bir öznitelik. | _The name the page shows._ |
-| Big School More Than | Tanımlı bir öznitelik. | _A setting of the town: a school with more than this many students is a big school._ |
+| Big School At Least | Tanımlı bir öznitelik. | _A setting of the town: a school with at least this many students is a big school._ |
 | Inverse is on | Doğru olma koşulu: boş metin. | _Her Inverse rule: a parenthood stated from one end is also true from the other._ |
 | Symmetric is on | Doğru olma koşulu: boş metin. | _Her Symmetric rule: a marriage or a friendship is true for both people._ |
 | Chain is on | Doğru olma koşulu: boş metin. | _Her Property chain rule: a parent of a parent is a grandparent._ |
@@ -40,13 +40,14 @@ _Jessica Talisman's South Park ontology as an ordinary rulebook: Schema, Data, L
 | Count of Parent of Conclusions | “reasoning” kaydıyla ilişkili, “parent of is concluded” olarak işaretli olan “parenthoods” kayıtlarının sayısı. | _isParentOf facts the Inverse rule concludes._ |
 | Count of Mirrored Marriages | “reasoning” kaydıyla ilişkili, “mirror is concluded” olarak işaretli olan “marriages” kayıtlarının sayısı. | _isSpouseOf facts the Symmetric rule concludes._ |
 | Count of Mirrored Friendships | “reasoning” kaydıyla ilişkili, “mirror is concluded” olarak işaretli olan “friendships” kayıtlarının sayısı. | _isFriendOf facts the Symmetric rule concludes._ |
+| Count of Mirrored Other Facts | “reasoning” kaydıyla ilişkili, “mirror is concluded” olarak işaretli olan “other facts” kayıtlarının sayısı. | _Facts about her other properties that the Symmetric rule concludes._ |
 | Count of Grandparent Conclusions | “reasoning” kaydıyla ilişkili, “concluded” olan “grandparenthoods” kayıtlarının sayısı. | _isGrandparentOf facts the Property chain rule concludes, each pair once._ |
 | Count of Person Conclusions | “reasoning” kaydıyla ilişkili, “person concluded” olan “individuals” kayıtlarının sayısı. | _Individuals concluded (not asserted) to be a Person: by the Subclass rule, from being a Student._ |
 | Count of Student Conclusions | “reasoning” kaydıyla ilişkili, “student concluded” olan “individuals” kayıtlarının sayısı. | _Individuals concluded (not asserted) to be a Student: by the Domain and range rule._ |
 | Count of School Conclusions | “reasoning” kaydıyla ilişkili, “school concluded” olan “individuals” kayıtlarının sayısı. | _Individuals concluded (not asserted) to be a School._ |
 | Count of Ancestors From Parenthoods | “reasoning” kaydıyla ilişkili, “concluded from parenthood” olan “ancestries” kayıtlarının sayısı. | _Ancestors the Subproperty rule concludes: a parent, whom nobody stated to be an ancestor._ |
 | Count of Ancestors Through Others | “reasoning” kaydıyla ilişkili, “concluded through others” olan “ancestries” kayıtlarının sayısı. | _Ancestors the Transitive rule concludes: an ancestor of an ancestor._ |
-| Count of Conclusions | Hesaplanan değer: “count of child of conclusions” alanı artı “count of parent of conclusions” alanı artı “count of mirrored marriages” alanı artı “count of mirrored friendships” alanı artı “count of grandparent conclusions” alanı artı “count of ancestors from parenthoods” alanı artı “count of ancestors through others” alanı artı “count of person conclusions” alanı artı “count of student conclusions” alanı artı “count of school conclusions” alanı. | _Every fact the rules conclude that nobody stated._ |
+| Count of Conclusions | Hesaplanan değer: “count of child of conclusions” alanı artı “count of parent of conclusions” alanı artı “count of mirrored marriages” alanı artı “count of mirrored friendships” alanı artı “count of grandparent conclusions” alanı artı “count of ancestors from parenthoods” alanı artı “count of ancestors through others” alanı artı “count of person conclusions” alanı artı “count of student conclusions” alanı artı “count of school conclusions” alanı artı “count of mirrored other facts” alanı. | _Every fact the rules conclude that nobody stated._ |
 | Count of Contradictions | “reasoning” kaydıyla ilişkili, “contradiction” olan “parenthoods” kayıtlarının sayısı. | _Parenthoods the Disjoint rule objects to._ |
 | Count of Person Schools | “reasoning” kaydıyla ilişkili, “person and school” olan “individuals” kayıtlarının sayısı. | _Individuals that are both a person and a school._ |
 | Count of Axiom Violations | Hesaplanan değer: “count of self parenthoods” alanı artı “count of reversed parenthoods” alanı artı “count of self marriages” alanı artı “count of self friendships” alanı artı “count of person schools” alanı. | _What the ontology's own axioms forbid and the rows state anyway: self links, parenthoods both ways, a person that is a school. Her explainer refuses a self link without a word; here it is counted._ |
@@ -63,9 +64,9 @@ _Jessica Talisman's South Park ontology as an ordinary rulebook: Schema, Data, L
 <details open>
 <summary>Örnek veri</summary>
 
-| Name ƒ | Label | Big School More Than | Inverse is on | Symmetric is on | Chain is on | Domain Range is on | Disjoint is on | Subproperty is on | Transitive is on | Subclass is on | Count of People ƒ | Count of Schools ƒ | Count of Stated Parent of ƒ | Count of Stated Child of ƒ | Count of Stated Marriages ƒ | Count of Stated Friendships ƒ | Count of Stated Enrollments ƒ | Count of Stated Individual Facts ƒ | Count of Current Grade Levels ƒ | Count of Current Roles ƒ | Count of Other Facts ƒ | Count of Stated Ancestries ƒ | Count of Stated Facts ƒ | Count of Child of Conclusions ƒ | Count of Parent of Conclusions ƒ | Count of Mirrored Marriages ƒ | Count of Mirrored Friendships ƒ | Count of Grandparent Conclusions ƒ | Count of Person Conclusions ƒ | Count of Student Conclusions ƒ | Count of School Conclusions ƒ | Count of Ancestors From Parenthoods ƒ | Count of Ancestors Through Others ƒ | Count of Conclusions ƒ | Count of Contradictions ƒ | Count of Person Schools ƒ | Count of Axiom Violations ƒ | Count of Self Friendships ƒ | Count of Self Marriages ƒ | Count of Reversed Parenthoods ƒ | Count of Self Parenthoods ƒ | Count of Big Schools ƒ | Is Consistent ƒ | Count of Pending Ancestries ƒ | Is Complete ƒ | Summary ƒ |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| South Park | South Park | 3 | false | false | false | false | false | false | false | false | 1 | 0 | 3 | 0 | 1 | 1 | 1 | 2 | 1 | 1 | 0 | 0 | 10 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | true | 0 | true | 10 stated facts, 0 conclusions, 0 contradictions |
+| Name ƒ | Label | Big School At Least | Inverse is on | Symmetric is on | Chain is on | Domain Range is on | Disjoint is on | Subproperty is on | Transitive is on | Subclass is on | Count of People ƒ | Count of Schools ƒ | Count of Stated Parent of ƒ | Count of Stated Child of ƒ | Count of Stated Marriages ƒ | Count of Stated Friendships ƒ | Count of Stated Enrollments ƒ | Count of Stated Individual Facts ƒ | Count of Current Grade Levels ƒ | Count of Current Roles ƒ | Count of Other Facts ƒ | Count of Stated Ancestries ƒ | Count of Stated Facts ƒ | Count of Child of Conclusions ƒ | Count of Parent of Conclusions ƒ | Count of Mirrored Marriages ƒ | Count of Mirrored Friendships ƒ | Count of Mirrored Other Facts ƒ | Count of Grandparent Conclusions ƒ | Count of Person Conclusions ƒ | Count of Student Conclusions ƒ | Count of School Conclusions ƒ | Count of Ancestors From Parenthoods ƒ | Count of Ancestors Through Others ƒ | Count of Conclusions ƒ | Count of Contradictions ƒ | Count of Person Schools ƒ | Count of Axiom Violations ƒ | Count of Self Friendships ƒ | Count of Self Marriages ƒ | Count of Reversed Parenthoods ƒ | Count of Self Parenthoods ƒ | Count of Big Schools ƒ | Is Consistent ƒ | Count of Pending Ancestries ƒ | Is Complete ƒ | Summary ƒ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| South Park | South Park | 3 | false | false | false | true | false | false | false | false | 1 | 1 | 3 | 0 | 1 | 1 | 1 | 2 | 1 | 1 | 0 | 0 | 10 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 1 | 0 | 0 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | true | 0 | true | 10 stated facts, 2 conclusions, 0 contradictions |
 
 _ƒ, hesaplanan bir sütunu gösterir._
 
@@ -150,8 +151,9 @@ _ƒ, hesaplanan bir sütunu gösterir._
 | Stated Friend Count | “individual” kaydıyla ilişkili “friendships” kayıtlarının sayısı. | _Friendships this individual stated._ |
 | Mirrored Friend Count | “individual” kaydıyla ilişkili, “mirror is concluded” olarak işaretli olan “friendships” kayıtlarının sayısı. | _Friendships stated by the other friend that the Symmetric rule mirrors to this one._ |
 | Friend Count | Hesaplanan değer: “stated friend count” alanı artı “mirrored friend count” alanı. | _The is friend of links this individual's card lists: the friendships it stated, and those stated by the other friend that the Symmetric rule concludes for it._ |
-| Big School More Than | “reasoning” alanı üzerinden bağlı kayıttan alınır. | _The town's setting BigSchoolMoreThan, from the one Reasoning row._ |
-| Is Big School | Doğru olma koşulu: “school” bayrağı etkin ve “student count” alanı “big school more than” alanı değerinden büyük. | _A big school: a school with more students than the town's setting (each who attends it is a Student, by the domain of attends). Open world: TRUE, or not known._ |
+| Big School At Least | “reasoning” alanı üzerinden bağlı kayıttan alınır. | _The town's setting BigSchoolAtLeast, from the one Reasoning row._ |
+| Is Big School | Doğru olma koşulu: “school” bayrağı etkin ve “student count” alanı en az “big school at least” alanı değerinde. | _A big school: a school with at least as many students as the town's setting (each who attends it is a Student, by the domain of attends). Open world: TRUE, or not known._ |
+| Is Empty Building | Doğru olma koşulu: “school” bayrağı etkin ve “student count” alanı 0 değerine eşit. | _An empty building: a school nobody attends. Defined by the town from what is stated, so it follows the students, and never stated._ |
 | Big School Enrollment Count | “individual” kaydıyla ilişkili, “school is big” olarak işaretli olan “enrollments” kayıtlarının sayısı. | _How many big schools this individual attends._ |
 | Attends Big School | Doğru olma koşulu: “big school enrollment count” alanı 0 değerinden büyük. | _Attends at least one big school._ |
 | Is Person and School | Doğru olma koşulu: (“person” bayrağı etkin veya “student” bayrağı etkin) ve “school” bayrağı etkin. | _A contradiction: nothing is both a person and a school (the classes are disjoint, and a Student is a kind of Person, so a student that is a school counts too)._ |
@@ -159,11 +161,11 @@ _ƒ, hesaplanan bir sütunu gösterir._
 <details open>
 <summary>Örnek veri</summary>
 
-| Name ƒ | Label | Sort Order | Portrait Image ƒ | Portrait Name ƒ | Portrait Page ƒ | Symmetric is on ƒ | Domain Range is on ƒ | Subclass is on ƒ | Is Asserted Person | Is Asserted School | Is Asserted Student | Age | Has Age ƒ | Stated Fact Count ƒ | Count of Grade Level Records ƒ | Latest Grade Level Seq ƒ | Latest Grade Level Record ƒ | Has Grade Level ƒ | Current Grade Level Record ƒ | Grade Level ƒ | Count of Role Records ƒ | Latest Role Seq ƒ | Latest Role Record ƒ | Has Role ƒ | Current Role Record ƒ | Role ƒ | School Count ƒ | Student Count ƒ | Has Student Evidence ƒ | Is Student by Domain ƒ | Is Student ƒ | Is Student Concluded ƒ | Is Person by Subclass ƒ | Is Person ƒ | Is Person Concluded ƒ | Is School by Range ƒ | Is School ƒ | Is School Concluded ƒ | Classes ƒ | Child Count ƒ | Parent Count ƒ | Grandchild Count ƒ | Grandparent Count ƒ | Descendant Count ƒ | Ancestor Count ƒ | Stated Spouse Count ƒ | Mirrored Spouse Count ƒ | Spouse Count ƒ | Stated Friend Count ƒ | Mirrored Friend Count ƒ | Friend Count ƒ | Big School More Than ƒ | Is Big School ƒ | Big School Enrollment Count ƒ | Attends Big School ƒ | Is Person and School ƒ |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Marvin | Marvin | 1 | https://static.wikia.nocookie.net/southpark/images/d/db/Marsh-family-grandpa-marsh-w-purple-blanket.png/revision/latest | Marvin Marsh | https://southpark.fandom.com/wiki/Marvin_Marsh | false | false | false | false | false | false | — | false | 0 | 0 | 0 | — | — | — | — | 0 | 0 | — | — | — | — | 0 | 0 | false | false | — | — | false | — | — | false | — | — | — | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 3 | — | 0 | — | — |
-| Randy | Randy | 2 | https://static.wikia.nocookie.net/southparkfanon/images/d/d6/Randy_Marsh.png/revision/latest | Randy Marsh | https://southpark.fandom.com/wiki/Randy_Marsh | false | false | false | false | false | false | — | false | 0 | 0 | 0 | — | — | — | — | 0 | 0 | — | — | — | — | 0 | 0 | false | false | — | — | false | — | — | false | — | — | — | 2 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 1 | 0 | 0 | 0 | 3 | — | 0 | — | — |
-| Stan | Stan | 3 | https://static.wikia.nocookie.net/southpark/images/c/c6/Stan-marsh-0.png/revision/latest | Stan Marsh | https://southpark.fandom.com/wiki/Stan_Marsh | false | false | false | true | false | false | 10 | true | 2 | 1 | 8 | Stan\|hasGradeLevel\|8 | true | Stan\|hasGradeLevel\|8 | 4 | 1 | 9 | Stan\|hasRole\|9 | true | Stan\|hasRole\|9 | Student | 1 | 0 | true | false | — | — | false | true | — | false | — | — | Person | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 1 | 3 | — | 0 | — | — |
+| Name ƒ | Label | Sort Order | Portrait Image ƒ | Portrait Name ƒ | Portrait Page ƒ | Symmetric is on ƒ | Domain Range is on ƒ | Subclass is on ƒ | Is Asserted Person | Is Asserted School | Is Asserted Student | Age | Has Age ƒ | Stated Fact Count ƒ | Count of Grade Level Records ƒ | Latest Grade Level Seq ƒ | Latest Grade Level Record ƒ | Has Grade Level ƒ | Current Grade Level Record ƒ | Grade Level ƒ | Count of Role Records ƒ | Latest Role Seq ƒ | Latest Role Record ƒ | Has Role ƒ | Current Role Record ƒ | Role ƒ | School Count ƒ | Student Count ƒ | Has Student Evidence ƒ | Is Student by Domain ƒ | Is Student ƒ | Is Student Concluded ƒ | Is Person by Subclass ƒ | Is Person ƒ | Is Person Concluded ƒ | Is School by Range ƒ | Is School ƒ | Is School Concluded ƒ | Classes ƒ | Child Count ƒ | Parent Count ƒ | Grandchild Count ƒ | Grandparent Count ƒ | Descendant Count ƒ | Ancestor Count ƒ | Stated Spouse Count ƒ | Mirrored Spouse Count ƒ | Spouse Count ƒ | Stated Friend Count ƒ | Mirrored Friend Count ƒ | Friend Count ƒ | Big School At Least ƒ | Is Big School ƒ | Is Empty Building ƒ | Big School Enrollment Count ƒ | Attends Big School ƒ | Is Person and School ƒ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Marvin | Marvin | 1 | https://static.wikia.nocookie.net/southpark/images/d/db/Marsh-family-grandpa-marsh-w-purple-blanket.png/revision/latest | Marvin Marsh | https://southpark.fandom.com/wiki/Marvin_Marsh | false | true | false | false | false | false | — | false | 0 | 0 | 0 | — | — | — | — | 0 | 0 | — | — | — | — | 0 | 0 | false | false | — | — | false | — | — | false | — | — | — | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 3 | — | — | 0 | — | — |
+| Randy | Randy | 2 | https://static.wikia.nocookie.net/southparkfanon/images/d/d6/Randy_Marsh.png/revision/latest | Randy Marsh | https://southpark.fandom.com/wiki/Randy_Marsh | false | true | false | false | false | false | — | false | 0 | 0 | 0 | — | — | — | — | 0 | 0 | — | — | — | — | 0 | 0 | false | false | — | — | false | — | — | false | — | — | — | 2 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 1 | 0 | 0 | 0 | 3 | — | — | 0 | — | — |
+| Stan | Stan | 3 | https://static.wikia.nocookie.net/southpark/images/c/c6/Stan-marsh-0.png/revision/latest | Stan Marsh | https://southpark.fandom.com/wiki/Stan_Marsh | false | true | false | true | false | false | 10 | true | 2 | 1 | 8 | Stan\|hasGradeLevel\|8 | true | Stan\|hasGradeLevel\|8 | 4 | 1 | 9 | Stan\|hasRole\|9 | true | Stan\|hasRole\|9 | Student | 1 | 0 | true | true | true | true | false | true | — | false | — | — | Person, Student | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 1 | 3 | — | — | 0 | — | — |
 
 _ƒ, hesaplanan bir sütunu gösterir._
 
@@ -464,6 +466,14 @@ _ƒ, hesaplanan bir sütunu gösterir._
 | Property | Tanımlı bir öznitelik. | _The property's key in her ontology._ |
 | Object Text | Tanımlı bir öznitelik. | _The object's key, or the value._ |
 | Stated Seq | Tanımlı bir öznitelik. | _When it was stated._ |
+| Symmetric is on | “reasoning” alanı üzerinden bağlı kayıt “on” ise doğru. | _The Symmetric rule's switch._ |
+| Property is Symmetric | “property” alanı üzerinden bağlı kayıt “symmetric” ise doğru. | _Whether the fact's property is symmetric._ |
+| Property is Individual | “property” alanı üzerinden bağlı kayıt “individual” ise doğru. | _Whether the fact's property takes individuals as its values (a link) and not a text or a number._ |
+| Pair Key | Hesaplanan değer: “property” alanı, ardından “|”, ardından “subject” alanı, ardından “|”, ardından “object text” alanı. | _The fact as one text: its property, its subject and its object._ |
+| Reverse Key | Hesaplanan değer: “property” alanı, ardından “|”, ardından “object text” alanı, ardından “|”, ardından “subject” alanı. | _The same fact read from the other end._ |
+| Reverse Stated Count | “other fact” kaydıyla ilişkili “other facts” kayıtlarının sayısı. | _Facts stating the same link from the other end._ |
+| Reverse is Stated | Doğru olma koşulu: “reverse stated count” alanı 0 değerinden büyük. | _The other end states it too._ |
+| Mirror is Concluded | Doğru olma koşulu: “symmetric is on” bayrağı etkin, “property is symmetric” bayrağı etkin, “property is individual” bayrağı etkin ve “reverse is stated” bayrağı etkin değil. | _The mirrored fact is a conclusion: the property is a symmetric link, the Symmetric rule is on and the other end did not state it._ |
 
 | Terim | Açıklama | Açıklayıcı Not |
 |------|-------------|-------------------|
@@ -476,6 +486,7 @@ _ƒ, hesaplanan bir sütunu gösterir._
 | Domain Class | Tanımlı bir öznitelik. | _The class of what the property is about, if her ontology says one._ |
 | Range Class | Tanımlı bir öznitelik. | _The class of the individual an object property points at, if her ontology says one._ |
 | Has One Current Value | Doğru olma koşulu: boş metin. | _Her ontology keeps one current value of the property per individual._ |
+| Is Symmetric | Doğru olma koşulu: boş metin. | _Whether the property is symmetric in her ontology: with the Symmetric rule on, a fact stated one way is concluded the other (OtherFacts MirrorIsConcluded)._ |
 | Sort Order | Tanımlı bir öznitelik. | _Position among her properties._ |
 | Value is Individual | Doğru olma koşulu: “property kind” alanı “object” değerine eşit. | _Its values are individuals of the town (an object property), not values such as a colour._ |
 | Count of Stated Facts | “other property” kaydıyla ilişkili “other facts” kayıtlarının sayısı. | _Stated facts that use the property._ |
@@ -587,7 +598,7 @@ _ƒ, hesaplanan bir sütunu gösterir._
 | On Inverse | Doğru olma koşulu: boş metin. | _rulebook-to-ontology column OnInverse._ |
 | Has Value | Tanımlı bir öznitelik. | _rulebook-to-ontology column HasValue._ |
 | Some Values From | Tanımlı bir öznitelik. | _rulebook-to-ontology column SomeValuesFrom._ |
-| More Than From | Tanımlı bir öznitelik. | _rulebook-to-ontology column MoreThanFrom: more than the number in this stored field of a one-row settings table (written in OWL as at least that number + 1)._ |
+| Min Count From | Tanımlı bir öznitelik. | _rulebook-to-ontology column MinCountFrom: at least the number in this stored field of a one-row settings table (written in OWL as at least that number)._ |
 | On Class | Tanımlı bir öznitelik. | _rulebook-to-ontology column OnClass._ |
 | Disjoint Classes | Tanımlı bir öznitelik. | _rulebook-to-ontology column DisjointClasses: classes this field's class shares no member with._ |
 | Include | Doğru olma koşulu: boş metin. | _Whether the field is conceptual: part of the town as an ontology, and so in the OWL and every export. A field with no row here, or whose row does not say TRUE, is administrative (a label for the page, a count for a card, the scaffolding of a rule) and is left out._ |
@@ -595,7 +606,7 @@ _ƒ, hesaplanan bir sütunu gösterir._
 <details open>
 <summary>Örnek veri</summary>
 
-| ERB Table | Field Name | Ontology Role | Ontology Label | Type of | Value Field | Sub Class of | Intersection of | On Property | On Inverse | Has Value | Some Values From | More Than From | On Class | Disjoint Classes | Include |
+| ERB Table | Field Name | Ontology Role | Ontology Label | Type of | Value Field | Sub Class of | Intersection of | On Property | On Inverse | Has Value | Some Values From | Min Count From | On Class | Disjoint Classes | Include |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | Individuals | Label | label | — | — | — | — | — | — | — | — | — | — | — | — | true |
 | Individuals | IsAssertedPerson | type | — | Person | — | — | — | — | — | — | — | — | — | School | true |
@@ -691,7 +702,7 @@ bir mantıksal değere dayanır (aşağıdaki Tanımsal Kurallar bölümünde DR
 
 ### Yapısal Kısıtlar (şemadan)
 
-- “reasoning” kaydı, “label” alanı ve “big school more than” alanı dolu olmak, ayrıca “on” olup olmadığı bilgisini, “on” olup olmadığı bilgisini, “on” olup olmadığı bilgisini, “on” olup olmadığı bilgisini, “on” olup olmadığı bilgisini, “on” olup olmadığı bilgisini, “on” olup olmadığı bilgisini ve “on” olup olmadığı bilgisini kaydetmek **zorundadır**.
+- “reasoning” kaydı, “label” alanı ve “big school at least” alanı dolu olmak, ayrıca “on” olup olmadığı bilgisini, “on” olup olmadığı bilgisini, “on” olup olmadığı bilgisini, “on” olup olmadığı bilgisini, “on” olup olmadığı bilgisini, “on” olup olmadığı bilgisini, “on” olup olmadığı bilgisini ve “on” olup olmadığı bilgisini kaydetmek **zorundadır**.
 - “portrait” kaydı, “display name” alanı, “page” alanı, “image” alanı ve “sort order” alanı dolu olmak **zorundadır**.
 - “individual” kaydı, tam olarak bir “reasoning” kaydına referans vermek **zorundadır**.
 - “individual” kaydı, “label” alanı ve “sort order” alanı dolu olmak, ayrıca “asserted person” olup olmadığı bilgisini, “asserted school” olup olmadığı bilgisini ve “asserted student” olup olmadığı bilgisini kaydetmek **zorundadır**.
@@ -765,188 +776,198 @@ bir işarettir, kusur değildir._
 | **DR-16 Count of Parent of Conclusions** | “reasoning” kaydının “count of parent of conclusions” alanı, “reasoning” kaydıyla ilişkili, “parent of is concluded” olarak işaretli olan “parenthoods” kayıtlarının sayısı olarak belirlenir. |
 | **DR-17 Count of Mirrored Marriages** | “reasoning” kaydının “count of mirrored marriages” alanı, “reasoning” kaydıyla ilişkili, “mirror is concluded” olarak işaretli olan “marriages” kayıtlarının sayısı olarak belirlenir. |
 | **DR-18 Count of Mirrored Friendships** | “reasoning” kaydının “count of mirrored friendships” alanı, “reasoning” kaydıyla ilişkili, “mirror is concluded” olarak işaretli olan “friendships” kayıtlarının sayısı olarak belirlenir. |
-| **DR-19 Count of Grandparent Conclusions** | “reasoning” kaydının “count of grandparent conclusions” alanı, “reasoning” kaydıyla ilişkili, “concluded” olan “grandparenthoods” kayıtlarının sayısı olarak belirlenir. |
-| **DR-20 Count of Person Conclusions** | “reasoning” kaydının “count of person conclusions” alanı, “reasoning” kaydıyla ilişkili, “person concluded” olan “individuals” kayıtlarının sayısı olarak belirlenir. |
-| **DR-21 Count of Student Conclusions** | “reasoning” kaydının “count of student conclusions” alanı, “reasoning” kaydıyla ilişkili, “student concluded” olan “individuals” kayıtlarının sayısı olarak belirlenir. |
-| **DR-22 Count of School Conclusions** | “reasoning” kaydının “count of school conclusions” alanı, “reasoning” kaydıyla ilişkili, “school concluded” olan “individuals” kayıtlarının sayısı olarak belirlenir. |
-| **DR-23 Count of Ancestors From Parenthoods** | “reasoning” kaydının “count of ancestors from parenthoods” alanı, “reasoning” kaydıyla ilişkili, “concluded from parenthood” olan “ancestries” kayıtlarının sayısı olarak belirlenir. |
-| **DR-24 Count of Ancestors Through Others** | “reasoning” kaydının “count of ancestors through others” alanı, “reasoning” kaydıyla ilişkili, “concluded through others” olan “ancestries” kayıtlarının sayısı olarak belirlenir. |
-| **DR-25 Count of Conclusions** | “reasoning” kaydının “count of conclusions” alanı, “count of child of conclusions” alanı artı “count of parent of conclusions” alanı artı “count of mirrored marriages” alanı artı “count of mirrored friendships” alanı artı “count of grandparent conclusions” alanı artı “count of ancestors from parenthoods” alanı artı “count of ancestors through others” alanı artı “count of person conclusions” alanı artı “count of student conclusions” alanı artı “count of school conclusions” alanı olarak hesaplanır. |
-| **DR-26 Count of Contradictions** | “reasoning” kaydının “count of contradictions” alanı, “reasoning” kaydıyla ilişkili, “contradiction” olan “parenthoods” kayıtlarının sayısı olarak belirlenir. |
-| **DR-27 Count of Person Schools** | “reasoning” kaydının “count of person schools” alanı, “reasoning” kaydıyla ilişkili, “person and school” olan “individuals” kayıtlarının sayısı olarak belirlenir. |
-| **DR-28 Count of Axiom Violations** | “reasoning” kaydının “count of axiom violations” alanı, “count of self parenthoods” alanı artı “count of reversed parenthoods” alanı artı “count of self marriages” alanı artı “count of self friendships” alanı artı “count of person schools” alanı olarak hesaplanır. |
-| **DR-29 Count of Self Friendships** | “reasoning” kaydının “count of self friendships” alanı, “reasoning” kaydıyla ilişkili, “self link” olan “friendships” kayıtlarının sayısı olarak belirlenir. |
-| **DR-30 Count of Self Marriages** | “reasoning” kaydının “count of self marriages” alanı, “reasoning” kaydıyla ilişkili, “self link” olan “marriages” kayıtlarının sayısı olarak belirlenir. |
-| **DR-31 Count of Reversed Parenthoods** | “reasoning” kaydının “count of reversed parenthoods” alanı, “reasoning” kaydıyla ilişkili, “reversed” olan “parenthoods” kayıtlarının sayısı olarak belirlenir. |
-| **DR-32 Count of Self Parenthoods** | “reasoning” kaydının “count of self parenthoods” alanı, “reasoning” kaydıyla ilişkili, “self link” olan “parenthoods” kayıtlarının sayısı olarak belirlenir. |
-| **DR-33 Count of Big Schools** | “reasoning” kaydının “count of big schools” alanı, “reasoning” kaydıyla ilişkili, “big school” olan “individuals” kayıtlarının sayısı olarak belirlenir. |
-| **DR-34 Is Consistent** | “reasoning” kaydı, “count of contradictions” alanı 0 değerine eşit ve “count of axiom violations” alanı 0 değerine eşit ise “consistent” sayılır. |
-| **DR-35 Count of Pending Ancestries** | “reasoning” kaydının “count of pending ancestries” alanı, “reasoning” kaydıyla ilişkili, “pending” olan “ancestries” kayıtlarının sayısı olarak belirlenir. |
-| **DR-36 Is Complete** | “reasoning” kaydı, “count of pending ancestries” alanı 0 değerine eşit ise “complete” sayılır. |
-| **DR-37 Summary** | “reasoning” kaydının “summary” alanı, “count of stated facts” alanı, ardından “ stated facts, ”, ardından “count of conclusions” alanı, ardından “ conclusions, ”, ardından “count of contradictions” alanı, ardından “ contradictions” olarak hesaplanır. |
-| **DR-38 Name** | “portrait” kaydının “name” alanı, “display name” alanı ile aynı değeri taşır. |
-| **DR-39 Name** | “individual” kaydının “name” alanı, “label” alanı ile aynı değeri taşır. |
-| **DR-40 Portrait Image** | “individual” kaydının “portrait image” alanı, “portrait” alanı üzerinden bağlı kayıttan alınır. |
-| **DR-41 Portrait Name** | “individual” kaydının “portrait name” alanı, “portrait” alanı üzerinden bağlı kaydın “display name” alanından alınır. |
-| **DR-42 Portrait Page** | “individual” kaydının “portrait page” alanı, “portrait” alanı üzerinden bağlı kayıttan alınır. |
-| **DR-43 Symmetric is on** | “individual” kaydının “symmetric is on” alanı, “reasoning” alanı üzerinden bağlı kayıt “on” ise doğrudur. |
-| **DR-44 Domain Range is on** | “individual” kaydının “domain range is on” alanı, “reasoning” alanı üzerinden bağlı kayıt “on” ise doğrudur. |
-| **DR-45 Subclass is on** | “individual” kaydının “subclass is on” alanı, “reasoning” alanı üzerinden bağlı kayıt “on” ise doğrudur. |
-| **DR-46 Has Age** | “individual” kaydı, “age” alanı boş değil ise “age” sahibi sayılır. |
-| **DR-47 Stated Fact Count** | “individual” kaydının “stated fact count” alanı, (“asserted person” bayrağı etkin, “asserted student” bayrağı etkin, “asserted school” bayrağı etkin ve “age” bayrağı etkin) koşullarından sağlananların sayısı olarak hesaplanır. |
-| **DR-48 Count of Grade Level Records** | “individual” kaydının “count of grade level records” alanı, “individual” kaydıyla ilişkili “grade level records” kayıtlarının sayısı olarak belirlenir. |
-| **DR-49 Latest Grade Level Seq** | “individual” kaydının “latest grade level seq” alanı, “individual” kaydıyla ilişkili “grade level records” kayıtları üzerinden hesaplanan en büyük “stated seq” değeri olarak belirlenir. |
-| **DR-50 Latest Grade Level Record** | “individual” kaydının “latest grade level record” alanı, aşağıdaki öncelik sırasına göre belirlenir:<br>1. “count of grade level records” alanı 0 değerinden büyük ise “individual ID”, ardından “|hasGradeLevel|”, ardından “latest grade level seq” alanı;<br>2. diğer tüm durumlarda boş metin. |
-| **DR-51 Has Grade Level** | “individual” kaydının “has grade level” alanı, “latest grade level record” alanı üzerinden bağlı kayıt “on” ise doğrudur. |
-| **DR-52 Current Grade Level Record** | “individual” kaydının “current grade level record” alanı, aşağıdaki öncelik sırasına göre belirlenir:<br>1. “grade level” bayrağı etkin ise “latest grade level record” alanı;<br>2. diğer tüm durumlarda boş metin. |
-| **DR-53 Grade Level** | “individual” kaydının “grade level” alanı, “current grade level record” alanı üzerinden bağlı kayıttan alınır. |
-| **DR-54 Count of Role Records** | “individual” kaydının “count of role records” alanı, “individual” kaydıyla ilişkili “role records” kayıtlarının sayısı olarak belirlenir. |
-| **DR-55 Latest Role Seq** | “individual” kaydının “latest role seq” alanı, “individual” kaydıyla ilişkili “role records” kayıtları üzerinden hesaplanan en büyük “stated seq” değeri olarak belirlenir. |
-| **DR-56 Latest Role Record** | “individual” kaydının “latest role record” alanı, aşağıdaki öncelik sırasına göre belirlenir:<br>1. “count of role records” alanı 0 değerinden büyük ise “individual ID”, ardından “|hasRole|”, ardından “latest role seq” alanı;<br>2. diğer tüm durumlarda boş metin. |
-| **DR-57 Has Role** | “individual” kaydının “has role” alanı, “latest role record” alanı üzerinden bağlı kayıt “on” ise doğrudur. |
-| **DR-58 Current Role Record** | “individual” kaydının “current role record” alanı, aşağıdaki öncelik sırasına göre belirlenir:<br>1. “role” bayrağı etkin ise “latest role record” alanı;<br>2. diğer tüm durumlarda boş metin. |
-| **DR-59 Role** | “individual” kaydının “role” alanı, “current role record” alanı üzerinden bağlı kayıttan alınır. |
-| **DR-60 School Count** | “individual” kaydının “school count” alanı, “individual” kaydıyla ilişkili “enrollments” kayıtlarının sayısı olarak belirlenir. |
-| **DR-61 Student Count** | “individual” kaydının “student count” alanı, “individual” kaydıyla ilişkili “enrollments” kayıtlarının sayısı olarak belirlenir. |
-| **DR-62 Has Student Evidence** | “individual” kaydı, “school count” alanı 0 değerinden büyük, “grade level” bayrağı etkin veya “role” bayrağı etkin ise “student evidence” sahibi sayılır. |
-| **DR-63 Is Student by Domain** | “individual” kaydı, “domain range is on” bayrağı etkin ve “student evidence” bayrağı etkin ise “student by domain” sayılır. |
-| **DR-64 Is Student** | “individual” kaydı, “asserted student” bayrağı etkin veya “student by domain” bayrağı etkin ise “student” sayılır. |
-| **DR-65 Is Student Concluded** | “individual” kaydı, “student by domain” bayrağı etkin ve “asserted student” bayrağı etkin değil ise “student concluded” sayılır. |
-| **DR-66 Is Person by Subclass** | “individual” kaydı, “subclass is on” bayrağı etkin ve “student” bayrağı etkin ise “person by subclass” sayılır. |
-| **DR-67 Is Person** | “individual” kaydı, “asserted person” bayrağı etkin veya “person by subclass” bayrağı etkin ise “person” sayılır. |
-| **DR-68 Is Person Concluded** | “individual” kaydı, “person by subclass” bayrağı etkin ve “asserted person” bayrağı etkin değil ise “person concluded” sayılır. |
-| **DR-69 Is School by Range** | “individual” kaydı, “domain range is on” bayrağı etkin ve “student count” alanı 0 değerinden büyük ise “school by range” sayılır. |
-| **DR-70 Is School** | “individual” kaydı, “asserted school” bayrağı etkin veya “school by range” bayrağı etkin ise “school” sayılır. |
-| **DR-71 Is School Concluded** | “individual” kaydı, “school by range” bayrağı etkin ve “asserted school” bayrağı etkin değil ise “school concluded” sayılır. |
-| **DR-72 Classes** | “individual” kaydının “classes” alanı, aşağıdaki öncelik sırasına göre belirlenir:<br>1. “person” bayrağı etkin ise “student” bayrağı etkin ise “school” bayrağı etkin ise “Person, Student, School”, diğer tüm durumlarda “Person, Student”, diğer tüm durumlarda “school” bayrağı etkin ise “Person, School”, diğer tüm durumlarda “Person”;<br>2. “student” bayrağı etkin ise “school” bayrağı etkin ise “Student, School”, diğer tüm durumlarda “Student”;<br>3. “school” bayrağı etkin ise “School”;<br>4. diğer tüm durumlarda boş metin. |
-| **DR-73 Child Count** | “individual” kaydının “child count” alanı, “individual” kaydıyla ilişkili, “parent of holds” olarak işaretli olan “parenthoods” kayıtlarının sayısı olarak belirlenir. |
-| **DR-74 Parent Count** | “individual” kaydının “parent count” alanı, “individual” kaydıyla ilişkili, “child of holds” olarak işaretli olan “parenthoods” kayıtlarının sayısı olarak belirlenir. |
-| **DR-75 Grandchild Count** | “individual” kaydının “grandchild count” alanı, “individual” kaydıyla ilişkili, “concluded” olan “grandparenthoods” kayıtlarının sayısı olarak belirlenir. |
-| **DR-76 Grandparent Count** | “individual” kaydının “grandparent count” alanı, “individual” kaydıyla ilişkili, “concluded” olan “grandparenthoods” kayıtlarının sayısı olarak belirlenir. |
-| **DR-77 Descendant Count** | “individual” kaydının “descendant count” alanı, “individual” kaydıyla ilişkili, “holds” koşulunu sağlayan “ancestries” kayıtlarının sayısı olarak belirlenir. |
-| **DR-78 Ancestor Count** | “individual” kaydının “ancestor count” alanı, “individual” kaydıyla ilişkili, “holds” koşulunu sağlayan “ancestries” kayıtlarının sayısı olarak belirlenir. |
-| **DR-79 Stated Spouse Count** | “individual” kaydının “stated spouse count” alanı, “individual” kaydıyla ilişkili “marriages” kayıtlarının sayısı olarak belirlenir. |
-| **DR-80 Mirrored Spouse Count** | “individual” kaydının “mirrored spouse count” alanı, “individual” kaydıyla ilişkili, “mirror is concluded” olarak işaretli olan “marriages” kayıtlarının sayısı olarak belirlenir. |
-| **DR-81 Spouse Count** | “individual” kaydının “spouse count” alanı, “stated spouse count” alanı artı “mirrored spouse count” alanı olarak hesaplanır. |
-| **DR-82 Stated Friend Count** | “individual” kaydının “stated friend count” alanı, “individual” kaydıyla ilişkili “friendships” kayıtlarının sayısı olarak belirlenir. |
-| **DR-83 Mirrored Friend Count** | “individual” kaydının “mirrored friend count” alanı, “individual” kaydıyla ilişkili, “mirror is concluded” olarak işaretli olan “friendships” kayıtlarının sayısı olarak belirlenir. |
-| **DR-84 Friend Count** | “individual” kaydının “friend count” alanı, “stated friend count” alanı artı “mirrored friend count” alanı olarak hesaplanır. |
-| **DR-85 Big School More Than** | “individual” kaydının “big school more than” alanı, “reasoning” alanı üzerinden bağlı kayıttan alınır. |
-| **DR-86 Is Big School** | “individual” kaydı, “school” bayrağı etkin ve “student count” alanı “big school more than” alanı değerinden büyük ise “big school” sayılır. |
-| **DR-87 Big School Enrollment Count** | “individual” kaydının “big school enrollment count” alanı, “individual” kaydıyla ilişkili, “school is big” olarak işaretli olan “enrollments” kayıtlarının sayısı olarak belirlenir. |
-| **DR-88 Attends Big School** | “individual” kaydı, “big school enrollment count” alanı 0 değerinden büyük ise “attends big school” koşulunu sağlamış sayılır. |
-| **DR-89 Is Person and School** | “individual” kaydı, (“person” bayrağı etkin veya “student” bayrağı etkin) ve “school” bayrağı etkin ise “person and school” sayılır. |
-| **DR-90 Name** | “parenthood” kaydının “name” alanı, “parent label” alanı, ardından “ is parent of ”, ardından “child label” alanı olarak hesaplanır. |
-| **DR-91 Parent Label** | “parenthood” kaydının “parent label” alanı, “parent” alanı üzerinden bağlı kayıttan alınır. |
-| **DR-92 Child Label** | “parenthood” kaydının “child label” alanı, “child” alanı üzerinden bağlı kayıttan alınır. |
-| **DR-93 Inverse is on** | “parenthood” kaydının “inverse is on” alanı, “reasoning” alanı üzerinden bağlı kayıt “on” ise doğrudur. |
-| **DR-94 Symmetric is on** | “parenthood” kaydının “symmetric is on” alanı, “reasoning” alanı üzerinden bağlı kayıt “on” ise doğrudur. |
-| **DR-95 Disjoint is on** | “parenthood” kaydının “disjoint is on” alanı, “reasoning” alanı üzerinden bağlı kayıt “on” ise doğrudur. |
-| **DR-96 Parent of Holds** | “parenthood” kaydı, “stated as parent of” bayrağı etkin veya (“inverse is on” bayrağı etkin ve “stated as child of” bayrağı etkin) ise “parent of holds” olarak işaretlenir. |
-| **DR-97 Child of Holds** | “parenthood” kaydı, “stated as child of” bayrağı etkin veya (“inverse is on” bayrağı etkin ve “stated as parent of” bayrağı etkin) ise “child of holds” olarak işaretlenir. |
-| **DR-98 Parent of is Concluded** | “parenthood” kaydı, “parent of holds” bayrağı etkin ve “stated as parent of” bayrağı etkin değil ise “parent of is concluded” olarak işaretlenir. |
-| **DR-99 Child of is Concluded** | “parenthood” kaydı, “child of holds” bayrağı etkin ve “stated as child of” bayrağı etkin değil ise “child of is concluded” olarak işaretlenir. |
-| **DR-100 Parent Child Key** | “parenthood” kaydının “parent child key” alanı, “parent” alanı, ardından “|”, ardından “child” alanı olarak hesaplanır. |
-| **DR-101 Child Parent Key** | “parenthood” kaydının “child parent key” alanı, “child” alanı, ardından “|”, ardından “parent” alanı olarak hesaplanır. |
-| **DR-102 Spouse As Stated Count** | “parenthood” kaydının “spouse as stated count” alanı, “parenthood” kaydıyla ilişkili “marriages” kayıtlarının sayısı olarak belirlenir. |
-| **DR-103 Spouse As Mirrored Count** | “parenthood” kaydının “spouse as mirrored count” alanı, “parenthood” kaydıyla ilişkili “marriages” kayıtlarının sayısı olarak belirlenir. |
-| **DR-104 Parent is Spouse of Child** | “parenthood” kaydı, “spouse as stated count” alanı 0 değerinden büyük veya (“symmetric is on” bayrağı etkin ve “spouse as mirrored count” alanı 0 değerinden büyük) ise “parent is spouse of child” olarak işaretlenir. |
-| **DR-105 Is Contradiction** | “parenthood” kaydı, “disjoint is on” bayrağı etkin, “parent of holds” bayrağı etkin ve “parent is spouse of child” bayrağı etkin ise “contradiction” sayılır. |
-| **DR-106 Is Self Link** | “parenthood” kaydı, “parent of holds” bayrağı etkin ve “parent” alanı “child” alanı değerine eşit ise “self link” sayılır. |
-| **DR-107 Reverse Row Count** | “parenthood” kaydının “reverse row count” alanı, “parenthood” kaydıyla ilişkili, “parent of holds” olarak işaretli olan “parenthoods” kayıtlarının sayısı olarak belirlenir. |
-| **DR-108 Is Reversed** | “parenthood” kaydı, “parent of holds” bayrağı etkin, “reverse row count” alanı 0 değerinden büyük ve “parent” alanı “child” alanı değerine eşit değil ise “reversed” sayılır. |
-| **DR-109 Name** | “marriage” kaydının “name” alanı, “partner a label” alanı, ardından “ is spouse of ”, ardından “partner b label” alanı olarak hesaplanır. |
-| **DR-110 Partner a Label** | “marriage” kaydının “partner a label” alanı, “partner a” alanı üzerinden bağlı kayıttan alınır. |
-| **DR-111 Partner B Label** | “marriage” kaydının “partner b label” alanı, “partner b” alanı üzerinden bağlı kayıttan alınır. |
-| **DR-112 Symmetric is on** | “marriage” kaydının “symmetric is on” alanı, “reasoning” alanı üzerinden bağlı kayıt “on” ise doğrudur. |
-| **DR-113 Pair Key** | “marriage” kaydının “pair key” alanı, “partner a” alanı, ardından “|”, ardından “partner b” alanı olarak hesaplanır. |
-| **DR-114 Reverse Key** | “marriage” kaydının “reverse key” alanı, “partner b” alanı, ardından “|”, ardından “partner a” alanı olarak hesaplanır. |
-| **DR-115 Reverse Stated Count** | “marriage” kaydının “reverse stated count” alanı, “marriage” kaydıyla ilişkili “marriages” kayıtlarının sayısı olarak belirlenir. |
-| **DR-116 Reverse is Stated** | “marriage” kaydı, “reverse stated count” alanı 0 değerinden büyük ise “reverse is stated” olarak işaretlenir. |
-| **DR-117 Mirror is Concluded** | “marriage” kaydı, “symmetric is on” bayrağı etkin ve “reverse is stated” bayrağı etkin değil ise “mirror is concluded” olarak işaretlenir. |
-| **DR-118 Is Self Link** | “marriage” kaydı, “partner a” alanı “partner b” alanı değerine eşit ise “self link” sayılır. |
-| **DR-119 Name** | “friendship” kaydının “name” alanı, “friend a label” alanı, ardından “ is friend of ”, ardından “friend b label” alanı olarak hesaplanır. |
-| **DR-120 Friend a Label** | “friendship” kaydının “friend a label” alanı, “friend a” alanı üzerinden bağlı kayıttan alınır. |
-| **DR-121 Friend B Label** | “friendship” kaydının “friend b label” alanı, “friend b” alanı üzerinden bağlı kayıttan alınır. |
-| **DR-122 Symmetric is on** | “friendship” kaydının “symmetric is on” alanı, “reasoning” alanı üzerinden bağlı kayıt “on” ise doğrudur. |
-| **DR-123 Pair Key** | “friendship” kaydının “pair key” alanı, “friend a” alanı, ardından “|”, ardından “friend b” alanı olarak hesaplanır. |
-| **DR-124 Reverse Key** | “friendship” kaydının “reverse key” alanı, “friend b” alanı, ardından “|”, ardından “friend a” alanı olarak hesaplanır. |
-| **DR-125 Reverse Stated Count** | “friendship” kaydının “reverse stated count” alanı, “friendship” kaydıyla ilişkili “friendships” kayıtlarının sayısı olarak belirlenir. |
-| **DR-126 Reverse is Stated** | “friendship” kaydı, “reverse stated count” alanı 0 değerinden büyük ise “reverse is stated” olarak işaretlenir. |
-| **DR-127 Mirror is Concluded** | “friendship” kaydı, “symmetric is on” bayrağı etkin ve “reverse is stated” bayrağı etkin değil ise “mirror is concluded” olarak işaretlenir. |
-| **DR-128 Is Self Link** | “friendship” kaydı, “friend a” alanı “friend b” alanı değerine eşit ise “self link” sayılır. |
-| **DR-129 Name** | “enrollment” kaydının “name” alanı, “student label” alanı, ardından “ attends ”, ardından “school label” alanı olarak hesaplanır. |
-| **DR-130 Student Label** | “enrollment” kaydının “student label” alanı, “student” alanı üzerinden bağlı kayıttan alınır. |
-| **DR-131 School Label** | “enrollment” kaydının “school label” alanı, “school” alanı üzerinden bağlı kayıttan alınır. |
-| **DR-132 School is Big** | “enrollment” kaydının “school is big” alanı, “school” alanı üzerinden bağlı kayıt “big school” ise doğrudur. |
-| **DR-133 Name** | “grandparenthood” kaydının “name” alanı, aşağıdaki öncelik sırasına göre belirlenir:<br>1. “links” bayrağı etkin ise “grandparent label” alanı, ardından “ is grandparent of ”, ardından “grandchild label” alanı;<br>2. diğer tüm durumlarda “(”, ardından “upper link” alanı, ardından “ does not lead to ”, ardından “lower link” alanı, ardından “)”. |
-| **DR-134 Grandparent** | “grandparenthood” kaydının “grandparent” alanı, “upper link” alanı üzerinden bağlı kayıttan alınır. |
-| **DR-135 Upper Child** | “grandparenthood” kaydının “upper child” alanı, “upper link” alanı üzerinden bağlı kayıttan alınır. |
-| **DR-136 Lower Parent** | “grandparenthood” kaydının “lower parent” alanı, “lower link” alanı üzerinden bağlı kayıttan alınır. |
-| **DR-137 Grandchild** | “grandparenthood” kaydının “grandchild” alanı, “lower link” alanı üzerinden bağlı kayıttan alınır. |
-| **DR-138 Grandparent Label** | “grandparenthood” kaydının “grandparent label” alanı, “upper link” alanı üzerinden bağlı kayıttan alınır. |
-| **DR-139 Grandchild Label** | “grandparenthood” kaydının “grandchild label” alanı, “lower link” alanı üzerinden bağlı kayıttan alınır. |
-| **DR-140 Upper Holds** | “grandparenthood” kaydının “upper holds” alanı, “upper link” alanı üzerinden bağlı kayıt “parent of holds” olarak işaretli ise doğrudur. |
-| **DR-141 Lower Holds** | “grandparenthood” kaydının “lower holds” alanı, “lower link” alanı üzerinden bağlı kayıt “parent of holds” olarak işaretli ise doğrudur. |
-| **DR-142 Links** | “grandparenthood” kaydı, “upper child” alanı “lower parent” alanı değerine eşit ve “grandparent” alanı “grandchild” alanı değerine eşit değil ise “links” koşulunu sağlamış sayılır. |
-| **DR-143 Chain is on** | “grandparenthood” kaydının “chain is on” alanı, “reasoning” alanı üzerinden bağlı kayıt “on” ise doğrudur. |
-| **DR-144 Holds** | “grandparenthood” kaydı, “links” bayrağı etkin, “chain is on” bayrağı etkin, “upper holds” bayrağı etkin ve “lower holds” bayrağı etkin ise “holds” koşulunu sağlamış sayılır. |
-| **DR-145 Holds Unit** | “grandparenthood” kaydının “holds unit” alanı, aşağıdaki öncelik sırasına göre belirlenir:<br>1. “holds” bayrağı etkin ise 1;<br>2. diğer tüm durumlarda 0. |
-| **DR-146 Pair Key** | “grandparenthood” kaydının “pair key” alanı, aşağıdaki öncelik sırasına göre belirlenir:<br>1. “links” bayrağı etkin ise “grandparent” alanı, ardından “|isGrandparentOf|”, ardından “grandchild” alanı;<br>2. diğer tüm durumlarda boş metin. |
-| **DR-147 First Holding Path** | “grandparenthood” kaydının “first holding path” alanı, “grandparenthood” kaydıyla ilişkili, “holds unit” koşulunu sağlayan “grandparenthoods” kayıtları üzerinden hesaplanan en küçük “path number” değeri olarak belirlenir. |
-| **DR-148 Is Concluded** | “grandparenthood” kaydı, “holds” bayrağı etkin ve “path number” alanı “first holding path” alanı değerine eşit ise “concluded” sayılır. |
-| **DR-149 Name** | “ancestry” kaydının “name” alanı, “ancestor label” alanı, ardından “ is ancestor of ”, ardından “descendant label” alanı olarak hesaplanır. |
-| **DR-150 Ancestor Label** | “ancestry” kaydının “ancestor label” alanı, “ancestor” alanı üzerinden bağlı kayıttan alınır. |
-| **DR-151 Descendant Label** | “ancestry” kaydının “descendant label” alanı, “descendant” alanı üzerinden bağlı kayıttan alınır. |
-| **DR-152 Subproperty is on** | “ancestry” kaydının “subproperty is on” alanı, “reasoning” alanı üzerinden bağlı kayıt “on” ise doğrudur. |
-| **DR-153 Pair Key** | “ancestry” kaydının “pair key” alanı, “ancestor” alanı, ardından “|”, ardından “descendant” alanı olarak hesaplanır. |
-| **DR-154 Holding Parenthood Count** | “ancestry” kaydının “holding parenthood count” alanı, “ancestry” kaydıyla ilişkili, “parent of holds” olarak işaretli olan “parenthoods” kayıtlarının sayısı olarak belirlenir. |
-| **DR-155 Follows From Parenthood** | “ancestry” kaydı, “subproperty is on” bayrağı etkin ve “holding parenthood count” alanı 0 değerinden büyük ise “follows from parenthood” koşulunu sağlamış sayılır. |
-| **DR-156 Holds Directly** | “ancestry” kaydı, “stated” bayrağı etkin veya “follows from parenthood” bayrağı etkin ise “holds directly” koşulunu sağlamış sayılır. |
-| **DR-157 Count of Paths in Round1** | “ancestry” kaydının “count of paths in round1” alanı, “ancestry” kaydıyla ilişkili “ancestry paths” kayıtları üzerinden hesaplanan toplam “fires in round1 unit” değeri olarak belirlenir. |
-| **DR-158 Holds After Round1** | “ancestry” kaydı, “holds directly” bayrağı etkin veya “count of paths in round1” alanı 0 değerinden büyük ise “holds after round1” koşulunu sağlamış sayılır. |
-| **DR-159 Count of Paths in Round2** | “ancestry” kaydının “count of paths in round2” alanı, “ancestry” kaydıyla ilişkili “ancestry paths” kayıtları üzerinden hesaplanan toplam “fires in round2 unit” değeri olarak belirlenir. |
-| **DR-160 Holds After Round2** | “ancestry” kaydı, “holds after round1” bayrağı etkin veya “count of paths in round2” alanı 0 değerinden büyük ise “holds after round2” koşulunu sağlamış sayılır. |
-| **DR-161 Count of Paths in Round3** | “ancestry” kaydının “count of paths in round3” alanı, “ancestry” kaydıyla ilişkili “ancestry paths” kayıtları üzerinden hesaplanan toplam “fires in round3 unit” değeri olarak belirlenir. |
-| **DR-162 Holds After Round3** | “ancestry” kaydı, “holds after round2” bayrağı etkin veya “count of paths in round3” alanı 0 değerinden büyük ise “holds after round3” koşulunu sağlamış sayılır. |
-| **DR-163 Holds** | “ancestry” kaydı, yalnızca “ancestry” kaydı “holds after round3” koşulunu sağlamış sayılır ise “holds” koşulunu sağlamış sayılır. |
-| **DR-164 Is Concluded** | “ancestry” kaydı, “holds” bayrağı etkin ve “stated” bayrağı etkin değil ise “concluded” sayılır. |
-| **DR-165 Is Concluded From Parenthood** | “ancestry” kaydı, “concluded” bayrağı etkin ve “follows from parenthood” bayrağı etkin ise “concluded from parenthood” sayılır. |
-| **DR-166 Is Concluded Through Others** | “ancestry” kaydı, “concluded” bayrağı etkin ve “follows from parenthood” bayrağı etkin değil ise “concluded through others” sayılır. |
-| **DR-167 Count of Pending Paths** | “ancestry” kaydının “count of pending paths” alanı, “ancestry” kaydıyla ilişkili “ancestry paths” kayıtları üzerinden hesaplanan toplam “pending unit” değeri olarak belirlenir. |
-| **DR-168 Is Pending** | “ancestry” kaydı, “count of pending paths” alanı 0 değerinden büyük ise “pending” sayılır. |
-| **DR-169 Name** | “ancestry path” kaydının “name” alanı, “ancestor label” alanı, ardından “ is ancestor of ”, ardından “descendant label” alanı, ardından “ through ”, ardından “middle label” alanı olarak hesaplanır. |
-| **DR-170 Ancestor Label** | “ancestry path” kaydının “ancestor label” alanı, “upper” alanı üzerinden bağlı kayıttan alınır. |
-| **DR-171 Middle Label** | “ancestry path” kaydının “middle label” alanı, “upper” alanı üzerinden bağlı kaydın “descendant label” alanından alınır. |
-| **DR-172 Descendant Label** | “ancestry path” kaydının “descendant label” alanı, “lower” alanı üzerinden bağlı kayıttan alınır. |
-| **DR-173 Transitive is on** | “ancestry path” kaydının “transitive is on” alanı, “reasoning” alanı üzerinden bağlı kayıt “on” ise doğrudur. |
-| **DR-174 Upper Holds Directly** | “ancestry path” kaydının “upper holds directly” alanı, “upper” alanı üzerinden bağlı kayıt “holds directly” olarak işaretli ise doğrudur. |
-| **DR-175 Lower Holds Directly** | “ancestry path” kaydının “lower holds directly” alanı, “lower” alanı üzerinden bağlı kayıt “holds directly” olarak işaretli ise doğrudur. |
-| **DR-176 Upper Holds After Round1** | “ancestry path” kaydının “upper holds after round1” alanı, “upper” alanı üzerinden bağlı kayıt “holds after round1” olarak işaretli ise doğrudur. |
-| **DR-177 Lower Holds After Round1** | “ancestry path” kaydının “lower holds after round1” alanı, “lower” alanı üzerinden bağlı kayıt “holds after round1” olarak işaretli ise doğrudur. |
-| **DR-178 Upper Holds After Round2** | “ancestry path” kaydının “upper holds after round2” alanı, “upper” alanı üzerinden bağlı kayıt “holds after round2” olarak işaretli ise doğrudur. |
-| **DR-179 Lower Holds After Round2** | “ancestry path” kaydının “lower holds after round2” alanı, “lower” alanı üzerinden bağlı kayıt “holds after round2” olarak işaretli ise doğrudur. |
-| **DR-180 Upper Holds** | “ancestry path” kaydının “upper holds” alanı, “upper” alanı üzerinden bağlı kayıt “holds” olarak işaretli ise doğrudur. |
-| **DR-181 Lower Holds** | “ancestry path” kaydının “lower holds” alanı, “lower” alanı üzerinden bağlı kayıt “holds” olarak işaretli ise doğrudur. |
-| **DR-182 Whole Holds** | “ancestry path” kaydının “whole holds” alanı, “whole” alanı üzerinden bağlı kayıt “holds” olarak işaretli ise doğrudur. |
-| **DR-183 Fires in Round1 Unit** | “ancestry path” kaydının “fires in round1 unit” alanı, aşağıdaki öncelik sırasına göre belirlenir:<br>1. “transitive is on” bayrağı etkin, “upper holds directly” bayrağı etkin ve “lower holds directly” bayrağı etkin ise 1;<br>2. diğer tüm durumlarda 0. |
-| **DR-184 Fires in Round2 Unit** | “ancestry path” kaydının “fires in round2 unit” alanı, aşağıdaki öncelik sırasına göre belirlenir:<br>1. “transitive is on” bayrağı etkin, “upper holds after round1” bayrağı etkin ve “lower holds after round1” bayrağı etkin ise 1;<br>2. diğer tüm durumlarda 0. |
-| **DR-185 Fires in Round3 Unit** | “ancestry path” kaydının “fires in round3 unit” alanı, aşağıdaki öncelik sırasına göre belirlenir:<br>1. “transitive is on” bayrağı etkin, “upper holds after round2” bayrağı etkin ve “lower holds after round2” bayrağı etkin ise 1;<br>2. diğer tüm durumlarda 0. |
-| **DR-186 Pending Unit** | “ancestry path” kaydının “pending unit” alanı, aşağıdaki öncelik sırasına göre belirlenir:<br>1. “transitive is on” bayrağı etkin, “upper holds” bayrağı etkin, “lower holds” bayrağı etkin ve “whole holds” bayrağı etkin değil ise 1;<br>2. diğer tüm durumlarda 0. |
-| **DR-187 Name** | “grade level record” kaydının “name” alanı, “individual label” alanı, ardından “ has grade level ”, ardından “grade level” alanı olarak hesaplanır. |
-| **DR-188 Individual Label** | “grade level record” kaydının “individual label” alanı, “individual” alanı üzerinden bağlı kayıttan alınır. |
-| **DR-189 Individual Latest Seq** | “grade level record” kaydının “individual latest seq” alanı, “individual” alanı üzerinden bağlı kaydın “latest grade level seq” alanından alınır. |
-| **DR-190 Is Current** | “grade level record” kaydı, “on” bayrağı etkin ve “stated seq” alanı “individual latest seq” alanı değerine eşit ise “current” sayılır. |
-| **DR-191 Name** | “role record” kaydının “name” alanı, “individual label” alanı, ardından “ has role ”, ardından “role” alanı olarak hesaplanır. |
-| **DR-192 Individual Label** | “role record” kaydının “individual label” alanı, “individual” alanı üzerinden bağlı kayıttan alınır. |
-| **DR-193 Individual Latest Seq** | “role record” kaydının “individual latest seq” alanı, “individual” alanı üzerinden bağlı kaydın “latest role seq” alanından alınır. |
-| **DR-194 Is Current** | “role record” kaydı, “on” bayrağı etkin ve “stated seq” alanı “individual latest seq” alanı değerine eşit ise “current” sayılır. |
-| **DR-195 Name** | “other fact” kaydının “name” alanı, “subject” alanı, ardından bir boşluk, ardından “property” alanı, ardından bir boşluk, ardından “object text” alanı olarak hesaplanır. |
-| **DR-196 Name** | “other property” kaydının “name” alanı, “label” alanı ile aynı değeri taşır. |
-| **DR-197 Value is Individual** | “other property” kaydı, “property kind” alanı “object” değerine eşit ise “value is individual” olarak işaretlenir. |
-| **DR-198 Count of Stated Facts** | “other property” kaydının “count of stated facts” alanı, “other property” kaydıyla ilişkili “other facts” kayıtlarının sayısı olarak belirlenir. |
-| **DR-199 Name** | “fact pattern” kaydının “name” alanı, “fact pattern ID” alanı ile aynı değeri taşır. |
-| **DR-200 Name** | “page text” kaydının “name” alanı, “page text ID” alanı ile aynı değeri taşır. |
+| **DR-19 Count of Mirrored Other Facts** | “reasoning” kaydının “count of mirrored other facts” alanı, “reasoning” kaydıyla ilişkili, “mirror is concluded” olarak işaretli olan “other facts” kayıtlarının sayısı olarak belirlenir. |
+| **DR-20 Count of Grandparent Conclusions** | “reasoning” kaydının “count of grandparent conclusions” alanı, “reasoning” kaydıyla ilişkili, “concluded” olan “grandparenthoods” kayıtlarının sayısı olarak belirlenir. |
+| **DR-21 Count of Person Conclusions** | “reasoning” kaydının “count of person conclusions” alanı, “reasoning” kaydıyla ilişkili, “person concluded” olan “individuals” kayıtlarının sayısı olarak belirlenir. |
+| **DR-22 Count of Student Conclusions** | “reasoning” kaydının “count of student conclusions” alanı, “reasoning” kaydıyla ilişkili, “student concluded” olan “individuals” kayıtlarının sayısı olarak belirlenir. |
+| **DR-23 Count of School Conclusions** | “reasoning” kaydının “count of school conclusions” alanı, “reasoning” kaydıyla ilişkili, “school concluded” olan “individuals” kayıtlarının sayısı olarak belirlenir. |
+| **DR-24 Count of Ancestors From Parenthoods** | “reasoning” kaydının “count of ancestors from parenthoods” alanı, “reasoning” kaydıyla ilişkili, “concluded from parenthood” olan “ancestries” kayıtlarının sayısı olarak belirlenir. |
+| **DR-25 Count of Ancestors Through Others** | “reasoning” kaydının “count of ancestors through others” alanı, “reasoning” kaydıyla ilişkili, “concluded through others” olan “ancestries” kayıtlarının sayısı olarak belirlenir. |
+| **DR-26 Count of Conclusions** | “reasoning” kaydının “count of conclusions” alanı, “count of child of conclusions” alanı artı “count of parent of conclusions” alanı artı “count of mirrored marriages” alanı artı “count of mirrored friendships” alanı artı “count of grandparent conclusions” alanı artı “count of ancestors from parenthoods” alanı artı “count of ancestors through others” alanı artı “count of person conclusions” alanı artı “count of student conclusions” alanı artı “count of school conclusions” alanı artı “count of mirrored other facts” alanı olarak hesaplanır. |
+| **DR-27 Count of Contradictions** | “reasoning” kaydının “count of contradictions” alanı, “reasoning” kaydıyla ilişkili, “contradiction” olan “parenthoods” kayıtlarının sayısı olarak belirlenir. |
+| **DR-28 Count of Person Schools** | “reasoning” kaydının “count of person schools” alanı, “reasoning” kaydıyla ilişkili, “person and school” olan “individuals” kayıtlarının sayısı olarak belirlenir. |
+| **DR-29 Count of Axiom Violations** | “reasoning” kaydının “count of axiom violations” alanı, “count of self parenthoods” alanı artı “count of reversed parenthoods” alanı artı “count of self marriages” alanı artı “count of self friendships” alanı artı “count of person schools” alanı olarak hesaplanır. |
+| **DR-30 Count of Self Friendships** | “reasoning” kaydının “count of self friendships” alanı, “reasoning” kaydıyla ilişkili, “self link” olan “friendships” kayıtlarının sayısı olarak belirlenir. |
+| **DR-31 Count of Self Marriages** | “reasoning” kaydının “count of self marriages” alanı, “reasoning” kaydıyla ilişkili, “self link” olan “marriages” kayıtlarının sayısı olarak belirlenir. |
+| **DR-32 Count of Reversed Parenthoods** | “reasoning” kaydının “count of reversed parenthoods” alanı, “reasoning” kaydıyla ilişkili, “reversed” olan “parenthoods” kayıtlarının sayısı olarak belirlenir. |
+| **DR-33 Count of Self Parenthoods** | “reasoning” kaydının “count of self parenthoods” alanı, “reasoning” kaydıyla ilişkili, “self link” olan “parenthoods” kayıtlarının sayısı olarak belirlenir. |
+| **DR-34 Count of Big Schools** | “reasoning” kaydının “count of big schools” alanı, “reasoning” kaydıyla ilişkili, “big school” olan “individuals” kayıtlarının sayısı olarak belirlenir. |
+| **DR-35 Is Consistent** | “reasoning” kaydı, “count of contradictions” alanı 0 değerine eşit ve “count of axiom violations” alanı 0 değerine eşit ise “consistent” sayılır. |
+| **DR-36 Count of Pending Ancestries** | “reasoning” kaydının “count of pending ancestries” alanı, “reasoning” kaydıyla ilişkili, “pending” olan “ancestries” kayıtlarının sayısı olarak belirlenir. |
+| **DR-37 Is Complete** | “reasoning” kaydı, “count of pending ancestries” alanı 0 değerine eşit ise “complete” sayılır. |
+| **DR-38 Summary** | “reasoning” kaydının “summary” alanı, “count of stated facts” alanı, ardından “ stated facts, ”, ardından “count of conclusions” alanı, ardından “ conclusions, ”, ardından “count of contradictions” alanı, ardından “ contradictions” olarak hesaplanır. |
+| **DR-39 Name** | “portrait” kaydının “name” alanı, “display name” alanı ile aynı değeri taşır. |
+| **DR-40 Name** | “individual” kaydının “name” alanı, “label” alanı ile aynı değeri taşır. |
+| **DR-41 Portrait Image** | “individual” kaydının “portrait image” alanı, “portrait” alanı üzerinden bağlı kayıttan alınır. |
+| **DR-42 Portrait Name** | “individual” kaydının “portrait name” alanı, “portrait” alanı üzerinden bağlı kaydın “display name” alanından alınır. |
+| **DR-43 Portrait Page** | “individual” kaydının “portrait page” alanı, “portrait” alanı üzerinden bağlı kayıttan alınır. |
+| **DR-44 Symmetric is on** | “individual” kaydının “symmetric is on” alanı, “reasoning” alanı üzerinden bağlı kayıt “on” ise doğrudur. |
+| **DR-45 Domain Range is on** | “individual” kaydının “domain range is on” alanı, “reasoning” alanı üzerinden bağlı kayıt “on” ise doğrudur. |
+| **DR-46 Subclass is on** | “individual” kaydının “subclass is on” alanı, “reasoning” alanı üzerinden bağlı kayıt “on” ise doğrudur. |
+| **DR-47 Has Age** | “individual” kaydı, “age” alanı boş değil ise “age” sahibi sayılır. |
+| **DR-48 Stated Fact Count** | “individual” kaydının “stated fact count” alanı, (“asserted person” bayrağı etkin, “asserted student” bayrağı etkin, “asserted school” bayrağı etkin ve “age” bayrağı etkin) koşullarından sağlananların sayısı olarak hesaplanır. |
+| **DR-49 Count of Grade Level Records** | “individual” kaydının “count of grade level records” alanı, “individual” kaydıyla ilişkili “grade level records” kayıtlarının sayısı olarak belirlenir. |
+| **DR-50 Latest Grade Level Seq** | “individual” kaydının “latest grade level seq” alanı, “individual” kaydıyla ilişkili “grade level records” kayıtları üzerinden hesaplanan en büyük “stated seq” değeri olarak belirlenir. |
+| **DR-51 Latest Grade Level Record** | “individual” kaydının “latest grade level record” alanı, aşağıdaki öncelik sırasına göre belirlenir:<br>1. “count of grade level records” alanı 0 değerinden büyük ise “individual ID”, ardından “|hasGradeLevel|”, ardından “latest grade level seq” alanı;<br>2. diğer tüm durumlarda boş metin. |
+| **DR-52 Has Grade Level** | “individual” kaydının “has grade level” alanı, “latest grade level record” alanı üzerinden bağlı kayıt “on” ise doğrudur. |
+| **DR-53 Current Grade Level Record** | “individual” kaydının “current grade level record” alanı, aşağıdaki öncelik sırasına göre belirlenir:<br>1. “grade level” bayrağı etkin ise “latest grade level record” alanı;<br>2. diğer tüm durumlarda boş metin. |
+| **DR-54 Grade Level** | “individual” kaydının “grade level” alanı, “current grade level record” alanı üzerinden bağlı kayıttan alınır. |
+| **DR-55 Count of Role Records** | “individual” kaydının “count of role records” alanı, “individual” kaydıyla ilişkili “role records” kayıtlarının sayısı olarak belirlenir. |
+| **DR-56 Latest Role Seq** | “individual” kaydının “latest role seq” alanı, “individual” kaydıyla ilişkili “role records” kayıtları üzerinden hesaplanan en büyük “stated seq” değeri olarak belirlenir. |
+| **DR-57 Latest Role Record** | “individual” kaydının “latest role record” alanı, aşağıdaki öncelik sırasına göre belirlenir:<br>1. “count of role records” alanı 0 değerinden büyük ise “individual ID”, ardından “|hasRole|”, ardından “latest role seq” alanı;<br>2. diğer tüm durumlarda boş metin. |
+| **DR-58 Has Role** | “individual” kaydının “has role” alanı, “latest role record” alanı üzerinden bağlı kayıt “on” ise doğrudur. |
+| **DR-59 Current Role Record** | “individual” kaydının “current role record” alanı, aşağıdaki öncelik sırasına göre belirlenir:<br>1. “role” bayrağı etkin ise “latest role record” alanı;<br>2. diğer tüm durumlarda boş metin. |
+| **DR-60 Role** | “individual” kaydının “role” alanı, “current role record” alanı üzerinden bağlı kayıttan alınır. |
+| **DR-61 School Count** | “individual” kaydının “school count” alanı, “individual” kaydıyla ilişkili “enrollments” kayıtlarının sayısı olarak belirlenir. |
+| **DR-62 Student Count** | “individual” kaydının “student count” alanı, “individual” kaydıyla ilişkili “enrollments” kayıtlarının sayısı olarak belirlenir. |
+| **DR-63 Has Student Evidence** | “individual” kaydı, “school count” alanı 0 değerinden büyük, “grade level” bayrağı etkin veya “role” bayrağı etkin ise “student evidence” sahibi sayılır. |
+| **DR-64 Is Student by Domain** | “individual” kaydı, “domain range is on” bayrağı etkin ve “student evidence” bayrağı etkin ise “student by domain” sayılır. |
+| **DR-65 Is Student** | “individual” kaydı, “asserted student” bayrağı etkin veya “student by domain” bayrağı etkin ise “student” sayılır. |
+| **DR-66 Is Student Concluded** | “individual” kaydı, “student by domain” bayrağı etkin ve “asserted student” bayrağı etkin değil ise “student concluded” sayılır. |
+| **DR-67 Is Person by Subclass** | “individual” kaydı, “subclass is on” bayrağı etkin ve “student” bayrağı etkin ise “person by subclass” sayılır. |
+| **DR-68 Is Person** | “individual” kaydı, “asserted person” bayrağı etkin veya “person by subclass” bayrağı etkin ise “person” sayılır. |
+| **DR-69 Is Person Concluded** | “individual” kaydı, “person by subclass” bayrağı etkin ve “asserted person” bayrağı etkin değil ise “person concluded” sayılır. |
+| **DR-70 Is School by Range** | “individual” kaydı, “domain range is on” bayrağı etkin ve “student count” alanı 0 değerinden büyük ise “school by range” sayılır. |
+| **DR-71 Is School** | “individual” kaydı, “asserted school” bayrağı etkin veya “school by range” bayrağı etkin ise “school” sayılır. |
+| **DR-72 Is School Concluded** | “individual” kaydı, “school by range” bayrağı etkin ve “asserted school” bayrağı etkin değil ise “school concluded” sayılır. |
+| **DR-73 Classes** | “individual” kaydının “classes” alanı, aşağıdaki öncelik sırasına göre belirlenir:<br>1. “person” bayrağı etkin ise “student” bayrağı etkin ise “school” bayrağı etkin ise “Person, Student, School”, diğer tüm durumlarda “Person, Student”, diğer tüm durumlarda “school” bayrağı etkin ise “Person, School”, diğer tüm durumlarda “Person”;<br>2. “student” bayrağı etkin ise “school” bayrağı etkin ise “Student, School”, diğer tüm durumlarda “Student”;<br>3. “school” bayrağı etkin ise “School”;<br>4. diğer tüm durumlarda boş metin. |
+| **DR-74 Child Count** | “individual” kaydının “child count” alanı, “individual” kaydıyla ilişkili, “parent of holds” olarak işaretli olan “parenthoods” kayıtlarının sayısı olarak belirlenir. |
+| **DR-75 Parent Count** | “individual” kaydının “parent count” alanı, “individual” kaydıyla ilişkili, “child of holds” olarak işaretli olan “parenthoods” kayıtlarının sayısı olarak belirlenir. |
+| **DR-76 Grandchild Count** | “individual” kaydının “grandchild count” alanı, “individual” kaydıyla ilişkili, “concluded” olan “grandparenthoods” kayıtlarının sayısı olarak belirlenir. |
+| **DR-77 Grandparent Count** | “individual” kaydının “grandparent count” alanı, “individual” kaydıyla ilişkili, “concluded” olan “grandparenthoods” kayıtlarının sayısı olarak belirlenir. |
+| **DR-78 Descendant Count** | “individual” kaydının “descendant count” alanı, “individual” kaydıyla ilişkili, “holds” koşulunu sağlayan “ancestries” kayıtlarının sayısı olarak belirlenir. |
+| **DR-79 Ancestor Count** | “individual” kaydının “ancestor count” alanı, “individual” kaydıyla ilişkili, “holds” koşulunu sağlayan “ancestries” kayıtlarının sayısı olarak belirlenir. |
+| **DR-80 Stated Spouse Count** | “individual” kaydının “stated spouse count” alanı, “individual” kaydıyla ilişkili “marriages” kayıtlarının sayısı olarak belirlenir. |
+| **DR-81 Mirrored Spouse Count** | “individual” kaydının “mirrored spouse count” alanı, “individual” kaydıyla ilişkili, “mirror is concluded” olarak işaretli olan “marriages” kayıtlarının sayısı olarak belirlenir. |
+| **DR-82 Spouse Count** | “individual” kaydının “spouse count” alanı, “stated spouse count” alanı artı “mirrored spouse count” alanı olarak hesaplanır. |
+| **DR-83 Stated Friend Count** | “individual” kaydının “stated friend count” alanı, “individual” kaydıyla ilişkili “friendships” kayıtlarının sayısı olarak belirlenir. |
+| **DR-84 Mirrored Friend Count** | “individual” kaydının “mirrored friend count” alanı, “individual” kaydıyla ilişkili, “mirror is concluded” olarak işaretli olan “friendships” kayıtlarının sayısı olarak belirlenir. |
+| **DR-85 Friend Count** | “individual” kaydının “friend count” alanı, “stated friend count” alanı artı “mirrored friend count” alanı olarak hesaplanır. |
+| **DR-86 Big School At Least** | “individual” kaydının “big school at least” alanı, “reasoning” alanı üzerinden bağlı kayıttan alınır. |
+| **DR-87 Is Big School** | “individual” kaydı, “school” bayrağı etkin ve “student count” alanı en az “big school at least” alanı değerinde ise “big school” sayılır. |
+| **DR-88 Is Empty Building** | “individual” kaydı, “school” bayrağı etkin ve “student count” alanı 0 değerine eşit ise “empty building” sayılır. |
+| **DR-89 Big School Enrollment Count** | “individual” kaydının “big school enrollment count” alanı, “individual” kaydıyla ilişkili, “school is big” olarak işaretli olan “enrollments” kayıtlarının sayısı olarak belirlenir. |
+| **DR-90 Attends Big School** | “individual” kaydı, “big school enrollment count” alanı 0 değerinden büyük ise “attends big school” koşulunu sağlamış sayılır. |
+| **DR-91 Is Person and School** | “individual” kaydı, (“person” bayrağı etkin veya “student” bayrağı etkin) ve “school” bayrağı etkin ise “person and school” sayılır. |
+| **DR-92 Name** | “parenthood” kaydının “name” alanı, “parent label” alanı, ardından “ is parent of ”, ardından “child label” alanı olarak hesaplanır. |
+| **DR-93 Parent Label** | “parenthood” kaydının “parent label” alanı, “parent” alanı üzerinden bağlı kayıttan alınır. |
+| **DR-94 Child Label** | “parenthood” kaydının “child label” alanı, “child” alanı üzerinden bağlı kayıttan alınır. |
+| **DR-95 Inverse is on** | “parenthood” kaydının “inverse is on” alanı, “reasoning” alanı üzerinden bağlı kayıt “on” ise doğrudur. |
+| **DR-96 Symmetric is on** | “parenthood” kaydının “symmetric is on” alanı, “reasoning” alanı üzerinden bağlı kayıt “on” ise doğrudur. |
+| **DR-97 Disjoint is on** | “parenthood” kaydının “disjoint is on” alanı, “reasoning” alanı üzerinden bağlı kayıt “on” ise doğrudur. |
+| **DR-98 Parent of Holds** | “parenthood” kaydı, “stated as parent of” bayrağı etkin veya (“inverse is on” bayrağı etkin ve “stated as child of” bayrağı etkin) ise “parent of holds” olarak işaretlenir. |
+| **DR-99 Child of Holds** | “parenthood” kaydı, “stated as child of” bayrağı etkin veya (“inverse is on” bayrağı etkin ve “stated as parent of” bayrağı etkin) ise “child of holds” olarak işaretlenir. |
+| **DR-100 Parent of is Concluded** | “parenthood” kaydı, “parent of holds” bayrağı etkin ve “stated as parent of” bayrağı etkin değil ise “parent of is concluded” olarak işaretlenir. |
+| **DR-101 Child of is Concluded** | “parenthood” kaydı, “child of holds” bayrağı etkin ve “stated as child of” bayrağı etkin değil ise “child of is concluded” olarak işaretlenir. |
+| **DR-102 Parent Child Key** | “parenthood” kaydının “parent child key” alanı, “parent” alanı, ardından “|”, ardından “child” alanı olarak hesaplanır. |
+| **DR-103 Child Parent Key** | “parenthood” kaydının “child parent key” alanı, “child” alanı, ardından “|”, ardından “parent” alanı olarak hesaplanır. |
+| **DR-104 Spouse As Stated Count** | “parenthood” kaydının “spouse as stated count” alanı, “parenthood” kaydıyla ilişkili “marriages” kayıtlarının sayısı olarak belirlenir. |
+| **DR-105 Spouse As Mirrored Count** | “parenthood” kaydının “spouse as mirrored count” alanı, “parenthood” kaydıyla ilişkili “marriages” kayıtlarının sayısı olarak belirlenir. |
+| **DR-106 Parent is Spouse of Child** | “parenthood” kaydı, “spouse as stated count” alanı 0 değerinden büyük veya (“symmetric is on” bayrağı etkin ve “spouse as mirrored count” alanı 0 değerinden büyük) ise “parent is spouse of child” olarak işaretlenir. |
+| **DR-107 Is Contradiction** | “parenthood” kaydı, “disjoint is on” bayrağı etkin, “parent of holds” bayrağı etkin ve “parent is spouse of child” bayrağı etkin ise “contradiction” sayılır. |
+| **DR-108 Is Self Link** | “parenthood” kaydı, “parent of holds” bayrağı etkin ve “parent” alanı “child” alanı değerine eşit ise “self link” sayılır. |
+| **DR-109 Reverse Row Count** | “parenthood” kaydının “reverse row count” alanı, “parenthood” kaydıyla ilişkili, “parent of holds” olarak işaretli olan “parenthoods” kayıtlarının sayısı olarak belirlenir. |
+| **DR-110 Is Reversed** | “parenthood” kaydı, “parent of holds” bayrağı etkin, “reverse row count” alanı 0 değerinden büyük ve “parent” alanı “child” alanı değerine eşit değil ise “reversed” sayılır. |
+| **DR-111 Name** | “marriage” kaydının “name” alanı, “partner a label” alanı, ardından “ is spouse of ”, ardından “partner b label” alanı olarak hesaplanır. |
+| **DR-112 Partner a Label** | “marriage” kaydının “partner a label” alanı, “partner a” alanı üzerinden bağlı kayıttan alınır. |
+| **DR-113 Partner B Label** | “marriage” kaydının “partner b label” alanı, “partner b” alanı üzerinden bağlı kayıttan alınır. |
+| **DR-114 Symmetric is on** | “marriage” kaydının “symmetric is on” alanı, “reasoning” alanı üzerinden bağlı kayıt “on” ise doğrudur. |
+| **DR-115 Pair Key** | “marriage” kaydının “pair key” alanı, “partner a” alanı, ardından “|”, ardından “partner b” alanı olarak hesaplanır. |
+| **DR-116 Reverse Key** | “marriage” kaydının “reverse key” alanı, “partner b” alanı, ardından “|”, ardından “partner a” alanı olarak hesaplanır. |
+| **DR-117 Reverse Stated Count** | “marriage” kaydının “reverse stated count” alanı, “marriage” kaydıyla ilişkili “marriages” kayıtlarının sayısı olarak belirlenir. |
+| **DR-118 Reverse is Stated** | “marriage” kaydı, “reverse stated count” alanı 0 değerinden büyük ise “reverse is stated” olarak işaretlenir. |
+| **DR-119 Mirror is Concluded** | “marriage” kaydı, “symmetric is on” bayrağı etkin ve “reverse is stated” bayrağı etkin değil ise “mirror is concluded” olarak işaretlenir. |
+| **DR-120 Is Self Link** | “marriage” kaydı, “partner a” alanı “partner b” alanı değerine eşit ise “self link” sayılır. |
+| **DR-121 Name** | “friendship” kaydının “name” alanı, “friend a label” alanı, ardından “ is friend of ”, ardından “friend b label” alanı olarak hesaplanır. |
+| **DR-122 Friend a Label** | “friendship” kaydının “friend a label” alanı, “friend a” alanı üzerinden bağlı kayıttan alınır. |
+| **DR-123 Friend B Label** | “friendship” kaydının “friend b label” alanı, “friend b” alanı üzerinden bağlı kayıttan alınır. |
+| **DR-124 Symmetric is on** | “friendship” kaydının “symmetric is on” alanı, “reasoning” alanı üzerinden bağlı kayıt “on” ise doğrudur. |
+| **DR-125 Pair Key** | “friendship” kaydının “pair key” alanı, “friend a” alanı, ardından “|”, ardından “friend b” alanı olarak hesaplanır. |
+| **DR-126 Reverse Key** | “friendship” kaydının “reverse key” alanı, “friend b” alanı, ardından “|”, ardından “friend a” alanı olarak hesaplanır. |
+| **DR-127 Reverse Stated Count** | “friendship” kaydının “reverse stated count” alanı, “friendship” kaydıyla ilişkili “friendships” kayıtlarının sayısı olarak belirlenir. |
+| **DR-128 Reverse is Stated** | “friendship” kaydı, “reverse stated count” alanı 0 değerinden büyük ise “reverse is stated” olarak işaretlenir. |
+| **DR-129 Mirror is Concluded** | “friendship” kaydı, “symmetric is on” bayrağı etkin ve “reverse is stated” bayrağı etkin değil ise “mirror is concluded” olarak işaretlenir. |
+| **DR-130 Is Self Link** | “friendship” kaydı, “friend a” alanı “friend b” alanı değerine eşit ise “self link” sayılır. |
+| **DR-131 Name** | “enrollment” kaydının “name” alanı, “student label” alanı, ardından “ attends ”, ardından “school label” alanı olarak hesaplanır. |
+| **DR-132 Student Label** | “enrollment” kaydının “student label” alanı, “student” alanı üzerinden bağlı kayıttan alınır. |
+| **DR-133 School Label** | “enrollment” kaydının “school label” alanı, “school” alanı üzerinden bağlı kayıttan alınır. |
+| **DR-134 School is Big** | “enrollment” kaydının “school is big” alanı, “school” alanı üzerinden bağlı kayıt “big school” ise doğrudur. |
+| **DR-135 Name** | “grandparenthood” kaydının “name” alanı, aşağıdaki öncelik sırasına göre belirlenir:<br>1. “links” bayrağı etkin ise “grandparent label” alanı, ardından “ is grandparent of ”, ardından “grandchild label” alanı;<br>2. diğer tüm durumlarda “(”, ardından “upper link” alanı, ardından “ does not lead to ”, ardından “lower link” alanı, ardından “)”. |
+| **DR-136 Grandparent** | “grandparenthood” kaydının “grandparent” alanı, “upper link” alanı üzerinden bağlı kayıttan alınır. |
+| **DR-137 Upper Child** | “grandparenthood” kaydının “upper child” alanı, “upper link” alanı üzerinden bağlı kayıttan alınır. |
+| **DR-138 Lower Parent** | “grandparenthood” kaydının “lower parent” alanı, “lower link” alanı üzerinden bağlı kayıttan alınır. |
+| **DR-139 Grandchild** | “grandparenthood” kaydının “grandchild” alanı, “lower link” alanı üzerinden bağlı kayıttan alınır. |
+| **DR-140 Grandparent Label** | “grandparenthood” kaydının “grandparent label” alanı, “upper link” alanı üzerinden bağlı kayıttan alınır. |
+| **DR-141 Grandchild Label** | “grandparenthood” kaydının “grandchild label” alanı, “lower link” alanı üzerinden bağlı kayıttan alınır. |
+| **DR-142 Upper Holds** | “grandparenthood” kaydının “upper holds” alanı, “upper link” alanı üzerinden bağlı kayıt “parent of holds” olarak işaretli ise doğrudur. |
+| **DR-143 Lower Holds** | “grandparenthood” kaydının “lower holds” alanı, “lower link” alanı üzerinden bağlı kayıt “parent of holds” olarak işaretli ise doğrudur. |
+| **DR-144 Links** | “grandparenthood” kaydı, “upper child” alanı “lower parent” alanı değerine eşit ve “grandparent” alanı “grandchild” alanı değerine eşit değil ise “links” koşulunu sağlamış sayılır. |
+| **DR-145 Chain is on** | “grandparenthood” kaydının “chain is on” alanı, “reasoning” alanı üzerinden bağlı kayıt “on” ise doğrudur. |
+| **DR-146 Holds** | “grandparenthood” kaydı, “links” bayrağı etkin, “chain is on” bayrağı etkin, “upper holds” bayrağı etkin ve “lower holds” bayrağı etkin ise “holds” koşulunu sağlamış sayılır. |
+| **DR-147 Holds Unit** | “grandparenthood” kaydının “holds unit” alanı, aşağıdaki öncelik sırasına göre belirlenir:<br>1. “holds” bayrağı etkin ise 1;<br>2. diğer tüm durumlarda 0. |
+| **DR-148 Pair Key** | “grandparenthood” kaydının “pair key” alanı, aşağıdaki öncelik sırasına göre belirlenir:<br>1. “links” bayrağı etkin ise “grandparent” alanı, ardından “|isGrandparentOf|”, ardından “grandchild” alanı;<br>2. diğer tüm durumlarda boş metin. |
+| **DR-149 First Holding Path** | “grandparenthood” kaydının “first holding path” alanı, “grandparenthood” kaydıyla ilişkili, “holds unit” koşulunu sağlayan “grandparenthoods” kayıtları üzerinden hesaplanan en küçük “path number” değeri olarak belirlenir. |
+| **DR-150 Is Concluded** | “grandparenthood” kaydı, “holds” bayrağı etkin ve “path number” alanı “first holding path” alanı değerine eşit ise “concluded” sayılır. |
+| **DR-151 Name** | “ancestry” kaydının “name” alanı, “ancestor label” alanı, ardından “ is ancestor of ”, ardından “descendant label” alanı olarak hesaplanır. |
+| **DR-152 Ancestor Label** | “ancestry” kaydının “ancestor label” alanı, “ancestor” alanı üzerinden bağlı kayıttan alınır. |
+| **DR-153 Descendant Label** | “ancestry” kaydının “descendant label” alanı, “descendant” alanı üzerinden bağlı kayıttan alınır. |
+| **DR-154 Subproperty is on** | “ancestry” kaydının “subproperty is on” alanı, “reasoning” alanı üzerinden bağlı kayıt “on” ise doğrudur. |
+| **DR-155 Pair Key** | “ancestry” kaydının “pair key” alanı, “ancestor” alanı, ardından “|”, ardından “descendant” alanı olarak hesaplanır. |
+| **DR-156 Holding Parenthood Count** | “ancestry” kaydının “holding parenthood count” alanı, “ancestry” kaydıyla ilişkili, “parent of holds” olarak işaretli olan “parenthoods” kayıtlarının sayısı olarak belirlenir. |
+| **DR-157 Follows From Parenthood** | “ancestry” kaydı, “subproperty is on” bayrağı etkin ve “holding parenthood count” alanı 0 değerinden büyük ise “follows from parenthood” koşulunu sağlamış sayılır. |
+| **DR-158 Holds Directly** | “ancestry” kaydı, “stated” bayrağı etkin veya “follows from parenthood” bayrağı etkin ise “holds directly” koşulunu sağlamış sayılır. |
+| **DR-159 Count of Paths in Round1** | “ancestry” kaydının “count of paths in round1” alanı, “ancestry” kaydıyla ilişkili “ancestry paths” kayıtları üzerinden hesaplanan toplam “fires in round1 unit” değeri olarak belirlenir. |
+| **DR-160 Holds After Round1** | “ancestry” kaydı, “holds directly” bayrağı etkin veya “count of paths in round1” alanı 0 değerinden büyük ise “holds after round1” koşulunu sağlamış sayılır. |
+| **DR-161 Count of Paths in Round2** | “ancestry” kaydının “count of paths in round2” alanı, “ancestry” kaydıyla ilişkili “ancestry paths” kayıtları üzerinden hesaplanan toplam “fires in round2 unit” değeri olarak belirlenir. |
+| **DR-162 Holds After Round2** | “ancestry” kaydı, “holds after round1” bayrağı etkin veya “count of paths in round2” alanı 0 değerinden büyük ise “holds after round2” koşulunu sağlamış sayılır. |
+| **DR-163 Count of Paths in Round3** | “ancestry” kaydının “count of paths in round3” alanı, “ancestry” kaydıyla ilişkili “ancestry paths” kayıtları üzerinden hesaplanan toplam “fires in round3 unit” değeri olarak belirlenir. |
+| **DR-164 Holds After Round3** | “ancestry” kaydı, “holds after round2” bayrağı etkin veya “count of paths in round3” alanı 0 değerinden büyük ise “holds after round3” koşulunu sağlamış sayılır. |
+| **DR-165 Holds** | “ancestry” kaydı, yalnızca “ancestry” kaydı “holds after round3” koşulunu sağlamış sayılır ise “holds” koşulunu sağlamış sayılır. |
+| **DR-166 Is Concluded** | “ancestry” kaydı, “holds” bayrağı etkin ve “stated” bayrağı etkin değil ise “concluded” sayılır. |
+| **DR-167 Is Concluded From Parenthood** | “ancestry” kaydı, “concluded” bayrağı etkin ve “follows from parenthood” bayrağı etkin ise “concluded from parenthood” sayılır. |
+| **DR-168 Is Concluded Through Others** | “ancestry” kaydı, “concluded” bayrağı etkin ve “follows from parenthood” bayrağı etkin değil ise “concluded through others” sayılır. |
+| **DR-169 Count of Pending Paths** | “ancestry” kaydının “count of pending paths” alanı, “ancestry” kaydıyla ilişkili “ancestry paths” kayıtları üzerinden hesaplanan toplam “pending unit” değeri olarak belirlenir. |
+| **DR-170 Is Pending** | “ancestry” kaydı, “count of pending paths” alanı 0 değerinden büyük ise “pending” sayılır. |
+| **DR-171 Name** | “ancestry path” kaydının “name” alanı, “ancestor label” alanı, ardından “ is ancestor of ”, ardından “descendant label” alanı, ardından “ through ”, ardından “middle label” alanı olarak hesaplanır. |
+| **DR-172 Ancestor Label** | “ancestry path” kaydının “ancestor label” alanı, “upper” alanı üzerinden bağlı kayıttan alınır. |
+| **DR-173 Middle Label** | “ancestry path” kaydının “middle label” alanı, “upper” alanı üzerinden bağlı kaydın “descendant label” alanından alınır. |
+| **DR-174 Descendant Label** | “ancestry path” kaydının “descendant label” alanı, “lower” alanı üzerinden bağlı kayıttan alınır. |
+| **DR-175 Transitive is on** | “ancestry path” kaydının “transitive is on” alanı, “reasoning” alanı üzerinden bağlı kayıt “on” ise doğrudur. |
+| **DR-176 Upper Holds Directly** | “ancestry path” kaydının “upper holds directly” alanı, “upper” alanı üzerinden bağlı kayıt “holds directly” olarak işaretli ise doğrudur. |
+| **DR-177 Lower Holds Directly** | “ancestry path” kaydının “lower holds directly” alanı, “lower” alanı üzerinden bağlı kayıt “holds directly” olarak işaretli ise doğrudur. |
+| **DR-178 Upper Holds After Round1** | “ancestry path” kaydının “upper holds after round1” alanı, “upper” alanı üzerinden bağlı kayıt “holds after round1” olarak işaretli ise doğrudur. |
+| **DR-179 Lower Holds After Round1** | “ancestry path” kaydının “lower holds after round1” alanı, “lower” alanı üzerinden bağlı kayıt “holds after round1” olarak işaretli ise doğrudur. |
+| **DR-180 Upper Holds After Round2** | “ancestry path” kaydının “upper holds after round2” alanı, “upper” alanı üzerinden bağlı kayıt “holds after round2” olarak işaretli ise doğrudur. |
+| **DR-181 Lower Holds After Round2** | “ancestry path” kaydının “lower holds after round2” alanı, “lower” alanı üzerinden bağlı kayıt “holds after round2” olarak işaretli ise doğrudur. |
+| **DR-182 Upper Holds** | “ancestry path” kaydının “upper holds” alanı, “upper” alanı üzerinden bağlı kayıt “holds” olarak işaretli ise doğrudur. |
+| **DR-183 Lower Holds** | “ancestry path” kaydının “lower holds” alanı, “lower” alanı üzerinden bağlı kayıt “holds” olarak işaretli ise doğrudur. |
+| **DR-184 Whole Holds** | “ancestry path” kaydının “whole holds” alanı, “whole” alanı üzerinden bağlı kayıt “holds” olarak işaretli ise doğrudur. |
+| **DR-185 Fires in Round1 Unit** | “ancestry path” kaydının “fires in round1 unit” alanı, aşağıdaki öncelik sırasına göre belirlenir:<br>1. “transitive is on” bayrağı etkin, “upper holds directly” bayrağı etkin ve “lower holds directly” bayrağı etkin ise 1;<br>2. diğer tüm durumlarda 0. |
+| **DR-186 Fires in Round2 Unit** | “ancestry path” kaydının “fires in round2 unit” alanı, aşağıdaki öncelik sırasına göre belirlenir:<br>1. “transitive is on” bayrağı etkin, “upper holds after round1” bayrağı etkin ve “lower holds after round1” bayrağı etkin ise 1;<br>2. diğer tüm durumlarda 0. |
+| **DR-187 Fires in Round3 Unit** | “ancestry path” kaydının “fires in round3 unit” alanı, aşağıdaki öncelik sırasına göre belirlenir:<br>1. “transitive is on” bayrağı etkin, “upper holds after round2” bayrağı etkin ve “lower holds after round2” bayrağı etkin ise 1;<br>2. diğer tüm durumlarda 0. |
+| **DR-188 Pending Unit** | “ancestry path” kaydının “pending unit” alanı, aşağıdaki öncelik sırasına göre belirlenir:<br>1. “transitive is on” bayrağı etkin, “upper holds” bayrağı etkin, “lower holds” bayrağı etkin ve “whole holds” bayrağı etkin değil ise 1;<br>2. diğer tüm durumlarda 0. |
+| **DR-189 Name** | “grade level record” kaydının “name” alanı, “individual label” alanı, ardından “ has grade level ”, ardından “grade level” alanı olarak hesaplanır. |
+| **DR-190 Individual Label** | “grade level record” kaydının “individual label” alanı, “individual” alanı üzerinden bağlı kayıttan alınır. |
+| **DR-191 Individual Latest Seq** | “grade level record” kaydının “individual latest seq” alanı, “individual” alanı üzerinden bağlı kaydın “latest grade level seq” alanından alınır. |
+| **DR-192 Is Current** | “grade level record” kaydı, “on” bayrağı etkin ve “stated seq” alanı “individual latest seq” alanı değerine eşit ise “current” sayılır. |
+| **DR-193 Name** | “role record” kaydının “name” alanı, “individual label” alanı, ardından “ has role ”, ardından “role” alanı olarak hesaplanır. |
+| **DR-194 Individual Label** | “role record” kaydının “individual label” alanı, “individual” alanı üzerinden bağlı kayıttan alınır. |
+| **DR-195 Individual Latest Seq** | “role record” kaydının “individual latest seq” alanı, “individual” alanı üzerinden bağlı kaydın “latest role seq” alanından alınır. |
+| **DR-196 Is Current** | “role record” kaydı, “on” bayrağı etkin ve “stated seq” alanı “individual latest seq” alanı değerine eşit ise “current” sayılır. |
+| **DR-197 Name** | “other fact” kaydının “name” alanı, “subject” alanı, ardından bir boşluk, ardından “property” alanı, ardından bir boşluk, ardından “object text” alanı olarak hesaplanır. |
+| **DR-198 Symmetric is on** | “other fact” kaydının “symmetric is on” alanı, “reasoning” alanı üzerinden bağlı kayıt “on” ise doğrudur. |
+| **DR-199 Property is Symmetric** | “other fact” kaydının “property is symmetric” alanı, “property” alanı üzerinden bağlı kayıt “symmetric” ise doğrudur. |
+| **DR-200 Property is Individual** | “other fact” kaydının “property is individual” alanı, “property” alanı üzerinden bağlı kayıt “individual” ise doğrudur. |
+| **DR-201 Pair Key** | “other fact” kaydının “pair key” alanı, “property” alanı, ardından “|”, ardından “subject” alanı, ardından “|”, ardından “object text” alanı olarak hesaplanır. |
+| **DR-202 Reverse Key** | “other fact” kaydının “reverse key” alanı, “property” alanı, ardından “|”, ardından “object text” alanı, ardından “|”, ardından “subject” alanı olarak hesaplanır. |
+| **DR-203 Reverse Stated Count** | “other fact” kaydının “reverse stated count” alanı, “other fact” kaydıyla ilişkili “other facts” kayıtlarının sayısı olarak belirlenir. |
+| **DR-204 Reverse is Stated** | “other fact” kaydı, “reverse stated count” alanı 0 değerinden büyük ise “reverse is stated” olarak işaretlenir. |
+| **DR-205 Mirror is Concluded** | “other fact” kaydı, “symmetric is on” bayrağı etkin, “property is symmetric” bayrağı etkin, “property is individual” bayrağı etkin ve “reverse is stated” bayrağı etkin değil ise “mirror is concluded” olarak işaretlenir. |
+| **DR-206 Name** | “other property” kaydının “name” alanı, “label” alanı ile aynı değeri taşır. |
+| **DR-207 Value is Individual** | “other property” kaydı, “property kind” alanı “object” değerine eşit ise “value is individual” olarak işaretlenir. |
+| **DR-208 Count of Stated Facts** | “other property” kaydının “count of stated facts” alanı, “other property” kaydıyla ilişkili “other facts” kayıtlarının sayısı olarak belirlenir. |
+| **DR-209 Name** | “fact pattern” kaydının “name” alanı, “fact pattern ID” alanı ile aynı değeri taşır. |
+| **DR-210 Name** | “page text” kaydının “name” alanı, “page text ID” alanı ile aynı değeri taşır. |
 
 ## 5 Şemaya İzlenebilirlik
 
@@ -973,13 +994,14 @@ kural kitabının sakladığı mantığın aynısı, iş okuru için yazılmış
 | **Reasoning.CountOfParentOfConclusions** | özet | `Count(Parenthoods via Reasoning)` |
 | **Reasoning.CountOfMirroredMarriages** | özet | `Count(Marriages via Reasoning)` |
 | **Reasoning.CountOfMirroredFriendships** | özet | `Count(Friendships via Reasoning)` |
+| **Reasoning.CountOfMirroredOtherFacts** | özet | `Count(OtherFacts via Reasoning)` |
 | **Reasoning.CountOfGrandparentConclusions** | özet | `Count(Grandparenthoods via Reasoning)` |
 | **Reasoning.CountOfPersonConclusions** | özet | `Count(Individuals via Reasoning)` |
 | **Reasoning.CountOfStudentConclusions** | özet | `Count(Individuals via Reasoning)` |
 | **Reasoning.CountOfSchoolConclusions** | özet | `Count(Individuals via Reasoning)` |
 | **Reasoning.CountOfAncestorsFromParenthoods** | özet | `Count(Ancestries via Reasoning)` |
 | **Reasoning.CountOfAncestorsThroughOthers** | özet | `Count(Ancestries via Reasoning)` |
-| **Reasoning.CountOfConclusions** | formül | `CountOfChildOfConclusions + CountOfParentOfConclusions + CountOfMirroredMarriages + CountOfMirroredFriendships + CountOfGrandparentConclusions + CountOfAncestorsFromParenthoods + CountOfAncestorsThroughOthers + CountOfPersonConclusions + CountOfStudentConclusions + CountOfSchoolConclusions` |
+| **Reasoning.CountOfConclusions** | formül | `CountOfChildOfConclusions + CountOfParentOfConclusions + CountOfMirroredMarriages + CountOfMirroredFriendships + CountOfGrandparentConclusions + CountOfAncestorsFromParenthoods + CountOfAncestorsThroughOthers + CountOfPersonConclusions + CountOfStudentConclusions + CountOfSchoolConclusions + CountOfMirroredOtherFacts` |
 | **Reasoning.CountOfContradictions** | özet | `Count(Parenthoods via Reasoning)` |
 | **Reasoning.CountOfPersonSchools** | özet | `Count(Individuals via Reasoning)` |
 | **Reasoning.CountOfAxiomViolations** | formül | `CountOfSelfParenthoods + CountOfReversedParenthoods + CountOfSelfMarriages + CountOfSelfFriendships + CountOfPersonSchools` |
@@ -1039,8 +1061,9 @@ kural kitabının sakladığı mantığın aynısı, iş okuru için yazılmış
 | **Individuals.StatedFriendCount** | özet | `Count(Friendships via FriendA)` |
 | **Individuals.MirroredFriendCount** | özet | `Count(Friendships via FriendB)` |
 | **Individuals.FriendCount** | formül | `StatedFriendCount + MirroredFriendCount` |
-| **Individuals.BigSchoolMoreThan** | arama | `Lookup(Reasoning.BigSchoolMoreThan via Reasoning)` |
-| **Individuals.IsBigSchool** | formül | `If(And(IsSchool, StudentCount > BigSchoolMoreThan), True())` |
+| **Individuals.BigSchoolAtLeast** | arama | `Lookup(Reasoning.BigSchoolAtLeast via Reasoning)` |
+| **Individuals.IsBigSchool** | formül | `If(And(IsSchool, StudentCount >= BigSchoolAtLeast), True())` |
+| **Individuals.IsEmptyBuilding** | formül | `If(And(IsSchool, StudentCount = 0), True())` |
 | **Individuals.BigSchoolEnrollmentCount** | özet | `Count(Enrollments via Student)` |
 | **Individuals.AttendsBigSchool** | formül | `If(BigSchoolEnrollmentCount > 0, True())` |
 | **Individuals.IsPersonAndSchool** | formül | `If(And(Or(IsPerson, IsStudent), IsSchool), True())` |
@@ -1150,6 +1173,14 @@ kural kitabının sakladığı mantığın aynısı, iş okuru için yazılmış
 | **RoleRecords.IndividualLatestSeq** | arama | `Lookup(Individuals.LatestRoleSeq via Individual)` |
 | **RoleRecords.IsCurrent** | formül | `And(IsOn, StatedSeq = IndividualLatestSeq)` |
 | **OtherFacts.Name** | formül | `Concat(Subject, " ", Property, " ", ObjectText)` |
+| **OtherFacts.SymmetricIsOn** | arama | `Lookup(Reasoning.SymmetricIsOn via Reasoning)` |
+| **OtherFacts.PropertyIsSymmetric** | arama | `Lookup(OtherProperties.IsSymmetric via Property)` |
+| **OtherFacts.PropertyIsIndividual** | arama | `Lookup(OtherProperties.ValueIsIndividual via Property)` |
+| **OtherFacts.PairKey** | formül | `Concat(Property, "\|", Subject, "\|", ObjectText)` |
+| **OtherFacts.ReverseKey** | formül | `Concat(Property, "\|", ObjectText, "\|", Subject)` |
+| **OtherFacts.ReverseStatedCount** | özet | `Count(OtherFacts via PairKey)` |
+| **OtherFacts.ReverseIsStated** | formül | `ReverseStatedCount > 0` |
+| **OtherFacts.MirrorIsConcluded** | formül | `If(And(SymmetricIsOn, PropertyIsSymmetric, PropertyIsIndividual, Not(ReverseIsStated)), True())` |
 | **OtherProperties.Name** | formül | `Label` |
 | **OtherProperties.ValueIsIndividual** | formül | `If(PropertyKind = "object", True())` |
 | **OtherProperties.CountOfStatedFacts** | özet | `Count(OtherFacts via Property)` |

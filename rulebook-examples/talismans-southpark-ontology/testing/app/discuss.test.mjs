@@ -174,7 +174,8 @@ test('when the line narrows its stops are numbers, and each says its whole name 
   try {
     await page.size(1000, 800);
     await page.until(`document.querySelectorAll('#steps.line .step').length === 10`, 'the line');
-    assert.equal(await page.run(`getComputedStyle(document.querySelector('#steps a.step .long')).display`), 'none', 'a stop is only its number now');
+    assert.equal(await page.run(`getComputedStyle(document.querySelectorAll('#steps .step .long')[2]).display`), 'none', 'a stop is only its number now (the one shown keeps its name)');
+    assert.equal(await page.run(`getComputedStyle(document.querySelectorAll('#steps .step .long')[0]).display`), 'block', 'except South Park, which is always its name');
     assert.equal(await page.run(`getComputedStyle(document.querySelector('.chat-open .long')).display`), 'none', 'and the chat button an icon');
     const names = await page.run(`[...document.querySelectorAll('#steps .step')].map((s) => [s.title.split(':')[0], s.getAttribute('aria-label') || s.textContent.trim()])`);
     assert.deepEqual(names.map((n) => n[0]), ['South Park', 'Graph', 'OWL and SHACL', 'LinkML', 'Ontology editor', 'Concept editor', 'Postgres database', 'Rulebook editor', 'Excel', 'Docs'], 'the hover is the stop\'s whole name');

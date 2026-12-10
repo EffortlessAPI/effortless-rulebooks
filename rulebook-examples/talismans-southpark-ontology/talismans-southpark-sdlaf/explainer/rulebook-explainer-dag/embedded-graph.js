@@ -81,7 +81,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {"name": "Summary", "datatype": "string", "type": "calculated", "nullable": true, "Description": "The whole world in one line.", "formula": "=CONCAT({{CountOfStatedFacts}}, \" stated facts, \", {{CountOfConclusions}}, \" conclusions, \", {{CountOfContradictions}}, \" contradictions\")"}
     ],
     "data": [
-      {"ReasoningId": "south-park", "Label": "South Park", "BigSchoolAtLeast": 3, "InverseIsOn": false, "SymmetricIsOn": false, "ChainIsOn": false, "DomainRangeIsOn": false, "DisjointIsOn": false, "SubpropertyIsOn": false, "TransitiveIsOn": false, "SubclassIsOn": false}
+      {"ReasoningId": "south-park", "Label": "South Park", "BigSchoolAtLeast": 3, "InverseIsOn": false, "SymmetricIsOn": false, "ChainIsOn": false, "DomainRangeIsOn": true, "DisjointIsOn": false, "SubpropertyIsOn": false, "TransitiveIsOn": false, "SubclassIsOn": false}
     ]
   },
   "Portraits": {
@@ -7259,4 +7259,4 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "WorldCases": "world case"
     }
   }
-}, stamp: "2a47becf7423b7e6" };
+}, stamp: "19aa6d3c0ae3571a" };

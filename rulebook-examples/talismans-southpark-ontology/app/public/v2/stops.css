@@ -9,6 +9,8 @@
 .band .steps.line a.step:hover { background: var(--glass); border-color: #fff; color: #fff; }
 .band .steps.line .step.here { background: #fff; border-color: #fff; color: var(--band); box-shadow: none; }
 .band .steps.line .step.here .n { background: var(--band); color: #fff; }
+/* The first stop, South Park, is always its name, however narrow the band: never just its number. */
+.band .steps.line .line-stops > .step:first-child .long { display: inline !important; }
 @media (max-width: 1180px) { .band .steps.line .step:not(.here) .long { display: none; } .band .steps.line .step:not(.here) { padding-right: 4px; } .band .steps.line .step.here .long { display: inline; } }
 
 body.stops { margin: 0; }
