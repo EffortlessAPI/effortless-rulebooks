@@ -332,7 +332,8 @@
   let drag = null, lastView = null;
   const toSvg = (e) => { const m = svg.getScreenCTM().inverse(), pt = svg.createSVGPoint(); pt.x = e.clientX; pt.y = e.clientY; const r = pt.matrixTransform(m); return { x: r.x, y: r.y }; };
   const under = (e, selector) => document.elementsFromPoint(e.clientX, e.clientY).map((el) => el.closest?.(selector)).find(Boolean) || null;
-  const schoolAt = (e) => under(e, '.school')?.dataset.school || null;
+  const placeIdOf = (el) => el.dataset.school || el.dataset.building;
+  const placeAt = (e) => { const el = under(e, '.school, .building'); return el ? placeIdOf(el) : null; };
   const houseAt = (e) => { const h = under(e, '.house'); return h ? Number(h.dataset.house) : null; };
   const APART_KEY = 'southpark.street.apart';
   let apart = new Set();
@@ -340,15 +341,14 @@
   const keepApart = () => { try { localStorage.setItem(APART_KEY, JSON.stringify([...apart])); } catch { /* not kept */ } };
   const spousesHere = (id) => (plan.spouseOf[id] || []).filter((sp) => L.home.get(sp) && L.home.get(sp) === L.home.get(id));
   const spousesAway = (id) => (plan.spouseOf[id] || []).filter((sp) => L.home.get(sp) && L.home.get(sp) !== L.home.get(id));
+  // Anyone can be dragged: onto a school or any other building, they attend it from then on; out of the house (a spouse at home), they
+  // live apart; onto their spouse's house, together again. Where the drop is decides which.
   function startDrag(id, e) {
     if (e.button !== 0 || drag || !L || !plan) return;
-    const p = people.get(id), mode = where(id, u).mode;
-    let kind = null, from = null;
-    if (mode === 'school') { kind = 'school'; from = L.school.get(id)?.id; }
-    else if (mode === 'home') { if (spousesHere(id).length || (apart.has(id) && spousesAway(id).length)) { kind = 'house'; from = L.home.get(id).i; } }
-    if (!p || !kind || from === null || from === undefined) return;
+    const p = people.get(id);
+    if (!p) return;
     e.preventDefault();
-    drag = { id, kind, from, pointer: e.pointerId, pos: toSvg(e) };
+    drag = { id, from: plan.attends[id] ?? null, home: L.home.get(id).i, mode: where(id, u).mode, pointer: e.pointerId, pos: toSvg(e) };
     p.g.classList.add('dragging');
     layers.people.append(p.g);
     svg.setPointerCapture(e.pointerId);
@@ -357,30 +357,32 @@
   svg.addEventListener('pointermove', (e) => {
     if (!drag || e.pointerId !== drag.pointer) return;
     drag.pos = toSvg(e);
-    const school = drag.kind === 'school' ? schoolAt(e) : null, house = drag.kind === 'house' ? houseAt(e) : null;
-    for (const el of svg.querySelectorAll('.school')) el.classList.toggle('drop', !!school && el.dataset.school === school && school !== drag.from);
+    const place = placeAt(e), house = houseAt(e);
+    for (const el of svg.querySelectorAll('.school, .building')) el.classList.toggle('drop', !!place && placeIdOf(el) === place && place !== drag.from);
     // Back together: the house of the spouse they live apart from lights up.
-    const together = drag.kind === 'house' && apart.has(drag.id) ? new Set(spousesAway(drag.id).map((sp) => L.home.get(sp).i)) : new Set();
-    for (const el of svg.querySelectorAll('.house')) el.classList.toggle('drop', house !== null && Number(el.dataset.house) === house && together.has(house));
+    const together = apart.has(drag.id) ? new Set(spousesAway(drag.id).map((sp) => L.home.get(sp).i)) : new Set();
+    for (const el of svg.querySelectorAll('.house')) el.classList.toggle('drop', !place && house !== null && Number(el.dataset.house) === house && together.has(house));
   });
   const endDrag = async (e) => {
     if (!drag || e.pointerId !== drag.pointer) return;
-    const { id, from, kind } = drag, p = people.get(id), dropped = e.type === 'pointerup';
-    const target = dropped ? (kind === 'school' ? schoolAt(e) : houseAt(e)) : null;
+    const { id, from, home, mode } = drag, p = people.get(id), dropped = e.type === 'pointerup';
+    const place = dropped ? placeAt(e) : null, house = dropped ? houseAt(e) : null;
     for (const el of svg.querySelectorAll('.drop')) el.classList.remove('drop');
     svg.classList.remove('dragging');
     try { svg.releasePointerCapture(e.pointerId); } catch { /* already let go */ }
     const done = () => { drag = null; p.hold = false; p.g.classList.remove('dragging'); };
-    if (kind === 'school') {
-      if (!target || target === from) { drag = null; p?.g.classList.remove('dragging'); return; }
+    const putBack = () => { drag = null; p?.g.classList.remove('dragging'); };
+    if (place) {                           // onto a school or a building: they attend it
+      if (place === from) return putBack();
       p.hold = true;                       // stays where it was dropped until the town has answered
-      try { await moveStudent(id, from, target); } catch (err) { console.error(err); say(err.message); } finally { done(); }
+      try { await moveStudent(id, from, place); } catch (err) { console.error(err); say(err.message); } finally { done(); }
       return;
     }
-    // A house: out of it (anywhere but their own house, or back on the house of the spouse they live apart from).
-    const leaving = dropped && !apart.has(id) && spousesHere(id).length > 0 && target !== from;
-    const returning = dropped && apart.has(id) && target !== null && target !== from && spousesAway(id).some((sp) => L.home.get(sp).i === target);
-    if (!leaving && !returning) { drag = null; p?.g.classList.remove('dragging'); return; }
+    // Not onto a building: out of the house (a spouse who is at home, dropped anywhere but their own house), or back on the house of
+    // the spouse they live apart from.
+    const leaving = dropped && mode === 'home' && !apart.has(id) && spousesHere(id).length > 0 && house !== home;
+    const returning = dropped && apart.has(id) && house !== null && house !== home && spousesAway(id).some((sp) => L.home.get(sp).i === house);
+    if (!leaving && !returning) return putBack();
     p.hold = true;
     if (leaving) apart.add(id); else apart.delete(id);
     keepApart();
@@ -389,11 +391,14 @@
   svg.addEventListener('pointerup', endDrag);
   svg.addEventListener('pointercancel', endDrag);
   async function moveStudent(id, from, to) {
-    const old = lastView.tables.Enrollments.rows.find((r) => r.Student === id && r.School === from);
-    if (!old) throw new Error(`The town has no row that says ${id} attends ${from}`);
-    const there = lastView.tables.Enrollments.rows.some((r) => r.Student === id && r.School === to);
-    const edits = [{ op: 'remove', table: 'Enrollments', key: old.EnrollmentId }];
-    if (!there) edits.push({ op: 'insert', table: 'Enrollments', values: { EnrollmentId: `${id}|attends|${to}`, Reasoning: old.Reasoning, Student: id, School: to } });
+    const rows = lastView.tables.Enrollments.rows;
+    const old = from === null ? null : rows.find((r) => r.Student === id && r.School === from);
+    if (from !== null && !old) throw new Error(`The town has no row that says ${id} attends ${from}`);
+    const there = rows.some((r) => r.Student === id && r.School === to);
+    const edits = old ? [{ op: 'remove', table: 'Enrollments', key: old.EnrollmentId }] : [];
+    // The world a new row belongs to is the town's one (every row of the town says it).
+    const reasoning = old?.Reasoning ?? lastView.tables.Individuals.rows.find((r) => r.IndividualId === id).Reasoning;
+    if (!there) edits.push({ op: 'insert', table: 'Enrollments', values: { EnrollmentId: `${id}|attends|${to}`, Reasoning: reasoning, Student: id, School: to } });
     const res = await fetch('/api/sdlaf/edit', { method: 'POST', headers: { 'content-type': 'application/json', ...(engine() ? { 'X-ERB-Backend': engine() } : {}) }, body: JSON.stringify({ edits }) });
     const body = await res.json();
     if (!res.ok) throw new Error(body.error || `/api/sdlaf/edit answered ${res.status}`);
@@ -498,7 +503,7 @@
     layout: () => L,
     busAt: (bus, at = u) => busAt(bus, at),
     apart: () => [...apart],
-    drop: (id, school) => moveStudent(id, L.school.get(id).id, school),
+    drop: (id, school) => moveStudent(id, plan.attends[id] ?? null, school),
     redraw() { layout(); drawStatic(); syncPeople(); notes(); },
   };
   guard().then(() => requestAnimationFrame(frame));

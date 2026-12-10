@@ -204,11 +204,25 @@ test('children at school are dragged from one school to another: the town change
     await page.drag(ax, ay, 60, 120);
     await new Promise((r) => setTimeout(r, 600));
     assert.deepEqual(await attends(), before, 'a drop on the sky changes nothing');
-    // Somebody who is not at school cannot be picked up.
+    // Anybody can be dragged onto a school, whether or not they were at one: Marvin, who lives alone and goes nowhere, goes to the other school.
     await page.run(`street.setTime(0.05)`);
+    await new Promise((r) => setTimeout(r, 900));
     const [mx, my] = await centre('.person[data-person="Marvin"] .ring');
-    await page.drag(mx, my, nx, ny);
-    assert.deepEqual(await attends(), before);
+    const [nx2, ny2] = await centre(`.school[data-school="${NORTH}"] > rect`);
+    await page.drag(mx, my, nx2, ny2);
+    await page.until(`street.plan().attends.Marvin === '${NORTH}'`, 'Marvin attends the other school');
+    assert.ok((await attends()).includes(`Marvin>${NORTH}`));
+    // And onto a plain building too: with the rule that makes a place a school off, the first school is only a building, and dragging
+    // Marvin onto it makes him attend that one instead.
+    await app.api('POST', '/api/rules/domain/switch', { on: false });
+    await page.until(`document.querySelector('.building[data-building="${SPE}"]')`, 'the first school as a plain building');
+    await new Promise((r) => setTimeout(r, 900));
+    const [m2x, m2y] = await centre('.person[data-person="Marvin"] .ring');
+    const [bx2, by2] = await centre(`.building[data-building="${SPE}"] > rect`);
+    await page.drag(m2x, m2y, bx2, by2);
+    await page.until(`street.plan().unknown.length === 1`, 'the street looks again');
+    const after2 = await attends();
+    assert.ok(after2.includes(`Marvin>${SPE}`) && !after2.includes(`Marvin>${NORTH}`), `Marvin moved to the building: ${after2}`);
   } finally { await page.close(); app.stop(); }
 });
 

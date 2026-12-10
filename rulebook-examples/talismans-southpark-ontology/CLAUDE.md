@@ -423,7 +423,7 @@ previous app. And, the same day: "the new app should be at a different route. Li
   to the town on any tab is on the street within seconds. `node --test testing/app/street.test.mjs` holds the rules (Node, on
   rows made for the purpose) and the day (a real browser, on the real model). The school office page stays in `office/`,
   unlinked from the line.
-- **The street edits the town in one way (2026-12-10)**: a child who is at school is dragged onto another school (`startDrag`, `moveStudent` in
+- **The street edits the town in one way (2026-12-10)**: anybody is dragged onto a school or any other building (`startDrag`, `moveStudent` in
   `street.js`): one `POST /api/sdlaf/edit` (remove the child's `Enrollments` row at the old school, insert one at the new), then the street
   looks again at once, so which schools are big is the model's own answer; the stop's graph is told (`erb-changed`). Nothing else on the street
   writes. A child whose school is big wears a bus badge, read from the model's `AttendsBigSchool` (`plan.people[].bigSchool`). The speed is 4x with
