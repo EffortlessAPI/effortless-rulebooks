@@ -16,7 +16,7 @@ const SPE = 'SouthParkElementary';
 
 // A town as the model answers it, with only the columns the street reads.
 function town({ people, schools = [], parents = [], spouses = [], attends = [], big = [] }) {
-  const ind = [...people, ...schools].map((id, i) => ({ IndividualId: id, Label: id, SortOrder: i, IsSchool: schools.includes(id) ? true : null, IsBigSchool: big.includes(id) ? true : null, BigSchoolAtLeast: 3 }));
+  const ind = [...people, ...schools].map((id, i) => ({ IndividualId: id, Label: id, SortOrder: i, IsSchool: schools.includes(id) ? true : null, IsBigSchool: big.includes(id) ? true : null, BigSchoolAtLeast: 3, AttendsBigSchool: attends.some(([who, school]) => who === id && big.includes(school)) ? true : null }));
   return { tables: { Individuals: { rows: ind },
     Parenthoods: { rows: parents.map(([parent, child]) => ({ Parent: parent, Child: child, ParentOfHolds: true })) },
     Marriages: { rows: spouses.map(([a, b]) => ({ PartnerA: a, PartnerB: b })) },
@@ -40,6 +40,9 @@ test('the rules of the street: spouses live together, every child lives with the
   assert.deepEqual(p.structures.map((x) => [x.id, x.kind]), [['School', 'school']]);
   const w = plan(town({ people: ['A', 'B', 'Place', 'Hall'], schools: ['School'], attends: [['B', 'Place'], ['A', 'School']] }));
   assert.deepEqual(w.structures.map((x) => [x.id, x.kind]), [['Place', 'building'], ['School', 'school']], 'a place somebody attends is a building, and stays one until it is a school');
+  // A child at a big school carries the badge (the model's own AttendsBigSchool); a child at a small one, or at none, does not.
+  const b = plan(town({ people: ['A', 'B', 'C'], schools: ['Big', 'Small'], attends: [['A', 'Big'], ['B', 'Small']], big: ['Big'] }));
+  assert.deepEqual(b.people.map((x) => [x.id, x.bigSchool]), [['A', true], ['B', false], ['C', false]]);
   // A child who attends a place nothing says is a school yet is nobody's schoolchild, and the place is no house; the child still lives with the parent.
   const s = town({ people: ['A', 'B', 'Place'], parents: [['A', 'B']], attends: [['B', 'Place']] });
   assert.deepEqual(homes(plan(s)), ['A+B']);
@@ -75,6 +78,14 @@ test('the day on the street, on the real model: on foot to a small school, by bu
     assert.equal(await speedOf(), '10,true', 'FF is 10x');
     await page.run(`document.getElementById('ff').click()`);
     assert.equal(await speedOf(), '4,false', 'and back');
+    assert.equal(await page.run(`document.getElementById('speed')`), null, 'there is no speed to choose: 4x, and FF');
+    // The choice is remembered: FF stays on after the page is loaded again.
+    await page.run(`document.getElementById('ff').click()`);
+    await page.run(`location.reload()`);
+    await page.until(`window.street && street.plan()`, 'the street again');
+    assert.equal(await speedOf(), '10,true', 'FF is still on');
+    await page.run(`document.getElementById('ff').click()`);
+    assert.equal(await speedOf(), '4,false');
     assert.equal(await page.run(`document.querySelectorAll('.neon').length`), 0, 'a school that is not big has no neon sign');
     // One student: he walks. At home at dawn, on the sidewalk on the way, at school during the day, on the sidewalk again, and home.
     assert.equal((await at('Stan', 0.05)).mode, 'home');
@@ -130,5 +141,58 @@ test('the day on the street, on the real model: on foot to a small school, by bu
     await page.until(`street.plan().schools[0]?.big === false && document.querySelector('.school .neon.flicker-off[data-neon="off"]')`, 'the neon sign flickers out');
     // The page says why somebody lives where they do, in the model's own words.
     assert.match((await page.run(`street.plan().why.Kyle.join(' ')`)), /no parent/);
+  } finally { await page.close(); app.stop(); }
+});
+
+test('children at school are dragged from one school to another: the town changes at once and what is big is worked out again; a child at a big school wears a bus', async () => {
+  const app = await startApp({ engine: 'typescript', port: 43268 });
+  const page = await openPage('http://127.0.0.1:43268/sdlaf-model/street/');
+  const NORTH = 'NorthParkElementary';
+  const centre = (selector) => page.run(`(() => { const r = document.querySelector(${JSON.stringify(selector)}).getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 2]; })()`);
+  const attends = async () => (await app.api('GET', '/api/sdlaf')).tables.Enrollments.rows.map((r) => `${r.Student}>${r.School}`).sort();
+  try {
+    await page.size(1500, 800);
+    await app.api('POST', '/api/scenarios/all/run', {});
+    await app.api('POST', '/api/rules/domain/switch', { on: true });
+    for (const who of ['Kyle', 'Shelly']) await app.api('POST', '/api/sdlaf/edit', { edits: [{ op: 'insert', table: 'Enrollments', values: { EnrollmentId: `${who}|attends|${SPE}`, Reasoning: 'south-park', Student: who, School: SPE } }] });
+    // A second school, stated as one.
+    await app.api('POST', '/api/sdlaf/edit', { edits: [{ op: 'insert', table: 'Individuals', values: { IndividualId: NORTH, Label: 'North Park Elementary', Reasoning: 'south-park', SortOrder: 9, IsAssertedSchool: true } }] });
+    await page.until(`window.street && street.plan()?.schools.length === 2`, 'two schools');
+    await page.run(`street.setTime(0.4)`);
+    await page.until(`street.plan().schools.find((s) => s.id === '${SPE}').big === true`, 'South Park Elementary is big with three students');
+    assert.deepEqual(await page.run(`street.plan().people.filter((p) => p.bigSchool).map((p) => p.id).sort()`), ['Kyle', 'Shelly', 'Stan'], 'the three at the big school are marked');
+    await page.until(`document.querySelectorAll('.person .badge').length === 3`, 'each wears the bus');
+    assert.equal(await page.run(`document.querySelector('.person[data-person="Marvin"] .badge')`), null, 'and nobody else does');
+    await page.run(`for (const p of document.querySelectorAll('.person')) p.dataset.mode`);
+    await page.until(`document.querySelector('.person[data-person="Kyle"]')?.dataset.mode === 'school'`, 'Kyle at school');
+    await new Promise((r) => setTimeout(r, 800));
+    // Drag Kyle onto the other school with the mouse: the town has the change, and the big school is no longer big.
+    const [kx, ky] = await centre('.person[data-person="Kyle"] .ring');
+    const [nx, ny] = await centre(`.school[data-school="${NORTH}"] > rect`);
+    await page.drag(kx, ky, nx, ny);
+    await page.until(`street.plan().schools.find((s) => s.id === '${SPE}').students.length === 2`, 'two students left');
+    assert.deepEqual((await attends()).filter((r) => r.startsWith('Kyle')), [`Kyle>${NORTH}`], 'the town says Kyle attends the other school, and no longer this one');
+    const after = await page.run(`street.plan().schools.map((s) => [s.id, s.students.length, s.big])`);
+    assert.deepEqual(after.sort(), [[NORTH, 1, false], [SPE, 2, false]].sort(), 'neither is big now');
+    assert.equal(await page.run(`document.querySelectorAll('.person .badge').length`), 0, 'so nobody wears the bus');
+    assert.equal(await page.run(`document.querySelectorAll('.parking-lot').length`), 0, 'the lot goes with it');
+    assert.ok(await page.run(`[...document.querySelectorAll('.neon')].every((n) => n.dataset.neon === 'off')`), 'and the sign flickers out');
+    // And back: the first school has three again, the sign flickers on, the three wear the bus.
+    const [bx, by] = await centre('.person[data-person="Kyle"] .ring');
+    const [sx, sy] = await centre(`.school[data-school="${SPE}"] > rect`);
+    await page.drag(bx, by, sx, sy);
+    await page.until(`street.plan().schools.find((s) => s.id === '${SPE}').big === true && document.querySelectorAll('.person .badge').length === 3`, 'big again, three badges');
+    assert.ok(await page.run(`!!document.querySelector('.school .neon.flicker-on')`), 'the sign flickers on');
+    // Dropped on nothing, a child goes back and nothing changes.
+    const before = await attends();
+    const [ax, ay] = await centre('.person[data-person="Stan"] .ring');
+    await page.drag(ax, ay, 60, 120);
+    await new Promise((r) => setTimeout(r, 600));
+    assert.deepEqual(await attends(), before, 'a drop on the sky changes nothing');
+    // Somebody who is not at school cannot be picked up.
+    await page.run(`street.setTime(0.05)`);
+    const [mx, my] = await centre('.person[data-person="Marvin"] .ring');
+    await page.drag(mx, my, nx, ny);
+    assert.deepEqual(await attends(), before);
   } finally { await page.close(); app.stop(); }
 });

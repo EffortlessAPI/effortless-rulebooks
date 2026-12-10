@@ -23,6 +23,10 @@ h2 { margin: 0 0 6px; font-size: 0.95rem; }
 .tag { display: inline-block; padding: 0 7px; border-radius: 999px; font-size: 0.75rem; font-weight: 600; background: #fff3c4; color: #6b4e00; margin-left: 6px; }
 .tag.walk { background: #dff3e6; color: #17603a; }
 .person { cursor: default; }
+.person[data-mode=school] { cursor: grab; }
+.person.dragging { cursor: grabbing; pointer-events: none; filter: drop-shadow(0 6px 6px rgb(0 0 0 / 0.35)); }
+#street.dragging { cursor: grabbing; touch-action: none; }
+.school.drop > rect:first-of-type { stroke: #4b32c3; stroke-width: 5; }
 .person text { font: 600 10px Figtree, system-ui, sans-serif; fill: #1c2a3a; paint-order: stroke; stroke: #ffffffcc; stroke-width: 3px; text-anchor: middle; }
 .person .ring { fill: #fff; stroke: #1c2a3a; stroke-width: 2; }
 .person.lit .ring { stroke: var(--accent); stroke-width: 4; }

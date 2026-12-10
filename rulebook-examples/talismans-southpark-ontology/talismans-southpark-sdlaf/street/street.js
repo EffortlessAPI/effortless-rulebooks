@@ -24,7 +24,7 @@
   // ---------------------------------------------------------------------------------------------- the street
   const H = 470, WALK_Y = 292, CURB_Y = 302, LANE_Y = 330, LAWN_Y = 274, DOOR_Y = 250, PARK_Y = 276;
   const PALETTE = ['#f2b8a2', '#a9d3ff', '#c9e4a3', '#f7e08a', '#d9b8f0', '#9fe0d6'];
-  let plan = null, L = null, playing = true, chosen = 4, fast = false, speed = 4, u = 0.05, day = 1, last = 0;
+  let plan = null, L = null, playing = true, fast = false, speed = 4, u = 0.05, day = 1, last = 0;
   const people = new Map();          // id -> { g, cur: {x, y}, lit }
   let buses = [];                    // one per big school
   const wasBig = new Map();          // school id -> was it big when the street was last drawn (the neon sign flickers when that changes)
@@ -280,13 +280,70 @@
         if (q.image) { const img = mk('image', { href: q.image, x: -16, y: -16, width: 32, height: 32, preserveAspectRatio: 'xMidYMin slice', 'clip-path': 'url(#face)' }, body); img.setAttribute('referrerpolicy', 'no-referrer'); }
         const name = mk('text', { class: 'name', y: 31 }, g); name.textContent = q.label;
         mk('title', {}, g);
+        g.addEventListener('pointerdown', (e) => startDrag(q.id, e));
         g.addEventListener('pointerenter', () => highlight(q.id, true));
         g.addEventListener('pointerleave', () => highlight(q.id, false));
         p = { g, cur: null };
         people.set(q.id, p);
       }
       p.g.querySelector('title').textContent = `${q.label}: ${(plan.why[q.id] || []).join('; ')}`;
+      // A child at a big school wears a little bus on their picture: the bus takes them there and back.
+      const badge = p.g.querySelector('.badge');
+      if (q.bigSchool && !badge) {
+        const b = mk('g', { class: 'badge', transform: 'translate(11 11)' }, p.g.querySelector('.body'));
+        mk('circle', { r: 9, fill: '#fff', stroke: '#1c2a3a', 'stroke-width': 1.5 }, b);
+        mk('rect', { x: -7, y: -4.5, width: 14, height: 8, rx: 2, fill: '#f6c21a', stroke: '#1c2a3a', 'stroke-width': 1 }, b);
+        for (const wx of [-5, -1.5, 2]) mk('rect', { x: wx, y: -3, width: 3, height: 3, fill: '#cfe8ff' }, b);
+        for (const wx of [-4, 4]) mk('circle', { cx: wx, cy: 4, r: 1.7, fill: '#1c2a3a' }, b);
+        mk('title', {}, b).textContent = 'Goes to a big school: the school bus takes them there and back';
+      } else if (!q.bigSchool && badge) badge.remove();
     }
+  }
+  // Drag a child who is at school onto another school: they go to that one from then on, and what is big is worked out again
+  // at once (the town's own rows say so, on the engine picked in the header). A drop anywhere else puts them back.
+  let drag = null, lastView = null;
+  const toSvg = (e) => { const m = svg.getScreenCTM().inverse(), pt = svg.createSVGPoint(); pt.x = e.clientX; pt.y = e.clientY; const r = pt.matrixTransform(m); return { x: r.x, y: r.y }; };
+  const schoolAt = (e) => document.elementsFromPoint(e.clientX, e.clientY).map((el) => el.closest?.('.school')).find(Boolean)?.dataset.school || null;
+  function startDrag(id, e) {
+    if (e.button !== 0 || drag || !where(id, u).mode.startsWith('school')) return;
+    const p = people.get(id), from = L.school.get(id)?.id;
+    if (!p || !from) return;
+    e.preventDefault();
+    drag = { id, from, pointer: e.pointerId, pos: toSvg(e) };
+    p.g.classList.add('dragging');
+    layers.people.append(p.g);
+    svg.setPointerCapture(e.pointerId);
+    svg.classList.add('dragging');
+  }
+  svg.addEventListener('pointermove', (e) => {
+    if (!drag || e.pointerId !== drag.pointer) return;
+    drag.pos = toSvg(e);
+    const over = schoolAt(e);
+    for (const el of svg.querySelectorAll('.school')) el.classList.toggle('drop', !!over && el.dataset.school === over && over !== drag.from);
+  });
+  const endDrag = async (e) => {
+    if (!drag || e.pointerId !== drag.pointer) return;
+    const { id, from } = drag, p = people.get(id), target = e.type === 'pointerup' ? schoolAt(e) : null;
+    for (const el of svg.querySelectorAll('.school.drop')) el.classList.remove('drop');
+    svg.classList.remove('dragging');
+    try { svg.releasePointerCapture(e.pointerId); } catch { /* already let go */ }
+    if (!target || target === from) { drag = null; p?.g.classList.remove('dragging'); return; }
+    p.hold = true;                       // stays where it was dropped until the town has answered
+    try { await moveStudent(id, from, target); } catch (err) { console.error(err); say(err.message); } finally { drag = null; p.hold = false; p.g.classList.remove('dragging'); }
+  };
+  svg.addEventListener('pointerup', endDrag);
+  svg.addEventListener('pointercancel', endDrag);
+  async function moveStudent(id, from, to) {
+    const old = lastView.tables.Enrollments.rows.find((r) => r.Student === id && r.School === from);
+    if (!old) throw new Error(`The town has no row that says ${id} attends ${from}`);
+    const there = lastView.tables.Enrollments.rows.some((r) => r.Student === id && r.School === to);
+    const edits = [{ op: 'remove', table: 'Enrollments', key: old.EnrollmentId }];
+    if (!there) edits.push({ op: 'insert', table: 'Enrollments', values: { EnrollmentId: `${id}|attends|${to}`, Reasoning: old.Reasoning, Student: id, School: to } });
+    const res = await fetch('/api/sdlaf/edit', { method: 'POST', headers: { 'content-type': 'application/json', ...(engine() ? { 'X-ERB-Backend': engine() } : {}) }, body: JSON.stringify({ edits }) });
+    const body = await res.json();
+    if (!res.ok) throw new Error(body.error || `/api/sdlaf/edit answered ${res.status}`);
+    await refresh();
+    if (window.parent !== window) window.parent.postMessage({ type: 'erb-changed' }, location.origin);       // the town's graph beside this page looks at once
   }
   function highlight(id, on) {
     people.get(id)?.g.classList.toggle('lit', on);
@@ -327,9 +384,10 @@
       const t = where(id, u);
       if (t.mode === 'home') home.add(L.home.get(id).i);
       if (!p.cur) p.cur = { x: t.x, y: t.y };
-      p.cur.x += (t.x - p.cur.x) * alpha; p.cur.y += (t.y - p.cur.y) * alpha;
+      if (drag?.id === id) p.cur = { x: drag.pos.x, y: drag.pos.y - 6 };            // carried by the pointer
+      else if (!p.hold) { p.cur.x += (t.x - p.cur.x) * alpha; p.cur.y += (t.y - p.cur.y) * alpha; }
       const bob = t.mode === 'walk' ? Math.sin(performance.now() / 70 + id.length) * 2 : 0;
-      p.g.setAttribute('transform', `translate(${p.cur.x.toFixed(1)} ${(p.cur.y + bob).toFixed(1)}) scale(${t.s})`);
+      p.g.setAttribute('transform', `translate(${p.cur.x.toFixed(1)} ${(p.cur.y + bob).toFixed(1)}) scale(${drag?.id === id ? 1.15 : t.s})`);
       p.g.querySelector('.name').style.display = t.mode === 'ride' ? 'none' : '';
       p.g.dataset.mode = t.mode;
     }
@@ -347,17 +405,19 @@
     const view = await res.json();
     if (!res.ok) throw new Error(view.error || `/api/sdlaf answered ${res.status}`);
     const next = window.StreetPlan.plan(view), key = JSON.stringify(next);
+    lastView = view;
     if (key === seen) return;
-    seen = key; plan = next;
+    seen = key; plan = next; lastView = view;
     $('hint').textContent = plan.unknown.length ? `${plan.unknown.map((p) => p.label).join(' and ')} ${plan.unknown.length === 1 ? 'is' : 'are'} attended, but nothing says ${plan.unknown.length === 1 ? 'it is a school' : 'they are schools'} yet: a rule concludes that (the Domain and range rule). Until then nobody walks there.` : '';
     layout(); drawStatic(); syncPeople(); notes();
     say('');
   }
   const guard = () => refresh().catch((e) => { console.error(e); say(e.message); });
   $('play').addEventListener('click', () => { playing = !playing; $('play').textContent = playing ? 'Pause' : 'Play'; $('play').setAttribute('aria-pressed', String(playing)); });
-  // The day starts at 4x; FF holds it at 10x until it is pressed again, and then it is the chosen speed once more.
-  const setSpeed = () => { speed = fast ? 10 : chosen; $('ff').setAttribute('aria-pressed', String(fast)); };
-  $('speed').addEventListener('change', (e) => { chosen = Number(e.target.value); setSpeed(); });
+  // The day runs at 4x; FF makes it 10x until it is pressed again. The choice is kept in this browser.
+  const FAST_KEY = 'southpark.street.fast';
+  try { fast = localStorage.getItem(FAST_KEY) === 'true'; } catch { /* a private window: not kept */ }
+  const setSpeed = () => { speed = fast ? 10 : 4; $('ff').setAttribute('aria-pressed', String(fast)); try { localStorage.setItem(FAST_KEY, String(fast)); } catch { /* not kept */ } };
   $('ff').addEventListener('click', () => { fast = !fast; setSpeed(); });
   setSpeed();
   $('clock').addEventListener('input', (e) => { u = Number(e.target.value); });
@@ -371,6 +431,7 @@
     plan: () => plan,
     layout: () => L,
     busAt: (bus, at = u) => busAt(bus, at),
+    drop: (id, school) => moveStudent(id, L.school.get(id).id, school),
     redraw() { layout(); drawStatic(); syncPeople(); notes(); },
   };
   guard().then(() => requestAnimationFrame(frame));
