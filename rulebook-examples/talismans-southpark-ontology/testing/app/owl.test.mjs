@@ -146,7 +146,8 @@ test('the build\'s ontology/ file and the published namespace are the export of 
 // answered 400 with JSON, which the browser saved as a failed "ontology.json", unless one of those had run first.
 test('the OWL download works on a Python that has no rdflib of its own, before anything else has asked for it', async () => {
   const real = execFileSync('python3', ['-c', 'import sys; print(sys.executable)'], { encoding: 'utf8' }).trim();
-  const pydeps = path.join(os.tmpdir(), 'southpark-pydeps');
+  const tag = execFileSync(real, ['-c', 'import sys; print(sys.implementation.cache_tag)'], { encoding: 'utf8' }).trim();
+  const pydeps = path.join(os.tmpdir(), `southpark-pydeps-${tag}`);   // the folder engines.mjs installs into for this python3
   const has = () => { try { execFileSync(real, ['-S', '-c', 'import rdflib, pyoxigraph, pyshacl, owlrl'], { env: { ...process.env, PYTHONPATH: pydeps }, stdio: 'ignore' }); return true; } catch { return false; } };
   // What the app installs for itself on a site (engines.mjs); made here once, since the bare Python below has no pip.
   if (!has()) execFileSync(real, ['-m', 'pip', 'install', '--quiet', '--target', pydeps, 'rdflib', 'pyoxigraph', 'pyshacl'], { stdio: 'inherit' });
@@ -159,6 +160,29 @@ test('the OWL download works on a Python that has no rdflib of its own, before a
     const { text, disposition } = await turtleOf(app);
     assert.match(text, /a owl:Ontology/);
     assert.match(disposition, /filename="southpark\.ttl"/);
+  } finally { await app.stop(); }
+});
+
+// A python3 that has the packages of its own uses them and is never handed the installed folder (engines.mjs). Until
+// 2026-12-11 one folder served every python3 on the machine and came first on the path: packages another python3 had
+// put there (Homebrew's, which has none of its own) were read before 3.13's own, pyshacl could not be imported, and the
+// walkthrough film's OWL stop stopped with "OWL needs the Python packages ...". The folder here holds packages that
+// cannot be imported, under the old name and the new one.
+test('a Python that has the packages of its own uses them, whatever another Python left in the installed folder', async (t) => {
+  try { execFileSync('python3', ['-c', 'import rdflib, pyoxigraph, pyshacl, owlrl'], { stdio: 'ignore' }); }
+  catch { return t.skip('this python3 has not the packages of its own: the case does not arise here'); }
+  const tmp = tempDir('southpark-pydeps-left-');
+  const tag = execFileSync('python3', ['-c', 'import sys; print(sys.implementation.cache_tag)'], { encoding: 'utf8' }).trim();
+  for (const dir of ['southpark-pydeps', `southpark-pydeps-${tag}`]) {
+    for (const pkg of ['rdflib', 'pyshacl']) {
+      fs.mkdirSync(path.join(tmp, dir, pkg), { recursive: true });
+      fs.writeFileSync(path.join(tmp, dir, pkg, '__init__.py'), 'raise ImportError("a package another python3 left here")\n');
+    }
+  }
+  const app = await startApp({ port: PORT, engine: 'typescript', env: { TMPDIR: `${tmp}/` } });
+  try {
+    const { text } = await turtleOf(app);
+    assert.match(text, /a owl:Ontology/);
   } finally { await app.stop(); }
 });
 
