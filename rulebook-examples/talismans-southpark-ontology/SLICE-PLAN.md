@@ -151,6 +151,36 @@ ones are done)
 
 ### The ten-part series: One Model, Ten Forms (Part B)
 
+**Each form is now a full video and a 30 second short, and parts 1 to 5 are scripted (owner, 2026-12-10).** "These
+should probably not be shorts. Or - let's have there be a 30 second short that is a clickbait teaser for the full
+video that would be a regular horizontal orientation where we can actually record the app." In `effortless-videos`,
+`series/27-one-model-ten-forms/`: `01` to `05` are full videos (landscape, six beats of about a minute, filmed on this
+app) and `01a` to `05a` their vertical shorts; `CAMPAIGN.md` there is the plan for the week of 2026-12-14. Where the
+shape below ("ten vertical shorts", the lap table) differs, that file and the series README are current. What this
+app has to know about it:
+
+- **The scripts are one storyline on this town, kept as versions**, each part starting from the version the part
+  before saved (not from Start blank): v1 the rulebook file; v2 "Two more students" (Shelly, then Kyle, dragged onto
+  the school on the street: a big school, the bus); the same two facts typed as Turtle from v1, where Save answers
+  "These say the same as v2"; v3 "Kyle's parents move to town" (five records of LinkML data; Kyle, Sheila and Gerald
+  share a house on the street); v4 "Grandparents" (Property chain ticked in Rules; Disjoint on and "Randy is parent
+  of Sharon" added as a row: a contradiction HermiT finds too; one undo).
+- **All of it was walked on a private copy of the app** (`startApp`, commit `bf668cb9`, 2026-12-10) and held: the
+  same two facts stated through the street, the Turtle, the LinkML data, the concept table `attends` or Add a row in
+  Statements are one version (the pending version's `twin`); ticking `IsStated` on the raw Statements rows is not (it
+  does not number the fact). A change that breaks any step of that storyline breaks a script: the storyline is a
+  good candidate for a test beside `lap.test.mjs`.
+- **Seen on that walk and on the running app, not changed (the app had another session's work in progress):**
+  1. The town's big school setting (`Reasoning.BigSchoolAtLeast`) is outside Undo, Save, Switch and Discard: changing
+     it counts as 1 unsaved change, Undo answers "There is nothing to undo", Save answers "Nothing to save", and a
+     switch to another version leaves the number as it was. Parts 1 and 2 type it back by hand.
+  2. The graph beside a stop said `The SDLAF rulebook has no page text "stated-title"` on the running app (the
+     committed town rulebook has the text; the running app's rows did not).
+  3. On a page that is no stop (`/file.html`, `/versions.html`) the line of stops in the band drew as large white
+     pills with a very large Discuss button. Parts 1, 3 and 5 film those pages.
+- **Compare's number depends on the stop**: the town model's engines on a stop of the town's form (5,484 values at
+  v1), the ontology's on a stop of the ontology's form (46,768). The scripts name the stop they press it on.
+
 **The series exists, and the campaign's list of ten changed (owner, 2026-12-09).** `effortless-videos`,
 `series/27-one-model-ten-forms/` (its `README.md` is the series' own account): `00-same-coffee-in-every-cup` is the
 base film (the coffee video, v7, with its source in `film/`, a music cut and a narrated cut), and `01` to `10` are
