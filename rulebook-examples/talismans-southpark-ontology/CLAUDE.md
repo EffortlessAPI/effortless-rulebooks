@@ -434,7 +434,7 @@ previous app. And, the same day: "the new app should be at a different route. Li
   too (so a grandparent lives alone); a child whose parents live in two houses is `shared` between them and the street picks the house at
   random at every layout and every new day. `apart` (a spouse dragged out of the house, onto the sky or any other house; back on their spouse's
   house to undo) is the street's own state in `localStorage` (`southpark.street.apart`): the town has no fact for where people live, so none
-  is written. Parents do not walk children to school (removed in e92569e4): a child who walks, walks alone.
+  is written. Parents do not walk children to school (removed in c28dd105): a child who walks, walks alone.
 - **A student wears a graduation cap on a badge (2026-12-11; owner: "student credentials")**: anybody the model's `IsStudent` says is one (stated, or concluded by Domain and range) has a blue badge with a white mortarboard at the lower left of their picture, as the big school's bus badge is at the lower right (`.student-badge` beside `.badge` in `syncPeople`, `plan.people[].student`); both can be worn. `testing/app/street.test.mjs` holds both.
 - **The street's badges on the graph (2026-12-11; owner: "consistent markers so that we are always showing a consistent state")**: beside a
   stop (`?frame=graph`) each individual wears the street's markers while their class holds: a cap for a student, a bus for one at a big
