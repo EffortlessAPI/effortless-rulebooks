@@ -799,7 +799,10 @@
       for (const s2 of L.schools) if (p.cur.x >= s2.x && p.cur.x <= s2.x + s2.w && p.cur.y < 246 + DY && p.cur.y > (s2.big ? 122 : 186) + DY) { clipId = s2.clipId; break; }
       if (clipId) p.wrap.setAttribute('clip-path', `url(#${clipId})`); else p.wrap.removeAttribute('clip-path');
       const yard = sch?.play && p.cur.x > sch.x + sch.w;
-      const wantSize = clipId ? 0.5 : (sch?.play && phase >= 1) && yard ? 0.5 + 0.12 * sch.play / 150 : sch && phase === 2 ? goal.s : INSIDE + (1 - INSIDE) * grown;
+      // (the play spot's own size only for somebody who is at one: a child still inside the house when the day is moved into
+      // play time is on the way to the front door, which has no size, and a size that is not a number stays one for good)
+      const atPlay = sch && phase === 2 && goal.s !== undefined;
+      const wantSize = clipId ? 0.5 : (sch?.play && phase >= 1) && yard ? 0.5 + 0.12 * sch.play / 150 : atPlay ? goal.s : INSIDE + (1 - INSIDE) * grown;
       p.size = p.size === undefined ? wantSize : p.size + (wantSize - p.size) * alpha;
       const size = p.size;
       p.parts.torso.setAttribute('opacity', String(Math.max(0, Math.min(1, (grown - 0.45) / 0.4))));

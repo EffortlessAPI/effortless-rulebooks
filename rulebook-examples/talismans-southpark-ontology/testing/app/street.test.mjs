@@ -404,6 +404,33 @@ test('at school the children play in the playground, not in front of it', async 
   } finally { await page.close(); app.stop(); }
 });
 
+// 2026-12-10, found filming: a child still inside the house when the day is moved into play time (the clock's slider, or a page
+// opened at midday) was drawn at no size in the picture's top corner until the page was loaded again. On the way to the door
+// they have no play spot yet, and the size was read off one: scale(NaN), which the test above cannot see (it reads the
+// attribute's translate; the browser throws the whole transform away).
+test('a child who is at home when the day is moved to school time is still drawn: nobody has a size that is not a number', async () => {
+  const app = await startApp({ engine: 'typescript', port: 43277 });
+  const page = await openPage('http://127.0.0.1:43277/sdlaf-model/street/');
+  try {
+    await page.size(1500, 1900);
+    await app.api('POST', '/api/scenarios/all/run', {});
+    await app.api('POST', '/api/rules/domain/switch', { on: true });
+    for (const who of ['Kyle', 'Shelly']) await app.api('POST', '/api/sdlaf/edit', { edits: [{ op: 'insert', table: 'Enrollments', values: { EnrollmentId: `${who}|attends|${SPE}`, Reasoning: 'south-park', Student: who, School: SPE } }] });
+    await page.until(`window.street && street.plan()?.schools[0]?.students.length === 3`, 'three students');
+    const sizes = () => page.run(`Object.fromEntries([...document.querySelectorAll('[data-person]')].map((g) => [g.dataset.person, (/scale\\(([^)]*)\\)/.exec(g.getAttribute('transform') || '') || [])[1]]))`);
+    // the day is moved the way a person moves it: the clock's own slider
+    const slide = (to) => page.run(`(() => { const c = document.getElementById('clock'); c.value = String(${to}); c.dispatchEvent(new Event('input', { bubbles: true })); })()`);
+    await slide(0.02);                                          // everybody at home, inside
+    await new Promise((r) => setTimeout(r, 900));
+    await slide(0.4);                                           // and the day is moved to the middle of school
+    for (const wait of [200, 1200, 2500]) {
+      await new Promise((r) => setTimeout(r, wait));
+      const now = await sizes();
+      for (const [id, size] of Object.entries(now)) assert.ok(Number.isFinite(Number(size)) && Number(size) > 0, `${id} is drawn at a size (scale(${size})) ${wait} ms on`);
+    }
+  } finally { await page.close(); app.stop(); }
+});
+
 test('the bus turns: down the right side nose on and tail on, round the end of the street, and backs into its place side on', async () => {
   const app = await startApp({ engine: 'typescript', port: 43279 });
   const page = await openPage('http://127.0.0.1:43279/sdlaf-model/street/');
