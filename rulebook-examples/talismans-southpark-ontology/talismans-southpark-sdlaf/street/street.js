@@ -181,7 +181,7 @@
     for (const s of schools.filter((z) => z.big && z.students.length)) {
       const stops = [...new Set(s.students.map((m) => L.home.get(m).i))].sort((p, q) => houses[q].cx - houses[p].cx);
       const park = { x: s.lotX, y: PARK_Y + DY }, stop = { x: s.lotX - 46, y: LBW };
-      const endB = 30, endA = Math.max(30, houses[stops.at(-1)].cx - 70);
+      const endB = 72, endA = Math.max(72, houses[stops.at(-1)].cx - 70);          // (room at the west end for the bus to turn on its circle without leaving the picture)
       const lap = (first) => rounded([first,
         { x: endB + 12, y: LBW }, ...uTurn(endB + 12, LBW, LBE), { x: VN, y: LBE }, { x: VN, y: LAW },
         ...stops.map((i) => ({ x: houses[i].cx, y: LAW, key: i, dwell: true })),
@@ -450,63 +450,66 @@
       for (const r of st.windowRects || []) mk('rect', { ...r, y: r.y + DY }, c);
     });
     buses = [...L.buses.values()].map((b) => {
-      const g = mk('g', { class: 'bus', 'data-bus': b.school.id }, layers.buses);
-      const inner = mk('g', { class: 'bus-body' }, g);
-      mk('ellipse', { cx: 0, cy: 14, rx: 40, ry: 3.5, fill: 'rgba(0,0,0,0.25)' }, inner);
-      const views = busViews(inner);
+      const g = mk('g', { class: 'bus', 'data-bus': b.school.id }, layers.buses), body = mk('g', { class: 'bus-body' }, g);
       const p0 = busAt(b, u);
-      // The windows of the bus, in its own coordinates: the children who ride in it show at them and nowhere else (they are in the bus).
-      const clip = mk('clipPath', { id: `bus-clip-${b.school.id}` }, defs), rects = { side: [], front: null, back: null };
-      for (let i = 0; i < 6; i++) rects.side.push(mk('rect', { x: -38 + i * 11.2, y: -19, width: 9, height: 11 }, clip));
-      rects.front = mk('rect', { x: -15, y: -24, width: 30, height: 18 }, clip); rects.back = mk('rect', { x: -15, y: -24, width: 30, height: 14 }, clip);
-      return { g, bus: b, views, clipId: `bus-clip-${b.school.id}`, rects, h: { x: p0.hx, y: p0.hy } };
+      // The windows of the bus, in the street's coordinates, moved every frame: the children who ride in it show at them and nowhere else.
+      const clip = mk('clipPath', { id: `bus-clip-${b.school.id}` }, defs), windows = [];
+      for (let i = 0; i < 7; i++) windows.push(mk('polygon', { points: '0,0 0,0 0,0' }, clip));
+      return { g, body, bus: b, clipId: `bus-clip-${b.school.id}`, windows, h: { x: p0.hx, y: p0.hy } };
     });
   }
 
-  // A school bus from three sides (the street is a front view, so a bus on a road that runs along it is seen from the side, and on the
-  // one that runs down it from the front or the back): side on (and the same turned the other way), nose on, and tail on. The one that is
-  // shown is the one that faces the way the bus is going; round a corner they blend.
-  function busViews(parent) {
-    const ink = { stroke: '#1c2a3a', 'stroke-width': 1.5, 'stroke-linejoin': 'round' }, YEL = '#f6c21a', GLASS = '#cfe8ff';
-    const sideR = mk('g', { opacity: 0 }, parent), sideL = mk('g', { opacity: 0 }, parent), front = mk('g', { opacity: 0 }, parent), back = mk('g', { opacity: 0 }, parent);
-    const buildSide = (host, flip) => {
-      const g = mk('g', flip ? { transform: 'scale(-1 1)' } : {}, host);
-      mk('polygon', { points: '-45,-18 -41,-23 27,-23 32,-14 44,-11 46,10 -45,10', fill: YEL, ...ink }, g);
-      for (const y of [-3, 1]) mk('line', { x1: -45, x2: 45, y1: y, y2: y, stroke: '#1c2a3a', 'stroke-width': 1.3 }, g);
-      for (let i = 0; i < 6; i++) mk('rect', { x: -38 + i * 11.2, y: -19, width: 9, height: 11, rx: 1.5, fill: GLASS, stroke: '#1c2a3a', 'stroke-width': 1 }, g);
-      mk('polygon', { points: '28,-19 32,-12 32,-5 28,-5', fill: GLASS, stroke: '#1c2a3a', 'stroke-width': 1 }, g);
-      mk('rect', { x: 27, y: -26, width: 5, height: 3, fill: '#e53935', stroke: '#1c2a3a', 'stroke-width': 0.8 }, g);
-      mk('rect', { x: -44, y: -26, width: 5, height: 3, fill: '#e53935', stroke: '#1c2a3a', 'stroke-width': 0.8 }, g);
-      const word = mk('text', { x: -8, y: 7.5, 'text-anchor': 'middle', 'font-size': 5.6, 'font-weight': 700, fill: '#1c2a3a', 'font-family': 'Figtree, system-ui, sans-serif', 'letter-spacing': 0.6, ...(flip ? { transform: 'scale(-1 1)' } : {}) }, g); word.textContent = 'SCHOOL BUS';
-      mk('circle', { cx: 44.5, cy: -3, r: 2.4, fill: '#ffe27a', stroke: '#1c2a3a', 'stroke-width': 0.8 }, g);
-      mk('rect', { x: -47, y: -6, width: 3, height: 6, fill: '#e53935', stroke: '#1c2a3a', 'stroke-width': 0.8 }, g);
-      mk('rect', { x: 44, y: 6, width: 5, height: 4, rx: 1, fill: '#1c2a3a' }, g);
-      mk('rect', { x: -49, y: 6, width: 5, height: 4, rx: 1, fill: '#1c2a3a' }, g);
-      for (const wx of [-27, 27]) { mk('circle', { cx: wx, cy: 10, r: 7, fill: '#1c2a3a' }, g); mk('circle', { cx: wx, cy: 10, r: 2.8, fill: '#9aa5b1' }, g); }
-    };
-    buildSide(sideR, false); buildSide(sideL, true);
-    // nose on
-    mk('rect', { x: -20, y: -28, width: 40, height: 38, rx: 7, fill: YEL, ...ink }, front);
-    mk('rect', { x: -15, y: -24, width: 30, height: 18, rx: 2, fill: GLASS, stroke: '#1c2a3a', 'stroke-width': 1.2 }, front);
-    mk('line', { x1: 0, x2: 0, y1: -24, y2: -6, stroke: '#1c2a3a', 'stroke-width': 1.2 }, front);
-    for (const x of [-15, 15]) mk('circle', { cx: x, cy: -29, r: 2.4, fill: '#e53935', stroke: '#1c2a3a', 'stroke-width': 0.8 }, front);
-    mk('line', { x1: -20, x2: 20, y1: -2, y2: -2, stroke: '#1c2a3a', 'stroke-width': 1.3 }, front);
-    for (const x of [-13, 13]) mk('circle', { cx: x, cy: 3, r: 3.2, fill: '#ffe27a', stroke: '#1c2a3a', 'stroke-width': 1 }, front);
-    mk('rect', { x: -7, y: 0, width: 14, height: 8, rx: 1.5, fill: '#1c2a3a' }, front);
-    mk('rect', { x: -22, y: 7, width: 44, height: 4, rx: 1.5, fill: '#1c2a3a' }, front);
-    for (const x of [-25, 20]) mk('rect', { x, y: 3, width: 5, height: 11, rx: 1.5, fill: '#1c2a3a' }, front);
-    for (const x of [-25, 21]) mk('rect', { x, y: -19, width: 4, height: 8, rx: 1, fill: '#1c2a3a' }, front);
-    // tail on
-    mk('rect', { x: -20, y: -28, width: 40, height: 38, rx: 7, fill: YEL, ...ink }, back);
-    mk('rect', { x: -15, y: -24, width: 30, height: 14, rx: 2, fill: GLASS, stroke: '#1c2a3a', 'stroke-width': 1.2 }, back);
-    for (const x of [-5, 5]) mk('line', { x1: x, x2: x, y1: -24, y2: -10, stroke: '#1c2a3a', 'stroke-width': 1 }, back);
-    for (const x of [-15, 15]) mk('circle', { cx: x, cy: -29, r: 2.4, fill: '#e53935', stroke: '#1c2a3a', 'stroke-width': 0.8 }, back);
-    mk('rect', { x: -14, y: -8, width: 28, height: 12, rx: 1.5, fill: 'none', stroke: '#1c2a3a', 'stroke-width': 1.1 }, back);
-    const rear = mk('text', { x: 0, y: -1, 'text-anchor': 'middle', 'font-size': 5, 'font-weight': 700, fill: '#1c2a3a', 'font-family': 'Figtree, system-ui, sans-serif' }, back); rear.textContent = 'SCHOOL BUS';
-    for (const x of [-18, 12]) mk('rect', { x, y: 3, width: 6, height: 5, rx: 1, fill: '#e53935', stroke: '#1c2a3a', 'stroke-width': 0.8 }, back);
-    mk('rect', { x: -22, y: 7, width: 44, height: 4, rx: 1.5, fill: '#1c2a3a' }, back);
-    for (const x of [-25, 20]) mk('rect', { x, y: 3, width: 5, height: 11, rx: 1.5, fill: '#1c2a3a' }, back);
-    return { sideR, sideL, front, back };
+  // A school bus as a box seen from the street: a yellow body of faces drawn for the way it points (it turns through every angle: a side, a
+  // corner of it, the front, the rear), with its windows, lights and wheels on the faces that show. The ground is squashed (K) as a view from a
+  // little above squashes it. `geom(hx, hy)` gives the corners; `drawBus` draws it in a group of its own, every frame.
+  const BUS = { A: 40, B: 15, Z0: 4, Z1: 35, K: 0.55 };
+  function busGeom(hx, hy) {
+    const n = Math.hypot(hx, hy) || 1, fx = hx / n, fy = hy / n, rx = -fy, ry = fx;      // forward and right, on the ground (x east, y toward the viewer)
+    const P = (sf, sr, z) => ({ x: fx * BUS.A * sf + rx * BUS.B * sr, y: (fy * BUS.A * sf + ry * BUS.B * sr) * BUS.K - z });
+    return { fx, fy, rx, ry, P };
+  }
+  function drawBus(g, hx, hy) {
+    while (g.firstChild) g.removeChild(g.firstChild);
+    const G = busGeom(hx, hy), { fx, fy, ry, P } = G, K = BUS.K, ink = '#1c2a3a';
+    const quad = (pts, fill, extra = {}) => mk('polygon', { points: pts.map((q) => `${q.x.toFixed(1)},${q.y.toFixed(1)}`).join(' '), fill, stroke: ink, 'stroke-width': 1.4, 'stroke-linejoin': 'round', ...extra }, g);
+    const wheel = (sf, sr) => { const c = P(sf, sr, 6); mk('ellipse', { cx: c.x, cy: c.y, rx: 6.2, ry: 6.8, fill: ink }, g); mk('ellipse', { cx: c.x, cy: c.y, rx: 2.4, ry: 2.6, fill: '#9aa5b1' }, g); };
+    mk('polygon', { points: [[-1.05, -1.1], [1.05, -1.1], [1.05, 1.1], [-1.05, 1.1]].map(([sf, sr]) => { const q = P(sf, sr, 0); return `${q.x.toFixed(1)},${q.y.toFixed(1)}`; }).join(' '), fill: 'rgba(0,0,0,0.22)' }, g);     // its shadow
+    // The faces that face the viewer, the far ones first.
+    const faces = [];
+    if (ry > 0.02) faces.push({ kind: 'side', sr: 1, d: ry * BUS.B * K });
+    if (ry < -0.02) faces.push({ kind: 'side', sr: -1, d: -ry * BUS.B * K });
+    if (fy > 0.02) faces.push({ kind: 'front', d: fy * BUS.A * K });
+    if (fy < -0.02) faces.push({ kind: 'rear', d: -fy * BUS.A * K });
+    faces.sort((a, b) => a.d - b.d);
+    const { Z0, Z1 } = BUS, shade = { side: '#f6c21a', front: '#f2b90b', rear: '#dda70c' };
+    for (const f of faces) {
+      if (f.kind === 'side') {
+        const sr = f.sr;
+        quad([P(-1, sr, Z0), P(1, sr, Z0), P(1, sr, Z1 - 5), P(0.82, sr, Z1), P(-1, sr, Z1)], f.d > 0 ? shade.side : '#e6b10d');
+        for (const z of [15, 11]) { const a = P(-1, sr, z), b = P(1, sr, z); mk('line', { x1: a.x, y1: a.y, x2: b.x, y2: b.y, stroke: ink, 'stroke-width': 1.2 }, g); }
+        for (let i = 0; i < 6; i++) { const s0 = -0.9 + i * 0.235, s1 = s0 + 0.19; quad([P(s0, sr, 20), P(s1, sr, 20), P(s1, sr, 31), P(s0, sr, 31)], '#cfe8ff', { 'stroke-width': 1 }); }
+        quad([P(0.9, sr, 20), P(0.99, sr, 20), P(0.99, sr, 27), P(0.9, sr, 29)], '#cfe8ff', { 'stroke-width': 1 });      // the windscreen's edge
+        wheel(-0.58, sr); wheel(0.6, sr);
+        const b2 = P(1, sr, 5); mk('circle', { cx: b2.x, cy: b2.y, r: 2.2, fill: '#ffe27a', stroke: ink, 'stroke-width': 0.8 }, g);
+      } else if (f.kind === 'front') {
+        quad([P(1, -1, Z0), P(1, 1, Z0), P(1, 1, Z1), P(1, -1, Z1)], shade.front);
+        quad([P(1, -0.82, 18), P(1, 0.82, 18), P(1, 0.82, 31), P(1, -0.82, 31)], '#cfe8ff', { 'stroke-width': 1.1 });
+        { const a = P(1, 0, 18), b = P(1, 0, 31); mk('line', { x1: a.x, y1: a.y, x2: b.x, y2: b.y, stroke: ink, 'stroke-width': 1.1 }, g); }
+        for (const sr of [-0.72, 0.72]) { const c = P(1, sr, 11); mk('circle', { cx: c.x, cy: c.y, r: 3.3, fill: '#ffe27a', stroke: ink, 'stroke-width': 1 }, g); const r = P(1, sr, 38); mk('circle', { cx: r.x, cy: r.y, r: 2.3, fill: '#e53935', stroke: ink, 'stroke-width': 0.8 }, g); }
+        quad([P(1, -0.34, 5), P(1, 0.34, 5), P(1, 0.34, 12), P(1, -0.34, 12)], ink);
+        quad([P(1.02, -1.02, 2), P(1.02, 1.02, 2), P(1.02, 1.02, 6), P(1.02, -1.02, 6)], ink, { 'stroke-width': 0.6 });
+        wheel(0.6, -1); wheel(0.6, 1);
+      } else {
+        quad([P(-1, -1, Z0), P(-1, 1, Z0), P(-1, 1, Z1), P(-1, -1, Z1)], shade.rear);
+        quad([P(-1, -0.78, 20), P(-1, 0.78, 20), P(-1, 0.78, 31), P(-1, -0.78, 31)], '#cfe8ff', { 'stroke-width': 1.1 });
+        for (const sr of [-0.82, 0.82]) { const c = P(-1, sr, 11); quad([P(-1, sr - 0.1, 9), P(-1, sr + 0.1, 9), P(-1, sr + 0.1, 14), P(-1, sr - 0.1, 14)], '#e53935', { 'stroke-width': 0.8 }); void c; const r = P(-1, sr, 38); mk('circle', { cx: r.x, cy: r.y, r: 2.3, fill: '#e53935', stroke: ink, 'stroke-width': 0.8 }, g); }
+        quad([P(-1.02, -1.02, 2), P(-1.02, 1.02, 2), P(-1.02, 1.02, 6), P(-1.02, -1.02, 6)], ink, { 'stroke-width': 0.6 });
+        wheel(-0.58, -1); wheel(-0.58, 1);
+      }
+    }
+    quad([P(-1, -1, Z1), P(1, -1, Z1), P(1, 1, Z1), P(-1, 1, Z1)], '#ffd84a');                                    // the roof
+    for (const sf of [0.8, -0.85]) { const l = P(sf, 0, Z1 + 2.5); mk('circle', { cx: l.x, cy: l.y, r: 2.4, fill: '#e53935', stroke: ink, 'stroke-width': 0.8 }, g); }
+    return G;
   }
 
   const COATS = ['#e8573b', '#3b8ee8', '#46b36b', '#f0b429', '#a05bd6', '#2fb5b0', '#e86aa6', '#8a6d3b'];
@@ -773,37 +776,41 @@
     $('when').textContent = `Day ${day} · ${String(Math.floor(hour % 24)).padStart(2, '0')}:${String(Math.floor((hour % 1) * 60)).padStart(2, '0')} · ${phaseOf(u)}`;
     if (document.activeElement !== $('clock')) $('clock').value = u;
     const alpha = 1 - Math.exp(-dt * 14), home = new Set();
-    // The buses first (the children who ride are in them): where each is, which way it points (it turns gradually: the view shown is the blend, and the
-    // side-on one tilts into a turn), and the windows the riders show at.
+    // The buses first (the children who ride are in them): where each is and which way it points (it turns gradually, through every angle: it is
+    // drawn for the angle it has), and the windows the riders show at.
     const busOf = new Map();
     for (const b of buses) {
       const p = busAt(b.bus, u), k = 1 - Math.exp(-dt * 9);
       b.h.x += (p.hx - b.h.x) * k; b.h.y += (p.hy - b.h.y) * k;
-      const w = { sideR: Math.max(0, b.h.x), sideL: Math.max(0, -b.h.x), front: Math.max(0, b.h.y), back: Math.max(0, -b.h.y) }, sum = w.sideR + w.sideL + w.front + w.back || 1;
-      for (const [name, el] of Object.entries(b.views)) el.setAttribute('opacity', (w[name] / sum).toFixed(2));
-      const sideW = (w.sideR + w.sideL) / sum, sgn = b.h.x >= 0 ? 1 : -1, tilt = Math.max(-0.6, Math.min(0.6, Math.atan2(b.h.y, Math.abs(b.h.x) + 1e-6))) * sgn * sideW;
-      b.tf = { x: p.x, y: p.y, rot: (tilt * 180) / Math.PI, sgn, sideW, hy: b.h.y };
-      const place = `translate(${p.x.toFixed(1)} ${p.y.toFixed(1)}) rotate(${b.tf.rot.toFixed(1)}) scale(0.86)`;
-      b.g.setAttribute('transform', place);
-      const clipMove = `translate(${p.x.toFixed(1)} ${p.y.toFixed(1)}) rotate(${b.tf.rot.toFixed(1)}) scale(${(0.86 * sgn).toFixed(2)} 0.86)`;
-      for (const r of b.rects.side) { r.setAttribute('transform', clipMove); r.setAttribute('display', sideW >= 0.5 ? 'inline' : 'none'); }
-      b.rects.front.setAttribute('transform', `translate(${p.x.toFixed(1)} ${p.y.toFixed(1)}) scale(0.86)`); b.rects.front.setAttribute('display', sideW < 0.5 && b.h.y > 0 ? 'inline' : 'none');
-      b.rects.back.setAttribute('transform', `translate(${p.x.toFixed(1)} ${p.y.toFixed(1)}) scale(0.86)`); b.rects.back.setAttribute('display', sideW < 0.5 && b.h.y <= 0 ? 'inline' : 'none');
+      b.g.setAttribute('transform', `translate(${p.x.toFixed(1)} ${p.y.toFixed(1)})`);
+      const G = drawBus(b.body, b.h.x, b.h.y), pt = (q) => `${(p.x + q.x).toFixed(1)},${(p.y + q.y).toFixed(1)}`;
+      b.g.dataset.heading = String(Math.round((Math.atan2(G.fy, G.fx) * 180) / Math.PI));
+      // The windows that show: the side facing the viewer (six), or the windscreen / rear window when the bus is end on.
+      const side = Math.abs(G.fx) >= 0.4, sr = G.ry >= 0 ? 1 : -1, wins = [], shield = [];
+      for (let i = 0; i < 6; i++) { const s0 = -0.9 + i * 0.235, s1 = s0 + 0.19; wins.push([G.P(s0, sr, 20), G.P(s1, sr, 20), G.P(s1, sr, 31), G.P(s0, sr, 31)]); }
+      const end = G.fy >= 0 ? 1 : -1, w = end > 0 ? 0.82 : 0.78;
+      shield.push([G.P(end, -w, end > 0 ? 18 : 20), G.P(end, w, end > 0 ? 18 : 20), G.P(end, w, 31), G.P(end, -w, 31)]);
+      b.windows.forEach((el, i) => {
+        const quad = side ? wins[i] : (i === 0 ? shield[0] : null);
+        if (quad) { el.setAttribute('points', quad.map(pt).join(' ')); el.setAttribute('display', 'inline'); } else el.setAttribute('display', 'none');
+      });
+      const centre = (quad) => ({ x: p.x + quad.reduce((a, q) => a + q.x, 0) / 4, y: p.y + quad.reduce((a, q) => a + q.y, 0) / 4 });
+      b.seats = side ? wins.map(centre) : [-0.5, 0, 0.5].map((sr2) => ({ x: p.x + G.P(end, sr2, 25).x, y: p.y + G.P(end, sr2, 25).y }));
+      b.side = side;
+      b.tf = { x: p.x, y: p.y };
       busOf.set(b.bus.school.id, b);
     }
-    // A point of the bus, in its own coordinates, in the street's.
-    const onBus = (tf, lx, ly) => { const r = (tf.rot * Math.PI) / 180, c = Math.cos(r), n = Math.sin(r), X = lx * 0.86, Y = ly * 0.86; return { x: tf.x + X * c - Y * n, y: tf.y + X * n + Y * c }; };
     for (const [id, p] of people) {
       const t = where(id, u);
       // On the bus: in it, at its windows, carried exactly (not following it): they come to the window from where they were, then stay in it.
       if (t.mode === 'ride' && busOf.has(t.bus) && p.cur) {
-        const b = busOf.get(t.bus), side = b.tf.sideW >= 0.5;
-        const pos = onBus(b.tf, side ? b.tf.sgn * (-38 + (t.slot % 6) * 11.2 + 4.5) : -9 + (t.slot % 3) * 9, side ? -13.5 : (b.h.y > 0 ? -15 : -17));
+        const b = busOf.get(t.bus), side = b.side;
+        const pos = b.seats[t.slot % b.seats.length];
         if (!p.ride) p.ride = { k: 0, from: { x: p.cur.x, y: p.cur.y } };
         p.ride.k = Math.min(1, p.ride.k + dt * 4);
         const e = p.ride.k * p.ride.k * (3 - 2 * p.ride.k);
         p.cur = { x: p.ride.from.x + (pos.x - p.ride.from.x) * e, y: p.ride.from.y + (pos.y - p.ride.from.y) * e };
-        const want = side ? 0.26 : 0.3;
+        const want = side ? 0.24 : 0.3;
         p.size = p.size === undefined ? want : p.size + (want - p.size) * alpha;
         if (p.ride.k > 0.8) p.wrap.setAttribute('clip-path', `url(#${b.clipId})`); else p.wrap.removeAttribute('clip-path');
         p.inside = false;

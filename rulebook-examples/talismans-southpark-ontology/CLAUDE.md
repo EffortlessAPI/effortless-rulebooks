@@ -439,9 +439,9 @@ previous app. And, the same day: "the new app should be at a different route. Li
   `defined:isA:EmptyBuilding`, words `class-name-EmptyBuilding`), shown beside School on a card like Big school, never stated, and the same on all
   three engines (`testing/app/empty-building.test.mjs`). It is the town's alone: her ontology has no closed-world "nobody attends", and the town's
   `ERBFields` has no row for it (OWL cannot conclude absence), so the town's OWL does not carry it. On the street (`plan.schools[].empty`) it is a shuttered school that takes a drop like any other; a place nothing says is a school (no class stated or concluded) is drawn as a person, so it must be stated a School first.
-- **Riders are in the bus (2026-12-10)**: a child on the bus is drawn at a window of it (side on: along its six windows; nose or tail on: at the windscreen or rear
-  window), clipped to them (`bus-clip-<school>`, its rects moved with the bus each frame) and carried exactly with it, never easing after it (they ease in over
-  a quarter second as they step on, `p.ride`). The bus tilts into a turn (the side-on view rotates by the heading's slope, `b.tf.rot`), corners are swung wide
+- **Riders are in the bus (2026-12-10)**: a child on the bus is drawn at a window of it (side on: along its six windows; end on: at the windscreen or rear
+  window), clipped to them (`bus-clip-<school>`, its polygons moved with the bus each frame) and carried exactly with it, never easing after it (they ease in over
+  a quarter second as they step on, `p.ride`). The bus turns through every angle (it is drawn for the heading it has), corners are swung wide
   (`rounded(..., 30)`) and the end of each road is a turning circle (`L.pads`, drawn, with `uTurn`'s wide half ellipse). `testing/app/street.test.mjs` samples them
   while it moves at 10x.
 - **Night and plants (2026-12-10)**: the ground, sidewalks, road, mountains and plants go dark with the sky (`daylight`, `lightTheGround`, once the hour moves
@@ -453,7 +453,7 @@ previous app. And, the same day: "the new app should be at a different route. Li
   alley beside the building and along its front. A bus keeps to the street and to its right (the halves of each road): out of its place in front of
   the school, to the left of the front door (`lotX`), to the end of the road under the second row, round (`uTurn`), east, up the right, west along
   the houses (a stop each), to the end, round, and back; it passes its place and reverses into it (`rev` points: the nose stays west while it
-  moves east). It is drawn side on, nose on and tail on (`busViews`), blended by the way it points (`b.h`, smoothed), so it turns at corners.
+  moves east). It is a box drawn for the angle it has (`drawBus`, `busGeom`: a side, a corner of it, the front, the rear, with windows, lights and wheels on the faces that show), so it turns through every angle (`b.h`, smoothed).
   At school the children stand at the front (`STAND`), walk in through the front door, along behind the wall (each person is wrapped in a group that
   is clipped to the school's windows and door while they are inside: `windowRects`, `clipId`), out at the side to the playground, and back the same way
   (`schoolPath`, `schoolTimes`). The day runs at three speeds, 2x to start, then 4x (>>), 10x (>>>), then back (`SPEEDS`, `southpark.street.speed`).

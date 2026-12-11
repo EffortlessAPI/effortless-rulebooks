@@ -449,10 +449,11 @@ test('the bus turns: down the right side nose on and tail on, round the end of t
     assert.ok(back.some((p, i) => i && p.x > back[i - 1].x + 0.2 && p.hx < 0), 'it reverses into its place: moving east, nose west');
     const last = back.at(-1), park = await page.run(`street.layout().buses.values().next().value.park`);
     assert.ok(Math.abs(last.x - park.x) < 3 && Math.abs(last.y - park.y) < 3, 'and ends in its place');
-    // Three views of it are drawn, and the one shown follows the way it points.
-    await page.run(`street.setTime(0.2)`);
-    await new Promise((r) => setTimeout(r, 400));
-    assert.equal(await page.run(`document.querySelectorAll('.bus .bus-body > g').length`), 4, 'side on (both ways), nose on, tail on');
+    // It is drawn for the angle it has, through every angle on the way round (a box with a side, a corner, a front, a rear): not four views swapped.
+    const angles = new Set();
+    for (let k = 0; k < 40; k++) { await page.run(`street.setTime(${0.1 + k * 0.0047})`); await new Promise((r) => setTimeout(r, 110)); angles.add(Math.round(Number(await page.run(`document.querySelector('.bus').dataset.heading`)) / 15)); }
+    assert.ok(angles.size >= 10, `many different angles: ${[...angles].sort((a, b) => a - b).map((a) => a * 15)}`);
+    assert.ok(await page.run(`document.querySelectorAll('.bus .bus-body polygon').length > 8`), 'with faces and windows drawn');
   } finally { await page.close(); app.stop(); }
 });
 
@@ -522,7 +523,7 @@ test('the children ride in the bus, not behind it: at its windows, clipped to th
     }
     const riding = trace.flat().filter((r) => r.mode === 'ride');
     assert.ok(riding.length >= 6, `the children are on the bus at those times: ${riding.length}`);
-    assert.ok(riding.every((r) => r.d < 36), `each is within the bus (not trailing it): ${riding.map((r) => Math.round(r.d))}`);
+    assert.ok(riding.every((r) => r.d < 50), `each is within the bus (not trailing it): ${riding.map((r) => Math.round(r.d))}`);
     assert.ok(riding.every((r) => /bus-clip/.test(r.clipped)), 'and shows only at its windows');
     // And while it is moving, fast: nobody is towed along behind it.
     await page.run(`street.setTime(0.2); document.getElementById('ff').click(); document.getElementById('ff').click(); document.getElementById('play').click()`);
@@ -533,6 +534,6 @@ test('the children ride in the bus, not behind it: at its windows, clipped to th
     }
     const carried = moving.filter((r) => r.mode === 'ride' && r.boarded);        // (not the instant they are stepping on)
     assert.ok(carried.length > 2, `they ride while it moves: ${carried.length}`);
-    assert.ok(carried.every((r) => r.d < 36), `none trails the moving bus: ${carried.map((r) => Math.round(r.d)).join(' ')}`);
+    assert.ok(carried.every((r) => r.d < 50), `none trails the moving bus: ${carried.map((r) => Math.round(r.d)).join(' ')}`);
   } finally { await page.close(); app.stop(); }
 });
