@@ -136,7 +136,7 @@
     const row1End = x + 10;
     x = 70;                           // the second row starts further in: there is an alley at the side of every building, where the children cross over
     // The street's other structures, in the cast's order: a school has a playground beside it, a plain building has none.
-    watchBig();
+    watchBig(); watchEmpty();
     const schoolOf = new Map(plan.schools.map((s) => [s.id, { ...s, big: visualBig(s.id, s.big) }]));      // a school is as big as it is drawn: see `visualBig`
     const structures = plan.structures.map((st) => (st.kind === 'school'
       ? { ...schoolOf.get(st.id), kind: 'school', w: schoolOf.get(st.id).big ? Math.max(230, schoolOf.get(st.id).students.length * 36 + 50) + 110 : Math.max(230, schoolOf.get(st.id).students.length * 36 + 50), play: schoolOf.get(st.id).big ? 150 : 100 }
@@ -271,13 +271,15 @@
       mk('rect', { x: s.cx - (s.big ? 16 : 12), y: DOOR_Y - (s.big ? 44 : 36), width: s.big ? 32 : 24, height: s.big ? 44 : 36, fill: '#7a4a2b', stroke: '#1c2a3a', 'stroke-width': 1.5 }, g);
       const rows = s.big ? [top + 20, top + 86] : [top + 22];
       s.windowRects = [];
-      for (const wy of rows) for (let wx = s.x + 16; wx < s.x + s.w - 30; wx += 44) if (Math.abs(wx + 11 - s.cx) > (s.big ? 38 : 26)) { mk('rect', { class: 'window', x: wx, y: wy, width: 22, height: 22 }, g); s.windowRects.push({ x: wx, y: wy, width: 22, height: 22 }); }
+      const clearOf = s.big ? 38 : emptyNeonShows(s) ? 46 : 26;          // the middle of the front is kept clear for a sign
+      for (const wy of rows) for (let wx = s.x + 16; wx < s.x + s.w - 30; wx += 44) if (Math.abs(wx + 11 - s.cx) > clearOf) { mk('rect', { class: 'window', x: wx, y: wy, width: 22, height: 22 }, g); s.windowRects.push({ x: wx, y: wy, width: 22, height: 22 }); }
       s.windowRects.push({ x: s.cx - (s.big ? 16 : 12), y: DOOR_Y - (s.big ? 44 : 36), width: s.big ? 32 : 24, height: s.big ? 44 : 36 });          // the front door is a place to be seen too
       mk('line', { x1: s.cx, x2: s.cx, y1: roof, y2: roof - 40, stroke: '#1c2a3a', 'stroke-width': 2 }, g);
       mk('polygon', { points: `${s.cx},${roof - 40} ${s.cx + 30},${roof - 31} ${s.cx},${roof - 22}`, fill: s.big ? '#d83a2e' : '#4b32c3' }, g);
       playground(g, s.x + s.w + 10, s.play / 150);
       if (s.big) parkingLot(g, s.lotX - 48);          // in front of the school, to the left of the front door
       neon(g, s, s.big ? top + 44 : top + 12);
+      emptyNeon(g, s, DOOR_Y - 34);
     },
     building(b) {
       const g = mk('g', { class: 'building', 'data-building': b.id }, layers.row2);
@@ -337,6 +339,40 @@
     mk('rect', { class: 'tube', x: s.cx - 22, y: top + 3, width: 44, height: 22, rx: 3 }, n);
     const word = mk('text', { x: s.cx, y: top + 20 }, n); word.textContent = 'BIG';
     mk('title', {}, n).textContent = 'A big school: a bus takes the children there and back';
+  }
+  // EMPTY is a neon sign too (owner, 2026-12-11: "Just like we get the BIG sign, we need an EMPTY sign"), across the front of a school
+  // nobody attends: the town's Empty building (Individuals.IsEmptyBuilding, the plan's `empty`). It flickers on when the school becomes
+  // empty (after the BIG sign has flickered out, when the last student of a big school goes) and out when somebody attends it again, for
+  // FLICKER_MS; a drawing of the street while it flickers joins it part way, as the BIG sign does. The first drawing shows it as it is.
+  const emptyStage = new Map(), seenEmpty = new Map();
+  function watchEmpty() {
+    const now = performance.now();
+    for (const s of plan.schools) {
+      const was = seenEmpty.get(s.id);
+      if (was !== undefined && was !== s.empty) {
+        const wait = s.empty && staging.get(s.id)?.kind === 'down' ? FLICKER_MS : 0;
+        emptyStage.set(s.id, { on: s.empty, at: now + wait });
+        setTimeout(() => { if (plan && L) { layout(); drawStatic(); syncPeople(); notes(); } }, wait + FLICKER_MS + 40);      // drawn as it is, after
+      }
+      seenEmpty.set(s.id, s.empty);
+    }
+  }
+  function emptyNeonShows(s) {
+    const st = emptyStage.get(s.id);
+    return st && performance.now() - st.at < FLICKER_MS ? true : s.empty;
+  }
+  function emptyNeon(parent, s, top) {
+    const st = emptyStage.get(s.id), e = st ? performance.now() - st.at : Infinity;
+    const flicker = st && e < FLICKER_MS ? st : null;
+    if (st && !flicker) emptyStage.delete(s.id);
+    if (!flicker && !s.empty) return;
+    const lit = flicker ? flicker.on : true;
+    const n = mk('g', { class: `empty-neon${flicker ? (lit ? ' flicker-on' : ' flicker-off') : ''}`, 'data-empty-neon': lit ? 'on' : 'off' }, parent);
+    if (flicker) n.style.animationDelay = `${Math.round(-e)}ms`;          // later than now (after the BIG sign has gone out), or part way
+    mk('rect', { class: 'plate', x: s.cx - 38, y: top, width: 76, height: 28, rx: 4 }, n);
+    mk('rect', { class: 'tube', x: s.cx - 35, y: top + 3, width: 70, height: 22, rx: 3 }, n);
+    const word = mk('text', { x: s.cx, y: top + 20 }, n); word.textContent = 'EMPTY';
+    mk('title', {}, n).textContent = `${s.label}: an empty building, nobody attends it. Drop somebody here and they will.`;
   }
 
   // Trees and shrubs fill the yard behind the second row and beside the buildings, small ones: in the same places every time for the same street,

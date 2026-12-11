@@ -309,7 +309,8 @@
     return `<tspan x="${x}">${esc(parts.slice(0, cut).join(' '))}</tspan><tspan x="${x}" dy="14">${esc(parts.slice(cut).join(' '))}</tspan>`;
   };
   // The street's markers, small, on a portrait (FactPatterns Badge): student, a graduation cap on blue at the lower left; bus, a white
-  // bus on orange at the lower right (both as the street draws them); big, the big school's BIG sign across the bottom of its picture.
+  // bus on orange at the lower right (both as the street draws them); big, the big school's BIG sign across the bottom of its picture;
+  // empty, an empty building's EMPTY sign in the same place (a school nobody attends is never big: the setting is at least one).
   const badgeSvg = (kind, x, y, r, title, fresh) => {
     const at = (dx) => `transform="translate(${(x + dx * r * 0.74).toFixed(1)} ${(y + r * 0.74).toFixed(1)}) scale(0.72)"`;
     if (kind === 'student') return `<g class="node-badge${fresh}" data-badge="student" ${at(-1)}>${title}<circle r="12.5" class="rim"/><circle r="10" fill="#1f4fd8"/>` +
@@ -320,6 +321,8 @@
       [-4.2, 4.2].map((wx) => `<circle cx="${wx}" cy="4.6" r="1.9" fill="#fff" stroke="#ff6a00" stroke-width="0.8"/>`).join('') + '</g>';
     if (kind === 'big') return `<g class="node-badge${fresh}" data-badge="big" transform="translate(${x} ${(y + r * 0.62).toFixed(1)})">${title}` +
       '<rect x="-16" y="-8.5" width="32" height="17" rx="4"/><text y="4.6" text-anchor="middle">BIG</text></g>';
+    if (kind === 'empty') return `<g class="node-badge${fresh}" data-badge="empty" transform="translate(${x} ${(y + r * 0.62).toFixed(1)})">${title}` +
+      '<rect x="-25" y="-8.5" width="50" height="17" rx="4"/><text y="4.6" text-anchor="middle">EMPTY</text></g>';
     return '';
   };
   const edgePoint = (c, r, toward) => {

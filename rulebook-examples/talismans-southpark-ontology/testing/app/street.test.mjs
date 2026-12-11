@@ -276,6 +276,14 @@ test('a school nobody attends is the empty building, shuttered on the street, an
     await app.api('POST', '/api/rules/domain/switch', { on: true });
     await app.api('POST', '/api/sdlaf/edit', { edits: [{ op: 'insert', table: 'Individuals', values: { IndividualId: NORTH, Label: 'North Park Elementary', Reasoning: 'south-park', SortOrder: 9, IsAssertedSchool: true } }] });
     await page.until(`document.querySelector('.school.empty[data-school="${NORTH}"]')`, 'the empty building is drawn shuttered');
+    // Like the BIG sign of a big school, an empty building carries an EMPTY neon sign on its front (owner, 2026-12-11), lit, in the
+    // middle of the building; the first drawing shows it as it is, with no flicker.
+    const sign = `.school[data-school="${NORTH}"] .empty-neon`;
+    assert.equal(await page.run(`document.querySelector('${sign}')?.dataset.emptyNeon`), 'on', 'the EMPTY sign is lit');
+    assert.equal(await page.run(`document.querySelector('${sign} text').textContent`), 'EMPTY');
+    assert.ok(await page.run(`(() => { const s = document.querySelector('.school[data-school="${NORTH}"] > rect').getBoundingClientRect(), n = document.querySelector('${sign}').getBoundingClientRect(); return Math.abs((n.x + n.width / 2) - (s.x + s.width / 2)) < 3 && n.y > s.y && n.bottom < s.bottom; })()`), 'in the middle of the building');
+    assert.equal(await page.run(`document.querySelectorAll('.neon').length`), 0, 'and it is no BIG sign');
+    assert.equal(await page.run(`document.querySelectorAll('.school:not(.empty) .empty-neon').length`), 0, 'a school somebody attends has none');
     await page.run(`street.setTime(0.05)`);
     await new Promise((r) => setTimeout(r, 900));
     const [mx, my] = await centre('.person[data-person="Marvin"] .ring');
@@ -283,6 +291,13 @@ test('a school nobody attends is the empty building, shuttered on the street, an
     await page.drag(mx, my, nx, ny);
     await page.until(`street.plan().attends.Marvin === '${NORTH}'`, 'Marvin attends it');
     await page.until(`!document.querySelector('.school.empty[data-school="${NORTH}"]')`, 'and it is no longer empty');
+    // The sign flickers out as somebody attends it, as the BIG sign does when a school stops being big, and is gone afterwards.
+    await page.until(`document.querySelector('${sign}.flicker-off[data-empty-neon="off"]')`, 'the EMPTY sign flickers out');
+    assert.equal(await page.run(`getComputedStyle(document.querySelector('${sign}')).animationDuration`), '1.5s', 'a flicker of 1500 ms, not a blink');
+    await page.until(`!document.querySelector('${sign}')`, 'and then it is gone', 6000);
+    // And it flickers on again when the school is empty again.
+    await app.api('POST', '/api/sdlaf/edit', { edits: [{ op: 'remove', table: 'Enrollments', key: `Marvin|attends|${NORTH}` }] });
+    await page.until(`document.querySelector('${sign}.flicker-on[data-empty-neon="on"]')`, 'the EMPTY sign flickers on when nobody attends it again');
   } finally { await page.close(); app.stop(); }
 });
 

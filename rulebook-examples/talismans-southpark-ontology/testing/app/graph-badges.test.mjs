@@ -38,6 +38,24 @@ for (const [engine, port] of [['typescript', 43301], ['postgres', 43303]]) {
   });
 }
 
+// An empty building (a school nobody attends) wears EMPTY, as the street hangs an EMPTY sign on it (owner, 2026-12-11: "Just like
+// we get the BIG sign, we need an EMPTY sign and badge"); the sign goes as soon as somebody attends it.
+test('a school nobody attends wears an EMPTY badge beside a stop, until somebody attends it', async () => {
+  const app = await startApp({ engine: 'typescript', port: 43307 });
+  const page = await openPage('http://127.0.0.1:43307/sdlaf.html?frame=graph');
+  const NORTH = 'NorthParkElementary';
+  try {
+    await page.size(1300, 900);
+    await page.until(`document.querySelector('#graph [data-node="Stan"]')`, 'the graph');
+    await app.api('POST', '/api/sdlaf/edit', { edits: [{ op: 'insert', table: 'Individuals', values: { IndividualId: NORTH, Label: 'North Park Elementary', Reasoning: 'south-park', SortOrder: 9, IsAssertedSchool: true } }] });
+    await page.until(`${badgesOf(NORTH)}.join() === 'empty'`, 'the school nobody attends wears EMPTY', 20000);
+    assert.equal(await page.run(`document.querySelector('#graph [data-node="${NORTH}"] .node-badge[data-badge="empty"] text').textContent`), 'EMPTY');
+    assert.deepEqual(await page.run(badgesOf('SouthParkElementary')), [], 'a school Stan attends is not empty');
+    await app.api('POST', '/api/sdlaf/edit', { edits: [{ op: 'insert', table: 'Enrollments', values: { EnrollmentId: `Kyle|attends|${NORTH}`, Reasoning: 'south-park', Student: 'Kyle', School: NORTH } }] });
+    await page.until(`${badgesOf(NORTH)}.length === 0`, 'the EMPTY badge goes once Kyle attends it', 20000);
+  } finally { await page.close(); app.stop(); }
+});
+
 test('tab 4 of the previous app is unchanged: its graph wears no badges', async () => {
   const app = await startApp({ engine: 'typescript', port: 43305 });
   const page = await openPage('http://127.0.0.1:43305/sdlaf.html');
