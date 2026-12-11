@@ -23,12 +23,13 @@ const CONCEPT_NAME = 'talismans-southpark-ontology-concepts.json';
 const NO_MODEL_DATABASE = 'postgresql://postgres@localhost:5432/erb_talismans_southpark_sdlaf_never';
 const PORT = 43299;
 
-// An app on the committed three files, in a folder of its own. env: more settings (DATABASE_URL to
-// start again on the database of an app before).
-async function app({ dir, hubText, env = {} } = {}) {
+// An app on the committed three files, in a folder of its own. hubText and modelText: the ontology's and the town's
+// file as a test writes them. env: more settings (DATABASE_URL to start again on the database of an app before).
+async function app({ dir, hubText, modelText, env = {} } = {}) {
   dir ??= tempDir('southpark-versions-');
   const hub = path.join(dir, HUB_NAME);
   if (!fs.existsSync(hub)) fs.writeFileSync(hub, hubText ?? fs.readFileSync(committedHub(), 'utf8'));
+  if (modelText && !fs.existsSync(path.join(dir, MODEL_NAME))) fs.writeFileSync(path.join(dir, MODEL_NAME), modelText);
   for (const [name, source] of [[MODEL_NAME, `talismans-southpark-sdlaf/effortless-rulebook/${MODEL_NAME}`], [CONCEPT_NAME, `concept-rulebook/${CONCEPT_NAME}`]]) {
     if (!fs.existsSync(path.join(dir, name))) fs.copyFileSync(committed(source), path.join(dir, name));
   }
@@ -78,14 +79,14 @@ test('saves are versions, named by a hash; any of them can be switched to, and r
     // Version 2: Kenny moves in, named.
     await a.api('POST', '/api/facts', { subject: 'Kenny', property: 'isFriendOf', object: 'Stan' });
     await a.api('POST', '/api/admin/save', { name: 'Kenny moves in' });
-    // Version 3: the Inverse rule on, from the model's page, no name.
+    // Version 3: the Inverse rule on, from the model's page (a version is always named).
     await a.api('POST', '/api/sdlaf/edit', { edits: [{ op: 'patch', table: 'Reasoning', key: 'south-park', values: { InverseIsOn: true } }] });
-    await a.api('POST', '/api/admin/save', {});
+    await a.api('POST', '/api/admin/save', { name: 'A test' });
     v = await a.api('GET', '/api/versions');
-    assert.deepEqual(v.versions.map((x) => [x.number, x.name]), [[1, null], [2, 'Kenny moves in'], [3, null]]);
+    assert.deepEqual(v.versions.map((x) => [x.number, x.name]), [[1, null], [2, 'Kenny moves in'], [3, 'A test']]);
     assert.equal(v.current, 3);
     assert.equal(new Set(v.versions.map((x) => x.hash)).size, 3, 'three different towns, three hashes');
-    assert.deepEqual(kept(a), ['2|Kenny moves in|f', '3||f']);
+    assert.deepEqual(kept(a), ['2|Kenny moves in|f', '3|A test|f']);
     const third = { hash: v.hash, facts: await listed(a), town: await town(a) };
     assert.equal(third.town, '11 stated facts, 3 conclusions, 0 contradictions');
 
@@ -111,15 +112,17 @@ test('saves are versions, named by a hash; any of them can be switched to, and r
     // A town that says what version 1 says has version 1's hash, whatever its number.
     await a.api('POST', '/api/versions/1/switch');
     await a.api('POST', '/api/rules/inverse/switch', { on: true });
-    await a.api('POST', '/api/admin/save', {});
+    await a.api('POST', '/api/admin/save', { name: 'A test' });
     await a.api('POST', '/api/rules/inverse/switch', { on: false });
-    await a.api('POST', '/api/admin/save', {});
+    await a.api('POST', '/api/admin/save', { name: 'A test' });
     v = await a.api('GET', '/api/versions');
     assert.deepEqual([v.current, v.hash, v.versions.map((x) => x.number)], [1, original.hash, [1, 2, 3, 4]], 'saying what version 1 says is version 1 again');
 
     // Reset: only version 1 is left, in the database too, and the town is the file's.
     await a.api('POST', '/api/versions/3/switch');
-    await a.api('POST', '/api/facts', { subject: 'Butters', property: 'isFriendOf', object: 'Kyle' });   // unsaved: it goes too
+    await a.api('POST', '/api/facts', { subject: 'Butters', property: 'isFriendOf', object: 'Kyle' });   // unsaved: nothing else works until it is saved or discarded
+    await assert.rejects(a.api('POST', '/api/versions/reset'), /not saved yet/);
+    await a.api('POST', '/api/admin/discard');
     v = await a.api('POST', '/api/versions/reset');
     assert.deepEqual([v.current, v.unsaved, v.versions.map((x) => x.number)], [1, 0, [1]]);
     assert.deepEqual(kept(a), []);
@@ -176,7 +179,7 @@ test('Make v1 writes the three files as version 1, sets the earlier versions asi
     await a.api('POST', '/api/facts', { subject: 'Kenny', property: 'isFriendOf', object: 'Stan' });
     await a.api('POST', '/api/admin/save', { name: 'Kenny moves in' });
     await a.api('POST', '/api/sdlaf/edit', { edits: [{ op: 'patch', table: 'Reasoning', key: 'south-park', values: { InverseIsOn: true } }] });
-    await a.api('POST', '/api/admin/save', {});
+    await a.api('POST', '/api/admin/save', { name: 'A test' });
     let v = await a.api('GET', '/api/versions');
     assert.equal(v.current, 3);
     const stable = await listed(a), stableTown = await town(a), stableHash = v.hash;
@@ -187,7 +190,7 @@ test('Make v1 writes the three files as version 1, sets the earlier versions asi
     assert.deepEqual([v.current, v.versions.map((x) => x.number)], [1, [1]], 'version 3 is version 1, and the only one');
     assert.equal(v.hash, stableHash, 'what the rules say did not change');
     assert.deepEqual(await listed(a), stable);
-    assert.deepEqual(kept(a), ['2|Kenny moves in|t', '3||t'], 'the earlier versions are set aside, not deleted');
+    assert.deepEqual(kept(a), ['2|Kenny moves in|t', '3|A test|t'], 'the earlier versions are set aside, not deleted');
 
     // The three files say it, each as version 1.
     const [hub, model, concepts] = a.files;
@@ -202,7 +205,7 @@ test('Make v1 writes the three files as version 1, sets the earlier versions asi
     // A change after it is version 2; reset goes back to the new version 1, not to the repo's.
     const files = look(a.files);
     await a.api('POST', '/api/facts', { subject: 'Butters', property: 'isFriendOf', object: 'Stan' });
-    await a.api('POST', '/api/admin/save', {});
+    await a.api('POST', '/api/admin/save', { name: 'A test' });
     v = await a.api('GET', '/api/versions');
     assert.deepEqual([v.current, v.versions.map((x) => x.number)], [2, [1, 2]]);
     v = await a.api('POST', '/api/versions/reset');
@@ -223,7 +226,9 @@ test('version 1 is her page as it opens: Marvin is Randy\'s parent, and every ru
     await ours.reset();
     const mine = readOurs(ours);
     assert.deepEqual(mine.facts, hers.facts);
-    assert.deepEqual(mine.rules, hers.rules);
+    // By name: tab 1 lists the property chain second, as the film does, where her page lists it third (owner,
+    // 2026-12-03; Rules.SortOrder). compare-app-with-her-app.mjs compares the switches the same way.
+    assert.deepEqual(mine.rules.slice().sort(), hers.rules.slice().sort());
     assert.ok(mine.facts.includes('[x] Marvin is parent of Randy') && mine.rules.every((r) => r.startsWith('[ ]')));
     const v = await a.api('GET', '/api/versions');
     assert.deepEqual([v.current, v.versions.map((x) => x.number)], [1, [1]], 'and the app opens on it as version 1');
@@ -239,7 +244,7 @@ test('version 1 is her page as it opens: Marvin is Randy\'s parent, and every ru
 // number, a hash seen before is the number it had (the widget on effortlessapi.com's How it works).
 test('a version is its hash: going back to what a version says is that version again, with its number and its name', async () => {
   const a = await app();
-  const save = async (name) => { await a.api('POST', '/api/admin/save', name ? { name } : {}); return a.api('GET', '/api/versions'); };
+  const save = async (name) => { await a.api('POST', '/api/admin/save', { name: name || 'A test' }); return a.api('GET', '/api/versions'); };
   const at = (v) => [v.current, v.hash];
   const marvin = encodeURIComponent('Marvin|isParentOf|Randy');
   try {
@@ -270,7 +275,7 @@ test('a version is its hash: going back to what a version says is that version a
     await a.api('POST', '/api/rules/inverse/switch', { on: true });
     let v = await save();
     assert.deepEqual(at(v), at(v2), 'the same change is the same version');
-    assert.deepEqual(v.versions.map((x) => [x.number, x.name]), [[1, null], [2, 'Inverse on'], [3, null]]);
+    assert.deepEqual(v.versions.map((x) => [x.number, x.name]), [[1, null], [2, 'Inverse on'], [3, 'A test']]);
     assert.equal(v.name, 'Inverse on');
 
     // Both kinds of change, then her Reset: version 1.
@@ -292,7 +297,7 @@ test('a version is its hash: going back to what a version says is that version a
 test('a cell changed a to b to c and back to a is version 1 again; the next change is version 4', async () => {
   const a = await app();
   const edit = (text) => a.api('PATCH', '/api/admin/tables/PageTexts/rows/' + encodeURIComponent(key), { Text: text });
-  const save = async () => { await a.api('POST', '/api/admin/save', {}); return a.api('GET', '/api/versions'); };
+  const save = async () => { await a.api('POST', '/api/admin/save', { name: 'A test' }); return a.api('GET', '/api/versions'); };
   let key;
   try {
     const v1 = await a.api('GET', '/api/versions');
@@ -320,11 +325,15 @@ test('a cell changed a to b to c and back to a is version 1 again; the next chan
 // Version 1 is the file as the app finds it, whatever number its __meta__ carries (on 2026-11-29 the
 // project's file said 9, from the days when Save wrote it). Found 2026-11-28: Reset as the first thing
 // done kept the file the app had found as a version, so version 1 was not the only one left.
+// Version 1 is the files the app finds, the town's with the ontology's: the town's file is where the facts and the rule
+// switches come from (its first look lays them over the ontology's rows), so the switch is on in both, as Make v1 writes it.
 test('the file the app finds is version 1, whatever number it carries; reset as the first thing leaves only version 1', async () => {
   const doc = JSON.parse(fs.readFileSync(committedHub(), 'utf8'));
   doc.__meta__.data.find((r) => r.MetaKey === 'rulebook-version').StringValue = '7';
   doc.Rules.data.find((r) => r.RuleId === 'chain').IsEnabled = true;
-  const a = await app({ hubText: JSON.stringify(doc) });
+  const model = JSON.parse(fs.readFileSync(committed(`talismans-southpark-sdlaf/effortless-rulebook/${MODEL_NAME}`), 'utf8'));
+  model.Reasoning.data[0].ChainIsOn = true;
+  const a = await app({ hubText: JSON.stringify(doc), modelText: JSON.stringify(model) });
   try {
     let v = await a.api('GET', '/api/versions');
     assert.deepEqual([v.current, v.versions.map((x) => x.number)], [1, [1]]);

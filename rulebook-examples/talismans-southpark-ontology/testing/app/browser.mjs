@@ -73,6 +73,21 @@ export async function openPage(url, { timeoutMs = 20000 } = {}) {
       const { data } = await send('Page.captureScreenshot', { format: 'png' }, sessionId);
       fs.writeFileSync(file, Buffer.from(data, 'base64'));
     };
-    return { run, until, close, shot };
+    // The page as wide and as tall as a given window (a test of a layout says which).
+    const size = (width, height) => send('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: 1, mobile: false }, sessionId);
+    // What a person does with the mouse and the keyboard: a click at a point of the page, and text typed where the caret is.
+    const click = async (x, y) => {
+      for (const type of ['mouseMoved', 'mousePressed', 'mouseReleased']) await send('Input.dispatchMouseEvent', { type, x, y, button: 'left', buttons: type === 'mousePressed' ? 1 : 0, clickCount: 1 }, sessionId);
+    };
+    // A press at one point, a move to another in a few steps and a release: what dragging with the mouse is.
+    const drag = async (x1, y1, x2, y2, { steps = 8, hold = false } = {}) => {
+      const at = (type, x, y, buttons) => send('Input.dispatchMouseEvent', { type, x, y, button: 'left', buttons, clickCount: 1 }, sessionId);
+      await at('mouseMoved', x1, y1, 0);
+      await at('mousePressed', x1, y1, 1);
+      for (let i = 1; i <= steps; i++) { await at('mouseMoved', x1 + ((x2 - x1) * i) / steps, y1 + ((y2 - y1) * i) / steps, 1); await new Promise((r) => setTimeout(r, 30)); }
+      if (!hold) await at('mouseReleased', x2, y2, 0);
+    };
+    const type = async (text) => { for (const ch of text) { await send('Input.insertText', { text: ch }, sessionId); await new Promise((r) => setTimeout(r, 30)); } };
+    return { run, until, close, shot, size, click, drag, type };
   } catch (e) { await close(); throw e; }
 }

@@ -18,14 +18,15 @@ _Jessica Talisman's South Park Ontology Explainer, as a rulebook: the page's ten
 | User Source Text | 정의된 속성입니다. | _Source line shown for a fact the reader stated._ |
 | No Conclusions Text | 정의된 속성입니다. | _Message shown when the selected facts and rules add no conclusion._ |
 | Rounds | 정의된 속성입니다. | _How many times over every rule is applied (tools/set-rounds.py writes the fields of each round and this number)._ |
+| Big School At Least | 정의된 속성입니다. | _How many students a school needs to be a big school (the town reads it: a big school has at least this many). A setting of the world, never a line of code; the town model holds the same number in its Reasoning table._ |
 | Name | 같은 레코드의 ‘label’ 값과 같습니다. | _Order 1. Display name of the graph._ |
 | Count of Stated Facts | 해당 ‘graph’ 레코드에 연결된 모든 ‘statements’ 레코드의 총 ‘in effect unit’. | _Order 5. Facts that are switched on and in effect._ |
-| Count of Conclusions | 해당 ‘graph’ 레코드에 연결된 모든 ‘statements’ 레코드의 총 ‘conclusion unit’. | _Order 30. Facts that hold only because an enabled rule concluded them._ |
-| Count of Violations | 해당 ‘graph’ 레코드에 연결된 모든 ‘disjoint checks’ 레코드의 총 ‘violation unit’. | _Order 30. Disjointness checks that found both links between the same pair._ |
-| Is Consistent | ‘count of violations’ 값이 0인 경우에 참입니다. | _Order 31. True when no enabled disjointness rule is violated._ |
-| Count of Pending Conclusions | 해당 ‘graph’ 레코드에 연결된 모든 ‘statements’ 레코드의 총 ‘pending unit’. | _Order 32. Facts the rules that are on conclude and six rounds did not reach._ |
-| Is Complete | ‘count of pending conclusions’ 값이 0인 경우에 참입니다. | _Order 33. True when nothing is left to conclude: no rule that is on has premises that hold and a conclusion that does not. The facts that hold are then exactly what the stated facts and those rules entail._ |
-| Conclusions Message | 우선순위에 따라 결정됩니다: ‘count of conclusions’ 값이 0인 경우에는 ‘no conclusions text’; 그 밖의 경우에는 빈 문자열. | _Order 31. The empty-state message for the conclusions panel, blank when there are conclusions._ |
+| Count of Conclusions | 해당 ‘graph’ 레코드에 연결된 모든 ‘statements’ 레코드의 총 ‘conclusion unit’. | _Order 18. Facts that hold only because an enabled rule concluded them._ |
+| Count of Violations | 해당 ‘graph’ 레코드에 연결된 모든 ‘disjoint checks’ 레코드의 총 ‘violation unit’. | _Order 18. Disjointness checks that found both links between the same pair._ |
+| Is Consistent | ‘count of violations’ 값이 0인 경우에 참입니다. | _Order 19. True when no enabled disjointness rule is violated._ |
+| Count of Pending Conclusions | 해당 ‘graph’ 레코드에 연결된 모든 ‘statements’ 레코드의 총 ‘pending unit’. | _Order 20. Facts the rules that are on conclude and three rounds did not reach._ |
+| Is Complete | ‘count of pending conclusions’ 값이 0인 경우에 참입니다. | _Order 21. True when nothing is left to conclude: no rule that is on has premises that hold and a conclusion that does not. The facts that hold are then exactly what the stated facts and those rules entail._ |
+| Conclusions Message | 우선순위에 따라 결정됩니다: ‘count of conclusions’ 값이 0인 경우에는 ‘no conclusions text’; 그 밖의 경우에는 빈 문자열. | _Order 19. The empty-state message for the conclusions panel, blank when there are conclusions._ |
 | Count of Facts to Add | 해당 ‘graph’ 레코드에 연결된 모든 ‘statements’ 레코드의 총 ‘listed off unit’. | _Order 5. Listed facts that are not in effect; the Add next fact button is enabled while this is above zero._ |
 | Has Facts to Add | ‘count of facts to add’ 값이 0보다 큰 경우에 참입니다. | _Order 6. True while some listed fact can still be added._ |
 | Next Fact Sort Order | 해당 ‘graph’ 레코드에 연결된 ‘statements’ 레코드 중 ‘listed off unit’에 해당하는 것 전체의 최소 ‘sort order’. | _Order 5. List position of the first listed fact that is not in effect._ |
@@ -39,9 +40,9 @@ _Jessica Talisman's South Park Ontology Explainer, as a rulebook: the page's ten
 <details open>
 <summary>예시 데이터</summary>
 
-| Label | Literal Quote | Literal Type Marker | Built in Source Text | User Source Text | No Conclusions Text | Rounds | Name ƒ | Count of Stated Facts ƒ | Count of Conclusions ƒ | Count of Violations ƒ | Is Consistent ƒ | Count of Pending Conclusions ƒ | Is Complete ƒ | Conclusions Message ƒ | Count of Facts to Add ƒ | Has Facts to Add ƒ | Next Fact Sort Order ƒ | Max Activation Seq ƒ | Next Activation Seq ƒ | Max Listed Sort Order ƒ | Next Listed Sort Order ƒ | Max Sort Order ƒ | Next Candidate Sort Order ƒ |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| South Park | " | ^^ | Stated as a teaching example on this page. | Stated by you on this page. | These facts and selected rules add no further conclusions. Try another fact or rule. | 6 | South Park | 10 | 0 | 0 | true | 0 | true | These facts and selected rules add no further conclusions. Try another fact or rule. | 0 | false | 0 | 10 | 11 | 10 | 11 | 100318 | 100319 |
+| Label | Literal Quote | Literal Type Marker | Built in Source Text | User Source Text | No Conclusions Text | Rounds | Big School At Least | Name ƒ | Count of Stated Facts ƒ | Count of Conclusions ƒ | Count of Violations ƒ | Is Consistent ƒ | Count of Pending Conclusions ƒ | Is Complete ƒ | Conclusions Message ƒ | Count of Facts to Add ƒ | Has Facts to Add ƒ | Next Fact Sort Order ƒ | Max Activation Seq ƒ | Next Activation Seq ƒ | Max Listed Sort Order ƒ | Next Listed Sort Order ƒ | Max Sort Order ƒ | Next Candidate Sort Order ƒ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| South Park | " | ^^ | Stated as a teaching example on this page. | Stated by you on this page. | These facts and selected rules add no further conclusions. Try another fact or rule. | 3 | 3 | South Park | 10 | 7 | 0 | true | 0 | true | — | 0 | false | 0 | 10 | 11 | 10 | 11 | 100318 | 100319 |
 
 _ƒ 표시는 계산된 열을 나타냅니다._
 
@@ -56,16 +57,15 @@ _ƒ 표시는 계산된 열을 나타냅니다._
 | Sort Order | 정의된 속성입니다. | _Position in the rule list._ |
 | Is Addition | 빈 문자열에 참입니다. | _TRUE for a rule this rebuild added. Her page has the five where it is FALSE, and shows no other._ |
 | Name | 같은 레코드의 ‘label’ 값과 같습니다. | _Order 1. The rule's name._ |
-| Count of Firings | 해당 ‘rule’ 레코드에 연결된 모든 ‘firings’ 레코드의 총 ‘fired unit’. | _Order 27. Rule applications that fired, counting every derivation._ |
 
 <details open>
 <summary>예시 데이터</summary>
 
-| Label | Explanation | Is Enabled | Sort Order | Is Addition | Name ƒ | Count of Firings ƒ |
-|---|---|---|---|---|---|---|
-| Inverse | A parent link also gives a child link between the same two people. | false | 1 | false | Inverse | 0 |
-| Symmetric | A friend link or a spouse link is true for both people. | false | 3 | false | Symmetric | 0 |
-| Property chain | A parent of a parent is a grandparent. | false | 2 | false | Property chain | 0 |
+| Label | Explanation | Is Enabled | Sort Order | Is Addition | Name ƒ |
+|---|---|---|---|---|---|
+| Inverse | A parent link also gives a child link between the same two people. | true | 1 | false | Inverse |
+| Symmetric | A friend link or a spouse link is true for both people. | true | 2 | false | Symmetric |
+| Property chain | A parent of a parent is a grandparent. | false | 4 | false | Property chain |
 
 _ƒ 표시는 계산된 열을 나타냅니다._
 
@@ -85,8 +85,8 @@ _ƒ 표시는 계산된 열을 나타냅니다._
 
 | Wording | Sort Order | Name ƒ | Rule Enabled ƒ |
 |---|---|---|---|
-| inverse rule | 1 | inverse rule | false |
-| symmetric rule | 2 | symmetric rule | false |
+| inverse rule | 1 | inverse rule | true |
+| symmetric rule | 2 | symmetric rule | true |
 | property chain rule | 3 | property chain rule | false |
 
 _ƒ 표시는 계산된 열을 나타냅니다._
@@ -104,28 +104,25 @@ _ƒ 표시는 계산된 열을 나타냅니다._
 | Portrait Name | 연결된 ‘portrait’ 레코드의 ‘display name’ 값입니다. | _Order 1. The name on the portrait's Fandom page._ |
 | Portrait Page | 연결된 ‘portrait’ 레코드에서 가져온 값입니다. | _Order 1. The Fandom page credited for the portrait._ |
 | Portrait Image | 연결된 ‘portrait’ 레코드에서 가져온 값입니다. | _Order 1. The original Fandom image._ |
-| Portrait Crop | 연결된 ‘portrait’ 레코드에서 가져온 값입니다. | _Order 1. The portrait's crop as an SVG viewBox._ |
-| Portrait Width | 연결된 ‘portrait’ 레코드에서 가져온 값입니다. | _Order 1. The original image's width in pixels._ |
-| Portrait Height | 연결된 ‘portrait’ 레코드에서 가져온 값입니다. | _Order 1. The original image's height in pixels._ |
 | Name | 같은 레코드의 ‘label’ 값과 같습니다. | _Order 1. The thing's name._ |
 | Node Key | 같은 레코드의 ‘thing ID’ 값과 같습니다. | _Order 1. The key the graph draws this thing under._ |
-| Count of Children | 해당 ‘thing’ 레코드에 연결된 모든 ‘statements’ 레코드의 총 ‘parent unit’. | _Order 29. People this thing is a parent of, stated or concluded._ |
-| Count of Grandchildren | 해당 ‘thing’ 레코드에 연결된 모든 ‘statements’ 레코드의 총 ‘grandparent unit’. | _Order 29. People this thing is a grandparent of._ |
-| Count of Descendants | 해당 ‘thing’ 레코드에 연결된 모든 ‘statements’ 레코드의 총 ‘ancestor unit’. | _Order 29. People this thing is an ancestor of._ |
-| Count As Place | 해당 ‘thing’ 레코드에 연결된 모든 ‘statements’ 레코드의 총 ‘place unit’. | _Order 29. Holding attends facts whose object is this thing._ |
-| Count As Subject | 해당 ‘thing’ 레코드에 연결된 모든 ‘statements’ 레코드의 총 ‘holds unit’. | _Order 29. Holding facts about this thing._ |
-| Count As Object | 해당 ‘thing’ 레코드에 연결된 모든 ‘statements’ 레코드의 총 ‘holds unit’. | _Order 29. Holding facts that point at this thing._ |
-| Is in Graph | 다음 중 하나 이상에 해당하는 경우(‘count as subject’ 값이 0보다 큰 경우 또는 ‘count as object’ 값이 0보다 큰 경우)에 참입니다. | _Order 30. True when the graph draws this thing._ |
-| Node Kind | 우선순위에 따라 결정됩니다: ‘kind’ 값이 비어 있는 경우에는 빈 문자열; ‘kind’ 값이 “class”인 경우에는 “class”; ‘count as place’ 값이 0보다 큰 경우에는 “place”; 그 밖의 경우에는 “person”. | _Order 30. How the graph draws the thing: a class, a place someone attends, or a person._ |
+| Count of Children | 해당 ‘thing’ 레코드에 연결된 모든 ‘statements’ 레코드의 총 ‘parent unit’. | _Order 17. People this thing is a parent of, stated or concluded._ |
+| Count of Grandchildren | 해당 ‘thing’ 레코드에 연결된 모든 ‘statements’ 레코드의 총 ‘grandparent unit’. | _Order 17. People this thing is a grandparent of._ |
+| Count of Descendants | 해당 ‘thing’ 레코드에 연결된 모든 ‘statements’ 레코드의 총 ‘ancestor unit’. | _Order 17. People this thing is an ancestor of._ |
+| Count As Place | 해당 ‘thing’ 레코드에 연결된 모든 ‘statements’ 레코드의 총 ‘place unit’. | _Order 17. Holding attends facts whose object is this thing._ |
+| Count As Subject | 해당 ‘thing’ 레코드에 연결된 모든 ‘statements’ 레코드의 총 ‘holds unit’. | _Order 17. Holding facts about this thing._ |
+| Count As Object | 해당 ‘thing’ 레코드에 연결된 모든 ‘statements’ 레코드의 총 ‘holds unit’. | _Order 17. Holding facts that point at this thing._ |
+| Is in Graph | 다음 중 하나 이상에 해당하는 경우(‘count as subject’ 값이 0보다 큰 경우 또는 ‘count as object’ 값이 0보다 큰 경우)에 참입니다. | _Order 18. True when the graph draws this thing._ |
+| Node Kind | 우선순위에 따라 결정됩니다: ‘kind’ 값이 비어 있는 경우에는 빈 문자열; ‘kind’ 값이 “class”인 경우에는 “class”; ‘count as place’ 값이 0보다 큰 경우에는 “place”; 그 밖의 경우에는 “person”. | _Order 18. How the graph draws the thing: a class, a place someone attends, or a person._ |
 
 <details open>
 <summary>예시 데이터</summary>
 
-| Label | Kind | Sort Order | Sub Class of | Portrait Name ƒ | Portrait Page ƒ | Portrait Image ƒ | Portrait Crop ƒ | Portrait Width ƒ | Portrait Height ƒ | Name ƒ | Node Key ƒ | Count of Children ƒ | Count of Grandchildren ƒ | Count of Descendants ƒ | Count As Place ƒ | Count As Subject ƒ | Count As Object ƒ | Is in Graph ƒ | Node Kind ƒ |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Marvin | individual | 1 | — | Marvin Marsh | https://southpark.fandom.com/wiki/Marvin_Marsh | https://static.wikia.nocookie.net/southpark/images/d/db/Marsh-family-grandpa-marsh-w-purple-blanket.png/revision/latest | 48 -5 280 280 | 375 | 536 | Marvin | Marvin | 1 | 0 | 0 | 0 | 1 | 0 | true | person |
-| Randy | individual | 2 | — | Randy Marsh | https://southpark.fandom.com/wiki/Randy_Marsh | https://static.wikia.nocookie.net/southparkfanon/images/d/d6/Randy_Marsh.png/revision/latest | 0 -10 428 428 | 428 | 1057 | Randy | Randy | 2 | 0 | 0 | 0 | 3 | 1 | true | person |
-| Sharon | individual | 4 | — | Sharon Marsh | https://southpark.fandom.com/wiki/Sharon_Marsh | https://static.wikia.nocookie.net/southpark/images/9/99/Sharon_Marsh.png/revision/latest | 20 -10 390 390 | 439 | 1049 | Sharon | Sharon | 0 | 0 | 0 | 0 | 0 | 1 | true | person |
+| Label | Kind | Sort Order | Sub Class of | Portrait Name ƒ | Portrait Page ƒ | Portrait Image ƒ | Name ƒ | Node Key ƒ | Count of Children ƒ | Count of Grandchildren ƒ | Count of Descendants ƒ | Count As Place ƒ | Count As Subject ƒ | Count As Object ƒ | Is in Graph ƒ | Node Kind ƒ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Marvin | individual | 1 | — | Marvin Marsh | https://southpark.fandom.com/wiki/Marvin_Marsh | https://static.wikia.nocookie.net/southpark/images/d/db/Marsh-family-grandpa-marsh-w-purple-blanket.png/revision/latest | Marvin | Marvin | 1 | 0 | 0 | 0 | 1 | 1 | true | person |
+| Randy | individual | 2 | — | Randy Marsh | https://southpark.fandom.com/wiki/Randy_Marsh | https://static.wikia.nocookie.net/southparkfanon/images/d/d6/Randy_Marsh.png/revision/latest | Randy | Randy | 2 | 0 | 0 | 0 | 4 | 4 | true | person |
+| Sharon | individual | 4 | — | Sharon Marsh | https://southpark.fandom.com/wiki/Sharon_Marsh | https://static.wikia.nocookie.net/southpark/images/9/99/Sharon_Marsh.png/revision/latest | Sharon | Sharon | 0 | 0 | 0 | 0 | 1 | 1 | true | person |
 
 _ƒ 표시는 계산된 열을 나타냅니다._
 
@@ -137,20 +134,17 @@ _ƒ 표시는 계산된 열을 나타냅니다._
 | Display Name | 정의된 속성입니다. | _The name on the portrait's Fandom page._ |
 | Page | 정의된 속성입니다. | _The Fandom page credited for the portrait._ |
 | Image | 정의된 속성입니다. | _The original Fandom image._ |
-| Crop | 정의된 속성입니다. | _The crop as an SVG viewBox: x y width height._ |
-| Width | 정의된 속성입니다. | _The original image's width in pixels._ |
-| Height | 정의된 속성입니다. | _The original image's height in pixels._ |
 | Sort Order | 정의된 속성입니다. | _Position in the credits._ |
 | Name | 같은 레코드의 ‘display name’ 값과 같습니다. | _Order 1. The portrait's name._ |
 
 <details open>
 <summary>예시 데이터</summary>
 
-| Display Name | Page | Image | Crop | Width | Height | Sort Order | Name ƒ |
-|---|---|---|---|---|---|---|---|
-| Marvin Marsh | https://southpark.fandom.com/wiki/Marvin_Marsh | https://static.wikia.nocookie.net/southpark/images/d/db/Marsh-family-grandpa-marsh-w-purple-blanket.png/revision/latest | 48 -5 280 280 | 375 | 536 | 1 | Marvin Marsh |
-| Randy Marsh | https://southpark.fandom.com/wiki/Randy_Marsh | https://static.wikia.nocookie.net/southparkfanon/images/d/d6/Randy_Marsh.png/revision/latest | 0 -10 428 428 | 428 | 1057 | 2 | Randy Marsh |
-| Sharon Marsh | https://southpark.fandom.com/wiki/Sharon_Marsh | https://static.wikia.nocookie.net/southpark/images/9/99/Sharon_Marsh.png/revision/latest | 20 -10 390 390 | 439 | 1049 | 3 | Sharon Marsh |
+| Display Name | Page | Image | Sort Order | Name ƒ |
+|---|---|---|---|---|
+| Marvin Marsh | https://southpark.fandom.com/wiki/Marvin_Marsh | https://static.wikia.nocookie.net/southpark/images/d/db/Marsh-family-grandpa-marsh-w-purple-blanket.png/revision/latest | 1 | Marvin Marsh |
+| Randy Marsh | https://southpark.fandom.com/wiki/Randy_Marsh | https://static.wikia.nocookie.net/southparkfanon/images/d/d6/Randy_Marsh.png/revision/latest | 2 | Randy Marsh |
+| Sharon Marsh | https://southpark.fandom.com/wiki/Sharon_Marsh | https://static.wikia.nocookie.net/southpark/images/9/99/Sharon_Marsh.png/revision/latest | 3 | Sharon Marsh |
 
 _ƒ 표시는 계산된 열을 나타냅니다._
 
@@ -274,45 +268,37 @@ _ƒ 표시는 계산된 열을 나타냅니다._
 | Count of Firings in Round2 | 해당 ‘statement’ 레코드에 연결된 모든 ‘firings’ 레코드의 총 ‘fired in round2 unit’. | _Order 10. Rule applications that conclude this fact by the second round: those whose premises hold after the round before. One that fires in a round fires in every later round._ |
 | Holds After Round2 | 다음 중 하나 이상에 해당하는 경우(‘in effect’ 플래그가 설정된 경우 또는 ‘count of firings in round2’ 값이 0보다 큰 경우)에 참입니다. | _Order 11. TRUE when the fact is in effect or a rule has concluded it by the end of the second round. Blank when nothing states or concludes it: not known, never FALSE (open world: removing a statement does not say that its opposite is true)._ |
 | Count of Firings in Round3 | 해당 ‘statement’ 레코드에 연결된 모든 ‘firings’ 레코드의 총 ‘fired in round3 unit’. | _Order 14. Rule applications that conclude this fact by the third round: those whose premises hold after the round before. One that fires in a round fires in every later round._ |
-| Holds After Round3 | 다음 중 하나 이상에 해당하는 경우(‘in effect’ 플래그가 설정된 경우 또는 ‘count of firings in round3’ 값이 0보다 큰 경우)에 참입니다. | _Order 15. TRUE when the fact is in effect or a rule has concluded it by the end of the third round. Blank when nothing states or concludes it: not known, never FALSE (open world: removing a statement does not say that its opposite is true)._ |
-| Count of Firings in Round4 | 해당 ‘statement’ 레코드에 연결된 모든 ‘firings’ 레코드의 총 ‘fired in round4 unit’. | _Order 18. Rule applications that conclude this fact by the fourth round: those whose premises hold after the round before. One that fires in a round fires in every later round._ |
-| Holds After Round4 | 다음 중 하나 이상에 해당하는 경우(‘in effect’ 플래그가 설정된 경우 또는 ‘count of firings in round4’ 값이 0보다 큰 경우)에 참입니다. | _Order 19. TRUE when the fact is in effect or a rule has concluded it by the end of the fourth round. Blank when nothing states or concludes it: not known, never FALSE (open world: removing a statement does not say that its opposite is true)._ |
-| Count of Firings in Round5 | 해당 ‘statement’ 레코드에 연결된 모든 ‘firings’ 레코드의 총 ‘fired in round5 unit’. | _Order 22. Rule applications that conclude this fact by the fifth round: those whose premises hold after the round before. One that fires in a round fires in every later round._ |
-| Holds After Round5 | 다음 중 하나 이상에 해당하는 경우(‘in effect’ 플래그가 설정된 경우 또는 ‘count of firings in round5’ 값이 0보다 큰 경우)에 참입니다. | _Order 23. TRUE when the fact is in effect or a rule has concluded it by the end of the fifth round. Blank when nothing states or concludes it: not known, never FALSE (open world: removing a statement does not say that its opposite is true)._ |
-| Count of Firings in Round6 | 해당 ‘statement’ 레코드에 연결된 모든 ‘firings’ 레코드의 총 ‘fired in round6 unit’. | _Order 26. Rule applications that conclude this fact by the sixth round: those whose premises hold after the round before. One that fires in a round fires in every later round._ |
-| Holds | 다음 중 하나 이상에 해당하는 경우(‘in effect’ 플래그가 설정된 경우 또는 ‘count of firings in round6’ 값이 0보다 큰 경우)에 참입니다. | _Order 27. TRUE when in effect or concluded by an enabled rule; the graph draws it. Every rule is applied to everything known, six times over, as her page's own reasoner loops (CountOfFiringsInRound1 to 6); Graphs.IsComplete says whether one more round would add anything. Blank when nothing states or concludes it: not known, never FALSE (open world: removing a statement does not say that its opposite is true)._ |
-| Is Conclusion | 다음 모두에 해당하는 경우(‘holds’ 플래그가 설정된 경우 및 ‘in effect’ 플래그가 설정되지 않은 경우)에 참입니다. | _Order 28. TRUE when the fact holds only because a rule concluded it; drawn dashed. Blank otherwise: a stated fact is not a conclusion, and a fact nothing concludes is not known (never FALSE)._ |
-| Holds Unit | 우선순위에 따라 결정됩니다: ‘holds’ 플래그가 설정된 경우에는 1; 그 밖의 경우에는 0. | _Order 28. 1 when the fact holds._ |
-| Conclusion Unit | 우선순위에 따라 결정됩니다: ‘conclusion’ 플래그가 설정된 경우에는 1; 그 밖의 경우에는 0. | _Order 29. 1 when the fact is a conclusion._ |
-| Concluded Round | 우선순위에 따라 결정됩니다: ‘in effect’ 플래그가 설정된 경우에는 0; ‘holds after round1’ 플래그가 설정된 경우에는 1; ‘holds after round2’ 플래그가 설정된 경우에는 2; ‘holds after round3’ 플래그가 설정된 경우에는 3; ‘holds after round4’ 플래그가 설정된 경우에는 4; ‘holds after round5’ 플래그가 설정된 경우에는 5; ‘holds’ 플래그가 설정된 경우에는 6; 그 밖의 경우에는 0. | _Order 28. The round in which a rule first concluded this fact; 0 for a fact that is in effect, or not known._ |
-| Ancestor Unit | 우선순위에 따라 결정됩니다: 다음 모두에 해당하는 경우(‘holds’ 플래그가 설정된 경우 및 ‘property’ 값이 “isAncestorOf”인 경우)에는 1; 그 밖의 경우에는 0. | _Order 28. 1 for a holding ancestor link._ |
-| Parent Unit | 우선순위에 따라 결정됩니다: 다음 모두에 해당하는 경우(‘holds’ 플래그가 설정된 경우 및 ‘property’ 값이 “isParentOf”인 경우)에는 1; 그 밖의 경우에는 0. | _Order 28. 1 for a holding parent link._ |
-| Grandparent Unit | 우선순위에 따라 결정됩니다: 다음 모두에 해당하는 경우(‘holds’ 플래그가 설정된 경우 및 ‘property’ 값이 “isGrandparentOf”인 경우)에는 1; 그 밖의 경우에는 0. | _Order 28. 1 for a holding grandparent link._ |
-| Place Unit | 우선순위에 따라 결정됩니다: 다음 모두에 해당하는 경우(‘holds’ 플래그가 설정된 경우 및 ‘property’ 값이 “attends”인 경우)에는 1; 그 밖의 경우에는 0. | _Order 28. 1 for a holding attends link._ |
+| Holds | 다음 중 하나 이상에 해당하는 경우(‘in effect’ 플래그가 설정된 경우 또는 ‘count of firings in round3’ 값이 0보다 큰 경우)에 참입니다. | _Order 15. TRUE when in effect or concluded by an enabled rule; the graph draws it. Every rule is applied to everything known, three times over, as her page's own reasoner loops (CountOfFiringsInRound1 to 3); Graphs.IsComplete says whether one more round would add anything. Blank when nothing states or concludes it: not known, never FALSE (open world: removing a statement does not say that its opposite is true)._ |
+| Is Conclusion | 다음 모두에 해당하는 경우(‘holds’ 플래그가 설정된 경우 및 ‘in effect’ 플래그가 설정되지 않은 경우)에 참입니다. | _Order 16. TRUE when the fact holds only because a rule concluded it; drawn dashed. Blank otherwise: a stated fact is not a conclusion, and a fact nothing concludes is not known (never FALSE)._ |
+| Holds Unit | 우선순위에 따라 결정됩니다: ‘holds’ 플래그가 설정된 경우에는 1; 그 밖의 경우에는 0. | _Order 16. 1 when the fact holds._ |
+| Conclusion Unit | 우선순위에 따라 결정됩니다: ‘conclusion’ 플래그가 설정된 경우에는 1; 그 밖의 경우에는 0. | _Order 17. 1 when the fact is a conclusion._ |
+| Concluded Round | 우선순위에 따라 결정됩니다: ‘in effect’ 플래그가 설정된 경우에는 0; ‘holds after round1’ 플래그가 설정된 경우에는 1; ‘holds after round2’ 플래그가 설정된 경우에는 2; ‘holds’ 플래그가 설정된 경우에는 3; 그 밖의 경우에는 0. | _Order 16. The round in which a rule first concluded this fact; 0 for a fact that is in effect, or not known._ |
+| Ancestor Unit | 우선순위에 따라 결정됩니다: 다음 모두에 해당하는 경우(‘holds’ 플래그가 설정된 경우 및 ‘property’ 값이 “isAncestorOf”인 경우)에는 1; 그 밖의 경우에는 0. | _Order 16. 1 for a holding ancestor link._ |
+| Parent Unit | 우선순위에 따라 결정됩니다: 다음 모두에 해당하는 경우(‘holds’ 플래그가 설정된 경우 및 ‘property’ 값이 “isParentOf”인 경우)에는 1; 그 밖의 경우에는 0. | _Order 16. 1 for a holding parent link._ |
+| Grandparent Unit | 우선순위에 따라 결정됩니다: 다음 모두에 해당하는 경우(‘holds’ 플래그가 설정된 경우 및 ‘property’ 값이 “isGrandparentOf”인 경우)에는 1; 그 밖의 경우에는 0. | _Order 16. 1 for a holding grandparent link._ |
+| Place Unit | 우선순위에 따라 결정됩니다: 다음 모두에 해당하는 경우(‘holds’ 플래그가 설정된 경우 및 ‘property’ 값이 “attends”인 경우)에는 1; 그 밖의 경우에는 0. | _Order 16. 1 for a holding attends link._ |
 | First Round One Order Key | 해당 ‘statement’ 레코드에 연결된 ‘firings’ 레코드 중 ‘round one single fired unit’에 해당하는 것 전체의 최소 ‘round one order key’. | _Order 7. Order key of the first one-premise rule application that concludes this fact from a stated fact, in the first round._ |
-| Snap Position | 우선순위에 따라 결정됩니다: ‘in effect’ 플래그가 설정된 경우에는 ‘sort order’; ‘first round one order key’ 값이 0보다 큰 경우에는 100000 더하기 ‘first round one order key’; ‘holds’ 플래그가 설정된 경우에는 ‘concluded round’ 곱하기 1000000 더하기 ‘sort order’; 그 밖의 경우에는 0. | _Order 29. Where the page's reasoner meets this fact as a premise: a stated fact at its list position; a fact a one-premise rule concluded from a stated fact after every stated fact, in the order it was concluded (her page's order); any other conclusion after those, by its round._ |
-| First Fired Order Key | 해당 ‘statement’ 레코드에 연결된 ‘firings’ 레코드 중 ‘fired unit’에 해당하는 것 전체의 최소 ‘order key’. | _Order 32. Order key of the first rule application that concludes this fact, in the page reasoner's order._ |
-| Count of Chosen Firings | 해당 ‘statement’ 레코드에 연결된 모든 ‘firings’ 레코드의 총 ‘chosen unit’. | _Order 36. Rule applications shown as this fact's conclusion card: one for a conclusion, zero otherwise._ |
+| Snap Position | 우선순위에 따라 결정됩니다: ‘in effect’ 플래그가 설정된 경우에는 ‘sort order’; ‘first round one order key’ 값이 0보다 큰 경우에는 100000 더하기 ‘first round one order key’; ‘holds’ 플래그가 설정된 경우에는 ‘concluded round’ 곱하기 1000000 더하기 ‘sort order’; 그 밖의 경우에는 0. | _Order 17. Where the page's reasoner meets this fact as a premise: a stated fact at its list position; a fact a one-premise rule concluded from a stated fact after every stated fact, in the order it was concluded (her page's order); any other conclusion after those, by its round._ |
+| First Fired Order Key | 해당 ‘statement’ 레코드에 연결된 ‘firings’ 레코드 중 ‘fired unit’에 해당하는 것 전체의 최소 ‘order key’. | _Order 20. Order key of the first rule application that concludes this fact, in the page reasoner's order._ |
 | Subject Node Key | 같은 레코드의 ‘subject’ 값과 같습니다. | _Order 1. The graph node this fact starts from._ |
 | Object Node Key | 우선순위에 따라 결정됩니다: ‘object thing’ 값이 비어 있는 경우에는 “literal|”, 이어서 ‘object value’, 이어서 “|”, 이어서 ‘property datatype’; 그 밖의 경우에는 ‘object thing’. | _Order 2. The graph node this fact points at: the thing, or one node per value and datatype._ |
-| Subject Node Kind | 연결된 ‘subject’ 레코드에서 가져온 값입니다. | _Order 31. How the graph draws the subject._ |
-| Object Thing Node Kind | 연결된 ‘object thing’ 레코드에서 가져온 값입니다. | _Order 31. How the graph draws the object thing._ |
-| Object Node Kind | 우선순위에 따라 결정됩니다: ‘object thing’ 값이 비어 있는 경우에는 “value”; 그 밖의 경우에는 ‘object thing node kind’. | _Order 32. How the graph draws the object: a value, a class, a place or a person._ |
+| Object Thing Node Kind | 연결된 ‘object thing’ 레코드에서 가져온 값입니다. | _Order 19. How the graph draws the object thing._ |
+| Object Node Kind | 우선순위에 따라 결정됩니다: ‘object thing’ 값이 비어 있는 경우에는 “value”; 그 밖의 경우에는 ‘object thing node kind’. | _Order 20. How the graph draws the object: a value, a class, a place or a person._ |
 | Object Value Node Label | 연결된 ‘property’ 레코드에서 가져온 값입니다. | _Order 1. The small label under a value node._ |
-| Count of Violations As First | 해당 ‘statement’ 레코드에 연결된 모든 ‘disjoint checks’ 레코드의 총 ‘violation unit’. | _Order 30. Violated disjointness checks naming this fact first._ |
-| Count of Violations As Second | 해당 ‘statement’ 레코드에 연결된 모든 ‘disjoint checks’ 레코드의 총 ‘violation unit’. | _Order 30. Violated disjointness checks naming this fact second._ |
-| Is in Contradiction | 다음 중 하나 이상에 해당하는 경우(‘count of violations as first’ 값이 0보다 큰 경우 또는 ‘count of violations as second’ 값이 0보다 큰 경우)에 참입니다. | _Order 31. Part of a contradiction the disjoint rule found; drawn in the alarm colour._ |
-| Count of Pending Firings | 해당 ‘statement’ 레코드에 연결된 모든 ‘firings’ 레코드의 총 ‘pending unit’. | _Order 30. Rule applications whose premises hold while this fact does not: what a further round would conclude._ |
-| Pending Unit | 우선순위에 따라 결정됩니다: ‘count of pending firings’ 값이 0보다 큰 경우에는 1; 그 밖의 경우에는 0. | _Order 31. 1 when the rules that are on conclude this fact, and six rounds did not reach it._ |
+| Count of Violations As First | 해당 ‘statement’ 레코드에 연결된 모든 ‘disjoint checks’ 레코드의 총 ‘violation unit’. | _Order 18. Violated disjointness checks naming this fact first._ |
+| Count of Violations As Second | 해당 ‘statement’ 레코드에 연결된 모든 ‘disjoint checks’ 레코드의 총 ‘violation unit’. | _Order 18. Violated disjointness checks naming this fact second._ |
+| Is in Contradiction | 다음 중 하나 이상에 해당하는 경우(‘count of violations as first’ 값이 0보다 큰 경우 또는 ‘count of violations as second’ 값이 0보다 큰 경우)에 참입니다. | _Order 19. Part of a contradiction the disjoint rule found; drawn in the alarm colour._ |
+| Count of Pending Firings | 해당 ‘statement’ 레코드에 연결된 모든 ‘firings’ 레코드의 총 ‘pending unit’. | _Order 18. Rule applications whose premises hold while this fact does not: what a further round would conclude._ |
+| Pending Unit | 우선순위에 따라 결정됩니다: ‘count of pending firings’ 값이 0보다 큰 경우에는 1; 그 밖의 경우에는 0. | _Order 19. 1 when the rules that are on conclude this fact, and three rounds did not reach it._ |
 
 <details open>
 <summary>예시 데이터</summary>
 
-| Object Value | Is Listed | Is Built in | Is Detail | Is Stated | Activation Seq | Sort Order | Subject Label ƒ | Property Label ƒ | Object Label ƒ | Property Datatype ƒ | Property Has One Current Value ƒ | Property Domain Class ƒ | Property Range Class ƒ | Literal Quote ƒ | Literal Type Marker ƒ | Built in Source Text ƒ | User Source Text ƒ | Next Fact Sort Order ƒ | Is Literal ƒ | Object Text ƒ | Name ƒ | Words ƒ | Source ƒ | Subject Property Key ƒ | Latest Sibling Activation Seq ƒ | Is in Effect When Stated ƒ | Is in Effect ƒ | Listed Unit ƒ | In Effect Unit ƒ | Listed Off Unit ƒ | Is Next to Add ƒ | Count of Firings in Round1 ƒ | Holds After Round1 ƒ | Count of Firings in Round2 ƒ | Holds After Round2 ƒ | Count of Firings in Round3 ƒ | Holds After Round3 ƒ | Count of Firings in Round4 ƒ | Holds After Round4 ƒ | Count of Firings in Round5 ƒ | Holds After Round5 ƒ | Count of Firings in Round6 ƒ | Holds ƒ | Is Conclusion ƒ | Holds Unit ƒ | Conclusion Unit ƒ | Concluded Round ƒ | Ancestor Unit ƒ | Parent Unit ƒ | Grandparent Unit ƒ | Place Unit ƒ | First Round One Order Key ƒ | Snap Position ƒ | First Fired Order Key ƒ | Count of Chosen Firings ƒ | Subject Node Key ƒ | Object Node Key ƒ | Subject Node Kind ƒ | Object Thing Node Kind ƒ | Object Node Kind ƒ | Object Value Node Label ƒ | Count of Violations As First ƒ | Count of Violations As Second ƒ | Is in Contradiction ƒ | Count of Pending Firings ƒ | Pending Unit ƒ |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| — | true | true | false | true | 1 | 1 | Marvin | is parent of | Randy | — | false | — | — | " | ^^ | Stated as a teaching example on this page. | Stated by you on this page. | 0 | false | Randy | Marvin is parent of Randy | Marvin is parent of Randy | Stated as a teaching example on this page. | Marvin\|isParentOf | 1 | true | true | 1 | 1 | 0 | false | 0 | true | 0 | true | 0 | true | 0 | true | 0 | true | 0 | true | — | 1 | 0 | 0 | 0 | 1 | 0 | 0 | 0.0 | 1.0 | 0.0 | 0 | Marvin | Randy | person | person | person | — | 0 | 0 | false | 0 | 0 |
-| — | false | false | false | false | 0 | 100001 | Marvin | is parent of | Sharon | — | false | — | — | " | ^^ | Stated as a teaching example on this page. | Stated by you on this page. | 0 | false | Sharon | Marvin is parent of Sharon | Marvin is parent of Sharon | Stated by you on this page. | Marvin\|isParentOf | 1 | false | false | 0 | 0 | 0 | false | 0 | — | 0 | — | 0 | — | 0 | — | 0 | — | 0 | — | — | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0.0 | 0.0 | 0.0 | 0 | Marvin | Sharon | person | person | person | — | 0 | 0 | false | 0 | 0 |
-| — | false | false | false | false | 0 | 100002 | Marvin | is parent of | Stan | — | false | — | — | " | ^^ | Stated as a teaching example on this page. | Stated by you on this page. | 0 | false | Stan | Marvin is parent of Stan | Marvin is parent of Stan | Stated by you on this page. | Marvin\|isParentOf | 1 | false | false | 0 | 0 | 0 | false | 0 | — | 0 | — | 0 | — | 0 | — | 0 | — | 0 | — | — | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0.0 | 0.0 | 0.0 | 0 | Marvin | Stan | person | person | person | — | 0 | 0 | false | 0 | 0 |
+| Object Value | Is Listed | Is Built in | Is Detail | Is Stated | Activation Seq | Sort Order | Subject Label ƒ | Property Label ƒ | Object Label ƒ | Property Datatype ƒ | Property Has One Current Value ƒ | Property Domain Class ƒ | Property Range Class ƒ | Literal Quote ƒ | Literal Type Marker ƒ | Built in Source Text ƒ | User Source Text ƒ | Next Fact Sort Order ƒ | Is Literal ƒ | Object Text ƒ | Name ƒ | Words ƒ | Source ƒ | Subject Property Key ƒ | Latest Sibling Activation Seq ƒ | Is in Effect When Stated ƒ | Is in Effect ƒ | Listed Unit ƒ | In Effect Unit ƒ | Listed Off Unit ƒ | Is Next to Add ƒ | Count of Firings in Round1 ƒ | Holds After Round1 ƒ | Count of Firings in Round2 ƒ | Holds After Round2 ƒ | Count of Firings in Round3 ƒ | Holds ƒ | Is Conclusion ƒ | Holds Unit ƒ | Conclusion Unit ƒ | Concluded Round ƒ | Ancestor Unit ƒ | Parent Unit ƒ | Grandparent Unit ƒ | Place Unit ƒ | First Round One Order Key ƒ | Snap Position ƒ | First Fired Order Key ƒ | Subject Node Key ƒ | Object Node Key ƒ | Object Thing Node Kind ƒ | Object Node Kind ƒ | Object Value Node Label ƒ | Count of Violations As First ƒ | Count of Violations As Second ƒ | Is in Contradiction ƒ | Count of Pending Firings ƒ | Pending Unit ƒ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| — | true | true | false | true | 1 | 1 | Marvin | is parent of | Randy | — | false | — | — | " | ^^ | Stated as a teaching example on this page. | Stated by you on this page. | 0 | false | Randy | Marvin is parent of Randy | Marvin is parent of Randy | Stated as a teaching example on this page. | Marvin\|isParentOf | 1 | true | true | 1 | 1 | 0 | false | 0 | true | 1 | true | 1 | true | — | 1 | 0 | 0 | 0 | 1 | 0 | 0 | 0.0 | 1.0 | 2010001110000000.0 | Marvin | Randy | person | person | — | 0 | 0 | false | 0 | 0 |
+| — | false | false | false | false | 0 | 100001 | Marvin | is parent of | Sharon | — | false | — | — | " | ^^ | Stated as a teaching example on this page. | Stated by you on this page. | 0 | false | Sharon | Marvin is parent of Sharon | Marvin is parent of Sharon | Stated by you on this page. | Marvin\|isParentOf | 1 | false | false | 0 | 0 | 0 | false | 0 | — | 0 | — | 0 | — | — | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0.0 | 0.0 | 0.0 | Marvin | Sharon | person | person | — | 0 | 0 | false | 0 | 0 |
+| — | false | false | false | false | 0 | 100002 | Marvin | is parent of | Stan | — | false | — | — | " | ^^ | Stated as a teaching example on this page. | Stated by you on this page. | 0 | false | Stan | Marvin is parent of Stan | Marvin is parent of Stan | Stated by you on this page. | Marvin\|isParentOf | 1 | false | false | 0 | 0 | 0 | false | 0 | — | 0 | — | 0 | — | — | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0.0 | 0.0 | 0.0 | Marvin | Stan | person | person | — | 0 | 0 | false | 0 | 0 |
 
 _ƒ 표시는 계산된 열을 나타냅니다._
 
@@ -329,14 +315,13 @@ _ƒ 표시는 계산된 열을 나타냅니다._
 | Rule Enabled | 연결된 ‘rule’ 레코드가 ‘enabled’에 해당하는 경우에 참입니다. | _Order 1. Whether the rule is switched on._ |
 | Kind Wording | 연결된 ‘kind’ 레코드에서 가져온 값입니다. | _Order 1. How the card names the rule._ |
 | Kind Sort Order | 연결된 ‘kind’ 레코드에서 가져온 값입니다. | _Order 1. The kind's place in the reasoner's order._ |
-| Target Name | 연결된 ‘target’ 레코드에서 가져온 값입니다. | _Order 4. The concluded fact in words._ |
 | Target Subject Label | 연결된 ‘target’ 레코드에서 가져온 값입니다. | _Order 2. The concluded fact's subject._ |
 | Target Property Label | 연결된 ‘target’ 레코드에서 가져온 값입니다. | _Order 2. The concluded fact's property._ |
 | Target Object Text | 연결된 ‘target’ 레코드에서 가져온 값입니다. | _Order 3. The concluded fact's object._ |
-| Target is Conclusion | 연결된 ‘target’ 레코드가 ‘conclusion’에 해당하는 경우에 참입니다. | _Order 29. Whether the concluded fact is new._ |
+| Target is Conclusion | 연결된 ‘target’ 레코드가 ‘conclusion’에 해당하는 경우에 참입니다. | _Order 17. Whether the concluded fact is new._ |
 | Target Subject Node Key | 연결된 ‘target’ 레코드에서 가져온 값입니다. | _Order 2. The concluded fact's subject node._ |
 | Target Object Node Key | 연결된 ‘target’ 레코드에서 가져온 값입니다. | _Order 3. The concluded fact's object node._ |
-| Target First Fired Order Key | 연결된 ‘target’ 레코드에서 가져온 값입니다. | _Order 33. The order key of the concluded fact's first application._ |
+| Target First Fired Order Key | 연결된 ‘target’ 레코드에서 가져온 값입니다. | _Order 21. The order key of the concluded fact's first application._ |
 | First Words | 연결된 ‘first’ 레코드에서 가져온 값입니다. | _Order 3. The premise as the card quotes it._ |
 | Second Words | 연결된 ‘second’ 레코드에서 가져온 값입니다. | _Order 3. The second premise as the card quotes it._ |
 | First is in Effect | 연결된 ‘first’ 레코드가 ‘in effect’에 해당하는 경우에 참입니다. | _Order 4. Whether the premise is in effect._ |
@@ -349,43 +334,33 @@ _ƒ 표시는 계산된 열을 나타냅니다._
 | Second Holds After Round1 | 연결된 ‘second’ 레코드가 ‘holds after round1’에 해당하는 경우에 참입니다. | _Order 8. Whether the second premise holds after the first round._ |
 | First Holds After Round2 | 연결된 ‘first’ 레코드가 ‘holds after round2’에 해당하는 경우에 참입니다. | _Order 12. Whether the premise holds after the second round._ |
 | Second Holds After Round2 | 연결된 ‘second’ 레코드가 ‘holds after round2’에 해당하는 경우에 참입니다. | _Order 12. Whether the second premise holds after the second round._ |
-| First Holds After Round3 | 연결된 ‘first’ 레코드가 ‘holds after round3’에 해당하는 경우에 참입니다. | _Order 16. Whether the premise holds after the third round._ |
-| Second Holds After Round3 | 연결된 ‘second’ 레코드가 ‘holds after round3’에 해당하는 경우에 참입니다. | _Order 16. Whether the second premise holds after the third round._ |
-| First Holds After Round4 | 연결된 ‘first’ 레코드가 ‘holds after round4’에 해당하는 경우에 참입니다. | _Order 20. Whether the premise holds after the fourth round._ |
-| Second Holds After Round4 | 연결된 ‘second’ 레코드가 ‘holds after round4’에 해당하는 경우에 참입니다. | _Order 20. Whether the second premise holds after the fourth round._ |
-| First Holds After Round5 | 연결된 ‘first’ 레코드가 ‘holds after round5’에 해당하는 경우에 참입니다. | _Order 24. Whether the premise holds after the fifth round._ |
-| Second Holds After Round5 | 연결된 ‘second’ 레코드가 ‘holds after round5’에 해당하는 경우에 참입니다. | _Order 24. Whether the second premise holds after the fifth round._ |
-| First Holds | 연결된 ‘first’ 레코드가 ‘holds’에 해당하는 경우에 참입니다. | _Order 28. Whether the premise holds._ |
-| Second Holds | 연결된 ‘second’ 레코드가 ‘holds’에 해당하는 경우에 참입니다. | _Order 28. Whether the second premise holds._ |
-| Target Holds | 연결된 ‘target’ 레코드가 ‘holds’에 해당하는 경우에 참입니다. | _Order 28. Whether the concluded fact holds._ |
+| First Holds | 연결된 ‘first’ 레코드가 ‘holds’에 해당하는 경우에 참입니다. | _Order 16. Whether the premise holds._ |
+| Second Holds | 연결된 ‘second’ 레코드가 ‘holds’에 해당하는 경우에 참입니다. | _Order 16. Whether the second premise holds._ |
+| Target Holds | 연결된 ‘target’ 레코드가 ‘holds’에 해당하는 경우에 참입니다. | _Order 16. Whether the concluded fact holds._ |
 | Target Property | 연결된 ‘target’ 레코드에서 가져온 값입니다. | _Order 1. The concluded fact's property key, as the card's axiom names it._ |
-| First Snap Position | 연결된 ‘first’ 레코드에서 가져온 값입니다. | _Order 30. Where the reasoner meets the premise._ |
-| Second Snap Position | 연결된 ‘second’ 레코드에서 가져온 값입니다. | _Order 30. Where the reasoner meets the second premise._ |
+| First Snap Position | 연결된 ‘first’ 레코드에서 가져온 값입니다. | _Order 18. Where the reasoner meets the premise._ |
+| Second Snap Position | 연결된 ‘second’ 레코드에서 가져온 값입니다. | _Order 18. Where the reasoner meets the second premise._ |
 | Fired in Round1 Unit | 우선순위에 따라 결정됩니다: 다음 모두에 해당하는 경우(‘rule enabled’ 플래그가 설정된 경우, ‘first is in effect’ 플래그가 설정된 경우 및 다음 중 하나 이상에 해당하는 경우(‘second’ 값이 비어 있는 경우 또는 ‘second is in effect’ 플래그가 설정된 경우))에는 1; 그 밖의 경우에는 0. | _Order 5. 1 when the rule is on and this application's premises are among facts that are in effect: it fires in the first round._ |
 | Fired in Round2 Unit | 우선순위에 따라 결정됩니다: 다음 모두에 해당하는 경우(‘rule enabled’ 플래그가 설정된 경우, ‘first holds after round1’ 플래그가 설정된 경우 및 다음 중 하나 이상에 해당하는 경우(‘second’ 값이 비어 있는 경우 또는 ‘second holds after round1’ 플래그가 설정된 경우))에는 1; 그 밖의 경우에는 0. | _Order 9. 1 when the rule is on and this application's premises are among what holds after the first round: it fires in the second round._ |
 | Fired in Round3 Unit | 우선순위에 따라 결정됩니다: 다음 모두에 해당하는 경우(‘rule enabled’ 플래그가 설정된 경우, ‘first holds after round2’ 플래그가 설정된 경우 및 다음 중 하나 이상에 해당하는 경우(‘second’ 값이 비어 있는 경우 또는 ‘second holds after round2’ 플래그가 설정된 경우))에는 1; 그 밖의 경우에는 0. | _Order 13. 1 when the rule is on and this application's premises are among what holds after the second round: it fires in the third round._ |
-| Fired in Round4 Unit | 우선순위에 따라 결정됩니다: 다음 모두에 해당하는 경우(‘rule enabled’ 플래그가 설정된 경우, ‘first holds after round3’ 플래그가 설정된 경우 및 다음 중 하나 이상에 해당하는 경우(‘second’ 값이 비어 있는 경우 또는 ‘second holds after round3’ 플래그가 설정된 경우))에는 1; 그 밖의 경우에는 0. | _Order 17. 1 when the rule is on and this application's premises are among what holds after the third round: it fires in the fourth round._ |
-| Fired in Round5 Unit | 우선순위에 따라 결정됩니다: 다음 모두에 해당하는 경우(‘rule enabled’ 플래그가 설정된 경우, ‘first holds after round4’ 플래그가 설정된 경우 및 다음 중 하나 이상에 해당하는 경우(‘second’ 값이 비어 있는 경우 또는 ‘second holds after round4’ 플래그가 설정된 경우))에는 1; 그 밖의 경우에는 0. | _Order 21. 1 when the rule is on and this application's premises are among what holds after the fourth round: it fires in the fifth round._ |
-| Fired in Round6 Unit | 우선순위에 따라 결정됩니다: 다음 모두에 해당하는 경우(‘rule enabled’ 플래그가 설정된 경우, ‘first holds after round5’ 플래그가 설정된 경우 및 다음 중 하나 이상에 해당하는 경우(‘second’ 값이 비어 있는 경우 또는 ‘second holds after round5’ 플래그가 설정된 경우))에는 1; 그 밖의 경우에는 0. | _Order 25. 1 when the rule is on and this application's premises are among what holds after the fifth round: it fires in the sixth round._ |
 | Round One Single Fired Unit | 우선순위에 따라 결정됩니다: 다음 모두에 해당하는 경우(‘fired in round1 unit’ 값이 1인 경우 및 ‘second’ 값이 비어 있는 경우)에는 1; 그 밖의 경우에는 0. | _Order 6. 1 when this is a one-premise application that fires from a stated fact, in the first round._ |
 | Round One Order Key | 다음과 같이 계산됩니다: ‘first sort order’ 곱하기 10 더하기 ‘kind sort order’. | _Order 2. For a one-premise application: its place in the reasoner's first round._ |
-| Pending Unit | 우선순위에 따라 결정됩니다: 다음 모두에 해당하는 경우(‘rule enabled’ 플래그가 설정된 경우, ‘first holds’ 플래그가 설정된 경우, 다음 중 하나 이상에 해당하는 경우(‘second’ 값이 비어 있는 경우 또는 ‘second holds’ 플래그가 설정된 경우) 및 ‘target holds’ 플래그가 설정되지 않은 경우)에는 1; 그 밖의 경우에는 0. | _Order 29. 1 when the rule is on and the premises hold, and the conclusion does not: six rounds were not enough to reach it._ |
-| Fired Unit | 같은 레코드의 ‘fired in round6 unit’ 값과 같습니다. | _Order 26. 1 when this application fires in one of the six rounds._ |
-| Round | 우선순위에 따라 결정됩니다: ‘fired in round1 unit’ 값이 1인 경우에는 1; ‘fired in round2 unit’ 값이 1인 경우에는 2; ‘fired in round3 unit’ 값이 1인 경우에는 3; ‘fired in round4 unit’ 값이 1인 경우에는 4; ‘fired in round5 unit’ 값이 1인 경우에는 5; ‘fired in round6 unit’ 값이 1인 경우에는 6; 그 밖의 경우에는 0. | _Order 26. The round in which this application first fires: 1 when every premise is a stated fact, 2 when a premise was concluded in the first round, and so on; 0 when it does not fire._ |
-| Order Key | 다음과 같이 계산됩니다: ‘round’ 곱하기 1000000000000000 더하기 ‘first snap position’ 곱하기 100000000 더하기 ‘kind sort order’ 곱하기 10000000 더하기 ‘second’ 값이 비어 있는 경우에는 0, 그 밖의 경우에는 ‘second snap position’. | _Order 31. The page reasoner's order: by round, then premise, then rule kind, then second premise._ |
-| Is Chosen | 다음 모두에 해당하는 경우(‘fired unit’ 값이 1인 경우, ‘target is conclusion’ 플래그가 설정된 경우 및 ‘order key’ 값이 ‘target first fired order key’인 경우)에 참입니다. | _Order 34. The application the conclusions panel shows for its fact: the first one in the reasoner's order._ |
-| Chosen Unit | 우선순위에 따라 결정됩니다: ‘chosen’ 플래그가 설정된 경우에는 1; 그 밖의 경우에는 0. | _Order 35. 1 when this application is shown._ |
-| Card Text | 우선순위에 따라 결정됩니다: ‘chosen’ 플래그가 설정된 경우에는 “Worked out by the ”, 이어서 ‘kind wording’, 이어서 “ from “”, 이어서 ‘first words’, 이어서 “””, 이어서 다음 중 하나 이상에 해당하는 경우(‘kind’ 값이 “chain”인 경우 또는 ‘kind’ 값이 “transitive”인 경우)에는 “ and “”, 이어서 ‘second words’, 이어서 “””, 그 밖의 경우에는 ‘kind’ 값이 “domain”인 경우에는 “ and “”, 이어서 ‘first property’, 이어서 “ has domain ”, 이어서 ‘first property domain class’, 이어서 “””, 그 밖의 경우에는 ‘kind’ 값이 “range”인 경우에는 “ and “”, 이어서 ‘first property’, 이어서 “ has range ”, 이어서 ‘first property range class’, 이어서 “””, 그 밖의 경우에는 “ and “”, 이어서 ‘first property’, 이어서 “ is a subproperty of ”, 이어서 ‘target property’, 이어서 “””, 이어서 마침표; 그 밖의 경우에는 빈 문자열. ⚠︎ 기계적 표현 <!-- rulespeak:reword --> | _Order 35. The conclusion card's provenance line, in the page's wording._ |
+| Pending Unit | 우선순위에 따라 결정됩니다: 다음 모두에 해당하는 경우(‘rule enabled’ 플래그가 설정된 경우, ‘first holds’ 플래그가 설정된 경우, 다음 중 하나 이상에 해당하는 경우(‘second’ 값이 비어 있는 경우 또는 ‘second holds’ 플래그가 설정된 경우) 및 ‘target holds’ 플래그가 설정되지 않은 경우)에는 1; 그 밖의 경우에는 0. | _Order 17. 1 when the rule is on and the premises hold, and the conclusion does not: three rounds were not enough to reach it._ |
+| Fired Unit | 같은 레코드의 ‘fired in round3 unit’ 값과 같습니다. | _Order 14. 1 when this application fires in one of the three rounds._ |
+| Round | 우선순위에 따라 결정됩니다: ‘fired in round1 unit’ 값이 1인 경우에는 1; ‘fired in round2 unit’ 값이 1인 경우에는 2; ‘fired in round3 unit’ 값이 1인 경우에는 3; 그 밖의 경우에는 0. | _Order 14. The round in which this application first fires: 1 when every premise is a stated fact, 2 when a premise was concluded in the first round, and so on; 0 when it does not fire._ |
+| Order Key | 다음과 같이 계산됩니다: ‘round’ 곱하기 1000000000000000 더하기 ‘first snap position’ 곱하기 100000000 더하기 ‘kind sort order’ 곱하기 10000000 더하기 ‘second’ 값이 비어 있는 경우에는 0, 그 밖의 경우에는 ‘second snap position’. | _Order 19. The page reasoner's order: by round, then premise, then rule kind, then second premise._ |
+| Is Chosen | 다음 모두에 해당하는 경우(‘fired unit’ 값이 1인 경우, ‘target is conclusion’ 플래그가 설정된 경우 및 ‘order key’ 값이 ‘target first fired order key’인 경우)에 참입니다. | _Order 22. The application the conclusions panel shows for its fact: the first one in the reasoner's order._ |
+| Card Text | 우선순위에 따라 결정됩니다: ‘chosen’ 플래그가 설정된 경우에는 “Worked out by the ”, 이어서 ‘kind wording’, 이어서 “ from “”, 이어서 ‘first words’, 이어서 “””, 이어서 다음 중 하나 이상에 해당하는 경우(‘kind’ 값이 “chain”인 경우 또는 ‘kind’ 값이 “transitive”인 경우)에는 “ and “”, 이어서 ‘second words’, 이어서 “””, 그 밖의 경우에는 ‘kind’ 값이 “domain”인 경우에는 “ and “”, 이어서 ‘first property’, 이어서 “ has domain ”, 이어서 ‘first property domain class’, 이어서 “””, 그 밖의 경우에는 ‘kind’ 값이 “range”인 경우에는 “ and “”, 이어서 ‘first property’, 이어서 “ has range ”, 이어서 ‘first property range class’, 이어서 “””, 그 밖의 경우에는 “ and “”, 이어서 ‘first property’, 이어서 “ is a subproperty of ”, 이어서 ‘target property’, 이어서 “””, 이어서 마침표; 그 밖의 경우에는 빈 문자열. ⚠︎ 기계적 표현 <!-- rulespeak:reword --> | _Order 23. The conclusion card's provenance line, in the page's wording._ |
 | Name | 같은 레코드의 ‘firing ID’ 값과 같습니다. | _Order 1. The application's key._ |
 
 <details open>
 <summary>예시 데이터</summary>
 
-| Rule Enabled ƒ | Kind Wording ƒ | Kind Sort Order ƒ | Target Name ƒ | Target Subject Label ƒ | Target Property Label ƒ | Target Object Text ƒ | Target is Conclusion ƒ | Target Subject Node Key ƒ | Target Object Node Key ƒ | Target First Fired Order Key ƒ | First Words ƒ | Second Words ƒ | First is in Effect ƒ | First Property ƒ | First Property Domain Class ƒ | First Property Range Class ƒ | First Sort Order ƒ | Second is in Effect ƒ | First Holds After Round1 ƒ | Second Holds After Round1 ƒ | First Holds After Round2 ƒ | Second Holds After Round2 ƒ | First Holds After Round3 ƒ | Second Holds After Round3 ƒ | First Holds After Round4 ƒ | Second Holds After Round4 ƒ | First Holds After Round5 ƒ | Second Holds After Round5 ƒ | First Holds ƒ | Second Holds ƒ | Target Holds ƒ | Target Property ƒ | First Snap Position ƒ | Second Snap Position ƒ | Fired in Round1 Unit ƒ | Fired in Round2 Unit ƒ | Fired in Round3 Unit ƒ | Fired in Round4 Unit ƒ | Fired in Round5 Unit ƒ | Fired in Round6 Unit ƒ | Round One Single Fired Unit ƒ | Round One Order Key ƒ | Pending Unit ƒ | Fired Unit ƒ | Round ƒ | Order Key ƒ | Is Chosen ƒ | Chosen Unit ƒ | Card Text ƒ | Name ƒ |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| false | inverse rule | 1 | Randy is child of Marvin | Randy | is child of | Marvin | — | Randy | Marvin | 0.0 | Marvin is parent of Randy | — | true | isParentOf | — | — | 1 | — | true | — | true | — | true | — | true | — | true | — | true | — | — | isChildOf | 1.0 | — | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 11.0 | 0 | 0 | 0 | 110000000.0 | false | 0 | — | inverse:Marvin\|isParentOf\|Randy>Randy\|isChildOf\|Marvin |
-| false | inverse rule | 1 | Sharon is child of Marvin | Sharon | is child of | Marvin | — | Sharon | Marvin | 0.0 | Marvin is parent of Sharon | — | false | isParentOf | — | — | 100001 | — | — | — | — | — | — | — | — | — | — | — | — | — | — | isChildOf | 0.0 | — | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1000011.0 | 0 | 0 | 0 | 10000000.0 | false | 0 | — | inverse:Marvin\|isParentOf\|Sharon>Sharon\|isChildOf\|Marvin |
-| false | inverse rule | 1 | Stan is child of Marvin | Stan | is child of | Marvin | — | Stan | Marvin | 0.0 | Marvin is parent of Stan | — | false | isParentOf | — | — | 100002 | — | — | — | — | — | — | — | — | — | — | — | — | — | — | isChildOf | 0.0 | — | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1000021.0 | 0 | 0 | 0 | 10000000.0 | false | 0 | — | inverse:Marvin\|isParentOf\|Stan>Stan\|isChildOf\|Marvin |
+| Rule Enabled ƒ | Kind Wording ƒ | Kind Sort Order ƒ | Target Subject Label ƒ | Target Property Label ƒ | Target Object Text ƒ | Target is Conclusion ƒ | Target Subject Node Key ƒ | Target Object Node Key ƒ | Target First Fired Order Key ƒ | First Words ƒ | Second Words ƒ | First is in Effect ƒ | First Property ƒ | First Property Domain Class ƒ | First Property Range Class ƒ | First Sort Order ƒ | Second is in Effect ƒ | First Holds After Round1 ƒ | Second Holds After Round1 ƒ | First Holds After Round2 ƒ | Second Holds After Round2 ƒ | First Holds ƒ | Second Holds ƒ | Target Holds ƒ | Target Property ƒ | First Snap Position ƒ | Second Snap Position ƒ | Fired in Round1 Unit ƒ | Fired in Round2 Unit ƒ | Fired in Round3 Unit ƒ | Round One Single Fired Unit ƒ | Round One Order Key ƒ | Pending Unit ƒ | Fired Unit ƒ | Round ƒ | Order Key ƒ | Is Chosen ƒ | Card Text ƒ | Name ƒ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| true | inverse rule | 1 | Randy | is child of | Marvin | true | Randy | Marvin | 1000000110000000.0 | Marvin is parent of Randy | — | true | isParentOf | — | — | 1 | — | true | — | true | — | true | — | true | isChildOf | 1.0 | — | 1 | 1 | 1 | 1 | 11.0 | 0 | 1 | 1 | 1000000110000000.0 | true | Worked out by the inverse rule from “Marvin is parent of Randy”. | inverse:Marvin\|isParentOf\|Randy>Randy\|isChildOf\|Marvin |
+| true | inverse rule | 1 | Sharon | is child of | Marvin | — | Sharon | Marvin | 0.0 | Marvin is parent of Sharon | — | false | isParentOf | — | — | 100001 | — | — | — | — | — | — | — | — | isChildOf | 0.0 | — | 0 | 0 | 0 | 0 | 1000011.0 | 0 | 0 | 0 | 10000000.0 | false | — | inverse:Marvin\|isParentOf\|Sharon>Sharon\|isChildOf\|Marvin |
+| true | inverse rule | 1 | Stan | is child of | Marvin | — | Stan | Marvin | 0.0 | Marvin is parent of Stan | — | false | isParentOf | — | — | 100002 | — | — | — | — | — | — | — | — | isChildOf | 0.0 | — | 0 | 0 | 0 | 0 | 1000021.0 | 0 | 0 | 0 | 10000000.0 | false | — | inverse:Marvin\|isParentOf\|Stan>Stan\|isChildOf\|Marvin |
 
 _ƒ 표시는 계산된 열을 나타냅니다._
 
@@ -399,12 +374,12 @@ _ƒ 표시는 계산된 열을 나타냅니다._
 | First | 정의된 속성입니다. | _The first link._ |
 | Second | 정의된 속성입니다. | _The disjoint link between the same pair, in the same direction._ |
 | Rule Enabled | 연결된 ‘rule’ 레코드가 ‘enabled’에 해당하는 경우에 참입니다. | _Order 1. Whether the disjointness rule is on._ |
-| First Holds | 연결된 ‘first’ 레코드가 ‘holds’에 해당하는 경우에 참입니다. | _Order 28. Whether the first link holds._ |
-| Second Holds | 연결된 ‘second’ 레코드가 ‘holds’에 해당하는 경우에 참입니다. | _Order 28. Whether the second link holds._ |
+| First Holds | 연결된 ‘first’ 레코드가 ‘holds’에 해당하는 경우에 참입니다. | _Order 16. Whether the first link holds._ |
+| Second Holds | 연결된 ‘second’ 레코드가 ‘holds’에 해당하는 경우에 참입니다. | _Order 16. Whether the second link holds._ |
 | Subject Label | 연결된 ‘first’ 레코드에서 가져온 값입니다. | _Order 2. The person recorded with both links._ |
 | Object Label | 연결된 ‘first’ 레코드에서 가져온 값입니다. | _Order 2. The other person._ |
-| Violation Unit | 우선순위에 따라 결정됩니다: 다음 모두에 해당하는 경우(‘rule enabled’ 플래그가 설정된 경우, ‘first holds’ 플래그가 설정된 경우 및 ‘second holds’ 플래그가 설정된 경우)에는 1; 그 밖의 경우에는 0. | _Order 29. 1 when both links hold._ |
-| Alarm Text | 우선순위에 따라 결정됩니다: ‘violation unit’ 값이 1인 경우에는 “Contradiction found. ”, 이어서 ‘subject label’, 이어서 “ is recorded as both parent and spouse of ”, 이어서 ‘object label’, 이어서 “. Check those facts and the selected disjoint rule.”; 그 밖의 경우에는 빈 문자열. | _Order 30. The page's contradiction alert, blank when there is none._ |
+| Violation Unit | 우선순위에 따라 결정됩니다: 다음 모두에 해당하는 경우(‘rule enabled’ 플래그가 설정된 경우, ‘first holds’ 플래그가 설정된 경우 및 ‘second holds’ 플래그가 설정된 경우)에는 1; 그 밖의 경우에는 0. | _Order 17. 1 when both links hold._ |
+| Alarm Text | 우선순위에 따라 결정됩니다: ‘violation unit’ 값이 1인 경우에는 “Contradiction found. ”, 이어서 ‘subject label’, 이어서 “ is recorded as both parent and spouse of ”, 이어서 ‘object label’, 이어서 “. Check those facts and the selected disjoint rule.”; 그 밖의 경우에는 빈 문자열. | _Order 18. The page's contradiction alert, blank when there is none._ |
 | Name | 같은 레코드의 ‘disjoint check ID’ 값과 같습니다. | _Order 1. The check's key._ |
 
 <details open>
@@ -428,16 +403,15 @@ _ƒ 표시는 계산된 열을 나타냅니다._
 | Homepage | 정의된 속성입니다. | _Where the vocabulary is described._ |
 | Sort Order | 정의된 속성입니다. | _Position in the list._ |
 | Name | 같은 레코드의 ‘label’ 값과 같습니다. | _Order 1. The vocabulary's name._ |
-| Count of Links | 해당 ‘vocabulary’ 레코드에 연결된 ‘vocabulary links’ 레코드의 개수. | _Order 1. Terms of this ontology written in or linked to this vocabulary._ |
 
 <details open>
 <summary>예시 데이터</summary>
 
-| Label | Namespace | Homepage | Sort Order | Name ƒ | Count of Links ƒ |
-|---|---|---|---|---|---|
-| Jessica Talisman's explainer model | https://southpark-ontology-explainer.jessica-tali-7056.chatgpt.site/model# | https://southpark-ontology-explainer.jessica-tali-7056.chatgpt.site/ | 1 | Jessica Talisman's explainer model | 7 |
-| Schema.org | https://schema.org/ | https://schema.org/ | 2 | Schema.org | 5 |
-| FOAF (Friend of a Friend) | http://xmlns.com/foaf/0.1/ | http://xmlns.com/foaf/spec/ | 3 | FOAF (Friend of a Friend) | 3 |
+| Label | Namespace | Homepage | Sort Order | Name ƒ |
+|---|---|---|---|---|
+| Jessica Talisman's explainer model | https://southpark-ontology-explainer.jessica-tali-7056.chatgpt.site/model# | https://southpark-ontology-explainer.jessica-tali-7056.chatgpt.site/ | 1 | Jessica Talisman's explainer model |
+| Schema.org | https://schema.org/ | https://schema.org/ | 2 | Schema.org |
+| FOAF (Friend of a Friend) | http://xmlns.com/foaf/0.1/ | http://xmlns.com/foaf/spec/ | 3 | FOAF (Friend of a Friend) |
 
 _ƒ 표시는 계산된 열을 나타냅니다._
 
@@ -455,7 +429,6 @@ _ƒ 표시는 계산된 열을 나타냅니다._
 | Namespace | 연결된 ‘vocabulary’ 레코드에서 가져온 값입니다. | _Order 1. The vocabulary's namespace._ |
 | Thing Label | 연결된 ‘thing’ 레코드에서 가져온 값입니다. | _Order 1. The thing's name._ |
 | Property Label | 연결된 ‘property’ 레코드에서 가져온 값입니다. | _Order 1. The property's wording._ |
-| Iri | 다음과 같이 계산됩니다: ‘namespace’, 이어서 ‘local name’. | _Order 2. The outside term's IRI._ |
 | Curie | 다음과 같이 계산됩니다: ‘vocabulary’, 이어서 “:”, 이어서 ‘local name’. | _Order 1. The outside term as prefix:name._ |
 | Term Label | 우선순위에 따라 결정됩니다: ‘thing’ 값이 비어 있는 경우에는 ‘property label’; 그 밖의 경우에는 ‘thing label’. | _Order 2. The name of the thing or property the link is about._ |
 | Name | 다음과 같이 계산됩니다: ‘term label’, 이어서 공백 한 칸, 이어서 ‘relation’, 이어서 공백 한 칸, 이어서 ‘curie’. | _Order 3. The link in words._ |
@@ -463,11 +436,11 @@ _ƒ 표시는 계산된 열을 나타냅니다._
 <details open>
 <summary>예시 데이터</summary>
 
-| Relation | Local Name | Sort Order | Namespace ƒ | Thing Label ƒ | Property Label ƒ | Iri ƒ | Curie ƒ | Term Label ƒ | Name ƒ |
-|---|---|---|---|---|---|---|---|---|---|
-| is | Person | 1 | https://southpark-ontology-explainer.jessica-tali-7056.chatgpt.site/model# | Person | — | https://southpark-ontology-explainer.jessica-tali-7056.chatgpt.site/model#Person | explainer:Person | Person | Person is explainer:Person |
-| is | School | 2 | https://southpark-ontology-explainer.jessica-tali-7056.chatgpt.site/model# | School | — | https://southpark-ontology-explainer.jessica-tali-7056.chatgpt.site/model#School | explainer:School | School | School is explainer:School |
-| is | Stan | 3 | https://southpark-ontology-explainer.jessica-tali-7056.chatgpt.site/model# | Stan | — | https://southpark-ontology-explainer.jessica-tali-7056.chatgpt.site/model#Stan | explainer:Stan | Stan | Stan is explainer:Stan |
+| Relation | Local Name | Sort Order | Namespace ƒ | Thing Label ƒ | Property Label ƒ | Curie ƒ | Term Label ƒ | Name ƒ |
+|---|---|---|---|---|---|---|---|---|
+| is | Person | 1 | https://southpark-ontology-explainer.jessica-tali-7056.chatgpt.site/model# | Person | — | explainer:Person | Person | Person is explainer:Person |
+| is | School | 2 | https://southpark-ontology-explainer.jessica-tali-7056.chatgpt.site/model# | School | — | explainer:School | School | School is explainer:School |
+| is | Stan | 3 | https://southpark-ontology-explainer.jessica-tali-7056.chatgpt.site/model# | Stan | — | explainer:Stan | Stan | Stan is explainer:Stan |
 
 _ƒ 표시는 계산된 열을 나타냅니다._
 
@@ -683,6 +656,33 @@ _ƒ 표시는 계산된 열을 나타냅니다._
 
 | 용어 | 설명 | 부연 설명 |
 |------|-------------|-------------------|
+| **Stop** | The line of stops, where the app opens: the forms one rulebook is shown in, in walking order. Every stop is the same page: its own editor on the left, the town's graph on the right. | — |
+| Number | 정의된 속성입니다. | _The stop's place in the line, from 1. The line returns to its first stop after its last._ |
+| Label | 정의된 속성입니다. | _The stop's name._ |
+| Chip Label | 정의된 속성입니다. | _The stop's name in the line of stops in the header, where there is little room._ |
+| Shows | 정의된 속성입니다. | _What a reader sees at this stop: the form the rulebook is shown in._ |
+| Adds | 정의된 속성입니다. | _What a reader can add at this stop._ |
+| Editor Path | 정의된 속성입니다. | _The page of this app the stop shows on its left side: the stop's own editor. The town's graph is on the right of every stop._ |
+| Form | 정의된 속성입니다. | _Which form of the rulebook the stop acts on (ontology, concept or sdlaf): the header's engines, tools and files are that form's._ |
+| File Kind | 정의된 속성입니다. | _The kind of file the stop sends out and takes back (owl, linkml or excel); blank for a stop that is edited in place or only read._ |
+| Opens Alone | 정의된 속성입니다. | _Which side of the stop opens with the whole page, until a reader shares it out in this browser (left or right; blank for both sides). The Graph stop opens on its own left side, her page, because the town's graph on the right is a graph of the same town._ |
+| Name | 같은 레코드의 ‘label’ 값과 같습니다. | _Order 1. The stop's name._ |
+
+<details open>
+<summary>예시 데이터</summary>
+
+| Number | Label | Chip Label | Shows | Adds | Editor Path | Form | File Kind | Opens Alone | Name ƒ |
+|---|---|---|---|---|---|---|---|---|---|
+| 1 | South Park | South Park | A page made for this town, on the same model: South Park Street, where who lives where and who goes to school, on foot or by bus, is worked out in the page from the town's facts. | A person, a marriage, a parent or a school place, on the graph beside it: the street rearranges itself. | /sdlaf-model/street/ | sdlaf | — | — | South Park |
+| 2 | Graph | Graph | Talisman's explainer: the cast, the links between them and what follows. | A fact, by the form or by dragging one person onto another; a rule, by its switch. | /v1/index.html?frame=editor | ontology | — | left | Graph |
+| 3 | OWL and SHACL | OWL and SHACL | The Turtle an ontologist opens, edited on the page, and the SHACL checks beside it, which are only read. | An axiom or a fact, typed into the text, or into the file in a tool such as Protégé. | /v2/stop-owl.html?frame=editor | ontology | owl | — | OWL and SHACL |
+
+_ƒ 표시는 계산된 열을 나타냅니다._
+
+</details>
+
+| 용어 | 설명 | 부연 설명 |
+|------|-------------|-------------------|
 | **Rulebook Version** | The versions of the rulebook after version 1, one row per version. Version 1 is this rulebook file, what the platform builds; every later version is a Save in the app, kept here, in the app's own database, and never in this file. A database the build loads again from this file has none (Dev's versions go with it); a published stage's database keeps its own. The app reads them from the view and writes the base table, and keeps the table out of the town: its rows are no change to save, no engine mirrors them, and Excel and the concept form leave it out. Make v1 writes a version into the rulebook file as the new version 1. | — |
 | Number | 정의된 속성입니다. | _The version's number, 2 or more (version 1 is the rulebook file). A Save whose rows say what a kept version says is that version again and adds no row._ |
 | Version Name | 정의된 속성입니다. | _The name the version was saved under; blank when it was given none._ |
@@ -692,6 +692,21 @@ _ƒ 표시는 계산된 열을 나타냅니다._
 | Set Aside At | 정의된 속성입니다. | _Blank while the row is a version. Set when Make v1 made a version the new version 1: the versions kept until then are set aside, not deleted, and the Versions page no longer lists them._ |
 | Rows JSON | 정의된 속성입니다. | _The version's stored rows as JSON text: each table's name and its rows, stored fields only._ |
 | Name | 다음과 같이 계산됩니다: “v”, 이어서 ‘number’. | _Order 1. The version as the Versions page names it._ |
+
+| 용어 | 설명 | 부연 설명 |
+|------|-------------|-------------------|
+| **Rulebook Edit** | The edits made to the rows since they were last a saved version, one row per changed row, so that Undo and Redo can take them back and forward change by change. The rows themselves are in the running app (they are the unsaved changes); this is their record, kept in the app's own database beside the versions, and never in this file. A Save, a Discard, a Switch, a file taken in and a database loaded again start the record over. The app reads and writes it with plain SQL and keeps the table out of the town: its rows are no change to save, no engine mirrors them, and Excel and the concept form leave it out. | — |
+| Baseline | 정의된 속성입니다. | _The state of the rows this edit was made on (an id the app makes each time the rows become a saved version, are discarded or are loaded again). An edit of another baseline is of no use: its rows are gone._ |
+| Change Number | 정의된 속성입니다. | _The number of the change this row is part of. One change by the reader (a row removed, a triple stated, a file taken in) may touch many rows, and Undo and Redo take it back or forward as one._ |
+| Step in Change | 정의된 속성입니다. | _The order of this row inside its change._ |
+| Table Name | 정의된 속성입니다. | _The table whose row was changed._ |
+| Row Key | 정의된 속성입니다. | _The key of the row that was changed._ |
+| Before JSON | 정의된 속성입니다. | _The row as it was, as JSON text; blank when the change added it._ |
+| After JSON | 정의된 속성입니다. | _The row as it became, as JSON text; blank when the change removed it._ |
+| Row Index | 정의된 속성입니다. | _Where the row stands among its table's rows, so that a row taken away comes back in its place._ |
+| Is Undone | 빈 문자열에 참입니다. | _True while the change is taken back (it is what Redo does again). A new change drops the ones that are taken back._ |
+| Edited At | 정의된 속성입니다. | _When the change was made._ |
+| Name | 다음과 같이 계산됩니다: ‘table name’, 이어서 공백 한 칸, 이어서 ‘row key’. | _Order 1. The row as the list of edits names it._ |
 
 | 용어 | 설명 | 부연 설명 |
 |------|-------------|-------------------|
@@ -1081,12 +1096,12 @@ Constraints 테이블에서 도출되며, 각 의미적 규칙은 룰북이 이�
 
 ### 구조적 제약(스키마에서 도출)
 
-- ‘graph’ 레코드는 ‘label’, ‘literal quote’, ‘literal type marker’, ‘built in source text’, ‘user source text’, ‘no conclusions text’ 및 ‘rounds’ 값을 포함**해야 합니다**.
+- ‘graph’ 레코드는 ‘label’, ‘literal quote’, ‘literal type marker’, ‘built in source text’, ‘user source text’, ‘no conclusions text’, ‘rounds’ 및 ‘big school at least’ 값을 포함**해야 합니다**.
 - ‘rule’ 레코드는 ‘label’, ‘explanation’ 및 ‘sort order’ 값을 포함하고, 해당 레코드가 ‘enabled’에 해당하는지 여부 및 해당 레코드가 ‘addition’에 해당하는지 여부를 기록**해야 합니다**.
 - ‘firing kind’ 레코드는 ‘rule’ 레코드를 정확히 하나 참조**해야 합니다**.
 - ‘firing kind’ 레코드는 ‘wording’ 및 ‘sort order’ 값을 포함**해야 합니다**.
 - ‘thing’ 레코드는 ‘label’, ‘kind’ 및 ‘sort order’ 값을 포함**해야 합니다**.
-- ‘portrait’ 레코드는 ‘display name’, ‘page’, ‘image’, ‘crop’, ‘width’, ‘height’ 및 ‘sort order’ 값을 포함**해야 합니다**.
+- ‘portrait’ 레코드는 ‘display name’, ‘page’, ‘image’ 및 ‘sort order’ 값을 포함**해야 합니다**.
 - ‘portrait aliase’ 레코드는 ‘portrait’ 레코드를 정확히 하나 참조**해야 합니다**.
 - ‘property’ 레코드는 ‘label’, ‘property kind’ 및 ‘sort order’ 값을 포함하고, 해당 레코드가 ‘user addable’에 해당하는지 여부, 해당 레코드가 ‘one current value’ 항목이 있는지 여부, 해당 레코드가 ‘symmetric’에 해당하는지 여부 및 해당 레코드가 ‘transitive’에 해당하는지 여부를 기록**해야 합니다**.
 - ‘property axiom’ 레코드는 ‘kind’ 필드를 통해 ‘firing kind’ 레코드를 정확히 하나 참조**해야 합니다**.
@@ -1125,6 +1140,7 @@ Constraints 테이블에서 도출되며, 각 의미적 규칙은 룰북이 이�
 - ‘page text’ 레코드는 ‘text’ 값을 포함**해야 합니다**.
 - ‘engine’ 레코드는 ‘label’, ‘substrate’, ‘description’ 및 ‘sort order’ 값을 포함하고, 해당 레코드가 ‘default’에 해당하는지 여부를 기록**해야 합니다**.
 - ‘rulebook tool’ 레코드는 ‘label’, ‘adds’, ‘sort order’ 및 ‘form’ 값을 포함**해야 합니다**.
+- ‘stop’ 레코드는 ‘number’, ‘label’, ‘chip label’, ‘shows’, ‘adds’, ‘editor path’ 및 ‘form’ 값을 포함**해야 합니다**.
 
 ## 4 정의 규칙
 
@@ -1153,168 +1169,145 @@ _모든 문장은 비즈니스 영역에서 성립하는 사실을 서술하며,
 | **DR-16 Max Sort Order** | ‘graph’ 레코드의 ‘max sort order’ 값은 해당 ‘graph’ 레코드에 연결된 모든 ‘statements’ 레코드의 최대 ‘sort order’입니다. |
 | **DR-17 Next Candidate Sort Order** | ‘graph’ 레코드의 ‘next candidate sort order’ 값은 다음과 같이 계산됩니다: ‘max sort order’ 더하기 1. |
 | **DR-18 Name** | ‘rule’ 레코드의 ‘name’ 값은 같은 레코드의 ‘label’ 값과 같습니다. |
-| **DR-19 Count of Firings** | ‘rule’ 레코드의 ‘count of firings’ 값은 해당 ‘rule’ 레코드에 연결된 모든 ‘firings’ 레코드의 총 ‘fired unit’입니다. |
-| **DR-20 Name** | ‘firing kind’ 레코드의 ‘name’ 값은 같은 레코드의 ‘wording’ 값과 같습니다. |
-| **DR-21 Rule Enabled** | ‘firing kind’ 레코드의 ‘rule enabled’ 값은 연결된 ‘rule’ 레코드가 ‘enabled’에 해당하는 경우에 참입니다. |
-| **DR-22 Portrait Name** | ‘thing’ 레코드의 ‘portrait name’ 값은 연결된 ‘portrait’ 레코드의 ‘display name’ 값입니다. |
-| **DR-23 Portrait Page** | ‘thing’ 레코드의 ‘portrait page’ 값은 연결된 ‘portrait’ 레코드에서 가져옵니다. |
-| **DR-24 Portrait Image** | ‘thing’ 레코드의 ‘portrait image’ 값은 연결된 ‘portrait’ 레코드에서 가져옵니다. |
-| **DR-25 Portrait Crop** | ‘thing’ 레코드의 ‘portrait crop’ 값은 연결된 ‘portrait’ 레코드에서 가져옵니다. |
-| **DR-26 Portrait Width** | ‘thing’ 레코드의 ‘portrait width’ 값은 연결된 ‘portrait’ 레코드에서 가져옵니다. |
-| **DR-27 Portrait Height** | ‘thing’ 레코드의 ‘portrait height’ 값은 연결된 ‘portrait’ 레코드에서 가져옵니다. |
-| **DR-28 Name** | ‘thing’ 레코드의 ‘name’ 값은 같은 레코드의 ‘label’ 값과 같습니다. |
-| **DR-29 Node Key** | ‘thing’ 레코드의 ‘node key’ 값은 같은 레코드의 ‘thing ID’ 값과 같습니다. |
-| **DR-30 Count of Children** | ‘thing’ 레코드의 ‘count of children’ 값은 해당 ‘thing’ 레코드에 연결된 모든 ‘statements’ 레코드의 총 ‘parent unit’입니다. |
-| **DR-31 Count of Grandchildren** | ‘thing’ 레코드의 ‘count of grandchildren’ 값은 해당 ‘thing’ 레코드에 연결된 모든 ‘statements’ 레코드의 총 ‘grandparent unit’입니다. |
-| **DR-32 Count of Descendants** | ‘thing’ 레코드의 ‘count of descendants’ 값은 해당 ‘thing’ 레코드에 연결된 모든 ‘statements’ 레코드의 총 ‘ancestor unit’입니다. |
-| **DR-33 Count As Place** | ‘thing’ 레코드의 ‘count as place’ 값은 해당 ‘thing’ 레코드에 연결된 모든 ‘statements’ 레코드의 총 ‘place unit’입니다. |
-| **DR-34 Count As Subject** | ‘thing’ 레코드의 ‘count as subject’ 값은 해당 ‘thing’ 레코드에 연결된 모든 ‘statements’ 레코드의 총 ‘holds unit’입니다. |
-| **DR-35 Count As Object** | ‘thing’ 레코드의 ‘count as object’ 값은 해당 ‘thing’ 레코드에 연결된 모든 ‘statements’ 레코드의 총 ‘holds unit’입니다. |
-| **DR-36 Is in Graph** | 다음 중 하나 이상에 해당하는 경우(‘count as subject’ 값이 0보다 큰 경우 또는 ‘count as object’ 값이 0보다 큰 경우), ‘thing’ 레코드는 ‘in graph’에 해당하는 것으로 간주됩니다. |
-| **DR-37 Node Kind** | ‘thing’ 레코드의 ‘node kind’ 값은 다음 우선순위에 따라 결정됩니다:<br>1. ‘kind’ 값이 비어 있는 경우: 빈 문자열<br>2. ‘kind’ 값이 “class”인 경우: “class”<br>3. ‘count as place’ 값이 0보다 큰 경우: “place”<br>4. 그 밖의 경우: “person”. |
-| **DR-38 Name** | ‘portrait’ 레코드의 ‘name’ 값은 같은 레코드의 ‘display name’ 값과 같습니다. |
-| **DR-39 Name** | ‘portrait aliase’ 레코드의 ‘name’ 값은 같은 레코드의 ‘portrait alias ID’ 값과 같습니다. |
-| **DR-40 Name** | ‘property’ 레코드의 ‘name’ 값은 같은 레코드의 ‘label’ 값과 같습니다. |
-| **DR-41 Name** | ‘property axiom’ 레코드의 ‘name’ 값은 같은 레코드의 ‘property axiom ID’ 값과 같습니다. |
-| **DR-42 Subject Label** | ‘statement’ 레코드의 ‘subject label’ 값은 연결된 ‘subject’ 레코드에서 가져옵니다. |
-| **DR-43 Property Label** | ‘statement’ 레코드의 ‘property label’ 값은 연결된 ‘property’ 레코드에서 가져옵니다. |
-| **DR-44 Object Label** | ‘statement’ 레코드의 ‘object label’ 값은 연결된 ‘object thing’ 레코드에서 가져옵니다. |
-| **DR-45 Property Datatype** | ‘statement’ 레코드의 ‘property datatype’ 값은 연결된 ‘property’ 레코드에서 가져옵니다. |
-| **DR-46 Property Has One Current Value** | ‘statement’ 레코드의 ‘property has one current value’ 값은 연결된 ‘property’ 레코드가 ‘one current value’ 항목이 있는 경우에 참입니다. |
-| **DR-47 Property Domain Class** | ‘statement’ 레코드의 ‘property domain class’ 값은 연결된 ‘property’ 레코드에서 가져옵니다. |
-| **DR-48 Property Range Class** | ‘statement’ 레코드의 ‘property range class’ 값은 연결된 ‘property’ 레코드에서 가져옵니다. |
-| **DR-49 Literal Quote** | ‘statement’ 레코드의 ‘literal quote’ 값은 연결된 ‘graph’ 레코드에서 가져옵니다. |
-| **DR-50 Literal Type Marker** | ‘statement’ 레코드의 ‘literal type marker’ 값은 연결된 ‘graph’ 레코드에서 가져옵니다. |
-| **DR-51 Built in Source Text** | ‘statement’ 레코드의 ‘built in source text’ 값은 연결된 ‘graph’ 레코드에서 가져옵니다. |
-| **DR-52 User Source Text** | ‘statement’ 레코드의 ‘user source text’ 값은 연결된 ‘graph’ 레코드에서 가져옵니다. |
-| **DR-53 Next Fact Sort Order** | ‘statement’ 레코드의 ‘next fact sort order’ 값은 연결된 ‘graph’ 레코드에서 가져옵니다. |
-| **DR-54 Is Literal** | ‘object thing’ 값이 비어 있는 경우, ‘statement’ 레코드는 ‘literal’에 해당하는 것으로 간주됩니다. |
-| **DR-55 Object Text** | ‘statement’ 레코드의 ‘object text’ 값은 다음 우선순위에 따라 결정됩니다:<br>1. ‘object thing’ 값이 비어 있는 경우: ‘object value’<br>2. 그 밖의 경우: ‘object label’. |
-| **DR-56 Name** | ‘statement’ 레코드의 ‘name’ 값은 다음과 같이 계산됩니다: ‘subject label’, 이어서 공백 한 칸, 이어서 ‘property label’, 이어서 공백 한 칸, 이어서 ‘object text’. |
-| **DR-57 Words** | ‘statement’ 레코드의 ‘words’ 값은 다음과 같이 계산됩니다: ‘subject label’, 이어서 공백 한 칸, 이어서 ‘property label’, 이어서 공백 한 칸, 이어서 ‘object thing’ 값이 비어 있는 경우에는 ‘literal quote’, 이어서 ‘object value’, 이어서 ‘literal quote’, 이어서 ‘literal type marker’, 이어서 ‘property datatype’, 그 밖의 경우에는 ‘object label’. ⚠︎ 기계적 표현 <!-- rulespeak:reword --> |
-| **DR-58 Source** | ‘statement’ 레코드의 ‘source’ 값은 다음 우선순위에 따라 결정됩니다:<br>1. ‘built in’ 플래그가 설정된 경우: ‘built in source text’<br>2. 그 밖의 경우: ‘user source text’. |
-| **DR-59 Subject Property Key** | ‘statement’ 레코드의 ‘subject property key’ 값은 다음과 같이 계산됩니다: ‘subject’, 이어서 “|”, 이어서 ‘property’. |
-| **DR-60 Latest Sibling Activation Seq** | ‘statement’ 레코드의 ‘latest sibling activation seq’ 값은 해당 ‘statement’ 레코드에 연결된 모든 ‘statements’ 레코드의 최대 ‘activation seq’입니다. |
-| **DR-61 Is in Effect When Stated** | 다음 모두에 해당하는 경우(‘activation seq’ 값이 0보다 큰 경우 및 다음 중 하나 이상에 해당하는 경우(‘property has one current value’ 플래그가 설정되지 않은 경우 또는 ‘activation seq’ 값이 ‘latest sibling activation seq’인 경우)), ‘statement’ 레코드는 ‘in effect when stated’에 해당하는 것으로 간주됩니다. |
-| **DR-62 Is in Effect** | 다음 모두에 해당하는 경우(‘stated’ 플래그가 설정된 경우 및 다음 중 하나 이상에 해당하는 경우(‘property has one current value’ 플래그가 설정되지 않은 경우 또는 ‘activation seq’ 값이 ‘latest sibling activation seq’인 경우)), ‘statement’ 레코드는 ‘in effect’에 해당하는 것으로 간주됩니다. |
-| **DR-63 Listed Unit** | ‘statement’ 레코드의 ‘listed unit’ 값은 다음 우선순위에 따라 결정됩니다:<br>1. ‘listed’ 플래그가 설정된 경우: 1<br>2. 그 밖의 경우: 0. |
-| **DR-64 In Effect Unit** | ‘statement’ 레코드의 ‘in effect unit’ 값은 다음 우선순위에 따라 결정됩니다:<br>1. ‘in effect’ 플래그가 설정된 경우: 1<br>2. 그 밖의 경우: 0. |
-| **DR-65 Listed Off Unit** | ‘statement’ 레코드의 ‘listed off unit’ 값은 다음 우선순위에 따라 결정됩니다:<br>1. 다음 모두에 해당하는 경우(‘listed’ 플래그가 설정된 경우 및 ‘in effect’ 플래그가 설정되지 않은 경우): 1<br>2. 그 밖의 경우: 0. |
-| **DR-66 Is Next to Add** | 다음 모두에 해당하는 경우(‘listed off unit’ 값이 1인 경우 및 ‘sort order’ 값이 ‘next fact sort order’인 경우), ‘statement’ 레코드는 ‘next to add’에 해당하는 것으로 간주됩니다. |
-| **DR-67 Count of Firings in Round1** | ‘statement’ 레코드의 ‘count of firings in round1’ 값은 해당 ‘statement’ 레코드에 연결된 모든 ‘firings’ 레코드의 총 ‘fired in round1 unit’입니다. |
-| **DR-68 Holds After Round1** | 다음 중 하나 이상에 해당하는 경우(‘in effect’ 플래그가 설정된 경우 또는 ‘count of firings in round1’ 값이 0보다 큰 경우), ‘statement’ 레코드는 ‘holds after round1’ 조건에 해당하는 것으로 간주됩니다. |
-| **DR-69 Count of Firings in Round2** | ‘statement’ 레코드의 ‘count of firings in round2’ 값은 해당 ‘statement’ 레코드에 연결된 모든 ‘firings’ 레코드의 총 ‘fired in round2 unit’입니다. |
-| **DR-70 Holds After Round2** | 다음 중 하나 이상에 해당하는 경우(‘in effect’ 플래그가 설정된 경우 또는 ‘count of firings in round2’ 값이 0보다 큰 경우), ‘statement’ 레코드는 ‘holds after round2’ 조건에 해당하는 것으로 간주됩니다. |
-| **DR-71 Count of Firings in Round3** | ‘statement’ 레코드의 ‘count of firings in round3’ 값은 해당 ‘statement’ 레코드에 연결된 모든 ‘firings’ 레코드의 총 ‘fired in round3 unit’입니다. |
-| **DR-72 Holds After Round3** | 다음 중 하나 이상에 해당하는 경우(‘in effect’ 플래그가 설정된 경우 또는 ‘count of firings in round3’ 값이 0보다 큰 경우), ‘statement’ 레코드는 ‘holds after round3’ 조건에 해당하는 것으로 간주됩니다. |
-| **DR-73 Count of Firings in Round4** | ‘statement’ 레코드의 ‘count of firings in round4’ 값은 해당 ‘statement’ 레코드에 연결된 모든 ‘firings’ 레코드의 총 ‘fired in round4 unit’입니다. |
-| **DR-74 Holds After Round4** | 다음 중 하나 이상에 해당하는 경우(‘in effect’ 플래그가 설정된 경우 또는 ‘count of firings in round4’ 값이 0보다 큰 경우), ‘statement’ 레코드는 ‘holds after round4’ 조건에 해당하는 것으로 간주됩니다. |
-| **DR-75 Count of Firings in Round5** | ‘statement’ 레코드의 ‘count of firings in round5’ 값은 해당 ‘statement’ 레코드에 연결된 모든 ‘firings’ 레코드의 총 ‘fired in round5 unit’입니다. |
-| **DR-76 Holds After Round5** | 다음 중 하나 이상에 해당하는 경우(‘in effect’ 플래그가 설정된 경우 또는 ‘count of firings in round5’ 값이 0보다 큰 경우), ‘statement’ 레코드는 ‘holds after round5’ 조건에 해당하는 것으로 간주됩니다. |
-| **DR-77 Count of Firings in Round6** | ‘statement’ 레코드의 ‘count of firings in round6’ 값은 해당 ‘statement’ 레코드에 연결된 모든 ‘firings’ 레코드의 총 ‘fired in round6 unit’입니다. |
-| **DR-78 Holds** | 다음 중 하나 이상에 해당하는 경우(‘in effect’ 플래그가 설정된 경우 또는 ‘count of firings in round6’ 값이 0보다 큰 경우), ‘statement’ 레코드는 ‘holds’ 조건에 해당하는 것으로 간주됩니다. |
-| **DR-79 Is Conclusion** | 다음 모두에 해당하는 경우(‘holds’ 플래그가 설정된 경우 및 ‘in effect’ 플래그가 설정되지 않은 경우), ‘statement’ 레코드는 ‘conclusion’에 해당하는 것으로 간주됩니다. |
-| **DR-80 Holds Unit** | ‘statement’ 레코드의 ‘holds unit’ 값은 다음 우선순위에 따라 결정됩니다:<br>1. ‘holds’ 플래그가 설정된 경우: 1<br>2. 그 밖의 경우: 0. |
-| **DR-81 Conclusion Unit** | ‘statement’ 레코드의 ‘conclusion unit’ 값은 다음 우선순위에 따라 결정됩니다:<br>1. ‘conclusion’ 플래그가 설정된 경우: 1<br>2. 그 밖의 경우: 0. |
-| **DR-82 Concluded Round** | ‘statement’ 레코드의 ‘concluded round’ 값은 다음 우선순위에 따라 결정됩니다:<br>1. ‘in effect’ 플래그가 설정된 경우: 0<br>2. ‘holds after round1’ 플래그가 설정된 경우: 1<br>3. ‘holds after round2’ 플래그가 설정된 경우: 2<br>4. ‘holds after round3’ 플래그가 설정된 경우: 3<br>5. ‘holds after round4’ 플래그가 설정된 경우: 4<br>6. ‘holds after round5’ 플래그가 설정된 경우: 5<br>7. ‘holds’ 플래그가 설정된 경우: 6<br>8. 그 밖의 경우: 0. |
-| **DR-83 Ancestor Unit** | ‘statement’ 레코드의 ‘ancestor unit’ 값은 다음 우선순위에 따라 결정됩니다:<br>1. 다음 모두에 해당하는 경우(‘holds’ 플래그가 설정된 경우 및 ‘property’ 값이 “isAncestorOf”인 경우): 1<br>2. 그 밖의 경우: 0. |
-| **DR-84 Parent Unit** | ‘statement’ 레코드의 ‘parent unit’ 값은 다음 우선순위에 따라 결정됩니다:<br>1. 다음 모두에 해당하는 경우(‘holds’ 플래그가 설정된 경우 및 ‘property’ 값이 “isParentOf”인 경우): 1<br>2. 그 밖의 경우: 0. |
-| **DR-85 Grandparent Unit** | ‘statement’ 레코드의 ‘grandparent unit’ 값은 다음 우선순위에 따라 결정됩니다:<br>1. 다음 모두에 해당하는 경우(‘holds’ 플래그가 설정된 경우 및 ‘property’ 값이 “isGrandparentOf”인 경우): 1<br>2. 그 밖의 경우: 0. |
-| **DR-86 Place Unit** | ‘statement’ 레코드의 ‘place unit’ 값은 다음 우선순위에 따라 결정됩니다:<br>1. 다음 모두에 해당하는 경우(‘holds’ 플래그가 설정된 경우 및 ‘property’ 값이 “attends”인 경우): 1<br>2. 그 밖의 경우: 0. |
-| **DR-87 First Round One Order Key** | ‘statement’ 레코드의 ‘first round one order key’ 값은 해당 ‘statement’ 레코드에 연결된 ‘firings’ 레코드 중 ‘round one single fired unit’에 해당하는 것 전체의 최소 ‘round one order key’입니다. |
-| **DR-88 Snap Position** | ‘statement’ 레코드의 ‘snap position’ 값은 다음 우선순위에 따라 결정됩니다:<br>1. ‘in effect’ 플래그가 설정된 경우: ‘sort order’<br>2. ‘first round one order key’ 값이 0보다 큰 경우: 100000 더하기 ‘first round one order key’<br>3. ‘holds’ 플래그가 설정된 경우: ‘concluded round’ 곱하기 1000000 더하기 ‘sort order’<br>4. 그 밖의 경우: 0. |
-| **DR-89 First Fired Order Key** | ‘statement’ 레코드의 ‘first fired order key’ 값은 해당 ‘statement’ 레코드에 연결된 ‘firings’ 레코드 중 ‘fired unit’에 해당하는 것 전체의 최소 ‘order key’입니다. |
-| **DR-90 Count of Chosen Firings** | ‘statement’ 레코드의 ‘count of chosen firings’ 값은 해당 ‘statement’ 레코드에 연결된 모든 ‘firings’ 레코드의 총 ‘chosen unit’입니다. |
-| **DR-91 Subject Node Key** | ‘statement’ 레코드의 ‘subject node key’ 값은 같은 레코드의 ‘subject’ 값과 같습니다. |
-| **DR-92 Object Node Key** | ‘statement’ 레코드의 ‘object node key’ 값은 다음 우선순위에 따라 결정됩니다:<br>1. ‘object thing’ 값이 비어 있는 경우: “literal|”, 이어서 ‘object value’, 이어서 “|”, 이어서 ‘property datatype’<br>2. 그 밖의 경우: ‘object thing’. |
-| **DR-93 Subject Node Kind** | ‘statement’ 레코드의 ‘subject node kind’ 값은 연결된 ‘subject’ 레코드에서 가져옵니다. |
-| **DR-94 Object Thing Node Kind** | ‘statement’ 레코드의 ‘object thing node kind’ 값은 연결된 ‘object thing’ 레코드에서 가져옵니다. |
-| **DR-95 Object Node Kind** | ‘statement’ 레코드의 ‘object node kind’ 값은 다음 우선순위에 따라 결정됩니다:<br>1. ‘object thing’ 값이 비어 있는 경우: “value”<br>2. 그 밖의 경우: ‘object thing node kind’. |
-| **DR-96 Object Value Node Label** | ‘statement’ 레코드의 ‘object value node label’ 값은 연결된 ‘property’ 레코드에서 가져옵니다. |
-| **DR-97 Count of Violations As First** | ‘statement’ 레코드의 ‘count of violations as first’ 값은 해당 ‘statement’ 레코드에 연결된 모든 ‘disjoint checks’ 레코드의 총 ‘violation unit’입니다. |
-| **DR-98 Count of Violations As Second** | ‘statement’ 레코드의 ‘count of violations as second’ 값은 해당 ‘statement’ 레코드에 연결된 모든 ‘disjoint checks’ 레코드의 총 ‘violation unit’입니다. |
-| **DR-99 Is in Contradiction** | 다음 중 하나 이상에 해당하는 경우(‘count of violations as first’ 값이 0보다 큰 경우 또는 ‘count of violations as second’ 값이 0보다 큰 경우), ‘statement’ 레코드는 ‘in contradiction’에 해당하는 것으로 간주됩니다. |
-| **DR-100 Count of Pending Firings** | ‘statement’ 레코드의 ‘count of pending firings’ 값은 해당 ‘statement’ 레코드에 연결된 모든 ‘firings’ 레코드의 총 ‘pending unit’입니다. |
-| **DR-101 Pending Unit** | ‘statement’ 레코드의 ‘pending unit’ 값은 다음 우선순위에 따라 결정됩니다:<br>1. ‘count of pending firings’ 값이 0보다 큰 경우: 1<br>2. 그 밖의 경우: 0. |
-| **DR-102 Rule Enabled** | ‘firing’ 레코드의 ‘rule enabled’ 값은 연결된 ‘rule’ 레코드가 ‘enabled’에 해당하는 경우에 참입니다. |
-| **DR-103 Kind Wording** | ‘firing’ 레코드의 ‘kind wording’ 값은 연결된 ‘kind’ 레코드에서 가져옵니다. |
-| **DR-104 Kind Sort Order** | ‘firing’ 레코드의 ‘kind sort order’ 값은 연결된 ‘kind’ 레코드에서 가져옵니다. |
-| **DR-105 Target Name** | ‘firing’ 레코드의 ‘target name’ 값은 연결된 ‘target’ 레코드에서 가져옵니다. |
-| **DR-106 Target Subject Label** | ‘firing’ 레코드의 ‘target subject label’ 값은 연결된 ‘target’ 레코드에서 가져옵니다. |
-| **DR-107 Target Property Label** | ‘firing’ 레코드의 ‘target property label’ 값은 연결된 ‘target’ 레코드에서 가져옵니다. |
-| **DR-108 Target Object Text** | ‘firing’ 레코드의 ‘target object text’ 값은 연결된 ‘target’ 레코드에서 가져옵니다. |
-| **DR-109 Target is Conclusion** | ‘firing’ 레코드의 ‘target is conclusion’ 값은 연결된 ‘target’ 레코드가 ‘conclusion’에 해당하는 경우에 참입니다. |
-| **DR-110 Target Subject Node Key** | ‘firing’ 레코드의 ‘target subject node key’ 값은 연결된 ‘target’ 레코드에서 가져옵니다. |
-| **DR-111 Target Object Node Key** | ‘firing’ 레코드의 ‘target object node key’ 값은 연결된 ‘target’ 레코드에서 가져옵니다. |
-| **DR-112 Target First Fired Order Key** | ‘firing’ 레코드의 ‘target first fired order key’ 값은 연결된 ‘target’ 레코드에서 가져옵니다. |
-| **DR-113 First Words** | ‘firing’ 레코드의 ‘first words’ 값은 연결된 ‘first’ 레코드에서 가져옵니다. |
-| **DR-114 Second Words** | ‘firing’ 레코드의 ‘second words’ 값은 연결된 ‘second’ 레코드에서 가져옵니다. |
-| **DR-115 First is in Effect** | ‘firing’ 레코드의 ‘first is in effect’ 값은 연결된 ‘first’ 레코드가 ‘in effect’에 해당하는 경우에 참입니다. |
-| **DR-116 First Property** | ‘firing’ 레코드의 ‘first property’ 값은 연결된 ‘first’ 레코드에서 가져옵니다. |
-| **DR-117 First Property Domain Class** | ‘firing’ 레코드의 ‘first property domain class’ 값은 연결된 ‘first’ 레코드에서 가져옵니다. |
-| **DR-118 First Property Range Class** | ‘firing’ 레코드의 ‘first property range class’ 값은 연결된 ‘first’ 레코드에서 가져옵니다. |
-| **DR-119 First Sort Order** | ‘firing’ 레코드의 ‘first sort order’ 값은 연결된 ‘first’ 레코드에서 가져옵니다. |
-| **DR-120 Second is in Effect** | ‘firing’ 레코드의 ‘second is in effect’ 값은 연결된 ‘second’ 레코드가 ‘in effect’에 해당하는 경우에 참입니다. |
-| **DR-121 First Holds After Round1** | ‘firing’ 레코드의 ‘first holds after round1’ 값은 연결된 ‘first’ 레코드가 ‘holds after round1’에 해당하는 경우에 참입니다. |
-| **DR-122 Second Holds After Round1** | ‘firing’ 레코드의 ‘second holds after round1’ 값은 연결된 ‘second’ 레코드가 ‘holds after round1’에 해당하는 경우에 참입니다. |
-| **DR-123 First Holds After Round2** | ‘firing’ 레코드의 ‘first holds after round2’ 값은 연결된 ‘first’ 레코드가 ‘holds after round2’에 해당하는 경우에 참입니다. |
-| **DR-124 Second Holds After Round2** | ‘firing’ 레코드의 ‘second holds after round2’ 값은 연결된 ‘second’ 레코드가 ‘holds after round2’에 해당하는 경우에 참입니다. |
-| **DR-125 First Holds After Round3** | ‘firing’ 레코드의 ‘first holds after round3’ 값은 연결된 ‘first’ 레코드가 ‘holds after round3’에 해당하는 경우에 참입니다. |
-| **DR-126 Second Holds After Round3** | ‘firing’ 레코드의 ‘second holds after round3’ 값은 연결된 ‘second’ 레코드가 ‘holds after round3’에 해당하는 경우에 참입니다. |
-| **DR-127 First Holds After Round4** | ‘firing’ 레코드의 ‘first holds after round4’ 값은 연결된 ‘first’ 레코드가 ‘holds after round4’에 해당하는 경우에 참입니다. |
-| **DR-128 Second Holds After Round4** | ‘firing’ 레코드의 ‘second holds after round4’ 값은 연결된 ‘second’ 레코드가 ‘holds after round4’에 해당하는 경우에 참입니다. |
-| **DR-129 First Holds After Round5** | ‘firing’ 레코드의 ‘first holds after round5’ 값은 연결된 ‘first’ 레코드가 ‘holds after round5’에 해당하는 경우에 참입니다. |
-| **DR-130 Second Holds After Round5** | ‘firing’ 레코드의 ‘second holds after round5’ 값은 연결된 ‘second’ 레코드가 ‘holds after round5’에 해당하는 경우에 참입니다. |
-| **DR-131 First Holds** | ‘firing’ 레코드의 ‘first holds’ 값은 연결된 ‘first’ 레코드가 ‘holds’에 해당하는 경우에 참입니다. |
-| **DR-132 Second Holds** | ‘firing’ 레코드의 ‘second holds’ 값은 연결된 ‘second’ 레코드가 ‘holds’에 해당하는 경우에 참입니다. |
-| **DR-133 Target Holds** | ‘firing’ 레코드의 ‘target holds’ 값은 연결된 ‘target’ 레코드가 ‘holds’에 해당하는 경우에 참입니다. |
-| **DR-134 Target Property** | ‘firing’ 레코드의 ‘target property’ 값은 연결된 ‘target’ 레코드에서 가져옵니다. |
-| **DR-135 First Snap Position** | ‘firing’ 레코드의 ‘first snap position’ 값은 연결된 ‘first’ 레코드에서 가져옵니다. |
-| **DR-136 Second Snap Position** | ‘firing’ 레코드의 ‘second snap position’ 값은 연결된 ‘second’ 레코드에서 가져옵니다. |
-| **DR-137 Fired in Round1 Unit** | ‘firing’ 레코드의 ‘fired in round1 unit’ 값은 다음 우선순위에 따라 결정됩니다:<br>1. 다음 모두에 해당하는 경우(‘rule enabled’ 플래그가 설정된 경우, ‘first is in effect’ 플래그가 설정된 경우 및 다음 중 하나 이상에 해당하는 경우(‘second’ 값이 비어 있는 경우 또는 ‘second is in effect’ 플래그가 설정된 경우)): 1<br>2. 그 밖의 경우: 0. |
-| **DR-138 Fired in Round2 Unit** | ‘firing’ 레코드의 ‘fired in round2 unit’ 값은 다음 우선순위에 따라 결정됩니다:<br>1. 다음 모두에 해당하는 경우(‘rule enabled’ 플래그가 설정된 경우, ‘first holds after round1’ 플래그가 설정된 경우 및 다음 중 하나 이상에 해당하는 경우(‘second’ 값이 비어 있는 경우 또는 ‘second holds after round1’ 플래그가 설정된 경우)): 1<br>2. 그 밖의 경우: 0. |
-| **DR-139 Fired in Round3 Unit** | ‘firing’ 레코드의 ‘fired in round3 unit’ 값은 다음 우선순위에 따라 결정됩니다:<br>1. 다음 모두에 해당하는 경우(‘rule enabled’ 플래그가 설정된 경우, ‘first holds after round2’ 플래그가 설정된 경우 및 다음 중 하나 이상에 해당하는 경우(‘second’ 값이 비어 있는 경우 또는 ‘second holds after round2’ 플래그가 설정된 경우)): 1<br>2. 그 밖의 경우: 0. |
-| **DR-140 Fired in Round4 Unit** | ‘firing’ 레코드의 ‘fired in round4 unit’ 값은 다음 우선순위에 따라 결정됩니다:<br>1. 다음 모두에 해당하는 경우(‘rule enabled’ 플래그가 설정된 경우, ‘first holds after round3’ 플래그가 설정된 경우 및 다음 중 하나 이상에 해당하는 경우(‘second’ 값이 비어 있는 경우 또는 ‘second holds after round3’ 플래그가 설정된 경우)): 1<br>2. 그 밖의 경우: 0. |
-| **DR-141 Fired in Round5 Unit** | ‘firing’ 레코드의 ‘fired in round5 unit’ 값은 다음 우선순위에 따라 결정됩니다:<br>1. 다음 모두에 해당하는 경우(‘rule enabled’ 플래그가 설정된 경우, ‘first holds after round4’ 플래그가 설정된 경우 및 다음 중 하나 이상에 해당하는 경우(‘second’ 값이 비어 있는 경우 또는 ‘second holds after round4’ 플래그가 설정된 경우)): 1<br>2. 그 밖의 경우: 0. |
-| **DR-142 Fired in Round6 Unit** | ‘firing’ 레코드의 ‘fired in round6 unit’ 값은 다음 우선순위에 따라 결정됩니다:<br>1. 다음 모두에 해당하는 경우(‘rule enabled’ 플래그가 설정된 경우, ‘first holds after round5’ 플래그가 설정된 경우 및 다음 중 하나 이상에 해당하는 경우(‘second’ 값이 비어 있는 경우 또는 ‘second holds after round5’ 플래그가 설정된 경우)): 1<br>2. 그 밖의 경우: 0. |
-| **DR-143 Round One Single Fired Unit** | ‘firing’ 레코드의 ‘round one single fired unit’ 값은 다음 우선순위에 따라 결정됩니다:<br>1. 다음 모두에 해당하는 경우(‘fired in round1 unit’ 값이 1인 경우 및 ‘second’ 값이 비어 있는 경우): 1<br>2. 그 밖의 경우: 0. |
-| **DR-144 Round One Order Key** | ‘firing’ 레코드의 ‘round one order key’ 값은 다음과 같이 계산됩니다: ‘first sort order’ 곱하기 10 더하기 ‘kind sort order’. |
-| **DR-145 Pending Unit** | ‘firing’ 레코드의 ‘pending unit’ 값은 다음 우선순위에 따라 결정됩니다:<br>1. 다음 모두에 해당하는 경우(‘rule enabled’ 플래그가 설정된 경우, ‘first holds’ 플래그가 설정된 경우, 다음 중 하나 이상에 해당하는 경우(‘second’ 값이 비어 있는 경우 또는 ‘second holds’ 플래그가 설정된 경우) 및 ‘target holds’ 플래그가 설정되지 않은 경우): 1<br>2. 그 밖의 경우: 0. |
-| **DR-146 Fired Unit** | ‘firing’ 레코드의 ‘fired unit’ 값은 같은 레코드의 ‘fired in round6 unit’ 값과 같습니다. |
-| **DR-147 Round** | ‘firing’ 레코드의 ‘round’ 값은 다음 우선순위에 따라 결정됩니다:<br>1. ‘fired in round1 unit’ 값이 1인 경우: 1<br>2. ‘fired in round2 unit’ 값이 1인 경우: 2<br>3. ‘fired in round3 unit’ 값이 1인 경우: 3<br>4. ‘fired in round4 unit’ 값이 1인 경우: 4<br>5. ‘fired in round5 unit’ 값이 1인 경우: 5<br>6. ‘fired in round6 unit’ 값이 1인 경우: 6<br>7. 그 밖의 경우: 0. |
-| **DR-148 Order Key** | ‘firing’ 레코드의 ‘order key’ 값은 다음과 같이 계산됩니다: ‘round’ 곱하기 1000000000000000 더하기 ‘first snap position’ 곱하기 100000000 더하기 ‘kind sort order’ 곱하기 10000000 더하기 ‘second’ 값이 비어 있는 경우에는 0, 그 밖의 경우에는 ‘second snap position’. |
-| **DR-149 Is Chosen** | 다음 모두에 해당하는 경우(‘fired unit’ 값이 1인 경우, ‘target is conclusion’ 플래그가 설정된 경우 및 ‘order key’ 값이 ‘target first fired order key’인 경우), ‘firing’ 레코드는 ‘chosen’에 해당하는 것으로 간주됩니다. |
-| **DR-150 Chosen Unit** | ‘firing’ 레코드의 ‘chosen unit’ 값은 다음 우선순위에 따라 결정됩니다:<br>1. ‘chosen’ 플래그가 설정된 경우: 1<br>2. 그 밖의 경우: 0. |
-| **DR-151 Card Text** | ‘firing’ 레코드의 ‘card text’ 값은 다음 우선순위에 따라 결정됩니다:<br>1. ‘chosen’ 플래그가 설정된 경우: “Worked out by the ”, 이어서 ‘kind wording’, 이어서 “ from “”, 이어서 ‘first words’, 이어서 “””, 이어서 다음 중 하나 이상에 해당하는 경우(‘kind’ 값이 “chain”인 경우 또는 ‘kind’ 값이 “transitive”인 경우)에는 “ and “”, 이어서 ‘second words’, 이어서 “””, 그 밖의 경우에는 ‘kind’ 값이 “domain”인 경우에는 “ and “”, 이어서 ‘first property’, 이어서 “ has domain ”, 이어서 ‘first property domain class’, 이어서 “””, 그 밖의 경우에는 ‘kind’ 값이 “range”인 경우에는 “ and “”, 이어서 ‘first property’, 이어서 “ has range ”, 이어서 ‘first property range class’, 이어서 “””, 그 밖의 경우에는 “ and “”, 이어서 ‘first property’, 이어서 “ is a subproperty of ”, 이어서 ‘target property’, 이어서 “””, 이어서 마침표<br>2. 그 밖의 경우: 빈 문자열. ⚠︎ 기계적 표현 <!-- rulespeak:reword --> |
-| **DR-152 Name** | ‘firing’ 레코드의 ‘name’ 값은 같은 레코드의 ‘firing ID’ 값과 같습니다. |
-| **DR-153 Rule Enabled** | ‘disjoint check’ 레코드의 ‘rule enabled’ 값은 연결된 ‘rule’ 레코드가 ‘enabled’에 해당하는 경우에 참입니다. |
-| **DR-154 First Holds** | ‘disjoint check’ 레코드의 ‘first holds’ 값은 연결된 ‘first’ 레코드가 ‘holds’에 해당하는 경우에 참입니다. |
-| **DR-155 Second Holds** | ‘disjoint check’ 레코드의 ‘second holds’ 값은 연결된 ‘second’ 레코드가 ‘holds’에 해당하는 경우에 참입니다. |
-| **DR-156 Subject Label** | ‘disjoint check’ 레코드의 ‘subject label’ 값은 연결된 ‘first’ 레코드에서 가져옵니다. |
-| **DR-157 Object Label** | ‘disjoint check’ 레코드의 ‘object label’ 값은 연결된 ‘first’ 레코드에서 가져옵니다. |
-| **DR-158 Violation Unit** | ‘disjoint check’ 레코드의 ‘violation unit’ 값은 다음 우선순위에 따라 결정됩니다:<br>1. 다음 모두에 해당하는 경우(‘rule enabled’ 플래그가 설정된 경우, ‘first holds’ 플래그가 설정된 경우 및 ‘second holds’ 플래그가 설정된 경우): 1<br>2. 그 밖의 경우: 0. |
-| **DR-159 Alarm Text** | ‘disjoint check’ 레코드의 ‘alarm text’ 값은 다음 우선순위에 따라 결정됩니다:<br>1. ‘violation unit’ 값이 1인 경우: “Contradiction found. ”, 이어서 ‘subject label’, 이어서 “ is recorded as both parent and spouse of ”, 이어서 ‘object label’, 이어서 “. Check those facts and the selected disjoint rule.”<br>2. 그 밖의 경우: 빈 문자열. |
-| **DR-160 Name** | ‘disjoint check’ 레코드의 ‘name’ 값은 같은 레코드의 ‘disjoint check ID’ 값과 같습니다. |
-| **DR-161 Name** | ‘vocabulary’ 레코드의 ‘name’ 값은 같은 레코드의 ‘label’ 값과 같습니다. |
-| **DR-162 Count of Links** | ‘vocabulary’ 레코드의 ‘count of links’ 값은 해당 ‘vocabulary’ 레코드에 연결된 ‘vocabulary links’ 레코드의 개수입니다. |
-| **DR-163 Namespace** | ‘vocabulary link’ 레코드의 ‘namespace’ 값은 연결된 ‘vocabulary’ 레코드에서 가져옵니다. |
-| **DR-164 Thing Label** | ‘vocabulary link’ 레코드의 ‘thing label’ 값은 연결된 ‘thing’ 레코드에서 가져옵니다. |
-| **DR-165 Property Label** | ‘vocabulary link’ 레코드의 ‘property label’ 값은 연결된 ‘property’ 레코드에서 가져옵니다. |
-| **DR-166 Iri** | ‘vocabulary link’ 레코드의 ‘iri’ 값은 다음과 같이 계산됩니다: ‘namespace’, 이어서 ‘local name’. |
-| **DR-167 Curie** | ‘vocabulary link’ 레코드의 ‘curie’ 값은 다음과 같이 계산됩니다: ‘vocabulary’, 이어서 “:”, 이어서 ‘local name’. |
-| **DR-168 Term Label** | ‘vocabulary link’ 레코드의 ‘term label’ 값은 다음 우선순위에 따라 결정됩니다:<br>1. ‘thing’ 값이 비어 있는 경우: ‘property label’<br>2. 그 밖의 경우: ‘thing label’. |
-| **DR-169 Name** | ‘vocabulary link’ 레코드의 ‘name’ 값은 다음과 같이 계산됩니다: ‘term label’, 이어서 공백 한 칸, 이어서 ‘relation’, 이어서 공백 한 칸, 이어서 ‘curie’. |
-| **DR-170 Name** | ‘scenario’ 레코드의 ‘name’ 값은 같은 레코드의 ‘label’ 값과 같습니다. |
-| **DR-171 Graph Has Facts to Add** | ‘scenario’ 레코드의 ‘graph has facts to add’ 값은 연결된 ‘graph’ 레코드가 ‘facts to add’ 항목이 있는 경우에 참입니다. |
-| **DR-172 Is Available** | 다음 중 하나 이상에 해당하는 경우(‘fact baseline’ 값이 “next” 이외의 값인 경우 또는 ‘graph has facts to add’ 플래그가 설정된 경우), ‘scenario’ 레코드는 ‘available’에 해당하는 것으로 간주됩니다. |
-| **DR-173 Name** | ‘scenario fact change’ 레코드의 ‘name’ 값은 같은 레코드의 ‘scenario fact change ID’ 값과 같습니다. |
-| **DR-174 Name** | ‘scenario rule setting’ 레코드의 ‘name’ 값은 같은 레코드의 ‘scenario rule setting ID’ 값과 같습니다. |
-| **DR-175 Name** | ‘node layout’ 레코드의 ‘name’ 값은 같은 레코드의 ‘node layout ID’ 값과 같습니다. |
-| **DR-176 Name** | ‘layout slot’ 레코드의 ‘name’ 값은 같은 레코드의 ‘layout slot ID’ 값과 같습니다. |
-| **DR-177 Name** | ‘page text’ 레코드의 ‘name’ 값은 같은 레코드의 ‘page text ID’ 값과 같습니다. |
-| **DR-178 Name** | ‘engine’ 레코드의 ‘name’ 값은 같은 레코드의 ‘label’ 값과 같습니다. |
-| **DR-179 Name** | ‘rulebook tool’ 레코드의 ‘name’ 값은 같은 레코드의 ‘label’ 값과 같습니다. |
-| **DR-180 Name** | ‘rulebook version’ 레코드의 ‘name’ 값은 다음과 같이 계산됩니다: “v”, 이어서 ‘number’. |
+| **DR-19 Name** | ‘firing kind’ 레코드의 ‘name’ 값은 같은 레코드의 ‘wording’ 값과 같습니다. |
+| **DR-20 Rule Enabled** | ‘firing kind’ 레코드의 ‘rule enabled’ 값은 연결된 ‘rule’ 레코드가 ‘enabled’에 해당하는 경우에 참입니다. |
+| **DR-21 Portrait Name** | ‘thing’ 레코드의 ‘portrait name’ 값은 연결된 ‘portrait’ 레코드의 ‘display name’ 값입니다. |
+| **DR-22 Portrait Page** | ‘thing’ 레코드의 ‘portrait page’ 값은 연결된 ‘portrait’ 레코드에서 가져옵니다. |
+| **DR-23 Portrait Image** | ‘thing’ 레코드의 ‘portrait image’ 값은 연결된 ‘portrait’ 레코드에서 가져옵니다. |
+| **DR-24 Name** | ‘thing’ 레코드의 ‘name’ 값은 같은 레코드의 ‘label’ 값과 같습니다. |
+| **DR-25 Node Key** | ‘thing’ 레코드의 ‘node key’ 값은 같은 레코드의 ‘thing ID’ 값과 같습니다. |
+| **DR-26 Count of Children** | ‘thing’ 레코드의 ‘count of children’ 값은 해당 ‘thing’ 레코드에 연결된 모든 ‘statements’ 레코드의 총 ‘parent unit’입니다. |
+| **DR-27 Count of Grandchildren** | ‘thing’ 레코드의 ‘count of grandchildren’ 값은 해당 ‘thing’ 레코드에 연결된 모든 ‘statements’ 레코드의 총 ‘grandparent unit’입니다. |
+| **DR-28 Count of Descendants** | ‘thing’ 레코드의 ‘count of descendants’ 값은 해당 ‘thing’ 레코드에 연결된 모든 ‘statements’ 레코드의 총 ‘ancestor unit’입니다. |
+| **DR-29 Count As Place** | ‘thing’ 레코드의 ‘count as place’ 값은 해당 ‘thing’ 레코드에 연결된 모든 ‘statements’ 레코드의 총 ‘place unit’입니다. |
+| **DR-30 Count As Subject** | ‘thing’ 레코드의 ‘count as subject’ 값은 해당 ‘thing’ 레코드에 연결된 모든 ‘statements’ 레코드의 총 ‘holds unit’입니다. |
+| **DR-31 Count As Object** | ‘thing’ 레코드의 ‘count as object’ 값은 해당 ‘thing’ 레코드에 연결된 모든 ‘statements’ 레코드의 총 ‘holds unit’입니다. |
+| **DR-32 Is in Graph** | 다음 중 하나 이상에 해당하는 경우(‘count as subject’ 값이 0보다 큰 경우 또는 ‘count as object’ 값이 0보다 큰 경우), ‘thing’ 레코드는 ‘in graph’에 해당하는 것으로 간주됩니다. |
+| **DR-33 Node Kind** | ‘thing’ 레코드의 ‘node kind’ 값은 다음 우선순위에 따라 결정됩니다:<br>1. ‘kind’ 값이 비어 있는 경우: 빈 문자열<br>2. ‘kind’ 값이 “class”인 경우: “class”<br>3. ‘count as place’ 값이 0보다 큰 경우: “place”<br>4. 그 밖의 경우: “person”. |
+| **DR-34 Name** | ‘portrait’ 레코드의 ‘name’ 값은 같은 레코드의 ‘display name’ 값과 같습니다. |
+| **DR-35 Name** | ‘portrait aliase’ 레코드의 ‘name’ 값은 같은 레코드의 ‘portrait alias ID’ 값과 같습니다. |
+| **DR-36 Name** | ‘property’ 레코드의 ‘name’ 값은 같은 레코드의 ‘label’ 값과 같습니다. |
+| **DR-37 Name** | ‘property axiom’ 레코드의 ‘name’ 값은 같은 레코드의 ‘property axiom ID’ 값과 같습니다. |
+| **DR-38 Subject Label** | ‘statement’ 레코드의 ‘subject label’ 값은 연결된 ‘subject’ 레코드에서 가져옵니다. |
+| **DR-39 Property Label** | ‘statement’ 레코드의 ‘property label’ 값은 연결된 ‘property’ 레코드에서 가져옵니다. |
+| **DR-40 Object Label** | ‘statement’ 레코드의 ‘object label’ 값은 연결된 ‘object thing’ 레코드에서 가져옵니다. |
+| **DR-41 Property Datatype** | ‘statement’ 레코드의 ‘property datatype’ 값은 연결된 ‘property’ 레코드에서 가져옵니다. |
+| **DR-42 Property Has One Current Value** | ‘statement’ 레코드의 ‘property has one current value’ 값은 연결된 ‘property’ 레코드가 ‘one current value’ 항목이 있는 경우에 참입니다. |
+| **DR-43 Property Domain Class** | ‘statement’ 레코드의 ‘property domain class’ 값은 연결된 ‘property’ 레코드에서 가져옵니다. |
+| **DR-44 Property Range Class** | ‘statement’ 레코드의 ‘property range class’ 값은 연결된 ‘property’ 레코드에서 가져옵니다. |
+| **DR-45 Literal Quote** | ‘statement’ 레코드의 ‘literal quote’ 값은 연결된 ‘graph’ 레코드에서 가져옵니다. |
+| **DR-46 Literal Type Marker** | ‘statement’ 레코드의 ‘literal type marker’ 값은 연결된 ‘graph’ 레코드에서 가져옵니다. |
+| **DR-47 Built in Source Text** | ‘statement’ 레코드의 ‘built in source text’ 값은 연결된 ‘graph’ 레코드에서 가져옵니다. |
+| **DR-48 User Source Text** | ‘statement’ 레코드의 ‘user source text’ 값은 연결된 ‘graph’ 레코드에서 가져옵니다. |
+| **DR-49 Next Fact Sort Order** | ‘statement’ 레코드의 ‘next fact sort order’ 값은 연결된 ‘graph’ 레코드에서 가져옵니다. |
+| **DR-50 Is Literal** | ‘object thing’ 값이 비어 있는 경우, ‘statement’ 레코드는 ‘literal’에 해당하는 것으로 간주됩니다. |
+| **DR-51 Object Text** | ‘statement’ 레코드의 ‘object text’ 값은 다음 우선순위에 따라 결정됩니다:<br>1. ‘object thing’ 값이 비어 있는 경우: ‘object value’<br>2. 그 밖의 경우: ‘object label’. |
+| **DR-52 Name** | ‘statement’ 레코드의 ‘name’ 값은 다음과 같이 계산됩니다: ‘subject label’, 이어서 공백 한 칸, 이어서 ‘property label’, 이어서 공백 한 칸, 이어서 ‘object text’. |
+| **DR-53 Words** | ‘statement’ 레코드의 ‘words’ 값은 다음과 같이 계산됩니다: ‘subject label’, 이어서 공백 한 칸, 이어서 ‘property label’, 이어서 공백 한 칸, 이어서 ‘object thing’ 값이 비어 있는 경우에는 ‘literal quote’, 이어서 ‘object value’, 이어서 ‘literal quote’, 이어서 ‘literal type marker’, 이어서 ‘property datatype’, 그 밖의 경우에는 ‘object label’. ⚠︎ 기계적 표현 <!-- rulespeak:reword --> |
+| **DR-54 Source** | ‘statement’ 레코드의 ‘source’ 값은 다음 우선순위에 따라 결정됩니다:<br>1. ‘built in’ 플래그가 설정된 경우: ‘built in source text’<br>2. 그 밖의 경우: ‘user source text’. |
+| **DR-55 Subject Property Key** | ‘statement’ 레코드의 ‘subject property key’ 값은 다음과 같이 계산됩니다: ‘subject’, 이어서 “|”, 이어서 ‘property’. |
+| **DR-56 Latest Sibling Activation Seq** | ‘statement’ 레코드의 ‘latest sibling activation seq’ 값은 해당 ‘statement’ 레코드에 연결된 모든 ‘statements’ 레코드의 최대 ‘activation seq’입니다. |
+| **DR-57 Is in Effect When Stated** | 다음 모두에 해당하는 경우(‘activation seq’ 값이 0보다 큰 경우 및 다음 중 하나 이상에 해당하는 경우(‘property has one current value’ 플래그가 설정되지 않은 경우 또는 ‘activation seq’ 값이 ‘latest sibling activation seq’인 경우)), ‘statement’ 레코드는 ‘in effect when stated’에 해당하는 것으로 간주됩니다. |
+| **DR-58 Is in Effect** | 다음 모두에 해당하는 경우(‘stated’ 플래그가 설정된 경우 및 다음 중 하나 이상에 해당하는 경우(‘property has one current value’ 플래그가 설정되지 않은 경우 또는 ‘activation seq’ 값이 ‘latest sibling activation seq’인 경우)), ‘statement’ 레코드는 ‘in effect’에 해당하는 것으로 간주됩니다. |
+| **DR-59 Listed Unit** | ‘statement’ 레코드의 ‘listed unit’ 값은 다음 우선순위에 따라 결정됩니다:<br>1. ‘listed’ 플래그가 설정된 경우: 1<br>2. 그 밖의 경우: 0. |
+| **DR-60 In Effect Unit** | ‘statement’ 레코드의 ‘in effect unit’ 값은 다음 우선순위에 따라 결정됩니다:<br>1. ‘in effect’ 플래그가 설정된 경우: 1<br>2. 그 밖의 경우: 0. |
+| **DR-61 Listed Off Unit** | ‘statement’ 레코드의 ‘listed off unit’ 값은 다음 우선순위에 따라 결정됩니다:<br>1. 다음 모두에 해당하는 경우(‘listed’ 플래그가 설정된 경우 및 ‘in effect’ 플래그가 설정되지 않은 경우): 1<br>2. 그 밖의 경우: 0. |
+| **DR-62 Is Next to Add** | 다음 모두에 해당하는 경우(‘listed off unit’ 값이 1인 경우 및 ‘sort order’ 값이 ‘next fact sort order’인 경우), ‘statement’ 레코드는 ‘next to add’에 해당하는 것으로 간주됩니다. |
+| **DR-63 Count of Firings in Round1** | ‘statement’ 레코드의 ‘count of firings in round1’ 값은 해당 ‘statement’ 레코드에 연결된 모든 ‘firings’ 레코드의 총 ‘fired in round1 unit’입니다. |
+| **DR-64 Holds After Round1** | 다음 중 하나 이상에 해당하는 경우(‘in effect’ 플래그가 설정된 경우 또는 ‘count of firings in round1’ 값이 0보다 큰 경우), ‘statement’ 레코드는 ‘holds after round1’ 조건에 해당하는 것으로 간주됩니다. |
+| **DR-65 Count of Firings in Round2** | ‘statement’ 레코드의 ‘count of firings in round2’ 값은 해당 ‘statement’ 레코드에 연결된 모든 ‘firings’ 레코드의 총 ‘fired in round2 unit’입니다. |
+| **DR-66 Holds After Round2** | 다음 중 하나 이상에 해당하는 경우(‘in effect’ 플래그가 설정된 경우 또는 ‘count of firings in round2’ 값이 0보다 큰 경우), ‘statement’ 레코드는 ‘holds after round2’ 조건에 해당하는 것으로 간주됩니다. |
+| **DR-67 Count of Firings in Round3** | ‘statement’ 레코드의 ‘count of firings in round3’ 값은 해당 ‘statement’ 레코드에 연결된 모든 ‘firings’ 레코드의 총 ‘fired in round3 unit’입니다. |
+| **DR-68 Holds** | 다음 중 하나 이상에 해당하는 경우(‘in effect’ 플래그가 설정된 경우 또는 ‘count of firings in round3’ 값이 0보다 큰 경우), ‘statement’ 레코드는 ‘holds’ 조건에 해당하는 것으로 간주됩니다. |
+| **DR-69 Is Conclusion** | 다음 모두에 해당하는 경우(‘holds’ 플래그가 설정된 경우 및 ‘in effect’ 플래그가 설정되지 않은 경우), ‘statement’ 레코드는 ‘conclusion’에 해당하는 것으로 간주됩니다. |
+| **DR-70 Holds Unit** | ‘statement’ 레코드의 ‘holds unit’ 값은 다음 우선순위에 따라 결정됩니다:<br>1. ‘holds’ 플래그가 설정된 경우: 1<br>2. 그 밖의 경우: 0. |
+| **DR-71 Conclusion Unit** | ‘statement’ 레코드의 ‘conclusion unit’ 값은 다음 우선순위에 따라 결정됩니다:<br>1. ‘conclusion’ 플래그가 설정된 경우: 1<br>2. 그 밖의 경우: 0. |
+| **DR-72 Concluded Round** | ‘statement’ 레코드의 ‘concluded round’ 값은 다음 우선순위에 따라 결정됩니다:<br>1. ‘in effect’ 플래그가 설정된 경우: 0<br>2. ‘holds after round1’ 플래그가 설정된 경우: 1<br>3. ‘holds after round2’ 플래그가 설정된 경우: 2<br>4. ‘holds’ 플래그가 설정된 경우: 3<br>5. 그 밖의 경우: 0. |
+| **DR-73 Ancestor Unit** | ‘statement’ 레코드의 ‘ancestor unit’ 값은 다음 우선순위에 따라 결정됩니다:<br>1. 다음 모두에 해당하는 경우(‘holds’ 플래그가 설정된 경우 및 ‘property’ 값이 “isAncestorOf”인 경우): 1<br>2. 그 밖의 경우: 0. |
+| **DR-74 Parent Unit** | ‘statement’ 레코드의 ‘parent unit’ 값은 다음 우선순위에 따라 결정됩니다:<br>1. 다음 모두에 해당하는 경우(‘holds’ 플래그가 설정된 경우 및 ‘property’ 값이 “isParentOf”인 경우): 1<br>2. 그 밖의 경우: 0. |
+| **DR-75 Grandparent Unit** | ‘statement’ 레코드의 ‘grandparent unit’ 값은 다음 우선순위에 따라 결정됩니다:<br>1. 다음 모두에 해당하는 경우(‘holds’ 플래그가 설정된 경우 및 ‘property’ 값이 “isGrandparentOf”인 경우): 1<br>2. 그 밖의 경우: 0. |
+| **DR-76 Place Unit** | ‘statement’ 레코드의 ‘place unit’ 값은 다음 우선순위에 따라 결정됩니다:<br>1. 다음 모두에 해당하는 경우(‘holds’ 플래그가 설정된 경우 및 ‘property’ 값이 “attends”인 경우): 1<br>2. 그 밖의 경우: 0. |
+| **DR-77 First Round One Order Key** | ‘statement’ 레코드의 ‘first round one order key’ 값은 해당 ‘statement’ 레코드에 연결된 ‘firings’ 레코드 중 ‘round one single fired unit’에 해당하는 것 전체의 최소 ‘round one order key’입니다. |
+| **DR-78 Snap Position** | ‘statement’ 레코드의 ‘snap position’ 값은 다음 우선순위에 따라 결정됩니다:<br>1. ‘in effect’ 플래그가 설정된 경우: ‘sort order’<br>2. ‘first round one order key’ 값이 0보다 큰 경우: 100000 더하기 ‘first round one order key’<br>3. ‘holds’ 플래그가 설정된 경우: ‘concluded round’ 곱하기 1000000 더하기 ‘sort order’<br>4. 그 밖의 경우: 0. |
+| **DR-79 First Fired Order Key** | ‘statement’ 레코드의 ‘first fired order key’ 값은 해당 ‘statement’ 레코드에 연결된 ‘firings’ 레코드 중 ‘fired unit’에 해당하는 것 전체의 최소 ‘order key’입니다. |
+| **DR-80 Subject Node Key** | ‘statement’ 레코드의 ‘subject node key’ 값은 같은 레코드의 ‘subject’ 값과 같습니다. |
+| **DR-81 Object Node Key** | ‘statement’ 레코드의 ‘object node key’ 값은 다음 우선순위에 따라 결정됩니다:<br>1. ‘object thing’ 값이 비어 있는 경우: “literal|”, 이어서 ‘object value’, 이어서 “|”, 이어서 ‘property datatype’<br>2. 그 밖의 경우: ‘object thing’. |
+| **DR-82 Object Thing Node Kind** | ‘statement’ 레코드의 ‘object thing node kind’ 값은 연결된 ‘object thing’ 레코드에서 가져옵니다. |
+| **DR-83 Object Node Kind** | ‘statement’ 레코드의 ‘object node kind’ 값은 다음 우선순위에 따라 결정됩니다:<br>1. ‘object thing’ 값이 비어 있는 경우: “value”<br>2. 그 밖의 경우: ‘object thing node kind’. |
+| **DR-84 Object Value Node Label** | ‘statement’ 레코드의 ‘object value node label’ 값은 연결된 ‘property’ 레코드에서 가져옵니다. |
+| **DR-85 Count of Violations As First** | ‘statement’ 레코드의 ‘count of violations as first’ 값은 해당 ‘statement’ 레코드에 연결된 모든 ‘disjoint checks’ 레코드의 총 ‘violation unit’입니다. |
+| **DR-86 Count of Violations As Second** | ‘statement’ 레코드의 ‘count of violations as second’ 값은 해당 ‘statement’ 레코드에 연결된 모든 ‘disjoint checks’ 레코드의 총 ‘violation unit’입니다. |
+| **DR-87 Is in Contradiction** | 다음 중 하나 이상에 해당하는 경우(‘count of violations as first’ 값이 0보다 큰 경우 또는 ‘count of violations as second’ 값이 0보다 큰 경우), ‘statement’ 레코드는 ‘in contradiction’에 해당하는 것으로 간주됩니다. |
+| **DR-88 Count of Pending Firings** | ‘statement’ 레코드의 ‘count of pending firings’ 값은 해당 ‘statement’ 레코드에 연결된 모든 ‘firings’ 레코드의 총 ‘pending unit’입니다. |
+| **DR-89 Pending Unit** | ‘statement’ 레코드의 ‘pending unit’ 값은 다음 우선순위에 따라 결정됩니다:<br>1. ‘count of pending firings’ 값이 0보다 큰 경우: 1<br>2. 그 밖의 경우: 0. |
+| **DR-90 Rule Enabled** | ‘firing’ 레코드의 ‘rule enabled’ 값은 연결된 ‘rule’ 레코드가 ‘enabled’에 해당하는 경우에 참입니다. |
+| **DR-91 Kind Wording** | ‘firing’ 레코드의 ‘kind wording’ 값은 연결된 ‘kind’ 레코드에서 가져옵니다. |
+| **DR-92 Kind Sort Order** | ‘firing’ 레코드의 ‘kind sort order’ 값은 연결된 ‘kind’ 레코드에서 가져옵니다. |
+| **DR-93 Target Subject Label** | ‘firing’ 레코드의 ‘target subject label’ 값은 연결된 ‘target’ 레코드에서 가져옵니다. |
+| **DR-94 Target Property Label** | ‘firing’ 레코드의 ‘target property label’ 값은 연결된 ‘target’ 레코드에서 가져옵니다. |
+| **DR-95 Target Object Text** | ‘firing’ 레코드의 ‘target object text’ 값은 연결된 ‘target’ 레코드에서 가져옵니다. |
+| **DR-96 Target is Conclusion** | ‘firing’ 레코드의 ‘target is conclusion’ 값은 연결된 ‘target’ 레코드가 ‘conclusion’에 해당하는 경우에 참입니다. |
+| **DR-97 Target Subject Node Key** | ‘firing’ 레코드의 ‘target subject node key’ 값은 연결된 ‘target’ 레코드에서 가져옵니다. |
+| **DR-98 Target Object Node Key** | ‘firing’ 레코드의 ‘target object node key’ 값은 연결된 ‘target’ 레코드에서 가져옵니다. |
+| **DR-99 Target First Fired Order Key** | ‘firing’ 레코드의 ‘target first fired order key’ 값은 연결된 ‘target’ 레코드에서 가져옵니다. |
+| **DR-100 First Words** | ‘firing’ 레코드의 ‘first words’ 값은 연결된 ‘first’ 레코드에서 가져옵니다. |
+| **DR-101 Second Words** | ‘firing’ 레코드의 ‘second words’ 값은 연결된 ‘second’ 레코드에서 가져옵니다. |
+| **DR-102 First is in Effect** | ‘firing’ 레코드의 ‘first is in effect’ 값은 연결된 ‘first’ 레코드가 ‘in effect’에 해당하는 경우에 참입니다. |
+| **DR-103 First Property** | ‘firing’ 레코드의 ‘first property’ 값은 연결된 ‘first’ 레코드에서 가져옵니다. |
+| **DR-104 First Property Domain Class** | ‘firing’ 레코드의 ‘first property domain class’ 값은 연결된 ‘first’ 레코드에서 가져옵니다. |
+| **DR-105 First Property Range Class** | ‘firing’ 레코드의 ‘first property range class’ 값은 연결된 ‘first’ 레코드에서 가져옵니다. |
+| **DR-106 First Sort Order** | ‘firing’ 레코드의 ‘first sort order’ 값은 연결된 ‘first’ 레코드에서 가져옵니다. |
+| **DR-107 Second is in Effect** | ‘firing’ 레코드의 ‘second is in effect’ 값은 연결된 ‘second’ 레코드가 ‘in effect’에 해당하는 경우에 참입니다. |
+| **DR-108 First Holds After Round1** | ‘firing’ 레코드의 ‘first holds after round1’ 값은 연결된 ‘first’ 레코드가 ‘holds after round1’에 해당하는 경우에 참입니다. |
+| **DR-109 Second Holds After Round1** | ‘firing’ 레코드의 ‘second holds after round1’ 값은 연결된 ‘second’ 레코드가 ‘holds after round1’에 해당하는 경우에 참입니다. |
+| **DR-110 First Holds After Round2** | ‘firing’ 레코드의 ‘first holds after round2’ 값은 연결된 ‘first’ 레코드가 ‘holds after round2’에 해당하는 경우에 참입니다. |
+| **DR-111 Second Holds After Round2** | ‘firing’ 레코드의 ‘second holds after round2’ 값은 연결된 ‘second’ 레코드가 ‘holds after round2’에 해당하는 경우에 참입니다. |
+| **DR-112 First Holds** | ‘firing’ 레코드의 ‘first holds’ 값은 연결된 ‘first’ 레코드가 ‘holds’에 해당하는 경우에 참입니다. |
+| **DR-113 Second Holds** | ‘firing’ 레코드의 ‘second holds’ 값은 연결된 ‘second’ 레코드가 ‘holds’에 해당하는 경우에 참입니다. |
+| **DR-114 Target Holds** | ‘firing’ 레코드의 ‘target holds’ 값은 연결된 ‘target’ 레코드가 ‘holds’에 해당하는 경우에 참입니다. |
+| **DR-115 Target Property** | ‘firing’ 레코드의 ‘target property’ 값은 연결된 ‘target’ 레코드에서 가져옵니다. |
+| **DR-116 First Snap Position** | ‘firing’ 레코드의 ‘first snap position’ 값은 연결된 ‘first’ 레코드에서 가져옵니다. |
+| **DR-117 Second Snap Position** | ‘firing’ 레코드의 ‘second snap position’ 값은 연결된 ‘second’ 레코드에서 가져옵니다. |
+| **DR-118 Fired in Round1 Unit** | ‘firing’ 레코드의 ‘fired in round1 unit’ 값은 다음 우선순위에 따라 결정됩니다:<br>1. 다음 모두에 해당하는 경우(‘rule enabled’ 플래그가 설정된 경우, ‘first is in effect’ 플래그가 설정된 경우 및 다음 중 하나 이상에 해당하는 경우(‘second’ 값이 비어 있는 경우 또는 ‘second is in effect’ 플래그가 설정된 경우)): 1<br>2. 그 밖의 경우: 0. |
+| **DR-119 Fired in Round2 Unit** | ‘firing’ 레코드의 ‘fired in round2 unit’ 값은 다음 우선순위에 따라 결정됩니다:<br>1. 다음 모두에 해당하는 경우(‘rule enabled’ 플래그가 설정된 경우, ‘first holds after round1’ 플래그가 설정된 경우 및 다음 중 하나 이상에 해당하는 경우(‘second’ 값이 비어 있는 경우 또는 ‘second holds after round1’ 플래그가 설정된 경우)): 1<br>2. 그 밖의 경우: 0. |
+| **DR-120 Fired in Round3 Unit** | ‘firing’ 레코드의 ‘fired in round3 unit’ 값은 다음 우선순위에 따라 결정됩니다:<br>1. 다음 모두에 해당하는 경우(‘rule enabled’ 플래그가 설정된 경우, ‘first holds after round2’ 플래그가 설정된 경우 및 다음 중 하나 이상에 해당하는 경우(‘second’ 값이 비어 있는 경우 또는 ‘second holds after round2’ 플래그가 설정된 경우)): 1<br>2. 그 밖의 경우: 0. |
+| **DR-121 Round One Single Fired Unit** | ‘firing’ 레코드의 ‘round one single fired unit’ 값은 다음 우선순위에 따라 결정됩니다:<br>1. 다음 모두에 해당하는 경우(‘fired in round1 unit’ 값이 1인 경우 및 ‘second’ 값이 비어 있는 경우): 1<br>2. 그 밖의 경우: 0. |
+| **DR-122 Round One Order Key** | ‘firing’ 레코드의 ‘round one order key’ 값은 다음과 같이 계산됩니다: ‘first sort order’ 곱하기 10 더하기 ‘kind sort order’. |
+| **DR-123 Pending Unit** | ‘firing’ 레코드의 ‘pending unit’ 값은 다음 우선순위에 따라 결정됩니다:<br>1. 다음 모두에 해당하는 경우(‘rule enabled’ 플래그가 설정된 경우, ‘first holds’ 플래그가 설정된 경우, 다음 중 하나 이상에 해당하는 경우(‘second’ 값이 비어 있는 경우 또는 ‘second holds’ 플래그가 설정된 경우) 및 ‘target holds’ 플래그가 설정되지 않은 경우): 1<br>2. 그 밖의 경우: 0. |
+| **DR-124 Fired Unit** | ‘firing’ 레코드의 ‘fired unit’ 값은 같은 레코드의 ‘fired in round3 unit’ 값과 같습니다. |
+| **DR-125 Round** | ‘firing’ 레코드의 ‘round’ 값은 다음 우선순위에 따라 결정됩니다:<br>1. ‘fired in round1 unit’ 값이 1인 경우: 1<br>2. ‘fired in round2 unit’ 값이 1인 경우: 2<br>3. ‘fired in round3 unit’ 값이 1인 경우: 3<br>4. 그 밖의 경우: 0. |
+| **DR-126 Order Key** | ‘firing’ 레코드의 ‘order key’ 값은 다음과 같이 계산됩니다: ‘round’ 곱하기 1000000000000000 더하기 ‘first snap position’ 곱하기 100000000 더하기 ‘kind sort order’ 곱하기 10000000 더하기 ‘second’ 값이 비어 있는 경우에는 0, 그 밖의 경우에는 ‘second snap position’. |
+| **DR-127 Is Chosen** | 다음 모두에 해당하는 경우(‘fired unit’ 값이 1인 경우, ‘target is conclusion’ 플래그가 설정된 경우 및 ‘order key’ 값이 ‘target first fired order key’인 경우), ‘firing’ 레코드는 ‘chosen’에 해당하는 것으로 간주됩니다. |
+| **DR-128 Card Text** | ‘firing’ 레코드의 ‘card text’ 값은 다음 우선순위에 따라 결정됩니다:<br>1. ‘chosen’ 플래그가 설정된 경우: “Worked out by the ”, 이어서 ‘kind wording’, 이어서 “ from “”, 이어서 ‘first words’, 이어서 “””, 이어서 다음 중 하나 이상에 해당하는 경우(‘kind’ 값이 “chain”인 경우 또는 ‘kind’ 값이 “transitive”인 경우)에는 “ and “”, 이어서 ‘second words’, 이어서 “””, 그 밖의 경우에는 ‘kind’ 값이 “domain”인 경우에는 “ and “”, 이어서 ‘first property’, 이어서 “ has domain ”, 이어서 ‘first property domain class’, 이어서 “””, 그 밖의 경우에는 ‘kind’ 값이 “range”인 경우에는 “ and “”, 이어서 ‘first property’, 이어서 “ has range ”, 이어서 ‘first property range class’, 이어서 “””, 그 밖의 경우에는 “ and “”, 이어서 ‘first property’, 이어서 “ is a subproperty of ”, 이어서 ‘target property’, 이어서 “””, 이어서 마침표<br>2. 그 밖의 경우: 빈 문자열. ⚠︎ 기계적 표현 <!-- rulespeak:reword --> |
+| **DR-129 Name** | ‘firing’ 레코드의 ‘name’ 값은 같은 레코드의 ‘firing ID’ 값과 같습니다. |
+| **DR-130 Rule Enabled** | ‘disjoint check’ 레코드의 ‘rule enabled’ 값은 연결된 ‘rule’ 레코드가 ‘enabled’에 해당하는 경우에 참입니다. |
+| **DR-131 First Holds** | ‘disjoint check’ 레코드의 ‘first holds’ 값은 연결된 ‘first’ 레코드가 ‘holds’에 해당하는 경우에 참입니다. |
+| **DR-132 Second Holds** | ‘disjoint check’ 레코드의 ‘second holds’ 값은 연결된 ‘second’ 레코드가 ‘holds’에 해당하는 경우에 참입니다. |
+| **DR-133 Subject Label** | ‘disjoint check’ 레코드의 ‘subject label’ 값은 연결된 ‘first’ 레코드에서 가져옵니다. |
+| **DR-134 Object Label** | ‘disjoint check’ 레코드의 ‘object label’ 값은 연결된 ‘first’ 레코드에서 가져옵니다. |
+| **DR-135 Violation Unit** | ‘disjoint check’ 레코드의 ‘violation unit’ 값은 다음 우선순위에 따라 결정됩니다:<br>1. 다음 모두에 해당하는 경우(‘rule enabled’ 플래그가 설정된 경우, ‘first holds’ 플래그가 설정된 경우 및 ‘second holds’ 플래그가 설정된 경우): 1<br>2. 그 밖의 경우: 0. |
+| **DR-136 Alarm Text** | ‘disjoint check’ 레코드의 ‘alarm text’ 값은 다음 우선순위에 따라 결정됩니다:<br>1. ‘violation unit’ 값이 1인 경우: “Contradiction found. ”, 이어서 ‘subject label’, 이어서 “ is recorded as both parent and spouse of ”, 이어서 ‘object label’, 이어서 “. Check those facts and the selected disjoint rule.”<br>2. 그 밖의 경우: 빈 문자열. |
+| **DR-137 Name** | ‘disjoint check’ 레코드의 ‘name’ 값은 같은 레코드의 ‘disjoint check ID’ 값과 같습니다. |
+| **DR-138 Name** | ‘vocabulary’ 레코드의 ‘name’ 값은 같은 레코드의 ‘label’ 값과 같습니다. |
+| **DR-139 Namespace** | ‘vocabulary link’ 레코드의 ‘namespace’ 값은 연결된 ‘vocabulary’ 레코드에서 가져옵니다. |
+| **DR-140 Thing Label** | ‘vocabulary link’ 레코드의 ‘thing label’ 값은 연결된 ‘thing’ 레코드에서 가져옵니다. |
+| **DR-141 Property Label** | ‘vocabulary link’ 레코드의 ‘property label’ 값은 연결된 ‘property’ 레코드에서 가져옵니다. |
+| **DR-142 Curie** | ‘vocabulary link’ 레코드의 ‘curie’ 값은 다음과 같이 계산됩니다: ‘vocabulary’, 이어서 “:”, 이어서 ‘local name’. |
+| **DR-143 Term Label** | ‘vocabulary link’ 레코드의 ‘term label’ 값은 다음 우선순위에 따라 결정됩니다:<br>1. ‘thing’ 값이 비어 있는 경우: ‘property label’<br>2. 그 밖의 경우: ‘thing label’. |
+| **DR-144 Name** | ‘vocabulary link’ 레코드의 ‘name’ 값은 다음과 같이 계산됩니다: ‘term label’, 이어서 공백 한 칸, 이어서 ‘relation’, 이어서 공백 한 칸, 이어서 ‘curie’. |
+| **DR-145 Name** | ‘scenario’ 레코드의 ‘name’ 값은 같은 레코드의 ‘label’ 값과 같습니다. |
+| **DR-146 Graph Has Facts to Add** | ‘scenario’ 레코드의 ‘graph has facts to add’ 값은 연결된 ‘graph’ 레코드가 ‘facts to add’ 항목이 있는 경우에 참입니다. |
+| **DR-147 Is Available** | 다음 중 하나 이상에 해당하는 경우(‘fact baseline’ 값이 “next” 이외의 값인 경우 또는 ‘graph has facts to add’ 플래그가 설정된 경우), ‘scenario’ 레코드는 ‘available’에 해당하는 것으로 간주됩니다. |
+| **DR-148 Name** | ‘scenario fact change’ 레코드의 ‘name’ 값은 같은 레코드의 ‘scenario fact change ID’ 값과 같습니다. |
+| **DR-149 Name** | ‘scenario rule setting’ 레코드의 ‘name’ 값은 같은 레코드의 ‘scenario rule setting ID’ 값과 같습니다. |
+| **DR-150 Name** | ‘node layout’ 레코드의 ‘name’ 값은 같은 레코드의 ‘node layout ID’ 값과 같습니다. |
+| **DR-151 Name** | ‘layout slot’ 레코드의 ‘name’ 값은 같은 레코드의 ‘layout slot ID’ 값과 같습니다. |
+| **DR-152 Name** | ‘page text’ 레코드의 ‘name’ 값은 같은 레코드의 ‘page text ID’ 값과 같습니다. |
+| **DR-153 Name** | ‘engine’ 레코드의 ‘name’ 값은 같은 레코드의 ‘label’ 값과 같습니다. |
+| **DR-154 Name** | ‘rulebook tool’ 레코드의 ‘name’ 값은 같은 레코드의 ‘label’ 값과 같습니다. |
+| **DR-155 Name** | ‘stop’ 레코드의 ‘name’ 값은 같은 레코드의 ‘label’ 값과 같습니다. |
+| **DR-156 Name** | ‘rulebook version’ 레코드의 ‘name’ 값은 다음과 같이 계산됩니다: “v”, 이어서 ‘number’. |
+| **DR-157 Name** | ‘rulebook edit’ 레코드의 ‘name’ 값은 다음과 같이 계산됩니다: ‘table name’, 이어서 공백 한 칸, 이어서 ‘row key’. |
 
 ## 5 스키마 추적성
 
@@ -1341,15 +1334,11 @@ _표현식 열은 문서 표기법으로 적은 규칙의 정의입니다.
 | **Graphs.MaxSortOrder** | 집계 | `Max(Statements.SortOrder via Graph)` |
 | **Graphs.NextCandidateSortOrder** | 수식 | `MaxSortOrder + 1` |
 | **Rules.Name** | 수식 | `Label` |
-| **Rules.CountOfFirings** | 집계 | `Sum(Firings.FiredUnit via Rule)` |
 | **FiringKinds.Name** | 수식 | `Wording` |
 | **FiringKinds.RuleEnabled** | 조회 | `Lookup(Rules.IsEnabled via Rule)` |
 | **Things.PortraitName** | 조회 | `Lookup(Portraits.DisplayName via Portrait)` |
 | **Things.PortraitPage** | 조회 | `Lookup(Portraits.Page via Portrait)` |
 | **Things.PortraitImage** | 조회 | `Lookup(Portraits.Image via Portrait)` |
-| **Things.PortraitCrop** | 조회 | `Lookup(Portraits.Crop via Portrait)` |
-| **Things.PortraitWidth** | 조회 | `Lookup(Portraits.Width via Portrait)` |
-| **Things.PortraitHeight** | 조회 | `Lookup(Portraits.Height via Portrait)` |
 | **Things.Name** | 수식 | `Label` |
 | **Things.NodeKey** | 수식 | `ThingId` |
 | **Things.CountOfChildren** | 집계 | `Sum(Statements.ParentUnit via Subject)` |
@@ -1394,17 +1383,11 @@ _표현식 열은 문서 표기법으로 적은 규칙의 정의입니다.
 | **Statements.CountOfFiringsInRound2** | 집계 | `Sum(Firings.FiredInRound2Unit via Target)` |
 | **Statements.HoldsAfterRound2** | 수식 | `If(Or(IsInEffect, CountOfFiringsInRound2 > 0), True())` |
 | **Statements.CountOfFiringsInRound3** | 집계 | `Sum(Firings.FiredInRound3Unit via Target)` |
-| **Statements.HoldsAfterRound3** | 수식 | `If(Or(IsInEffect, CountOfFiringsInRound3 > 0), True())` |
-| **Statements.CountOfFiringsInRound4** | 집계 | `Sum(Firings.FiredInRound4Unit via Target)` |
-| **Statements.HoldsAfterRound4** | 수식 | `If(Or(IsInEffect, CountOfFiringsInRound4 > 0), True())` |
-| **Statements.CountOfFiringsInRound5** | 집계 | `Sum(Firings.FiredInRound5Unit via Target)` |
-| **Statements.HoldsAfterRound5** | 수식 | `If(Or(IsInEffect, CountOfFiringsInRound5 > 0), True())` |
-| **Statements.CountOfFiringsInRound6** | 집계 | `Sum(Firings.FiredInRound6Unit via Target)` |
-| **Statements.Holds** | 수식 | `If(Or(IsInEffect, CountOfFiringsInRound6 > 0), True())` |
+| **Statements.Holds** | 수식 | `If(Or(IsInEffect, CountOfFiringsInRound3 > 0), True())` |
 | **Statements.IsConclusion** | 수식 | `If(And(Holds, Not(IsInEffect)), True())` |
 | **Statements.HoldsUnit** | 수식 | `If(Holds, 1, 0)` |
 | **Statements.ConclusionUnit** | 수식 | `If(IsConclusion, 1, 0)` |
-| **Statements.ConcludedRound** | 수식 | `If(IsInEffect, 0, If(HoldsAfterRound1, 1, If(HoldsAfterRound2, 2, If(HoldsAfterRound3, 3, If(HoldsAfterRound4, 4, If(HoldsAfterRound5, 5, If(Holds, 6, 0)))))))` |
+| **Statements.ConcludedRound** | 수식 | `If(IsInEffect, 0, If(HoldsAfterRound1, 1, If(HoldsAfterRound2, 2, If(Holds, 3, 0))))` |
 | **Statements.AncestorUnit** | 수식 | `If(And(Holds, Property = "isAncestorOf"), 1, 0)` |
 | **Statements.ParentUnit** | 수식 | `If(And(Holds, Property = "isParentOf"), 1, 0)` |
 | **Statements.GrandparentUnit** | 수식 | `If(And(Holds, Property = "isGrandparentOf"), 1, 0)` |
@@ -1412,10 +1395,8 @@ _표현식 열은 문서 표기법으로 적은 규칙의 정의입니다.
 | **Statements.FirstRoundOneOrderKey** | 집계 | `Min(Firings.RoundOneOrderKey via Target)` |
 | **Statements.SnapPosition** | 수식 | `If(IsInEffect, SortOrder, If(FirstRoundOneOrderKey > 0, 100000 + FirstRoundOneOrderKey, If(Holds, ConcludedRound * 1000000 + SortOrder, 0)))` |
 | **Statements.FirstFiredOrderKey** | 집계 | `Min(Firings.OrderKey via Target)` |
-| **Statements.CountOfChosenFirings** | 집계 | `Sum(Firings.ChosenUnit via Target)` |
 | **Statements.SubjectNodeKey** | 수식 | `Subject` |
 | **Statements.ObjectNodeKey** | 수식 | `If(ObjectThing = "", Concat("literal\|", ObjectValue, "\|", PropertyDatatype), ObjectThing)` |
-| **Statements.SubjectNodeKind** | 조회 | `Lookup(Things.NodeKind via Subject)` |
 | **Statements.ObjectThingNodeKind** | 조회 | `Lookup(Things.NodeKind via ObjectThing)` |
 | **Statements.ObjectNodeKind** | 수식 | `If(ObjectThing = "", "value", ObjectThingNodeKind)` |
 | **Statements.ObjectValueNodeLabel** | 조회 | `Lookup(Properties.ValueNodeLabel via Property)` |
@@ -1427,7 +1408,6 @@ _표현식 열은 문서 표기법으로 적은 규칙의 정의입니다.
 | **Firings.RuleEnabled** | 조회 | `Lookup(Rules.IsEnabled via Rule)` |
 | **Firings.KindWording** | 조회 | `Lookup(FiringKinds.Wording via Kind)` |
 | **Firings.KindSortOrder** | 조회 | `Lookup(FiringKinds.SortOrder via Kind)` |
-| **Firings.TargetName** | 조회 | `Lookup(Statements.Name via Target)` |
 | **Firings.TargetSubjectLabel** | 조회 | `Lookup(Statements.SubjectLabel via Target)` |
 | **Firings.TargetPropertyLabel** | 조회 | `Lookup(Statements.PropertyLabel via Target)` |
 | **Firings.TargetObjectText** | 조회 | `Lookup(Statements.ObjectText via Target)` |
@@ -1447,12 +1427,6 @@ _표현식 열은 문서 표기법으로 적은 규칙의 정의입니다.
 | **Firings.SecondHoldsAfterRound1** | 조회 | `Lookup(Statements.HoldsAfterRound1 via Second)` |
 | **Firings.FirstHoldsAfterRound2** | 조회 | `Lookup(Statements.HoldsAfterRound2 via First)` |
 | **Firings.SecondHoldsAfterRound2** | 조회 | `Lookup(Statements.HoldsAfterRound2 via Second)` |
-| **Firings.FirstHoldsAfterRound3** | 조회 | `Lookup(Statements.HoldsAfterRound3 via First)` |
-| **Firings.SecondHoldsAfterRound3** | 조회 | `Lookup(Statements.HoldsAfterRound3 via Second)` |
-| **Firings.FirstHoldsAfterRound4** | 조회 | `Lookup(Statements.HoldsAfterRound4 via First)` |
-| **Firings.SecondHoldsAfterRound4** | 조회 | `Lookup(Statements.HoldsAfterRound4 via Second)` |
-| **Firings.FirstHoldsAfterRound5** | 조회 | `Lookup(Statements.HoldsAfterRound5 via First)` |
-| **Firings.SecondHoldsAfterRound5** | 조회 | `Lookup(Statements.HoldsAfterRound5 via Second)` |
 | **Firings.FirstHolds** | 조회 | `Lookup(Statements.Holds via First)` |
 | **Firings.SecondHolds** | 조회 | `Lookup(Statements.Holds via Second)` |
 | **Firings.TargetHolds** | 조회 | `Lookup(Statements.Holds via Target)` |
@@ -1462,17 +1436,13 @@ _표현식 열은 문서 표기법으로 적은 규칙의 정의입니다.
 | **Firings.FiredInRound1Unit** | 수식 | `If(And(RuleEnabled, FirstIsInEffect, Or(Second = "", SecondIsInEffect)), 1, 0)` |
 | **Firings.FiredInRound2Unit** | 수식 | `If(And(RuleEnabled, FirstHoldsAfterRound1, Or(Second = "", SecondHoldsAfterRound1)), 1, 0)` |
 | **Firings.FiredInRound3Unit** | 수식 | `If(And(RuleEnabled, FirstHoldsAfterRound2, Or(Second = "", SecondHoldsAfterRound2)), 1, 0)` |
-| **Firings.FiredInRound4Unit** | 수식 | `If(And(RuleEnabled, FirstHoldsAfterRound3, Or(Second = "", SecondHoldsAfterRound3)), 1, 0)` |
-| **Firings.FiredInRound5Unit** | 수식 | `If(And(RuleEnabled, FirstHoldsAfterRound4, Or(Second = "", SecondHoldsAfterRound4)), 1, 0)` |
-| **Firings.FiredInRound6Unit** | 수식 | `If(And(RuleEnabled, FirstHoldsAfterRound5, Or(Second = "", SecondHoldsAfterRound5)), 1, 0)` |
 | **Firings.RoundOneSingleFiredUnit** | 수식 | `If(And(FiredInRound1Unit = 1, Second = ""), 1, 0)` |
 | **Firings.RoundOneOrderKey** | 수식 | `FirstSortOrder * 10 + KindSortOrder` |
 | **Firings.PendingUnit** | 수식 | `If(And(RuleEnabled, FirstHolds, Or(Second = "", SecondHolds), Not(TargetHolds)), 1, 0)` |
-| **Firings.FiredUnit** | 수식 | `FiredInRound6Unit` |
-| **Firings.Round** | 수식 | `If(FiredInRound1Unit = 1, 1, If(FiredInRound2Unit = 1, 2, If(FiredInRound3Unit = 1, 3, If(FiredInRound4Unit = 1, 4, If(FiredInRound5Unit = 1, 5, If(FiredInRound6Unit = 1, 6, 0))))))` |
+| **Firings.FiredUnit** | 수식 | `FiredInRound3Unit` |
+| **Firings.Round** | 수식 | `If(FiredInRound1Unit = 1, 1, If(FiredInRound2Unit = 1, 2, If(FiredInRound3Unit = 1, 3, 0)))` |
 | **Firings.OrderKey** | 수식 | `Round * 1000000000000000 + FirstSnapPosition * 100000000 + KindSortOrder * 10000000 + If(Second = "", 0, SecondSnapPosition)` |
 | **Firings.IsChosen** | 수식 | `And(FiredUnit = 1, TargetIsConclusion, OrderKey = TargetFirstFiredOrderKey)` |
-| **Firings.ChosenUnit** | 수식 | `If(IsChosen, 1, 0)` |
 | **Firings.CardText** | 수식 | `If(IsChosen, Concat("Worked out by the ", KindWording, " from “", FirstWords, "”", If(Or(Kind = "chain", Kind = "transitive"), Concat(" and “", SecondWords, "”"), If(Kind = "domain", Concat(" and “", FirstProperty, " has domain ", FirstPropertyDomainClass, "”"), If(Kind = "range", Concat(" and “", FirstProperty, " has range ", FirstPropertyRangeClass, "”"), If(Kind = "subproperty", Concat(" and “", FirstProperty, " is a subproperty of ", TargetProperty, "”"), "")))), "."), "")` |
 | **Firings.Name** | 수식 | `FiringId` |
 | **DisjointChecks.RuleEnabled** | 조회 | `Lookup(Rules.IsEnabled via Rule)` |
@@ -1484,11 +1454,9 @@ _표현식 열은 문서 표기법으로 적은 규칙의 정의입니다.
 | **DisjointChecks.AlarmText** | 수식 | `If(ViolationUnit = 1, Concat("Contradiction found. ", SubjectLabel, " is recorded as both parent and spouse of ", ObjectLabel, ". Check those facts and the selected disjoint rule."), "")` |
 | **DisjointChecks.Name** | 수식 | `DisjointCheckId` |
 | **Vocabularies.Name** | 수식 | `Label` |
-| **Vocabularies.CountOfLinks** | 집계 | `Count(VocabularyLinks via Vocabulary)` |
 | **VocabularyLinks.Namespace** | 조회 | `Lookup(Vocabularies.Namespace via Vocabulary)` |
 | **VocabularyLinks.ThingLabel** | 조회 | `Lookup(Things.Label via Thing)` |
 | **VocabularyLinks.PropertyLabel** | 조회 | `Lookup(Properties.Label via Property)` |
-| **VocabularyLinks.Iri** | 수식 | `Concat(Namespace, LocalName)` |
 | **VocabularyLinks.Curie** | 수식 | `Concat(Vocabulary, ":", LocalName)` |
 | **VocabularyLinks.TermLabel** | 수식 | `If(Thing = "", PropertyLabel, ThingLabel)` |
 | **VocabularyLinks.Name** | 수식 | `Concat(TermLabel, " ", Relation, " ", Curie)` |
@@ -1502,7 +1470,9 @@ _표현식 열은 문서 표기법으로 적은 규칙의 정의입니다.
 | **PageTexts.Name** | 수식 | `PageTextId` |
 | **Engines.Name** | 수식 | `Label` |
 | **RulebookTools.Name** | 수식 | `Label` |
+| **Stops.Name** | 수식 | `Label` |
 | **RulebookVersions.Name** | 수식 | `Concat("v", Number)` |
+| **RulebookEdits.Name** | 수식 | `Concat(TableName, " ", RowKey)` |
 
 ---
 

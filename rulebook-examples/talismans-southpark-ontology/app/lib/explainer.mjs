@@ -17,7 +17,7 @@ const FACT_FIELDS = ['StatementId', 'Subject', 'Property', 'SubjectLabel', 'Prop
 const EDGE_FIELDS = ['StatementId', 'SubjectNodeKey', 'ObjectNodeKey', 'SubjectLabel', 'PropertyLabel', 'ObjectText', 'IsLiteral', 'Property',
   'PropertyDatatype', 'ObjectNodeKind', 'ObjectValueNodeLabel', 'IsConclusion', 'IsInContradiction', 'Source', 'SortOrder', 'FirstFiredOrderKey'];
 const THING_FIELDS = ['ThingId', 'Label', 'Kind', 'NodeKey', 'NodeKind', 'IsInGraph', 'CountOfChildren', 'CountOfGrandchildren', 'CountOfDescendants',
-  'PortraitName', 'PortraitPage', 'PortraitImage', 'PortraitCrop', 'PortraitWidth', 'PortraitHeight', 'SortOrder'];
+  'PortraitName', 'PortraitPage', 'PortraitImage', 'SortOrder'];
 const CONCLUSION_FIELDS = ['FiringId', 'Rule', 'Target', 'TargetSubjectLabel', 'TargetPropertyLabel', 'TargetObjectText', 'TargetSubjectNodeKey',
   'TargetObjectNodeKey', 'CardText', 'OrderKey'];
 
@@ -202,10 +202,12 @@ export function createExplainer({ ws }) {
   }
 
   // The Add fact form. Any name and any value: what the rulebook has no row for yet gets its rows.
-  async function addFact(engine, { subject, property, object }) {
+  // `anyProperty`: the conversation (app/lib/discuss.mjs) states facts with every property the ontology has, not only the ones
+  // her form offers.
+  async function addFact(engine, { subject, property, object }, { anyProperty = false } = {}) {
     const s = String(subject ?? '').trim(), o0 = String(object ?? '').trim();
     const prop = ws.get('Properties', property);
-    if (!prop || !prop.IsUserAddable) throw new Error(`Not a property the form offers: ${property}`);
+    if (!prop || (!prop.IsUserAddable && !anyProperty)) throw new Error(`Not a property the form offers: ${property}`);
     const literal = prop.PropertyKind === 'datatype';
     if (!s || !o0 || (s === o0 && !literal)) return { added: false, message: null };
     let o = o0;
@@ -221,5 +223,15 @@ export function createExplainer({ ws }) {
     return { added: true, message, candidates };
   }
 
-  return { page, tools, switchFact, switchRule, removeFact, runScenario, addFact, stateFact, nextNumbers, text };
+  // An individual with no facts yet, by the name a reader gave it (the same one the Add fact form makes, with its candidates).
+  async function addThing(engine, label) {
+    const name = String(label ?? '').trim();
+    if (!name) throw new Error('An individual needs a name');
+    const next = await nextNumbers(engine);
+    const { thing, created } = thingNamed(name);
+    if (created) syncCandidates(ws, next.candidate);
+    return { id: thing.ThingId, created };
+  }
+
+  return { page, tools, switchFact, switchRule, removeFact, runScenario, addFact, addThing, stateFact, nextNumbers, text };
 }

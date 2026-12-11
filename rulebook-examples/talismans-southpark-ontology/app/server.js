@@ -12,13 +12,15 @@ import { spawn } from 'node:child_process';
 import http from 'node:http';
 import { fileURLToPath } from 'node:url';
 import { Workspace } from './lib/workspace.mjs';
-import { createEngines, display } from './lib/engines.mjs';
+import { createEngines, mirrorOf, display } from './lib/engines.mjs';
 import { createExplainer } from './lib/explainer.mjs';
-import { syncCandidates } from './lib/candidates.mjs';
+import { syncCandidates, KEY_PARTS, NEW_ROW, keyFor, isDerivedEntry } from './lib/candidates.mjs';
+import { createEdits } from './lib/edits.mjs';
 import { createConcepts } from './lib/concepts.mjs';
 import { createOwl } from './lib/owl.mjs';
 import { createSdlaf, outcome, patterns } from './lib/sdlaf.mjs';
 import { createTownOntology } from './lib/town-ontology.mjs';
+import { createDiscuss } from './lib/discuss.mjs';
 import { createVersions, contentHash, NAME_KEY, VERSION_KEY } from './lib/versions.mjs';
 import { rulebookWithRows, readHub, storedRows, layOut } from './lib/hub.mjs';
 
@@ -55,12 +57,17 @@ const SDLAF_FILE = process.env.SDLAF_RULEBOOK_PATH || (process.env.RULEBOOK_PATH
 if (SDLAF_FILE !== SDLAF_SOURCE && !fs.existsSync(SDLAF_FILE)) fs.copyFileSync(SDLAF_SOURCE, SDLAF_FILE);
 const SDLAF_DATABASE_URL = process.env.SDLAF_DATABASE_URL || `postgresql://postgres@localhost:5432/erb_${SDLAF_SLUG.replace(/-/g, '_')}`;
 const SDLAF_EDITOR_UI_PORT = Number(process.env.SDLAF_EDITOR_UI_PORT || 43632);
+// The model's rulebook editor has a database of its own (pinned in the model's start.sh); the town's rows are kept in it
+// (followTownEditor, when the editor is opened), so the editor shows the town as it is now and not the file's.
+const SDLAF_EDITOR_PG_PORT = Number(process.env.SDLAF_EDITOR_PG_PORT || 43633);
 
 // The versions of the rulebook (lib/versions.mjs): version 1 is the rulebook file as this app finds
 // it, what the platform builds; every later one is a Save, kept in this app's database (DATABASE_URL:
 // Dev's goes when the build loads it again, a published stage's stays), never in a file. Only Make v1
 // writes the rulebook file, the concept file and the model file.
 const versions = createVersions({ databaseUrl: DATABASE_URL });
+// The edits since the rows were last a saved version, so Undo and Redo go change by change (lib/edits.mjs).
+const edits = createEdits({ databaseUrl: DATABASE_URL });
 const ws = new Workspace(HUB);
 // Version 1 as the rows have it: what Switch and Reset go back to, with its hash and its name.
 let first = null;
@@ -82,6 +89,32 @@ const owl = createOwl({ ws, concepts });
 const model = new Workspace(SDLAF_FILE);
 const modelEngines = createEngines({ ws: model, projectDir: SDLAF_DIR, repoRoot: REPO, databaseUrl: SDLAF_DATABASE_URL, engineRows: () => ws.rows('Engines') });
 const town = createSdlaf({ hub: ws, sdlaf: model, explainer, syncCandidates });
+// The model's rulebook editor follows the town, but only when somebody goes to it (owner, 2026-12-10: "leave the editor out of all
+// updates except when the rulebook tab is selected directly"): its database is made level with the town's live rows when the editor's
+// page is opened (GET and POST /api/editor, which the stop and the More link go through), not after every change. A rebuild of the
+// editor loads the file again, and the next opening puts the rows back. An editor that is not running has nothing to follow, which
+// is no error; any other failure is said once and is in /api/health.
+const townEditor = mirrorOf({ ws: model, databaseUrl: process.env.SDLAF_EDITOR_DATABASE_URL || `postgresql://postgres@127.0.0.1:${SDLAF_EDITOR_PG_PORT}/effortless-rulebook`, slug: SDLAF_SLUG });
+const editorFollows = { state: 'not running', error: null, at: null };
+// An editor whose database was built before the town's schema changed (a column, a table) cannot hold the town's rows: it is asked to
+// rebuild from the file, once, and the next look finds it level. The rebuild is the editor's own (its Rebuild button), never ours.
+const SDLAF_EDITOR_API = process.env.SDLAF_EDITOR_API_URL || `http://127.0.0.1:${process.env.SDLAF_EDITOR_API_PORT || 43631}`;
+let editorRebuildAsked = false;
+function followTownEditor() {
+  town.level();
+  return townEditor.sync().then(() => { editorRebuildAsked = false; Object.assign(editorFollows, { state: 'level', error: null, at: new Date().toISOString() }); }, (e) => {
+    const down = e.code === 'ECONNREFUSED' || /ECONNREFUSED/.test(e.message);
+    const outdated = /the database is from another build/.test(e.message);
+    if (!down && editorFollows.error !== e.message) console.error(`The model's rulebook editor could not be kept level with the town: ${e.message}`);
+    if (outdated && !editorRebuildAsked) {
+      editorRebuildAsked = true;
+      fetch(`${SDLAF_EDITOR_API}/api/admin/run-build`, { method: 'POST' })
+        .then((r) => { if (!r.ok) throw new Error(`answered ${r.status}`); })
+        .catch((err) => { editorRebuildAsked = false; console.error(`The model's rulebook editor is out of date and could not be asked to rebuild (${SDLAF_EDITOR_API}/api/admin/run-build ${err.message})`); });
+    }
+    Object.assign(editorFollows, down ? { state: 'not running', error: null } : { state: outdated ? 'rebuilding' : 'failed', error: e.message });
+  });
+}
 // The rows as the files say them: version 1, whatever number the file's __meta__ carries, and the
 // model's rows as the ontology's make them. At the start, and after a rebuild.
 function startFromFiles() {
@@ -106,12 +139,19 @@ const CANDIDATE_SOURCES = new Set(['Things', 'Properties', 'PropertyAxioms', 'Fi
 const engineOf = (req) => engines.get(req.get('X-ERB-Backend') || req.query.backend || engines.defaultId());
 const fill = (template, values) => template.replace(/\{(\w+)\}/g, (_, k) => values[k]);
 
-// Writes run one at a time, and a write that fails is undone.
+// Writes run one at a time, and a write that fails is undone. A write that changed the rows is an edit, recorded so
+// it can be taken back (Undo, Redo); one that made the rows a new baseline (a Save, a Discard, a Switch: the rows
+// are a saved version again) starts the record over. log: false for Undo and Redo themselves.
 let writing = Promise.resolve();
-function write(fn) {
+async function recordEdit(before) {
+  if (ws.baseline !== before.baseline) return edits.clear();
+  const entries = ws.diffSince(before);
+  return entries.length ? edits.record(ws.baseline, entries) : null;
+}
+function write(fn, { log = true } = {}) {
   const run = writing.catch(() => {}).then(async () => {
     const snapshot = ws.snapshot(), modelSnapshot = model.snapshot(), was = first, conceptWas = conceptFileVersion, modelWas = modelFileVersion;
-    try { return await fn(); } catch (e) { ws.restore(snapshot); model.restore(modelSnapshot); first = was; conceptFileVersion = conceptWas; modelFileVersion = modelWas; town.forget(); throw e; }
+    try { const result = await fn(); if (log) await recordEdit(snapshot); return result; } catch (e) { ws.restore(snapshot); model.restore(modelSnapshot); first = was; conceptFileVersion = conceptWas; modelFileVersion = modelWas; town.forget(); throw e; }
   });
   writing = run;
   return run;
@@ -164,10 +204,17 @@ app.post('/api/facts', action((req, engine) => explainer.addFact(engine, req.bod
 app.post('/api/rules/:id/switch', action((req) => explainer.switchRule(req.params.id, !!req.body.on)));
 app.post('/api/scenarios/:id/run', action((req, engine) => explainer.runScenario(engine, req.params.id)));
 app.post('/api/conformance', route(() => engines.compare()));
+// The line of stops, where the app opens: the rulebook's Stops rows in their order (/v2/ draws one; the
+// header of a stop draws the line). A rulebook with no stops says so.
+app.get('/api/stops', route(async (req) => {
+  const stops = (await engineOf(req).read('Stops', ['StopId', 'Number', 'Name', 'Label', 'ChipLabel', 'Shows', 'Adds', 'EditorPath', 'Form', 'FileKind', 'OpensAlone'])).sort((a, b) => a.Number - b.Number);
+  if (!stops.length) throw new Error('The rulebook has no Stops rows: there is no line of stops to show');
+  return { stops };
+}));
 app.get('/api/tools', route(async (req) => ({ tools: explainer.tools(String(req.query.form ?? '')) })));   // one form's tools panel
 
 // ------------------------------------------------------------------ admin: every table, every row
-const tableInfo = (t) => ({ name: t.name, description: t.description, key: t.key, rowCount: ws.rows(t.name).length,
+const tableInfo = (t) => ({ name: t.name, description: t.description, key: t.key, keyFrom: KEY_PARTS[t.name] || null, newRow: NEW_ROW[t.name] || {}, rowCount: ws.rows(t.name).length,
   fields: t.fields.map((f) => ({ name: f.name, type: f.type, datatype: f.datatype, stored: f.stored, relatedTo: f.relatedTo, formula: f.formula, description: f.description })) });
 
 // What the rows are against the version they are at and the rulebook's files: what differs from that
@@ -198,7 +245,7 @@ app.get('/api/admin/tables/:table', route(async (req) => {
 const adminWrite = (fn) => route((req) => write(async () => {
   const table = ws.table(req.params.table).name;
   const next = CANDIDATE_SOURCES.has(table) ? await explainer.nextNumbers(engineOf(req)) : null;
-  const result = (await fn(req, table)) || {};
+  const result = (await fn(req, table, next)) || {};
   const candidates = next ? syncCandidates(ws, next.candidate) : null;
   return { ...result, candidates: candidates && { added: candidates.added, removed: candidates.removed }, changes: ws.changes() };
 }));
@@ -209,11 +256,30 @@ app.post('/api/admin/tables/:table/bulk', adminWrite((req, table) => {
   return { rows: req.body.length };
 }));
 app.patch('/api/admin/tables/:table/rows/:key', adminWrite((req, table) => ({ row: ws.patch(table, req.params.key, req.body) })));
-app.post('/api/admin/tables/:table/rows', adminWrite((req, table) => ({ row: ws.insert(table, req.body) })));
+// A new row of a table whose key is made from its parts may come without it: the key is made here.
+// A fact (a row of Statements) that is to be stated is stated the way the Add fact form states one
+// (explainer.stateFact): every candidate fact has a row already, so "adding" one is listing it and switching it on.
+app.post('/api/admin/tables/:table/rows', adminWrite(async (req, table, next) => {
+  const key = ws.table(table).key, values = { ...req.body };
+  if (KEY_PARTS[table] && (values[key] == null || values[key] === '')) {
+    values[key] = keyFor(table, values);
+    if (values[key] === null) throw new Error(`A new row of ${table} needs ${KEY_PARTS[table].parts.map((names) => names.join(' or ')).join(', ')}: its ${key} is made from them`);
+  }
+  // A fact that has its row already (every candidate has one) is not refused as a second row: it is stated, as the
+  // next one in the sequence.
+  if (table === 'Statements' && (values.IsStated === true || ws.get(table, values[key]))) {
+    const property = ws.get('Properties', values.Property);
+    if (!property) throw new Error(`The rulebook has no property "${values.Property}"`);
+    const object = values.ObjectThing == null || values.ObjectThing === '' ? null : values.ObjectThing;
+    const { id } = explainer.stateFact(next || await explainer.nextNumbers(engineOf(req)), values.Subject, property, object, values.ObjectValue);
+    return { row: ws.get(table, id) };
+  }
+  return { row: ws.insert(table, values) };
+}));
 app.delete('/api/admin/tables/:table/rows/:key', adminWrite((req, table) => { ws.remove(table, req.params.key); }));
 
 // How things stand. The pages ask every few seconds, which is also when a file saved from outside is taken in.
-app.get('/api/admin/changes', route(async (req) => { await takeFiles(engineOf(req)); return fileState(); }));
+app.get('/api/admin/changes', route(async (req) => { await takeFiles(engineOf(req)); return { ...fileState(), pending: await pendingVersion(), editor: { ...editorFollows } }; }));
 // The header every page wears (RulebookAdmin.header in admin-shared.js), in one request: its words
 // (the ontology rulebook's PageTexts, on every page), the engines of the form the page acts on (the
 // model computes on its own), that form's tools and rulebook editor, and how things stand.
@@ -223,7 +289,7 @@ app.get('/api/frame', route(async (req) => {
   await takeFiles(engineOf(req));
   return { texts: Object.fromEntries(ws.rows('PageTexts').map((r) => [r.PageTextId, r.Text])),
     engines: await (form === 'sdlaf' ? modelEngines : engines).list(), defaultId: engines.defaultId(),
-    tools: explainer.tools(form), editor: await editorState(editor), ...fileState() };
+    tools: explainer.tools(form), editor: await editorState(editor), ...fileState(), pending: await pendingVersion() };
 }));
 // A Save makes the next version; req.body.name names it (a version saved with no name has none).
 function nameVersion(name) {
@@ -233,6 +299,28 @@ function nameVersion(name) {
   else if (row) ws.remove('__meta__', NAME_KEY);
 }
 app.post('/api/admin/save', route((req) => write(() => saveAll(req))));
+// Undo and Redo: the change last made is taken back, or the one taken back is done again, as one. The state says
+// what each would do, in rows (the page words it), and how many changes there are to go back through.
+const describe = (change) => {
+  if (!change) return null;
+  const mine = change.entries.filter((e) => !isDerivedEntry(e));
+  return { number: change.number, derived: change.entries.length - mine.length, more: Math.max(0, mine.length - 3), total: change.entries.length,
+    shown: mine.slice(0, 3).map((e) => ({ table: e.table, key: e.key, op: e.before === null ? 'added' : e.after === null ? 'removed' : 'changed',
+      fields: e.before && e.after ? Object.keys(e.after).filter((f) => (e.before[f] ?? null) !== (e.after[f] ?? null)) : [] })) };
+};
+const editsView = async () => { const s = await edits.state(ws.baseline); return { undo: describe(s.undo), redo: describe(s.redo), undoCount: s.undoCount, redoCount: s.redoCount }; };
+app.get('/api/edits', route(async () => editsView()));
+for (const [way, undo] of [['undo', true], ['redo', false]]) {
+  app.post(`/api/edits/${way}`, route(() => write(async () => {
+    const state = await edits.state(ws.baseline), change = undo ? state.undo : state.redo;
+    if (!change) throw new Error(explainer.text(`${way}-nothing`));
+    ws.applyEntries(change.entries, undo);
+    await edits.mark(ws.baseline, change.number, undo);
+    town.forget();
+    engines.forgetSchema();
+    return { ...(await editsView()), what: describe(change), changes: ws.changes() };
+  }, { log: false })));
+}
 // A Save keeps the rows as the next version in this app's database and writes no file. Rows that say
 // what a version says are that version (1, the file, among them), under the name it was first saved
 // with. force: keep them although nothing differs from the version they are at (a conflict kept as
@@ -242,6 +330,8 @@ async function saveAll(req, { force = false } = {}) {
   if (!rows && !force) return { rows: 0, version: was, file: hubName, message: explainer.text('admin-nothing-to-save'), model: { rows: 0, version: was, file: modelFileName, error: null } };
   const hash = contentHash(ws.hub, ws.data);
   const same = await versionOfHash(hash);
+  // A version is named: a Save with no name is refused (rows that say what a version says are that version, and its name).
+  if (!same && !String(req.body?.name ?? '').trim()) throw new Error(explainer.text('versions-name-required'));
   nameVersion(same ? same.name : req.body?.name);
   const number = same ? same.number : await versions.next(was);
   if (!same) {
@@ -639,7 +729,7 @@ app.post('/api/admin/conflict', route((req) => write(async () => {
     conceptFileVersion = null;
     kept = explainer.text('conflict-file-kept');
   } catch (e) { kept = fill(explainer.text('conflict-file-not-kept'), { reason: e.message }); }
-  const saved = await saveAll(req, { force: true });
+  const saved = await saveAll({ body: { name: fill(explainer.text('versions-name-conflict'), { file: hubName }) } }, { force: true });
   return { ...saved, message: [fill(explainer.text('conflict-kept-mine'), { file: hubName, number: saved.version }), kept].filter(Boolean).join(' '), ...fileState() };
 })));
 
@@ -685,7 +775,7 @@ async function takeFiles(engine) {
         const { wrote } = await town.lay(engine, storedRows(readHub(SDLAF_FILE)));
         model.takeFile({ keepRows: true });                              // the file is what this app compares with now
         const rows = ws.changes().total;
-        if (rows) await saveAll({ body: {} });                           // the next version, in the database
+        if (rows) await saveAll({ body: { name: fill(explainer.text('versions-name-from-file'), { file }) } });   // the next version, in the database
         modelFileVersion = ws.rulebookVersion();
         if (rows) tell('model', fill(explainer.text('file-taken-model'), { file, rows, number: ws.rulebookVersion() }));
         return;
@@ -702,7 +792,7 @@ async function takeFiles(engine) {
       }
       await concepts.lay(engine, document);
       const rows = ws.changes().total;
-      if (rows) await saveAll({ body: {} });                             // the next version, in the database
+      if (rows) await saveAll({ body: { name: fill(explainer.text('versions-name-from-file'), { file: conceptFileName }) } });   // the next version, in the database
       conceptFileSeen = w.hash;
       conceptFileHeld = null;
       conceptFileVersion = ws.rulebookVersion();
@@ -764,6 +854,62 @@ app.post('/api/sdlaf/edit', route((req) => write(async () => {
   const result = await town.edit(engineOf(req), req.body.edits);
   return { ...result, view: await townView(req) };
 })));
+// The conversation (the Discuss stop): a language model that changes the town with the operations below, which are the ones the
+// pages use. Each is one write, so each is one change that can be undone and saved.
+const discuss = createDiscuss({
+  actionsFor: (req) => {
+    const engine = engineOf(req);
+    const sentence = (f) => `${f.subject_label} ${f.property_label} ${f.object_text}`;
+    return {
+      async describe() {
+        const page = await explainer.page(engine), view = await townView(req), s = town.level(), P = patterns(s);
+        const things = view.tables[P.things.TableName];
+        const classes = [...P.of('class'), ...P.of('conclusion'), ...P.of('defined')].filter((p) => p.ObjectClass && p.TableName === things.name);
+        return JSON.stringify({
+          individuals: things.rows.map((r) => ({ id: r[things.key], name: r.Label, classes: [...new Set(classes.filter((p) => r[p.FlagField] === true).map((p) => p.ObjectClass))] })),
+          stated_facts: page.facts.filter((f) => f.is_in_effect).map((f) => ({ id: f.statement_id, sentence: sentence(f) })),
+          rules: [...page.rules, ...page.addedRules].map((r) => ({ id: r.rule_id, name: r.label, on: r.is_enabled, says: r.explanation })),
+          concluded: view.conclusions, contradictions: view.contradictions,
+          properties: ws.rows('Properties').map((p) => ({ id: p.PropertyId, label: p.Label, holds: p.PropertyKind === 'datatype' ? 'a value' : 'a link to another individual' })),
+          settings: P.of('setting').map((p) => ({ name: p.Property, says: p.Wording, value: s.rows(p.TableName)[0][p.ObjectField] })),
+        });
+      },
+      stateFact: ({ subject, property, object }) => write(async () => {
+        const named = (x) => ws.get('Things', x)?.Label ?? x;      // an id from describe_town is as good as a name
+        const r = await explainer.addFact(engine, { subject: named(subject), property, object: ws.get('Properties', property)?.PropertyKind === 'datatype' ? object : named(object) }, { anyProperty: true });
+        town.level();
+        return r.added ? `Stated: ${subject} ${ws.get('Properties', property).Label} ${object}${r.message ? ` (${r.message})` : ''}` : (r.message || 'Nothing was stated: a fact needs a subject, a property and an object, and a thing cannot be linked to itself');
+      }),
+      unstateFact: ({ statement_id }) => write(async () => { await explainer.switchFact(engine, statement_id, false); town.level(); return `Switched off: ${statement_id}`; }),
+      switchRule: ({ rule, on }) => write(async () => { explainer.switchRule(rule, on); town.level(); return `The ${rule} rule is ${on ? 'on' : 'off'}`; }),
+      addPerson: ({ name }) => write(async () => { const r = await explainer.addThing(engine, name); town.level(); return r.created ? `Added ${name}` : `${name} is already in the town`; }),
+      addProperty: ({ label, type, applies_to, symmetric, transitive }) => write(async () => {
+        const id = String(label).toLowerCase().split(/[^a-z0-9]+/).filter(Boolean).map((w, i) => (i ? w[0].toUpperCase() + w.slice(1) : w)).join('');
+        const home = applies_to === 'school' ? 'School' : 'Person';
+        // Symmetric and transitive are what a link of many people can be (a column holds one current value): such a link is a
+        // property of its own with a table of facts, and the two are its attributes, the checkboxes of the concept form.
+        const traits = { ...(symmetric ? { IsSymmetric: true } : {}), ...(transitive ? { IsTransitive: true } : {}) };
+        if (Object.keys(traits).length) {
+          if (type !== 'link') throw new Error('Only a link between individuals can be symmetric or transitive');
+          await concepts.edit(engine, [{ op: 'addProperty', name: id, label, subject: home, object: 'Things' }, { op: 'patch', table: 'ERBTables', key: id, values: traits }]);
+          town.level();
+          return `Added the property ${id} ("${label}"), a link${symmetric ? ' that is symmetric' : ''}${transitive ? ' that is transitive' : ''}: state facts with it using the id ${id}, and switch the ${[symmetric && 'symmetric', transitive && 'transitive'].filter(Boolean).join(' and ')} rule on to see what it concludes`;
+        }
+        await concepts.edit(engine, [{ op: 'addColumn', table: home, name: id, label, ...(type === 'link' ? { object: 'Things' } : { datatype: type === 'number' ? 'integer' : 'string' }) }]);
+        town.level();
+        return `Added the property ${id} ("${label}"): state facts with it using the id ${id}`;
+      }),
+      setSetting: ({ name, value }) => write(async () => {
+        const s = town.level(), p = patterns(s).of('setting').find((x) => x.Property === name);
+        if (!p) throw new Error(`There is no setting ${name}`);
+        const t = s.tables[p.TableName];
+        await town.edit(engine, [{ op: 'patch', table: t.name, key: s.rows(t.name)[0][t.key], values: { [p.ObjectField]: Number(value) } }]);
+        return `${p.Wording} ${value}`;
+      }),
+    };
+  },
+});
+app.post('/api/discuss', route((req) => discuss.chat(req.body.messages, req)));
 // The model's stored rows, for the explainer's witness on the model's page (as /api/rows is for her page's).
 app.get('/api/sdlaf/rows', route(async () => town.level().data));
 app.post('/api/sdlaf/conformance', route(async () => { town.level(); return modelEngines.compare(); }));
@@ -955,8 +1101,38 @@ async function becomeVersion(n, engine) {
   town.level();
   model.settle(n);
 }
+// Take a version's facts, or its rules, and keep the other half as it is now: "Take data" and "Take rules" on the versions page
+// (owner, 2026-12-10: take the data from the current situation and apply different rules from a version, or the other way round).
+// Which tables are the facts and which the rules are rows of version 1's __meta__ (version-fact-tables, version-rule-tables):
+// a version's other tables (the words, the layout) are untouched. The result is unsaved changes, like an Excel import: its hash is
+// the new combination's, and Save names it as the next version (or goes to the version that already says the same).
+const PARTS = { data: 'version-fact-tables', rules: 'version-rule-tables' };
+async function takeFromVersion(n, part, engine) {
+  const key = PARTS[part];
+  if (!key) throw new Error(`There is no ${JSON.stringify(part)} to take from a version: it is ${Object.keys(PARTS).join(' or ')}`);
+  const declared = first.rows.__meta__.find((r) => r.MetaKey === key);
+  if (!declared) throw new Error(`The rulebook's __meta__ has no row ${key}: it says which tables are the ${part} a version holds`);
+  const taken = new Set(JSON.parse(declared.JsonValue));
+  for (const t of taken) if (!ws.tables[t]) throw new Error(`__meta__ ${key} names a table the rulebook does not have: ${t}`);
+  const theirs = n === 1 ? first.rows : await versions.read(n);
+  ws.replaceAll(Object.fromEntries(Object.keys(ws.tables).map((name) => [name, taken.has(name) && theirs[name] ? theirs[name] : ws.rows(name)])));
+  const { lostStated } = syncCandidates(ws, (await explainer.nextNumbers(engine)).candidate);
+  if (lostStated.length) {
+    throw new Error(fill(explainer.text('versions-take-lost'), { part: explainer.text(`versions-part-${part}`), number: n, count: lostStated.length, facts: lostStated.slice(0, 4).join(', ') + (lostStated.length > 4 ? ', ...' : '') }));
+  }
+  engines.forgetSchema();
+  town.forget();
+  town.level();
+  return ws.changes().total;
+}
 const versionsView = async () => ({ current: ws.rulebookVersion(), hash: contentHash(ws.hub, ws.saved), name: ws.get('__meta__', NAME_KEY)?.StringValue ?? null,
-  unsaved: ws.changes().total, versions: await versionList(), conflict: conflict() });
+  unsaved: ws.changes().total, versions: await versionList(), conflict: conflict(), pending: await pendingVersion() });
+// What a Save would make of the unsaved rows: the next version (its number), or, when they say what a version says, that version.
+const pendingVersion = async () => {
+  if (!ws.changes().total) return null;
+  const twin = await versionOfHash(contentHash(ws.hub, ws.data));
+  return { number: twin ? twin.number : await versions.next(ws.rulebookVersion()), twin: twin ? twin.number : null };
+};
 const needVersion = async (n, given) => { if (!(await versionList()).some((v) => v.number === n)) throw new Error(`There is no version ${given}`); };
 app.get('/api/versions', route(async (req) => { await takeFiles(engineOf(req)); return versionsView(); }));
 app.post('/api/versions/:number/switch', route((req) => write(async () => {
@@ -966,7 +1142,16 @@ app.post('/api/versions/:number/switch', route((req) => write(async () => {
   await becomeVersion(n, engineOf(req));
   return { ...(await versionsView()), message: fill(explainer.text('versions-switched'), { number: n }) };
 })));
+app.post('/api/versions/:number/take/:part', route((req) => write(async () => {
+  const n = Number(req.params.number), part = req.params.part;
+  await needVersion(n, req.params.number);
+  if (ws.changes().total) throw new Error(fill(explainer.text('versions-unsaved'), { count: ws.changes().total }));
+  const changed = await takeFromVersion(n, part, engineOf(req));
+  const message = changed ? fill(explainer.text(`versions-took-${part}`), { number: n }) : fill(explainer.text('versions-took-nothing'), { part: explainer.text(`versions-part-${part}`), number: n });
+  return { ...(await versionsView()), message };
+})));
 app.post('/api/versions/reset', route((req) => write(async () => {
+  if (ws.changes().total) throw new Error(fill(explainer.text('versions-unsaved'), { count: ws.changes().total }));
   await versions.forgetAll();
   await becomeVersion(1, engineOf(req));
   return { ...(await versionsView()), message: explainer.text('versions-reset-done') };
@@ -1023,7 +1208,7 @@ const editorAt = (form, flag, port) => {
 const EDITORS = {
   ontology: editorAt('ontology', '--editor', EDITOR_UI_PORT),
   concept: editorAt('concept', '--concept-editor', CONCEPT_EDITOR_UI_PORT),
-  sdlaf: editorAt('sdlaf', '--sdlaf-editor', SDLAF_EDITOR_UI_PORT),
+  sdlaf: { ...editorAt('sdlaf', '--sdlaf-editor', SDLAF_EDITOR_UI_PORT), follows: true },
 };
 const editorOf = (req) => {
   const editor = EDITORS[String(req.query.form ?? '')];
@@ -1059,10 +1244,12 @@ async function editorAnswers(editor) {
 // running | starting (its launcher is at work: how long, and its last lines) | failed (the launcher gave up: why) | stopped
 async function editorState(editor) {
   const { form, url } = editor;
-  if (await editorAnswers(editor)) return { form, url, state: 'running' };
-  if (editor.launcher) return { form, url, state: 'starting', seconds: Math.round((Date.now() - editor.startedAt) / 1000), tail: editor.tail.slice(-4) };
-  if (editor.failed) return { form, url, state: 'failed', reason: editor.failed };
-  return { form, url, state: 'stopped' };
+  // follows: the editor is made level with the town when it is opened, so a link to it goes through its page (editor.html)
+  const more = editor.follows ? { follows: true } : {};
+  if (await editorAnswers(editor)) return { form, url, state: 'running', ...more };
+  if (editor.launcher) return { form, url, state: 'starting', seconds: Math.round((Date.now() - editor.startedAt) / 1000), tail: editor.tail.slice(-4), ...more };
+  if (editor.failed) return { form, url, state: 'failed', reason: editor.failed, ...more };
+  return { form, url, state: 'stopped', ...more };
 }
 // One launcher at a time: each runs the effortless CLI in this project before it starts its container.
 // A launcher has done its work when its editor answers. It is left following the container's log
@@ -1077,7 +1264,7 @@ function startEditor(editor) {
   editor.launcher = launching.then(() => new Promise((resolve) => {
     fs.mkdirSync(RUN_DIR, { recursive: true });
     const log = fs.createWriteStream(path.join(RUN_DIR, `editor-${editor.form}.log`));
-    const env = editor.base ? { ...process.env, EDITOR_BASE_PATH: editor.base } : process.env;
+    const env = editor.base ? { ...cliEnv(), EDITOR_BASE_PATH: editor.base } : cliEnv();   // the editor without Docker runs the `effortless` command: the app's own, as the jobs' are
     const child = spawn('bash', [START_SCRIPT, editor.flag], { cwd: PROJECT, env, stdio: ['ignore', 'pipe', 'pipe'] });
     editor.child = child;
     const keep = (data) => { log.write(data); editor.tail = [...editor.tail, ...String(data).split('\n').map((l) => l.trim()).filter(Boolean)].slice(-12); };
@@ -1112,11 +1299,17 @@ function startEditor(editor) {
 // The launchers go with the app, however it is stopped.
 process.on('exit', () => { for (const editor of Object.values(EDITORS)) editor.child?.kill(); });
 for (const signal of ['SIGINT', 'SIGTERM', 'SIGHUP']) process.on(signal, () => process.exit(0));
-app.get('/api/editor', route((req) => editorState(editorOf(req))));
+// An editor that follows the town is made level with it when it is opened, before the page goes there (editor.js asks here).
+async function openedEditor(editor) {
+  const state = await editorState(editor);
+  if (state.state === 'running' && editor.follows) await followTownEditor();
+  return state;
+}
+app.get('/api/editor', route((req) => openedEditor(editorOf(req))));
 app.post('/api/editor/start', route(async (req) => {
   const editor = editorOf(req);
   if (!(await editorAnswers(editor))) startEditor(editor);
-  return editorState(editor);
+  return openedEditor(editor);
 }));
 
 app.use('/rulebook-explainer-dag', express.static(path.join(PROJECT, 'explainer/rulebook-explainer-dag'), { maxAge: 0 }));
@@ -1136,7 +1329,13 @@ const WITNESS_SOURCES = new Set(['erb_runtime.ts', 'erb_sdk.ts']);
 app.use('/sdlaf-model/explainer/rulebook-explainer-dag/typescript', (req, res, next) => (WITNESS_SOURCES.has(req.path.slice(1)) ? next() : res.status(404).end()),
   express.static(path.join(SDLAF_DIR, 'effortless-typescript'), { maxAge: 0 }));
 // (office: the school office page, a page of the model's own made by Claude from one sentence; it reads /api/sdlaf and holds no rules)
-for (const folder of ['rulespeak', 'explainer', 'office']) app.use(`/sdlaf-model/${folder}`, express.static(path.join(SDLAF_DIR, folder), { maxAge: 0 }));
+for (const folder of ['rulespeak', 'explainer', 'office', 'street']) app.use(`/sdlaf-model/${folder}`, express.static(path.join(SDLAF_DIR, folder), { maxAge: 0 }));
+// Two sets of pages (owner, 2026-12-08: "the new app should be at a different route. Like /v1/ old pages, /v2/ new
+// pages"). /v2/ is the line of stops (public/v2/), and the app opens there. /v1/ is the previous app, the four tabs:
+// the pages of public/ itself, which also keep the addresses they always had (/index.html, /admin.html, and / with
+// anything after it: /?step=1, /?embed=1), so a link of before and a film's address still answer.
+app.get('/', (req, res, next) => (Object.keys(req.query).length ? next() : res.redirect('/v2/')));
+app.use('/v1', (req, res, next) => (req.path.startsWith('/v2') || req.path.startsWith('/v1') ? res.status(404).end() : next()), express.static(path.join(HERE, 'public')));
 app.use('/', express.static(path.join(HERE, 'public')));
 
 app.listen(PORT, '127.0.0.1', () => console.log(`South Park explainer on http://localhost:${PORT} (rulebook ${path.relative(REPO, HUB)}, database ${DATABASE_URL})`));

@@ -34,6 +34,33 @@ python3 ../../scripts/erb_project.py talismans-southpark-ontology --reset-db   #
 ./start.sh --editor                                                            # optional: the rulebook editor, http://localhost:43612 (the admin's link starts it too)
 ```
 
+## The line of stops: one model, ten forms
+
+The app opens on a line of ten stops, each a form the one rulebook is shown in: 1 South Park (the street), 2 Graph (her
+page), 3 OWL and SHACL, 4 LinkML, 5 Ontology editor, 6 Concept editor, 7 Postgres database, 8 Rulebook editor,
+9 Excel, 10 Docs, and back to South Park. Every stop is the same page: the stop's own editor on the left and, on the
+right of every stop, the town's graph, so each editor shows itself to be one more view of exactly that graph. A
+change made on either side is on the other. The stops are rows of the rulebook's `Stops` table.
+The first stop, **South Park**, is South Park Street: a purely client-side page that arranges the town's day from its facts. Spouses
+live together, with their children who go to school; grandparents, children with no parent in town and children who are not
+in a school each have a house of their own. Children walk to their school and back every day, unless it is a big school (the
+model says so, from the number of students): then a bus takes them all. Add a spouse, a parent or a place at a school and the
+street rearranges itself. The street is two rows with a U of street round the right side (houses on top, schools and buildings below, zebra crossings at the sides of the buildings); the bus keeps to the street, turns at the corners and round the ends, and backs into its place in front of the school; at school the children stand at the front, go in through the door and show at the windows on their way to the playground; the day has three speeds and the button says the one it is at (> is 2x, >> is 4x, >>> is 10x). People have bodies: at home they are small versions of themselves inside their house, and they come out of the front door growing a body, and walk. The day runs at 4x and an FF button makes it 10x (the choice is kept in the browser); you can drag anybody onto a school or any other building, which makes them attend it in the town at once (and works out again which schools are big and which are empty); a child at a big school wears a little bus on their picture; a grandparent lives alone (a child who is a parent lives with their own family); one parent walks with the children who do not ride a bus, there, home, back at the bell and home with them; drag a spouse out of a house and they get a house of their own (the street keeps that in the browser), with the children at one house or the other by chance, and drag them onto their spouse's house to live together again; every thing that is not a person is a building on the street (a place somebody attends is a plain building until something says it is a school), and a school has a playground beside it (a big school is a bigger building, two floors and wider, with a parking lot in front of the playground where its bus waits whenever it is not carrying children); a school that is big wears a neon BIG sign in the middle of the building, which flickers (1.5 seconds of quick on and off, not a blink) when the school becomes or stops being big. Docs is the model's documentation in all 16 languages, with a language picker.
+The **Discuss** button at the right end of the line is a conversation, in a small panel under it that goes as soon as anything else is clicked: say in words what should change (a person, a fact, a rule switched on, a
+setting, a kind of fact schools should have) and a language model changes the model with the same operations the pages use,
+while the town editor beside it shows the change (the conversation is kept for the browser tab). It needs `ANTHROPIC_API_KEY` in the environment `./start.sh` runs in. A card
+in the town editor can also add a property (text, number or a link) for people or for schools, and every card then shows it.
+
+This is being built stop by stop ([SLICE-PLAN.md](SLICE-PLAN.md) is the design and says what is done). Today the
+line, the shared page and the graph beside every stop are there; on the OWL stop the Turtle is edited on the page
+(Apply the text) and the SHACL is only read; on the LinkML stop the data is edited on the page beside its schema;
+the Excel stop sends its file out and takes it back with the buttons under it; the other stops show the page the app already had for that form.
+
+The app described in the rest of this file, the four tabs with her page and the town as two sides of one coin, is
+the previous app. It is still here, on the same town, one click from More in the header, which shows the two apps side by side on every page of both. The line of stops is
+under `/v2/` and the previous app under `/v1/` (its pages also keep the addresses they always had, such as
+`/index.html` for her page); the bare address goes to `/v2/`.
+
 ## Two sides of one coin, and the forms down the line
 
 Talisman's explainer and the town are two sides of one coin: the same town, seen from either side. **Flip**
@@ -77,7 +104,7 @@ maps to OWL and RDF, how it reasons, how that was checked against HermiT, and wh
 from the rulebook's rows by [`orchestration/ontology_owl.py`](../../orchestration/ontology_owl.py) (the build step
 `ontologytoowl`, the local tool `oss-ontology-rulebook-to-owl`). The same file answers at the ontology's namespace,
 <https://effortlessapi.github.io/effortless-rulebooks/ns/southpark>, and the running app writes it from the rows as
-they are at that moment (More, **Download as OWL**). It is OWL 2 DL and opens in Protégé.
+they are at that moment (More, **Download the ontology as OWL**). It is OWL 2 DL and opens in Protégé.
 
 | In the file | Is, in [`effortless-rulebook.json`](effortless-rulebook/effortless-rulebook.json) |
 |---|---|
@@ -132,7 +159,7 @@ rows come from. Whether a candidate holds is a formula over them.
 
 **Every rule is applied to everything known, in rounds**, the way her page's own reasoner loops until nothing is new.
 A rulebook's fields form a DAG, so the loop is unrolled: `HoldsAfterRound1` is the stated facts plus whatever one rule
-application concludes from them, `HoldsAfterRound2` reads round 1, and so on to round 6. There is no order among the
+application concludes from them, `HoldsAfterRound2` reads round 1, and so on to round 3. There is no order among the
 kinds of rule: an inverse of a symmetric property, a chain over a chained property and a subproperty of a subproperty
 all work, because each round applies all of them.
 
@@ -140,9 +167,10 @@ all work, because each round applies all of them.
 and whose conclusion does not, and `Graphs.IsComplete` is true when there is none. At that point the facts that hold
 are closed under every rule that is switched on: they are the least fixpoint, which for these axioms is the set of
 class and property assertions about named individuals that OWL entails, with the one exception set out below (no
-conclusion links a thing to itself). When six rounds are not enough the page says how many
+conclusion links a thing to itself). When three rounds are not enough the page says how many
 facts are still to come; it never shows a list as finished that is not. (`python3 tools/set-rounds.py 8` writes more
-rounds. A two-premise rule doubles its reach each round, so a transitive property reaches 32 links by round 6.)
+rounds. A two-premise rule doubles its reach each round, so a transitive property reaches 4 links by round 3. Three
+since 2026-12-08: her five rules never conclude anything after the second.)
 
 The formulas are compiled three ways, and the app can switch between them: Postgres views, a generated TypeScript
 library, and generated OWL with SHACL rules. **That third engine is not the file above.** It encodes the rulebook's
@@ -307,7 +335,7 @@ version in [`app/public/rulespeak/`](app/public/rulespeak/)), then the reasoner 
 | Documentation | Every rule in plain language, in 16 languages. | `/rulespeak/documentation.html` |
 | Admin | Every table of the rulebook as an editable grid: rules, properties and their wiring, wording, layouts, buttons, the cast, the engines themselves. Edits apply at once on every engine. Save keeps the rows as the next version, in the app's database. | `/admin.html` |
 | The concept form | The same ontology as ordinary tables: a table of individuals, a table per class, a table or a column per property, with each property's attributes beside it. Add a person, a class, a relationship or a column there and the page shows it. | `/concepts.html` |
-| OWL, both ways | The ontology as the OWL an ontologist opens (Turtle): classes, properties with their axioms, individuals, the facts in effect, and the links to schema.org, FOAF and RELATIONSHIP. **Download as OWL** writes it from the rows as they are; **Import OWL** takes a Turtle file in as unsaved changes, and refuses by name what the model cannot hold. | More, in the header; [`ontology/`](ontology/effortless-rulebook.ttl); the [namespace](https://effortlessapi.github.io/effortless-rulebooks/ns/southpark) |
+| OWL, both ways | The ontology as the OWL an ontologist opens (Turtle): classes, properties with their axioms, individuals, the facts in effect, and the links to schema.org, FOAF and RELATIONSHIP. **Download the ontology as OWL** writes it from the rows as they are; **Import OWL** takes a Turtle file in as unsaved changes, and refuses by name what the model cannot hold. | More, in the header; [`ontology/`](ontology/effortless-rulebook.ttl); the [namespace](https://effortlessapi.github.io/effortless-rulebooks/ns/southpark) |
 | LinkML, both ways | The rulebook as a [LinkML](https://linkml.io) schema: a class per table, an attribute per field, a link as a range, and each lookup, aggregation and formula carried exactly as the rulebook writes it (`erb:formula`), since LinkML has no word for them. **LinkML schema** and **LinkML data** download the two files from the rows as they are (the data is an instance of the schema that LinkML's own validator accepts); **Import LinkML data** reads a data file back as unsaved changes. Each form has its own: the ontology form, the concept form (a class per class of the ontology), and the model. | More, in the header; [`linkml/`](linkml/effortless-rulebook.linkml.yaml); the catalog's `rulebook-to-linkml` and `linkml-to-rulebook` |
 | Ask HermiT | The exported OWL, with the axioms of the rules that are switched on, read by the HermiT reasoner; what it entails is held against what the page concludes, fact for fact. | "Ask HermiT", beside Compare |
 | Excel | Export the current rows as a workbook with every rule as a live formula (about 30 s). Edit it in Excel and import it again (about 2 s): the edits arrive as unsaved changes. The concept form and the model export and import their own workbooks the same way. | More, in the header |
@@ -327,11 +355,12 @@ generators, into `concept-rulebook/rulespeak/` and `concept-rulebook/explainer/`
 
 ### What is hers, what Effortless added, and what each control does
 
-- **One header on every page** (2026-11-29). Row 1 is the four tabs, then Graph (her graph
-  beside the other tabs), the version, Save (with what is unsaved, a name for the version,
-  Discard and the versions beside it) and More (the tab's Excel, rulebook editor,
-  documentation, explainer, file and the versions). Row 2 is which engine computes, and
-  Compare. One Save keeps every form's rows as the next version, so a change made on any tab is
+- **One header on every page** (2026-11-29; one Effortless band since 2026-12-09). On the band: the app's name,
+  which engine computes and Compare, Graph (her graph beside the other tabs), and one control for the version and Save
+  (with what is unsaved, a name for the version,
+  Discard and the versions beside it) and More (the two apps, Start blank, the tab's Excel, rulebook editor,
+  documentation, explainer, file and the versions). Its second row is the four tabs, or the line of stops.
+  One Save keeps every form's rows as the next version, so a change made on any tab is
   saved from any tab. What there is to say (a saved message, a conflict, how the engines compare) appears
   under them. The header stays at the top while the page scrolls.
 - **One colour marks what Effortless added.** Save, the version, Graph and the notes inside
@@ -351,8 +380,17 @@ generators, into `concept-rulebook/rulespeak/` and `concept-rulebook/explainer/`
   versions go when its database is loaded again from the rulebook file (a build, Rebuild), a
   published site's stay in its database. With unsaved changes the label says so, because the
   page is then no longer that version. Rows that say what a version says are that version (each
-  is named by a hash of what it says). `/versions.html` switches to any version, resets to only
-  version 1, and **Make v1** makes a version the new version 1: the one thing that writes the
+  is named by a hash of what it says). **Save opens `/versions.html`, where the next version is a row
+  of its own and must be named**; saved there, it comes back to the page you were on. Nothing else on
+  that page works until the changes are saved or discarded. Ctrl or Command S is Save (a text typed on
+  a stop is taken in first). **Undo and Redo** (the two buttons beside the version, Ctrl or Command Z)
+  take the last change back and do it again, change by change, back to the last saved version: the
+  record is the `RulebookEdits` table of the app's database. `/versions.html` switches to any version, resets to only
+  version 1, and takes **just the data or just the rules** of a version (**Take data** keeps today's rules and makes the facts
+  a version's; **Take rules** keeps today's facts and makes the rules a version's): the result is unsaved changes, and saving
+  names the new combination, which has a hash of its own. A take that would leave a stated fact with no property or person
+  to stand on is refused, by name. Which tables are the facts and which the rules are `__meta__` rows (`version-fact-tables`,
+  `version-rule-tables`). **Make v1** makes a version the new version 1: the one thing that writes the
   rulebook file, the concept rulebook file and the model's file, so the platform builds it. The
   versions kept until then are set aside in the database, not deleted.
 
@@ -613,10 +651,12 @@ the cube of the cast, once for the property chain and once for each transitive p
 | `Statements` | 319 | Every fact the page can state or conclude about the cast; `IsStated` is the checkbox |
 | `Firings` | 724 | Every way a rule could conclude a fact, and the round it fires in; the first one in her reasoner's order is the card shown |
 | `DisjointChecks` | 42 | Every pair the disjoint rule watches |
-| `Scenarios`, `ScenarioFactChanges`, `ScenarioRuleSettings` | 7, 6, 16 | Her seven buttons |
+| `Scenarios`, `ScenarioFactChanges`, `ScenarioRuleSettings` | 8, 6, 24 | Her seven buttons, and the header's Start blank |
 | `NodeLayouts`, `LayoutSlots` | 28, 8 | Where the graph draws each node |
-| `PageTexts` | about 320 | Every string on the page and in the admin |
+| `PageTexts` | about 390 | Every string on the page and in the admin |
 | `Engines`, `RulebookTools` | 3, 28 | The engine switcher and each form's tools |
+| `RulebookEdits` | 0 | The record of the edits since the rows were last a saved version, kept in the app's database so Undo and Redo go change by change (like `RulebookVersions`, no part of the town) |
+| `Stops` | 10 | The line of stops the app opens on: each form the rulebook is shown in, the page its left side shows and the file it has |
 
 The seed data is her page's starting state: the ten teaching facts on, every rule off. A
 value the page keeps one of per person (grade, role) is current when it was switched on
@@ -635,8 +675,8 @@ Park: whether a fact is listed, stated or in effect, a rule switched on, a contr
 found. [`testing/app/open-world.test.mjs`](testing/app/open-world.test.mjs) holds it on
 every engine.
 
-Every rule is applied to everything known, six times over, the way her reasoner loops, and
-`Graphs.IsComplete` counts what a seventh round would add (see [How it reasons](#how-it-reasons)).
+Every rule is applied to everything known, three times over, the way her reasoner loops, and
+`Graphs.IsComplete` counts what a fourth round would add (see [How it reasons](#how-it-reasons)).
 The conclusions are ordered the way her reasoner finds them: a conclusion whose premises are all
 stated facts first, then those that needed a concluded fact (`Firings.Round`, `OrderKey`). Her five
 rules never conclude anything after the second round, so her cards come in her order exactly.

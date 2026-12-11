@@ -1,14 +1,14 @@
-"""The big school's four is written from the town's setting, and follows it.
+"""The big school's three is written from the town's setting, and follows it.
 
-The town defines a big school by counting: more students than the setting Reasoning.BigSchoolMoreThan (3). Its
-ERBFields row for Individuals.IsBigSchool says MoreThanFrom "Reasoning.BigSchoolMoreThan", so rulebook-to-ontology
+The town defines a big school by counting: at least as many students as the setting Reasoning.BigSchoolAtLeast (3). Its
+ERBFields row for Individuals.IsBigSchool says MinCountFrom "Reasoning.BigSchoolAtLeast", so rulebook-to-ontology
 writes the OWL definition, a School that at least N Students attend (owl:minQualifiedCardinality), with N read from
-that setting each time the file is made. Part 4 of the series "One Town, One Ontology" says so on film ("the four is
+that setting each time the file is made. Part 4 of the series "One Town, One Ontology" says so on film ("the number is
 written from the setting each time the file is made, so the two do not drift apart"); until this test nothing changed
 the setting and read the number back.
 
 Here the town's rulebook is handed to the build's own code (talismans-southpark-sdlaf/ontology/runtime, which the
-build step rulebooktoontology writes) with the setting at 3, 5 and 0, and the Turtle it makes must say 4, 6 and 1. The
+build step rulebooktoontology writes) with the setting at 3, 5 and 1, and the Turtle it makes must say 3, 5 and 1. The
 committed Turtle must say what the committed setting gives.
 
 Run from the project folder: python3 testing/ontology/test_big_school_follows_setting.py
@@ -36,7 +36,7 @@ def setting_of(rulebook):
     rows = rulebook["Reasoning"]["data"]
     if len(rows) != 1:
         raise AssertionError(f"the town has {len(rows)} Reasoning records; this test reads the one setting")
-    return rows[0]["BigSchoolMoreThan"]
+    return rows[0]["BigSchoolAtLeast"]
 
 
 def big_school_minimum(ttl):
@@ -53,20 +53,20 @@ def big_school_minimum(ttl):
 def made_with(setting):
     rulebook = json.loads(RULEBOOK.read_text(encoding="utf-8"))
     town = copy.deepcopy(rulebook)
-    town["Reasoning"]["data"][0]["BigSchoolMoreThan"] = setting
+    town["Reasoning"]["data"][0]["BigSchoolAtLeast"] = setting
     files = rulebook_to_ontology.forms(town, STEM, profile="exact-source")
     return files[f"{STEM}.ttl"]
 
 
 class BigSchoolFollowsTheSetting(unittest.TestCase):
-    def test_the_minimum_is_one_more_than_the_setting(self):
-        for setting in (3, 5, 0):
+    def test_the_minimum_is_the_setting(self):
+        for setting in (3, 5, 1):
             with self.subTest(setting=setting):
-                self.assertEqual(big_school_minimum(made_with(setting)), setting + 1)
+                self.assertEqual(big_school_minimum(made_with(setting)), setting)
 
     def test_the_committed_turtle_says_what_the_committed_setting_gives(self):
         setting = setting_of(json.loads(RULEBOOK.read_text(encoding="utf-8")))
-        self.assertEqual(big_school_minimum(COMMITTED_TTL.read_text(encoding="utf-8")), setting + 1,
+        self.assertEqual(big_school_minimum(COMMITTED_TTL.read_text(encoding="utf-8")), setting,
                          "the committed Turtle is not the build of the committed rulebook: build the town again")
 
 

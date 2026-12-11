@@ -56,7 +56,8 @@ test('what is written follows the live rows: a fact stated on the page, and only
     const { text } = await turtleOf(app);
     const kyle = text.split('\n\n').find((block) => block.startsWith('southpark:Kyle a owl:NamedIndividual'));
     assert.match(kyle, /\n    explainer:attends explainer:SouthParkElementary \.$/, 'the new fact is in the file, on Kyle');
-    // As a reasoner is asked: with every rule off, no axiom that a rule answers for.
+    // As a reasoner is asked: with every rule off (version 1 has some on, so Start blank first), no axiom that a rule answers for.
+    await app.api('POST', '/api/scenarios/blank/run', {});
     const off = (await turtleOf(app, '?switched=1')).text;
     for (const axiom of ['owl:inverseOf', 'owl:SymmetricProperty', 'owl:TransitiveProperty', 'owl:propertyChainAxiom', 'owl:propertyDisjointWith', 'rdfs:domain', 'rdfs:subPropertyOf southpark:']) {
       assert.ok(!off.includes(axiom), `${axiom} is written with its rule off`);
@@ -137,4 +138,44 @@ test('the build\'s ontology/ file and the published namespace are the export of 
     assert.ok(!substrates.has(folder) || graded.has(folder), `the step ${step.Name} writes into ${step.RelativePath}: a folder named after the conformance substrate ${folder}`);
   }
   assert.equal(fs.readFileSync(path.join(REPO, 'docs/ns/southpark/southpark.ttl'), 'utf8'), expected, 'run python3 tools/publish-namespace.py');
+});
+
+// A published site's Python starts with no rdflib. The export reads its own Turtle to give the file its version
+// (ontology_owl.graph_version), so the download needs the packages as much as the import does. Until 2026-12-07
+// only the import, Ask HermiT and the OWL engine installed and named them: on a published site "Download as OWL"
+// answered 400 with JSON, which the browser saved as a failed "ontology.json", unless one of those had run first.
+test('the OWL download works on a Python that has no rdflib of its own, before anything else has asked for it', async () => {
+  const real = execFileSync('python3', ['-c', 'import sys; print(sys.executable)'], { encoding: 'utf8' }).trim();
+  const pydeps = path.join(os.tmpdir(), 'southpark-pydeps');
+  const has = () => { try { execFileSync(real, ['-S', '-c', 'import rdflib, pyoxigraph, pyshacl, owlrl'], { env: { ...process.env, PYTHONPATH: pydeps }, stdio: 'ignore' }); return true; } catch { return false; } };
+  // What the app installs for itself on a site (engines.mjs); made here once, since the bare Python below has no pip.
+  if (!has()) execFileSync(real, ['-m', 'pip', 'install', '--quiet', '--target', pydeps, 'rdflib', 'pyoxigraph', 'pyshacl'], { stdio: 'inherit' });
+  const bin = tempDir('southpark-bare-python-');
+  fs.writeFileSync(path.join(bin, 'python3'), `#!/bin/sh\nexec "${real}" -S "$@"\n`, { mode: 0o755 });   // -S: no site-packages
+  assert.throws(() => execFileSync(path.join(bin, 'python3'), ['-c', 'import rdflib'], { stdio: 'ignore', env: { ...process.env, PYTHONPATH: '' } }),
+    'this Python still finds rdflib without site-packages: the test proves nothing here');
+  const app = await startApp({ port: PORT, engine: 'typescript', env: { PATH: `${bin}${path.delimiter}${process.env.PATH}`, PYTHONPATH: '', LIVE_USE_OWN_COPY: '1' } });
+  try {
+    const { text, disposition } = await turtleOf(app);
+    assert.match(text, /a owl:Ontology/);
+    assert.match(disposition, /filename="southpark\.ttl"/);
+  } finally { await app.stop(); }
+});
+
+// Two downloads were both labelled "OWL" (SLICE-PLAN.md, step 5): the ontology's own, from the header's More on tabs 1
+// to 3, which Import OWL beside it takes back; and the town's model, on the OWL and SHACL page, which nothing imports
+// yet. A reader could not tell which file was which. Each now says what it is.
+test('the two OWL downloads say which is which: the ontology (it comes back) and the town\'s model (read only)', () => {
+  const words = (file, id) => {
+    const rb = JSON.parse(fs.readFileSync(path.join(PROJECT, file), 'utf8'));
+    const row = rb.PageTexts.data.find((r) => r.PageTextId === id);
+    assert.ok(row, `${file} has no PageTexts row ${id}`);
+    return row.Text;
+  };
+  const ontology = words('effortless-rulebook/effortless-rulebook.json', 'owl-download');
+  const town = words('talismans-southpark-sdlaf/effortless-rulebook/talismans-southpark-sdlaf-rulebook.json', 'ontology-download-owl');
+  assert.notEqual(ontology, town);
+  assert.match(ontology, /ontology/i, `the header's download names the ontology: "${ontology}"`);
+  assert.match(town, /town/i, `the OWL and SHACL page's download names the town: "${town}"`);
+  assert.match(town, /read only/i, `the town's file says it does not come back: "${town}"`);
 });

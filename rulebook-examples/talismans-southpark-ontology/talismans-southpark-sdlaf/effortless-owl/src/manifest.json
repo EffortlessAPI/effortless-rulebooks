@@ -29,7 +29,7 @@
         "ReasoningId": "https://example.org/south-park-ontology-in-sdlaf#reasoningId",
         "Name": "https://example.org/south-park-ontology-in-sdlaf#name",
         "Label": "https://example.org/south-park-ontology-in-sdlaf#label",
-        "BigSchoolMoreThan": "https://example.org/south-park-ontology-in-sdlaf#bigSchoolMoreThan",
+        "BigSchoolAtLeast": "https://example.org/south-park-ontology-in-sdlaf#bigSchoolAtLeast",
         "InverseIsOn": "https://example.org/south-park-ontology-in-sdlaf#inverseIsOn",
         "SymmetricIsOn": "https://example.org/south-park-ontology-in-sdlaf#symmetricIsOn",
         "ChainIsOn": "https://example.org/south-park-ontology-in-sdlaf#chainIsOn",
@@ -38,7 +38,6 @@
         "SubpropertyIsOn": "https://example.org/south-park-ontology-in-sdlaf#subpropertyIsOn",
         "TransitiveIsOn": "https://example.org/south-park-ontology-in-sdlaf#transitiveIsOn",
         "SubclassIsOn": "https://example.org/south-park-ontology-in-sdlaf#subclassIsOn",
-        "CountOfIndividuals": "https://example.org/south-park-ontology-in-sdlaf#countOfIndividuals",
         "CountOfPeople": "https://example.org/south-park-ontology-in-sdlaf#countOfPeople",
         "CountOfSchools": "https://example.org/south-park-ontology-in-sdlaf#countOfSchools",
         "CountOfStatedParentOf": "https://example.org/south-park-ontology-in-sdlaf#countOfStatedParentOf",
@@ -56,6 +55,7 @@
         "CountOfParentOfConclusions": "https://example.org/south-park-ontology-in-sdlaf#countOfParentOfConclusions",
         "CountOfMirroredMarriages": "https://example.org/south-park-ontology-in-sdlaf#countOfMirroredMarriages",
         "CountOfMirroredFriendships": "https://example.org/south-park-ontology-in-sdlaf#countOfMirroredFriendships",
+        "CountOfMirroredOtherFacts": "https://example.org/south-park-ontology-in-sdlaf#countOfMirroredOtherFacts",
         "CountOfGrandparentConclusions": "https://example.org/south-park-ontology-in-sdlaf#countOfGrandparentConclusions",
         "CountOfPersonConclusions": "https://example.org/south-park-ontology-in-sdlaf#countOfPersonConclusions",
         "CountOfStudentConclusions": "https://example.org/south-park-ontology-in-sdlaf#countOfStudentConclusions",
@@ -86,9 +86,6 @@
         "DisplayName": "https://example.org/south-park-ontology-in-sdlaf#displayName",
         "Page": "https://example.org/south-park-ontology-in-sdlaf#page",
         "Image": "https://example.org/south-park-ontology-in-sdlaf#image",
-        "Crop": "https://example.org/south-park-ontology-in-sdlaf#crop",
-        "Width": "https://example.org/south-park-ontology-in-sdlaf#width",
-        "Height": "https://example.org/south-park-ontology-in-sdlaf#height",
         "SortOrder": "https://example.org/south-park-ontology-in-sdlaf#sortOrder"
       }
     },
@@ -105,9 +102,6 @@
         "PortraitImage": "https://example.org/south-park-ontology-in-sdlaf#portraitImage",
         "PortraitName": "https://example.org/south-park-ontology-in-sdlaf#portraitName",
         "PortraitPage": "https://example.org/south-park-ontology-in-sdlaf#portraitPage",
-        "PortraitCrop": "https://example.org/south-park-ontology-in-sdlaf#portraitCrop",
-        "PortraitWidth": "https://example.org/south-park-ontology-in-sdlaf#portraitWidth",
-        "PortraitHeight": "https://example.org/south-park-ontology-in-sdlaf#portraitHeight",
         "SymmetricIsOn": "https://example.org/south-park-ontology-in-sdlaf#symmetricIsOn",
         "DomainRangeIsOn": "https://example.org/south-park-ontology-in-sdlaf#domainRangeIsOn",
         "SubclassIsOn": "https://example.org/south-park-ontology-in-sdlaf#subclassIsOn",
@@ -148,16 +142,15 @@
         "GrandparentCount": "https://example.org/south-park-ontology-in-sdlaf#grandparentCount",
         "DescendantCount": "https://example.org/south-park-ontology-in-sdlaf#descendantCount",
         "AncestorCount": "https://example.org/south-park-ontology-in-sdlaf#ancestorCount",
-        "RecordedDescendantCount": "https://example.org/south-park-ontology-in-sdlaf#recordedDescendantCount",
-        "RecordedAncestorCount": "https://example.org/south-park-ontology-in-sdlaf#recordedAncestorCount",
         "StatedSpouseCount": "https://example.org/south-park-ontology-in-sdlaf#statedSpouseCount",
         "MirroredSpouseCount": "https://example.org/south-park-ontology-in-sdlaf#mirroredSpouseCount",
         "SpouseCount": "https://example.org/south-park-ontology-in-sdlaf#spouseCount",
         "StatedFriendCount": "https://example.org/south-park-ontology-in-sdlaf#statedFriendCount",
         "MirroredFriendCount": "https://example.org/south-park-ontology-in-sdlaf#mirroredFriendCount",
         "FriendCount": "https://example.org/south-park-ontology-in-sdlaf#friendCount",
-        "BigSchoolMoreThan": "https://example.org/south-park-ontology-in-sdlaf#bigSchoolMoreThan",
+        "BigSchoolAtLeast": "https://example.org/south-park-ontology-in-sdlaf#bigSchoolAtLeast",
         "IsBigSchool": "https://example.org/south-park-ontology-in-sdlaf#isBigSchool",
+        "IsEmptyBuilding": "https://example.org/south-park-ontology-in-sdlaf#isEmptyBuilding",
         "BigSchoolEnrollmentCount": "https://example.org/south-park-ontology-in-sdlaf#bigSchoolEnrollmentCount",
         "AttendsBigSchool": "https://example.org/south-park-ontology-in-sdlaf#attendsBigSchool",
         "IsPersonAndSchool": "https://example.org/south-park-ontology-in-sdlaf#isPersonAndSchool"
@@ -183,14 +176,12 @@
         "ChildOfHolds": "https://example.org/south-park-ontology-in-sdlaf#childOfHolds",
         "ParentOfIsConcluded": "https://example.org/south-park-ontology-in-sdlaf#parentOfIsConcluded",
         "ChildOfIsConcluded": "https://example.org/south-park-ontology-in-sdlaf#childOfIsConcluded",
-        "ChildOfSentence": "https://example.org/south-park-ontology-in-sdlaf#childOfSentence",
         "ParentChildKey": "https://example.org/south-park-ontology-in-sdlaf#parentChildKey",
         "ChildParentKey": "https://example.org/south-park-ontology-in-sdlaf#childParentKey",
         "SpouseAsStatedCount": "https://example.org/south-park-ontology-in-sdlaf#spouseAsStatedCount",
         "SpouseAsMirroredCount": "https://example.org/south-park-ontology-in-sdlaf#spouseAsMirroredCount",
         "ParentIsSpouseOfChild": "https://example.org/south-park-ontology-in-sdlaf#parentIsSpouseOfChild",
         "IsContradiction": "https://example.org/south-park-ontology-in-sdlaf#isContradiction",
-        "LineageClosure": "https://example.org/south-park-ontology-in-sdlaf#lineageClosure",
         "IsSelfLink": "https://example.org/south-park-ontology-in-sdlaf#isSelfLink",
         "ReverseRowCount": "https://example.org/south-park-ontology-in-sdlaf#reverseRowCount",
         "IsReversed": "https://example.org/south-park-ontology-in-sdlaf#isReversed"
@@ -212,10 +203,7 @@
         "ReverseKey": "https://example.org/south-park-ontology-in-sdlaf#reverseKey",
         "ReverseStatedCount": "https://example.org/south-park-ontology-in-sdlaf#reverseStatedCount",
         "ReverseIsStated": "https://example.org/south-park-ontology-in-sdlaf#reverseIsStated",
-        "IsOnlyStatement": "https://example.org/south-park-ontology-in-sdlaf#isOnlyStatement",
-        "MirrorHolds": "https://example.org/south-park-ontology-in-sdlaf#mirrorHolds",
         "MirrorIsConcluded": "https://example.org/south-park-ontology-in-sdlaf#mirrorIsConcluded",
-        "MirrorSentence": "https://example.org/south-park-ontology-in-sdlaf#mirrorSentence",
         "IsSelfLink": "https://example.org/south-park-ontology-in-sdlaf#isSelfLink"
       }
     },
@@ -235,10 +223,7 @@
         "ReverseKey": "https://example.org/south-park-ontology-in-sdlaf#reverseKey",
         "ReverseStatedCount": "https://example.org/south-park-ontology-in-sdlaf#reverseStatedCount",
         "ReverseIsStated": "https://example.org/south-park-ontology-in-sdlaf#reverseIsStated",
-        "IsOnlyStatement": "https://example.org/south-park-ontology-in-sdlaf#isOnlyStatement",
-        "MirrorHolds": "https://example.org/south-park-ontology-in-sdlaf#mirrorHolds",
         "MirrorIsConcluded": "https://example.org/south-park-ontology-in-sdlaf#mirrorIsConcluded",
-        "MirrorSentence": "https://example.org/south-park-ontology-in-sdlaf#mirrorSentence",
         "IsSelfLink": "https://example.org/south-park-ontology-in-sdlaf#isSelfLink"
       }
     },
@@ -307,12 +292,6 @@
         "HoldsAfterRound2": "https://example.org/south-park-ontology-in-sdlaf#holdsAfterRound2",
         "CountOfPathsInRound3": "https://example.org/south-park-ontology-in-sdlaf#countOfPathsInRound3",
         "HoldsAfterRound3": "https://example.org/south-park-ontology-in-sdlaf#holdsAfterRound3",
-        "CountOfPathsInRound4": "https://example.org/south-park-ontology-in-sdlaf#countOfPathsInRound4",
-        "HoldsAfterRound4": "https://example.org/south-park-ontology-in-sdlaf#holdsAfterRound4",
-        "CountOfPathsInRound5": "https://example.org/south-park-ontology-in-sdlaf#countOfPathsInRound5",
-        "HoldsAfterRound5": "https://example.org/south-park-ontology-in-sdlaf#holdsAfterRound5",
-        "CountOfPathsInRound6": "https://example.org/south-park-ontology-in-sdlaf#countOfPathsInRound6",
-        "HoldsAfterRound6": "https://example.org/south-park-ontology-in-sdlaf#holdsAfterRound6",
         "Holds": "https://example.org/south-park-ontology-in-sdlaf#holds",
         "IsConcluded": "https://example.org/south-park-ontology-in-sdlaf#isConcluded",
         "IsConcludedFromParenthood": "https://example.org/south-park-ontology-in-sdlaf#isConcludedFromParenthood",
@@ -342,21 +321,12 @@
         "LowerHoldsAfterRound1": "https://example.org/south-park-ontology-in-sdlaf#lowerHoldsAfterRound1",
         "UpperHoldsAfterRound2": "https://example.org/south-park-ontology-in-sdlaf#upperHoldsAfterRound2",
         "LowerHoldsAfterRound2": "https://example.org/south-park-ontology-in-sdlaf#lowerHoldsAfterRound2",
-        "UpperHoldsAfterRound3": "https://example.org/south-park-ontology-in-sdlaf#upperHoldsAfterRound3",
-        "LowerHoldsAfterRound3": "https://example.org/south-park-ontology-in-sdlaf#lowerHoldsAfterRound3",
-        "UpperHoldsAfterRound4": "https://example.org/south-park-ontology-in-sdlaf#upperHoldsAfterRound4",
-        "LowerHoldsAfterRound4": "https://example.org/south-park-ontology-in-sdlaf#lowerHoldsAfterRound4",
-        "UpperHoldsAfterRound5": "https://example.org/south-park-ontology-in-sdlaf#upperHoldsAfterRound5",
-        "LowerHoldsAfterRound5": "https://example.org/south-park-ontology-in-sdlaf#lowerHoldsAfterRound5",
         "UpperHolds": "https://example.org/south-park-ontology-in-sdlaf#upperHolds",
         "LowerHolds": "https://example.org/south-park-ontology-in-sdlaf#lowerHolds",
         "WholeHolds": "https://example.org/south-park-ontology-in-sdlaf#wholeHolds",
         "FiresInRound1Unit": "https://example.org/south-park-ontology-in-sdlaf#firesInRound1Unit",
         "FiresInRound2Unit": "https://example.org/south-park-ontology-in-sdlaf#firesInRound2Unit",
         "FiresInRound3Unit": "https://example.org/south-park-ontology-in-sdlaf#firesInRound3Unit",
-        "FiresInRound4Unit": "https://example.org/south-park-ontology-in-sdlaf#firesInRound4Unit",
-        "FiresInRound5Unit": "https://example.org/south-park-ontology-in-sdlaf#firesInRound5Unit",
-        "FiresInRound6Unit": "https://example.org/south-park-ontology-in-sdlaf#firesInRound6Unit",
         "PendingUnit": "https://example.org/south-park-ontology-in-sdlaf#pendingUnit"
       }
     },
@@ -373,8 +343,7 @@
         "StatedSeq": "https://example.org/south-park-ontology-in-sdlaf#statedSeq",
         "IsOn": "https://example.org/south-park-ontology-in-sdlaf#isOn",
         "IndividualLatestSeq": "https://example.org/south-park-ontology-in-sdlaf#individualLatestSeq",
-        "IsCurrent": "https://example.org/south-park-ontology-in-sdlaf#isCurrent",
-        "KeyIsCanonical": "https://example.org/south-park-ontology-in-sdlaf#keyIsCanonical"
+        "IsCurrent": "https://example.org/south-park-ontology-in-sdlaf#isCurrent"
       }
     },
     "RoleRecords": {
@@ -390,8 +359,7 @@
         "StatedSeq": "https://example.org/south-park-ontology-in-sdlaf#statedSeq",
         "IsOn": "https://example.org/south-park-ontology-in-sdlaf#isOn",
         "IndividualLatestSeq": "https://example.org/south-park-ontology-in-sdlaf#individualLatestSeq",
-        "IsCurrent": "https://example.org/south-park-ontology-in-sdlaf#isCurrent",
-        "KeyIsCanonical": "https://example.org/south-park-ontology-in-sdlaf#keyIsCanonical"
+        "IsCurrent": "https://example.org/south-park-ontology-in-sdlaf#isCurrent"
       }
     },
     "OtherFacts": {
@@ -404,7 +372,15 @@
         "Subject": "https://example.org/south-park-ontology-in-sdlaf#subject",
         "Property": "https://example.org/south-park-ontology-in-sdlaf#property",
         "ObjectText": "https://example.org/south-park-ontology-in-sdlaf#objectText",
-        "StatedSeq": "https://example.org/south-park-ontology-in-sdlaf#statedSeq"
+        "StatedSeq": "https://example.org/south-park-ontology-in-sdlaf#statedSeq",
+        "SymmetricIsOn": "https://example.org/south-park-ontology-in-sdlaf#symmetricIsOn",
+        "PropertyIsSymmetric": "https://example.org/south-park-ontology-in-sdlaf#propertyIsSymmetric",
+        "PropertyIsIndividual": "https://example.org/south-park-ontology-in-sdlaf#propertyIsIndividual",
+        "PairKey": "https://example.org/south-park-ontology-in-sdlaf#pairKey",
+        "ReverseKey": "https://example.org/south-park-ontology-in-sdlaf#reverseKey",
+        "ReverseStatedCount": "https://example.org/south-park-ontology-in-sdlaf#reverseStatedCount",
+        "ReverseIsStated": "https://example.org/south-park-ontology-in-sdlaf#reverseIsStated",
+        "MirrorIsConcluded": "https://example.org/south-park-ontology-in-sdlaf#mirrorIsConcluded"
       }
     },
     "OtherProperties": {
@@ -420,6 +396,7 @@
         "DomainClass": "https://example.org/south-park-ontology-in-sdlaf#domainClass",
         "RangeClass": "https://example.org/south-park-ontology-in-sdlaf#rangeClass",
         "HasOneCurrentValue": "https://example.org/south-park-ontology-in-sdlaf#hasOneCurrentValue",
+        "IsSymmetric": "https://example.org/south-park-ontology-in-sdlaf#isSymmetric",
         "SortOrder": "https://example.org/south-park-ontology-in-sdlaf#sortOrder",
         "ValueIsIndividual": "https://example.org/south-park-ontology-in-sdlaf#valueIsIndividual",
         "CountOfStatedFacts": "https://example.org/south-park-ontology-in-sdlaf#countOfStatedFacts"
@@ -506,9 +483,10 @@
         "OnInverse": "https://example.org/south-park-ontology-in-sdlaf#onInverse",
         "HasValue": "https://example.org/south-park-ontology-in-sdlaf#hasValue",
         "SomeValuesFrom": "https://example.org/south-park-ontology-in-sdlaf#someValuesFrom",
-        "MoreThanFrom": "https://example.org/south-park-ontology-in-sdlaf#moreThanFrom",
+        "MinCountFrom": "https://example.org/south-park-ontology-in-sdlaf#minCountFrom",
         "OnClass": "https://example.org/south-park-ontology-in-sdlaf#onClass",
-        "DisjointClasses": "https://example.org/south-park-ontology-in-sdlaf#disjointClasses"
+        "DisjointClasses": "https://example.org/south-park-ontology-in-sdlaf#disjointClasses",
+        "Include": "https://example.org/south-park-ontology-in-sdlaf#include"
       }
     },
     "Vocabularies": {
@@ -555,9 +533,9 @@
   },
   "junctions": {},
   "conclusionsFromAbsence": {
-    "derivedFields": 230,
-    "fromAbsence": 149,
-    "neverFromAbsence": 81,
+    "derivedFields": 210,
+    "fromAbsence": 132,
+    "neverFromAbsence": 78,
     "tablesCountedWithoutBeingDeclaredComplete": [
       "Ancestries",
       "AncestryPaths",
@@ -569,8 +547,7 @@
       "Marriages",
       "OtherFacts",
       "Parenthoods",
-      "RoleRecords",
-      "vw_parenthoods_closure"
+      "RoleRecords"
     ],
     "tablesDeclaredComplete": [],
     "fields": [
@@ -618,48 +595,6 @@
       },
       {
         "table": "Ancestries",
-        "field": "CountOfPathsInRound4",
-        "restsOn": [
-          {
-            "kind": "rollup",
-            "over": "AncestryPaths",
-            "declaredComplete": false
-          }
-        ],
-        "inherits": [
-          "AncestryPaths.FiresInRound4Unit"
-        ]
-      },
-      {
-        "table": "Ancestries",
-        "field": "CountOfPathsInRound5",
-        "restsOn": [
-          {
-            "kind": "rollup",
-            "over": "AncestryPaths",
-            "declaredComplete": false
-          }
-        ],
-        "inherits": [
-          "AncestryPaths.FiresInRound5Unit"
-        ]
-      },
-      {
-        "table": "Ancestries",
-        "field": "CountOfPathsInRound6",
-        "restsOn": [
-          {
-            "kind": "rollup",
-            "over": "AncestryPaths",
-            "declaredComplete": false
-          }
-        ],
-        "inherits": [
-          "AncestryPaths.FiresInRound6Unit"
-        ]
-      },
-      {
-        "table": "Ancestries",
         "field": "CountOfPendingPaths",
         "restsOn": [
           {
@@ -697,7 +632,7 @@
         "field": "Holds",
         "restsOn": [],
         "inherits": [
-          "Ancestries.HoldsAfterRound6"
+          "Ancestries.HoldsAfterRound3"
         ]
       },
       {
@@ -725,33 +660,6 @@
         "inherits": [
           "Ancestries.CountOfPathsInRound3",
           "Ancestries.HoldsAfterRound2"
-        ]
-      },
-      {
-        "table": "Ancestries",
-        "field": "HoldsAfterRound4",
-        "restsOn": [],
-        "inherits": [
-          "Ancestries.CountOfPathsInRound4",
-          "Ancestries.HoldsAfterRound3"
-        ]
-      },
-      {
-        "table": "Ancestries",
-        "field": "HoldsAfterRound5",
-        "restsOn": [],
-        "inherits": [
-          "Ancestries.CountOfPathsInRound5",
-          "Ancestries.HoldsAfterRound4"
-        ]
-      },
-      {
-        "table": "Ancestries",
-        "field": "HoldsAfterRound6",
-        "restsOn": [],
-        "inherits": [
-          "Ancestries.CountOfPathsInRound6",
-          "Ancestries.HoldsAfterRound5"
         ]
       },
       {
@@ -825,33 +733,6 @@
       },
       {
         "table": "AncestryPaths",
-        "field": "FiresInRound4Unit",
-        "restsOn": [],
-        "inherits": [
-          "AncestryPaths.LowerHoldsAfterRound3",
-          "AncestryPaths.UpperHoldsAfterRound3"
-        ]
-      },
-      {
-        "table": "AncestryPaths",
-        "field": "FiresInRound5Unit",
-        "restsOn": [],
-        "inherits": [
-          "AncestryPaths.LowerHoldsAfterRound4",
-          "AncestryPaths.UpperHoldsAfterRound4"
-        ]
-      },
-      {
-        "table": "AncestryPaths",
-        "field": "FiresInRound6Unit",
-        "restsOn": [],
-        "inherits": [
-          "AncestryPaths.LowerHoldsAfterRound5",
-          "AncestryPaths.UpperHoldsAfterRound5"
-        ]
-      },
-      {
-        "table": "AncestryPaths",
         "field": "LowerHolds",
         "restsOn": [],
         "inherits": [
@@ -872,30 +753,6 @@
         "restsOn": [],
         "inherits": [
           "Ancestries.HoldsAfterRound2"
-        ]
-      },
-      {
-        "table": "AncestryPaths",
-        "field": "LowerHoldsAfterRound3",
-        "restsOn": [],
-        "inherits": [
-          "Ancestries.HoldsAfterRound3"
-        ]
-      },
-      {
-        "table": "AncestryPaths",
-        "field": "LowerHoldsAfterRound4",
-        "restsOn": [],
-        "inherits": [
-          "Ancestries.HoldsAfterRound4"
-        ]
-      },
-      {
-        "table": "AncestryPaths",
-        "field": "LowerHoldsAfterRound5",
-        "restsOn": [],
-        "inherits": [
-          "Ancestries.HoldsAfterRound5"
         ]
       },
       {
@@ -942,30 +799,6 @@
       },
       {
         "table": "AncestryPaths",
-        "field": "UpperHoldsAfterRound3",
-        "restsOn": [],
-        "inherits": [
-          "Ancestries.HoldsAfterRound3"
-        ]
-      },
-      {
-        "table": "AncestryPaths",
-        "field": "UpperHoldsAfterRound4",
-        "restsOn": [],
-        "inherits": [
-          "Ancestries.HoldsAfterRound4"
-        ]
-      },
-      {
-        "table": "AncestryPaths",
-        "field": "UpperHoldsAfterRound5",
-        "restsOn": [],
-        "inherits": [
-          "Ancestries.HoldsAfterRound5"
-        ]
-      },
-      {
-        "table": "AncestryPaths",
         "field": "UpperHoldsDirectly",
         "restsOn": [],
         "inherits": [
@@ -986,22 +819,6 @@
         "restsOn": [],
         "inherits": [
           "Individuals.IsBigSchool"
-        ]
-      },
-      {
-        "table": "Friendships",
-        "field": "IsOnlyStatement",
-        "restsOn": [],
-        "inherits": [
-          "Friendships.ReverseIsStated"
-        ]
-      },
-      {
-        "table": "Friendships",
-        "field": "MirrorHolds",
-        "restsOn": [],
-        "inherits": [
-          "Friendships.ReverseIsStated"
         ]
       },
       {
@@ -1275,6 +1092,15 @@
       },
       {
         "table": "Individuals",
+        "field": "IsEmptyBuilding",
+        "restsOn": [],
+        "inherits": [
+          "Individuals.IsSchool",
+          "Individuals.StudentCount"
+        ]
+      },
+      {
+        "table": "Individuals",
         "field": "IsPerson",
         "restsOn": [],
         "inherits": [
@@ -1439,30 +1265,6 @@
       },
       {
         "table": "Individuals",
-        "field": "RecordedAncestorCount",
-        "restsOn": [
-          {
-            "kind": "rollup",
-            "over": "vw_parenthoods_closure",
-            "declaredComplete": false
-          }
-        ],
-        "inherits": []
-      },
-      {
-        "table": "Individuals",
-        "field": "RecordedDescendantCount",
-        "restsOn": [
-          {
-            "kind": "rollup",
-            "over": "vw_parenthoods_closure",
-            "declaredComplete": false
-          }
-        ],
-        "inherits": []
-      },
-      {
-        "table": "Individuals",
         "field": "Role",
         "restsOn": [],
         "inherits": [
@@ -1536,22 +1338,6 @@
       },
       {
         "table": "Marriages",
-        "field": "IsOnlyStatement",
-        "restsOn": [],
-        "inherits": [
-          "Marriages.ReverseIsStated"
-        ]
-      },
-      {
-        "table": "Marriages",
-        "field": "MirrorHolds",
-        "restsOn": [],
-        "inherits": [
-          "Marriages.ReverseIsStated"
-        ]
-      },
-      {
-        "table": "Marriages",
         "field": "MirrorIsConcluded",
         "restsOn": [],
         "inherits": [
@@ -1573,6 +1359,34 @@
           {
             "kind": "rollup",
             "over": "Marriages",
+            "declaredComplete": false
+          }
+        ],
+        "inherits": []
+      },
+      {
+        "table": "OtherFacts",
+        "field": "MirrorIsConcluded",
+        "restsOn": [],
+        "inherits": [
+          "OtherFacts.ReverseIsStated"
+        ]
+      },
+      {
+        "table": "OtherFacts",
+        "field": "ReverseIsStated",
+        "restsOn": [],
+        "inherits": [
+          "OtherFacts.ReverseStatedCount"
+        ]
+      },
+      {
+        "table": "OtherFacts",
+        "field": "ReverseStatedCount",
+        "restsOn": [
+          {
+            "kind": "rollup",
+            "over": "OtherFacts",
             "declaredComplete": false
           }
         ],
@@ -1728,6 +1542,7 @@
           "Reasoning.CountOfGrandparentConclusions",
           "Reasoning.CountOfMirroredFriendships",
           "Reasoning.CountOfMirroredMarriages",
+          "Reasoning.CountOfMirroredOtherFacts",
           "Reasoning.CountOfParentOfConclusions",
           "Reasoning.CountOfPersonConclusions",
           "Reasoning.CountOfSchoolConclusions",
@@ -1792,18 +1607,6 @@
       },
       {
         "table": "Reasoning",
-        "field": "CountOfIndividuals",
-        "restsOn": [
-          {
-            "kind": "rollup",
-            "over": "Individuals",
-            "declaredComplete": false
-          }
-        ],
-        "inherits": []
-      },
-      {
-        "table": "Reasoning",
         "field": "CountOfMirroredFriendships",
         "restsOn": [
           {
@@ -1828,6 +1631,20 @@
         ],
         "inherits": [
           "Marriages.MirrorIsConcluded"
+        ]
+      },
+      {
+        "table": "Reasoning",
+        "field": "CountOfMirroredOtherFacts",
+        "restsOn": [
+          {
+            "kind": "rollup",
+            "over": "OtherFacts",
+            "declaredComplete": false
+          }
+        ],
+        "inherits": [
+          "OtherFacts.MirrorIsConcluded"
         ]
       },
       {
@@ -2150,14 +1967,5 @@
       }
     ]
   },
-  "closures": [
-    {
-      "table": "Parenthoods",
-      "field": "LineageClosure",
-      "edgeTable": "Parenthoods",
-      "fromField": "Parent",
-      "toField": "Child",
-      "property": "https://example.org/south-park-ontology-in-sdlaf#lineage"
-    }
-  ]
+  "closures": []
 }

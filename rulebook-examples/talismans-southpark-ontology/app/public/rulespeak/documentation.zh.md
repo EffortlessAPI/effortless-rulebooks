@@ -18,14 +18,15 @@ _Jessica Talisman's South Park Ontology Explainer, as a rulebook: the page's ten
 | User Source Text | 一个已定义的属性。 | _Source line shown for a fact the reader stated._ |
 | No Conclusions Text | 一个已定义的属性。 | _Message shown when the selected facts and rules add no conclusion._ |
 | Rounds | 一个已定义的属性。 | _How many times over every rule is applied (tools/set-rounds.py writes the fields of each round and this number)._ |
+| Big School At Least | 一个已定义的属性。 | _How many students a school needs to be a big school (the town reads it: a big school has at least this many). A setting of the world, never a line of code; the town model holds the same number in its Reasoning table._ |
 | Name | 与 label 相同。 | _Order 1. Display name of the graph._ |
 | Count of Stated Facts | 与graph相关的所有“statements”的“in effect unit”的总和。 | _Order 5. Facts that are switched on and in effect._ |
-| Count of Conclusions | 与graph相关的所有“statements”的“conclusion unit”的总和。 | _Order 30. Facts that hold only because an enabled rule concluded them._ |
-| Count of Violations | 与graph相关的所有“disjoint checks”的“violation unit”的总和。 | _Order 30. Disjointness checks that found both links between the same pair._ |
-| Is Consistent | 当count of violations为0时为真。 | _Order 31. True when no enabled disjointness rule is violated._ |
-| Count of Pending Conclusions | 与graph相关的所有“statements”的“pending unit”的总和。 | _Order 32. Facts the rules that are on conclude and six rounds did not reach._ |
-| Is Complete | 当count of pending conclusions为0时为真。 | _Order 33. True when nothing is left to conclude: no rule that is on has premises that hold and a conclusion that does not. The facts that hold are then exactly what the stated facts and those rules entail._ |
-| Conclusions Message | 按优先级确定:当count of conclusions为0时取 no conclusions text;其余情况取 空字符串。 | _Order 31. The empty-state message for the conclusions panel, blank when there are conclusions._ |
+| Count of Conclusions | 与graph相关的所有“statements”的“conclusion unit”的总和。 | _Order 18. Facts that hold only because an enabled rule concluded them._ |
+| Count of Violations | 与graph相关的所有“disjoint checks”的“violation unit”的总和。 | _Order 18. Disjointness checks that found both links between the same pair._ |
+| Is Consistent | 当count of violations为0时为真。 | _Order 19. True when no enabled disjointness rule is violated._ |
+| Count of Pending Conclusions | 与graph相关的所有“statements”的“pending unit”的总和。 | _Order 20. Facts the rules that are on conclude and three rounds did not reach._ |
+| Is Complete | 当count of pending conclusions为0时为真。 | _Order 21. True when nothing is left to conclude: no rule that is on has premises that hold and a conclusion that does not. The facts that hold are then exactly what the stated facts and those rules entail._ |
+| Conclusions Message | 按优先级确定:当count of conclusions为0时取 no conclusions text;其余情况取 空字符串。 | _Order 19. The empty-state message for the conclusions panel, blank when there are conclusions._ |
 | Count of Facts to Add | 与graph相关的所有“statements”的“listed off unit”的总和。 | _Order 5. Listed facts that are not in effect; the Add next fact button is enabled while this is above zero._ |
 | Has Facts to Add | 当count of facts to add大于0时为真。 | _Order 6. True while some listed fact can still be added._ |
 | Next Fact Sort Order | Graph的“statements”中是“Listed Off Unit”的“sort order”的最小值。 | _Order 5. List position of the first listed fact that is not in effect._ |
@@ -39,9 +40,9 @@ _Jessica Talisman's South Park Ontology Explainer, as a rulebook: the page's ten
 <details open>
 <summary>示例数据</summary>
 
-| Label | Literal Quote | Literal Type Marker | Built in Source Text | User Source Text | No Conclusions Text | Rounds | Name ƒ | Count of Stated Facts ƒ | Count of Conclusions ƒ | Count of Violations ƒ | Is Consistent ƒ | Count of Pending Conclusions ƒ | Is Complete ƒ | Conclusions Message ƒ | Count of Facts to Add ƒ | Has Facts to Add ƒ | Next Fact Sort Order ƒ | Max Activation Seq ƒ | Next Activation Seq ƒ | Max Listed Sort Order ƒ | Next Listed Sort Order ƒ | Max Sort Order ƒ | Next Candidate Sort Order ƒ |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| South Park | " | ^^ | Stated as a teaching example on this page. | Stated by you on this page. | These facts and selected rules add no further conclusions. Try another fact or rule. | 6 | South Park | 10 | 0 | 0 | true | 0 | true | These facts and selected rules add no further conclusions. Try another fact or rule. | 0 | false | 0 | 10 | 11 | 10 | 11 | 100318 | 100319 |
+| Label | Literal Quote | Literal Type Marker | Built in Source Text | User Source Text | No Conclusions Text | Rounds | Big School At Least | Name ƒ | Count of Stated Facts ƒ | Count of Conclusions ƒ | Count of Violations ƒ | Is Consistent ƒ | Count of Pending Conclusions ƒ | Is Complete ƒ | Conclusions Message ƒ | Count of Facts to Add ƒ | Has Facts to Add ƒ | Next Fact Sort Order ƒ | Max Activation Seq ƒ | Next Activation Seq ƒ | Max Listed Sort Order ƒ | Next Listed Sort Order ƒ | Max Sort Order ƒ | Next Candidate Sort Order ƒ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| South Park | " | ^^ | Stated as a teaching example on this page. | Stated by you on this page. | These facts and selected rules add no further conclusions. Try another fact or rule. | 3 | 3 | South Park | 10 | 7 | 0 | true | 0 | true | — | 0 | false | 0 | 10 | 11 | 10 | 11 | 100318 | 100319 |
 
 _ƒ 表示计算列。_
 
@@ -56,16 +57,15 @@ _ƒ 表示计算列。_
 | Sort Order | 一个已定义的属性。 | _Position in the rule list._ |
 | Is Addition | 当空字符串时为真。 | _TRUE for a rule this rebuild added. Her page has the five where it is FALSE, and shows no other._ |
 | Name | 与 label 相同。 | _Order 1. The rule's name._ |
-| Count of Firings | 与rule相关的所有“firings”的“fired unit”的总和。 | _Order 27. Rule applications that fired, counting every derivation._ |
 
 <details open>
 <summary>示例数据</summary>
 
-| Label | Explanation | Is Enabled | Sort Order | Is Addition | Name ƒ | Count of Firings ƒ |
-|---|---|---|---|---|---|---|
-| Inverse | A parent link also gives a child link between the same two people. | false | 1 | false | Inverse | 0 |
-| Symmetric | A friend link or a spouse link is true for both people. | false | 3 | false | Symmetric | 0 |
-| Property chain | A parent of a parent is a grandparent. | false | 2 | false | Property chain | 0 |
+| Label | Explanation | Is Enabled | Sort Order | Is Addition | Name ƒ |
+|---|---|---|---|---|---|
+| Inverse | A parent link also gives a child link between the same two people. | true | 1 | false | Inverse |
+| Symmetric | A friend link or a spouse link is true for both people. | true | 2 | false | Symmetric |
+| Property chain | A parent of a parent is a grandparent. | false | 4 | false | Property chain |
 
 _ƒ 表示计算列。_
 
@@ -85,8 +85,8 @@ _ƒ 表示计算列。_
 
 | Wording | Sort Order | Name ƒ | Rule Enabled ƒ |
 |---|---|---|---|
-| inverse rule | 1 | inverse rule | false |
-| symmetric rule | 2 | symmetric rule | false |
+| inverse rule | 1 | inverse rule | true |
+| symmetric rule | 2 | symmetric rule | true |
 | property chain rule | 3 | property chain rule | false |
 
 _ƒ 表示计算列。_
@@ -104,28 +104,25 @@ _ƒ 表示计算列。_
 | Portrait Name | 所关联的“portrait”的“display name”。 | _Order 1. The name on the portrait's Fandom page._ |
 | Portrait Page | 取自所关联的“portrait”。 | _Order 1. The Fandom page credited for the portrait._ |
 | Portrait Image | 取自所关联的“portrait”。 | _Order 1. The original Fandom image._ |
-| Portrait Crop | 取自所关联的“portrait”。 | _Order 1. The portrait's crop as an SVG viewBox._ |
-| Portrait Width | 取自所关联的“portrait”。 | _Order 1. The original image's width in pixels._ |
-| Portrait Height | 取自所关联的“portrait”。 | _Order 1. The original image's height in pixels._ |
 | Name | 与 label 相同。 | _Order 1. The thing's name._ |
 | Node Key | 与 thing ID 相同。 | _Order 1. The key the graph draws this thing under._ |
-| Count of Children | 与thing相关的所有“statements”的“parent unit”的总和。 | _Order 29. People this thing is a parent of, stated or concluded._ |
-| Count of Grandchildren | 与thing相关的所有“statements”的“grandparent unit”的总和。 | _Order 29. People this thing is a grandparent of._ |
-| Count of Descendants | 与thing相关的所有“statements”的“ancestor unit”的总和。 | _Order 29. People this thing is an ancestor of._ |
-| Count As Place | 与thing相关的所有“statements”的“place unit”的总和。 | _Order 29. Holding attends facts whose object is this thing._ |
-| Count As Subject | 与thing相关的所有“statements”的“holds unit”的总和。 | _Order 29. Holding facts about this thing._ |
-| Count As Object | 与thing相关的所有“statements”的“holds unit”的总和。 | _Order 29. Holding facts that point at this thing._ |
-| Is in Graph | 当以下至少一项成立:count as subject大于0或count as object大于0时为真。 | _Order 30. True when the graph draws this thing._ |
-| Node Kind | 按优先级确定:当kind为空时取 空字符串; 当kind为“class”时取 “class”; 当count as place大于0时取 “place”;其余情况取 “person”。 | _Order 30. How the graph draws the thing: a class, a place someone attends, or a person._ |
+| Count of Children | 与thing相关的所有“statements”的“parent unit”的总和。 | _Order 17. People this thing is a parent of, stated or concluded._ |
+| Count of Grandchildren | 与thing相关的所有“statements”的“grandparent unit”的总和。 | _Order 17. People this thing is a grandparent of._ |
+| Count of Descendants | 与thing相关的所有“statements”的“ancestor unit”的总和。 | _Order 17. People this thing is an ancestor of._ |
+| Count As Place | 与thing相关的所有“statements”的“place unit”的总和。 | _Order 17. Holding attends facts whose object is this thing._ |
+| Count As Subject | 与thing相关的所有“statements”的“holds unit”的总和。 | _Order 17. Holding facts about this thing._ |
+| Count As Object | 与thing相关的所有“statements”的“holds unit”的总和。 | _Order 17. Holding facts that point at this thing._ |
+| Is in Graph | 当以下至少一项成立:count as subject大于0或count as object大于0时为真。 | _Order 18. True when the graph draws this thing._ |
+| Node Kind | 按优先级确定:当kind为空时取 空字符串; 当kind为“class”时取 “class”; 当count as place大于0时取 “place”;其余情况取 “person”。 | _Order 18. How the graph draws the thing: a class, a place someone attends, or a person._ |
 
 <details open>
 <summary>示例数据</summary>
 
-| Label | Kind | Sort Order | Sub Class of | Portrait Name ƒ | Portrait Page ƒ | Portrait Image ƒ | Portrait Crop ƒ | Portrait Width ƒ | Portrait Height ƒ | Name ƒ | Node Key ƒ | Count of Children ƒ | Count of Grandchildren ƒ | Count of Descendants ƒ | Count As Place ƒ | Count As Subject ƒ | Count As Object ƒ | Is in Graph ƒ | Node Kind ƒ |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Marvin | individual | 1 | — | Marvin Marsh | https://southpark.fandom.com/wiki/Marvin_Marsh | https://static.wikia.nocookie.net/southpark/images/d/db/Marsh-family-grandpa-marsh-w-purple-blanket.png/revision/latest | 48 -5 280 280 | 375 | 536 | Marvin | Marvin | 1 | 0 | 0 | 0 | 1 | 0 | true | person |
-| Randy | individual | 2 | — | Randy Marsh | https://southpark.fandom.com/wiki/Randy_Marsh | https://static.wikia.nocookie.net/southparkfanon/images/d/d6/Randy_Marsh.png/revision/latest | 0 -10 428 428 | 428 | 1057 | Randy | Randy | 2 | 0 | 0 | 0 | 3 | 1 | true | person |
-| Sharon | individual | 4 | — | Sharon Marsh | https://southpark.fandom.com/wiki/Sharon_Marsh | https://static.wikia.nocookie.net/southpark/images/9/99/Sharon_Marsh.png/revision/latest | 20 -10 390 390 | 439 | 1049 | Sharon | Sharon | 0 | 0 | 0 | 0 | 0 | 1 | true | person |
+| Label | Kind | Sort Order | Sub Class of | Portrait Name ƒ | Portrait Page ƒ | Portrait Image ƒ | Name ƒ | Node Key ƒ | Count of Children ƒ | Count of Grandchildren ƒ | Count of Descendants ƒ | Count As Place ƒ | Count As Subject ƒ | Count As Object ƒ | Is in Graph ƒ | Node Kind ƒ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Marvin | individual | 1 | — | Marvin Marsh | https://southpark.fandom.com/wiki/Marvin_Marsh | https://static.wikia.nocookie.net/southpark/images/d/db/Marsh-family-grandpa-marsh-w-purple-blanket.png/revision/latest | Marvin | Marvin | 1 | 0 | 0 | 0 | 1 | 1 | true | person |
+| Randy | individual | 2 | — | Randy Marsh | https://southpark.fandom.com/wiki/Randy_Marsh | https://static.wikia.nocookie.net/southparkfanon/images/d/d6/Randy_Marsh.png/revision/latest | Randy | Randy | 2 | 0 | 0 | 0 | 4 | 4 | true | person |
+| Sharon | individual | 4 | — | Sharon Marsh | https://southpark.fandom.com/wiki/Sharon_Marsh | https://static.wikia.nocookie.net/southpark/images/9/99/Sharon_Marsh.png/revision/latest | Sharon | Sharon | 0 | 0 | 0 | 0 | 1 | 1 | true | person |
 
 _ƒ 表示计算列。_
 
@@ -137,20 +134,17 @@ _ƒ 表示计算列。_
 | Display Name | 一个已定义的属性。 | _The name on the portrait's Fandom page._ |
 | Page | 一个已定义的属性。 | _The Fandom page credited for the portrait._ |
 | Image | 一个已定义的属性。 | _The original Fandom image._ |
-| Crop | 一个已定义的属性。 | _The crop as an SVG viewBox: x y width height._ |
-| Width | 一个已定义的属性。 | _The original image's width in pixels._ |
-| Height | 一个已定义的属性。 | _The original image's height in pixels._ |
 | Sort Order | 一个已定义的属性。 | _Position in the credits._ |
 | Name | 与 display name 相同。 | _Order 1. The portrait's name._ |
 
 <details open>
 <summary>示例数据</summary>
 
-| Display Name | Page | Image | Crop | Width | Height | Sort Order | Name ƒ |
-|---|---|---|---|---|---|---|---|
-| Marvin Marsh | https://southpark.fandom.com/wiki/Marvin_Marsh | https://static.wikia.nocookie.net/southpark/images/d/db/Marsh-family-grandpa-marsh-w-purple-blanket.png/revision/latest | 48 -5 280 280 | 375 | 536 | 1 | Marvin Marsh |
-| Randy Marsh | https://southpark.fandom.com/wiki/Randy_Marsh | https://static.wikia.nocookie.net/southparkfanon/images/d/d6/Randy_Marsh.png/revision/latest | 0 -10 428 428 | 428 | 1057 | 2 | Randy Marsh |
-| Sharon Marsh | https://southpark.fandom.com/wiki/Sharon_Marsh | https://static.wikia.nocookie.net/southpark/images/9/99/Sharon_Marsh.png/revision/latest | 20 -10 390 390 | 439 | 1049 | 3 | Sharon Marsh |
+| Display Name | Page | Image | Sort Order | Name ƒ |
+|---|---|---|---|---|
+| Marvin Marsh | https://southpark.fandom.com/wiki/Marvin_Marsh | https://static.wikia.nocookie.net/southpark/images/d/db/Marsh-family-grandpa-marsh-w-purple-blanket.png/revision/latest | 1 | Marvin Marsh |
+| Randy Marsh | https://southpark.fandom.com/wiki/Randy_Marsh | https://static.wikia.nocookie.net/southparkfanon/images/d/d6/Randy_Marsh.png/revision/latest | 2 | Randy Marsh |
+| Sharon Marsh | https://southpark.fandom.com/wiki/Sharon_Marsh | https://static.wikia.nocookie.net/southpark/images/9/99/Sharon_Marsh.png/revision/latest | 3 | Sharon Marsh |
 
 _ƒ 表示计算列。_
 
@@ -274,45 +268,37 @@ _ƒ 表示计算列。_
 | Count of Firings in Round2 | 与statement相关的所有“firings”的“fired in round2 unit”的总和。 | _Order 10. Rule applications that conclude this fact by the second round: those whose premises hold after the round before. One that fires in a round fires in every later round._ |
 | Holds After Round2 | 当以下至少一项成立:标志“in effect”已设置或count of firings in round2大于0时为真。 | _Order 11. TRUE when the fact is in effect or a rule has concluded it by the end of the second round. Blank when nothing states or concludes it: not known, never FALSE (open world: removing a statement does not say that its opposite is true)._ |
 | Count of Firings in Round3 | 与statement相关的所有“firings”的“fired in round3 unit”的总和。 | _Order 14. Rule applications that conclude this fact by the third round: those whose premises hold after the round before. One that fires in a round fires in every later round._ |
-| Holds After Round3 | 当以下至少一项成立:标志“in effect”已设置或count of firings in round3大于0时为真。 | _Order 15. TRUE when the fact is in effect or a rule has concluded it by the end of the third round. Blank when nothing states or concludes it: not known, never FALSE (open world: removing a statement does not say that its opposite is true)._ |
-| Count of Firings in Round4 | 与statement相关的所有“firings”的“fired in round4 unit”的总和。 | _Order 18. Rule applications that conclude this fact by the fourth round: those whose premises hold after the round before. One that fires in a round fires in every later round._ |
-| Holds After Round4 | 当以下至少一项成立:标志“in effect”已设置或count of firings in round4大于0时为真。 | _Order 19. TRUE when the fact is in effect or a rule has concluded it by the end of the fourth round. Blank when nothing states or concludes it: not known, never FALSE (open world: removing a statement does not say that its opposite is true)._ |
-| Count of Firings in Round5 | 与statement相关的所有“firings”的“fired in round5 unit”的总和。 | _Order 22. Rule applications that conclude this fact by the fifth round: those whose premises hold after the round before. One that fires in a round fires in every later round._ |
-| Holds After Round5 | 当以下至少一项成立:标志“in effect”已设置或count of firings in round5大于0时为真。 | _Order 23. TRUE when the fact is in effect or a rule has concluded it by the end of the fifth round. Blank when nothing states or concludes it: not known, never FALSE (open world: removing a statement does not say that its opposite is true)._ |
-| Count of Firings in Round6 | 与statement相关的所有“firings”的“fired in round6 unit”的总和。 | _Order 26. Rule applications that conclude this fact by the sixth round: those whose premises hold after the round before. One that fires in a round fires in every later round._ |
-| Holds | 当以下至少一项成立:标志“in effect”已设置或count of firings in round6大于0时为真。 | _Order 27. TRUE when in effect or concluded by an enabled rule; the graph draws it. Every rule is applied to everything known, six times over, as her page's own reasoner loops (CountOfFiringsInRound1 to 6); Graphs.IsComplete says whether one more round would add anything. Blank when nothing states or concludes it: not known, never FALSE (open world: removing a statement does not say that its opposite is true)._ |
-| Is Conclusion | 当以下全部成立:标志“holds”已设置且标志“in effect”未设置时为真。 | _Order 28. TRUE when the fact holds only because a rule concluded it; drawn dashed. Blank otherwise: a stated fact is not a conclusion, and a fact nothing concludes is not known (never FALSE)._ |
-| Holds Unit | 按优先级确定:当标志“holds”已设置时取 1;其余情况取 0。 | _Order 28. 1 when the fact holds._ |
-| Conclusion Unit | 按优先级确定:当标志“conclusion”已设置时取 1;其余情况取 0。 | _Order 29. 1 when the fact is a conclusion._ |
-| Concluded Round | 按优先级确定:当标志“in effect”已设置时取 0; 当标志“holds after round1”已设置时取 1; 当标志“holds after round2”已设置时取 2; 当标志“holds after round3”已设置时取 3; 当标志“holds after round4”已设置时取 4; 当标志“holds after round5”已设置时取 5; 当标志“holds”已设置时取 6;其余情况取 0。 | _Order 28. The round in which a rule first concluded this fact; 0 for a fact that is in effect, or not known._ |
-| Ancestor Unit | 按优先级确定:当以下全部成立:标志“holds”已设置且property为“isAncestorOf”时取 1;其余情况取 0。 | _Order 28. 1 for a holding ancestor link._ |
-| Parent Unit | 按优先级确定:当以下全部成立:标志“holds”已设置且property为“isParentOf”时取 1;其余情况取 0。 | _Order 28. 1 for a holding parent link._ |
-| Grandparent Unit | 按优先级确定:当以下全部成立:标志“holds”已设置且property为“isGrandparentOf”时取 1;其余情况取 0。 | _Order 28. 1 for a holding grandparent link._ |
-| Place Unit | 按优先级确定:当以下全部成立:标志“holds”已设置且property为“attends”时取 1;其余情况取 0。 | _Order 28. 1 for a holding attends link._ |
+| Holds | 当以下至少一项成立:标志“in effect”已设置或count of firings in round3大于0时为真。 | _Order 15. TRUE when in effect or concluded by an enabled rule; the graph draws it. Every rule is applied to everything known, three times over, as her page's own reasoner loops (CountOfFiringsInRound1 to 3); Graphs.IsComplete says whether one more round would add anything. Blank when nothing states or concludes it: not known, never FALSE (open world: removing a statement does not say that its opposite is true)._ |
+| Is Conclusion | 当以下全部成立:标志“holds”已设置且标志“in effect”未设置时为真。 | _Order 16. TRUE when the fact holds only because a rule concluded it; drawn dashed. Blank otherwise: a stated fact is not a conclusion, and a fact nothing concludes is not known (never FALSE)._ |
+| Holds Unit | 按优先级确定:当标志“holds”已设置时取 1;其余情况取 0。 | _Order 16. 1 when the fact holds._ |
+| Conclusion Unit | 按优先级确定:当标志“conclusion”已设置时取 1;其余情况取 0。 | _Order 17. 1 when the fact is a conclusion._ |
+| Concluded Round | 按优先级确定:当标志“in effect”已设置时取 0; 当标志“holds after round1”已设置时取 1; 当标志“holds after round2”已设置时取 2; 当标志“holds”已设置时取 3;其余情况取 0。 | _Order 16. The round in which a rule first concluded this fact; 0 for a fact that is in effect, or not known._ |
+| Ancestor Unit | 按优先级确定:当以下全部成立:标志“holds”已设置且property为“isAncestorOf”时取 1;其余情况取 0。 | _Order 16. 1 for a holding ancestor link._ |
+| Parent Unit | 按优先级确定:当以下全部成立:标志“holds”已设置且property为“isParentOf”时取 1;其余情况取 0。 | _Order 16. 1 for a holding parent link._ |
+| Grandparent Unit | 按优先级确定:当以下全部成立:标志“holds”已设置且property为“isGrandparentOf”时取 1;其余情况取 0。 | _Order 16. 1 for a holding grandparent link._ |
+| Place Unit | 按优先级确定:当以下全部成立:标志“holds”已设置且property为“attends”时取 1;其余情况取 0。 | _Order 16. 1 for a holding attends link._ |
 | First Round One Order Key | Statement的“firings”中是“Round One Single Fired Unit”的“round one order key”的最小值。 | _Order 7. Order key of the first one-premise rule application that concludes this fact from a stated fact, in the first round._ |
-| Snap Position | 按优先级确定:当标志“in effect”已设置时取 sort order; 当first round one order key大于0时取 100000加first round one order key; 当标志“holds”已设置时取 concluded round乘1000000加sort order;其余情况取 0。 | _Order 29. Where the page's reasoner meets this fact as a premise: a stated fact at its list position; a fact a one-premise rule concluded from a stated fact after every stated fact, in the order it was concluded (her page's order); any other conclusion after those, by its round._ |
-| First Fired Order Key | Statement的“firings”中是“Fired Unit”的“order key”的最小值。 | _Order 32. Order key of the first rule application that concludes this fact, in the page reasoner's order._ |
-| Count of Chosen Firings | 与statement相关的所有“firings”的“chosen unit”的总和。 | _Order 36. Rule applications shown as this fact's conclusion card: one for a conclusion, zero otherwise._ |
+| Snap Position | 按优先级确定:当标志“in effect”已设置时取 sort order; 当first round one order key大于0时取 100000加first round one order key; 当标志“holds”已设置时取 concluded round乘1000000加sort order;其余情况取 0。 | _Order 17. Where the page's reasoner meets this fact as a premise: a stated fact at its list position; a fact a one-premise rule concluded from a stated fact after every stated fact, in the order it was concluded (her page's order); any other conclusion after those, by its round._ |
+| First Fired Order Key | Statement的“firings”中是“Fired Unit”的“order key”的最小值。 | _Order 20. Order key of the first rule application that concludes this fact, in the page reasoner's order._ |
 | Subject Node Key | 与 subject 相同。 | _Order 1. The graph node this fact starts from._ |
 | Object Node Key | 按优先级确定:当object thing为空时取 “literal|”,接着是object value,接着是“|”,接着是property datatype;其余情况取 object thing。 | _Order 2. The graph node this fact points at: the thing, or one node per value and datatype._ |
-| Subject Node Kind | 取自所关联的“subject”。 | _Order 31. How the graph draws the subject._ |
-| Object Thing Node Kind | 取自所关联的“object thing”。 | _Order 31. How the graph draws the object thing._ |
-| Object Node Kind | 按优先级确定:当object thing为空时取 “value”;其余情况取 object thing node kind。 | _Order 32. How the graph draws the object: a value, a class, a place or a person._ |
+| Object Thing Node Kind | 取自所关联的“object thing”。 | _Order 19. How the graph draws the object thing._ |
+| Object Node Kind | 按优先级确定:当object thing为空时取 “value”;其余情况取 object thing node kind。 | _Order 20. How the graph draws the object: a value, a class, a place or a person._ |
 | Object Value Node Label | 取自所关联的“property”。 | _Order 1. The small label under a value node._ |
-| Count of Violations As First | 与statement相关的所有“disjoint checks”的“violation unit”的总和。 | _Order 30. Violated disjointness checks naming this fact first._ |
-| Count of Violations As Second | 与statement相关的所有“disjoint checks”的“violation unit”的总和。 | _Order 30. Violated disjointness checks naming this fact second._ |
-| Is in Contradiction | 当以下至少一项成立:count of violations as first大于0或count of violations as second大于0时为真。 | _Order 31. Part of a contradiction the disjoint rule found; drawn in the alarm colour._ |
-| Count of Pending Firings | 与statement相关的所有“firings”的“pending unit”的总和。 | _Order 30. Rule applications whose premises hold while this fact does not: what a further round would conclude._ |
-| Pending Unit | 按优先级确定:当count of pending firings大于0时取 1;其余情况取 0。 | _Order 31. 1 when the rules that are on conclude this fact, and six rounds did not reach it._ |
+| Count of Violations As First | 与statement相关的所有“disjoint checks”的“violation unit”的总和。 | _Order 18. Violated disjointness checks naming this fact first._ |
+| Count of Violations As Second | 与statement相关的所有“disjoint checks”的“violation unit”的总和。 | _Order 18. Violated disjointness checks naming this fact second._ |
+| Is in Contradiction | 当以下至少一项成立:count of violations as first大于0或count of violations as second大于0时为真。 | _Order 19. Part of a contradiction the disjoint rule found; drawn in the alarm colour._ |
+| Count of Pending Firings | 与statement相关的所有“firings”的“pending unit”的总和。 | _Order 18. Rule applications whose premises hold while this fact does not: what a further round would conclude._ |
+| Pending Unit | 按优先级确定:当count of pending firings大于0时取 1;其余情况取 0。 | _Order 19. 1 when the rules that are on conclude this fact, and three rounds did not reach it._ |
 
 <details open>
 <summary>示例数据</summary>
 
-| Object Value | Is Listed | Is Built in | Is Detail | Is Stated | Activation Seq | Sort Order | Subject Label ƒ | Property Label ƒ | Object Label ƒ | Property Datatype ƒ | Property Has One Current Value ƒ | Property Domain Class ƒ | Property Range Class ƒ | Literal Quote ƒ | Literal Type Marker ƒ | Built in Source Text ƒ | User Source Text ƒ | Next Fact Sort Order ƒ | Is Literal ƒ | Object Text ƒ | Name ƒ | Words ƒ | Source ƒ | Subject Property Key ƒ | Latest Sibling Activation Seq ƒ | Is in Effect When Stated ƒ | Is in Effect ƒ | Listed Unit ƒ | In Effect Unit ƒ | Listed Off Unit ƒ | Is Next to Add ƒ | Count of Firings in Round1 ƒ | Holds After Round1 ƒ | Count of Firings in Round2 ƒ | Holds After Round2 ƒ | Count of Firings in Round3 ƒ | Holds After Round3 ƒ | Count of Firings in Round4 ƒ | Holds After Round4 ƒ | Count of Firings in Round5 ƒ | Holds After Round5 ƒ | Count of Firings in Round6 ƒ | Holds ƒ | Is Conclusion ƒ | Holds Unit ƒ | Conclusion Unit ƒ | Concluded Round ƒ | Ancestor Unit ƒ | Parent Unit ƒ | Grandparent Unit ƒ | Place Unit ƒ | First Round One Order Key ƒ | Snap Position ƒ | First Fired Order Key ƒ | Count of Chosen Firings ƒ | Subject Node Key ƒ | Object Node Key ƒ | Subject Node Kind ƒ | Object Thing Node Kind ƒ | Object Node Kind ƒ | Object Value Node Label ƒ | Count of Violations As First ƒ | Count of Violations As Second ƒ | Is in Contradiction ƒ | Count of Pending Firings ƒ | Pending Unit ƒ |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| — | true | true | false | true | 1 | 1 | Marvin | is parent of | Randy | — | false | — | — | " | ^^ | Stated as a teaching example on this page. | Stated by you on this page. | 0 | false | Randy | Marvin is parent of Randy | Marvin is parent of Randy | Stated as a teaching example on this page. | Marvin\|isParentOf | 1 | true | true | 1 | 1 | 0 | false | 0 | true | 0 | true | 0 | true | 0 | true | 0 | true | 0 | true | — | 1 | 0 | 0 | 0 | 1 | 0 | 0 | 0.0 | 1.0 | 0.0 | 0 | Marvin | Randy | person | person | person | — | 0 | 0 | false | 0 | 0 |
-| — | false | false | false | false | 0 | 100001 | Marvin | is parent of | Sharon | — | false | — | — | " | ^^ | Stated as a teaching example on this page. | Stated by you on this page. | 0 | false | Sharon | Marvin is parent of Sharon | Marvin is parent of Sharon | Stated by you on this page. | Marvin\|isParentOf | 1 | false | false | 0 | 0 | 0 | false | 0 | — | 0 | — | 0 | — | 0 | — | 0 | — | 0 | — | — | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0.0 | 0.0 | 0.0 | 0 | Marvin | Sharon | person | person | person | — | 0 | 0 | false | 0 | 0 |
-| — | false | false | false | false | 0 | 100002 | Marvin | is parent of | Stan | — | false | — | — | " | ^^ | Stated as a teaching example on this page. | Stated by you on this page. | 0 | false | Stan | Marvin is parent of Stan | Marvin is parent of Stan | Stated by you on this page. | Marvin\|isParentOf | 1 | false | false | 0 | 0 | 0 | false | 0 | — | 0 | — | 0 | — | 0 | — | 0 | — | 0 | — | — | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0.0 | 0.0 | 0.0 | 0 | Marvin | Stan | person | person | person | — | 0 | 0 | false | 0 | 0 |
+| Object Value | Is Listed | Is Built in | Is Detail | Is Stated | Activation Seq | Sort Order | Subject Label ƒ | Property Label ƒ | Object Label ƒ | Property Datatype ƒ | Property Has One Current Value ƒ | Property Domain Class ƒ | Property Range Class ƒ | Literal Quote ƒ | Literal Type Marker ƒ | Built in Source Text ƒ | User Source Text ƒ | Next Fact Sort Order ƒ | Is Literal ƒ | Object Text ƒ | Name ƒ | Words ƒ | Source ƒ | Subject Property Key ƒ | Latest Sibling Activation Seq ƒ | Is in Effect When Stated ƒ | Is in Effect ƒ | Listed Unit ƒ | In Effect Unit ƒ | Listed Off Unit ƒ | Is Next to Add ƒ | Count of Firings in Round1 ƒ | Holds After Round1 ƒ | Count of Firings in Round2 ƒ | Holds After Round2 ƒ | Count of Firings in Round3 ƒ | Holds ƒ | Is Conclusion ƒ | Holds Unit ƒ | Conclusion Unit ƒ | Concluded Round ƒ | Ancestor Unit ƒ | Parent Unit ƒ | Grandparent Unit ƒ | Place Unit ƒ | First Round One Order Key ƒ | Snap Position ƒ | First Fired Order Key ƒ | Subject Node Key ƒ | Object Node Key ƒ | Object Thing Node Kind ƒ | Object Node Kind ƒ | Object Value Node Label ƒ | Count of Violations As First ƒ | Count of Violations As Second ƒ | Is in Contradiction ƒ | Count of Pending Firings ƒ | Pending Unit ƒ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| — | true | true | false | true | 1 | 1 | Marvin | is parent of | Randy | — | false | — | — | " | ^^ | Stated as a teaching example on this page. | Stated by you on this page. | 0 | false | Randy | Marvin is parent of Randy | Marvin is parent of Randy | Stated as a teaching example on this page. | Marvin\|isParentOf | 1 | true | true | 1 | 1 | 0 | false | 0 | true | 1 | true | 1 | true | — | 1 | 0 | 0 | 0 | 1 | 0 | 0 | 0.0 | 1.0 | 2010001110000000.0 | Marvin | Randy | person | person | — | 0 | 0 | false | 0 | 0 |
+| — | false | false | false | false | 0 | 100001 | Marvin | is parent of | Sharon | — | false | — | — | " | ^^ | Stated as a teaching example on this page. | Stated by you on this page. | 0 | false | Sharon | Marvin is parent of Sharon | Marvin is parent of Sharon | Stated by you on this page. | Marvin\|isParentOf | 1 | false | false | 0 | 0 | 0 | false | 0 | — | 0 | — | 0 | — | — | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0.0 | 0.0 | 0.0 | Marvin | Sharon | person | person | — | 0 | 0 | false | 0 | 0 |
+| — | false | false | false | false | 0 | 100002 | Marvin | is parent of | Stan | — | false | — | — | " | ^^ | Stated as a teaching example on this page. | Stated by you on this page. | 0 | false | Stan | Marvin is parent of Stan | Marvin is parent of Stan | Stated by you on this page. | Marvin\|isParentOf | 1 | false | false | 0 | 0 | 0 | false | 0 | — | 0 | — | 0 | — | — | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0.0 | 0.0 | 0.0 | Marvin | Stan | person | person | — | 0 | 0 | false | 0 | 0 |
 
 _ƒ 表示计算列。_
 
@@ -329,14 +315,13 @@ _ƒ 表示计算列。_
 | Rule Enabled | 当所关联的“rule”是“Enabled”时为真。 | _Order 1. Whether the rule is switched on._ |
 | Kind Wording | 取自所关联的“kind”。 | _Order 1. How the card names the rule._ |
 | Kind Sort Order | 取自所关联的“kind”。 | _Order 1. The kind's place in the reasoner's order._ |
-| Target Name | 取自所关联的“target”。 | _Order 4. The concluded fact in words._ |
 | Target Subject Label | 取自所关联的“target”。 | _Order 2. The concluded fact's subject._ |
 | Target Property Label | 取自所关联的“target”。 | _Order 2. The concluded fact's property._ |
 | Target Object Text | 取自所关联的“target”。 | _Order 3. The concluded fact's object._ |
-| Target is Conclusion | 当所关联的“target”是“Conclusion”时为真。 | _Order 29. Whether the concluded fact is new._ |
+| Target is Conclusion | 当所关联的“target”是“Conclusion”时为真。 | _Order 17. Whether the concluded fact is new._ |
 | Target Subject Node Key | 取自所关联的“target”。 | _Order 2. The concluded fact's subject node._ |
 | Target Object Node Key | 取自所关联的“target”。 | _Order 3. The concluded fact's object node._ |
-| Target First Fired Order Key | 取自所关联的“target”。 | _Order 33. The order key of the concluded fact's first application._ |
+| Target First Fired Order Key | 取自所关联的“target”。 | _Order 21. The order key of the concluded fact's first application._ |
 | First Words | 取自所关联的“first”。 | _Order 3. The premise as the card quotes it._ |
 | Second Words | 取自所关联的“second”。 | _Order 3. The second premise as the card quotes it._ |
 | First is in Effect | 当所关联的“first”是“In Effect”时为真。 | _Order 4. Whether the premise is in effect._ |
@@ -349,43 +334,33 @@ _ƒ 表示计算列。_
 | Second Holds After Round1 | 当所关联的“second”是“Holds After Round1”时为真。 | _Order 8. Whether the second premise holds after the first round._ |
 | First Holds After Round2 | 当所关联的“first”是“Holds After Round2”时为真。 | _Order 12. Whether the premise holds after the second round._ |
 | Second Holds After Round2 | 当所关联的“second”是“Holds After Round2”时为真。 | _Order 12. Whether the second premise holds after the second round._ |
-| First Holds After Round3 | 当所关联的“first”是“Holds After Round3”时为真。 | _Order 16. Whether the premise holds after the third round._ |
-| Second Holds After Round3 | 当所关联的“second”是“Holds After Round3”时为真。 | _Order 16. Whether the second premise holds after the third round._ |
-| First Holds After Round4 | 当所关联的“first”是“Holds After Round4”时为真。 | _Order 20. Whether the premise holds after the fourth round._ |
-| Second Holds After Round4 | 当所关联的“second”是“Holds After Round4”时为真。 | _Order 20. Whether the second premise holds after the fourth round._ |
-| First Holds After Round5 | 当所关联的“first”是“Holds After Round5”时为真。 | _Order 24. Whether the premise holds after the fifth round._ |
-| Second Holds After Round5 | 当所关联的“second”是“Holds After Round5”时为真。 | _Order 24. Whether the second premise holds after the fifth round._ |
-| First Holds | 当所关联的“first”是“Holds”时为真。 | _Order 28. Whether the premise holds._ |
-| Second Holds | 当所关联的“second”是“Holds”时为真。 | _Order 28. Whether the second premise holds._ |
-| Target Holds | 当所关联的“target”是“Holds”时为真。 | _Order 28. Whether the concluded fact holds._ |
+| First Holds | 当所关联的“first”是“Holds”时为真。 | _Order 16. Whether the premise holds._ |
+| Second Holds | 当所关联的“second”是“Holds”时为真。 | _Order 16. Whether the second premise holds._ |
+| Target Holds | 当所关联的“target”是“Holds”时为真。 | _Order 16. Whether the concluded fact holds._ |
 | Target Property | 取自所关联的“target”。 | _Order 1. The concluded fact's property key, as the card's axiom names it._ |
-| First Snap Position | 取自所关联的“first”。 | _Order 30. Where the reasoner meets the premise._ |
-| Second Snap Position | 取自所关联的“second”。 | _Order 30. Where the reasoner meets the second premise._ |
+| First Snap Position | 取自所关联的“first”。 | _Order 18. Where the reasoner meets the premise._ |
+| Second Snap Position | 取自所关联的“second”。 | _Order 18. Where the reasoner meets the second premise._ |
 | Fired in Round1 Unit | 按优先级确定:当以下全部成立:标志“rule enabled”已设置、标志“first is in effect”已设置,且以下至少一项成立:second为空或标志“second is in effect”已设置时取 1;其余情况取 0。 | _Order 5. 1 when the rule is on and this application's premises are among facts that are in effect: it fires in the first round._ |
 | Fired in Round2 Unit | 按优先级确定:当以下全部成立:标志“rule enabled”已设置、标志“first holds after round1”已设置,且以下至少一项成立:second为空或标志“second holds after round1”已设置时取 1;其余情况取 0。 | _Order 9. 1 when the rule is on and this application's premises are among what holds after the first round: it fires in the second round._ |
 | Fired in Round3 Unit | 按优先级确定:当以下全部成立:标志“rule enabled”已设置、标志“first holds after round2”已设置,且以下至少一项成立:second为空或标志“second holds after round2”已设置时取 1;其余情况取 0。 | _Order 13. 1 when the rule is on and this application's premises are among what holds after the second round: it fires in the third round._ |
-| Fired in Round4 Unit | 按优先级确定:当以下全部成立:标志“rule enabled”已设置、标志“first holds after round3”已设置,且以下至少一项成立:second为空或标志“second holds after round3”已设置时取 1;其余情况取 0。 | _Order 17. 1 when the rule is on and this application's premises are among what holds after the third round: it fires in the fourth round._ |
-| Fired in Round5 Unit | 按优先级确定:当以下全部成立:标志“rule enabled”已设置、标志“first holds after round4”已设置,且以下至少一项成立:second为空或标志“second holds after round4”已设置时取 1;其余情况取 0。 | _Order 21. 1 when the rule is on and this application's premises are among what holds after the fourth round: it fires in the fifth round._ |
-| Fired in Round6 Unit | 按优先级确定:当以下全部成立:标志“rule enabled”已设置、标志“first holds after round5”已设置,且以下至少一项成立:second为空或标志“second holds after round5”已设置时取 1;其余情况取 0。 | _Order 25. 1 when the rule is on and this application's premises are among what holds after the fifth round: it fires in the sixth round._ |
 | Round One Single Fired Unit | 按优先级确定:当以下全部成立:fired in round1 unit为1且second为空时取 1;其余情况取 0。 | _Order 6. 1 when this is a one-premise application that fires from a stated fact, in the first round._ |
 | Round One Order Key | 按 first sort order乘10加kind sort order 计算。 | _Order 2. For a one-premise application: its place in the reasoner's first round._ |
-| Pending Unit | 按优先级确定:当以下全部成立:标志“rule enabled”已设置、标志“first holds”已设置、以下至少一项成立:second为空或标志“second holds”已设置,且标志“target holds”未设置时取 1;其余情况取 0。 | _Order 29. 1 when the rule is on and the premises hold, and the conclusion does not: six rounds were not enough to reach it._ |
-| Fired Unit | 与 fired in round6 unit 相同。 | _Order 26. 1 when this application fires in one of the six rounds._ |
-| Round | 按优先级确定:当fired in round1 unit为1时取 1; 当fired in round2 unit为1时取 2; 当fired in round3 unit为1时取 3; 当fired in round4 unit为1时取 4; 当fired in round5 unit为1时取 5; 当fired in round6 unit为1时取 6;其余情况取 0。 | _Order 26. The round in which this application first fires: 1 when every premise is a stated fact, 2 when a premise was concluded in the first round, and so on; 0 when it does not fire._ |
-| Order Key | 按 round乘1000000000000000加first snap position乘100000000加kind sort order乘10000000加当second为空时为 0,其余情况为 second snap position 计算。 | _Order 31. The page reasoner's order: by round, then premise, then rule kind, then second premise._ |
-| Is Chosen | 当以下全部成立:fired unit为1、标志“target is conclusion”已设置,且order key为target first fired order key时为真。 | _Order 34. The application the conclusions panel shows for its fact: the first one in the reasoner's order._ |
-| Chosen Unit | 按优先级确定:当标志“chosen”已设置时取 1;其余情况取 0。 | _Order 35. 1 when this application is shown._ |
-| Card Text | 按优先级确定:当标志“chosen”已设置时取 “Worked out by the ”,接着是kind wording,接着是“ from “”,接着是first words,接着是“””,接着是当以下至少一项成立:kind为“chain”或kind为“transitive”时为 “ and “”,接着是second words,接着是“””,其余情况为 当kind为“domain”时为 “ and “”,接着是first property,接着是“ has domain ”,接着是first property domain class,接着是“””,其余情况为 当kind为“range”时为 “ and “”,接着是first property,接着是“ has range ”,接着是first property range class,接着是“””,其余情况为 “ and “”,接着是first property,接着是“ is a subproperty of ”,接着是target property,接着是“””,接着是一个句点;其余情况取 空字符串。 ⚠︎ 机械 <!-- rulespeak:reword --> | _Order 35. The conclusion card's provenance line, in the page's wording._ |
+| Pending Unit | 按优先级确定:当以下全部成立:标志“rule enabled”已设置、标志“first holds”已设置、以下至少一项成立:second为空或标志“second holds”已设置,且标志“target holds”未设置时取 1;其余情况取 0。 | _Order 17. 1 when the rule is on and the premises hold, and the conclusion does not: three rounds were not enough to reach it._ |
+| Fired Unit | 与 fired in round3 unit 相同。 | _Order 14. 1 when this application fires in one of the three rounds._ |
+| Round | 按优先级确定:当fired in round1 unit为1时取 1; 当fired in round2 unit为1时取 2; 当fired in round3 unit为1时取 3;其余情况取 0。 | _Order 14. The round in which this application first fires: 1 when every premise is a stated fact, 2 when a premise was concluded in the first round, and so on; 0 when it does not fire._ |
+| Order Key | 按 round乘1000000000000000加first snap position乘100000000加kind sort order乘10000000加当second为空时为 0,其余情况为 second snap position 计算。 | _Order 19. The page reasoner's order: by round, then premise, then rule kind, then second premise._ |
+| Is Chosen | 当以下全部成立:fired unit为1、标志“target is conclusion”已设置,且order key为target first fired order key时为真。 | _Order 22. The application the conclusions panel shows for its fact: the first one in the reasoner's order._ |
+| Card Text | 按优先级确定:当标志“chosen”已设置时取 “Worked out by the ”,接着是kind wording,接着是“ from “”,接着是first words,接着是“””,接着是当以下至少一项成立:kind为“chain”或kind为“transitive”时为 “ and “”,接着是second words,接着是“””,其余情况为 当kind为“domain”时为 “ and “”,接着是first property,接着是“ has domain ”,接着是first property domain class,接着是“””,其余情况为 当kind为“range”时为 “ and “”,接着是first property,接着是“ has range ”,接着是first property range class,接着是“””,其余情况为 “ and “”,接着是first property,接着是“ is a subproperty of ”,接着是target property,接着是“””,接着是一个句点;其余情况取 空字符串。 ⚠︎ 机械 <!-- rulespeak:reword --> | _Order 23. The conclusion card's provenance line, in the page's wording._ |
 | Name | 与 firing ID 相同。 | _Order 1. The application's key._ |
 
 <details open>
 <summary>示例数据</summary>
 
-| Rule Enabled ƒ | Kind Wording ƒ | Kind Sort Order ƒ | Target Name ƒ | Target Subject Label ƒ | Target Property Label ƒ | Target Object Text ƒ | Target is Conclusion ƒ | Target Subject Node Key ƒ | Target Object Node Key ƒ | Target First Fired Order Key ƒ | First Words ƒ | Second Words ƒ | First is in Effect ƒ | First Property ƒ | First Property Domain Class ƒ | First Property Range Class ƒ | First Sort Order ƒ | Second is in Effect ƒ | First Holds After Round1 ƒ | Second Holds After Round1 ƒ | First Holds After Round2 ƒ | Second Holds After Round2 ƒ | First Holds After Round3 ƒ | Second Holds After Round3 ƒ | First Holds After Round4 ƒ | Second Holds After Round4 ƒ | First Holds After Round5 ƒ | Second Holds After Round5 ƒ | First Holds ƒ | Second Holds ƒ | Target Holds ƒ | Target Property ƒ | First Snap Position ƒ | Second Snap Position ƒ | Fired in Round1 Unit ƒ | Fired in Round2 Unit ƒ | Fired in Round3 Unit ƒ | Fired in Round4 Unit ƒ | Fired in Round5 Unit ƒ | Fired in Round6 Unit ƒ | Round One Single Fired Unit ƒ | Round One Order Key ƒ | Pending Unit ƒ | Fired Unit ƒ | Round ƒ | Order Key ƒ | Is Chosen ƒ | Chosen Unit ƒ | Card Text ƒ | Name ƒ |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| false | inverse rule | 1 | Randy is child of Marvin | Randy | is child of | Marvin | — | Randy | Marvin | 0.0 | Marvin is parent of Randy | — | true | isParentOf | — | — | 1 | — | true | — | true | — | true | — | true | — | true | — | true | — | — | isChildOf | 1.0 | — | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 11.0 | 0 | 0 | 0 | 110000000.0 | false | 0 | — | inverse:Marvin\|isParentOf\|Randy>Randy\|isChildOf\|Marvin |
-| false | inverse rule | 1 | Sharon is child of Marvin | Sharon | is child of | Marvin | — | Sharon | Marvin | 0.0 | Marvin is parent of Sharon | — | false | isParentOf | — | — | 100001 | — | — | — | — | — | — | — | — | — | — | — | — | — | — | isChildOf | 0.0 | — | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1000011.0 | 0 | 0 | 0 | 10000000.0 | false | 0 | — | inverse:Marvin\|isParentOf\|Sharon>Sharon\|isChildOf\|Marvin |
-| false | inverse rule | 1 | Stan is child of Marvin | Stan | is child of | Marvin | — | Stan | Marvin | 0.0 | Marvin is parent of Stan | — | false | isParentOf | — | — | 100002 | — | — | — | — | — | — | — | — | — | — | — | — | — | — | isChildOf | 0.0 | — | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1000021.0 | 0 | 0 | 0 | 10000000.0 | false | 0 | — | inverse:Marvin\|isParentOf\|Stan>Stan\|isChildOf\|Marvin |
+| Rule Enabled ƒ | Kind Wording ƒ | Kind Sort Order ƒ | Target Subject Label ƒ | Target Property Label ƒ | Target Object Text ƒ | Target is Conclusion ƒ | Target Subject Node Key ƒ | Target Object Node Key ƒ | Target First Fired Order Key ƒ | First Words ƒ | Second Words ƒ | First is in Effect ƒ | First Property ƒ | First Property Domain Class ƒ | First Property Range Class ƒ | First Sort Order ƒ | Second is in Effect ƒ | First Holds After Round1 ƒ | Second Holds After Round1 ƒ | First Holds After Round2 ƒ | Second Holds After Round2 ƒ | First Holds ƒ | Second Holds ƒ | Target Holds ƒ | Target Property ƒ | First Snap Position ƒ | Second Snap Position ƒ | Fired in Round1 Unit ƒ | Fired in Round2 Unit ƒ | Fired in Round3 Unit ƒ | Round One Single Fired Unit ƒ | Round One Order Key ƒ | Pending Unit ƒ | Fired Unit ƒ | Round ƒ | Order Key ƒ | Is Chosen ƒ | Card Text ƒ | Name ƒ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| true | inverse rule | 1 | Randy | is child of | Marvin | true | Randy | Marvin | 1000000110000000.0 | Marvin is parent of Randy | — | true | isParentOf | — | — | 1 | — | true | — | true | — | true | — | true | isChildOf | 1.0 | — | 1 | 1 | 1 | 1 | 11.0 | 0 | 1 | 1 | 1000000110000000.0 | true | Worked out by the inverse rule from “Marvin is parent of Randy”. | inverse:Marvin\|isParentOf\|Randy>Randy\|isChildOf\|Marvin |
+| true | inverse rule | 1 | Sharon | is child of | Marvin | — | Sharon | Marvin | 0.0 | Marvin is parent of Sharon | — | false | isParentOf | — | — | 100001 | — | — | — | — | — | — | — | — | isChildOf | 0.0 | — | 0 | 0 | 0 | 0 | 1000011.0 | 0 | 0 | 0 | 10000000.0 | false | — | inverse:Marvin\|isParentOf\|Sharon>Sharon\|isChildOf\|Marvin |
+| true | inverse rule | 1 | Stan | is child of | Marvin | — | Stan | Marvin | 0.0 | Marvin is parent of Stan | — | false | isParentOf | — | — | 100002 | — | — | — | — | — | — | — | — | isChildOf | 0.0 | — | 0 | 0 | 0 | 0 | 1000021.0 | 0 | 0 | 0 | 10000000.0 | false | — | inverse:Marvin\|isParentOf\|Stan>Stan\|isChildOf\|Marvin |
 
 _ƒ 表示计算列。_
 
@@ -399,12 +374,12 @@ _ƒ 表示计算列。_
 | First | 一个已定义的属性。 | _The first link._ |
 | Second | 一个已定义的属性。 | _The disjoint link between the same pair, in the same direction._ |
 | Rule Enabled | 当所关联的“rule”是“Enabled”时为真。 | _Order 1. Whether the disjointness rule is on._ |
-| First Holds | 当所关联的“first”是“Holds”时为真。 | _Order 28. Whether the first link holds._ |
-| Second Holds | 当所关联的“second”是“Holds”时为真。 | _Order 28. Whether the second link holds._ |
+| First Holds | 当所关联的“first”是“Holds”时为真。 | _Order 16. Whether the first link holds._ |
+| Second Holds | 当所关联的“second”是“Holds”时为真。 | _Order 16. Whether the second link holds._ |
 | Subject Label | 取自所关联的“first”。 | _Order 2. The person recorded with both links._ |
 | Object Label | 取自所关联的“first”。 | _Order 2. The other person._ |
-| Violation Unit | 按优先级确定:当以下全部成立:标志“rule enabled”已设置、标志“first holds”已设置,且标志“second holds”已设置时取 1;其余情况取 0。 | _Order 29. 1 when both links hold._ |
-| Alarm Text | 按优先级确定:当violation unit为1时取 “Contradiction found. ”,接着是subject label,接着是“ is recorded as both parent and spouse of ”,接着是object label,接着是“. Check those facts and the selected disjoint rule.”;其余情况取 空字符串。 | _Order 30. The page's contradiction alert, blank when there is none._ |
+| Violation Unit | 按优先级确定:当以下全部成立:标志“rule enabled”已设置、标志“first holds”已设置,且标志“second holds”已设置时取 1;其余情况取 0。 | _Order 17. 1 when both links hold._ |
+| Alarm Text | 按优先级确定:当violation unit为1时取 “Contradiction found. ”,接着是subject label,接着是“ is recorded as both parent and spouse of ”,接着是object label,接着是“. Check those facts and the selected disjoint rule.”;其余情况取 空字符串。 | _Order 18. The page's contradiction alert, blank when there is none._ |
 | Name | 与 disjoint check ID 相同。 | _Order 1. The check's key._ |
 
 <details open>
@@ -428,16 +403,15 @@ _ƒ 表示计算列。_
 | Homepage | 一个已定义的属性。 | _Where the vocabulary is described._ |
 | Sort Order | 一个已定义的属性。 | _Position in the list._ |
 | Name | 与 label 相同。 | _Order 1. The vocabulary's name._ |
-| Count of Links | 与vocabulary相关的“vocabulary links”的数量。 | _Order 1. Terms of this ontology written in or linked to this vocabulary._ |
 
 <details open>
 <summary>示例数据</summary>
 
-| Label | Namespace | Homepage | Sort Order | Name ƒ | Count of Links ƒ |
-|---|---|---|---|---|---|
-| Jessica Talisman's explainer model | https://southpark-ontology-explainer.jessica-tali-7056.chatgpt.site/model# | https://southpark-ontology-explainer.jessica-tali-7056.chatgpt.site/ | 1 | Jessica Talisman's explainer model | 7 |
-| Schema.org | https://schema.org/ | https://schema.org/ | 2 | Schema.org | 5 |
-| FOAF (Friend of a Friend) | http://xmlns.com/foaf/0.1/ | http://xmlns.com/foaf/spec/ | 3 | FOAF (Friend of a Friend) | 3 |
+| Label | Namespace | Homepage | Sort Order | Name ƒ |
+|---|---|---|---|---|
+| Jessica Talisman's explainer model | https://southpark-ontology-explainer.jessica-tali-7056.chatgpt.site/model# | https://southpark-ontology-explainer.jessica-tali-7056.chatgpt.site/ | 1 | Jessica Talisman's explainer model |
+| Schema.org | https://schema.org/ | https://schema.org/ | 2 | Schema.org |
+| FOAF (Friend of a Friend) | http://xmlns.com/foaf/0.1/ | http://xmlns.com/foaf/spec/ | 3 | FOAF (Friend of a Friend) |
 
 _ƒ 表示计算列。_
 
@@ -455,7 +429,6 @@ _ƒ 表示计算列。_
 | Namespace | 取自所关联的“vocabulary”。 | _Order 1. The vocabulary's namespace._ |
 | Thing Label | 取自所关联的“thing”。 | _Order 1. The thing's name._ |
 | Property Label | 取自所关联的“property”。 | _Order 1. The property's wording._ |
-| Iri | 按 namespace,接着是local name 计算。 | _Order 2. The outside term's IRI._ |
 | Curie | 按 vocabulary,接着是“:”,接着是local name 计算。 | _Order 1. The outside term as prefix:name._ |
 | Term Label | 按优先级确定:当thing为空时取 property label;其余情况取 thing label。 | _Order 2. The name of the thing or property the link is about._ |
 | Name | 按 term label,接着是一个空格,接着是relation,接着是一个空格,接着是curie 计算。 | _Order 3. The link in words._ |
@@ -463,11 +436,11 @@ _ƒ 表示计算列。_
 <details open>
 <summary>示例数据</summary>
 
-| Relation | Local Name | Sort Order | Namespace ƒ | Thing Label ƒ | Property Label ƒ | Iri ƒ | Curie ƒ | Term Label ƒ | Name ƒ |
-|---|---|---|---|---|---|---|---|---|---|
-| is | Person | 1 | https://southpark-ontology-explainer.jessica-tali-7056.chatgpt.site/model# | Person | — | https://southpark-ontology-explainer.jessica-tali-7056.chatgpt.site/model#Person | explainer:Person | Person | Person is explainer:Person |
-| is | School | 2 | https://southpark-ontology-explainer.jessica-tali-7056.chatgpt.site/model# | School | — | https://southpark-ontology-explainer.jessica-tali-7056.chatgpt.site/model#School | explainer:School | School | School is explainer:School |
-| is | Stan | 3 | https://southpark-ontology-explainer.jessica-tali-7056.chatgpt.site/model# | Stan | — | https://southpark-ontology-explainer.jessica-tali-7056.chatgpt.site/model#Stan | explainer:Stan | Stan | Stan is explainer:Stan |
+| Relation | Local Name | Sort Order | Namespace ƒ | Thing Label ƒ | Property Label ƒ | Curie ƒ | Term Label ƒ | Name ƒ |
+|---|---|---|---|---|---|---|---|---|
+| is | Person | 1 | https://southpark-ontology-explainer.jessica-tali-7056.chatgpt.site/model# | Person | — | explainer:Person | Person | Person is explainer:Person |
+| is | School | 2 | https://southpark-ontology-explainer.jessica-tali-7056.chatgpt.site/model# | School | — | explainer:School | School | School is explainer:School |
+| is | Stan | 3 | https://southpark-ontology-explainer.jessica-tali-7056.chatgpt.site/model# | Stan | — | explainer:Stan | Stan | Stan is explainer:Stan |
 
 _ƒ 表示计算列。_
 
@@ -683,6 +656,33 @@ _ƒ 表示计算列。_
 
 | 术语 | 描述 | 补充说明 |
 |------|-------------|-------------------|
+| **Stop** | The line of stops, where the app opens: the forms one rulebook is shown in, in walking order. Every stop is the same page: its own editor on the left, the town's graph on the right. | — |
+| Number | 一个已定义的属性。 | _The stop's place in the line, from 1. The line returns to its first stop after its last._ |
+| Label | 一个已定义的属性。 | _The stop's name._ |
+| Chip Label | 一个已定义的属性。 | _The stop's name in the line of stops in the header, where there is little room._ |
+| Shows | 一个已定义的属性。 | _What a reader sees at this stop: the form the rulebook is shown in._ |
+| Adds | 一个已定义的属性。 | _What a reader can add at this stop._ |
+| Editor Path | 一个已定义的属性。 | _The page of this app the stop shows on its left side: the stop's own editor. The town's graph is on the right of every stop._ |
+| Form | 一个已定义的属性。 | _Which form of the rulebook the stop acts on (ontology, concept or sdlaf): the header's engines, tools and files are that form's._ |
+| File Kind | 一个已定义的属性。 | _The kind of file the stop sends out and takes back (owl, linkml or excel); blank for a stop that is edited in place or only read._ |
+| Opens Alone | 一个已定义的属性。 | _Which side of the stop opens with the whole page, until a reader shares it out in this browser (left or right; blank for both sides). The Graph stop opens on its own left side, her page, because the town's graph on the right is a graph of the same town._ |
+| Name | 与 label 相同。 | _Order 1. The stop's name._ |
+
+<details open>
+<summary>示例数据</summary>
+
+| Number | Label | Chip Label | Shows | Adds | Editor Path | Form | File Kind | Opens Alone | Name ƒ |
+|---|---|---|---|---|---|---|---|---|---|
+| 1 | South Park | South Park | A page made for this town, on the same model: South Park Street, where who lives where and who goes to school, on foot or by bus, is worked out in the page from the town's facts. | A person, a marriage, a parent or a school place, on the graph beside it: the street rearranges itself. | /sdlaf-model/street/ | sdlaf | — | — | South Park |
+| 2 | Graph | Graph | Talisman's explainer: the cast, the links between them and what follows. | A fact, by the form or by dragging one person onto another; a rule, by its switch. | /v1/index.html?frame=editor | ontology | — | left | Graph |
+| 3 | OWL and SHACL | OWL and SHACL | The Turtle an ontologist opens, edited on the page, and the SHACL checks beside it, which are only read. | An axiom or a fact, typed into the text, or into the file in a tool such as Protégé. | /v2/stop-owl.html?frame=editor | ontology | owl | — | OWL and SHACL |
+
+_ƒ 表示计算列。_
+
+</details>
+
+| 术语 | 描述 | 补充说明 |
+|------|-------------|-------------------|
 | **Rulebook Version** | The versions of the rulebook after version 1, one row per version. Version 1 is this rulebook file, what the platform builds; every later version is a Save in the app, kept here, in the app's own database, and never in this file. A database the build loads again from this file has none (Dev's versions go with it); a published stage's database keeps its own. The app reads them from the view and writes the base table, and keeps the table out of the town: its rows are no change to save, no engine mirrors them, and Excel and the concept form leave it out. Make v1 writes a version into the rulebook file as the new version 1. | — |
 | Number | 一个已定义的属性。 | _The version's number, 2 or more (version 1 is the rulebook file). A Save whose rows say what a kept version says is that version again and adds no row._ |
 | Version Name | 一个已定义的属性。 | _The name the version was saved under; blank when it was given none._ |
@@ -692,6 +692,21 @@ _ƒ 表示计算列。_
 | Set Aside At | 一个已定义的属性。 | _Blank while the row is a version. Set when Make v1 made a version the new version 1: the versions kept until then are set aside, not deleted, and the Versions page no longer lists them._ |
 | Rows JSON | 一个已定义的属性。 | _The version's stored rows as JSON text: each table's name and its rows, stored fields only._ |
 | Name | 按 “v”,接着是number 计算。 | _Order 1. The version as the Versions page names it._ |
+
+| 术语 | 描述 | 补充说明 |
+|------|-------------|-------------------|
+| **Rulebook Edit** | The edits made to the rows since they were last a saved version, one row per changed row, so that Undo and Redo can take them back and forward change by change. The rows themselves are in the running app (they are the unsaved changes); this is their record, kept in the app's own database beside the versions, and never in this file. A Save, a Discard, a Switch, a file taken in and a database loaded again start the record over. The app reads and writes it with plain SQL and keeps the table out of the town: its rows are no change to save, no engine mirrors them, and Excel and the concept form leave it out. | — |
+| Baseline | 一个已定义的属性。 | _The state of the rows this edit was made on (an id the app makes each time the rows become a saved version, are discarded or are loaded again). An edit of another baseline is of no use: its rows are gone._ |
+| Change Number | 一个已定义的属性。 | _The number of the change this row is part of. One change by the reader (a row removed, a triple stated, a file taken in) may touch many rows, and Undo and Redo take it back or forward as one._ |
+| Step in Change | 一个已定义的属性。 | _The order of this row inside its change._ |
+| Table Name | 一个已定义的属性。 | _The table whose row was changed._ |
+| Row Key | 一个已定义的属性。 | _The key of the row that was changed._ |
+| Before JSON | 一个已定义的属性。 | _The row as it was, as JSON text; blank when the change added it._ |
+| After JSON | 一个已定义的属性。 | _The row as it became, as JSON text; blank when the change removed it._ |
+| Row Index | 一个已定义的属性。 | _Where the row stands among its table's rows, so that a row taken away comes back in its place._ |
+| Is Undone | 当空字符串时为真。 | _True while the change is taken back (it is what Redo does again). A new change drops the ones that are taken back._ |
+| Edited At | 一个已定义的属性。 | _When the change was made._ |
+| Name | 按 table name,接着是一个空格,接着是row key 计算。 | _Order 1. The row as the list of edits names it._ |
 
 | 术语 | 描述 | 补充说明 |
 |------|-------------|-------------------|
@@ -1080,12 +1095,12 @@ _操作性规则陈述业务**强制**、**禁止**或**建议**的内容。结�
 
 ### 结构性约束(来自模式)
 
-- graph**必须**具有label、literal quote、literal type marker、built in source text、user source text、no conclusions text,且rounds。
+- graph**必须**具有label、literal quote、literal type marker、built in source text、user source text、no conclusions text、rounds,且big school at least。
 - rule**必须**具有label、explanation,且sort order,并记录其是“Enabled”与否且其是“Addition”与否。
 - firing kind**必须**恰好引用一个“rule”。
 - firing kind**必须**具有wording且sort order。
 - thing**必须**具有label、kind,且sort order。
-- portrait**必须**具有display name、page、image、crop、width、height,且sort order。
+- portrait**必须**具有display name、page、image,且sort order。
 - portrait aliase**必须**恰好引用一个“portrait”。
 - property**必须**具有label、property kind,且sort order,并记录其是“User Addable”与否、其具有“One Current Value”与否、其是“Symmetric”与否,且其是“Transitive”与否。
 - property axiom**必须**恰好引用一个“firing kind”作为其kind。
@@ -1124,6 +1139,7 @@ _操作性规则陈述业务**强制**、**禁止**或**建议**的内容。结�
 - page text**必须**具有text。
 - engine**必须**具有label、substrate、description,且sort order,并记录其是“Default”与否。
 - rulebook tool**必须**具有label、adds、sort order,且form。
+- stop**必须**具有number、label、chip label、shows、adds、editor path,且form。
 
 ## 4 定义性规则
 
@@ -1152,168 +1168,145 @@ _所有语句都表达业务领域中的真理;它们既不是过程,也不是�
 | **DR-16 Max Sort Order** | graph的“max sort order”为 与graph相关的所有“statements”的“sort order”的最大值。 |
 | **DR-17 Next Candidate Sort Order** | graph的“next candidate sort order”按 max sort order加1 计算。 |
 | **DR-18 Name** | rule的“name”与 label 相同。 |
-| **DR-19 Count of Firings** | rule的“count of firings”为 与rule相关的所有“firings”的“fired unit”的总和。 |
-| **DR-20 Name** | firing kind的“name”与 wording 相同。 |
-| **DR-21 Rule Enabled** | firing kind的“rule enabled”在所关联的“rule”是“Enabled”时为真。 |
-| **DR-22 Portrait Name** | thing的“portrait name”是所关联的“portrait”的“display name”。 |
-| **DR-23 Portrait Page** | thing的“portrait page”——取自所关联的“portrait”。 |
-| **DR-24 Portrait Image** | thing的“portrait image”——取自所关联的“portrait”。 |
-| **DR-25 Portrait Crop** | thing的“portrait crop”——取自所关联的“portrait”。 |
-| **DR-26 Portrait Width** | thing的“portrait width”——取自所关联的“portrait”。 |
-| **DR-27 Portrait Height** | thing的“portrait height”——取自所关联的“portrait”。 |
-| **DR-28 Name** | thing的“name”与 label 相同。 |
-| **DR-29 Node Key** | thing的“node key”与 thing ID 相同。 |
-| **DR-30 Count of Children** | thing的“count of children”为 与thing相关的所有“statements”的“parent unit”的总和。 |
-| **DR-31 Count of Grandchildren** | thing的“count of grandchildren”为 与thing相关的所有“statements”的“grandparent unit”的总和。 |
-| **DR-32 Count of Descendants** | thing的“count of descendants”为 与thing相关的所有“statements”的“ancestor unit”的总和。 |
-| **DR-33 Count As Place** | thing的“count as place”为 与thing相关的所有“statements”的“place unit”的总和。 |
-| **DR-34 Count As Subject** | thing的“count as subject”为 与thing相关的所有“statements”的“holds unit”的总和。 |
-| **DR-35 Count As Object** | thing的“count as object”为 与thing相关的所有“statements”的“holds unit”的总和。 |
-| **DR-36 Is in Graph** | 当以下至少一项成立:count as subject大于0或count as object大于0时,thing被视为“In Graph”。 |
-| **DR-37 Node Kind** | Thing的“node kind”按以下优先级确定:<br>1. 当kind为空时,取 空字符串;<br>2. 当kind为“class”时,取 “class”;<br>3. 当count as place大于0时,取 “place”;<br>4. 其余情况取 “person”。 |
-| **DR-38 Name** | portrait的“name”与 display name 相同。 |
-| **DR-39 Name** | portrait aliase的“name”与 portrait alias ID 相同。 |
-| **DR-40 Name** | property的“name”与 label 相同。 |
-| **DR-41 Name** | property axiom的“name”与 property axiom ID 相同。 |
-| **DR-42 Subject Label** | statement的“subject label”——取自所关联的“subject”。 |
-| **DR-43 Property Label** | statement的“property label”——取自所关联的“property”。 |
-| **DR-44 Object Label** | statement的“object label”——取自所关联的“object thing”。 |
-| **DR-45 Property Datatype** | statement的“property datatype”——取自所关联的“property”。 |
-| **DR-46 Property Has One Current Value** | statement的“property has one current value”在所关联的“property”具有“One Current Value”时为真。 |
-| **DR-47 Property Domain Class** | statement的“property domain class”——取自所关联的“property”。 |
-| **DR-48 Property Range Class** | statement的“property range class”——取自所关联的“property”。 |
-| **DR-49 Literal Quote** | statement的“literal quote”——取自所关联的“graph”。 |
-| **DR-50 Literal Type Marker** | statement的“literal type marker”——取自所关联的“graph”。 |
-| **DR-51 Built in Source Text** | statement的“built in source text”——取自所关联的“graph”。 |
-| **DR-52 User Source Text** | statement的“user source text”——取自所关联的“graph”。 |
-| **DR-53 Next Fact Sort Order** | statement的“next fact sort order”——取自所关联的“graph”。 |
-| **DR-54 Is Literal** | 当object thing为空时,statement被视为“Literal”。 |
-| **DR-55 Object Text** | Statement的“object text”按以下优先级确定:<br>1. 当object thing为空时,取 object value;<br>2. 其余情况取 object label。 |
-| **DR-56 Name** | statement的“name”按 subject label,接着是一个空格,接着是property label,接着是一个空格,接着是object text 计算。 |
-| **DR-57 Words** | statement的“words”按 subject label,接着是一个空格,接着是property label,接着是一个空格,接着是当object thing为空时为 literal quote,接着是object value,接着是literal quote,接着是literal type marker,接着是property datatype,其余情况为 object label 计算。 ⚠︎ 机械 <!-- rulespeak:reword --> |
-| **DR-58 Source** | Statement的“source”按以下优先级确定:<br>1. 当标志“built in”已设置时,取 built in source text;<br>2. 其余情况取 user source text。 |
-| **DR-59 Subject Property Key** | statement的“subject property key”按 subject,接着是“|”,接着是property 计算。 |
-| **DR-60 Latest Sibling Activation Seq** | statement的“latest sibling activation seq”为 与statement相关的所有“statements”的“activation seq”的最大值。 |
-| **DR-61 Is in Effect When Stated** | 当以下全部成立:activation seq大于0且以下至少一项成立:标志“property has one current value”未设置或activation seq为latest sibling activation seq时,statement被视为“In Effect When Stated”。 |
-| **DR-62 Is in Effect** | 当以下全部成立:标志“stated”已设置且以下至少一项成立:标志“property has one current value”未设置或activation seq为latest sibling activation seq时,statement被视为“In Effect”。 |
-| **DR-63 Listed Unit** | Statement的“listed unit”按以下优先级确定:<br>1. 当标志“listed”已设置时,取 1;<br>2. 其余情况取 0。 |
-| **DR-64 In Effect Unit** | Statement的“in effect unit”按以下优先级确定:<br>1. 当标志“in effect”已设置时,取 1;<br>2. 其余情况取 0。 |
-| **DR-65 Listed Off Unit** | Statement的“listed off unit”按以下优先级确定:<br>1. 当以下全部成立:标志“listed”已设置且标志“in effect”未设置时,取 1;<br>2. 其余情况取 0。 |
-| **DR-66 Is Next to Add** | 当以下全部成立:listed off unit为1且sort order为next fact sort order时,statement被视为“Next to Add”。 |
-| **DR-67 Count of Firings in Round1** | statement的“count of firings in round1”为 与statement相关的所有“firings”的“fired in round1 unit”的总和。 |
-| **DR-68 Holds After Round1** | 当以下至少一项成立:标志“in effect”已设置或count of firings in round1大于0时,statement被视为满足“After Round1”。 |
-| **DR-69 Count of Firings in Round2** | statement的“count of firings in round2”为 与statement相关的所有“firings”的“fired in round2 unit”的总和。 |
-| **DR-70 Holds After Round2** | 当以下至少一项成立:标志“in effect”已设置或count of firings in round2大于0时,statement被视为满足“After Round2”。 |
-| **DR-71 Count of Firings in Round3** | statement的“count of firings in round3”为 与statement相关的所有“firings”的“fired in round3 unit”的总和。 |
-| **DR-72 Holds After Round3** | 当以下至少一项成立:标志“in effect”已设置或count of firings in round3大于0时,statement被视为满足“After Round3”。 |
-| **DR-73 Count of Firings in Round4** | statement的“count of firings in round4”为 与statement相关的所有“firings”的“fired in round4 unit”的总和。 |
-| **DR-74 Holds After Round4** | 当以下至少一项成立:标志“in effect”已设置或count of firings in round4大于0时,statement被视为满足“After Round4”。 |
-| **DR-75 Count of Firings in Round5** | statement的“count of firings in round5”为 与statement相关的所有“firings”的“fired in round5 unit”的总和。 |
-| **DR-76 Holds After Round5** | 当以下至少一项成立:标志“in effect”已设置或count of firings in round5大于0时,statement被视为满足“After Round5”。 |
-| **DR-77 Count of Firings in Round6** | statement的“count of firings in round6”为 与statement相关的所有“firings”的“fired in round6 unit”的总和。 |
-| **DR-78 Holds** | 当以下至少一项成立:标志“in effect”已设置或count of firings in round6大于0时,statement被视为满足“”。 |
-| **DR-79 Is Conclusion** | 当以下全部成立:标志“holds”已设置且标志“in effect”未设置时,statement被视为“Conclusion”。 |
-| **DR-80 Holds Unit** | Statement的“holds unit”按以下优先级确定:<br>1. 当标志“holds”已设置时,取 1;<br>2. 其余情况取 0。 |
-| **DR-81 Conclusion Unit** | Statement的“conclusion unit”按以下优先级确定:<br>1. 当标志“conclusion”已设置时,取 1;<br>2. 其余情况取 0。 |
-| **DR-82 Concluded Round** | Statement的“concluded round”按以下优先级确定:<br>1. 当标志“in effect”已设置时,取 0;<br>2. 当标志“holds after round1”已设置时,取 1;<br>3. 当标志“holds after round2”已设置时,取 2;<br>4. 当标志“holds after round3”已设置时,取 3;<br>5. 当标志“holds after round4”已设置时,取 4;<br>6. 当标志“holds after round5”已设置时,取 5;<br>7. 当标志“holds”已设置时,取 6;<br>8. 其余情况取 0。 |
-| **DR-83 Ancestor Unit** | Statement的“ancestor unit”按以下优先级确定:<br>1. 当以下全部成立:标志“holds”已设置且property为“isAncestorOf”时,取 1;<br>2. 其余情况取 0。 |
-| **DR-84 Parent Unit** | Statement的“parent unit”按以下优先级确定:<br>1. 当以下全部成立:标志“holds”已设置且property为“isParentOf”时,取 1;<br>2. 其余情况取 0。 |
-| **DR-85 Grandparent Unit** | Statement的“grandparent unit”按以下优先级确定:<br>1. 当以下全部成立:标志“holds”已设置且property为“isGrandparentOf”时,取 1;<br>2. 其余情况取 0。 |
-| **DR-86 Place Unit** | Statement的“place unit”按以下优先级确定:<br>1. 当以下全部成立:标志“holds”已设置且property为“attends”时,取 1;<br>2. 其余情况取 0。 |
-| **DR-87 First Round One Order Key** | statement的“first round one order key”为 statement的“firings”中是“Round One Single Fired Unit”的“round one order key”的最小值。 |
-| **DR-88 Snap Position** | Statement的“snap position”按以下优先级确定:<br>1. 当标志“in effect”已设置时,取 sort order;<br>2. 当first round one order key大于0时,取 100000加first round one order key;<br>3. 当标志“holds”已设置时,取 concluded round乘1000000加sort order;<br>4. 其余情况取 0。 |
-| **DR-89 First Fired Order Key** | statement的“first fired order key”为 statement的“firings”中是“Fired Unit”的“order key”的最小值。 |
-| **DR-90 Count of Chosen Firings** | statement的“count of chosen firings”为 与statement相关的所有“firings”的“chosen unit”的总和。 |
-| **DR-91 Subject Node Key** | statement的“subject node key”与 subject 相同。 |
-| **DR-92 Object Node Key** | Statement的“object node key”按以下优先级确定:<br>1. 当object thing为空时,取 “literal|”,接着是object value,接着是“|”,接着是property datatype;<br>2. 其余情况取 object thing。 |
-| **DR-93 Subject Node Kind** | statement的“subject node kind”——取自所关联的“subject”。 |
-| **DR-94 Object Thing Node Kind** | statement的“object thing node kind”——取自所关联的“object thing”。 |
-| **DR-95 Object Node Kind** | Statement的“object node kind”按以下优先级确定:<br>1. 当object thing为空时,取 “value”;<br>2. 其余情况取 object thing node kind。 |
-| **DR-96 Object Value Node Label** | statement的“object value node label”——取自所关联的“property”。 |
-| **DR-97 Count of Violations As First** | statement的“count of violations as first”为 与statement相关的所有“disjoint checks”的“violation unit”的总和。 |
-| **DR-98 Count of Violations As Second** | statement的“count of violations as second”为 与statement相关的所有“disjoint checks”的“violation unit”的总和。 |
-| **DR-99 Is in Contradiction** | 当以下至少一项成立:count of violations as first大于0或count of violations as second大于0时,statement被视为“In Contradiction”。 |
-| **DR-100 Count of Pending Firings** | statement的“count of pending firings”为 与statement相关的所有“firings”的“pending unit”的总和。 |
-| **DR-101 Pending Unit** | Statement的“pending unit”按以下优先级确定:<br>1. 当count of pending firings大于0时,取 1;<br>2. 其余情况取 0。 |
-| **DR-102 Rule Enabled** | firing的“rule enabled”在所关联的“rule”是“Enabled”时为真。 |
-| **DR-103 Kind Wording** | firing的“kind wording”——取自所关联的“kind”。 |
-| **DR-104 Kind Sort Order** | firing的“kind sort order”——取自所关联的“kind”。 |
-| **DR-105 Target Name** | firing的“target name”——取自所关联的“target”。 |
-| **DR-106 Target Subject Label** | firing的“target subject label”——取自所关联的“target”。 |
-| **DR-107 Target Property Label** | firing的“target property label”——取自所关联的“target”。 |
-| **DR-108 Target Object Text** | firing的“target object text”——取自所关联的“target”。 |
-| **DR-109 Target is Conclusion** | firing的“target is conclusion”在所关联的“target”是“Conclusion”时为真。 |
-| **DR-110 Target Subject Node Key** | firing的“target subject node key”——取自所关联的“target”。 |
-| **DR-111 Target Object Node Key** | firing的“target object node key”——取自所关联的“target”。 |
-| **DR-112 Target First Fired Order Key** | firing的“target first fired order key”——取自所关联的“target”。 |
-| **DR-113 First Words** | firing的“first words”——取自所关联的“first”。 |
-| **DR-114 Second Words** | firing的“second words”——取自所关联的“second”。 |
-| **DR-115 First is in Effect** | firing的“first is in effect”在所关联的“first”是“In Effect”时为真。 |
-| **DR-116 First Property** | firing的“first property”——取自所关联的“first”。 |
-| **DR-117 First Property Domain Class** | firing的“first property domain class”——取自所关联的“first”。 |
-| **DR-118 First Property Range Class** | firing的“first property range class”——取自所关联的“first”。 |
-| **DR-119 First Sort Order** | firing的“first sort order”——取自所关联的“first”。 |
-| **DR-120 Second is in Effect** | firing的“second is in effect”在所关联的“second”是“In Effect”时为真。 |
-| **DR-121 First Holds After Round1** | firing的“first holds after round1”在所关联的“first”是“Holds After Round1”时为真。 |
-| **DR-122 Second Holds After Round1** | firing的“second holds after round1”在所关联的“second”是“Holds After Round1”时为真。 |
-| **DR-123 First Holds After Round2** | firing的“first holds after round2”在所关联的“first”是“Holds After Round2”时为真。 |
-| **DR-124 Second Holds After Round2** | firing的“second holds after round2”在所关联的“second”是“Holds After Round2”时为真。 |
-| **DR-125 First Holds After Round3** | firing的“first holds after round3”在所关联的“first”是“Holds After Round3”时为真。 |
-| **DR-126 Second Holds After Round3** | firing的“second holds after round3”在所关联的“second”是“Holds After Round3”时为真。 |
-| **DR-127 First Holds After Round4** | firing的“first holds after round4”在所关联的“first”是“Holds After Round4”时为真。 |
-| **DR-128 Second Holds After Round4** | firing的“second holds after round4”在所关联的“second”是“Holds After Round4”时为真。 |
-| **DR-129 First Holds After Round5** | firing的“first holds after round5”在所关联的“first”是“Holds After Round5”时为真。 |
-| **DR-130 Second Holds After Round5** | firing的“second holds after round5”在所关联的“second”是“Holds After Round5”时为真。 |
-| **DR-131 First Holds** | firing的“first holds”在所关联的“first”是“Holds”时为真。 |
-| **DR-132 Second Holds** | firing的“second holds”在所关联的“second”是“Holds”时为真。 |
-| **DR-133 Target Holds** | firing的“target holds”在所关联的“target”是“Holds”时为真。 |
-| **DR-134 Target Property** | firing的“target property”——取自所关联的“target”。 |
-| **DR-135 First Snap Position** | firing的“first snap position”——取自所关联的“first”。 |
-| **DR-136 Second Snap Position** | firing的“second snap position”——取自所关联的“second”。 |
-| **DR-137 Fired in Round1 Unit** | Firing的“fired in round1 unit”按以下优先级确定:<br>1. 当以下全部成立:标志“rule enabled”已设置、标志“first is in effect”已设置,且以下至少一项成立:second为空或标志“second is in effect”已设置时,取 1;<br>2. 其余情况取 0。 |
-| **DR-138 Fired in Round2 Unit** | Firing的“fired in round2 unit”按以下优先级确定:<br>1. 当以下全部成立:标志“rule enabled”已设置、标志“first holds after round1”已设置,且以下至少一项成立:second为空或标志“second holds after round1”已设置时,取 1;<br>2. 其余情况取 0。 |
-| **DR-139 Fired in Round3 Unit** | Firing的“fired in round3 unit”按以下优先级确定:<br>1. 当以下全部成立:标志“rule enabled”已设置、标志“first holds after round2”已设置,且以下至少一项成立:second为空或标志“second holds after round2”已设置时,取 1;<br>2. 其余情况取 0。 |
-| **DR-140 Fired in Round4 Unit** | Firing的“fired in round4 unit”按以下优先级确定:<br>1. 当以下全部成立:标志“rule enabled”已设置、标志“first holds after round3”已设置,且以下至少一项成立:second为空或标志“second holds after round3”已设置时,取 1;<br>2. 其余情况取 0。 |
-| **DR-141 Fired in Round5 Unit** | Firing的“fired in round5 unit”按以下优先级确定:<br>1. 当以下全部成立:标志“rule enabled”已设置、标志“first holds after round4”已设置,且以下至少一项成立:second为空或标志“second holds after round4”已设置时,取 1;<br>2. 其余情况取 0。 |
-| **DR-142 Fired in Round6 Unit** | Firing的“fired in round6 unit”按以下优先级确定:<br>1. 当以下全部成立:标志“rule enabled”已设置、标志“first holds after round5”已设置,且以下至少一项成立:second为空或标志“second holds after round5”已设置时,取 1;<br>2. 其余情况取 0。 |
-| **DR-143 Round One Single Fired Unit** | Firing的“round one single fired unit”按以下优先级确定:<br>1. 当以下全部成立:fired in round1 unit为1且second为空时,取 1;<br>2. 其余情况取 0。 |
-| **DR-144 Round One Order Key** | firing的“round one order key”按 first sort order乘10加kind sort order 计算。 |
-| **DR-145 Pending Unit** | Firing的“pending unit”按以下优先级确定:<br>1. 当以下全部成立:标志“rule enabled”已设置、标志“first holds”已设置、以下至少一项成立:second为空或标志“second holds”已设置,且标志“target holds”未设置时,取 1;<br>2. 其余情况取 0。 |
-| **DR-146 Fired Unit** | firing的“fired unit”与 fired in round6 unit 相同。 |
-| **DR-147 Round** | Firing的“round”按以下优先级确定:<br>1. 当fired in round1 unit为1时,取 1;<br>2. 当fired in round2 unit为1时,取 2;<br>3. 当fired in round3 unit为1时,取 3;<br>4. 当fired in round4 unit为1时,取 4;<br>5. 当fired in round5 unit为1时,取 5;<br>6. 当fired in round6 unit为1时,取 6;<br>7. 其余情况取 0。 |
-| **DR-148 Order Key** | firing的“order key”按 round乘1000000000000000加first snap position乘100000000加kind sort order乘10000000加当second为空时为 0,其余情况为 second snap position 计算。 |
-| **DR-149 Is Chosen** | 当以下全部成立:fired unit为1、标志“target is conclusion”已设置,且order key为target first fired order key时,firing被视为“Chosen”。 |
-| **DR-150 Chosen Unit** | Firing的“chosen unit”按以下优先级确定:<br>1. 当标志“chosen”已设置时,取 1;<br>2. 其余情况取 0。 |
-| **DR-151 Card Text** | Firing的“card text”按以下优先级确定:<br>1. 当标志“chosen”已设置时,取 “Worked out by the ”,接着是kind wording,接着是“ from “”,接着是first words,接着是“””,接着是当以下至少一项成立:kind为“chain”或kind为“transitive”时为 “ and “”,接着是second words,接着是“””,其余情况为 当kind为“domain”时为 “ and “”,接着是first property,接着是“ has domain ”,接着是first property domain class,接着是“””,其余情况为 当kind为“range”时为 “ and “”,接着是first property,接着是“ has range ”,接着是first property range class,接着是“””,其余情况为 “ and “”,接着是first property,接着是“ is a subproperty of ”,接着是target property,接着是“””,接着是一个句点;<br>2. 其余情况取 空字符串。 ⚠︎ 机械 <!-- rulespeak:reword --> |
-| **DR-152 Name** | firing的“name”与 firing ID 相同。 |
-| **DR-153 Rule Enabled** | disjoint check的“rule enabled”在所关联的“rule”是“Enabled”时为真。 |
-| **DR-154 First Holds** | disjoint check的“first holds”在所关联的“first”是“Holds”时为真。 |
-| **DR-155 Second Holds** | disjoint check的“second holds”在所关联的“second”是“Holds”时为真。 |
-| **DR-156 Subject Label** | disjoint check的“subject label”——取自所关联的“first”。 |
-| **DR-157 Object Label** | disjoint check的“object label”——取自所关联的“first”。 |
-| **DR-158 Violation Unit** | Disjoint check的“violation unit”按以下优先级确定:<br>1. 当以下全部成立:标志“rule enabled”已设置、标志“first holds”已设置,且标志“second holds”已设置时,取 1;<br>2. 其余情况取 0。 |
-| **DR-159 Alarm Text** | Disjoint check的“alarm text”按以下优先级确定:<br>1. 当violation unit为1时,取 “Contradiction found. ”,接着是subject label,接着是“ is recorded as both parent and spouse of ”,接着是object label,接着是“. Check those facts and the selected disjoint rule.”;<br>2. 其余情况取 空字符串。 |
-| **DR-160 Name** | disjoint check的“name”与 disjoint check ID 相同。 |
-| **DR-161 Name** | vocabulary的“name”与 label 相同。 |
-| **DR-162 Count of Links** | vocabulary的“count of links”为 与vocabulary相关的“vocabulary links”的数量。 |
-| **DR-163 Namespace** | vocabulary link的“namespace”——取自所关联的“vocabulary”。 |
-| **DR-164 Thing Label** | vocabulary link的“thing label”——取自所关联的“thing”。 |
-| **DR-165 Property Label** | vocabulary link的“property label”——取自所关联的“property”。 |
-| **DR-166 Iri** | vocabulary link的“iri”按 namespace,接着是local name 计算。 |
-| **DR-167 Curie** | vocabulary link的“curie”按 vocabulary,接着是“:”,接着是local name 计算。 |
-| **DR-168 Term Label** | Vocabulary link的“term label”按以下优先级确定:<br>1. 当thing为空时,取 property label;<br>2. 其余情况取 thing label。 |
-| **DR-169 Name** | vocabulary link的“name”按 term label,接着是一个空格,接着是relation,接着是一个空格,接着是curie 计算。 |
-| **DR-170 Name** | scenario的“name”与 label 相同。 |
-| **DR-171 Graph Has Facts to Add** | scenario的“graph has facts to add”在所关联的“graph”具有“Facts to Add”时为真。 |
-| **DR-172 Is Available** | 当以下至少一项成立:fact baseline不为“next”或标志“graph has facts to add”已设置时,scenario被视为“Available”。 |
-| **DR-173 Name** | scenario fact change的“name”与 scenario fact change ID 相同。 |
-| **DR-174 Name** | scenario rule setting的“name”与 scenario rule setting ID 相同。 |
-| **DR-175 Name** | node layout的“name”与 node layout ID 相同。 |
-| **DR-176 Name** | layout slot的“name”与 layout slot ID 相同。 |
-| **DR-177 Name** | page text的“name”与 page text ID 相同。 |
-| **DR-178 Name** | engine的“name”与 label 相同。 |
-| **DR-179 Name** | rulebook tool的“name”与 label 相同。 |
-| **DR-180 Name** | rulebook version的“name”按 “v”,接着是number 计算。 |
+| **DR-19 Name** | firing kind的“name”与 wording 相同。 |
+| **DR-20 Rule Enabled** | firing kind的“rule enabled”在所关联的“rule”是“Enabled”时为真。 |
+| **DR-21 Portrait Name** | thing的“portrait name”是所关联的“portrait”的“display name”。 |
+| **DR-22 Portrait Page** | thing的“portrait page”——取自所关联的“portrait”。 |
+| **DR-23 Portrait Image** | thing的“portrait image”——取自所关联的“portrait”。 |
+| **DR-24 Name** | thing的“name”与 label 相同。 |
+| **DR-25 Node Key** | thing的“node key”与 thing ID 相同。 |
+| **DR-26 Count of Children** | thing的“count of children”为 与thing相关的所有“statements”的“parent unit”的总和。 |
+| **DR-27 Count of Grandchildren** | thing的“count of grandchildren”为 与thing相关的所有“statements”的“grandparent unit”的总和。 |
+| **DR-28 Count of Descendants** | thing的“count of descendants”为 与thing相关的所有“statements”的“ancestor unit”的总和。 |
+| **DR-29 Count As Place** | thing的“count as place”为 与thing相关的所有“statements”的“place unit”的总和。 |
+| **DR-30 Count As Subject** | thing的“count as subject”为 与thing相关的所有“statements”的“holds unit”的总和。 |
+| **DR-31 Count As Object** | thing的“count as object”为 与thing相关的所有“statements”的“holds unit”的总和。 |
+| **DR-32 Is in Graph** | 当以下至少一项成立:count as subject大于0或count as object大于0时,thing被视为“In Graph”。 |
+| **DR-33 Node Kind** | Thing的“node kind”按以下优先级确定:<br>1. 当kind为空时,取 空字符串;<br>2. 当kind为“class”时,取 “class”;<br>3. 当count as place大于0时,取 “place”;<br>4. 其余情况取 “person”。 |
+| **DR-34 Name** | portrait的“name”与 display name 相同。 |
+| **DR-35 Name** | portrait aliase的“name”与 portrait alias ID 相同。 |
+| **DR-36 Name** | property的“name”与 label 相同。 |
+| **DR-37 Name** | property axiom的“name”与 property axiom ID 相同。 |
+| **DR-38 Subject Label** | statement的“subject label”——取自所关联的“subject”。 |
+| **DR-39 Property Label** | statement的“property label”——取自所关联的“property”。 |
+| **DR-40 Object Label** | statement的“object label”——取自所关联的“object thing”。 |
+| **DR-41 Property Datatype** | statement的“property datatype”——取自所关联的“property”。 |
+| **DR-42 Property Has One Current Value** | statement的“property has one current value”在所关联的“property”具有“One Current Value”时为真。 |
+| **DR-43 Property Domain Class** | statement的“property domain class”——取自所关联的“property”。 |
+| **DR-44 Property Range Class** | statement的“property range class”——取自所关联的“property”。 |
+| **DR-45 Literal Quote** | statement的“literal quote”——取自所关联的“graph”。 |
+| **DR-46 Literal Type Marker** | statement的“literal type marker”——取自所关联的“graph”。 |
+| **DR-47 Built in Source Text** | statement的“built in source text”——取自所关联的“graph”。 |
+| **DR-48 User Source Text** | statement的“user source text”——取自所关联的“graph”。 |
+| **DR-49 Next Fact Sort Order** | statement的“next fact sort order”——取自所关联的“graph”。 |
+| **DR-50 Is Literal** | 当object thing为空时,statement被视为“Literal”。 |
+| **DR-51 Object Text** | Statement的“object text”按以下优先级确定:<br>1. 当object thing为空时,取 object value;<br>2. 其余情况取 object label。 |
+| **DR-52 Name** | statement的“name”按 subject label,接着是一个空格,接着是property label,接着是一个空格,接着是object text 计算。 |
+| **DR-53 Words** | statement的“words”按 subject label,接着是一个空格,接着是property label,接着是一个空格,接着是当object thing为空时为 literal quote,接着是object value,接着是literal quote,接着是literal type marker,接着是property datatype,其余情况为 object label 计算。 ⚠︎ 机械 <!-- rulespeak:reword --> |
+| **DR-54 Source** | Statement的“source”按以下优先级确定:<br>1. 当标志“built in”已设置时,取 built in source text;<br>2. 其余情况取 user source text。 |
+| **DR-55 Subject Property Key** | statement的“subject property key”按 subject,接着是“|”,接着是property 计算。 |
+| **DR-56 Latest Sibling Activation Seq** | statement的“latest sibling activation seq”为 与statement相关的所有“statements”的“activation seq”的最大值。 |
+| **DR-57 Is in Effect When Stated** | 当以下全部成立:activation seq大于0且以下至少一项成立:标志“property has one current value”未设置或activation seq为latest sibling activation seq时,statement被视为“In Effect When Stated”。 |
+| **DR-58 Is in Effect** | 当以下全部成立:标志“stated”已设置且以下至少一项成立:标志“property has one current value”未设置或activation seq为latest sibling activation seq时,statement被视为“In Effect”。 |
+| **DR-59 Listed Unit** | Statement的“listed unit”按以下优先级确定:<br>1. 当标志“listed”已设置时,取 1;<br>2. 其余情况取 0。 |
+| **DR-60 In Effect Unit** | Statement的“in effect unit”按以下优先级确定:<br>1. 当标志“in effect”已设置时,取 1;<br>2. 其余情况取 0。 |
+| **DR-61 Listed Off Unit** | Statement的“listed off unit”按以下优先级确定:<br>1. 当以下全部成立:标志“listed”已设置且标志“in effect”未设置时,取 1;<br>2. 其余情况取 0。 |
+| **DR-62 Is Next to Add** | 当以下全部成立:listed off unit为1且sort order为next fact sort order时,statement被视为“Next to Add”。 |
+| **DR-63 Count of Firings in Round1** | statement的“count of firings in round1”为 与statement相关的所有“firings”的“fired in round1 unit”的总和。 |
+| **DR-64 Holds After Round1** | 当以下至少一项成立:标志“in effect”已设置或count of firings in round1大于0时,statement被视为满足“After Round1”。 |
+| **DR-65 Count of Firings in Round2** | statement的“count of firings in round2”为 与statement相关的所有“firings”的“fired in round2 unit”的总和。 |
+| **DR-66 Holds After Round2** | 当以下至少一项成立:标志“in effect”已设置或count of firings in round2大于0时,statement被视为满足“After Round2”。 |
+| **DR-67 Count of Firings in Round3** | statement的“count of firings in round3”为 与statement相关的所有“firings”的“fired in round3 unit”的总和。 |
+| **DR-68 Holds** | 当以下至少一项成立:标志“in effect”已设置或count of firings in round3大于0时,statement被视为满足“”。 |
+| **DR-69 Is Conclusion** | 当以下全部成立:标志“holds”已设置且标志“in effect”未设置时,statement被视为“Conclusion”。 |
+| **DR-70 Holds Unit** | Statement的“holds unit”按以下优先级确定:<br>1. 当标志“holds”已设置时,取 1;<br>2. 其余情况取 0。 |
+| **DR-71 Conclusion Unit** | Statement的“conclusion unit”按以下优先级确定:<br>1. 当标志“conclusion”已设置时,取 1;<br>2. 其余情况取 0。 |
+| **DR-72 Concluded Round** | Statement的“concluded round”按以下优先级确定:<br>1. 当标志“in effect”已设置时,取 0;<br>2. 当标志“holds after round1”已设置时,取 1;<br>3. 当标志“holds after round2”已设置时,取 2;<br>4. 当标志“holds”已设置时,取 3;<br>5. 其余情况取 0。 |
+| **DR-73 Ancestor Unit** | Statement的“ancestor unit”按以下优先级确定:<br>1. 当以下全部成立:标志“holds”已设置且property为“isAncestorOf”时,取 1;<br>2. 其余情况取 0。 |
+| **DR-74 Parent Unit** | Statement的“parent unit”按以下优先级确定:<br>1. 当以下全部成立:标志“holds”已设置且property为“isParentOf”时,取 1;<br>2. 其余情况取 0。 |
+| **DR-75 Grandparent Unit** | Statement的“grandparent unit”按以下优先级确定:<br>1. 当以下全部成立:标志“holds”已设置且property为“isGrandparentOf”时,取 1;<br>2. 其余情况取 0。 |
+| **DR-76 Place Unit** | Statement的“place unit”按以下优先级确定:<br>1. 当以下全部成立:标志“holds”已设置且property为“attends”时,取 1;<br>2. 其余情况取 0。 |
+| **DR-77 First Round One Order Key** | statement的“first round one order key”为 statement的“firings”中是“Round One Single Fired Unit”的“round one order key”的最小值。 |
+| **DR-78 Snap Position** | Statement的“snap position”按以下优先级确定:<br>1. 当标志“in effect”已设置时,取 sort order;<br>2. 当first round one order key大于0时,取 100000加first round one order key;<br>3. 当标志“holds”已设置时,取 concluded round乘1000000加sort order;<br>4. 其余情况取 0。 |
+| **DR-79 First Fired Order Key** | statement的“first fired order key”为 statement的“firings”中是“Fired Unit”的“order key”的最小值。 |
+| **DR-80 Subject Node Key** | statement的“subject node key”与 subject 相同。 |
+| **DR-81 Object Node Key** | Statement的“object node key”按以下优先级确定:<br>1. 当object thing为空时,取 “literal|”,接着是object value,接着是“|”,接着是property datatype;<br>2. 其余情况取 object thing。 |
+| **DR-82 Object Thing Node Kind** | statement的“object thing node kind”——取自所关联的“object thing”。 |
+| **DR-83 Object Node Kind** | Statement的“object node kind”按以下优先级确定:<br>1. 当object thing为空时,取 “value”;<br>2. 其余情况取 object thing node kind。 |
+| **DR-84 Object Value Node Label** | statement的“object value node label”——取自所关联的“property”。 |
+| **DR-85 Count of Violations As First** | statement的“count of violations as first”为 与statement相关的所有“disjoint checks”的“violation unit”的总和。 |
+| **DR-86 Count of Violations As Second** | statement的“count of violations as second”为 与statement相关的所有“disjoint checks”的“violation unit”的总和。 |
+| **DR-87 Is in Contradiction** | 当以下至少一项成立:count of violations as first大于0或count of violations as second大于0时,statement被视为“In Contradiction”。 |
+| **DR-88 Count of Pending Firings** | statement的“count of pending firings”为 与statement相关的所有“firings”的“pending unit”的总和。 |
+| **DR-89 Pending Unit** | Statement的“pending unit”按以下优先级确定:<br>1. 当count of pending firings大于0时,取 1;<br>2. 其余情况取 0。 |
+| **DR-90 Rule Enabled** | firing的“rule enabled”在所关联的“rule”是“Enabled”时为真。 |
+| **DR-91 Kind Wording** | firing的“kind wording”——取自所关联的“kind”。 |
+| **DR-92 Kind Sort Order** | firing的“kind sort order”——取自所关联的“kind”。 |
+| **DR-93 Target Subject Label** | firing的“target subject label”——取自所关联的“target”。 |
+| **DR-94 Target Property Label** | firing的“target property label”——取自所关联的“target”。 |
+| **DR-95 Target Object Text** | firing的“target object text”——取自所关联的“target”。 |
+| **DR-96 Target is Conclusion** | firing的“target is conclusion”在所关联的“target”是“Conclusion”时为真。 |
+| **DR-97 Target Subject Node Key** | firing的“target subject node key”——取自所关联的“target”。 |
+| **DR-98 Target Object Node Key** | firing的“target object node key”——取自所关联的“target”。 |
+| **DR-99 Target First Fired Order Key** | firing的“target first fired order key”——取自所关联的“target”。 |
+| **DR-100 First Words** | firing的“first words”——取自所关联的“first”。 |
+| **DR-101 Second Words** | firing的“second words”——取自所关联的“second”。 |
+| **DR-102 First is in Effect** | firing的“first is in effect”在所关联的“first”是“In Effect”时为真。 |
+| **DR-103 First Property** | firing的“first property”——取自所关联的“first”。 |
+| **DR-104 First Property Domain Class** | firing的“first property domain class”——取自所关联的“first”。 |
+| **DR-105 First Property Range Class** | firing的“first property range class”——取自所关联的“first”。 |
+| **DR-106 First Sort Order** | firing的“first sort order”——取自所关联的“first”。 |
+| **DR-107 Second is in Effect** | firing的“second is in effect”在所关联的“second”是“In Effect”时为真。 |
+| **DR-108 First Holds After Round1** | firing的“first holds after round1”在所关联的“first”是“Holds After Round1”时为真。 |
+| **DR-109 Second Holds After Round1** | firing的“second holds after round1”在所关联的“second”是“Holds After Round1”时为真。 |
+| **DR-110 First Holds After Round2** | firing的“first holds after round2”在所关联的“first”是“Holds After Round2”时为真。 |
+| **DR-111 Second Holds After Round2** | firing的“second holds after round2”在所关联的“second”是“Holds After Round2”时为真。 |
+| **DR-112 First Holds** | firing的“first holds”在所关联的“first”是“Holds”时为真。 |
+| **DR-113 Second Holds** | firing的“second holds”在所关联的“second”是“Holds”时为真。 |
+| **DR-114 Target Holds** | firing的“target holds”在所关联的“target”是“Holds”时为真。 |
+| **DR-115 Target Property** | firing的“target property”——取自所关联的“target”。 |
+| **DR-116 First Snap Position** | firing的“first snap position”——取自所关联的“first”。 |
+| **DR-117 Second Snap Position** | firing的“second snap position”——取自所关联的“second”。 |
+| **DR-118 Fired in Round1 Unit** | Firing的“fired in round1 unit”按以下优先级确定:<br>1. 当以下全部成立:标志“rule enabled”已设置、标志“first is in effect”已设置,且以下至少一项成立:second为空或标志“second is in effect”已设置时,取 1;<br>2. 其余情况取 0。 |
+| **DR-119 Fired in Round2 Unit** | Firing的“fired in round2 unit”按以下优先级确定:<br>1. 当以下全部成立:标志“rule enabled”已设置、标志“first holds after round1”已设置,且以下至少一项成立:second为空或标志“second holds after round1”已设置时,取 1;<br>2. 其余情况取 0。 |
+| **DR-120 Fired in Round3 Unit** | Firing的“fired in round3 unit”按以下优先级确定:<br>1. 当以下全部成立:标志“rule enabled”已设置、标志“first holds after round2”已设置,且以下至少一项成立:second为空或标志“second holds after round2”已设置时,取 1;<br>2. 其余情况取 0。 |
+| **DR-121 Round One Single Fired Unit** | Firing的“round one single fired unit”按以下优先级确定:<br>1. 当以下全部成立:fired in round1 unit为1且second为空时,取 1;<br>2. 其余情况取 0。 |
+| **DR-122 Round One Order Key** | firing的“round one order key”按 first sort order乘10加kind sort order 计算。 |
+| **DR-123 Pending Unit** | Firing的“pending unit”按以下优先级确定:<br>1. 当以下全部成立:标志“rule enabled”已设置、标志“first holds”已设置、以下至少一项成立:second为空或标志“second holds”已设置,且标志“target holds”未设置时,取 1;<br>2. 其余情况取 0。 |
+| **DR-124 Fired Unit** | firing的“fired unit”与 fired in round3 unit 相同。 |
+| **DR-125 Round** | Firing的“round”按以下优先级确定:<br>1. 当fired in round1 unit为1时,取 1;<br>2. 当fired in round2 unit为1时,取 2;<br>3. 当fired in round3 unit为1时,取 3;<br>4. 其余情况取 0。 |
+| **DR-126 Order Key** | firing的“order key”按 round乘1000000000000000加first snap position乘100000000加kind sort order乘10000000加当second为空时为 0,其余情况为 second snap position 计算。 |
+| **DR-127 Is Chosen** | 当以下全部成立:fired unit为1、标志“target is conclusion”已设置,且order key为target first fired order key时,firing被视为“Chosen”。 |
+| **DR-128 Card Text** | Firing的“card text”按以下优先级确定:<br>1. 当标志“chosen”已设置时,取 “Worked out by the ”,接着是kind wording,接着是“ from “”,接着是first words,接着是“””,接着是当以下至少一项成立:kind为“chain”或kind为“transitive”时为 “ and “”,接着是second words,接着是“””,其余情况为 当kind为“domain”时为 “ and “”,接着是first property,接着是“ has domain ”,接着是first property domain class,接着是“””,其余情况为 当kind为“range”时为 “ and “”,接着是first property,接着是“ has range ”,接着是first property range class,接着是“””,其余情况为 “ and “”,接着是first property,接着是“ is a subproperty of ”,接着是target property,接着是“””,接着是一个句点;<br>2. 其余情况取 空字符串。 ⚠︎ 机械 <!-- rulespeak:reword --> |
+| **DR-129 Name** | firing的“name”与 firing ID 相同。 |
+| **DR-130 Rule Enabled** | disjoint check的“rule enabled”在所关联的“rule”是“Enabled”时为真。 |
+| **DR-131 First Holds** | disjoint check的“first holds”在所关联的“first”是“Holds”时为真。 |
+| **DR-132 Second Holds** | disjoint check的“second holds”在所关联的“second”是“Holds”时为真。 |
+| **DR-133 Subject Label** | disjoint check的“subject label”——取自所关联的“first”。 |
+| **DR-134 Object Label** | disjoint check的“object label”——取自所关联的“first”。 |
+| **DR-135 Violation Unit** | Disjoint check的“violation unit”按以下优先级确定:<br>1. 当以下全部成立:标志“rule enabled”已设置、标志“first holds”已设置,且标志“second holds”已设置时,取 1;<br>2. 其余情况取 0。 |
+| **DR-136 Alarm Text** | Disjoint check的“alarm text”按以下优先级确定:<br>1. 当violation unit为1时,取 “Contradiction found. ”,接着是subject label,接着是“ is recorded as both parent and spouse of ”,接着是object label,接着是“. Check those facts and the selected disjoint rule.”;<br>2. 其余情况取 空字符串。 |
+| **DR-137 Name** | disjoint check的“name”与 disjoint check ID 相同。 |
+| **DR-138 Name** | vocabulary的“name”与 label 相同。 |
+| **DR-139 Namespace** | vocabulary link的“namespace”——取自所关联的“vocabulary”。 |
+| **DR-140 Thing Label** | vocabulary link的“thing label”——取自所关联的“thing”。 |
+| **DR-141 Property Label** | vocabulary link的“property label”——取自所关联的“property”。 |
+| **DR-142 Curie** | vocabulary link的“curie”按 vocabulary,接着是“:”,接着是local name 计算。 |
+| **DR-143 Term Label** | Vocabulary link的“term label”按以下优先级确定:<br>1. 当thing为空时,取 property label;<br>2. 其余情况取 thing label。 |
+| **DR-144 Name** | vocabulary link的“name”按 term label,接着是一个空格,接着是relation,接着是一个空格,接着是curie 计算。 |
+| **DR-145 Name** | scenario的“name”与 label 相同。 |
+| **DR-146 Graph Has Facts to Add** | scenario的“graph has facts to add”在所关联的“graph”具有“Facts to Add”时为真。 |
+| **DR-147 Is Available** | 当以下至少一项成立:fact baseline不为“next”或标志“graph has facts to add”已设置时,scenario被视为“Available”。 |
+| **DR-148 Name** | scenario fact change的“name”与 scenario fact change ID 相同。 |
+| **DR-149 Name** | scenario rule setting的“name”与 scenario rule setting ID 相同。 |
+| **DR-150 Name** | node layout的“name”与 node layout ID 相同。 |
+| **DR-151 Name** | layout slot的“name”与 layout slot ID 相同。 |
+| **DR-152 Name** | page text的“name”与 page text ID 相同。 |
+| **DR-153 Name** | engine的“name”与 label 相同。 |
+| **DR-154 Name** | rulebook tool的“name”与 label 相同。 |
+| **DR-155 Name** | stop的“name”与 label 相同。 |
+| **DR-156 Name** | rulebook version的“name”按 “v”,接着是number 计算。 |
+| **DR-157 Name** | rulebook edit的“name”按 table name,接着是一个空格,接着是row key 计算。 |
 
 ## 5 到模式的可追溯性
 
@@ -1340,15 +1333,11 @@ _表达式列是规则在 文档 记法中的定义——
 | **Graphs.MaxSortOrder** | 汇总 | `Max(Statements.SortOrder via Graph)` |
 | **Graphs.NextCandidateSortOrder** | 公式 | `MaxSortOrder + 1` |
 | **Rules.Name** | 公式 | `Label` |
-| **Rules.CountOfFirings** | 汇总 | `Sum(Firings.FiredUnit via Rule)` |
 | **FiringKinds.Name** | 公式 | `Wording` |
 | **FiringKinds.RuleEnabled** | 查找 | `Lookup(Rules.IsEnabled via Rule)` |
 | **Things.PortraitName** | 查找 | `Lookup(Portraits.DisplayName via Portrait)` |
 | **Things.PortraitPage** | 查找 | `Lookup(Portraits.Page via Portrait)` |
 | **Things.PortraitImage** | 查找 | `Lookup(Portraits.Image via Portrait)` |
-| **Things.PortraitCrop** | 查找 | `Lookup(Portraits.Crop via Portrait)` |
-| **Things.PortraitWidth** | 查找 | `Lookup(Portraits.Width via Portrait)` |
-| **Things.PortraitHeight** | 查找 | `Lookup(Portraits.Height via Portrait)` |
 | **Things.Name** | 公式 | `Label` |
 | **Things.NodeKey** | 公式 | `ThingId` |
 | **Things.CountOfChildren** | 汇总 | `Sum(Statements.ParentUnit via Subject)` |
@@ -1393,17 +1382,11 @@ _表达式列是规则在 文档 记法中的定义——
 | **Statements.CountOfFiringsInRound2** | 汇总 | `Sum(Firings.FiredInRound2Unit via Target)` |
 | **Statements.HoldsAfterRound2** | 公式 | `If(Or(IsInEffect, CountOfFiringsInRound2 > 0), True())` |
 | **Statements.CountOfFiringsInRound3** | 汇总 | `Sum(Firings.FiredInRound3Unit via Target)` |
-| **Statements.HoldsAfterRound3** | 公式 | `If(Or(IsInEffect, CountOfFiringsInRound3 > 0), True())` |
-| **Statements.CountOfFiringsInRound4** | 汇总 | `Sum(Firings.FiredInRound4Unit via Target)` |
-| **Statements.HoldsAfterRound4** | 公式 | `If(Or(IsInEffect, CountOfFiringsInRound4 > 0), True())` |
-| **Statements.CountOfFiringsInRound5** | 汇总 | `Sum(Firings.FiredInRound5Unit via Target)` |
-| **Statements.HoldsAfterRound5** | 公式 | `If(Or(IsInEffect, CountOfFiringsInRound5 > 0), True())` |
-| **Statements.CountOfFiringsInRound6** | 汇总 | `Sum(Firings.FiredInRound6Unit via Target)` |
-| **Statements.Holds** | 公式 | `If(Or(IsInEffect, CountOfFiringsInRound6 > 0), True())` |
+| **Statements.Holds** | 公式 | `If(Or(IsInEffect, CountOfFiringsInRound3 > 0), True())` |
 | **Statements.IsConclusion** | 公式 | `If(And(Holds, Not(IsInEffect)), True())` |
 | **Statements.HoldsUnit** | 公式 | `If(Holds, 1, 0)` |
 | **Statements.ConclusionUnit** | 公式 | `If(IsConclusion, 1, 0)` |
-| **Statements.ConcludedRound** | 公式 | `If(IsInEffect, 0, If(HoldsAfterRound1, 1, If(HoldsAfterRound2, 2, If(HoldsAfterRound3, 3, If(HoldsAfterRound4, 4, If(HoldsAfterRound5, 5, If(Holds, 6, 0)))))))` |
+| **Statements.ConcludedRound** | 公式 | `If(IsInEffect, 0, If(HoldsAfterRound1, 1, If(HoldsAfterRound2, 2, If(Holds, 3, 0))))` |
 | **Statements.AncestorUnit** | 公式 | `If(And(Holds, Property = "isAncestorOf"), 1, 0)` |
 | **Statements.ParentUnit** | 公式 | `If(And(Holds, Property = "isParentOf"), 1, 0)` |
 | **Statements.GrandparentUnit** | 公式 | `If(And(Holds, Property = "isGrandparentOf"), 1, 0)` |
@@ -1411,10 +1394,8 @@ _表达式列是规则在 文档 记法中的定义——
 | **Statements.FirstRoundOneOrderKey** | 汇总 | `Min(Firings.RoundOneOrderKey via Target)` |
 | **Statements.SnapPosition** | 公式 | `If(IsInEffect, SortOrder, If(FirstRoundOneOrderKey > 0, 100000 + FirstRoundOneOrderKey, If(Holds, ConcludedRound * 1000000 + SortOrder, 0)))` |
 | **Statements.FirstFiredOrderKey** | 汇总 | `Min(Firings.OrderKey via Target)` |
-| **Statements.CountOfChosenFirings** | 汇总 | `Sum(Firings.ChosenUnit via Target)` |
 | **Statements.SubjectNodeKey** | 公式 | `Subject` |
 | **Statements.ObjectNodeKey** | 公式 | `If(ObjectThing = "", Concat("literal\|", ObjectValue, "\|", PropertyDatatype), ObjectThing)` |
-| **Statements.SubjectNodeKind** | 查找 | `Lookup(Things.NodeKind via Subject)` |
 | **Statements.ObjectThingNodeKind** | 查找 | `Lookup(Things.NodeKind via ObjectThing)` |
 | **Statements.ObjectNodeKind** | 公式 | `If(ObjectThing = "", "value", ObjectThingNodeKind)` |
 | **Statements.ObjectValueNodeLabel** | 查找 | `Lookup(Properties.ValueNodeLabel via Property)` |
@@ -1426,7 +1407,6 @@ _表达式列是规则在 文档 记法中的定义——
 | **Firings.RuleEnabled** | 查找 | `Lookup(Rules.IsEnabled via Rule)` |
 | **Firings.KindWording** | 查找 | `Lookup(FiringKinds.Wording via Kind)` |
 | **Firings.KindSortOrder** | 查找 | `Lookup(FiringKinds.SortOrder via Kind)` |
-| **Firings.TargetName** | 查找 | `Lookup(Statements.Name via Target)` |
 | **Firings.TargetSubjectLabel** | 查找 | `Lookup(Statements.SubjectLabel via Target)` |
 | **Firings.TargetPropertyLabel** | 查找 | `Lookup(Statements.PropertyLabel via Target)` |
 | **Firings.TargetObjectText** | 查找 | `Lookup(Statements.ObjectText via Target)` |
@@ -1446,12 +1426,6 @@ _表达式列是规则在 文档 记法中的定义——
 | **Firings.SecondHoldsAfterRound1** | 查找 | `Lookup(Statements.HoldsAfterRound1 via Second)` |
 | **Firings.FirstHoldsAfterRound2** | 查找 | `Lookup(Statements.HoldsAfterRound2 via First)` |
 | **Firings.SecondHoldsAfterRound2** | 查找 | `Lookup(Statements.HoldsAfterRound2 via Second)` |
-| **Firings.FirstHoldsAfterRound3** | 查找 | `Lookup(Statements.HoldsAfterRound3 via First)` |
-| **Firings.SecondHoldsAfterRound3** | 查找 | `Lookup(Statements.HoldsAfterRound3 via Second)` |
-| **Firings.FirstHoldsAfterRound4** | 查找 | `Lookup(Statements.HoldsAfterRound4 via First)` |
-| **Firings.SecondHoldsAfterRound4** | 查找 | `Lookup(Statements.HoldsAfterRound4 via Second)` |
-| **Firings.FirstHoldsAfterRound5** | 查找 | `Lookup(Statements.HoldsAfterRound5 via First)` |
-| **Firings.SecondHoldsAfterRound5** | 查找 | `Lookup(Statements.HoldsAfterRound5 via Second)` |
 | **Firings.FirstHolds** | 查找 | `Lookup(Statements.Holds via First)` |
 | **Firings.SecondHolds** | 查找 | `Lookup(Statements.Holds via Second)` |
 | **Firings.TargetHolds** | 查找 | `Lookup(Statements.Holds via Target)` |
@@ -1461,17 +1435,13 @@ _表达式列是规则在 文档 记法中的定义——
 | **Firings.FiredInRound1Unit** | 公式 | `If(And(RuleEnabled, FirstIsInEffect, Or(Second = "", SecondIsInEffect)), 1, 0)` |
 | **Firings.FiredInRound2Unit** | 公式 | `If(And(RuleEnabled, FirstHoldsAfterRound1, Or(Second = "", SecondHoldsAfterRound1)), 1, 0)` |
 | **Firings.FiredInRound3Unit** | 公式 | `If(And(RuleEnabled, FirstHoldsAfterRound2, Or(Second = "", SecondHoldsAfterRound2)), 1, 0)` |
-| **Firings.FiredInRound4Unit** | 公式 | `If(And(RuleEnabled, FirstHoldsAfterRound3, Or(Second = "", SecondHoldsAfterRound3)), 1, 0)` |
-| **Firings.FiredInRound5Unit** | 公式 | `If(And(RuleEnabled, FirstHoldsAfterRound4, Or(Second = "", SecondHoldsAfterRound4)), 1, 0)` |
-| **Firings.FiredInRound6Unit** | 公式 | `If(And(RuleEnabled, FirstHoldsAfterRound5, Or(Second = "", SecondHoldsAfterRound5)), 1, 0)` |
 | **Firings.RoundOneSingleFiredUnit** | 公式 | `If(And(FiredInRound1Unit = 1, Second = ""), 1, 0)` |
 | **Firings.RoundOneOrderKey** | 公式 | `FirstSortOrder * 10 + KindSortOrder` |
 | **Firings.PendingUnit** | 公式 | `If(And(RuleEnabled, FirstHolds, Or(Second = "", SecondHolds), Not(TargetHolds)), 1, 0)` |
-| **Firings.FiredUnit** | 公式 | `FiredInRound6Unit` |
-| **Firings.Round** | 公式 | `If(FiredInRound1Unit = 1, 1, If(FiredInRound2Unit = 1, 2, If(FiredInRound3Unit = 1, 3, If(FiredInRound4Unit = 1, 4, If(FiredInRound5Unit = 1, 5, If(FiredInRound6Unit = 1, 6, 0))))))` |
+| **Firings.FiredUnit** | 公式 | `FiredInRound3Unit` |
+| **Firings.Round** | 公式 | `If(FiredInRound1Unit = 1, 1, If(FiredInRound2Unit = 1, 2, If(FiredInRound3Unit = 1, 3, 0)))` |
 | **Firings.OrderKey** | 公式 | `Round * 1000000000000000 + FirstSnapPosition * 100000000 + KindSortOrder * 10000000 + If(Second = "", 0, SecondSnapPosition)` |
 | **Firings.IsChosen** | 公式 | `And(FiredUnit = 1, TargetIsConclusion, OrderKey = TargetFirstFiredOrderKey)` |
-| **Firings.ChosenUnit** | 公式 | `If(IsChosen, 1, 0)` |
 | **Firings.CardText** | 公式 | `If(IsChosen, Concat("Worked out by the ", KindWording, " from “", FirstWords, "”", If(Or(Kind = "chain", Kind = "transitive"), Concat(" and “", SecondWords, "”"), If(Kind = "domain", Concat(" and “", FirstProperty, " has domain ", FirstPropertyDomainClass, "”"), If(Kind = "range", Concat(" and “", FirstProperty, " has range ", FirstPropertyRangeClass, "”"), If(Kind = "subproperty", Concat(" and “", FirstProperty, " is a subproperty of ", TargetProperty, "”"), "")))), "."), "")` |
 | **Firings.Name** | 公式 | `FiringId` |
 | **DisjointChecks.RuleEnabled** | 查找 | `Lookup(Rules.IsEnabled via Rule)` |
@@ -1483,11 +1453,9 @@ _表达式列是规则在 文档 记法中的定义——
 | **DisjointChecks.AlarmText** | 公式 | `If(ViolationUnit = 1, Concat("Contradiction found. ", SubjectLabel, " is recorded as both parent and spouse of ", ObjectLabel, ". Check those facts and the selected disjoint rule."), "")` |
 | **DisjointChecks.Name** | 公式 | `DisjointCheckId` |
 | **Vocabularies.Name** | 公式 | `Label` |
-| **Vocabularies.CountOfLinks** | 汇总 | `Count(VocabularyLinks via Vocabulary)` |
 | **VocabularyLinks.Namespace** | 查找 | `Lookup(Vocabularies.Namespace via Vocabulary)` |
 | **VocabularyLinks.ThingLabel** | 查找 | `Lookup(Things.Label via Thing)` |
 | **VocabularyLinks.PropertyLabel** | 查找 | `Lookup(Properties.Label via Property)` |
-| **VocabularyLinks.Iri** | 公式 | `Concat(Namespace, LocalName)` |
 | **VocabularyLinks.Curie** | 公式 | `Concat(Vocabulary, ":", LocalName)` |
 | **VocabularyLinks.TermLabel** | 公式 | `If(Thing = "", PropertyLabel, ThingLabel)` |
 | **VocabularyLinks.Name** | 公式 | `Concat(TermLabel, " ", Relation, " ", Curie)` |
@@ -1501,7 +1469,9 @@ _表达式列是规则在 文档 记法中的定义——
 | **PageTexts.Name** | 公式 | `PageTextId` |
 | **Engines.Name** | 公式 | `Label` |
 | **RulebookTools.Name** | 公式 | `Label` |
+| **Stops.Name** | 公式 | `Label` |
 | **RulebookVersions.Name** | 公式 | `Concat("v", Number)` |
+| **RulebookEdits.Name** | 公式 | `Concat(TableName, " ", RowKey)` |
 
 ---
 

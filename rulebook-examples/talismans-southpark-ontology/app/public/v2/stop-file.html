@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>South Park: a stop</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/v2/stops.css">
+</head>
+<!-- The left side of a stop whose form is a file worked on in a tool of its own (LinkML, Excel): what the file
+     holds and what can be added in it. The file goes out and comes back with the buttons under the stop.
+     Every word is the stop's own row or a PageTexts row. -->
+<body class="stops stop-editor">
+<div id="app-header"></div>
+<div class="wrap">
+  <section class="card">
+    <h2 id="name"></h2>
+    <p id="shows"></p>
+    <p id="adds"></p>
+    <p class="hint" data-text="stop-file-hint"></p>
+  </section>
+  <section class="card file-actions">
+    <button type="button" id="file-download" data-kind="download"></button>
+    <label class="dropbox" id="drop" data-kind="upload"><span data-text="stop-drop"></span><input type="file" id="drop-input" accept=".xlsx" hidden></label>
+  </section>
+</div>
+<script src="/admin-shared.js"></script>
+<script src="/v2/stop-file.js"></script>
+</body>
+</html>

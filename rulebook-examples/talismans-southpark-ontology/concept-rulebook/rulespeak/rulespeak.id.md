@@ -138,20 +138,17 @@ _This ontology in the concept form: a table of individuals, a table per class, a
 | Display Name | Atribut terdefinisi. | _The name on the portrait's Fandom page._ |
 | Page | Atribut terdefinisi. | _The Fandom page credited for the portrait._ |
 | Image | Atribut terdefinisi. | _The original Fandom image._ |
-| Crop | Atribut terdefinisi. | _The crop as an SVG viewBox: x y width height._ |
-| Width | Atribut terdefinisi. | _The original image's width in pixels._ |
-| Height | Atribut terdefinisi. | _The original image's height in pixels._ |
 | Sort Order | Atribut terdefinisi. | _Position in the credits._ |
 | Name | Sama dengan display name. | _Order 1. The portrait's name._ |
 
 <details open>
 <summary>Contoh data</summary>
 
-| Display Name | Page | Image | Crop | Width | Height | Sort Order | Name ƒ |
-|---|---|---|---|---|---|---|---|
-| Marvin Marsh | https://southpark.fandom.com/wiki/Marvin_Marsh | https://static.wikia.nocookie.net/southpark/images/d/db/Marsh-family-grandpa-marsh-w-purple-blanket.png/revision/latest | 48 -5 280 280 | 375 | 536 | 1 | Marvin Marsh |
-| Randy Marsh | https://southpark.fandom.com/wiki/Randy_Marsh | https://static.wikia.nocookie.net/southparkfanon/images/d/d6/Randy_Marsh.png/revision/latest | 0 -10 428 428 | 428 | 1057 | 2 | Randy Marsh |
-| Sharon Marsh | https://southpark.fandom.com/wiki/Sharon_Marsh | https://static.wikia.nocookie.net/southpark/images/9/99/Sharon_Marsh.png/revision/latest | 20 -10 390 390 | 439 | 1049 | 3 | Sharon Marsh |
+| Display Name | Page | Image | Sort Order | Name ƒ |
+|---|---|---|---|---|
+| Marvin Marsh | https://southpark.fandom.com/wiki/Marvin_Marsh | https://static.wikia.nocookie.net/southpark/images/d/db/Marsh-family-grandpa-marsh-w-purple-blanket.png/revision/latest | 1 | Marvin Marsh |
+| Randy Marsh | https://southpark.fandom.com/wiki/Randy_Marsh | https://static.wikia.nocookie.net/southparkfanon/images/d/d6/Randy_Marsh.png/revision/latest | 2 | Randy Marsh |
+| Sharon Marsh | https://southpark.fandom.com/wiki/Sharon_Marsh | https://static.wikia.nocookie.net/southpark/images/9/99/Sharon_Marsh.png/revision/latest | 3 | Sharon Marsh |
 
 _ƒ menandai kolom terhitung._
 
@@ -282,7 +279,7 @@ dihitung oleh buku aturan (dirujuk silang sebagai DR-N dalam Aturan Definisional
 - Setiap is grandparent of **harus** merujuk pada tepat satu thing sebagai object.
 - Setiap is ancestor of **harus** merujuk pada tepat satu thing sebagai subject.
 - Setiap is ancestor of **harus** merujuk pada tepat satu thing sebagai object.
-- Setiap portrait **harus** memiliki display name, page, image, crop, width, height, dan sort order.
+- Setiap portrait **harus** memiliki display name, page, image, dan sort order.
 
 ## 4 Aturan Definisional
 

@@ -20,8 +20,14 @@ engines. The README is the user-facing account; this file is how to work on it.
 **The tests run on demand, not after every change** (owner, 2026-11-29: "We don't need to run the app
 tests on every change. The tests can be on demand, or when needed."). Run the one test that covers what
 you changed, when you are about to commit it or when the owner asks; never the whole suite after each
-edit, and never while the owner is using the app on this machine (they start servers, a headless Chrome
-and builds, and `compare-with-her-app.mjs` writes the app's own database).
+edit.
+
+**You may always stop, build, test and start the app on this machine** (owner, 2026-12-07: "you should ALWAYS be
+able to restart the app. That's what debugging is for. We're on localhost."). A running app on 43210 is never a
+reason to hold back a build or a test, and never something to ask about: stop it, do the work, and start it again
+with `./start.sh` in the foreground (a detached one is refused by Postgres.app). Say in your report that you
+restarted it. Until this date this file said never to test while the owner was using the app, and a session waited
+on him. This is about this machine only: a published stage is production and needs his yes.
 
 - `node testing/her-app/compare-app-with-her-app.mjs --engine=all` runs her whole page
   script against a stub document and this project's real server side by side, gives both
@@ -119,7 +125,8 @@ afterwards (the admin's write path and the Add fact form do). After editing `Thi
 Her page's reasoner is a loop: apply every rule to everything known, again, until nothing is new. A
 rulebook's fields form a DAG, so the loop is unrolled: `Firings.FiredInRound<n>Unit` reads the premises'
 `HoldsAfterRound<n-1>`, `Statements.CountOfFiringsInRound<n>` counts them, and a fact holds after round n when
-it is in effect or that count is not zero (`HoldsAfterRound1` to `5`; the sixth is `Holds`). A rule application
+it is in effect or that count is not zero (`HoldsAfterRound1` and `2`; the third is `Holds`: three rounds since
+2026-12-08, owner: "we're only ever using 3"). A rule application
 that fires in one round fires in every later one, so no round reads the same fact's earlier "holds": what the
 explainer opens behind a conclusion is its rule application and its premises, never a ladder of rounds. There is no stratum by kind of rule any more: until this date inverse and symmetric
 ran first, then the chain, then domain and range, and wiring that fed an earlier stratum (an inverse
@@ -131,10 +138,12 @@ of a symmetric property, a chain over a chained property) gave a wrong answer in
   what the stated facts entail. Not zero is said on every engine and on the page (`incomplete-note`):
   never make a page that shows conclusions without it, and never "fix" a red count by hiding it. More
   rounds are more fields: `python3 tools/set-rounds.py 8` writes them (five fields a round, the Postgres
-  step's `memo_fields`, and `Graphs.Rounds`, the number the page's wording reads), then build. Never
-  write a round's fields by hand.
+  step's `memo_fields`, and `Graphs.Rounds`, the number the page's wording reads), and the town's
+  Transitive rule to the same number (`Ancestries`, `AncestryPaths`); then build the town and this project.
+  Never write a round's fields by hand, and never give the two different numbers.
 - **A two-premise rule doubles its reach each round** (both premises may be conclusions), so a
-  transitive property reaches 2^(n-1) links by round n: an ancestor 32 parents away at the outside.
+  transitive property reaches 2^(n-1) links by round n: an ancestor four parents away at the outside, three when a
+  link is stated from the child's end (the Inverse rule takes a round). The town's rounds reach 2^n links.
 - **Her order is kept.** `Firings.Round` is the round an application first fires in, and `OrderKey` /
   `SnapPosition` place a conclusion where her loop finds it. Her five rules never conclude anything
   after round 2, so her cards are in her order exactly; later rounds are ordered by round, then by
@@ -289,8 +298,8 @@ which writes `talismans-southpark-sdlaf/ontology/` (OWL, SHACL, both forms, and 
 `testing/ontology/test_town_is_her_ontology.py` holds that the town's OWL contains every triple of her ontology's
 (`ontology/effortless-rulebook.ttl`); what the town says beyond it is named in the test (today: `hasAge` is
 functional, one cell). `testing/ontology/test_town_big_school_hermit.py` holds the big school's OWL definition to HermiT
-(through the platform's `owl_reasoner.reason`): three distinct students are not a BigSchool, four are (each a BigSchoolStudent),
-and four names not declared distinct are not, which is why the file declares the town's individuals `owl:AllDifferent`. `testing/ontology/test_big_school_follows_setting.py` holds that the four is the setting plus one (`ERBFields` `MoreThanFrom`), read each time the file is made: the build's own runtime, handed the town with the setting at 3, 5 and 0, writes 4, 6 and 1. A change to what the town says in the ontology is a row of ERBTables or ERBFields, never code.
+(through the platform's `owl_reasoner.reason`): two distinct students are not a BigSchool, three are (each a BigSchoolStudent),
+and three names not declared distinct are not, which is why the file declares the town's individuals `owl:AllDifferent`. `testing/ontology/test_big_school_follows_setting.py` holds that the three is the setting itself (`Reasoning.BigSchoolAtLeast`, a school with at least that many students is big; `ERBFields` `MinCountFrom`), read each time the file is made: the build's own runtime, handed the town with the setting at 3, 5 and 1, writes 3, 5 and 1 (until 2026-12-10 it was "more than 3", four). A change to what the town says in the ontology is a row of ERBTables or ERBFields, never code.
 
 Tab 4's "The town as an ontology" (`app/lib/town-ontology.mjs`, `/api/sdlaf/ontology*`) runs that runtime over the
 LIVE rows: the properties with their axioms and where each came from, the open-world reading (OWL 2 RL, owlrl) and
@@ -329,6 +338,189 @@ said was a school" says Stan is one first.
 **Drag and drop on tab 4's graph.** Drop one person on another and pick what links them (a link pattern of
 `FactPatterns`); click a stated link to change it or take it away. Each is a `town.edit`, stated as her facts.
 Its words are the town's `PageTexts` (`link-*`). `testing/app/town-ontology.test.mjs` drives it in headless Chrome.
+
+## Two sets of pages: /v2/ is the line of stops, where the app opens; /v1/ is the previous app (2026-12-08)
+
+Owner, 2026-12-08: "The line of ten stops is where the app opens"; the four tabs, the coin and Flip stay as the
+previous app. And, the same day: "the new app should be at a different route. Like /v1/ old pages, /v2/ new pages".
+`SLICE-PLAN.md` ("One Model, Ten Forms") is the design and its order of work; this is what is built.
+
+- **`/v2/` is the new app**: every page made for the line of stops is a file of `app/public/v2/` and nowhere else.
+  **`/v1/` is the previous app**: the pages of `app/public/` itself (the four tabs, versions, a file, starting an
+  editor), which also answer at the addresses they always had (`/index.html`, `/admin.html`, `/?step=1`,
+  `/?embed=1`), so a link of before and a film's address still work. A reader who came in under `/v1/` stays there
+  (`V1` in `admin-shared.js` prefixes the header's links to pages of the previous app). A bare `/` goes to `/v2/`.
+  `admin-shared.js` and `style.css` are shared by both and stay at the root. A new page of the line goes in `v2/`;
+  never add one to the root.
+
+- **The stops are rows**: the rulebook's `Stops` table (number, names, what it shows, what can be added there, the
+  page its left side shows, the form it acts on, the kind of file it has). `GET /api/stops` gives them in order.
+  A new stop, another order or another left side is a row, never code.
+- **Every stop is one page**, `/v2/?stop=<StopId>` (`app/public/v2/index.html`, `stops.js`): the header with the line of stops
+  as the second row of its band (`RulebookAdmin.header` with `stops` and `stop`), the stop's own editor in the left frame
+  (`Stops.EditorPath`, a page of `/v1/` or of `/v2/`), the town's graph in the right frame on every stop (`/v1/sdlaf.html?frame=graph`), and under
+  them the stop's file buttons and Next. The page decides nothing about the town.
+- **A page inside a stop is the same page, framed** (`?frame=editor`, `?frame=graph`, `?frame=tables`;
+  `admin-shared.js` `FRAME`, `v2/framed.css`): its header is at work (words, engine, the look at how things stand) but
+  only its tray is drawn. It tells the stop's page when it changed the rows (`erb-changed`), and the stop's page has
+  the page beside it look at once (`erb-look`) and hands on the engine picked in the header (`erb-engine`). Never
+  write a second copy of a page for a stop: frame the one there is, and put what differs in `framed.css`.
+- **The town's graph beside a stop is where the town is edited by hand** (`sdlaf.js`, `GRAPH`: `?frame=graph`;
+  owner, 2026-12-09). The totals; under them the graph, which keeps its room and stays at the top (a frame too
+  short scrolls), with what follows as a narrow panel to its right that scrolls on its own (small plain text in the
+  conclusion's colour, its two ends in bold, the rule on hover; there only while something follows); then the rule
+  switches, always there (a name and a tick; what a rule says is its hover, the label's `title`). **What follows is resizable** (the bar down its
+  edge, `.follows-bar`, kept as `southpark.follows`; double-click puts it back) and starts wide enough for most of
+  its lines on one line. **Who is picked stands out** (the rest step back, their links are strong, nobody wears a
+  border until there is something to say with it) and **a rule or conclusion pointed at overrides the pick** for as
+  long as it is pointed at (`#graph.lighting` in `framed.css`: `.lit` is full strength whoever is picked). **Hover is how this
+  app says more without taking room**: a new explanation is a hover, not a paragraph. What somebody is (stated, or
+  concluded by Domain and range or Subclass) is a node of its own with an "is a" line, as on her page (`class:<Name>`
+  nodes; no ring, no pencil). Whoever is picked on the graph is found on the page beside it (`erb-select`, relayed
+  by the stop's page; `reveal` in `admin-shared.js` searches any page, and a page of text answers with its own
+  `window.erbReveal`). A person dragged by the middle moves and stays; a click in
+  the middle picks them and a click on the canvas lets go, as on the town's own page; an arrow drawn from the RING
+  round a person (`.ring`, `data-link-from`) is the link to be (`rubber`: edge to edge), and the menu it opens is a
+  small menu with an x and a bin; the pencil on a person, pointed at, opens their card beside them (`popPerson`: the
+  People tab's own card, not modal; Close, Escape or a click outside closes it); whoever no link names waits under
+  the picture; the how-to is the one pop-up (`body[data-pop-open]`; never `data-pop` on the body: the buttons carry
+  that). **The two sides of a stop are resized by the bar between them, and either can have the whole page**
+  (`stops.js`: kept in the browser as `southpark.stops.split`, so the next stop is the same). **The Postgres stop is the town's whole model**
+  (`TABLES`: `?frame=tables`): one table at a time, and a candidate row is listed only when a fact pattern of its
+  table marks it (`tableView`). Both are the town page itself with a mode, never a copy, and neither changes tab 4
+  of the previous app; their looks are in `v2/framed.css`, their words in the town's `PageTexts`.
+- **A stop's file goes out and comes back through the header's own controls** for the stop's form (the ones in
+  More): the buttons under a stop press them (`FILES` in `stops.js`). There is one export and one import of each
+  format, the `FORMS` loop in `server.js`.
+- **Her page is `/v1/` (and `/index.html`)**, never the bare `/`: the previous app's first tab and every test of
+  her page say `/index.html`.
+- **The two apps link to each other from the same More** (owner, 2026-12-09: "The versions need to consistently
+  link to one another. A shared more button."): More opens on two cards with a picture each, the app you are in and
+  the other one, and the previous app's band also carries the link to the line of stops in plain sight (`#to-v2`).
+  There is no settings page: More is where the settings are.
+- **A page that is no stop and no tab stays in the app it was opened from** (the versions, a file, starting an
+  editor; owner, 2026-12-09: the versions page opened from a stop wore the previous app's header). The header
+  remembers the app and the stop for the browser tab (`southpark.at` in `sessionStorage`); with nothing remembered
+  such a page is the line of stops, and under `/v1/` it is the previous app. Its Back goes to the stop, or the tab,
+  it was opened from.
+- **A table editor inside a stop gives the rows the room** (owner, 2026-12-09; `?frame=editor` on the ontology
+  form and the concept form: `compactEditor`, `rowOf` and `binCell` in `admin-shared.js`, the last section of
+  `v2/framed.css`). No paragraph over the rows (a table's description is its name's hover); the name, the filters and
+  Add a row are one line; a bin ends each row; three switches lead the tools, kept in the browser
+  (`southpark.editor`): the list of tables, the card of what the table is, the key column (which also shows while a
+  row is added). Each switch is named by what it switches (the list's and the card's own labels, the key field's
+  name), so they need no words of their own. The same pages as tabs of the previous app are as they were.
+- **Text on a stop is shown as code** (`v2/code.js`, `CodeView`: Turtle, YAML, JSON coloured by what each piece
+  is; `read` for a text that is read, `edit` for a textarea, which keeps its id and value over a coloured sheet).
+  A new text view uses it; never a bare `<pre>` or `<textarea>`.
+- **South Park (stop 1; the Bespoke App, then Schooling, on 2026-12-10, when the owner made it the first stop and named it for the town; StopId `southpark`) is South Park Street** (2026-12-10; `talismans-southpark-sdlaf/street/`, served at
+  `/sdlaf-model/street/`: a page of the model's own, like the office, so it may name the model's tables). It does something
+  with the town other than edit it, and everything it does is client-side orchestration of facts the model already says
+  (`GET /api/sdlaf`): `plan.js` decides who lives with whom (spouses together; every child lives with their parents, at a school or not
+  (owner, 2026-12-10); everybody else has a house of their own) and `street.js` runs the day (who walks, who rides the
+  school bus when `IsBigSchool` says the school is big, back home in the afternoon). It states no fact and holds no rule of the
+  ontology: a place somebody attends that is not known to be a school yet is no house and no school, and is said so. A change
+  to the town on any tab is on the street within seconds. `node --test testing/app/street.test.mjs` holds the rules (Node, on
+  rows made for the purpose) and the day (a real browser, on the real model). The school office page stays in `office/`,
+  unlinked from the line.
+- **The street edits the town in one way (2026-12-10)**: anybody is dragged onto a school or any other building (`startDrag`, `moveStudent` in
+  `street.js`): one `POST /api/sdlaf/edit` (remove the child's `Enrollments` row at the old school, insert one at the new), then the street
+  looks again at once, so which schools are big is the model's own answer; the stop's graph is told (`erb-changed`). Nothing else on the street
+  writes. A child whose school is big wears a bus badge, read from the model's `AttendsBigSchool` (`plan.people[].bigSchool`). The speed is 4x with
+  FF for 10x, kept in `localStorage` (`southpark.street.fast`); there is no speed to choose. `testing/app/street.test.mjs` drags with the mouse
+  (`drag` in `testing/app/browser.mjs`). Open: the same badge on the graph's nodes and the cards of the town page (`FactPatterns` would name it).
+- **Who lives where on the street (2026-12-10)**: `plan.js` joins spouses (unless `apart`), then each child to a parent, except a child who is a parent
+  too (so a grandparent lives alone); a child whose parents live in two houses is `shared` between them and the street picks the house at
+  random at every layout and every new day. `apart` (a spouse dragged out of the house, onto the sky or any other house; back on their spouse's
+  house to undo) is the street's own state in `localStorage` (`southpark.street.apart`): the town has no fact for where people live, so none
+  is written. One parent of the house a walking child is at, who is not at school, walks with them (`L.escort`: there, home, to school at the
+  bell, home together; the walk takes at most 0.12 of the day so there is time to go and come back).
+- **Empty building (2026-12-10)**: a defined class of the town model (`Individuals.IsEmptyBuilding`: a school nobody attends; `FactPatterns` row
+  `defined:isA:EmptyBuilding`, words `class-name-EmptyBuilding`), shown beside School on a card like Big school, never stated, and the same on all
+  three engines (`testing/app/empty-building.test.mjs`). It is the town's alone: her ontology has no closed-world "nobody attends", and the town's
+  `ERBFields` has no row for it (OWL cannot conclude absence), so the town's OWL does not carry it. On the street (`plan.schools[].empty`) it is a shuttered school that takes a drop like any other; a place nothing says is a school (no class stated or concluded) is drawn as a person, so it must be stated a School first.
+- **Riders are in the bus (2026-12-10)**: a child on the bus is drawn at a window of it (side on: along its six windows; end on: at the windscreen or rear
+  window), clipped to them (`bus-clip-<school>`, its polygons moved with the bus each frame) and carried exactly with it, never easing after it (they ease in over
+  a quarter second as they step on, `p.ride`). The bus turns through every angle (it is drawn for the heading it has), corners are swung wide
+  (`rounded(..., 30)`) and the end of each road is a turning circle (`L.pads`, drawn, with `uTurn`'s wide half ellipse). `testing/app/street.test.mjs` samples them
+  while it moves at 10x.
+- **Night and plants (2026-12-10)**: the ground, sidewalks, road, mountains and plants go dark with the sky (`daylight`, `lightTheGround`, once the hour moves
+  by a hundredth). Small trees and shrubs (`drawPlants`) fill the yard behind the second row and beside the buildings, deterministic for a street's width,
+  never in the alley beside a building (`zx`), in front of a building or in its playground.
+- **The street is two rows and a U (2026-12-10; owner: more mobile friendly)**: the houses on top, the schools and other buildings on a second row (the first
+  moved down by `DY`, in the group `layers.row2`), and the street a U round the right side: the road under the houses, down the right, the road under
+  the second row. Children who walk go out of the house, along the sidewalk to the zebra crossing at the side of the school (`zx`), across, down the
+  alley beside the building and along its front. A bus keeps to the street and to its right (the halves of each road): out of its place in front of
+  the school, to the left of the front door (`lotX`), to the end of the road under the second row, round (`uTurn`), east, up the right, west along
+  the houses (a stop each), to the end, round, and back; it passes its place and reverses into it (`rev` points: the nose stays west while it
+  moves east). It is a box drawn for the angle it has (`drawBus`, `busGeom`: a side, a corner of it, the front, the rear, with windows, lights and wheels on the faces that show), so it turns through every angle (`b.h`, smoothed).
+  At school the children stand at the front (`STAND`), walk in through the front door, along behind the wall (each person is wrapped in a group that
+  is clipped to the school's windows and door while they are inside: `windowRects`, `clipId`), out at the side to the playground, and back the same way
+  (`schoolPath`, `schoolTimes`). The day runs at three speeds, and the button says the one it is at: > is 2x (where it starts), >> is 4x, >>> is 10x, then back (`SPEEDS`, `southpark.street.speed`).
+- **Street details (2026-12-10)**: the pencil on an avatar opens that person's card right beside them, in the street (`showCard`: the town page framed as
+  `?frame=card`, kept loaded and asked for the next person by a message; never a card on the graph, which may be collapsed). At school the children play in the
+  playground (`playSpot`: swings, ladder and slide, seesaw, running about; `where()` still says "at school", the drawing does the play). A school becoming big
+  or small is staged (`visualBig`, `watchBig`): small -> big, the building grows and then the neon sign flickers on; big -> small, the sign flickers out and then
+  the building is small.
+- **People have bodies, and live in the house small (2026-12-10; owner's idea)**: each person is a big head on a small body (`bodyOf` in `street.js`: a coat of their
+  own colour, arms and legs that swing while they walk). At home they are a small version of themselves behind the wall of their house; to go out
+  they come to the front door and out of it, growing and growing a body (their size and the body's opacity follow how far out of the house they are:
+  `INSIDE_Y`..`LAWN_Y`), and to go home they walk to the door and shrink back in (`render`). `where()` still answers where somebody stands (the
+  lawn); the drawing alone does the door. A house has two floors for up to four people (`nests` in `layout`): the children (and the guests, children
+  of parents who live apart) upstairs, the adults downstairs, in the corners; they are 0.7 of full size (`INSIDE`), close in towards the middle (`IN_X`), and labelled in white (`.name-in`). Feet are on the lawn and sidewalk (`LAWN_Y`, `WALK_Y`, `CURB_Y` are the head's height).
+- **Street structures (2026-12-10)**: every individual that is not a person is a structure (`plan.structures`: `kind` `school` for a place known
+  to be a school, `building` for a place somebody attends that nothing says is a school yet; the street draws a plain building for the
+  latter and used to draw nothing). A kind is one entry of `STRUCTURES` in `street.js` and a `kind` in `plan.js`; a school has a
+  playground. A big school is a bigger building (two floors, 110 wider) with a parking lot in front of its playground: the bus is in the lot whenever it is not on its route and drives out onto the road a little (`DRIVE`) before it is wanted (`busAt`). The BIG neon sign flickers for 1500 ms (`FLICKER_MS`, `neon-on` and `neon-off`) and a redraw of the street joins a flicker
+  part way (`flickering`, a negative `animation-delay`): until 2026-12-10 the next redraw (any change to the town) cut it to a ~250 ms blink.
+- **A property whose values are individuals is a link on the town editor** (2026-12-10; owner: a sibling added through Discuss "did not
+  show up in the UI at all"). One of her properties the model has no table for (`FactPatterns` kind `properties`, `ValueIsIndividual`)
+  is stated as an other fact; `otherLinks()` in `sdlaf.js` makes a link pattern from that row and the property's own (same fields,
+  `PropertyField` set), so the graph draws it, a drop of one person on another offers it, the cards list it and it is stated and taken
+  away like any link. Open: the Symmetric rule's mirror of such a property (the model has no field that concludes it, as
+  `Friendships.MirrorIsConcluded` does for friends), so Shelly's card does not say "is sibling of Stan" yet. `testing/app/other-links.test.mjs`.
+- **Discuss is a conversation that changes the town, and a button, not a stop** (owner, 2026-12-10: "back to 10 tabs + a chat icon on the right"; it was stop 11 for a day). `chatButton` in `admin-shared.js` ends the second row of the band on every page of `/v2/` and opens a small panel under it holding `v2/stop-discuss.html?frame=editor`; the panel goes on a click anywhere else (another frame tells the page with `erb-pointer`, as every framed page does; the window losing focus and Escape do too) and comes back with the conversation, which the page keeps loaded and the tab keeps (`sessionStorage`). Its words are `chat-*` in `PageTexts`. A stop's hover is `Label: Shows`, so a stop that is only its number when the band narrows still says its whole name. `testing/app/discuss.test.mjs` drives it with real clicks. (owner, 2026-12-10: "we talk to the chatbot about the
+  conceptual changes, and it updates the model"). `v2/stop-discuss.*` is the panel's page; `POST /api/discuss` (`lib/discuss.mjs`) runs a
+  language model with seven tools (describe the town; state or unstate a fact; switch a rule; add a person; add a property for people
+  or for schools; set a setting). Each tool is an operation the pages already use, handed in by `server.js` (`explainer.addFact`,
+  `switchFact`, `switchRule`, `addThing`, `concepts.edit` addColumn, `town.edit`) and each is one `write()`, so what the chat did is
+  undone and saved like any other change; the model decides nothing the pages cannot. **The model is reached with
+  `ANTHROPIC_API_KEY` from the app's environment, read when a message is sent (owner's explicit yes, 2026-12-10)**; a missing key is
+  an error that says so, with no other route and no stand-in. `DISCUSS_API_URL` names another Messages-API address and exists only so
+  `testing/app/discuss.test.mjs` can stand in for the service (nothing in a test uses a key or costs anything). A property added by
+  the conversation or from a card is the concept form's `addColumn` (`Person` or `School`), never a table made by code.
+- **The model's rulebook editor is made level with the town when it is opened, and at no other time** (2026-12-10; owner: "leave the
+  editor out of all updates except when the rulebook tab is selected directly", after keeping it level on every write had it in the way
+  and the editor stopped starting): `followTownEditor` in `server.js` (over `mirrorOf` in `lib/engines.mjs`, the Postgres engine's own
+  mirror) runs when `GET` or `POST /api/editor` is asked for that form (`openedEditor`), which `editor.html` does when the stop or a
+  link opens it, before the page goes to the editor. The state of an editor that follows says `follows: true`, so the header's
+  link to it goes through `editor.html` even while it runs (`editorHref`). No write and no look of the header touches the editor's
+  database (`GET /api/admin/changes` says how it stood at the last opening as `editor`). It writes no file. An editor that is not
+  running is no error; one rebuilt from the file loads the file's rows and the next opening puts the town's back; one built before
+  the town's schema changed is asked to rebuild once. Tests start the app with `SDLAF_EDITOR_PG_PORT=1` (`startApp`) so they never
+  touch a real editor's database. **An editor's launcher is given the app's own `effortless` command** (`cliEnv`, as the jobs are):
+  without Docker `edit-rulebook.sh --host` needs it, and a preview's trimmed PATH has none.
+- **Docs (stop 10) is the model's documentation in all 16 languages**, with the language picker: the build step
+  `townrulebooktodocumentation` runs `rulebook-to-documentation -p languages=all -p rulespeak=true` on the model's rulebook and
+  writes `app/public/town-docs/` (the 25 MB `documentation.html` is not committed, like the ontology's; a published stage makes
+  it at publish because it is inside the app's folder). The model's own folder keeps its English `rulespeak.html`.
+- **Stops made for the line** are `v2/stop-*.html` with their script: `stop-owl` (the ontology's Turtle edited on the
+  page: Apply the text is `POST /api/owl/import`, the platform's one reader; the SHACL beside it is the town's and
+  only read), `stop-linkml` (the stop's form as a LinkML schema and data, written by the server's `linkml-export`
+  job from the live rows; the data is edited on the page and Apply the text is the `linkml-import` job, the same
+  two jobs the header's More starts; the schema is read) and `stop-file` (a stop whose form is a file worked on in a
+  tool of its own).
+- The line's words are `line-*`, `stop-*`, `brand*` and `app-*` in `PageTexts`. The campaign's words (the drinks of the
+  coffee post, see `SLICE-PLAN.md`) never appear in the app.
+- **A job that takes a file may say what the file is after its kind** (`linkml-import?name=data.json`):
+  `RulebookAdmin.jobs` finds the job by the kind alone. Until 2026-12-08 it looked the whole address up, so the
+  header's own Import LinkML data ran the job, showed an error and never loaded the result.
+- `node --test testing/app/stops-page.test.mjs` holds all of it in headless Chrome.
+- **`node --test testing/app/lap.test.mjs` is the lap** (several minutes): from Start blank, one change at each stop,
+  made the way that stop makes it, and after EVERY change the ontology's OWL, the concept form's LinkML data and the
+  town's workbook each go out and come straight back with no error and nothing changed. A stop that gains a way to
+  change the town gains its step there; what a stop cannot do yet is a `todo` in that file with the reason, never a
+  gap. Run it before a change to an export, an import, `FORMS`, `sdlaf.mjs` or either rulebook's facts is pushed.
 
 ## Four tabs, four sides of one town, and the SDLAF model: `talismans-southpark-sdlaf/` (2026-11-29)
 
@@ -369,6 +561,12 @@ store and no rule engine. Its README maps each fact and rule to its field.
   an edit to the model's rows is stated back at once (`town.edit`), and what her ontology refuses changes
   neither. At start and at build, the town file is laid first (see "The town model is the whole truth"). The SDLAF file keeps what is its own: its schema, its formulas, `FactPatterns`,
   its page's words (`PageTexts`) and any column no pattern names.
+- **A town setting is a field of both rulebooks' one-world row (2026-12-10).** "A big school has at least N students" is
+  `Reasoning.BigSchoolAtLeast` in the town and `Graphs.BigSchoolAtLeast` in the ontology (a `FactPatterns` row of kind `setting`
+  names the town's field; the ontology's has the same name). `project` reads it from the ontology and `state` writes it back, so
+  a changed setting is an unsaved change, is in the version a Save makes, and Switch brings it back. It was held only in the
+  town until then, so changing it showed nothing to save. A new setting is a field on both rows with the same name, a `setting`
+  pattern, and the project's build. `testing/app/setting-is-unsaved.test.mjs`.
 - **Make v1 writes both files** (and the concept file); Save writes none (see "The rulebook's
   versions"). `node tools/ontology-to-sdlaf.mjs --check` in the SDLAF folder says whether the two
   are level; a test fails when the committed files are not.
@@ -388,8 +586,9 @@ store and no rule engine. Its README maps each fact and rule to its field.
   switched off (so the record tables keep switched-off rows).
 - **The model's page (`app/public/sdlaf.js`) is drawn from `FactPatterns` and the rows.** Which
   rule answers for a conclusion, which count rolls it up and which totals head the page are
-  columns and rows of `FactPatterns` (`Rule`, `CountField`, kind `total`); a picture's crop is a
-  lookup on `Individuals`. When the page wants to show something the rows do not say, add the
+  columns and rows of `FactPatterns` (`Rule`, `CountField`, kind `total`); a picture is a lookup
+  on `Individuals`, drawn with the one crop every picture has (2026-12-08: as wide as the circle, from the top,
+  `xMidYMin slice`; `testing/app/portraits.test.mjs`). When the page wants to show something the rows do not say, add the
   field to the SDLAF rulebook; never read it out of a formula's text or join rows in the page.
   Its words are the SDLAF rulebook's own `PageTexts` (optional `group-<Table>` and
   `stat-<Field>` rows name a table or a count in plain words).
@@ -433,6 +632,24 @@ store and no rule engine. Its README maps each fact and rule to its field.
   of this app), `"newtab"` (opens beside it) or `"back"`; a button that moves a file carries
   `"download"` or `"upload"`. The stylesheet draws the mark and `nameKinds` gives it its
   words (`kind-*` in `PageTexts`). Never make a link look like a button, or a button like a link.
+- **A version is named, and Save is the Versions page; Undo and Redo go change by change** (owner, 2026-12-09).
+  The header's Save is a split button, "Save v<n>" (the next version, `pending.number`) and a ▾ that carries the red count
+  of unsaved changes (10+ past ten; owner, 2026-12-10). The ▾ opens a popup in place (the change list, the name field focused,
+  Save, Discard, a link to the versions page); the main part and Ctrl or Command S (`goSave` in `admin-shared.js`; a text
+  typed on a stop is taken in first, through `window.erbSave`) open `/versions.html?save=1&return=<the page you were on>`, where the next version is a
+  row of its own (`versions.pending` from `GET /api/versions`): a name is required (the server refuses a Save with
+  none, `versions-name-required`; rows that say what a version says are that version and need none; a version
+  taken in from a file names itself), Save v<n> goes back to `return`, and Switch, Make v1 and Reset wait (the
+  server refuses them too) until the changes are saved or discarded. **Undo and Redo** are `RulebookEdits`, a
+  table of the rulebook kept in the app's database like `RulebookVersions` (`DATABASE_TABLES` in `hub.mjs`; one
+  shared reader of such tables, `lib/dbtable.mjs`; the record is `lib/edits.mjs`): `write()` in `server.js` diffs
+  the rows before and after each write (`Workspace.diffSince`) and records it as one change; `POST
+  /api/edits/undo|redo` applies it the other way (`applyEntries`). A change that makes the rows a new baseline
+  (a Save, a Discard, a Switch, a file taken in) starts the record over (`Workspace.baseline`); a new change
+  drops what was taken back. Because every write records, **a write needs the database**: with it unreachable the
+  change is refused and undone, in words. The rows a change made only for the rules to read (candidates) are
+  counted apart from the ones the reader changed (`isDerivedEntry`). `testing/app/undo.test.mjs` and
+  `save-flow.test.mjs` hold it.
 - **The rulebook's versions: version 1 is the file, the rest are rows of the app's database**
   (`app/lib/versions.mjs`, `/versions.html`; owner, 2026-11-29: "THE PLATFORM and THE RUNNING APP
   are two VERY DIFFERENT things ... v2, v3, v4 are EPHEMERAL at the project level"). Version 1 is
@@ -453,6 +670,14 @@ store and no rule engine. Its README maps each fact and rule to its field.
   the town (not rows, not hashed, not mirrored by an engine, not in Excel or the concept form).
   `.rulebook-versions/` on disk was the store until 2026-11-29 and is no longer read. The committed
   rulebook files carry version 1: keep it so.
+- **Take data and Take rules (versions page, 2026-12-10)**: `POST /api/versions/<n>/take/data|rules` (`takeFromVersion` in `server.js`) lays
+  just a version's facts over today's rules, or just its rules over today's facts, as unsaved changes (no `settle`), so Save names the
+  combination as the next version, or goes to the version that already says the same (the pending row's `twin`). Which tables are the
+  facts and which the rules are the `__meta__` rows `version-fact-tables` and `version-rule-tables`, read from **version 1** (a saved
+  version's own `__meta__` is its content and may predate them); every other table (words, layout) is untouched. After the rows are laid
+  `syncCandidates` runs; stated facts it would drop (`lostStated`: no property or person left to stand on) make the take refuse, by name,
+  with nothing changed. Known limit: Switch lays a version's `PageTexts` too, so a saved version that predates a new page text lacks it.
+  `testing/app/take-versions.test.mjs`.
 - **What a reader opens with the explainer is the rule, never the sentence that words it** (owner, 2026-11-30: the film
   drilled into "Marvin is grandparent of Stan" and spent its layers on how the English is spelled). A conclusion is marked
   as the fact that holds (`Statements.Holds` on tab 1; the conclusion flag its `FactPatterns` row names on tab 4); the card
@@ -543,10 +768,14 @@ store and no rule engine. Its README maps each fact and rule to its field.
 - **One header on every page** (owner, 2026-11-28: "the header being consistent across the whole
   UI/UX", with the engine, saving the changes "from anywhere anytime there are changes", Excel and
   the rulebook editor in it). `RulebookAdmin.header` (`admin-shared.js`) draws it into each page's
-  `#app-header`: row 1 is the four tabs, then Graph (tabs 2-4), the version, Save with its list of
-  what is unsaved, and More (the form's Excel both ways, its rulebook editor, documentation,
-  explainer and file, and the versions); row 2 is the engine and Compare; then the tray (`#message`,
-  `#conflict`, `#conformance`). A page that is no tab (versions, a file, starting an editor) goes
+  `#app-header` as ONE Effortless band (owner, 2026-12-09: the plain header "SORT of LOOKS like it is part of the
+  legacy app itself"; "The pills and the save, versions, settings, more are just a single Effortless Header"): the
+  mark, Effortless and the app's name; the engine and Compare; Graph (tabs 2-4); the version with Save and its list
+  of what is unsaved, as one control; and More (the two apps, Start blank, the form's Excel both ways, its rulebook
+  editor, documentation, explainer and file, and the versions). Its second row is the app's way round: the line of
+  stops on `/v2/`, the four tabs on `/v1/`. The two apps wear the band in two colours (`data-app`, `.band` in
+  `style.css`); neither is the colour of the page under it. Never put a control on the band that More can hold, and
+  never style a page's own content like the band. Under it, the tray (`#message`, `#conflict`, `#conformance`). A page that is no tab (versions, a file, starting an editor) goes
   back to the tab it came from (`?from=`, the header's `#back`). Owner, 2026-11-29: "the 'more' tab
   can expand a popup with all of the OTHER places to go based on which of the 4 tabs we're on". `GET /api/frame?form=` gives it everything in one request: the
   ontology's `PageTexts`, the form's engines (the model computes on its own), its tools and
@@ -557,6 +786,15 @@ store and no rule engine. Its README maps each fact and rule to its field.
   `sub-*` in `PageTexts`; `node --test testing/app/admin-page.test.mjs` holds "a change made
   anywhere is saved from anywhere". The count to save (`unsavedTotal`) is the ontology's rows
   plus the model's that follow them; a Save and a file taken in (`takeHub`) settle both.
+- **Start blank is a row, not code** (2026-12-08). Start blank (`#blank`, in the header's More on every page) runs the
+  `Scenarios` row `blank`: fact baseline `all-off` and a `ScenarioRuleSettings` row per rule, off. Its `ButtonGroup`
+  is `header`, a group her page does not draw, so tab 1 keeps her seven buttons. A rule added to `Rules` needs its
+  `blank:<rule>` row, or Start blank leaves it on: `node --test testing/app/admin-page.test.mjs` holds that every
+  rule is off afterwards. It is the first step of the walk in `SLICE-PLAN.md` ("One model, ten forms").
+- **Two parts of work run on this app at once (owner, 2026-12-08)**: Part A keeps the legacy app (as the five-part
+  series films it), Part B builds One Model, Ten Forms (the line of ten stops) and its ten-part series.
+  `SLICE-PLAN.md` says who owns which files and how both land on `main` ("Working together": rebase, fast-forward,
+  push every stable slice, commit only your own files). Read it before changing a page.
 - **Nothing in the server waits on another process without a time limit.** `layOut`
   (`app/lib/hub.mjs`) runs `scripts/rulebook_layout.py` synchronously inside Make v1 (it ran inside every Save then); on
   2026-11-27 it piped the document to the script's stdin, the pipe stalled twice while the

@@ -42,7 +42,7 @@ SELECT
   t.reasoning_id,                                                               -- Key of the world.
   calc_reasoning_name(t.reasoning_id) AS name,                                  -- The world's name.
   t.label,                                                                      -- The name the page shows.
-  t.big_school_more_than,                                                       -- A setting of the town: a school with more than this many students is a big school.
+  t.big_school_at_least,                                                        -- A setting of the town: a school with at least this many students is a big school.
   t.inverse_is_on,                                                              -- Her Inverse rule: a parenthood stated from one end is also true from the other.
   t.symmetric_is_on,                                                            -- Her Symmetric rule: a marriage or a friendship is true for both people.
   t.chain_is_on,                                                                -- Her Property chain rule: a parent of a parent is a grandparent.
@@ -51,7 +51,6 @@ SELECT
   t.subproperty_is_on,                                                          -- The Subproperty rule, which this rebuild added: a parent is also an ancestor (isParentOf is a subproperty of isAncestorOf).
   t.transitive_is_on,                                                           -- The Transitive rule, which this rebuild added: an ancestor of an ancestor is an ancestor (isAncestorOf is transitive).
   t.subclass_is_on,                                                             -- The Subclass rule, which this rebuild added: a member of a class is a member of the class it is a kind of (a Student is a Person).
-  calc_reasoning_count_of_individuals(t.reasoning_id) AS count_of_individuals,  -- Individuals in the world.
   calc_reasoning_count_of_people(t.reasoning_id) AS count_of_people,            -- Individuals known to be a Person, asserted or concluded.
   calc_reasoning_count_of_schools(t.reasoning_id) AS count_of_schools,          -- Individuals known to be a School, asserted or concluded.
   calc_reasoning_count_of_stated_parent_of(t.reasoning_id) AS count_of_stated_parent_of,-- Stated isParentOf facts.
@@ -69,6 +68,7 @@ SELECT
   calc_reasoning_count_of_parent_of_conclusions(t.reasoning_id) AS count_of_parent_of_conclusions,-- isParentOf facts the Inverse rule concludes.
   calc_reasoning_count_of_mirrored_marriages(t.reasoning_id) AS count_of_mirrored_marriages,-- isSpouseOf facts the Symmetric rule concludes.
   calc_reasoning_count_of_mirrored_friendships(t.reasoning_id) AS count_of_mirrored_friendships,-- isFriendOf facts the Symmetric rule concludes.
+  calc_reasoning_count_of_mirrored_other_facts(t.reasoning_id) AS count_of_mirrored_other_facts,-- Facts about her other properties that the Symmetric rule concludes.
   calc_reasoning_count_of_grandparent_conclusions(t.reasoning_id) AS count_of_grandparent_conclusions,-- isGrandparentOf facts the Property chain rule concludes, each pair once.
   calc_reasoning_count_of_person_conclusions(t.reasoning_id) AS count_of_person_conclusions,-- Individuals concluded (not asserted) to be a Person: by the Subclass rule, from being a Student.
   calc_reasoning_count_of_student_conclusions(t.reasoning_id) AS count_of_student_conclusions,-- Individuals concluded (not asserted) to be a Student: by the Domain and range rule.
@@ -85,7 +85,7 @@ SELECT
   calc_reasoning_count_of_self_parenthoods(t.reasoning_id) AS count_of_self_parenthoods,-- Parenthoods of someone with themselves.
   calc_reasoning_count_of_big_schools(t.reasoning_id) AS count_of_big_schools,  -- How many big schools the town has.
   calc_reasoning_is_consistent(t.reasoning_id) AS is_consistent,                -- No contradiction of her disjoint rule, and nothing the ontology's axioms forbid.
-  calc_reasoning_count_of_pending_ancestries(t.reasoning_id) AS count_of_pending_ancestries,-- Ancestors the Transitive rule concludes and six rounds did not reach (a line of more than 64 links).
+  calc_reasoning_count_of_pending_ancestries(t.reasoning_id) AS count_of_pending_ancestries,-- Ancestors the Transitive rule concludes and three rounds did not reach (a line of more than 8 links).
   calc_reasoning_is_complete(t.reasoning_id) AS is_complete,                    -- True when nothing is left to conclude: no two ancestries that hold meet without the ancestry they make up holding too.
   calc_reasoning_summary(t.reasoning_id) AS summary                             -- The whole world in one line.
 FROM reasoning t;
@@ -102,9 +102,6 @@ SELECT
   t.display_name,                                                               -- The name on the portrait's Fandom page.
   t.page,                                                                       -- The Fandom page credited for the portrait.
   t.image,                                                                      -- The original Fandom image.
-  t.crop,                                                                       -- The crop as an SVG viewBox: x y width height.
-  t.width,                                                                      -- The original image's width in pixels.
-  t.height,                                                                     -- The original image's height in pixels.
   t.sort_order                                                                  -- Position in the credits.
 FROM portraits t;
 
@@ -124,9 +121,6 @@ SELECT
   calc_individuals_portrait_image(t.individual_id) AS portrait_image,           -- The picture's address.
   calc_individuals_portrait_name(t.individual_id) AS portrait_name,             -- Whose picture it is.
   calc_individuals_portrait_page(t.individual_id) AS portrait_page,             -- The page the picture is linked from.
-  calc_individuals_portrait_crop(t.individual_id) AS portrait_crop,             -- The part of the picture to show: x y width height.
-  calc_individuals_portrait_width(t.individual_id) AS portrait_width,           -- The picture's width.
-  calc_individuals_portrait_height(t.individual_id) AS portrait_height,         -- The picture's height.
   calc_individuals_symmetric_is_on(t.individual_id) AS symmetric_is_on,         -- The Symmetric rule's switch.
   calc_individuals_domain_range_is_on(t.individual_id) AS domain_range_is_on,   -- The Domain and range rule's switch.
   calc_individuals_subclass_is_on(t.individual_id) AS subclass_is_on,           -- The Subclass rule's switch.
@@ -167,16 +161,15 @@ SELECT
   calc_individuals_grandparent_count(t.individual_id) AS grandparent_count,     -- Grandparents the Property chain rule concludes.
   calc_individuals_descendant_count(t.individual_id) AS descendant_count,       -- Everybody this individual is an ancestor of, stated or concluded by the Subproperty and Transitive rules: with both off and nothing stated, nobody.
   calc_individuals_ancestor_count(t.individual_id) AS ancestor_count,           -- Everybody who is an ancestor of this individual, stated or concluded by the Subproperty and Transitive rules.
-  calc_individuals_recorded_descendant_count(t.individual_id) AS recorded_descendant_count,-- Everybody below this individual in the family tree as recorded, at any depth: the closure of the parenthood rows (Parenthoods.LineageClosure), whatever the rule switches say. With Inverse, Subproperty and Transitive on and no ancestor stated outright it equals DescendantCount, which is the same answer reached in rounds: a test holds the two to each other.
-  calc_individuals_recorded_ancestor_count(t.individual_id) AS recorded_ancestor_count,-- Everybody above this individual in the family tree as recorded, at any depth: the closure of the parenthood rows, whatever the rule switches say.
   calc_individuals_stated_spouse_count(t.individual_id) AS stated_spouse_count, -- Marriages this individual stated.
   calc_individuals_mirrored_spouse_count(t.individual_id) AS mirrored_spouse_count,-- Marriages stated by the other partner that the Symmetric rule mirrors to this one.
   calc_individuals_spouse_count(t.individual_id) AS spouse_count,               -- The is spouse of links this individual's card lists: the marriages it stated, and those stated by the other partner that the Symmetric rule concludes for it.
   calc_individuals_stated_friend_count(t.individual_id) AS stated_friend_count, -- Friendships this individual stated.
   calc_individuals_mirrored_friend_count(t.individual_id) AS mirrored_friend_count,-- Friendships stated by the other friend that the Symmetric rule mirrors to this one.
   calc_individuals_friend_count(t.individual_id) AS friend_count,               -- The is friend of links this individual's card lists: the friendships it stated, and those stated by the other friend that the Symmetric rule concludes for it.
-  calc_individuals_big_school_more_than(t.individual_id) AS big_school_more_than,-- The town's setting BigSchoolMoreThan, from the one Reasoning row.
-  calc_individuals_is_big_school(t.individual_id) AS is_big_school,             -- A big school: a school with more students than the town's setting (each who attends it is a Student, by the domain of attends). Open world: TRUE, or not known.
+  calc_individuals_big_school_at_least(t.individual_id) AS big_school_at_least, -- The town's setting BigSchoolAtLeast, from the one Reasoning row.
+  calc_individuals_is_big_school(t.individual_id) AS is_big_school,             -- A big school: a school with at least as many students as the town's setting (each who attends it is a Student, by the domain of attends). Open world: TRUE, or not known.
+  calc_individuals_is_empty_building(t.individual_id) AS is_empty_building,     -- An empty building: a school nobody attends. Defined by the town from what is stated, so it follows the students, and never stated.
   calc_individuals_big_school_enrollment_count(t.individual_id) AS big_school_enrollment_count,-- How many big schools this individual attends.
   calc_individuals_attends_big_school(t.individual_id) AS attends_big_school,   -- Attends at least one big school.
   calc_individuals_is_person_and_school(t.individual_id) AS is_person_and_school-- A contradiction: nothing is both a person and a school (the classes are disjoint, and a Student is a kind of Person, so a student that is a school counts too).
@@ -205,7 +198,6 @@ SELECT
   calc_parenthoods_child_of_holds(t.parenthood_id) AS child_of_holds,           -- Her isChildOf fact holds: stated, or the Inverse rule reads it from the parent's statement.
   calc_parenthoods_parent_of_is_concluded(t.parenthood_id) AS parent_of_is_concluded,-- isParentOf is a conclusion here: it holds and nobody stated it.
   calc_parenthoods_child_of_is_concluded(t.parenthood_id) AS child_of_is_concluded,-- isChildOf is a conclusion here: it holds and nobody stated it.
-  calc_parenthoods_child_of_sentence(t.parenthood_id) AS child_of_sentence,     -- The parenthood in words, from the child's end.
   calc_parenthoods_parent_child_key(t.parenthood_id) AS parent_child_key,       -- The pair, parent first.
   calc_parenthoods_child_parent_key(t.parenthood_id) AS child_parent_key,       -- The pair, child first.
   calc_parenthoods_spouse_as_stated_count(t.parenthood_id) AS spouse_as_stated_count,-- Marriages stated from this parent to this child.
@@ -236,10 +228,7 @@ SELECT
   calc_marriages_reverse_key(t.marriage_id) AS reverse_key,                     -- The same pair from the other end.
   calc_marriages_reverse_stated_count(t.marriage_id) AS reverse_stated_count,   -- Rows stating the same link from the other end.
   calc_marriages_reverse_is_stated(t.marriage_id) AS reverse_is_stated,         -- The other one stated it too.
-  calc_marriages_is_only_statement(t.marriage_id) AS is_only_statement,         -- This is the only row for this pair.
-  calc_marriages_mirror_holds(t.marriage_id) AS mirror_holds,                   -- Her isSpouseOf fact holds from the other end too: stated there, or the Symmetric rule mirrors this row.
   calc_marriages_mirror_is_concluded(t.marriage_id) AS mirror_is_concluded,     -- The mirrored fact is a conclusion: the Symmetric rule is on and the other end did not state it.
-  calc_marriages_mirror_sentence(t.marriage_id) AS mirror_sentence,             -- The mirrored fact in words.
   calc_marriages_is_self_link(t.marriage_id) AS is_self_link                    -- A contradiction: nobody is linked to themselves this way (the property is irreflexive).
 FROM marriages t;
 
@@ -262,10 +251,7 @@ SELECT
   calc_friendships_reverse_key(t.friendship_id) AS reverse_key,                 -- The same pair from the other end.
   calc_friendships_reverse_stated_count(t.friendship_id) AS reverse_stated_count,-- Rows stating the same link from the other end.
   calc_friendships_reverse_is_stated(t.friendship_id) AS reverse_is_stated,     -- The other one stated it too.
-  calc_friendships_is_only_statement(t.friendship_id) AS is_only_statement,     -- This is the only row for this pair.
-  calc_friendships_mirror_holds(t.friendship_id) AS mirror_holds,               -- Her isFriendOf fact holds from the other end too: stated there, or the Symmetric rule mirrors this row.
   calc_friendships_mirror_is_concluded(t.friendship_id) AS mirror_is_concluded, -- The mirrored fact is a conclusion: the Symmetric rule is on and the other end did not state it.
-  calc_friendships_mirror_sentence(t.friendship_id) AS mirror_sentence,         -- The mirrored fact in words.
   calc_friendships_is_self_link(t.friendship_id) AS is_self_link                -- A contradiction: nobody is linked to themselves this way (the property is irreflexive).
 FROM friendships t;
 
@@ -317,7 +303,7 @@ SELECT
 FROM grandparenthoods t;
 
 -- ----------------------------------------------------------------------------
--- vw_ancestries: Her fact isAncestorOf, which this rebuild added: one candidate row for every ordered pair of individuals (a formula cannot add a row). The pair holds when somebody stated it (IsStated), when the Subproperty rule is on and the first is known to be the second's parent, or when the Transitive rule joins two ancestries that meet (AncestryPaths). The Transitive rule is applied in six rounds, each doubling the reach, and Reasoning.IsComplete says whether a seventh would add anything. A closure field would say the same in one line, but its edges would have to be the parenthoods that hold, which is computed, and a workbook cannot close over a computed column.
+-- vw_ancestries: Her fact isAncestorOf, which this rebuild added: one candidate row for every ordered pair of individuals (a formula cannot add a row). The pair holds when somebody stated it (IsStated), when the Subproperty rule is on and the first is known to be the second's parent, or when the Transitive rule joins two ancestries that meet (AncestryPaths). The Transitive rule is applied in three rounds, each doubling the reach, and Reasoning.IsComplete says whether a fourth would add anything. A closure field would say the same in one line, but its edges would have to be the parenthoods that hold, which is computed, and a workbook cannot close over a computed column.
 -- Combines base table columns with calculated/lookup/aggregation fields.
 -- ----------------------------------------------------------------------------
 DROP VIEW IF EXISTS vw_ancestries CASCADE;
@@ -343,22 +329,16 @@ SELECT
   calc_ancestries_holds_after_round2(t.ancestry_id) AS holds_after_round2,      -- TRUE when the ancestry holds by the end of the second round: every line of up to 4 links. TRUE or not known, never FALSE.
   calc_ancestries_count_of_paths_in_round3(t.ancestry_id) AS count_of_paths_in_round3,-- Paths that conclude this ancestry in the third round.
   calc_ancestries_holds_after_round3(t.ancestry_id) AS holds_after_round3,      -- TRUE when the ancestry holds by the end of the third round: every line of up to 8 links. TRUE or not known, never FALSE.
-  calc_ancestries_count_of_paths_in_round4(t.ancestry_id) AS count_of_paths_in_round4,-- Paths that conclude this ancestry in the fourth round.
-  calc_ancestries_holds_after_round4(t.ancestry_id) AS holds_after_round4,      -- TRUE when the ancestry holds by the end of the fourth round: every line of up to 16 links. TRUE or not known, never FALSE.
-  calc_ancestries_count_of_paths_in_round5(t.ancestry_id) AS count_of_paths_in_round5,-- Paths that conclude this ancestry in the fifth round.
-  calc_ancestries_holds_after_round5(t.ancestry_id) AS holds_after_round5,      -- TRUE when the ancestry holds by the end of the fifth round: every line of up to 32 links. TRUE or not known, never FALSE.
-  calc_ancestries_count_of_paths_in_round6(t.ancestry_id) AS count_of_paths_in_round6,-- Paths that conclude this ancestry in the sixth round.
-  calc_ancestries_holds_after_round6(t.ancestry_id) AS holds_after_round6,      -- TRUE when the ancestry holds by the end of the sixth round: every line of up to 64 links. TRUE or not known, never FALSE.
   calc_ancestries_holds(t.ancestry_id) AS holds,                                -- Her fact isAncestorOf: TRUE when stated, or concluded by the Subproperty or the Transitive rule. TRUE or not known, never FALSE.
   calc_ancestries_is_concluded(t.ancestry_id) AS is_concluded,                  -- TRUE when the ancestry holds and nobody stated it.
   calc_ancestries_is_concluded_from_parenthood(t.ancestry_id) AS is_concluded_from_parenthood,-- A conclusion of the Subproperty rule: the ancestor is the descendant's parent.
   calc_ancestries_is_concluded_through_others(t.ancestry_id) AS is_concluded_through_others,-- A conclusion of the Transitive rule: an ancestor of an ancestor.
   calc_ancestries_count_of_pending_paths(t.ancestry_id) AS count_of_pending_paths,-- Paths whose two halves hold while this ancestry does not: what a further round would conclude.
-  calc_ancestries_is_pending(t.ancestry_id) AS is_pending                       -- True when the Transitive rule concludes this ancestry and six rounds did not reach it.
+  calc_ancestries_is_pending(t.ancestry_id) AS is_pending                       -- True when the Transitive rule concludes this ancestry and three rounds did not reach it.
 FROM ancestries t;
 
 -- ----------------------------------------------------------------------------
--- vw_ancestry_paths: Her Transitive rule (an ancestor of an ancestor is an ancestor), as rows: two ancestries that meet in the middle are a candidate for the ancestry they make up. Each round reads what held after the round before, so the reach doubles: two links, four, eight, up to 64 after the sixth. A path whose halves hold while its whole does not is pending, and Reasoning counts those.
+-- vw_ancestry_paths: Her Transitive rule (an ancestor of an ancestor is an ancestor), as rows: two ancestries that meet in the middle are a candidate for the ancestry they make up. Each round reads what held after the round before, so the reach doubles: two links after the first, four after the second, up to 8 after the third. A path whose halves hold while its whole does not is pending, and Reasoning counts those.
 -- Combines base table columns with calculated/lookup/aggregation fields.
 -- ----------------------------------------------------------------------------
 DROP VIEW IF EXISTS vw_ancestry_paths CASCADE;
@@ -381,22 +361,13 @@ SELECT
   calc_ancestry_paths_lower_holds_after_round1(t.ancestry_path_id) AS lower_holds_after_round1,-- Whether the lower ancestry holds after the first round.
   calc_ancestry_paths_upper_holds_after_round2(t.ancestry_path_id) AS upper_holds_after_round2,-- Whether the upper ancestry holds after the second round.
   calc_ancestry_paths_lower_holds_after_round2(t.ancestry_path_id) AS lower_holds_after_round2,-- Whether the lower ancestry holds after the second round.
-  calc_ancestry_paths_upper_holds_after_round3(t.ancestry_path_id) AS upper_holds_after_round3,-- Whether the upper ancestry holds after the third round.
-  calc_ancestry_paths_lower_holds_after_round3(t.ancestry_path_id) AS lower_holds_after_round3,-- Whether the lower ancestry holds after the third round.
-  calc_ancestry_paths_upper_holds_after_round4(t.ancestry_path_id) AS upper_holds_after_round4,-- Whether the upper ancestry holds after the fourth round.
-  calc_ancestry_paths_lower_holds_after_round4(t.ancestry_path_id) AS lower_holds_after_round4,-- Whether the lower ancestry holds after the fourth round.
-  calc_ancestry_paths_upper_holds_after_round5(t.ancestry_path_id) AS upper_holds_after_round5,-- Whether the upper ancestry holds after the fifth round.
-  calc_ancestry_paths_lower_holds_after_round5(t.ancestry_path_id) AS lower_holds_after_round5,-- Whether the lower ancestry holds after the fifth round.
   calc_ancestry_paths_upper_holds(t.ancestry_path_id) AS upper_holds,           -- Whether the upper ancestry holds.
   calc_ancestry_paths_lower_holds(t.ancestry_path_id) AS lower_holds,           -- Whether the lower ancestry holds.
   calc_ancestry_paths_whole_holds(t.ancestry_path_id) AS whole_holds,           -- Whether the ancestry the two make up holds.
   calc_ancestry_paths_fires_in_round1_unit(t.ancestry_path_id) AS fires_in_round1_unit,-- 1 when the Transitive rule is on and both halves hold going into the first round.
   calc_ancestry_paths_fires_in_round2_unit(t.ancestry_path_id) AS fires_in_round2_unit,-- 1 when the Transitive rule is on and both halves hold going into the second round.
   calc_ancestry_paths_fires_in_round3_unit(t.ancestry_path_id) AS fires_in_round3_unit,-- 1 when the Transitive rule is on and both halves hold going into the third round.
-  calc_ancestry_paths_fires_in_round4_unit(t.ancestry_path_id) AS fires_in_round4_unit,-- 1 when the Transitive rule is on and both halves hold going into the fourth round.
-  calc_ancestry_paths_fires_in_round5_unit(t.ancestry_path_id) AS fires_in_round5_unit,-- 1 when the Transitive rule is on and both halves hold going into the fifth round.
-  calc_ancestry_paths_fires_in_round6_unit(t.ancestry_path_id) AS fires_in_round6_unit,-- 1 when the Transitive rule is on and both halves hold going into the sixth round.
-  calc_ancestry_paths_pending_unit(t.ancestry_path_id) AS pending_unit          -- 1 when the Transitive rule is on and both halves hold, and the whole does not: six rounds were not enough to reach it.
+  calc_ancestry_paths_pending_unit(t.ancestry_path_id) AS pending_unit          -- 1 when the Transitive rule is on and both halves hold, and the whole does not: three rounds were not enough to reach it.
 FROM ancestry_paths t;
 
 -- ----------------------------------------------------------------------------
@@ -415,8 +386,7 @@ SELECT
   t.stated_seq,                                                                 -- When it was stated: a later statement has a higher number.
   t.is_on,                                                                      -- The statement is switched on. One switched off still counts as the latest: it replaces the earlier ones without being in effect itself.
   calc_grade_level_records_individual_latest_seq(t.grade_level_record_id) AS individual_latest_seq,-- When the individual's latest record of this kind was stated.
-  calc_grade_level_records_is_current(t.grade_level_record_id) AS is_current,   -- This is the record in effect: the latest one stated, and switched on.
-  calc_grade_level_records_key_is_canonical(t.grade_level_record_id) AS key_is_canonical-- The key is individual|property|sequence, which the current-record lookup relies on.
+  calc_grade_level_records_is_current(t.grade_level_record_id) AS is_current    -- This is the record in effect: the latest one stated, and switched on.
 FROM grade_level_records t;
 
 -- ----------------------------------------------------------------------------
@@ -435,8 +405,7 @@ SELECT
   t.stated_seq,                                                                 -- When it was stated: a later statement has a higher number.
   t.is_on,                                                                      -- The statement is switched on. One switched off still counts as the latest: it replaces the earlier ones without being in effect itself.
   calc_role_records_individual_latest_seq(t.role_record_id) AS individual_latest_seq,-- When the individual's latest record of this kind was stated.
-  calc_role_records_is_current(t.role_record_id) AS is_current,                 -- This is the record in effect: the latest one stated, and switched on.
-  calc_role_records_key_is_canonical(t.role_record_id) AS key_is_canonical      -- The key is individual|property|sequence, which the current-record lookup relies on.
+  calc_role_records_is_current(t.role_record_id) AS is_current                  -- This is the record in effect: the latest one stated, and switched on.
 FROM role_records t;
 
 -- ----------------------------------------------------------------------------
@@ -452,7 +421,15 @@ SELECT
   t.subject,                                                                    -- The subject's key in her ontology.
   t.property,                                                                   -- The property's key in her ontology.
   t.object_text,                                                                -- The object's key, or the value.
-  t.stated_seq                                                                  -- When it was stated.
+  t.stated_seq,                                                                 -- When it was stated.
+  calc_other_facts_symmetric_is_on(t.other_fact_id) AS symmetric_is_on,         -- The Symmetric rule's switch.
+  calc_other_facts_property_is_symmetric(t.other_fact_id) AS property_is_symmetric,-- Whether the fact's property is symmetric.
+  calc_other_facts_property_is_individual(t.other_fact_id) AS property_is_individual,-- Whether the fact's property takes individuals as its values (a link) and not a text or a number.
+  calc_other_facts_pair_key(t.other_fact_id) AS pair_key,                       -- The fact as one text: its property, its subject and its object.
+  calc_other_facts_reverse_key(t.other_fact_id) AS reverse_key,                 -- The same fact read from the other end.
+  calc_other_facts_reverse_stated_count(t.other_fact_id) AS reverse_stated_count,-- Facts stating the same link from the other end.
+  calc_other_facts_reverse_is_stated(t.other_fact_id) AS reverse_is_stated,     -- The other end states it too.
+  calc_other_facts_mirror_is_concluded(t.other_fact_id) AS mirror_is_concluded  -- The mirrored fact is a conclusion: the property is a symmetric link, the Symmetric rule is on and the other end did not state it.
 FROM other_facts t;
 
 -- ----------------------------------------------------------------------------
@@ -471,6 +448,7 @@ SELECT
   t.domain_class,                                                               -- The class of what the property is about, if her ontology says one.
   t.range_class,                                                                -- The class of the individual an object property points at, if her ontology says one.
   t.has_one_current_value,                                                      -- Her ontology keeps one current value of the property per individual.
+  t.is_symmetric,                                                               -- Whether the property is symmetric in her ontology: with the Symmetric rule on, a fact stated one way is concluded the other (OtherFacts MirrorIsConcluded).
   t.sort_order,                                                                 -- Position among her properties.
   calc_other_properties_value_is_individual(t.other_property_id) AS value_is_individual,-- Its values are individuals of the town (an object property), not values such as a colour.
   calc_other_properties_count_of_stated_facts(t.other_property_id) AS count_of_stated_facts-- Stated facts that use the property.
@@ -569,9 +547,10 @@ SELECT
   t.on_inverse,                                                                 -- rulebook-to-ontology column OnInverse.
   t.has_value,                                                                  -- rulebook-to-ontology column HasValue.
   t.some_values_from,                                                           -- rulebook-to-ontology column SomeValuesFrom.
-  t.more_than_from,                                                             -- rulebook-to-ontology column MoreThanFrom: more than the number in this stored field of a one-row settings table (written in OWL as at least that number + 1).
+  t.min_count_from,                                                             -- rulebook-to-ontology column MinCountFrom: at least the number in this stored field of a one-row settings table (written in OWL as at least that number).
   t.on_class,                                                                   -- rulebook-to-ontology column OnClass.
-  t.disjoint_classes                                                            -- rulebook-to-ontology column DisjointClasses: classes this field's class shares no member with.
+  t.disjoint_classes,                                                           -- rulebook-to-ontology column DisjointClasses: classes this field's class shares no member with.
+  t.include                                                                     -- Whether the field is conceptual: part of the town as an ontology, and so in the OWL and every export. A field with no row here, or whose row does not say TRUE, is administrative (a label for the page, a count for a card, the scaffolding of a rule) and is left out.
 FROM erb_fields t;
 
 -- ----------------------------------------------------------------------------
@@ -623,57 +602,6 @@ SELECT
   t.lesson,                                                                     -- Why the two differ, or why they agree.
   t.sort_order                                                                  -- The order the cases are shown in.
 FROM world_cases t;
-
--- ----------------------------------------------------------------------------
--- vw_parenthoods_closure: The family tree as recorded: everybody a parenthood row leads to, at any depth (vw_parenthoods_closure: from_id, to_id, hop_distance, is_inferred). A true transitive closure, which each engine computes by its own means, with no rounds and no limit of depth. It reads every parenthood on record, whichever end stated it, and asks no rule. The Transitive RULE, which a switch turns on and off and which also reads stated ancestors, is Ancestries.
--- Cycle-safe transitive closure of parenthoods(parent -> child) [junction edge table].
--- Columns: from_id, to_id, hop_distance (shortest derivation), is_inferred
---          (TRUE iff no direct hop-1 edge asserts the pair).
--- ----------------------------------------------------------------------------
-DROP VIEW IF EXISTS vw_parenthoods_closure CASCADE;
-CREATE VIEW vw_parenthoods_closure WITH (security_invoker = ON) AS
-WITH RECURSIVE edges AS (
-    SELECT parent AS from_id, child AS to_id
-    FROM parenthoods
-    -- Treat NULL and empty-string FKs as 'no edge' (the transpiler stores absent
-    -- relationship values as '' rather than NULL, so both must be excluded).
-    WHERE parent IS NOT NULL AND parent <> '' AND child IS NOT NULL AND child <> ''
-),
-closure AS (
-    -- Base: the directly-asserted edges (hop 1).
-    SELECT
-        e.from_id,
-        e.to_id,
-        1 AS hop_distance,
-        ARRAY[e.from_id, e.to_id] AS path
-    FROM edges e
-    UNION ALL
-    -- Step: extend each path by one asserted edge. Interior nodes are never
-    -- revisited, so cyclic edge sets terminate (cycle-safe). Returning to the
-    -- path's own origin IS allowed, exactly once: it emits (x, x) for every x
-    -- that lies on a cycle, which is what transitive closure means. A path that
-    -- has closed back on its origin is complete and is not extended further.
-    SELECT
-        cl.from_id,
-        e.to_id,
-        cl.hop_distance + 1,
-        cl.path || e.to_id
-    FROM closure cl
-    JOIN edges e ON e.from_id = cl.to_id
-    WHERE cl.to_id <> cl.from_id
-      AND NOT (e.to_id = ANY(cl.path[2:]))
-)
-SELECT
-    cl.from_id,
-    cl.to_id,
-    MIN(cl.hop_distance) AS hop_distance,
-    NOT EXISTS (
-        SELECT 1 FROM edges e2
-        WHERE e2.from_id = cl.from_id AND e2.to_id = cl.to_id
-    ) AS is_inferred
-FROM closure cl
-GROUP BY cl.from_id, cl.to_id;
-
 
 -- ----------------------------------------------------------------------------
 -- vw_*_inferred: every fact of a relationship declared symmetric or with an inverse

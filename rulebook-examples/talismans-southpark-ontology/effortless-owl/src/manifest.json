@@ -34,6 +34,7 @@
         "UserSourceText": "https://example.org/talismans-south-park-ontology-explainer#userSourceText",
         "NoConclusionsText": "https://example.org/talismans-south-park-ontology-explainer#noConclusionsText",
         "Rounds": "https://example.org/talismans-south-park-ontology-explainer#rounds",
+        "BigSchoolAtLeast": "https://example.org/talismans-south-park-ontology-explainer#bigSchoolAtLeast",
         "Name": "https://example.org/talismans-south-park-ontology-explainer#name",
         "CountOfStatedFacts": "https://example.org/talismans-south-park-ontology-explainer#countOfStatedFacts",
         "CountOfConclusions": "https://example.org/talismans-south-park-ontology-explainer#countOfConclusions",
@@ -63,8 +64,7 @@
         "IsEnabled": "https://example.org/talismans-south-park-ontology-explainer#isEnabled",
         "SortOrder": "https://example.org/talismans-south-park-ontology-explainer#sortOrder",
         "IsAddition": "https://example.org/talismans-south-park-ontology-explainer#isAddition",
-        "Name": "https://example.org/talismans-south-park-ontology-explainer#name",
-        "CountOfFirings": "https://example.org/talismans-south-park-ontology-explainer#countOfFirings"
+        "Name": "https://example.org/talismans-south-park-ontology-explainer#name"
       }
     },
     "FiringKinds": {
@@ -92,9 +92,6 @@
         "PortraitName": "https://example.org/talismans-south-park-ontology-explainer#portraitName",
         "PortraitPage": "https://example.org/talismans-south-park-ontology-explainer#portraitPage",
         "PortraitImage": "https://example.org/talismans-south-park-ontology-explainer#portraitImage",
-        "PortraitCrop": "https://example.org/talismans-south-park-ontology-explainer#portraitCrop",
-        "PortraitWidth": "https://example.org/talismans-south-park-ontology-explainer#portraitWidth",
-        "PortraitHeight": "https://example.org/talismans-south-park-ontology-explainer#portraitHeight",
         "Name": "https://example.org/talismans-south-park-ontology-explainer#name",
         "NodeKey": "https://example.org/talismans-south-park-ontology-explainer#nodeKey",
         "CountOfChildren": "https://example.org/talismans-south-park-ontology-explainer#countOfChildren",
@@ -115,9 +112,6 @@
         "DisplayName": "https://example.org/talismans-south-park-ontology-explainer#displayName",
         "Page": "https://example.org/talismans-south-park-ontology-explainer#page",
         "Image": "https://example.org/talismans-south-park-ontology-explainer#image",
-        "Crop": "https://example.org/talismans-south-park-ontology-explainer#crop",
-        "Width": "https://example.org/talismans-south-park-ontology-explainer#width",
-        "Height": "https://example.org/talismans-south-park-ontology-explainer#height",
         "SortOrder": "https://example.org/talismans-south-park-ontology-explainer#sortOrder",
         "Name": "https://example.org/talismans-south-park-ontology-explainer#name"
       }
@@ -212,12 +206,6 @@
         "CountOfFiringsInRound2": "https://example.org/talismans-south-park-ontology-explainer#countOfFiringsInRound2",
         "HoldsAfterRound2": "https://example.org/talismans-south-park-ontology-explainer#holdsAfterRound2",
         "CountOfFiringsInRound3": "https://example.org/talismans-south-park-ontology-explainer#countOfFiringsInRound3",
-        "HoldsAfterRound3": "https://example.org/talismans-south-park-ontology-explainer#holdsAfterRound3",
-        "CountOfFiringsInRound4": "https://example.org/talismans-south-park-ontology-explainer#countOfFiringsInRound4",
-        "HoldsAfterRound4": "https://example.org/talismans-south-park-ontology-explainer#holdsAfterRound4",
-        "CountOfFiringsInRound5": "https://example.org/talismans-south-park-ontology-explainer#countOfFiringsInRound5",
-        "HoldsAfterRound5": "https://example.org/talismans-south-park-ontology-explainer#holdsAfterRound5",
-        "CountOfFiringsInRound6": "https://example.org/talismans-south-park-ontology-explainer#countOfFiringsInRound6",
         "Holds": "https://example.org/talismans-south-park-ontology-explainer#holds",
         "IsConclusion": "https://example.org/talismans-south-park-ontology-explainer#isConclusion",
         "HoldsUnit": "https://example.org/talismans-south-park-ontology-explainer#holdsUnit",
@@ -230,10 +218,8 @@
         "FirstRoundOneOrderKey": "https://example.org/talismans-south-park-ontology-explainer#firstRoundOneOrderKey",
         "SnapPosition": "https://example.org/talismans-south-park-ontology-explainer#snapPosition",
         "FirstFiredOrderKey": "https://example.org/talismans-south-park-ontology-explainer#firstFiredOrderKey",
-        "CountOfChosenFirings": "https://example.org/talismans-south-park-ontology-explainer#countOfChosenFirings",
         "SubjectNodeKey": "https://example.org/talismans-south-park-ontology-explainer#subjectNodeKey",
         "ObjectNodeKey": "https://example.org/talismans-south-park-ontology-explainer#objectNodeKey",
-        "SubjectNodeKind": "https://example.org/talismans-south-park-ontology-explainer#subjectNodeKind",
         "ObjectThingNodeKind": "https://example.org/talismans-south-park-ontology-explainer#objectThingNodeKind",
         "ObjectNodeKind": "https://example.org/talismans-south-park-ontology-explainer#objectNodeKind",
         "ObjectValueNodeLabel": "https://example.org/talismans-south-park-ontology-explainer#objectValueNodeLabel",
@@ -257,7 +243,6 @@
         "RuleEnabled": "https://example.org/talismans-south-park-ontology-explainer#ruleEnabled",
         "KindWording": "https://example.org/talismans-south-park-ontology-explainer#kindWording",
         "KindSortOrder": "https://example.org/talismans-south-park-ontology-explainer#kindSortOrder",
-        "TargetName": "https://example.org/talismans-south-park-ontology-explainer#targetName",
         "TargetSubjectLabel": "https://example.org/talismans-south-park-ontology-explainer#targetSubjectLabel",
         "TargetPropertyLabel": "https://example.org/talismans-south-park-ontology-explainer#targetPropertyLabel",
         "TargetObjectText": "https://example.org/talismans-south-park-ontology-explainer#targetObjectText",
@@ -277,12 +262,6 @@
         "SecondHoldsAfterRound1": "https://example.org/talismans-south-park-ontology-explainer#secondHoldsAfterRound1",
         "FirstHoldsAfterRound2": "https://example.org/talismans-south-park-ontology-explainer#firstHoldsAfterRound2",
         "SecondHoldsAfterRound2": "https://example.org/talismans-south-park-ontology-explainer#secondHoldsAfterRound2",
-        "FirstHoldsAfterRound3": "https://example.org/talismans-south-park-ontology-explainer#firstHoldsAfterRound3",
-        "SecondHoldsAfterRound3": "https://example.org/talismans-south-park-ontology-explainer#secondHoldsAfterRound3",
-        "FirstHoldsAfterRound4": "https://example.org/talismans-south-park-ontology-explainer#firstHoldsAfterRound4",
-        "SecondHoldsAfterRound4": "https://example.org/talismans-south-park-ontology-explainer#secondHoldsAfterRound4",
-        "FirstHoldsAfterRound5": "https://example.org/talismans-south-park-ontology-explainer#firstHoldsAfterRound5",
-        "SecondHoldsAfterRound5": "https://example.org/talismans-south-park-ontology-explainer#secondHoldsAfterRound5",
         "FirstHolds": "https://example.org/talismans-south-park-ontology-explainer#firstHolds",
         "SecondHolds": "https://example.org/talismans-south-park-ontology-explainer#secondHolds",
         "TargetHolds": "https://example.org/talismans-south-park-ontology-explainer#targetHolds",
@@ -292,9 +271,6 @@
         "FiredInRound1Unit": "https://example.org/talismans-south-park-ontology-explainer#firedInRound1Unit",
         "FiredInRound2Unit": "https://example.org/talismans-south-park-ontology-explainer#firedInRound2Unit",
         "FiredInRound3Unit": "https://example.org/talismans-south-park-ontology-explainer#firedInRound3Unit",
-        "FiredInRound4Unit": "https://example.org/talismans-south-park-ontology-explainer#firedInRound4Unit",
-        "FiredInRound5Unit": "https://example.org/talismans-south-park-ontology-explainer#firedInRound5Unit",
-        "FiredInRound6Unit": "https://example.org/talismans-south-park-ontology-explainer#firedInRound6Unit",
         "RoundOneSingleFiredUnit": "https://example.org/talismans-south-park-ontology-explainer#roundOneSingleFiredUnit",
         "RoundOneOrderKey": "https://example.org/talismans-south-park-ontology-explainer#roundOneOrderKey",
         "PendingUnit": "https://example.org/talismans-south-park-ontology-explainer#pendingUnit",
@@ -302,7 +278,6 @@
         "Round": "https://example.org/talismans-south-park-ontology-explainer#round",
         "OrderKey": "https://example.org/talismans-south-park-ontology-explainer#orderKey",
         "IsChosen": "https://example.org/talismans-south-park-ontology-explainer#isChosen",
-        "ChosenUnit": "https://example.org/talismans-south-park-ontology-explainer#chosenUnit",
         "CardText": "https://example.org/talismans-south-park-ontology-explainer#cardText",
         "Name": "https://example.org/talismans-south-park-ontology-explainer#name"
       }
@@ -335,8 +310,7 @@
         "Namespace": "https://example.org/talismans-south-park-ontology-explainer#namespace",
         "Homepage": "https://example.org/talismans-south-park-ontology-explainer#homepage",
         "SortOrder": "https://example.org/talismans-south-park-ontology-explainer#sortOrder",
-        "Name": "https://example.org/talismans-south-park-ontology-explainer#name",
-        "CountOfLinks": "https://example.org/talismans-south-park-ontology-explainer#countOfLinks"
+        "Name": "https://example.org/talismans-south-park-ontology-explainer#name"
       }
     },
     "VocabularyLinks": {
@@ -353,7 +327,6 @@
         "Namespace": "https://example.org/talismans-south-park-ontology-explainer#namespace",
         "ThingLabel": "https://example.org/talismans-south-park-ontology-explainer#thingLabel",
         "PropertyLabel": "https://example.org/talismans-south-park-ontology-explainer#propertyLabel",
-        "Iri": "https://example.org/talismans-south-park-ontology-explainer#iri",
         "Curie": "https://example.org/talismans-south-park-ontology-explainer#curie",
         "TermLabel": "https://example.org/talismans-south-park-ontology-explainer#termLabel",
         "Name": "https://example.org/talismans-south-park-ontology-explainer#name"
@@ -479,6 +452,23 @@
         "Name": "https://example.org/talismans-south-park-ontology-explainer#name"
       }
     },
+    "Stops": {
+      "class": "https://example.org/talismans-south-park-ontology-explainer#Stops",
+      "keyField": "StopId",
+      "fields": {
+        "StopId": "https://example.org/talismans-south-park-ontology-explainer#stopId",
+        "Number": "https://example.org/talismans-south-park-ontology-explainer#number",
+        "Label": "https://example.org/talismans-south-park-ontology-explainer#label",
+        "ChipLabel": "https://example.org/talismans-south-park-ontology-explainer#chipLabel",
+        "Shows": "https://example.org/talismans-south-park-ontology-explainer#shows",
+        "Adds": "https://example.org/talismans-south-park-ontology-explainer#adds",
+        "EditorPath": "https://example.org/talismans-south-park-ontology-explainer#editorPath",
+        "Form": "https://example.org/talismans-south-park-ontology-explainer#form",
+        "FileKind": "https://example.org/talismans-south-park-ontology-explainer#fileKind",
+        "OpensAlone": "https://example.org/talismans-south-park-ontology-explainer#opensAlone",
+        "Name": "https://example.org/talismans-south-park-ontology-explainer#name"
+      }
+    },
     "RulebookVersions": {
       "class": "https://example.org/talismans-south-park-ontology-explainer#RulebookVersions",
       "keyField": "RulebookVersionId",
@@ -491,6 +481,24 @@
         "BaseNumber": "https://example.org/talismans-south-park-ontology-explainer#baseNumber",
         "SetAsideAt": "https://example.org/talismans-south-park-ontology-explainer#setAsideAt",
         "RowsJson": "https://example.org/talismans-south-park-ontology-explainer#rowsJson",
+        "Name": "https://example.org/talismans-south-park-ontology-explainer#name"
+      }
+    },
+    "RulebookEdits": {
+      "class": "https://example.org/talismans-south-park-ontology-explainer#RulebookEdits",
+      "keyField": "RulebookEditId",
+      "fields": {
+        "RulebookEditId": "https://example.org/talismans-south-park-ontology-explainer#rulebookEditId",
+        "Baseline": "https://example.org/talismans-south-park-ontology-explainer#baseline",
+        "ChangeNumber": "https://example.org/talismans-south-park-ontology-explainer#changeNumber",
+        "StepInChange": "https://example.org/talismans-south-park-ontology-explainer#stepInChange",
+        "TableName": "https://example.org/talismans-south-park-ontology-explainer#tableName",
+        "RowKey": "https://example.org/talismans-south-park-ontology-explainer#rowKey",
+        "BeforeJson": "https://example.org/talismans-south-park-ontology-explainer#beforeJson",
+        "AfterJson": "https://example.org/talismans-south-park-ontology-explainer#afterJson",
+        "RowIndex": "https://example.org/talismans-south-park-ontology-explainer#rowIndex",
+        "IsUndone": "https://example.org/talismans-south-park-ontology-explainer#isUndone",
+        "EditedAt": "https://example.org/talismans-south-park-ontology-explainer#editedAt",
         "Name": "https://example.org/talismans-south-park-ontology-explainer#name"
       }
     },
@@ -772,14 +780,13 @@
   },
   "junctions": {},
   "conclusionsFromAbsence": {
-    "derivedFields": 180,
-    "fromAbsence": 116,
-    "neverFromAbsence": 64,
+    "derivedFields": 157,
+    "fromAbsence": 95,
+    "neverFromAbsence": 62,
     "tablesCountedWithoutBeingDeclaredComplete": [
       "DisjointChecks",
       "Firings",
-      "Statements",
-      "VocabularyLinks"
+      "Statements"
     ],
     "tablesDeclaredComplete": [],
     "fields": [
@@ -828,14 +835,6 @@
       },
       {
         "table": "Firings",
-        "field": "ChosenUnit",
-        "restsOn": [],
-        "inherits": [
-          "Firings.IsChosen"
-        ]
-      },
-      {
-        "table": "Firings",
         "field": "FiredInRound1Unit",
         "restsOn": [
           {
@@ -878,52 +877,10 @@
       },
       {
         "table": "Firings",
-        "field": "FiredInRound4Unit",
-        "restsOn": [
-          {
-            "kind": "blank",
-            "of": "Firings.Second"
-          }
-        ],
-        "inherits": [
-          "Firings.FirstHoldsAfterRound3",
-          "Firings.SecondHoldsAfterRound3"
-        ]
-      },
-      {
-        "table": "Firings",
-        "field": "FiredInRound5Unit",
-        "restsOn": [
-          {
-            "kind": "blank",
-            "of": "Firings.Second"
-          }
-        ],
-        "inherits": [
-          "Firings.FirstHoldsAfterRound4",
-          "Firings.SecondHoldsAfterRound4"
-        ]
-      },
-      {
-        "table": "Firings",
-        "field": "FiredInRound6Unit",
-        "restsOn": [
-          {
-            "kind": "blank",
-            "of": "Firings.Second"
-          }
-        ],
-        "inherits": [
-          "Firings.FirstHoldsAfterRound5",
-          "Firings.SecondHoldsAfterRound5"
-        ]
-      },
-      {
-        "table": "Firings",
         "field": "FiredUnit",
         "restsOn": [],
         "inherits": [
-          "Firings.FiredInRound6Unit"
+          "Firings.FiredInRound3Unit"
         ]
       },
       {
@@ -948,30 +905,6 @@
         "restsOn": [],
         "inherits": [
           "Statements.HoldsAfterRound2"
-        ]
-      },
-      {
-        "table": "Firings",
-        "field": "FirstHoldsAfterRound3",
-        "restsOn": [],
-        "inherits": [
-          "Statements.HoldsAfterRound3"
-        ]
-      },
-      {
-        "table": "Firings",
-        "field": "FirstHoldsAfterRound4",
-        "restsOn": [],
-        "inherits": [
-          "Statements.HoldsAfterRound4"
-        ]
-      },
-      {
-        "table": "Firings",
-        "field": "FirstHoldsAfterRound5",
-        "restsOn": [],
-        "inherits": [
-          "Statements.HoldsAfterRound5"
         ]
       },
       {
@@ -1046,10 +979,7 @@
         "inherits": [
           "Firings.FiredInRound1Unit",
           "Firings.FiredInRound2Unit",
-          "Firings.FiredInRound3Unit",
-          "Firings.FiredInRound4Unit",
-          "Firings.FiredInRound5Unit",
-          "Firings.FiredInRound6Unit"
+          "Firings.FiredInRound3Unit"
         ]
       },
       {
@@ -1087,30 +1017,6 @@
         "restsOn": [],
         "inherits": [
           "Statements.HoldsAfterRound2"
-        ]
-      },
-      {
-        "table": "Firings",
-        "field": "SecondHoldsAfterRound3",
-        "restsOn": [],
-        "inherits": [
-          "Statements.HoldsAfterRound3"
-        ]
-      },
-      {
-        "table": "Firings",
-        "field": "SecondHoldsAfterRound4",
-        "restsOn": [],
-        "inherits": [
-          "Statements.HoldsAfterRound4"
-        ]
-      },
-      {
-        "table": "Firings",
-        "field": "SecondHoldsAfterRound5",
-        "restsOn": [],
-        "inherits": [
-          "Statements.HoldsAfterRound5"
         ]
       },
       {
@@ -1159,14 +1065,6 @@
         "restsOn": [],
         "inherits": [
           "Statements.IsConclusion"
-        ]
-      },
-      {
-        "table": "Firings",
-        "field": "TargetName",
-        "restsOn": [],
-        "inherits": [
-          "Statements.Name"
         ]
       },
       {
@@ -1362,20 +1260,6 @@
         ]
       },
       {
-        "table": "Rules",
-        "field": "CountOfFirings",
-        "restsOn": [
-          {
-            "kind": "rollup",
-            "over": "Firings",
-            "declaredComplete": false
-          }
-        ],
-        "inherits": [
-          "Firings.FiredUnit"
-        ]
-      },
-      {
         "table": "Scenarios",
         "field": "GraphHasFactsToAdd",
         "restsOn": [],
@@ -1407,9 +1291,6 @@
           "Statements.Holds",
           "Statements.HoldsAfterRound1",
           "Statements.HoldsAfterRound2",
-          "Statements.HoldsAfterRound3",
-          "Statements.HoldsAfterRound4",
-          "Statements.HoldsAfterRound5",
           "Statements.IsInEffect"
         ]
       },
@@ -1419,20 +1300,6 @@
         "restsOn": [],
         "inherits": [
           "Statements.IsConclusion"
-        ]
-      },
-      {
-        "table": "Statements",
-        "field": "CountOfChosenFirings",
-        "restsOn": [
-          {
-            "kind": "rollup",
-            "over": "Firings",
-            "declaredComplete": false
-          }
-        ],
-        "inherits": [
-          "Firings.ChosenUnit"
         ]
       },
       {
@@ -1475,48 +1342,6 @@
         ],
         "inherits": [
           "Firings.FiredInRound3Unit"
-        ]
-      },
-      {
-        "table": "Statements",
-        "field": "CountOfFiringsInRound4",
-        "restsOn": [
-          {
-            "kind": "rollup",
-            "over": "Firings",
-            "declaredComplete": false
-          }
-        ],
-        "inherits": [
-          "Firings.FiredInRound4Unit"
-        ]
-      },
-      {
-        "table": "Statements",
-        "field": "CountOfFiringsInRound5",
-        "restsOn": [
-          {
-            "kind": "rollup",
-            "over": "Firings",
-            "declaredComplete": false
-          }
-        ],
-        "inherits": [
-          "Firings.FiredInRound5Unit"
-        ]
-      },
-      {
-        "table": "Statements",
-        "field": "CountOfFiringsInRound6",
-        "restsOn": [
-          {
-            "kind": "rollup",
-            "over": "Firings",
-            "declaredComplete": false
-          }
-        ],
-        "inherits": [
-          "Firings.FiredInRound6Unit"
         ]
       },
       {
@@ -1603,7 +1428,7 @@
         "field": "Holds",
         "restsOn": [],
         "inherits": [
-          "Statements.CountOfFiringsInRound6",
+          "Statements.CountOfFiringsInRound3",
           "Statements.IsInEffect"
         ]
       },
@@ -1622,33 +1447,6 @@
         "restsOn": [],
         "inherits": [
           "Statements.CountOfFiringsInRound2",
-          "Statements.IsInEffect"
-        ]
-      },
-      {
-        "table": "Statements",
-        "field": "HoldsAfterRound3",
-        "restsOn": [],
-        "inherits": [
-          "Statements.CountOfFiringsInRound3",
-          "Statements.IsInEffect"
-        ]
-      },
-      {
-        "table": "Statements",
-        "field": "HoldsAfterRound4",
-        "restsOn": [],
-        "inherits": [
-          "Statements.CountOfFiringsInRound4",
-          "Statements.IsInEffect"
-        ]
-      },
-      {
-        "table": "Statements",
-        "field": "HoldsAfterRound5",
-        "restsOn": [],
-        "inherits": [
-          "Statements.CountOfFiringsInRound5",
           "Statements.IsInEffect"
         ]
       },
@@ -1838,14 +1636,6 @@
       },
       {
         "table": "Statements",
-        "field": "SubjectNodeKind",
-        "restsOn": [],
-        "inherits": [
-          "Things.NodeKind"
-        ]
-      },
-      {
-        "table": "Statements",
         "field": "Words",
         "restsOn": [
           {
@@ -1960,18 +1750,6 @@
         "inherits": [
           "Things.CountAsPlace"
         ]
-      },
-      {
-        "table": "Vocabularies",
-        "field": "CountOfLinks",
-        "restsOn": [
-          {
-            "kind": "rollup",
-            "over": "VocabularyLinks",
-            "declaredComplete": false
-          }
-        ],
-        "inherits": []
       },
       {
         "table": "VocabularyLinks",

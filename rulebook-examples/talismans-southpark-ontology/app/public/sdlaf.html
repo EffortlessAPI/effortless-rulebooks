@@ -52,9 +52,13 @@
 
   <main class="town-main">
     <section class="card follows">
-      <h2 data-text="inferences-title"></h2>
+      <h2 id="stated-title" data-text="stated-title" hidden></h2>
+      <ul id="stated" class="rows inferred stated" hidden></ul>
+      <h2 id="follows-title" data-text="inferences-title"></h2>
       <p class="hint" data-text="inferences-hint"></p>
       <ul id="inferences" class="rows inferred"></ul>
+      <h3 id="defined-title" class="defined-title" data-text="defined-title" hidden></h3>
+      <ul id="defined" class="rows inferred defined" hidden></ul>
     </section>
     <section id="tab-people" class="tab">
       <form id="new-person" class="adder">

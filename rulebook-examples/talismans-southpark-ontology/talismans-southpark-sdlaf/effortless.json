@@ -33,7 +33,7 @@
       "IsSSoTTranspiler": false,
       "Name": "rulebooktopostgres",
       "RelativePath": "/postgres-bootstrap",
-      "CommandLine": "rulebook-to-postgres -i ../effortless-rulebook/talismans-southpark-sdlaf-rulebook.json -p mode=drop-all -p stage=dev -p drop_all=true -p database=erb_talismans_southpark_sdlaf -p memo_fields=Ancestries.CountOfPathsInRound1,Ancestries.CountOfPathsInRound2,Ancestries.CountOfPathsInRound3,Ancestries.CountOfPathsInRound4,Ancestries.CountOfPathsInRound5,Ancestries.CountOfPathsInRound6,Ancestries.HoldingParenthoodCount,Ancestries.CountOfPendingPaths",
+      "CommandLine": "rulebook-to-postgres -i ../effortless-rulebook/talismans-southpark-sdlaf-rulebook.json -p mode=drop-all -p stage=dev -p drop_all=true -p database=erb_talismans_southpark_sdlaf -p memo_fields=Ancestries.CountOfPathsInRound1,Ancestries.CountOfPathsInRound2,Ancestries.CountOfPathsInRound3,Ancestries.HoldingParenthoodCount,Ancestries.CountOfPendingPaths",
       "IsDisabled": false,
       "LastVersionUsed": "v2026.12.04.0140",
       "LastUrl": "https://effortless-rulebook-to-postgres-v2026-12-04-0140-cmvbd4phczmeg.7pktzg2z971j0.cpln.app",
@@ -123,8 +123,8 @@
       "RelativePath": "/ontology",
       "CommandLine": "rulebook-to-ontology -i ../effortless-rulebook/talismans-southpark-sdlaf-rulebook.json -p runtime=true -p profile=exact-source",
       "IsDisabled": false,
-      "LastVersionUsed": "v2026.12.03.2334",
-      "LastUrl": "https://effortless-rulebook-to-ontology-v2026-12-03-2334-cmvbd4phczmeg.7pktzg2z971j0.cpln.app",
+      "LastVersionUsed": "v2026.12.07.1546",
+      "LastUrl": "https://effortless-rulebook-to-ontology-v2026-12-07-1546-cmvbd4phczmeg.7pktzg2z971j0.cpln.app",
       "Description": "The town model as an ontology: its concept and ontology forms, OWL 2 RL in Turtle, SHACL shapes, and the tool's own runtime (runtime/) the app reads the town with."
     },
     {
@@ -134,6 +134,7 @@
       "CommandLine": "rulebook-to-linkml -i ../effortless-rulebook/talismans-southpark-sdlaf-rulebook.json -p data=none",
       "IsDisabled": false,
       "LastVersionUsed": "v2026.12.06.2304",
+      "LastUrl": "https://effortless-rulebook-to-linkml-v2026-12-06-2304-cmvbd4phczmeg.7pktzg2z971j0.cpln.app",
       "Description": "The town model as a LinkML schema (linkml/talismans-southpark-sdlaf-rulebook.linkml.yaml): a class per table, every lookup, aggregation and formula carried as it is written (erb:formula). The schema alone."
     }
   ],

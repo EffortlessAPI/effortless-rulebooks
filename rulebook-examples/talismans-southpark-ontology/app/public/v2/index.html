@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>South Park: one model, ten forms</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/v2/stops.css">
+</head>
+<!-- One stop of the line of ten (the rulebook's Stops rows): where the app opens. Every stop is this page. On the
+     left, the stop's own editor (the page its row names, in a frame); on the right, on every stop, the town's
+     graph, so each editor shows itself to be one more view of exactly that graph. The header is the one Effortless band every
+     page wears, with the line of stops as its second row. Every word is a Stops or a PageTexts row. -->
+<body class="stops">
+<div id="app-header"></div>
+<main class="stop-page">
+  <section class="stop-pane" id="stop-left">
+    <p class="stop-label"><b id="stop-name"></b><span id="stop-shows"></span><button type="button" class="max" data-max="left"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 2H2v4M10 2h4v4M6 14H2v-4M10 14h4v-4"/></svg></button></p>
+    <iframe id="stop-editor"></iframe>
+  </section>
+  <div class="splitter" id="splitter" role="separator" aria-orientation="vertical" tabindex="0"></div>
+  <section class="stop-pane" id="stop-right">
+    <p class="stop-label"><b data-text="stop-graph-label"></b><button type="button" class="max" data-max="right"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 2H2v4M10 2h4v4M6 14H2v-4M10 14h4v-4"/></svg></button></p>
+    <iframe id="stop-town"></iframe>
+  </section>
+</main>
+<footer class="stop-foot">
+  <span id="stop-files" class="stop-files"></span>
+  <span id="stop-adds" class="hint"></span>
+  <a id="next" class="next" data-kind="page"></a>
+</footer>
+<script src="/admin-shared.js"></script>
+<script src="/v2/stops.js"></script>
+</body>
+</html>

@@ -3,6 +3,7 @@
 // from these rows. What they are compared with (saved) is the version they are at:
 // version 1 is the rulebook file, a later one a Save kept in the app's database
 // (lib/versions.mjs). Only Make v1 writes the file (writeFile).
+import crypto from 'node:crypto';
 import { readHub, storedRows, writeHub, hashOnDisk, contentOf } from './hub.mjs';
 
 // The row of __meta__ that names the rulebook file's version, and what a version is.
@@ -43,6 +44,7 @@ export class Workspace {
   reload() { this.use(readHub(this.hubPath)); }
 
   use(hub) {
+    this.baseline = crypto.randomUUID();
     this.hub = hub;
     this.tables = hub.tables;
     this.data = storedRows(hub);
@@ -201,8 +203,9 @@ export class Workspace {
 
   // A write that fails half way is undone: take a snapshot before, restore it on error. It holds
   // the rows, the version they are compared with and the file as loaded.
-  snapshot() { return { data: structuredClone(this.data), saved: this.saved, hub: this.hub }; }
-  restore({ data, saved, hub }) {
+  snapshot() { return { data: structuredClone(this.data), saved: this.saved, hub: this.hub, baseline: this.baseline, versions: { ...this.tableVersion } }; }
+  restore({ data, saved, hub, baseline }) {
+    if (baseline) this.baseline = baseline;
     this.hub = hub;
     this.tables = hub.tables;
     this.saved = saved;
@@ -211,6 +214,42 @@ export class Workspace {
   setRows(data) {
     this.data = data;
     for (const name of Object.keys(this.tables)) { this.reindex(name); this.touch(name); }
+  }
+
+  // What a write changed, row by row, against a snapshot taken before it: [{ table, key, before, after, index }]
+  // (before is null where the write added the row, after where it removed it; index is where the row stands:
+  // in the snapshot for a row taken away, now for a row added). Applied the other way (applyEntries) it takes the
+  // write back. Only tables that were touched since are compared.
+  diffSince({ data, versions }) {
+    const out = [];
+    for (const [name, t] of Object.entries(this.tables)) {
+      if (this.tableVersion[name] === versions[name]) continue;
+      const before = new Map(data[name].map((row, index) => [String(row[t.key]), { row, index }]));
+      this.data[name].forEach((row, index) => {
+        const key = String(row[t.key]), old = before.get(key);
+        before.delete(key);
+        if (!old) out.push({ table: name, key, before: null, after: structuredClone(row), index });
+        else if (t.stored.some((f) => (old.row[f] ?? null) !== (row[f] ?? null))) out.push({ table: name, key, before: old.row, after: structuredClone(row), index });
+      });
+      for (const [key, { row, index }] of before) out.push({ table: name, key, before: row, after: null, index });
+    }
+    return out;
+  }
+
+  // Take a write back (undo: true) or do it again: each row goes to the state the entry says (a row that was added
+  // is removed, one that was removed comes back where it stood). The rows are the live rows: this is an edit like
+  // any other, and the baseline (what is saved) is not touched.
+  applyEntries(entries, undo) {
+    const touched = new Set();
+    for (const e of undo ? [...entries].reverse() : entries) {
+      const t = this.table(e.table), rows = this.data[e.table], target = undo ? e.before : e.after;
+      const at = rows.findIndex((r) => String(r[t.key]) === e.key);
+      if (target === null) { if (at >= 0) rows.splice(at, 1); }
+      else if (at >= 0) rows[at] = structuredClone(target);
+      else rows.splice(Math.min(e.index ?? rows.length, rows.length), 0, structuredClone(target));
+      touched.add(e.table);
+    }
+    for (const name of touched) { this.reindex(name); this.touch(name); }
   }
 
   // What differs from the version the rows are at: rows added, removed, and fields changed.
@@ -249,6 +288,7 @@ export class Workspace {
   // The rows are the version numbered so (a Save kept them, or a version was switched to): the
   // version row says the number, and nothing is unsaved.
   settle(number) {
+    this.baseline = crypto.randomUUID();
     const row = this.get('__meta__', VERSION_KEY);
     if (!row) throw new Error(`${this.hubPath} has no version: its __meta__ needs a rulebook-version row holding a whole number`);
     if (row.StringValue !== String(number)) { row.StringValue = String(number); this.touch('__meta__'); }
@@ -256,7 +296,7 @@ export class Workspace {
   }
 
   // Discard: the rows of the version they are at, as it was saved.
-  discard() { this.setRows(structuredClone(this.saved)); }
+  discard() { this.baseline = crypto.randomUUID(); this.setRows(structuredClone(this.saved)); }
 
   // Make v1: the rows written into the rulebook file as its version 1 (the one writer of the file).
   // A file that changed on disk since it was loaded is someone else's edit and is refused.

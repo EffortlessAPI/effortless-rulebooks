@@ -19,14 +19,15 @@ _Jessica Talisman's South Park Ontology Explainer, as a rulebook: the page's ten
 | User Source Text | एक परिभाषित विशेषता। | _Source line shown for a fact the reader stated._ |
 | No Conclusions Text | एक परिभाषित विशेषता। | _Message shown when the selected facts and rules add no conclusion._ |
 | Rounds | एक परिभाषित विशेषता। | _How many times over every rule is applied (tools/set-rounds.py writes the fields of each round and this number)._ |
+| Big School At Least | एक परिभाषित विशेषता। | _How many students a school needs to be a big school (the town reads it: a big school has at least this many). A setting of the world, never a line of code; the town model holds the same number in its Reasoning table._ |
 | Name | उसके “label” के समान। | _Order 1. Display name of the graph._ |
 | Count of Stated Facts | Graph से संबंधित “statements” पर कुल “in effect unit”। | _Order 5. Facts that are switched on and in effect._ |
-| Count of Conclusions | Graph से संबंधित “statements” पर कुल “conclusion unit”। | _Order 30. Facts that hold only because an enabled rule concluded them._ |
-| Count of Violations | Graph से संबंधित “disjoint checks” पर कुल “violation unit”। | _Order 30. Disjointness checks that found both links between the same pair._ |
-| Is Consistent | तब सत्य, जब count of violations 0 है। | _Order 31. True when no enabled disjointness rule is violated._ |
-| Count of Pending Conclusions | Graph से संबंधित “statements” पर कुल “pending unit”। | _Order 32. Facts the rules that are on conclude and six rounds did not reach._ |
-| Is Complete | तब सत्य, जब count of pending conclusions 0 है। | _Order 33. True when nothing is left to conclude: no rule that is on has premises that hold and a conclusion that does not. The facts that hold are then exactly what the stated facts and those rules entail._ |
-| Conclusions Message | प्राथमिकता से निर्धारित: no conclusions text, यदि count of conclusions 0 है; अन्य सभी स्थितियों में, एक खाली स्ट्रिंग। | _Order 31. The empty-state message for the conclusions panel, blank when there are conclusions._ |
+| Count of Conclusions | Graph से संबंधित “statements” पर कुल “conclusion unit”। | _Order 18. Facts that hold only because an enabled rule concluded them._ |
+| Count of Violations | Graph से संबंधित “disjoint checks” पर कुल “violation unit”। | _Order 18. Disjointness checks that found both links between the same pair._ |
+| Is Consistent | तब सत्य, जब count of violations 0 है। | _Order 19. True when no enabled disjointness rule is violated._ |
+| Count of Pending Conclusions | Graph से संबंधित “statements” पर कुल “pending unit”। | _Order 20. Facts the rules that are on conclude and three rounds did not reach._ |
+| Is Complete | तब सत्य, जब count of pending conclusions 0 है। | _Order 21. True when nothing is left to conclude: no rule that is on has premises that hold and a conclusion that does not. The facts that hold are then exactly what the stated facts and those rules entail._ |
+| Conclusions Message | प्राथमिकता से निर्धारित: no conclusions text, यदि count of conclusions 0 है; अन्य सभी स्थितियों में, एक खाली स्ट्रिंग। | _Order 19. The empty-state message for the conclusions panel, blank when there are conclusions._ |
 | Count of Facts to Add | Graph से संबंधित “statements” पर कुल “listed off unit”। | _Order 5. Listed facts that are not in effect; the Add next fact button is enabled while this is above zero._ |
 | Has Facts to Add | तब सत्य, जब count of facts to add 0 से अधिक है। | _Order 6. True while some listed fact can still be added._ |
 | Next Fact Sort Order | Graph के उन “statements” पर न्यूनतम “sort order”, जो “listed off unit” हैं। | _Order 5. List position of the first listed fact that is not in effect._ |
@@ -40,9 +41,9 @@ _Jessica Talisman's South Park Ontology Explainer, as a rulebook: the page's ten
 <details open>
 <summary>उदाहरण डेटा</summary>
 
-| Label | Literal Quote | Literal Type Marker | Built in Source Text | User Source Text | No Conclusions Text | Rounds | Name ƒ | Count of Stated Facts ƒ | Count of Conclusions ƒ | Count of Violations ƒ | Is Consistent ƒ | Count of Pending Conclusions ƒ | Is Complete ƒ | Conclusions Message ƒ | Count of Facts to Add ƒ | Has Facts to Add ƒ | Next Fact Sort Order ƒ | Max Activation Seq ƒ | Next Activation Seq ƒ | Max Listed Sort Order ƒ | Next Listed Sort Order ƒ | Max Sort Order ƒ | Next Candidate Sort Order ƒ |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| South Park | " | ^^ | Stated as a teaching example on this page. | Stated by you on this page. | These facts and selected rules add no further conclusions. Try another fact or rule. | 6 | South Park | 10 | 0 | 0 | true | 0 | true | These facts and selected rules add no further conclusions. Try another fact or rule. | 0 | false | 0 | 10 | 11 | 10 | 11 | 100318 | 100319 |
+| Label | Literal Quote | Literal Type Marker | Built in Source Text | User Source Text | No Conclusions Text | Rounds | Big School At Least | Name ƒ | Count of Stated Facts ƒ | Count of Conclusions ƒ | Count of Violations ƒ | Is Consistent ƒ | Count of Pending Conclusions ƒ | Is Complete ƒ | Conclusions Message ƒ | Count of Facts to Add ƒ | Has Facts to Add ƒ | Next Fact Sort Order ƒ | Max Activation Seq ƒ | Next Activation Seq ƒ | Max Listed Sort Order ƒ | Next Listed Sort Order ƒ | Max Sort Order ƒ | Next Candidate Sort Order ƒ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| South Park | " | ^^ | Stated as a teaching example on this page. | Stated by you on this page. | These facts and selected rules add no further conclusions. Try another fact or rule. | 3 | 3 | South Park | 10 | 7 | 0 | true | 0 | true | — | 0 | false | 0 | 10 | 11 | 10 | 11 | 100318 | 100319 |
 
 _ƒ परिकलित स्तंभ को चिह्नित करता है।_
 
@@ -57,16 +58,15 @@ _ƒ परिकलित स्तंभ को चिह्नित करत
 | Sort Order | एक परिभाषित विशेषता। | _Position in the rule list._ |
 | Is Addition | तब सत्य, जब एक खाली स्ट्रिंग। | _TRUE for a rule this rebuild added. Her page has the five where it is FALSE, and shows no other._ |
 | Name | उसके “label” के समान। | _Order 1. The rule's name._ |
-| Count of Firings | Rule से संबंधित “firings” पर कुल “fired unit”। | _Order 27. Rule applications that fired, counting every derivation._ |
 
 <details open>
 <summary>उदाहरण डेटा</summary>
 
-| Label | Explanation | Is Enabled | Sort Order | Is Addition | Name ƒ | Count of Firings ƒ |
-|---|---|---|---|---|---|---|
-| Inverse | A parent link also gives a child link between the same two people. | false | 1 | false | Inverse | 0 |
-| Symmetric | A friend link or a spouse link is true for both people. | false | 3 | false | Symmetric | 0 |
-| Property chain | A parent of a parent is a grandparent. | false | 2 | false | Property chain | 0 |
+| Label | Explanation | Is Enabled | Sort Order | Is Addition | Name ƒ |
+|---|---|---|---|---|---|
+| Inverse | A parent link also gives a child link between the same two people. | true | 1 | false | Inverse |
+| Symmetric | A friend link or a spouse link is true for both people. | true | 2 | false | Symmetric |
+| Property chain | A parent of a parent is a grandparent. | false | 4 | false | Property chain |
 
 _ƒ परिकलित स्तंभ को चिह्नित करता है।_
 
@@ -86,8 +86,8 @@ _ƒ परिकलित स्तंभ को चिह्नित करत
 
 | Wording | Sort Order | Name ƒ | Rule Enabled ƒ |
 |---|---|---|---|
-| inverse rule | 1 | inverse rule | false |
-| symmetric rule | 2 | symmetric rule | false |
+| inverse rule | 1 | inverse rule | true |
+| symmetric rule | 2 | symmetric rule | true |
 | property chain rule | 3 | property chain rule | false |
 
 _ƒ परिकलित स्तंभ को चिह्नित करता है।_
@@ -105,28 +105,25 @@ _ƒ परिकलित स्तंभ को चिह्नित करत
 | Portrait Name | thing के “portrait” का “display name”। | _Order 1. The name on the portrait's Fandom page._ |
 | Portrait Page | लिंक किए गए “portrait” से लिया जाता है। | _Order 1. The Fandom page credited for the portrait._ |
 | Portrait Image | लिंक किए गए “portrait” से लिया जाता है। | _Order 1. The original Fandom image._ |
-| Portrait Crop | लिंक किए गए “portrait” से लिया जाता है। | _Order 1. The portrait's crop as an SVG viewBox._ |
-| Portrait Width | लिंक किए गए “portrait” से लिया जाता है। | _Order 1. The original image's width in pixels._ |
-| Portrait Height | लिंक किए गए “portrait” से लिया जाता है। | _Order 1. The original image's height in pixels._ |
 | Name | उसके “label” के समान। | _Order 1. The thing's name._ |
 | Node Key | उसके “thing ID” के समान। | _Order 1. The key the graph draws this thing under._ |
-| Count of Children | Thing से संबंधित “statements” पर कुल “parent unit”। | _Order 29. People this thing is a parent of, stated or concluded._ |
-| Count of Grandchildren | Thing से संबंधित “statements” पर कुल “grandparent unit”। | _Order 29. People this thing is a grandparent of._ |
-| Count of Descendants | Thing से संबंधित “statements” पर कुल “ancestor unit”। | _Order 29. People this thing is an ancestor of._ |
-| Count As Place | Thing से संबंधित “statements” पर कुल “place unit”। | _Order 29. Holding attends facts whose object is this thing._ |
-| Count As Subject | Thing से संबंधित “statements” पर कुल “holds unit”। | _Order 29. Holding facts about this thing._ |
-| Count As Object | Thing से संबंधित “statements” पर कुल “holds unit”। | _Order 29. Holding facts that point at this thing._ |
-| Is in Graph | तब सत्य, जब निम्नलिखित में से कम से कम एक सही है: count as subject 0 से अधिक है या count as object 0 से अधिक है। | _Order 30. True when the graph draws this thing._ |
-| Node Kind | प्राथमिकता से निर्धारित: एक खाली स्ट्रिंग, यदि kind खाली है; “class”, यदि kind “class” है; “place”, यदि count as place 0 से अधिक है; अन्य सभी स्थितियों में, “person”। | _Order 30. How the graph draws the thing: a class, a place someone attends, or a person._ |
+| Count of Children | Thing से संबंधित “statements” पर कुल “parent unit”। | _Order 17. People this thing is a parent of, stated or concluded._ |
+| Count of Grandchildren | Thing से संबंधित “statements” पर कुल “grandparent unit”। | _Order 17. People this thing is a grandparent of._ |
+| Count of Descendants | Thing से संबंधित “statements” पर कुल “ancestor unit”। | _Order 17. People this thing is an ancestor of._ |
+| Count As Place | Thing से संबंधित “statements” पर कुल “place unit”। | _Order 17. Holding attends facts whose object is this thing._ |
+| Count As Subject | Thing से संबंधित “statements” पर कुल “holds unit”। | _Order 17. Holding facts about this thing._ |
+| Count As Object | Thing से संबंधित “statements” पर कुल “holds unit”। | _Order 17. Holding facts that point at this thing._ |
+| Is in Graph | तब सत्य, जब निम्नलिखित में से कम से कम एक सही है: count as subject 0 से अधिक है या count as object 0 से अधिक है। | _Order 18. True when the graph draws this thing._ |
+| Node Kind | प्राथमिकता से निर्धारित: एक खाली स्ट्रिंग, यदि kind खाली है; “class”, यदि kind “class” है; “place”, यदि count as place 0 से अधिक है; अन्य सभी स्थितियों में, “person”। | _Order 18. How the graph draws the thing: a class, a place someone attends, or a person._ |
 
 <details open>
 <summary>उदाहरण डेटा</summary>
 
-| Label | Kind | Sort Order | Sub Class of | Portrait Name ƒ | Portrait Page ƒ | Portrait Image ƒ | Portrait Crop ƒ | Portrait Width ƒ | Portrait Height ƒ | Name ƒ | Node Key ƒ | Count of Children ƒ | Count of Grandchildren ƒ | Count of Descendants ƒ | Count As Place ƒ | Count As Subject ƒ | Count As Object ƒ | Is in Graph ƒ | Node Kind ƒ |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Marvin | individual | 1 | — | Marvin Marsh | https://southpark.fandom.com/wiki/Marvin_Marsh | https://static.wikia.nocookie.net/southpark/images/d/db/Marsh-family-grandpa-marsh-w-purple-blanket.png/revision/latest | 48 -5 280 280 | 375 | 536 | Marvin | Marvin | 1 | 0 | 0 | 0 | 1 | 0 | true | person |
-| Randy | individual | 2 | — | Randy Marsh | https://southpark.fandom.com/wiki/Randy_Marsh | https://static.wikia.nocookie.net/southparkfanon/images/d/d6/Randy_Marsh.png/revision/latest | 0 -10 428 428 | 428 | 1057 | Randy | Randy | 2 | 0 | 0 | 0 | 3 | 1 | true | person |
-| Sharon | individual | 4 | — | Sharon Marsh | https://southpark.fandom.com/wiki/Sharon_Marsh | https://static.wikia.nocookie.net/southpark/images/9/99/Sharon_Marsh.png/revision/latest | 20 -10 390 390 | 439 | 1049 | Sharon | Sharon | 0 | 0 | 0 | 0 | 0 | 1 | true | person |
+| Label | Kind | Sort Order | Sub Class of | Portrait Name ƒ | Portrait Page ƒ | Portrait Image ƒ | Name ƒ | Node Key ƒ | Count of Children ƒ | Count of Grandchildren ƒ | Count of Descendants ƒ | Count As Place ƒ | Count As Subject ƒ | Count As Object ƒ | Is in Graph ƒ | Node Kind ƒ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Marvin | individual | 1 | — | Marvin Marsh | https://southpark.fandom.com/wiki/Marvin_Marsh | https://static.wikia.nocookie.net/southpark/images/d/db/Marsh-family-grandpa-marsh-w-purple-blanket.png/revision/latest | Marvin | Marvin | 1 | 0 | 0 | 0 | 1 | 1 | true | person |
+| Randy | individual | 2 | — | Randy Marsh | https://southpark.fandom.com/wiki/Randy_Marsh | https://static.wikia.nocookie.net/southparkfanon/images/d/d6/Randy_Marsh.png/revision/latest | Randy | Randy | 2 | 0 | 0 | 0 | 4 | 4 | true | person |
+| Sharon | individual | 4 | — | Sharon Marsh | https://southpark.fandom.com/wiki/Sharon_Marsh | https://static.wikia.nocookie.net/southpark/images/9/99/Sharon_Marsh.png/revision/latest | Sharon | Sharon | 0 | 0 | 0 | 0 | 1 | 1 | true | person |
 
 _ƒ परिकलित स्तंभ को चिह्नित करता है।_
 
@@ -138,20 +135,17 @@ _ƒ परिकलित स्तंभ को चिह्नित करत
 | Display Name | एक परिभाषित विशेषता। | _The name on the portrait's Fandom page._ |
 | Page | एक परिभाषित विशेषता। | _The Fandom page credited for the portrait._ |
 | Image | एक परिभाषित विशेषता। | _The original Fandom image._ |
-| Crop | एक परिभाषित विशेषता। | _The crop as an SVG viewBox: x y width height._ |
-| Width | एक परिभाषित विशेषता। | _The original image's width in pixels._ |
-| Height | एक परिभाषित विशेषता। | _The original image's height in pixels._ |
 | Sort Order | एक परिभाषित विशेषता। | _Position in the credits._ |
 | Name | उसके “display name” के समान। | _Order 1. The portrait's name._ |
 
 <details open>
 <summary>उदाहरण डेटा</summary>
 
-| Display Name | Page | Image | Crop | Width | Height | Sort Order | Name ƒ |
-|---|---|---|---|---|---|---|---|
-| Marvin Marsh | https://southpark.fandom.com/wiki/Marvin_Marsh | https://static.wikia.nocookie.net/southpark/images/d/db/Marsh-family-grandpa-marsh-w-purple-blanket.png/revision/latest | 48 -5 280 280 | 375 | 536 | 1 | Marvin Marsh |
-| Randy Marsh | https://southpark.fandom.com/wiki/Randy_Marsh | https://static.wikia.nocookie.net/southparkfanon/images/d/d6/Randy_Marsh.png/revision/latest | 0 -10 428 428 | 428 | 1057 | 2 | Randy Marsh |
-| Sharon Marsh | https://southpark.fandom.com/wiki/Sharon_Marsh | https://static.wikia.nocookie.net/southpark/images/9/99/Sharon_Marsh.png/revision/latest | 20 -10 390 390 | 439 | 1049 | 3 | Sharon Marsh |
+| Display Name | Page | Image | Sort Order | Name ƒ |
+|---|---|---|---|---|
+| Marvin Marsh | https://southpark.fandom.com/wiki/Marvin_Marsh | https://static.wikia.nocookie.net/southpark/images/d/db/Marsh-family-grandpa-marsh-w-purple-blanket.png/revision/latest | 1 | Marvin Marsh |
+| Randy Marsh | https://southpark.fandom.com/wiki/Randy_Marsh | https://static.wikia.nocookie.net/southparkfanon/images/d/d6/Randy_Marsh.png/revision/latest | 2 | Randy Marsh |
+| Sharon Marsh | https://southpark.fandom.com/wiki/Sharon_Marsh | https://static.wikia.nocookie.net/southpark/images/9/99/Sharon_Marsh.png/revision/latest | 3 | Sharon Marsh |
 
 _ƒ परिकलित स्तंभ को चिह्नित करता है।_
 
@@ -275,45 +269,37 @@ _ƒ परिकलित स्तंभ को चिह्नित करत
 | Count of Firings in Round2 | Statement से संबंधित “firings” पर कुल “fired in round2 unit”। | _Order 10. Rule applications that conclude this fact by the second round: those whose premises hold after the round before. One that fires in a round fires in every later round._ |
 | Holds After Round2 | तब सत्य, जब निम्नलिखित में से कम से कम एक सही है: “in effect” ध्वज लगा हुआ है या count of firings in round2 0 से अधिक है। | _Order 11. TRUE when the fact is in effect or a rule has concluded it by the end of the second round. Blank when nothing states or concludes it: not known, never FALSE (open world: removing a statement does not say that its opposite is true)._ |
 | Count of Firings in Round3 | Statement से संबंधित “firings” पर कुल “fired in round3 unit”। | _Order 14. Rule applications that conclude this fact by the third round: those whose premises hold after the round before. One that fires in a round fires in every later round._ |
-| Holds After Round3 | तब सत्य, जब निम्नलिखित में से कम से कम एक सही है: “in effect” ध्वज लगा हुआ है या count of firings in round3 0 से अधिक है। | _Order 15. TRUE when the fact is in effect or a rule has concluded it by the end of the third round. Blank when nothing states or concludes it: not known, never FALSE (open world: removing a statement does not say that its opposite is true)._ |
-| Count of Firings in Round4 | Statement से संबंधित “firings” पर कुल “fired in round4 unit”। | _Order 18. Rule applications that conclude this fact by the fourth round: those whose premises hold after the round before. One that fires in a round fires in every later round._ |
-| Holds After Round4 | तब सत्य, जब निम्नलिखित में से कम से कम एक सही है: “in effect” ध्वज लगा हुआ है या count of firings in round4 0 से अधिक है। | _Order 19. TRUE when the fact is in effect or a rule has concluded it by the end of the fourth round. Blank when nothing states or concludes it: not known, never FALSE (open world: removing a statement does not say that its opposite is true)._ |
-| Count of Firings in Round5 | Statement से संबंधित “firings” पर कुल “fired in round5 unit”। | _Order 22. Rule applications that conclude this fact by the fifth round: those whose premises hold after the round before. One that fires in a round fires in every later round._ |
-| Holds After Round5 | तब सत्य, जब निम्नलिखित में से कम से कम एक सही है: “in effect” ध्वज लगा हुआ है या count of firings in round5 0 से अधिक है। | _Order 23. TRUE when the fact is in effect or a rule has concluded it by the end of the fifth round. Blank when nothing states or concludes it: not known, never FALSE (open world: removing a statement does not say that its opposite is true)._ |
-| Count of Firings in Round6 | Statement से संबंधित “firings” पर कुल “fired in round6 unit”। | _Order 26. Rule applications that conclude this fact by the sixth round: those whose premises hold after the round before. One that fires in a round fires in every later round._ |
-| Holds | तब सत्य, जब निम्नलिखित में से कम से कम एक सही है: “in effect” ध्वज लगा हुआ है या count of firings in round6 0 से अधिक है। | _Order 27. TRUE when in effect or concluded by an enabled rule; the graph draws it. Every rule is applied to everything known, six times over, as her page's own reasoner loops (CountOfFiringsInRound1 to 6); Graphs.IsComplete says whether one more round would add anything. Blank when nothing states or concludes it: not known, never FALSE (open world: removing a statement does not say that its opposite is true)._ |
-| Is Conclusion | तब सत्य, जब निम्नलिखित सभी सही हैं: “holds” ध्वज लगा हुआ है और “in effect” ध्वज लगा हुआ नहीं है। | _Order 28. TRUE when the fact holds only because a rule concluded it; drawn dashed. Blank otherwise: a stated fact is not a conclusion, and a fact nothing concludes is not known (never FALSE)._ |
-| Holds Unit | प्राथमिकता से निर्धारित: 1, यदि “holds” ध्वज लगा हुआ है; अन्य सभी स्थितियों में, 0। | _Order 28. 1 when the fact holds._ |
-| Conclusion Unit | प्राथमिकता से निर्धारित: 1, यदि “conclusion” ध्वज लगा हुआ है; अन्य सभी स्थितियों में, 0। | _Order 29. 1 when the fact is a conclusion._ |
-| Concluded Round | प्राथमिकता से निर्धारित: 0, यदि “in effect” ध्वज लगा हुआ है; 1, यदि “holds after round1” ध्वज लगा हुआ है; 2, यदि “holds after round2” ध्वज लगा हुआ है; 3, यदि “holds after round3” ध्वज लगा हुआ है; 4, यदि “holds after round4” ध्वज लगा हुआ है; 5, यदि “holds after round5” ध्वज लगा हुआ है; 6, यदि “holds” ध्वज लगा हुआ है; अन्य सभी स्थितियों में, 0। | _Order 28. The round in which a rule first concluded this fact; 0 for a fact that is in effect, or not known._ |
-| Ancestor Unit | प्राथमिकता से निर्धारित: 1, यदि निम्नलिखित सभी सही हैं: “holds” ध्वज लगा हुआ है और property “isAncestorOf” है; अन्य सभी स्थितियों में, 0। | _Order 28. 1 for a holding ancestor link._ |
-| Parent Unit | प्राथमिकता से निर्धारित: 1, यदि निम्नलिखित सभी सही हैं: “holds” ध्वज लगा हुआ है और property “isParentOf” है; अन्य सभी स्थितियों में, 0। | _Order 28. 1 for a holding parent link._ |
-| Grandparent Unit | प्राथमिकता से निर्धारित: 1, यदि निम्नलिखित सभी सही हैं: “holds” ध्वज लगा हुआ है और property “isGrandparentOf” है; अन्य सभी स्थितियों में, 0। | _Order 28. 1 for a holding grandparent link._ |
-| Place Unit | प्राथमिकता से निर्धारित: 1, यदि निम्नलिखित सभी सही हैं: “holds” ध्वज लगा हुआ है और property “attends” है; अन्य सभी स्थितियों में, 0। | _Order 28. 1 for a holding attends link._ |
+| Holds | तब सत्य, जब निम्नलिखित में से कम से कम एक सही है: “in effect” ध्वज लगा हुआ है या count of firings in round3 0 से अधिक है। | _Order 15. TRUE when in effect or concluded by an enabled rule; the graph draws it. Every rule is applied to everything known, three times over, as her page's own reasoner loops (CountOfFiringsInRound1 to 3); Graphs.IsComplete says whether one more round would add anything. Blank when nothing states or concludes it: not known, never FALSE (open world: removing a statement does not say that its opposite is true)._ |
+| Is Conclusion | तब सत्य, जब निम्नलिखित सभी सही हैं: “holds” ध्वज लगा हुआ है और “in effect” ध्वज लगा हुआ नहीं है। | _Order 16. TRUE when the fact holds only because a rule concluded it; drawn dashed. Blank otherwise: a stated fact is not a conclusion, and a fact nothing concludes is not known (never FALSE)._ |
+| Holds Unit | प्राथमिकता से निर्धारित: 1, यदि “holds” ध्वज लगा हुआ है; अन्य सभी स्थितियों में, 0। | _Order 16. 1 when the fact holds._ |
+| Conclusion Unit | प्राथमिकता से निर्धारित: 1, यदि “conclusion” ध्वज लगा हुआ है; अन्य सभी स्थितियों में, 0। | _Order 17. 1 when the fact is a conclusion._ |
+| Concluded Round | प्राथमिकता से निर्धारित: 0, यदि “in effect” ध्वज लगा हुआ है; 1, यदि “holds after round1” ध्वज लगा हुआ है; 2, यदि “holds after round2” ध्वज लगा हुआ है; 3, यदि “holds” ध्वज लगा हुआ है; अन्य सभी स्थितियों में, 0। | _Order 16. The round in which a rule first concluded this fact; 0 for a fact that is in effect, or not known._ |
+| Ancestor Unit | प्राथमिकता से निर्धारित: 1, यदि निम्नलिखित सभी सही हैं: “holds” ध्वज लगा हुआ है और property “isAncestorOf” है; अन्य सभी स्थितियों में, 0। | _Order 16. 1 for a holding ancestor link._ |
+| Parent Unit | प्राथमिकता से निर्धारित: 1, यदि निम्नलिखित सभी सही हैं: “holds” ध्वज लगा हुआ है और property “isParentOf” है; अन्य सभी स्थितियों में, 0। | _Order 16. 1 for a holding parent link._ |
+| Grandparent Unit | प्राथमिकता से निर्धारित: 1, यदि निम्नलिखित सभी सही हैं: “holds” ध्वज लगा हुआ है और property “isGrandparentOf” है; अन्य सभी स्थितियों में, 0। | _Order 16. 1 for a holding grandparent link._ |
+| Place Unit | प्राथमिकता से निर्धारित: 1, यदि निम्नलिखित सभी सही हैं: “holds” ध्वज लगा हुआ है और property “attends” है; अन्य सभी स्थितियों में, 0। | _Order 16. 1 for a holding attends link._ |
 | First Round One Order Key | Statement के उन “firings” पर न्यूनतम “round one order key”, जो “round one single fired unit” हैं। | _Order 7. Order key of the first one-premise rule application that concludes this fact from a stated fact, in the first round._ |
-| Snap Position | प्राथमिकता से निर्धारित: sort order, यदि “in effect” ध्वज लगा हुआ है; 100000 जोड़ first round one order key, यदि first round one order key 0 से अधिक है; concluded round गुणा 1000000 जोड़ sort order, यदि “holds” ध्वज लगा हुआ है; अन्य सभी स्थितियों में, 0। | _Order 29. Where the page's reasoner meets this fact as a premise: a stated fact at its list position; a fact a one-premise rule concluded from a stated fact after every stated fact, in the order it was concluded (her page's order); any other conclusion after those, by its round._ |
-| First Fired Order Key | Statement के उन “firings” पर न्यूनतम “order key”, जो “fired unit” हैं। | _Order 32. Order key of the first rule application that concludes this fact, in the page reasoner's order._ |
-| Count of Chosen Firings | Statement से संबंधित “firings” पर कुल “chosen unit”। | _Order 36. Rule applications shown as this fact's conclusion card: one for a conclusion, zero otherwise._ |
+| Snap Position | प्राथमिकता से निर्धारित: sort order, यदि “in effect” ध्वज लगा हुआ है; 100000 जोड़ first round one order key, यदि first round one order key 0 से अधिक है; concluded round गुणा 1000000 जोड़ sort order, यदि “holds” ध्वज लगा हुआ है; अन्य सभी स्थितियों में, 0। | _Order 17. Where the page's reasoner meets this fact as a premise: a stated fact at its list position; a fact a one-premise rule concluded from a stated fact after every stated fact, in the order it was concluded (her page's order); any other conclusion after those, by its round._ |
+| First Fired Order Key | Statement के उन “firings” पर न्यूनतम “order key”, जो “fired unit” हैं। | _Order 20. Order key of the first rule application that concludes this fact, in the page reasoner's order._ |
 | Subject Node Key | उसके “subject” के समान। | _Order 1. The graph node this fact starts from._ |
 | Object Node Key | प्राथमिकता से निर्धारित: “literal|”, उसके बाद object value, उसके बाद “|”, उसके बाद property datatype, यदि object thing खाली है; अन्य सभी स्थितियों में, object thing। | _Order 2. The graph node this fact points at: the thing, or one node per value and datatype._ |
-| Subject Node Kind | लिंक किए गए “subject” से लिया जाता है। | _Order 31. How the graph draws the subject._ |
-| Object Thing Node Kind | लिंक किए गए “object thing” से लिया जाता है। | _Order 31. How the graph draws the object thing._ |
-| Object Node Kind | प्राथमिकता से निर्धारित: “value”, यदि object thing खाली है; अन्य सभी स्थितियों में, object thing node kind। | _Order 32. How the graph draws the object: a value, a class, a place or a person._ |
+| Object Thing Node Kind | लिंक किए गए “object thing” से लिया जाता है। | _Order 19. How the graph draws the object thing._ |
+| Object Node Kind | प्राथमिकता से निर्धारित: “value”, यदि object thing खाली है; अन्य सभी स्थितियों में, object thing node kind। | _Order 20. How the graph draws the object: a value, a class, a place or a person._ |
 | Object Value Node Label | लिंक किए गए “property” से लिया जाता है। | _Order 1. The small label under a value node._ |
-| Count of Violations As First | Statement से संबंधित “disjoint checks” पर कुल “violation unit”। | _Order 30. Violated disjointness checks naming this fact first._ |
-| Count of Violations As Second | Statement से संबंधित “disjoint checks” पर कुल “violation unit”। | _Order 30. Violated disjointness checks naming this fact second._ |
-| Is in Contradiction | तब सत्य, जब निम्नलिखित में से कम से कम एक सही है: count of violations as first 0 से अधिक है या count of violations as second 0 से अधिक है। | _Order 31. Part of a contradiction the disjoint rule found; drawn in the alarm colour._ |
-| Count of Pending Firings | Statement से संबंधित “firings” पर कुल “pending unit”। | _Order 30. Rule applications whose premises hold while this fact does not: what a further round would conclude._ |
-| Pending Unit | प्राथमिकता से निर्धारित: 1, यदि count of pending firings 0 से अधिक है; अन्य सभी स्थितियों में, 0। | _Order 31. 1 when the rules that are on conclude this fact, and six rounds did not reach it._ |
+| Count of Violations As First | Statement से संबंधित “disjoint checks” पर कुल “violation unit”। | _Order 18. Violated disjointness checks naming this fact first._ |
+| Count of Violations As Second | Statement से संबंधित “disjoint checks” पर कुल “violation unit”। | _Order 18. Violated disjointness checks naming this fact second._ |
+| Is in Contradiction | तब सत्य, जब निम्नलिखित में से कम से कम एक सही है: count of violations as first 0 से अधिक है या count of violations as second 0 से अधिक है। | _Order 19. Part of a contradiction the disjoint rule found; drawn in the alarm colour._ |
+| Count of Pending Firings | Statement से संबंधित “firings” पर कुल “pending unit”। | _Order 18. Rule applications whose premises hold while this fact does not: what a further round would conclude._ |
+| Pending Unit | प्राथमिकता से निर्धारित: 1, यदि count of pending firings 0 से अधिक है; अन्य सभी स्थितियों में, 0। | _Order 19. 1 when the rules that are on conclude this fact, and three rounds did not reach it._ |
 
 <details open>
 <summary>उदाहरण डेटा</summary>
 
-| Object Value | Is Listed | Is Built in | Is Detail | Is Stated | Activation Seq | Sort Order | Subject Label ƒ | Property Label ƒ | Object Label ƒ | Property Datatype ƒ | Property Has One Current Value ƒ | Property Domain Class ƒ | Property Range Class ƒ | Literal Quote ƒ | Literal Type Marker ƒ | Built in Source Text ƒ | User Source Text ƒ | Next Fact Sort Order ƒ | Is Literal ƒ | Object Text ƒ | Name ƒ | Words ƒ | Source ƒ | Subject Property Key ƒ | Latest Sibling Activation Seq ƒ | Is in Effect When Stated ƒ | Is in Effect ƒ | Listed Unit ƒ | In Effect Unit ƒ | Listed Off Unit ƒ | Is Next to Add ƒ | Count of Firings in Round1 ƒ | Holds After Round1 ƒ | Count of Firings in Round2 ƒ | Holds After Round2 ƒ | Count of Firings in Round3 ƒ | Holds After Round3 ƒ | Count of Firings in Round4 ƒ | Holds After Round4 ƒ | Count of Firings in Round5 ƒ | Holds After Round5 ƒ | Count of Firings in Round6 ƒ | Holds ƒ | Is Conclusion ƒ | Holds Unit ƒ | Conclusion Unit ƒ | Concluded Round ƒ | Ancestor Unit ƒ | Parent Unit ƒ | Grandparent Unit ƒ | Place Unit ƒ | First Round One Order Key ƒ | Snap Position ƒ | First Fired Order Key ƒ | Count of Chosen Firings ƒ | Subject Node Key ƒ | Object Node Key ƒ | Subject Node Kind ƒ | Object Thing Node Kind ƒ | Object Node Kind ƒ | Object Value Node Label ƒ | Count of Violations As First ƒ | Count of Violations As Second ƒ | Is in Contradiction ƒ | Count of Pending Firings ƒ | Pending Unit ƒ |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| — | true | true | false | true | 1 | 1 | Marvin | is parent of | Randy | — | false | — | — | " | ^^ | Stated as a teaching example on this page. | Stated by you on this page. | 0 | false | Randy | Marvin is parent of Randy | Marvin is parent of Randy | Stated as a teaching example on this page. | Marvin\|isParentOf | 1 | true | true | 1 | 1 | 0 | false | 0 | true | 0 | true | 0 | true | 0 | true | 0 | true | 0 | true | — | 1 | 0 | 0 | 0 | 1 | 0 | 0 | 0.0 | 1.0 | 0.0 | 0 | Marvin | Randy | person | person | person | — | 0 | 0 | false | 0 | 0 |
-| — | false | false | false | false | 0 | 100001 | Marvin | is parent of | Sharon | — | false | — | — | " | ^^ | Stated as a teaching example on this page. | Stated by you on this page. | 0 | false | Sharon | Marvin is parent of Sharon | Marvin is parent of Sharon | Stated by you on this page. | Marvin\|isParentOf | 1 | false | false | 0 | 0 | 0 | false | 0 | — | 0 | — | 0 | — | 0 | — | 0 | — | 0 | — | — | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0.0 | 0.0 | 0.0 | 0 | Marvin | Sharon | person | person | person | — | 0 | 0 | false | 0 | 0 |
-| — | false | false | false | false | 0 | 100002 | Marvin | is parent of | Stan | — | false | — | — | " | ^^ | Stated as a teaching example on this page. | Stated by you on this page. | 0 | false | Stan | Marvin is parent of Stan | Marvin is parent of Stan | Stated by you on this page. | Marvin\|isParentOf | 1 | false | false | 0 | 0 | 0 | false | 0 | — | 0 | — | 0 | — | 0 | — | 0 | — | 0 | — | — | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0.0 | 0.0 | 0.0 | 0 | Marvin | Stan | person | person | person | — | 0 | 0 | false | 0 | 0 |
+| Object Value | Is Listed | Is Built in | Is Detail | Is Stated | Activation Seq | Sort Order | Subject Label ƒ | Property Label ƒ | Object Label ƒ | Property Datatype ƒ | Property Has One Current Value ƒ | Property Domain Class ƒ | Property Range Class ƒ | Literal Quote ƒ | Literal Type Marker ƒ | Built in Source Text ƒ | User Source Text ƒ | Next Fact Sort Order ƒ | Is Literal ƒ | Object Text ƒ | Name ƒ | Words ƒ | Source ƒ | Subject Property Key ƒ | Latest Sibling Activation Seq ƒ | Is in Effect When Stated ƒ | Is in Effect ƒ | Listed Unit ƒ | In Effect Unit ƒ | Listed Off Unit ƒ | Is Next to Add ƒ | Count of Firings in Round1 ƒ | Holds After Round1 ƒ | Count of Firings in Round2 ƒ | Holds After Round2 ƒ | Count of Firings in Round3 ƒ | Holds ƒ | Is Conclusion ƒ | Holds Unit ƒ | Conclusion Unit ƒ | Concluded Round ƒ | Ancestor Unit ƒ | Parent Unit ƒ | Grandparent Unit ƒ | Place Unit ƒ | First Round One Order Key ƒ | Snap Position ƒ | First Fired Order Key ƒ | Subject Node Key ƒ | Object Node Key ƒ | Object Thing Node Kind ƒ | Object Node Kind ƒ | Object Value Node Label ƒ | Count of Violations As First ƒ | Count of Violations As Second ƒ | Is in Contradiction ƒ | Count of Pending Firings ƒ | Pending Unit ƒ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| — | true | true | false | true | 1 | 1 | Marvin | is parent of | Randy | — | false | — | — | " | ^^ | Stated as a teaching example on this page. | Stated by you on this page. | 0 | false | Randy | Marvin is parent of Randy | Marvin is parent of Randy | Stated as a teaching example on this page. | Marvin\|isParentOf | 1 | true | true | 1 | 1 | 0 | false | 0 | true | 1 | true | 1 | true | — | 1 | 0 | 0 | 0 | 1 | 0 | 0 | 0.0 | 1.0 | 2010001110000000.0 | Marvin | Randy | person | person | — | 0 | 0 | false | 0 | 0 |
+| — | false | false | false | false | 0 | 100001 | Marvin | is parent of | Sharon | — | false | — | — | " | ^^ | Stated as a teaching example on this page. | Stated by you on this page. | 0 | false | Sharon | Marvin is parent of Sharon | Marvin is parent of Sharon | Stated by you on this page. | Marvin\|isParentOf | 1 | false | false | 0 | 0 | 0 | false | 0 | — | 0 | — | 0 | — | — | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0.0 | 0.0 | 0.0 | Marvin | Sharon | person | person | — | 0 | 0 | false | 0 | 0 |
+| — | false | false | false | false | 0 | 100002 | Marvin | is parent of | Stan | — | false | — | — | " | ^^ | Stated as a teaching example on this page. | Stated by you on this page. | 0 | false | Stan | Marvin is parent of Stan | Marvin is parent of Stan | Stated by you on this page. | Marvin\|isParentOf | 1 | false | false | 0 | 0 | 0 | false | 0 | — | 0 | — | 0 | — | — | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0.0 | 0.0 | 0.0 | Marvin | Stan | person | person | — | 0 | 0 | false | 0 | 0 |
 
 _ƒ परिकलित स्तंभ को चिह्नित करता है।_
 
@@ -330,14 +316,13 @@ _ƒ परिकलित स्तंभ को चिह्नित करत
 | Rule Enabled | तब सत्य, जब firing के “rule” का “enabled” है। | _Order 1. Whether the rule is switched on._ |
 | Kind Wording | लिंक किए गए “kind” से लिया जाता है। | _Order 1. How the card names the rule._ |
 | Kind Sort Order | लिंक किए गए “kind” से लिया जाता है। | _Order 1. The kind's place in the reasoner's order._ |
-| Target Name | लिंक किए गए “target” से लिया जाता है। | _Order 4. The concluded fact in words._ |
 | Target Subject Label | लिंक किए गए “target” से लिया जाता है। | _Order 2. The concluded fact's subject._ |
 | Target Property Label | लिंक किए गए “target” से लिया जाता है। | _Order 2. The concluded fact's property._ |
 | Target Object Text | लिंक किए गए “target” से लिया जाता है। | _Order 3. The concluded fact's object._ |
-| Target is Conclusion | तब सत्य, जब firing के “target” का “conclusion” है। | _Order 29. Whether the concluded fact is new._ |
+| Target is Conclusion | तब सत्य, जब firing के “target” का “conclusion” है। | _Order 17. Whether the concluded fact is new._ |
 | Target Subject Node Key | लिंक किए गए “target” से लिया जाता है। | _Order 2. The concluded fact's subject node._ |
 | Target Object Node Key | लिंक किए गए “target” से लिया जाता है। | _Order 3. The concluded fact's object node._ |
-| Target First Fired Order Key | लिंक किए गए “target” से लिया जाता है। | _Order 33. The order key of the concluded fact's first application._ |
+| Target First Fired Order Key | लिंक किए गए “target” से लिया जाता है। | _Order 21. The order key of the concluded fact's first application._ |
 | First Words | लिंक किए गए “first” से लिया जाता है। | _Order 3. The premise as the card quotes it._ |
 | Second Words | लिंक किए गए “second” से लिया जाता है। | _Order 3. The second premise as the card quotes it._ |
 | First is in Effect | तब सत्य, जब firing के “first” का “in effect” है। | _Order 4. Whether the premise is in effect._ |
@@ -350,43 +335,33 @@ _ƒ परिकलित स्तंभ को चिह्नित करत
 | Second Holds After Round1 | तब सत्य, जब firing के “second” का “holds after round1” है। | _Order 8. Whether the second premise holds after the first round._ |
 | First Holds After Round2 | तब सत्य, जब firing के “first” का “holds after round2” है। | _Order 12. Whether the premise holds after the second round._ |
 | Second Holds After Round2 | तब सत्य, जब firing के “second” का “holds after round2” है। | _Order 12. Whether the second premise holds after the second round._ |
-| First Holds After Round3 | तब सत्य, जब firing के “first” का “holds after round3” है। | _Order 16. Whether the premise holds after the third round._ |
-| Second Holds After Round3 | तब सत्य, जब firing के “second” का “holds after round3” है। | _Order 16. Whether the second premise holds after the third round._ |
-| First Holds After Round4 | तब सत्य, जब firing के “first” का “holds after round4” है। | _Order 20. Whether the premise holds after the fourth round._ |
-| Second Holds After Round4 | तब सत्य, जब firing के “second” का “holds after round4” है। | _Order 20. Whether the second premise holds after the fourth round._ |
-| First Holds After Round5 | तब सत्य, जब firing के “first” का “holds after round5” है। | _Order 24. Whether the premise holds after the fifth round._ |
-| Second Holds After Round5 | तब सत्य, जब firing के “second” का “holds after round5” है। | _Order 24. Whether the second premise holds after the fifth round._ |
-| First Holds | तब सत्य, जब firing के “first” का “holds” है। | _Order 28. Whether the premise holds._ |
-| Second Holds | तब सत्य, जब firing के “second” का “holds” है। | _Order 28. Whether the second premise holds._ |
-| Target Holds | तब सत्य, जब firing के “target” का “holds” है। | _Order 28. Whether the concluded fact holds._ |
+| First Holds | तब सत्य, जब firing के “first” का “holds” है। | _Order 16. Whether the premise holds._ |
+| Second Holds | तब सत्य, जब firing के “second” का “holds” है। | _Order 16. Whether the second premise holds._ |
+| Target Holds | तब सत्य, जब firing के “target” का “holds” है। | _Order 16. Whether the concluded fact holds._ |
 | Target Property | लिंक किए गए “target” से लिया जाता है। | _Order 1. The concluded fact's property key, as the card's axiom names it._ |
-| First Snap Position | लिंक किए गए “first” से लिया जाता है। | _Order 30. Where the reasoner meets the premise._ |
-| Second Snap Position | लिंक किए गए “second” से लिया जाता है। | _Order 30. Where the reasoner meets the second premise._ |
+| First Snap Position | लिंक किए गए “first” से लिया जाता है। | _Order 18. Where the reasoner meets the premise._ |
+| Second Snap Position | लिंक किए गए “second” से लिया जाता है। | _Order 18. Where the reasoner meets the second premise._ |
 | Fired in Round1 Unit | प्राथमिकता से निर्धारित: 1, यदि निम्नलिखित सभी सही हैं: “rule enabled” ध्वज लगा हुआ है, “first is in effect” ध्वज लगा हुआ है और निम्नलिखित में से कम से कम एक सही है: second खाली है या “second is in effect” ध्वज लगा हुआ है; अन्य सभी स्थितियों में, 0। | _Order 5. 1 when the rule is on and this application's premises are among facts that are in effect: it fires in the first round._ |
 | Fired in Round2 Unit | प्राथमिकता से निर्धारित: 1, यदि निम्नलिखित सभी सही हैं: “rule enabled” ध्वज लगा हुआ है, “first holds after round1” ध्वज लगा हुआ है और निम्नलिखित में से कम से कम एक सही है: second खाली है या “second holds after round1” ध्वज लगा हुआ है; अन्य सभी स्थितियों में, 0। | _Order 9. 1 when the rule is on and this application's premises are among what holds after the first round: it fires in the second round._ |
 | Fired in Round3 Unit | प्राथमिकता से निर्धारित: 1, यदि निम्नलिखित सभी सही हैं: “rule enabled” ध्वज लगा हुआ है, “first holds after round2” ध्वज लगा हुआ है और निम्नलिखित में से कम से कम एक सही है: second खाली है या “second holds after round2” ध्वज लगा हुआ है; अन्य सभी स्थितियों में, 0। | _Order 13. 1 when the rule is on and this application's premises are among what holds after the second round: it fires in the third round._ |
-| Fired in Round4 Unit | प्राथमिकता से निर्धारित: 1, यदि निम्नलिखित सभी सही हैं: “rule enabled” ध्वज लगा हुआ है, “first holds after round3” ध्वज लगा हुआ है और निम्नलिखित में से कम से कम एक सही है: second खाली है या “second holds after round3” ध्वज लगा हुआ है; अन्य सभी स्थितियों में, 0। | _Order 17. 1 when the rule is on and this application's premises are among what holds after the third round: it fires in the fourth round._ |
-| Fired in Round5 Unit | प्राथमिकता से निर्धारित: 1, यदि निम्नलिखित सभी सही हैं: “rule enabled” ध्वज लगा हुआ है, “first holds after round4” ध्वज लगा हुआ है और निम्नलिखित में से कम से कम एक सही है: second खाली है या “second holds after round4” ध्वज लगा हुआ है; अन्य सभी स्थितियों में, 0। | _Order 21. 1 when the rule is on and this application's premises are among what holds after the fourth round: it fires in the fifth round._ |
-| Fired in Round6 Unit | प्राथमिकता से निर्धारित: 1, यदि निम्नलिखित सभी सही हैं: “rule enabled” ध्वज लगा हुआ है, “first holds after round5” ध्वज लगा हुआ है और निम्नलिखित में से कम से कम एक सही है: second खाली है या “second holds after round5” ध्वज लगा हुआ है; अन्य सभी स्थितियों में, 0। | _Order 25. 1 when the rule is on and this application's premises are among what holds after the fifth round: it fires in the sixth round._ |
 | Round One Single Fired Unit | प्राथमिकता से निर्धारित: 1, यदि निम्नलिखित सभी सही हैं: fired in round1 unit 1 है और second खाली है; अन्य सभी स्थितियों में, 0। | _Order 6. 1 when this is a one-premise application that fires from a stated fact, in the first round._ |
 | Round One Order Key | first sort order गुणा 10 जोड़ kind sort order के रूप में गणना किया जाता है। | _Order 2. For a one-premise application: its place in the reasoner's first round._ |
-| Pending Unit | प्राथमिकता से निर्धारित: 1, यदि निम्नलिखित सभी सही हैं: “rule enabled” ध्वज लगा हुआ है, “first holds” ध्वज लगा हुआ है, निम्नलिखित में से कम से कम एक सही है: second खाली है या “second holds” ध्वज लगा हुआ है और “target holds” ध्वज लगा हुआ नहीं है; अन्य सभी स्थितियों में, 0। | _Order 29. 1 when the rule is on and the premises hold, and the conclusion does not: six rounds were not enough to reach it._ |
-| Fired Unit | उसके “fired in round6 unit” के समान। | _Order 26. 1 when this application fires in one of the six rounds._ |
-| Round | प्राथमिकता से निर्धारित: 1, यदि fired in round1 unit 1 है; 2, यदि fired in round2 unit 1 है; 3, यदि fired in round3 unit 1 है; 4, यदि fired in round4 unit 1 है; 5, यदि fired in round5 unit 1 है; 6, यदि fired in round6 unit 1 है; अन्य सभी स्थितियों में, 0। | _Order 26. The round in which this application first fires: 1 when every premise is a stated fact, 2 when a premise was concluded in the first round, and so on; 0 when it does not fire._ |
-| Order Key | round गुणा 1000000000000000 जोड़ first snap position गुणा 100000000 जोड़ kind sort order गुणा 10000000 जोड़ 0, यदि second खाली है; अन्य सभी स्थितियों में second snap position के रूप में गणना किया जाता है। | _Order 31. The page reasoner's order: by round, then premise, then rule kind, then second premise._ |
-| Is Chosen | तब सत्य, जब निम्नलिखित सभी सही हैं: fired unit 1 है, “target is conclusion” ध्वज लगा हुआ है और order key target first fired order key है। | _Order 34. The application the conclusions panel shows for its fact: the first one in the reasoner's order._ |
-| Chosen Unit | प्राथमिकता से निर्धारित: 1, यदि “chosen” ध्वज लगा हुआ है; अन्य सभी स्थितियों में, 0। | _Order 35. 1 when this application is shown._ |
-| Card Text | प्राथमिकता से निर्धारित: “Worked out by the ”, उसके बाद kind wording, उसके बाद “ from “”, उसके बाद first words, उसके बाद “””, उसके बाद “ and “”, उसके बाद second words, उसके बाद “””, यदि निम्नलिखित में से कम से कम एक सही है: kind “chain” है या kind “transitive” है; अन्य सभी स्थितियों में “ and “”, उसके बाद first property, उसके बाद “ has domain ”, उसके बाद first property domain class, उसके बाद “””, यदि kind “domain” है; अन्य सभी स्थितियों में “ and “”, उसके बाद first property, उसके बाद “ has range ”, उसके बाद first property range class, उसके बाद “””, यदि kind “range” है; अन्य सभी स्थितियों में “ and “”, उसके बाद first property, उसके बाद “ is a subproperty of ”, उसके बाद target property, उसके बाद “””, उसके बाद एक बिंदु, यदि “chosen” ध्वज लगा हुआ है; अन्य सभी स्थितियों में, एक खाली स्ट्रिंग। ⚠︎ यांत्रिक <!-- rulespeak:reword --> | _Order 35. The conclusion card's provenance line, in the page's wording._ |
+| Pending Unit | प्राथमिकता से निर्धारित: 1, यदि निम्नलिखित सभी सही हैं: “rule enabled” ध्वज लगा हुआ है, “first holds” ध्वज लगा हुआ है, निम्नलिखित में से कम से कम एक सही है: second खाली है या “second holds” ध्वज लगा हुआ है और “target holds” ध्वज लगा हुआ नहीं है; अन्य सभी स्थितियों में, 0। | _Order 17. 1 when the rule is on and the premises hold, and the conclusion does not: three rounds were not enough to reach it._ |
+| Fired Unit | उसके “fired in round3 unit” के समान। | _Order 14. 1 when this application fires in one of the three rounds._ |
+| Round | प्राथमिकता से निर्धारित: 1, यदि fired in round1 unit 1 है; 2, यदि fired in round2 unit 1 है; 3, यदि fired in round3 unit 1 है; अन्य सभी स्थितियों में, 0। | _Order 14. The round in which this application first fires: 1 when every premise is a stated fact, 2 when a premise was concluded in the first round, and so on; 0 when it does not fire._ |
+| Order Key | round गुणा 1000000000000000 जोड़ first snap position गुणा 100000000 जोड़ kind sort order गुणा 10000000 जोड़ 0, यदि second खाली है; अन्य सभी स्थितियों में second snap position के रूप में गणना किया जाता है। | _Order 19. The page reasoner's order: by round, then premise, then rule kind, then second premise._ |
+| Is Chosen | तब सत्य, जब निम्नलिखित सभी सही हैं: fired unit 1 है, “target is conclusion” ध्वज लगा हुआ है और order key target first fired order key है। | _Order 22. The application the conclusions panel shows for its fact: the first one in the reasoner's order._ |
+| Card Text | प्राथमिकता से निर्धारित: “Worked out by the ”, उसके बाद kind wording, उसके बाद “ from “”, उसके बाद first words, उसके बाद “””, उसके बाद “ and “”, उसके बाद second words, उसके बाद “””, यदि निम्नलिखित में से कम से कम एक सही है: kind “chain” है या kind “transitive” है; अन्य सभी स्थितियों में “ and “”, उसके बाद first property, उसके बाद “ has domain ”, उसके बाद first property domain class, उसके बाद “””, यदि kind “domain” है; अन्य सभी स्थितियों में “ and “”, उसके बाद first property, उसके बाद “ has range ”, उसके बाद first property range class, उसके बाद “””, यदि kind “range” है; अन्य सभी स्थितियों में “ and “”, उसके बाद first property, उसके बाद “ is a subproperty of ”, उसके बाद target property, उसके बाद “””, उसके बाद एक बिंदु, यदि “chosen” ध्वज लगा हुआ है; अन्य सभी स्थितियों में, एक खाली स्ट्रिंग। ⚠︎ यांत्रिक <!-- rulespeak:reword --> | _Order 23. The conclusion card's provenance line, in the page's wording._ |
 | Name | उसके “firing ID” के समान। | _Order 1. The application's key._ |
 
 <details open>
 <summary>उदाहरण डेटा</summary>
 
-| Rule Enabled ƒ | Kind Wording ƒ | Kind Sort Order ƒ | Target Name ƒ | Target Subject Label ƒ | Target Property Label ƒ | Target Object Text ƒ | Target is Conclusion ƒ | Target Subject Node Key ƒ | Target Object Node Key ƒ | Target First Fired Order Key ƒ | First Words ƒ | Second Words ƒ | First is in Effect ƒ | First Property ƒ | First Property Domain Class ƒ | First Property Range Class ƒ | First Sort Order ƒ | Second is in Effect ƒ | First Holds After Round1 ƒ | Second Holds After Round1 ƒ | First Holds After Round2 ƒ | Second Holds After Round2 ƒ | First Holds After Round3 ƒ | Second Holds After Round3 ƒ | First Holds After Round4 ƒ | Second Holds After Round4 ƒ | First Holds After Round5 ƒ | Second Holds After Round5 ƒ | First Holds ƒ | Second Holds ƒ | Target Holds ƒ | Target Property ƒ | First Snap Position ƒ | Second Snap Position ƒ | Fired in Round1 Unit ƒ | Fired in Round2 Unit ƒ | Fired in Round3 Unit ƒ | Fired in Round4 Unit ƒ | Fired in Round5 Unit ƒ | Fired in Round6 Unit ƒ | Round One Single Fired Unit ƒ | Round One Order Key ƒ | Pending Unit ƒ | Fired Unit ƒ | Round ƒ | Order Key ƒ | Is Chosen ƒ | Chosen Unit ƒ | Card Text ƒ | Name ƒ |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| false | inverse rule | 1 | Randy is child of Marvin | Randy | is child of | Marvin | — | Randy | Marvin | 0.0 | Marvin is parent of Randy | — | true | isParentOf | — | — | 1 | — | true | — | true | — | true | — | true | — | true | — | true | — | — | isChildOf | 1.0 | — | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 11.0 | 0 | 0 | 0 | 110000000.0 | false | 0 | — | inverse:Marvin\|isParentOf\|Randy>Randy\|isChildOf\|Marvin |
-| false | inverse rule | 1 | Sharon is child of Marvin | Sharon | is child of | Marvin | — | Sharon | Marvin | 0.0 | Marvin is parent of Sharon | — | false | isParentOf | — | — | 100001 | — | — | — | — | — | — | — | — | — | — | — | — | — | — | isChildOf | 0.0 | — | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1000011.0 | 0 | 0 | 0 | 10000000.0 | false | 0 | — | inverse:Marvin\|isParentOf\|Sharon>Sharon\|isChildOf\|Marvin |
-| false | inverse rule | 1 | Stan is child of Marvin | Stan | is child of | Marvin | — | Stan | Marvin | 0.0 | Marvin is parent of Stan | — | false | isParentOf | — | — | 100002 | — | — | — | — | — | — | — | — | — | — | — | — | — | — | isChildOf | 0.0 | — | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1000021.0 | 0 | 0 | 0 | 10000000.0 | false | 0 | — | inverse:Marvin\|isParentOf\|Stan>Stan\|isChildOf\|Marvin |
+| Rule Enabled ƒ | Kind Wording ƒ | Kind Sort Order ƒ | Target Subject Label ƒ | Target Property Label ƒ | Target Object Text ƒ | Target is Conclusion ƒ | Target Subject Node Key ƒ | Target Object Node Key ƒ | Target First Fired Order Key ƒ | First Words ƒ | Second Words ƒ | First is in Effect ƒ | First Property ƒ | First Property Domain Class ƒ | First Property Range Class ƒ | First Sort Order ƒ | Second is in Effect ƒ | First Holds After Round1 ƒ | Second Holds After Round1 ƒ | First Holds After Round2 ƒ | Second Holds After Round2 ƒ | First Holds ƒ | Second Holds ƒ | Target Holds ƒ | Target Property ƒ | First Snap Position ƒ | Second Snap Position ƒ | Fired in Round1 Unit ƒ | Fired in Round2 Unit ƒ | Fired in Round3 Unit ƒ | Round One Single Fired Unit ƒ | Round One Order Key ƒ | Pending Unit ƒ | Fired Unit ƒ | Round ƒ | Order Key ƒ | Is Chosen ƒ | Card Text ƒ | Name ƒ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| true | inverse rule | 1 | Randy | is child of | Marvin | true | Randy | Marvin | 1000000110000000.0 | Marvin is parent of Randy | — | true | isParentOf | — | — | 1 | — | true | — | true | — | true | — | true | isChildOf | 1.0 | — | 1 | 1 | 1 | 1 | 11.0 | 0 | 1 | 1 | 1000000110000000.0 | true | Worked out by the inverse rule from “Marvin is parent of Randy”. | inverse:Marvin\|isParentOf\|Randy>Randy\|isChildOf\|Marvin |
+| true | inverse rule | 1 | Sharon | is child of | Marvin | — | Sharon | Marvin | 0.0 | Marvin is parent of Sharon | — | false | isParentOf | — | — | 100001 | — | — | — | — | — | — | — | — | isChildOf | 0.0 | — | 0 | 0 | 0 | 0 | 1000011.0 | 0 | 0 | 0 | 10000000.0 | false | — | inverse:Marvin\|isParentOf\|Sharon>Sharon\|isChildOf\|Marvin |
+| true | inverse rule | 1 | Stan | is child of | Marvin | — | Stan | Marvin | 0.0 | Marvin is parent of Stan | — | false | isParentOf | — | — | 100002 | — | — | — | — | — | — | — | — | isChildOf | 0.0 | — | 0 | 0 | 0 | 0 | 1000021.0 | 0 | 0 | 0 | 10000000.0 | false | — | inverse:Marvin\|isParentOf\|Stan>Stan\|isChildOf\|Marvin |
 
 _ƒ परिकलित स्तंभ को चिह्नित करता है।_
 
@@ -400,12 +375,12 @@ _ƒ परिकलित स्तंभ को चिह्नित करत
 | First | एक परिभाषित विशेषता। | _The first link._ |
 | Second | एक परिभाषित विशेषता। | _The disjoint link between the same pair, in the same direction._ |
 | Rule Enabled | तब सत्य, जब disjoint check के “rule” का “enabled” है। | _Order 1. Whether the disjointness rule is on._ |
-| First Holds | तब सत्य, जब disjoint check के “first” का “holds” है। | _Order 28. Whether the first link holds._ |
-| Second Holds | तब सत्य, जब disjoint check के “second” का “holds” है। | _Order 28. Whether the second link holds._ |
+| First Holds | तब सत्य, जब disjoint check के “first” का “holds” है। | _Order 16. Whether the first link holds._ |
+| Second Holds | तब सत्य, जब disjoint check के “second” का “holds” है। | _Order 16. Whether the second link holds._ |
 | Subject Label | लिंक किए गए “first” से लिया जाता है। | _Order 2. The person recorded with both links._ |
 | Object Label | लिंक किए गए “first” से लिया जाता है। | _Order 2. The other person._ |
-| Violation Unit | प्राथमिकता से निर्धारित: 1, यदि निम्नलिखित सभी सही हैं: “rule enabled” ध्वज लगा हुआ है, “first holds” ध्वज लगा हुआ है और “second holds” ध्वज लगा हुआ है; अन्य सभी स्थितियों में, 0। | _Order 29. 1 when both links hold._ |
-| Alarm Text | प्राथमिकता से निर्धारित: “Contradiction found. ”, उसके बाद subject label, उसके बाद “ is recorded as both parent and spouse of ”, उसके बाद object label, उसके बाद “. Check those facts and the selected disjoint rule.”, यदि violation unit 1 है; अन्य सभी स्थितियों में, एक खाली स्ट्रिंग। | _Order 30. The page's contradiction alert, blank when there is none._ |
+| Violation Unit | प्राथमिकता से निर्धारित: 1, यदि निम्नलिखित सभी सही हैं: “rule enabled” ध्वज लगा हुआ है, “first holds” ध्वज लगा हुआ है और “second holds” ध्वज लगा हुआ है; अन्य सभी स्थितियों में, 0। | _Order 17. 1 when both links hold._ |
+| Alarm Text | प्राथमिकता से निर्धारित: “Contradiction found. ”, उसके बाद subject label, उसके बाद “ is recorded as both parent and spouse of ”, उसके बाद object label, उसके बाद “. Check those facts and the selected disjoint rule.”, यदि violation unit 1 है; अन्य सभी स्थितियों में, एक खाली स्ट्रिंग। | _Order 18. The page's contradiction alert, blank when there is none._ |
 | Name | उसके “disjoint check ID” के समान। | _Order 1. The check's key._ |
 
 <details open>
@@ -429,16 +404,15 @@ _ƒ परिकलित स्तंभ को चिह्नित करत
 | Homepage | एक परिभाषित विशेषता। | _Where the vocabulary is described._ |
 | Sort Order | एक परिभाषित विशेषता। | _Position in the list._ |
 | Name | उसके “label” के समान। | _Order 1. The vocabulary's name._ |
-| Count of Links | Vocabulary से संबंधित “vocabulary links” की संख्या। | _Order 1. Terms of this ontology written in or linked to this vocabulary._ |
 
 <details open>
 <summary>उदाहरण डेटा</summary>
 
-| Label | Namespace | Homepage | Sort Order | Name ƒ | Count of Links ƒ |
-|---|---|---|---|---|---|
-| Jessica Talisman's explainer model | https://southpark-ontology-explainer.jessica-tali-7056.chatgpt.site/model# | https://southpark-ontology-explainer.jessica-tali-7056.chatgpt.site/ | 1 | Jessica Talisman's explainer model | 7 |
-| Schema.org | https://schema.org/ | https://schema.org/ | 2 | Schema.org | 5 |
-| FOAF (Friend of a Friend) | http://xmlns.com/foaf/0.1/ | http://xmlns.com/foaf/spec/ | 3 | FOAF (Friend of a Friend) | 3 |
+| Label | Namespace | Homepage | Sort Order | Name ƒ |
+|---|---|---|---|---|
+| Jessica Talisman's explainer model | https://southpark-ontology-explainer.jessica-tali-7056.chatgpt.site/model# | https://southpark-ontology-explainer.jessica-tali-7056.chatgpt.site/ | 1 | Jessica Talisman's explainer model |
+| Schema.org | https://schema.org/ | https://schema.org/ | 2 | Schema.org |
+| FOAF (Friend of a Friend) | http://xmlns.com/foaf/0.1/ | http://xmlns.com/foaf/spec/ | 3 | FOAF (Friend of a Friend) |
 
 _ƒ परिकलित स्तंभ को चिह्नित करता है।_
 
@@ -456,7 +430,6 @@ _ƒ परिकलित स्तंभ को चिह्नित करत
 | Namespace | लिंक किए गए “vocabulary” से लिया जाता है। | _Order 1. The vocabulary's namespace._ |
 | Thing Label | लिंक किए गए “thing” से लिया जाता है। | _Order 1. The thing's name._ |
 | Property Label | लिंक किए गए “property” से लिया जाता है। | _Order 1. The property's wording._ |
-| Iri | namespace, उसके बाद local name के रूप में गणना किया जाता है। | _Order 2. The outside term's IRI._ |
 | Curie | vocabulary, उसके बाद “:”, उसके बाद local name के रूप में गणना किया जाता है। | _Order 1. The outside term as prefix:name._ |
 | Term Label | प्राथमिकता से निर्धारित: property label, यदि thing खाली है; अन्य सभी स्थितियों में, thing label। | _Order 2. The name of the thing or property the link is about._ |
 | Name | term label, उसके बाद एक रिक्त स्थान, उसके बाद relation, उसके बाद एक रिक्त स्थान, उसके बाद curie के रूप में गणना किया जाता है। | _Order 3. The link in words._ |
@@ -464,11 +437,11 @@ _ƒ परिकलित स्तंभ को चिह्नित करत
 <details open>
 <summary>उदाहरण डेटा</summary>
 
-| Relation | Local Name | Sort Order | Namespace ƒ | Thing Label ƒ | Property Label ƒ | Iri ƒ | Curie ƒ | Term Label ƒ | Name ƒ |
-|---|---|---|---|---|---|---|---|---|---|
-| is | Person | 1 | https://southpark-ontology-explainer.jessica-tali-7056.chatgpt.site/model# | Person | — | https://southpark-ontology-explainer.jessica-tali-7056.chatgpt.site/model#Person | explainer:Person | Person | Person is explainer:Person |
-| is | School | 2 | https://southpark-ontology-explainer.jessica-tali-7056.chatgpt.site/model# | School | — | https://southpark-ontology-explainer.jessica-tali-7056.chatgpt.site/model#School | explainer:School | School | School is explainer:School |
-| is | Stan | 3 | https://southpark-ontology-explainer.jessica-tali-7056.chatgpt.site/model# | Stan | — | https://southpark-ontology-explainer.jessica-tali-7056.chatgpt.site/model#Stan | explainer:Stan | Stan | Stan is explainer:Stan |
+| Relation | Local Name | Sort Order | Namespace ƒ | Thing Label ƒ | Property Label ƒ | Curie ƒ | Term Label ƒ | Name ƒ |
+|---|---|---|---|---|---|---|---|---|
+| is | Person | 1 | https://southpark-ontology-explainer.jessica-tali-7056.chatgpt.site/model# | Person | — | explainer:Person | Person | Person is explainer:Person |
+| is | School | 2 | https://southpark-ontology-explainer.jessica-tali-7056.chatgpt.site/model# | School | — | explainer:School | School | School is explainer:School |
+| is | Stan | 3 | https://southpark-ontology-explainer.jessica-tali-7056.chatgpt.site/model# | Stan | — | explainer:Stan | Stan | Stan is explainer:Stan |
 
 _ƒ परिकलित स्तंभ को चिह्नित करता है।_
 
@@ -684,6 +657,33 @@ _ƒ परिकलित स्तंभ को चिह्नित करत
 
 | पद | विवरण | व्याख्यात्मक टिप्पणी |
 |------|-------------|-------------------|
+| **Stop** | The line of stops, where the app opens: the forms one rulebook is shown in, in walking order. Every stop is the same page: its own editor on the left, the town's graph on the right. | — |
+| Number | एक परिभाषित विशेषता। | _The stop's place in the line, from 1. The line returns to its first stop after its last._ |
+| Label | एक परिभाषित विशेषता। | _The stop's name._ |
+| Chip Label | एक परिभाषित विशेषता। | _The stop's name in the line of stops in the header, where there is little room._ |
+| Shows | एक परिभाषित विशेषता। | _What a reader sees at this stop: the form the rulebook is shown in._ |
+| Adds | एक परिभाषित विशेषता। | _What a reader can add at this stop._ |
+| Editor Path | एक परिभाषित विशेषता। | _The page of this app the stop shows on its left side: the stop's own editor. The town's graph is on the right of every stop._ |
+| Form | एक परिभाषित विशेषता। | _Which form of the rulebook the stop acts on (ontology, concept or sdlaf): the header's engines, tools and files are that form's._ |
+| File Kind | एक परिभाषित विशेषता। | _The kind of file the stop sends out and takes back (owl, linkml or excel); blank for a stop that is edited in place or only read._ |
+| Opens Alone | एक परिभाषित विशेषता। | _Which side of the stop opens with the whole page, until a reader shares it out in this browser (left or right; blank for both sides). The Graph stop opens on its own left side, her page, because the town's graph on the right is a graph of the same town._ |
+| Name | उसके “label” के समान। | _Order 1. The stop's name._ |
+
+<details open>
+<summary>उदाहरण डेटा</summary>
+
+| Number | Label | Chip Label | Shows | Adds | Editor Path | Form | File Kind | Opens Alone | Name ƒ |
+|---|---|---|---|---|---|---|---|---|---|
+| 1 | South Park | South Park | A page made for this town, on the same model: South Park Street, where who lives where and who goes to school, on foot or by bus, is worked out in the page from the town's facts. | A person, a marriage, a parent or a school place, on the graph beside it: the street rearranges itself. | /sdlaf-model/street/ | sdlaf | — | — | South Park |
+| 2 | Graph | Graph | Talisman's explainer: the cast, the links between them and what follows. | A fact, by the form or by dragging one person onto another; a rule, by its switch. | /v1/index.html?frame=editor | ontology | — | left | Graph |
+| 3 | OWL and SHACL | OWL and SHACL | The Turtle an ontologist opens, edited on the page, and the SHACL checks beside it, which are only read. | An axiom or a fact, typed into the text, or into the file in a tool such as Protégé. | /v2/stop-owl.html?frame=editor | ontology | owl | — | OWL and SHACL |
+
+_ƒ परिकलित स्तंभ को चिह्नित करता है।_
+
+</details>
+
+| पद | विवरण | व्याख्यात्मक टिप्पणी |
+|------|-------------|-------------------|
 | **Rulebook Version** | The versions of the rulebook after version 1, one row per version. Version 1 is this rulebook file, what the platform builds; every later version is a Save in the app, kept here, in the app's own database, and never in this file. A database the build loads again from this file has none (Dev's versions go with it); a published stage's database keeps its own. The app reads them from the view and writes the base table, and keeps the table out of the town: its rows are no change to save, no engine mirrors them, and Excel and the concept form leave it out. Make v1 writes a version into the rulebook file as the new version 1. | — |
 | Number | एक परिभाषित विशेषता। | _The version's number, 2 or more (version 1 is the rulebook file). A Save whose rows say what a kept version says is that version again and adds no row._ |
 | Version Name | एक परिभाषित विशेषता। | _The name the version was saved under; blank when it was given none._ |
@@ -693,6 +693,21 @@ _ƒ परिकलित स्तंभ को चिह्नित करत
 | Set Aside At | एक परिभाषित विशेषता। | _Blank while the row is a version. Set when Make v1 made a version the new version 1: the versions kept until then are set aside, not deleted, and the Versions page no longer lists them._ |
 | Rows JSON | एक परिभाषित विशेषता। | _The version's stored rows as JSON text: each table's name and its rows, stored fields only._ |
 | Name | “v”, उसके बाद number के रूप में गणना किया जाता है। | _Order 1. The version as the Versions page names it._ |
+
+| पद | विवरण | व्याख्यात्मक टिप्पणी |
+|------|-------------|-------------------|
+| **Rulebook Edit** | The edits made to the rows since they were last a saved version, one row per changed row, so that Undo and Redo can take them back and forward change by change. The rows themselves are in the running app (they are the unsaved changes); this is their record, kept in the app's own database beside the versions, and never in this file. A Save, a Discard, a Switch, a file taken in and a database loaded again start the record over. The app reads and writes it with plain SQL and keeps the table out of the town: its rows are no change to save, no engine mirrors them, and Excel and the concept form leave it out. | — |
+| Baseline | एक परिभाषित विशेषता। | _The state of the rows this edit was made on (an id the app makes each time the rows become a saved version, are discarded or are loaded again). An edit of another baseline is of no use: its rows are gone._ |
+| Change Number | एक परिभाषित विशेषता। | _The number of the change this row is part of. One change by the reader (a row removed, a triple stated, a file taken in) may touch many rows, and Undo and Redo take it back or forward as one._ |
+| Step in Change | एक परिभाषित विशेषता। | _The order of this row inside its change._ |
+| Table Name | एक परिभाषित विशेषता। | _The table whose row was changed._ |
+| Row Key | एक परिभाषित विशेषता। | _The key of the row that was changed._ |
+| Before JSON | एक परिभाषित विशेषता। | _The row as it was, as JSON text; blank when the change added it._ |
+| After JSON | एक परिभाषित विशेषता। | _The row as it became, as JSON text; blank when the change removed it._ |
+| Row Index | एक परिभाषित विशेषता। | _Where the row stands among its table's rows, so that a row taken away comes back in its place._ |
+| Is Undone | तब सत्य, जब एक खाली स्ट्रिंग। | _True while the change is taken back (it is what Redo does again). A new change drops the ones that are taken back._ |
+| Edited At | एक परिभाषित विशेषता। | _When the change was made._ |
+| Name | table name, उसके बाद एक रिक्त स्थान, उसके बाद row key के रूप में गणना किया जाता है। | _Order 1. The row as the list of edits names it._ |
 
 | पद | विवरण | व्याख्यात्मक टिप्पणी |
 |------|-------------|-------------------|
@@ -1082,12 +1097,12 @@ _प्रवर्तनकारी नियम बताते हैं क
 
 ### संरचनात्मक प्रतिबंध (स्कीमा से)
 
-- graph को label, literal quote, literal type marker, built in source text, user source text, no conclusions text और rounds रखना **अनिवार्य** है।
+- graph को label, literal quote, literal type marker, built in source text, user source text, no conclusions text, rounds और big school at least रखना **अनिवार्य** है।
 - rule को label, explanation और sort order रखना, तथा यह कि वह “enabled” है या नहीं और यह कि वह “addition” है या नहीं दर्ज करना **अनिवार्य** है।
 - firing kind को ठीक एक “rule” का संदर्भ देना **अनिवार्य** है।
 - firing kind को wording और sort order रखना **अनिवार्य** है।
 - thing को label, kind और sort order रखना **अनिवार्य** है।
-- portrait को display name, page, image, crop, width, height और sort order रखना **अनिवार्य** है।
+- portrait को display name, page, image और sort order रखना **अनिवार्य** है।
 - portrait aliase को ठीक एक “portrait” का संदर्भ देना **अनिवार्य** है।
 - property को label, property kind और sort order रखना, तथा यह कि वह “user addable” है या नहीं, यह कि वह “one current value” रखता है या नहीं, यह कि वह “symmetric” है या नहीं और यह कि वह “transitive” है या नहीं दर्ज करना **अनिवार्य** है।
 - property axiom को अपने “kind” के रूप में ठीक एक “firing kind” का संदर्भ देना **अनिवार्य** है।
@@ -1126,6 +1141,7 @@ _प्रवर्तनकारी नियम बताते हैं क
 - page text को text रखना **अनिवार्य** है।
 - engine को label, substrate, description और sort order रखना, तथा यह कि वह “default” है या नहीं दर्ज करना **अनिवार्य** है।
 - rulebook tool को label, adds, sort order और form रखना **अनिवार्य** है।
+- stop को number, label, chip label, shows, adds, editor path और form रखना **अनिवार्य** है।
 
 ## 4 परिभाषात्मक नियम
 
@@ -1155,168 +1171,145 @@ _सभी कथन व्यावसायिक क्षेत्र का
 | **DR-16 Max Sort Order** | graph का “max sort order” graph से संबंधित “statements” पर अधिकतम “sort order” है। |
 | **DR-17 Next Candidate Sort Order** | graph का “next candidate sort order” max sort order जोड़ 1 के रूप में गणना किया जाता है। |
 | **DR-18 Name** | rule का “name” उसके “label” के समान है। |
-| **DR-19 Count of Firings** | rule का “count of firings” rule से संबंधित “firings” पर कुल “fired unit” है। |
-| **DR-20 Name** | firing kind का “name” उसके “wording” के समान है। |
-| **DR-21 Rule Enabled** | firing kind का “rule enabled” तब सत्य होता है, जब लिंक किए गए “rule” का “enabled” है। |
-| **DR-22 Portrait Name** | thing का “portrait name” लिंक किए गए “portrait” का “display name” है। |
-| **DR-23 Portrait Page** | thing का “portrait page” — लिंक किए गए “portrait” से लिया जाता है। |
-| **DR-24 Portrait Image** | thing का “portrait image” — लिंक किए गए “portrait” से लिया जाता है। |
-| **DR-25 Portrait Crop** | thing का “portrait crop” — लिंक किए गए “portrait” से लिया जाता है। |
-| **DR-26 Portrait Width** | thing का “portrait width” — लिंक किए गए “portrait” से लिया जाता है। |
-| **DR-27 Portrait Height** | thing का “portrait height” — लिंक किए गए “portrait” से लिया जाता है। |
-| **DR-28 Name** | thing का “name” उसके “label” के समान है। |
-| **DR-29 Node Key** | thing का “node key” उसके “thing ID” के समान है। |
-| **DR-30 Count of Children** | thing का “count of children” thing से संबंधित “statements” पर कुल “parent unit” है। |
-| **DR-31 Count of Grandchildren** | thing का “count of grandchildren” thing से संबंधित “statements” पर कुल “grandparent unit” है। |
-| **DR-32 Count of Descendants** | thing का “count of descendants” thing से संबंधित “statements” पर कुल “ancestor unit” है। |
-| **DR-33 Count As Place** | thing का “count as place” thing से संबंधित “statements” पर कुल “place unit” है। |
-| **DR-34 Count As Subject** | thing का “count as subject” thing से संबंधित “statements” पर कुल “holds unit” है। |
-| **DR-35 Count As Object** | thing का “count as object” thing से संबंधित “statements” पर कुल “holds unit” है। |
-| **DR-36 Is in Graph** | यदि निम्नलिखित में से कम से कम एक सही है: count as subject 0 से अधिक है या count as object 0 से अधिक है, तो thing “in graph” माना जाता है। |
-| **DR-37 Node Kind** | Thing का “node kind” निम्नलिखित प्राथमिकता के अनुसार निर्धारित होता है:<br>1. एक खाली स्ट्रिंग, यदि kind खाली है;<br>2. “class”, यदि kind “class” है;<br>3. “place”, यदि count as place 0 से अधिक है;<br>4. अन्य सभी स्थितियों में, “person”। |
-| **DR-38 Name** | portrait का “name” उसके “display name” के समान है। |
-| **DR-39 Name** | portrait aliase का “name” उसके “portrait alias ID” के समान है। |
-| **DR-40 Name** | property का “name” उसके “label” के समान है। |
-| **DR-41 Name** | property axiom का “name” उसके “property axiom ID” के समान है। |
-| **DR-42 Subject Label** | statement का “subject label” — लिंक किए गए “subject” से लिया जाता है। |
-| **DR-43 Property Label** | statement का “property label” — लिंक किए गए “property” से लिया जाता है। |
-| **DR-44 Object Label** | statement का “object label” — लिंक किए गए “object thing” से लिया जाता है। |
-| **DR-45 Property Datatype** | statement का “property datatype” — लिंक किए गए “property” से लिया जाता है। |
-| **DR-46 Property Has One Current Value** | statement का “property has one current value” तब सत्य होता है, जब लिंक किए गए “property” का “one current value” रखता है। |
-| **DR-47 Property Domain Class** | statement का “property domain class” — लिंक किए गए “property” से लिया जाता है। |
-| **DR-48 Property Range Class** | statement का “property range class” — लिंक किए गए “property” से लिया जाता है। |
-| **DR-49 Literal Quote** | statement का “literal quote” — लिंक किए गए “graph” से लिया जाता है। |
-| **DR-50 Literal Type Marker** | statement का “literal type marker” — लिंक किए गए “graph” से लिया जाता है। |
-| **DR-51 Built in Source Text** | statement का “built in source text” — लिंक किए गए “graph” से लिया जाता है। |
-| **DR-52 User Source Text** | statement का “user source text” — लिंक किए गए “graph” से लिया जाता है। |
-| **DR-53 Next Fact Sort Order** | statement का “next fact sort order” — लिंक किए गए “graph” से लिया जाता है। |
-| **DR-54 Is Literal** | यदि object thing खाली है, तो statement “literal” माना जाता है। |
-| **DR-55 Object Text** | Statement का “object text” निम्नलिखित प्राथमिकता के अनुसार निर्धारित होता है:<br>1. object value, यदि object thing खाली है;<br>2. अन्य सभी स्थितियों में, object label। |
-| **DR-56 Name** | statement का “name” subject label, उसके बाद एक रिक्त स्थान, उसके बाद property label, उसके बाद एक रिक्त स्थान, उसके बाद object text के रूप में गणना किया जाता है। |
-| **DR-57 Words** | statement का “words” subject label, उसके बाद एक रिक्त स्थान, उसके बाद property label, उसके बाद एक रिक्त स्थान, उसके बाद literal quote, उसके बाद object value, उसके बाद literal quote, उसके बाद literal type marker, उसके बाद property datatype, यदि object thing खाली है; अन्य सभी स्थितियों में object label के रूप में गणना किया जाता है। ⚠︎ यांत्रिक <!-- rulespeak:reword --> |
-| **DR-58 Source** | Statement का “source” निम्नलिखित प्राथमिकता के अनुसार निर्धारित होता है:<br>1. built in source text, यदि “built in” ध्वज लगा हुआ है;<br>2. अन्य सभी स्थितियों में, user source text। |
-| **DR-59 Subject Property Key** | statement का “subject property key” subject, उसके बाद “|”, उसके बाद property के रूप में गणना किया जाता है। |
-| **DR-60 Latest Sibling Activation Seq** | statement का “latest sibling activation seq” statement से संबंधित “statements” पर अधिकतम “activation seq” है। |
-| **DR-61 Is in Effect When Stated** | यदि निम्नलिखित सभी सही हैं: activation seq 0 से अधिक है और निम्नलिखित में से कम से कम एक सही है: “property has one current value” ध्वज लगा हुआ नहीं है या activation seq latest sibling activation seq है, तो statement “in effect when stated” माना जाता है। |
-| **DR-62 Is in Effect** | यदि निम्नलिखित सभी सही हैं: “stated” ध्वज लगा हुआ है और निम्नलिखित में से कम से कम एक सही है: “property has one current value” ध्वज लगा हुआ नहीं है या activation seq latest sibling activation seq है, तो statement “in effect” माना जाता है। |
-| **DR-63 Listed Unit** | Statement का “listed unit” निम्नलिखित प्राथमिकता के अनुसार निर्धारित होता है:<br>1. 1, यदि “listed” ध्वज लगा हुआ है;<br>2. अन्य सभी स्थितियों में, 0। |
-| **DR-64 In Effect Unit** | Statement का “in effect unit” निम्नलिखित प्राथमिकता के अनुसार निर्धारित होता है:<br>1. 1, यदि “in effect” ध्वज लगा हुआ है;<br>2. अन्य सभी स्थितियों में, 0। |
-| **DR-65 Listed Off Unit** | Statement का “listed off unit” निम्नलिखित प्राथमिकता के अनुसार निर्धारित होता है:<br>1. 1, यदि निम्नलिखित सभी सही हैं: “listed” ध्वज लगा हुआ है और “in effect” ध्वज लगा हुआ नहीं है;<br>2. अन्य सभी स्थितियों में, 0। |
-| **DR-66 Is Next to Add** | यदि निम्नलिखित सभी सही हैं: listed off unit 1 है और sort order next fact sort order है, तो statement “next to add” माना जाता है। |
-| **DR-67 Count of Firings in Round1** | statement का “count of firings in round1” statement से संबंधित “firings” पर कुल “fired in round1 unit” है। |
-| **DR-68 Holds After Round1** | यदि निम्नलिखित में से कम से कम एक सही है: “in effect” ध्वज लगा हुआ है या count of firings in round1 0 से अधिक है, तो statement “after round1” की शर्त पूरी करने वाला माना जाता है। |
-| **DR-69 Count of Firings in Round2** | statement का “count of firings in round2” statement से संबंधित “firings” पर कुल “fired in round2 unit” है। |
-| **DR-70 Holds After Round2** | यदि निम्नलिखित में से कम से कम एक सही है: “in effect” ध्वज लगा हुआ है या count of firings in round2 0 से अधिक है, तो statement “after round2” की शर्त पूरी करने वाला माना जाता है। |
-| **DR-71 Count of Firings in Round3** | statement का “count of firings in round3” statement से संबंधित “firings” पर कुल “fired in round3 unit” है। |
-| **DR-72 Holds After Round3** | यदि निम्नलिखित में से कम से कम एक सही है: “in effect” ध्वज लगा हुआ है या count of firings in round3 0 से अधिक है, तो statement “after round3” की शर्त पूरी करने वाला माना जाता है। |
-| **DR-73 Count of Firings in Round4** | statement का “count of firings in round4” statement से संबंधित “firings” पर कुल “fired in round4 unit” है। |
-| **DR-74 Holds After Round4** | यदि निम्नलिखित में से कम से कम एक सही है: “in effect” ध्वज लगा हुआ है या count of firings in round4 0 से अधिक है, तो statement “after round4” की शर्त पूरी करने वाला माना जाता है। |
-| **DR-75 Count of Firings in Round5** | statement का “count of firings in round5” statement से संबंधित “firings” पर कुल “fired in round5 unit” है। |
-| **DR-76 Holds After Round5** | यदि निम्नलिखित में से कम से कम एक सही है: “in effect” ध्वज लगा हुआ है या count of firings in round5 0 से अधिक है, तो statement “after round5” की शर्त पूरी करने वाला माना जाता है। |
-| **DR-77 Count of Firings in Round6** | statement का “count of firings in round6” statement से संबंधित “firings” पर कुल “fired in round6 unit” है। |
-| **DR-78 Holds** | यदि निम्नलिखित में से कम से कम एक सही है: “in effect” ध्वज लगा हुआ है या count of firings in round6 0 से अधिक है, तो statement “” की शर्त पूरी करने वाला माना जाता है। |
-| **DR-79 Is Conclusion** | यदि निम्नलिखित सभी सही हैं: “holds” ध्वज लगा हुआ है और “in effect” ध्वज लगा हुआ नहीं है, तो statement “conclusion” माना जाता है। |
-| **DR-80 Holds Unit** | Statement का “holds unit” निम्नलिखित प्राथमिकता के अनुसार निर्धारित होता है:<br>1. 1, यदि “holds” ध्वज लगा हुआ है;<br>2. अन्य सभी स्थितियों में, 0। |
-| **DR-81 Conclusion Unit** | Statement का “conclusion unit” निम्नलिखित प्राथमिकता के अनुसार निर्धारित होता है:<br>1. 1, यदि “conclusion” ध्वज लगा हुआ है;<br>2. अन्य सभी स्थितियों में, 0। |
-| **DR-82 Concluded Round** | Statement का “concluded round” निम्नलिखित प्राथमिकता के अनुसार निर्धारित होता है:<br>1. 0, यदि “in effect” ध्वज लगा हुआ है;<br>2. 1, यदि “holds after round1” ध्वज लगा हुआ है;<br>3. 2, यदि “holds after round2” ध्वज लगा हुआ है;<br>4. 3, यदि “holds after round3” ध्वज लगा हुआ है;<br>5. 4, यदि “holds after round4” ध्वज लगा हुआ है;<br>6. 5, यदि “holds after round5” ध्वज लगा हुआ है;<br>7. 6, यदि “holds” ध्वज लगा हुआ है;<br>8. अन्य सभी स्थितियों में, 0। |
-| **DR-83 Ancestor Unit** | Statement का “ancestor unit” निम्नलिखित प्राथमिकता के अनुसार निर्धारित होता है:<br>1. 1, यदि निम्नलिखित सभी सही हैं: “holds” ध्वज लगा हुआ है और property “isAncestorOf” है;<br>2. अन्य सभी स्थितियों में, 0। |
-| **DR-84 Parent Unit** | Statement का “parent unit” निम्नलिखित प्राथमिकता के अनुसार निर्धारित होता है:<br>1. 1, यदि निम्नलिखित सभी सही हैं: “holds” ध्वज लगा हुआ है और property “isParentOf” है;<br>2. अन्य सभी स्थितियों में, 0। |
-| **DR-85 Grandparent Unit** | Statement का “grandparent unit” निम्नलिखित प्राथमिकता के अनुसार निर्धारित होता है:<br>1. 1, यदि निम्नलिखित सभी सही हैं: “holds” ध्वज लगा हुआ है और property “isGrandparentOf” है;<br>2. अन्य सभी स्थितियों में, 0। |
-| **DR-86 Place Unit** | Statement का “place unit” निम्नलिखित प्राथमिकता के अनुसार निर्धारित होता है:<br>1. 1, यदि निम्नलिखित सभी सही हैं: “holds” ध्वज लगा हुआ है और property “attends” है;<br>2. अन्य सभी स्थितियों में, 0। |
-| **DR-87 First Round One Order Key** | statement का “first round one order key” statement के उन “firings” पर न्यूनतम “round one order key”, जो “round one single fired unit” हैं है। |
-| **DR-88 Snap Position** | Statement का “snap position” निम्नलिखित प्राथमिकता के अनुसार निर्धारित होता है:<br>1. sort order, यदि “in effect” ध्वज लगा हुआ है;<br>2. 100000 जोड़ first round one order key, यदि first round one order key 0 से अधिक है;<br>3. concluded round गुणा 1000000 जोड़ sort order, यदि “holds” ध्वज लगा हुआ है;<br>4. अन्य सभी स्थितियों में, 0। |
-| **DR-89 First Fired Order Key** | statement का “first fired order key” statement के उन “firings” पर न्यूनतम “order key”, जो “fired unit” हैं है। |
-| **DR-90 Count of Chosen Firings** | statement का “count of chosen firings” statement से संबंधित “firings” पर कुल “chosen unit” है। |
-| **DR-91 Subject Node Key** | statement का “subject node key” उसके “subject” के समान है। |
-| **DR-92 Object Node Key** | Statement का “object node key” निम्नलिखित प्राथमिकता के अनुसार निर्धारित होता है:<br>1. “literal|”, उसके बाद object value, उसके बाद “|”, उसके बाद property datatype, यदि object thing खाली है;<br>2. अन्य सभी स्थितियों में, object thing। |
-| **DR-93 Subject Node Kind** | statement का “subject node kind” — लिंक किए गए “subject” से लिया जाता है। |
-| **DR-94 Object Thing Node Kind** | statement का “object thing node kind” — लिंक किए गए “object thing” से लिया जाता है। |
-| **DR-95 Object Node Kind** | Statement का “object node kind” निम्नलिखित प्राथमिकता के अनुसार निर्धारित होता है:<br>1. “value”, यदि object thing खाली है;<br>2. अन्य सभी स्थितियों में, object thing node kind। |
-| **DR-96 Object Value Node Label** | statement का “object value node label” — लिंक किए गए “property” से लिया जाता है। |
-| **DR-97 Count of Violations As First** | statement का “count of violations as first” statement से संबंधित “disjoint checks” पर कुल “violation unit” है। |
-| **DR-98 Count of Violations As Second** | statement का “count of violations as second” statement से संबंधित “disjoint checks” पर कुल “violation unit” है। |
-| **DR-99 Is in Contradiction** | यदि निम्नलिखित में से कम से कम एक सही है: count of violations as first 0 से अधिक है या count of violations as second 0 से अधिक है, तो statement “in contradiction” माना जाता है। |
-| **DR-100 Count of Pending Firings** | statement का “count of pending firings” statement से संबंधित “firings” पर कुल “pending unit” है। |
-| **DR-101 Pending Unit** | Statement का “pending unit” निम्नलिखित प्राथमिकता के अनुसार निर्धारित होता है:<br>1. 1, यदि count of pending firings 0 से अधिक है;<br>2. अन्य सभी स्थितियों में, 0। |
-| **DR-102 Rule Enabled** | firing का “rule enabled” तब सत्य होता है, जब लिंक किए गए “rule” का “enabled” है। |
-| **DR-103 Kind Wording** | firing का “kind wording” — लिंक किए गए “kind” से लिया जाता है। |
-| **DR-104 Kind Sort Order** | firing का “kind sort order” — लिंक किए गए “kind” से लिया जाता है। |
-| **DR-105 Target Name** | firing का “target name” — लिंक किए गए “target” से लिया जाता है। |
-| **DR-106 Target Subject Label** | firing का “target subject label” — लिंक किए गए “target” से लिया जाता है। |
-| **DR-107 Target Property Label** | firing का “target property label” — लिंक किए गए “target” से लिया जाता है। |
-| **DR-108 Target Object Text** | firing का “target object text” — लिंक किए गए “target” से लिया जाता है। |
-| **DR-109 Target is Conclusion** | firing का “target is conclusion” तब सत्य होता है, जब लिंक किए गए “target” का “conclusion” है। |
-| **DR-110 Target Subject Node Key** | firing का “target subject node key” — लिंक किए गए “target” से लिया जाता है। |
-| **DR-111 Target Object Node Key** | firing का “target object node key” — लिंक किए गए “target” से लिया जाता है। |
-| **DR-112 Target First Fired Order Key** | firing का “target first fired order key” — लिंक किए गए “target” से लिया जाता है। |
-| **DR-113 First Words** | firing का “first words” — लिंक किए गए “first” से लिया जाता है। |
-| **DR-114 Second Words** | firing का “second words” — लिंक किए गए “second” से लिया जाता है। |
-| **DR-115 First is in Effect** | firing का “first is in effect” तब सत्य होता है, जब लिंक किए गए “first” का “in effect” है। |
-| **DR-116 First Property** | firing का “first property” — लिंक किए गए “first” से लिया जाता है। |
-| **DR-117 First Property Domain Class** | firing का “first property domain class” — लिंक किए गए “first” से लिया जाता है। |
-| **DR-118 First Property Range Class** | firing का “first property range class” — लिंक किए गए “first” से लिया जाता है। |
-| **DR-119 First Sort Order** | firing का “first sort order” — लिंक किए गए “first” से लिया जाता है। |
-| **DR-120 Second is in Effect** | firing का “second is in effect” तब सत्य होता है, जब लिंक किए गए “second” का “in effect” है। |
-| **DR-121 First Holds After Round1** | firing का “first holds after round1” तब सत्य होता है, जब लिंक किए गए “first” का “holds after round1” है। |
-| **DR-122 Second Holds After Round1** | firing का “second holds after round1” तब सत्य होता है, जब लिंक किए गए “second” का “holds after round1” है। |
-| **DR-123 First Holds After Round2** | firing का “first holds after round2” तब सत्य होता है, जब लिंक किए गए “first” का “holds after round2” है। |
-| **DR-124 Second Holds After Round2** | firing का “second holds after round2” तब सत्य होता है, जब लिंक किए गए “second” का “holds after round2” है। |
-| **DR-125 First Holds After Round3** | firing का “first holds after round3” तब सत्य होता है, जब लिंक किए गए “first” का “holds after round3” है। |
-| **DR-126 Second Holds After Round3** | firing का “second holds after round3” तब सत्य होता है, जब लिंक किए गए “second” का “holds after round3” है। |
-| **DR-127 First Holds After Round4** | firing का “first holds after round4” तब सत्य होता है, जब लिंक किए गए “first” का “holds after round4” है। |
-| **DR-128 Second Holds After Round4** | firing का “second holds after round4” तब सत्य होता है, जब लिंक किए गए “second” का “holds after round4” है। |
-| **DR-129 First Holds After Round5** | firing का “first holds after round5” तब सत्य होता है, जब लिंक किए गए “first” का “holds after round5” है। |
-| **DR-130 Second Holds After Round5** | firing का “second holds after round5” तब सत्य होता है, जब लिंक किए गए “second” का “holds after round5” है। |
-| **DR-131 First Holds** | firing का “first holds” तब सत्य होता है, जब लिंक किए गए “first” का “holds” है। |
-| **DR-132 Second Holds** | firing का “second holds” तब सत्य होता है, जब लिंक किए गए “second” का “holds” है। |
-| **DR-133 Target Holds** | firing का “target holds” तब सत्य होता है, जब लिंक किए गए “target” का “holds” है। |
-| **DR-134 Target Property** | firing का “target property” — लिंक किए गए “target” से लिया जाता है। |
-| **DR-135 First Snap Position** | firing का “first snap position” — लिंक किए गए “first” से लिया जाता है। |
-| **DR-136 Second Snap Position** | firing का “second snap position” — लिंक किए गए “second” से लिया जाता है। |
-| **DR-137 Fired in Round1 Unit** | Firing का “fired in round1 unit” निम्नलिखित प्राथमिकता के अनुसार निर्धारित होता है:<br>1. 1, यदि निम्नलिखित सभी सही हैं: “rule enabled” ध्वज लगा हुआ है, “first is in effect” ध्वज लगा हुआ है और निम्नलिखित में से कम से कम एक सही है: second खाली है या “second is in effect” ध्वज लगा हुआ है;<br>2. अन्य सभी स्थितियों में, 0। |
-| **DR-138 Fired in Round2 Unit** | Firing का “fired in round2 unit” निम्नलिखित प्राथमिकता के अनुसार निर्धारित होता है:<br>1. 1, यदि निम्नलिखित सभी सही हैं: “rule enabled” ध्वज लगा हुआ है, “first holds after round1” ध्वज लगा हुआ है और निम्नलिखित में से कम से कम एक सही है: second खाली है या “second holds after round1” ध्वज लगा हुआ है;<br>2. अन्य सभी स्थितियों में, 0। |
-| **DR-139 Fired in Round3 Unit** | Firing का “fired in round3 unit” निम्नलिखित प्राथमिकता के अनुसार निर्धारित होता है:<br>1. 1, यदि निम्नलिखित सभी सही हैं: “rule enabled” ध्वज लगा हुआ है, “first holds after round2” ध्वज लगा हुआ है और निम्नलिखित में से कम से कम एक सही है: second खाली है या “second holds after round2” ध्वज लगा हुआ है;<br>2. अन्य सभी स्थितियों में, 0। |
-| **DR-140 Fired in Round4 Unit** | Firing का “fired in round4 unit” निम्नलिखित प्राथमिकता के अनुसार निर्धारित होता है:<br>1. 1, यदि निम्नलिखित सभी सही हैं: “rule enabled” ध्वज लगा हुआ है, “first holds after round3” ध्वज लगा हुआ है और निम्नलिखित में से कम से कम एक सही है: second खाली है या “second holds after round3” ध्वज लगा हुआ है;<br>2. अन्य सभी स्थितियों में, 0। |
-| **DR-141 Fired in Round5 Unit** | Firing का “fired in round5 unit” निम्नलिखित प्राथमिकता के अनुसार निर्धारित होता है:<br>1. 1, यदि निम्नलिखित सभी सही हैं: “rule enabled” ध्वज लगा हुआ है, “first holds after round4” ध्वज लगा हुआ है और निम्नलिखित में से कम से कम एक सही है: second खाली है या “second holds after round4” ध्वज लगा हुआ है;<br>2. अन्य सभी स्थितियों में, 0। |
-| **DR-142 Fired in Round6 Unit** | Firing का “fired in round6 unit” निम्नलिखित प्राथमिकता के अनुसार निर्धारित होता है:<br>1. 1, यदि निम्नलिखित सभी सही हैं: “rule enabled” ध्वज लगा हुआ है, “first holds after round5” ध्वज लगा हुआ है और निम्नलिखित में से कम से कम एक सही है: second खाली है या “second holds after round5” ध्वज लगा हुआ है;<br>2. अन्य सभी स्थितियों में, 0। |
-| **DR-143 Round One Single Fired Unit** | Firing का “round one single fired unit” निम्नलिखित प्राथमिकता के अनुसार निर्धारित होता है:<br>1. 1, यदि निम्नलिखित सभी सही हैं: fired in round1 unit 1 है और second खाली है;<br>2. अन्य सभी स्थितियों में, 0। |
-| **DR-144 Round One Order Key** | firing का “round one order key” first sort order गुणा 10 जोड़ kind sort order के रूप में गणना किया जाता है। |
-| **DR-145 Pending Unit** | Firing का “pending unit” निम्नलिखित प्राथमिकता के अनुसार निर्धारित होता है:<br>1. 1, यदि निम्नलिखित सभी सही हैं: “rule enabled” ध्वज लगा हुआ है, “first holds” ध्वज लगा हुआ है, निम्नलिखित में से कम से कम एक सही है: second खाली है या “second holds” ध्वज लगा हुआ है और “target holds” ध्वज लगा हुआ नहीं है;<br>2. अन्य सभी स्थितियों में, 0। |
-| **DR-146 Fired Unit** | firing का “fired unit” उसके “fired in round6 unit” के समान है। |
-| **DR-147 Round** | Firing का “round” निम्नलिखित प्राथमिकता के अनुसार निर्धारित होता है:<br>1. 1, यदि fired in round1 unit 1 है;<br>2. 2, यदि fired in round2 unit 1 है;<br>3. 3, यदि fired in round3 unit 1 है;<br>4. 4, यदि fired in round4 unit 1 है;<br>5. 5, यदि fired in round5 unit 1 है;<br>6. 6, यदि fired in round6 unit 1 है;<br>7. अन्य सभी स्थितियों में, 0। |
-| **DR-148 Order Key** | firing का “order key” round गुणा 1000000000000000 जोड़ first snap position गुणा 100000000 जोड़ kind sort order गुणा 10000000 जोड़ 0, यदि second खाली है; अन्य सभी स्थितियों में second snap position के रूप में गणना किया जाता है। |
-| **DR-149 Is Chosen** | यदि निम्नलिखित सभी सही हैं: fired unit 1 है, “target is conclusion” ध्वज लगा हुआ है और order key target first fired order key है, तो firing “chosen” माना जाता है। |
-| **DR-150 Chosen Unit** | Firing का “chosen unit” निम्नलिखित प्राथमिकता के अनुसार निर्धारित होता है:<br>1. 1, यदि “chosen” ध्वज लगा हुआ है;<br>2. अन्य सभी स्थितियों में, 0। |
-| **DR-151 Card Text** | Firing का “card text” निम्नलिखित प्राथमिकता के अनुसार निर्धारित होता है:<br>1. “Worked out by the ”, उसके बाद kind wording, उसके बाद “ from “”, उसके बाद first words, उसके बाद “””, उसके बाद “ and “”, उसके बाद second words, उसके बाद “””, यदि निम्नलिखित में से कम से कम एक सही है: kind “chain” है या kind “transitive” है; अन्य सभी स्थितियों में “ and “”, उसके बाद first property, उसके बाद “ has domain ”, उसके बाद first property domain class, उसके बाद “””, यदि kind “domain” है; अन्य सभी स्थितियों में “ and “”, उसके बाद first property, उसके बाद “ has range ”, उसके बाद first property range class, उसके बाद “””, यदि kind “range” है; अन्य सभी स्थितियों में “ and “”, उसके बाद first property, उसके बाद “ is a subproperty of ”, उसके बाद target property, उसके बाद “””, उसके बाद एक बिंदु, यदि “chosen” ध्वज लगा हुआ है;<br>2. अन्य सभी स्थितियों में, एक खाली स्ट्रिंग। ⚠︎ यांत्रिक <!-- rulespeak:reword --> |
-| **DR-152 Name** | firing का “name” उसके “firing ID” के समान है। |
-| **DR-153 Rule Enabled** | disjoint check का “rule enabled” तब सत्य होता है, जब लिंक किए गए “rule” का “enabled” है। |
-| **DR-154 First Holds** | disjoint check का “first holds” तब सत्य होता है, जब लिंक किए गए “first” का “holds” है। |
-| **DR-155 Second Holds** | disjoint check का “second holds” तब सत्य होता है, जब लिंक किए गए “second” का “holds” है। |
-| **DR-156 Subject Label** | disjoint check का “subject label” — लिंक किए गए “first” से लिया जाता है। |
-| **DR-157 Object Label** | disjoint check का “object label” — लिंक किए गए “first” से लिया जाता है। |
-| **DR-158 Violation Unit** | Disjoint check का “violation unit” निम्नलिखित प्राथमिकता के अनुसार निर्धारित होता है:<br>1. 1, यदि निम्नलिखित सभी सही हैं: “rule enabled” ध्वज लगा हुआ है, “first holds” ध्वज लगा हुआ है और “second holds” ध्वज लगा हुआ है;<br>2. अन्य सभी स्थितियों में, 0। |
-| **DR-159 Alarm Text** | Disjoint check का “alarm text” निम्नलिखित प्राथमिकता के अनुसार निर्धारित होता है:<br>1. “Contradiction found. ”, उसके बाद subject label, उसके बाद “ is recorded as both parent and spouse of ”, उसके बाद object label, उसके बाद “. Check those facts and the selected disjoint rule.”, यदि violation unit 1 है;<br>2. अन्य सभी स्थितियों में, एक खाली स्ट्रिंग। |
-| **DR-160 Name** | disjoint check का “name” उसके “disjoint check ID” के समान है। |
-| **DR-161 Name** | vocabulary का “name” उसके “label” के समान है। |
-| **DR-162 Count of Links** | vocabulary का “count of links” vocabulary से संबंधित “vocabulary links” की संख्या है। |
-| **DR-163 Namespace** | vocabulary link का “namespace” — लिंक किए गए “vocabulary” से लिया जाता है। |
-| **DR-164 Thing Label** | vocabulary link का “thing label” — लिंक किए गए “thing” से लिया जाता है। |
-| **DR-165 Property Label** | vocabulary link का “property label” — लिंक किए गए “property” से लिया जाता है। |
-| **DR-166 Iri** | vocabulary link का “iri” namespace, उसके बाद local name के रूप में गणना किया जाता है। |
-| **DR-167 Curie** | vocabulary link का “curie” vocabulary, उसके बाद “:”, उसके बाद local name के रूप में गणना किया जाता है। |
-| **DR-168 Term Label** | Vocabulary link का “term label” निम्नलिखित प्राथमिकता के अनुसार निर्धारित होता है:<br>1. property label, यदि thing खाली है;<br>2. अन्य सभी स्थितियों में, thing label। |
-| **DR-169 Name** | vocabulary link का “name” term label, उसके बाद एक रिक्त स्थान, उसके बाद relation, उसके बाद एक रिक्त स्थान, उसके बाद curie के रूप में गणना किया जाता है। |
-| **DR-170 Name** | scenario का “name” उसके “label” के समान है। |
-| **DR-171 Graph Has Facts to Add** | scenario का “graph has facts to add” तब सत्य होता है, जब लिंक किए गए “graph” का “facts to add” रखता है। |
-| **DR-172 Is Available** | यदि निम्नलिखित में से कम से कम एक सही है: fact baseline “next” नहीं है या “graph has facts to add” ध्वज लगा हुआ है, तो scenario “available” माना जाता है। |
-| **DR-173 Name** | scenario fact change का “name” उसके “scenario fact change ID” के समान है। |
-| **DR-174 Name** | scenario rule setting का “name” उसके “scenario rule setting ID” के समान है। |
-| **DR-175 Name** | node layout का “name” उसके “node layout ID” के समान है। |
-| **DR-176 Name** | layout slot का “name” उसके “layout slot ID” के समान है। |
-| **DR-177 Name** | page text का “name” उसके “page text ID” के समान है। |
-| **DR-178 Name** | engine का “name” उसके “label” के समान है। |
-| **DR-179 Name** | rulebook tool का “name” उसके “label” के समान है। |
-| **DR-180 Name** | rulebook version का “name” “v”, उसके बाद number के रूप में गणना किया जाता है। |
+| **DR-19 Name** | firing kind का “name” उसके “wording” के समान है। |
+| **DR-20 Rule Enabled** | firing kind का “rule enabled” तब सत्य होता है, जब लिंक किए गए “rule” का “enabled” है। |
+| **DR-21 Portrait Name** | thing का “portrait name” लिंक किए गए “portrait” का “display name” है। |
+| **DR-22 Portrait Page** | thing का “portrait page” — लिंक किए गए “portrait” से लिया जाता है। |
+| **DR-23 Portrait Image** | thing का “portrait image” — लिंक किए गए “portrait” से लिया जाता है। |
+| **DR-24 Name** | thing का “name” उसके “label” के समान है। |
+| **DR-25 Node Key** | thing का “node key” उसके “thing ID” के समान है। |
+| **DR-26 Count of Children** | thing का “count of children” thing से संबंधित “statements” पर कुल “parent unit” है। |
+| **DR-27 Count of Grandchildren** | thing का “count of grandchildren” thing से संबंधित “statements” पर कुल “grandparent unit” है। |
+| **DR-28 Count of Descendants** | thing का “count of descendants” thing से संबंधित “statements” पर कुल “ancestor unit” है। |
+| **DR-29 Count As Place** | thing का “count as place” thing से संबंधित “statements” पर कुल “place unit” है। |
+| **DR-30 Count As Subject** | thing का “count as subject” thing से संबंधित “statements” पर कुल “holds unit” है। |
+| **DR-31 Count As Object** | thing का “count as object” thing से संबंधित “statements” पर कुल “holds unit” है। |
+| **DR-32 Is in Graph** | यदि निम्नलिखित में से कम से कम एक सही है: count as subject 0 से अधिक है या count as object 0 से अधिक है, तो thing “in graph” माना जाता है। |
+| **DR-33 Node Kind** | Thing का “node kind” निम्नलिखित प्राथमिकता के अनुसार निर्धारित होता है:<br>1. एक खाली स्ट्रिंग, यदि kind खाली है;<br>2. “class”, यदि kind “class” है;<br>3. “place”, यदि count as place 0 से अधिक है;<br>4. अन्य सभी स्थितियों में, “person”। |
+| **DR-34 Name** | portrait का “name” उसके “display name” के समान है। |
+| **DR-35 Name** | portrait aliase का “name” उसके “portrait alias ID” के समान है। |
+| **DR-36 Name** | property का “name” उसके “label” के समान है। |
+| **DR-37 Name** | property axiom का “name” उसके “property axiom ID” के समान है। |
+| **DR-38 Subject Label** | statement का “subject label” — लिंक किए गए “subject” से लिया जाता है। |
+| **DR-39 Property Label** | statement का “property label” — लिंक किए गए “property” से लिया जाता है। |
+| **DR-40 Object Label** | statement का “object label” — लिंक किए गए “object thing” से लिया जाता है। |
+| **DR-41 Property Datatype** | statement का “property datatype” — लिंक किए गए “property” से लिया जाता है। |
+| **DR-42 Property Has One Current Value** | statement का “property has one current value” तब सत्य होता है, जब लिंक किए गए “property” का “one current value” रखता है। |
+| **DR-43 Property Domain Class** | statement का “property domain class” — लिंक किए गए “property” से लिया जाता है। |
+| **DR-44 Property Range Class** | statement का “property range class” — लिंक किए गए “property” से लिया जाता है। |
+| **DR-45 Literal Quote** | statement का “literal quote” — लिंक किए गए “graph” से लिया जाता है। |
+| **DR-46 Literal Type Marker** | statement का “literal type marker” — लिंक किए गए “graph” से लिया जाता है। |
+| **DR-47 Built in Source Text** | statement का “built in source text” — लिंक किए गए “graph” से लिया जाता है। |
+| **DR-48 User Source Text** | statement का “user source text” — लिंक किए गए “graph” से लिया जाता है। |
+| **DR-49 Next Fact Sort Order** | statement का “next fact sort order” — लिंक किए गए “graph” से लिया जाता है। |
+| **DR-50 Is Literal** | यदि object thing खाली है, तो statement “literal” माना जाता है। |
+| **DR-51 Object Text** | Statement का “object text” निम्नलिखित प्राथमिकता के अनुसार निर्धारित होता है:<br>1. object value, यदि object thing खाली है;<br>2. अन्य सभी स्थितियों में, object label। |
+| **DR-52 Name** | statement का “name” subject label, उसके बाद एक रिक्त स्थान, उसके बाद property label, उसके बाद एक रिक्त स्थान, उसके बाद object text के रूप में गणना किया जाता है। |
+| **DR-53 Words** | statement का “words” subject label, उसके बाद एक रिक्त स्थान, उसके बाद property label, उसके बाद एक रिक्त स्थान, उसके बाद literal quote, उसके बाद object value, उसके बाद literal quote, उसके बाद literal type marker, उसके बाद property datatype, यदि object thing खाली है; अन्य सभी स्थितियों में object label के रूप में गणना किया जाता है। ⚠︎ यांत्रिक <!-- rulespeak:reword --> |
+| **DR-54 Source** | Statement का “source” निम्नलिखित प्राथमिकता के अनुसार निर्धारित होता है:<br>1. built in source text, यदि “built in” ध्वज लगा हुआ है;<br>2. अन्य सभी स्थितियों में, user source text। |
+| **DR-55 Subject Property Key** | statement का “subject property key” subject, उसके बाद “|”, उसके बाद property के रूप में गणना किया जाता है। |
+| **DR-56 Latest Sibling Activation Seq** | statement का “latest sibling activation seq” statement से संबंधित “statements” पर अधिकतम “activation seq” है। |
+| **DR-57 Is in Effect When Stated** | यदि निम्नलिखित सभी सही हैं: activation seq 0 से अधिक है और निम्नलिखित में से कम से कम एक सही है: “property has one current value” ध्वज लगा हुआ नहीं है या activation seq latest sibling activation seq है, तो statement “in effect when stated” माना जाता है। |
+| **DR-58 Is in Effect** | यदि निम्नलिखित सभी सही हैं: “stated” ध्वज लगा हुआ है और निम्नलिखित में से कम से कम एक सही है: “property has one current value” ध्वज लगा हुआ नहीं है या activation seq latest sibling activation seq है, तो statement “in effect” माना जाता है। |
+| **DR-59 Listed Unit** | Statement का “listed unit” निम्नलिखित प्राथमिकता के अनुसार निर्धारित होता है:<br>1. 1, यदि “listed” ध्वज लगा हुआ है;<br>2. अन्य सभी स्थितियों में, 0। |
+| **DR-60 In Effect Unit** | Statement का “in effect unit” निम्नलिखित प्राथमिकता के अनुसार निर्धारित होता है:<br>1. 1, यदि “in effect” ध्वज लगा हुआ है;<br>2. अन्य सभी स्थितियों में, 0। |
+| **DR-61 Listed Off Unit** | Statement का “listed off unit” निम्नलिखित प्राथमिकता के अनुसार निर्धारित होता है:<br>1. 1, यदि निम्नलिखित सभी सही हैं: “listed” ध्वज लगा हुआ है और “in effect” ध्वज लगा हुआ नहीं है;<br>2. अन्य सभी स्थितियों में, 0। |
+| **DR-62 Is Next to Add** | यदि निम्नलिखित सभी सही हैं: listed off unit 1 है और sort order next fact sort order है, तो statement “next to add” माना जाता है। |
+| **DR-63 Count of Firings in Round1** | statement का “count of firings in round1” statement से संबंधित “firings” पर कुल “fired in round1 unit” है। |
+| **DR-64 Holds After Round1** | यदि निम्नलिखित में से कम से कम एक सही है: “in effect” ध्वज लगा हुआ है या count of firings in round1 0 से अधिक है, तो statement “after round1” की शर्त पूरी करने वाला माना जाता है। |
+| **DR-65 Count of Firings in Round2** | statement का “count of firings in round2” statement से संबंधित “firings” पर कुल “fired in round2 unit” है। |
+| **DR-66 Holds After Round2** | यदि निम्नलिखित में से कम से कम एक सही है: “in effect” ध्वज लगा हुआ है या count of firings in round2 0 से अधिक है, तो statement “after round2” की शर्त पूरी करने वाला माना जाता है। |
+| **DR-67 Count of Firings in Round3** | statement का “count of firings in round3” statement से संबंधित “firings” पर कुल “fired in round3 unit” है। |
+| **DR-68 Holds** | यदि निम्नलिखित में से कम से कम एक सही है: “in effect” ध्वज लगा हुआ है या count of firings in round3 0 से अधिक है, तो statement “” की शर्त पूरी करने वाला माना जाता है। |
+| **DR-69 Is Conclusion** | यदि निम्नलिखित सभी सही हैं: “holds” ध्वज लगा हुआ है और “in effect” ध्वज लगा हुआ नहीं है, तो statement “conclusion” माना जाता है। |
+| **DR-70 Holds Unit** | Statement का “holds unit” निम्नलिखित प्राथमिकता के अनुसार निर्धारित होता है:<br>1. 1, यदि “holds” ध्वज लगा हुआ है;<br>2. अन्य सभी स्थितियों में, 0। |
+| **DR-71 Conclusion Unit** | Statement का “conclusion unit” निम्नलिखित प्राथमिकता के अनुसार निर्धारित होता है:<br>1. 1, यदि “conclusion” ध्वज लगा हुआ है;<br>2. अन्य सभी स्थितियों में, 0। |
+| **DR-72 Concluded Round** | Statement का “concluded round” निम्नलिखित प्राथमिकता के अनुसार निर्धारित होता है:<br>1. 0, यदि “in effect” ध्वज लगा हुआ है;<br>2. 1, यदि “holds after round1” ध्वज लगा हुआ है;<br>3. 2, यदि “holds after round2” ध्वज लगा हुआ है;<br>4. 3, यदि “holds” ध्वज लगा हुआ है;<br>5. अन्य सभी स्थितियों में, 0। |
+| **DR-73 Ancestor Unit** | Statement का “ancestor unit” निम्नलिखित प्राथमिकता के अनुसार निर्धारित होता है:<br>1. 1, यदि निम्नलिखित सभी सही हैं: “holds” ध्वज लगा हुआ है और property “isAncestorOf” है;<br>2. अन्य सभी स्थितियों में, 0। |
+| **DR-74 Parent Unit** | Statement का “parent unit” निम्नलिखित प्राथमिकता के अनुसार निर्धारित होता है:<br>1. 1, यदि निम्नलिखित सभी सही हैं: “holds” ध्वज लगा हुआ है और property “isParentOf” है;<br>2. अन्य सभी स्थितियों में, 0। |
+| **DR-75 Grandparent Unit** | Statement का “grandparent unit” निम्नलिखित प्राथमिकता के अनुसार निर्धारित होता है:<br>1. 1, यदि निम्नलिखित सभी सही हैं: “holds” ध्वज लगा हुआ है और property “isGrandparentOf” है;<br>2. अन्य सभी स्थितियों में, 0। |
+| **DR-76 Place Unit** | Statement का “place unit” निम्नलिखित प्राथमिकता के अनुसार निर्धारित होता है:<br>1. 1, यदि निम्नलिखित सभी सही हैं: “holds” ध्वज लगा हुआ है और property “attends” है;<br>2. अन्य सभी स्थितियों में, 0। |
+| **DR-77 First Round One Order Key** | statement का “first round one order key” statement के उन “firings” पर न्यूनतम “round one order key”, जो “round one single fired unit” हैं है। |
+| **DR-78 Snap Position** | Statement का “snap position” निम्नलिखित प्राथमिकता के अनुसार निर्धारित होता है:<br>1. sort order, यदि “in effect” ध्वज लगा हुआ है;<br>2. 100000 जोड़ first round one order key, यदि first round one order key 0 से अधिक है;<br>3. concluded round गुणा 1000000 जोड़ sort order, यदि “holds” ध्वज लगा हुआ है;<br>4. अन्य सभी स्थितियों में, 0। |
+| **DR-79 First Fired Order Key** | statement का “first fired order key” statement के उन “firings” पर न्यूनतम “order key”, जो “fired unit” हैं है। |
+| **DR-80 Subject Node Key** | statement का “subject node key” उसके “subject” के समान है। |
+| **DR-81 Object Node Key** | Statement का “object node key” निम्नलिखित प्राथमिकता के अनुसार निर्धारित होता है:<br>1. “literal|”, उसके बाद object value, उसके बाद “|”, उसके बाद property datatype, यदि object thing खाली है;<br>2. अन्य सभी स्थितियों में, object thing। |
+| **DR-82 Object Thing Node Kind** | statement का “object thing node kind” — लिंक किए गए “object thing” से लिया जाता है। |
+| **DR-83 Object Node Kind** | Statement का “object node kind” निम्नलिखित प्राथमिकता के अनुसार निर्धारित होता है:<br>1. “value”, यदि object thing खाली है;<br>2. अन्य सभी स्थितियों में, object thing node kind। |
+| **DR-84 Object Value Node Label** | statement का “object value node label” — लिंक किए गए “property” से लिया जाता है। |
+| **DR-85 Count of Violations As First** | statement का “count of violations as first” statement से संबंधित “disjoint checks” पर कुल “violation unit” है। |
+| **DR-86 Count of Violations As Second** | statement का “count of violations as second” statement से संबंधित “disjoint checks” पर कुल “violation unit” है। |
+| **DR-87 Is in Contradiction** | यदि निम्नलिखित में से कम से कम एक सही है: count of violations as first 0 से अधिक है या count of violations as second 0 से अधिक है, तो statement “in contradiction” माना जाता है। |
+| **DR-88 Count of Pending Firings** | statement का “count of pending firings” statement से संबंधित “firings” पर कुल “pending unit” है। |
+| **DR-89 Pending Unit** | Statement का “pending unit” निम्नलिखित प्राथमिकता के अनुसार निर्धारित होता है:<br>1. 1, यदि count of pending firings 0 से अधिक है;<br>2. अन्य सभी स्थितियों में, 0। |
+| **DR-90 Rule Enabled** | firing का “rule enabled” तब सत्य होता है, जब लिंक किए गए “rule” का “enabled” है। |
+| **DR-91 Kind Wording** | firing का “kind wording” — लिंक किए गए “kind” से लिया जाता है। |
+| **DR-92 Kind Sort Order** | firing का “kind sort order” — लिंक किए गए “kind” से लिया जाता है। |
+| **DR-93 Target Subject Label** | firing का “target subject label” — लिंक किए गए “target” से लिया जाता है। |
+| **DR-94 Target Property Label** | firing का “target property label” — लिंक किए गए “target” से लिया जाता है। |
+| **DR-95 Target Object Text** | firing का “target object text” — लिंक किए गए “target” से लिया जाता है। |
+| **DR-96 Target is Conclusion** | firing का “target is conclusion” तब सत्य होता है, जब लिंक किए गए “target” का “conclusion” है। |
+| **DR-97 Target Subject Node Key** | firing का “target subject node key” — लिंक किए गए “target” से लिया जाता है। |
+| **DR-98 Target Object Node Key** | firing का “target object node key” — लिंक किए गए “target” से लिया जाता है। |
+| **DR-99 Target First Fired Order Key** | firing का “target first fired order key” — लिंक किए गए “target” से लिया जाता है। |
+| **DR-100 First Words** | firing का “first words” — लिंक किए गए “first” से लिया जाता है। |
+| **DR-101 Second Words** | firing का “second words” — लिंक किए गए “second” से लिया जाता है। |
+| **DR-102 First is in Effect** | firing का “first is in effect” तब सत्य होता है, जब लिंक किए गए “first” का “in effect” है। |
+| **DR-103 First Property** | firing का “first property” — लिंक किए गए “first” से लिया जाता है। |
+| **DR-104 First Property Domain Class** | firing का “first property domain class” — लिंक किए गए “first” से लिया जाता है। |
+| **DR-105 First Property Range Class** | firing का “first property range class” — लिंक किए गए “first” से लिया जाता है। |
+| **DR-106 First Sort Order** | firing का “first sort order” — लिंक किए गए “first” से लिया जाता है। |
+| **DR-107 Second is in Effect** | firing का “second is in effect” तब सत्य होता है, जब लिंक किए गए “second” का “in effect” है। |
+| **DR-108 First Holds After Round1** | firing का “first holds after round1” तब सत्य होता है, जब लिंक किए गए “first” का “holds after round1” है। |
+| **DR-109 Second Holds After Round1** | firing का “second holds after round1” तब सत्य होता है, जब लिंक किए गए “second” का “holds after round1” है। |
+| **DR-110 First Holds After Round2** | firing का “first holds after round2” तब सत्य होता है, जब लिंक किए गए “first” का “holds after round2” है। |
+| **DR-111 Second Holds After Round2** | firing का “second holds after round2” तब सत्य होता है, जब लिंक किए गए “second” का “holds after round2” है। |
+| **DR-112 First Holds** | firing का “first holds” तब सत्य होता है, जब लिंक किए गए “first” का “holds” है। |
+| **DR-113 Second Holds** | firing का “second holds” तब सत्य होता है, जब लिंक किए गए “second” का “holds” है। |
+| **DR-114 Target Holds** | firing का “target holds” तब सत्य होता है, जब लिंक किए गए “target” का “holds” है। |
+| **DR-115 Target Property** | firing का “target property” — लिंक किए गए “target” से लिया जाता है। |
+| **DR-116 First Snap Position** | firing का “first snap position” — लिंक किए गए “first” से लिया जाता है। |
+| **DR-117 Second Snap Position** | firing का “second snap position” — लिंक किए गए “second” से लिया जाता है। |
+| **DR-118 Fired in Round1 Unit** | Firing का “fired in round1 unit” निम्नलिखित प्राथमिकता के अनुसार निर्धारित होता है:<br>1. 1, यदि निम्नलिखित सभी सही हैं: “rule enabled” ध्वज लगा हुआ है, “first is in effect” ध्वज लगा हुआ है और निम्नलिखित में से कम से कम एक सही है: second खाली है या “second is in effect” ध्वज लगा हुआ है;<br>2. अन्य सभी स्थितियों में, 0। |
+| **DR-119 Fired in Round2 Unit** | Firing का “fired in round2 unit” निम्नलिखित प्राथमिकता के अनुसार निर्धारित होता है:<br>1. 1, यदि निम्नलिखित सभी सही हैं: “rule enabled” ध्वज लगा हुआ है, “first holds after round1” ध्वज लगा हुआ है और निम्नलिखित में से कम से कम एक सही है: second खाली है या “second holds after round1” ध्वज लगा हुआ है;<br>2. अन्य सभी स्थितियों में, 0। |
+| **DR-120 Fired in Round3 Unit** | Firing का “fired in round3 unit” निम्नलिखित प्राथमिकता के अनुसार निर्धारित होता है:<br>1. 1, यदि निम्नलिखित सभी सही हैं: “rule enabled” ध्वज लगा हुआ है, “first holds after round2” ध्वज लगा हुआ है और निम्नलिखित में से कम से कम एक सही है: second खाली है या “second holds after round2” ध्वज लगा हुआ है;<br>2. अन्य सभी स्थितियों में, 0। |
+| **DR-121 Round One Single Fired Unit** | Firing का “round one single fired unit” निम्नलिखित प्राथमिकता के अनुसार निर्धारित होता है:<br>1. 1, यदि निम्नलिखित सभी सही हैं: fired in round1 unit 1 है और second खाली है;<br>2. अन्य सभी स्थितियों में, 0। |
+| **DR-122 Round One Order Key** | firing का “round one order key” first sort order गुणा 10 जोड़ kind sort order के रूप में गणना किया जाता है। |
+| **DR-123 Pending Unit** | Firing का “pending unit” निम्नलिखित प्राथमिकता के अनुसार निर्धारित होता है:<br>1. 1, यदि निम्नलिखित सभी सही हैं: “rule enabled” ध्वज लगा हुआ है, “first holds” ध्वज लगा हुआ है, निम्नलिखित में से कम से कम एक सही है: second खाली है या “second holds” ध्वज लगा हुआ है और “target holds” ध्वज लगा हुआ नहीं है;<br>2. अन्य सभी स्थितियों में, 0। |
+| **DR-124 Fired Unit** | firing का “fired unit” उसके “fired in round3 unit” के समान है। |
+| **DR-125 Round** | Firing का “round” निम्नलिखित प्राथमिकता के अनुसार निर्धारित होता है:<br>1. 1, यदि fired in round1 unit 1 है;<br>2. 2, यदि fired in round2 unit 1 है;<br>3. 3, यदि fired in round3 unit 1 है;<br>4. अन्य सभी स्थितियों में, 0। |
+| **DR-126 Order Key** | firing का “order key” round गुणा 1000000000000000 जोड़ first snap position गुणा 100000000 जोड़ kind sort order गुणा 10000000 जोड़ 0, यदि second खाली है; अन्य सभी स्थितियों में second snap position के रूप में गणना किया जाता है। |
+| **DR-127 Is Chosen** | यदि निम्नलिखित सभी सही हैं: fired unit 1 है, “target is conclusion” ध्वज लगा हुआ है और order key target first fired order key है, तो firing “chosen” माना जाता है। |
+| **DR-128 Card Text** | Firing का “card text” निम्नलिखित प्राथमिकता के अनुसार निर्धारित होता है:<br>1. “Worked out by the ”, उसके बाद kind wording, उसके बाद “ from “”, उसके बाद first words, उसके बाद “””, उसके बाद “ and “”, उसके बाद second words, उसके बाद “””, यदि निम्नलिखित में से कम से कम एक सही है: kind “chain” है या kind “transitive” है; अन्य सभी स्थितियों में “ and “”, उसके बाद first property, उसके बाद “ has domain ”, उसके बाद first property domain class, उसके बाद “””, यदि kind “domain” है; अन्य सभी स्थितियों में “ and “”, उसके बाद first property, उसके बाद “ has range ”, उसके बाद first property range class, उसके बाद “””, यदि kind “range” है; अन्य सभी स्थितियों में “ and “”, उसके बाद first property, उसके बाद “ is a subproperty of ”, उसके बाद target property, उसके बाद “””, उसके बाद एक बिंदु, यदि “chosen” ध्वज लगा हुआ है;<br>2. अन्य सभी स्थितियों में, एक खाली स्ट्रिंग। ⚠︎ यांत्रिक <!-- rulespeak:reword --> |
+| **DR-129 Name** | firing का “name” उसके “firing ID” के समान है। |
+| **DR-130 Rule Enabled** | disjoint check का “rule enabled” तब सत्य होता है, जब लिंक किए गए “rule” का “enabled” है। |
+| **DR-131 First Holds** | disjoint check का “first holds” तब सत्य होता है, जब लिंक किए गए “first” का “holds” है। |
+| **DR-132 Second Holds** | disjoint check का “second holds” तब सत्य होता है, जब लिंक किए गए “second” का “holds” है। |
+| **DR-133 Subject Label** | disjoint check का “subject label” — लिंक किए गए “first” से लिया जाता है। |
+| **DR-134 Object Label** | disjoint check का “object label” — लिंक किए गए “first” से लिया जाता है। |
+| **DR-135 Violation Unit** | Disjoint check का “violation unit” निम्नलिखित प्राथमिकता के अनुसार निर्धारित होता है:<br>1. 1, यदि निम्नलिखित सभी सही हैं: “rule enabled” ध्वज लगा हुआ है, “first holds” ध्वज लगा हुआ है और “second holds” ध्वज लगा हुआ है;<br>2. अन्य सभी स्थितियों में, 0। |
+| **DR-136 Alarm Text** | Disjoint check का “alarm text” निम्नलिखित प्राथमिकता के अनुसार निर्धारित होता है:<br>1. “Contradiction found. ”, उसके बाद subject label, उसके बाद “ is recorded as both parent and spouse of ”, उसके बाद object label, उसके बाद “. Check those facts and the selected disjoint rule.”, यदि violation unit 1 है;<br>2. अन्य सभी स्थितियों में, एक खाली स्ट्रिंग। |
+| **DR-137 Name** | disjoint check का “name” उसके “disjoint check ID” के समान है। |
+| **DR-138 Name** | vocabulary का “name” उसके “label” के समान है। |
+| **DR-139 Namespace** | vocabulary link का “namespace” — लिंक किए गए “vocabulary” से लिया जाता है। |
+| **DR-140 Thing Label** | vocabulary link का “thing label” — लिंक किए गए “thing” से लिया जाता है। |
+| **DR-141 Property Label** | vocabulary link का “property label” — लिंक किए गए “property” से लिया जाता है। |
+| **DR-142 Curie** | vocabulary link का “curie” vocabulary, उसके बाद “:”, उसके बाद local name के रूप में गणना किया जाता है। |
+| **DR-143 Term Label** | Vocabulary link का “term label” निम्नलिखित प्राथमिकता के अनुसार निर्धारित होता है:<br>1. property label, यदि thing खाली है;<br>2. अन्य सभी स्थितियों में, thing label। |
+| **DR-144 Name** | vocabulary link का “name” term label, उसके बाद एक रिक्त स्थान, उसके बाद relation, उसके बाद एक रिक्त स्थान, उसके बाद curie के रूप में गणना किया जाता है। |
+| **DR-145 Name** | scenario का “name” उसके “label” के समान है। |
+| **DR-146 Graph Has Facts to Add** | scenario का “graph has facts to add” तब सत्य होता है, जब लिंक किए गए “graph” का “facts to add” रखता है। |
+| **DR-147 Is Available** | यदि निम्नलिखित में से कम से कम एक सही है: fact baseline “next” नहीं है या “graph has facts to add” ध्वज लगा हुआ है, तो scenario “available” माना जाता है। |
+| **DR-148 Name** | scenario fact change का “name” उसके “scenario fact change ID” के समान है। |
+| **DR-149 Name** | scenario rule setting का “name” उसके “scenario rule setting ID” के समान है। |
+| **DR-150 Name** | node layout का “name” उसके “node layout ID” के समान है। |
+| **DR-151 Name** | layout slot का “name” उसके “layout slot ID” के समान है। |
+| **DR-152 Name** | page text का “name” उसके “page text ID” के समान है। |
+| **DR-153 Name** | engine का “name” उसके “label” के समान है। |
+| **DR-154 Name** | rulebook tool का “name” उसके “label” के समान है। |
+| **DR-155 Name** | stop का “name” उसके “label” के समान है। |
+| **DR-156 Name** | rulebook version का “name” “v”, उसके बाद number के रूप में गणना किया जाता है। |
+| **DR-157 Name** | rulebook edit का “name” table name, उसके बाद एक रिक्त स्थान, उसके बाद row key के रूप में गणना किया जाता है। |
 
 ## 5 स्कीमा तक अनुरेखणीयता
 
@@ -1343,15 +1336,11 @@ _व्यंजक स्तंभ दस्तावेज़ीकरण स�
 | **Graphs.MaxSortOrder** | समुच्चय | `Max(Statements.SortOrder via Graph)` |
 | **Graphs.NextCandidateSortOrder** | सूत्र | `MaxSortOrder + 1` |
 | **Rules.Name** | सूत्र | `Label` |
-| **Rules.CountOfFirings** | समुच्चय | `Sum(Firings.FiredUnit via Rule)` |
 | **FiringKinds.Name** | सूत्र | `Wording` |
 | **FiringKinds.RuleEnabled** | संदर्भ-मान | `Lookup(Rules.IsEnabled via Rule)` |
 | **Things.PortraitName** | संदर्भ-मान | `Lookup(Portraits.DisplayName via Portrait)` |
 | **Things.PortraitPage** | संदर्भ-मान | `Lookup(Portraits.Page via Portrait)` |
 | **Things.PortraitImage** | संदर्भ-मान | `Lookup(Portraits.Image via Portrait)` |
-| **Things.PortraitCrop** | संदर्भ-मान | `Lookup(Portraits.Crop via Portrait)` |
-| **Things.PortraitWidth** | संदर्भ-मान | `Lookup(Portraits.Width via Portrait)` |
-| **Things.PortraitHeight** | संदर्भ-मान | `Lookup(Portraits.Height via Portrait)` |
 | **Things.Name** | सूत्र | `Label` |
 | **Things.NodeKey** | सूत्र | `ThingId` |
 | **Things.CountOfChildren** | समुच्चय | `Sum(Statements.ParentUnit via Subject)` |
@@ -1396,17 +1385,11 @@ _व्यंजक स्तंभ दस्तावेज़ीकरण स�
 | **Statements.CountOfFiringsInRound2** | समुच्चय | `Sum(Firings.FiredInRound2Unit via Target)` |
 | **Statements.HoldsAfterRound2** | सूत्र | `If(Or(IsInEffect, CountOfFiringsInRound2 > 0), True())` |
 | **Statements.CountOfFiringsInRound3** | समुच्चय | `Sum(Firings.FiredInRound3Unit via Target)` |
-| **Statements.HoldsAfterRound3** | सूत्र | `If(Or(IsInEffect, CountOfFiringsInRound3 > 0), True())` |
-| **Statements.CountOfFiringsInRound4** | समुच्चय | `Sum(Firings.FiredInRound4Unit via Target)` |
-| **Statements.HoldsAfterRound4** | सूत्र | `If(Or(IsInEffect, CountOfFiringsInRound4 > 0), True())` |
-| **Statements.CountOfFiringsInRound5** | समुच्चय | `Sum(Firings.FiredInRound5Unit via Target)` |
-| **Statements.HoldsAfterRound5** | सूत्र | `If(Or(IsInEffect, CountOfFiringsInRound5 > 0), True())` |
-| **Statements.CountOfFiringsInRound6** | समुच्चय | `Sum(Firings.FiredInRound6Unit via Target)` |
-| **Statements.Holds** | सूत्र | `If(Or(IsInEffect, CountOfFiringsInRound6 > 0), True())` |
+| **Statements.Holds** | सूत्र | `If(Or(IsInEffect, CountOfFiringsInRound3 > 0), True())` |
 | **Statements.IsConclusion** | सूत्र | `If(And(Holds, Not(IsInEffect)), True())` |
 | **Statements.HoldsUnit** | सूत्र | `If(Holds, 1, 0)` |
 | **Statements.ConclusionUnit** | सूत्र | `If(IsConclusion, 1, 0)` |
-| **Statements.ConcludedRound** | सूत्र | `If(IsInEffect, 0, If(HoldsAfterRound1, 1, If(HoldsAfterRound2, 2, If(HoldsAfterRound3, 3, If(HoldsAfterRound4, 4, If(HoldsAfterRound5, 5, If(Holds, 6, 0)))))))` |
+| **Statements.ConcludedRound** | सूत्र | `If(IsInEffect, 0, If(HoldsAfterRound1, 1, If(HoldsAfterRound2, 2, If(Holds, 3, 0))))` |
 | **Statements.AncestorUnit** | सूत्र | `If(And(Holds, Property = "isAncestorOf"), 1, 0)` |
 | **Statements.ParentUnit** | सूत्र | `If(And(Holds, Property = "isParentOf"), 1, 0)` |
 | **Statements.GrandparentUnit** | सूत्र | `If(And(Holds, Property = "isGrandparentOf"), 1, 0)` |
@@ -1414,10 +1397,8 @@ _व्यंजक स्तंभ दस्तावेज़ीकरण स�
 | **Statements.FirstRoundOneOrderKey** | समुच्चय | `Min(Firings.RoundOneOrderKey via Target)` |
 | **Statements.SnapPosition** | सूत्र | `If(IsInEffect, SortOrder, If(FirstRoundOneOrderKey > 0, 100000 + FirstRoundOneOrderKey, If(Holds, ConcludedRound * 1000000 + SortOrder, 0)))` |
 | **Statements.FirstFiredOrderKey** | समुच्चय | `Min(Firings.OrderKey via Target)` |
-| **Statements.CountOfChosenFirings** | समुच्चय | `Sum(Firings.ChosenUnit via Target)` |
 | **Statements.SubjectNodeKey** | सूत्र | `Subject` |
 | **Statements.ObjectNodeKey** | सूत्र | `If(ObjectThing = "", Concat("literal\|", ObjectValue, "\|", PropertyDatatype), ObjectThing)` |
-| **Statements.SubjectNodeKind** | संदर्भ-मान | `Lookup(Things.NodeKind via Subject)` |
 | **Statements.ObjectThingNodeKind** | संदर्भ-मान | `Lookup(Things.NodeKind via ObjectThing)` |
 | **Statements.ObjectNodeKind** | सूत्र | `If(ObjectThing = "", "value", ObjectThingNodeKind)` |
 | **Statements.ObjectValueNodeLabel** | संदर्भ-मान | `Lookup(Properties.ValueNodeLabel via Property)` |
@@ -1429,7 +1410,6 @@ _व्यंजक स्तंभ दस्तावेज़ीकरण स�
 | **Firings.RuleEnabled** | संदर्भ-मान | `Lookup(Rules.IsEnabled via Rule)` |
 | **Firings.KindWording** | संदर्भ-मान | `Lookup(FiringKinds.Wording via Kind)` |
 | **Firings.KindSortOrder** | संदर्भ-मान | `Lookup(FiringKinds.SortOrder via Kind)` |
-| **Firings.TargetName** | संदर्भ-मान | `Lookup(Statements.Name via Target)` |
 | **Firings.TargetSubjectLabel** | संदर्भ-मान | `Lookup(Statements.SubjectLabel via Target)` |
 | **Firings.TargetPropertyLabel** | संदर्भ-मान | `Lookup(Statements.PropertyLabel via Target)` |
 | **Firings.TargetObjectText** | संदर्भ-मान | `Lookup(Statements.ObjectText via Target)` |
@@ -1449,12 +1429,6 @@ _व्यंजक स्तंभ दस्तावेज़ीकरण स�
 | **Firings.SecondHoldsAfterRound1** | संदर्भ-मान | `Lookup(Statements.HoldsAfterRound1 via Second)` |
 | **Firings.FirstHoldsAfterRound2** | संदर्भ-मान | `Lookup(Statements.HoldsAfterRound2 via First)` |
 | **Firings.SecondHoldsAfterRound2** | संदर्भ-मान | `Lookup(Statements.HoldsAfterRound2 via Second)` |
-| **Firings.FirstHoldsAfterRound3** | संदर्भ-मान | `Lookup(Statements.HoldsAfterRound3 via First)` |
-| **Firings.SecondHoldsAfterRound3** | संदर्भ-मान | `Lookup(Statements.HoldsAfterRound3 via Second)` |
-| **Firings.FirstHoldsAfterRound4** | संदर्भ-मान | `Lookup(Statements.HoldsAfterRound4 via First)` |
-| **Firings.SecondHoldsAfterRound4** | संदर्भ-मान | `Lookup(Statements.HoldsAfterRound4 via Second)` |
-| **Firings.FirstHoldsAfterRound5** | संदर्भ-मान | `Lookup(Statements.HoldsAfterRound5 via First)` |
-| **Firings.SecondHoldsAfterRound5** | संदर्भ-मान | `Lookup(Statements.HoldsAfterRound5 via Second)` |
 | **Firings.FirstHolds** | संदर्भ-मान | `Lookup(Statements.Holds via First)` |
 | **Firings.SecondHolds** | संदर्भ-मान | `Lookup(Statements.Holds via Second)` |
 | **Firings.TargetHolds** | संदर्भ-मान | `Lookup(Statements.Holds via Target)` |
@@ -1464,17 +1438,13 @@ _व्यंजक स्तंभ दस्तावेज़ीकरण स�
 | **Firings.FiredInRound1Unit** | सूत्र | `If(And(RuleEnabled, FirstIsInEffect, Or(Second = "", SecondIsInEffect)), 1, 0)` |
 | **Firings.FiredInRound2Unit** | सूत्र | `If(And(RuleEnabled, FirstHoldsAfterRound1, Or(Second = "", SecondHoldsAfterRound1)), 1, 0)` |
 | **Firings.FiredInRound3Unit** | सूत्र | `If(And(RuleEnabled, FirstHoldsAfterRound2, Or(Second = "", SecondHoldsAfterRound2)), 1, 0)` |
-| **Firings.FiredInRound4Unit** | सूत्र | `If(And(RuleEnabled, FirstHoldsAfterRound3, Or(Second = "", SecondHoldsAfterRound3)), 1, 0)` |
-| **Firings.FiredInRound5Unit** | सूत्र | `If(And(RuleEnabled, FirstHoldsAfterRound4, Or(Second = "", SecondHoldsAfterRound4)), 1, 0)` |
-| **Firings.FiredInRound6Unit** | सूत्र | `If(And(RuleEnabled, FirstHoldsAfterRound5, Or(Second = "", SecondHoldsAfterRound5)), 1, 0)` |
 | **Firings.RoundOneSingleFiredUnit** | सूत्र | `If(And(FiredInRound1Unit = 1, Second = ""), 1, 0)` |
 | **Firings.RoundOneOrderKey** | सूत्र | `FirstSortOrder * 10 + KindSortOrder` |
 | **Firings.PendingUnit** | सूत्र | `If(And(RuleEnabled, FirstHolds, Or(Second = "", SecondHolds), Not(TargetHolds)), 1, 0)` |
-| **Firings.FiredUnit** | सूत्र | `FiredInRound6Unit` |
-| **Firings.Round** | सूत्र | `If(FiredInRound1Unit = 1, 1, If(FiredInRound2Unit = 1, 2, If(FiredInRound3Unit = 1, 3, If(FiredInRound4Unit = 1, 4, If(FiredInRound5Unit = 1, 5, If(FiredInRound6Unit = 1, 6, 0))))))` |
+| **Firings.FiredUnit** | सूत्र | `FiredInRound3Unit` |
+| **Firings.Round** | सूत्र | `If(FiredInRound1Unit = 1, 1, If(FiredInRound2Unit = 1, 2, If(FiredInRound3Unit = 1, 3, 0)))` |
 | **Firings.OrderKey** | सूत्र | `Round * 1000000000000000 + FirstSnapPosition * 100000000 + KindSortOrder * 10000000 + If(Second = "", 0, SecondSnapPosition)` |
 | **Firings.IsChosen** | सूत्र | `And(FiredUnit = 1, TargetIsConclusion, OrderKey = TargetFirstFiredOrderKey)` |
-| **Firings.ChosenUnit** | सूत्र | `If(IsChosen, 1, 0)` |
 | **Firings.CardText** | सूत्र | `If(IsChosen, Concat("Worked out by the ", KindWording, " from “", FirstWords, "”", If(Or(Kind = "chain", Kind = "transitive"), Concat(" and “", SecondWords, "”"), If(Kind = "domain", Concat(" and “", FirstProperty, " has domain ", FirstPropertyDomainClass, "”"), If(Kind = "range", Concat(" and “", FirstProperty, " has range ", FirstPropertyRangeClass, "”"), If(Kind = "subproperty", Concat(" and “", FirstProperty, " is a subproperty of ", TargetProperty, "”"), "")))), "."), "")` |
 | **Firings.Name** | सूत्र | `FiringId` |
 | **DisjointChecks.RuleEnabled** | संदर्भ-मान | `Lookup(Rules.IsEnabled via Rule)` |
@@ -1486,11 +1456,9 @@ _व्यंजक स्तंभ दस्तावेज़ीकरण स�
 | **DisjointChecks.AlarmText** | सूत्र | `If(ViolationUnit = 1, Concat("Contradiction found. ", SubjectLabel, " is recorded as both parent and spouse of ", ObjectLabel, ". Check those facts and the selected disjoint rule."), "")` |
 | **DisjointChecks.Name** | सूत्र | `DisjointCheckId` |
 | **Vocabularies.Name** | सूत्र | `Label` |
-| **Vocabularies.CountOfLinks** | समुच्चय | `Count(VocabularyLinks via Vocabulary)` |
 | **VocabularyLinks.Namespace** | संदर्भ-मान | `Lookup(Vocabularies.Namespace via Vocabulary)` |
 | **VocabularyLinks.ThingLabel** | संदर्भ-मान | `Lookup(Things.Label via Thing)` |
 | **VocabularyLinks.PropertyLabel** | संदर्भ-मान | `Lookup(Properties.Label via Property)` |
-| **VocabularyLinks.Iri** | सूत्र | `Concat(Namespace, LocalName)` |
 | **VocabularyLinks.Curie** | सूत्र | `Concat(Vocabulary, ":", LocalName)` |
 | **VocabularyLinks.TermLabel** | सूत्र | `If(Thing = "", PropertyLabel, ThingLabel)` |
 | **VocabularyLinks.Name** | सूत्र | `Concat(TermLabel, " ", Relation, " ", Curie)` |
@@ -1504,7 +1472,9 @@ _व्यंजक स्तंभ दस्तावेज़ीकरण स�
 | **PageTexts.Name** | सूत्र | `PageTextId` |
 | **Engines.Name** | सूत्र | `Label` |
 | **RulebookTools.Name** | सूत्र | `Label` |
+| **Stops.Name** | सूत्र | `Label` |
 | **RulebookVersions.Name** | सूत्र | `Concat("v", Number)` |
+| **RulebookEdits.Name** | सूत्र | `Concat(TableName, " ", RowKey)` |
 
 ---
 

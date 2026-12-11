@@ -162,8 +162,8 @@ export interface ReasoningRow {
   name: string | null;
   /** The name the page shows. */
   label: string;
-  /** A setting of the town: a school with more than this many students is a big school. */
-  big_school_more_than: number;
+  /** A setting of the town: a school with at least this many students is a big school. */
+  big_school_at_least: number;
   /** Her Inverse rule: a parenthood stated from one end is also true from the other. */
   inverse_is_on: boolean;
   /** Her Symmetric rule: a marriage or a friendship is true for both people. */
@@ -180,8 +180,6 @@ export interface ReasoningRow {
   transitive_is_on: boolean;
   /** The Subclass rule, which this rebuild added: a member of a class is a member of the class it is a kind of (a Student is a Person). */
   subclass_is_on: boolean;
-  /** Individuals in the world. */
-  count_of_individuals: number | null;
   /** Individuals known to be a Person, asserted or concluded. */
   count_of_people: number | null;
   /** Individuals known to be a School, asserted or concluded. */
@@ -216,6 +214,8 @@ export interface ReasoningRow {
   count_of_mirrored_marriages: number | null;
   /** isFriendOf facts the Symmetric rule concludes. */
   count_of_mirrored_friendships: number | null;
+  /** Facts about her other properties that the Symmetric rule concludes. */
+  count_of_mirrored_other_facts: number | null;
   /** isGrandparentOf facts the Property chain rule concludes, each pair once. */
   count_of_grandparent_conclusions: number | null;
   /** Individuals concluded (not asserted) to be a Person: by the Subclass rule, from being a Student. */
@@ -248,7 +248,7 @@ export interface ReasoningRow {
   count_of_big_schools: number | null;
   /** No contradiction of her disjoint rule, and nothing the ontology's axioms forbid. */
   is_consistent: boolean | null;
-  /** Ancestors the Transitive rule concludes and six rounds did not reach (a line of more than 64 links). */
+  /** Ancestors the Transitive rule concludes and three rounds did not reach (a line of more than 8 links). */
   count_of_pending_ancestries: number | null;
   /** True when nothing is left to conclude: no two ancestries that hold meet without the ancestry they make up holding too. */
   is_complete: boolean | null;
@@ -261,7 +261,7 @@ const reasoningFieldTypes: Record<string, FieldType> = {
   reasoning_id: "string",
   name: "*string",
   label: "string",
-  big_school_more_than: "int",
+  big_school_at_least: "int",
   inverse_is_on: "bool",
   symmetric_is_on: "bool",
   chain_is_on: "bool",
@@ -270,7 +270,6 @@ const reasoningFieldTypes: Record<string, FieldType> = {
   subproperty_is_on: "bool",
   transitive_is_on: "bool",
   subclass_is_on: "bool",
-  count_of_individuals: "*int",
   count_of_people: "*int",
   count_of_schools: "*int",
   count_of_stated_parent_of: "*int",
@@ -288,6 +287,7 @@ const reasoningFieldTypes: Record<string, FieldType> = {
   count_of_parent_of_conclusions: "*int",
   count_of_mirrored_marriages: "*int",
   count_of_mirrored_friendships: "*int",
+  count_of_mirrored_other_facts: "*int",
   count_of_grandparent_conclusions: "*int",
   count_of_person_conclusions: "*int",
   count_of_student_conclusions: "*int",
@@ -325,9 +325,9 @@ export function calcReasoningCountOfStatedFacts(tc: ReasoningRow): number | null
 
 /** Computes the CountOfConclusions calculated field.
  *  Every fact the rules conclude that nobody stated.
- *  Formula: ={{CountOfChildOfConclusions}} + {{CountOfParentOfConclusions}} + {{CountOfMirroredMarriages}} + {{CountOfMirroredFriendships}} + {{CountOfGrandparentConclusions}} + {{CountOfAncestorsFromParenthoods}} + {{CountOfAncestorsThroughOthers}} + {{CountOfPersonConclusions}} + {{CountOfStudentConclusions}} + {{CountOfSchoolConclusions}} */
+ *  Formula: ={{CountOfChildOfConclusions}} + {{CountOfParentOfConclusions}} + {{CountOfMirroredMarriages}} + {{CountOfMirroredFriendships}} + {{CountOfGrandparentConclusions}} + {{CountOfAncestorsFromParenthoods}} + {{CountOfAncestorsThroughOthers}} + {{CountOfPersonConclusions}} + {{CountOfStudentConclusions}} + {{CountOfSchoolConclusions}} + {{CountOfMirroredOtherFacts}} */
 export function calcReasoningCountOfConclusions(tc: ReasoningRow): number | null {
-  return toIntPtr(erbInteger(erbAdd(erbAdd(erbAdd(erbAdd(erbAdd(erbAdd(erbAdd(erbAdd(erbAdd(vInt(tc.count_of_child_of_conclusions), vInt(tc.count_of_parent_of_conclusions)), vInt(tc.count_of_mirrored_marriages)), vInt(tc.count_of_mirrored_friendships)), vInt(tc.count_of_grandparent_conclusions)), vInt(tc.count_of_ancestors_from_parenthoods)), vInt(tc.count_of_ancestors_through_others)), vInt(tc.count_of_person_conclusions)), vInt(tc.count_of_student_conclusions)), vInt(tc.count_of_school_conclusions))));
+  return toIntPtr(erbInteger(erbAdd(erbAdd(erbAdd(erbAdd(erbAdd(erbAdd(erbAdd(erbAdd(erbAdd(erbAdd(vInt(tc.count_of_child_of_conclusions), vInt(tc.count_of_parent_of_conclusions)), vInt(tc.count_of_mirrored_marriages)), vInt(tc.count_of_mirrored_friendships)), vInt(tc.count_of_grandparent_conclusions)), vInt(tc.count_of_ancestors_from_parenthoods)), vInt(tc.count_of_ancestors_through_others)), vInt(tc.count_of_person_conclusions)), vInt(tc.count_of_student_conclusions)), vInt(tc.count_of_school_conclusions)), vInt(tc.count_of_mirrored_other_facts))));
 }
 
 /** Computes the CountOfAxiomViolations calculated field.
@@ -394,12 +394,6 @@ export interface PortraitsRow {
   page: string;
   /** The original Fandom image. */
   image: string;
-  /** The crop as an SVG viewBox: x y width height. */
-  crop: string;
-  /** The original image's width in pixels. */
-  width: number;
-  /** The original image's height in pixels. */
-  height: number;
   /** Position in the credits. */
   sort_order: number;
   _erb_errors?: Record<string, string>;
@@ -411,9 +405,6 @@ const portraitsFieldTypes: Record<string, FieldType> = {
   display_name: "string",
   page: "string",
   image: "string",
-  crop: "string",
-  width: "int",
-  height: "int",
   sort_order: "int",
 };
 
@@ -461,12 +452,6 @@ export interface IndividualsRow {
   portrait_name: string | null;
   /** The page the picture is linked from. */
   portrait_page: string | null;
-  /** The part of the picture to show: x y width height. */
-  portrait_crop: string | null;
-  /** The picture's width. */
-  portrait_width: number | null;
-  /** The picture's height. */
-  portrait_height: number | null;
   /** The Symmetric rule's switch. */
   symmetric_is_on: boolean | null;
   /** The Domain and range rule's switch. */
@@ -547,10 +532,6 @@ export interface IndividualsRow {
   descendant_count: number | null;
   /** Everybody who is an ancestor of this individual, stated or concluded by the Subproperty and Transitive rules. */
   ancestor_count: number | null;
-  /** Everybody below this individual in the family tree as recorded, at any depth: the closure of the parenthood rows (Parenthoods.LineageClosure), whatever the rule switches say. With Inverse, Subproperty and Transitive on and no ancestor stated outright it equals DescendantCount, which is the same answer reached in rounds: a test holds the two to each other. */
-  recorded_descendant_count: number | null;
-  /** Everybody above this individual in the family tree as recorded, at any depth: the closure of the parenthood rows, whatever the rule switches say. */
-  recorded_ancestor_count: number | null;
   /** Marriages this individual stated. */
   stated_spouse_count: number | null;
   /** Marriages stated by the other partner that the Symmetric rule mirrors to this one. */
@@ -563,10 +544,12 @@ export interface IndividualsRow {
   mirrored_friend_count: number | null;
   /** The is friend of links this individual's card lists: the friendships it stated, and those stated by the other friend that the Symmetric rule concludes for it. */
   friend_count: number | null;
-  /** The town's setting BigSchoolMoreThan, from the one Reasoning row. */
-  big_school_more_than: number | null;
-  /** A big school: a school with more students than the town's setting (each who attends it is a Student, by the domain of attends). Open world: TRUE, or not known. */
+  /** The town's setting BigSchoolAtLeast, from the one Reasoning row. */
+  big_school_at_least: number | null;
+  /** A big school: a school with at least as many students as the town's setting (each who attends it is a Student, by the domain of attends). Open world: TRUE, or not known. */
   is_big_school: boolean | null;
+  /** An empty building: a school nobody attends. Defined by the town from what is stated, so it follows the students, and never stated. */
+  is_empty_building: boolean | null;
   /** How many big schools this individual attends. */
   big_school_enrollment_count: number | null;
   /** Attends at least one big school. */
@@ -586,9 +569,6 @@ const individualsFieldTypes: Record<string, FieldType> = {
   portrait_image: "*string",
   portrait_name: "*string",
   portrait_page: "*string",
-  portrait_crop: "*string",
-  portrait_width: "*int",
-  portrait_height: "*int",
   symmetric_is_on: "*bool",
   domain_range_is_on: "*bool",
   subclass_is_on: "*bool",
@@ -629,16 +609,15 @@ const individualsFieldTypes: Record<string, FieldType> = {
   grandparent_count: "*int",
   descendant_count: "*int",
   ancestor_count: "*int",
-  recorded_descendant_count: "*int",
-  recorded_ancestor_count: "*int",
   stated_spouse_count: "*int",
   mirrored_spouse_count: "*int",
   spouse_count: "*int",
   stated_friend_count: "*int",
   mirrored_friend_count: "*int",
   friend_count: "*int",
-  big_school_more_than: "*int",
+  big_school_at_least: "*int",
   is_big_school: "*bool",
+  is_empty_building: "*bool",
   big_school_enrollment_count: "*int",
   attends_big_school: "*bool",
   is_person_and_school: "*bool",
@@ -785,10 +764,17 @@ export function calcIndividualsFriendCount(tc: IndividualsRow): number | null {
 }
 
 /** Computes the IsBigSchool calculated field.
- *  A big school: a school with more students than the town's setting (each who attends it is a Student, by the domain of attends). Open world: TRUE, or not known.
- *  Formula: =IF(AND({{IsSchool}}, {{StudentCount}} > {{BigSchoolMoreThan}}), TRUE()) */
+ *  A big school: a school with at least as many students as the town's setting (each who attends it is a Student, by the domain of attends). Open world: TRUE, or not known.
+ *  Formula: =IF(AND({{IsSchool}}, {{StudentCount}} >= {{BigSchoolAtLeast}}), TRUE()) */
 export function calcIndividualsIsBigSchool(tc: IndividualsRow): boolean | null {
-  return toBoolPtr(erbIf(erbBool3(erbAnd(erbBool3(vBool(tc.is_school)), erbBool3(erbCmp(vInt(tc.student_count), ">", vInt(tc.big_school_more_than))))), () => vB(true), () => Null));
+  return toBoolPtr(erbIf(erbBool3(erbAnd(erbBool3(vBool(tc.is_school)), erbBool3(erbCmp(vInt(tc.student_count), ">=", vInt(tc.big_school_at_least))))), () => vB(true), () => Null));
+}
+
+/** Computes the IsEmptyBuilding calculated field.
+ *  An empty building: a school nobody attends. Defined by the town from what is stated, so it follows the students, and never stated.
+ *  Formula: =IF(AND({{IsSchool}}, {{StudentCount}} = 0), TRUE()) */
+export function calcIndividualsIsEmptyBuilding(tc: IndividualsRow): boolean | null {
+  return toBoolPtr(erbIf(erbBool3(erbAnd(erbBool3(vBool(tc.is_school)), erbBool3(erbEq(vInt(tc.student_count), vI(0))))), () => vB(true), () => Null));
 }
 
 /** Computes the AttendsBigSchool calculated field.
@@ -828,6 +814,7 @@ export function computeIndividuals(tc: IndividualsRow): IndividualsRow {
   calcGuard(tc, individualsFieldTypes, "is_student", () => { tc.is_student = calcIndividualsIsStudent(tc); });
   calcGuard(tc, individualsFieldTypes, "is_student_concluded", () => { tc.is_student_concluded = calcIndividualsIsStudentConcluded(tc); });
   calcGuard(tc, individualsFieldTypes, "is_big_school", () => { tc.is_big_school = calcIndividualsIsBigSchool(tc); });
+  calcGuard(tc, individualsFieldTypes, "is_empty_building", () => { tc.is_empty_building = calcIndividualsIsEmptyBuilding(tc); });
   // Level 4
   calcGuard(tc, individualsFieldTypes, "is_person_by_subclass", () => { tc.is_person_by_subclass = calcIndividualsIsPersonBySubclass(tc); });
   // Level 5
@@ -883,8 +870,6 @@ export interface ParenthoodsRow {
   parent_of_is_concluded: boolean | null;
   /** isChildOf is a conclusion here: it holds and nobody stated it. */
   child_of_is_concluded: boolean | null;
-  /** The parenthood in words, from the child's end. */
-  child_of_sentence: string | null;
   /** The pair, parent first. */
   parent_child_key: string | null;
   /** The pair, child first. */
@@ -897,8 +882,6 @@ export interface ParenthoodsRow {
   parent_is_spouse_of_child: boolean | null;
   /** The Disjoint rule objects: the parent is also the spouse of the same person. */
   is_contradiction: boolean | null;
-  /** The family tree as recorded: everybody a parenthood row leads to, at any depth (vw_parenthoods_closure: from_id, to_id, hop_distance, is_inferred). A true transitive closure, which each engine computes by its own means, with no rounds and no limit of depth. It reads every parenthood on record, whichever end stated it, and asks no rule. The Transitive RULE, which a switch turns on and off and which also reads stated ancestors, is Ancestries. */
-  lineage_closure: unknown;
   /** A contradiction: nobody is their own parent (isParentOf is irreflexive). */
   is_self_link: boolean | null;
   /** How many parenthoods run the other way between the same two people and hold as parent of. */
@@ -925,14 +908,12 @@ const parenthoodsFieldTypes: Record<string, FieldType> = {
   child_of_holds: "*bool",
   parent_of_is_concluded: "*bool",
   child_of_is_concluded: "*bool",
-  child_of_sentence: "*string",
   parent_child_key: "*string",
   child_parent_key: "*string",
   spouse_as_stated_count: "*int",
   spouse_as_mirrored_count: "*int",
   parent_is_spouse_of_child: "*bool",
   is_contradiction: "*bool",
-  lineage_closure: "any",
   is_self_link: "*bool",
   reverse_row_count: "*int",
   is_reversed: "*bool",
@@ -971,13 +952,6 @@ export function calcParenthoodsParentOfIsConcluded(tc: ParenthoodsRow): boolean 
  *  Formula: =IF(AND({{ChildOfHolds}}, NOT({{IsStatedAsChildOf}})), TRUE()) */
 export function calcParenthoodsChildOfIsConcluded(tc: ParenthoodsRow): boolean | null {
   return toBoolPtr(erbIf(erbBool3(erbAnd(erbBool3(vBool(tc.child_of_holds)), erbBool3(erbNot(erbIsTrue(vBoolPlain(tc.is_stated_as_child_of)))))), () => vB(true), () => Null));
-}
-
-/** Computes the ChildOfSentence calculated field.
- *  The parenthood in words, from the child's end.
- *  Formula: =CONCAT({{ChildLabel}}, " is child of ", {{ParentLabel}}) */
-export function calcParenthoodsChildOfSentence(tc: ParenthoodsRow): string | null {
-  return toStringPtr(erbConcat(erbText(vStr(tc.child_label)), vS(" is child of "), erbText(vStr(tc.parent_label))));
 }
 
 /** Computes the ParentChildKey calculated field.
@@ -1028,7 +1002,6 @@ export function computeParenthoods(tc: ParenthoodsRow): ParenthoodsRow {
   calcGuard(tc, parenthoodsFieldTypes, "name", () => { tc.name = calcParenthoodsName(tc); });
   calcGuard(tc, parenthoodsFieldTypes, "parent_of_holds", () => { tc.parent_of_holds = calcParenthoodsParentOfHolds(tc); });
   calcGuard(tc, parenthoodsFieldTypes, "child_of_holds", () => { tc.child_of_holds = calcParenthoodsChildOfHolds(tc); });
-  calcGuard(tc, parenthoodsFieldTypes, "child_of_sentence", () => { tc.child_of_sentence = calcParenthoodsChildOfSentence(tc); });
   calcGuard(tc, parenthoodsFieldTypes, "parent_child_key", () => { tc.parent_child_key = calcParenthoodsParentChildKey(tc); });
   calcGuard(tc, parenthoodsFieldTypes, "child_parent_key", () => { tc.child_parent_key = calcParenthoodsChildParentKey(tc); });
   calcGuard(tc, parenthoodsFieldTypes, "parent_is_spouse_of_child", () => { tc.parent_is_spouse_of_child = calcParenthoodsParentIsSpouseOfChild(tc); });
@@ -1077,14 +1050,8 @@ export interface MarriagesRow {
   reverse_stated_count: number | null;
   /** The other one stated it too. */
   reverse_is_stated: boolean | null;
-  /** This is the only row for this pair. */
-  is_only_statement: boolean | null;
-  /** Her isSpouseOf fact holds from the other end too: stated there, or the Symmetric rule mirrors this row. */
-  mirror_holds: boolean | null;
   /** The mirrored fact is a conclusion: the Symmetric rule is on and the other end did not state it. */
   mirror_is_concluded: boolean | null;
-  /** The mirrored fact in words. */
-  mirror_sentence: string | null;
   /** A contradiction: nobody is linked to themselves this way (the property is irreflexive). */
   is_self_link: boolean | null;
   _erb_errors?: Record<string, string>;
@@ -1103,10 +1070,7 @@ const marriagesFieldTypes: Record<string, FieldType> = {
   reverse_key: "*string",
   reverse_stated_count: "*int",
   reverse_is_stated: "*bool",
-  is_only_statement: "*bool",
-  mirror_holds: "*bool",
   mirror_is_concluded: "*bool",
-  mirror_sentence: "*string",
   is_self_link: "*bool",
 };
 
@@ -1138,32 +1102,11 @@ export function calcMarriagesReverseIsStated(tc: MarriagesRow): boolean | null {
   return toBoolPtr(erbCmp(vInt(tc.reverse_stated_count), ">", vI(0)));
 }
 
-/** Computes the IsOnlyStatement calculated field.
- *  This is the only row for this pair.
- *  Formula: =NOT({{ReverseIsStated}}) */
-export function calcMarriagesIsOnlyStatement(tc: MarriagesRow): boolean | null {
-  return toBoolPtr(erbNot(erbBool3(vBool(tc.reverse_is_stated))));
-}
-
-/** Computes the MirrorHolds calculated field.
- *  Her isSpouseOf fact holds from the other end too: stated there, or the Symmetric rule mirrors this row.
- *  Formula: =IF(OR({{SymmetricIsOn}}, {{ReverseIsStated}}), TRUE()) */
-export function calcMarriagesMirrorHolds(tc: MarriagesRow): boolean | null {
-  return toBoolPtr(erbIf(erbBool3(erbOr(erbBool3(vBool(tc.symmetric_is_on)), erbBool3(vBool(tc.reverse_is_stated)))), () => vB(true), () => Null));
-}
-
 /** Computes the MirrorIsConcluded calculated field.
  *  The mirrored fact is a conclusion: the Symmetric rule is on and the other end did not state it.
  *  Formula: =IF(AND({{SymmetricIsOn}}, NOT({{ReverseIsStated}})), TRUE()) */
 export function calcMarriagesMirrorIsConcluded(tc: MarriagesRow): boolean | null {
   return toBoolPtr(erbIf(erbBool3(erbAnd(erbBool3(vBool(tc.symmetric_is_on)), erbBool3(erbNot(erbBool3(vBool(tc.reverse_is_stated)))))), () => vB(true), () => Null));
-}
-
-/** Computes the MirrorSentence calculated field.
- *  The mirrored fact in words.
- *  Formula: =CONCAT({{PartnerBLabel}}, " is spouse of ", {{PartnerALabel}}) */
-export function calcMarriagesMirrorSentence(tc: MarriagesRow): string | null {
-  return toStringPtr(erbConcat(erbText(vStr(tc.partner_b_label)), vS(" is spouse of "), erbText(vStr(tc.partner_a_label))));
 }
 
 /** Computes the IsSelfLink calculated field.
@@ -1180,11 +1123,8 @@ export function computeMarriages(tc: MarriagesRow): MarriagesRow {
   calcGuard(tc, marriagesFieldTypes, "pair_key", () => { tc.pair_key = calcMarriagesPairKey(tc); });
   calcGuard(tc, marriagesFieldTypes, "reverse_key", () => { tc.reverse_key = calcMarriagesReverseKey(tc); });
   calcGuard(tc, marriagesFieldTypes, "reverse_is_stated", () => { tc.reverse_is_stated = calcMarriagesReverseIsStated(tc); });
-  calcGuard(tc, marriagesFieldTypes, "mirror_sentence", () => { tc.mirror_sentence = calcMarriagesMirrorSentence(tc); });
   calcGuard(tc, marriagesFieldTypes, "is_self_link", () => { tc.is_self_link = calcMarriagesIsSelfLink(tc); });
   // Level 2
-  calcGuard(tc, marriagesFieldTypes, "is_only_statement", () => { tc.is_only_statement = calcMarriagesIsOnlyStatement(tc); });
-  calcGuard(tc, marriagesFieldTypes, "mirror_holds", () => { tc.mirror_holds = calcMarriagesMirrorHolds(tc); });
   calcGuard(tc, marriagesFieldTypes, "mirror_is_concluded", () => { tc.mirror_is_concluded = calcMarriagesMirrorIsConcluded(tc); });
   return tc;
 }
@@ -1225,14 +1165,8 @@ export interface FriendshipsRow {
   reverse_stated_count: number | null;
   /** The other one stated it too. */
   reverse_is_stated: boolean | null;
-  /** This is the only row for this pair. */
-  is_only_statement: boolean | null;
-  /** Her isFriendOf fact holds from the other end too: stated there, or the Symmetric rule mirrors this row. */
-  mirror_holds: boolean | null;
   /** The mirrored fact is a conclusion: the Symmetric rule is on and the other end did not state it. */
   mirror_is_concluded: boolean | null;
-  /** The mirrored fact in words. */
-  mirror_sentence: string | null;
   /** A contradiction: nobody is linked to themselves this way (the property is irreflexive). */
   is_self_link: boolean | null;
   _erb_errors?: Record<string, string>;
@@ -1251,10 +1185,7 @@ const friendshipsFieldTypes: Record<string, FieldType> = {
   reverse_key: "*string",
   reverse_stated_count: "*int",
   reverse_is_stated: "*bool",
-  is_only_statement: "*bool",
-  mirror_holds: "*bool",
   mirror_is_concluded: "*bool",
-  mirror_sentence: "*string",
   is_self_link: "*bool",
 };
 
@@ -1286,32 +1217,11 @@ export function calcFriendshipsReverseIsStated(tc: FriendshipsRow): boolean | nu
   return toBoolPtr(erbCmp(vInt(tc.reverse_stated_count), ">", vI(0)));
 }
 
-/** Computes the IsOnlyStatement calculated field.
- *  This is the only row for this pair.
- *  Formula: =NOT({{ReverseIsStated}}) */
-export function calcFriendshipsIsOnlyStatement(tc: FriendshipsRow): boolean | null {
-  return toBoolPtr(erbNot(erbBool3(vBool(tc.reverse_is_stated))));
-}
-
-/** Computes the MirrorHolds calculated field.
- *  Her isFriendOf fact holds from the other end too: stated there, or the Symmetric rule mirrors this row.
- *  Formula: =IF(OR({{SymmetricIsOn}}, {{ReverseIsStated}}), TRUE()) */
-export function calcFriendshipsMirrorHolds(tc: FriendshipsRow): boolean | null {
-  return toBoolPtr(erbIf(erbBool3(erbOr(erbBool3(vBool(tc.symmetric_is_on)), erbBool3(vBool(tc.reverse_is_stated)))), () => vB(true), () => Null));
-}
-
 /** Computes the MirrorIsConcluded calculated field.
  *  The mirrored fact is a conclusion: the Symmetric rule is on and the other end did not state it.
  *  Formula: =IF(AND({{SymmetricIsOn}}, NOT({{ReverseIsStated}})), TRUE()) */
 export function calcFriendshipsMirrorIsConcluded(tc: FriendshipsRow): boolean | null {
   return toBoolPtr(erbIf(erbBool3(erbAnd(erbBool3(vBool(tc.symmetric_is_on)), erbBool3(erbNot(erbBool3(vBool(tc.reverse_is_stated)))))), () => vB(true), () => Null));
-}
-
-/** Computes the MirrorSentence calculated field.
- *  The mirrored fact in words.
- *  Formula: =CONCAT({{FriendBLabel}}, " is friend of ", {{FriendALabel}}) */
-export function calcFriendshipsMirrorSentence(tc: FriendshipsRow): string | null {
-  return toStringPtr(erbConcat(erbText(vStr(tc.friend_b_label)), vS(" is friend of "), erbText(vStr(tc.friend_a_label))));
 }
 
 /** Computes the IsSelfLink calculated field.
@@ -1328,11 +1238,8 @@ export function computeFriendships(tc: FriendshipsRow): FriendshipsRow {
   calcGuard(tc, friendshipsFieldTypes, "pair_key", () => { tc.pair_key = calcFriendshipsPairKey(tc); });
   calcGuard(tc, friendshipsFieldTypes, "reverse_key", () => { tc.reverse_key = calcFriendshipsReverseKey(tc); });
   calcGuard(tc, friendshipsFieldTypes, "reverse_is_stated", () => { tc.reverse_is_stated = calcFriendshipsReverseIsStated(tc); });
-  calcGuard(tc, friendshipsFieldTypes, "mirror_sentence", () => { tc.mirror_sentence = calcFriendshipsMirrorSentence(tc); });
   calcGuard(tc, friendshipsFieldTypes, "is_self_link", () => { tc.is_self_link = calcFriendshipsIsSelfLink(tc); });
   // Level 2
-  calcGuard(tc, friendshipsFieldTypes, "is_only_statement", () => { tc.is_only_statement = calcFriendshipsIsOnlyStatement(tc); });
-  calcGuard(tc, friendshipsFieldTypes, "mirror_holds", () => { tc.mirror_holds = calcFriendshipsMirrorHolds(tc); });
   calcGuard(tc, friendshipsFieldTypes, "mirror_is_concluded", () => { tc.mirror_is_concluded = calcFriendshipsMirrorIsConcluded(tc); });
   return tc;
 }
@@ -1537,7 +1444,7 @@ export function loadGrandparenthoodsRows(file: string): GrandparenthoodsRow[] {
 
 // =============================================================================
 // ANCESTRIES TABLE
-// Her fact isAncestorOf, which this rebuild added: one candidate row for every ordered pair of individuals (a formula cannot add a row). The pair holds when somebody stated it (IsStated), when the Subproperty rule is on and the first is known to be the second's parent, or when the Transitive rule joins two ancestries that meet (AncestryPaths). The Transitive rule is applied in six rounds, each doubling the reach, and Reasoning.IsComplete says whether a seventh would add anything. A closure field would say the same in one line, but its edges would have to be the parenthoods that hold, which is computed, and a workbook cannot close over a computed column.
+// Her fact isAncestorOf, which this rebuild added: one candidate row for every ordered pair of individuals (a formula cannot add a row). The pair holds when somebody stated it (IsStated), when the Subproperty rule is on and the first is known to be the second's parent, or when the Transitive rule joins two ancestries that meet (AncestryPaths). The Transitive rule is applied in three rounds, each doubling the reach, and Reasoning.IsComplete says whether a fourth would add anything. A closure field would say the same in one line, but its edges would have to be the parenthoods that hold, which is computed, and a workbook cannot close over a computed column.
 // =============================================================================
 
 /** A row in the Ancestries table. */
@@ -1582,18 +1489,6 @@ export interface AncestriesRow {
   count_of_paths_in_round3: number | null;
   /** TRUE when the ancestry holds by the end of the third round: every line of up to 8 links. TRUE or not known, never FALSE. */
   holds_after_round3: boolean | null;
-  /** Paths that conclude this ancestry in the fourth round. */
-  count_of_paths_in_round4: number | null;
-  /** TRUE when the ancestry holds by the end of the fourth round: every line of up to 16 links. TRUE or not known, never FALSE. */
-  holds_after_round4: boolean | null;
-  /** Paths that conclude this ancestry in the fifth round. */
-  count_of_paths_in_round5: number | null;
-  /** TRUE when the ancestry holds by the end of the fifth round: every line of up to 32 links. TRUE or not known, never FALSE. */
-  holds_after_round5: boolean | null;
-  /** Paths that conclude this ancestry in the sixth round. */
-  count_of_paths_in_round6: number | null;
-  /** TRUE when the ancestry holds by the end of the sixth round: every line of up to 64 links. TRUE or not known, never FALSE. */
-  holds_after_round6: boolean | null;
   /** Her fact isAncestorOf: TRUE when stated, or concluded by the Subproperty or the Transitive rule. TRUE or not known, never FALSE. */
   holds: boolean | null;
   /** TRUE when the ancestry holds and nobody stated it. */
@@ -1604,7 +1499,7 @@ export interface AncestriesRow {
   is_concluded_through_others: boolean | null;
   /** Paths whose two halves hold while this ancestry does not: what a further round would conclude. */
   count_of_pending_paths: number | null;
-  /** True when the Transitive rule concludes this ancestry and six rounds did not reach it. */
+  /** True when the Transitive rule concludes this ancestry and three rounds did not reach it. */
   is_pending: boolean | null;
   _erb_errors?: Record<string, string>;
 }
@@ -1630,12 +1525,6 @@ const ancestriesFieldTypes: Record<string, FieldType> = {
   holds_after_round2: "*bool",
   count_of_paths_in_round3: "*int",
   holds_after_round3: "*bool",
-  count_of_paths_in_round4: "*int",
-  holds_after_round4: "*bool",
-  count_of_paths_in_round5: "*int",
-  holds_after_round5: "*bool",
-  count_of_paths_in_round6: "*int",
-  holds_after_round6: "*bool",
   holds: "*bool",
   is_concluded: "*bool",
   is_concluded_from_parenthood: "*bool",
@@ -1693,32 +1582,11 @@ export function calcAncestriesHoldsAfterRound3(tc: AncestriesRow): boolean | nul
   return toBoolPtr(erbIf(erbBool3(erbOr(erbBool3(vBool(tc.holds_after_round2)), erbBool3(erbCmp(vInt(tc.count_of_paths_in_round3), ">", vI(0))))), () => vB(true), () => Null));
 }
 
-/** Computes the HoldsAfterRound4 calculated field.
- *  TRUE when the ancestry holds by the end of the fourth round: every line of up to 16 links. TRUE or not known, never FALSE.
- *  Formula: =IF(OR({{HoldsAfterRound3}}, {{CountOfPathsInRound4}} > 0), TRUE()) */
-export function calcAncestriesHoldsAfterRound4(tc: AncestriesRow): boolean | null {
-  return toBoolPtr(erbIf(erbBool3(erbOr(erbBool3(vBool(tc.holds_after_round3)), erbBool3(erbCmp(vInt(tc.count_of_paths_in_round4), ">", vI(0))))), () => vB(true), () => Null));
-}
-
-/** Computes the HoldsAfterRound5 calculated field.
- *  TRUE when the ancestry holds by the end of the fifth round: every line of up to 32 links. TRUE or not known, never FALSE.
- *  Formula: =IF(OR({{HoldsAfterRound4}}, {{CountOfPathsInRound5}} > 0), TRUE()) */
-export function calcAncestriesHoldsAfterRound5(tc: AncestriesRow): boolean | null {
-  return toBoolPtr(erbIf(erbBool3(erbOr(erbBool3(vBool(tc.holds_after_round4)), erbBool3(erbCmp(vInt(tc.count_of_paths_in_round5), ">", vI(0))))), () => vB(true), () => Null));
-}
-
-/** Computes the HoldsAfterRound6 calculated field.
- *  TRUE when the ancestry holds by the end of the sixth round: every line of up to 64 links. TRUE or not known, never FALSE.
- *  Formula: =IF(OR({{HoldsAfterRound5}}, {{CountOfPathsInRound6}} > 0), TRUE()) */
-export function calcAncestriesHoldsAfterRound6(tc: AncestriesRow): boolean | null {
-  return toBoolPtr(erbIf(erbBool3(erbOr(erbBool3(vBool(tc.holds_after_round5)), erbBool3(erbCmp(vInt(tc.count_of_paths_in_round6), ">", vI(0))))), () => vB(true), () => Null));
-}
-
 /** Computes the Holds calculated field.
  *  Her fact isAncestorOf: TRUE when stated, or concluded by the Subproperty or the Transitive rule. TRUE or not known, never FALSE.
- *  Formula: =IF({{HoldsAfterRound6}}, TRUE()) */
+ *  Formula: =IF({{HoldsAfterRound3}}, TRUE()) */
 export function calcAncestriesHolds(tc: AncestriesRow): boolean | null {
-  return toBoolPtr(erbIf(erbBool3(vBool(tc.holds_after_round6)), () => vB(true), () => Null));
+  return toBoolPtr(erbIf(erbBool3(vBool(tc.holds_after_round3)), () => vB(true), () => Null));
 }
 
 /** Computes the IsConcluded calculated field.
@@ -1743,7 +1611,7 @@ export function calcAncestriesIsConcludedThroughOthers(tc: AncestriesRow): boole
 }
 
 /** Computes the IsPending calculated field.
- *  True when the Transitive rule concludes this ancestry and six rounds did not reach it.
+ *  True when the Transitive rule concludes this ancestry and three rounds did not reach it.
  *  Formula: ={{CountOfPendingPaths}} > 0 */
 export function calcAncestriesIsPending(tc: AncestriesRow): boolean | null {
   return toBoolPtr(erbCmp(vInt(tc.count_of_pending_paths), ">", vI(0)));
@@ -1765,16 +1633,10 @@ export function computeAncestries(tc: AncestriesRow): AncestriesRow {
   // Level 5
   calcGuard(tc, ancestriesFieldTypes, "holds_after_round3", () => { tc.holds_after_round3 = calcAncestriesHoldsAfterRound3(tc); });
   // Level 6
-  calcGuard(tc, ancestriesFieldTypes, "holds_after_round4", () => { tc.holds_after_round4 = calcAncestriesHoldsAfterRound4(tc); });
-  // Level 7
-  calcGuard(tc, ancestriesFieldTypes, "holds_after_round5", () => { tc.holds_after_round5 = calcAncestriesHoldsAfterRound5(tc); });
-  // Level 8
-  calcGuard(tc, ancestriesFieldTypes, "holds_after_round6", () => { tc.holds_after_round6 = calcAncestriesHoldsAfterRound6(tc); });
-  // Level 9
   calcGuard(tc, ancestriesFieldTypes, "holds", () => { tc.holds = calcAncestriesHolds(tc); });
-  // Level 10
+  // Level 7
   calcGuard(tc, ancestriesFieldTypes, "is_concluded", () => { tc.is_concluded = calcAncestriesIsConcluded(tc); });
-  // Level 11
+  // Level 8
   calcGuard(tc, ancestriesFieldTypes, "is_concluded_from_parenthood", () => { tc.is_concluded_from_parenthood = calcAncestriesIsConcludedFromParenthood(tc); });
   calcGuard(tc, ancestriesFieldTypes, "is_concluded_through_others", () => { tc.is_concluded_through_others = calcAncestriesIsConcludedThroughOthers(tc); });
   return tc;
@@ -1787,7 +1649,7 @@ export function loadAncestriesRows(file: string): AncestriesRow[] {
 
 // =============================================================================
 // ANCESTRYPATHS TABLE
-// Her Transitive rule (an ancestor of an ancestor is an ancestor), as rows: two ancestries that meet in the middle are a candidate for the ancestry they make up. Each round reads what held after the round before, so the reach doubles: two links, four, eight, up to 64 after the sixth. A path whose halves hold while its whole does not is pending, and Reasoning counts those.
+// Her Transitive rule (an ancestor of an ancestor is an ancestor), as rows: two ancestries that meet in the middle are a candidate for the ancestry they make up. Each round reads what held after the round before, so the reach doubles: two links after the first, four after the second, up to 8 after the third. A path whose halves hold while its whole does not is pending, and Reasoning counts those.
 // =============================================================================
 
 /** A row in the AncestryPaths table. */
@@ -1826,18 +1688,6 @@ export interface AncestryPathsRow {
   upper_holds_after_round2: boolean | null;
   /** Whether the lower ancestry holds after the second round. */
   lower_holds_after_round2: boolean | null;
-  /** Whether the upper ancestry holds after the third round. */
-  upper_holds_after_round3: boolean | null;
-  /** Whether the lower ancestry holds after the third round. */
-  lower_holds_after_round3: boolean | null;
-  /** Whether the upper ancestry holds after the fourth round. */
-  upper_holds_after_round4: boolean | null;
-  /** Whether the lower ancestry holds after the fourth round. */
-  lower_holds_after_round4: boolean | null;
-  /** Whether the upper ancestry holds after the fifth round. */
-  upper_holds_after_round5: boolean | null;
-  /** Whether the lower ancestry holds after the fifth round. */
-  lower_holds_after_round5: boolean | null;
   /** Whether the upper ancestry holds. */
   upper_holds: boolean | null;
   /** Whether the lower ancestry holds. */
@@ -1850,13 +1700,7 @@ export interface AncestryPathsRow {
   fires_in_round2_unit: number | null;
   /** 1 when the Transitive rule is on and both halves hold going into the third round. */
   fires_in_round3_unit: number | null;
-  /** 1 when the Transitive rule is on and both halves hold going into the fourth round. */
-  fires_in_round4_unit: number | null;
-  /** 1 when the Transitive rule is on and both halves hold going into the fifth round. */
-  fires_in_round5_unit: number | null;
-  /** 1 when the Transitive rule is on and both halves hold going into the sixth round. */
-  fires_in_round6_unit: number | null;
-  /** 1 when the Transitive rule is on and both halves hold, and the whole does not: six rounds were not enough to reach it. */
+  /** 1 when the Transitive rule is on and both halves hold, and the whole does not: three rounds were not enough to reach it. */
   pending_unit: number | null;
   _erb_errors?: Record<string, string>;
 }
@@ -1879,21 +1723,12 @@ const ancestryPathsFieldTypes: Record<string, FieldType> = {
   lower_holds_after_round1: "*bool",
   upper_holds_after_round2: "*bool",
   lower_holds_after_round2: "*bool",
-  upper_holds_after_round3: "*bool",
-  lower_holds_after_round3: "*bool",
-  upper_holds_after_round4: "*bool",
-  lower_holds_after_round4: "*bool",
-  upper_holds_after_round5: "*bool",
-  lower_holds_after_round5: "*bool",
   upper_holds: "*bool",
   lower_holds: "*bool",
   whole_holds: "*bool",
   fires_in_round1_unit: "*int",
   fires_in_round2_unit: "*int",
   fires_in_round3_unit: "*int",
-  fires_in_round4_unit: "*int",
-  fires_in_round5_unit: "*int",
-  fires_in_round6_unit: "*int",
   pending_unit: "*int",
 };
 
@@ -1925,29 +1760,8 @@ export function calcAncestryPathsFiresInRound3Unit(tc: AncestryPathsRow): number
   return toIntPtr(erbInteger(erbIf(erbBool3(erbAnd(erbBool3(vBool(tc.transitive_is_on)), erbBool3(vBool(tc.upper_holds_after_round2)), erbBool3(vBool(tc.lower_holds_after_round2)))), () => vI(1), () => vI(0))));
 }
 
-/** Computes the FiresInRound4Unit calculated field.
- *  1 when the Transitive rule is on and both halves hold going into the fourth round.
- *  Formula: =IF(AND({{TransitiveIsOn}}, {{UpperHoldsAfterRound3}}, {{LowerHoldsAfterRound3}}), 1, 0) */
-export function calcAncestryPathsFiresInRound4Unit(tc: AncestryPathsRow): number | null {
-  return toIntPtr(erbInteger(erbIf(erbBool3(erbAnd(erbBool3(vBool(tc.transitive_is_on)), erbBool3(vBool(tc.upper_holds_after_round3)), erbBool3(vBool(tc.lower_holds_after_round3)))), () => vI(1), () => vI(0))));
-}
-
-/** Computes the FiresInRound5Unit calculated field.
- *  1 when the Transitive rule is on and both halves hold going into the fifth round.
- *  Formula: =IF(AND({{TransitiveIsOn}}, {{UpperHoldsAfterRound4}}, {{LowerHoldsAfterRound4}}), 1, 0) */
-export function calcAncestryPathsFiresInRound5Unit(tc: AncestryPathsRow): number | null {
-  return toIntPtr(erbInteger(erbIf(erbBool3(erbAnd(erbBool3(vBool(tc.transitive_is_on)), erbBool3(vBool(tc.upper_holds_after_round4)), erbBool3(vBool(tc.lower_holds_after_round4)))), () => vI(1), () => vI(0))));
-}
-
-/** Computes the FiresInRound6Unit calculated field.
- *  1 when the Transitive rule is on and both halves hold going into the sixth round.
- *  Formula: =IF(AND({{TransitiveIsOn}}, {{UpperHoldsAfterRound5}}, {{LowerHoldsAfterRound5}}), 1, 0) */
-export function calcAncestryPathsFiresInRound6Unit(tc: AncestryPathsRow): number | null {
-  return toIntPtr(erbInteger(erbIf(erbBool3(erbAnd(erbBool3(vBool(tc.transitive_is_on)), erbBool3(vBool(tc.upper_holds_after_round5)), erbBool3(vBool(tc.lower_holds_after_round5)))), () => vI(1), () => vI(0))));
-}
-
 /** Computes the PendingUnit calculated field.
- *  1 when the Transitive rule is on and both halves hold, and the whole does not: six rounds were not enough to reach it.
+ *  1 when the Transitive rule is on and both halves hold, and the whole does not: three rounds were not enough to reach it.
  *  Formula: =IF(AND({{TransitiveIsOn}}, {{UpperHolds}}, {{LowerHolds}}, NOT({{WholeHolds}})), 1, 0) */
 export function calcAncestryPathsPendingUnit(tc: AncestryPathsRow): number | null {
   return toIntPtr(erbInteger(erbIf(erbBool3(erbAnd(erbBool3(vBool(tc.transitive_is_on)), erbBool3(vBool(tc.upper_holds)), erbBool3(vBool(tc.lower_holds)), erbBool3(erbNot(erbBool3(vBool(tc.whole_holds)))))), () => vI(1), () => vI(0))));
@@ -1960,9 +1774,6 @@ export function computeAncestryPaths(tc: AncestryPathsRow): AncestryPathsRow {
   calcGuard(tc, ancestryPathsFieldTypes, "fires_in_round1_unit", () => { tc.fires_in_round1_unit = calcAncestryPathsFiresInRound1Unit(tc); });
   calcGuard(tc, ancestryPathsFieldTypes, "fires_in_round2_unit", () => { tc.fires_in_round2_unit = calcAncestryPathsFiresInRound2Unit(tc); });
   calcGuard(tc, ancestryPathsFieldTypes, "fires_in_round3_unit", () => { tc.fires_in_round3_unit = calcAncestryPathsFiresInRound3Unit(tc); });
-  calcGuard(tc, ancestryPathsFieldTypes, "fires_in_round4_unit", () => { tc.fires_in_round4_unit = calcAncestryPathsFiresInRound4Unit(tc); });
-  calcGuard(tc, ancestryPathsFieldTypes, "fires_in_round5_unit", () => { tc.fires_in_round5_unit = calcAncestryPathsFiresInRound5Unit(tc); });
-  calcGuard(tc, ancestryPathsFieldTypes, "fires_in_round6_unit", () => { tc.fires_in_round6_unit = calcAncestryPathsFiresInRound6Unit(tc); });
   calcGuard(tc, ancestryPathsFieldTypes, "pending_unit", () => { tc.pending_unit = calcAncestryPathsPendingUnit(tc); });
   return tc;
 }
@@ -1999,8 +1810,6 @@ export interface GradeLevelRecordsRow {
   individual_latest_seq: number | null;
   /** This is the record in effect: the latest one stated, and switched on. */
   is_current: boolean | null;
-  /** The key is individual|property|sequence, which the current-record lookup relies on. */
-  key_is_canonical: boolean | null;
   _erb_errors?: Record<string, string>;
 }
 
@@ -2015,7 +1824,6 @@ const gradeLevelRecordsFieldTypes: Record<string, FieldType> = {
   is_on: "bool",
   individual_latest_seq: "*int",
   is_current: "*bool",
-  key_is_canonical: "*bool",
 };
 
 /** Computes the Name calculated field.
@@ -2032,19 +1840,11 @@ export function calcGradeLevelRecordsIsCurrent(tc: GradeLevelRecordsRow): boolea
   return toBoolPtr(erbAnd(erbIsTrue(vBoolPlain(tc.is_on)), erbBool3(erbEq(erbNullif(vIntPlain(tc.stated_seq)), vInt(tc.individual_latest_seq)))));
 }
 
-/** Computes the KeyIsCanonical calculated field.
- *  The key is individual|property|sequence, which the current-record lookup relies on.
- *  Formula: ={{GradeLevelRecordId}} = CONCAT({{Individual}}, "|hasGradeLevel|", {{StatedSeq}}) */
-export function calcGradeLevelRecordsKeyIsCanonical(tc: GradeLevelRecordsRow): boolean | null {
-  return toBoolPtr(erbEq(erbNullif(vStrPlain(tc.grade_level_record_id)), erbConcat(erbText(vStrPlain(tc.individual)), vS("|hasGradeLevel|"), erbText(vIntPlain(tc.stated_seq)))));
-}
-
 /** Computes every calculated field of the row in dependency order. */
 export function computeGradeLevelRecords(tc: GradeLevelRecordsRow): GradeLevelRecordsRow {
   // Level 1
   calcGuard(tc, gradeLevelRecordsFieldTypes, "name", () => { tc.name = calcGradeLevelRecordsName(tc); });
   calcGuard(tc, gradeLevelRecordsFieldTypes, "is_current", () => { tc.is_current = calcGradeLevelRecordsIsCurrent(tc); });
-  calcGuard(tc, gradeLevelRecordsFieldTypes, "key_is_canonical", () => { tc.key_is_canonical = calcGradeLevelRecordsKeyIsCanonical(tc); });
   return tc;
 }
 
@@ -2080,8 +1880,6 @@ export interface RoleRecordsRow {
   individual_latest_seq: number | null;
   /** This is the record in effect: the latest one stated, and switched on. */
   is_current: boolean | null;
-  /** The key is individual|property|sequence, which the current-record lookup relies on. */
-  key_is_canonical: boolean | null;
   _erb_errors?: Record<string, string>;
 }
 
@@ -2096,7 +1894,6 @@ const roleRecordsFieldTypes: Record<string, FieldType> = {
   is_on: "bool",
   individual_latest_seq: "*int",
   is_current: "*bool",
-  key_is_canonical: "*bool",
 };
 
 /** Computes the Name calculated field.
@@ -2113,19 +1910,11 @@ export function calcRoleRecordsIsCurrent(tc: RoleRecordsRow): boolean | null {
   return toBoolPtr(erbAnd(erbIsTrue(vBoolPlain(tc.is_on)), erbBool3(erbEq(erbNullif(vIntPlain(tc.stated_seq)), vInt(tc.individual_latest_seq)))));
 }
 
-/** Computes the KeyIsCanonical calculated field.
- *  The key is individual|property|sequence, which the current-record lookup relies on.
- *  Formula: ={{RoleRecordId}} = CONCAT({{Individual}}, "|hasRole|", {{StatedSeq}}) */
-export function calcRoleRecordsKeyIsCanonical(tc: RoleRecordsRow): boolean | null {
-  return toBoolPtr(erbEq(erbNullif(vStrPlain(tc.role_record_id)), erbConcat(erbText(vStrPlain(tc.individual)), vS("|hasRole|"), erbText(vIntPlain(tc.stated_seq)))));
-}
-
 /** Computes every calculated field of the row in dependency order. */
 export function computeRoleRecords(tc: RoleRecordsRow): RoleRecordsRow {
   // Level 1
   calcGuard(tc, roleRecordsFieldTypes, "name", () => { tc.name = calcRoleRecordsName(tc); });
   calcGuard(tc, roleRecordsFieldTypes, "is_current", () => { tc.is_current = calcRoleRecordsIsCurrent(tc); });
-  calcGuard(tc, roleRecordsFieldTypes, "key_is_canonical", () => { tc.key_is_canonical = calcRoleRecordsKeyIsCanonical(tc); });
   return tc;
 }
 
@@ -2155,6 +1944,22 @@ export interface OtherFactsRow {
   object_text: string;
   /** When it was stated. */
   stated_seq: number;
+  /** The Symmetric rule's switch. */
+  symmetric_is_on: boolean | null;
+  /** Whether the fact's property is symmetric. */
+  property_is_symmetric: boolean | null;
+  /** Whether the fact's property takes individuals as its values (a link) and not a text or a number. */
+  property_is_individual: boolean | null;
+  /** The fact as one text: its property, its subject and its object. */
+  pair_key: string | null;
+  /** The same fact read from the other end. */
+  reverse_key: string | null;
+  /** Facts stating the same link from the other end. */
+  reverse_stated_count: number | null;
+  /** The other end states it too. */
+  reverse_is_stated: boolean | null;
+  /** The mirrored fact is a conclusion: the property is a symmetric link, the Symmetric rule is on and the other end did not state it. */
+  mirror_is_concluded: boolean | null;
   _erb_errors?: Record<string, string>;
 }
 
@@ -2166,6 +1971,14 @@ const otherFactsFieldTypes: Record<string, FieldType> = {
   property: "string",
   object_text: "string",
   stated_seq: "int",
+  symmetric_is_on: "*bool",
+  property_is_symmetric: "*bool",
+  property_is_individual: "*bool",
+  pair_key: "*string",
+  reverse_key: "*string",
+  reverse_stated_count: "*int",
+  reverse_is_stated: "*bool",
+  mirror_is_concluded: "*bool",
 };
 
 /** Computes the Name calculated field.
@@ -2175,10 +1988,43 @@ export function calcOtherFactsName(tc: OtherFactsRow): string | null {
   return toStringPtr(erbConcat(erbText(vStrPlain(tc.subject)), vS(" "), erbText(vStrPlain(tc.property)), vS(" "), erbText(vStrPlain(tc.object_text))));
 }
 
+/** Computes the PairKey calculated field.
+ *  The fact as one text: its property, its subject and its object.
+ *  Formula: =CONCAT({{Property}}, "|", {{Subject}}, "|", {{ObjectText}}) */
+export function calcOtherFactsPairKey(tc: OtherFactsRow): string | null {
+  return toStringPtr(erbConcat(erbText(vStrPlain(tc.property)), vS("|"), erbText(vStrPlain(tc.subject)), vS("|"), erbText(vStrPlain(tc.object_text))));
+}
+
+/** Computes the ReverseKey calculated field.
+ *  The same fact read from the other end.
+ *  Formula: =CONCAT({{Property}}, "|", {{ObjectText}}, "|", {{Subject}}) */
+export function calcOtherFactsReverseKey(tc: OtherFactsRow): string | null {
+  return toStringPtr(erbConcat(erbText(vStrPlain(tc.property)), vS("|"), erbText(vStrPlain(tc.object_text)), vS("|"), erbText(vStrPlain(tc.subject))));
+}
+
+/** Computes the ReverseIsStated calculated field.
+ *  The other end states it too.
+ *  Formula: ={{ReverseStatedCount}} > 0 */
+export function calcOtherFactsReverseIsStated(tc: OtherFactsRow): boolean | null {
+  return toBoolPtr(erbCmp(vInt(tc.reverse_stated_count), ">", vI(0)));
+}
+
+/** Computes the MirrorIsConcluded calculated field.
+ *  The mirrored fact is a conclusion: the property is a symmetric link, the Symmetric rule is on and the other end did not state it.
+ *  Formula: =IF(AND({{SymmetricIsOn}}, {{PropertyIsSymmetric}}, {{PropertyIsIndividual}}, NOT({{ReverseIsStated}})), TRUE()) */
+export function calcOtherFactsMirrorIsConcluded(tc: OtherFactsRow): boolean | null {
+  return toBoolPtr(erbIf(erbBool3(erbAnd(erbBool3(vBool(tc.symmetric_is_on)), erbBool3(vBool(tc.property_is_symmetric)), erbBool3(vBool(tc.property_is_individual)), erbBool3(erbNot(erbBool3(vBool(tc.reverse_is_stated)))))), () => vB(true), () => Null));
+}
+
 /** Computes every calculated field of the row in dependency order. */
 export function computeOtherFacts(tc: OtherFactsRow): OtherFactsRow {
   // Level 1
   calcGuard(tc, otherFactsFieldTypes, "name", () => { tc.name = calcOtherFactsName(tc); });
+  calcGuard(tc, otherFactsFieldTypes, "pair_key", () => { tc.pair_key = calcOtherFactsPairKey(tc); });
+  calcGuard(tc, otherFactsFieldTypes, "reverse_key", () => { tc.reverse_key = calcOtherFactsReverseKey(tc); });
+  calcGuard(tc, otherFactsFieldTypes, "reverse_is_stated", () => { tc.reverse_is_stated = calcOtherFactsReverseIsStated(tc); });
+  // Level 2
+  calcGuard(tc, otherFactsFieldTypes, "mirror_is_concluded", () => { tc.mirror_is_concluded = calcOtherFactsMirrorIsConcluded(tc); });
   return tc;
 }
 
@@ -2212,6 +2058,8 @@ export interface OtherPropertiesRow {
   range_class: string | null;
   /** Her ontology keeps one current value of the property per individual. */
   has_one_current_value: boolean;
+  /** Whether the property is symmetric in her ontology: with the Symmetric rule on, a fact stated one way is concluded the other (OtherFacts MirrorIsConcluded). */
+  is_symmetric: boolean | null;
   /** Position among her properties. */
   sort_order: number;
   /** Its values are individuals of the town (an object property), not values such as a colour. */
@@ -2231,6 +2079,7 @@ const otherPropertiesFieldTypes: Record<string, FieldType> = {
   domain_class: "*string",
   range_class: "*string",
   has_one_current_value: "bool",
+  is_symmetric: "*bool",
   sort_order: "int",
   value_is_individual: "*bool",
   count_of_stated_facts: "*int",
@@ -2521,12 +2370,14 @@ export interface ERBFieldsRow {
   has_value: string | null;
   /** rulebook-to-ontology column SomeValuesFrom. */
   some_values_from: string | null;
-  /** rulebook-to-ontology column MoreThanFrom: more than the number in this stored field of a one-row settings table (written in OWL as at least that number + 1). */
-  more_than_from: string | null;
+  /** rulebook-to-ontology column MinCountFrom: at least the number in this stored field of a one-row settings table (written in OWL as at least that number). */
+  min_count_from: string | null;
   /** rulebook-to-ontology column OnClass. */
   on_class: string | null;
   /** rulebook-to-ontology column DisjointClasses: classes this field's class shares no member with. */
   disjoint_classes: string | null;
+  /** Whether the field is conceptual: part of the town as an ontology, and so in the OWL and every export. A field with no row here, or whose row does not say TRUE, is administrative (a label for the page, a count for a card, the scaffolding of a rule) and is left out. */
+  include: boolean | null;
   _erb_errors?: Record<string, string>;
 }
 
@@ -2544,9 +2395,10 @@ const eRBFieldsFieldTypes: Record<string, FieldType> = {
   on_inverse: "*bool",
   has_value: "*string",
   some_values_from: "*string",
-  more_than_from: "*string",
+  min_count_from: "*string",
   on_class: "*string",
   disjoint_classes: "*string",
+  include: "*bool",
 };
 
 /** Computes every calculated field of the row in dependency order. */
@@ -2698,7 +2550,7 @@ export function loadWorldCasesRows(file: string): WorldCasesRow[] {
 }
 
 /** Bounds the runner's passes over the dataset. */
-export const calculatedFieldCount = 103;
+export const calculatedFieldCount = 93;
 
 /** Every table, in rulebook order. */
 export const erbTables: TableSpec[] = [
@@ -2711,20 +2563,19 @@ export const erbTables: TableSpec[] = [
     lookups: [],
     aggregations: [] },
   { name: "Reasoning", file: "reasoning", rulebookRows: 1, fields: reasoningFieldTypes,
-    columns: { reasoning_id: "ReasoningId", name: "Name", label: "Label", big_school_more_than: "BigSchoolMoreThan", inverse_is_on: "InverseIsOn", symmetric_is_on: "SymmetricIsOn", chain_is_on: "ChainIsOn", domain_range_is_on: "DomainRangeIsOn", disjoint_is_on: "DisjointIsOn", subproperty_is_on: "SubpropertyIsOn", transitive_is_on: "TransitiveIsOn", subclass_is_on: "SubclassIsOn", count_of_individuals: "CountOfIndividuals", count_of_people: "CountOfPeople", count_of_schools: "CountOfSchools", count_of_stated_parent_of: "CountOfStatedParentOf", count_of_stated_child_of: "CountOfStatedChildOf", count_of_stated_marriages: "CountOfStatedMarriages", count_of_stated_friendships: "CountOfStatedFriendships", count_of_stated_enrollments: "CountOfStatedEnrollments", count_of_stated_individual_facts: "CountOfStatedIndividualFacts", count_of_current_grade_levels: "CountOfCurrentGradeLevels", count_of_current_roles: "CountOfCurrentRoles", count_of_other_facts: "CountOfOtherFacts", count_of_stated_ancestries: "CountOfStatedAncestries", count_of_stated_facts: "CountOfStatedFacts", count_of_child_of_conclusions: "CountOfChildOfConclusions", count_of_parent_of_conclusions: "CountOfParentOfConclusions", count_of_mirrored_marriages: "CountOfMirroredMarriages", count_of_mirrored_friendships: "CountOfMirroredFriendships", count_of_grandparent_conclusions: "CountOfGrandparentConclusions", count_of_person_conclusions: "CountOfPersonConclusions", count_of_student_conclusions: "CountOfStudentConclusions", count_of_school_conclusions: "CountOfSchoolConclusions", count_of_ancestors_from_parenthoods: "CountOfAncestorsFromParenthoods", count_of_ancestors_through_others: "CountOfAncestorsThroughOthers", count_of_conclusions: "CountOfConclusions", count_of_contradictions: "CountOfContradictions", count_of_person_schools: "CountOfPersonSchools", count_of_axiom_violations: "CountOfAxiomViolations", count_of_self_friendships: "CountOfSelfFriendships", count_of_self_marriages: "CountOfSelfMarriages", count_of_reversed_parenthoods: "CountOfReversedParenthoods", count_of_self_parenthoods: "CountOfSelfParenthoods", count_of_big_schools: "CountOfBigSchools", is_consistent: "IsConsistent", count_of_pending_ancestries: "CountOfPendingAncestries", is_complete: "IsComplete", summary: "Summary" },
-    stored: ["reasoning_id", "label", "big_school_more_than", "inverse_is_on", "symmetric_is_on", "chain_is_on", "domain_range_is_on", "disjoint_is_on", "subproperty_is_on", "transitive_is_on", "subclass_is_on"],
+    columns: { reasoning_id: "ReasoningId", name: "Name", label: "Label", big_school_at_least: "BigSchoolAtLeast", inverse_is_on: "InverseIsOn", symmetric_is_on: "SymmetricIsOn", chain_is_on: "ChainIsOn", domain_range_is_on: "DomainRangeIsOn", disjoint_is_on: "DisjointIsOn", subproperty_is_on: "SubpropertyIsOn", transitive_is_on: "TransitiveIsOn", subclass_is_on: "SubclassIsOn", count_of_people: "CountOfPeople", count_of_schools: "CountOfSchools", count_of_stated_parent_of: "CountOfStatedParentOf", count_of_stated_child_of: "CountOfStatedChildOf", count_of_stated_marriages: "CountOfStatedMarriages", count_of_stated_friendships: "CountOfStatedFriendships", count_of_stated_enrollments: "CountOfStatedEnrollments", count_of_stated_individual_facts: "CountOfStatedIndividualFacts", count_of_current_grade_levels: "CountOfCurrentGradeLevels", count_of_current_roles: "CountOfCurrentRoles", count_of_other_facts: "CountOfOtherFacts", count_of_stated_ancestries: "CountOfStatedAncestries", count_of_stated_facts: "CountOfStatedFacts", count_of_child_of_conclusions: "CountOfChildOfConclusions", count_of_parent_of_conclusions: "CountOfParentOfConclusions", count_of_mirrored_marriages: "CountOfMirroredMarriages", count_of_mirrored_friendships: "CountOfMirroredFriendships", count_of_mirrored_other_facts: "CountOfMirroredOtherFacts", count_of_grandparent_conclusions: "CountOfGrandparentConclusions", count_of_person_conclusions: "CountOfPersonConclusions", count_of_student_conclusions: "CountOfStudentConclusions", count_of_school_conclusions: "CountOfSchoolConclusions", count_of_ancestors_from_parenthoods: "CountOfAncestorsFromParenthoods", count_of_ancestors_through_others: "CountOfAncestorsThroughOthers", count_of_conclusions: "CountOfConclusions", count_of_contradictions: "CountOfContradictions", count_of_person_schools: "CountOfPersonSchools", count_of_axiom_violations: "CountOfAxiomViolations", count_of_self_friendships: "CountOfSelfFriendships", count_of_self_marriages: "CountOfSelfMarriages", count_of_reversed_parenthoods: "CountOfReversedParenthoods", count_of_self_parenthoods: "CountOfSelfParenthoods", count_of_big_schools: "CountOfBigSchools", is_consistent: "IsConsistent", count_of_pending_ancestries: "CountOfPendingAncestries", is_complete: "IsComplete", summary: "Summary" },
+    stored: ["reasoning_id", "label", "big_school_at_least", "inverse_is_on", "symmetric_is_on", "chain_is_on", "domain_range_is_on", "disjoint_is_on", "subproperty_is_on", "transitive_is_on", "subclass_is_on"],
     compute: (row: any) => computeReasoning(row as ReasoningRow),
     calcs: [
       { field: "name", deps: ["label"], run: (tc: any) => calcGuard(tc, reasoningFieldTypes, "name", () => { tc.name = calcReasoningName(tc as ReasoningRow); }) },
       { field: "count_of_stated_facts", deps: ["count_of_stated_parent_of", "count_of_stated_child_of", "count_of_stated_marriages", "count_of_stated_friendships", "count_of_stated_enrollments", "count_of_stated_ancestries", "count_of_stated_individual_facts", "count_of_current_grade_levels", "count_of_current_roles", "count_of_other_facts"], run: (tc: any) => calcGuard(tc, reasoningFieldTypes, "count_of_stated_facts", () => { tc.count_of_stated_facts = calcReasoningCountOfStatedFacts(tc as ReasoningRow); }) },
-      { field: "count_of_conclusions", deps: ["count_of_child_of_conclusions", "count_of_parent_of_conclusions", "count_of_mirrored_marriages", "count_of_mirrored_friendships", "count_of_grandparent_conclusions", "count_of_ancestors_from_parenthoods", "count_of_ancestors_through_others", "count_of_person_conclusions", "count_of_student_conclusions", "count_of_school_conclusions"], run: (tc: any) => calcGuard(tc, reasoningFieldTypes, "count_of_conclusions", () => { tc.count_of_conclusions = calcReasoningCountOfConclusions(tc as ReasoningRow); }) },
+      { field: "count_of_conclusions", deps: ["count_of_child_of_conclusions", "count_of_parent_of_conclusions", "count_of_mirrored_marriages", "count_of_mirrored_friendships", "count_of_grandparent_conclusions", "count_of_ancestors_from_parenthoods", "count_of_ancestors_through_others", "count_of_person_conclusions", "count_of_student_conclusions", "count_of_school_conclusions", "count_of_mirrored_other_facts"], run: (tc: any) => calcGuard(tc, reasoningFieldTypes, "count_of_conclusions", () => { tc.count_of_conclusions = calcReasoningCountOfConclusions(tc as ReasoningRow); }) },
       { field: "count_of_axiom_violations", deps: ["count_of_self_parenthoods", "count_of_reversed_parenthoods", "count_of_self_marriages", "count_of_self_friendships", "count_of_person_schools"], run: (tc: any) => calcGuard(tc, reasoningFieldTypes, "count_of_axiom_violations", () => { tc.count_of_axiom_violations = calcReasoningCountOfAxiomViolations(tc as ReasoningRow); }) },
       { field: "is_complete", deps: ["count_of_pending_ancestries"], run: (tc: any) => calcGuard(tc, reasoningFieldTypes, "is_complete", () => { tc.is_complete = calcReasoningIsComplete(tc as ReasoningRow); }) },
       { field: "is_consistent", deps: ["count_of_contradictions", "count_of_axiom_violations"], run: (tc: any) => calcGuard(tc, reasoningFieldTypes, "is_consistent", () => { tc.is_consistent = calcReasoningIsConsistent(tc as ReasoningRow); }) },
       { field: "summary", deps: ["count_of_stated_facts", "count_of_conclusions", "count_of_contradictions"], run: (tc: any) => calcGuard(tc, reasoningFieldTypes, "summary", () => { tc.summary = calcReasoningSummary(tc as ReasoningRow); }) },],
     lookups: [],
     aggregations: [
-      { field: "count_of_individuals", op: "COUNTIFS", table: "individuals", criteria: [{ range: "reasoning", kind: "field", field: "reasoning_id" }] },
       { field: "count_of_people", op: "COUNTIFS", table: "individuals", criteria: [{ range: "reasoning", kind: "field", field: "reasoning_id" }, { range: "is_person", kind: "literal", literal: vB(true) }] },
       { field: "count_of_schools", op: "COUNTIFS", table: "individuals", criteria: [{ range: "reasoning", kind: "field", field: "reasoning_id" }, { range: "is_school", kind: "literal", literal: vB(true) }] },
       { field: "count_of_stated_parent_of", op: "COUNTIFS", table: "parenthoods", criteria: [{ range: "reasoning", kind: "field", field: "reasoning_id" }, { range: "is_stated_as_parent_of", kind: "literal", literal: vB(true) }] },
@@ -2741,6 +2592,7 @@ export const erbTables: TableSpec[] = [
       { field: "count_of_parent_of_conclusions", op: "COUNTIFS", table: "parenthoods", criteria: [{ range: "reasoning", kind: "field", field: "reasoning_id" }, { range: "parent_of_is_concluded", kind: "literal", literal: vB(true) }] },
       { field: "count_of_mirrored_marriages", op: "COUNTIFS", table: "marriages", criteria: [{ range: "reasoning", kind: "field", field: "reasoning_id" }, { range: "mirror_is_concluded", kind: "literal", literal: vB(true) }] },
       { field: "count_of_mirrored_friendships", op: "COUNTIFS", table: "friendships", criteria: [{ range: "reasoning", kind: "field", field: "reasoning_id" }, { range: "mirror_is_concluded", kind: "literal", literal: vB(true) }] },
+      { field: "count_of_mirrored_other_facts", op: "COUNTIFS", table: "other_facts", criteria: [{ range: "reasoning", kind: "field", field: "reasoning_id" }, { range: "mirror_is_concluded", kind: "literal", literal: vB(true) }] },
       { field: "count_of_grandparent_conclusions", op: "COUNTIFS", table: "grandparenthoods", criteria: [{ range: "reasoning", kind: "field", field: "reasoning_id" }, { range: "is_concluded", kind: "literal", literal: vB(true) }] },
       { field: "count_of_person_conclusions", op: "COUNTIFS", table: "individuals", criteria: [{ range: "reasoning", kind: "field", field: "reasoning_id" }, { range: "is_person_concluded", kind: "literal", literal: vB(true) }] },
       { field: "count_of_student_conclusions", op: "COUNTIFS", table: "individuals", criteria: [{ range: "reasoning", kind: "field", field: "reasoning_id" }, { range: "is_student_concluded", kind: "literal", literal: vB(true) }] },
@@ -2756,15 +2608,15 @@ export const erbTables: TableSpec[] = [
       { field: "count_of_big_schools", op: "COUNTIFS", table: "individuals", criteria: [{ range: "reasoning", kind: "field", field: "reasoning_id" }, { range: "is_big_school", kind: "literal", literal: vB(true) }] },
       { field: "count_of_pending_ancestries", op: "COUNTIFS", table: "ancestries", criteria: [{ range: "reasoning", kind: "field", field: "reasoning_id" }, { range: "is_pending", kind: "literal", literal: vB(true) }] },] },
   { name: "Portraits", file: "portraits", rulebookRows: 13, fields: portraitsFieldTypes,
-    columns: { portrait_id: "PortraitId", name: "Name", display_name: "DisplayName", page: "Page", image: "Image", crop: "Crop", width: "Width", height: "Height", sort_order: "SortOrder" },
-    stored: ["portrait_id", "display_name", "page", "image", "crop", "width", "height", "sort_order"],
+    columns: { portrait_id: "PortraitId", name: "Name", display_name: "DisplayName", page: "Page", image: "Image", sort_order: "SortOrder" },
+    stored: ["portrait_id", "display_name", "page", "image", "sort_order"],
     compute: (row: any) => computePortraits(row as PortraitsRow),
     calcs: [
       { field: "name", deps: ["display_name"], run: (tc: any) => calcGuard(tc, portraitsFieldTypes, "name", () => { tc.name = calcPortraitsName(tc as PortraitsRow); }) },],
     lookups: [],
     aggregations: [] },
   { name: "Individuals", file: "individuals", rulebookRows: 7, fields: individualsFieldTypes,
-    columns: { individual_id: "IndividualId", name: "Name", label: "Label", sort_order: "SortOrder", reasoning: "Reasoning", portrait: "Portrait", portrait_image: "PortraitImage", portrait_name: "PortraitName", portrait_page: "PortraitPage", portrait_crop: "PortraitCrop", portrait_width: "PortraitWidth", portrait_height: "PortraitHeight", symmetric_is_on: "SymmetricIsOn", domain_range_is_on: "DomainRangeIsOn", subclass_is_on: "SubclassIsOn", is_asserted_person: "IsAssertedPerson", is_asserted_school: "IsAssertedSchool", is_asserted_student: "IsAssertedStudent", age: "Age", has_age: "HasAge", stated_fact_count: "StatedFactCount", count_of_grade_level_records: "CountOfGradeLevelRecords", latest_grade_level_seq: "LatestGradeLevelSeq", latest_grade_level_record: "LatestGradeLevelRecord", has_grade_level: "HasGradeLevel", current_grade_level_record: "CurrentGradeLevelRecord", grade_level: "GradeLevel", count_of_role_records: "CountOfRoleRecords", latest_role_seq: "LatestRoleSeq", latest_role_record: "LatestRoleRecord", has_role: "HasRole", current_role_record: "CurrentRoleRecord", role: "Role", school_count: "SchoolCount", student_count: "StudentCount", has_student_evidence: "HasStudentEvidence", is_student_by_domain: "IsStudentByDomain", is_student: "IsStudent", is_student_concluded: "IsStudentConcluded", is_person_by_subclass: "IsPersonBySubclass", is_person: "IsPerson", is_person_concluded: "IsPersonConcluded", is_school_by_range: "IsSchoolByRange", is_school: "IsSchool", is_school_concluded: "IsSchoolConcluded", classes: "Classes", child_count: "ChildCount", parent_count: "ParentCount", grandchild_count: "GrandchildCount", grandparent_count: "GrandparentCount", descendant_count: "DescendantCount", ancestor_count: "AncestorCount", recorded_descendant_count: "RecordedDescendantCount", recorded_ancestor_count: "RecordedAncestorCount", stated_spouse_count: "StatedSpouseCount", mirrored_spouse_count: "MirroredSpouseCount", spouse_count: "SpouseCount", stated_friend_count: "StatedFriendCount", mirrored_friend_count: "MirroredFriendCount", friend_count: "FriendCount", big_school_more_than: "BigSchoolMoreThan", is_big_school: "IsBigSchool", big_school_enrollment_count: "BigSchoolEnrollmentCount", attends_big_school: "AttendsBigSchool", is_person_and_school: "IsPersonAndSchool" },
+    columns: { individual_id: "IndividualId", name: "Name", label: "Label", sort_order: "SortOrder", reasoning: "Reasoning", portrait: "Portrait", portrait_image: "PortraitImage", portrait_name: "PortraitName", portrait_page: "PortraitPage", symmetric_is_on: "SymmetricIsOn", domain_range_is_on: "DomainRangeIsOn", subclass_is_on: "SubclassIsOn", is_asserted_person: "IsAssertedPerson", is_asserted_school: "IsAssertedSchool", is_asserted_student: "IsAssertedStudent", age: "Age", has_age: "HasAge", stated_fact_count: "StatedFactCount", count_of_grade_level_records: "CountOfGradeLevelRecords", latest_grade_level_seq: "LatestGradeLevelSeq", latest_grade_level_record: "LatestGradeLevelRecord", has_grade_level: "HasGradeLevel", current_grade_level_record: "CurrentGradeLevelRecord", grade_level: "GradeLevel", count_of_role_records: "CountOfRoleRecords", latest_role_seq: "LatestRoleSeq", latest_role_record: "LatestRoleRecord", has_role: "HasRole", current_role_record: "CurrentRoleRecord", role: "Role", school_count: "SchoolCount", student_count: "StudentCount", has_student_evidence: "HasStudentEvidence", is_student_by_domain: "IsStudentByDomain", is_student: "IsStudent", is_student_concluded: "IsStudentConcluded", is_person_by_subclass: "IsPersonBySubclass", is_person: "IsPerson", is_person_concluded: "IsPersonConcluded", is_school_by_range: "IsSchoolByRange", is_school: "IsSchool", is_school_concluded: "IsSchoolConcluded", classes: "Classes", child_count: "ChildCount", parent_count: "ParentCount", grandchild_count: "GrandchildCount", grandparent_count: "GrandparentCount", descendant_count: "DescendantCount", ancestor_count: "AncestorCount", stated_spouse_count: "StatedSpouseCount", mirrored_spouse_count: "MirroredSpouseCount", spouse_count: "SpouseCount", stated_friend_count: "StatedFriendCount", mirrored_friend_count: "MirroredFriendCount", friend_count: "FriendCount", big_school_at_least: "BigSchoolAtLeast", is_big_school: "IsBigSchool", is_empty_building: "IsEmptyBuilding", big_school_enrollment_count: "BigSchoolEnrollmentCount", attends_big_school: "AttendsBigSchool", is_person_and_school: "IsPersonAndSchool" },
     stored: ["individual_id", "label", "sort_order", "reasoning", "portrait", "is_asserted_person", "is_asserted_school", "is_asserted_student", "age"],
     compute: (row: any) => computeIndividuals(row as IndividualsRow),
     calcs: [
@@ -2785,7 +2637,8 @@ export const erbTables: TableSpec[] = [
       { field: "is_school_concluded", deps: ["is_school_by_range", "is_asserted_school"], run: (tc: any) => calcGuard(tc, individualsFieldTypes, "is_school_concluded", () => { tc.is_school_concluded = calcIndividualsIsSchoolConcluded(tc as IndividualsRow); }) },
       { field: "is_student", deps: ["is_asserted_student", "is_student_by_domain"], run: (tc: any) => calcGuard(tc, individualsFieldTypes, "is_student", () => { tc.is_student = calcIndividualsIsStudent(tc as IndividualsRow); }) },
       { field: "is_student_concluded", deps: ["is_student_by_domain", "is_asserted_student"], run: (tc: any) => calcGuard(tc, individualsFieldTypes, "is_student_concluded", () => { tc.is_student_concluded = calcIndividualsIsStudentConcluded(tc as IndividualsRow); }) },
-      { field: "is_big_school", deps: ["is_school", "student_count", "big_school_more_than"], run: (tc: any) => calcGuard(tc, individualsFieldTypes, "is_big_school", () => { tc.is_big_school = calcIndividualsIsBigSchool(tc as IndividualsRow); }) },
+      { field: "is_big_school", deps: ["is_school", "student_count", "big_school_at_least"], run: (tc: any) => calcGuard(tc, individualsFieldTypes, "is_big_school", () => { tc.is_big_school = calcIndividualsIsBigSchool(tc as IndividualsRow); }) },
+      { field: "is_empty_building", deps: ["is_school", "student_count"], run: (tc: any) => calcGuard(tc, individualsFieldTypes, "is_empty_building", () => { tc.is_empty_building = calcIndividualsIsEmptyBuilding(tc as IndividualsRow); }) },
       { field: "is_person_by_subclass", deps: ["subclass_is_on", "is_student"], run: (tc: any) => calcGuard(tc, individualsFieldTypes, "is_person_by_subclass", () => { tc.is_person_by_subclass = calcIndividualsIsPersonBySubclass(tc as IndividualsRow); }) },
       { field: "is_person", deps: ["is_asserted_person", "is_person_by_subclass"], run: (tc: any) => calcGuard(tc, individualsFieldTypes, "is_person", () => { tc.is_person = calcIndividualsIsPerson(tc as IndividualsRow); }) },
       { field: "is_person_concluded", deps: ["is_person_by_subclass", "is_asserted_person"], run: (tc: any) => calcGuard(tc, individualsFieldTypes, "is_person_concluded", () => { tc.is_person_concluded = calcIndividualsIsPersonConcluded(tc as IndividualsRow); }) },
@@ -2795,9 +2648,6 @@ export const erbTables: TableSpec[] = [
       { field: "portrait_image", target: "portraits", ret: "image", key: "portrait", match: "portrait_id" },
       { field: "portrait_name", target: "portraits", ret: "display_name", key: "portrait", match: "portrait_id" },
       { field: "portrait_page", target: "portraits", ret: "page", key: "portrait", match: "portrait_id" },
-      { field: "portrait_crop", target: "portraits", ret: "crop", key: "portrait", match: "portrait_id" },
-      { field: "portrait_width", target: "portraits", ret: "width", key: "portrait", match: "portrait_id" },
-      { field: "portrait_height", target: "portraits", ret: "height", key: "portrait", match: "portrait_id" },
       { field: "symmetric_is_on", target: "reasoning", ret: "symmetric_is_on", key: "reasoning", match: "reasoning_id" },
       { field: "domain_range_is_on", target: "reasoning", ret: "domain_range_is_on", key: "reasoning", match: "reasoning_id" },
       { field: "subclass_is_on", target: "reasoning", ret: "subclass_is_on", key: "reasoning", match: "reasoning_id" },
@@ -2805,7 +2655,7 @@ export const erbTables: TableSpec[] = [
       { field: "grade_level", target: "grade_level_records", ret: "grade_level", key: "current_grade_level_record", match: "grade_level_record_id" },
       { field: "has_role", target: "role_records", ret: "is_on", key: "latest_role_record", match: "role_record_id" },
       { field: "role", target: "role_records", ret: "role", key: "current_role_record", match: "role_record_id" },
-      { field: "big_school_more_than", target: "reasoning", ret: "big_school_more_than", key: "reasoning", match: "reasoning_id" },],
+      { field: "big_school_at_least", target: "reasoning", ret: "big_school_at_least", key: "reasoning", match: "reasoning_id" },],
     aggregations: [
       { field: "count_of_grade_level_records", op: "COUNTIFS", table: "grade_level_records", criteria: [{ range: "individual", kind: "field", field: "individual_id" }] },
       { field: "latest_grade_level_seq", op: "MAX", table: "grade_level_records", target: "stated_seq", criteria: [{ range: "individual", kind: "field", field: "individual_id" }] },
@@ -2819,22 +2669,19 @@ export const erbTables: TableSpec[] = [
       { field: "grandparent_count", op: "COUNTIFS", table: "grandparenthoods", criteria: [{ range: "grandchild", kind: "field", field: "individual_id" }, { range: "is_concluded", kind: "literal", literal: vB(true) }] },
       { field: "descendant_count", op: "COUNTIFS", table: "ancestries", criteria: [{ range: "ancestor", kind: "field", field: "individual_id" }, { range: "holds", kind: "literal", literal: vB(true) }] },
       { field: "ancestor_count", op: "COUNTIFS", table: "ancestries", criteria: [{ range: "descendant", kind: "field", field: "individual_id" }, { range: "holds", kind: "literal", literal: vB(true) }] },
-      { field: "recorded_descendant_count", op: "COUNTIFS", table: "vw_parenthoods_closure", criteria: [{ range: "from_id", kind: "field", field: "individual_id" }] },
-      { field: "recorded_ancestor_count", op: "COUNTIFS", table: "vw_parenthoods_closure", criteria: [{ range: "to_id", kind: "field", field: "individual_id" }] },
       { field: "stated_spouse_count", op: "COUNTIFS", table: "marriages", criteria: [{ range: "partner_a", kind: "field", field: "individual_id" }] },
       { field: "mirrored_spouse_count", op: "COUNTIFS", table: "marriages", criteria: [{ range: "partner_b", kind: "field", field: "individual_id" }, { range: "mirror_is_concluded", kind: "literal", literal: vB(true) }] },
       { field: "stated_friend_count", op: "COUNTIFS", table: "friendships", criteria: [{ range: "friend_a", kind: "field", field: "individual_id" }] },
       { field: "mirrored_friend_count", op: "COUNTIFS", table: "friendships", criteria: [{ range: "friend_b", kind: "field", field: "individual_id" }, { range: "mirror_is_concluded", kind: "literal", literal: vB(true) }] },
       { field: "big_school_enrollment_count", op: "COUNTIFS", table: "enrollments", criteria: [{ range: "student", kind: "field", field: "individual_id" }, { range: "school_is_big", kind: "literal", literal: vB(true) }] },] },
   { name: "Parenthoods", file: "parenthoods", rulebookRows: 3, fields: parenthoodsFieldTypes,
-    columns: { parenthood_id: "ParenthoodId", name: "Name", reasoning: "Reasoning", parent: "Parent", child: "Child", is_stated_as_parent_of: "IsStatedAsParentOf", is_stated_as_child_of: "IsStatedAsChildOf", parent_label: "ParentLabel", child_label: "ChildLabel", inverse_is_on: "InverseIsOn", symmetric_is_on: "SymmetricIsOn", disjoint_is_on: "DisjointIsOn", parent_of_holds: "ParentOfHolds", child_of_holds: "ChildOfHolds", parent_of_is_concluded: "ParentOfIsConcluded", child_of_is_concluded: "ChildOfIsConcluded", child_of_sentence: "ChildOfSentence", parent_child_key: "ParentChildKey", child_parent_key: "ChildParentKey", spouse_as_stated_count: "SpouseAsStatedCount", spouse_as_mirrored_count: "SpouseAsMirroredCount", parent_is_spouse_of_child: "ParentIsSpouseOfChild", is_contradiction: "IsContradiction", lineage_closure: "LineageClosure", is_self_link: "IsSelfLink", reverse_row_count: "ReverseRowCount", is_reversed: "IsReversed" },
+    columns: { parenthood_id: "ParenthoodId", name: "Name", reasoning: "Reasoning", parent: "Parent", child: "Child", is_stated_as_parent_of: "IsStatedAsParentOf", is_stated_as_child_of: "IsStatedAsChildOf", parent_label: "ParentLabel", child_label: "ChildLabel", inverse_is_on: "InverseIsOn", symmetric_is_on: "SymmetricIsOn", disjoint_is_on: "DisjointIsOn", parent_of_holds: "ParentOfHolds", child_of_holds: "ChildOfHolds", parent_of_is_concluded: "ParentOfIsConcluded", child_of_is_concluded: "ChildOfIsConcluded", parent_child_key: "ParentChildKey", child_parent_key: "ChildParentKey", spouse_as_stated_count: "SpouseAsStatedCount", spouse_as_mirrored_count: "SpouseAsMirroredCount", parent_is_spouse_of_child: "ParentIsSpouseOfChild", is_contradiction: "IsContradiction", is_self_link: "IsSelfLink", reverse_row_count: "ReverseRowCount", is_reversed: "IsReversed" },
     stored: ["parenthood_id", "reasoning", "parent", "child", "is_stated_as_parent_of", "is_stated_as_child_of"],
     compute: (row: any) => computeParenthoods(row as ParenthoodsRow),
     calcs: [
       { field: "name", deps: ["parent_label", "child_label"], run: (tc: any) => calcGuard(tc, parenthoodsFieldTypes, "name", () => { tc.name = calcParenthoodsName(tc as ParenthoodsRow); }) },
       { field: "parent_of_holds", deps: ["is_stated_as_parent_of", "inverse_is_on", "is_stated_as_child_of"], run: (tc: any) => calcGuard(tc, parenthoodsFieldTypes, "parent_of_holds", () => { tc.parent_of_holds = calcParenthoodsParentOfHolds(tc as ParenthoodsRow); }) },
       { field: "child_of_holds", deps: ["is_stated_as_child_of", "inverse_is_on", "is_stated_as_parent_of"], run: (tc: any) => calcGuard(tc, parenthoodsFieldTypes, "child_of_holds", () => { tc.child_of_holds = calcParenthoodsChildOfHolds(tc as ParenthoodsRow); }) },
-      { field: "child_of_sentence", deps: ["child_label", "parent_label"], run: (tc: any) => calcGuard(tc, parenthoodsFieldTypes, "child_of_sentence", () => { tc.child_of_sentence = calcParenthoodsChildOfSentence(tc as ParenthoodsRow); }) },
       { field: "parent_child_key", deps: ["parent", "child"], run: (tc: any) => calcGuard(tc, parenthoodsFieldTypes, "parent_child_key", () => { tc.parent_child_key = calcParenthoodsParentChildKey(tc as ParenthoodsRow); }) },
       { field: "child_parent_key", deps: ["child", "parent"], run: (tc: any) => calcGuard(tc, parenthoodsFieldTypes, "child_parent_key", () => { tc.child_parent_key = calcParenthoodsChildParentKey(tc as ParenthoodsRow); }) },
       { field: "parent_is_spouse_of_child", deps: ["spouse_as_stated_count", "symmetric_is_on", "spouse_as_mirrored_count"], run: (tc: any) => calcGuard(tc, parenthoodsFieldTypes, "parent_is_spouse_of_child", () => { tc.parent_is_spouse_of_child = calcParenthoodsParentIsSpouseOfChild(tc as ParenthoodsRow); }) },
@@ -2854,7 +2701,7 @@ export const erbTables: TableSpec[] = [
       { field: "spouse_as_mirrored_count", op: "COUNTIFS", table: "marriages", criteria: [{ range: "pair_key", kind: "field", field: "child_parent_key" }] },
       { field: "reverse_row_count", op: "COUNTIFS", table: "parenthoods", criteria: [{ range: "parent_child_key", kind: "field", field: "child_parent_key" }, { range: "parent_of_holds", kind: "literal", literal: vB(true) }] },] },
   { name: "Marriages", file: "marriages", rulebookRows: 1, fields: marriagesFieldTypes,
-    columns: { marriage_id: "MarriageId", name: "Name", reasoning: "Reasoning", partner_a: "PartnerA", partner_b: "PartnerB", partner_a_label: "PartnerALabel", partner_b_label: "PartnerBLabel", symmetric_is_on: "SymmetricIsOn", pair_key: "PairKey", reverse_key: "ReverseKey", reverse_stated_count: "ReverseStatedCount", reverse_is_stated: "ReverseIsStated", is_only_statement: "IsOnlyStatement", mirror_holds: "MirrorHolds", mirror_is_concluded: "MirrorIsConcluded", mirror_sentence: "MirrorSentence", is_self_link: "IsSelfLink" },
+    columns: { marriage_id: "MarriageId", name: "Name", reasoning: "Reasoning", partner_a: "PartnerA", partner_b: "PartnerB", partner_a_label: "PartnerALabel", partner_b_label: "PartnerBLabel", symmetric_is_on: "SymmetricIsOn", pair_key: "PairKey", reverse_key: "ReverseKey", reverse_stated_count: "ReverseStatedCount", reverse_is_stated: "ReverseIsStated", mirror_is_concluded: "MirrorIsConcluded", is_self_link: "IsSelfLink" },
     stored: ["marriage_id", "reasoning", "partner_a", "partner_b"],
     compute: (row: any) => computeMarriages(row as MarriagesRow),
     calcs: [
@@ -2862,10 +2709,7 @@ export const erbTables: TableSpec[] = [
       { field: "pair_key", deps: ["partner_a", "partner_b"], run: (tc: any) => calcGuard(tc, marriagesFieldTypes, "pair_key", () => { tc.pair_key = calcMarriagesPairKey(tc as MarriagesRow); }) },
       { field: "reverse_key", deps: ["partner_b", "partner_a"], run: (tc: any) => calcGuard(tc, marriagesFieldTypes, "reverse_key", () => { tc.reverse_key = calcMarriagesReverseKey(tc as MarriagesRow); }) },
       { field: "reverse_is_stated", deps: ["reverse_stated_count"], run: (tc: any) => calcGuard(tc, marriagesFieldTypes, "reverse_is_stated", () => { tc.reverse_is_stated = calcMarriagesReverseIsStated(tc as MarriagesRow); }) },
-      { field: "mirror_sentence", deps: ["partner_b_label", "partner_a_label"], run: (tc: any) => calcGuard(tc, marriagesFieldTypes, "mirror_sentence", () => { tc.mirror_sentence = calcMarriagesMirrorSentence(tc as MarriagesRow); }) },
       { field: "is_self_link", deps: ["partner_a", "partner_b"], run: (tc: any) => calcGuard(tc, marriagesFieldTypes, "is_self_link", () => { tc.is_self_link = calcMarriagesIsSelfLink(tc as MarriagesRow); }) },
-      { field: "is_only_statement", deps: ["reverse_is_stated"], run: (tc: any) => calcGuard(tc, marriagesFieldTypes, "is_only_statement", () => { tc.is_only_statement = calcMarriagesIsOnlyStatement(tc as MarriagesRow); }) },
-      { field: "mirror_holds", deps: ["symmetric_is_on", "reverse_is_stated"], run: (tc: any) => calcGuard(tc, marriagesFieldTypes, "mirror_holds", () => { tc.mirror_holds = calcMarriagesMirrorHolds(tc as MarriagesRow); }) },
       { field: "mirror_is_concluded", deps: ["symmetric_is_on", "reverse_is_stated"], run: (tc: any) => calcGuard(tc, marriagesFieldTypes, "mirror_is_concluded", () => { tc.mirror_is_concluded = calcMarriagesMirrorIsConcluded(tc as MarriagesRow); }) },],
     lookups: [
       { field: "partner_a_label", target: "individuals", ret: "label", key: "partner_a", match: "individual_id" },
@@ -2874,7 +2718,7 @@ export const erbTables: TableSpec[] = [
     aggregations: [
       { field: "reverse_stated_count", op: "COUNTIFS", table: "marriages", criteria: [{ range: "pair_key", kind: "field", field: "reverse_key" }] },] },
   { name: "Friendships", file: "friendships", rulebookRows: 1, fields: friendshipsFieldTypes,
-    columns: { friendship_id: "FriendshipId", name: "Name", reasoning: "Reasoning", friend_a: "FriendA", friend_b: "FriendB", friend_a_label: "FriendALabel", friend_b_label: "FriendBLabel", symmetric_is_on: "SymmetricIsOn", pair_key: "PairKey", reverse_key: "ReverseKey", reverse_stated_count: "ReverseStatedCount", reverse_is_stated: "ReverseIsStated", is_only_statement: "IsOnlyStatement", mirror_holds: "MirrorHolds", mirror_is_concluded: "MirrorIsConcluded", mirror_sentence: "MirrorSentence", is_self_link: "IsSelfLink" },
+    columns: { friendship_id: "FriendshipId", name: "Name", reasoning: "Reasoning", friend_a: "FriendA", friend_b: "FriendB", friend_a_label: "FriendALabel", friend_b_label: "FriendBLabel", symmetric_is_on: "SymmetricIsOn", pair_key: "PairKey", reverse_key: "ReverseKey", reverse_stated_count: "ReverseStatedCount", reverse_is_stated: "ReverseIsStated", mirror_is_concluded: "MirrorIsConcluded", is_self_link: "IsSelfLink" },
     stored: ["friendship_id", "reasoning", "friend_a", "friend_b"],
     compute: (row: any) => computeFriendships(row as FriendshipsRow),
     calcs: [
@@ -2882,10 +2726,7 @@ export const erbTables: TableSpec[] = [
       { field: "pair_key", deps: ["friend_a", "friend_b"], run: (tc: any) => calcGuard(tc, friendshipsFieldTypes, "pair_key", () => { tc.pair_key = calcFriendshipsPairKey(tc as FriendshipsRow); }) },
       { field: "reverse_key", deps: ["friend_b", "friend_a"], run: (tc: any) => calcGuard(tc, friendshipsFieldTypes, "reverse_key", () => { tc.reverse_key = calcFriendshipsReverseKey(tc as FriendshipsRow); }) },
       { field: "reverse_is_stated", deps: ["reverse_stated_count"], run: (tc: any) => calcGuard(tc, friendshipsFieldTypes, "reverse_is_stated", () => { tc.reverse_is_stated = calcFriendshipsReverseIsStated(tc as FriendshipsRow); }) },
-      { field: "mirror_sentence", deps: ["friend_b_label", "friend_a_label"], run: (tc: any) => calcGuard(tc, friendshipsFieldTypes, "mirror_sentence", () => { tc.mirror_sentence = calcFriendshipsMirrorSentence(tc as FriendshipsRow); }) },
       { field: "is_self_link", deps: ["friend_a", "friend_b"], run: (tc: any) => calcGuard(tc, friendshipsFieldTypes, "is_self_link", () => { tc.is_self_link = calcFriendshipsIsSelfLink(tc as FriendshipsRow); }) },
-      { field: "is_only_statement", deps: ["reverse_is_stated"], run: (tc: any) => calcGuard(tc, friendshipsFieldTypes, "is_only_statement", () => { tc.is_only_statement = calcFriendshipsIsOnlyStatement(tc as FriendshipsRow); }) },
-      { field: "mirror_holds", deps: ["symmetric_is_on", "reverse_is_stated"], run: (tc: any) => calcGuard(tc, friendshipsFieldTypes, "mirror_holds", () => { tc.mirror_holds = calcFriendshipsMirrorHolds(tc as FriendshipsRow); }) },
       { field: "mirror_is_concluded", deps: ["symmetric_is_on", "reverse_is_stated"], run: (tc: any) => calcGuard(tc, friendshipsFieldTypes, "mirror_is_concluded", () => { tc.mirror_is_concluded = calcFriendshipsMirrorIsConcluded(tc as FriendshipsRow); }) },],
     lookups: [
       { field: "friend_a_label", target: "individuals", ret: "label", key: "friend_a", match: "individual_id" },
@@ -2928,7 +2769,7 @@ export const erbTables: TableSpec[] = [
     aggregations: [
       { field: "first_holding_path", op: "MIN", table: "grandparenthoods", target: "path_number", criteria: [{ range: "pair_key", kind: "field", field: "pair_key" }, { range: "holds_unit", kind: "literal", literal: vI(1) }] },] },
   { name: "Ancestries", file: "ancestries", rulebookRows: 42, fields: ancestriesFieldTypes,
-    columns: { ancestry_id: "AncestryId", name: "Name", reasoning: "Reasoning", ancestor: "Ancestor", descendant: "Descendant", pair_number: "PairNumber", is_stated: "IsStated", ancestor_label: "AncestorLabel", descendant_label: "DescendantLabel", subproperty_is_on: "SubpropertyIsOn", pair_key: "PairKey", holding_parenthood_count: "HoldingParenthoodCount", follows_from_parenthood: "FollowsFromParenthood", holds_directly: "HoldsDirectly", count_of_paths_in_round1: "CountOfPathsInRound1", holds_after_round1: "HoldsAfterRound1", count_of_paths_in_round2: "CountOfPathsInRound2", holds_after_round2: "HoldsAfterRound2", count_of_paths_in_round3: "CountOfPathsInRound3", holds_after_round3: "HoldsAfterRound3", count_of_paths_in_round4: "CountOfPathsInRound4", holds_after_round4: "HoldsAfterRound4", count_of_paths_in_round5: "CountOfPathsInRound5", holds_after_round5: "HoldsAfterRound5", count_of_paths_in_round6: "CountOfPathsInRound6", holds_after_round6: "HoldsAfterRound6", holds: "Holds", is_concluded: "IsConcluded", is_concluded_from_parenthood: "IsConcludedFromParenthood", is_concluded_through_others: "IsConcludedThroughOthers", count_of_pending_paths: "CountOfPendingPaths", is_pending: "IsPending" },
+    columns: { ancestry_id: "AncestryId", name: "Name", reasoning: "Reasoning", ancestor: "Ancestor", descendant: "Descendant", pair_number: "PairNumber", is_stated: "IsStated", ancestor_label: "AncestorLabel", descendant_label: "DescendantLabel", subproperty_is_on: "SubpropertyIsOn", pair_key: "PairKey", holding_parenthood_count: "HoldingParenthoodCount", follows_from_parenthood: "FollowsFromParenthood", holds_directly: "HoldsDirectly", count_of_paths_in_round1: "CountOfPathsInRound1", holds_after_round1: "HoldsAfterRound1", count_of_paths_in_round2: "CountOfPathsInRound2", holds_after_round2: "HoldsAfterRound2", count_of_paths_in_round3: "CountOfPathsInRound3", holds_after_round3: "HoldsAfterRound3", holds: "Holds", is_concluded: "IsConcluded", is_concluded_from_parenthood: "IsConcludedFromParenthood", is_concluded_through_others: "IsConcludedThroughOthers", count_of_pending_paths: "CountOfPendingPaths", is_pending: "IsPending" },
     stored: ["ancestry_id", "reasoning", "ancestor", "descendant", "pair_number", "is_stated"],
     compute: (row: any) => computeAncestries(row as AncestriesRow),
     calcs: [
@@ -2940,10 +2781,7 @@ export const erbTables: TableSpec[] = [
       { field: "holds_after_round1", deps: ["holds_directly", "count_of_paths_in_round1"], run: (tc: any) => calcGuard(tc, ancestriesFieldTypes, "holds_after_round1", () => { tc.holds_after_round1 = calcAncestriesHoldsAfterRound1(tc as AncestriesRow); }) },
       { field: "holds_after_round2", deps: ["holds_after_round1", "count_of_paths_in_round2"], run: (tc: any) => calcGuard(tc, ancestriesFieldTypes, "holds_after_round2", () => { tc.holds_after_round2 = calcAncestriesHoldsAfterRound2(tc as AncestriesRow); }) },
       { field: "holds_after_round3", deps: ["holds_after_round2", "count_of_paths_in_round3"], run: (tc: any) => calcGuard(tc, ancestriesFieldTypes, "holds_after_round3", () => { tc.holds_after_round3 = calcAncestriesHoldsAfterRound3(tc as AncestriesRow); }) },
-      { field: "holds_after_round4", deps: ["holds_after_round3", "count_of_paths_in_round4"], run: (tc: any) => calcGuard(tc, ancestriesFieldTypes, "holds_after_round4", () => { tc.holds_after_round4 = calcAncestriesHoldsAfterRound4(tc as AncestriesRow); }) },
-      { field: "holds_after_round5", deps: ["holds_after_round4", "count_of_paths_in_round5"], run: (tc: any) => calcGuard(tc, ancestriesFieldTypes, "holds_after_round5", () => { tc.holds_after_round5 = calcAncestriesHoldsAfterRound5(tc as AncestriesRow); }) },
-      { field: "holds_after_round6", deps: ["holds_after_round5", "count_of_paths_in_round6"], run: (tc: any) => calcGuard(tc, ancestriesFieldTypes, "holds_after_round6", () => { tc.holds_after_round6 = calcAncestriesHoldsAfterRound6(tc as AncestriesRow); }) },
-      { field: "holds", deps: ["holds_after_round6"], run: (tc: any) => calcGuard(tc, ancestriesFieldTypes, "holds", () => { tc.holds = calcAncestriesHolds(tc as AncestriesRow); }) },
+      { field: "holds", deps: ["holds_after_round3"], run: (tc: any) => calcGuard(tc, ancestriesFieldTypes, "holds", () => { tc.holds = calcAncestriesHolds(tc as AncestriesRow); }) },
       { field: "is_concluded", deps: ["holds", "is_stated"], run: (tc: any) => calcGuard(tc, ancestriesFieldTypes, "is_concluded", () => { tc.is_concluded = calcAncestriesIsConcluded(tc as AncestriesRow); }) },
       { field: "is_concluded_from_parenthood", deps: ["is_concluded", "follows_from_parenthood"], run: (tc: any) => calcGuard(tc, ancestriesFieldTypes, "is_concluded_from_parenthood", () => { tc.is_concluded_from_parenthood = calcAncestriesIsConcludedFromParenthood(tc as AncestriesRow); }) },
       { field: "is_concluded_through_others", deps: ["is_concluded", "follows_from_parenthood"], run: (tc: any) => calcGuard(tc, ancestriesFieldTypes, "is_concluded_through_others", () => { tc.is_concluded_through_others = calcAncestriesIsConcludedThroughOthers(tc as AncestriesRow); }) },],
@@ -2956,12 +2794,9 @@ export const erbTables: TableSpec[] = [
       { field: "count_of_paths_in_round1", op: "SUM", table: "ancestry_paths", target: "fires_in_round1_unit", criteria: [{ range: "whole", kind: "field", field: "ancestry_id" }] },
       { field: "count_of_paths_in_round2", op: "SUM", table: "ancestry_paths", target: "fires_in_round2_unit", criteria: [{ range: "whole", kind: "field", field: "ancestry_id" }] },
       { field: "count_of_paths_in_round3", op: "SUM", table: "ancestry_paths", target: "fires_in_round3_unit", criteria: [{ range: "whole", kind: "field", field: "ancestry_id" }] },
-      { field: "count_of_paths_in_round4", op: "SUM", table: "ancestry_paths", target: "fires_in_round4_unit", criteria: [{ range: "whole", kind: "field", field: "ancestry_id" }] },
-      { field: "count_of_paths_in_round5", op: "SUM", table: "ancestry_paths", target: "fires_in_round5_unit", criteria: [{ range: "whole", kind: "field", field: "ancestry_id" }] },
-      { field: "count_of_paths_in_round6", op: "SUM", table: "ancestry_paths", target: "fires_in_round6_unit", criteria: [{ range: "whole", kind: "field", field: "ancestry_id" }] },
       { field: "count_of_pending_paths", op: "SUM", table: "ancestry_paths", target: "pending_unit", criteria: [{ range: "whole", kind: "field", field: "ancestry_id" }] },] },
   { name: "AncestryPaths", file: "ancestry_paths", rulebookRows: 210, fields: ancestryPathsFieldTypes,
-    columns: { ancestry_path_id: "AncestryPathId", name: "Name", reasoning: "Reasoning", upper: "Upper", lower: "Lower", whole: "Whole", path_number: "PathNumber", ancestor_label: "AncestorLabel", middle_label: "MiddleLabel", descendant_label: "DescendantLabel", transitive_is_on: "TransitiveIsOn", upper_holds_directly: "UpperHoldsDirectly", lower_holds_directly: "LowerHoldsDirectly", upper_holds_after_round1: "UpperHoldsAfterRound1", lower_holds_after_round1: "LowerHoldsAfterRound1", upper_holds_after_round2: "UpperHoldsAfterRound2", lower_holds_after_round2: "LowerHoldsAfterRound2", upper_holds_after_round3: "UpperHoldsAfterRound3", lower_holds_after_round3: "LowerHoldsAfterRound3", upper_holds_after_round4: "UpperHoldsAfterRound4", lower_holds_after_round4: "LowerHoldsAfterRound4", upper_holds_after_round5: "UpperHoldsAfterRound5", lower_holds_after_round5: "LowerHoldsAfterRound5", upper_holds: "UpperHolds", lower_holds: "LowerHolds", whole_holds: "WholeHolds", fires_in_round1_unit: "FiresInRound1Unit", fires_in_round2_unit: "FiresInRound2Unit", fires_in_round3_unit: "FiresInRound3Unit", fires_in_round4_unit: "FiresInRound4Unit", fires_in_round5_unit: "FiresInRound5Unit", fires_in_round6_unit: "FiresInRound6Unit", pending_unit: "PendingUnit" },
+    columns: { ancestry_path_id: "AncestryPathId", name: "Name", reasoning: "Reasoning", upper: "Upper", lower: "Lower", whole: "Whole", path_number: "PathNumber", ancestor_label: "AncestorLabel", middle_label: "MiddleLabel", descendant_label: "DescendantLabel", transitive_is_on: "TransitiveIsOn", upper_holds_directly: "UpperHoldsDirectly", lower_holds_directly: "LowerHoldsDirectly", upper_holds_after_round1: "UpperHoldsAfterRound1", lower_holds_after_round1: "LowerHoldsAfterRound1", upper_holds_after_round2: "UpperHoldsAfterRound2", lower_holds_after_round2: "LowerHoldsAfterRound2", upper_holds: "UpperHolds", lower_holds: "LowerHolds", whole_holds: "WholeHolds", fires_in_round1_unit: "FiresInRound1Unit", fires_in_round2_unit: "FiresInRound2Unit", fires_in_round3_unit: "FiresInRound3Unit", pending_unit: "PendingUnit" },
     stored: ["ancestry_path_id", "reasoning", "upper", "lower", "whole", "path_number"],
     compute: (row: any) => computeAncestryPaths(row as AncestryPathsRow),
     calcs: [
@@ -2969,9 +2804,6 @@ export const erbTables: TableSpec[] = [
       { field: "fires_in_round1_unit", deps: ["transitive_is_on", "upper_holds_directly", "lower_holds_directly"], run: (tc: any) => calcGuard(tc, ancestryPathsFieldTypes, "fires_in_round1_unit", () => { tc.fires_in_round1_unit = calcAncestryPathsFiresInRound1Unit(tc as AncestryPathsRow); }) },
       { field: "fires_in_round2_unit", deps: ["transitive_is_on", "upper_holds_after_round1", "lower_holds_after_round1"], run: (tc: any) => calcGuard(tc, ancestryPathsFieldTypes, "fires_in_round2_unit", () => { tc.fires_in_round2_unit = calcAncestryPathsFiresInRound2Unit(tc as AncestryPathsRow); }) },
       { field: "fires_in_round3_unit", deps: ["transitive_is_on", "upper_holds_after_round2", "lower_holds_after_round2"], run: (tc: any) => calcGuard(tc, ancestryPathsFieldTypes, "fires_in_round3_unit", () => { tc.fires_in_round3_unit = calcAncestryPathsFiresInRound3Unit(tc as AncestryPathsRow); }) },
-      { field: "fires_in_round4_unit", deps: ["transitive_is_on", "upper_holds_after_round3", "lower_holds_after_round3"], run: (tc: any) => calcGuard(tc, ancestryPathsFieldTypes, "fires_in_round4_unit", () => { tc.fires_in_round4_unit = calcAncestryPathsFiresInRound4Unit(tc as AncestryPathsRow); }) },
-      { field: "fires_in_round5_unit", deps: ["transitive_is_on", "upper_holds_after_round4", "lower_holds_after_round4"], run: (tc: any) => calcGuard(tc, ancestryPathsFieldTypes, "fires_in_round5_unit", () => { tc.fires_in_round5_unit = calcAncestryPathsFiresInRound5Unit(tc as AncestryPathsRow); }) },
-      { field: "fires_in_round6_unit", deps: ["transitive_is_on", "upper_holds_after_round5", "lower_holds_after_round5"], run: (tc: any) => calcGuard(tc, ancestryPathsFieldTypes, "fires_in_round6_unit", () => { tc.fires_in_round6_unit = calcAncestryPathsFiresInRound6Unit(tc as AncestryPathsRow); }) },
       { field: "pending_unit", deps: ["transitive_is_on", "upper_holds", "lower_holds", "whole_holds"], run: (tc: any) => calcGuard(tc, ancestryPathsFieldTypes, "pending_unit", () => { tc.pending_unit = calcAncestryPathsPendingUnit(tc as AncestryPathsRow); }) },],
     lookups: [
       { field: "ancestor_label", target: "ancestries", ret: "ancestor_label", key: "upper", match: "ancestry_id" },
@@ -2984,51 +2816,51 @@ export const erbTables: TableSpec[] = [
       { field: "lower_holds_after_round1", target: "ancestries", ret: "holds_after_round1", key: "lower", match: "ancestry_id" },
       { field: "upper_holds_after_round2", target: "ancestries", ret: "holds_after_round2", key: "upper", match: "ancestry_id" },
       { field: "lower_holds_after_round2", target: "ancestries", ret: "holds_after_round2", key: "lower", match: "ancestry_id" },
-      { field: "upper_holds_after_round3", target: "ancestries", ret: "holds_after_round3", key: "upper", match: "ancestry_id" },
-      { field: "lower_holds_after_round3", target: "ancestries", ret: "holds_after_round3", key: "lower", match: "ancestry_id" },
-      { field: "upper_holds_after_round4", target: "ancestries", ret: "holds_after_round4", key: "upper", match: "ancestry_id" },
-      { field: "lower_holds_after_round4", target: "ancestries", ret: "holds_after_round4", key: "lower", match: "ancestry_id" },
-      { field: "upper_holds_after_round5", target: "ancestries", ret: "holds_after_round5", key: "upper", match: "ancestry_id" },
-      { field: "lower_holds_after_round5", target: "ancestries", ret: "holds_after_round5", key: "lower", match: "ancestry_id" },
       { field: "upper_holds", target: "ancestries", ret: "holds", key: "upper", match: "ancestry_id" },
       { field: "lower_holds", target: "ancestries", ret: "holds", key: "lower", match: "ancestry_id" },
       { field: "whole_holds", target: "ancestries", ret: "holds", key: "whole", match: "ancestry_id" },],
     aggregations: [] },
   { name: "GradeLevelRecords", file: "grade_level_records", rulebookRows: 1, fields: gradeLevelRecordsFieldTypes,
-    columns: { grade_level_record_id: "GradeLevelRecordId", name: "Name", reasoning: "Reasoning", individual: "Individual", individual_label: "IndividualLabel", grade_level: "GradeLevel", stated_seq: "StatedSeq", is_on: "IsOn", individual_latest_seq: "IndividualLatestSeq", is_current: "IsCurrent", key_is_canonical: "KeyIsCanonical" },
+    columns: { grade_level_record_id: "GradeLevelRecordId", name: "Name", reasoning: "Reasoning", individual: "Individual", individual_label: "IndividualLabel", grade_level: "GradeLevel", stated_seq: "StatedSeq", is_on: "IsOn", individual_latest_seq: "IndividualLatestSeq", is_current: "IsCurrent" },
     stored: ["grade_level_record_id", "reasoning", "individual", "grade_level", "stated_seq", "is_on"],
     compute: (row: any) => computeGradeLevelRecords(row as GradeLevelRecordsRow),
     calcs: [
       { field: "name", deps: ["individual_label", "grade_level"], run: (tc: any) => calcGuard(tc, gradeLevelRecordsFieldTypes, "name", () => { tc.name = calcGradeLevelRecordsName(tc as GradeLevelRecordsRow); }) },
-      { field: "is_current", deps: ["is_on", "stated_seq", "individual_latest_seq"], run: (tc: any) => calcGuard(tc, gradeLevelRecordsFieldTypes, "is_current", () => { tc.is_current = calcGradeLevelRecordsIsCurrent(tc as GradeLevelRecordsRow); }) },
-      { field: "key_is_canonical", deps: ["grade_level_record_id", "individual", "stated_seq"], run: (tc: any) => calcGuard(tc, gradeLevelRecordsFieldTypes, "key_is_canonical", () => { tc.key_is_canonical = calcGradeLevelRecordsKeyIsCanonical(tc as GradeLevelRecordsRow); }) },],
+      { field: "is_current", deps: ["is_on", "stated_seq", "individual_latest_seq"], run: (tc: any) => calcGuard(tc, gradeLevelRecordsFieldTypes, "is_current", () => { tc.is_current = calcGradeLevelRecordsIsCurrent(tc as GradeLevelRecordsRow); }) },],
     lookups: [
       { field: "individual_label", target: "individuals", ret: "label", key: "individual", match: "individual_id" },
       { field: "individual_latest_seq", target: "individuals", ret: "latest_grade_level_seq", key: "individual", match: "individual_id" },],
     aggregations: [] },
   { name: "RoleRecords", file: "role_records", rulebookRows: 1, fields: roleRecordsFieldTypes,
-    columns: { role_record_id: "RoleRecordId", name: "Name", reasoning: "Reasoning", individual: "Individual", individual_label: "IndividualLabel", role: "Role", stated_seq: "StatedSeq", is_on: "IsOn", individual_latest_seq: "IndividualLatestSeq", is_current: "IsCurrent", key_is_canonical: "KeyIsCanonical" },
+    columns: { role_record_id: "RoleRecordId", name: "Name", reasoning: "Reasoning", individual: "Individual", individual_label: "IndividualLabel", role: "Role", stated_seq: "StatedSeq", is_on: "IsOn", individual_latest_seq: "IndividualLatestSeq", is_current: "IsCurrent" },
     stored: ["role_record_id", "reasoning", "individual", "role", "stated_seq", "is_on"],
     compute: (row: any) => computeRoleRecords(row as RoleRecordsRow),
     calcs: [
       { field: "name", deps: ["individual_label", "role"], run: (tc: any) => calcGuard(tc, roleRecordsFieldTypes, "name", () => { tc.name = calcRoleRecordsName(tc as RoleRecordsRow); }) },
-      { field: "is_current", deps: ["is_on", "stated_seq", "individual_latest_seq"], run: (tc: any) => calcGuard(tc, roleRecordsFieldTypes, "is_current", () => { tc.is_current = calcRoleRecordsIsCurrent(tc as RoleRecordsRow); }) },
-      { field: "key_is_canonical", deps: ["role_record_id", "individual", "stated_seq"], run: (tc: any) => calcGuard(tc, roleRecordsFieldTypes, "key_is_canonical", () => { tc.key_is_canonical = calcRoleRecordsKeyIsCanonical(tc as RoleRecordsRow); }) },],
+      { field: "is_current", deps: ["is_on", "stated_seq", "individual_latest_seq"], run: (tc: any) => calcGuard(tc, roleRecordsFieldTypes, "is_current", () => { tc.is_current = calcRoleRecordsIsCurrent(tc as RoleRecordsRow); }) },],
     lookups: [
       { field: "individual_label", target: "individuals", ret: "label", key: "individual", match: "individual_id" },
       { field: "individual_latest_seq", target: "individuals", ret: "latest_role_seq", key: "individual", match: "individual_id" },],
     aggregations: [] },
   { name: "OtherFacts", file: "other_facts", rulebookRows: 0, fields: otherFactsFieldTypes,
-    columns: { other_fact_id: "OtherFactId", name: "Name", reasoning: "Reasoning", subject: "Subject", property: "Property", object_text: "ObjectText", stated_seq: "StatedSeq" },
+    columns: { other_fact_id: "OtherFactId", name: "Name", reasoning: "Reasoning", subject: "Subject", property: "Property", object_text: "ObjectText", stated_seq: "StatedSeq", symmetric_is_on: "SymmetricIsOn", property_is_symmetric: "PropertyIsSymmetric", property_is_individual: "PropertyIsIndividual", pair_key: "PairKey", reverse_key: "ReverseKey", reverse_stated_count: "ReverseStatedCount", reverse_is_stated: "ReverseIsStated", mirror_is_concluded: "MirrorIsConcluded" },
     stored: ["other_fact_id", "reasoning", "subject", "property", "object_text", "stated_seq"],
     compute: (row: any) => computeOtherFacts(row as OtherFactsRow),
     calcs: [
-      { field: "name", deps: ["subject", "property", "object_text"], run: (tc: any) => calcGuard(tc, otherFactsFieldTypes, "name", () => { tc.name = calcOtherFactsName(tc as OtherFactsRow); }) },],
-    lookups: [],
-    aggregations: [] },
+      { field: "name", deps: ["subject", "property", "object_text"], run: (tc: any) => calcGuard(tc, otherFactsFieldTypes, "name", () => { tc.name = calcOtherFactsName(tc as OtherFactsRow); }) },
+      { field: "pair_key", deps: ["property", "subject", "object_text"], run: (tc: any) => calcGuard(tc, otherFactsFieldTypes, "pair_key", () => { tc.pair_key = calcOtherFactsPairKey(tc as OtherFactsRow); }) },
+      { field: "reverse_key", deps: ["property", "object_text", "subject"], run: (tc: any) => calcGuard(tc, otherFactsFieldTypes, "reverse_key", () => { tc.reverse_key = calcOtherFactsReverseKey(tc as OtherFactsRow); }) },
+      { field: "reverse_is_stated", deps: ["reverse_stated_count"], run: (tc: any) => calcGuard(tc, otherFactsFieldTypes, "reverse_is_stated", () => { tc.reverse_is_stated = calcOtherFactsReverseIsStated(tc as OtherFactsRow); }) },
+      { field: "mirror_is_concluded", deps: ["symmetric_is_on", "property_is_symmetric", "property_is_individual", "reverse_is_stated"], run: (tc: any) => calcGuard(tc, otherFactsFieldTypes, "mirror_is_concluded", () => { tc.mirror_is_concluded = calcOtherFactsMirrorIsConcluded(tc as OtherFactsRow); }) },],
+    lookups: [
+      { field: "symmetric_is_on", target: "reasoning", ret: "symmetric_is_on", key: "reasoning", match: "reasoning_id" },
+      { field: "property_is_symmetric", target: "other_properties", ret: "is_symmetric", key: "property", match: "other_property_id" },
+      { field: "property_is_individual", target: "other_properties", ret: "value_is_individual", key: "property", match: "other_property_id" },],
+    aggregations: [
+      { field: "reverse_stated_count", op: "COUNTIFS", table: "other_facts", criteria: [{ range: "pair_key", kind: "field", field: "reverse_key" }] },] },
   { name: "OtherProperties", file: "other_properties", rulebookRows: 0, fields: otherPropertiesFieldTypes,
-    columns: { other_property_id: "OtherPropertyId", name: "Name", reasoning: "Reasoning", label: "Label", property_kind: "PropertyKind", datatype: "Datatype", domain_class: "DomainClass", range_class: "RangeClass", has_one_current_value: "HasOneCurrentValue", sort_order: "SortOrder", value_is_individual: "ValueIsIndividual", count_of_stated_facts: "CountOfStatedFacts" },
-    stored: ["other_property_id", "reasoning", "label", "property_kind", "datatype", "domain_class", "range_class", "has_one_current_value", "sort_order"],
+    columns: { other_property_id: "OtherPropertyId", name: "Name", reasoning: "Reasoning", label: "Label", property_kind: "PropertyKind", datatype: "Datatype", domain_class: "DomainClass", range_class: "RangeClass", has_one_current_value: "HasOneCurrentValue", is_symmetric: "IsSymmetric", sort_order: "SortOrder", value_is_individual: "ValueIsIndividual", count_of_stated_facts: "CountOfStatedFacts" },
+    stored: ["other_property_id", "reasoning", "label", "property_kind", "datatype", "domain_class", "range_class", "has_one_current_value", "is_symmetric", "sort_order"],
     compute: (row: any) => computeOtherProperties(row as OtherPropertiesRow),
     calcs: [
       { field: "name", deps: ["label"], run: (tc: any) => calcGuard(tc, otherPropertiesFieldTypes, "name", () => { tc.name = calcOtherPropertiesName(tc as OtherPropertiesRow); }) },
@@ -3036,7 +2868,7 @@ export const erbTables: TableSpec[] = [
     lookups: [],
     aggregations: [
       { field: "count_of_stated_facts", op: "COUNTIFS", table: "other_facts", criteria: [{ range: "property", kind: "field", field: "other_property_id" }] },] },
-  { name: "FactPatterns", file: "fact_patterns", rulebookRows: 46, fields: factPatternsFieldTypes,
+  { name: "FactPatterns", file: "fact_patterns", rulebookRows: 48, fields: factPatternsFieldTypes,
     columns: { fact_pattern_id: "FactPatternId", name: "Name", kind: "Kind", property: "Property", object_class: "ObjectClass", wording: "Wording", inverse_wording: "InverseWording", table_name: "TableName", subject_field: "SubjectField", object_field: "ObjectField", flag_field: "FlagField", in_effect_field: "InEffectField", seq_field: "SeqField", property_field: "PropertyField", source_table: "SourceTable", start_field: "StartField", end_field: "EndField", whole_field: "WholeField", rule: "Rule", count_field: "CountField", is_addition: "IsAddition", sort_order: "SortOrder" },
     stored: ["fact_pattern_id", "kind", "property", "object_class", "wording", "inverse_wording", "table_name", "subject_field", "object_field", "flag_field", "in_effect_field", "seq_field", "property_field", "source_table", "start_field", "end_field", "whole_field", "rule", "count_field", "is_addition", "sort_order"],
     compute: (row: any) => computeFactPatterns(row as FactPatternsRow),
@@ -3044,7 +2876,7 @@ export const erbTables: TableSpec[] = [
       { field: "name", deps: ["fact_pattern_id"], run: (tc: any) => calcGuard(tc, factPatternsFieldTypes, "name", () => { tc.name = calcFactPatternsName(tc as FactPatternsRow); }) },],
     lookups: [],
     aggregations: [] },
-  { name: "PageTexts", file: "page_texts", rulebookRows: 192, fields: pageTextsFieldTypes,
+  { name: "PageTexts", file: "page_texts", rulebookRows: 215, fields: pageTextsFieldTypes,
     columns: { page_text_id: "PageTextId", name: "Name", text: "Text" },
     stored: ["page_text_id", "text"],
     compute: (row: any) => computePageTexts(row as PageTextsRow),
@@ -3060,8 +2892,8 @@ export const erbTables: TableSpec[] = [
     lookups: [],
     aggregations: [] },
   { name: "ERBFields", file: "erb_fields", rulebookRows: 10, fields: eRBFieldsFieldTypes,
-    columns: { erb_field_id: "ERBFieldId", erb_table: "ERBTable", field_name: "FieldName", ontology_role: "OntologyRole", ontology_label: "OntologyLabel", type_of: "TypeOf", value_field: "ValueField", sub_class_of: "SubClassOf", intersection_of: "IntersectionOf", on_property: "OnProperty", on_inverse: "OnInverse", has_value: "HasValue", some_values_from: "SomeValuesFrom", more_than_from: "MoreThanFrom", on_class: "OnClass", disjoint_classes: "DisjointClasses" },
-    stored: ["erb_field_id", "erb_table", "field_name", "ontology_role", "ontology_label", "type_of", "value_field", "sub_class_of", "intersection_of", "on_property", "on_inverse", "has_value", "some_values_from", "more_than_from", "on_class", "disjoint_classes"],
+    columns: { erb_field_id: "ERBFieldId", erb_table: "ERBTable", field_name: "FieldName", ontology_role: "OntologyRole", ontology_label: "OntologyLabel", type_of: "TypeOf", value_field: "ValueField", sub_class_of: "SubClassOf", intersection_of: "IntersectionOf", on_property: "OnProperty", on_inverse: "OnInverse", has_value: "HasValue", some_values_from: "SomeValuesFrom", min_count_from: "MinCountFrom", on_class: "OnClass", disjoint_classes: "DisjointClasses", include: "Include" },
+    stored: ["erb_field_id", "erb_table", "field_name", "ontology_role", "ontology_label", "type_of", "value_field", "sub_class_of", "intersection_of", "on_property", "on_inverse", "has_value", "some_values_from", "min_count_from", "on_class", "disjoint_classes", "include"],
     compute: (row: any) => computeERBFields(row as ERBFieldsRow),
     calcs: [],
     lookups: [],
@@ -3091,7 +2923,6 @@ export const erbTables: TableSpec[] = [
 
 /** Materializes each vw_<entity>_closure view aggregations read. */
 export const erbClosures: ClosureSpec[] = [
-  { view: "vw_parenthoods_closure", source: "parenthoods", from: "parent", to: "child", filter: null },
 ];
 
 /**

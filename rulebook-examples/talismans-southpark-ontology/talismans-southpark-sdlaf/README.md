@@ -55,13 +55,13 @@ known (`IF(<condition>, TRUE())`).
 | Her rule | Here |
 |---|---|
 | **Inverse** (`isParentOf` and `isChildOf`) | Nothing more is stored: a parenthood is one row, read from the other end. `Parenthoods.ParentOfHolds` and `ChildOfHolds` say which of her two facts hold; `ParentOfIsConcluded` and `ChildOfIsConcluded` say which of them nobody stated. |
-| **Symmetric** (spouse, friend) | A marriage or a friendship has no direction: `MirrorHolds` on the row, and `MirrorIsConcluded` unless the other one stated it too. |
+| **Symmetric** (spouse, friend) | A marriage or a friendship has no direction: one row, read from either end, and `MirrorIsConcluded` when the Symmetric rule is on and the other one did not state it too. |
 | **Property chain** (`isGrandparentOf`) | `Grandparenthoods`: every ordered pair of parenthoods is a candidate row (a formula cannot add a row), and it `Holds` when both parenthoods hold and the first one's child is the second one's parent. Two paths between the same two people are one conclusion (`IsConcluded`). |
 | **Domain and range** | Class membership is a formula, because it is concluded: `Individuals.IsStudent` (asserted, or attends something, or has a grade level or a role: `IsStudentByDomain`; her page concludes Person here, and this rebuild Student, owner 2026-12-04) and `IsSchool` (asserted, or someone attends it). `IsStudentConcluded` and `IsSchoolConcluded` are the ones nobody stated. |
 | **Subclass** (added: a Student is a kind of Person) | `Individuals.IsPersonBySubclass`: the rule is on and the individual is a Student. `IsPerson` is asserted or that; `IsPersonConcluded` unless somebody stated it. |
 | **Disjoint** | `Parenthoods.IsContradiction`: the parent is also the child's spouse, stated or mirrored. `Reasoning.IsConsistent` rolls it up. |
 | **Subproperty** (added: `isParentOf` is a subproperty of `isAncestorOf`) | `Ancestries.FollowsFromParenthood`: the rule is on and a parenthood between the two holds as parent-of (`Parenthoods.ParentOfHolds`, so a parent known only from the child's end waits for the Inverse rule). `IsConcludedFromParenthood` unless somebody stated the ancestor outright. |
-| **Transitive** (added: `isAncestorOf` is transitive) | `AncestryPaths`: two ancestries that meet in the middle are a candidate for the ancestry they make up. The rule is applied in six rounds (`Ancestries.HoldsAfterRound1` to `6`), each reading what held after the one before, so the reach doubles: 2 links, 4, 8, up to 64. `IsConcludedThroughOthers` is the conclusion; `Reasoning.CountOfPendingAncestries` counts the paths whose halves hold and whose whole does not, and `IsComplete` says there is none. |
+| **Transitive** (added: `isAncestorOf` is transitive) | `AncestryPaths`: two ancestries that meet in the middle are a candidate for the ancestry they make up. The rule is applied in three rounds (`Ancestries.HoldsAfterRound1` to `3`), each reading what held after the one before, so the reach doubles: 2 links, 4, 8. `IsConcludedThroughOthers` is the conclusion; `Reasoning.CountOfPendingAncestries` counts the paths whose halves hold and whose whole does not, and `IsComplete` says there is none. |
 | One current value (grade, role) | Time, not a flag: the record stated last is the only one that can be in effect, and it can be switched off. Switching it off does not bring an earlier one back (that is how her page behaves). |
 
 **Why the Transitive rule is rounds and not a closure field.** A closure field
@@ -71,24 +71,16 @@ rule applies: a stated one, or a parenthood that holds as parent-of with the Sub
 on. That is computed (two switches, and which end stated the parenthood), and
 `rulebook-to-xlsx` refuses to close over a computed column or a computed filter, because a
 workbook formula cannot compute a closure: the model's workbook would stop building (root
-finding `cr-27-05`). The rounds reach every line of up to 64 links; her ontology's own six
+finding `cr-27-05`). The rounds reach every line of up to 8 links; her ontology's own three
 rounds reach at most that (its first links arrive a round or two later), so whenever her
-ontology finishes, the two say the same.
+ontology finishes, the two say the same. The two always have the same number of rounds:
+`python3 ../tools/set-rounds.py <n>` writes both (three since 2026-12-08).
 
-**And the model has a true closure too, for what a closure can say.**
-`Parenthoods.LineageClosure` is the family tree as recorded: everybody a parenthood row leads
-to, at any depth, with no rounds and no limit, computed by each engine's own means (a recursive
-query in Postgres, a property path in the OWL rules, a traversal in TypeScript and Python, a
-sheet of pairs in the workbook). It reads every parenthood on record, whichever end stated it,
-and asks no rule, so it is not the Transitive rule's answer and is not shown as one:
-`Individuals.RecordedDescendantCount` and `RecordedAncestorCount` count it, while
-`DescendantCount` and `AncestorCount` count the ancestries the rules conclude (zero with both
-added rules off and nothing stated, as her ontology has it). Until 2026-12-01 those two counts
-read the closure, and so disagreed with the rules whenever a rule was off or a parenthood was
-stated only from the child's end. With Inverse, Subproperty and Transitive on and no ancestor
-stated outright the two mechanisms must give the same answer, and
-[`testing/test_sdlaf.py`](testing/test_sdlaf.py) holds the rounds to the closure on a line of
-five parents.
+`DescendantCount` and `AncestorCount` count the ancestries the rules conclude (zero with both added rules off and
+nothing stated, as her ontology has it). The model kept a closure of the parenthood rows as well (`LineageClosure`, the
+family tree as recorded, with `RecordedDescendantCount` and `RecordedAncestorCount`) until 2026-12-07, when it was
+removed because no page, pattern or kept formula read it. [`testing/test_sdlaf.py`](testing/test_sdlaf.py) holds the
+rounds on a line of five parents.
 
 **Postgres also lists every link as a reader of the database would ask for it.** Because the
 `ERBTables` rows say a marriage and a friendship are symmetric and a parenthood has the inverse
@@ -195,7 +187,7 @@ node --test ../testing/app/two-rulebooks.test.mjs          # this model against 
 ## Two things the build does for the rounds
 
 - **The round counts are cached** (`memo_fields` on the Postgres step in `effortless.json`:
-  `Ancestries.CountOfPathsInRound1` to `6`, `HoldingParenthoodCount`, `CountOfPendingPaths`).
+  `Ancestries.CountOfPathsInRound1` to `3`, `HoldingParenthoodCount`, `CountOfPendingPaths`).
   Each round reads the round before it for both halves of every path, so computed from
   nothing a round costs about ten times the one before; with the counts cached each is read
   once. Postgres fills the cache when a write is committed. A read inside the transaction

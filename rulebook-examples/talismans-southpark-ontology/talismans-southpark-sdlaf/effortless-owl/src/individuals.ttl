@@ -2282,7 +2282,8 @@ south-park-ontology-in-sdlaf:Individuals.Label a south-park-ontology-in-sdlaf:ER
     south-park-ontology-in-sdlaf:eRBFieldId "Individuals.Label" ;
     south-park-ontology-in-sdlaf:eRBTable "Individuals" ;
     south-park-ontology-in-sdlaf:fieldName "Label" ;
-    south-park-ontology-in-sdlaf:ontologyRole "label" .
+    south-park-ontology-in-sdlaf:ontologyRole "label" ;
+    south-park-ontology-in-sdlaf:include true .
 
 south-park-ontology-in-sdlaf:Individuals.IsAssertedPerson a south-park-ontology-in-sdlaf:ERBFields ;
     erb:key "Individuals.IsAssertedPerson" ;
@@ -2291,7 +2292,8 @@ south-park-ontology-in-sdlaf:Individuals.IsAssertedPerson a south-park-ontology-
     south-park-ontology-in-sdlaf:fieldName "IsAssertedPerson" ;
     south-park-ontology-in-sdlaf:ontologyRole "type" ;
     south-park-ontology-in-sdlaf:typeOf "Person" ;
-    south-park-ontology-in-sdlaf:disjointClasses "School" .
+    south-park-ontology-in-sdlaf:disjointClasses "School" ;
+    south-park-ontology-in-sdlaf:include true .
 
 south-park-ontology-in-sdlaf:Individuals.IsAssertedSchool a south-park-ontology-in-sdlaf:ERBFields ;
     erb:key "Individuals.IsAssertedSchool" ;
@@ -2299,7 +2301,8 @@ south-park-ontology-in-sdlaf:Individuals.IsAssertedSchool a south-park-ontology-
     south-park-ontology-in-sdlaf:eRBTable "Individuals" ;
     south-park-ontology-in-sdlaf:fieldName "IsAssertedSchool" ;
     south-park-ontology-in-sdlaf:ontologyRole "type" ;
-    south-park-ontology-in-sdlaf:typeOf "School" .
+    south-park-ontology-in-sdlaf:typeOf "School" ;
+    south-park-ontology-in-sdlaf:include true .
 
 south-park-ontology-in-sdlaf:Individuals.IsAssertedStudent a south-park-ontology-in-sdlaf:ERBFields ;
     erb:key "Individuals.IsAssertedStudent" ;
@@ -2308,7 +2311,8 @@ south-park-ontology-in-sdlaf:Individuals.IsAssertedStudent a south-park-ontology
     south-park-ontology-in-sdlaf:fieldName "IsAssertedStudent" ;
     south-park-ontology-in-sdlaf:ontologyRole "type" ;
     south-park-ontology-in-sdlaf:typeOf "Student" ;
-    south-park-ontology-in-sdlaf:subClassOf "Person" .
+    south-park-ontology-in-sdlaf:subClassOf "Person" ;
+    south-park-ontology-in-sdlaf:include true .
 
 south-park-ontology-in-sdlaf:Individuals.Age a south-park-ontology-in-sdlaf:ERBFields ;
     erb:key "Individuals.Age" ;
@@ -2316,7 +2320,8 @@ south-park-ontology-in-sdlaf:Individuals.Age a south-park-ontology-in-sdlaf:ERBF
     south-park-ontology-in-sdlaf:eRBTable "Individuals" ;
     south-park-ontology-in-sdlaf:fieldName "Age" ;
     south-park-ontology-in-sdlaf:ontologyRole "property" ;
-    south-park-ontology-in-sdlaf:ontologyLabel "hasAge" .
+    south-park-ontology-in-sdlaf:ontologyLabel "hasAge" ;
+    south-park-ontology-in-sdlaf:include true .
 
 south-park-ontology-in-sdlaf:Individuals.Portrait a south-park-ontology-in-sdlaf:ERBFields ;
     erb:key "Individuals.Portrait" ;
@@ -2324,21 +2329,24 @@ south-park-ontology-in-sdlaf:Individuals.Portrait a south-park-ontology-in-sdlaf
     south-park-ontology-in-sdlaf:eRBTable "Individuals" ;
     south-park-ontology-in-sdlaf:fieldName "Portrait" ;
     south-park-ontology-in-sdlaf:ontologyRole "seeAlso" ;
-    south-park-ontology-in-sdlaf:valueField "Page" .
+    south-park-ontology-in-sdlaf:valueField "Page" ;
+    south-park-ontology-in-sdlaf:include true .
 
 south-park-ontology-in-sdlaf:Individuals.SortOrder a south-park-ontology-in-sdlaf:ERBFields ;
     erb:key "Individuals.SortOrder" ;
     south-park-ontology-in-sdlaf:eRBFieldId "Individuals.SortOrder" ;
     south-park-ontology-in-sdlaf:eRBTable "Individuals" ;
     south-park-ontology-in-sdlaf:fieldName "SortOrder" ;
-    south-park-ontology-in-sdlaf:ontologyRole "none" .
+    south-park-ontology-in-sdlaf:ontologyRole "none" ;
+    south-park-ontology-in-sdlaf:include true .
 
 south-park-ontology-in-sdlaf:Individuals.Reasoning a south-park-ontology-in-sdlaf:ERBFields ;
     erb:key "Individuals.Reasoning" ;
     south-park-ontology-in-sdlaf:eRBFieldId "Individuals.Reasoning" ;
     south-park-ontology-in-sdlaf:eRBTable "Individuals" ;
     south-park-ontology-in-sdlaf:fieldName "Reasoning" ;
-    south-park-ontology-in-sdlaf:ontologyRole "none" .
+    south-park-ontology-in-sdlaf:ontologyRole "none" ;
+    south-park-ontology-in-sdlaf:include true .
 
 south-park-ontology-in-sdlaf:Individuals.IsBigSchool a south-park-ontology-in-sdlaf:ERBFields ;
     erb:key "Individuals.IsBigSchool" ;
@@ -2350,8 +2358,9 @@ south-park-ontology-in-sdlaf:Individuals.IsBigSchool a south-park-ontology-in-sd
     south-park-ontology-in-sdlaf:intersectionOf "School" ;
     south-park-ontology-in-sdlaf:onProperty "attends" ;
     south-park-ontology-in-sdlaf:onInverse true ;
-    south-park-ontology-in-sdlaf:moreThanFrom "Reasoning.BigSchoolMoreThan" ;
-    south-park-ontology-in-sdlaf:onClass "Student" .
+    south-park-ontology-in-sdlaf:minCountFrom "Reasoning.BigSchoolAtLeast" ;
+    south-park-ontology-in-sdlaf:onClass "Student" ;
+    south-park-ontology-in-sdlaf:include true .
 
 south-park-ontology-in-sdlaf:Individuals.AttendsBigSchool a south-park-ontology-in-sdlaf:ERBFields ;
     erb:key "Individuals.AttendsBigSchool" ;
@@ -2361,7 +2370,8 @@ south-park-ontology-in-sdlaf:Individuals.AttendsBigSchool a south-park-ontology-
     south-park-ontology-in-sdlaf:ontologyRole "type" ;
     south-park-ontology-in-sdlaf:typeOf "BigSchoolStudent" ;
     south-park-ontology-in-sdlaf:onProperty "attends" ;
-    south-park-ontology-in-sdlaf:someValuesFrom "BigSchool" .
+    south-park-ontology-in-sdlaf:someValuesFrom "BigSchool" ;
+    south-park-ontology-in-sdlaf:include true .
 
 # === Individuals: ERBTables ===
 
@@ -3098,16 +3108,44 @@ south-park-ontology-in-sdlaf:defined-isA-BigSchoolStudent a south-park-ontology-
     south-park-ontology-in-sdlaf:isAddition true ;
     south-park-ontology-in-sdlaf:sortOrder 45 .
 
-south-park-ontology-in-sdlaf:FactPatterns-setting-BigSchoolMoreThan a south-park-ontology-in-sdlaf:FactPatterns ;
-    erb:key "setting:BigSchoolMoreThan" ;
-    south-park-ontology-in-sdlaf:factPatternId "setting:BigSchoolMoreThan" ;
+south-park-ontology-in-sdlaf:defined-isA-EmptyBuilding a south-park-ontology-in-sdlaf:FactPatterns ;
+    erb:key "defined:isA:EmptyBuilding" ;
+    south-park-ontology-in-sdlaf:factPatternId "defined:isA:EmptyBuilding" ;
+    south-park-ontology-in-sdlaf:kind "defined" ;
+    south-park-ontology-in-sdlaf:property "isA" ;
+    south-park-ontology-in-sdlaf:objectClass "EmptyBuilding" ;
+    south-park-ontology-in-sdlaf:wording "is a" ;
+    south-park-ontology-in-sdlaf:tableName "Individuals" ;
+    south-park-ontology-in-sdlaf:subjectField "IndividualId" ;
+    south-park-ontology-in-sdlaf:flagField "IsEmptyBuilding" ;
+    south-park-ontology-in-sdlaf:isAddition true ;
+    south-park-ontology-in-sdlaf:sortOrder 48 .
+
+south-park-ontology-in-sdlaf:FactPatterns-setting-BigSchoolAtLeast a south-park-ontology-in-sdlaf:FactPatterns ;
+    erb:key "setting:BigSchoolAtLeast" ;
+    south-park-ontology-in-sdlaf:factPatternId "setting:BigSchoolAtLeast" ;
     south-park-ontology-in-sdlaf:kind "setting" ;
-    south-park-ontology-in-sdlaf:property "BigSchoolMoreThan" ;
-    south-park-ontology-in-sdlaf:wording "A big school has more students than" ;
+    south-park-ontology-in-sdlaf:property "BigSchoolAtLeast" ;
+    south-park-ontology-in-sdlaf:wording "A big school has at least" ;
     south-park-ontology-in-sdlaf:tableName "Reasoning" ;
-    south-park-ontology-in-sdlaf:objectField "BigSchoolMoreThan" ;
+    south-park-ontology-in-sdlaf:objectField "BigSchoolAtLeast" ;
     south-park-ontology-in-sdlaf:isAddition true ;
     south-park-ontology-in-sdlaf:sortOrder 46 .
+
+south-park-ontology-in-sdlaf:concluded-other-symmetric a south-park-ontology-in-sdlaf:FactPatterns ;
+    erb:key "concluded:other:symmetric" ;
+    south-park-ontology-in-sdlaf:factPatternId "concluded:other:symmetric" ;
+    south-park-ontology-in-sdlaf:kind "conclusion" ;
+    south-park-ontology-in-sdlaf:wording "other symmetric links" ;
+    south-park-ontology-in-sdlaf:tableName "OtherFacts" ;
+    south-park-ontology-in-sdlaf:subjectField "ObjectText" ;
+    south-park-ontology-in-sdlaf:objectField "Subject" ;
+    south-park-ontology-in-sdlaf:flagField "MirrorIsConcluded" ;
+    south-park-ontology-in-sdlaf:propertyField "Property" ;
+    south-park-ontology-in-sdlaf:rule "symmetric" ;
+    south-park-ontology-in-sdlaf:countField "CountOfMirroredOtherFacts" ;
+    south-park-ontology-in-sdlaf:isAddition false ;
+    south-park-ontology-in-sdlaf:sortOrder 47 .
 
 # === Individuals: Friendships ===
 
@@ -3354,6 +3392,11 @@ south-park-ontology-in-sdlaf:inferences-hint a south-park-ontology-in-sdlaf:Page
     erb:key "inferences-hint" ;
     south-park-ontology-in-sdlaf:pageTextId "inferences-hint" ;
     south-park-ontology-in-sdlaf:text "Facts nobody stated, concluded by the rules that are on." .
+
+south-park-ontology-in-sdlaf:defined-title a south-park-ontology-in-sdlaf:PageTexts ;
+    erb:key "defined-title" ;
+    south-park-ontology-in-sdlaf:pageTextId "defined-title" ;
+    south-park-ontology-in-sdlaf:text "What is defined" .
 
 south-park-ontology-in-sdlaf:none-concluded a south-park-ontology-in-sdlaf:PageTexts ;
     erb:key "none-concluded" ;
@@ -3635,6 +3678,16 @@ south-park-ontology-in-sdlaf:import-schema a south-park-ontology-in-sdlaf:PageTe
     south-park-ontology-in-sdlaf:pageTextId "import-schema" ;
     south-park-ontology-in-sdlaf:text "The workbook also changes the model itself ({count} fields or formulas). Those are not loaded here: change them in the rulebook." .
 
+south-park-ontology-in-sdlaf:imported-linkml a south-park-ontology-in-sdlaf:PageTexts ;
+    erb:key "imported-linkml" ;
+    south-park-ontology-in-sdlaf:pageTextId "imported-linkml" ;
+    south-park-ontology-in-sdlaf:text "The LinkML data was read. {rows} rows of Talisman's ontology changed to match it." .
+
+south-park-ontology-in-sdlaf:import-stale-linkml a south-park-ontology-in-sdlaf:PageTexts ;
+    erb:key "import-stale-linkml" ;
+    south-park-ontology-in-sdlaf:pageTextId "import-stale-linkml" ;
+    south-park-ontology-in-sdlaf:text "The facts changed while the LinkML data was being read, so it was not loaded. Import it again." .
+
 south-park-ontology-in-sdlaf:aria-views a south-park-ontology-in-sdlaf:PageTexts ;
     erb:key "aria-views" ;
     south-park-ontology-in-sdlaf:pageTextId "aria-views" ;
@@ -3714,6 +3767,41 @@ south-park-ontology-in-sdlaf:add-fact-whom a south-park-ontology-in-sdlaf:PageTe
     erb:key "add-fact-whom" ;
     south-park-ontology-in-sdlaf:pageTextId "add-fact-whom" ;
     south-park-ontology-in-sdlaf:text "Whom" .
+
+south-park-ontology-in-sdlaf:add-property-title a south-park-ontology-in-sdlaf:PageTexts ;
+    erb:key "add-property-title" ;
+    south-park-ontology-in-sdlaf:pageTextId "add-property-title" ;
+    south-park-ontology-in-sdlaf:text "Add a property" .
+
+south-park-ontology-in-sdlaf:add-property-name a south-park-ontology-in-sdlaf:PageTexts ;
+    erb:key "add-property-name" ;
+    south-park-ontology-in-sdlaf:pageTextId "add-property-name" ;
+    south-park-ontology-in-sdlaf:text "name it, like favorite color" .
+
+south-park-ontology-in-sdlaf:add-property-text a south-park-ontology-in-sdlaf:PageTexts ;
+    erb:key "add-property-text" ;
+    south-park-ontology-in-sdlaf:pageTextId "add-property-text" ;
+    south-park-ontology-in-sdlaf:text "text" .
+
+south-park-ontology-in-sdlaf:add-property-number a south-park-ontology-in-sdlaf:PageTexts ;
+    erb:key "add-property-number" ;
+    south-park-ontology-in-sdlaf:pageTextId "add-property-number" ;
+    south-park-ontology-in-sdlaf:text "number" .
+
+south-park-ontology-in-sdlaf:add-property-person a south-park-ontology-in-sdlaf:PageTexts ;
+    erb:key "add-property-person" ;
+    south-park-ontology-in-sdlaf:pageTextId "add-property-person" ;
+    south-park-ontology-in-sdlaf:text "another person or place" .
+
+south-park-ontology-in-sdlaf:add-property-button a south-park-ontology-in-sdlaf:PageTexts ;
+    erb:key "add-property-button" ;
+    south-park-ontology-in-sdlaf:pageTextId "add-property-button" ;
+    south-park-ontology-in-sdlaf:text "Add property" .
+
+south-park-ontology-in-sdlaf:add-property-done a south-park-ontology-in-sdlaf:PageTexts ;
+    erb:key "add-property-done" ;
+    south-park-ontology-in-sdlaf:pageTextId "add-property-done" ;
+    south-park-ontology-in-sdlaf:text "{name} is a property of the town now: every card can state it" .
 
 south-park-ontology-in-sdlaf:add-fact-value a south-park-ontology-in-sdlaf:PageTexts ;
     erb:key "add-fact-value" ;
@@ -3968,7 +4056,7 @@ south-park-ontology-in-sdlaf:ontology-hint a south-park-ontology-in-sdlaf:PageTe
 south-park-ontology-in-sdlaf:ontology-download-owl a south-park-ontology-in-sdlaf:PageTexts ;
     erb:key "ontology-download-owl" ;
     south-park-ontology-in-sdlaf:pageTextId "ontology-download-owl" ;
-    south-park-ontology-in-sdlaf:text "Download the town as OWL (Turtle)" .
+    south-park-ontology-in-sdlaf:text "Download the town's model as OWL (read only)" .
 
 south-park-ontology-in-sdlaf:ontology-download-shacl a south-park-ontology-in-sdlaf:PageTexts ;
     erb:key "ontology-download-shacl" ;
@@ -4205,6 +4293,11 @@ south-park-ontology-in-sdlaf:class-name-BigSchoolStudent a south-park-ontology-i
     south-park-ontology-in-sdlaf:pageTextId "class-name-BigSchoolStudent" ;
     south-park-ontology-in-sdlaf:text "At a big school" .
 
+south-park-ontology-in-sdlaf:class-name-EmptyBuilding a south-park-ontology-in-sdlaf:PageTexts ;
+    erb:key "class-name-EmptyBuilding" ;
+    south-park-ontology-in-sdlaf:pageTextId "class-name-EmptyBuilding" ;
+    south-park-ontology-in-sdlaf:text "Empty building" .
+
 south-park-ontology-in-sdlaf:class-defined a south-park-ontology-in-sdlaf:PageTexts ;
     erb:key "class-defined" ;
     south-park-ontology-in-sdlaf:pageTextId "class-defined" ;
@@ -4215,10 +4308,10 @@ south-park-ontology-in-sdlaf:defined-tag a south-park-ontology-in-sdlaf:PageText
     south-park-ontology-in-sdlaf:pageTextId "defined-tag" ;
     south-park-ontology-in-sdlaf:text "defined" .
 
-south-park-ontology-in-sdlaf:PageTexts-setting-BigSchoolMoreThan a south-park-ontology-in-sdlaf:PageTexts ;
-    erb:key "setting-BigSchoolMoreThan" ;
-    south-park-ontology-in-sdlaf:pageTextId "setting-BigSchoolMoreThan" ;
-    south-park-ontology-in-sdlaf:text "A big school has more students than" .
+south-park-ontology-in-sdlaf:PageTexts-setting-BigSchoolAtLeast a south-park-ontology-in-sdlaf:PageTexts ;
+    erb:key "setting-BigSchoolAtLeast" ;
+    south-park-ontology-in-sdlaf:pageTextId "setting-BigSchoolAtLeast" ;
+    south-park-ontology-in-sdlaf:text "A big school has at least" .
 
 south-park-ontology-in-sdlaf:settings-title a south-park-ontology-in-sdlaf:PageTexts ;
     erb:key "settings-title" ;
@@ -4229,6 +4322,66 @@ south-park-ontology-in-sdlaf:link-instead a south-park-ontology-in-sdlaf:PageTex
     erb:key "link-instead" ;
     south-park-ontology-in-sdlaf:pageTextId "link-instead" ;
     south-park-ontology-in-sdlaf:text "{sentence}, instead of {old}" .
+
+south-park-ontology-in-sdlaf:bench-title a south-park-ontology-in-sdlaf:PageTexts ;
+    erb:key "bench-title" ;
+    south-park-ontology-in-sdlaf:pageTextId "bench-title" ;
+    south-park-ontology-in-sdlaf:text "Not linked to anyone yet: drag from the ring around one of them to somebody" .
+
+south-park-ontology-in-sdlaf:key-help-graph a south-park-ontology-in-sdlaf:PageTexts ;
+    erb:key "key-help-graph" ;
+    south-park-ontology-in-sdlaf:pageTextId "key-help-graph" ;
+    south-park-ontology-in-sdlaf:text "Drag a person to move them. Drag from the ring around a person to another to state a link between them. Click a link to change it or take it away. Click a person to pick them, and anywhere else to let go. Point at a person's pencil to edit them and their facts." .
+
+south-park-ontology-in-sdlaf:node-edit a south-park-ontology-in-sdlaf:PageTexts ;
+    erb:key "node-edit" ;
+    south-park-ontology-in-sdlaf:pageTextId "node-edit" ;
+    south-park-ontology-in-sdlaf:text "Edit {name} and their facts" .
+
+south-park-ontology-in-sdlaf:link-retarget a south-park-ontology-in-sdlaf:PageTexts ;
+    erb:key "link-retarget" ;
+    south-park-ontology-in-sdlaf:pageTextId "link-retarget" ;
+    south-park-ontology-in-sdlaf:text "{start} someone else:" .
+
+south-park-ontology-in-sdlaf:tables-rows a south-park-ontology-in-sdlaf:PageTexts ;
+    erb:key "tables-rows" ;
+    south-park-ontology-in-sdlaf:pageTextId "tables-rows" ;
+    south-park-ontology-in-sdlaf:text "{count} rows" .
+
+south-park-ontology-in-sdlaf:tables-hidden a south-park-ontology-in-sdlaf:PageTexts ;
+    erb:key "tables-hidden" ;
+    south-park-ontology-in-sdlaf:pageTextId "tables-hidden" ;
+    south-park-ontology-in-sdlaf:text "{count} candidate rows that nothing uses are not shown" .
+
+south-park-ontology-in-sdlaf:tables-filter a south-park-ontology-in-sdlaf:PageTexts ;
+    erb:key "tables-filter" ;
+    south-park-ontology-in-sdlaf:pageTextId "tables-filter" ;
+    south-park-ontology-in-sdlaf:text "Only the rows in use" .
+
+south-park-ontology-in-sdlaf:tables-own a south-park-ontology-in-sdlaf:PageTexts ;
+    erb:key "tables-own" ;
+    south-park-ontology-in-sdlaf:pageTextId "tables-own" ;
+    south-park-ontology-in-sdlaf:text "The town" .
+
+south-park-ontology-in-sdlaf:tables-other a south-park-ontology-in-sdlaf:PageTexts ;
+    erb:key "tables-other" ;
+    south-park-ontology-in-sdlaf:pageTextId "tables-other" ;
+    south-park-ontology-in-sdlaf:text "Behind the page" .
+
+south-park-ontology-in-sdlaf:link-from a south-park-ontology-in-sdlaf:PageTexts ;
+    erb:key "link-from" ;
+    south-park-ontology-in-sdlaf:pageTextId "link-from" ;
+    south-park-ontology-in-sdlaf:text "Drag from this ring to somebody to link {name} to them" .
+
+south-park-ontology-in-sdlaf:follows-resize a south-park-ontology-in-sdlaf:PageTexts ;
+    erb:key "follows-resize" ;
+    south-park-ontology-in-sdlaf:pageTextId "follows-resize" ;
+    south-park-ontology-in-sdlaf:text "Drag to give What follows more or less room; double-click to put it back" .
+
+south-park-ontology-in-sdlaf:pop-help a south-park-ontology-in-sdlaf:PageTexts ;
+    erb:key "pop-help" ;
+    south-park-ontology-in-sdlaf:pageTextId "pop-help" ;
+    south-park-ontology-in-sdlaf:text "How to edit the graph" .
 
 # === Individuals: Parenthoods ===
 
@@ -4267,9 +4420,6 @@ south-park-ontology-in-sdlaf:Portraits-Marvin a south-park-ontology-in-sdlaf:Por
     south-park-ontology-in-sdlaf:displayName "Marvin Marsh" ;
     south-park-ontology-in-sdlaf:page "https://southpark.fandom.com/wiki/Marvin_Marsh" ;
     south-park-ontology-in-sdlaf:image "https://static.wikia.nocookie.net/southpark/images/d/db/Marsh-family-grandpa-marsh-w-purple-blanket.png/revision/latest" ;
-    south-park-ontology-in-sdlaf:crop "48 -5 280 280" ;
-    south-park-ontology-in-sdlaf:width 375 ;
-    south-park-ontology-in-sdlaf:height 536 ;
     south-park-ontology-in-sdlaf:sortOrder 1 .
 
 south-park-ontology-in-sdlaf:Portraits-Randy a south-park-ontology-in-sdlaf:Portraits ;
@@ -4278,9 +4428,6 @@ south-park-ontology-in-sdlaf:Portraits-Randy a south-park-ontology-in-sdlaf:Port
     south-park-ontology-in-sdlaf:displayName "Randy Marsh" ;
     south-park-ontology-in-sdlaf:page "https://southpark.fandom.com/wiki/Randy_Marsh" ;
     south-park-ontology-in-sdlaf:image "https://static.wikia.nocookie.net/southparkfanon/images/d/d6/Randy_Marsh.png/revision/latest" ;
-    south-park-ontology-in-sdlaf:crop "0 -10 428 428" ;
-    south-park-ontology-in-sdlaf:width 428 ;
-    south-park-ontology-in-sdlaf:height 1057 ;
     south-park-ontology-in-sdlaf:sortOrder 2 .
 
 south-park-ontology-in-sdlaf:Portraits-Sharon a south-park-ontology-in-sdlaf:Portraits ;
@@ -4289,9 +4436,6 @@ south-park-ontology-in-sdlaf:Portraits-Sharon a south-park-ontology-in-sdlaf:Por
     south-park-ontology-in-sdlaf:displayName "Sharon Marsh" ;
     south-park-ontology-in-sdlaf:page "https://southpark.fandom.com/wiki/Sharon_Marsh" ;
     south-park-ontology-in-sdlaf:image "https://static.wikia.nocookie.net/southpark/images/9/99/Sharon_Marsh.png/revision/latest" ;
-    south-park-ontology-in-sdlaf:crop "20 -10 390 390" ;
-    south-park-ontology-in-sdlaf:width 439 ;
-    south-park-ontology-in-sdlaf:height 1049 ;
     south-park-ontology-in-sdlaf:sortOrder 3 .
 
 south-park-ontology-in-sdlaf:Portraits-Stan a south-park-ontology-in-sdlaf:Portraits ;
@@ -4300,9 +4444,6 @@ south-park-ontology-in-sdlaf:Portraits-Stan a south-park-ontology-in-sdlaf:Portr
     south-park-ontology-in-sdlaf:displayName "Stan Marsh" ;
     south-park-ontology-in-sdlaf:page "https://southpark.fandom.com/wiki/Stan_Marsh" ;
     south-park-ontology-in-sdlaf:image "https://static.wikia.nocookie.net/southpark/images/c/c6/Stan-marsh-0.png/revision/latest" ;
-    south-park-ontology-in-sdlaf:crop "-35 -10 735 735" ;
-    south-park-ontology-in-sdlaf:width 663 ;
-    south-park-ontology-in-sdlaf:height 1037 ;
     south-park-ontology-in-sdlaf:sortOrder 4 .
 
 south-park-ontology-in-sdlaf:Portraits-Shelly a south-park-ontology-in-sdlaf:Portraits ;
@@ -4311,9 +4452,6 @@ south-park-ontology-in-sdlaf:Portraits-Shelly a south-park-ontology-in-sdlaf:Por
     south-park-ontology-in-sdlaf:displayName "Shelley Marsh" ;
     south-park-ontology-in-sdlaf:page "https://southpark.fandom.com/wiki/Shelley_Marsh" ;
     south-park-ontology-in-sdlaf:image "https://static.wikia.nocookie.net/southpark/images/3/3b/Shelly.png/revision/latest" ;
-    south-park-ontology-in-sdlaf:crop "-20 -10 760 760" ;
-    south-park-ontology-in-sdlaf:width 720 ;
-    south-park-ontology-in-sdlaf:height 1064 ;
     south-park-ontology-in-sdlaf:sortOrder 5 .
 
 south-park-ontology-in-sdlaf:Portraits-Kyle a south-park-ontology-in-sdlaf:Portraits ;
@@ -4322,9 +4460,6 @@ south-park-ontology-in-sdlaf:Portraits-Kyle a south-park-ontology-in-sdlaf:Portr
     south-park-ontology-in-sdlaf:displayName "Kyle Broflovski" ;
     south-park-ontology-in-sdlaf:page "https://southpark.fandom.com/wiki/Kyle_Broflovski" ;
     south-park-ontology-in-sdlaf:image "https://static.wikia.nocookie.net/southpark/images/9/95/Kyle-broflovski.png/revision/latest?cb=20190411033301" ;
-    south-park-ontology-in-sdlaf:crop "-20 -10 790 790" ;
-    south-park-ontology-in-sdlaf:width 753 ;
-    south-park-ontology-in-sdlaf:height 935 ;
     south-park-ontology-in-sdlaf:sortOrder 6 .
 
 south-park-ontology-in-sdlaf:Portraits-SouthParkElementary a south-park-ontology-in-sdlaf:Portraits ;
@@ -4333,9 +4468,6 @@ south-park-ontology-in-sdlaf:Portraits-SouthParkElementary a south-park-ontology
     south-park-ontology-in-sdlaf:displayName "South Park Elementary" ;
     south-park-ontology-in-sdlaf:page "https://southpark.fandom.com/wiki/South_Park_Elementary" ;
     south-park-ontology-in-sdlaf:image "https://static.wikia.nocookie.net/southpark/images/1/12/School_7.png/revision/latest?cb=20180414152359" ;
-    south-park-ontology-in-sdlaf:crop "420 0 1080 1080" ;
-    south-park-ontology-in-sdlaf:width 1920 ;
-    south-park-ontology-in-sdlaf:height 1080 ;
     south-park-ontology-in-sdlaf:sortOrder 7 .
 
 south-park-ontology-in-sdlaf:Kenny a south-park-ontology-in-sdlaf:Portraits ;
@@ -4344,9 +4476,6 @@ south-park-ontology-in-sdlaf:Kenny a south-park-ontology-in-sdlaf:Portraits ;
     south-park-ontology-in-sdlaf:displayName "Kenny McCormick" ;
     south-park-ontology-in-sdlaf:page "https://southpark.fandom.com/wiki/Kenny_McCormick" ;
     south-park-ontology-in-sdlaf:image "https://static.wikia.nocookie.net/southpark/images/f/f3/Kenny-mccormick.png/revision/latest" ;
-    south-park-ontology-in-sdlaf:crop "10 0 840 840" ;
-    south-park-ontology-in-sdlaf:width 858 ;
-    south-park-ontology-in-sdlaf:height 948 ;
     south-park-ontology-in-sdlaf:sortOrder 8 .
 
 south-park-ontology-in-sdlaf:Butters a south-park-ontology-in-sdlaf:Portraits ;
@@ -4355,9 +4484,6 @@ south-park-ontology-in-sdlaf:Butters a south-park-ontology-in-sdlaf:Portraits ;
     south-park-ontology-in-sdlaf:displayName "Butters Stotch" ;
     south-park-ontology-in-sdlaf:page "https://southpark.fandom.com/wiki/Butters_Stotch" ;
     south-park-ontology-in-sdlaf:image "https://static.wikia.nocookie.net/southpark/images/0/06/ButtersStotch.png/revision/latest" ;
-    south-park-ontology-in-sdlaf:crop "-20 -10 670 670" ;
-    south-park-ontology-in-sdlaf:width 627 ;
-    south-park-ontology-in-sdlaf:height 992 ;
     south-park-ontology-in-sdlaf:sortOrder 9 .
 
 south-park-ontology-in-sdlaf:Ike a south-park-ontology-in-sdlaf:Portraits ;
@@ -4366,9 +4492,6 @@ south-park-ontology-in-sdlaf:Ike a south-park-ontology-in-sdlaf:Portraits ;
     south-park-ontology-in-sdlaf:displayName "Ike Broflovski" ;
     south-park-ontology-in-sdlaf:page "https://southpark.fandom.com/wiki/Ike_Broflovski" ;
     south-park-ontology-in-sdlaf:image "https://static.wikia.nocookie.net/southpark/images/b/b7/Ike.png/revision/latest" ;
-    south-park-ontology-in-sdlaf:crop "-10 -10 405 405" ;
-    south-park-ontology-in-sdlaf:width 385 ;
-    south-park-ontology-in-sdlaf:height 480 ;
     south-park-ontology-in-sdlaf:sortOrder 10 .
 
 south-park-ontology-in-sdlaf:Cartman a south-park-ontology-in-sdlaf:Portraits ;
@@ -4377,9 +4500,6 @@ south-park-ontology-in-sdlaf:Cartman a south-park-ontology-in-sdlaf:Portraits ;
     south-park-ontology-in-sdlaf:displayName "Eric Cartman" ;
     south-park-ontology-in-sdlaf:page "https://southpark.fandom.com/wiki/Eric_Cartman" ;
     south-park-ontology-in-sdlaf:image "https://static.wikia.nocookie.net/southpark/images/c/c4/Eric-cartman.png/revision/latest" ;
-    south-park-ontology-in-sdlaf:crop "100 -10 800 800" ;
-    south-park-ontology-in-sdlaf:width 968 ;
-    south-park-ontology-in-sdlaf:height 891 ;
     south-park-ontology-in-sdlaf:sortOrder 11 .
 
 south-park-ontology-in-sdlaf:Sheila a south-park-ontology-in-sdlaf:Portraits ;
@@ -4388,9 +4508,6 @@ south-park-ontology-in-sdlaf:Sheila a south-park-ontology-in-sdlaf:Portraits ;
     south-park-ontology-in-sdlaf:displayName "Sheila Broflovski" ;
     south-park-ontology-in-sdlaf:page "https://southpark.fandom.com/wiki/Sheila_Broflovski" ;
     south-park-ontology-in-sdlaf:image "https://static.wikia.nocookie.net/southparkfanon/images/5/53/SheilaBroflovski.png/revision/latest" ;
-    south-park-ontology-in-sdlaf:crop "50 0 1400 1400" ;
-    south-park-ontology-in-sdlaf:width 1500 ;
-    south-park-ontology-in-sdlaf:height 2427 ;
     south-park-ontology-in-sdlaf:sortOrder 12 .
 
 south-park-ontology-in-sdlaf:Gerald a south-park-ontology-in-sdlaf:Portraits ;
@@ -4399,9 +4516,6 @@ south-park-ontology-in-sdlaf:Gerald a south-park-ontology-in-sdlaf:Portraits ;
     south-park-ontology-in-sdlaf:displayName "Gerald Broflovski" ;
     south-park-ontology-in-sdlaf:page "https://southpark.fandom.com/wiki/Gerald_Broflovski" ;
     south-park-ontology-in-sdlaf:image "https://static.wikia.nocookie.net/southpark/images/3/36/Gerald-broflovski.png/revision/latest" ;
-    south-park-ontology-in-sdlaf:crop "-5 -10 420 420" ;
-    south-park-ontology-in-sdlaf:width 410 ;
-    south-park-ontology-in-sdlaf:height 1038 ;
     south-park-ontology-in-sdlaf:sortOrder 13 .
 
 # === Individuals: Reasoning ===
@@ -4410,11 +4524,11 @@ south-park-ontology-in-sdlaf:south-park a south-park-ontology-in-sdlaf:Reasoning
     erb:key "south-park" ;
     south-park-ontology-in-sdlaf:reasoningId "south-park" ;
     south-park-ontology-in-sdlaf:label "South Park" ;
-    south-park-ontology-in-sdlaf:bigSchoolMoreThan 3 ;
+    south-park-ontology-in-sdlaf:bigSchoolAtLeast 3 ;
     south-park-ontology-in-sdlaf:inverseIsOn false ;
     south-park-ontology-in-sdlaf:symmetricIsOn false ;
     south-park-ontology-in-sdlaf:chainIsOn false ;
-    south-park-ontology-in-sdlaf:domainRangeIsOn false ;
+    south-park-ontology-in-sdlaf:domainRangeIsOn true ;
     south-park-ontology-in-sdlaf:disjointIsOn false ;
     south-park-ontology-in-sdlaf:subpropertyIsOn false ;
     south-park-ontology-in-sdlaf:transitiveIsOn false ;
@@ -4699,8 +4813,3 @@ south-park-ontology-in-sdlaf:a-student-is-a-person a south-park-ontology-in-sdla
     south-park-ontology-in-sdlaf:closedWorldSays "Nothing new to check: the rows hold one role for Butters, the one in effect." ;
     south-park-ontology-in-sdlaf:lesson "A class hierarchy carries membership upward: say what someone does in the words of the town (a role), and the class follows, and the broader class after it." ;
     south-park-ontology-in-sdlaf:sortOrder 6 .
-
-# === Junction-projected base edges (transitive closure seeds) ===
-south-park-ontology-in-sdlaf:Individuals-Marvin south-park-ontology-in-sdlaf:lineage south-park-ontology-in-sdlaf:Individuals-Randy .
-south-park-ontology-in-sdlaf:Individuals-Randy south-park-ontology-in-sdlaf:lineage south-park-ontology-in-sdlaf:Individuals-Stan .
-south-park-ontology-in-sdlaf:Individuals-Randy south-park-ontology-in-sdlaf:lineage south-park-ontology-in-sdlaf:Individuals-Shelly .

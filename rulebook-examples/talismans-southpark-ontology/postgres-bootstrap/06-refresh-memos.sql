@@ -13,9 +13,6 @@ BEGIN
   DELETE FROM erb_memo_statements_count_of_firings_in_round1;
   DELETE FROM erb_memo_statements_count_of_firings_in_round2;
   DELETE FROM erb_memo_statements_count_of_firings_in_round3;
-  DELETE FROM erb_memo_statements_count_of_firings_in_round4;
-  DELETE FROM erb_memo_statements_count_of_firings_in_round5;
-  DELETE FROM erb_memo_statements_count_of_firings_in_round6;
   DELETE FROM erb_memo_statements_count_of_pending_firings;
   DELETE FROM erb_memo_statements_first_round_one_order_key;
   DELETE FROM erb_memo_statements_first_fired_order_key;
@@ -39,9 +36,6 @@ BEGIN
   INSERT INTO erb_memo_statements_count_of_firings_in_round1(id, val) SELECT c.statement_id::text, calc_statements_count_of_firings_in_round1__compute(c.statement_id) FROM statements c;
   INSERT INTO erb_memo_statements_count_of_firings_in_round2(id, val) SELECT c.statement_id::text, calc_statements_count_of_firings_in_round2__compute(c.statement_id) FROM statements c;
   INSERT INTO erb_memo_statements_count_of_firings_in_round3(id, val) SELECT c.statement_id::text, calc_statements_count_of_firings_in_round3__compute(c.statement_id) FROM statements c;
-  INSERT INTO erb_memo_statements_count_of_firings_in_round4(id, val) SELECT c.statement_id::text, calc_statements_count_of_firings_in_round4__compute(c.statement_id) FROM statements c;
-  INSERT INTO erb_memo_statements_count_of_firings_in_round5(id, val) SELECT c.statement_id::text, calc_statements_count_of_firings_in_round5__compute(c.statement_id) FROM statements c;
-  INSERT INTO erb_memo_statements_count_of_firings_in_round6(id, val) SELECT c.statement_id::text, calc_statements_count_of_firings_in_round6__compute(c.statement_id) FROM statements c;
   INSERT INTO erb_memo_statements_count_of_pending_firings(id, val) SELECT c.statement_id::text, calc_statements_count_of_pending_firings__compute(c.statement_id) FROM statements c;
   INSERT INTO erb_memo_statements_first_round_one_order_key(id, val) SELECT c.statement_id::text, calc_statements_first_round_one_order_key__compute(c.statement_id) FROM statements c;
   INSERT INTO erb_memo_statements_first_fired_order_key(id, val) SELECT c.statement_id::text, calc_statements_first_fired_order_key__compute(c.statement_id) FROM statements c;

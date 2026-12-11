@@ -61,6 +61,39 @@ test('Add a row: open the new line, click into it, fill it in, add it', async ()
 
 // The rulebook file saved from outside while there are unsaved changes here: the page offers the
 // choice of which version to keep, and each button does what it says.
+// Owner, 2026-12-09: a fact added in the ontology form asked for its id and its graph, and then was nowhere to be seen.
+test('Add a row to Statements: the one graph is chosen, the id is made from the subject, the property and the object, and the fact is listed and stated', async () => {
+  const port = 43284;
+  const app = await startApp({ engine: 'typescript', port, env: { RULEBOOK_PATH: copyOfHub() } });
+  const page = await openPage(`http://127.0.0.1:${port}/admin.html`);
+  const cell = (f) => `document.querySelector('#new-row [data-new="${f}"]')`;
+  try {
+    await page.until(idle, 'the admin page, loaded');
+    await page.run(`document.querySelector('#tables [data-table="Statements"]').click()`);
+    await page.until(`document.getElementById('table-name').textContent === 'Statements' && !document.body.classList.contains('busy')`, 'the Statements table');
+    await page.run(`document.getElementById('add-row').click()`);
+    assert.equal(await page.run(`${cell('Graph')}.value`), 'south-park', 'the one graph there is, is chosen');
+    assert.deepEqual(await page.run(`[${cell('IsListed')}.checked, ${cell('IsStated')}.checked, ${cell('StatementId')}.readOnly, ${cell('StatementId')}.value]`), [true, true, true, ''], 'listed and stated to start with; the id is not typed');
+    await page.run(`(() => { for (const [f, v] of [['Subject', 'Kyle'], ['Property', 'isFriendOf'], ['ObjectThing', 'Shelly']]) { const el = ${cell("' + f + '")}; el.value = v; el.dispatchEvent(new Event('change', { bubbles: true })); } })()`);
+    assert.equal(await page.run(`${cell('StatementId')}.value`), 'Kyle|isFriendOf|Shelly', 'the id is made from the other three');
+    await page.run(`document.getElementById('new-row-add').click()`);
+    await page.until(`[...document.querySelectorAll('#grid tbody code')].some((c) => c.textContent === 'Kyle|isFriendOf|Shelly') || document.getElementById('message').classList.contains('bad')`, 'the added fact in the grid, as the grid opens (facts that hold)');
+    assert.equal(await page.run(`document.getElementById('message').classList.contains('bad') ? document.getElementById('message').textContent : ''`), '', 'no error is shown');
+    const fact = (await app.api('GET', '/api/page')).facts.find((f) => f.statement_id === 'Kyle|isFriendOf|Shelly');
+    assert.ok(fact && fact.is_in_effect, 'her page lists the fact, in effect');
+    // Sent with no id at all (another client of the API): the server makes the same one, and says what is missing.
+    const made = await app.api('POST', '/api/admin/tables/Statements/rows', { Graph: 'south-park', Subject: 'Kyle', Property: 'hasAge', ObjectValue: '9' });
+    assert.equal(made.row.StatementId, 'Kyle|hasAge|9');
+    await assert.rejects(app.api('POST', '/api/admin/tables/Statements/rows', { Graph: 'south-park', Subject: 'Shelly' }), /needs Subject, Property, ObjectThing or ObjectValue/);
+    // A fact that has its row already, sent as a new row with its box cleared or not said: it is stated, as the next in the sequence.
+    const seq = async (id) => (await app.api('GET', '/api/admin/tables/Statements')).rows.find((r) => r.StatementId === id);
+    const before = await seq('Kyle|isFriendOf|Shelly');
+    const again = await app.api('POST', '/api/admin/tables/Statements/rows', { Graph: 'south-park', Subject: 'Shelly', Property: 'isFriendOf', ObjectThing: 'Marvin' });
+    assert.deepEqual([again.row.StatementId, again.row.IsStated, again.row.IsListed], ['Shelly|isFriendOf|Marvin', true, true], 'a candidate sent as a new row is stated, not refused');
+    assert.ok(again.row.ActivationSeq > before.ActivationSeq, 'after the fact stated before it');
+  } finally { await page.close(); app.stop(); }
+});
+
 test('A conflict: the page asks which version to keep, and keeps the one chosen', async () => {
   const port = 43294, hub = copyOfHub();
   const read = () => JSON.parse(fs.readFileSync(hub, 'utf8'));
@@ -107,13 +140,13 @@ test('One header on every page: a change made anywhere is saved from anywhere', 
   const port = 43279, hub = copyOfHub();
   const read = () => JSON.parse(fs.readFileSync(hub, 'utf8'));
   const app = await startApp({ engine: 'typescript', port, env: { RULEBOOK_PATH: hub } });
-  const barOf = `(() => ({ save: document.getElementById('save').textContent, dirty: document.getElementById('unsaved').classList.contains('dirty'),
+  const barOf = `(() => ({ save: document.getElementById('save-label').textContent, badge: document.getElementById('save-badge').hidden ? '' : document.getElementById('save-badge').textContent, dirty: document.getElementById('unsaved').classList.contains('dirty'),
     disabled: document.getElementById('save').disabled, shown: !!document.getElementById('bar').offsetParent,
     form: document.getElementById('more-heading').textContent, engines: document.querySelectorAll('#engines [data-engine]').length }))()`;
   let page = await openPage(`http://127.0.0.1:${port}/admin.html`);
   try {
     await page.until(idle, 'the admin page, loaded');
-    assert.deepEqual(await page.run(barOf), { save: 'Saved', dirty: false, disabled: true, shown: true, form: 'The ontology form: everything else', engines: 3 });
+    assert.deepEqual(await page.run(barOf), { save: 'Saved', badge: '', dirty: false, disabled: true, shown: true, form: 'The ontology form: everything else', engines: 3 });
     // A change made on the model's page...
     await page.close();
     page = await openPage(`http://127.0.0.1:${port}/sdlaf.html`);
@@ -121,24 +154,31 @@ test('One header on every page: a change made anywhere is saved from anywhere', 
     assert.equal((await page.run(barOf)).form, 'The town as a model: everything else', 'More acts on the model there');
     await page.run(`document.querySelector('#rules input[data-rule="InverseIsOn"]').click()`);
     await page.until(`document.getElementById('unsaved').classList.contains('dirty')`, 'the bar counts the change');
-    const counted = (await page.run(barOf)).save;
-    assert.match(counted, /^Save \d+ changes?$/);
+    const counted = await page.run(barOf);
+    assert.match(counted.save, /^Save v\d+$/, 'the pill says which version Save makes');
+    assert.match(counted.badge, /^\d+$/, 'and the badge counts the changes');
     // ...is counted in the bar of the concept form, and saved from there.
     await page.close();
     page = await openPage(`http://127.0.0.1:${port}/concepts.html`);
-    await page.until(`document.getElementById('save').textContent === ${JSON.stringify(counted)}`, 'the same count on the concept form');
+    await page.until(`document.getElementById('save-label').textContent === ${JSON.stringify(counted.save)} && document.getElementById('save-badge').textContent === ${JSON.stringify(counted.badge)}`, 'the same count on the concept form');
     assert.equal(await page.run(`document.querySelector('#steps [aria-current="page"] .long').textContent`), '1 · The concept form');
-    await page.run(`document.getElementById('save').click()`);
-    await page.until(`!document.getElementById('unsaved').classList.contains('dirty') && /Saved/.test(document.getElementById('message').textContent)`, 'saved');
+    // Save opens the list of what is unsaved under the pill, with the name in focus; named and saved right there, with no navigation.
+    await page.run(`document.getElementById('save-caret').click()`);
+    await page.until(`!document.getElementById('save-pop').hidden && document.activeElement.id === 'save-name'`, 'the list opens and asks for a name');
+    assert.equal(await page.run(`location.pathname`), '/concepts.html');
+    assert.equal(await page.run(`document.getElementById('save-now').disabled`), true, 'a version needs a name');
+    await page.run(`(() => { const n = document.getElementById('save-name'); n.value = 'The rule on'; n.dispatchEvent(new Event('input', { bubbles: true })); document.getElementById('save-now').click(); })()`);
+    await page.until(`!document.getElementById('unsaved').classList.contains('dirty') && document.getElementById('save-label').textContent === 'Saved' && document.getElementById('save-pop').hidden`, 'saved, and still on the concept form');
+    assert.equal(await page.run(`location.pathname`), '/concepts.html');
     assert.equal(read().Rules.data.find((r) => r.RuleId === 'inverse').IsEnabled, false, 'the file is not written (Save keeps a version in the app\'s database)');
     assert.equal((await app.api('GET', '/api/page')).rules.find((r) => r.rule_id === 'inverse').is_enabled, true, 'and the rows, version 2, have the rule on');
     // Her explainer, tab 1, wears the same header: a fact switched there is saved from there.
     await page.close();
-    page = await openPage(`http://127.0.0.1:${port}/`);
+    page = await openPage(`http://127.0.0.1:${port}/index.html`);
     await page.until(`document.body.dataset.engine && document.querySelectorAll('#facts input[data-fact]').length`, 'her explainer');
     assert.equal((await page.run(barOf)).shown, true, 'the engine row is on her explainer');
     await page.run(`document.querySelector('#facts input[data-fact]').click()`);
-    await page.until(`/^Save \\d+ changes?$/.test(document.getElementById('save').textContent)`, 'tab 1 counts its change');
+    await page.until(`/^Save v\\d+$/.test(document.getElementById('save-label').textContent) && !document.getElementById('save-badge').hidden`, 'tab 1 counts its change');
   } finally {
     app.stop();
     await page.close();
@@ -382,6 +422,38 @@ test('The rulebook file page opens on what is stored, in the ontology\'s own tab
     await page.until(`[...document.querySelectorAll('#code .j-line code')].some((c) => c.textContent.includes('"name": "SubjectLabel"'))`, 'the computed fields, shown');
     assert.deepEqual(await keys(), Object.keys(row), 'the fact\'s line is the file\'s own');
     assert.equal(await page.run(`document.querySelectorAll('#code .j-fold').length`), 0, 'nothing is folded');
+  } finally {
+    app.stop();
+    await page.close();
+  }
+});
+
+// The walk through the forms starts from nothing switched on. Start blank is in the header of every tab: it switches
+// every fact and every rule off, deletes nothing, and leaves the result as unsaved changes (version 1 is still there).
+test('Start blank, in the header of every tab: every fact and every rule is switched off, nothing is deleted, and it is not saved', async () => {
+  const port = 43285, hub = copyOfHub();
+  const app = await startApp({ engine: 'typescript', port, env: { RULEBOOK_PATH: hub } });
+  let page = await openPage(`http://127.0.0.1:${port}/sdlaf.html`);
+  try {
+    await app.api('POST', '/api/rules/inverse/switch', { on: true });
+    await app.api('POST', '/api/rules/transitive/switch', { on: true });
+    const before = await app.api('GET', '/api/page');
+    assert.ok(before.facts.some((f) => f.is_in_effect), 'the seed has facts stated');
+    await page.until(`document.querySelectorAll('#cards .person').length === 7 && document.getElementById('blank')`, 'the model\'s page, with Start blank in its header');
+    assert.equal(await page.run(`document.getElementById('blank').textContent`), 'Start blank');
+    await page.run(`document.getElementById('blank').click()`);
+    await page.until(`/switched off/.test(document.getElementById('message').textContent)`, 'the header says what it did');
+    const after = await app.api('GET', '/api/page');
+    assert.deepEqual(after.facts.filter((f) => f.is_in_effect).map((f) => f.statement_id), [], 'no fact is stated');
+    assert.equal(after.edges.length, 0, 'so nothing holds, and the graph is empty');
+    assert.deepEqual([...after.rules, ...after.addedRules].filter((r) => r.is_enabled).map((r) => r.rule_id), [], 'no rule is on, hers or ours');
+    assert.equal(after.facts.length, before.facts.length, 'every fact is still listed');
+    assert.equal(await page.run(`document.getElementById('unsaved').classList.contains('dirty')`), true, 'it is unsaved, so version 1 is one Discard away');
+    // Her explainer wears the same header.
+    await page.close();
+    page = await openPage(`http://127.0.0.1:${port}/index.html`);
+    await page.until(`document.body.dataset.engine && document.getElementById('blank')`, 'her explainer');
+    assert.equal(await page.run(`document.querySelectorAll('#facts input[data-fact]:checked').length`), 0, 'her page shows no fact switched on');
   } finally {
     app.stop();
     await page.close();

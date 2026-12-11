@@ -7,7 +7,7 @@
   const { esc } = window.RulebookAdmin;
   // The header every page wears: the four tabs, Save, the engine, and More for the ontology form. Its
   // Save (with a name for the version) and Discard are this page's too.
-  const H = window.RulebookAdmin.header({ el: $('app-header'), step: 0, form: 'ontology', reload: () => load() });
+  const H = window.RulebookAdmin.header({ el: $('app-header'), step: 0, form: 'ontology', reload: () => load(), quiet: () => !!document.getElementById('version-name')?.value });
   let texts = {}, V = null;
   const T = (key, values) => {
     if (texts[key] == null) throw new Error(`The rulebook has no page text "${key}"`);
@@ -22,20 +22,64 @@
   const say = H.say;
   const short = (hash) => hash.slice(0, 12);
 
+  // Where a Save came from, and where it goes back to: the page you were on (a path of this app, never another site).
+  const asked = new URLSearchParams(location.search).get('return');
+  const goBack = /^\/(?!\/)/.test(asked || '') ? asked : null;
   function render() {
     $('current').textContent = [T('versions-current', { number: V.current, hash: short(V.hash) }), V.unsaved ? T('versions-unsaved', { count: V.unsaved }) : ''].filter(Boolean).join(' ');
-    $('list').innerHTML = [...V.versions].reverse().map((v) => {
+    // Unsaved changes are the next version, as a row of its own at the top: named (it must be) and saved, or discarded.
+    // Nothing else here works until it is one or the other.
+    const p = V.pending, typed = $('version-name')?.value ?? '';
+    $('locked').hidden = !p;
+    if (p) $('locked').textContent = T('versions-locked', { number: p.number });
+    const pending = !p ? '' : `<tr class="pending"><td><b>v${esc(p.number)}</b></td>` +
+      `<td>${p.twin ? esc(T('versions-twin-pending', { number: p.twin })) : `<input type="text" id="version-name" required autocomplete="off" placeholder="${esc(T('versions-name-placeholder'))}" aria-label="${esc(T('versions-col-name'))}">`}</td>` +
+      `<td></td><td>${esc(T('versions-pending', { count: V.unsaved }))}</td>` +
+      `<td><button type="button" class="primary" id="save-new"${p.twin ? '' : ' disabled'}>${esc(T('versions-save-new', { number: p.number }))}</button> <button type="button" class="danger" id="discard-new">${esc(T('admin-discard'))}</button></td></tr>`;
+    $('list').innerHTML = pending + [...V.versions].reverse().map((v) => {
       const here = v.number === V.current;
       const twin = [...V.versions].find((o) => o.hash === v.hash && o.number < v.number);
       const name = [v.number === 1 ? T('versions-original') : '', v.name || '', twin ? T('versions-same-as', { number: twin.number }) : ''].filter(Boolean).join(' · ');
       const when = v.savedAt ? new Date(v.savedAt).toLocaleString() : '';
-      const first = v.number === 1 ? '' : ` <button type="button" data-first="${v.number}">${esc(T('versions-make-first'))}</button>`;
-      const action = (here ? `<span class="off">${esc(T('versions-here'))}</span>` : `<button type="button" data-switch="${v.number}">${esc(T('versions-switch'))}</button>`) + first;
+      const off = p ? ' disabled' : '';
+      const first = v.number === 1 ? '' : ` <button type="button" data-first="${v.number}"${off}>${esc(T('versions-make-first'))}</button>`;
+      const take = here ? '' : ['data', 'rules'].map((part) => ` <button type="button" data-take="${part}" data-version="${v.number}" title="${esc(T(`versions-take-${part}-hint`))}"${off}>${esc(T(`versions-take-${part}`))}</button>`).join('');
+      const action = (here ? `<span class="off">${esc(T('versions-here'))}</span>` : `<button type="button" data-switch="${v.number}"${off}>${esc(T('versions-switch'))}</button>`) + take + first;
       return `<tr class="${here ? 'here' : ''}"><td><b>v${esc(v.number)}</b></td><td>${esc(name)}</td><td><code title="${esc(v.hash)}">${esc(short(v.hash))}</code></td><td>${esc(when)}</td><td>${action}</td></tr>`;
     }).join('');
+    $('reset').disabled = !!p;
+    const name = $('version-name');
+    if (name) {
+      name.value = typed;
+      const ready = () => { $('save-new').disabled = !name.value.trim(); };
+      ready();
+      name.addEventListener('input', ready);
+      name.addEventListener('keydown', (e) => { if (e.key === 'Enter' && name.value.trim()) $('save-new').click(); });
+      if (new URLSearchParams(location.search).has('save') || name === document.activeElement) name.focus();
+    }
   }
   async function load() { V = await api('GET', '/api/versions'); render(); }
 
+  // Saving names the version (it is required) and goes back to the page the Save came from, on the new version.
+  async function save() {
+    const name = $('version-name'), button = $('save-new');
+    if (name && !name.value.trim()) { say(T('versions-name-required'), true); name.focus(); return; }
+    button.disabled = true;
+    try {
+      const r = await api('POST', '/api/admin/save', { name: name ? name.value : '' });
+      await H.refresh();
+      if (goBack) { location.href = goBack; return; }
+      await load();
+      say(r.message);
+    } catch (err) { say(err.message, true); button.disabled = false; }
+  }
+  $('list').addEventListener('click', async (e) => {
+    if (e.target.closest('#save-new')) return save();
+    if (e.target.closest('#discard-new')) {
+      try { await api('POST', '/api/admin/discard'); await H.refresh(); await load(); } catch (err) { say(err.message, true); }
+    }
+    return null;
+  });
   $('reset').addEventListener('click', async () => {
     if (!window.confirm(T('versions-reset-confirm'))) return;
     try { const r = await api('POST', '/api/versions/reset'); V = r; render(); await H.refresh(); say(r.message); } catch (err) { say(err.message, true); }
@@ -46,6 +90,12 @@
       if (!window.confirm(T('versions-make-first-confirm', { number: f.dataset.first }))) return;
       f.disabled = true;
       try { const r = await api('POST', `/api/versions/${f.dataset.first}/make-first`); V = r; render(); await H.refresh(); say(r.message); } catch (err) { say(err.message, true); f.disabled = false; }
+      return;
+    }
+    const t = e.target.closest('[data-take]');
+    if (t) {
+      t.disabled = true;
+      try { const r = await api('POST', `/api/versions/${t.dataset.version}/take/${t.dataset.take}`); V = r; render(); await H.refresh(); say(r.message); } catch (err) { say(err.message, true); t.disabled = false; }
       return;
     }
     const b = e.target.closest('[data-switch]');

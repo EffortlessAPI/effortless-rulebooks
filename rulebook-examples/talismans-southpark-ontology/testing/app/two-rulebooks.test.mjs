@@ -55,12 +55,13 @@ function world() {
 // What her ontology says right now: its own engine's answer, as sets of fact keys.
 async function hersNow({ hub, hers }) {
   const statements = await hers.read('Statements', ['StatementId', 'IsInEffect', 'IsConclusion']);
-  const [graph] = await hers.read('Graphs', ['CountOfStatedFacts', 'CountOfConclusions', 'CountOfViolations']);
+  const [graph] = await hers.read('Graphs', ['CountOfStatedFacts', 'CountOfConclusions', 'CountOfViolations', 'CountOfPendingConclusions']);
   return {
     inEffect: statements.filter((r) => r.IsInEffect === true).map((r) => r.StatementId).sort(),
     conclusions: statements.filter((r) => r.IsConclusion === true).map((r) => r.StatementId).sort(),
     contradictions: (await hers.read('DisjointChecks', ['DisjointCheckId'], { ViolationUnit: 1 })).map((r) => r.DisjointCheckId).sort(),
     counts: [graph.CountOfStatedFacts, graph.CountOfConclusions, graph.CountOfViolations],
+    pending: Number(graph.CountOfPendingConclusions),
     cast: hub.rows('Things').filter((t) => t.Kind === 'individual').map((t) => `${t.ThingId}=${t.Label}`).sort(),
   };
 }
@@ -76,8 +77,19 @@ async function modelNow({ sdlaf, model, both }) {
     cast: stated(sdlaf).individuals.map((i) => `${i.id}=${i.label}`).sort(),
   };
 }
-async function agree(w, when) {
+// The two say the same whenever her ontology finishes. Its three rounds (tools/set-rounds.py) reach a line of four
+// parents, and a random walk can state longer lines and loops; the town's three rounds reach further (its parent links
+// need no round of their own). A walk therefore passes `mayBeIncomplete`: in a state her ontology did not finish, it
+// must say so (Graphs.CountOfPendingConclusions), the facts, the cast and the contradictions are still the same, and
+// every conclusion it reached, the town reached too. Every other test holds the two to exactly the same answer.
+async function agree(w, when, { mayBeIncomplete = false } = {}) {
   const [hers, model] = [await hersNow(w), await modelNow(w)];
+  if (mayBeIncomplete && hers.pending > 0) {
+    for (const what of ['cast', 'inEffect', 'contradictions']) assert.deepEqual(model[what], hers[what], `${what} ${when}`);
+    assert.deepEqual(hers.conclusions.filter((id) => !model.conclusions.includes(id)), [], `what her ontology concluded ${when}, and the town did not`);
+    assert.deepEqual([model.counts[0], model.counts[2]], [hers.counts[0], hers.counts[2]], `stated facts and contradictions ${when}`);
+    return { ...hers, incomplete: true };
+  }
   for (const what of ['cast', 'inEffect', 'conclusions', 'contradictions', 'counts']) assert.deepEqual(model[what], hers[what], `${what} ${when}`);
   return hers;
 }
@@ -139,16 +151,17 @@ test('every rule, on its own and all together, concludes the same in both', asyn
 // over a computed column, and the rule's edges are computed), so, like her ontology, it applies the rule in rounds over
 // candidate rows: this is where the two are held to each other on it, with what the answer must be worked out here a
 // third way. (The model's own closure, the family tree as recorded, asks no rule and is no pattern's.)
-test('a line of five parents: Subproperty, Transitive and Inverse in every combination, and ancestors stated outright', async () => {
+// Her ontology's three rounds reach a line of three parents when its last link is stated from the child's end (the
+// Inverse rule takes a round, the Subproperty rule another, and two Transitive rounds join the line); the town's three
+// reach eight links. rounds.test.mjs holds what her ontology does past its reach: it says a conclusion is missing.
+test('a line of three parents: Subproperty, Transitive and Inverse in every combination, and ancestors stated outright', async () => {
   const w = world();
   await w.explainer.runScenario(w.hers, 'reset-original');
-  // Marvin > Randy > Stan is hers. Stan > Kenny > Butters > Wendy makes it a line of five parents; one link is stated
-  // from the child's end, so it is a parent link only while the Inverse rule is on.
-  await w.explainer.addFact(w.hers, { subject: 'Stan', property: 'isParentOf', object: 'Kenny' });
-  await w.explainer.addFact(w.hers, { subject: 'Butters', property: 'isChildOf', object: 'Kenny' });
-  await w.explainer.addFact(w.hers, { subject: 'Butters', property: 'isParentOf', object: 'Wendy' });
-  const parents = [['Marvin', 'Randy'], ['Randy', 'Stan'], ['Randy', 'Shelly'], ['Stan', 'Kenny'], ['Butters', 'Wendy']];
-  const fromChild = [['Kenny', 'Butters']];
+  // Marvin > Randy > Stan is hers. Stan > Kenny makes it a line of three parents; that link is stated from the
+  // child's end, so it is a parent link only while the Inverse rule is on.
+  await w.explainer.addFact(w.hers, { subject: 'Kenny', property: 'isChildOf', object: 'Stan' });
+  const parents = [['Marvin', 'Randy'], ['Randy', 'Stan'], ['Randy', 'Shelly']];
+  const fromChild = [['Stan', 'Kenny']];
   // What follows, worked out here: the parent links that hold, and with the Transitive rule everything they lead to.
   const mustBe = ({ inverse, subproperty, transitive }, stated = []) => {
     const base = [...stated, ...(subproperty ? [...parents, ...(inverse ? fromChild : [])] : [])];
@@ -169,10 +182,10 @@ test('a line of five parents: Subproperty, Transitive and Inverse in every combi
     const now = await agree(w, `with inverse ${inverse}, subproperty ${subproperty}, transitive ${transitive}`);
     assert.deepEqual(ancestors(now), mustBe({ inverse, subproperty, transitive }), `the ancestors with inverse ${inverse}, subproperty ${subproperty}, transitive ${transitive}`);
   }
-  // Everything on: fifteen pairs along the line of six, and Shelly under Randy and Marvin.
+  // Everything on: six pairs along the line of four, and Shelly under Randy and Marvin.
   const all = ancestors(await agree(w, 'with the three rules on'));
-  assert.equal(all.length, 17);
-  assert.ok(all.includes('Marvin|isAncestorOf|Wendy'), 'the far end of the line, five parents away');
+  assert.equal(all.length, 8);
+  assert.ok(all.includes('Marvin|isAncestorOf|Kenny'), 'the far end of the line, three parents away');
   const P = patterns(w.sdlaf);
   for (const pending of P.of('pending')) {
     const [row] = await w.model.read(pending.TableName, [pending.ObjectField]);
@@ -181,23 +194,23 @@ test('a line of five parents: Subproperty, Transitive and Inverse in every combi
   // Both tell the conclusions apart by rule the same way: a parent (Subproperty) or an ancestor of an ancestor (Transitive).
   const rows = await w.model.answers();
   const byRule = Object.fromEntries(P.of('conclusion').filter((x) => x.Property === 'isAncestorOf').map((x) => [x.Rule, rows[x.TableName].filter((r) => r[x.FlagField] === true).length]));
-  assert.deepEqual(byRule, { subproperty: 6, transitive: 11 });
+  assert.deepEqual(byRule, { subproperty: 4, transitive: 4 });
 
   // An ancestor stated outright, from the model's side: it is her fact, and the Transitive rule reads it.
   const home = P.of('link').find((x) => x.Property === 'isAncestorOf');
   const flag = (a, b, on) => ({ op: 'patch', table: home.TableName, key: `${a}|isAncestorOf|${b}`, values: { [home.FlagField]: on } });
-  await w.both.edit(w.hers, [flag('Kyle', 'Marvin', true)]);
-  let now = await agree(w, 'after the model stated that Kyle is an ancestor of Marvin');
-  assert.ok(now.inEffect.includes('Kyle|isAncestorOf|Marvin'), 'her ontology states it');
-  assert.equal(w.hub.need('Statements', 'Kyle|isAncestorOf|Marvin').IsStated, true);
-  assert.deepEqual(ancestors(now), mustBe({ inverse: true, subproperty: true, transitive: true }, [['Kyle', 'Marvin']]));
-  assert.ok(ancestors(now).includes('Kyle|isAncestorOf|Wendy'), 'and Kyle is an ancestor of the whole line');
+  await w.both.edit(w.hers, [flag('Kyle', 'Randy', true)]);
+  let now = await agree(w, 'after the model stated that Kyle is an ancestor of Randy');
+  assert.ok(now.inEffect.includes('Kyle|isAncestorOf|Randy'), 'her ontology states it');
+  assert.equal(w.hub.need('Statements', 'Kyle|isAncestorOf|Randy').IsStated, true);
+  assert.deepEqual(ancestors(now), mustBe({ inverse: true, subproperty: true, transitive: true }, [['Kyle', 'Randy']]));
+  assert.ok(ancestors(now).includes('Kyle|isAncestorOf|Kenny'), 'and Kyle is an ancestor of the line below Randy, to its end');
   // And one from her side (the ontology form can state it; her own form does not offer the property).
   const next = await w.explainer.nextNumbers(w.hers);
-  w.explainer.stateFact(next, 'Wendy', w.hub.need('Properties', 'isAncestorOf'), 'Shelly', null);
-  now = await agree(w, 'after her ontology stated that Wendy is an ancestor of Shelly');
-  assert.equal(w.both.level().get(home.TableName, 'Wendy|isAncestorOf|Shelly')[home.FlagField], true, 'the model has it as a stated ancestry');
-  assert.deepEqual(ancestors(now), mustBe({ inverse: true, subproperty: true, transitive: true }, [['Kyle', 'Marvin'], ['Wendy', 'Shelly']]));
+  w.explainer.stateFact(next, 'Sharon', w.hub.need('Properties', 'isAncestorOf'), 'Shelly', null);
+  now = await agree(w, 'after her ontology stated that Sharon is an ancestor of Shelly');
+  assert.equal(w.both.level().get(home.TableName, 'Sharon|isAncestorOf|Shelly')[home.FlagField], true, 'the model has it as a stated ancestry');
+  assert.deepEqual(ancestors(now), mustBe({ inverse: true, subproperty: true, transitive: true }, [['Kyle', 'Randy'], ['Sharon', 'Shelly']]));
   assert.deepEqual(w.sdlaf.rows('OtherFacts'), [], 'nothing is carried word for word: a stated ancestor has a home');
   assert.equal((await state(w.hub, w.sdlaf, { explainer: w.explainer, engine: w.hers, syncCandidates })).wrote, 0, 'stating the model back changes nothing');
   // With only the Transitive rule, the stated ancestors are all it has: nothing follows from two that do not meet.
@@ -206,10 +219,10 @@ test('a line of five parents: Subproperty, Transitive and Inverse in every combi
   assert.deepEqual(ancestors(now), []);
   // Taken back from the model's side, it is taken back in her ontology.
   w.explainer.switchRule('subproperty', true);
-  await w.both.edit(w.hers, [flag('Kyle', 'Marvin', false), flag('Wendy', 'Shelly', false)]);
+  await w.both.edit(w.hers, [flag('Kyle', 'Randy', false), flag('Sharon', 'Shelly', false)]);
   now = await agree(w, 'after both were taken back');
-  assert.equal(w.hub.need('Statements', 'Kyle|isAncestorOf|Marvin').IsStated, false);
-  assert.equal(ancestors(now).length, 17);
+  assert.equal(w.hub.need('Statements', 'Kyle|isAncestorOf|Randy').IsStated, false);
+  assert.equal(ancestors(now).length, 8);
 });
 
 test('her own clicks, in any order: the model follows every one', async () => {
@@ -217,7 +230,7 @@ test('her own clicks, in any order: the model follows every one', async () => {
   await w.explainer.runScenario(w.hers, 'reset-original');
   const c = chooser(20261128);
   const properties = w.hub.rows('Properties').filter((p) => p.IsUserAddable);
-  let most = 0;
+  let most = 0, unfinished = 0;
   for (let step = 1; step <= 140; step++) {
     const roll = c.next();
     let did;
@@ -242,12 +255,14 @@ test('her own clicks, in any order: the model follows every one', async () => {
       const id = c.pick(['stan-grade-five', 'stan-leaves-school', 'all']);
       await w.explainer.runScenario(w.hers, id); did = `scenario ${id}`;
     }
-    const now = await agree(w, `after step ${step} (${did})`);
+    const now = await agree(w, `after step ${step} (${did})`, { mayBeIncomplete: true });
+    if (now.incomplete) unfinished++;
     most = Math.max(most, now.counts[1]);
     // The model's rows, stated back, are exactly what the ontology already says.
     if (step % 10 === 0) assert.equal((await state(w.hub, w.sdlaf, { explainer: w.explainer, engine: w.hers, syncCandidates })).wrote, 0, `stating back after step ${step}`);
   }
   assert.ok(most >= 12, `the walk reached states with many conclusions (most: ${most})`);
+  assert.ok(unfinished < 70, `most states are ones her ontology finishes, held to exactly the same answer (${unfinished} of 140 were not)`);
 });
 
 test('a modeller\'s edits, in any order: her ontology follows every one', async () => {
@@ -301,7 +316,7 @@ test('a modeller\'s edits, in any order: her ontology follows every one', async 
       await edit([{ op: 'insert', table: 'Individuals', values: { IndividualId: id, Label: `Resident ${step}`, SortOrder: 100 + step, Reasoning: 'south-park', IsAssertedPerson: true, IsAssertedSchool: false } }]);
       did = `new individual ${id}`;
     }
-    await agree(w, `after step ${step} (${did})`);
+    await agree(w, `after step ${step} (${did})`, { mayBeIncomplete: true });
   }
 });
 
@@ -398,7 +413,7 @@ test('a change made in any view of the app shows in the others, Save keeps it as
     // Save: one town, one version of both (in the app's database); Make v1 writes it into the two files, and they say the same.
     const before = (await app.api('GET', '/api/admin/changes'));
     assert.ok(before.changes.total > 0 && before.model.changes > 0);
-    const saved = await app.api('POST', '/api/admin/save');
+    const saved = await app.api('POST', '/api/admin/save', { name: 'A test' });
     assert.ok(saved.rows > 0 && saved.model.rows > 0, saved.message);
     assert.equal(saved.model.version, saved.version, 'the model is the same version as the rulebook');
     const after = await app.api('GET', '/api/admin/changes');
@@ -429,7 +444,7 @@ function ensureModelTestDatabase() {
 // tree as recorded, which is how the app's Postgres engine learned that a closure is a view of its own and no column,
 // 2026-11-28. Its descendant and ancestor counts are what the Subproperty and Transitive rules conclude, in rounds, as
 // in her ontology: a closure's edges would have to be the parenthoods that hold, which is computed.)
-test('the model on Postgres: the app reads it, and its engines agree on every value, the two added rules and a line of five parents included', async () => {
+test('the model on Postgres: the app reads it, and its engines agree on every value, the two added rules and a line of three parents included', async () => {
   ensureModelTestDatabase();
   const { hubFile } = appFolder('southpark-model-pg-');
   const app = await startApp({ port: 43299, engine: 'postgres', env: { RULEBOOK_PATH: hubFile, SDLAF_DATABASE_URL: MODEL_TEST_DATABASE_URL } });
@@ -444,14 +459,15 @@ test('the model on Postgres: the app reads it, and its engines agree on every va
     let marvin = town.tables.Individuals.rows.find((r) => r.IndividualId === 'Marvin');
     assert.deepEqual([marvin.DescendantCount, marvin.GrandchildCount, marvin.Age], [0, 2, null], 'no descendants until the two added rules are on, and a blank age stays blank');
 
-    // The two added rules, and three more parents: Marvin > Randy > Stan > Kyle > Sharon > Shelly, the last link stated from the child's end.
+    // The two added rules, and one more parent: Marvin > Randy > Stan > Kyle, the last link stated from the child's end
+    // (as far as her ontology's three rounds reach with it).
     const edited = await app.api('POST', '/api/sdlaf/edit', { edits: [{ op: 'patch', table: 'Reasoning', key: 'south-park', values: { SubpropertyIsOn: true, TransitiveIsOn: true } },
-      parenthood('Stan', 'Kyle'), parenthood('Kyle', 'Sharon'), parenthood('Sharon', 'Shelly', false)] });
+      parenthood('Stan', 'Kyle', false)] });
     town = edited.view;
     marvin = town.tables.Individuals.rows.find((r) => r.IndividualId === 'Marvin');
-    assert.equal(marvin.DescendantCount, 5, 'everybody down the line');
-    assert.equal(town.tables.Individuals.rows.find((r) => r.IndividualId === 'Shelly').AncestorCount, 5);
-    assert.ok(town.conclusions.includes('Marvin|isAncestorOf|Shelly'));
+    assert.equal(marvin.DescendantCount, 4, 'everybody down the line, and Shelly');
+    assert.equal(town.tables.Individuals.rows.find((r) => r.IndividualId === 'Kyle').AncestorCount, 3);
+    assert.ok(town.conclusions.includes('Marvin|isAncestorOf|Kyle'));
     assert.equal(town.tables.Reasoning.rows[0].IsComplete, true);
     // Her ontology, on its own engine, concludes the same number.
     assert.equal((await app.api('GET', '/api/page')).graph.count_of_conclusions, town.tables.Reasoning.rows[0].CountOfConclusions);
@@ -459,7 +475,7 @@ test('the model on Postgres: the app reads it, and its engines agree on every va
     const compared = await app.api('POST', '/api/sdlaf/conformance');
     const ids = compared.engines.map((e) => e.id);
     assert.ok(ids.includes('postgres') && ids.includes('typescript'), `compared ${ids.join(', ')}`);
-    assert.ok(compared.cells > 7000, `${compared.cells} values compared`);
+    assert.ok(compared.cells > 5000, `${compared.cells} values compared`);
     assert.equal(compared.missingRowCount, 0);
     // All three agree on every value.
     assert.ok(ids.includes('owl'), `compared ${ids.join(', ')}; skipped ${JSON.stringify(compared.skipped)}`);

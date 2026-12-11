@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>South Park: OWL and SHACL</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/v2/stops.css">
+</head>
+<!-- The left side of the stop OWL and SHACL: the ontology as the Turtle an ontologist opens, edited on the page
+     (Apply the text takes it in the way an uploaded file is taken in), and the SHACL checks the build writes from
+     the town's model, which are only read. Every word is a PageTexts row. -->
+<body class="stops stop-editor">
+<div id="app-header"></div>
+<div class="stop-text">
+  <p class="stop-tabs switch" id="tabs">
+    <button type="button" data-tab="owl" aria-pressed="true" data-text="stop-owl-tab-owl"></button>
+    <button type="button" data-tab="shacl" aria-pressed="false" data-text="stop-owl-tab-shacl"></button>
+    <span id="lines" class="hint"></span>
+  </p>
+  <section id="tab-owl">
+    <textarea id="owl-text" spellcheck="false" autocomplete="off" autocapitalize="off"></textarea>
+    <p class="stop-actions"><button type="button" class="primary" id="apply" data-text="stop-owl-apply" disabled></button>
+      <button type="button" id="undo" data-text="stop-owl-undo" disabled></button>
+      <span class="hint" data-text="stop-owl-apply-hint"></span></p>
+  </section>
+  <section id="tab-shacl" hidden>
+    <p class="hint" data-text="stop-owl-shacl-hint"></p>
+    <pre id="shacl-text" class="turtle"></pre>
+  </section>
+</div>
+<script src="/admin-shared.js"></script>
+<script src="/v2/code.js"></script>
+<script src="/v2/stop-owl.js"></script>
+</body>
+</html>
