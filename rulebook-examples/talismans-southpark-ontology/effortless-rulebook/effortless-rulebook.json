@@ -24,7 +24,6 @@
       { "MetaKey": "ontology-tables", "ValueType": "array", "StringValue": null, "JsonValue": "[\"Things\", \"Properties\", \"Statements\", \"PropertyAxioms\", \"Rules\", \"Vocabularies\", \"VocabularyLinks\"]", "Name": "ontology-tables" },
       { "MetaKey": "version-fact-tables", "ValueType": "array", "StringValue": null, "JsonValue": "[\"Things\", \"Portraits\", \"PortraitAliases\", \"Statements\"]", "Name": "version-fact-tables" },
       { "MetaKey": "version-rule-tables", "ValueType": "array", "StringValue": null, "JsonValue": "[\"Rules\", \"Properties\", \"PropertyAxioms\", \"Vocabularies\", \"VocabularyLinks\"]", "Name": "version-rule-tables" },
-      { "MetaKey": "setting:BigSchoolAtLeast", "ValueType": "number", "StringValue": "3", "JsonValue": null, "Name": "setting:BigSchoolAtLeast" },
       { "MetaKey": "rulebook-version", "ValueType": "number", "StringValue": "1", "JsonValue": null, "Name": "rulebook-version" }
     ]
   },
@@ -39,6 +38,7 @@
       { "name": "UserSourceText", "datatype": "string", "type": "raw", "nullable": false, "Description": "Source line shown for a fact the reader stated." },
       { "name": "NoConclusionsText", "datatype": "string", "type": "raw", "nullable": false, "Description": "Message shown when the selected facts and rules add no conclusion." },
       { "name": "Rounds", "datatype": "integer", "type": "raw", "nullable": false, "Description": "How many times over every rule is applied (tools/set-rounds.py writes the fields of each round and this number)." },
+      { "name": "BigSchoolAtLeast", "datatype": "integer", "type": "raw", "nullable": false, "Description": "How many students a school needs to be a big school (the town reads it: a big school has at least this many). A setting of the world, never a line of code; the town model holds the same number in its Reasoning table." },
       { "name": "Name", "datatype": "string", "type": "calculated", "nullable": false, "Description": "Order 1. Display name of the graph.", "formula": "={{Label}}" },
       { "name": "CountOfStatedFacts", "datatype": "integer", "type": "aggregation", "nullable": false, "Description": "Order 5. Facts that are switched on and in effect.", "formula": "=SUMIFS(Statements!{{InEffectUnit}}, Statements!{{Graph}}, {{GraphId}})" },
       { "name": "CountOfConclusions", "datatype": "integer", "type": "aggregation", "nullable": false, "Description": "Order 18. Facts that hold only because an enabled rule concluded them.", "formula": "=SUMIFS(Statements!{{ConclusionUnit}}, Statements!{{Graph}}, {{GraphId}})" },
@@ -58,7 +58,7 @@
       { "name": "NextCandidateSortOrder", "datatype": "integer", "type": "calculated", "nullable": false, "Description": "Order 2. The sort order a new candidate fact, or a fact removed from the list, takes.", "formula": "={{MaxSortOrder}} + 1" }
     ],
     "data": [
-      { "GraphId": "south-park", "Label": "South Park", "LiteralQuote": "\"", "LiteralTypeMarker": "^^", "BuiltInSourceText": "Stated as a teaching example on this page.", "UserSourceText": "Stated by you on this page.", "NoConclusionsText": "These facts and selected rules add no further conclusions. Try another fact or rule.", "Rounds": 3, "Name": "South Park", "CountOfStatedFacts": 10, "CountOfConclusions": 7, "CountOfViolations": 0, "IsConsistent": true, "CountOfPendingConclusions": 0, "IsComplete": true, "ConclusionsMessage": null, "CountOfFactsToAdd": 0, "HasFactsToAdd": false, "NextFactSortOrder": 0, "MaxActivationSeq": 10, "NextActivationSeq": 11, "MaxListedSortOrder": 10, "NextListedSortOrder": 11, "MaxSortOrder": 100318, "NextCandidateSortOrder": 100319 }
+      { "GraphId": "south-park", "Label": "South Park", "LiteralQuote": "\"", "LiteralTypeMarker": "^^", "BuiltInSourceText": "Stated as a teaching example on this page.", "UserSourceText": "Stated by you on this page.", "NoConclusionsText": "These facts and selected rules add no further conclusions. Try another fact or rule.", "Rounds": 3, "BigSchoolAtLeast": 3, "Name": "South Park", "CountOfStatedFacts": 10, "CountOfConclusions": 7, "CountOfViolations": 0, "IsConsistent": true, "CountOfPendingConclusions": 0, "IsComplete": true, "ConclusionsMessage": null, "CountOfFactsToAdd": 0, "HasFactsToAdd": false, "NextFactSortOrder": 0, "MaxActivationSeq": 10, "NextActivationSeq": 11, "MaxListedSortOrder": 10, "NextListedSortOrder": 11, "MaxSortOrder": 100318, "NextCandidateSortOrder": 100319 }
     ]
   },
   "Rules": {
