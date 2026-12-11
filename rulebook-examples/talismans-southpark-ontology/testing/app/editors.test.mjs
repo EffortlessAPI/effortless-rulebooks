@@ -608,9 +608,11 @@ test('the model rulebook saved from its editor is taken in as the next version, 
 // updates except when the rulebook tab is selected directly"): its database holds the town's rows as they are now once the editor is
 // opened, and not after every change on a tab. A stand-in database is made the way the editor's is (the model's own reset script),
 // never the real editor's, and a stand-in server answers where the editor would.
+// (its boot page says when it last built, as the editor's does: builtAt, changed by a test to stand for a rebuild)
 const standIn = async (port, onRequest = () => {}) => {
   const { createServer } = await import('node:http');
-  const server = createServer((req, res) => { onRequest(req); res.setHeader('content-type', 'application/json'); res.end(req.method === 'GET' ? '{"state":"ready"}' : '{}'); });
+  const server = createServer((req, res) => { onRequest(req); res.setHeader('content-type', 'application/json'); res.end(req.method === 'GET' ? JSON.stringify({ state: 'ready', checkedAt: server.builtAt }) : '{}'); });
+  server.builtAt = '2026-12-11T00:00:00+00:00';
   await new Promise((r) => server.listen(port, '127.0.0.1', r));
   return server;
 };
@@ -712,7 +714,18 @@ test('the model rulebook saved from the editor that follows the town is taken in
     assert.equal(await rule('domain'), false, 'and the change that was unsaved is still made');
     assert.ok(state.changes.total > 0, 'both are unsaved, to review');
 
-    // 2. Something changes here after the editor was opened: its next Save would undo it, so it waits, as before.
+    // 2. The editor builds again after it was opened (its database loaded from the file): its Save waits, so nothing
+    // unsaved here is undone by it.
+    await api('GET', '/api/editor?form=sdlaf');
+    const opened = await api('GET', '/api/sdlaf/rows');
+    editor.builtAt = '2026-12-11T00:05:00+00:00';
+    await editorSaves(opened, { ChainIsOn: true, TransitiveIsOn: true });
+    state = await api('GET', '/api/admin/changes');
+    assert.equal(state.news.bad, true, state.news.message);
+    assert.equal(await rule('transitive'), false, 'the Save of a rebuilt editor is not taken over unsaved changes');
+
+    // 3. Opened again; something changes here after that: its next Save would undo it, so it waits, as before.
+    await api('GET', '/api/editor?form=sdlaf');
     const held = await api('GET', '/api/sdlaf/rows');
     await api('POST', '/api/rules/symmetric/switch', { on: false });
     await editorSaves(held, { ChainIsOn: true, SubclassIsOn: true });

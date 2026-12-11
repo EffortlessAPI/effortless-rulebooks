@@ -100,15 +100,21 @@ const editorFollows = { state: 'not running', error: null, at: null };
 // rebuild from the file, once, and the next look finds it level. The rebuild is the editor's own (its Rebuild button), never ours.
 const SDLAF_EDITOR_API = process.env.SDLAF_EDITOR_API_URL || `http://127.0.0.1:${process.env.SDLAF_EDITOR_API_PORT || 43631}`;
 let editorRebuildAsked = false;
-// When the editor was last made level with the rows: which rows (ws.version) and how the model file stood then, or null. A
-// Save from it (the file changed since) is taken in over unsaved changes only while the rows here are still those
-// (takeFiles). Until 2026-12-11 its Save waited whenever anything was unsaved, so the editor's stop could change the town
-// only at version 1 with nothing unsaved (lap.test.mjs carried it as a todo).
+// When the editor was last made level with the rows: which rows (ws.version), how the model file stood then, and the
+// editor's last build (its boot page's checkedAt), or null. A Save from it (the file changed since) is taken in over
+// unsaved changes only while the rows here are still those and the editor has not built since: a build loads its database
+// from the file again, and its Save would then undo the unsaved changes (found filming, 2026-12-11: a build that Docker
+// passed on late ran between the opening and the Save). Until 2026-12-11 its Save waited whenever anything was unsaved,
+// so the editor's stop could change the town only at version 1 with nothing unsaved (lap.test.mjs carried it as a todo).
 let editorLevelled = null;
+async function editorBuiltAt() {
+  const e = EDITORS.sdlaf, controller = new AbortController(), timer = setTimeout(() => controller.abort(), 1500);
+  try { const r = await fetch(e.base ? e.probe : `${e.probe}/__boot/status`, { signal: controller.signal }); const at = r.ok ? (await r.json()).checkedAt : null; return typeof at === 'string' ? at : null; } catch { return null; } finally { clearTimeout(timer); }
+}
 function followTownEditor() {
   town.level();
   const levelled = { version: ws.version, fileHash: model.hubHashOnDisk() };
-  return townEditor.sync().then(() => { editorRebuildAsked = false; editorLevelled = levelled; Object.assign(editorFollows, { state: 'level', error: null, at: new Date().toISOString() }); }, (e) => {
+  return townEditor.sync().then(async () => { editorRebuildAsked = false; editorLevelled = { ...levelled, builtAt: await editorBuiltAt() }; Object.assign(editorFollows, { state: 'level', error: null, at: new Date().toISOString() }); }, (e) => {
     editorLevelled = null;
     const down = e.code === 'ECONNREFUSED' || /ECONNREFUSED/.test(e.message);
     const outdated = /the database is from another build/.test(e.message);
@@ -781,7 +787,8 @@ async function takeFiles(engine) {
         const holdModel = (why) => { modelFileHeld = w.modelHash; return wait(w, 'model', why); };
         // Saved from the editor that follows the town, opened on these very rows (unsaved changes and all) and with nothing
         // changed here since: what it says is those rows and the editor's own change, so nothing here is lost by taking it.
-        const fromEditor = !!editorLevelled && editorLevelled.version === ws.version && w.modelHash !== editorLevelled.fileHash;
+        const fromEditor = !!editorLevelled && editorLevelled.version === ws.version && w.modelHash !== editorLevelled.fileHash
+          && editorLevelled.builtAt !== null && (await editorBuiltAt()) === editorLevelled.builtAt;
         const unsaved = ws.changes().total;
         if (unsaved && !fromEditor) return wait(w, 'model', fill(explainer.text('file-model-waiting-unsaved'), { file }));
         if (!fromEditor && modelFileVersion !== ws.rulebookVersion()) return holdModel(fill(explainer.text('file-model-held-base'), { file, number: ws.rulebookVersion() }));
@@ -790,7 +797,7 @@ async function takeFiles(engine) {
         const { wrote } = await town.lay(engine, storedRows(readHub(SDLAF_FILE)));
         model.takeFile({ keepRows: true });                              // the file is what this app compares with now
         const made = madeSince(before);
-        if (fromEditor) editorLevelled = { version: ws.version, fileHash: w.modelHash };   // the editor holds these rows now: its next Save is taken too
+        if (fromEditor) editorLevelled = { ...editorLevelled, version: ws.version, fileHash: w.modelHash };   // the editor holds these rows now: its next Save is taken too
         // Over unsaved changes the editor's change joins them, unsaved: a Save is the reader's (the rows here were not theirs to name).
         if (unsaved) { if (made) tell('model', fill(explainer.text('file-taken-model-unsaved'), { file, rows: made })); return; }
         const { total: rows, mine } = ws.changes();
