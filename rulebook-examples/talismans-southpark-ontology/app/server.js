@@ -271,7 +271,25 @@ app.post('/api/admin/tables/:table/bulk', adminWrite((req, table) => {
   for (const item of req.body) item.key === undefined ? ws.insert(table, item.values) : ws.patch(table, item.key, item.values);
   return { rows: req.body.length };
 }));
-app.patch('/api/admin/tables/:table/rows/:key', adminWrite((req, table) => ({ row: ws.patch(table, req.params.key, req.body) })));
+// A fact's own parts (its subject, property and object) are its key: every candidate fact has a row of its own. Changing them
+// on a row of Statements (the ontology editor's selects) is a new fact: it is stated the way Add fact states one, and the old
+// row, as it was, is taken back if it was stated. Until 2026-12-11 the row was patched in place and came to say a fact its key
+// did not (Stan|attends|SouthParkElementary naming South Park High).
+const FACT_PARTS = ['Subject', 'Property', 'ObjectThing', 'ObjectValue'];
+app.patch('/api/admin/tables/:table/rows/:key', adminWrite(async (req, table, next) => {
+  const was = table === 'Statements' ? ws.get(table, req.params.key) : null;
+  const moved = was && FACT_PARTS.some((f) => f in req.body && (req.body[f] ?? null) !== (was[f] ?? null));
+  if (!moved) return { row: ws.patch(table, req.params.key, req.body) };
+  const parts = Object.fromEntries(FACT_PARTS.map((f) => [f, f in req.body ? req.body[f] : was[f]]));
+  const property = ws.get('Properties', parts.Property);
+  if (!property) throw new Error(`The rulebook has no property "${parts.Property}"`);
+  const rest = Object.fromEntries(Object.entries(req.body).filter(([f]) => !FACT_PARTS.includes(f)));
+  if (was.IsStated) ws.patch(table, req.params.key, { IsStated: false });
+  const object = parts.ObjectThing == null || parts.ObjectThing === '' ? null : parts.ObjectThing;
+  const { id } = explainer.stateFact(next || await explainer.nextNumbers(engineOf(req)), parts.Subject, property, object, object ? null : parts.ObjectValue);
+  if (Object.keys(rest).length) ws.patch(table, id, rest);
+  return { row: ws.get(table, id) };
+}));
 // A new row of a table whose key is made from its parts may come without it: the key is made here.
 // A fact (a row of Statements) that is to be stated is stated the way the Add fact form states one
 // (explainer.stateFact): every candidate fact has a row already, so "adding" one is listing it and switching it on.
