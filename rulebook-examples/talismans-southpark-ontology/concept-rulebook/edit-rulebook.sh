@@ -20,7 +20,7 @@ EXTERNAL_SRC_MOUNTED=
 EXTERNAL_SRC_HOST_PATH=""
 ENABLE_MODULES="false"
 RULEBOOK_SELF_UPDATE_PATH="talismans-southpark-ontology-concepts.json"
-EDITOR_RUNTIME_VERSION="2026.12.3.1759"
+EDITOR_RUNTIME_VERSION="2026.12.10.1457"
 
 # The project this rulebook belongs to: the nearest effortless.json above this
 # folder. The self-update below reads the editor's published version from it, and

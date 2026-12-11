@@ -268,6 +268,10 @@ classes:
         description: How many times over every rule is applied (tools/set-rounds.py writes the fields of each round and this number).
         range: integer
         required: true
+      BigSchoolAtLeast:
+        description: 'How many students a school needs to be a big school (the town reads it: a big school has at least this many). A setting of the world, never a line of code; the town model holds the same number in its Reasoning table.'
+        range: integer
+        required: true
       Name:
         description: Order 1. Display name of the graph.
         range: string

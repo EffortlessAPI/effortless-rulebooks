@@ -334,6 +334,12 @@ talismans-south-park-ontology-explainer:beforeJson a owl:DatatypeProperty ;
     rdfs:label "BeforeJson" ;
     rdfs:comment "The row as it was, as JSON text; blank when the change added it." .
 
+talismans-south-park-ontology-explainer:bigSchoolAtLeast a owl:DatatypeProperty ;
+    rdfs:domain talismans-south-park-ontology-explainer:Graphs ;
+    rdfs:range xsd:integer ;
+    rdfs:label "BigSchoolAtLeast" ;
+    rdfs:comment "How many students a school needs to be a big school (the town reads it: a big school has at least this many). A setting of the world, never a line of code; the town model holds the same number in its Reasoning table." .
+
 talismans-south-park-ontology-explainer:body a owl:DatatypeProperty ;
     rdfs:domain talismans-south-park-ontology-explainer:ERBProposalSections ;
     rdfs:range xsd:string ;
@@ -10748,7 +10754,8 @@ talismans-south-park-ontology-explainer:south-park a owl:NamedIndividual , talis
     talismans-south-park-ontology-explainer:builtInSourceText "Stated as a teaching example on this page." ;
     talismans-south-park-ontology-explainer:userSourceText "Stated by you on this page." ;
     talismans-south-park-ontology-explainer:noConclusionsText "These facts and selected rules add no further conclusions. Try another fact or rule." ;
-    talismans-south-park-ontology-explainer:rounds 3 .
+    talismans-south-park-ontology-explainer:rounds 3 ;
+    talismans-south-park-ontology-explainer:bigSchoolAtLeast 3 .
 
 # === Individuals: LayoutSlots ===
 
@@ -13815,7 +13822,7 @@ talismans-south-park-ontology-explainer:Rules-inverse a owl:NamedIndividual , ta
     talismans-south-park-ontology-explainer:ruleId "inverse" ;
     talismans-south-park-ontology-explainer:label "Inverse" ;
     talismans-south-park-ontology-explainer:explanation "A parent link also gives a child link between the same two people." ;
-    talismans-south-park-ontology-explainer:isEnabled false ;
+    talismans-south-park-ontology-explainer:isEnabled true ;
     talismans-south-park-ontology-explainer:sortOrder 1 ;
     talismans-south-park-ontology-explainer:isAddition false .
 
@@ -13824,8 +13831,8 @@ talismans-south-park-ontology-explainer:Rules-symmetric a owl:NamedIndividual , 
     talismans-south-park-ontology-explainer:ruleId "symmetric" ;
     talismans-south-park-ontology-explainer:label "Symmetric" ;
     talismans-south-park-ontology-explainer:explanation "A friend link or a spouse link is true for both people." ;
-    talismans-south-park-ontology-explainer:isEnabled false ;
-    talismans-south-park-ontology-explainer:sortOrder 3 ;
+    talismans-south-park-ontology-explainer:isEnabled true ;
+    talismans-south-park-ontology-explainer:sortOrder 2 ;
     talismans-south-park-ontology-explainer:isAddition false .
 
 talismans-south-park-ontology-explainer:Rules-chain a owl:NamedIndividual , talismans-south-park-ontology-explainer:Rules ;
@@ -13834,7 +13841,7 @@ talismans-south-park-ontology-explainer:Rules-chain a owl:NamedIndividual , tali
     talismans-south-park-ontology-explainer:label "Property chain" ;
     talismans-south-park-ontology-explainer:explanation "A parent of a parent is a grandparent." ;
     talismans-south-park-ontology-explainer:isEnabled false ;
-    talismans-south-park-ontology-explainer:sortOrder 2 ;
+    talismans-south-park-ontology-explainer:sortOrder 4 ;
     talismans-south-park-ontology-explainer:isAddition false .
 
 talismans-south-park-ontology-explainer:Rules-domain a owl:NamedIndividual , talismans-south-park-ontology-explainer:Rules ;
@@ -13843,7 +13850,7 @@ talismans-south-park-ontology-explainer:Rules-domain a owl:NamedIndividual , tal
     talismans-south-park-ontology-explainer:label "Domain and range" ;
     talismans-south-park-ontology-explainer:explanation "An attends, has grade level or has role statement implies that its subject is a Student. The place attended is a School. This rule adds no role or grade value." ;
     talismans-south-park-ontology-explainer:isEnabled true ;
-    talismans-south-park-ontology-explainer:sortOrder 4 ;
+    talismans-south-park-ontology-explainer:sortOrder 3 ;
     talismans-south-park-ontology-explainer:isAddition false .
 
 talismans-south-park-ontology-explainer:Rules-disjoint a owl:NamedIndividual , talismans-south-park-ontology-explainer:Rules ;

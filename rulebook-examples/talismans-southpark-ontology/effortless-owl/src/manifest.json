@@ -34,6 +34,7 @@
         "UserSourceText": "https://example.org/talismans-south-park-ontology-explainer#userSourceText",
         "NoConclusionsText": "https://example.org/talismans-south-park-ontology-explainer#noConclusionsText",
         "Rounds": "https://example.org/talismans-south-park-ontology-explainer#rounds",
+        "BigSchoolAtLeast": "https://example.org/talismans-south-park-ontology-explainer#bigSchoolAtLeast",
         "Name": "https://example.org/talismans-south-park-ontology-explainer#name",
         "CountOfStatedFacts": "https://example.org/talismans-south-park-ontology-explainer#countOfStatedFacts",
         "CountOfConclusions": "https://example.org/talismans-south-park-ontology-explainer#countOfConclusions",

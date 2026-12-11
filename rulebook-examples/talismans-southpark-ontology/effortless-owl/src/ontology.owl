@@ -334,6 +334,12 @@ talismans-south-park-ontology-explainer:beforeJson a owl:DatatypeProperty ;
     rdfs:label "BeforeJson" ;
     rdfs:comment "The row as it was, as JSON text; blank when the change added it." .
 
+talismans-south-park-ontology-explainer:bigSchoolAtLeast a owl:DatatypeProperty ;
+    rdfs:domain talismans-south-park-ontology-explainer:Graphs ;
+    rdfs:range xsd:integer ;
+    rdfs:label "BigSchoolAtLeast" ;
+    rdfs:comment "How many students a school needs to be a big school (the town reads it: a big school has at least this many). A setting of the world, never a line of code; the town model holds the same number in its Reasoning table." .
+
 talismans-south-park-ontology-explainer:body a owl:DatatypeProperty ;
     rdfs:domain talismans-south-park-ontology-explainer:ERBProposalSections ;
     rdfs:range xsd:string ;
