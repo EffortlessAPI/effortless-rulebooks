@@ -1920,6 +1920,9 @@ classes:
       CountField:
         description: 'For a conclusion or a contradiction: the field of Reasoning that counts it.'
         range: string
+      Badge:
+        description: 'For a class (kind class or defined): the badge an individual wears on the town''s graph beside a stop while the class holds of them, as the street draws it: student (a graduation cap), bus (goes to a big school: the bus takes them), big (a big school''s BIG sign). Blank: no badge.'
+        range: string
       IsAddition:
         description: 'For a switch: TRUE for a rule this rebuild added. Her page has the five where it is FALSE.'
         range: boolean

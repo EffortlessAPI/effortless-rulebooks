@@ -82,6 +82,15 @@ html.framed-graph #graph .node { cursor: grab; }
 #graph .node-edit circle { fill: var(--fx); stroke: var(--panel); stroke-width: 1.5; }
 #graph .node-edit path { fill: var(--panel); stroke: none; }
 /* The values of whoever is picked, beside them. */
+/* The street's markers on a portrait (sdlaf.js badgeSvg, FactPatterns Badge): never in the way of the ring or the pencil, and
+   popping in when they are put on, so a change on any stop shows on the graph as it shows on the street. */
+#graph .node-badge { pointer-events: none; }
+#graph .node-badge .rim { fill: #fff; stroke: #1c2a3a; stroke-width: 1.5; }
+#graph .node-badge[data-badge="big"] rect { fill: #2a0f2e; stroke: #ff4fd8; stroke-width: 1.6; filter: drop-shadow(0 0 3px #ff4fd8); }
+#graph .node-badge[data-badge="big"] text { font: 800 11px/1 system-ui, sans-serif; letter-spacing: .06em; fill: #ffe3fa; stroke: none; }
+#graph .node-badge.fresh { animation: badge-on .5s ease-out; transform-box: fill-box; transform-origin: center; }
+@keyframes badge-on { from { opacity: 0; } 60% { opacity: 1; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { #graph .node-badge.fresh { animation: none; } }
 #graph .node-values { pointer-events: none; }
 #graph .node-values rect { fill: var(--panel); stroke: var(--fx); stroke-width: 1.2; filter: drop-shadow(0 2px 4px rgb(0 0 0 / 0.18)); }
 #graph .node-values text { font-size: 11px; fill: var(--quiet); stroke: none; }

@@ -428,14 +428,19 @@ previous app. And, the same day: "the new app should be at a different route. Li
   looks again at once, so which schools are big is the model's own answer; the stop's graph is told (`erb-changed`). Nothing else on the street
   writes. A child whose school is big wears a bus badge, read from the model's `AttendsBigSchool` (`plan.people[].bigSchool`). The speed is 4x with
   FF for 10x, kept in `localStorage` (`southpark.street.fast`); there is no speed to choose. `testing/app/street.test.mjs` drags with the mouse
-  (`drag` in `testing/app/browser.mjs`). Open: the same badge on the graph's nodes and the cards of the town page (`FactPatterns` would name it).
+  (`drag` in `testing/app/browser.mjs`). The graph beside a stop wears the same badges (see "The street's badges on the graph"); the cards
+  of the town page do not yet.
 - **Who lives where on the street (2026-12-10)**: `plan.js` joins spouses (unless `apart`), then each child to a parent, except a child who is a parent
   too (so a grandparent lives alone); a child whose parents live in two houses is `shared` between them and the street picks the house at
   random at every layout and every new day. `apart` (a spouse dragged out of the house, onto the sky or any other house; back on their spouse's
   house to undo) is the street's own state in `localStorage` (`southpark.street.apart`): the town has no fact for where people live, so none
-  is written. One parent of the house a walking child is at, who is not at school, walks with them (`L.escort`: there, home, to school at the
-  bell, home together; the walk takes at most 0.12 of the day so there is time to go and come back).
+  is written. Parents do not walk children to school (removed in e92569e4): a child who walks, walks alone.
 - **A student wears a graduation cap on a badge (2026-12-11; owner: "student credentials")**: anybody the model's `IsStudent` says is one (stated, or concluded by Domain and range) has a blue badge with a white mortarboard at the lower left of their picture, as the big school's bus badge is at the lower right (`.student-badge` beside `.badge` in `syncPeople`, `plan.people[].student`); both can be worn. `testing/app/street.test.mjs` holds both.
+- **The street's badges on the graph (2026-12-11; owner: "consistent markers so that we are always showing a consistent state")**: beside a
+  stop (`?frame=graph`) each individual wears the street's markers while their class holds: a cap for a student, a bus for one at a big
+  school, a BIG sign on a big school (`badgeSvg` in `sdlaf.js`, looks in `v2/framed.css`). Which class wears which badge is the column
+  `FactPatterns.Badge` of the town rulebook (`student`, `bus`, `big`), never a class named in the page; a badge put on pops in. Tab 4 of the
+  previous app draws none. `node --test testing/app/graph-badges.test.mjs` holds it on two engines.
 - **Empty building (2026-12-10)**: a defined class of the town model (`Individuals.IsEmptyBuilding`: a school nobody attends; `FactPatterns` row
   `defined:isA:EmptyBuilding`, words `class-name-EmptyBuilding`), shown beside School on a card like Big school, never stated, and the same on all
   three engines (`testing/app/empty-building.test.mjs`). It is the town's alone: her ontology has no closed-world "nobody attends", and the town's

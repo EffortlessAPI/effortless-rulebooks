@@ -39,6 +39,7 @@
   let drag = null;
   const moved = {};                              // individual -> [x, y], where a reader dragged it
   const drawn = new Set();                       // people and lines already shown once: a new one fades in
+  let wore = new Set();                          // the badges the graph wore when it was last drawn
 
   // The header every page wears: the four tabs, Save, the engine, and More for the model (its own engines,
   // its workbook, its rulebook editor). ?backend= names an engine for one visit. An engine that cannot
@@ -307,6 +308,20 @@
     const parts = name.split(' '), cut = Math.ceil(parts.length / 2);
     return `<tspan x="${x}">${esc(parts.slice(0, cut).join(' '))}</tspan><tspan x="${x}" dy="14">${esc(parts.slice(cut).join(' '))}</tspan>`;
   };
+  // The street's markers, small, on a portrait (FactPatterns Badge): student, a graduation cap on blue at the lower left; bus, a white
+  // bus on orange at the lower right (both as the street draws them); big, the big school's BIG sign across the bottom of its picture.
+  const badgeSvg = (kind, x, y, r, title, fresh) => {
+    const at = (dx) => `transform="translate(${(x + dx * r * 0.74).toFixed(1)} ${(y + r * 0.74).toFixed(1)}) scale(0.72)"`;
+    if (kind === 'student') return `<g class="node-badge${fresh}" data-badge="student" ${at(-1)}>${title}<circle r="12.5" class="rim"/><circle r="10" fill="#1f4fd8"/>` +
+      '<path d="M-4.5 0 V4 Q0 7 4.5 4 V0" fill="#fff"/><path d="M0 -6.5 L9 -2.2 L0 2 L-9 -2.2 Z" fill="#fff" stroke="#1f4fd8" stroke-width="0.6" stroke-linejoin="round"/>' +
+      '<path d="M7.4 -1.4 V4.2" stroke="#ffc400" stroke-width="1.3" stroke-linecap="round"/><circle cx="7.4" cy="4.8" r="1.3" fill="#ffc400"/></g>';
+    if (kind === 'bus') return `<g class="node-badge${fresh}" data-badge="bus" ${at(1)}>${title}<circle r="12.5" class="rim"/><circle r="10" fill="#ff6a00"/>` +
+      '<rect x="-7.5" y="-5" width="15" height="9" rx="2.2" fill="#fff"/>' + [-5.5, -1.3, 2.9].map((wx) => `<rect x="${wx}" y="-3.4" width="3.2" height="3.2" rx="0.6" fill="#ff6a00"/>`).join('') +
+      [-4.2, 4.2].map((wx) => `<circle cx="${wx}" cy="4.6" r="1.9" fill="#fff" stroke="#ff6a00" stroke-width="0.8"/>`).join('') + '</g>';
+    if (kind === 'big') return `<g class="node-badge${fresh}" data-badge="big" transform="translate(${x} ${(y + r * 0.62).toFixed(1)})">${title}` +
+      '<rect x="-16" y="-8.5" width="32" height="17" rx="4"/><text y="4.6" text-anchor="middle">BIG</text></g>';
+    return '';
+  };
   const edgePoint = (c, r, toward) => {
     const dx = toward[0] - c[0], dy = toward[1] - c[1];
     if (!dx && !dy) return c.slice();
@@ -353,6 +368,7 @@
     }
     G = { pos, radius, W, H, classes: new Set(classLabel.keys()) };
     const before = new Set(drawn);                 // what the last drawing showed: anything else fades in
+    const woreBefore = wore; wore = new Set();     // the badges of the last drawing: one put on since pops in, every time
     drawn.clear();
 
     const near = new Set(selected ? [selected] : []);
@@ -449,9 +465,16 @@
       const under = GRAPH ? classes.filter((c) => c.state === 'defined') : classes;   // beside a stop the other classes are nodes
       const kinds = under.length ? `<text class="kind" x="${x}" y="${nameY + (long ? 27 : 13)}" text-anchor="middle">` +
         under.map((c, n) => `${n ? '<tspan> · </tspan>' : ''}<tspan class="${c.state}">${esc(c.state === 'defined' ? className(c.c) : c.c.ObjectClass)}</tspan>`).join('') + '</text>' : '';
+      // Beside a stop each individual wears the street's markers while their class holds (FactPatterns Badge): a cap, a bus, a big
+      // school's BIG sign, so every stop shows the same state as the street, and a change shows on it at once.
+      const marks = !GRAPH || row.isClass ? '' : classes.filter((c) => !isBlank(c.c.Badge)).map((c) => {
+        const b = c.c.Badge, key = `${id} ${b}`, fresh = woreBefore.has(key) ? '' : ' fresh';
+        wore.add(key);
+        return badgeSvg(b, x, y, r, `<title>${esc(`${row.Label}: ${className(c.c)}`)}</title>`, fresh);
+      }).join('');
       out += `<g class="${cls}" data-node="${esc(id)}" data-rules="${esc(ruleIds(classes.flatMap((c) => c.rules)))}" tabindex="0" role="button" aria-pressed="${selected === id}" aria-label="${esc(row.Label)}">` +
         `<title>${esc([row.Label, ...known].join(' · '))}</title>${face}<circle class="shape" cx="${x}" cy="${y}" r="${r}"/>${letter}` +
-        `<text x="${x}" y="${nameY}" text-anchor="middle">${long ? twoLines(row.Label, x) : esc(row.Label)}</text>${kinds}${more}</g>`;
+        `<text x="${x}" y="${nameY}" text-anchor="middle">${long ? twoLines(row.Label, x) : esc(row.Label)}</text>${kinds}${marks}${more}</g>`;
     });
     out += bench + valuesOf;
     svg.setAttribute('viewBox', `0 0 ${W} ${H}`);

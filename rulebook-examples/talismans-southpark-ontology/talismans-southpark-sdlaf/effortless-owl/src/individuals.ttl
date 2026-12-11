@@ -2571,6 +2571,7 @@ south-park-ontology-in-sdlaf:isA-Student a south-park-ontology-in-sdlaf:FactPatt
     south-park-ontology-in-sdlaf:wording "is a" ;
     south-park-ontology-in-sdlaf:tableName "Individuals" ;
     south-park-ontology-in-sdlaf:flagField "IsAssertedStudent" ;
+    south-park-ontology-in-sdlaf:badge "student" ;
     south-park-ontology-in-sdlaf:isAddition false ;
     south-park-ontology-in-sdlaf:sortOrder 4 .
 
@@ -2972,17 +2973,6 @@ south-park-ontology-in-sdlaf:rule-symmetric a south-park-ontology-in-sdlaf:FactP
     south-park-ontology-in-sdlaf:isAddition false ;
     south-park-ontology-in-sdlaf:sortOrder 33 .
 
-south-park-ontology-in-sdlaf:rule-chain a south-park-ontology-in-sdlaf:FactPatterns ;
-    erb:key "rule:chain" ;
-    south-park-ontology-in-sdlaf:factPatternId "rule:chain" ;
-    south-park-ontology-in-sdlaf:kind "switch" ;
-    south-park-ontology-in-sdlaf:property "chain" ;
-    south-park-ontology-in-sdlaf:wording "Property chain" ;
-    south-park-ontology-in-sdlaf:tableName "Reasoning" ;
-    south-park-ontology-in-sdlaf:objectField "ChainIsOn" ;
-    south-park-ontology-in-sdlaf:isAddition false ;
-    south-park-ontology-in-sdlaf:sortOrder 34 .
-
 south-park-ontology-in-sdlaf:rule-domain a south-park-ontology-in-sdlaf:FactPatterns ;
     erb:key "rule:domain" ;
     south-park-ontology-in-sdlaf:factPatternId "rule:domain" ;
@@ -2991,6 +2981,17 @@ south-park-ontology-in-sdlaf:rule-domain a south-park-ontology-in-sdlaf:FactPatt
     south-park-ontology-in-sdlaf:wording "Domain and range" ;
     south-park-ontology-in-sdlaf:tableName "Reasoning" ;
     south-park-ontology-in-sdlaf:objectField "DomainRangeIsOn" ;
+    south-park-ontology-in-sdlaf:isAddition false ;
+    south-park-ontology-in-sdlaf:sortOrder 34 .
+
+south-park-ontology-in-sdlaf:rule-chain a south-park-ontology-in-sdlaf:FactPatterns ;
+    erb:key "rule:chain" ;
+    south-park-ontology-in-sdlaf:factPatternId "rule:chain" ;
+    south-park-ontology-in-sdlaf:kind "switch" ;
+    south-park-ontology-in-sdlaf:property "chain" ;
+    south-park-ontology-in-sdlaf:wording "Property chain" ;
+    south-park-ontology-in-sdlaf:tableName "Reasoning" ;
+    south-park-ontology-in-sdlaf:objectField "ChainIsOn" ;
     south-park-ontology-in-sdlaf:isAddition false ;
     south-park-ontology-in-sdlaf:sortOrder 35 .
 
@@ -3092,6 +3093,7 @@ south-park-ontology-in-sdlaf:defined-isA-BigSchool a south-park-ontology-in-sdla
     south-park-ontology-in-sdlaf:subjectField "IndividualId" ;
     south-park-ontology-in-sdlaf:flagField "IsBigSchool" ;
     south-park-ontology-in-sdlaf:countField "CountOfBigSchools" ;
+    south-park-ontology-in-sdlaf:badge "big" ;
     south-park-ontology-in-sdlaf:isAddition true ;
     south-park-ontology-in-sdlaf:sortOrder 44 .
 
@@ -3105,6 +3107,7 @@ south-park-ontology-in-sdlaf:defined-isA-BigSchoolStudent a south-park-ontology-
     south-park-ontology-in-sdlaf:tableName "Individuals" ;
     south-park-ontology-in-sdlaf:subjectField "IndividualId" ;
     south-park-ontology-in-sdlaf:flagField "AttendsBigSchool" ;
+    south-park-ontology-in-sdlaf:badge "bus" ;
     south-park-ontology-in-sdlaf:isAddition true ;
     south-park-ontology-in-sdlaf:sortOrder 45 .
 
@@ -3398,6 +3401,11 @@ south-park-ontology-in-sdlaf:defined-title a south-park-ontology-in-sdlaf:PageTe
     south-park-ontology-in-sdlaf:pageTextId "defined-title" ;
     south-park-ontology-in-sdlaf:text "What is defined" .
 
+south-park-ontology-in-sdlaf:stated-title a south-park-ontology-in-sdlaf:PageTexts ;
+    erb:key "stated-title" ;
+    south-park-ontology-in-sdlaf:pageTextId "stated-title" ;
+    south-park-ontology-in-sdlaf:text "What is stated" .
+
 south-park-ontology-in-sdlaf:none-concluded a south-park-ontology-in-sdlaf:PageTexts ;
     erb:key "none-concluded" ;
     south-park-ontology-in-sdlaf:pageTextId "none-concluded" ;
@@ -3666,7 +3674,7 @@ south-park-ontology-in-sdlaf:import-running a south-park-ontology-in-sdlaf:PageT
 south-park-ontology-in-sdlaf:imported-model a south-park-ontology-in-sdlaf:PageTexts ;
     erb:key "imported-model" ;
     south-park-ontology-in-sdlaf:pageTextId "imported-model" ;
-    south-park-ontology-in-sdlaf:text "The workbook was read. {rows} rows of Talisman's ontology changed to match it." .
+    south-park-ontology-in-sdlaf:text "The workbook was read. Rows of Talisman's ontology changed to match it: {rows}." .
 
 south-park-ontology-in-sdlaf:import-stale a south-park-ontology-in-sdlaf:PageTexts ;
     erb:key "import-stale" ;
@@ -3681,7 +3689,7 @@ south-park-ontology-in-sdlaf:import-schema a south-park-ontology-in-sdlaf:PageTe
 south-park-ontology-in-sdlaf:imported-linkml a south-park-ontology-in-sdlaf:PageTexts ;
     erb:key "imported-linkml" ;
     south-park-ontology-in-sdlaf:pageTextId "imported-linkml" ;
-    south-park-ontology-in-sdlaf:text "The LinkML data was read. {rows} rows of Talisman's ontology changed to match it." .
+    south-park-ontology-in-sdlaf:text "The LinkML data was read. Rows of Talisman's ontology changed to match it: {rows}." .
 
 south-park-ontology-in-sdlaf:import-stale-linkml a south-park-ontology-in-sdlaf:PageTexts ;
     erb:key "import-stale-linkml" ;
@@ -4525,8 +4533,8 @@ south-park-ontology-in-sdlaf:south-park a south-park-ontology-in-sdlaf:Reasoning
     south-park-ontology-in-sdlaf:reasoningId "south-park" ;
     south-park-ontology-in-sdlaf:label "South Park" ;
     south-park-ontology-in-sdlaf:bigSchoolAtLeast 3 ;
-    south-park-ontology-in-sdlaf:inverseIsOn false ;
-    south-park-ontology-in-sdlaf:symmetricIsOn false ;
+    south-park-ontology-in-sdlaf:inverseIsOn true ;
+    south-park-ontology-in-sdlaf:symmetricIsOn true ;
     south-park-ontology-in-sdlaf:chainIsOn false ;
     south-park-ontology-in-sdlaf:domainRangeIsOn true ;
     south-park-ontology-in-sdlaf:disjointIsOn false ;
