@@ -559,6 +559,8 @@
       (added.length ? `<li class="rules-added"><span>${esc(T('rules-added-title'))}</span></li>` + added.map(ruleRow).join('') : '') +
       (kind('setting').length ? `<li class="rules-added"><span>${esc(T('settings-title'))}</span></li>` + kind('setting').map(settingRow).join('') : '');
 
+    // The lists are in alphabetical order, by the sentence each says, so a fact is where you look for it.
+    const alpha = (a, b) => a.sort.localeCompare(b.sort, undefined, { sensitivity: 'base', numeric: true });
     const by = (rules) => (rules.length ? `<span class="by" title="${esc(T('concluded-by', { rule: ruleNames(rules) }))}">${esc(ruleNames(rules))}</span>` : '');
     const clashes = F.clashes.map((c) => `<li class="clash"><span>${dag(c.p.TableName, c.p.FlagField, c.key, esc(T('contradiction', { sentence: c.sentence })))}</span><span class="by">${esc(ruleNames(c.rules))}</span></li>`);
     const concluded = V.conclusions.map((id) => {
@@ -572,13 +574,13 @@
       const key = fact ? fact.key : (pattern && !isBlank(pattern.ObjectClass) ? s : null);
       // Why: the rules that concluded it, each as the rulebook describes it (hover, after a pause).
       const why = [rules.length ? T('concluded-by', { rule: ruleNames(rules) }) : '', ...rules.map((r) => fields.find((f) => f.name === r.ObjectField)?.description)].filter(Boolean).join(' ');
-      return `<li data-light="fact:${esc(id)}"${ruleAttr(rules)} title="${esc(why)}">${key === null ? sentence : dag((fact ? fact.p : pattern).TableName, (fact ? fact.p : pattern).FlagField, key, sentence)}${by(rules)}</li>`;
-    });
+      return { sort: `${nameOf(s)} ${pattern ? pattern.Wording : p} ${pattern && !isBlank(pattern.ObjectClass) ? pattern.ObjectClass : nameOf(o)}`, html: `<li data-light="fact:${esc(id)}"${ruleAttr(rules)} title="${esc(why)}">${key === null ? sentence : dag((fact ? fact.p : pattern).TableName, (fact ? fact.p : pattern).FlagField, key, sentence)}${by(rules)}</li>` };
+    }).sort(alpha).map((x) => x.html);
     // The facts that are on, above what follows from them: each stated fact in effect, as a sentence (hover: it is stated).
     const stated = F.facts.filter((f) => f.state === 'stated').map((f) => {
       const sentence = triple(nameOf(f.s), f.p.Wording, !isBlank(f.p.ObjectClass) ? f.p.ObjectClass : nameOf(f.o));
-      return `<li data-light="fact:${esc(f.id)}" title="${esc(T('stated-tag'))}">${sentence}</li>`;
-    });
+      return { sort: `${nameOf(f.s)} ${f.p.Wording} ${!isBlank(f.p.ObjectClass) ? f.p.ObjectClass : nameOf(f.o)}`, html: `<li data-light="fact:${esc(f.id)}" title="${esc(T('stated-tag'))}">${sentence}</li>` };
+    }).sort(alpha).map((x) => x.html);
     $('stated-title').hidden = $('stated').hidden = !stated.length;
     $('stated').innerHTML = stated.join('');
     $('inferences').innerHTML = [...clashes, ...concluded].join('') || `<li class="none">${esc(T('none-concluded'))}</li>`;
@@ -588,8 +590,8 @@
       const id = String(r[things().key]);
       // How: the field the town's rulebook decides it by, as the rulebook describes it (hover, after a pause).
       const how = table(c.TableName).fields.find((f) => f.name === c.FlagField)?.description ?? '';
-      return `<li data-light="who:${esc(id)}" title="${esc(how)}">${dag(c.TableName, c.FlagField, id, triple(esc(r.Label), c.Wording, className(c)))}</li>`;
-    }));
+      return { sort: `${r.Label} ${c.Wording} ${className(c)}`, html: `<li data-light="who:${esc(id)}" title="${esc(how)}">${dag(c.TableName, c.FlagField, id, triple(esc(r.Label), c.Wording, className(c)))}</li>` };
+    })).sort(alpha).map((x) => x.html);
     $('defined-title').hidden = $('defined').hidden = !defined.length;
     $('defined').innerHTML = defined.join('');
     document.querySelector('.town-grid').classList.toggle('nothing-follows', !stated.length && !concluded.length && !clashes.length && !defined.length);
