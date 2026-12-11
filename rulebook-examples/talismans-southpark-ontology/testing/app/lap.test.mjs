@@ -112,12 +112,12 @@ test('the lap: one change at each stop, and after each the town goes out as OWL,
     await stop('Start blank', () => api('POST', '/api/scenarios/blank/run'), { stated, concluded });
 
     stated.push('Marvin isParentOf Randy');
-    await stop('1 Graph', () => api('POST', '/api/facts', { subject: 'Marvin', property: 'isParentOf', object: 'Randy' }), { stated, concluded });
+    await stop('2 Graph', () => api('POST', '/api/facts', { subject: 'Marvin', property: 'isParentOf', object: 'Randy' }), { stated, concluded });
 
     // The Turtle, with one fact typed in. (The lap's own change here is the inverse axiom; it is in the file whether
     // its rule is on or off, so today a rule cannot be switched on from the text: see the todo below.)
     stated.push('Randy isParentOf Stan');
-    await stop('2 OWL and SHACL', async () => {
+    await stop('3 OWL and SHACL', async () => {
       const text = await (await fetch(`${BASE}/api/owl/ontology.ttl?view=1`, { headers: asked })).text();
       const stan = /(\S+:Stan) a owl:NamedIndividual/.exec(text)?.[1];
       assert.ok(stan, 'the Turtle names Stan');
@@ -126,7 +126,7 @@ test('the lap: one change at each stop, and after each the town goes out as OWL,
     }, { stated, concluded });
 
     stated.push('Randy isParentOf Shelly');
-    await stop('3 LinkML', async () => {
+    await stop('4 LinkML', async () => {
       assert.ok((await job('concept-linkml-export')).ok);
       const data = JSON.parse(await download('concept-linkml-export', 'data'));
       data.isParentOf.push({ isParentOfId: 'Randy|isParentOf|Shelly', Subject: 'Randy', Object: 'Shelly' });
@@ -136,26 +136,26 @@ test('the lap: one change at each stop, and after each the town goes out as OWL,
 
     // The ontology's own tables: the Inverse and the Property chain rules, switched on in the Rules table.
     concluded.push('Randy|isChildOf|Marvin', 'Stan|isChildOf|Randy', 'Shelly|isChildOf|Randy', 'Marvin|isGrandparentOf|Stan', 'Marvin|isGrandparentOf|Shelly');
-    await stop('4 Ontology editor', async () => {
+    await stop('5 Ontology editor', async () => {
       for (const id of ['inverse', 'chain']) await api('PATCH', `/api/admin/tables/Rules/rows/${id}`, { IsEnabled: true });
     }, { stated, concluded });
 
     // The concept form: a row in the table of the property attends; and the Domain and range rule.
     stated.push('Stan attends South Park Elementary');     // her page words a fact with its object's label
     concluded.push('Stan|isA|Student', 'SouthParkElementary|isA|School');
-    await stop('5 Concept editor', async () => {
+    await stop('6 Concept editor', async () => {
       await api('POST', '/api/concepts/edit', [{ op: 'insert', table: 'attends', values: { attendsId: 'Stan|attends|SouthParkElementary', Subject: 'Stan', Object: 'SouthParkElementary' } }]);
       await rule('Domain and range', true);
     }, { stated, concluded });
 
     // The town's own tables, as the Postgres stop and the graph beside every stop write them: one marriage.
     stated.push('Sharon isSpouseOf Randy');
-    await stop('6 Postgres database', () => api('POST', '/api/sdlaf/edit', { edits: [{ op: 'insert', table: 'Marriages',
+    await stop('7 Postgres database', () => api('POST', '/api/sdlaf/edit', { edits: [{ op: 'insert', table: 'Marriages',
       values: { MarriageId: 'Sharon|isSpouseOf|Randy', Reasoning: 'south-park', PartnerA: 'Sharon', PartnerB: 'Randy' } }] }), { stated, concluded });
 
     // The town's rule switches, as the pop-up over the graph sets them: Symmetric.
     concluded.push('Randy|isSpouseOf|Sharon');
-    await stop('8 Bespoke App', () => api('POST', '/api/sdlaf/edit', { edits: [{ op: 'patch', table: 'Reasoning', key: 'south-park', values: { SymmetricIsOn: true } }] }), { stated, concluded });
+    await stop('1 South Park', () => api('POST', '/api/sdlaf/edit', { edits: [{ op: 'patch', table: 'Reasoning', key: 'south-park', values: { SymmetricIsOn: true } }] }), { stated, concluded });
 
     await t.test('10 Docs: the rules in plain language are there to read', async () => {
       const { stops } = await api('GET', '/api/stops');
@@ -174,8 +174,8 @@ test('the lap: one change at each stop, and after each the town goes out as OWL,
 
     // What a stop cannot do yet. Each is a test to write when the thing is built; until then it is listed, not hidden.
     const notYet = {
-      '2 OWL: a rule is switched on by typing its axiom into the Turtle': 'the file always carries every axiom: a switch on each item, and files that hold only what is on, are not built',
-      '7 Rulebook editor: a row saved in the town\'s generated editor is taken in': 'on 2026-12-08 the app answered "saved from outside, but it is not of rulebook v1" and took nothing',
+      '3 OWL: a rule is switched on by typing its axiom into the Turtle': 'the file always carries every axiom: a switch on each item, and files that hold only what is on, are not built',
+      '8 Rulebook editor: a row saved in the town\'s generated editor is taken in': 'on 2026-12-08 the app answered "saved from outside, but it is not of rulebook v1" and took nothing',
       '9 Excel: two rows typed into the town\'s workbook are taken in': 'the workbook goes out and comes back unchanged at every step above; an edit made in a workbook is held only for the ontology form (app.test.mjs)',
       'an upload is a merge that leaves what the file does not name': 'today each file is the whole town',
     };

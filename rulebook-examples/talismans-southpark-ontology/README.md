@@ -36,19 +36,19 @@ python3 ../../scripts/erb_project.py talismans-southpark-ontology --reset-db   #
 
 ## The line of stops: one model, ten forms
 
-The app opens on a line of ten stops, each a form the one rulebook is shown in: 1 Graph (her page), 2 OWL and
-SHACL, 3 LinkML, 4 Ontology editor, 5 Concept editor, 6 Postgres database, 7 Rulebook editor, 8 Bespoke App,
-9 Excel, 10 Docs, and back to the Graph. Every stop is the same page: the stop's own editor on the left and, on the
+The app opens on a line of ten stops, each a form the one rulebook is shown in: 1 South Park (the street), 2 Graph (her
+page), 3 OWL and SHACL, 4 LinkML, 5 Ontology editor, 6 Concept editor, 7 Postgres database, 8 Rulebook editor,
+9 Excel, 10 Docs, and back to South Park. Every stop is the same page: the stop's own editor on the left and, on the
 right of every stop, the town's graph, so each editor shows itself to be one more view of exactly that graph. A
 change made on either side is on the other. The stops are rows of the rulebook's `Stops` table.
-The Bespoke App is **South Park Street**: a purely client-side page that arranges the town's day from its facts. Spouses
+The first stop, **South Park**, is South Park Street: a purely client-side page that arranges the town's day from its facts. Spouses
 live together, with their children who go to school; grandparents, children with no parent in town and children who are not
 in a school each have a house of their own. Children walk to their school and back every day, unless it is a big school (the
 model says so, from the number of students): then a bus takes them all. Add a spouse, a parent or a place at a school and the
-street rearranges itself. Docs is the model's documentation in all 16 languages, with a language picker.
-The eleventh stop, **Discuss**, is a conversation: say in words what should change (a person, a fact, a rule switched on, a
+street rearranges itself. The street is two rows with a U of street round the right side (houses on top, schools and buildings below, zebra crossings at the sides of the buildings); the bus keeps to the street, turns at the corners and round the ends, and backs into its place in front of the school; at school the children stand at the front, go in through the door and show at the windows on their way to the playground; the day has three speeds and the button says the one it is at (> is 2x, >> is 4x, >>> is 10x). People have bodies: at home they are small versions of themselves inside their house, and they come out of the front door growing a body, and walk. The day runs at 4x and an FF button makes it 10x (the choice is kept in the browser); you can drag anybody onto a school or any other building, which makes them attend it in the town at once (and works out again which schools are big and which are empty); a child at a big school wears a little bus on their picture; a grandparent lives alone (a child who is a parent lives with their own family); one parent walks with the children who do not ride a bus, there, home, back at the bell and home with them; drag a spouse out of a house and they get a house of their own (the street keeps that in the browser), with the children at one house or the other by chance, and drag them onto their spouse's house to live together again; every thing that is not a person is a building on the street (a place somebody attends is a plain building until something says it is a school), and a school has a playground beside it (a big school is a bigger building, two floors and wider, with a parking lot in front of the playground where its bus waits whenever it is not carrying children); a school that is big wears a neon BIG sign in the middle of the building, which flickers (1.5 seconds of quick on and off, not a blink) when the school becomes or stops being big. Docs is the model's documentation in all 16 languages, with a language picker.
+The **Discuss** button at the right end of the line is a conversation, in a small panel under it that goes as soon as anything else is clicked: say in words what should change (a person, a fact, a rule switched on, a
 setting, a kind of fact schools should have) and a language model changes the model with the same operations the pages use,
-while the town editor beside it shows the change. It needs `ANTHROPIC_API_KEY` in the environment `./start.sh` runs in. A card
+while the town editor beside it shows the change (the conversation is kept for the browser tab). It needs `ANTHROPIC_API_KEY` in the environment `./start.sh` runs in. A card
 in the town editor can also add a property (text, number or a link) for people or for schools, and every card then shows it.
 
 This is being built stop by stop ([SLICE-PLAN.md](SLICE-PLAN.md) is the design and says what is done). Today the
@@ -386,7 +386,11 @@ generators, into `concept-rulebook/rulespeak/` and `concept-rulebook/explainer/`
   a stop is taken in first). **Undo and Redo** (the two buttons beside the version, Ctrl or Command Z)
   take the last change back and do it again, change by change, back to the last saved version: the
   record is the `RulebookEdits` table of the app's database. `/versions.html` switches to any version, resets to only
-  version 1, and **Make v1** makes a version the new version 1: the one thing that writes the
+  version 1, and takes **just the data or just the rules** of a version (**Take data** keeps today's rules and makes the facts
+  a version's; **Take rules** keeps today's facts and makes the rules a version's): the result is unsaved changes, and saving
+  names the new combination, which has a hash of its own. A take that would leave a stated fact with no property or person
+  to stand on is refused, by name. Which tables are the facts and which the rules are `__meta__` rows (`version-fact-tables`,
+  `version-rule-tables`). **Make v1** makes a version the new version 1: the one thing that writes the
   rulebook file, the concept rulebook file and the model's file, so the platform builds it. The
   versions kept until then are set aside in the database, not deleted.
 
@@ -652,7 +656,7 @@ the cube of the cast, once for the property chain and once for each transitive p
 | `PageTexts` | about 390 | Every string on the page and in the admin |
 | `Engines`, `RulebookTools` | 3, 28 | The engine switcher and each form's tools |
 | `RulebookEdits` | 0 | The record of the edits since the rows were last a saved version, kept in the app's database so Undo and Redo go change by change (like `RulebookVersions`, no part of the town) |
-| `Stops` | 11 | The line of stops the app opens on: each form the rulebook is shown in (and, last, the conversation), the page its left side shows and the file it has |
+| `Stops` | 10 | The line of stops the app opens on: each form the rulebook is shown in, the page its left side shows and the file it has |
 
 The seed data is her page's starting state: the ten teaching facts on, every rule off. A
 value the page keeps one of per person (grade, role) is current when it was switched on

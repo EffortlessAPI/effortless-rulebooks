@@ -130,7 +130,7 @@ test('the town: the two added rules stand apart from her five, and the ancestors
     assert.deepEqual(await page.run(`[...document.querySelectorAll('#rules > li')].map((li) => li.querySelector('input')?.dataset.rule ?? li.querySelector('input')?.dataset.setting ?? li.textContent.trim())`),
       ['InverseIsOn', 'SymmetricIsOn', 'ChainIsOn', 'DomainRangeIsOn', 'DisjointIsOn', 'Three more rules, added by this rebuild', 'SubpropertyIsOn', 'TransitiveIsOn', 'SubclassIsOn',
         // and the town's settings, which are values the rules read (2026-12-03)
-        "The town's settings: values the rules read, never lines of code", 'BigSchoolMoreThan']);
+        "The town's settings: values the rules read, never lines of code", 'BigSchoolAtLeast']);
 
     await page.run(`document.querySelector('#rules input[data-rule="SubpropertyIsOn"]').click()`);
     await page.until(`${concluded} === 3`, 'a parent is an ancestor: three');
@@ -347,18 +347,16 @@ test('the town goes further: a big school, its setting, a student moved, and who
   const fire = (type, at, target) => `(() => { const [x, y] = ${at}; document.querySelector('${target}').dispatchEvent(new PointerEvent('${type}', { bubbles: true, clientX: x, clientY: y, pointerId: 1, button: 0 })); })()`;
   try {
     await page.until(`document.querySelectorAll('#cards .person').length === 10`, 'the town with Kenny, Butters and North Park Elementary');
-    assert.doesNotMatch(await page.run(defined), /BigSchool:|:BigSchool$|SouthParkElementary:BigSchool/, 'three students: not a big school yet');
-    assert.equal(await page.run(`document.querySelector('[data-setting="BigSchoolMoreThan"]').value`), '3', 'the setting is on the page');
+    assert.equal(await page.run(`document.querySelector('[data-setting="BigSchoolAtLeast"]').value`), '3', 'the setting is on the page');
 
-    // Butters makes four.
-    await edit([enrol('Butters')]);
+    // Three students are enough: a big school has at least the setting's number.
     await page.run(`document.querySelector('#steps .step.here') && window.dispatchEvent(new Event('focus'))`);
-    await page.until(`/SouthParkElementary:BigSchool(,|$)/.test(${defined})`, 'four students: South Park Elementary is a big school');
-    for (const s of ['Butters', 'Kenny', 'Kyle', 'Stan']) assert.match(await page.run(defined), new RegExp(`${s}:BigSchoolStudent`), `${s} attends a big school`);
+    await page.until(`/SouthParkElementary:BigSchool(,|$)/.test(${defined})`, 'three students: South Park Elementary is a big school');
+    for (const s of ['Kenny', 'Kyle', 'Stan']) assert.match(await page.run(defined), new RegExp(`${s}:BigSchoolStudent`), `${s} attends a big school`);
     assert.ok(await page.run(`document.querySelector('#graph [data-node="SouthParkElementary"]').classList.contains('defined')`), 'the graph marks the big school');
     // The school's card lists who attends it: its count is of what it lists.
     const attending = await page.run(`[...document.querySelector('.person[data-id="SouthParkElementary"]').querySelectorAll('.facts li')].find((li) => li.querySelector('.wording').textContent === 'is attended by').querySelectorAll('.chip').length`);
-    assert.equal(attending, 4, 'the school card lists its four students');
+    assert.equal(attending, 3, 'the school card lists its three students');
 
     // Kenny moves to North Park Elementary: dropped onto it, "instead of South Park Elementary".
     const kenny = centre('Kenny'), north = centre('NorthParkElementary');
@@ -368,14 +366,14 @@ test('the town goes further: a big school, its setting, a student moved, and who
     await page.run(fire('pointerup', north, '#graph'));
     await page.until(`!document.getElementById('link-menu')?.hidden && /instead of South Park Elementary/.test(document.getElementById('link-menu').textContent)`, 'the menu offers the move');
     await page.run(`[...document.querySelectorAll('#link-menu button')].find((b) => /attends North Park Elementary, instead of South Park Elementary/.test(b.textContent)).click()`);
-    await page.until(`!/SouthParkElementary:BigSchool(,|$)/.test(${defined})`, 'three again: no longer a big school');
+    await page.until(`!/SouthParkElementary:BigSchool(,|$)/.test(${defined})`, 'two left: no longer a big school');
     assert.doesNotMatch(await page.run(defined), /BigSchoolStudent/, 'and nobody attends a big school');
     const w = (await app.api('GET', '/api/sdlaf')).tables;
     assert.equal(w.Individuals.rows.find((r) => r.IndividualId === 'NorthParkElementary').IsSchool, true, 'her range rule: the place Kenny attends is a school');
 
     // The setting is a value the rules read: two is enough now.
-    await page.run(`(() => { const i = document.querySelector('[data-setting="BigSchoolMoreThan"]'); i.value = '2'; i.dispatchEvent(new Event('change', { bubbles: true })); })()`);
-    await page.until(`/SouthParkElementary:BigSchool(,|$)/.test(${defined})`, 'more than two: a big school again');
+    await page.run(`(() => { const i = document.querySelector('[data-setting="BigSchoolAtLeast"]'); i.value = '2'; i.dispatchEvent(new Event('change', { bubbles: true })); })()`);
+    await page.until(`/SouthParkElementary:BigSchool(,|$)/.test(${defined})`, 'at least two: a big school again');
     await noError(page);
   } finally {
     app.stop();

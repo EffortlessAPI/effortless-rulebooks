@@ -33,7 +33,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {"name": "ReasoningId", "datatype": "string", "type": "raw", "nullable": false, "Description": "Key of the world."},
       {"name": "Name", "datatype": "string", "type": "calculated", "nullable": true, "Description": "The world's name.", "formula": "={{Label}}"},
       {"name": "Label", "datatype": "string", "type": "raw", "nullable": false, "Description": "The name the page shows."},
-      {"name": "BigSchoolMoreThan", "datatype": "integer", "type": "raw", "nullable": false, "Description": "A setting of the town: a school with more than this many students is a big school."},
+      {"name": "BigSchoolAtLeast", "datatype": "integer", "type": "raw", "nullable": false, "Description": "A setting of the town: a school with at least this many students is a big school."},
       {"name": "InverseIsOn", "datatype": "boolean", "type": "raw", "nullable": false, "Description": "Her Inverse rule: a parenthood stated from one end is also true from the other."},
       {"name": "SymmetricIsOn", "datatype": "boolean", "type": "raw", "nullable": false, "Description": "Her Symmetric rule: a marriage or a friendship is true for both people."},
       {"name": "ChainIsOn", "datatype": "boolean", "type": "raw", "nullable": false, "Description": "Her Property chain rule: a parent of a parent is a grandparent."},
@@ -81,7 +81,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {"name": "Summary", "datatype": "string", "type": "calculated", "nullable": true, "Description": "The whole world in one line.", "formula": "=CONCAT({{CountOfStatedFacts}}, \" stated facts, \", {{CountOfConclusions}}, \" conclusions, \", {{CountOfContradictions}}, \" contradictions\")"}
     ],
     "data": [
-      {"ReasoningId": "south-park", "Label": "South Park", "BigSchoolMoreThan": 3, "InverseIsOn": false, "SymmetricIsOn": false, "ChainIsOn": false, "DomainRangeIsOn": false, "DisjointIsOn": false, "SubpropertyIsOn": false, "TransitiveIsOn": false, "SubclassIsOn": false}
+      {"ReasoningId": "south-park", "Label": "South Park", "BigSchoolAtLeast": 3, "InverseIsOn": true, "SymmetricIsOn": true, "ChainIsOn": false, "DomainRangeIsOn": true, "DisjointIsOn": false, "SubpropertyIsOn": false, "TransitiveIsOn": false, "SubclassIsOn": false}
     ]
   },
   "Portraits": {
@@ -168,8 +168,9 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {"name": "StatedFriendCount", "datatype": "integer", "type": "aggregation", "nullable": false, "Description": "Friendships this individual stated.", "formula": "=COUNTIFS(Friendships!{{FriendA}}, Individuals!{{IndividualId}})"},
       {"name": "MirroredFriendCount", "datatype": "integer", "type": "aggregation", "nullable": false, "Description": "Friendships stated by the other friend that the Symmetric rule mirrors to this one.", "formula": "=COUNTIFS(Friendships!{{FriendB}}, Individuals!{{IndividualId}}, Friendships!{{MirrorIsConcluded}}, TRUE())"},
       {"name": "FriendCount", "datatype": "integer", "type": "calculated", "nullable": true, "Description": "The is friend of links this individual's card lists: the friendships it stated, and those stated by the other friend that the Symmetric rule concludes for it.", "formula": "={{StatedFriendCount}} + {{MirroredFriendCount}}"},
-      {"name": "BigSchoolMoreThan", "datatype": "integer", "type": "lookup", "nullable": true, "formula": "=INDEX(Reasoning!{{BigSchoolMoreThan}}, MATCH({{Reasoning}}, Reasoning!{{ReasoningId}}, 0))", "Description": "The town's setting BigSchoolMoreThan, from the one Reasoning row."},
-      {"name": "IsBigSchool", "datatype": "boolean", "type": "calculated", "nullable": true, "formula": "=IF(AND({{IsSchool}}, {{StudentCount}} > {{BigSchoolMoreThan}}), TRUE())", "Description": "A big school: a school with more students than the town's setting (each who attends it is a Student, by the domain of attends). Open world: TRUE, or not known."},
+      {"name": "BigSchoolAtLeast", "datatype": "integer", "type": "lookup", "nullable": true, "formula": "=INDEX(Reasoning!{{BigSchoolAtLeast}}, MATCH({{Reasoning}}, Reasoning!{{ReasoningId}}, 0))", "Description": "The town's setting BigSchoolAtLeast, from the one Reasoning row."},
+      {"name": "IsBigSchool", "datatype": "boolean", "type": "calculated", "nullable": true, "formula": "=IF(AND({{IsSchool}}, {{StudentCount}} >= {{BigSchoolAtLeast}}), TRUE())", "Description": "A big school: a school with at least as many students as the town's setting (each who attends it is a Student, by the domain of attends). Open world: TRUE, or not known."},
+      {"name": "IsEmptyBuilding", "datatype": "boolean", "type": "calculated", "nullable": true, "formula": "=IF(AND({{IsSchool}}, {{StudentCount}} = 0), TRUE())", "Description": "An empty building: a school nobody attends. Defined by the town from what is stated, so it follows the students, and never stated."},
       {"name": "BigSchoolEnrollmentCount", "datatype": "integer", "type": "aggregation", "nullable": true, "formula": "=COUNTIFS(Enrollments!{{Student}}, Individuals!{{IndividualId}}, Enrollments!{{SchoolIsBig}}, TRUE())", "Description": "How many big schools this individual attends."},
       {"name": "AttendsBigSchool", "datatype": "boolean", "type": "calculated", "nullable": true, "formula": "=IF({{BigSchoolEnrollmentCount}} > 0, TRUE())", "Description": "Attends at least one big school."},
       {"name": "IsPersonAndSchool", "datatype": "boolean", "type": "calculated", "nullable": true, "formula": "=IF(AND(OR({{IsPerson}}, {{IsStudent}}), {{IsSchool}}), TRUE())", "Description": "A contradiction: nothing is both a person and a school (the classes are disjoint, and a Student is a kind of Person, so a student that is a school counts too)."}
@@ -777,7 +778,8 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {"FactPatternId": "properties", "Kind": "properties", "Property": null, "ObjectClass": null, "Wording": null, "InverseWording": null, "TableName": "OtherProperties", "SubjectField": null, "ObjectField": "Label", "FlagField": "ValueIsIndividual", "InEffectField": null, "SeqField": null, "PropertyField": null, "SourceTable": null, "StartField": null, "EndField": null, "WholeField": null, "Rule": null, "CountField": null, "IsAddition": false, "SortOrder": 43},
       {"FactPatternId": "defined:isA:BigSchool", "Kind": "defined", "Property": "isA", "ObjectClass": "BigSchool", "Wording": "is a", "InverseWording": null, "TableName": "Individuals", "SubjectField": "IndividualId", "ObjectField": null, "FlagField": "IsBigSchool", "InEffectField": null, "SeqField": null, "PropertyField": null, "SourceTable": null, "StartField": null, "EndField": null, "WholeField": null, "Rule": null, "CountField": "CountOfBigSchools", "IsAddition": true, "SortOrder": 44},
       {"FactPatternId": "defined:isA:BigSchoolStudent", "Kind": "defined", "Property": "isA", "ObjectClass": "BigSchoolStudent", "Wording": "is a", "InverseWording": null, "TableName": "Individuals", "SubjectField": "IndividualId", "ObjectField": null, "FlagField": "AttendsBigSchool", "InEffectField": null, "SeqField": null, "PropertyField": null, "SourceTable": null, "StartField": null, "EndField": null, "WholeField": null, "Rule": null, "CountField": null, "IsAddition": true, "SortOrder": 45},
-      {"FactPatternId": "setting:BigSchoolMoreThan", "Kind": "setting", "Property": "BigSchoolMoreThan", "ObjectClass": null, "Wording": "A big school has more students than", "InverseWording": null, "TableName": "Reasoning", "SubjectField": null, "ObjectField": "BigSchoolMoreThan", "FlagField": null, "InEffectField": null, "SeqField": null, "PropertyField": null, "SourceTable": null, "StartField": null, "EndField": null, "WholeField": null, "Rule": null, "CountField": null, "IsAddition": true, "SortOrder": 46},
+      {"FactPatternId": "defined:isA:EmptyBuilding", "Kind": "defined", "Property": "isA", "ObjectClass": "EmptyBuilding", "Wording": "is a", "InverseWording": null, "TableName": "Individuals", "SubjectField": "IndividualId", "ObjectField": null, "FlagField": "IsEmptyBuilding", "InEffectField": null, "SeqField": null, "PropertyField": null, "SourceTable": null, "StartField": null, "EndField": null, "WholeField": null, "Rule": null, "CountField": null, "IsAddition": true, "SortOrder": 48},
+      {"FactPatternId": "setting:BigSchoolAtLeast", "Kind": "setting", "Property": "BigSchoolAtLeast", "ObjectClass": null, "Wording": "A big school has at least", "InverseWording": null, "TableName": "Reasoning", "SubjectField": null, "ObjectField": "BigSchoolAtLeast", "FlagField": null, "InEffectField": null, "SeqField": null, "PropertyField": null, "SourceTable": null, "StartField": null, "EndField": null, "WholeField": null, "Rule": null, "CountField": null, "IsAddition": true, "SortOrder": 46},
       {"FactPatternId": "concluded:other:symmetric", "Kind": "conclusion", "Property": null, "ObjectClass": null, "Wording": "other symmetric links", "InverseWording": null, "TableName": "OtherFacts", "SubjectField": "ObjectText", "ObjectField": "Subject", "FlagField": "MirrorIsConcluded", "InEffectField": null, "SeqField": null, "PropertyField": "Property", "SourceTable": null, "StartField": null, "EndField": null, "WholeField": null, "Rule": "symmetric", "CountField": "CountOfMirroredOtherFacts", "IsAddition": false, "SortOrder": 47}
     ]
   },
@@ -807,6 +809,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {"PageTextId": "inferences-title", "Text": "What follows"},
       {"PageTextId": "inferences-hint", "Text": "Facts nobody stated, concluded by the rules that are on."},
       {"PageTextId": "defined-title", "Name": "defined-title", "Text": "What is defined"},
+      {"PageTextId": "stated-title", "Name": "stated-title", "Text": "What is stated"},
       {"PageTextId": "none-concluded", "Text": "Nothing is concluded yet. Switch a rule on."},
       {"PageTextId": "contradiction", "Text": "Contradiction: {sentence}."},
       {"PageTextId": "concluded-tag", "Text": "concluded"},
@@ -986,9 +989,10 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {"PageTextId": "onto-asymmetric", "Text": "asymmetric: never both ways"},
       {"PageTextId": "class-name-BigSchool", "Text": "Big school"},
       {"PageTextId": "class-name-BigSchoolStudent", "Text": "At a big school"},
+      {"PageTextId": "class-name-EmptyBuilding", "Text": "Empty building"},
       {"PageTextId": "class-defined", "Text": "Defined by the town: concluded from what it is, never stated. Talisman's explainer has no word for it."},
       {"PageTextId": "defined-tag", "Text": "defined"},
-      {"PageTextId": "setting-BigSchoolMoreThan", "Text": "A big school has more students than"},
+      {"PageTextId": "setting-BigSchoolAtLeast", "Text": "A big school has at least"},
       {"PageTextId": "settings-title", "Text": "The town's settings: values the rules read, never lines of code"},
       {"PageTextId": "link-instead", "Text": "{sentence}, instead of {old}"},
       {"PageTextId": "bench-title", "Text": "Not linked to anyone yet: drag from the ring around one of them to somebody"},
@@ -1066,22 +1070,22 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {"name": "OnInverse", "datatype": "boolean", "type": "raw", "nullable": true, "Description": "rulebook-to-ontology column OnInverse."},
       {"name": "HasValue", "datatype": "string", "type": "raw", "nullable": true, "Description": "rulebook-to-ontology column HasValue."},
       {"name": "SomeValuesFrom", "datatype": "string", "type": "raw", "nullable": true, "Description": "rulebook-to-ontology column SomeValuesFrom."},
-      {"name": "MoreThanFrom", "datatype": "string", "type": "raw", "nullable": true, "Description": "rulebook-to-ontology column MoreThanFrom: more than the number in this stored field of a one-row settings table (written in OWL as at least that number + 1)."},
+      {"name": "MinCountFrom", "datatype": "string", "type": "raw", "nullable": true, "Description": "rulebook-to-ontology column MinCountFrom: at least the number in this stored field of a one-row settings table (written in OWL as at least that number)."},
       {"name": "OnClass", "datatype": "string", "type": "raw", "nullable": true, "Description": "rulebook-to-ontology column OnClass."},
       {"name": "DisjointClasses", "datatype": "string", "type": "raw", "nullable": true, "Description": "rulebook-to-ontology column DisjointClasses: classes this field's class shares no member with."},
       {"name": "Include", "datatype": "boolean", "type": "raw", "nullable": true, "Description": "Whether the field is conceptual: part of the town as an ontology, and so in the OWL and every export. A field with no row here, or whose row does not say TRUE, is administrative (a label for the page, a count for a card, the scaffolding of a rule) and is left out."}
     ],
     "data": [
-      {"ERBFieldId": "Individuals.Label", "ERBTable": "Individuals", "FieldName": "Label", "OntologyRole": "label", "OntologyLabel": null, "TypeOf": null, "ValueField": null, "SubClassOf": null, "IntersectionOf": null, "OnProperty": null, "OnInverse": null, "HasValue": null, "SomeValuesFrom": null, "MoreThanFrom": null, "OnClass": null, "DisjointClasses": null, "Include": true},
-      {"ERBFieldId": "Individuals.IsAssertedPerson", "ERBTable": "Individuals", "FieldName": "IsAssertedPerson", "OntologyRole": "type", "OntologyLabel": null, "TypeOf": "Person", "ValueField": null, "SubClassOf": null, "IntersectionOf": null, "OnProperty": null, "OnInverse": null, "HasValue": null, "SomeValuesFrom": null, "MoreThanFrom": null, "OnClass": null, "DisjointClasses": "School", "Include": true},
-      {"ERBFieldId": "Individuals.IsAssertedSchool", "ERBTable": "Individuals", "FieldName": "IsAssertedSchool", "OntologyRole": "type", "OntologyLabel": null, "TypeOf": "School", "ValueField": null, "SubClassOf": null, "IntersectionOf": null, "OnProperty": null, "OnInverse": null, "HasValue": null, "SomeValuesFrom": null, "MoreThanFrom": null, "OnClass": null, "DisjointClasses": null, "Include": true},
-      {"ERBFieldId": "Individuals.IsAssertedStudent", "ERBTable": "Individuals", "FieldName": "IsAssertedStudent", "OntologyRole": "type", "OntologyLabel": null, "TypeOf": "Student", "ValueField": null, "SubClassOf": "Person", "IntersectionOf": null, "OnProperty": null, "OnInverse": null, "HasValue": null, "SomeValuesFrom": null, "MoreThanFrom": null, "OnClass": null, "DisjointClasses": null, "Include": true},
-      {"ERBFieldId": "Individuals.Age", "ERBTable": "Individuals", "FieldName": "Age", "OntologyRole": "property", "OntologyLabel": "hasAge", "TypeOf": null, "ValueField": null, "SubClassOf": null, "IntersectionOf": null, "OnProperty": null, "OnInverse": null, "HasValue": null, "SomeValuesFrom": null, "MoreThanFrom": null, "OnClass": null, "DisjointClasses": null, "Include": true},
-      {"ERBFieldId": "Individuals.Portrait", "ERBTable": "Individuals", "FieldName": "Portrait", "OntologyRole": "seeAlso", "OntologyLabel": null, "TypeOf": null, "ValueField": "Page", "SubClassOf": null, "IntersectionOf": null, "OnProperty": null, "OnInverse": null, "HasValue": null, "SomeValuesFrom": null, "MoreThanFrom": null, "OnClass": null, "DisjointClasses": null, "Include": true},
-      {"ERBFieldId": "Individuals.SortOrder", "ERBTable": "Individuals", "FieldName": "SortOrder", "OntologyRole": "none", "OntologyLabel": null, "TypeOf": null, "ValueField": null, "SubClassOf": null, "IntersectionOf": null, "OnProperty": null, "OnInverse": null, "HasValue": null, "SomeValuesFrom": null, "MoreThanFrom": null, "OnClass": null, "DisjointClasses": null, "Include": true},
-      {"ERBFieldId": "Individuals.Reasoning", "ERBTable": "Individuals", "FieldName": "Reasoning", "OntologyRole": "none", "OntologyLabel": null, "TypeOf": null, "ValueField": null, "SubClassOf": null, "IntersectionOf": null, "OnProperty": null, "OnInverse": null, "HasValue": null, "SomeValuesFrom": null, "MoreThanFrom": null, "OnClass": null, "DisjointClasses": null, "Include": true},
-      {"ERBFieldId": "Individuals.IsBigSchool", "ERBTable": "Individuals", "FieldName": "IsBigSchool", "OntologyRole": "type", "OntologyLabel": null, "TypeOf": "BigSchool", "ValueField": null, "SubClassOf": null, "IntersectionOf": "School", "OnProperty": "attends", "OnInverse": true, "HasValue": null, "SomeValuesFrom": null, "MoreThanFrom": "Reasoning.BigSchoolMoreThan", "OnClass": "Student", "DisjointClasses": null, "Include": true},
-      {"ERBFieldId": "Individuals.AttendsBigSchool", "ERBTable": "Individuals", "FieldName": "AttendsBigSchool", "OntologyRole": "type", "OntologyLabel": null, "TypeOf": "BigSchoolStudent", "ValueField": null, "SubClassOf": null, "IntersectionOf": null, "OnProperty": "attends", "OnInverse": null, "HasValue": null, "SomeValuesFrom": "BigSchool", "MoreThanFrom": null, "OnClass": null, "DisjointClasses": null, "Include": true}
+      {"ERBFieldId": "Individuals.Label", "ERBTable": "Individuals", "FieldName": "Label", "OntologyRole": "label", "OntologyLabel": null, "TypeOf": null, "ValueField": null, "SubClassOf": null, "IntersectionOf": null, "OnProperty": null, "OnInverse": null, "HasValue": null, "SomeValuesFrom": null, "MinCountFrom": null, "OnClass": null, "DisjointClasses": null, "Include": true},
+      {"ERBFieldId": "Individuals.IsAssertedPerson", "ERBTable": "Individuals", "FieldName": "IsAssertedPerson", "OntologyRole": "type", "OntologyLabel": null, "TypeOf": "Person", "ValueField": null, "SubClassOf": null, "IntersectionOf": null, "OnProperty": null, "OnInverse": null, "HasValue": null, "SomeValuesFrom": null, "MinCountFrom": null, "OnClass": null, "DisjointClasses": "School", "Include": true},
+      {"ERBFieldId": "Individuals.IsAssertedSchool", "ERBTable": "Individuals", "FieldName": "IsAssertedSchool", "OntologyRole": "type", "OntologyLabel": null, "TypeOf": "School", "ValueField": null, "SubClassOf": null, "IntersectionOf": null, "OnProperty": null, "OnInverse": null, "HasValue": null, "SomeValuesFrom": null, "MinCountFrom": null, "OnClass": null, "DisjointClasses": null, "Include": true},
+      {"ERBFieldId": "Individuals.IsAssertedStudent", "ERBTable": "Individuals", "FieldName": "IsAssertedStudent", "OntologyRole": "type", "OntologyLabel": null, "TypeOf": "Student", "ValueField": null, "SubClassOf": "Person", "IntersectionOf": null, "OnProperty": null, "OnInverse": null, "HasValue": null, "SomeValuesFrom": null, "MinCountFrom": null, "OnClass": null, "DisjointClasses": null, "Include": true},
+      {"ERBFieldId": "Individuals.Age", "ERBTable": "Individuals", "FieldName": "Age", "OntologyRole": "property", "OntologyLabel": "hasAge", "TypeOf": null, "ValueField": null, "SubClassOf": null, "IntersectionOf": null, "OnProperty": null, "OnInverse": null, "HasValue": null, "SomeValuesFrom": null, "MinCountFrom": null, "OnClass": null, "DisjointClasses": null, "Include": true},
+      {"ERBFieldId": "Individuals.Portrait", "ERBTable": "Individuals", "FieldName": "Portrait", "OntologyRole": "seeAlso", "OntologyLabel": null, "TypeOf": null, "ValueField": "Page", "SubClassOf": null, "IntersectionOf": null, "OnProperty": null, "OnInverse": null, "HasValue": null, "SomeValuesFrom": null, "MinCountFrom": null, "OnClass": null, "DisjointClasses": null, "Include": true},
+      {"ERBFieldId": "Individuals.SortOrder", "ERBTable": "Individuals", "FieldName": "SortOrder", "OntologyRole": "none", "OntologyLabel": null, "TypeOf": null, "ValueField": null, "SubClassOf": null, "IntersectionOf": null, "OnProperty": null, "OnInverse": null, "HasValue": null, "SomeValuesFrom": null, "MinCountFrom": null, "OnClass": null, "DisjointClasses": null, "Include": true},
+      {"ERBFieldId": "Individuals.Reasoning", "ERBTable": "Individuals", "FieldName": "Reasoning", "OntologyRole": "none", "OntologyLabel": null, "TypeOf": null, "ValueField": null, "SubClassOf": null, "IntersectionOf": null, "OnProperty": null, "OnInverse": null, "HasValue": null, "SomeValuesFrom": null, "MinCountFrom": null, "OnClass": null, "DisjointClasses": null, "Include": true},
+      {"ERBFieldId": "Individuals.IsBigSchool", "ERBTable": "Individuals", "FieldName": "IsBigSchool", "OntologyRole": "type", "OntologyLabel": null, "TypeOf": "BigSchool", "ValueField": null, "SubClassOf": null, "IntersectionOf": "School", "OnProperty": "attends", "OnInverse": true, "HasValue": null, "SomeValuesFrom": null, "MinCountFrom": "Reasoning.BigSchoolAtLeast", "OnClass": "Student", "DisjointClasses": null, "Include": true},
+      {"ERBFieldId": "Individuals.AttendsBigSchool", "ERBTable": "Individuals", "FieldName": "AttendsBigSchool", "OntologyRole": "type", "OntologyLabel": null, "TypeOf": "BigSchoolStudent", "ValueField": null, "SubClassOf": null, "IntersectionOf": null, "OnProperty": "attends", "OnInverse": null, "HasValue": null, "SomeValuesFrom": "BigSchool", "MinCountFrom": null, "OnClass": null, "DisjointClasses": null, "Include": true}
     ]
   },
   "Vocabularies": {
@@ -3517,17 +3521,17 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         ],
         "structure": null
       },
-      "Individuals.BigSchoolMoreThan": {
+      "Individuals.BigSchoolAtLeast": {
         "table": "Individuals",
-        "field": "BigSchoolMoreThan",
+        "field": "BigSchoolAtLeast",
         "kind": "lookup",
-        "rule": "An individual's big school more than — taken from the linked reasoning.",
+        "rule": "An individual's big school at least — taken from the linked reasoning.",
         "mechanical": false,
         "refs": [
           {
             "table": "Reasoning",
-            "field": "BigSchoolMoreThan",
-            "label": "big school more than"
+            "field": "BigSchoolAtLeast",
+            "label": "big school at least"
           },
           {
             "table": "Individuals",
@@ -3546,7 +3550,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "table": "Individuals",
         "field": "IsBigSchool",
         "kind": "formula",
-        "rule": "An individual is considered a big school if all of the following hold: the school flag is set and the student count is greater than the big school more than.",
+        "rule": "An individual is considered a big school if all of the following hold: the school flag is set and the student count is at least the big school at least.",
         "mechanical": false,
         "refs": [
           {
@@ -3561,8 +3565,8 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           },
           {
             "table": "Individuals",
-            "field": "BigSchoolMoreThan",
-            "label": "big school more than"
+            "field": "BigSchoolAtLeast",
+            "label": "big school at least"
           }
         ],
         "structure": {
@@ -3579,7 +3583,46 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
                 },
                 {
                   "kind": "leaf",
-                  "text": "the student count is greater than the big school more than"
+                  "text": "the student count is at least the big school at least"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "Individuals.IsEmptyBuilding": {
+        "table": "Individuals",
+        "field": "IsEmptyBuilding",
+        "kind": "formula",
+        "rule": "An individual is considered empty-building if all of the following hold: the school flag is set and the student count is 0.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Individuals",
+            "field": "IsSchool",
+            "label": "is school"
+          },
+          {
+            "table": "Individuals",
+            "field": "StudentCount",
+            "label": "student count"
+          }
+        ],
+        "structure": {
+          "kind": "priority",
+          "headline": "An individual is considered empty-building if all of the following:",
+          "cases": [],
+          "children": [
+            {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "leaf",
+                  "text": "the school flag is set"
+                },
+                {
+                  "kind": "leaf",
+                  "text": "the student count is 0"
                 }
               ]
             }
@@ -7105,7 +7148,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
     "obligations": [],
     "structural": {
       "Reasoning": [
-        "A reasoning **must** have a label and a big school more than, and record whether it is on; whether it is on; whether it is on; whether it is on; whether it is on; whether it is on; whether it is on; and whether it is on."
+        "A reasoning **must** have a label and a big school at least, and record whether it is on; whether it is on; whether it is on; whether it is on; whether it is on; whether it is on; whether it is on; and whether it is on."
       ],
       "Portraits": [
         "A portrait **must** have a display name; a page; an image; and a sort order."
@@ -7217,4 +7260,4 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "WorldCases": "world case"
     }
   }
-}, stamp: "4ab3d4622fdf714e" };
+}, stamp: "8678177c66bd60d9" };

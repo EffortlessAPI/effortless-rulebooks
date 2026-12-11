@@ -6,11 +6,13 @@ h2 { margin: 0 0 6px; font-size: 0.95rem; }
 .lede { margin: 4px 0 10px; color: var(--quiet); max-width: 70ch; }
 .controls { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center; margin-bottom: 8px; }
 .controls button { font: inherit; font-weight: 600; padding: 5px 14px; border-radius: 9px; border: 1px solid var(--ink); background: var(--panel); cursor: pointer; }
+.controls button[aria-pressed=true]#ff { background: var(--ink); color: var(--panel); }
 .controls input[type=range] { flex: 1; min-width: 160px; max-width: 360px; }
 .controls output { font-variant-numeric: tabular-nums; font-weight: 600; min-width: 22ch; }
 #message { min-height: 1.3em; margin: 0; color: #a8201a; }
 .hint { min-height: 0; margin: 0 0 8px; color: var(--quiet); font-size: 0.9rem; }
 .hint:empty { display: none; }
+#trees { width: 100%; height: 64px; display: block; margin-top: 10px; border-radius: 12px; }
 #street { width: 100%; height: auto; display: block; border-radius: 14px; border: 1px solid var(--line); background: #fff; }
 .notes { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; margin-top: 12px; }
 .notes section { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 10px 14px; }
@@ -20,19 +22,62 @@ h2 { margin: 0 0 6px; font-size: 0.95rem; }
 .notes li small { display: block; color: var(--quiet); }
 .notes b { font-weight: 600; }
 .tag { display: inline-block; padding: 0 7px; border-radius: 999px; font-size: 0.75rem; font-weight: 600; background: #fff3c4; color: #6b4e00; margin-left: 6px; }
+.tag.empty { background: #e6e9ef; color: #4a5562; }
 .tag.walk { background: #dff3e6; color: #17603a; }
 .person { cursor: default; }
+.person.dragging { cursor: grabbing; pointer-events: none; filter: drop-shadow(0 6px 6px rgb(0 0 0 / 0.35)); }
+#street.dragging { cursor: grabbing; touch-action: none; }
+.school.drop > rect:first-of-type, .building.drop > rect:first-of-type, .house.drop > rect:first-of-type { stroke: #4b32c3; stroke-width: 5; }
+.person { cursor: grab; }
+.person .pencil { opacity: 0; transition: opacity .12s; cursor: pointer; }
+.person:hover .pencil, .person .pencil:hover { opacity: 1; }
+.scene { position: relative; }
+.setting.in-scene { position: absolute; top: 10px; right: 10px; display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px; background: rgb(255 255 255 / 0.82); color: #1c2a3a; font-size: 0.85rem; font-weight: 600; box-shadow: 0 1px 6px rgb(0 0 0 / 0.18); backdrop-filter: blur(2px); }
+.setting.in-scene input { width: 4.2ch; font: inherit; padding: 3px 6px; border-radius: 8px; border: 1px solid var(--ink); background: var(--panel); color: var(--ink); }
 .person text { font: 600 10px Figtree, system-ui, sans-serif; fill: #1c2a3a; paint-order: stroke; stroke: #ffffffcc; stroke-width: 3px; text-anchor: middle; }
 .person .ring { fill: #fff; stroke: #1c2a3a; stroke-width: 2; }
 .person.lit .ring { stroke: var(--accent); stroke-width: 4; }
 .person .initial { font: 700 14px Figtree, system-ui, sans-serif; fill: #1c2a3a; stroke: none; text-anchor: middle; }
 .sign { font: 700 11px Figtree, system-ui, sans-serif; fill: #1c2a3a; text-anchor: middle; }
+.lot-sign { font: 700 9px Figtree, system-ui, sans-serif; fill: #f4f8fb; text-anchor: middle; letter-spacing: 2px; }
+.building .sign { fill: #3a3f4a; }
+.school .school-name { font: 800 13px Figtree, system-ui, sans-serif; fill: #fff; }
 .window { fill: #cfe8ff; stroke: #1c2a3a; stroke-width: 1.5; }
+.empty .window { fill: #6b5a48; }
+.empty .sign { opacity: .6; }
 .night .window.occupied { fill: #ffd86b; }
 .bus .label { font: 700 9px Figtree, system-ui, sans-serif; fill: #1c2a3a; text-anchor: middle; }
+/* The BIG neon sign in the middle of a big school: a dark plate, a tube and the word, glowing; brighter at night. */
+.neon .plate { fill: #1b1530; stroke: #1c2a3a; stroke-width: 1.5; }
+.neon .tube { fill: none; stroke: #ff4fd8; stroke-width: 1.6; filter: drop-shadow(0 0 3px #ff2bd0); }
+.neon text { font: 800 19px Figtree, system-ui, sans-serif; letter-spacing: 1px; fill: #ffe9fb; text-anchor: middle; filter: drop-shadow(0 0 2px #ff4fd8) drop-shadow(0 0 6px #ff2bd0); }
+.night .neon .tube, .night .neon text { filter: drop-shadow(0 0 3px #ff4fd8) drop-shadow(0 0 9px #ff2bd0) drop-shadow(0 0 18px #ff2bd0); }
+.neon.flicker-on { animation: neon-on 1500ms steps(1, end) both; }
+.neon.flicker-off { animation: neon-off 1500ms steps(1, end) forwards; }
+/* A flicker: the tube catches and drops out many times over the 1500 ms, quickly (about 45 ms a step), never one slow blink. */
+@keyframes neon-on { 0% { opacity: 0; } 5% { opacity: 1; } 8% { opacity: 0.1; } 12% { opacity: 0.9; } 14% { opacity: 0; } 20% { opacity: 1; } 23% { opacity: 0.15; } 28% { opacity: 0; } 31% { opacity: 0.85; } 34% { opacity: 0.05; } 40% { opacity: 1; } 43% { opacity: 0.3; } 47% { opacity: 1; } 52% { opacity: 0; } 55% { opacity: 0.7; } 58% { opacity: 0.1; } 64% { opacity: 1; } 68% { opacity: 0.4; } 72% { opacity: 1; } 78% { opacity: 0.6; } 82%, 100% { opacity: 1; } }
+@keyframes neon-off { 0% { opacity: 1; } 6% { opacity: 0.2; } 9% { opacity: 1; } 15% { opacity: 0.1; } 19% { opacity: 0.8; } 24% { opacity: 0; } 28% { opacity: 0.6; } 33% { opacity: 0; } 38% { opacity: 0.9; } 41% { opacity: 0.1; } 47% { opacity: 0.7; } 51% { opacity: 0; } 57% { opacity: 0.4; } 60% { opacity: 0; } 66% { opacity: 0.3; } 70%, 100% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .neon.flicker-on, .neon.flicker-off { animation-duration: 0.01s; animation-delay: 0s !important; } }
+@media (max-width: 560px) { .setting.in-scene { font-size: 0.75rem; padding: 3px 8px; top: 6px; right: 6px; } }
 @media (prefers-color-scheme: dark) {
   :root { color-scheme: dark; --ink: #e8eef6; --quiet: #9fb0c3; --line: #33465a; --panel: #162231; }
   body { background: #0e1722; }
   .tag { background: #4d3d00; color: #ffe08a; } .tag.walk { background: #17402a; color: #9be3b4; }
   .notes li.lit { background: #2a2a55; }
 }
+
+.person .name-in { font: 700 15px Figtree, system-ui, sans-serif; fill: #fff; stroke: #1c2a3a; stroke-width: 4px; paint-order: stroke; text-anchor: middle; stroke-linejoin: round; }
+
+/* A school that has just become big grows into it, from the ground, before the neon sign comes on. */
+.school.grow { transform-box: fill-box; transform-origin: 50% 100%; animation: school-grow 700ms ease-out both; }
+@keyframes school-grow { from { transform: scale(0.8, 0.62); } to { transform: scale(1, 1); } }
+@media (prefers-reduced-motion: reduce) { .school.grow { animation-duration: 0.01s; } }
+
+/* One individual's card, beside the avatar it is of (the town page in a frame). */
+#card-pop { position: fixed; z-index: 50; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; background: var(--panel); box-shadow: 0 12px 36px rgba(0,0,0,.28); }
+#card-pop[hidden] { display: none; }
+#card-pop iframe { width: 100%; height: 100%; border: 0; display: block; background: var(--panel); }
+
+/* At night the dark bar and flagpole of a school keep their edge against the dark lawn. */
+#street.night .school > rect:nth-of-type(2) { stroke: #7088b4; }
+#street.night .school > line { stroke: #9fb3d6; }

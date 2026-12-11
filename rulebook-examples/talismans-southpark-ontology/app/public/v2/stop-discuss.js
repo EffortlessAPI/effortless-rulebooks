@@ -11,6 +11,13 @@
   const save = () => { try { sessionStorage.setItem(KEPT, JSON.stringify(turns)); } catch { /* not kept */ } };
   const esc = (t) => String(t ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   let busy = false;
+  // In the panel under the header's chat button (admin-shared.js): the button hears when a request is running, and Escape here closes
+  // the panel (a key pressed in a frame never reaches the page around it).
+  const tellPanel = (message) => { if (window.parent !== window) window.parent.postMessage(message, location.origin); };
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') tellPanel({ type: 'erb-chat-close' }); });
+  window.addEventListener('message', (e) => {
+    if (e.origin === location.origin && e.data?.type === 'erb-focus') { window.focus(); $('said').focus(); }
+  });
 
   function draw() {
     const T = H.T;
@@ -20,6 +27,7 @@
       + (busy ? `<li class="turn assistant working"><b>${esc(T('stop-discuss-bot'))}</b><p>${esc(T('stop-discuss-working'))}</p></li>` : '');
     $('log').lastElementChild?.scrollIntoView({ block: 'end' });
     $('send').disabled = busy;
+    tellPanel({ type: 'erb-chat-busy', busy });
   }
   async function send(text) {
     turns.push({ role: 'user', content: text });

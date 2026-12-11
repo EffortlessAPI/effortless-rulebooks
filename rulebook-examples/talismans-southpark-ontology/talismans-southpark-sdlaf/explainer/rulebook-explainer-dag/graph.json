@@ -143,11 +143,11 @@
         "Description": "The name the page shows."
       },
       {
-        "name": "BigSchoolMoreThan",
+        "name": "BigSchoolAtLeast",
         "datatype": "integer",
         "type": "raw",
         "nullable": false,
-        "Description": "A setting of the town: a school with more than this many students is a big school."
+        "Description": "A setting of the town: a school with at least this many students is a big school."
       },
       {
         "name": "InverseIsOn",
@@ -506,11 +506,11 @@
       {
         "ReasoningId": "south-park",
         "Label": "South Park",
-        "BigSchoolMoreThan": 3,
-        "InverseIsOn": false,
-        "SymmetricIsOn": false,
+        "BigSchoolAtLeast": 3,
+        "InverseIsOn": true,
+        "SymmetricIsOn": true,
         "ChainIsOn": false,
-        "DomainRangeIsOn": false,
+        "DomainRangeIsOn": true,
         "DisjointIsOn": false,
         "SubpropertyIsOn": false,
         "TransitiveIsOn": false,
@@ -1096,20 +1096,28 @@
         "formula": "={{StatedFriendCount}} + {{MirroredFriendCount}}"
       },
       {
-        "name": "BigSchoolMoreThan",
+        "name": "BigSchoolAtLeast",
         "datatype": "integer",
         "type": "lookup",
         "nullable": true,
-        "formula": "=INDEX(Reasoning!{{BigSchoolMoreThan}}, MATCH({{Reasoning}}, Reasoning!{{ReasoningId}}, 0))",
-        "Description": "The town's setting BigSchoolMoreThan, from the one Reasoning row."
+        "formula": "=INDEX(Reasoning!{{BigSchoolAtLeast}}, MATCH({{Reasoning}}, Reasoning!{{ReasoningId}}, 0))",
+        "Description": "The town's setting BigSchoolAtLeast, from the one Reasoning row."
       },
       {
         "name": "IsBigSchool",
         "datatype": "boolean",
         "type": "calculated",
         "nullable": true,
-        "formula": "=IF(AND({{IsSchool}}, {{StudentCount}} > {{BigSchoolMoreThan}}), TRUE())",
-        "Description": "A big school: a school with more students than the town's setting (each who attends it is a Student, by the domain of attends). Open world: TRUE, or not known."
+        "formula": "=IF(AND({{IsSchool}}, {{StudentCount}} >= {{BigSchoolAtLeast}}), TRUE())",
+        "Description": "A big school: a school with at least as many students as the town's setting (each who attends it is a Student, by the domain of attends). Open world: TRUE, or not known."
+      },
+      {
+        "name": "IsEmptyBuilding",
+        "datatype": "boolean",
+        "type": "calculated",
+        "nullable": true,
+        "formula": "=IF(AND({{IsSchool}}, {{StudentCount}} = 0), TRUE())",
+        "Description": "An empty building: a school nobody attends. Defined by the town from what is stated, so it follows the students, and never stated."
       },
       {
         "name": "BigSchoolEnrollmentCount",
@@ -6008,15 +6016,38 @@
         "SortOrder": 45
       },
       {
-        "FactPatternId": "setting:BigSchoolMoreThan",
+        "FactPatternId": "defined:isA:EmptyBuilding",
+        "Kind": "defined",
+        "Property": "isA",
+        "ObjectClass": "EmptyBuilding",
+        "Wording": "is a",
+        "InverseWording": null,
+        "TableName": "Individuals",
+        "SubjectField": "IndividualId",
+        "ObjectField": null,
+        "FlagField": "IsEmptyBuilding",
+        "InEffectField": null,
+        "SeqField": null,
+        "PropertyField": null,
+        "SourceTable": null,
+        "StartField": null,
+        "EndField": null,
+        "WholeField": null,
+        "Rule": null,
+        "CountField": null,
+        "IsAddition": true,
+        "SortOrder": 48
+      },
+      {
+        "FactPatternId": "setting:BigSchoolAtLeast",
         "Kind": "setting",
-        "Property": "BigSchoolMoreThan",
+        "Property": "BigSchoolAtLeast",
         "ObjectClass": null,
-        "Wording": "A big school has more students than",
+        "Wording": "A big school has at least",
         "InverseWording": null,
         "TableName": "Reasoning",
         "SubjectField": null,
-        "ObjectField": "BigSchoolMoreThan",
+        "ObjectField": "BigSchoolAtLeast",
         "FlagField": null,
         "InEffectField": null,
         "SeqField": null,
@@ -6154,6 +6185,11 @@
         "PageTextId": "defined-title",
         "Name": "defined-title",
         "Text": "What is defined"
+      },
+      {
+        "PageTextId": "stated-title",
+        "Name": "stated-title",
+        "Text": "What is stated"
       },
       {
         "PageTextId": "none-concluded",
@@ -6879,6 +6915,10 @@
         "Text": "At a big school"
       },
       {
+        "PageTextId": "class-name-EmptyBuilding",
+        "Text": "Empty building"
+      },
+      {
         "PageTextId": "class-defined",
         "Text": "Defined by the town: concluded from what it is, never stated. Talisman's explainer has no word for it."
       },
@@ -6887,8 +6927,8 @@
         "Text": "defined"
       },
       {
-        "PageTextId": "setting-BigSchoolMoreThan",
-        "Text": "A big school has more students than"
+        "PageTextId": "setting-BigSchoolAtLeast",
+        "Text": "A big school has at least"
       },
       {
         "PageTextId": "settings-title",
@@ -7588,11 +7628,11 @@
         "Description": "rulebook-to-ontology column SomeValuesFrom."
       },
       {
-        "name": "MoreThanFrom",
+        "name": "MinCountFrom",
         "datatype": "string",
         "type": "raw",
         "nullable": true,
-        "Description": "rulebook-to-ontology column MoreThanFrom: more than the number in this stored field of a one-row settings table (written in OWL as at least that number + 1)."
+        "Description": "rulebook-to-ontology column MinCountFrom: at least the number in this stored field of a one-row settings table (written in OWL as at least that number)."
       },
       {
         "name": "OnClass",
@@ -7631,7 +7671,7 @@
         "OnInverse": null,
         "HasValue": null,
         "SomeValuesFrom": null,
-        "MoreThanFrom": null,
+        "MinCountFrom": null,
         "OnClass": null,
         "DisjointClasses": null,
         "Include": true
@@ -7650,7 +7690,7 @@
         "OnInverse": null,
         "HasValue": null,
         "SomeValuesFrom": null,
-        "MoreThanFrom": null,
+        "MinCountFrom": null,
         "OnClass": null,
         "DisjointClasses": "School",
         "Include": true
@@ -7669,7 +7709,7 @@
         "OnInverse": null,
         "HasValue": null,
         "SomeValuesFrom": null,
-        "MoreThanFrom": null,
+        "MinCountFrom": null,
         "OnClass": null,
         "DisjointClasses": null,
         "Include": true
@@ -7688,7 +7728,7 @@
         "OnInverse": null,
         "HasValue": null,
         "SomeValuesFrom": null,
-        "MoreThanFrom": null,
+        "MinCountFrom": null,
         "OnClass": null,
         "DisjointClasses": null,
         "Include": true
@@ -7707,7 +7747,7 @@
         "OnInverse": null,
         "HasValue": null,
         "SomeValuesFrom": null,
-        "MoreThanFrom": null,
+        "MinCountFrom": null,
         "OnClass": null,
         "DisjointClasses": null,
         "Include": true
@@ -7726,7 +7766,7 @@
         "OnInverse": null,
         "HasValue": null,
         "SomeValuesFrom": null,
-        "MoreThanFrom": null,
+        "MinCountFrom": null,
         "OnClass": null,
         "DisjointClasses": null,
         "Include": true
@@ -7745,7 +7785,7 @@
         "OnInverse": null,
         "HasValue": null,
         "SomeValuesFrom": null,
-        "MoreThanFrom": null,
+        "MinCountFrom": null,
         "OnClass": null,
         "DisjointClasses": null,
         "Include": true
@@ -7764,7 +7804,7 @@
         "OnInverse": null,
         "HasValue": null,
         "SomeValuesFrom": null,
-        "MoreThanFrom": null,
+        "MinCountFrom": null,
         "OnClass": null,
         "DisjointClasses": null,
         "Include": true
@@ -7783,7 +7823,7 @@
         "OnInverse": true,
         "HasValue": null,
         "SomeValuesFrom": null,
-        "MoreThanFrom": "Reasoning.BigSchoolMoreThan",
+        "MinCountFrom": "Reasoning.BigSchoolAtLeast",
         "OnClass": "Student",
         "DisjointClasses": null,
         "Include": true
@@ -7802,7 +7842,7 @@
         "OnInverse": null,
         "HasValue": null,
         "SomeValuesFrom": "BigSchool",
-        "MoreThanFrom": null,
+        "MinCountFrom": null,
         "OnClass": null,
         "DisjointClasses": null,
         "Include": true

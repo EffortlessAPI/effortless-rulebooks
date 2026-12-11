@@ -44,9 +44,9 @@ test('the conversation changes the town with the pages\' own operations, says wh
     if (names.includes('t1')) {
       const town = JSON.parse(results[0].content);
       assert.ok(town.individuals.some((i) => i.id === 'Stan'), 'the model is told who is in the town');
-      assert.ok(town.rules.some((r) => r.id === 'inverse' && r.on === false) && town.settings.some((s) => s.name === 'BigSchoolMoreThan'), 'its rules and its settings');
+      assert.ok(town.rules.some((r) => r.id === 'inverse' && r.on === false) && town.settings.some((s) => s.name === 'BigSchoolAtLeast'), 'its rules and its settings');
       return calls(use('t2', 'add_person', { name: 'Ike' }), use('t3', 'state_fact', { subject: 'Kyle', property: 'isParentOf', object: 'Ike' }),
-        use('t4', 'switch_rule', { rule: 'inverse', on: true }), use('t5', 'set_setting', { name: 'BigSchoolMoreThan', value: 5 }),
+        use('t4', 'switch_rule', { rule: 'inverse', on: true }), use('t5', 'set_setting', { name: 'BigSchoolAtLeast', value: 5 }),
         use('t6', 'add_property', { label: 'school mascot', type: 'text', applies_to: 'school' }));
     }
     if (names.includes('t6')) return calls(use('t7', 'state_fact', { subject: 'SouthParkElementary', property: 'schoolMascot', object: 'Cows' }), use('t8', 'state_fact', { subject: 'Nobody', property: 'nonsense', object: 'x' }));
@@ -70,7 +70,7 @@ test('the conversation changes the town with the pages\' own operations, says wh
     assert.ok(page.rules.find((x) => x.rule_id === 'inverse').is_enabled, 'the rule is on');
     const town = await app.api('GET', '/api/sdlaf');
     assert.ok(town.tables.Individuals.rows.some((i) => i.IndividualId === 'Ike'), 'the town has Ike');
-    assert.equal(town.tables.Reasoning.rows[0].BigSchoolMoreThan, 5, 'and the setting');
+    assert.equal(town.tables.Reasoning.rows[0].BigSchoolAtLeast, 5, 'and the setting');
     assert.ok(town.tables.OtherProperties.rows.some((p) => p.OtherPropertyId === 'schoolMascot'), 'and the property');
     const after = await app.api('GET', '/api/admin/changes');
     assert.ok(after.unsaved > before.unsaved || (after.changes ?? 0) > (before.changes ?? 0) || JSON.stringify(after) !== JSON.stringify(before), 'the changes are unsaved changes, the reader\'s to save');
@@ -115,27 +115,70 @@ test('without ANTHROPIC_API_KEY there is no conversation, and the error says why
   } finally { app.stop(); model.stop(); }
 });
 
-test('the Discuss stop: say what should change, the reply and what changed are on the page, and the town beside it shows it', async () => {
+test('the chat button ends the line of stops: its panel opens under it, changes the town, and goes as soon as anything else is clicked', async () => {
   const model = await fakeModel((req) => (lastResults(req).length ? says('Ike is Kyle\'s child now.') : calls(use('a1', 'state_fact', { subject: 'Kyle', property: 'isParentOf', object: 'Ike' }))));
   const app = await startApp({ engine: 'typescript', port: PORT, env: env() });
-  const page = await openPage(`http://127.0.0.1:${PORT}/v2/?stop=discuss`);
-  const left = (expression) => `(() => { const d = document.getElementById('stop-editor').contentDocument; return d && d.readyState === 'complete' ? (${expression}) : null; })()`;
+  const page = await openPage(`http://127.0.0.1:${PORT}/v2/?stop=postgres`);
+  const chat = (expression) => `(() => { const d = document.querySelector('.chat-pop iframe')?.contentDocument; return d && d.readyState === 'complete' ? (${expression}) : null; })()`;
   const right = (expression) => `(() => { const d = document.getElementById('stop-town').contentDocument; return d && d.readyState === 'complete' ? (${expression}) : null; })()`;
+  const centre = (selector) => page.run(`(() => { const r = document.querySelector(${JSON.stringify(selector)}).getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 2]; })()`);
+  const open = () => page.run(`!document.querySelector('.chat-pop').hidden`);
   try {
     await page.size(1400, 800);
     const stops = (await app.api('GET', '/api/stops')).stops;
-    assert.deepEqual(stops.slice(-2).map((s) => [s.Number, s.StopId]), [[10, 'docs'], [11, 'discuss']], 'Discuss is the eleventh stop, after Docs');
-    await page.until(left(`d.getElementById('said') && d.getElementById('send').textContent && d.querySelector('.turn.assistant')`), 'the conversation, with its greeting');
+    assert.equal(stops.length, 10, 'the line is ten stops: Discuss is a button, not a stop');
+    assert.ok(!stops.some((s) => s.StopId === 'discuss') && stops.some((s) => s.Label === 'South Park' && s.Number === 1), 'stop 1 is South Park');
+    await page.until(`document.querySelectorAll('#steps.line .step').length === 10 && document.querySelector('#steps .chat-open')`, 'the line, with the chat button');
+    assert.equal(await page.run(`[...document.querySelectorAll('#steps > *')].map((e) => e.className.split(' ')[0]).join()`), 'line-stops,chat-wrap', 'the button is the last thing on the row');
+    assert.ok(await page.run(`document.querySelector('.chat-open').getBoundingClientRect().right > document.querySelector('.line-stops').getBoundingClientRect().right`), 'at its right end');
+    assert.equal(await open(), false, 'it starts closed');
     await page.until(right(`d.querySelector('#graph [data-node="Kyle"]')`), 'the town beside it');
     assert.equal(await page.run(right(`!!d.querySelector('#graph [data-node="Ike"]')`)), false, 'Ike is not in the town yet');
-    await page.run(left(`(() => { const box = d.getElementById('said'); box.value = 'Kyle has a little brother, Ike'; d.getElementById('ask').requestSubmit(); return true; })()`));
-    await page.until(left(`d.querySelector('.turn.assistant:last-child p')?.textContent.includes('Ike is Kyle')`), 'the reply');
-    assert.match(await page.run(left(`d.querySelector('.did li[data-tool="state_fact"]').textContent`)), /Stated: Kyle is parent of Ike/, 'what was changed is said under it');
+    // A click on it opens the panel, with the conversation in it.
+    await page.click(...await centre('.chat-open'));
+    await page.until(`!document.querySelector('.chat-pop').hidden`, 'the panel');
+    await page.until(chat(`d.getElementById('said') && d.getElementById('send').textContent && d.querySelector('.turn.assistant')`), 'the conversation, with its greeting');
+    await page.run(chat(`(() => { const box = d.getElementById('said'); box.value = 'Kyle has a little brother, Ike'; d.getElementById('ask').requestSubmit(); return true; })()`));
+    await page.until(chat(`d.querySelector('.turn.assistant:last-child p')?.textContent.includes('Ike is Kyle')`), 'the reply');
+    assert.match(await page.run(chat(`d.querySelector('.did li[data-tool="state_fact"]').textContent`)), /Stated: Kyle is parent of Ike/, 'what was changed is said under it');
     await page.until(right(`d.querySelector('#graph [data-node="Ike"]')`), 'Ike in the town\'s graph, without anybody touching it');
+    assert.equal(await open(), true, 'still open while it is being used');
+    // A click in the editor beside it (another frame) puts it away; the button brings it back with the same words.
+    await page.click(...await centre('#stop-editor'));
+    await page.until(`document.querySelector('.chat-pop').hidden`, 'the panel gone after a click in the editor');
+    await page.click(...await centre('.chat-open'));
+    await page.until(`!document.querySelector('.chat-pop').hidden`, 'the panel again');
+    assert.equal(await page.run(chat(`d.querySelectorAll('.turn.user').length`)), 1, 'the same conversation');
+    // A click on the town's graph (a frame too: its left edge, which the panel does not cover), the page itself and Escape do the same.
+    await page.click(...await page.run(`(() => { const r = document.getElementById('stop-town').getBoundingClientRect(); return [r.x + 30, r.y + 120]; })()`));
+    await page.until(`document.querySelector('.chat-pop').hidden`, 'the panel still gone after a click in the graph');
+    await page.click(...await centre('.chat-open'));
+    await page.until(`!document.querySelector('.chat-pop').hidden`, 'the panel a third time');
+    await page.click(...await centre('#stop-name'));
+    await page.until(`document.querySelector('.chat-pop').hidden`, 'the panel gone after a click on the page');
+    await page.click(...await centre('.chat-open'));
+    await page.until(`!document.querySelector('.chat-pop').hidden`, 'the panel once more');
+    await page.run(chat(`d.getElementById('said').dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }))`));
+    await page.until(`document.querySelector('.chat-pop').hidden`, 'the panel gone after Escape');
     // The conversation is kept for this tab: another stop and back is the same words.
     await page.run(`location.href = '/v2/?stop=docs'`);
-    await page.until(`document.body.dataset.stop === 'docs'`, 'the Docs stop');
-    await page.run(`location.href = '/v2/?stop=discuss'`);
-    await page.until(left(`d.querySelectorAll('.turn.user').length === 1`), 'the same conversation');
+    await page.until(`document.body.dataset.stop === 'docs' && document.querySelector('.chat-open')`, 'the Docs stop');
+    await page.click(...await centre('.chat-open'));
+    await page.until(chat(`d.querySelectorAll('.turn.user').length === 1`), 'the same conversation');
   } finally { await page.close(); app.stop(); model.stop(); }
+});
+
+test('when the line narrows its stops are numbers, and each says its whole name on hover', async () => {
+  const app = await startApp({ engine: 'typescript', port: PORT, env: env() });
+  const page = await openPage(`http://127.0.0.1:${PORT}/v2/?stop=graph`);
+  try {
+    await page.size(1000, 800);
+    await page.until(`document.querySelectorAll('#steps.line .step').length === 10`, 'the line');
+    assert.equal(await page.run(`getComputedStyle(document.querySelectorAll('#steps .step .long')[2]).display`), 'none', 'a stop is only its number now (the one shown keeps its name)');
+    assert.equal(await page.run(`getComputedStyle(document.querySelectorAll('#steps .step .long')[0]).display`), 'block', 'except South Park, which is always its name');
+    assert.equal(await page.run(`getComputedStyle(document.querySelector('.chat-open .long')).display`), 'none', 'and the chat button an icon');
+    const names = await page.run(`[...document.querySelectorAll('#steps .step')].map((s) => [s.title.split(':')[0], s.getAttribute('aria-label') || s.textContent.trim()])`);
+    assert.deepEqual(names.map((n) => n[0]), ['South Park', 'Graph', 'OWL and SHACL', 'LinkML', 'Ontology editor', 'Concept editor', 'Postgres database', 'Rulebook editor', 'Excel', 'Docs'], 'the hover is the stop\'s whole name');
+    assert.ok(await page.run(`document.querySelector('.chat-open').title.length > 30 && document.querySelector('.chat-open').getAttribute('aria-label') === 'Discuss'`), 'the button says what it is');
+  } finally { await page.close(); app.stop(); }
 });

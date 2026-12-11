@@ -76,10 +76,10 @@ UI starts from this list, and the shared sections of this file (the slice mechan
 steps) are how its first steps are done.
 
 **The app**
-- **The line of ten stops is where the app opens**: 1 Graph (her page), 2 OWL and SHACL, 3 LinkML, 4 Ontology
-  editor, 5 Concept editor, 6 Postgres database (today's town tab, shown as tables and views), 7 Rulebook editor (the
-  generated editor), 8 Bespoke App (the portal made for this town), 9 Excel, 10 Docs in 16 languages, then back
-  to the Graph. The stops are rows of the rulebook. Today's four tabs, the coin and Flip stay, as the previous app:
+- **The line of ten stops is where the app opens**: 1 South Park (the street made for this town; first since 2026-12-10, it was stop 8), 2 Graph (her page),
+  3 OWL and SHACL, 4 LinkML, 5 Ontology editor, 6 Concept editor, 7 Postgres database (today's town tab, shown as tables
+  and views), 8 Rulebook editor (the generated editor), 9 Excel, 10 Docs in 16 languages, then back
+  to South Park. The stops are rows of the rulebook. Today's four tabs, the coin and Flip stay, as the previous app:
   more ways to edit the same town, reachable, no longer where a visitor lands.
 - **Every stop is the same page.** The left-hand column is the stop's own editor. The right-hand column is always the
   town's graph (today's tab 4 graph) with its own behaviour (drag one person onto another, click a link) and controls
@@ -151,13 +151,65 @@ ones are done)
 
 ### The ten-part series: One Model, Ten Forms (Part B)
 
+**Later the same day the owner withdrew that plan: after the teaser comes ONE walkthrough with a change in every form
+(2026-12-10).** `effortless-videos`, `series/27-one-model-ten-forms/01-a-change-in-every-form`: every stop in order, one
+small change at each, each stop finding the change made at the stop before, and the lists at the top right (what is
+stated, what follows, what is defined) showing it. Its eleven changes: 1 South Park, Shelly dragged onto the school;
+2 Graph, Kyle attends by her form (a big school, the bus); 3 OWL, Sharon is parent of Stan typed; 4 LinkML, Sheila and
+Sheila is parent of Kyle (Kyle's house has two); 5 Ontology editor, Property chain ticked; 6 Concept editor, Shelly is
+friend of Kyle; 7 Postgres, a big school has at least 4 (no longer big); 8 Rulebook editor, Kyle's age 9; 9 Excel,
+a line in the workbook, Marvin attends (four students: big again); 10 Docs, read in other languages; 11 the
+discussion, Stan and Shelly are siblings. Walked in that order on a private copy of the app (`d4904a6f`): changes 1 to
+7 and 9 hold. **So a row typed into the town's workbook IS taken in now**: `lap.test.mjs` still lists that under what a
+stop cannot do, and that entry is to become a real step. Not walked: 8 (the generated editor's Save taken in, the
+other entry of that list) and 11 (the conversation needs the owner's key). A change to any of these routes moves the
+film. What follows in this section about five parts is the record of the withdrawn plan (two of its parts were filmed).
+
+**Each form is now a full video and a 30 second short, and parts 1 to 5 are scripted (owner, 2026-12-10).** "These
+should probably not be shorts. Or - let's have there be a 30 second short that is a clickbait teaser for the full
+video that would be a regular horizontal orientation where we can actually record the app." In `effortless-videos`,
+`series/27-one-model-ten-forms/`: `01` to `05` are full videos (landscape, six beats of about a minute, filmed on this
+app) and `01a` to `05a` their vertical shorts; `CAMPAIGN.md` there is the plan for the week of 2026-12-14. Where the
+shape below ("ten vertical shorts", the lap table) differs, that file and the series README are current. What this
+app has to know about it:
+
+- **The scripts are one storyline on this town, kept as versions**, each part starting from the version the part
+  before saved (not from Start blank): v1 the rulebook file; v2 "Two more students" (Shelly, then Kyle, dragged onto
+  the school on the street: a big school, the bus); the same two facts typed as Turtle from v1, where Save answers
+  "These say the same as v2"; v3 "Kyle's parents move to town" (five records of LinkML data; Kyle, Sheila and Gerald
+  share a house on the street); v4 "Grandparents" (Property chain ticked in Rules; Disjoint on and "Randy is parent
+  of Sharon" added as a row: a contradiction HermiT finds too; one undo).
+- **All of it was walked on a private copy of the app** (`startApp`, commit `bf668cb9`, 2026-12-10) and held: the
+  same two facts stated through the street, the Turtle, the LinkML data, the concept table `attends` or Add a row in
+  Statements are one version (the pending version's `twin`); ticking `IsStated` on the raw Statements rows is not (it
+  does not number the fact). A change that breaks any step of that storyline breaks a script: the storyline is a
+  good candidate for a test beside `lap.test.mjs`.
+- **Seen on that walk and on the running app, not changed (the app had another session's work in progress):**
+  1. The town's big school setting (`Reasoning.BigSchoolAtLeast`) is outside Undo, Save, Switch and Discard: changing
+     it counts as 1 unsaved change, Undo answers "There is nothing to undo", Save answers "Nothing to save", and a
+     switch to another version leaves the number as it was. Parts 1 and 2 type it back by hand.
+  2. The graph beside a stop said `The SDLAF rulebook has no page text "stated-title"` on the running app (the
+     committed town rulebook has the text; the running app's rows did not).
+  3. On a page that is no stop (`/file.html`, `/versions.html`) the line of stops in the band drew as large white
+     pills with a very large Discuss button. Parts 1, 3 and 5 film those pages. **Fixed 2026-12-10** (`2c474b8f`: the
+     header that draws the line brings its stylesheet; `stops-page.test.mjs`).
+  4. Found filming part 2, **fixed 2026-12-10** (`4750048c`, `street.test.mjs`): a child still inside the house when
+     the day is moved into school time (the clock's slider) was drawn at no size in the picture's top corner until
+     the page was loaded again.
+- **Parts 1 and 2 are filmed** (take 1, from `4750048c`) in the owner's layout of a stop: the street on the left, the
+  town's graph in the middle, what is stated and what follows on the right, all in view at once. The film sets the
+  stop's split to 45.3% for it: under 981 px of width the town's graph stands tall, and wider it lays the town out in
+  one flat row and draws it small. A change to that threshold or to the street's shape moves the film's layout.
+- **Compare's number depends on the stop**: the town model's engines on a stop of the town's form (5,484 values at
+  v1), the ontology's on a stop of the ontology's form (46,768). The scripts name the stop they press it on.
+
 **The series exists, and the campaign's list of ten changed (owner, 2026-12-09).** `effortless-videos`,
 `series/27-one-model-ten-forms/` (its `README.md` is the series' own account): `00-same-coffee-in-every-cup` is the
 base film (the coffee video, v7, with its source in `film/`, a music cut and a narrated cut), and `01` to `10` are
 placeholders, one short per form. The videos are designed from conversations in this project and kept there, never
 here: the files named `Same Coffee Every Cup*` in `bootstrap/` are ignored by git. The campaign's ten forms are now:
 Effortless Rulebook (the espresso), Knowledge graph, OWL + SHACL, LinkML, Ontology editor, Postgres database,
-Rulebook editor, Bespoke App, Excel, Docs. The concept editor is gone from the campaign ("basically a duplication
+Rulebook editor, Schooling, Excel, Docs. The concept editor is gone from the campaign ("basically a duplication
 of the concept portal"), the rulebook is first, and the product is written EffortlessAPI. **Decided (owner, 2026-12-09): the
 app's line of stops follows the campaign's list** (it still has the graph first and Concepts fifth, `Stops` rows; the
 change is a `Stops` edit and is Part B's to make, not made yet). The reason: the series must be able to make one short
@@ -196,7 +248,7 @@ five-part series stays as it is, the record of the legacy app.
 | 5 | Concept editor | v6 Grandparent | the property attends; Stan attends South Park Elementary | Stan is a Student | Cortado |
 | 6 | Postgres database | v7 School | Sharon dragged onto Randy: spouse | Sharon is spouse of Randy | Flat white |
 | 7 | Rulebook editor | v8 Sharon | a row: Randy is parent of Shelly | Shelly is child of Randy; Marvin her grandparent | Cappuccino |
-| 8 | Bespoke App | v9 Shelly | the symmetric rule switched on | Randy is spouse of Sharon | Latte |
+| 8 | Schooling | v9 Shelly | the symmetric rule switched on | Randy is spouse of Sharon | Latte |
 | 9 | Excel | v10 Both ways | two rows: Sharon is parent of Stan and of Shelly | each is child of Sharon | Cafe au lait |
 | 10 | Docs | v11 Mother | nothing: read in Dutch, German, Japanese | back at the graph, everything is there | Iced latte |
 
@@ -474,7 +526,7 @@ project build, restart; the published site then needs a stage publish (productio
   the data is the whole data, not yet the merge); the schema is not edited on the page yet, because only data comes
   back through `linkml-to-rulebook`. 4 and 5: the ontology and concept forms, whole. 6 Postgres: the town page without its graph; the tables
   and views with their SQL are to build. 7 Rulebook editor: the town's generated editor, started by opening the
-  stop. 8 Bespoke App: the school office page stands in (see the open question). 9 Excel: the stop's words and
+  stop. 8 Schooling: the school office page stands in (see the open question). 9 Excel: the stop's words and
   its file buttons; the preview of the workbook is to build. 10 Docs: the town's documentation.
   Not built: Next (vN) and the lap's versions (Next only goes to the next stop), the size under each chip, a switch
   on every item, the merge on the way back, and the graph's controls for ways of looking at the data.
@@ -518,7 +570,7 @@ project build, restart; the published site then needs a stage publish (productio
 - Opening stop 7 starts the town's rulebook editor, and the editor rewrites the town's rulebook file with computed
   values baked in (528 lines on 2026-12-08), which the running app then reports as a file saved from outside. That
   is the editor's long-standing behaviour, but a stop now reaches it with one click: to settle.
-- Open, the owner's: **which page is the Bespoke App** (stop 8)? The plan says it exists "on the same Postgres
+- Open, the owner's: **which page is the Schooling** (stop 8)? The plan says it exists "on the same Postgres
   database"; the nearest page in the repo is the school office (`/sdlaf-model/office/`), which stop 8 shows today.
 
 ### Things to know before starting

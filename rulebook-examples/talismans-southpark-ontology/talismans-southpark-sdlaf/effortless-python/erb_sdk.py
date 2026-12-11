@@ -361,13 +361,21 @@ def calc_individuals_is_student_concluded(is_student_by_domain, is_asserted_stud
     """
     return (True if _erb.erb_bool3(_erb.erb_and(_erb.erb_bool3(is_student_by_domain), _erb.erb_bool3(_erb.erb_not((is_asserted_student is True))))) else None)
 
-def calc_individuals_is_big_school(is_school, student_count, big_school_more_than):
+def calc_individuals_is_big_school(is_school, student_count, big_school_at_least):
     """
-    A big school: a school with more students than the town's setting (each who attends it is a Student, by the domain of attends). Open world: TRUE, or not known.
+    A big school: a school with at least as many students as the town's setting (each who attends it is a Student, by the domain of attends). Open world: TRUE, or not known.
     
-    Formula: =IF(AND({{IsSchool}}, {{StudentCount}} > {{BigSchoolMoreThan}}), TRUE())
+    Formula: =IF(AND({{IsSchool}}, {{StudentCount}} >= {{BigSchoolAtLeast}}), TRUE())
     """
-    return (True if _erb.erb_bool3(_erb.erb_and(_erb.erb_bool3(is_school), _erb.erb_bool3(_erb.erb_cmp(student_count, '>', big_school_more_than)))) else None)
+    return (True if _erb.erb_bool3(_erb.erb_and(_erb.erb_bool3(is_school), _erb.erb_bool3(_erb.erb_cmp(student_count, '>=', big_school_at_least)))) else None)
+
+def calc_individuals_is_empty_building(is_school, student_count):
+    """
+    An empty building: a school nobody attends. Defined by the town from what is stated, so it follows the students, and never stated.
+    
+    Formula: =IF(AND({{IsSchool}}, {{StudentCount}} = 0), TRUE())
+    """
+    return (True if _erb.erb_bool3(_erb.erb_and(_erb.erb_bool3(is_school), _erb.erb_bool3(_erb.erb_eq(student_count, 0)))) else None)
 
 # Level 4
 
@@ -515,10 +523,15 @@ def compute_individuals_fields(record: dict) -> dict:
         result['is_student_concluded'] = None
         result.setdefault('_erb_errors', {})['is_student_concluded'] = str(_field_exc)
     try:
-        result['is_big_school'] = calc_individuals_is_big_school(result.get('is_school'), result.get('student_count'), result.get('big_school_more_than'))
+        result['is_big_school'] = calc_individuals_is_big_school(result.get('is_school'), result.get('student_count'), result.get('big_school_at_least'))
     except Exception as _field_exc:
         result['is_big_school'] = None
         result.setdefault('_erb_errors', {})['is_big_school'] = str(_field_exc)
+    try:
+        result['is_empty_building'] = calc_individuals_is_empty_building(result.get('is_school'), result.get('student_count'))
+    except Exception as _field_exc:
+        result['is_empty_building'] = None
+        result.setdefault('_erb_errors', {})['is_empty_building'] = str(_field_exc)
 
     # Level 4 calculations
     try:
@@ -1865,7 +1878,7 @@ _ERB_COMPUTE_BY_NAME = {
 
 
 # calculated_field_count bounds the runner's passes over the dataset.
-CALCULATED_FIELD_COUNT = 92
+CALCULATED_FIELD_COUNT = 93
 
 # ERB_TABLES is every table, in rulebook order.
 ERB_TABLES = [
@@ -1878,7 +1891,7 @@ ERB_TABLES = [
      'aggregations': []},
     {'name': 'Reasoning', 'file': 'reasoning', 'rulebook_rows': 1, 'key': 'reasoning_id',
      'compute': compute_reasoning_fields,
-     'fields': ['reasoning_id', 'name', 'label', 'big_school_more_than', 'inverse_is_on', 'symmetric_is_on', 'chain_is_on', 'domain_range_is_on', 'disjoint_is_on', 'subproperty_is_on', 'transitive_is_on', 'subclass_is_on', 'count_of_people', 'count_of_schools', 'count_of_stated_parent_of', 'count_of_stated_child_of', 'count_of_stated_marriages', 'count_of_stated_friendships', 'count_of_stated_enrollments', 'count_of_stated_individual_facts', 'count_of_current_grade_levels', 'count_of_current_roles', 'count_of_other_facts', 'count_of_stated_ancestries', 'count_of_stated_facts', 'count_of_child_of_conclusions', 'count_of_parent_of_conclusions', 'count_of_mirrored_marriages', 'count_of_mirrored_friendships', 'count_of_mirrored_other_facts', 'count_of_grandparent_conclusions', 'count_of_person_conclusions', 'count_of_student_conclusions', 'count_of_school_conclusions', 'count_of_ancestors_from_parenthoods', 'count_of_ancestors_through_others', 'count_of_conclusions', 'count_of_contradictions', 'count_of_person_schools', 'count_of_axiom_violations', 'count_of_self_friendships', 'count_of_self_marriages', 'count_of_reversed_parenthoods', 'count_of_self_parenthoods', 'count_of_big_schools', 'is_consistent', 'count_of_pending_ancestries', 'is_complete', 'summary'],
+     'fields': ['reasoning_id', 'name', 'label', 'big_school_at_least', 'inverse_is_on', 'symmetric_is_on', 'chain_is_on', 'domain_range_is_on', 'disjoint_is_on', 'subproperty_is_on', 'transitive_is_on', 'subclass_is_on', 'count_of_people', 'count_of_schools', 'count_of_stated_parent_of', 'count_of_stated_child_of', 'count_of_stated_marriages', 'count_of_stated_friendships', 'count_of_stated_enrollments', 'count_of_stated_individual_facts', 'count_of_current_grade_levels', 'count_of_current_roles', 'count_of_other_facts', 'count_of_stated_ancestries', 'count_of_stated_facts', 'count_of_child_of_conclusions', 'count_of_parent_of_conclusions', 'count_of_mirrored_marriages', 'count_of_mirrored_friendships', 'count_of_mirrored_other_facts', 'count_of_grandparent_conclusions', 'count_of_person_conclusions', 'count_of_student_conclusions', 'count_of_school_conclusions', 'count_of_ancestors_from_parenthoods', 'count_of_ancestors_through_others', 'count_of_conclusions', 'count_of_contradictions', 'count_of_person_schools', 'count_of_axiom_violations', 'count_of_self_friendships', 'count_of_self_marriages', 'count_of_reversed_parenthoods', 'count_of_self_parenthoods', 'count_of_big_schools', 'is_consistent', 'count_of_pending_ancestries', 'is_complete', 'summary'],
      'datatypes': {'name': 'string', 'count_of_people': 'integer', 'count_of_schools': 'integer', 'count_of_stated_parent_of': 'integer', 'count_of_stated_child_of': 'integer', 'count_of_stated_marriages': 'integer', 'count_of_stated_friendships': 'integer', 'count_of_stated_enrollments': 'integer', 'count_of_stated_individual_facts': 'integer', 'count_of_current_grade_levels': 'integer', 'count_of_current_roles': 'integer', 'count_of_other_facts': 'integer', 'count_of_stated_ancestries': 'integer', 'count_of_stated_facts': 'integer', 'count_of_child_of_conclusions': 'integer', 'count_of_parent_of_conclusions': 'integer', 'count_of_mirrored_marriages': 'integer', 'count_of_mirrored_friendships': 'integer', 'count_of_mirrored_other_facts': 'integer', 'count_of_grandparent_conclusions': 'integer', 'count_of_person_conclusions': 'integer', 'count_of_student_conclusions': 'integer', 'count_of_school_conclusions': 'integer', 'count_of_ancestors_from_parenthoods': 'integer', 'count_of_ancestors_through_others': 'integer', 'count_of_conclusions': 'integer', 'count_of_contradictions': 'integer', 'count_of_person_schools': 'integer', 'count_of_axiom_violations': 'integer', 'count_of_self_friendships': 'integer', 'count_of_self_marriages': 'integer', 'count_of_reversed_parenthoods': 'integer', 'count_of_self_parenthoods': 'integer', 'count_of_big_schools': 'integer', 'is_consistent': 'boolean', 'count_of_pending_ancestries': 'integer', 'is_complete': 'boolean', 'summary': 'string'},
      'calculated': {'count_of_axiom_violations', 'count_of_conclusions', 'count_of_stated_facts', 'is_complete', 'is_consistent', 'name', 'summary'},
      'lookups': [],
@@ -1923,9 +1936,9 @@ ERB_TABLES = [
      'aggregations': []},
     {'name': 'Individuals', 'file': 'individuals', 'rulebook_rows': 7, 'key': 'individual_id',
      'compute': compute_individuals_fields,
-     'fields': ['individual_id', 'name', 'label', 'sort_order', 'reasoning', 'portrait', 'portrait_image', 'portrait_name', 'portrait_page', 'symmetric_is_on', 'domain_range_is_on', 'subclass_is_on', 'is_asserted_person', 'is_asserted_school', 'is_asserted_student', 'age', 'has_age', 'stated_fact_count', 'count_of_grade_level_records', 'latest_grade_level_seq', 'latest_grade_level_record', 'has_grade_level', 'current_grade_level_record', 'grade_level', 'count_of_role_records', 'latest_role_seq', 'latest_role_record', 'has_role', 'current_role_record', 'role', 'school_count', 'student_count', 'has_student_evidence', 'is_student_by_domain', 'is_student', 'is_student_concluded', 'is_person_by_subclass', 'is_person', 'is_person_concluded', 'is_school_by_range', 'is_school', 'is_school_concluded', 'classes', 'child_count', 'parent_count', 'grandchild_count', 'grandparent_count', 'descendant_count', 'ancestor_count', 'stated_spouse_count', 'mirrored_spouse_count', 'spouse_count', 'stated_friend_count', 'mirrored_friend_count', 'friend_count', 'big_school_more_than', 'is_big_school', 'big_school_enrollment_count', 'attends_big_school', 'is_person_and_school'],
-     'datatypes': {'name': 'string', 'portrait_image': 'string', 'portrait_name': 'string', 'portrait_page': 'string', 'symmetric_is_on': 'boolean', 'domain_range_is_on': 'boolean', 'subclass_is_on': 'boolean', 'has_age': 'boolean', 'stated_fact_count': 'integer', 'count_of_grade_level_records': 'integer', 'latest_grade_level_seq': 'integer', 'latest_grade_level_record': 'string', 'has_grade_level': 'boolean', 'current_grade_level_record': 'string', 'grade_level': 'integer', 'count_of_role_records': 'integer', 'latest_role_seq': 'integer', 'latest_role_record': 'string', 'has_role': 'boolean', 'current_role_record': 'string', 'role': 'string', 'school_count': 'integer', 'student_count': 'integer', 'has_student_evidence': 'boolean', 'is_student_by_domain': 'boolean', 'is_student': 'boolean', 'is_student_concluded': 'boolean', 'is_person_by_subclass': 'boolean', 'is_person': 'boolean', 'is_person_concluded': 'boolean', 'is_school_by_range': 'boolean', 'is_school': 'boolean', 'is_school_concluded': 'boolean', 'classes': 'string', 'child_count': 'integer', 'parent_count': 'integer', 'grandchild_count': 'integer', 'grandparent_count': 'integer', 'descendant_count': 'integer', 'ancestor_count': 'integer', 'stated_spouse_count': 'integer', 'mirrored_spouse_count': 'integer', 'spouse_count': 'integer', 'stated_friend_count': 'integer', 'mirrored_friend_count': 'integer', 'friend_count': 'integer', 'big_school_more_than': 'integer', 'is_big_school': 'boolean', 'big_school_enrollment_count': 'integer', 'attends_big_school': 'boolean', 'is_person_and_school': 'boolean'},
-     'calculated': {'attends_big_school', 'classes', 'current_grade_level_record', 'current_role_record', 'friend_count', 'has_age', 'has_student_evidence', 'is_big_school', 'is_person', 'is_person_and_school', 'is_person_by_subclass', 'is_person_concluded', 'is_school', 'is_school_by_range', 'is_school_concluded', 'is_student', 'is_student_by_domain', 'is_student_concluded', 'latest_grade_level_record', 'latest_role_record', 'name', 'spouse_count', 'stated_fact_count'},
+     'fields': ['individual_id', 'name', 'label', 'sort_order', 'reasoning', 'portrait', 'portrait_image', 'portrait_name', 'portrait_page', 'symmetric_is_on', 'domain_range_is_on', 'subclass_is_on', 'is_asserted_person', 'is_asserted_school', 'is_asserted_student', 'age', 'has_age', 'stated_fact_count', 'count_of_grade_level_records', 'latest_grade_level_seq', 'latest_grade_level_record', 'has_grade_level', 'current_grade_level_record', 'grade_level', 'count_of_role_records', 'latest_role_seq', 'latest_role_record', 'has_role', 'current_role_record', 'role', 'school_count', 'student_count', 'has_student_evidence', 'is_student_by_domain', 'is_student', 'is_student_concluded', 'is_person_by_subclass', 'is_person', 'is_person_concluded', 'is_school_by_range', 'is_school', 'is_school_concluded', 'classes', 'child_count', 'parent_count', 'grandchild_count', 'grandparent_count', 'descendant_count', 'ancestor_count', 'stated_spouse_count', 'mirrored_spouse_count', 'spouse_count', 'stated_friend_count', 'mirrored_friend_count', 'friend_count', 'big_school_at_least', 'is_big_school', 'is_empty_building', 'big_school_enrollment_count', 'attends_big_school', 'is_person_and_school'],
+     'datatypes': {'name': 'string', 'portrait_image': 'string', 'portrait_name': 'string', 'portrait_page': 'string', 'symmetric_is_on': 'boolean', 'domain_range_is_on': 'boolean', 'subclass_is_on': 'boolean', 'has_age': 'boolean', 'stated_fact_count': 'integer', 'count_of_grade_level_records': 'integer', 'latest_grade_level_seq': 'integer', 'latest_grade_level_record': 'string', 'has_grade_level': 'boolean', 'current_grade_level_record': 'string', 'grade_level': 'integer', 'count_of_role_records': 'integer', 'latest_role_seq': 'integer', 'latest_role_record': 'string', 'has_role': 'boolean', 'current_role_record': 'string', 'role': 'string', 'school_count': 'integer', 'student_count': 'integer', 'has_student_evidence': 'boolean', 'is_student_by_domain': 'boolean', 'is_student': 'boolean', 'is_student_concluded': 'boolean', 'is_person_by_subclass': 'boolean', 'is_person': 'boolean', 'is_person_concluded': 'boolean', 'is_school_by_range': 'boolean', 'is_school': 'boolean', 'is_school_concluded': 'boolean', 'classes': 'string', 'child_count': 'integer', 'parent_count': 'integer', 'grandchild_count': 'integer', 'grandparent_count': 'integer', 'descendant_count': 'integer', 'ancestor_count': 'integer', 'stated_spouse_count': 'integer', 'mirrored_spouse_count': 'integer', 'spouse_count': 'integer', 'stated_friend_count': 'integer', 'mirrored_friend_count': 'integer', 'friend_count': 'integer', 'big_school_at_least': 'integer', 'is_big_school': 'boolean', 'is_empty_building': 'boolean', 'big_school_enrollment_count': 'integer', 'attends_big_school': 'boolean', 'is_person_and_school': 'boolean'},
+     'calculated': {'attends_big_school', 'classes', 'current_grade_level_record', 'current_role_record', 'friend_count', 'has_age', 'has_student_evidence', 'is_big_school', 'is_empty_building', 'is_person', 'is_person_and_school', 'is_person_by_subclass', 'is_person_concluded', 'is_school', 'is_school_by_range', 'is_school_concluded', 'is_student', 'is_student_by_domain', 'is_student_concluded', 'latest_grade_level_record', 'latest_role_record', 'name', 'spouse_count', 'stated_fact_count'},
      'lookups': [
         {'field': 'portrait_image', 'target': 'portraits', 'return': 'image', 'key': 'portrait', 'match': 'portrait_id'},
         {'field': 'portrait_name', 'target': 'portraits', 'return': 'display_name', 'key': 'portrait', 'match': 'portrait_id'},
@@ -1937,7 +1950,7 @@ ERB_TABLES = [
         {'field': 'grade_level', 'target': 'grade_level_records', 'return': 'grade_level', 'key': 'current_grade_level_record', 'match': 'grade_level_record_id'},
         {'field': 'has_role', 'target': 'role_records', 'return': 'is_on', 'key': 'latest_role_record', 'match': 'role_record_id'},
         {'field': 'role', 'target': 'role_records', 'return': 'role', 'key': 'current_role_record', 'match': 'role_record_id'},
-        {'field': 'big_school_more_than', 'target': 'reasoning', 'return': 'big_school_more_than', 'key': 'reasoning', 'match': 'reasoning_id'},],
+        {'field': 'big_school_at_least', 'target': 'reasoning', 'return': 'big_school_at_least', 'key': 'reasoning', 'match': 'reasoning_id'},],
      'aggregations': [
         {'field': 'count_of_grade_level_records', 'op': 'COUNTIFS', 'table': 'grade_level_records', 'criteria': [('individual', 'raw_field', 'individual_id')]},
         {'field': 'latest_grade_level_seq', 'op': 'MAX', 'table': 'grade_level_records', 'target': 'stated_seq', 'criteria': [('individual', 'raw_field', 'individual_id')], 'suffix': None, 'empty': 0},
@@ -2092,14 +2105,14 @@ ERB_TABLES = [
      'lookups': [],
      'aggregations': [
         {'field': 'count_of_stated_facts', 'op': 'COUNTIFS', 'table': 'other_facts', 'criteria': [('property', 'raw_field', 'other_property_id')]},]},
-    {'name': 'FactPatterns', 'file': 'fact_patterns', 'rulebook_rows': 47, 'key': 'fact_pattern_id',
+    {'name': 'FactPatterns', 'file': 'fact_patterns', 'rulebook_rows': 48, 'key': 'fact_pattern_id',
      'compute': compute_fact_patterns_fields,
      'fields': ['fact_pattern_id', 'name', 'kind', 'property', 'object_class', 'wording', 'inverse_wording', 'table_name', 'subject_field', 'object_field', 'flag_field', 'in_effect_field', 'seq_field', 'property_field', 'source_table', 'start_field', 'end_field', 'whole_field', 'rule', 'count_field', 'is_addition', 'sort_order'],
      'datatypes': {'name': 'string'},
      'calculated': {'name'},
      'lookups': [],
      'aggregations': []},
-    {'name': 'PageTexts', 'file': 'page_texts', 'rulebook_rows': 214, 'key': 'page_text_id',
+    {'name': 'PageTexts', 'file': 'page_texts', 'rulebook_rows': 215, 'key': 'page_text_id',
      'compute': compute_page_texts_fields,
      'fields': ['page_text_id', 'name', 'text'],
      'datatypes': {'name': 'string'},
@@ -2115,7 +2128,7 @@ ERB_TABLES = [
      'aggregations': []},
     {'name': 'ERBFields', 'file': 'erb_fields', 'rulebook_rows': 10, 'key': 'erb_field_id',
      'compute': compute_erb_fields_fields,
-     'fields': ['erb_field_id', 'erb_table', 'field_name', 'ontology_role', 'ontology_label', 'type_of', 'value_field', 'sub_class_of', 'intersection_of', 'on_property', 'on_inverse', 'has_value', 'some_values_from', 'more_than_from', 'on_class', 'disjoint_classes', 'include'],
+     'fields': ['erb_field_id', 'erb_table', 'field_name', 'ontology_role', 'ontology_label', 'type_of', 'value_field', 'sub_class_of', 'intersection_of', 'on_property', 'on_inverse', 'has_value', 'some_values_from', 'min_count_from', 'on_class', 'disjoint_classes', 'include'],
      'datatypes': {},
      'calculated': set(),
      'lookups': [],

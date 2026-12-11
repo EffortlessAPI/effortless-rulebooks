@@ -7,7 +7,7 @@
 <title>South Park Street</title>
 <link rel="stylesheet" href="street.css">
 </head>
-<!-- South Park Street, the Bespoke App: a page made for this town, on the town model's own API (GET /api/sdlaf), that
+<!-- South Park Street, the first stop: a page made for this town, on the town model's own API (GET /api/sdlaf), that
      does something with the facts other than edit them. Who lives in which house, who walks to which school and which
      school sends a bus is worked out here, in the page (plan.js), from the facts the model already says; the page
      states none of them and holds no rule of the ontology. Add a spouse, a parent or a place at a school beside it,
@@ -15,10 +15,10 @@
 <body>
 <header>
   <h1>South Park Street</h1>
-  <p class="lede">Spouses live together, with the children who go to school. Everybody else has a house of their own. Children walk to their school and back every day, unless it is a big school: then a bus takes them all.</p>
+  <p class="lede">Spouses live together, with the children who go to school. Everybody else has a house of their own. Children walk to their school and back every day, unless it is a big school: then a bus takes them all. Drag anybody onto a school (or any other building) and they go there from then on.</p>
   <div class="controls" role="group" aria-label="The day">
     <button type="button" id="play" aria-pressed="true">Pause</button>
-    <label>Speed <select id="speed"><option value="1">1×</option><option value="2">2×</option><option value="4">4×</option></select></label>
+    <button type="button" id="ff" aria-pressed="false" title="Normal speed (the day runs at 2x). Press for faster.">&gt;</button>
     <input type="range" id="clock" min="0" max="1" step="0.001" value="0.05" aria-label="Time of day">
     <output id="when"></output>
   </div>
@@ -26,11 +26,16 @@
   <p id="hint" class="hint" role="status"></p>
 </header>
 <main>
-  <svg id="street" role="img" aria-label="South Park Street: the houses, the schools and the people in them" preserveAspectRatio="xMidYMid meet"></svg>
+  <div class="scene">
+    <svg id="street" role="img" aria-label="South Park Street: the houses, the schools and the people in them" preserveAspectRatio="xMidYMid meet"></svg>
+    <!-- What it takes to be a big school, in the scene itself (the town's own setting, the same as in its graph). -->
+  <label class="setting in-scene" title="What it takes to be a big school: a school with at least this many students is big, and gets a bus. The same setting as in the town's graph.">A big school has at least <input type="number" id="big-at-least" min="1" step="1" value="3" aria-label="Students that make a school big"> students</label>
+  </div>
   <div class="notes">
     <section><h2>Who lives where</h2><ul id="lives"></ul></section>
-    <section><h2>Getting to school</h2><ul id="schools"></ul></section>
+    <section><h2>Schools and buildings</h2><ul id="schools"></ul></section>
   </div>
+  <svg id="trees" aria-hidden="true" preserveAspectRatio="xMidYMid slice"></svg>
 </main>
 <script src="plan.js"></script>
 <script src="street.js"></script>

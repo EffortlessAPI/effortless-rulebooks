@@ -418,13 +418,19 @@ body.embed .stage { position: static; margin: 0; }
 .savegroup.dirty { border-style: dashed; border-color: var(--spark); }
 .app-header .savegroup > .version { display: flex; align-items: center; padding: 5px 12px; border: 0; border-radius: 9px 0 0 9px; background: transparent; color: #fff;
   font-size: 0.88rem; font-weight: 600; white-space: nowrap; }
-.app-header .savegroup > #save { border: 0; border-left: 1px solid var(--edge); border-radius: 0; background: transparent; color: rgb(255 255 255 / 0.75); white-space: nowrap; }
-.app-header .savegroup.dirty > #save { background: var(--spark); color: #1d1670; }
-.savegroup > details { display: flex; }
-.savegroup .caret { color: #fff; }
-.savegroup > details > summary { display: flex; align-items: center; padding: 0 10px; font-size: 1rem; color: #fff; border-left: 1px solid var(--edge); border-radius: 0 9px 9px 0; }
-.savegroup > details[open] > summary, .savegroup > details > summary:hover { background: rgb(255 255 255 / 0.26); }
-.savegroup.conflicted > #save, .savegroup.conflicted > details > summary { background: var(--alarm); color: var(--on-accent); }
+.app-header .save-wrap #save { display: flex; align-items: center; gap: 7px; height: 100%; border: 0; border-left: 1px solid var(--edge); border-radius: 0 9px 9px 0; background: transparent; color: rgb(255 255 255 / 0.75); white-space: nowrap; }
+.app-header .savegroup.dirty #save { background: var(--spark); color: #1d1670; }
+.save-wrap { position: relative; display: flex; }
+.app-header .save-wrap #save-caret { position: relative; display: flex; align-items: center; justify-content: center; height: 100%; width: 28px; padding: 0; border: 0; border-left: 1px solid rgb(29 22 112 / 0.25); border-radius: 0 9px 9px 0; background: transparent; color: rgb(255 255 255 / 0.75); }
+.app-header .save-wrap #save { border-radius: 0; }
+.app-header .savegroup.dirty #save-caret { background: var(--spark); color: #1d1670; }
+.save-wrap .caret-mark { width: 0; height: 0; border-left: 4px solid transparent; border-right: 4px solid transparent; border-top: 5px solid currentColor; }
+.save-wrap .badge { position: absolute; top: -7px; right: -7px; min-width: 1.35em; padding: 0 5px; border-radius: 999px; background: #d92d20; color: #fff; font-size: 0.72rem; font-weight: 700; line-height: 1.5; text-align: center; box-shadow: 0 0 0 2px #1d1670; }
+.save-wrap .badge[hidden] { display: none; }
+.save-pop[hidden] { display: none; }
+.save-pop ul { margin: 0; padding-left: 18px; max-height: 200px; overflow: auto; font-size: 0.85rem; }
+.save-pop #save-name { min-width: 0; }
+.savegroup.conflicted #save, .savegroup.conflicted #save-caret { background: var(--alarm); color: var(--on-accent); }
 
 /* A menu of the header: it opens under its button, over the page. */
 details.pop { position: relative; }

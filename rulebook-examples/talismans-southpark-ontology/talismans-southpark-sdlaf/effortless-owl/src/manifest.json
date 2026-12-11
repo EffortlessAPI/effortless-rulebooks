@@ -29,7 +29,7 @@
         "ReasoningId": "https://example.org/south-park-ontology-in-sdlaf#reasoningId",
         "Name": "https://example.org/south-park-ontology-in-sdlaf#name",
         "Label": "https://example.org/south-park-ontology-in-sdlaf#label",
-        "BigSchoolMoreThan": "https://example.org/south-park-ontology-in-sdlaf#bigSchoolMoreThan",
+        "BigSchoolAtLeast": "https://example.org/south-park-ontology-in-sdlaf#bigSchoolAtLeast",
         "InverseIsOn": "https://example.org/south-park-ontology-in-sdlaf#inverseIsOn",
         "SymmetricIsOn": "https://example.org/south-park-ontology-in-sdlaf#symmetricIsOn",
         "ChainIsOn": "https://example.org/south-park-ontology-in-sdlaf#chainIsOn",
@@ -148,8 +148,9 @@
         "StatedFriendCount": "https://example.org/south-park-ontology-in-sdlaf#statedFriendCount",
         "MirroredFriendCount": "https://example.org/south-park-ontology-in-sdlaf#mirroredFriendCount",
         "FriendCount": "https://example.org/south-park-ontology-in-sdlaf#friendCount",
-        "BigSchoolMoreThan": "https://example.org/south-park-ontology-in-sdlaf#bigSchoolMoreThan",
+        "BigSchoolAtLeast": "https://example.org/south-park-ontology-in-sdlaf#bigSchoolAtLeast",
         "IsBigSchool": "https://example.org/south-park-ontology-in-sdlaf#isBigSchool",
+        "IsEmptyBuilding": "https://example.org/south-park-ontology-in-sdlaf#isEmptyBuilding",
         "BigSchoolEnrollmentCount": "https://example.org/south-park-ontology-in-sdlaf#bigSchoolEnrollmentCount",
         "AttendsBigSchool": "https://example.org/south-park-ontology-in-sdlaf#attendsBigSchool",
         "IsPersonAndSchool": "https://example.org/south-park-ontology-in-sdlaf#isPersonAndSchool"
@@ -482,7 +483,7 @@
         "OnInverse": "https://example.org/south-park-ontology-in-sdlaf#onInverse",
         "HasValue": "https://example.org/south-park-ontology-in-sdlaf#hasValue",
         "SomeValuesFrom": "https://example.org/south-park-ontology-in-sdlaf#someValuesFrom",
-        "MoreThanFrom": "https://example.org/south-park-ontology-in-sdlaf#moreThanFrom",
+        "MinCountFrom": "https://example.org/south-park-ontology-in-sdlaf#minCountFrom",
         "OnClass": "https://example.org/south-park-ontology-in-sdlaf#onClass",
         "DisjointClasses": "https://example.org/south-park-ontology-in-sdlaf#disjointClasses",
         "Include": "https://example.org/south-park-ontology-in-sdlaf#include"
@@ -532,8 +533,8 @@
   },
   "junctions": {},
   "conclusionsFromAbsence": {
-    "derivedFields": 209,
-    "fromAbsence": 131,
+    "derivedFields": 210,
+    "fromAbsence": 132,
     "neverFromAbsence": 78,
     "tablesCountedWithoutBeingDeclaredComplete": [
       "Ancestries",
@@ -1083,6 +1084,15 @@
       {
         "table": "Individuals",
         "field": "IsBigSchool",
+        "restsOn": [],
+        "inherits": [
+          "Individuals.IsSchool",
+          "Individuals.StudentCount"
+        ]
+      },
+      {
+        "table": "Individuals",
+        "field": "IsEmptyBuilding",
         "restsOn": [],
         "inherits": [
           "Individuals.IsSchool",

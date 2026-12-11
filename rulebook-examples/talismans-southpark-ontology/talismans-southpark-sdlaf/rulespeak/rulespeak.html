@@ -375,7 +375,7 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
   <ul class="toc-list">
     <li><a href="#en-t-reasoning">Reasoning</a> <span class="toc-meta">38 rules · 0 links</span></li>
     <li><a href="#en-t-portraits">Portrait</a> <span class="toc-meta">1 rules · 0 links</span></li>
-    <li><a href="#en-t-individuals">Individual</a> <span class="toc-meta">51 rules · 2 links</span></li>
+    <li><a href="#en-t-individuals">Individual</a> <span class="toc-meta">52 rules · 2 links</span></li>
     <li><a href="#en-t-parenthoods">Parenthood</a> <span class="toc-meta">19 rules · 3 links</span></li>
     <li><a href="#en-t-marriages">Marriage</a> <span class="toc-meta">10 rules · 3 links</span></li>
     <li><a href="#en-t-friendships">Friendship</a> <span class="toc-meta">10 rules · 3 links</span></li>
@@ -456,18 +456,18 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
       </div>
     </details>
     </article>
-  <article class="field tone-raw" id="en-f-reasoning-bigschoolmorethan" data-entity="Reasoning" data-field="Big School More Than">
+  <article class="field tone-raw" id="en-f-reasoning-bigschoolatleast" data-entity="Reasoning" data-field="Big School At Least">
     <div class="field-head">
       <span class="field-glyph" title="Ground truth">●</span>
-      <span class="field-name">Big School More Than</span>
+      <span class="field-name">Big School At Least</span>
       <span class="pill pill-type" title="Ground truth. Written directly to the database (datatype integer); not computed from anything else. Everything derived ultimately traces back to values like this one.">Ground truth</span>
       <span class="pill pill-muted">integer</span>
     </div>
-    <p class="field-note elem elem-desc">A setting of the town: a school with more than this many students is a big school.</p>
+    <p class="field-note elem elem-desc">A setting of the town: a school with at least this many students is a big school.</p>
     <details class="prov prov-consumers elem elem-consumers" open>
       <summary>Consumers <span class="count">1 direct</span> <span class="count count-muted">+5 transitive</span> <span class="prov-hint">rules that read this one</span></summary>
       <div class="prov-pills">
-        <a class="ref-pill tone-lookup" href="#en-f-individuals-bigschoolmorethan">↗ Big School More Than <span class="ref-pill-tbl">Individual</span></a>
+        <a class="ref-pill tone-lookup" href="#en-f-individuals-bigschoolatleast">↗ Big School At Least <span class="ref-pill-tbl">Individual</span></a>
         <a class="ref-pill tone-rel faded" href="#en-f-individuals-isbigschool">Is Big School <span class="ref-pill-tbl">Individual</span></a>
         <a class="ref-pill tone-rel faded" href="#en-f-reasoning-countofbigschools">Count of Big Schools <span class="ref-pill-tbl">Reasoning</span></a>
         <a class="ref-pill tone-rel faded" href="#en-f-enrollments-schoolisbig">School is Big <span class="ref-pill-tbl">Enrollment</span></a>
@@ -621,7 +621,7 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
     </div>
     <p class="field-note elem elem-desc">Her Domain and range rule, as this rebuild tells it: who attends, or has a grade level or a role, is a Student (her explainer concludes Person there); the place attended is a School.</p>
     <details class="prov prov-consumers elem elem-consumers" open>
-      <summary>Consumers <span class="count">1 direct</span> <span class="count count-muted">+26 transitive</span> <span class="prov-hint">rules that read this one</span></summary>
+      <summary>Consumers <span class="count">1 direct</span> <span class="count count-muted">+27 transitive</span> <span class="prov-hint">rules that read this one</span></summary>
       <div class="prov-pills">
         <a class="ref-pill tone-lookup" href="#en-f-individuals-domainrangeison">↗ Domain Range is on <span class="ref-pill-tbl">Individual</span></a>
         <a class="ref-pill tone-rel faded" href="#en-f-individuals-isstudentbydomain">Is Student by Domain <span class="ref-pill-tbl">Individual</span></a>
@@ -636,6 +636,7 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
         <a class="ref-pill tone-rel faded" href="#en-f-reasoning-countofstudentconclusions">Count of Student Conclusions <span class="ref-pill-tbl">Reasoning</span></a>
         <a class="ref-pill tone-rel faded" href="#en-f-reasoning-countofschools">Count of Schools <span class="ref-pill-tbl">Reasoning</span></a>
         <a class="ref-pill tone-rel faded" href="#en-f-individuals-isbigschool">Is Big School <span class="ref-pill-tbl">Individual</span></a>
+        <a class="ref-pill tone-rel faded" href="#en-f-individuals-isemptybuilding">Is Empty Building <span class="ref-pill-tbl">Individual</span></a>
         <a class="ref-pill tone-rel faded" href="#en-f-reasoning-countofschoolconclusions">Count of School Conclusions <span class="ref-pill-tbl">Reasoning</span></a>
         <a class="ref-pill tone-rel faded" href="#en-f-individuals-isperson">Is Person <span class="ref-pill-tbl">Individual</span></a>
         <a class="ref-pill tone-rel faded" href="#en-f-individuals-ispersonconcluded">Is Person Concluded <span class="ref-pill-tbl">Individual</span></a>
@@ -2926,7 +2927,7 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
         </span>
         <a class="input tone-calc" href="#en-f-individuals-isbigschool">
           <span class="input-head"><span class="input-glyph">ƒ</span><span class="input-name">Is Big School</span><span class="input-table">Individual</span></span>
-          <span class="input-en">If is school and student count is greater than big school more than then true().</span>
+          <span class="input-en">If is school and student count is at least big school at least then true().</span>
         </a>
       </div>
     </details>
@@ -2939,7 +2940,7 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
         <a class="ref-pill tone-raw" href="#en-f-reasoning-domainrangeison">● Domain Range is on <span class="ref-pill-tbl">Reasoning</span></a>
         <a class="ref-pill tone-rel" href="#en-f-enrollments-school">⇢ School <span class="ref-pill-tbl">Enrollment</span></a>
         <span class="ref-pill tone-raw">● Individual ID <span class="ref-pill-tbl">Individual</span></span>
-        <a class="ref-pill tone-raw" href="#en-f-reasoning-bigschoolmorethan">● Big School More Than <span class="ref-pill-tbl">Reasoning</span></a>
+        <a class="ref-pill tone-raw" href="#en-f-reasoning-bigschoolatleast">● Big School At Least <span class="ref-pill-tbl">Reasoning</span></a>
       </div>
     </details>
     </article>
@@ -3260,7 +3261,7 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
       <thead><tr>
         <th class="sample-derived">Name<span class="sample-fx">ƒ</span></th>
         <th>Label</th>
-        <th>Big School More Than</th>
+        <th>Big School At Least</th>
         <th>Inverse is on</th>
         <th>Symmetric is on</th>
         <th>Chain is on</th>
@@ -3315,13 +3316,13 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
           <td>false</td>
           <td>false</td>
           <td>false</td>
-          <td>false</td>
+          <td>true</td>
           <td>false</td>
           <td>false</td>
           <td>false</td>
           <td>false</td>
           <td class="sample-derived">1</td>
-          <td class="sample-derived">0</td>
+          <td class="sample-derived">1</td>
           <td class="sample-derived">3</td>
           <td class="sample-derived">0</td>
           <td class="sample-derived">1</td>
@@ -3340,11 +3341,11 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
           <td class="sample-derived">0</td>
           <td class="sample-derived">0</td>
           <td class="sample-derived">0</td>
+          <td class="sample-derived">1</td>
+          <td class="sample-derived">1</td>
           <td class="sample-derived">0</td>
           <td class="sample-derived">0</td>
-          <td class="sample-derived">0</td>
-          <td class="sample-derived">0</td>
-          <td class="sample-derived">0</td>
+          <td class="sample-derived">2</td>
           <td class="sample-derived">0</td>
           <td class="sample-derived">0</td>
           <td class="sample-derived">0</td>
@@ -3356,7 +3357,7 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
           <td class="sample-derived">true</td>
           <td class="sample-derived">0</td>
           <td class="sample-derived">true</td>
-          <td class="sample-derived">10 stated facts, 0 conclusions, 0 contradictions</td>
+          <td class="sample-derived">10 stated facts, 2 conclusions, 0 contradictions</td>
         </tr>
       </tbody>
     </table>
@@ -3503,7 +3504,7 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
     <p class="sample-legend">ƒ marks a computed column.</p>
   </details>
 </section>
-<section class="entity" id="en-t-individuals" data-entity="Individual" data-links="en-t-reasoning en-t-portraits" data-rules="51">
+<section class="entity" id="en-t-individuals" data-entity="Individual" data-links="en-t-reasoning en-t-portraits" data-rules="52">
   <header class="entity-head">
     <h2 class="entity-title">Individual</h2>
     <p class="entity-synopsis">Every individual of the world (owl:Thing). What is said about one individual alone is a column of its row: its age, and whether it is asserted to be a Person or a School. Whether it IS a Person or a School is a formula, because the Domain and range rule can conclude it. Everything it is linked to (parents, children, grandchildren, descendants, spouses, friends, schools, students) rolls up here.</p>
@@ -3610,7 +3611,7 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
       <p class="gt-body">A pointer to <a href="#en-t-reasoning">Reasoning</a>. It is not derived from anything else — it is the link the rest of the DAG hangs off.</p>
     </div>
     <details class="prov prov-consumers elem elem-consumers" open>
-      <summary>Consumers <span class="count">12 direct</span> <span class="count count-muted">+20 transitive</span> <span class="prov-hint">rules that read this one</span></summary>
+      <summary>Consumers <span class="count">12 direct</span> <span class="count count-muted">+21 transitive</span> <span class="prov-hint">rules that read this one</span></summary>
       <div class="prov-pills">
         <a class="ref-pill tone-agg" href="#en-f-reasoning-countofpeople">Σ Count of People <span class="ref-pill-tbl">Reasoning</span></a>
         <a class="ref-pill tone-agg" href="#en-f-reasoning-countofschools">Σ Count of Schools <span class="ref-pill-tbl">Reasoning</span></a>
@@ -3623,7 +3624,7 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
         <a class="ref-pill tone-lookup" href="#en-f-individuals-symmetricison">↗ Symmetric is on <span class="ref-pill-tbl">Individual</span></a>
         <a class="ref-pill tone-lookup" href="#en-f-individuals-domainrangeison">↗ Domain Range is on <span class="ref-pill-tbl">Individual</span></a>
         <a class="ref-pill tone-lookup" href="#en-f-individuals-subclassison">↗ Subclass is on <span class="ref-pill-tbl">Individual</span></a>
-        <a class="ref-pill tone-lookup" href="#en-f-individuals-bigschoolmorethan">↗ Big School More Than <span class="ref-pill-tbl">Individual</span></a>
+        <a class="ref-pill tone-lookup" href="#en-f-individuals-bigschoolatleast">↗ Big School At Least <span class="ref-pill-tbl">Individual</span></a>
         <a class="ref-pill tone-rel faded" href="#en-f-reasoning-countofstatedfacts">Count of Stated Facts <span class="ref-pill-tbl">Reasoning</span></a>
         <a class="ref-pill tone-rel faded" href="#en-f-reasoning-countofconclusions">Count of Conclusions <span class="ref-pill-tbl">Reasoning</span></a>
         <a class="ref-pill tone-rel faded" href="#en-f-reasoning-countofaxiomviolations">Count of Axiom Violations <span class="ref-pill-tbl">Reasoning</span></a>
@@ -3642,6 +3643,7 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
         <a class="ref-pill tone-rel faded" href="#en-f-enrollments-schoolisbig">School is Big <span class="ref-pill-tbl">Enrollment</span></a>
         <a class="ref-pill tone-rel faded" href="#en-f-individuals-classes">Classes <span class="ref-pill-tbl">Individual</span></a>
         <a class="ref-pill tone-rel faded" href="#en-f-individuals-ispersonandschool">Is Person and School <span class="ref-pill-tbl">Individual</span></a>
+        <a class="ref-pill tone-rel faded" href="#en-f-individuals-isemptybuilding">Is Empty Building <span class="ref-pill-tbl">Individual</span></a>
         <a class="ref-pill tone-rel faded" href="#en-f-individuals-bigschoolenrollmentcount">Big School Enrollment Count <span class="ref-pill-tbl">Individual</span></a>
         <a class="ref-pill tone-rel faded" href="#en-f-individuals-attendsbigschool">Attends Big School <span class="ref-pill-tbl">Individual</span></a>
       </div>
@@ -3909,7 +3911,7 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
       </div>
     </details>
     <details class="prov prov-consumers elem elem-consumers">
-      <summary>Consumers <span class="count">2 direct</span> <span class="count count-muted">+24 transitive</span> <span class="prov-hint">rules that read this one</span></summary>
+      <summary>Consumers <span class="count">2 direct</span> <span class="count count-muted">+25 transitive</span> <span class="prov-hint">rules that read this one</span></summary>
       <div class="prov-pills">
         <a class="ref-pill tone-calc" href="#en-f-individuals-isstudentbydomain">ƒ Is Student by Domain <span class="ref-pill-tbl">Individual</span></a>
         <a class="ref-pill tone-calc" href="#en-f-individuals-isschoolbyrange">ƒ Is School by Range <span class="ref-pill-tbl">Individual</span></a>
@@ -3923,6 +3925,7 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
         <a class="ref-pill tone-rel faded" href="#en-f-reasoning-countofstudentconclusions">Count of Student Conclusions <span class="ref-pill-tbl">Reasoning</span></a>
         <a class="ref-pill tone-rel faded" href="#en-f-reasoning-countofschools">Count of Schools <span class="ref-pill-tbl">Reasoning</span></a>
         <a class="ref-pill tone-rel faded" href="#en-f-individuals-isbigschool">Is Big School <span class="ref-pill-tbl">Individual</span></a>
+        <a class="ref-pill tone-rel faded" href="#en-f-individuals-isemptybuilding">Is Empty Building <span class="ref-pill-tbl">Individual</span></a>
         <a class="ref-pill tone-rel faded" href="#en-f-reasoning-countofschoolconclusions">Count of School Conclusions <span class="ref-pill-tbl">Reasoning</span></a>
         <a class="ref-pill tone-rel faded" href="#en-f-individuals-isperson">Is Person <span class="ref-pill-tbl">Individual</span></a>
         <a class="ref-pill tone-rel faded" href="#en-f-individuals-ispersonconcluded">Is Person Concluded <span class="ref-pill-tbl">Individual</span></a>
@@ -4052,7 +4055,7 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
     </div>
     <p class="field-note elem elem-desc">Stated: this individual is a School (her isA School).</p>
     <details class="prov prov-consumers elem elem-consumers" open>
-      <summary>Consumers <span class="count">3 direct</span> <span class="count count-muted">+16 transitive</span> <span class="prov-hint">rules that read this one</span></summary>
+      <summary>Consumers <span class="count">3 direct</span> <span class="count count-muted">+17 transitive</span> <span class="prov-hint">rules that read this one</span></summary>
       <div class="prov-pills">
         <a class="ref-pill tone-calc" href="#en-f-individuals-statedfactcount">ƒ Stated Fact Count <span class="ref-pill-tbl">Individual</span></a>
         <a class="ref-pill tone-calc" href="#en-f-individuals-isschool">ƒ Is School <span class="ref-pill-tbl">Individual</span></a>
@@ -4061,6 +4064,7 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
         <a class="ref-pill tone-rel faded" href="#en-f-reasoning-countofschools">Count of Schools <span class="ref-pill-tbl">Reasoning</span></a>
         <a class="ref-pill tone-rel faded" href="#en-f-individuals-classes">Classes <span class="ref-pill-tbl">Individual</span></a>
         <a class="ref-pill tone-rel faded" href="#en-f-individuals-isbigschool">Is Big School <span class="ref-pill-tbl">Individual</span></a>
+        <a class="ref-pill tone-rel faded" href="#en-f-individuals-isemptybuilding">Is Empty Building <span class="ref-pill-tbl">Individual</span></a>
         <a class="ref-pill tone-rel faded" href="#en-f-individuals-ispersonandschool">Is Person and School <span class="ref-pill-tbl">Individual</span></a>
         <a class="ref-pill tone-rel faded" href="#en-f-reasoning-countofschoolconclusions">Count of School Conclusions <span class="ref-pill-tbl">Reasoning</span></a>
         <a class="ref-pill tone-rel faded" href="#en-f-reasoning-countofstatedfacts">Count of Stated Facts <span class="ref-pill-tbl">Reasoning</span></a>
@@ -5162,10 +5166,11 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
       </div>
     </details>
     <details class="prov prov-consumers elem elem-consumers">
-      <summary>Consumers <span class="count">2 direct</span> <span class="count count-muted">+15 transitive</span> <span class="prov-hint">rules that read this one</span></summary>
+      <summary>Consumers <span class="count">3 direct</span> <span class="count count-muted">+15 transitive</span> <span class="prov-hint">rules that read this one</span></summary>
       <div class="prov-pills">
         <a class="ref-pill tone-calc" href="#en-f-individuals-isschoolbyrange">ƒ Is School by Range <span class="ref-pill-tbl">Individual</span></a>
         <a class="ref-pill tone-calc" href="#en-f-individuals-isbigschool">ƒ Is Big School <span class="ref-pill-tbl">Individual</span></a>
+        <a class="ref-pill tone-calc" href="#en-f-individuals-isemptybuilding">ƒ Is Empty Building <span class="ref-pill-tbl">Individual</span></a>
         <a class="ref-pill tone-rel faded" href="#en-f-individuals-isschool">Is School <span class="ref-pill-tbl">Individual</span></a>
         <a class="ref-pill tone-rel faded" href="#en-f-individuals-isschoolconcluded">Is School Concluded <span class="ref-pill-tbl">Individual</span></a>
         <a class="ref-pill tone-rel faded" href="#en-f-reasoning-countofbigschools">Count of Big Schools <span class="ref-pill-tbl">Reasoning</span></a>
@@ -5733,13 +5738,14 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
       </div>
     </details>
     <details class="prov prov-consumers elem elem-consumers">
-      <summary>Consumers <span class="count">2 direct</span> <span class="count count-muted">+14 transitive</span> <span class="prov-hint">rules that read this one</span></summary>
+      <summary>Consumers <span class="count">2 direct</span> <span class="count count-muted">+15 transitive</span> <span class="prov-hint">rules that read this one</span></summary>
       <div class="prov-pills">
         <a class="ref-pill tone-calc" href="#en-f-individuals-isschool">ƒ Is School <span class="ref-pill-tbl">Individual</span></a>
         <a class="ref-pill tone-calc" href="#en-f-individuals-isschoolconcluded">ƒ Is School Concluded <span class="ref-pill-tbl">Individual</span></a>
         <a class="ref-pill tone-rel faded" href="#en-f-reasoning-countofschools">Count of Schools <span class="ref-pill-tbl">Reasoning</span></a>
         <a class="ref-pill tone-rel faded" href="#en-f-individuals-classes">Classes <span class="ref-pill-tbl">Individual</span></a>
         <a class="ref-pill tone-rel faded" href="#en-f-individuals-isbigschool">Is Big School <span class="ref-pill-tbl">Individual</span></a>
+        <a class="ref-pill tone-rel faded" href="#en-f-individuals-isemptybuilding">Is Empty Building <span class="ref-pill-tbl">Individual</span></a>
         <a class="ref-pill tone-rel faded" href="#en-f-individuals-ispersonandschool">Is Person and School <span class="ref-pill-tbl">Individual</span></a>
         <a class="ref-pill tone-rel faded" href="#en-f-reasoning-countofschoolconclusions">Count of School Conclusions <span class="ref-pill-tbl">Reasoning</span></a>
         <a class="ref-pill tone-rel faded" href="#en-f-reasoning-countofbigschools">Count of Big Schools <span class="ref-pill-tbl">Reasoning</span></a>
@@ -5802,11 +5808,12 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
       </div>
     </details>
     <details class="prov prov-consumers elem elem-consumers">
-      <summary>Consumers <span class="count">4 direct</span> <span class="count count-muted">+7 transitive</span> <span class="prov-hint">rules that read this one</span></summary>
+      <summary>Consumers <span class="count">5 direct</span> <span class="count count-muted">+7 transitive</span> <span class="prov-hint">rules that read this one</span></summary>
       <div class="prov-pills">
         <a class="ref-pill tone-agg" href="#en-f-reasoning-countofschools">Σ Count of Schools <span class="ref-pill-tbl">Reasoning</span></a>
         <a class="ref-pill tone-calc" href="#en-f-individuals-classes">ƒ Classes <span class="ref-pill-tbl">Individual</span></a>
         <a class="ref-pill tone-calc" href="#en-f-individuals-isbigschool">ƒ Is Big School <span class="ref-pill-tbl">Individual</span></a>
+        <a class="ref-pill tone-calc" href="#en-f-individuals-isemptybuilding">ƒ Is Empty Building <span class="ref-pill-tbl">Individual</span></a>
         <a class="ref-pill tone-calc" href="#en-f-individuals-ispersonandschool">ƒ Is Person and School <span class="ref-pill-tbl">Individual</span></a>
         <a class="ref-pill tone-rel faded" href="#en-f-reasoning-countofbigschools">Count of Big Schools <span class="ref-pill-tbl">Reasoning</span></a>
         <a class="ref-pill tone-rel faded" href="#en-f-enrollments-schoolisbig">School is Big <span class="ref-pill-tbl">Enrollment</span></a>
@@ -6631,36 +6638,36 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
       </div>
     </details>
     </article>
-  <article class="field tone-lookup" id="en-f-individuals-bigschoolmorethan" data-entity="Individual" data-field="Big School More Than">
+  <article class="field tone-lookup" id="en-f-individuals-bigschoolatleast" data-entity="Individual" data-field="Big School At Least">
     <div class="field-head">
       <span class="field-glyph" title="Lookup">↗</span>
-      <span class="field-name">Big School More Than</span>
+      <span class="field-name">Big School At Least</span>
       <span class="pill pill-type">Lookup</span>
       <span class="pill pill-depth">1 hop from ground truth</span>
       <span class="pill pill-muted">integer</span>
       <span class="pill pill-dr">DR-86</span>
     </div>
-    <p class="field-note elem elem-desc">The town's setting BigSchoolMoreThan, from the one Reasoning row.</p>
+    <p class="field-note elem elem-desc">The town's setting BigSchoolAtLeast, from the one Reasoning row.</p>
     <div class="narr-views">
       <div class="view elem elem-rulespeak">
         <span class="view-label">In Docs</span>
-        <p class="view-body">An individual's <a class="ref" href="#en-f-individuals-bigschoolmorethan">big school more than</a> — taken from the linked <a class="ref" href="#en-f-individuals-reasoning">reasoning</a>.</p>
+        <p class="view-body">An individual's <a class="ref" href="#en-f-individuals-bigschoolatleast">big school at least</a> — taken from the linked <a class="ref" href="#en-f-individuals-reasoning">reasoning</a>.</p>
       </div>
       <div class="view elem elem-english">
         <span class="view-label">In plain words</span>
-        <p class="view-body">The <a class="ref" href="#en-f-reasoning-bigschoolmorethan">big school more than</a> of the linked <a class="ref" href="#en-f-individuals-reasoning">reasoning</a>.</p>
+        <p class="view-body">The <a class="ref" href="#en-f-reasoning-bigschoolatleast">big school at least</a> of the linked <a class="ref" href="#en-f-individuals-reasoning">reasoning</a>.</p>
       </div>
       <div class="view elem elem-formula">
         <span class="view-label">As a formula</span>
-        <div class="view-body fx"><span class="fx-eq">= </span>INDEX(<a class="fx-chip" href="#en-f-reasoning-bigschoolmorethan">Big School More Than</a>, MATCH(<a class="fx-chip" href="#en-f-individuals-reasoning">Reasoning</a>, <span class="fx-chip">Reasoning ID</span>, 0))</div>
+        <div class="view-body fx"><span class="fx-eq">= </span>INDEX(<a class="fx-chip" href="#en-f-reasoning-bigschoolatleast">Big School At Least</a>, MATCH(<a class="fx-chip" href="#en-f-individuals-reasoning">Reasoning</a>, <span class="fx-chip">Reasoning ID</span>, 0))</div>
       </div>
     </div>
     <details class="prov prov-inputs elem elem-inputs" open>
       <summary>Inputs <span class="count">3</span> <span class="prov-hint">fields this rule reads</span></summary>
       <div class="prov-grid">
-        <a class="input tone-raw" href="#en-f-reasoning-bigschoolmorethan">
-          <span class="input-head"><span class="input-glyph">●</span><span class="input-name">Big School More Than</span><span class="input-table">Reasoning</span></span>
-          <span class="input-en muted">A setting of the town: a school with more than this many students is a big school.</span>
+        <a class="input tone-raw" href="#en-f-reasoning-bigschoolatleast">
+          <span class="input-head"><span class="input-glyph">●</span><span class="input-name">Big School At Least</span><span class="input-table">Reasoning</span></span>
+          <span class="input-en muted">A setting of the town: a school with at least this many students is a big school.</span>
         </a>
         <a class="input tone-rel" href="#en-f-individuals-reasoning">
           <span class="input-head"><span class="input-glyph">⇢</span><span class="input-name">Reasoning</span><span class="input-table">Individual</span></span>
@@ -6685,7 +6692,7 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
     <details class="prov prov-leaves elem elem-inputs">
       <summary>Ground truth at the leaves <span class="count">3</span> <span class="prov-hint">the raw values this ultimately depends on</span></summary>
       <div class="prov-pills">
-        <a class="ref-pill tone-raw" href="#en-f-reasoning-bigschoolmorethan">● Big School More Than <span class="ref-pill-tbl">Reasoning</span></a>
+        <a class="ref-pill tone-raw" href="#en-f-reasoning-bigschoolatleast">● Big School At Least <span class="ref-pill-tbl">Reasoning</span></a>
         <a class="ref-pill tone-rel" href="#en-f-individuals-reasoning">⇢ Reasoning <span class="ref-pill-tbl">Individual</span></a>
         <span class="ref-pill tone-raw">● Reasoning ID <span class="ref-pill-tbl">Reasoning</span></span>
       </div>
@@ -6700,19 +6707,19 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
       <span class="pill pill-muted">boolean</span>
       <span class="pill pill-dr">DR-87</span>
     </div>
-    <p class="field-note elem elem-desc">A big school: a school with more students than the town's setting (each who attends it is a Student, by the domain of attends). Open world: TRUE, or not known.</p>
+    <p class="field-note elem elem-desc">A big school: a school with at least as many students as the town's setting (each who attends it is a Student, by the domain of attends). Open world: TRUE, or not known.</p>
     <div class="narr-views">
       <div class="view elem elem-rulespeak">
         <span class="view-label">In Docs</span>
-        <div class="view-body"><p class="rt-headline">An individual is considered a big school if all of the following:</p><ol class="rt-priority"><ul class="rt-group"><li>the <a class="ref" href="#en-f-individuals-isschool">school</a> flag is set</li><li>the <a class="ref" href="#en-f-individuals-studentcount">student count</a> is greater than the <a class="ref" href="#en-f-individuals-bigschoolmorethan">big school more than</a></li></ul></ol></div>
+        <div class="view-body"><p class="rt-headline">An individual is considered a big school if all of the following:</p><ol class="rt-priority"><ul class="rt-group"><li>the <a class="ref" href="#en-f-individuals-isschool">school</a> flag is set</li><li>the <a class="ref" href="#en-f-individuals-studentcount">student count</a> is at least the <a class="ref" href="#en-f-individuals-bigschoolatleast">big school at least</a></li></ul></ol></div>
       </div>
       <div class="view elem elem-english">
         <span class="view-label">In plain words</span>
-        <p class="view-body">If <a class="ref" href="#en-f-individuals-isschool">is school</a> and <a class="ref" href="#en-f-individuals-studentcount">student count</a> is greater than <a class="ref" href="#en-f-individuals-bigschoolmorethan">big school more than</a> then true().</p>
+        <p class="view-body">If <a class="ref" href="#en-f-individuals-isschool">is school</a> and <a class="ref" href="#en-f-individuals-studentcount">student count</a> is at least <a class="ref" href="#en-f-individuals-bigschoolatleast">big school at least</a> then true().</p>
       </div>
       <div class="view elem elem-formula">
         <span class="view-label">As a formula</span>
-        <div class="view-body fx"><span class="fx-eq">= </span>IF(AND(<a class="fx-chip" href="#en-f-individuals-isschool">Is School</a>, <a class="fx-chip" href="#en-f-individuals-studentcount">Student Count</a> &gt; <a class="fx-chip" href="#en-f-individuals-bigschoolmorethan">Big School More Than</a>), TRUE())</div>
+        <div class="view-body fx"><span class="fx-eq">= </span>IF(AND(<a class="fx-chip" href="#en-f-individuals-isschool">Is School</a>, <a class="fx-chip" href="#en-f-individuals-studentcount">Student Count</a> &gt;= <a class="fx-chip" href="#en-f-individuals-bigschoolatleast">Big School At Least</a>), TRUE())</div>
       </div>
     </div>
     <details class="prov prov-inputs elem elem-inputs" open>
@@ -6726,9 +6733,9 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
           <span class="input-head"><span class="input-glyph">Σ</span><span class="input-name">Student Count</span><span class="input-table">Individual</span></span>
           <span class="input-en">Count of enrollments whose school is individual ID.</span>
         </a>
-        <a class="input tone-lookup" href="#en-f-individuals-bigschoolmorethan">
-          <span class="input-head"><span class="input-glyph">↗</span><span class="input-name">Big School More Than</span><span class="input-table">Individual</span></span>
-          <span class="input-en">The big school more than of the linked reasoning.</span>
+        <a class="input tone-lookup" href="#en-f-individuals-bigschoolatleast">
+          <span class="input-head"><span class="input-glyph">↗</span><span class="input-name">Big School At Least</span><span class="input-table">Individual</span></span>
+          <span class="input-en">The big school at least of the linked reasoning.</span>
         </a>
       </div>
     </details>
@@ -6750,7 +6757,56 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
         <span class="ref-pill tone-raw">● Reasoning ID <span class="ref-pill-tbl">Reasoning</span></span>
         <a class="ref-pill tone-rel" href="#en-f-enrollments-school">⇢ School <span class="ref-pill-tbl">Enrollment</span></a>
         <span class="ref-pill tone-raw">● Individual ID <span class="ref-pill-tbl">Individual</span></span>
-        <a class="ref-pill tone-raw" href="#en-f-reasoning-bigschoolmorethan">● Big School More Than <span class="ref-pill-tbl">Reasoning</span></a>
+        <a class="ref-pill tone-raw" href="#en-f-reasoning-bigschoolatleast">● Big School At Least <span class="ref-pill-tbl">Reasoning</span></a>
+      </div>
+    </details>
+    </article>
+  <article class="field tone-calc" id="en-f-individuals-isemptybuilding" data-entity="Individual" data-field="Is Empty Building">
+    <div class="field-head">
+      <span class="field-glyph" title="Calculated">ƒ</span>
+      <span class="field-name">Is Empty Building</span>
+      <span class="pill pill-type">Calculated</span>
+      <span class="pill pill-depth">4 hops from ground truth</span>
+      <span class="pill pill-muted">boolean</span>
+      <span class="pill pill-dr">DR-88</span>
+    </div>
+    <p class="field-note elem elem-desc">An empty building: a school nobody attends. Defined by the town from what is stated, so it follows the students, and never stated.</p>
+    <div class="narr-views">
+      <div class="view elem elem-rulespeak">
+        <span class="view-label">In Docs</span>
+        <div class="view-body"><p class="rt-headline">An individual is considered empty-building if all of the following:</p><ol class="rt-priority"><ul class="rt-group"><li>the <a class="ref" href="#en-f-individuals-isschool">school</a> flag is set</li><li>the <a class="ref" href="#en-f-individuals-studentcount">student count</a> is 0</li></ul></ol></div>
+      </div>
+      <div class="view elem elem-english">
+        <span class="view-label">In plain words</span>
+        <p class="view-body">If <a class="ref" href="#en-f-individuals-isschool">is school</a> and <a class="ref" href="#en-f-individuals-studentcount">student count</a> equals 0 then true().</p>
+      </div>
+      <div class="view elem elem-formula">
+        <span class="view-label">As a formula</span>
+        <div class="view-body fx"><span class="fx-eq">= </span>IF(AND(<a class="fx-chip" href="#en-f-individuals-isschool">Is School</a>, <a class="fx-chip" href="#en-f-individuals-studentcount">Student Count</a> = 0), TRUE())</div>
+      </div>
+    </div>
+    <details class="prov prov-inputs elem elem-inputs" open>
+      <summary>Inputs <span class="count">2</span> <span class="prov-hint">fields this rule reads</span></summary>
+      <div class="prov-grid">
+        <a class="input tone-calc" href="#en-f-individuals-isschool">
+          <span class="input-head"><span class="input-glyph">ƒ</span><span class="input-name">Is School</span><span class="input-table">Individual</span></span>
+          <span class="input-en">If is asserted school or is school by range then true().</span>
+        </a>
+        <a class="input tone-agg" href="#en-f-individuals-studentcount">
+          <span class="input-head"><span class="input-glyph">Σ</span><span class="input-name">Student Count</span><span class="input-table">Individual</span></span>
+          <span class="input-en">Count of enrollments whose school is individual ID.</span>
+        </a>
+      </div>
+    </details>
+    <details class="prov prov-leaves elem elem-inputs">
+      <summary>Ground truth at the leaves <span class="count">6</span> <span class="prov-hint">the raw values this ultimately depends on</span></summary>
+      <div class="prov-pills">
+        <a class="ref-pill tone-raw" href="#en-f-individuals-isassertedschool">● Is Asserted School <span class="ref-pill-tbl">Individual</span></a>
+        <a class="ref-pill tone-raw" href="#en-f-reasoning-domainrangeison">● Domain Range is on <span class="ref-pill-tbl">Reasoning</span></a>
+        <a class="ref-pill tone-rel" href="#en-f-individuals-reasoning">⇢ Reasoning <span class="ref-pill-tbl">Individual</span></a>
+        <span class="ref-pill tone-raw">● Reasoning ID <span class="ref-pill-tbl">Reasoning</span></span>
+        <a class="ref-pill tone-rel" href="#en-f-enrollments-school">⇢ School <span class="ref-pill-tbl">Enrollment</span></a>
+        <span class="ref-pill tone-raw">● Individual ID <span class="ref-pill-tbl">Individual</span></span>
       </div>
     </details>
     </article>
@@ -6761,7 +6817,7 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
       <span class="pill pill-type">Aggregation</span>
       <span class="pill pill-depth">6 hops from ground truth</span>
       <span class="pill pill-muted">integer</span>
-      <span class="pill pill-dr">DR-88</span>
+      <span class="pill pill-dr">DR-89</span>
     </div>
     <p class="field-note elem elem-desc">How many big schools this individual attends.</p>
     <div class="narr-views">
@@ -6811,7 +6867,7 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
         <a class="ref-pill tone-rel" href="#en-f-individuals-reasoning">⇢ Reasoning <span class="ref-pill-tbl">Individual</span></a>
         <span class="ref-pill tone-raw">● Reasoning ID <span class="ref-pill-tbl">Reasoning</span></span>
         <a class="ref-pill tone-rel" href="#en-f-enrollments-school">⇢ School <span class="ref-pill-tbl">Enrollment</span></a>
-        <a class="ref-pill tone-raw" href="#en-f-reasoning-bigschoolmorethan">● Big School More Than <span class="ref-pill-tbl">Reasoning</span></a>
+        <a class="ref-pill tone-raw" href="#en-f-reasoning-bigschoolatleast">● Big School At Least <span class="ref-pill-tbl">Reasoning</span></a>
       </div>
     </details>
     </article>
@@ -6822,7 +6878,7 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
       <span class="pill pill-type">Calculated</span>
       <span class="pill pill-depth">7 hops from ground truth</span>
       <span class="pill pill-muted">boolean</span>
-      <span class="pill pill-dr">DR-89</span>
+      <span class="pill pill-dr">DR-90</span>
     </div>
     <p class="field-note elem elem-desc">Attends at least one big school.</p>
     <div class="narr-views">
@@ -6858,7 +6914,7 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
         <a class="ref-pill tone-rel" href="#en-f-individuals-reasoning">⇢ Reasoning <span class="ref-pill-tbl">Individual</span></a>
         <span class="ref-pill tone-raw">● Reasoning ID <span class="ref-pill-tbl">Reasoning</span></span>
         <a class="ref-pill tone-rel" href="#en-f-enrollments-school">⇢ School <span class="ref-pill-tbl">Enrollment</span></a>
-        <a class="ref-pill tone-raw" href="#en-f-reasoning-bigschoolmorethan">● Big School More Than <span class="ref-pill-tbl">Reasoning</span></a>
+        <a class="ref-pill tone-raw" href="#en-f-reasoning-bigschoolatleast">● Big School At Least <span class="ref-pill-tbl">Reasoning</span></a>
       </div>
     </details>
     </article>
@@ -6869,7 +6925,7 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
       <span class="pill pill-type">Calculated</span>
       <span class="pill pill-depth">9 hops from ground truth</span>
       <span class="pill pill-muted">boolean</span>
-      <span class="pill pill-dr">DR-90</span>
+      <span class="pill pill-dr">DR-91</span>
     </div>
     <p class="field-note elem elem-desc">A contradiction: nothing is both a person and a school (the classes are disjoint, and a Student is a kind of Person, so a student that is a school counts too).</p>
     <div class="narr-views">
@@ -6992,8 +7048,9 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
         <th class="sample-derived">Stated Friend Count<span class="sample-fx">ƒ</span></th>
         <th class="sample-derived">Mirrored Friend Count<span class="sample-fx">ƒ</span></th>
         <th class="sample-derived">Friend Count<span class="sample-fx">ƒ</span></th>
-        <th class="sample-derived">Big School More Than<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Big School At Least<span class="sample-fx">ƒ</span></th>
         <th class="sample-derived">Is Big School<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Is Empty Building<span class="sample-fx">ƒ</span></th>
         <th class="sample-derived">Big School Enrollment Count<span class="sample-fx">ƒ</span></th>
         <th class="sample-derived">Attends Big School<span class="sample-fx">ƒ</span></th>
         <th class="sample-derived">Is Person and School<span class="sample-fx">ƒ</span></th>
@@ -7007,7 +7064,7 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
           <td class="sample-derived">Marvin Marsh</td>
           <td class="sample-derived">https://southpark.fandom.com/wiki/Marvin_Marsh</td>
           <td class="sample-derived">false</td>
-          <td class="sample-derived">false</td>
+          <td class="sample-derived">true</td>
           <td class="sample-derived">false</td>
           <td>false</td>
           <td>false</td>
@@ -7054,6 +7111,7 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
           <td class="sample-derived">0</td>
           <td class="sample-derived">3</td>
           <td class="sample-derived">—</td>
+          <td class="sample-derived">—</td>
           <td class="sample-derived">0</td>
           <td class="sample-derived">—</td>
           <td class="sample-derived">—</td>
@@ -7066,7 +7124,7 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
           <td class="sample-derived">Randy Marsh</td>
           <td class="sample-derived">https://southpark.fandom.com/wiki/Randy_Marsh</td>
           <td class="sample-derived">false</td>
-          <td class="sample-derived">false</td>
+          <td class="sample-derived">true</td>
           <td class="sample-derived">false</td>
           <td>false</td>
           <td>false</td>
@@ -7113,6 +7171,7 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
           <td class="sample-derived">0</td>
           <td class="sample-derived">3</td>
           <td class="sample-derived">—</td>
+          <td class="sample-derived">—</td>
           <td class="sample-derived">0</td>
           <td class="sample-derived">—</td>
           <td class="sample-derived">—</td>
@@ -7125,7 +7184,7 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
           <td class="sample-derived">Stan Marsh</td>
           <td class="sample-derived">https://southpark.fandom.com/wiki/Stan_Marsh</td>
           <td class="sample-derived">false</td>
-          <td class="sample-derived">false</td>
+          <td class="sample-derived">true</td>
           <td class="sample-derived">false</td>
           <td>true</td>
           <td>false</td>
@@ -7148,16 +7207,16 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
           <td class="sample-derived">1</td>
           <td class="sample-derived">0</td>
           <td class="sample-derived">true</td>
-          <td class="sample-derived">false</td>
-          <td class="sample-derived">—</td>
-          <td class="sample-derived">—</td>
+          <td class="sample-derived">true</td>
+          <td class="sample-derived">true</td>
+          <td class="sample-derived">true</td>
           <td class="sample-derived">false</td>
           <td class="sample-derived">true</td>
           <td class="sample-derived">—</td>
           <td class="sample-derived">false</td>
           <td class="sample-derived">—</td>
           <td class="sample-derived">—</td>
-          <td class="sample-derived">Person</td>
+          <td class="sample-derived">Person, Student</td>
           <td class="sample-derived">0</td>
           <td class="sample-derived">0</td>
           <td class="sample-derived">0</td>
@@ -7171,6 +7230,7 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
           <td class="sample-derived">0</td>
           <td class="sample-derived">1</td>
           <td class="sample-derived">3</td>
+          <td class="sample-derived">—</td>
           <td class="sample-derived">—</td>
           <td class="sample-derived">0</td>
           <td class="sample-derived">—</td>
@@ -7194,7 +7254,7 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
       <span class="pill pill-type">Calculated</span>
       <span class="pill pill-depth">2 hops from ground truth</span>
       <span class="pill pill-muted">string</span>
-      <span class="pill pill-dr">DR-91</span>
+      <span class="pill pill-dr">DR-92</span>
     </div>
     <p class="field-note elem elem-desc">The parenthood in words, from the parent's end.</p>
     <div class="narr-views">
@@ -7649,7 +7709,7 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
       <span class="pill pill-type">Lookup</span>
       <span class="pill pill-depth">1 hop from ground truth</span>
       <span class="pill pill-muted">string</span>
-      <span class="pill pill-dr">DR-92</span>
+      <span class="pill pill-dr">DR-93</span>
     </div>
     <p class="field-note elem elem-desc">The parent's name.</p>
     <div class="narr-views">
@@ -7707,7 +7767,7 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
       <span class="pill pill-type">Lookup</span>
       <span class="pill pill-depth">1 hop from ground truth</span>
       <span class="pill pill-muted">string</span>
-      <span class="pill pill-dr">DR-93</span>
+      <span class="pill pill-dr">DR-94</span>
     </div>
     <p class="field-note elem elem-desc">The child's name.</p>
     <div class="narr-views">
@@ -7765,7 +7825,7 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
       <span class="pill pill-type">Lookup</span>
       <span class="pill pill-depth">1 hop from ground truth</span>
       <span class="pill pill-muted">boolean</span>
-      <span class="pill pill-dr">DR-94</span>
+      <span class="pill pill-dr">DR-95</span>
     </div>
     <p class="field-note elem elem-desc">The Inverse rule's switch.</p>
     <div class="narr-views">
@@ -7882,7 +7942,7 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
       <span class="pill pill-type">Lookup</span>
       <span class="pill pill-depth">1 hop from ground truth</span>
       <span class="pill pill-muted">boolean</span>
-      <span class="pill pill-dr">DR-95</span>
+      <span class="pill pill-dr">DR-96</span>
     </div>
     <p class="field-note elem elem-desc">The Symmetric rule's switch.</p>
     <div class="narr-views">
@@ -7942,7 +8002,7 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
       <span class="pill pill-type">Lookup</span>
       <span class="pill pill-depth">1 hop from ground truth</span>
       <span class="pill pill-muted">boolean</span>
-      <span class="pill pill-dr">DR-96</span>
+      <span class="pill pill-dr">DR-97</span>
     </div>
     <p class="field-note elem elem-desc">The Disjoint rule's switch.</p>
     <div class="narr-views">
@@ -8001,7 +8061,7 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
       <span class="pill pill-type">Calculated</span>
       <span class="pill pill-depth">2 hops from ground truth</span>
       <span class="pill pill-muted">boolean</span>
-      <span class="pill pill-dr">DR-97</span>
+      <span class="pill pill-dr">DR-98</span>
     </div>
     <p class="field-note elem elem-desc">Her isParentOf fact holds: stated, or the Inverse rule reads it from the child's statement.</p>
     <div class="narr-views">
@@ -8115,7 +8175,7 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
       <span class="pill pill-type">Calculated</span>
       <span class="pill pill-depth">2 hops from ground truth</span>
       <span class="pill pill-muted">boolean</span>
-      <span class="pill pill-dr">DR-98</span>
+      <span class="pill pill-dr">DR-99</span>
     </div>
     <p class="field-note elem elem-desc">Her isChildOf fact holds: stated, or the Inverse rule reads it from the parent's statement.</p>
     <div class="narr-views">
@@ -8177,7 +8237,7 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
       <span class="pill pill-type">Calculated</span>
       <span class="pill pill-depth">3 hops from ground truth</span>
       <span class="pill pill-muted">boolean</span>
-      <span class="pill pill-dr">DR-99</span>
+      <span class="pill pill-dr">DR-100</span>
     </div>
     <p class="field-note elem elem-desc">isParentOf is a conclusion here: it holds and nobody stated it.</p>
     <div class="narr-views">
@@ -8233,7 +8293,7 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
       <span class="pill pill-type">Calculated</span>
       <span class="pill pill-depth">3 hops from ground truth</span>
       <span class="pill pill-muted">boolean</span>
-      <span class="pill pill-dr">DR-100</span>
+      <span class="pill pill-dr">DR-101</span>
     </div>
     <p class="field-note elem elem-desc">isChildOf is a conclusion here: it holds and nobody stated it.</p>
     <div class="narr-views">
@@ -8289,7 +8349,7 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
       <span class="pill pill-type">Calculated</span>
       <span class="pill pill-depth">1 hop from ground truth</span>
       <span class="pill pill-muted">string</span>
-      <span class="pill pill-dr">DR-101</span>
+      <span class="pill pill-dr">DR-102</span>
     </div>
     <p class="field-note elem elem-desc">The pair, parent first.</p>
     <div class="narr-views">
@@ -8384,7 +8444,7 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
       <span class="pill pill-type">Calculated</span>
       <span class="pill pill-depth">1 hop from ground truth</span>
       <span class="pill pill-muted">string</span>
-      <span class="pill pill-dr">DR-102</span>
+      <span class="pill pill-dr">DR-103</span>
     </div>
     <p class="field-note elem elem-desc">The pair, child first.</p>
     <div class="narr-views">
@@ -8444,7 +8504,7 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
       <span class="pill pill-type">Aggregation</span>
       <span class="pill pill-depth">2 hops from ground truth</span>
       <span class="pill pill-muted">integer</span>
-      <span class="pill pill-dr">DR-103</span>
+      <span class="pill pill-dr">DR-104</span>
     </div>
     <p class="field-note elem elem-desc">Marriages stated from this parent to this child.</p>
     <div class="narr-views">
@@ -8501,7 +8561,7 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
       <span class="pill pill-type">Aggregation</span>
       <span class="pill pill-depth">2 hops from ground truth</span>
       <span class="pill pill-muted">integer</span>
-      <span class="pill pill-dr">DR-104</span>
+      <span class="pill pill-dr">DR-105</span>
     </div>
     <p class="field-note elem elem-desc">Marriages stated from this child to this parent, which the Symmetric rule mirrors.</p>
     <div class="narr-views">
@@ -8558,7 +8618,7 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
       <span class="pill pill-type">Calculated</span>
       <span class="pill pill-depth">3 hops from ground truth</span>
       <span class="pill pill-muted">boolean</span>
-      <span class="pill pill-dr">DR-105</span>
+      <span class="pill pill-dr">DR-106</span>
     </div>
     <p class="field-note elem elem-desc">The parent is also the child's spouse: stated, or mirrored by the Symmetric rule.</p>
     <div class="narr-views">
@@ -8621,7 +8681,7 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
       <span class="pill pill-type">Calculated</span>
       <span class="pill pill-depth">4 hops from ground truth</span>
       <span class="pill pill-muted">boolean</span>
-      <span class="pill pill-dr">DR-106</span>
+      <span class="pill pill-dr">DR-107</span>
     </div>
     <p class="field-note elem elem-desc">The Disjoint rule objects: the parent is also the spouse of the same person.</p>
     <div class="narr-views">
@@ -8687,7 +8747,7 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
       <span class="pill pill-type">Calculated</span>
       <span class="pill pill-depth">3 hops from ground truth</span>
       <span class="pill pill-muted">boolean</span>
-      <span class="pill pill-dr">DR-107</span>
+      <span class="pill pill-dr">DR-108</span>
     </div>
     <p class="field-note elem elem-desc">A contradiction: nobody is their own parent (isParentOf is irreflexive).</p>
     <div class="narr-views">
@@ -8749,7 +8809,7 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
       <span class="pill pill-type">Aggregation</span>
       <span class="pill pill-depth">3 hops from ground truth</span>
       <span class="pill pill-muted">integer</span>
-      <span class="pill pill-dr">DR-108</span>
+      <span class="pill pill-dr">DR-109</span>
     </div>
     <p class="field-note elem elem-desc">How many parenthoods run the other way between the same two people and hold as parent of.</p>
     <div class="narr-views">
@@ -8812,7 +8872,7 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
       <span class="pill pill-type">Calculated</span>
       <span class="pill pill-depth">4 hops from ground truth</span>
       <span class="pill pill-muted">boolean</span>
-      <span class="pill pill-dr">DR-109</span>
+      <span class="pill pill-dr">DR-110</span>
     </div>
     <p class="field-note elem elem-desc">A contradiction: two people cannot each be the other's parent (isParentOf is asymmetric).</p>
     <div class="narr-views">
@@ -8986,7 +9046,7 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
       <span class="pill pill-type">Calculated</span>
       <span class="pill pill-depth">2 hops from ground truth</span>
       <span class="pill pill-muted">string</span>
-      <span class="pill pill-dr">DR-110</span>
+      <span class="pill pill-dr">DR-111</span>
     </div>
     <p class="field-note elem elem-desc">The stated fact in words.</p>
     <div class="narr-views">
@@ -9139,7 +9199,7 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
       <span class="pill pill-type">Lookup</span>
       <span class="pill pill-depth">1 hop from ground truth</span>
       <span class="pill pill-muted">string</span>
-      <span class="pill pill-dr">DR-111</span>
+      <span class="pill pill-dr">DR-112</span>
     </div>
     <p class="field-note elem elem-desc">The first one's name.</p>
     <div class="narr-views">
@@ -9195,7 +9255,7 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
       <span class="pill pill-type">Lookup</span>
       <span class="pill pill-depth">1 hop from ground truth</span>
       <span class="pill pill-muted">string</span>
-      <span class="pill pill-dr">DR-112</span>
+      <span class="pill pill-dr">DR-113</span>
     </div>
     <p class="field-note elem elem-desc">The other one's name.</p>
     <div class="narr-views">
@@ -9251,7 +9311,7 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
       <span class="pill pill-type">Lookup</span>
       <span class="pill pill-depth">1 hop from ground truth</span>
       <span class="pill pill-muted">boolean</span>
-      <span class="pill pill-dr">DR-113</span>
+      <span class="pill pill-dr">DR-114</span>
     </div>
     <p class="field-note elem elem-desc">The Symmetric rule's switch.</p>
     <div class="narr-views">
@@ -9312,7 +9372,7 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
       <span class="pill pill-type">Calculated</span>
       <span class="pill pill-depth">1 hop from ground truth</span>
       <span class="pill pill-muted">string</span>
-      <span class="pill pill-dr">DR-114</span>
+      <span class="pill pill-dr">DR-115</span>
     </div>
     <p class="field-note elem elem-desc">The pair as stated.</p>
     <div class="narr-views">
@@ -9376,7 +9436,7 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
       <span class="pill pill-type">Calculated</span>
       <span class="pill pill-depth">1 hop from ground truth</span>
       <span class="pill pill-muted">string</span>
-      <span class="pill pill-dr">DR-115</span>
+      <span class="pill pill-dr">DR-116</span>
     </div>
     <p class="field-note elem elem-desc">The same pair from the other end.</p>
     <div class="narr-views">
@@ -9434,7 +9494,7 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
       <span class="pill pill-type">Aggregation</span>
       <span class="pill pill-depth">2 hops from ground truth</span>
       <span class="pill pill-muted">integer</span>
-      <span class="pill pill-dr">DR-116</span>
+      <span class="pill pill-dr">DR-117</span>
     </div>
     <p class="field-note elem elem-desc">Rows stating the same link from the other end.</p>
     <div class="narr-views">
@@ -9491,7 +9551,7 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
       <span class="pill pill-type">Calculated</span>
       <span class="pill pill-depth">3 hops from ground truth</span>
       <span class="pill pill-muted">boolean</span>
-      <span class="pill pill-dr">DR-117</span>
+      <span class="pill pill-dr">DR-118</span>
     </div>
     <p class="field-note elem elem-desc">The other one stated it too.</p>
     <div class="narr-views">
@@ -9543,7 +9603,7 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
       <span class="pill pill-type">Calculated</span>
       <span class="pill pill-depth">4 hops from ground truth</span>
       <span class="pill pill-muted">boolean</span>
-      <span class="pill pill-dr">DR-118</span>
+      <span class="pill pill-dr">DR-119</span>
     </div>
     <p class="field-note elem elem-desc">The mirrored fact is a conclusion: the Symmetric rule is on and the other end did not state it.</p>
     <div class="narr-views">
@@ -9601,7 +9661,7 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
       <span class="pill pill-type">Calculated</span>
       <span class="pill pill-depth">1 hop from ground truth</span>
       <span class="pill pill-muted">boolean</span>
-      <span class="pill pill-dr">DR-119</span>
+      <span class="pill pill-dr">DR-120</span>
     </div>
     <p class="field-note elem elem-desc">A contradiction: nobody is linked to themselves this way (the property is irreflexive).</p>
     <div class="narr-views">
@@ -9694,7 +9754,7 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
       <span class="pill pill-type">Calculated</span>
       <span class="pill pill-depth">2 hops from ground truth</span>
       <span class="pill pill-muted">string</span>
-      <span class="pill pill-dr">DR-120</span>
+      <span class="pill pill-dr">DR-121</span>
     </div>
     <p class="field-note elem elem-desc">The stated fact in words.</p>
     <div class="narr-views">
@@ -9837,7 +9897,7 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
       <span class="pill pill-type">Lookup</span>
       <span class="pill pill-depth">1 hop from ground truth</span>
       <span class="pill pill-muted">string</span>
-      <span class="pill pill-dr">DR-121</span>
+      <span class="pill pill-dr">DR-122</span>
     </div>
     <p class="field-note elem elem-desc">The first one's name.</p>
     <div class="narr-views">
@@ -9893,7 +9953,7 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
       <span class="pill pill-type">Lookup</span>
       <span class="pill pill-depth">1 hop from ground truth</span>
       <span class="pill pill-muted">string</span>
-      <span class="pill pill-dr">DR-122</span>
+      <span class="pill pill-dr">DR-123</span>
     </div>
     <p class="field-note elem elem-desc">The other one's name.</p>
     <div class="narr-views">
@@ -9949,7 +10009,7 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
       <span class="pill pill-type">Lookup</span>
       <span class="pill pill-depth">1 hop from ground truth</span>
       <span class="pill pill-muted">boolean</span>
-      <span class="pill pill-dr">DR-123</span>
+      <span class="pill pill-dr">DR-124</span>
     </div>
     <p class="field-note elem elem-desc">The Symmetric rule's switch.</p>
     <div class="narr-views">
@@ -10010,7 +10070,7 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
       <span class="pill pill-type">Calculated</span>
       <span class="pill pill-depth">1 hop from ground truth</span>
       <span class="pill pill-muted">string</span>
-      <span class="pill pill-dr">DR-124</span>
+      <span class="pill pill-dr">DR-125</span>
     </div>
     <p class="field-note elem elem-desc">The pair as stated.</p>
     <div class="narr-views">
@@ -10068,7 +10128,7 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
       <span class="pill pill-type">Calculated</span>
       <span class="pill pill-depth">1 hop from ground truth</span>
       <span class="pill pill-muted">string</span>
-      <span class="pill pill-dr">DR-125</span>
+      <span class="pill pill-dr">DR-126</span>
     </div>
     <p class="field-note elem elem-desc">The same pair from the other end.</p>
     <div class="narr-views">
@@ -10126,7 +10186,7 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
       <span class="pill pill-type">Aggregation</span>
       <span class="pill pill-depth">2 hops from ground truth</span>
       <span class="pill pill-muted">integer</span>
-      <span class="pill pill-dr">DR-126</span>
+      <span class="pill pill-dr">DR-127</span>
     </div>
     <p class="field-note elem elem-desc">Rows stating the same link from the other end.</p>
     <div class="narr-views">
@@ -10183,7 +10243,7 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
       <span class="pill pill-type">Calculated</span>
       <span class="pill pill-depth">3 hops from ground truth</span>
       <span class="pill pill-muted">boolean</span>
-      <span class="pill pill-dr">DR-127</span>
+      <span class="pill pill-dr">DR-128</span>
     </div>
     <p class="field-note elem elem-desc">The other one stated it too.</p>
     <div class="narr-views">
@@ -10235,7 +10295,7 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
       <span class="pill pill-type">Calculated</span>
       <span class="pill pill-depth">4 hops from ground truth</span>
       <span class="pill pill-muted">boolean</span>
-      <span class="pill pill-dr">DR-128</span>
+      <span class="pill pill-dr">DR-129</span>
     </div>
     <p class="field-note elem elem-desc">The mirrored fact is a conclusion: the Symmetric rule is on and the other end did not state it.</p>
     <div class="narr-views">
@@ -10293,7 +10353,7 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
       <span class="pill pill-type">Calculated</span>
       <span class="pill pill-depth">1 hop from ground truth</span>
       <span class="pill pill-muted">boolean</span>
-      <span class="pill pill-dr">DR-129</span>
+      <span class="pill pill-dr">DR-130</span>
     </div>
     <p class="field-note elem elem-desc">A contradiction: nobody is linked to themselves this way (the property is irreflexive).</p>
     <div class="narr-views">
@@ -10386,7 +10446,7 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
       <span class="pill pill-type">Calculated</span>
       <span class="pill pill-depth">2 hops from ground truth</span>
       <span class="pill pill-muted">string</span>
-      <span class="pill pill-dr">DR-130</span>
+      <span class="pill pill-dr">DR-131</span>
     </div>
     <p class="field-note elem elem-desc">The stated fact in words.</p>
     <div class="narr-views">
@@ -10497,13 +10557,14 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
       <p class="gt-body">A pointer to <a href="#en-t-individuals">Individual</a>. It is not derived from anything else — it is the link the rest of the DAG hangs off.</p>
     </div>
     <details class="prov prov-consumers elem elem-consumers" open>
-      <summary>Consumers <span class="count">3 direct</span> <span class="count count-muted">+17 transitive</span> <span class="prov-hint">rules that read this one</span></summary>
+      <summary>Consumers <span class="count">3 direct</span> <span class="count count-muted">+18 transitive</span> <span class="prov-hint">rules that read this one</span></summary>
       <div class="prov-pills">
         <a class="ref-pill tone-agg" href="#en-f-individuals-studentcount">Σ Student Count <span class="ref-pill-tbl">Individual</span></a>
         <a class="ref-pill tone-lookup" href="#en-f-enrollments-schoollabel">↗ School Label <span class="ref-pill-tbl">Enrollment</span></a>
         <a class="ref-pill tone-lookup" href="#en-f-enrollments-schoolisbig">↗ School is Big <span class="ref-pill-tbl">Enrollment</span></a>
         <a class="ref-pill tone-rel faded" href="#en-f-individuals-isschoolbyrange">Is School by Range <span class="ref-pill-tbl">Individual</span></a>
         <a class="ref-pill tone-rel faded" href="#en-f-individuals-isbigschool">Is Big School <span class="ref-pill-tbl">Individual</span></a>
+        <a class="ref-pill tone-rel faded" href="#en-f-individuals-isemptybuilding">Is Empty Building <span class="ref-pill-tbl">Individual</span></a>
         <a class="ref-pill tone-rel faded" href="#en-f-enrollments-name">Name <span class="ref-pill-tbl">Enrollment</span></a>
         <a class="ref-pill tone-rel faded" href="#en-f-individuals-bigschoolenrollmentcount">Big School Enrollment Count <span class="ref-pill-tbl">Individual</span></a>
         <a class="ref-pill tone-rel faded" href="#en-f-individuals-isschool">Is School <span class="ref-pill-tbl">Individual</span></a>
@@ -10529,7 +10590,7 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
       <span class="pill pill-type">Lookup</span>
       <span class="pill pill-depth">1 hop from ground truth</span>
       <span class="pill pill-muted">string</span>
-      <span class="pill pill-dr">DR-131</span>
+      <span class="pill pill-dr">DR-132</span>
     </div>
     <p class="field-note elem elem-desc">The student's name.</p>
     <div class="narr-views">
@@ -10585,7 +10646,7 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
       <span class="pill pill-type">Lookup</span>
       <span class="pill pill-depth">1 hop from ground truth</span>
       <span class="pill pill-muted">string</span>
-      <span class="pill pill-dr">DR-132</span>
+      <span class="pill pill-dr">DR-133</span>
     </div>
     <p class="field-note elem elem-desc">The place's name.</p>
     <div class="narr-views">
@@ -10641,7 +10702,7 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
       <span class="pill pill-type">Lookup</span>
       <span class="pill pill-depth">5 hops from ground truth</span>
       <span class="pill pill-muted">boolean</span>
-      <span class="pill pill-dr">DR-133</span>
+      <span class="pill pill-dr">DR-134</span>
     </div>
     <p class="field-note elem elem-desc">Whether the school attended is a big school.</p>
     <div class="narr-views">
@@ -10663,7 +10724,7 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
       <div class="prov-grid">
         <a class="input tone-calc" href="#en-f-individuals-isbigschool">
           <span class="input-head"><span class="input-glyph">ƒ</span><span class="input-name">Is Big School</span><span class="input-table">Individual</span></span>
-          <span class="input-en">If is school and student count is greater than big school more than then true().</span>
+          <span class="input-en">If is school and student count is at least big school at least then true().</span>
         </a>
         <a class="input tone-rel" href="#en-f-enrollments-school">
           <span class="input-head"><span class="input-glyph">⇢</span><span class="input-name">School</span><span class="input-table">Enrollment</span></span>
@@ -10691,7 +10752,7 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
         <span class="ref-pill tone-raw">● Reasoning ID <span class="ref-pill-tbl">Reasoning</span></span>
         <a class="ref-pill tone-rel" href="#en-f-enrollments-school">⇢ School <span class="ref-pill-tbl">Enrollment</span></a>
         <span class="ref-pill tone-raw">● Individual ID <span class="ref-pill-tbl">Individual</span></span>
-        <a class="ref-pill tone-raw" href="#en-f-reasoning-bigschoolmorethan">● Big School More Than <span class="ref-pill-tbl">Reasoning</span></a>
+        <a class="ref-pill tone-raw" href="#en-f-reasoning-bigschoolatleast">● Big School At Least <span class="ref-pill-tbl">Reasoning</span></a>
       </div>
     </details>
     </article>
@@ -10730,7 +10791,7 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
       <span class="pill pill-type">Calculated</span>
       <span class="pill pill-depth">3 hops from ground truth</span>
       <span class="pill pill-muted">string</span>
-      <span class="pill pill-dr">DR-134</span>
+      <span class="pill pill-dr">DR-135</span>
     </div>
     <p class="field-note elem elem-desc">The grandparenthood in words, or why this pair is none.</p>
     <div class="narr-views">
@@ -10906,7 +10967,7 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
       <span class="pill pill-type">Lookup</span>
       <span class="pill pill-depth">1 hop from ground truth</span>
       <span class="pill pill-muted">string</span>
-      <span class="pill pill-dr">DR-135</span>
+      <span class="pill pill-dr">DR-136</span>
     </div>
     <p class="field-note elem elem-desc">The upper parenthood's parent.</p>
     <div class="narr-views">
@@ -10973,7 +11034,7 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
       <span class="pill pill-type">Lookup</span>
       <span class="pill pill-depth">1 hop from ground truth</span>
       <span class="pill pill-muted">string</span>
-      <span class="pill pill-dr">DR-136</span>
+      <span class="pill pill-dr">DR-137</span>
     </div>
     <p class="field-note elem elem-desc">The upper parenthood's child.</p>
     <div class="narr-views">
@@ -11040,7 +11101,7 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
       <span class="pill pill-type">Lookup</span>
       <span class="pill pill-depth">1 hop from ground truth</span>
       <span class="pill pill-muted">string</span>
-      <span class="pill pill-dr">DR-137</span>
+      <span class="pill pill-dr">DR-138</span>
     </div>
     <p class="field-note elem elem-desc">The lower parenthood's parent.</p>
     <div class="narr-views">
@@ -11107,7 +11168,7 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
       <span class="pill pill-type">Lookup</span>
       <span class="pill pill-depth">1 hop from ground truth</span>
       <span class="pill pill-muted">string</span>
-      <span class="pill pill-dr">DR-138</span>
+      <span class="pill pill-dr">DR-139</span>
     </div>
     <p class="field-note elem elem-desc">The lower parenthood's child.</p>
     <div class="narr-views">
@@ -11174,7 +11235,7 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
       <span class="pill pill-type">Lookup</span>
       <span class="pill pill-depth">2 hops from ground truth</span>
       <span class="pill pill-muted">string</span>
-      <span class="pill pill-dr">DR-139</span>
+      <span class="pill pill-dr">DR-140</span>
     </div>
     <p class="field-note elem elem-desc">The grandparent's name.</p>
     <div class="narr-views">
@@ -11232,7 +11293,7 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
       <span class="pill pill-type">Lookup</span>
       <span class="pill pill-depth">2 hops from ground truth</span>
       <span class="pill pill-muted">string</span>
-      <span class="pill pill-dr">DR-140</span>
+      <span class="pill pill-dr">DR-141</span>
     </div>
     <p class="field-note elem elem-desc">The grandchild's name.</p>
     <div class="narr-views">
@@ -11290,7 +11351,7 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
       <span class="pill pill-type">Lookup</span>
       <span class="pill pill-depth">3 hops from ground truth</span>
       <span class="pill pill-muted">boolean</span>
-      <span class="pill pill-dr">DR-141</span>
+      <span class="pill pill-dr">DR-142</span>
     </div>
     <p class="field-note elem elem-desc">The upper isParentOf fact holds.</p>
     <div class="narr-views">
@@ -11358,7 +11419,7 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
       <span class="pill pill-type">Lookup</span>
       <span class="pill pill-depth">3 hops from ground truth</span>
       <span class="pill pill-muted">boolean</span>
-      <span class="pill pill-dr">DR-142</span>
+      <span class="pill pill-dr">DR-143</span>
     </div>
     <p class="field-note elem elem-desc">The lower isParentOf fact holds.</p>
     <div class="narr-views">
@@ -11426,7 +11487,7 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
       <span class="pill pill-type">Calculated</span>
       <span class="pill pill-depth">2 hops from ground truth</span>
       <span class="pill pill-muted">boolean</span>
-      <span class="pill pill-dr">DR-143</span>
+      <span class="pill pill-dr">DR-144</span>
     </div>
     <p class="field-note elem elem-desc">The two parenthoods meet in one person, and lead from one person to another.</p>
     <div class="narr-views">
@@ -11498,7 +11559,7 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
       <span class="pill pill-type">Lookup</span>
       <span class="pill pill-depth">1 hop from ground truth</span>
       <span class="pill pill-muted">boolean</span>
-      <span class="pill pill-dr">DR-144</span>
+      <span class="pill pill-dr">DR-145</span>
     </div>
     <p class="field-note elem elem-desc">The Property chain rule's switch.</p>
     <div class="narr-views">
@@ -11562,7 +11623,7 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
       <span class="pill pill-type">Calculated</span>
       <span class="pill pill-depth">4 hops from ground truth</span>
       <span class="pill pill-muted">boolean</span>
-      <span class="pill pill-dr">DR-145</span>
+      <span class="pill pill-dr">DR-146</span>
     </div>
     <p class="field-note elem elem-desc">This path makes a grandparent: the rule is on, both parenthoods hold and they meet.</p>
     <div class="narr-views">
@@ -11638,7 +11699,7 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
       <span class="pill pill-type">Calculated</span>
       <span class="pill pill-depth">5 hops from ground truth</span>
       <span class="pill pill-muted">integer</span>
-      <span class="pill pill-dr">DR-146</span>
+      <span class="pill pill-dr">DR-147</span>
     </div>
     <p class="field-note elem elem-desc">1 when the path holds.</p>
     <div class="narr-views">
@@ -11701,7 +11762,7 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
       <span class="pill pill-type">Calculated</span>
       <span class="pill pill-depth">3 hops from ground truth</span>
       <span class="pill pill-muted">string</span>
-      <span class="pill pill-dr">DR-147</span>
+      <span class="pill pill-dr">DR-148</span>
     </div>
     <p class="field-note elem elem-desc">Her isGrandparentOf fact this path would conclude.</p>
     <div class="narr-views">
@@ -11765,7 +11826,7 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
       <span class="pill pill-type">Aggregation</span>
       <span class="pill pill-depth">6 hops from ground truth</span>
       <span class="pill pill-muted">integer</span>
-      <span class="pill pill-dr">DR-148</span>
+      <span class="pill pill-dr">DR-149</span>
     </div>
     <p class="field-note elem elem-desc">The lowest-numbered path that holds between the same two people.</p>
     <div class="narr-views">
@@ -11836,7 +11897,7 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
       <span class="pill pill-type">Calculated</span>
       <span class="pill pill-depth">7 hops from ground truth</span>
       <span class="pill pill-muted">boolean</span>
-      <span class="pill pill-dr">DR-149</span>
+      <span class="pill pill-dr">DR-150</span>
     </div>
     <p class="field-note elem elem-desc">The grandparenthood as one conclusion: this path holds and is the first that does.</p>
     <div class="narr-views">
@@ -11998,7 +12059,7 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
       <span class="pill pill-type">Calculated</span>
       <span class="pill pill-depth">2 hops from ground truth</span>
       <span class="pill pill-muted">string</span>
-      <span class="pill pill-dr">DR-150</span>
+      <span class="pill pill-dr">DR-151</span>
     </div>
     <p class="field-note elem elem-desc">The ancestry in words.</p>
     <div class="narr-views">
@@ -12276,7 +12337,7 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
       <span class="pill pill-type">Lookup</span>
       <span class="pill pill-depth">1 hop from ground truth</span>
       <span class="pill pill-muted">string</span>
-      <span class="pill pill-dr">DR-151</span>
+      <span class="pill pill-dr">DR-152</span>
     </div>
     <p class="field-note elem elem-desc">The ancestor's name.</p>
     <div class="narr-views">
@@ -12334,7 +12395,7 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
       <span class="pill pill-type">Lookup</span>
       <span class="pill pill-depth">1 hop from ground truth</span>
       <span class="pill pill-muted">string</span>
-      <span class="pill pill-dr">DR-152</span>
+      <span class="pill pill-dr">DR-153</span>
     </div>
     <p class="field-note elem elem-desc">The descendant's name.</p>
     <div class="narr-views">
@@ -12393,7 +12454,7 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
       <span class="pill pill-type">Lookup</span>
       <span class="pill pill-depth">1 hop from ground truth</span>
       <span class="pill pill-muted">boolean</span>
-      <span class="pill pill-dr">DR-153</span>
+      <span class="pill pill-dr">DR-154</span>
     </div>
     <p class="field-note elem elem-desc">The Subproperty rule's switch.</p>
     <div class="narr-views">
@@ -12483,7 +12544,7 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
       <span class="pill pill-type">Calculated</span>
       <span class="pill pill-depth">1 hop from ground truth</span>
       <span class="pill pill-muted">string</span>
-      <span class="pill pill-dr">DR-154</span>
+      <span class="pill pill-dr">DR-155</span>
     </div>
     <p class="field-note elem elem-desc">The pair as a parenthood names it: ancestor|descendant.</p>
     <div class="narr-views">
@@ -12569,7 +12630,7 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
       <span class="pill pill-type">Aggregation</span>
       <span class="pill pill-depth">3 hops from ground truth</span>
       <span class="pill pill-muted">integer</span>
-      <span class="pill pill-dr">DR-155</span>
+      <span class="pill pill-dr">DR-156</span>
     </div>
     <p class="field-note elem elem-desc">Parenthoods between the two that hold as parent-of: stated from the parent's end, or from the child's with the Inverse rule on.</p>
     <div class="narr-views">
@@ -12665,7 +12726,7 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
       <span class="pill pill-type">Calculated</span>
       <span class="pill pill-depth">4 hops from ground truth</span>
       <span class="pill pill-muted">boolean</span>
-      <span class="pill pill-dr">DR-156</span>
+      <span class="pill pill-dr">DR-157</span>
     </div>
     <p class="field-note elem elem-desc">The Subproperty rule: a parent is also an ancestor. True when the rule is on and the first is known to be the second's parent.</p>
     <div class="narr-views">
@@ -12758,7 +12819,7 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
       <span class="pill pill-type">Calculated</span>
       <span class="pill pill-depth">5 hops from ground truth</span>
       <span class="pill pill-muted">boolean</span>
-      <span class="pill pill-dr">DR-157</span>
+      <span class="pill pill-dr">DR-158</span>
     </div>
     <p class="field-note elem elem-desc">TRUE when the ancestry is stated or follows from a parenthood: what the Transitive rule starts from. TRUE or not known, never FALSE.</p>
     <div class="narr-views">
@@ -12851,7 +12912,7 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
       <span class="pill pill-type">Aggregation</span>
       <span class="pill pill-depth">8 hops from ground truth</span>
       <span class="pill pill-muted">integer</span>
-      <span class="pill pill-dr">DR-158</span>
+      <span class="pill pill-dr">DR-159</span>
     </div>
     <p class="field-note elem elem-desc">Paths that conclude this ancestry in the first round.</p>
     <div class="narr-views">
@@ -12950,7 +13011,7 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
       <span class="pill pill-type">Calculated</span>
       <span class="pill pill-depth">9 hops from ground truth</span>
       <span class="pill pill-muted">boolean</span>
-      <span class="pill pill-dr">DR-159</span>
+      <span class="pill pill-dr">DR-160</span>
     </div>
     <p class="field-note elem elem-desc">TRUE when the ancestry holds by the end of the first round: every line of up to 2 links. TRUE or not known, never FALSE.</p>
     <div class="narr-views">
@@ -13044,7 +13105,7 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
       <span class="pill pill-type">Aggregation</span>
       <span class="pill pill-depth">12 hops from ground truth</span>
       <span class="pill pill-muted">integer</span>
-      <span class="pill pill-dr">DR-160</span>
+      <span class="pill pill-dr">DR-161</span>
     </div>
     <p class="field-note elem elem-desc">Paths that conclude this ancestry in the second round.</p>
     <div class="narr-views">
@@ -13138,7 +13199,7 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
       <span class="pill pill-type">Calculated</span>
       <span class="pill pill-depth">13 hops from ground truth</span>
       <span class="pill pill-muted">boolean</span>
-      <span class="pill pill-dr">DR-161</span>
+      <span class="pill pill-dr">DR-162</span>
     </div>
     <p class="field-note elem elem-desc">TRUE when the ancestry holds by the end of the second round: every line of up to 4 links. TRUE or not known, never FALSE.</p>
     <div class="narr-views">
@@ -13227,7 +13288,7 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
       <span class="pill pill-type">Aggregation</span>
       <span class="pill pill-depth">16 hops from ground truth</span>
       <span class="pill pill-muted">integer</span>
-      <span class="pill pill-dr">DR-162</span>
+      <span class="pill pill-dr">DR-163</span>
     </div>
     <p class="field-note elem elem-desc">Paths that conclude this ancestry in the third round.</p>
     <div class="narr-views">
@@ -13316,7 +13377,7 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
       <span class="pill pill-type">Calculated</span>
       <span class="pill pill-depth">17 hops from ground truth</span>
       <span class="pill pill-muted">boolean</span>
-      <span class="pill pill-dr">DR-163</span>
+      <span class="pill pill-dr">DR-164</span>
     </div>
     <p class="field-note elem elem-desc">TRUE when the ancestry holds by the end of the third round: every line of up to 8 links. TRUE or not known, never FALSE.</p>
     <div class="narr-views">
@@ -13400,7 +13461,7 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
       <span class="pill pill-type">Calculated</span>
       <span class="pill pill-depth">18 hops from ground truth</span>
       <span class="pill pill-muted">boolean</span>
-      <span class="pill pill-dr">DR-164</span>
+      <span class="pill pill-dr">DR-165</span>
     </div>
     <p class="field-note elem elem-desc">Her fact isAncestorOf: TRUE when stated, or concluded by the Subproperty or the Transitive rule. TRUE or not known, never FALSE.</p>
     <div class="narr-views">
@@ -13479,7 +13540,7 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
       <span class="pill pill-type">Calculated</span>
       <span class="pill pill-depth">19 hops from ground truth</span>
       <span class="pill pill-muted">boolean</span>
-      <span class="pill pill-dr">DR-165</span>
+      <span class="pill pill-dr">DR-166</span>
     </div>
     <p class="field-note elem elem-desc">TRUE when the ancestry holds and nobody stated it.</p>
     <div class="narr-views">
@@ -13551,7 +13612,7 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
       <span class="pill pill-type">Calculated</span>
       <span class="pill pill-depth">20 hops from ground truth</span>
       <span class="pill pill-muted">boolean</span>
-      <span class="pill pill-dr">DR-166</span>
+      <span class="pill pill-dr">DR-167</span>
     </div>
     <p class="field-note elem elem-desc">A conclusion of the Subproperty rule: the ancestor is the descendant's parent.</p>
     <div class="narr-views">
@@ -13620,7 +13681,7 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
       <span class="pill pill-type">Calculated</span>
       <span class="pill pill-depth">20 hops from ground truth</span>
       <span class="pill pill-muted">boolean</span>
-      <span class="pill pill-dr">DR-167</span>
+      <span class="pill pill-dr">DR-168</span>
     </div>
     <p class="field-note elem elem-desc">A conclusion of the Transitive rule: an ancestor of an ancestor.</p>
     <div class="narr-views">
@@ -13689,7 +13750,7 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
       <span class="pill pill-type">Aggregation</span>
       <span class="pill pill-depth">21 hops from ground truth</span>
       <span class="pill pill-muted">integer</span>
-      <span class="pill pill-dr">DR-168</span>
+      <span class="pill pill-dr">DR-169</span>
     </div>
     <p class="field-note elem elem-desc">Paths whose two halves hold while this ancestry does not: what a further round would conclude.</p>
     <div class="narr-views">
@@ -13762,7 +13823,7 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
       <span class="pill pill-type">Calculated</span>
       <span class="pill pill-depth">22 hops from ground truth</span>
       <span class="pill pill-muted">boolean</span>
-      <span class="pill pill-dr">DR-169</span>
+      <span class="pill pill-dr">DR-170</span>
     </div>
     <p class="field-note elem elem-desc">True when the Transitive rule concludes this ancestry and three rounds did not reach it.</p>
     <div class="narr-views">
@@ -13938,7 +13999,7 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
       <span class="pill pill-type">Calculated</span>
       <span class="pill pill-depth">3 hops from ground truth</span>
       <span class="pill pill-muted">string</span>
-      <span class="pill pill-dr">DR-170</span>
+      <span class="pill pill-dr">DR-171</span>
     </div>
     <p class="field-note elem elem-desc">The path in words.</p>
     <div class="narr-views">
@@ -14200,7 +14261,7 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
       <span class="pill pill-type">Lookup</span>
       <span class="pill pill-depth">2 hops from ground truth</span>
       <span class="pill pill-muted">string</span>
-      <span class="pill pill-dr">DR-171</span>
+      <span class="pill pill-dr">DR-172</span>
     </div>
     <p class="field-note elem elem-desc">The ancestor's name.</p>
     <div class="narr-views">
@@ -14258,7 +14319,7 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
       <span class="pill pill-type">Lookup</span>
       <span class="pill pill-depth">2 hops from ground truth</span>
       <span class="pill pill-muted">string</span>
-      <span class="pill pill-dr">DR-172</span>
+      <span class="pill pill-dr">DR-173</span>
     </div>
     <p class="field-note elem elem-desc">The name of the one in the middle.</p>
     <div class="narr-views">
@@ -14316,7 +14377,7 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
       <span class="pill pill-type">Lookup</span>
       <span class="pill pill-depth">2 hops from ground truth</span>
       <span class="pill pill-muted">string</span>
-      <span class="pill pill-dr">DR-173</span>
+      <span class="pill pill-dr">DR-174</span>
     </div>
     <p class="field-note elem elem-desc">The descendant's name.</p>
     <div class="narr-views">
@@ -14374,7 +14435,7 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
       <span class="pill pill-type">Lookup</span>
       <span class="pill pill-depth">1 hop from ground truth</span>
       <span class="pill pill-muted">boolean</span>
-      <span class="pill pill-dr">DR-174</span>
+      <span class="pill pill-dr">DR-175</span>
     </div>
     <p class="field-note elem elem-desc">The Transitive rule's switch.</p>
     <div class="narr-views">
@@ -14460,7 +14521,7 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
       <span class="pill pill-type">Lookup</span>
       <span class="pill pill-depth">6 hops from ground truth</span>
       <span class="pill pill-muted">boolean</span>
-      <span class="pill pill-dr">DR-175</span>
+      <span class="pill pill-dr">DR-176</span>
     </div>
     <p class="field-note elem elem-desc">Whether the upper ancestry holds before the first round.</p>
     <div class="narr-views">
@@ -14557,7 +14618,7 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
       <span class="pill pill-type">Lookup</span>
       <span class="pill pill-depth">6 hops from ground truth</span>
       <span class="pill pill-muted">boolean</span>
-      <span class="pill pill-dr">DR-176</span>
+      <span class="pill pill-dr">DR-177</span>
     </div>
     <p class="field-note elem elem-desc">Whether the lower ancestry holds before the first round.</p>
     <div class="narr-views">
@@ -14654,7 +14715,7 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
       <span class="pill pill-type">Lookup</span>
       <span class="pill pill-depth">10 hops from ground truth</span>
       <span class="pill pill-muted">boolean</span>
-      <span class="pill pill-dr">DR-177</span>
+      <span class="pill pill-dr">DR-178</span>
     </div>
     <p class="field-note elem elem-desc">Whether the upper ancestry holds after the first round.</p>
     <div class="narr-views">
@@ -14750,7 +14811,7 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
       <span class="pill pill-type">Lookup</span>
       <span class="pill pill-depth">10 hops from ground truth</span>
       <span class="pill pill-muted">boolean</span>
-      <span class="pill pill-dr">DR-178</span>
+      <span class="pill pill-dr">DR-179</span>
     </div>
     <p class="field-note elem elem-desc">Whether the lower ancestry holds after the first round.</p>
     <div class="narr-views">
@@ -14846,7 +14907,7 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
       <span class="pill pill-type">Lookup</span>
       <span class="pill pill-depth">14 hops from ground truth</span>
       <span class="pill pill-muted">boolean</span>
-      <span class="pill pill-dr">DR-179</span>
+      <span class="pill pill-dr">DR-180</span>
     </div>
     <p class="field-note elem elem-desc">Whether the upper ancestry holds after the second round.</p>
     <div class="narr-views">
@@ -14937,7 +14998,7 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
       <span class="pill pill-type">Lookup</span>
       <span class="pill pill-depth">14 hops from ground truth</span>
       <span class="pill pill-muted">boolean</span>
-      <span class="pill pill-dr">DR-180</span>
+      <span class="pill pill-dr">DR-181</span>
     </div>
     <p class="field-note elem elem-desc">Whether the lower ancestry holds after the second round.</p>
     <div class="narr-views">
@@ -15028,7 +15089,7 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
       <span class="pill pill-type">Lookup</span>
       <span class="pill pill-depth">19 hops from ground truth</span>
       <span class="pill pill-muted">boolean</span>
-      <span class="pill pill-dr">DR-181</span>
+      <span class="pill pill-dr">DR-182</span>
     </div>
     <p class="field-note elem elem-desc">Whether the upper ancestry holds.</p>
     <div class="narr-views">
@@ -15103,7 +15164,7 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
       <span class="pill pill-type">Lookup</span>
       <span class="pill pill-depth">19 hops from ground truth</span>
       <span class="pill pill-muted">boolean</span>
-      <span class="pill pill-dr">DR-182</span>
+      <span class="pill pill-dr">DR-183</span>
     </div>
     <p class="field-note elem elem-desc">Whether the lower ancestry holds.</p>
     <div class="narr-views">
@@ -15178,7 +15239,7 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
       <span class="pill pill-type">Lookup</span>
       <span class="pill pill-depth">19 hops from ground truth</span>
       <span class="pill pill-muted">boolean</span>
-      <span class="pill pill-dr">DR-183</span>
+      <span class="pill pill-dr">DR-184</span>
     </div>
     <p class="field-note elem elem-desc">Whether the ancestry the two make up holds.</p>
     <div class="narr-views">
@@ -15253,7 +15314,7 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
       <span class="pill pill-type">Calculated</span>
       <span class="pill pill-depth">7 hops from ground truth</span>
       <span class="pill pill-muted">integer</span>
-      <span class="pill pill-dr">DR-184</span>
+      <span class="pill pill-dr">DR-185</span>
     </div>
     <p class="field-note elem elem-desc">1 when the Transitive rule is on and both halves hold going into the first round.</p>
     <div class="narr-views">
@@ -15352,7 +15413,7 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
       <span class="pill pill-type">Calculated</span>
       <span class="pill pill-depth">11 hops from ground truth</span>
       <span class="pill pill-muted">integer</span>
-      <span class="pill pill-dr">DR-185</span>
+      <span class="pill pill-dr">DR-186</span>
     </div>
     <p class="field-note elem elem-desc">1 when the Transitive rule is on and both halves hold going into the second round.</p>
     <div class="narr-views">
@@ -15447,7 +15508,7 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
       <span class="pill pill-type">Calculated</span>
       <span class="pill pill-depth">15 hops from ground truth</span>
       <span class="pill pill-muted">integer</span>
-      <span class="pill pill-dr">DR-186</span>
+      <span class="pill pill-dr">DR-187</span>
     </div>
     <p class="field-note elem elem-desc">1 when the Transitive rule is on and both halves hold going into the third round.</p>
     <div class="narr-views">
@@ -15537,7 +15598,7 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
       <span class="pill pill-type">Calculated</span>
       <span class="pill pill-depth">20 hops from ground truth</span>
       <span class="pill pill-muted">integer</span>
-      <span class="pill pill-dr">DR-187</span>
+      <span class="pill pill-dr">DR-188</span>
     </div>
     <p class="field-note elem elem-desc">1 when the Transitive rule is on and both halves hold, and the whole does not: three rounds were not enough to reach it.</p>
     <div class="narr-views">
@@ -15715,7 +15776,7 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
       <span class="pill pill-type">Calculated</span>
       <span class="pill pill-depth">2 hops from ground truth</span>
       <span class="pill pill-muted">string</span>
-      <span class="pill pill-dr">DR-188</span>
+      <span class="pill pill-dr">DR-189</span>
     </div>
     <p class="field-note elem elem-desc">The stated fact in words.</p>
     <div class="narr-views">
@@ -15828,7 +15889,7 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
       <span class="pill pill-type">Lookup</span>
       <span class="pill pill-depth">1 hop from ground truth</span>
       <span class="pill pill-muted">string</span>
-      <span class="pill pill-dr">DR-189</span>
+      <span class="pill pill-dr">DR-190</span>
     </div>
     <p class="field-note elem elem-desc">The individual's name.</p>
     <div class="narr-views">
@@ -15977,7 +16038,7 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
       <span class="pill pill-type">Lookup</span>
       <span class="pill pill-depth">2 hops from ground truth</span>
       <span class="pill pill-muted">integer</span>
-      <span class="pill pill-dr">DR-190</span>
+      <span class="pill pill-dr">DR-191</span>
     </div>
     <p class="field-note elem elem-desc">When the individual's latest record of this kind was stated.</p>
     <div class="narr-views">
@@ -16036,7 +16097,7 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
       <span class="pill pill-type">Calculated</span>
       <span class="pill pill-depth">3 hops from ground truth</span>
       <span class="pill pill-muted">boolean</span>
-      <span class="pill pill-dr">DR-191</span>
+      <span class="pill pill-dr">DR-192</span>
     </div>
     <p class="field-note elem elem-desc">This is the record in effect: the latest one stated, and switched on.</p>
     <div class="narr-views">
@@ -16129,7 +16190,7 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
       <span class="pill pill-type">Calculated</span>
       <span class="pill pill-depth">2 hops from ground truth</span>
       <span class="pill pill-muted">string</span>
-      <span class="pill pill-dr">DR-192</span>
+      <span class="pill pill-dr">DR-193</span>
     </div>
     <p class="field-note elem elem-desc">The stated fact in words.</p>
     <div class="narr-views">
@@ -16242,7 +16303,7 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
       <span class="pill pill-type">Lookup</span>
       <span class="pill pill-depth">1 hop from ground truth</span>
       <span class="pill pill-muted">string</span>
-      <span class="pill pill-dr">DR-193</span>
+      <span class="pill pill-dr">DR-194</span>
     </div>
     <p class="field-note elem elem-desc">The individual's name.</p>
     <div class="narr-views">
@@ -16391,7 +16452,7 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
       <span class="pill pill-type">Lookup</span>
       <span class="pill pill-depth">2 hops from ground truth</span>
       <span class="pill pill-muted">integer</span>
-      <span class="pill pill-dr">DR-194</span>
+      <span class="pill pill-dr">DR-195</span>
     </div>
     <p class="field-note elem elem-desc">When the individual's latest record of this kind was stated.</p>
     <div class="narr-views">
@@ -16450,7 +16511,7 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
       <span class="pill pill-type">Calculated</span>
       <span class="pill pill-depth">3 hops from ground truth</span>
       <span class="pill pill-muted">boolean</span>
-      <span class="pill pill-dr">DR-195</span>
+      <span class="pill pill-dr">DR-196</span>
     </div>
     <p class="field-note elem elem-desc">This is the record in effect: the latest one stated, and switched on.</p>
     <div class="narr-views">
@@ -16543,7 +16604,7 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
       <span class="pill pill-type">Calculated</span>
       <span class="pill pill-depth">1 hop from ground truth</span>
       <span class="pill pill-muted">string</span>
-      <span class="pill pill-dr">DR-196</span>
+      <span class="pill pill-dr">DR-197</span>
     </div>
     <p class="field-note elem elem-desc">The stated fact, in her ontology's own terms.</p>
     <div class="narr-views">
@@ -16698,7 +16759,7 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
       <span class="pill pill-type">Lookup</span>
       <span class="pill pill-depth">1 hop from ground truth</span>
       <span class="pill pill-muted">boolean</span>
-      <span class="pill pill-dr">DR-197</span>
+      <span class="pill pill-dr">DR-198</span>
     </div>
     <p class="field-note elem elem-desc">The Symmetric rule's switch.</p>
     <div class="narr-views">
@@ -16757,7 +16818,7 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
       <span class="pill pill-type">Lookup</span>
       <span class="pill pill-depth">1 hop from ground truth</span>
       <span class="pill pill-muted">boolean</span>
-      <span class="pill pill-dr">DR-198</span>
+      <span class="pill pill-dr">DR-199</span>
     </div>
     <p class="field-note elem elem-desc">Whether the fact's property is symmetric.</p>
     <div class="narr-views">
@@ -16816,7 +16877,7 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
       <span class="pill pill-type">Lookup</span>
       <span class="pill pill-depth">2 hops from ground truth</span>
       <span class="pill pill-muted">boolean</span>
-      <span class="pill pill-dr">DR-199</span>
+      <span class="pill pill-dr">DR-200</span>
     </div>
     <p class="field-note elem elem-desc">Whether the fact's property takes individuals as its values (a link) and not a text or a number.</p>
     <div class="narr-views">
@@ -16875,7 +16936,7 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
       <span class="pill pill-type">Calculated</span>
       <span class="pill pill-depth">1 hop from ground truth</span>
       <span class="pill pill-muted">string</span>
-      <span class="pill pill-dr">DR-200</span>
+      <span class="pill pill-dr">DR-201</span>
     </div>
     <p class="field-note elem elem-desc">The fact as one text: its property, its subject and its object.</p>
     <div class="narr-views">
@@ -16936,7 +16997,7 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
       <span class="pill pill-type">Calculated</span>
       <span class="pill pill-depth">1 hop from ground truth</span>
       <span class="pill pill-muted">string</span>
-      <span class="pill pill-dr">DR-201</span>
+      <span class="pill pill-dr">DR-202</span>
     </div>
     <p class="field-note elem elem-desc">The same fact read from the other end.</p>
     <div class="narr-views">
@@ -16997,7 +17058,7 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
       <span class="pill pill-type">Aggregation</span>
       <span class="pill pill-depth">2 hops from ground truth</span>
       <span class="pill pill-muted">integer</span>
-      <span class="pill pill-dr">DR-202</span>
+      <span class="pill pill-dr">DR-203</span>
     </div>
     <p class="field-note elem elem-desc">Facts stating the same link from the other end.</p>
     <div class="narr-views">
@@ -17053,7 +17114,7 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
       <span class="pill pill-type">Calculated</span>
       <span class="pill pill-depth">3 hops from ground truth</span>
       <span class="pill pill-muted">boolean</span>
-      <span class="pill pill-dr">DR-203</span>
+      <span class="pill pill-dr">DR-204</span>
     </div>
     <p class="field-note elem elem-desc">The other end states it too.</p>
     <div class="narr-views">
@@ -17104,7 +17165,7 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
       <span class="pill pill-type">Calculated</span>
       <span class="pill pill-depth">4 hops from ground truth</span>
       <span class="pill pill-muted">boolean</span>
-      <span class="pill pill-dr">DR-204</span>
+      <span class="pill pill-dr">DR-205</span>
     </div>
     <p class="field-note elem elem-desc">The mirrored fact is a conclusion: the property is a symmetric link, the Symmetric rule is on and the other end did not state it.</p>
     <div class="narr-views">
@@ -17178,7 +17239,7 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
       <span class="pill pill-type">Calculated</span>
       <span class="pill pill-depth">1 hop from ground truth</span>
       <span class="pill pill-muted">string</span>
-      <span class="pill pill-dr">DR-205</span>
+      <span class="pill pill-dr">DR-206</span>
     </div>
     <p class="field-note elem elem-desc">The property, as the page words it.</p>
     <div class="narr-views">
@@ -17329,7 +17390,7 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
       <span class="pill pill-type">Calculated</span>
       <span class="pill pill-depth">1 hop from ground truth</span>
       <span class="pill pill-muted">boolean</span>
-      <span class="pill pill-dr">DR-206</span>
+      <span class="pill pill-dr">DR-207</span>
     </div>
     <p class="field-note elem elem-desc">Its values are individuals of the town (an object property), not values such as a colour.</p>
     <div class="narr-views">
@@ -17379,7 +17440,7 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
       <span class="pill pill-type">Aggregation</span>
       <span class="pill pill-depth">1 hop from ground truth</span>
       <span class="pill pill-muted">integer</span>
-      <span class="pill pill-dr">DR-207</span>
+      <span class="pill pill-dr">DR-208</span>
     </div>
     <p class="field-note elem elem-desc">Stated facts that use the property.</p>
     <div class="narr-views">
@@ -17430,7 +17491,7 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
       <span class="pill pill-type">Calculated</span>
       <span class="pill pill-depth">1 hop from ground truth</span>
       <span class="pill pill-muted">string</span>
-      <span class="pill pill-dr">DR-208</span>
+      <span class="pill pill-dr">DR-209</span>
     </div>
     <p class="field-note elem elem-desc">The pattern's key.</p>
     <div class="narr-views">
@@ -17758,7 +17819,7 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
       <span class="pill pill-type">Calculated</span>
       <span class="pill pill-depth">1 hop from ground truth</span>
       <span class="pill pill-muted">string</span>
-      <span class="pill pill-dr">DR-209</span>
+      <span class="pill pill-dr">DR-210</span>
     </div>
     <p class="field-note elem elem-desc">The text's key.</p>
     <div class="narr-views">
@@ -18223,14 +18284,14 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
     </div>
     <p class="field-note elem elem-desc">rulebook-to-ontology column SomeValuesFrom.</p>
     </article>
-  <article class="field tone-raw" id="en-f-erbfields-morethanfrom" data-entity="ERB Field" data-field="More Than From">
+  <article class="field tone-raw" id="en-f-erbfields-mincountfrom" data-entity="ERB Field" data-field="Min Count From">
     <div class="field-head">
       <span class="field-glyph" title="Ground truth">●</span>
-      <span class="field-name">More Than From</span>
+      <span class="field-name">Min Count From</span>
       <span class="pill pill-type" title="Ground truth. Written directly to the database (datatype string); not computed from anything else. Everything derived ultimately traces back to values like this one.">Ground truth</span>
       <span class="pill pill-muted">string</span>
     </div>
-    <p class="field-note elem elem-desc">rulebook-to-ontology column MoreThanFrom: more than the number in this stored field of a one-row settings table (written in OWL as at least that number + 1).</p>
+    <p class="field-note elem elem-desc">rulebook-to-ontology column MinCountFrom: at least the number in this stored field of a one-row settings table (written in OWL as at least that number).</p>
     </article>
   <article class="field tone-raw" id="en-f-erbfields-onclass" data-entity="ERB Field" data-field="On Class">
     <div class="field-head">
@@ -18276,7 +18337,7 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
         <th>On Inverse</th>
         <th>Has Value</th>
         <th>Some Values From</th>
-        <th>More Than From</th>
+        <th>Min Count From</th>
         <th>On Class</th>
         <th>Disjoint Classes</th>
         <th>Include</th>

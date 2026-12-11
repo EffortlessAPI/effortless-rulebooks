@@ -993,6 +993,15 @@ RETURNS INTEGER AS $$
   SELECT (SELECT rounds FROM graphs WHERE graph_id = p_graph_id);
 $$ LANGUAGE sql STABLE;
 
+-- get_graphs_big_school_at_least
+-- Helper function: Get BigSchoolAtLeast from Graphs by GraphId
+-- Used for join-free cross-table references in aggregations
+
+CREATE OR REPLACE FUNCTION get_graphs_big_school_at_least(p_graph_id TEXT)
+RETURNS INTEGER AS $$
+  SELECT (SELECT big_school_at_least FROM graphs WHERE graph_id = p_graph_id);
+$$ LANGUAGE sql STABLE;
+
 -- calc_statements_is_literal
 -- Field: Statements.IsLiteral
 -- Type: calculated | DataType: boolean | Returns: BOOLEAN

@@ -21,7 +21,7 @@ const env = () => {
 const key = (page, k, mods = {}) => page.run(`document.dispatchEvent(new KeyboardEvent('keydown', { key: ${JSON.stringify(k)}, bubbles: true, cancelable: true, ${Object.entries(mods).map(([m, v]) => `${m}: ${v}`).join(', ')} })) || true`);
 const inFrame = (id, expression) => `(() => { const d = document.getElementById('${id}').contentDocument; return d && d.readyState === 'complete' ? (${expression}) : null; })()`;
 
-test('Save: the Versions page asks for the name of the next version, in a row of its own, and comes back to where you were', async () => {
+test('Save: the pill says which version it makes; its arrow carries the count and lists the changes with the name in focus and saves right there; Save itself goes to the Versions page', async () => {
   const app = await startApp({ engine: 'typescript', port: PORT, env: env() });
   const page = await openPage(`${BASE}/v2/?stop=ontology`);
   try {
@@ -29,35 +29,50 @@ test('Save: the Versions page asks for the name of the next version, in a row of
     await page.until(`document.getElementById('save')?.textContent && document.querySelector('#steps.line .step')`, 'the stop');
     assert.ok(await page.run(`document.getElementById('save').disabled`), 'nothing to save yet');
     await app.api('POST', '/api/facts', { subject: 'Kyle', property: 'isFriendOf', object: 'Shelly' });
-    await page.until(`!document.getElementById('save').disabled && /^Save \\d+ changes?$/.test(document.getElementById('save').textContent)`, 'the header counts the change');
-    assert.equal(await page.run(`!!document.getElementById('version-name')`), false, 'the header holds no name box: the name is asked on the Versions page');
+    await page.until(`!document.getElementById('save').disabled && document.getElementById('save-label').textContent === 'Save v2' && !document.getElementById('save-badge').hidden && /^\\d+$/.test(document.getElementById('save-badge').textContent)`, 'the pill says Save v2 and counts the change in a badge');
+    assert.ok(await page.run(`document.getElementById('save-pop').hidden`), 'the list is closed until the arrow is pressed');
+    assert.ok(await page.run(`document.getElementById('save-caret').contains(document.getElementById('save-badge'))`), 'the badge is on the arrow');
 
-    await page.run(`document.getElementById('save').click()`);
-    await page.until(`location.pathname === '/versions.html' && !!document.getElementById('version-name')`, 'the Versions page, with the new version to name');
-    assert.match(await page.run(`location.search`), /save=1&return=%2Fv2%2F%3Fstop%3Dontology/, 'it knows where you came from');
-    assert.equal(await page.run(`document.getElementById('app-header').dataset.app`), 'v2', 'and stays in the app you came from');
-    const row = `document.querySelector('#list tr.pending')`;
-    assert.equal(await page.run(`${row}.firstElementChild.textContent`), 'v2', 'the next version is the first row');
-    assert.ok(await page.run(`document.activeElement === document.getElementById('version-name') && document.getElementById('version-name').required`), 'its name is asked for, and required');
-    assert.ok(await page.run(`document.getElementById('save-new').disabled && document.getElementById('save-new').textContent === 'Save v2'`), 'Save v2 waits for a name');
-    assert.ok(await page.run(`document.getElementById('reset').disabled && !document.getElementById('locked').hidden`), 'nothing else works: reset waits, and the page says why');
+    await page.run(`document.getElementById('save-caret').click()`);
+    await page.until(`!document.getElementById('save-pop').hidden && document.activeElement === document.getElementById('save-name')`, 'the list of changes opens with the name in focus');
+    assert.equal(await page.run(`location.pathname`), '/v2/', 'no navigation');
+    assert.ok(await page.run(`document.querySelectorAll('#change-list li').length > 0`), 'the changes are listed');
+    assert.ok(await page.run(`document.getElementById('save-now').disabled && document.getElementById('save-now').textContent === 'Save v2'`), 'Save v2 waits for a name');
+    assert.match(await page.run(`document.querySelector('#save-pop a[href^="/versions.html"]').getAttribute('href')`), /^\/versions\.html/, 'a link to the versions page');
     // Blank spaces are no name.
-    await page.run(`(() => { const n = document.getElementById('version-name'); n.value = '   '; n.dispatchEvent(new Event('input', { bubbles: true })); })()`);
-    assert.ok(await page.run(`document.getElementById('save-new').disabled`));
-    await page.run(`(() => { const n = document.getElementById('version-name'); n.value = 'Kyle and Shelly'; n.dispatchEvent(new Event('input', { bubbles: true })); })()`);
-    assert.equal(await page.run(`document.getElementById('save-new').disabled`), false);
-    await page.run(`document.getElementById('save-new').click()`);
-    await page.until(`location.pathname === '/v2/' && location.search === '?stop=ontology' && document.getElementById('version')?.textContent.includes('v2')`, 'back on the stop, on version 2');
-    assert.ok(await page.run(`document.getElementById('save').disabled`), 'nothing is unsaved');
+    await page.run(`(() => { const n = document.getElementById('save-name'); n.value = '   '; n.dispatchEvent(new Event('input', { bubbles: true })); })()`);
+    assert.ok(await page.run(`document.getElementById('save-now').disabled`));
+    await page.run(`(() => { const n = document.getElementById('save-name'); n.value = 'Kyle and Shelly'; n.dispatchEvent(new Event('input', { bubbles: true })); })()`);
+    assert.equal(await page.run(`document.getElementById('save-now').disabled`), false);
+    await page.run(`document.getElementById('save-now').click()`);
+    await page.until(`document.getElementById('save').disabled && document.getElementById('save-pop').hidden && document.getElementById('version')?.textContent.includes('v2')`, 'saved right there, on version 2');
+    assert.equal(await page.run(`location.pathname + location.search`), '/v2/?stop=ontology', 'still on the stop');
+    assert.equal(await page.run(`document.getElementById('save-label').textContent`), 'Saved');
     const versions = await app.api('GET', '/api/versions');
     assert.equal(versions.versions.find((v) => v.number === 2)?.name, 'Kyle and Shelly', 'version 2 has the name it was given');
     assert.equal(versions.pending, null);
 
+    // Discard from the pill: back to version 2, with nothing left to save.
+    await app.api('POST', '/api/facts', { subject: 'Kyle', property: 'isFriendOf', object: 'Stan' });
+    await page.until(`document.getElementById('save-label').textContent === 'Save v3'`, 'the next one is v3');
+    await page.run(`document.getElementById('save-caret').click()`);
+    await page.until(`!document.getElementById('save-pop').hidden`, 'the list');
+    await page.run(`document.getElementById('discard').click()`);
+    await page.until(`document.getElementById('save').disabled && document.getElementById('save-pop').hidden`, 'discarded');
+    // More than ten changes are a "10+" badge.
+    for (const who of ['Stan', 'Shelly', 'Butters']) for (const other of ['Kyle']) await app.api('POST', '/api/facts', { subject: who, property: 'isFriendOf', object: other }).catch(() => {});
+    const n = (await app.api('GET', '/api/admin/changes')).unsavedTotal;
+    assert.ok(n > 10, `${n} changes made`);
+    await page.until(`!document.getElementById('save-badge').hidden && document.getElementById('save-badge').textContent === '10+'`, 'the badge says 10+');
+    assert.equal(await page.run(`document.getElementById('save-badge').textContent`), n > 10 ? '10+' : String(n));
+    await app.api('POST', '/api/admin/discard', {}).catch(() => {});
     // The next change is v3; opened from the header's version (nothing unsaved) there is no row to name.
     await app.api('POST', '/api/facts', { subject: 'Kyle', property: 'isFriendOf', object: 'Stan' });
     await page.until(`!document.getElementById('save').disabled`, 'a change');
-    await page.run(`document.getElementById('version').click()`);
-    await page.until(`!!document.getElementById('version-name')`, 'the Versions page, from the version');
+    await page.run(`document.getElementById('save').click()`);
+    await page.until(`location.pathname === '/versions.html' && !!document.getElementById('version-name')`, 'the main part of Save goes to the Versions page, where the version is named');
+    assert.match(await page.run(`location.search`), /save=1&return=%2Fv2%2F%3Fstop%3Dontology/, 'it knows where you came from');
+    assert.equal(await page.run(`document.getElementById('app-header').dataset.app`), 'v2', 'and stays in the app you came from');
     assert.equal(await page.run(`document.querySelector('#list tr.pending').firstElementChild.textContent`), 'v3', 'v3 now');
     // Discard from the row: back to version 2, and the row goes.
     await page.run(`document.getElementById('discard-new').click()`);

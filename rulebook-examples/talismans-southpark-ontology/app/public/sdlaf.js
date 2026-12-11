@@ -27,7 +27,7 @@
   // ?frame=tables  the whole model as the Postgres stop shows it: one table at a time, picked from a list, with
   //                the candidate rows nothing uses left out until asked for.
   const FRAMED = new URLSearchParams(location.search).get('frame');
-  const GRAPH = FRAMED === 'graph', TABLES = FRAMED === 'tables';
+  const GRAPH = FRAMED === 'graph', TABLES = FRAMED === 'tables', CARD = FRAMED === 'card';   // card: one individual's card, alone, in a frame of another page (the street's)
   if (TABLES) tab = 'model';
   let shownTable = window.RulebookAdmin.recall('town:@table') || null;                         // ?frame=tables: the table in view
   let onlyUsed = true;                           // ?frame=tables: candidate rows nothing uses are left out
@@ -466,7 +466,7 @@
     const lit = new Set();
     for (const g of svg.querySelectorAll('.edge, .node')) {
       const mine = what === 'rule' ? (g.getAttribute('data-rules') || '').split(' ').includes(value)
-        : (what === 'fact' ? g.getAttribute('data-edge') === value && g.getAttribute('data-state') === 'concluded' : false);
+        : (what === 'fact' ? g.getAttribute('data-edge') === value : false);          // a stated fact lights its link as a concluded one does
       if (mine) lit.add(g);
     }
     const ends = new Set([...lit].flatMap((g) => [g.getAttribute('data-s'), g.getAttribute('data-o')]));
@@ -559,6 +559,8 @@
       (added.length ? `<li class="rules-added"><span>${esc(T('rules-added-title'))}</span></li>` + added.map(ruleRow).join('') : '') +
       (kind('setting').length ? `<li class="rules-added"><span>${esc(T('settings-title'))}</span></li>` + kind('setting').map(settingRow).join('') : '');
 
+    // The lists are in alphabetical order, by the sentence each says, so a fact is where you look for it.
+    const alpha = (a, b) => a.sort.localeCompare(b.sort, undefined, { sensitivity: 'base', numeric: true });
     const by = (rules) => (rules.length ? `<span class="by" title="${esc(T('concluded-by', { rule: ruleNames(rules) }))}">${esc(ruleNames(rules))}</span>` : '');
     const clashes = F.clashes.map((c) => `<li class="clash"><span>${dag(c.p.TableName, c.p.FlagField, c.key, esc(T('contradiction', { sentence: c.sentence })))}</span><span class="by">${esc(ruleNames(c.rules))}</span></li>`);
     const concluded = V.conclusions.map((id) => {
@@ -572,8 +574,15 @@
       const key = fact ? fact.key : (pattern && !isBlank(pattern.ObjectClass) ? s : null);
       // Why: the rules that concluded it, each as the rulebook describes it (hover, after a pause).
       const why = [rules.length ? T('concluded-by', { rule: ruleNames(rules) }) : '', ...rules.map((r) => fields.find((f) => f.name === r.ObjectField)?.description)].filter(Boolean).join(' ');
-      return `<li data-light="fact:${esc(id)}"${ruleAttr(rules)} title="${esc(why)}">${key === null ? sentence : dag((fact ? fact.p : pattern).TableName, (fact ? fact.p : pattern).FlagField, key, sentence)}${by(rules)}</li>`;
-    });
+      return { sort: `${nameOf(s)} ${pattern ? pattern.Wording : p} ${pattern && !isBlank(pattern.ObjectClass) ? pattern.ObjectClass : nameOf(o)}`, html: `<li data-light="fact:${esc(id)}"${ruleAttr(rules)} title="${esc(why)}">${key === null ? sentence : dag((fact ? fact.p : pattern).TableName, (fact ? fact.p : pattern).FlagField, key, sentence)}${by(rules)}</li>` };
+    }).sort(alpha).map((x) => x.html);
+    // The facts that are on, above what follows from them: each stated fact in effect, as a sentence (hover: it is stated).
+    const stated = F.facts.filter((f) => f.state === 'stated').map((f) => {
+      const sentence = triple(nameOf(f.s), f.p.Wording, !isBlank(f.p.ObjectClass) ? f.p.ObjectClass : nameOf(f.o));
+      return { sort: `${nameOf(f.s)} ${f.p.Wording} ${!isBlank(f.p.ObjectClass) ? f.p.ObjectClass : nameOf(f.o)}`, html: `<li data-light="fact:${esc(f.id)}" title="${esc(T('stated-tag'))}">${sentence}</li>` };
+    }).sort(alpha).map((x) => x.html);
+    $('stated-title').hidden = $('stated').hidden = !stated.length;
+    $('stated').innerHTML = stated.join('');
     $('inferences').innerHTML = [...clashes, ...concluded].join('') || `<li class="none">${esc(T('none-concluded'))}</li>`;
     // What the town defines (FactPatterns kind defined: a class its own formulas decide, never stated and never concluded
     // by a rule): each individual that is one now, as a sentence of its own, under What follows.
@@ -581,11 +590,11 @@
       const id = String(r[things().key]);
       // How: the field the town's rulebook decides it by, as the rulebook describes it (hover, after a pause).
       const how = table(c.TableName).fields.find((f) => f.name === c.FlagField)?.description ?? '';
-      return `<li data-light="who:${esc(id)}" title="${esc(how)}">${dag(c.TableName, c.FlagField, id, triple(esc(r.Label), c.Wording, className(c)))}</li>`;
-    }));
+      return { sort: `${r.Label} ${c.Wording} ${className(c)}`, html: `<li data-light="who:${esc(id)}" title="${esc(how)}">${dag(c.TableName, c.FlagField, id, triple(esc(r.Label), c.Wording, className(c)))}</li>` };
+    })).sort(alpha).map((x) => x.html);
     $('defined-title').hidden = $('defined').hidden = !defined.length;
     $('defined').innerHTML = defined.join('');
-    document.querySelector('.town-grid').classList.toggle('nothing-follows', !concluded.length && !clashes.length && !defined.length);
+    document.querySelector('.town-grid').classList.toggle('nothing-follows', !stated.length && !concluded.length && !clashes.length && !defined.length);
 
     // The rest of the town's counts (the ones a rule already shows are beside that rule).
     const shown = new Set([...counted.values()].filter(Boolean).map((f) => f.name));
@@ -795,7 +804,7 @@
       : `<input type="hidden" name="pattern" value="${esc(links[0].FactPatternId)}"><span class="wording">${esc(links[0].Wording)}</span>`;
     return `<section class="rel">${sectionHead(name)}<ul class="linkrows">${rows || none()}</ul>
       <form class="adder" data-add-link><select name="subject" aria-label="${esc(T('add-fact-who'))}">${whoOptions()}</select>${pick}
-      <select name="object" aria-label="${esc(T('add-fact-whom'))}">${whoOptions()}</select><button type="submit" class="small">${esc(T('add-fact-button'))}</button></form></section>`;
+      <input type="text" name="object" list="names" autocomplete="off" placeholder="${esc(T('add-fact-placeholder'))}" aria-label="${esc(T('add-fact-whom'))}"><button type="submit" class="small">${esc(T('add-fact-button'))}</button></form></section>`;
   }
   // Candidate rows (every ordered pair of another table's rows): the ones a rule concludes from, then the rest in the model's own words.
   function pairsSection(p) {
@@ -1016,7 +1025,7 @@
         return;
       } else if (e.target.dataset.addLink !== undefined) {
         const form = e.target.elements, pattern = V.patterns.find((p) => p.FactPatternId === form.pattern.value);
-        if (form.object) stateLink(pattern, form.subject.value, form.object.value, edits);
+        if (form.object) { if (form.object.value.trim()) stateLink(pattern, form.subject.value, named(form.object.value.trim(), edits), edits); }
         else if (form.value.value.trim()) stating(pattern, form.subject.value, form.value.value.trim(), edits);
       }
       if (edits.length) edit(edits);
@@ -1138,36 +1147,40 @@
       menu.className = 'link-menu card';
       document.body.appendChild(menu);
     }
-    const options = linkKinds().filter((p) => !fact || p.FactPatternId !== fact.p.FactPatternId);
+    // In the same order every time: by what each says (is ancestor of, is child of, is friend of, ...), whichever link opened the menu.
+    const options = linkKinds().filter((p) => !fact || p.FactPatternId !== fact.p.FactPatternId).sort((a, b) => a.Wording.localeCompare(b.Wording, undefined, { sensitivity: 'base' }));
     // Beside a stop it is a small menu: an x to leave it, a bin to take the link away, and for a link already
     // there, the others it could point at.
     menu.classList.toggle('compact', GRAPH);
-    const others = !GRAPH || !fact ? '' : `<label class="menu-retarget"><span>${esc(T('link-retarget', { start: `${nameOf(s)} ${fact.p.Wording}` }))}</span><select data-link-to><option value=""></option>` +
-      things().rows.filter((r) => ![s, o].includes(String(r[things().key]))).map((r) => `<option value="${esc(r[things().key])}">${esc(r.Label)}</option>`).join('') + '</select></label>';
+    const others = !GRAPH || !fact ? '' : `<label class="menu-retarget"><span>${esc(T('link-retarget', { start: `${nameOf(s)} ${fact.p.Wording}` }))}</span><input type="text" data-link-to list="link-names" autocomplete="off" placeholder="${esc(T('add-fact-placeholder'))}">` +
+      `<datalist id="link-names">${things().rows.filter((r) => ![s, o].includes(String(r[things().key]))).map((r) => `<option value="${esc(r.Label)}">`).join('')}</datalist></label>`;
     const icon = (d) => `<svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path d="${d}"/></svg>`;
     if (GRAPH) menu.innerHTML = `<p class="menu-title"><span>${esc(fact ? `${nameOf(s)} ${fact.p.Wording} ${nameOf(o)}` : T('link-menu-title', { s: nameOf(s), o: nameOf(o) }))}</span>` +
       (fact ? `<button type="button" class="icon danger" data-link-remove="1" title="${esc(T('link-remove'))}" aria-label="${esc(T('link-remove'))}">${icon('M3 4.5h10M6.5 4.5V3h3v1.5M4.5 4.5l.6 8.5h5.8l.6-8.5M6.8 7v4M9.2 7v4')}</button>` : '') +
       `<button type="button" class="icon" data-link-cancel="1" title="${esc(T('link-cancel'))}" aria-label="${esc(T('link-cancel'))}">${icon('M4 4l8 8M12 4l-8 8')}</button></p>` +
       options.map((p) => `<button type="button" data-link-as="${esc(p.FactPatternId)}">${esc(fact ? p.Wording : `${nameOf(s)} ${p.Wording} ${nameOf(o)}`)}</button>`).join('') +
-      (fact ? '' : options.flatMap((p) => F.facts.filter((f) => f.state === 'stated' && f.p === p && f.s === s && f.o !== o).map((f) =>
+      (fact ? '' : options.flatMap((p) => F.facts.filter((f) => f.state === 'stated' && f.p === p && f.s === s && f.o !== o).sort((x, y) => nameOf(x.o).localeCompare(nameOf(y.o))).map((f) =>
         `<button type="button" data-link-as="${esc(p.FactPatternId)}" data-link-instead="${esc(f.key)}">${esc(T('link-instead', { sentence: `${nameOf(s)} ${p.Wording} ${nameOf(o)}`, old: nameOf(f.o) }))}</button>`)).join('')) + others;
     else menu.innerHTML = `<p class="menu-title">${esc(fact ? T('link-change-title', { sentence: `${nameOf(s)} ${fact.p.Wording} ${nameOf(o)}` }) : T('link-menu-title', { s: nameOf(s), o: nameOf(o) }))}</p>` +
       options.map((p) => `<button type="button" data-link-as="${esc(p.FactPatternId)}">${esc(`${nameOf(s)} ${p.Wording} ${nameOf(o)}`)}</button>`).join('') +
       // Moving: the same kind of link, taken from where it points now (Kenny attends North Park, instead of South Park).
-      (fact ? '' : options.flatMap((p) => F.facts.filter((f) => f.state === 'stated' && f.p === p && f.s === s && f.o !== o).map((f) =>
+      (fact ? '' : options.flatMap((p) => F.facts.filter((f) => f.state === 'stated' && f.p === p && f.s === s && f.o !== o).sort((x, y) => nameOf(x.o).localeCompare(nameOf(y.o))).map((f) =>
         `<button type="button" data-link-as="${esc(p.FactPatternId)}" data-link-instead="${esc(f.key)}">${esc(T('link-instead', { sentence: `${nameOf(s)} ${p.Wording} ${nameOf(o)}`, old: nameOf(f.o) }))}</button>`)).join('')) +
       (fact ? `<button type="button" class="danger" data-link-remove="1">${esc(T('link-remove'))}</button>` : '') +
       `<button type="button" data-link-cancel="1">${esc(T('link-cancel'))}</button>`;
     menu.style.left = `${Math.max(4, Math.min(window.innerWidth - 280, e.clientX + 8)) + window.scrollX}px`;
     menu.style.top = `${e.clientY + 8 + window.scrollY}px`;
     menu.hidden = false;
+    // It fades in: a menu that has just appeared in a frame inside a frame is painted at once (it was only seen after the pointer moved).
+    menu.animate([{ opacity: 0, transform: 'translateY(-4px)' }, { opacity: 1, transform: 'none' }], { duration: 120, easing: 'ease-out' });
     // The same link pointed at somebody else: the one there is taken away and the new one stated, in one edit.
     menu.onchange = (ev) => {
-      const to = ev.target.closest('[data-link-to]')?.value;
-      if (!to || !fact) return null;
+      // Typed: a name that is somebody's is them; a name nobody has is a new thing, made here and then linked to, like any other.
+      const typed = ev.target.closest('[data-link-to]')?.value.trim();
+      if (!typed || !fact) return null;
       menu.hidden = true;
       const edits = [isBlank(fact.p.FlagField) ? { op: 'remove', table: fact.p.TableName, key: fact.key } : { op: 'patch', table: fact.p.TableName, key: fact.key, values: { [fact.p.FlagField]: false } }];
-      try { stateLink(fact.p, s, to, edits); } catch (err) { return say(err.message, true); }
+      try { stateLink(fact.p, s, named(typed, edits), edits); } catch (err) { return say(err.message, true); }
       return edit(edits);
     };
     menu.onclick = (ev) => {
@@ -1235,7 +1248,7 @@
       pop.id = 'person-pop';
       pop.className = 'person-pop';
       document.body.appendChild(pop);
-      pop.addEventListener('close', () => { popped = null; });
+      pop.addEventListener('close', () => { popped = null; if (CARD) parent.postMessage({ type: 'erb-card-close' }, location.origin); });
     }
     popped = id;
     openMore.add(id);                              // its State a fact form is open: that is what it was opened for
@@ -1246,6 +1259,12 @@
     pop.style.left = `${Math.max(8, a.right + 10 + w <= innerWidth ? a.right + 10 : Math.min(innerWidth - w - 8, a.left - 10 - w))}px`;
     pop.style.top = `${Math.max(8, Math.min(innerHeight - h - 8, a.top - 20))}px`;
   }
+  // ?frame=card: this page is only one individual's card, in a frame the page that shows it (the street) puts beside the avatar. It is
+  // asked which individual by a message, so the frame stays loaded and the next card is at once.
+  window.addEventListener('message', (e) => {
+    if (!CARD || e.origin !== location.origin || e.data?.type !== 'erb-card') return;
+    if (V && person(e.data.id)) popPerson(e.data.id);
+  });
   // It goes with its Close, with Escape, or with a click anywhere outside it.
   document.addEventListener('pointerdown', (e) => {
     const pop = document.getElementById('person-pop');
@@ -1300,5 +1319,6 @@
     await H.ready;
     await load();
     wasWide = isWide();
+    if (CARD) parent.postMessage({ type: 'erb-card-ready' }, location.origin);
   })().catch((e) => { console.error(e); document.getElementById('message').textContent = e.message; });
 })();

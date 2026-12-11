@@ -287,9 +287,17 @@ test('the graph beside a stop: from blank, an arrow drawn from a ring states a l
     await clickEdge();
     await page.until(menu(`!!m.querySelector('[data-link-remove]') && !!m.querySelector('[data-link-cancel]') && !!m.querySelector('[data-link-to]')`), 'the link\'s menu: a bin, an x and someone else to point at');
     assert.ok(await page.run(menu(`m.querySelector('[data-link-remove]').getAttribute('aria-label') && m.querySelector('[data-link-cancel]').getAttribute('aria-label')`)), 'the bin and the x say what they do');
+    // A name typed there that nobody has is a new thing, made and linked to: not a string, a thing like any other (it has a card and a node).
+    await page.run(menu(`(() => { const sel = m.querySelector('[data-link-to]'); sel.value = 'North Park High'; sel.dispatchEvent(new Event('change', { bubbles: true })); return true; })()`));
+    await page.until(town(`!!d.querySelector('#graph .edge[data-s="Marvin"][data-o="NorthParkHigh"]')`), 'the link points at the new thing');
+    const made = (await app.api('GET', '/api/sdlaf')).tables.Individuals.rows.find((r) => r.IndividualId === 'NorthParkHigh');
+    assert.equal(made?.Label, 'North Park High', 'North Park High is an individual of the town');
+    await clickEdge();
+    await page.until(menu(`!!m.querySelector('[data-link-to]')`), 'the menu again');
     await page.run(menu(`(() => { const sel = m.querySelector('[data-link-to]'); sel.value = 'Stan'; sel.dispatchEvent(new Event('change', { bubbles: true })); return true; })()`));
     await page.until(town(`!!d.querySelector('#graph .edge[data-s="Marvin"][data-o="Stan"]')`), 'the link now points at Stan');
     assert.deepEqual(await stated(), ['Marvin isParentOf Stan']);
+    await app.api('POST', '/api/sdlaf/edit', { edits: [{ op: 'remove', table: 'Individuals', key: 'NorthParkHigh' }] });   // the new thing was only to see it made
     await clickEdge();
     await page.until(menu(`[...m.querySelectorAll('[data-link-as]')].some((b) => b.textContent === 'is friend of')`), 'the other kinds of link it can become');
     await page.run(menu(`[...m.querySelectorAll('[data-link-as]')].find((b) => b.textContent === 'is friend of').click() || true`));
@@ -441,6 +449,29 @@ test('a page that is no stop and no tab (the versions, a file) stays in the app 
     await page.until(`location.pathname === '/versions.html' && document.getElementById('back')?.textContent`, 'the versions, from the tab');
     assert.deepEqual(await page.run(`[document.getElementById('app-header').dataset.app, document.querySelectorAll('#steps.line .step').length, document.getElementById('back').getAttribute('href')]`), ['v1', 0, '/admin.html']);
     await noError(page);
+  } finally { await page.close(); app.stop(); }
+});
+
+// 2026-12-10: on the versions page and the rulebook file page the line of stops drew as large white pills with a very
+// large Discuss button: the header draws the line on every page of the app, and its looks were in a stylesheet only the
+// stop page linked.
+test('the line of stops looks the same on a page that is no stop (the versions, a file) as on a stop', async () => {
+  const app = await startApp({ engine: 'typescript', port: PORT, env: env() });
+  // How the line is drawn: a stop that is not the one shown, and the chat button's picture.
+  const looks = `(() => { const step = document.querySelector('#steps.line a.step'), icon = document.querySelector('#steps.line .chat-open svg');
+    if (!step || !icon) return null;
+    const s = getComputedStyle(step), i = getComputedStyle(icon);
+    return { minHeight: s.minHeight, background: s.backgroundColor, color: s.color, iconWidth: i.width, iconHeight: i.height }; })()`;
+  const page = await openPage(`${BASE}/v2/?stop=owl`);
+  try {
+    await page.until(`document.body.dataset.stop === 'owl' && ${looks}`, 'the OWL stop');
+    const onAStop = await page.run(looks);
+    assert.equal(onAStop.iconWidth, '16px', 'on a stop the chat button is a small picture');
+    for (const other of ['/versions.html', '/file.html?form=sdlaf']) {
+      await page.run(`location.href = '${other}'`);
+      await page.until(`location.pathname === '${other.split('?')[0]}' && document.getElementById('back')?.textContent && ${looks} && getComputedStyle(document.querySelector('#steps.line .chat-open svg')).width === '16px'`, `${other} wearing the line of stops as a stop does`);
+      assert.deepEqual(await page.run(looks), onAStop, `${other}: the line of stops is drawn as on a stop`);
+    }
   } finally { await page.close(); app.stop(); }
 });
 

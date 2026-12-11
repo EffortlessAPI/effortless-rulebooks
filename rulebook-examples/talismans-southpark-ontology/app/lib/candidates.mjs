@@ -129,7 +129,10 @@ export function expectedCandidates(ws) {
 export function syncCandidates(ws, nextSortOrder) {
   if (!Number.isInteger(nextSortOrder)) throw new Error('syncCandidates needs the sort order the next candidate fact takes (Graphs.NextCandidateSortOrder)');
   const expected = expectedCandidates(ws);
-  const result = { added: 0, removed: 0, nextSortOrder };
+  // A stated fact whose subject, property or object is no longer there has no candidate row to stand on: it is removed with the
+  // rest, and named here so that whoever laid other rows in (a version's rules over these facts) can refuse instead of losing it.
+  const lostStated = ws.rows('Statements').filter((row) => row.IsStated && !expected.Statements.has(row.StatementId)).map((row) => row.StatementId);
+  const result = { added: 0, removed: 0, nextSortOrder, lostStated };
   const keyOf = { Statements: 'StatementId', Firings: 'FiringId', DisjointChecks: 'DisjointCheckId' };
   // Dependents first when removing, dependencies first when adding.
   for (const name of ['Firings', 'DisjointChecks', 'Statements']) {

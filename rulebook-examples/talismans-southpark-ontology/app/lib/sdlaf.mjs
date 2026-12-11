@@ -18,6 +18,10 @@
 const NUMERIC = new Set(['integer', 'number', 'decimal', 'float']);
 const blank = (v) => v === null || v === undefined || v === '';
 const factId = (s, p, o) => `${s}|${p}|${o}`;
+// A setting of the town is a field of the ontology's Graphs row (its one world) with the same name as the model's field
+// of Reasoning, its one world: a typed column either rulebook's editor changes.
+const WORLD = 'Graphs';
+const worldRow = (hub) => { const rows = hub.rows(WORLD); if (rows.length !== 1) throw new Error(`The ontology's ${WORLD} table holds ${rows.length} rows; it describes exactly one world`); return rows[0]; };
 
 // The FactPatterns rows, by kind. A pattern that names a table or field the model lacks is
 // refused here, so a model edited out from under its contract says so at once.
@@ -195,6 +199,12 @@ export function project(hub, sdlaf) {
   // Her rules' switches, and the pictures.
   const switches = {};
   for (const p of P.of('switch')) switches[p.ObjectField] = !!hub.need('Rules', p.Property).IsEnabled;
+  // The town's settings (a value the rules read) are a field of the ontology's Graphs row each, so a changed setting is
+  // a change to the rulebook: it counts as unsaved, is in the version a Save makes, and comes back with a Switch.
+  for (const p of P.of('setting')) {
+    if (!hub.tables[WORLD].byName[p.ObjectField]) throw new Error(`The ontology's ${WORLD} table has no field ${p.ObjectField}, which the town's setting ${p.Property} is held in`);
+    switches[p.ObjectField] = worldRow(hub)[p.ObjectField] ?? null;
+  }
   out.Reasoning = [make('Reasoning', world, switches)];
   for (const p of P.of('portraits')) {
     const t = sdlaf.tables[p.TableName];
@@ -234,9 +244,10 @@ export function stated(sdlaf) {
   const o = P.other;
   const others = sdlaf.rows(o.TableName).map((r) => ({ pattern: o.FactPatternId, property: r[o.PropertyField], subject: r[o.SubjectField], text: r[o.ObjectField], seq: r[o.SeqField] }));
   const rules = Object.fromEntries(P.of('switch').map((p) => [p.Property, !!sdlaf.rows(p.TableName)[0][p.ObjectField]]));
+  const settings = Object.fromEntries(P.of('setting').map((p) => [p.ObjectField, sdlaf.rows(p.TableName)[0][p.ObjectField]]));
   const portraits = P.of('portraits').flatMap((p) => sdlaf.rows(p.TableName));
   const properties = P.of('properties').flatMap((p) => sdlaf.rows(p.TableName).map((r) => ({ id: String(r[sdlaf.tables[p.TableName].key]), values: propertyValues(sdlaf.tables[p.TableName], r) })));
-  return { individuals, facts, others, rules, portraits, properties };
+  return { individuals, facts, others, rules, settings, portraits, properties };
 }
 
 // ---------------------------------------------------------------------------
@@ -297,6 +308,9 @@ export async function state(hub, sdlaf, { explainer, engine, syncCandidates }) {
 
   // The rules.
   for (const [rule, on] of Object.entries(want.rules)) patch('Rules', rule, { IsEnabled: on });
+
+  // The settings: a field of the one Graphs row each.
+  if (Object.keys(want.settings).length) patch(WORLD, worldRow(hub)[hub.tables[WORLD].key], want.settings);
 
   // The facts: each one's key in her ontology.
   const desired = new Map();
