@@ -561,6 +561,12 @@ store and no rule engine. Its README maps each fact and rule to its field.
   an edit to the model's rows is stated back at once (`town.edit`), and what her ontology refuses changes
   neither. At start and at build, the town file is laid first (see "The town model is the whole truth"). The SDLAF file keeps what is its own: its schema, its formulas, `FactPatterns`,
   its page's words (`PageTexts`) and any column no pattern names.
+- **A town setting is a field of both rulebooks' one-world row (2026-12-10).** "A big school has at least N students" is
+  `Reasoning.BigSchoolAtLeast` in the town and `Graphs.BigSchoolAtLeast` in the ontology (a `FactPatterns` row of kind `setting`
+  names the town's field; the ontology's has the same name). `project` reads it from the ontology and `state` writes it back, so
+  a changed setting is an unsaved change, is in the version a Save makes, and Switch brings it back. It was held only in the
+  town until then, so changing it showed nothing to save. A new setting is a field on both rows with the same name, a `setting`
+  pattern, and the project's build. `testing/app/setting-is-unsaved.test.mjs`.
 - **Make v1 writes both files** (and the concept file); Save writes none (see "The rulebook's
   versions"). `node tools/ontology-to-sdlaf.mjs --check` in the SDLAF folder says whether the two
   are level; a test fails when the committed files are not.
