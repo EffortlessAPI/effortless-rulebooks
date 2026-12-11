@@ -99,26 +99,29 @@ test('the day on the street, on the real model: on foot to a small school, by bu
     assert.deepEqual(homes(p), ['Kyle', 'Marvin', 'Randy+Sharon+Shelly+Stan'], 'Randy and Sharon are married and their children live with them (Stan goes to school, Shelly does not); Marvin, a grandparent, lives alone');
     assert.equal(p.schools[0].big, false);
     // The day runs at 4x to begin with; FF makes it 10x and pressing it again gives the chosen speed back.
-    const speedOf = () => page.run(`[street.speed(), document.getElementById('ff').getAttribute('aria-pressed')].join()`);
-    assert.equal(await speedOf(), '4,false', 'it starts on 4x');
+    const speedOf = () => page.run(`[street.speed(), document.getElementById('ff').textContent].join()`);
+    assert.equal(await speedOf(), '2,>>', 'it starts on 2x, and the button offers >>');
     await page.run(`document.getElementById('ff').click()`);
-    assert.equal(await speedOf(), '10,true', 'FF is 10x');
+    assert.equal(await speedOf(), '4,>>>', 'the first press: 4x, and it offers >>>');
     await page.run(`document.getElementById('ff').click()`);
-    assert.equal(await speedOf(), '4,false', 'and back');
+    assert.equal(await speedOf(), '10,\u25B6', 'the second: 10x, and it offers back to normal');
+    await page.run(`document.getElementById('ff').click()`);
+    assert.equal(await speedOf(), '2,>>', 'and the third is back to the first: three speeds');
     assert.equal(await page.run(`document.getElementById('speed')`), null, 'there is no speed to choose: 4x, and FF');
     // The choice is remembered: FF stays on after the page is loaded again.
     await page.run(`document.getElementById('ff').click()`);
+    await page.run(`document.getElementById('ff').click()`);
     await page.run(`window.__before = true; location.reload()`);
     await page.until(`!window.__before && typeof window.street?.speed === 'function' && street.plan()`, 'the street again');
-    assert.equal(await speedOf(), '10,true', 'FF is still on');
+    assert.equal(await speedOf(), '10,\u25B6', 'the speed is kept');
     await page.run(`document.getElementById('ff').click()`);
-    assert.equal(await speedOf(), '4,false');
+    assert.equal(await speedOf(), '2,>>');
     assert.equal(await page.run(`document.querySelectorAll('.neon').length`), 0, 'a school that is not big has no neon sign');
     // One student: he walks. At home at dawn, on the sidewalk on the way, at school during the day, on the sidewalk again, and home.
     assert.equal((await at('Stan', 0.05)).mode, 'home');
     const out = await at('Stan', 0.2);
     assert.equal(out.mode, 'walk');
-    assert.equal(out.y, 256, 'on the sidewalk');
+    assert.ok(out.y >= 250, 'on the way: the sidewalk, the crossing or the alley');
     const school = await page.run(`street.layout().schools[0].cx`);
     assert.equal((await at('Stan', 0.4)).mode, 'school');
     assert.ok(Math.abs((await at('Stan', 0.4)).x - school) < 40, 'at the school');
@@ -148,11 +151,14 @@ test('the day on the street, on the real model: on foot to a small school, by bu
     const wall = await page.run(`(() => { const r = document.querySelector('.school > rect'); return [r.width.baseVal.value, r.height.baseVal.value]; })()`);
     assert.equal(await page.run(`document.querySelector('.school.big > rect').getAttribute('fill')`), '#a8412f', 'a big school is brick red');
     assert.ok(wall[0] >= 340 && wall[1] >= 120, `a big school is bigger than a small one: ${wall}`);
-    const lot = await page.run(`(() => { const l = document.querySelector('.parking-lot rect').getBoundingClientRect(), p = document.querySelector('.playground rect').getBoundingClientRect(); return [l.x, l.right, p.x, p.right, l.y, p.bottom]; })()`);
-    assert.ok(Math.abs(lot[0] - lot[2]) < 2 && Math.abs(lot[1] - lot[3]) < 2 && lot[4] >= lot[5] - 6, `the lot is in front of the playground (under it): ${lot}`);
+    const lot = await page.run(`(() => { const l = document.querySelector('.parking-lot rect').getBoundingClientRect(), w = document.querySelector('.school > rect').getBoundingClientRect(), d = document.querySelector('.school rect[fill="#7a4a2b"]').getBoundingClientRect(); return [l.right, d.left, l.top, w.bottom, l.left, w.left]; })()`);
+    assert.ok(lot[0] <= lot[1] + 2 && lot[2] >= lot[3] - 8 && lot[4] >= lot[5] - 40, `the bus's place is in front of the school, to the left of the front door: ${lot}`);
     const park = await page.run(`(() => { const b = street.layout().buses.values().next().value; return [street.busAt(b, 0.02), street.busAt(b, 0.4), street.busAt(b, 0.2), street.busAt(b, 0.9), b.park]; })()`);
-    assert.deepEqual([park[0], park[1], park[3]], [park[4], park[4], park[4]], 'the bus is in the lot at dawn, in the middle of the school day and in the evening');
-    assert.equal(park[2].y, 330, 'and on the road when it is carrying children');
+    const xy = (p) => [p.x, p.y];
+    assert.deepEqual([park[0], park[1], park[3]].map(xy), [park[4], park[4], park[4]].map(xy), 'the bus is in its place at dawn, in the middle of the school day and in the evening, facing the same way');
+    assert.ok([park[0], park[1], park[3]].every((p) => p.hx === -1 && p.hy === 0), 'its nose west');
+    const U = await page.run(`[street.layout().RX, street.layout().DY]`);
+    assert.ok(park[2].y >= 300 && park[2].y <= 352 + U[1] && park[2].x <= U[0] + 26, `and on the street (the U round the right side) when it is carrying children: ${JSON.stringify(park[2])}`);
     await page.run(`street.setTime(0.05)`);
     assert.deepEqual(homes(await page.run(`street.plan()`)), ['Kyle', 'Marvin', 'Randy+Sharon+Shelly+Stan'], 'every child lives with their parents, so going to school or not changes nothing about who lives where');
     const modes = async (t) => Object.fromEntries(await Promise.all(['Stan', 'Kyle', 'Shelly', 'Randy', 'Marvin'].map(async (w) => [w, (await at(w, t)).mode])));
@@ -166,7 +172,7 @@ test('the day on the street, on the real model: on foot to a small school, by bu
     assert.deepEqual(await modes(0.9), { Stan: 'home', Kyle: 'home', Shelly: 'home', Randy: 'home', Marvin: 'home' });
     // The bus is on the road, and nobody who rides is on the sidewalk.
     const ride = await page.run(`(() => { for (const t of [0.2, 0.25, 0.65]) for (const id of ['Stan', 'Kyle', 'Shelly', 'Randy']) { const w = street.where(id, t); if (w.mode === 'ride') return w; } return null; })()`);
-    assert.ok(ride && ride.y > 300 && ride.y < 352, 'a rider is on the road');
+    assert.ok(ride && ride.y > 300, 'a rider is on the street');
     // Two students leaving take the school below three again (the model's own line): the sign flickers out.
     await app.api('POST', '/api/sdlaf/edit', { edits: ['Randy', 'Kyle'].map((who) => ({ op: 'remove', table: 'Enrollments', key: `${who}|attends|${SPE}` })) });
     await page.until(`street.plan().schools[0]?.big === false && document.querySelector('.school .neon.flicker-off[data-neon="off"]')`, 'the neon sign flickers out');
@@ -182,14 +188,14 @@ test('children at school are dragged from one school to another: the town change
   const centre = (selector) => page.run(`(() => { const r = document.querySelector(${JSON.stringify(selector)}).getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 2]; })()`);
   const attends = async () => (await app.api('GET', '/api/sdlaf')).tables.Enrollments.rows.map((r) => `${r.Student}>${r.School}`).sort();
   try {
-    await page.size(1500, 800);
+    await page.size(1500, 1900);
     await app.api('POST', '/api/scenarios/all/run', {});
     await app.api('POST', '/api/rules/domain/switch', { on: true });
     for (const who of ['Kyle', 'Shelly']) await app.api('POST', '/api/sdlaf/edit', { edits: [{ op: 'insert', table: 'Enrollments', values: { EnrollmentId: `${who}|attends|${SPE}`, Reasoning: 'south-park', Student: who, School: SPE } }] });
     // A second school, stated as one.
     await app.api('POST', '/api/sdlaf/edit', { edits: [{ op: 'insert', table: 'Individuals', values: { IndividualId: NORTH, Label: 'North Park Elementary', Reasoning: 'south-park', SortOrder: 9, IsAssertedSchool: true } }] });
     await page.until(`window.street && street.plan()?.schools.length === 2`, 'two schools');
-    await page.run(`street.setTime(0.4)`);
+    await page.run(`street.setTime(0.31)`);
     await page.until(`street.plan().schools.find((s) => s.id === '${SPE}').big === true`, 'South Park Elementary is big with three students');
     assert.deepEqual(await page.run(`street.plan().people.filter((p) => p.bigSchool).map((p) => p.id).sort()`), ['Kyle', 'Shelly', 'Stan'], 'the three at the big school are marked');
     await page.until(`document.querySelectorAll('.person .badge').length === 3`, 'each wears the bus');
@@ -261,7 +267,7 @@ test('a school nobody attends is the empty building, shuttered on the street, an
   const NORTH = 'NorthParkElementary';
   const centre = (selector) => page.run(`(() => { const r = document.querySelector(${JSON.stringify(selector)}).getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 2]; })()`);
   try {
-    await page.size(1500, 800);
+    await page.size(1500, 1900);
     await app.api('POST', '/api/scenarios/all/run', {});
     await app.api('POST', '/api/rules/domain/switch', { on: true });
     await app.api('POST', '/api/sdlaf/edit', { edits: [{ op: 'insert', table: 'Individuals', values: { IndividualId: NORTH, Label: 'North Park Elementary', Reasoning: 'south-park', SortOrder: 9, IsAssertedSchool: true } }] });
@@ -305,7 +311,7 @@ test('a spouse dragged out of the house is no longer married and has a house of 
   const homes = () => page.run(`street.plan().households.map((h) => [...h.members].sort().join('+')).sort()`);
   const married = async () => (await app.api('GET', '/api/sdlaf')).tables.Marriages.rows.map((r) => [r.PartnerA, r.PartnerB].sort().join('+'));
   try {
-    await page.size(1500, 800);
+    await page.size(1500, 1900);
     await app.api('POST', '/api/scenarios/all/run', {});
     await app.api('POST', '/api/rules/domain/switch', { on: true });
     await page.until(`window.street && street.plan()?.schools.length === 1`, 'the street');
@@ -379,7 +385,7 @@ test('at school the children play in the playground, not in front of it', async 
   const app = await startApp({ engine: 'typescript', port: 43277 });
   const page = await openPage('http://127.0.0.1:43277/sdlaf-model/street/');
   try {
-    await page.size(1500, 800);
+    await page.size(1500, 1900);
     await app.api('POST', '/api/scenarios/all/run', {});
     await app.api('POST', '/api/rules/domain/switch', { on: true });
     for (const who of ['Kyle', 'Shelly']) await app.api('POST', '/api/sdlaf/edit', { edits: [{ op: 'insert', table: 'Enrollments', values: { EnrollmentId: `${who}|attends|${SPE}`, Reasoning: 'south-park', Student: who, School: SPE } }] });
@@ -392,5 +398,60 @@ test('at school the children play in the playground, not in front of it', async 
     await new Promise((r) => setTimeout(r, 900));
     const b = await where();
     assert.notDeepEqual(a, b, 'and they move: they play');
+  } finally { await page.close(); app.stop(); }
+});
+
+test('the bus turns: down the right side nose on and tail on, round the end of the street, and backs into its place side on', async () => {
+  const app = await startApp({ engine: 'typescript', port: 43279 });
+  const page = await openPage('http://127.0.0.1:43279/sdlaf-model/street/');
+  try {
+    await app.api('POST', '/api/scenarios/all/run', {});
+    await app.api('POST', '/api/rules/domain/switch', { on: true });
+    for (const who of ['Kyle', 'Shelly']) await app.api('POST', '/api/sdlaf/edit', { edits: [{ op: 'insert', table: 'Enrollments', values: { EnrollmentId: `${who}|attends|${SPE}`, Reasoning: 'south-park', Student: who, School: SPE } }] });
+    await page.until(`window.street && street.plan()?.schools[0]?.big === true`, 'a big school');
+    const trace = await page.run(`(() => { const b = street.layout().buses.values().next().value; const out = []; for (let t = 0.10; t <= 0.285; t += 0.002) out.push(street.busAt(b, t)); return out; })()`);
+    const dirs = new Set(trace.map((p) => `${Math.round(p.hx)},${Math.round(p.hy)}`));
+    for (const d of ['-1,0', '1,0', '0,1', '0,-1']) assert.ok(dirs.has(d), `the bus points ${d} at some time of the morning: ${[...dirs]}`);
+    // The end of the street: it goes west on one lane and comes back east on the other (it turns round, it does not reverse out).
+    assert.ok(trace.some((p, i) => i && p.hx < -0.9 && trace[i - 1].hx < -0.9 && p.x < trace[i - 1].x) && trace.some((p, i) => i && p.hx > 0.9 && p.x > trace[i - 1].x), 'it drives west and drives east, nose first both ways');
+    // Backing into its place: it moves east with its nose west.
+    const back = await page.run(`(() => { const b = street.layout().buses.values().next().value; const out = []; for (let t = 0.299; t <= 0.319; t += 0.002) out.push(street.busAt(b, t)); return out; })()`);
+    assert.ok(back.some((p, i) => i && p.x > back[i - 1].x + 0.2 && p.hx < 0), 'it reverses into its place: moving east, nose west');
+    const last = back.at(-1), park = await page.run(`street.layout().buses.values().next().value.park`);
+    assert.ok(Math.abs(last.x - park.x) < 3 && Math.abs(last.y - park.y) < 3, 'and ends in its place');
+    // Three views of it are drawn, and the one shown follows the way it points.
+    await page.run(`street.setTime(0.2)`);
+    await new Promise((r) => setTimeout(r, 400));
+    assert.equal(await page.run(`document.querySelectorAll('.bus .bus-body > g').length`), 4, 'side on (both ways), nose on, tail on');
+  } finally { await page.close(); app.stop(); }
+});
+
+test('at school the children stand at the front, go in through the front door, show at the windows behind the wall, play in the playground, and come back the same way', async () => {
+  const app = await startApp({ engine: 'typescript', port: 43280 });
+  const page = await openPage('http://127.0.0.1:43280/sdlaf-model/street/');
+  try {
+    await page.size(1500, 1900);
+    await app.api('POST', '/api/scenarios/all/run', {});
+    await app.api('POST', '/api/rules/domain/switch', { on: true });
+    await page.until(`window.street && street.plan()?.schools.length === 1`, 'a school');
+    const at = async (t, wait = 1400) => { await page.run(`street.setTime(${t})`); await new Promise((r) => setTimeout(r, wait)); return page.run(`(() => { const s = street.layout().schools[0], p = document.querySelector('.person[data-person="Stan"]'), w = p.parentNode, m = /translate\\(([-\\d.]+) ([-\\d.]+)\\)/.exec(p.getAttribute('transform')); return { x: Number(m[1]), y: Number(m[2]), clipped: w.hasAttribute('clip-path'), side: s.x + s.w, front: 252 + street.layout().DY, cx: s.cx }; })()`); };
+    const T = { arrive: 0.285, stand: 0.067, transit: 0.035, bell: 0.55 };
+    // Just arrived: outside at the front, to the right of the door, to be seen (and moved).
+    const front = await at(T.arrive + T.stand / 2);
+    assert.ok(!front.clipped && Math.abs(front.y - front.front) < 8 && front.x > front.cx, 'standing in front of the school, to the right of the door');
+    // Going in: the door, then behind the wall: clipped to the windows.
+    const seen = [];
+    for (let k = 0; k < 8; k++) { const p = await at(T.arrive + T.stand + (T.transit * (k + 0.5)) / 8, 350); seen.push(p); }
+    assert.ok(seen.some((p) => p.clipped), 'on the way in they are behind the wall');
+    assert.ok(seen.some((p) => p.clipped && p.y < front.front - 20), 'up inside the school, at window height');
+    // Playing: in the playground, to the right of the school, not in front of it.
+    const play = await at((T.arrive + T.stand + T.transit + T.bell - T.stand - T.transit) / 2, 1500);
+    assert.ok(!play.clipped && play.x > play.side, `playing in the playground: ${play.x} > ${play.side}`);
+    // And back: behind the wall again, then in front.
+    const out = [];
+    for (let k = 0; k < 8; k++) out.push(await at(T.bell - T.stand - T.transit + (T.transit * (k + 0.5)) / 8, 350));
+    assert.ok(out.some((p) => p.clipped), 'on the way back they are behind the wall again');
+    const home = await at(T.bell - T.stand / 2);
+    assert.ok(!home.clipped && Math.abs(home.y - home.front) < 8, 'and standing at the front again before they go home');
   } finally { await page.close(); app.stop(); }
 });

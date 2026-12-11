@@ -23,9 +23,18 @@
 
   // ---------------------------------------------------------------------------------------------- the street
   // People stand with their feet on the lawn's edge and the sidewalk: a head is 17 above the body's 45 below the middle of it.
-  const H = 368, WALK_Y = 256, CURB_Y = 258, LANE_Y = 330, LAWN_Y = 252, DOOR_Y = 250, PARK_Y = 276, HOUSE_TOP = 154, FLOOR_Y = 204, UP_Y = 180, DOWN_Y = 227, INSIDE = 0.7, IN_X = 36;
+  // Two rows of buildings, the houses on top and the schools and other buildings on a second row, with a U of street round the right side: a road
+  // under the houses, a road down the right, and a road under the second row. The second row is the first one moved down by DY, so everything
+  // of a building (a school, its playground, its lot) is drawn where it was, in a group moved down by DY.
+  const DY = 310, H = 364 + DY + 14, WALK_Y = 256, CURB_Y = 258, LANE_Y = 330, LAWN_Y = 252, DOOR_Y = 250, PARK_Y = 276, HOUSE_TOP = 140, FLOOR_Y = 196, UP_Y = 166, DOWN_Y = 218, INSIDE = 0.88, IN_X = 38;
+  // Children get to school and stand at its front for a couple of seconds (so you can see who they are, and move one to another school), then
+  // play, then come back to the front and stand a couple of seconds more before they go home or the bus comes. The two seconds are the clock's:
+  // the day goes by 2x, 4x or 10x, so the standing is that much of the day (never more than a tenth of it).
+  const STAND = 0.067, TRANSIT = 0.035;      // 2 s at the slowest speed standing at the front; the walk in through the door, round behind the wall and out to the playground
+  const schoolTimes = () => { const t1 = ARRIVE + STAND, t2 = t1 + TRANSIT, t4 = BELL - STAND, t3 = t4 - TRANSIT; return { t1, t2, t3, t4 }; };
   const PALETTE = ['#f2b8a2', '#a9d3ff', '#c9e4a3', '#f7e08a', '#d9b8f0', '#9fe0d6'];
-  let plan = null, L = null, playing = true, fast = false, speed = 4, u = 0.05, day = 1, last = 0;
+  let plan = null, L = null, playing = true, level = 0, speed = 2, u = 0.05, day = 1, last = 0;
+  const SPEEDS = [2, 4, 10];       // three speeds: the one it starts at, faster (>>), fastest (>>>); the button after fastest is back to the first
   const people = new Map();          // id -> { g, cur: {x, y}, lit }
   let buses = [];                    // one per big school
   const wasBig = new Map();          // school id -> was it big when the street was last drawn (the neon sign flickers when that changes)
@@ -42,19 +51,53 @@
     return poly.at(-1);
   }
 
-  // A route for a bus: the points it visits in order (a point with a `key` is a stop with people getting on or off), driven between
-  // u0 and u1. Every stop takes the same time, the drives take as long as their length.
+  // A route for a bus: the points it visits in order, along the street (a point with a `key` and `dwell` is a stop with people getting on or
+  // off; a point with `rev` is reached driving backwards), driven between u0 and u1. Every stop takes the same time, the drives take as
+  // long as their length. `at(u)` is where it is and which way its front points (hx, hy): the way it is going, or the opposite in reverse.
   function route(points, u0, u1) {
     const DWELL = 170;
-    const raw = points.slice(1).reduce((n, p, i) => n + Math.abs(p.x - points[i].x), 0) + points.filter((p) => p.dwell).length * DWELL;
+    const raw = points.slice(1).reduce((n, p, i) => n + Math.hypot(p.x - points[i].x, p.y - points[i].y), 0) + points.filter((p) => p.dwell).length * DWELL;
     const scale = (u1 - u0) / (raw || 1);
-    const frames = [{ u: u0, x: points[0].x }], dwells = new Map();
+    const heading = (a, b, rev) => { const d = Math.hypot(b.x - a.x, b.y - a.y) || 1, k = rev ? -1 : 1; return { hx: (k * (b.x - a.x)) / d, hy: (k * (b.y - a.y)) / d }; };
+    const first = points.length > 1 ? heading(points[0], points[1], points[1].rev) : { hx: -1, hy: 0 };
+    const frames = [{ u: u0, x: points[0].x, y: points[0].y, ...first }], dwells = new Map();
     let t = u0;
     points.forEach((p, i) => {
-      if (i) { t += Math.abs(p.x - points[i - 1].x) * scale; frames.push({ u: t, x: p.x }); }
-      if (p.dwell) { const a = t; t += DWELL * scale; frames.push({ u: t, x: p.x }); dwells.set(p.key, [a, t]); }
+      if (i) { t += Math.hypot(p.x - points[i - 1].x, p.y - points[i - 1].y) * scale; frames.push({ u: t, x: p.x, y: p.y, ...heading(points[i - 1], p, p.rev) }); }
+      if (p.dwell) { const a = t, last = frames.at(-1); t += DWELL * scale; frames.push({ u: t, x: p.x, y: p.y, hx: last.hx, hy: last.hy }); dwells.set(p.key, [a, t]); }
     });
-    return { frames, dwells, x(at) { if (at <= frames[0].u) return frames[0].x; for (let i = 1; i < frames.length; i++) if (at <= frames[i].u) { const [a, b] = [frames[i - 1], frames[i]]; return b.u === a.u ? b.x : a.x + ((at - a.u) / (b.u - a.u)) * (b.x - a.x); } return frames.at(-1).x; } };
+    return { frames, dwells, at(when) {
+      if (when <= frames[0].u) return { x: frames[0].x, y: frames[0].y, hx: frames[0].hx, hy: frames[0].hy };
+      for (let i = 1; i < frames.length; i++) if (when <= frames[i].u) {
+        const [a, b] = [frames[i - 1], frames[i]], f = b.u === a.u ? 1 : (when - a.u) / (b.u - a.u);
+        return { x: a.x + (b.x - a.x) * f, y: a.y + (b.y - a.y) * f, hx: b.hx, hy: b.hy };
+      }
+      const e = frames.at(-1);
+      return { x: e.x, y: e.y, hx: e.hx, hy: e.hy };
+    } };
+  }
+  // Round the corners of a street route (the bus turns, it does not pivot): every corner is swung through a curve; stops (and the points
+  // of a turn-around) are left as they are.
+  function rounded(points, r = 15) {
+    const out = [points[0]];
+    for (let i = 1; i < points.length - 1; i++) {
+      const p = points[i], a = points[i - 1], b = points[i + 1];
+      const straight = (b.x - p.x) * (p.y - a.y) === (b.y - p.y) * (p.x - a.x);
+      if (p.dwell || p.turn || straight) { out.push(p); continue; }
+      const la = Math.hypot(p.x - a.x, p.y - a.y), lb = Math.hypot(b.x - p.x, b.y - p.y), k = Math.min(r, la / 2, lb / 2);
+      const p1 = { x: p.x + ((a.x - p.x) * k) / la, y: p.y + ((a.y - p.y) * k) / la }, p2 = { x: p.x + ((b.x - p.x) * k) / lb, y: p.y + ((b.y - p.y) * k) / lb };
+      out.push(p1);
+      for (let t = 1; t < 6; t++) { const f = t / 6; out.push({ x: (1 - f) * (1 - f) * p1.x + 2 * (1 - f) * f * p.x + f * f * p2.x, y: (1 - f) * (1 - f) * p1.y + 2 * (1 - f) * f * p.y + f * f * p2.y }); }
+      out.push(p2);
+    }
+    out.push(points.at(-1));
+    return out;
+  }
+  // A half circle round the end of the street, from one lane to the other (the way a bus turns round): the points of it.
+  function uTurn(x, yTop, yBottom, westward = true) {
+    const cy = (yTop + yBottom) / 2, r = (yBottom - yTop) / 2, pts = [];
+    for (let i = 0; i <= 10; i++) { const a = (-Math.PI / 2) + (westward ? -1 : 1) * (Math.PI * i) / 10; pts.push({ x: x + r * Math.cos(a), y: cy + r * Math.sin(a), turn: true }); }
+    return pts;
   }
 
   // A school becoming big or small is staged, so it reads in order. Becoming small: the BIG sign flickers out first (the building is
@@ -87,20 +130,23 @@
     // and which house they are at is chosen at random whenever the street is laid out and at every new day.
     const guests = plan.households.map(() => []);
     for (const [child, idx] of Object.entries(plan.shared)) for (const i of idx.slice(1)) guests[i].push(child);
-    const houses = plan.households.map((h, i) => ({ ...h, guests: guests[i], w: Math.max(120, (h.members.length + guests[i].length) * 38 + 30) }));
+    const houses = plan.households.map((h, i) => ({ ...h, guests: guests[i], w: Math.max(132, (h.members.length + guests[i].length) * 38 + 30) }));
     let x = 40;
     houses.forEach((h, i) => { const all = [...h.members, ...h.guests]; h.i = i; h.x = x; h.cx = x + h.w / 2; x += h.w + 30; h.spots = Object.fromEntries(all.map((m, j) => [m, { x: h.cx + (j - (all.length - 1) / 2) * Math.min(38, (h.w - 30) / Math.max(1, all.length)), y: LAWN_Y }])); });
-    x += 40;
+    const row1End = x + 10;
+    x = 70;                           // the second row starts further in: there is an alley at the side of every building, where the children cross over
     // The street's other structures, in the cast's order: a school has a playground beside it, a plain building has none.
     watchBig();
     const schoolOf = new Map(plan.schools.map((s) => [s.id, { ...s, big: visualBig(s.id, s.big) }]));      // a school is as big as it is drawn: see `visualBig`
     const structures = plan.structures.map((st) => (st.kind === 'school'
-      ? { ...schoolOf.get(st.id), kind: 'school', w: schoolOf.get(st.id).big ? Math.max(230, schoolOf.get(st.id).students.length * 36 + 50) + 110 : Math.max(190, schoolOf.get(st.id).students.length * 36 + 50), play: schoolOf.get(st.id).big ? 150 : 100 }
+      ? { ...schoolOf.get(st.id), kind: 'school', w: schoolOf.get(st.id).big ? Math.max(230, schoolOf.get(st.id).students.length * 36 + 50) + 110 : Math.max(230, schoolOf.get(st.id).students.length * 36 + 50), play: schoolOf.get(st.id).big ? 150 : 100 }
       : { ...st, w: 190, play: 0 }));
-    for (const st of structures) { st.x = x; st.cx = x + st.w / 2; x += st.w + (st.play ? st.play + 10 : 0) + 40; }
+    for (const st of structures) { st.x = x; st.cx = x + st.w / 2; st.zx = st.x - 24; x += st.w + (st.play ? st.play + 10 : 0) + 56; }
     const schools = structures.filter((st) => st.kind === 'school'), buildings = structures.filter((st) => st.kind !== 'school');
-    schools.forEach((s) => { s.spots = Object.fromEntries(s.students.map((m, j) => [m, { x: s.cx + (j - (s.students.length - 1) / 2) * Math.min(34, (s.w - 50) / Math.max(1, s.students.length)), y: LAWN_Y }])); });
-    L = { W: Math.max(960, x), houses, schools, buildings, home: new Map(), school: new Map(), paths: new Map(), buses: new Map() };
+    // They stand in front of the school, to the right of the front door: the bus's place is to the left of it.
+    schools.forEach((s) => { s.lotX = s.cx - 22 - 48; s.spots = Object.fromEntries(s.students.map((m, j) => [m, { x: s.cx + 34 + j * 34, y: LAWN_Y + DY }])); });
+    const W = Math.max(560, row1End, x) + 110, RX = W - 74;       // the street's right side runs down at RX
+    L = { W, RX, DY, houses, schools, buildings, home: new Map(), school: new Map(), paths: new Map(), buses: new Map() };
     // Where each lives inside a house (up to four): children upstairs, parents downstairs, in the corners; anybody over that shares a corner.
     for (const h of houses) {
       const kids = [...h.members, ...h.guests].filter((m) => (plan.parents[m] || []).some((p) => h.members.includes(p) || h.guests.includes(p)) || h.guests.includes(m));
@@ -119,41 +165,55 @@
     // Who walks and who rides
     const longest = [];
     for (const s of schools) for (const m of s.students) {
+      // Out of the house, along the sidewalk to the zebra crossing at the side of the school, across the street, down the alley beside the
+      // building to the front, and along it to where they stand.
       const a = L.home.get(m).spots[m], b = s.spots[m];
-      const walk = [a, { x: a.x, y: WALK_Y }, { x: b.x, y: WALK_Y }, b];
+      const walk = [a, { x: a.x, y: WALK_Y }, { x: s.zx, y: WALK_Y }, { x: s.zx, y: WALK_Y + DY }, { x: b.x, y: WALK_Y + DY }, b];
       L.paths.set(m, walk);
       longest.push(polyLength(walk));
     }
     L.pace = Math.max(300, ...longest) / 0.12;       // how far somebody walks in a whole day: the longest walk takes 0.12 of it
+    // A bus stays on the street, which is a U round the right side, and keeps to its right (the lanes are the halves of each road). It leaves its
+    // place in front of the school (to the left of the front door), goes to the end of the street under the second row, turns round, goes
+    // east, up the right side and west along the road under the houses (a stop at each house with a child, nearest the right side first),
+    // to the end of it, turns round, and comes back the same way to the school's front. It passes its place, and backs into it, side on.
+    const LAW = LANE_Y - 16, LAE = LANE_Y + 8, LBW = LAW + DY, LBE = LAE + DY, VS = RX - 13, VN = RX + 13;
     for (const s of schools.filter((z) => z.big && z.students.length)) {
-      const stops = [...new Set(s.students.map((m) => L.home.get(m).i))].sort((p, q) => houses[p].cx - houses[q].cx);
-      const at = (i) => ({ x: houses[i].cx, key: i, dwell: true });
+      const stops = [...new Set(s.students.map((m) => L.home.get(m).i))].sort((p, q) => houses[q].cx - houses[p].cx);
+      const park = { x: s.lotX, y: PARK_Y + DY }, stop = { x: s.lotX - 46, y: LBW };
+      const endB = 30, endA = Math.max(30, houses[stops.at(-1)].cx - 70);
+      const lap = (first) => rounded([first,
+        { x: endB + 12, y: LBW }, ...uTurn(endB + 12, LBW, LBE), { x: VN, y: LBE }, { x: VN, y: LAW },
+        ...stops.map((i) => ({ x: houses[i].cx, y: LAW, key: i, dwell: true })),
+        { x: endA + 12, y: LAW }, ...uTurn(endA + 12, LAW, LAE), { x: VS, y: LAE }, { x: VS, y: LBW }, stop]);
+      const toSchool = { ...stop };
       L.buses.set(s.id, {
-        school: s,
-        park: { x: s.x + s.w + 10 + 75, y: PARK_Y },          // the school's parking lot, in front of its playground
-
-        morning: route([{ x: s.cx }, ...stops.map(at), { x: s.cx }], GO, ARRIVE),
-        afternoon: route([{ x: s.cx, key: 'school', dwell: true }, ...[...stops].reverse().map(at), { x: s.cx }], BELL, HOME_BY),
+        school: s, park, stop,
+        // the morning: out of the place, round the street, to the school's front (where the children get off)
+        morning: route([park, { x: stop.x, y: LBW }, ...lap({ x: stop.x, y: LBW }).slice(1)], GO, ARRIVE),
+        // the afternoon: from the school's front (where they get on) the same way round, to the school's front again
+        afternoon: route(lap({ ...toSchool, key: 'school', dwell: true }).map((p, i) => (i === 0 ? { ...p, key: 'school', dwell: true } : p)), BELL, HOME_BY),
+        out: route([park, { x: stop.x, y: LBW }], BELL - 0.02, BELL),
+        in1: route([stop, { x: stop.x - 46, y: LBW }, { ...park, rev: true }], ARRIVE + 0.014, ARRIVE + 0.014 + 0.02),
+        in2: route([stop, { x: stop.x - 46, y: LBW }, { ...park, rev: true }], HOME_BY, HOME_BY + 0.02),
       });
     }
   }
 
-  // Where a bus is at the moment `at` of the day: parked in the school's lot, out of it and along the road to the school's front a
-  // little before it is wanted, on its route, and back into the lot when it is not in use.
+  // Where a bus is at the moment `at` of the day, and which way it points: in its place in front of the school, out of it (a little before the
+  // children come out), round the street, at the school's front, and backed into its place (it passes it, and reverses in, side on).
   const DRIVE = 0.02;
   function busAt(bus, at) {
-    const s = bus.school, lot = bus.park, front = { x: s.cx, y: LANE_Y }, out = [lot, { x: lot.x, y: LANE_Y }, front], back = [...out].reverse();
-    const road = (x) => ({ x, y: LANE_Y });
-    if (at < GO - DRIVE) return lot;
-    if (at < GO) return along(out, (at - (GO - DRIVE)) / DRIVE);
-    if (at < ARRIVE) return road(bus.morning.x(at));
-    if (at < ARRIVE + 0.014) return front;
-    if (at < ARRIVE + 0.014 + DRIVE) return along(back, (at - ARRIVE - 0.014) / DRIVE);
-    if (at < BELL - DRIVE) return lot;
-    if (at < BELL) return along(out, (at - (BELL - DRIVE)) / DRIVE);
-    if (at < HOME_BY) return road(bus.afternoon.x(at));
-    if (at < HOME_BY + DRIVE) return along(back, (at - HOME_BY) / DRIVE);
-    return lot;
+    const parked = { x: bus.park.x, y: bus.park.y, hx: -1, hy: 0 };
+    if (at < GO) return parked;
+    if (at < ARRIVE) return bus.morning.at(at);
+    if (at < ARRIVE + 0.014) return { x: bus.stop.x, y: bus.stop.y, hx: -1, hy: 0 };
+    if (at < ARRIVE + 0.014 + DRIVE) return bus.in1.at(at);
+    if (at < BELL - DRIVE) return parked;
+    if (at < BELL) return bus.out.at(at);
+    if (at < HOME_BY) return bus.afternoon.at(at);
+    if (at < HOME_BY + DRIVE) return bus.in2.at(at);
+    return parked;
   }
 
   // Where somebody is at the moment u of the day, and how they got there: 'home', 'walk', 'ride' (on the bus) or 'school'.
@@ -169,15 +229,17 @@
       if (at < BELL + time) return { ...along([...path].reverse(), (at - BELL) / time), mode: 'walk', s: 1 };
       return { ...a, mode: 'home', s: 1 };
     }
-    const slot = s.students.indexOf(id), ride = (x) => ({ x: x - 27 + (slot % 6) * 11, y: LANE_Y - 7, mode: 'ride', s: 0.5 });
+    const slot = s.students.indexOf(id), ride = (p) => (Math.abs(p.hx) >= Math.abs(p.hy)
+      ? { x: p.x - 27 + (slot % 6) * 11, y: p.y - 7, mode: 'ride', s: 0.5 }            // side on: along the windows
+      : { x: p.x - 9 + (slot % 3) * 9, y: p.y - 11, mode: 'ride', s: 0.45 });         // end on: in the windscreen
     const [ma, mb] = bus.morning.dwells.get(home.i), [aa, ab] = bus.afternoon.dwells.get(home.i), [sa, sb] = bus.afternoon.dwells.get('school');
     const onTime = (a0, b0, f) => a0 + (b0 - a0) * f;
     if (at < onTime(ma, mb, 0.6)) return at < ma ? { ...a, mode: 'home', s: 1 } : { ...along([a, { x: a.x, y: WALK_Y }, { x: home.cx, y: CURB_Y }], (at - ma) / ((mb - ma) * 0.6)), mode: 'walk', s: 1 };
-    if (at < ARRIVE) return ride(bus.morning.x(at));
-    if (at < ARRIVE + 0.014) return { ...along([{ x: s.cx, y: CURB_Y }, { x: b.x, y: WALK_Y }, b], (at - ARRIVE) / 0.014), mode: 'walk', s: 1 };
+    if (at < ARRIVE) return ride(bus.morning.at(at));
+    if (at < ARRIVE + 0.014) return { ...along([{ x: bus.stop.x, y: CURB_Y + DY }, { x: b.x, y: WALK_Y + DY }, b], (at - ARRIVE) / 0.014), mode: 'walk', s: 1 };
     if (at < BELL) return { ...b, mode: 'school', s: 1 };
-    if (at < onTime(sa, sb, 0.6)) return { ...along([b, { x: b.x, y: WALK_Y }, { x: s.cx, y: CURB_Y }], (at - BELL) / ((sb - sa) * 0.6)), mode: 'walk', s: 1 };
-    if (at < aa) return ride(bus.afternoon.x(at));
+    if (at < onTime(sa, sb, 0.6)) return { ...along([b, { x: b.x, y: WALK_Y + DY }, { x: bus.stop.x, y: CURB_Y + DY }], (at - BELL) / ((sb - sa) * 0.6)), mode: 'walk', s: 1 };
+    if (at < aa) return ride(bus.afternoon.at(at));
     if (at < onTime(aa, ab, 0.85)) return { ...along([{ x: home.cx, y: CURB_Y }, { x: a.x, y: WALK_Y }, a], (at - aa) / ((ab - aa) * 0.85)), mode: 'walk', s: 1 };
     return { ...a, mode: 'home', s: 1 };
   }
@@ -185,7 +247,8 @@
   // ---------------------------------------------------------------------------------------------- drawing
   const svg = $('street');
   const layers = {};
-  for (const name of ['back', 'ground', 'places', 'buses', 'people']) layers[name] = mk('g', { id: `layer-${name}` }, svg);
+  for (const name of ['back', 'ground', 'places', 'row2', 'buses', 'people']) layers[name] = mk('g', { id: `layer-${name}` }, svg);
+  layers.row2.setAttribute('transform', `translate(0 ${DY})`);     // the second row of buildings: the first moved down
   const defs = mk('defs', {}, svg);
   const clip = mk('clipPath', { id: 'face' }, defs); mk('circle', { r: 16 }, clip);
   const clear = (g) => { while (g.firstChild) g.removeChild(g.firstChild); };
@@ -198,7 +261,7 @@
       // brick red, a taller flagpole, the neon sign in the middle of the front. Each carries its name in white on the dark bar across its top.
       // A school nobody attends is the town's "Empty building" (Individuals.IsEmptyBuilding): shuttered, and it takes whoever is dropped on it.
       const st = staging.get(s.id), growing = st?.kind === 'up' && performance.now() - st.at < GROW_MS;
-      const g = mk('g', { class: `school${s.big ? ' big' : ''}${s.empty ? ' empty' : ''}${growing ? ' grow' : ''}`, 'data-school': s.id }, layers.places), top = s.big ? 122 : 186, roof = top - 14;
+      const g = mk('g', { class: `school${s.big ? ' big' : ''}${s.empty ? ' empty' : ''}${growing ? ' grow' : ''}`, 'data-school': s.id }, layers.row2), top = s.big ? 122 : 186, roof = top - 14;
       if (growing) g.style.animationDelay = `-${Math.round(performance.now() - st.at)}ms`;
       if (s.empty) mk('title', {}, g).textContent = `${s.label}: an empty building, nobody attends yet. Drop somebody here and they will.`;
       mk('rect', { x: s.x, y: top, width: s.w, height: 252 - top, fill: s.big ? '#a8412f' : '#e3c27a', stroke: '#1c2a3a', 'stroke-width': 2 }, g);
@@ -206,15 +269,17 @@
       const sign = mk('text', { class: 'sign school-name', x: s.cx, y: roof + 18 }, g); sign.textContent = trim(s.label, Math.floor(s.w / 8));      // on the dark bar
       mk('rect', { x: s.cx - (s.big ? 16 : 12), y: DOOR_Y - (s.big ? 44 : 36), width: s.big ? 32 : 24, height: s.big ? 44 : 36, fill: '#7a4a2b', stroke: '#1c2a3a', 'stroke-width': 1.5 }, g);
       const rows = s.big ? [top + 20, top + 86] : [top + 22];
-      for (const wy of rows) for (let wx = s.x + 16; wx < s.x + s.w - 30; wx += 44) if (Math.abs(wx + 11 - s.cx) > (s.big ? 38 : 26)) mk('rect', { class: 'window', x: wx, y: wy, width: 22, height: 22 }, g);
+      s.windowRects = [];
+      for (const wy of rows) for (let wx = s.x + 16; wx < s.x + s.w - 30; wx += 44) if (Math.abs(wx + 11 - s.cx) > (s.big ? 38 : 26)) { mk('rect', { class: 'window', x: wx, y: wy, width: 22, height: 22 }, g); s.windowRects.push({ x: wx, y: wy, width: 22, height: 22 }); }
+      s.windowRects.push({ x: s.cx - (s.big ? 16 : 12), y: DOOR_Y - (s.big ? 44 : 36), width: s.big ? 32 : 24, height: s.big ? 44 : 36 });          // the front door is a place to be seen too
       mk('line', { x1: s.cx, x2: s.cx, y1: roof, y2: roof - 40, stroke: '#1c2a3a', 'stroke-width': 2 }, g);
       mk('polygon', { points: `${s.cx},${roof - 40} ${s.cx + 30},${roof - 31} ${s.cx},${roof - 22}`, fill: s.big ? '#d83a2e' : '#4b32c3' }, g);
       playground(g, s.x + s.w + 10, s.play / 150);
-      if (s.big) parkingLot(g, s.x + s.w + 10);
+      if (s.big) parkingLot(g, s.lotX - 48);          // in front of the school, to the left of the front door
       neon(g, s, s.big ? top + 44 : top + 12);
     },
     building(b) {
-      const g = mk('g', { class: 'building', 'data-building': b.id }, layers.places);
+      const g = mk('g', { class: 'building', 'data-building': b.id }, layers.row2);
       mk('rect', { x: b.x, y: 178, width: b.w, height: 74, fill: '#cdbf9f', stroke: '#1c2a3a', 'stroke-width': 2 }, g);
       mk('rect', { x: b.x - 5, y: 170, width: b.w + 10, height: 10, fill: '#7c7566', stroke: '#1c2a3a', 'stroke-width': 2 }, g);
       mk('rect', { x: b.cx - 11, y: DOOR_Y - 32, width: 22, height: 32, fill: '#5b6b7d', stroke: '#1c2a3a', 'stroke-width': 1.5 }, g);
@@ -248,10 +313,10 @@
   function parkingLot(parent, x0) {
     const g = mk('g', { class: 'parking-lot' }, parent);
     mk('title', {}, g).textContent = 'The school bus parks here when it is not in use';
-    mk('rect', { x: x0, y: 256, width: 150, height: 30, rx: 3, fill: '#5c6672', stroke: '#1c2a3a', 'stroke-width': 1.5 }, g);
-    for (const x of [x0 + 4, x0 + 146]) mk('line', { x1: x, x2: x, y1: 258, y2: 284, stroke: '#f4f8fb', 'stroke-width': 2 }, g);
-    mk('line', { x1: x0 + 4, x2: x0 + 146, y1: 258, y2: 258, stroke: '#f4f8fb', 'stroke-width': 1.5, 'stroke-dasharray': '10 6' }, g);
-    const word = mk('text', { class: 'lot-sign', x: x0 + 75, y: 283 }, g); word.textContent = 'BUS';
+    mk('rect', { x: x0, y: 256, width: 96, height: 30, rx: 3, fill: '#5c6672', stroke: '#1c2a3a', 'stroke-width': 1.5 }, g);
+    for (const x of [x0 + 3, x0 + 93]) mk('line', { x1: x, x2: x, y1: 258, y2: 284, stroke: '#f4f8fb', 'stroke-width': 2 }, g);
+    mk('line', { x1: x0 + 3, x2: x0 + 93, y1: 258, y2: 258, stroke: '#f4f8fb', 'stroke-width': 1.5, 'stroke-dasharray': '10 6' }, g);
+    const word = mk('text', { class: 'lot-sign', x: x0 + 48, y: 283 }, g); word.textContent = 'BUS';
   }
   // BIG is a neon sign in the middle of the building. When the school becomes big it flickers on, when it stops being big it flickers
   // out (and stays dark until the street is drawn again): for FLICKER_MS, and a drawing of the street while it is going on joins it
@@ -288,7 +353,7 @@
   }
 
   function drawStatic() {
-    for (const n of ['back', 'ground', 'places', 'buses']) clear(layers[n]);
+    for (const n of ['back', 'ground', 'places', 'row2', 'buses']) clear(layers[n]);
     svg.setAttribute('viewBox', `0 0 ${L.W} ${H}`);
     const sky = mk('rect', { id: 'sky', x: 0, y: 0, width: L.W, height: 300, fill: '#8ecbff' }, layers.back);
     mk('circle', { id: 'sun', r: 22, fill: '#ffe27a' }, layers.back);
@@ -299,13 +364,22 @@
       mk('polygon', { points: pts.join(' '), fill: colour }, layers.back);
       for (let x = -40, k = r * 3; x < L.W + step; x += step, k++) { const peak = height * (0.55 + 0.45 * Math.abs(Math.sin(k * 1.7))); mk('polygon', { points: `${x + step / 2},${250 - peak} ${x + step / 2 - 16},${250 - peak + 26} ${x + step / 2 + 16},${250 - peak + 26}`, fill: '#fff' }, layers.back); }
     });
-    // ground: lawns, sidewalk, road, the far side
-    mk('rect', { x: 0, y: 250, width: L.W, height: 36, fill: '#f4f8fb' }, layers.ground);
-    mk('rect', { x: 0, y: 286, width: L.W, height: 14, fill: '#dfe7ef' }, layers.ground);
-    mk('rect', { x: 0, y: 300, width: L.W, height: 52, fill: '#4a5562' }, layers.ground);
-    mk('line', { x1: 0, x2: L.W, y1: 326, y2: 326, stroke: '#f4d35e', 'stroke-width': 3, 'stroke-dasharray': '26 18' }, layers.ground);
-    mk('rect', { x: 0, y: 352, width: L.W, height: 12, fill: '#dfe7ef' }, layers.ground);
-    mk('rect', { x: 0, y: 364, width: L.W, height: H - 364, fill: '#f8fbfd' }, layers.ground);
+    // The ground: snow everywhere under the mountains, and the street, a U: the road under the houses, the road down the right side, the road
+    // under the second row (the second row's strips are the first's moved down by DY). Zebra stripes where the children cross, at the side of each building.
+    mk('rect', { x: 0, y: 250, width: L.W, height: H - 250, fill: '#f4f8fb' }, layers.ground);
+    const RX0 = L.RX - 26, RX1 = L.RX + 26;
+    for (const dy of [0, DY]) {
+      mk('rect', { x: 0, y: 286 + dy, width: L.W, height: 14, fill: '#dfe7ef' }, layers.ground);
+      mk('rect', { x: 0, y: 352 + dy, width: L.W, height: 12, fill: '#dfe7ef' }, layers.ground);
+      mk('rect', { x: 0, y: 300 + dy, width: RX1, height: 52, fill: '#4a5562' }, layers.ground);
+      mk('line', { x1: 0, x2: L.RX, y1: 326 + dy, y2: 326 + dy, stroke: '#f4d35e', 'stroke-width': 3, 'stroke-dasharray': '26 18' }, layers.ground);
+    }
+    mk('rect', { x: RX0, y: 300, width: 52, height: 52 + DY, fill: '#4a5562' }, layers.ground);
+    mk('line', { x1: L.RX, x2: L.RX, y1: 326, y2: 326 + DY, stroke: '#f4d35e', 'stroke-width': 3, 'stroke-dasharray': '26 18' }, layers.ground);
+    for (const st of [...L.schools, ...L.buildings]) {
+      const z = mk('g', { class: 'zebra' }, layers.ground);
+      for (let yy = 304; yy < 350; yy += 9) mk('rect', { x: st.zx - 15, y: yy, width: 30, height: 5, fill: '#fff', opacity: 0.92 }, z);
+    }
     drawTrees();
     for (const h of L.houses) {
       const g = mk('g', { class: 'house', 'data-house': h.i }, layers.places);
@@ -318,14 +392,67 @@
       h.windows = [h.x + 14, h.x + h.w - 36].map((wx) => mk('rect', { class: 'window', x: wx, y: HOUSE_TOP + 14, width: 22, height: 20 }, g));
     }
     for (const st of [...L.schools, ...L.buildings]) STRUCTURES[st.kind](st);
+    // Inside a school somebody is behind its wall: they show only where there is a window (or the open front door), in the street's own coordinates.
+    for (const old of [...defs.querySelectorAll('clipPath[id^="in-"]')]) old.remove();
+    L.schools.forEach((st, i) => {
+      st.clipId = `in-${i}`;
+      const c = mk('clipPath', { id: st.clipId }, defs);
+      for (const r of st.windowRects || []) mk('rect', { ...r, y: r.y + DY }, c);
+    });
     buses = [...L.buses.values()].map((b) => {
       const g = mk('g', { class: 'bus', 'data-bus': b.school.id }, layers.buses);
-      mk('rect', { x: -42, y: -22, width: 84, height: 30, rx: 7, fill: '#f6c21a', stroke: '#1c2a3a', 'stroke-width': 2 }, g);
-      for (let i = 0; i < 6; i++) mk('rect', { x: -36 + i * 12, y: -18, width: 9, height: 12, fill: '#cfe8ff', stroke: '#1c2a3a', 'stroke-width': 1 }, g);
-      for (const wx of [-26, 26]) mk('circle', { cx: wx, cy: 9, r: 6, fill: '#1c2a3a' }, g);
-      g.setAttribute('transform', `translate(${b.park.x} ${b.park.y})`);
-      return { g, bus: b };
+      const inner = mk('g', { class: 'bus-body' }, g);
+      mk('ellipse', { cx: 0, cy: 14, rx: 40, ry: 3.5, fill: 'rgba(0,0,0,0.25)' }, inner);
+      const views = busViews(inner);
+      const p0 = busAt(b, u);
+      return { g, bus: b, views, h: { x: p0.hx, y: p0.hy } };
     });
+  }
+
+  // A school bus from three sides (the street is a front view, so a bus on a road that runs along it is seen from the side, and on the
+  // one that runs down it from the front or the back): side on (and the same turned the other way), nose on, and tail on. The one that is
+  // shown is the one that faces the way the bus is going; round a corner they blend.
+  function busViews(parent) {
+    const ink = { stroke: '#1c2a3a', 'stroke-width': 1.5, 'stroke-linejoin': 'round' }, YEL = '#f6c21a', GLASS = '#cfe8ff';
+    const sideR = mk('g', { opacity: 0 }, parent), sideL = mk('g', { opacity: 0 }, parent), front = mk('g', { opacity: 0 }, parent), back = mk('g', { opacity: 0 }, parent);
+    const buildSide = (host, flip) => {
+      const g = mk('g', flip ? { transform: 'scale(-1 1)' } : {}, host);
+      mk('polygon', { points: '-45,-18 -41,-23 27,-23 32,-14 44,-11 46,10 -45,10', fill: YEL, ...ink }, g);
+      for (const y of [-3, 1]) mk('line', { x1: -45, x2: 45, y1: y, y2: y, stroke: '#1c2a3a', 'stroke-width': 1.3 }, g);
+      for (let i = 0; i < 6; i++) mk('rect', { x: -38 + i * 11.2, y: -19, width: 9, height: 11, rx: 1.5, fill: GLASS, stroke: '#1c2a3a', 'stroke-width': 1 }, g);
+      mk('polygon', { points: '28,-19 32,-12 32,-5 28,-5', fill: GLASS, stroke: '#1c2a3a', 'stroke-width': 1 }, g);
+      mk('rect', { x: 27, y: -26, width: 5, height: 3, fill: '#e53935', stroke: '#1c2a3a', 'stroke-width': 0.8 }, g);
+      mk('rect', { x: -44, y: -26, width: 5, height: 3, fill: '#e53935', stroke: '#1c2a3a', 'stroke-width': 0.8 }, g);
+      const word = mk('text', { x: -8, y: 7.5, 'text-anchor': 'middle', 'font-size': 5.6, 'font-weight': 700, fill: '#1c2a3a', 'font-family': 'Figtree, system-ui, sans-serif', 'letter-spacing': 0.6, ...(flip ? { transform: 'scale(-1 1)' } : {}) }, g); word.textContent = 'SCHOOL BUS';
+      mk('circle', { cx: 44.5, cy: -3, r: 2.4, fill: '#ffe27a', stroke: '#1c2a3a', 'stroke-width': 0.8 }, g);
+      mk('rect', { x: -47, y: -6, width: 3, height: 6, fill: '#e53935', stroke: '#1c2a3a', 'stroke-width': 0.8 }, g);
+      mk('rect', { x: 44, y: 6, width: 5, height: 4, rx: 1, fill: '#1c2a3a' }, g);
+      mk('rect', { x: -49, y: 6, width: 5, height: 4, rx: 1, fill: '#1c2a3a' }, g);
+      for (const wx of [-27, 27]) { mk('circle', { cx: wx, cy: 10, r: 7, fill: '#1c2a3a' }, g); mk('circle', { cx: wx, cy: 10, r: 2.8, fill: '#9aa5b1' }, g); }
+    };
+    buildSide(sideR, false); buildSide(sideL, true);
+    // nose on
+    mk('rect', { x: -20, y: -28, width: 40, height: 38, rx: 7, fill: YEL, ...ink }, front);
+    mk('rect', { x: -15, y: -24, width: 30, height: 18, rx: 2, fill: GLASS, stroke: '#1c2a3a', 'stroke-width': 1.2 }, front);
+    mk('line', { x1: 0, x2: 0, y1: -24, y2: -6, stroke: '#1c2a3a', 'stroke-width': 1.2 }, front);
+    for (const x of [-15, 15]) mk('circle', { cx: x, cy: -29, r: 2.4, fill: '#e53935', stroke: '#1c2a3a', 'stroke-width': 0.8 }, front);
+    mk('line', { x1: -20, x2: 20, y1: -2, y2: -2, stroke: '#1c2a3a', 'stroke-width': 1.3 }, front);
+    for (const x of [-13, 13]) mk('circle', { cx: x, cy: 3, r: 3.2, fill: '#ffe27a', stroke: '#1c2a3a', 'stroke-width': 1 }, front);
+    mk('rect', { x: -7, y: 0, width: 14, height: 8, rx: 1.5, fill: '#1c2a3a' }, front);
+    mk('rect', { x: -22, y: 7, width: 44, height: 4, rx: 1.5, fill: '#1c2a3a' }, front);
+    for (const x of [-25, 20]) mk('rect', { x, y: 3, width: 5, height: 11, rx: 1.5, fill: '#1c2a3a' }, front);
+    for (const x of [-25, 21]) mk('rect', { x, y: -19, width: 4, height: 8, rx: 1, fill: '#1c2a3a' }, front);
+    // tail on
+    mk('rect', { x: -20, y: -28, width: 40, height: 38, rx: 7, fill: YEL, ...ink }, back);
+    mk('rect', { x: -15, y: -24, width: 30, height: 14, rx: 2, fill: GLASS, stroke: '#1c2a3a', 'stroke-width': 1.2 }, back);
+    for (const x of [-5, 5]) mk('line', { x1: x, x2: x, y1: -24, y2: -10, stroke: '#1c2a3a', 'stroke-width': 1 }, back);
+    for (const x of [-15, 15]) mk('circle', { cx: x, cy: -29, r: 2.4, fill: '#e53935', stroke: '#1c2a3a', 'stroke-width': 0.8 }, back);
+    mk('rect', { x: -14, y: -8, width: 28, height: 12, rx: 1.5, fill: 'none', stroke: '#1c2a3a', 'stroke-width': 1.1 }, back);
+    const rear = mk('text', { x: 0, y: -1, 'text-anchor': 'middle', 'font-size': 5, 'font-weight': 700, fill: '#1c2a3a', 'font-family': 'Figtree, system-ui, sans-serif' }, back); rear.textContent = 'SCHOOL BUS';
+    for (const x of [-18, 12]) mk('rect', { x, y: 3, width: 6, height: 5, rx: 1, fill: '#e53935', stroke: '#1c2a3a', 'stroke-width': 0.8 }, back);
+    mk('rect', { x: -22, y: 7, width: 44, height: 4, rx: 1.5, fill: '#1c2a3a' }, back);
+    for (const x of [-25, 20]) mk('rect', { x, y: 3, width: 5, height: 11, rx: 1.5, fill: '#1c2a3a' }, back);
+    return { sideR, sideL, front, back };
   }
 
   const COATS = ['#e8573b', '#3b8ee8', '#46b36b', '#f0b429', '#a05bd6', '#2fb5b0', '#e86aa6', '#8a6d3b'];
@@ -342,11 +469,12 @@
     return { torso: parent, legL, legR, armL, armR };
   }
   function syncPeople() {
-    for (const [id, p] of people) if (!plan.people.some((q) => q.id === id)) { p.g.remove(); people.delete(id); }
+    for (const [id, p] of people) if (!plan.people.some((q) => q.id === id)) { p.wrap.remove(); people.delete(id); }
     for (const q of plan.people) {
       let p = people.get(q.id);
       if (!p) {
-        const g = mk('g', { class: 'person', 'data-person': q.id }, layers.people);
+        const wrap = mk('g', { class: 'clipper' }, layers.people);          // in the street's coordinates, so it can show only the windows of a school
+        const g = mk('g', { class: 'person', 'data-person': q.id }, wrap);
         // A body under the head (South Park's: a big head on a small body): a coat, arms and legs that swing when they walk. It is drawn
         // first, so the head is over it; the colour of the coat is the person's own, from their name.
         const parts = bodyOf(g, q.id);
@@ -356,7 +484,7 @@
         if (q.image) { const img = mk('image', { href: q.image, x: -16, y: -16, width: 32, height: 32, preserveAspectRatio: 'xMidYMin slice', 'clip-path': 'url(#face)' }, body); img.setAttribute('referrerpolicy', 'no-referrer'); }
         const name = mk('text', { class: 'name', y: 52 }, g); name.textContent = q.label;
         // Inside the house, where they are small, the name is bigger in proportion and white, so it stands out against the wall.
-        const inside = mk('text', { class: 'name-in', y: 35 }, g); inside.textContent = q.label;
+        const inside = mk('text', { class: 'name-in', y: 31 }, g); inside.textContent = q.label;
         mk('title', {}, g);
         // The pencil, as on the town's graph: pointed at (or pressed), that person's card opens right here, beside them. It is the town page's
         // own card (that page, framed: ?frame=card), never a card in some other part of the screen.
@@ -374,18 +502,20 @@
         g.addEventListener('pointerdown', (e) => startDrag(q.id, e));
         g.addEventListener('pointerenter', () => highlight(q.id, true));
         g.addEventListener('pointerleave', () => highlight(q.id, false));
-        p = { g, cur: null, parts };
+        p = { g, wrap, cur: null, parts };
         people.set(q.id, p);
       }
       p.g.querySelector('title').textContent = `${q.label}: ${(plan.why[q.id] || []).join('; ')}`;
       // A child at a big school wears a little bus on their picture: the bus takes them there and back.
       const badge = p.g.querySelector('.badge');
       if (q.bigSchool && !badge) {
-        const b = mk('g', { class: 'badge', transform: 'translate(11 11)' }, p.g.querySelector('.body'));
-        mk('circle', { r: 9, fill: '#fff', stroke: '#1c2a3a', 'stroke-width': 1.5 }, b);
-        mk('rect', { x: -7, y: -4.5, width: 14, height: 8, rx: 2, fill: '#f6c21a', stroke: '#1c2a3a', 'stroke-width': 1 }, b);
-        for (const wx of [-5, -1.5, 2]) mk('rect', { x: wx, y: -3, width: 3, height: 3, fill: '#cfe8ff' }, b);
-        for (const wx of [-4, 4]) mk('circle', { cx: wx, cy: 4, r: 1.7, fill: '#1c2a3a' }, b);
+        // A bright orange disc with a white bus on it and a white rim: a badge, which cannot be taken for the colour of somebody's clothes.
+        const b = mk('g', { class: 'badge', transform: 'translate(13 13)' }, p.g.querySelector('.body'));
+        mk('circle', { r: 12.5, fill: '#fff', stroke: '#1c2a3a', 'stroke-width': 1.5 }, b);
+        mk('circle', { r: 10, fill: '#ff6a00' }, b);
+        mk('rect', { x: -7.5, y: -5, width: 15, height: 9, rx: 2.2, fill: '#fff' }, b);
+        for (const wx of [-5.5, -1.3, 2.9]) mk('rect', { x: wx, y: -3.4, width: 3.2, height: 3.2, rx: 0.6, fill: '#ff6a00' }, b);
+        for (const wx of [-4.2, 4.2]) mk('circle', { cx: wx, cy: 4.6, r: 1.9, fill: '#fff', stroke: '#ff6a00', 'stroke-width': 0.8 }, b);
         mk('title', {}, b).textContent = 'Goes to a big school: the school bus takes them there and back';
       } else if (!q.bigSchool && badge) badge.remove();
     }
@@ -416,7 +546,7 @@
     e.preventDefault();
     drag = { id, from: plan.attends[id] ?? null, home: L.home.get(id).i, mode: where(id, u).mode, pointer: e.pointerId, pos: toSvg(e) };
     p.g.classList.add('dragging');
-    layers.people.append(p.g);
+    layers.people.append(p.wrap);
     svg.setPointerCapture(e.pointerId);
     svg.classList.add('dragging');
   }
@@ -547,9 +677,15 @@
   // At school the children play in the playground (the day's time at school is play): on the swings, up the ladder and down the slide, on the
   // seesaw, or running about in the sand, each kind for the next child in turn. The place is in the playground's own coordinates (150 wide,
   // its ground at 252), scaled with the playground, so a small school's smaller playground has them smaller and closer.
+  // The way in from the front of a school to its playground: to the front door, up inside, along behind the wall at the height of the
+  // windows, down at the far side and out of the wall into the playground. They go back the same way.
+  function schoolPath(s, b) {
+    const row = 219 + DY, x0 = s.x + s.w + 10;
+    return [{ x: b.x, y: b.y }, { x: s.cx, y: LAWN_Y + DY }, { x: s.cx, y: 232 + DY }, { x: s.cx, y: row }, { x: s.x + s.w - 14, y: row }, { x: s.x + s.w - 14, y: 240 + DY }, { x: s.x + s.w + 8, y: 244 + DY }, { x: x0 + 8, y: 238 + DY }];
+  }
   function playSpot(id, sec) {
     const s = L.school.get(id), j = Math.max(0, s.students.indexOf(id)), k = s.play / 150, x0 = s.x + s.w + 10, ph = j * 1.9;
-    const at = (lx, ly) => ({ x: x0 + lx * k, y: 252 + (ly - 252) * k, s: 0.5 + 0.12 * k });
+    const at = (lx, ly) => ({ x: x0 + lx * k, y: 252 + DY + (ly - 252) * k, s: 0.5 + 0.12 * k });
     const lerp = (a, b, f) => a + (b - a) * f;
     switch (j % 6) {
       case 0: case 1: { const a = Math.sin(sec * 2.3 + ph); return at((j % 6 ? 36 : 20) + a * 8, 213 + (1 - Math.cos(a)) * 6); }            // a swing
@@ -588,33 +724,52 @@
       if (!p.cur) { p.cur = t.mode === 'home' ? { ...nest } : { x: t.x, y: t.y }; p.inside = t.mode === 'home'; }
       const near = (a, b) => Math.hypot(a.x - b.x, a.y - b.y) < 7;
       let goal = t;
-      const playing = t.mode === 'school' && L.school.get(id)?.play;
-      if (playing) goal = playSpot(id, performance.now() / 1000);
+      // At school: stand at the front (to be seen, and moved), walk in through the front door, along behind the wall (they show at the
+      // windows) and out at the side to the playground; play; and back the same way to stand at the front again.
+      const sch = t.mode === 'school' ? L.school.get(id) : null;
+      let phase = 0;
+      if (sch?.play) { const { t1, t2, t3, t4 } = schoolTimes(); phase = u < t1 ? 0 : u < t2 ? 1 : u < t3 ? 2 : u < t4 ? 3 : 4; }
+      const playing = phase === 2;
+      if (sch?.play && phase >= 1 && phase <= 3) {
+        const { t1, t2, t3, t4 } = schoolTimes(), path = schoolPath(sch, t);
+        goal = phase === 1 ? along(path, (u - t1) / TRANSIT) : phase === 3 ? along([...path].reverse(), (u - t3) / TRANSIT) : playSpot(id, performance.now() / 1000);
+        if (phase === 2) goal = playSpot(id, performance.now() / 1000);
+      }
       if (t.mode === 'home') { goal = p.inside ? nest : door; if (!p.inside && near(p.cur, door)) p.inside = true; }
       else if (p.inside) { goal = door; if (near(p.cur, door)) p.inside = false; }
       if (drag?.id === id) p.cur = { x: drag.pos.x, y: drag.pos.y - 6 };            // carried by the pointer
       else if (!p.hold) { p.cur.x += (goal.x - p.cur.x) * alpha; p.cur.y += (goal.y - p.cur.y) * alpha; }
       // How big they are comes from how far out of the house they are: small inside, full size on the lawn.
-      const grown = drag?.id === id || playing ? 1 : Math.max(0, Math.min(1, (p.cur.y - nest.y) / (LAWN_Y - nest.y)));
-      const wantSize = playing ? goal.s : INSIDE + (1 - INSIDE) * grown;
+      const grown = drag?.id === id || sch ? 1 : Math.max(0, Math.min(1, (p.cur.y - nest.y) / (LAWN_Y - nest.y)));
+      // Behind a school's wall (in it, and not yet out at the side) they show only at its windows and door.
+      let clipId = null;
+      for (const s2 of L.schools) if (p.cur.x >= s2.x && p.cur.x <= s2.x + s2.w && p.cur.y < 246 + DY && p.cur.y > (s2.big ? 122 : 186) + DY) { clipId = s2.clipId; break; }
+      if (clipId) p.wrap.setAttribute('clip-path', `url(#${clipId})`); else p.wrap.removeAttribute('clip-path');
+      const yard = sch?.play && p.cur.x > sch.x + sch.w;
+      const wantSize = clipId ? 0.5 : (sch?.play && phase >= 1) && yard ? 0.5 + 0.12 * sch.play / 150 : sch && phase === 2 ? goal.s : INSIDE + (1 - INSIDE) * grown;
       p.size = p.size === undefined ? wantSize : p.size + (wantSize - p.size) * alpha;
       const size = p.size;
       p.parts.torso.setAttribute('opacity', String(Math.max(0, Math.min(1, (grown - 0.45) / 0.4))));
       p.g.classList.toggle('tiny', grown < 0.6);
       const bob = t.mode === 'walk' ? Math.sin(performance.now() / 70 + id.length) * 2 : 0;
       p.g.setAttribute('transform', `translate(${p.cur.x.toFixed(1)} ${(p.cur.y + bob).toFixed(1)}) scale(${drag?.id === id ? 1.15 : size * t.s})`);
-      p.g.querySelector('.name').style.display = t.mode === 'ride' || grown < 0.85 ? 'none' : '';
-      p.g.querySelector('.name-in').style.display = t.mode === 'ride' || grown >= 0.85 ? 'none' : '';
+      const big = grown >= 0.85 && size > 0.8;
+      p.g.querySelector('.name').style.display = t.mode === 'ride' || clipId || !big ? 'none' : '';
+      p.g.querySelector('.name-in').style.display = t.mode === 'ride' || clipId || big ? 'none' : '';
       p.g.dataset.mode = t.mode;
       // Walking: legs and arms swing, the other way round from each other; standing or riding, they hang still.
-      const swing = t.mode === 'walk' ? Math.sin(performance.now() / 95 + id.length * 1.7) * 28 : 0;
+      const swing = t.mode === 'walk' || (sch && (phase === 1 || phase === 3)) ? Math.sin(performance.now() / 95 + id.length * 1.7) * 28 : 0;
       p.parts.legL.setAttribute('transform', `translate(-4 33) rotate(${swing})`); p.parts.legR.setAttribute('transform', `translate(4 33) rotate(${-swing})`);
       p.parts.armL.setAttribute('transform', `translate(-9 17) rotate(${-swing * 0.8})`); p.parts.armR.setAttribute('transform', `translate(9 17) rotate(${swing * 0.8})`);
     }
     for (const h of L.houses) for (const w of h.windows) w.classList.toggle('occupied', home.has(h.i));
-    for (const { g, bus } of buses) {
-      const p = busAt(bus, u);
-      g.setAttribute('transform', `translate(${p.x.toFixed(1)} ${p.y.toFixed(1)})`);
+    for (const b of buses) {
+      const p = busAt(b.bus, u), k = 1 - Math.exp(-dt * 9);
+      // The way it points turns gradually (round a corner, round the end of the street, backing into its place), and the view shown is the blend.
+      b.h.x += (p.hx - b.h.x) * k; b.h.y += (p.hy - b.h.y) * k;
+      const w = { sideR: Math.max(0, b.h.x), sideL: Math.max(0, -b.h.x), front: Math.max(0, b.h.y), back: Math.max(0, -b.h.y) }, sum = w.sideR + w.sideL + w.front + w.back || 1;
+      for (const [name, el] of Object.entries(b.views)) el.setAttribute('opacity', (w[name] / sum).toFixed(2));
+      b.g.setAttribute('transform', `translate(${p.x.toFixed(1)} ${p.y.toFixed(1)}) scale(0.86)`);
     }
   }
 
@@ -653,11 +808,16 @@
   });
   const guard = () => refresh().catch((e) => { console.error(e); say(e.message); });
   $('play').addEventListener('click', () => { playing = !playing; $('play').textContent = playing ? 'Pause' : 'Play'; $('play').setAttribute('aria-pressed', String(playing)); });
-  // The day runs at 4x; FF makes it 10x until it is pressed again. The choice is kept in this browser.
-  const FAST_KEY = 'southpark.street.fast';
-  try { fast = localStorage.getItem(FAST_KEY) === 'true'; } catch { /* a private window: not kept */ }
-  const setSpeed = () => { speed = fast ? 10 : 4; $('ff').setAttribute('aria-pressed', String(fast)); try { localStorage.setItem(FAST_KEY, String(fast)); } catch { /* not kept */ } };
-  $('ff').addEventListener('click', () => { fast = !fast; setSpeed(); });
+  // Three speeds: the day starts at 2x; the button makes it faster (>>, 4x), then fastest (>>>, 10x), then back to the first. Kept in this browser.
+  const SPEED_KEY = 'southpark.street.speed';
+  const LABELS = [['>>', 'Faster: the day runs at 4x'], ['>>>', 'Fastest: the day runs at 10x'], ['\u25B6', 'Back to normal: the day runs at 2x']];
+  try { level = Math.max(0, Math.min(2, Number(localStorage.getItem(SPEED_KEY)) || 0)); } catch { /* a private window: not kept */ }
+  const setSpeed = () => {
+    speed = SPEEDS[level];
+    const b = $('ff'); b.textContent = LABELS[level][0]; b.title = LABELS[level][1]; b.setAttribute('aria-label', LABELS[level][1]); b.setAttribute('aria-pressed', String(level > 0)); b.dataset.level = String(level);
+    try { localStorage.setItem(SPEED_KEY, String(level)); } catch { /* not kept */ }
+  };
+  $('ff').addEventListener('click', () => { level = (level + 1) % SPEEDS.length; setSpeed(); });
   setSpeed();
   $('clock').addEventListener('input', (e) => { u = Number(e.target.value); });
   window.addEventListener('message', (e) => { if (e.origin === location.origin && e.data?.type === 'erb-look') guard(); });
