@@ -435,6 +435,7 @@ previous app. And, the same day: "the new app should be at a different route. Li
   house to undo) is the street's own state in `localStorage` (`southpark.street.apart`): the town has no fact for where people live, so none
   is written. One parent of the house a walking child is at, who is not at school, walks with them (`L.escort`: there, home, to school at the
   bell, home together; the walk takes at most 0.12 of the day so there is time to go and come back).
+- **A student wears a graduation cap on a badge (2026-12-11; owner: "student credentials")**: anybody the model's `IsStudent` says is one (stated, or concluded by Domain and range) has a blue badge with a white mortarboard at the lower left of their picture, as the big school's bus badge is at the lower right (`.student-badge` beside `.badge` in `syncPeople`, `plan.people[].student`); both can be worn. `testing/app/street.test.mjs` holds both.
 - **Empty building (2026-12-10)**: a defined class of the town model (`Individuals.IsEmptyBuilding`: a school nobody attends; `FactPatterns` row
   `defined:isA:EmptyBuilding`, words `class-name-EmptyBuilding`), shown beside School on a card like Big school, never stated, and the same on all
   three engines (`testing/app/empty-building.test.mjs`). It is the town's alone: her ontology has no closed-world "nobody attends", and the town's

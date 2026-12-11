@@ -16,7 +16,7 @@ const SPE = 'SouthParkElementary';
 
 // A town as the model answers it, with only the columns the street reads.
 function town({ people, schools = [], parents = [], spouses = [], attends = [], big = [], bare = [] }) {
-  const ind = [...people, ...schools].map((id, i) => ({ IndividualId: id, Label: id, SortOrder: i, IsSchool: schools.includes(id) ? true : null, IsBigSchool: big.includes(id) ? true : null, StatedFactCount: schools.includes(id) || bare.includes(id) ? 0 : 1, BigSchoolAtLeast: 3, AttendsBigSchool: attends.some(([who, school]) => who === id && big.includes(school)) ? true : null }));
+  const ind = [...people, ...schools].map((id, i) => ({ IndividualId: id, Label: id, SortOrder: i, IsSchool: schools.includes(id) ? true : null, IsBigSchool: big.includes(id) ? true : null, StatedFactCount: schools.includes(id) || bare.includes(id) ? 0 : 1, BigSchoolAtLeast: 3, IsStudent: attends.some(([a]) => a === id) ? true : null, AttendsBigSchool: attends.some(([who, school]) => who === id && big.includes(school)) ? true : null }));
   return { tables: { Individuals: { rows: ind },
     Parenthoods: { rows: parents.map(([parent, child]) => ({ Parent: parent, Child: child, ParentOfHolds: true })) },
     Marriages: { rows: spouses.map(([a, b]) => ({ PartnerA: a, PartnerB: b })) },
@@ -59,6 +59,8 @@ test('the rules of the street: spouses live together, every child lives with the
   // A child at a big school carries the badge (the model's own AttendsBigSchool); a child at a small one, or at none, does not.
   const b = plan(town({ people: ['A', 'B', 'C'], schools: ['Big', 'Small'], attends: [['A', 'Big'], ['B', 'Small']], big: ['Big'] }));
   assert.deepEqual(b.people.map((x) => [x.id, x.bigSchool]), [['A', true], ['B', false], ['C', false]]);
+  // A student (the model's own IsStudent) is marked too, whatever school they are at; somebody who attends nowhere is not.
+  assert.deepEqual(b.people.map((x) => [x.id, x.student]), [['A', true], ['B', true], ['C', false]]);
   // A child who attends a place nothing says is a school yet is nobody's schoolchild, and the place is no house; the child still lives with the parent.
   const s = town({ people: ['A', 'B', 'Place'], parents: [['A', 'B']], attends: [['B', 'Place']] });
   assert.deepEqual(homes(plan(s)), ['A+B']);
@@ -200,6 +202,8 @@ test('children at school are dragged from one school to another: the town change
     assert.deepEqual(await page.run(`street.plan().people.filter((p) => p.bigSchool).map((p) => p.id).sort()`), ['Kyle', 'Shelly', 'Stan'], 'the three at the big school are marked');
     await page.until(`document.querySelectorAll('.person .badge').length === 3`, 'each wears the bus');
     assert.equal(await page.run(`document.querySelector('.person[data-person="Marvin"] .badge')`), null, 'and nobody else does');
+    await page.until(`document.querySelectorAll('.person .student-badge').length === 3`, 'each student wears the graduation cap');
+    assert.equal(await page.run(`document.querySelector('.person[data-person="Marvin"] .student-badge')`), null, 'and nobody who is no student does');
     await page.run(`for (const p of document.querySelectorAll('.person')) p.dataset.mode`);
     await page.until(`document.querySelector('.person[data-person="Kyle"]')?.dataset.mode === 'school'`, 'Kyle at school');
     await new Promise((r) => setTimeout(r, 800));

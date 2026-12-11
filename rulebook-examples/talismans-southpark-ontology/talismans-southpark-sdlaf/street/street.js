@@ -575,6 +575,19 @@
         for (const wx of [-4.2, 4.2]) mk('circle', { cx: wx, cy: 4.6, r: 1.9, fill: '#fff', stroke: '#ff6a00', 'stroke-width': 0.8 }, b);
         mk('title', {}, b).textContent = 'Goes to a big school: the school bus takes them there and back';
       } else if (!q.bigSchool && badge) badge.remove();
+      // A student (stated, or concluded by the town: Domain and range) wears a little graduation cap on a badge: their credentials, as the bus is
+      // the big school's. Blue with a white rim, on the other side of the picture from the bus, so both can be worn.
+      const cap = p.g.querySelector('.student-badge');
+      if (q.student && !cap) {
+        const b = mk('g', { class: 'student-badge', transform: 'translate(-13 13)' }, p.g.querySelector('.body'));
+        mk('circle', { r: 12.5, fill: '#fff', stroke: '#1c2a3a', 'stroke-width': 1.5 }, b);
+        mk('circle', { r: 10, fill: '#1f4fd8' }, b);
+        mk('path', { d: 'M-4.5 0 V4 Q0 7 4.5 4 V0', fill: '#fff' }, b);                    // the cap's band
+        mk('path', { d: 'M0 -6.5 L9 -2.2 L0 2 L-9 -2.2 Z', fill: '#fff', stroke: '#1f4fd8', 'stroke-width': 0.6, 'stroke-linejoin': 'round' }, b);   // the board
+        mk('path', { d: 'M7.4 -1.4 V4.2', stroke: '#ffc400', 'stroke-width': 1.3, 'stroke-linecap': 'round' }, b);                       // the tassel
+        mk('circle', { cx: 7.4, cy: 4.8, r: 1.3, fill: '#ffc400' }, b);
+        mk('title', {}, b).textContent = 'A student';
+      } else if (!q.student && cap) cap.remove();
     }
   }
   // Dragging, in two ways. Anybody dragged onto a school or any other building attends it from then on, and what is big is worked out

@@ -116,7 +116,7 @@
     const structures = individuals.filter((p) => schoolIds.has(p.IndividualId) || places.has(p.IndividualId)).map((p) => (schoolIds.has(p.IndividualId)
       ? { id: p.IndividualId, kind: 'school', label: p.Label }
       : { id: p.IndividualId, kind: 'building', label: p.Label, empty: emptyIds.has(p.IndividualId) }));
-    return { structures, empty: empty.map((p) => ({ id: p.IndividualId, label: p.Label })), unknown: unknown.map((p) => ({ id: p.IndividualId, label: p.Label, students: rows('Enrollments').filter((r) => r.School === p.IndividualId).map((r) => r.Student) })), people: people.map((p) => ({ id: p.IndividualId, label: p.Label, image: p.PortraitImage ?? null, bigSchool: p.AttendsBigSchool === true })), households, schools,
+    return { structures, empty: empty.map((p) => ({ id: p.IndividualId, label: p.Label })), unknown: unknown.map((p) => ({ id: p.IndividualId, label: p.Label, students: rows('Enrollments').filter((r) => r.School === p.IndividualId).map((r) => r.Student) })), people: people.map((p) => ({ id: p.IndividualId, label: p.Label, image: p.PortraitImage ?? null, bigSchool: p.AttendsBigSchool === true, student: p.IsStudent === true })), households, schools,
       homeOf: Object.fromEntries(homeOf), shared, spouseOf, parents: Object.fromEntries(parentsOf), apart: [...apart], attends: Object.fromEntries(attends), why: Object.fromEntries([...why].map(([k, v]) => [k, v])) };
   }
   return { plan };
