@@ -1145,7 +1145,8 @@
       menu.className = 'link-menu card';
       document.body.appendChild(menu);
     }
-    const options = linkKinds().filter((p) => !fact || p.FactPatternId !== fact.p.FactPatternId);
+    // In the same order every time: by what each says (is ancestor of, is child of, is friend of, ...), whichever link opened the menu.
+    const options = linkKinds().filter((p) => !fact || p.FactPatternId !== fact.p.FactPatternId).sort((a, b) => a.Wording.localeCompare(b.Wording, undefined, { sensitivity: 'base' }));
     // Beside a stop it is a small menu: an x to leave it, a bin to take the link away, and for a link already
     // there, the others it could point at.
     menu.classList.toggle('compact', GRAPH);
@@ -1156,18 +1157,20 @@
       (fact ? `<button type="button" class="icon danger" data-link-remove="1" title="${esc(T('link-remove'))}" aria-label="${esc(T('link-remove'))}">${icon('M3 4.5h10M6.5 4.5V3h3v1.5M4.5 4.5l.6 8.5h5.8l.6-8.5M6.8 7v4M9.2 7v4')}</button>` : '') +
       `<button type="button" class="icon" data-link-cancel="1" title="${esc(T('link-cancel'))}" aria-label="${esc(T('link-cancel'))}">${icon('M4 4l8 8M12 4l-8 8')}</button></p>` +
       options.map((p) => `<button type="button" data-link-as="${esc(p.FactPatternId)}">${esc(fact ? p.Wording : `${nameOf(s)} ${p.Wording} ${nameOf(o)}`)}</button>`).join('') +
-      (fact ? '' : options.flatMap((p) => F.facts.filter((f) => f.state === 'stated' && f.p === p && f.s === s && f.o !== o).map((f) =>
+      (fact ? '' : options.flatMap((p) => F.facts.filter((f) => f.state === 'stated' && f.p === p && f.s === s && f.o !== o).sort((x, y) => nameOf(x.o).localeCompare(nameOf(y.o))).map((f) =>
         `<button type="button" data-link-as="${esc(p.FactPatternId)}" data-link-instead="${esc(f.key)}">${esc(T('link-instead', { sentence: `${nameOf(s)} ${p.Wording} ${nameOf(o)}`, old: nameOf(f.o) }))}</button>`)).join('')) + others;
     else menu.innerHTML = `<p class="menu-title">${esc(fact ? T('link-change-title', { sentence: `${nameOf(s)} ${fact.p.Wording} ${nameOf(o)}` }) : T('link-menu-title', { s: nameOf(s), o: nameOf(o) }))}</p>` +
       options.map((p) => `<button type="button" data-link-as="${esc(p.FactPatternId)}">${esc(`${nameOf(s)} ${p.Wording} ${nameOf(o)}`)}</button>`).join('') +
       // Moving: the same kind of link, taken from where it points now (Kenny attends North Park, instead of South Park).
-      (fact ? '' : options.flatMap((p) => F.facts.filter((f) => f.state === 'stated' && f.p === p && f.s === s && f.o !== o).map((f) =>
+      (fact ? '' : options.flatMap((p) => F.facts.filter((f) => f.state === 'stated' && f.p === p && f.s === s && f.o !== o).sort((x, y) => nameOf(x.o).localeCompare(nameOf(y.o))).map((f) =>
         `<button type="button" data-link-as="${esc(p.FactPatternId)}" data-link-instead="${esc(f.key)}">${esc(T('link-instead', { sentence: `${nameOf(s)} ${p.Wording} ${nameOf(o)}`, old: nameOf(f.o) }))}</button>`)).join('')) +
       (fact ? `<button type="button" class="danger" data-link-remove="1">${esc(T('link-remove'))}</button>` : '') +
       `<button type="button" data-link-cancel="1">${esc(T('link-cancel'))}</button>`;
     menu.style.left = `${Math.max(4, Math.min(window.innerWidth - 280, e.clientX + 8)) + window.scrollX}px`;
     menu.style.top = `${e.clientY + 8 + window.scrollY}px`;
     menu.hidden = false;
+    // It fades in: a menu that has just appeared in a frame inside a frame is painted at once (it was only seen after the pointer moved).
+    menu.animate([{ opacity: 0, transform: 'translateY(-4px)' }, { opacity: 1, transform: 'none' }], { duration: 120, easing: 'ease-out' });
     // The same link pointed at somebody else: the one there is taken away and the new one stated, in one edit.
     menu.onchange = (ev) => {
       // Typed: a name that is somebody's is them; a name nobody has is a new thing, made here and then linked to, like any other.

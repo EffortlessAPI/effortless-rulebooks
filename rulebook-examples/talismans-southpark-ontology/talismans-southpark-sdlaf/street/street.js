@@ -640,7 +640,8 @@
     cardPop.style.left = `${Math.max(8, r.right + 10 + w <= innerWidth ? r.right + 10 : Math.min(innerWidth - w - 8, r.left - 10 - w))}px`;
     cardPop.style.top = `${Math.max(8, Math.min(innerHeight - h - 8, r.top - 20))}px`;
     cardPop.hidden = false;
-    if (cardReady) cardFrame.contentWindow.postMessage({ type: 'erb-card', id }, location.origin);
+    // Looking again first: a card that was last drawn a while ago is made from the town as it is now, not as it was.
+    if (cardReady) { cardFrame.contentWindow.postMessage({ type: 'erb-look', force: true }, location.origin); cardFrame.contentWindow.postMessage({ type: 'erb-card', id }, location.origin); }
   }
   // The card on show looks again whenever anything of the town changed (the street asks the town every few seconds, and the stop's page
   // says at once when the graph beside it changed something), so what it shows never lags what the rest of the page shows.
