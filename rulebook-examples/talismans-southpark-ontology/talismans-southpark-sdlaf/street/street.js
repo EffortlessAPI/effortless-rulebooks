@@ -911,9 +911,10 @@
   });
   const guard = () => refresh().catch((e) => { console.error(e); say(e.message); });
   $('play').addEventListener('click', () => { playing = !playing; $('play').textContent = playing ? 'Pause' : 'Play'; $('play').setAttribute('aria-pressed', String(playing)); });
-  // Three speeds: the day starts at 2x; the button makes it faster (>>, 4x), then fastest (>>>, 10x), then back to the first. Kept in this browser.
+  // Three speeds, and the button says the one the day is at: > is normal (2x, where it starts), >> is fast (4x), >>> is fastest (10x); each press goes to the
+  // next, and after the fastest it is back to normal. Kept in this browser.
   const SPEED_KEY = 'southpark.street.speed';
-  const LABELS = [['>>', 'Faster: the day runs at 4x'], ['>>>', 'Fastest: the day runs at 10x'], ['\u25B6', 'Back to normal: the day runs at 2x']];
+  const LABELS = [['>', 'Normal speed (the day runs at 2x). Press for faster.'], ['>>', 'Fast (4x). Press for fastest.'], ['>>>', 'Fastest (10x). Press to go back to normal.']];
   try { level = Math.max(0, Math.min(2, Number(localStorage.getItem(SPEED_KEY)) || 0)); } catch { /* a private window: not kept */ }
   const setSpeed = () => {
     speed = SPEEDS[level];

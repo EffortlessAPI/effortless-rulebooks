@@ -456,7 +456,7 @@ previous app. And, the same day: "the new app should be at a different route. Li
   moves east). It is a box drawn for the angle it has (`drawBus`, `busGeom`: a side, a corner of it, the front, the rear, with windows, lights and wheels on the faces that show), so it turns through every angle (`b.h`, smoothed).
   At school the children stand at the front (`STAND`), walk in through the front door, along behind the wall (each person is wrapped in a group that
   is clipped to the school's windows and door while they are inside: `windowRects`, `clipId`), out at the side to the playground, and back the same way
-  (`schoolPath`, `schoolTimes`). The day runs at three speeds, 2x to start, then 4x (>>), 10x (>>>), then back (`SPEEDS`, `southpark.street.speed`).
+  (`schoolPath`, `schoolTimes`). The day runs at three speeds, and the button says the one it is at: > is 2x (where it starts), >> is 4x, >>> is 10x, then back (`SPEEDS`, `southpark.street.speed`).
 - **Street details (2026-12-10)**: the pencil on an avatar opens that person's card right beside them, in the street (`showCard`: the town page framed as
   `?frame=card`, kept loaded and asked for the next person by a message; never a card on the graph, which may be collapsed). At school the children play in the
   playground (`playSpot`: swings, ladder and slide, seesaw, running about; `where()` still says "at school", the drawing does the play). A school becoming big

@@ -100,22 +100,22 @@ test('the day on the street, on the real model: on foot to a small school, by bu
     assert.equal(p.schools[0].big, false);
     // The day runs at 4x to begin with; FF makes it 10x and pressing it again gives the chosen speed back.
     const speedOf = () => page.run(`[street.speed(), document.getElementById('ff').textContent].join()`);
-    assert.equal(await speedOf(), '2,>>', 'it starts on 2x, and the button offers >>');
+    assert.equal(await speedOf(), '2,>', 'it starts on 2x, and the button says so: >');
     await page.run(`document.getElementById('ff').click()`);
-    assert.equal(await speedOf(), '4,>>>', 'the first press: 4x, and it offers >>>');
+    assert.equal(await speedOf(), '4,>>', 'the first press: 4x, >>');
     await page.run(`document.getElementById('ff').click()`);
-    assert.equal(await speedOf(), '10,\u25B6', 'the second: 10x, and it offers back to normal');
+    assert.equal(await speedOf(), '10,>>>', 'the second: 10x, >>>');
     await page.run(`document.getElementById('ff').click()`);
-    assert.equal(await speedOf(), '2,>>', 'and the third is back to the first: three speeds');
+    assert.equal(await speedOf(), '2,>', 'and the third is back to normal: three speeds');
     assert.equal(await page.run(`document.getElementById('speed')`), null, 'there is no speed to choose: 4x, and FF');
     // The choice is remembered: FF stays on after the page is loaded again.
     await page.run(`document.getElementById('ff').click()`);
     await page.run(`document.getElementById('ff').click()`);
     await page.run(`window.__before = true; location.reload()`);
     await page.until(`!window.__before && typeof window.street?.speed === 'function' && street.plan()`, 'the street again');
-    assert.equal(await speedOf(), '10,\u25B6', 'the speed is kept');
+    assert.equal(await speedOf(), '10,>>>', 'the speed is kept');
     await page.run(`document.getElementById('ff').click()`);
-    assert.equal(await speedOf(), '2,>>');
+    assert.equal(await speedOf(), '2,>');
     assert.equal(await page.run(`document.querySelectorAll('.neon').length`), 0, 'a school that is not big has no neon sign');
     // One student: he walks. At home at dawn, on the sidewalk on the way, at school during the day, on the sidewalk again, and home.
     assert.equal((await at('Stan', 0.05)).mode, 'home');
