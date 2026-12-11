@@ -18,6 +18,8 @@
 const NUMERIC = new Set(['integer', 'number', 'decimal', 'float']);
 const blank = (v) => v === null || v === undefined || v === '';
 const factId = (s, p, o) => `${s}|${p}|${o}`;
+// The __meta__ row of the ontology that holds a setting of the town.
+const settingKey = (p) => `setting:${p.Property}`;
 
 // The FactPatterns rows, by kind. A pattern that names a table or field the model lacks is
 // refused here, so a model edited out from under its contract says so at once.
@@ -195,6 +197,13 @@ export function project(hub, sdlaf) {
   // Her rules' switches, and the pictures.
   const switches = {};
   for (const p of P.of('switch')) switches[p.ObjectField] = !!hub.need('Rules', p.Property).IsEnabled;
+  // The town's settings (a value the rules read) are a row of the ontology's __meta__ each, so a changed setting is a
+  // change to the rulebook: it counts as unsaved, is in the version a Save makes, and comes back with a Switch. A
+  // rulebook that has no such row yet keeps the value the model has.
+  for (const p of P.of('setting')) {
+    const row = hub.get('__meta__', settingKey(p));
+    if (row) switches[p.ObjectField] = row.StringValue == null ? null : Number(row.StringValue);
+  }
   out.Reasoning = [make('Reasoning', world, switches)];
   for (const p of P.of('portraits')) {
     const t = sdlaf.tables[p.TableName];
@@ -234,9 +243,10 @@ export function stated(sdlaf) {
   const o = P.other;
   const others = sdlaf.rows(o.TableName).map((r) => ({ pattern: o.FactPatternId, property: r[o.PropertyField], subject: r[o.SubjectField], text: r[o.ObjectField], seq: r[o.SeqField] }));
   const rules = Object.fromEntries(P.of('switch').map((p) => [p.Property, !!sdlaf.rows(p.TableName)[0][p.ObjectField]]));
+  const settings = Object.fromEntries(P.of('setting').map((p) => [settingKey(p), sdlaf.rows(p.TableName)[0][p.ObjectField]]));
   const portraits = P.of('portraits').flatMap((p) => sdlaf.rows(p.TableName));
   const properties = P.of('properties').flatMap((p) => sdlaf.rows(p.TableName).map((r) => ({ id: String(r[sdlaf.tables[p.TableName].key]), values: propertyValues(sdlaf.tables[p.TableName], r) })));
-  return { individuals, facts, others, rules, portraits, properties };
+  return { individuals, facts, others, rules, settings, portraits, properties };
 }
 
 // ---------------------------------------------------------------------------
@@ -297,6 +307,13 @@ export async function state(hub, sdlaf, { explainer, engine, syncCandidates }) {
 
   // The rules.
   for (const [rule, on] of Object.entries(want.rules)) patch('Rules', rule, { IsEnabled: on });
+
+  // The settings: a row of __meta__ each, a number kept as text like the rulebook's own version.
+  for (const [key, value] of Object.entries(want.settings)) {
+    const text = value === null || value === undefined ? null : String(value);
+    if (hub.get('__meta__', key)) patch('__meta__', key, { StringValue: text });
+    else { hub.insert('__meta__', { MetaKey: key, ValueType: 'number', StringValue: text, JsonValue: null }); wrote++; }
+  }
 
   // The facts: each one's key in her ontology.
   const desired = new Map();
