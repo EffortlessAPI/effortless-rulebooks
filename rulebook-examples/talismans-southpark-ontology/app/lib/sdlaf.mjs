@@ -294,12 +294,16 @@ export async function state(hub, sdlaf, { explainer, engine, syncCandidates }) {
     if (thing) patch('Things', i.id, { Label: i.label, SortOrder: i.sortOrder, Portrait: i.portrait });
     else { hub.insert('Things', { ThingId: i.id, Label: i.label, Kind: 'individual', SortOrder: i.sortOrder, Portrait: i.portrait }); wrote++; castChanged = true; }
   }
-  for (const thing of hub.rows('Things').filter((t) => t.Kind === 'individual' && !wanted.has(t.ThingId))) {
+  // An individual who leaves takes with them the rows that name them elsewhere (a competency question about them, a link of
+  // theirs to another vocabulary), as the ontology editor's delete of the row and the ontology form's own mapping do. Until
+  // 2026-12-11 this refused ("Marvin cannot be removed: CompetencyQuestions cq-04 names it"), so Leave town on a card could not
+  // take Marvin out of the story while the ontology editor's bin could. Undo brings the rows back with them.
+  const leaving = new Set(hub.rows('Things').filter((t) => t.Kind === 'individual' && !wanted.has(t.ThingId)).map((t) => t.ThingId));
+  for (const thing of hub.rows('Things').filter((t) => leaving.has(t.ThingId))) {
     for (const [name, t] of Object.entries(hub.tables)) {
       if (['Statements', 'Firings', 'DisjointChecks'].includes(name)) continue;     // candidate rows follow the cast
       for (const f of t.fields.filter((x) => x.relatedTo === 'Things')) {
-        const user = hub.rows(name).find((r) => r[f.name] === thing.ThingId);
-        if (user) throw new Error(`${thing.Label} cannot be removed: ${name} ${user[t.key]} names it`);
+        for (const user of hub.rows(name).filter((r) => r[f.name] === thing.ThingId)) { hub.remove(name, user[t.key]); wrote++; }
       }
     }
     hub.remove('Things', thing.ThingId); wrote++; castChanged = true;
@@ -323,7 +327,10 @@ export async function state(hub, sdlaf, { explainer, engine, syncCandidates }) {
     if (!hub.get('Things', id)) throw new Error(`The ontology has no thing ${id}`);
     return id;
   };
+  // A fact about somebody who has just left goes with them (a name the ontology never had is still refused, below).
+  const gone = (f, object) => leaving.has(f.subject) || leaving.has(object);
   for (const f of want.facts) {
+    if (gone(f, f.object)) continue;
     const prop = property(f.property);
     const literal = prop.PropertyKind === 'datatype';
     if (literal !== (f.object == null)) throw new Error(`${f.pattern}: ${f.property} is a ${prop.PropertyKind} property in the ontology, which does not fit this pattern`);
@@ -331,6 +338,7 @@ export async function state(hub, sdlaf, { explainer, engine, syncCandidates }) {
     desired.set(id, { ...f, id, prop });
   }
   for (const f of want.others) {
+    if (gone(f, f.text)) continue;
     const prop = property(f.property);
     const literal = prop.PropertyKind === 'datatype';
     const id = factId(thing(f.subject), prop.PropertyId, literal ? f.text : thing(f.text));
