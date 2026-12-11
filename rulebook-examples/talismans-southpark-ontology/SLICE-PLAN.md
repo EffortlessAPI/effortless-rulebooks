@@ -177,7 +177,15 @@ app has to know about it:
   2. The graph beside a stop said `The SDLAF rulebook has no page text "stated-title"` on the running app (the
      committed town rulebook has the text; the running app's rows did not).
   3. On a page that is no stop (`/file.html`, `/versions.html`) the line of stops in the band drew as large white
-     pills with a very large Discuss button. Parts 1, 3 and 5 film those pages.
+     pills with a very large Discuss button. Parts 1, 3 and 5 film those pages. **Fixed 2026-12-10** (`2c474b8f`: the
+     header that draws the line brings its stylesheet; `stops-page.test.mjs`).
+  4. Found filming part 2, **fixed 2026-12-10** (`4750048c`, `street.test.mjs`): a child still inside the house when
+     the day is moved into school time (the clock's slider) was drawn at no size in the picture's top corner until
+     the page was loaded again.
+- **Parts 1 and 2 are filmed** (take 1, from `4750048c`) in the owner's layout of a stop: the street on the left, the
+  town's graph in the middle, what is stated and what follows on the right, all in view at once. The film sets the
+  stop's split to 45.3% for it: under 981 px of width the town's graph stands tall, and wider it lays the town out in
+  one flat row and draws it small. A change to that threshold or to the street's shape moves the film's layout.
 - **Compare's number depends on the stop**: the town model's engines on a stop of the town's form (5,484 values at
   v1), the ontology's on a stop of the ontology's form (46,768). The scripts name the stop they press it on.
 
