@@ -151,6 +151,20 @@ ones are done)
 
 ### The ten-part series: One Model, Ten Forms (Part B)
 
+**Later the same day the owner withdrew that plan: after the teaser comes ONE walkthrough with a change in every form
+(2026-12-10).** `effortless-videos`, `series/27-one-model-ten-forms/01-a-change-in-every-form`: every stop in order, one
+small change at each, each stop finding the change made at the stop before, and the lists at the top right (what is
+stated, what follows, what is defined) showing it. Its eleven changes: 1 South Park, Shelly dragged onto the school;
+2 Graph, Kyle attends by her form (a big school, the bus); 3 OWL, Sharon is parent of Stan typed; 4 LinkML, Sheila and
+Sheila is parent of Kyle (Kyle's house has two); 5 Ontology editor, Property chain ticked; 6 Concept editor, Shelly is
+friend of Kyle; 7 Postgres, a big school has at least 4 (no longer big); 8 Rulebook editor, Kyle's age 9; 9 Excel,
+a line in the workbook, Marvin attends (four students: big again); 10 Docs, read in other languages; 11 the
+discussion, Stan and Shelly are siblings. Walked in that order on a private copy of the app (`d4904a6f`): changes 1 to
+7 and 9 hold. **So a row typed into the town's workbook IS taken in now**: `lap.test.mjs` still lists that under what a
+stop cannot do, and that entry is to become a real step. Not walked: 8 (the generated editor's Save taken in, the
+other entry of that list) and 11 (the conversation needs the owner's key). A change to any of these routes moves the
+film. What follows in this section about five parts is the record of the withdrawn plan (two of its parts were filmed).
+
 **Each form is now a full video and a 30 second short, and parts 1 to 5 are scripted (owner, 2026-12-10).** "These
 should probably not be shorts. Or - let's have there be a 30 second short that is a clickbait teaser for the full
 video that would be a regular horizontal orientation where we can actually record the app." In `effortless-videos`,
