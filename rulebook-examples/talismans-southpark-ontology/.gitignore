@@ -16,3 +16,6 @@ loops.json
 # series/27-one-model-ten-forms, never to this repo (owner, 2026-12-09).
 bootstrap/Same Coffee Every Cup*
 app/public/town-docs/documentation.html
+# What rulebook-to-documentation writes when a run of the step fails ("No input provided..."): a run's
+# error, not a page of the app.
+app/public/town-docs/error.txt
