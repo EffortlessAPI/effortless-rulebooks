@@ -125,6 +125,11 @@ window.RulebookAdmin = (function () {
   // The chat button ends the row; it is kept from one drawing to the next (the conversation is a frame in it).
   function line(el, texts, stops, here) {
     const S = (key) => { if (texts[key] == null) throw new Error(`The rulebook has no page text "${key}"`); return texts[key]; };
+    // The line's looks are /v2/stops.css. The stop page links it; a page that is no stop (the versions, a file, starting an
+    // editor) wears the line too and links only the shared sheet, so whoever draws the line brings its looks with it.
+    if (!document.querySelector('link[href="/v2/stops.css"]')) {
+      const sheet = document.createElement('link'); sheet.rel = 'stylesheet'; sheet.href = '/v2/stops.css'; document.head.appendChild(sheet);
+    }
     el.classList.add('line');
     el.setAttribute('aria-label', S('line-label'));
     let list = el.querySelector('.line-stops');

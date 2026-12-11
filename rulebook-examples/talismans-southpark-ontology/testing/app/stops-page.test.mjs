@@ -452,6 +452,29 @@ test('a page that is no stop and no tab (the versions, a file) stays in the app 
   } finally { await page.close(); app.stop(); }
 });
 
+// 2026-12-10: on the versions page and the rulebook file page the line of stops drew as large white pills with a very
+// large Discuss button: the header draws the line on every page of the app, and its looks were in a stylesheet only the
+// stop page linked.
+test('the line of stops looks the same on a page that is no stop (the versions, a file) as on a stop', async () => {
+  const app = await startApp({ engine: 'typescript', port: PORT, env: env() });
+  // How the line is drawn: a stop that is not the one shown, and the chat button's picture.
+  const looks = `(() => { const step = document.querySelector('#steps.line a.step'), icon = document.querySelector('#steps.line .chat-open svg');
+    if (!step || !icon) return null;
+    const s = getComputedStyle(step), i = getComputedStyle(icon);
+    return { minHeight: s.minHeight, background: s.backgroundColor, color: s.color, iconWidth: i.width, iconHeight: i.height }; })()`;
+  const page = await openPage(`${BASE}/v2/?stop=owl`);
+  try {
+    await page.until(`document.body.dataset.stop === 'owl' && ${looks}`, 'the OWL stop');
+    const onAStop = await page.run(looks);
+    assert.equal(onAStop.iconWidth, '16px', 'on a stop the chat button is a small picture');
+    for (const other of ['/versions.html', '/file.html?form=sdlaf']) {
+      await page.run(`location.href = '${other}'`);
+      await page.until(`location.pathname === '${other.split('?')[0]}' && document.getElementById('back')?.textContent && ${looks} && getComputedStyle(document.querySelector('#steps.line .chat-open svg')).width === '16px'`, `${other} wearing the line of stops as a stop does`);
+      assert.deepEqual(await page.run(looks), onAStop, `${other}: the line of stops is drawn as on a stop`);
+    }
+  } finally { await page.close(); app.stop(); }
+});
+
 // Owner, 2026-12-09: the table editors inside a stop spent inches on paragraphs and a wide list before the rows.
 test('a table editor inside a stop gives the rows the room: one line of tools, a bin at the end of each row, the key column and the list of tables shown or put away, and kept', async () => {
   const app = await startApp({ engine: 'typescript', port: PORT, env: env() });
