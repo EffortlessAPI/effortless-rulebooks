@@ -3206,9 +3206,13 @@
   function cardDefaultSize(vw) {
     if (vw >= 1200) return { w: 560, zoom: 1.3 };
     if (vw >= 768) return { w: 480, zoom: 1.2 };
+    if (vw >= CARD_RESIZABLE_FROM) return { w: 440, zoom: 1.15 };
     return { w: CARD_W, zoom: 1 };
   }
-  function cardSizeApplies() { return window.innerWidth >= MODAL_RESIZABLE_FROM; }
+  // The hover card is resizable from 520px of window, not from a tablet's 768: a frame of a page (a pane beside another) is no phone, and its card is
+  // the one that was too small there to read and had no grip (2026-12-10).
+  const CARD_RESIZABLE_FROM = 520;
+  function cardSizeApplies() { return window.innerWidth >= CARD_RESIZABLE_FROM; }
   function clampCardSize(size, room) {
     const max = room || { w: window.innerWidth - 2 * MARGIN, h: window.innerHeight - 2 * MARGIN };
     return {

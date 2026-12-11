@@ -2358,7 +2358,7 @@ south-park-ontology-in-sdlaf:Individuals.IsBigSchool a south-park-ontology-in-sd
     south-park-ontology-in-sdlaf:intersectionOf "School" ;
     south-park-ontology-in-sdlaf:onProperty "attends" ;
     south-park-ontology-in-sdlaf:onInverse true ;
-    south-park-ontology-in-sdlaf:moreThanFrom "Reasoning.BigSchoolMoreThan" ;
+    south-park-ontology-in-sdlaf:minCountFrom "Reasoning.BigSchoolAtLeast" ;
     south-park-ontology-in-sdlaf:onClass "Student" ;
     south-park-ontology-in-sdlaf:include true .
 
@@ -3108,16 +3108,44 @@ south-park-ontology-in-sdlaf:defined-isA-BigSchoolStudent a south-park-ontology-
     south-park-ontology-in-sdlaf:isAddition true ;
     south-park-ontology-in-sdlaf:sortOrder 45 .
 
-south-park-ontology-in-sdlaf:FactPatterns-setting-BigSchoolMoreThan a south-park-ontology-in-sdlaf:FactPatterns ;
-    erb:key "setting:BigSchoolMoreThan" ;
-    south-park-ontology-in-sdlaf:factPatternId "setting:BigSchoolMoreThan" ;
+south-park-ontology-in-sdlaf:defined-isA-EmptyBuilding a south-park-ontology-in-sdlaf:FactPatterns ;
+    erb:key "defined:isA:EmptyBuilding" ;
+    south-park-ontology-in-sdlaf:factPatternId "defined:isA:EmptyBuilding" ;
+    south-park-ontology-in-sdlaf:kind "defined" ;
+    south-park-ontology-in-sdlaf:property "isA" ;
+    south-park-ontology-in-sdlaf:objectClass "EmptyBuilding" ;
+    south-park-ontology-in-sdlaf:wording "is a" ;
+    south-park-ontology-in-sdlaf:tableName "Individuals" ;
+    south-park-ontology-in-sdlaf:subjectField "IndividualId" ;
+    south-park-ontology-in-sdlaf:flagField "IsEmptyBuilding" ;
+    south-park-ontology-in-sdlaf:isAddition true ;
+    south-park-ontology-in-sdlaf:sortOrder 48 .
+
+south-park-ontology-in-sdlaf:FactPatterns-setting-BigSchoolAtLeast a south-park-ontology-in-sdlaf:FactPatterns ;
+    erb:key "setting:BigSchoolAtLeast" ;
+    south-park-ontology-in-sdlaf:factPatternId "setting:BigSchoolAtLeast" ;
     south-park-ontology-in-sdlaf:kind "setting" ;
-    south-park-ontology-in-sdlaf:property "BigSchoolMoreThan" ;
-    south-park-ontology-in-sdlaf:wording "A big school has more students than" ;
+    south-park-ontology-in-sdlaf:property "BigSchoolAtLeast" ;
+    south-park-ontology-in-sdlaf:wording "A big school has at least" ;
     south-park-ontology-in-sdlaf:tableName "Reasoning" ;
-    south-park-ontology-in-sdlaf:objectField "BigSchoolMoreThan" ;
+    south-park-ontology-in-sdlaf:objectField "BigSchoolAtLeast" ;
     south-park-ontology-in-sdlaf:isAddition true ;
     south-park-ontology-in-sdlaf:sortOrder 46 .
+
+south-park-ontology-in-sdlaf:concluded-other-symmetric a south-park-ontology-in-sdlaf:FactPatterns ;
+    erb:key "concluded:other:symmetric" ;
+    south-park-ontology-in-sdlaf:factPatternId "concluded:other:symmetric" ;
+    south-park-ontology-in-sdlaf:kind "conclusion" ;
+    south-park-ontology-in-sdlaf:wording "other symmetric links" ;
+    south-park-ontology-in-sdlaf:tableName "OtherFacts" ;
+    south-park-ontology-in-sdlaf:subjectField "ObjectText" ;
+    south-park-ontology-in-sdlaf:objectField "Subject" ;
+    south-park-ontology-in-sdlaf:flagField "MirrorIsConcluded" ;
+    south-park-ontology-in-sdlaf:propertyField "Property" ;
+    south-park-ontology-in-sdlaf:rule "symmetric" ;
+    south-park-ontology-in-sdlaf:countField "CountOfMirroredOtherFacts" ;
+    south-park-ontology-in-sdlaf:isAddition false ;
+    south-park-ontology-in-sdlaf:sortOrder 47 .
 
 # === Individuals: Friendships ===
 
@@ -3740,6 +3768,41 @@ south-park-ontology-in-sdlaf:add-fact-whom a south-park-ontology-in-sdlaf:PageTe
     south-park-ontology-in-sdlaf:pageTextId "add-fact-whom" ;
     south-park-ontology-in-sdlaf:text "Whom" .
 
+south-park-ontology-in-sdlaf:add-property-title a south-park-ontology-in-sdlaf:PageTexts ;
+    erb:key "add-property-title" ;
+    south-park-ontology-in-sdlaf:pageTextId "add-property-title" ;
+    south-park-ontology-in-sdlaf:text "Add a property" .
+
+south-park-ontology-in-sdlaf:add-property-name a south-park-ontology-in-sdlaf:PageTexts ;
+    erb:key "add-property-name" ;
+    south-park-ontology-in-sdlaf:pageTextId "add-property-name" ;
+    south-park-ontology-in-sdlaf:text "name it, like favorite color" .
+
+south-park-ontology-in-sdlaf:add-property-text a south-park-ontology-in-sdlaf:PageTexts ;
+    erb:key "add-property-text" ;
+    south-park-ontology-in-sdlaf:pageTextId "add-property-text" ;
+    south-park-ontology-in-sdlaf:text "text" .
+
+south-park-ontology-in-sdlaf:add-property-number a south-park-ontology-in-sdlaf:PageTexts ;
+    erb:key "add-property-number" ;
+    south-park-ontology-in-sdlaf:pageTextId "add-property-number" ;
+    south-park-ontology-in-sdlaf:text "number" .
+
+south-park-ontology-in-sdlaf:add-property-person a south-park-ontology-in-sdlaf:PageTexts ;
+    erb:key "add-property-person" ;
+    south-park-ontology-in-sdlaf:pageTextId "add-property-person" ;
+    south-park-ontology-in-sdlaf:text "another person or place" .
+
+south-park-ontology-in-sdlaf:add-property-button a south-park-ontology-in-sdlaf:PageTexts ;
+    erb:key "add-property-button" ;
+    south-park-ontology-in-sdlaf:pageTextId "add-property-button" ;
+    south-park-ontology-in-sdlaf:text "Add property" .
+
+south-park-ontology-in-sdlaf:add-property-done a south-park-ontology-in-sdlaf:PageTexts ;
+    erb:key "add-property-done" ;
+    south-park-ontology-in-sdlaf:pageTextId "add-property-done" ;
+    south-park-ontology-in-sdlaf:text "{name} is a property of the town now: every card can state it" .
+
 south-park-ontology-in-sdlaf:add-fact-value a south-park-ontology-in-sdlaf:PageTexts ;
     erb:key "add-fact-value" ;
     south-park-ontology-in-sdlaf:pageTextId "add-fact-value" ;
@@ -4230,6 +4293,11 @@ south-park-ontology-in-sdlaf:class-name-BigSchoolStudent a south-park-ontology-i
     south-park-ontology-in-sdlaf:pageTextId "class-name-BigSchoolStudent" ;
     south-park-ontology-in-sdlaf:text "At a big school" .
 
+south-park-ontology-in-sdlaf:class-name-EmptyBuilding a south-park-ontology-in-sdlaf:PageTexts ;
+    erb:key "class-name-EmptyBuilding" ;
+    south-park-ontology-in-sdlaf:pageTextId "class-name-EmptyBuilding" ;
+    south-park-ontology-in-sdlaf:text "Empty building" .
+
 south-park-ontology-in-sdlaf:class-defined a south-park-ontology-in-sdlaf:PageTexts ;
     erb:key "class-defined" ;
     south-park-ontology-in-sdlaf:pageTextId "class-defined" ;
@@ -4240,10 +4308,10 @@ south-park-ontology-in-sdlaf:defined-tag a south-park-ontology-in-sdlaf:PageText
     south-park-ontology-in-sdlaf:pageTextId "defined-tag" ;
     south-park-ontology-in-sdlaf:text "defined" .
 
-south-park-ontology-in-sdlaf:PageTexts-setting-BigSchoolMoreThan a south-park-ontology-in-sdlaf:PageTexts ;
-    erb:key "setting-BigSchoolMoreThan" ;
-    south-park-ontology-in-sdlaf:pageTextId "setting-BigSchoolMoreThan" ;
-    south-park-ontology-in-sdlaf:text "A big school has more students than" .
+south-park-ontology-in-sdlaf:PageTexts-setting-BigSchoolAtLeast a south-park-ontology-in-sdlaf:PageTexts ;
+    erb:key "setting-BigSchoolAtLeast" ;
+    south-park-ontology-in-sdlaf:pageTextId "setting-BigSchoolAtLeast" ;
+    south-park-ontology-in-sdlaf:text "A big school has at least" .
 
 south-park-ontology-in-sdlaf:settings-title a south-park-ontology-in-sdlaf:PageTexts ;
     erb:key "settings-title" ;
@@ -4456,11 +4524,11 @@ south-park-ontology-in-sdlaf:south-park a south-park-ontology-in-sdlaf:Reasoning
     erb:key "south-park" ;
     south-park-ontology-in-sdlaf:reasoningId "south-park" ;
     south-park-ontology-in-sdlaf:label "South Park" ;
-    south-park-ontology-in-sdlaf:bigSchoolMoreThan 3 ;
+    south-park-ontology-in-sdlaf:bigSchoolAtLeast 3 ;
     south-park-ontology-in-sdlaf:inverseIsOn false ;
     south-park-ontology-in-sdlaf:symmetricIsOn false ;
     south-park-ontology-in-sdlaf:chainIsOn false ;
-    south-park-ontology-in-sdlaf:domainRangeIsOn false ;
+    south-park-ontology-in-sdlaf:domainRangeIsOn true ;
     south-park-ontology-in-sdlaf:disjointIsOn false ;
     south-park-ontology-in-sdlaf:subpropertyIsOn false ;
     south-park-ontology-in-sdlaf:transitiveIsOn false ;

@@ -254,12 +254,13 @@
 .dag-hovercard-lookup { border-inline-start-color: var(--dag-lookup); }
 
 .dag-hovercard > * { display: block; }
-/* The grip that resizes the card: a tablet and up only (a phone's card is full-size already). It sits in the card's
+/* The grip that resizes the card: from 520px of window up (a phone's card is full-size already). It sits in the card's
    bottom-right corner: on the card's own bottom edge when the content is shorter than the card (the card is a
    column and the grip's top margin is auto, which a sticky grip alone does not do), and stuck there while a tall
    card scrolls. */
 .dag-hovercard > .dag-hovercard-grip { display: none; }
-@media (min-width: 768px) {
+/* From 520px of window (so a frame of a page, a pane beside another, is not taken for a phone): a phone's card is full-size already. */
+@media (min-width: 520px) {
   /* No bottom padding of its own: a sticky grip stays inside the content box, so the padding would be a gap under it. */
   .dag-hovercard-shell-fixed .dag-hovercard { display: flex; flex-direction: column; padding-bottom: 0; }
   .dag-hovercard-shell-fixed .dag-hovercard > * { flex: 0 0 auto; }

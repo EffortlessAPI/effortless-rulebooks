@@ -56,7 +56,8 @@ test('what is written follows the live rows: a fact stated on the page, and only
     const { text } = await turtleOf(app);
     const kyle = text.split('\n\n').find((block) => block.startsWith('southpark:Kyle a owl:NamedIndividual'));
     assert.match(kyle, /\n    explainer:attends explainer:SouthParkElementary \.$/, 'the new fact is in the file, on Kyle');
-    // As a reasoner is asked: with every rule off, no axiom that a rule answers for.
+    // As a reasoner is asked: with every rule off (version 1 has some on, so Start blank first), no axiom that a rule answers for.
+    await app.api('POST', '/api/scenarios/blank/run', {});
     const off = (await turtleOf(app, '?switched=1')).text;
     for (const axiom of ['owl:inverseOf', 'owl:SymmetricProperty', 'owl:TransitiveProperty', 'owl:propertyChainAxiom', 'owl:propertyDisjointWith', 'rdfs:domain', 'rdfs:subPropertyOf southpark:']) {
       assert.ok(!off.includes(axiom), `${axiom} is written with its rule off`);

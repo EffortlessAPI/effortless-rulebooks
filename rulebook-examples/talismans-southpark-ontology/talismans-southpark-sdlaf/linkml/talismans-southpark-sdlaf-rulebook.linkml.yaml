@@ -152,8 +152,8 @@ classes:
         description: The name the page shows.
         range: string
         required: true
-      BigSchoolMoreThan:
-        description: 'A setting of the town: a school with more than this many students is a big school.'
+      BigSchoolAtLeast:
+        description: 'A setting of the town: a school with at least this many students is a big school.'
         range: integer
         required: true
       InverseIsOn:
@@ -306,6 +306,13 @@ classes:
           erb:fieldType: aggregation
           erb:nullable: false
           erb:formula: =COUNTIFS(Friendships!{{Reasoning}}, Reasoning!{{ReasoningId}}, Friendships!{{MirrorIsConcluded}}, TRUE())
+      CountOfMirroredOtherFacts:
+        description: Facts about her other properties that the Symmetric rule concludes.
+        range: integer
+        annotations:
+          erb:fieldType: aggregation
+          erb:nullable: false
+          erb:formula: =COUNTIFS(OtherFacts!{{Reasoning}}, Reasoning!{{ReasoningId}}, OtherFacts!{{MirrorIsConcluded}}, TRUE())
       CountOfGrandparentConclusions:
         description: isGrandparentOf facts the Property chain rule concludes, each pair once.
         range: integer
@@ -353,7 +360,7 @@ classes:
         range: integer
         annotations:
           erb:fieldType: calculated
-          erb:formula: ={{CountOfChildOfConclusions}} + {{CountOfParentOfConclusions}} + {{CountOfMirroredMarriages}} + {{CountOfMirroredFriendships}} + {{CountOfGrandparentConclusions}} + {{CountOfAncestorsFromParenthoods}} + {{CountOfAncestorsThroughOthers}} + {{CountOfPersonConclusions}} + {{CountOfStudentConclusions}} + {{CountOfSchoolConclusions}}
+          erb:formula: ={{CountOfChildOfConclusions}} + {{CountOfParentOfConclusions}} + {{CountOfMirroredMarriages}} + {{CountOfMirroredFriendships}} + {{CountOfGrandparentConclusions}} + {{CountOfAncestorsFromParenthoods}} + {{CountOfAncestorsThroughOthers}} + {{CountOfPersonConclusions}} + {{CountOfStudentConclusions}} + {{CountOfSchoolConclusions}} + {{CountOfMirroredOtherFacts}}
       CountOfContradictions:
         description: Parenthoods the Disjoint rule objects to.
         range: integer
@@ -795,19 +802,26 @@ classes:
         annotations:
           erb:fieldType: calculated
           erb:formula: ={{StatedFriendCount}} + {{MirroredFriendCount}}
-      BigSchoolMoreThan:
-        description: The town's setting BigSchoolMoreThan, from the one Reasoning row.
+      BigSchoolAtLeast:
+        description: The town's setting BigSchoolAtLeast, from the one Reasoning row.
         range: integer
         annotations:
           erb:fieldType: lookup
-          erb:formula: =INDEX(Reasoning!{{BigSchoolMoreThan}}, MATCH({{Reasoning}}, Reasoning!{{ReasoningId}}, 0))
+          erb:formula: =INDEX(Reasoning!{{BigSchoolAtLeast}}, MATCH({{Reasoning}}, Reasoning!{{ReasoningId}}, 0))
           erb:keys: name datatype type nullable formula Description
       IsBigSchool:
-        description: 'A big school: a school with more students than the town''s setting (each who attends it is a Student, by the domain of attends). Open world: TRUE, or not known.'
+        description: 'A big school: a school with at least as many students as the town''s setting (each who attends it is a Student, by the domain of attends). Open world: TRUE, or not known.'
         range: boolean
         annotations:
           erb:fieldType: calculated
-          erb:formula: =IF(AND({{IsSchool}}, {{StudentCount}} > {{BigSchoolMoreThan}}), TRUE())
+          erb:formula: =IF(AND({{IsSchool}}, {{StudentCount}} >= {{BigSchoolAtLeast}}), TRUE())
+          erb:keys: name datatype type nullable formula Description
+      IsEmptyBuilding:
+        description: 'An empty building: a school nobody attends. Defined by the town from what is stated, so it follows the students, and never stated.'
+        range: boolean
+        annotations:
+          erb:fieldType: calculated
+          erb:formula: =IF(AND({{IsSchool}}, {{StudentCount}} = 0), TRUE())
           erb:keys: name datatype type nullable formula Description
       BigSchoolEnrollmentCount:
         description: How many big schools this individual attends.
@@ -1730,6 +1744,55 @@ classes:
         description: When it was stated.
         range: integer
         required: true
+      SymmetricIsOn:
+        description: The Symmetric rule's switch.
+        range: boolean
+        annotations:
+          erb:fieldType: lookup
+          erb:formula: =INDEX(Reasoning!{{SymmetricIsOn}}, MATCH({{Reasoning}}, Reasoning!{{ReasoningId}}, 0))
+      PropertyIsSymmetric:
+        description: Whether the fact's property is symmetric.
+        range: boolean
+        annotations:
+          erb:fieldType: lookup
+          erb:formula: =INDEX(OtherProperties!{{IsSymmetric}}, MATCH({{Property}}, OtherProperties!{{OtherPropertyId}}, 0))
+      PropertyIsIndividual:
+        description: Whether the fact's property takes individuals as its values (a link) and not a text or a number.
+        range: boolean
+        annotations:
+          erb:fieldType: lookup
+          erb:formula: =INDEX(OtherProperties!{{ValueIsIndividual}}, MATCH({{Property}}, OtherProperties!{{OtherPropertyId}}, 0))
+      PairKey:
+        description: 'The fact as one text: its property, its subject and its object.'
+        range: string
+        annotations:
+          erb:fieldType: calculated
+          erb:formula: =CONCAT({{Property}}, "|", {{Subject}}, "|", {{ObjectText}})
+      ReverseKey:
+        description: The same fact read from the other end.
+        range: string
+        annotations:
+          erb:fieldType: calculated
+          erb:formula: =CONCAT({{Property}}, "|", {{ObjectText}}, "|", {{Subject}})
+      ReverseStatedCount:
+        description: Facts stating the same link from the other end.
+        range: integer
+        annotations:
+          erb:fieldType: aggregation
+          erb:nullable: false
+          erb:formula: =COUNTIFS(OtherFacts!{{PairKey}}, {{ReverseKey}})
+      ReverseIsStated:
+        description: The other end states it too.
+        range: boolean
+        annotations:
+          erb:fieldType: calculated
+          erb:formula: ={{ReverseStatedCount}} > 0
+      MirrorIsConcluded:
+        description: 'The mirrored fact is a conclusion: the property is a symmetric link, the Symmetric rule is on and the other end did not state it.'
+        range: boolean
+        annotations:
+          erb:fieldType: calculated
+          erb:formula: =IF(AND({{SymmetricIsOn}}, {{PropertyIsSymmetric}}, {{PropertyIsIndividual}}, NOT({{ReverseIsStated}})), TRUE())
   OtherProperties:
     description: 'Her properties that no FactPatterns row gives a table or a column: a property added in her ontology or its concept form (favoriteColor, say). Each is a row here, as her Properties table has it, so this model can say whatever her ontology can; the values stated with it are OtherFacts. The rows follow her ontology (it is where a property is added, renamed or removed). Give a property a column or a table and a FactPatterns row, and it leaves this table.'
     attributes:
@@ -1768,6 +1831,9 @@ classes:
         description: Her ontology keeps one current value of the property per individual.
         range: boolean
         required: true
+      IsSymmetric:
+        description: 'Whether the property is symmetric in her ontology: with the Symmetric rule on, a fact stated one way is concluded the other (OtherFacts MirrorIsConcluded).'
+        range: boolean
       SortOrder:
         description: Position among her properties.
         range: integer
@@ -1993,8 +2059,8 @@ classes:
       SomeValuesFrom:
         description: rulebook-to-ontology column SomeValuesFrom.
         range: string
-      MoreThanFrom:
-        description: 'rulebook-to-ontology column MoreThanFrom: more than the number in this stored field of a one-row settings table (written in OWL as at least that number + 1).'
+      MinCountFrom:
+        description: 'rulebook-to-ontology column MinCountFrom: at least the number in this stored field of a one-row settings table (written in OWL as at least that number).'
         range: string
       OnClass:
         description: rulebook-to-ontology column OnClass.

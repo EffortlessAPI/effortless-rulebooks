@@ -168,7 +168,7 @@ test('OWL and SHACL: the Turtle is edited on the page and Apply the text takes i
   const message = inFrame('stop-editor', `d.getElementById('message').textContent`);
   try {
     await page.until(inFrame('stop-editor', `d.getElementById('owl-text').value.includes('owl:Ontology') && !!d.querySelector('.code-sheet .j-key')`), 'the Turtle, coloured by what each piece is');
-    assert.ok(await page.run(inFrame('stop-editor', `(() => { const sheet = d.querySelector('.code-sheet'); return sheet.textContent === d.getElementById('owl-text').value && !!sheet.querySelector('.j-str') && !!sheet.querySelector('.c-iri') && getComputedStyle(d.getElementById('owl-text')).color === 'rgba(0, 0, 0, 0)'; })()`)), 'the sheet under the box says what the box says');
+    assert.ok(await page.run(inFrame('stop-editor', `(() => { const sheet = d.querySelector('.code-sheet'); return sheet.textContent === d.getElementById('owl-text').value + '\\n' && !!sheet.querySelector('.j-str') && !!sheet.querySelector('.c-iri') && getComputedStyle(d.getElementById('owl-text')).color === 'rgba(0, 0, 0, 0)'; })()`)), 'the sheet under the box says what the box says');
     // Whoever the town's graph picks: the line of the text that is about them.
     await page.run(`document.getElementById('stop-editor').contentWindow.postMessage({ type: 'erb-select', id: 'Stan', label: 'Stan' }, location.origin) || true`);
     await page.until(inFrame('stop-editor', `/^\\S*:Stan a /.test(d.querySelector('.code-sheet .ln.found')?.textContent || '')`), 'the line that is about Stan is marked');
@@ -234,6 +234,9 @@ test('the graph beside a stop: from blank, an arrow drawn from a ring states a l
   const app = await startApp({ engine: 'typescript', port: PORT, env: env() });
   await app.api('POST', '/api/scenarios/blank/run');
   const page = await openPage(`${BASE}/v2/?stop=graph`);
+  // The Graph stop opens on her page alone; this test is about the town's graph beside it, so both sides are asked for.
+  await page.until(`document.body.dataset.stop === 'graph'`, 'the Graph stop');
+  await page.run(`localStorage.setItem('southpark.stops.split.graph', JSON.stringify({ left: null, max: '' })); location.reload(); true`);
   const town = (expression) => inFrame('stop-town', expression);
   const centre = (id) => town(`(() => { const b = d.querySelector('#graph [data-node="${id}"] circle.shape').getBoundingClientRect(); return [b.x + b.width / 2, b.y + b.height / 2]; })()`);
   const fire = (type, at, target) => town(`(() => { const [x, y] = ${JSON.stringify(at)}; d.querySelector('${target}').dispatchEvent(new PointerEvent('${type}', { bubbles: true, clientX: x, clientY: y, pointerId: 1, button: 0 })); return true; })()`);
@@ -284,9 +287,17 @@ test('the graph beside a stop: from blank, an arrow drawn from a ring states a l
     await clickEdge();
     await page.until(menu(`!!m.querySelector('[data-link-remove]') && !!m.querySelector('[data-link-cancel]') && !!m.querySelector('[data-link-to]')`), 'the link\'s menu: a bin, an x and someone else to point at');
     assert.ok(await page.run(menu(`m.querySelector('[data-link-remove]').getAttribute('aria-label') && m.querySelector('[data-link-cancel]').getAttribute('aria-label')`)), 'the bin and the x say what they do');
+    // A name typed there that nobody has is a new thing, made and linked to: not a string, a thing like any other (it has a card and a node).
+    await page.run(menu(`(() => { const sel = m.querySelector('[data-link-to]'); sel.value = 'North Park High'; sel.dispatchEvent(new Event('change', { bubbles: true })); return true; })()`));
+    await page.until(town(`!!d.querySelector('#graph .edge[data-s="Marvin"][data-o="NorthParkHigh"]')`), 'the link points at the new thing');
+    const made = (await app.api('GET', '/api/sdlaf')).tables.Individuals.rows.find((r) => r.IndividualId === 'NorthParkHigh');
+    assert.equal(made?.Label, 'North Park High', 'North Park High is an individual of the town');
+    await clickEdge();
+    await page.until(menu(`!!m.querySelector('[data-link-to]')`), 'the menu again');
     await page.run(menu(`(() => { const sel = m.querySelector('[data-link-to]'); sel.value = 'Stan'; sel.dispatchEvent(new Event('change', { bubbles: true })); return true; })()`));
     await page.until(town(`!!d.querySelector('#graph .edge[data-s="Marvin"][data-o="Stan"]')`), 'the link now points at Stan');
     assert.deepEqual(await stated(), ['Marvin isParentOf Stan']);
+    await app.api('POST', '/api/sdlaf/edit', { edits: [{ op: 'remove', table: 'Individuals', key: 'NorthParkHigh' }] });   // the new thing was only to see it made
     await clickEdge();
     await page.until(menu(`[...m.querySelectorAll('[data-link-as]')].some((b) => b.textContent === 'is friend of')`), 'the other kinds of link it can become');
     await page.run(menu(`[...m.querySelectorAll('[data-link-as]')].find((b) => b.textContent === 'is friend of').click() || true`));
@@ -441,6 +452,29 @@ test('a page that is no stop and no tab (the versions, a file) stays in the app 
   } finally { await page.close(); app.stop(); }
 });
 
+// 2026-12-10: on the versions page and the rulebook file page the line of stops drew as large white pills with a very
+// large Discuss button: the header draws the line on every page of the app, and its looks were in a stylesheet only the
+// stop page linked.
+test('the line of stops looks the same on a page that is no stop (the versions, a file) as on a stop', async () => {
+  const app = await startApp({ engine: 'typescript', port: PORT, env: env() });
+  // How the line is drawn: a stop that is not the one shown, and the chat button's picture.
+  const looks = `(() => { const step = document.querySelector('#steps.line a.step'), icon = document.querySelector('#steps.line .chat-open svg');
+    if (!step || !icon) return null;
+    const s = getComputedStyle(step), i = getComputedStyle(icon);
+    return { minHeight: s.minHeight, background: s.backgroundColor, color: s.color, iconWidth: i.width, iconHeight: i.height }; })()`;
+  const page = await openPage(`${BASE}/v2/?stop=owl`);
+  try {
+    await page.until(`document.body.dataset.stop === 'owl' && ${looks}`, 'the OWL stop');
+    const onAStop = await page.run(looks);
+    assert.equal(onAStop.iconWidth, '16px', 'on a stop the chat button is a small picture');
+    for (const other of ['/versions.html', '/file.html?form=sdlaf']) {
+      await page.run(`location.href = '${other}'`);
+      await page.until(`location.pathname === '${other.split('?')[0]}' && document.getElementById('back')?.textContent && ${looks} && getComputedStyle(document.querySelector('#steps.line .chat-open svg')).width === '16px'`, `${other} wearing the line of stops as a stop does`);
+      assert.deepEqual(await page.run(looks), onAStop, `${other}: the line of stops is drawn as on a stop`);
+    }
+  } finally { await page.close(); app.stop(); }
+});
+
 // Owner, 2026-12-09: the table editors inside a stop spent inches on paragraphs and a wide list before the rows.
 test('a table editor inside a stop gives the rows the room: one line of tools, a bin at the end of each row, the key column and the list of tables shown or put away, and kept', async () => {
   const app = await startApp({ engine: 'typescript', port: PORT, env: env() });
@@ -493,11 +527,13 @@ test('a table editor inside a stop gives the rows the room: one line of tools, a
   } finally { await page.close(); app.stop(); }
 });
 
-test('the two sides of a stop are resized by the bar between them, either can have the whole page, and the next stop keeps it', async () => {
+test('the two sides of a stop are resized by the bar, either can have the whole page, and each stop keeps its own; the Graph stop opens on her page alone', async () => {
   const app = await startApp({ engine: 'typescript', port: PORT, env: env() });
-  const page = await openPage(`${BASE}/v2/?stop=graph`);
+  const page = await openPage(`${BASE}/v2/?stop=owl`);
   const widths = `(() => { const w = (id) => Math.round(document.getElementById(id).getBoundingClientRect().width); return [w('stop-left'), w('stop-right'), Math.round(document.querySelector('.stop-page').getBoundingClientRect().width)]; })()`;
+  const display = (id) => page.run(`getComputedStyle(document.getElementById('${id}')).display`);
   const fire = (type, x) => page.run(`document.getElementById('splitter').dispatchEvent(new PointerEvent('${type}', { bubbles: true, clientX: ${x}, clientY: 300, pointerId: 1, button: 0 })) || true`);
+  const arrive = async (stop) => { await page.run(`location.href = '/v2/?stop=${stop}'`); await page.until(`document.body.dataset.stop === '${stop}' && document.getElementById('splitter').title`, `the ${stop} stop`); };
   try {
     await page.size(1400, 800);
     await page.until(`document.getElementById('splitter').title && document.querySelector('.max[data-max="left"]').title`, 'the bar between the sides and the two buttons, each saying what it does');
@@ -511,22 +547,132 @@ test('the two sides of a stop are resized by the bar between them, either can ha
     const [l2, r2] = await page.run(widths);
     assert.ok(Math.abs(l2 - all * 0.4) < 12 && r2 > l2, `the left side is 40% of the page now (${l2} of ${all})`);
     assert.equal(await page.run(`getComputedStyle(document.getElementById('stop-editor')).pointerEvents`), 'auto');
-    // Another stop, in the same browser: the same share.
-    await page.run(`location.href = '/v2/?stop=owl'`);
-    await page.until(`document.body.dataset.stop === 'owl' && document.getElementById('splitter').title`, 'the next stop');
-    assert.ok(Math.abs((await page.run(widths))[0] - l2) < 3, 'the next stop keeps where the bar was put');
-    // The town's graph given the whole page, and that is kept too; the same button gives both sides back.
+    // Another stop is its own: it was never shared out, so it has the room a stop starts with.
+    await arrive('linkml');
+    assert.ok((await page.run(widths))[0] > l2 + 100, 'the next stop does not take the bar of the one before');
+    // The town's graph given the whole page; that is kept for this stop only, and the same button gives both sides back.
     await page.run(`document.querySelector('.max[data-max="right"]').click()`);
     assert.deepEqual(await page.run(`[getComputedStyle(document.getElementById('stop-left')).display, document.querySelector('.max[data-max="right"]').getAttribute('aria-pressed')]`), ['none', 'true']);
     assert.ok((await page.run(widths))[1] >= all - 2, 'the graph has the whole page');
-    await page.run(`location.href = '/v2/?stop=linkml'`);
-    await page.until(`document.body.dataset.stop === 'linkml' && document.getElementById('splitter').title`, 'a third stop');
-    assert.equal(await page.run(`getComputedStyle(document.getElementById('stop-left')).display`), 'none', 'still the graph alone');
+    await arrive('owl');
+    assert.notEqual(await display('stop-left'), 'none', 'the first stop was not given to the graph');
+    assert.ok(Math.abs((await page.run(widths))[0] - l2) < 3, 'and it kept where its bar was put');
+    await arrive('linkml');
+    assert.equal(await display('stop-left'), 'none', 'the second stop still gives the graph the whole page');
     await page.run(`document.querySelector('.max[data-max="right"]').click()`);
-    assert.ok(Math.abs((await page.run(widths))[0] - l2) < 3, 'both sides again, shared as before');
+    assert.notEqual(await display('stop-left'), 'none', 'both sides again');
     await page.run(`document.querySelector('.max[data-max="left"]').click()`);
-    assert.equal(await page.run(`getComputedStyle(document.getElementById('stop-right')).display`), 'none', 'the left side can have the whole page too');
+    assert.equal(await display('stop-right'), 'none', 'the left side can have the whole page too');
+    // The Graph stop is her page, so the town's graph beside it would show the town twice: it opens on the left alone.
+    await arrive('graph');
+    assert.equal(await display('stop-right'), 'none', 'her page has the whole page the first time');
+    assert.notEqual(await display('stop-left'), 'none');
+    await page.run(`document.querySelector('.max[data-max="left"]').click()`);
+    assert.notEqual(await display('stop-right'), 'none', 'the town beside it can be had back');
+    await arrive('owl');
+    await arrive('graph');
+    assert.notEqual(await display('stop-right'), 'none', 'and the stop remembers it, in place of what it opened with');
     await noError(page);
+  } finally { await page.close(); app.stop(); }
+});
+
+test('a text typed on a stop goes where the caret is, the colours stay under it, and nothing reads the text again over what is typed', async () => {
+  const app = await startApp({ engine: 'typescript', port: PORT, env: env() });
+  const page = await openPage(`${BASE}/v2/stop-owl.html?frame=editor`);
+  // What the sheet of colours shows at a point: the line, and the character under it.
+  const under = (x, y) => `(() => { const lines = [...document.querySelectorAll('.code-sheet .ln')]; const i = lines.findIndex((l) => { const r = l.getBoundingClientRect(); return r.top <= ${y} && r.bottom > ${y}; });
+    const w = document.createTreeWalker(lines[i], NodeFilter.SHOW_TEXT); let n, col = 0, hit = -1;
+    while ((n = w.nextNode())) for (let k = 0; k < n.length; k++, col++) { const r = document.createRange(); r.setStart(n, k); r.setEnd(n, k + 1); const b = r.getBoundingClientRect(); if (hit < 0 && b.left <= ${x} && b.right > ${x}) hit = col; }
+    return [i, hit]; })()`;
+  const typedAt = `(() => { const v = document.getElementById('owl-text').value; const k = v.indexOf('ZZ'); const before = v.slice(0, k).split('\\n'); return [before.length - 1, before.at(-1).length]; })()`;
+  try {
+    await page.size(900, 700);
+    await page.until(`document.getElementById('owl-text').value.length > 100`, 'the Turtle');
+    // At the top, scrolled down, and scrolled across: a click and what is typed land on the character the colours show there.
+    for (const [top, left] of [[0, 0], [1500, 120]]) {
+      await page.run(`(() => { const a = document.getElementById('owl-text'); a.value = a.value.replace(/ZZ/g, ''); a.scrollTop = ${top}; a.scrollLeft = ${left}; a.dispatchEvent(new Event('scroll')); a.dispatchEvent(new Event('input')); })()`);
+      await new Promise((r) => setTimeout(r, 300));
+      const [line, col] = await page.run(under(400, 300));
+      await page.click(400, 300);
+      // The engine is picked in the header of the stop's page, and this one reads its text again before the first key is pressed.
+      await page.run(`window.dispatchEvent(new MessageEvent('message', { data: { type: 'erb-engine', engine: '${top ? 'typescript' : 'postgres'}' }, origin: location.origin }))`);
+      await new Promise((r) => setTimeout(r, 1500));
+      await page.type('ZZ');
+      const [l, c] = await page.run(typedAt);
+      assert.equal(l, line, `typed on the line the colours show at ${top},${left}`);
+      assert.ok(Math.abs(c - col) <= 1, `typed at the character the colours show (${c} for ${col}) at ${top},${left}`);
+    }
+    // The page's own looks at how things stand (every few seconds) leave what is typed, and where the caret is, alone.
+    const before = await page.run(`[document.getElementById('owl-text').value, document.getElementById('owl-text').selectionStart]`);
+    await new Promise((r) => setTimeout(r, 7000));
+    assert.deepEqual(await page.run(`[document.getElementById('owl-text').value, document.getElementById('owl-text').selectionStart]`), before, 'the text and the caret stay');
+  } finally { await page.close(); app.stop(); }
+});
+
+test('the Excel stop has the download and a drop box on its own page, the footer has the buttons, and More does not offer Excel or OWL again', async () => {
+  const app = await startApp({ engine: 'typescript', port: PORT, env: env() });
+  const page = await openPage(`${BASE}/v2/?stop=excel`);
+  const hidden = (id) => `(!document.getElementById('${id}') || getComputedStyle(document.getElementById('${id}')).display === 'none')`;   // the model's header has no OWL group at all
+  try {
+    await page.size(1400, 800);
+    await page.until(inFrame('stop-editor', `d.getElementById('file-download')?.textContent && d.getElementById('drop')?.textContent`), 'the download and the drop box, in words');
+    await page.until(`document.querySelectorAll('#stop-files [data-file]').length === 2`, 'the two buttons under the stop');
+    assert.deepEqual(await page.run(`[${hidden('export')}, ${hidden('import-label')}, ${hidden('owl-menu')}]`), [true, true, true], 'More offers no Excel and no OWL: the stop has them');
+    assert.equal(await page.run(`getComputedStyle(document.getElementById('linkml-menu')).display !== 'none'`), true, 'the rest of More is as it was');
+    await page.run(`location.href = '/v2/?stop=owl'`);
+    await page.until(`document.body.dataset.stop === 'owl' && document.getElementById('owl-menu')`, 'the OWL stop');
+    assert.equal(await page.run(hidden('owl-menu')), true, 'and More offers no OWL on the OWL stop either');
+    await page.run(`location.href = '/v2/?stop=excel'`);
+    await page.until(inFrame('stop-editor', `d.getElementById('file-download')?.textContent`), 'the Excel stop again');
+    // A file dropped on the box is handed to the one import: the header's own control sees it as a chosen file.
+    assert.equal(await page.run(`(() => { const d = document.getElementById('stop-editor').contentDocument; window.handed = []; d.getElementById('import').addEventListener('change', (e) => window.handed.push(e.target.files[0]?.name)); const handed = new DataTransfer(); handed.items.add(new File(['not a workbook'], 'town.xlsx')); d.getElementById('drop').dispatchEvent(new DragEvent('drop', { bubbles: true, cancelable: true, dataTransfer: handed })); return true; })()`), true);
+    assert.deepEqual(await page.run(`window.handed`), ['town.xlsx'], 'the dropped file reached the import');
+    // The stop's own download is the header's export: pressing it starts the job (its button is busy while it runs).
+    await page.run(`document.getElementById('stop-editor').contentDocument.getElementById('file-download').click()`);
+    await page.until(inFrame('stop-editor', `d.getElementById('message').textContent !== '' || d.getElementById('export').disabled`), 'the export job started');
+  } finally { await page.close(); app.stop(); }
+});
+
+test('every grid keeps its first column in view when scrolled sideways, and remembers its table and where it was scrolled', async () => {
+  const app = await startApp({ engine: 'typescript', port: PORT, env: env() });
+  const page = await openPage(`${BASE}/v2/?stop=postgres`);
+  const left = (expression) => inFrame('stop-editor', expression);
+  const pinned = (cell) => `(() => { const w = d.querySelector('.gridwrap'), c = w.querySelector('${cell}'); return [Math.round(c.getBoundingClientRect().left - w.getBoundingClientRect().left), Math.round(w.scrollLeft), w.scrollWidth > w.clientWidth + 100]; })()`;
+  try {
+    await page.size(1400, 800);
+    await page.until(left(`d.querySelector('#model-index [data-show-table="Individuals"]')`), 'the list of the model\'s tables');
+    await page.run(left(`d.querySelector('#model-index [data-show-table="Individuals"]').click()`));
+    await page.until(left(`d.querySelector('.gridwrap[data-scroll-key="town:Individuals"] tbody tr')`), 'the Individuals table');
+    const [at0, , wide] = await page.run(left(pinned('tbody tr:first-child td:first-child')));
+    assert.equal(wide, true, 'the table is wider than the window: it scrolls sideways');
+    // Scrolled across, the first cell (Stan, Marvin...) is still where it was.
+    await page.run(left(`(() => { const w = d.querySelector('.gridwrap'); w.scrollLeft = 600; w.scrollTop = 20; return true; })()`));
+    await new Promise((r) => setTimeout(r, 400));
+    const [at, scrolled] = await page.run(left(pinned('tbody tr:first-child td:first-child')));
+    assert.ok(scrolled >= 500, `it was scrolled (${scrolled})`);
+    assert.ok(Math.abs(at - at0) <= 2, `the first column stays where it was (${at0} then ${at})`);
+    assert.ok(Math.abs((await page.run(left(`Math.round(d.querySelector('.gridwrap thead th:first-child').getBoundingClientRect().left - d.querySelector('.gridwrap').getBoundingClientRect().left)`))) - at0) <= 2, 'and so does its heading');
+    // F5: the same table, scrolled to the same place.
+    const where = await page.run(left(`[Math.round(d.querySelector('.gridwrap').scrollLeft), Math.round(d.querySelector('.gridwrap').scrollTop)]`));   // (a table of seven rows has no room to scroll down)
+    await new Promise((r) => setTimeout(r, 300));
+    await page.run(`location.reload(); true`);
+    await page.until(left(`d.querySelector('.gridwrap[data-scroll-key="town:Individuals"] tbody tr')`), 'the same table again');
+    await page.until(left(`d.querySelector('.gridwrap').scrollLeft > 500`), 'the scroll put back');
+    assert.deepEqual(await page.run(left(`[Math.round(d.querySelector('.gridwrap').scrollLeft), Math.round(d.querySelector('.gridwrap').scrollTop)]`)), where);
+    // Another table has a place of its own.
+    await page.run(left(`d.querySelector('#model-index [data-show-table="Parenthoods"]').click()`));
+    await page.until(left(`d.querySelector('.gridwrap[data-scroll-key="town:Parenthoods"]')`), 'another table');
+    assert.equal(await page.run(left(`Math.round(d.querySelector('.gridwrap').scrollLeft)`)), 0, 'which was not scrolled');
+    // The ontology form's grid (its key column is hidden inside a stop: the next one is pinned) and the concept form's.
+    await page.run(`location.href = '/v2/?stop=ontology'`);
+    await page.until(left(`d.querySelector('#grid tbody tr td')`), 'the ontology form\'s grid');
+    await page.run(left(`(d.documentElement.classList.add('show-id'), true)`));
+    assert.equal(await page.run(left(`getComputedStyle(d.querySelector('#grid tbody td.pin')).position`)), 'sticky', 'with its key column shown, the key is pinned');
+    await page.run(left(`(d.documentElement.classList.remove('show-id'), true)`));
+    assert.equal(await page.run(left(`getComputedStyle(d.querySelector('#grid tbody td.pin-next')).position`)), 'sticky', 'with it hidden, the next column is');
+    await page.run(`location.href = '/v2/?stop=concepts'`);
+    await page.until(left(`d.querySelector('#grid tbody td.pin-next')`), 'the concept form\'s grid');
+    assert.equal(await page.run(left(`getComputedStyle(d.querySelector('#grid tbody td.pin-next')).position`)), 'sticky');
   } finally { await page.close(); app.stop(); }
 });
 

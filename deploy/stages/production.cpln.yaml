@@ -33,21 +33,23 @@ spec:
   containers:
     - name: app
       image: //image/effortless-app-runtime:latest
-      cpu: 250m
-      memory: 500Mi
+      cpu: 500m
+      memory: 1000Mi
       env:
         - name: PORT
           value: "8080"
         - name: BUNDLE_URL
-          value: "https://www-rulebook-server-ahrnz660db6k4.cpln.app/api/stages/bundles/4d1aaedf18f3a2e2c84c168b7b7f898eca70263fc25947fc479c1fca98405617"
+          value: "https://www-rulebook-server-ahrnz660db6k4.cpln.app/api/stages/bundles/c2999076e9f15dddefd52e8baf3780f65ec7de64dfe21d3f5668fa0e8b99bf10"
         - name: BUNDLE_SHA256
-          value: 4d1aaedf18f3a2e2c84c168b7b7f898eca70263fc25947fc479c1fca98405617
+          value: c2999076e9f15dddefd52e8baf3780f65ec7de64dfe21d3f5668fa0e8b99bf10
         - name: DATABASE_URL
           value: cpln://secret/pw-stage-c035ac0dd815-production-app
         - name: STAGE
           value: production
         - name: PW_PROJECT_ID
           value: c035ac0d-d815-4bb7-8631-107d4bb5049e
+        - name: ANTHROPIC_API_KEY
+          value: cpln://secret/pw-stage-c035ac0dd815-production-env-8f2c257fa4
       ports:
         - number: 8080
           protocol: http

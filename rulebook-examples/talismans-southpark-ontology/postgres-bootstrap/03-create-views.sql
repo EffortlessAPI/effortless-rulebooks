@@ -71,6 +71,7 @@ SELECT
   t.user_source_text,                                                           -- Source line shown for a fact the reader stated.
   t.no_conclusions_text,                                                        -- Message shown when the selected facts and rules add no conclusion.
   t.rounds,                                                                     -- How many times over every rule is applied (tools/set-rounds.py writes the fields of each round and this number).
+  t.big_school_at_least,                                                        -- How many students a school needs to be a big school (the town reads it: a big school has at least this many). A setting of the world, never a line of code; the town model holds the same number in its Reasoning table.
   calc_graphs_name(t.graph_id) AS name,                                         -- Order 1. Display name of the graph.
   calc_graphs_count_of_stated_facts(t.graph_id) AS count_of_stated_facts,       -- Order 5. Facts that are switched on and in effect.
   calc_graphs_count_of_conclusions(t.graph_id) AS count_of_conclusions,         -- Order 18. Facts that hold only because an enabled rule concluded them.
@@ -567,6 +568,7 @@ SELECT
   t.editor_path,                                                                -- The page of this app the stop shows on its left side: the stop's own editor. The town's graph is on the right of every stop.
   t.form,                                                                       -- Which form of the rulebook the stop acts on (ontology, concept or sdlaf): the header's engines, tools and files are that form's.
   t.file_kind,                                                                  -- The kind of file the stop sends out and takes back (owl, linkml or excel); blank for a stop that is edited in place or only read.
+  t.opens_alone,                                                                -- Which side of the stop opens with the whole page, until a reader shares it out in this browser (left or right; blank for both sides). The Graph stop opens on its own left side, her page, because the town's graph on the right is a graph of the same town.
   calc_stops_name(t.stop_id) AS name                                            -- Order 1. The stop's name.
 FROM stops t;
 

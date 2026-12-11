@@ -23,8 +23,8 @@
     dcterms:source <https://southpark-ontology-explainer.jessica-tali-7056.chatgpt.site/>, <https://jessicatalisman.substack.com/p/what-is-an-ontology> ;
     erb:translationSummary "0 dl, 0 shacl, 0 sparql-only, 2 untranslated" ;
     rdfs:comment "Outside OWL 2 RL (inside OWL 2 DL): the definition of southpark:BigSchool (a minimum cardinality); the definition of southpark:BigSchoolStudent (an existential, owl:someValuesFrom, in an equivalence)." ;
-    owl:versionIRI <https://effortlessapi.github.io/effortless-rulebooks/ns/southpark/version/c174efd61429a95d> ;
-    owl:versionInfo "c174efd61429a95d" .
+    owl:versionIRI <https://effortlessapi.github.io/effortless-rulebooks/ns/southpark/version/6fbbcd5fc30754b2> ;
+    owl:versionInfo "6fbbcd5fc30754b2" .
 
 dcterms:title a owl:AnnotationProperty .
 dcterms:description a owl:AnnotationProperty .
@@ -119,8 +119,8 @@ southpark:Shelly rdfs:seeAlso <https://southpark.fandom.com/wiki/Shelley_Marsh> 
 southpark:Kyle rdfs:seeAlso <https://southpark.fandom.com/wiki/Kyle_Broflovski> .
 explainer:SouthParkElementary rdfs:seeAlso <https://southpark.fandom.com/wiki/South_Park_Elementary> .
 explainer:Person owl:disjointWith explainer:School .
-southpark:BigSchool owl:equivalentClass [ a owl:Class ; owl:intersectionOf ( explainer:School [ a owl:Restriction ; owl:onProperty [ owl:inverseOf explainer:attends ] ; owl:minQualifiedCardinality "4"^^xsd:nonNegativeInteger ; owl:onClass southpark:Student ] ) ] .
-southpark:BigSchool rdfs:comment "BigSchool is defined: a member is exactly something that is a School, and that is what at least 4 Student have attends to. Membership is concluded, never stated. At least 4 is more than 3, the value of Reasoning.BigSchoolMoreThan, pinned when the ontology was built: a change to that setting is a new ontology." .
+southpark:BigSchool owl:equivalentClass [ a owl:Class ; owl:intersectionOf ( explainer:School [ a owl:Restriction ; owl:onProperty [ owl:inverseOf explainer:attends ] ; owl:minQualifiedCardinality "3"^^xsd:nonNegativeInteger ; owl:onClass southpark:Student ] ) ] .
+southpark:BigSchool rdfs:comment "BigSchool is defined: a member is exactly something that is a School, and that is what at least 3 Student have attends to. Membership is concluded, never stated. The number 3 is pinned to the value of Reasoning.BigSchoolAtLeast when the ontology was built: a change to that setting is a new ontology." .
 southpark:BigSchoolStudent owl:equivalentClass [ a owl:Restriction ; owl:onProperty explainer:attends ; owl:someValuesFrom southpark:BigSchool ] .
 southpark:BigSchoolStudent rdfs:comment "BigSchoolStudent is defined: a member is exactly something that has attends to some BigSchool. Membership is concluded, never stated." .
 southpark:Individuals_AttendsBigSchool erb:translation "untranslated" .
@@ -129,10 +129,10 @@ southpark:Individuals_AttendsBigSchool erb:fieldType "calculated" .
 southpark:Individuals_AttendsBigSchool erb:defines southpark:BigSchoolStudent .
 southpark:Individuals_AttendsBigSchool rdfs:comment "Individuals.AttendsBigSchool is derived (=IF({{BigSchoolEnrollmentCount}} > 0, TRUE())) and not read here: it reads Individuals.BigSchoolEnrollmentCount: the field is left out of the ontology." .
 southpark:Individuals_IsBigSchool erb:translation "untranslated" .
-southpark:Individuals_IsBigSchool erb:formula "=IF(AND({{IsSchool}}, {{StudentCount}} > {{BigSchoolMoreThan}}), TRUE())" .
+southpark:Individuals_IsBigSchool erb:formula "=IF(AND({{IsSchool}}, {{StudentCount}} >= {{BigSchoolAtLeast}}), TRUE())" .
 southpark:Individuals_IsBigSchool erb:fieldType "calculated" .
 southpark:Individuals_IsBigSchool erb:defines southpark:BigSchool .
-southpark:Individuals_IsBigSchool rdfs:comment "Individuals.IsBigSchool is derived (=IF(AND({{IsSchool}}, {{StudentCount}} > {{BigSchoolMoreThan}}), TRUE())) and not read here: it reads Individuals.BigSchoolMoreThan: the field is left out of the ontology." .
+southpark:Individuals_IsBigSchool rdfs:comment "Individuals.IsBigSchool is derived (=IF(AND({{IsSchool}}, {{StudentCount}} >= {{BigSchoolAtLeast}}), TRUE())) and not read here: it reads Individuals.BigSchoolAtLeast: the field is left out of the ontology." .
 
 # Where each term of this ontology came from in the rulebook: the row that said it
 

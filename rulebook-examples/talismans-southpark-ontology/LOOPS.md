@@ -299,24 +299,44 @@ The rules in short:
   app, a picker or sign-in to an ERB table because one exists. Not sure which
   of two tables the project means? Ask.
 
-**Provenance is on in every app, always.** Every calculated, lookup or
-aggregation value a page shows is wrapped as
+**Provenance: off by default, and every derived value is still marked.** The
+explainer (hover a calculated value for the rule behind it, double-click for
+the full chain) is OFF in every app unless the customer turns it on with the
+**Provenance switch** in the preview's Status menu, which also picks its
+languages (English by default; each extra one adds about 0.65 MB that every
+visitor loads). The switch is the app's `public/project.json`
+(`"provenance": { "on": true, "languages": ["en"] }`): Loops writes it, the
+template's `index.html` reads it, and a publish builds the explainer only
+when it is on. Never flip it yourself and never load the explainer another
+way. Whatever the switch says, ALWAYS mark every calculated, lookup or
+aggregation value a page shows as
 `<span data-er-dag="Table.Field" data-er-row={rowKey}>{value}</span>`, with
 the rulebook's PascalCase table and field names (`Invoices.AmountOwed`, not
-the view's `amount_owed`) and the row's key (the value of its `...Id` field).
-The template already loads the explainer and marks new cells as they render,
-so the customer can hover any derived number for the rule behind it AND that
-row's actual values, each opening onto the values it came from, down to what
-was typed in ("Witnessed, down to ground truth"), and double-click for the
-full chain: this is what makes an Effortless app different, so never leave
-either attribute out. Raw fields are not wrapped. Do not install, build,
-restyle or reimplement the explainer, and never build a "proof", "explain" or
-drill-down page of your own (the editor builds the explainer and what its
-witness runs on every build; the app's dev server serves both). When the
-customer asks to see where a value came from, for an app whose rows people
-edit, or for an older app with no witness in its hover cards: read
+the view's `amount_owed`) and the row's key (the value of its `...Id` field):
+harmless when it is off, and the switch works at once when it is turned on
+(the hover card then shows the rule AND that row's actual values, down to
+what was typed in). Raw fields are not marked. Do not install, build, restyle
+or reimplement the explainer, and never build a "proof", "explain" or
+drill-down page of your own. When the customer asks where a number came from,
+point them to the Provenance switch. When people edit rows in the app, or the
+app is older and its hover cards have no witness: read
 `~/.claude/skills/effortless-explainer-dag/SKILL.md`, section 10, and do only
 that. Details: `app/README.md`, "Provenance".
+
+An app made before the switch (2026-12-10) loads the explainer with its own
+`<script src="/rulebook-explainer-dag/...">` tags on every visit; the switch
+says so. When the customer asks for the switch to work there: in
+`app/index.html` replace the `dag.css` link, the `#explainer-toggle-mount`
+div, those script tags and the `init` script with one
+`<script data-provenance-loader>` that fetches `/project.json`
+(`cache: 'no-store'`) and only when `provenance.on` is true adds the
+stylesheet and the mount div, loads `dag-resolver.js`, `routing.js`,
+`explainer-dag.js` in that order, calls
+`EffortlessExplainer.init({ mode: "modal", mountToggle: "#explainer-toggle-mount" })`,
+and after the window's `load` loads `embedded-graph.js` and then calls
+`EffortlessExplainer.enhanceCells(document)`; make `src/main.tsx` look up
+`window.EffortlessExplainer` at each mutation instead of once; and add
+`"provenance": { "on": false, "languages": ["en"] }` to `public/project.json`.
 
 Excel download is the editor's job, not the app's: the editor's Export tab
 serves the workbook rulebook-to-xlsx makes on every build. A project can

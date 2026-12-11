@@ -92,6 +92,7 @@
   };
   async function loadTable(name) {
     current = name;
+    RA.remember('admin:@table', name);
     const computed = $('show-computed').checked || hasStatus(tables.find((t) => t.name === name)) ? '1' : '0';
     const r = await api('GET', `/api/admin/tables/${encodeURIComponent(name)}?computed=${computed}`);
     rows = r.rows;
@@ -126,15 +127,17 @@
     const matching = needle ? own.filter((row) => fields.some((f) => String(row[f.name] ?? '').toLowerCase().includes(needle))) : own;
     const shown = matching.slice(0, MAX_ROWS);
     $('row-count').textContent = T('admin-rows', { shown: shown.length, total: rows.length });
-    const head = '<thead><tr>' + RA.rowOf('<th class="row-end"></th>', fields.map((f) =>
-      `<th class="${f.stored ? '' : 'computed'}" title="${esc(f.description)}${f.formula ? `\n${esc(f.formula)}` : ''}">${esc(f.name)}<small>${esc(f.stored ? f.datatype : f.type)}</small></th>`).join('')) + '</tr></thead>';
+    const head = '<thead><tr>' + RA.rowOf('<th class="row-end"></th>', fields.map((f, i) =>
+      `<th class="${f.stored ? '' : 'computed'}${RA.pin(i)}" title="${esc(f.description)}${f.formula ? `\n${esc(f.formula)}` : ''}">${esc(f.name)}<small>${esc(f.stored ? f.datatype : f.type)}</small></th>`).join('')) + '</tr></thead>';
     const body = shown.map((row) => {
       const key = String(row[table.key]);
-      return '<tr>' + RA.rowOf(RA.binCell(key, T('admin-delete-row')), fields.map((f) =>
-        f.stored ? `<td>${editor(table, f, row, key)}</td>`
-                 : `<td class="computed"><span data-er-dag="${esc(table.name)}.${esc(f.name)}" data-er-row="${esc(key)}">${esc(row[f.name])}</span></td>`).join('')) + '</tr>';
+      return '<tr>' + RA.rowOf(RA.binCell(key, T('admin-delete-row')), fields.map((f, i) =>
+        f.stored ? `<td class="${RA.pin(i).trim()}">${editor(table, f, row, key)}</td>`
+                 : `<td class="computed${RA.pin(i)}"><span data-er-dag="${esc(table.name)}.${esc(f.name)}" data-er-row="${esc(key)}">${esc(row[f.name])}</span></td>`).join('')) + '</tr>';
     }).join('');
     $('grid').innerHTML = head + '<tbody>' + body + '</tbody>';
+    $('grid').closest('.scroll').dataset.scrollKey = `admin:${table.name}`;
+    RA.restoreScroll();
     if (showComputed && window.EffortlessExplainer) {
       if (!explainerReady) { window.EffortlessExplainer.init({ mode: 'modal', corner: 'bottom-right' }); explainerReady = true; }
       else window.EffortlessExplainer.enhanceCells(document);
@@ -219,6 +222,7 @@
   (async () => {
     await H.ready;
     await loadTables();
-    await loadTable(tables.find((t) => t.name === 'Statements') ? 'Statements' : tables[0].name);
+    const kept = RA.recall('admin:@table');
+    await loadTable(tables.find((t) => t.name === kept) ? kept : tables.find((t) => t.name === 'Statements') ? 'Statements' : tables[0].name);
   })().catch((e) => { console.error(e); say(e.message, true); });
 })();

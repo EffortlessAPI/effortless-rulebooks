@@ -114,6 +114,20 @@
         "Name": "ontology-tables"
       },
       {
+        "MetaKey": "version-fact-tables",
+        "ValueType": "array",
+        "StringValue": null,
+        "JsonValue": "[\"Things\", \"Portraits\", \"PortraitAliases\", \"Statements\"]",
+        "Name": "version-fact-tables"
+      },
+      {
+        "MetaKey": "version-rule-tables",
+        "ValueType": "array",
+        "StringValue": null,
+        "JsonValue": "[\"Rules\", \"Properties\", \"PropertyAxioms\", \"Vocabularies\", \"VocabularyLinks\"]",
+        "Name": "version-rule-tables"
+      },
+      {
         "MetaKey": "rulebook-version",
         "ValueType": "number",
         "StringValue": "1",

@@ -36,7 +36,9 @@ window.CodeView = (function () {
   function paint(sheet, text, lang, found) {
     const colour = LANGS[lang];
     if (!colour) throw new Error(`No colours for the language "${lang}"`);
-    sheet.innerHTML = text.split('\n').map((line, i) => `<span class="ln${i === found ? ' found' : ''}">${colour(line)}</span>`).join('\n');
+    // A text that ends with a new line has a last, empty line the box scrolls to: the sheet draws it too, or the two
+    // end at different heights and the colours drift off the text near the bottom.
+    sheet.innerHTML = (sheet.classList.contains('code-sheet') ? text + '\n' : text).split('\n').map((line, i) => `<span class="ln${i === found ? ' found' : ''}">${colour(line)}</span>`).join('\n');
   }
   // The line that names a word: one that starts with it (it is what the line is about) before one that mentions it.
   function lineOf(text, words, aboutOnly = false) {
@@ -78,7 +80,9 @@ window.CodeView = (function () {
     area.addEventListener('input', () => { found = -1; soon(); });
     area.addEventListener('scroll', () => { sheet.scrollTop = area.scrollTop; sheet.scrollLeft = area.scrollLeft; });
     return {
-      set(text) { area.value = text; found = -1; draw(); },
+      // The same text again changes nothing: a box being typed in keeps its caret and its scroll when the page reads the
+      // text it already has (a look at how things stand does that), and does not flicker.
+      set(text) { if (area.value === text) { if (found !== -1) { found = -1; draw(); } return; } area.value = text; found = -1; draw(); },
       reveal(words) {
         found = words && words.some(Boolean) ? lineOf(area.value, words) : -1;
         draw();

@@ -22,6 +22,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
+import { execFileSync } from 'node:child_process';
 import path from 'node:path';
 import { PROJECT, startApp, committed, committedHub, tempDir } from '../her-app/lib.mjs';
 
@@ -125,6 +126,24 @@ exec node -e "require('http').createServer((q, s) => s.end('the rulebook editor'
   }
 });
 
+// The editor without Docker runs edit-rulebook.sh --host, which needs the `effortless` command. The app carries its own (the
+// jobs find it: cliEnv), but the editor's launcher was given the app's bare environment: in a preview that starts the app with a
+// trimmed PATH it said "the rulebook editor without Docker needs 'effortless', which is not on this machine's PATH" (2026-12-10).
+test('a rulebook editor is launched where the app\'s own effortless command is on the PATH, as the jobs\' are', async () => {
+  const dir = tempDir('southpark-launcher-path-');
+  fs.mkdirSync(path.join(dir, 'bin'));
+  fs.symlinkSync(process.execPath, path.join(dir, 'bin', 'node'));          // a PATH of its own: node, and nothing that carries effortless
+  const launcher = path.join(dir, 'start.sh');
+  fs.writeFileSync(launcher, `#!/usr/bin/env bash\ncommand -v effortless > "${dir}/found" || echo none > "${dir}/found"\nexit 1\n`);
+  const app = await startApp({ engine: 'typescript', port: 43284, env: { RULEBOOK_PATH: copyOfHub(), START_SCRIPT: launcher, PATH: `${path.join(dir, 'bin')}:/usr/bin:/bin` } });
+  try {
+    await app.api('POST', '/api/editor/start?form=concept');
+    for (let i = 0; i < 40 && !fs.existsSync(path.join(dir, 'found')); i++) await sleep(100);
+    const found = fs.readFileSync(path.join(dir, 'found'), 'utf8').trim();
+    assert.match(found, /effortless$/, `the launcher finds the command (it found: ${found})`);
+  } finally { app.stop(); }
+});
+
 // ------------------------------------------------------------------ a site with no Docker
 // A published site has no docker, and one address. Its editors run there without Docker
 // (start.sh runs edit-rulebook.sh --host), each under /editor/<form>/ of the app, which passes the
@@ -176,7 +195,7 @@ require("http").createServer((q, s) => {
   };
   try {
     // Not running yet: its link is a path of this app, and a page asked for there goes to the page that starts it.
-    assert.deepEqual(await app.api('GET', '/api/editor?form=sdlaf'), { form: 'sdlaf', url: '/editor/sdlaf/', state: 'stopped' });
+    assert.deepEqual(await app.api('GET', '/api/editor?form=sdlaf'), { form: 'sdlaf', url: '/editor/sdlaf/', state: 'stopped', follows: true });
     const before = await fetch(`${APP}/editor/sdlaf/`, { redirect: 'manual', headers: { accept: 'text/html' } });
     assert.equal(before.status, 302);
     assert.equal(before.headers.get('location'), '/editor.html?form=sdlaf');
@@ -580,4 +599,73 @@ test('the model rulebook saved from its editor is taken in as the next version, 
   } finally {
     app.stop();
   }
+});
+
+// The model's rulebook editor follows the town, but only when somebody goes to it (owner, 2026-12-10: "leave the editor out of all
+// updates except when the rulebook tab is selected directly"): its database holds the town's rows as they are now once the editor is
+// opened, and not after every change on a tab. A stand-in database is made the way the editor's is (the model's own reset script),
+// never the real editor's, and a stand-in server answers where the editor would.
+const standIn = async (port, onRequest = () => {}) => {
+  const { createServer } = await import('node:http');
+  const server = createServer((req, res) => { onRequest(req); res.setHeader('content-type', 'application/json'); res.end(req.method === 'GET' ? '{"state":"ready"}' : '{}'); });
+  await new Promise((r) => server.listen(port, '127.0.0.1', r));
+  return server;
+};
+test('the model\'s rulebook editor is made level with the town when it is opened, not after every change; a rebuilt editor is put right at the next opening', async () => {
+  const name = 'erb_talismans_southpark_sdlaf_editor_test';
+  const url = `postgresql://postgres@localhost:5432/${name}`;
+  const psql = (...args) => execFileSync('psql', ['-X', '-q', '-At', '-d', 'postgres', ...args], { encoding: 'utf8' });
+  const load = () => { psql('-c', `drop database if exists ${name} with (force)`); psql('-c', `create database ${name}`); execFileSync('bash', [path.join(PROJECT, 'talismans-southpark-sdlaf/postgres-bootstrap/reset-rulebook-db.sh'), url], { stdio: 'ignore' }); };
+  const inEditor = (sql) => execFileSync('psql', ['-X', '-q', '-At', url, '-c', sql], { encoding: 'utf8' }).trim();
+  const married = () => inEditor("select count(*) from marriages where partner_a = 'Stan' and partner_b = 'Randy'");
+  const copy = copyOfHub();
+  load();
+  const editor = await standIn(43299);
+  const app = await startApp({ port: 43296, engine: 'typescript', env: { RULEBOOK_PATH: copy, SDLAF_EDITOR_DATABASE_URL: url, SDLAF_EDITOR_UI_PORT: '43299' } });
+  try {
+    assert.equal(married(), '0');
+    // A change on tab 4 and the looks a page makes every few seconds: the editor's database is left alone.
+    await app.api('POST', '/api/sdlaf/edit', { edits: [{ op: 'insert', table: 'Marriages', values: { MarriageId: 'new-pair', Reasoning: 'south-park', PartnerA: 'Stan', PartnerB: 'Randy' } }] });
+    for (let i = 0; i < 3; i++) { await app.api('GET', '/api/admin/changes'); await app.api('GET', '/api/frame?form=sdlaf'); await sleep(300); }
+    assert.equal(married(), '0', 'a change is not carried to the editor, and neither is a look');
+    assert.equal((await app.api('GET', '/api/admin/changes')).editor.state, 'not running', 'nothing has followed');
+    // The editor is opened (its page asks the app): the town is in it before the page goes there, and the link says to ask.
+    const opened = await app.api('POST', '/api/editor/start?form=sdlaf');
+    assert.equal(opened.state, 'running');
+    assert.equal(opened.follows, true, 'a link to it goes through its page');
+    assert.equal(married(), '1', 'the town is in the editor once it is opened');
+    assert.equal((await app.api('GET', '/api/admin/changes')).editor.state, 'level');
+    // The editor rebuilt from the file loads the file's rows; the next opening puts the town's back.
+    load();
+    assert.equal(married(), '0');
+    await app.api('GET', '/api/admin/changes');
+    assert.equal(married(), '0', 'a look does not');
+    await app.api('GET', '/api/editor?form=sdlaf');
+    assert.equal(married(), '1', 'the next opening does');
+    assert.equal((await app.api('GET', '/api/editor?form=concept')).follows, undefined, 'only the model\'s editor follows the town');
+  } finally { app.stop(); editor.close(); }
+});
+
+// An editor built before the town's schema changed cannot hold the town's rows (found 2026-12-10, when a column was added to the
+// model: its editor's database lacked it and the app said "reload it" at every look). The editor is asked to rebuild, once.
+test('a model rulebook editor whose database is from an older build is asked to rebuild, once, and is level again after it', async () => {
+  const name = 'erb_talismans_southpark_sdlaf_editor_old_test';
+  const url = `postgresql://postgres@localhost:5432/${name}`;
+  const psql = (...args) => execFileSync('psql', ['-X', '-q', '-At', '-d', 'postgres', ...args], { encoding: 'utf8' });
+  const load = () => { psql('-c', `drop database if exists ${name} with (force)`); psql('-c', `create database ${name}`); execFileSync('bash', [path.join(PROJECT, 'talismans-southpark-sdlaf/postgres-bootstrap/reset-rulebook-db.sh'), url], { cwd: path.join(PROJECT, 'talismans-southpark-sdlaf'), stdio: 'ignore' }); };
+  load();
+  execFileSync('psql', ['-X', '-q', url, '-c', 'ALTER TABLE reasoning DROP COLUMN big_school_at_least CASCADE; CREATE VIEW vw_reasoning AS SELECT * FROM reasoning'], { stdio: 'ignore' });   // a database from before the column: its view has no column for it
+  const asked = [];
+  const editor = await standIn(43297, (req) => { if (req.method !== 'GET') asked.push(`${req.method} ${req.url}`); });
+  const app = await startApp({ port: 43295, engine: 'typescript', env: { RULEBOOK_PATH: copyOfHub(), SDLAF_EDITOR_DATABASE_URL: url, SDLAF_EDITOR_API_URL: 'http://127.0.0.1:43297', SDLAF_EDITOR_UI_PORT: '43297' } });
+  try {
+    for (let i = 0; i < 3; i++) { const r = await app.api('GET', '/api/editor?form=sdlaf'); await sleep(300); assert.equal(r.state, 'running'); }
+    for (let i = 0; i < 30 && !asked.length; i++) await sleep(200);
+    assert.deepEqual(asked, ['POST /api/admin/run-build'], 'the editor is asked to rebuild, once, however many times it is opened');
+    assert.equal((await app.api('GET', '/api/admin/changes')).editor.state, 'rebuilding');
+    // The editor rebuilt (its database is the file's again): the next look puts the town in it.
+    load();
+    await app.api('GET', '/api/editor?form=sdlaf');
+    assert.equal((await app.api('GET', '/api/admin/changes')).editor.state, 'level');
+  } finally { app.stop(); editor.close(); }
 });

@@ -32,7 +32,7 @@ test('the rulebook file stores exactly the candidates the generator produces', (
   }
   for (const row of ws.rows('Firings')) assert.deepEqual(row, expected.Firings.get(row.FiringId));
   for (const row of ws.rows('DisjointChecks')) assert.deepEqual(row, expected.DisjointChecks.get(row.DisjointCheckId));
-  assert.deepEqual(syncCandidates(ws, 200000), { added: 0, removed: 0, nextSortOrder: 200000 });
+  assert.deepEqual(syncCandidates(ws, 200000), { added: 0, removed: 0, nextSortOrder: 200000, lostStated: [] });
   assert.equal(ws.changes().total, 0);
 });
 
