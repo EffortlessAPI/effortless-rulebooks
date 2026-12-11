@@ -25,6 +25,11 @@
   // Where a Save came from, and where it goes back to: the page you were on (a path of this app, never another site).
   const asked = new URLSearchParams(location.search).get('return');
   const goBack = /^\/(?!\/)/.test(asked || '') ? asked : null;
+  // Just Data is the facts (a database), Just Rules the rules (a rulebook): an icon before each word (owner, 2026-12-11).
+  const TAKE_ICON = {
+    data: '<svg class="take-icon" viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><ellipse cx="8" cy="3.6" rx="5" ry="2"/><path d="M3 3.6v8.8c0 1.1 2.2 2 5 2s5-.9 5-2V3.6M3 8c0 1.1 2.2 2 5 2s5-.9 5-2"/></svg>',
+    rules: '<svg class="take-icon" viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path d="M3.5 12.5V3.2c0-.7.5-1.2 1.2-1.2h7.8v9H4.7c-.7 0-1.2.6-1.2 1.3s.5 1.2 1.2 1.2h7.8M6.2 5h3.8M6.2 7.2h3.8"/></svg>',
+  };
   function render() {
     $('current').textContent = [T('versions-current', { number: V.current, hash: short(V.hash) }), V.unsaved ? T('versions-unsaved', { count: V.unsaved }) : ''].filter(Boolean).join(' ');
     // Unsaved changes are the next version, as a row of its own at the top: named (it must be) and saved, or discarded.
@@ -42,9 +47,18 @@
       const name = [v.number === 1 ? T('versions-original') : '', v.name || '', twin ? T('versions-same-as', { number: twin.number }) : ''].filter(Boolean).join(' · ');
       const when = v.savedAt ? new Date(v.savedAt).toLocaleString() : '';
       const off = p ? ' disabled' : '';
-      const first = v.number === 1 ? '' : ` <button type="button" data-first="${v.number}"${off}>${esc(T('versions-make-first'))}</button>`;
-      const take = here ? '' : ['data', 'rules'].map((part) => ` <button type="button" data-take="${part}" data-version="${v.number}" title="${esc(T(`versions-take-${part}-hint`))}"${off}>${esc(T(`versions-take-${part}`))}</button>`).join('');
-      const action = (here ? `<span class="off">${esc(T('versions-here'))}</span>` : `<button type="button" data-switch="${v.number}"${off}>${esc(T('versions-switch'))}</button>`) + take + first;
+      const first = v.number === 1
+        ? ` <button type="button" class="held" tabindex="-1" aria-hidden="true" disabled>${esc(T('versions-make-first'))}</button>`
+        : ` <button type="button" data-first="${v.number}"${off}>${esc(T('versions-make-first'))}</button>`;
+      // Every row has the same buttons in the same places, so a row is as tall and as wide whichever version is current, and the rows
+      // under it stay where they are when another becomes current (owner, 2026-12-11: version 1 moved up the page as the row above it
+      // changed from "current" to Switch). On the current row they are held in place, unseen and inert, and "current" sits on Switch's.
+      const take = ['data', 'rules'].map((part) => here
+        ? ` <button type="button" class="held" tabindex="-1" aria-hidden="true" disabled>${TAKE_ICON[part]}${esc(T(`versions-take-${part}`))}</button>`
+        : ` <button type="button" data-take="${part}" data-version="${v.number}" title="${esc(T(`versions-take-${part}-hint`))}"${off}>${TAKE_ICON[part]}${esc(T(`versions-take-${part}`))}</button>`).join('');
+      const action = (here
+        ? `<span class="here-slot"><button type="button" class="held" tabindex="-1" aria-hidden="true" disabled>${esc(T('versions-switch'))}</button><span class="off here-mark">${esc(T('versions-here'))}</span></span>`
+        : `<button type="button" data-switch="${v.number}"${off}>${esc(T('versions-switch'))}</button>`) + take + first;
       return `<tr class="${here ? 'here' : ''}"><td><b>v${esc(v.number)}</b></td><td>${esc(name)}</td><td><code title="${esc(v.hash)}">${esc(short(v.hash))}</code></td><td>${esc(when)}</td><td>${action}</td></tr>`;
     }).join('');
     $('reset').disabled = !!p;
@@ -101,7 +115,9 @@
     const b = e.target.closest('[data-switch]');
     if (!b) return;
     b.disabled = true;
-    try { const r = await api('POST', `/api/versions/${b.dataset.switch}/switch`); V = r; render(); await H.refresh(); say(r.message); } catch (err) { say(err.message, true); b.disabled = false; }
+    // The line above the list says which version the rows are at, so a switch that worked says nothing more: a message in the
+    // header's tray would push the whole list down the page, and back up when it goes (owner, 2026-12-11).
+    try { const r = await api('POST', `/api/versions/${b.dataset.switch}/switch`); V = r; render(); await H.refresh(); } catch (err) { say(err.message, true); b.disabled = false; }
   });
 
   (async () => {
