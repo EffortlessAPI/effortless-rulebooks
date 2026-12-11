@@ -131,6 +131,8 @@ test('the day on the street, on the real model: on foot to a small school, by bu
     for (const who of ['Kyle', 'Shelly', 'Randy']) await app.api('POST', '/api/sdlaf/edit', { edits: [{ op: 'insert', table: 'Enrollments', values: { EnrollmentId: `${who}|attends|${SPE}`, Reasoning: 'south-park', Student: who, School: SPE } }] });
     await page.until(`street.plan().schools[0]?.big === true`, 'the street follows the town: a big school');
     // BIG is a neon sign in the middle of the building, and it flickers on as the school becomes big.
+    // In order: the building has grown (it is growing now, with no sign yet), and only then does the neon sign flicker on.
+    assert.ok(await page.run(`!!document.querySelector('.school.big.grow') && document.querySelectorAll('.neon').length === 0`), 'the building grows first, with no sign');
     await page.until(`document.querySelector('.school .neon.flicker-on[data-neon="on"]')`, 'the neon sign flickers on');
     assert.equal(await page.run(`document.querySelector('.school .neon text').textContent`), 'BIG');
     assert.ok(await page.run(`(() => { const s = document.querySelector('.school > rect').getBoundingClientRect(), n = document.querySelector('.school .neon').getBoundingClientRect(); return Math.abs((n.x + n.width / 2) - (s.x + s.width / 2)) < 3 && n.y > s.y && n.bottom < s.bottom; })()`), 'in the middle of the building');
@@ -204,15 +206,19 @@ test('children at school are dragged from one school to another: the town change
     const after = await page.run(`street.plan().schools.map((s) => [s.id, s.students.length, s.big])`);
     assert.deepEqual(after.sort(), [[NORTH, 1, false], [SPE, 2, false]].sort(), 'neither is big now');
     assert.equal(await page.run(`document.querySelectorAll('.person .badge').length`), 0, 'so nobody wears the bus');
-    assert.equal(await page.run(`document.querySelectorAll('.parking-lot').length`), 0, 'the lot goes with it');
-    assert.ok(await page.run(`[...document.querySelectorAll('.neon')].every((n) => n.dataset.neon === 'off')`), 'and the sign flickers out');
+    // In order: the sign flickers out first, over a building that is still big; only then is the building small.
+    assert.ok(await page.run(`!!document.querySelector('.school.big') && !!document.querySelector('.school.big .parking-lot')`), 'the building is still big while the sign goes');
+    assert.ok(await page.run(`[...document.querySelectorAll('.neon')].length === 1 && [...document.querySelectorAll('.neon')].every((n) => n.dataset.neon === 'off' && n.classList.contains('flicker-off'))`), 'and the sign flickers out');
+    await page.until(`!document.querySelector('.school.big') && document.querySelectorAll('.parking-lot').length === 0 && document.querySelectorAll('.neon').length === 0`, 'then the building is small, the lot gone');
     await new Promise((r) => setTimeout(r, 900));          // Kyle walks to his new school before he is picked up again
     // And back: the first school has three again, the sign flickers on, the three wear the bus.
     const [bx, by] = await centre('.person[data-person="Kyle"] .ring');
     const [sx, sy] = await centre(`.school[data-school="${SPE}"] > rect`);
     await page.drag(bx, by, sx, sy);
     await page.until(`street.plan().schools.find((s) => s.id === '${SPE}').big === true && document.querySelectorAll('.person .badge').length === 3`, 'big again, three badges');
-    assert.ok(await page.run(`!!document.querySelector('.school .neon.flicker-on')`), 'the sign flickers on');
+    // In order: the building grows first, with no sign; only then does the neon sign flicker on.
+    assert.ok(await page.run(`!!document.querySelector('.school.big')`), 'the building is big');
+    await page.until(`!!document.querySelector('.school .neon.flicker-on')`, 'the sign flickers on, after the building has grown');
     // Dropped on nothing, a child goes back and nothing changes.
     const before = await attends();
     const [ax, ay] = await centre('.person[data-person="Stan"] .ring');
@@ -357,10 +363,34 @@ test('the header of the street sets what a big school is; an avatar has the town
     await street.run(inStreet(`(() => { const box = d.getElementById('big-at-least'); box.value = '0'; box.dispatchEvent(new Event('change', { bubbles: true })); return true; })()`));
     await street.until(inStreet(`d.getElementById('message').textContent.includes('at least 1')`), 'a minimum of nothing is refused, in words');
     assert.equal(await street.run(inStreet(`d.getElementById('big-at-least').value`)), '1', 'and the box goes back to what the town says');
-    // The pencil on an avatar: pointed at, that person\'s card opens beside them on the graph.
+    // The pencil on an avatar: pointed at, that person's card opens right there beside them, in the street itself, and not on the graph.
     await street.until(inGraph(`!!d.querySelector('#graph [data-node="Kyle"]')`), 'the graph');
-    assert.equal(await street.run(inGraph(`!!d.getElementById('person-pop')?.open`)), false);
     await street.run(inStreet(`d.querySelector('.person[data-person="Kyle"] .pencil').dispatchEvent(new PointerEvent('pointerenter', { bubbles: false }))`));
-    await street.until(inGraph(`d.getElementById('person-pop')?.open && d.querySelector('#person-pop input.name')?.value === 'Kyle'`), 'Kyle\'s card, on the graph');
+    await street.until(inStreet(`(() => { const pop = d.getElementById('card-pop'); const c = pop && !pop.hidden && pop.querySelector('iframe').contentDocument; return c && c.getElementById('person-pop')?.open && c.querySelector('#person-pop input.name')?.value === 'Kyle'; })()`), 'Kyle\'s card, in the street');
+    assert.equal(await street.run(inGraph(`!!d.getElementById('person-pop')?.open`)), false, 'and not on the graph');
+    // It is beside the avatar (not over somebody else's) and goes with Escape.
+    assert.ok(await street.run(inStreet(`(() => { const a = d.querySelector('.person[data-person="Kyle"] .ring').getBoundingClientRect(), c = d.getElementById('card-pop').getBoundingClientRect(); return c.left >= a.right - 2 || c.right <= a.left + 2; })()`)), 'beside, not over');
+    await street.run(inStreet(`d.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }))`));
+    await street.until(inStreet(`d.getElementById('card-pop').hidden`), 'gone with Escape');
   } finally { await street.close(); app.stop(); }
+});
+
+test('at school the children play in the playground, not in front of it', async () => {
+  const app = await startApp({ engine: 'typescript', port: 43277 });
+  const page = await openPage('http://127.0.0.1:43277/sdlaf-model/street/');
+  try {
+    await page.size(1500, 800);
+    await app.api('POST', '/api/scenarios/all/run', {});
+    await app.api('POST', '/api/rules/domain/switch', { on: true });
+    for (const who of ['Kyle', 'Shelly']) await app.api('POST', '/api/sdlaf/edit', { edits: [{ op: 'insert', table: 'Enrollments', values: { EnrollmentId: `${who}|attends|${SPE}`, Reasoning: 'south-park', Student: who, School: SPE } }] });
+    await page.until(`window.street && street.plan()?.schools[0]?.students.length === 3`, 'three students');
+    await page.run(`street.setTime(0.4)`);
+    const where = () => page.run(`(() => { const yard = street.layout().schools[0]; const x0 = yard.x + yard.w + 10; return Object.fromEntries(['Stan', 'Kyle', 'Shelly'].map((id) => { const m = /translate\\(([-\\d.]+) ([-\\d.]+)\\)/.exec(document.querySelector('.person[data-person="' + id + '"]').getAttribute('transform')); return [id, [Number(m[1]) - x0, Number(m[2])]]; })); })()`);
+    await new Promise((r) => setTimeout(r, 2500));
+    const a = await where();
+    for (const [id, [x]] of Object.entries(a)) assert.ok(x > -5 && x < 160, `${id} is in the playground: ${x}`);
+    await new Promise((r) => setTimeout(r, 900));
+    const b = await where();
+    assert.notDeepEqual(a, b, 'and they move: they play');
+  } finally { await page.close(); app.stop(); }
 });

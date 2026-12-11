@@ -23,7 +23,7 @@
 
   // ---------------------------------------------------------------------------------------------- the street
   // People stand with their feet on the lawn's edge and the sidewalk: a head is 17 above the body's 45 below the middle of it.
-  const H = 368, WALK_Y = 256, CURB_Y = 258, LANE_Y = 330, LAWN_Y = 252, DOOR_Y = 250, PARK_Y = 276, HOUSE_TOP = 154, FLOOR_Y = 204, UP_Y = 184, DOWN_Y = 232, INSIDE = 0.58;
+  const H = 368, WALK_Y = 256, CURB_Y = 258, LANE_Y = 330, LAWN_Y = 252, DOOR_Y = 250, PARK_Y = 276, HOUSE_TOP = 154, FLOOR_Y = 204, UP_Y = 180, DOWN_Y = 227, INSIDE = 0.7, IN_X = 36;
   const PALETTE = ['#f2b8a2', '#a9d3ff', '#c9e4a3', '#f7e08a', '#d9b8f0', '#9fe0d6'];
   let plan = null, L = null, playing = true, fast = false, speed = 4, u = 0.05, day = 1, last = 0;
   const people = new Map();          // id -> { g, cur: {x, y}, lit }
@@ -57,17 +57,43 @@
     return { frames, dwells, x(at) { if (at <= frames[0].u) return frames[0].x; for (let i = 1; i < frames.length; i++) if (at <= frames[i].u) { const [a, b] = [frames[i - 1], frames[i]]; return b.u === a.u ? b.x : a.x + ((at - a.u) / (b.u - a.u)) * (b.x - a.x); } return frames.at(-1).x; } };
   }
 
+  // A school becoming big or small is staged, so it reads in order. Becoming small: the BIG sign flickers out first (the building is
+  // still big), and then the building is small. Becoming big: the building grows first, and then the neon sign flickers on. `visualBig`
+  // is how big a school is drawn; the plan's `big` (the town's answer) is what the lists and the bus's reasons say at once.
+  const GROW_MS = 700;
+  const staging = new Map(), seenBig = new Map(), stageTimers = new Map();
+  function watchBig() {
+    const now = performance.now();
+    for (const s of plan.schools) {
+      const was = seenBig.get(s.id);
+      if (was !== undefined && was !== s.big) {
+        staging.set(s.id, { kind: s.big ? 'up' : 'down', at: now });
+        for (const t of stageTimers.get(s.id) || []) clearTimeout(t);
+        const again = () => { if (plan && L) { layout(); drawStatic(); syncPeople(); notes(); } };
+        stageTimers.set(s.id, (s.big ? [GROW_MS + 20, GROW_MS + FLICKER_MS + 40] : [FLICKER_MS + 40]).map((ms) => setTimeout(again, ms)));
+      }
+      seenBig.set(s.id, s.big);
+    }
+  }
+  function visualBig(id, planBig) {
+    const st = staging.get(id), e = st ? performance.now() - st.at : Infinity;
+    if (st?.kind === 'down') { if (e < FLICKER_MS) return true; staging.delete(id); return false; }
+    if (st?.kind === 'up' && e >= GROW_MS + FLICKER_MS) staging.delete(id);
+    return planBig;
+  }
+
   function layout() {
     // A child whose parents live apart may be at either house: each has a place for them (a guest where they do not live by default),
     // and which house they are at is chosen at random whenever the street is laid out and at every new day.
     const guests = plan.households.map(() => []);
     for (const [child, idx] of Object.entries(plan.shared)) for (const i of idx.slice(1)) guests[i].push(child);
-    const houses = plan.households.map((h, i) => ({ ...h, guests: guests[i], w: Math.max(130, (h.members.length + guests[i].length) * 38 + 30) }));
+    const houses = plan.households.map((h, i) => ({ ...h, guests: guests[i], w: Math.max(120, (h.members.length + guests[i].length) * 38 + 30) }));
     let x = 40;
     houses.forEach((h, i) => { const all = [...h.members, ...h.guests]; h.i = i; h.x = x; h.cx = x + h.w / 2; x += h.w + 30; h.spots = Object.fromEntries(all.map((m, j) => [m, { x: h.cx + (j - (all.length - 1) / 2) * Math.min(38, (h.w - 30) / Math.max(1, all.length)), y: LAWN_Y }])); });
     x += 40;
     // The street's other structures, in the cast's order: a school has a playground beside it, a plain building has none.
-    const schoolOf = new Map(plan.schools.map((s) => [s.id, s]));
+    watchBig();
+    const schoolOf = new Map(plan.schools.map((s) => [s.id, { ...s, big: visualBig(s.id, s.big) }]));      // a school is as big as it is drawn: see `visualBig`
     const structures = plan.structures.map((st) => (st.kind === 'school'
       ? { ...schoolOf.get(st.id), kind: 'school', w: schoolOf.get(st.id).big ? Math.max(230, schoolOf.get(st.id).students.length * 36 + 50) + 110 : Math.max(190, schoolOf.get(st.id).students.length * 36 + 50), play: schoolOf.get(st.id).big ? 150 : 100 }
       : { ...st, w: 190, play: 0 }));
@@ -79,7 +105,7 @@
     for (const h of houses) {
       const kids = [...h.members, ...h.guests].filter((m) => (plan.parents[m] || []).some((p) => h.members.includes(p) || h.guests.includes(p)) || h.guests.includes(m));
       const adults = [...h.members, ...h.guests].filter((m) => !kids.includes(m));
-      const corner = (right, up) => ({ x: right ? h.x + h.w - 28 : h.x + 28, y: up ? UP_Y : DOWN_Y });
+      const corner = (right, up) => ({ x: right ? h.cx + IN_X : h.cx - IN_X, y: up ? UP_Y : DOWN_Y });
       const slots = { down: [corner(false, false), corner(true, false), corner(true, true), corner(false, true)], up: [corner(false, true), corner(true, true), corner(true, false), corner(false, false)] };
       h.nests = {};
       const taken = [];
@@ -171,7 +197,9 @@
       // A small school is a small kind of building: one low floor, narrow, sandy. A big school is another kind: two floors, wider (layout),
       // brick red, a taller flagpole, the neon sign in the middle of the front. Each carries its name in white on the dark bar across its top.
       // A school nobody attends is the town's "Empty building" (Individuals.IsEmptyBuilding): shuttered, and it takes whoever is dropped on it.
-      const g = mk('g', { class: `school${s.big ? ' big' : ''}${s.empty ? ' empty' : ''}`, 'data-school': s.id }, layers.places), top = s.big ? 122 : 186, roof = top - 14;
+      const st = staging.get(s.id), growing = st?.kind === 'up' && performance.now() - st.at < GROW_MS;
+      const g = mk('g', { class: `school${s.big ? ' big' : ''}${s.empty ? ' empty' : ''}${growing ? ' grow' : ''}`, 'data-school': s.id }, layers.places), top = s.big ? 122 : 186, roof = top - 14;
+      if (growing) g.style.animationDelay = `-${Math.round(performance.now() - st.at)}ms`;
       if (s.empty) mk('title', {}, g).textContent = `${s.label}: an empty building, nobody attends yet. Drop somebody here and they will.`;
       mk('rect', { x: s.x, y: top, width: s.w, height: 252 - top, fill: s.big ? '#a8412f' : '#e3c27a', stroke: '#1c2a3a', 'stroke-width': 2 }, g);
       mk('rect', { x: s.x - 6, y: roof, width: s.w + 12, height: 26, fill: '#1c2a3a', stroke: '#1c2a3a', 'stroke-width': 2 }, g);
@@ -230,15 +258,15 @@
   // part way, so the flicker is not cut short by whatever else changed. The first drawing shows the sign as it is, with no flicker.
   const FLICKER_MS = 1500;
   function neon(parent, s, top = 178) {
-    const before = wasBig.get(s.id), now = performance.now();
-    if (before !== undefined && before !== s.big) flickering.set(s.id, { on: s.big, at: now });
-    wasBig.set(s.id, s.big);
-    const f = flickering.get(s.id), going = f && now - f.at < FLICKER_MS;
-    if (f && !going) flickering.delete(s.id);
-    if (!s.big && !going) return;
-    const lit = going ? f.on : s.big;
-    const n = mk('g', { class: `neon${going ? (lit ? ' flicker-on' : ' flicker-off') : ''}`, 'data-neon': lit ? 'on' : 'off' }, parent);
-    if (going) n.style.animationDelay = `-${Math.round(now - f.at)}ms`;
+    // Down: flickering out over the building that is still big. Up: not there while the building grows, then flickering on.
+    const st = staging.get(s.id), e = st ? performance.now() - st.at : Infinity;
+    let flicker = null;
+    if (st?.kind === 'down' && e < FLICKER_MS) flicker = { on: false, at: e };
+    else if (st?.kind === 'up') { if (e < GROW_MS) return; if (e < GROW_MS + FLICKER_MS) flicker = { on: true, at: e - GROW_MS }; }
+    if (!flicker && !s.big) return;
+    const lit = flicker ? flicker.on : s.big;
+    const n = mk('g', { class: `neon${flicker ? (lit ? ' flicker-on' : ' flicker-off') : ''}`, 'data-neon': lit ? 'on' : 'off' }, parent);
+    if (flicker) n.style.animationDelay = `-${Math.round(flicker.at)}ms`;
     mk('rect', { class: 'plate', x: s.cx - 25, y: top, width: 50, height: 28, rx: 4 }, n);
     mk('rect', { class: 'tube', x: s.cx - 22, y: top + 3, width: 44, height: 22, rx: 3 }, n);
     const word = mk('text', { x: s.cx, y: top + 20 }, n); word.textContent = 'BIG';
@@ -330,15 +358,15 @@
         // Inside the house, where they are small, the name is bigger in proportion and white, so it stands out against the wall.
         const inside = mk('text', { class: 'name-in', y: 35 }, g); inside.textContent = q.label;
         mk('title', {}, g);
-        // The pencil, as on the town's graph: pointed at (or pressed), that person's card opens beside them there. It is only offered
-        // where there is a graph to open it on (this page in a stop).
-        if (window.parent !== window) {
+        // The pencil, as on the town's graph: pointed at (or pressed), that person's card opens right here, beside them. It is the town page's
+        // own card (that page, framed: ?frame=card), never a card in some other part of the screen.
+        {
           const pencil = mk('g', { class: 'pencil', transform: 'translate(13 -13)' }, g);
           mk('circle', { r: 9, fill: '#17635a', stroke: '#fff', 'stroke-width': 1.5 }, pencil);
           mk('path', { d: 'M-4 4 L-3 1 L2 -4 L4 -2 L-1 3 Z M1 -3 L3 -1', fill: '#fff', stroke: '#fff', 'stroke-width': 0.8, 'stroke-linejoin': 'round' }, pencil);
           mk('title', {}, pencil).textContent = `Edit ${q.label}`;
           let wait = null;
-          const open = () => window.parent.postMessage({ type: 'erb-card', id: q.id, label: q.label }, location.origin);
+          const open = () => showCard(q.id, g);
           pencil.addEventListener('pointerenter', () => { clearTimeout(wait); wait = setTimeout(open, 220); });
           pencil.addEventListener('pointerleave', () => clearTimeout(wait));
           pencil.addEventListener('pointerdown', (e) => { e.stopPropagation(); clearTimeout(wait); open(); });
@@ -455,6 +483,36 @@
     if (!edits.length) return;
     await postEdits(edits);
   }
+  // One individual's card, beside the avatar it is of: the town page in a frame (?frame=card), kept loaded and asked for the next by a message. It goes
+  // with its Close, Escape or a press anywhere else, and a change made in it is the street's to look at (and the stop's graph's).
+  let cardFrame = null, cardPop = null, cardReady = false, cardFor = null;
+  function showCard(id, g) {
+    if (!cardPop) {
+      cardPop = document.createElement('div');
+      cardPop.id = 'card-pop';
+      cardFrame = document.createElement('iframe');
+      cardFrame.title = 'A card';
+      cardFrame.src = `/sdlaf.html?frame=card${engine() ? `&backend=${encodeURIComponent(engine())}` : ''}`;
+      cardPop.append(cardFrame);
+      document.body.append(cardPop);
+      window.addEventListener('message', (e) => {
+        if (e.origin !== location.origin || e.source !== cardFrame.contentWindow) return;
+        if (e.data?.type === 'erb-card-ready') { cardReady = true; if (cardFor) cardFrame.contentWindow.postMessage({ type: 'erb-card', id: cardFor }, location.origin); }
+        if (e.data?.type === 'erb-card-close') hideCard();
+        if (e.data?.type === 'erb-changed') { guard(); if (window.parent !== window) window.parent.postMessage({ type: 'erb-changed', reload: true }, location.origin); }
+      });
+      document.addEventListener('pointerdown', (e) => { if (cardPop && !cardPop.hidden && !cardPop.contains(e.target) && !e.target.closest('.pencil')) hideCard(); }, true);
+      document.addEventListener('keydown', (e) => { if (e.key === 'Escape') hideCard(); });
+    }
+    cardFor = id;
+    const r = g.getBoundingClientRect(), w = Math.min(360, innerWidth - 16), h = Math.min(520, innerHeight - 16);
+    cardPop.style.width = `${w}px`; cardPop.style.height = `${h}px`;
+    cardPop.style.left = `${Math.max(8, r.right + 10 + w <= innerWidth ? r.right + 10 : Math.min(innerWidth - w - 8, r.left - 10 - w))}px`;
+    cardPop.style.top = `${Math.max(8, Math.min(innerHeight - h - 8, r.top - 20))}px`;
+    cardPop.hidden = false;
+    if (cardReady) cardFrame.contentWindow.postMessage({ type: 'erb-card', id }, location.origin);
+  }
+  function hideCard() { if (cardPop) cardPop.hidden = true; cardFor = null; }
   function highlight(id, on) {
     people.get(id)?.g.classList.toggle('lit', on);
     for (const li of document.querySelectorAll(`[data-lives~="${CSS.escape(id)}"]`)) li.classList.toggle('lit', on);
@@ -486,6 +544,27 @@
     if (plan && L) render(dt);
     requestAnimationFrame(frame);
   }
+  // At school the children play in the playground (the day's time at school is play): on the swings, up the ladder and down the slide, on the
+  // seesaw, or running about in the sand, each kind for the next child in turn. The place is in the playground's own coordinates (150 wide,
+  // its ground at 252), scaled with the playground, so a small school's smaller playground has them smaller and closer.
+  function playSpot(id, sec) {
+    const s = L.school.get(id), j = Math.max(0, s.students.indexOf(id)), k = s.play / 150, x0 = s.x + s.w + 10, ph = j * 1.9;
+    const at = (lx, ly) => ({ x: x0 + lx * k, y: 252 + (ly - 252) * k, s: 0.5 + 0.12 * k });
+    const lerp = (a, b, f) => a + (b - a) * f;
+    switch (j % 6) {
+      case 0: case 1: { const a = Math.sin(sec * 2.3 + ph); return at((j % 6 ? 36 : 20) + a * 8, 213 + (1 - Math.cos(a)) * 6); }            // a swing
+      case 2: {                                                                                                                              // ladder, slide, walk back
+        const c = (((sec + ph) % 6) + 6) % 6 / 6;
+        if (c < 0.3) return at(78, lerp(228, 198, c / 0.3));
+        if (c < 0.5) return at(lerp(88, 112, (c - 0.3) / 0.2), lerp(200, 226, (c - 0.3) / 0.2));
+        return at(lerp(112, 78, (c - 0.5) / 0.5), 228);
+      }
+      case 3: return at(114, 214 + Math.sin(sec * 2 + ph) * 5);                                                                              // the seesaw, one end
+      case 4: return at(142, 206 - Math.sin(sec * 2 + ph - 0.2) * 5);                                                                        // and the other
+      default: return at(75 + Math.sin(sec * 0.9 + ph) * 58, 234 + Math.sin(sec * 1.7 + ph) * 4);                                           // running about
+    }
+  }
+
   function render(dt) {
     const hour = hourOf(u), night = hour % 24 >= 18.8 || hour % 24 < 5.6;
     svg.classList.toggle('night', night);
@@ -509,12 +588,17 @@
       if (!p.cur) { p.cur = t.mode === 'home' ? { ...nest } : { x: t.x, y: t.y }; p.inside = t.mode === 'home'; }
       const near = (a, b) => Math.hypot(a.x - b.x, a.y - b.y) < 7;
       let goal = t;
+      const playing = t.mode === 'school' && L.school.get(id)?.play;
+      if (playing) goal = playSpot(id, performance.now() / 1000);
       if (t.mode === 'home') { goal = p.inside ? nest : door; if (!p.inside && near(p.cur, door)) p.inside = true; }
       else if (p.inside) { goal = door; if (near(p.cur, door)) p.inside = false; }
       if (drag?.id === id) p.cur = { x: drag.pos.x, y: drag.pos.y - 6 };            // carried by the pointer
       else if (!p.hold) { p.cur.x += (goal.x - p.cur.x) * alpha; p.cur.y += (goal.y - p.cur.y) * alpha; }
       // How big they are comes from how far out of the house they are: small inside, full size on the lawn.
-      const grown = drag?.id === id ? 1 : Math.max(0, Math.min(1, (p.cur.y - nest.y) / (LAWN_Y - nest.y))), size = INSIDE + (1 - INSIDE) * grown;
+      const grown = drag?.id === id || playing ? 1 : Math.max(0, Math.min(1, (p.cur.y - nest.y) / (LAWN_Y - nest.y)));
+      const wantSize = playing ? goal.s : INSIDE + (1 - INSIDE) * grown;
+      p.size = p.size === undefined ? wantSize : p.size + (wantSize - p.size) * alpha;
+      const size = p.size;
       p.parts.torso.setAttribute('opacity', String(Math.max(0, Math.min(1, (grown - 0.45) / 0.4))));
       p.g.classList.toggle('tiny', grown < 0.6);
       const bob = t.mode === 'walk' ? Math.sin(performance.now() / 70 + id.length) * 2 : 0;

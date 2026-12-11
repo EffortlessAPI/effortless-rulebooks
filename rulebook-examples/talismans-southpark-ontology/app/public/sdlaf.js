@@ -27,7 +27,7 @@
   // ?frame=tables  the whole model as the Postgres stop shows it: one table at a time, picked from a list, with
   //                the candidate rows nothing uses left out until asked for.
   const FRAMED = new URLSearchParams(location.search).get('frame');
-  const GRAPH = FRAMED === 'graph', TABLES = FRAMED === 'tables';
+  const GRAPH = FRAMED === 'graph', TABLES = FRAMED === 'tables', CARD = FRAMED === 'card';   // card: one individual's card, alone, in a frame of another page (the street's)
   if (TABLES) tab = 'model';
   let shownTable = window.RulebookAdmin.recall('town:@table') || null;                         // ?frame=tables: the table in view
   let onlyUsed = true;                           // ?frame=tables: candidate rows nothing uses are left out
@@ -1243,7 +1243,7 @@
       pop.id = 'person-pop';
       pop.className = 'person-pop';
       document.body.appendChild(pop);
-      pop.addEventListener('close', () => { popped = null; });
+      pop.addEventListener('close', () => { popped = null; if (CARD) parent.postMessage({ type: 'erb-card-close' }, location.origin); });
     }
     popped = id;
     openMore.add(id);                              // its State a fact form is open: that is what it was opened for
@@ -1254,10 +1254,11 @@
     pop.style.left = `${Math.max(8, a.right + 10 + w <= innerWidth ? a.right + 10 : Math.min(innerWidth - w - 8, a.left - 10 - w))}px`;
     pop.style.top = `${Math.max(8, Math.min(innerHeight - h - 8, a.top - 20))}px`;
   }
-  // Asked by another page of the stop (the street's pencil on an avatar): that individual's card opens beside them on the graph.
+  // ?frame=card: this page is only one individual's card, in a frame the page that shows it (the street) puts beside the avatar. It is
+  // asked which individual by a message, so the frame stays loaded and the next card is at once.
   window.addEventListener('message', (e) => {
-    if (!GRAPH || e.origin !== location.origin || e.data?.type !== 'erb-card' || !person(e.data.id)) return;
-    popPerson(e.data.id, svg.querySelector(`[data-node="${CSS.escape(e.data.id)}"]`)?.getBoundingClientRect() ?? null);
+    if (!CARD || e.origin !== location.origin || e.data?.type !== 'erb-card') return;
+    if (V && person(e.data.id)) popPerson(e.data.id);
   });
   // It goes with its Close, with Escape, or with a click anywhere outside it.
   document.addEventListener('pointerdown', (e) => {
@@ -1313,5 +1314,6 @@
     await H.ready;
     await load();
     wasWide = isWide();
+    if (CARD) parent.postMessage({ type: 'erb-card-ready' }, location.origin);
   })().catch((e) => { console.error(e); document.getElementById('message').textContent = e.message; });
 })();

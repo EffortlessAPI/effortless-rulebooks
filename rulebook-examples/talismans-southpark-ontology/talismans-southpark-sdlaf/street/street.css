@@ -65,3 +65,13 @@ h2 { margin: 0 0 6px; font-size: 0.95rem; }
 }
 
 .person .name-in { font: 700 15px Figtree, system-ui, sans-serif; fill: #fff; stroke: #1c2a3a; stroke-width: 4px; paint-order: stroke; text-anchor: middle; stroke-linejoin: round; }
+
+/* A school that has just become big grows into it, from the ground, before the neon sign comes on. */
+.school.grow { transform-box: fill-box; transform-origin: 50% 100%; animation: school-grow 700ms ease-out both; }
+@keyframes school-grow { from { transform: scale(0.8, 0.62); } to { transform: scale(1, 1); } }
+@media (prefers-reduced-motion: reduce) { .school.grow { animation-duration: 0.01s; } }
+
+/* One individual's card, beside the avatar it is of (the town page in a frame). */
+#card-pop { position: fixed; z-index: 50; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; background: var(--panel); box-shadow: 0 12px 36px rgba(0,0,0,.28); }
+#card-pop[hidden] { display: none; }
+#card-pop iframe { width: 100%; height: 100%; border: 0; display: block; background: var(--panel); }
