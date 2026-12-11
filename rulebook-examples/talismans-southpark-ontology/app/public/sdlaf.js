@@ -466,7 +466,7 @@
     const lit = new Set();
     for (const g of svg.querySelectorAll('.edge, .node')) {
       const mine = what === 'rule' ? (g.getAttribute('data-rules') || '').split(' ').includes(value)
-        : (what === 'fact' ? g.getAttribute('data-edge') === value && g.getAttribute('data-state') === 'concluded' : false);
+        : (what === 'fact' ? g.getAttribute('data-edge') === value : false);          // a stated fact lights its link as a concluded one does
       if (mine) lit.add(g);
     }
     const ends = new Set([...lit].flatMap((g) => [g.getAttribute('data-s'), g.getAttribute('data-o')]));

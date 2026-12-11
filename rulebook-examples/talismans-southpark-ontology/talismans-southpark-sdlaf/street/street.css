@@ -31,8 +31,9 @@ h2 { margin: 0 0 6px; font-size: 0.95rem; }
 .person { cursor: grab; }
 .person .pencil { opacity: 0; transition: opacity .12s; cursor: pointer; }
 .person:hover .pencil, .person .pencil:hover { opacity: 1; }
-.controls .setting { display: inline-flex; align-items: center; gap: 6px; }
-.controls .setting input { width: 4.2ch; font: inherit; padding: 3px 6px; border-radius: 8px; border: 1px solid var(--ink); background: var(--panel); color: var(--ink); }
+.scene { position: relative; }
+.setting.in-scene { position: absolute; top: 10px; right: 10px; display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px; background: rgb(255 255 255 / 0.82); color: #1c2a3a; font-size: 0.85rem; font-weight: 600; box-shadow: 0 1px 6px rgb(0 0 0 / 0.18); backdrop-filter: blur(2px); }
+.setting.in-scene input { width: 4.2ch; font: inherit; padding: 3px 6px; border-radius: 8px; border: 1px solid var(--ink); background: var(--panel); color: var(--ink); }
 .person text { font: 600 10px Figtree, system-ui, sans-serif; fill: #1c2a3a; paint-order: stroke; stroke: #ffffffcc; stroke-width: 3px; text-anchor: middle; }
 .person .ring { fill: #fff; stroke: #1c2a3a; stroke-width: 2; }
 .person.lit .ring { stroke: var(--accent); stroke-width: 4; }
@@ -57,6 +58,7 @@ h2 { margin: 0 0 6px; font-size: 0.95rem; }
 @keyframes neon-on { 0% { opacity: 0; } 5% { opacity: 1; } 8% { opacity: 0.1; } 12% { opacity: 0.9; } 14% { opacity: 0; } 20% { opacity: 1; } 23% { opacity: 0.15; } 28% { opacity: 0; } 31% { opacity: 0.85; } 34% { opacity: 0.05; } 40% { opacity: 1; } 43% { opacity: 0.3; } 47% { opacity: 1; } 52% { opacity: 0; } 55% { opacity: 0.7; } 58% { opacity: 0.1; } 64% { opacity: 1; } 68% { opacity: 0.4; } 72% { opacity: 1; } 78% { opacity: 0.6; } 82%, 100% { opacity: 1; } }
 @keyframes neon-off { 0% { opacity: 1; } 6% { opacity: 0.2; } 9% { opacity: 1; } 15% { opacity: 0.1; } 19% { opacity: 0.8; } 24% { opacity: 0; } 28% { opacity: 0.6; } 33% { opacity: 0; } 38% { opacity: 0.9; } 41% { opacity: 0.1; } 47% { opacity: 0.7; } 51% { opacity: 0; } 57% { opacity: 0.4; } 60% { opacity: 0; } 66% { opacity: 0.3; } 70%, 100% { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .neon.flicker-on, .neon.flicker-off { animation-duration: 0.01s; animation-delay: 0s !important; } }
+@media (max-width: 560px) { .setting.in-scene { font-size: 0.75rem; padding: 3px 8px; top: 6px; right: 6px; } }
 @media (prefers-color-scheme: dark) {
   :root { color-scheme: dark; --ink: #e8eef6; --quiet: #9fb0c3; --line: #33465a; --panel: #162231; }
   body { background: #0e1722; }

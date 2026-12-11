@@ -18,7 +18,6 @@
   <p class="lede">Spouses live together, with the children who go to school. Everybody else has a house of their own. Children walk to their school and back every day, unless it is a big school: then a bus takes them all. Drag anybody onto a school (or any other building) and they go there from then on.</p>
   <div class="controls" role="group" aria-label="The day">
     <button type="button" id="play" aria-pressed="true">Pause</button>
-    <label class="setting" title="What it takes to be a big school: a school with at least this many students is big, and gets a bus. The same setting as in the town's graph.">A big school has at least <input type="number" id="big-at-least" min="1" step="1" value="3" aria-label="Students that make a school big"> students</label>
     <button type="button" id="ff" aria-pressed="false" title="Faster: the day runs at 4x">&gt;&gt;</button>
     <input type="range" id="clock" min="0" max="1" step="0.001" value="0.05" aria-label="Time of day">
     <output id="when"></output>
@@ -27,7 +26,11 @@
   <p id="hint" class="hint" role="status"></p>
 </header>
 <main>
-  <svg id="street" role="img" aria-label="South Park Street: the houses, the schools and the people in them" preserveAspectRatio="xMidYMid meet"></svg>
+  <div class="scene">
+    <svg id="street" role="img" aria-label="South Park Street: the houses, the schools and the people in them" preserveAspectRatio="xMidYMid meet"></svg>
+    <!-- What it takes to be a big school, in the scene itself (the town's own setting, the same as in its graph). -->
+  <label class="setting in-scene" title="What it takes to be a big school: a school with at least this many students is big, and gets a bus. The same setting as in the town's graph.">A big school has at least <input type="number" id="big-at-least" min="1" step="1" value="3" aria-label="Students that make a school big"> students</label>
+  </div>
   <div class="notes">
     <section><h2>Who lives where</h2><ul id="lives"></ul></section>
     <section><h2>Schools and buildings</h2><ul id="schools"></ul></section>
