@@ -458,3 +458,21 @@ test('at school the children stand at the front, go in through the front door, s
     assert.ok(!home.clipped && Math.abs(home.y - home.front) < 8, 'and standing at the front again before they go home');
   } finally { await page.close(); app.stop(); }
 });
+
+test('the ground goes dark at night, and small trees and shrubs fill the yard, never the alley, a building or the playground', async () => {
+  const app = await startApp({ engine: 'typescript', port: 43284 });
+  const page = await openPage('http://127.0.0.1:43284/sdlaf-model/street/');
+  try {
+    await app.api('POST', '/api/scenarios/all/run', {});
+    await app.api('POST', '/api/rules/domain/switch', { on: true });
+    await page.until(`window.street && street.plan()?.schools.length === 1`, 'a school');
+    const lawn = async (t) => { await page.run(`street.setTime(${t})`); await new Promise((r) => setTimeout(r, 500)); return page.run(`(() => { const m = /rgb\\((\\d+),(\\d+),(\\d+)\\)|#(..)(..)(..)/.exec(document.getElementById('lawn').getAttribute('fill')); return m[1] ? [m[1], m[2], m[3]].map(Number) : [m[4], m[5], m[6]].map((h) => parseInt(h, 16)); })()`); };
+    const day = await lawn(0.4), night = await lawn(0.93);
+    assert.ok(day.reduce((a, b) => a + b) > 600 && night.reduce((a, b) => a + b) < 200, `the ground is light by day and dark at night: ${day} / ${night}`);
+    assert.equal(await page.run(`getComputedStyle(document.getElementById('mountains')).filter.startsWith('brightness')`), true, 'and the mountains dim');
+    const plants = await page.run(`(() => { const L = street.layout(), s = L.schools[0]; const spots = [...document.querySelectorAll('#plants > g')].map((g) => { const m = /translate\\(([-\\d.]+) ([-\\d.]+)\\)/.exec(g.getAttribute('transform')); return [Number(m[1]), Number(m[2])]; }); return { n: spots.length, alley: spots.filter(([x, y]) => Math.abs(x - s.zx) < 20 && y > 340).length, front: spots.filter(([x, y]) => x > s.x - 12 && x < s.x + s.w + s.play + 14 && y > 252 + L.DY - 60).length }; })()`);
+    assert.ok(plants.n > 15, `the yard has trees and shrubs: ${plants.n}`);
+    assert.equal(plants.alley, 0, 'none in the alley the children walk down');
+    assert.equal(plants.front, 0, 'none in front of the school or in its playground');
+  } finally { await page.close(); app.stop(); }
+});

@@ -439,6 +439,9 @@ previous app. And, the same day: "the new app should be at a different route. Li
   `defined:isA:EmptyBuilding`, words `class-name-EmptyBuilding`), shown beside School on a card like Big school, never stated, and the same on all
   three engines (`testing/app/empty-building.test.mjs`). It is the town's alone: her ontology has no closed-world "nobody attends", and the town's
   `ERBFields` has no row for it (OWL cannot conclude absence), so the town's OWL does not carry it. On the street (`plan.schools[].empty`) it is a shuttered school that takes a drop like any other; a place nothing says is a school (no class stated or concluded) is drawn as a person, so it must be stated a School first.
+- **Night and plants (2026-12-10)**: the ground, sidewalks, road, mountains and plants go dark with the sky (`daylight`, `lightTheGround`, once the hour moves
+  by a hundredth). Small trees and shrubs (`drawPlants`) fill the yard behind the second row and beside the buildings, deterministic for a street's width,
+  never in the alley beside a building (`zx`), in front of a building or in its playground.
 - **The street is two rows and a U (2026-12-10; owner: more mobile friendly)**: the houses on top, the schools and other buildings on a second row (the first
   moved down by `DY`, in the group `layers.row2`), and the street a U round the right side: the road under the houses, down the right, the road under
   the second row. Children who walk go out of the house, along the sidewalk to the zebra crossing at the side of the school (`zx`), across, down the

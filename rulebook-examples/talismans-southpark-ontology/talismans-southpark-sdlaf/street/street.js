@@ -338,12 +338,57 @@
     mk('title', {}, n).textContent = 'A big school: a bus takes the children there and back';
   }
 
+  // Trees and shrubs fill the yard behind the second row and beside the buildings, small ones: in the same places every time for the same street,
+  // never in the alley the children walk down (beside each building), in front of a building, or in the playground.
+  function drawPlants() {
+    const g = mk('g', { id: 'plants' }, layers.ground), keep = [];
+    for (const st of [...L.schools, ...L.buildings]) {
+      // Plants may stand behind a building (it hides them), but not over its roof, sign or flag.
+      const tall = st.kind === 'school' ? (st.big ? 168 : 112) : 82;
+      keep.push({ x0: st.x - 14, x1: st.x + st.w + 14 + (st.play ? st.play + 16 : 0), y0: 252 + DY - tall, y1: 252 + DY + 70 });
+      keep.push({ x0: st.cx - 18, x1: st.cx + 18, y0: 252 + DY - tall - 60, y1: 252 + DY });          // the flag
+      keep.push({ x0: st.zx - 22, x1: st.zx + 22, y0: 340, y1: 252 + DY + 70 });
+    }
+    let seed = (Math.floor(L.W) % 997) + 7;
+    const rnd = () => { seed = (seed * 9301 + 49297) % 233280; return seed / 233280; };
+    const spots = [];
+    for (let y = 384; y < 252 + DY + 24; y += 26) for (let x = 18 + ((y / 26) % 2) * 20; x < L.RX - 44; x += 40) {
+      const px = x + (rnd() - 0.5) * 22, py = y + (rnd() - 0.5) * 12, kind = rnd() < 0.6 ? 'tree' : 'shrub', k = 0.45 + rnd() * 0.3;
+      if (keep.some((r) => px > r.x0 && px < r.x1 && py > r.y0 && py < r.y1)) continue;
+      spots.push({ px, py, kind, k });
+    }
+    for (const { px, py, kind, k } of spots.sort((a, b) => a.py - b.py)) {
+      const p = mk('g', { transform: `translate(${px.toFixed(1)} ${py.toFixed(1)}) scale(${k.toFixed(2)})` }, g);
+      if (kind === 'tree') {
+        mk('rect', { x: -4, y: 20, width: 8, height: 16, fill: '#6b4a2b' }, p);
+        for (const [dy, w] of [[8, 30], [-6, 24], [-18, 17]]) mk('polygon', { points: `0,${dy - 18} ${-w / 2},${dy + 8} ${w / 2},${dy + 8}`, fill: '#2f6b4f' }, p);
+        mk('polygon', { points: '0,-36 -7,-24 7,-24', fill: '#fff' }, p);
+      } else {
+        mk('ellipse', { cx: 0, cy: 30, rx: 24, ry: 13, fill: '#3b7a55' }, p);
+        mk('ellipse', { cx: -13, cy: 33, rx: 15, ry: 10, fill: '#2f6b4f' }, p);
+        mk('ellipse', { cx: 13, cy: 33, rx: 15, ry: 10, fill: '#2f6b4f' }, p);
+        mk('ellipse', { cx: 0, cy: 21, rx: 15, ry: 4.5, fill: '#fff', opacity: 0.9 }, p);
+      }
+    }
+  }
+  // How light it is, 0 at night to 1 by day: the ground, the sidewalks, the road, the mountains and the plants go dark with the sky.
+  const DAY = [[0, 0], [5, 0], [6.5, 0.55], [8, 1], [16, 1], [17.8, 0.55], [19.3, 0], [24, 0]];
+  const daylight = (hour) => { const h = hour % 24; for (let i = 1; i < DAY.length; i++) if (h <= DAY[i][0]) { const [h0, f0] = DAY[i - 1], [h1, f1] = DAY[i]; return f0 + ((h - h0) / (h1 - h0)) * (f1 - f0); } return 0; };
+  let lit = -1;
+  function lightTheGround(f) {
+    if (Math.abs(f - lit) < 0.015) return;
+    lit = f;
+    const set = (sel, day, night) => { for (const el of document.querySelectorAll(sel)) el.setAttribute('fill', mix(night, day, f)); };
+    set('#lawn', '#f4f8fb', '#1d2a44'); set('.sidewalk', '#dfe7ef', '#2a3856'); set('.road', '#4a5562', '#262d39'); set('#trees-bg', '#f8fbfd', '#1b2740');
+    const dim = (id, lowest) => { const el = document.getElementById(id); if (el) el.style.filter = `brightness(${(lowest + (1 - lowest) * f).toFixed(2)})`; };
+    dim('mountains', 0.4); dim('plants', 0.42);
+  }
   // The trees are under the summary, a strip of their own, so the street, the day and the summary fit the screen together.
   function drawTrees() {
     const t = $('trees');
     t.setAttribute('viewBox', `0 0 ${L.W} 84`);
     while (t.firstChild) t.removeChild(t.firstChild);
-    mk('rect', { x: 0, y: 0, width: L.W, height: 84, fill: '#f8fbfd' }, t);
+    mk('rect', { id: 'trees-bg', x: 0, y: 0, width: L.W, height: 84, fill: '#f8fbfd' }, t);
     for (let x = 60; x < L.W; x += 170) {
       const g = mk('g', { transform: `translate(${x + ((x / 170) % 2) * 40} ${46 + ((x / 170) % 3) * 8})` }, t);
       mk('rect', { x: -4, y: 20, width: 8, height: 16, fill: '#6b4a2b' }, g);
@@ -357,30 +402,33 @@
     svg.setAttribute('viewBox', `0 0 ${L.W} ${H}`);
     const sky = mk('rect', { id: 'sky', x: 0, y: 0, width: L.W, height: 300, fill: '#8ecbff' }, layers.back);
     mk('circle', { id: 'sun', r: 22, fill: '#ffe27a' }, layers.back);
+    const mountains = mk('g', { id: 'mountains' }, layers.back);        // dimmed at night
     const ranges = [['#9fb3c8', 80, 150], ['#7f97b0', 110, 120]];
     ranges.forEach(([colour, step, height], r) => {
       const pts = [`0,250`];
       for (let x = -40, k = r * 3; x < L.W + step; x += step, k++) { const peak = height * (0.55 + 0.45 * Math.abs(Math.sin(k * 1.7))); pts.push(`${x + step / 2},${250 - peak}`, `${x + step},250`); }
-      mk('polygon', { points: pts.join(' '), fill: colour }, layers.back);
-      for (let x = -40, k = r * 3; x < L.W + step; x += step, k++) { const peak = height * (0.55 + 0.45 * Math.abs(Math.sin(k * 1.7))); mk('polygon', { points: `${x + step / 2},${250 - peak} ${x + step / 2 - 16},${250 - peak + 26} ${x + step / 2 + 16},${250 - peak + 26}`, fill: '#fff' }, layers.back); }
+      mk('polygon', { points: pts.join(' '), fill: colour }, mountains);
+      for (let x = -40, k = r * 3; x < L.W + step; x += step, k++) { const peak = height * (0.55 + 0.45 * Math.abs(Math.sin(k * 1.7))); mk('polygon', { points: `${x + step / 2},${250 - peak} ${x + step / 2 - 16},${250 - peak + 26} ${x + step / 2 + 16},${250 - peak + 26}`, fill: '#fff' }, mountains); }
     });
     // The ground: snow everywhere under the mountains, and the street, a U: the road under the houses, the road down the right side, the road
     // under the second row (the second row's strips are the first's moved down by DY). Zebra stripes where the children cross, at the side of each building.
-    mk('rect', { x: 0, y: 250, width: L.W, height: H - 250, fill: '#f4f8fb' }, layers.ground);
+    mk('rect', { id: 'lawn', x: 0, y: 250, width: L.W, height: H - 250, fill: '#f4f8fb' }, layers.ground);
     const RX0 = L.RX - 26, RX1 = L.RX + 26;
     for (const dy of [0, DY]) {
-      mk('rect', { x: 0, y: 286 + dy, width: L.W, height: 14, fill: '#dfe7ef' }, layers.ground);
-      mk('rect', { x: 0, y: 352 + dy, width: L.W, height: 12, fill: '#dfe7ef' }, layers.ground);
-      mk('rect', { x: 0, y: 300 + dy, width: RX1, height: 52, fill: '#4a5562' }, layers.ground);
+      mk('rect', { class: 'sidewalk', x: 0, y: 286 + dy, width: L.W, height: 14, fill: '#dfe7ef' }, layers.ground);
+      mk('rect', { class: 'sidewalk', x: 0, y: 352 + dy, width: L.W, height: 12, fill: '#dfe7ef' }, layers.ground);
+      mk('rect', { class: 'road', x: 0, y: 300 + dy, width: RX1, height: 52, fill: '#4a5562' }, layers.ground);
       mk('line', { x1: 0, x2: L.RX, y1: 326 + dy, y2: 326 + dy, stroke: '#f4d35e', 'stroke-width': 3, 'stroke-dasharray': '26 18' }, layers.ground);
     }
-    mk('rect', { x: RX0, y: 300, width: 52, height: 52 + DY, fill: '#4a5562' }, layers.ground);
+    mk('rect', { class: 'road', x: RX0, y: 300, width: 52, height: 52 + DY, fill: '#4a5562' }, layers.ground);
     mk('line', { x1: L.RX, x2: L.RX, y1: 326, y2: 326 + DY, stroke: '#f4d35e', 'stroke-width': 3, 'stroke-dasharray': '26 18' }, layers.ground);
     for (const st of [...L.schools, ...L.buildings]) {
       const z = mk('g', { class: 'zebra' }, layers.ground);
       for (let yy = 304; yy < 350; yy += 9) mk('rect', { x: st.zx - 15, y: yy, width: 30, height: 5, fill: '#fff', opacity: 0.92 }, z);
     }
+    drawPlants();
     drawTrees();
+    lit = -1;          // the ground is coloured for the hour again
     for (const h of L.houses) {
       const g = mk('g', { class: 'house', 'data-house': h.i }, layers.places);
       // Two floors, for up to four people: the children upstairs, the parents downstairs, in the corners (see `nests`).
@@ -708,6 +756,7 @@
   function render(dt) {
     const hour = hourOf(u), night = hour % 24 >= 18.8 || hour % 24 < 5.6;
     svg.classList.toggle('night', night);
+    lightTheGround(daylight(hour));
     $('sky')?.setAttribute('fill', skyOf(hour));
     const sun = $('sun');
     if (sun) {
