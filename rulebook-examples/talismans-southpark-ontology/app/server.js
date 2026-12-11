@@ -100,9 +100,16 @@ const editorFollows = { state: 'not running', error: null, at: null };
 // rebuild from the file, once, and the next look finds it level. The rebuild is the editor's own (its Rebuild button), never ours.
 const SDLAF_EDITOR_API = process.env.SDLAF_EDITOR_API_URL || `http://127.0.0.1:${process.env.SDLAF_EDITOR_API_PORT || 43631}`;
 let editorRebuildAsked = false;
+// When the editor was last made level with the rows: which rows (ws.version) and how the model file stood then, or null. A
+// Save from it (the file changed since) is taken in over unsaved changes only while the rows here are still those
+// (takeFiles). Until 2026-12-11 its Save waited whenever anything was unsaved, so the editor's stop could change the town
+// only at version 1 with nothing unsaved (lap.test.mjs carried it as a todo).
+let editorLevelled = null;
 function followTownEditor() {
   town.level();
-  return townEditor.sync().then(() => { editorRebuildAsked = false; Object.assign(editorFollows, { state: 'level', error: null, at: new Date().toISOString() }); }, (e) => {
+  const levelled = { version: ws.version, fileHash: model.hubHashOnDisk() };
+  return townEditor.sync().then(() => { editorRebuildAsked = false; editorLevelled = levelled; Object.assign(editorFollows, { state: 'level', error: null, at: new Date().toISOString() }); }, (e) => {
+    editorLevelled = null;
     const down = e.code === 'ECONNREFUSED' || /ECONNREFUSED/.test(e.message);
     const outdated = /the database is from another build/.test(e.message);
     if (!down && editorFollows.error !== e.message) console.error(`The model's rulebook editor could not be kept level with the town: ${e.message}`);
@@ -143,6 +150,9 @@ const fill = (template, values) => template.replace(/\{(\w+)\}/g, (_, k) => valu
 // it can be taken back (Undo, Redo); one that made the rows a new baseline (a Save, a Discard, a Switch: the rows
 // are a saved version again) starts the record over. log: false for Undo and Redo themselves.
 let writing = Promise.resolve();
+// How many rows a change made that a reader made: not the candidates the rules read, which the app adds and takes away to
+// match (isDerivedEntry). An import's message says this, not the count of everything unsaved.
+const madeSince = (before) => ws.diffSince(before).filter((e) => !isDerivedEntry(e)).length;
 async function recordEdit(before) {
   if (ws.baseline !== before.baseline) return edits.clear();
   const entries = ws.diffSince(before);
@@ -326,7 +336,7 @@ for (const [way, undo] of [['undo', true], ['redo', false]]) {
 // with. force: keep them although nothing differs from the version they are at (a conflict kept as
 // mine, when the file under the rows became another version 1).
 async function saveAll(req, { force = false } = {}) {
-  const rows = ws.changes().total, was = ws.rulebookVersion();
+  const { total: rows, mine } = ws.changes(), was = ws.rulebookVersion();
   if (!rows && !force) return { rows: 0, version: was, file: hubName, message: explainer.text('admin-nothing-to-save'), model: { rows: 0, version: was, file: modelFileName, error: null } };
   const hash = contentHash(ws.hub, ws.data);
   const same = await versionOfHash(hash);
@@ -343,7 +353,7 @@ async function saveAll(req, { force = false } = {}) {
   ws.settle(number);
   town.level();
   model.settle(number);
-  return { rows, version: number, file: hubName, message: fill(explainer.text('admin-saved'), { rows, number, file: hubName }),
+  return { rows, version: number, file: hubName, message: fill(explainer.text('admin-saved'), { rows: mine, number, file: hubName }),
     model: { rows: modelRows, version: number, file: modelFileName, error: null } };
 }
 app.post('/api/admin/discard', route(() => write(async () => {
@@ -590,7 +600,7 @@ app.post('/api/concepts/load-file', route((req) => write(async () => {
   const result = await concepts.lay(engine, JSON.parse(fs.readFileSync(CONCEPT_FILE, 'utf8')));
   conceptFileSeen = seen;
   conceptFileHeld = null;
-  return { ...result, message: fill(explainer.text('concepts-file-loaded'), { file: conceptFileName, rows: ws.changes().total }), ...(await conceptView(engine)) };
+  return { ...result, message: fill(explainer.text('concepts-file-loaded'), { file: conceptFileName, rows: ws.changes().mine }), ...(await conceptView(engine)) };
 })));
 // The concept file is the concept form of version 1, like the rulebook file: overwriting it from the
 // rows here is putting it back to what version 1 says, so the rows must be version 1, all saved.
@@ -769,15 +779,24 @@ async function takeFiles(engine) {
         if (modelFileHeld === w.modelHash) return;
         const file = modelFileName;
         const holdModel = (why) => { modelFileHeld = w.modelHash; return wait(w, 'model', why); };
-        if (ws.changes().total) return wait(w, 'model', fill(explainer.text('file-model-waiting-unsaved'), { file }));
-        if (modelFileVersion !== ws.rulebookVersion()) return holdModel(fill(explainer.text('file-model-held-base'), { file, number: ws.rulebookVersion() }));
+        // Saved from the editor that follows the town, opened on these very rows (unsaved changes and all) and with nothing
+        // changed here since: what it says is those rows and the editor's own change, so nothing here is lost by taking it.
+        const fromEditor = !!editorLevelled && editorLevelled.version === ws.version && w.modelHash !== editorLevelled.fileHash;
+        const unsaved = ws.changes().total;
+        if (unsaved && !fromEditor) return wait(w, 'model', fill(explainer.text('file-model-waiting-unsaved'), { file }));
+        if (!fromEditor && modelFileVersion !== ws.rulebookVersion()) return holdModel(fill(explainer.text('file-model-held-base'), { file, number: ws.rulebookVersion() }));
         taking = { form: 'model', modelHash: w.modelHash };
+        const before = ws.snapshot();
         const { wrote } = await town.lay(engine, storedRows(readHub(SDLAF_FILE)));
         model.takeFile({ keepRows: true });                              // the file is what this app compares with now
-        const rows = ws.changes().total;
+        const made = madeSince(before);
+        if (fromEditor) editorLevelled = { version: ws.version, fileHash: w.modelHash };   // the editor holds these rows now: its next Save is taken too
+        // Over unsaved changes the editor's change joins them, unsaved: a Save is the reader's (the rows here were not theirs to name).
+        if (unsaved) { if (made) tell('model', fill(explainer.text('file-taken-model-unsaved'), { file, rows: made })); return; }
+        const { total: rows, mine } = ws.changes();
         if (rows) await saveAll({ body: { name: fill(explainer.text('versions-name-from-file'), { file }) } });   // the next version, in the database
         modelFileVersion = ws.rulebookVersion();
-        if (rows) tell('model', fill(explainer.text('file-taken-model'), { file, rows, number: ws.rulebookVersion() }));
+        if (rows) tell('model', fill(explainer.text('file-taken-model'), { file, rows: mine, number: ws.rulebookVersion() }));
         return;
       }
       // The concept rulebook file.
@@ -791,13 +810,13 @@ async function takeFiles(engine) {
         return wait(w, 'concept', changedText(hold(w.hash, fill(explainer.text('file-held-base'), { base, number: ws.rulebookVersion() }))));
       }
       await concepts.lay(engine, document);
-      const rows = ws.changes().total;
+      const { total: rows, mine } = ws.changes();
       if (rows) await saveAll({ body: { name: fill(explainer.text('versions-name-from-file'), { file: conceptFileName }) } });   // the next version, in the database
       conceptFileSeen = w.hash;
       conceptFileHeld = null;
       conceptFileVersion = ws.rulebookVersion();
       if (!rows) return;                                                 // rewritten, saying the same
-      tell('concept', fill(explainer.text('file-taken-concept'), { file: conceptFileName, rows, number: ws.rulebookVersion() }));
+      tell('concept', fill(explainer.text('file-taken-concept'), { file: conceptFileName, rows: mine, number: ws.rulebookVersion() }));
     });
   } catch (e) {
     // Nothing was taken (the write was undone). The file stays as it is and waits for the reader.
@@ -963,9 +982,10 @@ const FORMS = {
       const schemaDiffers = schemaDifferences(ws.tables, imported);
       return write(async () => {
         if (ws.version !== version) throw new Error(explainer.text(words.stale));
+        const before = ws.snapshot();
         ws.replaceAll(storedRows(imported));
         const changes = ws.changes();
-        return { message: fill(explainer.text(words.imported), { rows: changes.total }), changes, schemaDiffers, ...more };
+        return { message: fill(explainer.text(words.imported), { rows: madeSince(before) }), changes, schemaDiffers, ...more };
       });
     },
   },
@@ -977,9 +997,10 @@ const FORMS = {
       const synced = JSON.parse(fs.readFileSync(file, 'utf8'));
       return write(async () => {
         if (ws.version !== version) throw new Error(explainer.text(words.stale));
+        const before = ws.snapshot();
         const result = await concepts.lay(engine, synced);
         const changes = ws.changes();
-        return { ...result, message: fill(explainer.text(words.imported), { rows: changes.total }), changes };
+        return { ...result, message: fill(explainer.text(words.imported), { rows: madeSince(before) }), changes };
       });
     },
   },

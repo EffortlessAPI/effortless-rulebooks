@@ -49,12 +49,12 @@ test('a row removed comes back where it stood; changes go back one at a time, ne
     const vocab = await rowsOf(app, 'Vocabularies');
     const middle = vocab[1][Object.keys(vocab[1])[0]];
     await app.api('DELETE', `/api/admin/tables/Vocabularies/rows/${encodeURIComponent(middle)}`);
-    await app.api('PATCH', '/api/admin/tables/Rules/rows/inverse', { IsEnabled: true });
+    await app.api('PATCH', '/api/admin/tables/Rules/rows/disjoint', { IsEnabled: true });
     assert.equal((await app.api('GET', '/api/edits')).undoCount, 2);
-    assert.ok((await rowsOf(app, 'Rules')).find((r) => r.RuleId === 'inverse').IsEnabled);
+    assert.ok((await rowsOf(app, 'Rules')).find((r) => r.RuleId === 'disjoint').IsEnabled);   // (Disjoint is off in the seed; Inverse, used until 2026-12-11, is on)
 
     await app.api('POST', '/api/edits/undo');
-    assert.ok(!(await rowsOf(app, 'Rules')).find((r) => r.RuleId === 'inverse').IsEnabled, 'the newest change goes first: the rule is off again');
+    assert.ok(!(await rowsOf(app, 'Rules')).find((r) => r.RuleId === 'disjoint').IsEnabled, 'the newest change goes first: the rule is off again');
     assert.equal((await rowsOf(app, 'Vocabularies')).length, vocab.length - 1, 'and the removed row is still removed');
     await app.api('POST', '/api/edits/undo');
     assert.deepEqual(await rowsOf(app, 'Vocabularies'), vocab, 'the removed row is back in its place');
@@ -62,7 +62,7 @@ test('a row removed comes back where it stood; changes go back one at a time, ne
 
     await app.api('POST', '/api/edits/redo');                       // the removal again
     assert.equal((await rowsOf(app, 'Vocabularies')).length, vocab.length - 1);
-    await app.api('PATCH', '/api/admin/tables/Rules/rows/symmetric', { IsEnabled: true });   // a new change: the rule change that was taken back is dropped
+    await app.api('PATCH', '/api/admin/tables/Rules/rows/subproperty', { IsEnabled: true });   // a new change: the rule change that was taken back is dropped
     assert.deepEqual(await app.api('GET', '/api/edits').then((s) => [s.undoCount, s.redoCount]), [2, 0]);
     assert.equal(sql(app, "SELECT count(*) FROM vw_rulebook_edits WHERE is_undone"), '0', 'and gone from the table too');
   } finally { app.stop(); }

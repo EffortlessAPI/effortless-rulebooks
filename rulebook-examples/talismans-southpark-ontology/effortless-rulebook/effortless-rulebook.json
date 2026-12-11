@@ -2055,6 +2055,7 @@
       {"PageTextId": "editor-unavailable-page", "Text": "The rulebook editor runs in its own Docker container, and a published site has none. It is part of the project's preview in Effortless. Here, the ontology and concept forms edit every table, and Excel (under More) takes a whole workbook out and back in.", "Name": "editor-unavailable-page"},
       {"PageTextId": "file-taken-model", "Text": "Rulebook v{number}: {file} was saved from outside this app (the model's rulebook editor, or by hand) and {rows} of its rows were taken into the ontology.", "Name": "file-taken-model"},
       {"PageTextId": "file-model-waiting-unsaved", "Text": "The model's rulebook file ({file}) was saved from outside, but there are unsaved changes here, so it was not loaded by itself. Save or discard them and it is taken in.", "Name": "file-model-waiting-unsaved"},
+      {"PageTextId": "file-taken-model-unsaved", "Text": "{file} was saved from the model's rulebook editor, which held the rows here, unsaved changes and all. Rows of the ontology it changed: {rows}. Review them, then save.", "Name": "file-taken-model-unsaved"},
       {"PageTextId": "file-model-held-base", "Text": "The model's rulebook file ({file}) was saved from outside, but it is not of rulebook v{number}, so loading it would undo what was saved since. Make v{number} the new version 1 first, or bring its changes in by Excel.", "Name": "file-model-held-base"},
       {"PageTextId": "file-model-refused", "Text": "The model's rulebook file ({file}) was saved from outside but could not be taken in: {reason}", "Name": "file-model-refused"},
       {"PageTextId": "hood-complete", "Text": "nothing left to conclude", "Name": "hood-complete"},
@@ -2137,7 +2138,8 @@
       {"PageTextId": "bar-blank-hint", "Text": "Switch every fact and every rule off, to build the town up from nothing. Nothing is removed, and nothing is saved until you save.", "Name": "bar-blank-hint"},
       {"PageTextId": "bar-blank-done", "Text": "Every fact and every rule is switched off. Nothing was removed.", "Name": "bar-blank-done"},
       {"PageTextId": "bar-badge-more", "Text": "10+", "Name": "bar-badge-more"},
-      {"PageTextId": "bar-save-list-hint", "Text": "Lists what is unsaved and names this version as the next one, right here, in this app's database. The number is how many changes are unsaved.", "Name": "bar-save-list-hint"}
+      {"PageTextId": "bar-save-list-hint", "Text": "Lists what is unsaved and names this version as the next one, right here, in this app's database. The number is how many changes are unsaved.", "Name": "bar-save-list-hint"},
+      {"PageTextId": "bar-save-list-derived", "Text": "and {count} rows the rules read, added or taken away to match", "Name": "bar-save-list-derived"}
     ]
   },
   "Engines": {

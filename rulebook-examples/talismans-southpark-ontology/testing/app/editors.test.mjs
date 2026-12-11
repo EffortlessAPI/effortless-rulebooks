@@ -228,6 +228,8 @@ require("http").createServer((q, s) => {
 // The concept rulebook file is the concept form of version 1 (the build writes it, and Make v1). An
 // editor's Save of it is laid over the rows and kept as the next version in the app's database; the
 // app writes neither file for it.
+// A change made here switches on a rule that is off: her five rules are on in the seed but Disjoint (until 2026-12-11 these
+// tests switched on Inverse and Domain, on already, so the change they counted on was no change and four of them failed).
 test('a concept rulebook saved from its editor is taken in as the next version, and never over something it would lose', async () => {
   const hub = copyOfHub(), conceptFile = conceptFileOf(hub);
   fs.copyFileSync(committed('concept-rulebook/talismans-southpark-ontology-concepts.json'), conceptFile);
@@ -265,7 +267,7 @@ test('a concept rulebook saved from its editor is taken in as the next version, 
     assert.deepEqual([state.version, state.news.id, state.file.changedOnDisk, state.changes.total], [2, news, false, 0]);
 
     // 3. With unsaved changes here it waits, and says so once.
-    await api('POST', '/api/rules/inverse/switch', { on: true });
+    await api('POST', '/api/rules/disjoint/switch', { on: true });
     document = read(conceptFile);
     document.isFriendOf.data.push({ isFriendOfId: 'x', Subject: 'Butters', Object: 'Kyle' });
     asAnEditorSaves(conceptFile, document);
@@ -378,7 +380,7 @@ test('a rulebook saved from its editor is taken in as version 1, and no file is 
     assert.deepEqual([state.version, state.news.id, state.hubChangedOnDisk], [1, news, false]);
 
     // 3. Taken in while the rows are a later version: the file is version 1 again, and the versions kept stay.
-    await api('POST', '/api/rules/inverse/switch', { on: true });
+    await api('POST', '/api/rules/disjoint/switch', { on: true });
     assert.equal((await api('POST', '/api/admin/save', { name: 'A test' })).version, 2);
     document = read(hub);
     document.Things.data.find((t) => t.ThingId === 'Marvin').Label = 'Marvin';
@@ -397,7 +399,7 @@ test('a rulebook saved from its editor is taken in as version 1, and no file is 
     fs.writeFileSync(conceptFile, untouched[0]);
 
     // 4. Over unsaved changes here it waits; Discard changes takes it.
-    await api('POST', '/api/rules/inverse/switch', { on: true });
+    await api('POST', '/api/rules/subproperty/switch', { on: true });
     document = read(hub);
     document.Things.data.find((t) => t.ThingId === 'Randy').Label = 'Randy M.';
     asAnEditorSaves(hub, document);
@@ -459,7 +461,7 @@ test('the first look at the concept rulebook file does not need the default engi
     // Without the database there is nowhere to keep a version or the record of an edit: a change says so, is not
     // made, and no file is written.
     const before = fs.readFileSync(conceptFileOf(hub), 'utf8');
-    await assert.rejects(app.api('POST', '/api/rules/inverse/switch', { on: true }), /kept in this app's database, and .*erb_no_such_database cannot be reached/);
+    await assert.rejects(app.api('POST', '/api/rules/disjoint/switch', { on: true }), /kept in this app's database, and .*erb_no_such_database cannot be reached/);
     assert.equal((await app.api('GET', '/api/admin/changes')).unsavedTotal, 0, 'the change was undone with the write that failed');
     assert.equal(fs.readFileSync(conceptFileOf(hub), 'utf8'), before);
   } finally {
@@ -482,7 +484,7 @@ test('where the mapping cannot run, a concept file that differs is no notice and
       const state = await app.api('GET', '/api/admin/changes');
       assert.deepEqual([state.file.exists, state.file.changedOnDisk, state.file.why, state.news], [true, false, null, null]);
     }
-    await app.api('POST', '/api/rules/inverse/switch', { on: true });
+    await app.api('POST', '/api/rules/disjoint/switch', { on: true });
     const saved = await app.api('POST', '/api/admin/save', { name: 'A test' });
     assert.equal(fs.readFileSync(conceptFileOf(hub), 'utf8'), before, 'the file is left alone');
     assert.equal(saved.message.includes('concept'), false, 'and Save does not mention it');
@@ -536,7 +538,7 @@ test('a rulebook saved from outside over unsaved changes: the reader chooses whi
     await api('POST', '/api/versions/2/switch');
 
     // 2. Again, and this time keep the file's version: the unsaved change is dropped, the file is taken as version 1.
-    await api('POST', '/api/rules/domain/switch', { on: true });
+    await api('POST', '/api/rules/disjoint/switch', { on: true });
     document = read(hub);
     document.Things.data.find((t) => t.ThingId === 'Sharon').Label = 'Sharon M.';
     asAnEditorSaves(hub, document);
@@ -547,7 +549,7 @@ test('a rulebook saved from outside over unsaved changes: the reader chooses whi
     state = await api('GET', '/api/admin/changes');
     assert.deepEqual([state.hubChangedOnDisk, state.conflict, state.changes.total, state.version], [false, null, 0, 1]);
     page = await api('GET', '/api/page');
-    assert.deepEqual([rule(page, 'domain'), rule(page, 'chain'), label(page, 'Sharon')], [false, false, 'Sharon M.'], 'the editor\'s file is the rows, the change made here is dropped');
+    assert.deepEqual([rule(page, 'disjoint'), rule(page, 'chain'), label(page, 'Sharon')], [false, false, 'Sharon M.'], 'the editor\'s file is the rows, the change made here is dropped');
     assert.equal(fs.readFileSync(hub, 'utf8'), asSaved, 'and the file is not written');
     assert.match(r.message, /Kept the file's version/);
     assert.deepEqual((await api('GET', '/api/versions')).versions.map((v) => v.number), [1, 2], 'version 2 is still there');
@@ -589,13 +591,14 @@ test('the model rulebook saved from its editor is taken in as the next version, 
     state = await api('GET', '/api/admin/changes');
     assert.deepEqual([state.version, state.news.id], [2, news]);
 
-    // 3. Saved while a change is unsaved here: it waits, and says so.
-    await api('POST', '/api/rules/domain/switch', { on: true });
-    savedWith({ SymmetricIsOn: true });
+    // 3. Saved while a change is unsaved here: it waits, and says so. (Her rules are on in the seed: the change here
+    // switches one off, and the Save another; until 2026-12-11 this switched on rules already on, and changed nothing.)
+    await api('POST', '/api/rules/domain/switch', { on: false });
+    savedWith({ SymmetricIsOn: false });
     state = await api('GET', '/api/admin/changes');
     assert.deepEqual([state.version, state.news.bad], [2, true]);
     assert.match(state.news.message, /unsaved changes here/);
-    assert.equal(rule(await api('GET', '/api/page'), 'symmetric'), false);
+    assert.equal(rule(await api('GET', '/api/page'), 'symmetric'), true);
   } finally {
     app.stop();
   }
@@ -667,5 +670,56 @@ test('a model rulebook editor whose database is from an older build is asked to 
     load();
     await app.api('GET', '/api/editor?form=sdlaf');
     assert.equal((await app.api('GET', '/api/admin/changes')).editor.state, 'level');
+  } finally { app.stop(); editor.close(); }
+});
+
+// The editor that follows the town is opened on the rows as they are, unsaved changes and all, so its Save is those rows and
+// its own change: taken in over the unsaved changes, as one more unsaved change, while nothing changed here since it was
+// opened (2026-12-11; until then it waited whenever anything was unsaved, and the stop Rulebook editor could change the town
+// only at version 1: lap.test.mjs carried it as a todo, and the walkthrough film made version 1 off camera first).
+test('the model rulebook saved from the editor that follows the town is taken in over the unsaved changes it was opened on', async () => {
+  const name = 'erb_talismans_southpark_sdlaf_editor_take_test';
+  const url = `postgresql://postgres@localhost:5432/${name}`;
+  const psql = (...args) => execFileSync('psql', ['-X', '-q', '-At', '-d', 'postgres', ...args], { encoding: 'utf8' });
+  psql('-c', `drop database if exists ${name} with (force)`); psql('-c', `create database ${name}`);
+  execFileSync('bash', [path.join(PROJECT, 'talismans-southpark-sdlaf/postgres-bootstrap/reset-rulebook-db.sh'), url], { stdio: 'ignore' });
+  const hub = copyOfHub(), modelFile = path.join(path.dirname(hub), path.basename(SDLAF_FILE));
+  fs.copyFileSync(committed(SDLAF_FILE), modelFile);
+  const editor = await standIn(43294);
+  const app = await startApp({ engine: 'typescript', port: 43293, env: { RULEBOOK_PATH: hub, SDLAF_EDITOR_DATABASE_URL: url, SDLAF_EDITOR_UI_PORT: '43294' } });
+  try {
+    const { api } = app;
+    const rule = async (id) => { const page = await api('GET', '/api/page'); return [...page.rules, ...page.addedRules].find((r) => r.rule_id === id).is_enabled; };
+    // What the editor's Save writes: the rows it holds (the town as it was when it was opened) with the change made in it.
+    const editorSaves = async (rows, values) => {
+      const document = read(modelFile);
+      for (const [table, data] of Object.entries(rows)) if (document[table]) document[table].data = structuredClone(data);
+      Object.assign(document.Reasoning.data.find((r) => r.ReasoningId === 'south-park'), values);
+      asAnEditorSaves(modelFile, document);
+    };
+    await api('POST', '/api/rules/domain/switch', { on: false });
+    let state = await api('GET', '/api/admin/changes');
+    assert.ok(state.changes.total > 0 && state.version === 1, 'a change is unsaved');
+
+    // 1. The editor is opened on these rows; a rule is switched on in it and saved: taken in, and nothing is lost.
+    await api('POST', '/api/editor/start?form=sdlaf');
+    await editorSaves(await api('GET', '/api/sdlaf/rows'), { ChainIsOn: true });
+    state = await api('GET', '/api/admin/changes');
+    assert.equal(state.version, 1, 'no version is saved for the reader: the rows here were not theirs to name');
+    assert.equal(state.news?.bad, false, state.news?.message);
+    assert.match(state.news.message, /was saved from the model's rulebook editor, which held the rows here, unsaved changes and all\. Rows of the ontology it changed: 1\./);
+    assert.equal(await rule('chain'), true, 'the editor\'s change is in');
+    assert.equal(await rule('domain'), false, 'and the change that was unsaved is still made');
+    assert.ok(state.changes.total > 0, 'both are unsaved, to review');
+
+    // 2. Something changes here after the editor was opened: its next Save would undo it, so it waits, as before.
+    const held = await api('GET', '/api/sdlaf/rows');
+    await api('POST', '/api/rules/symmetric/switch', { on: false });
+    await editorSaves(held, { ChainIsOn: true, SubclassIsOn: true });
+    state = await api('GET', '/api/admin/changes');
+    assert.equal(state.news.bad, true);
+    assert.match(state.news.message, /unsaved changes here/);
+    assert.equal(await rule('symmetric'), false, 'the change made here is kept');
+    assert.equal(await rule('subclass'), false, 'and the editor\'s Save waits');
   } finally { app.stop(); editor.close(); }
 });
