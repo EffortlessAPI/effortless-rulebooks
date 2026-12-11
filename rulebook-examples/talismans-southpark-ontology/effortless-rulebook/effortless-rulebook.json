@@ -2004,7 +2004,6 @@
       { "PageTextId": "bar-save-count", "Text": "Save {count} changes", "Name": "bar-save-count" },
       { "PageTextId": "bar-saving", "Text": "Saving…", "Name": "bar-saving" },
       { "PageTextId": "bar-conflict", "Text": "Choose which to keep", "Name": "bar-conflict" },
-      { "PageTextId": "bar-changes-label", "Text": "What is unsaved, and the versions", "Name": "bar-changes-label" },
       { "PageTextId": "bar-nothing-unsaved", "Text": "Nothing is unsaved: every page shows the version as it was saved.", "Name": "bar-nothing-unsaved" },
       { "PageTextId": "bar-model-rows", "Text": "Save also writes the model's rulebook file: {count} of its rows follow these changes.", "Name": "bar-model-rows" },
       { "PageTextId": "bar-versions-link", "Text": "All versions of the rulebook", "Name": "bar-versions-link" },
@@ -2030,7 +2029,7 @@
       { "PageTextId": "step-changed", "Text": "Changed since you last looked here", "Name": "step-changed" },
       { "PageTextId": "bar-more-heading-explainer", "Text": "Talisman's explainer is computed from the ontology rulebook", "Name": "bar-more-heading-explainer" },
       { "PageTextId": "version-label-short", "Text": "v{number}", "Name": "version-label-short" },
-      { "PageTextId": "bar-save-hint", "Text": "Opens the Versions page, where this version is named and saved as the next one, in this app's database. No rulebook file is written: Make v1 there does that. Ctrl or Command S does the same.", "Name": "bar-save-hint" },
+      { "PageTextId": "bar-save-hint", "Text": "Lists what is unsaved and names this version as the next one, in this app's database, right here. No rulebook file is written: Make v1 on the Versions page does that. Ctrl or Command S does the same.", "Name": "bar-save-hint" },
       { "PageTextId": "peek-button", "Text": "Graph", "Name": "peek-button" },
       { "PageTextId": "peek-hint", "Text": "Keep Talisman's graph open beside any tab: change something and watch it redraw.", "Name": "peek-hint" },
       { "PageTextId": "peek-title", "Text": "Talisman's graph, computed by {engine}", "Name": "peek-title" },
@@ -2123,7 +2122,8 @@
       { "PageTextId": "stop-linkml-refresh", "Text": "Write the LinkML again", "Name": "stop-linkml-refresh" },
       { "PageTextId": "stop-linkml-hint", "Text": "The data is taken the way an uploaded data file is: it is the whole data, laid in place of the rows, and it arrives as unsaved changes. The schema is written from the rulebook.", "Name": "stop-linkml-hint" },
       { "PageTextId": "bar-blank-hint", "Text": "Switch every fact and every rule off, to build the town up from nothing. Nothing is removed, and nothing is saved until you save.", "Name": "bar-blank-hint" },
-      { "PageTextId": "bar-blank-done", "Text": "Every fact and every rule is switched off. Nothing was removed.", "Name": "bar-blank-done" }
+      { "PageTextId": "bar-blank-done", "Text": "Every fact and every rule is switched off. Nothing was removed.", "Name": "bar-blank-done" },
+      { "PageTextId": "bar-badge-more", "Text": "10+", "Name": "bar-badge-more" }
     ]
   },
   "Engines": {
