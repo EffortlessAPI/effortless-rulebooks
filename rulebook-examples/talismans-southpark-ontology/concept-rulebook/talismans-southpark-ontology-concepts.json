@@ -24,6 +24,7 @@
       {"MetaKey": "ontology-tables", "ValueType": "array", "StringValue": null, "JsonValue": "[\"Things\", \"Properties\", \"Statements\", \"PropertyAxioms\", \"Rules\", \"Vocabularies\", \"VocabularyLinks\"]", "Name": "ontology-tables"},
       {"MetaKey": "version-fact-tables", "ValueType": "array", "StringValue": null, "JsonValue": "[\"Things\", \"Portraits\", \"PortraitAliases\", \"Statements\"]", "Name": "version-fact-tables"},
       {"MetaKey": "version-rule-tables", "ValueType": "array", "StringValue": null, "JsonValue": "[\"Rules\", \"Properties\", \"PropertyAxioms\", \"Vocabularies\", \"VocabularyLinks\"]", "Name": "version-rule-tables"},
+      {"MetaKey": "setting:BigSchoolAtLeast", "ValueType": "number", "StringValue": "3", "JsonValue": null, "Name": "setting:BigSchoolAtLeast"},
       {"MetaKey": "rulebook-version", "ValueType": "number", "StringValue": "1", "JsonValue": null, "Name": "rulebook-version"},
       {"MetaKey": "ontology-form", "ValueType": "string", "StringValue": "concepts-of-an-ontology", "JsonValue": null, "Name": "ontology-form"}
     ]
