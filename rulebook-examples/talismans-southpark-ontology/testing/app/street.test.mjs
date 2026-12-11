@@ -503,3 +503,36 @@ test('the ground goes dark at night, and small trees and shrubs fill the yard, n
     assert.equal(plants.front, 0, 'none in front of the school or in its playground');
   } finally { await page.close(); app.stop(); }
 });
+
+test('the children ride in the bus, not behind it: at its windows, clipped to them, carried with it all the way round', async () => {
+  const app = await startApp({ engine: 'typescript', port: 43286 });
+  const page = await openPage('http://127.0.0.1:43286/sdlaf-model/street/');
+  try {
+    await page.size(900, 1100);
+    await app.api('POST', '/api/scenarios/all/run', {});
+    await app.api('POST', '/api/rules/domain/switch', { on: true });
+    for (const who of ['Kyle', 'Shelly']) await app.api('POST', '/api/sdlaf/edit', { edits: [{ op: 'insert', table: 'Enrollments', values: { EnrollmentId: `${who}|attends|${SPE}`, Reasoning: 'south-park', Student: who, School: SPE } }] });
+    await page.until(`window.street && street.plan()?.schools[0]?.big === true`, 'a big school');
+    // The times the three are on the bus, and how far each is from it (at the same instant, in the street's own coordinates).
+    const trace = [];
+    for (const t of [0.255, 0.262, 0.27, 0.277, 0.283]) {
+      await page.run(`street.setTime(${t})`);
+      await new Promise((r) => setTimeout(r, 900));
+      trace.push(await page.run(`(() => { const b = document.querySelector('.bus'), m = /translate\\(([-\\d.]+) ([-\\d.]+)\\)/.exec(b.getAttribute('transform')), riders = ['Stan', 'Kyle', 'Shelly'].map((id) => { const p = document.querySelector('.person[data-person="' + id + '"]'), q = /translate\\(([-\\d.]+) ([-\\d.]+)\\)/.exec(p.getAttribute('transform')); return { mode: p.dataset.mode, d: Math.hypot(Number(q[1]) - Number(m[1]), Number(q[2]) - Number(m[2])), clipped: p.parentNode.getAttribute('clip-path') || '' }; }); return riders; })()`));
+    }
+    const riding = trace.flat().filter((r) => r.mode === 'ride');
+    assert.ok(riding.length >= 6, `the children are on the bus at those times: ${riding.length}`);
+    assert.ok(riding.every((r) => r.d < 36), `each is within the bus (not trailing it): ${riding.map((r) => Math.round(r.d))}`);
+    assert.ok(riding.every((r) => /bus-clip/.test(r.clipped)), 'and shows only at its windows');
+    // And while it is moving, fast: nobody is towed along behind it.
+    await page.run(`street.setTime(0.2); document.getElementById('ff').click(); document.getElementById('ff').click(); document.getElementById('play').click()`);
+    const moving = [];
+    for (let i = 0; i < 16; i++) {
+      await new Promise((r) => setTimeout(r, 130));
+      moving.push(...(await page.run(`(() => { const b = document.querySelector('.bus'), m = /translate\\(([-\\d.]+) ([-\\d.]+)\\)/.exec(b.getAttribute('transform')); return ['Stan', 'Kyle', 'Shelly'].map((id) => { const p = document.querySelector('.person[data-person="' + id + '"]'), q = /translate\\(([-\\d.]+) ([-\\d.]+)\\)/.exec(p.getAttribute('transform')); return { mode: p.dataset.mode, boarded: p.parentNode.hasAttribute('clip-path'), d: Math.hypot(Number(q[1]) - Number(m[1]), Number(q[2]) - Number(m[2])) }; }); })()`)));
+    }
+    const carried = moving.filter((r) => r.mode === 'ride' && r.boarded);        // (not the instant they are stepping on)
+    assert.ok(carried.length > 2, `they ride while it moves: ${carried.length}`);
+    assert.ok(carried.every((r) => r.d < 36), `none trails the moving bus: ${carried.map((r) => Math.round(r.d)).join(' ')}`);
+  } finally { await page.close(); app.stop(); }
+});

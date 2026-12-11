@@ -95,8 +95,8 @@
   }
   // A half circle round the end of the street, from one lane to the other (the way a bus turns round): the points of it.
   function uTurn(x, yTop, yBottom, westward = true) {
-    const cy = (yTop + yBottom) / 2, r = (yBottom - yTop) / 2, pts = [];
-    for (let i = 0; i <= 10; i++) { const a = (-Math.PI / 2) + (westward ? -1 : 1) * (Math.PI * i) / 10; pts.push({ x: x + r * Math.cos(a), y: cy + r * Math.sin(a), turn: true }); }
+    const cy = (yTop + yBottom) / 2, ry = (yBottom - yTop) / 2, rx = 30, pts = [];          // wider than it is tall: a turning circle at the end of the street
+    for (let i = 0; i <= 14; i++) { const a = (-Math.PI / 2) + (westward ? -1 : 1) * (Math.PI * i) / 14; pts.push({ x: x + rx * Math.cos(a), y: cy + ry * Math.sin(a), turn: true }); }
     return pts;
   }
 
@@ -146,7 +146,7 @@
     // They stand in front of the school, to the right of the front door: the bus's place is to the left of it.
     schools.forEach((s) => { s.lotX = s.cx - 22 - 48; s.spots = Object.fromEntries(s.students.map((m, j) => [m, { x: s.cx + 34 + j * 34, y: LAWN_Y + DY }])); });
     const W = Math.max(560, row1End, x) + 110, RX = W - 74;       // the street's right side runs down at RX
-    L = { W, RX, DY, houses, schools, buildings, home: new Map(), school: new Map(), paths: new Map(), buses: new Map() };
+    L = { pads: [], W, RX, DY, houses, schools, buildings, home: new Map(), school: new Map(), paths: new Map(), buses: new Map() };
     // Where each lives inside a house (up to four): children upstairs, parents downstairs, in the corners; anybody over that shares a corner.
     for (const h of houses) {
       const kids = [...h.members, ...h.guests].filter((m) => (plan.parents[m] || []).some((p) => h.members.includes(p) || h.guests.includes(p)) || h.guests.includes(m));
@@ -185,7 +185,8 @@
       const lap = (first) => rounded([first,
         { x: endB + 12, y: LBW }, ...uTurn(endB + 12, LBW, LBE), { x: VN, y: LBE }, { x: VN, y: LAW },
         ...stops.map((i) => ({ x: houses[i].cx, y: LAW, key: i, dwell: true })),
-        { x: endA + 12, y: LAW }, ...uTurn(endA + 12, LAW, LAE), { x: VS, y: LAE }, { x: VS, y: LBW }, stop]);
+        { x: endA + 12, y: LAW }, ...uTurn(endA + 12, LAW, LAE), { x: VS, y: LAE }, { x: VS, y: LBW }, stop], 30);
+      L.pads.push({ x: endB + 12 - 10, y: (LBW + LBE) / 2 }, { x: endA + 12 - 10, y: (LAW + LAE) / 2 });
       const toSchool = { ...stop };
       L.buses.set(s.id, {
         school: s, park, stop,
@@ -230,8 +231,8 @@
       return { ...a, mode: 'home', s: 1 };
     }
     const slot = s.students.indexOf(id), ride = (p) => (Math.abs(p.hx) >= Math.abs(p.hy)
-      ? { x: p.x - 27 + (slot % 6) * 11, y: p.y - 7, mode: 'ride', s: 0.5 }            // side on: along the windows
-      : { x: p.x - 9 + (slot % 3) * 9, y: p.y - 11, mode: 'ride', s: 0.45 });         // end on: in the windscreen
+      ? { x: p.x - 27 + (slot % 6) * 11, y: p.y - 7, mode: 'ride', s: 0.5, bus: s.id, slot }            // side on: along the windows
+      : { x: p.x - 9 + (slot % 3) * 9, y: p.y - 11, mode: 'ride', s: 0.45, bus: s.id, slot });         // end on: in the windscreen
     const [ma, mb] = bus.morning.dwells.get(home.i), [aa, ab] = bus.afternoon.dwells.get(home.i), [sa, sb] = bus.afternoon.dwells.get('school');
     const onTime = (a0, b0, f) => a0 + (b0 - a0) * f;
     if (at < onTime(ma, mb, 0.6)) return at < ma ? { ...a, mode: 'home', s: 1 } : { ...along([a, { x: a.x, y: WALK_Y }, { x: home.cx, y: CURB_Y }], (at - ma) / ((mb - ma) * 0.6)), mode: 'walk', s: 1 };
@@ -422,6 +423,7 @@
     }
     mk('rect', { class: 'road', x: RX0, y: 300, width: 52, height: 52 + DY, fill: '#4a5562' }, layers.ground);
     mk('line', { x1: L.RX, x2: L.RX, y1: 326, y2: 326 + DY, stroke: '#f4d35e', 'stroke-width': 3, 'stroke-dasharray': '26 18' }, layers.ground);
+    for (const pad of L.pads) mk('ellipse', { class: 'road', cx: pad.x, cy: pad.y, rx: 44, ry: 29, fill: '#4a5562' }, layers.ground);          // where a bus turns round
     for (const st of [...L.schools, ...L.buildings]) {
       const z = mk('g', { class: 'zebra' }, layers.ground);
       for (let yy = 304; yy < 350; yy += 9) mk('rect', { x: st.zx - 15, y: yy, width: 30, height: 5, fill: '#fff', opacity: 0.92 }, z);
@@ -441,7 +443,7 @@
     }
     for (const st of [...L.schools, ...L.buildings]) STRUCTURES[st.kind](st);
     // Inside a school somebody is behind its wall: they show only where there is a window (or the open front door), in the street's own coordinates.
-    for (const old of [...defs.querySelectorAll('clipPath[id^="in-"]')]) old.remove();
+    for (const old of [...defs.querySelectorAll('clipPath[id^="in-"], clipPath[id^="bus-clip-"]')]) old.remove();
     L.schools.forEach((st, i) => {
       st.clipId = `in-${i}`;
       const c = mk('clipPath', { id: st.clipId }, defs);
@@ -453,7 +455,11 @@
       mk('ellipse', { cx: 0, cy: 14, rx: 40, ry: 3.5, fill: 'rgba(0,0,0,0.25)' }, inner);
       const views = busViews(inner);
       const p0 = busAt(b, u);
-      return { g, bus: b, views, h: { x: p0.hx, y: p0.hy } };
+      // The windows of the bus, in its own coordinates: the children who ride in it show at them and nowhere else (they are in the bus).
+      const clip = mk('clipPath', { id: `bus-clip-${b.school.id}` }, defs), rects = { side: [], front: null, back: null };
+      for (let i = 0; i < 6; i++) rects.side.push(mk('rect', { x: -38 + i * 11.2, y: -19, width: 9, height: 11 }, clip));
+      rects.front = mk('rect', { x: -15, y: -24, width: 30, height: 18 }, clip); rects.back = mk('rect', { x: -15, y: -24, width: 30, height: 14 }, clip);
+      return { g, bus: b, views, clipId: `bus-clip-${b.school.id}`, rects, h: { x: p0.hx, y: p0.hy } };
     });
   }
 
@@ -767,8 +773,47 @@
     $('when').textContent = `Day ${day} · ${String(Math.floor(hour % 24)).padStart(2, '0')}:${String(Math.floor((hour % 1) * 60)).padStart(2, '0')} · ${phaseOf(u)}`;
     if (document.activeElement !== $('clock')) $('clock').value = u;
     const alpha = 1 - Math.exp(-dt * 14), home = new Set();
+    // The buses first (the children who ride are in them): where each is, which way it points (it turns gradually: the view shown is the blend, and the
+    // side-on one tilts into a turn), and the windows the riders show at.
+    const busOf = new Map();
+    for (const b of buses) {
+      const p = busAt(b.bus, u), k = 1 - Math.exp(-dt * 9);
+      b.h.x += (p.hx - b.h.x) * k; b.h.y += (p.hy - b.h.y) * k;
+      const w = { sideR: Math.max(0, b.h.x), sideL: Math.max(0, -b.h.x), front: Math.max(0, b.h.y), back: Math.max(0, -b.h.y) }, sum = w.sideR + w.sideL + w.front + w.back || 1;
+      for (const [name, el] of Object.entries(b.views)) el.setAttribute('opacity', (w[name] / sum).toFixed(2));
+      const sideW = (w.sideR + w.sideL) / sum, sgn = b.h.x >= 0 ? 1 : -1, tilt = Math.max(-0.6, Math.min(0.6, Math.atan2(b.h.y, Math.abs(b.h.x) + 1e-6))) * sgn * sideW;
+      b.tf = { x: p.x, y: p.y, rot: (tilt * 180) / Math.PI, sgn, sideW, hy: b.h.y };
+      const place = `translate(${p.x.toFixed(1)} ${p.y.toFixed(1)}) rotate(${b.tf.rot.toFixed(1)}) scale(0.86)`;
+      b.g.setAttribute('transform', place);
+      const clipMove = `translate(${p.x.toFixed(1)} ${p.y.toFixed(1)}) rotate(${b.tf.rot.toFixed(1)}) scale(${(0.86 * sgn).toFixed(2)} 0.86)`;
+      for (const r of b.rects.side) { r.setAttribute('transform', clipMove); r.setAttribute('display', sideW >= 0.5 ? 'inline' : 'none'); }
+      b.rects.front.setAttribute('transform', `translate(${p.x.toFixed(1)} ${p.y.toFixed(1)}) scale(0.86)`); b.rects.front.setAttribute('display', sideW < 0.5 && b.h.y > 0 ? 'inline' : 'none');
+      b.rects.back.setAttribute('transform', `translate(${p.x.toFixed(1)} ${p.y.toFixed(1)}) scale(0.86)`); b.rects.back.setAttribute('display', sideW < 0.5 && b.h.y <= 0 ? 'inline' : 'none');
+      busOf.set(b.bus.school.id, b);
+    }
+    // A point of the bus, in its own coordinates, in the street's.
+    const onBus = (tf, lx, ly) => { const r = (tf.rot * Math.PI) / 180, c = Math.cos(r), n = Math.sin(r), X = lx * 0.86, Y = ly * 0.86; return { x: tf.x + X * c - Y * n, y: tf.y + X * n + Y * c }; };
     for (const [id, p] of people) {
       const t = where(id, u);
+      // On the bus: in it, at its windows, carried exactly (not following it): they come to the window from where they were, then stay in it.
+      if (t.mode === 'ride' && busOf.has(t.bus) && p.cur) {
+        const b = busOf.get(t.bus), side = b.tf.sideW >= 0.5;
+        const pos = onBus(b.tf, side ? b.tf.sgn * (-38 + (t.slot % 6) * 11.2 + 4.5) : -9 + (t.slot % 3) * 9, side ? -13.5 : (b.h.y > 0 ? -15 : -17));
+        if (!p.ride) p.ride = { k: 0, from: { x: p.cur.x, y: p.cur.y } };
+        p.ride.k = Math.min(1, p.ride.k + dt * 4);
+        const e = p.ride.k * p.ride.k * (3 - 2 * p.ride.k);
+        p.cur = { x: p.ride.from.x + (pos.x - p.ride.from.x) * e, y: p.ride.from.y + (pos.y - p.ride.from.y) * e };
+        const want = side ? 0.26 : 0.3;
+        p.size = p.size === undefined ? want : p.size + (want - p.size) * alpha;
+        if (p.ride.k > 0.8) p.wrap.setAttribute('clip-path', `url(#${b.clipId})`); else p.wrap.removeAttribute('clip-path');
+        p.inside = false;
+        p.parts.torso.setAttribute('opacity', '0');
+        p.g.setAttribute('transform', `translate(${p.cur.x.toFixed(1)} ${p.cur.y.toFixed(1)}) scale(${p.size.toFixed(3)})`);
+        p.g.querySelector('.name').style.display = 'none'; p.g.querySelector('.name-in').style.display = 'none';
+        p.g.dataset.mode = 'ride';
+        continue;
+      }
+      p.ride = null;
       if (t.mode === 'home') home.add(L.home.get(id).i);
       // At home they live in the house, small: a little version of themselves behind the wall. To go out they come to the front door and
       // come out of it, growing a body as they do; to go home they walk to the door and shrink back in. (Where they are, `where`, is the
@@ -819,14 +864,6 @@
       p.parts.armL.setAttribute('transform', `translate(-9 17) rotate(${-swing * 0.8})`); p.parts.armR.setAttribute('transform', `translate(9 17) rotate(${swing * 0.8})`);
     }
     for (const h of L.houses) for (const w of h.windows) w.classList.toggle('occupied', home.has(h.i));
-    for (const b of buses) {
-      const p = busAt(b.bus, u), k = 1 - Math.exp(-dt * 9);
-      // The way it points turns gradually (round a corner, round the end of the street, backing into its place), and the view shown is the blend.
-      b.h.x += (p.hx - b.h.x) * k; b.h.y += (p.hy - b.h.y) * k;
-      const w = { sideR: Math.max(0, b.h.x), sideL: Math.max(0, -b.h.x), front: Math.max(0, b.h.y), back: Math.max(0, -b.h.y) }, sum = w.sideR + w.sideL + w.front + w.back || 1;
-      for (const [name, el] of Object.entries(b.views)) el.setAttribute('opacity', (w[name] / sum).toFixed(2));
-      b.g.setAttribute('transform', `translate(${p.x.toFixed(1)} ${p.y.toFixed(1)}) scale(0.86)`);
-    }
   }
 
   // ---------------------------------------------------------------------------------------------- the town

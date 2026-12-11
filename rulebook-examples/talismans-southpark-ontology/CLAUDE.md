@@ -439,6 +439,11 @@ previous app. And, the same day: "the new app should be at a different route. Li
   `defined:isA:EmptyBuilding`, words `class-name-EmptyBuilding`), shown beside School on a card like Big school, never stated, and the same on all
   three engines (`testing/app/empty-building.test.mjs`). It is the town's alone: her ontology has no closed-world "nobody attends", and the town's
   `ERBFields` has no row for it (OWL cannot conclude absence), so the town's OWL does not carry it. On the street (`plan.schools[].empty`) it is a shuttered school that takes a drop like any other; a place nothing says is a school (no class stated or concluded) is drawn as a person, so it must be stated a School first.
+- **Riders are in the bus (2026-12-10)**: a child on the bus is drawn at a window of it (side on: along its six windows; nose or tail on: at the windscreen or rear
+  window), clipped to them (`bus-clip-<school>`, its rects moved with the bus each frame) and carried exactly with it, never easing after it (they ease in over
+  a quarter second as they step on, `p.ride`). The bus tilts into a turn (the side-on view rotates by the heading's slope, `b.tf.rot`), corners are swung wide
+  (`rounded(..., 30)`) and the end of each road is a turning circle (`L.pads`, drawn, with `uTurn`'s wide half ellipse). `testing/app/street.test.mjs` samples them
+  while it moves at 10x.
 - **Night and plants (2026-12-10)**: the ground, sidewalks, road, mountains and plants go dark with the sky (`daylight`, `lightTheGround`, once the hour moves
   by a hundredth). Small trees and shrubs (`drawPlants`) fill the yard behind the second row and beside the buildings, deterministic for a street's width,
   never in the alley beside a building (`zx`), in front of a building or in its playground.
