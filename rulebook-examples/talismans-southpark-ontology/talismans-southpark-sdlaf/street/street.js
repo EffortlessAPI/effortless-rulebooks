@@ -642,6 +642,9 @@
     cardPop.hidden = false;
     if (cardReady) cardFrame.contentWindow.postMessage({ type: 'erb-card', id }, location.origin);
   }
+  // The card on show looks again whenever anything of the town changed (the street asks the town every few seconds, and the stop's page
+  // says at once when the graph beside it changed something), so what it shows never lags what the rest of the page shows.
+  const lookAgainAtCard = () => { if (cardFrame && cardReady && cardPop && !cardPop.hidden) cardFrame.contentWindow.postMessage({ type: 'erb-look', force: true }, location.origin); };
   function hideCard() { if (cardPop) cardPop.hidden = true; cardFor = null; }
   function highlight(id, on) {
     people.get(id)?.g.classList.toggle('lit', on);
@@ -776,8 +779,11 @@
   // ---------------------------------------------------------------------------------------------- the town
   let seen = '';
   // The street for a view of the town.
+  let signature = '';
   function apply(view) {
     lastView = view;
+    const sig = JSON.stringify(view.tables);
+    if (sig !== signature) { signature = sig; lookAgainAtCard(); }
     const next = window.StreetPlan.plan(view), key = JSON.stringify(next);
     if (key === seen) return;
     seen = key; plan = next;
@@ -820,7 +826,7 @@
   $('ff').addEventListener('click', () => { level = (level + 1) % SPEEDS.length; setSpeed(); });
   setSpeed();
   $('clock').addEventListener('input', (e) => { u = Number(e.target.value); });
-  window.addEventListener('message', (e) => { if (e.origin === location.origin && e.data?.type === 'erb-look') guard(); });
+  window.addEventListener('message', (e) => { if (e.origin === location.origin && e.data?.type === 'erb-look') { guard(); lookAgainAtCard(); } });
   setInterval(guard, 2500);
   // For the tests: the day set by hand, and where somebody is right now (not where they are being drawn on the way).
   window.street = {

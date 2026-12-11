@@ -376,6 +376,9 @@ test('the header of the street sets what a big school is; an avatar has the town
     assert.equal(await street.run(inGraph(`!!d.getElementById('person-pop')?.open`)), false, 'and not on the graph');
     // It is beside the avatar (not over somebody else's) and goes with Escape.
     assert.ok(await street.run(inStreet(`(() => { const a = d.querySelector('.person[data-person="Kyle"] .ring').getBoundingClientRect(), c = d.getElementById('card-pop').getBoundingClientRect(); return c.left >= a.right - 2 || c.right <= a.left + 2; })()`)), 'beside, not over');
+    // It keeps up with the town: a fact stated elsewhere (here by the API) shows on the card that is open, without leaving the stop.
+    await app.api('POST', '/api/facts', { subject: 'Marvin', property: 'isFriendOf', object: 'Kyle' });
+    await street.until(inStreet(`(() => { const c = d.getElementById('card-pop').querySelector('iframe').contentDocument; return /friend of\\s*Marvin|Marvin/.test([...c.querySelectorAll('#person-pop .facts li')].map((li) => li.textContent).join(' ')); })()`), 'Kyle\'s open card shows Marvin as his friend');
     await street.run(inStreet(`d.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }))`));
     await street.until(inStreet(`d.getElementById('card-pop').hidden`), 'gone with Escape');
   } finally { await street.close(); app.stop(); }
