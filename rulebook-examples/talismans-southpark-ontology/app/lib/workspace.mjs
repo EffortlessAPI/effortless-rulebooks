@@ -5,6 +5,7 @@
 // (lib/versions.mjs). Only Make v1 writes the file (writeFile).
 import crypto from 'node:crypto';
 import { readHub, storedRows, writeHub, hashOnDisk, contentOf } from './hub.mjs';
+import { isDerivedEntry } from './candidates.mjs';
 
 // The row of __meta__ that names the rulebook file's version, and what a version is.
 const VERSION_KEY = 'rulebook-version';
@@ -252,24 +253,29 @@ export class Workspace {
     for (const name of touched) { this.reindex(name); this.touch(name); }
   }
 
-  // What differs from the version the rows are at: rows added, removed, and fields changed.
+  // What differs from the version the rows are at: rows added, removed, and fields changed. total counts every row (it
+  // is what makes the rows unsaved); mine counts only the rows the reader changed, and a table's derived (when it has any) lists
+  // the keys of the others: the candidates the rules read, which the app adds and takes away to match (isDerivedEntry, the
+  // one rule Undo and Redo describe a change by). A message that says how many rows a change made says mine: a
+  // LinkML import of two records said "Imported 470 changed rows" (2026-12-11).
   changes() {
-    const out = { total: 0, tables: {} };
+    const out = { total: 0, mine: 0, tables: {} };
     for (const [name, t] of Object.entries(this.tables)) {
       const before = new Map(this.saved[name].map((row) => [String(row[t.key]), row]));
-      const added = [], changed = [];
+      const added = [], changed = [], derived = [];
       for (const row of this.data[name]) {
         const key = String(row[t.key]);
         const old = before.get(key);
-        if (!old) { added.push(key); continue; }
+        if (!old) { added.push(key); if (isDerivedEntry({ table: name, before: null, after: row })) derived.push(key); continue; }
         before.delete(key);
         const fields = {};
         for (const f of t.stored) if ((old[f] ?? null) !== (row[f] ?? null)) fields[f] = [old[f] ?? null, row[f] ?? null];
-        if (Object.keys(fields).length) changed.push({ key, fields });
+        if (Object.keys(fields).length) { changed.push({ key, fields }); if (isDerivedEntry({ table: name, before: old, after: row })) derived.push(key); }
       }
       const removed = [...before.keys()];
+      for (const [key, old] of before) if (isDerivedEntry({ table: name, before: old, after: null })) derived.push(key);
       const count = added.length + changed.length + removed.length;
-      if (count) { out.tables[name] = { added, changed, removed }; out.total += count; }
+      if (count) { out.tables[name] = { added, changed, removed, ...(derived.length ? { derived } : {}) }; out.total += count; out.mine += count - derived.length; }
     }
     return out;
   }

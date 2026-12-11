@@ -481,6 +481,7 @@ SELECT
   t.whole_field,                                                                -- For pairs of rows that meet: the field of this table that links to the source row running from the first one's start to the second one's end. Where the source table has no such row there is no candidate.
   t.rule,                                                                       -- For a conclusion or a contradiction: her rule that answers for it (the Property of that rule's switch).
   t.count_field,                                                                -- For a conclusion or a contradiction: the field of Reasoning that counts it.
+  t.badge,                                                                      -- For a class (kind class or defined): the badge an individual wears on the town's graph beside a stop while the class holds of them, as the street draws it: student (a graduation cap), bus (goes to a big school: the bus takes them), big (a big school's BIG sign). Blank: no badge.
   t.is_addition,                                                                -- For a switch: TRUE for a rule this rebuild added. Her page has the five where it is FALSE.
   t.sort_order                                                                  -- Order of the patterns.
 FROM fact_patterns t;

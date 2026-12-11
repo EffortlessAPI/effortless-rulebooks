@@ -36,6 +36,15 @@ effortlessapi.com, which squashes and then starts the branch again from main. Be
 would change: its rulebook is the engine's copy (a different layout, computed values baked in), and a project's
 rulebook here stays the one in main unless the change is meant.
 
+**GitHub refuses a merge commit on main (2026-12-11).** The ruleset "main is a straight line" (Require linear
+history, no one bypasses it, admins included) was turned on after a merge from VS Code took the Loops branch into main
+again on 2026-12-10. The same day the release bundles' tokens, which the platform had written into
+`deploy/stages/*.cpln.yaml` since 2026-11-29, were removed from history with `git filter-repo --refs`, limited to the
+293 commits that held one or descend from one: those commits have new IDs (`05cc68f8` and everything after it on main,
+the Loops branch, three `backup/*` branches, the `video/*` tags). The platform writes the yaml without the token since
+effortlessapi-www `1710cdde`. A clone made before then has the old history: reset its main to `origin/main`. A rewrite
+like that switches the ruleset off for its one push and back on (main still holds 24 merge commits from before).
+
 # THE REPO IS THE PLATFORM, AND THE PLATFORM IS A PROJECT
 
 There is no privileged child folder among the demos: every governed subdirectory of `rulebook-examples/` and `toy-rulebooks/` is an ordinary Effortless project, all with **the same shape**, so any effortless-rulebook-project viewer/editor can open any of them. The repo root is also an Effortless project (`effortless.json` + `effortless-rulebook/effortless-rulebook.json`) — and unlike those demos, the root additionally IS the platform: the CLI orchestrator (`./start.sh`, `orchestration/orchestrate.sh`), the local transpiler bus (`effortless serve -port 4242` over `effortless-tools/`), the execution-substrate conformance harness, the generated rulebook editor, and the React explorer (`./start.sh --portal`) all live here.

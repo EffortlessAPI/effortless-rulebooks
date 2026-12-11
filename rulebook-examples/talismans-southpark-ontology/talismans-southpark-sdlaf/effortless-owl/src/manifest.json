@@ -426,6 +426,7 @@
         "WholeField": "https://example.org/south-park-ontology-in-sdlaf#wholeField",
         "Rule": "https://example.org/south-park-ontology-in-sdlaf#rule",
         "CountField": "https://example.org/south-park-ontology-in-sdlaf#countField",
+        "Badge": "https://example.org/south-park-ontology-in-sdlaf#badge",
         "IsAddition": "https://example.org/south-park-ontology-in-sdlaf#isAddition",
         "SortOrder": "https://example.org/south-park-ontology-in-sdlaf#sortOrder"
       }

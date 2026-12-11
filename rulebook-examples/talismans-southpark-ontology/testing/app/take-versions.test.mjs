@@ -109,12 +109,42 @@ test('the versions page has Take data and Take rules beside Switch, on every ver
     await app.api('POST', '/api/admin/save', { name: 'one more fact' });
     await page.run('location.reload()');
     await page.until(`document.querySelectorAll('#list tr').length === 2`, 'two versions');
-    assert.deepEqual(await page.run(`[...document.querySelectorAll('#list tr')].map((tr) => [tr.querySelector('td').textContent, [...tr.querySelectorAll('button')].map((b) => b.textContent).join('|')])`),
-      [['v2', 'Make v1'], ['v1', 'Switch to it|Take data|Take rules']]);
+    // The words are the rulebook's (PageTexts: Just Data, Just Rules since 2026-12-11), each after an icon (a database, a rulebook).
+    const words = Object.fromEntries((await app.api('GET', '/api/rows')).PageTexts.map((x) => [x.PageTextId, x.Text]));
+    assert.deepEqual(await page.run(`[...document.querySelectorAll('#list tr')].map((tr) => [tr.querySelector('td').textContent, [...tr.querySelectorAll('button:not(.held)')].map((b) => b.textContent).join('|')])`),
+      [['v2', 'Make v1'], ['v1', [words['versions-switch'], words['versions-take-data'], words['versions-take-rules']].join('|')]]);
+    assert.ok(await page.run(`[...document.querySelectorAll('[data-take]')].every((b) => b.querySelector('svg.take-icon'))`), 'each carries its icon');
     assert.ok(await page.run(`[...document.querySelectorAll('[data-take]')].every((b) => b.title.length > 40)`), 'each says what it does on hover');
     await page.run(`document.querySelector('[data-take="data"]').click()`);
     await page.until(`document.querySelector('#list tr.pending')`, 'the combination, as the next version, to be named');
     assert.match(await page.run(`document.getElementById('message')?.textContent || document.body.textContent`), /facts are now those of version 1/);
     assert.ok(await page.run(`[...document.querySelectorAll('[data-take]')].every((b) => b.disabled)`), 'the rest waits for it to be saved or discarded');
+  } finally { await page.close(); app.stop(); }
+});
+
+// Every row is as tall and as wide whichever version is current, so switching moves no row (owner, 2026-12-11: "the version
+// height should be constant so that when 'current' at the top becomes a Switch To button, the version 1 doesn't immediately
+// scroll up"). The current row holds the same buttons, unseen, and "current" sits where its Switch would be.
+test('switching versions moves no row of the versions page: every row holds the same buttons in the same places', async () => {
+  const app = await startApp({ engine: 'typescript', port: PORT, env: env() });
+  const page = await openPage(`http://127.0.0.1:${PORT}/versions.html`);
+  const geometry = `[...document.querySelectorAll('#list tr')].map((tr) => { const r = tr.getBoundingClientRect(); return [tr.querySelector('td').textContent, Math.round(r.top), Math.round(r.height)]; })`;
+  try {
+    await page.size(1300, 900);
+    await app.api('POST', '/api/facts', { subject: 'Kyle', property: 'isFriendOf', object: 'Shelly' });
+    await app.api('POST', '/api/admin/save', { name: 'Shelly is a friend of Kyle' });
+    await app.api('POST', '/api/facts', { subject: 'Shelly', property: 'isFriendOf', object: 'Marvin' });
+    await app.api('POST', '/api/admin/save', { name: 'Shelly is a friend of Marvin as well' });
+    await page.run('location.reload()');
+    await page.until(`document.querySelectorAll('#list tr').length === 3 && document.querySelector('#list tr.here td').textContent === 'v3'`, 'three versions, at v3');
+    const before = await page.run(geometry);
+    assert.equal(new Set(before.map((r) => r[2])).size, 1, `every row is as tall: ${JSON.stringify(before)}`);
+    assert.ok(await page.run(`(() => { const m = document.querySelector('tr.here .here-mark').getBoundingClientRect(), b = document.querySelector('tr.here .here-slot .held').getBoundingClientRect(); return Math.abs(m.x - b.x) < 1 && Math.abs(m.width - b.width) < 1; })()`), '"current" sits where Switch is on the other rows');
+    assert.ok(await page.run(`[...document.querySelectorAll('tr.here .held')].every((b) => getComputedStyle(b).visibility === 'hidden' && b.disabled)`), 'the held buttons are unseen and do nothing');
+    await page.run(`document.querySelector('[data-switch="1"]').click()`);
+    await page.until(`document.querySelector('#list tr.here td')?.textContent === 'v1'`, 'at version 1');
+    await new Promise((r) => setTimeout(r, 400));
+    assert.deepEqual(await page.run(geometry), before, 'no row moved and none changed size');
+    assert.match(await page.run(`document.getElementById('current').textContent`), /version 1\b/, 'the line above the list says where the rows are');
   } finally { await page.close(); app.stop(); }
 });

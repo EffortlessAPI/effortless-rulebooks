@@ -293,19 +293,26 @@ window.RulebookAdmin = (function () {
     }
   }
 
-  // The unsaved changes as list items: what differs from the rulebook file, a few per table.
-  function changeLines(changes) {
+  // The unsaved changes as list items: what differs from the rulebook file, a few per table. The rows the reader changed
+  // are listed; the candidates the rules read, which the app added or took away to match (a table's derived keys), are one
+  // line at the end: listed, a sibling property read "Statements + Marvin|isSiblingOf|SouthParkElementary" (2026-12-11).
+  function changeLines(changes, T) {
     const lines = [];
+    let derived = 0;
     for (const [name, c] of Object.entries(changes.tables)) {
-      for (const k of c.added.slice(0, 15)) lines.push(`<li><b>${esc(name)}</b> + ${esc(k)}</li>`);
-      if (c.added.length > 15) lines.push(`<li><b>${esc(name)}</b> + ${c.added.length - 15} more rows</li>`);
-      for (const k of c.removed.slice(0, 15)) lines.push(`<li><b>${esc(name)}</b> − ${esc(k)}</li>`);
-      if (c.removed.length > 15) lines.push(`<li><b>${esc(name)}</b> − ${c.removed.length - 15} more rows</li>`);
-      for (const ch of c.changed.slice(0, 30)) {
+      const skip = new Set(c.derived ?? []);
+      derived += skip.size;
+      const added = c.added.filter((k) => !skip.has(k)), removed = c.removed.filter((k) => !skip.has(k)), changed = c.changed.filter((ch) => !skip.has(ch.key));
+      for (const k of added.slice(0, 15)) lines.push(`<li><b>${esc(name)}</b> + ${esc(k)}</li>`);
+      if (added.length > 15) lines.push(`<li><b>${esc(name)}</b> + ${added.length - 15} more rows</li>`);
+      for (const k of removed.slice(0, 15)) lines.push(`<li><b>${esc(name)}</b> − ${esc(k)}</li>`);
+      if (removed.length > 15) lines.push(`<li><b>${esc(name)}</b> − ${removed.length - 15} more rows</li>`);
+      for (const ch of changed.slice(0, 30)) {
         lines.push(`<li><b>${esc(name)}</b> ${esc(ch.key)}: ${Object.entries(ch.fields).map(([f, [a, b]]) => `${esc(f)} ${esc(JSON.stringify(a))} → ${esc(JSON.stringify(b))}`).join(', ')}</li>`);
       }
-      if (c.changed.length > 30) lines.push(`<li><b>${esc(name)}</b> ${c.changed.length - 30} more changed rows</li>`);
+      if (changed.length > 30) lines.push(`<li><b>${esc(name)}</b> ${changed.length - 30} more changed rows</li>`);
     }
+    if (derived && T) lines.push(`<li class="derived">${esc(T('bar-save-list-derived', { count: derived }))}</li>`);
     return lines;
   }
 
@@ -579,7 +586,7 @@ window.RulebookAdmin = (function () {
       $('unsaved').classList.toggle('conflicted', !!s.conflict);
       $('discard').disabled = saving || (!total && !s.hubChangedOnDisk);
       $('nothing-unsaved').hidden = total > 0;
-      $('change-list').innerHTML = changeLines(s.changes).join('');
+      $('change-list').innerHTML = changeLines(s.changes, T).join('');
       $('model-rows').textContent = s.model.changes ? T('bar-model-rows', { count: s.model.changes }) : '';
       // Naming the version: a version that says what an earlier one says needs no name (the same rule as the versions page).
       $('save-name-field').hidden = !!twin;
@@ -901,7 +908,7 @@ window.RulebookAdmin = (function () {
       if (step > 1 && localStorage.getItem(PEEK)) peekOpen(true);
       // News made while this page was loading (the load itself took a file in) is said now.
       told = f.news?.id ?? 0;
-      if (f.news && f.news.at >= performance.timeOrigin) say(f.news.message, f.news.bad);
+      if (f.news && f.news.at >= performance.timeOrigin && !FRAME) say(f.news.message, f.news.bad);
       $('linkml-menu').title = T('linkml-heading', { form: T(FORM_NAME[form]) });
       for (const kind of Object.keys(JOBS)) await jobsHere.watch(kind, false);
       return { texts, engine: engineId, defaultId };
@@ -922,7 +929,7 @@ window.RulebookAdmin = (function () {
         if (typing() || quiet()) return;
         await reload();
         show(now);
-        if (now.news && now.news.id !== told) say(now.news.message, now.news.bad);
+        if (now.news && now.news.id !== told && !FRAME) say(now.news.message, now.news.bad);   // a page inside a stop leaves it to the stop's page: it was said twice
         told = now.news?.id ?? 0;
       } catch (e) { console.error(e); }
     }

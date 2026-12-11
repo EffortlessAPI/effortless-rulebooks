@@ -16,7 +16,7 @@ const SPE = 'SouthParkElementary';
 
 // A town as the model answers it, with only the columns the street reads.
 function town({ people, schools = [], parents = [], spouses = [], attends = [], big = [], bare = [] }) {
-  const ind = [...people, ...schools].map((id, i) => ({ IndividualId: id, Label: id, SortOrder: i, IsSchool: schools.includes(id) ? true : null, IsBigSchool: big.includes(id) ? true : null, StatedFactCount: schools.includes(id) || bare.includes(id) ? 0 : 1, BigSchoolAtLeast: 3, AttendsBigSchool: attends.some(([who, school]) => who === id && big.includes(school)) ? true : null }));
+  const ind = [...people, ...schools].map((id, i) => ({ IndividualId: id, Label: id, SortOrder: i, IsSchool: schools.includes(id) ? true : null, IsBigSchool: big.includes(id) ? true : null, StatedFactCount: schools.includes(id) || bare.includes(id) ? 0 : 1, BigSchoolAtLeast: 3, IsStudent: attends.some(([a]) => a === id) ? true : null, AttendsBigSchool: attends.some(([who, school]) => who === id && big.includes(school)) ? true : null }));
   return { tables: { Individuals: { rows: ind },
     Parenthoods: { rows: parents.map(([parent, child]) => ({ Parent: parent, Child: child, ParentOfHolds: true })) },
     Marriages: { rows: spouses.map(([a, b]) => ({ PartnerA: a, PartnerB: b })) },
@@ -59,6 +59,8 @@ test('the rules of the street: spouses live together, every child lives with the
   // A child at a big school carries the badge (the model's own AttendsBigSchool); a child at a small one, or at none, does not.
   const b = plan(town({ people: ['A', 'B', 'C'], schools: ['Big', 'Small'], attends: [['A', 'Big'], ['B', 'Small']], big: ['Big'] }));
   assert.deepEqual(b.people.map((x) => [x.id, x.bigSchool]), [['A', true], ['B', false], ['C', false]]);
+  // A student (the model's own IsStudent) is marked too, whatever school they are at; somebody who attends nowhere is not.
+  assert.deepEqual(b.people.map((x) => [x.id, x.student]), [['A', true], ['B', true], ['C', false]]);
   // A child who attends a place nothing says is a school yet is nobody's schoolchild, and the place is no house; the child still lives with the parent.
   const s = town({ people: ['A', 'B', 'Place'], parents: [['A', 'B']], attends: [['B', 'Place']] });
   assert.deepEqual(homes(plan(s)), ['A+B']);
@@ -200,6 +202,8 @@ test('children at school are dragged from one school to another: the town change
     assert.deepEqual(await page.run(`street.plan().people.filter((p) => p.bigSchool).map((p) => p.id).sort()`), ['Kyle', 'Shelly', 'Stan'], 'the three at the big school are marked');
     await page.until(`document.querySelectorAll('.person .badge').length === 3`, 'each wears the bus');
     assert.equal(await page.run(`document.querySelector('.person[data-person="Marvin"] .badge')`), null, 'and nobody else does');
+    await page.until(`document.querySelectorAll('.person .student-badge').length === 3`, 'each student wears the graduation cap');
+    assert.equal(await page.run(`document.querySelector('.person[data-person="Marvin"] .student-badge')`), null, 'and nobody who is no student does');
     await page.run(`for (const p of document.querySelectorAll('.person')) p.dataset.mode`);
     await page.until(`document.querySelector('.person[data-person="Kyle"]')?.dataset.mode === 'school'`, 'Kyle at school');
     await new Promise((r) => setTimeout(r, 800));
@@ -272,6 +276,14 @@ test('a school nobody attends is the empty building, shuttered on the street, an
     await app.api('POST', '/api/rules/domain/switch', { on: true });
     await app.api('POST', '/api/sdlaf/edit', { edits: [{ op: 'insert', table: 'Individuals', values: { IndividualId: NORTH, Label: 'North Park Elementary', Reasoning: 'south-park', SortOrder: 9, IsAssertedSchool: true } }] });
     await page.until(`document.querySelector('.school.empty[data-school="${NORTH}"]')`, 'the empty building is drawn shuttered');
+    // Like the BIG sign of a big school, an empty building carries an EMPTY neon sign on its front (owner, 2026-12-11), lit, in the
+    // middle of the building; the first drawing shows it as it is, with no flicker.
+    const sign = `.school[data-school="${NORTH}"] .empty-neon`;
+    assert.equal(await page.run(`document.querySelector('${sign}')?.dataset.emptyNeon`), 'on', 'the EMPTY sign is lit');
+    assert.equal(await page.run(`document.querySelector('${sign} text').textContent`), 'EMPTY');
+    assert.ok(await page.run(`(() => { const s = document.querySelector('.school[data-school="${NORTH}"] > rect').getBoundingClientRect(), n = document.querySelector('${sign}').getBoundingClientRect(); return Math.abs((n.x + n.width / 2) - (s.x + s.width / 2)) < 3 && n.y > s.y && n.bottom < s.bottom; })()`), 'in the middle of the building');
+    assert.equal(await page.run(`document.querySelectorAll('.neon').length`), 0, 'and it is no BIG sign');
+    assert.equal(await page.run(`document.querySelectorAll('.school:not(.empty) .empty-neon').length`), 0, 'a school somebody attends has none');
     await page.run(`street.setTime(0.05)`);
     await new Promise((r) => setTimeout(r, 900));
     const [mx, my] = await centre('.person[data-person="Marvin"] .ring');
@@ -279,6 +291,13 @@ test('a school nobody attends is the empty building, shuttered on the street, an
     await page.drag(mx, my, nx, ny);
     await page.until(`street.plan().attends.Marvin === '${NORTH}'`, 'Marvin attends it');
     await page.until(`!document.querySelector('.school.empty[data-school="${NORTH}"]')`, 'and it is no longer empty');
+    // The sign flickers out as somebody attends it, as the BIG sign does when a school stops being big, and is gone afterwards.
+    await page.until(`document.querySelector('${sign}.flicker-off[data-empty-neon="off"]')`, 'the EMPTY sign flickers out');
+    assert.equal(await page.run(`getComputedStyle(document.querySelector('${sign}')).animationDuration`), '1.5s', 'a flicker of 1500 ms, not a blink');
+    await page.until(`!document.querySelector('${sign}')`, 'and then it is gone', 6000);
+    // And it flickers on again when the school is empty again.
+    await app.api('POST', '/api/sdlaf/edit', { edits: [{ op: 'remove', table: 'Enrollments', key: `Marvin|attends|${NORTH}` }] });
+    await page.until(`document.querySelector('${sign}.flicker-on[data-empty-neon="on"]')`, 'the EMPTY sign flickers on when nobody attends it again');
   } finally { await page.close(); app.stop(); }
 });
 

@@ -40,8 +40,8 @@ The two run at once, on one repo. The rules for that are under "Working together
 ## Part A: the legacy app (the five-part series app)
 
 The app as filmed in "One Town, One Ontology" parts 1 to 5, take 5. Its code is tagged and the tags never move:
-`video/one-town-one-ontology/app-parts-1-4` (3134bc0a), `video/one-town-one-ontology/app-part-5` (aefda9b4) and
-`video/one-town-four-ways/app` (3f6450b0, the 32-minute film) in this repo; `video/one-town-one-ontology/take-5` in
+`video/one-town-one-ontology/app-parts-1-4` (002ebdb9), `video/one-town-one-ontology/app-part-5` (ffced50b) and
+`video/one-town-four-ways/app` (3336ee34, the 32-minute film) in this repo; `video/one-town-one-ontology/take-5` in
 effortless-videos (the scripts and film directions; `series/26-one-town-five-days/PUBLISHING.md` says how to re-film a
 part). The videos are frozen; the owner uploads them.
 
@@ -159,7 +159,7 @@ stated, what follows, what is defined) showing it. Its eleven changes: 1 South P
 Sheila is parent of Kyle (Kyle's house has two); 5 Ontology editor, Property chain ticked; 6 Concept editor, Shelly is
 friend of Kyle; 7 Postgres, a big school has at least 4 (no longer big); 8 Rulebook editor, Kyle's age 9; 9 Excel,
 a line in the workbook, Marvin attends (four students: big again); 10 Docs, read in other languages; 11 the
-discussion, Stan and Shelly are siblings. Walked in that order on a private copy of the app (`d4904a6f`): changes 1 to
+discussion, Stan and Shelly are siblings. Walked in that order on a private copy of the app (`e1342e3c`): changes 1 to
 7 and 9 hold. **So a row typed into the town's workbook IS taken in now**: `lap.test.mjs` still lists that under what a
 stop cannot do, and that entry is to become a real step. Not walked: 8 (the generated editor's Save taken in, the
 other entry of that list) and 11 (the conversation needs the owner's key). A change to any of these routes moves the
@@ -179,7 +179,7 @@ app has to know about it:
   "These say the same as v2"; v3 "Kyle's parents move to town" (five records of LinkML data; Kyle, Sheila and Gerald
   share a house on the street); v4 "Grandparents" (Property chain ticked in Rules; Disjoint on and "Randy is parent
   of Sharon" added as a row: a contradiction HermiT finds too; one undo).
-- **All of it was walked on a private copy of the app** (`startApp`, commit `bf668cb9`, 2026-12-10) and held: the
+- **All of it was walked on a private copy of the app** (`startApp`, commit `8558a0a1`, 2026-12-10) and held: the
   same two facts stated through the street, the Turtle, the LinkML data, the concept table `attends` or Add a row in
   Statements are one version (the pending version's `twin`); ticking `IsStated` on the raw Statements rows is not (it
   does not number the fact). A change that breaks any step of that storyline breaks a script: the storyline is a
@@ -191,12 +191,12 @@ app has to know about it:
   2. The graph beside a stop said `The SDLAF rulebook has no page text "stated-title"` on the running app (the
      committed town rulebook has the text; the running app's rows did not).
   3. On a page that is no stop (`/file.html`, `/versions.html`) the line of stops in the band drew as large white
-     pills with a very large Discuss button. Parts 1, 3 and 5 film those pages. **Fixed 2026-12-10** (`2c474b8f`: the
+     pills with a very large Discuss button. Parts 1, 3 and 5 film those pages. **Fixed 2026-12-10** (`ef337215`: the
      header that draws the line brings its stylesheet; `stops-page.test.mjs`).
-  4. Found filming part 2, **fixed 2026-12-10** (`4750048c`, `street.test.mjs`): a child still inside the house when
+  4. Found filming part 2, **fixed 2026-12-10** (`810a00cf`, `street.test.mjs`): a child still inside the house when
      the day is moved into school time (the clock's slider) was drawn at no size in the picture's top corner until
      the page was loaded again.
-- **Parts 1 and 2 are filmed** (take 1, from `4750048c`) in the owner's layout of a stop: the street on the left, the
+- **Parts 1 and 2 are filmed** (take 1, from `810a00cf`) in the owner's layout of a stop: the street on the left, the
   town's graph in the middle, what is stated and what follows on the right, all in view at once. The film sets the
   stop's split to 45.3% for it: under 981 px of width the town's graph stands tall, and wider it lays the town out in
   one flat row and draws it small. A change to that threshold or to the street's shape moves the film's layout.
@@ -508,8 +508,8 @@ project build, restart; the published site then needs a stage publish (productio
   ten-stop design above is agreed; nothing else of it is built.
 
 - 2026-12-08: the plan and the page are one statement (the top of this file, "The design, as agreed"). The videos of the
-  previous app are frozen and their code is tagged: `video/one-town-one-ontology/app-parts-1-4` (3134bc0a),
-  `video/one-town-one-ontology/app-part-5` (aefda9b4), `video/one-town-four-ways/app` (3f6450b0) here, and
+  previous app are frozen and their code is tagged: `video/one-town-one-ontology/app-parts-1-4` (002ebdb9),
+  `video/one-town-one-ontology/app-part-5` (ffced50b), `video/one-town-four-ways/app` (3336ee34) here, and
   `video/one-town-one-ontology/take-5` in effortless-videos. Never move those tags; the rewrite can change anything.
 
 - 2026-12-08, Part B, order of work 5 (first slice, live): **the app opens on the line of stops.** `Stops` is a table
@@ -576,7 +576,7 @@ project build, restart; the published site then needs a stage publish (productio
 ### Things to know before starting
 
 - Three commits of another session sat unpushed on this repo's main on 2026-12-07 (Ask HermiT without Docker,
-  `9ff74200`, `f3104e40`, `664eed3e`). Look at `git status -sb` first and say what is there.
+  `e0228e3d`, `8b430c72`, `7328e5f2`). Look at `git status -sb` first and say what is there.
 - `intake/image-9.png` and `image-10.png` are the owner's, untracked: leave them.
 - Other sessions and Effortless Loops write to this project. His test Saves are never committed.
 - Builds are sequential (one `effortless build` at a time, through `:4242`).

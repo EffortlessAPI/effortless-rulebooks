@@ -1,1 +1,0 @@
-No input provided. Supply an effortless-rulebook.json file.

@@ -428,17 +428,23 @@ previous app. And, the same day: "the new app should be at a different route. Li
   looks again at once, so which schools are big is the model's own answer; the stop's graph is told (`erb-changed`). Nothing else on the street
   writes. A child whose school is big wears a bus badge, read from the model's `AttendsBigSchool` (`plan.people[].bigSchool`). The speed is 4x with
   FF for 10x, kept in `localStorage` (`southpark.street.fast`); there is no speed to choose. `testing/app/street.test.mjs` drags with the mouse
-  (`drag` in `testing/app/browser.mjs`). Open: the same badge on the graph's nodes and the cards of the town page (`FactPatterns` would name it).
+  (`drag` in `testing/app/browser.mjs`). The graph beside a stop wears the same badges (see "The street's badges on the graph"); the cards
+  of the town page do not yet.
 - **Who lives where on the street (2026-12-10)**: `plan.js` joins spouses (unless `apart`), then each child to a parent, except a child who is a parent
   too (so a grandparent lives alone); a child whose parents live in two houses is `shared` between them and the street picks the house at
   random at every layout and every new day. `apart` (a spouse dragged out of the house, onto the sky or any other house; back on their spouse's
   house to undo) is the street's own state in `localStorage` (`southpark.street.apart`): the town has no fact for where people live, so none
-  is written. One parent of the house a walking child is at, who is not at school, walks with them (`L.escort`: there, home, to school at the
-  bell, home together; the walk takes at most 0.12 of the day so there is time to go and come back).
+  is written. Parents do not walk children to school (removed in c28dd105): a child who walks, walks alone.
+- **A student wears a graduation cap on a badge (2026-12-11; owner: "student credentials")**: anybody the model's `IsStudent` says is one (stated, or concluded by Domain and range) has a blue badge with a white mortarboard at the lower left of their picture, as the big school's bus badge is at the lower right (`.student-badge` beside `.badge` in `syncPeople`, `plan.people[].student`); both can be worn. `testing/app/street.test.mjs` holds both.
+- **The street's badges on the graph (2026-12-11; owner: "consistent markers so that we are always showing a consistent state")**: beside a
+  stop (`?frame=graph`) each individual wears the street's markers while their class holds: a cap for a student, a bus for one at a big
+  school, a BIG sign on a big school, an EMPTY sign on an empty building (`badgeSvg` in `sdlaf.js`, looks in `v2/framed.css`). Which class
+  wears which badge is the column `FactPatterns.Badge` of the town rulebook (`student`, `bus`, `big`, `empty`), never a class named in the page; a badge put on pops in. Tab 4 of the
+  previous app draws none. `node --test testing/app/graph-badges.test.mjs` holds it on two engines.
 - **Empty building (2026-12-10)**: a defined class of the town model (`Individuals.IsEmptyBuilding`: a school nobody attends; `FactPatterns` row
   `defined:isA:EmptyBuilding`, words `class-name-EmptyBuilding`), shown beside School on a card like Big school, never stated, and the same on all
   three engines (`testing/app/empty-building.test.mjs`). It is the town's alone: her ontology has no closed-world "nobody attends", and the town's
-  `ERBFields` has no row for it (OWL cannot conclude absence), so the town's OWL does not carry it. On the street (`plan.schools[].empty`) it is a shuttered school that takes a drop like any other; a place nothing says is a school (no class stated or concluded) is drawn as a person, so it must be stated a School first.
+  `ERBFields` has no row for it (OWL cannot conclude absence), so the town's OWL does not carry it. On the street (`plan.schools[].empty`) it is a shuttered school that takes a drop like any other, with an EMPTY neon sign across its front (2026-12-11, owner: "Just like we get the BIG sign, we need an EMPTY sign and badge": `emptyNeon` in `street.js`, cold blue, flickering on and off as the BIG sign does, after the BIG sign has gone out when a big school's last student leaves); a place nothing says is a school (no class stated or concluded) is drawn as a person, so it must be stated a School first.
 - **Riders are in the bus (2026-12-10)**: a child on the bus is drawn at a window of it (side on: along its six windows; end on: at the windscreen or rear
   window), clipped to them (`bus-clip-<school>`, its polygons moved with the bus each frame) and carried exactly with it, never easing after it (they ease in over
   a quarter second as they step on, `p.ride`). The bus turns through every angle (it is drawn for the heading it has), corners are swung wide
@@ -670,14 +676,17 @@ store and no rule engine. Its README maps each fact and rule to its field.
   the town (not rows, not hashed, not mirrored by an engine, not in Excel or the concept form).
   `.rulebook-versions/` on disk was the store until 2026-11-29 and is no longer read. The committed
   rulebook files carry version 1: keep it so.
-- **Take data and Take rules (versions page, 2026-12-10)**: `POST /api/versions/<n>/take/data|rules` (`takeFromVersion` in `server.js`) lays
+- **Take data and Take rules (versions page, 2026-12-10; the buttons read Just Data and Just Rules, after a database and a rulebook icon, since
+  2026-12-11)**: `POST /api/versions/<n>/take/data|rules` (`takeFromVersion` in `server.js`) lays
   just a version's facts over today's rules, or just its rules over today's facts, as unsaved changes (no `settle`), so Save names the
   combination as the next version, or goes to the version that already says the same (the pending row's `twin`). Which tables are the
   facts and which the rules are the `__meta__` rows `version-fact-tables` and `version-rule-tables`, read from **version 1** (a saved
   version's own `__meta__` is its content and may predate them); every other table (words, layout) is untouched. After the rows are laid
   `syncCandidates` runs; stated facts it would drop (`lostStated`: no property or person left to stand on) make the take refuse, by name,
   with nothing changed. Known limit: Switch lays a version's `PageTexts` too, so a saved version that predates a new page text lacks it.
-  `testing/app/take-versions.test.mjs`.
+  `testing/app/take-versions.test.mjs`. **No row of the versions page moves when another version becomes current** (owner, 2026-12-11): every
+  row holds the same buttons in the same places (on the current row they are `.held`: unseen, inert, with "current" over Switch's), and a
+  switch that worked says nothing in the header's tray, whose message would push the list down; the line above the list says it.
 - **What a reader opens with the explainer is the rule, never the sentence that words it** (owner, 2026-11-30: the film
   drilled into "Marvin is grandparent of Stan" and spent its layers on how the English is spelled). A conclusion is marked
   as the fact that holds (`Statements.Holds` on tab 1; the conclusion flag its `FactPatterns` row names on tab 4); the card

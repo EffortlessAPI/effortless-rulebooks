@@ -154,7 +154,7 @@ test('the town\'s model as LinkML: its lookups and aggregations are carried, and
     assert.equal(imported.ok, true, imported.error);
     assert.deepEqual(imported.result.schemaDiffers, []);
     assert.ok(imported.result.wrote > 0);
-    assert.match(imported.result.message, /^The LinkML data was read\. \d+ rows of Talisman's ontology changed to match it\.$/);
+    assert.match(imported.result.message, /^The LinkML data was read\. Rows of Talisman's ontology changed to match it: \d+\.$/);
     const town = await app.api('GET', '/api/sdlaf');
     assert.equal(town.tables.Individuals.rows.find((r) => r.IndividualId === 'Kyle').Role, 'Striker');
     assert.deepEqual(await rolesOnHerPage(), ['Kyle|hasRole|Striker', 'Stan|hasRole|Student'], 'her page states the role the data gave');

@@ -45,7 +45,7 @@ export function createConcepts({ ws, repoRoot }) {
   function platform(name, args, { timeout = 0, packages = false } = {}) {
     return new Promise((resolve, reject) => {
       // packages: the script reads RDF (rdflib), found where the OWL engine installs it when Python has none (engines.mjs).
-      execFile('python3', [scriptOf(name), ...args], { maxBuffer: 256 * 1024 * 1024, env: packages ? { ...env, PYTHONPATH: pythonEnv().PYTHONPATH } : env, timeout }, (error, stdout, stderr) => {
+      execFile('python3', [scriptOf(name), ...args], { maxBuffer: 256 * 1024 * 1024, env: packages && pythonEnv().PYTHONPATH ? { ...env, PYTHONPATH: pythonEnv().PYTHONPATH } : env, timeout }, (error, stdout, stderr) => {
         if (!error) return resolve(stdout);
         // A published stage has no python3 and no orchestration/ folder: the concept form is not there.
         if (error.code === 'ENOENT' || /can't open file|No such file/.test(stderr)) return reject(new Error('the concept form needs Python and the platform\'s mapping, which this published site does not have'));

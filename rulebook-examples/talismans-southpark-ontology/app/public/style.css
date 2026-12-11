@@ -535,6 +535,12 @@ details.pop > summary::-webkit-details-marker { display: none; }
 .versions-list th, .versions-list td { text-align: left; padding: 6px 10px; border-bottom: 1px solid var(--line); vertical-align: middle; }
 .versions-list tr.here td { background: var(--fx-soft); }
 .versions-list code { font-size: 0.85rem; }
+/* The current row holds the other rows' buttons in place, unseen, so no row changes size when another becomes current; "current"
+   sits where its Switch would be. Just Data and Just Rules carry an icon each. */
+.versions-list .held { visibility: hidden; }
+.versions-list .here-slot { position: relative; display: inline-block; }
+.versions-list .here-slot .here-mark { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-weight: 600; }
+.versions-list .take-icon { fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; vertical-align: -3px; margin-right: 5px; }
 button.danger { border-color: #b3261e; color: #b3261e; }
 /* A conflict: the rulebook file changed on disk while this app holds another version; the reader chooses which to keep. */
 .conflict { margin: 10px 0; color: var(--ink); }

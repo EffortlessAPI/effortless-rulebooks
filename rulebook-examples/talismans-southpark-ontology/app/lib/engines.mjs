@@ -12,7 +12,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { performance } from 'node:perf_hooks';
 import { pathToFileURL } from 'node:url';
-import { spawn } from 'node:child_process';
+import { spawn, execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { DATABASE_TABLES } from './hub.mjs';
 
@@ -67,16 +67,23 @@ export function liveRoot(repoRoot) {
 
 // The OWL runner needs rdflib and pyoxigraph. Where Python does not have them (a published site
 // starts with none), they are installed once into a temporary folder and found through PYTHONPATH.
-const PYDEPS = path.join(os.tmpdir(), 'southpark-pydeps');
-let packages = null;
-export const pythonEnv = () => ({ ...process.env, PYTHONPATH: [PYDEPS, process.env.PYTHONPATH].filter(Boolean).join(path.delimiter) });
+// A python3 that has them of its own is never handed that folder, and the folder is the python3's own
+// (its cache tag, cpython-313): until 2026-12-11 one folder served every python3 on the machine and
+// came first on every path, so packages installed there by another python3 (Homebrew's, with none of
+// its own) were read before 3.13's own, pyshacl could not be imported, and OWL stopped ("OWL needs the
+// Python packages ...") in an app whose Python had everything.
+let pydepsDir = null;
+const pydeps = () => (pydepsDir ??= path.join(os.tmpdir(), `southpark-pydeps-${execFileSync('python3', ['-c', 'import sys; print(sys.implementation.cache_tag)'], { encoding: 'utf8' }).trim()}`));
+let packages = null, ownPackages = false;
+export const pythonEnv = () => (ownPackages ? { ...process.env } : { ...process.env, PYTHONPATH: [pydeps(), process.env.PYTHONPATH].filter(Boolean).join(path.delimiter) });
 export function ensurePythonPackages() {
   if (!packages) {
     // rdflib and pyoxigraph for the OWL engine; pyshacl (with owlrl) for the town's open- and closed-world readings.
     const check = ['-c', 'import rdflib, pyoxigraph, pyshacl, owlrl'];
-    packages = run('python3', check, { env: pythonEnv() }).catch(() =>
-      run('python3', ['-m', 'pip', 'install', '--quiet', '--target', PYDEPS, 'rdflib', 'pyoxigraph', 'pyshacl'], { timeoutMs: 300000 })
-        .then(() => run('python3', check, { env: pythonEnv() }))
+    packages = run('python3', check, { env: process.env }).then(() => { ownPackages = true; }, () =>
+      run('python3', check, { env: pythonEnv() }).catch(() =>
+        run('python3', ['-m', 'pip', 'install', '--quiet', '--target', pydeps(), 'rdflib', 'pyoxigraph', 'pyshacl'], { timeoutMs: 300000 })
+          .then(() => run('python3', check, { env: pythonEnv() })))
         .catch((e) => { throw new Error(`OWL needs the Python packages rdflib, pyoxigraph and pyshacl, and they could not be installed here: ${e.message}`); }));
     packages.catch(() => { packages = null; });
   }
