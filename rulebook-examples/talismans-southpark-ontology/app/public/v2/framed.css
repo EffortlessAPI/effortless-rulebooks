@@ -37,7 +37,7 @@ html.framed-graph .follows .defined-title { margin: 8px 0 4px; font-size: 0.66re
 html.framed-graph .follows h2 { position: sticky; top: 0; margin: 0 0 4px; padding-bottom: 2px; background: var(--snow); font-size: 0.66rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--quiet); }
 html.framed-graph .follows .hint { display: none; }
 html.framed-graph .follows .inferred { display: block; }
-html.framed-graph .inferred li { display: block; padding: 1px 0; border: 0; border-radius: 0; background: none; font-size: 10pt; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; line-height: 1.3; color: var(--fx); cursor: default; }
+html.framed-graph .inferred li { display: block; padding: 1px 0; border: 0; border-radius: 0; background: none; font-size: 10pt; white-space: normal; overflow-wrap: anywhere; overflow: visible; line-height: 1.3; color: var(--fx); cursor: default; }
 html.framed-graph .inferred.stated li { color: var(--ink); }
 html.framed-graph .follows #follows-title { margin-top: 8px; }
 html.framed-graph .inferred li.clash { color: var(--alarm); background: none; }

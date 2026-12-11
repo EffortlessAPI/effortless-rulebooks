@@ -81,7 +81,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {"name": "Summary", "datatype": "string", "type": "calculated", "nullable": true, "Description": "The whole world in one line.", "formula": "=CONCAT({{CountOfStatedFacts}}, \" stated facts, \", {{CountOfConclusions}}, \" conclusions, \", {{CountOfContradictions}}, \" contradictions\")"}
     ],
     "data": [
-      {"ReasoningId": "south-park", "Label": "South Park", "BigSchoolAtLeast": 3, "InverseIsOn": false, "SymmetricIsOn": false, "ChainIsOn": false, "DomainRangeIsOn": true, "DisjointIsOn": false, "SubpropertyIsOn": false, "TransitiveIsOn": false, "SubclassIsOn": false}
+      {"ReasoningId": "south-park", "Label": "South Park", "BigSchoolAtLeast": 3, "InverseIsOn": true, "SymmetricIsOn": true, "ChainIsOn": false, "DomainRangeIsOn": true, "DisjointIsOn": false, "SubpropertyIsOn": false, "TransitiveIsOn": false, "SubclassIsOn": false}
     ]
   },
   "Portraits": {
@@ -809,6 +809,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {"PageTextId": "inferences-title", "Text": "What follows"},
       {"PageTextId": "inferences-hint", "Text": "Facts nobody stated, concluded by the rules that are on."},
       {"PageTextId": "defined-title", "Name": "defined-title", "Text": "What is defined"},
+      {"PageTextId": "stated-title", "Name": "stated-title", "Text": "What is stated"},
       {"PageTextId": "none-concluded", "Text": "Nothing is concluded yet. Switch a rule on."},
       {"PageTextId": "contradiction", "Text": "Contradiction: {sentence}."},
       {"PageTextId": "concluded-tag", "Text": "concluded"},
@@ -7259,4 +7260,4 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "WorldCases": "world case"
     }
   }
-}, stamp: "19aa6d3c0ae3571a" };
+}, stamp: "8678177c66bd60d9" };

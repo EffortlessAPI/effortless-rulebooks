@@ -507,8 +507,8 @@
         "ReasoningId": "south-park",
         "Label": "South Park",
         "BigSchoolAtLeast": 3,
-        "InverseIsOn": false,
-        "SymmetricIsOn": false,
+        "InverseIsOn": true,
+        "SymmetricIsOn": true,
         "ChainIsOn": false,
         "DomainRangeIsOn": true,
         "DisjointIsOn": false,
@@ -6185,6 +6185,11 @@
         "PageTextId": "defined-title",
         "Name": "defined-title",
         "Text": "What is defined"
+      },
+      {
+        "PageTextId": "stated-title",
+        "Name": "stated-title",
+        "Text": "What is stated"
       },
       {
         "PageTextId": "none-concluded",

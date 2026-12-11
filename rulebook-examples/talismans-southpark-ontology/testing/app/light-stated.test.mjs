@@ -22,3 +22,14 @@ test('a stated fact hovered lights its link and both its people; the rest steps 
     assert.ok(lit.lighting, 'the rest steps back');
   } finally { await page.close(); app.stop(); }
 });
+
+test('a line of the graph\'s lists wraps and never clips, so its provenance badge is always whole; the hover card has its grip in a pane of this width', async () => {
+  const app = await startApp({ engine: 'typescript', port: 43285 });
+  const page = await openPage('http://127.0.0.1:43285/sdlaf.html?frame=graph');
+  try {
+    await page.size(700, 900);
+    await page.until(`document.querySelectorAll('#stated li').length > 0 && window.EffortlessExplainer`, 'the lists and the explainer');
+    assert.deepEqual(await page.run(`(() => { const s = getComputedStyle(document.querySelector('#stated li')); return [s.overflow, s.whiteSpace]; })()`), ['visible', 'normal'], 'a long line wraps; nothing is cut off');
+    assert.equal(await page.run(`window.EffortlessExplainer.cardSizeApplies()`), true, 'the hover card can be resized in a pane of 700px (the grip)');
+  } finally { await page.close(); app.stop(); }
+});
