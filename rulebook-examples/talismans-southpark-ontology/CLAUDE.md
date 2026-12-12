@@ -371,7 +371,9 @@ previous app. And, the same day: "the new app should be at a different route. Li
   conclusion's colour, its two ends in bold, the rule on hover; there only while something follows); then the rule
   switches, always there (a name and a tick; what a rule says is its hover, the label's `title`). **What follows is resizable** (the bar down its
   edge, `.follows-bar`, kept as `southpark.follows`; double-click puts it back) and starts wide enough for most of
-  its lines on one line. **Who is picked stands out** (the rest step back, their links are strong, nobody wears a
+  its lines on one line. **In a frame taller than wide** (4:5 or taller: a phone, the vertical shorts; owner,
+  2026-12-12) the graph is across the top, the lists under it and the rule switches at the bottom (`v2/framed.css`;
+  `testing/app/graph-portrait.test.mjs`). **Who is picked stands out** (the rest step back, their links are strong, nobody wears a
   border until there is something to say with it) and **a rule or conclusion pointed at overrides the pick** for as
   long as it is pointed at (`#graph.lighting` in `framed.css`: `.lit` is full strength whoever is picked). **Hover is how this
   app says more without taking room**: a new explanation is a hover, not a paragraph. What somebody is (stated, or

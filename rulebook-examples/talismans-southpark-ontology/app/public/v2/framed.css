@@ -28,6 +28,17 @@ html.framed-graph body[data-pop-open="help"] .key [data-text="key-help-graph"] {
    shows on hover, and pointing at one lights it in the graph. The panel is as tall as the graph and scrolls. */
 html.framed-graph .town-main { display: block; grid-column: 2; grid-row: 2; height: 0; min-height: 100%; overflow: hidden auto; padding: 0 0 0 8px; border-left: 4px solid var(--line); position: relative; }
 html.framed-graph .town-main:hover, html.framed-graph body.resizing-follows .town-main { border-left-color: var(--fx); }
+/* A frame taller than wide (a phone, a vertical film; owner, 2026-12-12: "put the graph at the top of the page, and the rules at
+   the bottom"): the graph across the top, what is stated and what follows under it, the key and the rule switches at the bottom,
+   so pointing at a line lights the graph above it. The bar that widens the list has nothing to do here. */
+@media (max-aspect-ratio: 4/5) {
+  html.framed-graph .town-grid { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(300px, 46vh) minmax(200px, 1fr) auto auto auto; }
+  html.framed-graph .town-grid.nothing-follows { grid-template-rows: auto minmax(300px, 1fr) auto auto auto; }
+  html.framed-graph .stage > svg#graph { grid-column: 1; grid-row: 2; }
+  html.framed-graph .town-main { grid-column: 1; grid-row: 3; padding: 6px 0 0; border-left: 0; border-top: 4px solid var(--line); }
+  html.framed-graph .town-main:hover { border-top-color: var(--fx); }
+  html.framed-graph .follows-bar { display: none; }
+}
 /* The bar down the panel's edge: dragged to give what follows more or less room. */
 .follows-bar { position: absolute; left: -6px; top: 0; bottom: 0; width: 10px; cursor: col-resize; z-index: 2; touch-action: none; }
 body.resizing-follows { cursor: col-resize; user-select: none; }
