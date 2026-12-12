@@ -212,7 +212,9 @@
     if (!row.PortraitImage) return `<span class="avatar nopic ${size}" aria-hidden="true">${esc(initial(row))}</span>`;
     return `<span class="avatar ${size}" data-initial="${esc(initial(row))}" aria-hidden="true"><img src="${esc(row.PortraitImage)}" alt="" referrerpolicy="no-referrer" loading="lazy"></span>`;
   }
-  const triple = (s, wording, o) => `<span class="triple"><b>${esc(s)}</b><i>${esc(wording)}</i><b>${esc(o)}</b></span>`;
+  // (the ids of the two ends, when they are individuals, ride on their names: data-who, which a page beside a stop is told of on hover)
+  const who = (id) => (id == null ? '' : ` data-who="${esc(id)}"`);
+  const triple = (s, wording, o, sid = null, oid = null) => `<span class="triple"><b${who(sid)}>${esc(s)}</b><i>${esc(wording)}</i><b${who(oid)}>${esc(o)}</b></span>`;
   // A derived value the explainer opens: hover it for its rule and the values it came from, down to what was stated.
   // The spec is the rulebook's own Table.Field and the row's key, as FactPatterns and the table's fields name them.
   const dag = (tableName, field, key, inner) => `<span data-er-dag="${esc(tableName)}.${esc(field)}" data-er-row="${esc(key)}">${inner}</span>`;
@@ -507,6 +509,23 @@
     const rule = what === 'rule' ? value : null;
     document.body.classList.toggle('rule-lighting', !!rule);
     for (const el of document.querySelectorAll('.chip[data-rules], #inferences li[data-rules]')) el.classList.toggle('rule-lit', !!rule && el.dataset.rules.split(' ').includes(rule));
+    groupLit();
+  }
+  // Beside a stop the lines of What is stated, What follows and What is defined are lit two ways: by a rule pointed at
+  // (rule-lit), and by a Ctrl-click (or Command-click) that marks a line until it is clicked so again (Escape takes every
+  // mark off). Lit lines next to each other are one box: the first of a run has its top edge, the last its bottom one
+  // (hl-first, hl-last; the box is v2/framed.css), so a film can point at several facts at once.
+  const marked = new Set();
+  function groupLit() {
+    for (const ul of document.querySelectorAll('.follows ul.inferred')) {
+      const lines = [...ul.children], on = lines.map((li) => li.classList.contains('rule-lit') || marked.has(li.dataset.light));
+      lines.forEach((li, i) => {
+        li.classList.toggle('marked', marked.has(li.dataset.light));
+        li.classList.toggle('hl', on[i]);
+        li.classList.toggle('hl-first', on[i] && !on[i - 1]);
+        li.classList.toggle('hl-last', on[i] && !on[i + 1]);
+      });
+    }
   }
 
   // Picking somebody: the graph marks them and who they are linked to, and their card comes into view.
@@ -596,7 +615,8 @@
       const fact = F.facts.find((x) => x.id === id && x.state === 'concluded');
       const pattern = fact ? fact.p : kind('conclusion').find((x) => x.Property === p && (isBlank(x.ObjectClass) || x.ObjectClass === o));
       const rules = pattern ? F.rulesOf.get(pattern.FactPatternId) : [];
-      const sentence = triple(nameOf(s), pattern ? pattern.Wording : p, pattern && !isBlank(pattern.ObjectClass) ? pattern.ObjectClass : nameOf(o));
+      const ofClass = pattern && !isBlank(pattern.ObjectClass);
+      const sentence = triple(nameOf(s), pattern ? pattern.Wording : p, ofClass ? pattern.ObjectClass : nameOf(o), s, ofClass ? null : o);
       const key = fact ? fact.key : (pattern && !isBlank(pattern.ObjectClass) ? s : null);
       // Why: the rules that concluded it, each as the rulebook describes it (hover, after a pause).
       const why = [rules.length ? T('concluded-by', { rule: ruleNames(rules) }) : '', ...rules.map((r) => fields.find((f) => f.name === r.ObjectField)?.description)].filter(Boolean).join(' ');
@@ -604,7 +624,7 @@
     }).sort(alpha).map((x) => x.html);
     // The facts that are on, above what follows from them: each stated fact in effect, as a sentence (hover: it is stated).
     const stated = F.facts.filter((f) => f.state === 'stated').map((f) => {
-      const sentence = triple(nameOf(f.s), f.p.Wording, !isBlank(f.p.ObjectClass) ? f.p.ObjectClass : nameOf(f.o));
+      const sentence = triple(nameOf(f.s), f.p.Wording, !isBlank(f.p.ObjectClass) ? f.p.ObjectClass : nameOf(f.o), f.s, !isBlank(f.p.ObjectClass) ? null : f.o);
       return { sort: `${nameOf(f.s)} ${f.p.Wording} ${!isBlank(f.p.ObjectClass) ? f.p.ObjectClass : nameOf(f.o)}`, html: `<li data-light="fact:${esc(f.id)}" title="${esc(T('stated-tag'))}">${sentence}</li>` };
     }).sort(alpha).map((x) => x.html);
     $('stated-title').hidden = $('stated').hidden = !stated.length;
@@ -616,7 +636,7 @@
       const id = String(r[things().key]);
       // How: the field the town's rulebook decides it by, as the rulebook describes it (hover, after a pause).
       const how = table(c.TableName).fields.find((f) => f.name === c.FlagField)?.description ?? '';
-      return { sort: `${r.Label} ${c.Wording} ${className(c)}`, html: `<li data-light="who:${esc(id)}" title="${esc(how)}">${dag(c.TableName, c.FlagField, id, triple(esc(r.Label), c.Wording, className(c)))}</li>` };
+      return { sort: `${r.Label} ${c.Wording} ${className(c)}`, html: `<li data-light="who:${esc(id)}" title="${esc(how)}">${dag(c.TableName, c.FlagField, id, triple(esc(r.Label), c.Wording, className(c), id))}</li>` };
     })).sort(alpha).map((x) => x.html);
     $('defined-title').hidden = $('defined').hidden = !defined.length;
     $('defined').innerHTML = defined.join('');
@@ -1333,11 +1353,45 @@
     explain().catch((err) => { console.error(err); say(err.message, true); });
   }, true);
   document.addEventListener('pointerover', (e) => {
+    if (GRAPH) hoverName(drag ? null : nameUnder(e.target));
     const key = e.target.closest?.('[data-light]')?.dataset.light || '';
     if (key === lightKey) return;
     lightKey = key;
     applyLight();
   });
+  // Beside a stop: a name pointed at on this side (a name in What is stated, What follows or What is defined, or a person
+  // or place on the graph) has the page on the other side show that individual's links, stated and concluded, as the
+  // facts here say them (the street draws them between the people), for as long as it is pointed at. The stop's page
+  // passes it on (erb-hover); a page that has no use for it does nothing with it.
+  let hoverWho = null;
+  function nameUnder(el) {
+    const name = el.closest?.('[data-who]');
+    if (name) return name.dataset.who;
+    const node = el.closest?.('#graph [data-node]');
+    return node && !G.classes.has(node.getAttribute('data-node')) ? node.getAttribute('data-node') : null;
+  }
+  function hoverName(id) {
+    if (id === hoverWho || !F || parent === window) return;
+    hoverWho = id;
+    const links = id === null ? [] : F.facts.filter((f) => f.s === id || f.o === id).map((f) => ({ s: f.s, o: f.o, words: f.p.Wording, state: f.state, bad: !!f.bad }));
+    parent.postMessage({ type: 'erb-hover', id, label: id === null ? null : nameOf(id), links }, location.origin);
+  }
+  if (GRAPH) document.addEventListener('pointerout', (e) => { if (!e.relatedTarget) hoverName(null); });       // the pointer left this side
+  if (GRAPH) {
+    const lineOf = (e) => { const li = e.target.closest?.('.follows li[data-light]'); return li && !e.target.closest('a') ? li : null; };   // a link Ctrl-clicked still opens where it goes
+    const mark = (li) => { const k = li.dataset.light; if (marked.has(k)) marked.delete(k); else marked.add(k); groupLit(); };
+    // On a Mac, Ctrl-click is the context menu's click: it comes as contextmenu, and a click of the same press after it is not a second one.
+    let byMenu = null;
+    document.addEventListener('contextmenu', (e) => { const li = e.ctrlKey && lineOf(e); if (li) { e.preventDefault(); mark(li); byMenu = { li, at: e.timeStamp }; } });
+    document.addEventListener('click', (e) => {
+      const li = (e.ctrlKey || e.metaKey) && lineOf(e);
+      if (!li) return;
+      e.preventDefault();
+      if (e.ctrlKey && byMenu && byMenu.li === li && e.timeStamp - byMenu.at < 500) { byMenu = null; return; }
+      mark(li);
+    });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && marked.size && !document.body.dataset.popOpen) { marked.clear(); groupLit(); } });
+  }
   let wasWide = null;
   window.addEventListener('resize', () => { if (V && isWide() !== wasWide) { wasWide = isWide(); drawGraph(); } });
 

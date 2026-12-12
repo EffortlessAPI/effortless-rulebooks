@@ -441,6 +441,17 @@ previous app. And, the same day: "the new app should be at a different route. Li
   school, a BIG sign on a big school, an EMPTY sign on an empty building (`badgeSvg` in `sdlaf.js`, looks in `v2/framed.css`). Which class
   wears which badge is the column `FactPatterns.Badge` of the town rulebook (`student`, `bus`, `big`, `empty`), never a class named in the page; a badge put on pops in. Tab 4 of the
   previous app draws none. `node --test testing/app/graph-badges.test.mjs` holds it on two engines.
+- **A name pointed at beside the street draws that individual's links on the street (2026-12-12; owner: "hover over a name in
+  the right side ... turn on all the immediate relationships from that one individual ... IN the app. move out and the lines go
+  away")**: a name in What is stated, What follows or What is defined (`data-who` on the names of `triple` in `sdlaf.js`), or a person
+  or place on the graph beside a stop, sends `erb-hover` with that individual's facts (`F.facts`, a sibling's other link among them);
+  the stop's page passes it on (`stops.js`) and the street draws each as an arc with its words and an arrow, stated solid, concluded
+  dashed, a contradiction red (`showRelated`, `drawRelated` in `street.js`), and takes them away when the pointer moves off. The street
+  works none of it out. Most of the time the street draws no links. `node --test testing/app/follows-and-street-links.test.mjs`.
+- **Lit lines beside a stop are one box per run (2026-12-12; owner: "they should highlight in groups if they are right next to each
+  other")**: a line of the graph's lists is lit by a rule pointed at (`rule-lit`) or marked with Ctrl-click or Command-click (a
+  Mac's Ctrl-click comes as `contextmenu`; Escape takes every mark off); `groupLit` in `sdlaf.js` gives each run `hl`, `hl-first` and
+  `hl-last`, and `v2/framed.css` draws the box inside the lines (inset shadows only: a ring outside a line spilled onto the next one).
 - **Empty building (2026-12-10)**: a defined class of the town model (`Individuals.IsEmptyBuilding`: a school nobody attends; `FactPatterns` row
   `defined:isA:EmptyBuilding`, words `class-name-EmptyBuilding`), shown beside School on a card like Big school, never stated, and the same on all
   three engines (`testing/app/empty-building.test.mjs`). It is the town's alone: her ontology has no closed-world "nobody attends", and the town's
