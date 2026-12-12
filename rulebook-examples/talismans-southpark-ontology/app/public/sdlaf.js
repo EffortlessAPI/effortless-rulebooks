@@ -512,20 +512,34 @@
     groupLit();
   }
   // Beside a stop the lines of What is stated, What follows and What is defined are lit two ways: by a rule pointed at
-  // (rule-lit), and by a Ctrl-click (or Command-click) that marks a line until it is clicked so again (Escape takes every
-  // mark off). Lit lines next to each other are one box: the first of a run has its top edge, the last its bottom one
-  // (hl-first, hl-last; the box is v2/framed.css), so a film can point at several facts at once.
-  const marked = new Set();
+  // (rule-lit), and by what is picked there. A click on a name picks that individual, a click on the rest of a line (its
+  // predicate) picks that one fact; a click on another picks that one instead, a Ctrl-click (or Command-click) adds it to what
+  // is picked or takes it away, a click on the only one picked lets it go, and Escape lets everything go. What is picked stays
+  // as though it were pointed at: its lines are lit here (an individual's: every line of its links) and the page on the other
+  // side draws its links (tellBeside). Lit lines next to each other are one box: the first of a run has its top edge, the last
+  // its bottom one (hl-first, hl-last; the box is v2/framed.css), so a film can point at several facts at once.
+  const picks = new Set();                             // 'who:<id>' and 'fact:<id>'
+  // The individuals and the facts picked here, with the person picked on the graph (select), as two sets.
+  function picked() {
+    const who = new Set([...picks].filter((k) => k.startsWith('who:')).map((k) => k.slice('who:'.length)));
+    if (selected && !(G && G.classes.has(selected))) who.add(selected);
+    return { who, facts: new Set([...picks].filter((k) => k.startsWith('fact:')).map((k) => k.slice('fact:'.length))) };
+  }
   function groupLit() {
+    const { who, facts } = picked();
+    const linked = new Set(F ? F.facts.filter((f) => who.has(f.s) || who.has(f.o)).map((f) => f.id) : []);
+    const isPicked = (li) => { const k = li.dataset.light || ''; return k.startsWith('fact:') && (facts.has(k.slice(5)) || linked.has(k.slice(5))); };
+    for (const name of document.querySelectorAll('.follows [data-who]')) name.classList.toggle('picked', picks.has(`who:${name.dataset.who}`));
     for (const ul of document.querySelectorAll('.follows ul.inferred')) {
-      const lines = [...ul.children], on = lines.map((li) => li.classList.contains('rule-lit') || marked.has(li.dataset.light));
+      const lines = [...ul.children], mine = lines.map(isPicked), on = lines.map((li, i) => li.classList.contains('rule-lit') || mine[i]);
       lines.forEach((li, i) => {
-        li.classList.toggle('marked', marked.has(li.dataset.light));
+        li.classList.toggle('marked', mine[i]);
         li.classList.toggle('hl', on[i]);
         li.classList.toggle('hl-first', on[i] && !on[i - 1]);
         li.classList.toggle('hl-last', on[i] && !on[i + 1]);
       });
     }
+    tellBeside();
   }
 
   // Picking somebody: the graph marks them and who they are linked to, and their card comes into view.
@@ -1353,44 +1367,66 @@
     explain().catch((err) => { console.error(err); say(err.message, true); });
   }, true);
   document.addEventListener('pointerover', (e) => {
-    if (GRAPH) hoverName(drag ? null : nameUnder(e.target));
+    if (GRAPH) { pointedAt = drag ? null : pointerTarget(e.target); tellBeside(); }
     const key = e.target.closest?.('[data-light]')?.dataset.light || '';
     if (key === lightKey) return;
     lightKey = key;
     applyLight();
   });
-  // Beside a stop: a name pointed at on this side (a name in What is stated, What follows or What is defined, or a person
-  // or place on the graph) has the page on the other side show that individual's links, stated and concluded, as the
-  // facts here say them (the street draws them between the people), for as long as it is pointed at. The stop's page
-  // passes it on (erb-hover); a page that has no use for it does nothing with it.
-  let hoverWho = null;
-  function nameUnder(el) {
+  // Beside a stop: the page on the other side may draw links between the individuals (the street does), and is told which
+  // (erb-links; the stop's page passes it on): while a name is pointed at (in What is stated, What follows or What is defined, or a
+  // person or place on the graph), every link of that individual; while the rest of a line (its predicate) or a link on the graph
+  // is pointed at, that one link; and always the links of what is picked (picks, and the person picked on the graph), as though
+  // it were pointed at. Each as the facts here say it: the page on the other side works none of them out, and draws nothing while
+  // nothing is pointed at or picked.
+  let pointedAt = null, toldBeside = '';               // { who } or { fact }
+  function pointerTarget(el) {
     const name = el.closest?.('[data-who]');
-    if (name) return name.dataset.who;
+    if (name) return { who: name.dataset.who };
+    const line = el.closest?.('.follows li[data-light^="fact:"]');
+    if (line) return { fact: line.dataset.light.slice('fact:'.length) };
+    const edge = el.closest?.('#graph .edge[data-edge]');
+    if (edge) return { fact: edge.getAttribute('data-edge') };
     const node = el.closest?.('#graph [data-node]');
-    return node && !G.classes.has(node.getAttribute('data-node')) ? node.getAttribute('data-node') : null;
+    return node && G && !G.classes.has(node.getAttribute('data-node')) ? { who: node.getAttribute('data-node') } : null;
   }
-  function hoverName(id) {
-    if (id === hoverWho || !F || parent === window) return;
-    hoverWho = id;
-    const links = id === null ? [] : F.facts.filter((f) => f.s === id || f.o === id).map((f) => ({ s: f.s, o: f.o, words: f.p.Wording, state: f.state, bad: !!f.bad }));
-    parent.postMessage({ type: 'erb-hover', id, label: id === null ? null : nameOf(id), links }, location.origin);
+  function tellBeside() {
+    if (!GRAPH || !F || parent === window) return;
+    const { who, facts } = picked();
+    if (pointedAt?.who) who.add(pointedAt.who);
+    if (pointedAt?.fact) facts.add(pointedAt.fact);
+    const links = F.facts.filter((f) => facts.has(f.id) || who.has(f.s) || who.has(f.o)).map((f) => ({ id: f.id, s: f.s, o: f.o, words: f.p.Wording, state: f.state, bad: !!f.bad }));
+    const said = JSON.stringify(links);
+    if (said === toldBeside) return;
+    toldBeside = said;
+    parent.postMessage({ type: 'erb-links', links }, location.origin);
   }
-  if (GRAPH) document.addEventListener('pointerout', (e) => { if (!e.relatedTarget) hoverName(null); });       // the pointer left this side
+  if (GRAPH) document.addEventListener('pointerout', (e) => { if (!e.relatedTarget) { pointedAt = null; tellBeside(); } });       // the pointer left this side
   if (GRAPH) {
-    const lineOf = (e) => { const li = e.target.closest?.('.follows li[data-light]'); return li && !e.target.closest('a') ? li : null; };   // a link Ctrl-clicked still opens where it goes
-    const mark = (li) => { const k = li.dataset.light; if (marked.has(k)) marked.delete(k); else marked.add(k); groupLit(); };
+    // What a click in the lists picks: a name, or the fact of the line (a link in a line still opens where it goes).
+    const pickOf = (e) => {
+      if (e.target.closest?.('a')) return null;
+      const name = e.target.closest?.('.follows [data-who]');
+      if (name) return `who:${name.dataset.who}`;
+      return e.target.closest?.('.follows li[data-light^="fact:"]')?.dataset.light ?? null;
+    };
+    const pick = (key, more) => {
+      if (more) { if (picks.has(key)) picks.delete(key); else picks.add(key); }
+      else if (picks.size === 1 && picks.has(key)) picks.clear();
+      else { picks.clear(); picks.add(key); }
+      groupLit();
+    };
     // On a Mac, Ctrl-click is the context menu's click: it comes as contextmenu, and a click of the same press after it is not a second one.
     let byMenu = null;
-    document.addEventListener('contextmenu', (e) => { const li = e.ctrlKey && lineOf(e); if (li) { e.preventDefault(); mark(li); byMenu = { li, at: e.timeStamp }; } });
+    document.addEventListener('contextmenu', (e) => { const key = e.ctrlKey && pickOf(e); if (key) { e.preventDefault(); pick(key, true); byMenu = { key, at: e.timeStamp }; } });
     document.addEventListener('click', (e) => {
-      const li = (e.ctrlKey || e.metaKey) && lineOf(e);
-      if (!li) return;
+      const key = pickOf(e);
+      if (!key) return;
       e.preventDefault();
-      if (e.ctrlKey && byMenu && byMenu.li === li && e.timeStamp - byMenu.at < 500) { byMenu = null; return; }
-      mark(li);
+      if (e.ctrlKey && byMenu && byMenu.key === key && e.timeStamp - byMenu.at < 500) { byMenu = null; return; }
+      pick(key, e.ctrlKey || e.metaKey);
     });
-    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && marked.size && !document.body.dataset.popOpen) { marked.clear(); groupLit(); } });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && picks.size && !document.body.dataset.popOpen) { picks.clear(); groupLit(); } });
   }
   let wasWide = null;
   window.addEventListener('resize', () => { if (V && isWide() !== wasWide) { wasWide = isWide(); drawGraph(); } });

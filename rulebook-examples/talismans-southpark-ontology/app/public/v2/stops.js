@@ -36,8 +36,8 @@
     }
     // Whoever the graph picked: the page on the other side finds them.
     if (e.origin === location.origin && e.data?.type === 'erb-select') return tell(e.data, e.source);
-    // A name pointed at on one side: the page on the other side may show that individual's links while it is (the street does).
-    if (e.origin === location.origin && e.data?.type === 'erb-hover') return tell(e.data, e.source);
+    // The links the town's graph asks the page beside it to draw (the street does): a name or a predicate pointed at, lines marked.
+    if (e.origin === location.origin && e.data?.type === 'erb-links') return tell(e.data, e.source);
     if (e.origin !== location.origin || e.data?.type !== 'erb-changed') return;
     tell({ type: 'erb-look', force: !!e.data.reload }, e.source);
     H.look();

@@ -88,16 +88,16 @@ h2 { margin: 0 0 6px; font-size: 0.95rem; }
 /* At night the dark bar and flagpole of a school keep their edge against the dark lawn. */
 #street.night .school > rect:nth-of-type(2) { stroke: #7088b4; }
 #street.night .school > line { stroke: #9fb3d6; }
-/* A name pointed at in the town's graph beside the street: that individual's links, drawn between the people while it is pointed at
-   (showRelated in street.js). A stated link is solid, a concluded one dashed, a contradiction red; each has an arrow and its words. */
+/* The links the town's graph beside the street asks for (a name or a predicate pointed at there, or lines marked with Ctrl-click),
+   drawn as the graph draws them (style.css and sdlaf.css: .edge): a stated link a thin solid line, a concluded one dashed, a
+   contradiction red, the words beside it in small type with a halo. A faint white halo keeps a line seen over the houses. */
 #layer-links, #layer-link-words { pointer-events: none; }
-.relation { color: #1c2a3a; }
-.relation.concluded { color: #0d7d6c; }
-.relation.bad { color: #a8201a; }
-.relation .halo { fill: none; stroke: #fff; stroke-width: 7; stroke-linecap: round; opacity: 0.85; }
-.relation .line { fill: none; stroke: currentColor; stroke-width: 2.5; stroke-linecap: round; }
-.relation.concluded .line { stroke-dasharray: 8 6; }
+.relation .halo { fill: none; stroke: #fff; stroke-width: 4; stroke-linecap: round; opacity: 0.55; }
+.relation .line { fill: none; stroke: #1c2a3a; stroke-width: 1.4; }
+.relation.concluded .line { stroke: #0d7d6c; stroke-width: 1.9; stroke-dasharray: 6 4; }
+.relation.bad .line { stroke: #a8201a; stroke-width: 2.6; }
 .rel-arrow.stated path { fill: #1c2a3a; } .rel-arrow.concluded path { fill: #0d7d6c; } .rel-arrow.bad path { fill: #a8201a; }
-.relation.tag rect { fill: #fff; stroke: currentColor; stroke-width: 1.4; }
-.relation.tag text { font: 600 11.5px Figtree, system-ui, sans-serif; text-anchor: middle; dominant-baseline: central; fill: currentColor; }
+.relation.tag { font: 10.5px Figtree, system-ui, sans-serif; text-anchor: middle; fill: #5b6b7d; paint-order: stroke; stroke: #fff; stroke-width: 5px; stroke-linejoin: round; }
+.relation.tag.concluded { fill: #0d7d6c; font-weight: 600; }
+.relation.tag.bad { fill: #a8201a; font-weight: 600; }
 .person.related .ring { stroke: var(--accent); stroke-width: 4; }

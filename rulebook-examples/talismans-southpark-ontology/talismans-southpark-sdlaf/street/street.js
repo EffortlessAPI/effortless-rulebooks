@@ -252,9 +252,9 @@
   layers.row2.setAttribute('transform', `translate(0 ${DY})`);     // the second row of buildings: the first moved down
   const defs = mk('defs', {}, svg);
   const clip = mk('clipPath', { id: 'face' }, defs); mk('circle', { r: 16 }, clip);
-  for (const kind of ['stated', 'concluded', 'bad']) {           // the arrowheads of the links drawn while a name is pointed at (showRelated)
-    const m = mk('marker', { id: `rel-arrow-${kind}`, class: `rel-arrow ${kind}`, markerUnits: 'userSpaceOnUse', markerWidth: 12, markerHeight: 12, refX: 10, refY: 6, orient: 'auto' }, defs);
-    mk('path', { d: 'M0,0 L12,6 L0,12 Z' }, m);
+  for (const [kind, size] of [['stated', 7], ['concluded', 6], ['bad', 5]]) {     // the arrowheads of the links the graph beside a stop asks for (showRelated): the graph's own
+    const m = mk('marker', { id: `rel-arrow-${kind}`, class: `rel-arrow ${kind}`, viewBox: '0 0 10 10', refX: 9, refY: 5, markerWidth: size, markerHeight: size, orient: 'auto-start-reverse' }, defs);
+    mk('path', { d: 'M0 0L10 5L0 10z' }, m);
   }
   const clear = (g) => { while (g.firstChild) g.removeChild(g.firstChild); };
   const trim = (t, n) => (t.length > n ? `${t.slice(0, n - 1)}…` : t);
@@ -762,31 +762,32 @@
     for (const li of document.querySelectorAll(`[data-lives~="${CSS.escape(id)}"]`)) li.classList.toggle('lit', on);
   }
 
-  // ---- a name pointed at on the other side of a stop (in the town's graph or its lists: erb-hover) draws that individual's links here,
-  // between the people (and the schools and buildings) as they move, for as long as it is pointed at: a stated link solid, a concluded
-  // one dashed, a contradiction red, each with an arrow to its object and its words. The links are the graph's own facts, handed over
-  // with the message: the street works none of them out. Two links between the same two are bent apart.
+  // ---- the links the town's graph beside a stop asks for (erb-links): every link of a name pointed at there, the one link of a
+  // predicate pointed at, and the links of the lines marked with Ctrl-click. They are drawn here between the people (and the schools
+  // and buildings) as they move, the way the graph draws them: a straight line with an arrow to its object and its words beside it, a
+  // stated link solid, a concluded one dashed, a contradiction red, and several between the same two fanned apart. The links are the
+  // graph's own facts, handed over with the message: the street works none of them out.
   let related = null;
-  function showRelated(msg) {
+  function showRelated(links) {
     clear(layers.links); clear(layers['link-words']);
     for (const p of people.values()) p.g.classList.remove('related');
     related = null;
-    if (!msg?.id || !msg.links?.length) return;
+    if (!links?.length) return;
     const pairs = new Map();
-    const lines = msg.links.filter((l) => l.s !== l.o).map((l) => {
+    const lines = links.filter((l) => l.s !== l.o).map((l) => {
       const kind = l.bad ? 'bad' : l.state === 'stated' ? 'stated' : 'concluded', [first, second] = [l.s, l.o].sort();
       const g = mk('g', { class: `relation ${kind}`, 'data-s': l.s, 'data-o': l.o }, layers.links);
-      const line = { ...l, first, second, g, halo: mk('path', { class: 'halo' }, g), path: mk('path', { class: 'line', 'marker-end': `url(#rel-arrow-${kind})` }, g), tag: mk('g', { class: `relation tag ${kind}` }, layers['link-words']) };       // (its words over the people)
-      line.box = mk('rect', { rx: 7, height: 18, y: -9 }, line.tag);
-      line.text = mk('text', {}, line.tag); line.text.textContent = l.words;
+      const line = { ...l, kind, first, second, g, halo: mk('path', { class: 'halo' }, g), path: mk('path', { class: 'line', 'marker-end': `url(#rel-arrow-${kind})` }, g) };
+      line.text = mk('text', { class: `relation tag ${kind}` }, layers['link-words']);        // (its words over the people)
+      line.text.textContent = l.words;
       const key = `${first}|${second}`;
       if (!pairs.has(key)) pairs.set(key, []);
       pairs.get(key).push(line);
       return line;
     });
-    for (const group of pairs.values()) group.forEach((line, i) => { line.i = i; });
+    for (const group of pairs.values()) group.forEach((line, i) => { line.i = i; line.n = group.length; });
     for (const id of new Set(lines.flatMap((l) => [l.s, l.o]))) people.get(id)?.g.classList.add('related');
-    related = { id: msg.id, lines };
+    related = { lines };
     drawRelated();
   }
   // Where a link ends: a person's head as drawn now (and how far its edge is from the middle), or the front of a school or building.
@@ -800,33 +801,33 @@
   function drawRelated() {
     if (!related) return;
     for (const line of related.lines) {
-      const a = anchorOf(line.s), b = anchorOf(line.o), f = anchorOf(line.first), t = anchorOf(line.second);
-      line.g.style.display = line.tag.style.display = a && b ? '' : 'none';
-      if (!a || !b) continue;
-      // Each link is an arc, up and over (the people of one house are close together, so a straight link and its words would sit on
-      // their faces); two between the same two people (one each way) arc to the two sides of the line between them, a third higher.
-      const len = Math.hypot(t.x - f.x, t.y - f.y) || 1, dir = { x: (t.x - f.x) / len, y: (t.y - f.y) / len };
-      const n = dir.x >= 0 ? { x: dir.y, y: -dir.x } : { x: -dir.y, y: dir.x };          // the normal that points up
-      const apex = (Math.max(40, len * 0.25) + Math.floor(line.i / 2) * 28) * (line.i % 2 ? -1 : 1), h = apex * 2;     // (a quadratic's apex is half way to its control point)
-      const c = { x: (a.x + b.x) / 2 + n.x * h, y: (a.y + b.y) / 2 + n.y * h };
+      const A = anchorOf(line.first), B = anchorOf(line.second);
+      line.g.style.display = line.text.style.display = A && B ? '' : 'none';
+      if (!A || !B) continue;
+      // As on the graph (drawGraph in sdlaf.js): one link between two is straight; several fan out, each bent 32 further than the last,
+      // its words on the outer side of its own line.
+      const vx = B.x - A.x, vy = B.y - A.y, len = Math.hypot(vx, vy) || 1, px = -vy / len, py = vx / len;
+      const fan = (line.i - (line.n - 1) / 2) * 32;
+      const c = { x: (A.x + B.x) / 2 + px * fan * 2, y: (A.y + B.y) / 2 + py * fan * 2 };
       const toward = (from, to, by) => { const d = Math.hypot(to.x - from.x, to.y - from.y) || 1; return { x: from.x + ((to.x - from.x) / d) * by, y: from.y + ((to.y - from.y) / d) * by }; };
-      const p0 = toward(a, c, a.r), p2 = toward(b, c, b.r);
-      const d = `M${p0.x.toFixed(1)} ${p0.y.toFixed(1)} Q${c.x.toFixed(1)} ${c.y.toFixed(1)} ${p2.x.toFixed(1)} ${p2.y.toFixed(1)}`;
+      const a = toward(A, c, A.r), b = toward(B, c, B.r), [from, to] = line.s === line.first ? [a, b] : [b, a];
+      const d = `M${from.x.toFixed(1)} ${from.y.toFixed(1)}Q${c.x.toFixed(1)} ${c.y.toFixed(1)} ${to.x.toFixed(1)} ${to.y.toFixed(1)}`;
       line.halo.setAttribute('d', d); line.path.setAttribute('d', d);
-      line.m = { x: 0.25 * p0.x + 0.5 * c.x + 0.25 * p2.x, y: 0.25 * p0.y + 0.5 * c.y + 0.25 * p2.y };
-      if (line.w === undefined) { line.w = line.text.getComputedTextLength() + 14; line.box.setAttribute('width', line.w); line.box.setAttribute('x', -line.w / 2); }
+      const u = line.n === 1 ? 0.5 : 0.5 + (line.i - (line.n - 1) / 2) * (0.36 / (line.n - 1)), lift = Math.sign(fan) * 7;
+      line.m = { x: (1 - u) ** 2 * a.x + 2 * (1 - u) * u * c.x + u ** 2 * b.x + px * lift, y: (1 - u) ** 2 * a.y + 2 * (1 - u) * u * c.y + u ** 2 * b.y + py * lift };
+      if (line.w === undefined) line.w = line.text.getComputedTextLength() + 6;
     }
     // The words of links close together are moved apart (up or down, whichever is nearer), so each can be read.
-    const shown = related.lines.filter((l) => l.m && l.tag.style.display !== 'none');
+    const shown = related.lines.filter((l) => l.m && l.text.style.display !== 'none');
     for (let pass = 0; pass < 4; pass++) {
       for (let i = 0; i < shown.length; i++) for (let j = 0; j < i; j++) {
-        const A = shown[j].m, B = shown[i].m, gap = 20 - Math.abs(B.y - A.y);
-        if (Math.abs(B.x - A.x) < (shown[i].w + shown[j].w) / 2 + 4 && gap > 0) { const s2 = B.y >= A.y ? 1 : -1; B.y += (s2 * gap) / 2; A.y -= (s2 * gap) / 2; }
+        const P = shown[j].m, Q = shown[i].m, gap = 13 - Math.abs(Q.y - P.y);
+        if (Math.abs(Q.x - P.x) < (shown[i].w + shown[j].w) / 2 && gap > 0) { const k = Q.y >= P.y ? 1 : -1; Q.y += (k * gap) / 2; P.y -= (k * gap) / 2; }
       }
     }
-    for (const l of shown) l.tag.setAttribute('transform', `translate(${l.m.x.toFixed(1)} ${l.m.y.toFixed(1)})`);
+    for (const l of shown) { l.text.setAttribute('x', l.m.x.toFixed(1)); l.text.setAttribute('y', (l.m.y + 3.5).toFixed(1)); }
   }
-  window.addEventListener('message', (e) => { if (e.origin === location.origin && e.data?.type === 'erb-hover') showRelated(e.data); });
+  window.addEventListener('message', (e) => { if (e.origin === location.origin && e.data?.type === 'erb-links') showRelated(e.data.links); });
 
   function notes() {
     const name = (id) => plan.people.find((p) => p.id === id).label;

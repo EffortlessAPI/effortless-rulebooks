@@ -2,11 +2,14 @@
 //
 //  * "When we highlight one or more (w/ ctrl+click) facts/inferences on the right - they should highlight in groups if they are
 //    right next to each other ... Right now if there are 2 selected items next to each other, the bottom of the 1st box bleeds into
-//    the top of the 2nd box." Lit lines of What is stated, What follows and What is defined (a rule pointed at lights what it
-//    concluded; Ctrl-click, or Command-click, marks a line) are one box per run of lines next to each other, drawn inside the lines.
+//    the top of the 2nd box." Lit lines of What is stated, What follows and What is defined are one box per run of lines next to
+//    each other, drawn inside the lines.
+//  * "click should select - and that then stays as though it is always hovered. The rest of the hover behavior stays in tact.
+//    Click another one and it selects that persistently. Ctrl+ click selects multiple items."
 //  * "if we hover over a name in the right side, it could turn on all the immediate relationships from that one individual to the
-//    other related items - but like IN the app. move out and the lines go away." A name pointed at beside the street has the street
-//    draw that individual's links (a sibling too: a property of hers the model has no table for), and only while it is pointed at.
+//    other related items - but like IN the app. move out and the lines go away." "the left name and right name highlight those (and
+//    all related connections) if we hover over the predicate it should focus on that ONE specific line (or multi-selected values)."
+//    "they should mirror the town graph": straight, thin, fanned only when two people share several links.
 //
 // Run: node --test testing/app/follows-and-street-links.test.mjs
 import test from 'node:test';
@@ -15,12 +18,13 @@ import { startApp } from '../her-app/lib.mjs';
 import { openPage } from './browser.mjs';
 
 const PORT = 43311;
-const CTRL = 2;
+const CTRL = 2, CMD = 4;
 
-// Every lit line of the lists, in order, with how it is boxed: its classes, its place, and whether any of its shadow is drawn outside it.
-const LINES = `[...document.querySelectorAll('.follows ul.inferred > li')].map((li) => { const r = li.getBoundingClientRect(), cs = getComputedStyle(li);
+// Every line of the lists, in order, with how it is boxed: its classes, its place, whether any of its shadow is drawn outside it,
+// and where its predicate is (a click there picks the line's fact; a click on a name picks the individual).
+const LINES = `[...document.querySelectorAll('.follows ul.inferred > li')].map((li) => { const r = li.getBoundingClientRect(), cs = getComputedStyle(li), p = li.querySelector('.triple i')?.getBoundingClientRect();
   return { light: li.dataset.light || '', list: li.parentElement.id, hl: li.classList.contains('hl'), first: li.classList.contains('hl-first'), last: li.classList.contains('hl-last'),
-    marked: li.classList.contains('marked'), top: r.top, bottom: r.bottom, x: r.right - 12, y: r.top + r.height / 2,
+    picked: li.classList.contains('marked'), top: r.top, bottom: r.bottom, x: p ? p.x + p.width / 2 : 0, y: p ? p.y + p.height / 2 : 0,
     outside: cs.boxShadow !== 'none' && cs.boxShadow.split(/,(?![^(]*\\))/).some((s) => !/inset/.test(s)) }; })`;
 
 // Each run of lit lines next to each other is one box: its top on the first line only, its bottom on the last only, nothing drawn
@@ -38,8 +42,9 @@ function assertOneBoxPerRun(lines, what) {
     if (joinedAfter) assert.ok(l.bottom <= after.top + 0.5, `${what}: ${l.light} does not overlap the line under it`);
   });
 }
+const pickedLines = (lines) => lines.filter((l) => l.picked).map((l) => l.light);
 
-test('lit lines next to each other are one box: by a rule pointed at, and by Ctrl-click or Command-click', async () => {
+test('lit lines next to each other are one box; a click picks one line, a click on another picks it instead, Ctrl-click picks several', async () => {
   const app = await startApp({ engine: 'typescript', port: PORT });
   await app.api('POST', '/api/rules/chain/switch', { on: true });
   const page = await openPage(`http://127.0.0.1:${PORT}/v1/sdlaf.html?frame=graph&backend=typescript`);
@@ -58,36 +63,54 @@ test('lit lines next to each other are one box: by a rule pointed at, and by Ctr
     await page.hover(5, 5);
     await page.until(`!document.querySelector('.follows li.hl')`, 'nothing lit once the pointer has gone');
 
-    // Ctrl-click marks a line, and the next line too: one box. The pointer goes away and they stay marked.
+    // A click on a line's predicate picks that line, and it stays lit when the pointer goes; a click on another picks that one instead.
     lines = await page.run(LINES);
     const stated = lines.filter((l) => l.list === 'stated');
-    await page.click(stated[1].x, stated[1].y, { modifiers: CTRL });
+    await page.click(stated[1].x, stated[1].y);
+    await page.hover(5, 5);
+    assert.deepEqual(pickedLines(await page.run(LINES)), [stated[1].light], 'a click picks the line');
+    await page.click(stated[3].x, stated[3].y);
+    await page.hover(5, 5);
+    assert.deepEqual(pickedLines(await page.run(LINES)), [stated[3].light], 'a click on another picks that one instead');
+    // Ctrl-click adds the line next to it: one box.
     await page.click(stated[2].x, stated[2].y, { modifiers: CTRL });
+    lines = await page.run(LINES);
+    assert.deepEqual(pickedLines(lines), [stated[2].light, stated[3].light], 'Ctrl-click picks a second line');
+    assertOneBoxPerRun(lines, 'two lines picked');
+    // Command-click, on a Mac, adds one that is not next to them: a box of its own.
+    await page.click(stated[0].x, stated[0].y, { modifiers: CMD });
+    lines = await page.run(LINES);
+    assert.deepEqual(pickedLines(lines), [stated[0].light, stated[2].light, stated[3].light], 'Command-click picks too');
+    assertOneBoxPerRun(lines, 'two runs');
+    // Ctrl-clicked again, a line is let go, and the box closes round what is left.
+    await page.click(stated[2].x, stated[2].y, { modifiers: CTRL });
+    lines = await page.run(LINES);
+    assert.deepEqual(pickedLines(lines), [stated[0].light, stated[3].light], 'Ctrl-click lets a line go');
+    assertOneBoxPerRun(lines, 'two lines apart');
+    // On a Mac, Ctrl-click comes as the context menu's click: it picks the line and the menu does not open.
+    const opened = await page.run(`(() => { const i = document.querySelectorAll('#stated li .triple i')[2]; const e = new MouseEvent('contextmenu', { bubbles: true, cancelable: true, ctrlKey: true }); i.dispatchEvent(e); return !e.defaultPrevented; })()`);
+    assert.equal(opened, false, 'the context menu does not open');
+    assert.equal(pickedLines(await page.run(LINES)).length, 3, 'and the line is picked');
+    // A plain click on one of several picks that one alone; a click on the only one picked lets it go.
+    await page.click(stated[0].x, stated[0].y);
+    assert.deepEqual(pickedLines(await page.run(LINES)), [stated[0].light], 'a plain click picks that one alone');
+    await page.click(stated[0].x, stated[0].y);
+    assert.deepEqual(pickedLines(await page.run(LINES)), [], 'clicked again, it is let go');
+    // A name clicked picks the individual: every line of their links is lit, and the name is marked.
+    const stan = await page.run(`(() => { const b = document.querySelector('#stated [data-who="Stan"]').getBoundingClientRect(); return [b.x + b.width / 2, b.y + b.height / 2]; })()`);
+    await page.click(stan[0], stan[1]);
     await page.hover(5, 5);
     lines = await page.run(LINES);
-    assert.deepEqual(lines.filter((l) => l.marked).map((l) => l.light), [stated[1].light, stated[2].light], 'the two lines are marked');
-    assertOneBoxPerRun(lines, 'two lines Ctrl-clicked');
-    // A third one away from them is a box of its own.
-    await page.click(stated[0].x, stated[0].y, { modifiers: 4 });                     // Command-click, on a Mac
-    lines = await page.run(LINES);
-    assert.equal(lines.filter((l) => l.marked).length, 3, 'Command-click marks too');
-    assertOneBoxPerRun(lines, 'three lines next to each other');
-    // Ctrl-clicked again, a line is no longer marked, and the box closes round what is left.
-    await page.click(stated[1].x, stated[1].y, { modifiers: CTRL });
-    lines = await page.run(LINES);
-    assert.deepEqual(lines.filter((l) => l.marked).map((l) => l.light), [stated[0].light, stated[2].light], 'the middle line is unmarked');
-    assertOneBoxPerRun(lines, 'two lines apart');
-    // On a Mac, Ctrl-click comes as the context menu's click: it marks the line and the menu does not open.
-    const opened = await page.run(`(() => { const li = document.querySelectorAll('#stated li')[3]; const e = new MouseEvent('contextmenu', { bubbles: true, cancelable: true, ctrlKey: true }); li.dispatchEvent(e); return !e.defaultPrevented; })()`);
-    assert.equal(opened, false, 'the context menu does not open');
-    assert.equal((await page.run(LINES)).filter((l) => l.marked).length, 3, 'and the line is marked');
-    // Escape takes every mark off.
+    assert.ok(pickedLines(lines).length >= 3 && pickedLines(lines).every((k) => k.split('|')[0] === 'fact:Stan' || k.endsWith('|Stan')), `Stan's lines are lit (${pickedLines(lines)})`);
+    assertOneBoxPerRun(lines, 'an individual picked');
+    assert.ok(await page.run(`[...document.querySelectorAll('.follows [data-who="Stan"]')].every((b) => b.classList.contains('picked'))`), 'and the name is marked');
+    // Escape lets everything go.
     await page.run(`document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true })) || true`);
-    assert.equal((await page.run(LINES)).filter((l) => l.hl).length, 0, 'Escape takes every mark off');
+    assert.equal((await page.run(LINES)).filter((l) => l.hl).length, 0, 'Escape lets everything go');
   } finally { await page.close(); app.stop(); }
 });
 
-test('a name pointed at beside the street draws that individual\'s links on the street, a sibling too, until the pointer moves away', async () => {
+test('beside the street: a name pointed at draws all its links, a predicate its one link, as the graph draws them; what is picked stays drawn', async () => {
   const app = await startApp({ engine: 'typescript', port: PORT });
   // A sibling: a property of hers the town model has no table for (the owner's own example).
   await app.api('POST', '/api/concepts/edit', [{ op: 'addProperty', name: 'isSiblingOf', label: 'is sibling of' }]);
@@ -95,38 +118,88 @@ test('a name pointed at beside the street draws that individual\'s links on the 
   const page = await openPage(`http://127.0.0.1:${PORT}/v2/?stop=southpark`, { timeoutMs: 40000 });
   const town = `document.getElementById('stop-town').contentDocument`, street = `document.getElementById('stop-editor').contentWindow`;
   // Where something of the town's frame is, in the page's own coordinates (where the mouse is moved).
-  const at = (selector) => page.run(`(() => { const f = document.getElementById('stop-town').getBoundingClientRect(), el = ${town}.querySelector(${JSON.stringify(selector)}); if (!el) return null; const r = el.getBoundingClientRect(); return [f.x + r.x + r.width / 2, f.y + r.y + r.height / 2]; })()`);
+  const at = (selector, n = 0) => page.run(`(() => { const f = document.getElementById('stop-town').getBoundingClientRect(), el = ${town}.querySelectorAll(${JSON.stringify(selector)})[${n}]; if (!el) return null; const r = el.getBoundingClientRect(); return [f.x + r.x + r.width / 2, f.y + r.y + r.height / 2]; })()`);
   const drawn = () => page.run(`${street}.street.related()`);
+  const says = async () => (await drawn()).map((l) => `${l.s} ${l.words} ${l.o}`).sort();
   const onStreet = () => page.run(`${street}.document.querySelectorAll('#layer-links .relation path.line').length`);
+  const predicate = (fact) => at(`#stated li[data-light="fact:${fact}"] .triple i`);
   try {
     await page.size(1600, 900);
     await page.until(`${town}?.querySelector('#stated [data-who="Stan"]') && ${town}.querySelector('#graph [data-node="Stan"]') && ${street}.street?.plan()?.people.length`, 'the street and the town\'s graph');
-    assert.deepEqual(await drawn(), [], 'nothing is drawn between the people until a name is pointed at');
+    assert.deepEqual(await drawn(), [], 'nothing is drawn between the people until something is pointed at');
+    const empty = await page.run(`(() => { const f = document.getElementById('stop-town').getBoundingClientRect(); return [f.x + 40, f.y + f.height - 140]; })()`);
 
-    // Stan's name in What is stated.
+    // Stan's name in What is stated: every link of Stan's.
     const stan = await at('#stated [data-who="Stan"]');
     await page.hover(stan[0], stan[1]);
     await page.until(`${street}.street.related().length`, 'Stan\'s links on the street');
-    const links = await drawn();
-    const says = links.map((l) => `${l.s} ${l.words} ${l.o}`);
-    for (const fact of ['Stan is sibling of Shelly', 'Randy is parent of Stan', 'Stan is friend of Kyle']) assert.ok(says.includes(fact), `${fact} is drawn (${says.join('; ')})`);
+    const links = await drawn(), all = await says();
+    for (const fact of ['Stan is sibling of Shelly', 'Randy is parent of Stan', 'Stan is friend of Kyle']) assert.ok(all.includes(fact), `${fact} is drawn (${all.join('; ')})`);
     assert.ok(links.every((l) => l.s === 'Stan' || l.o === 'Stan'), 'only Stan\'s own links');
-    assert.ok(links.filter((l) => l.o !== 'South Park Elementary' && l.s !== 'South Park Elementary').every((l) => /^M[\d.-]+ [\d.-]+ Q/.test(l.d)), 'each one a line between two people on the street');
     assert.equal(await onStreet(), links.length, 'and every one is on the street');
     assert.equal(await page.run(`${street}.document.querySelector('.person[data-person="Shelly"]').classList.contains('related')`), true, 'Shelly is marked as one of them');
+    // As the graph draws them: a link that is the only one between its two people is straight (its bend is on the line itself).
+    const pairs = new Map();
+    for (const l of links) { const k = [l.s, l.o].sort().join('|'); pairs.set(k, (pairs.get(k) || 0) + 1); }
+    for (const l of links.filter((x) => pairs.get([x.s, x.o].sort().join('|')) === 1)) {
+      const [x0, y0, cx, cy, x1, y1] = l.d.match(/-?[\d.]+/g).map(Number), off = Math.abs((x1 - x0) * (cy - y0) - (y1 - y0) * (cx - x0)) / (Math.hypot(x1 - x0, y1 - y0) || 1);
+      assert.ok(off < 1, `${l.s} ${l.words} ${l.o} is straight (${off.toFixed(1)} off the line)`);
+    }
+    // and as thin as the graph's: a stated link the width of a stated edge, a concluded one of a concluded edge.
+    const width = (doc, selector) => page.run(`(() => { const el = ${doc}.querySelector(${JSON.stringify(selector)}); return el ? getComputedStyle(el).strokeWidth : null; })()`);
+    for (const [kind, edge] of [['stated', '#graph .edge:not(.con):not(.bad):not(.lit):not(.incident) path:not(.hit)'], ['concluded', '#graph .edge.con:not(.lit):not(.incident) path:not(.hit)']]) {
+      const onGraph = await width(town, edge);
+      assert.ok(onGraph, `the graph has a ${kind} edge to compare with`);
+      assert.equal(await width(`${street}.document`, `.relation.${kind} path.line`), onGraph, `a ${kind} link is as thin as on the graph`);
+    }
 
     // Moved off the name, the lines go.
-    const empty = await page.run(`(() => { const f = document.getElementById('stop-town').getBoundingClientRect(); return [f.x + 40, f.y + f.height - 140]; })()`);
     await page.hover(empty[0], empty[1]);
     await page.until(`!${street}.street.related().length`, 'the lines gone');
     assert.equal(await onStreet(), 0, 'nothing left on the street');
     assert.equal(await page.run(`${street}.document.querySelectorAll('.person.related').length`), 0, 'nobody marked');
 
+    // The predicate of a line: that one link.
+    const sibling = await predicate('Stan|isSiblingOf|Shelly');
+    await page.hover(sibling[0], sibling[1]);
+    await page.until(`${street}.street.related().length === 1`, 'one link on the street');
+    assert.deepEqual(await says(), ['Stan is sibling of Shelly'], 'the predicate pointed at draws that one link');
+
     // A person on the graph is a name too.
     const shelly = await at('#graph [data-node="Shelly"] circle.shape');
     await page.hover(shelly[0], shelly[1]);
-    await page.until(`${street}.street.related().some((l) => l.s === 'Stan' && l.o === 'Shelly' && l.words === 'is sibling of')`, 'Shelly\'s sibling on the street, from the graph');
+    await page.until(`${street}.street.related().length > 1 && ${street}.street.related().every((l) => l.s === 'Shelly' || l.o === 'Shelly')`, 'Shelly\'s links, from the graph');
     await page.hover(empty[0], empty[1]);
     await page.until(`!${street}.street.related().length`, 'gone again');
+
+    // A click on the predicate picks the link: it stays drawn when the pointer goes, as though it were pointed at.
+    await page.click(sibling[0], sibling[1]);
+    await page.hover(empty[0], empty[1]);
+    await page.until(`${street}.street.related().length === 1`, 'the link picked stays');
+    assert.deepEqual(await says(), ['Stan is sibling of Shelly']);
+    // Pointing at something else draws it too, on top of what is picked; moved away, what is picked stays.
+    const kyle = await at('#stated [data-who="Kyle"]');
+    await page.hover(kyle[0], kyle[1]);
+    await page.until(`${street}.street.related().some((l) => l.s === 'Kyle' || l.o === 'Kyle')`, 'Kyle\'s links as well');
+    assert.ok((await says()).includes('Stan is sibling of Shelly'), 'with the link picked');
+    await page.hover(empty[0], empty[1]);
+    await page.until(`${street}.street.related().length === 1`, 'back to the link picked');
+    // A click on another picks it instead; Ctrl-click picks several.
+    const friend = await predicate('Stan|isFriendOf|Kyle');
+    await page.click(friend[0], friend[1]);
+    await page.hover(empty[0], empty[1]);
+    await page.until(`${street}.street.related().length === 1 && ${street}.street.related()[0].o === 'Kyle'`, 'the friendship instead');
+    await page.click(sibling[0], sibling[1], { modifiers: CTRL });
+    await page.hover(empty[0], empty[1]);
+    await page.until(`${street}.street.related().length === 2`, 'both');
+    assert.deepEqual(await says(), ['Stan is friend of Kyle', 'Stan is sibling of Shelly'], 'the two links picked');
+    // A name clicked picks all of that individual's links.
+    const randy = await at('#stated [data-who="Randy"]');
+    await page.click(randy[0], randy[1]);
+    await page.hover(empty[0], empty[1]);
+    await page.until(`${street}.street.related().length > 1 && ${street}.street.related().every((l) => l.s === 'Randy' || l.o === 'Randy')`, 'Randy\'s links, picked');
+    // Escape lets everything go.
+    await page.run(`${town}.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true })) || true`);
+    await page.until(`!${street}.street.related().length`, 'nothing drawn');
   } finally { await page.close(); app.stop(); }
 });
