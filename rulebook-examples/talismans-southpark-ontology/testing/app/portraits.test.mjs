@@ -81,9 +81,10 @@ test('a portrait is changed from the person\'s card: another portrait, or the ad
       assert.equal(await image('Kyle'), mine, 'the town says so');
       assert.equal(await image('Marvin'), marvin, 'and nobody else changed');
       // Her ontology has it: the same facts in both.
-      const things = (await app.api('GET', '/api/admin/tables/Things')).rows;
-      assert.notEqual(things.find((r) => r.ThingId === 'Kyle').Portrait, 'Kyle', 'Kyle\'s portrait is a row of the ontology\'s Portraits');
-      assert.equal(things.find((r) => r.ThingId === 'Kyle').PortraitImage, mine, 'whose image is the one given');
+      const rows = async (t) => (await app.api('GET', `/api/admin/tables/${t}`)).rows;
+      const portrait = (await rows('Things')).find((r) => r.ThingId === 'Kyle').Portrait;
+      assert.ok(portrait, 'Kyle has a portrait in the ontology');
+      assert.equal((await rows('Portraits')).find((r) => r.PortraitId === portrait).Image, mine, 'a row of its Portraits, whose image is the one given');
       // An address that is no address is refused, in words, and changes nothing.
       await page.run(`(() => { const f = document.querySelector('.person[data-id="Kyle"] form[data-portrait]'); f.querySelector('input[type="text"]').value = 'not an address'; f.requestSubmit(); })()`);
       await page.until(`!!document.querySelector('#message.error, #message[data-error]') || /address/i.test(document.querySelector('#message')?.textContent || '')`, 'an address that is none is refused');
