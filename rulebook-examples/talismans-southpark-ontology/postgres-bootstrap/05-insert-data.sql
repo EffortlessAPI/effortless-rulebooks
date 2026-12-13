@@ -5899,7 +5899,7 @@ INSERT INTO page_texts (page_text_id, text)
 VALUES ('jsonfile-about', 'The file as it is saved: standard JSON with one field or one row of a table per line, so one changed row is one changed line.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
-VALUES ('jsonfile-about-live', 'The concept rulebook as the rows here make it now, unsaved changes included, laid out the way its file is saved: one field or one row of a table per line.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+VALUES ('jsonfile-about-live', 'The rulebook as the rows here make it now, unsaved changes included, laid out the way its file is saved: one field or one row of a table per line.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
 VALUES ('jsonfile-jump', 'Go to') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
@@ -6230,6 +6230,18 @@ VALUES ('bar-close', 'Close') ON CONFLICT (page_text_id) DO UPDATE SET text = EX
 
 INSERT INTO page_texts (page_text_id, text)
 VALUES ('jsonfile-heading-sdlaf', 'The model''s rulebook file') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('jsonfile-heading-ontology-live', 'The rulebook of the rows here') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('jsonfile-heading-sdlaf-live', 'The model''s rulebook of the rows here') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('jsonfile-show-saved', 'Show the file as it is saved') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('jsonfile-show-live', 'Show the rows here, unsaved changes included') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
 VALUES ('step-4', 'The town: a rulebook') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;

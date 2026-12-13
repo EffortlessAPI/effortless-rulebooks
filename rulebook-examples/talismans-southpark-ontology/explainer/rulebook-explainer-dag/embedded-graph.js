@@ -2394,7 +2394,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {"PageTextId": "jsonfile-heading-concept", "Text": "The concept rulebook file", "Name": "jsonfile-heading-concept"},
       {"PageTextId": "jsonfile-heading-concept-live", "Text": "The concept rulebook of the rows here", "Name": "jsonfile-heading-concept-live"},
       {"PageTextId": "jsonfile-about", "Text": "The file as it is saved: standard JSON with one field or one row of a table per line, so one changed row is one changed line.", "Name": "jsonfile-about"},
-      {"PageTextId": "jsonfile-about-live", "Text": "The concept rulebook as the rows here make it now, unsaved changes included, laid out the way its file is saved: one field or one row of a table per line.", "Name": "jsonfile-about-live"},
+      {"PageTextId": "jsonfile-about-live", "Text": "The rulebook as the rows here make it now, unsaved changes included, laid out the way its file is saved: one field or one row of a table per line.", "Name": "jsonfile-about-live"},
       {"PageTextId": "jsonfile-jump", "Text": "Go to", "Name": "jsonfile-jump"},
       {"PageTextId": "jsonfile-jump-choose", "Text": "a table ({count})", "Name": "jsonfile-jump-choose"},
       {"PageTextId": "jsonfile-wrap", "Text": "Wrap long lines", "Name": "jsonfile-wrap"},
@@ -2505,6 +2505,10 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {"PageTextId": "bar-more-heading", "Text": "{form}: everything else", "Name": "bar-more-heading"},
       {"PageTextId": "bar-close", "Text": "Close", "Name": "bar-close"},
       {"PageTextId": "jsonfile-heading-sdlaf", "Text": "The model's rulebook file", "Name": "jsonfile-heading-sdlaf"},
+      {"PageTextId": "jsonfile-heading-ontology-live", "Text": "The rulebook of the rows here", "Name": "jsonfile-heading-ontology-live"},
+      {"PageTextId": "jsonfile-heading-sdlaf-live", "Text": "The model's rulebook of the rows here", "Name": "jsonfile-heading-sdlaf-live"},
+      {"PageTextId": "jsonfile-show-saved", "Text": "Show the file as it is saved", "Name": "jsonfile-show-saved"},
+      {"PageTextId": "jsonfile-show-live", "Text": "Show the rows here, unsaved changes included", "Name": "jsonfile-show-live"},
       {"PageTextId": "step-4", "Text": "The town: a rulebook", "Name": "step-4"},
       {"PageTextId": "step-4-hint", "Text": "The other side of the coin: the same town, said only as what it is (people, families, schools), with everything that follows about each.", "Name": "step-4-hint"},
       {"PageTextId": "step-1-short", "Text": "Explainer", "Name": "step-1-short"},
@@ -80373,4 +80377,4 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "ERBDiscountTiers": "ERB discount tier"
     }
   }
-}, stamp: "959fad7cea50bfa4" };
+}, stamp: "bac575e9e44ae5ff" };

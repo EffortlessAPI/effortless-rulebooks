@@ -12717,7 +12717,7 @@ talismans-south-park-ontology-explainer:jsonfile-about a talismans-south-park-on
 talismans-south-park-ontology-explainer:jsonfile-about-live a talismans-south-park-ontology-explainer:PageTexts ;
     erb:key "jsonfile-about-live" ;
     talismans-south-park-ontology-explainer:pageTextId "jsonfile-about-live" ;
-    talismans-south-park-ontology-explainer:text "The concept rulebook as the rows here make it now, unsaved changes included, laid out the way its file is saved: one field or one row of a table per line." .
+    talismans-south-park-ontology-explainer:text "The rulebook as the rows here make it now, unsaved changes included, laid out the way its file is saved: one field or one row of a table per line." .
 
 talismans-south-park-ontology-explainer:jsonfile-jump a talismans-south-park-ontology-explainer:PageTexts ;
     erb:key "jsonfile-jump" ;
@@ -13268,6 +13268,26 @@ talismans-south-park-ontology-explainer:jsonfile-heading-sdlaf a talismans-south
     erb:key "jsonfile-heading-sdlaf" ;
     talismans-south-park-ontology-explainer:pageTextId "jsonfile-heading-sdlaf" ;
     talismans-south-park-ontology-explainer:text "The model's rulebook file" .
+
+talismans-south-park-ontology-explainer:jsonfile-heading-ontology-live a talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "jsonfile-heading-ontology-live" ;
+    talismans-south-park-ontology-explainer:pageTextId "jsonfile-heading-ontology-live" ;
+    talismans-south-park-ontology-explainer:text "The rulebook of the rows here" .
+
+talismans-south-park-ontology-explainer:jsonfile-heading-sdlaf-live a talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "jsonfile-heading-sdlaf-live" ;
+    talismans-south-park-ontology-explainer:pageTextId "jsonfile-heading-sdlaf-live" ;
+    talismans-south-park-ontology-explainer:text "The model's rulebook of the rows here" .
+
+talismans-south-park-ontology-explainer:jsonfile-show-saved a talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "jsonfile-show-saved" ;
+    talismans-south-park-ontology-explainer:pageTextId "jsonfile-show-saved" ;
+    talismans-south-park-ontology-explainer:text "Show the file as it is saved" .
+
+talismans-south-park-ontology-explainer:jsonfile-show-live a talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "jsonfile-show-live" ;
+    talismans-south-park-ontology-explainer:pageTextId "jsonfile-show-live" ;
+    talismans-south-park-ontology-explainer:text "Show the rows here, unsaved changes included" .
 
 talismans-south-park-ontology-explainer:step-4 a talismans-south-park-ontology-explainer:PageTexts ;
     erb:key "step-4" ;

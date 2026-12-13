@@ -85546,7 +85546,7 @@
       },
       {
         "PageTextId": "jsonfile-about-live",
-        "Text": "The concept rulebook as the rows here make it now, unsaved changes included, laid out the way its file is saved: one field or one row of a table per line.",
+        "Text": "The rulebook as the rows here make it now, unsaved changes included, laid out the way its file is saved: one field or one row of a table per line.",
         "Name": "jsonfile-about-live"
       },
       {
@@ -86098,6 +86098,26 @@
         "PageTextId": "jsonfile-heading-sdlaf",
         "Text": "The model's rulebook file",
         "Name": "jsonfile-heading-sdlaf"
+      },
+      {
+        "PageTextId": "jsonfile-heading-ontology-live",
+        "Text": "The rulebook of the rows here",
+        "Name": "jsonfile-heading-ontology-live"
+      },
+      {
+        "PageTextId": "jsonfile-heading-sdlaf-live",
+        "Text": "The model's rulebook of the rows here",
+        "Name": "jsonfile-heading-sdlaf-live"
+      },
+      {
+        "PageTextId": "jsonfile-show-saved",
+        "Text": "Show the file as it is saved",
+        "Name": "jsonfile-show-saved"
+      },
+      {
+        "PageTextId": "jsonfile-show-live",
+        "Text": "Show the rows here, unsaved changes included",
+        "Name": "jsonfile-show-live"
       },
       {
         "PageTextId": "step-4",
