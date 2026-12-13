@@ -98,6 +98,7 @@
       if (!parents.length) continue;
       if (addressOf.has(id)) {
         why.get(id).push(`child of ${parents.map(label).join(' and ')}, but says they live at ${addressOf.get(id)}${school}`);
+        for (const home of parents) why.get(home).push(`${label(id)}, a child, says they live at ${addressOf.get(id)}`);   // so a parent is never told they have nobody in town
         continue;
       }
       if (isParent.has(id)) {

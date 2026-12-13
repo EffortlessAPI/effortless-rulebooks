@@ -36,6 +36,16 @@ function town({ people, schools = [], parents = [], spouses = [], attends = [], 
 }
 const homes = (p) => p.households.map((h) => [...h.members].sort().join('+')).sort();
 
+// Found while watching the film of a day in South Park as an ontologist (2026-12-13): with Marvin's own address taken away, the street's note on
+// Marvin said "no parent, child or spouse in town: a house of their own", while the graph beside it says Marvin is parent of Randy. Randy says an
+// address of his own (Marsh Farm), so the grandparent's note was never made, and Marvin was left with a note about nobody being related to him.
+test('a grandparent whose child says an address of their own is not told they have nobody in town', () => {
+  const p = plan(town({ people: ['Marvin', 'Randy', 'Stan'], parents: [['Marvin', 'Randy'], ['Randy', 'Stan']], said: [['Randy', 'hasAddress', 'Marsh Farm']] }));
+  assert.deepEqual(homes(p), ['Marvin', 'Randy+Stan']);
+  assert.doesNotMatch(p.why.Marvin.join(' '), /no parent, child or spouse in town/, 'Randy is Marvin\'s child, and is in town');
+  assert.match(p.why.Marvin.join(' '), /Randy, a child, says they live at Marsh Farm/);
+});
+
 test('the rules of the street: spouses live together, every child lives with their parents; everybody else has a house of their own', () => {
   const p = plan(town({ people: ['Marvin', 'Randy', 'Sharon', 'Stan', 'Shelly', 'Kyle'], schools: ['School'],
     parents: [['Marvin', 'Randy'], ['Randy', 'Stan'], ['Randy', 'Shelly']], spouses: [['Randy', 'Sharon']], attends: [['Stan', 'School']] }));
