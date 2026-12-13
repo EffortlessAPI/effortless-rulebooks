@@ -180,15 +180,23 @@ class TypeScriptSdkEngine {
     const sdk = await this.load();
     const version = this.ws.version;
     const started = performance.now();
-    // The SDK computes every table of the rulebook and must be handed each one, and no other. A table of this
-    // rulebook whose rows live in the app's database and are no part of the town (hub.mjs DATABASE_TABLES: the
-    // versions) is handed empty; a rulebook that has no such table (the model's) is handed none.
-    const kept = [...DATABASE_TABLES].filter((name) => Array.isArray(this.ws.hub.doc[name]?.schema));
-    const tables = sdk.evaluate({ ...Object.fromEntries(kept.map((name) => [name, []])), ...this.ws.data });
+    const tables = this.run(sdk, this.ws.data);
     this.lastMs = Math.round(performance.now() - started);
     this.cache = { version, tables };
     return tables;
   }
+
+  // The SDK computes every table of the rulebook and must be handed each one, and no other. A table of this
+  // rulebook whose rows live in the app's database and are no part of the town (hub.mjs DATABASE_TABLES: the
+  // versions) is handed empty; a rulebook that has no such table (the model's) is handed none.
+  run(sdk, data) {
+    const kept = [...DATABASE_TABLES].filter((name) => Array.isArray(this.ws.hub.doc[name]?.schema));
+    return sdk.evaluate({ ...Object.fromEntries(kept.map((name) => [name, []])), ...data });
+  }
+
+  // Rows that are not the live ones (a version kept in the database, or the rulebook file's), computed by the same
+  // evaluate(). Nothing is kept: the live answer and its time are not touched, and the rows handed in are not changed.
+  async evaluateRows(data) { return this.run(await this.load(), data); }
 
   async read(tableName, fields, where) {
     const table = this.ws.table(tableName);

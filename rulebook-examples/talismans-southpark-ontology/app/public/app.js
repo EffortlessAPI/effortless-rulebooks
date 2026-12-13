@@ -28,7 +28,7 @@
   const esc = (t) => String(t).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const T = (key, values) => {
     const s = P.texts[key];
-    if (s == null) throw new Error(`The rulebook has no page text "${key}"`);
+    if (s == null) throw new Error(`The rulebook has no page text "${key}": the app was started before this page was made, so stop it and start it again (./start.sh)`);
     return values ? s.replace(/\{(\w+)\}/g, (_, k) => values[k]) : s;
   };
   // Wraps a derived value for the explainer: hover it for its rule and the values it came from.

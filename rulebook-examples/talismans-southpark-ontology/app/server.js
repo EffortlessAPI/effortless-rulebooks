@@ -1171,8 +1171,32 @@ async function takeFromVersion(n, part, engine) {
   town.level();
   return ws.changes().total;
 }
-const versionsView = async () => ({ current: ws.rulebookVersion(), hash: contentHash(ws.hub, ws.saved), name: ws.get('__meta__', NAME_KEY)?.StringValue ?? null,
-  unsaved: ws.changes().total, versions: await versionList(), conflict: conflict(), pending: await pendingVersion() });
+// What the versions page says is unsaved: the rows the reader changed, not the candidate rows the rules read, which a take adds or takes away
+// with a person or a school (a take of version 1 over a town with Ike said "467 changes"). `unsaved` stays every row: it is what a switch refuses over.
+const shownChanges = () => { const c = ws.changes(); return c.mine || c.total; };
+const versionsView = async () => {
+  const list = await versionList(), pending = await pendingVersion();
+  for (const v of list) Object.assign(v, await saysOfSchools(v.number === 1 ? first.rows : await versions.read(v.number)));
+  if (pending) Object.assign(pending, await saysOfSchools(ws.data));
+  return { current: ws.rulebookVersion(), hash: contentHash(ws.hub, ws.saved), name: ws.get('__meta__', NAME_KEY)?.StringValue ?? null,
+    unsaved: ws.changes().total, shown: shownChanges(), versions: list, conflict: conflict(), pending };
+};
+// What a version says about its schools (owner, 2026-12-12: "make the setting part of the rules, and the count as part of the data side
+// of things ... the data are the facts"). Its rules: how many students make a school big (Graphs.BigSchoolAtLeast; Graphs is one of the
+// version-rule-tables). Its data: each place somebody attends, with how many attend it (Things.CountAsPlace counts the attends facts of
+// Statements, one of the version-fact-tables; NodeKind "place" is a thing somebody attends). The versions page shows both beside each
+// version, so what Just Rules and Just Data would take can be read before either is pressed, and the unsaved row shows the combination.
+// A version is not the live rows, so the default engine computes it over its own rows (laid over today's tables, as a switch lays them).
+async function saysOfSchools(rows) {
+  const engine = engines.get(engines.defaultId());
+  if (typeof engine.evaluateRows !== 'function') throw new Error(`The default engine (${engines.defaultId()}) computes only the live rows, so it cannot say what a version that is not current says: make an engine that computes any rows (TypeScript) the default in the Engines table`);
+  const tables = await engine.evaluateRows(Object.fromEntries(Object.keys(ws.tables).map((name) => [name, rows[name] ?? ws.rows(name)])));
+  if (tables.Graphs.length !== 1) throw new Error(`A version's Graphs table holds ${tables.Graphs.length} rows; it describes exactly one world`);
+  return {
+    rules: { bigSchoolAtLeast: tables.Graphs[0].BigSchoolAtLeast ?? null },
+    data: { schools: tables.Things.filter((t) => t.NodeKind === 'place').sort((a, b) => a.SortOrder - b.SortOrder).map((t) => ({ id: t.ThingId, name: t.Label, students: t.CountAsPlace })) },
+  };
+}
 // What a Save would make of the unsaved rows: the next version (its number), or, when they say what a version says, that version.
 const pendingVersion = async () => {
   if (!ws.changes().total) return null;

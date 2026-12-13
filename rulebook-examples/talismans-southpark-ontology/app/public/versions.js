@@ -10,7 +10,7 @@
   const H = window.RulebookAdmin.header({ el: $('app-header'), step: 0, form: 'ontology', reload: () => load(), quiet: () => !!document.getElementById('version-name')?.value });
   let texts = {}, V = null;
   const T = (key, values) => {
-    if (texts[key] == null) throw new Error(`The rulebook has no page text "${key}"`);
+    if (texts[key] == null) throw new Error(`The rulebook has no page text "${key}": the app was started before this page was made, so stop it and start it again (./start.sh)`);
     return values ? texts[key].replace(/\{(\w+)\}/g, (_, k) => values[k]) : texts[key];
   };
   async function api(method, url, body) {
@@ -30,8 +30,15 @@
     data: '<svg class="take-icon" viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><ellipse cx="8" cy="3.6" rx="5" ry="2"/><path d="M3 3.6v8.8c0 1.1 2.2 2 5 2s5-.9 5-2V3.6M3 8c0 1.1 2.2 2 5 2s5-.9 5-2"/></svg>',
     rules: '<svg class="take-icon" viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path d="M3.5 12.5V3.2c0-.7.5-1.2 1.2-1.2h7.8v9H4.7c-.7 0-1.2.6-1.2 1.3s.5 1.2 1.2 1.2h7.8M6.2 5h3.8M6.2 7.2h3.8"/></svg>',
   };
+  // What a version says about its schools, read from the server (it computes them from the version's own rows): its rules, how many
+  // students make a school big, and its data, each school somebody attends with how many attend it (owner, 2026-12-12: "the setting
+  // part of the rules, and the count as part of the data side"). The cells are the version's: the page counts nothing.
+  const rulesCell = (v) => `<td class="says says-rules">${v.rules.bigSchoolAtLeast == null ? '' : esc(T('versions-rules-big', { count: v.rules.bigSchoolAtLeast }))}</td>`;
+  const dataCell = (v) => `<td class="says says-data">${v.data.schools.length
+    ? v.data.schools.map((s) => `<div data-school="${esc(s.id)}">${esc(s.students === 1 ? T('versions-data-school-one', { name: s.name }) : T('versions-data-school', { name: s.name, count: s.students }))}</div>`).join('')
+    : `<span class="off">${esc(T('versions-data-none'))}</span>`}</td>`;
   function render() {
-    $('current').textContent = [T('versions-current', { number: V.current, hash: short(V.hash) }), V.unsaved ? T('versions-unsaved', { count: V.unsaved }) : ''].filter(Boolean).join(' ');
+    $('current').textContent = [T('versions-current', { number: V.current, hash: short(V.hash) }), V.unsaved ? T('versions-unsaved', { count: V.shown }) : ''].filter(Boolean).join(' ');
     // Unsaved changes are the next version, as a row of its own at the top: named (it must be) and saved, or discarded.
     // Nothing else here works until it is one or the other.
     const p = V.pending, typed = $('version-name')?.value ?? '';
@@ -39,7 +46,7 @@
     if (p) $('locked').textContent = T('versions-locked', { number: p.number });
     const pending = !p ? '' : `<tr class="pending"><td><b>v${esc(p.number)}</b></td>` +
       `<td>${p.twin ? esc(T('versions-twin-pending', { number: p.twin })) : `<input type="text" id="version-name" required autocomplete="off" placeholder="${esc(T('versions-name-placeholder'))}" aria-label="${esc(T('versions-col-name'))}">`}</td>` +
-      `<td></td><td>${esc(T('versions-pending', { count: V.unsaved }))}</td>` +
+      rulesCell(p) + dataCell(p) + `<td></td><td>${esc(T('versions-pending', { count: V.shown }))}</td>` +
       `<td><button type="button" class="primary" id="save-new"${p.twin ? '' : ' disabled'}>${esc(T('versions-save-new', { number: p.number }))}</button> <button type="button" class="danger" id="discard-new">${esc(T('admin-discard'))}</button></td></tr>`;
     $('list').innerHTML = pending + [...V.versions].reverse().map((v) => {
       const here = v.number === V.current;
@@ -59,7 +66,7 @@
       const action = (here
         ? `<span class="here-slot"><button type="button" class="held" tabindex="-1" aria-hidden="true" disabled>${esc(T('versions-switch'))}</button><span class="off here-mark">${esc(T('versions-here'))}</span></span>`
         : `<button type="button" data-switch="${v.number}"${off}>${esc(T('versions-switch'))}</button>`) + take + first;
-      return `<tr class="${here ? 'here' : ''}"><td><b>v${esc(v.number)}</b></td><td>${esc(name)}</td><td><code title="${esc(v.hash)}">${esc(short(v.hash))}</code></td><td>${esc(when)}</td><td>${action}</td></tr>`;
+      return `<tr class="${here ? 'here' : ''}"><td><b>v${esc(v.number)}</b></td><td>${esc(name)}</td>${rulesCell(v)}${dataCell(v)}<td><code title="${esc(v.hash)}">${esc(short(v.hash))}</code></td><td>${esc(when)}</td><td>${action}</td></tr>`;
     }).join('');
     $('reset').disabled = !!p;
     const name = $('version-name');
@@ -125,6 +132,12 @@
     const live = await api('GET', '/api/rows');
     texts = Object.fromEntries(live.PageTexts.map((x) => [x.PageTextId, x.Text]));
     for (const el of document.querySelectorAll('[data-text]')) el.textContent = T(el.dataset.text);
+    // The two columns of what a version says wear the icons of Just Rules and Just Data, which take them.
+    for (const part of ['rules', 'data']) {
+      const th = $(`col-${part}`);
+      th.innerHTML = `${TAKE_ICON[part]}${esc(T(`versions-col-${part}`))}`;
+      th.title = T(`versions-col-${part}-hint`);
+    }
     document.title = T('versions-title');
     window.RulebookAdmin.nameKinds(T, texts);
     await load();

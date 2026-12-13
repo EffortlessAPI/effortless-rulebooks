@@ -76,8 +76,9 @@ export async function openPage(url, { timeoutMs = 20000 } = {}) {
     // The page as wide and as tall as a given window (a test of a layout says which).
     const size = (width, height) => send('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: 1, mobile: false }, sessionId);
     // What a person does with the mouse and the keyboard: a click at a point of the page, and text typed where the caret is.
-    const click = async (x, y) => {
-      for (const type of ['mouseMoved', 'mousePressed', 'mouseReleased']) await send('Input.dispatchMouseEvent', { type, x, y, button: 'left', buttons: type === 'mousePressed' ? 1 : 0, clickCount: 1 }, sessionId);
+    // A key held while clicking is named in modifiers: 1 Alt, 2 Ctrl, 4 Meta (Command), 8 Shift, added together.
+    const click = async (x, y, { modifiers = 0 } = {}) => {
+      for (const type of ['mouseMoved', 'mousePressed', 'mouseReleased']) await send('Input.dispatchMouseEvent', { type, x, y, modifiers, button: 'left', buttons: type === 'mousePressed' ? 1 : 0, clickCount: 1 }, sessionId);
     };
     // A press at one point, a move to another in a few steps and a release: what dragging with the mouse is.
     const drag = async (x1, y1, x2, y2, { steps = 8, hold = false } = {}) => {
@@ -87,7 +88,9 @@ export async function openPage(url, { timeoutMs = 20000 } = {}) {
       for (let i = 1; i <= steps; i++) { await at('mouseMoved', x1 + ((x2 - x1) * i) / steps, y1 + ((y2 - y1) * i) / steps, 1); await new Promise((r) => setTimeout(r, 30)); }
       if (!hold) await at('mouseReleased', x2, y2, 0);
     };
+    // The pointer moved to a point, with no button: what hovering is.
+    const hover = (x, y) => send('Input.dispatchMouseEvent', { type: 'mouseMoved', x, y, button: 'none', buttons: 0 }, sessionId);
     const type = async (text) => { for (const ch of text) { await send('Input.insertText', { text: ch }, sessionId); await new Promise((r) => setTimeout(r, 30)); } };
-    return { run, until, close, shot, size, click, drag, type };
+    return { run, until, close, shot, size, click, drag, type, hover };
   } catch (e) { await close(); throw e; }
 }

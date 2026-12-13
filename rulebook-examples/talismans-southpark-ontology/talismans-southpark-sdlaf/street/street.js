@@ -26,7 +26,7 @@
   // Two rows of buildings, the houses on top and the schools and other buildings on a second row, with a U of street round the right side: a road
   // under the houses, a road down the right, and a road under the second row. The second row is the first one moved down by DY, so everything
   // of a building (a school, its playground, its lot) is drawn where it was, in a group moved down by DY.
-  const DY = 310, H = 364 + DY + 14, WALK_Y = 256, CURB_Y = 258, LANE_Y = 330, LAWN_Y = 252, DOOR_Y = 250, PARK_Y = 276, HOUSE_TOP = 140, FLOOR_Y = 196, UP_Y = 166, DOWN_Y = 218, INSIDE = 0.88, IN_X = 38;
+  const DY = 310, H = 364 + DY + 14, WALK_Y = 256, CURB_Y = 258, LANE_Y = 330, LAWN_Y = 252, DOOR_Y = 250, PARK_Y = 276, HOUSE_TOP = 100, DOWN_Y = 218, INSIDE = 0.88;     // a house is taller and wider the more people live in it: see `houseSize`
   // Children get to school and stand at its front for a couple of seconds (so you can see who they are, and move one to another school), then
   // play, then come back to the front and stand a couple of seconds more before they go home or the bus comes. The two seconds are the clock's:
   // the day goes by 2x, 4x or 10x, so the standing is that much of the day (never more than a tenth of it).
@@ -130,9 +130,11 @@
     // and which house they are at is chosen at random whenever the street is laid out and at every new day.
     const guests = plan.households.map(() => []);
     for (const [child, idx] of Object.entries(plan.shared)) for (const i of idx.slice(1)) guests[i].push(child);
-    const houses = plan.households.map((h, i) => ({ ...h, guests: guests[i], w: Math.max(132, (h.members.length + guests[i].length) * 38 + 30) }));
+    // A house grows with the people in it: wider by 56 a head, and a storey's worth taller (more room between the floors for the words of the links) from the third.
+    const houseSize = (n) => ({ w: Math.max(176, n * 56 + 44), top: HOUSE_TOP - 12 * Math.min(2, Math.max(0, n - 2)) });
+    const houses = plan.households.map((h, i) => { const n = h.members.length + guests[i].length, z = houseSize(n); return { ...h, guests: guests[i], w: z.w, top: z.top, up: z.top + 32, floor: z.top + 84, inX: Math.min(60, z.w / 2 - 34) }; });
     let x = 40;
-    houses.forEach((h, i) => { const all = [...h.members, ...h.guests]; h.i = i; h.x = x; h.cx = x + h.w / 2; x += h.w + 30; h.spots = Object.fromEntries(all.map((m, j) => [m, { x: h.cx + (j - (all.length - 1) / 2) * Math.min(38, (h.w - 30) / Math.max(1, all.length)), y: LAWN_Y }])); });
+    houses.forEach((h, i) => { const all = [...h.members, ...h.guests]; h.i = i; h.x = x; h.cx = x + h.w / 2; x += h.w + 30; h.spots = Object.fromEntries(all.map((m, j) => [m, { x: h.cx + (j - (all.length - 1) / 2) * Math.min(56, (h.w - 44) / Math.max(1, all.length)), y: LAWN_Y }])); });
     const row1End = x + 10;
     x = 70;                           // the second row starts further in: there is an alley at the side of every building, where the children cross over
     // The street's other structures, in the cast's order: a school has a playground beside it, a plain building has none.
@@ -151,7 +153,7 @@
     for (const h of houses) {
       const kids = [...h.members, ...h.guests].filter((m) => (plan.parents[m] || []).some((p) => h.members.includes(p) || h.guests.includes(p)) || h.guests.includes(m));
       const adults = [...h.members, ...h.guests].filter((m) => !kids.includes(m));
-      const corner = (right, up) => ({ x: right ? h.cx + IN_X : h.cx - IN_X, y: up ? UP_Y : DOWN_Y });
+      const corner = (right, up) => ({ x: right ? h.cx + h.inX : h.cx - h.inX, y: up ? h.up : DOWN_Y });
       const slots = { down: [corner(false, false), corner(true, false), corner(true, true), corner(false, true)], up: [corner(false, true), corner(true, true), corner(true, false), corner(false, false)] };
       h.nests = {};
       const taken = [];
@@ -248,10 +250,14 @@
   // ---------------------------------------------------------------------------------------------- drawing
   const svg = $('street');
   const layers = {};
-  for (const name of ['back', 'ground', 'places', 'row2', 'buses', 'people']) layers[name] = mk('g', { id: `layer-${name}` }, svg);
+  for (const name of ['back', 'ground', 'places', 'row2', 'buses', 'links', 'people', 'link-words']) layers[name] = mk('g', { id: `layer-${name}` }, svg);
   layers.row2.setAttribute('transform', `translate(0 ${DY})`);     // the second row of buildings: the first moved down
   const defs = mk('defs', {}, svg);
   const clip = mk('clipPath', { id: 'face' }, defs); mk('circle', { r: 16 }, clip);
+  for (const [kind, size] of [['stated', 7], ['concluded', 6], ['bad', 5]]) {     // the arrowheads of the links the graph beside a stop asks for (showRelated): the graph's own
+    const m = mk('marker', { id: `rel-arrow-${kind}`, class: `rel-arrow ${kind}`, viewBox: '0 0 10 10', refX: 9, refY: 5, markerWidth: size, markerHeight: size, orient: 'auto-start-reverse' }, defs);
+    mk('path', { d: 'M0 0L10 5L0 10z' }, m);
+  }
   const clear = (g) => { while (g.firstChild) g.removeChild(g.firstChild); };
   const trim = (t, n) => (t.length > n ? `${t.slice(0, n - 1)}…` : t);
 
@@ -470,12 +476,12 @@
     for (const h of L.houses) {
       const g = mk('g', { class: 'house', 'data-house': h.i }, layers.places);
       // Two floors, for up to four people: the children upstairs, the parents downstairs, in the corners (see `nests`).
-      mk('rect', { x: h.x + 6, y: HOUSE_TOP, width: h.w - 12, height: 252 - HOUSE_TOP, fill: PALETTE[h.i % PALETTE.length], stroke: '#1c2a3a', 'stroke-width': 2 }, g);
-      mk('line', { x1: h.x + 6, x2: h.x + h.w - 6, y1: FLOOR_Y, y2: FLOOR_Y, stroke: '#1c2a3a', 'stroke-width': 1, 'stroke-opacity': 0.35 }, g);
-      mk('polygon', { points: `${h.x - 6},${HOUSE_TOP + 2} ${h.cx},${HOUSE_TOP - 44} ${h.x + h.w + 6},${HOUSE_TOP + 2}`, fill: '#8a4b3a', stroke: '#1c2a3a', 'stroke-width': 2 }, g);
-      mk('polygon', { points: `${h.cx - 30},${HOUSE_TOP - 22} ${h.cx},${HOUSE_TOP - 44} ${h.cx + 30},${HOUSE_TOP - 22}`, fill: '#fff' }, g);
+      mk('rect', { x: h.x + 6, y: h.top, width: h.w - 12, height: 252 - h.top, fill: PALETTE[h.i % PALETTE.length], stroke: '#1c2a3a', 'stroke-width': 2 }, g);
+      mk('line', { x1: h.x + 6, x2: h.x + h.w - 6, y1: h.floor, y2: h.floor, stroke: '#1c2a3a', 'stroke-width': 1, 'stroke-opacity': 0.35 }, g);
+      mk('polygon', { points: `${h.x - 6},${h.top + 2} ${h.cx},${h.top - 62} ${h.x + h.w + 6},${h.top + 2}`, fill: '#8a4b3a', stroke: '#1c2a3a', 'stroke-width': 2 }, g);
+      mk('polygon', { points: `${h.cx - 30},${h.top - 28} ${h.cx},${h.top - 62} ${h.cx + 30},${h.top - 28}`, fill: '#fff' }, g);
       mk('rect', { x: h.cx - 9, y: DOOR_Y - 30, width: 18, height: 30, fill: '#7a4a2b', stroke: '#1c2a3a', 'stroke-width': 1.5 }, g);
-      h.windows = [h.x + 14, h.x + h.w - 36].map((wx) => mk('rect', { class: 'window', x: wx, y: HOUSE_TOP + 14, width: 22, height: 20 }, g));
+      h.windows = [h.x + 14, h.x + h.w - 36].map((wx) => mk('rect', { class: 'window', x: wx, y: h.top + 14, width: 22, height: 20 }, g));
     }
     for (const st of [...L.schools, ...L.buildings]) STRUCTURES[st.kind](st);
     // Inside a school somebody is behind its wall: they show only where there is a window (or the open front door), in the street's own coordinates.
@@ -758,6 +764,73 @@
     for (const li of document.querySelectorAll(`[data-lives~="${CSS.escape(id)}"]`)) li.classList.toggle('lit', on);
   }
 
+  // ---- the links the town's graph beside a stop asks for (erb-links): every link of a name pointed at there, the one link of a
+  // predicate pointed at, and the links of the lines marked with Ctrl-click. They are drawn here between the people (and the schools
+  // and buildings) as they move, the way the graph draws them: a straight line with an arrow to its object and its words beside it, a
+  // stated link solid, a concluded one dashed, a contradiction red, and several between the same two fanned apart. The links are the
+  // graph's own facts, handed over with the message: the street works none of them out.
+  let related = null;
+  function showRelated(links) {
+    clear(layers.links); clear(layers['link-words']);
+    for (const p of people.values()) p.g.classList.remove('related');
+    related = null;
+    if (!links?.length) return;
+    const pairs = new Map();
+    const lines = links.filter((l) => l.s !== l.o).map((l) => {
+      const kind = l.bad ? 'bad' : l.state === 'stated' ? 'stated' : 'concluded', [first, second] = [l.s, l.o].sort();
+      const g = mk('g', { class: `relation ${kind}`, 'data-s': l.s, 'data-o': l.o }, layers.links);
+      const line = { ...l, kind, first, second, g, halo: mk('path', { class: 'halo' }, g), path: mk('path', { class: 'line', 'marker-end': `url(#rel-arrow-${kind})` }, g) };
+      line.text = mk('text', { class: `relation tag ${kind}` }, layers['link-words']);        // (its words over the people)
+      line.text.textContent = l.words;
+      const key = `${first}|${second}`;
+      if (!pairs.has(key)) pairs.set(key, []);
+      pairs.get(key).push(line);
+      return line;
+    });
+    for (const group of pairs.values()) group.forEach((line, i) => { line.i = i; line.n = group.length; });
+    for (const id of new Set(lines.flatMap((l) => [l.s, l.o]))) people.get(id)?.g.classList.add('related');
+    related = { lines };
+    drawRelated();
+  }
+  // Where a link ends: a person's head as drawn now (and how far its edge is from the middle), or the front of a school or building.
+  function anchorOf(id) {
+    const p = people.get(id);
+    if (p?.cur) return { x: p.cur.x, y: p.cur.y, r: 17 * (p.size ?? 1) + 2 };
+    const st = L && [...L.schools, ...L.buildings].find((x) => x.id === id);
+    if (st) { const top = st.kind === 'school' ? (st.big ? 122 : 186) : 178; return { x: st.cx, y: (top + 252) / 2 + DY, r: 0 }; }
+    return null;
+  }
+  function drawRelated() {
+    if (!related) return;
+    for (const line of related.lines) {
+      const A = anchorOf(line.first), B = anchorOf(line.second);
+      line.g.style.display = line.text.style.display = A && B ? '' : 'none';
+      if (!A || !B) continue;
+      // As on the graph (drawGraph in sdlaf.js): one link between two is straight; several fan out, each bent 32 further than the last,
+      // its words on the outer side of its own line.
+      const vx = B.x - A.x, vy = B.y - A.y, len = Math.hypot(vx, vy) || 1, px = -vy / len, py = vx / len;
+      const fan = (line.i - (line.n - 1) / 2) * 32;
+      const c = { x: (A.x + B.x) / 2 + px * fan * 2, y: (A.y + B.y) / 2 + py * fan * 2 };
+      const toward = (from, to, by) => { const d = Math.hypot(to.x - from.x, to.y - from.y) || 1; return { x: from.x + ((to.x - from.x) / d) * by, y: from.y + ((to.y - from.y) / d) * by }; };
+      const a = toward(A, c, A.r), b = toward(B, c, B.r), [from, to] = line.s === line.first ? [a, b] : [b, a];
+      const d = `M${from.x.toFixed(1)} ${from.y.toFixed(1)}Q${c.x.toFixed(1)} ${c.y.toFixed(1)} ${to.x.toFixed(1)} ${to.y.toFixed(1)}`;
+      line.halo.setAttribute('d', d); line.path.setAttribute('d', d);
+      const u = line.n === 1 ? 0.5 : 0.5 + (line.i - (line.n - 1) / 2) * (0.36 / (line.n - 1)), lift = Math.sign(fan) * 7;
+      line.m = { x: (1 - u) ** 2 * a.x + 2 * (1 - u) * u * c.x + u ** 2 * b.x + px * lift, y: (1 - u) ** 2 * a.y + 2 * (1 - u) * u * c.y + u ** 2 * b.y + py * lift };
+      if (line.w === undefined) line.w = line.text.getComputedTextLength() + 6;
+    }
+    // The words of links close together are moved apart (up or down, whichever is nearer), so each can be read.
+    const shown = related.lines.filter((l) => l.m && l.text.style.display !== 'none');
+    for (let pass = 0; pass < 4; pass++) {
+      for (let i = 0; i < shown.length; i++) for (let j = 0; j < i; j++) {
+        const P = shown[j].m, Q = shown[i].m, gap = 13 - Math.abs(Q.y - P.y);
+        if (Math.abs(Q.x - P.x) < (shown[i].w + shown[j].w) / 2 && gap > 0) { const k = Q.y >= P.y ? 1 : -1; Q.y += (k * gap) / 2; P.y -= (k * gap) / 2; }
+      }
+    }
+    for (const l of shown) { l.text.setAttribute('x', l.m.x.toFixed(1)); l.text.setAttribute('y', (l.m.y + 3.5).toFixed(1)); }
+  }
+  window.addEventListener('message', (e) => { if (e.origin === location.origin && e.data?.type === 'erb-links') showRelated(e.data.links); });
+
   function notes() {
     const name = (id) => plan.people.find((p) => p.id === id).label;
     $('lives').innerHTML = plan.households.map((h) => `<li data-lives="${esc(h.members.join(' '))}"><b>${esc(h.label)}</b><small>${h.members.map((m) => `${esc(name(m))}: ${esc((plan.why[m] || [''])[0])}`).join(' · ')}</small></li>`).join('')
@@ -920,6 +993,7 @@
       p.parts.armL.setAttribute('transform', `translate(-9 17) rotate(${-swing * 0.8})`); p.parts.armR.setAttribute('transform', `translate(9 17) rotate(${swing * 0.8})`);
     }
     for (const h of L.houses) for (const w of h.windows) w.classList.toggle('occupied', home.has(h.i));
+    drawRelated();
   }
 
   // ---------------------------------------------------------------------------------------------- the town
@@ -985,6 +1059,7 @@
     busAt: (bus, at = u) => busAt(bus, at),
     drop: (id, school) => moveStudent(id, plan.attends[id] ?? null, school),
     redraw() { layout(); drawStatic(); syncPeople(); notes(); },
+    related: () => (related ? related.lines.map((l) => ({ s: l.s, o: l.o, words: l.words, state: l.state, d: l.path.getAttribute('d') || '' })) : []),
   };
   guard().then(() => requestAnimationFrame(frame));
 })();

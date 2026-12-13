@@ -137,6 +137,7 @@ test('switching versions moves no row of the versions page: every row holds the 
     await app.api('POST', '/api/admin/save', { name: 'Shelly is a friend of Marvin as well' });
     await page.run('location.reload()');
     await page.until(`document.querySelectorAll('#list tr').length === 3 && document.querySelector('#list tr.here td').textContent === 'v3'`, 'three versions, at v3');
+    await new Promise((r) => setTimeout(r, 1500));   // (the header finishes drawing its line under the page: measured before that, the rows were 36 px higher than after the switch)
     const before = await page.run(geometry);
     assert.equal(new Set(before.map((r) => r[2])).size, 1, `every row is as tall: ${JSON.stringify(before)}`);
     assert.ok(await page.run(`(() => { const m = document.querySelector('tr.here .here-mark').getBoundingClientRect(), b = document.querySelector('tr.here .here-slot .held').getBoundingClientRect(); return Math.abs(m.x - b.x) < 1 && Math.abs(m.width - b.width) < 1; })()`), '"current" sits where Switch is on the other rows');
@@ -146,5 +147,62 @@ test('switching versions moves no row of the versions page: every row holds the 
     await new Promise((r) => setTimeout(r, 400));
     assert.deepEqual(await page.run(geometry), before, 'no row moved and none changed size');
     assert.match(await page.run(`document.getElementById('current').textContent`), /version 1\b/, 'the line above the list says where the rows are');
+  } finally { await page.close(); app.stop(); }
+});
+
+// The setting for a big school is a rule (owner, 2026-12-12: "a small school should be able to get big by moving the rules, and a big
+// school should be able to get small by just changing the data"). Just Rules takes it; Just Data leaves it. Until this date the
+// setting (Graphs.BigSchoolAtLeast) was in neither list of tables, so no take ever moved it: only Switch did.
+test('the big-school setting is a rule: Just Rules moves it, Just Data does not, so a small school gets big by the rules and a big one small by the data', async () => {
+  const app = await startApp({ engine: 'typescript', port: PORT, env: env() });
+  const school = async () => { const v = await app.api('GET', '/api/sdlaf'); return { big: !!v.tables.Individuals.rows.find((r) => r.IndividualId === 'SouthParkElementary').IsBigSchool,
+    students: v.tables.Enrollments.rows.filter((r) => r.School === 'SouthParkElementary').length, setting: Number(v.tables.Reasoning.rows[0].BigSchoolAtLeast) }; };
+  const setting = (n) => app.api('POST', '/api/sdlaf/edit', { edits: [{ op: 'patch', table: 'Reasoning', key: 'south-park', values: { BigSchoolAtLeast: n } }] });
+  try {
+    // v1: Stan goes to the school, the setting is 3. v2: Shelly too. v3: the setting is 2, so two students are a big school.
+    assert.deepEqual(await school(), { big: false, students: 1, setting: 3 });
+    await app.api('POST', '/api/facts', { subject: 'Shelly', property: 'attends', object: 'South Park Elementary' });
+    await app.api('POST', '/api/admin/save', { name: 'Stan and Shelly' });
+    await setting(2);
+    await app.api('POST', '/api/admin/save', { name: 'Two is enough' });
+    assert.deepEqual(await school(), { big: true, students: 2, setting: 2 });
+
+    // A small school gets big by the rules: version 2's data (two students, a setting of 3) under version 3's rules.
+    await app.api('POST', '/api/versions/2/switch');
+    assert.deepEqual(await school(), { big: false, students: 2, setting: 3 });
+    let v = await take(app, 3, 'rules');
+    assert.deepEqual(await school(), { big: true, students: 2, setting: 2 }, 'the same two students, a smaller setting: big');
+    assert.equal(v.pending.twin, 3, 'and that is what version 3 says');
+    await app.api('POST', '/api/admin/discard');
+
+    // A big school gets small by the data: version 1's data (Stan alone) under version 3's rules (a setting of 2).
+    await app.api('POST', '/api/versions/3/switch');
+    v = await take(app, 1, 'data');
+    assert.deepEqual(await school(), { big: false, students: 1, setting: 2 }, 'the setting stays; one student is a small school');
+    assert.equal(v.pending.twin, null, 'a combination nobody has saved');
+    await app.api('POST', '/api/admin/discard');
+    assert.deepEqual(await school(), { big: true, students: 2, setting: 2 });
+  } finally { app.stop(); }
+});
+
+// The versions page counts what the reader changed (owner, 2026-12-12, filming "Just Data of version 2": the page said "1049 changes, not
+// saved yet" for one person and a school taken away: the rest were the candidate rows the rules read, which go with them). The header's
+// Save and the change list already count apart those the rules read; the versions page did not.
+test('the versions page says how many rows the reader changed, not the candidate rows a take adds or takes away with them', async () => {
+  const app = await startApp({ engine: 'typescript', port: PORT, env: env() });
+  const page = await openPage(`http://127.0.0.1:${PORT}/versions.html`);
+  try {
+    await app.api('POST', '/api/sdlaf/edit', { edits: [{ op: 'insert', table: 'Individuals', values: { IndividualId: 'Ike', Label: 'Ike', Reasoning: 'south-park' } }] });
+    await app.api('POST', '/api/admin/save', { name: 'with Ike' });
+    await page.run('location.reload()');
+    await page.until(`document.querySelectorAll('#list tr').length === 2`, 'two versions');
+    await page.run(`document.querySelector('[data-take="data"][data-version="1"]').click()`);
+    await page.until(`document.querySelector('#list tr.pending')`, 'the take, as the next version, to be named');
+    const v = await app.api('GET', '/api/versions');
+    assert.ok(v.unsaved > 100, `the candidates are many rows (${v.unsaved})`);
+    const said = Number((await page.run(`document.querySelector('#list tr.pending').textContent`)).match(/(\d+) changes?/)[1]);
+    assert.ok(said > 0 && said <= 5, `the page counts the rows that were changed, not ${v.unsaved}: it said ${said}`);
+    assert.equal(said, v.shown, 'and says what the view says');
+    assert.match(await page.run(`document.getElementById('current').textContent`), new RegExp(`\\b${said} changes?\\b`), 'the line above the list says the same');
   } finally { await page.close(); app.stop(); }
 });

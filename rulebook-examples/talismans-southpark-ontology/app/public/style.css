@@ -531,6 +531,7 @@ details.pop > summary::-webkit-details-marker { display: none; }
 /* The rulebook's versions (/versions.html). */
 .versions-page h1 { font-family: var(--display); font-size: 1.5rem; margin: 6px 0; }
 .versions-current { font-weight: 600; }
+.versions-page > p { max-width: 110ch; }
 .versions-list { border-collapse: collapse; width: 100%; margin: 8px 0 16px; font-size: 0.92rem; }
 .versions-list th, .versions-list td { text-align: left; padding: 6px 10px; border-bottom: 1px solid var(--line); vertical-align: middle; }
 .versions-list tr.here td { background: var(--fx-soft); }
@@ -541,6 +542,11 @@ details.pop > summary::-webkit-details-marker { display: none; }
 .versions-list .here-slot { position: relative; display: inline-block; }
 .versions-list .here-slot .here-mark { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-weight: 600; }
 .versions-list .take-icon { fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; vertical-align: -3px; margin-right: 5px; }
+/* What each version says about its schools: its rule (how many students make a school big) and its data (each school, and how many
+   attend it), under the icons of Just Rules and Just Data. */
+.versions-list th.says { white-space: nowrap; cursor: help; }
+.versions-list td.says { font-size: 0.86rem; line-height: 1.35; }
+.versions-list td.says-rules, .versions-list td.says-data div { white-space: nowrap; }
 button.danger { border-color: #b3261e; color: #b3261e; }
 /* A conflict: the rulebook file changed on disk while this app holds another version; the reader chooses which to keep. */
 .conflict { margin: 10px 0; color: var(--ink); }

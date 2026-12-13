@@ -371,7 +371,9 @@ previous app. And, the same day: "the new app should be at a different route. Li
   conclusion's colour, its two ends in bold, the rule on hover; there only while something follows); then the rule
   switches, always there (a name and a tick; what a rule says is its hover, the label's `title`). **What follows is resizable** (the bar down its
   edge, `.follows-bar`, kept as `southpark.follows`; double-click puts it back) and starts wide enough for most of
-  its lines on one line. **Who is picked stands out** (the rest step back, their links are strong, nobody wears a
+  its lines on one line. **In a frame taller than wide** (4:5 or taller: a phone, the vertical shorts; owner,
+  2026-12-12) the graph is across the top, the lists under it and the rule switches at the bottom (`v2/framed.css`;
+  `testing/app/graph-portrait.test.mjs`). **Who is picked stands out** (the rest step back, their links are strong, nobody wears a
   border until there is something to say with it) and **a rule or conclusion pointed at overrides the pick** for as
   long as it is pointed at (`#graph.lighting` in `framed.css`: `.lit` is full strength whoever is picked). **Hover is how this
   app says more without taking room**: a new explanation is a hover, not a paragraph. What somebody is (stated, or
@@ -441,6 +443,23 @@ previous app. And, the same day: "the new app should be at a different route. Li
   school, a BIG sign on a big school, an EMPTY sign on an empty building (`badgeSvg` in `sdlaf.js`, looks in `v2/framed.css`). Which class
   wears which badge is the column `FactPatterns.Badge` of the town rulebook (`student`, `bus`, `big`, `empty`), never a class named in the page; a badge put on pops in. Tab 4 of the
   previous app draws none. `node --test testing/app/graph-badges.test.mjs` holds it on two engines.
+- **The graph beside the street tells the street which links to draw (2026-12-12; owner: "hover over a name in the right side ...
+  turn on all the immediate relationships from that one individual ... IN the app. move out and the lines go away"; "if we hover over
+  the predicate it should focus on that ONE specific line"; "they should mirror the town graph")**: a name pointed at (`data-who` on
+  the names of `triple` in `sdlaf.js`, or a person on the graph) is every link of that individual, the rest of a line (its predicate)
+  or a link on the graph is that one link, and what is picked (below) is drawn as though it were pointed at. `tellBeside` sends them
+  as `erb-links` (the facts of `F.facts`, a sibling's other link among them), the stop's page passes it on (`stops.js`), and the
+  street draws each as the graph draws an edge (`showRelated`, `drawRelated` in `street.js`): straight, fanned 32 apart only when
+  two people share several, the graph's stroke widths, arrowheads and small haloed words. The street works none of it out, and
+  draws no links while nothing is pointed at or picked.
+- **A click picks beside a stop, and lit lines are one box per run (2026-12-12; owner: "click should select - and that then stays
+  as though it is always hovered ... Click another one and it selects that persistently. Ctrl+ click selects multiple items";
+  "they should highlight in groups if they are right next to each other")**: a click on a name picks that individual, on the rest
+  of a line picks its fact; a click on another picks that one instead, Ctrl-click or Command-click adds or lets go (a Mac's
+  Ctrl-click comes as `contextmenu`), a click on the only one picked lets it go, Escape lets everything go (`picks` in `sdlaf.js`;
+  the person picked on the graph counts too). Lines lit by a rule pointed at (`rule-lit`) or by what is picked are boxed, and
+  `groupLit` gives each run `hl`, `hl-first` and `hl-last`; `v2/framed.css` draws the box inside the lines (inset shadows only: a
+  ring outside a line spilled onto the next one). `node --test testing/app/follows-and-street-links.test.mjs` holds both.
 - **Empty building (2026-12-10)**: a defined class of the town model (`Individuals.IsEmptyBuilding`: a school nobody attends; `FactPatterns` row
   `defined:isA:EmptyBuilding`, words `class-name-EmptyBuilding`), shown beside School on a card like Big school, never stated, and the same on all
   three engines (`testing/app/empty-building.test.mjs`). It is the town's alone: her ontology has no closed-world "nobody attends", and the town's
@@ -680,11 +699,16 @@ store and no rule engine. Its README maps each fact and rule to its field.
   2026-12-11)**: `POST /api/versions/<n>/take/data|rules` (`takeFromVersion` in `server.js`) lays
   just a version's facts over today's rules, or just its rules over today's facts, as unsaved changes (no `settle`), so Save names the
   combination as the next version, or goes to the version that already says the same (the pending row's `twin`). Which tables are the
-  facts and which the rules are the `__meta__` rows `version-fact-tables` and `version-rule-tables`, read from **version 1** (a saved
+  facts and which the rules are the `__meta__` rows `version-fact-tables` and `version-rule-tables` (which holds `Graphs` since 2026-12-12, so the big-school setting is a rule: Just Rules moves it, Just Data leaves it, owner: "a small school should get big by moving the rules, and a big school small by just changing the data"), read from **version 1** (a saved
   version's own `__meta__` is its content and may predate them); every other table (words, layout) is untouched. After the rows are laid
   `syncCandidates` runs; stated facts it would drop (`lostStated`: no property or person left to stand on) make the take refuse, by name,
   with nothing changed. Known limit: Switch lays a version's `PageTexts` too, so a saved version that predates a new page text lacks it.
-  `testing/app/take-versions.test.mjs`. **No row of the versions page moves when another version becomes current** (owner, 2026-12-11): every
+  `testing/app/take-versions.test.mjs`. **Every row says what its version says about the schools** (owner, 2026-12-12: "make the
+  setting part of the rules, and the count as part of the data side of things ... the data are the facts"): under Rules, how many
+  students make a school big (`Graphs.BigSchoolAtLeast`); under Data, each place somebody attends and how many attend it
+  (`Things.CountAsPlace` where `NodeKind` is `place`), and the unsaved row says the combination a take made. A version is not the live
+  rows, so the default engine computes it over the version's own rows (`saysOfSchools` in `server.js`, the TypeScript engine's
+  `evaluateRows`); the page counts nothing. `testing/app/version-schools.test.mjs`. **No row of the versions page moves when another version becomes current** (owner, 2026-12-11): every
   row holds the same buttons in the same places (on the current row they are `.held`: unseen, inert, with "current" over Switch's), and a
   switch that worked says nothing in the header's tray, whose message would push the list down; the line above the list says it.
 - **What a reader opens with the explainer is the rule, never the sentence that words it** (owner, 2026-11-30: the film

@@ -104,7 +104,7 @@ window.RulebookAdmin = (function () {
   const ALL_TABS = [...COIN, ...DOWN_THE_LINE];
   const FORM_TAB = { ontology: 2, concept: 3, sdlaf: 4 };
   function steps(el, texts, current, related = 0, changed = new Set()) {
-    const S = (key) => { if (texts[key] == null) throw new Error(`The rulebook has no page text "${key}"`); return texts[key]; };
+    const S = (key) => { if (texts[key] == null) throw new Error(`The rulebook has no page text "${key}": the app was started before this page was made, so stop it and start it again (./start.sh)`); return texts[key]; };
     const item = (n) => {
       const dot = changed.has(n) ? `<i class="changed" title="${esc(S('step-changed'))}" aria-label="${esc(S('step-changed'))}"></i>` : '';
       const words = `<b><span class="long">${esc(S(`step-${n}`))}</span><span class="short">${esc(S(`step-${n}-short`))}</span></b>${dot}`;
@@ -124,7 +124,7 @@ window.RulebookAdmin = (function () {
   // Each stop's hover is its whole name and then what it shows: when the band narrows a stop is only its number.
   // The chat button ends the row; it is kept from one drawing to the next (the conversation is a frame in it).
   function line(el, texts, stops, here) {
-    const S = (key) => { if (texts[key] == null) throw new Error(`The rulebook has no page text "${key}"`); return texts[key]; };
+    const S = (key) => { if (texts[key] == null) throw new Error(`The rulebook has no page text "${key}": the app was started before this page was made, so stop it and start it again (./start.sh)`); return texts[key]; };
     // The line's looks are /v2/stops.css. The stop page links it; a page that is no stop (the versions, a file, starting an
     // editor) wears the line too and links only the shared sheet, so whoever draws the line brings its looks with it.
     if (!document.querySelector('link[href="/v2/stops.css"]')) {
@@ -397,7 +397,7 @@ window.RulebookAdmin = (function () {
     const related = step ? 0 : (TABS[from] ? from : FORM_TAB[form]);
     const withFrom = (href) => (/^\/(file|editor|versions)\.html/.test(href) ? `${V1}${href}${href.includes('?') ? '&' : '?'}from=${step || related}` : href);
     const T = (key, values) => {
-      if (texts[key] == null) throw new Error(`The rulebook has no page text "${key}"`);
+      if (texts[key] == null) throw new Error(`The rulebook has no page text "${key}": the app was started before this page was made, so stop it and start it again (./start.sh)`);
       return fillIn(texts[key], values);
     };
     async function api(method, url, body, raw) {
