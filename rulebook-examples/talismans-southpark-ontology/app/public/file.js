@@ -22,7 +22,7 @@
   const H = window.RulebookAdmin.header({ el: $('app-header'), step: 0, form: FORMS[form] ? form : 'ontology' });
   let texts = {};
   const T = (key, values) => {
-    if (texts[key] == null) throw new Error(`The rulebook has no page text "${key}"`);
+    if (texts[key] == null) throw new Error(`The rulebook has no page text "${key}": the app was started before this page was made, so stop it and start it again (./start.sh)`);
     return values ? texts[key].replace(/\{(\w+)\}/g, (_, k) => values[k]) : texts[key];
   };
   // The live concept rulebook is computed by the engine the other pages chose.

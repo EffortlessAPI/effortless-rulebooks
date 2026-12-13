@@ -50,7 +50,7 @@
     quiet: () => !!drag || $('detail').open || !!document.getElementById('person-pop')?.open,
   });
   const T = (key, values = {}) => {
-    if (V.texts[key] == null) throw new Error(`The SDLAF rulebook has no page text "${key}"`);
+    if (V.texts[key] == null) throw new Error(`The SDLAF rulebook has no page text "${key}": the app was started before this page was made, so stop it and start it again (./start.sh)`);
     return V.texts[key].replace(/\{(\w+)\}/g, (_, k) => values[k]);
   };
   // A name of the rulebook as the page says it: its own PageTexts row when it has one, the name itself otherwise.

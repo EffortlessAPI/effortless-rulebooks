@@ -11,7 +11,7 @@
     onEngine: () => load(), reload: () => load(),
   });
   const T = (key, values = {}) => {
-    if (V.texts[key] == null) throw new Error(`The SDLAF rulebook has no page text "${key}"`);
+    if (V.texts[key] == null) throw new Error(`The SDLAF rulebook has no page text "${key}": the app was started before this page was made, so stop it and start it again (./start.sh)`);
     return V.texts[key].replace(/\{(\w+)\}/g, (_, k) => values[k]);
   };
   const words = (name) => name.replace(/([a-z0-9])([A-Z])/g, '$1 $2').replace(/^./, (c) => c.toUpperCase()).replace(/ ([A-Z])(?=[a-z])/g, (m, c) => ` ${c.toLowerCase()}`);

@@ -10,7 +10,7 @@
   // The header every page wears: the four tabs, Save, the engine, and More for this editor's form.
   const H = window.RulebookAdmin.header({ el: $('app-header'), step: 0, form: PAGE[form] ? form : 'ontology' });
   const T = (key, values) => {
-    if (texts[key] == null) throw new Error(`The rulebook has no page text "${key}"`);
+    if (texts[key] == null) throw new Error(`The rulebook has no page text "${key}": the app was started before this page was made, so stop it and start it again (./start.sh)`);
     return values ? texts[key].replace(/\{(\w+)\}/g, (_, k) => values[k]) : texts[key];
   };
   async function api(method, url) {

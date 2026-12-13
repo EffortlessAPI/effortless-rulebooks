@@ -96,3 +96,23 @@ test('a portrait is changed from the person\'s card: another portrait, or the ad
     app.stop();
   }
 });
+
+// 2026-12-12: the page files are read from disk at every visit, but the app reads its rulebooks once, when it starts. A page made after
+// the app started (a card that says "Change the portrait") asks for words the running app never had, and the owner saw only
+// 'The SDLAF rulebook has no page text "portrait-title"' and a profile editor that did nothing. The page now says what to do.
+test('a page newer than the app that serves it says the app has to be started again', async () => {
+  const dir = tempDir('southpark-stale-');
+  const town = path.join(dir, 'town.json');
+  const rulebook = JSON.parse(fs.readFileSync(committed(MODEL), 'utf8'));
+  rulebook.PageTexts.data = rulebook.PageTexts.data.filter((r) => r.PageTextId !== 'portrait-title');
+  fs.writeFileSync(town, JSON.stringify(rulebook));
+  const hub = path.join(dir, path.basename(committedHub()));
+  fs.copyFileSync(committedHub(), hub);
+  const app = await startApp({ engine: 'typescript', port: PORT + 101, env: { RULEBOOK_PATH: hub, SDLAF_RULEBOOK_PATH: town, SDLAF_DATABASE_URL: 'postgresql://postgres@localhost:5432/erb_talismans_southpark_sdlaf_never' } });
+  const page = await openPage(`http://127.0.0.1:${PORT + 101}/sdlaf.html?backend=typescript`);
+  try {
+    await page.until(`document.body.innerText.includes('portrait-title')`, 'the missing text is said');
+    const said = await page.run(`document.body.innerText`);
+    assert.ok(/started before this page was made, so stop it and start it again \(\.\/start\.sh\)/.test(said), 'and it says what to do');
+  } finally { await page.close(); app.stop(); }
+});

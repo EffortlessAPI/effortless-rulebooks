@@ -64,13 +64,20 @@ test('the header scrolls off the top with the page, and the street fills the who
   const app = await startApp({ engine: 'typescript', port: PORT, env: env() });
   const page = await openPage(`${BASE}/v2/?stop=southpark`);
   try {
+    await page.size(1500, 900);
     await page.until(`document.getElementById('next').getAttribute('href')`, 'the page is drawn');
     await page.until(inFrame('stop-editor', `d.querySelectorAll('#street .house').length > 0`), 'the street is drawn');
     assert.equal(await page.run(`getComputedStyle(document.getElementById('app-header')).position`), 'static', 'the header is part of the page: it scrolls off it');
-    // Scrolled down by the header's height, the two sides fill the screen less the foot, and the header is gone from the top.
-    await page.run(`window.scrollTo(0, Math.ceil(document.getElementById('app-header').getBoundingClientRect().height)); true`);
-    assert.ok(await page.run(`document.getElementById('app-header').getBoundingClientRect().bottom <= 1`), 'the header has scrolled off the top');
+    // What the sides are is the first lines of the page: it scrolls off with the header, and each side's button for the whole page floats over its corner.
+    const gone = `(() => { const t = document.getElementById('app-header'), l = document.getElementById('intro-left'), r = document.getElementById('intro-right'); return [t, l, r].map((e) => Math.round(e.getBoundingClientRect().bottom)); })()`;
+    assert.ok((await page.run(gone)).every((b) => b > 0), 'at first the header and the two lines under it are in view');
+    await page.run(`window.scrollTo(0, Math.ceil(document.getElementById('stop-left').getBoundingClientRect().top + scrollY)); true`);
+    assert.ok((await page.run(gone)).every((b) => b <= 1), 'scrolled down, the header and the two lines under it are off the top');
     assert.ok(await page.run(`document.getElementById('stop-left').getBoundingClientRect().top <= 1`), 'the left side is at the top of the screen');
+    for (const side of ['left', 'right']) {
+      const [top, right, paneRight] = await page.run(`(() => { const b = document.querySelector('.max[data-max="${side}"]').getBoundingClientRect(); return [Math.round(b.top), Math.round(b.right), Math.round(document.getElementById('stop-${side}').getBoundingClientRect().right)]; })()`);
+      assert.ok(top >= 0 && top <= 40 && right <= paneRight, `the ${side} side's full-screen button floats in its top right corner (${top}, ${right} of ${paneRight})`);
+    }
     // The street takes the left frame: its title and words are the stop's own label, so what is above the street is one row of controls.
     const box = await page.run(inFrame('stop-editor', `(() => { const r = d.getElementById('street').getBoundingClientRect(); return [Math.round(r.top), Math.round(r.height), d.defaultView.innerHeight, Math.round(r.width), d.defaultView.innerWidth]; })()`));
     assert.ok(box[0] <= 60, `the street starts under one row of controls, at ${box[0]}`);
