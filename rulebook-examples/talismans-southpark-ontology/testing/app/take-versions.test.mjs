@@ -127,7 +127,7 @@ test('the versions page has Take data and Take rules beside Switch, on every ver
 // scroll up"). The current row holds the same buttons, unseen, and "current" sits where its Switch would be.
 test('switching versions moves no row of the versions page: every row holds the same buttons in the same places', async () => {
   const app = await startApp({ engine: 'typescript', port: PORT, env: env() });
-  const page = await openPage(`http://127.0.0.1:${PORT}/versions.html`);
+  const page = await openPage(`http://127.0.0.1:${PORT}/v1/versions.html`);
   const geometry = `[...document.querySelectorAll('#list tr')].map((tr) => { const r = tr.getBoundingClientRect(); return [tr.querySelector('td').textContent, Math.round(r.top), Math.round(r.height)]; })`;
   try {
     await page.size(1300, 900);
@@ -204,5 +204,21 @@ test('the versions page says how many rows the reader changed, not the candidate
     assert.ok(said > 0 && said <= 5, `the page counts the rows that were changed, not ${v.unsaved}: it said ${said}`);
     assert.equal(said, v.shown, 'and says what the view says');
     assert.match(await page.run(`document.getElementById('current').textContent`), new RegExp(`\\b${said} changes?\\b`), 'the line above the list says the same');
+  } finally { await page.close(); app.stop(); }
+});
+
+// Changing to a version goes back to the street (owner, 2026-12-13): in the line of stops a Switch ends on the first stop, where the town is as that version says it.
+test('switching to a version in the line of stops goes back to the street, on that version', async () => {
+  const app = await startApp({ engine: 'typescript', port: PORT + 7, env: env() });
+  const page = await openPage(`http://127.0.0.1:${PORT + 7}/versions.html`);
+  try {
+    await page.size(1300, 900);
+    await app.api('POST', '/api/facts', { subject: 'Kyle', property: 'isFriendOf', object: 'Shelly' });
+    await app.api('POST', '/api/admin/save', { name: 'Shelly is a friend of Kyle' });
+    await page.run('location.reload()');
+    await page.until(`document.querySelectorAll('#list tr').length === 2 && document.querySelector('#list tr.here td').textContent === 'v2'`, 'two versions, at v2');
+    await page.run(`document.querySelector('[data-switch="1"]').click()`);
+    await page.until(`location.pathname === '/v2/' && new URLSearchParams(location.search).get('stop') === 'southpark'`, 'the street');
+    assert.equal(Number((await app.api('GET', '/api/versions')).current), 1, 'and the rows are at version 1');
   } finally { await page.close(); app.stop(); }
 });

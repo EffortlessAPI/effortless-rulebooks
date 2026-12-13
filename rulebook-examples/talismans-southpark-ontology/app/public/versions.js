@@ -124,7 +124,14 @@
     b.disabled = true;
     // The line above the list says which version the rows are at, so a switch that worked says nothing more: a message in the
     // header's tray would push the whole list down the page, and back up when it goes (owner, 2026-12-11).
-    try { const r = await api('POST', `/api/versions/${b.dataset.switch}/switch`); V = r; render(); await H.refresh(); } catch (err) { say(err.message, true); b.disabled = false; }
+    try {
+      const r = await api('POST', `/api/versions/${b.dataset.switch}/switch`);
+      V = r;
+      await H.refresh();
+      // In the line of stops a switch goes back to the first stop, the street: the town as that version says it (owner, 2026-12-13). The previous app's page stays.
+      if ($('app-header').dataset.app === 'v2') { const { stops } = await api('GET', '/api/stops'); location.href = `/v2/?stop=${encodeURIComponent(stops[0].StopId)}`; return; }
+      render();
+    } catch (err) { say(err.message, true); b.disabled = false; }
   });
 
   (async () => {
