@@ -898,6 +898,8 @@
       {"PageTextId": "leave-all-title", "Text": "Take everybody out of the town. Undo brings them back.", "Name": "leave-all-title"},
       {"PageTextId": "leave-all-done", "Text": "Everyone has left town", "Name": "leave-all-done"},
       {"PageTextId": "join-open", "Text": "Move to town", "Name": "join-open"},
+      {"PageTextId": "join-link-title", "Text": "Who joins the town, linked from {name}?", "Name": "join-link-title"},
+      {"PageTextId": "join-none", "Text": "Everybody who could join is in town already", "Name": "join-none"},
       {"PageTextId": "join-title", "Text": "Could join the town: click a portrait to add them", "Name": "join-title"},
       {"PageTextId": "join-add", "Text": "Add {name} to the town", "Name": "join-add"},
       {"PageTextId": "join-done", "Text": "{name} has joined the town", "Name": "join-done"},
