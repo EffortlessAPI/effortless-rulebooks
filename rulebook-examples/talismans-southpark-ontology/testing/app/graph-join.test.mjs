@@ -57,3 +57,29 @@ test('Move to town opens the list of portraits nobody wears; Clear graph switche
     assert.equal((await app.api('GET', '/api/sdlaf')).tables.Individuals.rows.length, 0, 'the town has nobody');
   } finally { await page.close(); app.stop(); }
 });
+
+// An arrow drawn from somebody's ring and dropped on the empty canvas offers the people who could join the town (owner, 2026-12-13): the one picked joins, and the
+// menu of what links the two comes next, as for an arrow dropped on somebody who is there.
+test('an arrow dropped on the empty canvas offers the people who could join, and the one picked is linked from where it was drawn', async () => {
+  const app = await startApp({ engine: 'typescript', port: PORT + 1 });
+  const page = await openPage(`http://127.0.0.1:${PORT + 1}/sdlaf.html?frame=graph&backend=typescript`);
+  try {
+    await page.size(1300, 1100);
+    await page.until(`document.querySelector('#graph [data-node="Randy"]')`, 'the graph');
+    const view = await app.api('GET', '/api/sdlaf');
+    const worn = new Set(view.tables.Individuals.rows.map((r) => r.Portrait).filter(Boolean));
+    const first = view.tables.Portraits.rows.find((r) => !worn.has(r.PortraitId)).PortraitId;
+    const name = first.replace(/([a-z0-9])([A-Z])/g, '$1 $2');
+    const [rx, ry] = await page.run(`(() => { const r = document.querySelector('#graph [data-link-from="Randy"]').getBoundingClientRect(); return [r.left + 1, r.top + r.height / 2]; })()`);
+    const [tx, ty] = await page.run(`(() => { const r = document.getElementById('graph').getBoundingClientRect(); return [r.right - 30, r.top + 30]; })()`);
+    assert.equal(await page.run(`document.elementFromPoint(${tx}, ${ty}).closest('[data-node]')`), null, 'the place it is dropped on is empty canvas');
+    await page.drag(rx, ry, tx, ty);
+    await page.until(visible('#join-pop'), 'the people who could join are offered');
+    assert.ok((await page.run(`document.querySelector('#join-pop h3').textContent`)).includes('Randy'), 'and it says whose arrow it was');
+    const [px, py] = await page.run(centre(`#join-pop [data-join="${first}"]`));
+    await page.click(px, py);
+    await page.until(`document.querySelector('#graph [data-node="${first}"]')`, `${name} joins`);
+    await page.until(`(() => { const m = document.getElementById('link-menu'); return m && !m.hidden && m.textContent.includes('${name}') && m.textContent.includes('Randy'); })()`, 'and the menu of what links Randy and them comes next');
+    assert.equal(await page.run(visible('#join-pop')), false, 'the list goes: it was for this one person');
+  } finally { await page.close(); app.stop(); }
+});

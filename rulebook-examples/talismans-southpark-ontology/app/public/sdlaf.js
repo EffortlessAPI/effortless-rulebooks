@@ -694,15 +694,30 @@
     return p.rows.filter((r) => !worn.has(String(r[p.key]))).sort((a, b) => (Number(a.SortOrder) || 0) - (Number(b.SortOrder) || 0));
   }
   // One of them joins: a new individual with that portrait, named as its id is (the cast's own labels are the ids of their portraits).
-  function join(portraitId) {
+  let joinFrom = null, joinOpenedAt = 0;       // who an arrow was drawn from when the list was opened by dropping it on the canvas (so the new person is linked from them)
+  function join(portraitId, from = null, at = null) {
     const p = portraitTable(), row = p.rows.find((r) => String(r[p.key]) === portraitId);
     if (!row) throw new Error(`There is no portrait ${portraitId}`);
     const label = portraitId.replace(/([a-z0-9])([A-Z])/g, '$1 $2'), edits = [];       // as the cast's own are (Randy, South Park Elementary)
-    named(label, edits);
+    const id = named(label, edits);
     const made = edits.find((e) => e.op === 'insert' && e.table === things().name);
     if (!made) throw new Error(`${label} is in the town already`);
     made.values[portraitLink()] = portraitId;
-    return edit(edits).then(() => say(T('join-done', { name: label })));
+    return edit(edits).then(() => { say(T('join-done', { name: label })); if (from && at) linkMenu(from, id, at); });
+  }
+  // An arrow dropped on the empty canvas offers the people who could join the town: whoever is picked joins and the link from the one it was drawn from is chosen next.
+  function offerJoin(from, e) {
+    const list = document.getElementById('join-pop');
+    if (!list) return null;
+    if (!joinable().length) return say(T('join-none'));
+    joinFrom = from; joinOpenedAt = performance.now();
+    renderJoin();
+    list.style.right = 'auto';
+    list.style.left = `${Math.max(8, Math.min(window.innerWidth - 300, e.clientX - 20))}px`;
+    list.style.top = `${Math.max(8, Math.min(window.innerHeight * 0.4, e.clientY - 10))}px`;
+    list.hidden = false;
+    document.getElementById('join-open')?.setAttribute('aria-expanded', 'true');
+    return null;
   }
   // Beside a stop, above the graph: clear it (the scenario of her page's own button: every fact off, nobody leaves), take everybody out of the town, and a
   // button that opens the list of the portraits that could join (big, and out of the way until it is asked for).
@@ -714,7 +729,7 @@
     open.disabled = !waiting.length;
     if (!waiting.length) list.hidden = true;
     open.setAttribute('aria-expanded', String(!list.hidden));
-    list.innerHTML = `<h3>${esc(T('join-title'))}</h3><div class="join-grid">` + waiting.map((r) => `<button type="button" class="join-item" data-join="${esc(r[key])}" title="${esc(T('join-add', { name: r.DisplayName }))}">` +
+    list.innerHTML = `<h3>${esc(joinFrom && person(joinFrom) ? T('join-link-title', { name: nameOf(joinFrom) }) : T('join-title'))}</h3><div class="join-grid">` + waiting.map((r) => `<button type="button" class="join-item" data-join="${esc(r[key])}" title="${esc(T('join-add', { name: r.DisplayName }))}">` +
       `${r.Image ? `<img src="${esc(r.Image)}" alt="" loading="lazy">` : '<span class="join-blank"></span>'}<span>${esc(String(r[key]).replace(/([a-z0-9])([A-Z])/g, '$1 $2'))}</span></button>`).join('') + '</div>';
   }
   async function clearGraph() {
@@ -733,16 +748,21 @@
     const list = document.getElementById('join-pop'), open = document.getElementById('join-open');
     if (!list) return null;
     if (t.closest('#join-open')) {
+      joinFrom = null; list.style.left = ''; list.style.right = '10px'; renderJoin();
       list.style.top = `${Math.round(open.closest('.graph-bar').getBoundingClientRect().bottom + 6)}px`;       // under the buttons, whatever the frame's shape
       list.hidden = !list.hidden; open.setAttribute('aria-expanded', String(!list.hidden));
       return null;
     }
     const item = t.closest('[data-join]');
-    if (item) return join(item.getAttribute('data-join'));       // the list stays open: several can join
-    if (!t.closest('#join-pop')) { list.hidden = true; open.setAttribute('aria-expanded', 'false'); }
+    if (item) {
+      const from = joinFrom;
+      if (from) { joinFrom = null; list.hidden = true; }          // opened by a dropped arrow: it was for this one person
+      return join(item.getAttribute('data-join'), from, e);       // opened by the button, the list stays open: several can join
+    }
+    if (!t.closest('#join-pop') && performance.now() - joinOpenedAt > 400) { joinFrom = null; list.hidden = true; open.setAttribute('aria-expanded', 'false'); }
     return null;
   });
-  document.addEventListener('keydown', (e) => { const l = document.getElementById('join-pop'); if (e.key === 'Escape' && l && !l.hidden) { l.hidden = true; document.getElementById('join-open')?.setAttribute('aria-expanded', 'false'); } });
+  document.addEventListener('keydown', (e) => { const l = document.getElementById('join-pop'); if (e.key === 'Escape' && l && !l.hidden) { joinFrom = null; l.hidden = true; document.getElementById('join-open')?.setAttribute('aria-expanded', 'false'); } });
   function changePortrait(form) {
     const url = form.querySelector('input[type="text"]').value.trim();
     if (!url) return null;
@@ -1304,7 +1324,7 @@
       const onto = rubber(svgPoint(e));
       rubber(null);
       drag = null;
-      return onto ? linkMenu(id, onto, e) : null;
+      return onto ? linkMenu(id, onto, e) : (GRAPH ? offerJoin(id, e) : null);
     }
     drag = null;
     if (!wasMoved) return select(id, 'graph');
