@@ -137,6 +137,7 @@ test('switching versions moves no row of the versions page: every row holds the 
     await app.api('POST', '/api/admin/save', { name: 'Shelly is a friend of Marvin as well' });
     await page.run('location.reload()');
     await page.until(`document.querySelectorAll('#list tr').length === 3 && document.querySelector('#list tr.here td').textContent === 'v3'`, 'three versions, at v3');
+    await new Promise((r) => setTimeout(r, 1500));   // (the header finishes drawing its line under the page: measured before that, the rows were 36 px higher than after the switch)
     const before = await page.run(geometry);
     assert.equal(new Set(before.map((r) => r[2])).size, 1, `every row is as tall: ${JSON.stringify(before)}`);
     assert.ok(await page.run(`(() => { const m = document.querySelector('tr.here .here-mark').getBoundingClientRect(), b = document.querySelector('tr.here .here-slot .held').getBoundingClientRect(); return Math.abs(m.x - b.x) < 1 && Math.abs(m.width - b.width) < 1; })()`), '"current" sits where Switch is on the other rows');

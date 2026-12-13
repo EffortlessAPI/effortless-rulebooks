@@ -699,7 +699,7 @@ store and no rule engine. Its README maps each fact and rule to its field.
   2026-12-11)**: `POST /api/versions/<n>/take/data|rules` (`takeFromVersion` in `server.js`) lays
   just a version's facts over today's rules, or just its rules over today's facts, as unsaved changes (no `settle`), so Save names the
   combination as the next version, or goes to the version that already says the same (the pending row's `twin`). Which tables are the
-  facts and which the rules are the `__meta__` rows `version-fact-tables` and `version-rule-tables`, read from **version 1** (a saved
+  facts and which the rules are the `__meta__` rows `version-fact-tables` and `version-rule-tables` (which holds `Graphs` since 2026-12-12, so the big-school setting is a rule: Just Rules moves it, Just Data leaves it, owner: "a small school should get big by moving the rules, and a big school small by just changing the data"), read from **version 1** (a saved
   version's own `__meta__` is its content and may predate them); every other table (words, layout) is untouched. After the rows are laid
   `syncCandidates` runs; stated facts it would drop (`lostStated`: no property or person left to stand on) make the take refuse, by name,
   with nothing changed. Known limit: Switch lays a version's `PageTexts` too, so a saved version that predates a new page text lacks it.
