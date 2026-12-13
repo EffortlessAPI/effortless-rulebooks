@@ -87,6 +87,20 @@ const owl = createOwl({ ws, concepts });
 // The model's rows are her facts as of the ontology's last change (town.level()); the same
 // engines compute them, from the model's own generated code and database.
 const model = new Workspace(SDLAF_FILE);
+// A page is read from disk at every visit, but a running app holds its rulebooks as they were when it started: a page made after that asks for words (PageTexts)
+// the app never had, and stops with "no page text" (owner, 2026-12-13, the third time). The words a running app lacks are taken from the rulebook file itself, read
+// again when the file changes; the words it has (and any a reader changed) are never replaced.
+const wordsOfFile = (() => {
+  const seen = new Map();
+  return (file) => {
+    const at = fs.statSync(file).mtimeMs, kept = seen.get(file);
+    if (kept && kept.at === at) return kept.words;
+    const words = Object.fromEntries((JSON.parse(fs.readFileSync(file, 'utf8')).PageTexts?.data ?? []).map((r) => [r.PageTextId, r.Text]));
+    seen.set(file, { at, words });
+    return words;
+  };
+})();
+const textsOf = (workspace, file) => ({ ...wordsOfFile(file), ...Object.fromEntries(workspace.rows('PageTexts').map((r) => [r.PageTextId, r.Text])) });
 const modelEngines = createEngines({ ws: model, projectDir: SDLAF_DIR, repoRoot: REPO, databaseUrl: SDLAF_DATABASE_URL, engineRows: () => ws.rows('Engines') });
 const town = createSdlaf({ hub: ws, sdlaf: model, explainer, syncCandidates });
 // The model's rulebook editor follows the town, but only when somebody goes to it (owner, 2026-12-10: "leave the editor out of all
@@ -321,7 +335,7 @@ app.get('/api/frame', route(async (req) => {
   const form = String(req.query.form ?? '');
   const editor = editorOf(req);
   await takeFiles(engineOf(req));
-  return { texts: Object.fromEntries(ws.rows('PageTexts').map((r) => [r.PageTextId, r.Text])),
+  return { texts: textsOf(ws, HUB),
     engines: await (form === 'sdlaf' ? modelEngines : engines).list(), defaultId: engines.defaultId(),
     tools: explainer.tools(form), editor: await editorState(editor), ...fileState(), pending: await pendingVersion() };
 }));
@@ -859,9 +873,9 @@ async function takeFiles(engine) {
 // from the model's own generated code, and an edit made here is stated back as her facts
 // (app/lib/sdlaf.mjs). The page's words are the model's own PageTexts and its field names.
 const modelText = (key) => {
-  const row = model.get('PageTexts', key);
-  if (!row) throw new Error(`The SDLAF rulebook has no page text "${key}"`);
-  return row.Text;
+  const text = textsOf(model, SDLAF_FILE)[key];
+  if (text == null) throw new Error(`The SDLAF rulebook has no page text "${key}"`);
+  return text;
 };
 const modelEngineOf = (req) => modelEngines.get(req.get('X-ERB-Backend') || req.query.backend || engines.defaultId());
 const fieldInfo = (f) => ({ name: f.name, type: f.type, datatype: f.datatype, stored: f.stored, nullable: f.nullable, relatedTo: f.relatedTo, formula: f.formula, description: f.description });
@@ -886,7 +900,7 @@ async function townView(req) {
   const said = outcome(s, raw);
   const id = req.get('X-ERB-Backend') || req.query.backend || engines.defaultId();
   return {
-    texts: Object.fromEntries(s.rows('PageTexts').map((r) => [r.PageTextId, r.Text])),
+    texts: textsOf(s, SDLAF_FILE),
     tables, patterns: patterns(s).rows, conclusions: [...said.conclusions].sort(), contradictions: [...said.contradictions].sort(),
     engine: id, engines: await modelEngines.list(), ms,
     unsaved: { ontology: ws.changes().total, model: s.changes().total }, conflict: conflict(), version: ws.rulebookVersion(), modelVersion: s.rulebookVersion(), hash: contentHash(ws.hub, ws.saved), file: modelFileName,
