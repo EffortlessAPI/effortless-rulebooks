@@ -506,7 +506,7 @@
       {
         "ReasoningId": "south-park",
         "Label": "South Park",
-        "BigSchoolMinSize": 3,
+        "BigSchoolMinSize": 2,
         "InverseIsOn": true,
         "SymmetricIsOn": true,
         "ChainIsOn": false,
@@ -1153,8 +1153,8 @@
         "Portrait": "Marvin",
         "IsAssertedPerson": false,
         "IsAssertedSchool": false,
-        "Age": null,
-        "IsAssertedStudent": false
+        "IsAssertedStudent": false,
+        "Age": null
       },
       {
         "IndividualId": "Randy",
@@ -1164,8 +1164,8 @@
         "Portrait": "Randy",
         "IsAssertedPerson": false,
         "IsAssertedSchool": false,
-        "Age": null,
-        "IsAssertedStudent": false
+        "IsAssertedStudent": false,
+        "Age": null
       },
       {
         "IndividualId": "Stan",
@@ -1175,8 +1175,8 @@
         "Portrait": "Stan",
         "IsAssertedPerson": true,
         "IsAssertedSchool": false,
-        "Age": 10,
-        "IsAssertedStudent": false
+        "IsAssertedStudent": false,
+        "Age": 10
       },
       {
         "IndividualId": "Sharon",
@@ -1186,8 +1186,8 @@
         "Portrait": "Sharon",
         "IsAssertedPerson": false,
         "IsAssertedSchool": false,
-        "Age": null,
-        "IsAssertedStudent": false
+        "IsAssertedStudent": false,
+        "Age": null
       },
       {
         "IndividualId": "Shelly",
@@ -1197,8 +1197,8 @@
         "Portrait": "Shelly",
         "IsAssertedPerson": false,
         "IsAssertedSchool": false,
-        "Age": null,
-        "IsAssertedStudent": false
+        "IsAssertedStudent": false,
+        "Age": null
       },
       {
         "IndividualId": "Kyle",
@@ -1208,8 +1208,8 @@
         "Portrait": "Kyle",
         "IsAssertedPerson": false,
         "IsAssertedSchool": false,
-        "Age": null,
-        "IsAssertedStudent": false
+        "IsAssertedStudent": false,
+        "Age": null
       },
       {
         "IndividualId": "SouthParkElementary",
@@ -1219,8 +1219,19 @@
         "Portrait": "SouthParkElementary",
         "IsAssertedPerson": false,
         "IsAssertedSchool": false,
-        "Age": null,
-        "IsAssertedStudent": false
+        "IsAssertedStudent": false,
+        "Age": null
+      },
+      {
+        "IndividualId": "NorthParkHigh",
+        "Label": "North Park High",
+        "SortOrder": 8,
+        "Reasoning": "south-park",
+        "Portrait": null,
+        "IsAssertedPerson": false,
+        "IsAssertedSchool": true,
+        "IsAssertedStudent": false,
+        "Age": null
       }
     ]
   },
@@ -2250,11 +2261,19 @@
         "IsStated": false
       },
       {
+        "AncestryId": "Marvin|isAncestorOf|NorthParkHigh",
+        "Reasoning": "south-park",
+        "Ancestor": "Marvin",
+        "Descendant": "NorthParkHigh",
+        "PairNumber": 8,
+        "IsStated": false
+      },
+      {
         "AncestryId": "Randy|isAncestorOf|Marvin",
         "Reasoning": "south-park",
         "Ancestor": "Randy",
         "Descendant": "Marvin",
-        "PairNumber": 8,
+        "PairNumber": 9,
         "IsStated": false
       },
       {
@@ -2262,7 +2281,7 @@
         "Reasoning": "south-park",
         "Ancestor": "Randy",
         "Descendant": "Stan",
-        "PairNumber": 10,
+        "PairNumber": 11,
         "IsStated": false
       },
       {
@@ -2270,7 +2289,7 @@
         "Reasoning": "south-park",
         "Ancestor": "Randy",
         "Descendant": "Sharon",
-        "PairNumber": 11,
+        "PairNumber": 12,
         "IsStated": false
       },
       {
@@ -2278,7 +2297,7 @@
         "Reasoning": "south-park",
         "Ancestor": "Randy",
         "Descendant": "Shelly",
-        "PairNumber": 12,
+        "PairNumber": 13,
         "IsStated": false
       },
       {
@@ -2286,7 +2305,7 @@
         "Reasoning": "south-park",
         "Ancestor": "Randy",
         "Descendant": "Kyle",
-        "PairNumber": 13,
+        "PairNumber": 14,
         "IsStated": false
       },
       {
@@ -2294,7 +2313,15 @@
         "Reasoning": "south-park",
         "Ancestor": "Randy",
         "Descendant": "SouthParkElementary",
-        "PairNumber": 14,
+        "PairNumber": 15,
+        "IsStated": false
+      },
+      {
+        "AncestryId": "Randy|isAncestorOf|NorthParkHigh",
+        "Reasoning": "south-park",
+        "Ancestor": "Randy",
+        "Descendant": "NorthParkHigh",
+        "PairNumber": 16,
         "IsStated": false
       },
       {
@@ -2302,7 +2329,7 @@
         "Reasoning": "south-park",
         "Ancestor": "Stan",
         "Descendant": "Marvin",
-        "PairNumber": 15,
+        "PairNumber": 17,
         "IsStated": false
       },
       {
@@ -2310,7 +2337,7 @@
         "Reasoning": "south-park",
         "Ancestor": "Stan",
         "Descendant": "Randy",
-        "PairNumber": 16,
+        "PairNumber": 18,
         "IsStated": false
       },
       {
@@ -2318,7 +2345,7 @@
         "Reasoning": "south-park",
         "Ancestor": "Stan",
         "Descendant": "Sharon",
-        "PairNumber": 18,
+        "PairNumber": 20,
         "IsStated": false
       },
       {
@@ -2326,7 +2353,7 @@
         "Reasoning": "south-park",
         "Ancestor": "Stan",
         "Descendant": "Shelly",
-        "PairNumber": 19,
+        "PairNumber": 21,
         "IsStated": false
       },
       {
@@ -2334,7 +2361,7 @@
         "Reasoning": "south-park",
         "Ancestor": "Stan",
         "Descendant": "Kyle",
-        "PairNumber": 20,
+        "PairNumber": 22,
         "IsStated": false
       },
       {
@@ -2342,7 +2369,15 @@
         "Reasoning": "south-park",
         "Ancestor": "Stan",
         "Descendant": "SouthParkElementary",
-        "PairNumber": 21,
+        "PairNumber": 23,
+        "IsStated": false
+      },
+      {
+        "AncestryId": "Stan|isAncestorOf|NorthParkHigh",
+        "Reasoning": "south-park",
+        "Ancestor": "Stan",
+        "Descendant": "NorthParkHigh",
+        "PairNumber": 24,
         "IsStated": false
       },
       {
@@ -2350,7 +2385,7 @@
         "Reasoning": "south-park",
         "Ancestor": "Sharon",
         "Descendant": "Marvin",
-        "PairNumber": 22,
+        "PairNumber": 25,
         "IsStated": false
       },
       {
@@ -2358,7 +2393,7 @@
         "Reasoning": "south-park",
         "Ancestor": "Sharon",
         "Descendant": "Randy",
-        "PairNumber": 23,
+        "PairNumber": 26,
         "IsStated": false
       },
       {
@@ -2366,7 +2401,7 @@
         "Reasoning": "south-park",
         "Ancestor": "Sharon",
         "Descendant": "Stan",
-        "PairNumber": 24,
+        "PairNumber": 27,
         "IsStated": false
       },
       {
@@ -2374,7 +2409,7 @@
         "Reasoning": "south-park",
         "Ancestor": "Sharon",
         "Descendant": "Shelly",
-        "PairNumber": 26,
+        "PairNumber": 29,
         "IsStated": false
       },
       {
@@ -2382,7 +2417,7 @@
         "Reasoning": "south-park",
         "Ancestor": "Sharon",
         "Descendant": "Kyle",
-        "PairNumber": 27,
+        "PairNumber": 30,
         "IsStated": false
       },
       {
@@ -2390,7 +2425,15 @@
         "Reasoning": "south-park",
         "Ancestor": "Sharon",
         "Descendant": "SouthParkElementary",
-        "PairNumber": 28,
+        "PairNumber": 31,
+        "IsStated": false
+      },
+      {
+        "AncestryId": "Sharon|isAncestorOf|NorthParkHigh",
+        "Reasoning": "south-park",
+        "Ancestor": "Sharon",
+        "Descendant": "NorthParkHigh",
+        "PairNumber": 32,
         "IsStated": false
       },
       {
@@ -2398,7 +2441,7 @@
         "Reasoning": "south-park",
         "Ancestor": "Shelly",
         "Descendant": "Marvin",
-        "PairNumber": 29,
+        "PairNumber": 33,
         "IsStated": false
       },
       {
@@ -2406,7 +2449,7 @@
         "Reasoning": "south-park",
         "Ancestor": "Shelly",
         "Descendant": "Randy",
-        "PairNumber": 30,
+        "PairNumber": 34,
         "IsStated": false
       },
       {
@@ -2414,7 +2457,7 @@
         "Reasoning": "south-park",
         "Ancestor": "Shelly",
         "Descendant": "Stan",
-        "PairNumber": 31,
+        "PairNumber": 35,
         "IsStated": false
       },
       {
@@ -2422,7 +2465,7 @@
         "Reasoning": "south-park",
         "Ancestor": "Shelly",
         "Descendant": "Sharon",
-        "PairNumber": 32,
+        "PairNumber": 36,
         "IsStated": false
       },
       {
@@ -2430,7 +2473,7 @@
         "Reasoning": "south-park",
         "Ancestor": "Shelly",
         "Descendant": "Kyle",
-        "PairNumber": 34,
+        "PairNumber": 38,
         "IsStated": false
       },
       {
@@ -2438,7 +2481,15 @@
         "Reasoning": "south-park",
         "Ancestor": "Shelly",
         "Descendant": "SouthParkElementary",
-        "PairNumber": 35,
+        "PairNumber": 39,
+        "IsStated": false
+      },
+      {
+        "AncestryId": "Shelly|isAncestorOf|NorthParkHigh",
+        "Reasoning": "south-park",
+        "Ancestor": "Shelly",
+        "Descendant": "NorthParkHigh",
+        "PairNumber": 40,
         "IsStated": false
       },
       {
@@ -2446,7 +2497,7 @@
         "Reasoning": "south-park",
         "Ancestor": "Kyle",
         "Descendant": "Marvin",
-        "PairNumber": 36,
+        "PairNumber": 41,
         "IsStated": false
       },
       {
@@ -2454,7 +2505,7 @@
         "Reasoning": "south-park",
         "Ancestor": "Kyle",
         "Descendant": "Randy",
-        "PairNumber": 37,
+        "PairNumber": 42,
         "IsStated": false
       },
       {
@@ -2462,7 +2513,7 @@
         "Reasoning": "south-park",
         "Ancestor": "Kyle",
         "Descendant": "Stan",
-        "PairNumber": 38,
+        "PairNumber": 43,
         "IsStated": false
       },
       {
@@ -2470,7 +2521,7 @@
         "Reasoning": "south-park",
         "Ancestor": "Kyle",
         "Descendant": "Sharon",
-        "PairNumber": 39,
+        "PairNumber": 44,
         "IsStated": false
       },
       {
@@ -2478,7 +2529,7 @@
         "Reasoning": "south-park",
         "Ancestor": "Kyle",
         "Descendant": "Shelly",
-        "PairNumber": 40,
+        "PairNumber": 45,
         "IsStated": false
       },
       {
@@ -2486,7 +2537,15 @@
         "Reasoning": "south-park",
         "Ancestor": "Kyle",
         "Descendant": "SouthParkElementary",
-        "PairNumber": 42,
+        "PairNumber": 47,
+        "IsStated": false
+      },
+      {
+        "AncestryId": "Kyle|isAncestorOf|NorthParkHigh",
+        "Reasoning": "south-park",
+        "Ancestor": "Kyle",
+        "Descendant": "NorthParkHigh",
+        "PairNumber": 48,
         "IsStated": false
       },
       {
@@ -2494,7 +2553,7 @@
         "Reasoning": "south-park",
         "Ancestor": "SouthParkElementary",
         "Descendant": "Marvin",
-        "PairNumber": 43,
+        "PairNumber": 49,
         "IsStated": false
       },
       {
@@ -2502,7 +2561,7 @@
         "Reasoning": "south-park",
         "Ancestor": "SouthParkElementary",
         "Descendant": "Randy",
-        "PairNumber": 44,
+        "PairNumber": 50,
         "IsStated": false
       },
       {
@@ -2510,7 +2569,7 @@
         "Reasoning": "south-park",
         "Ancestor": "SouthParkElementary",
         "Descendant": "Stan",
-        "PairNumber": 45,
+        "PairNumber": 51,
         "IsStated": false
       },
       {
@@ -2518,7 +2577,7 @@
         "Reasoning": "south-park",
         "Ancestor": "SouthParkElementary",
         "Descendant": "Sharon",
-        "PairNumber": 46,
+        "PairNumber": 52,
         "IsStated": false
       },
       {
@@ -2526,7 +2585,7 @@
         "Reasoning": "south-park",
         "Ancestor": "SouthParkElementary",
         "Descendant": "Shelly",
-        "PairNumber": 47,
+        "PairNumber": 53,
         "IsStated": false
       },
       {
@@ -2534,7 +2593,71 @@
         "Reasoning": "south-park",
         "Ancestor": "SouthParkElementary",
         "Descendant": "Kyle",
-        "PairNumber": 48,
+        "PairNumber": 54,
+        "IsStated": false
+      },
+      {
+        "AncestryId": "SouthParkElementary|isAncestorOf|NorthParkHigh",
+        "Reasoning": "south-park",
+        "Ancestor": "SouthParkElementary",
+        "Descendant": "NorthParkHigh",
+        "PairNumber": 56,
+        "IsStated": false
+      },
+      {
+        "AncestryId": "NorthParkHigh|isAncestorOf|Marvin",
+        "Reasoning": "south-park",
+        "Ancestor": "NorthParkHigh",
+        "Descendant": "Marvin",
+        "PairNumber": 57,
+        "IsStated": false
+      },
+      {
+        "AncestryId": "NorthParkHigh|isAncestorOf|Randy",
+        "Reasoning": "south-park",
+        "Ancestor": "NorthParkHigh",
+        "Descendant": "Randy",
+        "PairNumber": 58,
+        "IsStated": false
+      },
+      {
+        "AncestryId": "NorthParkHigh|isAncestorOf|Stan",
+        "Reasoning": "south-park",
+        "Ancestor": "NorthParkHigh",
+        "Descendant": "Stan",
+        "PairNumber": 59,
+        "IsStated": false
+      },
+      {
+        "AncestryId": "NorthParkHigh|isAncestorOf|Sharon",
+        "Reasoning": "south-park",
+        "Ancestor": "NorthParkHigh",
+        "Descendant": "Sharon",
+        "PairNumber": 60,
+        "IsStated": false
+      },
+      {
+        "AncestryId": "NorthParkHigh|isAncestorOf|Shelly",
+        "Reasoning": "south-park",
+        "Ancestor": "NorthParkHigh",
+        "Descendant": "Shelly",
+        "PairNumber": 61,
+        "IsStated": false
+      },
+      {
+        "AncestryId": "NorthParkHigh|isAncestorOf|Kyle",
+        "Reasoning": "south-park",
+        "Ancestor": "NorthParkHigh",
+        "Descendant": "Kyle",
+        "PairNumber": 62,
+        "IsStated": false
+      },
+      {
+        "AncestryId": "NorthParkHigh|isAncestorOf|SouthParkElementary",
+        "Reasoning": "south-park",
+        "Ancestor": "NorthParkHigh",
+        "Descendant": "SouthParkElementary",
+        "PairNumber": 63,
         "IsStated": false
       }
     ]
@@ -2740,7 +2863,7 @@
         "Upper": "Marvin|isAncestorOf|Randy",
         "Lower": "Randy|isAncestorOf|Stan",
         "Whole": "Marvin|isAncestorOf|Stan",
-        "PathNumber": 8
+        "PathNumber": 9
       },
       {
         "AncestryPathId": "Marvin|isAncestorOf|Randy then Randy|isAncestorOf|Sharon",
@@ -2748,7 +2871,7 @@
         "Upper": "Marvin|isAncestorOf|Randy",
         "Lower": "Randy|isAncestorOf|Sharon",
         "Whole": "Marvin|isAncestorOf|Sharon",
-        "PathNumber": 9
+        "PathNumber": 10
       },
       {
         "AncestryPathId": "Marvin|isAncestorOf|Randy then Randy|isAncestorOf|Shelly",
@@ -2756,7 +2879,7 @@
         "Upper": "Marvin|isAncestorOf|Randy",
         "Lower": "Randy|isAncestorOf|Shelly",
         "Whole": "Marvin|isAncestorOf|Shelly",
-        "PathNumber": 10
+        "PathNumber": 11
       },
       {
         "AncestryPathId": "Marvin|isAncestorOf|Randy then Randy|isAncestorOf|Kyle",
@@ -2764,7 +2887,7 @@
         "Upper": "Marvin|isAncestorOf|Randy",
         "Lower": "Randy|isAncestorOf|Kyle",
         "Whole": "Marvin|isAncestorOf|Kyle",
-        "PathNumber": 11
+        "PathNumber": 12
       },
       {
         "AncestryPathId": "Marvin|isAncestorOf|Randy then Randy|isAncestorOf|SouthParkElementary",
@@ -2772,7 +2895,15 @@
         "Upper": "Marvin|isAncestorOf|Randy",
         "Lower": "Randy|isAncestorOf|SouthParkElementary",
         "Whole": "Marvin|isAncestorOf|SouthParkElementary",
-        "PathNumber": 12
+        "PathNumber": 13
+      },
+      {
+        "AncestryPathId": "Marvin|isAncestorOf|Randy then Randy|isAncestorOf|NorthParkHigh",
+        "Reasoning": "south-park",
+        "Upper": "Marvin|isAncestorOf|Randy",
+        "Lower": "Randy|isAncestorOf|NorthParkHigh",
+        "Whole": "Marvin|isAncestorOf|NorthParkHigh",
+        "PathNumber": 14
       },
       {
         "AncestryPathId": "Marvin|isAncestorOf|Stan then Stan|isAncestorOf|Randy",
@@ -2780,7 +2911,7 @@
         "Upper": "Marvin|isAncestorOf|Stan",
         "Lower": "Stan|isAncestorOf|Randy",
         "Whole": "Marvin|isAncestorOf|Randy",
-        "PathNumber": 56
+        "PathNumber": 72
       },
       {
         "AncestryPathId": "Marvin|isAncestorOf|Stan then Stan|isAncestorOf|Sharon",
@@ -2788,7 +2919,7 @@
         "Upper": "Marvin|isAncestorOf|Stan",
         "Lower": "Stan|isAncestorOf|Sharon",
         "Whole": "Marvin|isAncestorOf|Sharon",
-        "PathNumber": 57
+        "PathNumber": 73
       },
       {
         "AncestryPathId": "Marvin|isAncestorOf|Stan then Stan|isAncestorOf|Shelly",
@@ -2796,7 +2927,7 @@
         "Upper": "Marvin|isAncestorOf|Stan",
         "Lower": "Stan|isAncestorOf|Shelly",
         "Whole": "Marvin|isAncestorOf|Shelly",
-        "PathNumber": 58
+        "PathNumber": 74
       },
       {
         "AncestryPathId": "Marvin|isAncestorOf|Stan then Stan|isAncestorOf|Kyle",
@@ -2804,7 +2935,7 @@
         "Upper": "Marvin|isAncestorOf|Stan",
         "Lower": "Stan|isAncestorOf|Kyle",
         "Whole": "Marvin|isAncestorOf|Kyle",
-        "PathNumber": 59
+        "PathNumber": 75
       },
       {
         "AncestryPathId": "Marvin|isAncestorOf|Stan then Stan|isAncestorOf|SouthParkElementary",
@@ -2812,7 +2943,15 @@
         "Upper": "Marvin|isAncestorOf|Stan",
         "Lower": "Stan|isAncestorOf|SouthParkElementary",
         "Whole": "Marvin|isAncestorOf|SouthParkElementary",
-        "PathNumber": 60
+        "PathNumber": 76
+      },
+      {
+        "AncestryPathId": "Marvin|isAncestorOf|Stan then Stan|isAncestorOf|NorthParkHigh",
+        "Reasoning": "south-park",
+        "Upper": "Marvin|isAncestorOf|Stan",
+        "Lower": "Stan|isAncestorOf|NorthParkHigh",
+        "Whole": "Marvin|isAncestorOf|NorthParkHigh",
+        "PathNumber": 77
       },
       {
         "AncestryPathId": "Marvin|isAncestorOf|Sharon then Sharon|isAncestorOf|Randy",
@@ -2820,7 +2959,7 @@
         "Upper": "Marvin|isAncestorOf|Sharon",
         "Lower": "Sharon|isAncestorOf|Randy",
         "Whole": "Marvin|isAncestorOf|Randy",
-        "PathNumber": 104
+        "PathNumber": 135
       },
       {
         "AncestryPathId": "Marvin|isAncestorOf|Sharon then Sharon|isAncestorOf|Stan",
@@ -2828,7 +2967,7 @@
         "Upper": "Marvin|isAncestorOf|Sharon",
         "Lower": "Sharon|isAncestorOf|Stan",
         "Whole": "Marvin|isAncestorOf|Stan",
-        "PathNumber": 105
+        "PathNumber": 136
       },
       {
         "AncestryPathId": "Marvin|isAncestorOf|Sharon then Sharon|isAncestorOf|Shelly",
@@ -2836,7 +2975,7 @@
         "Upper": "Marvin|isAncestorOf|Sharon",
         "Lower": "Sharon|isAncestorOf|Shelly",
         "Whole": "Marvin|isAncestorOf|Shelly",
-        "PathNumber": 106
+        "PathNumber": 137
       },
       {
         "AncestryPathId": "Marvin|isAncestorOf|Sharon then Sharon|isAncestorOf|Kyle",
@@ -2844,7 +2983,7 @@
         "Upper": "Marvin|isAncestorOf|Sharon",
         "Lower": "Sharon|isAncestorOf|Kyle",
         "Whole": "Marvin|isAncestorOf|Kyle",
-        "PathNumber": 107
+        "PathNumber": 138
       },
       {
         "AncestryPathId": "Marvin|isAncestorOf|Sharon then Sharon|isAncestorOf|SouthParkElementary",
@@ -2852,7 +2991,15 @@
         "Upper": "Marvin|isAncestorOf|Sharon",
         "Lower": "Sharon|isAncestorOf|SouthParkElementary",
         "Whole": "Marvin|isAncestorOf|SouthParkElementary",
-        "PathNumber": 108
+        "PathNumber": 139
+      },
+      {
+        "AncestryPathId": "Marvin|isAncestorOf|Sharon then Sharon|isAncestorOf|NorthParkHigh",
+        "Reasoning": "south-park",
+        "Upper": "Marvin|isAncestorOf|Sharon",
+        "Lower": "Sharon|isAncestorOf|NorthParkHigh",
+        "Whole": "Marvin|isAncestorOf|NorthParkHigh",
+        "PathNumber": 140
       },
       {
         "AncestryPathId": "Marvin|isAncestorOf|Shelly then Shelly|isAncestorOf|Randy",
@@ -2860,7 +3007,7 @@
         "Upper": "Marvin|isAncestorOf|Shelly",
         "Lower": "Shelly|isAncestorOf|Randy",
         "Whole": "Marvin|isAncestorOf|Randy",
-        "PathNumber": 152
+        "PathNumber": 198
       },
       {
         "AncestryPathId": "Marvin|isAncestorOf|Shelly then Shelly|isAncestorOf|Stan",
@@ -2868,7 +3015,7 @@
         "Upper": "Marvin|isAncestorOf|Shelly",
         "Lower": "Shelly|isAncestorOf|Stan",
         "Whole": "Marvin|isAncestorOf|Stan",
-        "PathNumber": 153
+        "PathNumber": 199
       },
       {
         "AncestryPathId": "Marvin|isAncestorOf|Shelly then Shelly|isAncestorOf|Sharon",
@@ -2876,7 +3023,7 @@
         "Upper": "Marvin|isAncestorOf|Shelly",
         "Lower": "Shelly|isAncestorOf|Sharon",
         "Whole": "Marvin|isAncestorOf|Sharon",
-        "PathNumber": 154
+        "PathNumber": 200
       },
       {
         "AncestryPathId": "Marvin|isAncestorOf|Shelly then Shelly|isAncestorOf|Kyle",
@@ -2884,7 +3031,7 @@
         "Upper": "Marvin|isAncestorOf|Shelly",
         "Lower": "Shelly|isAncestorOf|Kyle",
         "Whole": "Marvin|isAncestorOf|Kyle",
-        "PathNumber": 155
+        "PathNumber": 201
       },
       {
         "AncestryPathId": "Marvin|isAncestorOf|Shelly then Shelly|isAncestorOf|SouthParkElementary",
@@ -2892,7 +3039,15 @@
         "Upper": "Marvin|isAncestorOf|Shelly",
         "Lower": "Shelly|isAncestorOf|SouthParkElementary",
         "Whole": "Marvin|isAncestorOf|SouthParkElementary",
-        "PathNumber": 156
+        "PathNumber": 202
+      },
+      {
+        "AncestryPathId": "Marvin|isAncestorOf|Shelly then Shelly|isAncestorOf|NorthParkHigh",
+        "Reasoning": "south-park",
+        "Upper": "Marvin|isAncestorOf|Shelly",
+        "Lower": "Shelly|isAncestorOf|NorthParkHigh",
+        "Whole": "Marvin|isAncestorOf|NorthParkHigh",
+        "PathNumber": 203
       },
       {
         "AncestryPathId": "Marvin|isAncestorOf|Kyle then Kyle|isAncestorOf|Randy",
@@ -2900,7 +3055,7 @@
         "Upper": "Marvin|isAncestorOf|Kyle",
         "Lower": "Kyle|isAncestorOf|Randy",
         "Whole": "Marvin|isAncestorOf|Randy",
-        "PathNumber": 200
+        "PathNumber": 261
       },
       {
         "AncestryPathId": "Marvin|isAncestorOf|Kyle then Kyle|isAncestorOf|Stan",
@@ -2908,7 +3063,7 @@
         "Upper": "Marvin|isAncestorOf|Kyle",
         "Lower": "Kyle|isAncestorOf|Stan",
         "Whole": "Marvin|isAncestorOf|Stan",
-        "PathNumber": 201
+        "PathNumber": 262
       },
       {
         "AncestryPathId": "Marvin|isAncestorOf|Kyle then Kyle|isAncestorOf|Sharon",
@@ -2916,7 +3071,7 @@
         "Upper": "Marvin|isAncestorOf|Kyle",
         "Lower": "Kyle|isAncestorOf|Sharon",
         "Whole": "Marvin|isAncestorOf|Sharon",
-        "PathNumber": 202
+        "PathNumber": 263
       },
       {
         "AncestryPathId": "Marvin|isAncestorOf|Kyle then Kyle|isAncestorOf|Shelly",
@@ -2924,7 +3079,7 @@
         "Upper": "Marvin|isAncestorOf|Kyle",
         "Lower": "Kyle|isAncestorOf|Shelly",
         "Whole": "Marvin|isAncestorOf|Shelly",
-        "PathNumber": 203
+        "PathNumber": 264
       },
       {
         "AncestryPathId": "Marvin|isAncestorOf|Kyle then Kyle|isAncestorOf|SouthParkElementary",
@@ -2932,7 +3087,15 @@
         "Upper": "Marvin|isAncestorOf|Kyle",
         "Lower": "Kyle|isAncestorOf|SouthParkElementary",
         "Whole": "Marvin|isAncestorOf|SouthParkElementary",
-        "PathNumber": 204
+        "PathNumber": 265
+      },
+      {
+        "AncestryPathId": "Marvin|isAncestorOf|Kyle then Kyle|isAncestorOf|NorthParkHigh",
+        "Reasoning": "south-park",
+        "Upper": "Marvin|isAncestorOf|Kyle",
+        "Lower": "Kyle|isAncestorOf|NorthParkHigh",
+        "Whole": "Marvin|isAncestorOf|NorthParkHigh",
+        "PathNumber": 266
       },
       {
         "AncestryPathId": "Marvin|isAncestorOf|SouthParkElementary then SouthParkElementary|isAncestorOf|Randy",
@@ -2940,7 +3103,7 @@
         "Upper": "Marvin|isAncestorOf|SouthParkElementary",
         "Lower": "SouthParkElementary|isAncestorOf|Randy",
         "Whole": "Marvin|isAncestorOf|Randy",
-        "PathNumber": 248
+        "PathNumber": 324
       },
       {
         "AncestryPathId": "Marvin|isAncestorOf|SouthParkElementary then SouthParkElementary|isAncestorOf|Stan",
@@ -2948,7 +3111,7 @@
         "Upper": "Marvin|isAncestorOf|SouthParkElementary",
         "Lower": "SouthParkElementary|isAncestorOf|Stan",
         "Whole": "Marvin|isAncestorOf|Stan",
-        "PathNumber": 249
+        "PathNumber": 325
       },
       {
         "AncestryPathId": "Marvin|isAncestorOf|SouthParkElementary then SouthParkElementary|isAncestorOf|Sharon",
@@ -2956,7 +3119,7 @@
         "Upper": "Marvin|isAncestorOf|SouthParkElementary",
         "Lower": "SouthParkElementary|isAncestorOf|Sharon",
         "Whole": "Marvin|isAncestorOf|Sharon",
-        "PathNumber": 250
+        "PathNumber": 326
       },
       {
         "AncestryPathId": "Marvin|isAncestorOf|SouthParkElementary then SouthParkElementary|isAncestorOf|Shelly",
@@ -2964,7 +3127,7 @@
         "Upper": "Marvin|isAncestorOf|SouthParkElementary",
         "Lower": "SouthParkElementary|isAncestorOf|Shelly",
         "Whole": "Marvin|isAncestorOf|Shelly",
-        "PathNumber": 251
+        "PathNumber": 327
       },
       {
         "AncestryPathId": "Marvin|isAncestorOf|SouthParkElementary then SouthParkElementary|isAncestorOf|Kyle",
@@ -2972,7 +3135,63 @@
         "Upper": "Marvin|isAncestorOf|SouthParkElementary",
         "Lower": "SouthParkElementary|isAncestorOf|Kyle",
         "Whole": "Marvin|isAncestorOf|Kyle",
-        "PathNumber": 252
+        "PathNumber": 328
+      },
+      {
+        "AncestryPathId": "Marvin|isAncestorOf|SouthParkElementary then SouthParkElementary|isAncestorOf|NorthParkHigh",
+        "Reasoning": "south-park",
+        "Upper": "Marvin|isAncestorOf|SouthParkElementary",
+        "Lower": "SouthParkElementary|isAncestorOf|NorthParkHigh",
+        "Whole": "Marvin|isAncestorOf|NorthParkHigh",
+        "PathNumber": 329
+      },
+      {
+        "AncestryPathId": "Marvin|isAncestorOf|NorthParkHigh then NorthParkHigh|isAncestorOf|Randy",
+        "Reasoning": "south-park",
+        "Upper": "Marvin|isAncestorOf|NorthParkHigh",
+        "Lower": "NorthParkHigh|isAncestorOf|Randy",
+        "Whole": "Marvin|isAncestorOf|Randy",
+        "PathNumber": 387
+      },
+      {
+        "AncestryPathId": "Marvin|isAncestorOf|NorthParkHigh then NorthParkHigh|isAncestorOf|Stan",
+        "Reasoning": "south-park",
+        "Upper": "Marvin|isAncestorOf|NorthParkHigh",
+        "Lower": "NorthParkHigh|isAncestorOf|Stan",
+        "Whole": "Marvin|isAncestorOf|Stan",
+        "PathNumber": 388
+      },
+      {
+        "AncestryPathId": "Marvin|isAncestorOf|NorthParkHigh then NorthParkHigh|isAncestorOf|Sharon",
+        "Reasoning": "south-park",
+        "Upper": "Marvin|isAncestorOf|NorthParkHigh",
+        "Lower": "NorthParkHigh|isAncestorOf|Sharon",
+        "Whole": "Marvin|isAncestorOf|Sharon",
+        "PathNumber": 389
+      },
+      {
+        "AncestryPathId": "Marvin|isAncestorOf|NorthParkHigh then NorthParkHigh|isAncestorOf|Shelly",
+        "Reasoning": "south-park",
+        "Upper": "Marvin|isAncestorOf|NorthParkHigh",
+        "Lower": "NorthParkHigh|isAncestorOf|Shelly",
+        "Whole": "Marvin|isAncestorOf|Shelly",
+        "PathNumber": 390
+      },
+      {
+        "AncestryPathId": "Marvin|isAncestorOf|NorthParkHigh then NorthParkHigh|isAncestorOf|Kyle",
+        "Reasoning": "south-park",
+        "Upper": "Marvin|isAncestorOf|NorthParkHigh",
+        "Lower": "NorthParkHigh|isAncestorOf|Kyle",
+        "Whole": "Marvin|isAncestorOf|Kyle",
+        "PathNumber": 391
+      },
+      {
+        "AncestryPathId": "Marvin|isAncestorOf|NorthParkHigh then NorthParkHigh|isAncestorOf|SouthParkElementary",
+        "Reasoning": "south-park",
+        "Upper": "Marvin|isAncestorOf|NorthParkHigh",
+        "Lower": "NorthParkHigh|isAncestorOf|SouthParkElementary",
+        "Whole": "Marvin|isAncestorOf|SouthParkElementary",
+        "PathNumber": 392
       },
       {
         "AncestryPathId": "Randy|isAncestorOf|Marvin then Marvin|isAncestorOf|Stan",
@@ -2980,7 +3199,7 @@
         "Upper": "Randy|isAncestorOf|Marvin",
         "Lower": "Marvin|isAncestorOf|Stan",
         "Whole": "Randy|isAncestorOf|Stan",
-        "PathNumber": 254
+        "PathNumber": 394
       },
       {
         "AncestryPathId": "Randy|isAncestorOf|Marvin then Marvin|isAncestorOf|Sharon",
@@ -2988,7 +3207,7 @@
         "Upper": "Randy|isAncestorOf|Marvin",
         "Lower": "Marvin|isAncestorOf|Sharon",
         "Whole": "Randy|isAncestorOf|Sharon",
-        "PathNumber": 255
+        "PathNumber": 395
       },
       {
         "AncestryPathId": "Randy|isAncestorOf|Marvin then Marvin|isAncestorOf|Shelly",
@@ -2996,7 +3215,7 @@
         "Upper": "Randy|isAncestorOf|Marvin",
         "Lower": "Marvin|isAncestorOf|Shelly",
         "Whole": "Randy|isAncestorOf|Shelly",
-        "PathNumber": 256
+        "PathNumber": 396
       },
       {
         "AncestryPathId": "Randy|isAncestorOf|Marvin then Marvin|isAncestorOf|Kyle",
@@ -3004,7 +3223,7 @@
         "Upper": "Randy|isAncestorOf|Marvin",
         "Lower": "Marvin|isAncestorOf|Kyle",
         "Whole": "Randy|isAncestorOf|Kyle",
-        "PathNumber": 257
+        "PathNumber": 397
       },
       {
         "AncestryPathId": "Randy|isAncestorOf|Marvin then Marvin|isAncestorOf|SouthParkElementary",
@@ -3012,7 +3231,15 @@
         "Upper": "Randy|isAncestorOf|Marvin",
         "Lower": "Marvin|isAncestorOf|SouthParkElementary",
         "Whole": "Randy|isAncestorOf|SouthParkElementary",
-        "PathNumber": 258
+        "PathNumber": 398
+      },
+      {
+        "AncestryPathId": "Randy|isAncestorOf|Marvin then Marvin|isAncestorOf|NorthParkHigh",
+        "Reasoning": "south-park",
+        "Upper": "Randy|isAncestorOf|Marvin",
+        "Lower": "Marvin|isAncestorOf|NorthParkHigh",
+        "Whole": "Randy|isAncestorOf|NorthParkHigh",
+        "PathNumber": 399
       },
       {
         "AncestryPathId": "Randy|isAncestorOf|Stan then Stan|isAncestorOf|Marvin",
@@ -3020,7 +3247,7 @@
         "Upper": "Randy|isAncestorOf|Stan",
         "Lower": "Stan|isAncestorOf|Marvin",
         "Whole": "Randy|isAncestorOf|Marvin",
-        "PathNumber": 307
+        "PathNumber": 463
       },
       {
         "AncestryPathId": "Randy|isAncestorOf|Stan then Stan|isAncestorOf|Sharon",
@@ -3028,7 +3255,7 @@
         "Upper": "Randy|isAncestorOf|Stan",
         "Lower": "Stan|isAncestorOf|Sharon",
         "Whole": "Randy|isAncestorOf|Sharon",
-        "PathNumber": 309
+        "PathNumber": 465
       },
       {
         "AncestryPathId": "Randy|isAncestorOf|Stan then Stan|isAncestorOf|Shelly",
@@ -3036,7 +3263,7 @@
         "Upper": "Randy|isAncestorOf|Stan",
         "Lower": "Stan|isAncestorOf|Shelly",
         "Whole": "Randy|isAncestorOf|Shelly",
-        "PathNumber": 310
+        "PathNumber": 466
       },
       {
         "AncestryPathId": "Randy|isAncestorOf|Stan then Stan|isAncestorOf|Kyle",
@@ -3044,7 +3271,7 @@
         "Upper": "Randy|isAncestorOf|Stan",
         "Lower": "Stan|isAncestorOf|Kyle",
         "Whole": "Randy|isAncestorOf|Kyle",
-        "PathNumber": 311
+        "PathNumber": 467
       },
       {
         "AncestryPathId": "Randy|isAncestorOf|Stan then Stan|isAncestorOf|SouthParkElementary",
@@ -3052,7 +3279,15 @@
         "Upper": "Randy|isAncestorOf|Stan",
         "Lower": "Stan|isAncestorOf|SouthParkElementary",
         "Whole": "Randy|isAncestorOf|SouthParkElementary",
-        "PathNumber": 312
+        "PathNumber": 468
+      },
+      {
+        "AncestryPathId": "Randy|isAncestorOf|Stan then Stan|isAncestorOf|NorthParkHigh",
+        "Reasoning": "south-park",
+        "Upper": "Randy|isAncestorOf|Stan",
+        "Lower": "Stan|isAncestorOf|NorthParkHigh",
+        "Whole": "Randy|isAncestorOf|NorthParkHigh",
+        "PathNumber": 469
       },
       {
         "AncestryPathId": "Randy|isAncestorOf|Sharon then Sharon|isAncestorOf|Marvin",
@@ -3060,7 +3295,7 @@
         "Upper": "Randy|isAncestorOf|Sharon",
         "Lower": "Sharon|isAncestorOf|Marvin",
         "Whole": "Randy|isAncestorOf|Marvin",
-        "PathNumber": 355
+        "PathNumber": 526
       },
       {
         "AncestryPathId": "Randy|isAncestorOf|Sharon then Sharon|isAncestorOf|Stan",
@@ -3068,7 +3303,7 @@
         "Upper": "Randy|isAncestorOf|Sharon",
         "Lower": "Sharon|isAncestorOf|Stan",
         "Whole": "Randy|isAncestorOf|Stan",
-        "PathNumber": 357
+        "PathNumber": 528
       },
       {
         "AncestryPathId": "Randy|isAncestorOf|Sharon then Sharon|isAncestorOf|Shelly",
@@ -3076,7 +3311,7 @@
         "Upper": "Randy|isAncestorOf|Sharon",
         "Lower": "Sharon|isAncestorOf|Shelly",
         "Whole": "Randy|isAncestorOf|Shelly",
-        "PathNumber": 358
+        "PathNumber": 529
       },
       {
         "AncestryPathId": "Randy|isAncestorOf|Sharon then Sharon|isAncestorOf|Kyle",
@@ -3084,7 +3319,7 @@
         "Upper": "Randy|isAncestorOf|Sharon",
         "Lower": "Sharon|isAncestorOf|Kyle",
         "Whole": "Randy|isAncestorOf|Kyle",
-        "PathNumber": 359
+        "PathNumber": 530
       },
       {
         "AncestryPathId": "Randy|isAncestorOf|Sharon then Sharon|isAncestorOf|SouthParkElementary",
@@ -3092,7 +3327,15 @@
         "Upper": "Randy|isAncestorOf|Sharon",
         "Lower": "Sharon|isAncestorOf|SouthParkElementary",
         "Whole": "Randy|isAncestorOf|SouthParkElementary",
-        "PathNumber": 360
+        "PathNumber": 531
+      },
+      {
+        "AncestryPathId": "Randy|isAncestorOf|Sharon then Sharon|isAncestorOf|NorthParkHigh",
+        "Reasoning": "south-park",
+        "Upper": "Randy|isAncestorOf|Sharon",
+        "Lower": "Sharon|isAncestorOf|NorthParkHigh",
+        "Whole": "Randy|isAncestorOf|NorthParkHigh",
+        "PathNumber": 532
       },
       {
         "AncestryPathId": "Randy|isAncestorOf|Shelly then Shelly|isAncestorOf|Marvin",
@@ -3100,7 +3343,7 @@
         "Upper": "Randy|isAncestorOf|Shelly",
         "Lower": "Shelly|isAncestorOf|Marvin",
         "Whole": "Randy|isAncestorOf|Marvin",
-        "PathNumber": 403
+        "PathNumber": 589
       },
       {
         "AncestryPathId": "Randy|isAncestorOf|Shelly then Shelly|isAncestorOf|Stan",
@@ -3108,7 +3351,7 @@
         "Upper": "Randy|isAncestorOf|Shelly",
         "Lower": "Shelly|isAncestorOf|Stan",
         "Whole": "Randy|isAncestorOf|Stan",
-        "PathNumber": 405
+        "PathNumber": 591
       },
       {
         "AncestryPathId": "Randy|isAncestorOf|Shelly then Shelly|isAncestorOf|Sharon",
@@ -3116,7 +3359,7 @@
         "Upper": "Randy|isAncestorOf|Shelly",
         "Lower": "Shelly|isAncestorOf|Sharon",
         "Whole": "Randy|isAncestorOf|Sharon",
-        "PathNumber": 406
+        "PathNumber": 592
       },
       {
         "AncestryPathId": "Randy|isAncestorOf|Shelly then Shelly|isAncestorOf|Kyle",
@@ -3124,7 +3367,7 @@
         "Upper": "Randy|isAncestorOf|Shelly",
         "Lower": "Shelly|isAncestorOf|Kyle",
         "Whole": "Randy|isAncestorOf|Kyle",
-        "PathNumber": 407
+        "PathNumber": 593
       },
       {
         "AncestryPathId": "Randy|isAncestorOf|Shelly then Shelly|isAncestorOf|SouthParkElementary",
@@ -3132,7 +3375,15 @@
         "Upper": "Randy|isAncestorOf|Shelly",
         "Lower": "Shelly|isAncestorOf|SouthParkElementary",
         "Whole": "Randy|isAncestorOf|SouthParkElementary",
-        "PathNumber": 408
+        "PathNumber": 594
+      },
+      {
+        "AncestryPathId": "Randy|isAncestorOf|Shelly then Shelly|isAncestorOf|NorthParkHigh",
+        "Reasoning": "south-park",
+        "Upper": "Randy|isAncestorOf|Shelly",
+        "Lower": "Shelly|isAncestorOf|NorthParkHigh",
+        "Whole": "Randy|isAncestorOf|NorthParkHigh",
+        "PathNumber": 595
       },
       {
         "AncestryPathId": "Randy|isAncestorOf|Kyle then Kyle|isAncestorOf|Marvin",
@@ -3140,7 +3391,7 @@
         "Upper": "Randy|isAncestorOf|Kyle",
         "Lower": "Kyle|isAncestorOf|Marvin",
         "Whole": "Randy|isAncestorOf|Marvin",
-        "PathNumber": 451
+        "PathNumber": 652
       },
       {
         "AncestryPathId": "Randy|isAncestorOf|Kyle then Kyle|isAncestorOf|Stan",
@@ -3148,7 +3399,7 @@
         "Upper": "Randy|isAncestorOf|Kyle",
         "Lower": "Kyle|isAncestorOf|Stan",
         "Whole": "Randy|isAncestorOf|Stan",
-        "PathNumber": 453
+        "PathNumber": 654
       },
       {
         "AncestryPathId": "Randy|isAncestorOf|Kyle then Kyle|isAncestorOf|Sharon",
@@ -3156,7 +3407,7 @@
         "Upper": "Randy|isAncestorOf|Kyle",
         "Lower": "Kyle|isAncestorOf|Sharon",
         "Whole": "Randy|isAncestorOf|Sharon",
-        "PathNumber": 454
+        "PathNumber": 655
       },
       {
         "AncestryPathId": "Randy|isAncestorOf|Kyle then Kyle|isAncestorOf|Shelly",
@@ -3164,7 +3415,7 @@
         "Upper": "Randy|isAncestorOf|Kyle",
         "Lower": "Kyle|isAncestorOf|Shelly",
         "Whole": "Randy|isAncestorOf|Shelly",
-        "PathNumber": 455
+        "PathNumber": 656
       },
       {
         "AncestryPathId": "Randy|isAncestorOf|Kyle then Kyle|isAncestorOf|SouthParkElementary",
@@ -3172,7 +3423,15 @@
         "Upper": "Randy|isAncestorOf|Kyle",
         "Lower": "Kyle|isAncestorOf|SouthParkElementary",
         "Whole": "Randy|isAncestorOf|SouthParkElementary",
-        "PathNumber": 456
+        "PathNumber": 657
+      },
+      {
+        "AncestryPathId": "Randy|isAncestorOf|Kyle then Kyle|isAncestorOf|NorthParkHigh",
+        "Reasoning": "south-park",
+        "Upper": "Randy|isAncestorOf|Kyle",
+        "Lower": "Kyle|isAncestorOf|NorthParkHigh",
+        "Whole": "Randy|isAncestorOf|NorthParkHigh",
+        "PathNumber": 658
       },
       {
         "AncestryPathId": "Randy|isAncestorOf|SouthParkElementary then SouthParkElementary|isAncestorOf|Marvin",
@@ -3180,7 +3439,7 @@
         "Upper": "Randy|isAncestorOf|SouthParkElementary",
         "Lower": "SouthParkElementary|isAncestorOf|Marvin",
         "Whole": "Randy|isAncestorOf|Marvin",
-        "PathNumber": 499
+        "PathNumber": 715
       },
       {
         "AncestryPathId": "Randy|isAncestorOf|SouthParkElementary then SouthParkElementary|isAncestorOf|Stan",
@@ -3188,7 +3447,7 @@
         "Upper": "Randy|isAncestorOf|SouthParkElementary",
         "Lower": "SouthParkElementary|isAncestorOf|Stan",
         "Whole": "Randy|isAncestorOf|Stan",
-        "PathNumber": 501
+        "PathNumber": 717
       },
       {
         "AncestryPathId": "Randy|isAncestorOf|SouthParkElementary then SouthParkElementary|isAncestorOf|Sharon",
@@ -3196,7 +3455,7 @@
         "Upper": "Randy|isAncestorOf|SouthParkElementary",
         "Lower": "SouthParkElementary|isAncestorOf|Sharon",
         "Whole": "Randy|isAncestorOf|Sharon",
-        "PathNumber": 502
+        "PathNumber": 718
       },
       {
         "AncestryPathId": "Randy|isAncestorOf|SouthParkElementary then SouthParkElementary|isAncestorOf|Shelly",
@@ -3204,7 +3463,7 @@
         "Upper": "Randy|isAncestorOf|SouthParkElementary",
         "Lower": "SouthParkElementary|isAncestorOf|Shelly",
         "Whole": "Randy|isAncestorOf|Shelly",
-        "PathNumber": 503
+        "PathNumber": 719
       },
       {
         "AncestryPathId": "Randy|isAncestorOf|SouthParkElementary then SouthParkElementary|isAncestorOf|Kyle",
@@ -3212,7 +3471,63 @@
         "Upper": "Randy|isAncestorOf|SouthParkElementary",
         "Lower": "SouthParkElementary|isAncestorOf|Kyle",
         "Whole": "Randy|isAncestorOf|Kyle",
-        "PathNumber": 504
+        "PathNumber": 720
+      },
+      {
+        "AncestryPathId": "Randy|isAncestorOf|SouthParkElementary then SouthParkElementary|isAncestorOf|NorthParkHigh",
+        "Reasoning": "south-park",
+        "Upper": "Randy|isAncestorOf|SouthParkElementary",
+        "Lower": "SouthParkElementary|isAncestorOf|NorthParkHigh",
+        "Whole": "Randy|isAncestorOf|NorthParkHigh",
+        "PathNumber": 721
+      },
+      {
+        "AncestryPathId": "Randy|isAncestorOf|NorthParkHigh then NorthParkHigh|isAncestorOf|Marvin",
+        "Reasoning": "south-park",
+        "Upper": "Randy|isAncestorOf|NorthParkHigh",
+        "Lower": "NorthParkHigh|isAncestorOf|Marvin",
+        "Whole": "Randy|isAncestorOf|Marvin",
+        "PathNumber": 778
+      },
+      {
+        "AncestryPathId": "Randy|isAncestorOf|NorthParkHigh then NorthParkHigh|isAncestorOf|Stan",
+        "Reasoning": "south-park",
+        "Upper": "Randy|isAncestorOf|NorthParkHigh",
+        "Lower": "NorthParkHigh|isAncestorOf|Stan",
+        "Whole": "Randy|isAncestorOf|Stan",
+        "PathNumber": 780
+      },
+      {
+        "AncestryPathId": "Randy|isAncestorOf|NorthParkHigh then NorthParkHigh|isAncestorOf|Sharon",
+        "Reasoning": "south-park",
+        "Upper": "Randy|isAncestorOf|NorthParkHigh",
+        "Lower": "NorthParkHigh|isAncestorOf|Sharon",
+        "Whole": "Randy|isAncestorOf|Sharon",
+        "PathNumber": 781
+      },
+      {
+        "AncestryPathId": "Randy|isAncestorOf|NorthParkHigh then NorthParkHigh|isAncestorOf|Shelly",
+        "Reasoning": "south-park",
+        "Upper": "Randy|isAncestorOf|NorthParkHigh",
+        "Lower": "NorthParkHigh|isAncestorOf|Shelly",
+        "Whole": "Randy|isAncestorOf|Shelly",
+        "PathNumber": 782
+      },
+      {
+        "AncestryPathId": "Randy|isAncestorOf|NorthParkHigh then NorthParkHigh|isAncestorOf|Kyle",
+        "Reasoning": "south-park",
+        "Upper": "Randy|isAncestorOf|NorthParkHigh",
+        "Lower": "NorthParkHigh|isAncestorOf|Kyle",
+        "Whole": "Randy|isAncestorOf|Kyle",
+        "PathNumber": 783
+      },
+      {
+        "AncestryPathId": "Randy|isAncestorOf|NorthParkHigh then NorthParkHigh|isAncestorOf|SouthParkElementary",
+        "Reasoning": "south-park",
+        "Upper": "Randy|isAncestorOf|NorthParkHigh",
+        "Lower": "NorthParkHigh|isAncestorOf|SouthParkElementary",
+        "Whole": "Randy|isAncestorOf|SouthParkElementary",
+        "PathNumber": 784
       },
       {
         "AncestryPathId": "Stan|isAncestorOf|Marvin then Marvin|isAncestorOf|Randy",
@@ -3220,7 +3535,7 @@
         "Upper": "Stan|isAncestorOf|Marvin",
         "Lower": "Marvin|isAncestorOf|Randy",
         "Whole": "Stan|isAncestorOf|Randy",
-        "PathNumber": 505
+        "PathNumber": 785
       },
       {
         "AncestryPathId": "Stan|isAncestorOf|Marvin then Marvin|isAncestorOf|Sharon",
@@ -3228,7 +3543,7 @@
         "Upper": "Stan|isAncestorOf|Marvin",
         "Lower": "Marvin|isAncestorOf|Sharon",
         "Whole": "Stan|isAncestorOf|Sharon",
-        "PathNumber": 507
+        "PathNumber": 787
       },
       {
         "AncestryPathId": "Stan|isAncestorOf|Marvin then Marvin|isAncestorOf|Shelly",
@@ -3236,7 +3551,7 @@
         "Upper": "Stan|isAncestorOf|Marvin",
         "Lower": "Marvin|isAncestorOf|Shelly",
         "Whole": "Stan|isAncestorOf|Shelly",
-        "PathNumber": 508
+        "PathNumber": 788
       },
       {
         "AncestryPathId": "Stan|isAncestorOf|Marvin then Marvin|isAncestorOf|Kyle",
@@ -3244,7 +3559,7 @@
         "Upper": "Stan|isAncestorOf|Marvin",
         "Lower": "Marvin|isAncestorOf|Kyle",
         "Whole": "Stan|isAncestorOf|Kyle",
-        "PathNumber": 509
+        "PathNumber": 789
       },
       {
         "AncestryPathId": "Stan|isAncestorOf|Marvin then Marvin|isAncestorOf|SouthParkElementary",
@@ -3252,7 +3567,15 @@
         "Upper": "Stan|isAncestorOf|Marvin",
         "Lower": "Marvin|isAncestorOf|SouthParkElementary",
         "Whole": "Stan|isAncestorOf|SouthParkElementary",
-        "PathNumber": 510
+        "PathNumber": 790
+      },
+      {
+        "AncestryPathId": "Stan|isAncestorOf|Marvin then Marvin|isAncestorOf|NorthParkHigh",
+        "Reasoning": "south-park",
+        "Upper": "Stan|isAncestorOf|Marvin",
+        "Lower": "Marvin|isAncestorOf|NorthParkHigh",
+        "Whole": "Stan|isAncestorOf|NorthParkHigh",
+        "PathNumber": 791
       },
       {
         "AncestryPathId": "Stan|isAncestorOf|Randy then Randy|isAncestorOf|Marvin",
@@ -3260,7 +3583,7 @@
         "Upper": "Stan|isAncestorOf|Randy",
         "Lower": "Randy|isAncestorOf|Marvin",
         "Whole": "Stan|isAncestorOf|Marvin",
-        "PathNumber": 553
+        "PathNumber": 848
       },
       {
         "AncestryPathId": "Stan|isAncestorOf|Randy then Randy|isAncestorOf|Sharon",
@@ -3268,7 +3591,7 @@
         "Upper": "Stan|isAncestorOf|Randy",
         "Lower": "Randy|isAncestorOf|Sharon",
         "Whole": "Stan|isAncestorOf|Sharon",
-        "PathNumber": 555
+        "PathNumber": 850
       },
       {
         "AncestryPathId": "Stan|isAncestorOf|Randy then Randy|isAncestorOf|Shelly",
@@ -3276,7 +3599,7 @@
         "Upper": "Stan|isAncestorOf|Randy",
         "Lower": "Randy|isAncestorOf|Shelly",
         "Whole": "Stan|isAncestorOf|Shelly",
-        "PathNumber": 556
+        "PathNumber": 851
       },
       {
         "AncestryPathId": "Stan|isAncestorOf|Randy then Randy|isAncestorOf|Kyle",
@@ -3284,7 +3607,7 @@
         "Upper": "Stan|isAncestorOf|Randy",
         "Lower": "Randy|isAncestorOf|Kyle",
         "Whole": "Stan|isAncestorOf|Kyle",
-        "PathNumber": 557
+        "PathNumber": 852
       },
       {
         "AncestryPathId": "Stan|isAncestorOf|Randy then Randy|isAncestorOf|SouthParkElementary",
@@ -3292,7 +3615,15 @@
         "Upper": "Stan|isAncestorOf|Randy",
         "Lower": "Randy|isAncestorOf|SouthParkElementary",
         "Whole": "Stan|isAncestorOf|SouthParkElementary",
-        "PathNumber": 558
+        "PathNumber": 853
+      },
+      {
+        "AncestryPathId": "Stan|isAncestorOf|Randy then Randy|isAncestorOf|NorthParkHigh",
+        "Reasoning": "south-park",
+        "Upper": "Stan|isAncestorOf|Randy",
+        "Lower": "Randy|isAncestorOf|NorthParkHigh",
+        "Whole": "Stan|isAncestorOf|NorthParkHigh",
+        "PathNumber": 854
       },
       {
         "AncestryPathId": "Stan|isAncestorOf|Sharon then Sharon|isAncestorOf|Marvin",
@@ -3300,7 +3631,7 @@
         "Upper": "Stan|isAncestorOf|Sharon",
         "Lower": "Sharon|isAncestorOf|Marvin",
         "Whole": "Stan|isAncestorOf|Marvin",
-        "PathNumber": 607
+        "PathNumber": 918
       },
       {
         "AncestryPathId": "Stan|isAncestorOf|Sharon then Sharon|isAncestorOf|Randy",
@@ -3308,7 +3639,7 @@
         "Upper": "Stan|isAncestorOf|Sharon",
         "Lower": "Sharon|isAncestorOf|Randy",
         "Whole": "Stan|isAncestorOf|Randy",
-        "PathNumber": 608
+        "PathNumber": 919
       },
       {
         "AncestryPathId": "Stan|isAncestorOf|Sharon then Sharon|isAncestorOf|Shelly",
@@ -3316,7 +3647,7 @@
         "Upper": "Stan|isAncestorOf|Sharon",
         "Lower": "Sharon|isAncestorOf|Shelly",
         "Whole": "Stan|isAncestorOf|Shelly",
-        "PathNumber": 610
+        "PathNumber": 921
       },
       {
         "AncestryPathId": "Stan|isAncestorOf|Sharon then Sharon|isAncestorOf|Kyle",
@@ -3324,7 +3655,7 @@
         "Upper": "Stan|isAncestorOf|Sharon",
         "Lower": "Sharon|isAncestorOf|Kyle",
         "Whole": "Stan|isAncestorOf|Kyle",
-        "PathNumber": 611
+        "PathNumber": 922
       },
       {
         "AncestryPathId": "Stan|isAncestorOf|Sharon then Sharon|isAncestorOf|SouthParkElementary",
@@ -3332,7 +3663,15 @@
         "Upper": "Stan|isAncestorOf|Sharon",
         "Lower": "Sharon|isAncestorOf|SouthParkElementary",
         "Whole": "Stan|isAncestorOf|SouthParkElementary",
-        "PathNumber": 612
+        "PathNumber": 923
+      },
+      {
+        "AncestryPathId": "Stan|isAncestorOf|Sharon then Sharon|isAncestorOf|NorthParkHigh",
+        "Reasoning": "south-park",
+        "Upper": "Stan|isAncestorOf|Sharon",
+        "Lower": "Sharon|isAncestorOf|NorthParkHigh",
+        "Whole": "Stan|isAncestorOf|NorthParkHigh",
+        "PathNumber": 924
       },
       {
         "AncestryPathId": "Stan|isAncestorOf|Shelly then Shelly|isAncestorOf|Marvin",
@@ -3340,7 +3679,7 @@
         "Upper": "Stan|isAncestorOf|Shelly",
         "Lower": "Shelly|isAncestorOf|Marvin",
         "Whole": "Stan|isAncestorOf|Marvin",
-        "PathNumber": 655
+        "PathNumber": 981
       },
       {
         "AncestryPathId": "Stan|isAncestorOf|Shelly then Shelly|isAncestorOf|Randy",
@@ -3348,7 +3687,7 @@
         "Upper": "Stan|isAncestorOf|Shelly",
         "Lower": "Shelly|isAncestorOf|Randy",
         "Whole": "Stan|isAncestorOf|Randy",
-        "PathNumber": 656
+        "PathNumber": 982
       },
       {
         "AncestryPathId": "Stan|isAncestorOf|Shelly then Shelly|isAncestorOf|Sharon",
@@ -3356,7 +3695,7 @@
         "Upper": "Stan|isAncestorOf|Shelly",
         "Lower": "Shelly|isAncestorOf|Sharon",
         "Whole": "Stan|isAncestorOf|Sharon",
-        "PathNumber": 658
+        "PathNumber": 984
       },
       {
         "AncestryPathId": "Stan|isAncestorOf|Shelly then Shelly|isAncestorOf|Kyle",
@@ -3364,7 +3703,7 @@
         "Upper": "Stan|isAncestorOf|Shelly",
         "Lower": "Shelly|isAncestorOf|Kyle",
         "Whole": "Stan|isAncestorOf|Kyle",
-        "PathNumber": 659
+        "PathNumber": 985
       },
       {
         "AncestryPathId": "Stan|isAncestorOf|Shelly then Shelly|isAncestorOf|SouthParkElementary",
@@ -3372,7 +3711,15 @@
         "Upper": "Stan|isAncestorOf|Shelly",
         "Lower": "Shelly|isAncestorOf|SouthParkElementary",
         "Whole": "Stan|isAncestorOf|SouthParkElementary",
-        "PathNumber": 660
+        "PathNumber": 986
+      },
+      {
+        "AncestryPathId": "Stan|isAncestorOf|Shelly then Shelly|isAncestorOf|NorthParkHigh",
+        "Reasoning": "south-park",
+        "Upper": "Stan|isAncestorOf|Shelly",
+        "Lower": "Shelly|isAncestorOf|NorthParkHigh",
+        "Whole": "Stan|isAncestorOf|NorthParkHigh",
+        "PathNumber": 987
       },
       {
         "AncestryPathId": "Stan|isAncestorOf|Kyle then Kyle|isAncestorOf|Marvin",
@@ -3380,7 +3727,7 @@
         "Upper": "Stan|isAncestorOf|Kyle",
         "Lower": "Kyle|isAncestorOf|Marvin",
         "Whole": "Stan|isAncestorOf|Marvin",
-        "PathNumber": 703
+        "PathNumber": 1044
       },
       {
         "AncestryPathId": "Stan|isAncestorOf|Kyle then Kyle|isAncestorOf|Randy",
@@ -3388,7 +3735,7 @@
         "Upper": "Stan|isAncestorOf|Kyle",
         "Lower": "Kyle|isAncestorOf|Randy",
         "Whole": "Stan|isAncestorOf|Randy",
-        "PathNumber": 704
+        "PathNumber": 1045
       },
       {
         "AncestryPathId": "Stan|isAncestorOf|Kyle then Kyle|isAncestorOf|Sharon",
@@ -3396,7 +3743,7 @@
         "Upper": "Stan|isAncestorOf|Kyle",
         "Lower": "Kyle|isAncestorOf|Sharon",
         "Whole": "Stan|isAncestorOf|Sharon",
-        "PathNumber": 706
+        "PathNumber": 1047
       },
       {
         "AncestryPathId": "Stan|isAncestorOf|Kyle then Kyle|isAncestorOf|Shelly",
@@ -3404,7 +3751,7 @@
         "Upper": "Stan|isAncestorOf|Kyle",
         "Lower": "Kyle|isAncestorOf|Shelly",
         "Whole": "Stan|isAncestorOf|Shelly",
-        "PathNumber": 707
+        "PathNumber": 1048
       },
       {
         "AncestryPathId": "Stan|isAncestorOf|Kyle then Kyle|isAncestorOf|SouthParkElementary",
@@ -3412,7 +3759,15 @@
         "Upper": "Stan|isAncestorOf|Kyle",
         "Lower": "Kyle|isAncestorOf|SouthParkElementary",
         "Whole": "Stan|isAncestorOf|SouthParkElementary",
-        "PathNumber": 708
+        "PathNumber": 1049
+      },
+      {
+        "AncestryPathId": "Stan|isAncestorOf|Kyle then Kyle|isAncestorOf|NorthParkHigh",
+        "Reasoning": "south-park",
+        "Upper": "Stan|isAncestorOf|Kyle",
+        "Lower": "Kyle|isAncestorOf|NorthParkHigh",
+        "Whole": "Stan|isAncestorOf|NorthParkHigh",
+        "PathNumber": 1050
       },
       {
         "AncestryPathId": "Stan|isAncestorOf|SouthParkElementary then SouthParkElementary|isAncestorOf|Marvin",
@@ -3420,7 +3775,7 @@
         "Upper": "Stan|isAncestorOf|SouthParkElementary",
         "Lower": "SouthParkElementary|isAncestorOf|Marvin",
         "Whole": "Stan|isAncestorOf|Marvin",
-        "PathNumber": 751
+        "PathNumber": 1107
       },
       {
         "AncestryPathId": "Stan|isAncestorOf|SouthParkElementary then SouthParkElementary|isAncestorOf|Randy",
@@ -3428,7 +3783,7 @@
         "Upper": "Stan|isAncestorOf|SouthParkElementary",
         "Lower": "SouthParkElementary|isAncestorOf|Randy",
         "Whole": "Stan|isAncestorOf|Randy",
-        "PathNumber": 752
+        "PathNumber": 1108
       },
       {
         "AncestryPathId": "Stan|isAncestorOf|SouthParkElementary then SouthParkElementary|isAncestorOf|Sharon",
@@ -3436,7 +3791,7 @@
         "Upper": "Stan|isAncestorOf|SouthParkElementary",
         "Lower": "SouthParkElementary|isAncestorOf|Sharon",
         "Whole": "Stan|isAncestorOf|Sharon",
-        "PathNumber": 754
+        "PathNumber": 1110
       },
       {
         "AncestryPathId": "Stan|isAncestorOf|SouthParkElementary then SouthParkElementary|isAncestorOf|Shelly",
@@ -3444,7 +3799,7 @@
         "Upper": "Stan|isAncestorOf|SouthParkElementary",
         "Lower": "SouthParkElementary|isAncestorOf|Shelly",
         "Whole": "Stan|isAncestorOf|Shelly",
-        "PathNumber": 755
+        "PathNumber": 1111
       },
       {
         "AncestryPathId": "Stan|isAncestorOf|SouthParkElementary then SouthParkElementary|isAncestorOf|Kyle",
@@ -3452,7 +3807,63 @@
         "Upper": "Stan|isAncestorOf|SouthParkElementary",
         "Lower": "SouthParkElementary|isAncestorOf|Kyle",
         "Whole": "Stan|isAncestorOf|Kyle",
-        "PathNumber": 756
+        "PathNumber": 1112
+      },
+      {
+        "AncestryPathId": "Stan|isAncestorOf|SouthParkElementary then SouthParkElementary|isAncestorOf|NorthParkHigh",
+        "Reasoning": "south-park",
+        "Upper": "Stan|isAncestorOf|SouthParkElementary",
+        "Lower": "SouthParkElementary|isAncestorOf|NorthParkHigh",
+        "Whole": "Stan|isAncestorOf|NorthParkHigh",
+        "PathNumber": 1113
+      },
+      {
+        "AncestryPathId": "Stan|isAncestorOf|NorthParkHigh then NorthParkHigh|isAncestorOf|Marvin",
+        "Reasoning": "south-park",
+        "Upper": "Stan|isAncestorOf|NorthParkHigh",
+        "Lower": "NorthParkHigh|isAncestorOf|Marvin",
+        "Whole": "Stan|isAncestorOf|Marvin",
+        "PathNumber": 1170
+      },
+      {
+        "AncestryPathId": "Stan|isAncestorOf|NorthParkHigh then NorthParkHigh|isAncestorOf|Randy",
+        "Reasoning": "south-park",
+        "Upper": "Stan|isAncestorOf|NorthParkHigh",
+        "Lower": "NorthParkHigh|isAncestorOf|Randy",
+        "Whole": "Stan|isAncestorOf|Randy",
+        "PathNumber": 1171
+      },
+      {
+        "AncestryPathId": "Stan|isAncestorOf|NorthParkHigh then NorthParkHigh|isAncestorOf|Sharon",
+        "Reasoning": "south-park",
+        "Upper": "Stan|isAncestorOf|NorthParkHigh",
+        "Lower": "NorthParkHigh|isAncestorOf|Sharon",
+        "Whole": "Stan|isAncestorOf|Sharon",
+        "PathNumber": 1173
+      },
+      {
+        "AncestryPathId": "Stan|isAncestorOf|NorthParkHigh then NorthParkHigh|isAncestorOf|Shelly",
+        "Reasoning": "south-park",
+        "Upper": "Stan|isAncestorOf|NorthParkHigh",
+        "Lower": "NorthParkHigh|isAncestorOf|Shelly",
+        "Whole": "Stan|isAncestorOf|Shelly",
+        "PathNumber": 1174
+      },
+      {
+        "AncestryPathId": "Stan|isAncestorOf|NorthParkHigh then NorthParkHigh|isAncestorOf|Kyle",
+        "Reasoning": "south-park",
+        "Upper": "Stan|isAncestorOf|NorthParkHigh",
+        "Lower": "NorthParkHigh|isAncestorOf|Kyle",
+        "Whole": "Stan|isAncestorOf|Kyle",
+        "PathNumber": 1175
+      },
+      {
+        "AncestryPathId": "Stan|isAncestorOf|NorthParkHigh then NorthParkHigh|isAncestorOf|SouthParkElementary",
+        "Reasoning": "south-park",
+        "Upper": "Stan|isAncestorOf|NorthParkHigh",
+        "Lower": "NorthParkHigh|isAncestorOf|SouthParkElementary",
+        "Whole": "Stan|isAncestorOf|SouthParkElementary",
+        "PathNumber": 1176
       },
       {
         "AncestryPathId": "Sharon|isAncestorOf|Marvin then Marvin|isAncestorOf|Randy",
@@ -3460,7 +3871,7 @@
         "Upper": "Sharon|isAncestorOf|Marvin",
         "Lower": "Marvin|isAncestorOf|Randy",
         "Whole": "Sharon|isAncestorOf|Randy",
-        "PathNumber": 757
+        "PathNumber": 1177
       },
       {
         "AncestryPathId": "Sharon|isAncestorOf|Marvin then Marvin|isAncestorOf|Stan",
@@ -3468,7 +3879,7 @@
         "Upper": "Sharon|isAncestorOf|Marvin",
         "Lower": "Marvin|isAncestorOf|Stan",
         "Whole": "Sharon|isAncestorOf|Stan",
-        "PathNumber": 758
+        "PathNumber": 1178
       },
       {
         "AncestryPathId": "Sharon|isAncestorOf|Marvin then Marvin|isAncestorOf|Shelly",
@@ -3476,7 +3887,7 @@
         "Upper": "Sharon|isAncestorOf|Marvin",
         "Lower": "Marvin|isAncestorOf|Shelly",
         "Whole": "Sharon|isAncestorOf|Shelly",
-        "PathNumber": 760
+        "PathNumber": 1180
       },
       {
         "AncestryPathId": "Sharon|isAncestorOf|Marvin then Marvin|isAncestorOf|Kyle",
@@ -3484,7 +3895,7 @@
         "Upper": "Sharon|isAncestorOf|Marvin",
         "Lower": "Marvin|isAncestorOf|Kyle",
         "Whole": "Sharon|isAncestorOf|Kyle",
-        "PathNumber": 761
+        "PathNumber": 1181
       },
       {
         "AncestryPathId": "Sharon|isAncestorOf|Marvin then Marvin|isAncestorOf|SouthParkElementary",
@@ -3492,7 +3903,15 @@
         "Upper": "Sharon|isAncestorOf|Marvin",
         "Lower": "Marvin|isAncestorOf|SouthParkElementary",
         "Whole": "Sharon|isAncestorOf|SouthParkElementary",
-        "PathNumber": 762
+        "PathNumber": 1182
+      },
+      {
+        "AncestryPathId": "Sharon|isAncestorOf|Marvin then Marvin|isAncestorOf|NorthParkHigh",
+        "Reasoning": "south-park",
+        "Upper": "Sharon|isAncestorOf|Marvin",
+        "Lower": "Marvin|isAncestorOf|NorthParkHigh",
+        "Whole": "Sharon|isAncestorOf|NorthParkHigh",
+        "PathNumber": 1183
       },
       {
         "AncestryPathId": "Sharon|isAncestorOf|Randy then Randy|isAncestorOf|Marvin",
@@ -3500,7 +3919,7 @@
         "Upper": "Sharon|isAncestorOf|Randy",
         "Lower": "Randy|isAncestorOf|Marvin",
         "Whole": "Sharon|isAncestorOf|Marvin",
-        "PathNumber": 805
+        "PathNumber": 1240
       },
       {
         "AncestryPathId": "Sharon|isAncestorOf|Randy then Randy|isAncestorOf|Stan",
@@ -3508,7 +3927,7 @@
         "Upper": "Sharon|isAncestorOf|Randy",
         "Lower": "Randy|isAncestorOf|Stan",
         "Whole": "Sharon|isAncestorOf|Stan",
-        "PathNumber": 806
+        "PathNumber": 1241
       },
       {
         "AncestryPathId": "Sharon|isAncestorOf|Randy then Randy|isAncestorOf|Shelly",
@@ -3516,7 +3935,7 @@
         "Upper": "Sharon|isAncestorOf|Randy",
         "Lower": "Randy|isAncestorOf|Shelly",
         "Whole": "Sharon|isAncestorOf|Shelly",
-        "PathNumber": 808
+        "PathNumber": 1243
       },
       {
         "AncestryPathId": "Sharon|isAncestorOf|Randy then Randy|isAncestorOf|Kyle",
@@ -3524,7 +3943,7 @@
         "Upper": "Sharon|isAncestorOf|Randy",
         "Lower": "Randy|isAncestorOf|Kyle",
         "Whole": "Sharon|isAncestorOf|Kyle",
-        "PathNumber": 809
+        "PathNumber": 1244
       },
       {
         "AncestryPathId": "Sharon|isAncestorOf|Randy then Randy|isAncestorOf|SouthParkElementary",
@@ -3532,7 +3951,15 @@
         "Upper": "Sharon|isAncestorOf|Randy",
         "Lower": "Randy|isAncestorOf|SouthParkElementary",
         "Whole": "Sharon|isAncestorOf|SouthParkElementary",
-        "PathNumber": 810
+        "PathNumber": 1245
+      },
+      {
+        "AncestryPathId": "Sharon|isAncestorOf|Randy then Randy|isAncestorOf|NorthParkHigh",
+        "Reasoning": "south-park",
+        "Upper": "Sharon|isAncestorOf|Randy",
+        "Lower": "Randy|isAncestorOf|NorthParkHigh",
+        "Whole": "Sharon|isAncestorOf|NorthParkHigh",
+        "PathNumber": 1246
       },
       {
         "AncestryPathId": "Sharon|isAncestorOf|Stan then Stan|isAncestorOf|Marvin",
@@ -3540,7 +3967,7 @@
         "Upper": "Sharon|isAncestorOf|Stan",
         "Lower": "Stan|isAncestorOf|Marvin",
         "Whole": "Sharon|isAncestorOf|Marvin",
-        "PathNumber": 853
+        "PathNumber": 1303
       },
       {
         "AncestryPathId": "Sharon|isAncestorOf|Stan then Stan|isAncestorOf|Randy",
@@ -3548,7 +3975,7 @@
         "Upper": "Sharon|isAncestorOf|Stan",
         "Lower": "Stan|isAncestorOf|Randy",
         "Whole": "Sharon|isAncestorOf|Randy",
-        "PathNumber": 854
+        "PathNumber": 1304
       },
       {
         "AncestryPathId": "Sharon|isAncestorOf|Stan then Stan|isAncestorOf|Shelly",
@@ -3556,7 +3983,7 @@
         "Upper": "Sharon|isAncestorOf|Stan",
         "Lower": "Stan|isAncestorOf|Shelly",
         "Whole": "Sharon|isAncestorOf|Shelly",
-        "PathNumber": 856
+        "PathNumber": 1306
       },
       {
         "AncestryPathId": "Sharon|isAncestorOf|Stan then Stan|isAncestorOf|Kyle",
@@ -3564,7 +3991,7 @@
         "Upper": "Sharon|isAncestorOf|Stan",
         "Lower": "Stan|isAncestorOf|Kyle",
         "Whole": "Sharon|isAncestorOf|Kyle",
-        "PathNumber": 857
+        "PathNumber": 1307
       },
       {
         "AncestryPathId": "Sharon|isAncestorOf|Stan then Stan|isAncestorOf|SouthParkElementary",
@@ -3572,7 +3999,15 @@
         "Upper": "Sharon|isAncestorOf|Stan",
         "Lower": "Stan|isAncestorOf|SouthParkElementary",
         "Whole": "Sharon|isAncestorOf|SouthParkElementary",
-        "PathNumber": 858
+        "PathNumber": 1308
+      },
+      {
+        "AncestryPathId": "Sharon|isAncestorOf|Stan then Stan|isAncestorOf|NorthParkHigh",
+        "Reasoning": "south-park",
+        "Upper": "Sharon|isAncestorOf|Stan",
+        "Lower": "Stan|isAncestorOf|NorthParkHigh",
+        "Whole": "Sharon|isAncestorOf|NorthParkHigh",
+        "PathNumber": 1309
       },
       {
         "AncestryPathId": "Sharon|isAncestorOf|Shelly then Shelly|isAncestorOf|Marvin",
@@ -3580,7 +4015,7 @@
         "Upper": "Sharon|isAncestorOf|Shelly",
         "Lower": "Shelly|isAncestorOf|Marvin",
         "Whole": "Sharon|isAncestorOf|Marvin",
-        "PathNumber": 907
+        "PathNumber": 1373
       },
       {
         "AncestryPathId": "Sharon|isAncestorOf|Shelly then Shelly|isAncestorOf|Randy",
@@ -3588,7 +4023,7 @@
         "Upper": "Sharon|isAncestorOf|Shelly",
         "Lower": "Shelly|isAncestorOf|Randy",
         "Whole": "Sharon|isAncestorOf|Randy",
-        "PathNumber": 908
+        "PathNumber": 1374
       },
       {
         "AncestryPathId": "Sharon|isAncestorOf|Shelly then Shelly|isAncestorOf|Stan",
@@ -3596,7 +4031,7 @@
         "Upper": "Sharon|isAncestorOf|Shelly",
         "Lower": "Shelly|isAncestorOf|Stan",
         "Whole": "Sharon|isAncestorOf|Stan",
-        "PathNumber": 909
+        "PathNumber": 1375
       },
       {
         "AncestryPathId": "Sharon|isAncestorOf|Shelly then Shelly|isAncestorOf|Kyle",
@@ -3604,7 +4039,7 @@
         "Upper": "Sharon|isAncestorOf|Shelly",
         "Lower": "Shelly|isAncestorOf|Kyle",
         "Whole": "Sharon|isAncestorOf|Kyle",
-        "PathNumber": 911
+        "PathNumber": 1377
       },
       {
         "AncestryPathId": "Sharon|isAncestorOf|Shelly then Shelly|isAncestorOf|SouthParkElementary",
@@ -3612,7 +4047,15 @@
         "Upper": "Sharon|isAncestorOf|Shelly",
         "Lower": "Shelly|isAncestorOf|SouthParkElementary",
         "Whole": "Sharon|isAncestorOf|SouthParkElementary",
-        "PathNumber": 912
+        "PathNumber": 1378
+      },
+      {
+        "AncestryPathId": "Sharon|isAncestorOf|Shelly then Shelly|isAncestorOf|NorthParkHigh",
+        "Reasoning": "south-park",
+        "Upper": "Sharon|isAncestorOf|Shelly",
+        "Lower": "Shelly|isAncestorOf|NorthParkHigh",
+        "Whole": "Sharon|isAncestorOf|NorthParkHigh",
+        "PathNumber": 1379
       },
       {
         "AncestryPathId": "Sharon|isAncestorOf|Kyle then Kyle|isAncestorOf|Marvin",
@@ -3620,7 +4063,7 @@
         "Upper": "Sharon|isAncestorOf|Kyle",
         "Lower": "Kyle|isAncestorOf|Marvin",
         "Whole": "Sharon|isAncestorOf|Marvin",
-        "PathNumber": 955
+        "PathNumber": 1436
       },
       {
         "AncestryPathId": "Sharon|isAncestorOf|Kyle then Kyle|isAncestorOf|Randy",
@@ -3628,7 +4071,7 @@
         "Upper": "Sharon|isAncestorOf|Kyle",
         "Lower": "Kyle|isAncestorOf|Randy",
         "Whole": "Sharon|isAncestorOf|Randy",
-        "PathNumber": 956
+        "PathNumber": 1437
       },
       {
         "AncestryPathId": "Sharon|isAncestorOf|Kyle then Kyle|isAncestorOf|Stan",
@@ -3636,7 +4079,7 @@
         "Upper": "Sharon|isAncestorOf|Kyle",
         "Lower": "Kyle|isAncestorOf|Stan",
         "Whole": "Sharon|isAncestorOf|Stan",
-        "PathNumber": 957
+        "PathNumber": 1438
       },
       {
         "AncestryPathId": "Sharon|isAncestorOf|Kyle then Kyle|isAncestorOf|Shelly",
@@ -3644,7 +4087,7 @@
         "Upper": "Sharon|isAncestorOf|Kyle",
         "Lower": "Kyle|isAncestorOf|Shelly",
         "Whole": "Sharon|isAncestorOf|Shelly",
-        "PathNumber": 959
+        "PathNumber": 1440
       },
       {
         "AncestryPathId": "Sharon|isAncestorOf|Kyle then Kyle|isAncestorOf|SouthParkElementary",
@@ -3652,7 +4095,15 @@
         "Upper": "Sharon|isAncestorOf|Kyle",
         "Lower": "Kyle|isAncestorOf|SouthParkElementary",
         "Whole": "Sharon|isAncestorOf|SouthParkElementary",
-        "PathNumber": 960
+        "PathNumber": 1441
+      },
+      {
+        "AncestryPathId": "Sharon|isAncestorOf|Kyle then Kyle|isAncestorOf|NorthParkHigh",
+        "Reasoning": "south-park",
+        "Upper": "Sharon|isAncestorOf|Kyle",
+        "Lower": "Kyle|isAncestorOf|NorthParkHigh",
+        "Whole": "Sharon|isAncestorOf|NorthParkHigh",
+        "PathNumber": 1442
       },
       {
         "AncestryPathId": "Sharon|isAncestorOf|SouthParkElementary then SouthParkElementary|isAncestorOf|Marvin",
@@ -3660,7 +4111,7 @@
         "Upper": "Sharon|isAncestorOf|SouthParkElementary",
         "Lower": "SouthParkElementary|isAncestorOf|Marvin",
         "Whole": "Sharon|isAncestorOf|Marvin",
-        "PathNumber": 1003
+        "PathNumber": 1499
       },
       {
         "AncestryPathId": "Sharon|isAncestorOf|SouthParkElementary then SouthParkElementary|isAncestorOf|Randy",
@@ -3668,7 +4119,7 @@
         "Upper": "Sharon|isAncestorOf|SouthParkElementary",
         "Lower": "SouthParkElementary|isAncestorOf|Randy",
         "Whole": "Sharon|isAncestorOf|Randy",
-        "PathNumber": 1004
+        "PathNumber": 1500
       },
       {
         "AncestryPathId": "Sharon|isAncestorOf|SouthParkElementary then SouthParkElementary|isAncestorOf|Stan",
@@ -3676,7 +4127,7 @@
         "Upper": "Sharon|isAncestorOf|SouthParkElementary",
         "Lower": "SouthParkElementary|isAncestorOf|Stan",
         "Whole": "Sharon|isAncestorOf|Stan",
-        "PathNumber": 1005
+        "PathNumber": 1501
       },
       {
         "AncestryPathId": "Sharon|isAncestorOf|SouthParkElementary then SouthParkElementary|isAncestorOf|Shelly",
@@ -3684,7 +4135,7 @@
         "Upper": "Sharon|isAncestorOf|SouthParkElementary",
         "Lower": "SouthParkElementary|isAncestorOf|Shelly",
         "Whole": "Sharon|isAncestorOf|Shelly",
-        "PathNumber": 1007
+        "PathNumber": 1503
       },
       {
         "AncestryPathId": "Sharon|isAncestorOf|SouthParkElementary then SouthParkElementary|isAncestorOf|Kyle",
@@ -3692,7 +4143,63 @@
         "Upper": "Sharon|isAncestorOf|SouthParkElementary",
         "Lower": "SouthParkElementary|isAncestorOf|Kyle",
         "Whole": "Sharon|isAncestorOf|Kyle",
-        "PathNumber": 1008
+        "PathNumber": 1504
+      },
+      {
+        "AncestryPathId": "Sharon|isAncestorOf|SouthParkElementary then SouthParkElementary|isAncestorOf|NorthParkHigh",
+        "Reasoning": "south-park",
+        "Upper": "Sharon|isAncestorOf|SouthParkElementary",
+        "Lower": "SouthParkElementary|isAncestorOf|NorthParkHigh",
+        "Whole": "Sharon|isAncestorOf|NorthParkHigh",
+        "PathNumber": 1505
+      },
+      {
+        "AncestryPathId": "Sharon|isAncestorOf|NorthParkHigh then NorthParkHigh|isAncestorOf|Marvin",
+        "Reasoning": "south-park",
+        "Upper": "Sharon|isAncestorOf|NorthParkHigh",
+        "Lower": "NorthParkHigh|isAncestorOf|Marvin",
+        "Whole": "Sharon|isAncestorOf|Marvin",
+        "PathNumber": 1562
+      },
+      {
+        "AncestryPathId": "Sharon|isAncestorOf|NorthParkHigh then NorthParkHigh|isAncestorOf|Randy",
+        "Reasoning": "south-park",
+        "Upper": "Sharon|isAncestorOf|NorthParkHigh",
+        "Lower": "NorthParkHigh|isAncestorOf|Randy",
+        "Whole": "Sharon|isAncestorOf|Randy",
+        "PathNumber": 1563
+      },
+      {
+        "AncestryPathId": "Sharon|isAncestorOf|NorthParkHigh then NorthParkHigh|isAncestorOf|Stan",
+        "Reasoning": "south-park",
+        "Upper": "Sharon|isAncestorOf|NorthParkHigh",
+        "Lower": "NorthParkHigh|isAncestorOf|Stan",
+        "Whole": "Sharon|isAncestorOf|Stan",
+        "PathNumber": 1564
+      },
+      {
+        "AncestryPathId": "Sharon|isAncestorOf|NorthParkHigh then NorthParkHigh|isAncestorOf|Shelly",
+        "Reasoning": "south-park",
+        "Upper": "Sharon|isAncestorOf|NorthParkHigh",
+        "Lower": "NorthParkHigh|isAncestorOf|Shelly",
+        "Whole": "Sharon|isAncestorOf|Shelly",
+        "PathNumber": 1566
+      },
+      {
+        "AncestryPathId": "Sharon|isAncestorOf|NorthParkHigh then NorthParkHigh|isAncestorOf|Kyle",
+        "Reasoning": "south-park",
+        "Upper": "Sharon|isAncestorOf|NorthParkHigh",
+        "Lower": "NorthParkHigh|isAncestorOf|Kyle",
+        "Whole": "Sharon|isAncestorOf|Kyle",
+        "PathNumber": 1567
+      },
+      {
+        "AncestryPathId": "Sharon|isAncestorOf|NorthParkHigh then NorthParkHigh|isAncestorOf|SouthParkElementary",
+        "Reasoning": "south-park",
+        "Upper": "Sharon|isAncestorOf|NorthParkHigh",
+        "Lower": "NorthParkHigh|isAncestorOf|SouthParkElementary",
+        "Whole": "Sharon|isAncestorOf|SouthParkElementary",
+        "PathNumber": 1568
       },
       {
         "AncestryPathId": "Shelly|isAncestorOf|Marvin then Marvin|isAncestorOf|Randy",
@@ -3700,7 +4207,7 @@
         "Upper": "Shelly|isAncestorOf|Marvin",
         "Lower": "Marvin|isAncestorOf|Randy",
         "Whole": "Shelly|isAncestorOf|Randy",
-        "PathNumber": 1009
+        "PathNumber": 1569
       },
       {
         "AncestryPathId": "Shelly|isAncestorOf|Marvin then Marvin|isAncestorOf|Stan",
@@ -3708,7 +4215,7 @@
         "Upper": "Shelly|isAncestorOf|Marvin",
         "Lower": "Marvin|isAncestorOf|Stan",
         "Whole": "Shelly|isAncestorOf|Stan",
-        "PathNumber": 1010
+        "PathNumber": 1570
       },
       {
         "AncestryPathId": "Shelly|isAncestorOf|Marvin then Marvin|isAncestorOf|Sharon",
@@ -3716,7 +4223,7 @@
         "Upper": "Shelly|isAncestorOf|Marvin",
         "Lower": "Marvin|isAncestorOf|Sharon",
         "Whole": "Shelly|isAncestorOf|Sharon",
-        "PathNumber": 1011
+        "PathNumber": 1571
       },
       {
         "AncestryPathId": "Shelly|isAncestorOf|Marvin then Marvin|isAncestorOf|Kyle",
@@ -3724,7 +4231,7 @@
         "Upper": "Shelly|isAncestorOf|Marvin",
         "Lower": "Marvin|isAncestorOf|Kyle",
         "Whole": "Shelly|isAncestorOf|Kyle",
-        "PathNumber": 1013
+        "PathNumber": 1573
       },
       {
         "AncestryPathId": "Shelly|isAncestorOf|Marvin then Marvin|isAncestorOf|SouthParkElementary",
@@ -3732,7 +4239,15 @@
         "Upper": "Shelly|isAncestorOf|Marvin",
         "Lower": "Marvin|isAncestorOf|SouthParkElementary",
         "Whole": "Shelly|isAncestorOf|SouthParkElementary",
-        "PathNumber": 1014
+        "PathNumber": 1574
+      },
+      {
+        "AncestryPathId": "Shelly|isAncestorOf|Marvin then Marvin|isAncestorOf|NorthParkHigh",
+        "Reasoning": "south-park",
+        "Upper": "Shelly|isAncestorOf|Marvin",
+        "Lower": "Marvin|isAncestorOf|NorthParkHigh",
+        "Whole": "Shelly|isAncestorOf|NorthParkHigh",
+        "PathNumber": 1575
       },
       {
         "AncestryPathId": "Shelly|isAncestorOf|Randy then Randy|isAncestorOf|Marvin",
@@ -3740,7 +4255,7 @@
         "Upper": "Shelly|isAncestorOf|Randy",
         "Lower": "Randy|isAncestorOf|Marvin",
         "Whole": "Shelly|isAncestorOf|Marvin",
-        "PathNumber": 1057
+        "PathNumber": 1632
       },
       {
         "AncestryPathId": "Shelly|isAncestorOf|Randy then Randy|isAncestorOf|Stan",
@@ -3748,7 +4263,7 @@
         "Upper": "Shelly|isAncestorOf|Randy",
         "Lower": "Randy|isAncestorOf|Stan",
         "Whole": "Shelly|isAncestorOf|Stan",
-        "PathNumber": 1058
+        "PathNumber": 1633
       },
       {
         "AncestryPathId": "Shelly|isAncestorOf|Randy then Randy|isAncestorOf|Sharon",
@@ -3756,7 +4271,7 @@
         "Upper": "Shelly|isAncestorOf|Randy",
         "Lower": "Randy|isAncestorOf|Sharon",
         "Whole": "Shelly|isAncestorOf|Sharon",
-        "PathNumber": 1059
+        "PathNumber": 1634
       },
       {
         "AncestryPathId": "Shelly|isAncestorOf|Randy then Randy|isAncestorOf|Kyle",
@@ -3764,7 +4279,7 @@
         "Upper": "Shelly|isAncestorOf|Randy",
         "Lower": "Randy|isAncestorOf|Kyle",
         "Whole": "Shelly|isAncestorOf|Kyle",
-        "PathNumber": 1061
+        "PathNumber": 1636
       },
       {
         "AncestryPathId": "Shelly|isAncestorOf|Randy then Randy|isAncestorOf|SouthParkElementary",
@@ -3772,7 +4287,15 @@
         "Upper": "Shelly|isAncestorOf|Randy",
         "Lower": "Randy|isAncestorOf|SouthParkElementary",
         "Whole": "Shelly|isAncestorOf|SouthParkElementary",
-        "PathNumber": 1062
+        "PathNumber": 1637
+      },
+      {
+        "AncestryPathId": "Shelly|isAncestorOf|Randy then Randy|isAncestorOf|NorthParkHigh",
+        "Reasoning": "south-park",
+        "Upper": "Shelly|isAncestorOf|Randy",
+        "Lower": "Randy|isAncestorOf|NorthParkHigh",
+        "Whole": "Shelly|isAncestorOf|NorthParkHigh",
+        "PathNumber": 1638
       },
       {
         "AncestryPathId": "Shelly|isAncestorOf|Stan then Stan|isAncestorOf|Marvin",
@@ -3780,7 +4303,7 @@
         "Upper": "Shelly|isAncestorOf|Stan",
         "Lower": "Stan|isAncestorOf|Marvin",
         "Whole": "Shelly|isAncestorOf|Marvin",
-        "PathNumber": 1105
+        "PathNumber": 1695
       },
       {
         "AncestryPathId": "Shelly|isAncestorOf|Stan then Stan|isAncestorOf|Randy",
@@ -3788,7 +4311,7 @@
         "Upper": "Shelly|isAncestorOf|Stan",
         "Lower": "Stan|isAncestorOf|Randy",
         "Whole": "Shelly|isAncestorOf|Randy",
-        "PathNumber": 1106
+        "PathNumber": 1696
       },
       {
         "AncestryPathId": "Shelly|isAncestorOf|Stan then Stan|isAncestorOf|Sharon",
@@ -3796,7 +4319,7 @@
         "Upper": "Shelly|isAncestorOf|Stan",
         "Lower": "Stan|isAncestorOf|Sharon",
         "Whole": "Shelly|isAncestorOf|Sharon",
-        "PathNumber": 1107
+        "PathNumber": 1697
       },
       {
         "AncestryPathId": "Shelly|isAncestorOf|Stan then Stan|isAncestorOf|Kyle",
@@ -3804,7 +4327,7 @@
         "Upper": "Shelly|isAncestorOf|Stan",
         "Lower": "Stan|isAncestorOf|Kyle",
         "Whole": "Shelly|isAncestorOf|Kyle",
-        "PathNumber": 1109
+        "PathNumber": 1699
       },
       {
         "AncestryPathId": "Shelly|isAncestorOf|Stan then Stan|isAncestorOf|SouthParkElementary",
@@ -3812,7 +4335,15 @@
         "Upper": "Shelly|isAncestorOf|Stan",
         "Lower": "Stan|isAncestorOf|SouthParkElementary",
         "Whole": "Shelly|isAncestorOf|SouthParkElementary",
-        "PathNumber": 1110
+        "PathNumber": 1700
+      },
+      {
+        "AncestryPathId": "Shelly|isAncestorOf|Stan then Stan|isAncestorOf|NorthParkHigh",
+        "Reasoning": "south-park",
+        "Upper": "Shelly|isAncestorOf|Stan",
+        "Lower": "Stan|isAncestorOf|NorthParkHigh",
+        "Whole": "Shelly|isAncestorOf|NorthParkHigh",
+        "PathNumber": 1701
       },
       {
         "AncestryPathId": "Shelly|isAncestorOf|Sharon then Sharon|isAncestorOf|Marvin",
@@ -3820,7 +4351,7 @@
         "Upper": "Shelly|isAncestorOf|Sharon",
         "Lower": "Sharon|isAncestorOf|Marvin",
         "Whole": "Shelly|isAncestorOf|Marvin",
-        "PathNumber": 1153
+        "PathNumber": 1758
       },
       {
         "AncestryPathId": "Shelly|isAncestorOf|Sharon then Sharon|isAncestorOf|Randy",
@@ -3828,7 +4359,7 @@
         "Upper": "Shelly|isAncestorOf|Sharon",
         "Lower": "Sharon|isAncestorOf|Randy",
         "Whole": "Shelly|isAncestorOf|Randy",
-        "PathNumber": 1154
+        "PathNumber": 1759
       },
       {
         "AncestryPathId": "Shelly|isAncestorOf|Sharon then Sharon|isAncestorOf|Stan",
@@ -3836,7 +4367,7 @@
         "Upper": "Shelly|isAncestorOf|Sharon",
         "Lower": "Sharon|isAncestorOf|Stan",
         "Whole": "Shelly|isAncestorOf|Stan",
-        "PathNumber": 1155
+        "PathNumber": 1760
       },
       {
         "AncestryPathId": "Shelly|isAncestorOf|Sharon then Sharon|isAncestorOf|Kyle",
@@ -3844,7 +4375,7 @@
         "Upper": "Shelly|isAncestorOf|Sharon",
         "Lower": "Sharon|isAncestorOf|Kyle",
         "Whole": "Shelly|isAncestorOf|Kyle",
-        "PathNumber": 1157
+        "PathNumber": 1762
       },
       {
         "AncestryPathId": "Shelly|isAncestorOf|Sharon then Sharon|isAncestorOf|SouthParkElementary",
@@ -3852,7 +4383,15 @@
         "Upper": "Shelly|isAncestorOf|Sharon",
         "Lower": "Sharon|isAncestorOf|SouthParkElementary",
         "Whole": "Shelly|isAncestorOf|SouthParkElementary",
-        "PathNumber": 1158
+        "PathNumber": 1763
+      },
+      {
+        "AncestryPathId": "Shelly|isAncestorOf|Sharon then Sharon|isAncestorOf|NorthParkHigh",
+        "Reasoning": "south-park",
+        "Upper": "Shelly|isAncestorOf|Sharon",
+        "Lower": "Sharon|isAncestorOf|NorthParkHigh",
+        "Whole": "Shelly|isAncestorOf|NorthParkHigh",
+        "PathNumber": 1764
       },
       {
         "AncestryPathId": "Shelly|isAncestorOf|Kyle then Kyle|isAncestorOf|Marvin",
@@ -3860,7 +4399,7 @@
         "Upper": "Shelly|isAncestorOf|Kyle",
         "Lower": "Kyle|isAncestorOf|Marvin",
         "Whole": "Shelly|isAncestorOf|Marvin",
-        "PathNumber": 1207
+        "PathNumber": 1828
       },
       {
         "AncestryPathId": "Shelly|isAncestorOf|Kyle then Kyle|isAncestorOf|Randy",
@@ -3868,7 +4407,7 @@
         "Upper": "Shelly|isAncestorOf|Kyle",
         "Lower": "Kyle|isAncestorOf|Randy",
         "Whole": "Shelly|isAncestorOf|Randy",
-        "PathNumber": 1208
+        "PathNumber": 1829
       },
       {
         "AncestryPathId": "Shelly|isAncestorOf|Kyle then Kyle|isAncestorOf|Stan",
@@ -3876,7 +4415,7 @@
         "Upper": "Shelly|isAncestorOf|Kyle",
         "Lower": "Kyle|isAncestorOf|Stan",
         "Whole": "Shelly|isAncestorOf|Stan",
-        "PathNumber": 1209
+        "PathNumber": 1830
       },
       {
         "AncestryPathId": "Shelly|isAncestorOf|Kyle then Kyle|isAncestorOf|Sharon",
@@ -3884,7 +4423,7 @@
         "Upper": "Shelly|isAncestorOf|Kyle",
         "Lower": "Kyle|isAncestorOf|Sharon",
         "Whole": "Shelly|isAncestorOf|Sharon",
-        "PathNumber": 1210
+        "PathNumber": 1831
       },
       {
         "AncestryPathId": "Shelly|isAncestorOf|Kyle then Kyle|isAncestorOf|SouthParkElementary",
@@ -3892,7 +4431,15 @@
         "Upper": "Shelly|isAncestorOf|Kyle",
         "Lower": "Kyle|isAncestorOf|SouthParkElementary",
         "Whole": "Shelly|isAncestorOf|SouthParkElementary",
-        "PathNumber": 1212
+        "PathNumber": 1833
+      },
+      {
+        "AncestryPathId": "Shelly|isAncestorOf|Kyle then Kyle|isAncestorOf|NorthParkHigh",
+        "Reasoning": "south-park",
+        "Upper": "Shelly|isAncestorOf|Kyle",
+        "Lower": "Kyle|isAncestorOf|NorthParkHigh",
+        "Whole": "Shelly|isAncestorOf|NorthParkHigh",
+        "PathNumber": 1834
       },
       {
         "AncestryPathId": "Shelly|isAncestorOf|SouthParkElementary then SouthParkElementary|isAncestorOf|Marvin",
@@ -3900,7 +4447,7 @@
         "Upper": "Shelly|isAncestorOf|SouthParkElementary",
         "Lower": "SouthParkElementary|isAncestorOf|Marvin",
         "Whole": "Shelly|isAncestorOf|Marvin",
-        "PathNumber": 1255
+        "PathNumber": 1891
       },
       {
         "AncestryPathId": "Shelly|isAncestorOf|SouthParkElementary then SouthParkElementary|isAncestorOf|Randy",
@@ -3908,7 +4455,7 @@
         "Upper": "Shelly|isAncestorOf|SouthParkElementary",
         "Lower": "SouthParkElementary|isAncestorOf|Randy",
         "Whole": "Shelly|isAncestorOf|Randy",
-        "PathNumber": 1256
+        "PathNumber": 1892
       },
       {
         "AncestryPathId": "Shelly|isAncestorOf|SouthParkElementary then SouthParkElementary|isAncestorOf|Stan",
@@ -3916,7 +4463,7 @@
         "Upper": "Shelly|isAncestorOf|SouthParkElementary",
         "Lower": "SouthParkElementary|isAncestorOf|Stan",
         "Whole": "Shelly|isAncestorOf|Stan",
-        "PathNumber": 1257
+        "PathNumber": 1893
       },
       {
         "AncestryPathId": "Shelly|isAncestorOf|SouthParkElementary then SouthParkElementary|isAncestorOf|Sharon",
@@ -3924,7 +4471,7 @@
         "Upper": "Shelly|isAncestorOf|SouthParkElementary",
         "Lower": "SouthParkElementary|isAncestorOf|Sharon",
         "Whole": "Shelly|isAncestorOf|Sharon",
-        "PathNumber": 1258
+        "PathNumber": 1894
       },
       {
         "AncestryPathId": "Shelly|isAncestorOf|SouthParkElementary then SouthParkElementary|isAncestorOf|Kyle",
@@ -3932,7 +4479,63 @@
         "Upper": "Shelly|isAncestorOf|SouthParkElementary",
         "Lower": "SouthParkElementary|isAncestorOf|Kyle",
         "Whole": "Shelly|isAncestorOf|Kyle",
-        "PathNumber": 1260
+        "PathNumber": 1896
+      },
+      {
+        "AncestryPathId": "Shelly|isAncestorOf|SouthParkElementary then SouthParkElementary|isAncestorOf|NorthParkHigh",
+        "Reasoning": "south-park",
+        "Upper": "Shelly|isAncestorOf|SouthParkElementary",
+        "Lower": "SouthParkElementary|isAncestorOf|NorthParkHigh",
+        "Whole": "Shelly|isAncestorOf|NorthParkHigh",
+        "PathNumber": 1897
+      },
+      {
+        "AncestryPathId": "Shelly|isAncestorOf|NorthParkHigh then NorthParkHigh|isAncestorOf|Marvin",
+        "Reasoning": "south-park",
+        "Upper": "Shelly|isAncestorOf|NorthParkHigh",
+        "Lower": "NorthParkHigh|isAncestorOf|Marvin",
+        "Whole": "Shelly|isAncestorOf|Marvin",
+        "PathNumber": 1954
+      },
+      {
+        "AncestryPathId": "Shelly|isAncestorOf|NorthParkHigh then NorthParkHigh|isAncestorOf|Randy",
+        "Reasoning": "south-park",
+        "Upper": "Shelly|isAncestorOf|NorthParkHigh",
+        "Lower": "NorthParkHigh|isAncestorOf|Randy",
+        "Whole": "Shelly|isAncestorOf|Randy",
+        "PathNumber": 1955
+      },
+      {
+        "AncestryPathId": "Shelly|isAncestorOf|NorthParkHigh then NorthParkHigh|isAncestorOf|Stan",
+        "Reasoning": "south-park",
+        "Upper": "Shelly|isAncestorOf|NorthParkHigh",
+        "Lower": "NorthParkHigh|isAncestorOf|Stan",
+        "Whole": "Shelly|isAncestorOf|Stan",
+        "PathNumber": 1956
+      },
+      {
+        "AncestryPathId": "Shelly|isAncestorOf|NorthParkHigh then NorthParkHigh|isAncestorOf|Sharon",
+        "Reasoning": "south-park",
+        "Upper": "Shelly|isAncestorOf|NorthParkHigh",
+        "Lower": "NorthParkHigh|isAncestorOf|Sharon",
+        "Whole": "Shelly|isAncestorOf|Sharon",
+        "PathNumber": 1957
+      },
+      {
+        "AncestryPathId": "Shelly|isAncestorOf|NorthParkHigh then NorthParkHigh|isAncestorOf|Kyle",
+        "Reasoning": "south-park",
+        "Upper": "Shelly|isAncestorOf|NorthParkHigh",
+        "Lower": "NorthParkHigh|isAncestorOf|Kyle",
+        "Whole": "Shelly|isAncestorOf|Kyle",
+        "PathNumber": 1959
+      },
+      {
+        "AncestryPathId": "Shelly|isAncestorOf|NorthParkHigh then NorthParkHigh|isAncestorOf|SouthParkElementary",
+        "Reasoning": "south-park",
+        "Upper": "Shelly|isAncestorOf|NorthParkHigh",
+        "Lower": "NorthParkHigh|isAncestorOf|SouthParkElementary",
+        "Whole": "Shelly|isAncestorOf|SouthParkElementary",
+        "PathNumber": 1960
       },
       {
         "AncestryPathId": "Kyle|isAncestorOf|Marvin then Marvin|isAncestorOf|Randy",
@@ -3940,7 +4543,7 @@
         "Upper": "Kyle|isAncestorOf|Marvin",
         "Lower": "Marvin|isAncestorOf|Randy",
         "Whole": "Kyle|isAncestorOf|Randy",
-        "PathNumber": 1261
+        "PathNumber": 1961
       },
       {
         "AncestryPathId": "Kyle|isAncestorOf|Marvin then Marvin|isAncestorOf|Stan",
@@ -3948,7 +4551,7 @@
         "Upper": "Kyle|isAncestorOf|Marvin",
         "Lower": "Marvin|isAncestorOf|Stan",
         "Whole": "Kyle|isAncestorOf|Stan",
-        "PathNumber": 1262
+        "PathNumber": 1962
       },
       {
         "AncestryPathId": "Kyle|isAncestorOf|Marvin then Marvin|isAncestorOf|Sharon",
@@ -3956,7 +4559,7 @@
         "Upper": "Kyle|isAncestorOf|Marvin",
         "Lower": "Marvin|isAncestorOf|Sharon",
         "Whole": "Kyle|isAncestorOf|Sharon",
-        "PathNumber": 1263
+        "PathNumber": 1963
       },
       {
         "AncestryPathId": "Kyle|isAncestorOf|Marvin then Marvin|isAncestorOf|Shelly",
@@ -3964,7 +4567,7 @@
         "Upper": "Kyle|isAncestorOf|Marvin",
         "Lower": "Marvin|isAncestorOf|Shelly",
         "Whole": "Kyle|isAncestorOf|Shelly",
-        "PathNumber": 1264
+        "PathNumber": 1964
       },
       {
         "AncestryPathId": "Kyle|isAncestorOf|Marvin then Marvin|isAncestorOf|SouthParkElementary",
@@ -3972,7 +4575,15 @@
         "Upper": "Kyle|isAncestorOf|Marvin",
         "Lower": "Marvin|isAncestorOf|SouthParkElementary",
         "Whole": "Kyle|isAncestorOf|SouthParkElementary",
-        "PathNumber": 1266
+        "PathNumber": 1966
+      },
+      {
+        "AncestryPathId": "Kyle|isAncestorOf|Marvin then Marvin|isAncestorOf|NorthParkHigh",
+        "Reasoning": "south-park",
+        "Upper": "Kyle|isAncestorOf|Marvin",
+        "Lower": "Marvin|isAncestorOf|NorthParkHigh",
+        "Whole": "Kyle|isAncestorOf|NorthParkHigh",
+        "PathNumber": 1967
       },
       {
         "AncestryPathId": "Kyle|isAncestorOf|Randy then Randy|isAncestorOf|Marvin",
@@ -3980,7 +4591,7 @@
         "Upper": "Kyle|isAncestorOf|Randy",
         "Lower": "Randy|isAncestorOf|Marvin",
         "Whole": "Kyle|isAncestorOf|Marvin",
-        "PathNumber": 1309
+        "PathNumber": 2024
       },
       {
         "AncestryPathId": "Kyle|isAncestorOf|Randy then Randy|isAncestorOf|Stan",
@@ -3988,7 +4599,7 @@
         "Upper": "Kyle|isAncestorOf|Randy",
         "Lower": "Randy|isAncestorOf|Stan",
         "Whole": "Kyle|isAncestorOf|Stan",
-        "PathNumber": 1310
+        "PathNumber": 2025
       },
       {
         "AncestryPathId": "Kyle|isAncestorOf|Randy then Randy|isAncestorOf|Sharon",
@@ -3996,7 +4607,7 @@
         "Upper": "Kyle|isAncestorOf|Randy",
         "Lower": "Randy|isAncestorOf|Sharon",
         "Whole": "Kyle|isAncestorOf|Sharon",
-        "PathNumber": 1311
+        "PathNumber": 2026
       },
       {
         "AncestryPathId": "Kyle|isAncestorOf|Randy then Randy|isAncestorOf|Shelly",
@@ -4004,7 +4615,7 @@
         "Upper": "Kyle|isAncestorOf|Randy",
         "Lower": "Randy|isAncestorOf|Shelly",
         "Whole": "Kyle|isAncestorOf|Shelly",
-        "PathNumber": 1312
+        "PathNumber": 2027
       },
       {
         "AncestryPathId": "Kyle|isAncestorOf|Randy then Randy|isAncestorOf|SouthParkElementary",
@@ -4012,7 +4623,15 @@
         "Upper": "Kyle|isAncestorOf|Randy",
         "Lower": "Randy|isAncestorOf|SouthParkElementary",
         "Whole": "Kyle|isAncestorOf|SouthParkElementary",
-        "PathNumber": 1314
+        "PathNumber": 2029
+      },
+      {
+        "AncestryPathId": "Kyle|isAncestorOf|Randy then Randy|isAncestorOf|NorthParkHigh",
+        "Reasoning": "south-park",
+        "Upper": "Kyle|isAncestorOf|Randy",
+        "Lower": "Randy|isAncestorOf|NorthParkHigh",
+        "Whole": "Kyle|isAncestorOf|NorthParkHigh",
+        "PathNumber": 2030
       },
       {
         "AncestryPathId": "Kyle|isAncestorOf|Stan then Stan|isAncestorOf|Marvin",
@@ -4020,7 +4639,7 @@
         "Upper": "Kyle|isAncestorOf|Stan",
         "Lower": "Stan|isAncestorOf|Marvin",
         "Whole": "Kyle|isAncestorOf|Marvin",
-        "PathNumber": 1357
+        "PathNumber": 2087
       },
       {
         "AncestryPathId": "Kyle|isAncestorOf|Stan then Stan|isAncestorOf|Randy",
@@ -4028,7 +4647,7 @@
         "Upper": "Kyle|isAncestorOf|Stan",
         "Lower": "Stan|isAncestorOf|Randy",
         "Whole": "Kyle|isAncestorOf|Randy",
-        "PathNumber": 1358
+        "PathNumber": 2088
       },
       {
         "AncestryPathId": "Kyle|isAncestorOf|Stan then Stan|isAncestorOf|Sharon",
@@ -4036,7 +4655,7 @@
         "Upper": "Kyle|isAncestorOf|Stan",
         "Lower": "Stan|isAncestorOf|Sharon",
         "Whole": "Kyle|isAncestorOf|Sharon",
-        "PathNumber": 1359
+        "PathNumber": 2089
       },
       {
         "AncestryPathId": "Kyle|isAncestorOf|Stan then Stan|isAncestorOf|Shelly",
@@ -4044,7 +4663,7 @@
         "Upper": "Kyle|isAncestorOf|Stan",
         "Lower": "Stan|isAncestorOf|Shelly",
         "Whole": "Kyle|isAncestorOf|Shelly",
-        "PathNumber": 1360
+        "PathNumber": 2090
       },
       {
         "AncestryPathId": "Kyle|isAncestorOf|Stan then Stan|isAncestorOf|SouthParkElementary",
@@ -4052,7 +4671,15 @@
         "Upper": "Kyle|isAncestorOf|Stan",
         "Lower": "Stan|isAncestorOf|SouthParkElementary",
         "Whole": "Kyle|isAncestorOf|SouthParkElementary",
-        "PathNumber": 1362
+        "PathNumber": 2092
+      },
+      {
+        "AncestryPathId": "Kyle|isAncestorOf|Stan then Stan|isAncestorOf|NorthParkHigh",
+        "Reasoning": "south-park",
+        "Upper": "Kyle|isAncestorOf|Stan",
+        "Lower": "Stan|isAncestorOf|NorthParkHigh",
+        "Whole": "Kyle|isAncestorOf|NorthParkHigh",
+        "PathNumber": 2093
       },
       {
         "AncestryPathId": "Kyle|isAncestorOf|Sharon then Sharon|isAncestorOf|Marvin",
@@ -4060,7 +4687,7 @@
         "Upper": "Kyle|isAncestorOf|Sharon",
         "Lower": "Sharon|isAncestorOf|Marvin",
         "Whole": "Kyle|isAncestorOf|Marvin",
-        "PathNumber": 1405
+        "PathNumber": 2150
       },
       {
         "AncestryPathId": "Kyle|isAncestorOf|Sharon then Sharon|isAncestorOf|Randy",
@@ -4068,7 +4695,7 @@
         "Upper": "Kyle|isAncestorOf|Sharon",
         "Lower": "Sharon|isAncestorOf|Randy",
         "Whole": "Kyle|isAncestorOf|Randy",
-        "PathNumber": 1406
+        "PathNumber": 2151
       },
       {
         "AncestryPathId": "Kyle|isAncestorOf|Sharon then Sharon|isAncestorOf|Stan",
@@ -4076,7 +4703,7 @@
         "Upper": "Kyle|isAncestorOf|Sharon",
         "Lower": "Sharon|isAncestorOf|Stan",
         "Whole": "Kyle|isAncestorOf|Stan",
-        "PathNumber": 1407
+        "PathNumber": 2152
       },
       {
         "AncestryPathId": "Kyle|isAncestorOf|Sharon then Sharon|isAncestorOf|Shelly",
@@ -4084,7 +4711,7 @@
         "Upper": "Kyle|isAncestorOf|Sharon",
         "Lower": "Sharon|isAncestorOf|Shelly",
         "Whole": "Kyle|isAncestorOf|Shelly",
-        "PathNumber": 1408
+        "PathNumber": 2153
       },
       {
         "AncestryPathId": "Kyle|isAncestorOf|Sharon then Sharon|isAncestorOf|SouthParkElementary",
@@ -4092,7 +4719,15 @@
         "Upper": "Kyle|isAncestorOf|Sharon",
         "Lower": "Sharon|isAncestorOf|SouthParkElementary",
         "Whole": "Kyle|isAncestorOf|SouthParkElementary",
-        "PathNumber": 1410
+        "PathNumber": 2155
+      },
+      {
+        "AncestryPathId": "Kyle|isAncestorOf|Sharon then Sharon|isAncestorOf|NorthParkHigh",
+        "Reasoning": "south-park",
+        "Upper": "Kyle|isAncestorOf|Sharon",
+        "Lower": "Sharon|isAncestorOf|NorthParkHigh",
+        "Whole": "Kyle|isAncestorOf|NorthParkHigh",
+        "PathNumber": 2156
       },
       {
         "AncestryPathId": "Kyle|isAncestorOf|Shelly then Shelly|isAncestorOf|Marvin",
@@ -4100,7 +4735,7 @@
         "Upper": "Kyle|isAncestorOf|Shelly",
         "Lower": "Shelly|isAncestorOf|Marvin",
         "Whole": "Kyle|isAncestorOf|Marvin",
-        "PathNumber": 1453
+        "PathNumber": 2213
       },
       {
         "AncestryPathId": "Kyle|isAncestorOf|Shelly then Shelly|isAncestorOf|Randy",
@@ -4108,7 +4743,7 @@
         "Upper": "Kyle|isAncestorOf|Shelly",
         "Lower": "Shelly|isAncestorOf|Randy",
         "Whole": "Kyle|isAncestorOf|Randy",
-        "PathNumber": 1454
+        "PathNumber": 2214
       },
       {
         "AncestryPathId": "Kyle|isAncestorOf|Shelly then Shelly|isAncestorOf|Stan",
@@ -4116,7 +4751,7 @@
         "Upper": "Kyle|isAncestorOf|Shelly",
         "Lower": "Shelly|isAncestorOf|Stan",
         "Whole": "Kyle|isAncestorOf|Stan",
-        "PathNumber": 1455
+        "PathNumber": 2215
       },
       {
         "AncestryPathId": "Kyle|isAncestorOf|Shelly then Shelly|isAncestorOf|Sharon",
@@ -4124,7 +4759,7 @@
         "Upper": "Kyle|isAncestorOf|Shelly",
         "Lower": "Shelly|isAncestorOf|Sharon",
         "Whole": "Kyle|isAncestorOf|Sharon",
-        "PathNumber": 1456
+        "PathNumber": 2216
       },
       {
         "AncestryPathId": "Kyle|isAncestorOf|Shelly then Shelly|isAncestorOf|SouthParkElementary",
@@ -4132,7 +4767,15 @@
         "Upper": "Kyle|isAncestorOf|Shelly",
         "Lower": "Shelly|isAncestorOf|SouthParkElementary",
         "Whole": "Kyle|isAncestorOf|SouthParkElementary",
-        "PathNumber": 1458
+        "PathNumber": 2218
+      },
+      {
+        "AncestryPathId": "Kyle|isAncestorOf|Shelly then Shelly|isAncestorOf|NorthParkHigh",
+        "Reasoning": "south-park",
+        "Upper": "Kyle|isAncestorOf|Shelly",
+        "Lower": "Shelly|isAncestorOf|NorthParkHigh",
+        "Whole": "Kyle|isAncestorOf|NorthParkHigh",
+        "PathNumber": 2219
       },
       {
         "AncestryPathId": "Kyle|isAncestorOf|SouthParkElementary then SouthParkElementary|isAncestorOf|Marvin",
@@ -4140,7 +4783,7 @@
         "Upper": "Kyle|isAncestorOf|SouthParkElementary",
         "Lower": "SouthParkElementary|isAncestorOf|Marvin",
         "Whole": "Kyle|isAncestorOf|Marvin",
-        "PathNumber": 1507
+        "PathNumber": 2283
       },
       {
         "AncestryPathId": "Kyle|isAncestorOf|SouthParkElementary then SouthParkElementary|isAncestorOf|Randy",
@@ -4148,7 +4791,7 @@
         "Upper": "Kyle|isAncestorOf|SouthParkElementary",
         "Lower": "SouthParkElementary|isAncestorOf|Randy",
         "Whole": "Kyle|isAncestorOf|Randy",
-        "PathNumber": 1508
+        "PathNumber": 2284
       },
       {
         "AncestryPathId": "Kyle|isAncestorOf|SouthParkElementary then SouthParkElementary|isAncestorOf|Stan",
@@ -4156,7 +4799,7 @@
         "Upper": "Kyle|isAncestorOf|SouthParkElementary",
         "Lower": "SouthParkElementary|isAncestorOf|Stan",
         "Whole": "Kyle|isAncestorOf|Stan",
-        "PathNumber": 1509
+        "PathNumber": 2285
       },
       {
         "AncestryPathId": "Kyle|isAncestorOf|SouthParkElementary then SouthParkElementary|isAncestorOf|Sharon",
@@ -4164,7 +4807,7 @@
         "Upper": "Kyle|isAncestorOf|SouthParkElementary",
         "Lower": "SouthParkElementary|isAncestorOf|Sharon",
         "Whole": "Kyle|isAncestorOf|Sharon",
-        "PathNumber": 1510
+        "PathNumber": 2286
       },
       {
         "AncestryPathId": "Kyle|isAncestorOf|SouthParkElementary then SouthParkElementary|isAncestorOf|Shelly",
@@ -4172,7 +4815,63 @@
         "Upper": "Kyle|isAncestorOf|SouthParkElementary",
         "Lower": "SouthParkElementary|isAncestorOf|Shelly",
         "Whole": "Kyle|isAncestorOf|Shelly",
-        "PathNumber": 1511
+        "PathNumber": 2287
+      },
+      {
+        "AncestryPathId": "Kyle|isAncestorOf|SouthParkElementary then SouthParkElementary|isAncestorOf|NorthParkHigh",
+        "Reasoning": "south-park",
+        "Upper": "Kyle|isAncestorOf|SouthParkElementary",
+        "Lower": "SouthParkElementary|isAncestorOf|NorthParkHigh",
+        "Whole": "Kyle|isAncestorOf|NorthParkHigh",
+        "PathNumber": 2289
+      },
+      {
+        "AncestryPathId": "Kyle|isAncestorOf|NorthParkHigh then NorthParkHigh|isAncestorOf|Marvin",
+        "Reasoning": "south-park",
+        "Upper": "Kyle|isAncestorOf|NorthParkHigh",
+        "Lower": "NorthParkHigh|isAncestorOf|Marvin",
+        "Whole": "Kyle|isAncestorOf|Marvin",
+        "PathNumber": 2346
+      },
+      {
+        "AncestryPathId": "Kyle|isAncestorOf|NorthParkHigh then NorthParkHigh|isAncestorOf|Randy",
+        "Reasoning": "south-park",
+        "Upper": "Kyle|isAncestorOf|NorthParkHigh",
+        "Lower": "NorthParkHigh|isAncestorOf|Randy",
+        "Whole": "Kyle|isAncestorOf|Randy",
+        "PathNumber": 2347
+      },
+      {
+        "AncestryPathId": "Kyle|isAncestorOf|NorthParkHigh then NorthParkHigh|isAncestorOf|Stan",
+        "Reasoning": "south-park",
+        "Upper": "Kyle|isAncestorOf|NorthParkHigh",
+        "Lower": "NorthParkHigh|isAncestorOf|Stan",
+        "Whole": "Kyle|isAncestorOf|Stan",
+        "PathNumber": 2348
+      },
+      {
+        "AncestryPathId": "Kyle|isAncestorOf|NorthParkHigh then NorthParkHigh|isAncestorOf|Sharon",
+        "Reasoning": "south-park",
+        "Upper": "Kyle|isAncestorOf|NorthParkHigh",
+        "Lower": "NorthParkHigh|isAncestorOf|Sharon",
+        "Whole": "Kyle|isAncestorOf|Sharon",
+        "PathNumber": 2349
+      },
+      {
+        "AncestryPathId": "Kyle|isAncestorOf|NorthParkHigh then NorthParkHigh|isAncestorOf|Shelly",
+        "Reasoning": "south-park",
+        "Upper": "Kyle|isAncestorOf|NorthParkHigh",
+        "Lower": "NorthParkHigh|isAncestorOf|Shelly",
+        "Whole": "Kyle|isAncestorOf|Shelly",
+        "PathNumber": 2350
+      },
+      {
+        "AncestryPathId": "Kyle|isAncestorOf|NorthParkHigh then NorthParkHigh|isAncestorOf|SouthParkElementary",
+        "Reasoning": "south-park",
+        "Upper": "Kyle|isAncestorOf|NorthParkHigh",
+        "Lower": "NorthParkHigh|isAncestorOf|SouthParkElementary",
+        "Whole": "Kyle|isAncestorOf|SouthParkElementary",
+        "PathNumber": 2352
       },
       {
         "AncestryPathId": "SouthParkElementary|isAncestorOf|Marvin then Marvin|isAncestorOf|Randy",
@@ -4180,7 +4879,7 @@
         "Upper": "SouthParkElementary|isAncestorOf|Marvin",
         "Lower": "Marvin|isAncestorOf|Randy",
         "Whole": "SouthParkElementary|isAncestorOf|Randy",
-        "PathNumber": 1513
+        "PathNumber": 2353
       },
       {
         "AncestryPathId": "SouthParkElementary|isAncestorOf|Marvin then Marvin|isAncestorOf|Stan",
@@ -4188,7 +4887,7 @@
         "Upper": "SouthParkElementary|isAncestorOf|Marvin",
         "Lower": "Marvin|isAncestorOf|Stan",
         "Whole": "SouthParkElementary|isAncestorOf|Stan",
-        "PathNumber": 1514
+        "PathNumber": 2354
       },
       {
         "AncestryPathId": "SouthParkElementary|isAncestorOf|Marvin then Marvin|isAncestorOf|Sharon",
@@ -4196,7 +4895,7 @@
         "Upper": "SouthParkElementary|isAncestorOf|Marvin",
         "Lower": "Marvin|isAncestorOf|Sharon",
         "Whole": "SouthParkElementary|isAncestorOf|Sharon",
-        "PathNumber": 1515
+        "PathNumber": 2355
       },
       {
         "AncestryPathId": "SouthParkElementary|isAncestorOf|Marvin then Marvin|isAncestorOf|Shelly",
@@ -4204,7 +4903,7 @@
         "Upper": "SouthParkElementary|isAncestorOf|Marvin",
         "Lower": "Marvin|isAncestorOf|Shelly",
         "Whole": "SouthParkElementary|isAncestorOf|Shelly",
-        "PathNumber": 1516
+        "PathNumber": 2356
       },
       {
         "AncestryPathId": "SouthParkElementary|isAncestorOf|Marvin then Marvin|isAncestorOf|Kyle",
@@ -4212,7 +4911,15 @@
         "Upper": "SouthParkElementary|isAncestorOf|Marvin",
         "Lower": "Marvin|isAncestorOf|Kyle",
         "Whole": "SouthParkElementary|isAncestorOf|Kyle",
-        "PathNumber": 1517
+        "PathNumber": 2357
+      },
+      {
+        "AncestryPathId": "SouthParkElementary|isAncestorOf|Marvin then Marvin|isAncestorOf|NorthParkHigh",
+        "Reasoning": "south-park",
+        "Upper": "SouthParkElementary|isAncestorOf|Marvin",
+        "Lower": "Marvin|isAncestorOf|NorthParkHigh",
+        "Whole": "SouthParkElementary|isAncestorOf|NorthParkHigh",
+        "PathNumber": 2359
       },
       {
         "AncestryPathId": "SouthParkElementary|isAncestorOf|Randy then Randy|isAncestorOf|Marvin",
@@ -4220,7 +4927,7 @@
         "Upper": "SouthParkElementary|isAncestorOf|Randy",
         "Lower": "Randy|isAncestorOf|Marvin",
         "Whole": "SouthParkElementary|isAncestorOf|Marvin",
-        "PathNumber": 1561
+        "PathNumber": 2416
       },
       {
         "AncestryPathId": "SouthParkElementary|isAncestorOf|Randy then Randy|isAncestorOf|Stan",
@@ -4228,7 +4935,7 @@
         "Upper": "SouthParkElementary|isAncestorOf|Randy",
         "Lower": "Randy|isAncestorOf|Stan",
         "Whole": "SouthParkElementary|isAncestorOf|Stan",
-        "PathNumber": 1562
+        "PathNumber": 2417
       },
       {
         "AncestryPathId": "SouthParkElementary|isAncestorOf|Randy then Randy|isAncestorOf|Sharon",
@@ -4236,7 +4943,7 @@
         "Upper": "SouthParkElementary|isAncestorOf|Randy",
         "Lower": "Randy|isAncestorOf|Sharon",
         "Whole": "SouthParkElementary|isAncestorOf|Sharon",
-        "PathNumber": 1563
+        "PathNumber": 2418
       },
       {
         "AncestryPathId": "SouthParkElementary|isAncestorOf|Randy then Randy|isAncestorOf|Shelly",
@@ -4244,7 +4951,7 @@
         "Upper": "SouthParkElementary|isAncestorOf|Randy",
         "Lower": "Randy|isAncestorOf|Shelly",
         "Whole": "SouthParkElementary|isAncestorOf|Shelly",
-        "PathNumber": 1564
+        "PathNumber": 2419
       },
       {
         "AncestryPathId": "SouthParkElementary|isAncestorOf|Randy then Randy|isAncestorOf|Kyle",
@@ -4252,7 +4959,15 @@
         "Upper": "SouthParkElementary|isAncestorOf|Randy",
         "Lower": "Randy|isAncestorOf|Kyle",
         "Whole": "SouthParkElementary|isAncestorOf|Kyle",
-        "PathNumber": 1565
+        "PathNumber": 2420
+      },
+      {
+        "AncestryPathId": "SouthParkElementary|isAncestorOf|Randy then Randy|isAncestorOf|NorthParkHigh",
+        "Reasoning": "south-park",
+        "Upper": "SouthParkElementary|isAncestorOf|Randy",
+        "Lower": "Randy|isAncestorOf|NorthParkHigh",
+        "Whole": "SouthParkElementary|isAncestorOf|NorthParkHigh",
+        "PathNumber": 2422
       },
       {
         "AncestryPathId": "SouthParkElementary|isAncestorOf|Stan then Stan|isAncestorOf|Marvin",
@@ -4260,7 +4975,7 @@
         "Upper": "SouthParkElementary|isAncestorOf|Stan",
         "Lower": "Stan|isAncestorOf|Marvin",
         "Whole": "SouthParkElementary|isAncestorOf|Marvin",
-        "PathNumber": 1609
+        "PathNumber": 2479
       },
       {
         "AncestryPathId": "SouthParkElementary|isAncestorOf|Stan then Stan|isAncestorOf|Randy",
@@ -4268,7 +4983,7 @@
         "Upper": "SouthParkElementary|isAncestorOf|Stan",
         "Lower": "Stan|isAncestorOf|Randy",
         "Whole": "SouthParkElementary|isAncestorOf|Randy",
-        "PathNumber": 1610
+        "PathNumber": 2480
       },
       {
         "AncestryPathId": "SouthParkElementary|isAncestorOf|Stan then Stan|isAncestorOf|Sharon",
@@ -4276,7 +4991,7 @@
         "Upper": "SouthParkElementary|isAncestorOf|Stan",
         "Lower": "Stan|isAncestorOf|Sharon",
         "Whole": "SouthParkElementary|isAncestorOf|Sharon",
-        "PathNumber": 1611
+        "PathNumber": 2481
       },
       {
         "AncestryPathId": "SouthParkElementary|isAncestorOf|Stan then Stan|isAncestorOf|Shelly",
@@ -4284,7 +4999,7 @@
         "Upper": "SouthParkElementary|isAncestorOf|Stan",
         "Lower": "Stan|isAncestorOf|Shelly",
         "Whole": "SouthParkElementary|isAncestorOf|Shelly",
-        "PathNumber": 1612
+        "PathNumber": 2482
       },
       {
         "AncestryPathId": "SouthParkElementary|isAncestorOf|Stan then Stan|isAncestorOf|Kyle",
@@ -4292,7 +5007,15 @@
         "Upper": "SouthParkElementary|isAncestorOf|Stan",
         "Lower": "Stan|isAncestorOf|Kyle",
         "Whole": "SouthParkElementary|isAncestorOf|Kyle",
-        "PathNumber": 1613
+        "PathNumber": 2483
+      },
+      {
+        "AncestryPathId": "SouthParkElementary|isAncestorOf|Stan then Stan|isAncestorOf|NorthParkHigh",
+        "Reasoning": "south-park",
+        "Upper": "SouthParkElementary|isAncestorOf|Stan",
+        "Lower": "Stan|isAncestorOf|NorthParkHigh",
+        "Whole": "SouthParkElementary|isAncestorOf|NorthParkHigh",
+        "PathNumber": 2485
       },
       {
         "AncestryPathId": "SouthParkElementary|isAncestorOf|Sharon then Sharon|isAncestorOf|Marvin",
@@ -4300,7 +5023,7 @@
         "Upper": "SouthParkElementary|isAncestorOf|Sharon",
         "Lower": "Sharon|isAncestorOf|Marvin",
         "Whole": "SouthParkElementary|isAncestorOf|Marvin",
-        "PathNumber": 1657
+        "PathNumber": 2542
       },
       {
         "AncestryPathId": "SouthParkElementary|isAncestorOf|Sharon then Sharon|isAncestorOf|Randy",
@@ -4308,7 +5031,7 @@
         "Upper": "SouthParkElementary|isAncestorOf|Sharon",
         "Lower": "Sharon|isAncestorOf|Randy",
         "Whole": "SouthParkElementary|isAncestorOf|Randy",
-        "PathNumber": 1658
+        "PathNumber": 2543
       },
       {
         "AncestryPathId": "SouthParkElementary|isAncestorOf|Sharon then Sharon|isAncestorOf|Stan",
@@ -4316,7 +5039,7 @@
         "Upper": "SouthParkElementary|isAncestorOf|Sharon",
         "Lower": "Sharon|isAncestorOf|Stan",
         "Whole": "SouthParkElementary|isAncestorOf|Stan",
-        "PathNumber": 1659
+        "PathNumber": 2544
       },
       {
         "AncestryPathId": "SouthParkElementary|isAncestorOf|Sharon then Sharon|isAncestorOf|Shelly",
@@ -4324,7 +5047,7 @@
         "Upper": "SouthParkElementary|isAncestorOf|Sharon",
         "Lower": "Sharon|isAncestorOf|Shelly",
         "Whole": "SouthParkElementary|isAncestorOf|Shelly",
-        "PathNumber": 1660
+        "PathNumber": 2545
       },
       {
         "AncestryPathId": "SouthParkElementary|isAncestorOf|Sharon then Sharon|isAncestorOf|Kyle",
@@ -4332,7 +5055,15 @@
         "Upper": "SouthParkElementary|isAncestorOf|Sharon",
         "Lower": "Sharon|isAncestorOf|Kyle",
         "Whole": "SouthParkElementary|isAncestorOf|Kyle",
-        "PathNumber": 1661
+        "PathNumber": 2546
+      },
+      {
+        "AncestryPathId": "SouthParkElementary|isAncestorOf|Sharon then Sharon|isAncestorOf|NorthParkHigh",
+        "Reasoning": "south-park",
+        "Upper": "SouthParkElementary|isAncestorOf|Sharon",
+        "Lower": "Sharon|isAncestorOf|NorthParkHigh",
+        "Whole": "SouthParkElementary|isAncestorOf|NorthParkHigh",
+        "PathNumber": 2548
       },
       {
         "AncestryPathId": "SouthParkElementary|isAncestorOf|Shelly then Shelly|isAncestorOf|Marvin",
@@ -4340,7 +5071,7 @@
         "Upper": "SouthParkElementary|isAncestorOf|Shelly",
         "Lower": "Shelly|isAncestorOf|Marvin",
         "Whole": "SouthParkElementary|isAncestorOf|Marvin",
-        "PathNumber": 1705
+        "PathNumber": 2605
       },
       {
         "AncestryPathId": "SouthParkElementary|isAncestorOf|Shelly then Shelly|isAncestorOf|Randy",
@@ -4348,7 +5079,7 @@
         "Upper": "SouthParkElementary|isAncestorOf|Shelly",
         "Lower": "Shelly|isAncestorOf|Randy",
         "Whole": "SouthParkElementary|isAncestorOf|Randy",
-        "PathNumber": 1706
+        "PathNumber": 2606
       },
       {
         "AncestryPathId": "SouthParkElementary|isAncestorOf|Shelly then Shelly|isAncestorOf|Stan",
@@ -4356,7 +5087,7 @@
         "Upper": "SouthParkElementary|isAncestorOf|Shelly",
         "Lower": "Shelly|isAncestorOf|Stan",
         "Whole": "SouthParkElementary|isAncestorOf|Stan",
-        "PathNumber": 1707
+        "PathNumber": 2607
       },
       {
         "AncestryPathId": "SouthParkElementary|isAncestorOf|Shelly then Shelly|isAncestorOf|Sharon",
@@ -4364,7 +5095,7 @@
         "Upper": "SouthParkElementary|isAncestorOf|Shelly",
         "Lower": "Shelly|isAncestorOf|Sharon",
         "Whole": "SouthParkElementary|isAncestorOf|Sharon",
-        "PathNumber": 1708
+        "PathNumber": 2608
       },
       {
         "AncestryPathId": "SouthParkElementary|isAncestorOf|Shelly then Shelly|isAncestorOf|Kyle",
@@ -4372,7 +5103,15 @@
         "Upper": "SouthParkElementary|isAncestorOf|Shelly",
         "Lower": "Shelly|isAncestorOf|Kyle",
         "Whole": "SouthParkElementary|isAncestorOf|Kyle",
-        "PathNumber": 1709
+        "PathNumber": 2609
+      },
+      {
+        "AncestryPathId": "SouthParkElementary|isAncestorOf|Shelly then Shelly|isAncestorOf|NorthParkHigh",
+        "Reasoning": "south-park",
+        "Upper": "SouthParkElementary|isAncestorOf|Shelly",
+        "Lower": "Shelly|isAncestorOf|NorthParkHigh",
+        "Whole": "SouthParkElementary|isAncestorOf|NorthParkHigh",
+        "PathNumber": 2611
       },
       {
         "AncestryPathId": "SouthParkElementary|isAncestorOf|Kyle then Kyle|isAncestorOf|Marvin",
@@ -4380,7 +5119,7 @@
         "Upper": "SouthParkElementary|isAncestorOf|Kyle",
         "Lower": "Kyle|isAncestorOf|Marvin",
         "Whole": "SouthParkElementary|isAncestorOf|Marvin",
-        "PathNumber": 1753
+        "PathNumber": 2668
       },
       {
         "AncestryPathId": "SouthParkElementary|isAncestorOf|Kyle then Kyle|isAncestorOf|Randy",
@@ -4388,7 +5127,7 @@
         "Upper": "SouthParkElementary|isAncestorOf|Kyle",
         "Lower": "Kyle|isAncestorOf|Randy",
         "Whole": "SouthParkElementary|isAncestorOf|Randy",
-        "PathNumber": 1754
+        "PathNumber": 2669
       },
       {
         "AncestryPathId": "SouthParkElementary|isAncestorOf|Kyle then Kyle|isAncestorOf|Stan",
@@ -4396,7 +5135,7 @@
         "Upper": "SouthParkElementary|isAncestorOf|Kyle",
         "Lower": "Kyle|isAncestorOf|Stan",
         "Whole": "SouthParkElementary|isAncestorOf|Stan",
-        "PathNumber": 1755
+        "PathNumber": 2670
       },
       {
         "AncestryPathId": "SouthParkElementary|isAncestorOf|Kyle then Kyle|isAncestorOf|Sharon",
@@ -4404,7 +5143,7 @@
         "Upper": "SouthParkElementary|isAncestorOf|Kyle",
         "Lower": "Kyle|isAncestorOf|Sharon",
         "Whole": "SouthParkElementary|isAncestorOf|Sharon",
-        "PathNumber": 1756
+        "PathNumber": 2671
       },
       {
         "AncestryPathId": "SouthParkElementary|isAncestorOf|Kyle then Kyle|isAncestorOf|Shelly",
@@ -4412,7 +5151,399 @@
         "Upper": "SouthParkElementary|isAncestorOf|Kyle",
         "Lower": "Kyle|isAncestorOf|Shelly",
         "Whole": "SouthParkElementary|isAncestorOf|Shelly",
-        "PathNumber": 1757
+        "PathNumber": 2672
+      },
+      {
+        "AncestryPathId": "SouthParkElementary|isAncestorOf|Kyle then Kyle|isAncestorOf|NorthParkHigh",
+        "Reasoning": "south-park",
+        "Upper": "SouthParkElementary|isAncestorOf|Kyle",
+        "Lower": "Kyle|isAncestorOf|NorthParkHigh",
+        "Whole": "SouthParkElementary|isAncestorOf|NorthParkHigh",
+        "PathNumber": 2674
+      },
+      {
+        "AncestryPathId": "SouthParkElementary|isAncestorOf|NorthParkHigh then NorthParkHigh|isAncestorOf|Marvin",
+        "Reasoning": "south-park",
+        "Upper": "SouthParkElementary|isAncestorOf|NorthParkHigh",
+        "Lower": "NorthParkHigh|isAncestorOf|Marvin",
+        "Whole": "SouthParkElementary|isAncestorOf|Marvin",
+        "PathNumber": 2738
+      },
+      {
+        "AncestryPathId": "SouthParkElementary|isAncestorOf|NorthParkHigh then NorthParkHigh|isAncestorOf|Randy",
+        "Reasoning": "south-park",
+        "Upper": "SouthParkElementary|isAncestorOf|NorthParkHigh",
+        "Lower": "NorthParkHigh|isAncestorOf|Randy",
+        "Whole": "SouthParkElementary|isAncestorOf|Randy",
+        "PathNumber": 2739
+      },
+      {
+        "AncestryPathId": "SouthParkElementary|isAncestorOf|NorthParkHigh then NorthParkHigh|isAncestorOf|Stan",
+        "Reasoning": "south-park",
+        "Upper": "SouthParkElementary|isAncestorOf|NorthParkHigh",
+        "Lower": "NorthParkHigh|isAncestorOf|Stan",
+        "Whole": "SouthParkElementary|isAncestorOf|Stan",
+        "PathNumber": 2740
+      },
+      {
+        "AncestryPathId": "SouthParkElementary|isAncestorOf|NorthParkHigh then NorthParkHigh|isAncestorOf|Sharon",
+        "Reasoning": "south-park",
+        "Upper": "SouthParkElementary|isAncestorOf|NorthParkHigh",
+        "Lower": "NorthParkHigh|isAncestorOf|Sharon",
+        "Whole": "SouthParkElementary|isAncestorOf|Sharon",
+        "PathNumber": 2741
+      },
+      {
+        "AncestryPathId": "SouthParkElementary|isAncestorOf|NorthParkHigh then NorthParkHigh|isAncestorOf|Shelly",
+        "Reasoning": "south-park",
+        "Upper": "SouthParkElementary|isAncestorOf|NorthParkHigh",
+        "Lower": "NorthParkHigh|isAncestorOf|Shelly",
+        "Whole": "SouthParkElementary|isAncestorOf|Shelly",
+        "PathNumber": 2742
+      },
+      {
+        "AncestryPathId": "SouthParkElementary|isAncestorOf|NorthParkHigh then NorthParkHigh|isAncestorOf|Kyle",
+        "Reasoning": "south-park",
+        "Upper": "SouthParkElementary|isAncestorOf|NorthParkHigh",
+        "Lower": "NorthParkHigh|isAncestorOf|Kyle",
+        "Whole": "SouthParkElementary|isAncestorOf|Kyle",
+        "PathNumber": 2743
+      },
+      {
+        "AncestryPathId": "NorthParkHigh|isAncestorOf|Marvin then Marvin|isAncestorOf|Randy",
+        "Reasoning": "south-park",
+        "Upper": "NorthParkHigh|isAncestorOf|Marvin",
+        "Lower": "Marvin|isAncestorOf|Randy",
+        "Whole": "NorthParkHigh|isAncestorOf|Randy",
+        "PathNumber": 2745
+      },
+      {
+        "AncestryPathId": "NorthParkHigh|isAncestorOf|Marvin then Marvin|isAncestorOf|Stan",
+        "Reasoning": "south-park",
+        "Upper": "NorthParkHigh|isAncestorOf|Marvin",
+        "Lower": "Marvin|isAncestorOf|Stan",
+        "Whole": "NorthParkHigh|isAncestorOf|Stan",
+        "PathNumber": 2746
+      },
+      {
+        "AncestryPathId": "NorthParkHigh|isAncestorOf|Marvin then Marvin|isAncestorOf|Sharon",
+        "Reasoning": "south-park",
+        "Upper": "NorthParkHigh|isAncestorOf|Marvin",
+        "Lower": "Marvin|isAncestorOf|Sharon",
+        "Whole": "NorthParkHigh|isAncestorOf|Sharon",
+        "PathNumber": 2747
+      },
+      {
+        "AncestryPathId": "NorthParkHigh|isAncestorOf|Marvin then Marvin|isAncestorOf|Shelly",
+        "Reasoning": "south-park",
+        "Upper": "NorthParkHigh|isAncestorOf|Marvin",
+        "Lower": "Marvin|isAncestorOf|Shelly",
+        "Whole": "NorthParkHigh|isAncestorOf|Shelly",
+        "PathNumber": 2748
+      },
+      {
+        "AncestryPathId": "NorthParkHigh|isAncestorOf|Marvin then Marvin|isAncestorOf|Kyle",
+        "Reasoning": "south-park",
+        "Upper": "NorthParkHigh|isAncestorOf|Marvin",
+        "Lower": "Marvin|isAncestorOf|Kyle",
+        "Whole": "NorthParkHigh|isAncestorOf|Kyle",
+        "PathNumber": 2749
+      },
+      {
+        "AncestryPathId": "NorthParkHigh|isAncestorOf|Marvin then Marvin|isAncestorOf|SouthParkElementary",
+        "Reasoning": "south-park",
+        "Upper": "NorthParkHigh|isAncestorOf|Marvin",
+        "Lower": "Marvin|isAncestorOf|SouthParkElementary",
+        "Whole": "NorthParkHigh|isAncestorOf|SouthParkElementary",
+        "PathNumber": 2750
+      },
+      {
+        "AncestryPathId": "NorthParkHigh|isAncestorOf|Randy then Randy|isAncestorOf|Marvin",
+        "Reasoning": "south-park",
+        "Upper": "NorthParkHigh|isAncestorOf|Randy",
+        "Lower": "Randy|isAncestorOf|Marvin",
+        "Whole": "NorthParkHigh|isAncestorOf|Marvin",
+        "PathNumber": 2808
+      },
+      {
+        "AncestryPathId": "NorthParkHigh|isAncestorOf|Randy then Randy|isAncestorOf|Stan",
+        "Reasoning": "south-park",
+        "Upper": "NorthParkHigh|isAncestorOf|Randy",
+        "Lower": "Randy|isAncestorOf|Stan",
+        "Whole": "NorthParkHigh|isAncestorOf|Stan",
+        "PathNumber": 2809
+      },
+      {
+        "AncestryPathId": "NorthParkHigh|isAncestorOf|Randy then Randy|isAncestorOf|Sharon",
+        "Reasoning": "south-park",
+        "Upper": "NorthParkHigh|isAncestorOf|Randy",
+        "Lower": "Randy|isAncestorOf|Sharon",
+        "Whole": "NorthParkHigh|isAncestorOf|Sharon",
+        "PathNumber": 2810
+      },
+      {
+        "AncestryPathId": "NorthParkHigh|isAncestorOf|Randy then Randy|isAncestorOf|Shelly",
+        "Reasoning": "south-park",
+        "Upper": "NorthParkHigh|isAncestorOf|Randy",
+        "Lower": "Randy|isAncestorOf|Shelly",
+        "Whole": "NorthParkHigh|isAncestorOf|Shelly",
+        "PathNumber": 2811
+      },
+      {
+        "AncestryPathId": "NorthParkHigh|isAncestorOf|Randy then Randy|isAncestorOf|Kyle",
+        "Reasoning": "south-park",
+        "Upper": "NorthParkHigh|isAncestorOf|Randy",
+        "Lower": "Randy|isAncestorOf|Kyle",
+        "Whole": "NorthParkHigh|isAncestorOf|Kyle",
+        "PathNumber": 2812
+      },
+      {
+        "AncestryPathId": "NorthParkHigh|isAncestorOf|Randy then Randy|isAncestorOf|SouthParkElementary",
+        "Reasoning": "south-park",
+        "Upper": "NorthParkHigh|isAncestorOf|Randy",
+        "Lower": "Randy|isAncestorOf|SouthParkElementary",
+        "Whole": "NorthParkHigh|isAncestorOf|SouthParkElementary",
+        "PathNumber": 2813
+      },
+      {
+        "AncestryPathId": "NorthParkHigh|isAncestorOf|Stan then Stan|isAncestorOf|Marvin",
+        "Reasoning": "south-park",
+        "Upper": "NorthParkHigh|isAncestorOf|Stan",
+        "Lower": "Stan|isAncestorOf|Marvin",
+        "Whole": "NorthParkHigh|isAncestorOf|Marvin",
+        "PathNumber": 2871
+      },
+      {
+        "AncestryPathId": "NorthParkHigh|isAncestorOf|Stan then Stan|isAncestorOf|Randy",
+        "Reasoning": "south-park",
+        "Upper": "NorthParkHigh|isAncestorOf|Stan",
+        "Lower": "Stan|isAncestorOf|Randy",
+        "Whole": "NorthParkHigh|isAncestorOf|Randy",
+        "PathNumber": 2872
+      },
+      {
+        "AncestryPathId": "NorthParkHigh|isAncestorOf|Stan then Stan|isAncestorOf|Sharon",
+        "Reasoning": "south-park",
+        "Upper": "NorthParkHigh|isAncestorOf|Stan",
+        "Lower": "Stan|isAncestorOf|Sharon",
+        "Whole": "NorthParkHigh|isAncestorOf|Sharon",
+        "PathNumber": 2873
+      },
+      {
+        "AncestryPathId": "NorthParkHigh|isAncestorOf|Stan then Stan|isAncestorOf|Shelly",
+        "Reasoning": "south-park",
+        "Upper": "NorthParkHigh|isAncestorOf|Stan",
+        "Lower": "Stan|isAncestorOf|Shelly",
+        "Whole": "NorthParkHigh|isAncestorOf|Shelly",
+        "PathNumber": 2874
+      },
+      {
+        "AncestryPathId": "NorthParkHigh|isAncestorOf|Stan then Stan|isAncestorOf|Kyle",
+        "Reasoning": "south-park",
+        "Upper": "NorthParkHigh|isAncestorOf|Stan",
+        "Lower": "Stan|isAncestorOf|Kyle",
+        "Whole": "NorthParkHigh|isAncestorOf|Kyle",
+        "PathNumber": 2875
+      },
+      {
+        "AncestryPathId": "NorthParkHigh|isAncestorOf|Stan then Stan|isAncestorOf|SouthParkElementary",
+        "Reasoning": "south-park",
+        "Upper": "NorthParkHigh|isAncestorOf|Stan",
+        "Lower": "Stan|isAncestorOf|SouthParkElementary",
+        "Whole": "NorthParkHigh|isAncestorOf|SouthParkElementary",
+        "PathNumber": 2876
+      },
+      {
+        "AncestryPathId": "NorthParkHigh|isAncestorOf|Sharon then Sharon|isAncestorOf|Marvin",
+        "Reasoning": "south-park",
+        "Upper": "NorthParkHigh|isAncestorOf|Sharon",
+        "Lower": "Sharon|isAncestorOf|Marvin",
+        "Whole": "NorthParkHigh|isAncestorOf|Marvin",
+        "PathNumber": 2934
+      },
+      {
+        "AncestryPathId": "NorthParkHigh|isAncestorOf|Sharon then Sharon|isAncestorOf|Randy",
+        "Reasoning": "south-park",
+        "Upper": "NorthParkHigh|isAncestorOf|Sharon",
+        "Lower": "Sharon|isAncestorOf|Randy",
+        "Whole": "NorthParkHigh|isAncestorOf|Randy",
+        "PathNumber": 2935
+      },
+      {
+        "AncestryPathId": "NorthParkHigh|isAncestorOf|Sharon then Sharon|isAncestorOf|Stan",
+        "Reasoning": "south-park",
+        "Upper": "NorthParkHigh|isAncestorOf|Sharon",
+        "Lower": "Sharon|isAncestorOf|Stan",
+        "Whole": "NorthParkHigh|isAncestorOf|Stan",
+        "PathNumber": 2936
+      },
+      {
+        "AncestryPathId": "NorthParkHigh|isAncestorOf|Sharon then Sharon|isAncestorOf|Shelly",
+        "Reasoning": "south-park",
+        "Upper": "NorthParkHigh|isAncestorOf|Sharon",
+        "Lower": "Sharon|isAncestorOf|Shelly",
+        "Whole": "NorthParkHigh|isAncestorOf|Shelly",
+        "PathNumber": 2937
+      },
+      {
+        "AncestryPathId": "NorthParkHigh|isAncestorOf|Sharon then Sharon|isAncestorOf|Kyle",
+        "Reasoning": "south-park",
+        "Upper": "NorthParkHigh|isAncestorOf|Sharon",
+        "Lower": "Sharon|isAncestorOf|Kyle",
+        "Whole": "NorthParkHigh|isAncestorOf|Kyle",
+        "PathNumber": 2938
+      },
+      {
+        "AncestryPathId": "NorthParkHigh|isAncestorOf|Sharon then Sharon|isAncestorOf|SouthParkElementary",
+        "Reasoning": "south-park",
+        "Upper": "NorthParkHigh|isAncestorOf|Sharon",
+        "Lower": "Sharon|isAncestorOf|SouthParkElementary",
+        "Whole": "NorthParkHigh|isAncestorOf|SouthParkElementary",
+        "PathNumber": 2939
+      },
+      {
+        "AncestryPathId": "NorthParkHigh|isAncestorOf|Shelly then Shelly|isAncestorOf|Marvin",
+        "Reasoning": "south-park",
+        "Upper": "NorthParkHigh|isAncestorOf|Shelly",
+        "Lower": "Shelly|isAncestorOf|Marvin",
+        "Whole": "NorthParkHigh|isAncestorOf|Marvin",
+        "PathNumber": 2997
+      },
+      {
+        "AncestryPathId": "NorthParkHigh|isAncestorOf|Shelly then Shelly|isAncestorOf|Randy",
+        "Reasoning": "south-park",
+        "Upper": "NorthParkHigh|isAncestorOf|Shelly",
+        "Lower": "Shelly|isAncestorOf|Randy",
+        "Whole": "NorthParkHigh|isAncestorOf|Randy",
+        "PathNumber": 2998
+      },
+      {
+        "AncestryPathId": "NorthParkHigh|isAncestorOf|Shelly then Shelly|isAncestorOf|Stan",
+        "Reasoning": "south-park",
+        "Upper": "NorthParkHigh|isAncestorOf|Shelly",
+        "Lower": "Shelly|isAncestorOf|Stan",
+        "Whole": "NorthParkHigh|isAncestorOf|Stan",
+        "PathNumber": 2999
+      },
+      {
+        "AncestryPathId": "NorthParkHigh|isAncestorOf|Shelly then Shelly|isAncestorOf|Sharon",
+        "Reasoning": "south-park",
+        "Upper": "NorthParkHigh|isAncestorOf|Shelly",
+        "Lower": "Shelly|isAncestorOf|Sharon",
+        "Whole": "NorthParkHigh|isAncestorOf|Sharon",
+        "PathNumber": 3000
+      },
+      {
+        "AncestryPathId": "NorthParkHigh|isAncestorOf|Shelly then Shelly|isAncestorOf|Kyle",
+        "Reasoning": "south-park",
+        "Upper": "NorthParkHigh|isAncestorOf|Shelly",
+        "Lower": "Shelly|isAncestorOf|Kyle",
+        "Whole": "NorthParkHigh|isAncestorOf|Kyle",
+        "PathNumber": 3001
+      },
+      {
+        "AncestryPathId": "NorthParkHigh|isAncestorOf|Shelly then Shelly|isAncestorOf|SouthParkElementary",
+        "Reasoning": "south-park",
+        "Upper": "NorthParkHigh|isAncestorOf|Shelly",
+        "Lower": "Shelly|isAncestorOf|SouthParkElementary",
+        "Whole": "NorthParkHigh|isAncestorOf|SouthParkElementary",
+        "PathNumber": 3002
+      },
+      {
+        "AncestryPathId": "NorthParkHigh|isAncestorOf|Kyle then Kyle|isAncestorOf|Marvin",
+        "Reasoning": "south-park",
+        "Upper": "NorthParkHigh|isAncestorOf|Kyle",
+        "Lower": "Kyle|isAncestorOf|Marvin",
+        "Whole": "NorthParkHigh|isAncestorOf|Marvin",
+        "PathNumber": 3060
+      },
+      {
+        "AncestryPathId": "NorthParkHigh|isAncestorOf|Kyle then Kyle|isAncestorOf|Randy",
+        "Reasoning": "south-park",
+        "Upper": "NorthParkHigh|isAncestorOf|Kyle",
+        "Lower": "Kyle|isAncestorOf|Randy",
+        "Whole": "NorthParkHigh|isAncestorOf|Randy",
+        "PathNumber": 3061
+      },
+      {
+        "AncestryPathId": "NorthParkHigh|isAncestorOf|Kyle then Kyle|isAncestorOf|Stan",
+        "Reasoning": "south-park",
+        "Upper": "NorthParkHigh|isAncestorOf|Kyle",
+        "Lower": "Kyle|isAncestorOf|Stan",
+        "Whole": "NorthParkHigh|isAncestorOf|Stan",
+        "PathNumber": 3062
+      },
+      {
+        "AncestryPathId": "NorthParkHigh|isAncestorOf|Kyle then Kyle|isAncestorOf|Sharon",
+        "Reasoning": "south-park",
+        "Upper": "NorthParkHigh|isAncestorOf|Kyle",
+        "Lower": "Kyle|isAncestorOf|Sharon",
+        "Whole": "NorthParkHigh|isAncestorOf|Sharon",
+        "PathNumber": 3063
+      },
+      {
+        "AncestryPathId": "NorthParkHigh|isAncestorOf|Kyle then Kyle|isAncestorOf|Shelly",
+        "Reasoning": "south-park",
+        "Upper": "NorthParkHigh|isAncestorOf|Kyle",
+        "Lower": "Kyle|isAncestorOf|Shelly",
+        "Whole": "NorthParkHigh|isAncestorOf|Shelly",
+        "PathNumber": 3064
+      },
+      {
+        "AncestryPathId": "NorthParkHigh|isAncestorOf|Kyle then Kyle|isAncestorOf|SouthParkElementary",
+        "Reasoning": "south-park",
+        "Upper": "NorthParkHigh|isAncestorOf|Kyle",
+        "Lower": "Kyle|isAncestorOf|SouthParkElementary",
+        "Whole": "NorthParkHigh|isAncestorOf|SouthParkElementary",
+        "PathNumber": 3065
+      },
+      {
+        "AncestryPathId": "NorthParkHigh|isAncestorOf|SouthParkElementary then SouthParkElementary|isAncestorOf|Marvin",
+        "Reasoning": "south-park",
+        "Upper": "NorthParkHigh|isAncestorOf|SouthParkElementary",
+        "Lower": "SouthParkElementary|isAncestorOf|Marvin",
+        "Whole": "NorthParkHigh|isAncestorOf|Marvin",
+        "PathNumber": 3123
+      },
+      {
+        "AncestryPathId": "NorthParkHigh|isAncestorOf|SouthParkElementary then SouthParkElementary|isAncestorOf|Randy",
+        "Reasoning": "south-park",
+        "Upper": "NorthParkHigh|isAncestorOf|SouthParkElementary",
+        "Lower": "SouthParkElementary|isAncestorOf|Randy",
+        "Whole": "NorthParkHigh|isAncestorOf|Randy",
+        "PathNumber": 3124
+      },
+      {
+        "AncestryPathId": "NorthParkHigh|isAncestorOf|SouthParkElementary then SouthParkElementary|isAncestorOf|Stan",
+        "Reasoning": "south-park",
+        "Upper": "NorthParkHigh|isAncestorOf|SouthParkElementary",
+        "Lower": "SouthParkElementary|isAncestorOf|Stan",
+        "Whole": "NorthParkHigh|isAncestorOf|Stan",
+        "PathNumber": 3125
+      },
+      {
+        "AncestryPathId": "NorthParkHigh|isAncestorOf|SouthParkElementary then SouthParkElementary|isAncestorOf|Sharon",
+        "Reasoning": "south-park",
+        "Upper": "NorthParkHigh|isAncestorOf|SouthParkElementary",
+        "Lower": "SouthParkElementary|isAncestorOf|Sharon",
+        "Whole": "NorthParkHigh|isAncestorOf|Sharon",
+        "PathNumber": 3126
+      },
+      {
+        "AncestryPathId": "NorthParkHigh|isAncestorOf|SouthParkElementary then SouthParkElementary|isAncestorOf|Shelly",
+        "Reasoning": "south-park",
+        "Upper": "NorthParkHigh|isAncestorOf|SouthParkElementary",
+        "Lower": "SouthParkElementary|isAncestorOf|Shelly",
+        "Whole": "NorthParkHigh|isAncestorOf|Shelly",
+        "PathNumber": 3127
+      },
+      {
+        "AncestryPathId": "NorthParkHigh|isAncestorOf|SouthParkElementary then SouthParkElementary|isAncestorOf|Kyle",
+        "Reasoning": "south-park",
+        "Upper": "NorthParkHigh|isAncestorOf|SouthParkElementary",
+        "Lower": "SouthParkElementary|isAncestorOf|Kyle",
+        "Whole": "NorthParkHigh|isAncestorOf|Kyle",
+        "PathNumber": 3128
       }
     ]
   },
@@ -6238,12 +7369,10 @@
       },
       {
         "PageTextId": "defined-title",
-        "Name": "defined-title",
         "Text": "What is defined"
       },
       {
         "PageTextId": "stated-title",
-        "Name": "stated-title",
         "Text": "What is stated"
       },
       {
@@ -6544,63 +7673,99 @@
       },
       {
         "PageTextId": "add-property-title",
-        "Text": "Add a property",
-        "Name": "add-property-title"
+        "Text": "Add a property"
       },
       {
         "PageTextId": "add-property-name",
-        "Text": "name it, like favorite color",
-        "Name": "add-property-name"
+        "Text": "name it, like favorite color"
       },
       {
         "PageTextId": "add-property-text",
-        "Text": "text",
-        "Name": "add-property-text"
+        "Text": "text"
       },
       {
         "PageTextId": "add-property-number",
-        "Text": "number",
-        "Name": "add-property-number"
+        "Text": "number"
       },
       {
         "PageTextId": "add-property-person",
-        "Text": "another person or place",
-        "Name": "add-property-person"
+        "Text": "another person or place"
       },
       {
         "PageTextId": "add-property-button",
-        "Text": "Add property",
-        "Name": "add-property-button"
+        "Text": "Add property"
       },
       {
         "PageTextId": "add-property-done",
-        "Text": "{name} is a property of the town now: every card can state it",
-        "Name": "add-property-done"
+        "Text": "{name} is a property of the town now: every card can state it"
+      },
+      {
+        "PageTextId": "graph-clear",
+        "Text": "Clear graph"
+      },
+      {
+        "PageTextId": "graph-clear-title",
+        "Text": "Switch every stated fact off. Everybody stays in town."
+      },
+      {
+        "PageTextId": "graph-cleared",
+        "Text": "Every fact is off"
+      },
+      {
+        "PageTextId": "leave-all",
+        "Text": "Everyone leaves town"
+      },
+      {
+        "PageTextId": "leave-all-title",
+        "Text": "Take everybody out of the town. Undo brings them back."
+      },
+      {
+        "PageTextId": "leave-all-done",
+        "Text": "Everyone has left town"
+      },
+      {
+        "PageTextId": "join-open",
+        "Text": "Move to town"
+      },
+      {
+        "PageTextId": "join-link-title",
+        "Text": "Who joins the town, linked from {name}?"
+      },
+      {
+        "PageTextId": "join-none",
+        "Text": "Everybody who could join is in town already"
+      },
+      {
+        "PageTextId": "join-title",
+        "Text": "Could join the town: click a portrait to add them"
+      },
+      {
+        "PageTextId": "join-add",
+        "Text": "Add {name} to the town"
+      },
+      {
+        "PageTextId": "join-done",
+        "Text": "{name} has joined the town"
       },
       {
         "PageTextId": "portrait-title",
-        "Text": "Change the portrait",
-        "Name": "portrait-title"
+        "Text": "Change the portrait"
       },
       {
         "PageTextId": "portrait-none",
-        "Text": "No portrait",
-        "Name": "portrait-none"
+        "Text": "No portrait"
       },
       {
         "PageTextId": "portrait-address",
-        "Text": "or the address of an image",
-        "Name": "portrait-address"
+        "Text": "or the address of an image"
       },
       {
         "PageTextId": "portrait-button",
-        "Text": "Use this image",
-        "Name": "portrait-button"
+        "Text": "Use this image"
       },
       {
         "PageTextId": "portrait-bad-address",
-        "Text": "That is no image address: it starts with http:// or https://",
-        "Name": "portrait-bad-address"
+        "Text": "That is no image address: it starts with http:// or https://"
       },
       {
         "PageTextId": "add-fact-value",

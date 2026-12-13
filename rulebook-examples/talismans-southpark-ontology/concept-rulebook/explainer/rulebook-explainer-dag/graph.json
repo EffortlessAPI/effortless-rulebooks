@@ -135,6 +135,13 @@
         "Name": "rulebook-version"
       },
       {
+        "MetaKey": "version-name",
+        "ValueType": "string",
+        "StringValue": "A big school has 2 students",
+        "JsonValue": null,
+        "Name": "version-name"
+      },
+      {
         "MetaKey": "ontology-form",
         "ValueType": "string",
         "StringValue": "concepts-of-an-ontology",
@@ -232,6 +239,13 @@
         "SortOrder": 7,
         "Portrait": "SouthParkElementary",
         "SubClassOf": null
+      },
+      {
+        "ThingId": "NorthParkHigh",
+        "Label": "North Park High",
+        "SortOrder": 8,
+        "Portrait": null,
+        "SubClassOf": null
       }
     ]
   },
@@ -300,6 +314,11 @@
         "SchoolId": "SouthParkElementary",
         "Thing": "SouthParkElementary",
         "IsAsserted": false
+      },
+      {
+        "SchoolId": "NorthParkHigh",
+        "Thing": "NorthParkHigh",
+        "IsAsserted": true
       }
     ]
   },

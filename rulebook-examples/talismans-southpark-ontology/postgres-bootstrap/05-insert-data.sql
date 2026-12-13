@@ -10,7 +10,7 @@
 -- Graphs: The explainer page as one graph: its wording variables and its totals.
 -- ----------------------------------------------------------------------------
 INSERT INTO graphs (graph_id, label, literal_quote, literal_type_marker, built_in_source_text, user_source_text, no_conclusions_text, rounds, big_school_min_size)
-VALUES ('south-park', 'South Park', '"', '^^', 'Stated as a teaching example on this page.', 'Stated by you on this page.', 'These facts and selected rules add no further conclusions. Try another fact or rule.', 3, 3) ON CONFLICT (graph_id) DO UPDATE SET label = EXCLUDED.label, literal_quote = EXCLUDED.literal_quote, literal_type_marker = EXCLUDED.literal_type_marker, built_in_source_text = EXCLUDED.built_in_source_text, user_source_text = EXCLUDED.user_source_text, no_conclusions_text = EXCLUDED.no_conclusions_text, rounds = EXCLUDED.rounds, big_school_min_size = EXCLUDED.big_school_min_size;
+VALUES ('south-park', 'South Park', '"', '^^', 'Stated as a teaching example on this page.', 'Stated by you on this page.', 'These facts and selected rules add no further conclusions. Try another fact or rule.', 3, 2) ON CONFLICT (graph_id) DO UPDATE SET label = EXCLUDED.label, literal_quote = EXCLUDED.literal_quote, literal_type_marker = EXCLUDED.literal_type_marker, built_in_source_text = EXCLUDED.built_in_source_text, user_source_text = EXCLUDED.user_source_text, no_conclusions_text = EXCLUDED.no_conclusions_text, rounds = EXCLUDED.rounds, big_school_min_size = EXCLUDED.big_school_min_size;
 
 -- ----------------------------------------------------------------------------
 -- Rules: The rule switches: the five of her page, and the two this rebuild added (IsAddition).
@@ -101,6 +101,9 @@ VALUES ('School', 'School', 'class', 9, NULL, NULL) ON CONFLICT (thing_id) DO UP
 
 INSERT INTO things (thing_id, label, kind, sort_order, portrait, sub_class_of)
 VALUES ('Student', 'Student', 'class', 10, NULL, 'Person') ON CONFLICT (thing_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, sort_order = EXCLUDED.sort_order, portrait = EXCLUDED.portrait, sub_class_of = EXCLUDED.sub_class_of;
+
+INSERT INTO things (thing_id, label, kind, sort_order, portrait, sub_class_of)
+VALUES ('NorthParkHigh', 'North Park High', 'individual', 8, NULL, NULL) ON CONFLICT (thing_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, sort_order = EXCLUDED.sort_order, portrait = EXCLUDED.portrait, sub_class_of = EXCLUDED.sub_class_of;
 
 -- ----------------------------------------------------------------------------
 -- Portraits: The page's Fandom portraits, including those for characters a reader may add.
@@ -1256,6 +1259,309 @@ VALUES ('Kyle|isA|Student', 'south-park', 'Kyle', 'isA', 'Student', NULL, FALSE,
 
 INSERT INTO statements (statement_id, graph, subject, property, object_thing, object_value, is_listed, is_built_in, is_detail, is_stated, activation_seq, sort_order)
 VALUES ('SouthParkElementary|isA|Student', 'south-park', 'SouthParkElementary', 'isA', 'Student', NULL, FALSE, FALSE, FALSE, FALSE, 0, 100318) ON CONFLICT (statement_id) DO UPDATE SET graph = EXCLUDED.graph, subject = EXCLUDED.subject, property = EXCLUDED.property, object_thing = EXCLUDED.object_thing, object_value = EXCLUDED.object_value, is_listed = EXCLUDED.is_listed, is_built_in = EXCLUDED.is_built_in, is_detail = EXCLUDED.is_detail, is_stated = EXCLUDED.is_stated, activation_seq = EXCLUDED.activation_seq, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO statements (statement_id, graph, subject, property, object_thing, object_value, is_listed, is_built_in, is_detail, is_stated, activation_seq, sort_order)
+VALUES ('Marvin|isParentOf|NorthParkHigh', 'south-park', 'Marvin', 'isParentOf', 'NorthParkHigh', NULL, FALSE, FALSE, FALSE, FALSE, 0, 100319) ON CONFLICT (statement_id) DO UPDATE SET graph = EXCLUDED.graph, subject = EXCLUDED.subject, property = EXCLUDED.property, object_thing = EXCLUDED.object_thing, object_value = EXCLUDED.object_value, is_listed = EXCLUDED.is_listed, is_built_in = EXCLUDED.is_built_in, is_detail = EXCLUDED.is_detail, is_stated = EXCLUDED.is_stated, activation_seq = EXCLUDED.activation_seq, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO statements (statement_id, graph, subject, property, object_thing, object_value, is_listed, is_built_in, is_detail, is_stated, activation_seq, sort_order)
+VALUES ('Randy|isParentOf|NorthParkHigh', 'south-park', 'Randy', 'isParentOf', 'NorthParkHigh', NULL, FALSE, FALSE, FALSE, FALSE, 0, 100320) ON CONFLICT (statement_id) DO UPDATE SET graph = EXCLUDED.graph, subject = EXCLUDED.subject, property = EXCLUDED.property, object_thing = EXCLUDED.object_thing, object_value = EXCLUDED.object_value, is_listed = EXCLUDED.is_listed, is_built_in = EXCLUDED.is_built_in, is_detail = EXCLUDED.is_detail, is_stated = EXCLUDED.is_stated, activation_seq = EXCLUDED.activation_seq, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO statements (statement_id, graph, subject, property, object_thing, object_value, is_listed, is_built_in, is_detail, is_stated, activation_seq, sort_order)
+VALUES ('Sharon|isParentOf|NorthParkHigh', 'south-park', 'Sharon', 'isParentOf', 'NorthParkHigh', NULL, FALSE, FALSE, FALSE, FALSE, 0, 100321) ON CONFLICT (statement_id) DO UPDATE SET graph = EXCLUDED.graph, subject = EXCLUDED.subject, property = EXCLUDED.property, object_thing = EXCLUDED.object_thing, object_value = EXCLUDED.object_value, is_listed = EXCLUDED.is_listed, is_built_in = EXCLUDED.is_built_in, is_detail = EXCLUDED.is_detail, is_stated = EXCLUDED.is_stated, activation_seq = EXCLUDED.activation_seq, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO statements (statement_id, graph, subject, property, object_thing, object_value, is_listed, is_built_in, is_detail, is_stated, activation_seq, sort_order)
+VALUES ('Stan|isParentOf|NorthParkHigh', 'south-park', 'Stan', 'isParentOf', 'NorthParkHigh', NULL, FALSE, FALSE, FALSE, FALSE, 0, 100322) ON CONFLICT (statement_id) DO UPDATE SET graph = EXCLUDED.graph, subject = EXCLUDED.subject, property = EXCLUDED.property, object_thing = EXCLUDED.object_thing, object_value = EXCLUDED.object_value, is_listed = EXCLUDED.is_listed, is_built_in = EXCLUDED.is_built_in, is_detail = EXCLUDED.is_detail, is_stated = EXCLUDED.is_stated, activation_seq = EXCLUDED.activation_seq, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO statements (statement_id, graph, subject, property, object_thing, object_value, is_listed, is_built_in, is_detail, is_stated, activation_seq, sort_order)
+VALUES ('Shelly|isParentOf|NorthParkHigh', 'south-park', 'Shelly', 'isParentOf', 'NorthParkHigh', NULL, FALSE, FALSE, FALSE, FALSE, 0, 100323) ON CONFLICT (statement_id) DO UPDATE SET graph = EXCLUDED.graph, subject = EXCLUDED.subject, property = EXCLUDED.property, object_thing = EXCLUDED.object_thing, object_value = EXCLUDED.object_value, is_listed = EXCLUDED.is_listed, is_built_in = EXCLUDED.is_built_in, is_detail = EXCLUDED.is_detail, is_stated = EXCLUDED.is_stated, activation_seq = EXCLUDED.activation_seq, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO statements (statement_id, graph, subject, property, object_thing, object_value, is_listed, is_built_in, is_detail, is_stated, activation_seq, sort_order)
+VALUES ('Kyle|isParentOf|NorthParkHigh', 'south-park', 'Kyle', 'isParentOf', 'NorthParkHigh', NULL, FALSE, FALSE, FALSE, FALSE, 0, 100324) ON CONFLICT (statement_id) DO UPDATE SET graph = EXCLUDED.graph, subject = EXCLUDED.subject, property = EXCLUDED.property, object_thing = EXCLUDED.object_thing, object_value = EXCLUDED.object_value, is_listed = EXCLUDED.is_listed, is_built_in = EXCLUDED.is_built_in, is_detail = EXCLUDED.is_detail, is_stated = EXCLUDED.is_stated, activation_seq = EXCLUDED.activation_seq, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO statements (statement_id, graph, subject, property, object_thing, object_value, is_listed, is_built_in, is_detail, is_stated, activation_seq, sort_order)
+VALUES ('SouthParkElementary|isParentOf|NorthParkHigh', 'south-park', 'SouthParkElementary', 'isParentOf', 'NorthParkHigh', NULL, FALSE, FALSE, FALSE, FALSE, 0, 100325) ON CONFLICT (statement_id) DO UPDATE SET graph = EXCLUDED.graph, subject = EXCLUDED.subject, property = EXCLUDED.property, object_thing = EXCLUDED.object_thing, object_value = EXCLUDED.object_value, is_listed = EXCLUDED.is_listed, is_built_in = EXCLUDED.is_built_in, is_detail = EXCLUDED.is_detail, is_stated = EXCLUDED.is_stated, activation_seq = EXCLUDED.activation_seq, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO statements (statement_id, graph, subject, property, object_thing, object_value, is_listed, is_built_in, is_detail, is_stated, activation_seq, sort_order)
+VALUES ('NorthParkHigh|isParentOf|Marvin', 'south-park', 'NorthParkHigh', 'isParentOf', 'Marvin', NULL, FALSE, FALSE, FALSE, FALSE, 0, 100326) ON CONFLICT (statement_id) DO UPDATE SET graph = EXCLUDED.graph, subject = EXCLUDED.subject, property = EXCLUDED.property, object_thing = EXCLUDED.object_thing, object_value = EXCLUDED.object_value, is_listed = EXCLUDED.is_listed, is_built_in = EXCLUDED.is_built_in, is_detail = EXCLUDED.is_detail, is_stated = EXCLUDED.is_stated, activation_seq = EXCLUDED.activation_seq, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO statements (statement_id, graph, subject, property, object_thing, object_value, is_listed, is_built_in, is_detail, is_stated, activation_seq, sort_order)
+VALUES ('NorthParkHigh|isParentOf|Randy', 'south-park', 'NorthParkHigh', 'isParentOf', 'Randy', NULL, FALSE, FALSE, FALSE, FALSE, 0, 100327) ON CONFLICT (statement_id) DO UPDATE SET graph = EXCLUDED.graph, subject = EXCLUDED.subject, property = EXCLUDED.property, object_thing = EXCLUDED.object_thing, object_value = EXCLUDED.object_value, is_listed = EXCLUDED.is_listed, is_built_in = EXCLUDED.is_built_in, is_detail = EXCLUDED.is_detail, is_stated = EXCLUDED.is_stated, activation_seq = EXCLUDED.activation_seq, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO statements (statement_id, graph, subject, property, object_thing, object_value, is_listed, is_built_in, is_detail, is_stated, activation_seq, sort_order)
+VALUES ('NorthParkHigh|isParentOf|Sharon', 'south-park', 'NorthParkHigh', 'isParentOf', 'Sharon', NULL, FALSE, FALSE, FALSE, FALSE, 0, 100328) ON CONFLICT (statement_id) DO UPDATE SET graph = EXCLUDED.graph, subject = EXCLUDED.subject, property = EXCLUDED.property, object_thing = EXCLUDED.object_thing, object_value = EXCLUDED.object_value, is_listed = EXCLUDED.is_listed, is_built_in = EXCLUDED.is_built_in, is_detail = EXCLUDED.is_detail, is_stated = EXCLUDED.is_stated, activation_seq = EXCLUDED.activation_seq, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO statements (statement_id, graph, subject, property, object_thing, object_value, is_listed, is_built_in, is_detail, is_stated, activation_seq, sort_order)
+VALUES ('NorthParkHigh|isParentOf|Stan', 'south-park', 'NorthParkHigh', 'isParentOf', 'Stan', NULL, FALSE, FALSE, FALSE, FALSE, 0, 100329) ON CONFLICT (statement_id) DO UPDATE SET graph = EXCLUDED.graph, subject = EXCLUDED.subject, property = EXCLUDED.property, object_thing = EXCLUDED.object_thing, object_value = EXCLUDED.object_value, is_listed = EXCLUDED.is_listed, is_built_in = EXCLUDED.is_built_in, is_detail = EXCLUDED.is_detail, is_stated = EXCLUDED.is_stated, activation_seq = EXCLUDED.activation_seq, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO statements (statement_id, graph, subject, property, object_thing, object_value, is_listed, is_built_in, is_detail, is_stated, activation_seq, sort_order)
+VALUES ('NorthParkHigh|isParentOf|Shelly', 'south-park', 'NorthParkHigh', 'isParentOf', 'Shelly', NULL, FALSE, FALSE, FALSE, FALSE, 0, 100330) ON CONFLICT (statement_id) DO UPDATE SET graph = EXCLUDED.graph, subject = EXCLUDED.subject, property = EXCLUDED.property, object_thing = EXCLUDED.object_thing, object_value = EXCLUDED.object_value, is_listed = EXCLUDED.is_listed, is_built_in = EXCLUDED.is_built_in, is_detail = EXCLUDED.is_detail, is_stated = EXCLUDED.is_stated, activation_seq = EXCLUDED.activation_seq, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO statements (statement_id, graph, subject, property, object_thing, object_value, is_listed, is_built_in, is_detail, is_stated, activation_seq, sort_order)
+VALUES ('NorthParkHigh|isParentOf|Kyle', 'south-park', 'NorthParkHigh', 'isParentOf', 'Kyle', NULL, FALSE, FALSE, FALSE, FALSE, 0, 100331) ON CONFLICT (statement_id) DO UPDATE SET graph = EXCLUDED.graph, subject = EXCLUDED.subject, property = EXCLUDED.property, object_thing = EXCLUDED.object_thing, object_value = EXCLUDED.object_value, is_listed = EXCLUDED.is_listed, is_built_in = EXCLUDED.is_built_in, is_detail = EXCLUDED.is_detail, is_stated = EXCLUDED.is_stated, activation_seq = EXCLUDED.activation_seq, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO statements (statement_id, graph, subject, property, object_thing, object_value, is_listed, is_built_in, is_detail, is_stated, activation_seq, sort_order)
+VALUES ('NorthParkHigh|isParentOf|SouthParkElementary', 'south-park', 'NorthParkHigh', 'isParentOf', 'SouthParkElementary', NULL, FALSE, FALSE, FALSE, FALSE, 0, 100332) ON CONFLICT (statement_id) DO UPDATE SET graph = EXCLUDED.graph, subject = EXCLUDED.subject, property = EXCLUDED.property, object_thing = EXCLUDED.object_thing, object_value = EXCLUDED.object_value, is_listed = EXCLUDED.is_listed, is_built_in = EXCLUDED.is_built_in, is_detail = EXCLUDED.is_detail, is_stated = EXCLUDED.is_stated, activation_seq = EXCLUDED.activation_seq, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO statements (statement_id, graph, subject, property, object_thing, object_value, is_listed, is_built_in, is_detail, is_stated, activation_seq, sort_order)
+VALUES ('Marvin|isChildOf|NorthParkHigh', 'south-park', 'Marvin', 'isChildOf', 'NorthParkHigh', NULL, FALSE, FALSE, FALSE, FALSE, 0, 100333) ON CONFLICT (statement_id) DO UPDATE SET graph = EXCLUDED.graph, subject = EXCLUDED.subject, property = EXCLUDED.property, object_thing = EXCLUDED.object_thing, object_value = EXCLUDED.object_value, is_listed = EXCLUDED.is_listed, is_built_in = EXCLUDED.is_built_in, is_detail = EXCLUDED.is_detail, is_stated = EXCLUDED.is_stated, activation_seq = EXCLUDED.activation_seq, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO statements (statement_id, graph, subject, property, object_thing, object_value, is_listed, is_built_in, is_detail, is_stated, activation_seq, sort_order)
+VALUES ('Randy|isChildOf|NorthParkHigh', 'south-park', 'Randy', 'isChildOf', 'NorthParkHigh', NULL, FALSE, FALSE, FALSE, FALSE, 0, 100334) ON CONFLICT (statement_id) DO UPDATE SET graph = EXCLUDED.graph, subject = EXCLUDED.subject, property = EXCLUDED.property, object_thing = EXCLUDED.object_thing, object_value = EXCLUDED.object_value, is_listed = EXCLUDED.is_listed, is_built_in = EXCLUDED.is_built_in, is_detail = EXCLUDED.is_detail, is_stated = EXCLUDED.is_stated, activation_seq = EXCLUDED.activation_seq, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO statements (statement_id, graph, subject, property, object_thing, object_value, is_listed, is_built_in, is_detail, is_stated, activation_seq, sort_order)
+VALUES ('Sharon|isChildOf|NorthParkHigh', 'south-park', 'Sharon', 'isChildOf', 'NorthParkHigh', NULL, FALSE, FALSE, FALSE, FALSE, 0, 100335) ON CONFLICT (statement_id) DO UPDATE SET graph = EXCLUDED.graph, subject = EXCLUDED.subject, property = EXCLUDED.property, object_thing = EXCLUDED.object_thing, object_value = EXCLUDED.object_value, is_listed = EXCLUDED.is_listed, is_built_in = EXCLUDED.is_built_in, is_detail = EXCLUDED.is_detail, is_stated = EXCLUDED.is_stated, activation_seq = EXCLUDED.activation_seq, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO statements (statement_id, graph, subject, property, object_thing, object_value, is_listed, is_built_in, is_detail, is_stated, activation_seq, sort_order)
+VALUES ('Stan|isChildOf|NorthParkHigh', 'south-park', 'Stan', 'isChildOf', 'NorthParkHigh', NULL, FALSE, FALSE, FALSE, FALSE, 0, 100336) ON CONFLICT (statement_id) DO UPDATE SET graph = EXCLUDED.graph, subject = EXCLUDED.subject, property = EXCLUDED.property, object_thing = EXCLUDED.object_thing, object_value = EXCLUDED.object_value, is_listed = EXCLUDED.is_listed, is_built_in = EXCLUDED.is_built_in, is_detail = EXCLUDED.is_detail, is_stated = EXCLUDED.is_stated, activation_seq = EXCLUDED.activation_seq, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO statements (statement_id, graph, subject, property, object_thing, object_value, is_listed, is_built_in, is_detail, is_stated, activation_seq, sort_order)
+VALUES ('Shelly|isChildOf|NorthParkHigh', 'south-park', 'Shelly', 'isChildOf', 'NorthParkHigh', NULL, FALSE, FALSE, FALSE, FALSE, 0, 100337) ON CONFLICT (statement_id) DO UPDATE SET graph = EXCLUDED.graph, subject = EXCLUDED.subject, property = EXCLUDED.property, object_thing = EXCLUDED.object_thing, object_value = EXCLUDED.object_value, is_listed = EXCLUDED.is_listed, is_built_in = EXCLUDED.is_built_in, is_detail = EXCLUDED.is_detail, is_stated = EXCLUDED.is_stated, activation_seq = EXCLUDED.activation_seq, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO statements (statement_id, graph, subject, property, object_thing, object_value, is_listed, is_built_in, is_detail, is_stated, activation_seq, sort_order)
+VALUES ('Kyle|isChildOf|NorthParkHigh', 'south-park', 'Kyle', 'isChildOf', 'NorthParkHigh', NULL, FALSE, FALSE, FALSE, FALSE, 0, 100338) ON CONFLICT (statement_id) DO UPDATE SET graph = EXCLUDED.graph, subject = EXCLUDED.subject, property = EXCLUDED.property, object_thing = EXCLUDED.object_thing, object_value = EXCLUDED.object_value, is_listed = EXCLUDED.is_listed, is_built_in = EXCLUDED.is_built_in, is_detail = EXCLUDED.is_detail, is_stated = EXCLUDED.is_stated, activation_seq = EXCLUDED.activation_seq, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO statements (statement_id, graph, subject, property, object_thing, object_value, is_listed, is_built_in, is_detail, is_stated, activation_seq, sort_order)
+VALUES ('SouthParkElementary|isChildOf|NorthParkHigh', 'south-park', 'SouthParkElementary', 'isChildOf', 'NorthParkHigh', NULL, FALSE, FALSE, FALSE, FALSE, 0, 100339) ON CONFLICT (statement_id) DO UPDATE SET graph = EXCLUDED.graph, subject = EXCLUDED.subject, property = EXCLUDED.property, object_thing = EXCLUDED.object_thing, object_value = EXCLUDED.object_value, is_listed = EXCLUDED.is_listed, is_built_in = EXCLUDED.is_built_in, is_detail = EXCLUDED.is_detail, is_stated = EXCLUDED.is_stated, activation_seq = EXCLUDED.activation_seq, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO statements (statement_id, graph, subject, property, object_thing, object_value, is_listed, is_built_in, is_detail, is_stated, activation_seq, sort_order)
+VALUES ('NorthParkHigh|isChildOf|Marvin', 'south-park', 'NorthParkHigh', 'isChildOf', 'Marvin', NULL, FALSE, FALSE, FALSE, FALSE, 0, 100340) ON CONFLICT (statement_id) DO UPDATE SET graph = EXCLUDED.graph, subject = EXCLUDED.subject, property = EXCLUDED.property, object_thing = EXCLUDED.object_thing, object_value = EXCLUDED.object_value, is_listed = EXCLUDED.is_listed, is_built_in = EXCLUDED.is_built_in, is_detail = EXCLUDED.is_detail, is_stated = EXCLUDED.is_stated, activation_seq = EXCLUDED.activation_seq, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO statements (statement_id, graph, subject, property, object_thing, object_value, is_listed, is_built_in, is_detail, is_stated, activation_seq, sort_order)
+VALUES ('NorthParkHigh|isChildOf|Randy', 'south-park', 'NorthParkHigh', 'isChildOf', 'Randy', NULL, FALSE, FALSE, FALSE, FALSE, 0, 100341) ON CONFLICT (statement_id) DO UPDATE SET graph = EXCLUDED.graph, subject = EXCLUDED.subject, property = EXCLUDED.property, object_thing = EXCLUDED.object_thing, object_value = EXCLUDED.object_value, is_listed = EXCLUDED.is_listed, is_built_in = EXCLUDED.is_built_in, is_detail = EXCLUDED.is_detail, is_stated = EXCLUDED.is_stated, activation_seq = EXCLUDED.activation_seq, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO statements (statement_id, graph, subject, property, object_thing, object_value, is_listed, is_built_in, is_detail, is_stated, activation_seq, sort_order)
+VALUES ('NorthParkHigh|isChildOf|Sharon', 'south-park', 'NorthParkHigh', 'isChildOf', 'Sharon', NULL, FALSE, FALSE, FALSE, FALSE, 0, 100342) ON CONFLICT (statement_id) DO UPDATE SET graph = EXCLUDED.graph, subject = EXCLUDED.subject, property = EXCLUDED.property, object_thing = EXCLUDED.object_thing, object_value = EXCLUDED.object_value, is_listed = EXCLUDED.is_listed, is_built_in = EXCLUDED.is_built_in, is_detail = EXCLUDED.is_detail, is_stated = EXCLUDED.is_stated, activation_seq = EXCLUDED.activation_seq, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO statements (statement_id, graph, subject, property, object_thing, object_value, is_listed, is_built_in, is_detail, is_stated, activation_seq, sort_order)
+VALUES ('NorthParkHigh|isChildOf|Stan', 'south-park', 'NorthParkHigh', 'isChildOf', 'Stan', NULL, FALSE, FALSE, FALSE, FALSE, 0, 100343) ON CONFLICT (statement_id) DO UPDATE SET graph = EXCLUDED.graph, subject = EXCLUDED.subject, property = EXCLUDED.property, object_thing = EXCLUDED.object_thing, object_value = EXCLUDED.object_value, is_listed = EXCLUDED.is_listed, is_built_in = EXCLUDED.is_built_in, is_detail = EXCLUDED.is_detail, is_stated = EXCLUDED.is_stated, activation_seq = EXCLUDED.activation_seq, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO statements (statement_id, graph, subject, property, object_thing, object_value, is_listed, is_built_in, is_detail, is_stated, activation_seq, sort_order)
+VALUES ('NorthParkHigh|isChildOf|Shelly', 'south-park', 'NorthParkHigh', 'isChildOf', 'Shelly', NULL, FALSE, FALSE, FALSE, FALSE, 0, 100344) ON CONFLICT (statement_id) DO UPDATE SET graph = EXCLUDED.graph, subject = EXCLUDED.subject, property = EXCLUDED.property, object_thing = EXCLUDED.object_thing, object_value = EXCLUDED.object_value, is_listed = EXCLUDED.is_listed, is_built_in = EXCLUDED.is_built_in, is_detail = EXCLUDED.is_detail, is_stated = EXCLUDED.is_stated, activation_seq = EXCLUDED.activation_seq, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO statements (statement_id, graph, subject, property, object_thing, object_value, is_listed, is_built_in, is_detail, is_stated, activation_seq, sort_order)
+VALUES ('NorthParkHigh|isChildOf|Kyle', 'south-park', 'NorthParkHigh', 'isChildOf', 'Kyle', NULL, FALSE, FALSE, FALSE, FALSE, 0, 100345) ON CONFLICT (statement_id) DO UPDATE SET graph = EXCLUDED.graph, subject = EXCLUDED.subject, property = EXCLUDED.property, object_thing = EXCLUDED.object_thing, object_value = EXCLUDED.object_value, is_listed = EXCLUDED.is_listed, is_built_in = EXCLUDED.is_built_in, is_detail = EXCLUDED.is_detail, is_stated = EXCLUDED.is_stated, activation_seq = EXCLUDED.activation_seq, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO statements (statement_id, graph, subject, property, object_thing, object_value, is_listed, is_built_in, is_detail, is_stated, activation_seq, sort_order)
+VALUES ('NorthParkHigh|isChildOf|SouthParkElementary', 'south-park', 'NorthParkHigh', 'isChildOf', 'SouthParkElementary', NULL, FALSE, FALSE, FALSE, FALSE, 0, 100346) ON CONFLICT (statement_id) DO UPDATE SET graph = EXCLUDED.graph, subject = EXCLUDED.subject, property = EXCLUDED.property, object_thing = EXCLUDED.object_thing, object_value = EXCLUDED.object_value, is_listed = EXCLUDED.is_listed, is_built_in = EXCLUDED.is_built_in, is_detail = EXCLUDED.is_detail, is_stated = EXCLUDED.is_stated, activation_seq = EXCLUDED.activation_seq, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO statements (statement_id, graph, subject, property, object_thing, object_value, is_listed, is_built_in, is_detail, is_stated, activation_seq, sort_order)
+VALUES ('Marvin|isSpouseOf|NorthParkHigh', 'south-park', 'Marvin', 'isSpouseOf', 'NorthParkHigh', NULL, FALSE, FALSE, FALSE, FALSE, 0, 100347) ON CONFLICT (statement_id) DO UPDATE SET graph = EXCLUDED.graph, subject = EXCLUDED.subject, property = EXCLUDED.property, object_thing = EXCLUDED.object_thing, object_value = EXCLUDED.object_value, is_listed = EXCLUDED.is_listed, is_built_in = EXCLUDED.is_built_in, is_detail = EXCLUDED.is_detail, is_stated = EXCLUDED.is_stated, activation_seq = EXCLUDED.activation_seq, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO statements (statement_id, graph, subject, property, object_thing, object_value, is_listed, is_built_in, is_detail, is_stated, activation_seq, sort_order)
+VALUES ('Randy|isSpouseOf|NorthParkHigh', 'south-park', 'Randy', 'isSpouseOf', 'NorthParkHigh', NULL, FALSE, FALSE, FALSE, FALSE, 0, 100348) ON CONFLICT (statement_id) DO UPDATE SET graph = EXCLUDED.graph, subject = EXCLUDED.subject, property = EXCLUDED.property, object_thing = EXCLUDED.object_thing, object_value = EXCLUDED.object_value, is_listed = EXCLUDED.is_listed, is_built_in = EXCLUDED.is_built_in, is_detail = EXCLUDED.is_detail, is_stated = EXCLUDED.is_stated, activation_seq = EXCLUDED.activation_seq, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO statements (statement_id, graph, subject, property, object_thing, object_value, is_listed, is_built_in, is_detail, is_stated, activation_seq, sort_order)
+VALUES ('Sharon|isSpouseOf|NorthParkHigh', 'south-park', 'Sharon', 'isSpouseOf', 'NorthParkHigh', NULL, FALSE, FALSE, FALSE, FALSE, 0, 100349) ON CONFLICT (statement_id) DO UPDATE SET graph = EXCLUDED.graph, subject = EXCLUDED.subject, property = EXCLUDED.property, object_thing = EXCLUDED.object_thing, object_value = EXCLUDED.object_value, is_listed = EXCLUDED.is_listed, is_built_in = EXCLUDED.is_built_in, is_detail = EXCLUDED.is_detail, is_stated = EXCLUDED.is_stated, activation_seq = EXCLUDED.activation_seq, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO statements (statement_id, graph, subject, property, object_thing, object_value, is_listed, is_built_in, is_detail, is_stated, activation_seq, sort_order)
+VALUES ('Stan|isSpouseOf|NorthParkHigh', 'south-park', 'Stan', 'isSpouseOf', 'NorthParkHigh', NULL, FALSE, FALSE, FALSE, FALSE, 0, 100350) ON CONFLICT (statement_id) DO UPDATE SET graph = EXCLUDED.graph, subject = EXCLUDED.subject, property = EXCLUDED.property, object_thing = EXCLUDED.object_thing, object_value = EXCLUDED.object_value, is_listed = EXCLUDED.is_listed, is_built_in = EXCLUDED.is_built_in, is_detail = EXCLUDED.is_detail, is_stated = EXCLUDED.is_stated, activation_seq = EXCLUDED.activation_seq, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO statements (statement_id, graph, subject, property, object_thing, object_value, is_listed, is_built_in, is_detail, is_stated, activation_seq, sort_order)
+VALUES ('Shelly|isSpouseOf|NorthParkHigh', 'south-park', 'Shelly', 'isSpouseOf', 'NorthParkHigh', NULL, FALSE, FALSE, FALSE, FALSE, 0, 100351) ON CONFLICT (statement_id) DO UPDATE SET graph = EXCLUDED.graph, subject = EXCLUDED.subject, property = EXCLUDED.property, object_thing = EXCLUDED.object_thing, object_value = EXCLUDED.object_value, is_listed = EXCLUDED.is_listed, is_built_in = EXCLUDED.is_built_in, is_detail = EXCLUDED.is_detail, is_stated = EXCLUDED.is_stated, activation_seq = EXCLUDED.activation_seq, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO statements (statement_id, graph, subject, property, object_thing, object_value, is_listed, is_built_in, is_detail, is_stated, activation_seq, sort_order)
+VALUES ('Kyle|isSpouseOf|NorthParkHigh', 'south-park', 'Kyle', 'isSpouseOf', 'NorthParkHigh', NULL, FALSE, FALSE, FALSE, FALSE, 0, 100352) ON CONFLICT (statement_id) DO UPDATE SET graph = EXCLUDED.graph, subject = EXCLUDED.subject, property = EXCLUDED.property, object_thing = EXCLUDED.object_thing, object_value = EXCLUDED.object_value, is_listed = EXCLUDED.is_listed, is_built_in = EXCLUDED.is_built_in, is_detail = EXCLUDED.is_detail, is_stated = EXCLUDED.is_stated, activation_seq = EXCLUDED.activation_seq, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO statements (statement_id, graph, subject, property, object_thing, object_value, is_listed, is_built_in, is_detail, is_stated, activation_seq, sort_order)
+VALUES ('SouthParkElementary|isSpouseOf|NorthParkHigh', 'south-park', 'SouthParkElementary', 'isSpouseOf', 'NorthParkHigh', NULL, FALSE, FALSE, FALSE, FALSE, 0, 100353) ON CONFLICT (statement_id) DO UPDATE SET graph = EXCLUDED.graph, subject = EXCLUDED.subject, property = EXCLUDED.property, object_thing = EXCLUDED.object_thing, object_value = EXCLUDED.object_value, is_listed = EXCLUDED.is_listed, is_built_in = EXCLUDED.is_built_in, is_detail = EXCLUDED.is_detail, is_stated = EXCLUDED.is_stated, activation_seq = EXCLUDED.activation_seq, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO statements (statement_id, graph, subject, property, object_thing, object_value, is_listed, is_built_in, is_detail, is_stated, activation_seq, sort_order)
+VALUES ('NorthParkHigh|isSpouseOf|Marvin', 'south-park', 'NorthParkHigh', 'isSpouseOf', 'Marvin', NULL, FALSE, FALSE, FALSE, FALSE, 0, 100354) ON CONFLICT (statement_id) DO UPDATE SET graph = EXCLUDED.graph, subject = EXCLUDED.subject, property = EXCLUDED.property, object_thing = EXCLUDED.object_thing, object_value = EXCLUDED.object_value, is_listed = EXCLUDED.is_listed, is_built_in = EXCLUDED.is_built_in, is_detail = EXCLUDED.is_detail, is_stated = EXCLUDED.is_stated, activation_seq = EXCLUDED.activation_seq, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO statements (statement_id, graph, subject, property, object_thing, object_value, is_listed, is_built_in, is_detail, is_stated, activation_seq, sort_order)
+VALUES ('NorthParkHigh|isSpouseOf|Randy', 'south-park', 'NorthParkHigh', 'isSpouseOf', 'Randy', NULL, FALSE, FALSE, FALSE, FALSE, 0, 100355) ON CONFLICT (statement_id) DO UPDATE SET graph = EXCLUDED.graph, subject = EXCLUDED.subject, property = EXCLUDED.property, object_thing = EXCLUDED.object_thing, object_value = EXCLUDED.object_value, is_listed = EXCLUDED.is_listed, is_built_in = EXCLUDED.is_built_in, is_detail = EXCLUDED.is_detail, is_stated = EXCLUDED.is_stated, activation_seq = EXCLUDED.activation_seq, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO statements (statement_id, graph, subject, property, object_thing, object_value, is_listed, is_built_in, is_detail, is_stated, activation_seq, sort_order)
+VALUES ('NorthParkHigh|isSpouseOf|Sharon', 'south-park', 'NorthParkHigh', 'isSpouseOf', 'Sharon', NULL, FALSE, FALSE, FALSE, FALSE, 0, 100356) ON CONFLICT (statement_id) DO UPDATE SET graph = EXCLUDED.graph, subject = EXCLUDED.subject, property = EXCLUDED.property, object_thing = EXCLUDED.object_thing, object_value = EXCLUDED.object_value, is_listed = EXCLUDED.is_listed, is_built_in = EXCLUDED.is_built_in, is_detail = EXCLUDED.is_detail, is_stated = EXCLUDED.is_stated, activation_seq = EXCLUDED.activation_seq, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO statements (statement_id, graph, subject, property, object_thing, object_value, is_listed, is_built_in, is_detail, is_stated, activation_seq, sort_order)
+VALUES ('NorthParkHigh|isSpouseOf|Stan', 'south-park', 'NorthParkHigh', 'isSpouseOf', 'Stan', NULL, FALSE, FALSE, FALSE, FALSE, 0, 100357) ON CONFLICT (statement_id) DO UPDATE SET graph = EXCLUDED.graph, subject = EXCLUDED.subject, property = EXCLUDED.property, object_thing = EXCLUDED.object_thing, object_value = EXCLUDED.object_value, is_listed = EXCLUDED.is_listed, is_built_in = EXCLUDED.is_built_in, is_detail = EXCLUDED.is_detail, is_stated = EXCLUDED.is_stated, activation_seq = EXCLUDED.activation_seq, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO statements (statement_id, graph, subject, property, object_thing, object_value, is_listed, is_built_in, is_detail, is_stated, activation_seq, sort_order)
+VALUES ('NorthParkHigh|isSpouseOf|Shelly', 'south-park', 'NorthParkHigh', 'isSpouseOf', 'Shelly', NULL, FALSE, FALSE, FALSE, FALSE, 0, 100358) ON CONFLICT (statement_id) DO UPDATE SET graph = EXCLUDED.graph, subject = EXCLUDED.subject, property = EXCLUDED.property, object_thing = EXCLUDED.object_thing, object_value = EXCLUDED.object_value, is_listed = EXCLUDED.is_listed, is_built_in = EXCLUDED.is_built_in, is_detail = EXCLUDED.is_detail, is_stated = EXCLUDED.is_stated, activation_seq = EXCLUDED.activation_seq, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO statements (statement_id, graph, subject, property, object_thing, object_value, is_listed, is_built_in, is_detail, is_stated, activation_seq, sort_order)
+VALUES ('NorthParkHigh|isSpouseOf|Kyle', 'south-park', 'NorthParkHigh', 'isSpouseOf', 'Kyle', NULL, FALSE, FALSE, FALSE, FALSE, 0, 100359) ON CONFLICT (statement_id) DO UPDATE SET graph = EXCLUDED.graph, subject = EXCLUDED.subject, property = EXCLUDED.property, object_thing = EXCLUDED.object_thing, object_value = EXCLUDED.object_value, is_listed = EXCLUDED.is_listed, is_built_in = EXCLUDED.is_built_in, is_detail = EXCLUDED.is_detail, is_stated = EXCLUDED.is_stated, activation_seq = EXCLUDED.activation_seq, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO statements (statement_id, graph, subject, property, object_thing, object_value, is_listed, is_built_in, is_detail, is_stated, activation_seq, sort_order)
+VALUES ('NorthParkHigh|isSpouseOf|SouthParkElementary', 'south-park', 'NorthParkHigh', 'isSpouseOf', 'SouthParkElementary', NULL, FALSE, FALSE, FALSE, FALSE, 0, 100360) ON CONFLICT (statement_id) DO UPDATE SET graph = EXCLUDED.graph, subject = EXCLUDED.subject, property = EXCLUDED.property, object_thing = EXCLUDED.object_thing, object_value = EXCLUDED.object_value, is_listed = EXCLUDED.is_listed, is_built_in = EXCLUDED.is_built_in, is_detail = EXCLUDED.is_detail, is_stated = EXCLUDED.is_stated, activation_seq = EXCLUDED.activation_seq, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO statements (statement_id, graph, subject, property, object_thing, object_value, is_listed, is_built_in, is_detail, is_stated, activation_seq, sort_order)
+VALUES ('Marvin|isFriendOf|NorthParkHigh', 'south-park', 'Marvin', 'isFriendOf', 'NorthParkHigh', NULL, FALSE, FALSE, FALSE, FALSE, 0, 100361) ON CONFLICT (statement_id) DO UPDATE SET graph = EXCLUDED.graph, subject = EXCLUDED.subject, property = EXCLUDED.property, object_thing = EXCLUDED.object_thing, object_value = EXCLUDED.object_value, is_listed = EXCLUDED.is_listed, is_built_in = EXCLUDED.is_built_in, is_detail = EXCLUDED.is_detail, is_stated = EXCLUDED.is_stated, activation_seq = EXCLUDED.activation_seq, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO statements (statement_id, graph, subject, property, object_thing, object_value, is_listed, is_built_in, is_detail, is_stated, activation_seq, sort_order)
+VALUES ('Randy|isFriendOf|NorthParkHigh', 'south-park', 'Randy', 'isFriendOf', 'NorthParkHigh', NULL, FALSE, FALSE, FALSE, FALSE, 0, 100362) ON CONFLICT (statement_id) DO UPDATE SET graph = EXCLUDED.graph, subject = EXCLUDED.subject, property = EXCLUDED.property, object_thing = EXCLUDED.object_thing, object_value = EXCLUDED.object_value, is_listed = EXCLUDED.is_listed, is_built_in = EXCLUDED.is_built_in, is_detail = EXCLUDED.is_detail, is_stated = EXCLUDED.is_stated, activation_seq = EXCLUDED.activation_seq, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO statements (statement_id, graph, subject, property, object_thing, object_value, is_listed, is_built_in, is_detail, is_stated, activation_seq, sort_order)
+VALUES ('Sharon|isFriendOf|NorthParkHigh', 'south-park', 'Sharon', 'isFriendOf', 'NorthParkHigh', NULL, FALSE, FALSE, FALSE, FALSE, 0, 100363) ON CONFLICT (statement_id) DO UPDATE SET graph = EXCLUDED.graph, subject = EXCLUDED.subject, property = EXCLUDED.property, object_thing = EXCLUDED.object_thing, object_value = EXCLUDED.object_value, is_listed = EXCLUDED.is_listed, is_built_in = EXCLUDED.is_built_in, is_detail = EXCLUDED.is_detail, is_stated = EXCLUDED.is_stated, activation_seq = EXCLUDED.activation_seq, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO statements (statement_id, graph, subject, property, object_thing, object_value, is_listed, is_built_in, is_detail, is_stated, activation_seq, sort_order)
+VALUES ('Stan|isFriendOf|NorthParkHigh', 'south-park', 'Stan', 'isFriendOf', 'NorthParkHigh', NULL, FALSE, FALSE, FALSE, FALSE, 0, 100364) ON CONFLICT (statement_id) DO UPDATE SET graph = EXCLUDED.graph, subject = EXCLUDED.subject, property = EXCLUDED.property, object_thing = EXCLUDED.object_thing, object_value = EXCLUDED.object_value, is_listed = EXCLUDED.is_listed, is_built_in = EXCLUDED.is_built_in, is_detail = EXCLUDED.is_detail, is_stated = EXCLUDED.is_stated, activation_seq = EXCLUDED.activation_seq, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO statements (statement_id, graph, subject, property, object_thing, object_value, is_listed, is_built_in, is_detail, is_stated, activation_seq, sort_order)
+VALUES ('Shelly|isFriendOf|NorthParkHigh', 'south-park', 'Shelly', 'isFriendOf', 'NorthParkHigh', NULL, FALSE, FALSE, FALSE, FALSE, 0, 100365) ON CONFLICT (statement_id) DO UPDATE SET graph = EXCLUDED.graph, subject = EXCLUDED.subject, property = EXCLUDED.property, object_thing = EXCLUDED.object_thing, object_value = EXCLUDED.object_value, is_listed = EXCLUDED.is_listed, is_built_in = EXCLUDED.is_built_in, is_detail = EXCLUDED.is_detail, is_stated = EXCLUDED.is_stated, activation_seq = EXCLUDED.activation_seq, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO statements (statement_id, graph, subject, property, object_thing, object_value, is_listed, is_built_in, is_detail, is_stated, activation_seq, sort_order)
+VALUES ('Kyle|isFriendOf|NorthParkHigh', 'south-park', 'Kyle', 'isFriendOf', 'NorthParkHigh', NULL, FALSE, FALSE, FALSE, FALSE, 0, 100366) ON CONFLICT (statement_id) DO UPDATE SET graph = EXCLUDED.graph, subject = EXCLUDED.subject, property = EXCLUDED.property, object_thing = EXCLUDED.object_thing, object_value = EXCLUDED.object_value, is_listed = EXCLUDED.is_listed, is_built_in = EXCLUDED.is_built_in, is_detail = EXCLUDED.is_detail, is_stated = EXCLUDED.is_stated, activation_seq = EXCLUDED.activation_seq, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO statements (statement_id, graph, subject, property, object_thing, object_value, is_listed, is_built_in, is_detail, is_stated, activation_seq, sort_order)
+VALUES ('SouthParkElementary|isFriendOf|NorthParkHigh', 'south-park', 'SouthParkElementary', 'isFriendOf', 'NorthParkHigh', NULL, FALSE, FALSE, FALSE, FALSE, 0, 100367) ON CONFLICT (statement_id) DO UPDATE SET graph = EXCLUDED.graph, subject = EXCLUDED.subject, property = EXCLUDED.property, object_thing = EXCLUDED.object_thing, object_value = EXCLUDED.object_value, is_listed = EXCLUDED.is_listed, is_built_in = EXCLUDED.is_built_in, is_detail = EXCLUDED.is_detail, is_stated = EXCLUDED.is_stated, activation_seq = EXCLUDED.activation_seq, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO statements (statement_id, graph, subject, property, object_thing, object_value, is_listed, is_built_in, is_detail, is_stated, activation_seq, sort_order)
+VALUES ('NorthParkHigh|isFriendOf|Marvin', 'south-park', 'NorthParkHigh', 'isFriendOf', 'Marvin', NULL, FALSE, FALSE, FALSE, FALSE, 0, 100368) ON CONFLICT (statement_id) DO UPDATE SET graph = EXCLUDED.graph, subject = EXCLUDED.subject, property = EXCLUDED.property, object_thing = EXCLUDED.object_thing, object_value = EXCLUDED.object_value, is_listed = EXCLUDED.is_listed, is_built_in = EXCLUDED.is_built_in, is_detail = EXCLUDED.is_detail, is_stated = EXCLUDED.is_stated, activation_seq = EXCLUDED.activation_seq, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO statements (statement_id, graph, subject, property, object_thing, object_value, is_listed, is_built_in, is_detail, is_stated, activation_seq, sort_order)
+VALUES ('NorthParkHigh|isFriendOf|Randy', 'south-park', 'NorthParkHigh', 'isFriendOf', 'Randy', NULL, FALSE, FALSE, FALSE, FALSE, 0, 100369) ON CONFLICT (statement_id) DO UPDATE SET graph = EXCLUDED.graph, subject = EXCLUDED.subject, property = EXCLUDED.property, object_thing = EXCLUDED.object_thing, object_value = EXCLUDED.object_value, is_listed = EXCLUDED.is_listed, is_built_in = EXCLUDED.is_built_in, is_detail = EXCLUDED.is_detail, is_stated = EXCLUDED.is_stated, activation_seq = EXCLUDED.activation_seq, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO statements (statement_id, graph, subject, property, object_thing, object_value, is_listed, is_built_in, is_detail, is_stated, activation_seq, sort_order)
+VALUES ('NorthParkHigh|isFriendOf|Sharon', 'south-park', 'NorthParkHigh', 'isFriendOf', 'Sharon', NULL, FALSE, FALSE, FALSE, FALSE, 0, 100370) ON CONFLICT (statement_id) DO UPDATE SET graph = EXCLUDED.graph, subject = EXCLUDED.subject, property = EXCLUDED.property, object_thing = EXCLUDED.object_thing, object_value = EXCLUDED.object_value, is_listed = EXCLUDED.is_listed, is_built_in = EXCLUDED.is_built_in, is_detail = EXCLUDED.is_detail, is_stated = EXCLUDED.is_stated, activation_seq = EXCLUDED.activation_seq, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO statements (statement_id, graph, subject, property, object_thing, object_value, is_listed, is_built_in, is_detail, is_stated, activation_seq, sort_order)
+VALUES ('NorthParkHigh|isFriendOf|Stan', 'south-park', 'NorthParkHigh', 'isFriendOf', 'Stan', NULL, FALSE, FALSE, FALSE, FALSE, 0, 100371) ON CONFLICT (statement_id) DO UPDATE SET graph = EXCLUDED.graph, subject = EXCLUDED.subject, property = EXCLUDED.property, object_thing = EXCLUDED.object_thing, object_value = EXCLUDED.object_value, is_listed = EXCLUDED.is_listed, is_built_in = EXCLUDED.is_built_in, is_detail = EXCLUDED.is_detail, is_stated = EXCLUDED.is_stated, activation_seq = EXCLUDED.activation_seq, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO statements (statement_id, graph, subject, property, object_thing, object_value, is_listed, is_built_in, is_detail, is_stated, activation_seq, sort_order)
+VALUES ('NorthParkHigh|isFriendOf|Shelly', 'south-park', 'NorthParkHigh', 'isFriendOf', 'Shelly', NULL, FALSE, FALSE, FALSE, FALSE, 0, 100372) ON CONFLICT (statement_id) DO UPDATE SET graph = EXCLUDED.graph, subject = EXCLUDED.subject, property = EXCLUDED.property, object_thing = EXCLUDED.object_thing, object_value = EXCLUDED.object_value, is_listed = EXCLUDED.is_listed, is_built_in = EXCLUDED.is_built_in, is_detail = EXCLUDED.is_detail, is_stated = EXCLUDED.is_stated, activation_seq = EXCLUDED.activation_seq, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO statements (statement_id, graph, subject, property, object_thing, object_value, is_listed, is_built_in, is_detail, is_stated, activation_seq, sort_order)
+VALUES ('NorthParkHigh|isFriendOf|Kyle', 'south-park', 'NorthParkHigh', 'isFriendOf', 'Kyle', NULL, FALSE, FALSE, FALSE, FALSE, 0, 100373) ON CONFLICT (statement_id) DO UPDATE SET graph = EXCLUDED.graph, subject = EXCLUDED.subject, property = EXCLUDED.property, object_thing = EXCLUDED.object_thing, object_value = EXCLUDED.object_value, is_listed = EXCLUDED.is_listed, is_built_in = EXCLUDED.is_built_in, is_detail = EXCLUDED.is_detail, is_stated = EXCLUDED.is_stated, activation_seq = EXCLUDED.activation_seq, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO statements (statement_id, graph, subject, property, object_thing, object_value, is_listed, is_built_in, is_detail, is_stated, activation_seq, sort_order)
+VALUES ('NorthParkHigh|isFriendOf|SouthParkElementary', 'south-park', 'NorthParkHigh', 'isFriendOf', 'SouthParkElementary', NULL, FALSE, FALSE, FALSE, FALSE, 0, 100374) ON CONFLICT (statement_id) DO UPDATE SET graph = EXCLUDED.graph, subject = EXCLUDED.subject, property = EXCLUDED.property, object_thing = EXCLUDED.object_thing, object_value = EXCLUDED.object_value, is_listed = EXCLUDED.is_listed, is_built_in = EXCLUDED.is_built_in, is_detail = EXCLUDED.is_detail, is_stated = EXCLUDED.is_stated, activation_seq = EXCLUDED.activation_seq, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO statements (statement_id, graph, subject, property, object_thing, object_value, is_listed, is_built_in, is_detail, is_stated, activation_seq, sort_order)
+VALUES ('Marvin|attends|NorthParkHigh', 'south-park', 'Marvin', 'attends', 'NorthParkHigh', NULL, FALSE, FALSE, FALSE, FALSE, 0, 100375) ON CONFLICT (statement_id) DO UPDATE SET graph = EXCLUDED.graph, subject = EXCLUDED.subject, property = EXCLUDED.property, object_thing = EXCLUDED.object_thing, object_value = EXCLUDED.object_value, is_listed = EXCLUDED.is_listed, is_built_in = EXCLUDED.is_built_in, is_detail = EXCLUDED.is_detail, is_stated = EXCLUDED.is_stated, activation_seq = EXCLUDED.activation_seq, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO statements (statement_id, graph, subject, property, object_thing, object_value, is_listed, is_built_in, is_detail, is_stated, activation_seq, sort_order)
+VALUES ('Randy|attends|NorthParkHigh', 'south-park', 'Randy', 'attends', 'NorthParkHigh', NULL, FALSE, FALSE, FALSE, FALSE, 0, 100376) ON CONFLICT (statement_id) DO UPDATE SET graph = EXCLUDED.graph, subject = EXCLUDED.subject, property = EXCLUDED.property, object_thing = EXCLUDED.object_thing, object_value = EXCLUDED.object_value, is_listed = EXCLUDED.is_listed, is_built_in = EXCLUDED.is_built_in, is_detail = EXCLUDED.is_detail, is_stated = EXCLUDED.is_stated, activation_seq = EXCLUDED.activation_seq, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO statements (statement_id, graph, subject, property, object_thing, object_value, is_listed, is_built_in, is_detail, is_stated, activation_seq, sort_order)
+VALUES ('Sharon|attends|NorthParkHigh', 'south-park', 'Sharon', 'attends', 'NorthParkHigh', NULL, FALSE, FALSE, FALSE, FALSE, 0, 100377) ON CONFLICT (statement_id) DO UPDATE SET graph = EXCLUDED.graph, subject = EXCLUDED.subject, property = EXCLUDED.property, object_thing = EXCLUDED.object_thing, object_value = EXCLUDED.object_value, is_listed = EXCLUDED.is_listed, is_built_in = EXCLUDED.is_built_in, is_detail = EXCLUDED.is_detail, is_stated = EXCLUDED.is_stated, activation_seq = EXCLUDED.activation_seq, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO statements (statement_id, graph, subject, property, object_thing, object_value, is_listed, is_built_in, is_detail, is_stated, activation_seq, sort_order)
+VALUES ('Stan|attends|NorthParkHigh', 'south-park', 'Stan', 'attends', 'NorthParkHigh', NULL, FALSE, FALSE, FALSE, FALSE, 0, 100378) ON CONFLICT (statement_id) DO UPDATE SET graph = EXCLUDED.graph, subject = EXCLUDED.subject, property = EXCLUDED.property, object_thing = EXCLUDED.object_thing, object_value = EXCLUDED.object_value, is_listed = EXCLUDED.is_listed, is_built_in = EXCLUDED.is_built_in, is_detail = EXCLUDED.is_detail, is_stated = EXCLUDED.is_stated, activation_seq = EXCLUDED.activation_seq, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO statements (statement_id, graph, subject, property, object_thing, object_value, is_listed, is_built_in, is_detail, is_stated, activation_seq, sort_order)
+VALUES ('Shelly|attends|NorthParkHigh', 'south-park', 'Shelly', 'attends', 'NorthParkHigh', NULL, FALSE, FALSE, FALSE, FALSE, 0, 100379) ON CONFLICT (statement_id) DO UPDATE SET graph = EXCLUDED.graph, subject = EXCLUDED.subject, property = EXCLUDED.property, object_thing = EXCLUDED.object_thing, object_value = EXCLUDED.object_value, is_listed = EXCLUDED.is_listed, is_built_in = EXCLUDED.is_built_in, is_detail = EXCLUDED.is_detail, is_stated = EXCLUDED.is_stated, activation_seq = EXCLUDED.activation_seq, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO statements (statement_id, graph, subject, property, object_thing, object_value, is_listed, is_built_in, is_detail, is_stated, activation_seq, sort_order)
+VALUES ('Kyle|attends|NorthParkHigh', 'south-park', 'Kyle', 'attends', 'NorthParkHigh', NULL, FALSE, FALSE, FALSE, FALSE, 0, 100380) ON CONFLICT (statement_id) DO UPDATE SET graph = EXCLUDED.graph, subject = EXCLUDED.subject, property = EXCLUDED.property, object_thing = EXCLUDED.object_thing, object_value = EXCLUDED.object_value, is_listed = EXCLUDED.is_listed, is_built_in = EXCLUDED.is_built_in, is_detail = EXCLUDED.is_detail, is_stated = EXCLUDED.is_stated, activation_seq = EXCLUDED.activation_seq, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO statements (statement_id, graph, subject, property, object_thing, object_value, is_listed, is_built_in, is_detail, is_stated, activation_seq, sort_order)
+VALUES ('SouthParkElementary|attends|NorthParkHigh', 'south-park', 'SouthParkElementary', 'attends', 'NorthParkHigh', NULL, FALSE, FALSE, FALSE, FALSE, 0, 100381) ON CONFLICT (statement_id) DO UPDATE SET graph = EXCLUDED.graph, subject = EXCLUDED.subject, property = EXCLUDED.property, object_thing = EXCLUDED.object_thing, object_value = EXCLUDED.object_value, is_listed = EXCLUDED.is_listed, is_built_in = EXCLUDED.is_built_in, is_detail = EXCLUDED.is_detail, is_stated = EXCLUDED.is_stated, activation_seq = EXCLUDED.activation_seq, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO statements (statement_id, graph, subject, property, object_thing, object_value, is_listed, is_built_in, is_detail, is_stated, activation_seq, sort_order)
+VALUES ('NorthParkHigh|attends|Marvin', 'south-park', 'NorthParkHigh', 'attends', 'Marvin', NULL, FALSE, FALSE, FALSE, FALSE, 0, 100382) ON CONFLICT (statement_id) DO UPDATE SET graph = EXCLUDED.graph, subject = EXCLUDED.subject, property = EXCLUDED.property, object_thing = EXCLUDED.object_thing, object_value = EXCLUDED.object_value, is_listed = EXCLUDED.is_listed, is_built_in = EXCLUDED.is_built_in, is_detail = EXCLUDED.is_detail, is_stated = EXCLUDED.is_stated, activation_seq = EXCLUDED.activation_seq, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO statements (statement_id, graph, subject, property, object_thing, object_value, is_listed, is_built_in, is_detail, is_stated, activation_seq, sort_order)
+VALUES ('NorthParkHigh|attends|Randy', 'south-park', 'NorthParkHigh', 'attends', 'Randy', NULL, FALSE, FALSE, FALSE, FALSE, 0, 100383) ON CONFLICT (statement_id) DO UPDATE SET graph = EXCLUDED.graph, subject = EXCLUDED.subject, property = EXCLUDED.property, object_thing = EXCLUDED.object_thing, object_value = EXCLUDED.object_value, is_listed = EXCLUDED.is_listed, is_built_in = EXCLUDED.is_built_in, is_detail = EXCLUDED.is_detail, is_stated = EXCLUDED.is_stated, activation_seq = EXCLUDED.activation_seq, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO statements (statement_id, graph, subject, property, object_thing, object_value, is_listed, is_built_in, is_detail, is_stated, activation_seq, sort_order)
+VALUES ('NorthParkHigh|attends|Sharon', 'south-park', 'NorthParkHigh', 'attends', 'Sharon', NULL, FALSE, FALSE, FALSE, FALSE, 0, 100384) ON CONFLICT (statement_id) DO UPDATE SET graph = EXCLUDED.graph, subject = EXCLUDED.subject, property = EXCLUDED.property, object_thing = EXCLUDED.object_thing, object_value = EXCLUDED.object_value, is_listed = EXCLUDED.is_listed, is_built_in = EXCLUDED.is_built_in, is_detail = EXCLUDED.is_detail, is_stated = EXCLUDED.is_stated, activation_seq = EXCLUDED.activation_seq, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO statements (statement_id, graph, subject, property, object_thing, object_value, is_listed, is_built_in, is_detail, is_stated, activation_seq, sort_order)
+VALUES ('NorthParkHigh|attends|Stan', 'south-park', 'NorthParkHigh', 'attends', 'Stan', NULL, FALSE, FALSE, FALSE, FALSE, 0, 100385) ON CONFLICT (statement_id) DO UPDATE SET graph = EXCLUDED.graph, subject = EXCLUDED.subject, property = EXCLUDED.property, object_thing = EXCLUDED.object_thing, object_value = EXCLUDED.object_value, is_listed = EXCLUDED.is_listed, is_built_in = EXCLUDED.is_built_in, is_detail = EXCLUDED.is_detail, is_stated = EXCLUDED.is_stated, activation_seq = EXCLUDED.activation_seq, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO statements (statement_id, graph, subject, property, object_thing, object_value, is_listed, is_built_in, is_detail, is_stated, activation_seq, sort_order)
+VALUES ('NorthParkHigh|attends|Shelly', 'south-park', 'NorthParkHigh', 'attends', 'Shelly', NULL, FALSE, FALSE, FALSE, FALSE, 0, 100386) ON CONFLICT (statement_id) DO UPDATE SET graph = EXCLUDED.graph, subject = EXCLUDED.subject, property = EXCLUDED.property, object_thing = EXCLUDED.object_thing, object_value = EXCLUDED.object_value, is_listed = EXCLUDED.is_listed, is_built_in = EXCLUDED.is_built_in, is_detail = EXCLUDED.is_detail, is_stated = EXCLUDED.is_stated, activation_seq = EXCLUDED.activation_seq, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO statements (statement_id, graph, subject, property, object_thing, object_value, is_listed, is_built_in, is_detail, is_stated, activation_seq, sort_order)
+VALUES ('NorthParkHigh|attends|Kyle', 'south-park', 'NorthParkHigh', 'attends', 'Kyle', NULL, FALSE, FALSE, FALSE, FALSE, 0, 100387) ON CONFLICT (statement_id) DO UPDATE SET graph = EXCLUDED.graph, subject = EXCLUDED.subject, property = EXCLUDED.property, object_thing = EXCLUDED.object_thing, object_value = EXCLUDED.object_value, is_listed = EXCLUDED.is_listed, is_built_in = EXCLUDED.is_built_in, is_detail = EXCLUDED.is_detail, is_stated = EXCLUDED.is_stated, activation_seq = EXCLUDED.activation_seq, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO statements (statement_id, graph, subject, property, object_thing, object_value, is_listed, is_built_in, is_detail, is_stated, activation_seq, sort_order)
+VALUES ('NorthParkHigh|attends|SouthParkElementary', 'south-park', 'NorthParkHigh', 'attends', 'SouthParkElementary', NULL, FALSE, FALSE, FALSE, FALSE, 0, 100388) ON CONFLICT (statement_id) DO UPDATE SET graph = EXCLUDED.graph, subject = EXCLUDED.subject, property = EXCLUDED.property, object_thing = EXCLUDED.object_thing, object_value = EXCLUDED.object_value, is_listed = EXCLUDED.is_listed, is_built_in = EXCLUDED.is_built_in, is_detail = EXCLUDED.is_detail, is_stated = EXCLUDED.is_stated, activation_seq = EXCLUDED.activation_seq, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO statements (statement_id, graph, subject, property, object_thing, object_value, is_listed, is_built_in, is_detail, is_stated, activation_seq, sort_order)
+VALUES ('Marvin|isGrandparentOf|NorthParkHigh', 'south-park', 'Marvin', 'isGrandparentOf', 'NorthParkHigh', NULL, FALSE, FALSE, FALSE, FALSE, 0, 100389) ON CONFLICT (statement_id) DO UPDATE SET graph = EXCLUDED.graph, subject = EXCLUDED.subject, property = EXCLUDED.property, object_thing = EXCLUDED.object_thing, object_value = EXCLUDED.object_value, is_listed = EXCLUDED.is_listed, is_built_in = EXCLUDED.is_built_in, is_detail = EXCLUDED.is_detail, is_stated = EXCLUDED.is_stated, activation_seq = EXCLUDED.activation_seq, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO statements (statement_id, graph, subject, property, object_thing, object_value, is_listed, is_built_in, is_detail, is_stated, activation_seq, sort_order)
+VALUES ('Randy|isGrandparentOf|NorthParkHigh', 'south-park', 'Randy', 'isGrandparentOf', 'NorthParkHigh', NULL, FALSE, FALSE, FALSE, FALSE, 0, 100390) ON CONFLICT (statement_id) DO UPDATE SET graph = EXCLUDED.graph, subject = EXCLUDED.subject, property = EXCLUDED.property, object_thing = EXCLUDED.object_thing, object_value = EXCLUDED.object_value, is_listed = EXCLUDED.is_listed, is_built_in = EXCLUDED.is_built_in, is_detail = EXCLUDED.is_detail, is_stated = EXCLUDED.is_stated, activation_seq = EXCLUDED.activation_seq, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO statements (statement_id, graph, subject, property, object_thing, object_value, is_listed, is_built_in, is_detail, is_stated, activation_seq, sort_order)
+VALUES ('Sharon|isGrandparentOf|NorthParkHigh', 'south-park', 'Sharon', 'isGrandparentOf', 'NorthParkHigh', NULL, FALSE, FALSE, FALSE, FALSE, 0, 100391) ON CONFLICT (statement_id) DO UPDATE SET graph = EXCLUDED.graph, subject = EXCLUDED.subject, property = EXCLUDED.property, object_thing = EXCLUDED.object_thing, object_value = EXCLUDED.object_value, is_listed = EXCLUDED.is_listed, is_built_in = EXCLUDED.is_built_in, is_detail = EXCLUDED.is_detail, is_stated = EXCLUDED.is_stated, activation_seq = EXCLUDED.activation_seq, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO statements (statement_id, graph, subject, property, object_thing, object_value, is_listed, is_built_in, is_detail, is_stated, activation_seq, sort_order)
+VALUES ('Stan|isGrandparentOf|NorthParkHigh', 'south-park', 'Stan', 'isGrandparentOf', 'NorthParkHigh', NULL, FALSE, FALSE, FALSE, FALSE, 0, 100392) ON CONFLICT (statement_id) DO UPDATE SET graph = EXCLUDED.graph, subject = EXCLUDED.subject, property = EXCLUDED.property, object_thing = EXCLUDED.object_thing, object_value = EXCLUDED.object_value, is_listed = EXCLUDED.is_listed, is_built_in = EXCLUDED.is_built_in, is_detail = EXCLUDED.is_detail, is_stated = EXCLUDED.is_stated, activation_seq = EXCLUDED.activation_seq, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO statements (statement_id, graph, subject, property, object_thing, object_value, is_listed, is_built_in, is_detail, is_stated, activation_seq, sort_order)
+VALUES ('Shelly|isGrandparentOf|NorthParkHigh', 'south-park', 'Shelly', 'isGrandparentOf', 'NorthParkHigh', NULL, FALSE, FALSE, FALSE, FALSE, 0, 100393) ON CONFLICT (statement_id) DO UPDATE SET graph = EXCLUDED.graph, subject = EXCLUDED.subject, property = EXCLUDED.property, object_thing = EXCLUDED.object_thing, object_value = EXCLUDED.object_value, is_listed = EXCLUDED.is_listed, is_built_in = EXCLUDED.is_built_in, is_detail = EXCLUDED.is_detail, is_stated = EXCLUDED.is_stated, activation_seq = EXCLUDED.activation_seq, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO statements (statement_id, graph, subject, property, object_thing, object_value, is_listed, is_built_in, is_detail, is_stated, activation_seq, sort_order)
+VALUES ('Kyle|isGrandparentOf|NorthParkHigh', 'south-park', 'Kyle', 'isGrandparentOf', 'NorthParkHigh', NULL, FALSE, FALSE, FALSE, FALSE, 0, 100394) ON CONFLICT (statement_id) DO UPDATE SET graph = EXCLUDED.graph, subject = EXCLUDED.subject, property = EXCLUDED.property, object_thing = EXCLUDED.object_thing, object_value = EXCLUDED.object_value, is_listed = EXCLUDED.is_listed, is_built_in = EXCLUDED.is_built_in, is_detail = EXCLUDED.is_detail, is_stated = EXCLUDED.is_stated, activation_seq = EXCLUDED.activation_seq, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO statements (statement_id, graph, subject, property, object_thing, object_value, is_listed, is_built_in, is_detail, is_stated, activation_seq, sort_order)
+VALUES ('SouthParkElementary|isGrandparentOf|NorthParkHigh', 'south-park', 'SouthParkElementary', 'isGrandparentOf', 'NorthParkHigh', NULL, FALSE, FALSE, FALSE, FALSE, 0, 100395) ON CONFLICT (statement_id) DO UPDATE SET graph = EXCLUDED.graph, subject = EXCLUDED.subject, property = EXCLUDED.property, object_thing = EXCLUDED.object_thing, object_value = EXCLUDED.object_value, is_listed = EXCLUDED.is_listed, is_built_in = EXCLUDED.is_built_in, is_detail = EXCLUDED.is_detail, is_stated = EXCLUDED.is_stated, activation_seq = EXCLUDED.activation_seq, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO statements (statement_id, graph, subject, property, object_thing, object_value, is_listed, is_built_in, is_detail, is_stated, activation_seq, sort_order)
+VALUES ('NorthParkHigh|isGrandparentOf|Marvin', 'south-park', 'NorthParkHigh', 'isGrandparentOf', 'Marvin', NULL, FALSE, FALSE, FALSE, FALSE, 0, 100396) ON CONFLICT (statement_id) DO UPDATE SET graph = EXCLUDED.graph, subject = EXCLUDED.subject, property = EXCLUDED.property, object_thing = EXCLUDED.object_thing, object_value = EXCLUDED.object_value, is_listed = EXCLUDED.is_listed, is_built_in = EXCLUDED.is_built_in, is_detail = EXCLUDED.is_detail, is_stated = EXCLUDED.is_stated, activation_seq = EXCLUDED.activation_seq, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO statements (statement_id, graph, subject, property, object_thing, object_value, is_listed, is_built_in, is_detail, is_stated, activation_seq, sort_order)
+VALUES ('NorthParkHigh|isGrandparentOf|Randy', 'south-park', 'NorthParkHigh', 'isGrandparentOf', 'Randy', NULL, FALSE, FALSE, FALSE, FALSE, 0, 100397) ON CONFLICT (statement_id) DO UPDATE SET graph = EXCLUDED.graph, subject = EXCLUDED.subject, property = EXCLUDED.property, object_thing = EXCLUDED.object_thing, object_value = EXCLUDED.object_value, is_listed = EXCLUDED.is_listed, is_built_in = EXCLUDED.is_built_in, is_detail = EXCLUDED.is_detail, is_stated = EXCLUDED.is_stated, activation_seq = EXCLUDED.activation_seq, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO statements (statement_id, graph, subject, property, object_thing, object_value, is_listed, is_built_in, is_detail, is_stated, activation_seq, sort_order)
+VALUES ('NorthParkHigh|isGrandparentOf|Sharon', 'south-park', 'NorthParkHigh', 'isGrandparentOf', 'Sharon', NULL, FALSE, FALSE, FALSE, FALSE, 0, 100398) ON CONFLICT (statement_id) DO UPDATE SET graph = EXCLUDED.graph, subject = EXCLUDED.subject, property = EXCLUDED.property, object_thing = EXCLUDED.object_thing, object_value = EXCLUDED.object_value, is_listed = EXCLUDED.is_listed, is_built_in = EXCLUDED.is_built_in, is_detail = EXCLUDED.is_detail, is_stated = EXCLUDED.is_stated, activation_seq = EXCLUDED.activation_seq, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO statements (statement_id, graph, subject, property, object_thing, object_value, is_listed, is_built_in, is_detail, is_stated, activation_seq, sort_order)
+VALUES ('NorthParkHigh|isGrandparentOf|Stan', 'south-park', 'NorthParkHigh', 'isGrandparentOf', 'Stan', NULL, FALSE, FALSE, FALSE, FALSE, 0, 100399) ON CONFLICT (statement_id) DO UPDATE SET graph = EXCLUDED.graph, subject = EXCLUDED.subject, property = EXCLUDED.property, object_thing = EXCLUDED.object_thing, object_value = EXCLUDED.object_value, is_listed = EXCLUDED.is_listed, is_built_in = EXCLUDED.is_built_in, is_detail = EXCLUDED.is_detail, is_stated = EXCLUDED.is_stated, activation_seq = EXCLUDED.activation_seq, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO statements (statement_id, graph, subject, property, object_thing, object_value, is_listed, is_built_in, is_detail, is_stated, activation_seq, sort_order)
+VALUES ('NorthParkHigh|isGrandparentOf|Shelly', 'south-park', 'NorthParkHigh', 'isGrandparentOf', 'Shelly', NULL, FALSE, FALSE, FALSE, FALSE, 0, 100400) ON CONFLICT (statement_id) DO UPDATE SET graph = EXCLUDED.graph, subject = EXCLUDED.subject, property = EXCLUDED.property, object_thing = EXCLUDED.object_thing, object_value = EXCLUDED.object_value, is_listed = EXCLUDED.is_listed, is_built_in = EXCLUDED.is_built_in, is_detail = EXCLUDED.is_detail, is_stated = EXCLUDED.is_stated, activation_seq = EXCLUDED.activation_seq, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO statements (statement_id, graph, subject, property, object_thing, object_value, is_listed, is_built_in, is_detail, is_stated, activation_seq, sort_order)
+VALUES ('NorthParkHigh|isGrandparentOf|Kyle', 'south-park', 'NorthParkHigh', 'isGrandparentOf', 'Kyle', NULL, FALSE, FALSE, FALSE, FALSE, 0, 100401) ON CONFLICT (statement_id) DO UPDATE SET graph = EXCLUDED.graph, subject = EXCLUDED.subject, property = EXCLUDED.property, object_thing = EXCLUDED.object_thing, object_value = EXCLUDED.object_value, is_listed = EXCLUDED.is_listed, is_built_in = EXCLUDED.is_built_in, is_detail = EXCLUDED.is_detail, is_stated = EXCLUDED.is_stated, activation_seq = EXCLUDED.activation_seq, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO statements (statement_id, graph, subject, property, object_thing, object_value, is_listed, is_built_in, is_detail, is_stated, activation_seq, sort_order)
+VALUES ('NorthParkHigh|isGrandparentOf|SouthParkElementary', 'south-park', 'NorthParkHigh', 'isGrandparentOf', 'SouthParkElementary', NULL, FALSE, FALSE, FALSE, FALSE, 0, 100402) ON CONFLICT (statement_id) DO UPDATE SET graph = EXCLUDED.graph, subject = EXCLUDED.subject, property = EXCLUDED.property, object_thing = EXCLUDED.object_thing, object_value = EXCLUDED.object_value, is_listed = EXCLUDED.is_listed, is_built_in = EXCLUDED.is_built_in, is_detail = EXCLUDED.is_detail, is_stated = EXCLUDED.is_stated, activation_seq = EXCLUDED.activation_seq, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO statements (statement_id, graph, subject, property, object_thing, object_value, is_listed, is_built_in, is_detail, is_stated, activation_seq, sort_order)
+VALUES ('Marvin|isAncestorOf|NorthParkHigh', 'south-park', 'Marvin', 'isAncestorOf', 'NorthParkHigh', NULL, FALSE, FALSE, FALSE, FALSE, 0, 100403) ON CONFLICT (statement_id) DO UPDATE SET graph = EXCLUDED.graph, subject = EXCLUDED.subject, property = EXCLUDED.property, object_thing = EXCLUDED.object_thing, object_value = EXCLUDED.object_value, is_listed = EXCLUDED.is_listed, is_built_in = EXCLUDED.is_built_in, is_detail = EXCLUDED.is_detail, is_stated = EXCLUDED.is_stated, activation_seq = EXCLUDED.activation_seq, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO statements (statement_id, graph, subject, property, object_thing, object_value, is_listed, is_built_in, is_detail, is_stated, activation_seq, sort_order)
+VALUES ('Randy|isAncestorOf|NorthParkHigh', 'south-park', 'Randy', 'isAncestorOf', 'NorthParkHigh', NULL, FALSE, FALSE, FALSE, FALSE, 0, 100404) ON CONFLICT (statement_id) DO UPDATE SET graph = EXCLUDED.graph, subject = EXCLUDED.subject, property = EXCLUDED.property, object_thing = EXCLUDED.object_thing, object_value = EXCLUDED.object_value, is_listed = EXCLUDED.is_listed, is_built_in = EXCLUDED.is_built_in, is_detail = EXCLUDED.is_detail, is_stated = EXCLUDED.is_stated, activation_seq = EXCLUDED.activation_seq, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO statements (statement_id, graph, subject, property, object_thing, object_value, is_listed, is_built_in, is_detail, is_stated, activation_seq, sort_order)
+VALUES ('Sharon|isAncestorOf|NorthParkHigh', 'south-park', 'Sharon', 'isAncestorOf', 'NorthParkHigh', NULL, FALSE, FALSE, FALSE, FALSE, 0, 100405) ON CONFLICT (statement_id) DO UPDATE SET graph = EXCLUDED.graph, subject = EXCLUDED.subject, property = EXCLUDED.property, object_thing = EXCLUDED.object_thing, object_value = EXCLUDED.object_value, is_listed = EXCLUDED.is_listed, is_built_in = EXCLUDED.is_built_in, is_detail = EXCLUDED.is_detail, is_stated = EXCLUDED.is_stated, activation_seq = EXCLUDED.activation_seq, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO statements (statement_id, graph, subject, property, object_thing, object_value, is_listed, is_built_in, is_detail, is_stated, activation_seq, sort_order)
+VALUES ('Stan|isAncestorOf|NorthParkHigh', 'south-park', 'Stan', 'isAncestorOf', 'NorthParkHigh', NULL, FALSE, FALSE, FALSE, FALSE, 0, 100406) ON CONFLICT (statement_id) DO UPDATE SET graph = EXCLUDED.graph, subject = EXCLUDED.subject, property = EXCLUDED.property, object_thing = EXCLUDED.object_thing, object_value = EXCLUDED.object_value, is_listed = EXCLUDED.is_listed, is_built_in = EXCLUDED.is_built_in, is_detail = EXCLUDED.is_detail, is_stated = EXCLUDED.is_stated, activation_seq = EXCLUDED.activation_seq, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO statements (statement_id, graph, subject, property, object_thing, object_value, is_listed, is_built_in, is_detail, is_stated, activation_seq, sort_order)
+VALUES ('Shelly|isAncestorOf|NorthParkHigh', 'south-park', 'Shelly', 'isAncestorOf', 'NorthParkHigh', NULL, FALSE, FALSE, FALSE, FALSE, 0, 100407) ON CONFLICT (statement_id) DO UPDATE SET graph = EXCLUDED.graph, subject = EXCLUDED.subject, property = EXCLUDED.property, object_thing = EXCLUDED.object_thing, object_value = EXCLUDED.object_value, is_listed = EXCLUDED.is_listed, is_built_in = EXCLUDED.is_built_in, is_detail = EXCLUDED.is_detail, is_stated = EXCLUDED.is_stated, activation_seq = EXCLUDED.activation_seq, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO statements (statement_id, graph, subject, property, object_thing, object_value, is_listed, is_built_in, is_detail, is_stated, activation_seq, sort_order)
+VALUES ('Kyle|isAncestorOf|NorthParkHigh', 'south-park', 'Kyle', 'isAncestorOf', 'NorthParkHigh', NULL, FALSE, FALSE, FALSE, FALSE, 0, 100408) ON CONFLICT (statement_id) DO UPDATE SET graph = EXCLUDED.graph, subject = EXCLUDED.subject, property = EXCLUDED.property, object_thing = EXCLUDED.object_thing, object_value = EXCLUDED.object_value, is_listed = EXCLUDED.is_listed, is_built_in = EXCLUDED.is_built_in, is_detail = EXCLUDED.is_detail, is_stated = EXCLUDED.is_stated, activation_seq = EXCLUDED.activation_seq, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO statements (statement_id, graph, subject, property, object_thing, object_value, is_listed, is_built_in, is_detail, is_stated, activation_seq, sort_order)
+VALUES ('SouthParkElementary|isAncestorOf|NorthParkHigh', 'south-park', 'SouthParkElementary', 'isAncestorOf', 'NorthParkHigh', NULL, FALSE, FALSE, FALSE, FALSE, 0, 100409) ON CONFLICT (statement_id) DO UPDATE SET graph = EXCLUDED.graph, subject = EXCLUDED.subject, property = EXCLUDED.property, object_thing = EXCLUDED.object_thing, object_value = EXCLUDED.object_value, is_listed = EXCLUDED.is_listed, is_built_in = EXCLUDED.is_built_in, is_detail = EXCLUDED.is_detail, is_stated = EXCLUDED.is_stated, activation_seq = EXCLUDED.activation_seq, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO statements (statement_id, graph, subject, property, object_thing, object_value, is_listed, is_built_in, is_detail, is_stated, activation_seq, sort_order)
+VALUES ('NorthParkHigh|isAncestorOf|Marvin', 'south-park', 'NorthParkHigh', 'isAncestorOf', 'Marvin', NULL, FALSE, FALSE, FALSE, FALSE, 0, 100410) ON CONFLICT (statement_id) DO UPDATE SET graph = EXCLUDED.graph, subject = EXCLUDED.subject, property = EXCLUDED.property, object_thing = EXCLUDED.object_thing, object_value = EXCLUDED.object_value, is_listed = EXCLUDED.is_listed, is_built_in = EXCLUDED.is_built_in, is_detail = EXCLUDED.is_detail, is_stated = EXCLUDED.is_stated, activation_seq = EXCLUDED.activation_seq, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO statements (statement_id, graph, subject, property, object_thing, object_value, is_listed, is_built_in, is_detail, is_stated, activation_seq, sort_order)
+VALUES ('NorthParkHigh|isAncestorOf|Randy', 'south-park', 'NorthParkHigh', 'isAncestorOf', 'Randy', NULL, FALSE, FALSE, FALSE, FALSE, 0, 100411) ON CONFLICT (statement_id) DO UPDATE SET graph = EXCLUDED.graph, subject = EXCLUDED.subject, property = EXCLUDED.property, object_thing = EXCLUDED.object_thing, object_value = EXCLUDED.object_value, is_listed = EXCLUDED.is_listed, is_built_in = EXCLUDED.is_built_in, is_detail = EXCLUDED.is_detail, is_stated = EXCLUDED.is_stated, activation_seq = EXCLUDED.activation_seq, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO statements (statement_id, graph, subject, property, object_thing, object_value, is_listed, is_built_in, is_detail, is_stated, activation_seq, sort_order)
+VALUES ('NorthParkHigh|isAncestorOf|Sharon', 'south-park', 'NorthParkHigh', 'isAncestorOf', 'Sharon', NULL, FALSE, FALSE, FALSE, FALSE, 0, 100412) ON CONFLICT (statement_id) DO UPDATE SET graph = EXCLUDED.graph, subject = EXCLUDED.subject, property = EXCLUDED.property, object_thing = EXCLUDED.object_thing, object_value = EXCLUDED.object_value, is_listed = EXCLUDED.is_listed, is_built_in = EXCLUDED.is_built_in, is_detail = EXCLUDED.is_detail, is_stated = EXCLUDED.is_stated, activation_seq = EXCLUDED.activation_seq, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO statements (statement_id, graph, subject, property, object_thing, object_value, is_listed, is_built_in, is_detail, is_stated, activation_seq, sort_order)
+VALUES ('NorthParkHigh|isAncestorOf|Stan', 'south-park', 'NorthParkHigh', 'isAncestorOf', 'Stan', NULL, FALSE, FALSE, FALSE, FALSE, 0, 100413) ON CONFLICT (statement_id) DO UPDATE SET graph = EXCLUDED.graph, subject = EXCLUDED.subject, property = EXCLUDED.property, object_thing = EXCLUDED.object_thing, object_value = EXCLUDED.object_value, is_listed = EXCLUDED.is_listed, is_built_in = EXCLUDED.is_built_in, is_detail = EXCLUDED.is_detail, is_stated = EXCLUDED.is_stated, activation_seq = EXCLUDED.activation_seq, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO statements (statement_id, graph, subject, property, object_thing, object_value, is_listed, is_built_in, is_detail, is_stated, activation_seq, sort_order)
+VALUES ('NorthParkHigh|isAncestorOf|Shelly', 'south-park', 'NorthParkHigh', 'isAncestorOf', 'Shelly', NULL, FALSE, FALSE, FALSE, FALSE, 0, 100414) ON CONFLICT (statement_id) DO UPDATE SET graph = EXCLUDED.graph, subject = EXCLUDED.subject, property = EXCLUDED.property, object_thing = EXCLUDED.object_thing, object_value = EXCLUDED.object_value, is_listed = EXCLUDED.is_listed, is_built_in = EXCLUDED.is_built_in, is_detail = EXCLUDED.is_detail, is_stated = EXCLUDED.is_stated, activation_seq = EXCLUDED.activation_seq, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO statements (statement_id, graph, subject, property, object_thing, object_value, is_listed, is_built_in, is_detail, is_stated, activation_seq, sort_order)
+VALUES ('NorthParkHigh|isAncestorOf|Kyle', 'south-park', 'NorthParkHigh', 'isAncestorOf', 'Kyle', NULL, FALSE, FALSE, FALSE, FALSE, 0, 100415) ON CONFLICT (statement_id) DO UPDATE SET graph = EXCLUDED.graph, subject = EXCLUDED.subject, property = EXCLUDED.property, object_thing = EXCLUDED.object_thing, object_value = EXCLUDED.object_value, is_listed = EXCLUDED.is_listed, is_built_in = EXCLUDED.is_built_in, is_detail = EXCLUDED.is_detail, is_stated = EXCLUDED.is_stated, activation_seq = EXCLUDED.activation_seq, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO statements (statement_id, graph, subject, property, object_thing, object_value, is_listed, is_built_in, is_detail, is_stated, activation_seq, sort_order)
+VALUES ('NorthParkHigh|isAncestorOf|SouthParkElementary', 'south-park', 'NorthParkHigh', 'isAncestorOf', 'SouthParkElementary', NULL, FALSE, FALSE, FALSE, FALSE, 0, 100416) ON CONFLICT (statement_id) DO UPDATE SET graph = EXCLUDED.graph, subject = EXCLUDED.subject, property = EXCLUDED.property, object_thing = EXCLUDED.object_thing, object_value = EXCLUDED.object_value, is_listed = EXCLUDED.is_listed, is_built_in = EXCLUDED.is_built_in, is_detail = EXCLUDED.is_detail, is_stated = EXCLUDED.is_stated, activation_seq = EXCLUDED.activation_seq, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO statements (statement_id, graph, subject, property, object_thing, object_value, is_listed, is_built_in, is_detail, is_stated, activation_seq, sort_order)
+VALUES ('NorthParkHigh|isA|Person', 'south-park', 'NorthParkHigh', 'isA', 'Person', NULL, FALSE, FALSE, FALSE, FALSE, 0, 100417) ON CONFLICT (statement_id) DO UPDATE SET graph = EXCLUDED.graph, subject = EXCLUDED.subject, property = EXCLUDED.property, object_thing = EXCLUDED.object_thing, object_value = EXCLUDED.object_value, is_listed = EXCLUDED.is_listed, is_built_in = EXCLUDED.is_built_in, is_detail = EXCLUDED.is_detail, is_stated = EXCLUDED.is_stated, activation_seq = EXCLUDED.activation_seq, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO statements (statement_id, graph, subject, property, object_thing, object_value, is_listed, is_built_in, is_detail, is_stated, activation_seq, sort_order)
+VALUES ('NorthParkHigh|isA|School', 'south-park', 'NorthParkHigh', 'isA', 'School', NULL, TRUE, FALSE, FALSE, TRUE, 11, 11) ON CONFLICT (statement_id) DO UPDATE SET graph = EXCLUDED.graph, subject = EXCLUDED.subject, property = EXCLUDED.property, object_thing = EXCLUDED.object_thing, object_value = EXCLUDED.object_value, is_listed = EXCLUDED.is_listed, is_built_in = EXCLUDED.is_built_in, is_detail = EXCLUDED.is_detail, is_stated = EXCLUDED.is_stated, activation_seq = EXCLUDED.activation_seq, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO statements (statement_id, graph, subject, property, object_thing, object_value, is_listed, is_built_in, is_detail, is_stated, activation_seq, sort_order)
+VALUES ('NorthParkHigh|isA|Student', 'south-park', 'NorthParkHigh', 'isA', 'Student', NULL, FALSE, FALSE, FALSE, FALSE, 0, 100419) ON CONFLICT (statement_id) DO UPDATE SET graph = EXCLUDED.graph, subject = EXCLUDED.subject, property = EXCLUDED.property, object_thing = EXCLUDED.object_thing, object_value = EXCLUDED.object_value, is_listed = EXCLUDED.is_listed, is_built_in = EXCLUDED.is_built_in, is_detail = EXCLUDED.is_detail, is_stated = EXCLUDED.is_stated, activation_seq = EXCLUDED.activation_seq, sort_order = EXCLUDED.sort_order;
 
 -- ----------------------------------------------------------------------------
 -- Firings: Every way a rule could conclude a candidate fact from the facts that hold: one row per rule application, with the round it fires in.
@@ -3432,6 +3738,1059 @@ VALUES ('domain:Stan|hasRole|Student>Stan|isA|Student', 'domain', 'domain', 'Sta
 INSERT INTO firings (firing_id, kind, rule, target, first, second)
 VALUES ('domain:Stan|hasGradeLevel|5>Stan|isA|Student', 'domain', 'domain', 'Stan|isA|Student', 'Stan|hasGradeLevel|5', NULL) ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
 
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('inverse:Marvin|isParentOf|NorthParkHigh>NorthParkHigh|isChildOf|Marvin', 'inverse', 'inverse', 'NorthParkHigh|isChildOf|Marvin', 'Marvin|isParentOf|NorthParkHigh', NULL) ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('subproperty:Marvin|isParentOf|NorthParkHigh>Marvin|isAncestorOf|NorthParkHigh', 'subproperty', 'subproperty', 'Marvin|isAncestorOf|NorthParkHigh', 'Marvin|isParentOf|NorthParkHigh', NULL) ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('inverse:Randy|isParentOf|NorthParkHigh>NorthParkHigh|isChildOf|Randy', 'inverse', 'inverse', 'NorthParkHigh|isChildOf|Randy', 'Randy|isParentOf|NorthParkHigh', NULL) ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('subproperty:Randy|isParentOf|NorthParkHigh>Randy|isAncestorOf|NorthParkHigh', 'subproperty', 'subproperty', 'Randy|isAncestorOf|NorthParkHigh', 'Randy|isParentOf|NorthParkHigh', NULL) ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('inverse:Sharon|isParentOf|NorthParkHigh>NorthParkHigh|isChildOf|Sharon', 'inverse', 'inverse', 'NorthParkHigh|isChildOf|Sharon', 'Sharon|isParentOf|NorthParkHigh', NULL) ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('subproperty:Sharon|isParentOf|NorthParkHigh>Sharon|isAncestorOf|NorthParkHigh', 'subproperty', 'subproperty', 'Sharon|isAncestorOf|NorthParkHigh', 'Sharon|isParentOf|NorthParkHigh', NULL) ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('inverse:Stan|isParentOf|NorthParkHigh>NorthParkHigh|isChildOf|Stan', 'inverse', 'inverse', 'NorthParkHigh|isChildOf|Stan', 'Stan|isParentOf|NorthParkHigh', NULL) ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('subproperty:Stan|isParentOf|NorthParkHigh>Stan|isAncestorOf|NorthParkHigh', 'subproperty', 'subproperty', 'Stan|isAncestorOf|NorthParkHigh', 'Stan|isParentOf|NorthParkHigh', NULL) ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('inverse:Shelly|isParentOf|NorthParkHigh>NorthParkHigh|isChildOf|Shelly', 'inverse', 'inverse', 'NorthParkHigh|isChildOf|Shelly', 'Shelly|isParentOf|NorthParkHigh', NULL) ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('subproperty:Shelly|isParentOf|NorthParkHigh>Shelly|isAncestorOf|NorthParkHigh', 'subproperty', 'subproperty', 'Shelly|isAncestorOf|NorthParkHigh', 'Shelly|isParentOf|NorthParkHigh', NULL) ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('inverse:Kyle|isParentOf|NorthParkHigh>NorthParkHigh|isChildOf|Kyle', 'inverse', 'inverse', 'NorthParkHigh|isChildOf|Kyle', 'Kyle|isParentOf|NorthParkHigh', NULL) ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('subproperty:Kyle|isParentOf|NorthParkHigh>Kyle|isAncestorOf|NorthParkHigh', 'subproperty', 'subproperty', 'Kyle|isAncestorOf|NorthParkHigh', 'Kyle|isParentOf|NorthParkHigh', NULL) ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('inverse:SouthParkElementary|isParentOf|NorthParkHigh>NorthParkHigh|isChildOf|SouthParkElementary', 'inverse', 'inverse', 'NorthParkHigh|isChildOf|SouthParkElementary', 'SouthParkElementary|isParentOf|NorthParkHigh', NULL) ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('subproperty:SouthParkElementary|isParentOf|NorthParkHigh>SouthParkElementary|isAncestorOf|NorthParkHigh', 'subproperty', 'subproperty', 'SouthParkElementary|isAncestorOf|NorthParkHigh', 'SouthParkElementary|isParentOf|NorthParkHigh', NULL) ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('inverse:NorthParkHigh|isParentOf|Marvin>Marvin|isChildOf|NorthParkHigh', 'inverse', 'inverse', 'Marvin|isChildOf|NorthParkHigh', 'NorthParkHigh|isParentOf|Marvin', NULL) ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('subproperty:NorthParkHigh|isParentOf|Marvin>NorthParkHigh|isAncestorOf|Marvin', 'subproperty', 'subproperty', 'NorthParkHigh|isAncestorOf|Marvin', 'NorthParkHigh|isParentOf|Marvin', NULL) ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('inverse:NorthParkHigh|isParentOf|Randy>Randy|isChildOf|NorthParkHigh', 'inverse', 'inverse', 'Randy|isChildOf|NorthParkHigh', 'NorthParkHigh|isParentOf|Randy', NULL) ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('subproperty:NorthParkHigh|isParentOf|Randy>NorthParkHigh|isAncestorOf|Randy', 'subproperty', 'subproperty', 'NorthParkHigh|isAncestorOf|Randy', 'NorthParkHigh|isParentOf|Randy', NULL) ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('inverse:NorthParkHigh|isParentOf|Sharon>Sharon|isChildOf|NorthParkHigh', 'inverse', 'inverse', 'Sharon|isChildOf|NorthParkHigh', 'NorthParkHigh|isParentOf|Sharon', NULL) ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('subproperty:NorthParkHigh|isParentOf|Sharon>NorthParkHigh|isAncestorOf|Sharon', 'subproperty', 'subproperty', 'NorthParkHigh|isAncestorOf|Sharon', 'NorthParkHigh|isParentOf|Sharon', NULL) ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('inverse:NorthParkHigh|isParentOf|Stan>Stan|isChildOf|NorthParkHigh', 'inverse', 'inverse', 'Stan|isChildOf|NorthParkHigh', 'NorthParkHigh|isParentOf|Stan', NULL) ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('subproperty:NorthParkHigh|isParentOf|Stan>NorthParkHigh|isAncestorOf|Stan', 'subproperty', 'subproperty', 'NorthParkHigh|isAncestorOf|Stan', 'NorthParkHigh|isParentOf|Stan', NULL) ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('inverse:NorthParkHigh|isParentOf|Shelly>Shelly|isChildOf|NorthParkHigh', 'inverse', 'inverse', 'Shelly|isChildOf|NorthParkHigh', 'NorthParkHigh|isParentOf|Shelly', NULL) ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('subproperty:NorthParkHigh|isParentOf|Shelly>NorthParkHigh|isAncestorOf|Shelly', 'subproperty', 'subproperty', 'NorthParkHigh|isAncestorOf|Shelly', 'NorthParkHigh|isParentOf|Shelly', NULL) ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('inverse:NorthParkHigh|isParentOf|Kyle>Kyle|isChildOf|NorthParkHigh', 'inverse', 'inverse', 'Kyle|isChildOf|NorthParkHigh', 'NorthParkHigh|isParentOf|Kyle', NULL) ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('subproperty:NorthParkHigh|isParentOf|Kyle>NorthParkHigh|isAncestorOf|Kyle', 'subproperty', 'subproperty', 'NorthParkHigh|isAncestorOf|Kyle', 'NorthParkHigh|isParentOf|Kyle', NULL) ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('inverse:NorthParkHigh|isParentOf|SouthParkElementary>SouthParkElementary|isChildOf|NorthParkHigh', 'inverse', 'inverse', 'SouthParkElementary|isChildOf|NorthParkHigh', 'NorthParkHigh|isParentOf|SouthParkElementary', NULL) ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('subproperty:NorthParkHigh|isParentOf|SouthParkElementary>NorthParkHigh|isAncestorOf|SouthParkElementary', 'subproperty', 'subproperty', 'NorthParkHigh|isAncestorOf|SouthParkElementary', 'NorthParkHigh|isParentOf|SouthParkElementary', NULL) ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('inverse:Marvin|isChildOf|NorthParkHigh>NorthParkHigh|isParentOf|Marvin', 'inverse', 'inverse', 'NorthParkHigh|isParentOf|Marvin', 'Marvin|isChildOf|NorthParkHigh', NULL) ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('inverse:Randy|isChildOf|NorthParkHigh>NorthParkHigh|isParentOf|Randy', 'inverse', 'inverse', 'NorthParkHigh|isParentOf|Randy', 'Randy|isChildOf|NorthParkHigh', NULL) ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('inverse:Sharon|isChildOf|NorthParkHigh>NorthParkHigh|isParentOf|Sharon', 'inverse', 'inverse', 'NorthParkHigh|isParentOf|Sharon', 'Sharon|isChildOf|NorthParkHigh', NULL) ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('inverse:Stan|isChildOf|NorthParkHigh>NorthParkHigh|isParentOf|Stan', 'inverse', 'inverse', 'NorthParkHigh|isParentOf|Stan', 'Stan|isChildOf|NorthParkHigh', NULL) ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('inverse:Shelly|isChildOf|NorthParkHigh>NorthParkHigh|isParentOf|Shelly', 'inverse', 'inverse', 'NorthParkHigh|isParentOf|Shelly', 'Shelly|isChildOf|NorthParkHigh', NULL) ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('inverse:Kyle|isChildOf|NorthParkHigh>NorthParkHigh|isParentOf|Kyle', 'inverse', 'inverse', 'NorthParkHigh|isParentOf|Kyle', 'Kyle|isChildOf|NorthParkHigh', NULL) ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('inverse:SouthParkElementary|isChildOf|NorthParkHigh>NorthParkHigh|isParentOf|SouthParkElementary', 'inverse', 'inverse', 'NorthParkHigh|isParentOf|SouthParkElementary', 'SouthParkElementary|isChildOf|NorthParkHigh', NULL) ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('inverse:NorthParkHigh|isChildOf|Marvin>Marvin|isParentOf|NorthParkHigh', 'inverse', 'inverse', 'Marvin|isParentOf|NorthParkHigh', 'NorthParkHigh|isChildOf|Marvin', NULL) ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('inverse:NorthParkHigh|isChildOf|Randy>Randy|isParentOf|NorthParkHigh', 'inverse', 'inverse', 'Randy|isParentOf|NorthParkHigh', 'NorthParkHigh|isChildOf|Randy', NULL) ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('inverse:NorthParkHigh|isChildOf|Sharon>Sharon|isParentOf|NorthParkHigh', 'inverse', 'inverse', 'Sharon|isParentOf|NorthParkHigh', 'NorthParkHigh|isChildOf|Sharon', NULL) ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('inverse:NorthParkHigh|isChildOf|Stan>Stan|isParentOf|NorthParkHigh', 'inverse', 'inverse', 'Stan|isParentOf|NorthParkHigh', 'NorthParkHigh|isChildOf|Stan', NULL) ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('inverse:NorthParkHigh|isChildOf|Shelly>Shelly|isParentOf|NorthParkHigh', 'inverse', 'inverse', 'Shelly|isParentOf|NorthParkHigh', 'NorthParkHigh|isChildOf|Shelly', NULL) ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('inverse:NorthParkHigh|isChildOf|Kyle>Kyle|isParentOf|NorthParkHigh', 'inverse', 'inverse', 'Kyle|isParentOf|NorthParkHigh', 'NorthParkHigh|isChildOf|Kyle', NULL) ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('inverse:NorthParkHigh|isChildOf|SouthParkElementary>SouthParkElementary|isParentOf|NorthParkHigh', 'inverse', 'inverse', 'SouthParkElementary|isParentOf|NorthParkHigh', 'NorthParkHigh|isChildOf|SouthParkElementary', NULL) ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('symmetric:Marvin|isSpouseOf|NorthParkHigh>NorthParkHigh|isSpouseOf|Marvin', 'symmetric', 'symmetric', 'NorthParkHigh|isSpouseOf|Marvin', 'Marvin|isSpouseOf|NorthParkHigh', NULL) ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('symmetric:Randy|isSpouseOf|NorthParkHigh>NorthParkHigh|isSpouseOf|Randy', 'symmetric', 'symmetric', 'NorthParkHigh|isSpouseOf|Randy', 'Randy|isSpouseOf|NorthParkHigh', NULL) ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('symmetric:Sharon|isSpouseOf|NorthParkHigh>NorthParkHigh|isSpouseOf|Sharon', 'symmetric', 'symmetric', 'NorthParkHigh|isSpouseOf|Sharon', 'Sharon|isSpouseOf|NorthParkHigh', NULL) ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('symmetric:Stan|isSpouseOf|NorthParkHigh>NorthParkHigh|isSpouseOf|Stan', 'symmetric', 'symmetric', 'NorthParkHigh|isSpouseOf|Stan', 'Stan|isSpouseOf|NorthParkHigh', NULL) ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('symmetric:Shelly|isSpouseOf|NorthParkHigh>NorthParkHigh|isSpouseOf|Shelly', 'symmetric', 'symmetric', 'NorthParkHigh|isSpouseOf|Shelly', 'Shelly|isSpouseOf|NorthParkHigh', NULL) ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('symmetric:Kyle|isSpouseOf|NorthParkHigh>NorthParkHigh|isSpouseOf|Kyle', 'symmetric', 'symmetric', 'NorthParkHigh|isSpouseOf|Kyle', 'Kyle|isSpouseOf|NorthParkHigh', NULL) ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('symmetric:SouthParkElementary|isSpouseOf|NorthParkHigh>NorthParkHigh|isSpouseOf|SouthParkElementary', 'symmetric', 'symmetric', 'NorthParkHigh|isSpouseOf|SouthParkElementary', 'SouthParkElementary|isSpouseOf|NorthParkHigh', NULL) ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('symmetric:NorthParkHigh|isSpouseOf|Marvin>Marvin|isSpouseOf|NorthParkHigh', 'symmetric', 'symmetric', 'Marvin|isSpouseOf|NorthParkHigh', 'NorthParkHigh|isSpouseOf|Marvin', NULL) ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('symmetric:NorthParkHigh|isSpouseOf|Randy>Randy|isSpouseOf|NorthParkHigh', 'symmetric', 'symmetric', 'Randy|isSpouseOf|NorthParkHigh', 'NorthParkHigh|isSpouseOf|Randy', NULL) ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('symmetric:NorthParkHigh|isSpouseOf|Sharon>Sharon|isSpouseOf|NorthParkHigh', 'symmetric', 'symmetric', 'Sharon|isSpouseOf|NorthParkHigh', 'NorthParkHigh|isSpouseOf|Sharon', NULL) ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('symmetric:NorthParkHigh|isSpouseOf|Stan>Stan|isSpouseOf|NorthParkHigh', 'symmetric', 'symmetric', 'Stan|isSpouseOf|NorthParkHigh', 'NorthParkHigh|isSpouseOf|Stan', NULL) ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('symmetric:NorthParkHigh|isSpouseOf|Shelly>Shelly|isSpouseOf|NorthParkHigh', 'symmetric', 'symmetric', 'Shelly|isSpouseOf|NorthParkHigh', 'NorthParkHigh|isSpouseOf|Shelly', NULL) ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('symmetric:NorthParkHigh|isSpouseOf|Kyle>Kyle|isSpouseOf|NorthParkHigh', 'symmetric', 'symmetric', 'Kyle|isSpouseOf|NorthParkHigh', 'NorthParkHigh|isSpouseOf|Kyle', NULL) ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('symmetric:NorthParkHigh|isSpouseOf|SouthParkElementary>SouthParkElementary|isSpouseOf|NorthParkHigh', 'symmetric', 'symmetric', 'SouthParkElementary|isSpouseOf|NorthParkHigh', 'NorthParkHigh|isSpouseOf|SouthParkElementary', NULL) ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('symmetric:Marvin|isFriendOf|NorthParkHigh>NorthParkHigh|isFriendOf|Marvin', 'symmetric', 'symmetric', 'NorthParkHigh|isFriendOf|Marvin', 'Marvin|isFriendOf|NorthParkHigh', NULL) ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('symmetric:Randy|isFriendOf|NorthParkHigh>NorthParkHigh|isFriendOf|Randy', 'symmetric', 'symmetric', 'NorthParkHigh|isFriendOf|Randy', 'Randy|isFriendOf|NorthParkHigh', NULL) ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('symmetric:Sharon|isFriendOf|NorthParkHigh>NorthParkHigh|isFriendOf|Sharon', 'symmetric', 'symmetric', 'NorthParkHigh|isFriendOf|Sharon', 'Sharon|isFriendOf|NorthParkHigh', NULL) ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('symmetric:Stan|isFriendOf|NorthParkHigh>NorthParkHigh|isFriendOf|Stan', 'symmetric', 'symmetric', 'NorthParkHigh|isFriendOf|Stan', 'Stan|isFriendOf|NorthParkHigh', NULL) ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('symmetric:Shelly|isFriendOf|NorthParkHigh>NorthParkHigh|isFriendOf|Shelly', 'symmetric', 'symmetric', 'NorthParkHigh|isFriendOf|Shelly', 'Shelly|isFriendOf|NorthParkHigh', NULL) ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('symmetric:Kyle|isFriendOf|NorthParkHigh>NorthParkHigh|isFriendOf|Kyle', 'symmetric', 'symmetric', 'NorthParkHigh|isFriendOf|Kyle', 'Kyle|isFriendOf|NorthParkHigh', NULL) ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('symmetric:SouthParkElementary|isFriendOf|NorthParkHigh>NorthParkHigh|isFriendOf|SouthParkElementary', 'symmetric', 'symmetric', 'NorthParkHigh|isFriendOf|SouthParkElementary', 'SouthParkElementary|isFriendOf|NorthParkHigh', NULL) ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('symmetric:NorthParkHigh|isFriendOf|Marvin>Marvin|isFriendOf|NorthParkHigh', 'symmetric', 'symmetric', 'Marvin|isFriendOf|NorthParkHigh', 'NorthParkHigh|isFriendOf|Marvin', NULL) ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('symmetric:NorthParkHigh|isFriendOf|Randy>Randy|isFriendOf|NorthParkHigh', 'symmetric', 'symmetric', 'Randy|isFriendOf|NorthParkHigh', 'NorthParkHigh|isFriendOf|Randy', NULL) ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('symmetric:NorthParkHigh|isFriendOf|Sharon>Sharon|isFriendOf|NorthParkHigh', 'symmetric', 'symmetric', 'Sharon|isFriendOf|NorthParkHigh', 'NorthParkHigh|isFriendOf|Sharon', NULL) ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('symmetric:NorthParkHigh|isFriendOf|Stan>Stan|isFriendOf|NorthParkHigh', 'symmetric', 'symmetric', 'Stan|isFriendOf|NorthParkHigh', 'NorthParkHigh|isFriendOf|Stan', NULL) ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('symmetric:NorthParkHigh|isFriendOf|Shelly>Shelly|isFriendOf|NorthParkHigh', 'symmetric', 'symmetric', 'Shelly|isFriendOf|NorthParkHigh', 'NorthParkHigh|isFriendOf|Shelly', NULL) ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('symmetric:NorthParkHigh|isFriendOf|Kyle>Kyle|isFriendOf|NorthParkHigh', 'symmetric', 'symmetric', 'Kyle|isFriendOf|NorthParkHigh', 'NorthParkHigh|isFriendOf|Kyle', NULL) ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('symmetric:NorthParkHigh|isFriendOf|SouthParkElementary>SouthParkElementary|isFriendOf|NorthParkHigh', 'symmetric', 'symmetric', 'SouthParkElementary|isFriendOf|NorthParkHigh', 'NorthParkHigh|isFriendOf|SouthParkElementary', NULL) ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('domain:Marvin|attends|NorthParkHigh>Marvin|isA|Student', 'domain', 'domain', 'Marvin|isA|Student', 'Marvin|attends|NorthParkHigh', NULL) ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('range:Marvin|attends|NorthParkHigh>NorthParkHigh|isA|School', 'range', 'domain', 'NorthParkHigh|isA|School', 'Marvin|attends|NorthParkHigh', NULL) ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('domain:Randy|attends|NorthParkHigh>Randy|isA|Student', 'domain', 'domain', 'Randy|isA|Student', 'Randy|attends|NorthParkHigh', NULL) ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('range:Randy|attends|NorthParkHigh>NorthParkHigh|isA|School', 'range', 'domain', 'NorthParkHigh|isA|School', 'Randy|attends|NorthParkHigh', NULL) ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('domain:Sharon|attends|NorthParkHigh>Sharon|isA|Student', 'domain', 'domain', 'Sharon|isA|Student', 'Sharon|attends|NorthParkHigh', NULL) ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('range:Sharon|attends|NorthParkHigh>NorthParkHigh|isA|School', 'range', 'domain', 'NorthParkHigh|isA|School', 'Sharon|attends|NorthParkHigh', NULL) ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('domain:Stan|attends|NorthParkHigh>Stan|isA|Student', 'domain', 'domain', 'Stan|isA|Student', 'Stan|attends|NorthParkHigh', NULL) ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('range:Stan|attends|NorthParkHigh>NorthParkHigh|isA|School', 'range', 'domain', 'NorthParkHigh|isA|School', 'Stan|attends|NorthParkHigh', NULL) ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('domain:Shelly|attends|NorthParkHigh>Shelly|isA|Student', 'domain', 'domain', 'Shelly|isA|Student', 'Shelly|attends|NorthParkHigh', NULL) ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('range:Shelly|attends|NorthParkHigh>NorthParkHigh|isA|School', 'range', 'domain', 'NorthParkHigh|isA|School', 'Shelly|attends|NorthParkHigh', NULL) ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('domain:Kyle|attends|NorthParkHigh>Kyle|isA|Student', 'domain', 'domain', 'Kyle|isA|Student', 'Kyle|attends|NorthParkHigh', NULL) ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('range:Kyle|attends|NorthParkHigh>NorthParkHigh|isA|School', 'range', 'domain', 'NorthParkHigh|isA|School', 'Kyle|attends|NorthParkHigh', NULL) ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('domain:SouthParkElementary|attends|NorthParkHigh>SouthParkElementary|isA|Student', 'domain', 'domain', 'SouthParkElementary|isA|Student', 'SouthParkElementary|attends|NorthParkHigh', NULL) ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('range:SouthParkElementary|attends|NorthParkHigh>NorthParkHigh|isA|School', 'range', 'domain', 'NorthParkHigh|isA|School', 'SouthParkElementary|attends|NorthParkHigh', NULL) ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('domain:NorthParkHigh|attends|Marvin>NorthParkHigh|isA|Student', 'domain', 'domain', 'NorthParkHigh|isA|Student', 'NorthParkHigh|attends|Marvin', NULL) ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('range:NorthParkHigh|attends|Marvin>Marvin|isA|School', 'range', 'domain', 'Marvin|isA|School', 'NorthParkHigh|attends|Marvin', NULL) ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('domain:NorthParkHigh|attends|Randy>NorthParkHigh|isA|Student', 'domain', 'domain', 'NorthParkHigh|isA|Student', 'NorthParkHigh|attends|Randy', NULL) ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('range:NorthParkHigh|attends|Randy>Randy|isA|School', 'range', 'domain', 'Randy|isA|School', 'NorthParkHigh|attends|Randy', NULL) ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('domain:NorthParkHigh|attends|Sharon>NorthParkHigh|isA|Student', 'domain', 'domain', 'NorthParkHigh|isA|Student', 'NorthParkHigh|attends|Sharon', NULL) ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('range:NorthParkHigh|attends|Sharon>Sharon|isA|School', 'range', 'domain', 'Sharon|isA|School', 'NorthParkHigh|attends|Sharon', NULL) ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('domain:NorthParkHigh|attends|Stan>NorthParkHigh|isA|Student', 'domain', 'domain', 'NorthParkHigh|isA|Student', 'NorthParkHigh|attends|Stan', NULL) ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('range:NorthParkHigh|attends|Stan>Stan|isA|School', 'range', 'domain', 'Stan|isA|School', 'NorthParkHigh|attends|Stan', NULL) ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('domain:NorthParkHigh|attends|Shelly>NorthParkHigh|isA|Student', 'domain', 'domain', 'NorthParkHigh|isA|Student', 'NorthParkHigh|attends|Shelly', NULL) ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('range:NorthParkHigh|attends|Shelly>Shelly|isA|School', 'range', 'domain', 'Shelly|isA|School', 'NorthParkHigh|attends|Shelly', NULL) ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('domain:NorthParkHigh|attends|Kyle>NorthParkHigh|isA|Student', 'domain', 'domain', 'NorthParkHigh|isA|Student', 'NorthParkHigh|attends|Kyle', NULL) ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('range:NorthParkHigh|attends|Kyle>Kyle|isA|School', 'range', 'domain', 'Kyle|isA|School', 'NorthParkHigh|attends|Kyle', NULL) ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('domain:NorthParkHigh|attends|SouthParkElementary>NorthParkHigh|isA|Student', 'domain', 'domain', 'NorthParkHigh|isA|Student', 'NorthParkHigh|attends|SouthParkElementary', NULL) ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('range:NorthParkHigh|attends|SouthParkElementary>SouthParkElementary|isA|School', 'range', 'domain', 'SouthParkElementary|isA|School', 'NorthParkHigh|attends|SouthParkElementary', NULL) ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('subclass:NorthParkHigh|isA|Student>NorthParkHigh|isA|Person', 'subclass', 'subclass', 'NorthParkHigh|isA|Person', 'NorthParkHigh|isA|Student', NULL) ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('chain:Marvin|isParentOf|Randy+Randy|isParentOf|NorthParkHigh>Marvin|isGrandparentOf|NorthParkHigh', 'chain', 'chain', 'Marvin|isGrandparentOf|NorthParkHigh', 'Marvin|isParentOf|Randy', 'Randy|isParentOf|NorthParkHigh') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('chain:Marvin|isParentOf|Sharon+Sharon|isParentOf|NorthParkHigh>Marvin|isGrandparentOf|NorthParkHigh', 'chain', 'chain', 'Marvin|isGrandparentOf|NorthParkHigh', 'Marvin|isParentOf|Sharon', 'Sharon|isParentOf|NorthParkHigh') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('chain:Marvin|isParentOf|Stan+Stan|isParentOf|NorthParkHigh>Marvin|isGrandparentOf|NorthParkHigh', 'chain', 'chain', 'Marvin|isGrandparentOf|NorthParkHigh', 'Marvin|isParentOf|Stan', 'Stan|isParentOf|NorthParkHigh') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('chain:Marvin|isParentOf|Shelly+Shelly|isParentOf|NorthParkHigh>Marvin|isGrandparentOf|NorthParkHigh', 'chain', 'chain', 'Marvin|isGrandparentOf|NorthParkHigh', 'Marvin|isParentOf|Shelly', 'Shelly|isParentOf|NorthParkHigh') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('chain:Marvin|isParentOf|Kyle+Kyle|isParentOf|NorthParkHigh>Marvin|isGrandparentOf|NorthParkHigh', 'chain', 'chain', 'Marvin|isGrandparentOf|NorthParkHigh', 'Marvin|isParentOf|Kyle', 'Kyle|isParentOf|NorthParkHigh') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('chain:Marvin|isParentOf|SouthParkElementary+SouthParkElementary|isParentOf|NorthParkHigh>Marvin|isGrandparentOf|NorthParkHigh', 'chain', 'chain', 'Marvin|isGrandparentOf|NorthParkHigh', 'Marvin|isParentOf|SouthParkElementary', 'SouthParkElementary|isParentOf|NorthParkHigh') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('chain:Marvin|isParentOf|NorthParkHigh+NorthParkHigh|isParentOf|Randy>Marvin|isGrandparentOf|Randy', 'chain', 'chain', 'Marvin|isGrandparentOf|Randy', 'Marvin|isParentOf|NorthParkHigh', 'NorthParkHigh|isParentOf|Randy') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('chain:Marvin|isParentOf|NorthParkHigh+NorthParkHigh|isParentOf|Sharon>Marvin|isGrandparentOf|Sharon', 'chain', 'chain', 'Marvin|isGrandparentOf|Sharon', 'Marvin|isParentOf|NorthParkHigh', 'NorthParkHigh|isParentOf|Sharon') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('chain:Marvin|isParentOf|NorthParkHigh+NorthParkHigh|isParentOf|Stan>Marvin|isGrandparentOf|Stan', 'chain', 'chain', 'Marvin|isGrandparentOf|Stan', 'Marvin|isParentOf|NorthParkHigh', 'NorthParkHigh|isParentOf|Stan') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('chain:Marvin|isParentOf|NorthParkHigh+NorthParkHigh|isParentOf|Shelly>Marvin|isGrandparentOf|Shelly', 'chain', 'chain', 'Marvin|isGrandparentOf|Shelly', 'Marvin|isParentOf|NorthParkHigh', 'NorthParkHigh|isParentOf|Shelly') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('chain:Marvin|isParentOf|NorthParkHigh+NorthParkHigh|isParentOf|Kyle>Marvin|isGrandparentOf|Kyle', 'chain', 'chain', 'Marvin|isGrandparentOf|Kyle', 'Marvin|isParentOf|NorthParkHigh', 'NorthParkHigh|isParentOf|Kyle') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('chain:Marvin|isParentOf|NorthParkHigh+NorthParkHigh|isParentOf|SouthParkElementary>Marvin|isGrandparentOf|SouthParkElementary', 'chain', 'chain', 'Marvin|isGrandparentOf|SouthParkElementary', 'Marvin|isParentOf|NorthParkHigh', 'NorthParkHigh|isParentOf|SouthParkElementary') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('chain:Randy|isParentOf|Marvin+Marvin|isParentOf|NorthParkHigh>Randy|isGrandparentOf|NorthParkHigh', 'chain', 'chain', 'Randy|isGrandparentOf|NorthParkHigh', 'Randy|isParentOf|Marvin', 'Marvin|isParentOf|NorthParkHigh') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('chain:Randy|isParentOf|Sharon+Sharon|isParentOf|NorthParkHigh>Randy|isGrandparentOf|NorthParkHigh', 'chain', 'chain', 'Randy|isGrandparentOf|NorthParkHigh', 'Randy|isParentOf|Sharon', 'Sharon|isParentOf|NorthParkHigh') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('chain:Randy|isParentOf|Stan+Stan|isParentOf|NorthParkHigh>Randy|isGrandparentOf|NorthParkHigh', 'chain', 'chain', 'Randy|isGrandparentOf|NorthParkHigh', 'Randy|isParentOf|Stan', 'Stan|isParentOf|NorthParkHigh') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('chain:Randy|isParentOf|Shelly+Shelly|isParentOf|NorthParkHigh>Randy|isGrandparentOf|NorthParkHigh', 'chain', 'chain', 'Randy|isGrandparentOf|NorthParkHigh', 'Randy|isParentOf|Shelly', 'Shelly|isParentOf|NorthParkHigh') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('chain:Randy|isParentOf|Kyle+Kyle|isParentOf|NorthParkHigh>Randy|isGrandparentOf|NorthParkHigh', 'chain', 'chain', 'Randy|isGrandparentOf|NorthParkHigh', 'Randy|isParentOf|Kyle', 'Kyle|isParentOf|NorthParkHigh') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('chain:Randy|isParentOf|SouthParkElementary+SouthParkElementary|isParentOf|NorthParkHigh>Randy|isGrandparentOf|NorthParkHigh', 'chain', 'chain', 'Randy|isGrandparentOf|NorthParkHigh', 'Randy|isParentOf|SouthParkElementary', 'SouthParkElementary|isParentOf|NorthParkHigh') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('chain:Randy|isParentOf|NorthParkHigh+NorthParkHigh|isParentOf|Marvin>Randy|isGrandparentOf|Marvin', 'chain', 'chain', 'Randy|isGrandparentOf|Marvin', 'Randy|isParentOf|NorthParkHigh', 'NorthParkHigh|isParentOf|Marvin') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('chain:Randy|isParentOf|NorthParkHigh+NorthParkHigh|isParentOf|Sharon>Randy|isGrandparentOf|Sharon', 'chain', 'chain', 'Randy|isGrandparentOf|Sharon', 'Randy|isParentOf|NorthParkHigh', 'NorthParkHigh|isParentOf|Sharon') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('chain:Randy|isParentOf|NorthParkHigh+NorthParkHigh|isParentOf|Stan>Randy|isGrandparentOf|Stan', 'chain', 'chain', 'Randy|isGrandparentOf|Stan', 'Randy|isParentOf|NorthParkHigh', 'NorthParkHigh|isParentOf|Stan') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('chain:Randy|isParentOf|NorthParkHigh+NorthParkHigh|isParentOf|Shelly>Randy|isGrandparentOf|Shelly', 'chain', 'chain', 'Randy|isGrandparentOf|Shelly', 'Randy|isParentOf|NorthParkHigh', 'NorthParkHigh|isParentOf|Shelly') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('chain:Randy|isParentOf|NorthParkHigh+NorthParkHigh|isParentOf|Kyle>Randy|isGrandparentOf|Kyle', 'chain', 'chain', 'Randy|isGrandparentOf|Kyle', 'Randy|isParentOf|NorthParkHigh', 'NorthParkHigh|isParentOf|Kyle') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('chain:Randy|isParentOf|NorthParkHigh+NorthParkHigh|isParentOf|SouthParkElementary>Randy|isGrandparentOf|SouthParkElementary', 'chain', 'chain', 'Randy|isGrandparentOf|SouthParkElementary', 'Randy|isParentOf|NorthParkHigh', 'NorthParkHigh|isParentOf|SouthParkElementary') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('chain:Sharon|isParentOf|Marvin+Marvin|isParentOf|NorthParkHigh>Sharon|isGrandparentOf|NorthParkHigh', 'chain', 'chain', 'Sharon|isGrandparentOf|NorthParkHigh', 'Sharon|isParentOf|Marvin', 'Marvin|isParentOf|NorthParkHigh') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('chain:Sharon|isParentOf|Randy+Randy|isParentOf|NorthParkHigh>Sharon|isGrandparentOf|NorthParkHigh', 'chain', 'chain', 'Sharon|isGrandparentOf|NorthParkHigh', 'Sharon|isParentOf|Randy', 'Randy|isParentOf|NorthParkHigh') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('chain:Sharon|isParentOf|Stan+Stan|isParentOf|NorthParkHigh>Sharon|isGrandparentOf|NorthParkHigh', 'chain', 'chain', 'Sharon|isGrandparentOf|NorthParkHigh', 'Sharon|isParentOf|Stan', 'Stan|isParentOf|NorthParkHigh') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('chain:Sharon|isParentOf|Shelly+Shelly|isParentOf|NorthParkHigh>Sharon|isGrandparentOf|NorthParkHigh', 'chain', 'chain', 'Sharon|isGrandparentOf|NorthParkHigh', 'Sharon|isParentOf|Shelly', 'Shelly|isParentOf|NorthParkHigh') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('chain:Sharon|isParentOf|Kyle+Kyle|isParentOf|NorthParkHigh>Sharon|isGrandparentOf|NorthParkHigh', 'chain', 'chain', 'Sharon|isGrandparentOf|NorthParkHigh', 'Sharon|isParentOf|Kyle', 'Kyle|isParentOf|NorthParkHigh') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('chain:Sharon|isParentOf|SouthParkElementary+SouthParkElementary|isParentOf|NorthParkHigh>Sharon|isGrandparentOf|NorthParkHigh', 'chain', 'chain', 'Sharon|isGrandparentOf|NorthParkHigh', 'Sharon|isParentOf|SouthParkElementary', 'SouthParkElementary|isParentOf|NorthParkHigh') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('chain:Sharon|isParentOf|NorthParkHigh+NorthParkHigh|isParentOf|Marvin>Sharon|isGrandparentOf|Marvin', 'chain', 'chain', 'Sharon|isGrandparentOf|Marvin', 'Sharon|isParentOf|NorthParkHigh', 'NorthParkHigh|isParentOf|Marvin') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('chain:Sharon|isParentOf|NorthParkHigh+NorthParkHigh|isParentOf|Randy>Sharon|isGrandparentOf|Randy', 'chain', 'chain', 'Sharon|isGrandparentOf|Randy', 'Sharon|isParentOf|NorthParkHigh', 'NorthParkHigh|isParentOf|Randy') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('chain:Sharon|isParentOf|NorthParkHigh+NorthParkHigh|isParentOf|Stan>Sharon|isGrandparentOf|Stan', 'chain', 'chain', 'Sharon|isGrandparentOf|Stan', 'Sharon|isParentOf|NorthParkHigh', 'NorthParkHigh|isParentOf|Stan') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('chain:Sharon|isParentOf|NorthParkHigh+NorthParkHigh|isParentOf|Shelly>Sharon|isGrandparentOf|Shelly', 'chain', 'chain', 'Sharon|isGrandparentOf|Shelly', 'Sharon|isParentOf|NorthParkHigh', 'NorthParkHigh|isParentOf|Shelly') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('chain:Sharon|isParentOf|NorthParkHigh+NorthParkHigh|isParentOf|Kyle>Sharon|isGrandparentOf|Kyle', 'chain', 'chain', 'Sharon|isGrandparentOf|Kyle', 'Sharon|isParentOf|NorthParkHigh', 'NorthParkHigh|isParentOf|Kyle') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('chain:Sharon|isParentOf|NorthParkHigh+NorthParkHigh|isParentOf|SouthParkElementary>Sharon|isGrandparentOf|SouthParkElementary', 'chain', 'chain', 'Sharon|isGrandparentOf|SouthParkElementary', 'Sharon|isParentOf|NorthParkHigh', 'NorthParkHigh|isParentOf|SouthParkElementary') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('chain:Stan|isParentOf|Marvin+Marvin|isParentOf|NorthParkHigh>Stan|isGrandparentOf|NorthParkHigh', 'chain', 'chain', 'Stan|isGrandparentOf|NorthParkHigh', 'Stan|isParentOf|Marvin', 'Marvin|isParentOf|NorthParkHigh') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('chain:Stan|isParentOf|Randy+Randy|isParentOf|NorthParkHigh>Stan|isGrandparentOf|NorthParkHigh', 'chain', 'chain', 'Stan|isGrandparentOf|NorthParkHigh', 'Stan|isParentOf|Randy', 'Randy|isParentOf|NorthParkHigh') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('chain:Stan|isParentOf|Sharon+Sharon|isParentOf|NorthParkHigh>Stan|isGrandparentOf|NorthParkHigh', 'chain', 'chain', 'Stan|isGrandparentOf|NorthParkHigh', 'Stan|isParentOf|Sharon', 'Sharon|isParentOf|NorthParkHigh') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('chain:Stan|isParentOf|Shelly+Shelly|isParentOf|NorthParkHigh>Stan|isGrandparentOf|NorthParkHigh', 'chain', 'chain', 'Stan|isGrandparentOf|NorthParkHigh', 'Stan|isParentOf|Shelly', 'Shelly|isParentOf|NorthParkHigh') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('chain:Stan|isParentOf|Kyle+Kyle|isParentOf|NorthParkHigh>Stan|isGrandparentOf|NorthParkHigh', 'chain', 'chain', 'Stan|isGrandparentOf|NorthParkHigh', 'Stan|isParentOf|Kyle', 'Kyle|isParentOf|NorthParkHigh') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('chain:Stan|isParentOf|SouthParkElementary+SouthParkElementary|isParentOf|NorthParkHigh>Stan|isGrandparentOf|NorthParkHigh', 'chain', 'chain', 'Stan|isGrandparentOf|NorthParkHigh', 'Stan|isParentOf|SouthParkElementary', 'SouthParkElementary|isParentOf|NorthParkHigh') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('chain:Stan|isParentOf|NorthParkHigh+NorthParkHigh|isParentOf|Marvin>Stan|isGrandparentOf|Marvin', 'chain', 'chain', 'Stan|isGrandparentOf|Marvin', 'Stan|isParentOf|NorthParkHigh', 'NorthParkHigh|isParentOf|Marvin') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('chain:Stan|isParentOf|NorthParkHigh+NorthParkHigh|isParentOf|Randy>Stan|isGrandparentOf|Randy', 'chain', 'chain', 'Stan|isGrandparentOf|Randy', 'Stan|isParentOf|NorthParkHigh', 'NorthParkHigh|isParentOf|Randy') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('chain:Stan|isParentOf|NorthParkHigh+NorthParkHigh|isParentOf|Sharon>Stan|isGrandparentOf|Sharon', 'chain', 'chain', 'Stan|isGrandparentOf|Sharon', 'Stan|isParentOf|NorthParkHigh', 'NorthParkHigh|isParentOf|Sharon') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('chain:Stan|isParentOf|NorthParkHigh+NorthParkHigh|isParentOf|Shelly>Stan|isGrandparentOf|Shelly', 'chain', 'chain', 'Stan|isGrandparentOf|Shelly', 'Stan|isParentOf|NorthParkHigh', 'NorthParkHigh|isParentOf|Shelly') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('chain:Stan|isParentOf|NorthParkHigh+NorthParkHigh|isParentOf|Kyle>Stan|isGrandparentOf|Kyle', 'chain', 'chain', 'Stan|isGrandparentOf|Kyle', 'Stan|isParentOf|NorthParkHigh', 'NorthParkHigh|isParentOf|Kyle') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('chain:Stan|isParentOf|NorthParkHigh+NorthParkHigh|isParentOf|SouthParkElementary>Stan|isGrandparentOf|SouthParkElementary', 'chain', 'chain', 'Stan|isGrandparentOf|SouthParkElementary', 'Stan|isParentOf|NorthParkHigh', 'NorthParkHigh|isParentOf|SouthParkElementary') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('chain:Shelly|isParentOf|Marvin+Marvin|isParentOf|NorthParkHigh>Shelly|isGrandparentOf|NorthParkHigh', 'chain', 'chain', 'Shelly|isGrandparentOf|NorthParkHigh', 'Shelly|isParentOf|Marvin', 'Marvin|isParentOf|NorthParkHigh') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('chain:Shelly|isParentOf|Randy+Randy|isParentOf|NorthParkHigh>Shelly|isGrandparentOf|NorthParkHigh', 'chain', 'chain', 'Shelly|isGrandparentOf|NorthParkHigh', 'Shelly|isParentOf|Randy', 'Randy|isParentOf|NorthParkHigh') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('chain:Shelly|isParentOf|Sharon+Sharon|isParentOf|NorthParkHigh>Shelly|isGrandparentOf|NorthParkHigh', 'chain', 'chain', 'Shelly|isGrandparentOf|NorthParkHigh', 'Shelly|isParentOf|Sharon', 'Sharon|isParentOf|NorthParkHigh') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('chain:Shelly|isParentOf|Stan+Stan|isParentOf|NorthParkHigh>Shelly|isGrandparentOf|NorthParkHigh', 'chain', 'chain', 'Shelly|isGrandparentOf|NorthParkHigh', 'Shelly|isParentOf|Stan', 'Stan|isParentOf|NorthParkHigh') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('chain:Shelly|isParentOf|Kyle+Kyle|isParentOf|NorthParkHigh>Shelly|isGrandparentOf|NorthParkHigh', 'chain', 'chain', 'Shelly|isGrandparentOf|NorthParkHigh', 'Shelly|isParentOf|Kyle', 'Kyle|isParentOf|NorthParkHigh') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('chain:Shelly|isParentOf|SouthParkElementary+SouthParkElementary|isParentOf|NorthParkHigh>Shelly|isGrandparentOf|NorthParkHigh', 'chain', 'chain', 'Shelly|isGrandparentOf|NorthParkHigh', 'Shelly|isParentOf|SouthParkElementary', 'SouthParkElementary|isParentOf|NorthParkHigh') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('chain:Shelly|isParentOf|NorthParkHigh+NorthParkHigh|isParentOf|Marvin>Shelly|isGrandparentOf|Marvin', 'chain', 'chain', 'Shelly|isGrandparentOf|Marvin', 'Shelly|isParentOf|NorthParkHigh', 'NorthParkHigh|isParentOf|Marvin') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('chain:Shelly|isParentOf|NorthParkHigh+NorthParkHigh|isParentOf|Randy>Shelly|isGrandparentOf|Randy', 'chain', 'chain', 'Shelly|isGrandparentOf|Randy', 'Shelly|isParentOf|NorthParkHigh', 'NorthParkHigh|isParentOf|Randy') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('chain:Shelly|isParentOf|NorthParkHigh+NorthParkHigh|isParentOf|Sharon>Shelly|isGrandparentOf|Sharon', 'chain', 'chain', 'Shelly|isGrandparentOf|Sharon', 'Shelly|isParentOf|NorthParkHigh', 'NorthParkHigh|isParentOf|Sharon') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('chain:Shelly|isParentOf|NorthParkHigh+NorthParkHigh|isParentOf|Stan>Shelly|isGrandparentOf|Stan', 'chain', 'chain', 'Shelly|isGrandparentOf|Stan', 'Shelly|isParentOf|NorthParkHigh', 'NorthParkHigh|isParentOf|Stan') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('chain:Shelly|isParentOf|NorthParkHigh+NorthParkHigh|isParentOf|Kyle>Shelly|isGrandparentOf|Kyle', 'chain', 'chain', 'Shelly|isGrandparentOf|Kyle', 'Shelly|isParentOf|NorthParkHigh', 'NorthParkHigh|isParentOf|Kyle') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('chain:Shelly|isParentOf|NorthParkHigh+NorthParkHigh|isParentOf|SouthParkElementary>Shelly|isGrandparentOf|SouthParkElementary', 'chain', 'chain', 'Shelly|isGrandparentOf|SouthParkElementary', 'Shelly|isParentOf|NorthParkHigh', 'NorthParkHigh|isParentOf|SouthParkElementary') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('chain:Kyle|isParentOf|Marvin+Marvin|isParentOf|NorthParkHigh>Kyle|isGrandparentOf|NorthParkHigh', 'chain', 'chain', 'Kyle|isGrandparentOf|NorthParkHigh', 'Kyle|isParentOf|Marvin', 'Marvin|isParentOf|NorthParkHigh') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('chain:Kyle|isParentOf|Randy+Randy|isParentOf|NorthParkHigh>Kyle|isGrandparentOf|NorthParkHigh', 'chain', 'chain', 'Kyle|isGrandparentOf|NorthParkHigh', 'Kyle|isParentOf|Randy', 'Randy|isParentOf|NorthParkHigh') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('chain:Kyle|isParentOf|Sharon+Sharon|isParentOf|NorthParkHigh>Kyle|isGrandparentOf|NorthParkHigh', 'chain', 'chain', 'Kyle|isGrandparentOf|NorthParkHigh', 'Kyle|isParentOf|Sharon', 'Sharon|isParentOf|NorthParkHigh') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('chain:Kyle|isParentOf|Stan+Stan|isParentOf|NorthParkHigh>Kyle|isGrandparentOf|NorthParkHigh', 'chain', 'chain', 'Kyle|isGrandparentOf|NorthParkHigh', 'Kyle|isParentOf|Stan', 'Stan|isParentOf|NorthParkHigh') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('chain:Kyle|isParentOf|Shelly+Shelly|isParentOf|NorthParkHigh>Kyle|isGrandparentOf|NorthParkHigh', 'chain', 'chain', 'Kyle|isGrandparentOf|NorthParkHigh', 'Kyle|isParentOf|Shelly', 'Shelly|isParentOf|NorthParkHigh') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('chain:Kyle|isParentOf|SouthParkElementary+SouthParkElementary|isParentOf|NorthParkHigh>Kyle|isGrandparentOf|NorthParkHigh', 'chain', 'chain', 'Kyle|isGrandparentOf|NorthParkHigh', 'Kyle|isParentOf|SouthParkElementary', 'SouthParkElementary|isParentOf|NorthParkHigh') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('chain:Kyle|isParentOf|NorthParkHigh+NorthParkHigh|isParentOf|Marvin>Kyle|isGrandparentOf|Marvin', 'chain', 'chain', 'Kyle|isGrandparentOf|Marvin', 'Kyle|isParentOf|NorthParkHigh', 'NorthParkHigh|isParentOf|Marvin') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('chain:Kyle|isParentOf|NorthParkHigh+NorthParkHigh|isParentOf|Randy>Kyle|isGrandparentOf|Randy', 'chain', 'chain', 'Kyle|isGrandparentOf|Randy', 'Kyle|isParentOf|NorthParkHigh', 'NorthParkHigh|isParentOf|Randy') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('chain:Kyle|isParentOf|NorthParkHigh+NorthParkHigh|isParentOf|Sharon>Kyle|isGrandparentOf|Sharon', 'chain', 'chain', 'Kyle|isGrandparentOf|Sharon', 'Kyle|isParentOf|NorthParkHigh', 'NorthParkHigh|isParentOf|Sharon') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('chain:Kyle|isParentOf|NorthParkHigh+NorthParkHigh|isParentOf|Stan>Kyle|isGrandparentOf|Stan', 'chain', 'chain', 'Kyle|isGrandparentOf|Stan', 'Kyle|isParentOf|NorthParkHigh', 'NorthParkHigh|isParentOf|Stan') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('chain:Kyle|isParentOf|NorthParkHigh+NorthParkHigh|isParentOf|Shelly>Kyle|isGrandparentOf|Shelly', 'chain', 'chain', 'Kyle|isGrandparentOf|Shelly', 'Kyle|isParentOf|NorthParkHigh', 'NorthParkHigh|isParentOf|Shelly') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('chain:Kyle|isParentOf|NorthParkHigh+NorthParkHigh|isParentOf|SouthParkElementary>Kyle|isGrandparentOf|SouthParkElementary', 'chain', 'chain', 'Kyle|isGrandparentOf|SouthParkElementary', 'Kyle|isParentOf|NorthParkHigh', 'NorthParkHigh|isParentOf|SouthParkElementary') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('chain:SouthParkElementary|isParentOf|Marvin+Marvin|isParentOf|NorthParkHigh>SouthParkElementary|isGrandparentOf|NorthParkHigh', 'chain', 'chain', 'SouthParkElementary|isGrandparentOf|NorthParkHigh', 'SouthParkElementary|isParentOf|Marvin', 'Marvin|isParentOf|NorthParkHigh') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('chain:SouthParkElementary|isParentOf|Randy+Randy|isParentOf|NorthParkHigh>SouthParkElementary|isGrandparentOf|NorthParkHigh', 'chain', 'chain', 'SouthParkElementary|isGrandparentOf|NorthParkHigh', 'SouthParkElementary|isParentOf|Randy', 'Randy|isParentOf|NorthParkHigh') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('chain:SouthParkElementary|isParentOf|Sharon+Sharon|isParentOf|NorthParkHigh>SouthParkElementary|isGrandparentOf|NorthParkHigh', 'chain', 'chain', 'SouthParkElementary|isGrandparentOf|NorthParkHigh', 'SouthParkElementary|isParentOf|Sharon', 'Sharon|isParentOf|NorthParkHigh') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('chain:SouthParkElementary|isParentOf|Stan+Stan|isParentOf|NorthParkHigh>SouthParkElementary|isGrandparentOf|NorthParkHigh', 'chain', 'chain', 'SouthParkElementary|isGrandparentOf|NorthParkHigh', 'SouthParkElementary|isParentOf|Stan', 'Stan|isParentOf|NorthParkHigh') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('chain:SouthParkElementary|isParentOf|Shelly+Shelly|isParentOf|NorthParkHigh>SouthParkElementary|isGrandparentOf|NorthParkHigh', 'chain', 'chain', 'SouthParkElementary|isGrandparentOf|NorthParkHigh', 'SouthParkElementary|isParentOf|Shelly', 'Shelly|isParentOf|NorthParkHigh') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('chain:SouthParkElementary|isParentOf|Kyle+Kyle|isParentOf|NorthParkHigh>SouthParkElementary|isGrandparentOf|NorthParkHigh', 'chain', 'chain', 'SouthParkElementary|isGrandparentOf|NorthParkHigh', 'SouthParkElementary|isParentOf|Kyle', 'Kyle|isParentOf|NorthParkHigh') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('chain:SouthParkElementary|isParentOf|NorthParkHigh+NorthParkHigh|isParentOf|Marvin>SouthParkElementary|isGrandparentOf|Marvin', 'chain', 'chain', 'SouthParkElementary|isGrandparentOf|Marvin', 'SouthParkElementary|isParentOf|NorthParkHigh', 'NorthParkHigh|isParentOf|Marvin') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('chain:SouthParkElementary|isParentOf|NorthParkHigh+NorthParkHigh|isParentOf|Randy>SouthParkElementary|isGrandparentOf|Randy', 'chain', 'chain', 'SouthParkElementary|isGrandparentOf|Randy', 'SouthParkElementary|isParentOf|NorthParkHigh', 'NorthParkHigh|isParentOf|Randy') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('chain:SouthParkElementary|isParentOf|NorthParkHigh+NorthParkHigh|isParentOf|Sharon>SouthParkElementary|isGrandparentOf|Sharon', 'chain', 'chain', 'SouthParkElementary|isGrandparentOf|Sharon', 'SouthParkElementary|isParentOf|NorthParkHigh', 'NorthParkHigh|isParentOf|Sharon') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('chain:SouthParkElementary|isParentOf|NorthParkHigh+NorthParkHigh|isParentOf|Stan>SouthParkElementary|isGrandparentOf|Stan', 'chain', 'chain', 'SouthParkElementary|isGrandparentOf|Stan', 'SouthParkElementary|isParentOf|NorthParkHigh', 'NorthParkHigh|isParentOf|Stan') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('chain:SouthParkElementary|isParentOf|NorthParkHigh+NorthParkHigh|isParentOf|Shelly>SouthParkElementary|isGrandparentOf|Shelly', 'chain', 'chain', 'SouthParkElementary|isGrandparentOf|Shelly', 'SouthParkElementary|isParentOf|NorthParkHigh', 'NorthParkHigh|isParentOf|Shelly') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('chain:SouthParkElementary|isParentOf|NorthParkHigh+NorthParkHigh|isParentOf|Kyle>SouthParkElementary|isGrandparentOf|Kyle', 'chain', 'chain', 'SouthParkElementary|isGrandparentOf|Kyle', 'SouthParkElementary|isParentOf|NorthParkHigh', 'NorthParkHigh|isParentOf|Kyle') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('chain:NorthParkHigh|isParentOf|Marvin+Marvin|isParentOf|Randy>NorthParkHigh|isGrandparentOf|Randy', 'chain', 'chain', 'NorthParkHigh|isGrandparentOf|Randy', 'NorthParkHigh|isParentOf|Marvin', 'Marvin|isParentOf|Randy') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('chain:NorthParkHigh|isParentOf|Marvin+Marvin|isParentOf|Sharon>NorthParkHigh|isGrandparentOf|Sharon', 'chain', 'chain', 'NorthParkHigh|isGrandparentOf|Sharon', 'NorthParkHigh|isParentOf|Marvin', 'Marvin|isParentOf|Sharon') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('chain:NorthParkHigh|isParentOf|Marvin+Marvin|isParentOf|Stan>NorthParkHigh|isGrandparentOf|Stan', 'chain', 'chain', 'NorthParkHigh|isGrandparentOf|Stan', 'NorthParkHigh|isParentOf|Marvin', 'Marvin|isParentOf|Stan') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('chain:NorthParkHigh|isParentOf|Marvin+Marvin|isParentOf|Shelly>NorthParkHigh|isGrandparentOf|Shelly', 'chain', 'chain', 'NorthParkHigh|isGrandparentOf|Shelly', 'NorthParkHigh|isParentOf|Marvin', 'Marvin|isParentOf|Shelly') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('chain:NorthParkHigh|isParentOf|Marvin+Marvin|isParentOf|Kyle>NorthParkHigh|isGrandparentOf|Kyle', 'chain', 'chain', 'NorthParkHigh|isGrandparentOf|Kyle', 'NorthParkHigh|isParentOf|Marvin', 'Marvin|isParentOf|Kyle') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('chain:NorthParkHigh|isParentOf|Marvin+Marvin|isParentOf|SouthParkElementary>NorthParkHigh|isGrandparentOf|SouthParkElementary', 'chain', 'chain', 'NorthParkHigh|isGrandparentOf|SouthParkElementary', 'NorthParkHigh|isParentOf|Marvin', 'Marvin|isParentOf|SouthParkElementary') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('chain:NorthParkHigh|isParentOf|Randy+Randy|isParentOf|Marvin>NorthParkHigh|isGrandparentOf|Marvin', 'chain', 'chain', 'NorthParkHigh|isGrandparentOf|Marvin', 'NorthParkHigh|isParentOf|Randy', 'Randy|isParentOf|Marvin') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('chain:NorthParkHigh|isParentOf|Randy+Randy|isParentOf|Sharon>NorthParkHigh|isGrandparentOf|Sharon', 'chain', 'chain', 'NorthParkHigh|isGrandparentOf|Sharon', 'NorthParkHigh|isParentOf|Randy', 'Randy|isParentOf|Sharon') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('chain:NorthParkHigh|isParentOf|Randy+Randy|isParentOf|Stan>NorthParkHigh|isGrandparentOf|Stan', 'chain', 'chain', 'NorthParkHigh|isGrandparentOf|Stan', 'NorthParkHigh|isParentOf|Randy', 'Randy|isParentOf|Stan') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('chain:NorthParkHigh|isParentOf|Randy+Randy|isParentOf|Shelly>NorthParkHigh|isGrandparentOf|Shelly', 'chain', 'chain', 'NorthParkHigh|isGrandparentOf|Shelly', 'NorthParkHigh|isParentOf|Randy', 'Randy|isParentOf|Shelly') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('chain:NorthParkHigh|isParentOf|Randy+Randy|isParentOf|Kyle>NorthParkHigh|isGrandparentOf|Kyle', 'chain', 'chain', 'NorthParkHigh|isGrandparentOf|Kyle', 'NorthParkHigh|isParentOf|Randy', 'Randy|isParentOf|Kyle') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('chain:NorthParkHigh|isParentOf|Randy+Randy|isParentOf|SouthParkElementary>NorthParkHigh|isGrandparentOf|SouthParkElementary', 'chain', 'chain', 'NorthParkHigh|isGrandparentOf|SouthParkElementary', 'NorthParkHigh|isParentOf|Randy', 'Randy|isParentOf|SouthParkElementary') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('chain:NorthParkHigh|isParentOf|Sharon+Sharon|isParentOf|Marvin>NorthParkHigh|isGrandparentOf|Marvin', 'chain', 'chain', 'NorthParkHigh|isGrandparentOf|Marvin', 'NorthParkHigh|isParentOf|Sharon', 'Sharon|isParentOf|Marvin') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('chain:NorthParkHigh|isParentOf|Sharon+Sharon|isParentOf|Randy>NorthParkHigh|isGrandparentOf|Randy', 'chain', 'chain', 'NorthParkHigh|isGrandparentOf|Randy', 'NorthParkHigh|isParentOf|Sharon', 'Sharon|isParentOf|Randy') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('chain:NorthParkHigh|isParentOf|Sharon+Sharon|isParentOf|Stan>NorthParkHigh|isGrandparentOf|Stan', 'chain', 'chain', 'NorthParkHigh|isGrandparentOf|Stan', 'NorthParkHigh|isParentOf|Sharon', 'Sharon|isParentOf|Stan') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('chain:NorthParkHigh|isParentOf|Sharon+Sharon|isParentOf|Shelly>NorthParkHigh|isGrandparentOf|Shelly', 'chain', 'chain', 'NorthParkHigh|isGrandparentOf|Shelly', 'NorthParkHigh|isParentOf|Sharon', 'Sharon|isParentOf|Shelly') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('chain:NorthParkHigh|isParentOf|Sharon+Sharon|isParentOf|Kyle>NorthParkHigh|isGrandparentOf|Kyle', 'chain', 'chain', 'NorthParkHigh|isGrandparentOf|Kyle', 'NorthParkHigh|isParentOf|Sharon', 'Sharon|isParentOf|Kyle') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('chain:NorthParkHigh|isParentOf|Sharon+Sharon|isParentOf|SouthParkElementary>NorthParkHigh|isGrandparentOf|SouthParkElementary', 'chain', 'chain', 'NorthParkHigh|isGrandparentOf|SouthParkElementary', 'NorthParkHigh|isParentOf|Sharon', 'Sharon|isParentOf|SouthParkElementary') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('chain:NorthParkHigh|isParentOf|Stan+Stan|isParentOf|Marvin>NorthParkHigh|isGrandparentOf|Marvin', 'chain', 'chain', 'NorthParkHigh|isGrandparentOf|Marvin', 'NorthParkHigh|isParentOf|Stan', 'Stan|isParentOf|Marvin') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('chain:NorthParkHigh|isParentOf|Stan+Stan|isParentOf|Randy>NorthParkHigh|isGrandparentOf|Randy', 'chain', 'chain', 'NorthParkHigh|isGrandparentOf|Randy', 'NorthParkHigh|isParentOf|Stan', 'Stan|isParentOf|Randy') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('chain:NorthParkHigh|isParentOf|Stan+Stan|isParentOf|Sharon>NorthParkHigh|isGrandparentOf|Sharon', 'chain', 'chain', 'NorthParkHigh|isGrandparentOf|Sharon', 'NorthParkHigh|isParentOf|Stan', 'Stan|isParentOf|Sharon') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('chain:NorthParkHigh|isParentOf|Stan+Stan|isParentOf|Shelly>NorthParkHigh|isGrandparentOf|Shelly', 'chain', 'chain', 'NorthParkHigh|isGrandparentOf|Shelly', 'NorthParkHigh|isParentOf|Stan', 'Stan|isParentOf|Shelly') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('chain:NorthParkHigh|isParentOf|Stan+Stan|isParentOf|Kyle>NorthParkHigh|isGrandparentOf|Kyle', 'chain', 'chain', 'NorthParkHigh|isGrandparentOf|Kyle', 'NorthParkHigh|isParentOf|Stan', 'Stan|isParentOf|Kyle') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('chain:NorthParkHigh|isParentOf|Stan+Stan|isParentOf|SouthParkElementary>NorthParkHigh|isGrandparentOf|SouthParkElementary', 'chain', 'chain', 'NorthParkHigh|isGrandparentOf|SouthParkElementary', 'NorthParkHigh|isParentOf|Stan', 'Stan|isParentOf|SouthParkElementary') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('chain:NorthParkHigh|isParentOf|Shelly+Shelly|isParentOf|Marvin>NorthParkHigh|isGrandparentOf|Marvin', 'chain', 'chain', 'NorthParkHigh|isGrandparentOf|Marvin', 'NorthParkHigh|isParentOf|Shelly', 'Shelly|isParentOf|Marvin') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('chain:NorthParkHigh|isParentOf|Shelly+Shelly|isParentOf|Randy>NorthParkHigh|isGrandparentOf|Randy', 'chain', 'chain', 'NorthParkHigh|isGrandparentOf|Randy', 'NorthParkHigh|isParentOf|Shelly', 'Shelly|isParentOf|Randy') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('chain:NorthParkHigh|isParentOf|Shelly+Shelly|isParentOf|Sharon>NorthParkHigh|isGrandparentOf|Sharon', 'chain', 'chain', 'NorthParkHigh|isGrandparentOf|Sharon', 'NorthParkHigh|isParentOf|Shelly', 'Shelly|isParentOf|Sharon') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('chain:NorthParkHigh|isParentOf|Shelly+Shelly|isParentOf|Stan>NorthParkHigh|isGrandparentOf|Stan', 'chain', 'chain', 'NorthParkHigh|isGrandparentOf|Stan', 'NorthParkHigh|isParentOf|Shelly', 'Shelly|isParentOf|Stan') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('chain:NorthParkHigh|isParentOf|Shelly+Shelly|isParentOf|Kyle>NorthParkHigh|isGrandparentOf|Kyle', 'chain', 'chain', 'NorthParkHigh|isGrandparentOf|Kyle', 'NorthParkHigh|isParentOf|Shelly', 'Shelly|isParentOf|Kyle') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('chain:NorthParkHigh|isParentOf|Shelly+Shelly|isParentOf|SouthParkElementary>NorthParkHigh|isGrandparentOf|SouthParkElementary', 'chain', 'chain', 'NorthParkHigh|isGrandparentOf|SouthParkElementary', 'NorthParkHigh|isParentOf|Shelly', 'Shelly|isParentOf|SouthParkElementary') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('chain:NorthParkHigh|isParentOf|Kyle+Kyle|isParentOf|Marvin>NorthParkHigh|isGrandparentOf|Marvin', 'chain', 'chain', 'NorthParkHigh|isGrandparentOf|Marvin', 'NorthParkHigh|isParentOf|Kyle', 'Kyle|isParentOf|Marvin') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('chain:NorthParkHigh|isParentOf|Kyle+Kyle|isParentOf|Randy>NorthParkHigh|isGrandparentOf|Randy', 'chain', 'chain', 'NorthParkHigh|isGrandparentOf|Randy', 'NorthParkHigh|isParentOf|Kyle', 'Kyle|isParentOf|Randy') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('chain:NorthParkHigh|isParentOf|Kyle+Kyle|isParentOf|Sharon>NorthParkHigh|isGrandparentOf|Sharon', 'chain', 'chain', 'NorthParkHigh|isGrandparentOf|Sharon', 'NorthParkHigh|isParentOf|Kyle', 'Kyle|isParentOf|Sharon') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('chain:NorthParkHigh|isParentOf|Kyle+Kyle|isParentOf|Stan>NorthParkHigh|isGrandparentOf|Stan', 'chain', 'chain', 'NorthParkHigh|isGrandparentOf|Stan', 'NorthParkHigh|isParentOf|Kyle', 'Kyle|isParentOf|Stan') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('chain:NorthParkHigh|isParentOf|Kyle+Kyle|isParentOf|Shelly>NorthParkHigh|isGrandparentOf|Shelly', 'chain', 'chain', 'NorthParkHigh|isGrandparentOf|Shelly', 'NorthParkHigh|isParentOf|Kyle', 'Kyle|isParentOf|Shelly') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('chain:NorthParkHigh|isParentOf|Kyle+Kyle|isParentOf|SouthParkElementary>NorthParkHigh|isGrandparentOf|SouthParkElementary', 'chain', 'chain', 'NorthParkHigh|isGrandparentOf|SouthParkElementary', 'NorthParkHigh|isParentOf|Kyle', 'Kyle|isParentOf|SouthParkElementary') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('chain:NorthParkHigh|isParentOf|SouthParkElementary+SouthParkElementary|isParentOf|Marvin>NorthParkHigh|isGrandparentOf|Marvin', 'chain', 'chain', 'NorthParkHigh|isGrandparentOf|Marvin', 'NorthParkHigh|isParentOf|SouthParkElementary', 'SouthParkElementary|isParentOf|Marvin') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('chain:NorthParkHigh|isParentOf|SouthParkElementary+SouthParkElementary|isParentOf|Randy>NorthParkHigh|isGrandparentOf|Randy', 'chain', 'chain', 'NorthParkHigh|isGrandparentOf|Randy', 'NorthParkHigh|isParentOf|SouthParkElementary', 'SouthParkElementary|isParentOf|Randy') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('chain:NorthParkHigh|isParentOf|SouthParkElementary+SouthParkElementary|isParentOf|Sharon>NorthParkHigh|isGrandparentOf|Sharon', 'chain', 'chain', 'NorthParkHigh|isGrandparentOf|Sharon', 'NorthParkHigh|isParentOf|SouthParkElementary', 'SouthParkElementary|isParentOf|Sharon') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('chain:NorthParkHigh|isParentOf|SouthParkElementary+SouthParkElementary|isParentOf|Stan>NorthParkHigh|isGrandparentOf|Stan', 'chain', 'chain', 'NorthParkHigh|isGrandparentOf|Stan', 'NorthParkHigh|isParentOf|SouthParkElementary', 'SouthParkElementary|isParentOf|Stan') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('chain:NorthParkHigh|isParentOf|SouthParkElementary+SouthParkElementary|isParentOf|Shelly>NorthParkHigh|isGrandparentOf|Shelly', 'chain', 'chain', 'NorthParkHigh|isGrandparentOf|Shelly', 'NorthParkHigh|isParentOf|SouthParkElementary', 'SouthParkElementary|isParentOf|Shelly') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('chain:NorthParkHigh|isParentOf|SouthParkElementary+SouthParkElementary|isParentOf|Kyle>NorthParkHigh|isGrandparentOf|Kyle', 'chain', 'chain', 'NorthParkHigh|isGrandparentOf|Kyle', 'NorthParkHigh|isParentOf|SouthParkElementary', 'SouthParkElementary|isParentOf|Kyle') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:Marvin|isAncestorOf|Randy+Randy|isAncestorOf|NorthParkHigh>Marvin|isAncestorOf|NorthParkHigh', 'transitive', 'transitive', 'Marvin|isAncestorOf|NorthParkHigh', 'Marvin|isAncestorOf|Randy', 'Randy|isAncestorOf|NorthParkHigh') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:Marvin|isAncestorOf|Sharon+Sharon|isAncestorOf|NorthParkHigh>Marvin|isAncestorOf|NorthParkHigh', 'transitive', 'transitive', 'Marvin|isAncestorOf|NorthParkHigh', 'Marvin|isAncestorOf|Sharon', 'Sharon|isAncestorOf|NorthParkHigh') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:Marvin|isAncestorOf|Stan+Stan|isAncestorOf|NorthParkHigh>Marvin|isAncestorOf|NorthParkHigh', 'transitive', 'transitive', 'Marvin|isAncestorOf|NorthParkHigh', 'Marvin|isAncestorOf|Stan', 'Stan|isAncestorOf|NorthParkHigh') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:Marvin|isAncestorOf|Shelly+Shelly|isAncestorOf|NorthParkHigh>Marvin|isAncestorOf|NorthParkHigh', 'transitive', 'transitive', 'Marvin|isAncestorOf|NorthParkHigh', 'Marvin|isAncestorOf|Shelly', 'Shelly|isAncestorOf|NorthParkHigh') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:Marvin|isAncestorOf|Kyle+Kyle|isAncestorOf|NorthParkHigh>Marvin|isAncestorOf|NorthParkHigh', 'transitive', 'transitive', 'Marvin|isAncestorOf|NorthParkHigh', 'Marvin|isAncestorOf|Kyle', 'Kyle|isAncestorOf|NorthParkHigh') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:Marvin|isAncestorOf|SouthParkElementary+SouthParkElementary|isAncestorOf|NorthParkHigh>Marvin|isAncestorOf|NorthParkHigh', 'transitive', 'transitive', 'Marvin|isAncestorOf|NorthParkHigh', 'Marvin|isAncestorOf|SouthParkElementary', 'SouthParkElementary|isAncestorOf|NorthParkHigh') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:Marvin|isAncestorOf|NorthParkHigh+NorthParkHigh|isAncestorOf|Randy>Marvin|isAncestorOf|Randy', 'transitive', 'transitive', 'Marvin|isAncestorOf|Randy', 'Marvin|isAncestorOf|NorthParkHigh', 'NorthParkHigh|isAncestorOf|Randy') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:Marvin|isAncestorOf|NorthParkHigh+NorthParkHigh|isAncestorOf|Sharon>Marvin|isAncestorOf|Sharon', 'transitive', 'transitive', 'Marvin|isAncestorOf|Sharon', 'Marvin|isAncestorOf|NorthParkHigh', 'NorthParkHigh|isAncestorOf|Sharon') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:Marvin|isAncestorOf|NorthParkHigh+NorthParkHigh|isAncestorOf|Stan>Marvin|isAncestorOf|Stan', 'transitive', 'transitive', 'Marvin|isAncestorOf|Stan', 'Marvin|isAncestorOf|NorthParkHigh', 'NorthParkHigh|isAncestorOf|Stan') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:Marvin|isAncestorOf|NorthParkHigh+NorthParkHigh|isAncestorOf|Shelly>Marvin|isAncestorOf|Shelly', 'transitive', 'transitive', 'Marvin|isAncestorOf|Shelly', 'Marvin|isAncestorOf|NorthParkHigh', 'NorthParkHigh|isAncestorOf|Shelly') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:Marvin|isAncestorOf|NorthParkHigh+NorthParkHigh|isAncestorOf|Kyle>Marvin|isAncestorOf|Kyle', 'transitive', 'transitive', 'Marvin|isAncestorOf|Kyle', 'Marvin|isAncestorOf|NorthParkHigh', 'NorthParkHigh|isAncestorOf|Kyle') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:Marvin|isAncestorOf|NorthParkHigh+NorthParkHigh|isAncestorOf|SouthParkElementary>Marvin|isAncestorOf|SouthParkElementary', 'transitive', 'transitive', 'Marvin|isAncestorOf|SouthParkElementary', 'Marvin|isAncestorOf|NorthParkHigh', 'NorthParkHigh|isAncestorOf|SouthParkElementary') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:Randy|isAncestorOf|Marvin+Marvin|isAncestorOf|NorthParkHigh>Randy|isAncestorOf|NorthParkHigh', 'transitive', 'transitive', 'Randy|isAncestorOf|NorthParkHigh', 'Randy|isAncestorOf|Marvin', 'Marvin|isAncestorOf|NorthParkHigh') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:Randy|isAncestorOf|Sharon+Sharon|isAncestorOf|NorthParkHigh>Randy|isAncestorOf|NorthParkHigh', 'transitive', 'transitive', 'Randy|isAncestorOf|NorthParkHigh', 'Randy|isAncestorOf|Sharon', 'Sharon|isAncestorOf|NorthParkHigh') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:Randy|isAncestorOf|Stan+Stan|isAncestorOf|NorthParkHigh>Randy|isAncestorOf|NorthParkHigh', 'transitive', 'transitive', 'Randy|isAncestorOf|NorthParkHigh', 'Randy|isAncestorOf|Stan', 'Stan|isAncestorOf|NorthParkHigh') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:Randy|isAncestorOf|Shelly+Shelly|isAncestorOf|NorthParkHigh>Randy|isAncestorOf|NorthParkHigh', 'transitive', 'transitive', 'Randy|isAncestorOf|NorthParkHigh', 'Randy|isAncestorOf|Shelly', 'Shelly|isAncestorOf|NorthParkHigh') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:Randy|isAncestorOf|Kyle+Kyle|isAncestorOf|NorthParkHigh>Randy|isAncestorOf|NorthParkHigh', 'transitive', 'transitive', 'Randy|isAncestorOf|NorthParkHigh', 'Randy|isAncestorOf|Kyle', 'Kyle|isAncestorOf|NorthParkHigh') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:Randy|isAncestorOf|SouthParkElementary+SouthParkElementary|isAncestorOf|NorthParkHigh>Randy|isAncestorOf|NorthParkHigh', 'transitive', 'transitive', 'Randy|isAncestorOf|NorthParkHigh', 'Randy|isAncestorOf|SouthParkElementary', 'SouthParkElementary|isAncestorOf|NorthParkHigh') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:Randy|isAncestorOf|NorthParkHigh+NorthParkHigh|isAncestorOf|Marvin>Randy|isAncestorOf|Marvin', 'transitive', 'transitive', 'Randy|isAncestorOf|Marvin', 'Randy|isAncestorOf|NorthParkHigh', 'NorthParkHigh|isAncestorOf|Marvin') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:Randy|isAncestorOf|NorthParkHigh+NorthParkHigh|isAncestorOf|Sharon>Randy|isAncestorOf|Sharon', 'transitive', 'transitive', 'Randy|isAncestorOf|Sharon', 'Randy|isAncestorOf|NorthParkHigh', 'NorthParkHigh|isAncestorOf|Sharon') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:Randy|isAncestorOf|NorthParkHigh+NorthParkHigh|isAncestorOf|Stan>Randy|isAncestorOf|Stan', 'transitive', 'transitive', 'Randy|isAncestorOf|Stan', 'Randy|isAncestorOf|NorthParkHigh', 'NorthParkHigh|isAncestorOf|Stan') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:Randy|isAncestorOf|NorthParkHigh+NorthParkHigh|isAncestorOf|Shelly>Randy|isAncestorOf|Shelly', 'transitive', 'transitive', 'Randy|isAncestorOf|Shelly', 'Randy|isAncestorOf|NorthParkHigh', 'NorthParkHigh|isAncestorOf|Shelly') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:Randy|isAncestorOf|NorthParkHigh+NorthParkHigh|isAncestorOf|Kyle>Randy|isAncestorOf|Kyle', 'transitive', 'transitive', 'Randy|isAncestorOf|Kyle', 'Randy|isAncestorOf|NorthParkHigh', 'NorthParkHigh|isAncestorOf|Kyle') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:Randy|isAncestorOf|NorthParkHigh+NorthParkHigh|isAncestorOf|SouthParkElementary>Randy|isAncestorOf|SouthParkElementary', 'transitive', 'transitive', 'Randy|isAncestorOf|SouthParkElementary', 'Randy|isAncestorOf|NorthParkHigh', 'NorthParkHigh|isAncestorOf|SouthParkElementary') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:Sharon|isAncestorOf|Marvin+Marvin|isAncestorOf|NorthParkHigh>Sharon|isAncestorOf|NorthParkHigh', 'transitive', 'transitive', 'Sharon|isAncestorOf|NorthParkHigh', 'Sharon|isAncestorOf|Marvin', 'Marvin|isAncestorOf|NorthParkHigh') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:Sharon|isAncestorOf|Randy+Randy|isAncestorOf|NorthParkHigh>Sharon|isAncestorOf|NorthParkHigh', 'transitive', 'transitive', 'Sharon|isAncestorOf|NorthParkHigh', 'Sharon|isAncestorOf|Randy', 'Randy|isAncestorOf|NorthParkHigh') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:Sharon|isAncestorOf|Stan+Stan|isAncestorOf|NorthParkHigh>Sharon|isAncestorOf|NorthParkHigh', 'transitive', 'transitive', 'Sharon|isAncestorOf|NorthParkHigh', 'Sharon|isAncestorOf|Stan', 'Stan|isAncestorOf|NorthParkHigh') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:Sharon|isAncestorOf|Shelly+Shelly|isAncestorOf|NorthParkHigh>Sharon|isAncestorOf|NorthParkHigh', 'transitive', 'transitive', 'Sharon|isAncestorOf|NorthParkHigh', 'Sharon|isAncestorOf|Shelly', 'Shelly|isAncestorOf|NorthParkHigh') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:Sharon|isAncestorOf|Kyle+Kyle|isAncestorOf|NorthParkHigh>Sharon|isAncestorOf|NorthParkHigh', 'transitive', 'transitive', 'Sharon|isAncestorOf|NorthParkHigh', 'Sharon|isAncestorOf|Kyle', 'Kyle|isAncestorOf|NorthParkHigh') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:Sharon|isAncestorOf|SouthParkElementary+SouthParkElementary|isAncestorOf|NorthParkHigh>Sharon|isAncestorOf|NorthParkHigh', 'transitive', 'transitive', 'Sharon|isAncestorOf|NorthParkHigh', 'Sharon|isAncestorOf|SouthParkElementary', 'SouthParkElementary|isAncestorOf|NorthParkHigh') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:Sharon|isAncestorOf|NorthParkHigh+NorthParkHigh|isAncestorOf|Marvin>Sharon|isAncestorOf|Marvin', 'transitive', 'transitive', 'Sharon|isAncestorOf|Marvin', 'Sharon|isAncestorOf|NorthParkHigh', 'NorthParkHigh|isAncestorOf|Marvin') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:Sharon|isAncestorOf|NorthParkHigh+NorthParkHigh|isAncestorOf|Randy>Sharon|isAncestorOf|Randy', 'transitive', 'transitive', 'Sharon|isAncestorOf|Randy', 'Sharon|isAncestorOf|NorthParkHigh', 'NorthParkHigh|isAncestorOf|Randy') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:Sharon|isAncestorOf|NorthParkHigh+NorthParkHigh|isAncestorOf|Stan>Sharon|isAncestorOf|Stan', 'transitive', 'transitive', 'Sharon|isAncestorOf|Stan', 'Sharon|isAncestorOf|NorthParkHigh', 'NorthParkHigh|isAncestorOf|Stan') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:Sharon|isAncestorOf|NorthParkHigh+NorthParkHigh|isAncestorOf|Shelly>Sharon|isAncestorOf|Shelly', 'transitive', 'transitive', 'Sharon|isAncestorOf|Shelly', 'Sharon|isAncestorOf|NorthParkHigh', 'NorthParkHigh|isAncestorOf|Shelly') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:Sharon|isAncestorOf|NorthParkHigh+NorthParkHigh|isAncestorOf|Kyle>Sharon|isAncestorOf|Kyle', 'transitive', 'transitive', 'Sharon|isAncestorOf|Kyle', 'Sharon|isAncestorOf|NorthParkHigh', 'NorthParkHigh|isAncestorOf|Kyle') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:Sharon|isAncestorOf|NorthParkHigh+NorthParkHigh|isAncestorOf|SouthParkElementary>Sharon|isAncestorOf|SouthParkElementary', 'transitive', 'transitive', 'Sharon|isAncestorOf|SouthParkElementary', 'Sharon|isAncestorOf|NorthParkHigh', 'NorthParkHigh|isAncestorOf|SouthParkElementary') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:Stan|isAncestorOf|Marvin+Marvin|isAncestorOf|NorthParkHigh>Stan|isAncestorOf|NorthParkHigh', 'transitive', 'transitive', 'Stan|isAncestorOf|NorthParkHigh', 'Stan|isAncestorOf|Marvin', 'Marvin|isAncestorOf|NorthParkHigh') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:Stan|isAncestorOf|Randy+Randy|isAncestorOf|NorthParkHigh>Stan|isAncestorOf|NorthParkHigh', 'transitive', 'transitive', 'Stan|isAncestorOf|NorthParkHigh', 'Stan|isAncestorOf|Randy', 'Randy|isAncestorOf|NorthParkHigh') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:Stan|isAncestorOf|Sharon+Sharon|isAncestorOf|NorthParkHigh>Stan|isAncestorOf|NorthParkHigh', 'transitive', 'transitive', 'Stan|isAncestorOf|NorthParkHigh', 'Stan|isAncestorOf|Sharon', 'Sharon|isAncestorOf|NorthParkHigh') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:Stan|isAncestorOf|Shelly+Shelly|isAncestorOf|NorthParkHigh>Stan|isAncestorOf|NorthParkHigh', 'transitive', 'transitive', 'Stan|isAncestorOf|NorthParkHigh', 'Stan|isAncestorOf|Shelly', 'Shelly|isAncestorOf|NorthParkHigh') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:Stan|isAncestorOf|Kyle+Kyle|isAncestorOf|NorthParkHigh>Stan|isAncestorOf|NorthParkHigh', 'transitive', 'transitive', 'Stan|isAncestorOf|NorthParkHigh', 'Stan|isAncestorOf|Kyle', 'Kyle|isAncestorOf|NorthParkHigh') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:Stan|isAncestorOf|SouthParkElementary+SouthParkElementary|isAncestorOf|NorthParkHigh>Stan|isAncestorOf|NorthParkHigh', 'transitive', 'transitive', 'Stan|isAncestorOf|NorthParkHigh', 'Stan|isAncestorOf|SouthParkElementary', 'SouthParkElementary|isAncestorOf|NorthParkHigh') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:Stan|isAncestorOf|NorthParkHigh+NorthParkHigh|isAncestorOf|Marvin>Stan|isAncestorOf|Marvin', 'transitive', 'transitive', 'Stan|isAncestorOf|Marvin', 'Stan|isAncestorOf|NorthParkHigh', 'NorthParkHigh|isAncestorOf|Marvin') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:Stan|isAncestorOf|NorthParkHigh+NorthParkHigh|isAncestorOf|Randy>Stan|isAncestorOf|Randy', 'transitive', 'transitive', 'Stan|isAncestorOf|Randy', 'Stan|isAncestorOf|NorthParkHigh', 'NorthParkHigh|isAncestorOf|Randy') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:Stan|isAncestorOf|NorthParkHigh+NorthParkHigh|isAncestorOf|Sharon>Stan|isAncestorOf|Sharon', 'transitive', 'transitive', 'Stan|isAncestorOf|Sharon', 'Stan|isAncestorOf|NorthParkHigh', 'NorthParkHigh|isAncestorOf|Sharon') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:Stan|isAncestorOf|NorthParkHigh+NorthParkHigh|isAncestorOf|Shelly>Stan|isAncestorOf|Shelly', 'transitive', 'transitive', 'Stan|isAncestorOf|Shelly', 'Stan|isAncestorOf|NorthParkHigh', 'NorthParkHigh|isAncestorOf|Shelly') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:Stan|isAncestorOf|NorthParkHigh+NorthParkHigh|isAncestorOf|Kyle>Stan|isAncestorOf|Kyle', 'transitive', 'transitive', 'Stan|isAncestorOf|Kyle', 'Stan|isAncestorOf|NorthParkHigh', 'NorthParkHigh|isAncestorOf|Kyle') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:Stan|isAncestorOf|NorthParkHigh+NorthParkHigh|isAncestorOf|SouthParkElementary>Stan|isAncestorOf|SouthParkElementary', 'transitive', 'transitive', 'Stan|isAncestorOf|SouthParkElementary', 'Stan|isAncestorOf|NorthParkHigh', 'NorthParkHigh|isAncestorOf|SouthParkElementary') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:Shelly|isAncestorOf|Marvin+Marvin|isAncestorOf|NorthParkHigh>Shelly|isAncestorOf|NorthParkHigh', 'transitive', 'transitive', 'Shelly|isAncestorOf|NorthParkHigh', 'Shelly|isAncestorOf|Marvin', 'Marvin|isAncestorOf|NorthParkHigh') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:Shelly|isAncestorOf|Randy+Randy|isAncestorOf|NorthParkHigh>Shelly|isAncestorOf|NorthParkHigh', 'transitive', 'transitive', 'Shelly|isAncestorOf|NorthParkHigh', 'Shelly|isAncestorOf|Randy', 'Randy|isAncestorOf|NorthParkHigh') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:Shelly|isAncestorOf|Sharon+Sharon|isAncestorOf|NorthParkHigh>Shelly|isAncestorOf|NorthParkHigh', 'transitive', 'transitive', 'Shelly|isAncestorOf|NorthParkHigh', 'Shelly|isAncestorOf|Sharon', 'Sharon|isAncestorOf|NorthParkHigh') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:Shelly|isAncestorOf|Stan+Stan|isAncestorOf|NorthParkHigh>Shelly|isAncestorOf|NorthParkHigh', 'transitive', 'transitive', 'Shelly|isAncestorOf|NorthParkHigh', 'Shelly|isAncestorOf|Stan', 'Stan|isAncestorOf|NorthParkHigh') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:Shelly|isAncestorOf|Kyle+Kyle|isAncestorOf|NorthParkHigh>Shelly|isAncestorOf|NorthParkHigh', 'transitive', 'transitive', 'Shelly|isAncestorOf|NorthParkHigh', 'Shelly|isAncestorOf|Kyle', 'Kyle|isAncestorOf|NorthParkHigh') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:Shelly|isAncestorOf|SouthParkElementary+SouthParkElementary|isAncestorOf|NorthParkHigh>Shelly|isAncestorOf|NorthParkHigh', 'transitive', 'transitive', 'Shelly|isAncestorOf|NorthParkHigh', 'Shelly|isAncestorOf|SouthParkElementary', 'SouthParkElementary|isAncestorOf|NorthParkHigh') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:Shelly|isAncestorOf|NorthParkHigh+NorthParkHigh|isAncestorOf|Marvin>Shelly|isAncestorOf|Marvin', 'transitive', 'transitive', 'Shelly|isAncestorOf|Marvin', 'Shelly|isAncestorOf|NorthParkHigh', 'NorthParkHigh|isAncestorOf|Marvin') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:Shelly|isAncestorOf|NorthParkHigh+NorthParkHigh|isAncestorOf|Randy>Shelly|isAncestorOf|Randy', 'transitive', 'transitive', 'Shelly|isAncestorOf|Randy', 'Shelly|isAncestorOf|NorthParkHigh', 'NorthParkHigh|isAncestorOf|Randy') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:Shelly|isAncestorOf|NorthParkHigh+NorthParkHigh|isAncestorOf|Sharon>Shelly|isAncestorOf|Sharon', 'transitive', 'transitive', 'Shelly|isAncestorOf|Sharon', 'Shelly|isAncestorOf|NorthParkHigh', 'NorthParkHigh|isAncestorOf|Sharon') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:Shelly|isAncestorOf|NorthParkHigh+NorthParkHigh|isAncestorOf|Stan>Shelly|isAncestorOf|Stan', 'transitive', 'transitive', 'Shelly|isAncestorOf|Stan', 'Shelly|isAncestorOf|NorthParkHigh', 'NorthParkHigh|isAncestorOf|Stan') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:Shelly|isAncestorOf|NorthParkHigh+NorthParkHigh|isAncestorOf|Kyle>Shelly|isAncestorOf|Kyle', 'transitive', 'transitive', 'Shelly|isAncestorOf|Kyle', 'Shelly|isAncestorOf|NorthParkHigh', 'NorthParkHigh|isAncestorOf|Kyle') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:Shelly|isAncestorOf|NorthParkHigh+NorthParkHigh|isAncestorOf|SouthParkElementary>Shelly|isAncestorOf|SouthParkElementary', 'transitive', 'transitive', 'Shelly|isAncestorOf|SouthParkElementary', 'Shelly|isAncestorOf|NorthParkHigh', 'NorthParkHigh|isAncestorOf|SouthParkElementary') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:Kyle|isAncestorOf|Marvin+Marvin|isAncestorOf|NorthParkHigh>Kyle|isAncestorOf|NorthParkHigh', 'transitive', 'transitive', 'Kyle|isAncestorOf|NorthParkHigh', 'Kyle|isAncestorOf|Marvin', 'Marvin|isAncestorOf|NorthParkHigh') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:Kyle|isAncestorOf|Randy+Randy|isAncestorOf|NorthParkHigh>Kyle|isAncestorOf|NorthParkHigh', 'transitive', 'transitive', 'Kyle|isAncestorOf|NorthParkHigh', 'Kyle|isAncestorOf|Randy', 'Randy|isAncestorOf|NorthParkHigh') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:Kyle|isAncestorOf|Sharon+Sharon|isAncestorOf|NorthParkHigh>Kyle|isAncestorOf|NorthParkHigh', 'transitive', 'transitive', 'Kyle|isAncestorOf|NorthParkHigh', 'Kyle|isAncestorOf|Sharon', 'Sharon|isAncestorOf|NorthParkHigh') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:Kyle|isAncestorOf|Stan+Stan|isAncestorOf|NorthParkHigh>Kyle|isAncestorOf|NorthParkHigh', 'transitive', 'transitive', 'Kyle|isAncestorOf|NorthParkHigh', 'Kyle|isAncestorOf|Stan', 'Stan|isAncestorOf|NorthParkHigh') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:Kyle|isAncestorOf|Shelly+Shelly|isAncestorOf|NorthParkHigh>Kyle|isAncestorOf|NorthParkHigh', 'transitive', 'transitive', 'Kyle|isAncestorOf|NorthParkHigh', 'Kyle|isAncestorOf|Shelly', 'Shelly|isAncestorOf|NorthParkHigh') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:Kyle|isAncestorOf|SouthParkElementary+SouthParkElementary|isAncestorOf|NorthParkHigh>Kyle|isAncestorOf|NorthParkHigh', 'transitive', 'transitive', 'Kyle|isAncestorOf|NorthParkHigh', 'Kyle|isAncestorOf|SouthParkElementary', 'SouthParkElementary|isAncestorOf|NorthParkHigh') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:Kyle|isAncestorOf|NorthParkHigh+NorthParkHigh|isAncestorOf|Marvin>Kyle|isAncestorOf|Marvin', 'transitive', 'transitive', 'Kyle|isAncestorOf|Marvin', 'Kyle|isAncestorOf|NorthParkHigh', 'NorthParkHigh|isAncestorOf|Marvin') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:Kyle|isAncestorOf|NorthParkHigh+NorthParkHigh|isAncestorOf|Randy>Kyle|isAncestorOf|Randy', 'transitive', 'transitive', 'Kyle|isAncestorOf|Randy', 'Kyle|isAncestorOf|NorthParkHigh', 'NorthParkHigh|isAncestorOf|Randy') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:Kyle|isAncestorOf|NorthParkHigh+NorthParkHigh|isAncestorOf|Sharon>Kyle|isAncestorOf|Sharon', 'transitive', 'transitive', 'Kyle|isAncestorOf|Sharon', 'Kyle|isAncestorOf|NorthParkHigh', 'NorthParkHigh|isAncestorOf|Sharon') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:Kyle|isAncestorOf|NorthParkHigh+NorthParkHigh|isAncestorOf|Stan>Kyle|isAncestorOf|Stan', 'transitive', 'transitive', 'Kyle|isAncestorOf|Stan', 'Kyle|isAncestorOf|NorthParkHigh', 'NorthParkHigh|isAncestorOf|Stan') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:Kyle|isAncestorOf|NorthParkHigh+NorthParkHigh|isAncestorOf|Shelly>Kyle|isAncestorOf|Shelly', 'transitive', 'transitive', 'Kyle|isAncestorOf|Shelly', 'Kyle|isAncestorOf|NorthParkHigh', 'NorthParkHigh|isAncestorOf|Shelly') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:Kyle|isAncestorOf|NorthParkHigh+NorthParkHigh|isAncestorOf|SouthParkElementary>Kyle|isAncestorOf|SouthParkElementary', 'transitive', 'transitive', 'Kyle|isAncestorOf|SouthParkElementary', 'Kyle|isAncestorOf|NorthParkHigh', 'NorthParkHigh|isAncestorOf|SouthParkElementary') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:SouthParkElementary|isAncestorOf|Marvin+Marvin|isAncestorOf|NorthParkHigh>SouthParkElementary|isAncestorOf|NorthParkHigh', 'transitive', 'transitive', 'SouthParkElementary|isAncestorOf|NorthParkHigh', 'SouthParkElementary|isAncestorOf|Marvin', 'Marvin|isAncestorOf|NorthParkHigh') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:SouthParkElementary|isAncestorOf|Randy+Randy|isAncestorOf|NorthParkHigh>SouthParkElementary|isAncestorOf|NorthParkHigh', 'transitive', 'transitive', 'SouthParkElementary|isAncestorOf|NorthParkHigh', 'SouthParkElementary|isAncestorOf|Randy', 'Randy|isAncestorOf|NorthParkHigh') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:SouthParkElementary|isAncestorOf|Sharon+Sharon|isAncestorOf|NorthParkHigh>SouthParkElementary|isAncestorOf|NorthParkHigh', 'transitive', 'transitive', 'SouthParkElementary|isAncestorOf|NorthParkHigh', 'SouthParkElementary|isAncestorOf|Sharon', 'Sharon|isAncestorOf|NorthParkHigh') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:SouthParkElementary|isAncestorOf|Stan+Stan|isAncestorOf|NorthParkHigh>SouthParkElementary|isAncestorOf|NorthParkHigh', 'transitive', 'transitive', 'SouthParkElementary|isAncestorOf|NorthParkHigh', 'SouthParkElementary|isAncestorOf|Stan', 'Stan|isAncestorOf|NorthParkHigh') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:SouthParkElementary|isAncestorOf|Shelly+Shelly|isAncestorOf|NorthParkHigh>SouthParkElementary|isAncestorOf|NorthParkHigh', 'transitive', 'transitive', 'SouthParkElementary|isAncestorOf|NorthParkHigh', 'SouthParkElementary|isAncestorOf|Shelly', 'Shelly|isAncestorOf|NorthParkHigh') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:SouthParkElementary|isAncestorOf|Kyle+Kyle|isAncestorOf|NorthParkHigh>SouthParkElementary|isAncestorOf|NorthParkHigh', 'transitive', 'transitive', 'SouthParkElementary|isAncestorOf|NorthParkHigh', 'SouthParkElementary|isAncestorOf|Kyle', 'Kyle|isAncestorOf|NorthParkHigh') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:SouthParkElementary|isAncestorOf|NorthParkHigh+NorthParkHigh|isAncestorOf|Marvin>SouthParkElementary|isAncestorOf|Marvin', 'transitive', 'transitive', 'SouthParkElementary|isAncestorOf|Marvin', 'SouthParkElementary|isAncestorOf|NorthParkHigh', 'NorthParkHigh|isAncestorOf|Marvin') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:SouthParkElementary|isAncestorOf|NorthParkHigh+NorthParkHigh|isAncestorOf|Randy>SouthParkElementary|isAncestorOf|Randy', 'transitive', 'transitive', 'SouthParkElementary|isAncestorOf|Randy', 'SouthParkElementary|isAncestorOf|NorthParkHigh', 'NorthParkHigh|isAncestorOf|Randy') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:SouthParkElementary|isAncestorOf|NorthParkHigh+NorthParkHigh|isAncestorOf|Sharon>SouthParkElementary|isAncestorOf|Sharon', 'transitive', 'transitive', 'SouthParkElementary|isAncestorOf|Sharon', 'SouthParkElementary|isAncestorOf|NorthParkHigh', 'NorthParkHigh|isAncestorOf|Sharon') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:SouthParkElementary|isAncestorOf|NorthParkHigh+NorthParkHigh|isAncestorOf|Stan>SouthParkElementary|isAncestorOf|Stan', 'transitive', 'transitive', 'SouthParkElementary|isAncestorOf|Stan', 'SouthParkElementary|isAncestorOf|NorthParkHigh', 'NorthParkHigh|isAncestorOf|Stan') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:SouthParkElementary|isAncestorOf|NorthParkHigh+NorthParkHigh|isAncestorOf|Shelly>SouthParkElementary|isAncestorOf|Shelly', 'transitive', 'transitive', 'SouthParkElementary|isAncestorOf|Shelly', 'SouthParkElementary|isAncestorOf|NorthParkHigh', 'NorthParkHigh|isAncestorOf|Shelly') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:SouthParkElementary|isAncestorOf|NorthParkHigh+NorthParkHigh|isAncestorOf|Kyle>SouthParkElementary|isAncestorOf|Kyle', 'transitive', 'transitive', 'SouthParkElementary|isAncestorOf|Kyle', 'SouthParkElementary|isAncestorOf|NorthParkHigh', 'NorthParkHigh|isAncestorOf|Kyle') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:NorthParkHigh|isAncestorOf|Marvin+Marvin|isAncestorOf|Randy>NorthParkHigh|isAncestorOf|Randy', 'transitive', 'transitive', 'NorthParkHigh|isAncestorOf|Randy', 'NorthParkHigh|isAncestorOf|Marvin', 'Marvin|isAncestorOf|Randy') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:NorthParkHigh|isAncestorOf|Marvin+Marvin|isAncestorOf|Sharon>NorthParkHigh|isAncestorOf|Sharon', 'transitive', 'transitive', 'NorthParkHigh|isAncestorOf|Sharon', 'NorthParkHigh|isAncestorOf|Marvin', 'Marvin|isAncestorOf|Sharon') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:NorthParkHigh|isAncestorOf|Marvin+Marvin|isAncestorOf|Stan>NorthParkHigh|isAncestorOf|Stan', 'transitive', 'transitive', 'NorthParkHigh|isAncestorOf|Stan', 'NorthParkHigh|isAncestorOf|Marvin', 'Marvin|isAncestorOf|Stan') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:NorthParkHigh|isAncestorOf|Marvin+Marvin|isAncestorOf|Shelly>NorthParkHigh|isAncestorOf|Shelly', 'transitive', 'transitive', 'NorthParkHigh|isAncestorOf|Shelly', 'NorthParkHigh|isAncestorOf|Marvin', 'Marvin|isAncestorOf|Shelly') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:NorthParkHigh|isAncestorOf|Marvin+Marvin|isAncestorOf|Kyle>NorthParkHigh|isAncestorOf|Kyle', 'transitive', 'transitive', 'NorthParkHigh|isAncestorOf|Kyle', 'NorthParkHigh|isAncestorOf|Marvin', 'Marvin|isAncestorOf|Kyle') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:NorthParkHigh|isAncestorOf|Marvin+Marvin|isAncestorOf|SouthParkElementary>NorthParkHigh|isAncestorOf|SouthParkElementary', 'transitive', 'transitive', 'NorthParkHigh|isAncestorOf|SouthParkElementary', 'NorthParkHigh|isAncestorOf|Marvin', 'Marvin|isAncestorOf|SouthParkElementary') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:NorthParkHigh|isAncestorOf|Randy+Randy|isAncestorOf|Marvin>NorthParkHigh|isAncestorOf|Marvin', 'transitive', 'transitive', 'NorthParkHigh|isAncestorOf|Marvin', 'NorthParkHigh|isAncestorOf|Randy', 'Randy|isAncestorOf|Marvin') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:NorthParkHigh|isAncestorOf|Randy+Randy|isAncestorOf|Sharon>NorthParkHigh|isAncestorOf|Sharon', 'transitive', 'transitive', 'NorthParkHigh|isAncestorOf|Sharon', 'NorthParkHigh|isAncestorOf|Randy', 'Randy|isAncestorOf|Sharon') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:NorthParkHigh|isAncestorOf|Randy+Randy|isAncestorOf|Stan>NorthParkHigh|isAncestorOf|Stan', 'transitive', 'transitive', 'NorthParkHigh|isAncestorOf|Stan', 'NorthParkHigh|isAncestorOf|Randy', 'Randy|isAncestorOf|Stan') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:NorthParkHigh|isAncestorOf|Randy+Randy|isAncestorOf|Shelly>NorthParkHigh|isAncestorOf|Shelly', 'transitive', 'transitive', 'NorthParkHigh|isAncestorOf|Shelly', 'NorthParkHigh|isAncestorOf|Randy', 'Randy|isAncestorOf|Shelly') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:NorthParkHigh|isAncestorOf|Randy+Randy|isAncestorOf|Kyle>NorthParkHigh|isAncestorOf|Kyle', 'transitive', 'transitive', 'NorthParkHigh|isAncestorOf|Kyle', 'NorthParkHigh|isAncestorOf|Randy', 'Randy|isAncestorOf|Kyle') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:NorthParkHigh|isAncestorOf|Randy+Randy|isAncestorOf|SouthParkElementary>NorthParkHigh|isAncestorOf|SouthParkElementary', 'transitive', 'transitive', 'NorthParkHigh|isAncestorOf|SouthParkElementary', 'NorthParkHigh|isAncestorOf|Randy', 'Randy|isAncestorOf|SouthParkElementary') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:NorthParkHigh|isAncestorOf|Sharon+Sharon|isAncestorOf|Marvin>NorthParkHigh|isAncestorOf|Marvin', 'transitive', 'transitive', 'NorthParkHigh|isAncestorOf|Marvin', 'NorthParkHigh|isAncestorOf|Sharon', 'Sharon|isAncestorOf|Marvin') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:NorthParkHigh|isAncestorOf|Sharon+Sharon|isAncestorOf|Randy>NorthParkHigh|isAncestorOf|Randy', 'transitive', 'transitive', 'NorthParkHigh|isAncestorOf|Randy', 'NorthParkHigh|isAncestorOf|Sharon', 'Sharon|isAncestorOf|Randy') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:NorthParkHigh|isAncestorOf|Sharon+Sharon|isAncestorOf|Stan>NorthParkHigh|isAncestorOf|Stan', 'transitive', 'transitive', 'NorthParkHigh|isAncestorOf|Stan', 'NorthParkHigh|isAncestorOf|Sharon', 'Sharon|isAncestorOf|Stan') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:NorthParkHigh|isAncestorOf|Sharon+Sharon|isAncestorOf|Shelly>NorthParkHigh|isAncestorOf|Shelly', 'transitive', 'transitive', 'NorthParkHigh|isAncestorOf|Shelly', 'NorthParkHigh|isAncestorOf|Sharon', 'Sharon|isAncestorOf|Shelly') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:NorthParkHigh|isAncestorOf|Sharon+Sharon|isAncestorOf|Kyle>NorthParkHigh|isAncestorOf|Kyle', 'transitive', 'transitive', 'NorthParkHigh|isAncestorOf|Kyle', 'NorthParkHigh|isAncestorOf|Sharon', 'Sharon|isAncestorOf|Kyle') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:NorthParkHigh|isAncestorOf|Sharon+Sharon|isAncestorOf|SouthParkElementary>NorthParkHigh|isAncestorOf|SouthParkElementary', 'transitive', 'transitive', 'NorthParkHigh|isAncestorOf|SouthParkElementary', 'NorthParkHigh|isAncestorOf|Sharon', 'Sharon|isAncestorOf|SouthParkElementary') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:NorthParkHigh|isAncestorOf|Stan+Stan|isAncestorOf|Marvin>NorthParkHigh|isAncestorOf|Marvin', 'transitive', 'transitive', 'NorthParkHigh|isAncestorOf|Marvin', 'NorthParkHigh|isAncestorOf|Stan', 'Stan|isAncestorOf|Marvin') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:NorthParkHigh|isAncestorOf|Stan+Stan|isAncestorOf|Randy>NorthParkHigh|isAncestorOf|Randy', 'transitive', 'transitive', 'NorthParkHigh|isAncestorOf|Randy', 'NorthParkHigh|isAncestorOf|Stan', 'Stan|isAncestorOf|Randy') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:NorthParkHigh|isAncestorOf|Stan+Stan|isAncestorOf|Sharon>NorthParkHigh|isAncestorOf|Sharon', 'transitive', 'transitive', 'NorthParkHigh|isAncestorOf|Sharon', 'NorthParkHigh|isAncestorOf|Stan', 'Stan|isAncestorOf|Sharon') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:NorthParkHigh|isAncestorOf|Stan+Stan|isAncestorOf|Shelly>NorthParkHigh|isAncestorOf|Shelly', 'transitive', 'transitive', 'NorthParkHigh|isAncestorOf|Shelly', 'NorthParkHigh|isAncestorOf|Stan', 'Stan|isAncestorOf|Shelly') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:NorthParkHigh|isAncestorOf|Stan+Stan|isAncestorOf|Kyle>NorthParkHigh|isAncestorOf|Kyle', 'transitive', 'transitive', 'NorthParkHigh|isAncestorOf|Kyle', 'NorthParkHigh|isAncestorOf|Stan', 'Stan|isAncestorOf|Kyle') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:NorthParkHigh|isAncestorOf|Stan+Stan|isAncestorOf|SouthParkElementary>NorthParkHigh|isAncestorOf|SouthParkElementary', 'transitive', 'transitive', 'NorthParkHigh|isAncestorOf|SouthParkElementary', 'NorthParkHigh|isAncestorOf|Stan', 'Stan|isAncestorOf|SouthParkElementary') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:NorthParkHigh|isAncestorOf|Shelly+Shelly|isAncestorOf|Marvin>NorthParkHigh|isAncestorOf|Marvin', 'transitive', 'transitive', 'NorthParkHigh|isAncestorOf|Marvin', 'NorthParkHigh|isAncestorOf|Shelly', 'Shelly|isAncestorOf|Marvin') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:NorthParkHigh|isAncestorOf|Shelly+Shelly|isAncestorOf|Randy>NorthParkHigh|isAncestorOf|Randy', 'transitive', 'transitive', 'NorthParkHigh|isAncestorOf|Randy', 'NorthParkHigh|isAncestorOf|Shelly', 'Shelly|isAncestorOf|Randy') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:NorthParkHigh|isAncestorOf|Shelly+Shelly|isAncestorOf|Sharon>NorthParkHigh|isAncestorOf|Sharon', 'transitive', 'transitive', 'NorthParkHigh|isAncestorOf|Sharon', 'NorthParkHigh|isAncestorOf|Shelly', 'Shelly|isAncestorOf|Sharon') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:NorthParkHigh|isAncestorOf|Shelly+Shelly|isAncestorOf|Stan>NorthParkHigh|isAncestorOf|Stan', 'transitive', 'transitive', 'NorthParkHigh|isAncestorOf|Stan', 'NorthParkHigh|isAncestorOf|Shelly', 'Shelly|isAncestorOf|Stan') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:NorthParkHigh|isAncestorOf|Shelly+Shelly|isAncestorOf|Kyle>NorthParkHigh|isAncestorOf|Kyle', 'transitive', 'transitive', 'NorthParkHigh|isAncestorOf|Kyle', 'NorthParkHigh|isAncestorOf|Shelly', 'Shelly|isAncestorOf|Kyle') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:NorthParkHigh|isAncestorOf|Shelly+Shelly|isAncestorOf|SouthParkElementary>NorthParkHigh|isAncestorOf|SouthParkElementary', 'transitive', 'transitive', 'NorthParkHigh|isAncestorOf|SouthParkElementary', 'NorthParkHigh|isAncestorOf|Shelly', 'Shelly|isAncestorOf|SouthParkElementary') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:NorthParkHigh|isAncestorOf|Kyle+Kyle|isAncestorOf|Marvin>NorthParkHigh|isAncestorOf|Marvin', 'transitive', 'transitive', 'NorthParkHigh|isAncestorOf|Marvin', 'NorthParkHigh|isAncestorOf|Kyle', 'Kyle|isAncestorOf|Marvin') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:NorthParkHigh|isAncestorOf|Kyle+Kyle|isAncestorOf|Randy>NorthParkHigh|isAncestorOf|Randy', 'transitive', 'transitive', 'NorthParkHigh|isAncestorOf|Randy', 'NorthParkHigh|isAncestorOf|Kyle', 'Kyle|isAncestorOf|Randy') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:NorthParkHigh|isAncestorOf|Kyle+Kyle|isAncestorOf|Sharon>NorthParkHigh|isAncestorOf|Sharon', 'transitive', 'transitive', 'NorthParkHigh|isAncestorOf|Sharon', 'NorthParkHigh|isAncestorOf|Kyle', 'Kyle|isAncestorOf|Sharon') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:NorthParkHigh|isAncestorOf|Kyle+Kyle|isAncestorOf|Stan>NorthParkHigh|isAncestorOf|Stan', 'transitive', 'transitive', 'NorthParkHigh|isAncestorOf|Stan', 'NorthParkHigh|isAncestorOf|Kyle', 'Kyle|isAncestorOf|Stan') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:NorthParkHigh|isAncestorOf|Kyle+Kyle|isAncestorOf|Shelly>NorthParkHigh|isAncestorOf|Shelly', 'transitive', 'transitive', 'NorthParkHigh|isAncestorOf|Shelly', 'NorthParkHigh|isAncestorOf|Kyle', 'Kyle|isAncestorOf|Shelly') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:NorthParkHigh|isAncestorOf|Kyle+Kyle|isAncestorOf|SouthParkElementary>NorthParkHigh|isAncestorOf|SouthParkElementary', 'transitive', 'transitive', 'NorthParkHigh|isAncestorOf|SouthParkElementary', 'NorthParkHigh|isAncestorOf|Kyle', 'Kyle|isAncestorOf|SouthParkElementary') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:NorthParkHigh|isAncestorOf|SouthParkElementary+SouthParkElementary|isAncestorOf|Marvin>NorthParkHigh|isAncestorOf|Marvin', 'transitive', 'transitive', 'NorthParkHigh|isAncestorOf|Marvin', 'NorthParkHigh|isAncestorOf|SouthParkElementary', 'SouthParkElementary|isAncestorOf|Marvin') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:NorthParkHigh|isAncestorOf|SouthParkElementary+SouthParkElementary|isAncestorOf|Randy>NorthParkHigh|isAncestorOf|Randy', 'transitive', 'transitive', 'NorthParkHigh|isAncestorOf|Randy', 'NorthParkHigh|isAncestorOf|SouthParkElementary', 'SouthParkElementary|isAncestorOf|Randy') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:NorthParkHigh|isAncestorOf|SouthParkElementary+SouthParkElementary|isAncestorOf|Sharon>NorthParkHigh|isAncestorOf|Sharon', 'transitive', 'transitive', 'NorthParkHigh|isAncestorOf|Sharon', 'NorthParkHigh|isAncestorOf|SouthParkElementary', 'SouthParkElementary|isAncestorOf|Sharon') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:NorthParkHigh|isAncestorOf|SouthParkElementary+SouthParkElementary|isAncestorOf|Stan>NorthParkHigh|isAncestorOf|Stan', 'transitive', 'transitive', 'NorthParkHigh|isAncestorOf|Stan', 'NorthParkHigh|isAncestorOf|SouthParkElementary', 'SouthParkElementary|isAncestorOf|Stan') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:NorthParkHigh|isAncestorOf|SouthParkElementary+SouthParkElementary|isAncestorOf|Shelly>NorthParkHigh|isAncestorOf|Shelly', 'transitive', 'transitive', 'NorthParkHigh|isAncestorOf|Shelly', 'NorthParkHigh|isAncestorOf|SouthParkElementary', 'SouthParkElementary|isAncestorOf|Shelly') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO firings (firing_id, kind, rule, target, first, second)
+VALUES ('transitive:NorthParkHigh|isAncestorOf|SouthParkElementary+SouthParkElementary|isAncestorOf|Kyle>NorthParkHigh|isAncestorOf|Kyle', 'transitive', 'transitive', 'NorthParkHigh|isAncestorOf|Kyle', 'NorthParkHigh|isAncestorOf|SouthParkElementary', 'SouthParkElementary|isAncestorOf|Kyle') ON CONFLICT (firing_id) DO UPDATE SET kind = EXCLUDED.kind, rule = EXCLUDED.rule, target = EXCLUDED.target, first = EXCLUDED.first, second = EXCLUDED.second;
+
 -- ----------------------------------------------------------------------------
 -- DisjointChecks: Every pair the disjointness rule watches: the same two people linked by two disjoint properties.
 -- ----------------------------------------------------------------------------
@@ -3560,6 +4919,48 @@ VALUES ('SouthParkElementary|isParentOf|Shelly~isSpouseOf', 'south-park', 'disjo
 
 INSERT INTO disjoint_checks (disjoint_check_id, graph, rule, first, second)
 VALUES ('SouthParkElementary|isParentOf|Kyle~isSpouseOf', 'south-park', 'disjoint', 'SouthParkElementary|isParentOf|Kyle', 'SouthParkElementary|isSpouseOf|Kyle') ON CONFLICT (disjoint_check_id) DO UPDATE SET graph = EXCLUDED.graph, rule = EXCLUDED.rule, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO disjoint_checks (disjoint_check_id, graph, rule, first, second)
+VALUES ('Marvin|isParentOf|NorthParkHigh~isSpouseOf', 'south-park', 'disjoint', 'Marvin|isParentOf|NorthParkHigh', 'Marvin|isSpouseOf|NorthParkHigh') ON CONFLICT (disjoint_check_id) DO UPDATE SET graph = EXCLUDED.graph, rule = EXCLUDED.rule, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO disjoint_checks (disjoint_check_id, graph, rule, first, second)
+VALUES ('Randy|isParentOf|NorthParkHigh~isSpouseOf', 'south-park', 'disjoint', 'Randy|isParentOf|NorthParkHigh', 'Randy|isSpouseOf|NorthParkHigh') ON CONFLICT (disjoint_check_id) DO UPDATE SET graph = EXCLUDED.graph, rule = EXCLUDED.rule, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO disjoint_checks (disjoint_check_id, graph, rule, first, second)
+VALUES ('Sharon|isParentOf|NorthParkHigh~isSpouseOf', 'south-park', 'disjoint', 'Sharon|isParentOf|NorthParkHigh', 'Sharon|isSpouseOf|NorthParkHigh') ON CONFLICT (disjoint_check_id) DO UPDATE SET graph = EXCLUDED.graph, rule = EXCLUDED.rule, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO disjoint_checks (disjoint_check_id, graph, rule, first, second)
+VALUES ('Stan|isParentOf|NorthParkHigh~isSpouseOf', 'south-park', 'disjoint', 'Stan|isParentOf|NorthParkHigh', 'Stan|isSpouseOf|NorthParkHigh') ON CONFLICT (disjoint_check_id) DO UPDATE SET graph = EXCLUDED.graph, rule = EXCLUDED.rule, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO disjoint_checks (disjoint_check_id, graph, rule, first, second)
+VALUES ('Shelly|isParentOf|NorthParkHigh~isSpouseOf', 'south-park', 'disjoint', 'Shelly|isParentOf|NorthParkHigh', 'Shelly|isSpouseOf|NorthParkHigh') ON CONFLICT (disjoint_check_id) DO UPDATE SET graph = EXCLUDED.graph, rule = EXCLUDED.rule, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO disjoint_checks (disjoint_check_id, graph, rule, first, second)
+VALUES ('Kyle|isParentOf|NorthParkHigh~isSpouseOf', 'south-park', 'disjoint', 'Kyle|isParentOf|NorthParkHigh', 'Kyle|isSpouseOf|NorthParkHigh') ON CONFLICT (disjoint_check_id) DO UPDATE SET graph = EXCLUDED.graph, rule = EXCLUDED.rule, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO disjoint_checks (disjoint_check_id, graph, rule, first, second)
+VALUES ('SouthParkElementary|isParentOf|NorthParkHigh~isSpouseOf', 'south-park', 'disjoint', 'SouthParkElementary|isParentOf|NorthParkHigh', 'SouthParkElementary|isSpouseOf|NorthParkHigh') ON CONFLICT (disjoint_check_id) DO UPDATE SET graph = EXCLUDED.graph, rule = EXCLUDED.rule, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO disjoint_checks (disjoint_check_id, graph, rule, first, second)
+VALUES ('NorthParkHigh|isParentOf|Marvin~isSpouseOf', 'south-park', 'disjoint', 'NorthParkHigh|isParentOf|Marvin', 'NorthParkHigh|isSpouseOf|Marvin') ON CONFLICT (disjoint_check_id) DO UPDATE SET graph = EXCLUDED.graph, rule = EXCLUDED.rule, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO disjoint_checks (disjoint_check_id, graph, rule, first, second)
+VALUES ('NorthParkHigh|isParentOf|Randy~isSpouseOf', 'south-park', 'disjoint', 'NorthParkHigh|isParentOf|Randy', 'NorthParkHigh|isSpouseOf|Randy') ON CONFLICT (disjoint_check_id) DO UPDATE SET graph = EXCLUDED.graph, rule = EXCLUDED.rule, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO disjoint_checks (disjoint_check_id, graph, rule, first, second)
+VALUES ('NorthParkHigh|isParentOf|Sharon~isSpouseOf', 'south-park', 'disjoint', 'NorthParkHigh|isParentOf|Sharon', 'NorthParkHigh|isSpouseOf|Sharon') ON CONFLICT (disjoint_check_id) DO UPDATE SET graph = EXCLUDED.graph, rule = EXCLUDED.rule, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO disjoint_checks (disjoint_check_id, graph, rule, first, second)
+VALUES ('NorthParkHigh|isParentOf|Stan~isSpouseOf', 'south-park', 'disjoint', 'NorthParkHigh|isParentOf|Stan', 'NorthParkHigh|isSpouseOf|Stan') ON CONFLICT (disjoint_check_id) DO UPDATE SET graph = EXCLUDED.graph, rule = EXCLUDED.rule, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO disjoint_checks (disjoint_check_id, graph, rule, first, second)
+VALUES ('NorthParkHigh|isParentOf|Shelly~isSpouseOf', 'south-park', 'disjoint', 'NorthParkHigh|isParentOf|Shelly', 'NorthParkHigh|isSpouseOf|Shelly') ON CONFLICT (disjoint_check_id) DO UPDATE SET graph = EXCLUDED.graph, rule = EXCLUDED.rule, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO disjoint_checks (disjoint_check_id, graph, rule, first, second)
+VALUES ('NorthParkHigh|isParentOf|Kyle~isSpouseOf', 'south-park', 'disjoint', 'NorthParkHigh|isParentOf|Kyle', 'NorthParkHigh|isSpouseOf|Kyle') ON CONFLICT (disjoint_check_id) DO UPDATE SET graph = EXCLUDED.graph, rule = EXCLUDED.rule, first = EXCLUDED.first, second = EXCLUDED.second;
+
+INSERT INTO disjoint_checks (disjoint_check_id, graph, rule, first, second)
+VALUES ('NorthParkHigh|isParentOf|SouthParkElementary~isSpouseOf', 'south-park', 'disjoint', 'NorthParkHigh|isParentOf|SouthParkElementary', 'NorthParkHigh|isSpouseOf|SouthParkElementary') ON CONFLICT (disjoint_check_id) DO UPDATE SET graph = EXCLUDED.graph, rule = EXCLUDED.rule, first = EXCLUDED.first, second = EXCLUDED.second;
 
 -- ----------------------------------------------------------------------------
 -- Vocabularies: The vocabularies outside this ontology that its terms are written in or linked to. This rebuild added the table; her page links to none.

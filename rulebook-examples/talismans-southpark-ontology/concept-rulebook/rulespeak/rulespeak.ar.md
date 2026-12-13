@@ -54,6 +54,7 @@ _This ontology in the concept form: a table of individuals, a table per class, a
 | Is Asserted |
 |---|
 | false |
+| true |
 
 </details>
 

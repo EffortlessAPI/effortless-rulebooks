@@ -784,7 +784,7 @@ export const calculatedFieldCount = 2;
 
 /** Every table, in rulebook order. */
 export const erbTables: TableSpec[] = [
-  { name: "__meta__", file: "__meta__", rulebookRows: 14, fields: __meta__FieldTypes,
+  { name: "__meta__", file: "__meta__", rulebookRows: 15, fields: __meta__FieldTypes,
     columns: { meta_key: "MetaKey", name: "Name", value_type: "ValueType", string_value: "StringValue", json_value: "JsonValue" },
     stored: ["meta_key", "value_type", "string_value", "json_value"],
     compute: (row: any) => compute__meta__(row as __meta__Row),
@@ -792,7 +792,7 @@ export const erbTables: TableSpec[] = [
       { field: "name", deps: ["meta_key"], run: (tc: any) => calcGuard(tc, __meta__FieldTypes, "name", () => { tc.name = calc__meta__Name(tc as __meta__Row); }) },],
     lookups: [],
     aggregations: [] },
-  { name: "Things", file: "things", rulebookRows: 7, fields: thingsFieldTypes,
+  { name: "Things", file: "things", rulebookRows: 8, fields: thingsFieldTypes,
     columns: { thing_id: "ThingId", label: "Label", sort_order: "SortOrder", portrait: "Portrait", sub_class_of: "SubClassOf" },
     stored: ["thing_id", "label", "sort_order", "portrait", "sub_class_of"],
     compute: (row: any) => computeThings(row as ThingsRow),
@@ -806,7 +806,7 @@ export const erbTables: TableSpec[] = [
     calcs: [],
     lookups: [],
     aggregations: [] },
-  { name: "School", file: "school", rulebookRows: 1, fields: schoolFieldTypes,
+  { name: "School", file: "school", rulebookRows: 2, fields: schoolFieldTypes,
     columns: { school_id: "SchoolId", thing: "Thing", is_asserted: "IsAsserted" },
     stored: ["school_id", "thing", "is_asserted"],
     compute: (row: any) => computeSchool(row as SchoolRow),

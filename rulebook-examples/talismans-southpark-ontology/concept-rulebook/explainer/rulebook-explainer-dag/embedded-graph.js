@@ -26,6 +26,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {"MetaKey": "version-fact-tables", "ValueType": "array", "StringValue": null, "JsonValue": "[\"Things\", \"Portraits\", \"PortraitAliases\", \"Statements\"]", "Name": "version-fact-tables"},
       {"MetaKey": "version-rule-tables", "ValueType": "array", "StringValue": null, "JsonValue": "[\"Rules\", \"Properties\", \"PropertyAxioms\", \"Vocabularies\", \"VocabularyLinks\", \"Graphs\"]", "Name": "version-rule-tables"},
       {"MetaKey": "rulebook-version", "ValueType": "number", "StringValue": "1", "JsonValue": null, "Name": "rulebook-version"},
+      {"MetaKey": "version-name", "ValueType": "string", "StringValue": "A big school has 2 students", "JsonValue": null, "Name": "version-name"},
       {"MetaKey": "ontology-form", "ValueType": "string", "StringValue": "concepts-of-an-ontology", "JsonValue": null, "Name": "ontology-form"}
     ]
   },
@@ -45,7 +46,8 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {"ThingId": "Sharon", "Label": "Sharon", "SortOrder": 4, "Portrait": "Sharon", "SubClassOf": null},
       {"ThingId": "Shelly", "Label": "Shelly", "SortOrder": 5, "Portrait": "Shelly", "SubClassOf": null},
       {"ThingId": "Kyle", "Label": "Kyle", "SortOrder": 6, "Portrait": "Kyle", "SubClassOf": null},
-      {"ThingId": "SouthParkElementary", "Label": "South Park Elementary", "SortOrder": 7, "Portrait": "SouthParkElementary", "SubClassOf": null}
+      {"ThingId": "SouthParkElementary", "Label": "South Park Elementary", "SortOrder": 7, "Portrait": "SouthParkElementary", "SubClassOf": null},
+      {"ThingId": "NorthParkHigh", "Label": "North Park High", "SortOrder": 8, "Portrait": null, "SubClassOf": null}
     ]
   },
   "Person": {
@@ -67,7 +69,8 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {"name": "IsAsserted", "datatype": "boolean", "type": "raw", "nullable": false, "Description": "True when a fact states it is a School. False when only a property's domain or range implies it: such a row follows from the facts and is not added by hand."}
     ],
     "data": [
-      {"SchoolId": "SouthParkElementary", "Thing": "SouthParkElementary", "IsAsserted": false}
+      {"SchoolId": "SouthParkElementary", "Thing": "SouthParkElementary", "IsAsserted": false},
+      {"SchoolId": "NorthParkHigh", "Thing": "NorthParkHigh", "IsAsserted": true}
     ]
   },
   "Student": {
@@ -1929,4 +1932,4 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "ERBFields": "ERB field"
     }
   }
-}, stamp: "7a926a31c33bd028" };
+}, stamp: "f2c99e6fa63db879" };
