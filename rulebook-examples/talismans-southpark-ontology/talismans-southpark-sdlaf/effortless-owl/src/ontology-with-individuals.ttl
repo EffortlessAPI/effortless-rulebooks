@@ -1888,6 +1888,8 @@ south-park-ontology-in-sdlaf:OtherProperties
     rdfs:subClassOf [ a owl:Restriction ; owl:onProperty south-park-ontology-in-sdlaf:reasoning ; owl:someValuesFrom south-park-ontology-in-sdlaf:Reasoning ] ;
     owl:hasKey ( erb:key ) .
 
+[] a owl:AllDifferent ; owl:distinctMembers ( south-park-ontology-in-sdlaf:hasFavoriteColor south-park-ontology-in-sdlaf:hasAddress ) .
+
 south-park-ontology-in-sdlaf:PageTexts
     owl:hasKey ( erb:key ) .
 
@@ -6515,6 +6517,32 @@ south-park-ontology-in-sdlaf:Randy-isSpouseOf-Sharon a owl:NamedIndividual , sou
     south-park-ontology-in-sdlaf:reasoning south-park-ontology-in-sdlaf:south-park ;
     south-park-ontology-in-sdlaf:partnerA south-park-ontology-in-sdlaf:Individuals-Randy ;
     south-park-ontology-in-sdlaf:partnerB south-park-ontology-in-sdlaf:Individuals-Sharon .
+
+# === Individuals: OtherProperties ===
+
+south-park-ontology-in-sdlaf:hasFavoriteColor a owl:NamedIndividual , south-park-ontology-in-sdlaf:OtherProperties ;
+    erb:key "hasFavoriteColor" ;
+    south-park-ontology-in-sdlaf:otherPropertyId "hasFavoriteColor" ;
+    south-park-ontology-in-sdlaf:reasoning south-park-ontology-in-sdlaf:south-park ;
+    south-park-ontology-in-sdlaf:label "has favorite color" ;
+    south-park-ontology-in-sdlaf:propertyKind "datatype" ;
+    south-park-ontology-in-sdlaf:datatype "xsd:string" ;
+    south-park-ontology-in-sdlaf:domainClass "Person" ;
+    south-park-ontology-in-sdlaf:hasOneCurrentValue true ;
+    south-park-ontology-in-sdlaf:isSymmetric false ;
+    south-park-ontology-in-sdlaf:sortOrder 12 .
+
+south-park-ontology-in-sdlaf:hasAddress a owl:NamedIndividual , south-park-ontology-in-sdlaf:OtherProperties ;
+    erb:key "hasAddress" ;
+    south-park-ontology-in-sdlaf:otherPropertyId "hasAddress" ;
+    south-park-ontology-in-sdlaf:reasoning south-park-ontology-in-sdlaf:south-park ;
+    south-park-ontology-in-sdlaf:label "has address" ;
+    south-park-ontology-in-sdlaf:propertyKind "datatype" ;
+    south-park-ontology-in-sdlaf:datatype "xsd:string" ;
+    south-park-ontology-in-sdlaf:domainClass "Person" ;
+    south-park-ontology-in-sdlaf:hasOneCurrentValue true ;
+    south-park-ontology-in-sdlaf:isSymmetric false ;
+    south-park-ontology-in-sdlaf:sortOrder 13 .
 
 # === Individuals: PageTexts ===
 

@@ -273,13 +273,29 @@
         "type": "raw",
         "nullable": false,
         "Description": "True when a fact states it is a Person. False when only a property's domain or range implies it: such a row follows from the facts and is not added by hand."
+      },
+      {
+        "name": "hasFavoriteColor",
+        "datatype": "string",
+        "type": "raw",
+        "nullable": true,
+        "Description": "has favorite color: the one current value. A property of the ontology; its other attributes are its ERBFields row."
+      },
+      {
+        "name": "hasAddress",
+        "datatype": "string",
+        "type": "raw",
+        "nullable": true,
+        "Description": "has address: the one current value. A property of the ontology; its other attributes are its ERBFields row."
       }
     ],
     "data": [
       {
         "PersonId": "Stan",
         "Thing": "Stan",
-        "IsAsserted": true
+        "IsAsserted": true,
+        "hasFavoriteColor": null,
+        "hasAddress": null
       }
     ]
   },
@@ -1713,6 +1729,54 @@
         "IsSymmetric": null,
         "IsTransitive": null,
         "SortOrder": null,
+        "ValueNodeLabel": null,
+        "CurrentValueWording": null,
+        "InputName": null,
+        "RecordKind": null,
+        "RecordOrder": null,
+        "InverseOf": null,
+        "SubPropertyOf": null,
+        "ChainFirst": null,
+        "ChainSecond": null,
+        "DisjointWith": null
+      },
+      {
+        "ERBFieldId": "Person.hasFavoriteColor",
+        "ERBTable": "Person",
+        "FieldName": "hasFavoriteColor",
+        "FieldType": "raw",
+        "Datatype": "string",
+        "IsPrimaryKey": false,
+        "Description": "has favorite color: the one current value. A property of the ontology; its other attributes are its ERBFields row.",
+        "Label": "has favorite color",
+        "IsUserAddable": true,
+        "IsSymmetric": false,
+        "IsTransitive": false,
+        "SortOrder": 12,
+        "ValueNodeLabel": null,
+        "CurrentValueWording": null,
+        "InputName": null,
+        "RecordKind": null,
+        "RecordOrder": null,
+        "InverseOf": null,
+        "SubPropertyOf": null,
+        "ChainFirst": null,
+        "ChainSecond": null,
+        "DisjointWith": null
+      },
+      {
+        "ERBFieldId": "Person.hasAddress",
+        "ERBTable": "Person",
+        "FieldName": "hasAddress",
+        "FieldType": "raw",
+        "Datatype": "string",
+        "IsPrimaryKey": false,
+        "Description": "has address: the one current value. A property of the ontology; its other attributes are its ERBFields row.",
+        "Label": "has address",
+        "IsUserAddable": true,
+        "IsSymmetric": false,
+        "IsTransitive": false,
+        "SortOrder": 13,
         "ValueNodeLabel": null,
         "CurrentValueWording": null,
         "InputName": null,

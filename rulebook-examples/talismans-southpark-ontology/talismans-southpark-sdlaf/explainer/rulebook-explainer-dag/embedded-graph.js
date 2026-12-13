@@ -846,7 +846,10 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {"name": "ValueIsIndividual", "datatype": "boolean", "type": "calculated", "nullable": true, "Description": "Its values are individuals of the town (an object property), not values such as a colour.", "formula": "=IF({{PropertyKind}} = \"object\", TRUE())"},
       {"name": "CountOfStatedFacts", "datatype": "integer", "type": "aggregation", "nullable": false, "Description": "Stated facts that use the property.", "formula": "=COUNTIFS(OtherFacts!{{Property}}, OtherProperties!{{OtherPropertyId}})"}
     ],
-    "data": []
+    "data": [
+      {"OtherPropertyId": "hasFavoriteColor", "Reasoning": "south-park", "Label": "has favorite color", "PropertyKind": "datatype", "Datatype": "xsd:string", "DomainClass": "Person", "RangeClass": null, "HasOneCurrentValue": true, "IsSymmetric": false, "SortOrder": 12},
+      {"OtherPropertyId": "hasAddress", "Reasoning": "south-park", "Label": "has address", "PropertyKind": "datatype", "Datatype": "xsd:string", "DomainClass": "Person", "RangeClass": null, "HasOneCurrentValue": true, "IsSymmetric": false, "SortOrder": 13}
+    ]
   },
   "FactPatterns": {
     "Description": "Where each kind of fact of her ontology lives in this model, and where each of her conclusions shows. This is the contract the two rulebooks are kept level by: tools/ontology-to-sdlaf.mjs fills this model's rows from her stated facts, tools/sdlaf-to-ontology.mjs states this model's rows as her facts, and a test holds the two to the same conclusions. Kinds: things (the table of individuals: its Label, SortOrder and Portrait are the thing's), portraits (the pictures, the same rows in both), class (an asserted class is a yes/no column), attribute (a value is a column), record (each statement is a row, the latest in effect), link (a row between two individuals; a flag when one table holds two properties, and when the table's rows are candidates: the flag then says which candidate is stated), other (carried word for word), properties (her properties no pattern names, as rows, so the model can say whatever her ontology can: its ObjectField words the property, its FlagField says its values are individuals), pairs (candidate rows: every ordered pair of another table's rows; with StartField and EndField, only two rows that meet, the first one's end being the second one's start; with WholeField, only where the source table has the row running from the first one's start to the second one's end, which the candidate then links to), lineage (the link the family tree is drawn by: its subject stands a generation above its object), conclusion and contradiction (the computed flag that says so), pending (a count of conclusions the rounds did not reach), switch (a rule's switch), total (a count of the whole town). A conclusion or a contradiction also names the rule that answers for it and the count that rolls it up.",
@@ -7420,4 +7423,4 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "WorldCases": "world case"
     }
   }
-}, stamp: "34b55b251da14b12" };
+}, stamp: "79ee5fe1e852a103" };

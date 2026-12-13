@@ -491,6 +491,18 @@ _ƒ signale une colonne calculée._
 | Value is Individual | Vrai lorsque le property kind est « object ». | _Its values are individuals of the town (an object property), not values such as a colour._ |
 | Count of Stated Facts | Le nombre de other facts liés à l'other property. | _Stated facts that use the property._ |
 
+<details open>
+<summary>Données d'exemple</summary>
+
+| Name ƒ | Label | Property Kind | Datatype | Domain Class | Range Class | Has One Current Value | Is Symmetric | Sort Order | Value is Individual ƒ | Count of Stated Facts ƒ |
+|---|---|---|---|---|---|---|---|---|---|---|
+| has favorite color | has favorite color | datatype | xsd:string | Person | — | true | false | 12 | — | 0 |
+| has address | has address | datatype | xsd:string | Person | — | true | false | 13 | — | 0 |
+
+_ƒ signale une colonne calculée._
+
+</details>
+
 | Terme | Description | Commentaire narratif |
 |------|-------------|-------------------|
 | **Fact Pattern** | Where each kind of fact of her ontology lives in this model, and where each of her conclusions shows. This is the contract the two rulebooks are kept level by: tools/ontology-to-sdlaf.mjs fills this model's rows from her stated facts, tools/sdlaf-to-ontology.mjs states this model's rows as her facts, and a test holds the two to the same conclusions. Kinds: things (the table of individuals: its Label, SortOrder and Portrait are the thing's), portraits (the pictures, the same rows in both), class (an asserted class is a yes/no column), attribute (a value is a column), record (each statement is a row, the latest in effect), link (a row between two individuals; a flag when one table holds two properties, and when the table's rows are candidates: the flag then says which candidate is stated), other (carried word for word), properties (her properties no pattern names, as rows, so the model can say whatever her ontology can: its ObjectField words the property, its FlagField says its values are individuals), pairs (candidate rows: every ordered pair of another table's rows; with StartField and EndField, only two rows that meet, the first one's end being the second one's start; with WholeField, only where the source table has the row running from the first one's start to the second one's end, which the candidate then links to), lineage (the link the family tree is drawn by: its subject stands a generation above its object), conclusion and contradiction (the computed flag that says so), pending (a count of conclusions the rounds did not reach), switch (a rule's switch), total (a count of the whole town). A conclusion or a contradiction also names the rule that answers for it and the count that rolls it up. | — |

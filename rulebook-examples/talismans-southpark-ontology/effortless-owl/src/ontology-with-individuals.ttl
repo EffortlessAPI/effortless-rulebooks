@@ -2401,7 +2401,7 @@ talismans-south-park-ontology-explainer:Properties
     rdfs:subClassOf [ a owl:Restriction ; owl:onProperty talismans-south-park-ontology-explainer:rangeClass ; owl:maxCardinality "1"^^xsd:nonNegativeInteger ] ;
     owl:hasKey ( erb:key ) .
 
-[] a owl:AllDifferent ; owl:distinctMembers ( talismans-south-park-ontology-explainer:isParentOf talismans-south-park-ontology-explainer:isChildOf talismans-south-park-ontology-explainer:isSpouseOf talismans-south-park-ontology-explainer:isFriendOf talismans-south-park-ontology-explainer:attends talismans-south-park-ontology-explainer:hasAge talismans-south-park-ontology-explainer:hasGradeLevel talismans-south-park-ontology-explainer:hasRole talismans-south-park-ontology-explainer:isGrandparentOf talismans-south-park-ontology-explainer:isA talismans-south-park-ontology-explainer:isAncestorOf ) .
+[] a owl:AllDifferent ; owl:distinctMembers ( talismans-south-park-ontology-explainer:isParentOf talismans-south-park-ontology-explainer:isChildOf talismans-south-park-ontology-explainer:isSpouseOf talismans-south-park-ontology-explainer:isFriendOf talismans-south-park-ontology-explainer:attends talismans-south-park-ontology-explainer:hasAge talismans-south-park-ontology-explainer:hasGradeLevel talismans-south-park-ontology-explainer:hasRole talismans-south-park-ontology-explainer:isGrandparentOf talismans-south-park-ontology-explainer:isA talismans-south-park-ontology-explainer:isAncestorOf talismans-south-park-ontology-explainer:hasFavoriteColor talismans-south-park-ontology-explainer:hasAddress ) .
 
 talismans-south-park-ontology-explainer:PropertyAxioms
     rdfs:subClassOf [ a owl:Restriction ; owl:onProperty talismans-south-park-ontology-explainer:kind ; owl:someValuesFrom talismans-south-park-ontology-explainer:FiringKinds ] ;
@@ -16767,6 +16767,32 @@ talismans-south-park-ontology-explainer:isAncestorOf a owl:NamedIndividual , tal
     talismans-south-park-ontology-explainer:isSymmetric false ;
     talismans-south-park-ontology-explainer:isTransitive true ;
     talismans-south-park-ontology-explainer:sortOrder 11 .
+
+talismans-south-park-ontology-explainer:hasFavoriteColor a owl:NamedIndividual , talismans-south-park-ontology-explainer:Properties ;
+    erb:key "hasFavoriteColor" ;
+    talismans-south-park-ontology-explainer:propertyId "hasFavoriteColor" ;
+    talismans-south-park-ontology-explainer:label "has favorite color" ;
+    talismans-south-park-ontology-explainer:propertyKind "datatype" ;
+    talismans-south-park-ontology-explainer:datatype "xsd:string" ;
+    talismans-south-park-ontology-explainer:isUserAddable true ;
+    talismans-south-park-ontology-explainer:hasOneCurrentValue true ;
+    talismans-south-park-ontology-explainer:isSymmetric false ;
+    talismans-south-park-ontology-explainer:isTransitive false ;
+    talismans-south-park-ontology-explainer:domainClass talismans-south-park-ontology-explainer:Person ;
+    talismans-south-park-ontology-explainer:sortOrder 12 .
+
+talismans-south-park-ontology-explainer:hasAddress a owl:NamedIndividual , talismans-south-park-ontology-explainer:Properties ;
+    erb:key "hasAddress" ;
+    talismans-south-park-ontology-explainer:propertyId "hasAddress" ;
+    talismans-south-park-ontology-explainer:label "has address" ;
+    talismans-south-park-ontology-explainer:propertyKind "datatype" ;
+    talismans-south-park-ontology-explainer:datatype "xsd:string" ;
+    talismans-south-park-ontology-explainer:isUserAddable true ;
+    talismans-south-park-ontology-explainer:hasOneCurrentValue true ;
+    talismans-south-park-ontology-explainer:isSymmetric false ;
+    talismans-south-park-ontology-explainer:isTransitive false ;
+    talismans-south-park-ontology-explainer:domainClass talismans-south-park-ontology-explainer:Person ;
+    talismans-south-park-ontology-explainer:sortOrder 13 .
 
 # === Individuals: PropertyAxioms ===
 

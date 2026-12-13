@@ -14280,6 +14280,32 @@ talismans-south-park-ontology-explainer:isAncestorOf a talismans-south-park-onto
     talismans-south-park-ontology-explainer:isTransitive true ;
     talismans-south-park-ontology-explainer:sortOrder 11 .
 
+talismans-south-park-ontology-explainer:hasFavoriteColor a talismans-south-park-ontology-explainer:Properties ;
+    erb:key "hasFavoriteColor" ;
+    talismans-south-park-ontology-explainer:propertyId "hasFavoriteColor" ;
+    talismans-south-park-ontology-explainer:label "has favorite color" ;
+    talismans-south-park-ontology-explainer:propertyKind "datatype" ;
+    talismans-south-park-ontology-explainer:datatype "xsd:string" ;
+    talismans-south-park-ontology-explainer:isUserAddable true ;
+    talismans-south-park-ontology-explainer:hasOneCurrentValue true ;
+    talismans-south-park-ontology-explainer:isSymmetric false ;
+    talismans-south-park-ontology-explainer:isTransitive false ;
+    talismans-south-park-ontology-explainer:domainClass talismans-south-park-ontology-explainer:Person ;
+    talismans-south-park-ontology-explainer:sortOrder 12 .
+
+talismans-south-park-ontology-explainer:hasAddress a talismans-south-park-ontology-explainer:Properties ;
+    erb:key "hasAddress" ;
+    talismans-south-park-ontology-explainer:propertyId "hasAddress" ;
+    talismans-south-park-ontology-explainer:label "has address" ;
+    talismans-south-park-ontology-explainer:propertyKind "datatype" ;
+    talismans-south-park-ontology-explainer:datatype "xsd:string" ;
+    talismans-south-park-ontology-explainer:isUserAddable true ;
+    talismans-south-park-ontology-explainer:hasOneCurrentValue true ;
+    talismans-south-park-ontology-explainer:isSymmetric false ;
+    talismans-south-park-ontology-explainer:isTransitive false ;
+    talismans-south-park-ontology-explainer:domainClass talismans-south-park-ontology-explainer:Person ;
+    talismans-south-park-ontology-explainer:sortOrder 13 .
+
 # === Individuals: PropertyAxioms ===
 
 talismans-south-park-ontology-explainer:inverse-isParentOf a talismans-south-park-ontology-explainer:PropertyAxioms ;

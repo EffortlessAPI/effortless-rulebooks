@@ -245,7 +245,9 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {"PropertyId": "hasRole", "Label": "has role", "PropertyKind": "datatype", "Datatype": "xsd:string", "IsUserAddable": true, "HasOneCurrentValue": true, "IsSymmetric": false, "IsTransitive": false, "DomainClass": "Student", "RangeClass": null, "SortOrder": 8, "ValueNodeLabel": "role value", "CurrentValueWording": "role", "InputName": null, "RecordKind": "role", "RecordOrder": 1, "Name": "has role"},
       {"PropertyId": "isGrandparentOf", "Label": "is grandparent of", "PropertyKind": "object", "Datatype": "", "IsUserAddable": false, "HasOneCurrentValue": false, "IsSymmetric": false, "IsTransitive": false, "DomainClass": null, "RangeClass": null, "SortOrder": 9, "ValueNodeLabel": null, "CurrentValueWording": null, "InputName": null, "RecordKind": null, "RecordOrder": null, "Name": "is grandparent of"},
       {"PropertyId": "isA", "Label": "is a", "PropertyKind": "type", "Datatype": "", "IsUserAddable": false, "HasOneCurrentValue": false, "IsSymmetric": false, "IsTransitive": false, "DomainClass": null, "RangeClass": null, "SortOrder": 10, "ValueNodeLabel": null, "CurrentValueWording": null, "InputName": null, "RecordKind": null, "RecordOrder": null, "Name": "is a"},
-      {"PropertyId": "isAncestorOf", "Label": "is ancestor of", "PropertyKind": "object", "Datatype": "", "IsUserAddable": false, "HasOneCurrentValue": false, "IsSymmetric": false, "IsTransitive": true, "DomainClass": null, "RangeClass": null, "SortOrder": 11, "ValueNodeLabel": null, "CurrentValueWording": null, "InputName": null, "RecordKind": null, "RecordOrder": null, "Name": "is ancestor of"}
+      {"PropertyId": "isAncestorOf", "Label": "is ancestor of", "PropertyKind": "object", "Datatype": "", "IsUserAddable": false, "HasOneCurrentValue": false, "IsSymmetric": false, "IsTransitive": true, "DomainClass": null, "RangeClass": null, "SortOrder": 11, "ValueNodeLabel": null, "CurrentValueWording": null, "InputName": null, "RecordKind": null, "RecordOrder": null, "Name": "is ancestor of"},
+      {"PropertyId": "hasFavoriteColor", "Label": "has favorite color", "PropertyKind": "datatype", "Datatype": "xsd:string", "IsUserAddable": true, "HasOneCurrentValue": true, "IsSymmetric": false, "IsTransitive": false, "DomainClass": "Person", "RangeClass": null, "SortOrder": 12, "ValueNodeLabel": null, "CurrentValueWording": null, "InputName": null, "RecordKind": null, "RecordOrder": null, "Name": "has favorite color"},
+      {"PropertyId": "hasAddress", "Label": "has address", "PropertyKind": "datatype", "Datatype": "xsd:string", "IsUserAddable": true, "HasOneCurrentValue": true, "IsSymmetric": false, "IsTransitive": false, "DomainClass": "Person", "RangeClass": null, "SortOrder": 13, "ValueNodeLabel": null, "CurrentValueWording": null, "InputName": null, "RecordKind": null, "RecordOrder": null, "Name": "has address"}
     ]
   },
   "PropertyAxioms": {
@@ -80377,4 +80379,4 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "ERBDiscountTiers": "ERB discount tier"
     }
   }
-}, stamp: "bac575e9e44ae5ff" };
+}, stamp: "137177a88fbf85d2" };

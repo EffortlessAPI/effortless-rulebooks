@@ -2097,7 +2097,7 @@ ERB_TABLES = [
         {'field': 'property_is_individual', 'target': 'other_properties', 'return': 'value_is_individual', 'key': 'property', 'match': 'other_property_id'},],
      'aggregations': [
         {'field': 'reverse_stated_count', 'op': 'COUNTIFS', 'table': 'other_facts', 'criteria': [('pair_key', 'field', 'reverse_key')]},]},
-    {'name': 'OtherProperties', 'file': 'other_properties', 'rulebook_rows': 0, 'key': 'other_property_id',
+    {'name': 'OtherProperties', 'file': 'other_properties', 'rulebook_rows': 2, 'key': 'other_property_id',
      'compute': compute_other_properties_fields,
      'fields': ['other_property_id', 'name', 'reasoning', 'label', 'property_kind', 'datatype', 'domain_class', 'range_class', 'has_one_current_value', 'is_symmetric', 'sort_order', 'value_is_individual', 'count_of_stated_facts'],
      'datatypes': {'name': 'string', 'value_is_individual': 'boolean', 'count_of_stated_facts': 'integer'},

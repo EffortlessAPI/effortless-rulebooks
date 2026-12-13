@@ -1,6 +1,7 @@
 @prefix south-park-ontology-in-sdlaf: <https://example.org/south-park-ontology-in-sdlaf#> .
 @prefix erb: <https://effortlessapi.com/ns/erb#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 @prefix sh: <http://www.w3.org/ns/shacl#> .
 
 # === Individuals: Ancestries ===
@@ -4580,6 +4581,32 @@ south-park-ontology-in-sdlaf:Randy-isSpouseOf-Sharon a south-park-ontology-in-sd
     south-park-ontology-in-sdlaf:reasoning south-park-ontology-in-sdlaf:south-park ;
     south-park-ontology-in-sdlaf:partnerA south-park-ontology-in-sdlaf:Individuals-Randy ;
     south-park-ontology-in-sdlaf:partnerB south-park-ontology-in-sdlaf:Individuals-Sharon .
+
+# === Individuals: OtherProperties ===
+
+south-park-ontology-in-sdlaf:hasFavoriteColor a south-park-ontology-in-sdlaf:OtherProperties ;
+    erb:key "hasFavoriteColor" ;
+    south-park-ontology-in-sdlaf:otherPropertyId "hasFavoriteColor" ;
+    south-park-ontology-in-sdlaf:reasoning south-park-ontology-in-sdlaf:south-park ;
+    south-park-ontology-in-sdlaf:label "has favorite color" ;
+    south-park-ontology-in-sdlaf:propertyKind "datatype" ;
+    south-park-ontology-in-sdlaf:datatype "xsd:string" ;
+    south-park-ontology-in-sdlaf:domainClass "Person" ;
+    south-park-ontology-in-sdlaf:hasOneCurrentValue true ;
+    south-park-ontology-in-sdlaf:isSymmetric false ;
+    south-park-ontology-in-sdlaf:sortOrder 12 .
+
+south-park-ontology-in-sdlaf:hasAddress a south-park-ontology-in-sdlaf:OtherProperties ;
+    erb:key "hasAddress" ;
+    south-park-ontology-in-sdlaf:otherPropertyId "hasAddress" ;
+    south-park-ontology-in-sdlaf:reasoning south-park-ontology-in-sdlaf:south-park ;
+    south-park-ontology-in-sdlaf:label "has address" ;
+    south-park-ontology-in-sdlaf:propertyKind "datatype" ;
+    south-park-ontology-in-sdlaf:datatype "xsd:string" ;
+    south-park-ontology-in-sdlaf:domainClass "Person" ;
+    south-park-ontology-in-sdlaf:hasOneCurrentValue true ;
+    south-park-ontology-in-sdlaf:isSymmetric false ;
+    south-park-ontology-in-sdlaf:sortOrder 13 .
 
 # === Individuals: PageTexts ===
 

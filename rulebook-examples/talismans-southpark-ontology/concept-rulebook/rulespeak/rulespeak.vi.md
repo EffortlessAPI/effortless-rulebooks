@@ -33,13 +33,15 @@ _This ontology in the concept form: a table of individuals, a table per class, a
 | **Person** | The class Person: one row per individual that belongs to it. Its label and place are its ERBTables row. | — |
 | Thing | Thuộc tính đã được định nghĩa. | _The individual's row in Things._ |
 | Is Asserted | Đúng khi chuỗi rỗng. | _True when a fact states it is a Person. False when only a property's domain or range implies it: such a row follows from the facts and is not added by hand._ |
+| has Favorite Color | Thuộc tính đã được định nghĩa. | _has favorite color: the one current value. A property of the ontology; its other attributes are its ERBFields row._ |
+| has Address | Thuộc tính đã được định nghĩa. | _has address: the one current value. A property of the ontology; its other attributes are its ERBFields row._ |
 
 <details open>
 <summary>Dữ liệu mẫu</summary>
 
-| Is Asserted |
-|---|
-| true |
+| Is Asserted | has Favorite Color | has Address |
+|---|---|---|
+| true | — | — |
 
 </details>
 
