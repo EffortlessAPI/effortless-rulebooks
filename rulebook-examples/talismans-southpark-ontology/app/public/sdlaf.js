@@ -892,19 +892,28 @@
     </article>`;
   }
   function renderPeople() {
-    $('cards').innerHTML = `<datalist id="names">${things().rows.map((r) => `<option value="${esc(r.Label)}">`).join('')}</datalist>` + things().rows.map(card).join('');
+    $('cards').innerHTML = `<datalist id="names">${nameOptions()}</datalist>` + things().rows.map(card).join('');
   }
 
+  // The portraits nobody wears yet are people who could be named: a name that is theirs (as the cast writes it, Cartman, or the portrait's own name)
+  // is that individual, wearing the portrait (owner, 2026-12-13: "the dropdown when setting an object should assume that it is an individual if it
+  // matches one of the named portraits in the rulebook"), and the suggestions under every field that takes an object offer them.
+  const portraitLabel = (row) => String(row[portraitTable().key]).replace(/([a-z0-9])([A-Z])/g, '$1 $2');
+  const namedPortrait = (typed) => { const k = String(typed).trim().toLowerCase(); return k ? joinable().find((r) => portraitLabel(r).toLowerCase() === k || String(r.DisplayName || '').toLowerCase() === k) : undefined; };
+  const nameOptions = (skip = []) => [...things().rows.filter((r) => !skip.includes(String(r[things().key]))).map((r) => r.Label), ...joinable().map(portraitLabel)].map((n) => `<option value="${esc(n)}">`).join('');
   // A name a reader typed: the individual it is, or the edits that make a new one.
-  function named(label, edits) {
+  function named(typed, edits) {
     const t = things();
-    const found = t.rows.find((r) => r.Label === label);
+    const found = t.rows.find((r) => r.Label === typed);
     if (found) return String(found[t.key]);
+    const portrait = namedPortrait(typed), label = portrait ? portraitLabel(portrait) : typed;
+    const there = portrait && t.rows.find((r) => r.Label === label);
+    if (there) return String(there[t.key]);
     const base = label.replace(/[^A-Za-z0-9]+/g, '') || 'Thing';
     let id = base;
     for (let n = 2; t.rows.some((r) => String(r[t.key]) === id) || edits.some((e) => e.values?.[t.key] === id); n++) id = `${base}-${n}`;
     const last = Math.max(0, ...t.rows.map((r) => r.SortOrder || 0), ...edits.map((e) => e.values?.SortOrder || 0));
-    edits.push({ op: 'insert', table: t.name, values: { [t.key]: id, Label: label, SortOrder: last + 1, ...worldLink(t) } });
+    edits.push({ op: 'insert', table: t.name, values: { [t.key]: id, Label: label, SortOrder: last + 1, ...worldLink(t), ...(portrait ? { [portraitLink()]: String(portrait[portraitTable().key]) } : {}) } });
     return id;
   }
   // The edits that state one link of a pattern between two individuals.
@@ -1378,7 +1387,7 @@
     // there, the others it could point at.
     menu.classList.toggle('compact', GRAPH);
     const others = !GRAPH || !fact ? '' : `<label class="menu-retarget"><span>${esc(T('link-retarget', { start: `${nameOf(s)} ${fact.p.Wording}` }))}</span><input type="text" data-link-to list="link-names" autocomplete="off" placeholder="${esc(T('add-fact-placeholder'))}">` +
-      `<datalist id="link-names">${things().rows.filter((r) => ![s, o].includes(String(r[things().key]))).map((r) => `<option value="${esc(r.Label)}">`).join('')}</datalist></label>`;
+      `<datalist id="link-names">${nameOptions([s, o])}</datalist></label>`;
     const icon = (d) => `<svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path d="${d}"/></svg>`;
     if (GRAPH) menu.innerHTML = `<p class="menu-title"><span>${esc(fact ? `${nameOf(s)} ${fact.p.Wording} ${nameOf(o)}` : T('link-menu-title', { s: nameOf(s), o: nameOf(o) }))}</span>` +
       (fact ? `<button type="button" class="icon danger" data-link-remove="1" title="${esc(T('link-remove'))}" aria-label="${esc(T('link-remove'))}">${icon('M3 4.5h10M6.5 4.5V3h3v1.5M4.5 4.5l.6 8.5h5.8l.6-8.5M6.8 7v4M9.2 7v4')}</button>` : '') +

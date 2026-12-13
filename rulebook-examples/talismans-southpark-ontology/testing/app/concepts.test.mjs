@@ -60,7 +60,7 @@ for (const engine of ['typescript', 'postgres', 'owl']) {
       assert.deepEqual([role(view, 'Things'), role(view, 'Person'), role(view, 'isParentOf'), role(view, 'hasAge'), role(view, 'ERBTables')],
         ['individuals', 'class', 'relationship', 'values', 'attributes']);
       assert.deepEqual(rows(view, 'isParentOf').map((r) => `${r.Subject}>${r.Object}`), ['Marvin>Randy', 'Randy>Stan', 'Randy>Shelly']);
-      assert.deepEqual(row(view, 'Person', 'Stan'), { PersonId: 'Stan', Thing: 'Stan', IsAsserted: true });
+      assert.deepEqual(row(view, 'Person', 'Stan'), { PersonId: 'Stan', Thing: 'Stan', IsAsserted: true, hasFavoriteColor: null, hasAddress: null });   // the street's two: a color and a physical address, said by nobody
       // The domain of hasGradeLevel and hasRole is Student (this rebuild's swap; her page's is Person), so their columns are Student's.
       assert.deepEqual(row(view, 'Student', 'Stan'), { StudentId: 'Stan', Thing: 'Stan', IsAsserted: false, hasGradeLevel: 4, hasRole: 'Student' });
       const parent = row(view, 'ERBTables', 'isParentOf');
@@ -101,6 +101,7 @@ for (const engine of ['typescript', 'postgres', 'owl']) {
       page = await api('GET', '/api/page');
       assert.ok(page.properties.some((p) => p.label === 'performs at'), 'the Add fact form offers the new property');
       assert.ok(facts(page).includes('Kyle performs at Lollapalooza'));
+      page = (await api('POST', '/api/rules/domain/switch', { on: false })).page;      // (the seed has it on)
       assert.ok(!conclusions(page).includes('Lollapalooza is a Concert'), 'with the rule off the page concludes nothing');
       page = (await api('POST', '/api/rules/domain/switch', { on: true })).page;
       assert.ok(conclusions(page).includes('Lollapalooza is a Concert'), 'the domain and range rule reads the new range');

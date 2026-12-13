@@ -92,6 +92,24 @@ test('the header scrolls off the top with the page, and the street fills the who
   } finally { await page.close(); app.stop(); }
 });
 
+test('the street\'s note about the stop is yellow with an x; closed, it is a question mark that opens it again (owner, 2026-12-13)', async () => {
+  const app = await startApp({ engine: 'typescript', port: PORT, env: env() });
+  const page = await openPage(`${BASE}/v2/?stop=southpark`);
+  try {
+    await page.size(1500, 900);
+    await page.until(inFrame('stop-editor', `d.querySelector('.stop-words-text b')`), 'the note');
+    assert.equal(await page.run(inFrame('stop-editor', `getComputedStyle(d.querySelector('.stop-words-text')).backgroundColor`)), 'rgb(255, 243, 168)', 'the note is yellow');
+    assert.equal(await page.run(inFrame('stop-editor', `d.querySelector('.stop-words-text .words-toggle').textContent`)), '×', 'with an x');
+    const width = await page.run(inFrame('stop-editor', `Math.round(d.querySelector('.stop-words').getBoundingClientRect().width)`));
+    await page.run(inFrame('stop-editor', `d.querySelector('.words-toggle').click()`));
+    await page.until(inFrame('stop-editor', `d.querySelector('.stop-words-text.closed .words-toggle')?.textContent === '?'`), 'a question mark where the note was');
+    assert.equal(await page.run(inFrame('stop-editor', `d.querySelector('.stop-words-text b')`)), null, 'the note is gone');
+    assert.ok(await page.run(inFrame('stop-editor', `Math.round(d.querySelector('.stop-words').getBoundingClientRect().width) < ${width} / 2`)), 'and it takes the room of a question mark, not of a house');
+    await page.run(inFrame('stop-editor', `d.querySelector('.words-toggle').click()`));
+    await page.until(inFrame('stop-editor', `d.querySelector('.stop-words-text b')?.textContent === '1 South Park'`), 'the note comes back');
+  } finally { await page.close(); app.stop(); }
+});
+
 test('every stop is the same page: its editor on the left, the town\'s graph on the right, the next stop one click away', async () => {
   const app = await startApp({ engine: 'typescript', port: PORT, env: env() });
   const { stops } = await app.api('GET', '/api/stops');
@@ -111,7 +129,7 @@ test('every stop is the same page: its editor on the left, the town\'s graph on 
       assert.equal(await page.run(`document.getElementById('stop-editor').getAttribute('src')`), stop.EditorPath, `${stop.StopId}: the left side is the page its row names`);
       assert.equal(await page.run(`document.getElementById('next').getAttribute('href')`), `/v2/?stop=${next.StopId}`, `${stop.StopId}: Next goes to ${next.StopId}`);
       assert.ok((await page.run(`document.getElementById('next').textContent`)).includes(next.Label));
-      await page.until(inFrame('stop-town', `d.querySelectorAll('#graph image').length === 7`), `${stop.StopId}: the town's graph, with its seven portraits, on the right`);
+      await page.until(inFrame('stop-town', `d.querySelectorAll('#graph image').length === 8`), `${stop.StopId}: the town's graph, with its eight portraits, on the right`);
       assert.equal(await page.run(inFrame('stop-town', `getComputedStyle(d.querySelector('.town-main')).display`)), 'none', 'the graph alone: the town\'s cards are not drawn beside it');
       assert.equal(await page.run(inFrame('stop-town', `getComputedStyle(d.querySelector('.app-header .band')).display`)), 'none', 'a page in a frame draws no header band of its own');
       // The stop's file: a button for each of the header's own controls, wearing its words.
@@ -275,7 +293,7 @@ test('the graph beside a stop: from blank, an arrow drawn from a ring states a l
   const stated = async () => (await app.api('GET', '/api/page')).facts.filter((f) => f.is_in_effect).map((f) => `${f.subject} ${f.property} ${f.object_text}`).sort();
   const menu = (expression) => town(`(() => { const m = d.getElementById('link-menu'); return m && !m.hidden ? (${expression}) : null; })()`);
   try {
-    await page.until(town(`d.querySelectorAll('#graph .node.waiting').length === 7`), 'a blank town: nobody is linked, so all seven wait under the picture');
+    await page.until(town(`d.querySelectorAll('#graph .node.waiting').length === 8`), 'a blank town: nobody is linked, so all eight wait under the picture');
     assert.deepEqual(await stated(), []);
     assert.equal(await page.run(town(`getComputedStyle(d.querySelector('#rules .rule-desc')).display`)), 'none', 'the rule switches are drawn without their descriptions');
 
@@ -309,7 +327,7 @@ test('the graph beside a stop: from blank, an arrow drawn from a ring states a l
     await page.run(fire('pointerup', randy, '#graph'));
     await page.until(menu('true'), 'the menu a third time');
     await page.run(menu(`[...m.querySelectorAll('[data-link-as]')].find((b) => b.textContent === 'Marvin is parent of Randy').click() || true`));
-    await page.until(town(`d.querySelectorAll('#graph .node.waiting').length === 5 && d.querySelectorAll('#graph .edge').length === 1`), 'two people and one link in the picture; five still wait');
+    await page.until(town(`d.querySelectorAll('#graph .node.waiting').length === 6 && d.querySelectorAll('#graph .edge').length === 1`), 'two people and one link in the picture; six still wait');
     assert.deepEqual(await stated(), ['Marvin isParentOf Randy']);
     // The left side follows: her page lists the fact as stated.
     await page.until(inFrame('stop-editor', `[...d.querySelectorAll('#facts input[type="checkbox"]')].filter((x) => x.checked).length === 1`), 'her page, on the left, shows the one fact ticked');

@@ -38,6 +38,9 @@
   const STAND = 0.067, TRANSIT = 0.035;      // 2 s at the slowest speed standing at the front; the walk in through the door, round behind the wall and out to the playground
   const schoolTimes = () => { const t1 = ARRIVE + STAND, t2 = t1 + TRANSIT, t4 = BELL - STAND, t3 = t4 - TRANSIT; return { t1, t2, t3, t4 }; };
   const PALETTE = ['#f2b8a2', '#a9d3ff', '#c9e4a3', '#f7e08a', '#d9b8f0', '#9fe0d6'];
+  const WORDS_KEY = 'southpark.street.words';
+  let wordsClosed = false;
+  try { wordsClosed = localStorage.getItem(WORDS_KEY) === 'closed'; } catch { /* a private window */ }
   let stopWords = null;                // a stop's own words (its number and name, and what it shows), when this page is a stop's: they take the place of one more house in the row
   let plan = null, L = null, playing = true, level = 0, speed = 2, u = 0.05, day = 1, last = 0;
   const SPEEDS = [2, 4, 10];       // three speeds: the one it starts at, faster (>>), fastest (>>>); the button after fastest is back to the first
@@ -142,8 +145,11 @@
     let x = 40;
     houses.forEach((h, i) => { const all = [...h.members, ...h.guests]; h.i = i; h.x = x; h.cx = x + h.w / 2; x += h.w + 30; h.spots = Object.fromEntries(all.map((m, j) => [m, { x: h.cx + (j - (all.length - 1) / 2) * Math.min(56, (h.w - 44) / Math.max(1, all.length)), y: LAWN_Y }])); });
     // The stop's words stand in the row as one more house, as wide as a small one, so they never cover a house.
-    const words = stopWords ? { x, w: 176 } : null;
+    const words = stopWords ? { x, w: wordsClosed ? 44 : 176 } : null;
     if (words) x += words.w + 30;
+    // To the right of the houses, a playground of the street's own (the school's are at the schools): the friends who go to a school come here after it, and play.
+    const park = { x0: x, k: 1.1, w: 150 * 1.1 };
+    x += park.w + 30;
     const row1End = x + 10;
     x = 70;                           // the second row starts further in: there is an alley at the side of every building, where the children cross over
     // The street's other structures, in the cast's order: a school has a playground beside it, a plain building has none.
@@ -157,7 +163,7 @@
     // They stand in front of the school, to the right of the front door: the bus's place is to the left of it.
     schools.forEach((s) => { s.lotX = s.cx - 22 - 48; s.spots = Object.fromEntries(s.students.map((m, j) => [m, { x: s.cx + 34 + j * 34, y: LAWN_Y + DY }])); });
     const W = Math.max(560, row1End, x) + 110, RX = W - 74;       // the street's right side runs down at RX
-    L = { pads: [], W, RX, DY, words, houses, schools, buildings, home: new Map(), school: new Map(), paths: new Map(), buses: new Map() };
+    L = { pads: [], W, RX, DY, words, park, players: new Map(), houses, schools, buildings, home: new Map(), school: new Map(), paths: new Map(), buses: new Map() };
     // Where each lives inside a house (up to four): children upstairs, parents downstairs, in the corners; anybody over that shares a corner.
     for (const h of houses) {
       const kids = [...h.members, ...h.guests].filter((m) => (plan.parents[m] || []).some((p) => h.members.includes(p) || h.guests.includes(p)) || h.guests.includes(m));
@@ -184,6 +190,17 @@
       longest.push(polyLength(walk));
     }
     L.pace = Math.max(300, ...longest) / 0.12;       // how far somebody walks in a whole day: the longest walk takes 0.12 of it
+    // After school the friends go to the park: whoever goes to a school and has a friend (friends both ways) who does too. From the front of the school
+    // they cross at the side of it, go along the sidewalk to the park, play, and walk home from it (all of it in the time between the bell and home time:
+    // the walks are quicker when the park is far, so there is always some time to play).
+    const players = [...L.school.keys()].filter((m) => (plan.friends[m] || []).some((f) => L.school.has(f)));
+    players.forEach((m, slot) => {
+      const s = L.school.get(m), b = s.spots[m], a = L.home.get(m).spots[m], at0 = playAt(slot, 0, park.x0, 252, park.k), px = park.x0 + park.w / 2;
+      const path1 = [b, { x: b.x, y: WALK_Y + DY }, { x: s.zx, y: WALK_Y + DY }, { x: s.zx, y: WALK_Y }, { x: px, y: WALK_Y }, { x: at0.x, y: at0.y }];
+      const path2 = [{ x: at0.x, y: at0.y }, { x: px, y: WALK_Y }, { x: a.x, y: WALK_Y }, a];
+      const walks = (polyLength(path1) + polyLength(path2)) / L.pace, f = Math.min(1, 0.1 / walks);
+      L.players.set(m, { slot, path1, path2, t1: polyLength(path1) / L.pace * f, t2: polyLength(path2) / L.pace * f });
+    });
     // A bus stays on the street, which is a U round the right side, and keeps to its right (the lanes are the halves of each road). It leaves its
     // place in front of the school (to the left of the front door), goes to the end of the street under the second row, turns round, goes
     // east, up the right side and west along the road under the houses (a stop at each house with a child, nearest the right side first),
@@ -228,8 +245,19 @@
     return parked;
   }
 
-  // Where somebody is at the moment u of the day, and how they got there: 'home', 'walk', 'ride' (on the bus) or 'school'.
+  // Where somebody is at the moment u of the day, and how they got there: 'home', 'walk', 'ride' (on the bus), 'school' or 'park'. A friend who
+  // goes to a school goes to the park when the school is out (the bus does not take them), plays there, and walks home from it.
+  const PARK_HOME_BY = HOME_BY - 0.015;
   function where(id, at) {
+    const g = L.players.get(id);
+    if (!g || at < BELL) return routine(id, at);
+    const start = BELL + g.t1, back = Math.max(start, PARK_HOME_BY - g.t2);
+    if (at < start) return { ...along(g.path1, (at - BELL) / g.t1), mode: 'walk', s: 1 };
+    if (at < back) return { ...g.path1.at(-1), mode: 'park', s: 1 };
+    if (at < PARK_HOME_BY) return { ...along(g.path2, (at - back) / g.t2), mode: 'walk', s: 1 };
+    return { ...L.home.get(id).spots[id], mode: 'home', s: 1 };
+  }
+  function routine(id, at) {
     const home = L.home.get(id), a = home.spots[id], s = L.school.get(id);
     if (!s) return { ...a, mode: 'home', s: 1 };
     const b = s.spots[id], bus = L.buses.get(s.id);
@@ -326,6 +354,7 @@
     // seesaw
     mk('polygon', { points: `${x0 + 122},236 ${x0 + 128},226 ${x0 + 134},236`, fill: '#6b4a2b', stroke: '#1c2a3a', 'stroke-width': 1.5 }, g);
     mk('line', { x1: x0 + 114, x2: x0 + 142, y1: 230, y2: 222, ...ink, 'stroke-width': 3 }, g);
+    return g;
   }
   // The bus's parking lot, in front of the playground (a big school sends a bus): asphalt, painted bays, a sign.
   function parkingLot(parent, x0) {
@@ -510,11 +539,25 @@
       }
       h.windows = [h.x + 14, h.x + h.w - 36].map((wx) => mk('rect', { class: 'window', x: wx, y: h.top + 14, width: 22, height: 20 }, g));
     }
+    // The park: a playground of the street's own to the right of the houses, with a sign (the friends who go to a school play here after it).
+    { const g = playground(layers.places, L.park.x0, L.park.k); g.classList.add('park'); g.querySelector('title').textContent = 'The park: the friends who go to a school play here after it'; }
+    { const sign = mk('text', { class: 'sign park-name', x: L.park.x0 + L.park.w / 2, y: 252 - 66 }, layers.places); sign.textContent = 'Park'; }
     if (L.words) {
       const fo = mk('foreignObject', { class: 'stop-words', x: L.words.x, y: HOUSE_TOP - 20, width: L.words.w, height: 252 - HOUSE_TOP + 20 }, layers.places);
+      // A yellow note with an x: closed, it is a yellow question mark in the same place, and the note comes back when that is pressed (kept in this browser).
       const box = document.createElement('div');
-      box.className = 'stop-words-text';
-      box.innerHTML = `<b>${esc(stopWords.title)}</b> <span>${esc(stopWords.text)}</span>`;
+      if (wordsClosed) {
+        box.className = 'stop-words-text closed';
+        box.innerHTML = `<button type="button" class="words-toggle" aria-label="What this page is" title="${esc(`${stopWords.title}: ${stopWords.text}`)}">?</button>`;
+      } else {
+        box.className = 'stop-words-text';
+        box.innerHTML = `<button type="button" class="words-toggle" aria-label="Close this note" title="Close this note: a question mark opens it again">×</button><b>${esc(stopWords.title)}</b> <span>${esc(stopWords.text)}</span>`;
+      }
+      box.querySelector('button').addEventListener('click', () => {
+        wordsClosed = !wordsClosed;
+        try { localStorage.setItem(WORDS_KEY, wordsClosed ? 'closed' : 'open'); } catch { /* not kept */ }
+        layout(); drawStatic(); syncPeople(); notes();        // the slot in the row of houses is as wide as the note now
+      });
       fo.appendChild(box);
     }
     for (const st of [...L.schools, ...L.buildings]) STRUCTURES[st.kind](st);
@@ -909,8 +952,14 @@
     return [{ x: b.x, y: b.y }, { x: s.cx, y: LAWN_Y + DY }, { x: s.cx, y: 232 + DY }, { x: s.cx, y: row }, { x: s.x + s.w - 14, y: row }, { x: s.x + s.w - 14, y: 240 + DY }, { x: s.x + s.w + 8, y: 244 + DY }, { x: x0 + 8, y: 238 + DY }];
   }
   function playSpot(id, sec) {
-    const s = L.school.get(id), j = Math.max(0, s.students.indexOf(id)), k = s.play / 150, x0 = s.x + s.w + 10, ph = j * 1.9;
-    const at = (lx, ly) => ({ x: x0 + lx * k, y: 252 + DY + (ly - 252) * k, s: 0.5 + 0.12 * k });
+    const s = L.school.get(id);
+    return playAt(Math.max(0, s.students.indexOf(id)), sec, s.x + s.w + 10, 252 + DY, s.play / 150);
+  }
+  // Where the j-th child at a playground (its sand begins at x0, on the line y0, as big as k times the drawing of it) is at the moment `sec`: on a swing, on the
+  // slide, on the seesaw, or running about.
+  function playAt(j, sec, x0, y0, k) {
+    const ph = j * 1.9;
+    const at = (lx, ly) => ({ x: x0 + lx * k, y: y0 + (ly - 252) * k, s: 0.5 + 0.12 * k });
     const lerp = (a, b, f) => a + (b - a) * f;
     switch (j % 6) {
       case 0: case 1: { const a = Math.sin(sec * 2.3 + ph); return at((j % 6 ? 36 : 20) + a * 8, 213 + (1 - Math.cos(a)) * 6); }            // a swing
@@ -937,8 +986,11 @@
       sun.setAttribute('fill', daytime ? '#ffe27a' : '#f4f1d0');
       sun.setAttribute('cx', 40 + f * (L.W - 80)); sun.setAttribute('cy', 150 - Math.sin(Math.PI * clamp01(f)) * 100);
     }
-    $('when').textContent = `Day ${day} · ${String(Math.floor(hour % 24)).padStart(2, '0')}:${String(Math.floor((hour % 1) * 60)).padStart(2, '0')} · ${phaseOf(u)}`;
-    if (document.activeElement !== $('clock')) $('clock').value = u;
+    const clock = `Day ${day} · ${String(Math.floor(hour % 24)).padStart(2, '0')}:${String(Math.floor((hour % 1) * 60)).padStart(2, '0')} · ${phaseOf(u)}`;
+    $('wall-clock').title = `${clock}. The day runs at ${speed}x: press to ${level > 0 ? 'slow it down' : 'make it the fastest'}.`;
+    $('wall-clock').dataset.time = clock;
+    $('hour-hand').setAttribute('transform', `rotate(${((hour % 12) / 12) * 360})`);
+    $('minute-hand').setAttribute('transform', `rotate(${(hour % 1) * 360})`);
     const alpha = 1 - Math.exp(-dt * 14), home = new Set();
     // The buses first (the children who ride are in them): where each is and which way it points (it turns gradually, through every angle: it is
     // drawn for the angle it has), and the windows the riders show at.
@@ -1004,12 +1056,13 @@
         goal = phase === 1 ? along(path, (u - t1) / TRANSIT) : phase === 3 ? along([...path].reverse(), (u - t3) / TRANSIT) : playSpot(id, performance.now() / 1000);
         if (phase === 2) goal = playSpot(id, performance.now() / 1000);
       }
+      if (t.mode === 'park') goal = playAt(L.players.get(id).slot, performance.now() / 1000, L.park.x0, 252, L.park.k);
       if (t.mode === 'home') { goal = p.inside ? nest : door; if (!p.inside && near(p.cur, door)) p.inside = true; }
       else if (p.inside) { goal = door; if (near(p.cur, door)) p.inside = false; }
       if (drag?.id === id) p.cur = { x: drag.pos.x, y: drag.pos.y - 6 };            // carried by the pointer
       else if (!p.hold) { p.cur.x += (goal.x - p.cur.x) * alpha; p.cur.y += (goal.y - p.cur.y) * alpha; }
       // How big they are comes from how far out of the house they are: small inside, full size on the lawn.
-      const grown = drag?.id === id || sch ? 1 : Math.max(0, Math.min(1, (p.cur.y - nest.y) / (LAWN_Y - nest.y)));
+      const grown = drag?.id === id || sch || t.mode === 'park' ? 1 : Math.max(0, Math.min(1, (p.cur.y - nest.y) / (LAWN_Y - nest.y)));
       // Behind a school's wall (in it, and not yet out at the side) they show only at its windows and door.
       let clipId = null;
       for (const s2 of L.schools) if (p.cur.x >= s2.x && p.cur.x <= s2.x + s2.w && p.cur.y < 246 + DY && p.cur.y > (s2.big ? 122 : 186) + DY) { clipId = s2.clipId; break; }
@@ -1017,7 +1070,7 @@
       const yard = sch?.play && p.cur.x > sch.x + sch.w;
       // (the play spot's own size only for somebody who is at one: a child still inside the house when the day is moved into
       // play time is on the way to the front door, which has no size, and a size that is not a number stays one for good)
-      const atPlay = sch && phase === 2 && goal.s !== undefined;
+      const atPlay = (t.mode === 'park' || (sch && phase === 2)) && goal.s !== undefined;
       const wantSize = clipId ? 0.5 : (sch?.play && phase >= 1) && yard ? 0.5 + 0.12 * sch.play / 150 : atPlay ? goal.s : INSIDE + (1 - INSIDE) * grown;
       p.size = p.size === undefined ? wantSize : p.size + (wantSize - p.size) * alpha;
       const size = p.size;
@@ -1075,26 +1128,28 @@
     } catch (err) { console.error(err); say(err.message); e.target.value = lastView.tables.Reasoning.rows[0].BigSchoolMinSize; }
   });
   const guard = () => refresh().catch((e) => { console.error(e); say(e.message); });
-  $('play').addEventListener('click', () => { playing = !playing; $('play').textContent = playing ? 'Pause' : 'Play'; $('play').setAttribute('aria-pressed', String(playing)); });
-  // Three speeds, and the button says the one the day is at: > is normal (2x, where it starts), >> is fast (4x), >>> is fastest (10x); each press goes to the
-  // next, and after the fastest it is back to normal. Kept in this browser.
+  // The day goes at one of three speeds (2x, 4x, 10x), kept in this browser. The clock in the corner of the scene is the control: each press slows the day down one
+  // step, and after the slowest it is the fastest again.
   const SPEED_KEY = 'southpark.street.speed';
-  const LABELS = [['>', 'Normal speed (the day runs at 2x). Press for faster.'], ['>>', 'Fast (4x). Press for fastest.'], ['>>>', 'Fastest (10x). Press to go back to normal.']];
   try { level = Math.max(0, Math.min(2, Number(localStorage.getItem(SPEED_KEY)) || 0)); } catch { /* a private window: not kept */ }
   const setSpeed = () => {
     speed = SPEEDS[level];
-    const b = $('ff'); b.textContent = LABELS[level][0]; b.title = LABELS[level][1]; b.setAttribute('aria-label', LABELS[level][1]); b.setAttribute('aria-pressed', String(level > 0)); b.dataset.level = String(level);
+    const b = $('wall-clock');
+    b.dataset.level = String(level);
+    b.dataset.speed = String(speed);
+    b.setAttribute('aria-label', `The time of day: the day runs at ${speed}x. ${level > 0 ? 'Press to slow the day down.' : 'Press for the fastest day.'}`);
     try { localStorage.setItem(SPEED_KEY, String(level)); } catch { /* not kept */ }
   };
-  $('ff').addEventListener('click', () => { level = (level + 1) % SPEEDS.length; setSpeed(); });
+  $('wall-clock').addEventListener('click', () => { level = (level + SPEEDS.length - 1) % SPEEDS.length; setSpeed(); });
   setSpeed();
-  $('clock').addEventListener('input', (e) => { u = Number(e.target.value); });
   window.addEventListener('message', (e) => { if (e.origin === location.origin && e.data?.type === 'erb-look') { guard(); lookAgainAtCard(); } });
   setInterval(guard, 2500);
   // For the tests: the day set by hand, and where somebody is right now (not where they are being drawn on the way).
   window.street = {
-    setTime(at) { u = at; playing = false; $('play').textContent = 'Play'; for (const p of people.values()) p.cur = null; },
+    setTime(at) { u = at; playing = false; for (const p of people.values()) p.cur = null; },
     speed: () => speed,
+    jump(at) { u = at; },                    // the day moved to a time, the way the clock's hand would be (nobody is put back at home)
+    resume() { playing = true; },
     advance: (at, dt, sp = speed) => advance(at, dt, sp),
     where: (id, at = u) => where(id, at),
     plan: () => plan,

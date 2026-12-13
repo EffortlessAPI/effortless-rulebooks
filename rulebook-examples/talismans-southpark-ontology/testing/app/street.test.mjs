@@ -24,11 +24,12 @@ async function startOneSchool(options) {
 }
 
 // A town as the model answers it, with only the columns the street reads.
-function town({ people, schools = [], parents = [], spouses = [], attends = [], big = [], bare = [], said = [] }) {
+function town({ people, schools = [], parents = [], spouses = [], attends = [], big = [], bare = [], said = [], friends = [] }) {
   const ind = [...people, ...schools].map((id, i) => ({ IndividualId: id, Label: id, SortOrder: i, IsSchool: schools.includes(id) ? true : null, IsBigSchool: big.includes(id) ? true : null, StatedFactCount: schools.includes(id) || bare.includes(id) ? 0 : 1, BigSchoolMinSize: 3, IsStudent: attends.some(([a]) => a === id) ? true : null, AttendsBigSchool: attends.some(([who, school]) => who === id && big.includes(school)) ? true : null }));
   return { tables: { Individuals: { rows: ind },
     Parenthoods: { rows: parents.map(([parent, child]) => ({ Parent: parent, Child: child, ParentOfHolds: true })) },
     Marriages: { rows: spouses.map(([a, b]) => ({ PartnerA: a, PartnerB: b })) },
+    Friendships: { rows: friends.map(([a, b, mirrored = false]) => ({ FriendA: a, FriendB: b, MirrorIsConcluded: mirrored ? true : null })) },
     Enrollments: { rows: attends.map(([student, school]) => ({ Student: student, School: school })) },
     // what somebody says about themselves, as [who, property, text]: a favorite color, a physical address
     OtherFacts: { rows: said.map(([who, property, text], i) => ({ Subject: who, Property: property, ObjectText: text, StatedSeq: i + 1 })) } } };
@@ -117,6 +118,46 @@ test('a favorite color and a physical address: a house is added only for an addr
   assert.deepEqual(colour.people.map((x) => [x.id, x.color]), [['Stan', 'teal'], ['Kyle', null]]);
 });
 
+// After school the friends who go to a school go to the park, to the right of the houses, and play there; the rest go home (owner, 2026-12-13).
+test('friends are friends both ways or by the Symmetric rule, and nobody else', () => {
+  const both = plan(town({ people: ['A', 'B', 'C'], friends: [['A', 'B'], ['B', 'A']] }));
+  assert.deepEqual(both.friends, { A: ['B'], B: ['A'], C: [] });
+  const mirrored = plan(town({ people: ['A', 'B'], friends: [['A', 'B', true]] }));
+  assert.deepEqual(mirrored.friends, { A: ['B'], B: ['A'] }, 'a link the Symmetric rule mirrors is both ways');
+  const oneWay = plan(town({ people: ['A', 'B'], friends: [['A', 'B']] }));
+  assert.deepEqual(oneWay.friends, { A: [], B: [] }, 'with the rule off a one-sided link is no friendship');
+});
+
+test('after school the friends who go to a school walk to the park, to the right of the houses, play there and walk home; the others go home', async () => {
+  const app = await startOneSchool({ engine: 'typescript', port: 43265 });
+  const page = await openPage('http://127.0.0.1:43265/sdlaf-model/street/');
+  const at = (id, t) => page.run(`street.where(${JSON.stringify(id)}, ${t})`);
+  try {
+    await app.api('POST', '/api/scenarios/all/run', {});
+    // Stan and Kyle are friends; both go to South Park Elementary (Kyle is enrolled here), Shelly goes too and has no friend.
+    await app.api('POST', '/api/sdlaf/edit', { edits: [{ op: 'insert', table: 'Enrollments', values: { EnrollmentId: 'Kyle|attends|SouthParkElementary', Reasoning: 'south-park', Student: 'Kyle', School: SPE } }, { op: 'insert', table: 'Enrollments', values: { EnrollmentId: 'Shelly|attends|SouthParkElementary', Reasoning: 'south-park', Student: 'Shelly', School: SPE } }] });
+    await page.until(`window.street && street.plan()?.attends.Kyle && street.layout().players.size`, 'the friends who go to a school are players');
+    assert.deepEqual([...(await page.run(`[...street.layout().players.keys()].sort()`))], ['Kyle', 'Stan'], 'Stan and Kyle are friends and at school; Shelly has no friend');
+    const park = await page.run(`street.layout().park`);
+    const houses = await page.run(`street.layout().houses.map((h) => h.x + h.w)`);
+    assert.ok(park.x0 > Math.max(...houses), 'the park is to the right of the houses');
+    assert.ok(await page.run(`document.querySelectorAll('.playground.park').length === 1`), 'and it is drawn');
+    // At school until the bell, then the walk, then play in the park, then home; Shelly rides or walks home from school as always.
+    assert.equal((await at('Stan', 0.5)).mode, 'school');
+    assert.equal((await at('Stan', 0.56)).mode, 'walk', 'after the bell they walk to the park');
+    for (const who of ['Stan', 'Kyle']) {
+      const g = await page.run(`(() => { const g = street.layout().players.get(${JSON.stringify(who)}); return { t1: g.t1, t2: g.t2 }; })()`);
+      assert.ok(0.55 + g.t1 + g.t2 < 0.735 - 0.05, `${who} has time to play: ${JSON.stringify(g)}`);
+      const p = await at(who, (0.55 + g.t1 + (0.735 - g.t2)) / 2);
+      assert.equal(p.mode, 'park', `${who} plays in the park`);
+      assert.ok(p.x >= park.x0 - 5 && p.x <= park.x0 + park.w + 5, `${who} is at the park (${p.x})`);
+      assert.equal((await at(who, 0.735 - g.t2 / 2)).mode, 'walk', `${who} walks home from it`);
+      assert.equal((await at(who, 0.78)).mode, 'home', `${who} is home by the evening`);
+    }
+    assert.notEqual((await at('Shelly', 0.65)).mode, 'park', 'a child with no friend at school does not go');
+  } finally { await page.close(); app.stop(); }
+});
+
 test('the day on the street, on the real model: on foot to a small school, by bus to a big one, back home in the afternoon; the street follows the town', async () => {
   const app = await startOneSchool({ engine: 'typescript', port: 43267 });
   const page = await openPage('http://127.0.0.1:43267/sdlaf-model/street/');
@@ -127,12 +168,12 @@ test('the day on the street, on the real model: on foot to a small school, by bu
     await app.api('POST', '/api/rules/domain/switch', { on: false });     // (it is on to begin with)
     // Until the rule that concludes it is on, the place Stan attends is a building: drawn, with no playground and no neon.
     await page.until(`window.street && street.plan()?.structures.length === 1 && document.querySelector('.building[data-building="SouthParkElementary"]')`, 'the place Stan attends, as a building');
-    assert.equal(await page.run(`document.querySelectorAll('.school, .playground').length`), 0, 'a building has no playground');
+    assert.equal(await page.run(`document.querySelectorAll('.school, .playground:not(.park)').length`), 0, 'a building has no playground');
     await app.api('POST', '/api/rules/domain/switch', { on: true });
     await page.until(`window.street && street.plan()?.schools.length === 1`, 'a street with a school');
     assert.ok(await page.run(`!!document.querySelector('.school[data-school="SouthParkElementary"] .playground') && !document.querySelector('.building')`), 'once it is a school it has a playground, and is no plain building');
-    assert.ok(await page.run(`(() => { const s = document.querySelector('.school > rect').getBoundingClientRect(), p = document.querySelector('.playground').getBoundingClientRect(); return p.x >= s.right - 20 && p.width > 60; })()`), 'beside the building');
-    const yard = `(() => { const st = document.querySelector('#street'); return document.querySelector('.playground').getBoundingClientRect().width / (st.getBoundingClientRect().width / st.viewBox.baseVal.width); })()`;
+    assert.ok(await page.run(`(() => { const s = document.querySelector('.school > rect').getBoundingClientRect(), p = document.querySelector('.playground:not(.park)').getBoundingClientRect(); return p.x >= s.right - 20 && p.width > 60; })()`), 'beside the building');
+    const yard = `(() => { const st = document.querySelector('#street'); return document.querySelector('.playground:not(.park)').getBoundingClientRect().width / (st.getBoundingClientRect().width / st.viewBox.baseVal.width); })()`;
     const small = await page.run(yard);
     // A thing with nothing about it is an empty building, drawn and listed; a school is listed with how many students it has.
     await app.api('POST', '/api/sdlaf/edit', { edits: [{ op: 'insert', table: 'Individuals', values: { IndividualId: 'Annex', Label: 'Annex', Reasoning: 'south-park', SortOrder: 20 } }] });
@@ -146,24 +187,28 @@ test('the day on the street, on the real model: on foot to a small school, by bu
     const p = await page.run(`street.plan()`);
     assert.deepEqual(homes(p), ['Kyle', 'Marvin', 'Randy+Sharon+Shelly+Stan'], 'Randy and Sharon are married and their children live with them (Stan goes to school, Shelly does not); Marvin, a grandparent, lives alone');
     assert.equal(p.schools[0].big, false);
-    // The day runs at 4x to begin with; FF makes it 10x and pressing it again gives the chosen speed back.
-    const speedOf = () => page.run(`[street.speed(), document.getElementById('ff').textContent].join()`);
-    assert.equal(await speedOf(), '2,>', 'it starts on 2x, and the button says so: >');
-    await page.run(`document.getElementById('ff').click()`);
-    assert.equal(await speedOf(), '4,>>', 'the first press: 4x, >>');
-    await page.run(`document.getElementById('ff').click()`);
-    assert.equal(await speedOf(), '10,>>>', 'the second: 10x, >>>');
-    await page.run(`document.getElementById('ff').click()`);
-    assert.equal(await speedOf(), '2,>', 'and the third is back to normal: three speeds');
-    assert.equal(await page.run(`document.getElementById('speed')`), null, 'there is no speed to choose: 4x, and FF');
-    // The choice is remembered: FF stays on after the page is loaded again.
-    await page.run(`document.getElementById('ff').click()`);
-    await page.run(`document.getElementById('ff').click()`);
+    // The day has no line of controls over it (owner, 2026-12-13): a small clock in the corner tells the time, and pressing it slows the day down.
+    assert.equal(await page.run(`document.querySelectorAll('.controls, #play, #ff, #clock, #when').length`), 0, 'no line of controls');
+    const speedOf = () => page.run(`[street.speed(), document.getElementById('wall-clock').dataset.speed].join()`);
+    const press = () => page.run(`document.getElementById('wall-clock').click()`);
+    assert.equal(await speedOf(), '2,2', 'it starts on 2x');
+    await press();
+    assert.equal(await speedOf(), '10,10', 'pressed at the slowest it is the fastest again (three speeds)');
+    await press();
+    assert.equal(await speedOf(), '4,4', 'then each press slows it down: 4x');
+    await press();
+    assert.equal(await speedOf(), '2,2', 'and 2x');
+    assert.equal(await page.run(`document.getElementById('speed')`), null, 'there is no other speed to choose');
+    // The hands are the time of the day, and the choice is remembered: the speed stays after the page is loaded again.
+    await page.run(`street.setTime(0.3)`);                                      // 8:30
+    await page.until(`document.getElementById('wall-clock').dataset.time?.includes('08:30')`, 'the clock says half past eight');
+    assert.deepEqual(await page.run(`['hour-hand', 'minute-hand'].map((id) => document.getElementById(id).getAttribute('transform'))`), ['rotate(255)', 'rotate(180)'], 'the hour hand between eight and nine, the minute hand at the half hour');
+    await press();
     await page.run(`window.__before = true; location.reload()`);
     await page.until(`!window.__before && typeof window.street?.speed === 'function' && street.plan()`, 'the street again');
-    assert.equal(await speedOf(), '10,>>>', 'the speed is kept');
-    await page.run(`document.getElementById('ff').click()`);
-    assert.equal(await speedOf(), '2,>');
+    assert.equal(await speedOf(), '10,10', 'the speed is kept');
+    await press(); await press();
+    assert.equal(await speedOf(), '2,2');
     assert.equal(await page.run(`document.querySelectorAll('.neon').length`), 0, 'a school that is not big has no neon sign');
     // One student: he walks. At home at dawn, on the sidewalk on the way, at school during the day, on the sidewalk again, and home.
     assert.equal((await at('Stan', 0.05)).mode, 'home');
@@ -487,8 +532,8 @@ test('a child who is at home when the day is moved to school time is still drawn
     for (const who of ['Kyle', 'Shelly']) await app.api('POST', '/api/sdlaf/edit', { edits: [{ op: 'insert', table: 'Enrollments', values: { EnrollmentId: `${who}|attends|${SPE}`, Reasoning: 'south-park', Student: who, School: SPE } }] });
     await page.until(`window.street && street.plan()?.schools[0]?.students.length === 3`, 'three students');
     const sizes = () => page.run(`Object.fromEntries([...document.querySelectorAll('[data-person]')].map((g) => [g.dataset.person, (/scale\\(([^)]*)\\)/.exec(g.getAttribute('transform') || '') || [])[1]]))`);
-    // the day is moved the way a person moves it: the clock's own slider
-    const slide = (to) => page.run(`(() => { const c = document.getElementById('clock'); c.value = String(${to}); c.dispatchEvent(new Event('input', { bubbles: true })); })()`);
+    // the day is moved the way the clock's hand would be: nobody is put back where they were
+    const slide = (to) => page.run(`street.jump(${to})`);
     await slide(0.02);                                          // everybody at home, inside
     await new Promise((r) => setTimeout(r, 900));
     await slide(0.4);                                           // and the day is moved to the middle of school
@@ -595,7 +640,7 @@ test('the children ride in the bus, not behind it: at its windows, clipped to th
     assert.ok(riding.every((r) => r.d < 50), `each is within the bus (not trailing it): ${riding.map((r) => Math.round(r.d))}`);
     assert.ok(riding.every((r) => /bus-clip/.test(r.clipped)), 'and shows only at its windows');
     // And while it is moving, fast: nobody is towed along behind it.
-    await page.run(`street.setTime(0.2); document.getElementById('ff').click(); document.getElementById('ff').click(); document.getElementById('play').click()`);
+    await page.run(`street.setTime(0.2); document.getElementById('wall-clock').click(); street.resume()`);       // (10x, and the day goes on)
     const moving = [];
     for (let i = 0; i < 16; i++) {
       await new Promise((r) => setTimeout(r, 130));

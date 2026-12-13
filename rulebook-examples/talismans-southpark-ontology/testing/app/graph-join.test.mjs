@@ -109,3 +109,27 @@ test('an edge drawn with the right button leaves the browser\'s own menu out of 
     assert.ok(asked.length > 0 && asked.every(Boolean), `the browser's own menu was asked for (${asked.length} time(s)) and every time refused (${JSON.stringify(asked)})`);
   } finally { await page.close(); app.stop(); }
 });
+
+// The object of a fact stated on a card (owner, 2026-12-13: "the dropdown when setting an object should assume that it is an individual if it matches one of
+// the named portraits in the rulebook"): the suggestions offer the portraits nobody wears, and a name that is one of them is that individual, wearing it.
+test('a name typed as the object of a fact that is a portrait nobody wears is that individual, wearing the portrait', async () => {
+  const app = await startApp({ engine: 'typescript', port: PORT + 3 });
+  const page = await openPage(`http://127.0.0.1:${PORT + 3}/sdlaf.html?backend=typescript`);
+  try {
+    await page.size(1300, 1100);
+    await page.until(`document.querySelector('.person[data-id="Randy"] form[data-add]')`, 'Randy\'s card');
+    const view = await app.api('GET', '/api/sdlaf');
+    const worn = new Set(view.tables.Individuals.rows.map((r) => r.Portrait).filter(Boolean));
+    const waiting = view.tables.Portraits.rows.filter((r) => !worn.has(r.PortraitId)).map((r) => r.PortraitId.replace(/([a-z0-9])([A-Z])/g, '$1 $2'));
+    assert.ok(waiting.includes('Cartman'), 'the seed has a portrait nobody wears: Cartman');
+    const offered = await page.run(`[...document.querySelectorAll('#names option')].map((o) => o.value)`);
+    for (const w of waiting) assert.ok(offered.includes(w), `${w} is offered as an object`);
+    await page.run(`(() => { const f = document.querySelector('.person[data-id="Randy"] form[data-add]'); f.querySelector('select').value = 'isFriendOf'; f.querySelector('input[type="text"]').value = 'cartman'; f.requestSubmit(); return true; })()`);
+    await page.until(`document.querySelector('#graph [data-node="Cartman"]') || document.querySelector('.person[data-id="Cartman"]')`, 'Cartman is in town');
+    const after = await app.api('GET', '/api/sdlaf');
+    const cartman = after.tables.Individuals.rows.find((r) => r.Label === 'Cartman');
+    assert.ok(cartman, 'Cartman is an individual of the town');
+    assert.equal(cartman.Portrait, 'Cartman', 'wearing his portrait');
+    assert.ok(after.tables.Friendships.rows.some((r) => [r.FriendA, r.FriendB].includes(cartman.IndividualId) && [r.FriendA, r.FriendB].includes('Randy')), 'and Randy is his friend');
+  } finally { await page.close(); app.stop(); }
+});

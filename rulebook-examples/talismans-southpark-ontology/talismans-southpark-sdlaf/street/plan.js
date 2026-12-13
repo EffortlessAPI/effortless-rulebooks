@@ -3,7 +3,7 @@
 // whom, who attends which school, whether a school is big) and arranges the town's day from them. It decides nothing
 // about the facts themselves, and it holds no rule of the ontology.
 //
-//   plan(view) -> { people, households, schools, structures, empty, homeOf, shared, spouseOf, parents, attends, why }
+//   plan(view) -> { people, households, schools, structures, empty, homeOf, shared, spouseOf, parents, friends, attends, why }
 // where `view` is the model's own answer (GET /api/sdlaf): { tables: { Individuals: { rows }, ... } }.
 //
 // The street's rules, in the order of their priority:
@@ -14,6 +14,7 @@
 //     school, unless they are a parent too: then they live with their own family, so a grandparent lives alone;
 //   * a child whose parents live in two houses is in one or the other (`shared`: the street picks, at random);
 //   * everybody else has a house of their own: someone with no parent, child or spouse in town.
+// Friends (`friends`: both ways) who go to a school go to the park together after it and play there until it is time to go home.
 // A person's favorite color (`has favorite color`) is on their `people` row, for the street to colour the outside of their picture with.
 (function (root, factory) { if (typeof module === 'object' && module.exports) module.exports = factory(); else root.StreetPlan = factory(); })(this, function () {
   function plan(view) {
@@ -40,6 +41,14 @@
     const spouses = new Map(people.map((p) => [p.IndividualId, []]));
     for (const r of rows('Marriages')) {
       if (r.PartnerA !== r.PartnerB && person.has(r.PartnerA) && person.has(r.PartnerB)) { spouses.get(r.PartnerA).push(r.PartnerB); spouses.get(r.PartnerB).push(r.PartnerA); }
+    }
+    // Friends who are friends both ways: the link is stated from both ends, or stated from one and mirrored by the Symmetric rule (when that rule is off a
+    // one-sided link is not a friendship: the street follows the rules). They are the ones who go and play together after school.
+    const friendOf = new Map(people.map((p) => [p.IndividualId, new Set()]));
+    const statedFriend = new Set(rows('Friendships').map((r) => `${r.FriendA}>${r.FriendB}`));
+    for (const r of rows('Friendships')) {
+      if (r.FriendA === r.FriendB || !person.has(r.FriendA) || !person.has(r.FriendB)) continue;
+      if (r.MirrorIsConcluded === true || statedFriend.has(`${r.FriendB}>${r.FriendA}`)) { friendOf.get(r.FriendA).add(r.FriendB); friendOf.get(r.FriendB).add(r.FriendA); }
     }
     // What a person says about themselves in a property with a text for a value (stated facts about it: the latest one is current).
     const said = (property) => {
@@ -134,7 +143,7 @@
       ? { id: p.IndividualId, kind: 'school', label: p.Label }
       : { id: p.IndividualId, kind: 'building', label: p.Label, empty: emptyIds.has(p.IndividualId) }));
     return { structures, empty: empty.map((p) => ({ id: p.IndividualId, label: p.Label })), unknown: unknown.map((p) => ({ id: p.IndividualId, label: p.Label, students: rows('Enrollments').filter((r) => r.School === p.IndividualId).map((r) => r.Student) })), people: people.map((p) => ({ id: p.IndividualId, label: p.Label, image: p.PortraitImage ?? null, bigSchool: p.AttendsBigSchool === true, student: p.IsStudent === true, color: colorOf.get(p.IndividualId) ?? null, address: addressOf.get(p.IndividualId) ?? null })), households, schools,
-      homeOf: Object.fromEntries(homeOf), shared, spouseOf, parents: Object.fromEntries(parentsOf), attends: Object.fromEntries(attends), why: Object.fromEntries([...why].map(([k, v]) => [k, v])) };
+      homeOf: Object.fromEntries(homeOf), shared, spouseOf, parents: Object.fromEntries(parentsOf), friends: Object.fromEntries([...friendOf].map(([k, v]) => [k, [...v]])), attends: Object.fromEntries(attends), why: Object.fromEntries([...why].map(([k, v]) => [k, v])) };
   }
   return { plan };
 });

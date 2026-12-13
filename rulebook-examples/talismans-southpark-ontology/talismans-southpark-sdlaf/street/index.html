@@ -17,17 +17,21 @@
 <header>
   <h1>South Park Street</h1>
   <p class="lede">Spouses live together, with the children who go to school. Everybody else has a house of their own. Children walk to their school and back every day, unless it is a big school: then a bus takes them all. Drag anybody onto a school (or any other building) and they go there from then on.</p>
-  <div class="controls" role="group" aria-label="The day" title="Spouses live together, with the children who go to school. Everybody else has a house of their own. Children walk to their school and back every day, unless it is a big school: then a bus takes them all. Drag anybody onto a school (or any other building) and they go there from then on.">
-    <button type="button" id="play" aria-pressed="true">Pause</button>
-    <button type="button" id="ff" aria-pressed="false" title="Normal speed (the day runs at 2x). Press for faster.">&gt;</button>
-    <input type="range" id="clock" min="0" max="1" step="0.001" value="0.05" aria-label="Time of day">
-    <output id="when"></output>
-  </div>
   <p id="message" role="status"></p>
   <p id="hint" class="hint" role="status"></p>
 </header>
 <main>
   <div class="scene">
+    <!-- The day's clock, a small physical one in the corner of the scene: it tells the time of the day, and pressing it slows the day down (and back to the fastest after the slowest). -->
+    <button type="button" id="wall-clock" class="wall-clock" aria-label="The time of day">
+      <svg viewBox="-20 -20 40 40" width="38" height="38" aria-hidden="true">
+        <circle r="18" fill="#fffdf5" stroke="#1c2a3a" stroke-width="2.4"/>
+        <g stroke="#1c2a3a" stroke-linecap="round"><line x1="0" y1="-15" x2="0" y2="-12.5" stroke-width="2"/><line x1="15" y1="0" x2="12.5" y2="0" stroke-width="2"/><line x1="0" y1="15" x2="0" y2="12.5" stroke-width="2"/><line x1="-15" y1="0" x2="-12.5" y2="0" stroke-width="2"/></g>
+        <line id="hour-hand" x1="0" y1="2" x2="0" y2="-9" stroke="#1c2a3a" stroke-width="2.6" stroke-linecap="round"/>
+        <line id="minute-hand" x1="0" y1="3" x2="0" y2="-13.5" stroke="#4b32c3" stroke-width="1.7" stroke-linecap="round"/>
+        <circle r="1.8" fill="#1c2a3a"/>
+      </svg>
+    </button>
     <svg id="street" role="img" aria-label="South Park Street: the houses, the schools and the people in them" preserveAspectRatio="xMidYMid meet"></svg>
     <!-- What it takes to be a big school, in the scene itself (the town's own setting, the same as in its graph). -->
   <label class="setting in-scene" title="What it takes to be a big school: a school with at least this many students is big, and gets a bus. The same setting as in the town's graph.">Big School Min Size: <input type="number" id="big-school-min-size" min="1" step="1" value="3" aria-label="Big School Min Size"></label>
