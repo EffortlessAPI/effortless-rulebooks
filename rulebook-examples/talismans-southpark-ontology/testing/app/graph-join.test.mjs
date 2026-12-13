@@ -79,6 +79,9 @@ test('an arrow dropped on the empty canvas offers the people who could join, and
     await page.drag(rx, ry, tx, ty);
     await page.until(visible('#join-pop'), 'the people who could join are offered');
     assert.ok((await page.run(`document.querySelector('#join-pop h3').textContent`)).includes('Randy'), 'and it says whose arrow it was');
+    // Dropped near the right edge of the frame, the list is still whole: it is not clipped there (owner, 2026-12-13: "it gets clipped on the right").
+    const box = await page.run(`(() => { const r = document.getElementById('join-pop').getBoundingClientRect(); return [r.left, r.right, window.innerWidth]; })()`);
+    assert.ok(box[0] >= 0 && box[1] <= box[2], `the list lies inside the frame (left ${box[0]}, right ${box[1]}, frame ${box[2]})`);
     const [px, py] = await page.run(centre(`#join-pop [data-join="${first}"]`));
     await page.click(px, py);
     await page.until(`document.querySelector('#graph [data-node="${first}"]')`, `${name} joins`);

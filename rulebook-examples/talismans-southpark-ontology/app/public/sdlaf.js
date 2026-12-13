@@ -714,9 +714,9 @@
     joinFrom = from; joinOpenedAt = performance.now();
     renderJoin();
     list.style.right = 'auto';
-    list.style.left = `${Math.max(8, Math.min(window.innerWidth - 300, e.clientX - 20))}px`;
-    list.style.top = `${Math.max(8, Math.min(window.innerHeight * 0.4, e.clientY - 10))}px`;
     list.hidden = false;
+    list.style.left = `${Math.max(8, Math.min(window.innerWidth - list.offsetWidth - 8, e.clientX - 20))}px`;       // whole inside the frame, however near its right edge the arrow was dropped
+    list.style.top = `${Math.max(8, Math.min(window.innerHeight * 0.4, e.clientY - 10))}px`;
     document.getElementById('join-open')?.setAttribute('aria-expanded', 'true');
     return null;
   }
