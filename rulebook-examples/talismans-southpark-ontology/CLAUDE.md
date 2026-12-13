@@ -92,6 +92,12 @@ on him. This is about this machine only: a published stage is production and nee
   in red "The engine computed no row Shelly|attends|SouthParkElementary of Enrollments". When the workspace's `version` moved while
   the engine worked, the engine is asked again. A new route that lays an engine's answers over stored rows does the same.
   `node --test testing/app/answers-are-for-the-rows.test.mjs` holds it on Postgres and on the rules.
+- **Readings of Postgres that overlap are one reading** (2026-12-13). Postgres keeps no answer: every asking reads every view (43 of
+  them for the ontology). The street asks every few seconds, the graph and the header ask too, and each began a reading of its own;
+  on a busy machine a reading took longer than the pages wait, they piled up, and the graph showed a change a quarter of a minute
+  after the street. `PostgresEngine.answers()` now shares a reading among the askings that arrive while it runs, for the same rows
+  (the workspace's `version`); when it ends nothing is kept. Never turn that into an answer kept between askings.
+  `node --test testing/app/postgres-reads-are-shared.test.mjs`.
 - **While the app runs, its databases hold the app's rows, not the file's.** A build's database
   step and any reset drop a project's tables and load them from the rulebook file. The Postgres
   engine sees that a table it filled is no longer the one there (`filled` in `engines.mjs`) and
