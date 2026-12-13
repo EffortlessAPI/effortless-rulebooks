@@ -98,6 +98,11 @@ on him. This is about this machine only: a published stage is production and nee
   after the street. `PostgresEngine.answers()` now shares a reading among the askings that arrive while it runs, for the same rows
   (the workspace's `version`); when it ends nothing is kept. Never turn that into an answer kept between askings.
   `node --test testing/app/postgres-reads-are-shared.test.mjs`.
+- **Her page's record summary stands when its subject has left town** (2026-12-13). `recordSummary` (`lib/explainer.mjs`) summarises
+  what is stated about the thing `PageTexts` `record-subject` names (Stan). Anybody can leave town now, Stan too; with him gone it
+  threw, so tab 1 had nothing to show and the conversation's `describe_town` (which reads that page) answered with an error about
+  Stan: an assistant asked to build a town from nothing said so on camera. Nothing is stated about somebody who is not here, and the
+  summary says that in its usual words. `node --test testing/app/discuss-empty-town.test.mjs` (the model is stood in for).
 - **While the app runs, its databases hold the app's rows, not the file's.** A build's database
   step and any reset drop a project's tables and load them from the rulebook file. The Postgres
   engine sees that a table it filled is no longer the one there (`filled` in `engines.mjs`) and

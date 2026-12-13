@@ -40,10 +40,14 @@ export function createExplainer({ ws }) {
 
   // The current-record summary under the Stan buttons, from the listed facts in effect.
   function recordSummary(facts) {
+    // The record's subject can leave town like anybody (Leave town on a card, Everyone leaves town): nothing is stated about him then,
+    // and the summary says exactly that, in the same words as when he is here with nothing stated. Until 2026-12-13 this threw
+    // ("Page text record-subject names "Stan", which is no thing's label"), so with Stan gone her page had nothing to show and the
+    // conversation could not look at the town (describe_town reads this page): an assistant asked to build a town from nothing was
+    // told of an error about Stan, and said so in its answer.
     const subject = ws.rows('Things').find((thing) => thing.Label === text('record-subject'));
-    if (!subject) throw new Error(`Page text record-subject names ${JSON.stringify(text('record-subject'))}, which is no thing's label`);
     const kindOf = Object.fromEntries(ws.rows('Properties').map((p) => [p.PropertyId, p.PropertyKind]));
-    const mine = facts.filter((f) => f.Subject === subject.ThingId && f.IsInEffect);
+    const mine = subject ? facts.filter((f) => f.Subject === subject.ThingId && f.IsInEffect) : [];
     const isPerson = mine.some((f) => kindOf[f.Property] === 'type' && f.ObjectLabel === text('record-class'));
     const sentences = [isPerson ? text('record-person-yes') : text('record-person-no')];
     for (const p of ws.rows('Properties').filter((x) => x.RecordKind).sort((a, b) => a.RecordOrder - b.RecordOrder)) {

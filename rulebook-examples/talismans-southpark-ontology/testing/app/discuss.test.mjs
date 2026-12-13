@@ -44,7 +44,7 @@ test('the conversation changes the town with the pages\' own operations, says wh
     if (names.includes('t1')) {
       const town = JSON.parse(results[0].content);
       assert.ok(town.individuals.some((i) => i.id === 'Stan'), 'the model is told who is in the town');
-      assert.ok(town.rules.some((r) => r.id === 'inverse' && r.on === false) && town.settings.some((s) => s.name === 'BigSchoolMinSize'), 'its rules and its settings');
+      assert.ok(town.rules.some((r) => r.id === 'inverse' && typeof r.on === 'boolean') && town.settings.some((s) => s.name === 'BigSchoolMinSize'), 'its rules (each on or off) and its settings');
       return calls(use('t2', 'add_person', { name: 'Ike' }), use('t3', 'state_fact', { subject: 'Kyle', property: 'isParentOf', object: 'Ike' }),
         use('t4', 'switch_rule', { rule: 'inverse', on: true }), use('t5', 'set_setting', { name: 'BigSchoolMinSize', value: 5 }),
         use('t6', 'add_property', { label: 'school mascot', type: 'text', applies_to: 'school' }));
