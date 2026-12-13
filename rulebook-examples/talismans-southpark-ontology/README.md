@@ -650,7 +650,7 @@ the cube of the cast, once for the property chain and once for each transitive p
 | `Vocabularies`, `VocabularyLinks` | 4, 17 | The outside vocabularies, and which term IS or is linked to which of theirs |
 | `Statements` | 420 | Every fact the page can state or conclude about the cast; `IsStated` is the checkbox |
 | `Firings` | 1075 | Every way a rule could conclude a fact, and the round it fires in; the first one in her reasoner's order is the card shown |
-| `DisjointChecks` | 42 | Every pair the disjoint rule watches |
+| `DisjointChecks` | 56 | Every pair the disjoint rule watches |
 | `Scenarios`, `ScenarioFactChanges`, `ScenarioRuleSettings` | 8, 6, 24 | Her seven buttons, and the header's Start blank |
 | `NodeLayouts`, `LayoutSlots` | 28, 8 | Where the graph draws each node |
 | `PageTexts` | about 390 | Every string on the page and in the admin |
