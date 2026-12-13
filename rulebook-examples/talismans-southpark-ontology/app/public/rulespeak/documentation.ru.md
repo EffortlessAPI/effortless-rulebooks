@@ -19,7 +19,7 @@ _Jessica Talisman's South Park Ontology Explainer, as a rulebook: the page's ten
 | User Source Text | Определённый атрибут. | _Source line shown for a fact the reader stated._ |
 | No Conclusions Text | Определённый атрибут. | _Message shown when the selected facts and rules add no conclusion._ |
 | Rounds | Определённый атрибут. | _How many times over every rule is applied (tools/set-rounds.py writes the fields of each round and this number)._ |
-| Big School At Least | Определённый атрибут. | _How many students a school needs to be a big school (the town reads it: a big school has at least this many). A setting of the world, never a line of code; the town model holds the same number in its Reasoning table._ |
+| Big School Min Size | Определённый атрибут. | _How many students a school needs to be a big school (the town reads it: a big school has at least this many). A setting of the world, never a line of code; the town model holds the same number in its Reasoning table._ |
 | Name | Совпадает с label. | _Order 1. Display name of the graph._ |
 | Count of Stated Facts | Сумма «in effect unit» по записям «statements», связанным с graph. | _Order 5. Facts that are switched on and in effect._ |
 | Count of Conclusions | Сумма «conclusion unit» по записям «statements», связанным с graph. | _Order 18. Facts that hold only because an enabled rule concluded them._ |
@@ -41,7 +41,7 @@ _Jessica Talisman's South Park Ontology Explainer, as a rulebook: the page's ten
 <details open>
 <summary>Примеры данных</summary>
 
-| Label | Literal Quote | Literal Type Marker | Built in Source Text | User Source Text | No Conclusions Text | Rounds | Big School At Least | Name ƒ | Count of Stated Facts ƒ | Count of Conclusions ƒ | Count of Violations ƒ | Is Consistent ƒ | Count of Pending Conclusions ƒ | Is Complete ƒ | Conclusions Message ƒ | Count of Facts to Add ƒ | Has Facts to Add ƒ | Next Fact Sort Order ƒ | Max Activation Seq ƒ | Next Activation Seq ƒ | Max Listed Sort Order ƒ | Next Listed Sort Order ƒ | Max Sort Order ƒ | Next Candidate Sort Order ƒ |
+| Label | Literal Quote | Literal Type Marker | Built in Source Text | User Source Text | No Conclusions Text | Rounds | Big School Min Size | Name ƒ | Count of Stated Facts ƒ | Count of Conclusions ƒ | Count of Violations ƒ | Is Consistent ƒ | Count of Pending Conclusions ƒ | Is Complete ƒ | Conclusions Message ƒ | Count of Facts to Add ƒ | Has Facts to Add ƒ | Next Fact Sort Order ƒ | Max Activation Seq ƒ | Next Activation Seq ƒ | Max Listed Sort Order ƒ | Next Listed Sort Order ƒ | Max Sort Order ƒ | Next Candidate Sort Order ƒ |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | South Park | " | ^^ | Stated as a teaching example on this page. | Stated by you on this page. | These facts and selected rules add no further conclusions. Try another fact or rule. | 3 | 3 | South Park | 10 | 7 | 0 | true | 0 | true | — | 0 | false | 0 | 10 | 11 | 10 | 11 | 100318 | 100319 |
 
@@ -1097,7 +1097,7 @@ _Оперативные правила формулируют, что бизне
 
 ### Структурные ограничения (из схемы)
 
-- Graph **обязан** иметь label; literal quote; literal type marker; built in source text; user source text; no conclusions text; rounds; и big school at least.
+- Graph **обязан** иметь label; literal quote; literal type marker; built in source text; user source text; no conclusions text; rounds; и big school min size.
 - Rule **обязан** иметь label; explanation; и sort order, а также фиксировать то, он является «enabled» ли и то, он является «addition» ли.
 - Firing kind **обязан** ссылаться ровно на один «rule».
 - Firing kind **обязан** иметь wording и sort order.

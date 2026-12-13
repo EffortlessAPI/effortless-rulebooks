@@ -17,21 +17,18 @@
      page wears, with the line of stops as its second row. Every word is a Stops or a PageTexts row. -->
 <body class="stops">
 <div id="app-header"></div>
-<!-- What the two sides are is the first lines of the page, and scrolls off the top with the header (owner, 2026-12-12); the buttons that give
-     one side the whole page float over its top right corner. -->
-<div class="stop-intro">
-  <p class="stop-label" id="intro-left"><b id="stop-name"></b><span id="stop-shows"></span></p>
-  <span class="intro-gap"></span>
-  <p class="stop-label" id="intro-right"><b data-text="stop-graph-label"></b></p>
-</div>
+<!-- Each side has the line that says what it is above it, as the first of its own box, except a page that carries the stop's words itself (the street: over
+     its sky, at the left), which has the whole side. The buttons that give one side the whole page float over its top right corner. -->
 <main class="stop-page">
   <section class="stop-pane" id="stop-left">
     <button type="button" class="max" data-max="left"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 2H2v4M10 2h4v4M6 14H2v-4M10 14h4v-4"/></svg></button>
+    <p class="stop-label" id="intro-left"><b id="stop-name"></b><span id="stop-shows"></span></p>
     <iframe id="stop-editor"></iframe>
   </section>
   <div class="splitter" id="splitter" role="separator" aria-orientation="vertical" tabindex="0"></div>
   <section class="stop-pane" id="stop-right">
     <button type="button" class="max" data-max="right"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 2H2v4M10 2h4v4M6 14H2v-4M10 14h4v-4"/></svg></button>
+    <p class="stop-label" id="intro-right"><b data-text="stop-graph-label"></b></p>
     <iframe id="stop-town"></iframe>
   </section>
 </main>

@@ -1182,7 +1182,7 @@ const versionsView = async () => {
     unsaved: ws.changes().total, shown: shownChanges(), versions: list, conflict: conflict(), pending };
 };
 // What a version says about its schools (owner, 2026-12-12: "make the setting part of the rules, and the count as part of the data side
-// of things ... the data are the facts"). Its rules: how many students make a school big (Graphs.BigSchoolAtLeast; Graphs is one of the
+// of things ... the data are the facts"). Its rules: how many students make a school big (Graphs.BigSchoolMinSize; Graphs is one of the
 // version-rule-tables). Its data: each place somebody attends, with how many attend it (Things.CountAsPlace counts the attends facts of
 // Statements, one of the version-fact-tables; NodeKind "place" is a thing somebody attends). The versions page shows both beside each
 // version, so what Just Rules and Just Data would take can be read before either is pressed, and the unsaved row shows the combination.
@@ -1193,7 +1193,7 @@ async function saysOfSchools(rows) {
   const tables = await engine.evaluateRows(Object.fromEntries(Object.keys(ws.tables).map((name) => [name, rows[name] ?? ws.rows(name)])));
   if (tables.Graphs.length !== 1) throw new Error(`A version's Graphs table holds ${tables.Graphs.length} rows; it describes exactly one world`);
   return {
-    rules: { bigSchoolAtLeast: tables.Graphs[0].BigSchoolAtLeast ?? null },
+    rules: { bigSchoolMinSize: tables.Graphs[0].BigSchoolMinSize ?? null },
     data: { schools: tables.Things.filter((t) => t.NodeKind === 'place').sort((a, b) => a.SortOrder - b.SortOrder).map((t) => ({ id: t.ThingId, name: t.Label, students: t.CountAsPlace })) },
   };
 }

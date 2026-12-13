@@ -173,7 +173,7 @@ export interface GraphsRow {
   /** How many times over every rule is applied (tools/set-rounds.py writes the fields of each round and this number). */
   rounds: number;
   /** How many students a school needs to be a big school (the town reads it: a big school has at least this many). A setting of the world, never a line of code; the town model holds the same number in its Reasoning table. */
-  big_school_at_least: number;
+  big_school_min_size: number;
   /** Order 1. Display name of the graph. */
   name: string | null;
   /** Order 5. Facts that are switched on and in effect. */
@@ -220,7 +220,7 @@ const graphsFieldTypes: Record<string, FieldType> = {
   user_source_text: "string",
   no_conclusions_text: "string",
   rounds: "int",
-  big_school_at_least: "int",
+  big_school_min_size: "int",
   name: "*string",
   count_of_stated_facts: "*int",
   count_of_conclusions: "*int",
@@ -3310,8 +3310,8 @@ export const erbTables: TableSpec[] = [
     lookups: [],
     aggregations: [] },
   { name: "Graphs", file: "graphs", rulebookRows: 1, fields: graphsFieldTypes,
-    columns: { graph_id: "GraphId", label: "Label", literal_quote: "LiteralQuote", literal_type_marker: "LiteralTypeMarker", built_in_source_text: "BuiltInSourceText", user_source_text: "UserSourceText", no_conclusions_text: "NoConclusionsText", rounds: "Rounds", big_school_at_least: "BigSchoolAtLeast", name: "Name", count_of_stated_facts: "CountOfStatedFacts", count_of_conclusions: "CountOfConclusions", count_of_violations: "CountOfViolations", is_consistent: "IsConsistent", count_of_pending_conclusions: "CountOfPendingConclusions", is_complete: "IsComplete", conclusions_message: "ConclusionsMessage", count_of_facts_to_add: "CountOfFactsToAdd", has_facts_to_add: "HasFactsToAdd", next_fact_sort_order: "NextFactSortOrder", max_activation_seq: "MaxActivationSeq", next_activation_seq: "NextActivationSeq", max_listed_sort_order: "MaxListedSortOrder", next_listed_sort_order: "NextListedSortOrder", max_sort_order: "MaxSortOrder", next_candidate_sort_order: "NextCandidateSortOrder" },
-    stored: ["graph_id", "label", "literal_quote", "literal_type_marker", "built_in_source_text", "user_source_text", "no_conclusions_text", "rounds", "big_school_at_least"],
+    columns: { graph_id: "GraphId", label: "Label", literal_quote: "LiteralQuote", literal_type_marker: "LiteralTypeMarker", built_in_source_text: "BuiltInSourceText", user_source_text: "UserSourceText", no_conclusions_text: "NoConclusionsText", rounds: "Rounds", big_school_min_size: "BigSchoolMinSize", name: "Name", count_of_stated_facts: "CountOfStatedFacts", count_of_conclusions: "CountOfConclusions", count_of_violations: "CountOfViolations", is_consistent: "IsConsistent", count_of_pending_conclusions: "CountOfPendingConclusions", is_complete: "IsComplete", conclusions_message: "ConclusionsMessage", count_of_facts_to_add: "CountOfFactsToAdd", has_facts_to_add: "HasFactsToAdd", next_fact_sort_order: "NextFactSortOrder", max_activation_seq: "MaxActivationSeq", next_activation_seq: "NextActivationSeq", max_listed_sort_order: "MaxListedSortOrder", next_listed_sort_order: "NextListedSortOrder", max_sort_order: "MaxSortOrder", next_candidate_sort_order: "NextCandidateSortOrder" },
+    stored: ["graph_id", "label", "literal_quote", "literal_type_marker", "built_in_source_text", "user_source_text", "no_conclusions_text", "rounds", "big_school_min_size"],
     compute: (row: any) => computeGraphs(row as GraphsRow),
     calcs: [
       { field: "name", deps: ["label"], run: (tc: any) => calcGuard(tc, graphsFieldTypes, "name", () => { tc.name = calcGraphsName(tc as GraphsRow); }) },
@@ -3593,7 +3593,7 @@ export const erbTables: TableSpec[] = [
       { field: "name", deps: ["layout_slot_id"], run: (tc: any) => calcGuard(tc, layoutSlotsFieldTypes, "name", () => { tc.name = calcLayoutSlotsName(tc as LayoutSlotsRow); }) },],
     lookups: [],
     aggregations: [] },
-  { name: "PageTexts", file: "page_texts", rulebookRows: 413, fields: pageTextsFieldTypes,
+  { name: "PageTexts", file: "page_texts", rulebookRows: 423, fields: pageTextsFieldTypes,
     columns: { page_text_id: "PageTextId", text: "Text", name: "Name" },
     stored: ["page_text_id", "text"],
     compute: (row: any) => computePageTexts(row as PageTextsRow),

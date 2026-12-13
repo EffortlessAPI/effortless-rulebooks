@@ -152,12 +152,12 @@ test('switching versions moves no row of the versions page: every row holds the 
 
 // The setting for a big school is a rule (owner, 2026-12-12: "a small school should be able to get big by moving the rules, and a big
 // school should be able to get small by just changing the data"). Just Rules takes it; Just Data leaves it. Until this date the
-// setting (Graphs.BigSchoolAtLeast) was in neither list of tables, so no take ever moved it: only Switch did.
+// setting (Graphs.BigSchoolMinSize) was in neither list of tables, so no take ever moved it: only Switch did.
 test('the big-school setting is a rule: Just Rules moves it, Just Data does not, so a small school gets big by the rules and a big one small by the data', async () => {
   const app = await startApp({ engine: 'typescript', port: PORT, env: env() });
   const school = async () => { const v = await app.api('GET', '/api/sdlaf'); return { big: !!v.tables.Individuals.rows.find((r) => r.IndividualId === 'SouthParkElementary').IsBigSchool,
-    students: v.tables.Enrollments.rows.filter((r) => r.School === 'SouthParkElementary').length, setting: Number(v.tables.Reasoning.rows[0].BigSchoolAtLeast) }; };
-  const setting = (n) => app.api('POST', '/api/sdlaf/edit', { edits: [{ op: 'patch', table: 'Reasoning', key: 'south-park', values: { BigSchoolAtLeast: n } }] });
+    students: v.tables.Enrollments.rows.filter((r) => r.School === 'SouthParkElementary').length, setting: Number(v.tables.Reasoning.rows[0].BigSchoolMinSize) }; };
+  const setting = (n) => app.api('POST', '/api/sdlaf/edit', { edits: [{ op: 'patch', table: 'Reasoning', key: 'south-park', values: { BigSchoolMinSize: n } }] });
   try {
     // v1: Stan goes to the school, the setting is 3. v2: Shelly too. v3: the setting is 2, so two students are a big school.
     assert.deepEqual(await school(), { big: false, students: 1, setting: 3 });

@@ -42,7 +42,7 @@ SELECT
   t.reasoning_id,                                                               -- Key of the world.
   calc_reasoning_name(t.reasoning_id) AS name,                                  -- The world's name.
   t.label,                                                                      -- The name the page shows.
-  t.big_school_at_least,                                                        -- A setting of the town: a school with at least this many students is a big school.
+  t.big_school_min_size,                                                        -- A setting of the town: a school with at least this many students is a big school.
   t.inverse_is_on,                                                              -- Her Inverse rule: a parenthood stated from one end is also true from the other.
   t.symmetric_is_on,                                                            -- Her Symmetric rule: a marriage or a friendship is true for both people.
   t.chain_is_on,                                                                -- Her Property chain rule: a parent of a parent is a grandparent.
@@ -167,7 +167,7 @@ SELECT
   calc_individuals_stated_friend_count(t.individual_id) AS stated_friend_count, -- Friendships this individual stated.
   calc_individuals_mirrored_friend_count(t.individual_id) AS mirrored_friend_count,-- Friendships stated by the other friend that the Symmetric rule mirrors to this one.
   calc_individuals_friend_count(t.individual_id) AS friend_count,               -- The is friend of links this individual's card lists: the friendships it stated, and those stated by the other friend that the Symmetric rule concludes for it.
-  calc_individuals_big_school_at_least(t.individual_id) AS big_school_at_least, -- The town's setting BigSchoolAtLeast, from the one Reasoning row.
+  calc_individuals_big_school_min_size(t.individual_id) AS big_school_min_size, -- The town's setting BigSchoolMinSize, from the one Reasoning row.
   calc_individuals_is_big_school(t.individual_id) AS is_big_school,             -- A big school: a school with at least as many students as the town's setting (each who attends it is a Student, by the domain of attends). Open world: TRUE, or not known.
   calc_individuals_is_empty_building(t.individual_id) AS is_empty_building,     -- An empty building: a school nobody attends. Defined by the town from what is stated, so it follows the students, and never stated.
   calc_individuals_big_school_enrollment_count(t.individual_id) AS big_school_enrollment_count,-- How many big schools this individual attends.
@@ -481,7 +481,7 @@ SELECT
   t.whole_field,                                                                -- For pairs of rows that meet: the field of this table that links to the source row running from the first one's start to the second one's end. Where the source table has no such row there is no candidate.
   t.rule,                                                                       -- For a conclusion or a contradiction: her rule that answers for it (the Property of that rule's switch).
   t.count_field,                                                                -- For a conclusion or a contradiction: the field of Reasoning that counts it.
-  t.badge,                                                                      -- For a class (kind class or defined): the badge an individual wears on the town's graph beside a stop while the class holds of them, as the street draws it: student (a graduation cap), bus (goes to a big school: the bus takes them), big (a big school's BIG sign). Blank: no badge.
+  t.badge,                                                                      -- For a class (kind class or defined): the badge an individual wears on the town's graph beside a stop while the class holds of them, as the street draws it: student (a graduation cap), bus (goes to a big school: the bus takes them), big (a big school's BIG sign), empty (an empty building's EMPTY sign). Blank: no badge.
   t.is_addition,                                                                -- For a switch: TRUE for a rule this rebuild added. Her page has the five where it is FALSE.
   t.sort_order                                                                  -- Order of the patterns.
 FROM fact_patterns t;

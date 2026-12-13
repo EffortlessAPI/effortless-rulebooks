@@ -9,8 +9,8 @@
 -- ----------------------------------------------------------------------------
 -- Graphs: The explainer page as one graph: its wording variables and its totals.
 -- ----------------------------------------------------------------------------
-INSERT INTO graphs (graph_id, label, literal_quote, literal_type_marker, built_in_source_text, user_source_text, no_conclusions_text, rounds, big_school_at_least)
-VALUES ('south-park', 'South Park', '"', '^^', 'Stated as a teaching example on this page.', 'Stated by you on this page.', 'These facts and selected rules add no further conclusions. Try another fact or rule.', 3, 3) ON CONFLICT (graph_id) DO UPDATE SET label = EXCLUDED.label, literal_quote = EXCLUDED.literal_quote, literal_type_marker = EXCLUDED.literal_type_marker, built_in_source_text = EXCLUDED.built_in_source_text, user_source_text = EXCLUDED.user_source_text, no_conclusions_text = EXCLUDED.no_conclusions_text, rounds = EXCLUDED.rounds, big_school_at_least = EXCLUDED.big_school_at_least;
+INSERT INTO graphs (graph_id, label, literal_quote, literal_type_marker, built_in_source_text, user_source_text, no_conclusions_text, rounds, big_school_min_size)
+VALUES ('south-park', 'South Park', '"', '^^', 'Stated as a teaching example on this page.', 'Stated by you on this page.', 'These facts and selected rules add no further conclusions. Try another fact or rule.', 3, 3) ON CONFLICT (graph_id) DO UPDATE SET label = EXCLUDED.label, literal_quote = EXCLUDED.literal_quote, literal_type_marker = EXCLUDED.literal_type_marker, built_in_source_text = EXCLUDED.built_in_source_text, user_source_text = EXCLUDED.user_source_text, no_conclusions_text = EXCLUDED.no_conclusions_text, rounds = EXCLUDED.rounds, big_school_min_size = EXCLUDED.big_school_min_size;
 
 -- ----------------------------------------------------------------------------
 -- Rules: The rule switches: the five of her page, and the two this rebuild added (IsAddition).
@@ -4645,10 +4645,10 @@ INSERT INTO page_texts (page_text_id, text)
 VALUES ('versions-name-from-file', 'Taken in from {file}') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
-VALUES ('versions-take-data', 'Take data') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+VALUES ('versions-take-data', 'Just Data') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
-VALUES ('versions-take-rules', 'Take rules') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+VALUES ('versions-take-rules', 'Just Rules') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
 VALUES ('versions-take-data-hint', 'Keep the rules as they are now and make the facts (who is in the town, and what is stated about them) those of this version. Not saved yet: saved, it is a version of its own.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
@@ -4673,6 +4673,30 @@ VALUES ('versions-part-rules', 'rules') ON CONFLICT (page_text_id) DO UPDATE SET
 
 INSERT INTO page_texts (page_text_id, text)
 VALUES ('versions-take-lost', 'The {part} of version {number} cannot be taken: {count} stated facts would have no property or person to stand on ({facts}). Switch to the version instead, or take both.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('versions-col-rules', 'Rules') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('versions-col-rules-hint', 'What this version''s rules say makes a school big. Just Rules takes it, with the rest of the rules.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('versions-col-data', 'Data') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('versions-col-data-hint', 'Each school somebody attends in this version, and how many attend it: its facts. Just Data takes them, with the rest of the facts.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('versions-rules-big', 'Big school: {count}+ students') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('versions-data-school', '{name}: {count} students') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('versions-data-school-one', '{name}: 1 student') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('versions-data-none', 'Nobody attends a school') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
 VALUES ('versions-name-conflict', 'Kept over the changed {file}') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
@@ -4886,6 +4910,9 @@ VALUES ('file-taken-model', 'Rulebook v{number}: {file} was saved from outside t
 
 INSERT INTO page_texts (page_text_id, text)
 VALUES ('file-model-waiting-unsaved', 'The model''s rulebook file ({file}) was saved from outside, but there are unsaved changes here, so it was not loaded by itself. Save or discard them and it is taken in.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('file-taken-model-unsaved', '{file} was saved from the model''s rulebook editor, which held the rows here, unsaved changes and all. Rows of the ontology it changed: {rows}. Review them, then save.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
 VALUES ('file-model-held-base', 'The model''s rulebook file ({file}) was saved from outside, but it is not of rulebook v{number}, so loading it would undo what was saved since. Make v{number} the new version 1 first, or bring its changes in by Excel.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
@@ -5135,6 +5162,9 @@ VALUES ('bar-badge-more', '10+') ON CONFLICT (page_text_id) DO UPDATE SET text =
 
 INSERT INTO page_texts (page_text_id, text)
 VALUES ('bar-save-list-hint', 'Lists what is unsaved and names this version as the next one, right here, in this app''s database. The number is how many changes are unsaved.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('bar-save-list-derived', 'and {count} rows the rules read, added or taken away to match') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 -- ----------------------------------------------------------------------------
 -- Engines: The execution engines the page can be computed by. Each is a build output of this rulebook.

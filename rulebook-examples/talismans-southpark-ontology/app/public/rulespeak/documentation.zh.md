@@ -18,7 +18,7 @@ _Jessica Talisman's South Park Ontology Explainer, as a rulebook: the page's ten
 | User Source Text | 一个已定义的属性。 | _Source line shown for a fact the reader stated._ |
 | No Conclusions Text | 一个已定义的属性。 | _Message shown when the selected facts and rules add no conclusion._ |
 | Rounds | 一个已定义的属性。 | _How many times over every rule is applied (tools/set-rounds.py writes the fields of each round and this number)._ |
-| Big School At Least | 一个已定义的属性。 | _How many students a school needs to be a big school (the town reads it: a big school has at least this many). A setting of the world, never a line of code; the town model holds the same number in its Reasoning table._ |
+| Big School Min Size | 一个已定义的属性。 | _How many students a school needs to be a big school (the town reads it: a big school has at least this many). A setting of the world, never a line of code; the town model holds the same number in its Reasoning table._ |
 | Name | 与 label 相同。 | _Order 1. Display name of the graph._ |
 | Count of Stated Facts | 与graph相关的所有“statements”的“in effect unit”的总和。 | _Order 5. Facts that are switched on and in effect._ |
 | Count of Conclusions | 与graph相关的所有“statements”的“conclusion unit”的总和。 | _Order 18. Facts that hold only because an enabled rule concluded them._ |
@@ -40,7 +40,7 @@ _Jessica Talisman's South Park Ontology Explainer, as a rulebook: the page's ten
 <details open>
 <summary>示例数据</summary>
 
-| Label | Literal Quote | Literal Type Marker | Built in Source Text | User Source Text | No Conclusions Text | Rounds | Big School At Least | Name ƒ | Count of Stated Facts ƒ | Count of Conclusions ƒ | Count of Violations ƒ | Is Consistent ƒ | Count of Pending Conclusions ƒ | Is Complete ƒ | Conclusions Message ƒ | Count of Facts to Add ƒ | Has Facts to Add ƒ | Next Fact Sort Order ƒ | Max Activation Seq ƒ | Next Activation Seq ƒ | Max Listed Sort Order ƒ | Next Listed Sort Order ƒ | Max Sort Order ƒ | Next Candidate Sort Order ƒ |
+| Label | Literal Quote | Literal Type Marker | Built in Source Text | User Source Text | No Conclusions Text | Rounds | Big School Min Size | Name ƒ | Count of Stated Facts ƒ | Count of Conclusions ƒ | Count of Violations ƒ | Is Consistent ƒ | Count of Pending Conclusions ƒ | Is Complete ƒ | Conclusions Message ƒ | Count of Facts to Add ƒ | Has Facts to Add ƒ | Next Fact Sort Order ƒ | Max Activation Seq ƒ | Next Activation Seq ƒ | Max Listed Sort Order ƒ | Next Listed Sort Order ƒ | Max Sort Order ƒ | Next Candidate Sort Order ƒ |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | South Park | " | ^^ | Stated as a teaching example on this page. | Stated by you on this page. | These facts and selected rules add no further conclusions. Try another fact or rule. | 3 | 3 | South Park | 10 | 7 | 0 | true | 0 | true | — | 0 | false | 0 | 10 | 11 | 10 | 11 | 100318 | 100319 |
 
@@ -1095,7 +1095,7 @@ _操作性规则陈述业务**强制**、**禁止**或**建议**的内容。结�
 
 ### 结构性约束(来自模式)
 
-- graph**必须**具有label、literal quote、literal type marker、built in source text、user source text、no conclusions text、rounds,且big school at least。
+- graph**必须**具有label、literal quote、literal type marker、built in source text、user source text、no conclusions text、rounds,且big school min size。
 - rule**必须**具有label、explanation,且sort order,并记录其是“Enabled”与否且其是“Addition”与否。
 - firing kind**必须**恰好引用一个“rule”。
 - firing kind**必须**具有wording且sort order。

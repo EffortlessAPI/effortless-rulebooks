@@ -19,7 +19,7 @@ _Jessica Talisman's South Park Ontology Explainer, as a rulebook: the page's ten
 | User Source Text | Un atributo definido. | _Source line shown for a fact the reader stated._ |
 | No Conclusions Text | Un atributo definido. | _Message shown when the selected facts and rules add no conclusion._ |
 | Rounds | Un atributo definido. | _How many times over every rule is applied (tools/set-rounds.py writes the fields of each round and this number)._ |
-| Big School At Least | Un atributo definido. | _How many students a school needs to be a big school (the town reads it: a big school has at least this many). A setting of the world, never a line of code; the town model holds the same number in its Reasoning table._ |
+| Big School Min Size | Un atributo definido. | _How many students a school needs to be a big school (the town reads it: a big school has at least this many). A setting of the world, never a line of code; the town model holds the same number in its Reasoning table._ |
 | Name | Igual a label. | _Order 1. Display name of the graph._ |
 | Count of Stated Facts | El total de in effect unit entre los statements relacionados con el graph. | _Order 5. Facts that are switched on and in effect._ |
 | Count of Conclusions | El total de conclusion unit entre los statements relacionados con el graph. | _Order 18. Facts that hold only because an enabled rule concluded them._ |
@@ -41,7 +41,7 @@ _Jessica Talisman's South Park Ontology Explainer, as a rulebook: the page's ten
 <details open>
 <summary>Datos de ejemplo</summary>
 
-| Label | Literal Quote | Literal Type Marker | Built in Source Text | User Source Text | No Conclusions Text | Rounds | Big School At Least | Name ƒ | Count of Stated Facts ƒ | Count of Conclusions ƒ | Count of Violations ƒ | Is Consistent ƒ | Count of Pending Conclusions ƒ | Is Complete ƒ | Conclusions Message ƒ | Count of Facts to Add ƒ | Has Facts to Add ƒ | Next Fact Sort Order ƒ | Max Activation Seq ƒ | Next Activation Seq ƒ | Max Listed Sort Order ƒ | Next Listed Sort Order ƒ | Max Sort Order ƒ | Next Candidate Sort Order ƒ |
+| Label | Literal Quote | Literal Type Marker | Built in Source Text | User Source Text | No Conclusions Text | Rounds | Big School Min Size | Name ƒ | Count of Stated Facts ƒ | Count of Conclusions ƒ | Count of Violations ƒ | Is Consistent ƒ | Count of Pending Conclusions ƒ | Is Complete ƒ | Conclusions Message ƒ | Count of Facts to Add ƒ | Has Facts to Add ƒ | Next Fact Sort Order ƒ | Max Activation Seq ƒ | Next Activation Seq ƒ | Max Listed Sort Order ƒ | Next Listed Sort Order ƒ | Max Sort Order ƒ | Next Candidate Sort Order ƒ |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | South Park | " | ^^ | Stated as a teaching example on this page. | Stated by you on this page. | These facts and selected rules add no further conclusions. Try another fact or rule. | 3 | 3 | South Park | 10 | 7 | 0 | true | 0 | true | — | 0 | false | 0 | 10 | 11 | 10 | 11 | 100318 | 100319 |
 
@@ -1097,7 +1097,7 @@ que el libro de reglas ya calcula (referenciado como DR-N en las reglas definito
 
 ### Restricciones estructurales (del esquema)
 
-- Un graph **debe** tener un label; un literal quote; un literal type marker; un built in source text; un user source text; un no conclusions text; un rounds; y un big school at least.
+- Un graph **debe** tener un label; un literal quote; un literal type marker; un built in source text; un user source text; un no conclusions text; un rounds; y un big school min size.
 - Un rule **debe** tener un label; un explanation; y un sort order, y registrar si es enabled y si es un addition.
 - Un firing kind **debe** referenciar exactamente un rule.
 - Un firing kind **debe** tener un wording y un sort order.

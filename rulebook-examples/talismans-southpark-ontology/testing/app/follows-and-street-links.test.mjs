@@ -210,7 +210,7 @@ test('beside the street: a name pointed at draws all its links, a predicate its 
 test('picking an individual lights every line that names it, the lines that say what it is among them', async () => {
   const app = await startApp({ engine: 'typescript', port: PORT });
   await app.api('POST', '/api/rules/domain/switch', { on: true });
-  await app.api('POST', '/api/sdlaf/edit', { edits: [{ op: 'patch', table: 'Reasoning', key: 'south-park', values: { BigSchoolAtLeast: 1 } }] });
+  await app.api('POST', '/api/sdlaf/edit', { edits: [{ op: 'patch', table: 'Reasoning', key: 'south-park', values: { BigSchoolMinSize: 1 } }] });
   const page = await openPage(`http://127.0.0.1:${PORT}/v1/sdlaf.html?frame=graph&backend=typescript`);
   try {
     await page.size(1200, 800);

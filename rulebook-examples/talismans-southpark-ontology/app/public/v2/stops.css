@@ -28,9 +28,9 @@ body.resizing { cursor: col-resize; user-select: none; }
 body.resizing iframe { pointer-events: none; }
 body[data-max="left"] .stop-page, body[data-max="right"] .stop-page { grid-template-columns: minmax(0, 1fr); }
 body[data-max="left"] #stop-right, body[data-max="right"] #stop-left, body[data-max] .splitter { display: none; }
-.stop-intro { display: grid; grid-template-columns: var(--left, 62%) 7px minmax(0, 1fr); border-bottom: 1px solid var(--line); background: var(--panel); }
-body[data-max] .stop-intro { grid-template-columns: minmax(0, 1fr); }
-body[data-max="left"] #intro-right, body[data-max="right"] #intro-left, body[data-max] .intro-gap { display: none; }
+/* A page that carries the stop's words itself (the street: over its sky, at the left) has no line above it. */
+#stop-left.own-label > #intro-left { display: none; }
+.stop-pane > .stop-label { padding-right: 64px; border-bottom: 1px solid var(--line); }
 /* Floats over the top right corner of its side, whatever the page is scrolled to (the pane's box is what it stays inside). */
 .max { position: sticky; top: 8px; z-index: 6; align-self: flex-end; flex: none; margin: 8px 22px -36px 0; padding: 4px 6px; line-height: 0; border: 1px solid var(--line); border-radius: 6px; background: var(--panel); color: var(--quiet); cursor: pointer; box-shadow: 0 2px 8px -3px rgb(0 0 0 / 0.4); }
 .max:hover, .max[aria-pressed="true"] { border-color: var(--fx-base); color: var(--fx-base); }
@@ -47,8 +47,6 @@ body[data-max="left"] #intro-right, body[data-max="right"] #intro-left, body[dat
 .stop-foot .next:hover { background: var(--fx-base); }
 @media (max-width: 880px) {
   .stop-page { display: block; height: auto; }
-  .stop-intro { display: block; }
-  .intro-gap { display: none; }
   .splitter { display: none; }
   #stop-right { border-top: 1px solid var(--line); }
   .stop-pane iframe { flex: none; height: 80vh; }

@@ -33,7 +33,7 @@
   // What a version says about its schools, read from the server (it computes them from the version's own rows): its rules, how many
   // students make a school big, and its data, each school somebody attends with how many attend it (owner, 2026-12-12: "the setting
   // part of the rules, and the count as part of the data side"). The cells are the version's: the page counts nothing.
-  const rulesCell = (v) => `<td class="says says-rules">${v.rules.bigSchoolAtLeast == null ? '' : esc(T('versions-rules-big', { count: v.rules.bigSchoolAtLeast }))}</td>`;
+  const rulesCell = (v) => `<td class="says says-rules">${v.rules.bigSchoolMinSize == null ? '' : esc(T('versions-rules-big', { count: v.rules.bigSchoolMinSize }))}</td>`;
   const dataCell = (v) => `<td class="says says-data">${v.data.schools.length
     ? v.data.schools.map((s) => `<div data-school="${esc(s.id)}">${esc(s.students === 1 ? T('versions-data-school-one', { name: s.name }) : T('versions-data-school', { name: s.name, count: s.students }))}</div>`).join('')
     : `<span class="off">${esc(T('versions-data-none'))}</span>`}</td>`;

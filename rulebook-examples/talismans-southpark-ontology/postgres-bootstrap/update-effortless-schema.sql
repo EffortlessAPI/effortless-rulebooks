@@ -58,7 +58,7 @@ ALTER TABLE graphs ADD COLUMN IF NOT EXISTS built_in_source_text TEXT;          
 ALTER TABLE graphs ADD COLUMN IF NOT EXISTS user_source_text TEXT;                                  -- Source line shown for a fact the reader stated.
 ALTER TABLE graphs ADD COLUMN IF NOT EXISTS no_conclusions_text TEXT;                               -- Message shown when the selected facts and rules add no conclusion.
 ALTER TABLE graphs ADD COLUMN IF NOT EXISTS rounds INTEGER;                                         -- How many times over every rule is applied (tools/set-rounds.py writes the fields of each round and this number).
-ALTER TABLE graphs ADD COLUMN IF NOT EXISTS big_school_at_least INTEGER;                            -- How many students a school needs to be a big school (the town reads it: a big school has at least this many). A setting of the world, never a line of code; the town model holds the same number in its Reasoning table.
+ALTER TABLE graphs ADD COLUMN IF NOT EXISTS big_school_min_size INTEGER;                            -- How many students a school needs to be a big school (the town reads it: a big school has at least this many). A setting of the world, never a line of code; the town model holds the same number in its Reasoning table.
 COMMENT ON TABLE graphs IS 'The explainer page as one graph: its wording variables and its totals.';
 COMMENT ON COLUMN graphs.graph_id IS 'Key of the graph.';
 COMMENT ON COLUMN graphs.label IS 'Display name of the graph.';
@@ -68,7 +68,7 @@ COMMENT ON COLUMN graphs.built_in_source_text IS 'Source line shown for a fact t
 COMMENT ON COLUMN graphs.user_source_text IS 'Source line shown for a fact the reader stated.';
 COMMENT ON COLUMN graphs.no_conclusions_text IS 'Message shown when the selected facts and rules add no conclusion.';
 COMMENT ON COLUMN graphs.rounds IS 'How many times over every rule is applied (tools/set-rounds.py writes the fields of each round and this number).';
-COMMENT ON COLUMN graphs.big_school_at_least IS 'How many students a school needs to be a big school (the town reads it: a big school has at least this many). A setting of the world, never a line of code; the town model holds the same number in its Reasoning table.';
+COMMENT ON COLUMN graphs.big_school_min_size IS 'How many students a school needs to be a big school (the town reads it: a big school has at least this many). A setting of the world, never a line of code; the town model holds the same number in its Reasoning table.';
 
 -- ----------------------------------------------------------------------------
 -- Rules: The rule switches: the five of her page, and the two this rebuild added (IsAddition).
@@ -2177,13 +2177,13 @@ RETURNS INTEGER AS $$
   SELECT (SELECT rounds FROM graphs WHERE graph_id = p_graph_id);
 $$ LANGUAGE sql STABLE;
 
--- get_graphs_big_school_at_least
--- Helper function: Get BigSchoolAtLeast from Graphs by GraphId
+-- get_graphs_big_school_min_size
+-- Helper function: Get BigSchoolMinSize from Graphs by GraphId
 -- Used for join-free cross-table references in aggregations
 
-CREATE OR REPLACE FUNCTION get_graphs_big_school_at_least(p_graph_id TEXT)
+CREATE OR REPLACE FUNCTION get_graphs_big_school_min_size(p_graph_id TEXT)
 RETURNS INTEGER AS $$
-  SELECT (SELECT big_school_at_least FROM graphs WHERE graph_id = p_graph_id);
+  SELECT (SELECT big_school_min_size FROM graphs WHERE graph_id = p_graph_id);
 $$ LANGUAGE sql STABLE;
 
 -- calc_statements_is_literal
@@ -4101,7 +4101,7 @@ SELECT
   t.user_source_text,                                                           -- Source line shown for a fact the reader stated.
   t.no_conclusions_text,                                                        -- Message shown when the selected facts and rules add no conclusion.
   t.rounds,                                                                     -- How many times over every rule is applied (tools/set-rounds.py writes the fields of each round and this number).
-  t.big_school_at_least,                                                        -- How many students a school needs to be a big school (the town reads it: a big school has at least this many). A setting of the world, never a line of code; the town model holds the same number in its Reasoning table.
+  t.big_school_min_size,                                                        -- How many students a school needs to be a big school (the town reads it: a big school has at least this many). A setting of the world, never a line of code; the town model holds the same number in its Reasoning table.
   calc_graphs_name(t.graph_id) AS name,                                         -- Order 1. Display name of the graph.
   calc_graphs_count_of_stated_facts(t.graph_id) AS count_of_stated_facts,       -- Order 5. Facts that are switched on and in effect.
   calc_graphs_count_of_conclusions(t.graph_id) AS count_of_conclusions,         -- Order 18. Facts that hold only because an enabled rule concluded them.

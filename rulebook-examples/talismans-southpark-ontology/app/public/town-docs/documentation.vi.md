@@ -14,7 +14,7 @@ _Jessica Talisman's South Park ontology as an ordinary rulebook: Schema, Data, L
 | **Reasoning** | The one world the rules reason over, and the switch of each rule: her five, and the two this rebuild added (Subproperty and Transitive). Every table links here, so each rule's switch is one lookup away from the field it gates, and every count of the world rolls up to this row. | — |
 | Name | Có cùng giá trị với trường “label” của chính reasoning đó. | _The world's name._ |
 | Label | Thuộc tính đã được định nghĩa. | _The name the page shows._ |
-| Big School At Least | Thuộc tính đã được định nghĩa. | _A setting of the town: a school with at least this many students is a big school._ |
+| Big School Min Size | Thuộc tính đã được định nghĩa. | _A setting of the town: a school with at least this many students is a big school._ |
 | Inverse is on | Đúng khi chuỗi rỗng. | _Her Inverse rule: a parenthood stated from one end is also true from the other._ |
 | Symmetric is on | Đúng khi chuỗi rỗng. | _Her Symmetric rule: a marriage or a friendship is true for both people._ |
 | Chain is on | Đúng khi chuỗi rỗng. | _Her Property chain rule: a parent of a parent is a grandparent._ |
@@ -64,7 +64,7 @@ _Jessica Talisman's South Park ontology as an ordinary rulebook: Schema, Data, L
 <details open>
 <summary>Dữ liệu mẫu</summary>
 
-| Name ƒ | Label | Big School At Least | Inverse is on | Symmetric is on | Chain is on | Domain Range is on | Disjoint is on | Subproperty is on | Transitive is on | Subclass is on | Count of People ƒ | Count of Schools ƒ | Count of Stated Parent of ƒ | Count of Stated Child of ƒ | Count of Stated Marriages ƒ | Count of Stated Friendships ƒ | Count of Stated Enrollments ƒ | Count of Stated Individual Facts ƒ | Count of Current Grade Levels ƒ | Count of Current Roles ƒ | Count of Other Facts ƒ | Count of Stated Ancestries ƒ | Count of Stated Facts ƒ | Count of Child of Conclusions ƒ | Count of Parent of Conclusions ƒ | Count of Mirrored Marriages ƒ | Count of Mirrored Friendships ƒ | Count of Mirrored Other Facts ƒ | Count of Grandparent Conclusions ƒ | Count of Person Conclusions ƒ | Count of Student Conclusions ƒ | Count of School Conclusions ƒ | Count of Ancestors From Parenthoods ƒ | Count of Ancestors Through Others ƒ | Count of Conclusions ƒ | Count of Contradictions ƒ | Count of Person Schools ƒ | Count of Axiom Violations ƒ | Count of Self Friendships ƒ | Count of Self Marriages ƒ | Count of Reversed Parenthoods ƒ | Count of Self Parenthoods ƒ | Count of Big Schools ƒ | Is Consistent ƒ | Count of Pending Ancestries ƒ | Is Complete ƒ | Summary ƒ |
+| Name ƒ | Label | Big School Min Size | Inverse is on | Symmetric is on | Chain is on | Domain Range is on | Disjoint is on | Subproperty is on | Transitive is on | Subclass is on | Count of People ƒ | Count of Schools ƒ | Count of Stated Parent of ƒ | Count of Stated Child of ƒ | Count of Stated Marriages ƒ | Count of Stated Friendships ƒ | Count of Stated Enrollments ƒ | Count of Stated Individual Facts ƒ | Count of Current Grade Levels ƒ | Count of Current Roles ƒ | Count of Other Facts ƒ | Count of Stated Ancestries ƒ | Count of Stated Facts ƒ | Count of Child of Conclusions ƒ | Count of Parent of Conclusions ƒ | Count of Mirrored Marriages ƒ | Count of Mirrored Friendships ƒ | Count of Mirrored Other Facts ƒ | Count of Grandparent Conclusions ƒ | Count of Person Conclusions ƒ | Count of Student Conclusions ƒ | Count of School Conclusions ƒ | Count of Ancestors From Parenthoods ƒ | Count of Ancestors Through Others ƒ | Count of Conclusions ƒ | Count of Contradictions ƒ | Count of Person Schools ƒ | Count of Axiom Violations ƒ | Count of Self Friendships ƒ | Count of Self Marriages ƒ | Count of Reversed Parenthoods ƒ | Count of Self Parenthoods ƒ | Count of Big Schools ƒ | Is Consistent ƒ | Count of Pending Ancestries ƒ | Is Complete ƒ | Summary ƒ |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | South Park | South Park | 3 | true | true | false | true | false | false | false | false | 1 | 1 | 3 | 0 | 1 | 1 | 1 | 2 | 1 | 1 | 0 | 0 | 10 | 3 | 0 | 1 | 1 | 0 | 0 | 0 | 1 | 1 | 0 | 0 | 7 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | true | 0 | true | 10 stated facts, 7 conclusions, 0 contradictions |
 
@@ -151,8 +151,8 @@ _ƒ đánh dấu cột được tính._
 | Stated Friend Count | Số lượng friendships liên quan đến individual đó. | _Friendships this individual stated._ |
 | Mirrored Friend Count | Số lượng friendships liên quan đến individual đó, chỉ tính các bản ghi là “mirror is concluded”. | _Friendships stated by the other friend that the Symmetric rule mirrors to this one._ |
 | Friend Count | Được tính bằng stated friend count cộng mirrored friend count. | _The is friend of links this individual's card lists: the friendships it stated, and those stated by the other friend that the Symmetric rule concludes for it._ |
-| Big School At Least | Lấy từ bản ghi liên kết qua trường “reasoning”. | _The town's setting BigSchoolAtLeast, from the one Reasoning row._ |
-| Is Big School | Đúng khi tất cả các điều kiện sau đều đúng: cờ “school” được bật và student count không nhỏ hơn big school at least. | _A big school: a school with at least as many students as the town's setting (each who attends it is a Student, by the domain of attends). Open world: TRUE, or not known._ |
+| Big School Min Size | Lấy từ bản ghi liên kết qua trường “reasoning”. | _The town's setting BigSchoolMinSize, from the one Reasoning row._ |
+| Is Big School | Đúng khi tất cả các điều kiện sau đều đúng: cờ “school” được bật và student count không nhỏ hơn big school min size. | _A big school: a school with at least as many students as the town's setting (each who attends it is a Student, by the domain of attends). Open world: TRUE, or not known._ |
 | Is Empty Building | Đúng khi tất cả các điều kiện sau đều đúng: cờ “school” được bật và student count là 0. | _An empty building: a school nobody attends. Defined by the town from what is stated, so it follows the students, and never stated._ |
 | Big School Enrollment Count | Số lượng enrollments liên quan đến individual đó, chỉ tính các bản ghi là “school is big”. | _How many big schools this individual attends._ |
 | Attends Big School | Đúng khi big school enrollment count lớn hơn 0. | _Attends at least one big school._ |
@@ -161,7 +161,7 @@ _ƒ đánh dấu cột được tính._
 <details open>
 <summary>Dữ liệu mẫu</summary>
 
-| Name ƒ | Label | Sort Order | Portrait Image ƒ | Portrait Name ƒ | Portrait Page ƒ | Symmetric is on ƒ | Domain Range is on ƒ | Subclass is on ƒ | Is Asserted Person | Is Asserted School | Is Asserted Student | Age | Has Age ƒ | Stated Fact Count ƒ | Count of Grade Level Records ƒ | Latest Grade Level Seq ƒ | Latest Grade Level Record ƒ | Has Grade Level ƒ | Current Grade Level Record ƒ | Grade Level ƒ | Count of Role Records ƒ | Latest Role Seq ƒ | Latest Role Record ƒ | Has Role ƒ | Current Role Record ƒ | Role ƒ | School Count ƒ | Student Count ƒ | Has Student Evidence ƒ | Is Student by Domain ƒ | Is Student ƒ | Is Student Concluded ƒ | Is Person by Subclass ƒ | Is Person ƒ | Is Person Concluded ƒ | Is School by Range ƒ | Is School ƒ | Is School Concluded ƒ | Classes ƒ | Child Count ƒ | Parent Count ƒ | Grandchild Count ƒ | Grandparent Count ƒ | Descendant Count ƒ | Ancestor Count ƒ | Stated Spouse Count ƒ | Mirrored Spouse Count ƒ | Spouse Count ƒ | Stated Friend Count ƒ | Mirrored Friend Count ƒ | Friend Count ƒ | Big School At Least ƒ | Is Big School ƒ | Is Empty Building ƒ | Big School Enrollment Count ƒ | Attends Big School ƒ | Is Person and School ƒ |
+| Name ƒ | Label | Sort Order | Portrait Image ƒ | Portrait Name ƒ | Portrait Page ƒ | Symmetric is on ƒ | Domain Range is on ƒ | Subclass is on ƒ | Is Asserted Person | Is Asserted School | Is Asserted Student | Age | Has Age ƒ | Stated Fact Count ƒ | Count of Grade Level Records ƒ | Latest Grade Level Seq ƒ | Latest Grade Level Record ƒ | Has Grade Level ƒ | Current Grade Level Record ƒ | Grade Level ƒ | Count of Role Records ƒ | Latest Role Seq ƒ | Latest Role Record ƒ | Has Role ƒ | Current Role Record ƒ | Role ƒ | School Count ƒ | Student Count ƒ | Has Student Evidence ƒ | Is Student by Domain ƒ | Is Student ƒ | Is Student Concluded ƒ | Is Person by Subclass ƒ | Is Person ƒ | Is Person Concluded ƒ | Is School by Range ƒ | Is School ƒ | Is School Concluded ƒ | Classes ƒ | Child Count ƒ | Parent Count ƒ | Grandchild Count ƒ | Grandparent Count ƒ | Descendant Count ƒ | Ancestor Count ƒ | Stated Spouse Count ƒ | Mirrored Spouse Count ƒ | Spouse Count ƒ | Stated Friend Count ƒ | Mirrored Friend Count ƒ | Friend Count ƒ | Big School Min Size ƒ | Is Big School ƒ | Is Empty Building ƒ | Big School Enrollment Count ƒ | Attends Big School ƒ | Is Person and School ƒ |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | Marvin | Marvin | 1 | https://static.wikia.nocookie.net/southpark/images/d/db/Marsh-family-grandpa-marsh-w-purple-blanket.png/revision/latest | Marvin Marsh | https://southpark.fandom.com/wiki/Marvin_Marsh | true | true | false | false | false | false | — | false | 0 | 0 | 0 | — | — | — | — | 0 | 0 | — | — | — | — | 0 | 0 | false | false | — | — | false | — | — | false | — | — | — | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 3 | — | — | 0 | — | — |
 | Randy | Randy | 2 | https://static.wikia.nocookie.net/southparkfanon/images/d/d6/Randy_Marsh.png/revision/latest | Randy Marsh | https://southpark.fandom.com/wiki/Randy_Marsh | true | true | false | false | false | false | — | false | 0 | 0 | 0 | — | — | — | — | 0 | 0 | — | — | — | — | 0 | 0 | false | false | — | — | false | — | — | false | — | — | — | 2 | 1 | 0 | 0 | 0 | 0 | 1 | 0 | 1 | 0 | 0 | 0 | 3 | — | — | 0 | — | — |
@@ -513,17 +513,18 @@ _ƒ đánh dấu cột được tính._
 | Whole Field | Thuộc tính đã được định nghĩa. | _For pairs of rows that meet: the field of this table that links to the source row running from the first one's start to the second one's end. Where the source table has no such row there is no candidate._ |
 | Rule | Thuộc tính đã được định nghĩa. | _For a conclusion or a contradiction: her rule that answers for it (the Property of that rule's switch)._ |
 | Count Field | Thuộc tính đã được định nghĩa. | _For a conclusion or a contradiction: the field of Reasoning that counts it._ |
+| Badge | Thuộc tính đã được định nghĩa. | _For a class (kind class or defined): the badge an individual wears on the town's graph beside a stop while the class holds of them, as the street draws it: student (a graduation cap), bus (goes to a big school: the bus takes them), big (a big school's BIG sign), empty (an empty building's EMPTY sign). Blank: no badge._ |
 | Is Addition | Đúng khi chuỗi rỗng. | _For a switch: TRUE for a rule this rebuild added. Her page has the five where it is FALSE._ |
 | Sort Order | Thuộc tính đã được định nghĩa. | _Order of the patterns._ |
 
 <details open>
 <summary>Dữ liệu mẫu</summary>
 
-| Name ƒ | Kind | Property | Object Class | Wording | Inverse Wording | Table Name | Subject Field | Object Field | Flag Field | In Effect Field | Seq Field | Property Field | Source Table | Start Field | End Field | Whole Field | Rule | Count Field | Is Addition | Sort Order |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| individuals | things | — | — | — | — | Individuals | — | — | — | — | — | — | — | — | — | — | — | — | false | 1 |
-| portraits | portraits | — | — | — | — | Portraits | — | — | — | — | — | — | — | — | — | — | — | — | false | 2 |
-| isA:Person | class | isA | Person | is a | — | Individuals | — | — | IsAssertedPerson | — | — | — | — | — | — | — | — | — | false | 3 |
+| Name ƒ | Kind | Property | Object Class | Wording | Inverse Wording | Table Name | Subject Field | Object Field | Flag Field | In Effect Field | Seq Field | Property Field | Source Table | Start Field | End Field | Whole Field | Rule | Count Field | Badge | Is Addition | Sort Order |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| individuals | things | — | — | — | — | Individuals | — | — | — | — | — | — | — | — | — | — | — | — | — | false | 1 |
+| portraits | portraits | — | — | — | — | Portraits | — | — | — | — | — | — | — | — | — | — | — | — | — | false | 2 |
+| isA:Person | class | isA | Person | is a | — | Individuals | — | — | IsAssertedPerson | — | — | — | — | — | — | — | — | — | — | false | 3 |
 
 _ƒ đánh dấu cột được tính._
 
@@ -702,7 +703,7 @@ quy tắc ngữ nghĩa bắt nguồn từ bảng Constraints, mỗi quy tắc c�
 
 ### Ràng buộc cấu trúc (từ lược đồ)
 
-- Mỗi reasoning **phải** có label và big school at least, đồng thời được ghi nhận rõ là “on” hay không, là “on” hay không, là “on” hay không, là “on” hay không, là “on” hay không, là “on” hay không, là “on” hay không và là “on” hay không.
+- Mỗi reasoning **phải** có label và big school min size, đồng thời được ghi nhận rõ là “on” hay không, là “on” hay không, là “on” hay không, là “on” hay không, là “on” hay không, là “on” hay không, là “on” hay không và là “on” hay không.
 - Mỗi portrait **phải** có display name, page, image và sort order.
 - Mỗi individual **phải** tham chiếu đến đúng một reasoning.
 - Mỗi individual **phải** có label và sort order, đồng thời được ghi nhận rõ là “asserted person” hay không, là “asserted school” hay không và là “asserted student” hay không.
@@ -843,8 +844,8 @@ nhưng còn vụng — đó là gợi ý cho một lượt biên tập lại (kh
 | **DR-83 Stated Friend Count** | Trường “stated friend count” của mỗi individual là số lượng friendships liên quan đến individual đó. |
 | **DR-84 Mirrored Friend Count** | Trường “mirrored friend count” của mỗi individual là số lượng friendships liên quan đến individual đó, chỉ tính các bản ghi là “mirror is concluded”. |
 | **DR-85 Friend Count** | Trường “friend count” của mỗi individual được tính bằng stated friend count cộng mirrored friend count. |
-| **DR-86 Big School At Least** | Trường “big school at least” của mỗi individual được lấy từ bản ghi liên kết qua trường “reasoning”. |
-| **DR-87 Is Big School** | Mỗi individual được coi là “big school” nếu tất cả các điều kiện sau đều đúng: cờ “school” được bật và student count không nhỏ hơn big school at least. |
+| **DR-86 Big School Min Size** | Trường “big school min size” của mỗi individual được lấy từ bản ghi liên kết qua trường “reasoning”. |
+| **DR-87 Is Big School** | Mỗi individual được coi là “big school” nếu tất cả các điều kiện sau đều đúng: cờ “school” được bật và student count không nhỏ hơn big school min size. |
 | **DR-88 Is Empty Building** | Mỗi individual được coi là “empty building” nếu tất cả các điều kiện sau đều đúng: cờ “school” được bật và student count là 0. |
 | **DR-89 Big School Enrollment Count** | Trường “big school enrollment count” của mỗi individual là số lượng enrollments liên quan đến individual đó, chỉ tính các bản ghi là “school is big”. |
 | **DR-90 Attends Big School** | Mỗi individual được coi là thỏa điều kiện “attends big school” nếu big school enrollment count lớn hơn 0. |
@@ -1061,8 +1062,8 @@ cùng một logic mà bộ quy tắc lưu trữ, được viết cho người đ
 | **Individuals.StatedFriendCount** | tổng hợp | `Count(Friendships via FriendA)` |
 | **Individuals.MirroredFriendCount** | tổng hợp | `Count(Friendships via FriendB)` |
 | **Individuals.FriendCount** | công thức | `StatedFriendCount + MirroredFriendCount` |
-| **Individuals.BigSchoolAtLeast** | tra cứu | `Lookup(Reasoning.BigSchoolAtLeast via Reasoning)` |
-| **Individuals.IsBigSchool** | công thức | `If(And(IsSchool, StudentCount >= BigSchoolAtLeast), True())` |
+| **Individuals.BigSchoolMinSize** | tra cứu | `Lookup(Reasoning.BigSchoolMinSize via Reasoning)` |
+| **Individuals.IsBigSchool** | công thức | `If(And(IsSchool, StudentCount >= BigSchoolMinSize), True())` |
 | **Individuals.IsEmptyBuilding** | công thức | `If(And(IsSchool, StudentCount = 0), True())` |
 | **Individuals.BigSchoolEnrollmentCount** | tổng hợp | `Count(Enrollments via Student)` |
 | **Individuals.AttendsBigSchool** | công thức | `If(BigSchoolEnrollmentCount > 0, True())` |

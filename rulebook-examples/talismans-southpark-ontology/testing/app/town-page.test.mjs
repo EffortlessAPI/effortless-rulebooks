@@ -130,7 +130,7 @@ test('the town: the two added rules stand apart from her five, and the ancestors
     assert.deepEqual(await page.run(`[...document.querySelectorAll('#rules > li')].map((li) => li.querySelector('input')?.dataset.rule ?? li.querySelector('input')?.dataset.setting ?? li.textContent.trim())`),
       ['InverseIsOn', 'SymmetricIsOn', 'ChainIsOn', 'DomainRangeIsOn', 'DisjointIsOn', 'Three more rules, added by this rebuild', 'SubpropertyIsOn', 'TransitiveIsOn', 'SubclassIsOn',
         // and the town's settings, which are values the rules read (2026-12-03)
-        "The town's settings: values the rules read, never lines of code", 'BigSchoolAtLeast']);
+        "The town's settings: values the rules read, never lines of code", 'BigSchoolMinSize']);
 
     await page.run(`document.querySelector('#rules input[data-rule="SubpropertyIsOn"]').click()`);
     await page.until(`${concluded} === 3`, 'a parent is an ancestor: three');
@@ -347,7 +347,7 @@ test('the town goes further: a big school, its setting, a student moved, and who
   const fire = (type, at, target) => `(() => { const [x, y] = ${at}; document.querySelector('${target}').dispatchEvent(new PointerEvent('${type}', { bubbles: true, clientX: x, clientY: y, pointerId: 1, button: 0 })); })()`;
   try {
     await page.until(`document.querySelectorAll('#cards .person').length === 10`, 'the town with Kenny, Butters and North Park Elementary');
-    assert.equal(await page.run(`document.querySelector('[data-setting="BigSchoolAtLeast"]').value`), '3', 'the setting is on the page');
+    assert.equal(await page.run(`document.querySelector('[data-setting="BigSchoolMinSize"]').value`), '3', 'the setting is on the page');
 
     // Three students are enough: a big school has at least the setting's number.
     await page.run(`document.querySelector('#steps .step.here') && window.dispatchEvent(new Event('focus'))`);
@@ -372,7 +372,7 @@ test('the town goes further: a big school, its setting, a student moved, and who
     assert.equal(w.Individuals.rows.find((r) => r.IndividualId === 'NorthParkElementary').IsSchool, true, 'her range rule: the place Kenny attends is a school');
 
     // The setting is a value the rules read: two is enough now.
-    await page.run(`(() => { const i = document.querySelector('[data-setting="BigSchoolAtLeast"]'); i.value = '2'; i.dispatchEvent(new Event('change', { bubbles: true })); })()`);
+    await page.run(`(() => { const i = document.querySelector('[data-setting="BigSchoolMinSize"]'); i.value = '2'; i.dispatchEvent(new Event('change', { bubbles: true })); })()`);
     await page.until(`/SouthParkElementary:BigSchool(,|$)/.test(${defined})`, 'at least two: a big school again');
     await noError(page);
   } finally {

@@ -106,7 +106,7 @@
     const spouseOf = Object.fromEntries([...spouses].map(([k, v]) => [k, v]));
     const schools = individuals.filter((p) => schoolIds.has(p.IndividualId)).map((s) => {
       const students = people.filter((p) => attends.get(p.IndividualId) === s.IndividualId).map((p) => p.IndividualId);
-      return { id: s.IndividualId, label: s.Label, image: s.PortraitImage ?? null, students, empty: students.length === 0, big: s.IsBigSchool === true, atLeast: s.BigSchoolAtLeast ?? null,
+      return { id: s.IndividualId, label: s.Label, image: s.PortraitImage ?? null, students, empty: students.length === 0, big: s.IsBigSchool === true, minSize: s.BigSchoolMinSize ?? null,
         empty: s.IsEmptyBuilding === true };
     });
     // Every thing that is not a person is a structure on the street, in the cast's order: a school (a place that is known to be one) or,

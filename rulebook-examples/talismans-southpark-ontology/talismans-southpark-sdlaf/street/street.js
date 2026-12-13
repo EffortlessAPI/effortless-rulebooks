@@ -851,7 +851,7 @@
     const count = (n) => `${n} student${n === 1 ? '' : 's'}`;
     const names = (ids) => ids.map((m) => esc(plan.people.find((p) => p.id === m)?.label ?? m)).join(', ');
     $('schools').innerHTML = plan.schools.map((s) => `<li data-lives="${esc(s.students.join(' '))}"><b>${esc(s.label)}</b><span class="tag ${s.students.length ? (s.big ? '' : 'walk') : 'empty'}">${!s.students.length ? 'empty building' : s.big ? 'bus' : 'on foot'}</span>
-      <small>${!s.students.length ? 'A school, and nobody goes here yet: 0 students.' : `${count(s.students.length)}: ${names(s.students)}. ${s.big ? `A big school${s.atLeast != null ? ` (${esc(s.atLeast)} students or more)` : ''}: a bus takes them there and back.` : `${s.students.length === 1 ? 'Walks' : 'They walk'} there and back${s.atLeast != null ? ` (it takes ${esc(s.atLeast)} for a bus)` : ''}.`}`}</small></li>`).join('')
+      <small>${!s.students.length ? 'A school, and nobody goes here yet: 0 students.' : `${count(s.students.length)}: ${names(s.students)}. ${s.big ? `A big school${s.minSize != null ? ` (${esc(s.minSize)} students or more)` : ''}: a bus takes them there and back.` : `${s.students.length === 1 ? 'Walks' : 'They walk'} there and back${s.minSize != null ? ` (it takes ${esc(s.minSize)} for a bus)` : ''}.`}`}</small></li>`).join('')
       + plan.unknown.map((p) => `<li data-lives="${esc(p.students.join(' '))}"><b>${esc(p.label)}</b><span class="tag">building</span><small>${count(p.students.length)} attend${p.students.length === 1 ? 's' : ''} it (${names(p.students)}), but nothing says it is a school yet, so nobody walks there.</small></li>`).join('')
       + plan.empty.map((p) => `<li><b>${esc(p.label)}</b><span class="tag empty">empty building</span><small>Nothing is known about it: it is no person and nobody goes there. Say something about it (a student attends it, a fact is stated) and it becomes more.</small></li>`).join('')
       || '<li>There is no school or building in town yet: a place becomes a school when somebody attends it, once the rule that concludes it is on.</li>';
@@ -1019,7 +1019,7 @@
     if (key === seen) return;
     seen = key; plan = next;
     // The setting shows what the town says (unless it is being typed).
-    if (document.activeElement !== $('big-at-least')) $('big-at-least').value = view.tables.Reasoning.rows[0].BigSchoolAtLeast;
+    if (document.activeElement !== $('big-school-min-size')) $('big-school-min-size').value = view.tables.Reasoning.rows[0].BigSchoolMinSize;
     $('hint').textContent = plan.unknown.length ? `${plan.unknown.map((p) => p.label).join(' and ')} ${plan.unknown.length === 1 ? 'is' : 'are'} attended, but nothing says ${plan.unknown.length === 1 ? 'it is a school' : 'they are schools'} yet: a rule concludes that (the Domain and range rule). Until then nobody walks there.` : '';
     layout(); drawStatic(); syncPeople(); notes();
     say('');
@@ -1031,17 +1031,17 @@
     apply(view);
   }
   // What a big school is: how many students make one, the town's own setting, changed here and in the town's graph alike.
-  $('big-at-least').addEventListener('change', async (e) => {
+  $('big-school-min-size').addEventListener('change', async (e) => {
     const n = Number(e.target.value);
     try {
       if (!Number.isInteger(n) || n < 1) throw new Error('A big school needs at least 1 student: a whole number');
       const world = lastView.tables.Reasoning.rows[0].ReasoningId;
-      const res = await fetch('/api/sdlaf/edit', { method: 'POST', headers: { 'content-type': 'application/json', ...(engine() ? { 'X-ERB-Backend': engine() } : {}) }, body: JSON.stringify({ edits: [{ op: 'patch', table: 'Reasoning', key: world, values: { BigSchoolAtLeast: n } }] }) });
+      const res = await fetch('/api/sdlaf/edit', { method: 'POST', headers: { 'content-type': 'application/json', ...(engine() ? { 'X-ERB-Backend': engine() } : {}) }, body: JSON.stringify({ edits: [{ op: 'patch', table: 'Reasoning', key: world, values: { BigSchoolMinSize: n } }] }) });
       const body = await res.json();
       if (!res.ok) throw new Error(body.error || `/api/sdlaf/edit answered ${res.status}`);
       await refresh();
       if (window.parent !== window) window.parent.postMessage({ type: 'erb-changed', reload: true }, location.origin);
-    } catch (err) { console.error(err); say(err.message); e.target.value = lastView.tables.Reasoning.rows[0].BigSchoolAtLeast; }
+    } catch (err) { console.error(err); say(err.message); e.target.value = lastView.tables.Reasoning.rows[0].BigSchoolMinSize; }
   });
   const guard = () => refresh().catch((e) => { console.error(e); say(e.message); });
   $('play').addEventListener('click', () => { playing = !playing; $('play').textContent = playing ? 'Pause' : 'Play'; $('play').setAttribute('aria-pressed', String(playing)); });
@@ -1072,5 +1072,16 @@
     redraw() { layout(); drawStatic(); syncPeople(); notes(); },
     related: () => (related ? related.lines.map((l) => ({ s: l.s, o: l.o, words: l.words, state: l.state, d: l.path.getAttribute('d') || '' })) : []),
   };
+  // Framed as a stop's own page, its words are the stop's row (number, name and what it shows), lying over the sky at the left of the street; the stop's page then
+  // draws no line of its own above the sides. A stop's row that does not name this page is an error to be seen, never a title made up here.
+  if (document.documentElement.classList.contains('in-frame')) {
+    fetch('/api/stops').then((r) => { if (!r.ok) throw new Error(`GET /api/stops answered ${r.status}`); return r.json(); }).then(({ stops }) => {
+      const me = stops.find((st) => st.EditorPath.split('?')[0] === location.pathname);
+      if (!me) throw new Error(`No stop shows ${location.pathname}`);
+      document.querySelector('.stop-words b').textContent = `${me.Number} ${me.Label}`;
+      document.querySelector('.stop-words span').textContent = me.Shows;
+      frameElement?.closest('.stop-pane')?.classList.add('own-label');
+    }).catch((e) => { console.error(e); say(e.message); });
+  }
   guard().then(() => requestAnimationFrame(frame));
 })();

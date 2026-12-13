@@ -61,7 +61,7 @@ END $$;
 CREATE TABLE reasoning (
   reasoning_id                        TEXT                 PRIMARY KEY,         -- Key of the world.
   label                               TEXT                ,                     -- The name the page shows.
-  big_school_at_least                 INTEGER             ,                     -- A setting of the town: a school with at least this many students is a big school.
+  big_school_min_size                 INTEGER             ,                     -- A setting of the town: a school with at least this many students is a big school.
   inverse_is_on                       BOOLEAN             ,                     -- Her Inverse rule: a parenthood stated from one end is also true from the other.
   symmetric_is_on                     BOOLEAN             ,                     -- Her Symmetric rule: a marriage or a friendship is true for both people.
   chain_is_on                         BOOLEAN             ,                     -- Her Property chain rule: a parent of a parent is a grandparent.
@@ -74,7 +74,7 @@ CREATE TABLE reasoning (
 COMMENT ON TABLE reasoning IS 'The one world the rules reason over, and the switch of each rule: her five, and the two this rebuild added (Subproperty and Transitive). Every table links here, so each rule''s switch is one lookup away from the field it gates, and every count of the world rolls up to this row.';
 COMMENT ON COLUMN reasoning.reasoning_id IS 'Key of the world.';
 COMMENT ON COLUMN reasoning.label IS 'The name the page shows.';
-COMMENT ON COLUMN reasoning.big_school_at_least IS 'A setting of the town: a school with at least this many students is a big school.';
+COMMENT ON COLUMN reasoning.big_school_min_size IS 'A setting of the town: a school with at least this many students is a big school.';
 COMMENT ON COLUMN reasoning.inverse_is_on IS 'Her Inverse rule: a parenthood stated from one end is also true from the other.';
 COMMENT ON COLUMN reasoning.symmetric_is_on IS 'Her Symmetric rule: a marriage or a friendship is true for both people.';
 COMMENT ON COLUMN reasoning.chain_is_on IS 'Her Property chain rule: a parent of a parent is a grandparent.';
@@ -352,7 +352,7 @@ CREATE TABLE fact_patterns (
   whole_field                         TEXT                ,                     -- For pairs of rows that meet: the field of this table that links to the source row running from the first one's start to the second one's end. Where the source table has no such row there is no candidate.
   rule                                TEXT                ,                     -- For a conclusion or a contradiction: her rule that answers for it (the Property of that rule's switch).
   count_field                         TEXT                ,                     -- For a conclusion or a contradiction: the field of Reasoning that counts it.
-  badge                               TEXT                ,                     -- For a class (kind class or defined): the badge an individual wears on the town's graph beside a stop while the class holds of them, as the street draws it: student (a graduation cap), bus (goes to a big school: the bus takes them), big (a big school's BIG sign). Blank: no badge.
+  badge                               TEXT                ,                     -- For a class (kind class or defined): the badge an individual wears on the town's graph beside a stop while the class holds of them, as the street draws it: student (a graduation cap), bus (goes to a big school: the bus takes them), big (a big school's BIG sign), empty (an empty building's EMPTY sign). Blank: no badge.
   is_addition                         BOOLEAN             ,                     -- For a switch: TRUE for a rule this rebuild added. Her page has the five where it is FALSE.
   sort_order                          INTEGER                                   -- Order of the patterns.
 );
@@ -376,7 +376,7 @@ COMMENT ON COLUMN fact_patterns.end_field IS 'For pairs of rows that meet: the s
 COMMENT ON COLUMN fact_patterns.whole_field IS 'For pairs of rows that meet: the field of this table that links to the source row running from the first one''s start to the second one''s end. Where the source table has no such row there is no candidate.';
 COMMENT ON COLUMN fact_patterns.rule IS 'For a conclusion or a contradiction: her rule that answers for it (the Property of that rule''s switch).';
 COMMENT ON COLUMN fact_patterns.count_field IS 'For a conclusion or a contradiction: the field of Reasoning that counts it.';
-COMMENT ON COLUMN fact_patterns.badge IS 'For a class (kind class or defined): the badge an individual wears on the town''s graph beside a stop while the class holds of them, as the street draws it: student (a graduation cap), bus (goes to a big school: the bus takes them), big (a big school''s BIG sign). Blank: no badge.';
+COMMENT ON COLUMN fact_patterns.badge IS 'For a class (kind class or defined): the badge an individual wears on the town''s graph beside a stop while the class holds of them, as the street draws it: student (a graduation cap), bus (goes to a big school: the bus takes them), big (a big school''s BIG sign), empty (an empty building''s EMPTY sign). Blank: no badge.';
 COMMENT ON COLUMN fact_patterns.is_addition IS 'For a switch: TRUE for a rule this rebuild added. Her page has the five where it is FALSE.';
 COMMENT ON COLUMN fact_patterns.sort_order IS 'Order of the patterns.';
 

@@ -143,7 +143,7 @@
         "Description": "The name the page shows."
       },
       {
-        "name": "BigSchoolAtLeast",
+        "name": "BigSchoolMinSize",
         "datatype": "integer",
         "type": "raw",
         "nullable": false,
@@ -506,7 +506,7 @@
       {
         "ReasoningId": "south-park",
         "Label": "South Park",
-        "BigSchoolAtLeast": 3,
+        "BigSchoolMinSize": 3,
         "InverseIsOn": true,
         "SymmetricIsOn": true,
         "ChainIsOn": false,
@@ -1096,19 +1096,19 @@
         "formula": "={{StatedFriendCount}} + {{MirroredFriendCount}}"
       },
       {
-        "name": "BigSchoolAtLeast",
+        "name": "BigSchoolMinSize",
         "datatype": "integer",
         "type": "lookup",
         "nullable": true,
-        "formula": "=INDEX(Reasoning!{{BigSchoolAtLeast}}, MATCH({{Reasoning}}, Reasoning!{{ReasoningId}}, 0))",
-        "Description": "The town's setting BigSchoolAtLeast, from the one Reasoning row."
+        "formula": "=INDEX(Reasoning!{{BigSchoolMinSize}}, MATCH({{Reasoning}}, Reasoning!{{ReasoningId}}, 0))",
+        "Description": "The town's setting BigSchoolMinSize, from the one Reasoning row."
       },
       {
         "name": "IsBigSchool",
         "datatype": "boolean",
         "type": "calculated",
         "nullable": true,
-        "formula": "=IF(AND({{IsSchool}}, {{StudentCount}} >= {{BigSchoolAtLeast}}), TRUE())",
+        "formula": "=IF(AND({{IsSchool}}, {{StudentCount}} >= {{BigSchoolMinSize}}), TRUE())",
         "Description": "A big school: a school with at least as many students as the town's setting (each who attends it is a Student, by the domain of attends). Open world: TRUE, or not known."
       },
       {
@@ -4965,6 +4965,13 @@
         "Description": "For a conclusion or a contradiction: the field of Reasoning that counts it."
       },
       {
+        "name": "Badge",
+        "datatype": "string",
+        "type": "raw",
+        "nullable": true,
+        "Description": "For a class (kind class or defined): the badge an individual wears on the town's graph beside a stop while the class holds of them, as the street draws it: student (a graduation cap), bus (goes to a big school: the bus takes them), big (a big school's BIG sign), empty (an empty building's EMPTY sign). Blank: no badge."
+      },
+      {
         "name": "IsAddition",
         "datatype": "boolean",
         "type": "raw",
@@ -5000,6 +5007,7 @@
         "WholeField": null,
         "Rule": null,
         "CountField": null,
+        "Badge": null,
         "IsAddition": false,
         "SortOrder": 1
       },
@@ -5023,6 +5031,7 @@
         "WholeField": null,
         "Rule": null,
         "CountField": null,
+        "Badge": null,
         "IsAddition": false,
         "SortOrder": 2
       },
@@ -5046,6 +5055,7 @@
         "WholeField": null,
         "Rule": null,
         "CountField": null,
+        "Badge": null,
         "IsAddition": false,
         "SortOrder": 3
       },
@@ -5069,6 +5079,7 @@
         "WholeField": null,
         "Rule": null,
         "CountField": null,
+        "Badge": "student",
         "IsAddition": false,
         "SortOrder": 4
       },
@@ -5092,6 +5103,7 @@
         "WholeField": null,
         "Rule": null,
         "CountField": null,
+        "Badge": null,
         "IsAddition": false,
         "SortOrder": 5
       },
@@ -5115,6 +5127,7 @@
         "WholeField": null,
         "Rule": null,
         "CountField": null,
+        "Badge": null,
         "IsAddition": false,
         "SortOrder": 6
       },
@@ -5138,6 +5151,7 @@
         "WholeField": null,
         "Rule": null,
         "CountField": null,
+        "Badge": null,
         "IsAddition": false,
         "SortOrder": 7
       },
@@ -5161,6 +5175,7 @@
         "WholeField": null,
         "Rule": null,
         "CountField": null,
+        "Badge": null,
         "IsAddition": false,
         "SortOrder": 8
       },
@@ -5184,6 +5199,7 @@
         "WholeField": null,
         "Rule": null,
         "CountField": null,
+        "Badge": null,
         "IsAddition": false,
         "SortOrder": 9
       },
@@ -5207,6 +5223,7 @@
         "WholeField": null,
         "Rule": null,
         "CountField": null,
+        "Badge": null,
         "IsAddition": false,
         "SortOrder": 10
       },
@@ -5230,6 +5247,7 @@
         "WholeField": null,
         "Rule": null,
         "CountField": null,
+        "Badge": null,
         "IsAddition": false,
         "SortOrder": 11
       },
@@ -5253,6 +5271,7 @@
         "WholeField": null,
         "Rule": null,
         "CountField": null,
+        "Badge": null,
         "IsAddition": false,
         "SortOrder": 12
       },
@@ -5276,6 +5295,7 @@
         "WholeField": null,
         "Rule": null,
         "CountField": null,
+        "Badge": null,
         "IsAddition": false,
         "SortOrder": 13
       },
@@ -5299,6 +5319,7 @@
         "WholeField": null,
         "Rule": null,
         "CountField": null,
+        "Badge": null,
         "IsAddition": false,
         "SortOrder": 14
       },
@@ -5322,6 +5343,7 @@
         "WholeField": null,
         "Rule": null,
         "CountField": null,
+        "Badge": null,
         "IsAddition": false,
         "SortOrder": 15
       },
@@ -5345,6 +5367,7 @@
         "WholeField": null,
         "Rule": null,
         "CountField": null,
+        "Badge": null,
         "IsAddition": false,
         "SortOrder": 16
       },
@@ -5368,6 +5391,7 @@
         "WholeField": null,
         "Rule": null,
         "CountField": null,
+        "Badge": null,
         "IsAddition": false,
         "SortOrder": 17
       },
@@ -5391,6 +5415,7 @@
         "WholeField": "Whole",
         "Rule": null,
         "CountField": null,
+        "Badge": null,
         "IsAddition": false,
         "SortOrder": 18
       },
@@ -5414,6 +5439,7 @@
         "WholeField": null,
         "Rule": null,
         "CountField": null,
+        "Badge": null,
         "IsAddition": false,
         "SortOrder": 19
       },
@@ -5437,6 +5463,7 @@
         "WholeField": null,
         "Rule": "inverse",
         "CountField": "CountOfChildOfConclusions",
+        "Badge": null,
         "IsAddition": false,
         "SortOrder": 20
       },
@@ -5460,6 +5487,7 @@
         "WholeField": null,
         "Rule": "inverse",
         "CountField": "CountOfParentOfConclusions",
+        "Badge": null,
         "IsAddition": false,
         "SortOrder": 21
       },
@@ -5483,6 +5511,7 @@
         "WholeField": null,
         "Rule": "symmetric",
         "CountField": "CountOfMirroredMarriages",
+        "Badge": null,
         "IsAddition": false,
         "SortOrder": 22
       },
@@ -5506,6 +5535,7 @@
         "WholeField": null,
         "Rule": "symmetric",
         "CountField": "CountOfMirroredFriendships",
+        "Badge": null,
         "IsAddition": false,
         "SortOrder": 23
       },
@@ -5529,6 +5559,7 @@
         "WholeField": null,
         "Rule": "chain",
         "CountField": "CountOfGrandparentConclusions",
+        "Badge": null,
         "IsAddition": false,
         "SortOrder": 24
       },
@@ -5552,6 +5583,7 @@
         "WholeField": null,
         "Rule": "subproperty",
         "CountField": "CountOfAncestorsFromParenthoods",
+        "Badge": null,
         "IsAddition": false,
         "SortOrder": 25
       },
@@ -5575,6 +5607,7 @@
         "WholeField": null,
         "Rule": "transitive",
         "CountField": "CountOfAncestorsThroughOthers",
+        "Badge": null,
         "IsAddition": false,
         "SortOrder": 26
       },
@@ -5598,6 +5631,7 @@
         "WholeField": null,
         "Rule": "subclass",
         "CountField": "CountOfPersonConclusions",
+        "Badge": null,
         "IsAddition": false,
         "SortOrder": 27
       },
@@ -5621,6 +5655,7 @@
         "WholeField": null,
         "Rule": "domain",
         "CountField": "CountOfStudentConclusions",
+        "Badge": null,
         "IsAddition": false,
         "SortOrder": 28
       },
@@ -5644,6 +5679,7 @@
         "WholeField": null,
         "Rule": "domain",
         "CountField": "CountOfSchoolConclusions",
+        "Badge": null,
         "IsAddition": false,
         "SortOrder": 29
       },
@@ -5667,6 +5703,7 @@
         "WholeField": null,
         "Rule": "disjoint",
         "CountField": "CountOfContradictions",
+        "Badge": null,
         "IsAddition": false,
         "SortOrder": 30
       },
@@ -5690,6 +5727,7 @@
         "WholeField": null,
         "Rule": "transitive",
         "CountField": null,
+        "Badge": null,
         "IsAddition": false,
         "SortOrder": 31
       },
@@ -5713,6 +5751,7 @@
         "WholeField": null,
         "Rule": null,
         "CountField": null,
+        "Badge": null,
         "IsAddition": false,
         "SortOrder": 32
       },
@@ -5736,31 +5775,9 @@
         "WholeField": null,
         "Rule": null,
         "CountField": null,
+        "Badge": null,
         "IsAddition": false,
         "SortOrder": 33
-      },
-      {
-        "FactPatternId": "rule:chain",
-        "Kind": "switch",
-        "Property": "chain",
-        "ObjectClass": null,
-        "Wording": "Property chain",
-        "InverseWording": null,
-        "TableName": "Reasoning",
-        "SubjectField": null,
-        "ObjectField": "ChainIsOn",
-        "FlagField": null,
-        "InEffectField": null,
-        "SeqField": null,
-        "PropertyField": null,
-        "SourceTable": null,
-        "StartField": null,
-        "EndField": null,
-        "WholeField": null,
-        "Rule": null,
-        "CountField": null,
-        "IsAddition": false,
-        "SortOrder": 34
       },
       {
         "FactPatternId": "rule:domain",
@@ -5782,6 +5799,31 @@
         "WholeField": null,
         "Rule": null,
         "CountField": null,
+        "Badge": null,
+        "IsAddition": false,
+        "SortOrder": 34
+      },
+      {
+        "FactPatternId": "rule:chain",
+        "Kind": "switch",
+        "Property": "chain",
+        "ObjectClass": null,
+        "Wording": "Property chain",
+        "InverseWording": null,
+        "TableName": "Reasoning",
+        "SubjectField": null,
+        "ObjectField": "ChainIsOn",
+        "FlagField": null,
+        "InEffectField": null,
+        "SeqField": null,
+        "PropertyField": null,
+        "SourceTable": null,
+        "StartField": null,
+        "EndField": null,
+        "WholeField": null,
+        "Rule": null,
+        "CountField": null,
+        "Badge": null,
         "IsAddition": false,
         "SortOrder": 35
       },
@@ -5805,6 +5847,7 @@
         "WholeField": null,
         "Rule": null,
         "CountField": null,
+        "Badge": null,
         "IsAddition": false,
         "SortOrder": 36
       },
@@ -5828,6 +5871,7 @@
         "WholeField": null,
         "Rule": null,
         "CountField": null,
+        "Badge": null,
         "IsAddition": true,
         "SortOrder": 37
       },
@@ -5851,6 +5895,7 @@
         "WholeField": null,
         "Rule": null,
         "CountField": null,
+        "Badge": null,
         "IsAddition": true,
         "SortOrder": 38
       },
@@ -5874,6 +5919,7 @@
         "WholeField": null,
         "Rule": null,
         "CountField": null,
+        "Badge": null,
         "IsAddition": true,
         "SortOrder": 39
       },
@@ -5897,6 +5943,7 @@
         "WholeField": null,
         "Rule": null,
         "CountField": null,
+        "Badge": null,
         "IsAddition": false,
         "SortOrder": 40
       },
@@ -5920,6 +5967,7 @@
         "WholeField": null,
         "Rule": null,
         "CountField": null,
+        "Badge": null,
         "IsAddition": false,
         "SortOrder": 41
       },
@@ -5943,6 +5991,7 @@
         "WholeField": null,
         "Rule": null,
         "CountField": null,
+        "Badge": null,
         "IsAddition": false,
         "SortOrder": 42
       },
@@ -5966,6 +6015,7 @@
         "WholeField": null,
         "Rule": null,
         "CountField": null,
+        "Badge": null,
         "IsAddition": false,
         "SortOrder": 43
       },
@@ -5989,6 +6039,7 @@
         "WholeField": null,
         "Rule": null,
         "CountField": "CountOfBigSchools",
+        "Badge": "big",
         "IsAddition": true,
         "SortOrder": 44
       },
@@ -6012,6 +6063,7 @@
         "WholeField": null,
         "Rule": null,
         "CountField": null,
+        "Badge": "bus",
         "IsAddition": true,
         "SortOrder": 45
       },
@@ -6035,19 +6087,20 @@
         "WholeField": null,
         "Rule": null,
         "CountField": null,
+        "Badge": "empty",
         "IsAddition": true,
         "SortOrder": 48
       },
       {
-        "FactPatternId": "setting:BigSchoolAtLeast",
+        "FactPatternId": "setting:BigSchoolMinSize",
         "Kind": "setting",
-        "Property": "BigSchoolAtLeast",
+        "Property": "BigSchoolMinSize",
         "ObjectClass": null,
-        "Wording": "A big school has at least",
+        "Wording": "Big School Min Size:",
         "InverseWording": null,
         "TableName": "Reasoning",
         "SubjectField": null,
-        "ObjectField": "BigSchoolAtLeast",
+        "ObjectField": "BigSchoolMinSize",
         "FlagField": null,
         "InEffectField": null,
         "SeqField": null,
@@ -6058,6 +6111,7 @@
         "WholeField": null,
         "Rule": null,
         "CountField": null,
+        "Badge": null,
         "IsAddition": true,
         "SortOrder": 46
       },
@@ -6081,6 +6135,7 @@
         "WholeField": null,
         "Rule": "symmetric",
         "CountField": "CountOfMirroredOtherFacts",
+        "Badge": null,
         "IsAddition": false,
         "SortOrder": 47
       }
@@ -6405,7 +6460,7 @@
       },
       {
         "PageTextId": "imported-model",
-        "Text": "The workbook was read. {rows} rows of Talisman's ontology changed to match it."
+        "Text": "The workbook was read. Rows of Talisman's ontology changed to match it: {rows}."
       },
       {
         "PageTextId": "import-stale",
@@ -6417,7 +6472,7 @@
       },
       {
         "PageTextId": "imported-linkml",
-        "Text": "The LinkML data was read. {rows} rows of Talisman's ontology changed to match it."
+        "Text": "The LinkML data was read. Rows of Talisman's ontology changed to match it: {rows}."
       },
       {
         "PageTextId": "import-stale-linkml",
@@ -6521,6 +6576,31 @@
         "PageTextId": "add-property-done",
         "Text": "{name} is a property of the town now: every card can state it",
         "Name": "add-property-done"
+      },
+      {
+        "PageTextId": "portrait-title",
+        "Text": "Change the portrait",
+        "Name": "portrait-title"
+      },
+      {
+        "PageTextId": "portrait-none",
+        "Text": "No portrait",
+        "Name": "portrait-none"
+      },
+      {
+        "PageTextId": "portrait-address",
+        "Text": "or the address of an image",
+        "Name": "portrait-address"
+      },
+      {
+        "PageTextId": "portrait-button",
+        "Text": "Use this image",
+        "Name": "portrait-button"
+      },
+      {
+        "PageTextId": "portrait-bad-address",
+        "Text": "That is no image address: it starts with http:// or https://",
+        "Name": "portrait-bad-address"
       },
       {
         "PageTextId": "add-fact-value",
@@ -6927,8 +7007,8 @@
         "Text": "defined"
       },
       {
-        "PageTextId": "setting-BigSchoolAtLeast",
-        "Text": "A big school has at least"
+        "PageTextId": "setting-BigSchoolMinSize",
+        "Text": "Big School Min Size:"
       },
       {
         "PageTextId": "settings-title",
@@ -7823,7 +7903,7 @@
         "OnInverse": true,
         "HasValue": null,
         "SomeValuesFrom": null,
-        "MinCountFrom": "Reasoning.BigSchoolAtLeast",
+        "MinCountFrom": "Reasoning.BigSchoolMinSize",
         "OnClass": "Student",
         "DisjointClasses": null,
         "Include": true

@@ -8259,7 +8259,7 @@ talismans-south-park-ontology-explainer:south-park a talismans-south-park-ontolo
     talismans-south-park-ontology-explainer:userSourceText "Stated by you on this page." ;
     talismans-south-park-ontology-explainer:noConclusionsText "These facts and selected rules add no further conclusions. Try another fact or rule." ;
     talismans-south-park-ontology-explainer:rounds 3 ;
-    talismans-south-park-ontology-explainer:bigSchoolAtLeast 3 .
+    talismans-south-park-ontology-explainer:bigSchoolMinSize 3 .
 
 # === Individuals: LayoutSlots ===
 
@@ -9795,12 +9795,12 @@ talismans-south-park-ontology-explainer:versions-name-from-file a talismans-sout
 talismans-south-park-ontology-explainer:versions-take-data a talismans-south-park-ontology-explainer:PageTexts ;
     erb:key "versions-take-data" ;
     talismans-south-park-ontology-explainer:pageTextId "versions-take-data" ;
-    talismans-south-park-ontology-explainer:text "Take data" .
+    talismans-south-park-ontology-explainer:text "Just Data" .
 
 talismans-south-park-ontology-explainer:versions-take-rules a talismans-south-park-ontology-explainer:PageTexts ;
     erb:key "versions-take-rules" ;
     talismans-south-park-ontology-explainer:pageTextId "versions-take-rules" ;
-    talismans-south-park-ontology-explainer:text "Take rules" .
+    talismans-south-park-ontology-explainer:text "Just Rules" .
 
 talismans-south-park-ontology-explainer:versions-take-data-hint a talismans-south-park-ontology-explainer:PageTexts ;
     erb:key "versions-take-data-hint" ;
@@ -9841,6 +9841,46 @@ talismans-south-park-ontology-explainer:versions-take-lost a talismans-south-par
     erb:key "versions-take-lost" ;
     talismans-south-park-ontology-explainer:pageTextId "versions-take-lost" ;
     talismans-south-park-ontology-explainer:text "The {part} of version {number} cannot be taken: {count} stated facts would have no property or person to stand on ({facts}). Switch to the version instead, or take both." .
+
+talismans-south-park-ontology-explainer:versions-col-rules a talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "versions-col-rules" ;
+    talismans-south-park-ontology-explainer:pageTextId "versions-col-rules" ;
+    talismans-south-park-ontology-explainer:text "Rules" .
+
+talismans-south-park-ontology-explainer:versions-col-rules-hint a talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "versions-col-rules-hint" ;
+    talismans-south-park-ontology-explainer:pageTextId "versions-col-rules-hint" ;
+    talismans-south-park-ontology-explainer:text "What this version's rules say makes a school big. Just Rules takes it, with the rest of the rules." .
+
+talismans-south-park-ontology-explainer:versions-col-data a talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "versions-col-data" ;
+    talismans-south-park-ontology-explainer:pageTextId "versions-col-data" ;
+    talismans-south-park-ontology-explainer:text "Data" .
+
+talismans-south-park-ontology-explainer:versions-col-data-hint a talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "versions-col-data-hint" ;
+    talismans-south-park-ontology-explainer:pageTextId "versions-col-data-hint" ;
+    talismans-south-park-ontology-explainer:text "Each school somebody attends in this version, and how many attend it: its facts. Just Data takes them, with the rest of the facts." .
+
+talismans-south-park-ontology-explainer:versions-rules-big a talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "versions-rules-big" ;
+    talismans-south-park-ontology-explainer:pageTextId "versions-rules-big" ;
+    talismans-south-park-ontology-explainer:text "Big school: {count}+ students" .
+
+talismans-south-park-ontology-explainer:versions-data-school a talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "versions-data-school" ;
+    talismans-south-park-ontology-explainer:pageTextId "versions-data-school" ;
+    talismans-south-park-ontology-explainer:text "{name}: {count} students" .
+
+talismans-south-park-ontology-explainer:versions-data-school-one a talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "versions-data-school-one" ;
+    talismans-south-park-ontology-explainer:pageTextId "versions-data-school-one" ;
+    talismans-south-park-ontology-explainer:text "{name}: 1 student" .
+
+talismans-south-park-ontology-explainer:versions-data-none a talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "versions-data-none" ;
+    talismans-south-park-ontology-explainer:pageTextId "versions-data-none" ;
+    talismans-south-park-ontology-explainer:text "Nobody attends a school" .
 
 talismans-south-park-ontology-explainer:versions-name-conflict a talismans-south-park-ontology-explainer:PageTexts ;
     erb:key "versions-name-conflict" ;
@@ -10196,6 +10236,11 @@ talismans-south-park-ontology-explainer:file-model-waiting-unsaved a talismans-s
     erb:key "file-model-waiting-unsaved" ;
     talismans-south-park-ontology-explainer:pageTextId "file-model-waiting-unsaved" ;
     talismans-south-park-ontology-explainer:text "The model's rulebook file ({file}) was saved from outside, but there are unsaved changes here, so it was not loaded by itself. Save or discard them and it is taken in." .
+
+talismans-south-park-ontology-explainer:file-taken-model-unsaved a talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "file-taken-model-unsaved" ;
+    talismans-south-park-ontology-explainer:pageTextId "file-taken-model-unsaved" ;
+    talismans-south-park-ontology-explainer:text "{file} was saved from the model's rulebook editor, which held the rows here, unsaved changes and all. Rows of the ontology it changed: {rows}. Review them, then save." .
 
 talismans-south-park-ontology-explainer:file-model-held-base a talismans-south-park-ontology-explainer:PageTexts ;
     erb:key "file-model-held-base" ;
@@ -10611,6 +10656,11 @@ talismans-south-park-ontology-explainer:bar-save-list-hint a talismans-south-par
     erb:key "bar-save-list-hint" ;
     talismans-south-park-ontology-explainer:pageTextId "bar-save-list-hint" ;
     talismans-south-park-ontology-explainer:text "Lists what is unsaved and names this version as the next one, right here, in this app's database. The number is how many changes are unsaved." .
+
+talismans-south-park-ontology-explainer:bar-save-list-derived a talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "bar-save-list-derived" ;
+    talismans-south-park-ontology-explainer:pageTextId "bar-save-list-derived" ;
+    talismans-south-park-ontology-explainer:text "and {count} rows the rules read, added or taken away to match" .
 
 # === Individuals: PortraitAliases ===
 

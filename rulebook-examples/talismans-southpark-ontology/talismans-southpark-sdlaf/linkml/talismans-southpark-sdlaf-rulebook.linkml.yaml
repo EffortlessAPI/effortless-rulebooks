@@ -152,7 +152,7 @@ classes:
         description: The name the page shows.
         range: string
         required: true
-      BigSchoolAtLeast:
+      BigSchoolMinSize:
         description: 'A setting of the town: a school with at least this many students is a big school.'
         range: integer
         required: true
@@ -802,19 +802,19 @@ classes:
         annotations:
           erb:fieldType: calculated
           erb:formula: ={{StatedFriendCount}} + {{MirroredFriendCount}}
-      BigSchoolAtLeast:
-        description: The town's setting BigSchoolAtLeast, from the one Reasoning row.
+      BigSchoolMinSize:
+        description: The town's setting BigSchoolMinSize, from the one Reasoning row.
         range: integer
         annotations:
           erb:fieldType: lookup
-          erb:formula: =INDEX(Reasoning!{{BigSchoolAtLeast}}, MATCH({{Reasoning}}, Reasoning!{{ReasoningId}}, 0))
+          erb:formula: =INDEX(Reasoning!{{BigSchoolMinSize}}, MATCH({{Reasoning}}, Reasoning!{{ReasoningId}}, 0))
           erb:keys: name datatype type nullable formula Description
       IsBigSchool:
         description: 'A big school: a school with at least as many students as the town''s setting (each who attends it is a Student, by the domain of attends). Open world: TRUE, or not known.'
         range: boolean
         annotations:
           erb:fieldType: calculated
-          erb:formula: =IF(AND({{IsSchool}}, {{StudentCount}} >= {{BigSchoolAtLeast}}), TRUE())
+          erb:formula: =IF(AND({{IsSchool}}, {{StudentCount}} >= {{BigSchoolMinSize}}), TRUE())
           erb:keys: name datatype type nullable formula Description
       IsEmptyBuilding:
         description: 'An empty building: a school nobody attends. Defined by the town from what is stated, so it follows the students, and never stated.'
@@ -1921,7 +1921,7 @@ classes:
         description: 'For a conclusion or a contradiction: the field of Reasoning that counts it.'
         range: string
       Badge:
-        description: 'For a class (kind class or defined): the badge an individual wears on the town''s graph beside a stop while the class holds of them, as the street draws it: student (a graduation cap), bus (goes to a big school: the bus takes them), big (a big school''s BIG sign). Blank: no badge.'
+        description: 'For a class (kind class or defined): the badge an individual wears on the town''s graph beside a stop while the class holds of them, as the street draws it: student (a graduation cap), bus (goes to a big school: the bus takes them), big (a big school''s BIG sign), empty (an empty building''s EMPTY sign). Blank: no badge.'
         range: string
       IsAddition:
         description: 'For a switch: TRUE for a rule this rebuild added. Her page has the five where it is FALSE.'

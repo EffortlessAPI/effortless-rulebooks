@@ -16,7 +16,7 @@ const SPE = 'SouthParkElementary';
 
 // A town as the model answers it, with only the columns the street reads.
 function town({ people, schools = [], parents = [], spouses = [], attends = [], big = [], bare = [] }) {
-  const ind = [...people, ...schools].map((id, i) => ({ IndividualId: id, Label: id, SortOrder: i, IsSchool: schools.includes(id) ? true : null, IsBigSchool: big.includes(id) ? true : null, StatedFactCount: schools.includes(id) || bare.includes(id) ? 0 : 1, BigSchoolAtLeast: 3, IsStudent: attends.some(([a]) => a === id) ? true : null, AttendsBigSchool: attends.some(([who, school]) => who === id && big.includes(school)) ? true : null }));
+  const ind = [...people, ...schools].map((id, i) => ({ IndividualId: id, Label: id, SortOrder: i, IsSchool: schools.includes(id) ? true : null, IsBigSchool: big.includes(id) ? true : null, StatedFactCount: schools.includes(id) || bare.includes(id) ? 0 : 1, BigSchoolMinSize: 3, IsStudent: attends.some(([a]) => a === id) ? true : null, AttendsBigSchool: attends.some(([who, school]) => who === id && big.includes(school)) ? true : null }));
   return { tables: { Individuals: { rows: ind },
     Parenthoods: { rows: parents.map(([parent, child]) => ({ Parent: parent, Child: child, ParentOfHolds: true })) },
     Marriages: { rows: spouses.map(([a, b]) => ({ PartnerA: a, PartnerB: b })) },
@@ -376,22 +376,22 @@ test('the header of the street sets what a big school is; an avatar has the town
     await app.api('POST', '/api/rules/domain/switch', { on: true });
     await street.until(inStreet(`w.street.plan().schools.length === 1`), 'a street with a school');
     // What it takes to be a big school: a setting in the page's header, the town's own.
-    assert.equal(await street.run(inStreet(`d.getElementById('big-at-least').value`)), '3', 'it shows what the town says');
+    assert.equal(await street.run(inStreet(`d.getElementById('big-school-min-size').value`)), '3', 'it shows what the town says');
     // It lies in the field inside the U of the road (under the road along the houses, left of the road down the right), never over the sky.
     const where = await street.run(inStreet(`(() => { const p = d.querySelector('.setting.in-scene').getBoundingClientRect(), s = d.getElementById('street'), m = s.getScreenCTM(), R = w.street.layout().RX; return [p.top, p.left, p.right, m.d * 352 + m.f, m.a * (R - 26) + m.e]; })()`));
     assert.ok(where[0] >= where[3] - 1, `the setting is under the road along the houses, not in the sky (${where[0]} vs ${where[3]})`);
     assert.ok(where[2] <= where[4], 'and left of the road down the right side');
     assert.equal(await street.run(inStreet(`w.street.plan().schools[0].big`)), false, 'one student is not a big school');
-    await street.run(inStreet(`(() => { const box = d.getElementById('big-at-least'); box.value = '1'; box.dispatchEvent(new Event('change', { bubbles: true })); return true; })()`));
+    await street.run(inStreet(`(() => { const box = d.getElementById('big-school-min-size'); box.value = '1'; box.dispatchEvent(new Event('change', { bubbles: true })); return true; })()`));
     await street.until(inStreet(`w.street.plan().schools[0].big === true`), 'with a minimum of one it is');
-    assert.equal((await app.api('GET', '/api/sdlaf')).tables.Reasoning.rows[0].BigSchoolAtLeast, 1, 'the town says so too');
+    assert.equal((await app.api('GET', '/api/sdlaf')).tables.Reasoning.rows[0].BigSchoolMinSize, 1, 'the town says so too');
     // And the graph beside it shows it without anybody leaving the stop: the school is a Big school there.
     // (at once: within a second, not at the next of the page's own looks every few seconds, which does not see a setting of the town change)
     await new Promise((r) => setTimeout(r, 1000));
     assert.ok(await street.run(inGraph(`/Big.{0,2}school/.test(d.querySelector('#defined')?.textContent || '')`)), 'the graph beside the street shows it');
-    await street.run(inStreet(`(() => { const box = d.getElementById('big-at-least'); box.value = '0'; box.dispatchEvent(new Event('change', { bubbles: true })); return true; })()`));
+    await street.run(inStreet(`(() => { const box = d.getElementById('big-school-min-size'); box.value = '0'; box.dispatchEvent(new Event('change', { bubbles: true })); return true; })()`));
     await street.until(inStreet(`d.getElementById('message').textContent.includes('at least 1')`), 'a minimum of nothing is refused, in words');
-    assert.equal(await street.run(inStreet(`d.getElementById('big-at-least').value`)), '1', 'and the box goes back to what the town says');
+    assert.equal(await street.run(inStreet(`d.getElementById('big-school-min-size').value`)), '1', 'and the box goes back to what the town says');
     // The pencil on an avatar: pointed at, that person's card opens right there beside them, in the street itself, and not on the graph.
     await street.until(inGraph(`!!d.querySelector('#graph [data-node="Kyle"]')`), 'the graph');
     await street.run(inStreet(`d.querySelector('.person[data-person="Kyle"] .pencil').dispatchEvent(new PointerEvent('pointerenter', { bubbles: false }))`));

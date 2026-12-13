@@ -299,7 +299,7 @@ which writes `talismans-southpark-sdlaf/ontology/` (OWL, SHACL, both forms, and 
 (`ontology/effortless-rulebook.ttl`); what the town says beyond it is named in the test (today: `hasAge` is
 functional, one cell). `testing/ontology/test_town_big_school_hermit.py` holds the big school's OWL definition to HermiT
 (through the platform's `owl_reasoner.reason`): two distinct students are not a BigSchool, three are (each a BigSchoolStudent),
-and three names not declared distinct are not, which is why the file declares the town's individuals `owl:AllDifferent`. `testing/ontology/test_big_school_follows_setting.py` holds that the three is the setting itself (`Reasoning.BigSchoolAtLeast`, a school with at least that many students is big; `ERBFields` `MinCountFrom`), read each time the file is made: the build's own runtime, handed the town with the setting at 3, 5 and 1, writes 3, 5 and 1 (until 2026-12-10 it was "more than 3", four). A change to what the town says in the ontology is a row of ERBTables or ERBFields, never code.
+and three names not declared distinct are not, which is why the file declares the town's individuals `owl:AllDifferent`. `testing/ontology/test_big_school_follows_setting.py` holds that the three is the setting itself (`Reasoning.BigSchoolMinSize`, a school with at least that many students is big; `ERBFields` `MinCountFrom`), read each time the file is made: the build's own runtime, handed the town with the setting at 3, 5 and 1, writes 3, 5 and 1 (until 2026-12-10 it was "more than 3", four). A change to what the town says in the ontology is a row of ERBTables or ERBFields, never code.
 
 Tab 4's "The town as an ontology" (`app/lib/town-ontology.mjs`, `/api/sdlaf/ontology*`) runs that runtime over the
 LIVE rows: the properties with their axioms and where each came from, the open-world reading (OWL 2 RL, owlrl) and
@@ -587,7 +587,7 @@ store and no rule engine. Its README maps each fact and rule to its field.
   neither. At start and at build, the town file is laid first (see "The town model is the whole truth"). The SDLAF file keeps what is its own: its schema, its formulas, `FactPatterns`,
   its page's words (`PageTexts`) and any column no pattern names.
 - **A town setting is a field of both rulebooks' one-world row (2026-12-10).** "A big school has at least N students" is
-  `Reasoning.BigSchoolAtLeast` in the town and `Graphs.BigSchoolAtLeast` in the ontology (a `FactPatterns` row of kind `setting`
+  `Reasoning.BigSchoolMinSize` in the town and `Graphs.BigSchoolMinSize` in the ontology (a `FactPatterns` row of kind `setting`
   names the town's field; the ontology's has the same name). `project` reads it from the ontology and `state` writes it back, so
   a changed setting is an unsaved change, is in the version a Save makes, and Switch brings it back. It was held only in the
   town until then, so changing it showed nothing to save. A new setting is a field on both rows with the same name, a `setting`
@@ -705,7 +705,7 @@ store and no rule engine. Its README maps each fact and rule to its field.
   with nothing changed. Known limit: Switch lays a version's `PageTexts` too, so a saved version that predates a new page text lacks it.
   `testing/app/take-versions.test.mjs`. **Every row says what its version says about the schools** (owner, 2026-12-12: "make the
   setting part of the rules, and the count as part of the data side of things ... the data are the facts"): under Rules, how many
-  students make a school big (`Graphs.BigSchoolAtLeast`); under Data, each place somebody attends and how many attend it
+  students make a school big (`Graphs.BigSchoolMinSize`); under Data, each place somebody attends and how many attend it
   (`Things.CountAsPlace` where `NodeKind` is `place`), and the unsaved row says the combination a take made. A version is not the live
   rows, so the default engine computes it over the version's own rows (`saysOfSchools` in `server.js`, the TypeScript engine's
   `evaluateRows`); the page counts nothing. `testing/app/version-schools.test.mjs`. **No row of the versions page moves when another version becomes current** (owner, 2026-12-11): every

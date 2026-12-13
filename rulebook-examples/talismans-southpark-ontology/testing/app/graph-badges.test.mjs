@@ -27,11 +27,11 @@ for (const [engine, port] of [['typescript', 43301], ['postgres', 43303]]) {
       assert.deepEqual(await page.run(badgesOf('Randy')), [], 'Randy is no student');
 
       const world = (await app.api('GET', '/api/sdlaf')).tables.Reasoning.rows[0].ReasoningId;
-      await app.api('POST', '/api/sdlaf/edit', { edits: [{ op: 'patch', table: 'Reasoning', key: world, values: { BigSchoolAtLeast: 1 } }] });
+      await app.api('POST', '/api/sdlaf/edit', { edits: [{ op: 'patch', table: 'Reasoning', key: world, values: { BigSchoolMinSize: 1 } }] });
       await page.until(`${badgesOf('SouthParkElementary')}.join() === 'big'`, 'the school wears its BIG sign once one student makes a school big', 20000);
       assert.deepEqual(await page.run(badgesOf('Stan')), ['bus', 'student'], 'and Stan the bus beside his cap');
 
-      await app.api('POST', '/api/sdlaf/edit', { edits: [{ op: 'patch', table: 'Reasoning', key: world, values: { BigSchoolAtLeast: 3 } }] });
+      await app.api('POST', '/api/sdlaf/edit', { edits: [{ op: 'patch', table: 'Reasoning', key: world, values: { BigSchoolMinSize: 3 } }] });
       await page.until(`${badgesOf('SouthParkElementary')}.length === 0`, 'the sign goes when the school is small again', 20000);
       assert.deepEqual(await page.run(badgesOf('Stan')), ['student'], 'and the bus with it');
     } finally { await page.close(); app.stop(); }

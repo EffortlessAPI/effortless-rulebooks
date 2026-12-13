@@ -1,6 +1,6 @@
 // Each version says what the big-school question turns on (owner, 2026-12-12: "list schools w/ their enrollment count ... make the
 // setting part of the rules, and the count as part of the data side of things. Like - the data are the facts"). Its rules: how many
-// students make a school big (Graphs.BigSchoolAtLeast). Its data: each school somebody attends and how many attend it
+// students make a school big (Graphs.BigSchoolMinSize). Its data: each school somebody attends and how many attend it
 // (Things.CountAsPlace). The server computes both from the version's own rows; Just Rules takes the first and Just Data the second,
 // and the unsaved row shows the combination before it is saved.
 //
@@ -20,11 +20,11 @@ const env = () => {
   return { RULEBOOK_PATH: file, SDLAF_DATABASE_URL: 'postgresql://postgres@localhost:5432/erb_talismans_southpark_sdlaf_never' };
 };
 // What a row of the versions answer says: [the setting, [school, students]...].
-const says = (v) => [v.rules.bigSchoolAtLeast, ...v.data.schools.map((s) => [s.id, s.students])];
+const says = (v) => [v.rules.bigSchoolMinSize, ...v.data.schools.map((s) => [s.id, s.students])];
 const byNumber = (v) => Object.fromEntries(v.versions.map((x) => [x.number, says(x)]));
 const setBigAt = async (app, n) => {
   const world = (await app.api('GET', '/api/sdlaf')).tables.Reasoning.rows[0];
-  await app.api('POST', '/api/sdlaf/edit', { edits: [{ op: 'patch', table: 'Reasoning', key: world.ReasoningId, values: { BigSchoolAtLeast: n } }] });
+  await app.api('POST', '/api/sdlaf/edit', { edits: [{ op: 'patch', table: 'Reasoning', key: world.ReasoningId, values: { BigSchoolMinSize: n } }] });
 };
 
 test('every version says how many students make a school big (its rules) and how many attend each school (its data); the unsaved row says the combination', async () => {

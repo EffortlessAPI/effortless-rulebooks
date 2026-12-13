@@ -68,11 +68,10 @@ test('the header scrolls off the top with the page, and the street fills the who
     await page.until(`document.getElementById('next').getAttribute('href')`, 'the page is drawn');
     await page.until(inFrame('stop-editor', `d.querySelectorAll('#street .house').length > 0`), 'the street is drawn');
     assert.equal(await page.run(`getComputedStyle(document.getElementById('app-header')).position`), 'static', 'the header is part of the page: it scrolls off it');
-    // What the sides are is the first lines of the page: it scrolls off with the header, and each side's button for the whole page floats over its corner.
-    const gone = `(() => { const t = document.getElementById('app-header'), l = document.getElementById('intro-left'), r = document.getElementById('intro-right'); return [t, l, r].map((e) => Math.round(e.getBoundingClientRect().bottom)); })()`;
-    assert.ok((await page.run(gone)).every((b) => b > 0), 'at first the header and the two lines under it are in view');
+    // The header is the top of the page and goes off the top; the sides are what is left, and each side's button for the whole page floats over its corner.
+    assert.ok(await page.run(`document.getElementById('app-header').getBoundingClientRect().bottom > 0`), 'at first the header is in view');
     await page.run(`window.scrollTo(0, Math.ceil(document.getElementById('stop-left').getBoundingClientRect().top + scrollY)); true`);
-    assert.ok((await page.run(gone)).every((b) => b <= 1), 'scrolled down, the header and the two lines under it are off the top');
+    assert.ok(await page.run(`document.getElementById('app-header').getBoundingClientRect().bottom <= 1`), 'scrolled down, the header is off the top');
     assert.ok(await page.run(`document.getElementById('stop-left').getBoundingClientRect().top <= 1`), 'the left side is at the top of the screen');
     for (const side of ['left', 'right']) {
       const [top, right, paneRight] = await page.run(`(() => { const b = document.querySelector('.max[data-max="${side}"]').getBoundingClientRect(); return [Math.round(b.top), Math.round(b.right), Math.round(document.getElementById('stop-${side}').getBoundingClientRect().right)]; })()`);
@@ -80,8 +79,10 @@ test('the header scrolls off the top with the page, and the street fills the who
     }
     // The street takes the left frame: its title and words are the stop's own label, so what is above the street is one row of controls.
     const box = await page.run(inFrame('stop-editor', `(() => { const r = d.getElementById('street').getBoundingClientRect(); return [Math.round(r.top), Math.round(r.height), d.defaultView.innerHeight, Math.round(r.width), d.defaultView.innerWidth]; })()`));
-    assert.ok(box[0] <= 1, `the street starts at the top of its frame, with no row of its own above it (at ${box[0]})`);
-    assert.ok(await page.run(inFrame('stop-editor', `d.documentElement.scrollHeight <= d.defaultView.innerHeight + 1`)), 'and the frame has no scroll of its own, so the wheel scrolls the page');
+    assert.ok(box[0] <= 60, `the street starts under one row of controls, at ${box[0]}`);
+    // The stop's words are over the sky of the street, and the line above the sides leaves them out.
+    assert.ok(await page.run(inFrame('stop-editor', `getComputedStyle(d.querySelector('.stop-words')).display === 'block' && d.querySelector('.stop-words b').textContent === '1 South Park' && d.querySelector('.stop-words span').textContent.startsWith('A page made for this town')`)), 'the stop\'s words lie over the street');
+    assert.equal(await page.run(`getComputedStyle(document.getElementById('intro-left')).display`), 'none', 'and are not in a line above it');
     assert.ok(box[1] >= box[2] - 60, `the street is as tall as the frame (${box[1]} of ${box[2]})`);
     assert.ok(box[3] >= box[4] - 2, 'and as wide');
   } finally { await page.close(); app.stop(); }

@@ -102,16 +102,18 @@ h2 { margin: 0 0 6px; font-size: 0.95rem; }
 .relation.tag.bad { fill: #a8201a; font-weight: 600; }
 .person.related .ring { stroke: var(--accent); stroke-width: 4; }
 
-/* Framed beside a stop (owner, 2026-12-12: the street fills the whole left side; 2026-12-13: nothing of its own takes a row): the day's controls float over the
-   sky at the top left of the street, and the street is the whole frame: the page has no scroll of its own there, so the wheel scrolls the stop's page and its
-   header and words go off the top (the lists under the street are the town graph's lines beside it, and stay in the page for a reader who needs them). Standing
-   alone the page is as it was. */
-html.in-frame, html.in-frame body { overflow: hidden; }
+/* Framed beside a stop (owner, 2026-12-12: the street fills the whole left side): the title and its lede are the stop's own words, which lie over the sky at the
+   left of the street (the stop's page leaves them out of its own line), so the day's controls are one line over the street and the street takes the rest of the frame.
+   Standing alone the page is as it was. */
 html.in-frame body { padding: 0; }
-html.in-frame header { position: absolute; z-index: 5; top: 8px; left: 10px; display: flex; flex-wrap: wrap; align-items: center; gap: 2px 14px; padding: 5px 10px; border-radius: 12px; background: rgb(255 255 255 / 0.86); border: 1px solid var(--line); }
+html.in-frame header { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 14px; padding: 6px 12px; min-height: 46px; background: var(--panel); border-bottom: 1px solid var(--line); }
 html.in-frame header h1, html.in-frame header .lede { display: none; }
 html.in-frame .controls { margin: 0; }
 html.in-frame #message, html.in-frame .hint { margin: 0; min-height: 0; }
-html.in-frame .scene { height: 100vh; background: #fff; }
+html.in-frame .scene { height: calc(100vh - 46px); background: #fff; }
 html.in-frame #street { height: 100%; border: 0; border-radius: 0; }
-html.in-frame .notes, html.in-frame #trees { display: none; }
+html.in-frame .notes { margin: 12px; }
+html.in-frame #trees { margin: 10px 12px; width: calc(100% - 24px); }
+.stop-words { display: none; }
+html.in-frame .stop-words { position: absolute; z-index: 4; top: 8px; left: 10px; max-width: min(44ch, calc(100% - 90px)); display: block; padding: 4px 10px; border-radius: 12px; background: rgb(255 255 255 / 0.78); font-size: 0.8rem; line-height: 1.3; color: var(--quiet); pointer-events: none; }
+html.in-frame .stop-words b { font-size: 0.9rem; color: var(--ink); margin-right: 6px; }
