@@ -203,3 +203,27 @@ test('beside the street: a name pointed at draws all its links, a predicate its 
     await page.until(`!${street}.street.related().length`, 'nothing drawn');
   } finally { await page.close(); app.stop(); }
 });
+
+// Owner, 2026-12-12: "Why aren't all of the South Park Elementary rows highlighted?" Picking an individual lit only the lines of its LINKS
+// (the stated ones it is an end of), not the lines that say what it is: "South Park Elementary is a School" (concluded) and "South Park
+// Elementary is a Big School" (defined by the town) stayed dark. Every line that names the individual is lit.
+test('picking an individual lights every line that names it, the lines that say what it is among them', async () => {
+  const app = await startApp({ engine: 'typescript', port: PORT });
+  await app.api('POST', '/api/rules/domain/switch', { on: true });
+  await app.api('POST', '/api/sdlaf/edit', { edits: [{ op: 'patch', table: 'Reasoning', key: 'south-park', values: { BigSchoolAtLeast: 1 } }] });
+  const page = await openPage(`http://127.0.0.1:${PORT}/v1/sdlaf.html?frame=graph&backend=typescript`);
+  try {
+    await page.size(1200, 800);
+    await page.until(`document.querySelector('#stated [data-who="SouthParkElementary"]') && document.querySelectorAll('#inferences li[data-light]').length && document.querySelectorAll('#defined li').length`, 'the three lists, the school in each');
+    const name = await page.run(`(() => { const r = document.querySelector('#stated [data-who="SouthParkElementary"]').getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 2]; })()`);
+    await page.click(name[0], name[1]);
+    await page.until(`document.querySelector('.follows li.marked')`, 'something is lit');
+    const lines = await page.run(`[...document.querySelectorAll('.follows ul.inferred > li')].filter((li) => li.dataset.light).map((li) => ({ text: li.textContent.replace(/\\s+/g, ' ').trim(), marked: li.classList.contains('marked'), list: li.parentElement.id }))`);
+    const naming = lines.filter((l) => /South Park Elementary/.test(l.text));
+    assert.ok(naming.some((l) => l.list === 'stated') && naming.some((l) => l.list === 'inferences') && naming.some((l) => l.list === 'defined'), `the school is named in each list: ${JSON.stringify(naming)}`);
+    assert.deepEqual(lines.filter((l) => l.marked).map((l) => l.text).sort(), naming.map((l) => l.text).sort(), 'every line that names the school is lit, and no other');
+  } finally {
+    await page.close();
+    app.stop();
+  }
+});

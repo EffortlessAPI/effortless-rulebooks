@@ -515,7 +515,7 @@
   // (rule-lit), and by what is picked there. A click on a name picks that individual, a click on the rest of a line (its
   // predicate) picks that one fact; a click on another picks that one instead, a Ctrl-click (or Command-click) adds it to what
   // is picked or takes it away, a click on the only one picked lets it go, and Escape lets everything go. What is picked stays
-  // as though it were pointed at: its lines are lit here (an individual's: every line of its links) and the page on the other
+  // as though it were pointed at: its lines are lit here (an individual's: every line that names it, the ones that say what it is too) and the page on the other
   // side draws its links (tellBeside). Lit lines next to each other are one box: the first of a run has its top edge, the last
   // its bottom one (hl-first, hl-last; the box is v2/framed.css), so a film can point at several facts at once.
   const picks = new Set();                             // 'who:<id>' and 'fact:<id>'
@@ -527,8 +527,16 @@
   }
   function groupLit() {
     const { who, facts } = picked();
-    const linked = new Set(F ? F.facts.filter((f) => who.has(f.s) || who.has(f.o)).map((f) => f.id) : []);
-    const isPicked = (li) => { const k = li.dataset.light || ''; return k.startsWith('fact:') && (facts.has(k.slice(5)) || linked.has(k.slice(5))); };
+    // A line is lit when it is a fact picked, or names an individual picked: as the subject or the object of a fact (its id is subject|property|object,
+    // so "South Park Elementary is a School" names the school as well as "Stan attends South Park Elementary" does), or a line the town defines
+    // for it (who:<id>: "South Park Elementary is a Big school").
+    const isPicked = (li) => {
+      const k = li.dataset.light || '';
+      if (k.startsWith('who:')) return who.has(k.slice(4));
+      if (!k.startsWith('fact:')) return false;
+      const id = k.slice(5), [subject, , ...object] = id.split('|');
+      return facts.has(id) || who.has(subject) || who.has(object.join('|'));
+    };
     for (const name of document.querySelectorAll('.follows [data-who]')) name.classList.toggle('picked', picks.has(`who:${name.dataset.who}`));
     for (const ul of document.querySelectorAll('.follows ul.inferred')) {
       const lines = [...ul.children], mine = lines.map(isPicked), on = lines.map((li, i) => li.classList.contains('rule-lit') || mine[i]);
