@@ -33,6 +33,7 @@
   const STAND = 0.067, TRANSIT = 0.035;      // 2 s at the slowest speed standing at the front; the walk in through the door, round behind the wall and out to the playground
   const schoolTimes = () => { const t1 = ARRIVE + STAND, t2 = t1 + TRANSIT, t4 = BELL - STAND, t3 = t4 - TRANSIT; return { t1, t2, t3, t4 }; };
   const PALETTE = ['#f2b8a2', '#a9d3ff', '#c9e4a3', '#f7e08a', '#d9b8f0', '#9fe0d6'];
+  let stopWords = null;                // a stop's own words (its number and name, and what it shows), when this page is a stop's: they take the place of one more house in the row
   let plan = null, L = null, playing = true, level = 0, speed = 2, u = 0.05, day = 1, last = 0;
   const SPEEDS = [2, 4, 10];       // three speeds: the one it starts at, faster (>>), fastest (>>>); the button after fastest is back to the first
   const people = new Map();          // id -> { g, cur: {x, y}, lit }
@@ -135,6 +136,9 @@
     const houses = plan.households.map((h, i) => { const n = h.members.length + guests[i].length, z = houseSize(n); return { ...h, guests: guests[i], w: z.w, top: z.top, up: z.top + 32, floor: z.top + 84, inX: Math.min(60, z.w / 2 - 34) }; });
     let x = 40;
     houses.forEach((h, i) => { const all = [...h.members, ...h.guests]; h.i = i; h.x = x; h.cx = x + h.w / 2; x += h.w + 30; h.spots = Object.fromEntries(all.map((m, j) => [m, { x: h.cx + (j - (all.length - 1) / 2) * Math.min(56, (h.w - 44) / Math.max(1, all.length)), y: LAWN_Y }])); });
+    // The stop's words stand in the row as one more house, as wide as a small one, so they never cover a house.
+    const words = stopWords ? { x, w: 176 } : null;
+    if (words) x += words.w + 30;
     const row1End = x + 10;
     x = 70;                           // the second row starts further in: there is an alley at the side of every building, where the children cross over
     // The street's other structures, in the cast's order: a school has a playground beside it, a plain building has none.
@@ -148,7 +152,7 @@
     // They stand in front of the school, to the right of the front door: the bus's place is to the left of it.
     schools.forEach((s) => { s.lotX = s.cx - 22 - 48; s.spots = Object.fromEntries(s.students.map((m, j) => [m, { x: s.cx + 34 + j * 34, y: LAWN_Y + DY }])); });
     const W = Math.max(560, row1End, x) + 110, RX = W - 74;       // the street's right side runs down at RX
-    L = { pads: [], W, RX, DY, houses, schools, buildings, home: new Map(), school: new Map(), paths: new Map(), buses: new Map() };
+    L = { pads: [], W, RX, DY, words, houses, schools, buildings, home: new Map(), school: new Map(), paths: new Map(), buses: new Map() };
     // Where each lives inside a house (up to four): children upstairs, parents downstairs, in the corners; anybody over that shares a corner.
     for (const h of houses) {
       const kids = [...h.members, ...h.guests].filter((m) => (plan.parents[m] || []).some((p) => h.members.includes(p) || h.guests.includes(p)) || h.guests.includes(m));
@@ -493,6 +497,13 @@
       mk('polygon', { points: `${h.cx - 30},${h.top - 28} ${h.cx},${h.top - 62} ${h.cx + 30},${h.top - 28}`, fill: '#fff' }, g);
       mk('rect', { x: h.cx - 9, y: DOOR_Y - 30, width: 18, height: 30, fill: '#7a4a2b', stroke: '#1c2a3a', 'stroke-width': 1.5 }, g);
       h.windows = [h.x + 14, h.x + h.w - 36].map((wx) => mk('rect', { class: 'window', x: wx, y: h.top + 14, width: 22, height: 20 }, g));
+    }
+    if (L.words) {
+      const fo = mk('foreignObject', { class: 'stop-words', x: L.words.x, y: HOUSE_TOP - 20, width: L.words.w, height: 252 - HOUSE_TOP + 20 }, layers.places);
+      const box = document.createElement('div');
+      box.className = 'stop-words-text';
+      box.innerHTML = `<b>${esc(stopWords.title)}</b> <span>${esc(stopWords.text)}</span>`;
+      fo.appendChild(box);
     }
     for (const st of [...L.schools, ...L.buildings]) STRUCTURES[st.kind](st);
     // Inside a school somebody is behind its wall: they show only where there is a window (or the open front door), in the street's own coordinates.
@@ -1072,15 +1083,15 @@
     redraw() { layout(); drawStatic(); syncPeople(); notes(); },
     related: () => (related ? related.lines.map((l) => ({ s: l.s, o: l.o, words: l.words, state: l.state, d: l.path.getAttribute('d') || '' })) : []),
   };
-  // Framed as a stop's own page, its words are the stop's row (number, name and what it shows), lying over the sky at the right of the street; the stop's page then
+  // Framed as a stop's own page, its words are the stop's row (number, name and what it shows), standing in the row of houses as one more house; the stop's page then
   // draws no line of its own above the sides. A stop's row that does not name this page is an error to be seen, never a title made up here.
   if (document.documentElement.classList.contains('in-frame')) {
     fetch('/api/stops').then((r) => { if (!r.ok) throw new Error(`GET /api/stops answered ${r.status}`); return r.json(); }).then(({ stops }) => {
       const me = stops.find((st) => st.EditorPath.split('?')[0] === location.pathname);
       if (!me) throw new Error(`No stop shows ${location.pathname}`);
-      document.querySelector('.stop-words b').textContent = `${me.Number} ${me.Label}`;
-      document.querySelector('.stop-words span').textContent = me.Shows;
+      stopWords = { title: `${me.Number} ${me.Label}`, text: me.Shows };
       frameElement?.closest('.stop-pane')?.classList.add('own-label');
+      if (plan && L) { layout(); drawStatic(); syncPeople(); notes(); }       // the row has one more place now
     }).catch((e) => { console.error(e); say(e.message); });
   }
   guard().then(() => requestAnimationFrame(frame));

@@ -102,8 +102,7 @@ h2 { margin: 0 0 6px; font-size: 0.95rem; }
 .relation.tag.bad { fill: #a8201a; font-weight: 600; }
 .person.related .ring { stroke: var(--accent); stroke-width: 4; }
 
-/* Framed beside a stop (owner, 2026-12-12: the street fills the whole left side): the title and its lede are the stop's own words, which lie over the sky at the
-   right of the street (the stop's page leaves them out of its own line), so the day's controls are one line over the street and the street takes the rest of the frame.
+/* Framed beside a stop (owner, 2026-12-12: the street fills the whole left side): the title and its lede are the stop's own words, which stand in the row of houses as one more house (the stop's page leaves them out of its own line), so the day's controls are one line over the street and the street takes the rest of the frame.
    Standing alone the page is as it was. */
 html.in-frame body { padding: 0; }
 html.in-frame header { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 14px; padding: 6px 12px; min-height: 46px; background: var(--panel); border-bottom: 1px solid var(--line); }
@@ -115,6 +114,6 @@ html.in-frame .scene { background: #fff; }
 html.in-frame #street { height: auto; max-height: calc(100vh - 46px); border: 0; border-radius: 0; }
 html.in-frame .notes { margin: 12px; }
 html.in-frame #trees { margin: 10px 12px; width: calc(100% - 24px); }
-.stop-words { display: none; }
-html.in-frame .stop-words { position: absolute; z-index: 4; top: 8px; right: 62px; max-width: min(34ch, calc(100% - 90px)); display: block; padding: 4px 10px; border-radius: 12px; background: rgb(255 255 255 / 0.78); font-size: 0.8rem; line-height: 1.3; color: var(--quiet); pointer-events: none; }
-html.in-frame .stop-words b { font-size: 0.9rem; color: var(--ink); margin-right: 6px; }
+.stop-words { pointer-events: none; }
+.stop-words-text { box-sizing: border-box; height: 100%; padding: 8px 10px; overflow: hidden; border-radius: 12px; background: rgb(255 255 255 / 0.82); font: 12px/1.3 Figtree, system-ui, sans-serif; color: #5b6b7d; }
+.stop-words-text b { display: block; font-size: 14px; color: #1c2a3a; margin-bottom: 2px; }

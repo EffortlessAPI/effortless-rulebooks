@@ -80,8 +80,10 @@ test('the header scrolls off the top with the page, and the street fills the who
     // The street takes the left frame: its title and words are the stop's own label, so what is above the street is one row of controls.
     const box = await page.run(inFrame('stop-editor', `(() => { const r = d.getElementById('street').getBoundingClientRect(); return [Math.round(r.top), Math.round(r.height), d.defaultView.innerHeight, Math.round(r.width), d.defaultView.innerWidth]; })()`));
     assert.ok(box[0] <= 60, `the street starts under one row of controls, at ${box[0]}`);
-    // The stop's words are over the sky of the street, and the line above the sides leaves them out.
-    assert.ok(await page.run(inFrame('stop-editor', `getComputedStyle(d.querySelector('.stop-words')).display === 'block' && d.querySelector('.stop-words b').textContent === '1 South Park' && d.querySelector('.stop-words span').textContent.startsWith('A page made for this town')`)), 'the stop\'s words lie over the street');
+    // The stop's words stand in the row of houses as one more house (so they never cover one), and the line above the sides leaves them out.
+    assert.ok(await page.run(inFrame('stop-editor', `d.querySelector('.stop-words-text b').textContent === '1 South Park' && d.querySelector('.stop-words-text span').textContent.startsWith('A page made for this town')`)), 'the stop\'s words are in the street');
+    const covers = await page.run(inFrame('stop-editor', `(() => { const w = d.querySelector('.stop-words').getBoundingClientRect(); return [...d.querySelectorAll('.house')].filter((h) => { const r = h.getBoundingClientRect(); return r.left < w.right && r.right > w.left; }).length; })()`));
+    assert.equal(covers, 0, 'and cover no house');
     assert.equal(await page.run(`getComputedStyle(document.getElementById('intro-left')).display`), 'none', 'and are not in a line above it');
     assert.ok(box[1] <= box[2] - 46 + 1, `the street is never taller than the frame under the controls (${box[1]} of ${box[2]})`);
     // No empty band under the street (owner, 2026-12-13): the lists under it follow at once, whatever the shape of the frame.
