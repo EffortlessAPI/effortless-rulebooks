@@ -440,9 +440,20 @@
     }
   }
 
+  // The big-school setting sits in the field inside the U of the road (top right of it, under the road along the houses), so it takes no room of its own
+  // and nothing of the sky: its place is the street's own point, followed to the screen whatever the frame's shape.
+  function placeSetting() {
+    const m = svg.getScreenCTM(), box = svg.parentElement.getBoundingClientRect(), pill = document.querySelector('.setting.in-scene');
+    if (!m || !pill || !L) return;
+    pill.style.left = `${m.a * (L.RX - 26 - 14) + m.e - box.left}px`;
+    pill.style.top = `${m.d * 358 + m.f - box.top}px`;
+  }
+  new ResizeObserver(() => placeSetting()).observe(svg);
+
   function drawStatic() {
     for (const n of ['back', 'ground', 'places', 'row2', 'buses']) clear(layers[n]);
     svg.setAttribute('viewBox', `0 0 ${L.W} ${H}`);
+    placeSetting();
     const sky = mk('rect', { id: 'sky', x: 0, y: 0, width: L.W, height: 300, fill: '#8ecbff' }, layers.back);
     mk('circle', { id: 'sun', r: 22, fill: '#ffe27a' }, layers.back);
     const mountains = mk('g', { id: 'mountains' }, layers.back);        // dimmed at night

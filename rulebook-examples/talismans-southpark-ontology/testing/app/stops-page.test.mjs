@@ -80,7 +80,8 @@ test('the header scrolls off the top with the page, and the street fills the who
     }
     // The street takes the left frame: its title and words are the stop's own label, so what is above the street is one row of controls.
     const box = await page.run(inFrame('stop-editor', `(() => { const r = d.getElementById('street').getBoundingClientRect(); return [Math.round(r.top), Math.round(r.height), d.defaultView.innerHeight, Math.round(r.width), d.defaultView.innerWidth]; })()`));
-    assert.ok(box[0] <= 60, `the street starts under one row of controls, at ${box[0]}`);
+    assert.ok(box[0] <= 1, `the street starts at the top of its frame, with no row of its own above it (at ${box[0]})`);
+    assert.ok(await page.run(inFrame('stop-editor', `d.documentElement.scrollHeight <= d.defaultView.innerHeight + 1`)), 'and the frame has no scroll of its own, so the wheel scrolls the page');
     assert.ok(box[1] >= box[2] - 60, `the street is as tall as the frame (${box[1]} of ${box[2]})`);
     assert.ok(box[3] >= box[4] - 2, 'and as wide');
   } finally { await page.close(); app.stop(); }

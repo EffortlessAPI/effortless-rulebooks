@@ -377,6 +377,10 @@ test('the header of the street sets what a big school is; an avatar has the town
     await street.until(inStreet(`w.street.plan().schools.length === 1`), 'a street with a school');
     // What it takes to be a big school: a setting in the page's header, the town's own.
     assert.equal(await street.run(inStreet(`d.getElementById('big-at-least').value`)), '3', 'it shows what the town says');
+    // It lies in the field inside the U of the road (under the road along the houses, left of the road down the right), never over the sky.
+    const where = await street.run(inStreet(`(() => { const p = d.querySelector('.setting.in-scene').getBoundingClientRect(), s = d.getElementById('street'), m = s.getScreenCTM(), R = w.street.layout().RX; return [p.top, p.left, p.right, m.d * 352 + m.f, m.a * (R - 26) + m.e]; })()`));
+    assert.ok(where[0] >= where[3] - 1, `the setting is under the road along the houses, not in the sky (${where[0]} vs ${where[3]})`);
+    assert.ok(where[2] <= where[4], 'and left of the road down the right side');
     assert.equal(await street.run(inStreet(`w.street.plan().schools[0].big`)), false, 'one student is not a big school');
     await street.run(inStreet(`(() => { const box = d.getElementById('big-at-least'); box.value = '1'; box.dispatchEvent(new Event('change', { bubbles: true })); return true; })()`));
     await street.until(inStreet(`w.street.plan().schools[0].big === true`), 'with a minimum of one it is');
