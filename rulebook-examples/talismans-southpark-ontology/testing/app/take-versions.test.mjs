@@ -159,27 +159,27 @@ test('the big-school setting is a rule: Just Rules moves it, Just Data does not,
     students: v.tables.Enrollments.rows.filter((r) => r.School === 'SouthParkElementary').length, setting: Number(v.tables.Reasoning.rows[0].BigSchoolMinSize) }; };
   const setting = (n) => app.api('POST', '/api/sdlaf/edit', { edits: [{ op: 'patch', table: 'Reasoning', key: 'south-park', values: { BigSchoolMinSize: n } }] });
   try {
-    // v1: Stan goes to the school, the setting is 3. v2: Shelly too. v3: the setting is 2, so two students are a big school.
-    assert.deepEqual(await school(), { big: false, students: 1, setting: 3 });
+    // v1: Stan goes to the school, the setting is 2. v2: Shelly too, so two students are a big school. v3: the setting is 3, so two students are a small school.
+    assert.deepEqual(await school(), { big: false, students: 1, setting: 2 });
     await app.api('POST', '/api/facts', { subject: 'Shelly', property: 'attends', object: 'South Park Elementary' });
     await app.api('POST', '/api/admin/save', { name: 'Stan and Shelly' });
-    await setting(2);
-    await app.api('POST', '/api/admin/save', { name: 'Two is enough' });
     assert.deepEqual(await school(), { big: true, students: 2, setting: 2 });
-
-    // A small school gets big by the rules: version 2's data (two students, a setting of 3) under version 3's rules.
-    await app.api('POST', '/api/versions/2/switch');
+    await setting(3);
+    await app.api('POST', '/api/admin/save', { name: 'Three is needed' });
     assert.deepEqual(await school(), { big: false, students: 2, setting: 3 });
-    let v = await take(app, 3, 'rules');
+
+    // A small school gets big by the rules: version 3's data (two students, a setting of 3) under version 2's rules.
+    let v = await take(app, 2, 'rules');
     assert.deepEqual(await school(), { big: true, students: 2, setting: 2 }, 'the same two students, a smaller setting: big');
-    assert.equal(v.pending.twin, 3, 'and that is what version 3 says');
+    assert.equal(v.pending.twin, 2, 'and that is what version 2 says');
     await app.api('POST', '/api/admin/discard');
 
-    // A big school gets small by the data: version 1's data (Stan alone) under version 3's rules (a setting of 2).
-    await app.api('POST', '/api/versions/3/switch');
+    // A big school gets small by the data: version 2's rules (a setting of 2) over version 1's data (Stan alone).
+    await app.api('POST', '/api/versions/2/switch');
+    assert.deepEqual(await school(), { big: true, students: 2, setting: 2 });
     v = await take(app, 1, 'data');
     assert.deepEqual(await school(), { big: false, students: 1, setting: 2 }, 'the setting stays; one student is a small school');
-    assert.equal(v.pending.twin, null, 'a combination nobody has saved');
+    assert.equal(v.pending.twin, 1, 'and that is what version 1 says');
     await app.api('POST', '/api/admin/discard');
     assert.deepEqual(await school(), { big: true, students: 2, setting: 2 });
   } finally { app.stop(); }

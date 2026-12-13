@@ -13,6 +13,15 @@ import { openPage } from './browser.mjs';
 
 const { plan } = createRequire(import.meta.url)(path.join(PROJECT, 'talismans-southpark-sdlaf/street/plan.js'));
 const SPE = 'SouthParkElementary';
+// The street's day is told with one school, South Park Elementary, the seed also has North Park High, an empty school, which these tests take out of the town first
+// (the street's own rules for an empty school are held in 'a school nobody attends' below, on rows made for the purpose).
+async function startOneSchool(options) {
+  const app = await startApp(options);
+  const world = (await app.api('GET', '/api/sdlaf')).tables.Reasoning.rows[0].ReasoningId;
+  // ... and with a school that is big from three students: these days are told with that setting (the seed's own is 2).
+  await app.api('POST', '/api/sdlaf/edit', { edits: [{ op: 'remove', table: 'Individuals', key: 'NorthParkHigh' }, { op: 'patch', table: 'Reasoning', key: world, values: { BigSchoolMinSize: 3 } }] });
+  return app;
+}
 
 // A town as the model answers it, with only the columns the street reads.
 function town({ people, schools = [], parents = [], spouses = [], attends = [], big = [], bare = [] }) {
@@ -72,7 +81,7 @@ test('the rules of the street: spouses live together, every child lives with the
 });
 
 test('the day on the street, on the real model: on foot to a small school, by bus to a big one, back home in the afternoon; the street follows the town', async () => {
-  const app = await startApp({ engine: 'typescript', port: 43267 });
+  const app = await startOneSchool({ engine: 'typescript', port: 43267 });
   const page = await openPage('http://127.0.0.1:43267/sdlaf-model/street/');
   const at = (id, t) => page.run(`street.where(${JSON.stringify(id)}, ${t})`);
   try {
@@ -184,7 +193,7 @@ test('the day on the street, on the real model: on foot to a small school, by bu
 });
 
 test('children at school are dragged from one school to another: the town changes at once and what is big is worked out again; a child at a big school wears a bus', async () => {
-  const app = await startApp({ engine: 'typescript', port: 43268 });
+  const app = await startOneSchool({ engine: 'typescript', port: 43268 });
   const page = await openPage('http://127.0.0.1:43268/sdlaf-model/street/');
   const NORTH = 'NorthParkElementary';
   const centre = (selector) => page.run(`(() => { const r = document.querySelector(${JSON.stringify(selector)}).getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 2]; })()`);
@@ -266,7 +275,7 @@ test('children at school are dragged from one school to another: the town change
 });
 
 test('a school nobody attends is the empty building, shuttered on the street, and whoever is dropped on it attends it', async () => {
-  const app = await startApp({ engine: 'typescript', port: 43273 });
+  const app = await startOneSchool({ engine: 'typescript', port: 43273 });
   const page = await openPage('http://127.0.0.1:43273/sdlaf-model/street/');
   const NORTH = 'NorthParkElementary';
   const centre = (selector) => page.run(`(() => { const r = document.querySelector(${JSON.stringify(selector)}).getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 2]; })()`);
@@ -302,7 +311,7 @@ test('a school nobody attends is the empty building, shuttered on the street, an
 });
 
 test('nobody walks a child to school: a parent stays at home all day, and a school\'s name is in blue under it while a house has no name', async () => {
-  const app = await startApp({ engine: 'typescript', port: 43269 });
+  const app = await startOneSchool({ engine: 'typescript', port: 43269 });
   const page = await openPage('http://127.0.0.1:43269/sdlaf-model/street/');
   try {
     await app.api('POST', '/api/scenarios/all/run', {});
@@ -324,7 +333,7 @@ test('nobody walks a child to school: a parent stays at home all day, and a scho
 });
 
 test('a spouse dragged out of the house is no longer married and has a house of their own; dragged back onto her husband\'s house, they are spouses again', async () => {
-  const app = await startApp({ engine: 'typescript', port: 43298 });
+  const app = await startOneSchool({ engine: 'typescript', port: 43298 });
   const page = await openPage('http://127.0.0.1:43298/sdlaf-model/street/');
   const centre = (selector) => page.run(`(() => { const r = document.querySelector(${JSON.stringify(selector)}).getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 2]; })()`);
   const homes = () => page.run(`street.plan().households.map((h) => [...h.members].sort().join('+')).sort()`);
@@ -366,7 +375,7 @@ test('a spouse dragged out of the house is no longer married and has a house of 
 });
 
 test('the header of the street sets what a big school is; an avatar has the town\'s pencil and opens the same card on the graph beside it', async () => {
-  const app = await startApp({ engine: 'typescript', port: 43273 });
+  const app = await startOneSchool({ engine: 'typescript', port: 43273 });
   const street = await openPage('http://127.0.0.1:43273/v2/?stop=southpark');
   const inStreet = (expression) => `(() => { const w = document.getElementById('stop-editor').contentWindow, d = w && w.document; return d && d.readyState === 'complete' && w.street && w.street.plan() ? (${expression}) : null; })()`;
   const inGraph = (expression) => `(() => { const d = document.getElementById('stop-town').contentDocument; return d && d.readyState === 'complete' ? (${expression}) : null; })()`;
@@ -408,7 +417,7 @@ test('the header of the street sets what a big school is; an avatar has the town
 });
 
 test('at school the children play in the playground, not in front of it', async () => {
-  const app = await startApp({ engine: 'typescript', port: 43277 });
+  const app = await startOneSchool({ engine: 'typescript', port: 43277 });
   const page = await openPage('http://127.0.0.1:43277/sdlaf-model/street/');
   try {
     await page.size(1500, 1900);
@@ -432,7 +441,7 @@ test('at school the children play in the playground, not in front of it', async 
 // they have no play spot yet, and the size was read off one: scale(NaN), which the test above cannot see (it reads the
 // attribute's translate; the browser throws the whole transform away).
 test('a child who is at home when the day is moved to school time is still drawn: nobody has a size that is not a number', async () => {
-  const app = await startApp({ engine: 'typescript', port: 43277 });
+  const app = await startOneSchool({ engine: 'typescript', port: 43277 });
   const page = await openPage('http://127.0.0.1:43277/sdlaf-model/street/');
   try {
     await page.size(1500, 1900);
@@ -455,7 +464,7 @@ test('a child who is at home when the day is moved to school time is still drawn
 });
 
 test('the bus turns: down the right side nose on and tail on, round the end of the street, and backs into its place side on', async () => {
-  const app = await startApp({ engine: 'typescript', port: 43279 });
+  const app = await startOneSchool({ engine: 'typescript', port: 43279 });
   const page = await openPage('http://127.0.0.1:43279/sdlaf-model/street/');
   try {
     await app.api('POST', '/api/scenarios/all/run', {});
@@ -481,7 +490,7 @@ test('the bus turns: down the right side nose on and tail on, round the end of t
 });
 
 test('at school the children stand at the front, go in through the front door, show at the windows behind the wall, play in the playground, and come back the same way', async () => {
-  const app = await startApp({ engine: 'typescript', port: 43280 });
+  const app = await startOneSchool({ engine: 'typescript', port: 43280 });
   const page = await openPage('http://127.0.0.1:43280/sdlaf-model/street/');
   try {
     await page.size(1500, 1900);
@@ -511,7 +520,7 @@ test('at school the children stand at the front, go in through the front door, s
 });
 
 test('the ground goes dark at night, and small trees and shrubs fill the yard, never the alley, a building or the playground', async () => {
-  const app = await startApp({ engine: 'typescript', port: 43284 });
+  const app = await startOneSchool({ engine: 'typescript', port: 43284 });
   const page = await openPage('http://127.0.0.1:43284/sdlaf-model/street/');
   try {
     await app.api('POST', '/api/scenarios/all/run', {});
@@ -529,7 +538,7 @@ test('the ground goes dark at night, and small trees and shrubs fill the yard, n
 });
 
 test('the children ride in the bus, not behind it: at its windows, clipped to them, carried with it all the way round', async () => {
-  const app = await startApp({ engine: 'typescript', port: 43286 });
+  const app = await startOneSchool({ engine: 'typescript', port: 43286 });
   const page = await openPage('http://127.0.0.1:43286/sdlaf-model/street/');
   try {
     await page.size(900, 1100);

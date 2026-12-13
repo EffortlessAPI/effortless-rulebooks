@@ -30,8 +30,8 @@ test('the town: tick a rule, state a fact from a card, and her page shows both',
   const app = await startApp({ engine: 'typescript', port: PORT, env: env() });
   const page = await openPage(`http://127.0.0.1:${PORT}/sdlaf.html?backend=typescript`);
   try {
-    await page.until(`document.querySelectorAll('#cards .person').length === 7`, 'a card for each of the seven individuals');
-    assert.equal(await page.run(`document.querySelectorAll('#graph image').length`), 7, 'and a portrait for each in the graph');
+    await page.until(`document.querySelectorAll('#cards .person').length === 8`, 'a card for each of the eight individuals');
+    assert.equal(await page.run(`document.querySelectorAll('#graph image').length`), 8, 'and a portrait for each in the graph');
     assert.equal(await page.run(`document.querySelectorAll('#inferences li[data-light]').length`), 0, 'her page starts with every rule off: nothing is concluded');
     assert.equal(await page.run(`document.querySelector('#steps [aria-current="page"] .long').textContent`), (await app.api('GET', '/api/page')).texts['step-4']);
 
@@ -70,7 +70,7 @@ test('the town: hovering a rule lights its conclusions on the cards and in What 
   const app = await startApp({ engine: 'typescript', port: PORT, env: env() });
   const page = await openPage(`http://127.0.0.1:${PORT}/sdlaf.html?backend=typescript`);
   try {
-    await page.until(`document.querySelectorAll('#cards .person').length === 7`);
+    await page.until(`document.querySelectorAll('#cards .person').length === 8`);
     await page.run(`document.querySelector('#rules input[data-rule="InverseIsOn"]').click()`);
     await page.until(`document.querySelectorAll('#inferences li[data-light]').length === 3`);
     await page.run(`document.querySelector('#rules input[data-rule="SymmetricIsOn"]').click()`);
@@ -102,7 +102,7 @@ test('the town: a count of one reads in the singular, on the profiles and in the
   const app = await startApp({ engine: 'typescript', port: PORT, env: env() });
   const page = await openPage(`http://127.0.0.1:${PORT}/sdlaf.html?backend=typescript`);
   try {
-    await page.until(`document.querySelectorAll('#cards .person').length === 7`);
+    await page.until(`document.querySelectorAll('#cards .person').length === 8`);
     const tiles = (id) => page.run(`Object.fromEntries([...document.querySelectorAll('.person[data-id="${id}"] .tiles > div')].map((d) => [d.querySelector('dd [data-er-dag]').dataset.erDag.split('.')[1], [parseInt(d.querySelector('dd').textContent, 10), d.querySelector('dt').textContent]]))`);
     assert.deepEqual((await tiles('Marvin')).ChildCount, [1, 'Child'], 'one child');
     assert.deepEqual((await tiles('Randy')).ChildCount, [2, 'Children'], 'two children');
@@ -125,7 +125,7 @@ test('the town: the two added rules stand apart from her five, and the ancestors
   const page = await openPage(`http://127.0.0.1:${PORT}/sdlaf.html?backend=typescript`);
   const concluded = `document.querySelectorAll('#inferences li[data-light]').length`;
   try {
-    await page.until(`document.querySelectorAll('#cards .person').length === 7`);
+    await page.until(`document.querySelectorAll('#cards .person').length === 8`);
     // Her five switches, a line saying whose the next ones are, then the three (Subclass since 2026-12-04: a Student is a kind of Person).
     assert.deepEqual(await page.run(`[...document.querySelectorAll('#rules > li')].map((li) => li.querySelector('input')?.dataset.rule ?? li.querySelector('input')?.dataset.setting ?? li.textContent.trim())`),
       ['InverseIsOn', 'SymmetricIsOn', 'ChainIsOn', 'DomainRangeIsOn', 'DisjointIsOn', 'Three more rules, added by this rebuild', 'SubpropertyIsOn', 'TransitiveIsOn', 'SubclassIsOn',
@@ -184,7 +184,7 @@ test('the town: an engine that fails is said, and the page stays on the one that
   const app = await startApp({ engine: 'typescript', port: PORT, env: env() });
   const page = await openPage(`http://127.0.0.1:${PORT}/sdlaf.html?backend=typescript`);
   try {
-    await page.until(`document.querySelectorAll('#cards .person').length === 7`);
+    await page.until(`document.querySelectorAll('#cards .person').length === 8`);
     await page.run(`(() => {
       const real = window.fetch;
       window.fetch = (url, options) => (options?.headers?.['X-ERB-Backend'] === 'owl'
@@ -219,7 +219,7 @@ test('the town: a property added in her ontology, and a value stated with it, sh
   const page = await openPage(`http://127.0.0.1:${PORT}/sdlaf.html?backend=typescript`);
   const lineOf = (who) => `[...document.querySelectorAll('.person[data-id="${who}"] .facts li')].find((li) => li.querySelector('.wording').textContent === 'favorite color')`;
   try {
-    await page.until(`document.querySelectorAll('#cards .person').length === 7`);
+    await page.until(`document.querySelectorAll('#cards .person').length === 8`);
     await noError(page);
     assert.equal(await page.run(`${lineOf('Stan')}?.querySelector('.chip').textContent.replace('×', '')`), 'Blue', 'Stan\'s card says his favorite color');
     assert.ok(await page.run(`!!${lineOf('Kyle')}?.querySelector('input[data-other="favoriteColor"]')`), 'and Kyle\'s card has a box to state his');
@@ -247,9 +247,9 @@ test('the town: a property added from a card, for a person or for a school, is o
   const page = await openPage(`http://127.0.0.1:${PORT}/sdlaf.html?backend=typescript`);
   const lineOf = (who, wording) => `[...document.querySelectorAll('.person[data-id="${who}"] .facts li')].find((li) => li.querySelector('.wording').textContent === '${wording}')`;
   const add = (who, name, type) => page.run(`(() => { const form = document.querySelector('.person[data-id="${who}"] form[data-add-property]'); form.closest('details').open = true;
-    form.querySelector('input').value = ${JSON.stringify(name)}; form.querySelector('select').value = '${type}'; form.requestSubmit(); return true; })()`);
+    form.querySelector('input').value = ${JSON.stringify(name)}; form.querySelector('input[type="radio"][value="${type}"]').checked = true; form.requestSubmit(); return true; })()`);
   try {
-    await page.until(`document.querySelectorAll('#cards .person').length === 7 && document.querySelector('.person[data-id="SouthParkElementary"] form[data-add-property]')`, 'the cards, each with its form to add a property');
+    await page.until(`document.querySelectorAll('#cards .person').length === 8 && document.querySelector('.person[data-id="SouthParkElementary"] form[data-add-property]')`, 'the cards, each with its form to add a property');
     await add('Stan', 'favorite color', 'string');
     await page.until(`!!${lineOf('Kyle', 'favorite color')}?.querySelector('input[data-other="favoriteColor"]')`, 'the new property on another card');
     await noError(page);
@@ -313,7 +313,7 @@ test('the town: a card counts exactly the links it lists, with each rule off and
     await noError(page);
   };
   try {
-    await page.until(`document.querySelectorAll('#cards .person').length === 7`);
+    await page.until(`document.querySelectorAll('#cards .person').length === 8`);
     assert.deepEqual(await mismatches(), [], 'every rule off');
     for (const rule of ['SymmetricIsOn', 'InverseIsOn', 'ChainIsOn', 'SubpropertyIsOn', 'TransitiveIsOn']) {
       await tick(rule);
@@ -335,7 +335,8 @@ test('the town goes further: a big school, its setting, a student moved, and who
   const person = (id) => ({ op: 'insert', table: 'Individuals', values: { IndividualId: id, Label: id, Reasoning: 'south-park', IsAssertedPerson: true } });
   const enrol = (s, school = 'SouthParkElementary') => ({ op: 'insert', table: 'Enrollments', values: { EnrollmentId: `${s}|attends|${school}`, Reasoning: 'south-park', Student: s, School: school } });
   // Her range rule says what a school is; Stan already attends South Park Elementary.
-  await edit([{ op: 'patch', table: 'Reasoning', key: 'south-park', values: { DomainRangeIsOn: true } }]);
+  // (This day is told with a school that is big from three students: the seed's own setting is 2.)
+  await edit([{ op: 'patch', table: 'Reasoning', key: 'south-park', values: { DomainRangeIsOn: true, BigSchoolMinSize: 3 } }]);
   await edit([person('Kenny')]);
   await edit([person('Butters')]);
   await edit([{ op: 'insert', table: 'Individuals', values: { IndividualId: 'NorthParkElementary', Label: 'North Park Elementary', Reasoning: 'south-park' } }]);
@@ -346,7 +347,7 @@ test('the town goes further: a big school, its setting, a student moved, and who
   const centre = (id) => `(() => { const r = document.querySelector('#graph [data-node="${id}"] circle.shape').getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; })()`;
   const fire = (type, at, target) => `(() => { const [x, y] = ${at}; document.querySelector('${target}').dispatchEvent(new PointerEvent('${type}', { bubbles: true, clientX: x, clientY: y, pointerId: 1, button: 0 })); })()`;
   try {
-    await page.until(`document.querySelectorAll('#cards .person').length === 10`, 'the town with Kenny, Butters and North Park Elementary');
+    await page.until(`document.querySelectorAll('#cards .person').length === 11`, 'the town with Kenny, Butters and North Park Elementary');
     assert.equal(await page.run(`document.querySelector('[data-setting="BigSchoolMinSize"]').value`), '3', 'the setting is on the page');
 
     // Three students are enough: a big school has at least the setting's number.

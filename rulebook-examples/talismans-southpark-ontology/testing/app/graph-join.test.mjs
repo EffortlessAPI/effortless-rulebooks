@@ -30,16 +30,19 @@ test('Move to town opens the list of portraits nobody wears; Clear graph switche
     await page.click(ox, oy);
     assert.equal(await page.run(visible('#join-pop')), true, 'Move to town opens it');
     assert.deepEqual(await page.run(`[...document.querySelectorAll('#join-pop [data-join]')].map((b) => b.dataset.join)`), unworn, 'every portrait nobody wears, in its own order, and no other');
-    // One click adds that person, wearing it; the list stays open for the next.
+    // One click adds that person, wearing it, and the list goes away.
     const first = unworn[0], name = first.replace(/([a-z0-9])([A-Z])/g, '$1 $2');
     const [px, py] = await page.run(centre(`#join-pop [data-join="${first}"]`));
     await page.click(px, py);
     await page.until(`document.querySelector('#graph [data-node="${first}"]') && !document.querySelector('#join-pop [data-join="${first}"]')`, `${name} joins and leaves the list`);
-    assert.equal(await page.run(visible('#join-pop')), true, 'the list stays open: several can join');
+    assert.equal(await page.run(visible('#join-pop')), false, 'the list goes away when somebody is picked');
     const after = await app.api('GET', '/api/sdlaf');
     assert.ok(after.tables.Individuals.rows.some((r) => r.Label === name && r.Portrait === first), `${name} wears ${first}`);
     assert.ok((await app.api('GET', '/api/admin/tables/Things')).rows.some((r) => r.Label === name && r.Portrait === first), 'and is the ontology\'s individual too');
-    // Escape (or a click anywhere else) puts the list away.
+    // Opened again, Escape (or a click anywhere else) puts the list away without adding anybody.
+    const [ax, ay] = await page.run(centre('#join-open'));
+    await page.click(ax, ay);
+    assert.equal(await page.run(visible('#join-pop')), true, 'it opens again');
     await page.run(`document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' })); true`);
     assert.equal(await page.run(visible('#join-pop')), false, 'Escape closes it');
 

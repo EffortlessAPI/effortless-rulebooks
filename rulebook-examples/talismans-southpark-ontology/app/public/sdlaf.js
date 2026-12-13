@@ -102,7 +102,7 @@
   // person or for a school: the platform's mapping makes it), and every card can then state it.
   const camel = (text) => text.toLowerCase().split(/[^a-z0-9]+/).filter(Boolean).map((w, i) => (i ? w[0].toUpperCase() + w.slice(1) : w)).join('');
   async function addProperty(form) {
-    const label = form.querySelector('input').value.trim(), type = form.querySelector('select').value;
+    const label = form.querySelector('input[type="text"]').value.trim(), type = form.querySelector('input[type="radio"]:checked').value;
     const row = person(form.closest('.person').dataset.id), name = camel(label);
     if (!label) return;
     say('');
@@ -684,6 +684,7 @@
   // ---- the people: a profile each, drawn from the patterns
   // A card starts as small as a business card; its state-a-fact form and buttons are one fold, kept open across redraws.
   const openMore = new Set();
+  const openChips = new Set();                  // a card's folds (its portrait picker, its new property), kept open across redraws: `<id>|portrait`
   // The portrait of an individual is a row of the portraits table (FactPatterns kind portraits) that the individual's row links to; a portrait
   // is an address of an image, linked and never downloaded.
   const portraitTable = () => table(kind('portraits')[0].TableName);
@@ -756,8 +757,8 @@
     const item = t.closest('[data-join]');
     if (item) {
       const from = joinFrom;
-      if (from) { joinFrom = null; list.hidden = true; }          // opened by a dropped arrow: it was for this one person
-      return join(item.getAttribute('data-join'), from, e);       // opened by the button, the list stays open: several can join
+      joinFrom = null; list.hidden = true; open.setAttribute('aria-expanded', 'false');       // one is picked: the list goes (owner, 2026-12-13)
+      return join(item.getAttribute('data-join'), from, e);
     }
     if (!t.closest('#join-pop') && performance.now() - joinOpenedAt > 400) { joinFrom = null; list.hidden = true; open.setAttribute('aria-expanded', 'false'); }
     return null;
@@ -855,24 +856,37 @@
       ${facts}
       <details class="person-more" data-more="${esc(id)}"${openMore.has(id) ? ' open' : ''}>
         <summary>${esc(T('add-fact-title'))}</summary>
-        <form class="person-actions" data-add>
+        <form class="composer" data-add>
           <select aria-label="${esc(T('add-fact-what'))}">${choices}</select>
           <input type="text" list="names" placeholder="${esc(T('add-fact-placeholder'))}" aria-label="${esc(T('add-fact-placeholder'))}">
-          <button type="submit" class="small">${esc(T('add-fact-button'))}</button>
+          <button type="submit" class="go" title="${esc(T('add-fact-button'))}" aria-label="${esc(T('add-fact-button'))}"><svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8"/></svg></button>
         </form>
-        <form class="person-actions" data-add-property>
-          <input type="text" placeholder="${esc(T('add-property-name'))}" aria-label="${esc(T('add-property-title'))}">
-          <select aria-label="${esc(T('add-property-title'))}"><option value="string">${esc(T('add-property-text'))}</option><option value="integer">${esc(T('add-property-number'))}</option><option value="link">${esc(T('add-property-person'))}</option></select>
-          <button type="submit" class="small">${esc(T('add-property-button'))}</button>
-        </form>
-        <form class="person-actions" data-portrait>
-          <select data-portrait-pick aria-label="${esc(T('portrait-title'))}"><option value=""${row[portraitLink()] ? '' : ' selected'}>${esc(T('portrait-none'))}</option>${portraitTable().rows.map((r) => `<option value="${esc(r[portraitTable().key])}"${String(r[portraitTable().key]) === String(row[portraitLink()]) ? ' selected' : ''}>${esc(r.DisplayName ?? r[portraitTable().key])}</option>`).join('')}</select>
-          <input type="text" placeholder="${esc(T('portrait-address'))}" aria-label="${esc(T('portrait-address'))}">
-          <button type="submit" class="small">${esc(T('portrait-button'))}</button>
-        </form>
-        <div class="person-foot">
+        <div class="chips">
+          <details class="chip-pop" data-chip="${esc(id)}|portrait"${openChips.has(`${id}|portrait`) ? ' open' : ''}>
+            <summary title="${esc(T('portrait-title'))}">${row.PortraitImage ? `<img src="${esc(row.PortraitImage)}" alt="">` : '<span class="chip-blank"></span>'}<span>${esc(T('portrait-title'))}</span></summary>
+            <div class="chip-panel">
+              <div class="portrait-grid" role="group" aria-label="${esc(T('portrait-title'))}">
+                <button type="button" class="pick none${row[portraitLink()] ? '' : ' on'}" data-portrait-pick="" title="${esc(T('portrait-none'))}" aria-pressed="${!row[portraitLink()]}">&#8709;</button>
+                ${portraitTable().rows.map((r) => { const key = String(r[portraitTable().key]); return `<button type="button" class="pick${key === String(row[portraitLink()]) ? ' on' : ''}" data-portrait-pick="${esc(key)}" title="${esc(r.DisplayName)}" aria-pressed="${key === String(row[portraitLink()])}"><img src="${esc(r.Image)}" alt="${esc(r.DisplayName)}" loading="lazy"></button>`; }).join('')}
+              </div>
+              <form class="composer" data-portrait>
+                <input type="text" placeholder="${esc(T('portrait-address'))}" aria-label="${esc(T('portrait-address'))}">
+                <button type="submit" class="go" title="${esc(T('portrait-button'))}" aria-label="${esc(T('portrait-button'))}"><svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8"/></svg></button>
+              </form>
+            </div>
+          </details>
+          <details class="chip-pop" data-chip="${esc(id)}|property"${openChips.has(`${id}|property`) ? ' open' : ''}>
+            <summary title="${esc(T('add-property-title'))}"><span class="plus">+</span><span>${esc(T('add-property-title'))}</span></summary>
+            <form class="chip-panel composer" data-add-property>
+              <input type="text" placeholder="${esc(T('add-property-name'))}" aria-label="${esc(T('add-property-title'))}">
+              <span class="seg" role="radiogroup" aria-label="${esc(T('add-property-title'))}">
+                ${[['string', 'add-property-text'], ['integer', 'add-property-number'], ['link', 'add-property-person']].map(([v, k], i) => `<label><input type="radio" name="ptype-${esc(id)}" value="${v}"${i ? '' : ' checked'}><span>${esc(T(k))}</span></label>`).join('')}
+              </span>
+              <button type="submit" class="go" title="${esc(T('add-property-button'))}" aria-label="${esc(T('add-property-button'))}"><svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8"/></svg></button>
+            </form>
+          </details>
           <button type="button" class="small" data-details>${esc(T('details-button'))}</button>
-          <button type="button" class="small danger" data-remove-person>${esc(T('remove-person'))}</button>
+          <button type="button" class="small danger leave" data-remove-person>${esc(T('remove-person'))}</button>
         </div>
       </details>
     </article>`;
@@ -1157,7 +1171,6 @@
     if (el.dataset.setting) return edit([{ op: 'patch', table: worldTable().name, key: worldKey(), values: { [el.dataset.setting]: Number(el.value) } }]);
     if (el.dataset.flagCell) return edit([{ op: 'patch', table: el.dataset.table, key: el.dataset.key, values: { [el.dataset.flagCell]: el.checked } }]);
     const personCard = el.closest('.person');
-    if (personCard && el.dataset.portraitPick !== undefined) return edit([{ op: 'patch', table: things().name, key: personCard.dataset.id, values: { [portraitLink()]: el.value || null } }]);
     if (personCard && el.dataset.attr) {
       const f = things().fields.find((x) => x.name === el.dataset.attr);
       const value = el.value === '' ? null : isNumber(f) ? Number(el.value) : el.value;
@@ -1223,6 +1236,7 @@
       return edits.length ? edit(edits) : null;
     }
     if (d.remove) return edit([{ op: 'remove', table: d.remove, key: d.key }]);
+    if (personCard && d.portraitPick !== undefined) return edit([{ op: 'patch', table: things().name, key: personCard.dataset.id, values: { [portraitLink()]: d.portraitPick || null } }]);
     if (d.removePerson !== undefined) return edit([{ op: 'remove', table: things().name, key: personCard.dataset.id }]);
     if (d.details !== undefined) return details(personCard.dataset.id);
     if (d.insert) {
@@ -1508,6 +1522,8 @@
   document.addEventListener('toggle', (e) => {
     const more = e.target.dataset?.more;
     if (more !== undefined) { if (e.target.open) openMore.add(more); else openMore.delete(more); return; }
+    const chip = e.target.dataset?.chip;
+    if (chip !== undefined) { if (e.target.open) openChips.add(chip); else openChips.delete(chip); return; }
     const name = e.target.dataset?.grid;
     if (!name || e.target.open === openGrids.has(name)) return;
     if (e.target.open) openGrids.add(name); else openGrids.delete(name);
