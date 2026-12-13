@@ -880,11 +880,20 @@ const modelText = (key) => {
 const modelEngineOf = (req) => modelEngines.get(req.get('X-ERB-Backend') || req.query.backend || engines.defaultId());
 const fieldInfo = (f) => ({ name: f.name, type: f.type, datatype: f.datatype, stored: f.stored, nullable: f.nullable, relatedTo: f.relatedTo, formula: f.formula, description: f.description });
 async function townView(req) {
-  const s = town.level();
   const engine = modelEngineOf(req);
-  const started = Date.now();
-  const raw = await engine.answers();
-  const ms = engine.tookMs(started);   // the engine's own time to compute these rows (see tookMs in engines.mjs)
+  // The answers are laid over the rows they were computed from. Postgres takes a second to answer and the rules engine longer, and
+  // the pages ask every few seconds, so a change can land while the engine works: the stored rows read afterwards then held a row the
+  // answer had never seen ("The engine computed no row Shelly|attends|SouthParkElementary of Enrollments", in red on the street,
+  // 2026-12-13). When the rows changed while the engine worked, it is asked again for the rows as they are now.
+  let s, raw, ms;
+  for (let asked = 1; ; asked++) {
+    s = town.level();
+    const rowsAt = s.version, started = Date.now();
+    raw = await engine.answers();
+    ms = engine.tookMs(started);       // the engine's own time to compute these rows (see tookMs in engines.mjs)
+    if (town.level().version === rowsAt) break;
+    if (asked >= 6) throw new Error('The town changed six times while the engine was computing it: ask again in a moment');
+  }
   const tables = {};
   for (const t of Object.values(s.tables)) {
     if (t.name === '__meta__') continue;

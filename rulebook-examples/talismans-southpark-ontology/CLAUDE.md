@@ -86,6 +86,12 @@ on him. This is about this machine only: a published stage is production and nee
   (`Date.now() - started`) shows about 1 ms for a computation that took 100 or 1500. Found
   twice: Compare (2026-11-26) and both pages (2026-11-28, when "1 ms" on the model's page made
   it look as if those engines did not run). A test in `testing/app/app.test.mjs` holds each.
+- **An answer is laid over the rows it was computed from** (2026-12-13). `townView` (`server.js`) reads the stored rows and asks the
+  request's engine for everything else; Postgres takes a second and the rules engine longer, and the pages ask every few seconds, so
+  a change can land while the engine works. The rows read afterwards then held a row the answer had never seen, and the street said
+  in red "The engine computed no row Shelly|attends|SouthParkElementary of Enrollments". When the workspace's `version` moved while
+  the engine worked, the engine is asked again. A new route that lays an engine's answers over stored rows does the same.
+  `node --test testing/app/answers-are-for-the-rows.test.mjs` holds it on Postgres and on the rules.
 - **While the app runs, its databases hold the app's rows, not the file's.** A build's database
   step and any reset drop a project's tables and load them from the rulebook file. The Postgres
   engine sees that a table it filled is no longer the one there (`filled` in `engines.mjs`) and
