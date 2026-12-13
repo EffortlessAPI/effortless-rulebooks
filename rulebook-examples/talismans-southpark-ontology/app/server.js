@@ -142,6 +142,20 @@ function followTownEditor() {
     Object.assign(editorFollows, down ? { state: 'not running', error: null } : { state: outdated ? 'rebuilding' : 'failed', error: e.message });
   });
 }
+// An editor that was opened is kept level through its own rebuilds (owner, 2026-12-13: "even rebuilding it from inside the editor does not
+// bring in the most recent rulebook"): a build loads the file's rows, which are version 1 and not the town as it is now, so the look at how
+// things stand (a page asks every few seconds) puts the town's rows back when the editor says it built again. Not while the file changed
+// since: that is the editor's own Save, and what it says waits to be taken in (takeFiles), so nothing it holds is written over.
+let editorOpened = false, editorTriedAt = null;
+async function keepEditorLevel() {
+  if (!editorOpened) return;
+  const at = await editorBuiltAt();
+  if (at === null) return;                                              // not running: nothing to follow
+  if (editorLevelled ? editorLevelled.builtAt === at : editorTriedAt === at) return;
+  if (editorLevelled && model.hubHashOnDisk() !== editorLevelled.fileHash) return;
+  editorTriedAt = at;
+  await followTownEditor();
+}
 // The rows as the files say them: version 1, whatever number the file's __meta__ carries, and the
 // model's rows as the ontology's make them. At the start, and after a rebuild.
 function startFromFiles() {
@@ -327,7 +341,7 @@ app.post('/api/admin/tables/:table/rows', adminWrite(async (req, table, next) =>
 app.delete('/api/admin/tables/:table/rows/:key', adminWrite((req, table) => { ws.remove(table, req.params.key); }));
 
 // How things stand. The pages ask every few seconds, which is also when a file saved from outside is taken in.
-app.get('/api/admin/changes', route(async (req) => { await takeFiles(engineOf(req)); return { ...fileState(), pending: await pendingVersion(), editor: { ...editorFollows } }; }));
+app.get('/api/admin/changes', route(async (req) => { await takeFiles(engineOf(req)); await keepEditorLevel(); return { ...fileState(), pending: await pendingVersion(), editor: { ...editorFollows } }; }));
 // The header every page wears (RulebookAdmin.header in admin-shared.js), in one request: its words
 // (the ontology rulebook's PageTexts, on every page), the engines of the form the page acts on (the
 // model computes on its own), that form's tools and rulebook editor, and how things stand.
@@ -1402,7 +1416,7 @@ for (const signal of ['SIGINT', 'SIGTERM', 'SIGHUP']) process.on(signal, () => p
 // An editor that follows the town is made level with it when it is opened, before the page goes there (editor.js asks here).
 async function openedEditor(editor) {
   const state = await editorState(editor);
-  if (state.state === 'running' && editor.follows) await followTownEditor();
+  if (state.state === 'running' && editor.follows) { editorOpened = true; await followTownEditor(); }
   return state;
 }
 app.get('/api/editor', route((req) => openedEditor(editorOf(req))));

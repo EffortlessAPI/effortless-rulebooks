@@ -640,13 +640,22 @@ test('the model\'s rulebook editor is made level with the town when it is opened
     assert.equal(opened.follows, true, 'a link to it goes through its page');
     assert.equal(married(), '1', 'the town is in the editor once it is opened');
     assert.equal((await app.api('GET', '/api/admin/changes')).editor.state, 'level');
-    // The editor rebuilt from the file loads the file's rows; the next opening puts the town's back.
+    // The editor rebuilt from the file (its own Rebuild button) loads the file's rows, which are version 1 and not the town as it is now
+    // (owner, 2026-12-13: "even rebuilding it from inside the editor does not bring in the most recent rulebook"): the next look at how
+    // things stand (a page asks every few seconds) puts the town's back, once the editor says it built again.
     load();
     assert.equal(married(), '0');
     await app.api('GET', '/api/admin/changes');
-    assert.equal(married(), '0', 'a look does not');
+    assert.equal(married(), '0', 'a look does not while the editor has not built again');
+    editor.builtAt = '2026-12-13T00:00:00+00:00';
+    await app.api('GET', '/api/admin/changes');
+    assert.equal(married(), '1', 'the look after the editor built again does');
+    // Rebuilt again, with nobody looking: the next opening does it too.
+    load();
+    editor.builtAt = '2026-12-13T00:01:00+00:00';
+    assert.equal(married(), '0');
     await app.api('GET', '/api/editor?form=sdlaf');
-    assert.equal(married(), '1', 'the next opening does');
+    assert.equal(married(), '1', 'and so does the next opening');
     assert.equal((await app.api('GET', '/api/editor?form=concept')).follows, undefined, 'only the model\'s editor follows the town');
   } finally { app.stop(); editor.close(); }
 });
@@ -659,7 +668,7 @@ test('a model rulebook editor whose database is from an older build is asked to 
   const psql = (...args) => execFileSync('psql', ['-X', '-q', '-At', '-d', 'postgres', ...args], { encoding: 'utf8' });
   const load = () => { psql('-c', `drop database if exists ${name} with (force)`); psql('-c', `create database ${name}`); execFileSync('bash', [path.join(PROJECT, 'talismans-southpark-sdlaf/postgres-bootstrap/reset-rulebook-db.sh'), url], { cwd: path.join(PROJECT, 'talismans-southpark-sdlaf'), stdio: 'ignore' }); };
   load();
-  execFileSync('psql', ['-X', '-q', url, '-c', 'ALTER TABLE reasoning DROP COLUMN big_school_at_least CASCADE; CREATE VIEW vw_reasoning AS SELECT * FROM reasoning'], { stdio: 'ignore' });   // a database from before the column: its view has no column for it
+  execFileSync('psql', ['-X', '-q', url, '-c', 'ALTER TABLE reasoning DROP COLUMN big_school_min_size CASCADE; CREATE VIEW vw_reasoning AS SELECT * FROM reasoning'], { stdio: 'ignore' });   // a database from before the column: its view has no column for it
   const asked = [];
   const editor = await standIn(43297, (req) => { if (req.method !== 'GET') asked.push(`${req.method} ${req.url}`); });
   const app = await startApp({ port: 43295, engine: 'typescript', env: { RULEBOOK_PATH: copyOfHub(), SDLAF_EDITOR_DATABASE_URL: url, SDLAF_EDITOR_API_URL: 'http://127.0.0.1:43297', SDLAF_EDITOR_UI_PORT: '43297' } });

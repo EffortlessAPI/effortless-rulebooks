@@ -539,7 +539,7 @@ previous app. And, the same day: "the new app should be at a different route. Li
   an error that says so, with no other route and no stand-in. `DISCUSS_API_URL` names another Messages-API address and exists only so
   `testing/app/discuss.test.mjs` can stand in for the service (nothing in a test uses a key or costs anything). A property added by
   the conversation or from a card is the concept form's `addColumn` (`Person` or `School`), never a table made by code.
-- **The model's rulebook editor is made level with the town when it is opened, and at no other time** (2026-12-10; owner: "leave the
+- **The model's rulebook editor is made level with the town when it is opened, and again whenever it builds again after that (2026-12-13)**: an editor's own Rebuild loads the file's rows (version 1), which the owner saw as "the rulebook does not match the current town"; `keepEditorLevel` (the look at `GET /api/admin/changes`) puts the town's rows back once the editor's boot page says it built again, and never while the file changed since (that is the editor's own Save, waiting to be taken in). `testing/app/editors.test.mjs` holds it. Before that it was leveled at the opening only (2026-12-10; owner: "leave the
   editor out of all updates except when the rulebook tab is selected directly", after keeping it level on every write had it in the way
   and the editor stopped starting): `followTownEditor` in `server.js` (over `mirrorOf` in `lib/engines.mjs`, the Postgres engine's own
   mirror) runs when `GET` or `POST /api/editor` is asked for that form (`openedEditor`), which `editor.html` does when the stop or a
