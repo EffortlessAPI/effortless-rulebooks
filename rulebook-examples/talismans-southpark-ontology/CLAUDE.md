@@ -369,7 +369,12 @@ previous app. And, the same day: "the new app should be at a different route. Li
   owner, 2026-12-09). The totals; under them the graph, which keeps its room and stays at the top (a frame too
   short scrolls), with what follows as a narrow panel to its right that scrolls on its own (small plain text in the
   conclusion's colour, its two ends in bold, the rule on hover; there only while something follows); then the rule
-  switches, always there (a name and a tick; what a rule says is its hover, the label's `title`). **What follows is resizable** (the bar down its
+  switches, always there (a name and a tick; what a rule says is its hover, the label's `title`). **The foot is one small block pinned to the bottom of
+  the frame** (owner, 2026-12-13: "compress that bottom 3 inches (and growing) section ... so that it is just pinned at the bottom of that page, and the graph can
+  take as much room as is left, after a scrolling right panel"): the key, the rule switches and the settings are the last rows of the grid (small type, no gaps,
+  about 70 px), the graph's row takes the rest (`minmax(0, 1fr)`, the svg 100% of it, no `max-height`), and the page does not scroll unless the frame is under
+  420 px (`testing/app/graph-bottom.test.mjs`); the picture is still sized by its width (its viewBox is as wide as the layout), so the room it gains is under it,
+  for a person dragged lower. **What follows is resizable** (the bar down its
   edge, `.follows-bar`, kept as `southpark.follows`; double-click puts it back) and starts wide enough for most of
   its lines on one line. **In a frame taller than wide** (4:5 or taller: a phone, the vertical shorts; owner,
   2026-12-12) the graph is across the top, the lists under it and the rule switches at the bottom (`v2/framed.css`;

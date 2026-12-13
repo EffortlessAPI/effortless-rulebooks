@@ -127,7 +127,8 @@ test('beside the street: a name pointed at draws all its links, a predicate its 
     await page.size(1600, 900);
     await page.until(`${town}?.querySelector('#stated [data-who="Stan"]') && ${town}.querySelector('#graph [data-node="Stan"]') && ${street}.street?.plan()?.people.length`, 'the street and the town\'s graph');
     assert.deepEqual(await drawn(), [], 'nothing is drawn between the people until something is pointed at');
-    const empty = await page.run(`(() => { const f = document.getElementById('stop-town').getBoundingClientRect(); return [f.x + 40, f.y + f.height - 140]; })()`);
+    // (a place with nothing to point at: the key's line under the graph, which sits against the bottom of the frame since 2026-12-13; the graph's own empty room is not empty to the pointer)
+    const empty = await page.run(`(() => { const f = document.getElementById('stop-town').getBoundingClientRect(), k = ${town}.querySelector('.key').getBoundingClientRect(); return [f.x + k.left + 60, f.y + k.top + k.height / 2]; })()`);
 
     // Stan's name in What is stated: every link of Stan's.
     const stan = await at('#stated [data-who="Stan"]');
