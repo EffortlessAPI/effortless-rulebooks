@@ -1988,7 +1988,7 @@
       {"PageTextId": "versions-col-rules-hint", "Text": "What this version's rules say makes a school big. Just Rules takes it, with the rest of the rules.", "Name": "versions-col-rules-hint"},
       {"PageTextId": "versions-col-data", "Text": "Data", "Name": "versions-col-data"},
       {"PageTextId": "versions-col-data-hint", "Text": "Each school somebody attends in this version, and how many attend it: its facts. Just Data takes them, with the rest of the facts.", "Name": "versions-col-data-hint"},
-      {"PageTextId": "versions-rules-big", "Text": "A big school has at least {count} students", "Name": "versions-rules-big"},
+      {"PageTextId": "versions-rules-big", "Text": "Big school: {count}+ students", "Name": "versions-rules-big"},
       {"PageTextId": "versions-data-school", "Text": "{name}: {count} students", "Name": "versions-data-school"},
       {"PageTextId": "versions-data-school-one", "Text": "{name}: 1 student", "Name": "versions-data-school-one"},
       {"PageTextId": "versions-data-none", "Text": "Nobody attends a school", "Name": "versions-data-none"},
