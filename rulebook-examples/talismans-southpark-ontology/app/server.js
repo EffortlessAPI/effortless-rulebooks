@@ -1058,6 +1058,13 @@ const FORMS = {
     },
   },
 };
+// The rulebook as the rows here make it now, unsaved changes included, laid out the way its file is saved (the file page shows this first, and the file as it is
+// saved on request: owner, 2026-12-13, "the rulebook does NOT match the current town"). Each form's own `rulebook` is the one writer of it, as for Excel and LinkML.
+for (const [route, form] of [['/api/rulebook.json', FORMS.ontology], ['/api/model/rulebook.json', FORMS.model]]) {
+  app.get(route, async (req, res) => {
+    try { res.type('application/json').send(layOut(JSON.parse(await form.rulebook(engineOf(req))))); } catch (e) { console.error(e.message); res.status(400).json({ error: e.message }); }
+  });
+}
 // What an import says when it is done, or refused because the rows moved on: the ontology's PageTexts for the
 // ontology and concept forms, the model's own for the model.
 const WORDS = {

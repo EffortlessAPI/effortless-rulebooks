@@ -383,7 +383,8 @@ test('The concept form keeps each table in one order, by its key: an edit or a n
 test('The rulebook file page opens on what is stored, in the ontology\'s own tables: a fact has its stored fields only, and a table behind the page is one line, until asked for', async () => {
   const port = 43296;
   const app = await startApp({ engine: 'typescript', port, env: { RULEBOOK_PATH: copyOfHub() } });
-  const page = await openPage(`http://127.0.0.1:${port}/file.html?form=ontology`);
+  // (The file as it is saved, where computed values are baked in: the page shows the rows here unless it is asked for the file.)
+  const page = await openPage(`http://127.0.0.1:${port}/file.html?form=ontology&saved`);
   const fact = `[...document.querySelectorAll('#code .j-line code')].map((c) => c.textContent).find((t) => t.includes('"StatementId": "Marvin|isParentOf|Randy"'))`;
   const keys = async () => Object.keys(JSON.parse((await page.run(fact)).trim().replace(/,$/, '')));
   try {

@@ -11,7 +11,7 @@
 </head>
 <!-- One of the rulebook's files: standard JSON with single-line leaves (one field or one row per line),
      coloured as JSON. It opens on what is stored, and on the ontology's own tables (a switch each shows the computed fields and values, and the tables behind the page). ?form= ontology | concept picks the file;
-     &live shows the concept rulebook of the live rows (unsaved changes included) instead of its file. -->
+     the page shows the rulebook of the rows here (unsaved changes included); ?saved shows the file as it is saved. -->
 <body class="admin">
 <!-- One header on every page (RulebookAdmin.header): the four tabs, Save, the engine, and More for this file's form. -->
 <div id="app-header"></div>
@@ -28,6 +28,7 @@
       <label><input type="checkbox" id="wrap" checked> <span data-text="jsonfile-wrap"></span></label>
       <label><input type="checkbox" id="computed"> <span data-text="jsonfile-computed"></span></label>
       <label><input type="checkbox" id="tables-too"> <span data-text="jsonfile-tables"></span></label>
+      <a id="other" data-kind="page"></a>
       <a id="raw" target="_blank" rel="noopener" data-kind="newtab" data-text="jsonfile-raw"></a>
     </div>
     <p id="status" role="status"></p>
