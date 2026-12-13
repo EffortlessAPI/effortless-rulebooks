@@ -645,7 +645,7 @@ the cube of the cast, once for the property chain and once for each transitive p
 | `Rules` | 8 | Inverse, Symmetric, Property chain, Domain and range, Disjoint, and the three this rebuild added (`IsAddition`): Subproperty, Transitive, Subclass; `IsEnabled` is the checkbox |
 | `FiringKinds` | 9 | How each rule names itself on a conclusion card |
 | `Things` | 11 | The individuals and classes; a new name becomes a row here |
-| `Portraits`, `PortraitAliases` | 13, 32 | Her Fandom portraits and the names each answers to |
+| `Portraits`, `PortraitAliases` | 14, 32 | Her Fandom portraits and the names each answers to |
 | `Properties`, `PropertyAxioms` | 11, 5 | Her ten properties and `isAncestorOf`, and the axioms between them (inverse, subproperty, chain, disjoint) that the rules read |
 | `Vocabularies`, `VocabularyLinks` | 4, 17 | The outside vocabularies, and which term IS or is linked to which of theirs |
 | `Statements` | 420 | Every fact the page can state or conclude about the cast; `IsStated` is the checkbox |
