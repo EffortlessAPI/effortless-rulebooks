@@ -31,7 +31,7 @@
     rules: '<svg class="take-icon" viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path d="M3.5 12.5V3.2c0-.7.5-1.2 1.2-1.2h7.8v9H4.7c-.7 0-1.2.6-1.2 1.3s.5 1.2 1.2 1.2h7.8M6.2 5h3.8M6.2 7.2h3.8"/></svg>',
   };
   function render() {
-    $('current').textContent = [T('versions-current', { number: V.current, hash: short(V.hash) }), V.unsaved ? T('versions-unsaved', { count: V.unsaved }) : ''].filter(Boolean).join(' ');
+    $('current').textContent = [T('versions-current', { number: V.current, hash: short(V.hash) }), V.unsaved ? T('versions-unsaved', { count: V.shown }) : ''].filter(Boolean).join(' ');
     // Unsaved changes are the next version, as a row of its own at the top: named (it must be) and saved, or discarded.
     // Nothing else here works until it is one or the other.
     const p = V.pending, typed = $('version-name')?.value ?? '';
@@ -39,7 +39,7 @@
     if (p) $('locked').textContent = T('versions-locked', { number: p.number });
     const pending = !p ? '' : `<tr class="pending"><td><b>v${esc(p.number)}</b></td>` +
       `<td>${p.twin ? esc(T('versions-twin-pending', { number: p.twin })) : `<input type="text" id="version-name" required autocomplete="off" placeholder="${esc(T('versions-name-placeholder'))}" aria-label="${esc(T('versions-col-name'))}">`}</td>` +
-      `<td></td><td>${esc(T('versions-pending', { count: V.unsaved }))}</td>` +
+      `<td></td><td>${esc(T('versions-pending', { count: V.shown }))}</td>` +
       `<td><button type="button" class="primary" id="save-new"${p.twin ? '' : ' disabled'}>${esc(T('versions-save-new', { number: p.number }))}</button> <button type="button" class="danger" id="discard-new">${esc(T('admin-discard'))}</button></td></tr>`;
     $('list').innerHTML = pending + [...V.versions].reverse().map((v) => {
       const here = v.number === V.current;

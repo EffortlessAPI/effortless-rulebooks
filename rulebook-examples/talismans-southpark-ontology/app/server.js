@@ -1171,8 +1171,11 @@ async function takeFromVersion(n, part, engine) {
   town.level();
   return ws.changes().total;
 }
+// What the versions page says is unsaved: the rows the reader changed, not the candidate rows the rules read, which a take adds or takes away
+// with a person or a school (a take of version 1 over a town with Ike said "467 changes"). `unsaved` stays every row: it is what a switch refuses over.
+const shownChanges = () => { const c = ws.changes(); return c.mine || c.total; };
 const versionsView = async () => ({ current: ws.rulebookVersion(), hash: contentHash(ws.hub, ws.saved), name: ws.get('__meta__', NAME_KEY)?.StringValue ?? null,
-  unsaved: ws.changes().total, versions: await versionList(), conflict: conflict(), pending: await pendingVersion() });
+  unsaved: ws.changes().total, shown: shownChanges(), versions: await versionList(), conflict: conflict(), pending: await pendingVersion() });
 // What a Save would make of the unsaved rows: the next version (its number), or, when they say what a version says, that version.
 const pendingVersion = async () => {
   if (!ws.changes().total) return null;
