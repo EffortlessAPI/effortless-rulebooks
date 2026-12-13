@@ -148,3 +148,38 @@ test('switching versions moves no row of the versions page: every row holds the 
     assert.match(await page.run(`document.getElementById('current').textContent`), /version 1\b/, 'the line above the list says where the rows are');
   } finally { await page.close(); app.stop(); }
 });
+
+// The setting for a big school is a rule (owner, 2026-12-12: "a small school should be able to get big by moving the rules, and a big
+// school should be able to get small by just changing the data"). Just Rules takes it; Just Data leaves it. Until this date the
+// setting (Graphs.BigSchoolAtLeast) was in neither list of tables, so no take ever moved it: only Switch did.
+test('the big-school setting is a rule: Just Rules moves it, Just Data does not, so a small school gets big by the rules and a big one small by the data', async () => {
+  const app = await startApp({ engine: 'typescript', port: PORT, env: env() });
+  const school = async () => { const v = await app.api('GET', '/api/sdlaf'); return { big: !!v.tables.Individuals.rows.find((r) => r.IndividualId === 'SouthParkElementary').IsBigSchool,
+    students: v.tables.Enrollments.rows.filter((r) => r.School === 'SouthParkElementary').length, setting: Number(v.tables.Reasoning.rows[0].BigSchoolAtLeast) }; };
+  const setting = (n) => app.api('POST', '/api/sdlaf/edit', { edits: [{ op: 'patch', table: 'Reasoning', key: 'south-park', values: { BigSchoolAtLeast: n } }] });
+  try {
+    // v1: Stan goes to the school, the setting is 3. v2: Shelly too. v3: the setting is 2, so two students are a big school.
+    assert.deepEqual(await school(), { big: false, students: 1, setting: 3 });
+    await app.api('POST', '/api/facts', { subject: 'Shelly', property: 'attends', object: 'South Park Elementary' });
+    await app.api('POST', '/api/admin/save', { name: 'Stan and Shelly' });
+    await setting(2);
+    await app.api('POST', '/api/admin/save', { name: 'Two is enough' });
+    assert.deepEqual(await school(), { big: true, students: 2, setting: 2 });
+
+    // A small school gets big by the rules: version 2's data (two students, a setting of 3) under version 3's rules.
+    await app.api('POST', '/api/versions/2/switch');
+    assert.deepEqual(await school(), { big: false, students: 2, setting: 3 });
+    let v = await take(app, 3, 'rules');
+    assert.deepEqual(await school(), { big: true, students: 2, setting: 2 }, 'the same two students, a smaller setting: big');
+    assert.equal(v.pending.twin, 3, 'and that is what version 3 says');
+    await app.api('POST', '/api/admin/discard');
+
+    // A big school gets small by the data: version 1's data (Stan alone) under version 3's rules (a setting of 2).
+    await app.api('POST', '/api/versions/3/switch');
+    v = await take(app, 1, 'data');
+    assert.deepEqual(await school(), { big: false, students: 1, setting: 2 }, 'the setting stays; one student is a small school');
+    assert.equal(v.pending.twin, null, 'a combination nobody has saved');
+    await app.api('POST', '/api/admin/discard');
+    assert.deepEqual(await school(), { big: true, students: 2, setting: 2 });
+  } finally { app.stop(); }
+});
