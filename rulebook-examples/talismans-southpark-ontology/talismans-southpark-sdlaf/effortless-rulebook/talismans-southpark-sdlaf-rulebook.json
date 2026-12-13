@@ -847,7 +847,8 @@
     ],
     "data": [
       {"OtherPropertyId": "hasFavoriteColor", "Reasoning": "south-park", "Label": "has favorite color", "PropertyKind": "datatype", "Datatype": "xsd:string", "DomainClass": "Person", "RangeClass": null, "HasOneCurrentValue": true, "IsSymmetric": false, "SortOrder": 12},
-      {"OtherPropertyId": "hasAddress", "Reasoning": "south-park", "Label": "has address", "PropertyKind": "datatype", "Datatype": "xsd:string", "DomainClass": "Person", "RangeClass": null, "HasOneCurrentValue": true, "IsSymmetric": false, "SortOrder": 13}
+      {"OtherPropertyId": "hasAddress", "Reasoning": "south-park", "Label": "has address", "PropertyKind": "datatype", "Datatype": "xsd:string", "DomainClass": "Person", "RangeClass": null, "HasOneCurrentValue": true, "IsSymmetric": false, "SortOrder": 13},
+      {"OtherPropertyId": "isJuggler", "Reasoning": "south-park", "Label": "is juggler", "PropertyKind": "datatype", "Datatype": "xsd:boolean", "DomainClass": "Person", "RangeClass": null, "HasOneCurrentValue": true, "IsSymmetric": false, "SortOrder": 14}
     ]
   },
   "FactPatterns": {
