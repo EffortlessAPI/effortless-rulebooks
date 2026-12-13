@@ -83,8 +83,10 @@ test('the header scrolls off the top with the page, and the street fills the who
     // The stop's words are over the sky of the street, and the line above the sides leaves them out.
     assert.ok(await page.run(inFrame('stop-editor', `getComputedStyle(d.querySelector('.stop-words')).display === 'block' && d.querySelector('.stop-words b').textContent === '1 South Park' && d.querySelector('.stop-words span').textContent.startsWith('A page made for this town')`)), 'the stop\'s words lie over the street');
     assert.equal(await page.run(`getComputedStyle(document.getElementById('intro-left')).display`), 'none', 'and are not in a line above it');
-    assert.ok(box[1] >= box[2] - 60, `the street is as tall as the frame (${box[1]} of ${box[2]})`);
-    assert.ok(box[3] >= box[4] - 2, 'and as wide');
+    assert.ok(box[1] <= box[2] - 46 + 1, `the street is never taller than the frame under the controls (${box[1]} of ${box[2]})`);
+    // No empty band under the street (owner, 2026-12-13): the lists under it follow at once, whatever the shape of the frame.
+    const gap = await page.run(inFrame('stop-editor', `(() => { const s = d.getElementById('street').getBoundingClientRect(), t = d.querySelector('.scene').getBoundingClientRect(); return Math.round(t.bottom - s.bottom); })()`));
+    assert.ok(gap <= 2, `nothing but the street is in the scene: ${gap}px of empty band under it`);
   } finally { await page.close(); app.stop(); }
 });
 

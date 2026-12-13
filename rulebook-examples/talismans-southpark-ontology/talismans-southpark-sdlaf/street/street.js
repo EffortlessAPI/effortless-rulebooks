@@ -1072,7 +1072,7 @@
     redraw() { layout(); drawStatic(); syncPeople(); notes(); },
     related: () => (related ? related.lines.map((l) => ({ s: l.s, o: l.o, words: l.words, state: l.state, d: l.path.getAttribute('d') || '' })) : []),
   };
-  // Framed as a stop's own page, its words are the stop's row (number, name and what it shows), lying over the sky at the left of the street; the stop's page then
+  // Framed as a stop's own page, its words are the stop's row (number, name and what it shows), lying over the sky at the right of the street; the stop's page then
   // draws no line of its own above the sides. A stop's row that does not name this page is an error to be seen, never a title made up here.
   if (document.documentElement.classList.contains('in-frame')) {
     fetch('/api/stops').then((r) => { if (!r.ok) throw new Error(`GET /api/stops answered ${r.status}`); return r.json(); }).then(({ stops }) => {

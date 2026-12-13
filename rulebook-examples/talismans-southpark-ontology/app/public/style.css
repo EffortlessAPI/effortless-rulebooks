@@ -47,6 +47,8 @@ svg#graph { display: block; width: 100%; height: auto; touch-action: pan-y; user
 .node.value .shape { fill: var(--snow); }
 .node.place .shape { stroke: var(--pine); }
 .node.sel .shape { stroke: var(--flare); stroke-width: 2.5; }
+.node.grouped .shape { stroke: var(--fx, var(--flare)); stroke-width: 3; stroke-dasharray: 6 3; }
+.marquee { fill: color-mix(in srgb, var(--fx, var(--flare)) 12%, transparent); stroke: var(--fx, var(--flare)); stroke-width: 1.5; stroke-dasharray: 5 3; pointer-events: none; }
 .node text { font-family: var(--body); font-weight: 600; font-size: 12.5px; fill: var(--ink); pointer-events: none; paint-order: stroke;
   stroke: var(--panel); stroke-width: 4px; stroke-linejoin: round; }
 .node .icon { fill: var(--ink); pointer-events: none; }

@@ -28,7 +28,7 @@ body.resizing { cursor: col-resize; user-select: none; }
 body.resizing iframe { pointer-events: none; }
 body[data-max="left"] .stop-page, body[data-max="right"] .stop-page { grid-template-columns: minmax(0, 1fr); }
 body[data-max="left"] #stop-right, body[data-max="right"] #stop-left, body[data-max] .splitter { display: none; }
-/* A page that carries the stop's words itself (the street: over its sky, at the left) has no line above it. */
+/* A page that carries the stop's words itself (the street: over its sky, at the right) has no line above it. */
 #stop-left.own-label > #intro-left { display: none; }
 .stop-pane > .stop-label { padding-right: 64px; border-bottom: 1px solid var(--line); }
 /* Floats over the top right corner of its side, whatever the page is scrolled to (the pane's box is what it stays inside). */

@@ -35,6 +35,7 @@
   // Beside a stop the key under the graph says what a hand does there (its own PageTexts row).
   if (GRAPH) for (const el of document.querySelectorAll('[data-text="key-help"]')) el.dataset.text = 'key-help-graph';
   let selected = null;                           // the individual picked in the graph or on a card
+  const group = new Set();                       // the individuals gathered with Shift or Ctrl-click, or a box drawn on the canvas: dragged together (beside a stop)
   let lightKey = '';                             // what the pointer is on: 'rule:<id>', 'fact:<id>' or 'who:<id>'
   let drag = null;
   const moved = {};                              // individual -> [x, y], where a reader dragged it
@@ -366,6 +367,8 @@
       waiting.forEach((id, i) => { pos[id] = [42 + (i % per) * 84 + (W - 40 - Math.min(per, waiting.length) * 84) / 2, benchTop + 52 + Math.floor(i / per) * 84]; });
       H = benchTop + 30 + Math.ceil(waiting.length / per) * 84;
     }
+    // The picture grows downward to hold whoever is dragged below it (and shrinks back when they are brought up again).
+    for (const id of ids) if (moved[id]) H = Math.max(H, Math.min(2400, moved[id][1] + radius[id] + 36));
     for (const id of ids) {
       if (!moved[id]) continue;
       const r = radius[id];
@@ -460,7 +463,7 @@
       // and the mark that opens their card (their name, what they are, their facts) over the graph.
       const more = !GRAPH || row.isClass ? '' : `<circle class="ring" data-link-from="${esc(id)}" cx="${x}" cy="${y}" r="${r + 6}"><title>${esc(T('link-from', { name: row.Label }))}</title></circle><g class="node-edit" data-edit-person="${esc(id)}" role="button" aria-label="${esc(T('node-edit', { name: row.Label }))}"><title>${esc(T('node-edit', { name: row.Label }))}</title>` +
         `<circle cx="${x + r * 0.74}" cy="${y - r * 0.74}" r="9"/><path d="M${x + r * 0.74 - 4} ${y - r * 0.74 + 4}l1-3.4 5.2-5.2 2.4 2.4-5.2 5.2z"/></g>`;
-      const cls = ['node', row.isClass ? 'class-node' : '', waiting.includes(id) ? 'waiting' : '', row.PortraitImage ? 'has-picture' : 'nopic', selected === id ? 'sel' : '', selected && !near.has(id) ? 'dim' : '', selected && selected !== id && near.has(id) ? 'near' : '', inClash.has(id) ? 'bad' : '', classes.some((c) => c.state === 'defined' && kind('defined').find((d) => d === c.c)?.CountField) ? 'defined' : '', before.has(`who ${id}`) ? '' : 'fresh'].filter(Boolean).join(' ');
+      const cls = ['node', row.isClass ? 'class-node' : '', waiting.includes(id) ? 'waiting' : '', row.PortraitImage ? 'has-picture' : 'nopic', selected === id ? 'sel' : '', group.has(id) ? 'grouped' : '', selected && !near.has(id) ? 'dim' : '', selected && selected !== id && near.has(id) ? 'near' : '', inClash.has(id) ? 'bad' : '', classes.some((c) => c.state === 'defined' && kind('defined').find((d) => d === c.c)?.CountField) ? 'defined' : '', before.has(`who ${id}`) ? '' : 'fresh'].filter(Boolean).join(' ');
       drawn.add(`who ${id}`);
       const letter = `<text class="initial"${row.PortraitImage ? ' style="display:none"' : ''} x="${x}" y="${y + 7}" text-anchor="middle">${esc(initial(row))}</text>`;
       const face = !row.PortraitImage ? '' : `<circle class="picture-backdrop" cx="${x}" cy="${y}" r="${r}"/><g class="node-picture" clip-path="url(#face-${i})" aria-hidden="true">` +
@@ -483,6 +486,7 @@
     });
     out += bench + valuesOf;
     svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+    svg.setAttribute('preserveAspectRatio', 'xMidYMin meet');       // the picture is at the top of its room, never centred in it
     svg.setAttribute('aria-label', T('aria-graph', { summary: world().Summary }));
     svg.innerHTML = out;
     applyLight();
@@ -1183,23 +1187,58 @@
     const pencil = e.target.closest('[data-edit-person]');
     if (pencil) { e.preventDefault(); clearTimeout(hover); return popPerson(pencil.getAttribute('data-edit-person'), pencil.getBoundingClientRect()); }
     const g = e.target.closest('[data-node]');
-    if (!g) { if (selected) select(null, 'graph'); return; }
+    if (!g) {
+      // Beside a stop, a box drawn on the canvas gathers whoever it holds; a click on it lets go.
+      if (GRAPH && e.pointerType !== 'touch' && !e.target.closest('[data-edge]')) {
+        const at = svgPoint(e);
+        box = { x0: at[0], y0: at[1], sx: e.clientX, sy: e.clientY, el: null };
+        try { svg.setPointerCapture(e.pointerId); } catch (err) { /* capture is optional */ }
+        e.preventDefault();
+      } else if (selected) select(null, 'graph');
+      return;
+    }
     const id = g.getAttribute('data-node'), pt = svgPoint(e);
-    // From the ring a link is drawn; from the middle the person is moved (or, with no drag, picked).
-    drag = { id, link: !!e.target.closest('[data-link-from]'), dx: G.pos[id][0] - pt[0], dy: G.pos[id][1] - pt[1], sx: e.clientX, sy: e.clientY, moved: false };
+    const ring = !!e.target.closest('[data-link-from]');
+    // Shift, Ctrl or Command with a click on somebody adds them to the group, or lets them go.
+    if (GRAPH && !ring && (e.shiftKey || e.ctrlKey || e.metaKey) && !G.classes.has(id)) {
+      group.has(id) ? group.delete(id) : group.add(id);
+      e.preventDefault();
+      return drawGraph();
+    }
+    // From the ring a link is drawn; from the middle the person is moved (or, with no drag, picked); somebody in the group takes the group with them.
+    const mates = GRAPH && !ring && group.has(id) ? [...group].filter((m) => m !== id && G.pos[m]).map((m) => [m, G.pos[m][0], G.pos[m][1]]) : [];
+    drag = { id, link: ring, dx: G.pos[id][0] - pt[0], dy: G.pos[id][1] - pt[1], ox: G.pos[id][0], oy: G.pos[id][1], mates, sx: e.clientX, sy: e.clientY, moved: false };
     try { svg.setPointerCapture(e.pointerId); } catch (err) { /* capture is optional */ }
     e.preventDefault();
   });
+  let box = null;                                   // the box being drawn on the canvas: where it began, and its outline
   svg.addEventListener('pointermove', (e) => {
+    if (box) {
+      if (!box.el && Math.abs(e.clientX - box.sx) + Math.abs(e.clientY - box.sy) < 5) return;
+      const at = svgPoint(e);
+      if (!box.el) { box.el = document.createElementNS('http://www.w3.org/2000/svg', 'rect'); box.el.setAttribute('class', 'marquee'); svg.appendChild(box.el); }
+      for (const [k, v] of Object.entries({ x: Math.min(box.x0, at[0]), y: Math.min(box.y0, at[1]), width: Math.abs(at[0] - box.x0), height: Math.abs(at[1] - box.y0) })) box.el.setAttribute(k, v);
+      return;
+    }
     if (!drag) return;
     if (!drag.moved && Math.abs(e.clientX - drag.sx) + Math.abs(e.clientY - drag.sy) < 5) return;
     drag.moved = true;
     const pt = svgPoint(e);
     if (drag.link) { rubber(pt); return; }
     moved[drag.id] = [Math.round(pt[0] + drag.dx), Math.round(pt[1] + drag.dy)];
+    for (const [m, x, y] of drag.mates) moved[m] = [Math.round(x + moved[drag.id][0] - drag.ox), Math.round(y + moved[drag.id][1] - drag.oy)];
     drawGraph();
   });
   svg.addEventListener('pointerup', (e) => {
+    if (box) {
+      const done = box; box = null;
+      done.el?.remove();
+      if (!done.el) { group.clear(); if (selected) select(null, 'graph'); else drawGraph(); return; }       // no box was drawn: a click on the canvas lets go
+      const at = svgPoint(e), x0 = Math.min(done.x0, at[0]), x1 = Math.max(done.x0, at[0]), y0 = Math.min(done.y0, at[1]), y1 = Math.max(done.y0, at[1]);
+      if (!(e.shiftKey || e.ctrlKey || e.metaKey)) group.clear();
+      for (const [id, [x, y]] of Object.entries(G.pos)) if (!G.classes.has(id) && x >= x0 && x <= x1 && y >= y0 && y <= y1) group.add(id);
+      return drawGraph();
+    }
     if (!drag) return;
     const { id, moved: wasMoved, link } = drag;
     if (link && wasMoved) {
@@ -1289,7 +1328,7 @@
       return edits.length ? edit(edits) : null;
     };
   }
-  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { const m = document.getElementById('link-menu'); if (m) m.hidden = true; } });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { const m = document.getElementById('link-menu'); if (m) m.hidden = true; if (group.size) { group.clear(); drawGraph(); } } });
   // Beside a stop the menu goes when a click lands anywhere else (the click that opens it is on the graph, and
   // comes before the menu is shown).
   // Beside a stop: one pop-up at a time (the rules, what follows, how to edit), opened from the bar over the graph;
