@@ -9,7 +9,7 @@ import assert from 'node:assert/strict';
 import { startApp } from '../her-app/lib.mjs';
 import { openPage } from './browser.mjs';
 
-const PORT = 43398;
+const PORT = 43471;
 const statement = async (app, id) => (await app.api('GET', '/api/admin/tables/Statements')).rows.find((r) => r.StatementId === id);
 const definition = (view, id) => view.tables.PropertyDefinitions.rows.find((r) => r.PropertyDefinitionId === id).IsDefined;
 
@@ -85,8 +85,7 @@ test('the pop-up: the rules moved into it, a property ticked off and on, Leave t
     const w = empty.tables.Reasoning.rows[0];
     assert.ok(Object.keys(w).filter((k) => k.endsWith('IsOn')).every((k) => w[k] === false), 'no rule');
 
-    await page.run(`document.getElementById('town-open').click()`);
-    await page.until(`!document.getElementById('town-pop').hidden`, 'open again');
+    assert.equal(await page.run(`document.getElementById('town-pop').hidden`), false, 'the pop-up stays open, to add things back from');
     await page.run(`document.querySelector('[data-reset="full-town"]').click()`);
     await page.until(`document.querySelector('#graph [data-node="Randy"]')`, 'the full town is back');
     assert.ok((await app.api('GET', '/api/sdlaf')).tables.PropertyDefinitions.rows.every((r) => r.IsDefined === true));
