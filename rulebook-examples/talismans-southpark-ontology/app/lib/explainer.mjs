@@ -156,7 +156,30 @@ export function createExplainer({ ws }) {
       for (const r of matched) setFact(r.StatementId, c.Action === 'on', next);
     }
     for (const r of ws.rows('ScenarioRuleSettings').filter((x) => x.Scenario === id)) ws.patch('Rules', r.Rule, { IsEnabled: r.IsEnabled });
+    // The properties it puts in the town's ontology or takes out (their facts are kept), and who leaves the town.
+    for (const r of ws.rows('ScenarioPropertySettings').filter((x) => x.Scenario === id)) ws.patch('Properties', r.Property, { IsDefined: r.IsDefined });
+    const leaving = ws.rows('ScenarioDepartures').filter((x) => x.Scenario === id && ws.get('Things', x.Thing)).map((x) => x.Thing);
+    if (leaving.length) { removeThings(leaving); syncCandidates(ws, (await nextNumbers(engine)).candidate); }
     return { note: sc.Note || '', layout: sc.Layout, clearsSelection: !!sc.ClearsSelection, clearsFormMessage: !!sc.ClearsFormMessage };
+  }
+
+  // Individuals leave the town: with them go the rows that name them elsewhere (a competency question about them, a link of
+  // theirs to another vocabulary), as the ontology editor's delete of the row does. The caller then runs syncCandidates, which
+  // takes their facts and candidate rows. Returns how many rows it removed.
+  function removeThings(ids) {
+    let removed = 0;
+    for (const id of ids) {
+      const thing = ws.need('Things', id);
+      if (thing.Kind !== 'individual') throw new Error(`${id} is a ${thing.Kind}, not an individual who can leave the town`);
+      for (const [name, t] of Object.entries(ws.tables)) {
+        if (['Statements', 'Firings', 'DisjointChecks'].includes(name)) continue;     // candidate rows follow the cast
+        for (const f of t.fields.filter((x) => x.relatedTo === 'Things')) {
+          for (const user of ws.rows(name).filter((r) => r[f.name] === id)) { ws.remove(name, user[t.key]); removed++; }
+        }
+      }
+      ws.remove('Things', id); removed++;
+    }
+    return removed;
   }
 
   function integerValue(value) {   // the original page's own input check, unchanged
@@ -237,5 +260,5 @@ export function createExplainer({ ws }) {
     return { id: thing.ThingId, created };
   }
 
-  return { page, tools, switchFact, switchRule, removeFact, runScenario, addFact, addThing, stateFact, nextNumbers, text };
+  return { page, tools, switchFact, switchRule, removeFact, removeThings, runScenario, addFact, addThing, stateFact, nextNumbers, text };
 }

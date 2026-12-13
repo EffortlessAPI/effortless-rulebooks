@@ -15,7 +15,7 @@
 //   * a child whose parents live in two houses is in one or the other (`shared`: the street picks, at random);
 //   * everybody else has a house of their own: someone with no parent, child or spouse in town.
 // Friends (`friends`: both ways) go to the park together every afternoon and play there until it is time to go home; a juggler (`juggler`) goes to the
-// spot beside it instead, and ignores them. Siblings (`siblings`: a parent in common) who live in one house fight each night.
+// spot beside it instead, and ignores them. Siblings (`siblings`: `is sibling of` said, from either end) who live in one house fight each night.
 // A person's favorite color (`has favorite color`) is on their `people` row, for the street to colour the outside of their picture with.
 (function (root, factory) { if (typeof module === 'object' && module.exports) module.exports = factory(); else root.StreetPlan = factory(); })(this, function () {
   function plan(view) {
@@ -65,10 +65,12 @@
     const colorOf = said('hasFavoriteColor'), addressOf = said('hasAddress');
     // The one who juggles: `is juggler` said true (yes, y or 1 will do). They go to the park every afternoon and ignore their friends there.
     const jugglers = new Set([...said('isJuggler')].filter(([, v]) => /^(true|yes|y|1)$/i.test(v)).map(([who]) => who));
-    // Siblings: people with a parent in common (the street follows the rules: a parent is one whose link holds). They fight, each night.
+    // Siblings: two people of whom `is sibling of` is said (stated from either end: a sibling of mine is one I am a sibling of). A parent in
+    // common is not enough (owner, 2026-12-13: "the sibling fight only happens if isSibling is true"). They fight, each night.
     const siblingsOf = new Map(people.map((p) => [p.IndividualId, new Set()]));
-    for (const a of people) for (const b of people) {
-      if (a.IndividualId < b.IndividualId && parentsOf.get(a.IndividualId).some((x) => parentsOf.get(b.IndividualId).includes(x))) { siblingsOf.get(a.IndividualId).add(b.IndividualId); siblingsOf.get(b.IndividualId).add(a.IndividualId); }
+    for (const r of rows('OtherFacts')) {
+      if (r.Property !== 'isSiblingOf' || r.Subject === r.ObjectText || !person.has(r.Subject) || !person.has(r.ObjectText)) continue;
+      siblingsOf.get(r.Subject).add(r.ObjectText); siblingsOf.get(r.ObjectText).add(r.Subject);
     }
     const attends = new Map();
     for (const r of rows('Enrollments')) if (schoolIds.has(r.School) && person.has(r.Student) && !attends.has(r.Student)) attends.set(r.Student, r.School);

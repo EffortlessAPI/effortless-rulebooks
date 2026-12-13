@@ -66,7 +66,7 @@ _Jessica Talisman's South Park ontology as an ordinary rulebook: Schema, Data, L
 
 | Name ƒ | Label | Big School Min Size | Inverse is on | Symmetric is on | Chain is on | Domain Range is on | Disjoint is on | Subproperty is on | Transitive is on | Subclass is on | Count of People ƒ | Count of Schools ƒ | Count of Stated Parent of ƒ | Count of Stated Child of ƒ | Count of Stated Marriages ƒ | Count of Stated Friendships ƒ | Count of Stated Enrollments ƒ | Count of Stated Individual Facts ƒ | Count of Current Grade Levels ƒ | Count of Current Roles ƒ | Count of Other Facts ƒ | Count of Stated Ancestries ƒ | Count of Stated Facts ƒ | Count of Child of Conclusions ƒ | Count of Parent of Conclusions ƒ | Count of Mirrored Marriages ƒ | Count of Mirrored Friendships ƒ | Count of Mirrored Other Facts ƒ | Count of Grandparent Conclusions ƒ | Count of Person Conclusions ƒ | Count of Student Conclusions ƒ | Count of School Conclusions ƒ | Count of Ancestors From Parenthoods ƒ | Count of Ancestors Through Others ƒ | Count of Conclusions ƒ | Count of Contradictions ƒ | Count of Person Schools ƒ | Count of Axiom Violations ƒ | Count of Self Friendships ƒ | Count of Self Marriages ƒ | Count of Reversed Parenthoods ƒ | Count of Self Parenthoods ƒ | Count of Big Schools ƒ | Is Consistent ƒ | Count of Pending Ancestries ƒ | Is Complete ƒ | Summary ƒ |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| South Park | South Park | 2 | true | true | false | true | false | false | false | false | 1 | 2 | 3 | 0 | 1 | 1 | 1 | 3 | 1 | 1 | 0 | 0 | 11 | 3 | 0 | 1 | 1 | 0 | 0 | 0 | 1 | 1 | 0 | 0 | 7 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | true | 0 | true | 11 stated facts, 7 conclusions, 0 contradictions |
+| South Park | South Park | 2 | true | true | true | true | true | true | true | true | 1 | 2 | 3 | 0 | 1 | 1 | 1 | 3 | 1 | 1 | 11 | 0 | 22 | 3 | 0 | 1 | 1 | 1 | 2 | 0 | 1 | 1 | 3 | 2 | 15 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | true | 0 | true | 22 stated facts, 15 conclusions, 0 contradictions |
 
 _ƒ परिकलित स्तंभ को चिह्नित करता है।_
 
@@ -163,9 +163,9 @@ _ƒ परिकलित स्तंभ को चिह्नित करत
 
 | Name ƒ | Label | Sort Order | Portrait Image ƒ | Portrait Name ƒ | Portrait Page ƒ | Symmetric is on ƒ | Domain Range is on ƒ | Subclass is on ƒ | Is Asserted Person | Is Asserted School | Is Asserted Student | Age | Has Age ƒ | Stated Fact Count ƒ | Count of Grade Level Records ƒ | Latest Grade Level Seq ƒ | Latest Grade Level Record ƒ | Has Grade Level ƒ | Current Grade Level Record ƒ | Grade Level ƒ | Count of Role Records ƒ | Latest Role Seq ƒ | Latest Role Record ƒ | Has Role ƒ | Current Role Record ƒ | Role ƒ | School Count ƒ | Student Count ƒ | Has Student Evidence ƒ | Is Student by Domain ƒ | Is Student ƒ | Is Student Concluded ƒ | Is Person by Subclass ƒ | Is Person ƒ | Is Person Concluded ƒ | Is School by Range ƒ | Is School ƒ | Is School Concluded ƒ | Classes ƒ | Child Count ƒ | Parent Count ƒ | Grandchild Count ƒ | Grandparent Count ƒ | Descendant Count ƒ | Ancestor Count ƒ | Stated Spouse Count ƒ | Mirrored Spouse Count ƒ | Spouse Count ƒ | Stated Friend Count ƒ | Mirrored Friend Count ƒ | Friend Count ƒ | Big School Min Size ƒ | Is Big School ƒ | Is Empty Building ƒ | Big School Enrollment Count ƒ | Attends Big School ƒ | Is Person and School ƒ |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Marvin | Marvin | 1 | https://static.wikia.nocookie.net/southpark/images/d/db/Marsh-family-grandpa-marsh-w-purple-blanket.png/revision/latest | Marvin Marsh | https://southpark.fandom.com/wiki/Marvin_Marsh | true | true | false | false | false | false | — | false | 0 | 0 | 0 | — | — | — | — | 0 | 0 | — | — | — | — | 0 | 0 | false | false | — | — | false | — | — | false | — | — | — | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 2 | — | — | 0 | — | — |
-| Randy | Randy | 2 | https://static.wikia.nocookie.net/southparkfanon/images/d/d6/Randy_Marsh.png/revision/latest | Randy Marsh | https://southpark.fandom.com/wiki/Randy_Marsh | true | true | false | false | false | false | — | false | 0 | 0 | 0 | — | — | — | — | 0 | 0 | — | — | — | — | 0 | 0 | false | false | — | — | false | — | — | false | — | — | — | 2 | 1 | 0 | 0 | 0 | 0 | 1 | 0 | 1 | 0 | 0 | 0 | 2 | — | — | 0 | — | — |
-| Stan | Stan | 3 | https://static.wikia.nocookie.net/southpark/images/c/c6/Stan-marsh-0.png/revision/latest | Stan Marsh | https://southpark.fandom.com/wiki/Stan_Marsh | true | true | false | true | false | false | 10 | true | 2 | 1 | 8 | Stan\|hasGradeLevel\|8 | true | Stan\|hasGradeLevel\|8 | 4 | 1 | 9 | Stan\|hasRole\|9 | true | Stan\|hasRole\|9 | Student | 1 | 0 | true | true | true | true | false | true | — | false | — | — | Person, Student | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 1 | 2 | — | — | 0 | — | — |
+| Marvin | Marvin | 1 | https://static.wikia.nocookie.net/southpark/images/d/db/Marsh-family-grandpa-marsh-w-purple-blanket.png/revision/latest | Marvin Marsh | https://southpark.fandom.com/wiki/Marvin_Marsh | true | true | true | false | false | false | — | false | 0 | 0 | 0 | — | — | — | — | 0 | 0 | — | — | — | — | 0 | 0 | false | false | — | — | false | — | — | false | — | — | — | 1 | 0 | 2 | 0 | 3 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 2 | — | — | 0 | — | — |
+| Randy | Randy | 2 | https://static.wikia.nocookie.net/southparkfanon/images/d/d6/Randy_Marsh.png/revision/latest | Randy Marsh | https://southpark.fandom.com/wiki/Randy_Marsh | true | true | true | false | false | false | — | false | 0 | 0 | 0 | — | — | — | — | 0 | 0 | — | — | — | — | 0 | 0 | false | false | — | — | false | — | — | false | — | — | — | 2 | 1 | 0 | 0 | 2 | 1 | 1 | 0 | 1 | 0 | 0 | 0 | 2 | — | — | 0 | — | — |
+| Stan | Stan | 3 | https://static.wikia.nocookie.net/southpark/images/c/c6/Stan-marsh-0.png/revision/latest | Stan Marsh | https://southpark.fandom.com/wiki/Stan_Marsh | true | true | true | true | false | false | 10 | true | 2 | 1 | 8 | Stan\|hasGradeLevel\|8 | true | Stan\|hasGradeLevel\|8 | 4 | 1 | 9 | Stan\|hasRole\|9 | true | Stan\|hasRole\|9 | Student | 1 | 0 | true | true | true | true | true | true | — | false | — | — | Person, Student | 0 | 1 | 0 | 1 | 0 | 2 | 0 | 0 | 0 | 1 | 0 | 1 | 2 | — | — | 0 | — | — |
 
 _ƒ परिकलित स्तंभ को चिह्नित करता है।_
 
@@ -204,9 +204,9 @@ _ƒ परिकलित स्तंभ को चिह्नित करत
 
 | Name ƒ | Is Stated As Parent of | Is Stated As Child of | Parent Label ƒ | Child Label ƒ | Inverse is on ƒ | Symmetric is on ƒ | Disjoint is on ƒ | Parent of Holds ƒ | Child of Holds ƒ | Parent of is Concluded ƒ | Child of is Concluded ƒ | Parent Child Key ƒ | Child Parent Key ƒ | Spouse As Stated Count ƒ | Spouse As Mirrored Count ƒ | Parent is Spouse of Child ƒ | Is Contradiction ƒ | Is Self Link ƒ | Reverse Row Count ƒ | Is Reversed ƒ |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Marvin is parent of Randy | true | false | Marvin | Randy | true | true | false | true | true | — | true | Marvin\|Randy | Randy\|Marvin | 0 | 0 | false | — | — | 0 | — |
-| Randy is parent of Stan | true | false | Randy | Stan | true | true | false | true | true | — | true | Randy\|Stan | Stan\|Randy | 0 | 0 | false | — | — | 0 | — |
-| Randy is parent of Shelly | true | false | Randy | Shelly | true | true | false | true | true | — | true | Randy\|Shelly | Shelly\|Randy | 0 | 0 | false | — | — | 0 | — |
+| Marvin is parent of Randy | true | false | Marvin | Randy | true | true | true | true | true | — | true | Marvin\|Randy | Randy\|Marvin | 0 | 0 | false | — | — | 0 | — |
+| Randy is parent of Stan | true | false | Randy | Stan | true | true | true | true | true | — | true | Randy\|Stan | Stan\|Randy | 0 | 0 | false | — | — | 0 | — |
+| Randy is parent of Shelly | true | false | Randy | Shelly | true | true | true | true | true | — | true | Randy\|Shelly | Shelly\|Randy | 0 | 0 | false | — | — | 0 | — |
 
 _ƒ परिकलित स्तंभ को चिह्नित करता है।_
 
@@ -319,9 +319,9 @@ _ƒ परिकलित स्तंभ को चिह्नित करत
 
 | Name ƒ | Path Number | Grandparent ƒ | Upper Child ƒ | Lower Parent ƒ | Grandchild ƒ | Grandparent Label ƒ | Grandchild Label ƒ | Upper Holds ƒ | Lower Holds ƒ | Links ƒ | Chain is on ƒ | Holds ƒ | Holds Unit ƒ | Pair Key ƒ | First Holding Path ƒ | Is Concluded ƒ |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Marvin is grandparent of Stan | 2 | Marvin | Randy | Randy | Stan | Marvin | Stan | true | true | true | false | — | 0 | Marvin\|isGrandparentOf\|Stan | 0 | — |
-| Marvin is grandparent of Shelly | 3 | Marvin | Randy | Randy | Shelly | Marvin | Shelly | true | true | true | false | — | 0 | Marvin\|isGrandparentOf\|Shelly | 0 | — |
-| (Randy\|isParentOf\|Stan does not lead to Marvin\|isParentOf\|Randy) | 4 | Randy | Stan | Marvin | Randy | Randy | Randy | true | true | false | false | — | 0 | — | 0 | — |
+| Marvin is grandparent of Stan | 2 | Marvin | Randy | Randy | Stan | Marvin | Stan | true | true | true | true | true | 1 | Marvin\|isGrandparentOf\|Stan | 2 | true |
+| Marvin is grandparent of Shelly | 3 | Marvin | Randy | Randy | Shelly | Marvin | Shelly | true | true | true | true | true | 1 | Marvin\|isGrandparentOf\|Shelly | 3 | true |
+| (Randy\|isParentOf\|Stan does not lead to Marvin\|isParentOf\|Randy) | 4 | Randy | Stan | Marvin | Randy | Randy | Randy | true | true | false | true | — | 0 | — | 0 | — |
 
 _ƒ परिकलित स्तंभ को चिह्नित करता है।_
 
@@ -361,9 +361,9 @@ _ƒ परिकलित स्तंभ को चिह्नित करत
 
 | Name ƒ | Pair Number | Is Stated | Ancestor Label ƒ | Descendant Label ƒ | Subproperty is on ƒ | Pair Key ƒ | Holding Parenthood Count ƒ | Follows From Parenthood ƒ | Holds Directly ƒ | Count of Paths in Round1 ƒ | Holds After Round1 ƒ | Count of Paths in Round2 ƒ | Holds After Round2 ƒ | Count of Paths in Round3 ƒ | Holds After Round3 ƒ | Holds ƒ | Is Concluded ƒ | Is Concluded From Parenthood ƒ | Is Concluded Through Others ƒ | Count of Pending Paths ƒ | Is Pending ƒ |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Marvin is ancestor of Randy | 2 | false | Marvin | Randy | false | Marvin\|Randy | 1 | false | — | 0 | — | 0 | — | 0 | — | — | — | — | — | 0 | false |
-| Marvin is ancestor of Stan | 3 | false | Marvin | Stan | false | Marvin\|Stan | 0 | false | — | 0 | — | 0 | — | 0 | — | — | — | — | — | 0 | false |
-| Marvin is ancestor of Sharon | 4 | false | Marvin | Sharon | false | Marvin\|Sharon | 0 | false | — | 0 | — | 0 | — | 0 | — | — | — | — | — | 0 | false |
+| Marvin is ancestor of Randy | 2 | false | Marvin | Randy | true | Marvin\|Randy | 1 | true | true | 0 | true | 0 | true | 0 | true | true | true | true | — | 0 | false |
+| Marvin is ancestor of Stan | 3 | false | Marvin | Stan | true | Marvin\|Stan | 0 | false | — | 1 | true | 1 | true | 1 | true | true | true | — | true | 0 | false |
+| Marvin is ancestor of Sharon | 4 | false | Marvin | Sharon | true | Marvin\|Sharon | 0 | false | — | 0 | — | 0 | — | 0 | — | — | — | — | — | 0 | false |
 
 _ƒ परिकलित स्तंभ को चिह्नित करता है।_
 
@@ -401,9 +401,9 @@ _ƒ परिकलित स्तंभ को चिह्नित करत
 
 | Name ƒ | Path Number | Ancestor Label ƒ | Middle Label ƒ | Descendant Label ƒ | Transitive is on ƒ | Upper Holds Directly ƒ | Lower Holds Directly ƒ | Upper Holds After Round1 ƒ | Lower Holds After Round1 ƒ | Upper Holds After Round2 ƒ | Lower Holds After Round2 ƒ | Upper Holds ƒ | Lower Holds ƒ | Whole Holds ƒ | Fires in Round1 Unit ƒ | Fires in Round2 Unit ƒ | Fires in Round3 Unit ƒ | Pending Unit ƒ |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Marvin is ancestor of Stan through Randy | 9 | Marvin | Randy | Stan | false | — | — | — | — | — | — | — | — | — | 0 | 0 | 0 | 0 |
-| Marvin is ancestor of Sharon through Randy | 10 | Marvin | Randy | Sharon | false | — | — | — | — | — | — | — | — | — | 0 | 0 | 0 | 0 |
-| Marvin is ancestor of Shelly through Randy | 11 | Marvin | Randy | Shelly | false | — | — | — | — | — | — | — | — | — | 0 | 0 | 0 | 0 |
+| Marvin is ancestor of Stan through Randy | 9 | Marvin | Randy | Stan | true | true | true | true | true | true | true | true | true | true | 1 | 1 | 1 | 0 |
+| Marvin is ancestor of Sharon through Randy | 10 | Marvin | Randy | Sharon | true | true | — | true | — | true | — | true | — | — | 0 | 0 | 0 | 0 |
+| Marvin is ancestor of Shelly through Randy | 11 | Marvin | Randy | Shelly | true | true | true | true | true | true | true | true | true | true | 1 | 1 | 1 | 0 |
 
 _ƒ परिकलित स्तंभ को चिह्नित करता है।_
 
@@ -475,6 +475,19 @@ _ƒ परिकलित स्तंभ को चिह्नित करत
 | Reverse is Stated | तब सत्य, जब reverse stated count 0 से अधिक है। | _The other end states it too._ |
 | Mirror is Concluded | तब सत्य, जब निम्नलिखित सभी सही हैं: “symmetric is on” ध्वज लगा हुआ है, “property is symmetric” ध्वज लगा हुआ है, “property is individual” ध्वज लगा हुआ है और “reverse is stated” ध्वज लगा हुआ नहीं है। | _The mirrored fact is a conclusion: the property is a symmetric link, the Symmetric rule is on and the other end did not state it._ |
 
+<details open>
+<summary>उदाहरण डेटा</summary>
+
+| Name ƒ | Subject | Property | Object Text | Stated Seq | Symmetric is on ƒ | Property is Symmetric ƒ | Property is Individual ƒ | Pair Key ƒ | Reverse Key ƒ | Reverse Stated Count ƒ | Reverse is Stated ƒ | Mirror is Concluded ƒ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Stan isSiblingOf Shelly | Stan | isSiblingOf | Shelly | 12 | true | true | true | isSiblingOf\|Stan\|Shelly | isSiblingOf\|Shelly\|Stan | 0 | false | true |
+| Shelly isJuggler true | Shelly | isJuggler | true | 13 | true | false | — | isJuggler\|Shelly\|true | isJuggler\|true\|Shelly | 0 | false | — |
+| Stan hasFavoriteColor royalblue | Stan | hasFavoriteColor | royalblue | 14 | true | false | — | hasFavoriteColor\|Stan\|royalblue | hasFavoriteColor\|royalblue\|Stan | 0 | false | — |
+
+_ƒ परिकलित स्तंभ को चिह्नित करता है।_
+
+</details>
+
 | पद | विवरण | व्याख्यात्मक टिप्पणी |
 |------|-------------|-------------------|
 | **Other Property** | Her properties that no FactPatterns row gives a table or a column: a property added in her ontology or its concept form (favoriteColor, say). Each is a row here, as her Properties table has it, so this model can say whatever her ontology can; the values stated with it are OtherFacts. The rows follow her ontology (it is where a property is added, renamed or removed). Give a property a column or a table and a FactPatterns row, and it leaves this table. | — |
@@ -496,9 +509,31 @@ _ƒ परिकलित स्तंभ को चिह्नित करत
 
 | Name ƒ | Label | Property Kind | Datatype | Domain Class | Range Class | Has One Current Value | Is Symmetric | Sort Order | Value is Individual ƒ | Count of Stated Facts ƒ |
 |---|---|---|---|---|---|---|---|---|---|---|
-| has favorite color | has favorite color | datatype | xsd:string | Person | — | true | false | 12 | — | 0 |
-| has address | has address | datatype | xsd:string | Person | — | true | false | 13 | — | 0 |
-| is juggler | is juggler | datatype | xsd:boolean | Person | — | true | false | 14 | — | 0 |
+| has favorite color | has favorite color | datatype | xsd:string | Person | — | true | false | 12 | — | 3 |
+| has address | has address | datatype | xsd:string | Person | — | true | false | 13 | — | 6 |
+| is juggler | is juggler | datatype | xsd:boolean | Person | — | true | false | 14 | — | 1 |
+
+_ƒ परिकलित स्तंभ को चिह्नित करता है।_
+
+</details>
+
+| पद | विवरण | व्याख्यात्मक टिप्पणी |
+|------|-------------|-------------------|
+| **Property Definition** | Each property a fact can be stated with, and whether it is part of the town's ontology now. | — |
+| Name | उसके “label” के समान। | _The property, as the page words it._ |
+| Reasoning | एक परिभाषित विशेषता। | _The world this row belongs to._ |
+| Label | एक परिभाषित विशेषता। | _How the page words the property._ |
+| Is Defined | तब सत्य, जब एक खाली स्ट्रिंग। | _The property is part of the town's ontology. Switched off, its facts are kept in her ontology but none is in effect, so the town holds none of them and the pages do not offer it._ |
+| Sort Order | एक परिभाषित विशेषता। | _Position among her properties._ |
+
+<details open>
+<summary>उदाहरण डेटा</summary>
+
+| Name ƒ | Label | Is Defined | Sort Order |
+|---|---|---|---|
+| is parent of | is parent of | true | 1 |
+| is child of | is child of | true | 2 |
+| is spouse of | is spouse of | true | 3 |
 
 _ƒ परिकलित स्तंभ को चिह्नित करता है।_
 
@@ -756,6 +791,8 @@ _प्रवर्तनकारी नियम बताते हैं क
 - other fact को subject, property, object text और stated seq रखना **अनिवार्य** है।
 - other property को ठीक एक “reasoning” का संदर्भ देना **अनिवार्य** है।
 - other property को label, property kind और sort order रखना, तथा यह कि वह “one current value” रखता है या नहीं दर्ज करना **अनिवार्य** है।
+- property definition को ठीक एक “reasoning” का संदर्भ देना **अनिवार्य** है।
+- property definition को label और sort order रखना, तथा यह कि वह “defined” है या नहीं दर्ज करना **अनिवार्य** है।
 - fact pattern को kind, table name और sort order रखना, तथा यह कि वह “addition” है या नहीं दर्ज करना **अनिवार्य** है।
 - page text को text रखना **अनिवार्य** है।
 - vocabulary को label, namespace और sort order रखना, तथा यह कि वह “omits ontology header” है या नहीं, यह कि वह “omits labels” है या नहीं और यह कि वह “omits individual declarations” है या नहीं दर्ज करना **अनिवार्य** है।
@@ -980,8 +1017,9 @@ _सभी कथन व्यावसायिक क्षेत्र का
 | **DR-206 Name** | other property का “name” उसके “label” के समान है। |
 | **DR-207 Value is Individual** | यदि property kind “object” है, तो other property “value is individual” के रूप में दर्ज किया जाता है। |
 | **DR-208 Count of Stated Facts** | other property का “count of stated facts” other property से संबंधित “other facts” की संख्या है। |
-| **DR-209 Name** | fact pattern का “name” उसके “fact pattern ID” के समान है। |
-| **DR-210 Name** | page text का “name” उसके “page text ID” के समान है। |
+| **DR-209 Name** | property definition का “name” उसके “label” के समान है। |
+| **DR-210 Name** | fact pattern का “name” उसके “fact pattern ID” के समान है। |
+| **DR-211 Name** | page text का “name” उसके “page text ID” के समान है। |
 
 ## 5 स्कीमा तक अनुरेखणीयता
 
@@ -1198,6 +1236,7 @@ _व्यंजक स्तंभ दस्तावेज़ीकरण स�
 | **OtherProperties.Name** | सूत्र | `Label` |
 | **OtherProperties.ValueIsIndividual** | सूत्र | `If(PropertyKind = "object", True())` |
 | **OtherProperties.CountOfStatedFacts** | समुच्चय | `Count(OtherFacts via Property)` |
+| **PropertyDefinitions.Name** | सूत्र | `Label` |
 | **FactPatterns.Name** | सूत्र | `FactPatternId` |
 | **PageTexts.Name** | सूत्र | `PageTextId` |
 

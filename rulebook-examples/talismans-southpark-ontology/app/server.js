@@ -1197,12 +1197,17 @@ async function becomeVersion(n, engine) {
 // a version's other tables (the words, the layout) are untouched. The result is unsaved changes, like an Excel import: its hash is
 // the new combination's, and Save names it as the next version (or goes to the version that already says the same).
 const PARTS = { data: 'version-fact-tables', rules: 'version-rule-tables' };
+// part: data, rules, or both (a reset of the town: both at once, so neither is laid over the other's leftovers).
 async function takeFromVersion(n, part, engine) {
-  const key = PARTS[part];
-  if (!key) throw new Error(`There is no ${JSON.stringify(part)} to take from a version: it is ${Object.keys(PARTS).join(' or ')}`);
-  const declared = first.rows.__meta__.find((r) => r.MetaKey === key);
-  if (!declared) throw new Error(`The rulebook's __meta__ has no row ${key}: it says which tables are the ${part} a version holds`);
-  const taken = new Set(JSON.parse(declared.JsonValue));
+  const parts = part === 'both' ? Object.keys(PARTS) : [part];
+  const taken = new Set();
+  for (const one of parts) {
+    const key = PARTS[one];
+    if (!key) throw new Error(`There is no ${JSON.stringify(one)} to take from a version: it is ${Object.keys(PARTS).join(' or ')}`);
+    const declared = first.rows.__meta__.find((r) => r.MetaKey === key);
+    if (!declared) throw new Error(`The rulebook's __meta__ has no row ${key}: it says which tables are the ${one} a version holds`);
+    for (const t of JSON.parse(declared.JsonValue)) taken.add(t);
+  }
   for (const t of taken) if (!ws.tables[t]) throw new Error(`__meta__ ${key} names a table the rulebook does not have: ${t}`);
   const theirs = n === 1 ? first.rows : await versions.read(n);
   ws.replaceAll(Object.fromEntries(Object.keys(ws.tables).map((name) => [name, taken.has(name) && theirs[name] ? theirs[name] : ws.rows(name)])));
@@ -1264,6 +1269,18 @@ app.post('/api/versions/:number/take/:part', route((req) => write(async () => {
   const message = changed ? fill(explainer.text(`versions-took-${part}`), { number: n }) : fill(explainer.text('versions-took-nothing'), { part: explainer.text(`versions-part-${part}`), number: n });
   return { ...(await versionsView()), message };
 })));
+// The town's resets (Scenarios rows of ButtonGroup reset): version 1's facts and rules, then the scenario's own changes (her
+// fact baseline, its rules, the properties it takes out of the ontology, who leaves). Unsaved, like any change: Undo takes it back.
+app.post('/api/town/reset/:id', route((req) => write(async () => {
+  const engine = engineOf(req), sc = ws.need('Scenarios', req.params.id);
+  if (sc.ButtonGroup !== 'reset') throw new Error(`${sc.ScenarioId} is not one of the town's resets`);
+  await takeFromVersion(1, 'both', engine);
+  await explainer.runScenario(engine, sc.ScenarioId);
+  town.forget();
+  town.level();
+  return { message: fill(explainer.text('town-reset-done'), { town: sc.Label }) };
+})));
+app.get('/api/town/resets', route(async () => ({ resets: ws.rows('Scenarios').filter((r) => r.ButtonGroup === 'reset').sort((a, b) => a.SortOrder - b.SortOrder).map((r) => ({ id: r.ScenarioId, label: r.Label, note: r.Note })) })));
 app.post('/api/versions/reset', route((req) => write(async () => {
   if (ws.changes().total) throw new Error(fill(explainer.text('versions-unsaved'), { count: ws.changes().total }));
   await versions.forgetAll();

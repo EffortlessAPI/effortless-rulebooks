@@ -93,7 +93,7 @@ conclusions (`node --test testing/app/two-rulebooks.test.mjs`).
 
 ## For ontologists
 
-This is a small ontology (eight individuals, three classes, fourteen properties) held as data in one rulebook. Every
+This is a small ontology (eight individuals, three classes, fifteen properties) held as data in one rulebook. Every
 conclusion is computed by formulas over those rows, and the ontology itself is also written as OWL 2 by a tool, so
 that a reasoner you already trust can be asked the same questions. It is offered for review: this section says how it
 maps to OWL and RDF, how it reasons, how that was checked against HermiT, and where it stops.
@@ -646,12 +646,12 @@ the cube of the cast, once for the property chain and once for each transitive p
 | `FiringKinds` | 9 | How each rule names itself on a conclusion card |
 | `Things` | 11 | The individuals and classes; a new name becomes a row here |
 | `Portraits`, `PortraitAliases` | 14, 32 | Her Fandom portraits and the names each answers to |
-| `Properties`, `PropertyAxioms` | 14, 5 | Her ten properties, `isAncestorOf`, and three of this rebuild's for the street (`hasFavoriteColor`: the color the outside of a person's picture is drawn in; `hasAddress`: a physical mailing address, which adds a house with it to the street for whoever says it; `isJuggler`: true for the one who puts on a clown hat and juggles beside the park each afternoon), and the axioms between them (inverse, subproperty, chain, disjoint) that the rules read |
+| `Properties`, `PropertyAxioms` | 15, 5 | Her ten properties, `isAncestorOf`, and four of this rebuild's for the street (`hasFavoriteColor`: the color the outside of a person's picture is drawn in; `hasAddress`: a physical mailing address, which adds a house with it to the street for whoever says it; `isJuggler`: true for the one who puts on a clown hat and juggles beside the park each afternoon; `isSiblingOf`: siblings who live in one house fight each night), each in the town's ontology or not (`IsDefined`: taken out, its facts are kept and none is in effect), and the axioms between them (inverse, subproperty, chain, disjoint) that the rules read |
 | `Vocabularies`, `VocabularyLinks` | 4, 17 | The outside vocabularies, and which term IS or is linked to which of theirs |
 | `Statements` | 420 | Every fact the page can state or conclude about the cast; `IsStated` is the checkbox |
 | `Firings` | 1075 | Every way a rule could conclude a fact, and the round it fires in; the first one in her reasoner's order is the card shown |
 | `DisjointChecks` | 56 | Every pair the disjoint rule watches |
-| `Scenarios`, `ScenarioFactChanges`, `ScenarioRuleSettings` | 8, 6, 24 | Her seven buttons, and the header's Start blank |
+| `Scenarios`, `ScenarioFactChanges`, `ScenarioRuleSettings`, `ScenarioPropertySettings`, `ScenarioDepartures` | 10, 6, 32, 4, 1 | Her seven buttons, the header's Start blank, and the town's two resets: the full town (version 1, everything on) and the basic town (her family, with the properties, people and rules this rebuild added taken out) |
 | `NodeLayouts`, `LayoutSlots` | 28, 8 | Where the graph draws each node |
 | `PageTexts` | about 390 | Every string on the page and in the admin |
 | `Engines`, `RulebookTools` | 3, 28 | The engine switcher and each form's tools |

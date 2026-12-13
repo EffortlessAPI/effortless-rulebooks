@@ -2629,6 +2629,16 @@ RETURNS INTEGER AS $$
   SELECT ((SELECT COUNT(*) FROM other_facts WHERE property = (SELECT NULLIF(other_property_id, '') FROM other_properties WHERE other_property_id = p_other_property_id)))::integer;
 $$ LANGUAGE sql STABLE;
 
+-- calc_property_definitions_name
+-- Field: PropertyDefinitions.Name
+-- Type: calculated | DataType: string | Returns: TEXT
+
+
+CREATE OR REPLACE FUNCTION calc_property_definitions_name(p_property_definition_id TEXT)
+RETURNS TEXT AS $$
+  SELECT ((SELECT NULLIF(label, '') FROM property_definitions WHERE property_definition_id = p_property_definition_id))::text;
+$$ LANGUAGE sql STABLE;
+
 -- calc_fact_patterns_name
 -- Field: FactPatterns.Name
 -- Type: calculated | DataType: string | Returns: TEXT
@@ -2810,6 +2820,7 @@ DROP TRIGGER IF EXISTS erb_memo_invalidate ON grade_level_records;
 DROP TRIGGER IF EXISTS erb_memo_invalidate ON role_records;
 DROP TRIGGER IF EXISTS erb_memo_invalidate ON other_facts;
 DROP TRIGGER IF EXISTS erb_memo_invalidate ON other_properties;
+DROP TRIGGER IF EXISTS erb_memo_invalidate ON property_definitions;
 DROP TRIGGER IF EXISTS erb_memo_invalidate ON fact_patterns;
 DROP TRIGGER IF EXISTS erb_memo_invalidate ON page_texts;
 DROP TRIGGER IF EXISTS erb_memo_invalidate ON erb_tables;

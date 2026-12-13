@@ -402,6 +402,18 @@
         "CountOfStatedFacts": "https://example.org/south-park-ontology-in-sdlaf#countOfStatedFacts"
       }
     },
+    "PropertyDefinitions": {
+      "class": "https://example.org/south-park-ontology-in-sdlaf#PropertyDefinitions",
+      "keyField": "PropertyDefinitionId",
+      "fields": {
+        "PropertyDefinitionId": "https://example.org/south-park-ontology-in-sdlaf#propertyDefinitionId",
+        "Name": "https://example.org/south-park-ontology-in-sdlaf#name",
+        "Reasoning": "https://example.org/south-park-ontology-in-sdlaf#reasoning",
+        "Label": "https://example.org/south-park-ontology-in-sdlaf#label",
+        "IsDefined": "https://example.org/south-park-ontology-in-sdlaf#isDefined",
+        "SortOrder": "https://example.org/south-park-ontology-in-sdlaf#sortOrder"
+      }
+    },
     "FactPatterns": {
       "class": "https://example.org/south-park-ontology-in-sdlaf#FactPatterns",
       "keyField": "FactPatternId",
@@ -534,9 +546,9 @@
   },
   "junctions": {},
   "conclusionsFromAbsence": {
-    "derivedFields": 210,
+    "derivedFields": 211,
     "fromAbsence": 132,
-    "neverFromAbsence": 78,
+    "neverFromAbsence": 79,
     "tablesCountedWithoutBeingDeclaredComplete": [
       "Ancestries",
       "AncestryPaths",

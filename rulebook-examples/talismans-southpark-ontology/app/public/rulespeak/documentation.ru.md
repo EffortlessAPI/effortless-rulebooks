@@ -43,7 +43,7 @@ _Jessica Talisman's South Park Ontology Explainer, as a rulebook: the page's ten
 
 | Label | Literal Quote | Literal Type Marker | Built in Source Text | User Source Text | No Conclusions Text | Rounds | Big School Min Size | Name ƒ | Count of Stated Facts ƒ | Count of Conclusions ƒ | Count of Violations ƒ | Is Consistent ƒ | Count of Pending Conclusions ƒ | Is Complete ƒ | Conclusions Message ƒ | Count of Facts to Add ƒ | Has Facts to Add ƒ | Next Fact Sort Order ƒ | Max Activation Seq ƒ | Next Activation Seq ƒ | Max Listed Sort Order ƒ | Next Listed Sort Order ƒ | Max Sort Order ƒ | Next Candidate Sort Order ƒ |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| South Park | " | ^^ | Stated as a teaching example on this page. | Stated by you on this page. | These facts and selected rules add no further conclusions. Try another fact or rule. | 3 | 2 | South Park | 11 | 7 | 0 | true | 0 | true | — | 0 | false | 0 | 11 | 12 | 11 | 12 | 100419 | 100420 |
+| South Park | " | ^^ | Stated as a teaching example on this page. | Stated by you on this page. | These facts and selected rules add no further conclusions. Try another fact or rule. | 3 | 2 | South Park | 22 | 20 | 0 | true | 0 | true | — | 0 | false | 0 | 22 | 23 | 22 | 23 | 100475 | 100476 |
 
 _ƒ обозначает вычисляемый столбец._
 
@@ -66,7 +66,7 @@ _ƒ обозначает вычисляемый столбец._
 |---|---|---|---|---|---|
 | Inverse | A parent link also gives a child link between the same two people. | true | 1 | false | Inverse |
 | Symmetric | A friend link or a spouse link is true for both people. | true | 2 | false | Symmetric |
-| Property chain | A parent of a parent is a grandparent. | false | 4 | false | Property chain |
+| Property chain | A parent of a parent is a grandparent. | true | 4 | false | Property chain |
 
 _ƒ обозначает вычисляемый столбец._
 
@@ -88,7 +88,7 @@ _ƒ обозначает вычисляемый столбец._
 |---|---|---|---|
 | inverse rule | 1 | inverse rule | true |
 | symmetric rule | 2 | symmetric rule | true |
-| property chain rule | 3 | property chain rule | false |
+| property chain rule | 3 | property chain rule | true |
 
 _ƒ обозначает вычисляемый столбец._
 
@@ -121,9 +121,9 @@ _ƒ обозначает вычисляемый столбец._
 
 | Label | Kind | Sort Order | Sub Class of | Portrait Name ƒ | Portrait Page ƒ | Portrait Image ƒ | Name ƒ | Node Key ƒ | Count of Children ƒ | Count of Grandchildren ƒ | Count of Descendants ƒ | Count As Place ƒ | Count As Subject ƒ | Count As Object ƒ | Is in Graph ƒ | Node Kind ƒ |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Marvin | individual | 1 | — | Marvin Marsh | https://southpark.fandom.com/wiki/Marvin_Marsh | https://static.wikia.nocookie.net/southpark/images/d/db/Marsh-family-grandpa-marsh-w-purple-blanket.png/revision/latest | Marvin | Marvin | 1 | 0 | 0 | 0 | 1 | 1 | true | person |
-| Randy | individual | 2 | — | Randy Marsh | https://southpark.fandom.com/wiki/Randy_Marsh | https://static.wikia.nocookie.net/southparkfanon/images/d/d6/Randy_Marsh.png/revision/latest | Randy | Randy | 2 | 0 | 0 | 0 | 4 | 4 | true | person |
-| Sharon | individual | 4 | — | Sharon Marsh | https://southpark.fandom.com/wiki/Sharon_Marsh | https://static.wikia.nocookie.net/southpark/images/9/99/Sharon_Marsh.png/revision/latest | Sharon | Sharon | 0 | 0 | 0 | 0 | 1 | 1 | true | person |
+| Marvin | individual | 1 | — | Marvin Marsh | https://southpark.fandom.com/wiki/Marvin_Marsh | https://static.wikia.nocookie.net/southpark/images/d/db/Marsh-family-grandpa-marsh-w-purple-blanket.png/revision/latest | Marvin | Marvin | 1 | 2 | 3 | 0 | 8 | 1 | true | person |
+| Randy | individual | 2 | — | Randy Marsh | https://southpark.fandom.com/wiki/Randy_Marsh | https://static.wikia.nocookie.net/southparkfanon/images/d/d6/Randy_Marsh.png/revision/latest | Randy | Randy | 2 | 0 | 2 | 0 | 8 | 5 | true | person |
+| Sharon | individual | 4 | — | Sharon Marsh | https://southpark.fandom.com/wiki/Sharon_Marsh | https://static.wikia.nocookie.net/southpark/images/9/99/Sharon_Marsh.png/revision/latest | Sharon | Sharon | 0 | 0 | 0 | 0 | 3 | 1 | true | person |
 
 _ƒ обозначает вычисляемый столбец._
 
@@ -180,6 +180,7 @@ _ƒ обозначает вычисляемый столбец._
 | Has One Current Value | Истинно, когда пустая строка. | _The page keeps one current value per person: switching a value on replaces the earlier one._ |
 | Is Symmetric | Истинно, когда пустая строка. | _The symmetric rule makes this link true in both directions._ |
 | Is Transitive | Истинно, когда пустая строка. | _The transitive rule carries this link along itself: when A has it to B and B has it to C, A has it to C (owl:TransitiveProperty)._ |
+| Is Defined | Истинно, когда пустая строка. | _The property is part of this town's ontology. Switched off, the facts stated with it are kept but none is in effect: no rule reads them and the pages do not offer it._ |
 | Domain Class | Определённый атрибут. | _The class the domain rule gives this property's subject._ |
 | Range Class | Определённый атрибут. | _The class the range rule gives this property's object._ |
 | Sort Order | Определённый атрибут. | _Position in the Add fact form's property list._ |
@@ -193,11 +194,11 @@ _ƒ обозначает вычисляемый столбец._
 <details open>
 <summary>Примеры данных</summary>
 
-| Label | Property Kind | Datatype | Is User Addable | Has One Current Value | Is Symmetric | Is Transitive | Sort Order | Value Node Label | Current Value Wording | Input Name | Record Kind | Record Order | Name ƒ |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| is parent of | object | — | true | false | false | false | 1 | — | — | — | — | — | is parent of |
-| is child of | object | — | true | false | false | false | 2 | — | — | — | — | — | is child of |
-| is spouse of | object | — | true | false | true | false | 3 | — | — | — | — | — | is spouse of |
+| Label | Property Kind | Datatype | Is User Addable | Has One Current Value | Is Symmetric | Is Transitive | Is Defined | Sort Order | Value Node Label | Current Value Wording | Input Name | Record Kind | Record Order | Name ƒ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| is parent of | object | — | true | false | false | false | true | 1 | — | — | — | — | — | is parent of |
+| is child of | object | — | true | false | false | false | true | 2 | — | — | — | — | — | is child of |
+| is spouse of | object | — | true | false | true | false | true | 3 | — | — | — | — | — | is spouse of |
 
 _ƒ обозначает вычисляемый столбец._
 
@@ -244,6 +245,7 @@ _ƒ обозначает вычисляемый столбец._
 | Object Label | Берётся из связанного «object thing». | _Order 1. The object's name, for an object or type property._ |
 | Property Datatype | Берётся из связанного «property». | _Order 1. The value's datatype, for a datatype property._ |
 | Property Has One Current Value | Истинно, когда связанный «property» имеет «one current value». | _Order 1. Whether the property keeps one current value per person._ |
+| Property is Defined | Истинно, когда связанный «property» является «defined». | _Order 1. Whether the property is part of this town's ontology (Properties.IsDefined)._ |
 | Property Domain Class | Берётся из связанного «property». | _Order 1. The property's domain class._ |
 | Property Range Class | Берётся из связанного «property». | _Order 1. The property's range class._ |
 | Literal Quote | Берётся из связанного «graph». | _Order 1. The graph's literal quote mark._ |
@@ -259,7 +261,7 @@ _ƒ обозначает вычисляемый столбец._
 | Subject Property Key | Вычисляется как subject, затем «|», затем property. | _Order 1. Groups the values one subject has for one property._ |
 | Latest Sibling Activation Seq | Наибольшее значение «activation seq» по записям «statements», связанным с statement. | _Order 2. The most recent activation among this subject's values for this property._ |
 | Is in Effect When Stated | Истинно, когда выполняется всё следующее: activation seq больше 0 и выполняется хотя бы одно из следующего: признак «property has one current value» не установлен или activation seq равно latest sibling activation seq. | _Order 3. Switched on at some time, and switching it on again puts it in effect with the number it has: its property keeps every value, or it is the most recently switched on of this subject's values for this property. So a fact switched off and back on is the same statement as before (and the rulebook the same version)._ |
-| Is in Effect | Истинно, когда выполняется всё следующее: признак «stated» установлен и выполняется хотя бы одно из следующего: признак «property has one current value» не установлен или activation seq равно latest sibling activation seq. | _Order 3. Switched on and, for a one-value property, the most recently switched-on value. Drawn as a solid line._ |
+| Is in Effect | Истинно, когда выполняется всё следующее: признак «stated» установлен; признак «property is defined» установлен; и выполняется хотя бы одно из следующего: признак «property has one current value» не установлен или activation seq равно latest sibling activation seq. | _Order 3. Switched on, its property part of the town's ontology and, for a one-value property, the most recently switched-on value. Drawn as a solid line._ |
 | Listed Unit | Определяется по приоритету: 1, если признак «listed» установлен; во всех остальных случаях — 0. | _Order 1. 1 when the fact is in the fact list._ |
 | In Effect Unit | Определяется по приоритету: 1, если признак «in effect» установлен; во всех остальных случаях — 0. | _Order 4. 1 when the fact is in effect._ |
 | Listed Off Unit | Определяется по приоритету: 1, если выполняется всё следующее: признак «listed» установлен и признак «in effect» не установлен; во всех остальных случаях — 0. | _Order 4. 1 when the fact is listed but not in effect._ |
@@ -295,11 +297,11 @@ _ƒ обозначает вычисляемый столбец._
 <details open>
 <summary>Примеры данных</summary>
 
-| Object Value | Is Listed | Is Built in | Is Detail | Is Stated | Activation Seq | Sort Order | Subject Label ƒ | Property Label ƒ | Object Label ƒ | Property Datatype ƒ | Property Has One Current Value ƒ | Property Domain Class ƒ | Property Range Class ƒ | Literal Quote ƒ | Literal Type Marker ƒ | Built in Source Text ƒ | User Source Text ƒ | Next Fact Sort Order ƒ | Is Literal ƒ | Object Text ƒ | Name ƒ | Words ƒ | Source ƒ | Subject Property Key ƒ | Latest Sibling Activation Seq ƒ | Is in Effect When Stated ƒ | Is in Effect ƒ | Listed Unit ƒ | In Effect Unit ƒ | Listed Off Unit ƒ | Is Next to Add ƒ | Count of Firings in Round1 ƒ | Holds After Round1 ƒ | Count of Firings in Round2 ƒ | Holds After Round2 ƒ | Count of Firings in Round3 ƒ | Holds ƒ | Is Conclusion ƒ | Holds Unit ƒ | Conclusion Unit ƒ | Concluded Round ƒ | Ancestor Unit ƒ | Parent Unit ƒ | Grandparent Unit ƒ | Place Unit ƒ | First Round One Order Key ƒ | Snap Position ƒ | First Fired Order Key ƒ | Subject Node Key ƒ | Object Node Key ƒ | Object Thing Node Kind ƒ | Object Node Kind ƒ | Object Value Node Label ƒ | Count of Violations As First ƒ | Count of Violations As Second ƒ | Is in Contradiction ƒ | Count of Pending Firings ƒ | Pending Unit ƒ |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| — | true | true | false | true | 1 | 1 | Marvin | is parent of | Randy | — | false | — | — | " | ^^ | Stated as a teaching example on this page. | Stated by you on this page. | 0 | false | Randy | Marvin is parent of Randy | Marvin is parent of Randy | Stated as a teaching example on this page. | Marvin\|isParentOf | 1 | true | true | 1 | 1 | 0 | false | 0 | true | 1 | true | 1 | true | — | 1 | 0 | 0 | 0 | 1 | 0 | 0 | 0.0 | 1.0 | 2010001110000000.0 | Marvin | Randy | person | person | — | 0 | 0 | false | 0 | 0 |
-| — | false | false | false | false | 0 | 100001 | Marvin | is parent of | Sharon | — | false | — | — | " | ^^ | Stated as a teaching example on this page. | Stated by you on this page. | 0 | false | Sharon | Marvin is parent of Sharon | Marvin is parent of Sharon | Stated by you on this page. | Marvin\|isParentOf | 1 | false | false | 0 | 0 | 0 | false | 0 | — | 0 | — | 0 | — | — | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0.0 | 0.0 | 0.0 | Marvin | Sharon | person | person | — | 0 | 0 | false | 0 | 0 |
-| — | false | false | false | false | 0 | 100002 | Marvin | is parent of | Stan | — | false | — | — | " | ^^ | Stated as a teaching example on this page. | Stated by you on this page. | 0 | false | Stan | Marvin is parent of Stan | Marvin is parent of Stan | Stated by you on this page. | Marvin\|isParentOf | 1 | false | false | 0 | 0 | 0 | false | 0 | — | 0 | — | 0 | — | — | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0.0 | 0.0 | 0.0 | Marvin | Stan | person | person | — | 0 | 0 | false | 0 | 0 |
+| Object Value | Is Listed | Is Built in | Is Detail | Is Stated | Activation Seq | Sort Order | Subject Label ƒ | Property Label ƒ | Object Label ƒ | Property Datatype ƒ | Property Has One Current Value ƒ | Property is Defined ƒ | Property Domain Class ƒ | Property Range Class ƒ | Literal Quote ƒ | Literal Type Marker ƒ | Built in Source Text ƒ | User Source Text ƒ | Next Fact Sort Order ƒ | Is Literal ƒ | Object Text ƒ | Name ƒ | Words ƒ | Source ƒ | Subject Property Key ƒ | Latest Sibling Activation Seq ƒ | Is in Effect When Stated ƒ | Is in Effect ƒ | Listed Unit ƒ | In Effect Unit ƒ | Listed Off Unit ƒ | Is Next to Add ƒ | Count of Firings in Round1 ƒ | Holds After Round1 ƒ | Count of Firings in Round2 ƒ | Holds After Round2 ƒ | Count of Firings in Round3 ƒ | Holds ƒ | Is Conclusion ƒ | Holds Unit ƒ | Conclusion Unit ƒ | Concluded Round ƒ | Ancestor Unit ƒ | Parent Unit ƒ | Grandparent Unit ƒ | Place Unit ƒ | First Round One Order Key ƒ | Snap Position ƒ | First Fired Order Key ƒ | Subject Node Key ƒ | Object Node Key ƒ | Object Thing Node Kind ƒ | Object Node Kind ƒ | Object Value Node Label ƒ | Count of Violations As First ƒ | Count of Violations As Second ƒ | Is in Contradiction ƒ | Count of Pending Firings ƒ | Pending Unit ƒ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| — | true | true | false | true | 1 | 1 | Marvin | is parent of | Randy | — | false | true | — | — | " | ^^ | Stated as a teaching example on this page. | Stated by you on this page. | 0 | false | Randy | Marvin is parent of Randy | Marvin is parent of Randy | Stated as a teaching example on this page. | Marvin\|isParentOf | 1 | true | true | 1 | 1 | 0 | false | 0 | true | 1 | true | 1 | true | — | 1 | 0 | 0 | 0 | 1 | 0 | 0 | 0.0 | 1.0 | 2010001110000000.0 | Marvin | Randy | person | person | — | 0 | 0 | false | 0 | 0 |
+| — | false | false | false | false | 0 | 100001 | Marvin | is parent of | Sharon | — | false | true | — | — | " | ^^ | Stated as a teaching example on this page. | Stated by you on this page. | 0 | false | Sharon | Marvin is parent of Sharon | Marvin is parent of Sharon | Stated by you on this page. | Marvin\|isParentOf | 1 | false | false | 0 | 0 | 0 | false | 0 | — | 0 | — | 0 | — | — | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0.0 | 0.0 | 0.0 | Marvin | Sharon | person | person | — | 0 | 0 | false | 0 | 0 |
+| — | false | false | false | false | 0 | 100002 | Marvin | is parent of | Stan | — | false | true | — | — | " | ^^ | Stated as a teaching example on this page. | Stated by you on this page. | 0 | false | Stan | Marvin is parent of Stan | Marvin is parent of Stan | Stated by you on this page. | Marvin\|isParentOf | 1 | false | false | 0 | 0 | 0 | false | 0 | — | 0 | — | 0 | — | — | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0.0 | 0.0 | 0.0 | Marvin | Stan | person | person | — | 0 | 0 | false | 0 | 0 |
 
 _ƒ обозначает вычисляемый столбец._
 
@@ -388,9 +390,9 @@ _ƒ обозначает вычисляемый столбец._
 
 | Rule Enabled ƒ | First Holds ƒ | Second Holds ƒ | Subject Label ƒ | Object Label ƒ | Violation Unit ƒ | Alarm Text ƒ | Name ƒ |
 |---|---|---|---|---|---|---|---|
-| false | true | — | Marvin | Randy | 0 | — | Marvin\|isParentOf\|Randy~isSpouseOf |
-| false | — | — | Marvin | Sharon | 0 | — | Marvin\|isParentOf\|Sharon~isSpouseOf |
-| false | — | — | Marvin | Stan | 0 | — | Marvin\|isParentOf\|Stan~isSpouseOf |
+| true | true | — | Marvin | Randy | 0 | — | Marvin\|isParentOf\|Randy~isSpouseOf |
+| true | — | — | Marvin | Sharon | 0 | — | Marvin\|isParentOf\|Sharon~isSpouseOf |
+| true | — | — | Marvin | Stan | 0 | — | Marvin\|isParentOf\|Stan~isSpouseOf |
 
 _ƒ обозначает вычисляемый столбец._
 
@@ -541,6 +543,45 @@ _ƒ обозначает вычисляемый столбец._
 | false | reset-original:inverse |
 | false | reset-original:symmetric |
 | false | reset-original:chain |
+
+_ƒ обозначает вычисляемый столбец._
+
+</details>
+
+| Термин | Описание | Пояснение |
+|------|-------------|-------------------|
+| **Scenario Property Setting** | A property a scenario puts in the town's ontology or takes out of it (her stated facts with it are kept either way). | — |
+| Scenario | Определённый атрибут. | _The scenario that sets it._ |
+| Property | Определённый атрибут. | _The property it says is, or is not, part of the town's ontology._ |
+| Is Defined | Истинно, когда пустая строка. | _Whether the scenario leaves the property in the ontology (Properties.IsDefined)._ |
+| Name | Совпадает с scenario property setting ID. | _The row's key._ |
+
+<details open>
+<summary>Примеры данных</summary>
+
+| Is Defined | Name ƒ |
+|---|---|
+| false | basic-town:hasFavoriteColor |
+| false | basic-town:hasAddress |
+| false | basic-town:isJuggler |
+
+_ƒ обозначает вычисляемый столбец._
+
+</details>
+
+| Термин | Описание | Пояснение |
+|------|-------------|-------------------|
+| **Scenario Departure** | An individual who leaves the town when a scenario runs. | — |
+| Scenario | Определённый атрибут. | _The scenario._ |
+| Thing | Определённый атрибут. | _The individual who leaves the town when the scenario runs (a name, not a link: the row stays when they have gone)._ |
+| Name | Совпадает с scenario departure ID. | _The row's key._ |
+
+<details open>
+<summary>Примеры данных</summary>
+
+| Thing | Name ƒ |
+|---|---|
+| NorthParkHigh | basic-town:NorthParkHigh |
 
 _ƒ обозначает вычисляемый столбец._
 
@@ -1067,6 +1108,9 @@ _ƒ обозначает вычисляемый столбец._
 - **scenario fact change** ссылается ровно на один **property**
 - **scenario rule setting** ссылается ровно на один **scenario**
 - **scenario rule setting** ссылается ровно на один **rule**
+- **scenario property setting** ссылается ровно на один **scenario**
+- **scenario property setting** ссылается ровно на один **property**
+- **scenario departure** ссылается ровно на один **scenario**
 - **ERB table** может ссылаться на один **ERB table**
 - **ERB field** может ссылаться на один **ERB table**
 - **ERB user** может ссылаться на один **ERB role**
@@ -1104,7 +1148,7 @@ _Оперативные правила формулируют, что бизне
 - Thing **обязан** иметь label; kind; и sort order.
 - Portrait **обязан** иметь display name; page; image; и sort order.
 - Portrait aliase **обязан** ссылаться ровно на один «portrait».
-- Property **обязан** иметь label; property kind; и sort order, а также фиксировать то, он является «user addable» ли; то, он имеет «one current value» ли; то, он является «symmetric» ли; и то, он является «transitive» ли.
+- Property **обязан** иметь label; property kind; и sort order, а также фиксировать то, он является «user addable» ли; то, он имеет «one current value» ли; то, он является «symmetric» ли; то, он является «transitive» ли; и то, он является «defined» ли.
 - Property axiom **обязан** ссылаться ровно на один «firing kind» в роли «kind».
 - Property axiom **обязан** ссылаться ровно на один «property».
 - Property axiom **обязан** ссылаться ровно на один «property» в роли «first».
@@ -1136,6 +1180,11 @@ _Оперативные правила формулируют, что бизне
 - Scenario rule setting **обязан** ссылаться ровно на один «scenario».
 - Scenario rule setting **обязан** ссылаться ровно на один «rule».
 - Scenario rule setting **обязан** фиксировать то, он является «enabled» ли.
+- Scenario property setting **обязан** ссылаться ровно на один «scenario».
+- Scenario property setting **обязан** ссылаться ровно на один «property».
+- Scenario property setting **обязан** фиксировать то, он является «defined» ли.
+- Scenario departure **обязан** ссылаться ровно на один «scenario».
+- Scenario departure **обязан** иметь thing.
 - Node layout **обязан** иметь layout; node key; x; и y.
 - Layout slot **обязан** иметь sort order; x; и y.
 - Page text **обязан** иметь text.
@@ -1195,121 +1244,124 @@ _Все утверждения выражают истины предметно�
 | **DR-40 Object Label** | Statement: «object label» — берётся из связанного «object thing». |
 | **DR-41 Property Datatype** | Statement: «property datatype» — берётся из связанного «property». |
 | **DR-42 Property Has One Current Value** | Statement: «property has one current value» истинно, когда связанный «property» имеет «one current value». |
-| **DR-43 Property Domain Class** | Statement: «property domain class» — берётся из связанного «property». |
-| **DR-44 Property Range Class** | Statement: «property range class» — берётся из связанного «property». |
-| **DR-45 Literal Quote** | Statement: «literal quote» — берётся из связанного «graph». |
-| **DR-46 Literal Type Marker** | Statement: «literal type marker» — берётся из связанного «graph». |
-| **DR-47 Built in Source Text** | Statement: «built in source text» — берётся из связанного «graph». |
-| **DR-48 User Source Text** | Statement: «user source text» — берётся из связанного «graph». |
-| **DR-49 Next Fact Sort Order** | Statement: «next fact sort order» — берётся из связанного «graph». |
-| **DR-50 Is Literal** | Statement считается «literal», если object thing пусто. |
-| **DR-51 Object Text** | Поле «object text» (Statement) определяется по следующему приоритету:<br>1. object value, если object thing пусто;<br>2. во всех остальных случаях — object label. |
-| **DR-52 Name** | Statement: «name» вычисляется как subject label, затем пробел, затем property label, затем пробел, затем object text. |
-| **DR-53 Words** | Statement: «words» вычисляется как subject label, затем пробел, затем property label, затем пробел, затем literal quote, затем object value, затем literal quote, затем literal type marker, затем property datatype, если object thing пусто, во всех остальных случаях — object label. ⚠︎ механически <!-- rulespeak:reword --> |
-| **DR-54 Source** | Поле «source» (Statement) определяется по следующему приоритету:<br>1. built in source text, если признак «built in» установлен;<br>2. во всех остальных случаях — user source text. |
-| **DR-55 Subject Property Key** | Statement: «subject property key» вычисляется как subject, затем «|», затем property. |
-| **DR-56 Latest Sibling Activation Seq** | Statement: «latest sibling activation seq» — это наибольшее значение «activation seq» по записям «statements», связанным с statement. |
-| **DR-57 Is in Effect When Stated** | Statement считается «in effect when stated», если выполняется всё следующее: activation seq больше 0 и выполняется хотя бы одно из следующего: признак «property has one current value» не установлен или activation seq равно latest sibling activation seq. |
-| **DR-58 Is in Effect** | Statement считается «in effect», если выполняется всё следующее: признак «stated» установлен и выполняется хотя бы одно из следующего: признак «property has one current value» не установлен или activation seq равно latest sibling activation seq. |
-| **DR-59 Listed Unit** | Поле «listed unit» (Statement) определяется по следующему приоритету:<br>1. 1, если признак «listed» установлен;<br>2. во всех остальных случаях — 0. |
-| **DR-60 In Effect Unit** | Поле «in effect unit» (Statement) определяется по следующему приоритету:<br>1. 1, если признак «in effect» установлен;<br>2. во всех остальных случаях — 0. |
-| **DR-61 Listed Off Unit** | Поле «listed off unit» (Statement) определяется по следующему приоритету:<br>1. 1, если выполняется всё следующее: признак «listed» установлен и признак «in effect» не установлен;<br>2. во всех остальных случаях — 0. |
-| **DR-62 Is Next to Add** | Statement считается «next to add», если выполняется всё следующее: listed off unit равно 1 и sort order равно next fact sort order. |
-| **DR-63 Count of Firings in Round1** | Statement: «count of firings in round1» — это сумма «fired in round1 unit» по записям «firings», связанным с statement. |
-| **DR-64 Holds After Round1** | Statement считается удовлетворяющим условию «after round1», если выполняется хотя бы одно из следующего: признак «in effect» установлен или count of firings in round1 больше 0. |
-| **DR-65 Count of Firings in Round2** | Statement: «count of firings in round2» — это сумма «fired in round2 unit» по записям «firings», связанным с statement. |
-| **DR-66 Holds After Round2** | Statement считается удовлетворяющим условию «after round2», если выполняется хотя бы одно из следующего: признак «in effect» установлен или count of firings in round2 больше 0. |
-| **DR-67 Count of Firings in Round3** | Statement: «count of firings in round3» — это сумма «fired in round3 unit» по записям «firings», связанным с statement. |
-| **DR-68 Holds** | Statement считается удовлетворяющим условию «», если выполняется хотя бы одно из следующего: признак «in effect» установлен или count of firings in round3 больше 0. |
-| **DR-69 Is Conclusion** | Statement считается «conclusion», если выполняется всё следующее: признак «holds» установлен и признак «in effect» не установлен. |
-| **DR-70 Holds Unit** | Поле «holds unit» (Statement) определяется по следующему приоритету:<br>1. 1, если признак «holds» установлен;<br>2. во всех остальных случаях — 0. |
-| **DR-71 Conclusion Unit** | Поле «conclusion unit» (Statement) определяется по следующему приоритету:<br>1. 1, если признак «conclusion» установлен;<br>2. во всех остальных случаях — 0. |
-| **DR-72 Concluded Round** | Поле «concluded round» (Statement) определяется по следующему приоритету:<br>1. 0, если признак «in effect» установлен;<br>2. 1, если признак «holds after round1» установлен;<br>3. 2, если признак «holds after round2» установлен;<br>4. 3, если признак «holds» установлен;<br>5. во всех остальных случаях — 0. |
-| **DR-73 Ancestor Unit** | Поле «ancestor unit» (Statement) определяется по следующему приоритету:<br>1. 1, если выполняется всё следующее: признак «holds» установлен и property равно «isAncestorOf»;<br>2. во всех остальных случаях — 0. |
-| **DR-74 Parent Unit** | Поле «parent unit» (Statement) определяется по следующему приоритету:<br>1. 1, если выполняется всё следующее: признак «holds» установлен и property равно «isParentOf»;<br>2. во всех остальных случаях — 0. |
-| **DR-75 Grandparent Unit** | Поле «grandparent unit» (Statement) определяется по следующему приоритету:<br>1. 1, если выполняется всё следующее: признак «holds» установлен и property равно «isGrandparentOf»;<br>2. во всех остальных случаях — 0. |
-| **DR-76 Place Unit** | Поле «place unit» (Statement) определяется по следующему приоритету:<br>1. 1, если выполняется всё следующее: признак «holds» установлен и property равно «attends»;<br>2. во всех остальных случаях — 0. |
-| **DR-77 First Round One Order Key** | Statement: «first round one order key» — это наименьшее значение «round one order key» по записям «firings» (statement), которые являются «round one single fired unit». |
-| **DR-78 Snap Position** | Поле «snap position» (Statement) определяется по следующему приоритету:<br>1. sort order, если признак «in effect» установлен;<br>2. 100000 плюс first round one order key, если first round one order key больше 0;<br>3. concluded round умножить на 1000000 плюс sort order, если признак «holds» установлен;<br>4. во всех остальных случаях — 0. |
-| **DR-79 First Fired Order Key** | Statement: «first fired order key» — это наименьшее значение «order key» по записям «firings» (statement), которые являются «fired unit». |
-| **DR-80 Subject Node Key** | Statement: «subject node key» совпадает с subject. |
-| **DR-81 Object Node Key** | Поле «object node key» (Statement) определяется по следующему приоритету:<br>1. «literal|», затем object value, затем «|», затем property datatype, если object thing пусто;<br>2. во всех остальных случаях — object thing. |
-| **DR-82 Object Thing Node Kind** | Statement: «object thing node kind» — берётся из связанного «object thing». |
-| **DR-83 Object Node Kind** | Поле «object node kind» (Statement) определяется по следующему приоритету:<br>1. «value», если object thing пусто;<br>2. во всех остальных случаях — object thing node kind. |
-| **DR-84 Object Value Node Label** | Statement: «object value node label» — берётся из связанного «property». |
-| **DR-85 Count of Violations As First** | Statement: «count of violations as first» — это сумма «violation unit» по записям «disjoint checks», связанным с statement. |
-| **DR-86 Count of Violations As Second** | Statement: «count of violations as second» — это сумма «violation unit» по записям «disjoint checks», связанным с statement. |
-| **DR-87 Is in Contradiction** | Statement считается «in contradiction», если выполняется хотя бы одно из следующего: count of violations as first больше 0 или count of violations as second больше 0. |
-| **DR-88 Count of Pending Firings** | Statement: «count of pending firings» — это сумма «pending unit» по записям «firings», связанным с statement. |
-| **DR-89 Pending Unit** | Поле «pending unit» (Statement) определяется по следующему приоритету:<br>1. 1, если count of pending firings больше 0;<br>2. во всех остальных случаях — 0. |
-| **DR-90 Rule Enabled** | Firing: «rule enabled» истинно, когда связанный «rule» является «enabled». |
-| **DR-91 Kind Wording** | Firing: «kind wording» — берётся из связанного «kind». |
-| **DR-92 Kind Sort Order** | Firing: «kind sort order» — берётся из связанного «kind». |
-| **DR-93 Target Subject Label** | Firing: «target subject label» — берётся из связанного «target». |
-| **DR-94 Target Property Label** | Firing: «target property label» — берётся из связанного «target». |
-| **DR-95 Target Object Text** | Firing: «target object text» — берётся из связанного «target». |
-| **DR-96 Target is Conclusion** | Firing: «target is conclusion» истинно, когда связанный «target» является «conclusion». |
-| **DR-97 Target Subject Node Key** | Firing: «target subject node key» — берётся из связанного «target». |
-| **DR-98 Target Object Node Key** | Firing: «target object node key» — берётся из связанного «target». |
-| **DR-99 Target First Fired Order Key** | Firing: «target first fired order key» — берётся из связанного «target». |
-| **DR-100 First Words** | Firing: «first words» — берётся из связанного «first». |
-| **DR-101 Second Words** | Firing: «second words» — берётся из связанного «second». |
-| **DR-102 First is in Effect** | Firing: «first is in effect» истинно, когда связанный «first» является «in effect». |
-| **DR-103 First Property** | Firing: «first property» — берётся из связанного «first». |
-| **DR-104 First Property Domain Class** | Firing: «first property domain class» — берётся из связанного «first». |
-| **DR-105 First Property Range Class** | Firing: «first property range class» — берётся из связанного «first». |
-| **DR-106 First Sort Order** | Firing: «first sort order» — берётся из связанного «first». |
-| **DR-107 Second is in Effect** | Firing: «second is in effect» истинно, когда связанный «second» является «in effect». |
-| **DR-108 First Holds After Round1** | Firing: «first holds after round1» истинно, когда связанный «first» является «holds after round1». |
-| **DR-109 Second Holds After Round1** | Firing: «second holds after round1» истинно, когда связанный «second» является «holds after round1». |
-| **DR-110 First Holds After Round2** | Firing: «first holds after round2» истинно, когда связанный «first» является «holds after round2». |
-| **DR-111 Second Holds After Round2** | Firing: «second holds after round2» истинно, когда связанный «second» является «holds after round2». |
-| **DR-112 First Holds** | Firing: «first holds» истинно, когда связанный «first» является «holds». |
-| **DR-113 Second Holds** | Firing: «second holds» истинно, когда связанный «second» является «holds». |
-| **DR-114 Target Holds** | Firing: «target holds» истинно, когда связанный «target» является «holds». |
-| **DR-115 Target Property** | Firing: «target property» — берётся из связанного «target». |
-| **DR-116 First Snap Position** | Firing: «first snap position» — берётся из связанного «first». |
-| **DR-117 Second Snap Position** | Firing: «second snap position» — берётся из связанного «second». |
-| **DR-118 Fired in Round1 Unit** | Поле «fired in round1 unit» (Firing) определяется по следующему приоритету:<br>1. 1, если выполняется всё следующее: признак «rule enabled» установлен; признак «first is in effect» установлен; и выполняется хотя бы одно из следующего: second пусто или признак «second is in effect» установлен;<br>2. во всех остальных случаях — 0. |
-| **DR-119 Fired in Round2 Unit** | Поле «fired in round2 unit» (Firing) определяется по следующему приоритету:<br>1. 1, если выполняется всё следующее: признак «rule enabled» установлен; признак «first holds after round1» установлен; и выполняется хотя бы одно из следующего: second пусто или признак «second holds after round1» установлен;<br>2. во всех остальных случаях — 0. |
-| **DR-120 Fired in Round3 Unit** | Поле «fired in round3 unit» (Firing) определяется по следующему приоритету:<br>1. 1, если выполняется всё следующее: признак «rule enabled» установлен; признак «first holds after round2» установлен; и выполняется хотя бы одно из следующего: second пусто или признак «second holds after round2» установлен;<br>2. во всех остальных случаях — 0. |
-| **DR-121 Round One Single Fired Unit** | Поле «round one single fired unit» (Firing) определяется по следующему приоритету:<br>1. 1, если выполняется всё следующее: fired in round1 unit равно 1 и second пусто;<br>2. во всех остальных случаях — 0. |
-| **DR-122 Round One Order Key** | Firing: «round one order key» вычисляется как first sort order умножить на 10 плюс kind sort order. |
-| **DR-123 Pending Unit** | Поле «pending unit» (Firing) определяется по следующему приоритету:<br>1. 1, если выполняется всё следующее: признак «rule enabled» установлен; признак «first holds» установлен; выполняется хотя бы одно из следующего: second пусто или признак «second holds» установлен; и признак «target holds» не установлен;<br>2. во всех остальных случаях — 0. |
-| **DR-124 Fired Unit** | Firing: «fired unit» совпадает с fired in round3 unit. |
-| **DR-125 Round** | Поле «round» (Firing) определяется по следующему приоритету:<br>1. 1, если fired in round1 unit равно 1;<br>2. 2, если fired in round2 unit равно 1;<br>3. 3, если fired in round3 unit равно 1;<br>4. во всех остальных случаях — 0. |
-| **DR-126 Order Key** | Firing: «order key» вычисляется как round умножить на 1000000000000000 плюс first snap position умножить на 100000000 плюс kind sort order умножить на 10000000 плюс 0, если second пусто, во всех остальных случаях — second snap position. |
-| **DR-127 Is Chosen** | Firing считается «chosen», если выполняется всё следующее: fired unit равно 1; признак «target is conclusion» установлен; и order key равно target first fired order key. |
-| **DR-128 Card Text** | Поле «card text» (Firing) определяется по следующему приоритету:<br>1. «Worked out by the », затем kind wording, затем « from “», затем first words, затем «”», затем « and “», затем second words, затем «”», если выполняется хотя бы одно из следующего: kind равно «chain» или kind равно «transitive», во всех остальных случаях — « and “», затем first property, затем « has domain », затем first property domain class, затем «”», если kind равно «domain», во всех остальных случаях — « and “», затем first property, затем « has range », затем first property range class, затем «”», если kind равно «range», во всех остальных случаях — « and “», затем first property, затем « is a subproperty of », затем target property, затем «”», затем точка, если признак «chosen» установлен;<br>2. во всех остальных случаях — пустая строка. ⚠︎ механически <!-- rulespeak:reword --> |
-| **DR-129 Name** | Firing: «name» совпадает с firing ID. |
-| **DR-130 Rule Enabled** | Disjoint check: «rule enabled» истинно, когда связанный «rule» является «enabled». |
-| **DR-131 First Holds** | Disjoint check: «first holds» истинно, когда связанный «first» является «holds». |
-| **DR-132 Second Holds** | Disjoint check: «second holds» истинно, когда связанный «second» является «holds». |
-| **DR-133 Subject Label** | Disjoint check: «subject label» — берётся из связанного «first». |
-| **DR-134 Object Label** | Disjoint check: «object label» — берётся из связанного «first». |
-| **DR-135 Violation Unit** | Поле «violation unit» (Disjoint check) определяется по следующему приоритету:<br>1. 1, если выполняется всё следующее: признак «rule enabled» установлен; признак «first holds» установлен; и признак «second holds» установлен;<br>2. во всех остальных случаях — 0. |
-| **DR-136 Alarm Text** | Поле «alarm text» (Disjoint check) определяется по следующему приоритету:<br>1. «Contradiction found. », затем subject label, затем « is recorded as both parent and spouse of », затем object label, затем «. Check those facts and the selected disjoint rule.», если violation unit равно 1;<br>2. во всех остальных случаях — пустая строка. |
-| **DR-137 Name** | Disjoint check: «name» совпадает с disjoint check ID. |
-| **DR-138 Name** | Vocabulary: «name» совпадает с label. |
-| **DR-139 Namespace** | Vocabulary link: «namespace» — берётся из связанного «vocabulary». |
-| **DR-140 Thing Label** | Vocabulary link: «thing label» — берётся из связанного «thing». |
-| **DR-141 Property Label** | Vocabulary link: «property label» — берётся из связанного «property». |
-| **DR-142 Curie** | Vocabulary link: «curie» вычисляется как vocabulary, затем «:», затем local name. |
-| **DR-143 Term Label** | Поле «term label» (Vocabulary link) определяется по следующему приоритету:<br>1. property label, если thing пусто;<br>2. во всех остальных случаях — thing label. |
-| **DR-144 Name** | Vocabulary link: «name» вычисляется как term label, затем пробел, затем relation, затем пробел, затем curie. |
-| **DR-145 Name** | Scenario: «name» совпадает с label. |
-| **DR-146 Graph Has Facts to Add** | Scenario: «graph has facts to add» истинно, когда связанный «graph» имеет «facts to add». |
-| **DR-147 Is Available** | Scenario считается «available», если выполняется хотя бы одно из следующего: fact baseline не равно «next» или признак «graph has facts to add» установлен. |
-| **DR-148 Name** | Scenario fact change: «name» совпадает с scenario fact change ID. |
-| **DR-149 Name** | Scenario rule setting: «name» совпадает с scenario rule setting ID. |
-| **DR-150 Name** | Node layout: «name» совпадает с node layout ID. |
-| **DR-151 Name** | Layout slot: «name» совпадает с layout slot ID. |
-| **DR-152 Name** | Page text: «name» совпадает с page text ID. |
-| **DR-153 Name** | Engine: «name» совпадает с label. |
-| **DR-154 Name** | Rulebook tool: «name» совпадает с label. |
-| **DR-155 Name** | Stop: «name» совпадает с label. |
-| **DR-156 Name** | Rulebook version: «name» вычисляется как «v», затем number. |
-| **DR-157 Name** | Rulebook edit: «name» вычисляется как table name, затем пробел, затем row key. |
+| **DR-43 Property is Defined** | Statement: «property is defined» истинно, когда связанный «property» является «defined». |
+| **DR-44 Property Domain Class** | Statement: «property domain class» — берётся из связанного «property». |
+| **DR-45 Property Range Class** | Statement: «property range class» — берётся из связанного «property». |
+| **DR-46 Literal Quote** | Statement: «literal quote» — берётся из связанного «graph». |
+| **DR-47 Literal Type Marker** | Statement: «literal type marker» — берётся из связанного «graph». |
+| **DR-48 Built in Source Text** | Statement: «built in source text» — берётся из связанного «graph». |
+| **DR-49 User Source Text** | Statement: «user source text» — берётся из связанного «graph». |
+| **DR-50 Next Fact Sort Order** | Statement: «next fact sort order» — берётся из связанного «graph». |
+| **DR-51 Is Literal** | Statement считается «literal», если object thing пусто. |
+| **DR-52 Object Text** | Поле «object text» (Statement) определяется по следующему приоритету:<br>1. object value, если object thing пусто;<br>2. во всех остальных случаях — object label. |
+| **DR-53 Name** | Statement: «name» вычисляется как subject label, затем пробел, затем property label, затем пробел, затем object text. |
+| **DR-54 Words** | Statement: «words» вычисляется как subject label, затем пробел, затем property label, затем пробел, затем literal quote, затем object value, затем literal quote, затем literal type marker, затем property datatype, если object thing пусто, во всех остальных случаях — object label. ⚠︎ механически <!-- rulespeak:reword --> |
+| **DR-55 Source** | Поле «source» (Statement) определяется по следующему приоритету:<br>1. built in source text, если признак «built in» установлен;<br>2. во всех остальных случаях — user source text. |
+| **DR-56 Subject Property Key** | Statement: «subject property key» вычисляется как subject, затем «|», затем property. |
+| **DR-57 Latest Sibling Activation Seq** | Statement: «latest sibling activation seq» — это наибольшее значение «activation seq» по записям «statements», связанным с statement. |
+| **DR-58 Is in Effect When Stated** | Statement считается «in effect when stated», если выполняется всё следующее: activation seq больше 0 и выполняется хотя бы одно из следующего: признак «property has one current value» не установлен или activation seq равно latest sibling activation seq. |
+| **DR-59 Is in Effect** | Statement считается «in effect», если выполняется всё следующее: признак «stated» установлен; признак «property is defined» установлен; и выполняется хотя бы одно из следующего: признак «property has one current value» не установлен или activation seq равно latest sibling activation seq. |
+| **DR-60 Listed Unit** | Поле «listed unit» (Statement) определяется по следующему приоритету:<br>1. 1, если признак «listed» установлен;<br>2. во всех остальных случаях — 0. |
+| **DR-61 In Effect Unit** | Поле «in effect unit» (Statement) определяется по следующему приоритету:<br>1. 1, если признак «in effect» установлен;<br>2. во всех остальных случаях — 0. |
+| **DR-62 Listed Off Unit** | Поле «listed off unit» (Statement) определяется по следующему приоритету:<br>1. 1, если выполняется всё следующее: признак «listed» установлен и признак «in effect» не установлен;<br>2. во всех остальных случаях — 0. |
+| **DR-63 Is Next to Add** | Statement считается «next to add», если выполняется всё следующее: listed off unit равно 1 и sort order равно next fact sort order. |
+| **DR-64 Count of Firings in Round1** | Statement: «count of firings in round1» — это сумма «fired in round1 unit» по записям «firings», связанным с statement. |
+| **DR-65 Holds After Round1** | Statement считается удовлетворяющим условию «after round1», если выполняется хотя бы одно из следующего: признак «in effect» установлен или count of firings in round1 больше 0. |
+| **DR-66 Count of Firings in Round2** | Statement: «count of firings in round2» — это сумма «fired in round2 unit» по записям «firings», связанным с statement. |
+| **DR-67 Holds After Round2** | Statement считается удовлетворяющим условию «after round2», если выполняется хотя бы одно из следующего: признак «in effect» установлен или count of firings in round2 больше 0. |
+| **DR-68 Count of Firings in Round3** | Statement: «count of firings in round3» — это сумма «fired in round3 unit» по записям «firings», связанным с statement. |
+| **DR-69 Holds** | Statement считается удовлетворяющим условию «», если выполняется хотя бы одно из следующего: признак «in effect» установлен или count of firings in round3 больше 0. |
+| **DR-70 Is Conclusion** | Statement считается «conclusion», если выполняется всё следующее: признак «holds» установлен и признак «in effect» не установлен. |
+| **DR-71 Holds Unit** | Поле «holds unit» (Statement) определяется по следующему приоритету:<br>1. 1, если признак «holds» установлен;<br>2. во всех остальных случаях — 0. |
+| **DR-72 Conclusion Unit** | Поле «conclusion unit» (Statement) определяется по следующему приоритету:<br>1. 1, если признак «conclusion» установлен;<br>2. во всех остальных случаях — 0. |
+| **DR-73 Concluded Round** | Поле «concluded round» (Statement) определяется по следующему приоритету:<br>1. 0, если признак «in effect» установлен;<br>2. 1, если признак «holds after round1» установлен;<br>3. 2, если признак «holds after round2» установлен;<br>4. 3, если признак «holds» установлен;<br>5. во всех остальных случаях — 0. |
+| **DR-74 Ancestor Unit** | Поле «ancestor unit» (Statement) определяется по следующему приоритету:<br>1. 1, если выполняется всё следующее: признак «holds» установлен и property равно «isAncestorOf»;<br>2. во всех остальных случаях — 0. |
+| **DR-75 Parent Unit** | Поле «parent unit» (Statement) определяется по следующему приоритету:<br>1. 1, если выполняется всё следующее: признак «holds» установлен и property равно «isParentOf»;<br>2. во всех остальных случаях — 0. |
+| **DR-76 Grandparent Unit** | Поле «grandparent unit» (Statement) определяется по следующему приоритету:<br>1. 1, если выполняется всё следующее: признак «holds» установлен и property равно «isGrandparentOf»;<br>2. во всех остальных случаях — 0. |
+| **DR-77 Place Unit** | Поле «place unit» (Statement) определяется по следующему приоритету:<br>1. 1, если выполняется всё следующее: признак «holds» установлен и property равно «attends»;<br>2. во всех остальных случаях — 0. |
+| **DR-78 First Round One Order Key** | Statement: «first round one order key» — это наименьшее значение «round one order key» по записям «firings» (statement), которые являются «round one single fired unit». |
+| **DR-79 Snap Position** | Поле «snap position» (Statement) определяется по следующему приоритету:<br>1. sort order, если признак «in effect» установлен;<br>2. 100000 плюс first round one order key, если first round one order key больше 0;<br>3. concluded round умножить на 1000000 плюс sort order, если признак «holds» установлен;<br>4. во всех остальных случаях — 0. |
+| **DR-80 First Fired Order Key** | Statement: «first fired order key» — это наименьшее значение «order key» по записям «firings» (statement), которые являются «fired unit». |
+| **DR-81 Subject Node Key** | Statement: «subject node key» совпадает с subject. |
+| **DR-82 Object Node Key** | Поле «object node key» (Statement) определяется по следующему приоритету:<br>1. «literal|», затем object value, затем «|», затем property datatype, если object thing пусто;<br>2. во всех остальных случаях — object thing. |
+| **DR-83 Object Thing Node Kind** | Statement: «object thing node kind» — берётся из связанного «object thing». |
+| **DR-84 Object Node Kind** | Поле «object node kind» (Statement) определяется по следующему приоритету:<br>1. «value», если object thing пусто;<br>2. во всех остальных случаях — object thing node kind. |
+| **DR-85 Object Value Node Label** | Statement: «object value node label» — берётся из связанного «property». |
+| **DR-86 Count of Violations As First** | Statement: «count of violations as first» — это сумма «violation unit» по записям «disjoint checks», связанным с statement. |
+| **DR-87 Count of Violations As Second** | Statement: «count of violations as second» — это сумма «violation unit» по записям «disjoint checks», связанным с statement. |
+| **DR-88 Is in Contradiction** | Statement считается «in contradiction», если выполняется хотя бы одно из следующего: count of violations as first больше 0 или count of violations as second больше 0. |
+| **DR-89 Count of Pending Firings** | Statement: «count of pending firings» — это сумма «pending unit» по записям «firings», связанным с statement. |
+| **DR-90 Pending Unit** | Поле «pending unit» (Statement) определяется по следующему приоритету:<br>1. 1, если count of pending firings больше 0;<br>2. во всех остальных случаях — 0. |
+| **DR-91 Rule Enabled** | Firing: «rule enabled» истинно, когда связанный «rule» является «enabled». |
+| **DR-92 Kind Wording** | Firing: «kind wording» — берётся из связанного «kind». |
+| **DR-93 Kind Sort Order** | Firing: «kind sort order» — берётся из связанного «kind». |
+| **DR-94 Target Subject Label** | Firing: «target subject label» — берётся из связанного «target». |
+| **DR-95 Target Property Label** | Firing: «target property label» — берётся из связанного «target». |
+| **DR-96 Target Object Text** | Firing: «target object text» — берётся из связанного «target». |
+| **DR-97 Target is Conclusion** | Firing: «target is conclusion» истинно, когда связанный «target» является «conclusion». |
+| **DR-98 Target Subject Node Key** | Firing: «target subject node key» — берётся из связанного «target». |
+| **DR-99 Target Object Node Key** | Firing: «target object node key» — берётся из связанного «target». |
+| **DR-100 Target First Fired Order Key** | Firing: «target first fired order key» — берётся из связанного «target». |
+| **DR-101 First Words** | Firing: «first words» — берётся из связанного «first». |
+| **DR-102 Second Words** | Firing: «second words» — берётся из связанного «second». |
+| **DR-103 First is in Effect** | Firing: «first is in effect» истинно, когда связанный «first» является «in effect». |
+| **DR-104 First Property** | Firing: «first property» — берётся из связанного «first». |
+| **DR-105 First Property Domain Class** | Firing: «first property domain class» — берётся из связанного «first». |
+| **DR-106 First Property Range Class** | Firing: «first property range class» — берётся из связанного «first». |
+| **DR-107 First Sort Order** | Firing: «first sort order» — берётся из связанного «first». |
+| **DR-108 Second is in Effect** | Firing: «second is in effect» истинно, когда связанный «second» является «in effect». |
+| **DR-109 First Holds After Round1** | Firing: «first holds after round1» истинно, когда связанный «first» является «holds after round1». |
+| **DR-110 Second Holds After Round1** | Firing: «second holds after round1» истинно, когда связанный «second» является «holds after round1». |
+| **DR-111 First Holds After Round2** | Firing: «first holds after round2» истинно, когда связанный «first» является «holds after round2». |
+| **DR-112 Second Holds After Round2** | Firing: «second holds after round2» истинно, когда связанный «second» является «holds after round2». |
+| **DR-113 First Holds** | Firing: «first holds» истинно, когда связанный «first» является «holds». |
+| **DR-114 Second Holds** | Firing: «second holds» истинно, когда связанный «second» является «holds». |
+| **DR-115 Target Holds** | Firing: «target holds» истинно, когда связанный «target» является «holds». |
+| **DR-116 Target Property** | Firing: «target property» — берётся из связанного «target». |
+| **DR-117 First Snap Position** | Firing: «first snap position» — берётся из связанного «first». |
+| **DR-118 Second Snap Position** | Firing: «second snap position» — берётся из связанного «second». |
+| **DR-119 Fired in Round1 Unit** | Поле «fired in round1 unit» (Firing) определяется по следующему приоритету:<br>1. 1, если выполняется всё следующее: признак «rule enabled» установлен; признак «first is in effect» установлен; и выполняется хотя бы одно из следующего: second пусто или признак «second is in effect» установлен;<br>2. во всех остальных случаях — 0. |
+| **DR-120 Fired in Round2 Unit** | Поле «fired in round2 unit» (Firing) определяется по следующему приоритету:<br>1. 1, если выполняется всё следующее: признак «rule enabled» установлен; признак «first holds after round1» установлен; и выполняется хотя бы одно из следующего: second пусто или признак «second holds after round1» установлен;<br>2. во всех остальных случаях — 0. |
+| **DR-121 Fired in Round3 Unit** | Поле «fired in round3 unit» (Firing) определяется по следующему приоритету:<br>1. 1, если выполняется всё следующее: признак «rule enabled» установлен; признак «first holds after round2» установлен; и выполняется хотя бы одно из следующего: second пусто или признак «second holds after round2» установлен;<br>2. во всех остальных случаях — 0. |
+| **DR-122 Round One Single Fired Unit** | Поле «round one single fired unit» (Firing) определяется по следующему приоритету:<br>1. 1, если выполняется всё следующее: fired in round1 unit равно 1 и second пусто;<br>2. во всех остальных случаях — 0. |
+| **DR-123 Round One Order Key** | Firing: «round one order key» вычисляется как first sort order умножить на 10 плюс kind sort order. |
+| **DR-124 Pending Unit** | Поле «pending unit» (Firing) определяется по следующему приоритету:<br>1. 1, если выполняется всё следующее: признак «rule enabled» установлен; признак «first holds» установлен; выполняется хотя бы одно из следующего: second пусто или признак «second holds» установлен; и признак «target holds» не установлен;<br>2. во всех остальных случаях — 0. |
+| **DR-125 Fired Unit** | Firing: «fired unit» совпадает с fired in round3 unit. |
+| **DR-126 Round** | Поле «round» (Firing) определяется по следующему приоритету:<br>1. 1, если fired in round1 unit равно 1;<br>2. 2, если fired in round2 unit равно 1;<br>3. 3, если fired in round3 unit равно 1;<br>4. во всех остальных случаях — 0. |
+| **DR-127 Order Key** | Firing: «order key» вычисляется как round умножить на 1000000000000000 плюс first snap position умножить на 100000000 плюс kind sort order умножить на 10000000 плюс 0, если second пусто, во всех остальных случаях — second snap position. |
+| **DR-128 Is Chosen** | Firing считается «chosen», если выполняется всё следующее: fired unit равно 1; признак «target is conclusion» установлен; и order key равно target first fired order key. |
+| **DR-129 Card Text** | Поле «card text» (Firing) определяется по следующему приоритету:<br>1. «Worked out by the », затем kind wording, затем « from “», затем first words, затем «”», затем « and “», затем second words, затем «”», если выполняется хотя бы одно из следующего: kind равно «chain» или kind равно «transitive», во всех остальных случаях — « and “», затем first property, затем « has domain », затем first property domain class, затем «”», если kind равно «domain», во всех остальных случаях — « and “», затем first property, затем « has range », затем first property range class, затем «”», если kind равно «range», во всех остальных случаях — « and “», затем first property, затем « is a subproperty of », затем target property, затем «”», затем точка, если признак «chosen» установлен;<br>2. во всех остальных случаях — пустая строка. ⚠︎ механически <!-- rulespeak:reword --> |
+| **DR-130 Name** | Firing: «name» совпадает с firing ID. |
+| **DR-131 Rule Enabled** | Disjoint check: «rule enabled» истинно, когда связанный «rule» является «enabled». |
+| **DR-132 First Holds** | Disjoint check: «first holds» истинно, когда связанный «first» является «holds». |
+| **DR-133 Second Holds** | Disjoint check: «second holds» истинно, когда связанный «second» является «holds». |
+| **DR-134 Subject Label** | Disjoint check: «subject label» — берётся из связанного «first». |
+| **DR-135 Object Label** | Disjoint check: «object label» — берётся из связанного «first». |
+| **DR-136 Violation Unit** | Поле «violation unit» (Disjoint check) определяется по следующему приоритету:<br>1. 1, если выполняется всё следующее: признак «rule enabled» установлен; признак «first holds» установлен; и признак «second holds» установлен;<br>2. во всех остальных случаях — 0. |
+| **DR-137 Alarm Text** | Поле «alarm text» (Disjoint check) определяется по следующему приоритету:<br>1. «Contradiction found. », затем subject label, затем « is recorded as both parent and spouse of », затем object label, затем «. Check those facts and the selected disjoint rule.», если violation unit равно 1;<br>2. во всех остальных случаях — пустая строка. |
+| **DR-138 Name** | Disjoint check: «name» совпадает с disjoint check ID. |
+| **DR-139 Name** | Vocabulary: «name» совпадает с label. |
+| **DR-140 Namespace** | Vocabulary link: «namespace» — берётся из связанного «vocabulary». |
+| **DR-141 Thing Label** | Vocabulary link: «thing label» — берётся из связанного «thing». |
+| **DR-142 Property Label** | Vocabulary link: «property label» — берётся из связанного «property». |
+| **DR-143 Curie** | Vocabulary link: «curie» вычисляется как vocabulary, затем «:», затем local name. |
+| **DR-144 Term Label** | Поле «term label» (Vocabulary link) определяется по следующему приоритету:<br>1. property label, если thing пусто;<br>2. во всех остальных случаях — thing label. |
+| **DR-145 Name** | Vocabulary link: «name» вычисляется как term label, затем пробел, затем relation, затем пробел, затем curie. |
+| **DR-146 Name** | Scenario: «name» совпадает с label. |
+| **DR-147 Graph Has Facts to Add** | Scenario: «graph has facts to add» истинно, когда связанный «graph» имеет «facts to add». |
+| **DR-148 Is Available** | Scenario считается «available», если выполняется хотя бы одно из следующего: fact baseline не равно «next» или признак «graph has facts to add» установлен. |
+| **DR-149 Name** | Scenario fact change: «name» совпадает с scenario fact change ID. |
+| **DR-150 Name** | Scenario rule setting: «name» совпадает с scenario rule setting ID. |
+| **DR-151 Name** | Scenario property setting: «name» совпадает с scenario property setting ID. |
+| **DR-152 Name** | Scenario departure: «name» совпадает с scenario departure ID. |
+| **DR-153 Name** | Node layout: «name» совпадает с node layout ID. |
+| **DR-154 Name** | Layout slot: «name» совпадает с layout slot ID. |
+| **DR-155 Name** | Page text: «name» совпадает с page text ID. |
+| **DR-156 Name** | Engine: «name» совпадает с label. |
+| **DR-157 Name** | Rulebook tool: «name» совпадает с label. |
+| **DR-158 Name** | Stop: «name» совпадает с label. |
+| **DR-159 Name** | Rulebook version: «name» вычисляется как «v», затем number. |
+| **DR-160 Name** | Rulebook edit: «name» вычисляется как table name, затем пробел, затем row key. |
 
 ## 5 Прослеживаемость к схеме
 
@@ -1360,6 +1412,7 @@ _Колонка выражения — определение правила в 
 | **Statements.ObjectLabel** | подстановка | `Lookup(Things.Label via ObjectThing)` |
 | **Statements.PropertyDatatype** | подстановка | `Lookup(Properties.Datatype via Property)` |
 | **Statements.PropertyHasOneCurrentValue** | подстановка | `Lookup(Properties.HasOneCurrentValue via Property)` |
+| **Statements.PropertyIsDefined** | подстановка | `Lookup(Properties.IsDefined via Property)` |
 | **Statements.PropertyDomainClass** | подстановка | `Lookup(Properties.DomainClass via Property)` |
 | **Statements.PropertyRangeClass** | подстановка | `Lookup(Properties.RangeClass via Property)` |
 | **Statements.LiteralQuote** | подстановка | `Lookup(Graphs.LiteralQuote via Graph)` |
@@ -1375,7 +1428,7 @@ _Колонка выражения — определение правила в 
 | **Statements.SubjectPropertyKey** | формула | `Concat(Subject, "\|", Property)` |
 | **Statements.LatestSiblingActivationSeq** | свёртка | `Max(Statements.ActivationSeq via SubjectPropertyKey)` |
 | **Statements.IsInEffectWhenStated** | формула | `And(ActivationSeq > 0, Or(Not(PropertyHasOneCurrentValue), ActivationSeq = LatestSiblingActivationSeq))` |
-| **Statements.IsInEffect** | формула | `And(IsStated, Or(Not(PropertyHasOneCurrentValue), ActivationSeq = LatestSiblingActivationSeq))` |
+| **Statements.IsInEffect** | формула | `And(IsStated, PropertyIsDefined, Or(Not(PropertyHasOneCurrentValue), ActivationSeq = LatestSiblingActivationSeq))` |
 | **Statements.ListedUnit** | формула | `If(IsListed, 1, 0)` |
 | **Statements.InEffectUnit** | формула | `If(IsInEffect, 1, 0)` |
 | **Statements.ListedOffUnit** | формула | `If(And(IsListed, Not(IsInEffect)), 1, 0)` |
@@ -1467,6 +1520,8 @@ _Колонка выражения — определение правила в 
 | **Scenarios.IsAvailable** | формула | `Or(FactBaseline <> "next", GraphHasFactsToAdd)` |
 | **ScenarioFactChanges.Name** | формула | `ScenarioFactChangeId` |
 | **ScenarioRuleSettings.Name** | формула | `ScenarioRuleSettingId` |
+| **ScenarioPropertySettings.Name** | формула | `ScenarioPropertySettingId` |
+| **ScenarioDepartures.Name** | формула | `ScenarioDepartureId` |
 | **NodeLayouts.Name** | формула | `NodeLayoutId` |
 | **LayoutSlots.Name** | формула | `LayoutSlotId` |
 | **PageTexts.Name** | формула | `PageTextId` |

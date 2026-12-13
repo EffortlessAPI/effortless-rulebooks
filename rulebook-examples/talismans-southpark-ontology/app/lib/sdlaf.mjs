@@ -96,7 +96,10 @@ export function project(hub, sdlaf) {
   const things = hub.rows('Things');
   const individuals = things.filter((t) => t.Kind === 'individual').sort((a, b) => a.SortOrder - b.SortOrder);
   const isIndividual = new Set(individuals.map((t) => t.ThingId));
-  const stated = hub.rows('Statements').filter((r) => r.IsStated).sort((a, b) => (a.ActivationSeq - b.ActivationSeq) || (a.SortOrder - b.SortOrder));
+  // A property taken out of the town's ontology (Properties.IsDefined off) keeps its facts in her ontology, none of them in
+  // effect: the town holds none of them, so no rule of the town reads them and no page shows them.
+  const defined = (property) => hub.get('Properties', property)?.IsDefined !== false;
+  const stated = hub.rows('Statements').filter((r) => r.IsStated && defined(r.Property)).sort((a, b) => (a.ActivationSeq - b.ActivationSeq) || (a.SortOrder - b.SortOrder));
   const claimed = new Set();
   const about = (subject, property) => stated.filter((r) => r.Subject === subject && r.Property === property);
 
@@ -149,6 +152,7 @@ export function project(hub, sdlaf) {
   for (const p of P.of('record')) {
     const field = sdlaf.tables[p.TableName].byName[p.ObjectField];
     out[p.TableName] = [];
+    if (!defined(p.Property)) continue;
     const made = hub.rows('Statements').filter((x) => x.Property === p.Property && x.ObjectThing == null && isIndividual.has(x.Subject) && (x.IsStated || x.ActivationSeq > 0))
       .sort((a, b) => a.ActivationSeq - b.ActivationSeq);
     for (const r of made) {
@@ -206,6 +210,11 @@ export function project(hub, sdlaf) {
     switches[p.ObjectField] = worldRow(hub)[p.ObjectField] ?? null;
   }
   out.Reasoning = [make('Reasoning', world, switches)];
+  // Which of her properties a fact can be stated with are part of the town's ontology now (her Properties.IsDefined).
+  for (const p of P.of('definitions')) {
+    out[p.TableName] = hub.rows('Properties').filter((r) => r.IsUserAddable).sort((a, b) => a.SortOrder - b.SortOrder)
+      .map((r) => make(p.TableName, r.PropertyId, { [p.ObjectField]: r.Label, [p.FlagField]: r.IsDefined !== false, SortOrder: r.SortOrder }));
+  }
   for (const p of P.of('portraits')) {
     const t = sdlaf.tables[p.TableName];
     out[p.TableName] = hub.rows('Portraits').map((r) => Object.fromEntries(t.stored.map((f) => [f, r[f] ?? null])));
@@ -221,7 +230,7 @@ export function project(hub, sdlaf) {
   return out;
 }
 // The properties a pattern gives a table or a column of their own.
-const homedProperties = (P) => new Set(P.rows.filter((p) => !['switch', 'total', 'other', 'properties', 'lineage', 'pending'].includes(p.Kind) && !blank(p.Property)).map((p) => p.Property));
+const homedProperties = (P) => new Set(P.rows.filter((p) => !['switch', 'total', 'other', 'properties', 'definitions', 'lineage', 'pending'].includes(p.Kind) && !blank(p.Property)).map((p) => p.Property));
 // A row of her Properties table as the model's row of it: the fields the two share by name.
 const propertyValues = (t, r) => Object.fromEntries(t.fields.filter((f) => f.stored && f.name !== t.key && f.relatedTo !== 'Reasoning' && f.name in r).map((f) => [f.name, r[f.name] ?? null]));
 
@@ -246,8 +255,9 @@ export function stated(sdlaf) {
   const rules = Object.fromEntries(P.of('switch').map((p) => [p.Property, !!sdlaf.rows(p.TableName)[0][p.ObjectField]]));
   const settings = Object.fromEntries(P.of('setting').map((p) => [p.ObjectField, sdlaf.rows(p.TableName)[0][p.ObjectField]]));
   const portraits = P.of('portraits').flatMap((p) => sdlaf.rows(p.TableName));
+  const definitions = Object.fromEntries(P.of('definitions').flatMap((p) => sdlaf.rows(p.TableName).map((r) => [String(r[sdlaf.tables[p.TableName].key]), r[p.FlagField] === true])));
   const properties = P.of('properties').flatMap((p) => sdlaf.rows(p.TableName).map((r) => ({ id: String(r[sdlaf.tables[p.TableName].key]), values: propertyValues(sdlaf.tables[p.TableName], r) })));
-  return { individuals, facts, others, rules, settings, portraits, properties };
+  return { individuals, facts, others, rules, settings, portraits, properties, definitions };
 }
 
 // ---------------------------------------------------------------------------
@@ -299,15 +309,7 @@ export async function state(hub, sdlaf, { explainer, engine, syncCandidates }) {
   // 2026-12-11 this refused ("Marvin cannot be removed: CompetencyQuestions cq-04 names it"), so Leave town on a card could not
   // take Marvin out of the story while the ontology editor's bin could. Undo brings the rows back with them.
   const leaving = new Set(hub.rows('Things').filter((t) => t.Kind === 'individual' && !wanted.has(t.ThingId)).map((t) => t.ThingId));
-  for (const thing of hub.rows('Things').filter((t) => leaving.has(t.ThingId))) {
-    for (const [name, t] of Object.entries(hub.tables)) {
-      if (['Statements', 'Firings', 'DisjointChecks'].includes(name)) continue;     // candidate rows follow the cast
-      for (const f of t.fields.filter((x) => x.relatedTo === 'Things')) {
-        for (const user of hub.rows(name).filter((r) => r[f.name] === thing.ThingId)) { hub.remove(name, user[t.key]); wrote++; }
-      }
-    }
-    hub.remove('Things', thing.ThingId); wrote++; castChanged = true;
-  }
+  if (leaving.size) { wrote += explainer.removeThings([...leaving]); castChanged = true; }
   if (castChanged) { const c = syncCandidates(hub, next.candidate); next.candidate = c.nextSortOrder; wrote += c.added + c.removed; }
 
   // The rules.
@@ -327,6 +329,12 @@ export async function state(hub, sdlaf, { explainer, engine, syncCandidates }) {
     if (!hub.get('Things', id)) throw new Error(`The ontology has no thing ${id}`);
     return id;
   };
+  // Which properties are part of the town's ontology. The facts of one that is not are kept as her ontology has them: the
+  // model holds none of them, and that is not a reason to switch them off.
+  // One put back in this change: the model could not hold its facts yet, so they are left as they are too.
+  const wasUndefined = new Set(hub.rows('Properties').filter((r) => r.IsDefined === false).map((r) => r.PropertyId));
+  for (const [id, on] of Object.entries(want.definitions)) patch('Properties', property(id).PropertyId, { IsDefined: on });
+  const undefinedProperty = (id) => wasUndefined.has(id) || hub.get('Properties', id)?.IsDefined === false;
   // A fact about somebody who has just left goes with them (a name the ontology never had is still refused, below).
   const gone = (f, object) => leaving.has(f.subject) || leaving.has(object);
   for (const f of want.facts) {
@@ -346,7 +354,7 @@ export async function state(hub, sdlaf, { explainer, engine, syncCandidates }) {
   }
 
   const isOn = (id) => desired.has(id) && desired.get(id).on !== false;
-  for (const row of hub.rows('Statements').filter((r) => r.IsStated && !isOn(r.StatementId))) patch('Statements', row.StatementId, { IsStated: false });
+  for (const row of hub.rows('Statements').filter((r) => r.IsStated && !isOn(r.StatementId) && !undefinedProperty(r.Property))) patch('Statements', row.StatementId, { IsStated: false });
   const order = [...desired.values()].sort((a, b) => (a.seq ?? Infinity) - (b.seq ?? Infinity));
   for (const f of order.filter((x) => x.on !== false)) {
     const row = hub.get('Statements', f.id);
@@ -359,7 +367,7 @@ export async function state(hub, sdlaf, { explainer, engine, syncCandidates }) {
   const records = order.filter((x) => x.kind === 'record');
   const kept = new Set(records.map((f) => f.id));
   const recordProperties = new Set(patterns(sdlaf).of('record').map((p) => p.Property));
-  for (const row of hub.rows('Statements').filter((r) => recordProperties.has(r.Property) && r.ActivationSeq > 0 && !kept.has(r.StatementId))) patch('Statements', row.StatementId, { ActivationSeq: 0 });
+  for (const row of hub.rows('Statements').filter((r) => recordProperties.has(r.Property) && r.ActivationSeq > 0 && !kept.has(r.StatementId) && !undefinedProperty(r.Property))) patch('Statements', row.StatementId, { ActivationSeq: 0 });
   const latest = new Map();
   for (const f of records) latest.set(`${f.subject}|${f.property}`, f);      // order is by seq: the last one wins
   for (const f of latest.values()) {

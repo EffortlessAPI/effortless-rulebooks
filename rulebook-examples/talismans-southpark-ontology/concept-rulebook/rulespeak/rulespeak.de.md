@@ -42,7 +42,9 @@ _This ontology in the concept form: a table of individuals, a table per class, a
 
 | Is Asserted | has Favorite Color | has Address | is Juggler |
 |---|---|---|---|
-| true | — | — | — |
+| false | — | 101 Main St | — |
+| false | — | 102 Main St | — |
+| true | royalblue | 102 Main St | — |
 
 </details>
 
@@ -138,6 +140,12 @@ _This ontology in the concept form: a table of individuals, a table per class, a
 
 | Begriff | Beschreibung | Erläuternder Kommentar |
 |------|-------------|-------------------|
+| **is Sibling of** | is sibling of: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row. | — |
+| Subject | Ein definiertes Attribut. | _Who the fact is about. The table it links to is the property's domain: a class's table, or Things for any thing._ |
+| Object | Ein definiertes Attribut. | _What it links to. The table it links to is the property's range: a class's table, or Things for any thing._ |
+
+| Begriff | Beschreibung | Erläuternder Kommentar |
+|------|-------------|-------------------|
 | **Portrait** | The page's Fandom portraits, including those for characters a reader may add. | — |
 | Display Name | Ein definiertes Attribut. | _The name on the portrait's Fandom page._ |
 | Page | Ein definiertes Attribut. | _The Fandom page credited for the portrait._ |
@@ -174,6 +182,7 @@ _ƒ kennzeichnet eine berechnete Spalte._
 | Is User Addable | Wahr, wenn eine leere Zeichenkette. | _For a property: Offered in the page's Add fact form._ |
 | Is Symmetric | Wahr, wenn eine leere Zeichenkette. | _For a property: The symmetric rule makes this link true in both directions._ |
 | Is Transitive | Wahr, wenn eine leere Zeichenkette. | _For a property: The transitive rule carries this link along itself: when A has it to B and B has it to C, A has it to C (owl:TransitiveProperty)._ |
+| Is Defined | Wahr, wenn eine leere Zeichenkette. | _For a property: The property is part of this town's ontology. Switched off, the facts stated with it are kept but none is in effect: no rule reads them and the pages do not offer it._ |
 | Value Node Label | Ein definiertes Attribut. | _For a property: The small label under a value node for this property: 'role value' or 'number value'._ |
 | Current Value Wording | Ein definiertes Attribut. | _For a property: How the Add fact form names a replaced value, as in 'Stan now has grade level 5'._ |
 | Input Name | Ein definiertes Attribut. | _For a property: How the integer check names this property's value, as in 'for grade level'._ |
@@ -188,11 +197,11 @@ _ƒ kennzeichnet eine berechnete Spalte._
 <details open>
 <summary>Beispieldaten</summary>
 
-| Table Name | Description | Is Meta Table | Is Tenant Scoped | Tenant Parent Field | Sort Order | Label | Sub Class of | Is User Addable | Is Symmetric | Is Transitive | Value Node Label | Current Value Wording | Input Name | Record Kind | Record Order | Inverse of | Sub Property of | Chain First | Chain Second | Disjoint With |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Things | Every individual of the ontology (owl:Thing). A class's table lists the individuals that belong to it. | false | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
-| Person | The class Person: one row per individual that belongs to it. Its label and place are its ERBTables row. | false | — | — | 8 | Person | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
-| School | The class School: one row per individual that belongs to it. Its label and place are its ERBTables row. | false | — | — | 9 | School | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| Table Name | Description | Is Meta Table | Is Tenant Scoped | Tenant Parent Field | Sort Order | Label | Sub Class of | Is User Addable | Is Symmetric | Is Transitive | Is Defined | Value Node Label | Current Value Wording | Input Name | Record Kind | Record Order | Inverse of | Sub Property of | Chain First | Chain Second | Disjoint With |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Things | Every individual of the ontology (owl:Thing). A class's table lists the individuals that belong to it. | false | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| Person | The class Person: one row per individual that belongs to it. Its label and place are its ERBTables row. | false | — | — | 8 | Person | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| School | The class School: one row per individual that belongs to it. Its label and place are its ERBTables row. | false | — | — | 9 | School | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
 
 </details>
 
@@ -209,6 +218,7 @@ _ƒ kennzeichnet eine berechnete Spalte._
 | Is User Addable | Wahr, wenn eine leere Zeichenkette. | _For a property: Offered in the page's Add fact form._ |
 | Is Symmetric | Wahr, wenn eine leere Zeichenkette. | _For a property: The symmetric rule makes this link true in both directions._ |
 | Is Transitive | Wahr, wenn eine leere Zeichenkette. | _For a property: The transitive rule carries this link along itself: when A has it to B and B has it to C, A has it to C (owl:TransitiveProperty)._ |
+| Is Defined | Wahr, wenn eine leere Zeichenkette. | _For a property: The property is part of this town's ontology. Switched off, the facts stated with it are kept but none is in effect: no rule reads them and the pages do not offer it._ |
 | Sort Order | Ein definiertes Attribut. | _For a property: Position in the Add fact form's property list._ |
 | Value Node Label | Ein definiertes Attribut. | _For a property: The small label under a value node for this property: 'role value' or 'number value'._ |
 | Current Value Wording | Ein definiertes Attribut. | _For a property: How the Add fact form names a replaced value, as in 'Stan now has grade level 5'._ |
@@ -224,11 +234,11 @@ _ƒ kennzeichnet eine berechnete Spalte._
 <details open>
 <summary>Beispieldaten</summary>
 
-| Field Name | Field Type | Datatype | Is Primary Key | Description | Label | Is User Addable | Is Symmetric | Is Transitive | Sort Order | Value Node Label | Current Value Wording | Input Name | Record Kind | Record Order | Inverse of | Sub Property of | Chain First | Chain Second | Disjoint With |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| ThingId | raw | string | true | Key of the thing; also its local name in the model namespace. | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
-| Label | raw | string | false | The name the page shows. | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
-| SortOrder | raw | integer | false | Position in the cast. | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| Field Name | Field Type | Datatype | Is Primary Key | Description | Label | Is User Addable | Is Symmetric | Is Transitive | Is Defined | Sort Order | Value Node Label | Current Value Wording | Input Name | Record Kind | Record Order | Inverse of | Sub Property of | Chain First | Chain Second | Disjoint With |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| ThingId | raw | string | true | Key of the thing; also its local name in the model namespace. | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| Label | raw | string | false | The name the page shows. | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| SortOrder | raw | integer | false | Position in the cast. | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
 
 </details>
 
@@ -247,6 +257,8 @@ _ƒ kennzeichnet eine berechnete Spalte._
 - eine **has Age** verweist auf genau ein **Thing**
 - ein **is Grandparent of** verweist auf genau ein **Thing**
 - ein **is Ancestor of** verweist auf genau ein **Thing**
+- ein **is Sibling of** verweist auf genau ein **Person**
+- ein **is Sibling of** verweist auf genau ein **Thing**
 - eine **ERB Table** kann auf ein **ERB Table** verweisen
 - eine **ERB Table** kann auf ein **Portrait** verweisen
 - ein **ERB Field** kann auf ein **ERB Table** verweisen
@@ -283,6 +295,8 @@ den das Regelbuch bereits berechnet (querverwiesen als DR-N in den definitorisch
 - Ein is Grandparent of **muss** auf genau einen Thing als seinen Object verweisen.
 - Ein is Ancestor of **muss** auf genau einen Thing als seinen Subject verweisen.
 - Ein is Ancestor of **muss** auf genau einen Thing als seinen Object verweisen.
+- Ein is Sibling of **muss** auf genau einen Person als seinen Subject verweisen.
+- Ein is Sibling of **muss** auf genau einen Thing als seinen Object verweisen.
 - Ein Portrait **muss** eine Display Name; eine Page; eine Image; und ein Sort Order haben.
 
 ## 4 Definitorische Regeln

@@ -140,6 +140,19 @@ ALTER TABLE scenario_rule_settings DROP CONSTRAINT IF EXISTS fk_scenario_rule_se
 ALTER TABLE scenario_rule_settings ADD CONSTRAINT fk_scenario_rule_settings_rule
   FOREIGN KEY (rule) REFERENCES rules (rule_id);
 
+-- ScenarioPropertySettings
+ALTER TABLE scenario_property_settings DROP CONSTRAINT IF EXISTS fk_scenario_property_settings_scenario;
+ALTER TABLE scenario_property_settings ADD CONSTRAINT fk_scenario_property_settings_scenario
+  FOREIGN KEY (scenario) REFERENCES scenarios (scenario_id);
+ALTER TABLE scenario_property_settings DROP CONSTRAINT IF EXISTS fk_scenario_property_settings_property;
+ALTER TABLE scenario_property_settings ADD CONSTRAINT fk_scenario_property_settings_property
+  FOREIGN KEY (property) REFERENCES properties (property_id);
+
+-- ScenarioDepartures
+ALTER TABLE scenario_departures DROP CONSTRAINT IF EXISTS fk_scenario_departures_scenario;
+ALTER TABLE scenario_departures ADD CONSTRAINT fk_scenario_departures_scenario
+  FOREIGN KEY (scenario) REFERENCES scenarios (scenario_id);
+
 -- ERBTables
 ALTER TABLE erb_tables DROP CONSTRAINT IF EXISTS fk_erb_tables_tenant_parent_table;
 ALTER TABLE erb_tables ADD CONSTRAINT fk_erb_tables_tenant_parent_table
@@ -227,4 +240,4 @@ ALTER TABLE erb_story_dependencies DROP CONSTRAINT IF EXISTS fk_erb_story_depend
 ALTER TABLE erb_story_dependencies ADD CONSTRAINT fk_erb_story_dependencies_depends_on_story
   FOREIGN KEY (depends_on_story) REFERENCES erb_user_stories (erb_user_story_id);
 
--- 55 FK constraint(s) declared (off unless EFFORTLESS_ENFORCE_FKS=true).
+-- 58 FK constraint(s) declared (off unless EFFORTLESS_ENFORCE_FKS=true).

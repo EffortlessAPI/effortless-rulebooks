@@ -140,9 +140,11 @@ test('friends are friends both ways or by the Symmetric rule, and nobody else', 
 
 // Siblings fight each night; friends play at the park every afternoon, at school or not; the juggler goes beside the park, in a clown hat, and ignores them
 // (owner, 2026-12-13); a school or any building has the pencil a person has; and the rules are switched under the street as under the town's graph.
-test('siblings (a parent in common) and jugglers are in the plan', () => {
+test('siblings (is sibling of, said from either end: a parent in common is not enough) and jugglers are in the plan', () => {
   const p = plan(town({ people: ['Randy', 'Stan', 'Shelly', 'Kyle'], parents: [['Randy', 'Stan'], ['Randy', 'Shelly']], said: [['Kyle', 'isJuggler', 'true'], ['Stan', 'isJuggler', 'false']] }));
-  assert.deepEqual(p.siblings, { Randy: [], Stan: ['Shelly'], Shelly: ['Stan'], Kyle: [] });
+  assert.deepEqual(p.siblings, { Randy: [], Stan: [], Shelly: [], Kyle: [] }, 'a parent in common says nothing of siblings: only is sibling of does');
+  const q = plan(town({ people: ['Randy', 'Stan', 'Shelly', 'Kyle'], parents: [['Randy', 'Stan']], said: [['Shelly', 'isSiblingOf', 'Stan']] }));
+  assert.deepEqual(q.siblings, { Randy: [], Stan: ['Shelly'], Shelly: ['Stan'], Kyle: [] });
   assert.deepEqual(p.people.map((x) => [x.id, x.juggler]), [['Randy', false], ['Stan', false], ['Shelly', false], ['Kyle', true]]);
 });
 
@@ -152,9 +154,8 @@ test('every afternoon the friends play at the park and the juggler juggles besid
   const at = (id, t) => page.run(`street.where(${JSON.stringify(id)}, ${t})`);
   try {
     await app.api('POST', '/api/scenarios/all/run', {});
-    const said = (who, property, text, seq) => ({ op: 'insert', table: 'OtherFacts', values: { OtherFactId: `${who}|${property}|${text}`, Reasoning: 'south-park', Subject: who, Property: property, ObjectText: text, StatedSeq: seq } });
-    // Stan and Kyle are friends and neither goes to a school here: both still go to the park. Shelly is a juggler, and Randy's friend.
-    await app.api('POST', '/api/sdlaf/edit', { edits: [said('Shelly', 'isJuggler', 'true', 1), { op: 'insert', table: 'Friendships', values: { FriendshipId: 'Shelly|isFriendOf|Randy', Reasoning: 'south-park', FriendA: 'Shelly', FriendB: 'Randy' } }] });
+    // Stan and Kyle are friends and neither goes to a school here: both still go to the park. Shelly is a juggler (version 1 says so), and Randy's friend.
+    await app.api('POST', '/api/sdlaf/edit', { edits: [{ op: 'insert', table: 'Friendships', values: { FriendshipId: 'Shelly|isFriendOf|Randy', Reasoning: 'south-park', FriendA: 'Shelly', FriendB: 'Randy' } }] });
     await page.until(`window.street && street.layout().players.size >= 3`, 'the ones who go to the park');
     const players = await page.run(`[...street.layout().players].map(([id, g]) => [id, g.juggle]).sort()`);
     assert.deepEqual(players, [['Kyle', false], ['Shelly', true], ['Stan', false]], 'Stan and Kyle are friends; Shelly juggles, and Randy (her friend) does not go: she ignores her friends, and he has no friend left to play with');
@@ -727,7 +728,10 @@ test('a favorite color colours the outside of a picture, and a house is added fo
   const page = await openPage('http://127.0.0.1:43266/sdlaf-model/street/');
   try {
     await app.api('POST', '/api/scenarios/all/run', {});
-    await page.until(`window.street && street.plan()?.households.length >= 3`, 'the street');
+    // Version 1 says colours and addresses for the cast: they are taken back first, so the street starts as it is with nobody saying either.
+    const others = (await app.api('GET', '/api/sdlaf')).tables.OtherFacts.rows.filter((r) => ['hasFavoriteColor', 'hasAddress'].includes(r.Property));
+    await app.api('POST', '/api/sdlaf/edit', { edits: others.map((r) => ({ op: 'remove', table: 'OtherFacts', key: r.OtherFactId })) });
+    await page.until(`window.street && street.plan()?.households.length >= 3 && !document.querySelector('.address-plate')`, 'the street');
     assert.equal(await page.run(`document.querySelectorAll('.address-plate, .person.has-color').length`), 0, 'nobody says an address or a color: there is no plate and no coloured picture');
     const before = homes(await page.run('street.plan()'));
     const said = (who, property, text, seq) => ({ op: 'insert', table: 'OtherFacts', values: { OtherFactId: `${who}|${property}|${text}`, Reasoning: 'south-park', Subject: who, Property: property, ObjectText: text, StatedSeq: seq } });

@@ -41,7 +41,9 @@ _This ontology in the concept form: a table of individuals, a table per class, a
 
 | Is Asserted | has Favorite Color | has Address | is Juggler |
 |---|---|---|---|
-| true | — | — | — |
+| false | — | 101 Main St | — |
+| false | — | 102 Main St | — |
+| true | royalblue | 102 Main St | — |
 
 </details>
 
@@ -137,6 +139,12 @@ _This ontology in the concept form: a table of individuals, a table per class, a
 
 | المصطلح | الوصف | تعليق توضيحي |
 |------|-------------|-------------------|
+| **is Sibling of** | is sibling of: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row. | — |
+| Subject | سمة معرّفة. | _Who the fact is about. The table it links to is the property's domain: a class's table, or Things for any thing._ |
+| Object | سمة معرّفة. | _What it links to. The table it links to is the property's range: a class's table, or Things for any thing._ |
+
+| المصطلح | الوصف | تعليق توضيحي |
+|------|-------------|-------------------|
 | **Portrait** | The page's Fandom portraits, including those for characters a reader may add. | — |
 | Display Name | سمة معرّفة. | _The name on the portrait's Fandom page._ |
 | Page | سمة معرّفة. | _The Fandom page credited for the portrait._ |
@@ -173,6 +181,7 @@ _ƒ تدل على عمود محسوب._
 | Is User Addable | صحيح إذا تحقق أنّ نص فارغ. | _For a property: Offered in the page's Add fact form._ |
 | Is Symmetric | صحيح إذا تحقق أنّ نص فارغ. | _For a property: The symmetric rule makes this link true in both directions._ |
 | Is Transitive | صحيح إذا تحقق أنّ نص فارغ. | _For a property: The transitive rule carries this link along itself: when A has it to B and B has it to C, A has it to C (owl:TransitiveProperty)._ |
+| Is Defined | صحيح إذا تحقق أنّ نص فارغ. | _For a property: The property is part of this town's ontology. Switched off, the facts stated with it are kept but none is in effect: no rule reads them and the pages do not offer it._ |
 | Value Node Label | سمة معرّفة. | _For a property: The small label under a value node for this property: 'role value' or 'number value'._ |
 | Current Value Wording | سمة معرّفة. | _For a property: How the Add fact form names a replaced value, as in 'Stan now has grade level 5'._ |
 | Input Name | سمة معرّفة. | _For a property: How the integer check names this property's value, as in 'for grade level'._ |
@@ -187,11 +196,11 @@ _ƒ تدل على عمود محسوب._
 <details open>
 <summary>بيانات توضيحية</summary>
 
-| Table Name | Description | Is Meta Table | Is Tenant Scoped | Tenant Parent Field | Sort Order | Label | Sub Class of | Is User Addable | Is Symmetric | Is Transitive | Value Node Label | Current Value Wording | Input Name | Record Kind | Record Order | Inverse of | Sub Property of | Chain First | Chain Second | Disjoint With |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Things | Every individual of the ontology (owl:Thing). A class's table lists the individuals that belong to it. | false | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
-| Person | The class Person: one row per individual that belongs to it. Its label and place are its ERBTables row. | false | — | — | 8 | Person | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
-| School | The class School: one row per individual that belongs to it. Its label and place are its ERBTables row. | false | — | — | 9 | School | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| Table Name | Description | Is Meta Table | Is Tenant Scoped | Tenant Parent Field | Sort Order | Label | Sub Class of | Is User Addable | Is Symmetric | Is Transitive | Is Defined | Value Node Label | Current Value Wording | Input Name | Record Kind | Record Order | Inverse of | Sub Property of | Chain First | Chain Second | Disjoint With |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Things | Every individual of the ontology (owl:Thing). A class's table lists the individuals that belong to it. | false | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| Person | The class Person: one row per individual that belongs to it. Its label and place are its ERBTables row. | false | — | — | 8 | Person | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| School | The class School: one row per individual that belongs to it. Its label and place are its ERBTables row. | false | — | — | 9 | School | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
 
 </details>
 
@@ -208,6 +217,7 @@ _ƒ تدل على عمود محسوب._
 | Is User Addable | صحيح إذا تحقق أنّ نص فارغ. | _For a property: Offered in the page's Add fact form._ |
 | Is Symmetric | صحيح إذا تحقق أنّ نص فارغ. | _For a property: The symmetric rule makes this link true in both directions._ |
 | Is Transitive | صحيح إذا تحقق أنّ نص فارغ. | _For a property: The transitive rule carries this link along itself: when A has it to B and B has it to C, A has it to C (owl:TransitiveProperty)._ |
+| Is Defined | صحيح إذا تحقق أنّ نص فارغ. | _For a property: The property is part of this town's ontology. Switched off, the facts stated with it are kept but none is in effect: no rule reads them and the pages do not offer it._ |
 | Sort Order | سمة معرّفة. | _For a property: Position in the Add fact form's property list._ |
 | Value Node Label | سمة معرّفة. | _For a property: The small label under a value node for this property: 'role value' or 'number value'._ |
 | Current Value Wording | سمة معرّفة. | _For a property: How the Add fact form names a replaced value, as in 'Stan now has grade level 5'._ |
@@ -223,11 +233,11 @@ _ƒ تدل على عمود محسوب._
 <details open>
 <summary>بيانات توضيحية</summary>
 
-| Field Name | Field Type | Datatype | Is Primary Key | Description | Label | Is User Addable | Is Symmetric | Is Transitive | Sort Order | Value Node Label | Current Value Wording | Input Name | Record Kind | Record Order | Inverse of | Sub Property of | Chain First | Chain Second | Disjoint With |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| ThingId | raw | string | true | Key of the thing; also its local name in the model namespace. | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
-| Label | raw | string | false | The name the page shows. | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
-| SortOrder | raw | integer | false | Position in the cast. | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| Field Name | Field Type | Datatype | Is Primary Key | Description | Label | Is User Addable | Is Symmetric | Is Transitive | Is Defined | Sort Order | Value Node Label | Current Value Wording | Input Name | Record Kind | Record Order | Inverse of | Sub Property of | Chain First | Chain Second | Disjoint With |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| ThingId | raw | string | true | Key of the thing; also its local name in the model namespace. | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| Label | raw | string | false | The name the page shows. | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| SortOrder | raw | integer | false | Position in the cast. | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
 
 </details>
 
@@ -246,6 +256,8 @@ _ƒ تدل على عمود محسوب._
 - كل سجل «**has age**» يشير إلى سجل «**thing**» واحد فقط
 - كل سجل «**is grandparent of**» يشير إلى سجل «**thing**» واحد فقط
 - كل سجل «**is ancestor of**» يشير إلى سجل «**thing**» واحد فقط
+- كل سجل «**is sibling of**» يشير إلى سجل «**person**» واحد فقط
+- كل سجل «**is sibling of**» يشير إلى سجل «**thing**» واحد فقط
 - كل سجل «**ERB table**» يجوز أن يشير إلى سجل «**ERB table**» واحد
 - كل سجل «**ERB table**» يجوز أن يشير إلى سجل «**portrait**» واحد
 - كل سجل «**ERB field**» يجوز أن يشير إلى سجل «**ERB table**» واحد
@@ -282,6 +294,8 @@ _القواعد التشغيلية تبيّن ما **يوجبه** العمل و�
 - **يجب أن** يشير كل سجل «is grandparent of» إلى سجل «thing» واحد فقط عبر حقل «object».
 - **يجب أن** يشير كل سجل «is ancestor of» إلى سجل «thing» واحد فقط عبر حقل «subject».
 - **يجب أن** يشير كل سجل «is ancestor of» إلى سجل «thing» واحد فقط عبر حقل «object».
+- **يجب أن** يشير كل سجل «is sibling of» إلى سجل «person» واحد فقط عبر حقل «subject».
+- **يجب أن** يشير كل سجل «is sibling of» إلى سجل «thing» واحد فقط عبر حقل «object».
 - في كل سجل «portrait»، **يجب أن** تُحدّد قيمة حقل «display name»، وحقل «page»، وحقل «image»، وحقل «sort order».
 
 ## 4 القواعد التعريفية

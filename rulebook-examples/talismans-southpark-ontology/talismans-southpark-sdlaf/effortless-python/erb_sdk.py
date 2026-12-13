@@ -1653,6 +1653,44 @@ def compute_other_properties_fields(record: dict) -> dict:
     return result
 
 # =============================================================================
+# PROPERTYDEFINITIONS
+# Each property a fact can be stated with, and whether it is part of the town's ontology now.
+# =============================================================================
+
+# Level 1
+
+def calc_property_definitions_name(label):
+    """
+    The property, as the page words it.
+    
+    Formula: ={{Label}}
+    """
+    return label
+
+
+def compute_property_definitions_fields(record: dict) -> dict:
+    """
+    Compute all calculated fields for PropertyDefinitions.
+    
+    Each property a fact can be stated with, and whether it is part of the town's ontology now.
+    """
+    result = dict(record)
+
+    # Level 1 calculations
+    try:
+        result['name'] = calc_property_definitions_name(result.get('label'))
+    except Exception as _field_exc:
+        result['name'] = None
+        result.setdefault('_erb_errors', {})['name'] = str(_field_exc)
+
+    # Convert empty strings to None for string fields
+    for key in ['name']:
+        if result.get(key) == '':
+            result[key] = None
+
+    return result
+
+# =============================================================================
 # FACTPATTERNS
 # Where each kind of fact of her ontology lives in this model, and where each of her conclusions shows. This is the contract the two rulebooks are kept level by: tools/ontology-to-sdlaf.mjs fills this model's rows from her stated facts, tools/sdlaf-to-ontology.mjs states this model's rows as her facts, and a test holds the two to the same conclusions. Kinds: things (the table of individuals: its Label, SortOrder and Portrait are the thing's), portraits (the pictures, the same rows in both), class (an asserted class is a yes/no column), attribute (a value is a column), record (each statement is a row, the latest in effect), link (a row between two individuals; a flag when one table holds two properties, and when the table's rows are candidates: the flag then says which candidate is stated), other (carried word for word), properties (her properties no pattern names, as rows, so the model can say whatever her ontology can: its ObjectField words the property, its FlagField says its values are individuals), pairs (candidate rows: every ordered pair of another table's rows; with StartField and EndField, only two rows that meet, the first one's end being the second one's start; with WholeField, only where the source table has the row running from the first one's start to the second one's end, which the candidate then links to), lineage (the link the family tree is drawn by: its subject stands a generation above its object), conclusion and contradiction (the computed flag that says so), pending (a count of conclusions the rounds did not reach), switch (a rule's switch), total (a count of the whole town). A conclusion or a contradiction also names the rule that answers for it and the count that rolls it up.
 # =============================================================================
@@ -1855,6 +1893,8 @@ _ERB_COMPUTE_BY_NAME = {
     'other_facts': compute_other_facts_fields,
     'OtherProperties': compute_other_properties_fields,
     'other_properties': compute_other_properties_fields,
+    'PropertyDefinitions': compute_property_definitions_fields,
+    'property_definitions': compute_property_definitions_fields,
     'FactPatterns': compute_fact_patterns_fields,
     'fact_patterns': compute_fact_patterns_fields,
     'PageTexts': compute_page_texts_fields,
@@ -1878,7 +1918,7 @@ _ERB_COMPUTE_BY_NAME = {
 
 
 # calculated_field_count bounds the runner's passes over the dataset.
-CALCULATED_FIELD_COUNT = 93
+CALCULATED_FIELD_COUNT = 94
 
 # ERB_TABLES is every table, in rulebook order.
 ERB_TABLES = [
@@ -2086,7 +2126,7 @@ ERB_TABLES = [
         {'field': 'individual_label', 'target': 'individuals', 'return': 'label', 'key': 'individual', 'match': 'individual_id'},
         {'field': 'individual_latest_seq', 'target': 'individuals', 'return': 'latest_role_seq', 'key': 'individual', 'match': 'individual_id'},],
      'aggregations': []},
-    {'name': 'OtherFacts', 'file': 'other_facts', 'rulebook_rows': 0, 'key': 'other_fact_id',
+    {'name': 'OtherFacts', 'file': 'other_facts', 'rulebook_rows': 11, 'key': 'other_fact_id',
      'compute': compute_other_facts_fields,
      'fields': ['other_fact_id', 'name', 'reasoning', 'subject', 'property', 'object_text', 'stated_seq', 'symmetric_is_on', 'property_is_symmetric', 'property_is_individual', 'pair_key', 'reverse_key', 'reverse_stated_count', 'reverse_is_stated', 'mirror_is_concluded'],
      'datatypes': {'name': 'string', 'symmetric_is_on': 'boolean', 'property_is_symmetric': 'boolean', 'property_is_individual': 'boolean', 'pair_key': 'string', 'reverse_key': 'string', 'reverse_stated_count': 'integer', 'reverse_is_stated': 'boolean', 'mirror_is_concluded': 'boolean'},
@@ -2097,7 +2137,7 @@ ERB_TABLES = [
         {'field': 'property_is_individual', 'target': 'other_properties', 'return': 'value_is_individual', 'key': 'property', 'match': 'other_property_id'},],
      'aggregations': [
         {'field': 'reverse_stated_count', 'op': 'COUNTIFS', 'table': 'other_facts', 'criteria': [('pair_key', 'field', 'reverse_key')]},]},
-    {'name': 'OtherProperties', 'file': 'other_properties', 'rulebook_rows': 3, 'key': 'other_property_id',
+    {'name': 'OtherProperties', 'file': 'other_properties', 'rulebook_rows': 4, 'key': 'other_property_id',
      'compute': compute_other_properties_fields,
      'fields': ['other_property_id', 'name', 'reasoning', 'label', 'property_kind', 'datatype', 'domain_class', 'range_class', 'has_one_current_value', 'is_symmetric', 'sort_order', 'value_is_individual', 'count_of_stated_facts'],
      'datatypes': {'name': 'string', 'value_is_individual': 'boolean', 'count_of_stated_facts': 'integer'},
@@ -2105,21 +2145,28 @@ ERB_TABLES = [
      'lookups': [],
      'aggregations': [
         {'field': 'count_of_stated_facts', 'op': 'COUNTIFS', 'table': 'other_facts', 'criteria': [('property', 'raw_field', 'other_property_id')]},]},
-    {'name': 'FactPatterns', 'file': 'fact_patterns', 'rulebook_rows': 48, 'key': 'fact_pattern_id',
+    {'name': 'PropertyDefinitions', 'file': 'property_definitions', 'rulebook_rows': 12, 'key': 'property_definition_id',
+     'compute': compute_property_definitions_fields,
+     'fields': ['property_definition_id', 'name', 'reasoning', 'label', 'is_defined', 'sort_order'],
+     'datatypes': {'name': 'string'},
+     'calculated': {'name'},
+     'lookups': [],
+     'aggregations': []},
+    {'name': 'FactPatterns', 'file': 'fact_patterns', 'rulebook_rows': 49, 'key': 'fact_pattern_id',
      'compute': compute_fact_patterns_fields,
      'fields': ['fact_pattern_id', 'name', 'kind', 'property', 'object_class', 'wording', 'inverse_wording', 'table_name', 'subject_field', 'object_field', 'flag_field', 'in_effect_field', 'seq_field', 'property_field', 'source_table', 'start_field', 'end_field', 'whole_field', 'rule', 'count_field', 'badge', 'is_addition', 'sort_order'],
      'datatypes': {'name': 'string'},
      'calculated': {'name'},
      'lookups': [],
      'aggregations': []},
-    {'name': 'PageTexts', 'file': 'page_texts', 'rulebook_rows': 233, 'key': 'page_text_id',
+    {'name': 'PageTexts', 'file': 'page_texts', 'rulebook_rows': 240, 'key': 'page_text_id',
      'compute': compute_page_texts_fields,
      'fields': ['page_text_id', 'name', 'text'],
      'datatypes': {'name': 'string'},
      'calculated': {'name'},
      'lookups': [],
      'aggregations': []},
-    {'name': 'ERBTables', 'file': 'erb_tables', 'rulebook_rows': 17, 'key': 'erb_table_id',
+    {'name': 'ERBTables', 'file': 'erb_tables', 'rulebook_rows': 18, 'key': 'erb_table_id',
      'compute': compute_erb_tables_fields,
      'fields': ['erb_table_id', 'table_name', 'ontology_role', 'ontology_label', 'subject_field', 'object_field', 'value_field', 'stated_field', 'current_by', 'inverse_label', 'inverse_stated_field', 'is_symmetric', 'is_transitive', 'sub_property_of', 'disjoint_with', 'chain_of', 'domain_class', 'range_class', 'is_irreflexive', 'is_asymmetric', 'rows_are_distinct'],
      'datatypes': {},

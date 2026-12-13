@@ -509,12 +509,12 @@
         "BigSchoolMinSize": 2,
         "InverseIsOn": true,
         "SymmetricIsOn": true,
-        "ChainIsOn": false,
+        "ChainIsOn": true,
         "DomainRangeIsOn": true,
-        "DisjointIsOn": false,
-        "SubpropertyIsOn": false,
-        "TransitiveIsOn": false,
-        "SubclassIsOn": false
+        "DisjointIsOn": true,
+        "SubpropertyIsOn": true,
+        "TransitiveIsOn": true,
+        "SubclassIsOn": true
       }
     ]
   },
@@ -5855,7 +5855,96 @@
         "formula": "=IF(AND({{SymmetricIsOn}}, {{PropertyIsSymmetric}}, {{PropertyIsIndividual}}, NOT({{ReverseIsStated}})), TRUE())"
       }
     ],
-    "data": []
+    "data": [
+      {
+        "OtherFactId": "Stan|isSiblingOf|Shelly",
+        "Reasoning": "south-park",
+        "Subject": "Stan",
+        "Property": "isSiblingOf",
+        "ObjectText": "Shelly",
+        "StatedSeq": 12
+      },
+      {
+        "OtherFactId": "Shelly|isJuggler|true",
+        "Reasoning": "south-park",
+        "Subject": "Shelly",
+        "Property": "isJuggler",
+        "ObjectText": "true",
+        "StatedSeq": 13
+      },
+      {
+        "OtherFactId": "Stan|hasFavoriteColor|royalblue",
+        "Reasoning": "south-park",
+        "Subject": "Stan",
+        "Property": "hasFavoriteColor",
+        "ObjectText": "royalblue",
+        "StatedSeq": 14
+      },
+      {
+        "OtherFactId": "Kyle|hasFavoriteColor|green",
+        "Reasoning": "south-park",
+        "Subject": "Kyle",
+        "Property": "hasFavoriteColor",
+        "ObjectText": "green",
+        "StatedSeq": 15
+      },
+      {
+        "OtherFactId": "Shelly|hasFavoriteColor|hotpink",
+        "Reasoning": "south-park",
+        "Subject": "Shelly",
+        "Property": "hasFavoriteColor",
+        "ObjectText": "hotpink",
+        "StatedSeq": 16
+      },
+      {
+        "OtherFactId": "Marvin|hasAddress|101 Main St",
+        "Reasoning": "south-park",
+        "Subject": "Marvin",
+        "Property": "hasAddress",
+        "ObjectText": "101 Main St",
+        "StatedSeq": 17
+      },
+      {
+        "OtherFactId": "Randy|hasAddress|102 Main St",
+        "Reasoning": "south-park",
+        "Subject": "Randy",
+        "Property": "hasAddress",
+        "ObjectText": "102 Main St",
+        "StatedSeq": 18
+      },
+      {
+        "OtherFactId": "Sharon|hasAddress|102 Main St",
+        "Reasoning": "south-park",
+        "Subject": "Sharon",
+        "Property": "hasAddress",
+        "ObjectText": "102 Main St",
+        "StatedSeq": 19
+      },
+      {
+        "OtherFactId": "Stan|hasAddress|102 Main St",
+        "Reasoning": "south-park",
+        "Subject": "Stan",
+        "Property": "hasAddress",
+        "ObjectText": "102 Main St",
+        "StatedSeq": 20
+      },
+      {
+        "OtherFactId": "Shelly|hasAddress|102 Main St",
+        "Reasoning": "south-park",
+        "Subject": "Shelly",
+        "Property": "hasAddress",
+        "ObjectText": "102 Main St",
+        "StatedSeq": 21
+      },
+      {
+        "OtherFactId": "Kyle|hasAddress|103 Main St",
+        "Reasoning": "south-park",
+        "Subject": "Kyle",
+        "Property": "hasAddress",
+        "ObjectText": "103 Main St",
+        "StatedSeq": 22
+      }
+    ]
   },
   "OtherProperties": {
     "Description": "Her properties that no FactPatterns row gives a table or a column: a property added in her ontology or its concept form (favoriteColor, say). Each is a row here, as her Properties table has it, so this model can say whatever her ontology can; the values stated with it are OtherFacts. The rows follow her ontology (it is where a property is added, renamed or removed). Give a property a column or a table and a FactPatterns row, and it leaves this table.",
@@ -5992,6 +6081,153 @@
         "HasOneCurrentValue": true,
         "IsSymmetric": false,
         "SortOrder": 14
+      },
+      {
+        "OtherPropertyId": "isSiblingOf",
+        "Reasoning": "south-park",
+        "Label": "is sibling of",
+        "PropertyKind": "object",
+        "Datatype": null,
+        "DomainClass": "Person",
+        "RangeClass": null,
+        "HasOneCurrentValue": false,
+        "IsSymmetric": true,
+        "SortOrder": 15
+      }
+    ]
+  },
+  "PropertyDefinitions": {
+    "Description": "Each property a fact can be stated with, and whether it is part of the town's ontology now.",
+    "schema": [
+      {
+        "name": "PropertyDefinitionId",
+        "datatype": "string",
+        "type": "raw",
+        "nullable": false,
+        "Description": "The property's key in her ontology."
+      },
+      {
+        "name": "Name",
+        "datatype": "string",
+        "type": "calculated",
+        "nullable": true,
+        "Description": "The property, as the page words it.",
+        "formula": "={{Label}}"
+      },
+      {
+        "name": "Reasoning",
+        "datatype": "string",
+        "type": "relationship",
+        "nullable": false,
+        "Description": "The world this row belongs to.",
+        "RelatedTo": "Reasoning"
+      },
+      {
+        "name": "Label",
+        "datatype": "string",
+        "type": "raw",
+        "nullable": false,
+        "Description": "How the page words the property."
+      },
+      {
+        "name": "IsDefined",
+        "datatype": "boolean",
+        "type": "raw",
+        "nullable": false,
+        "Description": "The property is part of the town's ontology. Switched off, its facts are kept in her ontology but none is in effect, so the town holds none of them and the pages do not offer it."
+      },
+      {
+        "name": "SortOrder",
+        "datatype": "integer",
+        "type": "raw",
+        "nullable": false,
+        "Description": "Position among her properties."
+      }
+    ],
+    "data": [
+      {
+        "PropertyDefinitionId": "isParentOf",
+        "Reasoning": "south-park",
+        "Label": "is parent of",
+        "IsDefined": true,
+        "SortOrder": 1
+      },
+      {
+        "PropertyDefinitionId": "isChildOf",
+        "Reasoning": "south-park",
+        "Label": "is child of",
+        "IsDefined": true,
+        "SortOrder": 2
+      },
+      {
+        "PropertyDefinitionId": "isSpouseOf",
+        "Reasoning": "south-park",
+        "Label": "is spouse of",
+        "IsDefined": true,
+        "SortOrder": 3
+      },
+      {
+        "PropertyDefinitionId": "isFriendOf",
+        "Reasoning": "south-park",
+        "Label": "is friend of",
+        "IsDefined": true,
+        "SortOrder": 4
+      },
+      {
+        "PropertyDefinitionId": "attends",
+        "Reasoning": "south-park",
+        "Label": "attends",
+        "IsDefined": true,
+        "SortOrder": 5
+      },
+      {
+        "PropertyDefinitionId": "hasAge",
+        "Reasoning": "south-park",
+        "Label": "has age",
+        "IsDefined": true,
+        "SortOrder": 6
+      },
+      {
+        "PropertyDefinitionId": "hasGradeLevel",
+        "Reasoning": "south-park",
+        "Label": "has grade level",
+        "IsDefined": true,
+        "SortOrder": 7
+      },
+      {
+        "PropertyDefinitionId": "hasRole",
+        "Reasoning": "south-park",
+        "Label": "has role",
+        "IsDefined": true,
+        "SortOrder": 8
+      },
+      {
+        "PropertyDefinitionId": "hasFavoriteColor",
+        "Reasoning": "south-park",
+        "Label": "has favorite color",
+        "IsDefined": true,
+        "SortOrder": 12
+      },
+      {
+        "PropertyDefinitionId": "hasAddress",
+        "Reasoning": "south-park",
+        "Label": "has address",
+        "IsDefined": true,
+        "SortOrder": 13
+      },
+      {
+        "PropertyDefinitionId": "isJuggler",
+        "Reasoning": "south-park",
+        "Label": "is juggler",
+        "IsDefined": true,
+        "SortOrder": 14
+      },
+      {
+        "PropertyDefinitionId": "isSiblingOf",
+        "Reasoning": "south-park",
+        "Label": "is sibling of",
+        "IsDefined": true,
+        "SortOrder": 15
       }
     ]
   },
@@ -7313,6 +7549,31 @@
         "Badge": null,
         "IsAddition": false,
         "SortOrder": 47
+      },
+      {
+        "FactPatternId": "definitions",
+        "Name": null,
+        "Kind": "definitions",
+        "Property": null,
+        "ObjectClass": null,
+        "Wording": null,
+        "InverseWording": null,
+        "TableName": "PropertyDefinitions",
+        "SubjectField": null,
+        "ObjectField": "Label",
+        "FlagField": "IsDefined",
+        "InEffectField": null,
+        "SeqField": null,
+        "PropertyField": null,
+        "SourceTable": null,
+        "StartField": null,
+        "EndField": null,
+        "WholeField": null,
+        "Rule": null,
+        "CountField": null,
+        "Badge": null,
+        "IsAddition": true,
+        "SortOrder": 49
       }
     ]
   },
@@ -8274,6 +8535,34 @@
       {
         "PageTextId": "pop-help",
         "Text": "How to edit the graph"
+      },
+      {
+        "PageTextId": "town-open",
+        "Text": "The town"
+      },
+      {
+        "PageTextId": "town-open-title",
+        "Text": "Who is in the town, which properties and rules its ontology has, and its settings; start again from the full town or the basic one"
+      },
+      {
+        "PageTextId": "town-resets-title",
+        "Text": "Start again from"
+      },
+      {
+        "PageTextId": "town-properties-title",
+        "Text": "Properties (a fact can be stated with)"
+      },
+      {
+        "PageTextId": "leave-town",
+        "Text": "Leave town: nobody, no properties, no rules"
+      },
+      {
+        "PageTextId": "leave-town-title",
+        "Text": "Take everybody, every property and every rule out of the town. The facts of a property are kept; tick it again to bring them back. Undo brings everything back."
+      },
+      {
+        "PageTextId": "leave-town-done",
+        "Text": "The town is empty: add people, properties and rules back from here"
       }
     ]
   },
@@ -8800,6 +9089,29 @@
       {
         "ERBTableId": "WorldCases",
         "TableName": "WorldCases",
+        "OntologyRole": "none",
+        "OntologyLabel": null,
+        "SubjectField": null,
+        "ObjectField": null,
+        "ValueField": null,
+        "StatedField": null,
+        "CurrentBy": null,
+        "InverseLabel": null,
+        "InverseStatedField": null,
+        "IsSymmetric": null,
+        "IsTransitive": null,
+        "SubPropertyOf": null,
+        "DisjointWith": null,
+        "ChainOf": null,
+        "DomainClass": null,
+        "RangeClass": null,
+        "IsIrreflexive": null,
+        "IsAsymmetric": null,
+        "RowsAreDistinct": null
+      },
+      {
+        "ERBTableId": "PropertyDefinitions",
+        "TableName": "PropertyDefinitions",
         "OntologyRole": "none",
         "OntologyLabel": null,
         "SubjectField": null,

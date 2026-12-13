@@ -53,6 +53,15 @@ svg#graph { display: block; width: 100%; height: auto; touch-action: pan-y; user
 .graph-bar button.small b { font-weight: 700; color: var(--fx, var(--ink)); }
 .join-pop { position: fixed; z-index: 40; right: 10px; top: 120px; width: min(560px, calc(100vw - 20px)); max-height: 62vh; overflow: auto; padding: 8px 12px 12px; background: var(--panel); border: 1px solid var(--line); border-radius: 14px; box-shadow: 0 18px 40px -14px rgb(0 0 0 / 0.45); }
 .join-pop[hidden] { display: none; }
+/* The town's ontology, in one pop-up beside a stop: the towns to start again from, its properties, its rules and settings, Leave town. */
+.town-pop h3 { margin: 10px 0 6px; }
+.town-pop h3:first-child { margin-top: 2px; }
+.town-pop .town-resets { display: flex; flex-wrap: wrap; gap: 6px; }
+.town-pop ul.definitions { display: flex; flex-wrap: wrap; gap: 2px 4px; margin: 0; padding: 0; list-style: none; }
+.town-pop ul.definitions label.row { height: auto; padding: 0 8px 0 6px; gap: 4px; border-radius: 999px; font-size: 0.74rem; line-height: 1.5; align-items: center; }
+.town-pop .rulebox { margin: 10px 0 0; padding: 0; border-top: 0; }
+.town-pop .rulebox h3 { display: block !important; }
+.town-pop .town-leave { margin: 12px 0 0; padding: 8px 0 0; border-top: 1px solid var(--line); }
 .join-pop h3 { margin: 2px 0 8px; font-size: 0.8rem; color: var(--quiet); font-weight: 600; }
 .join-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(88px, 1fr)); gap: 6px; }
 .join-item { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 6px 4px; border: 1px solid transparent; border-radius: 12px; background: none; cursor: pointer; font-size: 0.8rem; font-weight: 600; color: var(--ink); }

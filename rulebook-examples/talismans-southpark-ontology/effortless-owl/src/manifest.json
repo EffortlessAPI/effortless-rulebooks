@@ -137,6 +137,7 @@
         "HasOneCurrentValue": "https://example.org/talismans-south-park-ontology-explainer#hasOneCurrentValue",
         "IsSymmetric": "https://example.org/talismans-south-park-ontology-explainer#isSymmetric",
         "IsTransitive": "https://example.org/talismans-south-park-ontology-explainer#isTransitive",
+        "IsDefined": "https://example.org/talismans-south-park-ontology-explainer#isDefined",
         "DomainClass": "https://example.org/talismans-south-park-ontology-explainer#domainClass",
         "RangeClass": "https://example.org/talismans-south-park-ontology-explainer#rangeClass",
         "SortOrder": "https://example.org/talismans-south-park-ontology-explainer#sortOrder",
@@ -181,6 +182,7 @@
         "ObjectLabel": "https://example.org/talismans-south-park-ontology-explainer#objectLabel",
         "PropertyDatatype": "https://example.org/talismans-south-park-ontology-explainer#propertyDatatype",
         "PropertyHasOneCurrentValue": "https://example.org/talismans-south-park-ontology-explainer#propertyHasOneCurrentValue",
+        "PropertyIsDefined": "https://example.org/talismans-south-park-ontology-explainer#propertyIsDefined",
         "PropertyDomainClass": "https://example.org/talismans-south-park-ontology-explainer#propertyDomainClass",
         "PropertyRangeClass": "https://example.org/talismans-south-park-ontology-explainer#propertyRangeClass",
         "LiteralQuote": "https://example.org/talismans-south-park-ontology-explainer#literalQuote",
@@ -390,6 +392,27 @@
         "Scenario": "https://example.org/talismans-south-park-ontology-explainer#scenario",
         "Rule": "https://example.org/talismans-south-park-ontology-explainer#rule",
         "IsEnabled": "https://example.org/talismans-south-park-ontology-explainer#isEnabled",
+        "Name": "https://example.org/talismans-south-park-ontology-explainer#name"
+      }
+    },
+    "ScenarioPropertySettings": {
+      "class": "https://example.org/talismans-south-park-ontology-explainer#ScenarioPropertySettings",
+      "keyField": "ScenarioPropertySettingId",
+      "fields": {
+        "ScenarioPropertySettingId": "https://example.org/talismans-south-park-ontology-explainer#scenarioPropertySettingId",
+        "Scenario": "https://example.org/talismans-south-park-ontology-explainer#scenario",
+        "Property": "https://example.org/talismans-south-park-ontology-explainer#property",
+        "IsDefined": "https://example.org/talismans-south-park-ontology-explainer#isDefined",
+        "Name": "https://example.org/talismans-south-park-ontology-explainer#name"
+      }
+    },
+    "ScenarioDepartures": {
+      "class": "https://example.org/talismans-south-park-ontology-explainer#ScenarioDepartures",
+      "keyField": "ScenarioDepartureId",
+      "fields": {
+        "ScenarioDepartureId": "https://example.org/talismans-south-park-ontology-explainer#scenarioDepartureId",
+        "Scenario": "https://example.org/talismans-south-park-ontology-explainer#scenario",
+        "Thing": "https://example.org/talismans-south-park-ontology-explainer#thing_ScenarioDepartures",
         "Name": "https://example.org/talismans-south-park-ontology-explainer#name"
       }
     },
@@ -780,9 +803,9 @@
   },
   "junctions": {},
   "conclusionsFromAbsence": {
-    "derivedFields": 157,
+    "derivedFields": 160,
     "fromAbsence": 95,
-    "neverFromAbsence": 62,
+    "neverFromAbsence": 65,
     "tablesCountedWithoutBeingDeclaredComplete": [
       "DisjointChecks",
       "Firings",

@@ -11419,6 +11419,982 @@ talismans-south-park-ontology-explainer:transitive-NorthParkHigh-isAncestorOf-So
     talismans-south-park-ontology-explainer:first talismans-south-park-ontology-explainer:NorthParkHigh-isAncestorOf-SouthParkElementary ;
     talismans-south-park-ontology-explainer:second talismans-south-park-ontology-explainer:SouthParkElementary-isAncestorOf-Kyle .
 
+talismans-south-park-ontology-explainer:symmetric-Marvin-isSiblingOf-Randy-Randy-isSiblingOf-Marvin a talismans-south-park-ontology-explainer:Firings ;
+    erb:key "symmetric:Marvin|isSiblingOf|Randy>Randy|isSiblingOf|Marvin" ;
+    talismans-south-park-ontology-explainer:firingId "symmetric:Marvin|isSiblingOf|Randy>Randy|isSiblingOf|Marvin" ;
+    talismans-south-park-ontology-explainer:kind talismans-south-park-ontology-explainer:FiringKinds-symmetric ;
+    talismans-south-park-ontology-explainer:rule talismans-south-park-ontology-explainer:Rules-symmetric ;
+    talismans-south-park-ontology-explainer:target talismans-south-park-ontology-explainer:Randy-isSiblingOf-Marvin ;
+    talismans-south-park-ontology-explainer:first talismans-south-park-ontology-explainer:Marvin-isSiblingOf-Randy .
+
+talismans-south-park-ontology-explainer:domain-Marvin-isSiblingOf-Randy-Marvin-isA-Person a talismans-south-park-ontology-explainer:Firings ;
+    erb:key "domain:Marvin|isSiblingOf|Randy>Marvin|isA|Person" ;
+    talismans-south-park-ontology-explainer:firingId "domain:Marvin|isSiblingOf|Randy>Marvin|isA|Person" ;
+    talismans-south-park-ontology-explainer:kind talismans-south-park-ontology-explainer:FiringKinds-domain ;
+    talismans-south-park-ontology-explainer:rule talismans-south-park-ontology-explainer:Rules-domain ;
+    talismans-south-park-ontology-explainer:target talismans-south-park-ontology-explainer:Marvin-isA-Person ;
+    talismans-south-park-ontology-explainer:first talismans-south-park-ontology-explainer:Marvin-isSiblingOf-Randy .
+
+talismans-south-park-ontology-explainer:symmetric-Marvin-isSiblingOf-Sharon-Sharon-isSiblingOf-Marvin a talismans-south-park-ontology-explainer:Firings ;
+    erb:key "symmetric:Marvin|isSiblingOf|Sharon>Sharon|isSiblingOf|Marvin" ;
+    talismans-south-park-ontology-explainer:firingId "symmetric:Marvin|isSiblingOf|Sharon>Sharon|isSiblingOf|Marvin" ;
+    talismans-south-park-ontology-explainer:kind talismans-south-park-ontology-explainer:FiringKinds-symmetric ;
+    talismans-south-park-ontology-explainer:rule talismans-south-park-ontology-explainer:Rules-symmetric ;
+    talismans-south-park-ontology-explainer:target talismans-south-park-ontology-explainer:Sharon-isSiblingOf-Marvin ;
+    talismans-south-park-ontology-explainer:first talismans-south-park-ontology-explainer:Marvin-isSiblingOf-Sharon .
+
+talismans-south-park-ontology-explainer:domain-Marvin-isSiblingOf-Sharon-Marvin-isA-Person a talismans-south-park-ontology-explainer:Firings ;
+    erb:key "domain:Marvin|isSiblingOf|Sharon>Marvin|isA|Person" ;
+    talismans-south-park-ontology-explainer:firingId "domain:Marvin|isSiblingOf|Sharon>Marvin|isA|Person" ;
+    talismans-south-park-ontology-explainer:kind talismans-south-park-ontology-explainer:FiringKinds-domain ;
+    talismans-south-park-ontology-explainer:rule talismans-south-park-ontology-explainer:Rules-domain ;
+    talismans-south-park-ontology-explainer:target talismans-south-park-ontology-explainer:Marvin-isA-Person ;
+    talismans-south-park-ontology-explainer:first talismans-south-park-ontology-explainer:Marvin-isSiblingOf-Sharon .
+
+talismans-south-park-ontology-explainer:symmetric-Marvin-isSiblingOf-Stan-Stan-isSiblingOf-Marvin a talismans-south-park-ontology-explainer:Firings ;
+    erb:key "symmetric:Marvin|isSiblingOf|Stan>Stan|isSiblingOf|Marvin" ;
+    talismans-south-park-ontology-explainer:firingId "symmetric:Marvin|isSiblingOf|Stan>Stan|isSiblingOf|Marvin" ;
+    talismans-south-park-ontology-explainer:kind talismans-south-park-ontology-explainer:FiringKinds-symmetric ;
+    talismans-south-park-ontology-explainer:rule talismans-south-park-ontology-explainer:Rules-symmetric ;
+    talismans-south-park-ontology-explainer:target talismans-south-park-ontology-explainer:Stan-isSiblingOf-Marvin ;
+    talismans-south-park-ontology-explainer:first talismans-south-park-ontology-explainer:Marvin-isSiblingOf-Stan .
+
+talismans-south-park-ontology-explainer:domain-Marvin-isSiblingOf-Stan-Marvin-isA-Person a talismans-south-park-ontology-explainer:Firings ;
+    erb:key "domain:Marvin|isSiblingOf|Stan>Marvin|isA|Person" ;
+    talismans-south-park-ontology-explainer:firingId "domain:Marvin|isSiblingOf|Stan>Marvin|isA|Person" ;
+    talismans-south-park-ontology-explainer:kind talismans-south-park-ontology-explainer:FiringKinds-domain ;
+    talismans-south-park-ontology-explainer:rule talismans-south-park-ontology-explainer:Rules-domain ;
+    talismans-south-park-ontology-explainer:target talismans-south-park-ontology-explainer:Marvin-isA-Person ;
+    talismans-south-park-ontology-explainer:first talismans-south-park-ontology-explainer:Marvin-isSiblingOf-Stan .
+
+talismans-south-park-ontology-explainer:symmetric-Marvin-isSiblingOf-Shelly-Shelly-isSiblingOf-Marvin a talismans-south-park-ontology-explainer:Firings ;
+    erb:key "symmetric:Marvin|isSiblingOf|Shelly>Shelly|isSiblingOf|Marvin" ;
+    talismans-south-park-ontology-explainer:firingId "symmetric:Marvin|isSiblingOf|Shelly>Shelly|isSiblingOf|Marvin" ;
+    talismans-south-park-ontology-explainer:kind talismans-south-park-ontology-explainer:FiringKinds-symmetric ;
+    talismans-south-park-ontology-explainer:rule talismans-south-park-ontology-explainer:Rules-symmetric ;
+    talismans-south-park-ontology-explainer:target talismans-south-park-ontology-explainer:Shelly-isSiblingOf-Marvin ;
+    talismans-south-park-ontology-explainer:first talismans-south-park-ontology-explainer:Marvin-isSiblingOf-Shelly .
+
+talismans-south-park-ontology-explainer:domain-Marvin-isSiblingOf-Shelly-Marvin-isA-Person a talismans-south-park-ontology-explainer:Firings ;
+    erb:key "domain:Marvin|isSiblingOf|Shelly>Marvin|isA|Person" ;
+    talismans-south-park-ontology-explainer:firingId "domain:Marvin|isSiblingOf|Shelly>Marvin|isA|Person" ;
+    talismans-south-park-ontology-explainer:kind talismans-south-park-ontology-explainer:FiringKinds-domain ;
+    talismans-south-park-ontology-explainer:rule talismans-south-park-ontology-explainer:Rules-domain ;
+    talismans-south-park-ontology-explainer:target talismans-south-park-ontology-explainer:Marvin-isA-Person ;
+    talismans-south-park-ontology-explainer:first talismans-south-park-ontology-explainer:Marvin-isSiblingOf-Shelly .
+
+talismans-south-park-ontology-explainer:symmetric-Marvin-isSiblingOf-Kyle-Kyle-isSiblingOf-Marvin a talismans-south-park-ontology-explainer:Firings ;
+    erb:key "symmetric:Marvin|isSiblingOf|Kyle>Kyle|isSiblingOf|Marvin" ;
+    talismans-south-park-ontology-explainer:firingId "symmetric:Marvin|isSiblingOf|Kyle>Kyle|isSiblingOf|Marvin" ;
+    talismans-south-park-ontology-explainer:kind talismans-south-park-ontology-explainer:FiringKinds-symmetric ;
+    talismans-south-park-ontology-explainer:rule talismans-south-park-ontology-explainer:Rules-symmetric ;
+    talismans-south-park-ontology-explainer:target talismans-south-park-ontology-explainer:Kyle-isSiblingOf-Marvin ;
+    talismans-south-park-ontology-explainer:first talismans-south-park-ontology-explainer:Marvin-isSiblingOf-Kyle .
+
+talismans-south-park-ontology-explainer:domain-Marvin-isSiblingOf-Kyle-Marvin-isA-Person a talismans-south-park-ontology-explainer:Firings ;
+    erb:key "domain:Marvin|isSiblingOf|Kyle>Marvin|isA|Person" ;
+    talismans-south-park-ontology-explainer:firingId "domain:Marvin|isSiblingOf|Kyle>Marvin|isA|Person" ;
+    talismans-south-park-ontology-explainer:kind talismans-south-park-ontology-explainer:FiringKinds-domain ;
+    talismans-south-park-ontology-explainer:rule talismans-south-park-ontology-explainer:Rules-domain ;
+    talismans-south-park-ontology-explainer:target talismans-south-park-ontology-explainer:Marvin-isA-Person ;
+    talismans-south-park-ontology-explainer:first talismans-south-park-ontology-explainer:Marvin-isSiblingOf-Kyle .
+
+talismans-south-park-ontology-explainer:symmetric-Marvin-isSiblingOf-SouthParkElementary-SouthParkElementary-isSiblingOf-Marvin a talismans-south-park-ontology-explainer:Firings ;
+    erb:key "symmetric:Marvin|isSiblingOf|SouthParkElementary>SouthParkElementary|isSiblingOf|Marvin" ;
+    talismans-south-park-ontology-explainer:firingId "symmetric:Marvin|isSiblingOf|SouthParkElementary>SouthParkElementary|isSiblingOf|Marvin" ;
+    talismans-south-park-ontology-explainer:kind talismans-south-park-ontology-explainer:FiringKinds-symmetric ;
+    talismans-south-park-ontology-explainer:rule talismans-south-park-ontology-explainer:Rules-symmetric ;
+    talismans-south-park-ontology-explainer:target talismans-south-park-ontology-explainer:SouthParkElementary-isSiblingOf-Marvin ;
+    talismans-south-park-ontology-explainer:first talismans-south-park-ontology-explainer:Marvin-isSiblingOf-SouthParkElementary .
+
+talismans-south-park-ontology-explainer:domain-Marvin-isSiblingOf-SouthParkElementary-Marvin-isA-Person a talismans-south-park-ontology-explainer:Firings ;
+    erb:key "domain:Marvin|isSiblingOf|SouthParkElementary>Marvin|isA|Person" ;
+    talismans-south-park-ontology-explainer:firingId "domain:Marvin|isSiblingOf|SouthParkElementary>Marvin|isA|Person" ;
+    talismans-south-park-ontology-explainer:kind talismans-south-park-ontology-explainer:FiringKinds-domain ;
+    talismans-south-park-ontology-explainer:rule talismans-south-park-ontology-explainer:Rules-domain ;
+    talismans-south-park-ontology-explainer:target talismans-south-park-ontology-explainer:Marvin-isA-Person ;
+    talismans-south-park-ontology-explainer:first talismans-south-park-ontology-explainer:Marvin-isSiblingOf-SouthParkElementary .
+
+talismans-south-park-ontology-explainer:symmetric-Marvin-isSiblingOf-NorthParkHigh-NorthParkHigh-isSiblingOf-Marvin a talismans-south-park-ontology-explainer:Firings ;
+    erb:key "symmetric:Marvin|isSiblingOf|NorthParkHigh>NorthParkHigh|isSiblingOf|Marvin" ;
+    talismans-south-park-ontology-explainer:firingId "symmetric:Marvin|isSiblingOf|NorthParkHigh>NorthParkHigh|isSiblingOf|Marvin" ;
+    talismans-south-park-ontology-explainer:kind talismans-south-park-ontology-explainer:FiringKinds-symmetric ;
+    talismans-south-park-ontology-explainer:rule talismans-south-park-ontology-explainer:Rules-symmetric ;
+    talismans-south-park-ontology-explainer:target talismans-south-park-ontology-explainer:NorthParkHigh-isSiblingOf-Marvin ;
+    talismans-south-park-ontology-explainer:first talismans-south-park-ontology-explainer:Marvin-isSiblingOf-NorthParkHigh .
+
+talismans-south-park-ontology-explainer:domain-Marvin-isSiblingOf-NorthParkHigh-Marvin-isA-Person a talismans-south-park-ontology-explainer:Firings ;
+    erb:key "domain:Marvin|isSiblingOf|NorthParkHigh>Marvin|isA|Person" ;
+    talismans-south-park-ontology-explainer:firingId "domain:Marvin|isSiblingOf|NorthParkHigh>Marvin|isA|Person" ;
+    talismans-south-park-ontology-explainer:kind talismans-south-park-ontology-explainer:FiringKinds-domain ;
+    talismans-south-park-ontology-explainer:rule talismans-south-park-ontology-explainer:Rules-domain ;
+    talismans-south-park-ontology-explainer:target talismans-south-park-ontology-explainer:Marvin-isA-Person ;
+    talismans-south-park-ontology-explainer:first talismans-south-park-ontology-explainer:Marvin-isSiblingOf-NorthParkHigh .
+
+talismans-south-park-ontology-explainer:symmetric-Randy-isSiblingOf-Marvin-Marvin-isSiblingOf-Randy a talismans-south-park-ontology-explainer:Firings ;
+    erb:key "symmetric:Randy|isSiblingOf|Marvin>Marvin|isSiblingOf|Randy" ;
+    talismans-south-park-ontology-explainer:firingId "symmetric:Randy|isSiblingOf|Marvin>Marvin|isSiblingOf|Randy" ;
+    talismans-south-park-ontology-explainer:kind talismans-south-park-ontology-explainer:FiringKinds-symmetric ;
+    talismans-south-park-ontology-explainer:rule talismans-south-park-ontology-explainer:Rules-symmetric ;
+    talismans-south-park-ontology-explainer:target talismans-south-park-ontology-explainer:Marvin-isSiblingOf-Randy ;
+    talismans-south-park-ontology-explainer:first talismans-south-park-ontology-explainer:Randy-isSiblingOf-Marvin .
+
+talismans-south-park-ontology-explainer:domain-Randy-isSiblingOf-Marvin-Randy-isA-Person a talismans-south-park-ontology-explainer:Firings ;
+    erb:key "domain:Randy|isSiblingOf|Marvin>Randy|isA|Person" ;
+    talismans-south-park-ontology-explainer:firingId "domain:Randy|isSiblingOf|Marvin>Randy|isA|Person" ;
+    talismans-south-park-ontology-explainer:kind talismans-south-park-ontology-explainer:FiringKinds-domain ;
+    talismans-south-park-ontology-explainer:rule talismans-south-park-ontology-explainer:Rules-domain ;
+    talismans-south-park-ontology-explainer:target talismans-south-park-ontology-explainer:Randy-isA-Person ;
+    talismans-south-park-ontology-explainer:first talismans-south-park-ontology-explainer:Randy-isSiblingOf-Marvin .
+
+talismans-south-park-ontology-explainer:symmetric-Randy-isSiblingOf-Sharon-Sharon-isSiblingOf-Randy a talismans-south-park-ontology-explainer:Firings ;
+    erb:key "symmetric:Randy|isSiblingOf|Sharon>Sharon|isSiblingOf|Randy" ;
+    talismans-south-park-ontology-explainer:firingId "symmetric:Randy|isSiblingOf|Sharon>Sharon|isSiblingOf|Randy" ;
+    talismans-south-park-ontology-explainer:kind talismans-south-park-ontology-explainer:FiringKinds-symmetric ;
+    talismans-south-park-ontology-explainer:rule talismans-south-park-ontology-explainer:Rules-symmetric ;
+    talismans-south-park-ontology-explainer:target talismans-south-park-ontology-explainer:Sharon-isSiblingOf-Randy ;
+    talismans-south-park-ontology-explainer:first talismans-south-park-ontology-explainer:Randy-isSiblingOf-Sharon .
+
+talismans-south-park-ontology-explainer:domain-Randy-isSiblingOf-Sharon-Randy-isA-Person a talismans-south-park-ontology-explainer:Firings ;
+    erb:key "domain:Randy|isSiblingOf|Sharon>Randy|isA|Person" ;
+    talismans-south-park-ontology-explainer:firingId "domain:Randy|isSiblingOf|Sharon>Randy|isA|Person" ;
+    talismans-south-park-ontology-explainer:kind talismans-south-park-ontology-explainer:FiringKinds-domain ;
+    talismans-south-park-ontology-explainer:rule talismans-south-park-ontology-explainer:Rules-domain ;
+    talismans-south-park-ontology-explainer:target talismans-south-park-ontology-explainer:Randy-isA-Person ;
+    talismans-south-park-ontology-explainer:first talismans-south-park-ontology-explainer:Randy-isSiblingOf-Sharon .
+
+talismans-south-park-ontology-explainer:symmetric-Randy-isSiblingOf-Stan-Stan-isSiblingOf-Randy a talismans-south-park-ontology-explainer:Firings ;
+    erb:key "symmetric:Randy|isSiblingOf|Stan>Stan|isSiblingOf|Randy" ;
+    talismans-south-park-ontology-explainer:firingId "symmetric:Randy|isSiblingOf|Stan>Stan|isSiblingOf|Randy" ;
+    talismans-south-park-ontology-explainer:kind talismans-south-park-ontology-explainer:FiringKinds-symmetric ;
+    talismans-south-park-ontology-explainer:rule talismans-south-park-ontology-explainer:Rules-symmetric ;
+    talismans-south-park-ontology-explainer:target talismans-south-park-ontology-explainer:Stan-isSiblingOf-Randy ;
+    talismans-south-park-ontology-explainer:first talismans-south-park-ontology-explainer:Randy-isSiblingOf-Stan .
+
+talismans-south-park-ontology-explainer:domain-Randy-isSiblingOf-Stan-Randy-isA-Person a talismans-south-park-ontology-explainer:Firings ;
+    erb:key "domain:Randy|isSiblingOf|Stan>Randy|isA|Person" ;
+    talismans-south-park-ontology-explainer:firingId "domain:Randy|isSiblingOf|Stan>Randy|isA|Person" ;
+    talismans-south-park-ontology-explainer:kind talismans-south-park-ontology-explainer:FiringKinds-domain ;
+    talismans-south-park-ontology-explainer:rule talismans-south-park-ontology-explainer:Rules-domain ;
+    talismans-south-park-ontology-explainer:target talismans-south-park-ontology-explainer:Randy-isA-Person ;
+    talismans-south-park-ontology-explainer:first talismans-south-park-ontology-explainer:Randy-isSiblingOf-Stan .
+
+talismans-south-park-ontology-explainer:symmetric-Randy-isSiblingOf-Shelly-Shelly-isSiblingOf-Randy a talismans-south-park-ontology-explainer:Firings ;
+    erb:key "symmetric:Randy|isSiblingOf|Shelly>Shelly|isSiblingOf|Randy" ;
+    talismans-south-park-ontology-explainer:firingId "symmetric:Randy|isSiblingOf|Shelly>Shelly|isSiblingOf|Randy" ;
+    talismans-south-park-ontology-explainer:kind talismans-south-park-ontology-explainer:FiringKinds-symmetric ;
+    talismans-south-park-ontology-explainer:rule talismans-south-park-ontology-explainer:Rules-symmetric ;
+    talismans-south-park-ontology-explainer:target talismans-south-park-ontology-explainer:Shelly-isSiblingOf-Randy ;
+    talismans-south-park-ontology-explainer:first talismans-south-park-ontology-explainer:Randy-isSiblingOf-Shelly .
+
+talismans-south-park-ontology-explainer:domain-Randy-isSiblingOf-Shelly-Randy-isA-Person a talismans-south-park-ontology-explainer:Firings ;
+    erb:key "domain:Randy|isSiblingOf|Shelly>Randy|isA|Person" ;
+    talismans-south-park-ontology-explainer:firingId "domain:Randy|isSiblingOf|Shelly>Randy|isA|Person" ;
+    talismans-south-park-ontology-explainer:kind talismans-south-park-ontology-explainer:FiringKinds-domain ;
+    talismans-south-park-ontology-explainer:rule talismans-south-park-ontology-explainer:Rules-domain ;
+    talismans-south-park-ontology-explainer:target talismans-south-park-ontology-explainer:Randy-isA-Person ;
+    talismans-south-park-ontology-explainer:first talismans-south-park-ontology-explainer:Randy-isSiblingOf-Shelly .
+
+talismans-south-park-ontology-explainer:symmetric-Randy-isSiblingOf-Kyle-Kyle-isSiblingOf-Randy a talismans-south-park-ontology-explainer:Firings ;
+    erb:key "symmetric:Randy|isSiblingOf|Kyle>Kyle|isSiblingOf|Randy" ;
+    talismans-south-park-ontology-explainer:firingId "symmetric:Randy|isSiblingOf|Kyle>Kyle|isSiblingOf|Randy" ;
+    talismans-south-park-ontology-explainer:kind talismans-south-park-ontology-explainer:FiringKinds-symmetric ;
+    talismans-south-park-ontology-explainer:rule talismans-south-park-ontology-explainer:Rules-symmetric ;
+    talismans-south-park-ontology-explainer:target talismans-south-park-ontology-explainer:Kyle-isSiblingOf-Randy ;
+    talismans-south-park-ontology-explainer:first talismans-south-park-ontology-explainer:Randy-isSiblingOf-Kyle .
+
+talismans-south-park-ontology-explainer:domain-Randy-isSiblingOf-Kyle-Randy-isA-Person a talismans-south-park-ontology-explainer:Firings ;
+    erb:key "domain:Randy|isSiblingOf|Kyle>Randy|isA|Person" ;
+    talismans-south-park-ontology-explainer:firingId "domain:Randy|isSiblingOf|Kyle>Randy|isA|Person" ;
+    talismans-south-park-ontology-explainer:kind talismans-south-park-ontology-explainer:FiringKinds-domain ;
+    talismans-south-park-ontology-explainer:rule talismans-south-park-ontology-explainer:Rules-domain ;
+    talismans-south-park-ontology-explainer:target talismans-south-park-ontology-explainer:Randy-isA-Person ;
+    talismans-south-park-ontology-explainer:first talismans-south-park-ontology-explainer:Randy-isSiblingOf-Kyle .
+
+talismans-south-park-ontology-explainer:symmetric-Randy-isSiblingOf-SouthParkElementary-SouthParkElementary-isSiblingOf-Randy a talismans-south-park-ontology-explainer:Firings ;
+    erb:key "symmetric:Randy|isSiblingOf|SouthParkElementary>SouthParkElementary|isSiblingOf|Randy" ;
+    talismans-south-park-ontology-explainer:firingId "symmetric:Randy|isSiblingOf|SouthParkElementary>SouthParkElementary|isSiblingOf|Randy" ;
+    talismans-south-park-ontology-explainer:kind talismans-south-park-ontology-explainer:FiringKinds-symmetric ;
+    talismans-south-park-ontology-explainer:rule talismans-south-park-ontology-explainer:Rules-symmetric ;
+    talismans-south-park-ontology-explainer:target talismans-south-park-ontology-explainer:SouthParkElementary-isSiblingOf-Randy ;
+    talismans-south-park-ontology-explainer:first talismans-south-park-ontology-explainer:Randy-isSiblingOf-SouthParkElementary .
+
+talismans-south-park-ontology-explainer:domain-Randy-isSiblingOf-SouthParkElementary-Randy-isA-Person a talismans-south-park-ontology-explainer:Firings ;
+    erb:key "domain:Randy|isSiblingOf|SouthParkElementary>Randy|isA|Person" ;
+    talismans-south-park-ontology-explainer:firingId "domain:Randy|isSiblingOf|SouthParkElementary>Randy|isA|Person" ;
+    talismans-south-park-ontology-explainer:kind talismans-south-park-ontology-explainer:FiringKinds-domain ;
+    talismans-south-park-ontology-explainer:rule talismans-south-park-ontology-explainer:Rules-domain ;
+    talismans-south-park-ontology-explainer:target talismans-south-park-ontology-explainer:Randy-isA-Person ;
+    talismans-south-park-ontology-explainer:first talismans-south-park-ontology-explainer:Randy-isSiblingOf-SouthParkElementary .
+
+talismans-south-park-ontology-explainer:symmetric-Randy-isSiblingOf-NorthParkHigh-NorthParkHigh-isSiblingOf-Randy a talismans-south-park-ontology-explainer:Firings ;
+    erb:key "symmetric:Randy|isSiblingOf|NorthParkHigh>NorthParkHigh|isSiblingOf|Randy" ;
+    talismans-south-park-ontology-explainer:firingId "symmetric:Randy|isSiblingOf|NorthParkHigh>NorthParkHigh|isSiblingOf|Randy" ;
+    talismans-south-park-ontology-explainer:kind talismans-south-park-ontology-explainer:FiringKinds-symmetric ;
+    talismans-south-park-ontology-explainer:rule talismans-south-park-ontology-explainer:Rules-symmetric ;
+    talismans-south-park-ontology-explainer:target talismans-south-park-ontology-explainer:NorthParkHigh-isSiblingOf-Randy ;
+    talismans-south-park-ontology-explainer:first talismans-south-park-ontology-explainer:Randy-isSiblingOf-NorthParkHigh .
+
+talismans-south-park-ontology-explainer:domain-Randy-isSiblingOf-NorthParkHigh-Randy-isA-Person a talismans-south-park-ontology-explainer:Firings ;
+    erb:key "domain:Randy|isSiblingOf|NorthParkHigh>Randy|isA|Person" ;
+    talismans-south-park-ontology-explainer:firingId "domain:Randy|isSiblingOf|NorthParkHigh>Randy|isA|Person" ;
+    talismans-south-park-ontology-explainer:kind talismans-south-park-ontology-explainer:FiringKinds-domain ;
+    talismans-south-park-ontology-explainer:rule talismans-south-park-ontology-explainer:Rules-domain ;
+    talismans-south-park-ontology-explainer:target talismans-south-park-ontology-explainer:Randy-isA-Person ;
+    talismans-south-park-ontology-explainer:first talismans-south-park-ontology-explainer:Randy-isSiblingOf-NorthParkHigh .
+
+talismans-south-park-ontology-explainer:symmetric-Sharon-isSiblingOf-Marvin-Marvin-isSiblingOf-Sharon a talismans-south-park-ontology-explainer:Firings ;
+    erb:key "symmetric:Sharon|isSiblingOf|Marvin>Marvin|isSiblingOf|Sharon" ;
+    talismans-south-park-ontology-explainer:firingId "symmetric:Sharon|isSiblingOf|Marvin>Marvin|isSiblingOf|Sharon" ;
+    talismans-south-park-ontology-explainer:kind talismans-south-park-ontology-explainer:FiringKinds-symmetric ;
+    talismans-south-park-ontology-explainer:rule talismans-south-park-ontology-explainer:Rules-symmetric ;
+    talismans-south-park-ontology-explainer:target talismans-south-park-ontology-explainer:Marvin-isSiblingOf-Sharon ;
+    talismans-south-park-ontology-explainer:first talismans-south-park-ontology-explainer:Sharon-isSiblingOf-Marvin .
+
+talismans-south-park-ontology-explainer:domain-Sharon-isSiblingOf-Marvin-Sharon-isA-Person a talismans-south-park-ontology-explainer:Firings ;
+    erb:key "domain:Sharon|isSiblingOf|Marvin>Sharon|isA|Person" ;
+    talismans-south-park-ontology-explainer:firingId "domain:Sharon|isSiblingOf|Marvin>Sharon|isA|Person" ;
+    talismans-south-park-ontology-explainer:kind talismans-south-park-ontology-explainer:FiringKinds-domain ;
+    talismans-south-park-ontology-explainer:rule talismans-south-park-ontology-explainer:Rules-domain ;
+    talismans-south-park-ontology-explainer:target talismans-south-park-ontology-explainer:Sharon-isA-Person ;
+    talismans-south-park-ontology-explainer:first talismans-south-park-ontology-explainer:Sharon-isSiblingOf-Marvin .
+
+talismans-south-park-ontology-explainer:symmetric-Sharon-isSiblingOf-Randy-Randy-isSiblingOf-Sharon a talismans-south-park-ontology-explainer:Firings ;
+    erb:key "symmetric:Sharon|isSiblingOf|Randy>Randy|isSiblingOf|Sharon" ;
+    talismans-south-park-ontology-explainer:firingId "symmetric:Sharon|isSiblingOf|Randy>Randy|isSiblingOf|Sharon" ;
+    talismans-south-park-ontology-explainer:kind talismans-south-park-ontology-explainer:FiringKinds-symmetric ;
+    talismans-south-park-ontology-explainer:rule talismans-south-park-ontology-explainer:Rules-symmetric ;
+    talismans-south-park-ontology-explainer:target talismans-south-park-ontology-explainer:Randy-isSiblingOf-Sharon ;
+    talismans-south-park-ontology-explainer:first talismans-south-park-ontology-explainer:Sharon-isSiblingOf-Randy .
+
+talismans-south-park-ontology-explainer:domain-Sharon-isSiblingOf-Randy-Sharon-isA-Person a talismans-south-park-ontology-explainer:Firings ;
+    erb:key "domain:Sharon|isSiblingOf|Randy>Sharon|isA|Person" ;
+    talismans-south-park-ontology-explainer:firingId "domain:Sharon|isSiblingOf|Randy>Sharon|isA|Person" ;
+    talismans-south-park-ontology-explainer:kind talismans-south-park-ontology-explainer:FiringKinds-domain ;
+    talismans-south-park-ontology-explainer:rule talismans-south-park-ontology-explainer:Rules-domain ;
+    talismans-south-park-ontology-explainer:target talismans-south-park-ontology-explainer:Sharon-isA-Person ;
+    talismans-south-park-ontology-explainer:first talismans-south-park-ontology-explainer:Sharon-isSiblingOf-Randy .
+
+talismans-south-park-ontology-explainer:symmetric-Sharon-isSiblingOf-Stan-Stan-isSiblingOf-Sharon a talismans-south-park-ontology-explainer:Firings ;
+    erb:key "symmetric:Sharon|isSiblingOf|Stan>Stan|isSiblingOf|Sharon" ;
+    talismans-south-park-ontology-explainer:firingId "symmetric:Sharon|isSiblingOf|Stan>Stan|isSiblingOf|Sharon" ;
+    talismans-south-park-ontology-explainer:kind talismans-south-park-ontology-explainer:FiringKinds-symmetric ;
+    talismans-south-park-ontology-explainer:rule talismans-south-park-ontology-explainer:Rules-symmetric ;
+    talismans-south-park-ontology-explainer:target talismans-south-park-ontology-explainer:Stan-isSiblingOf-Sharon ;
+    talismans-south-park-ontology-explainer:first talismans-south-park-ontology-explainer:Sharon-isSiblingOf-Stan .
+
+talismans-south-park-ontology-explainer:domain-Sharon-isSiblingOf-Stan-Sharon-isA-Person a talismans-south-park-ontology-explainer:Firings ;
+    erb:key "domain:Sharon|isSiblingOf|Stan>Sharon|isA|Person" ;
+    talismans-south-park-ontology-explainer:firingId "domain:Sharon|isSiblingOf|Stan>Sharon|isA|Person" ;
+    talismans-south-park-ontology-explainer:kind talismans-south-park-ontology-explainer:FiringKinds-domain ;
+    talismans-south-park-ontology-explainer:rule talismans-south-park-ontology-explainer:Rules-domain ;
+    talismans-south-park-ontology-explainer:target talismans-south-park-ontology-explainer:Sharon-isA-Person ;
+    talismans-south-park-ontology-explainer:first talismans-south-park-ontology-explainer:Sharon-isSiblingOf-Stan .
+
+talismans-south-park-ontology-explainer:symmetric-Sharon-isSiblingOf-Shelly-Shelly-isSiblingOf-Sharon a talismans-south-park-ontology-explainer:Firings ;
+    erb:key "symmetric:Sharon|isSiblingOf|Shelly>Shelly|isSiblingOf|Sharon" ;
+    talismans-south-park-ontology-explainer:firingId "symmetric:Sharon|isSiblingOf|Shelly>Shelly|isSiblingOf|Sharon" ;
+    talismans-south-park-ontology-explainer:kind talismans-south-park-ontology-explainer:FiringKinds-symmetric ;
+    talismans-south-park-ontology-explainer:rule talismans-south-park-ontology-explainer:Rules-symmetric ;
+    talismans-south-park-ontology-explainer:target talismans-south-park-ontology-explainer:Shelly-isSiblingOf-Sharon ;
+    talismans-south-park-ontology-explainer:first talismans-south-park-ontology-explainer:Sharon-isSiblingOf-Shelly .
+
+talismans-south-park-ontology-explainer:domain-Sharon-isSiblingOf-Shelly-Sharon-isA-Person a talismans-south-park-ontology-explainer:Firings ;
+    erb:key "domain:Sharon|isSiblingOf|Shelly>Sharon|isA|Person" ;
+    talismans-south-park-ontology-explainer:firingId "domain:Sharon|isSiblingOf|Shelly>Sharon|isA|Person" ;
+    talismans-south-park-ontology-explainer:kind talismans-south-park-ontology-explainer:FiringKinds-domain ;
+    talismans-south-park-ontology-explainer:rule talismans-south-park-ontology-explainer:Rules-domain ;
+    talismans-south-park-ontology-explainer:target talismans-south-park-ontology-explainer:Sharon-isA-Person ;
+    talismans-south-park-ontology-explainer:first talismans-south-park-ontology-explainer:Sharon-isSiblingOf-Shelly .
+
+talismans-south-park-ontology-explainer:symmetric-Sharon-isSiblingOf-Kyle-Kyle-isSiblingOf-Sharon a talismans-south-park-ontology-explainer:Firings ;
+    erb:key "symmetric:Sharon|isSiblingOf|Kyle>Kyle|isSiblingOf|Sharon" ;
+    talismans-south-park-ontology-explainer:firingId "symmetric:Sharon|isSiblingOf|Kyle>Kyle|isSiblingOf|Sharon" ;
+    talismans-south-park-ontology-explainer:kind talismans-south-park-ontology-explainer:FiringKinds-symmetric ;
+    talismans-south-park-ontology-explainer:rule talismans-south-park-ontology-explainer:Rules-symmetric ;
+    talismans-south-park-ontology-explainer:target talismans-south-park-ontology-explainer:Kyle-isSiblingOf-Sharon ;
+    talismans-south-park-ontology-explainer:first talismans-south-park-ontology-explainer:Sharon-isSiblingOf-Kyle .
+
+talismans-south-park-ontology-explainer:domain-Sharon-isSiblingOf-Kyle-Sharon-isA-Person a talismans-south-park-ontology-explainer:Firings ;
+    erb:key "domain:Sharon|isSiblingOf|Kyle>Sharon|isA|Person" ;
+    talismans-south-park-ontology-explainer:firingId "domain:Sharon|isSiblingOf|Kyle>Sharon|isA|Person" ;
+    talismans-south-park-ontology-explainer:kind talismans-south-park-ontology-explainer:FiringKinds-domain ;
+    talismans-south-park-ontology-explainer:rule talismans-south-park-ontology-explainer:Rules-domain ;
+    talismans-south-park-ontology-explainer:target talismans-south-park-ontology-explainer:Sharon-isA-Person ;
+    talismans-south-park-ontology-explainer:first talismans-south-park-ontology-explainer:Sharon-isSiblingOf-Kyle .
+
+talismans-south-park-ontology-explainer:symmetric-Sharon-isSiblingOf-SouthParkElementary-SouthParkElementary-isSiblingOf-Sharon a talismans-south-park-ontology-explainer:Firings ;
+    erb:key "symmetric:Sharon|isSiblingOf|SouthParkElementary>SouthParkElementary|isSiblingOf|Sharon" ;
+    talismans-south-park-ontology-explainer:firingId "symmetric:Sharon|isSiblingOf|SouthParkElementary>SouthParkElementary|isSiblingOf|Sharon" ;
+    talismans-south-park-ontology-explainer:kind talismans-south-park-ontology-explainer:FiringKinds-symmetric ;
+    talismans-south-park-ontology-explainer:rule talismans-south-park-ontology-explainer:Rules-symmetric ;
+    talismans-south-park-ontology-explainer:target talismans-south-park-ontology-explainer:SouthParkElementary-isSiblingOf-Sharon ;
+    talismans-south-park-ontology-explainer:first talismans-south-park-ontology-explainer:Sharon-isSiblingOf-SouthParkElementary .
+
+talismans-south-park-ontology-explainer:domain-Sharon-isSiblingOf-SouthParkElementary-Sharon-isA-Person a talismans-south-park-ontology-explainer:Firings ;
+    erb:key "domain:Sharon|isSiblingOf|SouthParkElementary>Sharon|isA|Person" ;
+    talismans-south-park-ontology-explainer:firingId "domain:Sharon|isSiblingOf|SouthParkElementary>Sharon|isA|Person" ;
+    talismans-south-park-ontology-explainer:kind talismans-south-park-ontology-explainer:FiringKinds-domain ;
+    talismans-south-park-ontology-explainer:rule talismans-south-park-ontology-explainer:Rules-domain ;
+    talismans-south-park-ontology-explainer:target talismans-south-park-ontology-explainer:Sharon-isA-Person ;
+    talismans-south-park-ontology-explainer:first talismans-south-park-ontology-explainer:Sharon-isSiblingOf-SouthParkElementary .
+
+talismans-south-park-ontology-explainer:symmetric-Sharon-isSiblingOf-NorthParkHigh-NorthParkHigh-isSiblingOf-Sharon a talismans-south-park-ontology-explainer:Firings ;
+    erb:key "symmetric:Sharon|isSiblingOf|NorthParkHigh>NorthParkHigh|isSiblingOf|Sharon" ;
+    talismans-south-park-ontology-explainer:firingId "symmetric:Sharon|isSiblingOf|NorthParkHigh>NorthParkHigh|isSiblingOf|Sharon" ;
+    talismans-south-park-ontology-explainer:kind talismans-south-park-ontology-explainer:FiringKinds-symmetric ;
+    talismans-south-park-ontology-explainer:rule talismans-south-park-ontology-explainer:Rules-symmetric ;
+    talismans-south-park-ontology-explainer:target talismans-south-park-ontology-explainer:NorthParkHigh-isSiblingOf-Sharon ;
+    talismans-south-park-ontology-explainer:first talismans-south-park-ontology-explainer:Sharon-isSiblingOf-NorthParkHigh .
+
+talismans-south-park-ontology-explainer:domain-Sharon-isSiblingOf-NorthParkHigh-Sharon-isA-Person a talismans-south-park-ontology-explainer:Firings ;
+    erb:key "domain:Sharon|isSiblingOf|NorthParkHigh>Sharon|isA|Person" ;
+    talismans-south-park-ontology-explainer:firingId "domain:Sharon|isSiblingOf|NorthParkHigh>Sharon|isA|Person" ;
+    talismans-south-park-ontology-explainer:kind talismans-south-park-ontology-explainer:FiringKinds-domain ;
+    talismans-south-park-ontology-explainer:rule talismans-south-park-ontology-explainer:Rules-domain ;
+    talismans-south-park-ontology-explainer:target talismans-south-park-ontology-explainer:Sharon-isA-Person ;
+    talismans-south-park-ontology-explainer:first talismans-south-park-ontology-explainer:Sharon-isSiblingOf-NorthParkHigh .
+
+talismans-south-park-ontology-explainer:symmetric-Stan-isSiblingOf-Marvin-Marvin-isSiblingOf-Stan a talismans-south-park-ontology-explainer:Firings ;
+    erb:key "symmetric:Stan|isSiblingOf|Marvin>Marvin|isSiblingOf|Stan" ;
+    talismans-south-park-ontology-explainer:firingId "symmetric:Stan|isSiblingOf|Marvin>Marvin|isSiblingOf|Stan" ;
+    talismans-south-park-ontology-explainer:kind talismans-south-park-ontology-explainer:FiringKinds-symmetric ;
+    talismans-south-park-ontology-explainer:rule talismans-south-park-ontology-explainer:Rules-symmetric ;
+    talismans-south-park-ontology-explainer:target talismans-south-park-ontology-explainer:Marvin-isSiblingOf-Stan ;
+    talismans-south-park-ontology-explainer:first talismans-south-park-ontology-explainer:Stan-isSiblingOf-Marvin .
+
+talismans-south-park-ontology-explainer:domain-Stan-isSiblingOf-Marvin-Stan-isA-Person a talismans-south-park-ontology-explainer:Firings ;
+    erb:key "domain:Stan|isSiblingOf|Marvin>Stan|isA|Person" ;
+    talismans-south-park-ontology-explainer:firingId "domain:Stan|isSiblingOf|Marvin>Stan|isA|Person" ;
+    talismans-south-park-ontology-explainer:kind talismans-south-park-ontology-explainer:FiringKinds-domain ;
+    talismans-south-park-ontology-explainer:rule talismans-south-park-ontology-explainer:Rules-domain ;
+    talismans-south-park-ontology-explainer:target talismans-south-park-ontology-explainer:Stan-isA-Person ;
+    talismans-south-park-ontology-explainer:first talismans-south-park-ontology-explainer:Stan-isSiblingOf-Marvin .
+
+talismans-south-park-ontology-explainer:symmetric-Stan-isSiblingOf-Randy-Randy-isSiblingOf-Stan a talismans-south-park-ontology-explainer:Firings ;
+    erb:key "symmetric:Stan|isSiblingOf|Randy>Randy|isSiblingOf|Stan" ;
+    talismans-south-park-ontology-explainer:firingId "symmetric:Stan|isSiblingOf|Randy>Randy|isSiblingOf|Stan" ;
+    talismans-south-park-ontology-explainer:kind talismans-south-park-ontology-explainer:FiringKinds-symmetric ;
+    talismans-south-park-ontology-explainer:rule talismans-south-park-ontology-explainer:Rules-symmetric ;
+    talismans-south-park-ontology-explainer:target talismans-south-park-ontology-explainer:Randy-isSiblingOf-Stan ;
+    talismans-south-park-ontology-explainer:first talismans-south-park-ontology-explainer:Stan-isSiblingOf-Randy .
+
+talismans-south-park-ontology-explainer:domain-Stan-isSiblingOf-Randy-Stan-isA-Person a talismans-south-park-ontology-explainer:Firings ;
+    erb:key "domain:Stan|isSiblingOf|Randy>Stan|isA|Person" ;
+    talismans-south-park-ontology-explainer:firingId "domain:Stan|isSiblingOf|Randy>Stan|isA|Person" ;
+    talismans-south-park-ontology-explainer:kind talismans-south-park-ontology-explainer:FiringKinds-domain ;
+    talismans-south-park-ontology-explainer:rule talismans-south-park-ontology-explainer:Rules-domain ;
+    talismans-south-park-ontology-explainer:target talismans-south-park-ontology-explainer:Stan-isA-Person ;
+    talismans-south-park-ontology-explainer:first talismans-south-park-ontology-explainer:Stan-isSiblingOf-Randy .
+
+talismans-south-park-ontology-explainer:symmetric-Stan-isSiblingOf-Sharon-Sharon-isSiblingOf-Stan a talismans-south-park-ontology-explainer:Firings ;
+    erb:key "symmetric:Stan|isSiblingOf|Sharon>Sharon|isSiblingOf|Stan" ;
+    talismans-south-park-ontology-explainer:firingId "symmetric:Stan|isSiblingOf|Sharon>Sharon|isSiblingOf|Stan" ;
+    talismans-south-park-ontology-explainer:kind talismans-south-park-ontology-explainer:FiringKinds-symmetric ;
+    talismans-south-park-ontology-explainer:rule talismans-south-park-ontology-explainer:Rules-symmetric ;
+    talismans-south-park-ontology-explainer:target talismans-south-park-ontology-explainer:Sharon-isSiblingOf-Stan ;
+    talismans-south-park-ontology-explainer:first talismans-south-park-ontology-explainer:Stan-isSiblingOf-Sharon .
+
+talismans-south-park-ontology-explainer:domain-Stan-isSiblingOf-Sharon-Stan-isA-Person a talismans-south-park-ontology-explainer:Firings ;
+    erb:key "domain:Stan|isSiblingOf|Sharon>Stan|isA|Person" ;
+    talismans-south-park-ontology-explainer:firingId "domain:Stan|isSiblingOf|Sharon>Stan|isA|Person" ;
+    talismans-south-park-ontology-explainer:kind talismans-south-park-ontology-explainer:FiringKinds-domain ;
+    talismans-south-park-ontology-explainer:rule talismans-south-park-ontology-explainer:Rules-domain ;
+    talismans-south-park-ontology-explainer:target talismans-south-park-ontology-explainer:Stan-isA-Person ;
+    talismans-south-park-ontology-explainer:first talismans-south-park-ontology-explainer:Stan-isSiblingOf-Sharon .
+
+talismans-south-park-ontology-explainer:symmetric-Stan-isSiblingOf-Shelly-Shelly-isSiblingOf-Stan a talismans-south-park-ontology-explainer:Firings ;
+    erb:key "symmetric:Stan|isSiblingOf|Shelly>Shelly|isSiblingOf|Stan" ;
+    talismans-south-park-ontology-explainer:firingId "symmetric:Stan|isSiblingOf|Shelly>Shelly|isSiblingOf|Stan" ;
+    talismans-south-park-ontology-explainer:kind talismans-south-park-ontology-explainer:FiringKinds-symmetric ;
+    talismans-south-park-ontology-explainer:rule talismans-south-park-ontology-explainer:Rules-symmetric ;
+    talismans-south-park-ontology-explainer:target talismans-south-park-ontology-explainer:Shelly-isSiblingOf-Stan ;
+    talismans-south-park-ontology-explainer:first talismans-south-park-ontology-explainer:Stan-isSiblingOf-Shelly .
+
+talismans-south-park-ontology-explainer:domain-Stan-isSiblingOf-Shelly-Stan-isA-Person a talismans-south-park-ontology-explainer:Firings ;
+    erb:key "domain:Stan|isSiblingOf|Shelly>Stan|isA|Person" ;
+    talismans-south-park-ontology-explainer:firingId "domain:Stan|isSiblingOf|Shelly>Stan|isA|Person" ;
+    talismans-south-park-ontology-explainer:kind talismans-south-park-ontology-explainer:FiringKinds-domain ;
+    talismans-south-park-ontology-explainer:rule talismans-south-park-ontology-explainer:Rules-domain ;
+    talismans-south-park-ontology-explainer:target talismans-south-park-ontology-explainer:Stan-isA-Person ;
+    talismans-south-park-ontology-explainer:first talismans-south-park-ontology-explainer:Stan-isSiblingOf-Shelly .
+
+talismans-south-park-ontology-explainer:symmetric-Stan-isSiblingOf-Kyle-Kyle-isSiblingOf-Stan a talismans-south-park-ontology-explainer:Firings ;
+    erb:key "symmetric:Stan|isSiblingOf|Kyle>Kyle|isSiblingOf|Stan" ;
+    talismans-south-park-ontology-explainer:firingId "symmetric:Stan|isSiblingOf|Kyle>Kyle|isSiblingOf|Stan" ;
+    talismans-south-park-ontology-explainer:kind talismans-south-park-ontology-explainer:FiringKinds-symmetric ;
+    talismans-south-park-ontology-explainer:rule talismans-south-park-ontology-explainer:Rules-symmetric ;
+    talismans-south-park-ontology-explainer:target talismans-south-park-ontology-explainer:Kyle-isSiblingOf-Stan ;
+    talismans-south-park-ontology-explainer:first talismans-south-park-ontology-explainer:Stan-isSiblingOf-Kyle .
+
+talismans-south-park-ontology-explainer:domain-Stan-isSiblingOf-Kyle-Stan-isA-Person a talismans-south-park-ontology-explainer:Firings ;
+    erb:key "domain:Stan|isSiblingOf|Kyle>Stan|isA|Person" ;
+    talismans-south-park-ontology-explainer:firingId "domain:Stan|isSiblingOf|Kyle>Stan|isA|Person" ;
+    talismans-south-park-ontology-explainer:kind talismans-south-park-ontology-explainer:FiringKinds-domain ;
+    talismans-south-park-ontology-explainer:rule talismans-south-park-ontology-explainer:Rules-domain ;
+    talismans-south-park-ontology-explainer:target talismans-south-park-ontology-explainer:Stan-isA-Person ;
+    talismans-south-park-ontology-explainer:first talismans-south-park-ontology-explainer:Stan-isSiblingOf-Kyle .
+
+talismans-south-park-ontology-explainer:symmetric-Stan-isSiblingOf-SouthParkElementary-SouthParkElementary-isSiblingOf-Stan a talismans-south-park-ontology-explainer:Firings ;
+    erb:key "symmetric:Stan|isSiblingOf|SouthParkElementary>SouthParkElementary|isSiblingOf|Stan" ;
+    talismans-south-park-ontology-explainer:firingId "symmetric:Stan|isSiblingOf|SouthParkElementary>SouthParkElementary|isSiblingOf|Stan" ;
+    talismans-south-park-ontology-explainer:kind talismans-south-park-ontology-explainer:FiringKinds-symmetric ;
+    talismans-south-park-ontology-explainer:rule talismans-south-park-ontology-explainer:Rules-symmetric ;
+    talismans-south-park-ontology-explainer:target talismans-south-park-ontology-explainer:SouthParkElementary-isSiblingOf-Stan ;
+    talismans-south-park-ontology-explainer:first talismans-south-park-ontology-explainer:Stan-isSiblingOf-SouthParkElementary .
+
+talismans-south-park-ontology-explainer:domain-Stan-isSiblingOf-SouthParkElementary-Stan-isA-Person a talismans-south-park-ontology-explainer:Firings ;
+    erb:key "domain:Stan|isSiblingOf|SouthParkElementary>Stan|isA|Person" ;
+    talismans-south-park-ontology-explainer:firingId "domain:Stan|isSiblingOf|SouthParkElementary>Stan|isA|Person" ;
+    talismans-south-park-ontology-explainer:kind talismans-south-park-ontology-explainer:FiringKinds-domain ;
+    talismans-south-park-ontology-explainer:rule talismans-south-park-ontology-explainer:Rules-domain ;
+    talismans-south-park-ontology-explainer:target talismans-south-park-ontology-explainer:Stan-isA-Person ;
+    talismans-south-park-ontology-explainer:first talismans-south-park-ontology-explainer:Stan-isSiblingOf-SouthParkElementary .
+
+talismans-south-park-ontology-explainer:symmetric-Stan-isSiblingOf-NorthParkHigh-NorthParkHigh-isSiblingOf-Stan a talismans-south-park-ontology-explainer:Firings ;
+    erb:key "symmetric:Stan|isSiblingOf|NorthParkHigh>NorthParkHigh|isSiblingOf|Stan" ;
+    talismans-south-park-ontology-explainer:firingId "symmetric:Stan|isSiblingOf|NorthParkHigh>NorthParkHigh|isSiblingOf|Stan" ;
+    talismans-south-park-ontology-explainer:kind talismans-south-park-ontology-explainer:FiringKinds-symmetric ;
+    talismans-south-park-ontology-explainer:rule talismans-south-park-ontology-explainer:Rules-symmetric ;
+    talismans-south-park-ontology-explainer:target talismans-south-park-ontology-explainer:NorthParkHigh-isSiblingOf-Stan ;
+    talismans-south-park-ontology-explainer:first talismans-south-park-ontology-explainer:Stan-isSiblingOf-NorthParkHigh .
+
+talismans-south-park-ontology-explainer:domain-Stan-isSiblingOf-NorthParkHigh-Stan-isA-Person a talismans-south-park-ontology-explainer:Firings ;
+    erb:key "domain:Stan|isSiblingOf|NorthParkHigh>Stan|isA|Person" ;
+    talismans-south-park-ontology-explainer:firingId "domain:Stan|isSiblingOf|NorthParkHigh>Stan|isA|Person" ;
+    talismans-south-park-ontology-explainer:kind talismans-south-park-ontology-explainer:FiringKinds-domain ;
+    talismans-south-park-ontology-explainer:rule talismans-south-park-ontology-explainer:Rules-domain ;
+    talismans-south-park-ontology-explainer:target talismans-south-park-ontology-explainer:Stan-isA-Person ;
+    talismans-south-park-ontology-explainer:first talismans-south-park-ontology-explainer:Stan-isSiblingOf-NorthParkHigh .
+
+talismans-south-park-ontology-explainer:symmetric-Shelly-isSiblingOf-Marvin-Marvin-isSiblingOf-Shelly a talismans-south-park-ontology-explainer:Firings ;
+    erb:key "symmetric:Shelly|isSiblingOf|Marvin>Marvin|isSiblingOf|Shelly" ;
+    talismans-south-park-ontology-explainer:firingId "symmetric:Shelly|isSiblingOf|Marvin>Marvin|isSiblingOf|Shelly" ;
+    talismans-south-park-ontology-explainer:kind talismans-south-park-ontology-explainer:FiringKinds-symmetric ;
+    talismans-south-park-ontology-explainer:rule talismans-south-park-ontology-explainer:Rules-symmetric ;
+    talismans-south-park-ontology-explainer:target talismans-south-park-ontology-explainer:Marvin-isSiblingOf-Shelly ;
+    talismans-south-park-ontology-explainer:first talismans-south-park-ontology-explainer:Shelly-isSiblingOf-Marvin .
+
+talismans-south-park-ontology-explainer:domain-Shelly-isSiblingOf-Marvin-Shelly-isA-Person a talismans-south-park-ontology-explainer:Firings ;
+    erb:key "domain:Shelly|isSiblingOf|Marvin>Shelly|isA|Person" ;
+    talismans-south-park-ontology-explainer:firingId "domain:Shelly|isSiblingOf|Marvin>Shelly|isA|Person" ;
+    talismans-south-park-ontology-explainer:kind talismans-south-park-ontology-explainer:FiringKinds-domain ;
+    talismans-south-park-ontology-explainer:rule talismans-south-park-ontology-explainer:Rules-domain ;
+    talismans-south-park-ontology-explainer:target talismans-south-park-ontology-explainer:Shelly-isA-Person ;
+    talismans-south-park-ontology-explainer:first talismans-south-park-ontology-explainer:Shelly-isSiblingOf-Marvin .
+
+talismans-south-park-ontology-explainer:symmetric-Shelly-isSiblingOf-Randy-Randy-isSiblingOf-Shelly a talismans-south-park-ontology-explainer:Firings ;
+    erb:key "symmetric:Shelly|isSiblingOf|Randy>Randy|isSiblingOf|Shelly" ;
+    talismans-south-park-ontology-explainer:firingId "symmetric:Shelly|isSiblingOf|Randy>Randy|isSiblingOf|Shelly" ;
+    talismans-south-park-ontology-explainer:kind talismans-south-park-ontology-explainer:FiringKinds-symmetric ;
+    talismans-south-park-ontology-explainer:rule talismans-south-park-ontology-explainer:Rules-symmetric ;
+    talismans-south-park-ontology-explainer:target talismans-south-park-ontology-explainer:Randy-isSiblingOf-Shelly ;
+    talismans-south-park-ontology-explainer:first talismans-south-park-ontology-explainer:Shelly-isSiblingOf-Randy .
+
+talismans-south-park-ontology-explainer:domain-Shelly-isSiblingOf-Randy-Shelly-isA-Person a talismans-south-park-ontology-explainer:Firings ;
+    erb:key "domain:Shelly|isSiblingOf|Randy>Shelly|isA|Person" ;
+    talismans-south-park-ontology-explainer:firingId "domain:Shelly|isSiblingOf|Randy>Shelly|isA|Person" ;
+    talismans-south-park-ontology-explainer:kind talismans-south-park-ontology-explainer:FiringKinds-domain ;
+    talismans-south-park-ontology-explainer:rule talismans-south-park-ontology-explainer:Rules-domain ;
+    talismans-south-park-ontology-explainer:target talismans-south-park-ontology-explainer:Shelly-isA-Person ;
+    talismans-south-park-ontology-explainer:first talismans-south-park-ontology-explainer:Shelly-isSiblingOf-Randy .
+
+talismans-south-park-ontology-explainer:symmetric-Shelly-isSiblingOf-Sharon-Sharon-isSiblingOf-Shelly a talismans-south-park-ontology-explainer:Firings ;
+    erb:key "symmetric:Shelly|isSiblingOf|Sharon>Sharon|isSiblingOf|Shelly" ;
+    talismans-south-park-ontology-explainer:firingId "symmetric:Shelly|isSiblingOf|Sharon>Sharon|isSiblingOf|Shelly" ;
+    talismans-south-park-ontology-explainer:kind talismans-south-park-ontology-explainer:FiringKinds-symmetric ;
+    talismans-south-park-ontology-explainer:rule talismans-south-park-ontology-explainer:Rules-symmetric ;
+    talismans-south-park-ontology-explainer:target talismans-south-park-ontology-explainer:Sharon-isSiblingOf-Shelly ;
+    talismans-south-park-ontology-explainer:first talismans-south-park-ontology-explainer:Shelly-isSiblingOf-Sharon .
+
+talismans-south-park-ontology-explainer:domain-Shelly-isSiblingOf-Sharon-Shelly-isA-Person a talismans-south-park-ontology-explainer:Firings ;
+    erb:key "domain:Shelly|isSiblingOf|Sharon>Shelly|isA|Person" ;
+    talismans-south-park-ontology-explainer:firingId "domain:Shelly|isSiblingOf|Sharon>Shelly|isA|Person" ;
+    talismans-south-park-ontology-explainer:kind talismans-south-park-ontology-explainer:FiringKinds-domain ;
+    talismans-south-park-ontology-explainer:rule talismans-south-park-ontology-explainer:Rules-domain ;
+    talismans-south-park-ontology-explainer:target talismans-south-park-ontology-explainer:Shelly-isA-Person ;
+    talismans-south-park-ontology-explainer:first talismans-south-park-ontology-explainer:Shelly-isSiblingOf-Sharon .
+
+talismans-south-park-ontology-explainer:symmetric-Shelly-isSiblingOf-Stan-Stan-isSiblingOf-Shelly a talismans-south-park-ontology-explainer:Firings ;
+    erb:key "symmetric:Shelly|isSiblingOf|Stan>Stan|isSiblingOf|Shelly" ;
+    talismans-south-park-ontology-explainer:firingId "symmetric:Shelly|isSiblingOf|Stan>Stan|isSiblingOf|Shelly" ;
+    talismans-south-park-ontology-explainer:kind talismans-south-park-ontology-explainer:FiringKinds-symmetric ;
+    talismans-south-park-ontology-explainer:rule talismans-south-park-ontology-explainer:Rules-symmetric ;
+    talismans-south-park-ontology-explainer:target talismans-south-park-ontology-explainer:Stan-isSiblingOf-Shelly ;
+    talismans-south-park-ontology-explainer:first talismans-south-park-ontology-explainer:Shelly-isSiblingOf-Stan .
+
+talismans-south-park-ontology-explainer:domain-Shelly-isSiblingOf-Stan-Shelly-isA-Person a talismans-south-park-ontology-explainer:Firings ;
+    erb:key "domain:Shelly|isSiblingOf|Stan>Shelly|isA|Person" ;
+    talismans-south-park-ontology-explainer:firingId "domain:Shelly|isSiblingOf|Stan>Shelly|isA|Person" ;
+    talismans-south-park-ontology-explainer:kind talismans-south-park-ontology-explainer:FiringKinds-domain ;
+    talismans-south-park-ontology-explainer:rule talismans-south-park-ontology-explainer:Rules-domain ;
+    talismans-south-park-ontology-explainer:target talismans-south-park-ontology-explainer:Shelly-isA-Person ;
+    talismans-south-park-ontology-explainer:first talismans-south-park-ontology-explainer:Shelly-isSiblingOf-Stan .
+
+talismans-south-park-ontology-explainer:symmetric-Shelly-isSiblingOf-Kyle-Kyle-isSiblingOf-Shelly a talismans-south-park-ontology-explainer:Firings ;
+    erb:key "symmetric:Shelly|isSiblingOf|Kyle>Kyle|isSiblingOf|Shelly" ;
+    talismans-south-park-ontology-explainer:firingId "symmetric:Shelly|isSiblingOf|Kyle>Kyle|isSiblingOf|Shelly" ;
+    talismans-south-park-ontology-explainer:kind talismans-south-park-ontology-explainer:FiringKinds-symmetric ;
+    talismans-south-park-ontology-explainer:rule talismans-south-park-ontology-explainer:Rules-symmetric ;
+    talismans-south-park-ontology-explainer:target talismans-south-park-ontology-explainer:Kyle-isSiblingOf-Shelly ;
+    talismans-south-park-ontology-explainer:first talismans-south-park-ontology-explainer:Shelly-isSiblingOf-Kyle .
+
+talismans-south-park-ontology-explainer:domain-Shelly-isSiblingOf-Kyle-Shelly-isA-Person a talismans-south-park-ontology-explainer:Firings ;
+    erb:key "domain:Shelly|isSiblingOf|Kyle>Shelly|isA|Person" ;
+    talismans-south-park-ontology-explainer:firingId "domain:Shelly|isSiblingOf|Kyle>Shelly|isA|Person" ;
+    talismans-south-park-ontology-explainer:kind talismans-south-park-ontology-explainer:FiringKinds-domain ;
+    talismans-south-park-ontology-explainer:rule talismans-south-park-ontology-explainer:Rules-domain ;
+    talismans-south-park-ontology-explainer:target talismans-south-park-ontology-explainer:Shelly-isA-Person ;
+    talismans-south-park-ontology-explainer:first talismans-south-park-ontology-explainer:Shelly-isSiblingOf-Kyle .
+
+talismans-south-park-ontology-explainer:symmetric-Shelly-isSiblingOf-SouthParkElementary-SouthParkElementary-isSiblingOf-Shelly a talismans-south-park-ontology-explainer:Firings ;
+    erb:key "symmetric:Shelly|isSiblingOf|SouthParkElementary>SouthParkElementary|isSiblingOf|Shelly" ;
+    talismans-south-park-ontology-explainer:firingId "symmetric:Shelly|isSiblingOf|SouthParkElementary>SouthParkElementary|isSiblingOf|Shelly" ;
+    talismans-south-park-ontology-explainer:kind talismans-south-park-ontology-explainer:FiringKinds-symmetric ;
+    talismans-south-park-ontology-explainer:rule talismans-south-park-ontology-explainer:Rules-symmetric ;
+    talismans-south-park-ontology-explainer:target talismans-south-park-ontology-explainer:SouthParkElementary-isSiblingOf-Shelly ;
+    talismans-south-park-ontology-explainer:first talismans-south-park-ontology-explainer:Shelly-isSiblingOf-SouthParkElementary .
+
+talismans-south-park-ontology-explainer:domain-Shelly-isSiblingOf-SouthParkElementary-Shelly-isA-Person a talismans-south-park-ontology-explainer:Firings ;
+    erb:key "domain:Shelly|isSiblingOf|SouthParkElementary>Shelly|isA|Person" ;
+    talismans-south-park-ontology-explainer:firingId "domain:Shelly|isSiblingOf|SouthParkElementary>Shelly|isA|Person" ;
+    talismans-south-park-ontology-explainer:kind talismans-south-park-ontology-explainer:FiringKinds-domain ;
+    talismans-south-park-ontology-explainer:rule talismans-south-park-ontology-explainer:Rules-domain ;
+    talismans-south-park-ontology-explainer:target talismans-south-park-ontology-explainer:Shelly-isA-Person ;
+    talismans-south-park-ontology-explainer:first talismans-south-park-ontology-explainer:Shelly-isSiblingOf-SouthParkElementary .
+
+talismans-south-park-ontology-explainer:symmetric-Shelly-isSiblingOf-NorthParkHigh-NorthParkHigh-isSiblingOf-Shelly a talismans-south-park-ontology-explainer:Firings ;
+    erb:key "symmetric:Shelly|isSiblingOf|NorthParkHigh>NorthParkHigh|isSiblingOf|Shelly" ;
+    talismans-south-park-ontology-explainer:firingId "symmetric:Shelly|isSiblingOf|NorthParkHigh>NorthParkHigh|isSiblingOf|Shelly" ;
+    talismans-south-park-ontology-explainer:kind talismans-south-park-ontology-explainer:FiringKinds-symmetric ;
+    talismans-south-park-ontology-explainer:rule talismans-south-park-ontology-explainer:Rules-symmetric ;
+    talismans-south-park-ontology-explainer:target talismans-south-park-ontology-explainer:NorthParkHigh-isSiblingOf-Shelly ;
+    talismans-south-park-ontology-explainer:first talismans-south-park-ontology-explainer:Shelly-isSiblingOf-NorthParkHigh .
+
+talismans-south-park-ontology-explainer:domain-Shelly-isSiblingOf-NorthParkHigh-Shelly-isA-Person a talismans-south-park-ontology-explainer:Firings ;
+    erb:key "domain:Shelly|isSiblingOf|NorthParkHigh>Shelly|isA|Person" ;
+    talismans-south-park-ontology-explainer:firingId "domain:Shelly|isSiblingOf|NorthParkHigh>Shelly|isA|Person" ;
+    talismans-south-park-ontology-explainer:kind talismans-south-park-ontology-explainer:FiringKinds-domain ;
+    talismans-south-park-ontology-explainer:rule talismans-south-park-ontology-explainer:Rules-domain ;
+    talismans-south-park-ontology-explainer:target talismans-south-park-ontology-explainer:Shelly-isA-Person ;
+    talismans-south-park-ontology-explainer:first talismans-south-park-ontology-explainer:Shelly-isSiblingOf-NorthParkHigh .
+
+talismans-south-park-ontology-explainer:symmetric-Kyle-isSiblingOf-Marvin-Marvin-isSiblingOf-Kyle a talismans-south-park-ontology-explainer:Firings ;
+    erb:key "symmetric:Kyle|isSiblingOf|Marvin>Marvin|isSiblingOf|Kyle" ;
+    talismans-south-park-ontology-explainer:firingId "symmetric:Kyle|isSiblingOf|Marvin>Marvin|isSiblingOf|Kyle" ;
+    talismans-south-park-ontology-explainer:kind talismans-south-park-ontology-explainer:FiringKinds-symmetric ;
+    talismans-south-park-ontology-explainer:rule talismans-south-park-ontology-explainer:Rules-symmetric ;
+    talismans-south-park-ontology-explainer:target talismans-south-park-ontology-explainer:Marvin-isSiblingOf-Kyle ;
+    talismans-south-park-ontology-explainer:first talismans-south-park-ontology-explainer:Kyle-isSiblingOf-Marvin .
+
+talismans-south-park-ontology-explainer:domain-Kyle-isSiblingOf-Marvin-Kyle-isA-Person a talismans-south-park-ontology-explainer:Firings ;
+    erb:key "domain:Kyle|isSiblingOf|Marvin>Kyle|isA|Person" ;
+    talismans-south-park-ontology-explainer:firingId "domain:Kyle|isSiblingOf|Marvin>Kyle|isA|Person" ;
+    talismans-south-park-ontology-explainer:kind talismans-south-park-ontology-explainer:FiringKinds-domain ;
+    talismans-south-park-ontology-explainer:rule talismans-south-park-ontology-explainer:Rules-domain ;
+    talismans-south-park-ontology-explainer:target talismans-south-park-ontology-explainer:Kyle-isA-Person ;
+    talismans-south-park-ontology-explainer:first talismans-south-park-ontology-explainer:Kyle-isSiblingOf-Marvin .
+
+talismans-south-park-ontology-explainer:symmetric-Kyle-isSiblingOf-Randy-Randy-isSiblingOf-Kyle a talismans-south-park-ontology-explainer:Firings ;
+    erb:key "symmetric:Kyle|isSiblingOf|Randy>Randy|isSiblingOf|Kyle" ;
+    talismans-south-park-ontology-explainer:firingId "symmetric:Kyle|isSiblingOf|Randy>Randy|isSiblingOf|Kyle" ;
+    talismans-south-park-ontology-explainer:kind talismans-south-park-ontology-explainer:FiringKinds-symmetric ;
+    talismans-south-park-ontology-explainer:rule talismans-south-park-ontology-explainer:Rules-symmetric ;
+    talismans-south-park-ontology-explainer:target talismans-south-park-ontology-explainer:Randy-isSiblingOf-Kyle ;
+    talismans-south-park-ontology-explainer:first talismans-south-park-ontology-explainer:Kyle-isSiblingOf-Randy .
+
+talismans-south-park-ontology-explainer:domain-Kyle-isSiblingOf-Randy-Kyle-isA-Person a talismans-south-park-ontology-explainer:Firings ;
+    erb:key "domain:Kyle|isSiblingOf|Randy>Kyle|isA|Person" ;
+    talismans-south-park-ontology-explainer:firingId "domain:Kyle|isSiblingOf|Randy>Kyle|isA|Person" ;
+    talismans-south-park-ontology-explainer:kind talismans-south-park-ontology-explainer:FiringKinds-domain ;
+    talismans-south-park-ontology-explainer:rule talismans-south-park-ontology-explainer:Rules-domain ;
+    talismans-south-park-ontology-explainer:target talismans-south-park-ontology-explainer:Kyle-isA-Person ;
+    talismans-south-park-ontology-explainer:first talismans-south-park-ontology-explainer:Kyle-isSiblingOf-Randy .
+
+talismans-south-park-ontology-explainer:symmetric-Kyle-isSiblingOf-Sharon-Sharon-isSiblingOf-Kyle a talismans-south-park-ontology-explainer:Firings ;
+    erb:key "symmetric:Kyle|isSiblingOf|Sharon>Sharon|isSiblingOf|Kyle" ;
+    talismans-south-park-ontology-explainer:firingId "symmetric:Kyle|isSiblingOf|Sharon>Sharon|isSiblingOf|Kyle" ;
+    talismans-south-park-ontology-explainer:kind talismans-south-park-ontology-explainer:FiringKinds-symmetric ;
+    talismans-south-park-ontology-explainer:rule talismans-south-park-ontology-explainer:Rules-symmetric ;
+    talismans-south-park-ontology-explainer:target talismans-south-park-ontology-explainer:Sharon-isSiblingOf-Kyle ;
+    talismans-south-park-ontology-explainer:first talismans-south-park-ontology-explainer:Kyle-isSiblingOf-Sharon .
+
+talismans-south-park-ontology-explainer:domain-Kyle-isSiblingOf-Sharon-Kyle-isA-Person a talismans-south-park-ontology-explainer:Firings ;
+    erb:key "domain:Kyle|isSiblingOf|Sharon>Kyle|isA|Person" ;
+    talismans-south-park-ontology-explainer:firingId "domain:Kyle|isSiblingOf|Sharon>Kyle|isA|Person" ;
+    talismans-south-park-ontology-explainer:kind talismans-south-park-ontology-explainer:FiringKinds-domain ;
+    talismans-south-park-ontology-explainer:rule talismans-south-park-ontology-explainer:Rules-domain ;
+    talismans-south-park-ontology-explainer:target talismans-south-park-ontology-explainer:Kyle-isA-Person ;
+    talismans-south-park-ontology-explainer:first talismans-south-park-ontology-explainer:Kyle-isSiblingOf-Sharon .
+
+talismans-south-park-ontology-explainer:symmetric-Kyle-isSiblingOf-Stan-Stan-isSiblingOf-Kyle a talismans-south-park-ontology-explainer:Firings ;
+    erb:key "symmetric:Kyle|isSiblingOf|Stan>Stan|isSiblingOf|Kyle" ;
+    talismans-south-park-ontology-explainer:firingId "symmetric:Kyle|isSiblingOf|Stan>Stan|isSiblingOf|Kyle" ;
+    talismans-south-park-ontology-explainer:kind talismans-south-park-ontology-explainer:FiringKinds-symmetric ;
+    talismans-south-park-ontology-explainer:rule talismans-south-park-ontology-explainer:Rules-symmetric ;
+    talismans-south-park-ontology-explainer:target talismans-south-park-ontology-explainer:Stan-isSiblingOf-Kyle ;
+    talismans-south-park-ontology-explainer:first talismans-south-park-ontology-explainer:Kyle-isSiblingOf-Stan .
+
+talismans-south-park-ontology-explainer:domain-Kyle-isSiblingOf-Stan-Kyle-isA-Person a talismans-south-park-ontology-explainer:Firings ;
+    erb:key "domain:Kyle|isSiblingOf|Stan>Kyle|isA|Person" ;
+    talismans-south-park-ontology-explainer:firingId "domain:Kyle|isSiblingOf|Stan>Kyle|isA|Person" ;
+    talismans-south-park-ontology-explainer:kind talismans-south-park-ontology-explainer:FiringKinds-domain ;
+    talismans-south-park-ontology-explainer:rule talismans-south-park-ontology-explainer:Rules-domain ;
+    talismans-south-park-ontology-explainer:target talismans-south-park-ontology-explainer:Kyle-isA-Person ;
+    talismans-south-park-ontology-explainer:first talismans-south-park-ontology-explainer:Kyle-isSiblingOf-Stan .
+
+talismans-south-park-ontology-explainer:symmetric-Kyle-isSiblingOf-Shelly-Shelly-isSiblingOf-Kyle a talismans-south-park-ontology-explainer:Firings ;
+    erb:key "symmetric:Kyle|isSiblingOf|Shelly>Shelly|isSiblingOf|Kyle" ;
+    talismans-south-park-ontology-explainer:firingId "symmetric:Kyle|isSiblingOf|Shelly>Shelly|isSiblingOf|Kyle" ;
+    talismans-south-park-ontology-explainer:kind talismans-south-park-ontology-explainer:FiringKinds-symmetric ;
+    talismans-south-park-ontology-explainer:rule talismans-south-park-ontology-explainer:Rules-symmetric ;
+    talismans-south-park-ontology-explainer:target talismans-south-park-ontology-explainer:Shelly-isSiblingOf-Kyle ;
+    talismans-south-park-ontology-explainer:first talismans-south-park-ontology-explainer:Kyle-isSiblingOf-Shelly .
+
+talismans-south-park-ontology-explainer:domain-Kyle-isSiblingOf-Shelly-Kyle-isA-Person a talismans-south-park-ontology-explainer:Firings ;
+    erb:key "domain:Kyle|isSiblingOf|Shelly>Kyle|isA|Person" ;
+    talismans-south-park-ontology-explainer:firingId "domain:Kyle|isSiblingOf|Shelly>Kyle|isA|Person" ;
+    talismans-south-park-ontology-explainer:kind talismans-south-park-ontology-explainer:FiringKinds-domain ;
+    talismans-south-park-ontology-explainer:rule talismans-south-park-ontology-explainer:Rules-domain ;
+    talismans-south-park-ontology-explainer:target talismans-south-park-ontology-explainer:Kyle-isA-Person ;
+    talismans-south-park-ontology-explainer:first talismans-south-park-ontology-explainer:Kyle-isSiblingOf-Shelly .
+
+talismans-south-park-ontology-explainer:symmetric-Kyle-isSiblingOf-SouthParkElementary-SouthParkElementary-isSiblingOf-Kyle a talismans-south-park-ontology-explainer:Firings ;
+    erb:key "symmetric:Kyle|isSiblingOf|SouthParkElementary>SouthParkElementary|isSiblingOf|Kyle" ;
+    talismans-south-park-ontology-explainer:firingId "symmetric:Kyle|isSiblingOf|SouthParkElementary>SouthParkElementary|isSiblingOf|Kyle" ;
+    talismans-south-park-ontology-explainer:kind talismans-south-park-ontology-explainer:FiringKinds-symmetric ;
+    talismans-south-park-ontology-explainer:rule talismans-south-park-ontology-explainer:Rules-symmetric ;
+    talismans-south-park-ontology-explainer:target talismans-south-park-ontology-explainer:SouthParkElementary-isSiblingOf-Kyle ;
+    talismans-south-park-ontology-explainer:first talismans-south-park-ontology-explainer:Kyle-isSiblingOf-SouthParkElementary .
+
+talismans-south-park-ontology-explainer:domain-Kyle-isSiblingOf-SouthParkElementary-Kyle-isA-Person a talismans-south-park-ontology-explainer:Firings ;
+    erb:key "domain:Kyle|isSiblingOf|SouthParkElementary>Kyle|isA|Person" ;
+    talismans-south-park-ontology-explainer:firingId "domain:Kyle|isSiblingOf|SouthParkElementary>Kyle|isA|Person" ;
+    talismans-south-park-ontology-explainer:kind talismans-south-park-ontology-explainer:FiringKinds-domain ;
+    talismans-south-park-ontology-explainer:rule talismans-south-park-ontology-explainer:Rules-domain ;
+    talismans-south-park-ontology-explainer:target talismans-south-park-ontology-explainer:Kyle-isA-Person ;
+    talismans-south-park-ontology-explainer:first talismans-south-park-ontology-explainer:Kyle-isSiblingOf-SouthParkElementary .
+
+talismans-south-park-ontology-explainer:symmetric-Kyle-isSiblingOf-NorthParkHigh-NorthParkHigh-isSiblingOf-Kyle a talismans-south-park-ontology-explainer:Firings ;
+    erb:key "symmetric:Kyle|isSiblingOf|NorthParkHigh>NorthParkHigh|isSiblingOf|Kyle" ;
+    talismans-south-park-ontology-explainer:firingId "symmetric:Kyle|isSiblingOf|NorthParkHigh>NorthParkHigh|isSiblingOf|Kyle" ;
+    talismans-south-park-ontology-explainer:kind talismans-south-park-ontology-explainer:FiringKinds-symmetric ;
+    talismans-south-park-ontology-explainer:rule talismans-south-park-ontology-explainer:Rules-symmetric ;
+    talismans-south-park-ontology-explainer:target talismans-south-park-ontology-explainer:NorthParkHigh-isSiblingOf-Kyle ;
+    talismans-south-park-ontology-explainer:first talismans-south-park-ontology-explainer:Kyle-isSiblingOf-NorthParkHigh .
+
+talismans-south-park-ontology-explainer:domain-Kyle-isSiblingOf-NorthParkHigh-Kyle-isA-Person a talismans-south-park-ontology-explainer:Firings ;
+    erb:key "domain:Kyle|isSiblingOf|NorthParkHigh>Kyle|isA|Person" ;
+    talismans-south-park-ontology-explainer:firingId "domain:Kyle|isSiblingOf|NorthParkHigh>Kyle|isA|Person" ;
+    talismans-south-park-ontology-explainer:kind talismans-south-park-ontology-explainer:FiringKinds-domain ;
+    talismans-south-park-ontology-explainer:rule talismans-south-park-ontology-explainer:Rules-domain ;
+    talismans-south-park-ontology-explainer:target talismans-south-park-ontology-explainer:Kyle-isA-Person ;
+    talismans-south-park-ontology-explainer:first talismans-south-park-ontology-explainer:Kyle-isSiblingOf-NorthParkHigh .
+
+talismans-south-park-ontology-explainer:symmetric-SouthParkElementary-isSiblingOf-Marvin-Marvin-isSiblingOf-SouthParkElementary a talismans-south-park-ontology-explainer:Firings ;
+    erb:key "symmetric:SouthParkElementary|isSiblingOf|Marvin>Marvin|isSiblingOf|SouthParkElementary" ;
+    talismans-south-park-ontology-explainer:firingId "symmetric:SouthParkElementary|isSiblingOf|Marvin>Marvin|isSiblingOf|SouthParkElementary" ;
+    talismans-south-park-ontology-explainer:kind talismans-south-park-ontology-explainer:FiringKinds-symmetric ;
+    talismans-south-park-ontology-explainer:rule talismans-south-park-ontology-explainer:Rules-symmetric ;
+    talismans-south-park-ontology-explainer:target talismans-south-park-ontology-explainer:Marvin-isSiblingOf-SouthParkElementary ;
+    talismans-south-park-ontology-explainer:first talismans-south-park-ontology-explainer:SouthParkElementary-isSiblingOf-Marvin .
+
+talismans-south-park-ontology-explainer:domain-SouthParkElementary-isSiblingOf-Marvin-SouthParkElementary-isA-Person a talismans-south-park-ontology-explainer:Firings ;
+    erb:key "domain:SouthParkElementary|isSiblingOf|Marvin>SouthParkElementary|isA|Person" ;
+    talismans-south-park-ontology-explainer:firingId "domain:SouthParkElementary|isSiblingOf|Marvin>SouthParkElementary|isA|Person" ;
+    talismans-south-park-ontology-explainer:kind talismans-south-park-ontology-explainer:FiringKinds-domain ;
+    talismans-south-park-ontology-explainer:rule talismans-south-park-ontology-explainer:Rules-domain ;
+    talismans-south-park-ontology-explainer:target talismans-south-park-ontology-explainer:SouthParkElementary-isA-Person ;
+    talismans-south-park-ontology-explainer:first talismans-south-park-ontology-explainer:SouthParkElementary-isSiblingOf-Marvin .
+
+talismans-south-park-ontology-explainer:symmetric-SouthParkElementary-isSiblingOf-Randy-Randy-isSiblingOf-SouthParkElementary a talismans-south-park-ontology-explainer:Firings ;
+    erb:key "symmetric:SouthParkElementary|isSiblingOf|Randy>Randy|isSiblingOf|SouthParkElementary" ;
+    talismans-south-park-ontology-explainer:firingId "symmetric:SouthParkElementary|isSiblingOf|Randy>Randy|isSiblingOf|SouthParkElementary" ;
+    talismans-south-park-ontology-explainer:kind talismans-south-park-ontology-explainer:FiringKinds-symmetric ;
+    talismans-south-park-ontology-explainer:rule talismans-south-park-ontology-explainer:Rules-symmetric ;
+    talismans-south-park-ontology-explainer:target talismans-south-park-ontology-explainer:Randy-isSiblingOf-SouthParkElementary ;
+    talismans-south-park-ontology-explainer:first talismans-south-park-ontology-explainer:SouthParkElementary-isSiblingOf-Randy .
+
+talismans-south-park-ontology-explainer:domain-SouthParkElementary-isSiblingOf-Randy-SouthParkElementary-isA-Person a talismans-south-park-ontology-explainer:Firings ;
+    erb:key "domain:SouthParkElementary|isSiblingOf|Randy>SouthParkElementary|isA|Person" ;
+    talismans-south-park-ontology-explainer:firingId "domain:SouthParkElementary|isSiblingOf|Randy>SouthParkElementary|isA|Person" ;
+    talismans-south-park-ontology-explainer:kind talismans-south-park-ontology-explainer:FiringKinds-domain ;
+    talismans-south-park-ontology-explainer:rule talismans-south-park-ontology-explainer:Rules-domain ;
+    talismans-south-park-ontology-explainer:target talismans-south-park-ontology-explainer:SouthParkElementary-isA-Person ;
+    talismans-south-park-ontology-explainer:first talismans-south-park-ontology-explainer:SouthParkElementary-isSiblingOf-Randy .
+
+talismans-south-park-ontology-explainer:symmetric-SouthParkElementary-isSiblingOf-Sharon-Sharon-isSiblingOf-SouthParkElementary a talismans-south-park-ontology-explainer:Firings ;
+    erb:key "symmetric:SouthParkElementary|isSiblingOf|Sharon>Sharon|isSiblingOf|SouthParkElementary" ;
+    talismans-south-park-ontology-explainer:firingId "symmetric:SouthParkElementary|isSiblingOf|Sharon>Sharon|isSiblingOf|SouthParkElementary" ;
+    talismans-south-park-ontology-explainer:kind talismans-south-park-ontology-explainer:FiringKinds-symmetric ;
+    talismans-south-park-ontology-explainer:rule talismans-south-park-ontology-explainer:Rules-symmetric ;
+    talismans-south-park-ontology-explainer:target talismans-south-park-ontology-explainer:Sharon-isSiblingOf-SouthParkElementary ;
+    talismans-south-park-ontology-explainer:first talismans-south-park-ontology-explainer:SouthParkElementary-isSiblingOf-Sharon .
+
+talismans-south-park-ontology-explainer:domain-SouthParkElementary-isSiblingOf-Sharon-SouthParkElementary-isA-Person a talismans-south-park-ontology-explainer:Firings ;
+    erb:key "domain:SouthParkElementary|isSiblingOf|Sharon>SouthParkElementary|isA|Person" ;
+    talismans-south-park-ontology-explainer:firingId "domain:SouthParkElementary|isSiblingOf|Sharon>SouthParkElementary|isA|Person" ;
+    talismans-south-park-ontology-explainer:kind talismans-south-park-ontology-explainer:FiringKinds-domain ;
+    talismans-south-park-ontology-explainer:rule talismans-south-park-ontology-explainer:Rules-domain ;
+    talismans-south-park-ontology-explainer:target talismans-south-park-ontology-explainer:SouthParkElementary-isA-Person ;
+    talismans-south-park-ontology-explainer:first talismans-south-park-ontology-explainer:SouthParkElementary-isSiblingOf-Sharon .
+
+talismans-south-park-ontology-explainer:symmetric-SouthParkElementary-isSiblingOf-Stan-Stan-isSiblingOf-SouthParkElementary a talismans-south-park-ontology-explainer:Firings ;
+    erb:key "symmetric:SouthParkElementary|isSiblingOf|Stan>Stan|isSiblingOf|SouthParkElementary" ;
+    talismans-south-park-ontology-explainer:firingId "symmetric:SouthParkElementary|isSiblingOf|Stan>Stan|isSiblingOf|SouthParkElementary" ;
+    talismans-south-park-ontology-explainer:kind talismans-south-park-ontology-explainer:FiringKinds-symmetric ;
+    talismans-south-park-ontology-explainer:rule talismans-south-park-ontology-explainer:Rules-symmetric ;
+    talismans-south-park-ontology-explainer:target talismans-south-park-ontology-explainer:Stan-isSiblingOf-SouthParkElementary ;
+    talismans-south-park-ontology-explainer:first talismans-south-park-ontology-explainer:SouthParkElementary-isSiblingOf-Stan .
+
+talismans-south-park-ontology-explainer:domain-SouthParkElementary-isSiblingOf-Stan-SouthParkElementary-isA-Person a talismans-south-park-ontology-explainer:Firings ;
+    erb:key "domain:SouthParkElementary|isSiblingOf|Stan>SouthParkElementary|isA|Person" ;
+    talismans-south-park-ontology-explainer:firingId "domain:SouthParkElementary|isSiblingOf|Stan>SouthParkElementary|isA|Person" ;
+    talismans-south-park-ontology-explainer:kind talismans-south-park-ontology-explainer:FiringKinds-domain ;
+    talismans-south-park-ontology-explainer:rule talismans-south-park-ontology-explainer:Rules-domain ;
+    talismans-south-park-ontology-explainer:target talismans-south-park-ontology-explainer:SouthParkElementary-isA-Person ;
+    talismans-south-park-ontology-explainer:first talismans-south-park-ontology-explainer:SouthParkElementary-isSiblingOf-Stan .
+
+talismans-south-park-ontology-explainer:symmetric-SouthParkElementary-isSiblingOf-Shelly-Shelly-isSiblingOf-SouthParkElementary a talismans-south-park-ontology-explainer:Firings ;
+    erb:key "symmetric:SouthParkElementary|isSiblingOf|Shelly>Shelly|isSiblingOf|SouthParkElementary" ;
+    talismans-south-park-ontology-explainer:firingId "symmetric:SouthParkElementary|isSiblingOf|Shelly>Shelly|isSiblingOf|SouthParkElementary" ;
+    talismans-south-park-ontology-explainer:kind talismans-south-park-ontology-explainer:FiringKinds-symmetric ;
+    talismans-south-park-ontology-explainer:rule talismans-south-park-ontology-explainer:Rules-symmetric ;
+    talismans-south-park-ontology-explainer:target talismans-south-park-ontology-explainer:Shelly-isSiblingOf-SouthParkElementary ;
+    talismans-south-park-ontology-explainer:first talismans-south-park-ontology-explainer:SouthParkElementary-isSiblingOf-Shelly .
+
+talismans-south-park-ontology-explainer:domain-SouthParkElementary-isSiblingOf-Shelly-SouthParkElementary-isA-Person a talismans-south-park-ontology-explainer:Firings ;
+    erb:key "domain:SouthParkElementary|isSiblingOf|Shelly>SouthParkElementary|isA|Person" ;
+    talismans-south-park-ontology-explainer:firingId "domain:SouthParkElementary|isSiblingOf|Shelly>SouthParkElementary|isA|Person" ;
+    talismans-south-park-ontology-explainer:kind talismans-south-park-ontology-explainer:FiringKinds-domain ;
+    talismans-south-park-ontology-explainer:rule talismans-south-park-ontology-explainer:Rules-domain ;
+    talismans-south-park-ontology-explainer:target talismans-south-park-ontology-explainer:SouthParkElementary-isA-Person ;
+    talismans-south-park-ontology-explainer:first talismans-south-park-ontology-explainer:SouthParkElementary-isSiblingOf-Shelly .
+
+talismans-south-park-ontology-explainer:symmetric-SouthParkElementary-isSiblingOf-Kyle-Kyle-isSiblingOf-SouthParkElementary a talismans-south-park-ontology-explainer:Firings ;
+    erb:key "symmetric:SouthParkElementary|isSiblingOf|Kyle>Kyle|isSiblingOf|SouthParkElementary" ;
+    talismans-south-park-ontology-explainer:firingId "symmetric:SouthParkElementary|isSiblingOf|Kyle>Kyle|isSiblingOf|SouthParkElementary" ;
+    talismans-south-park-ontology-explainer:kind talismans-south-park-ontology-explainer:FiringKinds-symmetric ;
+    talismans-south-park-ontology-explainer:rule talismans-south-park-ontology-explainer:Rules-symmetric ;
+    talismans-south-park-ontology-explainer:target talismans-south-park-ontology-explainer:Kyle-isSiblingOf-SouthParkElementary ;
+    talismans-south-park-ontology-explainer:first talismans-south-park-ontology-explainer:SouthParkElementary-isSiblingOf-Kyle .
+
+talismans-south-park-ontology-explainer:domain-SouthParkElementary-isSiblingOf-Kyle-SouthParkElementary-isA-Person a talismans-south-park-ontology-explainer:Firings ;
+    erb:key "domain:SouthParkElementary|isSiblingOf|Kyle>SouthParkElementary|isA|Person" ;
+    talismans-south-park-ontology-explainer:firingId "domain:SouthParkElementary|isSiblingOf|Kyle>SouthParkElementary|isA|Person" ;
+    talismans-south-park-ontology-explainer:kind talismans-south-park-ontology-explainer:FiringKinds-domain ;
+    talismans-south-park-ontology-explainer:rule talismans-south-park-ontology-explainer:Rules-domain ;
+    talismans-south-park-ontology-explainer:target talismans-south-park-ontology-explainer:SouthParkElementary-isA-Person ;
+    talismans-south-park-ontology-explainer:first talismans-south-park-ontology-explainer:SouthParkElementary-isSiblingOf-Kyle .
+
+talismans-south-park-ontology-explainer:symmetric-SouthParkElementary-isSiblingOf-NorthParkHigh-NorthParkHigh-isSiblingOf-SouthParkElementary a talismans-south-park-ontology-explainer:Firings ;
+    erb:key "symmetric:SouthParkElementary|isSiblingOf|NorthParkHigh>NorthParkHigh|isSiblingOf|SouthParkElementary" ;
+    talismans-south-park-ontology-explainer:firingId "symmetric:SouthParkElementary|isSiblingOf|NorthParkHigh>NorthParkHigh|isSiblingOf|SouthParkElementary" ;
+    talismans-south-park-ontology-explainer:kind talismans-south-park-ontology-explainer:FiringKinds-symmetric ;
+    talismans-south-park-ontology-explainer:rule talismans-south-park-ontology-explainer:Rules-symmetric ;
+    talismans-south-park-ontology-explainer:target talismans-south-park-ontology-explainer:NorthParkHigh-isSiblingOf-SouthParkElementary ;
+    talismans-south-park-ontology-explainer:first talismans-south-park-ontology-explainer:SouthParkElementary-isSiblingOf-NorthParkHigh .
+
+talismans-south-park-ontology-explainer:domain-SouthParkElementary-isSiblingOf-NorthParkHigh-SouthParkElementary-isA-Person a talismans-south-park-ontology-explainer:Firings ;
+    erb:key "domain:SouthParkElementary|isSiblingOf|NorthParkHigh>SouthParkElementary|isA|Person" ;
+    talismans-south-park-ontology-explainer:firingId "domain:SouthParkElementary|isSiblingOf|NorthParkHigh>SouthParkElementary|isA|Person" ;
+    talismans-south-park-ontology-explainer:kind talismans-south-park-ontology-explainer:FiringKinds-domain ;
+    talismans-south-park-ontology-explainer:rule talismans-south-park-ontology-explainer:Rules-domain ;
+    talismans-south-park-ontology-explainer:target talismans-south-park-ontology-explainer:SouthParkElementary-isA-Person ;
+    talismans-south-park-ontology-explainer:first talismans-south-park-ontology-explainer:SouthParkElementary-isSiblingOf-NorthParkHigh .
+
+talismans-south-park-ontology-explainer:symmetric-NorthParkHigh-isSiblingOf-Marvin-Marvin-isSiblingOf-NorthParkHigh a talismans-south-park-ontology-explainer:Firings ;
+    erb:key "symmetric:NorthParkHigh|isSiblingOf|Marvin>Marvin|isSiblingOf|NorthParkHigh" ;
+    talismans-south-park-ontology-explainer:firingId "symmetric:NorthParkHigh|isSiblingOf|Marvin>Marvin|isSiblingOf|NorthParkHigh" ;
+    talismans-south-park-ontology-explainer:kind talismans-south-park-ontology-explainer:FiringKinds-symmetric ;
+    talismans-south-park-ontology-explainer:rule talismans-south-park-ontology-explainer:Rules-symmetric ;
+    talismans-south-park-ontology-explainer:target talismans-south-park-ontology-explainer:Marvin-isSiblingOf-NorthParkHigh ;
+    talismans-south-park-ontology-explainer:first talismans-south-park-ontology-explainer:NorthParkHigh-isSiblingOf-Marvin .
+
+talismans-south-park-ontology-explainer:domain-NorthParkHigh-isSiblingOf-Marvin-NorthParkHigh-isA-Person a talismans-south-park-ontology-explainer:Firings ;
+    erb:key "domain:NorthParkHigh|isSiblingOf|Marvin>NorthParkHigh|isA|Person" ;
+    talismans-south-park-ontology-explainer:firingId "domain:NorthParkHigh|isSiblingOf|Marvin>NorthParkHigh|isA|Person" ;
+    talismans-south-park-ontology-explainer:kind talismans-south-park-ontology-explainer:FiringKinds-domain ;
+    talismans-south-park-ontology-explainer:rule talismans-south-park-ontology-explainer:Rules-domain ;
+    talismans-south-park-ontology-explainer:target talismans-south-park-ontology-explainer:NorthParkHigh-isA-Person ;
+    talismans-south-park-ontology-explainer:first talismans-south-park-ontology-explainer:NorthParkHigh-isSiblingOf-Marvin .
+
+talismans-south-park-ontology-explainer:symmetric-NorthParkHigh-isSiblingOf-Randy-Randy-isSiblingOf-NorthParkHigh a talismans-south-park-ontology-explainer:Firings ;
+    erb:key "symmetric:NorthParkHigh|isSiblingOf|Randy>Randy|isSiblingOf|NorthParkHigh" ;
+    talismans-south-park-ontology-explainer:firingId "symmetric:NorthParkHigh|isSiblingOf|Randy>Randy|isSiblingOf|NorthParkHigh" ;
+    talismans-south-park-ontology-explainer:kind talismans-south-park-ontology-explainer:FiringKinds-symmetric ;
+    talismans-south-park-ontology-explainer:rule talismans-south-park-ontology-explainer:Rules-symmetric ;
+    talismans-south-park-ontology-explainer:target talismans-south-park-ontology-explainer:Randy-isSiblingOf-NorthParkHigh ;
+    talismans-south-park-ontology-explainer:first talismans-south-park-ontology-explainer:NorthParkHigh-isSiblingOf-Randy .
+
+talismans-south-park-ontology-explainer:domain-NorthParkHigh-isSiblingOf-Randy-NorthParkHigh-isA-Person a talismans-south-park-ontology-explainer:Firings ;
+    erb:key "domain:NorthParkHigh|isSiblingOf|Randy>NorthParkHigh|isA|Person" ;
+    talismans-south-park-ontology-explainer:firingId "domain:NorthParkHigh|isSiblingOf|Randy>NorthParkHigh|isA|Person" ;
+    talismans-south-park-ontology-explainer:kind talismans-south-park-ontology-explainer:FiringKinds-domain ;
+    talismans-south-park-ontology-explainer:rule talismans-south-park-ontology-explainer:Rules-domain ;
+    talismans-south-park-ontology-explainer:target talismans-south-park-ontology-explainer:NorthParkHigh-isA-Person ;
+    talismans-south-park-ontology-explainer:first talismans-south-park-ontology-explainer:NorthParkHigh-isSiblingOf-Randy .
+
+talismans-south-park-ontology-explainer:symmetric-NorthParkHigh-isSiblingOf-Sharon-Sharon-isSiblingOf-NorthParkHigh a talismans-south-park-ontology-explainer:Firings ;
+    erb:key "symmetric:NorthParkHigh|isSiblingOf|Sharon>Sharon|isSiblingOf|NorthParkHigh" ;
+    talismans-south-park-ontology-explainer:firingId "symmetric:NorthParkHigh|isSiblingOf|Sharon>Sharon|isSiblingOf|NorthParkHigh" ;
+    talismans-south-park-ontology-explainer:kind talismans-south-park-ontology-explainer:FiringKinds-symmetric ;
+    talismans-south-park-ontology-explainer:rule talismans-south-park-ontology-explainer:Rules-symmetric ;
+    talismans-south-park-ontology-explainer:target talismans-south-park-ontology-explainer:Sharon-isSiblingOf-NorthParkHigh ;
+    talismans-south-park-ontology-explainer:first talismans-south-park-ontology-explainer:NorthParkHigh-isSiblingOf-Sharon .
+
+talismans-south-park-ontology-explainer:domain-NorthParkHigh-isSiblingOf-Sharon-NorthParkHigh-isA-Person a talismans-south-park-ontology-explainer:Firings ;
+    erb:key "domain:NorthParkHigh|isSiblingOf|Sharon>NorthParkHigh|isA|Person" ;
+    talismans-south-park-ontology-explainer:firingId "domain:NorthParkHigh|isSiblingOf|Sharon>NorthParkHigh|isA|Person" ;
+    talismans-south-park-ontology-explainer:kind talismans-south-park-ontology-explainer:FiringKinds-domain ;
+    talismans-south-park-ontology-explainer:rule talismans-south-park-ontology-explainer:Rules-domain ;
+    talismans-south-park-ontology-explainer:target talismans-south-park-ontology-explainer:NorthParkHigh-isA-Person ;
+    talismans-south-park-ontology-explainer:first talismans-south-park-ontology-explainer:NorthParkHigh-isSiblingOf-Sharon .
+
+talismans-south-park-ontology-explainer:symmetric-NorthParkHigh-isSiblingOf-Stan-Stan-isSiblingOf-NorthParkHigh a talismans-south-park-ontology-explainer:Firings ;
+    erb:key "symmetric:NorthParkHigh|isSiblingOf|Stan>Stan|isSiblingOf|NorthParkHigh" ;
+    talismans-south-park-ontology-explainer:firingId "symmetric:NorthParkHigh|isSiblingOf|Stan>Stan|isSiblingOf|NorthParkHigh" ;
+    talismans-south-park-ontology-explainer:kind talismans-south-park-ontology-explainer:FiringKinds-symmetric ;
+    talismans-south-park-ontology-explainer:rule talismans-south-park-ontology-explainer:Rules-symmetric ;
+    talismans-south-park-ontology-explainer:target talismans-south-park-ontology-explainer:Stan-isSiblingOf-NorthParkHigh ;
+    talismans-south-park-ontology-explainer:first talismans-south-park-ontology-explainer:NorthParkHigh-isSiblingOf-Stan .
+
+talismans-south-park-ontology-explainer:domain-NorthParkHigh-isSiblingOf-Stan-NorthParkHigh-isA-Person a talismans-south-park-ontology-explainer:Firings ;
+    erb:key "domain:NorthParkHigh|isSiblingOf|Stan>NorthParkHigh|isA|Person" ;
+    talismans-south-park-ontology-explainer:firingId "domain:NorthParkHigh|isSiblingOf|Stan>NorthParkHigh|isA|Person" ;
+    talismans-south-park-ontology-explainer:kind talismans-south-park-ontology-explainer:FiringKinds-domain ;
+    talismans-south-park-ontology-explainer:rule talismans-south-park-ontology-explainer:Rules-domain ;
+    talismans-south-park-ontology-explainer:target talismans-south-park-ontology-explainer:NorthParkHigh-isA-Person ;
+    talismans-south-park-ontology-explainer:first talismans-south-park-ontology-explainer:NorthParkHigh-isSiblingOf-Stan .
+
+talismans-south-park-ontology-explainer:symmetric-NorthParkHigh-isSiblingOf-Shelly-Shelly-isSiblingOf-NorthParkHigh a talismans-south-park-ontology-explainer:Firings ;
+    erb:key "symmetric:NorthParkHigh|isSiblingOf|Shelly>Shelly|isSiblingOf|NorthParkHigh" ;
+    talismans-south-park-ontology-explainer:firingId "symmetric:NorthParkHigh|isSiblingOf|Shelly>Shelly|isSiblingOf|NorthParkHigh" ;
+    talismans-south-park-ontology-explainer:kind talismans-south-park-ontology-explainer:FiringKinds-symmetric ;
+    talismans-south-park-ontology-explainer:rule talismans-south-park-ontology-explainer:Rules-symmetric ;
+    talismans-south-park-ontology-explainer:target talismans-south-park-ontology-explainer:Shelly-isSiblingOf-NorthParkHigh ;
+    talismans-south-park-ontology-explainer:first talismans-south-park-ontology-explainer:NorthParkHigh-isSiblingOf-Shelly .
+
+talismans-south-park-ontology-explainer:domain-NorthParkHigh-isSiblingOf-Shelly-NorthParkHigh-isA-Person a talismans-south-park-ontology-explainer:Firings ;
+    erb:key "domain:NorthParkHigh|isSiblingOf|Shelly>NorthParkHigh|isA|Person" ;
+    talismans-south-park-ontology-explainer:firingId "domain:NorthParkHigh|isSiblingOf|Shelly>NorthParkHigh|isA|Person" ;
+    talismans-south-park-ontology-explainer:kind talismans-south-park-ontology-explainer:FiringKinds-domain ;
+    talismans-south-park-ontology-explainer:rule talismans-south-park-ontology-explainer:Rules-domain ;
+    talismans-south-park-ontology-explainer:target talismans-south-park-ontology-explainer:NorthParkHigh-isA-Person ;
+    talismans-south-park-ontology-explainer:first talismans-south-park-ontology-explainer:NorthParkHigh-isSiblingOf-Shelly .
+
+talismans-south-park-ontology-explainer:symmetric-NorthParkHigh-isSiblingOf-Kyle-Kyle-isSiblingOf-NorthParkHigh a talismans-south-park-ontology-explainer:Firings ;
+    erb:key "symmetric:NorthParkHigh|isSiblingOf|Kyle>Kyle|isSiblingOf|NorthParkHigh" ;
+    talismans-south-park-ontology-explainer:firingId "symmetric:NorthParkHigh|isSiblingOf|Kyle>Kyle|isSiblingOf|NorthParkHigh" ;
+    talismans-south-park-ontology-explainer:kind talismans-south-park-ontology-explainer:FiringKinds-symmetric ;
+    talismans-south-park-ontology-explainer:rule talismans-south-park-ontology-explainer:Rules-symmetric ;
+    talismans-south-park-ontology-explainer:target talismans-south-park-ontology-explainer:Kyle-isSiblingOf-NorthParkHigh ;
+    talismans-south-park-ontology-explainer:first talismans-south-park-ontology-explainer:NorthParkHigh-isSiblingOf-Kyle .
+
+talismans-south-park-ontology-explainer:domain-NorthParkHigh-isSiblingOf-Kyle-NorthParkHigh-isA-Person a talismans-south-park-ontology-explainer:Firings ;
+    erb:key "domain:NorthParkHigh|isSiblingOf|Kyle>NorthParkHigh|isA|Person" ;
+    talismans-south-park-ontology-explainer:firingId "domain:NorthParkHigh|isSiblingOf|Kyle>NorthParkHigh|isA|Person" ;
+    talismans-south-park-ontology-explainer:kind talismans-south-park-ontology-explainer:FiringKinds-domain ;
+    talismans-south-park-ontology-explainer:rule talismans-south-park-ontology-explainer:Rules-domain ;
+    talismans-south-park-ontology-explainer:target talismans-south-park-ontology-explainer:NorthParkHigh-isA-Person ;
+    talismans-south-park-ontology-explainer:first talismans-south-park-ontology-explainer:NorthParkHigh-isSiblingOf-Kyle .
+
+talismans-south-park-ontology-explainer:symmetric-NorthParkHigh-isSiblingOf-SouthParkElementary-SouthParkElementary-isSiblingOf-NorthParkHigh a talismans-south-park-ontology-explainer:Firings ;
+    erb:key "symmetric:NorthParkHigh|isSiblingOf|SouthParkElementary>SouthParkElementary|isSiblingOf|NorthParkHigh" ;
+    talismans-south-park-ontology-explainer:firingId "symmetric:NorthParkHigh|isSiblingOf|SouthParkElementary>SouthParkElementary|isSiblingOf|NorthParkHigh" ;
+    talismans-south-park-ontology-explainer:kind talismans-south-park-ontology-explainer:FiringKinds-symmetric ;
+    talismans-south-park-ontology-explainer:rule talismans-south-park-ontology-explainer:Rules-symmetric ;
+    talismans-south-park-ontology-explainer:target talismans-south-park-ontology-explainer:SouthParkElementary-isSiblingOf-NorthParkHigh ;
+    talismans-south-park-ontology-explainer:first talismans-south-park-ontology-explainer:NorthParkHigh-isSiblingOf-SouthParkElementary .
+
+talismans-south-park-ontology-explainer:domain-NorthParkHigh-isSiblingOf-SouthParkElementary-NorthParkHigh-isA-Person a talismans-south-park-ontology-explainer:Firings ;
+    erb:key "domain:NorthParkHigh|isSiblingOf|SouthParkElementary>NorthParkHigh|isA|Person" ;
+    talismans-south-park-ontology-explainer:firingId "domain:NorthParkHigh|isSiblingOf|SouthParkElementary>NorthParkHigh|isA|Person" ;
+    talismans-south-park-ontology-explainer:kind talismans-south-park-ontology-explainer:FiringKinds-domain ;
+    talismans-south-park-ontology-explainer:rule talismans-south-park-ontology-explainer:Rules-domain ;
+    talismans-south-park-ontology-explainer:target talismans-south-park-ontology-explainer:NorthParkHigh-isA-Person ;
+    talismans-south-park-ontology-explainer:first talismans-south-park-ontology-explainer:NorthParkHigh-isSiblingOf-SouthParkElementary .
+
+talismans-south-park-ontology-explainer:domain-Shelly-isJuggler-true-Shelly-isA-Person a talismans-south-park-ontology-explainer:Firings ;
+    erb:key "domain:Shelly|isJuggler|true>Shelly|isA|Person" ;
+    talismans-south-park-ontology-explainer:firingId "domain:Shelly|isJuggler|true>Shelly|isA|Person" ;
+    talismans-south-park-ontology-explainer:kind talismans-south-park-ontology-explainer:FiringKinds-domain ;
+    talismans-south-park-ontology-explainer:rule talismans-south-park-ontology-explainer:Rules-domain ;
+    talismans-south-park-ontology-explainer:target talismans-south-park-ontology-explainer:Shelly-isA-Person ;
+    talismans-south-park-ontology-explainer:first talismans-south-park-ontology-explainer:Shelly-isJuggler-true .
+
+talismans-south-park-ontology-explainer:domain-Stan-hasFavoriteColor-royalblue-Stan-isA-Person a talismans-south-park-ontology-explainer:Firings ;
+    erb:key "domain:Stan|hasFavoriteColor|royalblue>Stan|isA|Person" ;
+    talismans-south-park-ontology-explainer:firingId "domain:Stan|hasFavoriteColor|royalblue>Stan|isA|Person" ;
+    talismans-south-park-ontology-explainer:kind talismans-south-park-ontology-explainer:FiringKinds-domain ;
+    talismans-south-park-ontology-explainer:rule talismans-south-park-ontology-explainer:Rules-domain ;
+    talismans-south-park-ontology-explainer:target talismans-south-park-ontology-explainer:Stan-isA-Person ;
+    talismans-south-park-ontology-explainer:first talismans-south-park-ontology-explainer:Stan-hasFavoriteColor-royalblue .
+
+talismans-south-park-ontology-explainer:domain-Kyle-hasFavoriteColor-green-Kyle-isA-Person a talismans-south-park-ontology-explainer:Firings ;
+    erb:key "domain:Kyle|hasFavoriteColor|green>Kyle|isA|Person" ;
+    talismans-south-park-ontology-explainer:firingId "domain:Kyle|hasFavoriteColor|green>Kyle|isA|Person" ;
+    talismans-south-park-ontology-explainer:kind talismans-south-park-ontology-explainer:FiringKinds-domain ;
+    talismans-south-park-ontology-explainer:rule talismans-south-park-ontology-explainer:Rules-domain ;
+    talismans-south-park-ontology-explainer:target talismans-south-park-ontology-explainer:Kyle-isA-Person ;
+    talismans-south-park-ontology-explainer:first talismans-south-park-ontology-explainer:Kyle-hasFavoriteColor-green .
+
+talismans-south-park-ontology-explainer:domain-Shelly-hasFavoriteColor-hotpink-Shelly-isA-Person a talismans-south-park-ontology-explainer:Firings ;
+    erb:key "domain:Shelly|hasFavoriteColor|hotpink>Shelly|isA|Person" ;
+    talismans-south-park-ontology-explainer:firingId "domain:Shelly|hasFavoriteColor|hotpink>Shelly|isA|Person" ;
+    talismans-south-park-ontology-explainer:kind talismans-south-park-ontology-explainer:FiringKinds-domain ;
+    talismans-south-park-ontology-explainer:rule talismans-south-park-ontology-explainer:Rules-domain ;
+    talismans-south-park-ontology-explainer:target talismans-south-park-ontology-explainer:Shelly-isA-Person ;
+    talismans-south-park-ontology-explainer:first talismans-south-park-ontology-explainer:Shelly-hasFavoriteColor-hotpink .
+
+talismans-south-park-ontology-explainer:domain-Marvin-hasAddress-101-Main-St-Marvin-isA-Person a talismans-south-park-ontology-explainer:Firings ;
+    erb:key "domain:Marvin|hasAddress|101 Main St>Marvin|isA|Person" ;
+    talismans-south-park-ontology-explainer:firingId "domain:Marvin|hasAddress|101 Main St>Marvin|isA|Person" ;
+    talismans-south-park-ontology-explainer:kind talismans-south-park-ontology-explainer:FiringKinds-domain ;
+    talismans-south-park-ontology-explainer:rule talismans-south-park-ontology-explainer:Rules-domain ;
+    talismans-south-park-ontology-explainer:target talismans-south-park-ontology-explainer:Marvin-isA-Person ;
+    talismans-south-park-ontology-explainer:first talismans-south-park-ontology-explainer:Marvin-hasAddress-101-Main-St .
+
+talismans-south-park-ontology-explainer:domain-Randy-hasAddress-102-Main-St-Randy-isA-Person a talismans-south-park-ontology-explainer:Firings ;
+    erb:key "domain:Randy|hasAddress|102 Main St>Randy|isA|Person" ;
+    talismans-south-park-ontology-explainer:firingId "domain:Randy|hasAddress|102 Main St>Randy|isA|Person" ;
+    talismans-south-park-ontology-explainer:kind talismans-south-park-ontology-explainer:FiringKinds-domain ;
+    talismans-south-park-ontology-explainer:rule talismans-south-park-ontology-explainer:Rules-domain ;
+    talismans-south-park-ontology-explainer:target talismans-south-park-ontology-explainer:Randy-isA-Person ;
+    talismans-south-park-ontology-explainer:first talismans-south-park-ontology-explainer:Randy-hasAddress-102-Main-St .
+
+talismans-south-park-ontology-explainer:domain-Sharon-hasAddress-102-Main-St-Sharon-isA-Person a talismans-south-park-ontology-explainer:Firings ;
+    erb:key "domain:Sharon|hasAddress|102 Main St>Sharon|isA|Person" ;
+    talismans-south-park-ontology-explainer:firingId "domain:Sharon|hasAddress|102 Main St>Sharon|isA|Person" ;
+    talismans-south-park-ontology-explainer:kind talismans-south-park-ontology-explainer:FiringKinds-domain ;
+    talismans-south-park-ontology-explainer:rule talismans-south-park-ontology-explainer:Rules-domain ;
+    talismans-south-park-ontology-explainer:target talismans-south-park-ontology-explainer:Sharon-isA-Person ;
+    talismans-south-park-ontology-explainer:first talismans-south-park-ontology-explainer:Sharon-hasAddress-102-Main-St .
+
+talismans-south-park-ontology-explainer:domain-Stan-hasAddress-102-Main-St-Stan-isA-Person a talismans-south-park-ontology-explainer:Firings ;
+    erb:key "domain:Stan|hasAddress|102 Main St>Stan|isA|Person" ;
+    talismans-south-park-ontology-explainer:firingId "domain:Stan|hasAddress|102 Main St>Stan|isA|Person" ;
+    talismans-south-park-ontology-explainer:kind talismans-south-park-ontology-explainer:FiringKinds-domain ;
+    talismans-south-park-ontology-explainer:rule talismans-south-park-ontology-explainer:Rules-domain ;
+    talismans-south-park-ontology-explainer:target talismans-south-park-ontology-explainer:Stan-isA-Person ;
+    talismans-south-park-ontology-explainer:first talismans-south-park-ontology-explainer:Stan-hasAddress-102-Main-St .
+
+talismans-south-park-ontology-explainer:domain-Shelly-hasAddress-102-Main-St-Shelly-isA-Person a talismans-south-park-ontology-explainer:Firings ;
+    erb:key "domain:Shelly|hasAddress|102 Main St>Shelly|isA|Person" ;
+    talismans-south-park-ontology-explainer:firingId "domain:Shelly|hasAddress|102 Main St>Shelly|isA|Person" ;
+    talismans-south-park-ontology-explainer:kind talismans-south-park-ontology-explainer:FiringKinds-domain ;
+    talismans-south-park-ontology-explainer:rule talismans-south-park-ontology-explainer:Rules-domain ;
+    talismans-south-park-ontology-explainer:target talismans-south-park-ontology-explainer:Shelly-isA-Person ;
+    talismans-south-park-ontology-explainer:first talismans-south-park-ontology-explainer:Shelly-hasAddress-102-Main-St .
+
+talismans-south-park-ontology-explainer:domain-Kyle-hasAddress-103-Main-St-Kyle-isA-Person a talismans-south-park-ontology-explainer:Firings ;
+    erb:key "domain:Kyle|hasAddress|103 Main St>Kyle|isA|Person" ;
+    talismans-south-park-ontology-explainer:firingId "domain:Kyle|hasAddress|103 Main St>Kyle|isA|Person" ;
+    talismans-south-park-ontology-explainer:kind talismans-south-park-ontology-explainer:FiringKinds-domain ;
+    talismans-south-park-ontology-explainer:rule talismans-south-park-ontology-explainer:Rules-domain ;
+    talismans-south-park-ontology-explainer:target talismans-south-park-ontology-explainer:Kyle-isA-Person ;
+    talismans-south-park-ontology-explainer:first talismans-south-park-ontology-explainer:Kyle-hasAddress-103-Main-St .
+
 # === Individuals: Graphs ===
 
 talismans-south-park-ontology-explainer:south-park a talismans-south-park-ontology-explainer:Graphs ;
@@ -13854,6 +14830,11 @@ talismans-south-park-ontology-explainer:bar-save-list-derived a talismans-south-
     talismans-south-park-ontology-explainer:pageTextId "bar-save-list-derived" ;
     talismans-south-park-ontology-explainer:text "and {count} rows the rules read, added or taken away to match" .
 
+talismans-south-park-ontology-explainer:town-reset-done a talismans-south-park-ontology-explainer:PageTexts ;
+    erb:key "town-reset-done" ;
+    talismans-south-park-ontology-explainer:pageTextId "town-reset-done" ;
+    talismans-south-park-ontology-explainer:text "The town is {town} again: unsaved, so Undo takes it back." .
+
 # === Individuals: PortraitAliases ===
 
 talismans-south-park-ontology-explainer:marvin a talismans-south-park-ontology-explainer:PortraitAliases ;
@@ -14141,6 +15122,7 @@ talismans-south-park-ontology-explainer:isParentOf a talismans-south-park-ontolo
     talismans-south-park-ontology-explainer:hasOneCurrentValue false ;
     talismans-south-park-ontology-explainer:isSymmetric false ;
     talismans-south-park-ontology-explainer:isTransitive false ;
+    talismans-south-park-ontology-explainer:isDefined true ;
     talismans-south-park-ontology-explainer:sortOrder 1 .
 
 talismans-south-park-ontology-explainer:isChildOf a talismans-south-park-ontology-explainer:Properties ;
@@ -14153,6 +15135,7 @@ talismans-south-park-ontology-explainer:isChildOf a talismans-south-park-ontolog
     talismans-south-park-ontology-explainer:hasOneCurrentValue false ;
     talismans-south-park-ontology-explainer:isSymmetric false ;
     talismans-south-park-ontology-explainer:isTransitive false ;
+    talismans-south-park-ontology-explainer:isDefined true ;
     talismans-south-park-ontology-explainer:sortOrder 2 .
 
 talismans-south-park-ontology-explainer:isSpouseOf a talismans-south-park-ontology-explainer:Properties ;
@@ -14165,6 +15148,7 @@ talismans-south-park-ontology-explainer:isSpouseOf a talismans-south-park-ontolo
     talismans-south-park-ontology-explainer:hasOneCurrentValue false ;
     talismans-south-park-ontology-explainer:isSymmetric true ;
     talismans-south-park-ontology-explainer:isTransitive false ;
+    talismans-south-park-ontology-explainer:isDefined true ;
     talismans-south-park-ontology-explainer:sortOrder 3 .
 
 talismans-south-park-ontology-explainer:isFriendOf a talismans-south-park-ontology-explainer:Properties ;
@@ -14177,6 +15161,7 @@ talismans-south-park-ontology-explainer:isFriendOf a talismans-south-park-ontolo
     talismans-south-park-ontology-explainer:hasOneCurrentValue false ;
     talismans-south-park-ontology-explainer:isSymmetric true ;
     talismans-south-park-ontology-explainer:isTransitive false ;
+    talismans-south-park-ontology-explainer:isDefined true ;
     talismans-south-park-ontology-explainer:sortOrder 4 .
 
 talismans-south-park-ontology-explainer:attends a talismans-south-park-ontology-explainer:Properties ;
@@ -14189,6 +15174,7 @@ talismans-south-park-ontology-explainer:attends a talismans-south-park-ontology-
     talismans-south-park-ontology-explainer:hasOneCurrentValue false ;
     talismans-south-park-ontology-explainer:isSymmetric false ;
     talismans-south-park-ontology-explainer:isTransitive false ;
+    talismans-south-park-ontology-explainer:isDefined true ;
     talismans-south-park-ontology-explainer:domainClass talismans-south-park-ontology-explainer:Student ;
     talismans-south-park-ontology-explainer:rangeClass talismans-south-park-ontology-explainer:School ;
     talismans-south-park-ontology-explainer:sortOrder 5 ;
@@ -14205,6 +15191,7 @@ talismans-south-park-ontology-explainer:hasAge a talismans-south-park-ontology-e
     talismans-south-park-ontology-explainer:hasOneCurrentValue false ;
     talismans-south-park-ontology-explainer:isSymmetric false ;
     talismans-south-park-ontology-explainer:isTransitive false ;
+    talismans-south-park-ontology-explainer:isDefined true ;
     talismans-south-park-ontology-explainer:sortOrder 6 ;
     talismans-south-park-ontology-explainer:valueNodeLabel "number value" ;
     talismans-south-park-ontology-explainer:inputName "age" .
@@ -14219,6 +15206,7 @@ talismans-south-park-ontology-explainer:hasGradeLevel a talismans-south-park-ont
     talismans-south-park-ontology-explainer:hasOneCurrentValue true ;
     talismans-south-park-ontology-explainer:isSymmetric false ;
     talismans-south-park-ontology-explainer:isTransitive false ;
+    talismans-south-park-ontology-explainer:isDefined true ;
     talismans-south-park-ontology-explainer:domainClass talismans-south-park-ontology-explainer:Student ;
     talismans-south-park-ontology-explainer:sortOrder 7 ;
     talismans-south-park-ontology-explainer:valueNodeLabel "number value" ;
@@ -14237,6 +15225,7 @@ talismans-south-park-ontology-explainer:hasRole a talismans-south-park-ontology-
     talismans-south-park-ontology-explainer:hasOneCurrentValue true ;
     talismans-south-park-ontology-explainer:isSymmetric false ;
     talismans-south-park-ontology-explainer:isTransitive false ;
+    talismans-south-park-ontology-explainer:isDefined true ;
     talismans-south-park-ontology-explainer:domainClass talismans-south-park-ontology-explainer:Student ;
     talismans-south-park-ontology-explainer:sortOrder 8 ;
     talismans-south-park-ontology-explainer:valueNodeLabel "role value" ;
@@ -14254,6 +15243,7 @@ talismans-south-park-ontology-explainer:isGrandparentOf a talismans-south-park-o
     talismans-south-park-ontology-explainer:hasOneCurrentValue false ;
     talismans-south-park-ontology-explainer:isSymmetric false ;
     talismans-south-park-ontology-explainer:isTransitive false ;
+    talismans-south-park-ontology-explainer:isDefined true ;
     talismans-south-park-ontology-explainer:sortOrder 9 .
 
 talismans-south-park-ontology-explainer:isA a talismans-south-park-ontology-explainer:Properties ;
@@ -14266,6 +15256,7 @@ talismans-south-park-ontology-explainer:isA a talismans-south-park-ontology-expl
     talismans-south-park-ontology-explainer:hasOneCurrentValue false ;
     talismans-south-park-ontology-explainer:isSymmetric false ;
     talismans-south-park-ontology-explainer:isTransitive false ;
+    talismans-south-park-ontology-explainer:isDefined true ;
     talismans-south-park-ontology-explainer:sortOrder 10 .
 
 talismans-south-park-ontology-explainer:isAncestorOf a talismans-south-park-ontology-explainer:Properties ;
@@ -14278,6 +15269,7 @@ talismans-south-park-ontology-explainer:isAncestorOf a talismans-south-park-onto
     talismans-south-park-ontology-explainer:hasOneCurrentValue false ;
     talismans-south-park-ontology-explainer:isSymmetric false ;
     talismans-south-park-ontology-explainer:isTransitive true ;
+    talismans-south-park-ontology-explainer:isDefined true ;
     talismans-south-park-ontology-explainer:sortOrder 11 .
 
 talismans-south-park-ontology-explainer:hasFavoriteColor a talismans-south-park-ontology-explainer:Properties ;
@@ -14290,6 +15282,7 @@ talismans-south-park-ontology-explainer:hasFavoriteColor a talismans-south-park-
     talismans-south-park-ontology-explainer:hasOneCurrentValue true ;
     talismans-south-park-ontology-explainer:isSymmetric false ;
     talismans-south-park-ontology-explainer:isTransitive false ;
+    talismans-south-park-ontology-explainer:isDefined true ;
     talismans-south-park-ontology-explainer:domainClass talismans-south-park-ontology-explainer:Person ;
     talismans-south-park-ontology-explainer:sortOrder 12 .
 
@@ -14303,6 +15296,7 @@ talismans-south-park-ontology-explainer:hasAddress a talismans-south-park-ontolo
     talismans-south-park-ontology-explainer:hasOneCurrentValue true ;
     talismans-south-park-ontology-explainer:isSymmetric false ;
     talismans-south-park-ontology-explainer:isTransitive false ;
+    talismans-south-park-ontology-explainer:isDefined true ;
     talismans-south-park-ontology-explainer:domainClass talismans-south-park-ontology-explainer:Person ;
     talismans-south-park-ontology-explainer:sortOrder 13 .
 
@@ -14316,8 +15310,22 @@ talismans-south-park-ontology-explainer:isJuggler a talismans-south-park-ontolog
     talismans-south-park-ontology-explainer:hasOneCurrentValue true ;
     talismans-south-park-ontology-explainer:isSymmetric false ;
     talismans-south-park-ontology-explainer:isTransitive false ;
+    talismans-south-park-ontology-explainer:isDefined true ;
     talismans-south-park-ontology-explainer:domainClass talismans-south-park-ontology-explainer:Person ;
     talismans-south-park-ontology-explainer:sortOrder 14 .
+
+talismans-south-park-ontology-explainer:isSiblingOf a talismans-south-park-ontology-explainer:Properties ;
+    erb:key "isSiblingOf" ;
+    talismans-south-park-ontology-explainer:propertyId "isSiblingOf" ;
+    talismans-south-park-ontology-explainer:label "is sibling of" ;
+    talismans-south-park-ontology-explainer:propertyKind "object" ;
+    talismans-south-park-ontology-explainer:isUserAddable true ;
+    talismans-south-park-ontology-explainer:hasOneCurrentValue false ;
+    talismans-south-park-ontology-explainer:isSymmetric true ;
+    talismans-south-park-ontology-explainer:isTransitive false ;
+    talismans-south-park-ontology-explainer:isDefined true ;
+    talismans-south-park-ontology-explainer:domainClass talismans-south-park-ontology-explainer:Person ;
+    talismans-south-park-ontology-explainer:sortOrder 15 .
 
 # === Individuals: PropertyAxioms ===
 
@@ -14640,7 +15648,7 @@ talismans-south-park-ontology-explainer:Rules-chain a talismans-south-park-ontol
     talismans-south-park-ontology-explainer:ruleId "chain" ;
     talismans-south-park-ontology-explainer:label "Property chain" ;
     talismans-south-park-ontology-explainer:explanation "A parent of a parent is a grandparent." ;
-    talismans-south-park-ontology-explainer:isEnabled false ;
+    talismans-south-park-ontology-explainer:isEnabled true ;
     talismans-south-park-ontology-explainer:sortOrder 4 ;
     talismans-south-park-ontology-explainer:isAddition false .
 
@@ -14658,7 +15666,7 @@ talismans-south-park-ontology-explainer:Rules-disjoint a talismans-south-park-on
     talismans-south-park-ontology-explainer:ruleId "disjoint" ;
     talismans-south-park-ontology-explainer:label "Disjoint" ;
     talismans-south-park-ontology-explainer:explanation "In this example, no person is both the parent and the spouse of the same person." ;
-    talismans-south-park-ontology-explainer:isEnabled false ;
+    talismans-south-park-ontology-explainer:isEnabled true ;
     talismans-south-park-ontology-explainer:sortOrder 5 ;
     talismans-south-park-ontology-explainer:isAddition false .
 
@@ -14667,7 +15675,7 @@ talismans-south-park-ontology-explainer:Rules-subproperty a talismans-south-park
     talismans-south-park-ontology-explainer:ruleId "subproperty" ;
     talismans-south-park-ontology-explainer:label "Subproperty" ;
     talismans-south-park-ontology-explainer:explanation "A parent is also an ancestor." ;
-    talismans-south-park-ontology-explainer:isEnabled false ;
+    talismans-south-park-ontology-explainer:isEnabled true ;
     talismans-south-park-ontology-explainer:sortOrder 6 ;
     talismans-south-park-ontology-explainer:isAddition true .
 
@@ -14676,7 +15684,7 @@ talismans-south-park-ontology-explainer:Rules-transitive a talismans-south-park-
     talismans-south-park-ontology-explainer:ruleId "transitive" ;
     talismans-south-park-ontology-explainer:label "Transitive" ;
     talismans-south-park-ontology-explainer:explanation "An ancestor of an ancestor is an ancestor." ;
-    talismans-south-park-ontology-explainer:isEnabled false ;
+    talismans-south-park-ontology-explainer:isEnabled true ;
     talismans-south-park-ontology-explainer:sortOrder 7 ;
     talismans-south-park-ontology-explainer:isAddition true .
 
@@ -14685,9 +15693,17 @@ talismans-south-park-ontology-explainer:Rules-subclass a talismans-south-park-on
     talismans-south-park-ontology-explainer:ruleId "subclass" ;
     talismans-south-park-ontology-explainer:label "Subclass" ;
     talismans-south-park-ontology-explainer:explanation "A member of a class is a member of the class it is a kind of." ;
-    talismans-south-park-ontology-explainer:isEnabled false ;
+    talismans-south-park-ontology-explainer:isEnabled true ;
     talismans-south-park-ontology-explainer:sortOrder 8 ;
     talismans-south-park-ontology-explainer:isAddition true .
+
+# === Individuals: ScenarioDepartures ===
+
+talismans-south-park-ontology-explainer:basic-town-NorthParkHigh a talismans-south-park-ontology-explainer:ScenarioDepartures ;
+    erb:key "basic-town:NorthParkHigh" ;
+    talismans-south-park-ontology-explainer:scenarioDepartureId "basic-town:NorthParkHigh" ;
+    talismans-south-park-ontology-explainer:scenario talismans-south-park-ontology-explainer:basic-town ;
+    talismans-south-park-ontology-explainer:thing_ScenarioDepartures "NorthParkHigh" .
 
 # === Individuals: ScenarioFactChanges ===
 
@@ -14753,6 +15769,36 @@ talismans-south-park-ontology-explainer:stan-leaves-school-Stan-attends-- a tali
     talismans-south-park-ontology-explainer:action "off" ;
     talismans-south-park-ontology-explainer:addsToList false ;
     talismans-south-park-ontology-explainer:sortOrder 6 .
+
+# === Individuals: ScenarioPropertySettings ===
+
+talismans-south-park-ontology-explainer:basic-town-hasFavoriteColor a talismans-south-park-ontology-explainer:ScenarioPropertySettings ;
+    erb:key "basic-town:hasFavoriteColor" ;
+    talismans-south-park-ontology-explainer:scenarioPropertySettingId "basic-town:hasFavoriteColor" ;
+    talismans-south-park-ontology-explainer:scenario talismans-south-park-ontology-explainer:basic-town ;
+    talismans-south-park-ontology-explainer:property talismans-south-park-ontology-explainer:hasFavoriteColor ;
+    talismans-south-park-ontology-explainer:isDefined false .
+
+talismans-south-park-ontology-explainer:basic-town-hasAddress a talismans-south-park-ontology-explainer:ScenarioPropertySettings ;
+    erb:key "basic-town:hasAddress" ;
+    talismans-south-park-ontology-explainer:scenarioPropertySettingId "basic-town:hasAddress" ;
+    talismans-south-park-ontology-explainer:scenario talismans-south-park-ontology-explainer:basic-town ;
+    talismans-south-park-ontology-explainer:property talismans-south-park-ontology-explainer:hasAddress ;
+    talismans-south-park-ontology-explainer:isDefined false .
+
+talismans-south-park-ontology-explainer:basic-town-isJuggler a talismans-south-park-ontology-explainer:ScenarioPropertySettings ;
+    erb:key "basic-town:isJuggler" ;
+    talismans-south-park-ontology-explainer:scenarioPropertySettingId "basic-town:isJuggler" ;
+    talismans-south-park-ontology-explainer:scenario talismans-south-park-ontology-explainer:basic-town ;
+    talismans-south-park-ontology-explainer:property talismans-south-park-ontology-explainer:isJuggler ;
+    talismans-south-park-ontology-explainer:isDefined false .
+
+talismans-south-park-ontology-explainer:basic-town-isSiblingOf a talismans-south-park-ontology-explainer:ScenarioPropertySettings ;
+    erb:key "basic-town:isSiblingOf" ;
+    talismans-south-park-ontology-explainer:scenarioPropertySettingId "basic-town:isSiblingOf" ;
+    talismans-south-park-ontology-explainer:scenario talismans-south-park-ontology-explainer:basic-town ;
+    talismans-south-park-ontology-explainer:property talismans-south-park-ontology-explainer:isSiblingOf ;
+    talismans-south-park-ontology-explainer:isDefined false .
 
 # === Individuals: ScenarioRuleSettings ===
 
@@ -14924,6 +15970,62 @@ talismans-south-park-ontology-explainer:blank-subclass a talismans-south-park-on
     talismans-south-park-ontology-explainer:rule talismans-south-park-ontology-explainer:Rules-subclass ;
     talismans-south-park-ontology-explainer:isEnabled false .
 
+talismans-south-park-ontology-explainer:basic-town-inverse a talismans-south-park-ontology-explainer:ScenarioRuleSettings ;
+    erb:key "basic-town:inverse" ;
+    talismans-south-park-ontology-explainer:scenarioRuleSettingId "basic-town:inverse" ;
+    talismans-south-park-ontology-explainer:scenario talismans-south-park-ontology-explainer:basic-town ;
+    talismans-south-park-ontology-explainer:rule talismans-south-park-ontology-explainer:Rules-inverse ;
+    talismans-south-park-ontology-explainer:isEnabled true .
+
+talismans-south-park-ontology-explainer:basic-town-symmetric a talismans-south-park-ontology-explainer:ScenarioRuleSettings ;
+    erb:key "basic-town:symmetric" ;
+    talismans-south-park-ontology-explainer:scenarioRuleSettingId "basic-town:symmetric" ;
+    talismans-south-park-ontology-explainer:scenario talismans-south-park-ontology-explainer:basic-town ;
+    talismans-south-park-ontology-explainer:rule talismans-south-park-ontology-explainer:Rules-symmetric ;
+    talismans-south-park-ontology-explainer:isEnabled true .
+
+talismans-south-park-ontology-explainer:basic-town-chain a talismans-south-park-ontology-explainer:ScenarioRuleSettings ;
+    erb:key "basic-town:chain" ;
+    talismans-south-park-ontology-explainer:scenarioRuleSettingId "basic-town:chain" ;
+    talismans-south-park-ontology-explainer:scenario talismans-south-park-ontology-explainer:basic-town ;
+    talismans-south-park-ontology-explainer:rule talismans-south-park-ontology-explainer:Rules-chain ;
+    talismans-south-park-ontology-explainer:isEnabled false .
+
+talismans-south-park-ontology-explainer:basic-town-domain a talismans-south-park-ontology-explainer:ScenarioRuleSettings ;
+    erb:key "basic-town:domain" ;
+    talismans-south-park-ontology-explainer:scenarioRuleSettingId "basic-town:domain" ;
+    talismans-south-park-ontology-explainer:scenario talismans-south-park-ontology-explainer:basic-town ;
+    talismans-south-park-ontology-explainer:rule talismans-south-park-ontology-explainer:Rules-domain ;
+    talismans-south-park-ontology-explainer:isEnabled true .
+
+talismans-south-park-ontology-explainer:basic-town-disjoint a talismans-south-park-ontology-explainer:ScenarioRuleSettings ;
+    erb:key "basic-town:disjoint" ;
+    talismans-south-park-ontology-explainer:scenarioRuleSettingId "basic-town:disjoint" ;
+    talismans-south-park-ontology-explainer:scenario talismans-south-park-ontology-explainer:basic-town ;
+    talismans-south-park-ontology-explainer:rule talismans-south-park-ontology-explainer:Rules-disjoint ;
+    talismans-south-park-ontology-explainer:isEnabled false .
+
+talismans-south-park-ontology-explainer:basic-town-subproperty a talismans-south-park-ontology-explainer:ScenarioRuleSettings ;
+    erb:key "basic-town:subproperty" ;
+    talismans-south-park-ontology-explainer:scenarioRuleSettingId "basic-town:subproperty" ;
+    talismans-south-park-ontology-explainer:scenario talismans-south-park-ontology-explainer:basic-town ;
+    talismans-south-park-ontology-explainer:rule talismans-south-park-ontology-explainer:Rules-subproperty ;
+    talismans-south-park-ontology-explainer:isEnabled false .
+
+talismans-south-park-ontology-explainer:basic-town-transitive a talismans-south-park-ontology-explainer:ScenarioRuleSettings ;
+    erb:key "basic-town:transitive" ;
+    talismans-south-park-ontology-explainer:scenarioRuleSettingId "basic-town:transitive" ;
+    talismans-south-park-ontology-explainer:scenario talismans-south-park-ontology-explainer:basic-town ;
+    talismans-south-park-ontology-explainer:rule talismans-south-park-ontology-explainer:Rules-transitive ;
+    talismans-south-park-ontology-explainer:isEnabled false .
+
+talismans-south-park-ontology-explainer:basic-town-subclass a talismans-south-park-ontology-explainer:ScenarioRuleSettings ;
+    erb:key "basic-town:subclass" ;
+    talismans-south-park-ontology-explainer:scenarioRuleSettingId "basic-town:subclass" ;
+    talismans-south-park-ontology-explainer:scenario talismans-south-park-ontology-explainer:basic-town ;
+    talismans-south-park-ontology-explainer:rule talismans-south-park-ontology-explainer:Rules-subclass ;
+    talismans-south-park-ontology-explainer:isEnabled false .
+
 # === Individuals: Scenarios ===
 
 talismans-south-park-ontology-explainer:stan-grade-five a talismans-south-park-ontology-explainer:Scenarios ;
@@ -15024,6 +16126,34 @@ talismans-south-park-ontology-explainer:blank a talismans-south-park-ontology-ex
     talismans-south-park-ontology-explainer:buttonGroup "header" ;
     talismans-south-park-ontology-explainer:isPrimary false ;
     talismans-south-park-ontology-explainer:factBaseline "all-off" ;
+    talismans-south-park-ontology-explainer:layout "default" ;
+    talismans-south-park-ontology-explainer:clearsSelection true ;
+    talismans-south-park-ontology-explainer:clearsFormMessage true .
+
+talismans-south-park-ontology-explainer:full-town a talismans-south-park-ontology-explainer:Scenarios ;
+    erb:key "full-town" ;
+    talismans-south-park-ontology-explainer:scenarioId "full-town" ;
+    talismans-south-park-ontology-explainer:graph talismans-south-park-ontology-explainer:south-park ;
+    talismans-south-park-ontology-explainer:label "The full town" ;
+    talismans-south-park-ontology-explainer:note "Version 1 as it is: every person, every property and every rule." ;
+    talismans-south-park-ontology-explainer:sortOrder 9 ;
+    talismans-south-park-ontology-explainer:buttonGroup "reset" ;
+    talismans-south-park-ontology-explainer:isPrimary false ;
+    talismans-south-park-ontology-explainer:factBaseline "keep" ;
+    talismans-south-park-ontology-explainer:layout "default" ;
+    talismans-south-park-ontology-explainer:clearsSelection true ;
+    talismans-south-park-ontology-explainer:clearsFormMessage true .
+
+talismans-south-park-ontology-explainer:basic-town a talismans-south-park-ontology-explainer:Scenarios ;
+    erb:key "basic-town" ;
+    talismans-south-park-ontology-explainer:scenarioId "basic-town" ;
+    talismans-south-park-ontology-explainer:graph talismans-south-park-ontology-explainer:south-park ;
+    talismans-south-park-ontology-explainer:label "The basic town" ;
+    talismans-south-park-ontology-explainer:note "Version 1 with only the family of her page: her ten facts, her properties, and the rules her page starts with. Everything else is kept, switched off." ;
+    talismans-south-park-ontology-explainer:sortOrder 10 ;
+    talismans-south-park-ontology-explainer:buttonGroup "reset" ;
+    talismans-south-park-ontology-explainer:isPrimary false ;
+    talismans-south-park-ontology-explainer:factBaseline "built-in" ;
     talismans-south-park-ontology-explainer:layout "default" ;
     talismans-south-park-ontology-explainer:clearsSelection true ;
     talismans-south-park-ontology-explainer:clearsFormMessage true .
@@ -20909,6 +22039,930 @@ talismans-south-park-ontology-explainer:NorthParkHigh-isA-Student a talismans-so
     talismans-south-park-ontology-explainer:isStated false ;
     talismans-south-park-ontology-explainer:activationSeq 0 ;
     talismans-south-park-ontology-explainer:sortOrder 100419 .
+
+talismans-south-park-ontology-explainer:Marvin-isSiblingOf-Randy a talismans-south-park-ontology-explainer:Statements ;
+    erb:key "Marvin|isSiblingOf|Randy" ;
+    talismans-south-park-ontology-explainer:statementId "Marvin|isSiblingOf|Randy" ;
+    talismans-south-park-ontology-explainer:graph talismans-south-park-ontology-explainer:south-park ;
+    talismans-south-park-ontology-explainer:subject talismans-south-park-ontology-explainer:Things-Marvin ;
+    talismans-south-park-ontology-explainer:property talismans-south-park-ontology-explainer:isSiblingOf ;
+    talismans-south-park-ontology-explainer:objectThing talismans-south-park-ontology-explainer:Things-Randy ;
+    talismans-south-park-ontology-explainer:isListed false ;
+    talismans-south-park-ontology-explainer:isBuiltIn false ;
+    talismans-south-park-ontology-explainer:isDetail false ;
+    talismans-south-park-ontology-explainer:isStated false ;
+    talismans-south-park-ontology-explainer:activationSeq 0 ;
+    talismans-south-park-ontology-explainer:sortOrder 100420 .
+
+talismans-south-park-ontology-explainer:Marvin-isSiblingOf-Sharon a talismans-south-park-ontology-explainer:Statements ;
+    erb:key "Marvin|isSiblingOf|Sharon" ;
+    talismans-south-park-ontology-explainer:statementId "Marvin|isSiblingOf|Sharon" ;
+    talismans-south-park-ontology-explainer:graph talismans-south-park-ontology-explainer:south-park ;
+    talismans-south-park-ontology-explainer:subject talismans-south-park-ontology-explainer:Things-Marvin ;
+    talismans-south-park-ontology-explainer:property talismans-south-park-ontology-explainer:isSiblingOf ;
+    talismans-south-park-ontology-explainer:objectThing talismans-south-park-ontology-explainer:Things-Sharon ;
+    talismans-south-park-ontology-explainer:isListed false ;
+    talismans-south-park-ontology-explainer:isBuiltIn false ;
+    talismans-south-park-ontology-explainer:isDetail false ;
+    talismans-south-park-ontology-explainer:isStated false ;
+    talismans-south-park-ontology-explainer:activationSeq 0 ;
+    talismans-south-park-ontology-explainer:sortOrder 100421 .
+
+talismans-south-park-ontology-explainer:Marvin-isSiblingOf-Stan a talismans-south-park-ontology-explainer:Statements ;
+    erb:key "Marvin|isSiblingOf|Stan" ;
+    talismans-south-park-ontology-explainer:statementId "Marvin|isSiblingOf|Stan" ;
+    talismans-south-park-ontology-explainer:graph talismans-south-park-ontology-explainer:south-park ;
+    talismans-south-park-ontology-explainer:subject talismans-south-park-ontology-explainer:Things-Marvin ;
+    talismans-south-park-ontology-explainer:property talismans-south-park-ontology-explainer:isSiblingOf ;
+    talismans-south-park-ontology-explainer:objectThing talismans-south-park-ontology-explainer:Things-Stan ;
+    talismans-south-park-ontology-explainer:isListed false ;
+    talismans-south-park-ontology-explainer:isBuiltIn false ;
+    talismans-south-park-ontology-explainer:isDetail false ;
+    talismans-south-park-ontology-explainer:isStated false ;
+    talismans-south-park-ontology-explainer:activationSeq 0 ;
+    talismans-south-park-ontology-explainer:sortOrder 100422 .
+
+talismans-south-park-ontology-explainer:Marvin-isSiblingOf-Shelly a talismans-south-park-ontology-explainer:Statements ;
+    erb:key "Marvin|isSiblingOf|Shelly" ;
+    talismans-south-park-ontology-explainer:statementId "Marvin|isSiblingOf|Shelly" ;
+    talismans-south-park-ontology-explainer:graph talismans-south-park-ontology-explainer:south-park ;
+    talismans-south-park-ontology-explainer:subject talismans-south-park-ontology-explainer:Things-Marvin ;
+    talismans-south-park-ontology-explainer:property talismans-south-park-ontology-explainer:isSiblingOf ;
+    talismans-south-park-ontology-explainer:objectThing talismans-south-park-ontology-explainer:Things-Shelly ;
+    talismans-south-park-ontology-explainer:isListed false ;
+    talismans-south-park-ontology-explainer:isBuiltIn false ;
+    talismans-south-park-ontology-explainer:isDetail false ;
+    talismans-south-park-ontology-explainer:isStated false ;
+    talismans-south-park-ontology-explainer:activationSeq 0 ;
+    talismans-south-park-ontology-explainer:sortOrder 100423 .
+
+talismans-south-park-ontology-explainer:Marvin-isSiblingOf-Kyle a talismans-south-park-ontology-explainer:Statements ;
+    erb:key "Marvin|isSiblingOf|Kyle" ;
+    talismans-south-park-ontology-explainer:statementId "Marvin|isSiblingOf|Kyle" ;
+    talismans-south-park-ontology-explainer:graph talismans-south-park-ontology-explainer:south-park ;
+    talismans-south-park-ontology-explainer:subject talismans-south-park-ontology-explainer:Things-Marvin ;
+    talismans-south-park-ontology-explainer:property talismans-south-park-ontology-explainer:isSiblingOf ;
+    talismans-south-park-ontology-explainer:objectThing talismans-south-park-ontology-explainer:Things-Kyle ;
+    talismans-south-park-ontology-explainer:isListed false ;
+    talismans-south-park-ontology-explainer:isBuiltIn false ;
+    talismans-south-park-ontology-explainer:isDetail false ;
+    talismans-south-park-ontology-explainer:isStated false ;
+    talismans-south-park-ontology-explainer:activationSeq 0 ;
+    talismans-south-park-ontology-explainer:sortOrder 100424 .
+
+talismans-south-park-ontology-explainer:Marvin-isSiblingOf-SouthParkElementary a talismans-south-park-ontology-explainer:Statements ;
+    erb:key "Marvin|isSiblingOf|SouthParkElementary" ;
+    talismans-south-park-ontology-explainer:statementId "Marvin|isSiblingOf|SouthParkElementary" ;
+    talismans-south-park-ontology-explainer:graph talismans-south-park-ontology-explainer:south-park ;
+    talismans-south-park-ontology-explainer:subject talismans-south-park-ontology-explainer:Things-Marvin ;
+    talismans-south-park-ontology-explainer:property talismans-south-park-ontology-explainer:isSiblingOf ;
+    talismans-south-park-ontology-explainer:objectThing talismans-south-park-ontology-explainer:Things-SouthParkElementary ;
+    talismans-south-park-ontology-explainer:isListed false ;
+    talismans-south-park-ontology-explainer:isBuiltIn false ;
+    talismans-south-park-ontology-explainer:isDetail false ;
+    talismans-south-park-ontology-explainer:isStated false ;
+    talismans-south-park-ontology-explainer:activationSeq 0 ;
+    talismans-south-park-ontology-explainer:sortOrder 100425 .
+
+talismans-south-park-ontology-explainer:Marvin-isSiblingOf-NorthParkHigh a talismans-south-park-ontology-explainer:Statements ;
+    erb:key "Marvin|isSiblingOf|NorthParkHigh" ;
+    talismans-south-park-ontology-explainer:statementId "Marvin|isSiblingOf|NorthParkHigh" ;
+    talismans-south-park-ontology-explainer:graph talismans-south-park-ontology-explainer:south-park ;
+    talismans-south-park-ontology-explainer:subject talismans-south-park-ontology-explainer:Things-Marvin ;
+    talismans-south-park-ontology-explainer:property talismans-south-park-ontology-explainer:isSiblingOf ;
+    talismans-south-park-ontology-explainer:objectThing talismans-south-park-ontology-explainer:Things-NorthParkHigh ;
+    talismans-south-park-ontology-explainer:isListed false ;
+    talismans-south-park-ontology-explainer:isBuiltIn false ;
+    talismans-south-park-ontology-explainer:isDetail false ;
+    talismans-south-park-ontology-explainer:isStated false ;
+    talismans-south-park-ontology-explainer:activationSeq 0 ;
+    talismans-south-park-ontology-explainer:sortOrder 100426 .
+
+talismans-south-park-ontology-explainer:Randy-isSiblingOf-Marvin a talismans-south-park-ontology-explainer:Statements ;
+    erb:key "Randy|isSiblingOf|Marvin" ;
+    talismans-south-park-ontology-explainer:statementId "Randy|isSiblingOf|Marvin" ;
+    talismans-south-park-ontology-explainer:graph talismans-south-park-ontology-explainer:south-park ;
+    talismans-south-park-ontology-explainer:subject talismans-south-park-ontology-explainer:Things-Randy ;
+    talismans-south-park-ontology-explainer:property talismans-south-park-ontology-explainer:isSiblingOf ;
+    talismans-south-park-ontology-explainer:objectThing talismans-south-park-ontology-explainer:Things-Marvin ;
+    talismans-south-park-ontology-explainer:isListed false ;
+    talismans-south-park-ontology-explainer:isBuiltIn false ;
+    talismans-south-park-ontology-explainer:isDetail false ;
+    talismans-south-park-ontology-explainer:isStated false ;
+    talismans-south-park-ontology-explainer:activationSeq 0 ;
+    talismans-south-park-ontology-explainer:sortOrder 100427 .
+
+talismans-south-park-ontology-explainer:Randy-isSiblingOf-Sharon a talismans-south-park-ontology-explainer:Statements ;
+    erb:key "Randy|isSiblingOf|Sharon" ;
+    talismans-south-park-ontology-explainer:statementId "Randy|isSiblingOf|Sharon" ;
+    talismans-south-park-ontology-explainer:graph talismans-south-park-ontology-explainer:south-park ;
+    talismans-south-park-ontology-explainer:subject talismans-south-park-ontology-explainer:Things-Randy ;
+    talismans-south-park-ontology-explainer:property talismans-south-park-ontology-explainer:isSiblingOf ;
+    talismans-south-park-ontology-explainer:objectThing talismans-south-park-ontology-explainer:Things-Sharon ;
+    talismans-south-park-ontology-explainer:isListed false ;
+    talismans-south-park-ontology-explainer:isBuiltIn false ;
+    talismans-south-park-ontology-explainer:isDetail false ;
+    talismans-south-park-ontology-explainer:isStated false ;
+    talismans-south-park-ontology-explainer:activationSeq 0 ;
+    talismans-south-park-ontology-explainer:sortOrder 100428 .
+
+talismans-south-park-ontology-explainer:Randy-isSiblingOf-Stan a talismans-south-park-ontology-explainer:Statements ;
+    erb:key "Randy|isSiblingOf|Stan" ;
+    talismans-south-park-ontology-explainer:statementId "Randy|isSiblingOf|Stan" ;
+    talismans-south-park-ontology-explainer:graph talismans-south-park-ontology-explainer:south-park ;
+    talismans-south-park-ontology-explainer:subject talismans-south-park-ontology-explainer:Things-Randy ;
+    talismans-south-park-ontology-explainer:property talismans-south-park-ontology-explainer:isSiblingOf ;
+    talismans-south-park-ontology-explainer:objectThing talismans-south-park-ontology-explainer:Things-Stan ;
+    talismans-south-park-ontology-explainer:isListed false ;
+    talismans-south-park-ontology-explainer:isBuiltIn false ;
+    talismans-south-park-ontology-explainer:isDetail false ;
+    talismans-south-park-ontology-explainer:isStated false ;
+    talismans-south-park-ontology-explainer:activationSeq 0 ;
+    talismans-south-park-ontology-explainer:sortOrder 100429 .
+
+talismans-south-park-ontology-explainer:Randy-isSiblingOf-Shelly a talismans-south-park-ontology-explainer:Statements ;
+    erb:key "Randy|isSiblingOf|Shelly" ;
+    talismans-south-park-ontology-explainer:statementId "Randy|isSiblingOf|Shelly" ;
+    talismans-south-park-ontology-explainer:graph talismans-south-park-ontology-explainer:south-park ;
+    talismans-south-park-ontology-explainer:subject talismans-south-park-ontology-explainer:Things-Randy ;
+    talismans-south-park-ontology-explainer:property talismans-south-park-ontology-explainer:isSiblingOf ;
+    talismans-south-park-ontology-explainer:objectThing talismans-south-park-ontology-explainer:Things-Shelly ;
+    talismans-south-park-ontology-explainer:isListed false ;
+    talismans-south-park-ontology-explainer:isBuiltIn false ;
+    talismans-south-park-ontology-explainer:isDetail false ;
+    talismans-south-park-ontology-explainer:isStated false ;
+    talismans-south-park-ontology-explainer:activationSeq 0 ;
+    talismans-south-park-ontology-explainer:sortOrder 100430 .
+
+talismans-south-park-ontology-explainer:Randy-isSiblingOf-Kyle a talismans-south-park-ontology-explainer:Statements ;
+    erb:key "Randy|isSiblingOf|Kyle" ;
+    talismans-south-park-ontology-explainer:statementId "Randy|isSiblingOf|Kyle" ;
+    talismans-south-park-ontology-explainer:graph talismans-south-park-ontology-explainer:south-park ;
+    talismans-south-park-ontology-explainer:subject talismans-south-park-ontology-explainer:Things-Randy ;
+    talismans-south-park-ontology-explainer:property talismans-south-park-ontology-explainer:isSiblingOf ;
+    talismans-south-park-ontology-explainer:objectThing talismans-south-park-ontology-explainer:Things-Kyle ;
+    talismans-south-park-ontology-explainer:isListed false ;
+    talismans-south-park-ontology-explainer:isBuiltIn false ;
+    talismans-south-park-ontology-explainer:isDetail false ;
+    talismans-south-park-ontology-explainer:isStated false ;
+    talismans-south-park-ontology-explainer:activationSeq 0 ;
+    talismans-south-park-ontology-explainer:sortOrder 100431 .
+
+talismans-south-park-ontology-explainer:Randy-isSiblingOf-SouthParkElementary a talismans-south-park-ontology-explainer:Statements ;
+    erb:key "Randy|isSiblingOf|SouthParkElementary" ;
+    talismans-south-park-ontology-explainer:statementId "Randy|isSiblingOf|SouthParkElementary" ;
+    talismans-south-park-ontology-explainer:graph talismans-south-park-ontology-explainer:south-park ;
+    talismans-south-park-ontology-explainer:subject talismans-south-park-ontology-explainer:Things-Randy ;
+    talismans-south-park-ontology-explainer:property talismans-south-park-ontology-explainer:isSiblingOf ;
+    talismans-south-park-ontology-explainer:objectThing talismans-south-park-ontology-explainer:Things-SouthParkElementary ;
+    talismans-south-park-ontology-explainer:isListed false ;
+    talismans-south-park-ontology-explainer:isBuiltIn false ;
+    talismans-south-park-ontology-explainer:isDetail false ;
+    talismans-south-park-ontology-explainer:isStated false ;
+    talismans-south-park-ontology-explainer:activationSeq 0 ;
+    talismans-south-park-ontology-explainer:sortOrder 100432 .
+
+talismans-south-park-ontology-explainer:Randy-isSiblingOf-NorthParkHigh a talismans-south-park-ontology-explainer:Statements ;
+    erb:key "Randy|isSiblingOf|NorthParkHigh" ;
+    talismans-south-park-ontology-explainer:statementId "Randy|isSiblingOf|NorthParkHigh" ;
+    talismans-south-park-ontology-explainer:graph talismans-south-park-ontology-explainer:south-park ;
+    talismans-south-park-ontology-explainer:subject talismans-south-park-ontology-explainer:Things-Randy ;
+    talismans-south-park-ontology-explainer:property talismans-south-park-ontology-explainer:isSiblingOf ;
+    talismans-south-park-ontology-explainer:objectThing talismans-south-park-ontology-explainer:Things-NorthParkHigh ;
+    talismans-south-park-ontology-explainer:isListed false ;
+    talismans-south-park-ontology-explainer:isBuiltIn false ;
+    talismans-south-park-ontology-explainer:isDetail false ;
+    talismans-south-park-ontology-explainer:isStated false ;
+    talismans-south-park-ontology-explainer:activationSeq 0 ;
+    talismans-south-park-ontology-explainer:sortOrder 100433 .
+
+talismans-south-park-ontology-explainer:Sharon-isSiblingOf-Marvin a talismans-south-park-ontology-explainer:Statements ;
+    erb:key "Sharon|isSiblingOf|Marvin" ;
+    talismans-south-park-ontology-explainer:statementId "Sharon|isSiblingOf|Marvin" ;
+    talismans-south-park-ontology-explainer:graph talismans-south-park-ontology-explainer:south-park ;
+    talismans-south-park-ontology-explainer:subject talismans-south-park-ontology-explainer:Things-Sharon ;
+    talismans-south-park-ontology-explainer:property talismans-south-park-ontology-explainer:isSiblingOf ;
+    talismans-south-park-ontology-explainer:objectThing talismans-south-park-ontology-explainer:Things-Marvin ;
+    talismans-south-park-ontology-explainer:isListed false ;
+    talismans-south-park-ontology-explainer:isBuiltIn false ;
+    talismans-south-park-ontology-explainer:isDetail false ;
+    talismans-south-park-ontology-explainer:isStated false ;
+    talismans-south-park-ontology-explainer:activationSeq 0 ;
+    talismans-south-park-ontology-explainer:sortOrder 100434 .
+
+talismans-south-park-ontology-explainer:Sharon-isSiblingOf-Randy a talismans-south-park-ontology-explainer:Statements ;
+    erb:key "Sharon|isSiblingOf|Randy" ;
+    talismans-south-park-ontology-explainer:statementId "Sharon|isSiblingOf|Randy" ;
+    talismans-south-park-ontology-explainer:graph talismans-south-park-ontology-explainer:south-park ;
+    talismans-south-park-ontology-explainer:subject talismans-south-park-ontology-explainer:Things-Sharon ;
+    talismans-south-park-ontology-explainer:property talismans-south-park-ontology-explainer:isSiblingOf ;
+    talismans-south-park-ontology-explainer:objectThing talismans-south-park-ontology-explainer:Things-Randy ;
+    talismans-south-park-ontology-explainer:isListed false ;
+    talismans-south-park-ontology-explainer:isBuiltIn false ;
+    talismans-south-park-ontology-explainer:isDetail false ;
+    talismans-south-park-ontology-explainer:isStated false ;
+    talismans-south-park-ontology-explainer:activationSeq 0 ;
+    talismans-south-park-ontology-explainer:sortOrder 100435 .
+
+talismans-south-park-ontology-explainer:Sharon-isSiblingOf-Stan a talismans-south-park-ontology-explainer:Statements ;
+    erb:key "Sharon|isSiblingOf|Stan" ;
+    talismans-south-park-ontology-explainer:statementId "Sharon|isSiblingOf|Stan" ;
+    talismans-south-park-ontology-explainer:graph talismans-south-park-ontology-explainer:south-park ;
+    talismans-south-park-ontology-explainer:subject talismans-south-park-ontology-explainer:Things-Sharon ;
+    talismans-south-park-ontology-explainer:property talismans-south-park-ontology-explainer:isSiblingOf ;
+    talismans-south-park-ontology-explainer:objectThing talismans-south-park-ontology-explainer:Things-Stan ;
+    talismans-south-park-ontology-explainer:isListed false ;
+    talismans-south-park-ontology-explainer:isBuiltIn false ;
+    talismans-south-park-ontology-explainer:isDetail false ;
+    talismans-south-park-ontology-explainer:isStated false ;
+    talismans-south-park-ontology-explainer:activationSeq 0 ;
+    talismans-south-park-ontology-explainer:sortOrder 100436 .
+
+talismans-south-park-ontology-explainer:Sharon-isSiblingOf-Shelly a talismans-south-park-ontology-explainer:Statements ;
+    erb:key "Sharon|isSiblingOf|Shelly" ;
+    talismans-south-park-ontology-explainer:statementId "Sharon|isSiblingOf|Shelly" ;
+    talismans-south-park-ontology-explainer:graph talismans-south-park-ontology-explainer:south-park ;
+    talismans-south-park-ontology-explainer:subject talismans-south-park-ontology-explainer:Things-Sharon ;
+    talismans-south-park-ontology-explainer:property talismans-south-park-ontology-explainer:isSiblingOf ;
+    talismans-south-park-ontology-explainer:objectThing talismans-south-park-ontology-explainer:Things-Shelly ;
+    talismans-south-park-ontology-explainer:isListed false ;
+    talismans-south-park-ontology-explainer:isBuiltIn false ;
+    talismans-south-park-ontology-explainer:isDetail false ;
+    talismans-south-park-ontology-explainer:isStated false ;
+    talismans-south-park-ontology-explainer:activationSeq 0 ;
+    talismans-south-park-ontology-explainer:sortOrder 100437 .
+
+talismans-south-park-ontology-explainer:Sharon-isSiblingOf-Kyle a talismans-south-park-ontology-explainer:Statements ;
+    erb:key "Sharon|isSiblingOf|Kyle" ;
+    talismans-south-park-ontology-explainer:statementId "Sharon|isSiblingOf|Kyle" ;
+    talismans-south-park-ontology-explainer:graph talismans-south-park-ontology-explainer:south-park ;
+    talismans-south-park-ontology-explainer:subject talismans-south-park-ontology-explainer:Things-Sharon ;
+    talismans-south-park-ontology-explainer:property talismans-south-park-ontology-explainer:isSiblingOf ;
+    talismans-south-park-ontology-explainer:objectThing talismans-south-park-ontology-explainer:Things-Kyle ;
+    talismans-south-park-ontology-explainer:isListed false ;
+    talismans-south-park-ontology-explainer:isBuiltIn false ;
+    talismans-south-park-ontology-explainer:isDetail false ;
+    talismans-south-park-ontology-explainer:isStated false ;
+    talismans-south-park-ontology-explainer:activationSeq 0 ;
+    talismans-south-park-ontology-explainer:sortOrder 100438 .
+
+talismans-south-park-ontology-explainer:Sharon-isSiblingOf-SouthParkElementary a talismans-south-park-ontology-explainer:Statements ;
+    erb:key "Sharon|isSiblingOf|SouthParkElementary" ;
+    talismans-south-park-ontology-explainer:statementId "Sharon|isSiblingOf|SouthParkElementary" ;
+    talismans-south-park-ontology-explainer:graph talismans-south-park-ontology-explainer:south-park ;
+    talismans-south-park-ontology-explainer:subject talismans-south-park-ontology-explainer:Things-Sharon ;
+    talismans-south-park-ontology-explainer:property talismans-south-park-ontology-explainer:isSiblingOf ;
+    talismans-south-park-ontology-explainer:objectThing talismans-south-park-ontology-explainer:Things-SouthParkElementary ;
+    talismans-south-park-ontology-explainer:isListed false ;
+    talismans-south-park-ontology-explainer:isBuiltIn false ;
+    talismans-south-park-ontology-explainer:isDetail false ;
+    talismans-south-park-ontology-explainer:isStated false ;
+    talismans-south-park-ontology-explainer:activationSeq 0 ;
+    talismans-south-park-ontology-explainer:sortOrder 100439 .
+
+talismans-south-park-ontology-explainer:Sharon-isSiblingOf-NorthParkHigh a talismans-south-park-ontology-explainer:Statements ;
+    erb:key "Sharon|isSiblingOf|NorthParkHigh" ;
+    talismans-south-park-ontology-explainer:statementId "Sharon|isSiblingOf|NorthParkHigh" ;
+    talismans-south-park-ontology-explainer:graph talismans-south-park-ontology-explainer:south-park ;
+    talismans-south-park-ontology-explainer:subject talismans-south-park-ontology-explainer:Things-Sharon ;
+    talismans-south-park-ontology-explainer:property talismans-south-park-ontology-explainer:isSiblingOf ;
+    talismans-south-park-ontology-explainer:objectThing talismans-south-park-ontology-explainer:Things-NorthParkHigh ;
+    talismans-south-park-ontology-explainer:isListed false ;
+    talismans-south-park-ontology-explainer:isBuiltIn false ;
+    talismans-south-park-ontology-explainer:isDetail false ;
+    talismans-south-park-ontology-explainer:isStated false ;
+    talismans-south-park-ontology-explainer:activationSeq 0 ;
+    talismans-south-park-ontology-explainer:sortOrder 100440 .
+
+talismans-south-park-ontology-explainer:Stan-isSiblingOf-Marvin a talismans-south-park-ontology-explainer:Statements ;
+    erb:key "Stan|isSiblingOf|Marvin" ;
+    talismans-south-park-ontology-explainer:statementId "Stan|isSiblingOf|Marvin" ;
+    talismans-south-park-ontology-explainer:graph talismans-south-park-ontology-explainer:south-park ;
+    talismans-south-park-ontology-explainer:subject talismans-south-park-ontology-explainer:Things-Stan ;
+    talismans-south-park-ontology-explainer:property talismans-south-park-ontology-explainer:isSiblingOf ;
+    talismans-south-park-ontology-explainer:objectThing talismans-south-park-ontology-explainer:Things-Marvin ;
+    talismans-south-park-ontology-explainer:isListed false ;
+    talismans-south-park-ontology-explainer:isBuiltIn false ;
+    talismans-south-park-ontology-explainer:isDetail false ;
+    talismans-south-park-ontology-explainer:isStated false ;
+    talismans-south-park-ontology-explainer:activationSeq 0 ;
+    talismans-south-park-ontology-explainer:sortOrder 100441 .
+
+talismans-south-park-ontology-explainer:Stan-isSiblingOf-Randy a talismans-south-park-ontology-explainer:Statements ;
+    erb:key "Stan|isSiblingOf|Randy" ;
+    talismans-south-park-ontology-explainer:statementId "Stan|isSiblingOf|Randy" ;
+    talismans-south-park-ontology-explainer:graph talismans-south-park-ontology-explainer:south-park ;
+    talismans-south-park-ontology-explainer:subject talismans-south-park-ontology-explainer:Things-Stan ;
+    talismans-south-park-ontology-explainer:property talismans-south-park-ontology-explainer:isSiblingOf ;
+    talismans-south-park-ontology-explainer:objectThing talismans-south-park-ontology-explainer:Things-Randy ;
+    talismans-south-park-ontology-explainer:isListed false ;
+    talismans-south-park-ontology-explainer:isBuiltIn false ;
+    talismans-south-park-ontology-explainer:isDetail false ;
+    talismans-south-park-ontology-explainer:isStated false ;
+    talismans-south-park-ontology-explainer:activationSeq 0 ;
+    talismans-south-park-ontology-explainer:sortOrder 100442 .
+
+talismans-south-park-ontology-explainer:Stan-isSiblingOf-Sharon a talismans-south-park-ontology-explainer:Statements ;
+    erb:key "Stan|isSiblingOf|Sharon" ;
+    talismans-south-park-ontology-explainer:statementId "Stan|isSiblingOf|Sharon" ;
+    talismans-south-park-ontology-explainer:graph talismans-south-park-ontology-explainer:south-park ;
+    talismans-south-park-ontology-explainer:subject talismans-south-park-ontology-explainer:Things-Stan ;
+    talismans-south-park-ontology-explainer:property talismans-south-park-ontology-explainer:isSiblingOf ;
+    talismans-south-park-ontology-explainer:objectThing talismans-south-park-ontology-explainer:Things-Sharon ;
+    talismans-south-park-ontology-explainer:isListed false ;
+    talismans-south-park-ontology-explainer:isBuiltIn false ;
+    talismans-south-park-ontology-explainer:isDetail false ;
+    talismans-south-park-ontology-explainer:isStated false ;
+    talismans-south-park-ontology-explainer:activationSeq 0 ;
+    talismans-south-park-ontology-explainer:sortOrder 100443 .
+
+talismans-south-park-ontology-explainer:Stan-isSiblingOf-Shelly a talismans-south-park-ontology-explainer:Statements ;
+    erb:key "Stan|isSiblingOf|Shelly" ;
+    talismans-south-park-ontology-explainer:statementId "Stan|isSiblingOf|Shelly" ;
+    talismans-south-park-ontology-explainer:graph talismans-south-park-ontology-explainer:south-park ;
+    talismans-south-park-ontology-explainer:subject talismans-south-park-ontology-explainer:Things-Stan ;
+    talismans-south-park-ontology-explainer:property talismans-south-park-ontology-explainer:isSiblingOf ;
+    talismans-south-park-ontology-explainer:objectThing talismans-south-park-ontology-explainer:Things-Shelly ;
+    talismans-south-park-ontology-explainer:isListed true ;
+    talismans-south-park-ontology-explainer:isBuiltIn false ;
+    talismans-south-park-ontology-explainer:isDetail false ;
+    talismans-south-park-ontology-explainer:isStated true ;
+    talismans-south-park-ontology-explainer:activationSeq 12 ;
+    talismans-south-park-ontology-explainer:sortOrder 12 .
+
+talismans-south-park-ontology-explainer:Stan-isSiblingOf-Kyle a talismans-south-park-ontology-explainer:Statements ;
+    erb:key "Stan|isSiblingOf|Kyle" ;
+    talismans-south-park-ontology-explainer:statementId "Stan|isSiblingOf|Kyle" ;
+    talismans-south-park-ontology-explainer:graph talismans-south-park-ontology-explainer:south-park ;
+    talismans-south-park-ontology-explainer:subject talismans-south-park-ontology-explainer:Things-Stan ;
+    talismans-south-park-ontology-explainer:property talismans-south-park-ontology-explainer:isSiblingOf ;
+    talismans-south-park-ontology-explainer:objectThing talismans-south-park-ontology-explainer:Things-Kyle ;
+    talismans-south-park-ontology-explainer:isListed false ;
+    talismans-south-park-ontology-explainer:isBuiltIn false ;
+    talismans-south-park-ontology-explainer:isDetail false ;
+    talismans-south-park-ontology-explainer:isStated false ;
+    talismans-south-park-ontology-explainer:activationSeq 0 ;
+    talismans-south-park-ontology-explainer:sortOrder 100445 .
+
+talismans-south-park-ontology-explainer:Stan-isSiblingOf-SouthParkElementary a talismans-south-park-ontology-explainer:Statements ;
+    erb:key "Stan|isSiblingOf|SouthParkElementary" ;
+    talismans-south-park-ontology-explainer:statementId "Stan|isSiblingOf|SouthParkElementary" ;
+    talismans-south-park-ontology-explainer:graph talismans-south-park-ontology-explainer:south-park ;
+    talismans-south-park-ontology-explainer:subject talismans-south-park-ontology-explainer:Things-Stan ;
+    talismans-south-park-ontology-explainer:property talismans-south-park-ontology-explainer:isSiblingOf ;
+    talismans-south-park-ontology-explainer:objectThing talismans-south-park-ontology-explainer:Things-SouthParkElementary ;
+    talismans-south-park-ontology-explainer:isListed false ;
+    talismans-south-park-ontology-explainer:isBuiltIn false ;
+    talismans-south-park-ontology-explainer:isDetail false ;
+    talismans-south-park-ontology-explainer:isStated false ;
+    talismans-south-park-ontology-explainer:activationSeq 0 ;
+    talismans-south-park-ontology-explainer:sortOrder 100446 .
+
+talismans-south-park-ontology-explainer:Stan-isSiblingOf-NorthParkHigh a talismans-south-park-ontology-explainer:Statements ;
+    erb:key "Stan|isSiblingOf|NorthParkHigh" ;
+    talismans-south-park-ontology-explainer:statementId "Stan|isSiblingOf|NorthParkHigh" ;
+    talismans-south-park-ontology-explainer:graph talismans-south-park-ontology-explainer:south-park ;
+    talismans-south-park-ontology-explainer:subject talismans-south-park-ontology-explainer:Things-Stan ;
+    talismans-south-park-ontology-explainer:property talismans-south-park-ontology-explainer:isSiblingOf ;
+    talismans-south-park-ontology-explainer:objectThing talismans-south-park-ontology-explainer:Things-NorthParkHigh ;
+    talismans-south-park-ontology-explainer:isListed false ;
+    talismans-south-park-ontology-explainer:isBuiltIn false ;
+    talismans-south-park-ontology-explainer:isDetail false ;
+    talismans-south-park-ontology-explainer:isStated false ;
+    talismans-south-park-ontology-explainer:activationSeq 0 ;
+    talismans-south-park-ontology-explainer:sortOrder 100447 .
+
+talismans-south-park-ontology-explainer:Shelly-isSiblingOf-Marvin a talismans-south-park-ontology-explainer:Statements ;
+    erb:key "Shelly|isSiblingOf|Marvin" ;
+    talismans-south-park-ontology-explainer:statementId "Shelly|isSiblingOf|Marvin" ;
+    talismans-south-park-ontology-explainer:graph talismans-south-park-ontology-explainer:south-park ;
+    talismans-south-park-ontology-explainer:subject talismans-south-park-ontology-explainer:Things-Shelly ;
+    talismans-south-park-ontology-explainer:property talismans-south-park-ontology-explainer:isSiblingOf ;
+    talismans-south-park-ontology-explainer:objectThing talismans-south-park-ontology-explainer:Things-Marvin ;
+    talismans-south-park-ontology-explainer:isListed false ;
+    talismans-south-park-ontology-explainer:isBuiltIn false ;
+    talismans-south-park-ontology-explainer:isDetail false ;
+    talismans-south-park-ontology-explainer:isStated false ;
+    talismans-south-park-ontology-explainer:activationSeq 0 ;
+    talismans-south-park-ontology-explainer:sortOrder 100448 .
+
+talismans-south-park-ontology-explainer:Shelly-isSiblingOf-Randy a talismans-south-park-ontology-explainer:Statements ;
+    erb:key "Shelly|isSiblingOf|Randy" ;
+    talismans-south-park-ontology-explainer:statementId "Shelly|isSiblingOf|Randy" ;
+    talismans-south-park-ontology-explainer:graph talismans-south-park-ontology-explainer:south-park ;
+    talismans-south-park-ontology-explainer:subject talismans-south-park-ontology-explainer:Things-Shelly ;
+    talismans-south-park-ontology-explainer:property talismans-south-park-ontology-explainer:isSiblingOf ;
+    talismans-south-park-ontology-explainer:objectThing talismans-south-park-ontology-explainer:Things-Randy ;
+    talismans-south-park-ontology-explainer:isListed false ;
+    talismans-south-park-ontology-explainer:isBuiltIn false ;
+    talismans-south-park-ontology-explainer:isDetail false ;
+    talismans-south-park-ontology-explainer:isStated false ;
+    talismans-south-park-ontology-explainer:activationSeq 0 ;
+    talismans-south-park-ontology-explainer:sortOrder 100449 .
+
+talismans-south-park-ontology-explainer:Shelly-isSiblingOf-Sharon a talismans-south-park-ontology-explainer:Statements ;
+    erb:key "Shelly|isSiblingOf|Sharon" ;
+    talismans-south-park-ontology-explainer:statementId "Shelly|isSiblingOf|Sharon" ;
+    talismans-south-park-ontology-explainer:graph talismans-south-park-ontology-explainer:south-park ;
+    talismans-south-park-ontology-explainer:subject talismans-south-park-ontology-explainer:Things-Shelly ;
+    talismans-south-park-ontology-explainer:property talismans-south-park-ontology-explainer:isSiblingOf ;
+    talismans-south-park-ontology-explainer:objectThing talismans-south-park-ontology-explainer:Things-Sharon ;
+    talismans-south-park-ontology-explainer:isListed false ;
+    talismans-south-park-ontology-explainer:isBuiltIn false ;
+    talismans-south-park-ontology-explainer:isDetail false ;
+    talismans-south-park-ontology-explainer:isStated false ;
+    talismans-south-park-ontology-explainer:activationSeq 0 ;
+    talismans-south-park-ontology-explainer:sortOrder 100450 .
+
+talismans-south-park-ontology-explainer:Shelly-isSiblingOf-Stan a talismans-south-park-ontology-explainer:Statements ;
+    erb:key "Shelly|isSiblingOf|Stan" ;
+    talismans-south-park-ontology-explainer:statementId "Shelly|isSiblingOf|Stan" ;
+    talismans-south-park-ontology-explainer:graph talismans-south-park-ontology-explainer:south-park ;
+    talismans-south-park-ontology-explainer:subject talismans-south-park-ontology-explainer:Things-Shelly ;
+    talismans-south-park-ontology-explainer:property talismans-south-park-ontology-explainer:isSiblingOf ;
+    talismans-south-park-ontology-explainer:objectThing talismans-south-park-ontology-explainer:Things-Stan ;
+    talismans-south-park-ontology-explainer:isListed false ;
+    talismans-south-park-ontology-explainer:isBuiltIn false ;
+    talismans-south-park-ontology-explainer:isDetail false ;
+    talismans-south-park-ontology-explainer:isStated false ;
+    talismans-south-park-ontology-explainer:activationSeq 0 ;
+    talismans-south-park-ontology-explainer:sortOrder 100451 .
+
+talismans-south-park-ontology-explainer:Shelly-isSiblingOf-Kyle a talismans-south-park-ontology-explainer:Statements ;
+    erb:key "Shelly|isSiblingOf|Kyle" ;
+    talismans-south-park-ontology-explainer:statementId "Shelly|isSiblingOf|Kyle" ;
+    talismans-south-park-ontology-explainer:graph talismans-south-park-ontology-explainer:south-park ;
+    talismans-south-park-ontology-explainer:subject talismans-south-park-ontology-explainer:Things-Shelly ;
+    talismans-south-park-ontology-explainer:property talismans-south-park-ontology-explainer:isSiblingOf ;
+    talismans-south-park-ontology-explainer:objectThing talismans-south-park-ontology-explainer:Things-Kyle ;
+    talismans-south-park-ontology-explainer:isListed false ;
+    talismans-south-park-ontology-explainer:isBuiltIn false ;
+    talismans-south-park-ontology-explainer:isDetail false ;
+    talismans-south-park-ontology-explainer:isStated false ;
+    talismans-south-park-ontology-explainer:activationSeq 0 ;
+    talismans-south-park-ontology-explainer:sortOrder 100452 .
+
+talismans-south-park-ontology-explainer:Shelly-isSiblingOf-SouthParkElementary a talismans-south-park-ontology-explainer:Statements ;
+    erb:key "Shelly|isSiblingOf|SouthParkElementary" ;
+    talismans-south-park-ontology-explainer:statementId "Shelly|isSiblingOf|SouthParkElementary" ;
+    talismans-south-park-ontology-explainer:graph talismans-south-park-ontology-explainer:south-park ;
+    talismans-south-park-ontology-explainer:subject talismans-south-park-ontology-explainer:Things-Shelly ;
+    talismans-south-park-ontology-explainer:property talismans-south-park-ontology-explainer:isSiblingOf ;
+    talismans-south-park-ontology-explainer:objectThing talismans-south-park-ontology-explainer:Things-SouthParkElementary ;
+    talismans-south-park-ontology-explainer:isListed false ;
+    talismans-south-park-ontology-explainer:isBuiltIn false ;
+    talismans-south-park-ontology-explainer:isDetail false ;
+    talismans-south-park-ontology-explainer:isStated false ;
+    talismans-south-park-ontology-explainer:activationSeq 0 ;
+    talismans-south-park-ontology-explainer:sortOrder 100453 .
+
+talismans-south-park-ontology-explainer:Shelly-isSiblingOf-NorthParkHigh a talismans-south-park-ontology-explainer:Statements ;
+    erb:key "Shelly|isSiblingOf|NorthParkHigh" ;
+    talismans-south-park-ontology-explainer:statementId "Shelly|isSiblingOf|NorthParkHigh" ;
+    talismans-south-park-ontology-explainer:graph talismans-south-park-ontology-explainer:south-park ;
+    talismans-south-park-ontology-explainer:subject talismans-south-park-ontology-explainer:Things-Shelly ;
+    talismans-south-park-ontology-explainer:property talismans-south-park-ontology-explainer:isSiblingOf ;
+    talismans-south-park-ontology-explainer:objectThing talismans-south-park-ontology-explainer:Things-NorthParkHigh ;
+    talismans-south-park-ontology-explainer:isListed false ;
+    talismans-south-park-ontology-explainer:isBuiltIn false ;
+    talismans-south-park-ontology-explainer:isDetail false ;
+    talismans-south-park-ontology-explainer:isStated false ;
+    talismans-south-park-ontology-explainer:activationSeq 0 ;
+    talismans-south-park-ontology-explainer:sortOrder 100454 .
+
+talismans-south-park-ontology-explainer:Kyle-isSiblingOf-Marvin a talismans-south-park-ontology-explainer:Statements ;
+    erb:key "Kyle|isSiblingOf|Marvin" ;
+    talismans-south-park-ontology-explainer:statementId "Kyle|isSiblingOf|Marvin" ;
+    talismans-south-park-ontology-explainer:graph talismans-south-park-ontology-explainer:south-park ;
+    talismans-south-park-ontology-explainer:subject talismans-south-park-ontology-explainer:Things-Kyle ;
+    talismans-south-park-ontology-explainer:property talismans-south-park-ontology-explainer:isSiblingOf ;
+    talismans-south-park-ontology-explainer:objectThing talismans-south-park-ontology-explainer:Things-Marvin ;
+    talismans-south-park-ontology-explainer:isListed false ;
+    talismans-south-park-ontology-explainer:isBuiltIn false ;
+    talismans-south-park-ontology-explainer:isDetail false ;
+    talismans-south-park-ontology-explainer:isStated false ;
+    talismans-south-park-ontology-explainer:activationSeq 0 ;
+    talismans-south-park-ontology-explainer:sortOrder 100455 .
+
+talismans-south-park-ontology-explainer:Kyle-isSiblingOf-Randy a talismans-south-park-ontology-explainer:Statements ;
+    erb:key "Kyle|isSiblingOf|Randy" ;
+    talismans-south-park-ontology-explainer:statementId "Kyle|isSiblingOf|Randy" ;
+    talismans-south-park-ontology-explainer:graph talismans-south-park-ontology-explainer:south-park ;
+    talismans-south-park-ontology-explainer:subject talismans-south-park-ontology-explainer:Things-Kyle ;
+    talismans-south-park-ontology-explainer:property talismans-south-park-ontology-explainer:isSiblingOf ;
+    talismans-south-park-ontology-explainer:objectThing talismans-south-park-ontology-explainer:Things-Randy ;
+    talismans-south-park-ontology-explainer:isListed false ;
+    talismans-south-park-ontology-explainer:isBuiltIn false ;
+    talismans-south-park-ontology-explainer:isDetail false ;
+    talismans-south-park-ontology-explainer:isStated false ;
+    talismans-south-park-ontology-explainer:activationSeq 0 ;
+    talismans-south-park-ontology-explainer:sortOrder 100456 .
+
+talismans-south-park-ontology-explainer:Kyle-isSiblingOf-Sharon a talismans-south-park-ontology-explainer:Statements ;
+    erb:key "Kyle|isSiblingOf|Sharon" ;
+    talismans-south-park-ontology-explainer:statementId "Kyle|isSiblingOf|Sharon" ;
+    talismans-south-park-ontology-explainer:graph talismans-south-park-ontology-explainer:south-park ;
+    talismans-south-park-ontology-explainer:subject talismans-south-park-ontology-explainer:Things-Kyle ;
+    talismans-south-park-ontology-explainer:property talismans-south-park-ontology-explainer:isSiblingOf ;
+    talismans-south-park-ontology-explainer:objectThing talismans-south-park-ontology-explainer:Things-Sharon ;
+    talismans-south-park-ontology-explainer:isListed false ;
+    talismans-south-park-ontology-explainer:isBuiltIn false ;
+    talismans-south-park-ontology-explainer:isDetail false ;
+    talismans-south-park-ontology-explainer:isStated false ;
+    talismans-south-park-ontology-explainer:activationSeq 0 ;
+    talismans-south-park-ontology-explainer:sortOrder 100457 .
+
+talismans-south-park-ontology-explainer:Kyle-isSiblingOf-Stan a talismans-south-park-ontology-explainer:Statements ;
+    erb:key "Kyle|isSiblingOf|Stan" ;
+    talismans-south-park-ontology-explainer:statementId "Kyle|isSiblingOf|Stan" ;
+    talismans-south-park-ontology-explainer:graph talismans-south-park-ontology-explainer:south-park ;
+    talismans-south-park-ontology-explainer:subject talismans-south-park-ontology-explainer:Things-Kyle ;
+    talismans-south-park-ontology-explainer:property talismans-south-park-ontology-explainer:isSiblingOf ;
+    talismans-south-park-ontology-explainer:objectThing talismans-south-park-ontology-explainer:Things-Stan ;
+    talismans-south-park-ontology-explainer:isListed false ;
+    talismans-south-park-ontology-explainer:isBuiltIn false ;
+    talismans-south-park-ontology-explainer:isDetail false ;
+    talismans-south-park-ontology-explainer:isStated false ;
+    talismans-south-park-ontology-explainer:activationSeq 0 ;
+    talismans-south-park-ontology-explainer:sortOrder 100458 .
+
+talismans-south-park-ontology-explainer:Kyle-isSiblingOf-Shelly a talismans-south-park-ontology-explainer:Statements ;
+    erb:key "Kyle|isSiblingOf|Shelly" ;
+    talismans-south-park-ontology-explainer:statementId "Kyle|isSiblingOf|Shelly" ;
+    talismans-south-park-ontology-explainer:graph talismans-south-park-ontology-explainer:south-park ;
+    talismans-south-park-ontology-explainer:subject talismans-south-park-ontology-explainer:Things-Kyle ;
+    talismans-south-park-ontology-explainer:property talismans-south-park-ontology-explainer:isSiblingOf ;
+    talismans-south-park-ontology-explainer:objectThing talismans-south-park-ontology-explainer:Things-Shelly ;
+    talismans-south-park-ontology-explainer:isListed false ;
+    talismans-south-park-ontology-explainer:isBuiltIn false ;
+    talismans-south-park-ontology-explainer:isDetail false ;
+    talismans-south-park-ontology-explainer:isStated false ;
+    talismans-south-park-ontology-explainer:activationSeq 0 ;
+    talismans-south-park-ontology-explainer:sortOrder 100459 .
+
+talismans-south-park-ontology-explainer:Kyle-isSiblingOf-SouthParkElementary a talismans-south-park-ontology-explainer:Statements ;
+    erb:key "Kyle|isSiblingOf|SouthParkElementary" ;
+    talismans-south-park-ontology-explainer:statementId "Kyle|isSiblingOf|SouthParkElementary" ;
+    talismans-south-park-ontology-explainer:graph talismans-south-park-ontology-explainer:south-park ;
+    talismans-south-park-ontology-explainer:subject talismans-south-park-ontology-explainer:Things-Kyle ;
+    talismans-south-park-ontology-explainer:property talismans-south-park-ontology-explainer:isSiblingOf ;
+    talismans-south-park-ontology-explainer:objectThing talismans-south-park-ontology-explainer:Things-SouthParkElementary ;
+    talismans-south-park-ontology-explainer:isListed false ;
+    talismans-south-park-ontology-explainer:isBuiltIn false ;
+    talismans-south-park-ontology-explainer:isDetail false ;
+    talismans-south-park-ontology-explainer:isStated false ;
+    talismans-south-park-ontology-explainer:activationSeq 0 ;
+    talismans-south-park-ontology-explainer:sortOrder 100460 .
+
+talismans-south-park-ontology-explainer:Kyle-isSiblingOf-NorthParkHigh a talismans-south-park-ontology-explainer:Statements ;
+    erb:key "Kyle|isSiblingOf|NorthParkHigh" ;
+    talismans-south-park-ontology-explainer:statementId "Kyle|isSiblingOf|NorthParkHigh" ;
+    talismans-south-park-ontology-explainer:graph talismans-south-park-ontology-explainer:south-park ;
+    talismans-south-park-ontology-explainer:subject talismans-south-park-ontology-explainer:Things-Kyle ;
+    talismans-south-park-ontology-explainer:property talismans-south-park-ontology-explainer:isSiblingOf ;
+    talismans-south-park-ontology-explainer:objectThing talismans-south-park-ontology-explainer:Things-NorthParkHigh ;
+    talismans-south-park-ontology-explainer:isListed false ;
+    talismans-south-park-ontology-explainer:isBuiltIn false ;
+    talismans-south-park-ontology-explainer:isDetail false ;
+    talismans-south-park-ontology-explainer:isStated false ;
+    talismans-south-park-ontology-explainer:activationSeq 0 ;
+    talismans-south-park-ontology-explainer:sortOrder 100461 .
+
+talismans-south-park-ontology-explainer:SouthParkElementary-isSiblingOf-Marvin a talismans-south-park-ontology-explainer:Statements ;
+    erb:key "SouthParkElementary|isSiblingOf|Marvin" ;
+    talismans-south-park-ontology-explainer:statementId "SouthParkElementary|isSiblingOf|Marvin" ;
+    talismans-south-park-ontology-explainer:graph talismans-south-park-ontology-explainer:south-park ;
+    talismans-south-park-ontology-explainer:subject talismans-south-park-ontology-explainer:Things-SouthParkElementary ;
+    talismans-south-park-ontology-explainer:property talismans-south-park-ontology-explainer:isSiblingOf ;
+    talismans-south-park-ontology-explainer:objectThing talismans-south-park-ontology-explainer:Things-Marvin ;
+    talismans-south-park-ontology-explainer:isListed false ;
+    talismans-south-park-ontology-explainer:isBuiltIn false ;
+    talismans-south-park-ontology-explainer:isDetail false ;
+    talismans-south-park-ontology-explainer:isStated false ;
+    talismans-south-park-ontology-explainer:activationSeq 0 ;
+    talismans-south-park-ontology-explainer:sortOrder 100462 .
+
+talismans-south-park-ontology-explainer:SouthParkElementary-isSiblingOf-Randy a talismans-south-park-ontology-explainer:Statements ;
+    erb:key "SouthParkElementary|isSiblingOf|Randy" ;
+    talismans-south-park-ontology-explainer:statementId "SouthParkElementary|isSiblingOf|Randy" ;
+    talismans-south-park-ontology-explainer:graph talismans-south-park-ontology-explainer:south-park ;
+    talismans-south-park-ontology-explainer:subject talismans-south-park-ontology-explainer:Things-SouthParkElementary ;
+    talismans-south-park-ontology-explainer:property talismans-south-park-ontology-explainer:isSiblingOf ;
+    talismans-south-park-ontology-explainer:objectThing talismans-south-park-ontology-explainer:Things-Randy ;
+    talismans-south-park-ontology-explainer:isListed false ;
+    talismans-south-park-ontology-explainer:isBuiltIn false ;
+    talismans-south-park-ontology-explainer:isDetail false ;
+    talismans-south-park-ontology-explainer:isStated false ;
+    talismans-south-park-ontology-explainer:activationSeq 0 ;
+    talismans-south-park-ontology-explainer:sortOrder 100463 .
+
+talismans-south-park-ontology-explainer:SouthParkElementary-isSiblingOf-Sharon a talismans-south-park-ontology-explainer:Statements ;
+    erb:key "SouthParkElementary|isSiblingOf|Sharon" ;
+    talismans-south-park-ontology-explainer:statementId "SouthParkElementary|isSiblingOf|Sharon" ;
+    talismans-south-park-ontology-explainer:graph talismans-south-park-ontology-explainer:south-park ;
+    talismans-south-park-ontology-explainer:subject talismans-south-park-ontology-explainer:Things-SouthParkElementary ;
+    talismans-south-park-ontology-explainer:property talismans-south-park-ontology-explainer:isSiblingOf ;
+    talismans-south-park-ontology-explainer:objectThing talismans-south-park-ontology-explainer:Things-Sharon ;
+    talismans-south-park-ontology-explainer:isListed false ;
+    talismans-south-park-ontology-explainer:isBuiltIn false ;
+    talismans-south-park-ontology-explainer:isDetail false ;
+    talismans-south-park-ontology-explainer:isStated false ;
+    talismans-south-park-ontology-explainer:activationSeq 0 ;
+    talismans-south-park-ontology-explainer:sortOrder 100464 .
+
+talismans-south-park-ontology-explainer:SouthParkElementary-isSiblingOf-Stan a talismans-south-park-ontology-explainer:Statements ;
+    erb:key "SouthParkElementary|isSiblingOf|Stan" ;
+    talismans-south-park-ontology-explainer:statementId "SouthParkElementary|isSiblingOf|Stan" ;
+    talismans-south-park-ontology-explainer:graph talismans-south-park-ontology-explainer:south-park ;
+    talismans-south-park-ontology-explainer:subject talismans-south-park-ontology-explainer:Things-SouthParkElementary ;
+    talismans-south-park-ontology-explainer:property talismans-south-park-ontology-explainer:isSiblingOf ;
+    talismans-south-park-ontology-explainer:objectThing talismans-south-park-ontology-explainer:Things-Stan ;
+    talismans-south-park-ontology-explainer:isListed false ;
+    talismans-south-park-ontology-explainer:isBuiltIn false ;
+    talismans-south-park-ontology-explainer:isDetail false ;
+    talismans-south-park-ontology-explainer:isStated false ;
+    talismans-south-park-ontology-explainer:activationSeq 0 ;
+    talismans-south-park-ontology-explainer:sortOrder 100465 .
+
+talismans-south-park-ontology-explainer:SouthParkElementary-isSiblingOf-Shelly a talismans-south-park-ontology-explainer:Statements ;
+    erb:key "SouthParkElementary|isSiblingOf|Shelly" ;
+    talismans-south-park-ontology-explainer:statementId "SouthParkElementary|isSiblingOf|Shelly" ;
+    talismans-south-park-ontology-explainer:graph talismans-south-park-ontology-explainer:south-park ;
+    talismans-south-park-ontology-explainer:subject talismans-south-park-ontology-explainer:Things-SouthParkElementary ;
+    talismans-south-park-ontology-explainer:property talismans-south-park-ontology-explainer:isSiblingOf ;
+    talismans-south-park-ontology-explainer:objectThing talismans-south-park-ontology-explainer:Things-Shelly ;
+    talismans-south-park-ontology-explainer:isListed false ;
+    talismans-south-park-ontology-explainer:isBuiltIn false ;
+    talismans-south-park-ontology-explainer:isDetail false ;
+    talismans-south-park-ontology-explainer:isStated false ;
+    talismans-south-park-ontology-explainer:activationSeq 0 ;
+    talismans-south-park-ontology-explainer:sortOrder 100466 .
+
+talismans-south-park-ontology-explainer:SouthParkElementary-isSiblingOf-Kyle a talismans-south-park-ontology-explainer:Statements ;
+    erb:key "SouthParkElementary|isSiblingOf|Kyle" ;
+    talismans-south-park-ontology-explainer:statementId "SouthParkElementary|isSiblingOf|Kyle" ;
+    talismans-south-park-ontology-explainer:graph talismans-south-park-ontology-explainer:south-park ;
+    talismans-south-park-ontology-explainer:subject talismans-south-park-ontology-explainer:Things-SouthParkElementary ;
+    talismans-south-park-ontology-explainer:property talismans-south-park-ontology-explainer:isSiblingOf ;
+    talismans-south-park-ontology-explainer:objectThing talismans-south-park-ontology-explainer:Things-Kyle ;
+    talismans-south-park-ontology-explainer:isListed false ;
+    talismans-south-park-ontology-explainer:isBuiltIn false ;
+    talismans-south-park-ontology-explainer:isDetail false ;
+    talismans-south-park-ontology-explainer:isStated false ;
+    talismans-south-park-ontology-explainer:activationSeq 0 ;
+    talismans-south-park-ontology-explainer:sortOrder 100467 .
+
+talismans-south-park-ontology-explainer:SouthParkElementary-isSiblingOf-NorthParkHigh a talismans-south-park-ontology-explainer:Statements ;
+    erb:key "SouthParkElementary|isSiblingOf|NorthParkHigh" ;
+    talismans-south-park-ontology-explainer:statementId "SouthParkElementary|isSiblingOf|NorthParkHigh" ;
+    talismans-south-park-ontology-explainer:graph talismans-south-park-ontology-explainer:south-park ;
+    talismans-south-park-ontology-explainer:subject talismans-south-park-ontology-explainer:Things-SouthParkElementary ;
+    talismans-south-park-ontology-explainer:property talismans-south-park-ontology-explainer:isSiblingOf ;
+    talismans-south-park-ontology-explainer:objectThing talismans-south-park-ontology-explainer:Things-NorthParkHigh ;
+    talismans-south-park-ontology-explainer:isListed false ;
+    talismans-south-park-ontology-explainer:isBuiltIn false ;
+    talismans-south-park-ontology-explainer:isDetail false ;
+    talismans-south-park-ontology-explainer:isStated false ;
+    talismans-south-park-ontology-explainer:activationSeq 0 ;
+    talismans-south-park-ontology-explainer:sortOrder 100468 .
+
+talismans-south-park-ontology-explainer:NorthParkHigh-isSiblingOf-Marvin a talismans-south-park-ontology-explainer:Statements ;
+    erb:key "NorthParkHigh|isSiblingOf|Marvin" ;
+    talismans-south-park-ontology-explainer:statementId "NorthParkHigh|isSiblingOf|Marvin" ;
+    talismans-south-park-ontology-explainer:graph talismans-south-park-ontology-explainer:south-park ;
+    talismans-south-park-ontology-explainer:subject talismans-south-park-ontology-explainer:Things-NorthParkHigh ;
+    talismans-south-park-ontology-explainer:property talismans-south-park-ontology-explainer:isSiblingOf ;
+    talismans-south-park-ontology-explainer:objectThing talismans-south-park-ontology-explainer:Things-Marvin ;
+    talismans-south-park-ontology-explainer:isListed false ;
+    talismans-south-park-ontology-explainer:isBuiltIn false ;
+    talismans-south-park-ontology-explainer:isDetail false ;
+    talismans-south-park-ontology-explainer:isStated false ;
+    talismans-south-park-ontology-explainer:activationSeq 0 ;
+    talismans-south-park-ontology-explainer:sortOrder 100469 .
+
+talismans-south-park-ontology-explainer:NorthParkHigh-isSiblingOf-Randy a talismans-south-park-ontology-explainer:Statements ;
+    erb:key "NorthParkHigh|isSiblingOf|Randy" ;
+    talismans-south-park-ontology-explainer:statementId "NorthParkHigh|isSiblingOf|Randy" ;
+    talismans-south-park-ontology-explainer:graph talismans-south-park-ontology-explainer:south-park ;
+    talismans-south-park-ontology-explainer:subject talismans-south-park-ontology-explainer:Things-NorthParkHigh ;
+    talismans-south-park-ontology-explainer:property talismans-south-park-ontology-explainer:isSiblingOf ;
+    talismans-south-park-ontology-explainer:objectThing talismans-south-park-ontology-explainer:Things-Randy ;
+    talismans-south-park-ontology-explainer:isListed false ;
+    talismans-south-park-ontology-explainer:isBuiltIn false ;
+    talismans-south-park-ontology-explainer:isDetail false ;
+    talismans-south-park-ontology-explainer:isStated false ;
+    talismans-south-park-ontology-explainer:activationSeq 0 ;
+    talismans-south-park-ontology-explainer:sortOrder 100470 .
+
+talismans-south-park-ontology-explainer:NorthParkHigh-isSiblingOf-Sharon a talismans-south-park-ontology-explainer:Statements ;
+    erb:key "NorthParkHigh|isSiblingOf|Sharon" ;
+    talismans-south-park-ontology-explainer:statementId "NorthParkHigh|isSiblingOf|Sharon" ;
+    talismans-south-park-ontology-explainer:graph talismans-south-park-ontology-explainer:south-park ;
+    talismans-south-park-ontology-explainer:subject talismans-south-park-ontology-explainer:Things-NorthParkHigh ;
+    talismans-south-park-ontology-explainer:property talismans-south-park-ontology-explainer:isSiblingOf ;
+    talismans-south-park-ontology-explainer:objectThing talismans-south-park-ontology-explainer:Things-Sharon ;
+    talismans-south-park-ontology-explainer:isListed false ;
+    talismans-south-park-ontology-explainer:isBuiltIn false ;
+    talismans-south-park-ontology-explainer:isDetail false ;
+    talismans-south-park-ontology-explainer:isStated false ;
+    talismans-south-park-ontology-explainer:activationSeq 0 ;
+    talismans-south-park-ontology-explainer:sortOrder 100471 .
+
+talismans-south-park-ontology-explainer:NorthParkHigh-isSiblingOf-Stan a talismans-south-park-ontology-explainer:Statements ;
+    erb:key "NorthParkHigh|isSiblingOf|Stan" ;
+    talismans-south-park-ontology-explainer:statementId "NorthParkHigh|isSiblingOf|Stan" ;
+    talismans-south-park-ontology-explainer:graph talismans-south-park-ontology-explainer:south-park ;
+    talismans-south-park-ontology-explainer:subject talismans-south-park-ontology-explainer:Things-NorthParkHigh ;
+    talismans-south-park-ontology-explainer:property talismans-south-park-ontology-explainer:isSiblingOf ;
+    talismans-south-park-ontology-explainer:objectThing talismans-south-park-ontology-explainer:Things-Stan ;
+    talismans-south-park-ontology-explainer:isListed false ;
+    talismans-south-park-ontology-explainer:isBuiltIn false ;
+    talismans-south-park-ontology-explainer:isDetail false ;
+    talismans-south-park-ontology-explainer:isStated false ;
+    talismans-south-park-ontology-explainer:activationSeq 0 ;
+    talismans-south-park-ontology-explainer:sortOrder 100472 .
+
+talismans-south-park-ontology-explainer:NorthParkHigh-isSiblingOf-Shelly a talismans-south-park-ontology-explainer:Statements ;
+    erb:key "NorthParkHigh|isSiblingOf|Shelly" ;
+    talismans-south-park-ontology-explainer:statementId "NorthParkHigh|isSiblingOf|Shelly" ;
+    talismans-south-park-ontology-explainer:graph talismans-south-park-ontology-explainer:south-park ;
+    talismans-south-park-ontology-explainer:subject talismans-south-park-ontology-explainer:Things-NorthParkHigh ;
+    talismans-south-park-ontology-explainer:property talismans-south-park-ontology-explainer:isSiblingOf ;
+    talismans-south-park-ontology-explainer:objectThing talismans-south-park-ontology-explainer:Things-Shelly ;
+    talismans-south-park-ontology-explainer:isListed false ;
+    talismans-south-park-ontology-explainer:isBuiltIn false ;
+    talismans-south-park-ontology-explainer:isDetail false ;
+    talismans-south-park-ontology-explainer:isStated false ;
+    talismans-south-park-ontology-explainer:activationSeq 0 ;
+    talismans-south-park-ontology-explainer:sortOrder 100473 .
+
+talismans-south-park-ontology-explainer:NorthParkHigh-isSiblingOf-Kyle a talismans-south-park-ontology-explainer:Statements ;
+    erb:key "NorthParkHigh|isSiblingOf|Kyle" ;
+    talismans-south-park-ontology-explainer:statementId "NorthParkHigh|isSiblingOf|Kyle" ;
+    talismans-south-park-ontology-explainer:graph talismans-south-park-ontology-explainer:south-park ;
+    talismans-south-park-ontology-explainer:subject talismans-south-park-ontology-explainer:Things-NorthParkHigh ;
+    talismans-south-park-ontology-explainer:property talismans-south-park-ontology-explainer:isSiblingOf ;
+    talismans-south-park-ontology-explainer:objectThing talismans-south-park-ontology-explainer:Things-Kyle ;
+    talismans-south-park-ontology-explainer:isListed false ;
+    talismans-south-park-ontology-explainer:isBuiltIn false ;
+    talismans-south-park-ontology-explainer:isDetail false ;
+    talismans-south-park-ontology-explainer:isStated false ;
+    talismans-south-park-ontology-explainer:activationSeq 0 ;
+    talismans-south-park-ontology-explainer:sortOrder 100474 .
+
+talismans-south-park-ontology-explainer:NorthParkHigh-isSiblingOf-SouthParkElementary a talismans-south-park-ontology-explainer:Statements ;
+    erb:key "NorthParkHigh|isSiblingOf|SouthParkElementary" ;
+    talismans-south-park-ontology-explainer:statementId "NorthParkHigh|isSiblingOf|SouthParkElementary" ;
+    talismans-south-park-ontology-explainer:graph talismans-south-park-ontology-explainer:south-park ;
+    talismans-south-park-ontology-explainer:subject talismans-south-park-ontology-explainer:Things-NorthParkHigh ;
+    talismans-south-park-ontology-explainer:property talismans-south-park-ontology-explainer:isSiblingOf ;
+    talismans-south-park-ontology-explainer:objectThing talismans-south-park-ontology-explainer:Things-SouthParkElementary ;
+    talismans-south-park-ontology-explainer:isListed false ;
+    talismans-south-park-ontology-explainer:isBuiltIn false ;
+    talismans-south-park-ontology-explainer:isDetail false ;
+    talismans-south-park-ontology-explainer:isStated false ;
+    talismans-south-park-ontology-explainer:activationSeq 0 ;
+    talismans-south-park-ontology-explainer:sortOrder 100475 .
+
+talismans-south-park-ontology-explainer:Shelly-isJuggler-true a talismans-south-park-ontology-explainer:Statements ;
+    erb:key "Shelly|isJuggler|true" ;
+    talismans-south-park-ontology-explainer:statementId "Shelly|isJuggler|true" ;
+    talismans-south-park-ontology-explainer:graph talismans-south-park-ontology-explainer:south-park ;
+    talismans-south-park-ontology-explainer:subject talismans-south-park-ontology-explainer:Things-Shelly ;
+    talismans-south-park-ontology-explainer:property talismans-south-park-ontology-explainer:isJuggler ;
+    talismans-south-park-ontology-explainer:objectValue "true" ;
+    talismans-south-park-ontology-explainer:isListed true ;
+    talismans-south-park-ontology-explainer:isBuiltIn false ;
+    talismans-south-park-ontology-explainer:isDetail false ;
+    talismans-south-park-ontology-explainer:isStated true ;
+    talismans-south-park-ontology-explainer:activationSeq 13 ;
+    talismans-south-park-ontology-explainer:sortOrder 13 .
+
+talismans-south-park-ontology-explainer:Stan-hasFavoriteColor-royalblue a talismans-south-park-ontology-explainer:Statements ;
+    erb:key "Stan|hasFavoriteColor|royalblue" ;
+    talismans-south-park-ontology-explainer:statementId "Stan|hasFavoriteColor|royalblue" ;
+    talismans-south-park-ontology-explainer:graph talismans-south-park-ontology-explainer:south-park ;
+    talismans-south-park-ontology-explainer:subject talismans-south-park-ontology-explainer:Things-Stan ;
+    talismans-south-park-ontology-explainer:property talismans-south-park-ontology-explainer:hasFavoriteColor ;
+    talismans-south-park-ontology-explainer:objectValue "royalblue" ;
+    talismans-south-park-ontology-explainer:isListed true ;
+    talismans-south-park-ontology-explainer:isBuiltIn false ;
+    talismans-south-park-ontology-explainer:isDetail false ;
+    talismans-south-park-ontology-explainer:isStated true ;
+    talismans-south-park-ontology-explainer:activationSeq 14 ;
+    talismans-south-park-ontology-explainer:sortOrder 14 .
+
+talismans-south-park-ontology-explainer:Kyle-hasFavoriteColor-green a talismans-south-park-ontology-explainer:Statements ;
+    erb:key "Kyle|hasFavoriteColor|green" ;
+    talismans-south-park-ontology-explainer:statementId "Kyle|hasFavoriteColor|green" ;
+    talismans-south-park-ontology-explainer:graph talismans-south-park-ontology-explainer:south-park ;
+    talismans-south-park-ontology-explainer:subject talismans-south-park-ontology-explainer:Things-Kyle ;
+    talismans-south-park-ontology-explainer:property talismans-south-park-ontology-explainer:hasFavoriteColor ;
+    talismans-south-park-ontology-explainer:objectValue "green" ;
+    talismans-south-park-ontology-explainer:isListed true ;
+    talismans-south-park-ontology-explainer:isBuiltIn false ;
+    talismans-south-park-ontology-explainer:isDetail false ;
+    talismans-south-park-ontology-explainer:isStated true ;
+    talismans-south-park-ontology-explainer:activationSeq 15 ;
+    talismans-south-park-ontology-explainer:sortOrder 15 .
+
+talismans-south-park-ontology-explainer:Shelly-hasFavoriteColor-hotpink a talismans-south-park-ontology-explainer:Statements ;
+    erb:key "Shelly|hasFavoriteColor|hotpink" ;
+    talismans-south-park-ontology-explainer:statementId "Shelly|hasFavoriteColor|hotpink" ;
+    talismans-south-park-ontology-explainer:graph talismans-south-park-ontology-explainer:south-park ;
+    talismans-south-park-ontology-explainer:subject talismans-south-park-ontology-explainer:Things-Shelly ;
+    talismans-south-park-ontology-explainer:property talismans-south-park-ontology-explainer:hasFavoriteColor ;
+    talismans-south-park-ontology-explainer:objectValue "hotpink" ;
+    talismans-south-park-ontology-explainer:isListed true ;
+    talismans-south-park-ontology-explainer:isBuiltIn false ;
+    talismans-south-park-ontology-explainer:isDetail false ;
+    talismans-south-park-ontology-explainer:isStated true ;
+    talismans-south-park-ontology-explainer:activationSeq 16 ;
+    talismans-south-park-ontology-explainer:sortOrder 16 .
+
+talismans-south-park-ontology-explainer:Marvin-hasAddress-101-Main-St a talismans-south-park-ontology-explainer:Statements ;
+    erb:key "Marvin|hasAddress|101 Main St" ;
+    talismans-south-park-ontology-explainer:statementId "Marvin|hasAddress|101 Main St" ;
+    talismans-south-park-ontology-explainer:graph talismans-south-park-ontology-explainer:south-park ;
+    talismans-south-park-ontology-explainer:subject talismans-south-park-ontology-explainer:Things-Marvin ;
+    talismans-south-park-ontology-explainer:property talismans-south-park-ontology-explainer:hasAddress ;
+    talismans-south-park-ontology-explainer:objectValue "101 Main St" ;
+    talismans-south-park-ontology-explainer:isListed true ;
+    talismans-south-park-ontology-explainer:isBuiltIn false ;
+    talismans-south-park-ontology-explainer:isDetail false ;
+    talismans-south-park-ontology-explainer:isStated true ;
+    talismans-south-park-ontology-explainer:activationSeq 17 ;
+    talismans-south-park-ontology-explainer:sortOrder 17 .
+
+talismans-south-park-ontology-explainer:Randy-hasAddress-102-Main-St a talismans-south-park-ontology-explainer:Statements ;
+    erb:key "Randy|hasAddress|102 Main St" ;
+    talismans-south-park-ontology-explainer:statementId "Randy|hasAddress|102 Main St" ;
+    talismans-south-park-ontology-explainer:graph talismans-south-park-ontology-explainer:south-park ;
+    talismans-south-park-ontology-explainer:subject talismans-south-park-ontology-explainer:Things-Randy ;
+    talismans-south-park-ontology-explainer:property talismans-south-park-ontology-explainer:hasAddress ;
+    talismans-south-park-ontology-explainer:objectValue "102 Main St" ;
+    talismans-south-park-ontology-explainer:isListed true ;
+    talismans-south-park-ontology-explainer:isBuiltIn false ;
+    talismans-south-park-ontology-explainer:isDetail false ;
+    talismans-south-park-ontology-explainer:isStated true ;
+    talismans-south-park-ontology-explainer:activationSeq 18 ;
+    talismans-south-park-ontology-explainer:sortOrder 18 .
+
+talismans-south-park-ontology-explainer:Sharon-hasAddress-102-Main-St a talismans-south-park-ontology-explainer:Statements ;
+    erb:key "Sharon|hasAddress|102 Main St" ;
+    talismans-south-park-ontology-explainer:statementId "Sharon|hasAddress|102 Main St" ;
+    talismans-south-park-ontology-explainer:graph talismans-south-park-ontology-explainer:south-park ;
+    talismans-south-park-ontology-explainer:subject talismans-south-park-ontology-explainer:Things-Sharon ;
+    talismans-south-park-ontology-explainer:property talismans-south-park-ontology-explainer:hasAddress ;
+    talismans-south-park-ontology-explainer:objectValue "102 Main St" ;
+    talismans-south-park-ontology-explainer:isListed true ;
+    talismans-south-park-ontology-explainer:isBuiltIn false ;
+    talismans-south-park-ontology-explainer:isDetail false ;
+    talismans-south-park-ontology-explainer:isStated true ;
+    talismans-south-park-ontology-explainer:activationSeq 19 ;
+    talismans-south-park-ontology-explainer:sortOrder 19 .
+
+talismans-south-park-ontology-explainer:Stan-hasAddress-102-Main-St a talismans-south-park-ontology-explainer:Statements ;
+    erb:key "Stan|hasAddress|102 Main St" ;
+    talismans-south-park-ontology-explainer:statementId "Stan|hasAddress|102 Main St" ;
+    talismans-south-park-ontology-explainer:graph talismans-south-park-ontology-explainer:south-park ;
+    talismans-south-park-ontology-explainer:subject talismans-south-park-ontology-explainer:Things-Stan ;
+    talismans-south-park-ontology-explainer:property talismans-south-park-ontology-explainer:hasAddress ;
+    talismans-south-park-ontology-explainer:objectValue "102 Main St" ;
+    talismans-south-park-ontology-explainer:isListed true ;
+    talismans-south-park-ontology-explainer:isBuiltIn false ;
+    talismans-south-park-ontology-explainer:isDetail false ;
+    talismans-south-park-ontology-explainer:isStated true ;
+    talismans-south-park-ontology-explainer:activationSeq 20 ;
+    talismans-south-park-ontology-explainer:sortOrder 20 .
+
+talismans-south-park-ontology-explainer:Shelly-hasAddress-102-Main-St a talismans-south-park-ontology-explainer:Statements ;
+    erb:key "Shelly|hasAddress|102 Main St" ;
+    talismans-south-park-ontology-explainer:statementId "Shelly|hasAddress|102 Main St" ;
+    talismans-south-park-ontology-explainer:graph talismans-south-park-ontology-explainer:south-park ;
+    talismans-south-park-ontology-explainer:subject talismans-south-park-ontology-explainer:Things-Shelly ;
+    talismans-south-park-ontology-explainer:property talismans-south-park-ontology-explainer:hasAddress ;
+    talismans-south-park-ontology-explainer:objectValue "102 Main St" ;
+    talismans-south-park-ontology-explainer:isListed true ;
+    talismans-south-park-ontology-explainer:isBuiltIn false ;
+    talismans-south-park-ontology-explainer:isDetail false ;
+    talismans-south-park-ontology-explainer:isStated true ;
+    talismans-south-park-ontology-explainer:activationSeq 21 ;
+    talismans-south-park-ontology-explainer:sortOrder 21 .
+
+talismans-south-park-ontology-explainer:Kyle-hasAddress-103-Main-St a talismans-south-park-ontology-explainer:Statements ;
+    erb:key "Kyle|hasAddress|103 Main St" ;
+    talismans-south-park-ontology-explainer:statementId "Kyle|hasAddress|103 Main St" ;
+    talismans-south-park-ontology-explainer:graph talismans-south-park-ontology-explainer:south-park ;
+    talismans-south-park-ontology-explainer:subject talismans-south-park-ontology-explainer:Things-Kyle ;
+    talismans-south-park-ontology-explainer:property talismans-south-park-ontology-explainer:hasAddress ;
+    talismans-south-park-ontology-explainer:objectValue "103 Main St" ;
+    talismans-south-park-ontology-explainer:isListed true ;
+    talismans-south-park-ontology-explainer:isBuiltIn false ;
+    talismans-south-park-ontology-explainer:isDetail false ;
+    talismans-south-park-ontology-explainer:isStated true ;
+    talismans-south-park-ontology-explainer:activationSeq 22 ;
+    talismans-south-park-ontology-explainer:sortOrder 22 .
 
 # === Individuals: Stops ===
 

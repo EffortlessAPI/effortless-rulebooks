@@ -129,9 +129,14 @@ ALTER TABLE other_properties DROP CONSTRAINT IF EXISTS fk_other_properties_reaso
 ALTER TABLE other_properties ADD CONSTRAINT fk_other_properties_reasoning
   FOREIGN KEY (reasoning) REFERENCES reasoning (reasoning_id);
 
+-- PropertyDefinitions
+ALTER TABLE property_definitions DROP CONSTRAINT IF EXISTS fk_property_definitions_reasoning;
+ALTER TABLE property_definitions ADD CONSTRAINT fk_property_definitions_reasoning
+  FOREIGN KEY (reasoning) REFERENCES reasoning (reasoning_id);
+
 -- VocabularyLinks
 ALTER TABLE vocabulary_links DROP CONSTRAINT IF EXISTS fk_vocabulary_links_vocabulary;
 ALTER TABLE vocabulary_links ADD CONSTRAINT fk_vocabulary_links_vocabulary
   FOREIGN KEY (vocabulary) REFERENCES vocabularies (vocabulary_id);
 
--- 32 FK constraint(s) declared (off unless EFFORTLESS_ENFORCE_FKS=true).
+-- 33 FK constraint(s) declared (off unless EFFORTLESS_ENFORCE_FKS=true).

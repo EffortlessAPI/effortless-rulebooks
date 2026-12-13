@@ -2113,6 +2113,56 @@ export function loadOtherPropertiesRows(file: string): OtherPropertiesRow[] {
 }
 
 // =============================================================================
+// PROPERTYDEFINITIONS TABLE
+// Each property a fact can be stated with, and whether it is part of the town's ontology now.
+// =============================================================================
+
+/** A row in the PropertyDefinitions table. */
+export interface PropertyDefinitionsRow {
+  /** The property's key in her ontology. */
+  property_definition_id: string;
+  /** The property, as the page words it. */
+  name: string | null;
+  /** The world this row belongs to. */
+  reasoning: string;
+  /** How the page words the property. */
+  label: string;
+  /** The property is part of the town's ontology. Switched off, its facts are kept in her ontology but none is in effect, so the town holds none of them and the pages do not offer it. */
+  is_defined: boolean;
+  /** Position among her properties. */
+  sort_order: number;
+  _erb_errors?: Record<string, string>;
+}
+
+const propertyDefinitionsFieldTypes: Record<string, FieldType> = {
+  property_definition_id: "string",
+  name: "*string",
+  reasoning: "string",
+  label: "string",
+  is_defined: "bool",
+  sort_order: "int",
+};
+
+/** Computes the Name calculated field.
+ *  The property, as the page words it.
+ *  Formula: ={{Label}} */
+export function calcPropertyDefinitionsName(tc: PropertyDefinitionsRow): string | null {
+  return toStringPtr(vStrPlain(tc.label));
+}
+
+/** Computes every calculated field of the row in dependency order. */
+export function computePropertyDefinitions(tc: PropertyDefinitionsRow): PropertyDefinitionsRow {
+  // Level 1
+  calcGuard(tc, propertyDefinitionsFieldTypes, "name", () => { tc.name = calcPropertyDefinitionsName(tc); });
+  return tc;
+}
+
+/** Reads PropertyDefinitions rows from a JSON array file. */
+export function loadPropertyDefinitionsRows(file: string): PropertyDefinitionsRow[] {
+  return loadRows(file, { fields: propertyDefinitionsFieldTypes }) as unknown as PropertyDefinitionsRow[];
+}
+
+// =============================================================================
 // FACTPATTERNS TABLE
 // Where each kind of fact of her ontology lives in this model, and where each of her conclusions shows. This is the contract the two rulebooks are kept level by: tools/ontology-to-sdlaf.mjs fills this model's rows from her stated facts, tools/sdlaf-to-ontology.mjs states this model's rows as her facts, and a test holds the two to the same conclusions. Kinds: things (the table of individuals: its Label, SortOrder and Portrait are the thing's), portraits (the pictures, the same rows in both), class (an asserted class is a yes/no column), attribute (a value is a column), record (each statement is a row, the latest in effect), link (a row between two individuals; a flag when one table holds two properties, and when the table's rows are candidates: the flag then says which candidate is stated), other (carried word for word), properties (her properties no pattern names, as rows, so the model can say whatever her ontology can: its ObjectField words the property, its FlagField says its values are individuals), pairs (candidate rows: every ordered pair of another table's rows; with StartField and EndField, only two rows that meet, the first one's end being the second one's start; with WholeField, only where the source table has the row running from the first one's start to the second one's end, which the candidate then links to), lineage (the link the family tree is drawn by: its subject stands a generation above its object), conclusion and contradiction (the computed flag that says so), pending (a count of conclusions the rounds did not reach), switch (a rule's switch), total (a count of the whole town). A conclusion or a contradiction also names the rule that answers for it and the count that rolls it up.
 // =============================================================================
@@ -2553,7 +2603,7 @@ export function loadWorldCasesRows(file: string): WorldCasesRow[] {
 }
 
 /** Bounds the runner's passes over the dataset. */
-export const calculatedFieldCount = 93;
+export const calculatedFieldCount = 94;
 
 /** Every table, in rulebook order. */
 export const erbTables: TableSpec[] = [
@@ -2845,7 +2895,7 @@ export const erbTables: TableSpec[] = [
       { field: "individual_label", target: "individuals", ret: "label", key: "individual", match: "individual_id" },
       { field: "individual_latest_seq", target: "individuals", ret: "latest_role_seq", key: "individual", match: "individual_id" },],
     aggregations: [] },
-  { name: "OtherFacts", file: "other_facts", rulebookRows: 0, fields: otherFactsFieldTypes,
+  { name: "OtherFacts", file: "other_facts", rulebookRows: 11, fields: otherFactsFieldTypes,
     columns: { other_fact_id: "OtherFactId", name: "Name", reasoning: "Reasoning", subject: "Subject", property: "Property", object_text: "ObjectText", stated_seq: "StatedSeq", symmetric_is_on: "SymmetricIsOn", property_is_symmetric: "PropertyIsSymmetric", property_is_individual: "PropertyIsIndividual", pair_key: "PairKey", reverse_key: "ReverseKey", reverse_stated_count: "ReverseStatedCount", reverse_is_stated: "ReverseIsStated", mirror_is_concluded: "MirrorIsConcluded" },
     stored: ["other_fact_id", "reasoning", "subject", "property", "object_text", "stated_seq"],
     compute: (row: any) => computeOtherFacts(row as OtherFactsRow),
@@ -2861,7 +2911,7 @@ export const erbTables: TableSpec[] = [
       { field: "property_is_individual", target: "other_properties", ret: "value_is_individual", key: "property", match: "other_property_id" },],
     aggregations: [
       { field: "reverse_stated_count", op: "COUNTIFS", table: "other_facts", criteria: [{ range: "pair_key", kind: "field", field: "reverse_key" }] },] },
-  { name: "OtherProperties", file: "other_properties", rulebookRows: 3, fields: otherPropertiesFieldTypes,
+  { name: "OtherProperties", file: "other_properties", rulebookRows: 4, fields: otherPropertiesFieldTypes,
     columns: { other_property_id: "OtherPropertyId", name: "Name", reasoning: "Reasoning", label: "Label", property_kind: "PropertyKind", datatype: "Datatype", domain_class: "DomainClass", range_class: "RangeClass", has_one_current_value: "HasOneCurrentValue", is_symmetric: "IsSymmetric", sort_order: "SortOrder", value_is_individual: "ValueIsIndividual", count_of_stated_facts: "CountOfStatedFacts" },
     stored: ["other_property_id", "reasoning", "label", "property_kind", "datatype", "domain_class", "range_class", "has_one_current_value", "is_symmetric", "sort_order"],
     compute: (row: any) => computeOtherProperties(row as OtherPropertiesRow),
@@ -2871,7 +2921,15 @@ export const erbTables: TableSpec[] = [
     lookups: [],
     aggregations: [
       { field: "count_of_stated_facts", op: "COUNTIFS", table: "other_facts", criteria: [{ range: "property", kind: "field", field: "other_property_id" }] },] },
-  { name: "FactPatterns", file: "fact_patterns", rulebookRows: 48, fields: factPatternsFieldTypes,
+  { name: "PropertyDefinitions", file: "property_definitions", rulebookRows: 12, fields: propertyDefinitionsFieldTypes,
+    columns: { property_definition_id: "PropertyDefinitionId", name: "Name", reasoning: "Reasoning", label: "Label", is_defined: "IsDefined", sort_order: "SortOrder" },
+    stored: ["property_definition_id", "reasoning", "label", "is_defined", "sort_order"],
+    compute: (row: any) => computePropertyDefinitions(row as PropertyDefinitionsRow),
+    calcs: [
+      { field: "name", deps: ["label"], run: (tc: any) => calcGuard(tc, propertyDefinitionsFieldTypes, "name", () => { tc.name = calcPropertyDefinitionsName(tc as PropertyDefinitionsRow); }) },],
+    lookups: [],
+    aggregations: [] },
+  { name: "FactPatterns", file: "fact_patterns", rulebookRows: 49, fields: factPatternsFieldTypes,
     columns: { fact_pattern_id: "FactPatternId", name: "Name", kind: "Kind", property: "Property", object_class: "ObjectClass", wording: "Wording", inverse_wording: "InverseWording", table_name: "TableName", subject_field: "SubjectField", object_field: "ObjectField", flag_field: "FlagField", in_effect_field: "InEffectField", seq_field: "SeqField", property_field: "PropertyField", source_table: "SourceTable", start_field: "StartField", end_field: "EndField", whole_field: "WholeField", rule: "Rule", count_field: "CountField", badge: "Badge", is_addition: "IsAddition", sort_order: "SortOrder" },
     stored: ["fact_pattern_id", "kind", "property", "object_class", "wording", "inverse_wording", "table_name", "subject_field", "object_field", "flag_field", "in_effect_field", "seq_field", "property_field", "source_table", "start_field", "end_field", "whole_field", "rule", "count_field", "badge", "is_addition", "sort_order"],
     compute: (row: any) => computeFactPatterns(row as FactPatternsRow),
@@ -2879,7 +2937,7 @@ export const erbTables: TableSpec[] = [
       { field: "name", deps: ["fact_pattern_id"], run: (tc: any) => calcGuard(tc, factPatternsFieldTypes, "name", () => { tc.name = calcFactPatternsName(tc as FactPatternsRow); }) },],
     lookups: [],
     aggregations: [] },
-  { name: "PageTexts", file: "page_texts", rulebookRows: 233, fields: pageTextsFieldTypes,
+  { name: "PageTexts", file: "page_texts", rulebookRows: 240, fields: pageTextsFieldTypes,
     columns: { page_text_id: "PageTextId", name: "Name", text: "Text" },
     stored: ["page_text_id", "text"],
     compute: (row: any) => computePageTexts(row as PageTextsRow),
@@ -2887,7 +2945,7 @@ export const erbTables: TableSpec[] = [
       { field: "name", deps: ["page_text_id"], run: (tc: any) => calcGuard(tc, pageTextsFieldTypes, "name", () => { tc.name = calcPageTextsName(tc as PageTextsRow); }) },],
     lookups: [],
     aggregations: [] },
-  { name: "ERBTables", file: "erb_tables", rulebookRows: 17, fields: eRBTablesFieldTypes,
+  { name: "ERBTables", file: "erb_tables", rulebookRows: 18, fields: eRBTablesFieldTypes,
     columns: { erb_table_id: "ERBTableId", table_name: "TableName", ontology_role: "OntologyRole", ontology_label: "OntologyLabel", subject_field: "SubjectField", object_field: "ObjectField", value_field: "ValueField", stated_field: "StatedField", current_by: "CurrentBy", inverse_label: "InverseLabel", inverse_stated_field: "InverseStatedField", is_symmetric: "IsSymmetric", is_transitive: "IsTransitive", sub_property_of: "SubPropertyOf", disjoint_with: "DisjointWith", chain_of: "ChainOf", domain_class: "DomainClass", range_class: "RangeClass", is_irreflexive: "IsIrreflexive", is_asymmetric: "IsAsymmetric", rows_are_distinct: "RowsAreDistinct" },
     stored: ["erb_table_id", "table_name", "ontology_role", "ontology_label", "subject_field", "object_field", "value_field", "stated_field", "current_by", "inverse_label", "inverse_stated_field", "is_symmetric", "is_transitive", "sub_property_of", "disjoint_with", "chain_of", "domain_class", "range_class", "is_irreflexive", "is_asymmetric", "rows_are_distinct"],
     compute: (row: any) => computeERBTables(row as ERBTablesRow),

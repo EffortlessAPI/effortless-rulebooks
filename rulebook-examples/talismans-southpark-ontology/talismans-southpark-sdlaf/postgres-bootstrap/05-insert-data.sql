@@ -10,7 +10,7 @@
 -- Reasoning: The one world the rules reason over, and the switch of each rule: her five, and the two this rebuild added (Subproperty and Transitive). Every table links here, so each rule's switch is one lookup away from the field it gates, and every count of the world rolls up to this row.
 -- ----------------------------------------------------------------------------
 INSERT INTO reasoning (reasoning_id, label, big_school_min_size, inverse_is_on, symmetric_is_on, chain_is_on, domain_range_is_on, disjoint_is_on, subproperty_is_on, transitive_is_on, subclass_is_on)
-VALUES ('south-park', 'South Park', 2, TRUE, TRUE, FALSE, TRUE, FALSE, FALSE, FALSE, FALSE) ON CONFLICT (reasoning_id) DO UPDATE SET label = EXCLUDED.label, big_school_min_size = EXCLUDED.big_school_min_size, inverse_is_on = EXCLUDED.inverse_is_on, symmetric_is_on = EXCLUDED.symmetric_is_on, chain_is_on = EXCLUDED.chain_is_on, domain_range_is_on = EXCLUDED.domain_range_is_on, disjoint_is_on = EXCLUDED.disjoint_is_on, subproperty_is_on = EXCLUDED.subproperty_is_on, transitive_is_on = EXCLUDED.transitive_is_on, subclass_is_on = EXCLUDED.subclass_is_on;
+VALUES ('south-park', 'South Park', 2, TRUE, TRUE, TRUE, TRUE, TRUE, TRUE, TRUE, TRUE) ON CONFLICT (reasoning_id) DO UPDATE SET label = EXCLUDED.label, big_school_min_size = EXCLUDED.big_school_min_size, inverse_is_on = EXCLUDED.inverse_is_on, symmetric_is_on = EXCLUDED.symmetric_is_on, chain_is_on = EXCLUDED.chain_is_on, domain_range_is_on = EXCLUDED.domain_range_is_on, disjoint_is_on = EXCLUDED.disjoint_is_on, subproperty_is_on = EXCLUDED.subproperty_is_on, transitive_is_on = EXCLUDED.transitive_is_on, subclass_is_on = EXCLUDED.subclass_is_on;
 
 -- ----------------------------------------------------------------------------
 -- Portraits: The picture of each individual, linked from its Fandom page (never downloaded).
@@ -1330,6 +1330,42 @@ INSERT INTO role_records (role_record_id, reasoning, individual, role, stated_se
 VALUES ('Stan|hasRole|9', 'south-park', 'Stan', 'Student', 9, TRUE) ON CONFLICT (role_record_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, individual = EXCLUDED.individual, role = EXCLUDED.role, stated_seq = EXCLUDED.stated_seq, is_on = EXCLUDED.is_on;
 
 -- ----------------------------------------------------------------------------
+-- OtherFacts: Stated facts of her ontology that this model has no table or column for: a property nobody has modelled yet, a second age, a fact about a class. They are carried word for word, counted as stated, and go back to her ontology unchanged; no rule here reads them. Give a property a column or a table (and a FactPatterns row) and its facts move there.
+-- ----------------------------------------------------------------------------
+INSERT INTO other_facts (other_fact_id, reasoning, subject, property, object_text, stated_seq)
+VALUES ('Stan|isSiblingOf|Shelly', 'south-park', 'Stan', 'isSiblingOf', 'Shelly', 12) ON CONFLICT (other_fact_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, subject = EXCLUDED.subject, property = EXCLUDED.property, object_text = EXCLUDED.object_text, stated_seq = EXCLUDED.stated_seq;
+
+INSERT INTO other_facts (other_fact_id, reasoning, subject, property, object_text, stated_seq)
+VALUES ('Shelly|isJuggler|true', 'south-park', 'Shelly', 'isJuggler', 'true', 13) ON CONFLICT (other_fact_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, subject = EXCLUDED.subject, property = EXCLUDED.property, object_text = EXCLUDED.object_text, stated_seq = EXCLUDED.stated_seq;
+
+INSERT INTO other_facts (other_fact_id, reasoning, subject, property, object_text, stated_seq)
+VALUES ('Stan|hasFavoriteColor|royalblue', 'south-park', 'Stan', 'hasFavoriteColor', 'royalblue', 14) ON CONFLICT (other_fact_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, subject = EXCLUDED.subject, property = EXCLUDED.property, object_text = EXCLUDED.object_text, stated_seq = EXCLUDED.stated_seq;
+
+INSERT INTO other_facts (other_fact_id, reasoning, subject, property, object_text, stated_seq)
+VALUES ('Kyle|hasFavoriteColor|green', 'south-park', 'Kyle', 'hasFavoriteColor', 'green', 15) ON CONFLICT (other_fact_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, subject = EXCLUDED.subject, property = EXCLUDED.property, object_text = EXCLUDED.object_text, stated_seq = EXCLUDED.stated_seq;
+
+INSERT INTO other_facts (other_fact_id, reasoning, subject, property, object_text, stated_seq)
+VALUES ('Shelly|hasFavoriteColor|hotpink', 'south-park', 'Shelly', 'hasFavoriteColor', 'hotpink', 16) ON CONFLICT (other_fact_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, subject = EXCLUDED.subject, property = EXCLUDED.property, object_text = EXCLUDED.object_text, stated_seq = EXCLUDED.stated_seq;
+
+INSERT INTO other_facts (other_fact_id, reasoning, subject, property, object_text, stated_seq)
+VALUES ('Marvin|hasAddress|101 Main St', 'south-park', 'Marvin', 'hasAddress', '101 Main St', 17) ON CONFLICT (other_fact_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, subject = EXCLUDED.subject, property = EXCLUDED.property, object_text = EXCLUDED.object_text, stated_seq = EXCLUDED.stated_seq;
+
+INSERT INTO other_facts (other_fact_id, reasoning, subject, property, object_text, stated_seq)
+VALUES ('Randy|hasAddress|102 Main St', 'south-park', 'Randy', 'hasAddress', '102 Main St', 18) ON CONFLICT (other_fact_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, subject = EXCLUDED.subject, property = EXCLUDED.property, object_text = EXCLUDED.object_text, stated_seq = EXCLUDED.stated_seq;
+
+INSERT INTO other_facts (other_fact_id, reasoning, subject, property, object_text, stated_seq)
+VALUES ('Sharon|hasAddress|102 Main St', 'south-park', 'Sharon', 'hasAddress', '102 Main St', 19) ON CONFLICT (other_fact_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, subject = EXCLUDED.subject, property = EXCLUDED.property, object_text = EXCLUDED.object_text, stated_seq = EXCLUDED.stated_seq;
+
+INSERT INTO other_facts (other_fact_id, reasoning, subject, property, object_text, stated_seq)
+VALUES ('Stan|hasAddress|102 Main St', 'south-park', 'Stan', 'hasAddress', '102 Main St', 20) ON CONFLICT (other_fact_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, subject = EXCLUDED.subject, property = EXCLUDED.property, object_text = EXCLUDED.object_text, stated_seq = EXCLUDED.stated_seq;
+
+INSERT INTO other_facts (other_fact_id, reasoning, subject, property, object_text, stated_seq)
+VALUES ('Shelly|hasAddress|102 Main St', 'south-park', 'Shelly', 'hasAddress', '102 Main St', 21) ON CONFLICT (other_fact_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, subject = EXCLUDED.subject, property = EXCLUDED.property, object_text = EXCLUDED.object_text, stated_seq = EXCLUDED.stated_seq;
+
+INSERT INTO other_facts (other_fact_id, reasoning, subject, property, object_text, stated_seq)
+VALUES ('Kyle|hasAddress|103 Main St', 'south-park', 'Kyle', 'hasAddress', '103 Main St', 22) ON CONFLICT (other_fact_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, subject = EXCLUDED.subject, property = EXCLUDED.property, object_text = EXCLUDED.object_text, stated_seq = EXCLUDED.stated_seq;
+
+-- ----------------------------------------------------------------------------
 -- OtherProperties: Her properties that no FactPatterns row gives a table or a column: a property added in her ontology or its concept form (favoriteColor, say). Each is a row here, as her Properties table has it, so this model can say whatever her ontology can; the values stated with it are OtherFacts. The rows follow her ontology (it is where a property is added, renamed or removed). Give a property a column or a table and a FactPatterns row, and it leaves this table.
 -- ----------------------------------------------------------------------------
 INSERT INTO other_properties (other_property_id, reasoning, label, property_kind, datatype, domain_class, range_class, has_one_current_value, is_symmetric, sort_order)
@@ -1340,6 +1376,48 @@ VALUES ('hasAddress', 'south-park', 'has address', 'datatype', 'xsd:string', 'Pe
 
 INSERT INTO other_properties (other_property_id, reasoning, label, property_kind, datatype, domain_class, range_class, has_one_current_value, is_symmetric, sort_order)
 VALUES ('isJuggler', 'south-park', 'is juggler', 'datatype', 'xsd:boolean', 'Person', NULL, TRUE, FALSE, 14) ON CONFLICT (other_property_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, label = EXCLUDED.label, property_kind = EXCLUDED.property_kind, datatype = EXCLUDED.datatype, domain_class = EXCLUDED.domain_class, range_class = EXCLUDED.range_class, has_one_current_value = EXCLUDED.has_one_current_value, is_symmetric = EXCLUDED.is_symmetric, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO other_properties (other_property_id, reasoning, label, property_kind, datatype, domain_class, range_class, has_one_current_value, is_symmetric, sort_order)
+VALUES ('isSiblingOf', 'south-park', 'is sibling of', 'object', NULL, 'Person', NULL, FALSE, TRUE, 15) ON CONFLICT (other_property_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, label = EXCLUDED.label, property_kind = EXCLUDED.property_kind, datatype = EXCLUDED.datatype, domain_class = EXCLUDED.domain_class, range_class = EXCLUDED.range_class, has_one_current_value = EXCLUDED.has_one_current_value, is_symmetric = EXCLUDED.is_symmetric, sort_order = EXCLUDED.sort_order;
+
+-- ----------------------------------------------------------------------------
+-- PropertyDefinitions: Each property a fact can be stated with, and whether it is part of the town's ontology now.
+-- ----------------------------------------------------------------------------
+INSERT INTO property_definitions (property_definition_id, reasoning, label, is_defined, sort_order)
+VALUES ('isParentOf', 'south-park', 'is parent of', TRUE, 1) ON CONFLICT (property_definition_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, label = EXCLUDED.label, is_defined = EXCLUDED.is_defined, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO property_definitions (property_definition_id, reasoning, label, is_defined, sort_order)
+VALUES ('isChildOf', 'south-park', 'is child of', TRUE, 2) ON CONFLICT (property_definition_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, label = EXCLUDED.label, is_defined = EXCLUDED.is_defined, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO property_definitions (property_definition_id, reasoning, label, is_defined, sort_order)
+VALUES ('isSpouseOf', 'south-park', 'is spouse of', TRUE, 3) ON CONFLICT (property_definition_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, label = EXCLUDED.label, is_defined = EXCLUDED.is_defined, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO property_definitions (property_definition_id, reasoning, label, is_defined, sort_order)
+VALUES ('isFriendOf', 'south-park', 'is friend of', TRUE, 4) ON CONFLICT (property_definition_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, label = EXCLUDED.label, is_defined = EXCLUDED.is_defined, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO property_definitions (property_definition_id, reasoning, label, is_defined, sort_order)
+VALUES ('attends', 'south-park', 'attends', TRUE, 5) ON CONFLICT (property_definition_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, label = EXCLUDED.label, is_defined = EXCLUDED.is_defined, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO property_definitions (property_definition_id, reasoning, label, is_defined, sort_order)
+VALUES ('hasAge', 'south-park', 'has age', TRUE, 6) ON CONFLICT (property_definition_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, label = EXCLUDED.label, is_defined = EXCLUDED.is_defined, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO property_definitions (property_definition_id, reasoning, label, is_defined, sort_order)
+VALUES ('hasGradeLevel', 'south-park', 'has grade level', TRUE, 7) ON CONFLICT (property_definition_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, label = EXCLUDED.label, is_defined = EXCLUDED.is_defined, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO property_definitions (property_definition_id, reasoning, label, is_defined, sort_order)
+VALUES ('hasRole', 'south-park', 'has role', TRUE, 8) ON CONFLICT (property_definition_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, label = EXCLUDED.label, is_defined = EXCLUDED.is_defined, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO property_definitions (property_definition_id, reasoning, label, is_defined, sort_order)
+VALUES ('hasFavoriteColor', 'south-park', 'has favorite color', TRUE, 12) ON CONFLICT (property_definition_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, label = EXCLUDED.label, is_defined = EXCLUDED.is_defined, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO property_definitions (property_definition_id, reasoning, label, is_defined, sort_order)
+VALUES ('hasAddress', 'south-park', 'has address', TRUE, 13) ON CONFLICT (property_definition_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, label = EXCLUDED.label, is_defined = EXCLUDED.is_defined, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO property_definitions (property_definition_id, reasoning, label, is_defined, sort_order)
+VALUES ('isJuggler', 'south-park', 'is juggler', TRUE, 14) ON CONFLICT (property_definition_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, label = EXCLUDED.label, is_defined = EXCLUDED.is_defined, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO property_definitions (property_definition_id, reasoning, label, is_defined, sort_order)
+VALUES ('isSiblingOf', 'south-park', 'is sibling of', TRUE, 15) ON CONFLICT (property_definition_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, label = EXCLUDED.label, is_defined = EXCLUDED.is_defined, sort_order = EXCLUDED.sort_order;
 
 -- ----------------------------------------------------------------------------
 -- FactPatterns: Where each kind of fact of her ontology lives in this model, and where each of her conclusions shows. This is the contract the two rulebooks are kept level by: tools/ontology-to-sdlaf.mjs fills this model's rows from her stated facts, tools/sdlaf-to-ontology.mjs states this model's rows as her facts, and a test holds the two to the same conclusions. Kinds: things (the table of individuals: its Label, SortOrder and Portrait are the thing's), portraits (the pictures, the same rows in both), class (an asserted class is a yes/no column), attribute (a value is a column), record (each statement is a row, the latest in effect), link (a row between two individuals; a flag when one table holds two properties, and when the table's rows are candidates: the flag then says which candidate is stated), other (carried word for word), properties (her properties no pattern names, as rows, so the model can say whatever her ontology can: its ObjectField words the property, its FlagField says its values are individuals), pairs (candidate rows: every ordered pair of another table's rows; with StartField and EndField, only two rows that meet, the first one's end being the second one's start; with WholeField, only where the source table has the row running from the first one's start to the second one's end, which the candidate then links to), lineage (the link the family tree is drawn by: its subject stands a generation above its object), conclusion and contradiction (the computed flag that says so), pending (a count of conclusions the rounds did not reach), switch (a rule's switch), total (a count of the whole town). A conclusion or a contradiction also names the rule that answers for it and the count that rolls it up.
@@ -1487,6 +1565,9 @@ VALUES ('setting:BigSchoolMinSize', 'setting', 'BigSchoolMinSize', NULL, 'Big Sc
 
 INSERT INTO fact_patterns (fact_pattern_id, kind, property, object_class, wording, inverse_wording, table_name, subject_field, object_field, flag_field, in_effect_field, seq_field, property_field, source_table, start_field, end_field, whole_field, rule, count_field, badge, is_addition, sort_order)
 VALUES ('concluded:other:symmetric', 'conclusion', NULL, NULL, 'other symmetric links', NULL, 'OtherFacts', 'ObjectText', 'Subject', 'MirrorIsConcluded', NULL, NULL, 'Property', NULL, NULL, NULL, NULL, 'symmetric', 'CountOfMirroredOtherFacts', NULL, FALSE, 47) ON CONFLICT (fact_pattern_id) DO UPDATE SET kind = EXCLUDED.kind, property = EXCLUDED.property, object_class = EXCLUDED.object_class, wording = EXCLUDED.wording, inverse_wording = EXCLUDED.inverse_wording, table_name = EXCLUDED.table_name, subject_field = EXCLUDED.subject_field, object_field = EXCLUDED.object_field, flag_field = EXCLUDED.flag_field, in_effect_field = EXCLUDED.in_effect_field, seq_field = EXCLUDED.seq_field, property_field = EXCLUDED.property_field, source_table = EXCLUDED.source_table, start_field = EXCLUDED.start_field, end_field = EXCLUDED.end_field, whole_field = EXCLUDED.whole_field, rule = EXCLUDED.rule, count_field = EXCLUDED.count_field, badge = EXCLUDED.badge, is_addition = EXCLUDED.is_addition, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO fact_patterns (fact_pattern_id, kind, property, object_class, wording, inverse_wording, table_name, subject_field, object_field, flag_field, in_effect_field, seq_field, property_field, source_table, start_field, end_field, whole_field, rule, count_field, badge, is_addition, sort_order)
+VALUES ('definitions', 'definitions', NULL, NULL, NULL, NULL, 'PropertyDefinitions', NULL, 'Label', 'IsDefined', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, TRUE, 49) ON CONFLICT (fact_pattern_id) DO UPDATE SET kind = EXCLUDED.kind, property = EXCLUDED.property, object_class = EXCLUDED.object_class, wording = EXCLUDED.wording, inverse_wording = EXCLUDED.inverse_wording, table_name = EXCLUDED.table_name, subject_field = EXCLUDED.subject_field, object_field = EXCLUDED.object_field, flag_field = EXCLUDED.flag_field, in_effect_field = EXCLUDED.in_effect_field, seq_field = EXCLUDED.seq_field, property_field = EXCLUDED.property_field, source_table = EXCLUDED.source_table, start_field = EXCLUDED.start_field, end_field = EXCLUDED.end_field, whole_field = EXCLUDED.whole_field, rule = EXCLUDED.rule, count_field = EXCLUDED.count_field, badge = EXCLUDED.badge, is_addition = EXCLUDED.is_addition, sort_order = EXCLUDED.sort_order;
 
 -- ----------------------------------------------------------------------------
 -- PageTexts: The wording of this model's own pages in the South Park app (headings, button labels, hints). A page shows no word that is not a row here or a name in this rulebook.
@@ -2190,6 +2271,27 @@ VALUES ('follows-resize', 'Drag to give What follows more or less room; double-c
 INSERT INTO page_texts (page_text_id, text)
 VALUES ('pop-help', 'How to edit the graph') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('town-open', 'The town') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('town-open-title', 'Who is in the town, which properties and rules its ontology has, and its settings; start again from the full town or the basic one') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('town-resets-title', 'Start again from') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('town-properties-title', 'Properties (a fact can be stated with)') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('leave-town', 'Leave town: nobody, no properties, no rules') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('leave-town-title', 'Take everybody, every property and every rule out of the town. The facts of a property are kept; tick it again to bring them back. Undo brings everything back.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('leave-town-done', 'The town is empty: add people, properties and rules back from here') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
 -- ----------------------------------------------------------------------------
 -- ERBTables: The Schema module's row per table, with what each table is in the ontology: the town model says here how rulebook-to-ontology reads it (as her ontology's classes, properties and facts).
 -- ----------------------------------------------------------------------------
@@ -2243,6 +2345,9 @@ VALUES ('PageTexts', 'PageTexts', 'none', NULL, NULL, NULL, NULL, NULL, NULL, NU
 
 INSERT INTO erb_tables (erb_table_id, table_name, ontology_role, ontology_label, subject_field, object_field, value_field, stated_field, current_by, inverse_label, inverse_stated_field, is_symmetric, is_transitive, sub_property_of, disjoint_with, chain_of, domain_class, range_class, is_irreflexive, is_asymmetric, rows_are_distinct)
 VALUES ('WorldCases', 'WorldCases', 'none', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL) ON CONFLICT (erb_table_id) DO UPDATE SET table_name = EXCLUDED.table_name, ontology_role = EXCLUDED.ontology_role, ontology_label = EXCLUDED.ontology_label, subject_field = EXCLUDED.subject_field, object_field = EXCLUDED.object_field, value_field = EXCLUDED.value_field, stated_field = EXCLUDED.stated_field, current_by = EXCLUDED.current_by, inverse_label = EXCLUDED.inverse_label, inverse_stated_field = EXCLUDED.inverse_stated_field, is_symmetric = EXCLUDED.is_symmetric, is_transitive = EXCLUDED.is_transitive, sub_property_of = EXCLUDED.sub_property_of, disjoint_with = EXCLUDED.disjoint_with, chain_of = EXCLUDED.chain_of, domain_class = EXCLUDED.domain_class, range_class = EXCLUDED.range_class, is_irreflexive = EXCLUDED.is_irreflexive, is_asymmetric = EXCLUDED.is_asymmetric, rows_are_distinct = EXCLUDED.rows_are_distinct;
+
+INSERT INTO erb_tables (erb_table_id, table_name, ontology_role, ontology_label, subject_field, object_field, value_field, stated_field, current_by, inverse_label, inverse_stated_field, is_symmetric, is_transitive, sub_property_of, disjoint_with, chain_of, domain_class, range_class, is_irreflexive, is_asymmetric, rows_are_distinct)
+VALUES ('PropertyDefinitions', 'PropertyDefinitions', 'none', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL) ON CONFLICT (erb_table_id) DO UPDATE SET table_name = EXCLUDED.table_name, ontology_role = EXCLUDED.ontology_role, ontology_label = EXCLUDED.ontology_label, subject_field = EXCLUDED.subject_field, object_field = EXCLUDED.object_field, value_field = EXCLUDED.value_field, stated_field = EXCLUDED.stated_field, current_by = EXCLUDED.current_by, inverse_label = EXCLUDED.inverse_label, inverse_stated_field = EXCLUDED.inverse_stated_field, is_symmetric = EXCLUDED.is_symmetric, is_transitive = EXCLUDED.is_transitive, sub_property_of = EXCLUDED.sub_property_of, disjoint_with = EXCLUDED.disjoint_with, chain_of = EXCLUDED.chain_of, domain_class = EXCLUDED.domain_class, range_class = EXCLUDED.range_class, is_irreflexive = EXCLUDED.is_irreflexive, is_asymmetric = EXCLUDED.is_asymmetric, rows_are_distinct = EXCLUDED.rows_are_distinct;
 
 -- ----------------------------------------------------------------------------
 -- ERBFields: The Schema module's row per field, with what each field is in the ontology, where the structure does not say it.

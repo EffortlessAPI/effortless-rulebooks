@@ -179,10 +179,14 @@
   // ---- her properties the model has no column for (FactPatterns kind properties: its ObjectField
   // words one, its FlagField says its values are individuals), and what is stated with them (kind
   // other: every stated fact the model has no home for, word for word).
+  // Whether a property is part of the town's ontology now (FactPatterns kind definitions: a row per property a fact can be
+  // stated with, its flag the switch). One that is not is offered nowhere; its facts are kept, none in effect.
+  const definitions = () => kind('definitions').flatMap((p) => { const t = table(p.TableName); return t.rows.map((r) => ({ p, t, id: String(r[t.key]), label: r[p.ObjectField], on: r[p.FlagField] === true, sort: Number(r.SortOrder) || 0 })); }).sort((a, b) => a.sort - b.sort);
+  const isDefined = (property) => definitions().find((d) => d.id === property)?.on !== false;
   function otherProps() {
     return kind('properties').flatMap((p) => {
       const t = table(p.TableName);
-      return t.rows.map((r) => ({ id: String(r[t.key]), wording: r[p.ObjectField], individuals: r[p.FlagField] === true }));
+      return t.rows.filter((r) => isDefined(String(r[t.key]))).map((r) => ({ id: String(r[t.key]), wording: r[p.ObjectField], individuals: r[p.FlagField] === true }));
     });
   }
   // A property of hers whose values are individuals (a sibling, a mentor) and that the model has no table for is a link like
@@ -194,7 +198,7 @@
     return { FactPatternId: `other:${op.id}`, Kind: 'link', Property: op.id, Wording: op.wording, InverseWording: null, TableName: o.TableName, SubjectField: o.SubjectField, ObjectField: o.ObjectField,
       FlagField: null, PropertyField: o.PropertyField, SeqField: o.SeqField, IsAddition: false };
   });
-  const linkKinds = () => [...kind('link'), ...otherLinks()];
+  const linkKinds = () => [...kind('link').filter((p) => isDefined(p.Property)), ...otherLinks()];
   const patternById = (id) => [...V.patterns, ...otherLinks()].find((p) => p.FactPatternId === id);
   const otherFacts = (subject) => kind('other').flatMap((p) => {
     const t = table(p.TableName);
@@ -598,11 +602,12 @@
       bar.id = 'graph-bar'; bar.className = 'graph-bar';
       bar.innerHTML = `<button type="button" id="graph-clear" class="small" title="${esc(T('graph-clear-title'))}">${esc(T('graph-clear'))}</button>` +
         `<button type="button" id="leave-all" class="small danger" title="${esc(T('leave-all-title'))}">${esc(T('leave-all'))}</button>` +
+        `<span class="join-wrap"><button type="button" id="town-open" class="small" aria-expanded="false" aria-controls="town-pop" title="${esc(T('town-open-title'))}">${esc(T('town-open'))} ▾</button><div id="town-pop" class="join-pop town-pop" hidden></div></span>` +
         `<span class="join-wrap"><button type="button" id="join-open" class="small" aria-expanded="false" aria-controls="join-pop">${esc(T('join-open'))} <b></b> ▾</button><div id="join-pop" class="join-pop" hidden></div></span>` +
         `<button type="button" class="pop-open quiet" data-pop="help" aria-expanded="false" title="${esc(T('pop-help'))}" aria-label="${esc(T('pop-help'))}">?</button>`;
       $('headline').after(bar);
     }
-    if (GRAPH) renderJoin();
+    if (GRAPH) { renderJoin(); renderTownPop(); }
     // A contradiction is an alarm; so is a conclusion the rounds did not reach (a pending pattern's count), never passed over.
     $('alarms').innerHTML = F.clashes.map((c) => `<div class="alarm">${esc(T('contradiction', { sentence: c.sentence }))}</div>`).join('') +
       kind('pending').filter((p) => w[p.ObjectField] > 0).map((p) => `<div class="alarm pending">${townCount(p.ObjectField, esc(T('incomplete-note', { count: w[p.ObjectField], what: p.Wording })))}</div>`).join('');
@@ -733,6 +738,35 @@
     list.innerHTML = `<h3>${esc(joinFrom && person(joinFrom) ? T('join-link-title', { name: nameOf(joinFrom) }) : T('join-title'))}</h3><div class="join-grid">` + waiting.map((r) => `<button type="button" class="join-item" data-join="${esc(r[key])}" title="${esc(T('join-add', { name: r.DisplayName }))}">` +
       `${r.Image ? `<img src="${esc(r.Image)}" alt="" loading="lazy">` : '<span class="join-blank"></span>'}<span>${esc(String(r[key]).replace(/([a-z0-9])([A-Z])/g, '$1 $2'))}</span></button>`).join('') + '</div>';
   }
+  // The town's ontology, in one pop-up beside a stop: the two towns to start again from (Scenarios rows of ButtonGroup reset), the
+  // properties a fact can be stated with (each in the ontology or not: its facts are kept either way), the rules and the settings
+  // (the rule box, moved here from under the graph), and Leave town, which takes everybody, every property and every rule out.
+  let resets = null;
+  function renderTownPop() {
+    const pop = document.getElementById('town-pop');
+    if (!pop) return;
+    if (!pop.querySelector('#definitions')) {
+      pop.innerHTML = `<h3>${esc(T('town-resets-title'))}</h3><div class="town-resets" id="town-resets"></div>` +
+        `<h3>${esc(T('town-properties-title'))}</h3><ul id="definitions" class="rules rows definitions"></ul>` +
+        `<div class="town-rules-slot"></div>` +
+        `<p class="town-leave"><button type="button" id="leave-town" class="small danger" title="${esc(T('leave-town-title'))}">${esc(T('leave-town'))}</button></p>`;
+      pop.querySelector('.town-rules-slot').append(document.querySelector('.rulebox'));
+      api('GET', '/api/town/resets').then((r) => { resets = r.resets; renderTownPop(); }).catch((e) => { console.error(e); say(e.message, true); });
+    }
+    if (resets) document.getElementById('town-resets').innerHTML = resets.map((r) => `<button type="button" class="small" data-reset="${esc(r.id)}" title="${esc(r.note || '')}">${esc(r.label)}</button>`).join('');
+    document.getElementById('definitions').innerHTML = definitions().map((d) => `<li><label class="row"><input type="checkbox" data-define="${esc(d.id)}" ${d.on ? 'checked' : ''}><span><span class="rule-name">${esc(d.label)}</span></span></label></li>`).join('');
+  }
+  async function resetTown(id) {
+    say('');
+    try { const r = await api('POST', `/api/town/reset/${encodeURIComponent(id)}`); await load(); await H.refresh(); say(r.message); } catch (e) { console.error(e); say(e.message, true); await load(); }
+  }
+  // Leave town: nobody in it, no property in the ontology, no rule on. Everything comes back from the pop-up (or with Undo).
+  function leaveTown() {
+    const t = things(), edits = t.rows.map((r) => ({ op: 'remove', table: t.name, key: String(r[t.key]) }));
+    for (const d of definitions()) if (d.on) edits.push({ op: 'patch', table: d.t.name, key: d.id, values: { [d.p.FlagField]: false } });
+    edits.push({ op: 'patch', table: worldTable().name, key: worldKey(), values: Object.fromEntries(kind('switch').map((p) => [p.ObjectField, false])) });
+    return edit(edits).then(() => say(T('leave-town-done')));
+  }
   async function clearGraph() {
     say('');
     try { await api('POST', '/api/scenarios/clear/run'); await load(); await H.refresh(); say(T('graph-cleared')); } catch (e) { console.error(e); say(e.message, true); await load(); }
@@ -746,6 +780,15 @@
     const t = e.target;
     if (t.closest?.('#graph-clear')) return clearGraph();
     if (t.closest?.('#leave-all')) return everyoneLeaves();
+    if (t.closest?.('#leave-town')) return leaveTown();
+    if (t.closest?.('[data-reset]')) return resetTown(t.closest('[data-reset]').dataset.reset);
+    const townPop = document.getElementById('town-pop');
+    if (townPop && t.closest('#town-open')) {
+      townPop.style.top = `${Math.round(t.closest('.graph-bar').getBoundingClientRect().bottom + 6)}px`;
+      townPop.hidden = !townPop.hidden; document.getElementById('town-open').setAttribute('aria-expanded', String(!townPop.hidden));
+      return null;
+    }
+    if (townPop && !townPop.hidden && !t.closest('#town-pop')) { townPop.hidden = true; document.getElementById('town-open').setAttribute('aria-expanded', 'false'); }
     const list = document.getElementById('join-pop'), open = document.getElementById('join-open');
     if (!list) return null;
     if (t.closest('#join-open')) {
@@ -841,7 +884,7 @@
     const stats = t.fields.filter((f) => !f.stored && isNumber(f) && row[f.name] > 0 && /^[A-Z][a-z]+Count$/.test(f.name))
       .map((f) => `<div title="${esc(f.description)}"><dt>${esc(countWords(`stat-${f.name}`, words(f.name.replace(/Count$/, '')), row[f.name]))}</dt><dd>${dag(t.name, f.name, id, esc(row[f.name]))}</dd></div>`).join('');
     const clashes = clashesOf(id).map((c) => `<p class="alarm">${esc(T('contradiction', { sentence: c.sentence }))}</p>`).join('');
-    const choices = [...kind('link'), ...kind('record')].map((p) => `<option value="${esc(p.FactPatternId)}">${esc(p.Wording)}</option>`).join('') +
+    const choices = [...kind('link'), ...kind('record')].filter((p) => isDefined(p.Property)).map((p) => `<option value="${esc(p.FactPatternId)}">${esc(p.Wording)}</option>`).join('') +
       otherProps().map((op) => `<option value="other:${esc(op.id)}">${esc(op.wording)}</option>`).join('');
     return `<article class="person card${id === selected ? ' sel' : ''}${clashes ? ' clash' : ''}" data-id="${esc(id)}" data-light="who:${esc(id)}">
       <div class="person-top">
@@ -1176,6 +1219,7 @@
   document.addEventListener('change', (e) => {
     const el = e.target;
     if (el.dataset.onlyUsed !== undefined) { onlyUsed = el.checked; renderGrids(); return explain().catch((err) => { console.error(err); say(err.message, true); }); }
+    if (el.dataset.define) { const d = definitions().find((x) => x.id === el.dataset.define); return edit([{ op: 'patch', table: d.t.name, key: d.id, values: { [d.p.FlagField]: el.checked } }]); }
     if (el.dataset.rule) return edit([{ op: 'patch', table: worldTable().name, key: worldKey(), values: { [el.dataset.rule]: el.checked } }]);
     if (el.dataset.setting) return edit([{ op: 'patch', table: worldTable().name, key: worldKey(), values: { [el.dataset.setting]: Number(el.value) } }]);
     if (el.dataset.flagCell) return edit([{ op: 'patch', table: el.dataset.table, key: el.dataset.key, values: { [el.dataset.flagCell]: el.checked } }]);

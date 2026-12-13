@@ -9,7 +9,7 @@ description: 'Jessica Talisman''s South Park Ontology Explainer, as a rulebook: 
 annotations:
   erb:schema: https://example.com/cmcc-schema/v1
   erb:json: '{"_meta": {"erb": {"modules": {"schema": {"enabled": true}, "security": {"identity": "jwt", "enabled": true}, "delivery": {"enabled": true}}}}}'
-  erb:keys: $schema Name Description __meta__ Graphs Rules FiringKinds Things Portraits PortraitAliases Properties PropertyAxioms Statements Firings DisjointChecks Vocabularies VocabularyLinks CompetencyQuestions Scenarios ScenarioFactChanges ScenarioRuleSettings NodeLayouts LayoutSlots PageTexts Engines RulebookTools Stops RulebookVersions RulebookEdits ERBTables ERBFields ERBRoles ERBUsers ERBRoleTablePermissions ERBRoleFieldPermissions ERBContextVariables ERBPackages ERBEpics ERBFeatures ERBEffortClasses ERBDeliveryDisciplines ERBBuildPhases ERBUserStories ERBAcceptanceCriteria ERBProposalSections ERBStatusSnapshots ERBStoryDependencies ERBProposalLines ERBDiscountTiers _meta
+  erb:keys: $schema Name Description __meta__ Graphs Rules FiringKinds Things Portraits PortraitAliases Properties PropertyAxioms Statements Firings DisjointChecks Vocabularies VocabularyLinks CompetencyQuestions Scenarios ScenarioFactChanges ScenarioRuleSettings ScenarioPropertySettings ScenarioDepartures NodeLayouts LayoutSlots PageTexts Engines RulebookTools Stops RulebookVersions RulebookEdits ERBTables ERBFields ERBRoles ERBUsers ERBRoleTablePermissions ERBRoleFieldPermissions ERBContextVariables ERBPackages ERBEpics ERBFeatures ERBEffortClasses ERBDeliveryDisciplines ERBBuildPhases ERBUserStories ERBAcceptanceCriteria ERBProposalSections ERBStatusSnapshots ERBStoryDependencies ERBProposalLines ERBDiscountTiers _meta
 prefixes:
   linkml: https://w3id.org/linkml/
   southpark: https://effortlessapi.github.io/effortless-rulebooks/ns/southpark#
@@ -95,6 +95,14 @@ classes:
         inlined_as_list: true
       ScenarioRuleSettings:
         range: ScenarioRuleSettings
+        multivalued: true
+        inlined_as_list: true
+      ScenarioPropertySettings:
+        range: ScenarioPropertySettings
+        multivalued: true
+        inlined_as_list: true
+      ScenarioDepartures:
+        range: ScenarioDepartures
         multivalued: true
         inlined_as_list: true
       NodeLayouts:
@@ -652,6 +660,10 @@ classes:
         description: 'The transitive rule carries this link along itself: when A has it to B and B has it to C, A has it to C (owl:TransitiveProperty).'
         range: boolean
         required: true
+      IsDefined:
+        description: 'The property is part of this town''s ontology. Switched off, the facts stated with it are kept but none is in effect: no rule reads them and the pages do not offer it.'
+        range: boolean
+        required: true
       DomainClass:
         description: The class the domain rule gives this property's subject.
         range: Things
@@ -792,6 +804,12 @@ classes:
         annotations:
           erb:fieldType: lookup
           erb:formula: =INDEX(Properties!{{HasOneCurrentValue}}, MATCH({{Property}}, Properties!{{PropertyId}}, 0))
+      PropertyIsDefined:
+        description: Order 1. Whether the property is part of this town's ontology (Properties.IsDefined).
+        range: boolean
+        annotations:
+          erb:fieldType: lookup
+          erb:formula: =INDEX(Properties!{{IsDefined}}, MATCH({{Property}}, Properties!{{PropertyId}}, 0))
       PropertyDomainClass:
         description: Order 1. The property's domain class.
         range: string
@@ -891,12 +909,12 @@ classes:
           erb:nullable: false
           erb:formula: =AND({{ActivationSeq}} > 0, OR(NOT({{PropertyHasOneCurrentValue}}), {{ActivationSeq}} = {{LatestSiblingActivationSeq}}))
       IsInEffect:
-        description: Order 3. Switched on and, for a one-value property, the most recently switched-on value. Drawn as a solid line.
+        description: Order 3. Switched on, its property part of the town's ontology and, for a one-value property, the most recently switched-on value. Drawn as a solid line.
         range: boolean
         annotations:
           erb:fieldType: calculated
           erb:nullable: false
-          erb:formula: =AND({{IsStated}}, OR(NOT({{PropertyHasOneCurrentValue}}), {{ActivationSeq}} = {{LatestSiblingActivationSeq}}))
+          erb:formula: =AND({{IsStated}}, {{PropertyIsDefined}}, OR(NOT({{PropertyHasOneCurrentValue}}), {{ActivationSeq}} = {{LatestSiblingActivationSeq}}))
       ListedUnit:
         description: Order 1. 1 when the fact is in the fact list.
         range: integer
@@ -1725,6 +1743,54 @@ classes:
           erb:fieldType: calculated
           erb:nullable: false
           erb:formula: ={{ScenarioRuleSettingId}}
+  ScenarioPropertySettings:
+    description: A property a scenario puts in the town's ontology or takes out of it (her stated facts with it are kept either way).
+    attributes:
+      ScenarioPropertySettingId:
+        description: The scenario and the property, as scenario:property.
+        range: string
+        identifier: true
+      Scenario:
+        description: The scenario that sets it.
+        range: Scenarios
+        required: true
+      Property:
+        description: The property it says is, or is not, part of the town's ontology.
+        range: Properties
+        required: true
+      IsDefined:
+        description: Whether the scenario leaves the property in the ontology (Properties.IsDefined).
+        range: boolean
+        required: true
+      Name:
+        description: The row's key.
+        range: string
+        annotations:
+          erb:fieldType: calculated
+          erb:nullable: false
+          erb:formula: ={{ScenarioPropertySettingId}}
+  ScenarioDepartures:
+    description: An individual who leaves the town when a scenario runs.
+    attributes:
+      ScenarioDepartureId:
+        description: The scenario and the individual, as scenario:individual.
+        range: string
+        identifier: true
+      Scenario:
+        description: The scenario.
+        range: Scenarios
+        required: true
+      Thing:
+        description: 'The individual who leaves the town when the scenario runs (a name, not a link: the row stays when they have gone).'
+        range: string
+        required: true
+      Name:
+        description: The row's key.
+        range: string
+        annotations:
+          erb:fieldType: calculated
+          erb:nullable: false
+          erb:formula: ={{ScenarioDepartureId}}
   NodeLayouts:
     description: Node positions in the graph's 380 by 480 drawing, one set per layout.
     attributes:

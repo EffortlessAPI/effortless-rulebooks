@@ -3527,6 +3527,26 @@ south-park-ontology-in-sdlaf-shapes:Portraits_Name a sh:NodeShape ;
         """ ;
     ] .
 
+# === Rules for PropertyDefinitions ===
+south-park-ontology-in-sdlaf-shapes:PropertyDefinitions_Name a sh:NodeShape ;
+    sh:targetClass south-park-ontology-in-sdlaf:PropertyDefinitions ;
+    sh:order 1 ;
+    sh:rule [
+        a sh:SPARQLRule ;
+        rdfs:label "rule_PropertyDefinitions_Name" ;
+        sh:construct """
+            PREFIX south-park-ontology-in-sdlaf: <https://example.org/south-park-ontology-in-sdlaf#>
+            CONSTRUCT {
+                $this south-park-ontology-in-sdlaf:name ?_result .
+            }
+            WHERE {
+    $this a south-park-ontology-in-sdlaf:PropertyDefinitions .
+    OPTIONAL { $this south-park-ontology-in-sdlaf:label ?label . }
+                BIND(?label AS ?_result)
+            }
+        """ ;
+    ] .
+
 # === Rules for Reasoning ===
 south-park-ontology-in-sdlaf-shapes:Reasoning_Name a sh:NodeShape ;
     sh:targetClass south-park-ontology-in-sdlaf:Reasoning ;
@@ -4642,4 +4662,4 @@ south-park-ontology-in-sdlaf-shapes:VocabularyLinksCardinality a sh:NodeShape ;
     sh:targetClass south-park-ontology-in-sdlaf:VocabularyLinks ;
     sh:property [ sh:path south-park-ontology-in-sdlaf:vocabulary ; sh:maxCount 1 ] .
 
-# Generated 210 SHACL rules
+# Generated 211 SHACL rules

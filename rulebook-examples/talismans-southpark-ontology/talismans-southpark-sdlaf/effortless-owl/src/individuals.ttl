@@ -3784,6 +3784,12 @@ south-park-ontology-in-sdlaf:WorldCases a south-park-ontology-in-sdlaf:ERBTables
     south-park-ontology-in-sdlaf:tableName "WorldCases" ;
     south-park-ontology-in-sdlaf:ontologyRole "none" .
 
+south-park-ontology-in-sdlaf:PropertyDefinitions a south-park-ontology-in-sdlaf:ERBTables ;
+    erb:key "PropertyDefinitions" ;
+    south-park-ontology-in-sdlaf:eRBTableId "PropertyDefinitions" ;
+    south-park-ontology-in-sdlaf:tableName "PropertyDefinitions" ;
+    south-park-ontology-in-sdlaf:ontologyRole "none" .
+
 # === Individuals: Enrollments ===
 
 south-park-ontology-in-sdlaf:Stan-attends-SouthParkElementary a south-park-ontology-in-sdlaf:Enrollments ;
@@ -3848,7 +3854,7 @@ south-park-ontology-in-sdlaf:isA-School a south-park-ontology-in-sdlaf:FactPatte
     south-park-ontology-in-sdlaf:isAddition false ;
     south-park-ontology-in-sdlaf:sortOrder 5 .
 
-south-park-ontology-in-sdlaf:hasAge a south-park-ontology-in-sdlaf:FactPatterns ;
+south-park-ontology-in-sdlaf:FactPatterns-hasAge a south-park-ontology-in-sdlaf:FactPatterns ;
     erb:key "hasAge" ;
     south-park-ontology-in-sdlaf:factPatternId "hasAge" ;
     south-park-ontology-in-sdlaf:kind "attribute" ;
@@ -3859,7 +3865,7 @@ south-park-ontology-in-sdlaf:hasAge a south-park-ontology-in-sdlaf:FactPatterns 
     south-park-ontology-in-sdlaf:isAddition false ;
     south-park-ontology-in-sdlaf:sortOrder 6 .
 
-south-park-ontology-in-sdlaf:hasGradeLevel a south-park-ontology-in-sdlaf:FactPatterns ;
+south-park-ontology-in-sdlaf:FactPatterns-hasGradeLevel a south-park-ontology-in-sdlaf:FactPatterns ;
     erb:key "hasGradeLevel" ;
     south-park-ontology-in-sdlaf:factPatternId "hasGradeLevel" ;
     south-park-ontology-in-sdlaf:kind "record" ;
@@ -3874,7 +3880,7 @@ south-park-ontology-in-sdlaf:hasGradeLevel a south-park-ontology-in-sdlaf:FactPa
     south-park-ontology-in-sdlaf:isAddition false ;
     south-park-ontology-in-sdlaf:sortOrder 7 .
 
-south-park-ontology-in-sdlaf:hasRole a south-park-ontology-in-sdlaf:FactPatterns ;
+south-park-ontology-in-sdlaf:FactPatterns-hasRole a south-park-ontology-in-sdlaf:FactPatterns ;
     erb:key "hasRole" ;
     south-park-ontology-in-sdlaf:factPatternId "hasRole" ;
     south-park-ontology-in-sdlaf:kind "record" ;
@@ -3889,7 +3895,7 @@ south-park-ontology-in-sdlaf:hasRole a south-park-ontology-in-sdlaf:FactPatterns
     south-park-ontology-in-sdlaf:isAddition false ;
     south-park-ontology-in-sdlaf:sortOrder 8 .
 
-south-park-ontology-in-sdlaf:isParentOf a south-park-ontology-in-sdlaf:FactPatterns ;
+south-park-ontology-in-sdlaf:FactPatterns-isParentOf a south-park-ontology-in-sdlaf:FactPatterns ;
     erb:key "isParentOf" ;
     south-park-ontology-in-sdlaf:factPatternId "isParentOf" ;
     south-park-ontology-in-sdlaf:kind "link" ;
@@ -3902,7 +3908,7 @@ south-park-ontology-in-sdlaf:isParentOf a south-park-ontology-in-sdlaf:FactPatte
     south-park-ontology-in-sdlaf:isAddition false ;
     south-park-ontology-in-sdlaf:sortOrder 9 .
 
-south-park-ontology-in-sdlaf:isChildOf a south-park-ontology-in-sdlaf:FactPatterns ;
+south-park-ontology-in-sdlaf:FactPatterns-isChildOf a south-park-ontology-in-sdlaf:FactPatterns ;
     erb:key "isChildOf" ;
     south-park-ontology-in-sdlaf:factPatternId "isChildOf" ;
     south-park-ontology-in-sdlaf:kind "link" ;
@@ -3929,7 +3935,7 @@ south-park-ontology-in-sdlaf:isAncestorOf a south-park-ontology-in-sdlaf:FactPat
     south-park-ontology-in-sdlaf:isAddition false ;
     south-park-ontology-in-sdlaf:sortOrder 11 .
 
-south-park-ontology-in-sdlaf:isSpouseOf a south-park-ontology-in-sdlaf:FactPatterns ;
+south-park-ontology-in-sdlaf:FactPatterns-isSpouseOf a south-park-ontology-in-sdlaf:FactPatterns ;
     erb:key "isSpouseOf" ;
     south-park-ontology-in-sdlaf:factPatternId "isSpouseOf" ;
     south-park-ontology-in-sdlaf:kind "link" ;
@@ -3941,7 +3947,7 @@ south-park-ontology-in-sdlaf:isSpouseOf a south-park-ontology-in-sdlaf:FactPatte
     south-park-ontology-in-sdlaf:isAddition false ;
     south-park-ontology-in-sdlaf:sortOrder 12 .
 
-south-park-ontology-in-sdlaf:isFriendOf a south-park-ontology-in-sdlaf:FactPatterns ;
+south-park-ontology-in-sdlaf:FactPatterns-isFriendOf a south-park-ontology-in-sdlaf:FactPatterns ;
     erb:key "isFriendOf" ;
     south-park-ontology-in-sdlaf:factPatternId "isFriendOf" ;
     south-park-ontology-in-sdlaf:kind "link" ;
@@ -3953,7 +3959,7 @@ south-park-ontology-in-sdlaf:isFriendOf a south-park-ontology-in-sdlaf:FactPatte
     south-park-ontology-in-sdlaf:isAddition false ;
     south-park-ontology-in-sdlaf:sortOrder 13 .
 
-south-park-ontology-in-sdlaf:attends a south-park-ontology-in-sdlaf:FactPatterns ;
+south-park-ontology-in-sdlaf:FactPatterns-attends a south-park-ontology-in-sdlaf:FactPatterns ;
     erb:key "attends" ;
     south-park-ontology-in-sdlaf:factPatternId "attends" ;
     south-park-ontology-in-sdlaf:kind "link" ;
@@ -4412,6 +4418,16 @@ south-park-ontology-in-sdlaf:concluded-other-symmetric a south-park-ontology-in-
     south-park-ontology-in-sdlaf:isAddition false ;
     south-park-ontology-in-sdlaf:sortOrder 47 .
 
+south-park-ontology-in-sdlaf:definitions a south-park-ontology-in-sdlaf:FactPatterns ;
+    erb:key "definitions" ;
+    south-park-ontology-in-sdlaf:factPatternId "definitions" ;
+    south-park-ontology-in-sdlaf:kind "definitions" ;
+    south-park-ontology-in-sdlaf:tableName "PropertyDefinitions" ;
+    south-park-ontology-in-sdlaf:objectField "Label" ;
+    south-park-ontology-in-sdlaf:flagField "IsDefined" ;
+    south-park-ontology-in-sdlaf:isAddition true ;
+    south-park-ontology-in-sdlaf:sortOrder 49 .
+
 # === Individuals: Friendships ===
 
 south-park-ontology-in-sdlaf:Stan-isFriendOf-Kyle a south-park-ontology-in-sdlaf:Friendships ;
@@ -4582,9 +4598,110 @@ south-park-ontology-in-sdlaf:Randy-isSpouseOf-Sharon a south-park-ontology-in-sd
     south-park-ontology-in-sdlaf:partnerA south-park-ontology-in-sdlaf:Individuals-Randy ;
     south-park-ontology-in-sdlaf:partnerB south-park-ontology-in-sdlaf:Individuals-Sharon .
 
+# === Individuals: OtherFacts ===
+
+south-park-ontology-in-sdlaf:Stan-isSiblingOf-Shelly a south-park-ontology-in-sdlaf:OtherFacts ;
+    erb:key "Stan|isSiblingOf|Shelly" ;
+    south-park-ontology-in-sdlaf:otherFactId "Stan|isSiblingOf|Shelly" ;
+    south-park-ontology-in-sdlaf:reasoning south-park-ontology-in-sdlaf:south-park ;
+    south-park-ontology-in-sdlaf:subject "Stan" ;
+    south-park-ontology-in-sdlaf:property "isSiblingOf" ;
+    south-park-ontology-in-sdlaf:objectText "Shelly" ;
+    south-park-ontology-in-sdlaf:statedSeq 12 .
+
+south-park-ontology-in-sdlaf:Shelly-isJuggler-true a south-park-ontology-in-sdlaf:OtherFacts ;
+    erb:key "Shelly|isJuggler|true" ;
+    south-park-ontology-in-sdlaf:otherFactId "Shelly|isJuggler|true" ;
+    south-park-ontology-in-sdlaf:reasoning south-park-ontology-in-sdlaf:south-park ;
+    south-park-ontology-in-sdlaf:subject "Shelly" ;
+    south-park-ontology-in-sdlaf:property "isJuggler" ;
+    south-park-ontology-in-sdlaf:objectText "true" ;
+    south-park-ontology-in-sdlaf:statedSeq 13 .
+
+south-park-ontology-in-sdlaf:Stan-hasFavoriteColor-royalblue a south-park-ontology-in-sdlaf:OtherFacts ;
+    erb:key "Stan|hasFavoriteColor|royalblue" ;
+    south-park-ontology-in-sdlaf:otherFactId "Stan|hasFavoriteColor|royalblue" ;
+    south-park-ontology-in-sdlaf:reasoning south-park-ontology-in-sdlaf:south-park ;
+    south-park-ontology-in-sdlaf:subject "Stan" ;
+    south-park-ontology-in-sdlaf:property "hasFavoriteColor" ;
+    south-park-ontology-in-sdlaf:objectText "royalblue" ;
+    south-park-ontology-in-sdlaf:statedSeq 14 .
+
+south-park-ontology-in-sdlaf:Kyle-hasFavoriteColor-green a south-park-ontology-in-sdlaf:OtherFacts ;
+    erb:key "Kyle|hasFavoriteColor|green" ;
+    south-park-ontology-in-sdlaf:otherFactId "Kyle|hasFavoriteColor|green" ;
+    south-park-ontology-in-sdlaf:reasoning south-park-ontology-in-sdlaf:south-park ;
+    south-park-ontology-in-sdlaf:subject "Kyle" ;
+    south-park-ontology-in-sdlaf:property "hasFavoriteColor" ;
+    south-park-ontology-in-sdlaf:objectText "green" ;
+    south-park-ontology-in-sdlaf:statedSeq 15 .
+
+south-park-ontology-in-sdlaf:Shelly-hasFavoriteColor-hotpink a south-park-ontology-in-sdlaf:OtherFacts ;
+    erb:key "Shelly|hasFavoriteColor|hotpink" ;
+    south-park-ontology-in-sdlaf:otherFactId "Shelly|hasFavoriteColor|hotpink" ;
+    south-park-ontology-in-sdlaf:reasoning south-park-ontology-in-sdlaf:south-park ;
+    south-park-ontology-in-sdlaf:subject "Shelly" ;
+    south-park-ontology-in-sdlaf:property "hasFavoriteColor" ;
+    south-park-ontology-in-sdlaf:objectText "hotpink" ;
+    south-park-ontology-in-sdlaf:statedSeq 16 .
+
+south-park-ontology-in-sdlaf:Marvin-hasAddress-101-Main-St a south-park-ontology-in-sdlaf:OtherFacts ;
+    erb:key "Marvin|hasAddress|101 Main St" ;
+    south-park-ontology-in-sdlaf:otherFactId "Marvin|hasAddress|101 Main St" ;
+    south-park-ontology-in-sdlaf:reasoning south-park-ontology-in-sdlaf:south-park ;
+    south-park-ontology-in-sdlaf:subject "Marvin" ;
+    south-park-ontology-in-sdlaf:property "hasAddress" ;
+    south-park-ontology-in-sdlaf:objectText "101 Main St" ;
+    south-park-ontology-in-sdlaf:statedSeq 17 .
+
+south-park-ontology-in-sdlaf:Randy-hasAddress-102-Main-St a south-park-ontology-in-sdlaf:OtherFacts ;
+    erb:key "Randy|hasAddress|102 Main St" ;
+    south-park-ontology-in-sdlaf:otherFactId "Randy|hasAddress|102 Main St" ;
+    south-park-ontology-in-sdlaf:reasoning south-park-ontology-in-sdlaf:south-park ;
+    south-park-ontology-in-sdlaf:subject "Randy" ;
+    south-park-ontology-in-sdlaf:property "hasAddress" ;
+    south-park-ontology-in-sdlaf:objectText "102 Main St" ;
+    south-park-ontology-in-sdlaf:statedSeq 18 .
+
+south-park-ontology-in-sdlaf:Sharon-hasAddress-102-Main-St a south-park-ontology-in-sdlaf:OtherFacts ;
+    erb:key "Sharon|hasAddress|102 Main St" ;
+    south-park-ontology-in-sdlaf:otherFactId "Sharon|hasAddress|102 Main St" ;
+    south-park-ontology-in-sdlaf:reasoning south-park-ontology-in-sdlaf:south-park ;
+    south-park-ontology-in-sdlaf:subject "Sharon" ;
+    south-park-ontology-in-sdlaf:property "hasAddress" ;
+    south-park-ontology-in-sdlaf:objectText "102 Main St" ;
+    south-park-ontology-in-sdlaf:statedSeq 19 .
+
+south-park-ontology-in-sdlaf:Stan-hasAddress-102-Main-St a south-park-ontology-in-sdlaf:OtherFacts ;
+    erb:key "Stan|hasAddress|102 Main St" ;
+    south-park-ontology-in-sdlaf:otherFactId "Stan|hasAddress|102 Main St" ;
+    south-park-ontology-in-sdlaf:reasoning south-park-ontology-in-sdlaf:south-park ;
+    south-park-ontology-in-sdlaf:subject "Stan" ;
+    south-park-ontology-in-sdlaf:property "hasAddress" ;
+    south-park-ontology-in-sdlaf:objectText "102 Main St" ;
+    south-park-ontology-in-sdlaf:statedSeq 20 .
+
+south-park-ontology-in-sdlaf:Shelly-hasAddress-102-Main-St a south-park-ontology-in-sdlaf:OtherFacts ;
+    erb:key "Shelly|hasAddress|102 Main St" ;
+    south-park-ontology-in-sdlaf:otherFactId "Shelly|hasAddress|102 Main St" ;
+    south-park-ontology-in-sdlaf:reasoning south-park-ontology-in-sdlaf:south-park ;
+    south-park-ontology-in-sdlaf:subject "Shelly" ;
+    south-park-ontology-in-sdlaf:property "hasAddress" ;
+    south-park-ontology-in-sdlaf:objectText "102 Main St" ;
+    south-park-ontology-in-sdlaf:statedSeq 21 .
+
+south-park-ontology-in-sdlaf:Kyle-hasAddress-103-Main-St a south-park-ontology-in-sdlaf:OtherFacts ;
+    erb:key "Kyle|hasAddress|103 Main St" ;
+    south-park-ontology-in-sdlaf:otherFactId "Kyle|hasAddress|103 Main St" ;
+    south-park-ontology-in-sdlaf:reasoning south-park-ontology-in-sdlaf:south-park ;
+    south-park-ontology-in-sdlaf:subject "Kyle" ;
+    south-park-ontology-in-sdlaf:property "hasAddress" ;
+    south-park-ontology-in-sdlaf:objectText "103 Main St" ;
+    south-park-ontology-in-sdlaf:statedSeq 22 .
+
 # === Individuals: OtherProperties ===
 
-south-park-ontology-in-sdlaf:hasFavoriteColor a south-park-ontology-in-sdlaf:OtherProperties ;
+south-park-ontology-in-sdlaf:OtherProperties-hasFavoriteColor a south-park-ontology-in-sdlaf:OtherProperties ;
     erb:key "hasFavoriteColor" ;
     south-park-ontology-in-sdlaf:otherPropertyId "hasFavoriteColor" ;
     south-park-ontology-in-sdlaf:reasoning south-park-ontology-in-sdlaf:south-park ;
@@ -4596,7 +4713,7 @@ south-park-ontology-in-sdlaf:hasFavoriteColor a south-park-ontology-in-sdlaf:Oth
     south-park-ontology-in-sdlaf:isSymmetric false ;
     south-park-ontology-in-sdlaf:sortOrder 12 .
 
-south-park-ontology-in-sdlaf:hasAddress a south-park-ontology-in-sdlaf:OtherProperties ;
+south-park-ontology-in-sdlaf:OtherProperties-hasAddress a south-park-ontology-in-sdlaf:OtherProperties ;
     erb:key "hasAddress" ;
     south-park-ontology-in-sdlaf:otherPropertyId "hasAddress" ;
     south-park-ontology-in-sdlaf:reasoning south-park-ontology-in-sdlaf:south-park ;
@@ -4608,7 +4725,7 @@ south-park-ontology-in-sdlaf:hasAddress a south-park-ontology-in-sdlaf:OtherProp
     south-park-ontology-in-sdlaf:isSymmetric false ;
     south-park-ontology-in-sdlaf:sortOrder 13 .
 
-south-park-ontology-in-sdlaf:isJuggler a south-park-ontology-in-sdlaf:OtherProperties ;
+south-park-ontology-in-sdlaf:OtherProperties-isJuggler a south-park-ontology-in-sdlaf:OtherProperties ;
     erb:key "isJuggler" ;
     south-park-ontology-in-sdlaf:otherPropertyId "isJuggler" ;
     south-park-ontology-in-sdlaf:reasoning south-park-ontology-in-sdlaf:south-park ;
@@ -4619,6 +4736,17 @@ south-park-ontology-in-sdlaf:isJuggler a south-park-ontology-in-sdlaf:OtherPrope
     south-park-ontology-in-sdlaf:hasOneCurrentValue true ;
     south-park-ontology-in-sdlaf:isSymmetric false ;
     south-park-ontology-in-sdlaf:sortOrder 14 .
+
+south-park-ontology-in-sdlaf:OtherProperties-isSiblingOf a south-park-ontology-in-sdlaf:OtherProperties ;
+    erb:key "isSiblingOf" ;
+    south-park-ontology-in-sdlaf:otherPropertyId "isSiblingOf" ;
+    south-park-ontology-in-sdlaf:reasoning south-park-ontology-in-sdlaf:south-park ;
+    south-park-ontology-in-sdlaf:label "is sibling of" ;
+    south-park-ontology-in-sdlaf:propertyKind "object" ;
+    south-park-ontology-in-sdlaf:domainClass "Person" ;
+    south-park-ontology-in-sdlaf:hasOneCurrentValue false ;
+    south-park-ontology-in-sdlaf:isSymmetric true ;
+    south-park-ontology-in-sdlaf:sortOrder 15 .
 
 # === Individuals: PageTexts ===
 
@@ -5787,6 +5915,41 @@ south-park-ontology-in-sdlaf:pop-help a south-park-ontology-in-sdlaf:PageTexts ;
     south-park-ontology-in-sdlaf:pageTextId "pop-help" ;
     south-park-ontology-in-sdlaf:text "How to edit the graph" .
 
+south-park-ontology-in-sdlaf:town-open a south-park-ontology-in-sdlaf:PageTexts ;
+    erb:key "town-open" ;
+    south-park-ontology-in-sdlaf:pageTextId "town-open" ;
+    south-park-ontology-in-sdlaf:text "The town" .
+
+south-park-ontology-in-sdlaf:town-open-title a south-park-ontology-in-sdlaf:PageTexts ;
+    erb:key "town-open-title" ;
+    south-park-ontology-in-sdlaf:pageTextId "town-open-title" ;
+    south-park-ontology-in-sdlaf:text "Who is in the town, which properties and rules its ontology has, and its settings; start again from the full town or the basic one" .
+
+south-park-ontology-in-sdlaf:town-resets-title a south-park-ontology-in-sdlaf:PageTexts ;
+    erb:key "town-resets-title" ;
+    south-park-ontology-in-sdlaf:pageTextId "town-resets-title" ;
+    south-park-ontology-in-sdlaf:text "Start again from" .
+
+south-park-ontology-in-sdlaf:town-properties-title a south-park-ontology-in-sdlaf:PageTexts ;
+    erb:key "town-properties-title" ;
+    south-park-ontology-in-sdlaf:pageTextId "town-properties-title" ;
+    south-park-ontology-in-sdlaf:text "Properties (a fact can be stated with)" .
+
+south-park-ontology-in-sdlaf:leave-town a south-park-ontology-in-sdlaf:PageTexts ;
+    erb:key "leave-town" ;
+    south-park-ontology-in-sdlaf:pageTextId "leave-town" ;
+    south-park-ontology-in-sdlaf:text "Leave town: nobody, no properties, no rules" .
+
+south-park-ontology-in-sdlaf:leave-town-title a south-park-ontology-in-sdlaf:PageTexts ;
+    erb:key "leave-town-title" ;
+    south-park-ontology-in-sdlaf:pageTextId "leave-town-title" ;
+    south-park-ontology-in-sdlaf:text "Take everybody, every property and every rule out of the town. The facts of a property are kept; tick it again to bring them back. Undo brings everything back." .
+
+south-park-ontology-in-sdlaf:leave-town-done a south-park-ontology-in-sdlaf:PageTexts ;
+    erb:key "leave-town-done" ;
+    south-park-ontology-in-sdlaf:pageTextId "leave-town-done" ;
+    south-park-ontology-in-sdlaf:text "The town is empty: add people, properties and rules back from here" .
+
 # === Individuals: Parenthoods ===
 
 south-park-ontology-in-sdlaf:Marvin-isParentOf-Randy a south-park-ontology-in-sdlaf:Parenthoods ;
@@ -5929,6 +6092,104 @@ south-park-ontology-in-sdlaf:Portraits-NorthParkHigh a south-park-ontology-in-sd
     south-park-ontology-in-sdlaf:image "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Crect width='120' height='120' fill='%238ecbff'/%3E%3Crect y='86' width='120' height='34' fill='%23c8d0da'/%3E%3Crect x='14' y='44' width='92' height='46' fill='%239b4538' stroke='%231c2a3a' stroke-width='2'/%3E%3Crect x='10' y='34' width='100' height='14' fill='%231c2a3a'/%3E%3Ctext x='60' y='45' font-family='sans-serif' font-size='9' font-weight='700' fill='%23fff' text-anchor='middle'%3ENORTH PARK HIGH%3C/text%3E%3Crect x='52' y='64' width='16' height='26' fill='%237a4a2b'/%3E%3Crect x='22' y='54' width='12' height='10' fill='%23d6e8ff'/%3E%3Crect x='22' y='70' width='12' height='10' fill='%23d6e8ff'/%3E%3Crect x='38' y='54' width='12' height='10' fill='%23d6e8ff'/%3E%3Crect x='38' y='70' width='12' height='10' fill='%23d6e8ff'/%3E%3Crect x='82' y='54' width='12' height='10' fill='%23d6e8ff'/%3E%3Crect x='82' y='70' width='12' height='10' fill='%23d6e8ff'/%3E%3Crect x='96' y='54' width='12' height='10' fill='%23d6e8ff'/%3E%3Crect x='96' y='70' width='12' height='10' fill='%23d6e8ff'/%3E%3Cline x1='60' y1='34' x2='60' y2='14' stroke='%231c2a3a' stroke-width='2'/%3E%3Cpolygon points='60,14 80,20 60,26' fill='%234b32c3'/%3E%3C/svg%3E" ;
     south-park-ontology-in-sdlaf:sortOrder 14 .
 
+# === Individuals: PropertyDefinitions ===
+
+south-park-ontology-in-sdlaf:PropertyDefinitions-isParentOf a south-park-ontology-in-sdlaf:PropertyDefinitions ;
+    erb:key "isParentOf" ;
+    south-park-ontology-in-sdlaf:propertyDefinitionId "isParentOf" ;
+    south-park-ontology-in-sdlaf:reasoning south-park-ontology-in-sdlaf:south-park ;
+    south-park-ontology-in-sdlaf:label "is parent of" ;
+    south-park-ontology-in-sdlaf:isDefined true ;
+    south-park-ontology-in-sdlaf:sortOrder 1 .
+
+south-park-ontology-in-sdlaf:PropertyDefinitions-isChildOf a south-park-ontology-in-sdlaf:PropertyDefinitions ;
+    erb:key "isChildOf" ;
+    south-park-ontology-in-sdlaf:propertyDefinitionId "isChildOf" ;
+    south-park-ontology-in-sdlaf:reasoning south-park-ontology-in-sdlaf:south-park ;
+    south-park-ontology-in-sdlaf:label "is child of" ;
+    south-park-ontology-in-sdlaf:isDefined true ;
+    south-park-ontology-in-sdlaf:sortOrder 2 .
+
+south-park-ontology-in-sdlaf:PropertyDefinitions-isSpouseOf a south-park-ontology-in-sdlaf:PropertyDefinitions ;
+    erb:key "isSpouseOf" ;
+    south-park-ontology-in-sdlaf:propertyDefinitionId "isSpouseOf" ;
+    south-park-ontology-in-sdlaf:reasoning south-park-ontology-in-sdlaf:south-park ;
+    south-park-ontology-in-sdlaf:label "is spouse of" ;
+    south-park-ontology-in-sdlaf:isDefined true ;
+    south-park-ontology-in-sdlaf:sortOrder 3 .
+
+south-park-ontology-in-sdlaf:PropertyDefinitions-isFriendOf a south-park-ontology-in-sdlaf:PropertyDefinitions ;
+    erb:key "isFriendOf" ;
+    south-park-ontology-in-sdlaf:propertyDefinitionId "isFriendOf" ;
+    south-park-ontology-in-sdlaf:reasoning south-park-ontology-in-sdlaf:south-park ;
+    south-park-ontology-in-sdlaf:label "is friend of" ;
+    south-park-ontology-in-sdlaf:isDefined true ;
+    south-park-ontology-in-sdlaf:sortOrder 4 .
+
+south-park-ontology-in-sdlaf:PropertyDefinitions-attends a south-park-ontology-in-sdlaf:PropertyDefinitions ;
+    erb:key "attends" ;
+    south-park-ontology-in-sdlaf:propertyDefinitionId "attends" ;
+    south-park-ontology-in-sdlaf:reasoning south-park-ontology-in-sdlaf:south-park ;
+    south-park-ontology-in-sdlaf:label "attends" ;
+    south-park-ontology-in-sdlaf:isDefined true ;
+    south-park-ontology-in-sdlaf:sortOrder 5 .
+
+south-park-ontology-in-sdlaf:PropertyDefinitions-hasAge a south-park-ontology-in-sdlaf:PropertyDefinitions ;
+    erb:key "hasAge" ;
+    south-park-ontology-in-sdlaf:propertyDefinitionId "hasAge" ;
+    south-park-ontology-in-sdlaf:reasoning south-park-ontology-in-sdlaf:south-park ;
+    south-park-ontology-in-sdlaf:label "has age" ;
+    south-park-ontology-in-sdlaf:isDefined true ;
+    south-park-ontology-in-sdlaf:sortOrder 6 .
+
+south-park-ontology-in-sdlaf:PropertyDefinitions-hasGradeLevel a south-park-ontology-in-sdlaf:PropertyDefinitions ;
+    erb:key "hasGradeLevel" ;
+    south-park-ontology-in-sdlaf:propertyDefinitionId "hasGradeLevel" ;
+    south-park-ontology-in-sdlaf:reasoning south-park-ontology-in-sdlaf:south-park ;
+    south-park-ontology-in-sdlaf:label "has grade level" ;
+    south-park-ontology-in-sdlaf:isDefined true ;
+    south-park-ontology-in-sdlaf:sortOrder 7 .
+
+south-park-ontology-in-sdlaf:PropertyDefinitions-hasRole a south-park-ontology-in-sdlaf:PropertyDefinitions ;
+    erb:key "hasRole" ;
+    south-park-ontology-in-sdlaf:propertyDefinitionId "hasRole" ;
+    south-park-ontology-in-sdlaf:reasoning south-park-ontology-in-sdlaf:south-park ;
+    south-park-ontology-in-sdlaf:label "has role" ;
+    south-park-ontology-in-sdlaf:isDefined true ;
+    south-park-ontology-in-sdlaf:sortOrder 8 .
+
+south-park-ontology-in-sdlaf:PropertyDefinitions-hasFavoriteColor a south-park-ontology-in-sdlaf:PropertyDefinitions ;
+    erb:key "hasFavoriteColor" ;
+    south-park-ontology-in-sdlaf:propertyDefinitionId "hasFavoriteColor" ;
+    south-park-ontology-in-sdlaf:reasoning south-park-ontology-in-sdlaf:south-park ;
+    south-park-ontology-in-sdlaf:label "has favorite color" ;
+    south-park-ontology-in-sdlaf:isDefined true ;
+    south-park-ontology-in-sdlaf:sortOrder 12 .
+
+south-park-ontology-in-sdlaf:PropertyDefinitions-hasAddress a south-park-ontology-in-sdlaf:PropertyDefinitions ;
+    erb:key "hasAddress" ;
+    south-park-ontology-in-sdlaf:propertyDefinitionId "hasAddress" ;
+    south-park-ontology-in-sdlaf:reasoning south-park-ontology-in-sdlaf:south-park ;
+    south-park-ontology-in-sdlaf:label "has address" ;
+    south-park-ontology-in-sdlaf:isDefined true ;
+    south-park-ontology-in-sdlaf:sortOrder 13 .
+
+south-park-ontology-in-sdlaf:PropertyDefinitions-isJuggler a south-park-ontology-in-sdlaf:PropertyDefinitions ;
+    erb:key "isJuggler" ;
+    south-park-ontology-in-sdlaf:propertyDefinitionId "isJuggler" ;
+    south-park-ontology-in-sdlaf:reasoning south-park-ontology-in-sdlaf:south-park ;
+    south-park-ontology-in-sdlaf:label "is juggler" ;
+    south-park-ontology-in-sdlaf:isDefined true ;
+    south-park-ontology-in-sdlaf:sortOrder 14 .
+
+south-park-ontology-in-sdlaf:PropertyDefinitions-isSiblingOf a south-park-ontology-in-sdlaf:PropertyDefinitions ;
+    erb:key "isSiblingOf" ;
+    south-park-ontology-in-sdlaf:propertyDefinitionId "isSiblingOf" ;
+    south-park-ontology-in-sdlaf:reasoning south-park-ontology-in-sdlaf:south-park ;
+    south-park-ontology-in-sdlaf:label "is sibling of" ;
+    south-park-ontology-in-sdlaf:isDefined true ;
+    south-park-ontology-in-sdlaf:sortOrder 15 .
+
 # === Individuals: Reasoning ===
 
 south-park-ontology-in-sdlaf:south-park a south-park-ontology-in-sdlaf:Reasoning ;
@@ -5938,12 +6199,12 @@ south-park-ontology-in-sdlaf:south-park a south-park-ontology-in-sdlaf:Reasoning
     south-park-ontology-in-sdlaf:bigSchoolMinSize 2 ;
     south-park-ontology-in-sdlaf:inverseIsOn true ;
     south-park-ontology-in-sdlaf:symmetricIsOn true ;
-    south-park-ontology-in-sdlaf:chainIsOn false ;
+    south-park-ontology-in-sdlaf:chainIsOn true ;
     south-park-ontology-in-sdlaf:domainRangeIsOn true ;
-    south-park-ontology-in-sdlaf:disjointIsOn false ;
-    south-park-ontology-in-sdlaf:subpropertyIsOn false ;
-    south-park-ontology-in-sdlaf:transitiveIsOn false ;
-    south-park-ontology-in-sdlaf:subclassIsOn false .
+    south-park-ontology-in-sdlaf:disjointIsOn true ;
+    south-park-ontology-in-sdlaf:subpropertyIsOn true ;
+    south-park-ontology-in-sdlaf:transitiveIsOn true ;
+    south-park-ontology-in-sdlaf:subclassIsOn true .
 
 # === Individuals: RoleRecords ===
 

@@ -712,6 +712,15 @@ RETURNS BOOLEAN AS $$
   SELECT (SELECT is_transitive FROM properties WHERE property_id = p_property_id);
 $$ LANGUAGE sql STABLE;
 
+-- get_properties_is_defined
+-- Helper function: Get IsDefined from Properties by PropertyId
+-- Used for join-free cross-table references in aggregations
+
+CREATE OR REPLACE FUNCTION get_properties_is_defined(p_property_id TEXT)
+RETURNS BOOLEAN AS $$
+  SELECT (SELECT is_defined FROM properties WHERE property_id = p_property_id);
+$$ LANGUAGE sql STABLE;
+
 -- get_properties_sort_order
 -- Helper function: Get SortOrder from Properties by PropertyId
 -- Used for join-free cross-table references in aggregations
@@ -829,6 +838,17 @@ $$ LANGUAGE sql STABLE;
 CREATE OR REPLACE FUNCTION calc_statements_property_has_one_current_value(p_statement_id TEXT)
 RETURNS BOOLEAN AS $$
   SELECT (SELECT has_one_current_value::boolean FROM properties WHERE property_id = (SELECT property FROM statements WHERE statement_id = p_statement_id));
+$$ LANGUAGE sql STABLE;
+
+-- calc_statements_property_is_defined
+-- Field: Statements.PropertyIsDefined
+-- Type: lookup | DataType: boolean | Returns: BOOLEAN
+-- Lookup: IsDefined from related Properties
+
+
+CREATE OR REPLACE FUNCTION calc_statements_property_is_defined(p_statement_id TEXT)
+RETURNS BOOLEAN AS $$
+  SELECT (SELECT is_defined::boolean FROM properties WHERE property_id = (SELECT property FROM statements WHERE statement_id = p_statement_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_statements_property_domain_class
@@ -1089,7 +1109,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_statements_is_in_effect__compute(p_statement_id TEXT)
 RETURNS BOOLEAN AS $$
-  SELECT ((COALESCE(COALESCE((SELECT is_stated FROM statements WHERE statement_id = p_statement_id), FALSE), FALSE) AND COALESCE((COALESCE(NOT (COALESCE(calc_statements_property_has_one_current_value(p_statement_id), FALSE)), FALSE) OR COALESCE(COALESCE((SELECT activation_seq FROM statements WHERE statement_id = p_statement_id), 0) = COALESCE(calc_statements_latest_sibling_activation_seq(p_statement_id), 0), FALSE)), FALSE)))::boolean;
+  SELECT ((COALESCE(COALESCE((SELECT is_stated FROM statements WHERE statement_id = p_statement_id), FALSE), FALSE) AND COALESCE(calc_statements_property_is_defined(p_statement_id), FALSE) AND COALESCE((COALESCE(NOT (COALESCE(calc_statements_property_has_one_current_value(p_statement_id), FALSE)), FALSE) OR COALESCE(COALESCE((SELECT activation_seq FROM statements WHERE statement_id = p_statement_id), 0) = COALESCE(calc_statements_latest_sibling_activation_seq(p_statement_id), 0), FALSE)), FALSE)))::boolean;
 $$ LANGUAGE sql STABLE;
 
 -- calc_statements_listed_unit
@@ -2199,6 +2219,26 @@ RETURNS TEXT AS $$
   SELECT ((SELECT NULLIF(scenario_rule_setting_id, '') FROM scenario_rule_settings WHERE scenario_rule_setting_id = p_scenario_rule_setting_id))::text;
 $$ LANGUAGE sql STABLE;
 
+-- calc_scenario_property_settings_name
+-- Field: ScenarioPropertySettings.Name
+-- Type: calculated | DataType: string | Returns: TEXT
+
+
+CREATE OR REPLACE FUNCTION calc_scenario_property_settings_name(p_scenario_property_setting_id TEXT)
+RETURNS TEXT AS $$
+  SELECT ((SELECT NULLIF(scenario_property_setting_id, '') FROM scenario_property_settings WHERE scenario_property_setting_id = p_scenario_property_setting_id))::text;
+$$ LANGUAGE sql STABLE;
+
+-- calc_scenario_departures_name
+-- Field: ScenarioDepartures.Name
+-- Type: calculated | DataType: string | Returns: TEXT
+
+
+CREATE OR REPLACE FUNCTION calc_scenario_departures_name(p_scenario_departure_id TEXT)
+RETURNS TEXT AS $$
+  SELECT ((SELECT NULLIF(scenario_departure_id, '') FROM scenario_departures WHERE scenario_departure_id = p_scenario_departure_id))::text;
+$$ LANGUAGE sql STABLE;
+
 -- calc_node_layouts_name
 -- Field: NodeLayouts.Name
 -- Type: calculated | DataType: string | Returns: TEXT
@@ -3095,6 +3135,8 @@ DROP TRIGGER IF EXISTS erb_memo_invalidate ON competency_questions;
 DROP TRIGGER IF EXISTS erb_memo_invalidate ON scenarios;
 DROP TRIGGER IF EXISTS erb_memo_invalidate ON scenario_fact_changes;
 DROP TRIGGER IF EXISTS erb_memo_invalidate ON scenario_rule_settings;
+DROP TRIGGER IF EXISTS erb_memo_invalidate ON scenario_property_settings;
+DROP TRIGGER IF EXISTS erb_memo_invalidate ON scenario_departures;
 DROP TRIGGER IF EXISTS erb_memo_invalidate ON node_layouts;
 DROP TRIGGER IF EXISTS erb_memo_invalidate ON layout_slots;
 DROP TRIGGER IF EXISTS erb_memo_invalidate ON page_texts;
