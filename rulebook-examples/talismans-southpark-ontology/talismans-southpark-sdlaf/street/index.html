@@ -13,10 +13,11 @@
      states none of them and holds no rule of the ontology. Add a spouse, a parent or a place at a school beside it,
      and the street rearranges itself. -->
 <body>
+<script>if (self !== top) { document.documentElement.classList.add('in-frame'); }</script>
 <header>
   <h1>South Park Street</h1>
   <p class="lede">Spouses live together, with the children who go to school. Everybody else has a house of their own. Children walk to their school and back every day, unless it is a big school: then a bus takes them all. Drag anybody onto a school (or any other building) and they go there from then on.</p>
-  <div class="controls" role="group" aria-label="The day">
+  <div class="controls" role="group" aria-label="The day" title="Spouses live together, with the children who go to school. Everybody else has a house of their own. Children walk to their school and back every day, unless it is a big school: then a bus takes them all. Drag anybody onto a school (or any other building) and they go there from then on.">
     <button type="button" id="play" aria-pressed="true">Pause</button>
     <button type="button" id="ff" aria-pressed="false" title="Normal speed (the day runs at 2x). Press for faster.">&gt;</button>
     <input type="range" id="clock" min="0" max="1" step="0.001" value="0.05" aria-label="Time of day">

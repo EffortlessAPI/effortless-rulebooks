@@ -26,7 +26,7 @@
   // Two rows of buildings, the houses on top and the schools and other buildings on a second row, with a U of street round the right side: a road
   // under the houses, a road down the right, and a road under the second row. The second row is the first one moved down by DY, so everything
   // of a building (a school, its playground, its lot) is drawn where it was, in a group moved down by DY.
-  const DY = 310, H = 364 + DY + 14, WALK_Y = 256, CURB_Y = 258, LANE_Y = 330, LAWN_Y = 252, DOOR_Y = 250, PARK_Y = 276, HOUSE_TOP = 122, FLOOR_Y = 187, UP_Y = 148, DOWN_Y = 218, INSIDE = 0.88, IN_X = 44;
+  const DY = 310, H = 364 + DY + 14, WALK_Y = 256, CURB_Y = 258, LANE_Y = 330, LAWN_Y = 252, DOOR_Y = 250, PARK_Y = 276, HOUSE_TOP = 100, DOWN_Y = 218, INSIDE = 0.88;     // a house is taller and wider the more people live in it: see `houseSize`
   // Children get to school and stand at its front for a couple of seconds (so you can see who they are, and move one to another school), then
   // play, then come back to the front and stand a couple of seconds more before they go home or the bus comes. The two seconds are the clock's:
   // the day goes by 2x, 4x or 10x, so the standing is that much of the day (never more than a tenth of it).
@@ -130,9 +130,11 @@
     // and which house they are at is chosen at random whenever the street is laid out and at every new day.
     const guests = plan.households.map(() => []);
     for (const [child, idx] of Object.entries(plan.shared)) for (const i of idx.slice(1)) guests[i].push(child);
-    const houses = plan.households.map((h, i) => ({ ...h, guests: guests[i], w: Math.max(158, (h.members.length + guests[i].length) * 44 + 34) }));
+    // A house grows with the people in it: wider by 56 a head, and a storey's worth taller (more room between the floors for the words of the links) from the third.
+    const houseSize = (n) => ({ w: Math.max(176, n * 56 + 44), top: HOUSE_TOP - 12 * Math.min(2, Math.max(0, n - 2)) });
+    const houses = plan.households.map((h, i) => { const n = h.members.length + guests[i].length, z = houseSize(n); return { ...h, guests: guests[i], w: z.w, top: z.top, up: z.top + 32, floor: z.top + 84, inX: Math.min(60, z.w / 2 - 34) }; });
     let x = 40;
-    houses.forEach((h, i) => { const all = [...h.members, ...h.guests]; h.i = i; h.x = x; h.cx = x + h.w / 2; x += h.w + 30; h.spots = Object.fromEntries(all.map((m, j) => [m, { x: h.cx + (j - (all.length - 1) / 2) * Math.min(44, (h.w - 34) / Math.max(1, all.length)), y: LAWN_Y }])); });
+    houses.forEach((h, i) => { const all = [...h.members, ...h.guests]; h.i = i; h.x = x; h.cx = x + h.w / 2; x += h.w + 30; h.spots = Object.fromEntries(all.map((m, j) => [m, { x: h.cx + (j - (all.length - 1) / 2) * Math.min(56, (h.w - 44) / Math.max(1, all.length)), y: LAWN_Y }])); });
     const row1End = x + 10;
     x = 70;                           // the second row starts further in: there is an alley at the side of every building, where the children cross over
     // The street's other structures, in the cast's order: a school has a playground beside it, a plain building has none.
@@ -151,7 +153,7 @@
     for (const h of houses) {
       const kids = [...h.members, ...h.guests].filter((m) => (plan.parents[m] || []).some((p) => h.members.includes(p) || h.guests.includes(p)) || h.guests.includes(m));
       const adults = [...h.members, ...h.guests].filter((m) => !kids.includes(m));
-      const corner = (right, up) => ({ x: right ? h.cx + IN_X : h.cx - IN_X, y: up ? UP_Y : DOWN_Y });
+      const corner = (right, up) => ({ x: right ? h.cx + h.inX : h.cx - h.inX, y: up ? h.up : DOWN_Y });
       const slots = { down: [corner(false, false), corner(true, false), corner(true, true), corner(false, true)], up: [corner(false, true), corner(true, true), corner(true, false), corner(false, false)] };
       h.nests = {};
       const taken = [];
@@ -474,12 +476,12 @@
     for (const h of L.houses) {
       const g = mk('g', { class: 'house', 'data-house': h.i }, layers.places);
       // Two floors, for up to four people: the children upstairs, the parents downstairs, in the corners (see `nests`).
-      mk('rect', { x: h.x + 6, y: HOUSE_TOP, width: h.w - 12, height: 252 - HOUSE_TOP, fill: PALETTE[h.i % PALETTE.length], stroke: '#1c2a3a', 'stroke-width': 2 }, g);
-      mk('line', { x1: h.x + 6, x2: h.x + h.w - 6, y1: FLOOR_Y, y2: FLOOR_Y, stroke: '#1c2a3a', 'stroke-width': 1, 'stroke-opacity': 0.35 }, g);
-      mk('polygon', { points: `${h.x - 6},${HOUSE_TOP + 2} ${h.cx},${HOUSE_TOP - 44} ${h.x + h.w + 6},${HOUSE_TOP + 2}`, fill: '#8a4b3a', stroke: '#1c2a3a', 'stroke-width': 2 }, g);
-      mk('polygon', { points: `${h.cx - 30},${HOUSE_TOP - 22} ${h.cx},${HOUSE_TOP - 44} ${h.cx + 30},${HOUSE_TOP - 22}`, fill: '#fff' }, g);
+      mk('rect', { x: h.x + 6, y: h.top, width: h.w - 12, height: 252 - h.top, fill: PALETTE[h.i % PALETTE.length], stroke: '#1c2a3a', 'stroke-width': 2 }, g);
+      mk('line', { x1: h.x + 6, x2: h.x + h.w - 6, y1: h.floor, y2: h.floor, stroke: '#1c2a3a', 'stroke-width': 1, 'stroke-opacity': 0.35 }, g);
+      mk('polygon', { points: `${h.x - 6},${h.top + 2} ${h.cx},${h.top - 62} ${h.x + h.w + 6},${h.top + 2}`, fill: '#8a4b3a', stroke: '#1c2a3a', 'stroke-width': 2 }, g);
+      mk('polygon', { points: `${h.cx - 30},${h.top - 28} ${h.cx},${h.top - 62} ${h.cx + 30},${h.top - 28}`, fill: '#fff' }, g);
       mk('rect', { x: h.cx - 9, y: DOOR_Y - 30, width: 18, height: 30, fill: '#7a4a2b', stroke: '#1c2a3a', 'stroke-width': 1.5 }, g);
-      h.windows = [h.x + 14, h.x + h.w - 36].map((wx) => mk('rect', { class: 'window', x: wx, y: HOUSE_TOP + 14, width: 22, height: 20 }, g));
+      h.windows = [h.x + 14, h.x + h.w - 36].map((wx) => mk('rect', { class: 'window', x: wx, y: h.top + 14, width: 22, height: 20 }, g));
     }
     for (const st of [...L.schools, ...L.buildings]) STRUCTURES[st.kind](st);
     // Inside a school somebody is behind its wall: they show only where there is a window (or the open front door), in the street's own coordinates.

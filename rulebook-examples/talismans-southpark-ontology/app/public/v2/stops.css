@@ -14,8 +14,10 @@
 @media (max-width: 1180px) { .band .steps.line .step:not(.here) .long { display: none; } .band .steps.line .step:not(.here) { padding-right: 4px; } .band .steps.line .step.here .long { display: inline; } }
 
 body.stops { margin: 0; }
-body.stops:not(.stop-editor) { height: 100vh; display: grid; grid-template-rows: auto minmax(0, 1fr) auto; overflow: hidden; }
-.stop-page { display: grid; grid-template-columns: var(--left, 62%) 7px minmax(0, 1fr); min-height: 0; }
+/* The header is the top of the page and scrolls off it with the rest (owner, 2026-12-12); what is left is the two sides, each as tall as the
+   screen less the foot, so scrolled down by the header's height the stop fills the screen exactly. */
+body.stops .app-header { position: static; }
+.stop-page { display: grid; grid-template-columns: var(--left, 62%) 7px minmax(0, 1fr); height: calc(100vh - 56px); min-height: 420px; }
 /* The two sides: the bar between them is dragged to give one more room, and either can have the whole page. Where
    it was put is kept from stop to stop. */
 .splitter { cursor: col-resize; background: var(--line); position: relative; touch-action: none; }
@@ -39,8 +41,7 @@ body[data-max="left"] #stop-right, body[data-max="right"] #stop-left, body[data-
 .stop-foot .next { margin-left: auto; padding: 7px 16px; border-radius: 10px; background: var(--ink); color: var(--panel); font-weight: 600; text-decoration: none; white-space: nowrap; }
 .stop-foot .next:hover { background: var(--fx-base); }
 @media (max-width: 880px) {
-  body.stops:not(.stop-editor) { height: auto; display: block; overflow: auto; }
-  .stop-page { display: block; }
+  .stop-page { display: block; height: auto; }
   .splitter { display: none; }
   #stop-right { border-top: 1px solid var(--line); }
   .stop-pane iframe { height: 80vh; }

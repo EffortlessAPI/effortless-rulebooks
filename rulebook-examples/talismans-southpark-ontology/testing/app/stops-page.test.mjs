@@ -60,6 +60,25 @@ test('the app opens on the line of stops, and her page keeps an address of its o
   } finally { app.stop(); }
 });
 
+test('the header scrolls off the top with the page, and the street fills the whole left side (owner, 2026-12-12)', async () => {
+  const app = await startApp({ engine: 'typescript', port: PORT, env: env() });
+  const page = await openPage(`${BASE}/v2/?stop=southpark`);
+  try {
+    await page.until(`document.getElementById('next').getAttribute('href')`, 'the page is drawn');
+    await page.until(inFrame('stop-editor', `d.querySelectorAll('#street .house').length > 0`), 'the street is drawn');
+    assert.equal(await page.run(`getComputedStyle(document.getElementById('app-header')).position`), 'static', 'the header is part of the page: it scrolls off it');
+    // Scrolled down by the header's height, the two sides fill the screen less the foot, and the header is gone from the top.
+    await page.run(`window.scrollTo(0, Math.ceil(document.getElementById('app-header').getBoundingClientRect().height)); true`);
+    assert.ok(await page.run(`document.getElementById('app-header').getBoundingClientRect().bottom <= 1`), 'the header has scrolled off the top');
+    assert.ok(await page.run(`document.getElementById('stop-left').getBoundingClientRect().top <= 1`), 'the left side is at the top of the screen');
+    // The street takes the left frame: its title and words are the stop's own label, so what is above the street is one row of controls.
+    const box = await page.run(inFrame('stop-editor', `(() => { const r = d.getElementById('street').getBoundingClientRect(); return [Math.round(r.top), Math.round(r.height), d.defaultView.innerHeight, Math.round(r.width), d.defaultView.innerWidth]; })()`));
+    assert.ok(box[0] <= 60, `the street starts under one row of controls, at ${box[0]}`);
+    assert.ok(box[1] >= box[2] - 60, `the street is as tall as the frame (${box[1]} of ${box[2]})`);
+    assert.ok(box[3] >= box[4] - 2, 'and as wide');
+  } finally { await page.close(); app.stop(); }
+});
+
 test('every stop is the same page: its editor on the left, the town\'s graph on the right, the next stop one click away', async () => {
   const app = await startApp({ engine: 'typescript', port: PORT, env: env() });
   const { stops } = await app.api('GET', '/api/stops');

@@ -101,3 +101,15 @@ h2 { margin: 0 0 6px; font-size: 0.95rem; }
 .relation.tag.concluded { fill: #0d7d6c; font-weight: 600; }
 .relation.tag.bad { fill: #a8201a; font-weight: 600; }
 .person.related .ring { stroke: var(--accent); stroke-width: 4; }
+
+/* Framed beside a stop (owner, 2026-12-12: the street fills the whole left side): the title and its lede are the stop's own label, so the day's
+   controls are one line over the street and the street takes the rest of the frame, whatever its shape. Standing alone the page is as it was. */
+html.in-frame body { padding: 0; }
+html.in-frame header { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 14px; padding: 6px 12px; min-height: 46px; background: var(--panel); border-bottom: 1px solid var(--line); }
+html.in-frame header h1, html.in-frame header .lede { display: none; }
+html.in-frame .controls { margin: 0; }
+html.in-frame #message, html.in-frame .hint { margin: 0; min-height: 0; }
+html.in-frame .scene { height: calc(100vh - 46px); background: #fff; }
+html.in-frame #street { height: 100%; border: 0; border-radius: 0; }
+html.in-frame .notes { margin: 12px; }
+html.in-frame #trees { margin: 10px 12px; width: calc(100% - 24px); }
