@@ -36,7 +36,12 @@ h2 { margin: 0 0 6px; font-size: 0.95rem; }
 .setting.in-scene input { width: 4.2ch; font: inherit; padding: 3px 6px; border-radius: 8px; border: 1px solid var(--ink); background: var(--panel); color: var(--ink); }
 .person text { font: 600 9px Figtree, system-ui, sans-serif; fill: #1c2a3a; paint-order: stroke; stroke: #ffffffcc; stroke-width: 3px; text-anchor: middle; }
 .person .ring { fill: #fff; stroke: #1c2a3a; stroke-width: 2; }
+.person .fav, .person .fav-edge { display: none; fill: none; pointer-events: none; }
+.person.has-color .fav { display: inline; stroke: var(--fav); stroke-width: 4; }
+.person.has-color .fav-edge { display: inline; stroke: #1c2a3a; stroke-width: 1; }
 .person.lit .ring { stroke: var(--accent); stroke-width: 4; }
+.address-plate { fill: #fffdf5; stroke: #1c2a3a; stroke-width: 1.2; }
+text.address { font: 700 9.5px Figtree, system-ui, sans-serif; fill: #1c2a3a; text-anchor: middle; }
 .person .initial { font: 700 14px Figtree, system-ui, sans-serif; fill: #1c2a3a; stroke: none; text-anchor: middle; }
 .sign { font: 700 11px Figtree, system-ui, sans-serif; fill: #1c2a3a; text-anchor: middle; }
 .lot-sign { font: 700 9px Figtree, system-ui, sans-serif; fill: #f4f8fb; text-anchor: middle; letter-spacing: 2px; }

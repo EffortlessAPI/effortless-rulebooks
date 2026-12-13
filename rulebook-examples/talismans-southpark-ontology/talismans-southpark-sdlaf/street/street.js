@@ -501,6 +501,13 @@
       mk('polygon', { points: `${h.x - 6},${h.top + 2} ${h.cx},${h.top - 62} ${h.x + h.w + 6},${h.top + 2}`, fill: '#8a4b3a', stroke: '#1c2a3a', 'stroke-width': 2 }, g);
       mk('polygon', { points: `${h.cx - 30},${h.top - 28} ${h.cx},${h.top - 62} ${h.cx + 30},${h.top - 28}`, fill: '#fff' }, g);
       mk('rect', { x: h.cx - 9, y: DOOR_Y - 30, width: 18, height: 30, fill: '#7a4a2b', stroke: '#1c2a3a', 'stroke-width': 1.5 }, g);
+      // A house somebody gave an address is marked with it, on a plate on the roof; a house with none has no plate.
+      if (h.address) {
+        const text = trim(h.address, Math.max(8, Math.floor((h.w - 40) / 6))), plateW = Math.min(h.w - 24, text.length * 6.4 + 14);
+        mk('rect', { class: 'address-plate', x: h.cx - plateW / 2, y: h.top - 25, width: plateW, height: 17, rx: 4 }, g);
+        const t = mk('text', { class: 'address', x: h.cx, y: h.top - 12.5 }, g); t.textContent = text;
+        mk('title', {}, g).textContent = `${h.address}: ${h.members.map((m) => plan.people.find((q) => q.id === m)?.label ?? m).join(', ')} live here`;
+      }
       h.windows = [h.x + 14, h.x + h.w - 36].map((wx) => mk('rect', { class: 'window', x: wx, y: h.top + 14, width: 22, height: 20 }, g));
     }
     if (L.words) {
@@ -606,6 +613,9 @@
         const parts = bodyOf(g, q.id);
         const body = mk('g', { class: 'body' }, g);
         mk('circle', { class: 'ring', r: 17 }, body);
+        // The outside of the picture, coloured with the person's favorite color when they have one (see syncPeople).
+        mk('circle', { class: 'fav-edge', r: 22 }, body);
+        mk('circle', { class: 'fav', r: 19.5 }, body);
         const initial = mk('text', { class: 'initial', y: 5 }, body); initial.textContent = String(q.label).slice(0, 1);
         if (q.image) { const img = mk('image', { href: q.image, x: -16, y: -16, width: 32, height: 32, preserveAspectRatio: 'xMidYMin slice', 'clip-path': 'url(#face)' }, body); img.setAttribute('referrerpolicy', 'no-referrer'); }
         const name = mk('text', { class: 'name', y: 52 }, g); name.textContent = q.label;
@@ -631,7 +641,12 @@
         p = { g, wrap, cur: null, parts };
         people.set(q.id, p);
       }
-      p.g.querySelector('title').textContent = `${q.label}: ${(plan.why[q.id] || []).join('; ')}`;
+      // A favorite color (any color the browser knows: a name, #rrggbb ...) colours the outside of the picture; one it does not know is said, not drawn.
+      const color = q.color && CSS.supports('color', q.color) ? q.color : null;
+      p.g.classList.toggle('has-color', !!color);
+      color ? p.g.style.setProperty('--fav', color) : p.g.style.removeProperty('--fav');
+      const colorSaid = q.color ? (color ? `favorite color ${q.color}` : `says their favorite color is ${q.color}, which is not a color the street knows`) : '';
+      p.g.querySelector('title').textContent = `${q.label}: ${[...(plan.why[q.id] || []), colorSaid].filter(Boolean).join('; ')}`;
       // A child at a big school wears a little bus on their picture: the bus takes them there and back.
       const badge = p.g.querySelector('.badge');
       if (q.bigSchool && !badge) {
@@ -860,7 +875,7 @@
 
   function notes() {
     const name = (id) => plan.people.find((p) => p.id === id).label;
-    $('lives').innerHTML = plan.households.map((h) => `<li data-lives="${esc(h.members.join(' '))}"><b>${esc(h.label)}</b><small>${h.members.map((m) => `${esc(name(m))}: ${esc((plan.why[m] || [''])[0])}`).join(' · ')}</small></li>`).join('')
+    $('lives').innerHTML = plan.households.map((h) => `<li data-lives="${esc(h.members.join(' '))}"><b>${esc(h.label)}</b>${h.address ? `<span class="tag">${esc(h.address)}</span>` : ''}<small>${h.members.map((m) => `${esc(name(m))}: ${esc((plan.why[m] || [''])[0])}`).join(' · ')}</small></li>`).join('')
       || '<li>Nobody lives on this street yet.</li>';
     // Every school and building, with how many go there: a school by its students (and whether it sends a bus), a place somebody
     // attends that nothing says is a school, and the empty buildings: individuals nothing is known about.

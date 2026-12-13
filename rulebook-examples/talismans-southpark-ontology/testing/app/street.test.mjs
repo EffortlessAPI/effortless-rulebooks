@@ -24,12 +24,14 @@ async function startOneSchool(options) {
 }
 
 // A town as the model answers it, with only the columns the street reads.
-function town({ people, schools = [], parents = [], spouses = [], attends = [], big = [], bare = [] }) {
+function town({ people, schools = [], parents = [], spouses = [], attends = [], big = [], bare = [], said = [] }) {
   const ind = [...people, ...schools].map((id, i) => ({ IndividualId: id, Label: id, SortOrder: i, IsSchool: schools.includes(id) ? true : null, IsBigSchool: big.includes(id) ? true : null, StatedFactCount: schools.includes(id) || bare.includes(id) ? 0 : 1, BigSchoolMinSize: 3, IsStudent: attends.some(([a]) => a === id) ? true : null, AttendsBigSchool: attends.some(([who, school]) => who === id && big.includes(school)) ? true : null }));
   return { tables: { Individuals: { rows: ind },
     Parenthoods: { rows: parents.map(([parent, child]) => ({ Parent: parent, Child: child, ParentOfHolds: true })) },
     Marriages: { rows: spouses.map(([a, b]) => ({ PartnerA: a, PartnerB: b })) },
-    Enrollments: { rows: attends.map(([student, school]) => ({ Student: student, School: school })) } } };
+    Enrollments: { rows: attends.map(([student, school]) => ({ Student: student, School: school })) },
+    // what somebody says about themselves, as [who, property, text]: a favorite color, a physical address
+    OtherFacts: { rows: said.map(([who, property, text], i) => ({ Subject: who, Property: property, ObjectText: text, StatedSeq: i + 1 })) } } };
 }
 const homes = (p) => p.households.map((h) => [...h.members].sort().join('+')).sort();
 
@@ -50,13 +52,15 @@ test('the rules of the street: spouses live together, every child lives with the
   assert.deepEqual(p.structures.map((x) => [x.id, x.kind]), [['School', 'school']]);
   const w = plan(town({ people: ['A', 'B', 'Place', 'Hall'], schools: ['School'], attends: [['B', 'Place'], ['A', 'School']] }));
   assert.deepEqual(w.structures.map((x) => [x.id, x.kind]), [['Place', 'building'], ['School', 'school']], 'a place somebody attends is a building, and stays one until it is a school');
-  // A spouse taken out of the house has a house of their own, and the children who have the other as a parent are at one house or the other.
-  const split = plan(town({ people: ['Randy', 'Sharon', 'Stan'], parents: [['Randy', 'Stan']], spouses: [['Randy', 'Sharon']] }), { apart: ['Sharon'] });
-  assert.deepEqual(homes(split), ['Randy+Stan', 'Sharon']);
-  assert.deepEqual(split.shared, { Stan: [split.homeOf.Stan, split.homeOf.Sharon] }, 'Stan may be at either house, his own first');
-  assert.match(split.why.Stan.join(' '), /their parents live apart/);
-  assert.deepEqual(homes(plan(town({ people: ['Randy', 'Sharon', 'Stan'], parents: [['Randy', 'Stan']], spouses: [['Randy', 'Sharon']] }))), ['Randy+Sharon+Stan'], 'together again');
-  assert.deepEqual(plan(town({ people: ['Randy', 'Sharon', 'Stan'], parents: [['Randy', 'Stan']], spouses: [['Randy', 'Sharon']] })).shared, {});
+  // Spouses ALWAYS live together (owner, 2026-12-13): nothing takes one out of the house, and the children are in it, never at one house or the other.
+  const marriedPair = town({ people: ['Randy', 'Sharon', 'Stan'], parents: [['Randy', 'Stan']], spouses: [['Randy', 'Sharon']] });
+  assert.deepEqual(homes(plan(marriedPair, { apart: ['Sharon'] })), ['Randy+Sharon+Stan'], 'there is no way for the street to keep spouses apart');
+  assert.deepEqual(plan(marriedPair).shared, {});
+  // A child whose parents are not married and live in two houses is in one or the other, their first parent's first.
+  const unmarried = plan(town({ people: ['Randy', 'Sharon', 'Stan'], parents: [['Randy', 'Stan'], ['Sharon', 'Stan']] }));
+  assert.deepEqual(homes(unmarried), ['Randy+Stan', 'Sharon']);
+  assert.deepEqual(unmarried.shared, { Stan: [unmarried.homeOf.Stan, unmarried.homeOf.Sharon] }, 'Stan may be at either house, his own first');
+  assert.match(unmarried.why.Stan.join(' '), /their parents live in two houses/);
   // Grandparents live alone: somebody who is a child and a parent lives with their own family.
   const g = plan(town({ people: ['G', 'P', 'Q', 'C'], parents: [['G', 'P'], ['P', 'C']], spouses: [['P', 'Q']] }));
   assert.deepEqual(homes(g), ['C+P+Q', 'G']);
@@ -78,6 +82,39 @@ test('the rules of the street: spouses live together, every child lives with the
   const t = town({ people: ['A', 'B'], schools: ['S'], parents: [['A', 'B']], attends: [['B', 'S']] });
   t.tables.Parenthoods.rows[0].ParentOfHolds = null;
   assert.deepEqual(homes(plan(t)), ['A', 'B']);
+});
+
+// A person's favorite color colours the outside of their picture, and a physical address (owner, 2026-12-13): nobody says one, and the street is as it always
+// was; somebody who does gets a house with that address, and everybody who says the same address lives in it. Spouses come before an address, and before anything.
+test('a favorite color and a physical address: a house is added only for an address somebody says, and spouses still live together before anything else', () => {
+  const base = town({ people: ['Marvin', 'Randy', 'Sharon', 'Stan', 'Kyle', 'Gerald'], parents: [['Marvin', 'Randy'], ['Randy', 'Stan']], spouses: [['Randy', 'Sharon']] });
+  const none = plan(base);
+  assert.ok(none.households.every((h) => h.address === null) && none.people.every((x) => x.address === null && x.color === null), 'nobody says an address or a color: nothing is added');
+  assert.deepEqual(homes(none), ['Gerald', 'Kyle', 'Marvin', 'Randy+Sharon+Stan']);
+  // The same words are the same house, whatever their case and spacing; the house is added with that address, and its people live in it.
+  const at = plan(town({ people: ['Marvin', 'Randy', 'Sharon', 'Stan', 'Kyle', 'Gerald'], parents: [['Marvin', 'Randy'], ['Randy', 'Stan']], spouses: [['Randy', 'Sharon']],
+    said: [['Kyle', 'hasAddress', '101 Main St'], ['Gerald', 'hasAddress', ' 101  main st '], ['Marvin', 'hasAddress', '102 Main St']] }));
+  assert.deepEqual(homes(at), ['Gerald+Kyle', 'Marvin', 'Randy+Sharon+Stan']);
+  assert.equal(at.households.find((h) => h.members.includes('Kyle')).address, '101 Main St');
+  assert.equal(at.households.find((h) => h.members.includes('Marvin')).address, '102 Main St');
+  assert.equal(at.households.find((h) => h.members.includes('Randy')).address, null, 'a house nobody gave an address has none');
+  assert.match(at.why.Kyle[0], /lives at 101 Main St/);
+  // A child who says an address lives there, not with their parents; one who says none still lives with them, and a house with an address is theirs.
+  const child = plan(town({ people: ['Randy', 'Stan', 'Kyle'], parents: [['Randy', 'Stan'], ['Randy', 'Kyle']], said: [['Randy', 'hasAddress', '7 Elm St'], ['Kyle', 'hasAddress', '9 Oak St']] }));
+  assert.deepEqual(homes(child), ['Kyle', 'Randy+Stan']);
+  assert.equal(child.households.find((h) => h.members.includes('Stan')).address, '7 Elm St', 'the child with no address of their own is at the parent\'s, and the house has its address');
+  assert.match(child.why.Kyle.join(' '), /says they live at 9 Oak St/);
+  // Spouses come before an address: two addresses for a married couple are one house, the first one's address on it, and it is said why.
+  const spouses = plan(town({ people: ['Randy', 'Sharon', 'Stan'], parents: [['Randy', 'Stan']], spouses: [['Randy', 'Sharon']], said: [['Randy', 'hasAddress', '1 A St'], ['Sharon', 'hasAddress', '2 B St']] }));
+  assert.deepEqual(homes(spouses), ['Randy+Sharon+Stan']);
+  assert.equal(spouses.households[0].address, '1 A St');
+  assert.match(spouses.why.Sharon.join(' '), /says 2 B St, but lives with Randy.*those who live together come before an address/);
+  // A spouse with no address of their own lives at the address of the one who has it.
+  const one = plan(town({ people: ['Randy', 'Sharon'], spouses: [['Randy', 'Sharon']], said: [['Sharon', 'hasAddress', '3 C St']] }));
+  assert.deepEqual(one.households.map((h) => [h.members.join('+'), h.address]), [['Randy+Sharon', '3 C St']]);
+  // The latest thing somebody says about a favorite color is the current one; a color is on the person's row, and a blank says none.
+  const colour = plan(town({ people: ['Stan', 'Kyle'], said: [['Stan', 'hasFavoriteColor', 'blue'], ['Stan', 'hasFavoriteColor', 'teal'], ['Kyle', 'hasFavoriteColor', '   ']] }));
+  assert.deepEqual(colour.people.map((x) => [x.id, x.color]), [['Stan', 'teal'], ['Kyle', null]]);
 });
 
 test('the day on the street, on the real model: on foot to a small school, by bus to a big one, back home in the afternoon; the street follows the town', async () => {
@@ -567,5 +604,34 @@ test('the children ride in the bus, not behind it: at its windows, clipped to th
     const carried = moving.filter((r) => r.mode === 'ride' && r.boarded);        // (not the instant they are stepping on)
     assert.ok(carried.length > 2, `they ride while it moves: ${carried.length}`);
     assert.ok(carried.every((r) => r.d < 50), `none trails the moving bus: ${carried.map((r) => Math.round(r.d)).join(' ')}`);
+  } finally { await page.close(); app.stop(); }
+});
+
+// On the real model (owner, 2026-12-13): a favorite color colours the outside of a picture, and a physical address adds a house with that address, which
+// whoever says it lives in; with nobody saying either the street is what it always was.
+test('a favorite color colours the outside of a picture, and a house is added for an address somebody says', async () => {
+  const app = await startOneSchool({ engine: 'typescript', port: 43266 });
+  const page = await openPage('http://127.0.0.1:43266/sdlaf-model/street/');
+  try {
+    await app.api('POST', '/api/scenarios/all/run', {});
+    await page.until(`window.street && street.plan()?.households.length >= 3`, 'the street');
+    assert.equal(await page.run(`document.querySelectorAll('.address-plate, .person.has-color').length`), 0, 'nobody says an address or a color: there is no plate and no coloured picture');
+    const before = homes(await page.run('street.plan()'));
+    const said = (who, property, text, seq) => ({ op: 'insert', table: 'OtherFacts', values: { OtherFactId: `${who}|${property}|${text}`, Reasoning: 'south-park', Subject: who, Property: property, ObjectText: text, StatedSeq: seq } });
+    // Stan's favorite color is teal; Kyle and Marvin both say 101 Main St (the same house, and nobody else's) and Stan says nothing of an address.
+    await app.api('POST', '/api/sdlaf/edit', { edits: [said('Stan', 'hasFavoriteColor', 'teal', 1), said('Kyle', 'hasAddress', '101 Main St', 2), said('Marvin', 'hasAddress', '101 Main St', 3)] });
+    await page.until(`document.querySelector('.address-plate')`, 'the house with an address');
+    assert.equal(await page.run(`getComputedStyle(document.querySelector('.person[data-person="Stan"] .fav')).stroke`), 'rgb(0, 128, 128)', 'the outside of Stan\'s picture is teal');
+    assert.equal(await page.run(`document.querySelectorAll('.person.has-color').length`), 1, 'and nobody else\'s');
+    assert.equal(await page.run(`document.querySelector('text.address').textContent`), '101 Main St');
+    const p = await page.run('street.plan()');
+    assert.deepEqual(homes(p), ['Kyle+Marvin', 'Randy+Sharon+Shelly+Stan'], 'Kyle and Marvin live at the address, the family is as it was');
+    assert.equal(p.households.find((h) => h.members.includes('Kyle')).address, '101 Main St');
+    assert.equal(before.length, 3, 'before, Kyle and Marvin had a house each');
+    assert.match(await page.run(`document.getElementById('lives').textContent`), /Marvin & Kyle\s*101 Main St/, 'the list of who lives where says it');
+    // A color the browser does not know is said, and not drawn.
+    await app.api('POST', '/api/sdlaf/edit', { edits: [said('Shelly', 'hasFavoriteColor', 'not-a-color', 4)] });
+    await page.until(`document.querySelector('.person[data-person="Shelly"] title')?.textContent.includes('not a color')`, 'a color it does not know is said');
+    assert.equal(await page.run(`document.querySelectorAll('.person.has-color').length`), 1, 'and not drawn');
   } finally { await page.close(); app.stop(); }
 });
