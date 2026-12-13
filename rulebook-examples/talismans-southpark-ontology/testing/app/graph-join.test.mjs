@@ -89,3 +89,23 @@ test('an arrow dropped on the empty canvas offers the people who could join, and
     assert.equal(await page.run(visible('#join-pop')), false, 'the list goes: it was for this one person');
   } finally { await page.close(); app.stop(); }
 });
+
+// An edge drawn with the right button (owner, 2026-12-13: "When right clicking to add a new edge, when dropping it does not immediately show the menu ...
+// not until at least 1 mouse move after that"): the browser asks the page for its own context menu as soon as the right button goes down, and a page that
+// leaves it alone gets the browser's menu, which takes the mouse until it is dismissed, so the menu of the link to be made was not seen until the mouse moved.
+// The graph's own pointer is the page's: the browser's menu is never wanted over it.
+test('an edge drawn with the right button leaves the browser\'s own menu out of it, and its menu is there at the drop', async () => {
+  const app = await startApp({ engine: 'typescript', port: PORT + 2 });
+  const page = await openPage(`http://127.0.0.1:${PORT + 2}/sdlaf.html?frame=graph&backend=typescript`);
+  try {
+    await page.size(1300, 1100);
+    await page.until(`document.querySelector('#graph [data-node="Randy"]')`, 'the graph');
+    await page.run(`window.__contextmenu = []; document.addEventListener('contextmenu', (e) => window.__contextmenu.push(e.defaultPrevented)); true`);
+    const [rx, ry] = await page.run(`(() => { const r = document.querySelector('#graph [data-link-from="Randy"]').getBoundingClientRect(); return [r.left + 1, r.top + r.height / 2]; })()`);
+    const [tx, ty] = await page.run(`(() => { const r = document.querySelector('#graph [data-node="Marvin"]').getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; })()`);
+    await page.drag(rx, ry, tx, ty, { button: 'right' });
+    assert.equal(await page.run(visible('#link-menu')), true, 'the menu of the link is there when the button is let go');
+    const asked = await page.run('window.__contextmenu');
+    assert.ok(asked.length > 0 && asked.every(Boolean), `the browser's own menu was asked for (${asked.length} time(s)) and every time refused (${JSON.stringify(asked)})`);
+  } finally { await page.close(); app.stop(); }
+});

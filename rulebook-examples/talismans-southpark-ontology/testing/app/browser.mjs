@@ -81,11 +81,13 @@ export async function openPage(url, { timeoutMs = 20000 } = {}) {
       for (const type of ['mouseMoved', 'mousePressed', 'mouseReleased']) await send('Input.dispatchMouseEvent', { type, x, y, modifiers, button: 'left', buttons: type === 'mousePressed' ? 1 : 0, clickCount: 1 }, sessionId);
     };
     // A press at one point, a move to another in a few steps and a release: what dragging with the mouse is.
-    const drag = async (x1, y1, x2, y2, { steps = 8, hold = false } = {}) => {
-      const at = (type, x, y, buttons) => send('Input.dispatchMouseEvent', { type, x, y, button: 'left', buttons, clickCount: 1 }, sessionId);
+    // With button: 'right' it is the right button that is held (a Mac's two-finger press).
+    const drag = async (x1, y1, x2, y2, { steps = 8, hold = false, button = 'left' } = {}) => {
+      const down = button === 'right' ? 2 : 1;
+      const at = (type, x, y, buttons) => send('Input.dispatchMouseEvent', { type, x, y, button, buttons, clickCount: 1 }, sessionId);
       await at('mouseMoved', x1, y1, 0);
-      await at('mousePressed', x1, y1, 1);
-      for (let i = 1; i <= steps; i++) { await at('mouseMoved', x1 + ((x2 - x1) * i) / steps, y1 + ((y2 - y1) * i) / steps, 1); await new Promise((r) => setTimeout(r, 30)); }
+      await at('mousePressed', x1, y1, down);
+      for (let i = 1; i <= steps; i++) { await at('mouseMoved', x1 + ((x2 - x1) * i) / steps, y1 + ((y2 - y1) * i) / steps, down); await new Promise((r) => setTimeout(r, 30)); }
       if (!hold) await at('mouseReleased', x2, y2, 0);
     };
     // The pointer moved to a point, with no button: what hovering is.

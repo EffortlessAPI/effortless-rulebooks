@@ -1351,6 +1351,9 @@
     drawGraph();
     linkMenu(id, onto, e);
   });
+  // Beside a stop an edge may be drawn with the right button: the browser asks for its own menu the moment that button goes down, and its menu
+  // would take the mouse until it was dismissed (the menu of the link was not seen until the mouse moved). The graph's pointer is the page's.
+  if (GRAPH) svg.addEventListener('contextmenu', (e) => e.preventDefault());
   // A link clicked: change what it is, or take it away.
   svg.addEventListener('click', (e) => {
     const g = e.target.closest('[data-edge]');
