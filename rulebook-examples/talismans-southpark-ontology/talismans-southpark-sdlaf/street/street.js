@@ -26,7 +26,7 @@
   // Two rows of buildings, the houses on top and the schools and other buildings on a second row, with a U of street round the right side: a road
   // under the houses, a road down the right, and a road under the second row. The second row is the first one moved down by DY, so everything
   // of a building (a school, its playground, its lot) is drawn where it was, in a group moved down by DY.
-  const DY = 310, H = 364 + DY + 14, WALK_Y = 256, CURB_Y = 258, LANE_Y = 330, LAWN_Y = 252, DOOR_Y = 250, PARK_Y = 276, HOUSE_TOP = 140, FLOOR_Y = 196, UP_Y = 166, DOWN_Y = 218, INSIDE = 0.88, IN_X = 38;
+  const DY = 310, H = 364 + DY + 14, WALK_Y = 256, CURB_Y = 258, LANE_Y = 330, LAWN_Y = 252, DOOR_Y = 250, PARK_Y = 276, HOUSE_TOP = 122, FLOOR_Y = 187, UP_Y = 148, DOWN_Y = 218, INSIDE = 0.88, IN_X = 44;
   // Children get to school and stand at its front for a couple of seconds (so you can see who they are, and move one to another school), then
   // play, then come back to the front and stand a couple of seconds more before they go home or the bus comes. The two seconds are the clock's:
   // the day goes by 2x, 4x or 10x, so the standing is that much of the day (never more than a tenth of it).
@@ -130,9 +130,9 @@
     // and which house they are at is chosen at random whenever the street is laid out and at every new day.
     const guests = plan.households.map(() => []);
     for (const [child, idx] of Object.entries(plan.shared)) for (const i of idx.slice(1)) guests[i].push(child);
-    const houses = plan.households.map((h, i) => ({ ...h, guests: guests[i], w: Math.max(132, (h.members.length + guests[i].length) * 38 + 30) }));
+    const houses = plan.households.map((h, i) => ({ ...h, guests: guests[i], w: Math.max(158, (h.members.length + guests[i].length) * 44 + 34) }));
     let x = 40;
-    houses.forEach((h, i) => { const all = [...h.members, ...h.guests]; h.i = i; h.x = x; h.cx = x + h.w / 2; x += h.w + 30; h.spots = Object.fromEntries(all.map((m, j) => [m, { x: h.cx + (j - (all.length - 1) / 2) * Math.min(38, (h.w - 30) / Math.max(1, all.length)), y: LAWN_Y }])); });
+    houses.forEach((h, i) => { const all = [...h.members, ...h.guests]; h.i = i; h.x = x; h.cx = x + h.w / 2; x += h.w + 30; h.spots = Object.fromEntries(all.map((m, j) => [m, { x: h.cx + (j - (all.length - 1) / 2) * Math.min(44, (h.w - 34) / Math.max(1, all.length)), y: LAWN_Y }])); });
     const row1End = x + 10;
     x = 70;                           // the second row starts further in: there is an alley at the side of every building, where the children cross over
     // The street's other structures, in the cast's order: a school has a playground beside it, a plain building has none.

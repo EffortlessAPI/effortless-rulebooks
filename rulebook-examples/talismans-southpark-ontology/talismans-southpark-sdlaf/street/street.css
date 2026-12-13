@@ -34,7 +34,7 @@ h2 { margin: 0 0 6px; font-size: 0.95rem; }
 .scene { position: relative; }
 .setting.in-scene { position: absolute; top: 10px; right: 10px; display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px; background: rgb(255 255 255 / 0.82); color: #1c2a3a; font-size: 0.85rem; font-weight: 600; box-shadow: 0 1px 6px rgb(0 0 0 / 0.18); backdrop-filter: blur(2px); }
 .setting.in-scene input { width: 4.2ch; font: inherit; padding: 3px 6px; border-radius: 8px; border: 1px solid var(--ink); background: var(--panel); color: var(--ink); }
-.person text { font: 600 10px Figtree, system-ui, sans-serif; fill: #1c2a3a; paint-order: stroke; stroke: #ffffffcc; stroke-width: 3px; text-anchor: middle; }
+.person text { font: 600 9px Figtree, system-ui, sans-serif; fill: #1c2a3a; paint-order: stroke; stroke: #ffffffcc; stroke-width: 3px; text-anchor: middle; }
 .person .ring { fill: #fff; stroke: #1c2a3a; stroke-width: 2; }
 .person.lit .ring { stroke: var(--accent); stroke-width: 4; }
 .person .initial { font: 700 14px Figtree, system-ui, sans-serif; fill: #1c2a3a; stroke: none; text-anchor: middle; }
@@ -73,7 +73,7 @@ h2 { margin: 0 0 6px; font-size: 0.95rem; }
   .notes li.lit { background: #2a2a55; }
 }
 
-.person .name-in { font: 700 15px Figtree, system-ui, sans-serif; fill: #fff; stroke: #1c2a3a; stroke-width: 4px; paint-order: stroke; text-anchor: middle; stroke-linejoin: round; }
+.person .name-in { font: 700 13.5px Figtree, system-ui, sans-serif; fill: #fff; stroke: #1c2a3a; stroke-width: 4px; paint-order: stroke; text-anchor: middle; stroke-linejoin: round; }
 
 /* A school that has just become big grows into it, from the ground, before the neon sign comes on. */
 .school.grow { transform-box: fill-box; transform-origin: 50% 100%; animation: school-grow 700ms ease-out both; }
@@ -97,7 +97,7 @@ h2 { margin: 0 0 6px; font-size: 0.95rem; }
 .relation.concluded .line { stroke: #0d7d6c; stroke-width: 1.9; stroke-dasharray: 6 4; }
 .relation.bad .line { stroke: #a8201a; stroke-width: 2.6; }
 .rel-arrow.stated path { fill: #1c2a3a; } .rel-arrow.concluded path { fill: #0d7d6c; } .rel-arrow.bad path { fill: #a8201a; }
-.relation.tag { font: 10.5px Figtree, system-ui, sans-serif; text-anchor: middle; fill: #5b6b7d; paint-order: stroke; stroke: #fff; stroke-width: 5px; stroke-linejoin: round; }
+.relation.tag { font: 9.5px Figtree, system-ui, sans-serif; text-anchor: middle; fill: #5b6b7d; paint-order: stroke; stroke: #fff; stroke-width: 5px; stroke-linejoin: round; }
 .relation.tag.concluded { fill: #0d7d6c; font-weight: 600; }
 .relation.tag.bad { fill: #a8201a; font-weight: 600; }
 .person.related .ring { stroke: var(--accent); stroke-width: 4; }
