@@ -1927,7 +1927,7 @@ ERB_TABLES = [
         {'field': 'count_of_self_parenthoods', 'op': 'COUNTIFS', 'table': 'parenthoods', 'criteria': [('reasoning', 'raw_field', 'reasoning_id'), ('is_self_link', 'literal', True)]},
         {'field': 'count_of_big_schools', 'op': 'COUNTIFS', 'table': 'individuals', 'criteria': [('reasoning', 'raw_field', 'reasoning_id'), ('is_big_school', 'literal', True)]},
         {'field': 'count_of_pending_ancestries', 'op': 'COUNTIFS', 'table': 'ancestries', 'criteria': [('reasoning', 'raw_field', 'reasoning_id'), ('is_pending', 'literal', True)]},]},
-    {'name': 'Portraits', 'file': 'portraits', 'rulebook_rows': 13, 'key': 'portrait_id',
+    {'name': 'Portraits', 'file': 'portraits', 'rulebook_rows': 14, 'key': 'portrait_id',
      'compute': compute_portraits_fields,
      'fields': ['portrait_id', 'name', 'display_name', 'page', 'image', 'sort_order'],
      'datatypes': {'name': 'string'},

@@ -64,7 +64,7 @@ south-park-ontology-in-sdlaf:Marvin-isAncestorOf-NorthParkHigh a south-park-onto
     south-park-ontology-in-sdlaf:ancestryId "Marvin|isAncestorOf|NorthParkHigh" ;
     south-park-ontology-in-sdlaf:reasoning south-park-ontology-in-sdlaf:south-park ;
     south-park-ontology-in-sdlaf:ancestor south-park-ontology-in-sdlaf:Individuals-Marvin ;
-    south-park-ontology-in-sdlaf:descendant south-park-ontology-in-sdlaf:NorthParkHigh ;
+    south-park-ontology-in-sdlaf:descendant south-park-ontology-in-sdlaf:Individuals-NorthParkHigh ;
     south-park-ontology-in-sdlaf:pairNumber 8 ;
     south-park-ontology-in-sdlaf:isStated false .
 
@@ -127,7 +127,7 @@ south-park-ontology-in-sdlaf:Randy-isAncestorOf-NorthParkHigh a south-park-ontol
     south-park-ontology-in-sdlaf:ancestryId "Randy|isAncestorOf|NorthParkHigh" ;
     south-park-ontology-in-sdlaf:reasoning south-park-ontology-in-sdlaf:south-park ;
     south-park-ontology-in-sdlaf:ancestor south-park-ontology-in-sdlaf:Individuals-Randy ;
-    south-park-ontology-in-sdlaf:descendant south-park-ontology-in-sdlaf:NorthParkHigh ;
+    south-park-ontology-in-sdlaf:descendant south-park-ontology-in-sdlaf:Individuals-NorthParkHigh ;
     south-park-ontology-in-sdlaf:pairNumber 16 ;
     south-park-ontology-in-sdlaf:isStated false .
 
@@ -190,7 +190,7 @@ south-park-ontology-in-sdlaf:Stan-isAncestorOf-NorthParkHigh a south-park-ontolo
     south-park-ontology-in-sdlaf:ancestryId "Stan|isAncestorOf|NorthParkHigh" ;
     south-park-ontology-in-sdlaf:reasoning south-park-ontology-in-sdlaf:south-park ;
     south-park-ontology-in-sdlaf:ancestor south-park-ontology-in-sdlaf:Individuals-Stan ;
-    south-park-ontology-in-sdlaf:descendant south-park-ontology-in-sdlaf:NorthParkHigh ;
+    south-park-ontology-in-sdlaf:descendant south-park-ontology-in-sdlaf:Individuals-NorthParkHigh ;
     south-park-ontology-in-sdlaf:pairNumber 24 ;
     south-park-ontology-in-sdlaf:isStated false .
 
@@ -253,7 +253,7 @@ south-park-ontology-in-sdlaf:Sharon-isAncestorOf-NorthParkHigh a south-park-onto
     south-park-ontology-in-sdlaf:ancestryId "Sharon|isAncestorOf|NorthParkHigh" ;
     south-park-ontology-in-sdlaf:reasoning south-park-ontology-in-sdlaf:south-park ;
     south-park-ontology-in-sdlaf:ancestor south-park-ontology-in-sdlaf:Individuals-Sharon ;
-    south-park-ontology-in-sdlaf:descendant south-park-ontology-in-sdlaf:NorthParkHigh ;
+    south-park-ontology-in-sdlaf:descendant south-park-ontology-in-sdlaf:Individuals-NorthParkHigh ;
     south-park-ontology-in-sdlaf:pairNumber 32 ;
     south-park-ontology-in-sdlaf:isStated false .
 
@@ -316,7 +316,7 @@ south-park-ontology-in-sdlaf:Shelly-isAncestorOf-NorthParkHigh a south-park-onto
     south-park-ontology-in-sdlaf:ancestryId "Shelly|isAncestorOf|NorthParkHigh" ;
     south-park-ontology-in-sdlaf:reasoning south-park-ontology-in-sdlaf:south-park ;
     south-park-ontology-in-sdlaf:ancestor south-park-ontology-in-sdlaf:Individuals-Shelly ;
-    south-park-ontology-in-sdlaf:descendant south-park-ontology-in-sdlaf:NorthParkHigh ;
+    south-park-ontology-in-sdlaf:descendant south-park-ontology-in-sdlaf:Individuals-NorthParkHigh ;
     south-park-ontology-in-sdlaf:pairNumber 40 ;
     south-park-ontology-in-sdlaf:isStated false .
 
@@ -379,7 +379,7 @@ south-park-ontology-in-sdlaf:Kyle-isAncestorOf-NorthParkHigh a south-park-ontolo
     south-park-ontology-in-sdlaf:ancestryId "Kyle|isAncestorOf|NorthParkHigh" ;
     south-park-ontology-in-sdlaf:reasoning south-park-ontology-in-sdlaf:south-park ;
     south-park-ontology-in-sdlaf:ancestor south-park-ontology-in-sdlaf:Individuals-Kyle ;
-    south-park-ontology-in-sdlaf:descendant south-park-ontology-in-sdlaf:NorthParkHigh ;
+    south-park-ontology-in-sdlaf:descendant south-park-ontology-in-sdlaf:Individuals-NorthParkHigh ;
     south-park-ontology-in-sdlaf:pairNumber 48 ;
     south-park-ontology-in-sdlaf:isStated false .
 
@@ -442,7 +442,7 @@ south-park-ontology-in-sdlaf:SouthParkElementary-isAncestorOf-NorthParkHigh a so
     south-park-ontology-in-sdlaf:ancestryId "SouthParkElementary|isAncestorOf|NorthParkHigh" ;
     south-park-ontology-in-sdlaf:reasoning south-park-ontology-in-sdlaf:south-park ;
     south-park-ontology-in-sdlaf:ancestor south-park-ontology-in-sdlaf:Individuals-SouthParkElementary ;
-    south-park-ontology-in-sdlaf:descendant south-park-ontology-in-sdlaf:NorthParkHigh ;
+    south-park-ontology-in-sdlaf:descendant south-park-ontology-in-sdlaf:Individuals-NorthParkHigh ;
     south-park-ontology-in-sdlaf:pairNumber 56 ;
     south-park-ontology-in-sdlaf:isStated false .
 
@@ -450,7 +450,7 @@ south-park-ontology-in-sdlaf:NorthParkHigh-isAncestorOf-Marvin a south-park-onto
     erb:key "NorthParkHigh|isAncestorOf|Marvin" ;
     south-park-ontology-in-sdlaf:ancestryId "NorthParkHigh|isAncestorOf|Marvin" ;
     south-park-ontology-in-sdlaf:reasoning south-park-ontology-in-sdlaf:south-park ;
-    south-park-ontology-in-sdlaf:ancestor south-park-ontology-in-sdlaf:NorthParkHigh ;
+    south-park-ontology-in-sdlaf:ancestor south-park-ontology-in-sdlaf:Individuals-NorthParkHigh ;
     south-park-ontology-in-sdlaf:descendant south-park-ontology-in-sdlaf:Individuals-Marvin ;
     south-park-ontology-in-sdlaf:pairNumber 57 ;
     south-park-ontology-in-sdlaf:isStated false .
@@ -459,7 +459,7 @@ south-park-ontology-in-sdlaf:NorthParkHigh-isAncestorOf-Randy a south-park-ontol
     erb:key "NorthParkHigh|isAncestorOf|Randy" ;
     south-park-ontology-in-sdlaf:ancestryId "NorthParkHigh|isAncestorOf|Randy" ;
     south-park-ontology-in-sdlaf:reasoning south-park-ontology-in-sdlaf:south-park ;
-    south-park-ontology-in-sdlaf:ancestor south-park-ontology-in-sdlaf:NorthParkHigh ;
+    south-park-ontology-in-sdlaf:ancestor south-park-ontology-in-sdlaf:Individuals-NorthParkHigh ;
     south-park-ontology-in-sdlaf:descendant south-park-ontology-in-sdlaf:Individuals-Randy ;
     south-park-ontology-in-sdlaf:pairNumber 58 ;
     south-park-ontology-in-sdlaf:isStated false .
@@ -468,7 +468,7 @@ south-park-ontology-in-sdlaf:NorthParkHigh-isAncestorOf-Stan a south-park-ontolo
     erb:key "NorthParkHigh|isAncestorOf|Stan" ;
     south-park-ontology-in-sdlaf:ancestryId "NorthParkHigh|isAncestorOf|Stan" ;
     south-park-ontology-in-sdlaf:reasoning south-park-ontology-in-sdlaf:south-park ;
-    south-park-ontology-in-sdlaf:ancestor south-park-ontology-in-sdlaf:NorthParkHigh ;
+    south-park-ontology-in-sdlaf:ancestor south-park-ontology-in-sdlaf:Individuals-NorthParkHigh ;
     south-park-ontology-in-sdlaf:descendant south-park-ontology-in-sdlaf:Individuals-Stan ;
     south-park-ontology-in-sdlaf:pairNumber 59 ;
     south-park-ontology-in-sdlaf:isStated false .
@@ -477,7 +477,7 @@ south-park-ontology-in-sdlaf:NorthParkHigh-isAncestorOf-Sharon a south-park-onto
     erb:key "NorthParkHigh|isAncestorOf|Sharon" ;
     south-park-ontology-in-sdlaf:ancestryId "NorthParkHigh|isAncestorOf|Sharon" ;
     south-park-ontology-in-sdlaf:reasoning south-park-ontology-in-sdlaf:south-park ;
-    south-park-ontology-in-sdlaf:ancestor south-park-ontology-in-sdlaf:NorthParkHigh ;
+    south-park-ontology-in-sdlaf:ancestor south-park-ontology-in-sdlaf:Individuals-NorthParkHigh ;
     south-park-ontology-in-sdlaf:descendant south-park-ontology-in-sdlaf:Individuals-Sharon ;
     south-park-ontology-in-sdlaf:pairNumber 60 ;
     south-park-ontology-in-sdlaf:isStated false .
@@ -486,7 +486,7 @@ south-park-ontology-in-sdlaf:NorthParkHigh-isAncestorOf-Shelly a south-park-onto
     erb:key "NorthParkHigh|isAncestorOf|Shelly" ;
     south-park-ontology-in-sdlaf:ancestryId "NorthParkHigh|isAncestorOf|Shelly" ;
     south-park-ontology-in-sdlaf:reasoning south-park-ontology-in-sdlaf:south-park ;
-    south-park-ontology-in-sdlaf:ancestor south-park-ontology-in-sdlaf:NorthParkHigh ;
+    south-park-ontology-in-sdlaf:ancestor south-park-ontology-in-sdlaf:Individuals-NorthParkHigh ;
     south-park-ontology-in-sdlaf:descendant south-park-ontology-in-sdlaf:Individuals-Shelly ;
     south-park-ontology-in-sdlaf:pairNumber 61 ;
     south-park-ontology-in-sdlaf:isStated false .
@@ -495,7 +495,7 @@ south-park-ontology-in-sdlaf:NorthParkHigh-isAncestorOf-Kyle a south-park-ontolo
     erb:key "NorthParkHigh|isAncestorOf|Kyle" ;
     south-park-ontology-in-sdlaf:ancestryId "NorthParkHigh|isAncestorOf|Kyle" ;
     south-park-ontology-in-sdlaf:reasoning south-park-ontology-in-sdlaf:south-park ;
-    south-park-ontology-in-sdlaf:ancestor south-park-ontology-in-sdlaf:NorthParkHigh ;
+    south-park-ontology-in-sdlaf:ancestor south-park-ontology-in-sdlaf:Individuals-NorthParkHigh ;
     south-park-ontology-in-sdlaf:descendant south-park-ontology-in-sdlaf:Individuals-Kyle ;
     south-park-ontology-in-sdlaf:pairNumber 62 ;
     south-park-ontology-in-sdlaf:isStated false .
@@ -504,7 +504,7 @@ south-park-ontology-in-sdlaf:NorthParkHigh-isAncestorOf-SouthParkElementary a so
     erb:key "NorthParkHigh|isAncestorOf|SouthParkElementary" ;
     south-park-ontology-in-sdlaf:ancestryId "NorthParkHigh|isAncestorOf|SouthParkElementary" ;
     south-park-ontology-in-sdlaf:reasoning south-park-ontology-in-sdlaf:south-park ;
-    south-park-ontology-in-sdlaf:ancestor south-park-ontology-in-sdlaf:NorthParkHigh ;
+    south-park-ontology-in-sdlaf:ancestor south-park-ontology-in-sdlaf:Individuals-NorthParkHigh ;
     south-park-ontology-in-sdlaf:descendant south-park-ontology-in-sdlaf:Individuals-SouthParkElementary ;
     south-park-ontology-in-sdlaf:pairNumber 63 ;
     south-park-ontology-in-sdlaf:isStated false .
@@ -4561,12 +4561,13 @@ south-park-ontology-in-sdlaf:Individuals-SouthParkElementary a south-park-ontolo
     south-park-ontology-in-sdlaf:isAssertedSchool false ;
     south-park-ontology-in-sdlaf:isAssertedStudent false .
 
-south-park-ontology-in-sdlaf:NorthParkHigh a south-park-ontology-in-sdlaf:Individuals ;
+south-park-ontology-in-sdlaf:Individuals-NorthParkHigh a south-park-ontology-in-sdlaf:Individuals ;
     erb:key "NorthParkHigh" ;
     south-park-ontology-in-sdlaf:individualId "NorthParkHigh" ;
     south-park-ontology-in-sdlaf:label "North Park High" ;
     south-park-ontology-in-sdlaf:sortOrder 8 ;
     south-park-ontology-in-sdlaf:reasoning south-park-ontology-in-sdlaf:south-park ;
+    south-park-ontology-in-sdlaf:portrait south-park-ontology-in-sdlaf:Portraits-NorthParkHigh ;
     south-park-ontology-in-sdlaf:isAssertedPerson false ;
     south-park-ontology-in-sdlaf:isAssertedSchool true ;
     south-park-ontology-in-sdlaf:isAssertedStudent false .
@@ -5881,6 +5882,13 @@ south-park-ontology-in-sdlaf:Gerald a south-park-ontology-in-sdlaf:Portraits ;
     south-park-ontology-in-sdlaf:page "https://southpark.fandom.com/wiki/Gerald_Broflovski" ;
     south-park-ontology-in-sdlaf:image "https://static.wikia.nocookie.net/southpark/images/3/36/Gerald-broflovski.png/revision/latest" ;
     south-park-ontology-in-sdlaf:sortOrder 13 .
+
+south-park-ontology-in-sdlaf:Portraits-NorthParkHigh a south-park-ontology-in-sdlaf:Portraits ;
+    erb:key "NorthParkHigh" ;
+    south-park-ontology-in-sdlaf:portraitId "NorthParkHigh" ;
+    south-park-ontology-in-sdlaf:displayName "North Park High" ;
+    south-park-ontology-in-sdlaf:image "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Crect width='120' height='120' fill='%238ecbff'/%3E%3Crect y='86' width='120' height='34' fill='%23c8d0da'/%3E%3Crect x='14' y='44' width='92' height='46' fill='%239b4538' stroke='%231c2a3a' stroke-width='2'/%3E%3Crect x='10' y='34' width='100' height='14' fill='%231c2a3a'/%3E%3Ctext x='60' y='45' font-family='sans-serif' font-size='9' font-weight='700' fill='%23fff' text-anchor='middle'%3ENORTH PARK HIGH%3C/text%3E%3Crect x='52' y='64' width='16' height='26' fill='%237a4a2b'/%3E%3Crect x='22' y='54' width='12' height='10' fill='%23d6e8ff'/%3E%3Crect x='22' y='70' width='12' height='10' fill='%23d6e8ff'/%3E%3Crect x='38' y='54' width='12' height='10' fill='%23d6e8ff'/%3E%3Crect x='38' y='70' width='12' height='10' fill='%23d6e8ff'/%3E%3Crect x='82' y='54' width='12' height='10' fill='%23d6e8ff'/%3E%3Crect x='82' y='70' width='12' height='10' fill='%23d6e8ff'/%3E%3Crect x='96' y='54' width='12' height='10' fill='%23d6e8ff'/%3E%3Crect x='96' y='70' width='12' height='10' fill='%23d6e8ff'/%3E%3Cline x1='60' y1='34' x2='60' y2='14' stroke='%231c2a3a' stroke-width='2'/%3E%3Cpolygon points='60,14 80,20 60,26' fill='%234b32c3'/%3E%3C/svg%3E" ;
+    south-park-ontology-in-sdlaf:sortOrder 14 .
 
 # === Individuals: Reasoning ===
 

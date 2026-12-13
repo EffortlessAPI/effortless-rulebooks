@@ -2610,7 +2610,7 @@ export const erbTables: TableSpec[] = [
       { field: "count_of_self_parenthoods", op: "COUNTIFS", table: "parenthoods", criteria: [{ range: "reasoning", kind: "field", field: "reasoning_id" }, { range: "is_self_link", kind: "literal", literal: vB(true) }] },
       { field: "count_of_big_schools", op: "COUNTIFS", table: "individuals", criteria: [{ range: "reasoning", kind: "field", field: "reasoning_id" }, { range: "is_big_school", kind: "literal", literal: vB(true) }] },
       { field: "count_of_pending_ancestries", op: "COUNTIFS", table: "ancestries", criteria: [{ range: "reasoning", kind: "field", field: "reasoning_id" }, { range: "is_pending", kind: "literal", literal: vB(true) }] },] },
-  { name: "Portraits", file: "portraits", rulebookRows: 13, fields: portraitsFieldTypes,
+  { name: "Portraits", file: "portraits", rulebookRows: 14, fields: portraitsFieldTypes,
     columns: { portrait_id: "PortraitId", name: "Name", display_name: "DisplayName", page: "Page", image: "Image", sort_order: "SortOrder" },
     stored: ["portrait_id", "display_name", "page", "image", "sort_order"],
     compute: (row: any) => computePortraits(row as PortraitsRow),

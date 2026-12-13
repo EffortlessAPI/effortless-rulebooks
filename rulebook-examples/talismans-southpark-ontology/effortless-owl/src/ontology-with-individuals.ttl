@@ -2394,7 +2394,7 @@ talismans-south-park-ontology-explainer:PortraitAliases
 talismans-south-park-ontology-explainer:Portraits
     owl:hasKey ( erb:key ) .
 
-[] a owl:AllDifferent ; owl:distinctMembers ( talismans-south-park-ontology-explainer:Portraits-Marvin talismans-south-park-ontology-explainer:Portraits-Randy talismans-south-park-ontology-explainer:Portraits-Sharon talismans-south-park-ontology-explainer:Portraits-Stan talismans-south-park-ontology-explainer:Portraits-Shelly talismans-south-park-ontology-explainer:Portraits-Kyle talismans-south-park-ontology-explainer:Portraits-SouthParkElementary talismans-south-park-ontology-explainer:Kenny talismans-south-park-ontology-explainer:Butters talismans-south-park-ontology-explainer:Ike talismans-south-park-ontology-explainer:Cartman talismans-south-park-ontology-explainer:Sheila talismans-south-park-ontology-explainer:Gerald ) .
+[] a owl:AllDifferent ; owl:distinctMembers ( talismans-south-park-ontology-explainer:Portraits-Marvin talismans-south-park-ontology-explainer:Portraits-Randy talismans-south-park-ontology-explainer:Portraits-Sharon talismans-south-park-ontology-explainer:Portraits-Stan talismans-south-park-ontology-explainer:Portraits-Shelly talismans-south-park-ontology-explainer:Portraits-Kyle talismans-south-park-ontology-explainer:Portraits-SouthParkElementary talismans-south-park-ontology-explainer:Kenny talismans-south-park-ontology-explainer:Butters talismans-south-park-ontology-explainer:Ike talismans-south-park-ontology-explainer:Cartman talismans-south-park-ontology-explainer:Sheila talismans-south-park-ontology-explainer:Gerald talismans-south-park-ontology-explainer:Portraits-NorthParkHigh ) .
 
 talismans-south-park-ontology-explainer:Properties
     rdfs:subClassOf [ a owl:Restriction ; owl:onProperty talismans-south-park-ontology-explainer:domainClass ; owl:maxCardinality "1"^^xsd:nonNegativeInteger ] ;
@@ -2479,7 +2479,7 @@ talismans-south-park-ontology-explainer:Things
     rdfs:subClassOf [ a owl:Restriction ; owl:onProperty talismans-south-park-ontology-explainer:portrait ; owl:maxCardinality "1"^^xsd:nonNegativeInteger ] ;
     owl:hasKey ( erb:key ) .
 
-[] a owl:AllDifferent ; owl:distinctMembers ( talismans-south-park-ontology-explainer:Things-Marvin talismans-south-park-ontology-explainer:Things-Randy talismans-south-park-ontology-explainer:Things-Sharon talismans-south-park-ontology-explainer:Things-Stan talismans-south-park-ontology-explainer:Things-Shelly talismans-south-park-ontology-explainer:Things-Kyle talismans-south-park-ontology-explainer:Things-SouthParkElementary talismans-south-park-ontology-explainer:Person talismans-south-park-ontology-explainer:School talismans-south-park-ontology-explainer:Student talismans-south-park-ontology-explainer:NorthParkHigh ) .
+[] a owl:AllDifferent ; owl:distinctMembers ( talismans-south-park-ontology-explainer:Things-Marvin talismans-south-park-ontology-explainer:Things-Randy talismans-south-park-ontology-explainer:Things-Sharon talismans-south-park-ontology-explainer:Things-Stan talismans-south-park-ontology-explainer:Things-Shelly talismans-south-park-ontology-explainer:Things-Kyle talismans-south-park-ontology-explainer:Things-SouthParkElementary talismans-south-park-ontology-explainer:Person talismans-south-park-ontology-explainer:School talismans-south-park-ontology-explainer:Student talismans-south-park-ontology-explainer:Things-NorthParkHigh ) .
 
 talismans-south-park-ontology-explainer:Vocabularies
     owl:hasKey ( erb:key ) .
@@ -16598,6 +16598,13 @@ talismans-south-park-ontology-explainer:Gerald a owl:NamedIndividual , talismans
     talismans-south-park-ontology-explainer:image "https://static.wikia.nocookie.net/southpark/images/3/36/Gerald-broflovski.png/revision/latest" ;
     talismans-south-park-ontology-explainer:sortOrder 13 .
 
+talismans-south-park-ontology-explainer:Portraits-NorthParkHigh a owl:NamedIndividual , talismans-south-park-ontology-explainer:Portraits ;
+    erb:key "NorthParkHigh" ;
+    talismans-south-park-ontology-explainer:portraitId "NorthParkHigh" ;
+    talismans-south-park-ontology-explainer:displayName "North Park High" ;
+    talismans-south-park-ontology-explainer:image "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Crect width='120' height='120' fill='%238ecbff'/%3E%3Crect y='86' width='120' height='34' fill='%23c8d0da'/%3E%3Crect x='14' y='44' width='92' height='46' fill='%239b4538' stroke='%231c2a3a' stroke-width='2'/%3E%3Crect x='10' y='34' width='100' height='14' fill='%231c2a3a'/%3E%3Ctext x='60' y='45' font-family='sans-serif' font-size='9' font-weight='700' fill='%23fff' text-anchor='middle'%3ENORTH PARK HIGH%3C/text%3E%3Crect x='52' y='64' width='16' height='26' fill='%237a4a2b'/%3E%3Crect x='22' y='54' width='12' height='10' fill='%23d6e8ff'/%3E%3Crect x='22' y='70' width='12' height='10' fill='%23d6e8ff'/%3E%3Crect x='38' y='54' width='12' height='10' fill='%23d6e8ff'/%3E%3Crect x='38' y='70' width='12' height='10' fill='%23d6e8ff'/%3E%3Crect x='82' y='54' width='12' height='10' fill='%23d6e8ff'/%3E%3Crect x='82' y='70' width='12' height='10' fill='%23d6e8ff'/%3E%3Crect x='96' y='54' width='12' height='10' fill='%23d6e8ff'/%3E%3Crect x='96' y='70' width='12' height='10' fill='%23d6e8ff'/%3E%3Cline x1='60' y1='34' x2='60' y2='14' stroke='%231c2a3a' stroke-width='2'/%3E%3Cpolygon points='60,14 80,20 60,26' fill='%234b32c3'/%3E%3C/svg%3E" ;
+    talismans-south-park-ontology-explainer:sortOrder 14 .
+
 # === Individuals: Properties ===
 
 talismans-south-park-ontology-explainer:isParentOf a owl:NamedIndividual , talismans-south-park-ontology-explainer:Properties ;
@@ -21924,7 +21931,7 @@ talismans-south-park-ontology-explainer:Marvin-isParentOf-NorthParkHigh a owl:Na
     talismans-south-park-ontology-explainer:graph talismans-south-park-ontology-explainer:south-park ;
     talismans-south-park-ontology-explainer:subject talismans-south-park-ontology-explainer:Things-Marvin ;
     talismans-south-park-ontology-explainer:property talismans-south-park-ontology-explainer:isParentOf ;
-    talismans-south-park-ontology-explainer:objectThing talismans-south-park-ontology-explainer:NorthParkHigh ;
+    talismans-south-park-ontology-explainer:objectThing talismans-south-park-ontology-explainer:Things-NorthParkHigh ;
     talismans-south-park-ontology-explainer:isListed false ;
     talismans-south-park-ontology-explainer:isBuiltIn false ;
     talismans-south-park-ontology-explainer:isDetail false ;
@@ -21938,7 +21945,7 @@ talismans-south-park-ontology-explainer:Randy-isParentOf-NorthParkHigh a owl:Nam
     talismans-south-park-ontology-explainer:graph talismans-south-park-ontology-explainer:south-park ;
     talismans-south-park-ontology-explainer:subject talismans-south-park-ontology-explainer:Things-Randy ;
     talismans-south-park-ontology-explainer:property talismans-south-park-ontology-explainer:isParentOf ;
-    talismans-south-park-ontology-explainer:objectThing talismans-south-park-ontology-explainer:NorthParkHigh ;
+    talismans-south-park-ontology-explainer:objectThing talismans-south-park-ontology-explainer:Things-NorthParkHigh ;
     talismans-south-park-ontology-explainer:isListed false ;
     talismans-south-park-ontology-explainer:isBuiltIn false ;
     talismans-south-park-ontology-explainer:isDetail false ;
@@ -21952,7 +21959,7 @@ talismans-south-park-ontology-explainer:Sharon-isParentOf-NorthParkHigh a owl:Na
     talismans-south-park-ontology-explainer:graph talismans-south-park-ontology-explainer:south-park ;
     talismans-south-park-ontology-explainer:subject talismans-south-park-ontology-explainer:Things-Sharon ;
     talismans-south-park-ontology-explainer:property talismans-south-park-ontology-explainer:isParentOf ;
-    talismans-south-park-ontology-explainer:objectThing talismans-south-park-ontology-explainer:NorthParkHigh ;
+    talismans-south-park-ontology-explainer:objectThing talismans-south-park-ontology-explainer:Things-NorthParkHigh ;
     talismans-south-park-ontology-explainer:isListed false ;
     talismans-south-park-ontology-explainer:isBuiltIn false ;
     talismans-south-park-ontology-explainer:isDetail false ;
@@ -21966,7 +21973,7 @@ talismans-south-park-ontology-explainer:Stan-isParentOf-NorthParkHigh a owl:Name
     talismans-south-park-ontology-explainer:graph talismans-south-park-ontology-explainer:south-park ;
     talismans-south-park-ontology-explainer:subject talismans-south-park-ontology-explainer:Things-Stan ;
     talismans-south-park-ontology-explainer:property talismans-south-park-ontology-explainer:isParentOf ;
-    talismans-south-park-ontology-explainer:objectThing talismans-south-park-ontology-explainer:NorthParkHigh ;
+    talismans-south-park-ontology-explainer:objectThing talismans-south-park-ontology-explainer:Things-NorthParkHigh ;
     talismans-south-park-ontology-explainer:isListed false ;
     talismans-south-park-ontology-explainer:isBuiltIn false ;
     talismans-south-park-ontology-explainer:isDetail false ;
@@ -21980,7 +21987,7 @@ talismans-south-park-ontology-explainer:Shelly-isParentOf-NorthParkHigh a owl:Na
     talismans-south-park-ontology-explainer:graph talismans-south-park-ontology-explainer:south-park ;
     talismans-south-park-ontology-explainer:subject talismans-south-park-ontology-explainer:Things-Shelly ;
     talismans-south-park-ontology-explainer:property talismans-south-park-ontology-explainer:isParentOf ;
-    talismans-south-park-ontology-explainer:objectThing talismans-south-park-ontology-explainer:NorthParkHigh ;
+    talismans-south-park-ontology-explainer:objectThing talismans-south-park-ontology-explainer:Things-NorthParkHigh ;
     talismans-south-park-ontology-explainer:isListed false ;
     talismans-south-park-ontology-explainer:isBuiltIn false ;
     talismans-south-park-ontology-explainer:isDetail false ;
@@ -21994,7 +22001,7 @@ talismans-south-park-ontology-explainer:Kyle-isParentOf-NorthParkHigh a owl:Name
     talismans-south-park-ontology-explainer:graph talismans-south-park-ontology-explainer:south-park ;
     talismans-south-park-ontology-explainer:subject talismans-south-park-ontology-explainer:Things-Kyle ;
     talismans-south-park-ontology-explainer:property talismans-south-park-ontology-explainer:isParentOf ;
-    talismans-south-park-ontology-explainer:objectThing talismans-south-park-ontology-explainer:NorthParkHigh ;
+    talismans-south-park-ontology-explainer:objectThing talismans-south-park-ontology-explainer:Things-NorthParkHigh ;
     talismans-south-park-ontology-explainer:isListed false ;
     talismans-south-park-ontology-explainer:isBuiltIn false ;
     talismans-south-park-ontology-explainer:isDetail false ;
@@ -22008,7 +22015,7 @@ talismans-south-park-ontology-explainer:SouthParkElementary-isParentOf-NorthPark
     talismans-south-park-ontology-explainer:graph talismans-south-park-ontology-explainer:south-park ;
     talismans-south-park-ontology-explainer:subject talismans-south-park-ontology-explainer:Things-SouthParkElementary ;
     talismans-south-park-ontology-explainer:property talismans-south-park-ontology-explainer:isParentOf ;
-    talismans-south-park-ontology-explainer:objectThing talismans-south-park-ontology-explainer:NorthParkHigh ;
+    talismans-south-park-ontology-explainer:objectThing talismans-south-park-ontology-explainer:Things-NorthParkHigh ;
     talismans-south-park-ontology-explainer:isListed false ;
     talismans-south-park-ontology-explainer:isBuiltIn false ;
     talismans-south-park-ontology-explainer:isDetail false ;
@@ -22020,7 +22027,7 @@ talismans-south-park-ontology-explainer:NorthParkHigh-isParentOf-Marvin a owl:Na
     erb:key "NorthParkHigh|isParentOf|Marvin" ;
     talismans-south-park-ontology-explainer:statementId "NorthParkHigh|isParentOf|Marvin" ;
     talismans-south-park-ontology-explainer:graph talismans-south-park-ontology-explainer:south-park ;
-    talismans-south-park-ontology-explainer:subject talismans-south-park-ontology-explainer:NorthParkHigh ;
+    talismans-south-park-ontology-explainer:subject talismans-south-park-ontology-explainer:Things-NorthParkHigh ;
     talismans-south-park-ontology-explainer:property talismans-south-park-ontology-explainer:isParentOf ;
     talismans-south-park-ontology-explainer:objectThing talismans-south-park-ontology-explainer:Things-Marvin ;
     talismans-south-park-ontology-explainer:isListed false ;
@@ -22034,7 +22041,7 @@ talismans-south-park-ontology-explainer:NorthParkHigh-isParentOf-Randy a owl:Nam
     erb:key "NorthParkHigh|isParentOf|Randy" ;
     talismans-south-park-ontology-explainer:statementId "NorthParkHigh|isParentOf|Randy" ;
     talismans-south-park-ontology-explainer:graph talismans-south-park-ontology-explainer:south-park ;
-    talismans-south-park-ontology-explainer:subject talismans-south-park-ontology-explainer:NorthParkHigh ;
+    talismans-south-park-ontology-explainer:subject talismans-south-park-ontology-explainer:Things-NorthParkHigh ;
     talismans-south-park-ontology-explainer:property talismans-south-park-ontology-explainer:isParentOf ;
     talismans-south-park-ontology-explainer:objectThing talismans-south-park-ontology-explainer:Things-Randy ;
     talismans-south-park-ontology-explainer:isListed false ;
@@ -22048,7 +22055,7 @@ talismans-south-park-ontology-explainer:NorthParkHigh-isParentOf-Sharon a owl:Na
     erb:key "NorthParkHigh|isParentOf|Sharon" ;
     talismans-south-park-ontology-explainer:statementId "NorthParkHigh|isParentOf|Sharon" ;
     talismans-south-park-ontology-explainer:graph talismans-south-park-ontology-explainer:south-park ;
-    talismans-south-park-ontology-explainer:subject talismans-south-park-ontology-explainer:NorthParkHigh ;
+    talismans-south-park-ontology-explainer:subject talismans-south-park-ontology-explainer:Things-NorthParkHigh ;
     talismans-south-park-ontology-explainer:property talismans-south-park-ontology-explainer:isParentOf ;
     talismans-south-park-ontology-explainer:objectThing talismans-south-park-ontology-explainer:Things-Sharon ;
     talismans-south-park-ontology-explainer:isListed false ;
@@ -22062,7 +22069,7 @@ talismans-south-park-ontology-explainer:NorthParkHigh-isParentOf-Stan a owl:Name
     erb:key "NorthParkHigh|isParentOf|Stan" ;
     talismans-south-park-ontology-explainer:statementId "NorthParkHigh|isParentOf|Stan" ;
     talismans-south-park-ontology-explainer:graph talismans-south-park-ontology-explainer:south-park ;
-    talismans-south-park-ontology-explainer:subject talismans-south-park-ontology-explainer:NorthParkHigh ;
+    talismans-south-park-ontology-explainer:subject talismans-south-park-ontology-explainer:Things-NorthParkHigh ;
     talismans-south-park-ontology-explainer:property talismans-south-park-ontology-explainer:isParentOf ;
     talismans-south-park-ontology-explainer:objectThing talismans-south-park-ontology-explainer:Things-Stan ;
     talismans-south-park-ontology-explainer:isListed false ;
@@ -22076,7 +22083,7 @@ talismans-south-park-ontology-explainer:NorthParkHigh-isParentOf-Shelly a owl:Na
     erb:key "NorthParkHigh|isParentOf|Shelly" ;
     talismans-south-park-ontology-explainer:statementId "NorthParkHigh|isParentOf|Shelly" ;
     talismans-south-park-ontology-explainer:graph talismans-south-park-ontology-explainer:south-park ;
-    talismans-south-park-ontology-explainer:subject talismans-south-park-ontology-explainer:NorthParkHigh ;
+    talismans-south-park-ontology-explainer:subject talismans-south-park-ontology-explainer:Things-NorthParkHigh ;
     talismans-south-park-ontology-explainer:property talismans-south-park-ontology-explainer:isParentOf ;
     talismans-south-park-ontology-explainer:objectThing talismans-south-park-ontology-explainer:Things-Shelly ;
     talismans-south-park-ontology-explainer:isListed false ;
@@ -22090,7 +22097,7 @@ talismans-south-park-ontology-explainer:NorthParkHigh-isParentOf-Kyle a owl:Name
     erb:key "NorthParkHigh|isParentOf|Kyle" ;
     talismans-south-park-ontology-explainer:statementId "NorthParkHigh|isParentOf|Kyle" ;
     talismans-south-park-ontology-explainer:graph talismans-south-park-ontology-explainer:south-park ;
-    talismans-south-park-ontology-explainer:subject talismans-south-park-ontology-explainer:NorthParkHigh ;
+    talismans-south-park-ontology-explainer:subject talismans-south-park-ontology-explainer:Things-NorthParkHigh ;
     talismans-south-park-ontology-explainer:property talismans-south-park-ontology-explainer:isParentOf ;
     talismans-south-park-ontology-explainer:objectThing talismans-south-park-ontology-explainer:Things-Kyle ;
     talismans-south-park-ontology-explainer:isListed false ;
@@ -22104,7 +22111,7 @@ talismans-south-park-ontology-explainer:NorthParkHigh-isParentOf-SouthParkElemen
     erb:key "NorthParkHigh|isParentOf|SouthParkElementary" ;
     talismans-south-park-ontology-explainer:statementId "NorthParkHigh|isParentOf|SouthParkElementary" ;
     talismans-south-park-ontology-explainer:graph talismans-south-park-ontology-explainer:south-park ;
-    talismans-south-park-ontology-explainer:subject talismans-south-park-ontology-explainer:NorthParkHigh ;
+    talismans-south-park-ontology-explainer:subject talismans-south-park-ontology-explainer:Things-NorthParkHigh ;
     talismans-south-park-ontology-explainer:property talismans-south-park-ontology-explainer:isParentOf ;
     talismans-south-park-ontology-explainer:objectThing talismans-south-park-ontology-explainer:Things-SouthParkElementary ;
     talismans-south-park-ontology-explainer:isListed false ;
@@ -22120,7 +22127,7 @@ talismans-south-park-ontology-explainer:Marvin-isChildOf-NorthParkHigh a owl:Nam
     talismans-south-park-ontology-explainer:graph talismans-south-park-ontology-explainer:south-park ;
     talismans-south-park-ontology-explainer:subject talismans-south-park-ontology-explainer:Things-Marvin ;
     talismans-south-park-ontology-explainer:property talismans-south-park-ontology-explainer:isChildOf ;
-    talismans-south-park-ontology-explainer:objectThing talismans-south-park-ontology-explainer:NorthParkHigh ;
+    talismans-south-park-ontology-explainer:objectThing talismans-south-park-ontology-explainer:Things-NorthParkHigh ;
     talismans-south-park-ontology-explainer:isListed false ;
     talismans-south-park-ontology-explainer:isBuiltIn false ;
     talismans-south-park-ontology-explainer:isDetail false ;
@@ -22134,7 +22141,7 @@ talismans-south-park-ontology-explainer:Randy-isChildOf-NorthParkHigh a owl:Name
     talismans-south-park-ontology-explainer:graph talismans-south-park-ontology-explainer:south-park ;
     talismans-south-park-ontology-explainer:subject talismans-south-park-ontology-explainer:Things-Randy ;
     talismans-south-park-ontology-explainer:property talismans-south-park-ontology-explainer:isChildOf ;
-    talismans-south-park-ontology-explainer:objectThing talismans-south-park-ontology-explainer:NorthParkHigh ;
+    talismans-south-park-ontology-explainer:objectThing talismans-south-park-ontology-explainer:Things-NorthParkHigh ;
     talismans-south-park-ontology-explainer:isListed false ;
     talismans-south-park-ontology-explainer:isBuiltIn false ;
     talismans-south-park-ontology-explainer:isDetail false ;
@@ -22148,7 +22155,7 @@ talismans-south-park-ontology-explainer:Sharon-isChildOf-NorthParkHigh a owl:Nam
     talismans-south-park-ontology-explainer:graph talismans-south-park-ontology-explainer:south-park ;
     talismans-south-park-ontology-explainer:subject talismans-south-park-ontology-explainer:Things-Sharon ;
     talismans-south-park-ontology-explainer:property talismans-south-park-ontology-explainer:isChildOf ;
-    talismans-south-park-ontology-explainer:objectThing talismans-south-park-ontology-explainer:NorthParkHigh ;
+    talismans-south-park-ontology-explainer:objectThing talismans-south-park-ontology-explainer:Things-NorthParkHigh ;
     talismans-south-park-ontology-explainer:isListed false ;
     talismans-south-park-ontology-explainer:isBuiltIn false ;
     talismans-south-park-ontology-explainer:isDetail false ;
@@ -22162,7 +22169,7 @@ talismans-south-park-ontology-explainer:Stan-isChildOf-NorthParkHigh a owl:Named
     talismans-south-park-ontology-explainer:graph talismans-south-park-ontology-explainer:south-park ;
     talismans-south-park-ontology-explainer:subject talismans-south-park-ontology-explainer:Things-Stan ;
     talismans-south-park-ontology-explainer:property talismans-south-park-ontology-explainer:isChildOf ;
-    talismans-south-park-ontology-explainer:objectThing talismans-south-park-ontology-explainer:NorthParkHigh ;
+    talismans-south-park-ontology-explainer:objectThing talismans-south-park-ontology-explainer:Things-NorthParkHigh ;
     talismans-south-park-ontology-explainer:isListed false ;
     talismans-south-park-ontology-explainer:isBuiltIn false ;
     talismans-south-park-ontology-explainer:isDetail false ;
@@ -22176,7 +22183,7 @@ talismans-south-park-ontology-explainer:Shelly-isChildOf-NorthParkHigh a owl:Nam
     talismans-south-park-ontology-explainer:graph talismans-south-park-ontology-explainer:south-park ;
     talismans-south-park-ontology-explainer:subject talismans-south-park-ontology-explainer:Things-Shelly ;
     talismans-south-park-ontology-explainer:property talismans-south-park-ontology-explainer:isChildOf ;
-    talismans-south-park-ontology-explainer:objectThing talismans-south-park-ontology-explainer:NorthParkHigh ;
+    talismans-south-park-ontology-explainer:objectThing talismans-south-park-ontology-explainer:Things-NorthParkHigh ;
     talismans-south-park-ontology-explainer:isListed false ;
     talismans-south-park-ontology-explainer:isBuiltIn false ;
     talismans-south-park-ontology-explainer:isDetail false ;
@@ -22190,7 +22197,7 @@ talismans-south-park-ontology-explainer:Kyle-isChildOf-NorthParkHigh a owl:Named
     talismans-south-park-ontology-explainer:graph talismans-south-park-ontology-explainer:south-park ;
     talismans-south-park-ontology-explainer:subject talismans-south-park-ontology-explainer:Things-Kyle ;
     talismans-south-park-ontology-explainer:property talismans-south-park-ontology-explainer:isChildOf ;
-    talismans-south-park-ontology-explainer:objectThing talismans-south-park-ontology-explainer:NorthParkHigh ;
+    talismans-south-park-ontology-explainer:objectThing talismans-south-park-ontology-explainer:Things-NorthParkHigh ;
     talismans-south-park-ontology-explainer:isListed false ;
     talismans-south-park-ontology-explainer:isBuiltIn false ;
     talismans-south-park-ontology-explainer:isDetail false ;
@@ -22204,7 +22211,7 @@ talismans-south-park-ontology-explainer:SouthParkElementary-isChildOf-NorthParkH
     talismans-south-park-ontology-explainer:graph talismans-south-park-ontology-explainer:south-park ;
     talismans-south-park-ontology-explainer:subject talismans-south-park-ontology-explainer:Things-SouthParkElementary ;
     talismans-south-park-ontology-explainer:property talismans-south-park-ontology-explainer:isChildOf ;
-    talismans-south-park-ontology-explainer:objectThing talismans-south-park-ontology-explainer:NorthParkHigh ;
+    talismans-south-park-ontology-explainer:objectThing talismans-south-park-ontology-explainer:Things-NorthParkHigh ;
     talismans-south-park-ontology-explainer:isListed false ;
     talismans-south-park-ontology-explainer:isBuiltIn false ;
     talismans-south-park-ontology-explainer:isDetail false ;
@@ -22216,7 +22223,7 @@ talismans-south-park-ontology-explainer:NorthParkHigh-isChildOf-Marvin a owl:Nam
     erb:key "NorthParkHigh|isChildOf|Marvin" ;
     talismans-south-park-ontology-explainer:statementId "NorthParkHigh|isChildOf|Marvin" ;
     talismans-south-park-ontology-explainer:graph talismans-south-park-ontology-explainer:south-park ;
-    talismans-south-park-ontology-explainer:subject talismans-south-park-ontology-explainer:NorthParkHigh ;
+    talismans-south-park-ontology-explainer:subject talismans-south-park-ontology-explainer:Things-NorthParkHigh ;
     talismans-south-park-ontology-explainer:property talismans-south-park-ontology-explainer:isChildOf ;
     talismans-south-park-ontology-explainer:objectThing talismans-south-park-ontology-explainer:Things-Marvin ;
     talismans-south-park-ontology-explainer:isListed false ;
@@ -22230,7 +22237,7 @@ talismans-south-park-ontology-explainer:NorthParkHigh-isChildOf-Randy a owl:Name
     erb:key "NorthParkHigh|isChildOf|Randy" ;
     talismans-south-park-ontology-explainer:statementId "NorthParkHigh|isChildOf|Randy" ;
     talismans-south-park-ontology-explainer:graph talismans-south-park-ontology-explainer:south-park ;
-    talismans-south-park-ontology-explainer:subject talismans-south-park-ontology-explainer:NorthParkHigh ;
+    talismans-south-park-ontology-explainer:subject talismans-south-park-ontology-explainer:Things-NorthParkHigh ;
     talismans-south-park-ontology-explainer:property talismans-south-park-ontology-explainer:isChildOf ;
     talismans-south-park-ontology-explainer:objectThing talismans-south-park-ontology-explainer:Things-Randy ;
     talismans-south-park-ontology-explainer:isListed false ;
@@ -22244,7 +22251,7 @@ talismans-south-park-ontology-explainer:NorthParkHigh-isChildOf-Sharon a owl:Nam
     erb:key "NorthParkHigh|isChildOf|Sharon" ;
     talismans-south-park-ontology-explainer:statementId "NorthParkHigh|isChildOf|Sharon" ;
     talismans-south-park-ontology-explainer:graph talismans-south-park-ontology-explainer:south-park ;
-    talismans-south-park-ontology-explainer:subject talismans-south-park-ontology-explainer:NorthParkHigh ;
+    talismans-south-park-ontology-explainer:subject talismans-south-park-ontology-explainer:Things-NorthParkHigh ;
     talismans-south-park-ontology-explainer:property talismans-south-park-ontology-explainer:isChildOf ;
     talismans-south-park-ontology-explainer:objectThing talismans-south-park-ontology-explainer:Things-Sharon ;
     talismans-south-park-ontology-explainer:isListed false ;
@@ -22258,7 +22265,7 @@ talismans-south-park-ontology-explainer:NorthParkHigh-isChildOf-Stan a owl:Named
     erb:key "NorthParkHigh|isChildOf|Stan" ;
     talismans-south-park-ontology-explainer:statementId "NorthParkHigh|isChildOf|Stan" ;
     talismans-south-park-ontology-explainer:graph talismans-south-park-ontology-explainer:south-park ;
-    talismans-south-park-ontology-explainer:subject talismans-south-park-ontology-explainer:NorthParkHigh ;
+    talismans-south-park-ontology-explainer:subject talismans-south-park-ontology-explainer:Things-NorthParkHigh ;
     talismans-south-park-ontology-explainer:property talismans-south-park-ontology-explainer:isChildOf ;
     talismans-south-park-ontology-explainer:objectThing talismans-south-park-ontology-explainer:Things-Stan ;
     talismans-south-park-ontology-explainer:isListed false ;
@@ -22272,7 +22279,7 @@ talismans-south-park-ontology-explainer:NorthParkHigh-isChildOf-Shelly a owl:Nam
     erb:key "NorthParkHigh|isChildOf|Shelly" ;
     talismans-south-park-ontology-explainer:statementId "NorthParkHigh|isChildOf|Shelly" ;
     talismans-south-park-ontology-explainer:graph talismans-south-park-ontology-explainer:south-park ;
-    talismans-south-park-ontology-explainer:subject talismans-south-park-ontology-explainer:NorthParkHigh ;
+    talismans-south-park-ontology-explainer:subject talismans-south-park-ontology-explainer:Things-NorthParkHigh ;
     talismans-south-park-ontology-explainer:property talismans-south-park-ontology-explainer:isChildOf ;
     talismans-south-park-ontology-explainer:objectThing talismans-south-park-ontology-explainer:Things-Shelly ;
     talismans-south-park-ontology-explainer:isListed false ;
@@ -22286,7 +22293,7 @@ talismans-south-park-ontology-explainer:NorthParkHigh-isChildOf-Kyle a owl:Named
     erb:key "NorthParkHigh|isChildOf|Kyle" ;
     talismans-south-park-ontology-explainer:statementId "NorthParkHigh|isChildOf|Kyle" ;
     talismans-south-park-ontology-explainer:graph talismans-south-park-ontology-explainer:south-park ;
-    talismans-south-park-ontology-explainer:subject talismans-south-park-ontology-explainer:NorthParkHigh ;
+    talismans-south-park-ontology-explainer:subject talismans-south-park-ontology-explainer:Things-NorthParkHigh ;
     talismans-south-park-ontology-explainer:property talismans-south-park-ontology-explainer:isChildOf ;
     talismans-south-park-ontology-explainer:objectThing talismans-south-park-ontology-explainer:Things-Kyle ;
     talismans-south-park-ontology-explainer:isListed false ;
@@ -22300,7 +22307,7 @@ talismans-south-park-ontology-explainer:NorthParkHigh-isChildOf-SouthParkElement
     erb:key "NorthParkHigh|isChildOf|SouthParkElementary" ;
     talismans-south-park-ontology-explainer:statementId "NorthParkHigh|isChildOf|SouthParkElementary" ;
     talismans-south-park-ontology-explainer:graph talismans-south-park-ontology-explainer:south-park ;
-    talismans-south-park-ontology-explainer:subject talismans-south-park-ontology-explainer:NorthParkHigh ;
+    talismans-south-park-ontology-explainer:subject talismans-south-park-ontology-explainer:Things-NorthParkHigh ;
     talismans-south-park-ontology-explainer:property talismans-south-park-ontology-explainer:isChildOf ;
     talismans-south-park-ontology-explainer:objectThing talismans-south-park-ontology-explainer:Things-SouthParkElementary ;
     talismans-south-park-ontology-explainer:isListed false ;
@@ -22316,7 +22323,7 @@ talismans-south-park-ontology-explainer:Marvin-isSpouseOf-NorthParkHigh a owl:Na
     talismans-south-park-ontology-explainer:graph talismans-south-park-ontology-explainer:south-park ;
     talismans-south-park-ontology-explainer:subject talismans-south-park-ontology-explainer:Things-Marvin ;
     talismans-south-park-ontology-explainer:property talismans-south-park-ontology-explainer:isSpouseOf ;
-    talismans-south-park-ontology-explainer:objectThing talismans-south-park-ontology-explainer:NorthParkHigh ;
+    talismans-south-park-ontology-explainer:objectThing talismans-south-park-ontology-explainer:Things-NorthParkHigh ;
     talismans-south-park-ontology-explainer:isListed false ;
     talismans-south-park-ontology-explainer:isBuiltIn false ;
     talismans-south-park-ontology-explainer:isDetail false ;
@@ -22330,7 +22337,7 @@ talismans-south-park-ontology-explainer:Randy-isSpouseOf-NorthParkHigh a owl:Nam
     talismans-south-park-ontology-explainer:graph talismans-south-park-ontology-explainer:south-park ;
     talismans-south-park-ontology-explainer:subject talismans-south-park-ontology-explainer:Things-Randy ;
     talismans-south-park-ontology-explainer:property talismans-south-park-ontology-explainer:isSpouseOf ;
-    talismans-south-park-ontology-explainer:objectThing talismans-south-park-ontology-explainer:NorthParkHigh ;
+    talismans-south-park-ontology-explainer:objectThing talismans-south-park-ontology-explainer:Things-NorthParkHigh ;
     talismans-south-park-ontology-explainer:isListed false ;
     talismans-south-park-ontology-explainer:isBuiltIn false ;
     talismans-south-park-ontology-explainer:isDetail false ;
@@ -22344,7 +22351,7 @@ talismans-south-park-ontology-explainer:Sharon-isSpouseOf-NorthParkHigh a owl:Na
     talismans-south-park-ontology-explainer:graph talismans-south-park-ontology-explainer:south-park ;
     talismans-south-park-ontology-explainer:subject talismans-south-park-ontology-explainer:Things-Sharon ;
     talismans-south-park-ontology-explainer:property talismans-south-park-ontology-explainer:isSpouseOf ;
-    talismans-south-park-ontology-explainer:objectThing talismans-south-park-ontology-explainer:NorthParkHigh ;
+    talismans-south-park-ontology-explainer:objectThing talismans-south-park-ontology-explainer:Things-NorthParkHigh ;
     talismans-south-park-ontology-explainer:isListed false ;
     talismans-south-park-ontology-explainer:isBuiltIn false ;
     talismans-south-park-ontology-explainer:isDetail false ;
@@ -22358,7 +22365,7 @@ talismans-south-park-ontology-explainer:Stan-isSpouseOf-NorthParkHigh a owl:Name
     talismans-south-park-ontology-explainer:graph talismans-south-park-ontology-explainer:south-park ;
     talismans-south-park-ontology-explainer:subject talismans-south-park-ontology-explainer:Things-Stan ;
     talismans-south-park-ontology-explainer:property talismans-south-park-ontology-explainer:isSpouseOf ;
-    talismans-south-park-ontology-explainer:objectThing talismans-south-park-ontology-explainer:NorthParkHigh ;
+    talismans-south-park-ontology-explainer:objectThing talismans-south-park-ontology-explainer:Things-NorthParkHigh ;
     talismans-south-park-ontology-explainer:isListed false ;
     talismans-south-park-ontology-explainer:isBuiltIn false ;
     talismans-south-park-ontology-explainer:isDetail false ;
@@ -22372,7 +22379,7 @@ talismans-south-park-ontology-explainer:Shelly-isSpouseOf-NorthParkHigh a owl:Na
     talismans-south-park-ontology-explainer:graph talismans-south-park-ontology-explainer:south-park ;
     talismans-south-park-ontology-explainer:subject talismans-south-park-ontology-explainer:Things-Shelly ;
     talismans-south-park-ontology-explainer:property talismans-south-park-ontology-explainer:isSpouseOf ;
-    talismans-south-park-ontology-explainer:objectThing talismans-south-park-ontology-explainer:NorthParkHigh ;
+    talismans-south-park-ontology-explainer:objectThing talismans-south-park-ontology-explainer:Things-NorthParkHigh ;
     talismans-south-park-ontology-explainer:isListed false ;
     talismans-south-park-ontology-explainer:isBuiltIn false ;
     talismans-south-park-ontology-explainer:isDetail false ;
@@ -22386,7 +22393,7 @@ talismans-south-park-ontology-explainer:Kyle-isSpouseOf-NorthParkHigh a owl:Name
     talismans-south-park-ontology-explainer:graph talismans-south-park-ontology-explainer:south-park ;
     talismans-south-park-ontology-explainer:subject talismans-south-park-ontology-explainer:Things-Kyle ;
     talismans-south-park-ontology-explainer:property talismans-south-park-ontology-explainer:isSpouseOf ;
-    talismans-south-park-ontology-explainer:objectThing talismans-south-park-ontology-explainer:NorthParkHigh ;
+    talismans-south-park-ontology-explainer:objectThing talismans-south-park-ontology-explainer:Things-NorthParkHigh ;
     talismans-south-park-ontology-explainer:isListed false ;
     talismans-south-park-ontology-explainer:isBuiltIn false ;
     talismans-south-park-ontology-explainer:isDetail false ;
@@ -22400,7 +22407,7 @@ talismans-south-park-ontology-explainer:SouthParkElementary-isSpouseOf-NorthPark
     talismans-south-park-ontology-explainer:graph talismans-south-park-ontology-explainer:south-park ;
     talismans-south-park-ontology-explainer:subject talismans-south-park-ontology-explainer:Things-SouthParkElementary ;
     talismans-south-park-ontology-explainer:property talismans-south-park-ontology-explainer:isSpouseOf ;
-    talismans-south-park-ontology-explainer:objectThing talismans-south-park-ontology-explainer:NorthParkHigh ;
+    talismans-south-park-ontology-explainer:objectThing talismans-south-park-ontology-explainer:Things-NorthParkHigh ;
     talismans-south-park-ontology-explainer:isListed false ;
     talismans-south-park-ontology-explainer:isBuiltIn false ;
     talismans-south-park-ontology-explainer:isDetail false ;
@@ -22412,7 +22419,7 @@ talismans-south-park-ontology-explainer:NorthParkHigh-isSpouseOf-Marvin a owl:Na
     erb:key "NorthParkHigh|isSpouseOf|Marvin" ;
     talismans-south-park-ontology-explainer:statementId "NorthParkHigh|isSpouseOf|Marvin" ;
     talismans-south-park-ontology-explainer:graph talismans-south-park-ontology-explainer:south-park ;
-    talismans-south-park-ontology-explainer:subject talismans-south-park-ontology-explainer:NorthParkHigh ;
+    talismans-south-park-ontology-explainer:subject talismans-south-park-ontology-explainer:Things-NorthParkHigh ;
     talismans-south-park-ontology-explainer:property talismans-south-park-ontology-explainer:isSpouseOf ;
     talismans-south-park-ontology-explainer:objectThing talismans-south-park-ontology-explainer:Things-Marvin ;
     talismans-south-park-ontology-explainer:isListed false ;
@@ -22426,7 +22433,7 @@ talismans-south-park-ontology-explainer:NorthParkHigh-isSpouseOf-Randy a owl:Nam
     erb:key "NorthParkHigh|isSpouseOf|Randy" ;
     talismans-south-park-ontology-explainer:statementId "NorthParkHigh|isSpouseOf|Randy" ;
     talismans-south-park-ontology-explainer:graph talismans-south-park-ontology-explainer:south-park ;
-    talismans-south-park-ontology-explainer:subject talismans-south-park-ontology-explainer:NorthParkHigh ;
+    talismans-south-park-ontology-explainer:subject talismans-south-park-ontology-explainer:Things-NorthParkHigh ;
     talismans-south-park-ontology-explainer:property talismans-south-park-ontology-explainer:isSpouseOf ;
     talismans-south-park-ontology-explainer:objectThing talismans-south-park-ontology-explainer:Things-Randy ;
     talismans-south-park-ontology-explainer:isListed false ;
@@ -22440,7 +22447,7 @@ talismans-south-park-ontology-explainer:NorthParkHigh-isSpouseOf-Sharon a owl:Na
     erb:key "NorthParkHigh|isSpouseOf|Sharon" ;
     talismans-south-park-ontology-explainer:statementId "NorthParkHigh|isSpouseOf|Sharon" ;
     talismans-south-park-ontology-explainer:graph talismans-south-park-ontology-explainer:south-park ;
-    talismans-south-park-ontology-explainer:subject talismans-south-park-ontology-explainer:NorthParkHigh ;
+    talismans-south-park-ontology-explainer:subject talismans-south-park-ontology-explainer:Things-NorthParkHigh ;
     talismans-south-park-ontology-explainer:property talismans-south-park-ontology-explainer:isSpouseOf ;
     talismans-south-park-ontology-explainer:objectThing talismans-south-park-ontology-explainer:Things-Sharon ;
     talismans-south-park-ontology-explainer:isListed false ;
@@ -22454,7 +22461,7 @@ talismans-south-park-ontology-explainer:NorthParkHigh-isSpouseOf-Stan a owl:Name
     erb:key "NorthParkHigh|isSpouseOf|Stan" ;
     talismans-south-park-ontology-explainer:statementId "NorthParkHigh|isSpouseOf|Stan" ;
     talismans-south-park-ontology-explainer:graph talismans-south-park-ontology-explainer:south-park ;
-    talismans-south-park-ontology-explainer:subject talismans-south-park-ontology-explainer:NorthParkHigh ;
+    talismans-south-park-ontology-explainer:subject talismans-south-park-ontology-explainer:Things-NorthParkHigh ;
     talismans-south-park-ontology-explainer:property talismans-south-park-ontology-explainer:isSpouseOf ;
     talismans-south-park-ontology-explainer:objectThing talismans-south-park-ontology-explainer:Things-Stan ;
     talismans-south-park-ontology-explainer:isListed false ;
@@ -22468,7 +22475,7 @@ talismans-south-park-ontology-explainer:NorthParkHigh-isSpouseOf-Shelly a owl:Na
     erb:key "NorthParkHigh|isSpouseOf|Shelly" ;
     talismans-south-park-ontology-explainer:statementId "NorthParkHigh|isSpouseOf|Shelly" ;
     talismans-south-park-ontology-explainer:graph talismans-south-park-ontology-explainer:south-park ;
-    talismans-south-park-ontology-explainer:subject talismans-south-park-ontology-explainer:NorthParkHigh ;
+    talismans-south-park-ontology-explainer:subject talismans-south-park-ontology-explainer:Things-NorthParkHigh ;
     talismans-south-park-ontology-explainer:property talismans-south-park-ontology-explainer:isSpouseOf ;
     talismans-south-park-ontology-explainer:objectThing talismans-south-park-ontology-explainer:Things-Shelly ;
     talismans-south-park-ontology-explainer:isListed false ;
@@ -22482,7 +22489,7 @@ talismans-south-park-ontology-explainer:NorthParkHigh-isSpouseOf-Kyle a owl:Name
     erb:key "NorthParkHigh|isSpouseOf|Kyle" ;
     talismans-south-park-ontology-explainer:statementId "NorthParkHigh|isSpouseOf|Kyle" ;
     talismans-south-park-ontology-explainer:graph talismans-south-park-ontology-explainer:south-park ;
-    talismans-south-park-ontology-explainer:subject talismans-south-park-ontology-explainer:NorthParkHigh ;
+    talismans-south-park-ontology-explainer:subject talismans-south-park-ontology-explainer:Things-NorthParkHigh ;
     talismans-south-park-ontology-explainer:property talismans-south-park-ontology-explainer:isSpouseOf ;
     talismans-south-park-ontology-explainer:objectThing talismans-south-park-ontology-explainer:Things-Kyle ;
     talismans-south-park-ontology-explainer:isListed false ;
@@ -22496,7 +22503,7 @@ talismans-south-park-ontology-explainer:NorthParkHigh-isSpouseOf-SouthParkElemen
     erb:key "NorthParkHigh|isSpouseOf|SouthParkElementary" ;
     talismans-south-park-ontology-explainer:statementId "NorthParkHigh|isSpouseOf|SouthParkElementary" ;
     talismans-south-park-ontology-explainer:graph talismans-south-park-ontology-explainer:south-park ;
-    talismans-south-park-ontology-explainer:subject talismans-south-park-ontology-explainer:NorthParkHigh ;
+    talismans-south-park-ontology-explainer:subject talismans-south-park-ontology-explainer:Things-NorthParkHigh ;
     talismans-south-park-ontology-explainer:property talismans-south-park-ontology-explainer:isSpouseOf ;
     talismans-south-park-ontology-explainer:objectThing talismans-south-park-ontology-explainer:Things-SouthParkElementary ;
     talismans-south-park-ontology-explainer:isListed false ;
@@ -22512,7 +22519,7 @@ talismans-south-park-ontology-explainer:Marvin-isFriendOf-NorthParkHigh a owl:Na
     talismans-south-park-ontology-explainer:graph talismans-south-park-ontology-explainer:south-park ;
     talismans-south-park-ontology-explainer:subject talismans-south-park-ontology-explainer:Things-Marvin ;
     talismans-south-park-ontology-explainer:property talismans-south-park-ontology-explainer:isFriendOf ;
-    talismans-south-park-ontology-explainer:objectThing talismans-south-park-ontology-explainer:NorthParkHigh ;
+    talismans-south-park-ontology-explainer:objectThing talismans-south-park-ontology-explainer:Things-NorthParkHigh ;
     talismans-south-park-ontology-explainer:isListed false ;
     talismans-south-park-ontology-explainer:isBuiltIn false ;
     talismans-south-park-ontology-explainer:isDetail false ;
@@ -22526,7 +22533,7 @@ talismans-south-park-ontology-explainer:Randy-isFriendOf-NorthParkHigh a owl:Nam
     talismans-south-park-ontology-explainer:graph talismans-south-park-ontology-explainer:south-park ;
     talismans-south-park-ontology-explainer:subject talismans-south-park-ontology-explainer:Things-Randy ;
     talismans-south-park-ontology-explainer:property talismans-south-park-ontology-explainer:isFriendOf ;
-    talismans-south-park-ontology-explainer:objectThing talismans-south-park-ontology-explainer:NorthParkHigh ;
+    talismans-south-park-ontology-explainer:objectThing talismans-south-park-ontology-explainer:Things-NorthParkHigh ;
     talismans-south-park-ontology-explainer:isListed false ;
     talismans-south-park-ontology-explainer:isBuiltIn false ;
     talismans-south-park-ontology-explainer:isDetail false ;
@@ -22540,7 +22547,7 @@ talismans-south-park-ontology-explainer:Sharon-isFriendOf-NorthParkHigh a owl:Na
     talismans-south-park-ontology-explainer:graph talismans-south-park-ontology-explainer:south-park ;
     talismans-south-park-ontology-explainer:subject talismans-south-park-ontology-explainer:Things-Sharon ;
     talismans-south-park-ontology-explainer:property talismans-south-park-ontology-explainer:isFriendOf ;
-    talismans-south-park-ontology-explainer:objectThing talismans-south-park-ontology-explainer:NorthParkHigh ;
+    talismans-south-park-ontology-explainer:objectThing talismans-south-park-ontology-explainer:Things-NorthParkHigh ;
     talismans-south-park-ontology-explainer:isListed false ;
     talismans-south-park-ontology-explainer:isBuiltIn false ;
     talismans-south-park-ontology-explainer:isDetail false ;
@@ -22554,7 +22561,7 @@ talismans-south-park-ontology-explainer:Stan-isFriendOf-NorthParkHigh a owl:Name
     talismans-south-park-ontology-explainer:graph talismans-south-park-ontology-explainer:south-park ;
     talismans-south-park-ontology-explainer:subject talismans-south-park-ontology-explainer:Things-Stan ;
     talismans-south-park-ontology-explainer:property talismans-south-park-ontology-explainer:isFriendOf ;
-    talismans-south-park-ontology-explainer:objectThing talismans-south-park-ontology-explainer:NorthParkHigh ;
+    talismans-south-park-ontology-explainer:objectThing talismans-south-park-ontology-explainer:Things-NorthParkHigh ;
     talismans-south-park-ontology-explainer:isListed false ;
     talismans-south-park-ontology-explainer:isBuiltIn false ;
     talismans-south-park-ontology-explainer:isDetail false ;
@@ -22568,7 +22575,7 @@ talismans-south-park-ontology-explainer:Shelly-isFriendOf-NorthParkHigh a owl:Na
     talismans-south-park-ontology-explainer:graph talismans-south-park-ontology-explainer:south-park ;
     talismans-south-park-ontology-explainer:subject talismans-south-park-ontology-explainer:Things-Shelly ;
     talismans-south-park-ontology-explainer:property talismans-south-park-ontology-explainer:isFriendOf ;
-    talismans-south-park-ontology-explainer:objectThing talismans-south-park-ontology-explainer:NorthParkHigh ;
+    talismans-south-park-ontology-explainer:objectThing talismans-south-park-ontology-explainer:Things-NorthParkHigh ;
     talismans-south-park-ontology-explainer:isListed false ;
     talismans-south-park-ontology-explainer:isBuiltIn false ;
     talismans-south-park-ontology-explainer:isDetail false ;
@@ -22582,7 +22589,7 @@ talismans-south-park-ontology-explainer:Kyle-isFriendOf-NorthParkHigh a owl:Name
     talismans-south-park-ontology-explainer:graph talismans-south-park-ontology-explainer:south-park ;
     talismans-south-park-ontology-explainer:subject talismans-south-park-ontology-explainer:Things-Kyle ;
     talismans-south-park-ontology-explainer:property talismans-south-park-ontology-explainer:isFriendOf ;
-    talismans-south-park-ontology-explainer:objectThing talismans-south-park-ontology-explainer:NorthParkHigh ;
+    talismans-south-park-ontology-explainer:objectThing talismans-south-park-ontology-explainer:Things-NorthParkHigh ;
     talismans-south-park-ontology-explainer:isListed false ;
     talismans-south-park-ontology-explainer:isBuiltIn false ;
     talismans-south-park-ontology-explainer:isDetail false ;
@@ -22596,7 +22603,7 @@ talismans-south-park-ontology-explainer:SouthParkElementary-isFriendOf-NorthPark
     talismans-south-park-ontology-explainer:graph talismans-south-park-ontology-explainer:south-park ;
     talismans-south-park-ontology-explainer:subject talismans-south-park-ontology-explainer:Things-SouthParkElementary ;
     talismans-south-park-ontology-explainer:property talismans-south-park-ontology-explainer:isFriendOf ;
-    talismans-south-park-ontology-explainer:objectThing talismans-south-park-ontology-explainer:NorthParkHigh ;
+    talismans-south-park-ontology-explainer:objectThing talismans-south-park-ontology-explainer:Things-NorthParkHigh ;
     talismans-south-park-ontology-explainer:isListed false ;
     talismans-south-park-ontology-explainer:isBuiltIn false ;
     talismans-south-park-ontology-explainer:isDetail false ;
@@ -22608,7 +22615,7 @@ talismans-south-park-ontology-explainer:NorthParkHigh-isFriendOf-Marvin a owl:Na
     erb:key "NorthParkHigh|isFriendOf|Marvin" ;
     talismans-south-park-ontology-explainer:statementId "NorthParkHigh|isFriendOf|Marvin" ;
     talismans-south-park-ontology-explainer:graph talismans-south-park-ontology-explainer:south-park ;
-    talismans-south-park-ontology-explainer:subject talismans-south-park-ontology-explainer:NorthParkHigh ;
+    talismans-south-park-ontology-explainer:subject talismans-south-park-ontology-explainer:Things-NorthParkHigh ;
     talismans-south-park-ontology-explainer:property talismans-south-park-ontology-explainer:isFriendOf ;
     talismans-south-park-ontology-explainer:objectThing talismans-south-park-ontology-explainer:Things-Marvin ;
     talismans-south-park-ontology-explainer:isListed false ;
@@ -22622,7 +22629,7 @@ talismans-south-park-ontology-explainer:NorthParkHigh-isFriendOf-Randy a owl:Nam
     erb:key "NorthParkHigh|isFriendOf|Randy" ;
     talismans-south-park-ontology-explainer:statementId "NorthParkHigh|isFriendOf|Randy" ;
     talismans-south-park-ontology-explainer:graph talismans-south-park-ontology-explainer:south-park ;
-    talismans-south-park-ontology-explainer:subject talismans-south-park-ontology-explainer:NorthParkHigh ;
+    talismans-south-park-ontology-explainer:subject talismans-south-park-ontology-explainer:Things-NorthParkHigh ;
     talismans-south-park-ontology-explainer:property talismans-south-park-ontology-explainer:isFriendOf ;
     talismans-south-park-ontology-explainer:objectThing talismans-south-park-ontology-explainer:Things-Randy ;
     talismans-south-park-ontology-explainer:isListed false ;
@@ -22636,7 +22643,7 @@ talismans-south-park-ontology-explainer:NorthParkHigh-isFriendOf-Sharon a owl:Na
     erb:key "NorthParkHigh|isFriendOf|Sharon" ;
     talismans-south-park-ontology-explainer:statementId "NorthParkHigh|isFriendOf|Sharon" ;
     talismans-south-park-ontology-explainer:graph talismans-south-park-ontology-explainer:south-park ;
-    talismans-south-park-ontology-explainer:subject talismans-south-park-ontology-explainer:NorthParkHigh ;
+    talismans-south-park-ontology-explainer:subject talismans-south-park-ontology-explainer:Things-NorthParkHigh ;
     talismans-south-park-ontology-explainer:property talismans-south-park-ontology-explainer:isFriendOf ;
     talismans-south-park-ontology-explainer:objectThing talismans-south-park-ontology-explainer:Things-Sharon ;
     talismans-south-park-ontology-explainer:isListed false ;
@@ -22650,7 +22657,7 @@ talismans-south-park-ontology-explainer:NorthParkHigh-isFriendOf-Stan a owl:Name
     erb:key "NorthParkHigh|isFriendOf|Stan" ;
     talismans-south-park-ontology-explainer:statementId "NorthParkHigh|isFriendOf|Stan" ;
     talismans-south-park-ontology-explainer:graph talismans-south-park-ontology-explainer:south-park ;
-    talismans-south-park-ontology-explainer:subject talismans-south-park-ontology-explainer:NorthParkHigh ;
+    talismans-south-park-ontology-explainer:subject talismans-south-park-ontology-explainer:Things-NorthParkHigh ;
     talismans-south-park-ontology-explainer:property talismans-south-park-ontology-explainer:isFriendOf ;
     talismans-south-park-ontology-explainer:objectThing talismans-south-park-ontology-explainer:Things-Stan ;
     talismans-south-park-ontology-explainer:isListed false ;
@@ -22664,7 +22671,7 @@ talismans-south-park-ontology-explainer:NorthParkHigh-isFriendOf-Shelly a owl:Na
     erb:key "NorthParkHigh|isFriendOf|Shelly" ;
     talismans-south-park-ontology-explainer:statementId "NorthParkHigh|isFriendOf|Shelly" ;
     talismans-south-park-ontology-explainer:graph talismans-south-park-ontology-explainer:south-park ;
-    talismans-south-park-ontology-explainer:subject talismans-south-park-ontology-explainer:NorthParkHigh ;
+    talismans-south-park-ontology-explainer:subject talismans-south-park-ontology-explainer:Things-NorthParkHigh ;
     talismans-south-park-ontology-explainer:property talismans-south-park-ontology-explainer:isFriendOf ;
     talismans-south-park-ontology-explainer:objectThing talismans-south-park-ontology-explainer:Things-Shelly ;
     talismans-south-park-ontology-explainer:isListed false ;
@@ -22678,7 +22685,7 @@ talismans-south-park-ontology-explainer:NorthParkHigh-isFriendOf-Kyle a owl:Name
     erb:key "NorthParkHigh|isFriendOf|Kyle" ;
     talismans-south-park-ontology-explainer:statementId "NorthParkHigh|isFriendOf|Kyle" ;
     talismans-south-park-ontology-explainer:graph talismans-south-park-ontology-explainer:south-park ;
-    talismans-south-park-ontology-explainer:subject talismans-south-park-ontology-explainer:NorthParkHigh ;
+    talismans-south-park-ontology-explainer:subject talismans-south-park-ontology-explainer:Things-NorthParkHigh ;
     talismans-south-park-ontology-explainer:property talismans-south-park-ontology-explainer:isFriendOf ;
     talismans-south-park-ontology-explainer:objectThing talismans-south-park-ontology-explainer:Things-Kyle ;
     talismans-south-park-ontology-explainer:isListed false ;
@@ -22692,7 +22699,7 @@ talismans-south-park-ontology-explainer:NorthParkHigh-isFriendOf-SouthParkElemen
     erb:key "NorthParkHigh|isFriendOf|SouthParkElementary" ;
     talismans-south-park-ontology-explainer:statementId "NorthParkHigh|isFriendOf|SouthParkElementary" ;
     talismans-south-park-ontology-explainer:graph talismans-south-park-ontology-explainer:south-park ;
-    talismans-south-park-ontology-explainer:subject talismans-south-park-ontology-explainer:NorthParkHigh ;
+    talismans-south-park-ontology-explainer:subject talismans-south-park-ontology-explainer:Things-NorthParkHigh ;
     talismans-south-park-ontology-explainer:property talismans-south-park-ontology-explainer:isFriendOf ;
     talismans-south-park-ontology-explainer:objectThing talismans-south-park-ontology-explainer:Things-SouthParkElementary ;
     talismans-south-park-ontology-explainer:isListed false ;
@@ -22708,7 +22715,7 @@ talismans-south-park-ontology-explainer:Marvin-attends-NorthParkHigh a owl:Named
     talismans-south-park-ontology-explainer:graph talismans-south-park-ontology-explainer:south-park ;
     talismans-south-park-ontology-explainer:subject talismans-south-park-ontology-explainer:Things-Marvin ;
     talismans-south-park-ontology-explainer:property talismans-south-park-ontology-explainer:attends ;
-    talismans-south-park-ontology-explainer:objectThing talismans-south-park-ontology-explainer:NorthParkHigh ;
+    talismans-south-park-ontology-explainer:objectThing talismans-south-park-ontology-explainer:Things-NorthParkHigh ;
     talismans-south-park-ontology-explainer:isListed false ;
     talismans-south-park-ontology-explainer:isBuiltIn false ;
     talismans-south-park-ontology-explainer:isDetail false ;
@@ -22722,7 +22729,7 @@ talismans-south-park-ontology-explainer:Randy-attends-NorthParkHigh a owl:NamedI
     talismans-south-park-ontology-explainer:graph talismans-south-park-ontology-explainer:south-park ;
     talismans-south-park-ontology-explainer:subject talismans-south-park-ontology-explainer:Things-Randy ;
     talismans-south-park-ontology-explainer:property talismans-south-park-ontology-explainer:attends ;
-    talismans-south-park-ontology-explainer:objectThing talismans-south-park-ontology-explainer:NorthParkHigh ;
+    talismans-south-park-ontology-explainer:objectThing talismans-south-park-ontology-explainer:Things-NorthParkHigh ;
     talismans-south-park-ontology-explainer:isListed false ;
     talismans-south-park-ontology-explainer:isBuiltIn false ;
     talismans-south-park-ontology-explainer:isDetail false ;
@@ -22736,7 +22743,7 @@ talismans-south-park-ontology-explainer:Sharon-attends-NorthParkHigh a owl:Named
     talismans-south-park-ontology-explainer:graph talismans-south-park-ontology-explainer:south-park ;
     talismans-south-park-ontology-explainer:subject talismans-south-park-ontology-explainer:Things-Sharon ;
     talismans-south-park-ontology-explainer:property talismans-south-park-ontology-explainer:attends ;
-    talismans-south-park-ontology-explainer:objectThing talismans-south-park-ontology-explainer:NorthParkHigh ;
+    talismans-south-park-ontology-explainer:objectThing talismans-south-park-ontology-explainer:Things-NorthParkHigh ;
     talismans-south-park-ontology-explainer:isListed false ;
     talismans-south-park-ontology-explainer:isBuiltIn false ;
     talismans-south-park-ontology-explainer:isDetail false ;
@@ -22750,7 +22757,7 @@ talismans-south-park-ontology-explainer:Stan-attends-NorthParkHigh a owl:NamedIn
     talismans-south-park-ontology-explainer:graph talismans-south-park-ontology-explainer:south-park ;
     talismans-south-park-ontology-explainer:subject talismans-south-park-ontology-explainer:Things-Stan ;
     talismans-south-park-ontology-explainer:property talismans-south-park-ontology-explainer:attends ;
-    talismans-south-park-ontology-explainer:objectThing talismans-south-park-ontology-explainer:NorthParkHigh ;
+    talismans-south-park-ontology-explainer:objectThing talismans-south-park-ontology-explainer:Things-NorthParkHigh ;
     talismans-south-park-ontology-explainer:isListed false ;
     talismans-south-park-ontology-explainer:isBuiltIn false ;
     talismans-south-park-ontology-explainer:isDetail false ;
@@ -22764,7 +22771,7 @@ talismans-south-park-ontology-explainer:Shelly-attends-NorthParkHigh a owl:Named
     talismans-south-park-ontology-explainer:graph talismans-south-park-ontology-explainer:south-park ;
     talismans-south-park-ontology-explainer:subject talismans-south-park-ontology-explainer:Things-Shelly ;
     talismans-south-park-ontology-explainer:property talismans-south-park-ontology-explainer:attends ;
-    talismans-south-park-ontology-explainer:objectThing talismans-south-park-ontology-explainer:NorthParkHigh ;
+    talismans-south-park-ontology-explainer:objectThing talismans-south-park-ontology-explainer:Things-NorthParkHigh ;
     talismans-south-park-ontology-explainer:isListed false ;
     talismans-south-park-ontology-explainer:isBuiltIn false ;
     talismans-south-park-ontology-explainer:isDetail false ;
@@ -22778,7 +22785,7 @@ talismans-south-park-ontology-explainer:Kyle-attends-NorthParkHigh a owl:NamedIn
     talismans-south-park-ontology-explainer:graph talismans-south-park-ontology-explainer:south-park ;
     talismans-south-park-ontology-explainer:subject talismans-south-park-ontology-explainer:Things-Kyle ;
     talismans-south-park-ontology-explainer:property talismans-south-park-ontology-explainer:attends ;
-    talismans-south-park-ontology-explainer:objectThing talismans-south-park-ontology-explainer:NorthParkHigh ;
+    talismans-south-park-ontology-explainer:objectThing talismans-south-park-ontology-explainer:Things-NorthParkHigh ;
     talismans-south-park-ontology-explainer:isListed false ;
     talismans-south-park-ontology-explainer:isBuiltIn false ;
     talismans-south-park-ontology-explainer:isDetail false ;
@@ -22792,7 +22799,7 @@ talismans-south-park-ontology-explainer:SouthParkElementary-attends-NorthParkHig
     talismans-south-park-ontology-explainer:graph talismans-south-park-ontology-explainer:south-park ;
     talismans-south-park-ontology-explainer:subject talismans-south-park-ontology-explainer:Things-SouthParkElementary ;
     talismans-south-park-ontology-explainer:property talismans-south-park-ontology-explainer:attends ;
-    talismans-south-park-ontology-explainer:objectThing talismans-south-park-ontology-explainer:NorthParkHigh ;
+    talismans-south-park-ontology-explainer:objectThing talismans-south-park-ontology-explainer:Things-NorthParkHigh ;
     talismans-south-park-ontology-explainer:isListed false ;
     talismans-south-park-ontology-explainer:isBuiltIn false ;
     talismans-south-park-ontology-explainer:isDetail false ;
@@ -22804,7 +22811,7 @@ talismans-south-park-ontology-explainer:NorthParkHigh-attends-Marvin a owl:Named
     erb:key "NorthParkHigh|attends|Marvin" ;
     talismans-south-park-ontology-explainer:statementId "NorthParkHigh|attends|Marvin" ;
     talismans-south-park-ontology-explainer:graph talismans-south-park-ontology-explainer:south-park ;
-    talismans-south-park-ontology-explainer:subject talismans-south-park-ontology-explainer:NorthParkHigh ;
+    talismans-south-park-ontology-explainer:subject talismans-south-park-ontology-explainer:Things-NorthParkHigh ;
     talismans-south-park-ontology-explainer:property talismans-south-park-ontology-explainer:attends ;
     talismans-south-park-ontology-explainer:objectThing talismans-south-park-ontology-explainer:Things-Marvin ;
     talismans-south-park-ontology-explainer:isListed false ;
@@ -22818,7 +22825,7 @@ talismans-south-park-ontology-explainer:NorthParkHigh-attends-Randy a owl:NamedI
     erb:key "NorthParkHigh|attends|Randy" ;
     talismans-south-park-ontology-explainer:statementId "NorthParkHigh|attends|Randy" ;
     talismans-south-park-ontology-explainer:graph talismans-south-park-ontology-explainer:south-park ;
-    talismans-south-park-ontology-explainer:subject talismans-south-park-ontology-explainer:NorthParkHigh ;
+    talismans-south-park-ontology-explainer:subject talismans-south-park-ontology-explainer:Things-NorthParkHigh ;
     talismans-south-park-ontology-explainer:property talismans-south-park-ontology-explainer:attends ;
     talismans-south-park-ontology-explainer:objectThing talismans-south-park-ontology-explainer:Things-Randy ;
     talismans-south-park-ontology-explainer:isListed false ;
@@ -22832,7 +22839,7 @@ talismans-south-park-ontology-explainer:NorthParkHigh-attends-Sharon a owl:Named
     erb:key "NorthParkHigh|attends|Sharon" ;
     talismans-south-park-ontology-explainer:statementId "NorthParkHigh|attends|Sharon" ;
     talismans-south-park-ontology-explainer:graph talismans-south-park-ontology-explainer:south-park ;
-    talismans-south-park-ontology-explainer:subject talismans-south-park-ontology-explainer:NorthParkHigh ;
+    talismans-south-park-ontology-explainer:subject talismans-south-park-ontology-explainer:Things-NorthParkHigh ;
     talismans-south-park-ontology-explainer:property talismans-south-park-ontology-explainer:attends ;
     talismans-south-park-ontology-explainer:objectThing talismans-south-park-ontology-explainer:Things-Sharon ;
     talismans-south-park-ontology-explainer:isListed false ;
@@ -22846,7 +22853,7 @@ talismans-south-park-ontology-explainer:NorthParkHigh-attends-Stan a owl:NamedIn
     erb:key "NorthParkHigh|attends|Stan" ;
     talismans-south-park-ontology-explainer:statementId "NorthParkHigh|attends|Stan" ;
     talismans-south-park-ontology-explainer:graph talismans-south-park-ontology-explainer:south-park ;
-    talismans-south-park-ontology-explainer:subject talismans-south-park-ontology-explainer:NorthParkHigh ;
+    talismans-south-park-ontology-explainer:subject talismans-south-park-ontology-explainer:Things-NorthParkHigh ;
     talismans-south-park-ontology-explainer:property talismans-south-park-ontology-explainer:attends ;
     talismans-south-park-ontology-explainer:objectThing talismans-south-park-ontology-explainer:Things-Stan ;
     talismans-south-park-ontology-explainer:isListed false ;
@@ -22860,7 +22867,7 @@ talismans-south-park-ontology-explainer:NorthParkHigh-attends-Shelly a owl:Named
     erb:key "NorthParkHigh|attends|Shelly" ;
     talismans-south-park-ontology-explainer:statementId "NorthParkHigh|attends|Shelly" ;
     talismans-south-park-ontology-explainer:graph talismans-south-park-ontology-explainer:south-park ;
-    talismans-south-park-ontology-explainer:subject talismans-south-park-ontology-explainer:NorthParkHigh ;
+    talismans-south-park-ontology-explainer:subject talismans-south-park-ontology-explainer:Things-NorthParkHigh ;
     talismans-south-park-ontology-explainer:property talismans-south-park-ontology-explainer:attends ;
     talismans-south-park-ontology-explainer:objectThing talismans-south-park-ontology-explainer:Things-Shelly ;
     talismans-south-park-ontology-explainer:isListed false ;
@@ -22874,7 +22881,7 @@ talismans-south-park-ontology-explainer:NorthParkHigh-attends-Kyle a owl:NamedIn
     erb:key "NorthParkHigh|attends|Kyle" ;
     talismans-south-park-ontology-explainer:statementId "NorthParkHigh|attends|Kyle" ;
     talismans-south-park-ontology-explainer:graph talismans-south-park-ontology-explainer:south-park ;
-    talismans-south-park-ontology-explainer:subject talismans-south-park-ontology-explainer:NorthParkHigh ;
+    talismans-south-park-ontology-explainer:subject talismans-south-park-ontology-explainer:Things-NorthParkHigh ;
     talismans-south-park-ontology-explainer:property talismans-south-park-ontology-explainer:attends ;
     talismans-south-park-ontology-explainer:objectThing talismans-south-park-ontology-explainer:Things-Kyle ;
     talismans-south-park-ontology-explainer:isListed false ;
@@ -22888,7 +22895,7 @@ talismans-south-park-ontology-explainer:NorthParkHigh-attends-SouthParkElementar
     erb:key "NorthParkHigh|attends|SouthParkElementary" ;
     talismans-south-park-ontology-explainer:statementId "NorthParkHigh|attends|SouthParkElementary" ;
     talismans-south-park-ontology-explainer:graph talismans-south-park-ontology-explainer:south-park ;
-    talismans-south-park-ontology-explainer:subject talismans-south-park-ontology-explainer:NorthParkHigh ;
+    talismans-south-park-ontology-explainer:subject talismans-south-park-ontology-explainer:Things-NorthParkHigh ;
     talismans-south-park-ontology-explainer:property talismans-south-park-ontology-explainer:attends ;
     talismans-south-park-ontology-explainer:objectThing talismans-south-park-ontology-explainer:Things-SouthParkElementary ;
     talismans-south-park-ontology-explainer:isListed false ;
@@ -22904,7 +22911,7 @@ talismans-south-park-ontology-explainer:Marvin-isGrandparentOf-NorthParkHigh a o
     talismans-south-park-ontology-explainer:graph talismans-south-park-ontology-explainer:south-park ;
     talismans-south-park-ontology-explainer:subject talismans-south-park-ontology-explainer:Things-Marvin ;
     talismans-south-park-ontology-explainer:property talismans-south-park-ontology-explainer:isGrandparentOf ;
-    talismans-south-park-ontology-explainer:objectThing talismans-south-park-ontology-explainer:NorthParkHigh ;
+    talismans-south-park-ontology-explainer:objectThing talismans-south-park-ontology-explainer:Things-NorthParkHigh ;
     talismans-south-park-ontology-explainer:isListed false ;
     talismans-south-park-ontology-explainer:isBuiltIn false ;
     talismans-south-park-ontology-explainer:isDetail false ;
@@ -22918,7 +22925,7 @@ talismans-south-park-ontology-explainer:Randy-isGrandparentOf-NorthParkHigh a ow
     talismans-south-park-ontology-explainer:graph talismans-south-park-ontology-explainer:south-park ;
     talismans-south-park-ontology-explainer:subject talismans-south-park-ontology-explainer:Things-Randy ;
     talismans-south-park-ontology-explainer:property talismans-south-park-ontology-explainer:isGrandparentOf ;
-    talismans-south-park-ontology-explainer:objectThing talismans-south-park-ontology-explainer:NorthParkHigh ;
+    talismans-south-park-ontology-explainer:objectThing talismans-south-park-ontology-explainer:Things-NorthParkHigh ;
     talismans-south-park-ontology-explainer:isListed false ;
     talismans-south-park-ontology-explainer:isBuiltIn false ;
     talismans-south-park-ontology-explainer:isDetail false ;
@@ -22932,7 +22939,7 @@ talismans-south-park-ontology-explainer:Sharon-isGrandparentOf-NorthParkHigh a o
     talismans-south-park-ontology-explainer:graph talismans-south-park-ontology-explainer:south-park ;
     talismans-south-park-ontology-explainer:subject talismans-south-park-ontology-explainer:Things-Sharon ;
     talismans-south-park-ontology-explainer:property talismans-south-park-ontology-explainer:isGrandparentOf ;
-    talismans-south-park-ontology-explainer:objectThing talismans-south-park-ontology-explainer:NorthParkHigh ;
+    talismans-south-park-ontology-explainer:objectThing talismans-south-park-ontology-explainer:Things-NorthParkHigh ;
     talismans-south-park-ontology-explainer:isListed false ;
     talismans-south-park-ontology-explainer:isBuiltIn false ;
     talismans-south-park-ontology-explainer:isDetail false ;
@@ -22946,7 +22953,7 @@ talismans-south-park-ontology-explainer:Stan-isGrandparentOf-NorthParkHigh a owl
     talismans-south-park-ontology-explainer:graph talismans-south-park-ontology-explainer:south-park ;
     talismans-south-park-ontology-explainer:subject talismans-south-park-ontology-explainer:Things-Stan ;
     talismans-south-park-ontology-explainer:property talismans-south-park-ontology-explainer:isGrandparentOf ;
-    talismans-south-park-ontology-explainer:objectThing talismans-south-park-ontology-explainer:NorthParkHigh ;
+    talismans-south-park-ontology-explainer:objectThing talismans-south-park-ontology-explainer:Things-NorthParkHigh ;
     talismans-south-park-ontology-explainer:isListed false ;
     talismans-south-park-ontology-explainer:isBuiltIn false ;
     talismans-south-park-ontology-explainer:isDetail false ;
@@ -22960,7 +22967,7 @@ talismans-south-park-ontology-explainer:Shelly-isGrandparentOf-NorthParkHigh a o
     talismans-south-park-ontology-explainer:graph talismans-south-park-ontology-explainer:south-park ;
     talismans-south-park-ontology-explainer:subject talismans-south-park-ontology-explainer:Things-Shelly ;
     talismans-south-park-ontology-explainer:property talismans-south-park-ontology-explainer:isGrandparentOf ;
-    talismans-south-park-ontology-explainer:objectThing talismans-south-park-ontology-explainer:NorthParkHigh ;
+    talismans-south-park-ontology-explainer:objectThing talismans-south-park-ontology-explainer:Things-NorthParkHigh ;
     talismans-south-park-ontology-explainer:isListed false ;
     talismans-south-park-ontology-explainer:isBuiltIn false ;
     talismans-south-park-ontology-explainer:isDetail false ;
@@ -22974,7 +22981,7 @@ talismans-south-park-ontology-explainer:Kyle-isGrandparentOf-NorthParkHigh a owl
     talismans-south-park-ontology-explainer:graph talismans-south-park-ontology-explainer:south-park ;
     talismans-south-park-ontology-explainer:subject talismans-south-park-ontology-explainer:Things-Kyle ;
     talismans-south-park-ontology-explainer:property talismans-south-park-ontology-explainer:isGrandparentOf ;
-    talismans-south-park-ontology-explainer:objectThing talismans-south-park-ontology-explainer:NorthParkHigh ;
+    talismans-south-park-ontology-explainer:objectThing talismans-south-park-ontology-explainer:Things-NorthParkHigh ;
     talismans-south-park-ontology-explainer:isListed false ;
     talismans-south-park-ontology-explainer:isBuiltIn false ;
     talismans-south-park-ontology-explainer:isDetail false ;
@@ -22988,7 +22995,7 @@ talismans-south-park-ontology-explainer:SouthParkElementary-isGrandparentOf-Nort
     talismans-south-park-ontology-explainer:graph talismans-south-park-ontology-explainer:south-park ;
     talismans-south-park-ontology-explainer:subject talismans-south-park-ontology-explainer:Things-SouthParkElementary ;
     talismans-south-park-ontology-explainer:property talismans-south-park-ontology-explainer:isGrandparentOf ;
-    talismans-south-park-ontology-explainer:objectThing talismans-south-park-ontology-explainer:NorthParkHigh ;
+    talismans-south-park-ontology-explainer:objectThing talismans-south-park-ontology-explainer:Things-NorthParkHigh ;
     talismans-south-park-ontology-explainer:isListed false ;
     talismans-south-park-ontology-explainer:isBuiltIn false ;
     talismans-south-park-ontology-explainer:isDetail false ;
@@ -23000,7 +23007,7 @@ talismans-south-park-ontology-explainer:NorthParkHigh-isGrandparentOf-Marvin a o
     erb:key "NorthParkHigh|isGrandparentOf|Marvin" ;
     talismans-south-park-ontology-explainer:statementId "NorthParkHigh|isGrandparentOf|Marvin" ;
     talismans-south-park-ontology-explainer:graph talismans-south-park-ontology-explainer:south-park ;
-    talismans-south-park-ontology-explainer:subject talismans-south-park-ontology-explainer:NorthParkHigh ;
+    talismans-south-park-ontology-explainer:subject talismans-south-park-ontology-explainer:Things-NorthParkHigh ;
     talismans-south-park-ontology-explainer:property talismans-south-park-ontology-explainer:isGrandparentOf ;
     talismans-south-park-ontology-explainer:objectThing talismans-south-park-ontology-explainer:Things-Marvin ;
     talismans-south-park-ontology-explainer:isListed false ;
@@ -23014,7 +23021,7 @@ talismans-south-park-ontology-explainer:NorthParkHigh-isGrandparentOf-Randy a ow
     erb:key "NorthParkHigh|isGrandparentOf|Randy" ;
     talismans-south-park-ontology-explainer:statementId "NorthParkHigh|isGrandparentOf|Randy" ;
     talismans-south-park-ontology-explainer:graph talismans-south-park-ontology-explainer:south-park ;
-    talismans-south-park-ontology-explainer:subject talismans-south-park-ontology-explainer:NorthParkHigh ;
+    talismans-south-park-ontology-explainer:subject talismans-south-park-ontology-explainer:Things-NorthParkHigh ;
     talismans-south-park-ontology-explainer:property talismans-south-park-ontology-explainer:isGrandparentOf ;
     talismans-south-park-ontology-explainer:objectThing talismans-south-park-ontology-explainer:Things-Randy ;
     talismans-south-park-ontology-explainer:isListed false ;
@@ -23028,7 +23035,7 @@ talismans-south-park-ontology-explainer:NorthParkHigh-isGrandparentOf-Sharon a o
     erb:key "NorthParkHigh|isGrandparentOf|Sharon" ;
     talismans-south-park-ontology-explainer:statementId "NorthParkHigh|isGrandparentOf|Sharon" ;
     talismans-south-park-ontology-explainer:graph talismans-south-park-ontology-explainer:south-park ;
-    talismans-south-park-ontology-explainer:subject talismans-south-park-ontology-explainer:NorthParkHigh ;
+    talismans-south-park-ontology-explainer:subject talismans-south-park-ontology-explainer:Things-NorthParkHigh ;
     talismans-south-park-ontology-explainer:property talismans-south-park-ontology-explainer:isGrandparentOf ;
     talismans-south-park-ontology-explainer:objectThing talismans-south-park-ontology-explainer:Things-Sharon ;
     talismans-south-park-ontology-explainer:isListed false ;
@@ -23042,7 +23049,7 @@ talismans-south-park-ontology-explainer:NorthParkHigh-isGrandparentOf-Stan a owl
     erb:key "NorthParkHigh|isGrandparentOf|Stan" ;
     talismans-south-park-ontology-explainer:statementId "NorthParkHigh|isGrandparentOf|Stan" ;
     talismans-south-park-ontology-explainer:graph talismans-south-park-ontology-explainer:south-park ;
-    talismans-south-park-ontology-explainer:subject talismans-south-park-ontology-explainer:NorthParkHigh ;
+    talismans-south-park-ontology-explainer:subject talismans-south-park-ontology-explainer:Things-NorthParkHigh ;
     talismans-south-park-ontology-explainer:property talismans-south-park-ontology-explainer:isGrandparentOf ;
     talismans-south-park-ontology-explainer:objectThing talismans-south-park-ontology-explainer:Things-Stan ;
     talismans-south-park-ontology-explainer:isListed false ;
@@ -23056,7 +23063,7 @@ talismans-south-park-ontology-explainer:NorthParkHigh-isGrandparentOf-Shelly a o
     erb:key "NorthParkHigh|isGrandparentOf|Shelly" ;
     talismans-south-park-ontology-explainer:statementId "NorthParkHigh|isGrandparentOf|Shelly" ;
     talismans-south-park-ontology-explainer:graph talismans-south-park-ontology-explainer:south-park ;
-    talismans-south-park-ontology-explainer:subject talismans-south-park-ontology-explainer:NorthParkHigh ;
+    talismans-south-park-ontology-explainer:subject talismans-south-park-ontology-explainer:Things-NorthParkHigh ;
     talismans-south-park-ontology-explainer:property talismans-south-park-ontology-explainer:isGrandparentOf ;
     talismans-south-park-ontology-explainer:objectThing talismans-south-park-ontology-explainer:Things-Shelly ;
     talismans-south-park-ontology-explainer:isListed false ;
@@ -23070,7 +23077,7 @@ talismans-south-park-ontology-explainer:NorthParkHigh-isGrandparentOf-Kyle a owl
     erb:key "NorthParkHigh|isGrandparentOf|Kyle" ;
     talismans-south-park-ontology-explainer:statementId "NorthParkHigh|isGrandparentOf|Kyle" ;
     talismans-south-park-ontology-explainer:graph talismans-south-park-ontology-explainer:south-park ;
-    talismans-south-park-ontology-explainer:subject talismans-south-park-ontology-explainer:NorthParkHigh ;
+    talismans-south-park-ontology-explainer:subject talismans-south-park-ontology-explainer:Things-NorthParkHigh ;
     talismans-south-park-ontology-explainer:property talismans-south-park-ontology-explainer:isGrandparentOf ;
     talismans-south-park-ontology-explainer:objectThing talismans-south-park-ontology-explainer:Things-Kyle ;
     talismans-south-park-ontology-explainer:isListed false ;
@@ -23084,7 +23091,7 @@ talismans-south-park-ontology-explainer:NorthParkHigh-isGrandparentOf-SouthParkE
     erb:key "NorthParkHigh|isGrandparentOf|SouthParkElementary" ;
     talismans-south-park-ontology-explainer:statementId "NorthParkHigh|isGrandparentOf|SouthParkElementary" ;
     talismans-south-park-ontology-explainer:graph talismans-south-park-ontology-explainer:south-park ;
-    talismans-south-park-ontology-explainer:subject talismans-south-park-ontology-explainer:NorthParkHigh ;
+    talismans-south-park-ontology-explainer:subject talismans-south-park-ontology-explainer:Things-NorthParkHigh ;
     talismans-south-park-ontology-explainer:property talismans-south-park-ontology-explainer:isGrandparentOf ;
     talismans-south-park-ontology-explainer:objectThing talismans-south-park-ontology-explainer:Things-SouthParkElementary ;
     talismans-south-park-ontology-explainer:isListed false ;
@@ -23100,7 +23107,7 @@ talismans-south-park-ontology-explainer:Marvin-isAncestorOf-NorthParkHigh a owl:
     talismans-south-park-ontology-explainer:graph talismans-south-park-ontology-explainer:south-park ;
     talismans-south-park-ontology-explainer:subject talismans-south-park-ontology-explainer:Things-Marvin ;
     talismans-south-park-ontology-explainer:property talismans-south-park-ontology-explainer:isAncestorOf ;
-    talismans-south-park-ontology-explainer:objectThing talismans-south-park-ontology-explainer:NorthParkHigh ;
+    talismans-south-park-ontology-explainer:objectThing talismans-south-park-ontology-explainer:Things-NorthParkHigh ;
     talismans-south-park-ontology-explainer:isListed false ;
     talismans-south-park-ontology-explainer:isBuiltIn false ;
     talismans-south-park-ontology-explainer:isDetail false ;
@@ -23114,7 +23121,7 @@ talismans-south-park-ontology-explainer:Randy-isAncestorOf-NorthParkHigh a owl:N
     talismans-south-park-ontology-explainer:graph talismans-south-park-ontology-explainer:south-park ;
     talismans-south-park-ontology-explainer:subject talismans-south-park-ontology-explainer:Things-Randy ;
     talismans-south-park-ontology-explainer:property talismans-south-park-ontology-explainer:isAncestorOf ;
-    talismans-south-park-ontology-explainer:objectThing talismans-south-park-ontology-explainer:NorthParkHigh ;
+    talismans-south-park-ontology-explainer:objectThing talismans-south-park-ontology-explainer:Things-NorthParkHigh ;
     talismans-south-park-ontology-explainer:isListed false ;
     talismans-south-park-ontology-explainer:isBuiltIn false ;
     talismans-south-park-ontology-explainer:isDetail false ;
@@ -23128,7 +23135,7 @@ talismans-south-park-ontology-explainer:Sharon-isAncestorOf-NorthParkHigh a owl:
     talismans-south-park-ontology-explainer:graph talismans-south-park-ontology-explainer:south-park ;
     talismans-south-park-ontology-explainer:subject talismans-south-park-ontology-explainer:Things-Sharon ;
     talismans-south-park-ontology-explainer:property talismans-south-park-ontology-explainer:isAncestorOf ;
-    talismans-south-park-ontology-explainer:objectThing talismans-south-park-ontology-explainer:NorthParkHigh ;
+    talismans-south-park-ontology-explainer:objectThing talismans-south-park-ontology-explainer:Things-NorthParkHigh ;
     talismans-south-park-ontology-explainer:isListed false ;
     talismans-south-park-ontology-explainer:isBuiltIn false ;
     talismans-south-park-ontology-explainer:isDetail false ;
@@ -23142,7 +23149,7 @@ talismans-south-park-ontology-explainer:Stan-isAncestorOf-NorthParkHigh a owl:Na
     talismans-south-park-ontology-explainer:graph talismans-south-park-ontology-explainer:south-park ;
     talismans-south-park-ontology-explainer:subject talismans-south-park-ontology-explainer:Things-Stan ;
     talismans-south-park-ontology-explainer:property talismans-south-park-ontology-explainer:isAncestorOf ;
-    talismans-south-park-ontology-explainer:objectThing talismans-south-park-ontology-explainer:NorthParkHigh ;
+    talismans-south-park-ontology-explainer:objectThing talismans-south-park-ontology-explainer:Things-NorthParkHigh ;
     talismans-south-park-ontology-explainer:isListed false ;
     talismans-south-park-ontology-explainer:isBuiltIn false ;
     talismans-south-park-ontology-explainer:isDetail false ;
@@ -23156,7 +23163,7 @@ talismans-south-park-ontology-explainer:Shelly-isAncestorOf-NorthParkHigh a owl:
     talismans-south-park-ontology-explainer:graph talismans-south-park-ontology-explainer:south-park ;
     talismans-south-park-ontology-explainer:subject talismans-south-park-ontology-explainer:Things-Shelly ;
     talismans-south-park-ontology-explainer:property talismans-south-park-ontology-explainer:isAncestorOf ;
-    talismans-south-park-ontology-explainer:objectThing talismans-south-park-ontology-explainer:NorthParkHigh ;
+    talismans-south-park-ontology-explainer:objectThing talismans-south-park-ontology-explainer:Things-NorthParkHigh ;
     talismans-south-park-ontology-explainer:isListed false ;
     talismans-south-park-ontology-explainer:isBuiltIn false ;
     talismans-south-park-ontology-explainer:isDetail false ;
@@ -23170,7 +23177,7 @@ talismans-south-park-ontology-explainer:Kyle-isAncestorOf-NorthParkHigh a owl:Na
     talismans-south-park-ontology-explainer:graph talismans-south-park-ontology-explainer:south-park ;
     talismans-south-park-ontology-explainer:subject talismans-south-park-ontology-explainer:Things-Kyle ;
     talismans-south-park-ontology-explainer:property talismans-south-park-ontology-explainer:isAncestorOf ;
-    talismans-south-park-ontology-explainer:objectThing talismans-south-park-ontology-explainer:NorthParkHigh ;
+    talismans-south-park-ontology-explainer:objectThing talismans-south-park-ontology-explainer:Things-NorthParkHigh ;
     talismans-south-park-ontology-explainer:isListed false ;
     talismans-south-park-ontology-explainer:isBuiltIn false ;
     talismans-south-park-ontology-explainer:isDetail false ;
@@ -23184,7 +23191,7 @@ talismans-south-park-ontology-explainer:SouthParkElementary-isAncestorOf-NorthPa
     talismans-south-park-ontology-explainer:graph talismans-south-park-ontology-explainer:south-park ;
     talismans-south-park-ontology-explainer:subject talismans-south-park-ontology-explainer:Things-SouthParkElementary ;
     talismans-south-park-ontology-explainer:property talismans-south-park-ontology-explainer:isAncestorOf ;
-    talismans-south-park-ontology-explainer:objectThing talismans-south-park-ontology-explainer:NorthParkHigh ;
+    talismans-south-park-ontology-explainer:objectThing talismans-south-park-ontology-explainer:Things-NorthParkHigh ;
     talismans-south-park-ontology-explainer:isListed false ;
     talismans-south-park-ontology-explainer:isBuiltIn false ;
     talismans-south-park-ontology-explainer:isDetail false ;
@@ -23196,7 +23203,7 @@ talismans-south-park-ontology-explainer:NorthParkHigh-isAncestorOf-Marvin a owl:
     erb:key "NorthParkHigh|isAncestorOf|Marvin" ;
     talismans-south-park-ontology-explainer:statementId "NorthParkHigh|isAncestorOf|Marvin" ;
     talismans-south-park-ontology-explainer:graph talismans-south-park-ontology-explainer:south-park ;
-    talismans-south-park-ontology-explainer:subject talismans-south-park-ontology-explainer:NorthParkHigh ;
+    talismans-south-park-ontology-explainer:subject talismans-south-park-ontology-explainer:Things-NorthParkHigh ;
     talismans-south-park-ontology-explainer:property talismans-south-park-ontology-explainer:isAncestorOf ;
     talismans-south-park-ontology-explainer:objectThing talismans-south-park-ontology-explainer:Things-Marvin ;
     talismans-south-park-ontology-explainer:isListed false ;
@@ -23210,7 +23217,7 @@ talismans-south-park-ontology-explainer:NorthParkHigh-isAncestorOf-Randy a owl:N
     erb:key "NorthParkHigh|isAncestorOf|Randy" ;
     talismans-south-park-ontology-explainer:statementId "NorthParkHigh|isAncestorOf|Randy" ;
     talismans-south-park-ontology-explainer:graph talismans-south-park-ontology-explainer:south-park ;
-    talismans-south-park-ontology-explainer:subject talismans-south-park-ontology-explainer:NorthParkHigh ;
+    talismans-south-park-ontology-explainer:subject talismans-south-park-ontology-explainer:Things-NorthParkHigh ;
     talismans-south-park-ontology-explainer:property talismans-south-park-ontology-explainer:isAncestorOf ;
     talismans-south-park-ontology-explainer:objectThing talismans-south-park-ontology-explainer:Things-Randy ;
     talismans-south-park-ontology-explainer:isListed false ;
@@ -23224,7 +23231,7 @@ talismans-south-park-ontology-explainer:NorthParkHigh-isAncestorOf-Sharon a owl:
     erb:key "NorthParkHigh|isAncestorOf|Sharon" ;
     talismans-south-park-ontology-explainer:statementId "NorthParkHigh|isAncestorOf|Sharon" ;
     talismans-south-park-ontology-explainer:graph talismans-south-park-ontology-explainer:south-park ;
-    talismans-south-park-ontology-explainer:subject talismans-south-park-ontology-explainer:NorthParkHigh ;
+    talismans-south-park-ontology-explainer:subject talismans-south-park-ontology-explainer:Things-NorthParkHigh ;
     talismans-south-park-ontology-explainer:property talismans-south-park-ontology-explainer:isAncestorOf ;
     talismans-south-park-ontology-explainer:objectThing talismans-south-park-ontology-explainer:Things-Sharon ;
     talismans-south-park-ontology-explainer:isListed false ;
@@ -23238,7 +23245,7 @@ talismans-south-park-ontology-explainer:NorthParkHigh-isAncestorOf-Stan a owl:Na
     erb:key "NorthParkHigh|isAncestorOf|Stan" ;
     talismans-south-park-ontology-explainer:statementId "NorthParkHigh|isAncestorOf|Stan" ;
     talismans-south-park-ontology-explainer:graph talismans-south-park-ontology-explainer:south-park ;
-    talismans-south-park-ontology-explainer:subject talismans-south-park-ontology-explainer:NorthParkHigh ;
+    talismans-south-park-ontology-explainer:subject talismans-south-park-ontology-explainer:Things-NorthParkHigh ;
     talismans-south-park-ontology-explainer:property talismans-south-park-ontology-explainer:isAncestorOf ;
     talismans-south-park-ontology-explainer:objectThing talismans-south-park-ontology-explainer:Things-Stan ;
     talismans-south-park-ontology-explainer:isListed false ;
@@ -23252,7 +23259,7 @@ talismans-south-park-ontology-explainer:NorthParkHigh-isAncestorOf-Shelly a owl:
     erb:key "NorthParkHigh|isAncestorOf|Shelly" ;
     talismans-south-park-ontology-explainer:statementId "NorthParkHigh|isAncestorOf|Shelly" ;
     talismans-south-park-ontology-explainer:graph talismans-south-park-ontology-explainer:south-park ;
-    talismans-south-park-ontology-explainer:subject talismans-south-park-ontology-explainer:NorthParkHigh ;
+    talismans-south-park-ontology-explainer:subject talismans-south-park-ontology-explainer:Things-NorthParkHigh ;
     talismans-south-park-ontology-explainer:property talismans-south-park-ontology-explainer:isAncestorOf ;
     talismans-south-park-ontology-explainer:objectThing talismans-south-park-ontology-explainer:Things-Shelly ;
     talismans-south-park-ontology-explainer:isListed false ;
@@ -23266,7 +23273,7 @@ talismans-south-park-ontology-explainer:NorthParkHigh-isAncestorOf-Kyle a owl:Na
     erb:key "NorthParkHigh|isAncestorOf|Kyle" ;
     talismans-south-park-ontology-explainer:statementId "NorthParkHigh|isAncestorOf|Kyle" ;
     talismans-south-park-ontology-explainer:graph talismans-south-park-ontology-explainer:south-park ;
-    talismans-south-park-ontology-explainer:subject talismans-south-park-ontology-explainer:NorthParkHigh ;
+    talismans-south-park-ontology-explainer:subject talismans-south-park-ontology-explainer:Things-NorthParkHigh ;
     talismans-south-park-ontology-explainer:property talismans-south-park-ontology-explainer:isAncestorOf ;
     talismans-south-park-ontology-explainer:objectThing talismans-south-park-ontology-explainer:Things-Kyle ;
     talismans-south-park-ontology-explainer:isListed false ;
@@ -23280,7 +23287,7 @@ talismans-south-park-ontology-explainer:NorthParkHigh-isAncestorOf-SouthParkElem
     erb:key "NorthParkHigh|isAncestorOf|SouthParkElementary" ;
     talismans-south-park-ontology-explainer:statementId "NorthParkHigh|isAncestorOf|SouthParkElementary" ;
     talismans-south-park-ontology-explainer:graph talismans-south-park-ontology-explainer:south-park ;
-    talismans-south-park-ontology-explainer:subject talismans-south-park-ontology-explainer:NorthParkHigh ;
+    talismans-south-park-ontology-explainer:subject talismans-south-park-ontology-explainer:Things-NorthParkHigh ;
     talismans-south-park-ontology-explainer:property talismans-south-park-ontology-explainer:isAncestorOf ;
     talismans-south-park-ontology-explainer:objectThing talismans-south-park-ontology-explainer:Things-SouthParkElementary ;
     talismans-south-park-ontology-explainer:isListed false ;
@@ -23294,7 +23301,7 @@ talismans-south-park-ontology-explainer:NorthParkHigh-isA-Person a owl:NamedIndi
     erb:key "NorthParkHigh|isA|Person" ;
     talismans-south-park-ontology-explainer:statementId "NorthParkHigh|isA|Person" ;
     talismans-south-park-ontology-explainer:graph talismans-south-park-ontology-explainer:south-park ;
-    talismans-south-park-ontology-explainer:subject talismans-south-park-ontology-explainer:NorthParkHigh ;
+    talismans-south-park-ontology-explainer:subject talismans-south-park-ontology-explainer:Things-NorthParkHigh ;
     talismans-south-park-ontology-explainer:property talismans-south-park-ontology-explainer:isA ;
     talismans-south-park-ontology-explainer:objectThing talismans-south-park-ontology-explainer:Person ;
     talismans-south-park-ontology-explainer:isListed false ;
@@ -23308,7 +23315,7 @@ talismans-south-park-ontology-explainer:NorthParkHigh-isA-School a owl:NamedIndi
     erb:key "NorthParkHigh|isA|School" ;
     talismans-south-park-ontology-explainer:statementId "NorthParkHigh|isA|School" ;
     talismans-south-park-ontology-explainer:graph talismans-south-park-ontology-explainer:south-park ;
-    talismans-south-park-ontology-explainer:subject talismans-south-park-ontology-explainer:NorthParkHigh ;
+    talismans-south-park-ontology-explainer:subject talismans-south-park-ontology-explainer:Things-NorthParkHigh ;
     talismans-south-park-ontology-explainer:property talismans-south-park-ontology-explainer:isA ;
     talismans-south-park-ontology-explainer:objectThing talismans-south-park-ontology-explainer:School ;
     talismans-south-park-ontology-explainer:isListed true ;
@@ -23322,7 +23329,7 @@ talismans-south-park-ontology-explainer:NorthParkHigh-isA-Student a owl:NamedInd
     erb:key "NorthParkHigh|isA|Student" ;
     talismans-south-park-ontology-explainer:statementId "NorthParkHigh|isA|Student" ;
     talismans-south-park-ontology-explainer:graph talismans-south-park-ontology-explainer:south-park ;
-    talismans-south-park-ontology-explainer:subject talismans-south-park-ontology-explainer:NorthParkHigh ;
+    talismans-south-park-ontology-explainer:subject talismans-south-park-ontology-explainer:Things-NorthParkHigh ;
     talismans-south-park-ontology-explainer:property talismans-south-park-ontology-explainer:isA ;
     talismans-south-park-ontology-explainer:objectThing talismans-south-park-ontology-explainer:Student ;
     talismans-south-park-ontology-explainer:isListed false ;
@@ -23528,12 +23535,13 @@ talismans-south-park-ontology-explainer:Student a owl:NamedIndividual , talisman
     talismans-south-park-ontology-explainer:sortOrder 10 ;
     talismans-south-park-ontology-explainer:subClassOf "Person" .
 
-talismans-south-park-ontology-explainer:NorthParkHigh a owl:NamedIndividual , talismans-south-park-ontology-explainer:Things ;
+talismans-south-park-ontology-explainer:Things-NorthParkHigh a owl:NamedIndividual , talismans-south-park-ontology-explainer:Things ;
     erb:key "NorthParkHigh" ;
     talismans-south-park-ontology-explainer:thingId "NorthParkHigh" ;
     talismans-south-park-ontology-explainer:label "North Park High" ;
     talismans-south-park-ontology-explainer:kind_Things "individual" ;
-    talismans-south-park-ontology-explainer:sortOrder 8 .
+    talismans-south-park-ontology-explainer:sortOrder 8 ;
+    talismans-south-park-ontology-explainer:portrait talismans-south-park-ontology-explainer:Portraits-NorthParkHigh .
 
 # === Individuals: Vocabularies ===
 

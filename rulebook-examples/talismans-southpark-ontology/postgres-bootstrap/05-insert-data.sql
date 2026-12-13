@@ -103,7 +103,7 @@ INSERT INTO things (thing_id, label, kind, sort_order, portrait, sub_class_of)
 VALUES ('Student', 'Student', 'class', 10, NULL, 'Person') ON CONFLICT (thing_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, sort_order = EXCLUDED.sort_order, portrait = EXCLUDED.portrait, sub_class_of = EXCLUDED.sub_class_of;
 
 INSERT INTO things (thing_id, label, kind, sort_order, portrait, sub_class_of)
-VALUES ('NorthParkHigh', 'North Park High', 'individual', 8, NULL, NULL) ON CONFLICT (thing_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, sort_order = EXCLUDED.sort_order, portrait = EXCLUDED.portrait, sub_class_of = EXCLUDED.sub_class_of;
+VALUES ('NorthParkHigh', 'North Park High', 'individual', 8, 'NorthParkHigh', NULL) ON CONFLICT (thing_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, sort_order = EXCLUDED.sort_order, portrait = EXCLUDED.portrait, sub_class_of = EXCLUDED.sub_class_of;
 
 -- ----------------------------------------------------------------------------
 -- Portraits: The page's Fandom portraits, including those for characters a reader may add.
@@ -146,6 +146,9 @@ VALUES ('Sheila', 'Sheila Broflovski', 'https://southpark.fandom.com/wiki/Sheila
 
 INSERT INTO portraits (portrait_id, display_name, page, image, sort_order)
 VALUES ('Gerald', 'Gerald Broflovski', 'https://southpark.fandom.com/wiki/Gerald_Broflovski', 'https://static.wikia.nocookie.net/southpark/images/3/36/Gerald-broflovski.png/revision/latest', 13) ON CONFLICT (portrait_id) DO UPDATE SET display_name = EXCLUDED.display_name, page = EXCLUDED.page, image = EXCLUDED.image, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO portraits (portrait_id, display_name, page, image, sort_order)
+VALUES ('NorthParkHigh', 'North Park High', NULL, 'data:image/svg+xml,%3Csvg xmlns=''http://www.w3.org/2000/svg'' viewBox=''0 0 120 120''%3E%3Crect width=''120'' height=''120'' fill=''%238ecbff''/%3E%3Crect y=''86'' width=''120'' height=''34'' fill=''%23c8d0da''/%3E%3Crect x=''14'' y=''44'' width=''92'' height=''46'' fill=''%239b4538'' stroke=''%231c2a3a'' stroke-width=''2''/%3E%3Crect x=''10'' y=''34'' width=''100'' height=''14'' fill=''%231c2a3a''/%3E%3Ctext x=''60'' y=''45'' font-family=''sans-serif'' font-size=''9'' font-weight=''700'' fill=''%23fff'' text-anchor=''middle''%3ENORTH PARK HIGH%3C/text%3E%3Crect x=''52'' y=''64'' width=''16'' height=''26'' fill=''%237a4a2b''/%3E%3Crect x=''22'' y=''54'' width=''12'' height=''10'' fill=''%23d6e8ff''/%3E%3Crect x=''22'' y=''70'' width=''12'' height=''10'' fill=''%23d6e8ff''/%3E%3Crect x=''38'' y=''54'' width=''12'' height=''10'' fill=''%23d6e8ff''/%3E%3Crect x=''38'' y=''70'' width=''12'' height=''10'' fill=''%23d6e8ff''/%3E%3Crect x=''82'' y=''54'' width=''12'' height=''10'' fill=''%23d6e8ff''/%3E%3Crect x=''82'' y=''70'' width=''12'' height=''10'' fill=''%23d6e8ff''/%3E%3Crect x=''96'' y=''54'' width=''12'' height=''10'' fill=''%23d6e8ff''/%3E%3Crect x=''96'' y=''70'' width=''12'' height=''10'' fill=''%23d6e8ff''/%3E%3Cline x1=''60'' y1=''34'' x2=''60'' y2=''14'' stroke=''%231c2a3a'' stroke-width=''2''/%3E%3Cpolygon points=''60,14 80,20 60,26'' fill=''%234b32c3''/%3E%3C/svg%3E', 14) ON CONFLICT (portrait_id) DO UPDATE SET display_name = EXCLUDED.display_name, page = EXCLUDED.page, image = EXCLUDED.image, sort_order = EXCLUDED.sort_order;
 
 -- ----------------------------------------------------------------------------
 -- PortraitAliases: The names a portrait answers to. A new thing whose name matches an alias gets that portrait.

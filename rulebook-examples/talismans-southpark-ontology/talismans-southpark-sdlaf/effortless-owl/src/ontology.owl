@@ -1869,7 +1869,7 @@ south-park-ontology-in-sdlaf:Individuals
     rdfs:subClassOf [ a owl:Restriction ; owl:onProperty south-park-ontology-in-sdlaf:portrait ; owl:maxCardinality "1"^^xsd:nonNegativeInteger ] ;
     owl:hasKey ( erb:key ) .
 
-[] a owl:AllDifferent ; owl:distinctMembers ( south-park-ontology-in-sdlaf:Individuals-Marvin south-park-ontology-in-sdlaf:Individuals-Randy south-park-ontology-in-sdlaf:Individuals-Stan south-park-ontology-in-sdlaf:Individuals-Sharon south-park-ontology-in-sdlaf:Individuals-Shelly south-park-ontology-in-sdlaf:Individuals-Kyle south-park-ontology-in-sdlaf:Individuals-SouthParkElementary south-park-ontology-in-sdlaf:NorthParkHigh ) .
+[] a owl:AllDifferent ; owl:distinctMembers ( south-park-ontology-in-sdlaf:Individuals-Marvin south-park-ontology-in-sdlaf:Individuals-Randy south-park-ontology-in-sdlaf:Individuals-Stan south-park-ontology-in-sdlaf:Individuals-Sharon south-park-ontology-in-sdlaf:Individuals-Shelly south-park-ontology-in-sdlaf:Individuals-Kyle south-park-ontology-in-sdlaf:Individuals-SouthParkElementary south-park-ontology-in-sdlaf:Individuals-NorthParkHigh ) .
 
 south-park-ontology-in-sdlaf:Marriages
     rdfs:subClassOf [ a owl:Restriction ; owl:onProperty south-park-ontology-in-sdlaf:reasoning ; owl:someValuesFrom south-park-ontology-in-sdlaf:Reasoning ] ;
@@ -1905,7 +1905,7 @@ south-park-ontology-in-sdlaf:Parenthoods
 south-park-ontology-in-sdlaf:Portraits
     owl:hasKey ( erb:key ) .
 
-[] a owl:AllDifferent ; owl:distinctMembers ( south-park-ontology-in-sdlaf:Portraits-Marvin south-park-ontology-in-sdlaf:Portraits-Randy south-park-ontology-in-sdlaf:Portraits-Sharon south-park-ontology-in-sdlaf:Portraits-Stan south-park-ontology-in-sdlaf:Portraits-Shelly south-park-ontology-in-sdlaf:Portraits-Kyle south-park-ontology-in-sdlaf:Portraits-SouthParkElementary south-park-ontology-in-sdlaf:Kenny south-park-ontology-in-sdlaf:Butters south-park-ontology-in-sdlaf:Ike south-park-ontology-in-sdlaf:Cartman south-park-ontology-in-sdlaf:Sheila south-park-ontology-in-sdlaf:Gerald ) .
+[] a owl:AllDifferent ; owl:distinctMembers ( south-park-ontology-in-sdlaf:Portraits-Marvin south-park-ontology-in-sdlaf:Portraits-Randy south-park-ontology-in-sdlaf:Portraits-Sharon south-park-ontology-in-sdlaf:Portraits-Stan south-park-ontology-in-sdlaf:Portraits-Shelly south-park-ontology-in-sdlaf:Portraits-Kyle south-park-ontology-in-sdlaf:Portraits-SouthParkElementary south-park-ontology-in-sdlaf:Kenny south-park-ontology-in-sdlaf:Butters south-park-ontology-in-sdlaf:Ike south-park-ontology-in-sdlaf:Cartman south-park-ontology-in-sdlaf:Sheila south-park-ontology-in-sdlaf:Gerald south-park-ontology-in-sdlaf:Portraits-NorthParkHigh ) .
 
 south-park-ontology-in-sdlaf:Reasoning
     owl:hasKey ( erb:key ) .

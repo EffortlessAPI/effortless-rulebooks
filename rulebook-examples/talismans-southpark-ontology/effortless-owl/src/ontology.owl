@@ -2394,7 +2394,7 @@ talismans-south-park-ontology-explainer:PortraitAliases
 talismans-south-park-ontology-explainer:Portraits
     owl:hasKey ( erb:key ) .
 
-[] a owl:AllDifferent ; owl:distinctMembers ( talismans-south-park-ontology-explainer:Portraits-Marvin talismans-south-park-ontology-explainer:Portraits-Randy talismans-south-park-ontology-explainer:Portraits-Sharon talismans-south-park-ontology-explainer:Portraits-Stan talismans-south-park-ontology-explainer:Portraits-Shelly talismans-south-park-ontology-explainer:Portraits-Kyle talismans-south-park-ontology-explainer:Portraits-SouthParkElementary talismans-south-park-ontology-explainer:Kenny talismans-south-park-ontology-explainer:Butters talismans-south-park-ontology-explainer:Ike talismans-south-park-ontology-explainer:Cartman talismans-south-park-ontology-explainer:Sheila talismans-south-park-ontology-explainer:Gerald ) .
+[] a owl:AllDifferent ; owl:distinctMembers ( talismans-south-park-ontology-explainer:Portraits-Marvin talismans-south-park-ontology-explainer:Portraits-Randy talismans-south-park-ontology-explainer:Portraits-Sharon talismans-south-park-ontology-explainer:Portraits-Stan talismans-south-park-ontology-explainer:Portraits-Shelly talismans-south-park-ontology-explainer:Portraits-Kyle talismans-south-park-ontology-explainer:Portraits-SouthParkElementary talismans-south-park-ontology-explainer:Kenny talismans-south-park-ontology-explainer:Butters talismans-south-park-ontology-explainer:Ike talismans-south-park-ontology-explainer:Cartman talismans-south-park-ontology-explainer:Sheila talismans-south-park-ontology-explainer:Gerald talismans-south-park-ontology-explainer:Portraits-NorthParkHigh ) .
 
 talismans-south-park-ontology-explainer:Properties
     rdfs:subClassOf [ a owl:Restriction ; owl:onProperty talismans-south-park-ontology-explainer:domainClass ; owl:maxCardinality "1"^^xsd:nonNegativeInteger ] ;
@@ -2479,7 +2479,7 @@ talismans-south-park-ontology-explainer:Things
     rdfs:subClassOf [ a owl:Restriction ; owl:onProperty talismans-south-park-ontology-explainer:portrait ; owl:maxCardinality "1"^^xsd:nonNegativeInteger ] ;
     owl:hasKey ( erb:key ) .
 
-[] a owl:AllDifferent ; owl:distinctMembers ( talismans-south-park-ontology-explainer:Things-Marvin talismans-south-park-ontology-explainer:Things-Randy talismans-south-park-ontology-explainer:Things-Sharon talismans-south-park-ontology-explainer:Things-Stan talismans-south-park-ontology-explainer:Things-Shelly talismans-south-park-ontology-explainer:Things-Kyle talismans-south-park-ontology-explainer:Things-SouthParkElementary talismans-south-park-ontology-explainer:Person talismans-south-park-ontology-explainer:School talismans-south-park-ontology-explainer:Student talismans-south-park-ontology-explainer:NorthParkHigh ) .
+[] a owl:AllDifferent ; owl:distinctMembers ( talismans-south-park-ontology-explainer:Things-Marvin talismans-south-park-ontology-explainer:Things-Randy talismans-south-park-ontology-explainer:Things-Sharon talismans-south-park-ontology-explainer:Things-Stan talismans-south-park-ontology-explainer:Things-Shelly talismans-south-park-ontology-explainer:Things-Kyle talismans-south-park-ontology-explainer:Things-SouthParkElementary talismans-south-park-ontology-explainer:Person talismans-south-park-ontology-explainer:School talismans-south-park-ontology-explainer:Student talismans-south-park-ontology-explainer:Things-NorthParkHigh ) .
 
 talismans-south-park-ontology-explainer:Vocabularies
     owl:hasKey ( erb:key ) .

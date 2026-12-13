@@ -876,7 +876,7 @@ export const erbTables: TableSpec[] = [
     calcs: [],
     lookups: [],
     aggregations: [] },
-  { name: "Portraits", file: "portraits", rulebookRows: 13, fields: portraitsFieldTypes,
+  { name: "Portraits", file: "portraits", rulebookRows: 14, fields: portraitsFieldTypes,
     columns: { portrait_id: "PortraitId", display_name: "DisplayName", page: "Page", image: "Image", sort_order: "SortOrder", name: "Name" },
     stored: ["portrait_id", "display_name", "page", "image", "sort_order"],
     compute: (row: any) => computePortraits(row as PortraitsRow),

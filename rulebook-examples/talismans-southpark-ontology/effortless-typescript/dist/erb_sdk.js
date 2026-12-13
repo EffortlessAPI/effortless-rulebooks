@@ -1631,7 +1631,7 @@ export const erbTables = [
             { field: "count_as_subject", op: "SUM", table: "statements", target: "holds_unit", criteria: [{ range: "subject", kind: "field", field: "thing_id" }] },
             { field: "count_as_object", op: "SUM", table: "statements", target: "holds_unit", criteria: [{ range: "object_thing", kind: "field", field: "thing_id" }] },
         ] },
-    { name: "Portraits", file: "portraits", rulebookRows: 13, fields: portraitsFieldTypes,
+    { name: "Portraits", file: "portraits", rulebookRows: 14, fields: portraitsFieldTypes,
         columns: { portrait_id: "PortraitId", display_name: "DisplayName", page: "Page", image: "Image", sort_order: "SortOrder", name: "Name" },
         stored: ["portrait_id", "display_name", "page", "image", "sort_order"],
         compute: (row) => computePortraits(row),

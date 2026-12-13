@@ -26,7 +26,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {"MetaKey": "version-fact-tables", "ValueType": "array", "StringValue": null, "JsonValue": "[\"Things\", \"Portraits\", \"PortraitAliases\", \"Statements\"]", "Name": "version-fact-tables"},
       {"MetaKey": "version-rule-tables", "ValueType": "array", "StringValue": null, "JsonValue": "[\"Rules\", \"Properties\", \"PropertyAxioms\", \"Vocabularies\", \"VocabularyLinks\", \"Graphs\"]", "Name": "version-rule-tables"},
       {"MetaKey": "rulebook-version", "ValueType": "number", "StringValue": "1", "JsonValue": null, "Name": "rulebook-version"},
-      {"MetaKey": "version-name", "ValueType": "string", "StringValue": "A big school has 2 students", "JsonValue": null, "Name": "version-name"},
+      {"MetaKey": "version-name", "ValueType": "string", "StringValue": "North Park High has a portrait", "JsonValue": null, "Name": "version-name"},
       {"MetaKey": "ontology-form", "ValueType": "string", "StringValue": "concepts-of-an-ontology", "JsonValue": null, "Name": "ontology-form"}
     ]
   },
@@ -47,7 +47,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {"ThingId": "Shelly", "Label": "Shelly", "SortOrder": 5, "Portrait": "Shelly", "SubClassOf": null},
       {"ThingId": "Kyle", "Label": "Kyle", "SortOrder": 6, "Portrait": "Kyle", "SubClassOf": null},
       {"ThingId": "SouthParkElementary", "Label": "South Park Elementary", "SortOrder": 7, "Portrait": "SouthParkElementary", "SubClassOf": null},
-      {"ThingId": "NorthParkHigh", "Label": "North Park High", "SortOrder": 8, "Portrait": null, "SubClassOf": null}
+      {"ThingId": "NorthParkHigh", "Label": "North Park High", "SortOrder": 8, "Portrait": "NorthParkHigh", "SubClassOf": null}
     ]
   },
   "Person": {
@@ -193,7 +193,8 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {"PortraitId": "Ike", "DisplayName": "Ike Broflovski", "Page": "https://southpark.fandom.com/wiki/Ike_Broflovski", "Image": "https://static.wikia.nocookie.net/southpark/images/b/b7/Ike.png/revision/latest", "SortOrder": 10, "Name": "Ike Broflovski"},
       {"PortraitId": "Cartman", "DisplayName": "Eric Cartman", "Page": "https://southpark.fandom.com/wiki/Eric_Cartman", "Image": "https://static.wikia.nocookie.net/southpark/images/c/c4/Eric-cartman.png/revision/latest", "SortOrder": 11, "Name": "Eric Cartman"},
       {"PortraitId": "Sheila", "DisplayName": "Sheila Broflovski", "Page": "https://southpark.fandom.com/wiki/Sheila_Broflovski", "Image": "https://static.wikia.nocookie.net/southparkfanon/images/5/53/SheilaBroflovski.png/revision/latest", "SortOrder": 12, "Name": "Sheila Broflovski"},
-      {"PortraitId": "Gerald", "DisplayName": "Gerald Broflovski", "Page": "https://southpark.fandom.com/wiki/Gerald_Broflovski", "Image": "https://static.wikia.nocookie.net/southpark/images/3/36/Gerald-broflovski.png/revision/latest", "SortOrder": 13, "Name": "Gerald Broflovski"}
+      {"PortraitId": "Gerald", "DisplayName": "Gerald Broflovski", "Page": "https://southpark.fandom.com/wiki/Gerald_Broflovski", "Image": "https://static.wikia.nocookie.net/southpark/images/3/36/Gerald-broflovski.png/revision/latest", "SortOrder": 13, "Name": "Gerald Broflovski"},
+      {"PortraitId": "NorthParkHigh", "DisplayName": "North Park High", "Page": null, "Image": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Crect width='120' height='120' fill='%238ecbff'/%3E%3Crect y='86' width='120' height='34' fill='%23c8d0da'/%3E%3Crect x='14' y='44' width='92' height='46' fill='%239b4538' stroke='%231c2a3a' stroke-width='2'/%3E%3Crect x='10' y='34' width='100' height='14' fill='%231c2a3a'/%3E%3Ctext x='60' y='45' font-family='sans-serif' font-size='9' font-weight='700' fill='%23fff' text-anchor='middle'%3ENORTH PARK HIGH%3C/text%3E%3Crect x='52' y='64' width='16' height='26' fill='%237a4a2b'/%3E%3Crect x='22' y='54' width='12' height='10' fill='%23d6e8ff'/%3E%3Crect x='22' y='70' width='12' height='10' fill='%23d6e8ff'/%3E%3Crect x='38' y='54' width='12' height='10' fill='%23d6e8ff'/%3E%3Crect x='38' y='70' width='12' height='10' fill='%23d6e8ff'/%3E%3Crect x='82' y='54' width='12' height='10' fill='%23d6e8ff'/%3E%3Crect x='82' y='70' width='12' height='10' fill='%23d6e8ff'/%3E%3Crect x='96' y='54' width='12' height='10' fill='%23d6e8ff'/%3E%3Crect x='96' y='70' width='12' height='10' fill='%23d6e8ff'/%3E%3Cline x1='60' y1='34' x2='60' y2='14' stroke='%231c2a3a' stroke-width='2'/%3E%3Cpolygon points='60,14 80,20 60,26' fill='%234b32c3'/%3E%3C/svg%3E", "SortOrder": 14, "Name": "North Park High"}
     ]
   },
   "ERBTables": {
@@ -1932,4 +1933,4 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "ERBFields": "ERB field"
     }
   }
-}, stamp: "f2c99e6fa63db879" };
+}, stamp: "d41a0554bba692fc" };
