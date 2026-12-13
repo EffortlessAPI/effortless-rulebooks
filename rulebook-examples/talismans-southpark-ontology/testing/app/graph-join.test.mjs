@@ -1,7 +1,6 @@
-// A portrait nobody wears yet can join the town (owner, 2026-12-13: "a list of portraits and then add a new individual with that portrait pre-selected if they
-// have not joined the town yet"): under the town's graph the portraits that no individual has wait in a row, and one click adds a new individual who wears it.
-// The portraits are rows of the portraits table (FactPatterns kind portraits) and the person a row of the individuals', stated back as her fact; nothing is
-// named in the page.
+// The graph beside a stop has three buttons (owner, 2026-12-13): Clear graph (her page's own button: every fact off), Everyone leaves town, and Move to town, which
+// opens the list of the portraits nobody wears yet (big, and not there until it is asked for); one click on a portrait adds a new individual wearing it. The
+// portraits are rows of the portraits table (FactPatterns kind portraits) and the person a row of the individuals', stated back as her fact.
 //
 // Run: node --test testing/app/graph-join.test.mjs
 import test from 'node:test';
@@ -10,32 +9,51 @@ import { startApp } from '../her-app/lib.mjs';
 import { openPage } from './browser.mjs';
 
 const PORT = 43392;
+const visible = (selector) => `(() => { const e = document.querySelector('${selector}'); if (!e) return false; const r = e.getBoundingClientRect(); return r.width > 0 && r.height > 0; })()`;
+const centre = (selector) => `(() => { const r = document.querySelector('${selector}').getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; })()`;
 
-test('portraits nobody wears wait under the graph, and one click adds a new individual wearing it', async () => {
+test('Move to town opens the list of portraits nobody wears; Clear graph switches the facts off; Everyone leaves town empties it', async () => {
   const app = await startApp({ engine: 'typescript', port: PORT });
   const page = await openPage(`http://127.0.0.1:${PORT}/sdlaf.html?frame=graph&backend=typescript`);
   try {
     await page.size(1300, 1100);
     await page.until(`document.querySelector('#graph [data-node="Randy"]')`, 'the graph');
-    const waiting = await page.run(`[...document.querySelectorAll('#graph [data-join]')].map((g) => g.dataset.join)`);
     const view = await app.api('GET', '/api/sdlaf');
     const worn = new Set(view.tables.Individuals.rows.map((r) => r.Portrait).filter(Boolean));
     const unworn = view.tables.Portraits.rows.filter((r) => !worn.has(r.PortraitId)).map((r) => r.PortraitId);
     assert.ok(unworn.length >= 2, 'the seed has portraits nobody wears');
-    assert.deepEqual(waiting, unworn, 'every portrait nobody wears waits, in its own order, and no other');
-    assert.ok(!waiting.includes('Randy'), 'a portrait somebody wears does not');
-    assert.ok((await page.run(`document.querySelector('#graph [data-join="${waiting[0]}"] title').textContent`)).startsWith('Add '), 'each says what a click does');
 
-    const first = waiting[0], name = view.tables.Portraits.rows.find((r) => r.PortraitId === first).DisplayName.split(' ')[0];
-    const [x, y] = await page.run(`(() => { const r = document.querySelector('#graph [data-join="${first}"] .rim').getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; })()`);
-    await page.click(x, y);
-    await page.until(`document.querySelector('#graph [data-node="${name}"]') && !document.querySelector('#graph [data-join="${first}"]')`, `${name} joins and leaves the row`);
-    assert.equal(await page.run(`document.querySelectorAll('#graph [data-join]').length`), unworn.length - 1, 'one fewer waits');
-    // The person is the town's, wearing that portrait, and is the ontology's too (stated back as her fact).
+    // The big list is not there all the time: a button opens it, and it shows exactly the portraits nobody wears.
+    assert.equal(await page.run(visible('#join-pop')), false, 'the list of portraits is not drawn until it is asked for');
+    assert.equal(await page.run(`document.querySelector('#join-open b').textContent`), String(unworn.length), 'the button says how many wait');
+    const [ox, oy] = await page.run(centre('#join-open'));
+    await page.click(ox, oy);
+    assert.equal(await page.run(visible('#join-pop')), true, 'Move to town opens it');
+    assert.deepEqual(await page.run(`[...document.querySelectorAll('#join-pop [data-join]')].map((b) => b.dataset.join)`), unworn, 'every portrait nobody wears, in its own order, and no other');
+    // One click adds that person, wearing it; the list stays open for the next.
+    const first = unworn[0], name = first.replace(/([a-z0-9])([A-Z])/g, '$1 $2');
+    const [px, py] = await page.run(centre(`#join-pop [data-join="${first}"]`));
+    await page.click(px, py);
+    await page.until(`document.querySelector('#graph [data-node="${first}"]') && !document.querySelector('#join-pop [data-join="${first}"]')`, `${name} joins and leaves the list`);
+    assert.equal(await page.run(visible('#join-pop')), true, 'the list stays open: several can join');
     const after = await app.api('GET', '/api/sdlaf');
-    const made = after.tables.Individuals.rows.find((r) => r.Label === name);
-    assert.ok(made && made.Portrait === first, `${name} wears ${first}`);
-    const things = await app.api('GET', '/api/admin/tables/Things');
-    assert.ok(things.rows.some((r) => r.Label === name && r.Portrait === first), 'and so does the ontology\'s individual');
+    assert.ok(after.tables.Individuals.rows.some((r) => r.Label === name && r.Portrait === first), `${name} wears ${first}`);
+    assert.ok((await app.api('GET', '/api/admin/tables/Things')).rows.some((r) => r.Label === name && r.Portrait === first), 'and is the ontology\'s individual too');
+    // Escape (or a click anywhere else) puts the list away.
+    await page.run(`document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' })); true`);
+    assert.equal(await page.run(visible('#join-pop')), false, 'Escape closes it');
+
+    // Clear graph: every fact off, nobody leaves.
+    const [cx, cy] = await page.run(centre('#graph-clear'));
+    await page.click(cx, cy);
+    await page.until(`(() => { const c = document.querySelector('#headline'); return c && /Stated facts\\s*0/.test(c.textContent.replace(/\\s+/g, ' ')); })()`, 'no stated fact is on');
+    assert.ok(await page.run(`document.querySelectorAll('#graph [data-node="Randy"]').length === 1`), 'and Randy is still in town');
+
+    // Everyone leaves town: nobody is left, and every portrait can join.
+    const [lx, ly] = await page.run(centre('#leave-all'));
+    await page.click(lx, ly);
+    await page.until(`document.querySelectorAll('#graph [data-node]').length === 0`, 'nobody is left in town');
+    assert.equal(await page.run(`document.querySelector('#join-open b').textContent`), String(view.tables.Portraits.rows.length), 'and every portrait can join');
+    assert.equal((await app.api('GET', '/api/sdlaf')).tables.Individuals.rows.length, 0, 'the town has nobody');
   } finally { await page.close(); app.stop(); }
 });

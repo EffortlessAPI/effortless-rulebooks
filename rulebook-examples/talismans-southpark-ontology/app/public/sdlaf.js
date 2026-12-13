@@ -367,9 +367,6 @@
       waiting.forEach((id, i) => { pos[id] = [42 + (i % per) * 84 + (W - 40 - Math.min(per, waiting.length) * 84) / 2, benchTop + 52 + Math.floor(i / per) * 84]; });
       H = benchTop + 30 + Math.ceil(waiting.length / per) * 84;
     }
-    // Portraits nobody wears yet wait under the picture, to join the town with one click (and their portrait already chosen).
-    const joiners = joinable(), joinTop = H, perJoin = Math.max(1, Math.floor((W - 40) / 84));
-    if (joiners.length) H = joinTop + 36 + Math.ceil(joiners.length / perJoin) * 84;
     // The picture grows downward to hold whoever is dragged below it (and shrinks back when they are brought up again).
     for (const id of ids) if (moved[id]) H = Math.max(H, Math.min(2400, moved[id][1] + radius[id] + 36));
     for (const id of ids) {
@@ -487,16 +484,7 @@
         `<title>${esc([row.Label, ...known].join(' · '))}</title>${face}<circle class="shape" cx="${x}" cy="${y}" r="${r}"/>${letter}` +
         `<text x="${x}" y="${nameY}" text-anchor="middle">${long ? twoLines(row.Label, x) : esc(row.Label)}</text>${kinds}${marks}${more}</g>`;
     });
-    const joinKey = portraitTable().key;
-    const joinStrip = joiners.length ? `<g class="join-strip"><line x1="16" y1="${joinTop + 4}" x2="${W - 16}" y2="${joinTop + 4}"/><text class="join-title" x="16" y="${joinTop + 22}">${esc(T('join-title'))}</text>` +
-      joiners.map((p, i) => {
-        const x = 42 + (i % perJoin) * 84 + (W - 40 - Math.min(perJoin, joiners.length) * 84) / 2, y = joinTop + 56 + Math.floor(i / perJoin) * 84, id = String(p[joinKey]);
-        return `<g class="joinable" data-join="${esc(id)}" tabindex="0" role="button" aria-label="${esc(T('join-add', { name: p.DisplayName }))}"><title>${esc(T('join-add', { name: p.DisplayName }))}</title>` +
-          `<clipPath id="join-${i}" clipPathUnits="userSpaceOnUse"><circle cx="${x}" cy="${y}" r="19"/></clipPath>` +
-          (p.Image ? `<image href="${esc(p.Image)}" x="${x - 20}" y="${y - 20}" width="40" height="40" clip-path="url(#join-${i})" preserveAspectRatio="xMidYMin slice"/>` : '') +
-          `<circle class="rim" cx="${x}" cy="${y}" r="20"/><text x="${x}" y="${y + 33}" text-anchor="middle">${esc(String(p.DisplayName).split(' ')[0])}</text></g>`;
-      }).join('') + '</g>' : '';
-    out += bench + joinStrip + valuesOf;
+    out += bench + valuesOf;
     svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
     svg.setAttribute('preserveAspectRatio', 'xMidYMin meet');       // the picture is at the top of its room, never centred in it
     svg.setAttribute('aria-label', T('aria-graph', { summary: world().Summary }));
@@ -608,9 +596,13 @@
     if (GRAPH && !document.getElementById('graph-bar')) {
       const bar = document.createElement('div');
       bar.id = 'graph-bar'; bar.className = 'graph-bar';
-      bar.innerHTML = `<button type="button" class="pop-open quiet" data-pop="help" aria-expanded="false" title="${esc(T('pop-help'))}" aria-label="${esc(T('pop-help'))}">?</button>`;
+      bar.innerHTML = `<button type="button" id="graph-clear" class="small" title="${esc(T('graph-clear-title'))}">${esc(T('graph-clear'))}</button>` +
+        `<button type="button" id="leave-all" class="small danger" title="${esc(T('leave-all-title'))}">${esc(T('leave-all'))}</button>` +
+        `<span class="join-wrap"><button type="button" id="join-open" class="small" aria-expanded="false" aria-controls="join-pop">${esc(T('join-open'))} <b></b> ▾</button><div id="join-pop" class="join-pop" hidden></div></span>` +
+        `<button type="button" class="pop-open quiet" data-pop="help" aria-expanded="false" title="${esc(T('pop-help'))}" aria-label="${esc(T('pop-help'))}">?</button>`;
       $('headline').after(bar);
     }
+    if (GRAPH) renderJoin();
     // A contradiction is an alarm; so is a conclusion the rounds did not reach (a pending pattern's count), never passed over.
     $('alarms').innerHTML = F.clashes.map((c) => `<div class="alarm">${esc(T('contradiction', { sentence: c.sentence }))}</div>`).join('') +
       kind('pending').filter((p) => w[p.ObjectField] > 0).map((p) => `<div class="alarm pending">${townCount(p.ObjectField, esc(T('incomplete-note', { count: w[p.ObjectField], what: p.Wording })))}</div>`).join('');
@@ -701,17 +693,56 @@
     const p = portraitTable(), link = portraitLink(), worn = new Set(things().rows.map((r) => r[link]).filter((v) => !isBlank(v)).map(String));
     return p.rows.filter((r) => !worn.has(String(r[p.key]))).sort((a, b) => (Number(a.SortOrder) || 0) - (Number(b.SortOrder) || 0));
   }
-  // One of them joins: a new individual with that portrait, named by its first name (the whole name when somebody already has it).
+  // One of them joins: a new individual with that portrait, named as its id is (the cast's own labels are the ids of their portraits).
   function join(portraitId) {
     const p = portraitTable(), row = p.rows.find((r) => String(r[p.key]) === portraitId);
     if (!row) throw new Error(`There is no portrait ${portraitId}`);
-    const first = String(row.DisplayName).split(' ')[0], label = things().rows.some((r) => r.Label === first) ? String(row.DisplayName) : first, edits = [];
+    const label = portraitId.replace(/([a-z0-9])([A-Z])/g, '$1 $2'), edits = [];       // as the cast's own are (Randy, South Park Elementary)
     named(label, edits);
     const made = edits.find((e) => e.op === 'insert' && e.table === things().name);
     if (!made) throw new Error(`${label} is in the town already`);
     made.values[portraitLink()] = portraitId;
     return edit(edits).then(() => say(T('join-done', { name: label })));
   }
+  // Beside a stop, above the graph: clear it (the scenario of her page's own button: every fact off, nobody leaves), take everybody out of the town, and a
+  // button that opens the list of the portraits that could join (big, and out of the way until it is asked for).
+  function renderJoin() {
+    const list = document.getElementById('join-pop'), open = document.getElementById('join-open');
+    if (!list || !open) return;
+    const p = portraitTable(), key = p.key, waiting = joinable();
+    open.querySelector('b').textContent = waiting.length;
+    open.disabled = !waiting.length;
+    if (!waiting.length) list.hidden = true;
+    open.setAttribute('aria-expanded', String(!list.hidden));
+    list.innerHTML = `<h3>${esc(T('join-title'))}</h3><div class="join-grid">` + waiting.map((r) => `<button type="button" class="join-item" data-join="${esc(r[key])}" title="${esc(T('join-add', { name: r.DisplayName }))}">` +
+      `${r.Image ? `<img src="${esc(r.Image)}" alt="" loading="lazy">` : '<span class="join-blank"></span>'}<span>${esc(String(r[key]).replace(/([a-z0-9])([A-Z])/g, '$1 $2'))}</span></button>`).join('') + '</div>';
+  }
+  async function clearGraph() {
+    say('');
+    try { await api('POST', '/api/scenarios/clear/run'); await load(); await H.refresh(); say(T('graph-cleared')); } catch (e) { console.error(e); say(e.message, true); await load(); }
+  }
+  function everyoneLeaves() {
+    const t = things();
+    if (!t.rows.length) return null;
+    return edit(t.rows.map((r) => ({ op: 'remove', table: t.name, key: String(r[t.key]) }))).then(() => say(T('leave-all-done')));
+  }
+  document.addEventListener('click', (e) => {
+    const t = e.target;
+    if (t.closest?.('#graph-clear')) return clearGraph();
+    if (t.closest?.('#leave-all')) return everyoneLeaves();
+    const list = document.getElementById('join-pop'), open = document.getElementById('join-open');
+    if (!list) return null;
+    if (t.closest('#join-open')) {
+      list.style.top = `${Math.round(open.closest('.graph-bar').getBoundingClientRect().bottom + 6)}px`;       // under the buttons, whatever the frame's shape
+      list.hidden = !list.hidden; open.setAttribute('aria-expanded', String(!list.hidden));
+      return null;
+    }
+    const item = t.closest('[data-join]');
+    if (item) return join(item.getAttribute('data-join'));       // the list stays open: several can join
+    if (!t.closest('#join-pop')) { list.hidden = true; open.setAttribute('aria-expanded', 'false'); }
+    return null;
+  });
+  document.addEventListener('keydown', (e) => { const l = document.getElementById('join-pop'); if (e.key === 'Escape' && l && !l.hidden) { l.hidden = true; document.getElementById('join-open')?.setAttribute('aria-expanded', 'false'); } });
   function changePortrait(form) {
     const url = form.querySelector('input[type="text"]').value.trim();
     if (!url) return null;
@@ -1217,7 +1248,6 @@
     const g = e.target.closest('[data-node]');
     if (!g) {
       // Beside a stop, a box drawn on the canvas gathers whoever it holds; a click on it lets go.
-      if (e.target.closest('[data-join]')) return;
       if (GRAPH && e.pointerType !== 'touch' && !e.target.closest('[data-edge]')) {
         const at = svgPoint(e);
         box = { x0: at[0], y0: at[1], sx: e.clientX, sy: e.clientY, el: null };
@@ -1289,8 +1319,6 @@
   });
   // A link clicked: change what it is, or take it away.
   svg.addEventListener('click', (e) => {
-    const joining = e.target.closest('[data-join]');
-    if (joining) return join(joining.getAttribute('data-join'));
     const g = e.target.closest('[data-edge]');
     if (!g || g.dataset.state !== 'stated') return;
     const fact = F.facts.find((f) => f.id === g.dataset.edge && f.state === 'stated');

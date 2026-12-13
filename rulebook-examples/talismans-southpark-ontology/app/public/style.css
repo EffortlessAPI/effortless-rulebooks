@@ -48,14 +48,17 @@ svg#graph { display: block; width: 100%; height: auto; touch-action: pan-y; user
 .node.place .shape { stroke: var(--pine); }
 .node.sel .shape { stroke: var(--flare); stroke-width: 2.5; }
 .node.grouped .shape { stroke: var(--fx, var(--flare)); stroke-width: 3; stroke-dasharray: 6 3; }
-.join-strip line { stroke: var(--line); stroke-dasharray: 3 4; }
-.join-strip .join-title { font: 600 11px var(--body); fill: var(--quiet); }
-.joinable { cursor: pointer; }
-.joinable .rim { fill: none; stroke: var(--quiet); stroke-width: 1.5; stroke-dasharray: 3 3; }
-.joinable text { font: 600 10px var(--body); fill: var(--ink); pointer-events: none; }
-.joinable:hover .rim, .joinable:focus-visible .rim { stroke: var(--fx, var(--flare)); stroke-width: 2.5; stroke-dasharray: none; }
-.joinable image { opacity: 0.85; }
-.joinable:hover image { opacity: 1; }
+.graph-bar { display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: 4px 6px; }
+.graph-bar button.small { padding: 3px 10px; font-size: 0.8rem; border-radius: 999px; white-space: nowrap; }
+.graph-bar button.small b { font-weight: 700; color: var(--fx, var(--ink)); }
+.join-pop { position: fixed; z-index: 40; right: 10px; top: 120px; width: min(560px, calc(100vw - 20px)); max-height: 62vh; overflow: auto; padding: 8px 12px 12px; background: var(--panel); border: 1px solid var(--line); border-radius: 14px; box-shadow: 0 18px 40px -14px rgb(0 0 0 / 0.45); }
+.join-pop[hidden] { display: none; }
+.join-pop h3 { margin: 2px 0 8px; font-size: 0.8rem; color: var(--quiet); font-weight: 600; }
+.join-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(88px, 1fr)); gap: 6px; }
+.join-item { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 6px 4px; border: 1px solid transparent; border-radius: 12px; background: none; cursor: pointer; font-size: 0.8rem; font-weight: 600; color: var(--ink); }
+.join-item img, .join-item .join-blank { width: 58px; height: 58px; border-radius: 50%; object-fit: cover; object-position: top; border: 2px dashed var(--quiet); background: var(--snow); }
+.join-item:hover, .join-item:focus-visible { border-color: var(--fx, var(--flare)); background: var(--snow); }
+.join-item:hover img { border-style: solid; border-color: var(--fx, var(--flare)); }
 .marquee { fill: color-mix(in srgb, var(--fx, var(--flare)) 12%, transparent); stroke: var(--fx, var(--flare)); stroke-width: 1.5; stroke-dasharray: 5 3; pointer-events: none; }
 .node text { font-family: var(--body); font-weight: 600; font-size: 12.5px; fill: var(--ink); pointer-events: none; paint-order: stroke;
   stroke: var(--panel); stroke-width: 4px; stroke-linejoin: round; }
@@ -583,3 +586,5 @@ button.danger { border-color: #b3261e; color: #b3261e; }
 #grid .pin, table.rows :is(th, td):first-child { position: sticky; left: 0; z-index: 2; background: var(--panel); box-shadow: 1px 0 0 var(--line); }
 #grid th.pin, table.rows th:first-child { z-index: 4; }
 #new-row td.pin, table.rows tr.new td:first-child { background: var(--flare-soft, var(--panel)); }
+/* Beside a stop the totals and the graph's buttons share a line, and wrap when the frame is narrow. */
+html.framed-graph .stage-head.stage-head { flex-wrap: wrap; row-gap: 4px; }
