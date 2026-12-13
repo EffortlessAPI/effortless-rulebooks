@@ -703,7 +703,12 @@ store and no rule engine. Its README maps each fact and rule to its field.
   version's own `__meta__` is its content and may predate them); every other table (words, layout) is untouched. After the rows are laid
   `syncCandidates` runs; stated facts it would drop (`lostStated`: no property or person left to stand on) make the take refuse, by name,
   with nothing changed. Known limit: Switch lays a version's `PageTexts` too, so a saved version that predates a new page text lacks it.
-  `testing/app/take-versions.test.mjs`. **No row of the versions page moves when another version becomes current** (owner, 2026-12-11): every
+  `testing/app/take-versions.test.mjs`. **Every row says what its version says about the schools** (owner, 2026-12-12: "make the
+  setting part of the rules, and the count as part of the data side of things ... the data are the facts"): under Rules, how many
+  students make a school big (`Graphs.BigSchoolAtLeast`); under Data, each place somebody attends and how many attend it
+  (`Things.CountAsPlace` where `NodeKind` is `place`), and the unsaved row says the combination a take made. A version is not the live
+  rows, so the default engine computes it over the version's own rows (`saysOfSchools` in `server.js`, the TypeScript engine's
+  `evaluateRows`); the page counts nothing. `testing/app/version-schools.test.mjs`. **No row of the versions page moves when another version becomes current** (owner, 2026-12-11): every
   row holds the same buttons in the same places (on the current row they are `.held`: unseen, inert, with "current" over Switch's), and a
   switch that worked says nothing in the header's tray, whose message would push the list down; the line above the list says it.
 - **What a reader opens with the explainer is the rule, never the sentence that words it** (owner, 2026-11-30: the film

@@ -14,7 +14,7 @@
 <body class="admin">
 <!-- One header on every page (RulebookAdmin.header): the four tabs, Save (with a name for the version), More and the engine. -->
 <div id="app-header"></div>
-<div class="wrap">
+<div class="wrap wide">
   <p class="backline"><a id="back" data-kind="back"></a></p>
   <section class="card effortless versions-page">
     <span class="effortless-tag" data-text="effortless-tag"></span>
@@ -23,7 +23,7 @@
     <p id="current" class="versions-current"></p>
     <p id="locked" class="hint versions-locked" hidden></p>
     <table class="versions-list">
-      <thead><tr><th data-text="versions-col-number"></th><th data-text="versions-col-name"></th><th data-text="versions-col-hash"></th><th data-text="versions-col-saved"></th><th></th></tr></thead>
+      <thead><tr><th data-text="versions-col-number"></th><th data-text="versions-col-name"></th><th id="col-rules" class="says"></th><th id="col-data" class="says"></th><th data-text="versions-col-hash"></th><th data-text="versions-col-saved"></th><th></th></tr></thead>
       <tbody id="list"></tbody>
     </table>
     <p><button type="button" id="reset" class="danger" data-text="versions-reset"></button></p>
