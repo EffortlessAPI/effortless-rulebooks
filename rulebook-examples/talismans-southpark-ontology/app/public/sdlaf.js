@@ -668,6 +668,20 @@
   // ---- the people: a profile each, drawn from the patterns
   // A card starts as small as a business card; its state-a-fact form and buttons are one fold, kept open across redraws.
   const openMore = new Set();
+  // The portrait of an individual is a row of the portraits table (FactPatterns kind portraits) that the individual's row links to; a portrait
+  // is an address of an image, linked and never downloaded.
+  const portraitTable = () => table(kind('portraits')[0].TableName);
+  const portraitLink = () => things().fields.find((f) => f.relatedTo === portraitTable().name).name;
+  function changePortrait(form) {
+    const url = form.querySelector('input[type="text"]').value.trim();
+    if (!url) return null;
+    if (!/^https?:\/\/\S+$/i.test(url)) throw new Error(T('portrait-bad-address'));
+    const who = form.closest('.person').dataset.id, p = portraitTable(), key = `${who}-picture`, edits = [];
+    if (p.rows.some((r) => String(r[p.key]) === key)) edits.push({ op: 'patch', table: p.name, key, values: { Image: url } });
+    else edits.push({ op: 'insert', table: p.name, values: { [p.key]: key, DisplayName: nameOf(who), Page: null, Image: url, SortOrder: Math.max(0, ...p.rows.map((r) => Number(r.SortOrder) || 0)) + 1 } });
+    edits.push({ op: 'patch', table: things().name, key: who, values: { [portraitLink()]: key } });
+    return edits;
+  }
   function card(row) {
     const t = things(), id = String(row[t.key]);
     const classes = classesOf(row).map(({ c, state, conclusion }) => (state === 'defined'
@@ -759,6 +773,11 @@
           <input type="text" placeholder="${esc(T('add-property-name'))}" aria-label="${esc(T('add-property-title'))}">
           <select aria-label="${esc(T('add-property-title'))}"><option value="string">${esc(T('add-property-text'))}</option><option value="integer">${esc(T('add-property-number'))}</option><option value="link">${esc(T('add-property-person'))}</option></select>
           <button type="submit" class="small">${esc(T('add-property-button'))}</button>
+        </form>
+        <form class="person-actions" data-portrait>
+          <select data-portrait-pick aria-label="${esc(T('portrait-title'))}"><option value=""${row[portraitLink()] ? '' : ' selected'}>${esc(T('portrait-none'))}</option>${portraitTable().rows.map((r) => `<option value="${esc(r[portraitTable().key])}"${String(r[portraitTable().key]) === String(row[portraitLink()]) ? ' selected' : ''}>${esc(r.DisplayName ?? r[portraitTable().key])}</option>`).join('')}</select>
+          <input type="text" placeholder="${esc(T('portrait-address'))}" aria-label="${esc(T('portrait-address'))}">
+          <button type="submit" class="small">${esc(T('portrait-button'))}</button>
         </form>
         <div class="person-foot">
           <button type="button" class="small" data-details>${esc(T('details-button'))}</button>
@@ -1047,6 +1066,7 @@
     if (el.dataset.setting) return edit([{ op: 'patch', table: worldTable().name, key: worldKey(), values: { [el.dataset.setting]: Number(el.value) } }]);
     if (el.dataset.flagCell) return edit([{ op: 'patch', table: el.dataset.table, key: el.dataset.key, values: { [el.dataset.flagCell]: el.checked } }]);
     const personCard = el.closest('.person');
+    if (personCard && el.dataset.portraitPick !== undefined) return edit([{ op: 'patch', table: things().name, key: personCard.dataset.id, values: { [portraitLink()]: el.value || null } }]);
     if (personCard && el.dataset.attr) {
       const f = things().fields.find((x) => x.name === el.dataset.attr);
       const value = el.value === '' ? null : isNumber(f) ? Number(el.value) : el.value;
@@ -1083,6 +1103,8 @@
       } else if (e.target.dataset.addProperty !== undefined) {
         addProperty(e.target);
         return;
+      } else if (e.target.dataset.portrait !== undefined) {
+        edits.push(...(changePortrait(e.target) ?? []));
       } else if (e.target.dataset.addLink !== undefined) {
         const form = e.target.elements, pattern = V.patterns.find((p) => p.FactPatternId === form.pattern.value);
         if (form.object) { if (form.object.value.trim()) stateLink(pattern, form.subject.value, named(form.object.value.trim(), edits), edits); }

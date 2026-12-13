@@ -54,3 +54,44 @@ test('her graph and the town\'s draw every picture with the one crop', async () 
     app.stop();
   }
 });
+
+// A portrait is changed from the person's card (owner, 2026-12-12: "We should be able to change the portrait from the edit profile
+// page"): pick another of the portraits there are, or give the address of an image (linked, never downloaded: the Portraits row says
+// whose it is). Both are edits of the town's rows, so they reach her ontology (Things.Portrait, Portraits) like any other edit.
+test('a portrait is changed from the person\'s card: another portrait, or the address of an image', async () => {
+  const dir = tempDir('southpark-portrait-card-');
+  const hub = path.join(dir, path.basename(committedHub()));
+  fs.copyFileSync(committedHub(), hub);
+  const app = await startApp({ engine: 'typescript', port: PORT + 100, env: { RULEBOOK_PATH: hub, SDLAF_DATABASE_URL: 'postgresql://postgres@localhost:5432/erb_talismans_southpark_sdlaf_never' } });
+  const base = `http://127.0.0.1:${PORT + 100}`;
+  const image = (who) => app.api('GET', '/api/sdlaf').then((v) => v.tables.Individuals.rows.find((r) => r.IndividualId === who).PortraitImage);
+  try {
+    const page = await openPage(`${base}/sdlaf.html?backend=typescript`);
+    try {
+      await page.until(`!!document.querySelector('.person[data-id="Kyle"] form[data-portrait]')`, 'Kyle\'s card has the portrait form');
+      const marvin = await image('Marvin');
+      // Another portrait, from the ones there are.
+      await page.run(`(() => { const s = document.querySelector('.person[data-id="Kyle"] select[data-portrait-pick]'); s.value = 'Marvin'; s.dispatchEvent(new Event('change', { bubbles: true })); })()`);
+      await page.until(`document.querySelector('.person[data-id="Kyle"] .avatar img')?.getAttribute('src') === ${JSON.stringify(marvin)}`, 'Kyle wears Marvin\'s portrait');
+      assert.equal(await image('Kyle'), marvin, 'and the town says so');
+      // The address of an image.
+      const mine = 'https://example.org/kyle.png';
+      await page.run(`(() => { const f = document.querySelector('.person[data-id="Kyle"] form[data-portrait]'); f.querySelector('input[type="text"]').value = ${JSON.stringify(mine)}; f.requestSubmit(); })()`);
+      await page.until(`document.querySelector('.person[data-id="Kyle"] .avatar img')?.getAttribute('src') === ${JSON.stringify(mine)}`, 'Kyle wears the image at that address');
+      assert.equal(await image('Kyle'), mine, 'the town says so');
+      assert.equal(await image('Marvin'), marvin, 'and nobody else changed');
+      // Her ontology has it: the same facts in both.
+      const things = (await app.api('GET', '/api/admin/tables/Things')).rows;
+      assert.notEqual(things.find((r) => r.ThingId === 'Kyle').Portrait, 'Kyle', 'Kyle\'s portrait is a row of the ontology\'s Portraits');
+      assert.equal(things.find((r) => r.ThingId === 'Kyle').PortraitImage, mine, 'whose image is the one given');
+      // An address that is no address is refused, in words, and changes nothing.
+      await page.run(`(() => { const f = document.querySelector('.person[data-id="Kyle"] form[data-portrait]'); f.querySelector('input[type="text"]').value = 'not an address'; f.requestSubmit(); })()`);
+      await page.until(`!!document.querySelector('#message.error, #message[data-error]') || /address/i.test(document.querySelector('#message')?.textContent || '')`, 'an address that is none is refused');
+      assert.equal(await image('Kyle'), mine, 'and nothing changed');
+    } finally {
+      await page.close();
+    }
+  } finally {
+    app.stop();
+  }
+});
