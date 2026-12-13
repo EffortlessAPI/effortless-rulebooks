@@ -247,7 +247,8 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {"PropertyId": "isA", "Label": "is a", "PropertyKind": "type", "Datatype": "", "IsUserAddable": false, "HasOneCurrentValue": false, "IsSymmetric": false, "IsTransitive": false, "DomainClass": null, "RangeClass": null, "SortOrder": 10, "ValueNodeLabel": null, "CurrentValueWording": null, "InputName": null, "RecordKind": null, "RecordOrder": null, "Name": "is a"},
       {"PropertyId": "isAncestorOf", "Label": "is ancestor of", "PropertyKind": "object", "Datatype": "", "IsUserAddable": false, "HasOneCurrentValue": false, "IsSymmetric": false, "IsTransitive": true, "DomainClass": null, "RangeClass": null, "SortOrder": 11, "ValueNodeLabel": null, "CurrentValueWording": null, "InputName": null, "RecordKind": null, "RecordOrder": null, "Name": "is ancestor of"},
       {"PropertyId": "hasFavoriteColor", "Label": "has favorite color", "PropertyKind": "datatype", "Datatype": "xsd:string", "IsUserAddable": true, "HasOneCurrentValue": true, "IsSymmetric": false, "IsTransitive": false, "DomainClass": "Person", "RangeClass": null, "SortOrder": 12, "ValueNodeLabel": null, "CurrentValueWording": null, "InputName": null, "RecordKind": null, "RecordOrder": null, "Name": "has favorite color"},
-      {"PropertyId": "hasAddress", "Label": "has address", "PropertyKind": "datatype", "Datatype": "xsd:string", "IsUserAddable": true, "HasOneCurrentValue": true, "IsSymmetric": false, "IsTransitive": false, "DomainClass": "Person", "RangeClass": null, "SortOrder": 13, "ValueNodeLabel": null, "CurrentValueWording": null, "InputName": null, "RecordKind": null, "RecordOrder": null, "Name": "has address"}
+      {"PropertyId": "hasAddress", "Label": "has address", "PropertyKind": "datatype", "Datatype": "xsd:string", "IsUserAddable": true, "HasOneCurrentValue": true, "IsSymmetric": false, "IsTransitive": false, "DomainClass": "Person", "RangeClass": null, "SortOrder": 13, "ValueNodeLabel": null, "CurrentValueWording": null, "InputName": null, "RecordKind": null, "RecordOrder": null, "Name": "has address"},
+      {"PropertyId": "isJuggler", "Label": "is juggler", "PropertyKind": "datatype", "Datatype": "xsd:boolean", "IsUserAddable": true, "HasOneCurrentValue": true, "IsSymmetric": false, "IsTransitive": false, "DomainClass": "Person", "RangeClass": null, "SortOrder": 14, "ValueNodeLabel": null, "CurrentValueWording": null, "InputName": null, "RecordKind": null, "RecordOrder": null, "Name": "is juggler"}
     ]
   },
   "PropertyAxioms": {
@@ -80379,4 +80380,4 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "ERBDiscountTiers": "ERB discount tier"
     }
   }
-}, stamp: "137177a88fbf85d2" };
+}, stamp: "f6c1023738446e78" };

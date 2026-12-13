@@ -204,6 +204,8 @@ export interface PersonRow {
   has_favorite_color: string | null;
   /** has address: the one current value. A property of the ontology; its other attributes are its ERBFields row. */
   has_address: string | null;
+  /** is juggler: the one current value. A property of the ontology; its other attributes are its ERBFields row. */
+  is_juggler: boolean | null;
   _erb_errors?: Record<string, string>;
 }
 
@@ -213,6 +215,7 @@ const personFieldTypes: Record<string, FieldType> = {
   is_asserted: "bool",
   has_favorite_color: "*string",
   has_address: "*string",
+  is_juggler: "*bool",
 };
 
 /** Computes every calculated field of the row in dependency order. */
@@ -806,8 +809,8 @@ export const erbTables: TableSpec[] = [
     lookups: [],
     aggregations: [] },
   { name: "Person", file: "person", rulebookRows: 1, fields: personFieldTypes,
-    columns: { person_id: "PersonId", thing: "Thing", is_asserted: "IsAsserted", has_favorite_color: "hasFavoriteColor", has_address: "hasAddress" },
-    stored: ["person_id", "thing", "is_asserted", "has_favorite_color", "has_address"],
+    columns: { person_id: "PersonId", thing: "Thing", is_asserted: "IsAsserted", has_favorite_color: "hasFavoriteColor", has_address: "hasAddress", is_juggler: "isJuggler" },
+    stored: ["person_id", "thing", "is_asserted", "has_favorite_color", "has_address", "is_juggler"],
     compute: (row: any) => computePerson(row as PersonRow),
     calcs: [],
     lookups: [],
@@ -897,7 +900,7 @@ export const erbTables: TableSpec[] = [
     calcs: [],
     lookups: [],
     aggregations: [] },
-  { name: "ERBFields", file: "erb_fields", rulebookRows: 94, fields: eRBFieldsFieldTypes,
+  { name: "ERBFields", file: "erb_fields", rulebookRows: 95, fields: eRBFieldsFieldTypes,
     columns: { erb_field_id: "ERBFieldId", erb_table: "ERBTable", field_name: "FieldName", field_type: "FieldType", datatype: "Datatype", is_primary_key: "IsPrimaryKey", description: "Description", label: "Label", is_user_addable: "IsUserAddable", is_symmetric: "IsSymmetric", is_transitive: "IsTransitive", sort_order: "SortOrder", value_node_label: "ValueNodeLabel", current_value_wording: "CurrentValueWording", input_name: "InputName", record_kind: "RecordKind", record_order: "RecordOrder", inverse_of: "InverseOf", sub_property_of: "SubPropertyOf", chain_first: "ChainFirst", chain_second: "ChainSecond", disjoint_with: "DisjointWith" },
     stored: ["erb_field_id", "erb_table", "field_name", "field_type", "datatype", "is_primary_key", "description", "label", "is_user_addable", "is_symmetric", "is_transitive", "sort_order", "value_node_label", "current_value_wording", "input_name", "record_kind", "record_order", "inverse_of", "sub_property_of", "chain_first", "chain_second", "disjoint_with"],
     compute: (row: any) => computeERBFields(row as ERBFieldsRow),

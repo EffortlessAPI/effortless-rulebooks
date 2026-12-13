@@ -19,8 +19,8 @@
     dcterms:title "Talisman's South Park ontology explainer, with a rulebook underneath" ;
     dcterms:description "Generated from a rulebook in the ontology form by the Effortless tool rulebook-to-ontology: every class, property, axiom and fact here is a row of that rulebook. The rulebook is a rebuild of https://southpark-ontology-explainer.jessica-tali-7056.chatgpt.site/, the work of Jessica Talisman, Intentional Arrangement: this file was written from the rebuild and is not the author's own." ;
     dcterms:source <https://southpark-ontology-explainer.jessica-tali-7056.chatgpt.site/>, <https://jessicatalisman.substack.com/p/what-is-an-ontology> ;
-    owl:versionIRI <https://effortlessapi.github.io/effortless-rulebooks/ns/southpark/version/46a24f926f8d9c77> ;
-    owl:versionInfo "46a24f926f8d9c77" .
+    owl:versionIRI <https://effortlessapi.github.io/effortless-rulebooks/ns/southpark/version/5289a9f40ba54922> ;
+    owl:versionInfo "5289a9f40ba54922" .
 
 dcterms:title a owl:AnnotationProperty .
 dcterms:description a owl:AnnotationProperty .
@@ -97,6 +97,11 @@ southpark:hasAddress a owl:DatatypeProperty ;
     rdfs:label "has address" ;
     rdfs:domain explainer:Person ;
     rdfs:range xsd:string .
+
+southpark:isJuggler a owl:DatatypeProperty ;
+    rdfs:label "is juggler" ;
+    rdfs:domain explainer:Person ;
+    rdfs:range xsd:boolean .
 
 # Terms of other vocabularies that the links above name
 

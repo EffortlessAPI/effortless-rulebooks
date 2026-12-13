@@ -1740,6 +1740,25 @@
         "RecordKind": null,
         "RecordOrder": null,
         "Name": "has address"
+      },
+      {
+        "PropertyId": "isJuggler",
+        "Label": "is juggler",
+        "PropertyKind": "datatype",
+        "Datatype": "xsd:boolean",
+        "IsUserAddable": true,
+        "HasOneCurrentValue": true,
+        "IsSymmetric": false,
+        "IsTransitive": false,
+        "DomainClass": "Person",
+        "RangeClass": null,
+        "SortOrder": 14,
+        "ValueNodeLabel": null,
+        "CurrentValueWording": null,
+        "InputName": null,
+        "RecordKind": null,
+        "RecordOrder": null,
+        "Name": "is juggler"
       }
     ]
   },

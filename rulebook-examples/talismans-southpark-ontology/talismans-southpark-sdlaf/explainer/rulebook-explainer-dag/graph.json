@@ -5980,6 +5980,18 @@
         "HasOneCurrentValue": true,
         "IsSymmetric": false,
         "SortOrder": 13
+      },
+      {
+        "OtherPropertyId": "isJuggler",
+        "Reasoning": "south-park",
+        "Label": "is juggler",
+        "PropertyKind": "datatype",
+        "Datatype": "xsd:boolean",
+        "DomainClass": "Person",
+        "RangeClass": null,
+        "HasOneCurrentValue": true,
+        "IsSymmetric": false,
+        "SortOrder": 14
       }
     ]
   },

@@ -497,6 +497,7 @@ _ƒ 표시는 계산된 열을 나타냅니다._
 |---|---|---|---|---|---|---|---|---|---|---|
 | has favorite color | has favorite color | datatype | xsd:string | Person | — | true | false | 12 | — | 0 |
 | has address | has address | datatype | xsd:string | Person | — | true | false | 13 | — | 0 |
+| is juggler | is juggler | datatype | xsd:boolean | Person | — | true | false | 14 | — | 0 |
 
 _ƒ 표시는 계산된 열을 나타냅니다._
 

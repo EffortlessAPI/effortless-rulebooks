@@ -2232,7 +2232,7 @@ ERB_TABLES = [
      'calculated': {'name'},
      'lookups': [],
      'aggregations': []},
-    {'name': 'Properties', 'file': 'properties', 'rulebook_rows': 13, 'key': 'property_id',
+    {'name': 'Properties', 'file': 'properties', 'rulebook_rows': 14, 'key': 'property_id',
      'compute': compute_properties_fields,
      'fields': ['property_id', 'label', 'property_kind', 'datatype', 'is_user_addable', 'has_one_current_value', 'is_symmetric', 'is_transitive', 'domain_class', 'range_class', 'sort_order', 'value_node_label', 'current_value_wording', 'input_name', 'record_kind', 'record_order', 'name'],
      'datatypes': {'name': 'string'},

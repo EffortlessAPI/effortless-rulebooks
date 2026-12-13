@@ -34,13 +34,14 @@ _This ontology in the concept form: a table of individuals, a table per class, a
 | Is Asserted | 空文字列とき真。 | _True when a fact states it is a Person. False when only a property's domain or range implies it: such a row follows from the facts and is not added by hand._ |
 | has Favorite Color | 定義済みの属性。 | _has favorite color: the one current value. A property of the ontology; its other attributes are its ERBFields row._ |
 | has Address | 定義済みの属性。 | _has address: the one current value. A property of the ontology; its other attributes are its ERBFields row._ |
+| is Juggler | 空文字列とき真。 | _is juggler: the one current value. A property of the ontology; its other attributes are its ERBFields row._ |
 
 <details open>
 <summary>サンプルデータ</summary>
 
-| Is Asserted | has Favorite Color | has Address |
-|---|---|---|
-| true | — | — |
+| Is Asserted | has Favorite Color | has Address | is Juggler |
+|---|---|---|---|
+| true | — | — | — |
 
 </details>
 

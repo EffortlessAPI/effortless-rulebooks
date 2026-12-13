@@ -848,7 +848,8 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
     ],
     "data": [
       {"OtherPropertyId": "hasFavoriteColor", "Reasoning": "south-park", "Label": "has favorite color", "PropertyKind": "datatype", "Datatype": "xsd:string", "DomainClass": "Person", "RangeClass": null, "HasOneCurrentValue": true, "IsSymmetric": false, "SortOrder": 12},
-      {"OtherPropertyId": "hasAddress", "Reasoning": "south-park", "Label": "has address", "PropertyKind": "datatype", "Datatype": "xsd:string", "DomainClass": "Person", "RangeClass": null, "HasOneCurrentValue": true, "IsSymmetric": false, "SortOrder": 13}
+      {"OtherPropertyId": "hasAddress", "Reasoning": "south-park", "Label": "has address", "PropertyKind": "datatype", "Datatype": "xsd:string", "DomainClass": "Person", "RangeClass": null, "HasOneCurrentValue": true, "IsSymmetric": false, "SortOrder": 13},
+      {"OtherPropertyId": "isJuggler", "Reasoning": "south-park", "Label": "is juggler", "PropertyKind": "datatype", "Datatype": "xsd:boolean", "DomainClass": "Person", "RangeClass": null, "HasOneCurrentValue": true, "IsSymmetric": false, "SortOrder": 14}
     ]
   },
   "FactPatterns": {
@@ -7423,4 +7424,4 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "WorldCases": "world case"
     }
   }
-}, stamp: "79ee5fe1e852a103" };
+}, stamp: "6f2c3bfb85c892d8" };

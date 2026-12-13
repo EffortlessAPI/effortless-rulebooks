@@ -35,13 +35,14 @@ _This ontology in the concept form: a table of individuals, a table per class, a
 | Is Asserted | Verdadero cuando una cadena vacía. | _True when a fact states it is a Person. False when only a property's domain or range implies it: such a row follows from the facts and is not added by hand._ |
 | has Favorite Color | Un atributo definido. | _has favorite color: the one current value. A property of the ontology; its other attributes are its ERBFields row._ |
 | has Address | Un atributo definido. | _has address: the one current value. A property of the ontology; its other attributes are its ERBFields row._ |
+| is Juggler | Verdadero cuando una cadena vacía. | _is juggler: the one current value. A property of the ontology; its other attributes are its ERBFields row._ |
 
 <details open>
 <summary>Datos de ejemplo</summary>
 
-| Is Asserted | has Favorite Color | has Address |
-|---|---|---|
-| true | — | — |
+| Is Asserted | has Favorite Color | has Address | is Juggler |
+|---|---|---|---|
+| true | — | — | — |
 
 </details>
 

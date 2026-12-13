@@ -34,13 +34,14 @@ _This ontology in the concept form: a table of individuals, a table per class, a
 | Is Asserted | 当空字符串时为真。 | _True when a fact states it is a Person. False when only a property's domain or range implies it: such a row follows from the facts and is not added by hand._ |
 | has Favorite Color | 一个已定义的属性。 | _has favorite color: the one current value. A property of the ontology; its other attributes are its ERBFields row._ |
 | has Address | 一个已定义的属性。 | _has address: the one current value. A property of the ontology; its other attributes are its ERBFields row._ |
+| is Juggler | 当空字符串时为真。 | _is juggler: the one current value. A property of the ontology; its other attributes are its ERBFields row._ |
 
 <details open>
 <summary>示例数据</summary>
 
-| Is Asserted | has Favorite Color | has Address |
-|---|---|---|
-| true | — | — |
+| Is Asserted | has Favorite Color | has Address | is Juggler |
+|---|---|---|---|
+| true | — | — | — |
 
 </details>
 

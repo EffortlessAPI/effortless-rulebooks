@@ -34,13 +34,14 @@ _This ontology in the concept form: a table of individuals, a table per class, a
 | Is Asserted | 빈 문자열에 참입니다. | _True when a fact states it is a Person. False when only a property's domain or range implies it: such a row follows from the facts and is not added by hand._ |
 | has Favorite Color | 정의된 속성입니다. | _has favorite color: the one current value. A property of the ontology; its other attributes are its ERBFields row._ |
 | has Address | 정의된 속성입니다. | _has address: the one current value. A property of the ontology; its other attributes are its ERBFields row._ |
+| is Juggler | 빈 문자열에 참입니다. | _is juggler: the one current value. A property of the ontology; its other attributes are its ERBFields row._ |
 
 <details open>
 <summary>예시 데이터</summary>
 
-| Is Asserted | has Favorite Color | has Address |
-|---|---|---|
-| true | — | — |
+| Is Asserted | has Favorite Color | has Address | is Juggler |
+|---|---|---|---|
+| true | — | — | — |
 
 </details>
 

@@ -1887,7 +1887,7 @@ south-park-ontology-in-sdlaf:OtherProperties
     rdfs:subClassOf [ a owl:Restriction ; owl:onProperty south-park-ontology-in-sdlaf:reasoning ; owl:someValuesFrom south-park-ontology-in-sdlaf:Reasoning ] ;
     owl:hasKey ( erb:key ) .
 
-[] a owl:AllDifferent ; owl:distinctMembers ( south-park-ontology-in-sdlaf:hasFavoriteColor south-park-ontology-in-sdlaf:hasAddress ) .
+[] a owl:AllDifferent ; owl:distinctMembers ( south-park-ontology-in-sdlaf:hasFavoriteColor south-park-ontology-in-sdlaf:hasAddress south-park-ontology-in-sdlaf:isJuggler ) .
 
 south-park-ontology-in-sdlaf:PageTexts
     owl:hasKey ( erb:key ) .

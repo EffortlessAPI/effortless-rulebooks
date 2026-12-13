@@ -128,3 +128,14 @@ html.in-frame #trees { margin: 10px 12px; width: calc(100% - 24px); }
 .wall-clock:hover svg { transform: scale(1.06); }
 .wall-clock svg { display: block; margin: 2px; transition: transform .12s; }
 html.in-frame .wall-clock { right: 54px; }
+.school .pencil, .building .pencil { opacity: 0; transition: opacity .12s; cursor: pointer; }
+.school:hover .pencil, .building:hover .pencil, .school .pencil:hover, .building .pencil:hover { opacity: 1; }
+.fight { pointer-events: none; }
+
+/* The rules, as chips under the street (the same switches as under the town's graph). */
+.rules-row { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 0; }
+html.in-frame .rules-row { margin: 8px 12px 0; }
+.rules-row label { display: inline-flex; align-items: center; gap: 5px; padding: 3px 10px 3px 7px; border: 1px solid var(--line); border-radius: 999px; background: var(--panel); font-size: 0.82rem; font-weight: 600; cursor: pointer; }
+.rules-row label.on { border-color: #17635a; background: #e3f3ef; color: #0f4f46; }
+.rules-row label.added { border-style: dashed; }
+.rules-row input { margin: 0; accent-color: #17635a; }

@@ -128,6 +128,60 @@ test('friends are friends both ways or by the Symmetric rule, and nobody else', 
   assert.deepEqual(oneWay.friends, { A: [], B: [] }, 'with the rule off a one-sided link is no friendship');
 });
 
+// Siblings fight each night; friends play at the park every afternoon, at school or not; the juggler goes beside the park, in a clown hat, and ignores them
+// (owner, 2026-12-13); a school or any building has the pencil a person has; and the rules are switched under the street as under the town's graph.
+test('siblings (a parent in common) and jugglers are in the plan', () => {
+  const p = plan(town({ people: ['Randy', 'Stan', 'Shelly', 'Kyle'], parents: [['Randy', 'Stan'], ['Randy', 'Shelly']], said: [['Kyle', 'isJuggler', 'true'], ['Stan', 'isJuggler', 'false']] }));
+  assert.deepEqual(p.siblings, { Randy: [], Stan: ['Shelly'], Shelly: ['Stan'], Kyle: [] });
+  assert.deepEqual(p.people.map((x) => [x.id, x.juggler]), [['Randy', false], ['Stan', false], ['Shelly', false], ['Kyle', true]]);
+});
+
+test('every afternoon the friends play at the park and the juggler juggles beside it, siblings fight at night, a school has a pencil, and the rules are switched under the street', async () => {
+  const app = await startOneSchool({ engine: 'typescript', port: 43264 });
+  const page = await openPage('http://127.0.0.1:43264/sdlaf-model/street/');
+  const at = (id, t) => page.run(`street.where(${JSON.stringify(id)}, ${t})`);
+  try {
+    await app.api('POST', '/api/scenarios/all/run', {});
+    const said = (who, property, text, seq) => ({ op: 'insert', table: 'OtherFacts', values: { OtherFactId: `${who}|${property}|${text}`, Reasoning: 'south-park', Subject: who, Property: property, ObjectText: text, StatedSeq: seq } });
+    // Stan and Kyle are friends and neither goes to a school here: both still go to the park. Shelly is a juggler, and Randy's friend.
+    await app.api('POST', '/api/sdlaf/edit', { edits: [said('Shelly', 'isJuggler', 'true', 1), { op: 'insert', table: 'Friendships', values: { FriendshipId: 'Shelly|isFriendOf|Randy', Reasoning: 'south-park', FriendA: 'Shelly', FriendB: 'Randy' } }] });
+    await page.until(`window.street && street.layout().players.size >= 3`, 'the ones who go to the park');
+    const players = await page.run(`[...street.layout().players].map(([id, g]) => [id, g.juggle]).sort()`);
+    assert.deepEqual(players, [['Kyle', false], ['Shelly', true], ['Stan', false]], 'Stan and Kyle are friends; Shelly juggles, and Randy (her friend) does not go: she ignores her friends, and he has no friend left to play with');
+    const park = await page.run(`street.layout().park`);
+    const mid = (g) => (0.55 + g.t1 + (0.735 - g.t2)) / 2;
+    const gOf = (id) => page.run(`(() => { const g = street.layout().players.get(${JSON.stringify(id)}); return { t1: g.t1, t2: g.t2 }; })()`);
+    const stan = await at('Stan', mid(await gOf('Stan')));
+    assert.equal(stan.mode, 'park');
+    assert.ok(stan.x >= park.x0 - 5 && stan.x <= park.x0 + park.w + 5, 'Stan plays in the park, school or not');
+    const shelly = await at('Shelly', mid(await gOf('Shelly')));
+    assert.equal(shelly.mode, 'juggle');
+    assert.ok(shelly.x > park.x0 + park.w, `the juggler is just to the right of the playground (${shelly.x} > ${park.x0 + park.w})`);
+    // Drawn there: a clown hat and balls on the juggler and on nobody else.
+    await page.run(`street.setTime(${mid(await gOf('Shelly'))})`);
+    await page.until(`document.querySelector('.person[data-person="Shelly"] .clown')?.getAttribute('display') === 'inline'`, 'the clown hat is on');
+    assert.equal(await page.run(`document.querySelectorAll('.person .clown[display="inline"]').length`), 1, 'on one only');
+    assert.equal(await page.run(`document.querySelector('.person[data-person="Shelly"] .balls').getAttribute('display')`), 'inline', 'and the balls');
+    // Siblings fight at night: Stan and Shelly (Randy's children) are at home and fighting, and not in the day.
+    await page.run(`street.setTime(0.95)`);
+    await page.until(`street.fights().length === 1`, 'a fight at night');
+    assert.deepEqual(await page.run(`street.fights()`), ['Shelly|Stan']);
+    assert.ok(await page.run(`!!document.querySelector('.fight .star')`), 'the cloud is drawn');
+    await page.run(`street.setTime(0.4)`);
+    await page.until(`street.fights().length === 0`, 'and none by day');
+    // A school has the pencil a person has: it opens that individual's card.
+    assert.equal(await page.run(`document.querySelectorAll('.school .pencil').length`), 1, 'the school has a pencil');
+    await page.run(`document.querySelector('.school .pencil').dispatchEvent(new PointerEvent('pointerdown', { bubbles: true }))`);
+    await page.until(`document.getElementById('card-pop') && !document.getElementById('card-pop').hidden`, 'the school\'s card opens');
+    // The rules are the graph's own switches: switching one under the street is the same edit of the town.
+    assert.equal(await page.run(`document.querySelectorAll('#rules input').length`), 8, 'the eight rules');
+    const world = (await app.api('GET', '/api/sdlaf')).tables.Reasoning.rows[0];
+    await page.run(`document.querySelector('#rules input[data-rule="InverseIsOn"]').click()`);
+    await page.until(`!document.querySelector('#rules input[data-rule="InverseIsOn"]').checked`, 'the rule is off');
+    assert.equal((await app.api('GET', '/api/sdlaf')).tables.Reasoning.rows[0].InverseIsOn, !world.InverseIsOn, 'in the town too');
+  } finally { await page.close(); app.stop(); }
+});
+
 test('after school the friends who go to a school walk to the park, to the right of the houses, play there and walk home; the others go home', async () => {
   const app = await startOneSchool({ engine: 'typescript', port: 43265 });
   const page = await openPage('http://127.0.0.1:43265/sdlaf-model/street/');
@@ -221,7 +275,11 @@ test('the day on the street, on the real model: on foot to a small school, by bu
     assert.equal((await at('Stan', 0.6)).mode, 'walk');
     assert.equal((await at('Stan', 0.9)).mode, 'home');
     // Everybody who does not go to school stays at home all day.
-    for (const who of ['Marvin', 'Sharon', 'Shelly', 'Kyle']) for (const t of [0.05, 0.2, 0.4, 0.6, 0.9]) assert.equal((await at(who, t)).mode, 'home', `${who} is at home at ${t}`);
+    for (const who of ['Marvin', 'Sharon', 'Shelly']) for (const t of [0.05, 0.2, 0.4, 0.6, 0.9]) assert.equal((await at(who, t)).mode, 'home', `${who} is at home at ${t}`);
+    // Kyle goes to no school and is at home all day, except that he is Stan's friend: friends go to the park every afternoon, school or not.
+    for (const t of [0.05, 0.2, 0.4, 0.9]) assert.equal((await at('Kyle', t)).mode, 'home', `Kyle is at home at ${t}`);
+    const kyle = await page.run(`(() => { const g = street.layout().players.get('Kyle'); return (0.55 + g.t1 + (0.735 - g.t2)) / 2; })()`);
+    assert.equal((await at('Kyle', kyle)).mode, 'park', 'and in the park in the afternoon');
 
     // Three more students make it a big school (the model says so: at least 3): a bus takes all of them.
     for (const who of ['Kyle', 'Shelly', 'Randy']) await app.api('POST', '/api/sdlaf/edit', { edits: [{ op: 'insert', table: 'Enrollments', values: { EnrollmentId: `${who}|attends|${SPE}`, Reasoning: 'south-park', Student: who, School: SPE } }] });

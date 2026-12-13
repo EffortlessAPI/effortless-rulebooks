@@ -45,6 +45,7 @@
   let plan = null, L = null, playing = true, level = 0, speed = 2, u = 0.05, day = 1, last = 0;
   const SPEEDS = [2, 4, 10];       // three speeds: the one it starts at, faster (>>), fastest (>>>); the button after fastest is back to the first
   const people = new Map();          // id -> { g, cur: {x, y}, lit }
+  const fightClouds = new Map();     // 'a|b' -> the cloud over two siblings who are fighting
   let buses = [];                    // one per big school
   const wasBig = new Map();          // school id -> was it big when the street was last drawn (the neon sign flickers when that changes)
   const flickering = new Map();      // school id -> { on, at }: a flicker that began at `at` (performance.now())
@@ -149,7 +150,7 @@
     if (words) x += words.w + 30;
     // To the right of the houses, a playground of the street's own (the school's are at the schools): the friends who go to a school come here after it, and play.
     const park = { x0: x, k: 1.1, w: 150 * 1.1 };
-    x += park.w + 30;
+    x += park.w + 110;         // (and room beside it for the juggler)
     const row1End = x + 10;
     x = 70;                           // the second row starts further in: there is an alley at the side of every building, where the children cross over
     // The street's other structures, in the cast's order: a school has a playground beside it, a plain building has none.
@@ -190,17 +191,25 @@
       longest.push(polyLength(walk));
     }
     L.pace = Math.max(300, ...longest) / 0.12;       // how far somebody walks in a whole day: the longest walk takes 0.12 of it
-    // After school the friends go to the park: whoever goes to a school and has a friend (friends both ways) who does too. From the front of the school
-    // they cross at the side of it, go along the sidewalk to the park, play, and walk home from it (all of it in the time between the bell and home time:
-    // the walks are quicker when the park is far, so there is always some time to play).
-    const players = [...L.school.keys()].filter((m) => (plan.friends[m] || []).some((f) => L.school.has(f)));
-    players.forEach((m, slot) => {
-      const s = L.school.get(m), b = s.spots[m], a = L.home.get(m).spots[m], at0 = playAt(slot, 0, park.x0, 252, park.k), px = park.x0 + park.w / 2;
-      const path1 = [b, { x: b.x, y: WALK_Y + DY }, { x: s.zx, y: WALK_Y + DY }, { x: s.zx, y: WALK_Y }, { x: px, y: WALK_Y }, { x: at0.x, y: at0.y }];
-      const path2 = [{ x: at0.x, y: at0.y }, { x: px, y: WALK_Y }, { x: a.x, y: WALK_Y }, a];
-      const walks = (polyLength(path1) + polyLength(path2)) / L.pace, f = Math.min(1, 0.1 / walks);
-      L.players.set(m, { slot, path1, path2, t1: polyLength(path1) / L.pace * f, t2: polyLength(path2) / L.pace * f });
+    // Every afternoon, when the bell goes, friends (friends both ways) go to the park, play there, and walk home from it before home time; the one who is a
+    // juggler goes to the spot just beside the park instead and juggles, and ignores their friends. Whoever goes to a school walks from its front (crossing at
+    // the side of it), everybody else from the house. The walks are made quicker when the park is far, so there is always time to play.
+    const juggles = (m) => !!plan.people.find((q) => q.id === m)?.juggler;
+    const mates = (m) => (plan.friends[m] || []).filter((f) => !juggles(f));
+    const going = plan.people.map((q) => q.id).filter((m) => juggles(m) || (mates(m).length && !juggles(m)));
+    const spotJ = { x: park.x0 + park.w + 46, y: LAWN_Y };
+    let slot = 0;
+    going.forEach((m) => {
+      const s = L.school.get(m), a = L.home.get(m).spots[m], px = park.x0 + park.w / 2, jug = juggles(m);
+      const here = jug ? { x: spotJ.x, y: spotJ.y } : (() => { const q = playAt(slot, 0, park.x0, 252, park.k); return { x: q.x, y: q.y }; })();
+      const mySlot = jug ? -1 : slot++;
+      const out = s ? [s.spots[m], { x: s.spots[m].x, y: WALK_Y + DY }, { x: s.zx, y: WALK_Y + DY }, { x: s.zx, y: WALK_Y }, { x: px, y: WALK_Y }, here]
+        : [a, { x: a.x, y: WALK_Y }, { x: px, y: WALK_Y }, here];
+      const path2 = [here, { x: px, y: WALK_Y }, { x: a.x, y: WALK_Y }, a];
+      const walks = (polyLength(out) + polyLength(path2)) / L.pace, f = Math.min(1, 0.1 / walks);
+      L.players.set(m, { slot: mySlot, juggle: jug, path1: out, path2, t1: polyLength(out) / L.pace * f, t2: polyLength(path2) / L.pace * f });
     });
+    L.juggleSpot = spotJ;
     // A bus stays on the street, which is a U round the right side, and keeps to its right (the lanes are the halves of each road). It leaves its
     // place in front of the school (to the left of the front door), goes to the end of the street under the second row, turns round, goes
     // east, up the right side and west along the road under the houses (a stop at each house with a child, nearest the right side first),
@@ -253,7 +262,7 @@
     if (!g || at < BELL) return routine(id, at);
     const start = BELL + g.t1, back = Math.max(start, PARK_HOME_BY - g.t2);
     if (at < start) return { ...along(g.path1, (at - BELL) / g.t1), mode: 'walk', s: 1 };
-    if (at < back) return { ...g.path1.at(-1), mode: 'park', s: 1 };
+    if (at < back) return { ...g.path1.at(-1), mode: g.juggle ? 'juggle' : 'park', s: 1 };
     if (at < PARK_HOME_BY) return { ...along(g.path2, (at - back) / g.t2), mode: 'walk', s: 1 };
     return { ...L.home.get(id).spots[id], mode: 'home', s: 1 };
   }
@@ -287,7 +296,7 @@
   // ---------------------------------------------------------------------------------------------- drawing
   const svg = $('street');
   const layers = {};
-  for (const name of ['back', 'ground', 'places', 'row2', 'buses', 'links', 'people', 'link-words']) layers[name] = mk('g', { id: `layer-${name}` }, svg);
+  for (const name of ['back', 'ground', 'places', 'row2', 'buses', 'links', 'people', 'fx', 'link-words']) layers[name] = mk('g', { id: `layer-${name}` }, svg);
   layers.row2.setAttribute('transform', `translate(0 ${DY})`);     // the second row of buildings: the first moved down
   const defs = mk('defs', {}, svg);
   const clip = mk('clipPath', { id: 'face' }, defs); mk('circle', { r: 16 }, clip);
@@ -298,6 +307,18 @@
   const clear = (g) => { while (g.firstChild) g.removeChild(g.firstChild); };
   const trim = (t, n) => (t.length > n ? `${t.slice(0, n - 1)}…` : t);
 
+  // The pencil of a school or any other building, as a person's has: pointed at (or pressed) it opens that individual's card right beside it, the town page's own.
+  function structurePencil(parent, id, label, x, y) {
+    const pencil = mk('g', { class: 'pencil', transform: `translate(${x} ${y})` }, parent);
+    mk('circle', { r: 10, fill: '#17635a', stroke: '#fff', 'stroke-width': 1.5 }, pencil);
+    mk('path', { d: 'M-4 4 L-3 1 L2 -4 L4 -2 L-1 3 Z M1 -3 L3 -1', fill: '#fff', stroke: '#fff', 'stroke-width': 0.8, 'stroke-linejoin': 'round' }, pencil);
+    mk('title', {}, pencil).textContent = `Edit ${label}`;
+    let wait = null;
+    const open = () => showCard(id, pencil);
+    pencil.addEventListener('pointerenter', () => { clearTimeout(wait); wait = setTimeout(open, 220); });
+    pencil.addEventListener('pointerleave', () => clearTimeout(wait));
+    pencil.addEventListener('pointerdown', (e) => { e.stopPropagation(); clearTimeout(wait); open(); });
+  }
   // How each kind of structure is drawn (a new kind of structure is one more entry, and a `kind` in plan.js).
   const STRUCTURES = {
     school(s) {
@@ -320,6 +341,7 @@
       mk('line', { x1: s.cx, x2: s.cx, y1: roof, y2: roof - 40, stroke: '#1c2a3a', 'stroke-width': 2 }, g);
       mk('polygon', { points: `${s.cx},${roof - 40} ${s.cx + 30},${roof - 31} ${s.cx},${roof - 22}`, fill: s.big ? '#d83a2e' : '#4b32c3' }, g);
       playground(g, s.x + s.w + 10, s.play / 150);
+      structurePencil(g, s.id, s.label, s.x + s.w + 4, roof - 2);
       if (s.big) parkingLot(g, s.lotX - 48);          // in front of the school, to the left of the front door
       neon(g, s, s.big ? top + 44 : top + 12);
       emptyNeon(g, s, DOOR_Y - 34);
@@ -332,6 +354,7 @@
       for (const wx of [b.x + 16, b.x + b.w - 40]) mk('rect', { class: 'window', x: wx, y: 192, width: 24, height: 22 }, g);
       const sign = mk('text', { class: 'sign', x: b.cx, y: 164 }, g); sign.textContent = trim(b.label, 26);
       mk('title', {}, g).textContent = b.empty ? `${b.label}: an empty building. Nothing is known about it yet: say something about it and it becomes more.` : `${b.label}: a building. Nothing says it is a school yet.`;
+      structurePencil(g, b.id, b.label, b.x + b.w + 2, 168);
     },
   };
   // A school's playground, beside the building: a fence round a yard with swings, a slide and a seesaw. A small school's is a smaller one
@@ -664,6 +687,15 @@
         const name = mk('text', { class: 'name', y: 52 }, g); name.textContent = q.label;
         // Inside the house, where they are small, the name is bigger in proportion and white, so it stands out against the wall.
         const inside = mk('text', { class: 'name-in', y: 31 }, g); inside.textContent = q.label;
+        // The juggler's clown hat (a striped red cone with a yellow pompom) and three balls: shown while they juggle (see render).
+        const clown = mk('g', { class: 'clown', display: 'none' }, g);
+        mk('polygon', { points: '-11,-13 11,-13 0,-46', fill: '#e53935', stroke: '#1c2a3a', 'stroke-width': 1.4, 'stroke-linejoin': 'round' }, clown);
+        mk('polygon', { points: '-8,-21 8,-21 6.4,-27 -6.4,-27', fill: '#ffd84a' }, clown);
+        mk('polygon', { points: '-4.6,-34 4.6,-34 3,-40 -3,-40', fill: '#ffd84a' }, clown);
+        mk('ellipse', { cx: 0, cy: -13, rx: 13, ry: 3.4, fill: '#4b32c3', stroke: '#1c2a3a', 'stroke-width': 1.2 }, clown);
+        mk('circle', { cx: 0, cy: -47, r: 4.6, fill: '#ffd84a', stroke: '#1c2a3a', 'stroke-width': 1.2 }, clown);
+        const balls = mk('g', { class: 'balls', display: 'none' }, g);
+        for (const fill of ['#e53935', '#3b8ee8', '#46b36b']) mk('circle', { r: 4.2, fill, stroke: '#1c2a3a', 'stroke-width': 1.2 }, balls);
         mk('title', {}, g);
         // The pencil, as on the town's graph: pointed at (or pressed), that person's card opens right here, beside them. It is the town page's
         // own card (that page, framed: ?frame=card), never a card in some other part of the screen.
@@ -1016,6 +1048,12 @@
       b.tf = { x: p.x, y: p.y };
       busOf.set(b.bus.school.id, b);
     }
+    // Siblings who live in one house fight each night (they shake, and a cloud of dust and stars hides the two of them): `fighting` is who, in pairs.
+    const fights = [];
+    if (night) for (const [a, kin] of Object.entries(plan.siblings || {})) for (const b of kin) {
+      if (a < b && L.home.get(a) === L.home.get(b) && where(a, u).mode === 'home' && where(b, u).mode === 'home') fights.push([a, b]);
+    }
+    const fighting = new Set(fights.flat()), now = performance.now();
     for (const [id, p] of people) {
       const t = where(id, u);
       // On the bus: in it, at its windows, carried exactly (not following it): they come to the window from where they were, then stay in it.
@@ -1062,7 +1100,7 @@
       if (drag?.id === id) p.cur = { x: drag.pos.x, y: drag.pos.y - 6 };            // carried by the pointer
       else if (!p.hold) { p.cur.x += (goal.x - p.cur.x) * alpha; p.cur.y += (goal.y - p.cur.y) * alpha; }
       // How big they are comes from how far out of the house they are: small inside, full size on the lawn.
-      const grown = drag?.id === id || sch || t.mode === 'park' ? 1 : Math.max(0, Math.min(1, (p.cur.y - nest.y) / (LAWN_Y - nest.y)));
+      const grown = drag?.id === id || sch || t.mode === 'park' || t.mode === 'juggle' ? 1 : Math.max(0, Math.min(1, (p.cur.y - nest.y) / (LAWN_Y - nest.y)));
       // Behind a school's wall (in it, and not yet out at the side) they show only at its windows and door.
       let clipId = null;
       for (const s2 of L.schools) if (p.cur.x >= s2.x && p.cur.x <= s2.x + s2.w && p.cur.y < 246 + DY && p.cur.y > (s2.big ? 122 : 186) + DY) { clipId = s2.clipId; break; }
@@ -1077,7 +1115,14 @@
       p.parts.torso.setAttribute('opacity', String(Math.max(0, Math.min(1, (grown - 0.45) / 0.4))));
       p.g.classList.toggle('tiny', grown < 0.6);
       const bob = t.mode === 'walk' ? Math.sin(performance.now() / 70 + id.length) * 2 : 0;
-      p.g.setAttribute('transform', `translate(${p.cur.x.toFixed(1)} ${(p.cur.y + bob).toFixed(1)}) scale(${drag?.id === id ? 1.15 : size * t.s})`);
+      const shake = fighting.has(id) ? Math.sin(now / 38 + id.length * 2.1) * 2.4 : 0, jump = fighting.has(id) ? Math.abs(Math.sin(now / 90 + id.length)) * -2.5 : 0;
+      p.g.setAttribute('transform', `translate(${(p.cur.x + shake).toFixed(1)} ${(p.cur.y + bob + jump).toFixed(1)}) scale(${drag?.id === id ? 1.15 : size * t.s})`);
+      // The juggler, once there: a clown hat on, and three balls going round over their hands.
+      const juggling = t.mode === 'juggle';
+      p.g.querySelector('.clown').setAttribute('display', juggling ? 'inline' : 'none');
+      const balls = p.g.querySelector('.balls');
+      balls.setAttribute('display', juggling ? 'inline' : 'none');
+      if (juggling) [...balls.children].forEach((b, i) => { const a = now / 330 + (i * Math.PI * 2) / 3; b.setAttribute('cx', (21 * Math.sin(a)).toFixed(1)); b.setAttribute('cy', (8 - 24 * Math.max(0, Math.cos(a)) - 2 * Math.abs(Math.sin(a))).toFixed(1)); });
       const big = grown >= 0.85 && size > 0.8;
       p.g.querySelector('.name').style.display = t.mode === 'ride' || clipId || !big ? 'none' : '';
       p.g.querySelector('.name-in').style.display = t.mode === 'ride' || clipId || big ? 'none' : '';
@@ -1088,6 +1133,24 @@
       p.parts.armL.setAttribute('transform', `translate(-9 17) rotate(${-swing * 0.8})`); p.parts.armR.setAttribute('transform', `translate(9 17) rotate(${swing * 0.8})`);
     }
     for (const h of L.houses) for (const w of h.windows) w.classList.toggle('occupied', home.has(h.i));
+    // The fight itself: one cloud for each pair, over the two of them (small, as they are inside the house).
+    const live = new Set();
+    for (const [a, b] of fights) {
+      const pa = people.get(a), pb = people.get(b);
+      if (!pa?.cur || !pb?.cur) continue;
+      const key = `${a}|${b}`; live.add(key);
+      let c = fightClouds.get(key);
+      if (!c) {
+        c = mk('g', { class: 'fight', 'data-fight': key }, layers.fx);
+        for (const [x, y, r] of [[-7, 2, 7], [6, 3, 8], [0, -5, 7.5], [-1, 7, 6]]) mk('circle', { cx: x, cy: y, r, fill: '#fff', stroke: '#1c2a3a', 'stroke-width': 1.2 }, c);
+        for (const [x, y, k] of [[-14, -8, 1], [14, -6, 0.8], [3, -16, 0.9]]) mk('polygon', { class: 'star', points: '0,-5 1.4,-1.4 5,0 1.4,1.4 0,5 -1.4,1.4 -5,0 -1.4,-1.4', transform: `translate(${x} ${y}) scale(${k})`, fill: '#ffd84a', stroke: '#1c2a3a', 'stroke-width': 0.8 }, c);
+        mk('title', {}, c).textContent = `${a} and ${b} are fighting: they are siblings, and it is night`;
+        fightClouds.set(key, c);
+      }
+      const k = 0.6 + 0.08 * Math.sin(now / 70);
+      c.setAttribute('transform', `translate(${((pa.cur.x + pb.cur.x) / 2).toFixed(1)} ${((pa.cur.y + pb.cur.y) / 2 - 6).toFixed(1)}) rotate(${(Math.sin(now / 110) * 9).toFixed(1)}) scale(${k.toFixed(2)})`);
+    }
+    for (const [key, c] of fightClouds) if (!live.has(key)) { c.remove(); fightClouds.delete(key); }
     drawRelated();
   }
 
@@ -1097,6 +1160,7 @@
   let signature = '';
   function apply(view) {
     lastView = view;
+    rulesRow(view);
     const sig = JSON.stringify(view.tables);
     if (sig !== signature) { signature = sig; lookAgainAtCard(); }
     const next = window.StreetPlan.plan(view), key = JSON.stringify(next);
@@ -1105,8 +1169,27 @@
     // The setting shows what the town says (unless it is being typed).
     if (document.activeElement !== $('big-school-min-size')) $('big-school-min-size').value = view.tables.Reasoning.rows[0].BigSchoolMinSize;
     $('hint').textContent = plan.unknown.length ? `${plan.unknown.map((p) => p.label).join(' and ')} ${plan.unknown.length === 1 ? 'is' : 'are'} attended, but nothing says ${plan.unknown.length === 1 ? 'it is a school' : 'they are schools'} yet: a rule concludes that (the Domain and range rule). Until then nobody walks there.` : '';
-    layout(); drawStatic(); syncPeople(); notes();
+    layout(); drawStatic(); syncPeople(); notes(); rulesRow(view);
     say('');
+  }
+  // The town's rules as switches under the street, the graph's own (FactPatterns kind switch: the name, and the field of the world row that is on or off).
+  // A switch is one edit of the town, and the street looks again at once.
+  function rulesRow(view) {
+    const world = view.tables.Reasoning.rows[0], rules = view.tables.FactPatterns.rows.filter((p) => p.Kind === 'switch');
+    const key = JSON.stringify(rules.map((p) => [p.ObjectField, p.Wording, !!world[p.ObjectField]]));
+    const row = $('rules');
+    if (row.dataset.shown === key) return;
+    row.dataset.shown = key;
+    row.innerHTML = rules.map((p) => `<label class="${world[p.ObjectField] ? 'on' : ''}${p.IsAddition === true ? ' added' : ''}" title="${esc(p.Wording)}${p.IsAddition === true ? ' (added by this rebuild)' : ''}"><input type="checkbox" data-rule="${esc(p.ObjectField)}"${world[p.ObjectField] ? ' checked' : ''}>${esc(p.Wording)}</label>`).join('');
+    for (const box of row.querySelectorAll('input')) box.addEventListener('change', async () => {
+      try {
+        const res = await fetch('/api/sdlaf/edit', { method: 'POST', headers: { 'content-type': 'application/json', ...(engine() ? { 'X-ERB-Backend': engine() } : {}) }, body: JSON.stringify({ edits: [{ op: 'patch', table: 'Reasoning', key: world.ReasoningId, values: { [box.dataset.rule]: box.checked } }] }) });
+        const body = await res.json();
+        if (!res.ok) throw new Error(body.error || `/api/sdlaf/edit answered ${res.status}`);
+        await refresh();
+        if (window.parent !== window) window.parent.postMessage({ type: 'erb-changed', reload: true }, location.origin);
+      } catch (err) { console.error(err); say(err.message); box.checked = !box.checked; }
+    });
   }
   async function refresh() {
     const res = await fetch('/api/sdlaf', { headers: engine() ? { 'X-ERB-Backend': engine() } : {} });
@@ -1152,6 +1235,7 @@
     resume() { playing = true; },
     advance: (at, dt, sp = speed) => advance(at, dt, sp),
     where: (id, at = u) => where(id, at),
+    fights: () => [...fightClouds.keys()],
     plan: () => plan,
     layout: () => L,
     busAt: (bus, at = u) => busAt(bus, at),

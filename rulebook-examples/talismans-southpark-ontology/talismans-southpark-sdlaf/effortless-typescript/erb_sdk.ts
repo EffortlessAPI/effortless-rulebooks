@@ -2861,7 +2861,7 @@ export const erbTables: TableSpec[] = [
       { field: "property_is_individual", target: "other_properties", ret: "value_is_individual", key: "property", match: "other_property_id" },],
     aggregations: [
       { field: "reverse_stated_count", op: "COUNTIFS", table: "other_facts", criteria: [{ range: "pair_key", kind: "field", field: "reverse_key" }] },] },
-  { name: "OtherProperties", file: "other_properties", rulebookRows: 2, fields: otherPropertiesFieldTypes,
+  { name: "OtherProperties", file: "other_properties", rulebookRows: 3, fields: otherPropertiesFieldTypes,
     columns: { other_property_id: "OtherPropertyId", name: "Name", reasoning: "Reasoning", label: "Label", property_kind: "PropertyKind", datatype: "Datatype", domain_class: "DomainClass", range_class: "RangeClass", has_one_current_value: "HasOneCurrentValue", is_symmetric: "IsSymmetric", sort_order: "SortOrder", value_is_individual: "ValueIsIndividual", count_of_stated_facts: "CountOfStatedFacts" },
     stored: ["other_property_id", "reasoning", "label", "property_kind", "datatype", "domain_class", "range_class", "has_one_current_value", "is_symmetric", "sort_order"],
     compute: (row: any) => computeOtherProperties(row as OtherPropertiesRow),

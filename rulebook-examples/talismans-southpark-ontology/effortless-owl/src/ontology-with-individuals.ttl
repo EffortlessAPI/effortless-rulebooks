@@ -2401,7 +2401,7 @@ talismans-south-park-ontology-explainer:Properties
     rdfs:subClassOf [ a owl:Restriction ; owl:onProperty talismans-south-park-ontology-explainer:rangeClass ; owl:maxCardinality "1"^^xsd:nonNegativeInteger ] ;
     owl:hasKey ( erb:key ) .
 
-[] a owl:AllDifferent ; owl:distinctMembers ( talismans-south-park-ontology-explainer:isParentOf talismans-south-park-ontology-explainer:isChildOf talismans-south-park-ontology-explainer:isSpouseOf talismans-south-park-ontology-explainer:isFriendOf talismans-south-park-ontology-explainer:attends talismans-south-park-ontology-explainer:hasAge talismans-south-park-ontology-explainer:hasGradeLevel talismans-south-park-ontology-explainer:hasRole talismans-south-park-ontology-explainer:isGrandparentOf talismans-south-park-ontology-explainer:isA talismans-south-park-ontology-explainer:isAncestorOf talismans-south-park-ontology-explainer:hasFavoriteColor talismans-south-park-ontology-explainer:hasAddress ) .
+[] a owl:AllDifferent ; owl:distinctMembers ( talismans-south-park-ontology-explainer:isParentOf talismans-south-park-ontology-explainer:isChildOf talismans-south-park-ontology-explainer:isSpouseOf talismans-south-park-ontology-explainer:isFriendOf talismans-south-park-ontology-explainer:attends talismans-south-park-ontology-explainer:hasAge talismans-south-park-ontology-explainer:hasGradeLevel talismans-south-park-ontology-explainer:hasRole talismans-south-park-ontology-explainer:isGrandparentOf talismans-south-park-ontology-explainer:isA talismans-south-park-ontology-explainer:isAncestorOf talismans-south-park-ontology-explainer:hasFavoriteColor talismans-south-park-ontology-explainer:hasAddress talismans-south-park-ontology-explainer:isJuggler ) .
 
 talismans-south-park-ontology-explainer:PropertyAxioms
     rdfs:subClassOf [ a owl:Restriction ; owl:onProperty talismans-south-park-ontology-explainer:kind ; owl:someValuesFrom talismans-south-park-ontology-explainer:FiringKinds ] ;
@@ -16793,6 +16793,19 @@ talismans-south-park-ontology-explainer:hasAddress a owl:NamedIndividual , talis
     talismans-south-park-ontology-explainer:isTransitive false ;
     talismans-south-park-ontology-explainer:domainClass talismans-south-park-ontology-explainer:Person ;
     talismans-south-park-ontology-explainer:sortOrder 13 .
+
+talismans-south-park-ontology-explainer:isJuggler a owl:NamedIndividual , talismans-south-park-ontology-explainer:Properties ;
+    erb:key "isJuggler" ;
+    talismans-south-park-ontology-explainer:propertyId "isJuggler" ;
+    talismans-south-park-ontology-explainer:label "is juggler" ;
+    talismans-south-park-ontology-explainer:propertyKind "datatype" ;
+    talismans-south-park-ontology-explainer:datatype "xsd:boolean" ;
+    talismans-south-park-ontology-explainer:isUserAddable true ;
+    talismans-south-park-ontology-explainer:hasOneCurrentValue true ;
+    talismans-south-park-ontology-explainer:isSymmetric false ;
+    talismans-south-park-ontology-explainer:isTransitive false ;
+    talismans-south-park-ontology-explainer:domainClass talismans-south-park-ontology-explainer:Person ;
+    talismans-south-park-ontology-explainer:sortOrder 14 .
 
 # === Individuals: PropertyAxioms ===
 

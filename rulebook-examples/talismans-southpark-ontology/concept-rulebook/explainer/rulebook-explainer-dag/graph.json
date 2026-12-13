@@ -287,6 +287,13 @@
         "type": "raw",
         "nullable": true,
         "Description": "has address: the one current value. A property of the ontology; its other attributes are its ERBFields row."
+      },
+      {
+        "name": "isJuggler",
+        "datatype": "boolean",
+        "type": "raw",
+        "nullable": true,
+        "Description": "is juggler: the one current value. A property of the ontology; its other attributes are its ERBFields row."
       }
     ],
     "data": [
@@ -295,7 +302,8 @@
         "Thing": "Stan",
         "IsAsserted": true,
         "hasFavoriteColor": null,
-        "hasAddress": null
+        "hasAddress": null,
+        "isJuggler": null
       }
     ]
   },
@@ -1777,6 +1785,30 @@
         "IsSymmetric": false,
         "IsTransitive": false,
         "SortOrder": 13,
+        "ValueNodeLabel": null,
+        "CurrentValueWording": null,
+        "InputName": null,
+        "RecordKind": null,
+        "RecordOrder": null,
+        "InverseOf": null,
+        "SubPropertyOf": null,
+        "ChainFirst": null,
+        "ChainSecond": null,
+        "DisjointWith": null
+      },
+      {
+        "ERBFieldId": "Person.isJuggler",
+        "ERBTable": "Person",
+        "FieldName": "isJuggler",
+        "FieldType": "raw",
+        "Datatype": "boolean",
+        "IsPrimaryKey": false,
+        "Description": "is juggler: the one current value. A property of the ontology; its other attributes are its ERBFields row.",
+        "Label": "is juggler",
+        "IsUserAddable": true,
+        "IsSymmetric": false,
+        "IsTransitive": false,
+        "SortOrder": 14,
         "ValueNodeLabel": null,
         "CurrentValueWording": null,
         "InputName": null,

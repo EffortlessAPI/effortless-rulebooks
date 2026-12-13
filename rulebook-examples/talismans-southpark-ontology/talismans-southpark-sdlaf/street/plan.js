@@ -3,7 +3,7 @@
 // whom, who attends which school, whether a school is big) and arranges the town's day from them. It decides nothing
 // about the facts themselves, and it holds no rule of the ontology.
 //
-//   plan(view) -> { people, households, schools, structures, empty, homeOf, shared, spouseOf, parents, friends, attends, why }
+//   plan(view) -> { people, households, schools, structures, empty, homeOf, shared, spouseOf, parents, friends, siblings, attends, why }
 // where `view` is the model's own answer (GET /api/sdlaf): { tables: { Individuals: { rows }, ... } }.
 //
 // The street's rules, in the order of their priority:
@@ -14,7 +14,8 @@
 //     school, unless they are a parent too: then they live with their own family, so a grandparent lives alone;
 //   * a child whose parents live in two houses is in one or the other (`shared`: the street picks, at random);
 //   * everybody else has a house of their own: someone with no parent, child or spouse in town.
-// Friends (`friends`: both ways) who go to a school go to the park together after it and play there until it is time to go home.
+// Friends (`friends`: both ways) go to the park together every afternoon and play there until it is time to go home; a juggler (`juggler`) goes to the
+// spot beside it instead, and ignores them. Siblings (`siblings`: a parent in common) who live in one house fight each night.
 // A person's favorite color (`has favorite color`) is on their `people` row, for the street to colour the outside of their picture with.
 (function (root, factory) { if (typeof module === 'object' && module.exports) module.exports = factory(); else root.StreetPlan = factory(); })(this, function () {
   function plan(view) {
@@ -62,6 +63,13 @@
       return new Map([...latest].map(([who, v]) => [who, v.text]));
     };
     const colorOf = said('hasFavoriteColor'), addressOf = said('hasAddress');
+    // The one who juggles: `is juggler` said true (yes, y or 1 will do). They go to the park every afternoon and ignore their friends there.
+    const jugglers = new Set([...said('isJuggler')].filter(([, v]) => /^(true|yes|y|1)$/i.test(v)).map(([who]) => who));
+    // Siblings: people with a parent in common (the street follows the rules: a parent is one whose link holds). They fight, each night.
+    const siblingsOf = new Map(people.map((p) => [p.IndividualId, new Set()]));
+    for (const a of people) for (const b of people) {
+      if (a.IndividualId < b.IndividualId && parentsOf.get(a.IndividualId).some((x) => parentsOf.get(b.IndividualId).includes(x))) { siblingsOf.get(a.IndividualId).add(b.IndividualId); siblingsOf.get(b.IndividualId).add(a.IndividualId); }
+    }
     const attends = new Map();
     for (const r of rows('Enrollments')) if (schoolIds.has(r.School) && person.has(r.Student) && !attends.has(r.Student)) attends.set(r.Student, r.School);
 
@@ -142,8 +150,8 @@
     const structures = individuals.filter((p) => schoolIds.has(p.IndividualId) || places.has(p.IndividualId)).map((p) => (schoolIds.has(p.IndividualId)
       ? { id: p.IndividualId, kind: 'school', label: p.Label }
       : { id: p.IndividualId, kind: 'building', label: p.Label, empty: emptyIds.has(p.IndividualId) }));
-    return { structures, empty: empty.map((p) => ({ id: p.IndividualId, label: p.Label })), unknown: unknown.map((p) => ({ id: p.IndividualId, label: p.Label, students: rows('Enrollments').filter((r) => r.School === p.IndividualId).map((r) => r.Student) })), people: people.map((p) => ({ id: p.IndividualId, label: p.Label, image: p.PortraitImage ?? null, bigSchool: p.AttendsBigSchool === true, student: p.IsStudent === true, color: colorOf.get(p.IndividualId) ?? null, address: addressOf.get(p.IndividualId) ?? null })), households, schools,
-      homeOf: Object.fromEntries(homeOf), shared, spouseOf, parents: Object.fromEntries(parentsOf), friends: Object.fromEntries([...friendOf].map(([k, v]) => [k, [...v]])), attends: Object.fromEntries(attends), why: Object.fromEntries([...why].map(([k, v]) => [k, v])) };
+    return { structures, empty: empty.map((p) => ({ id: p.IndividualId, label: p.Label })), unknown: unknown.map((p) => ({ id: p.IndividualId, label: p.Label, students: rows('Enrollments').filter((r) => r.School === p.IndividualId).map((r) => r.Student) })), people: people.map((p) => ({ id: p.IndividualId, label: p.Label, image: p.PortraitImage ?? null, bigSchool: p.AttendsBigSchool === true, student: p.IsStudent === true, color: colorOf.get(p.IndividualId) ?? null, juggler: jugglers.has(p.IndividualId), address: addressOf.get(p.IndividualId) ?? null })), households, schools,
+      homeOf: Object.fromEntries(homeOf), shared, spouseOf, parents: Object.fromEntries(parentsOf), friends: Object.fromEntries([...friendOf].map(([k, v]) => [k, [...v]])), siblings: Object.fromEntries([...siblingsOf].map(([k, v]) => [k, [...v]])), attends: Object.fromEntries(attends), why: Object.fromEntries([...why].map(([k, v]) => [k, v])) };
   }
   return { plan };
 });
