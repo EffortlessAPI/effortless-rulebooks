@@ -16,6 +16,11 @@
   const GO = 0.10, ARRIVE = 0.285, IN_CLASS = 0.30, BELL = 0.55, HOME_BY = 0.75;
   const hourOf = (u) => { for (let i = 1; i < CLOCK.length; i++) if (u <= CLOCK[i][0]) { const [u0, h0] = CLOCK[i - 1], [u1, h1] = CLOCK[i]; return h0 + ((u - u0) / (u1 - u0)) * (h1 - h0); } return CLOCK.at(-1)[1]; };
   const clamp01 = (x) => Math.max(0, Math.min(1, x));
+  // The night (the hours the picture is dark for) goes by one and a half times as fast as the day (owner, 2026-12-13): nothing happens on
+  // the street then, and whoever watches is waiting for the morning. `advance` is the clock's one step: where the day is after dt seconds.
+  const NIGHT_PACE = 1.5;
+  const isNight = (at) => { const h = hourOf(at) % 24; return h >= 18.8 || h < 5.6; };
+  const advance = (at, dt, sp) => at + (dt * sp * (isNight(at) ? NIGHT_PACE : 1)) / 60;
   const phaseOf = (u) => (u < GO ? 'Waking up' : u < IN_CLASS ? 'Heading to school' : u < BELL ? 'At school' : u < HOME_BY ? 'Heading home' : 'Evening at home');
   const SKY = [[0, '#142041'], [5, '#142041'], [6.5, '#f4a96b'], [8, '#8ecbff'], [16, '#8ecbff'], [17.8, '#f19a6e'], [19.3, '#142041'], [24, '#142041']];
   const mix = (a, b, f) => { const c = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16)); const [x, y] = [c(a), c(b)]; return `rgb(${x.map((v, i) => Math.round(v + (y[i] - v) * f)).join(',')})`; };
@@ -872,7 +877,7 @@
     const dt = Math.min(0.1, (now - last) / 1000 || 0);
     last = now;
     if (playing && plan) {
-      u += (dt * speed) / 60;
+      u = advance(u, dt, speed);
       // A new day: the children whose parents live apart are at one house or the other again, by chance.
       if (u >= 1) { u -= 1; day++; if (L && Object.keys(plan.shared).length) { layout(); drawStatic(); } }
     }
@@ -907,7 +912,7 @@
   }
 
   function render(dt) {
-    const hour = hourOf(u), night = hour % 24 >= 18.8 || hour % 24 < 5.6;
+    const hour = hourOf(u), night = isNight(u);
     svg.classList.toggle('night', night);
     lightTheGround(daylight(hour));
     $('sky')?.setAttribute('fill', skyOf(hour));
@@ -1075,6 +1080,7 @@
   window.street = {
     setTime(at) { u = at; playing = false; $('play').textContent = 'Play'; for (const p of people.values()) p.cur = null; },
     speed: () => speed,
+    advance: (at, dt, sp = speed) => advance(at, dt, sp),
     where: (id, at = u) => where(id, at),
     plan: () => plan,
     layout: () => L,

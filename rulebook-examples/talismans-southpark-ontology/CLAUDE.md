@@ -491,6 +491,9 @@ previous app. And, the same day: "the new app should be at a different route. Li
   a quarter second as they step on, `p.ride`). The bus turns through every angle (it is drawn for the heading it has), corners are swung wide
   (`rounded(..., 30)`) and the end of each road is a turning circle (`L.pads`, drawn, with `uTurn`'s wide half ellipse). `testing/app/street.test.mjs` samples them
   while it moves at 10x.
+- **The night goes by 1.5 times as fast as the day (2026-12-13; owner: "have the nighttime go 1.5x as fast as it does right now")**: `advance` in `street.js` is the clock's one
+  step, and for the hours the picture is dark (`isNight`, the same test `render` darkens by) it goes `NIGHT_PACE` times as far. At 2x a day is about 28 s, not 30.
+  `node --test testing/app/street-night.test.mjs`.
 - **Night and plants (2026-12-10)**: the ground, sidewalks, road, mountains and plants go dark with the sky (`daylight`, `lightTheGround`, once the hour moves
   by a hundredth). Small trees and shrubs (`drawPlants`) fill the yard behind the second row and beside the buildings, deterministic for a street's width,
   never in the alley beside a building (`zx`), in front of a building or in its playground.
