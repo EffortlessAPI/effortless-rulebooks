@@ -41,6 +41,7 @@ for (const engine of ['typescript', 'owl', 'postgres']) {
     const statements = async () => Object.fromEntries((await app.api('GET', '/api/admin/tables/Statements?computed=1')).rows
       .map((r) => [r.StatementId, r]));
     try {
+      await app.api('POST', '/api/rules/inverse/switch', { on: false });      // (every rule is on in version 1)
       let s = await statements();
       // Stated: TRUE, and not a conclusion (blank, not false).
       assert.equal(s['Randy|isParentOf|Stan'].Holds, true);
