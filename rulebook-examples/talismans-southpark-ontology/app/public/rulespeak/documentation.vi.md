@@ -20,6 +20,9 @@ _Jessica Talisman's South Park Ontology Explainer, as a rulebook: the page's ten
 | No Conclusions Text | Thuộc tính đã được định nghĩa. | _Message shown when the selected facts and rules add no conclusion._ |
 | Rounds | Thuộc tính đã được định nghĩa. | _How many times over every rule is applied (tools/set-rounds.py writes the fields of each round and this number)._ |
 | Big School Min Size | Thuộc tính đã được định nghĩa. | _How many students a school needs to be a big school (the town reads it: a big school has at least this many). A setting of the world, never a line of code; the town model holds the same number in its Reasoning table._ |
+| Big School is on | Đúng khi chuỗi rỗng. | _The town's switch of the defined class Big school; carried to the town's Reasoning.BigSchoolIsOn as BigSchoolMinSize is, so it is part of a version._ |
+| Big School Student is on | Đúng khi chuỗi rỗng. | _The town's switch of the defined class At a big school; carried to the town's Reasoning.BigSchoolStudentIsOn as BigSchoolMinSize is, so it is part of a version._ |
+| Empty Building is on | Đúng khi chuỗi rỗng. | _The town's switch of the defined class Empty building; carried to the town's Reasoning.EmptyBuildingIsOn as BigSchoolMinSize is, so it is part of a version._ |
 | Name | Có cùng giá trị với trường “label” của chính graph đó. | _Order 1. Display name of the graph._ |
 | Count of Stated Facts | Giá trị tổng cộng của trường “in effect unit” trên các statements liên quan đến graph đó. | _Order 5. Facts that are switched on and in effect._ |
 | Count of Conclusions | Giá trị tổng cộng của trường “conclusion unit” trên các statements liên quan đến graph đó. | _Order 18. Facts that hold only because an enabled rule concluded them._ |
@@ -41,9 +44,9 @@ _Jessica Talisman's South Park Ontology Explainer, as a rulebook: the page's ten
 <details open>
 <summary>Dữ liệu mẫu</summary>
 
-| Label | Literal Quote | Literal Type Marker | Built in Source Text | User Source Text | No Conclusions Text | Rounds | Big School Min Size | Name ƒ | Count of Stated Facts ƒ | Count of Conclusions ƒ | Count of Violations ƒ | Is Consistent ƒ | Count of Pending Conclusions ƒ | Is Complete ƒ | Conclusions Message ƒ | Count of Facts to Add ƒ | Has Facts to Add ƒ | Next Fact Sort Order ƒ | Max Activation Seq ƒ | Next Activation Seq ƒ | Max Listed Sort Order ƒ | Next Listed Sort Order ƒ | Max Sort Order ƒ | Next Candidate Sort Order ƒ |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| South Park | " | ^^ | Stated as a teaching example on this page. | Stated by you on this page. | These facts and selected rules add no further conclusions. Try another fact or rule. | 3 | 2 | South Park | 22 | 20 | 0 | true | 0 | true | — | 0 | false | 0 | 22 | 23 | 22 | 23 | 100475 | 100476 |
+| Label | Literal Quote | Literal Type Marker | Built in Source Text | User Source Text | No Conclusions Text | Rounds | Big School Min Size | Big School is on | Big School Student is on | Empty Building is on | Name ƒ | Count of Stated Facts ƒ | Count of Conclusions ƒ | Count of Violations ƒ | Is Consistent ƒ | Count of Pending Conclusions ƒ | Is Complete ƒ | Conclusions Message ƒ | Count of Facts to Add ƒ | Has Facts to Add ƒ | Next Fact Sort Order ƒ | Max Activation Seq ƒ | Next Activation Seq ƒ | Max Listed Sort Order ƒ | Next Listed Sort Order ƒ | Max Sort Order ƒ | Next Candidate Sort Order ƒ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| South Park | " | ^^ | Stated as a teaching example on this page. | Stated by you on this page. | These facts and selected rules add no further conclusions. Try another fact or rule. | 3 | 2 | true | true | true | South Park | 22 | 20 | 0 | true | 0 | true | — | 0 | false | 0 | 22 | 23 | 22 | 23 | 100475 | 100476 |
 
 _ƒ đánh dấu cột được tính._
 
@@ -485,6 +488,7 @@ _ƒ đánh dấu cột được tính._
 | Layout | Thuộc tính đã được định nghĩa. | _The node layout the graph returns to; blank keeps the current positions._ |
 | Clears Selection | Đúng khi chuỗi rỗng. | _Clears the selected node or line._ |
 | Clears Form Message | Đúng khi chuỗi rỗng. | _Clears the Add fact form's message._ |
+| Everyone Leaves | Đúng khi chuỗi rỗng. | _Every individual leaves the town when this scenario runs (the whole cast, as Leave town did); their facts go with them. Undo brings them back._ |
 | Name | Có cùng giá trị với trường “label” của chính scenario đó. | _Order 1. The button's text._ |
 | Graph Has Facts to Add | Đúng khi bản ghi liên kết qua trường “graph” có “facts to add”. | _Order 7. Whether a listed fact can still be added._ |
 | Is Available | Đúng khi ít nhất một trong các điều kiện sau đúng: fact baseline khác “next” hoặc cờ “graph has facts to add” được bật. | _Order 8. False only for Add next fact once every listed fact is in effect._ |
@@ -492,11 +496,11 @@ _ƒ đánh dấu cột được tính._
 <details open>
 <summary>Dữ liệu mẫu</summary>
 
-| Label | Note | Sort Order | Button Group | Is Primary | Fact Baseline | Layout | Clears Selection | Clears Form Message | Name ƒ | Graph Has Facts to Add ƒ | Is Available ƒ |
-|---|---|---|---|---|---|---|---|---|---|---|---|
-| Move Stan to grade 5 | This imagined change updates Stan’s grade to 5. His identifier, Person statement and family links stay the same. His other selected details are unchanged. | 1 | stan | false | keep | — | true | true | Move Stan to grade 5 | false | true |
-| Stan leaves school | This imagined change clears Stan’s current school details. His identifier, Person statement and family links remain. Removing a current fact does not say that its opposite is true; school history needs dates. | 2 | stan | false | keep | — | true | true | Stan leaves school | false | true |
-| Add next fact | — | 3 | facts | true | next | — | false | false | Add next fact | false | false |
+| Label | Note | Sort Order | Button Group | Is Primary | Fact Baseline | Layout | Clears Selection | Clears Form Message | Everyone Leaves | Name ƒ | Graph Has Facts to Add ƒ | Is Available ƒ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Move Stan to grade 5 | This imagined change updates Stan’s grade to 5. His identifier, Person statement and family links stay the same. His other selected details are unchanged. | 1 | stan | false | keep | — | true | true | false | Move Stan to grade 5 | false | true |
+| Stan leaves school | This imagined change clears Stan’s current school details. His identifier, Person statement and family links remain. Removing a current fact does not say that its opposite is true; school history needs dates. | 2 | stan | false | keep | — | true | true | false | Stan leaves school | false | true |
+| Add next fact | — | 3 | facts | true | next | — | false | false | false | Add next fact | false | false |
 
 _ƒ đánh dấu cột được tính._
 
@@ -564,6 +568,27 @@ _ƒ đánh dấu cột được tính._
 | false | basic-town:hasFavoriteColor |
 | false | basic-town:hasAddress |
 | false | basic-town:isJuggler |
+
+_ƒ đánh dấu cột được tính._
+
+</details>
+
+| Thuật ngữ | Mô tả | Ghi chú diễn giải |
+|------|-------------|-------------------|
+| **Scenario Class Setting** | A defined class (a switch of the Graphs row) a scenario switches on or off, as ScenarioRuleSettings switches a rule. | — |
+| Scenario | Thuộc tính đã được định nghĩa. | _The scenario that sets it._ |
+| Switch Field | Thuộc tính đã được định nghĩa. | _The field of the one Graphs row that switches a defined class (BigSchoolIsOn, BigSchoolStudentIsOn, EmptyBuildingIsOn)._ |
+| Is on | Đúng khi chuỗi rỗng. | _Whether the scenario leaves the class switched on._ |
+| Name | Có cùng giá trị với trường “scenario class setting ID” của chính scenario class setting đó. | _The row's key._ |
+
+<details open>
+<summary>Dữ liệu mẫu</summary>
+
+| Switch Field | Is on | Name ƒ |
+|---|---|---|
+| BigSchoolIsOn | false | basic-town:BigSchoolIsOn |
+| BigSchoolStudentIsOn | false | basic-town:BigSchoolStudentIsOn |
+| EmptyBuildingIsOn | false | basic-town:EmptyBuildingIsOn |
 
 _ƒ đánh dấu cột được tính._
 
@@ -1110,6 +1135,7 @@ _ƒ đánh dấu cột được tính._
 - Mỗi **scenario rule setting** tham chiếu đến đúng một **rule**
 - Mỗi **scenario property setting** tham chiếu đến đúng một **scenario**
 - Mỗi **scenario property setting** tham chiếu đến đúng một **property**
+- Mỗi **scenario class setting** tham chiếu đến đúng một **scenario**
 - Mỗi **scenario departure** tham chiếu đến đúng một **scenario**
 - Mỗi **ERB table** có thể tham chiếu đến một **ERB table**
 - Mỗi **ERB field** có thể tham chiếu đến một **ERB table**
@@ -1141,7 +1167,7 @@ quy tắc ngữ nghĩa bắt nguồn từ bảng Constraints, mỗi quy tắc c�
 
 ### Ràng buộc cấu trúc (từ lược đồ)
 
-- Mỗi graph **phải** có label, literal quote, literal type marker, built in source text, user source text, no conclusions text, rounds và big school min size.
+- Mỗi graph **phải** có label, literal quote, literal type marker, built in source text, user source text, no conclusions text, rounds và big school min size, đồng thời được ghi nhận rõ là “on” hay không, là “on” hay không và là “on” hay không.
 - Mỗi rule **phải** có label, explanation và sort order, đồng thời được ghi nhận rõ là “enabled” hay không và là “addition” hay không.
 - Mỗi firing kind **phải** tham chiếu đến đúng một rule.
 - Mỗi firing kind **phải** có wording và sort order.
@@ -1172,7 +1198,7 @@ quy tắc ngữ nghĩa bắt nguồn từ bảng Constraints, mỗi quy tắc c�
 - Mỗi competency question **phải** tham chiếu đến đúng một thing với vai trò object.
 - Mỗi competency question **phải** có question, expected, rules on, source và sort order.
 - Mỗi scenario **phải** tham chiếu đến đúng một graph.
-- Mỗi scenario **phải** có label, sort order, button group và fact baseline, đồng thời được ghi nhận rõ là “primary” hay không, thỏa điều kiện “clears selection” hay không và thỏa điều kiện “clears form message” hay không.
+- Mỗi scenario **phải** có label, sort order, button group và fact baseline, đồng thời được ghi nhận rõ là “primary” hay không, thỏa điều kiện “clears selection” hay không, thỏa điều kiện “clears form message” hay không và là “everyone leaves” hay không.
 - Mỗi scenario fact change **phải** tham chiếu đến đúng một scenario.
 - Mỗi scenario fact change **phải** tham chiếu đến đúng một thing với vai trò subject.
 - Mỗi scenario fact change **phải** tham chiếu đến đúng một property.
@@ -1183,6 +1209,8 @@ quy tắc ngữ nghĩa bắt nguồn từ bảng Constraints, mỗi quy tắc c�
 - Mỗi scenario property setting **phải** tham chiếu đến đúng một scenario.
 - Mỗi scenario property setting **phải** tham chiếu đến đúng một property.
 - Mỗi scenario property setting **phải** được ghi nhận rõ là “defined” hay không.
+- Mỗi scenario class setting **phải** tham chiếu đến đúng một scenario.
+- Mỗi scenario class setting **phải** có switch field, đồng thời được ghi nhận rõ là “on” hay không.
 - Mỗi scenario departure **phải** tham chiếu đến đúng một scenario.
 - Mỗi scenario departure **phải** có thing.
 - Mỗi node layout **phải** có layout, node key, x và y.
@@ -1353,15 +1381,16 @@ nhưng còn vụng — đó là gợi ý cho một lượt biên tập lại (kh
 | **DR-149 Name** | Trường “name” của mỗi scenario fact change có cùng giá trị với trường “scenario fact change ID” của chính scenario fact change đó. |
 | **DR-150 Name** | Trường “name” của mỗi scenario rule setting có cùng giá trị với trường “scenario rule setting ID” của chính scenario rule setting đó. |
 | **DR-151 Name** | Trường “name” của mỗi scenario property setting có cùng giá trị với trường “scenario property setting ID” của chính scenario property setting đó. |
-| **DR-152 Name** | Trường “name” của mỗi scenario departure có cùng giá trị với trường “scenario departure ID” của chính scenario departure đó. |
-| **DR-153 Name** | Trường “name” của mỗi node layout có cùng giá trị với trường “node layout ID” của chính node layout đó. |
-| **DR-154 Name** | Trường “name” của mỗi layout slot có cùng giá trị với trường “layout slot ID” của chính layout slot đó. |
-| **DR-155 Name** | Trường “name” của mỗi page text có cùng giá trị với trường “page text ID” của chính page text đó. |
-| **DR-156 Name** | Trường “name” của mỗi engine có cùng giá trị với trường “label” của chính engine đó. |
-| **DR-157 Name** | Trường “name” của mỗi rulebook tool có cùng giá trị với trường “label” của chính rulebook tool đó. |
-| **DR-158 Name** | Trường “name” của mỗi stop có cùng giá trị với trường “label” của chính stop đó. |
-| **DR-159 Name** | Trường “name” của mỗi rulebook version được tính bằng “v”, tiếp theo là number. |
-| **DR-160 Name** | Trường “name” của mỗi rulebook edit được tính bằng table name, tiếp theo là dấu cách, tiếp theo là row key. |
+| **DR-152 Name** | Trường “name” của mỗi scenario class setting có cùng giá trị với trường “scenario class setting ID” của chính scenario class setting đó. |
+| **DR-153 Name** | Trường “name” của mỗi scenario departure có cùng giá trị với trường “scenario departure ID” của chính scenario departure đó. |
+| **DR-154 Name** | Trường “name” của mỗi node layout có cùng giá trị với trường “node layout ID” của chính node layout đó. |
+| **DR-155 Name** | Trường “name” của mỗi layout slot có cùng giá trị với trường “layout slot ID” của chính layout slot đó. |
+| **DR-156 Name** | Trường “name” của mỗi page text có cùng giá trị với trường “page text ID” của chính page text đó. |
+| **DR-157 Name** | Trường “name” của mỗi engine có cùng giá trị với trường “label” của chính engine đó. |
+| **DR-158 Name** | Trường “name” của mỗi rulebook tool có cùng giá trị với trường “label” của chính rulebook tool đó. |
+| **DR-159 Name** | Trường “name” của mỗi stop có cùng giá trị với trường “label” của chính stop đó. |
+| **DR-160 Name** | Trường “name” của mỗi rulebook version được tính bằng “v”, tiếp theo là number. |
+| **DR-161 Name** | Trường “name” của mỗi rulebook edit được tính bằng table name, tiếp theo là dấu cách, tiếp theo là row key. |
 
 ## 5 Truy vết đến lược đồ
 
@@ -1521,6 +1550,7 @@ cùng một logic mà bộ quy tắc lưu trữ, được viết cho người đ
 | **ScenarioFactChanges.Name** | công thức | `ScenarioFactChangeId` |
 | **ScenarioRuleSettings.Name** | công thức | `ScenarioRuleSettingId` |
 | **ScenarioPropertySettings.Name** | công thức | `ScenarioPropertySettingId` |
+| **ScenarioClassSettings.Name** | công thức | `ScenarioClassSettingId` |
 | **ScenarioDepartures.Name** | công thức | `ScenarioDepartureId` |
 | **NodeLayouts.Name** | công thức | `NodeLayoutId` |
 | **LayoutSlots.Name** | công thức | `LayoutSlotId` |

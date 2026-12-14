@@ -1022,6 +1022,33 @@ RETURNS INTEGER AS $$
   SELECT (SELECT big_school_min_size FROM graphs WHERE graph_id = p_graph_id);
 $$ LANGUAGE sql STABLE;
 
+-- get_graphs_big_school_is_on
+-- Helper function: Get BigSchoolIsOn from Graphs by GraphId
+-- Used for join-free cross-table references in aggregations
+
+CREATE OR REPLACE FUNCTION get_graphs_big_school_is_on(p_graph_id TEXT)
+RETURNS BOOLEAN AS $$
+  SELECT (SELECT big_school_is_on FROM graphs WHERE graph_id = p_graph_id);
+$$ LANGUAGE sql STABLE;
+
+-- get_graphs_big_school_student_is_on
+-- Helper function: Get BigSchoolStudentIsOn from Graphs by GraphId
+-- Used for join-free cross-table references in aggregations
+
+CREATE OR REPLACE FUNCTION get_graphs_big_school_student_is_on(p_graph_id TEXT)
+RETURNS BOOLEAN AS $$
+  SELECT (SELECT big_school_student_is_on FROM graphs WHERE graph_id = p_graph_id);
+$$ LANGUAGE sql STABLE;
+
+-- get_graphs_empty_building_is_on
+-- Helper function: Get EmptyBuildingIsOn from Graphs by GraphId
+-- Used for join-free cross-table references in aggregations
+
+CREATE OR REPLACE FUNCTION get_graphs_empty_building_is_on(p_graph_id TEXT)
+RETURNS BOOLEAN AS $$
+  SELECT (SELECT empty_building_is_on FROM graphs WHERE graph_id = p_graph_id);
+$$ LANGUAGE sql STABLE;
+
 -- calc_statements_is_literal
 -- Field: Statements.IsLiteral
 -- Type: calculated | DataType: boolean | Returns: BOOLEAN
@@ -2199,6 +2226,15 @@ RETURNS BOOLEAN AS $$
   SELECT (SELECT clears_form_message FROM scenarios WHERE scenario_id = p_scenario_id);
 $$ LANGUAGE sql STABLE;
 
+-- get_scenarios_everyone_leaves
+-- Helper function: Get EveryoneLeaves from Scenarios by ScenarioId
+-- Used for join-free cross-table references in aggregations
+
+CREATE OR REPLACE FUNCTION get_scenarios_everyone_leaves(p_scenario_id TEXT)
+RETURNS BOOLEAN AS $$
+  SELECT (SELECT everyone_leaves FROM scenarios WHERE scenario_id = p_scenario_id);
+$$ LANGUAGE sql STABLE;
+
 -- calc_scenario_fact_changes_name
 -- Field: ScenarioFactChanges.Name
 -- Type: calculated | DataType: string | Returns: TEXT
@@ -2227,6 +2263,16 @@ $$ LANGUAGE sql STABLE;
 CREATE OR REPLACE FUNCTION calc_scenario_property_settings_name(p_scenario_property_setting_id TEXT)
 RETURNS TEXT AS $$
   SELECT ((SELECT NULLIF(scenario_property_setting_id, '') FROM scenario_property_settings WHERE scenario_property_setting_id = p_scenario_property_setting_id))::text;
+$$ LANGUAGE sql STABLE;
+
+-- calc_scenario_class_settings_name
+-- Field: ScenarioClassSettings.Name
+-- Type: calculated | DataType: string | Returns: TEXT
+
+
+CREATE OR REPLACE FUNCTION calc_scenario_class_settings_name(p_scenario_class_setting_id TEXT)
+RETURNS TEXT AS $$
+  SELECT ((SELECT NULLIF(scenario_class_setting_id, '') FROM scenario_class_settings WHERE scenario_class_setting_id = p_scenario_class_setting_id))::text;
 $$ LANGUAGE sql STABLE;
 
 -- calc_scenario_departures_name
@@ -3136,6 +3182,7 @@ DROP TRIGGER IF EXISTS erb_memo_invalidate ON scenarios;
 DROP TRIGGER IF EXISTS erb_memo_invalidate ON scenario_fact_changes;
 DROP TRIGGER IF EXISTS erb_memo_invalidate ON scenario_rule_settings;
 DROP TRIGGER IF EXISTS erb_memo_invalidate ON scenario_property_settings;
+DROP TRIGGER IF EXISTS erb_memo_invalidate ON scenario_class_settings;
 DROP TRIGGER IF EXISTS erb_memo_invalidate ON scenario_departures;
 DROP TRIGGER IF EXISTS erb_memo_invalidate ON node_layouts;
 DROP TRIGGER IF EXISTS erb_memo_invalidate ON layout_slots;

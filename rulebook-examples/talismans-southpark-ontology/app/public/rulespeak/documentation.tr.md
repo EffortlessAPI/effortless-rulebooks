@@ -20,6 +20,9 @@ _Jessica Talisman's South Park Ontology Explainer, as a rulebook: the page's ten
 | No Conclusions Text | Tanımlı bir öznitelik. | _Message shown when the selected facts and rules add no conclusion._ |
 | Rounds | Tanımlı bir öznitelik. | _How many times over every rule is applied (tools/set-rounds.py writes the fields of each round and this number)._ |
 | Big School Min Size | Tanımlı bir öznitelik. | _How many students a school needs to be a big school (the town reads it: a big school has at least this many). A setting of the world, never a line of code; the town model holds the same number in its Reasoning table._ |
+| Big School is on | Doğru olma koşulu: boş metin. | _The town's switch of the defined class Big school; carried to the town's Reasoning.BigSchoolIsOn as BigSchoolMinSize is, so it is part of a version._ |
+| Big School Student is on | Doğru olma koşulu: boş metin. | _The town's switch of the defined class At a big school; carried to the town's Reasoning.BigSchoolStudentIsOn as BigSchoolMinSize is, so it is part of a version._ |
+| Empty Building is on | Doğru olma koşulu: boş metin. | _The town's switch of the defined class Empty building; carried to the town's Reasoning.EmptyBuildingIsOn as BigSchoolMinSize is, so it is part of a version._ |
 | Name | “label” alanı ile aynı değeri taşır. | _Order 1. Display name of the graph._ |
 | Count of Stated Facts | “graph” kaydıyla ilişkili “statements” kayıtları üzerinden hesaplanan toplam “in effect unit” değeri. | _Order 5. Facts that are switched on and in effect._ |
 | Count of Conclusions | “graph” kaydıyla ilişkili “statements” kayıtları üzerinden hesaplanan toplam “conclusion unit” değeri. | _Order 18. Facts that hold only because an enabled rule concluded them._ |
@@ -41,9 +44,9 @@ _Jessica Talisman's South Park Ontology Explainer, as a rulebook: the page's ten
 <details open>
 <summary>Örnek veri</summary>
 
-| Label | Literal Quote | Literal Type Marker | Built in Source Text | User Source Text | No Conclusions Text | Rounds | Big School Min Size | Name ƒ | Count of Stated Facts ƒ | Count of Conclusions ƒ | Count of Violations ƒ | Is Consistent ƒ | Count of Pending Conclusions ƒ | Is Complete ƒ | Conclusions Message ƒ | Count of Facts to Add ƒ | Has Facts to Add ƒ | Next Fact Sort Order ƒ | Max Activation Seq ƒ | Next Activation Seq ƒ | Max Listed Sort Order ƒ | Next Listed Sort Order ƒ | Max Sort Order ƒ | Next Candidate Sort Order ƒ |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| South Park | " | ^^ | Stated as a teaching example on this page. | Stated by you on this page. | These facts and selected rules add no further conclusions. Try another fact or rule. | 3 | 2 | South Park | 22 | 20 | 0 | true | 0 | true | — | 0 | false | 0 | 22 | 23 | 22 | 23 | 100475 | 100476 |
+| Label | Literal Quote | Literal Type Marker | Built in Source Text | User Source Text | No Conclusions Text | Rounds | Big School Min Size | Big School is on | Big School Student is on | Empty Building is on | Name ƒ | Count of Stated Facts ƒ | Count of Conclusions ƒ | Count of Violations ƒ | Is Consistent ƒ | Count of Pending Conclusions ƒ | Is Complete ƒ | Conclusions Message ƒ | Count of Facts to Add ƒ | Has Facts to Add ƒ | Next Fact Sort Order ƒ | Max Activation Seq ƒ | Next Activation Seq ƒ | Max Listed Sort Order ƒ | Next Listed Sort Order ƒ | Max Sort Order ƒ | Next Candidate Sort Order ƒ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| South Park | " | ^^ | Stated as a teaching example on this page. | Stated by you on this page. | These facts and selected rules add no further conclusions. Try another fact or rule. | 3 | 2 | true | true | true | South Park | 22 | 20 | 0 | true | 0 | true | — | 0 | false | 0 | 22 | 23 | 22 | 23 | 100475 | 100476 |
 
 _ƒ, hesaplanan bir sütunu gösterir._
 
@@ -485,6 +488,7 @@ _ƒ, hesaplanan bir sütunu gösterir._
 | Layout | Tanımlı bir öznitelik. | _The node layout the graph returns to; blank keeps the current positions._ |
 | Clears Selection | Doğru olma koşulu: boş metin. | _Clears the selected node or line._ |
 | Clears Form Message | Doğru olma koşulu: boş metin. | _Clears the Add fact form's message._ |
+| Everyone Leaves | Doğru olma koşulu: boş metin. | _Every individual leaves the town when this scenario runs (the whole cast, as Leave town did); their facts go with them. Undo brings them back._ |
 | Name | “label” alanı ile aynı değeri taşır. | _Order 1. The button's text._ |
 | Graph Has Facts to Add | “graph” alanı üzerinden bağlı kayıt “facts to add” sahibi ise doğru. | _Order 7. Whether a listed fact can still be added._ |
 | Is Available | Doğru olma koşulu: “fact baseline” alanı “next” değerine eşit değil veya “graph has facts to add” bayrağı etkin. | _Order 8. False only for Add next fact once every listed fact is in effect._ |
@@ -492,11 +496,11 @@ _ƒ, hesaplanan bir sütunu gösterir._
 <details open>
 <summary>Örnek veri</summary>
 
-| Label | Note | Sort Order | Button Group | Is Primary | Fact Baseline | Layout | Clears Selection | Clears Form Message | Name ƒ | Graph Has Facts to Add ƒ | Is Available ƒ |
-|---|---|---|---|---|---|---|---|---|---|---|---|
-| Move Stan to grade 5 | This imagined change updates Stan’s grade to 5. His identifier, Person statement and family links stay the same. His other selected details are unchanged. | 1 | stan | false | keep | — | true | true | Move Stan to grade 5 | false | true |
-| Stan leaves school | This imagined change clears Stan’s current school details. His identifier, Person statement and family links remain. Removing a current fact does not say that its opposite is true; school history needs dates. | 2 | stan | false | keep | — | true | true | Stan leaves school | false | true |
-| Add next fact | — | 3 | facts | true | next | — | false | false | Add next fact | false | false |
+| Label | Note | Sort Order | Button Group | Is Primary | Fact Baseline | Layout | Clears Selection | Clears Form Message | Everyone Leaves | Name ƒ | Graph Has Facts to Add ƒ | Is Available ƒ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Move Stan to grade 5 | This imagined change updates Stan’s grade to 5. His identifier, Person statement and family links stay the same. His other selected details are unchanged. | 1 | stan | false | keep | — | true | true | false | Move Stan to grade 5 | false | true |
+| Stan leaves school | This imagined change clears Stan’s current school details. His identifier, Person statement and family links remain. Removing a current fact does not say that its opposite is true; school history needs dates. | 2 | stan | false | keep | — | true | true | false | Stan leaves school | false | true |
+| Add next fact | — | 3 | facts | true | next | — | false | false | false | Add next fact | false | false |
 
 _ƒ, hesaplanan bir sütunu gösterir._
 
@@ -564,6 +568,27 @@ _ƒ, hesaplanan bir sütunu gösterir._
 | false | basic-town:hasFavoriteColor |
 | false | basic-town:hasAddress |
 | false | basic-town:isJuggler |
+
+_ƒ, hesaplanan bir sütunu gösterir._
+
+</details>
+
+| Terim | Açıklama | Açıklayıcı Not |
+|------|-------------|-------------------|
+| **Scenario Class Setting** | A defined class (a switch of the Graphs row) a scenario switches on or off, as ScenarioRuleSettings switches a rule. | — |
+| Scenario | Tanımlı bir öznitelik. | _The scenario that sets it._ |
+| Switch Field | Tanımlı bir öznitelik. | _The field of the one Graphs row that switches a defined class (BigSchoolIsOn, BigSchoolStudentIsOn, EmptyBuildingIsOn)._ |
+| Is on | Doğru olma koşulu: boş metin. | _Whether the scenario leaves the class switched on._ |
+| Name | “scenario class setting ID” alanı ile aynı değeri taşır. | _The row's key._ |
+
+<details open>
+<summary>Örnek veri</summary>
+
+| Switch Field | Is on | Name ƒ |
+|---|---|---|
+| BigSchoolIsOn | false | basic-town:BigSchoolIsOn |
+| BigSchoolStudentIsOn | false | basic-town:BigSchoolStudentIsOn |
+| EmptyBuildingIsOn | false | basic-town:EmptyBuildingIsOn |
 
 _ƒ, hesaplanan bir sütunu gösterir._
 
@@ -1110,6 +1135,7 @@ _ƒ, hesaplanan bir sütunu gösterir._
 - Her **scenario rule setting** kaydı tam olarak bir **rule** kaydına referans verir
 - Her **scenario property setting** kaydı tam olarak bir **scenario** kaydına referans verir
 - Her **scenario property setting** kaydı tam olarak bir **property** kaydına referans verir
+- Her **scenario class setting** kaydı tam olarak bir **scenario** kaydına referans verir
 - Her **scenario departure** kaydı tam olarak bir **scenario** kaydına referans verir
 - Her **ERB table** kaydı bir **ERB table** kaydına referans verebilir
 - Her **ERB field** kaydı bir **ERB table** kaydına referans verebilir
@@ -1141,7 +1167,7 @@ bir mantıksal değere dayanır (aşağıdaki Tanımsal Kurallar bölümünde DR
 
 ### Yapısal Kısıtlar (şemadan)
 
-- “graph” kaydı, “label” alanı, “literal quote” alanı, “literal type marker” alanı, “built in source text” alanı, “user source text” alanı, “no conclusions text” alanı, “rounds” alanı ve “big school min size” alanı dolu olmak **zorundadır**.
+- “graph” kaydı, “label” alanı, “literal quote” alanı, “literal type marker” alanı, “built in source text” alanı, “user source text” alanı, “no conclusions text” alanı, “rounds” alanı ve “big school min size” alanı dolu olmak, ayrıca “on” olup olmadığı bilgisini, “on” olup olmadığı bilgisini ve “on” olup olmadığı bilgisini kaydetmek **zorundadır**.
 - “rule” kaydı, “label” alanı, “explanation” alanı ve “sort order” alanı dolu olmak, ayrıca “enabled” olup olmadığı bilgisini ve “addition” olup olmadığı bilgisini kaydetmek **zorundadır**.
 - “firing kind” kaydı, tam olarak bir “rule” kaydına referans vermek **zorundadır**.
 - “firing kind” kaydı, “wording” alanı ve “sort order” alanı dolu olmak **zorundadır**.
@@ -1172,7 +1198,7 @@ bir mantıksal değere dayanır (aşağıdaki Tanımsal Kurallar bölümünde DR
 - “competency question” kaydı, “object” alanı aracılığıyla tam olarak bir “thing” kaydına referans vermek **zorundadır**.
 - “competency question” kaydı, “question” alanı, “expected” alanı, “rules on” alanı, “source” alanı ve “sort order” alanı dolu olmak **zorundadır**.
 - “scenario” kaydı, tam olarak bir “graph” kaydına referans vermek **zorundadır**.
-- “scenario” kaydı, “label” alanı, “sort order” alanı, “button group” alanı ve “fact baseline” alanı dolu olmak, ayrıca “primary” olup olmadığı bilgisini, “clears selection” olarak işaretli olup olmadığı bilgisini ve “clears form message” olarak işaretli olup olmadığı bilgisini kaydetmek **zorundadır**.
+- “scenario” kaydı, “label” alanı, “sort order” alanı, “button group” alanı ve “fact baseline” alanı dolu olmak, ayrıca “primary” olup olmadığı bilgisini, “clears selection” olarak işaretli olup olmadığı bilgisini, “clears form message” olarak işaretli olup olmadığı bilgisini ve “everyone leaves” olarak işaretli olup olmadığı bilgisini kaydetmek **zorundadır**.
 - “scenario fact change” kaydı, tam olarak bir “scenario” kaydına referans vermek **zorundadır**.
 - “scenario fact change” kaydı, “subject” alanı aracılığıyla tam olarak bir “thing” kaydına referans vermek **zorundadır**.
 - “scenario fact change” kaydı, tam olarak bir “property” kaydına referans vermek **zorundadır**.
@@ -1183,6 +1209,8 @@ bir mantıksal değere dayanır (aşağıdaki Tanımsal Kurallar bölümünde DR
 - “scenario property setting” kaydı, tam olarak bir “scenario” kaydına referans vermek **zorundadır**.
 - “scenario property setting” kaydı, tam olarak bir “property” kaydına referans vermek **zorundadır**.
 - “scenario property setting” kaydı, “defined” olup olmadığı bilgisini kaydetmek **zorundadır**.
+- “scenario class setting” kaydı, tam olarak bir “scenario” kaydına referans vermek **zorundadır**.
+- “scenario class setting” kaydı, “switch field” alanı dolu olmak, ayrıca “on” olup olmadığı bilgisini kaydetmek **zorundadır**.
 - “scenario departure” kaydı, tam olarak bir “scenario” kaydına referans vermek **zorundadır**.
 - “scenario departure” kaydı, “thing” alanı dolu olmak **zorundadır**.
 - “node layout” kaydı, “layout” alanı, “node key” alanı, “x” alanı ve “y” alanı dolu olmak **zorundadır**.
@@ -1353,15 +1381,16 @@ bir işarettir, kusur değildir._
 | **DR-149 Name** | “scenario fact change” kaydının “name” alanı, “scenario fact change ID” alanı ile aynı değeri taşır. |
 | **DR-150 Name** | “scenario rule setting” kaydının “name” alanı, “scenario rule setting ID” alanı ile aynı değeri taşır. |
 | **DR-151 Name** | “scenario property setting” kaydının “name” alanı, “scenario property setting ID” alanı ile aynı değeri taşır. |
-| **DR-152 Name** | “scenario departure” kaydının “name” alanı, “scenario departure ID” alanı ile aynı değeri taşır. |
-| **DR-153 Name** | “node layout” kaydının “name” alanı, “node layout ID” alanı ile aynı değeri taşır. |
-| **DR-154 Name** | “layout slot” kaydının “name” alanı, “layout slot ID” alanı ile aynı değeri taşır. |
-| **DR-155 Name** | “page text” kaydının “name” alanı, “page text ID” alanı ile aynı değeri taşır. |
-| **DR-156 Name** | “engine” kaydının “name” alanı, “label” alanı ile aynı değeri taşır. |
-| **DR-157 Name** | “rulebook tool” kaydının “name” alanı, “label” alanı ile aynı değeri taşır. |
-| **DR-158 Name** | “stop” kaydının “name” alanı, “label” alanı ile aynı değeri taşır. |
-| **DR-159 Name** | “rulebook version” kaydının “name” alanı, “v”, ardından “number” alanı olarak hesaplanır. |
-| **DR-160 Name** | “rulebook edit” kaydının “name” alanı, “table name” alanı, ardından bir boşluk, ardından “row key” alanı olarak hesaplanır. |
+| **DR-152 Name** | “scenario class setting” kaydının “name” alanı, “scenario class setting ID” alanı ile aynı değeri taşır. |
+| **DR-153 Name** | “scenario departure” kaydının “name” alanı, “scenario departure ID” alanı ile aynı değeri taşır. |
+| **DR-154 Name** | “node layout” kaydının “name” alanı, “node layout ID” alanı ile aynı değeri taşır. |
+| **DR-155 Name** | “layout slot” kaydının “name” alanı, “layout slot ID” alanı ile aynı değeri taşır. |
+| **DR-156 Name** | “page text” kaydının “name” alanı, “page text ID” alanı ile aynı değeri taşır. |
+| **DR-157 Name** | “engine” kaydının “name” alanı, “label” alanı ile aynı değeri taşır. |
+| **DR-158 Name** | “rulebook tool” kaydının “name” alanı, “label” alanı ile aynı değeri taşır. |
+| **DR-159 Name** | “stop” kaydının “name” alanı, “label” alanı ile aynı değeri taşır. |
+| **DR-160 Name** | “rulebook version” kaydının “name” alanı, “v”, ardından “number” alanı olarak hesaplanır. |
+| **DR-161 Name** | “rulebook edit” kaydının “name” alanı, “table name” alanı, ardından bir boşluk, ardından “row key” alanı olarak hesaplanır. |
 
 ## 5 Şemaya İzlenebilirlik
 
@@ -1521,6 +1550,7 @@ kural kitabının sakladığı mantığın aynısı, iş okuru için yazılmış
 | **ScenarioFactChanges.Name** | formül | `ScenarioFactChangeId` |
 | **ScenarioRuleSettings.Name** | formül | `ScenarioRuleSettingId` |
 | **ScenarioPropertySettings.Name** | formül | `ScenarioPropertySettingId` |
+| **ScenarioClassSettings.Name** | formül | `ScenarioClassSettingId` |
 | **ScenarioDepartures.Name** | formül | `ScenarioDepartureId` |
 | **NodeLayouts.Name** | formül | `NodeLayoutId` |
 | **LayoutSlots.Name** | formül | `LayoutSlotId` |

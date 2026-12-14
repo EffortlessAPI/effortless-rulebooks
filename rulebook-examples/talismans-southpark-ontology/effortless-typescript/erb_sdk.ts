@@ -174,6 +174,12 @@ export interface GraphsRow {
   rounds: number;
   /** How many students a school needs to be a big school (the town reads it: a big school has at least this many). A setting of the world, never a line of code; the town model holds the same number in its Reasoning table. */
   big_school_min_size: number;
+  /** The town's switch of the defined class Big school; carried to the town's Reasoning.BigSchoolIsOn as BigSchoolMinSize is, so it is part of a version. */
+  big_school_is_on: boolean;
+  /** The town's switch of the defined class At a big school; carried to the town's Reasoning.BigSchoolStudentIsOn as BigSchoolMinSize is, so it is part of a version. */
+  big_school_student_is_on: boolean;
+  /** The town's switch of the defined class Empty building; carried to the town's Reasoning.EmptyBuildingIsOn as BigSchoolMinSize is, so it is part of a version. */
+  empty_building_is_on: boolean;
   /** Order 1. Display name of the graph. */
   name: string | null;
   /** Order 5. Facts that are switched on and in effect. */
@@ -221,6 +227,9 @@ const graphsFieldTypes: Record<string, FieldType> = {
   no_conclusions_text: "string",
   rounds: "int",
   big_school_min_size: "int",
+  big_school_is_on: "bool",
+  big_school_student_is_on: "bool",
+  empty_building_is_on: "bool",
   name: "*string",
   count_of_stated_facts: "*int",
   count_of_conclusions: "*int",
@@ -1779,6 +1788,8 @@ export interface ScenariosRow {
   clears_selection: boolean;
   /** Clears the Add fact form's message. */
   clears_form_message: boolean;
+  /** Every individual leaves the town when this scenario runs (the whole cast, as Leave town did); their facts go with them. Undo brings them back. */
+  everyone_leaves: boolean;
   /** Order 1. The button's text. */
   name: string | null;
   /** Order 7. Whether a listed fact can still be added. */
@@ -1800,6 +1811,7 @@ const scenariosFieldTypes: Record<string, FieldType> = {
   layout: "*string",
   clears_selection: "bool",
   clears_form_message: "bool",
+  everyone_leaves: "bool",
   name: "*string",
   graph_has_facts_to_add: "*bool",
   is_available: "*bool",
@@ -1983,6 +1995,53 @@ export function computeScenarioPropertySettings(tc: ScenarioPropertySettingsRow)
 /** Reads ScenarioPropertySettings rows from a JSON array file. */
 export function loadScenarioPropertySettingsRows(file: string): ScenarioPropertySettingsRow[] {
   return loadRows(file, { fields: scenarioPropertySettingsFieldTypes }) as unknown as ScenarioPropertySettingsRow[];
+}
+
+// =============================================================================
+// SCENARIOCLASSSETTINGS TABLE
+// A defined class (a switch of the Graphs row) a scenario switches on or off, as ScenarioRuleSettings switches a rule.
+// =============================================================================
+
+/** A row in the ScenarioClassSettings table. */
+export interface ScenarioClassSettingsRow {
+  /** The scenario and the switch, as scenario:switch. */
+  scenario_class_setting_id: string;
+  /** The scenario that sets it. */
+  scenario: string;
+  /** The field of the one Graphs row that switches a defined class (BigSchoolIsOn, BigSchoolStudentIsOn, EmptyBuildingIsOn). */
+  switch_field: string;
+  /** Whether the scenario leaves the class switched on. */
+  is_on: boolean;
+  /** The row's key. */
+  name: string | null;
+  _erb_errors?: Record<string, string>;
+}
+
+const scenarioClassSettingsFieldTypes: Record<string, FieldType> = {
+  scenario_class_setting_id: "string",
+  scenario: "string",
+  switch_field: "string",
+  is_on: "bool",
+  name: "*string",
+};
+
+/** Computes the Name calculated field.
+ *  The row's key.
+ *  Formula: ={{ScenarioClassSettingId}} */
+export function calcScenarioClassSettingsName(tc: ScenarioClassSettingsRow): string | null {
+  return toStringPtr(vStrPlain(tc.scenario_class_setting_id));
+}
+
+/** Computes every calculated field of the row in dependency order. */
+export function computeScenarioClassSettings(tc: ScenarioClassSettingsRow): ScenarioClassSettingsRow {
+  // Level 1
+  calcGuard(tc, scenarioClassSettingsFieldTypes, "name", () => { tc.name = calcScenarioClassSettingsName(tc); });
+  return tc;
+}
+
+/** Reads ScenarioClassSettings rows from a JSON array file. */
+export function loadScenarioClassSettingsRows(file: string): ScenarioClassSettingsRow[] {
+  return loadRows(file, { fields: scenarioClassSettingsFieldTypes }) as unknown as ScenarioClassSettingsRow[];
 }
 
 // =============================================================================
@@ -3394,7 +3453,7 @@ export function loadERBDiscountTiersRows(file: string): ERBDiscountTiersRow[] {
 }
 
 /** Bounds the runner's passes over the dataset. */
-export const calculatedFieldCount = 81;
+export const calculatedFieldCount = 82;
 
 /** Every table, in rulebook order. */
 export const erbTables: TableSpec[] = [
@@ -3407,8 +3466,8 @@ export const erbTables: TableSpec[] = [
     lookups: [],
     aggregations: [] },
   { name: "Graphs", file: "graphs", rulebookRows: 1, fields: graphsFieldTypes,
-    columns: { graph_id: "GraphId", label: "Label", literal_quote: "LiteralQuote", literal_type_marker: "LiteralTypeMarker", built_in_source_text: "BuiltInSourceText", user_source_text: "UserSourceText", no_conclusions_text: "NoConclusionsText", rounds: "Rounds", big_school_min_size: "BigSchoolMinSize", name: "Name", count_of_stated_facts: "CountOfStatedFacts", count_of_conclusions: "CountOfConclusions", count_of_violations: "CountOfViolations", is_consistent: "IsConsistent", count_of_pending_conclusions: "CountOfPendingConclusions", is_complete: "IsComplete", conclusions_message: "ConclusionsMessage", count_of_facts_to_add: "CountOfFactsToAdd", has_facts_to_add: "HasFactsToAdd", next_fact_sort_order: "NextFactSortOrder", max_activation_seq: "MaxActivationSeq", next_activation_seq: "NextActivationSeq", max_listed_sort_order: "MaxListedSortOrder", next_listed_sort_order: "NextListedSortOrder", max_sort_order: "MaxSortOrder", next_candidate_sort_order: "NextCandidateSortOrder" },
-    stored: ["graph_id", "label", "literal_quote", "literal_type_marker", "built_in_source_text", "user_source_text", "no_conclusions_text", "rounds", "big_school_min_size"],
+    columns: { graph_id: "GraphId", label: "Label", literal_quote: "LiteralQuote", literal_type_marker: "LiteralTypeMarker", built_in_source_text: "BuiltInSourceText", user_source_text: "UserSourceText", no_conclusions_text: "NoConclusionsText", rounds: "Rounds", big_school_min_size: "BigSchoolMinSize", big_school_is_on: "BigSchoolIsOn", big_school_student_is_on: "BigSchoolStudentIsOn", empty_building_is_on: "EmptyBuildingIsOn", name: "Name", count_of_stated_facts: "CountOfStatedFacts", count_of_conclusions: "CountOfConclusions", count_of_violations: "CountOfViolations", is_consistent: "IsConsistent", count_of_pending_conclusions: "CountOfPendingConclusions", is_complete: "IsComplete", conclusions_message: "ConclusionsMessage", count_of_facts_to_add: "CountOfFactsToAdd", has_facts_to_add: "HasFactsToAdd", next_fact_sort_order: "NextFactSortOrder", max_activation_seq: "MaxActivationSeq", next_activation_seq: "NextActivationSeq", max_listed_sort_order: "MaxListedSortOrder", next_listed_sort_order: "NextListedSortOrder", max_sort_order: "MaxSortOrder", next_candidate_sort_order: "NextCandidateSortOrder" },
+    stored: ["graph_id", "label", "literal_quote", "literal_type_marker", "built_in_source_text", "user_source_text", "no_conclusions_text", "rounds", "big_school_min_size", "big_school_is_on", "big_school_student_is_on", "empty_building_is_on"],
     compute: (row: any) => computeGraphs(row as GraphsRow),
     calcs: [
       { field: "name", deps: ["label"], run: (tc: any) => calcGuard(tc, graphsFieldTypes, "name", () => { tc.name = calcGraphsName(tc as GraphsRow); }) },
@@ -3649,9 +3708,9 @@ export const erbTables: TableSpec[] = [
     calcs: [],
     lookups: [],
     aggregations: [] },
-  { name: "Scenarios", file: "scenarios", rulebookRows: 10, fields: scenariosFieldTypes,
-    columns: { scenario_id: "ScenarioId", graph: "Graph", label: "Label", note: "Note", sort_order: "SortOrder", button_group: "ButtonGroup", is_primary: "IsPrimary", fact_baseline: "FactBaseline", layout: "Layout", clears_selection: "ClearsSelection", clears_form_message: "ClearsFormMessage", name: "Name", graph_has_facts_to_add: "GraphHasFactsToAdd", is_available: "IsAvailable" },
-    stored: ["scenario_id", "graph", "label", "note", "sort_order", "button_group", "is_primary", "fact_baseline", "layout", "clears_selection", "clears_form_message"],
+  { name: "Scenarios", file: "scenarios", rulebookRows: 11, fields: scenariosFieldTypes,
+    columns: { scenario_id: "ScenarioId", graph: "Graph", label: "Label", note: "Note", sort_order: "SortOrder", button_group: "ButtonGroup", is_primary: "IsPrimary", fact_baseline: "FactBaseline", layout: "Layout", clears_selection: "ClearsSelection", clears_form_message: "ClearsFormMessage", everyone_leaves: "EveryoneLeaves", name: "Name", graph_has_facts_to_add: "GraphHasFactsToAdd", is_available: "IsAvailable" },
+    stored: ["scenario_id", "graph", "label", "note", "sort_order", "button_group", "is_primary", "fact_baseline", "layout", "clears_selection", "clears_form_message", "everyone_leaves"],
     compute: (row: any) => computeScenarios(row as ScenariosRow),
     calcs: [
       { field: "name", deps: ["label"], run: (tc: any) => calcGuard(tc, scenariosFieldTypes, "name", () => { tc.name = calcScenariosName(tc as ScenariosRow); }) },
@@ -3667,7 +3726,7 @@ export const erbTables: TableSpec[] = [
       { field: "name", deps: ["scenario_fact_change_id"], run: (tc: any) => calcGuard(tc, scenarioFactChangesFieldTypes, "name", () => { tc.name = calcScenarioFactChangesName(tc as ScenarioFactChangesRow); }) },],
     lookups: [],
     aggregations: [] },
-  { name: "ScenarioRuleSettings", file: "scenario_rule_settings", rulebookRows: 32, fields: scenarioRuleSettingsFieldTypes,
+  { name: "ScenarioRuleSettings", file: "scenario_rule_settings", rulebookRows: 40, fields: scenarioRuleSettingsFieldTypes,
     columns: { scenario_rule_setting_id: "ScenarioRuleSettingId", scenario: "Scenario", rule: "Rule", is_enabled: "IsEnabled", name: "Name" },
     stored: ["scenario_rule_setting_id", "scenario", "rule", "is_enabled"],
     compute: (row: any) => computeScenarioRuleSettings(row as ScenarioRuleSettingsRow),
@@ -3675,12 +3734,20 @@ export const erbTables: TableSpec[] = [
       { field: "name", deps: ["scenario_rule_setting_id"], run: (tc: any) => calcGuard(tc, scenarioRuleSettingsFieldTypes, "name", () => { tc.name = calcScenarioRuleSettingsName(tc as ScenarioRuleSettingsRow); }) },],
     lookups: [],
     aggregations: [] },
-  { name: "ScenarioPropertySettings", file: "scenario_property_settings", rulebookRows: 4, fields: scenarioPropertySettingsFieldTypes,
+  { name: "ScenarioPropertySettings", file: "scenario_property_settings", rulebookRows: 19, fields: scenarioPropertySettingsFieldTypes,
     columns: { scenario_property_setting_id: "ScenarioPropertySettingId", scenario: "Scenario", property: "Property", is_defined: "IsDefined", name: "Name" },
     stored: ["scenario_property_setting_id", "scenario", "property", "is_defined"],
     compute: (row: any) => computeScenarioPropertySettings(row as ScenarioPropertySettingsRow),
     calcs: [
       { field: "name", deps: ["scenario_property_setting_id"], run: (tc: any) => calcGuard(tc, scenarioPropertySettingsFieldTypes, "name", () => { tc.name = calcScenarioPropertySettingsName(tc as ScenarioPropertySettingsRow); }) },],
+    lookups: [],
+    aggregations: [] },
+  { name: "ScenarioClassSettings", file: "scenario_class_settings", rulebookRows: 6, fields: scenarioClassSettingsFieldTypes,
+    columns: { scenario_class_setting_id: "ScenarioClassSettingId", scenario: "Scenario", switch_field: "SwitchField", is_on: "IsOn", name: "Name" },
+    stored: ["scenario_class_setting_id", "scenario", "switch_field", "is_on"],
+    compute: (row: any) => computeScenarioClassSettings(row as ScenarioClassSettingsRow),
+    calcs: [
+      { field: "name", deps: ["scenario_class_setting_id"], run: (tc: any) => calcGuard(tc, scenarioClassSettingsFieldTypes, "name", () => { tc.name = calcScenarioClassSettingsName(tc as ScenarioClassSettingsRow); }) },],
     lookups: [],
     aggregations: [] },
   { name: "ScenarioDepartures", file: "scenario_departures", rulebookRows: 1, fields: scenarioDeparturesFieldTypes,
@@ -3707,7 +3774,7 @@ export const erbTables: TableSpec[] = [
       { field: "name", deps: ["layout_slot_id"], run: (tc: any) => calcGuard(tc, layoutSlotsFieldTypes, "name", () => { tc.name = calcLayoutSlotsName(tc as LayoutSlotsRow); }) },],
     lookups: [],
     aggregations: [] },
-  { name: "PageTexts", file: "page_texts", rulebookRows: 428, fields: pageTextsFieldTypes,
+  { name: "PageTexts", file: "page_texts", rulebookRows: 437, fields: pageTextsFieldTypes,
     columns: { page_text_id: "PageTextId", text: "Text", name: "Name" },
     stored: ["page_text_id", "text"],
     compute: (row: any) => computePageTexts(row as PageTextsRow),

@@ -20,6 +20,9 @@ _Jessica Talisman's South Park Ontology Explainer, as a rulebook: the page's ten
 | No Conclusions Text | Atribut terdefinisi. | _Message shown when the selected facts and rules add no conclusion._ |
 | Rounds | Atribut terdefinisi. | _How many times over every rule is applied (tools/set-rounds.py writes the fields of each round and this number)._ |
 | Big School Min Size | Atribut terdefinisi. | _How many students a school needs to be a big school (the town reads it: a big school has at least this many). A setting of the world, never a line of code; the town model holds the same number in its Reasoning table._ |
+| Big School is on | Bernilai benar jika teks kosong. | _The town's switch of the defined class Big school; carried to the town's Reasoning.BigSchoolIsOn as BigSchoolMinSize is, so it is part of a version._ |
+| Big School Student is on | Bernilai benar jika teks kosong. | _The town's switch of the defined class At a big school; carried to the town's Reasoning.BigSchoolStudentIsOn as BigSchoolMinSize is, so it is part of a version._ |
+| Empty Building is on | Bernilai benar jika teks kosong. | _The town's switch of the defined class Empty building; carried to the town's Reasoning.EmptyBuildingIsOn as BigSchoolMinSize is, so it is part of a version._ |
 | Name | Sama dengan label. | _Order 1. Display name of the graph._ |
 | Count of Stated Facts | Nilai total in effect unit pada seluruh statements yang terkait dengan graph tersebut. | _Order 5. Facts that are switched on and in effect._ |
 | Count of Conclusions | Nilai total conclusion unit pada seluruh statements yang terkait dengan graph tersebut. | _Order 18. Facts that hold only because an enabled rule concluded them._ |
@@ -41,9 +44,9 @@ _Jessica Talisman's South Park Ontology Explainer, as a rulebook: the page's ten
 <details open>
 <summary>Contoh data</summary>
 
-| Label | Literal Quote | Literal Type Marker | Built in Source Text | User Source Text | No Conclusions Text | Rounds | Big School Min Size | Name ƒ | Count of Stated Facts ƒ | Count of Conclusions ƒ | Count of Violations ƒ | Is Consistent ƒ | Count of Pending Conclusions ƒ | Is Complete ƒ | Conclusions Message ƒ | Count of Facts to Add ƒ | Has Facts to Add ƒ | Next Fact Sort Order ƒ | Max Activation Seq ƒ | Next Activation Seq ƒ | Max Listed Sort Order ƒ | Next Listed Sort Order ƒ | Max Sort Order ƒ | Next Candidate Sort Order ƒ |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| South Park | " | ^^ | Stated as a teaching example on this page. | Stated by you on this page. | These facts and selected rules add no further conclusions. Try another fact or rule. | 3 | 2 | South Park | 22 | 20 | 0 | true | 0 | true | — | 0 | false | 0 | 22 | 23 | 22 | 23 | 100475 | 100476 |
+| Label | Literal Quote | Literal Type Marker | Built in Source Text | User Source Text | No Conclusions Text | Rounds | Big School Min Size | Big School is on | Big School Student is on | Empty Building is on | Name ƒ | Count of Stated Facts ƒ | Count of Conclusions ƒ | Count of Violations ƒ | Is Consistent ƒ | Count of Pending Conclusions ƒ | Is Complete ƒ | Conclusions Message ƒ | Count of Facts to Add ƒ | Has Facts to Add ƒ | Next Fact Sort Order ƒ | Max Activation Seq ƒ | Next Activation Seq ƒ | Max Listed Sort Order ƒ | Next Listed Sort Order ƒ | Max Sort Order ƒ | Next Candidate Sort Order ƒ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| South Park | " | ^^ | Stated as a teaching example on this page. | Stated by you on this page. | These facts and selected rules add no further conclusions. Try another fact or rule. | 3 | 2 | true | true | true | South Park | 22 | 20 | 0 | true | 0 | true | — | 0 | false | 0 | 22 | 23 | 22 | 23 | 100475 | 100476 |
 
 _ƒ menandai kolom terhitung._
 
@@ -485,6 +488,7 @@ _ƒ menandai kolom terhitung._
 | Layout | Atribut terdefinisi. | _The node layout the graph returns to; blank keeps the current positions._ |
 | Clears Selection | Bernilai benar jika teks kosong. | _Clears the selected node or line._ |
 | Clears Form Message | Bernilai benar jika teks kosong. | _Clears the Add fact form's message._ |
+| Everyone Leaves | Bernilai benar jika teks kosong. | _Every individual leaves the town when this scenario runs (the whole cast, as Leave town did); their facts go with them. Undo brings them back._ |
 | Name | Sama dengan label. | _Order 1. The button's text._ |
 | Graph Has Facts to Add | Bernilai benar jika graph yang tertaut pada scenario tersebut memiliki “facts to add”. | _Order 7. Whether a listed fact can still be added._ |
 | Is Available | Bernilai benar jika paling sedikit satu dari kondisi berikut terpenuhi: fact baseline bukan “next” atau penanda “graph has facts to add” aktif. | _Order 8. False only for Add next fact once every listed fact is in effect._ |
@@ -492,11 +496,11 @@ _ƒ menandai kolom terhitung._
 <details open>
 <summary>Contoh data</summary>
 
-| Label | Note | Sort Order | Button Group | Is Primary | Fact Baseline | Layout | Clears Selection | Clears Form Message | Name ƒ | Graph Has Facts to Add ƒ | Is Available ƒ |
-|---|---|---|---|---|---|---|---|---|---|---|---|
-| Move Stan to grade 5 | This imagined change updates Stan’s grade to 5. His identifier, Person statement and family links stay the same. His other selected details are unchanged. | 1 | stan | false | keep | — | true | true | Move Stan to grade 5 | false | true |
-| Stan leaves school | This imagined change clears Stan’s current school details. His identifier, Person statement and family links remain. Removing a current fact does not say that its opposite is true; school history needs dates. | 2 | stan | false | keep | — | true | true | Stan leaves school | false | true |
-| Add next fact | — | 3 | facts | true | next | — | false | false | Add next fact | false | false |
+| Label | Note | Sort Order | Button Group | Is Primary | Fact Baseline | Layout | Clears Selection | Clears Form Message | Everyone Leaves | Name ƒ | Graph Has Facts to Add ƒ | Is Available ƒ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Move Stan to grade 5 | This imagined change updates Stan’s grade to 5. His identifier, Person statement and family links stay the same. His other selected details are unchanged. | 1 | stan | false | keep | — | true | true | false | Move Stan to grade 5 | false | true |
+| Stan leaves school | This imagined change clears Stan’s current school details. His identifier, Person statement and family links remain. Removing a current fact does not say that its opposite is true; school history needs dates. | 2 | stan | false | keep | — | true | true | false | Stan leaves school | false | true |
+| Add next fact | — | 3 | facts | true | next | — | false | false | false | Add next fact | false | false |
 
 _ƒ menandai kolom terhitung._
 
@@ -564,6 +568,27 @@ _ƒ menandai kolom terhitung._
 | false | basic-town:hasFavoriteColor |
 | false | basic-town:hasAddress |
 | false | basic-town:isJuggler |
+
+_ƒ menandai kolom terhitung._
+
+</details>
+
+| Istilah | Deskripsi | Catatan Naratif |
+|------|-------------|-------------------|
+| **Scenario Class Setting** | A defined class (a switch of the Graphs row) a scenario switches on or off, as ScenarioRuleSettings switches a rule. | — |
+| Scenario | Atribut terdefinisi. | _The scenario that sets it._ |
+| Switch Field | Atribut terdefinisi. | _The field of the one Graphs row that switches a defined class (BigSchoolIsOn, BigSchoolStudentIsOn, EmptyBuildingIsOn)._ |
+| Is on | Bernilai benar jika teks kosong. | _Whether the scenario leaves the class switched on._ |
+| Name | Sama dengan scenario class setting ID. | _The row's key._ |
+
+<details open>
+<summary>Contoh data</summary>
+
+| Switch Field | Is on | Name ƒ |
+|---|---|---|
+| BigSchoolIsOn | false | basic-town:BigSchoolIsOn |
+| BigSchoolStudentIsOn | false | basic-town:BigSchoolStudentIsOn |
+| EmptyBuildingIsOn | false | basic-town:EmptyBuildingIsOn |
 
 _ƒ menandai kolom terhitung._
 
@@ -1110,6 +1135,7 @@ _ƒ menandai kolom terhitung._
 - Setiap **scenario rule setting** merujuk pada tepat satu **rule**
 - Setiap **scenario property setting** merujuk pada tepat satu **scenario**
 - Setiap **scenario property setting** merujuk pada tepat satu **property**
+- Setiap **scenario class setting** merujuk pada tepat satu **scenario**
 - Setiap **scenario departure** merujuk pada tepat satu **scenario**
 - Setiap **ERB table** dapat merujuk pada satu **ERB table**
 - Setiap **ERB field** dapat merujuk pada satu **ERB table**
@@ -1141,7 +1167,7 @@ dihitung oleh buku aturan (dirujuk silang sebagai DR-N dalam Aturan Definisional
 
 ### Batasan Struktural (dari skema)
 
-- Setiap graph **harus** memiliki label, literal quote, literal type marker, built in source text, user source text, no conclusions text, rounds, dan big school min size.
+- Setiap graph **harus** memiliki label, literal quote, literal type marker, built in source text, user source text, no conclusions text, rounds, dan big school min size, serta menyatakan apakah tergolong “on”, apakah tergolong “on”, dan apakah tergolong “on”.
 - Setiap rule **harus** memiliki label, explanation, dan sort order, serta menyatakan apakah tergolong “enabled” dan apakah tergolong “addition”.
 - Setiap firing kind **harus** merujuk pada tepat satu rule.
 - Setiap firing kind **harus** memiliki wording dan sort order.
@@ -1172,7 +1198,7 @@ dihitung oleh buku aturan (dirujuk silang sebagai DR-N dalam Aturan Definisional
 - Setiap competency question **harus** merujuk pada tepat satu thing sebagai object.
 - Setiap competency question **harus** memiliki question, expected, rules on, source, dan sort order.
 - Setiap scenario **harus** merujuk pada tepat satu graph.
-- Setiap scenario **harus** memiliki label, sort order, button group, dan fact baseline, serta menyatakan apakah tergolong “primary”, apakah memenuhi kondisi “clears selection”, dan apakah memenuhi kondisi “clears form message”.
+- Setiap scenario **harus** memiliki label, sort order, button group, dan fact baseline, serta menyatakan apakah tergolong “primary”, apakah memenuhi kondisi “clears selection”, apakah memenuhi kondisi “clears form message”, dan apakah tergolong “everyone leaves”.
 - Setiap scenario fact change **harus** merujuk pada tepat satu scenario.
 - Setiap scenario fact change **harus** merujuk pada tepat satu thing sebagai subject.
 - Setiap scenario fact change **harus** merujuk pada tepat satu property.
@@ -1183,6 +1209,8 @@ dihitung oleh buku aturan (dirujuk silang sebagai DR-N dalam Aturan Definisional
 - Setiap scenario property setting **harus** merujuk pada tepat satu scenario.
 - Setiap scenario property setting **harus** merujuk pada tepat satu property.
 - Setiap scenario property setting **harus** menyatakan apakah tergolong “defined”.
+- Setiap scenario class setting **harus** merujuk pada tepat satu scenario.
+- Setiap scenario class setting **harus** memiliki switch field, serta menyatakan apakah tergolong “on”.
 - Setiap scenario departure **harus** merujuk pada tepat satu scenario.
 - Setiap scenario departure **harus** memiliki thing.
 - Setiap node layout **harus** memiliki layout, node key, x, dan y.
@@ -1353,15 +1381,16 @@ tetapi kaku — isyarat untuk penyuntingan ulang yang opsional, bukan suatu caca
 | **DR-149 Name** | Untuk setiap scenario fact change, name sama dengan scenario fact change ID. |
 | **DR-150 Name** | Untuk setiap scenario rule setting, name sama dengan scenario rule setting ID. |
 | **DR-151 Name** | Untuk setiap scenario property setting, name sama dengan scenario property setting ID. |
-| **DR-152 Name** | Untuk setiap scenario departure, name sama dengan scenario departure ID. |
-| **DR-153 Name** | Untuk setiap node layout, name sama dengan node layout ID. |
-| **DR-154 Name** | Untuk setiap layout slot, name sama dengan layout slot ID. |
-| **DR-155 Name** | Untuk setiap page text, name sama dengan page text ID. |
-| **DR-156 Name** | Untuk setiap engine, name sama dengan label. |
-| **DR-157 Name** | Untuk setiap rulebook tool, name sama dengan label. |
-| **DR-158 Name** | Untuk setiap stop, name sama dengan label. |
-| **DR-159 Name** | Untuk setiap rulebook version, name dihitung sebagai “v”, diikuti number. |
-| **DR-160 Name** | Untuk setiap rulebook edit, name dihitung sebagai table name, diikuti spasi, diikuti row key. |
+| **DR-152 Name** | Untuk setiap scenario class setting, name sama dengan scenario class setting ID. |
+| **DR-153 Name** | Untuk setiap scenario departure, name sama dengan scenario departure ID. |
+| **DR-154 Name** | Untuk setiap node layout, name sama dengan node layout ID. |
+| **DR-155 Name** | Untuk setiap layout slot, name sama dengan layout slot ID. |
+| **DR-156 Name** | Untuk setiap page text, name sama dengan page text ID. |
+| **DR-157 Name** | Untuk setiap engine, name sama dengan label. |
+| **DR-158 Name** | Untuk setiap rulebook tool, name sama dengan label. |
+| **DR-159 Name** | Untuk setiap stop, name sama dengan label. |
+| **DR-160 Name** | Untuk setiap rulebook version, name dihitung sebagai “v”, diikuti number. |
+| **DR-161 Name** | Untuk setiap rulebook edit, name dihitung sebagai table name, diikuti spasi, diikuti row key. |
 
 ## 5 Ketertelusuran ke Skema
 
@@ -1521,6 +1550,7 @@ logika yang sama dengan yang disimpan dalam buku aturan, ditulis untuk pembaca b
 | **ScenarioFactChanges.Name** | rumus | `ScenarioFactChangeId` |
 | **ScenarioRuleSettings.Name** | rumus | `ScenarioRuleSettingId` |
 | **ScenarioPropertySettings.Name** | rumus | `ScenarioPropertySettingId` |
+| **ScenarioClassSettings.Name** | rumus | `ScenarioClassSettingId` |
 | **ScenarioDepartures.Name** | rumus | `ScenarioDepartureId` |
 | **NodeLayouts.Name** | rumus | `NodeLayoutId` |
 | **LayoutSlots.Name** | rumus | `LayoutSlotId` |

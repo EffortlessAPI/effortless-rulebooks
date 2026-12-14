@@ -9,8 +9,8 @@
 -- ----------------------------------------------------------------------------
 -- Graphs: The explainer page as one graph: its wording variables and its totals.
 -- ----------------------------------------------------------------------------
-INSERT INTO graphs (graph_id, label, literal_quote, literal_type_marker, built_in_source_text, user_source_text, no_conclusions_text, rounds, big_school_min_size)
-VALUES ('south-park', 'South Park', '"', '^^', 'Stated as a teaching example on this page.', 'Stated by you on this page.', 'These facts and selected rules add no further conclusions. Try another fact or rule.', 3, 2) ON CONFLICT (graph_id) DO UPDATE SET label = EXCLUDED.label, literal_quote = EXCLUDED.literal_quote, literal_type_marker = EXCLUDED.literal_type_marker, built_in_source_text = EXCLUDED.built_in_source_text, user_source_text = EXCLUDED.user_source_text, no_conclusions_text = EXCLUDED.no_conclusions_text, rounds = EXCLUDED.rounds, big_school_min_size = EXCLUDED.big_school_min_size;
+INSERT INTO graphs (graph_id, label, literal_quote, literal_type_marker, built_in_source_text, user_source_text, no_conclusions_text, rounds, big_school_min_size, big_school_is_on, big_school_student_is_on, empty_building_is_on)
+VALUES ('south-park', 'South Park', '"', '^^', 'Stated as a teaching example on this page.', 'Stated by you on this page.', 'These facts and selected rules add no further conclusions. Try another fact or rule.', 3, 2, TRUE, TRUE, TRUE) ON CONFLICT (graph_id) DO UPDATE SET label = EXCLUDED.label, literal_quote = EXCLUDED.literal_quote, literal_type_marker = EXCLUDED.literal_type_marker, built_in_source_text = EXCLUDED.built_in_source_text, user_source_text = EXCLUDED.user_source_text, no_conclusions_text = EXCLUDED.no_conclusions_text, rounds = EXCLUDED.rounds, big_school_min_size = EXCLUDED.big_school_min_size, big_school_is_on = EXCLUDED.big_school_is_on, big_school_student_is_on = EXCLUDED.big_school_student_is_on, empty_building_is_on = EXCLUDED.empty_building_is_on;
 
 -- ----------------------------------------------------------------------------
 -- Rules: The rule switches: the five of her page, and the two this rebuild added (IsAddition).
@@ -5640,35 +5640,38 @@ VALUES ('cq-08', 'Is Sharon Stan''s parent?', 'Sharon', 'isParentOf', 'Stan', 'n
 -- ----------------------------------------------------------------------------
 -- Scenarios: The page's buttons. Each one is a fact baseline, explicit fact changes and rule settings, applied in that order.
 -- ----------------------------------------------------------------------------
-INSERT INTO scenarios (scenario_id, graph, label, note, sort_order, button_group, is_primary, fact_baseline, layout, clears_selection, clears_form_message)
-VALUES ('stan-grade-five', 'south-park', 'Move Stan to grade 5', 'This imagined change updates Stan’s grade to 5. His identifier, Person statement and family links stay the same. His other selected details are unchanged.', 1, 'stan', FALSE, 'keep', NULL, TRUE, TRUE) ON CONFLICT (scenario_id) DO UPDATE SET graph = EXCLUDED.graph, label = EXCLUDED.label, note = EXCLUDED.note, sort_order = EXCLUDED.sort_order, button_group = EXCLUDED.button_group, is_primary = EXCLUDED.is_primary, fact_baseline = EXCLUDED.fact_baseline, layout = EXCLUDED.layout, clears_selection = EXCLUDED.clears_selection, clears_form_message = EXCLUDED.clears_form_message;
+INSERT INTO scenarios (scenario_id, graph, label, note, sort_order, button_group, is_primary, fact_baseline, layout, clears_selection, clears_form_message, everyone_leaves)
+VALUES ('stan-grade-five', 'south-park', 'Move Stan to grade 5', 'This imagined change updates Stan’s grade to 5. His identifier, Person statement and family links stay the same. His other selected details are unchanged.', 1, 'stan', FALSE, 'keep', NULL, TRUE, TRUE, FALSE) ON CONFLICT (scenario_id) DO UPDATE SET graph = EXCLUDED.graph, label = EXCLUDED.label, note = EXCLUDED.note, sort_order = EXCLUDED.sort_order, button_group = EXCLUDED.button_group, is_primary = EXCLUDED.is_primary, fact_baseline = EXCLUDED.fact_baseline, layout = EXCLUDED.layout, clears_selection = EXCLUDED.clears_selection, clears_form_message = EXCLUDED.clears_form_message, everyone_leaves = EXCLUDED.everyone_leaves;
 
-INSERT INTO scenarios (scenario_id, graph, label, note, sort_order, button_group, is_primary, fact_baseline, layout, clears_selection, clears_form_message)
-VALUES ('stan-leaves-school', 'south-park', 'Stan leaves school', 'This imagined change clears Stan’s current school details. His identifier, Person statement and family links remain. Removing a current fact does not say that its opposite is true; school history needs dates.', 2, 'stan', FALSE, 'keep', NULL, TRUE, TRUE) ON CONFLICT (scenario_id) DO UPDATE SET graph = EXCLUDED.graph, label = EXCLUDED.label, note = EXCLUDED.note, sort_order = EXCLUDED.sort_order, button_group = EXCLUDED.button_group, is_primary = EXCLUDED.is_primary, fact_baseline = EXCLUDED.fact_baseline, layout = EXCLUDED.layout, clears_selection = EXCLUDED.clears_selection, clears_form_message = EXCLUDED.clears_form_message;
+INSERT INTO scenarios (scenario_id, graph, label, note, sort_order, button_group, is_primary, fact_baseline, layout, clears_selection, clears_form_message, everyone_leaves)
+VALUES ('stan-leaves-school', 'south-park', 'Stan leaves school', 'This imagined change clears Stan’s current school details. His identifier, Person statement and family links remain. Removing a current fact does not say that its opposite is true; school history needs dates.', 2, 'stan', FALSE, 'keep', NULL, TRUE, TRUE, FALSE) ON CONFLICT (scenario_id) DO UPDATE SET graph = EXCLUDED.graph, label = EXCLUDED.label, note = EXCLUDED.note, sort_order = EXCLUDED.sort_order, button_group = EXCLUDED.button_group, is_primary = EXCLUDED.is_primary, fact_baseline = EXCLUDED.fact_baseline, layout = EXCLUDED.layout, clears_selection = EXCLUDED.clears_selection, clears_form_message = EXCLUDED.clears_form_message, everyone_leaves = EXCLUDED.everyone_leaves;
 
-INSERT INTO scenarios (scenario_id, graph, label, note, sort_order, button_group, is_primary, fact_baseline, layout, clears_selection, clears_form_message)
-VALUES ('next', 'south-park', 'Add next fact', NULL, 3, 'facts', TRUE, 'next', NULL, FALSE, FALSE) ON CONFLICT (scenario_id) DO UPDATE SET graph = EXCLUDED.graph, label = EXCLUDED.label, note = EXCLUDED.note, sort_order = EXCLUDED.sort_order, button_group = EXCLUDED.button_group, is_primary = EXCLUDED.is_primary, fact_baseline = EXCLUDED.fact_baseline, layout = EXCLUDED.layout, clears_selection = EXCLUDED.clears_selection, clears_form_message = EXCLUDED.clears_form_message;
+INSERT INTO scenarios (scenario_id, graph, label, note, sort_order, button_group, is_primary, fact_baseline, layout, clears_selection, clears_form_message, everyone_leaves)
+VALUES ('next', 'south-park', 'Add next fact', NULL, 3, 'facts', TRUE, 'next', NULL, FALSE, FALSE, FALSE) ON CONFLICT (scenario_id) DO UPDATE SET graph = EXCLUDED.graph, label = EXCLUDED.label, note = EXCLUDED.note, sort_order = EXCLUDED.sort_order, button_group = EXCLUDED.button_group, is_primary = EXCLUDED.is_primary, fact_baseline = EXCLUDED.fact_baseline, layout = EXCLUDED.layout, clears_selection = EXCLUDED.clears_selection, clears_form_message = EXCLUDED.clears_form_message, everyone_leaves = EXCLUDED.everyone_leaves;
 
-INSERT INTO scenarios (scenario_id, graph, label, note, sort_order, button_group, is_primary, fact_baseline, layout, clears_selection, clears_form_message)
-VALUES ('all', 'south-park', 'Add all current facts', NULL, 4, 'facts', FALSE, 'activate-all', NULL, FALSE, FALSE) ON CONFLICT (scenario_id) DO UPDATE SET graph = EXCLUDED.graph, label = EXCLUDED.label, note = EXCLUDED.note, sort_order = EXCLUDED.sort_order, button_group = EXCLUDED.button_group, is_primary = EXCLUDED.is_primary, fact_baseline = EXCLUDED.fact_baseline, layout = EXCLUDED.layout, clears_selection = EXCLUDED.clears_selection, clears_form_message = EXCLUDED.clears_form_message;
+INSERT INTO scenarios (scenario_id, graph, label, note, sort_order, button_group, is_primary, fact_baseline, layout, clears_selection, clears_form_message, everyone_leaves)
+VALUES ('all', 'south-park', 'Add all current facts', NULL, 4, 'facts', FALSE, 'activate-all', NULL, FALSE, FALSE, FALSE) ON CONFLICT (scenario_id) DO UPDATE SET graph = EXCLUDED.graph, label = EXCLUDED.label, note = EXCLUDED.note, sort_order = EXCLUDED.sort_order, button_group = EXCLUDED.button_group, is_primary = EXCLUDED.is_primary, fact_baseline = EXCLUDED.fact_baseline, layout = EXCLUDED.layout, clears_selection = EXCLUDED.clears_selection, clears_form_message = EXCLUDED.clears_form_message, everyone_leaves = EXCLUDED.everyone_leaves;
 
-INSERT INTO scenarios (scenario_id, graph, label, note, sort_order, button_group, is_primary, fact_baseline, layout, clears_selection, clears_form_message)
-VALUES ('clear', 'south-park', 'Clear the graph', NULL, 5, 'facts', FALSE, 'all-off', NULL, TRUE, FALSE) ON CONFLICT (scenario_id) DO UPDATE SET graph = EXCLUDED.graph, label = EXCLUDED.label, note = EXCLUDED.note, sort_order = EXCLUDED.sort_order, button_group = EXCLUDED.button_group, is_primary = EXCLUDED.is_primary, fact_baseline = EXCLUDED.fact_baseline, layout = EXCLUDED.layout, clears_selection = EXCLUDED.clears_selection, clears_form_message = EXCLUDED.clears_form_message;
+INSERT INTO scenarios (scenario_id, graph, label, note, sort_order, button_group, is_primary, fact_baseline, layout, clears_selection, clears_form_message, everyone_leaves)
+VALUES ('clear', 'south-park', 'Clear the graph', NULL, 5, 'facts', FALSE, 'all-off', NULL, TRUE, FALSE, FALSE) ON CONFLICT (scenario_id) DO UPDATE SET graph = EXCLUDED.graph, label = EXCLUDED.label, note = EXCLUDED.note, sort_order = EXCLUDED.sort_order, button_group = EXCLUDED.button_group, is_primary = EXCLUDED.is_primary, fact_baseline = EXCLUDED.fact_baseline, layout = EXCLUDED.layout, clears_selection = EXCLUDED.clears_selection, clears_form_message = EXCLUDED.clears_form_message, everyone_leaves = EXCLUDED.everyone_leaves;
 
-INSERT INTO scenarios (scenario_id, graph, label, note, sort_order, button_group, is_primary, fact_baseline, layout, clears_selection, clears_form_message)
-VALUES ('grade-example', 'south-park', 'Show Stan’s details', NULL, 6, 'facts', FALSE, 'built-in-detail', 'stan-details', TRUE, TRUE) ON CONFLICT (scenario_id) DO UPDATE SET graph = EXCLUDED.graph, label = EXCLUDED.label, note = EXCLUDED.note, sort_order = EXCLUDED.sort_order, button_group = EXCLUDED.button_group, is_primary = EXCLUDED.is_primary, fact_baseline = EXCLUDED.fact_baseline, layout = EXCLUDED.layout, clears_selection = EXCLUDED.clears_selection, clears_form_message = EXCLUDED.clears_form_message;
+INSERT INTO scenarios (scenario_id, graph, label, note, sort_order, button_group, is_primary, fact_baseline, layout, clears_selection, clears_form_message, everyone_leaves)
+VALUES ('grade-example', 'south-park', 'Show Stan’s details', NULL, 6, 'facts', FALSE, 'built-in-detail', 'stan-details', TRUE, TRUE, FALSE) ON CONFLICT (scenario_id) DO UPDATE SET graph = EXCLUDED.graph, label = EXCLUDED.label, note = EXCLUDED.note, sort_order = EXCLUDED.sort_order, button_group = EXCLUDED.button_group, is_primary = EXCLUDED.is_primary, fact_baseline = EXCLUDED.fact_baseline, layout = EXCLUDED.layout, clears_selection = EXCLUDED.clears_selection, clears_form_message = EXCLUDED.clears_form_message, everyone_leaves = EXCLUDED.everyone_leaves;
 
-INSERT INTO scenarios (scenario_id, graph, label, note, sort_order, button_group, is_primary, fact_baseline, layout, clears_selection, clears_form_message)
-VALUES ('reset-original', 'south-park', 'Reset example facts', NULL, 7, 'facts', FALSE, 'built-in', 'default', TRUE, TRUE) ON CONFLICT (scenario_id) DO UPDATE SET graph = EXCLUDED.graph, label = EXCLUDED.label, note = EXCLUDED.note, sort_order = EXCLUDED.sort_order, button_group = EXCLUDED.button_group, is_primary = EXCLUDED.is_primary, fact_baseline = EXCLUDED.fact_baseline, layout = EXCLUDED.layout, clears_selection = EXCLUDED.clears_selection, clears_form_message = EXCLUDED.clears_form_message;
+INSERT INTO scenarios (scenario_id, graph, label, note, sort_order, button_group, is_primary, fact_baseline, layout, clears_selection, clears_form_message, everyone_leaves)
+VALUES ('reset-original', 'south-park', 'Reset example facts', NULL, 7, 'facts', FALSE, 'built-in', 'default', TRUE, TRUE, FALSE) ON CONFLICT (scenario_id) DO UPDATE SET graph = EXCLUDED.graph, label = EXCLUDED.label, note = EXCLUDED.note, sort_order = EXCLUDED.sort_order, button_group = EXCLUDED.button_group, is_primary = EXCLUDED.is_primary, fact_baseline = EXCLUDED.fact_baseline, layout = EXCLUDED.layout, clears_selection = EXCLUDED.clears_selection, clears_form_message = EXCLUDED.clears_form_message, everyone_leaves = EXCLUDED.everyone_leaves;
 
-INSERT INTO scenarios (scenario_id, graph, label, note, sort_order, button_group, is_primary, fact_baseline, layout, clears_selection, clears_form_message)
-VALUES ('blank', 'south-park', 'Start blank', 'Every fact and every rule is switched off. Nothing is removed: each is still listed, with its switch.', 8, 'header', FALSE, 'all-off', 'default', TRUE, TRUE) ON CONFLICT (scenario_id) DO UPDATE SET graph = EXCLUDED.graph, label = EXCLUDED.label, note = EXCLUDED.note, sort_order = EXCLUDED.sort_order, button_group = EXCLUDED.button_group, is_primary = EXCLUDED.is_primary, fact_baseline = EXCLUDED.fact_baseline, layout = EXCLUDED.layout, clears_selection = EXCLUDED.clears_selection, clears_form_message = EXCLUDED.clears_form_message;
+INSERT INTO scenarios (scenario_id, graph, label, note, sort_order, button_group, is_primary, fact_baseline, layout, clears_selection, clears_form_message, everyone_leaves)
+VALUES ('blank', 'south-park', 'Start blank', 'Every fact and every rule is switched off. Nothing is removed: each is still listed, with its switch.', 8, 'header', FALSE, 'all-off', 'default', TRUE, TRUE, FALSE) ON CONFLICT (scenario_id) DO UPDATE SET graph = EXCLUDED.graph, label = EXCLUDED.label, note = EXCLUDED.note, sort_order = EXCLUDED.sort_order, button_group = EXCLUDED.button_group, is_primary = EXCLUDED.is_primary, fact_baseline = EXCLUDED.fact_baseline, layout = EXCLUDED.layout, clears_selection = EXCLUDED.clears_selection, clears_form_message = EXCLUDED.clears_form_message, everyone_leaves = EXCLUDED.everyone_leaves;
 
-INSERT INTO scenarios (scenario_id, graph, label, note, sort_order, button_group, is_primary, fact_baseline, layout, clears_selection, clears_form_message)
-VALUES ('full-town', 'south-park', 'The full town', 'Version 1 as it is: every person, every property and every rule.', 9, 'reset', FALSE, 'keep', 'default', TRUE, TRUE) ON CONFLICT (scenario_id) DO UPDATE SET graph = EXCLUDED.graph, label = EXCLUDED.label, note = EXCLUDED.note, sort_order = EXCLUDED.sort_order, button_group = EXCLUDED.button_group, is_primary = EXCLUDED.is_primary, fact_baseline = EXCLUDED.fact_baseline, layout = EXCLUDED.layout, clears_selection = EXCLUDED.clears_selection, clears_form_message = EXCLUDED.clears_form_message;
+INSERT INTO scenarios (scenario_id, graph, label, note, sort_order, button_group, is_primary, fact_baseline, layout, clears_selection, clears_form_message, everyone_leaves)
+VALUES ('full-town', 'south-park', 'The full town', 'Version 1 as it is: every person, every property and every rule.', 9, 'reset', FALSE, 'keep', 'default', TRUE, TRUE, FALSE) ON CONFLICT (scenario_id) DO UPDATE SET graph = EXCLUDED.graph, label = EXCLUDED.label, note = EXCLUDED.note, sort_order = EXCLUDED.sort_order, button_group = EXCLUDED.button_group, is_primary = EXCLUDED.is_primary, fact_baseline = EXCLUDED.fact_baseline, layout = EXCLUDED.layout, clears_selection = EXCLUDED.clears_selection, clears_form_message = EXCLUDED.clears_form_message, everyone_leaves = EXCLUDED.everyone_leaves;
 
-INSERT INTO scenarios (scenario_id, graph, label, note, sort_order, button_group, is_primary, fact_baseline, layout, clears_selection, clears_form_message)
-VALUES ('basic-town', 'south-park', 'The basic town', 'Version 1 with only the family of her page: her ten facts (the rest are of properties it takes out of the ontology: kept, none in effect), her properties, and the rules her page starts with.', 10, 'reset', FALSE, 'keep', 'default', TRUE, TRUE) ON CONFLICT (scenario_id) DO UPDATE SET graph = EXCLUDED.graph, label = EXCLUDED.label, note = EXCLUDED.note, sort_order = EXCLUDED.sort_order, button_group = EXCLUDED.button_group, is_primary = EXCLUDED.is_primary, fact_baseline = EXCLUDED.fact_baseline, layout = EXCLUDED.layout, clears_selection = EXCLUDED.clears_selection, clears_form_message = EXCLUDED.clears_form_message;
+INSERT INTO scenarios (scenario_id, graph, label, note, sort_order, button_group, is_primary, fact_baseline, layout, clears_selection, clears_form_message, everyone_leaves)
+VALUES ('basic-town', 'south-park', 'The basic town', 'Version 1 with only the family of her page: her ten facts (the rest are of properties it takes out of the ontology: kept, none in effect), her properties, and the rules her page starts with.', 10, 'reset', FALSE, 'keep', 'default', TRUE, TRUE, FALSE) ON CONFLICT (scenario_id) DO UPDATE SET graph = EXCLUDED.graph, label = EXCLUDED.label, note = EXCLUDED.note, sort_order = EXCLUDED.sort_order, button_group = EXCLUDED.button_group, is_primary = EXCLUDED.is_primary, fact_baseline = EXCLUDED.fact_baseline, layout = EXCLUDED.layout, clears_selection = EXCLUDED.clears_selection, clears_form_message = EXCLUDED.clears_form_message, everyone_leaves = EXCLUDED.everyone_leaves;
+
+INSERT INTO scenarios (scenario_id, graph, label, note, sort_order, button_group, is_primary, fact_baseline, layout, clears_selection, clears_form_message, everyone_leaves)
+VALUES ('empty-town', 'south-park', 'Empty town', 'Nobody, no facts, no relationships, no rules, no defined classes. Everything comes back from the pop-up, or with Undo.', 11, 'reset', FALSE, 'all-off', 'default', TRUE, TRUE, TRUE) ON CONFLICT (scenario_id) DO UPDATE SET graph = EXCLUDED.graph, label = EXCLUDED.label, note = EXCLUDED.note, sort_order = EXCLUDED.sort_order, button_group = EXCLUDED.button_group, is_primary = EXCLUDED.is_primary, fact_baseline = EXCLUDED.fact_baseline, layout = EXCLUDED.layout, clears_selection = EXCLUDED.clears_selection, clears_form_message = EXCLUDED.clears_form_message, everyone_leaves = EXCLUDED.everyone_leaves;
 
 -- ----------------------------------------------------------------------------
 -- ScenarioFactChanges: Fact changes a button makes after its baseline. A blank object key matches every listed value of the property.
@@ -5790,6 +5793,30 @@ VALUES ('basic-town:transitive', 'basic-town', 'transitive', FALSE) ON CONFLICT 
 INSERT INTO scenario_rule_settings (scenario_rule_setting_id, scenario, rule, is_enabled)
 VALUES ('basic-town:subclass', 'basic-town', 'subclass', FALSE) ON CONFLICT (scenario_rule_setting_id) DO UPDATE SET scenario = EXCLUDED.scenario, rule = EXCLUDED.rule, is_enabled = EXCLUDED.is_enabled;
 
+INSERT INTO scenario_rule_settings (scenario_rule_setting_id, scenario, rule, is_enabled)
+VALUES ('empty-town:inverse', 'empty-town', 'inverse', FALSE) ON CONFLICT (scenario_rule_setting_id) DO UPDATE SET scenario = EXCLUDED.scenario, rule = EXCLUDED.rule, is_enabled = EXCLUDED.is_enabled;
+
+INSERT INTO scenario_rule_settings (scenario_rule_setting_id, scenario, rule, is_enabled)
+VALUES ('empty-town:symmetric', 'empty-town', 'symmetric', FALSE) ON CONFLICT (scenario_rule_setting_id) DO UPDATE SET scenario = EXCLUDED.scenario, rule = EXCLUDED.rule, is_enabled = EXCLUDED.is_enabled;
+
+INSERT INTO scenario_rule_settings (scenario_rule_setting_id, scenario, rule, is_enabled)
+VALUES ('empty-town:chain', 'empty-town', 'chain', FALSE) ON CONFLICT (scenario_rule_setting_id) DO UPDATE SET scenario = EXCLUDED.scenario, rule = EXCLUDED.rule, is_enabled = EXCLUDED.is_enabled;
+
+INSERT INTO scenario_rule_settings (scenario_rule_setting_id, scenario, rule, is_enabled)
+VALUES ('empty-town:domain', 'empty-town', 'domain', FALSE) ON CONFLICT (scenario_rule_setting_id) DO UPDATE SET scenario = EXCLUDED.scenario, rule = EXCLUDED.rule, is_enabled = EXCLUDED.is_enabled;
+
+INSERT INTO scenario_rule_settings (scenario_rule_setting_id, scenario, rule, is_enabled)
+VALUES ('empty-town:disjoint', 'empty-town', 'disjoint', FALSE) ON CONFLICT (scenario_rule_setting_id) DO UPDATE SET scenario = EXCLUDED.scenario, rule = EXCLUDED.rule, is_enabled = EXCLUDED.is_enabled;
+
+INSERT INTO scenario_rule_settings (scenario_rule_setting_id, scenario, rule, is_enabled)
+VALUES ('empty-town:subproperty', 'empty-town', 'subproperty', FALSE) ON CONFLICT (scenario_rule_setting_id) DO UPDATE SET scenario = EXCLUDED.scenario, rule = EXCLUDED.rule, is_enabled = EXCLUDED.is_enabled;
+
+INSERT INTO scenario_rule_settings (scenario_rule_setting_id, scenario, rule, is_enabled)
+VALUES ('empty-town:transitive', 'empty-town', 'transitive', FALSE) ON CONFLICT (scenario_rule_setting_id) DO UPDATE SET scenario = EXCLUDED.scenario, rule = EXCLUDED.rule, is_enabled = EXCLUDED.is_enabled;
+
+INSERT INTO scenario_rule_settings (scenario_rule_setting_id, scenario, rule, is_enabled)
+VALUES ('empty-town:subclass', 'empty-town', 'subclass', FALSE) ON CONFLICT (scenario_rule_setting_id) DO UPDATE SET scenario = EXCLUDED.scenario, rule = EXCLUDED.rule, is_enabled = EXCLUDED.is_enabled;
+
 -- ----------------------------------------------------------------------------
 -- ScenarioPropertySettings: A property a scenario puts in the town's ontology or takes out of it (her stated facts with it are kept either way).
 -- ----------------------------------------------------------------------------
@@ -5804,6 +5831,72 @@ VALUES ('basic-town:isJuggler', 'basic-town', 'isJuggler', FALSE) ON CONFLICT (s
 
 INSERT INTO scenario_property_settings (scenario_property_setting_id, scenario, property, is_defined)
 VALUES ('basic-town:isSiblingOf', 'basic-town', 'isSiblingOf', FALSE) ON CONFLICT (scenario_property_setting_id) DO UPDATE SET scenario = EXCLUDED.scenario, property = EXCLUDED.property, is_defined = EXCLUDED.is_defined;
+
+INSERT INTO scenario_property_settings (scenario_property_setting_id, scenario, property, is_defined)
+VALUES ('empty-town:isParentOf', 'empty-town', 'isParentOf', FALSE) ON CONFLICT (scenario_property_setting_id) DO UPDATE SET scenario = EXCLUDED.scenario, property = EXCLUDED.property, is_defined = EXCLUDED.is_defined;
+
+INSERT INTO scenario_property_settings (scenario_property_setting_id, scenario, property, is_defined)
+VALUES ('empty-town:isChildOf', 'empty-town', 'isChildOf', FALSE) ON CONFLICT (scenario_property_setting_id) DO UPDATE SET scenario = EXCLUDED.scenario, property = EXCLUDED.property, is_defined = EXCLUDED.is_defined;
+
+INSERT INTO scenario_property_settings (scenario_property_setting_id, scenario, property, is_defined)
+VALUES ('empty-town:isSpouseOf', 'empty-town', 'isSpouseOf', FALSE) ON CONFLICT (scenario_property_setting_id) DO UPDATE SET scenario = EXCLUDED.scenario, property = EXCLUDED.property, is_defined = EXCLUDED.is_defined;
+
+INSERT INTO scenario_property_settings (scenario_property_setting_id, scenario, property, is_defined)
+VALUES ('empty-town:isFriendOf', 'empty-town', 'isFriendOf', FALSE) ON CONFLICT (scenario_property_setting_id) DO UPDATE SET scenario = EXCLUDED.scenario, property = EXCLUDED.property, is_defined = EXCLUDED.is_defined;
+
+INSERT INTO scenario_property_settings (scenario_property_setting_id, scenario, property, is_defined)
+VALUES ('empty-town:attends', 'empty-town', 'attends', FALSE) ON CONFLICT (scenario_property_setting_id) DO UPDATE SET scenario = EXCLUDED.scenario, property = EXCLUDED.property, is_defined = EXCLUDED.is_defined;
+
+INSERT INTO scenario_property_settings (scenario_property_setting_id, scenario, property, is_defined)
+VALUES ('empty-town:hasAge', 'empty-town', 'hasAge', FALSE) ON CONFLICT (scenario_property_setting_id) DO UPDATE SET scenario = EXCLUDED.scenario, property = EXCLUDED.property, is_defined = EXCLUDED.is_defined;
+
+INSERT INTO scenario_property_settings (scenario_property_setting_id, scenario, property, is_defined)
+VALUES ('empty-town:hasGradeLevel', 'empty-town', 'hasGradeLevel', FALSE) ON CONFLICT (scenario_property_setting_id) DO UPDATE SET scenario = EXCLUDED.scenario, property = EXCLUDED.property, is_defined = EXCLUDED.is_defined;
+
+INSERT INTO scenario_property_settings (scenario_property_setting_id, scenario, property, is_defined)
+VALUES ('empty-town:hasRole', 'empty-town', 'hasRole', FALSE) ON CONFLICT (scenario_property_setting_id) DO UPDATE SET scenario = EXCLUDED.scenario, property = EXCLUDED.property, is_defined = EXCLUDED.is_defined;
+
+INSERT INTO scenario_property_settings (scenario_property_setting_id, scenario, property, is_defined)
+VALUES ('empty-town:isGrandparentOf', 'empty-town', 'isGrandparentOf', FALSE) ON CONFLICT (scenario_property_setting_id) DO UPDATE SET scenario = EXCLUDED.scenario, property = EXCLUDED.property, is_defined = EXCLUDED.is_defined;
+
+INSERT INTO scenario_property_settings (scenario_property_setting_id, scenario, property, is_defined)
+VALUES ('empty-town:isA', 'empty-town', 'isA', FALSE) ON CONFLICT (scenario_property_setting_id) DO UPDATE SET scenario = EXCLUDED.scenario, property = EXCLUDED.property, is_defined = EXCLUDED.is_defined;
+
+INSERT INTO scenario_property_settings (scenario_property_setting_id, scenario, property, is_defined)
+VALUES ('empty-town:isAncestorOf', 'empty-town', 'isAncestorOf', FALSE) ON CONFLICT (scenario_property_setting_id) DO UPDATE SET scenario = EXCLUDED.scenario, property = EXCLUDED.property, is_defined = EXCLUDED.is_defined;
+
+INSERT INTO scenario_property_settings (scenario_property_setting_id, scenario, property, is_defined)
+VALUES ('empty-town:hasFavoriteColor', 'empty-town', 'hasFavoriteColor', FALSE) ON CONFLICT (scenario_property_setting_id) DO UPDATE SET scenario = EXCLUDED.scenario, property = EXCLUDED.property, is_defined = EXCLUDED.is_defined;
+
+INSERT INTO scenario_property_settings (scenario_property_setting_id, scenario, property, is_defined)
+VALUES ('empty-town:hasAddress', 'empty-town', 'hasAddress', FALSE) ON CONFLICT (scenario_property_setting_id) DO UPDATE SET scenario = EXCLUDED.scenario, property = EXCLUDED.property, is_defined = EXCLUDED.is_defined;
+
+INSERT INTO scenario_property_settings (scenario_property_setting_id, scenario, property, is_defined)
+VALUES ('empty-town:isJuggler', 'empty-town', 'isJuggler', FALSE) ON CONFLICT (scenario_property_setting_id) DO UPDATE SET scenario = EXCLUDED.scenario, property = EXCLUDED.property, is_defined = EXCLUDED.is_defined;
+
+INSERT INTO scenario_property_settings (scenario_property_setting_id, scenario, property, is_defined)
+VALUES ('empty-town:isSiblingOf', 'empty-town', 'isSiblingOf', FALSE) ON CONFLICT (scenario_property_setting_id) DO UPDATE SET scenario = EXCLUDED.scenario, property = EXCLUDED.property, is_defined = EXCLUDED.is_defined;
+
+-- ----------------------------------------------------------------------------
+-- ScenarioClassSettings: A defined class (a switch of the Graphs row) a scenario switches on or off, as ScenarioRuleSettings switches a rule.
+-- ----------------------------------------------------------------------------
+INSERT INTO scenario_class_settings (scenario_class_setting_id, scenario, switch_field, is_on)
+VALUES ('basic-town:BigSchoolIsOn', 'basic-town', 'BigSchoolIsOn', FALSE) ON CONFLICT (scenario_class_setting_id) DO UPDATE SET scenario = EXCLUDED.scenario, switch_field = EXCLUDED.switch_field, is_on = EXCLUDED.is_on;
+
+INSERT INTO scenario_class_settings (scenario_class_setting_id, scenario, switch_field, is_on)
+VALUES ('basic-town:BigSchoolStudentIsOn', 'basic-town', 'BigSchoolStudentIsOn', FALSE) ON CONFLICT (scenario_class_setting_id) DO UPDATE SET scenario = EXCLUDED.scenario, switch_field = EXCLUDED.switch_field, is_on = EXCLUDED.is_on;
+
+INSERT INTO scenario_class_settings (scenario_class_setting_id, scenario, switch_field, is_on)
+VALUES ('basic-town:EmptyBuildingIsOn', 'basic-town', 'EmptyBuildingIsOn', FALSE) ON CONFLICT (scenario_class_setting_id) DO UPDATE SET scenario = EXCLUDED.scenario, switch_field = EXCLUDED.switch_field, is_on = EXCLUDED.is_on;
+
+INSERT INTO scenario_class_settings (scenario_class_setting_id, scenario, switch_field, is_on)
+VALUES ('empty-town:BigSchoolIsOn', 'empty-town', 'BigSchoolIsOn', FALSE) ON CONFLICT (scenario_class_setting_id) DO UPDATE SET scenario = EXCLUDED.scenario, switch_field = EXCLUDED.switch_field, is_on = EXCLUDED.is_on;
+
+INSERT INTO scenario_class_settings (scenario_class_setting_id, scenario, switch_field, is_on)
+VALUES ('empty-town:BigSchoolStudentIsOn', 'empty-town', 'BigSchoolStudentIsOn', FALSE) ON CONFLICT (scenario_class_setting_id) DO UPDATE SET scenario = EXCLUDED.scenario, switch_field = EXCLUDED.switch_field, is_on = EXCLUDED.is_on;
+
+INSERT INTO scenario_class_settings (scenario_class_setting_id, scenario, switch_field, is_on)
+VALUES ('empty-town:EmptyBuildingIsOn', 'empty-town', 'EmptyBuildingIsOn', FALSE) ON CONFLICT (scenario_class_setting_id) DO UPDATE SET scenario = EXCLUDED.scenario, switch_field = EXCLUDED.switch_field, is_on = EXCLUDED.is_on;
 
 -- ----------------------------------------------------------------------------
 -- ScenarioDepartures: An individual who leaves the town when a scenario runs.
@@ -7211,6 +7304,33 @@ VALUES ('bar-save-list-derived', 'and {count} rows the rules read, added or take
 
 INSERT INTO page_texts (page_text_id, text)
 VALUES ('town-reset-done', 'The town is {town} again: unsaved, so Undo takes it back.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('versions-pull', 'Pull facts…') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('versions-pull-hint', 'Take only some kinds of facts from this version (its attendance, its parents...), leaving the rest of today''s town as it is. The result is unsaved.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('versions-switch-hint', 'Switch to exactly this version, with all of its settings: its people, facts, rules, relationships, classes and what the street draws.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('versions-pull-done', 'Pulled {count} kinds of facts from v{number}: unsaved, so Undo takes it back.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('versions-pull-none', 'Tick at least one kind of fact, or the people.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('versions-pull-people', 'People: whoever v{number} has in the town joins') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('versions-pull-title', 'Pull facts from v{number}') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('versions-pull-go', 'Pull') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('versions-pull-kinds-hint', 'Only the kinds ticked are taken: those facts of v{number} replace today''s facts of the same kind; everything else stays. The ticks are remembered.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 -- ----------------------------------------------------------------------------
 -- Engines: The execution engines the page can be computed by. Each is a build output of this rulebook.

@@ -19,6 +19,9 @@ _Jessica Talisman's South Park Ontology Explainer, as a rulebook: the page's ten
 | No Conclusions Text | 定義済みの属性。 | _Message shown when the selected facts and rules add no conclusion._ |
 | Rounds | 定義済みの属性。 | _How many times over every rule is applied (tools/set-rounds.py writes the fields of each round and this number)._ |
 | Big School Min Size | 定義済みの属性。 | _How many students a school needs to be a big school (the town reads it: a big school has at least this many). A setting of the world, never a line of code; the town model holds the same number in its Reasoning table._ |
+| Big School is on | 空文字列とき真。 | _The town's switch of the defined class Big school; carried to the town's Reasoning.BigSchoolIsOn as BigSchoolMinSize is, so it is part of a version._ |
+| Big School Student is on | 空文字列とき真。 | _The town's switch of the defined class At a big school; carried to the town's Reasoning.BigSchoolStudentIsOn as BigSchoolMinSize is, so it is part of a version._ |
+| Empty Building is on | 空文字列とき真。 | _The town's switch of the defined class Empty building; carried to the town's Reasoning.EmptyBuildingIsOn as BigSchoolMinSize is, so it is part of a version._ |
 | Name | label と同じ。 | _Order 1. Display name of the graph._ |
 | Count of Stated Facts | Graphに関連する「statements」全体での「in effect unit」の合計。 | _Order 5. Facts that are switched on and in effect._ |
 | Count of Conclusions | Graphに関連する「statements」全体での「conclusion unit」の合計。 | _Order 18. Facts that hold only because an enabled rule concluded them._ |
@@ -40,9 +43,9 @@ _Jessica Talisman's South Park Ontology Explainer, as a rulebook: the page's ten
 <details open>
 <summary>サンプルデータ</summary>
 
-| Label | Literal Quote | Literal Type Marker | Built in Source Text | User Source Text | No Conclusions Text | Rounds | Big School Min Size | Name ƒ | Count of Stated Facts ƒ | Count of Conclusions ƒ | Count of Violations ƒ | Is Consistent ƒ | Count of Pending Conclusions ƒ | Is Complete ƒ | Conclusions Message ƒ | Count of Facts to Add ƒ | Has Facts to Add ƒ | Next Fact Sort Order ƒ | Max Activation Seq ƒ | Next Activation Seq ƒ | Max Listed Sort Order ƒ | Next Listed Sort Order ƒ | Max Sort Order ƒ | Next Candidate Sort Order ƒ |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| South Park | " | ^^ | Stated as a teaching example on this page. | Stated by you on this page. | These facts and selected rules add no further conclusions. Try another fact or rule. | 3 | 2 | South Park | 22 | 20 | 0 | true | 0 | true | — | 0 | false | 0 | 22 | 23 | 22 | 23 | 100475 | 100476 |
+| Label | Literal Quote | Literal Type Marker | Built in Source Text | User Source Text | No Conclusions Text | Rounds | Big School Min Size | Big School is on | Big School Student is on | Empty Building is on | Name ƒ | Count of Stated Facts ƒ | Count of Conclusions ƒ | Count of Violations ƒ | Is Consistent ƒ | Count of Pending Conclusions ƒ | Is Complete ƒ | Conclusions Message ƒ | Count of Facts to Add ƒ | Has Facts to Add ƒ | Next Fact Sort Order ƒ | Max Activation Seq ƒ | Next Activation Seq ƒ | Max Listed Sort Order ƒ | Next Listed Sort Order ƒ | Max Sort Order ƒ | Next Candidate Sort Order ƒ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| South Park | " | ^^ | Stated as a teaching example on this page. | Stated by you on this page. | These facts and selected rules add no further conclusions. Try another fact or rule. | 3 | 2 | true | true | true | South Park | 22 | 20 | 0 | true | 0 | true | — | 0 | false | 0 | 22 | 23 | 22 | 23 | 100475 | 100476 |
 
 _ƒ は計算列を示します。_
 
@@ -484,6 +487,7 @@ _ƒ は計算列を示します。_
 | Layout | 定義済みの属性。 | _The node layout the graph returns to; blank keeps the current positions._ |
 | Clears Selection | 空文字列とき真。 | _Clears the selected node or line._ |
 | Clears Form Message | 空文字列とき真。 | _Clears the Add fact form's message._ |
+| Everyone Leaves | 空文字列とき真。 | _Every individual leaves the town when this scenario runs (the whole cast, as Leave town did); their facts go with them. Undo brings them back._ |
 | Name | label と同じ。 | _Order 1. The button's text._ |
 | Graph Has Facts to Add | リンクされた「graph」が「Facts to Add」を持つとき真。 | _Order 7. Whether a listed fact can still be added._ |
 | Is Available | 次のいずれかが成り立つ: fact baseline が 「next」 でないまたはフラグ「graph has facts to add」が設定されているとき真。 | _Order 8. False only for Add next fact once every listed fact is in effect._ |
@@ -491,11 +495,11 @@ _ƒ は計算列を示します。_
 <details open>
 <summary>サンプルデータ</summary>
 
-| Label | Note | Sort Order | Button Group | Is Primary | Fact Baseline | Layout | Clears Selection | Clears Form Message | Name ƒ | Graph Has Facts to Add ƒ | Is Available ƒ |
-|---|---|---|---|---|---|---|---|---|---|---|---|
-| Move Stan to grade 5 | This imagined change updates Stan’s grade to 5. His identifier, Person statement and family links stay the same. His other selected details are unchanged. | 1 | stan | false | keep | — | true | true | Move Stan to grade 5 | false | true |
-| Stan leaves school | This imagined change clears Stan’s current school details. His identifier, Person statement and family links remain. Removing a current fact does not say that its opposite is true; school history needs dates. | 2 | stan | false | keep | — | true | true | Stan leaves school | false | true |
-| Add next fact | — | 3 | facts | true | next | — | false | false | Add next fact | false | false |
+| Label | Note | Sort Order | Button Group | Is Primary | Fact Baseline | Layout | Clears Selection | Clears Form Message | Everyone Leaves | Name ƒ | Graph Has Facts to Add ƒ | Is Available ƒ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Move Stan to grade 5 | This imagined change updates Stan’s grade to 5. His identifier, Person statement and family links stay the same. His other selected details are unchanged. | 1 | stan | false | keep | — | true | true | false | Move Stan to grade 5 | false | true |
+| Stan leaves school | This imagined change clears Stan’s current school details. His identifier, Person statement and family links remain. Removing a current fact does not say that its opposite is true; school history needs dates. | 2 | stan | false | keep | — | true | true | false | Stan leaves school | false | true |
+| Add next fact | — | 3 | facts | true | next | — | false | false | false | Add next fact | false | false |
 
 _ƒ は計算列を示します。_
 
@@ -563,6 +567,27 @@ _ƒ は計算列を示します。_
 | false | basic-town:hasFavoriteColor |
 | false | basic-town:hasAddress |
 | false | basic-town:isJuggler |
+
+_ƒ は計算列を示します。_
+
+</details>
+
+| 用語 | 説明 | 補足コメント |
+|------|-------------|-------------------|
+| **Scenario Class Setting** | A defined class (a switch of the Graphs row) a scenario switches on or off, as ScenarioRuleSettings switches a rule. | — |
+| Scenario | 定義済みの属性。 | _The scenario that sets it._ |
+| Switch Field | 定義済みの属性。 | _The field of the one Graphs row that switches a defined class (BigSchoolIsOn, BigSchoolStudentIsOn, EmptyBuildingIsOn)._ |
+| Is on | 空文字列とき真。 | _Whether the scenario leaves the class switched on._ |
+| Name | scenario class setting ID と同じ。 | _The row's key._ |
+
+<details open>
+<summary>サンプルデータ</summary>
+
+| Switch Field | Is on | Name ƒ |
+|---|---|---|
+| BigSchoolIsOn | false | basic-town:BigSchoolIsOn |
+| BigSchoolStudentIsOn | false | basic-town:BigSchoolStudentIsOn |
+| EmptyBuildingIsOn | false | basic-town:EmptyBuildingIsOn |
 
 _ƒ は計算列を示します。_
 
@@ -1109,6 +1134,7 @@ _ƒ は計算列を示します。_
 - **scenario rule setting**は**rule**をちょうど 1 件参照します
 - **scenario property setting**は**scenario**をちょうど 1 件参照します
 - **scenario property setting**は**property**をちょうど 1 件参照します
+- **scenario class setting**は**scenario**をちょうど 1 件参照します
 - **scenario departure**は**scenario**をちょうど 1 件参照します
 - **ERB table**は**ERB table**を 1 件参照できます
 - **ERB field**は**ERB table**を 1 件参照できます
@@ -1140,7 +1166,7 @@ _運用ルールは、ビジネスが**義務付ける**こと、**禁止する*
 
 ### 構造的制約(スキーマ由来)
 
-- graphは label、literal quote、literal type marker、built in source text、user source text、no conclusions text、rounds、およびbig school min size を持た**なければなりません**。
+- graphは label、literal quote、literal type marker、built in source text、user source text、no conclusions text、rounds、およびbig school min size を持た、かつ 「On」であるかどうか、「On」であるかどうか、および「On」であるかどうかを記録し**なければなりません**。
 - ruleは label、explanation、およびsort order を持た、かつ 「Enabled」であるかどうかおよび「Addition」であるかどうかを記録し**なければなりません**。
 - firing kindは「rule」をちょうど 1 件参照し**なければなりません**。
 - firing kindは wordingおよびsort order を持た**なければなりません**。
@@ -1171,7 +1197,7 @@ _運用ルールは、ビジネスが**義務付ける**こと、**禁止する*
 - competency questionは、objectとして「thing」をちょうど 1 件参照し**なければなりません**。
 - competency questionは question、expected、rules on、source、およびsort order を持た**なければなりません**。
 - scenarioは「graph」をちょうど 1 件参照し**なければなりません**。
-- scenarioは label、sort order、button group、およびfact baseline を持た、かつ 「Primary」であるかどうか、「Clears Selection」であるかどうか、および「Clears Form Message」であるかどうかを記録し**なければなりません**。
+- scenarioは label、sort order、button group、およびfact baseline を持た、かつ 「Primary」であるかどうか、「Clears Selection」であるかどうか、「Clears Form Message」であるかどうか、および「Everyone Leaves」であるかどうかを記録し**なければなりません**。
 - scenario fact changeは「scenario」をちょうど 1 件参照し**なければなりません**。
 - scenario fact changeは、subjectとして「thing」をちょうど 1 件参照し**なければなりません**。
 - scenario fact changeは「property」をちょうど 1 件参照し**なければなりません**。
@@ -1182,6 +1208,8 @@ _運用ルールは、ビジネスが**義務付ける**こと、**禁止する*
 - scenario property settingは「scenario」をちょうど 1 件参照し**なければなりません**。
 - scenario property settingは「property」をちょうど 1 件参照し**なければなりません**。
 - scenario property settingは 「Defined」であるかどうかを記録し**なければなりません**。
+- scenario class settingは「scenario」をちょうど 1 件参照し**なければなりません**。
+- scenario class settingは switch field を持た、かつ 「On」であるかどうかを記録し**なければなりません**。
 - scenario departureは「scenario」をちょうど 1 件参照し**なければなりません**。
 - scenario departureは thing を持た**なければなりません**。
 - node layoutは layout、node key、x、およびy を持た**なければなりません**。
@@ -1351,15 +1379,16 @@ _すべての文はビジネスドメインの真実を表し、手続きでも�
 | **DR-149 Name** | scenario fact changeの「name」は scenario fact change ID と同じです。 |
 | **DR-150 Name** | scenario rule settingの「name」は scenario rule setting ID と同じです。 |
 | **DR-151 Name** | scenario property settingの「name」は scenario property setting ID と同じです。 |
-| **DR-152 Name** | scenario departureの「name」は scenario departure ID と同じです。 |
-| **DR-153 Name** | node layoutの「name」は node layout ID と同じです。 |
-| **DR-154 Name** | layout slotの「name」は layout slot ID と同じです。 |
-| **DR-155 Name** | page textの「name」は page text ID と同じです。 |
-| **DR-156 Name** | engineの「name」は label と同じです。 |
-| **DR-157 Name** | rulebook toolの「name」は label と同じです。 |
-| **DR-158 Name** | stopの「name」は label と同じです。 |
-| **DR-159 Name** | rulebook versionの「name」は 「v」、続いて number として計算されます。 |
-| **DR-160 Name** | rulebook editの「name」は table name、続いて 空白 1 つ、続いて row key として計算されます。 |
+| **DR-152 Name** | scenario class settingの「name」は scenario class setting ID と同じです。 |
+| **DR-153 Name** | scenario departureの「name」は scenario departure ID と同じです。 |
+| **DR-154 Name** | node layoutの「name」は node layout ID と同じです。 |
+| **DR-155 Name** | layout slotの「name」は layout slot ID と同じです。 |
+| **DR-156 Name** | page textの「name」は page text ID と同じです。 |
+| **DR-157 Name** | engineの「name」は label と同じです。 |
+| **DR-158 Name** | rulebook toolの「name」は label と同じです。 |
+| **DR-159 Name** | stopの「name」は label と同じです。 |
+| **DR-160 Name** | rulebook versionの「name」は 「v」、続いて number として計算されます。 |
+| **DR-161 Name** | rulebook editの「name」は table name、続いて 空白 1 つ、続いて row key として計算されます。 |
 
 ## 5 スキーマへのトレーサビリティ
 
@@ -1519,6 +1548,7 @@ _式の列は ドキュメント 記法によるルールの定義です —
 | **ScenarioFactChanges.Name** | 数式 | `ScenarioFactChangeId` |
 | **ScenarioRuleSettings.Name** | 数式 | `ScenarioRuleSettingId` |
 | **ScenarioPropertySettings.Name** | 数式 | `ScenarioPropertySettingId` |
+| **ScenarioClassSettings.Name** | 数式 | `ScenarioClassSettingId` |
 | **ScenarioDepartures.Name** | 数式 | `ScenarioDepartureId` |
 | **NodeLayouts.Name** | 数式 | `NodeLayoutId` |
 | **LayoutSlots.Name** | 数式 | `LayoutSlotId` |

@@ -20,6 +20,9 @@ _Jessica Talisman's South Park Ontology Explainer, as a rulebook: the page's ten
 | No Conclusions Text | Een gedefinieerd attribuut. | _Message shown when the selected facts and rules add no conclusion._ |
 | Rounds | Een gedefinieerd attribuut. | _How many times over every rule is applied (tools/set-rounds.py writes the fields of each round and this number)._ |
 | Big School Min Size | Een gedefinieerd attribuut. | _How many students a school needs to be a big school (the town reads it: a big school has at least this many). A setting of the world, never a line of code; the town model holds the same number in its Reasoning table._ |
+| Big School is on | Waar wanneer een lege tekenreeks. | _The town's switch of the defined class Big school; carried to the town's Reasoning.BigSchoolIsOn as BigSchoolMinSize is, so it is part of a version._ |
+| Big School Student is on | Waar wanneer een lege tekenreeks. | _The town's switch of the defined class At a big school; carried to the town's Reasoning.BigSchoolStudentIsOn as BigSchoolMinSize is, so it is part of a version._ |
+| Empty Building is on | Waar wanneer een lege tekenreeks. | _The town's switch of the defined class Empty building; carried to the town's Reasoning.EmptyBuildingIsOn as BigSchoolMinSize is, so it is part of a version._ |
 | Name | Gelijk aan label. | _Order 1. Display name of the graph._ |
 | Count of Stated Facts | Het totaal van in effect unit over de statements gekoppeld aan de graph. | _Order 5. Facts that are switched on and in effect._ |
 | Count of Conclusions | Het totaal van conclusion unit over de statements gekoppeld aan de graph. | _Order 18. Facts that hold only because an enabled rule concluded them._ |
@@ -41,9 +44,9 @@ _Jessica Talisman's South Park Ontology Explainer, as a rulebook: the page's ten
 <details open>
 <summary>Voorbeeldgegevens</summary>
 
-| Label | Literal Quote | Literal Type Marker | Built in Source Text | User Source Text | No Conclusions Text | Rounds | Big School Min Size | Name ƒ | Count of Stated Facts ƒ | Count of Conclusions ƒ | Count of Violations ƒ | Is Consistent ƒ | Count of Pending Conclusions ƒ | Is Complete ƒ | Conclusions Message ƒ | Count of Facts to Add ƒ | Has Facts to Add ƒ | Next Fact Sort Order ƒ | Max Activation Seq ƒ | Next Activation Seq ƒ | Max Listed Sort Order ƒ | Next Listed Sort Order ƒ | Max Sort Order ƒ | Next Candidate Sort Order ƒ |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| South Park | " | ^^ | Stated as a teaching example on this page. | Stated by you on this page. | These facts and selected rules add no further conclusions. Try another fact or rule. | 3 | 2 | South Park | 22 | 20 | 0 | true | 0 | true | — | 0 | false | 0 | 22 | 23 | 22 | 23 | 100475 | 100476 |
+| Label | Literal Quote | Literal Type Marker | Built in Source Text | User Source Text | No Conclusions Text | Rounds | Big School Min Size | Big School is on | Big School Student is on | Empty Building is on | Name ƒ | Count of Stated Facts ƒ | Count of Conclusions ƒ | Count of Violations ƒ | Is Consistent ƒ | Count of Pending Conclusions ƒ | Is Complete ƒ | Conclusions Message ƒ | Count of Facts to Add ƒ | Has Facts to Add ƒ | Next Fact Sort Order ƒ | Max Activation Seq ƒ | Next Activation Seq ƒ | Max Listed Sort Order ƒ | Next Listed Sort Order ƒ | Max Sort Order ƒ | Next Candidate Sort Order ƒ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| South Park | " | ^^ | Stated as a teaching example on this page. | Stated by you on this page. | These facts and selected rules add no further conclusions. Try another fact or rule. | 3 | 2 | true | true | true | South Park | 22 | 20 | 0 | true | 0 | true | — | 0 | false | 0 | 22 | 23 | 22 | 23 | 100475 | 100476 |
 
 _ƒ markeert een berekende kolom._
 
@@ -485,6 +488,7 @@ _ƒ markeert een berekende kolom._
 | Layout | Een gedefinieerd attribuut. | _The node layout the graph returns to; blank keeps the current positions._ |
 | Clears Selection | Waar wanneer een lege tekenreeks. | _Clears the selected node or line._ |
 | Clears Form Message | Waar wanneer een lege tekenreeks. | _Clears the Add fact form's message._ |
+| Everyone Leaves | Waar wanneer een lege tekenreeks. | _Every individual leaves the town when this scenario runs (the whole cast, as Leave town did); their facts go with them. Undo brings them back._ |
 | Name | Gelijk aan label. | _Order 1. The button's text._ |
 | Graph Has Facts to Add | Waar wanneer de gekoppelde graph heeft een facts to add. | _Order 7. Whether a listed fact can still be added._ |
 | Is Available | Waar wanneer ten minste één van het volgende geldt: de fact baseline niet ‘next’ is of de vlag ‘graph has facts to add’ is gezet. | _Order 8. False only for Add next fact once every listed fact is in effect._ |
@@ -492,11 +496,11 @@ _ƒ markeert een berekende kolom._
 <details open>
 <summary>Voorbeeldgegevens</summary>
 
-| Label | Note | Sort Order | Button Group | Is Primary | Fact Baseline | Layout | Clears Selection | Clears Form Message | Name ƒ | Graph Has Facts to Add ƒ | Is Available ƒ |
-|---|---|---|---|---|---|---|---|---|---|---|---|
-| Move Stan to grade 5 | This imagined change updates Stan’s grade to 5. His identifier, Person statement and family links stay the same. His other selected details are unchanged. | 1 | stan | false | keep | — | true | true | Move Stan to grade 5 | false | true |
-| Stan leaves school | This imagined change clears Stan’s current school details. His identifier, Person statement and family links remain. Removing a current fact does not say that its opposite is true; school history needs dates. | 2 | stan | false | keep | — | true | true | Stan leaves school | false | true |
-| Add next fact | — | 3 | facts | true | next | — | false | false | Add next fact | false | false |
+| Label | Note | Sort Order | Button Group | Is Primary | Fact Baseline | Layout | Clears Selection | Clears Form Message | Everyone Leaves | Name ƒ | Graph Has Facts to Add ƒ | Is Available ƒ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Move Stan to grade 5 | This imagined change updates Stan’s grade to 5. His identifier, Person statement and family links stay the same. His other selected details are unchanged. | 1 | stan | false | keep | — | true | true | false | Move Stan to grade 5 | false | true |
+| Stan leaves school | This imagined change clears Stan’s current school details. His identifier, Person statement and family links remain. Removing a current fact does not say that its opposite is true; school history needs dates. | 2 | stan | false | keep | — | true | true | false | Stan leaves school | false | true |
+| Add next fact | — | 3 | facts | true | next | — | false | false | false | Add next fact | false | false |
 
 _ƒ markeert een berekende kolom._
 
@@ -564,6 +568,27 @@ _ƒ markeert een berekende kolom._
 | false | basic-town:hasFavoriteColor |
 | false | basic-town:hasAddress |
 | false | basic-town:isJuggler |
+
+_ƒ markeert een berekende kolom._
+
+</details>
+
+| Term | Beschrijving | Toelichting |
+|------|-------------|-------------------|
+| **Scenario Class Setting** | A defined class (a switch of the Graphs row) a scenario switches on or off, as ScenarioRuleSettings switches a rule. | — |
+| Scenario | Een gedefinieerd attribuut. | _The scenario that sets it._ |
+| Switch Field | Een gedefinieerd attribuut. | _The field of the one Graphs row that switches a defined class (BigSchoolIsOn, BigSchoolStudentIsOn, EmptyBuildingIsOn)._ |
+| Is on | Waar wanneer een lege tekenreeks. | _Whether the scenario leaves the class switched on._ |
+| Name | Gelijk aan scenario class setting ID. | _The row's key._ |
+
+<details open>
+<summary>Voorbeeldgegevens</summary>
+
+| Switch Field | Is on | Name ƒ |
+|---|---|---|
+| BigSchoolIsOn | false | basic-town:BigSchoolIsOn |
+| BigSchoolStudentIsOn | false | basic-town:BigSchoolStudentIsOn |
+| EmptyBuildingIsOn | false | basic-town:EmptyBuildingIsOn |
 
 _ƒ markeert een berekende kolom._
 
@@ -1110,6 +1135,7 @@ _ƒ markeert een berekende kolom._
 - een **scenario rule setting** verwijst naar precies één **rule**
 - een **scenario property setting** verwijst naar precies één **scenario**
 - een **scenario property setting** verwijst naar precies één **property**
+- een **scenario class setting** verwijst naar precies één **scenario**
 - een **scenario departure** verwijst naar precies één **scenario**
 - een **ERB table** kan naar één **ERB table** verwijzen
 - een **ERB field** kan naar één **ERB table** verwijzen
@@ -1141,7 +1167,7 @@ boolean die het regelboek al berekent (verwezen als DR-N in de definitieregels).
 
 ### Structurele beperkingen (uit het schema)
 
-- Een graph **moet** een label; een literal quote; een literal type marker; een built in source text; een user source text; een no conclusions text; een rounds; en een big school min size hebben.
+- Een graph **moet** een label; een literal quote; een literal type marker; een built in source text; een user source text; een no conclusions text; een rounds; en een big school min size hebben, en vastleggen of het is on; of het is on; en of het is on.
 - Een rule **moet** een label; een explanation; en een sort order hebben, en vastleggen of het is enabled en of het is een addition.
 - Een firing kind **moet** naar precies één rule verwijzen.
 - Een firing kind **moet** een wording en een sort order hebben.
@@ -1172,7 +1198,7 @@ boolean die het regelboek al berekent (verwezen als DR-N in de definitieregels).
 - Een competency question **moet** naar precies één thing verwijzen als zijn object.
 - Een competency question **moet** een question; een expected; een rules on; een source; en een sort order hebben.
 - Een scenario **moet** naar precies één graph verwijzen.
-- Een scenario **moet** een label; een sort order; een button group; en een fact baseline hebben, en vastleggen of het is primary; of het is clears selection; en of het is clears form message.
+- Een scenario **moet** een label; een sort order; een button group; en een fact baseline hebben, en vastleggen of het is primary; of het is clears selection; of het is clears form message; en of het is everyone leaves.
 - Een scenario fact change **moet** naar precies één scenario verwijzen.
 - Een scenario fact change **moet** naar precies één thing verwijzen als zijn subject.
 - Een scenario fact change **moet** naar precies één property verwijzen.
@@ -1183,6 +1209,8 @@ boolean die het regelboek al berekent (verwezen als DR-N in de definitieregels).
 - Een scenario property setting **moet** naar precies één scenario verwijzen.
 - Een scenario property setting **moet** naar precies één property verwijzen.
 - Een scenario property setting **moet** vastleggen of het is defined.
+- Een scenario class setting **moet** naar precies één scenario verwijzen.
+- Een scenario class setting **moet** een switch field hebben, en vastleggen of het is on.
 - Een scenario departure **moet** naar precies één scenario verwijzen.
 - Een scenario departure **moet** een thing hebben.
 - Een node layout **moet** een layout; een node key; een x; en een y hebben.
@@ -1353,15 +1381,16 @@ formulering trouw maar houterig is — een signaal voor optionele herformulering
 | **DR-149 Name** | Een scenario fact change: name is gelijk aan scenario fact change ID. |
 | **DR-150 Name** | Een scenario rule setting: name is gelijk aan scenario rule setting ID. |
 | **DR-151 Name** | Een scenario property setting: name is gelijk aan scenario property setting ID. |
-| **DR-152 Name** | Een scenario departure: name is gelijk aan scenario departure ID. |
-| **DR-153 Name** | Een node layout: name is gelijk aan node layout ID. |
-| **DR-154 Name** | Een layout slot: name is gelijk aan layout slot ID. |
-| **DR-155 Name** | Een page text: name is gelijk aan page text ID. |
-| **DR-156 Name** | Een engine: name is gelijk aan label. |
-| **DR-157 Name** | Een rulebook tool: name is gelijk aan label. |
-| **DR-158 Name** | Een stop: name is gelijk aan label. |
-| **DR-159 Name** | Een rulebook version: name wordt berekend als ‘v’, gevolgd door de number. |
-| **DR-160 Name** | Een rulebook edit: name wordt berekend als de table name, gevolgd door een spatie, gevolgd door de row key. |
+| **DR-152 Name** | Een scenario class setting: name is gelijk aan scenario class setting ID. |
+| **DR-153 Name** | Een scenario departure: name is gelijk aan scenario departure ID. |
+| **DR-154 Name** | Een node layout: name is gelijk aan node layout ID. |
+| **DR-155 Name** | Een layout slot: name is gelijk aan layout slot ID. |
+| **DR-156 Name** | Een page text: name is gelijk aan page text ID. |
+| **DR-157 Name** | Een engine: name is gelijk aan label. |
+| **DR-158 Name** | Een rulebook tool: name is gelijk aan label. |
+| **DR-159 Name** | Een stop: name is gelijk aan label. |
+| **DR-160 Name** | Een rulebook version: name wordt berekend als ‘v’, gevolgd door de number. |
+| **DR-161 Name** | Een rulebook edit: name wordt berekend als de table name, gevolgd door een spatie, gevolgd door de row key. |
 
 ## 5 Herleidbaarheid naar het schema
 
@@ -1521,6 +1550,7 @@ dezelfde logica die het regelboek opslaat, geschreven voor een zakelijke lezer._
 | **ScenarioFactChanges.Name** | formule | `ScenarioFactChangeId` |
 | **ScenarioRuleSettings.Name** | formule | `ScenarioRuleSettingId` |
 | **ScenarioPropertySettings.Name** | formule | `ScenarioPropertySettingId` |
+| **ScenarioClassSettings.Name** | formule | `ScenarioClassSettingId` |
 | **ScenarioDepartures.Name** | formule | `ScenarioDepartureId` |
 | **NodeLayouts.Name** | formule | `NodeLayoutId` |
 | **LayoutSlots.Name** | formule | `LayoutSlotId` |

@@ -45,6 +45,9 @@ SELECT
   calc_reasoning_name(t.reasoning_id) AS name,                                  -- The world's name.
   t.label,                                                                      -- The name the page shows.
   t.big_school_min_size,                                                        -- A setting of the town: a school with at least this many students is a big school.
+  t.big_school_is_on,                                                           -- The switch of the defined class Big school. Off, no school is big, whatever the count: the facts stay.
+  t.big_school_student_is_on,                                                   -- The switch of the defined class At a big school (BigSchoolStudent). Off, nobody is at a big school.
+  t.empty_building_is_on,                                                       -- The switch of the defined class Empty building, the town's own (closed world: a school nobody attends). Off, no building is empty.
   t.inverse_is_on,                                                              -- Her Inverse rule: a parenthood stated from one end is also true from the other.
   t.symmetric_is_on,                                                            -- Her Symmetric rule: a marriage or a friendship is true for both people.
   t.chain_is_on,                                                                -- Her Property chain rule: a parent of a parent is a grandparent.
@@ -170,10 +173,13 @@ SELECT
   calc_individuals_mirrored_friend_count(t.individual_id) AS mirrored_friend_count,-- Friendships stated by the other friend that the Symmetric rule mirrors to this one.
   calc_individuals_friend_count(t.individual_id) AS friend_count,               -- The is friend of links this individual's card lists: the friendships it stated, and those stated by the other friend that the Symmetric rule concludes for it.
   calc_individuals_big_school_min_size(t.individual_id) AS big_school_min_size, -- The town's setting BigSchoolMinSize, from the one Reasoning row.
-  calc_individuals_is_big_school(t.individual_id) AS is_big_school,             -- A big school: a school with at least as many students as the town's setting (each who attends it is a Student, by the domain of attends). Open world: TRUE, or not known.
-  calc_individuals_is_empty_building(t.individual_id) AS is_empty_building,     -- An empty building: a school nobody attends. Defined by the town from what is stated, so it follows the students, and never stated.
+  calc_individuals_big_school_is_on(t.individual_id) AS big_school_is_on,       -- Whether the class Big school is switched on, from the one Reasoning row.
+  calc_individuals_big_school_student_is_on(t.individual_id) AS big_school_student_is_on,-- Whether the class At a big school is switched on, from the one Reasoning row.
+  calc_individuals_empty_building_is_on(t.individual_id) AS empty_building_is_on,-- Whether the class Empty building is switched on, from the one Reasoning row.
+  calc_individuals_is_big_school(t.individual_id) AS is_big_school,             -- A big school: a school with at least as many students as the town's setting (each who attends it is a Student, by the domain of attends). Open world: TRUE, or not known. Switched off as a class by the one Reasoning row (BigSchoolIsOn): then never TRUE.
+  calc_individuals_is_empty_building(t.individual_id) AS is_empty_building,     -- An empty building: a school nobody attends. Defined by the town from what is stated, so it follows the students, and never stated. Switched off as a class by the one Reasoning row (EmptyBuildingIsOn): then never TRUE.
   calc_individuals_big_school_enrollment_count(t.individual_id) AS big_school_enrollment_count,-- How many big schools this individual attends.
-  calc_individuals_attends_big_school(t.individual_id) AS attends_big_school,   -- Attends at least one big school.
+  calc_individuals_attends_big_school(t.individual_id) AS attends_big_school,   -- Attends at least one big school. Switched off as a class by the one Reasoning row (BigSchoolStudentIsOn): then never TRUE.
   calc_individuals_is_person_and_school(t.individual_id) AS is_person_and_school-- A contradiction: nothing is both a person and a school (the classes are disjoint, and a Student is a kind of Person, so a student that is a school counts too).
 FROM individuals t;
 
@@ -515,6 +521,8 @@ SELECT
   t.rule,                                                                       -- For a conclusion or a contradiction: her rule that answers for it (the Property of that rule's switch).
   t.count_field,                                                                -- For a conclusion or a contradiction: the field of Reasoning that counts it.
   t.badge,                                                                      -- For a class (kind class or defined): the badge an individual wears on the town's graph beside a stop while the class holds of them, as the street draws it: student (a graduation cap), bus (goes to a big school: the bus takes them), big (a big school's BIG sign), empty (an empty building's EMPTY sign). Blank: no badge.
+  t.switch_field,                                                               -- For a defined class: the field of the one world row (the switch rows' TableName) that switches the class on and off; the town's pop-up draws it as the class's checkbox, like a rule's.
+  t.axiom_column,                                                               -- For a switch (a rule): the column of ERBTables or ERBFields the rule reads (InverseLabel, IsSymmetric, ChainOf, DomainClass, RangeClass, DisjointWith, SubPropertyOf, IsTransitive, SubClassOf), so a page can say which relationships a rule touches and which rules touch a relationship, from rows.
   t.is_addition,                                                                -- For a switch: TRUE for a rule this rebuild added. Her page has the five where it is FALSE.
   t.sort_order                                                                  -- Order of the patterns.
 FROM fact_patterns t;
@@ -541,6 +549,7 @@ SELECT
   t.erb_table_id,                                                               -- The table this row is about, by name.
   t.table_name,                                                                 -- The table this row is about.
   t.ontology_role,                                                              -- What the table is in the ontology: class, individuals, relationship, records, property or none (rulebook-to-ontology).
+  t.pick_kind,                                                                  -- What this table is in the town's pop-up: relationship (a link between two individuals) or values (a property with a value, the one stated last current). Blank: not a pick.
   t.ontology_label,                                                             -- The class or property the table is in the ontology, and so its IRI.
   t.subject_field,                                                              -- For a relationship or records table: the field naming who the fact is about.
   t.object_field,                                                               -- For a relationship table: the field naming the other individual.
@@ -572,6 +581,8 @@ SELECT
   t.erb_table,                                                                  -- The table of the field.
   t.field_name,                                                                 -- The field this row is about.
   t.ontology_role,                                                              -- What the field is in the ontology: property, type, label, seeAlso or none (rulebook-to-ontology).
+  t.pick_kind,                                                                  -- What this field is in the town's pop-up, when it is one of the things a reader can pick: rule (the switch of one of her rules or ours), defined (a class the town works out: a calculated field with its OWL definition on this row), or setting (a value the rules read). Blank: not a pick. The pop-up's picks are these rows and the ERBTables rows with a PickKind, never a list in code.
+  t.ontology_note,                                                              -- For a defined field the OWL does not carry: why, in one sentence. Shown in the field's hover.
   t.ontology_label,                                                             -- The property the field is in the ontology, and so its IRI.
   t.type_of,                                                                    -- For a type field: the class a TRUE value says the individual belongs to.
   t.value_field,                                                                -- For a seeAlso link: the field of the linked row holding the page.

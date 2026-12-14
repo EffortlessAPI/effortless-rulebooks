@@ -19,6 +19,9 @@ _Jessica Talisman's South Park Ontology Explainer, as a rulebook: the page's ten
 | No Conclusions Text | 一个已定义的属性。 | _Message shown when the selected facts and rules add no conclusion._ |
 | Rounds | 一个已定义的属性。 | _How many times over every rule is applied (tools/set-rounds.py writes the fields of each round and this number)._ |
 | Big School Min Size | 一个已定义的属性。 | _How many students a school needs to be a big school (the town reads it: a big school has at least this many). A setting of the world, never a line of code; the town model holds the same number in its Reasoning table._ |
+| Big School is on | 当空字符串时为真。 | _The town's switch of the defined class Big school; carried to the town's Reasoning.BigSchoolIsOn as BigSchoolMinSize is, so it is part of a version._ |
+| Big School Student is on | 当空字符串时为真。 | _The town's switch of the defined class At a big school; carried to the town's Reasoning.BigSchoolStudentIsOn as BigSchoolMinSize is, so it is part of a version._ |
+| Empty Building is on | 当空字符串时为真。 | _The town's switch of the defined class Empty building; carried to the town's Reasoning.EmptyBuildingIsOn as BigSchoolMinSize is, so it is part of a version._ |
 | Name | 与 label 相同。 | _Order 1. Display name of the graph._ |
 | Count of Stated Facts | 与graph相关的所有“statements”的“in effect unit”的总和。 | _Order 5. Facts that are switched on and in effect._ |
 | Count of Conclusions | 与graph相关的所有“statements”的“conclusion unit”的总和。 | _Order 18. Facts that hold only because an enabled rule concluded them._ |
@@ -40,9 +43,9 @@ _Jessica Talisman's South Park Ontology Explainer, as a rulebook: the page's ten
 <details open>
 <summary>示例数据</summary>
 
-| Label | Literal Quote | Literal Type Marker | Built in Source Text | User Source Text | No Conclusions Text | Rounds | Big School Min Size | Name ƒ | Count of Stated Facts ƒ | Count of Conclusions ƒ | Count of Violations ƒ | Is Consistent ƒ | Count of Pending Conclusions ƒ | Is Complete ƒ | Conclusions Message ƒ | Count of Facts to Add ƒ | Has Facts to Add ƒ | Next Fact Sort Order ƒ | Max Activation Seq ƒ | Next Activation Seq ƒ | Max Listed Sort Order ƒ | Next Listed Sort Order ƒ | Max Sort Order ƒ | Next Candidate Sort Order ƒ |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| South Park | " | ^^ | Stated as a teaching example on this page. | Stated by you on this page. | These facts and selected rules add no further conclusions. Try another fact or rule. | 3 | 2 | South Park | 22 | 20 | 0 | true | 0 | true | — | 0 | false | 0 | 22 | 23 | 22 | 23 | 100475 | 100476 |
+| Label | Literal Quote | Literal Type Marker | Built in Source Text | User Source Text | No Conclusions Text | Rounds | Big School Min Size | Big School is on | Big School Student is on | Empty Building is on | Name ƒ | Count of Stated Facts ƒ | Count of Conclusions ƒ | Count of Violations ƒ | Is Consistent ƒ | Count of Pending Conclusions ƒ | Is Complete ƒ | Conclusions Message ƒ | Count of Facts to Add ƒ | Has Facts to Add ƒ | Next Fact Sort Order ƒ | Max Activation Seq ƒ | Next Activation Seq ƒ | Max Listed Sort Order ƒ | Next Listed Sort Order ƒ | Max Sort Order ƒ | Next Candidate Sort Order ƒ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| South Park | " | ^^ | Stated as a teaching example on this page. | Stated by you on this page. | These facts and selected rules add no further conclusions. Try another fact or rule. | 3 | 2 | true | true | true | South Park | 22 | 20 | 0 | true | 0 | true | — | 0 | false | 0 | 22 | 23 | 22 | 23 | 100475 | 100476 |
 
 _ƒ 表示计算列。_
 
@@ -484,6 +487,7 @@ _ƒ 表示计算列。_
 | Layout | 一个已定义的属性。 | _The node layout the graph returns to; blank keeps the current positions._ |
 | Clears Selection | 当空字符串时为真。 | _Clears the selected node or line._ |
 | Clears Form Message | 当空字符串时为真。 | _Clears the Add fact form's message._ |
+| Everyone Leaves | 当空字符串时为真。 | _Every individual leaves the town when this scenario runs (the whole cast, as Leave town did); their facts go with them. Undo brings them back._ |
 | Name | 与 label 相同。 | _Order 1. The button's text._ |
 | Graph Has Facts to Add | 当所关联的“graph”具有“Facts to Add”时为真。 | _Order 7. Whether a listed fact can still be added._ |
 | Is Available | 当以下至少一项成立:fact baseline不为“next”或标志“graph has facts to add”已设置时为真。 | _Order 8. False only for Add next fact once every listed fact is in effect._ |
@@ -491,11 +495,11 @@ _ƒ 表示计算列。_
 <details open>
 <summary>示例数据</summary>
 
-| Label | Note | Sort Order | Button Group | Is Primary | Fact Baseline | Layout | Clears Selection | Clears Form Message | Name ƒ | Graph Has Facts to Add ƒ | Is Available ƒ |
-|---|---|---|---|---|---|---|---|---|---|---|---|
-| Move Stan to grade 5 | This imagined change updates Stan’s grade to 5. His identifier, Person statement and family links stay the same. His other selected details are unchanged. | 1 | stan | false | keep | — | true | true | Move Stan to grade 5 | false | true |
-| Stan leaves school | This imagined change clears Stan’s current school details. His identifier, Person statement and family links remain. Removing a current fact does not say that its opposite is true; school history needs dates. | 2 | stan | false | keep | — | true | true | Stan leaves school | false | true |
-| Add next fact | — | 3 | facts | true | next | — | false | false | Add next fact | false | false |
+| Label | Note | Sort Order | Button Group | Is Primary | Fact Baseline | Layout | Clears Selection | Clears Form Message | Everyone Leaves | Name ƒ | Graph Has Facts to Add ƒ | Is Available ƒ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Move Stan to grade 5 | This imagined change updates Stan’s grade to 5. His identifier, Person statement and family links stay the same. His other selected details are unchanged. | 1 | stan | false | keep | — | true | true | false | Move Stan to grade 5 | false | true |
+| Stan leaves school | This imagined change clears Stan’s current school details. His identifier, Person statement and family links remain. Removing a current fact does not say that its opposite is true; school history needs dates. | 2 | stan | false | keep | — | true | true | false | Stan leaves school | false | true |
+| Add next fact | — | 3 | facts | true | next | — | false | false | false | Add next fact | false | false |
 
 _ƒ 表示计算列。_
 
@@ -563,6 +567,27 @@ _ƒ 表示计算列。_
 | false | basic-town:hasFavoriteColor |
 | false | basic-town:hasAddress |
 | false | basic-town:isJuggler |
+
+_ƒ 表示计算列。_
+
+</details>
+
+| 术语 | 描述 | 补充说明 |
+|------|-------------|-------------------|
+| **Scenario Class Setting** | A defined class (a switch of the Graphs row) a scenario switches on or off, as ScenarioRuleSettings switches a rule. | — |
+| Scenario | 一个已定义的属性。 | _The scenario that sets it._ |
+| Switch Field | 一个已定义的属性。 | _The field of the one Graphs row that switches a defined class (BigSchoolIsOn, BigSchoolStudentIsOn, EmptyBuildingIsOn)._ |
+| Is on | 当空字符串时为真。 | _Whether the scenario leaves the class switched on._ |
+| Name | 与 scenario class setting ID 相同。 | _The row's key._ |
+
+<details open>
+<summary>示例数据</summary>
+
+| Switch Field | Is on | Name ƒ |
+|---|---|---|
+| BigSchoolIsOn | false | basic-town:BigSchoolIsOn |
+| BigSchoolStudentIsOn | false | basic-town:BigSchoolStudentIsOn |
+| EmptyBuildingIsOn | false | basic-town:EmptyBuildingIsOn |
 
 _ƒ 表示计算列。_
 
@@ -1109,6 +1134,7 @@ _ƒ 表示计算列。_
 - **scenario rule setting**恰好引用一个**rule**
 - **scenario property setting**恰好引用一个**scenario**
 - **scenario property setting**恰好引用一个**property**
+- **scenario class setting**恰好引用一个**scenario**
 - **scenario departure**恰好引用一个**scenario**
 - **ERB table**可引用一个**ERB table**
 - **ERB field**可引用一个**ERB table**
@@ -1139,7 +1165,7 @@ _操作性规则陈述业务**强制**、**禁止**或**建议**的内容。结�
 
 ### 结构性约束(来自模式)
 
-- graph**必须**具有label、literal quote、literal type marker、built in source text、user source text、no conclusions text、rounds,且big school min size。
+- graph**必须**具有label、literal quote、literal type marker、built in source text、user source text、no conclusions text、rounds,且big school min size,并记录其是“On”与否、其是“On”与否,且其是“On”与否。
 - rule**必须**具有label、explanation,且sort order,并记录其是“Enabled”与否且其是“Addition”与否。
 - firing kind**必须**恰好引用一个“rule”。
 - firing kind**必须**具有wording且sort order。
@@ -1170,7 +1196,7 @@ _操作性规则陈述业务**强制**、**禁止**或**建议**的内容。结�
 - competency question**必须**恰好引用一个“thing”作为其object。
 - competency question**必须**具有question、expected、rules on、source,且sort order。
 - scenario**必须**恰好引用一个“graph”。
-- scenario**必须**具有label、sort order、button group,且fact baseline,并记录其是“Primary”与否、其是“Clears Selection”与否,且其是“Clears Form Message”与否。
+- scenario**必须**具有label、sort order、button group,且fact baseline,并记录其是“Primary”与否、其是“Clears Selection”与否、其是“Clears Form Message”与否,且其是“Everyone Leaves”与否。
 - scenario fact change**必须**恰好引用一个“scenario”。
 - scenario fact change**必须**恰好引用一个“thing”作为其subject。
 - scenario fact change**必须**恰好引用一个“property”。
@@ -1181,6 +1207,8 @@ _操作性规则陈述业务**强制**、**禁止**或**建议**的内容。结�
 - scenario property setting**必须**恰好引用一个“scenario”。
 - scenario property setting**必须**恰好引用一个“property”。
 - scenario property setting**必须**记录其是“Defined”与否。
+- scenario class setting**必须**恰好引用一个“scenario”。
+- scenario class setting**必须**具有switch field,并记录其是“On”与否。
 - scenario departure**必须**恰好引用一个“scenario”。
 - scenario departure**必须**具有thing。
 - node layout**必须**具有layout、node key、x,且y。
@@ -1350,15 +1378,16 @@ _所有语句都表达业务领域中的真理;它们既不是过程,也不是�
 | **DR-149 Name** | scenario fact change的“name”与 scenario fact change ID 相同。 |
 | **DR-150 Name** | scenario rule setting的“name”与 scenario rule setting ID 相同。 |
 | **DR-151 Name** | scenario property setting的“name”与 scenario property setting ID 相同。 |
-| **DR-152 Name** | scenario departure的“name”与 scenario departure ID 相同。 |
-| **DR-153 Name** | node layout的“name”与 node layout ID 相同。 |
-| **DR-154 Name** | layout slot的“name”与 layout slot ID 相同。 |
-| **DR-155 Name** | page text的“name”与 page text ID 相同。 |
-| **DR-156 Name** | engine的“name”与 label 相同。 |
-| **DR-157 Name** | rulebook tool的“name”与 label 相同。 |
-| **DR-158 Name** | stop的“name”与 label 相同。 |
-| **DR-159 Name** | rulebook version的“name”按 “v”,接着是number 计算。 |
-| **DR-160 Name** | rulebook edit的“name”按 table name,接着是一个空格,接着是row key 计算。 |
+| **DR-152 Name** | scenario class setting的“name”与 scenario class setting ID 相同。 |
+| **DR-153 Name** | scenario departure的“name”与 scenario departure ID 相同。 |
+| **DR-154 Name** | node layout的“name”与 node layout ID 相同。 |
+| **DR-155 Name** | layout slot的“name”与 layout slot ID 相同。 |
+| **DR-156 Name** | page text的“name”与 page text ID 相同。 |
+| **DR-157 Name** | engine的“name”与 label 相同。 |
+| **DR-158 Name** | rulebook tool的“name”与 label 相同。 |
+| **DR-159 Name** | stop的“name”与 label 相同。 |
+| **DR-160 Name** | rulebook version的“name”按 “v”,接着是number 计算。 |
+| **DR-161 Name** | rulebook edit的“name”按 table name,接着是一个空格,接着是row key 计算。 |
 
 ## 5 到模式的可追溯性
 
@@ -1518,6 +1547,7 @@ _表达式列是规则在 文档 记法中的定义——
 | **ScenarioFactChanges.Name** | 公式 | `ScenarioFactChangeId` |
 | **ScenarioRuleSettings.Name** | 公式 | `ScenarioRuleSettingId` |
 | **ScenarioPropertySettings.Name** | 公式 | `ScenarioPropertySettingId` |
+| **ScenarioClassSettings.Name** | 公式 | `ScenarioClassSettingId` |
 | **ScenarioDepartures.Name** | 公式 | `ScenarioDepartureId` |
 | **NodeLayouts.Name** | 公式 | `NodeLayoutId` |
 | **LayoutSlots.Name** | 公式 | `LayoutSlotId` |

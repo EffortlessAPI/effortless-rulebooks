@@ -150,6 +150,27 @@
         "Description": "A setting of the town: a school with at least this many students is a big school."
       },
       {
+        "name": "BigSchoolIsOn",
+        "datatype": "boolean",
+        "type": "raw",
+        "nullable": false,
+        "Description": "The switch of the defined class Big school. Off, no school is big, whatever the count: the facts stay."
+      },
+      {
+        "name": "BigSchoolStudentIsOn",
+        "datatype": "boolean",
+        "type": "raw",
+        "nullable": false,
+        "Description": "The switch of the defined class At a big school (BigSchoolStudent). Off, nobody is at a big school."
+      },
+      {
+        "name": "EmptyBuildingIsOn",
+        "datatype": "boolean",
+        "type": "raw",
+        "nullable": false,
+        "Description": "The switch of the defined class Empty building, the town's own (closed world: a school nobody attends). Off, no building is empty."
+      },
+      {
         "name": "InverseIsOn",
         "datatype": "boolean",
         "type": "raw",
@@ -514,7 +535,10 @@
         "DisjointIsOn": true,
         "SubpropertyIsOn": true,
         "TransitiveIsOn": true,
-        "SubclassIsOn": true
+        "SubclassIsOn": true,
+        "BigSchoolIsOn": true,
+        "BigSchoolStudentIsOn": true,
+        "EmptyBuildingIsOn": true
       }
     ]
   },
@@ -1111,20 +1135,44 @@
         "Description": "The town's setting BigSchoolMinSize, from the one Reasoning row."
       },
       {
+        "name": "BigSchoolIsOn",
+        "datatype": "boolean",
+        "type": "lookup",
+        "nullable": true,
+        "Description": "Whether the class Big school is switched on, from the one Reasoning row.",
+        "formula": "=INDEX(Reasoning!{{BigSchoolIsOn}}, MATCH({{Reasoning}}, Reasoning!{{ReasoningId}}, 0))"
+      },
+      {
+        "name": "BigSchoolStudentIsOn",
+        "datatype": "boolean",
+        "type": "lookup",
+        "nullable": true,
+        "Description": "Whether the class At a big school is switched on, from the one Reasoning row.",
+        "formula": "=INDEX(Reasoning!{{BigSchoolStudentIsOn}}, MATCH({{Reasoning}}, Reasoning!{{ReasoningId}}, 0))"
+      },
+      {
+        "name": "EmptyBuildingIsOn",
+        "datatype": "boolean",
+        "type": "lookup",
+        "nullable": true,
+        "Description": "Whether the class Empty building is switched on, from the one Reasoning row.",
+        "formula": "=INDEX(Reasoning!{{EmptyBuildingIsOn}}, MATCH({{Reasoning}}, Reasoning!{{ReasoningId}}, 0))"
+      },
+      {
         "name": "IsBigSchool",
         "datatype": "boolean",
         "type": "calculated",
         "nullable": true,
-        "formula": "=IF(AND({{IsSchool}}, {{StudentCount}} >= {{BigSchoolMinSize}}), TRUE())",
-        "Description": "A big school: a school with at least as many students as the town's setting (each who attends it is a Student, by the domain of attends). Open world: TRUE, or not known."
+        "formula": "=IF(AND({{BigSchoolIsOn}}, {{IsSchool}}, {{StudentCount}} >= {{BigSchoolMinSize}}), TRUE())",
+        "Description": "A big school: a school with at least as many students as the town's setting (each who attends it is a Student, by the domain of attends). Open world: TRUE, or not known. Switched off as a class by the one Reasoning row (BigSchoolIsOn): then never TRUE."
       },
       {
         "name": "IsEmptyBuilding",
         "datatype": "boolean",
         "type": "calculated",
         "nullable": true,
-        "formula": "=IF(AND({{IsSchool}}, {{StudentCount}} = 0), TRUE())",
-        "Description": "An empty building: a school nobody attends. Defined by the town from what is stated, so it follows the students, and never stated."
+        "formula": "=IF(AND({{EmptyBuildingIsOn}}, {{IsSchool}}, {{StudentCount}} = 0), TRUE())",
+        "Description": "An empty building: a school nobody attends. Defined by the town from what is stated, so it follows the students, and never stated. Switched off as a class by the one Reasoning row (EmptyBuildingIsOn): then never TRUE."
       },
       {
         "name": "BigSchoolEnrollmentCount",
@@ -1139,8 +1187,8 @@
         "datatype": "boolean",
         "type": "calculated",
         "nullable": true,
-        "formula": "=IF({{BigSchoolEnrollmentCount}} > 0, TRUE())",
-        "Description": "Attends at least one big school."
+        "formula": "=IF(AND({{BigSchoolStudentIsOn}}, {{BigSchoolEnrollmentCount}} > 0), TRUE())",
+        "Description": "Attends at least one big school. Switched off as a class by the one Reasoning row (BigSchoolStudentIsOn): then never TRUE."
       },
       {
         "name": "IsPersonAndSchool",
@@ -6202,6 +6250,30 @@
         "SortOrder": 8
       },
       {
+        "PropertyDefinitionId": "isGrandparentOf",
+        "Name": null,
+        "Reasoning": "south-park",
+        "Label": "is grandparent of",
+        "IsDefined": true,
+        "SortOrder": 9
+      },
+      {
+        "PropertyDefinitionId": "isA",
+        "Name": null,
+        "Reasoning": "south-park",
+        "Label": "is a",
+        "IsDefined": true,
+        "SortOrder": 10
+      },
+      {
+        "PropertyDefinitionId": "isAncestorOf",
+        "Name": null,
+        "Reasoning": "south-park",
+        "Label": "is ancestor of",
+        "IsDefined": true,
+        "SortOrder": 11
+      },
+      {
         "PropertyDefinitionId": "hasFavoriteColor",
         "Reasoning": "south-park",
         "Label": "has favorite color",
@@ -6513,6 +6585,20 @@
         "Description": "For a class (kind class or defined): the badge an individual wears on the town's graph beside a stop while the class holds of them, as the street draws it: student (a graduation cap), bus (goes to a big school: the bus takes them), big (a big school's BIG sign), empty (an empty building's EMPTY sign). Blank: no badge."
       },
       {
+        "name": "SwitchField",
+        "datatype": "string",
+        "type": "raw",
+        "nullable": true,
+        "Description": "For a defined class: the field of the one world row (the switch rows' TableName) that switches the class on and off; the town's pop-up draws it as the class's checkbox, like a rule's."
+      },
+      {
+        "name": "AxiomColumn",
+        "datatype": "string",
+        "type": "raw",
+        "nullable": true,
+        "Description": "For a switch (a rule): the column of ERBTables or ERBFields the rule reads (InverseLabel, IsSymmetric, ChainOf, DomainClass, RangeClass, DisjointWith, SubPropertyOf, IsTransitive, SubClassOf), so a page can say which relationships a rule touches and which rules touch a relationship, from rows."
+      },
+      {
         "name": "IsAddition",
         "datatype": "boolean",
         "type": "raw",
@@ -6550,7 +6636,9 @@
         "CountField": null,
         "Badge": null,
         "IsAddition": false,
-        "SortOrder": 1
+        "SortOrder": 1,
+        "SwitchField": null,
+        "AxiomColumn": null
       },
       {
         "FactPatternId": "portraits",
@@ -6574,7 +6662,9 @@
         "CountField": null,
         "Badge": null,
         "IsAddition": false,
-        "SortOrder": 2
+        "SortOrder": 2,
+        "SwitchField": null,
+        "AxiomColumn": null
       },
       {
         "FactPatternId": "isA:Person",
@@ -6598,7 +6688,9 @@
         "CountField": null,
         "Badge": null,
         "IsAddition": false,
-        "SortOrder": 3
+        "SortOrder": 3,
+        "SwitchField": null,
+        "AxiomColumn": null
       },
       {
         "FactPatternId": "isA:Student",
@@ -6622,7 +6714,9 @@
         "CountField": null,
         "Badge": "student",
         "IsAddition": false,
-        "SortOrder": 4
+        "SortOrder": 4,
+        "SwitchField": null,
+        "AxiomColumn": null
       },
       {
         "FactPatternId": "isA:School",
@@ -6646,7 +6740,9 @@
         "CountField": null,
         "Badge": null,
         "IsAddition": false,
-        "SortOrder": 5
+        "SortOrder": 5,
+        "SwitchField": null,
+        "AxiomColumn": null
       },
       {
         "FactPatternId": "hasAge",
@@ -6670,7 +6766,9 @@
         "CountField": null,
         "Badge": null,
         "IsAddition": false,
-        "SortOrder": 6
+        "SortOrder": 6,
+        "SwitchField": null,
+        "AxiomColumn": null
       },
       {
         "FactPatternId": "hasGradeLevel",
@@ -6694,7 +6792,9 @@
         "CountField": null,
         "Badge": null,
         "IsAddition": false,
-        "SortOrder": 7
+        "SortOrder": 7,
+        "SwitchField": null,
+        "AxiomColumn": null
       },
       {
         "FactPatternId": "hasRole",
@@ -6718,7 +6818,9 @@
         "CountField": null,
         "Badge": null,
         "IsAddition": false,
-        "SortOrder": 8
+        "SortOrder": 8,
+        "SwitchField": null,
+        "AxiomColumn": null
       },
       {
         "FactPatternId": "isParentOf",
@@ -6742,7 +6844,9 @@
         "CountField": null,
         "Badge": null,
         "IsAddition": false,
-        "SortOrder": 9
+        "SortOrder": 9,
+        "SwitchField": null,
+        "AxiomColumn": null
       },
       {
         "FactPatternId": "isChildOf",
@@ -6766,7 +6870,9 @@
         "CountField": null,
         "Badge": null,
         "IsAddition": false,
-        "SortOrder": 10
+        "SortOrder": 10,
+        "SwitchField": null,
+        "AxiomColumn": null
       },
       {
         "FactPatternId": "isAncestorOf",
@@ -6790,7 +6896,9 @@
         "CountField": null,
         "Badge": null,
         "IsAddition": false,
-        "SortOrder": 11
+        "SortOrder": 11,
+        "SwitchField": null,
+        "AxiomColumn": null
       },
       {
         "FactPatternId": "isSpouseOf",
@@ -6814,7 +6922,9 @@
         "CountField": null,
         "Badge": null,
         "IsAddition": false,
-        "SortOrder": 12
+        "SortOrder": 12,
+        "SwitchField": null,
+        "AxiomColumn": null
       },
       {
         "FactPatternId": "isFriendOf",
@@ -6838,7 +6948,9 @@
         "CountField": null,
         "Badge": null,
         "IsAddition": false,
-        "SortOrder": 13
+        "SortOrder": 13,
+        "SwitchField": null,
+        "AxiomColumn": null
       },
       {
         "FactPatternId": "attends",
@@ -6862,7 +6974,9 @@
         "CountField": null,
         "Badge": null,
         "IsAddition": false,
-        "SortOrder": 14
+        "SortOrder": 14,
+        "SwitchField": null,
+        "AxiomColumn": null
       },
       {
         "FactPatternId": "other",
@@ -6886,7 +7000,9 @@
         "CountField": null,
         "Badge": null,
         "IsAddition": false,
-        "SortOrder": 15
+        "SortOrder": 15,
+        "SwitchField": null,
+        "AxiomColumn": null
       },
       {
         "FactPatternId": "paths:isGrandparentOf",
@@ -6910,7 +7026,9 @@
         "CountField": null,
         "Badge": null,
         "IsAddition": false,
-        "SortOrder": 16
+        "SortOrder": 16,
+        "SwitchField": null,
+        "AxiomColumn": null
       },
       {
         "FactPatternId": "pairs:isAncestorOf",
@@ -6934,7 +7052,9 @@
         "CountField": null,
         "Badge": null,
         "IsAddition": false,
-        "SortOrder": 17
+        "SortOrder": 17,
+        "SwitchField": null,
+        "AxiomColumn": null
       },
       {
         "FactPatternId": "paths:isAncestorOf",
@@ -6958,7 +7078,9 @@
         "CountField": null,
         "Badge": null,
         "IsAddition": false,
-        "SortOrder": 18
+        "SortOrder": 18,
+        "SwitchField": null,
+        "AxiomColumn": null
       },
       {
         "FactPatternId": "lineage:isParentOf",
@@ -6982,7 +7104,9 @@
         "CountField": null,
         "Badge": null,
         "IsAddition": false,
-        "SortOrder": 19
+        "SortOrder": 19,
+        "SwitchField": null,
+        "AxiomColumn": null
       },
       {
         "FactPatternId": "concluded:isChildOf",
@@ -7006,7 +7130,9 @@
         "CountField": "CountOfChildOfConclusions",
         "Badge": null,
         "IsAddition": false,
-        "SortOrder": 20
+        "SortOrder": 20,
+        "SwitchField": null,
+        "AxiomColumn": null
       },
       {
         "FactPatternId": "concluded:isParentOf",
@@ -7030,7 +7156,9 @@
         "CountField": "CountOfParentOfConclusions",
         "Badge": null,
         "IsAddition": false,
-        "SortOrder": 21
+        "SortOrder": 21,
+        "SwitchField": null,
+        "AxiomColumn": null
       },
       {
         "FactPatternId": "concluded:isSpouseOf",
@@ -7054,7 +7182,9 @@
         "CountField": "CountOfMirroredMarriages",
         "Badge": null,
         "IsAddition": false,
-        "SortOrder": 22
+        "SortOrder": 22,
+        "SwitchField": null,
+        "AxiomColumn": null
       },
       {
         "FactPatternId": "concluded:isFriendOf",
@@ -7078,7 +7208,9 @@
         "CountField": "CountOfMirroredFriendships",
         "Badge": null,
         "IsAddition": false,
-        "SortOrder": 23
+        "SortOrder": 23,
+        "SwitchField": null,
+        "AxiomColumn": null
       },
       {
         "FactPatternId": "concluded:isGrandparentOf",
@@ -7102,7 +7234,9 @@
         "CountField": "CountOfGrandparentConclusions",
         "Badge": null,
         "IsAddition": false,
-        "SortOrder": 24
+        "SortOrder": 24,
+        "SwitchField": null,
+        "AxiomColumn": null
       },
       {
         "FactPatternId": "concluded:isAncestorOf:subproperty",
@@ -7126,7 +7260,9 @@
         "CountField": "CountOfAncestorsFromParenthoods",
         "Badge": null,
         "IsAddition": false,
-        "SortOrder": 25
+        "SortOrder": 25,
+        "SwitchField": null,
+        "AxiomColumn": null
       },
       {
         "FactPatternId": "concluded:isAncestorOf:transitive",
@@ -7150,7 +7286,9 @@
         "CountField": "CountOfAncestorsThroughOthers",
         "Badge": null,
         "IsAddition": false,
-        "SortOrder": 26
+        "SortOrder": 26,
+        "SwitchField": null,
+        "AxiomColumn": null
       },
       {
         "FactPatternId": "concluded:isA:Person",
@@ -7174,7 +7312,9 @@
         "CountField": "CountOfPersonConclusions",
         "Badge": null,
         "IsAddition": false,
-        "SortOrder": 27
+        "SortOrder": 27,
+        "SwitchField": null,
+        "AxiomColumn": null
       },
       {
         "FactPatternId": "concluded:isA:Student",
@@ -7198,7 +7338,9 @@
         "CountField": "CountOfStudentConclusions",
         "Badge": null,
         "IsAddition": false,
-        "SortOrder": 28
+        "SortOrder": 28,
+        "SwitchField": null,
+        "AxiomColumn": null
       },
       {
         "FactPatternId": "concluded:isA:School",
@@ -7222,7 +7364,9 @@
         "CountField": "CountOfSchoolConclusions",
         "Badge": null,
         "IsAddition": false,
-        "SortOrder": 29
+        "SortOrder": 29,
+        "SwitchField": null,
+        "AxiomColumn": null
       },
       {
         "FactPatternId": "contradiction:isParentOf~isSpouseOf",
@@ -7246,7 +7390,9 @@
         "CountField": "CountOfContradictions",
         "Badge": null,
         "IsAddition": false,
-        "SortOrder": 30
+        "SortOrder": 30,
+        "SwitchField": null,
+        "AxiomColumn": null
       },
       {
         "FactPatternId": "pending:isAncestorOf",
@@ -7270,7 +7416,9 @@
         "CountField": null,
         "Badge": null,
         "IsAddition": false,
-        "SortOrder": 31
+        "SortOrder": 31,
+        "SwitchField": null,
+        "AxiomColumn": null
       },
       {
         "FactPatternId": "rule:inverse",
@@ -7294,7 +7442,9 @@
         "CountField": null,
         "Badge": null,
         "IsAddition": false,
-        "SortOrder": 32
+        "SortOrder": 32,
+        "SwitchField": null,
+        "AxiomColumn": "InverseLabel"
       },
       {
         "FactPatternId": "rule:symmetric",
@@ -7318,7 +7468,9 @@
         "CountField": null,
         "Badge": null,
         "IsAddition": false,
-        "SortOrder": 33
+        "SortOrder": 33,
+        "SwitchField": null,
+        "AxiomColumn": "IsSymmetric"
       },
       {
         "FactPatternId": "rule:domain",
@@ -7342,7 +7494,9 @@
         "CountField": null,
         "Badge": null,
         "IsAddition": false,
-        "SortOrder": 34
+        "SortOrder": 34,
+        "SwitchField": null,
+        "AxiomColumn": "DomainClass, RangeClass"
       },
       {
         "FactPatternId": "rule:chain",
@@ -7366,7 +7520,9 @@
         "CountField": null,
         "Badge": null,
         "IsAddition": false,
-        "SortOrder": 35
+        "SortOrder": 35,
+        "SwitchField": null,
+        "AxiomColumn": "ChainOf"
       },
       {
         "FactPatternId": "rule:disjoint",
@@ -7390,7 +7546,9 @@
         "CountField": null,
         "Badge": null,
         "IsAddition": false,
-        "SortOrder": 36
+        "SortOrder": 36,
+        "SwitchField": null,
+        "AxiomColumn": "DisjointWith"
       },
       {
         "FactPatternId": "rule:subproperty",
@@ -7414,7 +7572,9 @@
         "CountField": null,
         "Badge": null,
         "IsAddition": true,
-        "SortOrder": 37
+        "SortOrder": 37,
+        "SwitchField": null,
+        "AxiomColumn": "SubPropertyOf"
       },
       {
         "FactPatternId": "rule:transitive",
@@ -7438,7 +7598,9 @@
         "CountField": null,
         "Badge": null,
         "IsAddition": true,
-        "SortOrder": 38
+        "SortOrder": 38,
+        "SwitchField": null,
+        "AxiomColumn": "IsTransitive"
       },
       {
         "FactPatternId": "rule:subclass",
@@ -7462,7 +7624,9 @@
         "CountField": null,
         "Badge": null,
         "IsAddition": true,
-        "SortOrder": 39
+        "SortOrder": 39,
+        "SwitchField": null,
+        "AxiomColumn": "SubClassOf"
       },
       {
         "FactPatternId": "total:stated",
@@ -7486,7 +7650,9 @@
         "CountField": null,
         "Badge": null,
         "IsAddition": false,
-        "SortOrder": 40
+        "SortOrder": 40,
+        "SwitchField": null,
+        "AxiomColumn": null
       },
       {
         "FactPatternId": "total:concluded",
@@ -7510,7 +7676,9 @@
         "CountField": null,
         "Badge": null,
         "IsAddition": false,
-        "SortOrder": 41
+        "SortOrder": 41,
+        "SwitchField": null,
+        "AxiomColumn": null
       },
       {
         "FactPatternId": "total:contradiction",
@@ -7534,7 +7702,9 @@
         "CountField": null,
         "Badge": null,
         "IsAddition": false,
-        "SortOrder": 42
+        "SortOrder": 42,
+        "SwitchField": null,
+        "AxiomColumn": null
       },
       {
         "FactPatternId": "properties",
@@ -7558,7 +7728,9 @@
         "CountField": null,
         "Badge": null,
         "IsAddition": false,
-        "SortOrder": 43
+        "SortOrder": 43,
+        "SwitchField": null,
+        "AxiomColumn": null
       },
       {
         "FactPatternId": "defined:isA:BigSchool",
@@ -7582,7 +7754,9 @@
         "CountField": "CountOfBigSchools",
         "Badge": "big",
         "IsAddition": true,
-        "SortOrder": 44
+        "SortOrder": 44,
+        "SwitchField": "BigSchoolIsOn",
+        "AxiomColumn": null
       },
       {
         "FactPatternId": "defined:isA:BigSchoolStudent",
@@ -7606,7 +7780,9 @@
         "CountField": null,
         "Badge": "bus",
         "IsAddition": true,
-        "SortOrder": 45
+        "SortOrder": 45,
+        "SwitchField": "BigSchoolStudentIsOn",
+        "AxiomColumn": null
       },
       {
         "FactPatternId": "defined:isA:EmptyBuilding",
@@ -7630,7 +7806,9 @@
         "CountField": null,
         "Badge": "empty",
         "IsAddition": true,
-        "SortOrder": 48
+        "SortOrder": 48,
+        "SwitchField": "EmptyBuildingIsOn",
+        "AxiomColumn": null
       },
       {
         "FactPatternId": "setting:BigSchoolMinSize",
@@ -7654,7 +7832,9 @@
         "CountField": null,
         "Badge": null,
         "IsAddition": true,
-        "SortOrder": 46
+        "SortOrder": 46,
+        "SwitchField": null,
+        "AxiomColumn": null
       },
       {
         "FactPatternId": "concluded:other:symmetric",
@@ -7678,7 +7858,9 @@
         "CountField": "CountOfMirroredOtherFacts",
         "Badge": null,
         "IsAddition": false,
-        "SortOrder": 47
+        "SortOrder": 47,
+        "SwitchField": null,
+        "AxiomColumn": null
       },
       {
         "FactPatternId": "definitions",
@@ -7703,7 +7885,9 @@
         "CountField": null,
         "Badge": null,
         "IsAddition": true,
-        "SortOrder": 49
+        "SortOrder": 49,
+        "SwitchField": null,
+        "AxiomColumn": null
       },
       {
         "FactPatternId": "features",
@@ -7728,7 +7912,9 @@
         "CountField": null,
         "Badge": null,
         "IsAddition": true,
-        "SortOrder": 50
+        "SortOrder": 50,
+        "SwitchField": null,
+        "AxiomColumn": null
       }
     ]
   },
@@ -8693,11 +8879,11 @@
       },
       {
         "PageTextId": "town-open",
-        "Text": "The town"
+        "Text": "Town v{number}"
       },
       {
         "PageTextId": "town-open-title",
-        "Text": "Who is in the town, which properties and rules its ontology has, and its settings; start again from the full town or the basic one"
+        "Text": "Version {number}{name}. Who is in the town, which rules, relationships and classes it runs, and the versions it can be: all in one place."
       },
       {
         "PageTextId": "town-resets-title",
@@ -8722,6 +8908,222 @@
       {
         "PageTextId": "town-features-note",
         "Text": "Switch off what the street should not draw yet: the town keeps the facts, and the graph and the lists still show them. Leave town and the two resets do not change these."
+      },
+      {
+        "PageTextId": "town-setting-title",
+        "Text": "A big school has at least {count} students"
+      },
+      {
+        "PageTextId": "town-setting-hint",
+        "Text": "The town's one big choice: Reasoning.BigSchoolMinSize, a value the rules read, never a line of code. Big school reads it. Part of every version."
+      },
+      {
+        "PageTextId": "town-versions-title",
+        "Text": "Versions"
+      },
+      {
+        "PageTextId": "town-versions-summary",
+        "Text": "v{number} · {name}"
+      },
+      {
+        "PageTextId": "town-unsaved-row",
+        "Text": "Unsaved ({count} changes) → v{number}"
+      },
+      {
+        "PageTextId": "town-save-hint",
+        "Text": "Name this town and keep it as version {number}: who is here, every fact, every rule, relationship, class and setting, and what the street draws."
+      },
+      {
+        "PageTextId": "town-go-version",
+        "Text": "Switch to version {number}: exactly that town, with all of its settings."
+      },
+      {
+        "PageTextId": "town-go-template",
+        "Text": "Start again from version 1 as {label}. The result is unsaved: save it as the next version, or undo."
+      },
+      {
+        "PageTextId": "town-locked-row",
+        "Text": "Save or discard the unsaved changes first."
+      },
+      {
+        "PageTextId": "town-current",
+        "Text": "current"
+      },
+      {
+        "PageTextId": "town-says",
+        "Text": "{people} people · {facts} facts · {rules} of {ruleCount} rules · {props} of {propCount} relationships · big ≥ {min}"
+      },
+      {
+        "PageTextId": "town-pull",
+        "Text": "Pull facts…"
+      },
+      {
+        "PageTextId": "town-pull-title",
+        "Text": "Pull facts from v{number}"
+      },
+      {
+        "PageTextId": "town-pull-hint",
+        "Text": "Only the kinds ticked are taken: those facts of v{number} replace today's of the same kind; everything else stays as it is. The result is unsaved. The ticks are remembered."
+      },
+      {
+        "PageTextId": "town-pull-people",
+        "Text": "People: whoever v{number} has in the town joins"
+      },
+      {
+        "PageTextId": "town-pull-kind",
+        "Text": "{label} ({count})"
+      },
+      {
+        "PageTextId": "town-pull-go",
+        "Text": "Pull"
+      },
+      {
+        "PageTextId": "town-pull-done",
+        "Text": "Pulled {count} kinds of facts from v{number}: unsaved, so Undo takes it back."
+      },
+      {
+        "PageTextId": "town-pull-none",
+        "Text": "Tick at least one kind of fact."
+      },
+      {
+        "PageTextId": "town-avatars-title",
+        "Text": "Avatars"
+      },
+      {
+        "PageTextId": "town-avatars-summary",
+        "Text": "{inTown} of {count} in town"
+      },
+      {
+        "PageTextId": "town-avatar-add",
+        "Text": "Add {name} to the town"
+      },
+      {
+        "PageTextId": "town-avatar-in",
+        "Text": "{name} is in the town (leave from the pencil on the card)"
+      },
+      {
+        "PageTextId": "town-all-leave",
+        "Text": "all leave"
+      },
+      {
+        "PageTextId": "town-rules-title",
+        "Text": "Pick rules"
+      },
+      {
+        "PageTextId": "town-rules-summary",
+        "Text": "{rulesOn} of {rules} rules · {propsOn} of {props} relationships · {definedOn} of {defined} classes"
+      },
+      {
+        "PageTextId": "town-relationships-title",
+        "Text": "Relationships and values (a fact can be stated with)"
+      },
+      {
+        "PageTextId": "town-defined-title",
+        "Text": "Defined classes (the town works them out, nobody states them)"
+      },
+      {
+        "PageTextId": "town-defined-town-only",
+        "Text": "town only"
+      },
+      {
+        "PageTextId": "town-defined-town-only-hint",
+        "Text": "Not in the OWL: absence cannot be concluded in an open world. The town alone defines it."
+      },
+      {
+        "PageTextId": "town-reads",
+        "Text": "Reads: {what}"
+      },
+      {
+        "PageTextId": "town-touched-by",
+        "Text": "Touched by the {rules} rule(s)"
+      },
+      {
+        "PageTextId": "town-off-means",
+        "Text": "Off: its facts are kept and none is in effect."
+      },
+      {
+        "PageTextId": "town-now",
+        "Text": "Right now: {count}"
+      },
+      {
+        "PageTextId": "town-street-summary",
+        "Text": "{on} of {count} · picture, not ontology"
+      },
+      {
+        "PageTextId": "town-all-versions",
+        "Text": "All versions →"
+      },
+      {
+        "PageTextId": "town-reset-done",
+        "Text": "The town is {town} again: unsaved, so Undo takes it back."
+      },
+      {
+        "PageTextId": "pick-kind-relationship",
+        "Text": "a relationship: a row of {table} per link, {subject} → {object}"
+      },
+      {
+        "PageTextId": "pick-kind-values",
+        "Text": "a property with a value: a row of {table} per statement, the one stated last current"
+      },
+      {
+        "PageTextId": "pick-kind-rule",
+        "Text": "a rule: {field}"
+      },
+      {
+        "PageTextId": "pick-kind-defined",
+        "Text": "a defined class: {field}, switched by {switch}"
+      },
+      {
+        "PageTextId": "pick-kind-setting",
+        "Text": "a setting: {field}, a value the rules read, never a line of code"
+      },
+      {
+        "PageTextId": "pick-kind-property",
+        "Text": "a property of her ontology with no table of its own: its facts are other facts"
+      },
+      {
+        "PageTextId": "axiom-IsSymmetric",
+        "Text": "symmetric: true for both"
+      },
+      {
+        "PageTextId": "axiom-IsTransitive",
+        "Text": "transitive: carries along itself"
+      },
+      {
+        "PageTextId": "axiom-IsIrreflexive",
+        "Text": "irreflexive: never to oneself"
+      },
+      {
+        "PageTextId": "axiom-IsAsymmetric",
+        "Text": "asymmetric: never both ways"
+      },
+      {
+        "PageTextId": "axiom-InverseLabel",
+        "Text": "inverse: {value}"
+      },
+      {
+        "PageTextId": "axiom-SubPropertyOf",
+        "Text": "a subproperty of {value}"
+      },
+      {
+        "PageTextId": "axiom-DisjointWith",
+        "Text": "disjoint with {value}"
+      },
+      {
+        "PageTextId": "axiom-ChainOf",
+        "Text": "the chain {value}"
+      },
+      {
+        "PageTextId": "axiom-DomainClass",
+        "Text": "domain {value}"
+      },
+      {
+        "PageTextId": "axiom-RangeClass",
+        "Text": "range {value}"
+      },
+      {
+        "PageTextId": "town-avatar-add-cap",
+        "Text": "+ Add"
       }
     ]
   },
@@ -8748,6 +9150,13 @@
         "type": "raw",
         "nullable": true,
         "Description": "What the table is in the ontology: class, individuals, relationship, records, property or none (rulebook-to-ontology)."
+      },
+      {
+        "name": "PickKind",
+        "datatype": "string",
+        "type": "raw",
+        "nullable": true,
+        "Description": "What this table is in the town's pop-up: relationship (a link between two individuals) or values (a property with a value, the one stated last current). Blank: not a pick."
       },
       {
         "name": "OntologyLabel",
@@ -8898,7 +9307,8 @@
         "RangeClass": null,
         "IsIrreflexive": null,
         "IsAsymmetric": null,
-        "RowsAreDistinct": true
+        "RowsAreDistinct": true,
+        "PickKind": null
       },
       {
         "ERBTableId": "Parenthoods",
@@ -8921,7 +9331,8 @@
         "RangeClass": null,
         "IsIrreflexive": true,
         "IsAsymmetric": true,
-        "RowsAreDistinct": null
+        "RowsAreDistinct": null,
+        "PickKind": "relationship"
       },
       {
         "ERBTableId": "Marriages",
@@ -8944,7 +9355,8 @@
         "RangeClass": null,
         "IsIrreflexive": true,
         "IsAsymmetric": null,
-        "RowsAreDistinct": null
+        "RowsAreDistinct": null,
+        "PickKind": "relationship"
       },
       {
         "ERBTableId": "Friendships",
@@ -8967,7 +9379,8 @@
         "RangeClass": null,
         "IsIrreflexive": true,
         "IsAsymmetric": null,
-        "RowsAreDistinct": null
+        "RowsAreDistinct": null,
+        "PickKind": "relationship"
       },
       {
         "ERBTableId": "Enrollments",
@@ -8990,7 +9403,8 @@
         "RangeClass": "School",
         "IsIrreflexive": null,
         "IsAsymmetric": null,
-        "RowsAreDistinct": null
+        "RowsAreDistinct": null,
+        "PickKind": "relationship"
       },
       {
         "ERBTableId": "Grandparenthoods",
@@ -9013,7 +9427,8 @@
         "RangeClass": null,
         "IsIrreflexive": null,
         "IsAsymmetric": null,
-        "RowsAreDistinct": null
+        "RowsAreDistinct": null,
+        "PickKind": "relationship"
       },
       {
         "ERBTableId": "Ancestries",
@@ -9036,7 +9451,8 @@
         "RangeClass": null,
         "IsIrreflexive": true,
         "IsAsymmetric": null,
-        "RowsAreDistinct": null
+        "RowsAreDistinct": null,
+        "PickKind": "relationship"
       },
       {
         "ERBTableId": "GradeLevelRecords",
@@ -9059,7 +9475,8 @@
         "RangeClass": null,
         "IsIrreflexive": null,
         "IsAsymmetric": null,
-        "RowsAreDistinct": null
+        "RowsAreDistinct": null,
+        "PickKind": "values"
       },
       {
         "ERBTableId": "RoleRecords",
@@ -9082,7 +9499,8 @@
         "RangeClass": null,
         "IsIrreflexive": null,
         "IsAsymmetric": null,
-        "RowsAreDistinct": null
+        "RowsAreDistinct": null,
+        "PickKind": "values"
       },
       {
         "ERBTableId": "Reasoning",
@@ -9105,7 +9523,8 @@
         "RangeClass": null,
         "IsIrreflexive": null,
         "IsAsymmetric": null,
-        "RowsAreDistinct": null
+        "RowsAreDistinct": null,
+        "PickKind": null
       },
       {
         "ERBTableId": "Portraits",
@@ -9128,7 +9547,8 @@
         "RangeClass": null,
         "IsIrreflexive": null,
         "IsAsymmetric": null,
-        "RowsAreDistinct": null
+        "RowsAreDistinct": null,
+        "PickKind": null
       },
       {
         "ERBTableId": "AncestryPaths",
@@ -9151,7 +9571,8 @@
         "RangeClass": null,
         "IsIrreflexive": null,
         "IsAsymmetric": null,
-        "RowsAreDistinct": null
+        "RowsAreDistinct": null,
+        "PickKind": null
       },
       {
         "ERBTableId": "OtherFacts",
@@ -9174,7 +9595,8 @@
         "RangeClass": null,
         "IsIrreflexive": null,
         "IsAsymmetric": null,
-        "RowsAreDistinct": null
+        "RowsAreDistinct": null,
+        "PickKind": null
       },
       {
         "ERBTableId": "OtherProperties",
@@ -9197,7 +9619,8 @@
         "RangeClass": null,
         "IsIrreflexive": null,
         "IsAsymmetric": null,
-        "RowsAreDistinct": null
+        "RowsAreDistinct": null,
+        "PickKind": null
       },
       {
         "ERBTableId": "FactPatterns",
@@ -9220,7 +9643,8 @@
         "RangeClass": null,
         "IsIrreflexive": null,
         "IsAsymmetric": null,
-        "RowsAreDistinct": null
+        "RowsAreDistinct": null,
+        "PickKind": null
       },
       {
         "ERBTableId": "PageTexts",
@@ -9243,7 +9667,8 @@
         "RangeClass": null,
         "IsIrreflexive": null,
         "IsAsymmetric": null,
-        "RowsAreDistinct": null
+        "RowsAreDistinct": null,
+        "PickKind": null
       },
       {
         "ERBTableId": "WorldCases",
@@ -9266,7 +9691,8 @@
         "RangeClass": null,
         "IsIrreflexive": null,
         "IsAsymmetric": null,
-        "RowsAreDistinct": null
+        "RowsAreDistinct": null,
+        "PickKind": null
       },
       {
         "ERBTableId": "PropertyDefinitions",
@@ -9289,7 +9715,8 @@
         "RangeClass": null,
         "IsIrreflexive": null,
         "IsAsymmetric": null,
-        "RowsAreDistinct": null
+        "RowsAreDistinct": null,
+        "PickKind": null
       },
       {
         "ERBTableId": "StreetFeatures",
@@ -9312,7 +9739,8 @@
         "RangeClass": null,
         "IsIrreflexive": null,
         "IsAsymmetric": null,
-        "RowsAreDistinct": null
+        "RowsAreDistinct": null,
+        "PickKind": null
       }
     ]
   },
@@ -9346,6 +9774,20 @@
         "type": "raw",
         "nullable": true,
         "Description": "What the field is in the ontology: property, type, label, seeAlso or none (rulebook-to-ontology)."
+      },
+      {
+        "name": "PickKind",
+        "datatype": "string",
+        "type": "raw",
+        "nullable": true,
+        "Description": "What this field is in the town's pop-up, when it is one of the things a reader can pick: rule (the switch of one of her rules or ours), defined (a class the town works out: a calculated field with its OWL definition on this row), or setting (a value the rules read). Blank: not a pick. The pop-up's picks are these rows and the ERBTables rows with a PickKind, never a list in code."
+      },
+      {
+        "name": "OntologyNote",
+        "datatype": "string",
+        "type": "raw",
+        "nullable": true,
+        "Description": "For a defined field the OWL does not carry: why, in one sentence. Shown in the field's hover."
       },
       {
         "name": "OntologyLabel",
@@ -9457,7 +9899,9 @@
         "MinCountFrom": null,
         "OnClass": null,
         "DisjointClasses": null,
-        "Include": true
+        "Include": true,
+        "PickKind": null,
+        "OntologyNote": null
       },
       {
         "ERBFieldId": "Individuals.IsAssertedPerson",
@@ -9476,7 +9920,9 @@
         "MinCountFrom": null,
         "OnClass": null,
         "DisjointClasses": "School",
-        "Include": true
+        "Include": true,
+        "PickKind": null,
+        "OntologyNote": null
       },
       {
         "ERBFieldId": "Individuals.IsAssertedSchool",
@@ -9495,7 +9941,9 @@
         "MinCountFrom": null,
         "OnClass": null,
         "DisjointClasses": null,
-        "Include": true
+        "Include": true,
+        "PickKind": null,
+        "OntologyNote": null
       },
       {
         "ERBFieldId": "Individuals.IsAssertedStudent",
@@ -9514,7 +9962,9 @@
         "MinCountFrom": null,
         "OnClass": null,
         "DisjointClasses": null,
-        "Include": true
+        "Include": true,
+        "PickKind": null,
+        "OntologyNote": null
       },
       {
         "ERBFieldId": "Individuals.Age",
@@ -9533,7 +9983,9 @@
         "MinCountFrom": null,
         "OnClass": null,
         "DisjointClasses": null,
-        "Include": true
+        "Include": true,
+        "PickKind": null,
+        "OntologyNote": null
       },
       {
         "ERBFieldId": "Individuals.Portrait",
@@ -9552,7 +10004,9 @@
         "MinCountFrom": null,
         "OnClass": null,
         "DisjointClasses": null,
-        "Include": true
+        "Include": true,
+        "PickKind": null,
+        "OntologyNote": null
       },
       {
         "ERBFieldId": "Individuals.SortOrder",
@@ -9571,7 +10025,9 @@
         "MinCountFrom": null,
         "OnClass": null,
         "DisjointClasses": null,
-        "Include": true
+        "Include": true,
+        "PickKind": null,
+        "OntologyNote": null
       },
       {
         "ERBFieldId": "Individuals.Reasoning",
@@ -9590,7 +10046,9 @@
         "MinCountFrom": null,
         "OnClass": null,
         "DisjointClasses": null,
-        "Include": true
+        "Include": true,
+        "PickKind": null,
+        "OntologyNote": null
       },
       {
         "ERBFieldId": "Individuals.IsBigSchool",
@@ -9609,7 +10067,9 @@
         "MinCountFrom": "Reasoning.BigSchoolMinSize",
         "OnClass": "Student",
         "DisjointClasses": null,
-        "Include": true
+        "Include": true,
+        "PickKind": "defined",
+        "OntologyNote": null
       },
       {
         "ERBFieldId": "Individuals.AttendsBigSchool",
@@ -9625,6 +10085,218 @@
         "OnInverse": null,
         "HasValue": null,
         "SomeValuesFrom": "BigSchool",
+        "MinCountFrom": null,
+        "OnClass": null,
+        "DisjointClasses": null,
+        "Include": true,
+        "PickKind": "defined",
+        "OntologyNote": null
+      },
+      {
+        "ERBFieldId": "Individuals.IsEmptyBuilding",
+        "ERBTable": "Individuals",
+        "FieldName": "IsEmptyBuilding",
+        "OntologyRole": "none",
+        "PickKind": "defined",
+        "OntologyNote": "A School nobody attends. Not in the OWL: absence cannot be concluded in an open world, so the town alone defines it.",
+        "OntologyLabel": null,
+        "TypeOf": null,
+        "ValueField": null,
+        "SubClassOf": null,
+        "IntersectionOf": null,
+        "OnProperty": null,
+        "OnInverse": null,
+        "HasValue": null,
+        "SomeValuesFrom": null,
+        "MinCountFrom": null,
+        "OnClass": null,
+        "DisjointClasses": null,
+        "Include": true
+      },
+      {
+        "ERBFieldId": "Reasoning.InverseIsOn",
+        "ERBTable": "Reasoning",
+        "FieldName": "InverseIsOn",
+        "OntologyRole": "none",
+        "PickKind": "rule",
+        "OntologyNote": null,
+        "OntologyLabel": null,
+        "TypeOf": null,
+        "ValueField": null,
+        "SubClassOf": null,
+        "IntersectionOf": null,
+        "OnProperty": null,
+        "OnInverse": null,
+        "HasValue": null,
+        "SomeValuesFrom": null,
+        "MinCountFrom": null,
+        "OnClass": null,
+        "DisjointClasses": null,
+        "Include": true
+      },
+      {
+        "ERBFieldId": "Reasoning.SymmetricIsOn",
+        "ERBTable": "Reasoning",
+        "FieldName": "SymmetricIsOn",
+        "OntologyRole": "none",
+        "PickKind": "rule",
+        "OntologyNote": null,
+        "OntologyLabel": null,
+        "TypeOf": null,
+        "ValueField": null,
+        "SubClassOf": null,
+        "IntersectionOf": null,
+        "OnProperty": null,
+        "OnInverse": null,
+        "HasValue": null,
+        "SomeValuesFrom": null,
+        "MinCountFrom": null,
+        "OnClass": null,
+        "DisjointClasses": null,
+        "Include": true
+      },
+      {
+        "ERBFieldId": "Reasoning.ChainIsOn",
+        "ERBTable": "Reasoning",
+        "FieldName": "ChainIsOn",
+        "OntologyRole": "none",
+        "PickKind": "rule",
+        "OntologyNote": null,
+        "OntologyLabel": null,
+        "TypeOf": null,
+        "ValueField": null,
+        "SubClassOf": null,
+        "IntersectionOf": null,
+        "OnProperty": null,
+        "OnInverse": null,
+        "HasValue": null,
+        "SomeValuesFrom": null,
+        "MinCountFrom": null,
+        "OnClass": null,
+        "DisjointClasses": null,
+        "Include": true
+      },
+      {
+        "ERBFieldId": "Reasoning.DomainRangeIsOn",
+        "ERBTable": "Reasoning",
+        "FieldName": "DomainRangeIsOn",
+        "OntologyRole": "none",
+        "PickKind": "rule",
+        "OntologyNote": null,
+        "OntologyLabel": null,
+        "TypeOf": null,
+        "ValueField": null,
+        "SubClassOf": null,
+        "IntersectionOf": null,
+        "OnProperty": null,
+        "OnInverse": null,
+        "HasValue": null,
+        "SomeValuesFrom": null,
+        "MinCountFrom": null,
+        "OnClass": null,
+        "DisjointClasses": null,
+        "Include": true
+      },
+      {
+        "ERBFieldId": "Reasoning.DisjointIsOn",
+        "ERBTable": "Reasoning",
+        "FieldName": "DisjointIsOn",
+        "OntologyRole": "none",
+        "PickKind": "rule",
+        "OntologyNote": null,
+        "OntologyLabel": null,
+        "TypeOf": null,
+        "ValueField": null,
+        "SubClassOf": null,
+        "IntersectionOf": null,
+        "OnProperty": null,
+        "OnInverse": null,
+        "HasValue": null,
+        "SomeValuesFrom": null,
+        "MinCountFrom": null,
+        "OnClass": null,
+        "DisjointClasses": null,
+        "Include": true
+      },
+      {
+        "ERBFieldId": "Reasoning.SubpropertyIsOn",
+        "ERBTable": "Reasoning",
+        "FieldName": "SubpropertyIsOn",
+        "OntologyRole": "none",
+        "PickKind": "rule",
+        "OntologyNote": null,
+        "OntologyLabel": null,
+        "TypeOf": null,
+        "ValueField": null,
+        "SubClassOf": null,
+        "IntersectionOf": null,
+        "OnProperty": null,
+        "OnInverse": null,
+        "HasValue": null,
+        "SomeValuesFrom": null,
+        "MinCountFrom": null,
+        "OnClass": null,
+        "DisjointClasses": null,
+        "Include": true
+      },
+      {
+        "ERBFieldId": "Reasoning.TransitiveIsOn",
+        "ERBTable": "Reasoning",
+        "FieldName": "TransitiveIsOn",
+        "OntologyRole": "none",
+        "PickKind": "rule",
+        "OntologyNote": null,
+        "OntologyLabel": null,
+        "TypeOf": null,
+        "ValueField": null,
+        "SubClassOf": null,
+        "IntersectionOf": null,
+        "OnProperty": null,
+        "OnInverse": null,
+        "HasValue": null,
+        "SomeValuesFrom": null,
+        "MinCountFrom": null,
+        "OnClass": null,
+        "DisjointClasses": null,
+        "Include": true
+      },
+      {
+        "ERBFieldId": "Reasoning.SubclassIsOn",
+        "ERBTable": "Reasoning",
+        "FieldName": "SubclassIsOn",
+        "OntologyRole": "none",
+        "PickKind": "rule",
+        "OntologyNote": null,
+        "OntologyLabel": null,
+        "TypeOf": null,
+        "ValueField": null,
+        "SubClassOf": null,
+        "IntersectionOf": null,
+        "OnProperty": null,
+        "OnInverse": null,
+        "HasValue": null,
+        "SomeValuesFrom": null,
+        "MinCountFrom": null,
+        "OnClass": null,
+        "DisjointClasses": null,
+        "Include": true
+      },
+      {
+        "ERBFieldId": "Reasoning.BigSchoolMinSize",
+        "ERBTable": "Reasoning",
+        "FieldName": "BigSchoolMinSize",
+        "OntologyRole": "none",
+        "PickKind": "setting",
+        "OntologyNote": null,
+        "OntologyLabel": null,
+        "TypeOf": null,
+        "ValueField": null,
+        "SubClassOf": null,
+        "IntersectionOf": null,
+        "OnProperty": null,
+        "OnInverse": null,
+        "HasValue": null,
+        "SomeValuesFrom": null,
         "MinCountFrom": null,
         "OnClass": null,
         "DisjointClasses": null,

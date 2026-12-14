@@ -15,6 +15,9 @@ _Jessica Talisman's South Park ontology as an ordinary rulebook: Schema, Data, L
 | Name | उसके “label” के समान। | _The world's name._ |
 | Label | एक परिभाषित विशेषता। | _The name the page shows._ |
 | Big School Min Size | एक परिभाषित विशेषता। | _A setting of the town: a school with at least this many students is a big school._ |
+| Big School is on | तब सत्य, जब एक खाली स्ट्रिंग। | _The switch of the defined class Big school. Off, no school is big, whatever the count: the facts stay._ |
+| Big School Student is on | तब सत्य, जब एक खाली स्ट्रिंग। | _The switch of the defined class At a big school (BigSchoolStudent). Off, nobody is at a big school._ |
+| Empty Building is on | तब सत्य, जब एक खाली स्ट्रिंग। | _The switch of the defined class Empty building, the town's own (closed world: a school nobody attends). Off, no building is empty._ |
 | Inverse is on | तब सत्य, जब एक खाली स्ट्रिंग। | _Her Inverse rule: a parenthood stated from one end is also true from the other._ |
 | Symmetric is on | तब सत्य, जब एक खाली स्ट्रिंग। | _Her Symmetric rule: a marriage or a friendship is true for both people._ |
 | Chain is on | तब सत्य, जब एक खाली स्ट्रिंग। | _Her Property chain rule: a parent of a parent is a grandparent._ |
@@ -64,9 +67,9 @@ _Jessica Talisman's South Park ontology as an ordinary rulebook: Schema, Data, L
 <details open>
 <summary>उदाहरण डेटा</summary>
 
-| Name ƒ | Label | Big School Min Size | Inverse is on | Symmetric is on | Chain is on | Domain Range is on | Disjoint is on | Subproperty is on | Transitive is on | Subclass is on | Count of People ƒ | Count of Schools ƒ | Count of Stated Parent of ƒ | Count of Stated Child of ƒ | Count of Stated Marriages ƒ | Count of Stated Friendships ƒ | Count of Stated Enrollments ƒ | Count of Stated Individual Facts ƒ | Count of Current Grade Levels ƒ | Count of Current Roles ƒ | Count of Other Facts ƒ | Count of Stated Ancestries ƒ | Count of Stated Facts ƒ | Count of Child of Conclusions ƒ | Count of Parent of Conclusions ƒ | Count of Mirrored Marriages ƒ | Count of Mirrored Friendships ƒ | Count of Mirrored Other Facts ƒ | Count of Grandparent Conclusions ƒ | Count of Person Conclusions ƒ | Count of Student Conclusions ƒ | Count of School Conclusions ƒ | Count of Ancestors From Parenthoods ƒ | Count of Ancestors Through Others ƒ | Count of Conclusions ƒ | Count of Contradictions ƒ | Count of Person Schools ƒ | Count of Axiom Violations ƒ | Count of Self Friendships ƒ | Count of Self Marriages ƒ | Count of Reversed Parenthoods ƒ | Count of Self Parenthoods ƒ | Count of Big Schools ƒ | Is Consistent ƒ | Count of Pending Ancestries ƒ | Is Complete ƒ | Summary ƒ |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| South Park | South Park | 2 | true | true | true | true | true | true | true | true | 1 | 2 | 3 | 0 | 1 | 1 | 1 | 3 | 1 | 1 | 11 | 0 | 22 | 3 | 0 | 1 | 1 | 1 | 2 | 0 | 1 | 1 | 3 | 2 | 15 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | true | 0 | true | 22 stated facts, 15 conclusions, 0 contradictions |
+| Name ƒ | Label | Big School Min Size | Big School is on | Big School Student is on | Empty Building is on | Inverse is on | Symmetric is on | Chain is on | Domain Range is on | Disjoint is on | Subproperty is on | Transitive is on | Subclass is on | Count of People ƒ | Count of Schools ƒ | Count of Stated Parent of ƒ | Count of Stated Child of ƒ | Count of Stated Marriages ƒ | Count of Stated Friendships ƒ | Count of Stated Enrollments ƒ | Count of Stated Individual Facts ƒ | Count of Current Grade Levels ƒ | Count of Current Roles ƒ | Count of Other Facts ƒ | Count of Stated Ancestries ƒ | Count of Stated Facts ƒ | Count of Child of Conclusions ƒ | Count of Parent of Conclusions ƒ | Count of Mirrored Marriages ƒ | Count of Mirrored Friendships ƒ | Count of Mirrored Other Facts ƒ | Count of Grandparent Conclusions ƒ | Count of Person Conclusions ƒ | Count of Student Conclusions ƒ | Count of School Conclusions ƒ | Count of Ancestors From Parenthoods ƒ | Count of Ancestors Through Others ƒ | Count of Conclusions ƒ | Count of Contradictions ƒ | Count of Person Schools ƒ | Count of Axiom Violations ƒ | Count of Self Friendships ƒ | Count of Self Marriages ƒ | Count of Reversed Parenthoods ƒ | Count of Self Parenthoods ƒ | Count of Big Schools ƒ | Is Consistent ƒ | Count of Pending Ancestries ƒ | Is Complete ƒ | Summary ƒ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| South Park | South Park | 2 | true | true | true | true | true | true | true | true | true | true | true | 1 | 2 | 3 | 0 | 1 | 1 | 1 | 3 | 1 | 1 | 11 | 0 | 22 | 3 | 0 | 1 | 1 | 1 | 2 | 0 | 1 | 1 | 3 | 2 | 15 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | true | 0 | true | 22 stated facts, 15 conclusions, 0 contradictions |
 
 _ƒ परिकलित स्तंभ को चिह्नित करता है।_
 
@@ -152,20 +155,23 @@ _ƒ परिकलित स्तंभ को चिह्नित करत
 | Mirrored Friend Count | Individual के उन “friendships” की संख्या, जो “mirror is concluded” हैं। | _Friendships stated by the other friend that the Symmetric rule mirrors to this one._ |
 | Friend Count | stated friend count जोड़ mirrored friend count के रूप में गणना किया जाता है। | _The is friend of links this individual's card lists: the friendships it stated, and those stated by the other friend that the Symmetric rule concludes for it._ |
 | Big School Min Size | लिंक किए गए “reasoning” से लिया जाता है। | _The town's setting BigSchoolMinSize, from the one Reasoning row._ |
-| Is Big School | तब सत्य, जब निम्नलिखित सभी सही हैं: “school” ध्वज लगा हुआ है और student count कम से कम big school min size है। | _A big school: a school with at least as many students as the town's setting (each who attends it is a Student, by the domain of attends). Open world: TRUE, or not known._ |
-| Is Empty Building | तब सत्य, जब निम्नलिखित सभी सही हैं: “school” ध्वज लगा हुआ है और student count 0 है। | _An empty building: a school nobody attends. Defined by the town from what is stated, so it follows the students, and never stated._ |
+| Big School is on | तब सत्य, जब individual के “reasoning” का “on” है। | _Whether the class Big school is switched on, from the one Reasoning row._ |
+| Big School Student is on | तब सत्य, जब individual के “reasoning” का “on” है। | _Whether the class At a big school is switched on, from the one Reasoning row._ |
+| Empty Building is on | तब सत्य, जब individual के “reasoning” का “on” है। | _Whether the class Empty building is switched on, from the one Reasoning row._ |
+| Is Big School | तब सत्य, जब निम्नलिखित सभी सही हैं: “big school is on” ध्वज लगा हुआ है, “school” ध्वज लगा हुआ है और student count कम से कम big school min size है। | _A big school: a school with at least as many students as the town's setting (each who attends it is a Student, by the domain of attends). Open world: TRUE, or not known. Switched off as a class by the one Reasoning row (BigSchoolIsOn): then never TRUE._ |
+| Is Empty Building | तब सत्य, जब निम्नलिखित सभी सही हैं: “empty building is on” ध्वज लगा हुआ है, “school” ध्वज लगा हुआ है और student count 0 है। | _An empty building: a school nobody attends. Defined by the town from what is stated, so it follows the students, and never stated. Switched off as a class by the one Reasoning row (EmptyBuildingIsOn): then never TRUE._ |
 | Big School Enrollment Count | Individual के उन “enrollments” की संख्या, जो “school is big” हैं। | _How many big schools this individual attends._ |
-| Attends Big School | तब सत्य, जब big school enrollment count 0 से अधिक है। | _Attends at least one big school._ |
+| Attends Big School | तब सत्य, जब निम्नलिखित सभी सही हैं: “big school student is on” ध्वज लगा हुआ है और big school enrollment count 0 से अधिक है। | _Attends at least one big school. Switched off as a class by the one Reasoning row (BigSchoolStudentIsOn): then never TRUE._ |
 | Is Person and School | तब सत्य, जब निम्नलिखित सभी सही हैं: निम्नलिखित में से कम से कम एक सही है: “person” ध्वज लगा हुआ है या “student” ध्वज लगा हुआ है और “school” ध्वज लगा हुआ है। | _A contradiction: nothing is both a person and a school (the classes are disjoint, and a Student is a kind of Person, so a student that is a school counts too)._ |
 
 <details open>
 <summary>उदाहरण डेटा</summary>
 
-| Name ƒ | Label | Sort Order | Portrait Image ƒ | Portrait Name ƒ | Portrait Page ƒ | Symmetric is on ƒ | Domain Range is on ƒ | Subclass is on ƒ | Is Asserted Person | Is Asserted School | Is Asserted Student | Age | Has Age ƒ | Stated Fact Count ƒ | Count of Grade Level Records ƒ | Latest Grade Level Seq ƒ | Latest Grade Level Record ƒ | Has Grade Level ƒ | Current Grade Level Record ƒ | Grade Level ƒ | Count of Role Records ƒ | Latest Role Seq ƒ | Latest Role Record ƒ | Has Role ƒ | Current Role Record ƒ | Role ƒ | School Count ƒ | Student Count ƒ | Has Student Evidence ƒ | Is Student by Domain ƒ | Is Student ƒ | Is Student Concluded ƒ | Is Person by Subclass ƒ | Is Person ƒ | Is Person Concluded ƒ | Is School by Range ƒ | Is School ƒ | Is School Concluded ƒ | Classes ƒ | Child Count ƒ | Parent Count ƒ | Grandchild Count ƒ | Grandparent Count ƒ | Descendant Count ƒ | Ancestor Count ƒ | Stated Spouse Count ƒ | Mirrored Spouse Count ƒ | Spouse Count ƒ | Stated Friend Count ƒ | Mirrored Friend Count ƒ | Friend Count ƒ | Big School Min Size ƒ | Is Big School ƒ | Is Empty Building ƒ | Big School Enrollment Count ƒ | Attends Big School ƒ | Is Person and School ƒ |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Marvin | Marvin | 1 | https://static.wikia.nocookie.net/southpark/images/d/db/Marsh-family-grandpa-marsh-w-purple-blanket.png/revision/latest | Marvin Marsh | https://southpark.fandom.com/wiki/Marvin_Marsh | true | true | true | false | false | false | — | false | 0 | 0 | 0 | — | — | — | — | 0 | 0 | — | — | — | — | 0 | 0 | false | false | — | — | false | — | — | false | — | — | — | 1 | 0 | 2 | 0 | 3 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 2 | — | — | 0 | — | — |
-| Randy | Randy | 2 | https://static.wikia.nocookie.net/southparkfanon/images/d/d6/Randy_Marsh.png/revision/latest | Randy Marsh | https://southpark.fandom.com/wiki/Randy_Marsh | true | true | true | false | false | false | — | false | 0 | 0 | 0 | — | — | — | — | 0 | 0 | — | — | — | — | 0 | 0 | false | false | — | — | false | — | — | false | — | — | — | 2 | 1 | 0 | 0 | 2 | 1 | 1 | 0 | 1 | 0 | 0 | 0 | 2 | — | — | 0 | — | — |
-| Stan | Stan | 3 | https://static.wikia.nocookie.net/southpark/images/c/c6/Stan-marsh-0.png/revision/latest | Stan Marsh | https://southpark.fandom.com/wiki/Stan_Marsh | true | true | true | true | false | false | 10 | true | 2 | 1 | 8 | Stan\|hasGradeLevel\|8 | true | Stan\|hasGradeLevel\|8 | 4 | 1 | 9 | Stan\|hasRole\|9 | true | Stan\|hasRole\|9 | Student | 1 | 0 | true | true | true | true | true | true | — | false | — | — | Person, Student | 0 | 1 | 0 | 1 | 0 | 2 | 0 | 0 | 0 | 1 | 0 | 1 | 2 | — | — | 0 | — | — |
+| Name ƒ | Label | Sort Order | Portrait Image ƒ | Portrait Name ƒ | Portrait Page ƒ | Symmetric is on ƒ | Domain Range is on ƒ | Subclass is on ƒ | Is Asserted Person | Is Asserted School | Is Asserted Student | Age | Has Age ƒ | Stated Fact Count ƒ | Count of Grade Level Records ƒ | Latest Grade Level Seq ƒ | Latest Grade Level Record ƒ | Has Grade Level ƒ | Current Grade Level Record ƒ | Grade Level ƒ | Count of Role Records ƒ | Latest Role Seq ƒ | Latest Role Record ƒ | Has Role ƒ | Current Role Record ƒ | Role ƒ | School Count ƒ | Student Count ƒ | Has Student Evidence ƒ | Is Student by Domain ƒ | Is Student ƒ | Is Student Concluded ƒ | Is Person by Subclass ƒ | Is Person ƒ | Is Person Concluded ƒ | Is School by Range ƒ | Is School ƒ | Is School Concluded ƒ | Classes ƒ | Child Count ƒ | Parent Count ƒ | Grandchild Count ƒ | Grandparent Count ƒ | Descendant Count ƒ | Ancestor Count ƒ | Stated Spouse Count ƒ | Mirrored Spouse Count ƒ | Spouse Count ƒ | Stated Friend Count ƒ | Mirrored Friend Count ƒ | Friend Count ƒ | Big School Min Size ƒ | Big School is on ƒ | Big School Student is on ƒ | Empty Building is on ƒ | Is Big School ƒ | Is Empty Building ƒ | Big School Enrollment Count ƒ | Attends Big School ƒ | Is Person and School ƒ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Marvin | Marvin | 1 | https://static.wikia.nocookie.net/southpark/images/d/db/Marsh-family-grandpa-marsh-w-purple-blanket.png/revision/latest | Marvin Marsh | https://southpark.fandom.com/wiki/Marvin_Marsh | true | true | true | false | false | false | — | false | 0 | 0 | 0 | — | — | — | — | 0 | 0 | — | — | — | — | 0 | 0 | false | false | — | — | false | — | — | false | — | — | — | 1 | 0 | 2 | 0 | 3 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 2 | true | true | true | — | — | 0 | — | — |
+| Randy | Randy | 2 | https://static.wikia.nocookie.net/southparkfanon/images/d/d6/Randy_Marsh.png/revision/latest | Randy Marsh | https://southpark.fandom.com/wiki/Randy_Marsh | true | true | true | false | false | false | — | false | 0 | 0 | 0 | — | — | — | — | 0 | 0 | — | — | — | — | 0 | 0 | false | false | — | — | false | — | — | false | — | — | — | 2 | 1 | 0 | 0 | 2 | 1 | 1 | 0 | 1 | 0 | 0 | 0 | 2 | true | true | true | — | — | 0 | — | — |
+| Stan | Stan | 3 | https://static.wikia.nocookie.net/southpark/images/c/c6/Stan-marsh-0.png/revision/latest | Stan Marsh | https://southpark.fandom.com/wiki/Stan_Marsh | true | true | true | true | false | false | 10 | true | 2 | 1 | 8 | Stan\|hasGradeLevel\|8 | true | Stan\|hasGradeLevel\|8 | 4 | 1 | 9 | Stan\|hasRole\|9 | true | Stan\|hasRole\|9 | Student | 1 | 0 | true | true | true | true | true | true | — | false | — | — | Person, Student | 0 | 1 | 0 | 1 | 0 | 2 | 0 | 0 | 0 | 1 | 0 | 1 | 2 | true | true | true | — | — | 0 | — | — |
 
 _ƒ परिकलित स्तंभ को चिह्नित करता है।_
 
@@ -541,6 +547,29 @@ _ƒ परिकलित स्तंभ को चिह्नित करत
 
 | पद | विवरण | व्याख्यात्मक टिप्पणी |
 |------|-------------|-------------------|
+| **Street Feature** | Everything the street can draw, one row each, and whether it does now. The street shows what it is given: it knows how to draw friends playing, a juggler, siblings fighting, a favorite color, an address, a student's cap, a big school with its bus, an empty school, and nothing of what gives somebody a sibling or makes them a juggler. A row switched off makes the street skip that drawing (the town still holds the fact), so the street can be shown with few of its features or all. This is about the picture, not the town: Leave town and the two resets do not touch it. | — |
+| Name | उसके “label” के समान। | _The drawing, as the page words it._ |
+| Reasoning | एक परिभाषित विशेषता। | _The world this row belongs to._ |
+| Label | एक परिभाषित विशेषता। | _How the page words the drawing._ |
+| Description | एक परिभाषित विशेषता। | _What the street draws, in plain words, and which fact of the town it reads: the hover over the drawing's switch._ |
+| Is on | तब सत्य, जब एक खाली स्ट्रिंग। | _The street draws it. Switched off, the street does not draw it and it has no effect on the street's day; the fact it reads stays in the town, on the graph and in the lists. A town with no such row draws it._ |
+| Sort Order | एक परिभाषित विशेषता। | _Position in the list._ |
+
+<details open>
+<summary>उदाहरण डेटा</summary>
+
+| Name ƒ | Label | Description | Is on | Sort Order |
+|---|---|---|---|---|
+| Friends play at the park | Friends play at the park | Friends (is friend of, both ways) go to the park every afternoon, school or not, and play there together until it is time to go home. Reads the Friendships. | true | 1 |
+| A juggler juggles | A juggler juggles | Whoever is a juggler (is juggler: true) goes to the spot beside the park in a clown hat and juggles three balls, and ignores their friends. Off, they are a person like any other and play with their friends. | true | 2 |
+| Siblings fight at night | Siblings fight at night | Two people of whom is sibling of is said (from either end) who live in one house fight each night: they shake in a cloud of dust and stars. Reads is sibling of. | true | 3 |
+
+_ƒ परिकलित स्तंभ को चिह्नित करता है।_
+
+</details>
+
+| पद | विवरण | व्याख्यात्मक टिप्पणी |
+|------|-------------|-------------------|
 | **Fact Pattern** | Where each kind of fact of her ontology lives in this model, and where each of her conclusions shows. This is the contract the two rulebooks are kept level by: tools/ontology-to-sdlaf.mjs fills this model's rows from her stated facts, tools/sdlaf-to-ontology.mjs states this model's rows as her facts, and a test holds the two to the same conclusions. Kinds: things (the table of individuals: its Label, SortOrder and Portrait are the thing's), portraits (the pictures, the same rows in both), class (an asserted class is a yes/no column), attribute (a value is a column), record (each statement is a row, the latest in effect), link (a row between two individuals; a flag when one table holds two properties, and when the table's rows are candidates: the flag then says which candidate is stated), other (carried word for word), properties (her properties no pattern names, as rows, so the model can say whatever her ontology can: its ObjectField words the property, its FlagField says its values are individuals), pairs (candidate rows: every ordered pair of another table's rows; with StartField and EndField, only two rows that meet, the first one's end being the second one's start; with WholeField, only where the source table has the row running from the first one's start to the second one's end, which the candidate then links to), lineage (the link the family tree is drawn by: its subject stands a generation above its object), conclusion and contradiction (the computed flag that says so), pending (a count of conclusions the rounds did not reach), switch (a rule's switch), total (a count of the whole town). A conclusion or a contradiction also names the rule that answers for it and the count that rolls it up. | — |
 | Name | उसके “fact pattern ID” के समान। | _The pattern's key._ |
 | Kind | एक परिभाषित विशेषता। | _things, portraits, class, attribute, record, link, other, properties, pairs, lineage, conclusion, contradiction, pending, switch or total._ |
@@ -562,17 +591,19 @@ _ƒ परिकलित स्तंभ को चिह्नित करत
 | Rule | एक परिभाषित विशेषता। | _For a conclusion or a contradiction: her rule that answers for it (the Property of that rule's switch)._ |
 | Count Field | एक परिभाषित विशेषता। | _For a conclusion or a contradiction: the field of Reasoning that counts it._ |
 | Badge | एक परिभाषित विशेषता। | _For a class (kind class or defined): the badge an individual wears on the town's graph beside a stop while the class holds of them, as the street draws it: student (a graduation cap), bus (goes to a big school: the bus takes them), big (a big school's BIG sign), empty (an empty building's EMPTY sign). Blank: no badge._ |
+| Switch Field | एक परिभाषित विशेषता। | _For a defined class: the field of the one world row (the switch rows' TableName) that switches the class on and off; the town's pop-up draws it as the class's checkbox, like a rule's._ |
+| Axiom Column | एक परिभाषित विशेषता। | _For a switch (a rule): the column of ERBTables or ERBFields the rule reads (InverseLabel, IsSymmetric, ChainOf, DomainClass, RangeClass, DisjointWith, SubPropertyOf, IsTransitive, SubClassOf), so a page can say which relationships a rule touches and which rules touch a relationship, from rows._ |
 | Is Addition | तब सत्य, जब एक खाली स्ट्रिंग। | _For a switch: TRUE for a rule this rebuild added. Her page has the five where it is FALSE._ |
 | Sort Order | एक परिभाषित विशेषता। | _Order of the patterns._ |
 
 <details open>
 <summary>उदाहरण डेटा</summary>
 
-| Name ƒ | Kind | Property | Object Class | Wording | Inverse Wording | Table Name | Subject Field | Object Field | Flag Field | In Effect Field | Seq Field | Property Field | Source Table | Start Field | End Field | Whole Field | Rule | Count Field | Badge | Is Addition | Sort Order |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| individuals | things | — | — | — | — | Individuals | — | — | — | — | — | — | — | — | — | — | — | — | — | false | 1 |
-| portraits | portraits | — | — | — | — | Portraits | — | — | — | — | — | — | — | — | — | — | — | — | — | false | 2 |
-| isA:Person | class | isA | Person | is a | — | Individuals | — | — | IsAssertedPerson | — | — | — | — | — | — | — | — | — | — | false | 3 |
+| Name ƒ | Kind | Property | Object Class | Wording | Inverse Wording | Table Name | Subject Field | Object Field | Flag Field | In Effect Field | Seq Field | Property Field | Source Table | Start Field | End Field | Whole Field | Rule | Count Field | Badge | Switch Field | Axiom Column | Is Addition | Sort Order |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| individuals | things | — | — | — | — | Individuals | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | false | 1 |
+| portraits | portraits | — | — | — | — | Portraits | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | false | 2 |
+| isA:Person | class | isA | Person | is a | — | Individuals | — | — | IsAssertedPerson | — | — | — | — | — | — | — | — | — | — | — | — | false | 3 |
 
 _ƒ परिकलित स्तंभ को चिह्नित करता है।_
 
@@ -602,6 +633,7 @@ _ƒ परिकलित स्तंभ को चिह्नित करत
 | **ERB Table** | The Schema module's row per table, with what each table is in the ontology: the town model says here how rulebook-to-ontology reads it (as her ontology's classes, properties and facts). | — |
 | Table Name | एक परिभाषित विशेषता। | _The table this row is about._ |
 | Ontology Role | एक परिभाषित विशेषता। | _What the table is in the ontology: class, individuals, relationship, records, property or none (rulebook-to-ontology)._ |
+| Pick Kind | एक परिभाषित विशेषता। | _What this table is in the town's pop-up: relationship (a link between two individuals) or values (a property with a value, the one stated last current). Blank: not a pick._ |
 | Ontology Label | एक परिभाषित विशेषता। | _The class or property the table is in the ontology, and so its IRI._ |
 | Subject Field | एक परिभाषित विशेषता। | _For a relationship or records table: the field naming who the fact is about._ |
 | Object Field | एक परिभाषित विशेषता। | _For a relationship table: the field naming the other individual._ |
@@ -624,11 +656,11 @@ _ƒ परिकलित स्तंभ को चिह्नित करत
 <details open>
 <summary>उदाहरण डेटा</summary>
 
-| Table Name | Ontology Role | Ontology Label | Subject Field | Object Field | Value Field | Stated Field | Current by | Inverse Label | Inverse Stated Field | Is Symmetric | Is Transitive | Sub Property of | Disjoint With | Chain of | Domain Class | Range Class | Is Irreflexive | Is Asymmetric | Rows are Distinct |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Individuals | individuals | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | true |
-| Parenthoods | relationship | isParentOf | Parent | Child | — | IsStatedAsParentOf | — | isChildOf | IsStatedAsChildOf | — | — | isAncestorOf | isSpouseOf | — | — | — | true | true | — |
-| Marriages | relationship | isSpouseOf | PartnerA | PartnerB | — | — | — | — | — | true | — | — | — | — | — | — | true | — | — |
+| Table Name | Ontology Role | Pick Kind | Ontology Label | Subject Field | Object Field | Value Field | Stated Field | Current by | Inverse Label | Inverse Stated Field | Is Symmetric | Is Transitive | Sub Property of | Disjoint With | Chain of | Domain Class | Range Class | Is Irreflexive | Is Asymmetric | Rows are Distinct |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Individuals | individuals | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | true |
+| Parenthoods | relationship | relationship | isParentOf | Parent | Child | — | IsStatedAsParentOf | — | isChildOf | IsStatedAsChildOf | — | — | isAncestorOf | isSpouseOf | — | — | — | true | true | — |
+| Marriages | relationship | relationship | isSpouseOf | PartnerA | PartnerB | — | — | — | — | — | true | — | — | — | — | — | — | true | — | — |
 
 </details>
 
@@ -638,6 +670,8 @@ _ƒ परिकलित स्तंभ को चिह्नित करत
 | ERB Table | एक परिभाषित विशेषता। | _The table of the field._ |
 | Field Name | एक परिभाषित विशेषता। | _The field this row is about._ |
 | Ontology Role | एक परिभाषित विशेषता। | _What the field is in the ontology: property, type, label, seeAlso or none (rulebook-to-ontology)._ |
+| Pick Kind | एक परिभाषित विशेषता। | _What this field is in the town's pop-up, when it is one of the things a reader can pick: rule (the switch of one of her rules or ours), defined (a class the town works out: a calculated field with its OWL definition on this row), or setting (a value the rules read). Blank: not a pick. The pop-up's picks are these rows and the ERBTables rows with a PickKind, never a list in code._ |
+| Ontology Note | एक परिभाषित विशेषता। | _For a defined field the OWL does not carry: why, in one sentence. Shown in the field's hover._ |
 | Ontology Label | एक परिभाषित विशेषता। | _The property the field is in the ontology, and so its IRI._ |
 | Type of | एक परिभाषित विशेषता। | _For a type field: the class a TRUE value says the individual belongs to._ |
 | Value Field | एक परिभाषित विशेषता। | _For a seeAlso link: the field of the linked row holding the page._ |
@@ -655,11 +689,11 @@ _ƒ परिकलित स्तंभ को चिह्नित करत
 <details open>
 <summary>उदाहरण डेटा</summary>
 
-| ERB Table | Field Name | Ontology Role | Ontology Label | Type of | Value Field | Sub Class of | Intersection of | On Property | On Inverse | Has Value | Some Values From | Min Count From | On Class | Disjoint Classes | Include |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Individuals | Label | label | — | — | — | — | — | — | — | — | — | — | — | — | true |
-| Individuals | IsAssertedPerson | type | — | Person | — | — | — | — | — | — | — | — | — | School | true |
-| Individuals | IsAssertedSchool | type | — | School | — | — | — | — | — | — | — | — | — | — | true |
+| ERB Table | Field Name | Ontology Role | Pick Kind | Ontology Note | Ontology Label | Type of | Value Field | Sub Class of | Intersection of | On Property | On Inverse | Has Value | Some Values From | Min Count From | On Class | Disjoint Classes | Include |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Individuals | Label | label | — | — | — | — | — | — | — | — | — | — | — | — | — | — | true |
+| Individuals | IsAssertedPerson | type | — | — | — | Person | — | — | — | — | — | — | — | — | — | School | true |
+| Individuals | IsAssertedSchool | type | — | — | — | School | — | — | — | — | — | — | — | — | — | — | true |
 
 </details>
 
@@ -751,7 +785,7 @@ _प्रवर्तनकारी नियम बताते हैं क
 
 ### संरचनात्मक प्रतिबंध (स्कीमा से)
 
-- reasoning को label और big school min size रखना, तथा यह कि वह “on” है या नहीं, यह कि वह “on” है या नहीं, यह कि वह “on” है या नहीं, यह कि वह “on” है या नहीं, यह कि वह “on” है या नहीं, यह कि वह “on” है या नहीं, यह कि वह “on” है या नहीं और यह कि वह “on” है या नहीं दर्ज करना **अनिवार्य** है।
+- reasoning को label और big school min size रखना, तथा यह कि वह “on” है या नहीं, यह कि वह “on” है या नहीं, यह कि वह “on” है या नहीं, यह कि वह “on” है या नहीं, यह कि वह “on” है या नहीं, यह कि वह “on” है या नहीं, यह कि वह “on” है या नहीं, यह कि वह “on” है या नहीं, यह कि वह “on” है या नहीं, यह कि वह “on” है या नहीं और यह कि वह “on” है या नहीं दर्ज करना **अनिवार्य** है।
 - portrait को display name, page, image और sort order रखना **अनिवार्य** है।
 - individual को ठीक एक “reasoning” का संदर्भ देना **अनिवार्य** है।
 - individual को label और sort order रखना, तथा यह कि वह “asserted person” है या नहीं, यह कि वह “asserted school” है या नहीं और यह कि वह “asserted student” है या नहीं दर्ज करना **अनिवार्य** है।
@@ -793,6 +827,8 @@ _प्रवर्तनकारी नियम बताते हैं क
 - other property को label, property kind और sort order रखना, तथा यह कि वह “one current value” रखता है या नहीं दर्ज करना **अनिवार्य** है।
 - property definition को ठीक एक “reasoning” का संदर्भ देना **अनिवार्य** है।
 - property definition को label और sort order रखना, तथा यह कि वह “defined” है या नहीं दर्ज करना **अनिवार्य** है।
+- street feature को ठीक एक “reasoning” का संदर्भ देना **अनिवार्य** है।
+- street feature को label, description और sort order रखना, तथा यह कि वह “on” है या नहीं दर्ज करना **अनिवार्य** है।
 - fact pattern को kind, table name और sort order रखना, तथा यह कि वह “addition” है या नहीं दर्ज करना **अनिवार्य** है।
 - page text को text रखना **अनिवार्य** है।
 - vocabulary को label, namespace और sort order रखना, तथा यह कि वह “omits ontology header” है या नहीं, यह कि वह “omits labels” है या नहीं और यह कि वह “omits individual declarations” है या नहीं दर्ज करना **अनिवार्य** है।
@@ -895,131 +931,135 @@ _सभी कथन व्यावसायिक क्षेत्र का
 | **DR-84 Mirrored Friend Count** | individual का “mirrored friend count” individual के उन “friendships” की संख्या, जो “mirror is concluded” हैं है। |
 | **DR-85 Friend Count** | individual का “friend count” stated friend count जोड़ mirrored friend count के रूप में गणना किया जाता है। |
 | **DR-86 Big School Min Size** | individual का “big school min size” — लिंक किए गए “reasoning” से लिया जाता है। |
-| **DR-87 Is Big School** | यदि निम्नलिखित सभी सही हैं: “school” ध्वज लगा हुआ है और student count कम से कम big school min size है, तो individual “big school” माना जाता है। |
-| **DR-88 Is Empty Building** | यदि निम्नलिखित सभी सही हैं: “school” ध्वज लगा हुआ है और student count 0 है, तो individual “empty building” माना जाता है। |
-| **DR-89 Big School Enrollment Count** | individual का “big school enrollment count” individual के उन “enrollments” की संख्या, जो “school is big” हैं है। |
-| **DR-90 Attends Big School** | यदि big school enrollment count 0 से अधिक है, तो individual “big school” की शर्त पूरी करने वाला माना जाता है। |
-| **DR-91 Is Person and School** | यदि निम्नलिखित सभी सही हैं: निम्नलिखित में से कम से कम एक सही है: “person” ध्वज लगा हुआ है या “student” ध्वज लगा हुआ है और “school” ध्वज लगा हुआ है, तो individual “person and school” माना जाता है। |
-| **DR-92 Name** | parenthood का “name” parent label, उसके बाद “ is parent of ”, उसके बाद child label के रूप में गणना किया जाता है। |
-| **DR-93 Parent Label** | parenthood का “parent label” — लिंक किए गए “parent” से लिया जाता है। |
-| **DR-94 Child Label** | parenthood का “child label” — लिंक किए गए “child” से लिया जाता है। |
-| **DR-95 Inverse is on** | parenthood का “inverse is on” तब सत्य होता है, जब लिंक किए गए “reasoning” का “on” है। |
-| **DR-96 Symmetric is on** | parenthood का “symmetric is on” तब सत्य होता है, जब लिंक किए गए “reasoning” का “on” है। |
-| **DR-97 Disjoint is on** | parenthood का “disjoint is on” तब सत्य होता है, जब लिंक किए गए “reasoning” का “on” है। |
-| **DR-98 Parent of Holds** | यदि निम्नलिखित में से कम से कम एक सही है: “stated as parent of” ध्वज लगा हुआ है या निम्नलिखित सभी सही हैं: “inverse is on” ध्वज लगा हुआ है और “stated as child of” ध्वज लगा हुआ है, तो parenthood “parent of holds” के रूप में दर्ज किया जाता है। |
-| **DR-99 Child of Holds** | यदि निम्नलिखित में से कम से कम एक सही है: “stated as child of” ध्वज लगा हुआ है या निम्नलिखित सभी सही हैं: “inverse is on” ध्वज लगा हुआ है और “stated as parent of” ध्वज लगा हुआ है, तो parenthood “child of holds” के रूप में दर्ज किया जाता है। |
-| **DR-100 Parent of is Concluded** | यदि निम्नलिखित सभी सही हैं: “parent of holds” ध्वज लगा हुआ है और “stated as parent of” ध्वज लगा हुआ नहीं है, तो parenthood “parent of is concluded” के रूप में दर्ज किया जाता है। |
-| **DR-101 Child of is Concluded** | यदि निम्नलिखित सभी सही हैं: “child of holds” ध्वज लगा हुआ है और “stated as child of” ध्वज लगा हुआ नहीं है, तो parenthood “child of is concluded” के रूप में दर्ज किया जाता है। |
-| **DR-102 Parent Child Key** | parenthood का “parent child key” parent, उसके बाद “|”, उसके बाद child के रूप में गणना किया जाता है। |
-| **DR-103 Child Parent Key** | parenthood का “child parent key” child, उसके बाद “|”, उसके बाद parent के रूप में गणना किया जाता है। |
-| **DR-104 Spouse As Stated Count** | parenthood का “spouse as stated count” parenthood से संबंधित “marriages” की संख्या है। |
-| **DR-105 Spouse As Mirrored Count** | parenthood का “spouse as mirrored count” parenthood से संबंधित “marriages” की संख्या है। |
-| **DR-106 Parent is Spouse of Child** | यदि निम्नलिखित में से कम से कम एक सही है: spouse as stated count 0 से अधिक है या निम्नलिखित सभी सही हैं: “symmetric is on” ध्वज लगा हुआ है और spouse as mirrored count 0 से अधिक है, तो parenthood “parent is spouse of child” के रूप में दर्ज किया जाता है। |
-| **DR-107 Is Contradiction** | यदि निम्नलिखित सभी सही हैं: “disjoint is on” ध्वज लगा हुआ है, “parent of holds” ध्वज लगा हुआ है और “parent is spouse of child” ध्वज लगा हुआ है, तो parenthood “contradiction” माना जाता है। |
-| **DR-108 Is Self Link** | यदि निम्नलिखित सभी सही हैं: “parent of holds” ध्वज लगा हुआ है और parent child है, तो parenthood “self link” माना जाता है। |
-| **DR-109 Reverse Row Count** | parenthood का “reverse row count” parenthood के उन “parenthoods” की संख्या, जो “parent of holds” हैं है। |
-| **DR-110 Is Reversed** | यदि निम्नलिखित सभी सही हैं: “parent of holds” ध्वज लगा हुआ है, reverse row count 0 से अधिक है और parent child नहीं है, तो parenthood “reversed” माना जाता है। |
-| **DR-111 Name** | marriage का “name” partner a label, उसके बाद “ is spouse of ”, उसके बाद partner b label के रूप में गणना किया जाता है। |
-| **DR-112 Partner a Label** | marriage का “partner a label” — लिंक किए गए “partner a” से लिया जाता है। |
-| **DR-113 Partner B Label** | marriage का “partner b label” — लिंक किए गए “partner b” से लिया जाता है। |
-| **DR-114 Symmetric is on** | marriage का “symmetric is on” तब सत्य होता है, जब लिंक किए गए “reasoning” का “on” है। |
-| **DR-115 Pair Key** | marriage का “pair key” partner a, उसके बाद “|”, उसके बाद partner b के रूप में गणना किया जाता है। |
-| **DR-116 Reverse Key** | marriage का “reverse key” partner b, उसके बाद “|”, उसके बाद partner a के रूप में गणना किया जाता है। |
-| **DR-117 Reverse Stated Count** | marriage का “reverse stated count” marriage से संबंधित “marriages” की संख्या है। |
-| **DR-118 Reverse is Stated** | यदि reverse stated count 0 से अधिक है, तो marriage “reverse is stated” के रूप में दर्ज किया जाता है। |
-| **DR-119 Mirror is Concluded** | यदि निम्नलिखित सभी सही हैं: “symmetric is on” ध्वज लगा हुआ है और “reverse is stated” ध्वज लगा हुआ नहीं है, तो marriage “mirror is concluded” के रूप में दर्ज किया जाता है। |
-| **DR-120 Is Self Link** | यदि partner a partner b है, तो marriage “self link” माना जाता है। |
-| **DR-121 Name** | friendship का “name” friend a label, उसके बाद “ is friend of ”, उसके बाद friend b label के रूप में गणना किया जाता है। |
-| **DR-122 Friend a Label** | friendship का “friend a label” — लिंक किए गए “friend a” से लिया जाता है। |
-| **DR-123 Friend B Label** | friendship का “friend b label” — लिंक किए गए “friend b” से लिया जाता है। |
-| **DR-124 Symmetric is on** | friendship का “symmetric is on” तब सत्य होता है, जब लिंक किए गए “reasoning” का “on” है। |
-| **DR-125 Pair Key** | friendship का “pair key” friend a, उसके बाद “|”, उसके बाद friend b के रूप में गणना किया जाता है। |
-| **DR-126 Reverse Key** | friendship का “reverse key” friend b, उसके बाद “|”, उसके बाद friend a के रूप में गणना किया जाता है। |
-| **DR-127 Reverse Stated Count** | friendship का “reverse stated count” friendship से संबंधित “friendships” की संख्या है। |
-| **DR-128 Reverse is Stated** | यदि reverse stated count 0 से अधिक है, तो friendship “reverse is stated” के रूप में दर्ज किया जाता है। |
-| **DR-129 Mirror is Concluded** | यदि निम्नलिखित सभी सही हैं: “symmetric is on” ध्वज लगा हुआ है और “reverse is stated” ध्वज लगा हुआ नहीं है, तो friendship “mirror is concluded” के रूप में दर्ज किया जाता है। |
-| **DR-130 Is Self Link** | यदि friend a friend b है, तो friendship “self link” माना जाता है। |
-| **DR-131 Name** | enrollment का “name” student label, उसके बाद “ attends ”, उसके बाद school label के रूप में गणना किया जाता है। |
-| **DR-132 Student Label** | enrollment का “student label” — लिंक किए गए “student” से लिया जाता है। |
-| **DR-133 School Label** | enrollment का “school label” — लिंक किए गए “school” से लिया जाता है। |
-| **DR-134 School is Big** | enrollment का “school is big” तब सत्य होता है, जब लिंक किए गए “school” का “big school” है। |
-| **DR-135 Name** | Grandparenthood का “name” निम्नलिखित प्राथमिकता के अनुसार निर्धारित होता है:<br>1. grandparent label, उसके बाद “ is grandparent of ”, उसके बाद grandchild label, यदि “links” ध्वज लगा हुआ है;<br>2. अन्य सभी स्थितियों में, “(”, उसके बाद upper link, उसके बाद “ does not lead to ”, उसके बाद lower link, उसके बाद “)”। |
-| **DR-136 Grandparent** | grandparenthood का “grandparent” — लिंक किए गए “upper link” से लिया जाता है। |
-| **DR-137 Upper Child** | grandparenthood का “upper child” — लिंक किए गए “upper link” से लिया जाता है। |
-| **DR-138 Lower Parent** | grandparenthood का “lower parent” — लिंक किए गए “lower link” से लिया जाता है। |
-| **DR-139 Grandchild** | grandparenthood का “grandchild” — लिंक किए गए “lower link” से लिया जाता है। |
-| **DR-140 Grandparent Label** | grandparenthood का “grandparent label” — लिंक किए गए “upper link” से लिया जाता है। |
-| **DR-141 Grandchild Label** | grandparenthood का “grandchild label” — लिंक किए गए “lower link” से लिया जाता है। |
-| **DR-142 Upper Holds** | grandparenthood का “upper holds” तब सत्य होता है, जब लिंक किए गए “upper link” का “parent of holds” है। |
-| **DR-143 Lower Holds** | grandparenthood का “lower holds” तब सत्य होता है, जब लिंक किए गए “lower link” का “parent of holds” है। |
-| **DR-144 Links** | यदि निम्नलिखित सभी सही हैं: upper child lower parent है और grandparent grandchild नहीं है, तो grandparenthood “” की शर्त पूरी करने वाला माना जाता है। |
-| **DR-145 Chain is on** | grandparenthood का “chain is on” तब सत्य होता है, जब लिंक किए गए “reasoning” का “on” है। |
-| **DR-146 Holds** | यदि निम्नलिखित सभी सही हैं: “links” ध्वज लगा हुआ है, “chain is on” ध्वज लगा हुआ है, “upper holds” ध्वज लगा हुआ है और “lower holds” ध्वज लगा हुआ है, तो grandparenthood “” की शर्त पूरी करने वाला माना जाता है। |
-| **DR-147 Holds Unit** | Grandparenthood का “holds unit” निम्नलिखित प्राथमिकता के अनुसार निर्धारित होता है:<br>1. 1, यदि “holds” ध्वज लगा हुआ है;<br>2. अन्य सभी स्थितियों में, 0। |
-| **DR-148 Pair Key** | Grandparenthood का “pair key” निम्नलिखित प्राथमिकता के अनुसार निर्धारित होता है:<br>1. grandparent, उसके बाद “|isGrandparentOf|”, उसके बाद grandchild, यदि “links” ध्वज लगा हुआ है;<br>2. अन्य सभी स्थितियों में, एक खाली स्ट्रिंग। |
-| **DR-149 First Holding Path** | grandparenthood का “first holding path” grandparenthood के उन “grandparenthoods” पर न्यूनतम “path number”, जो “unit” की शर्त पूरी करते हैं है। |
-| **DR-150 Is Concluded** | यदि निम्नलिखित सभी सही हैं: “holds” ध्वज लगा हुआ है और path number first holding path है, तो grandparenthood “concluded” माना जाता है। |
-| **DR-151 Name** | ancestry का “name” ancestor label, उसके बाद “ is ancestor of ”, उसके बाद descendant label के रूप में गणना किया जाता है। |
-| **DR-152 Ancestor Label** | ancestry का “ancestor label” — लिंक किए गए “ancestor” से लिया जाता है। |
-| **DR-153 Descendant Label** | ancestry का “descendant label” — लिंक किए गए “descendant” से लिया जाता है। |
-| **DR-154 Subproperty is on** | ancestry का “subproperty is on” तब सत्य होता है, जब लिंक किए गए “reasoning” का “on” है। |
-| **DR-155 Pair Key** | ancestry का “pair key” ancestor, उसके बाद “|”, उसके बाद descendant के रूप में गणना किया जाता है। |
-| **DR-156 Holding Parenthood Count** | ancestry का “holding parenthood count” ancestry के उन “parenthoods” की संख्या, जो “parent of holds” हैं है। |
-| **DR-157 Follows From Parenthood** | यदि निम्नलिखित सभी सही हैं: “subproperty is on” ध्वज लगा हुआ है और holding parenthood count 0 से अधिक है, तो ancestry “from parenthood” की शर्त पूरी करने वाला माना जाता है। |
-| **DR-158 Holds Directly** | यदि निम्नलिखित में से कम से कम एक सही है: “stated” ध्वज लगा हुआ है या “follows from parenthood” ध्वज लगा हुआ है, तो ancestry “directly” की शर्त पूरी करने वाला माना जाता है। |
-| **DR-159 Count of Paths in Round1** | ancestry का “count of paths in round1” ancestry से संबंधित “ancestry paths” पर कुल “fires in round1 unit” है। |
-| **DR-160 Holds After Round1** | यदि निम्नलिखित में से कम से कम एक सही है: “holds directly” ध्वज लगा हुआ है या count of paths in round1 0 से अधिक है, तो ancestry “after round1” की शर्त पूरी करने वाला माना जाता है। |
-| **DR-161 Count of Paths in Round2** | ancestry का “count of paths in round2” ancestry से संबंधित “ancestry paths” पर कुल “fires in round2 unit” है। |
-| **DR-162 Holds After Round2** | यदि निम्नलिखित में से कम से कम एक सही है: “holds after round1” ध्वज लगा हुआ है या count of paths in round2 0 से अधिक है, तो ancestry “after round2” की शर्त पूरी करने वाला माना जाता है। |
-| **DR-163 Count of Paths in Round3** | ancestry का “count of paths in round3” ancestry से संबंधित “ancestry paths” पर कुल “fires in round3 unit” है। |
-| **DR-164 Holds After Round3** | यदि निम्नलिखित में से कम से कम एक सही है: “holds after round2” ध्वज लगा हुआ है या count of paths in round3 0 से अधिक है, तो ancestry “after round3” की शर्त पूरी करने वाला माना जाता है। |
-| **DR-165 Holds** | ancestry “” की शर्त पूरी करने वाला माना जाता है, केवल तभी जब ancestry “after round3” की शर्त पूरी करने वाला माना जाता है। |
-| **DR-166 Is Concluded** | यदि निम्नलिखित सभी सही हैं: “holds” ध्वज लगा हुआ है और “stated” ध्वज लगा हुआ नहीं है, तो ancestry “concluded” माना जाता है। |
-| **DR-167 Is Concluded From Parenthood** | यदि निम्नलिखित सभी सही हैं: “concluded” ध्वज लगा हुआ है और “follows from parenthood” ध्वज लगा हुआ है, तो ancestry “concluded from parenthood” माना जाता है। |
-| **DR-168 Is Concluded Through Others** | यदि निम्नलिखित सभी सही हैं: “concluded” ध्वज लगा हुआ है और “follows from parenthood” ध्वज लगा हुआ नहीं है, तो ancestry “concluded through others” माना जाता है। |
-| **DR-169 Count of Pending Paths** | ancestry का “count of pending paths” ancestry से संबंधित “ancestry paths” पर कुल “pending unit” है। |
-| **DR-170 Is Pending** | यदि count of pending paths 0 से अधिक है, तो ancestry “pending” माना जाता है। |
-| **DR-171 Name** | ancestry path का “name” ancestor label, उसके बाद “ is ancestor of ”, उसके बाद descendant label, उसके बाद “ through ”, उसके बाद middle label के रूप में गणना किया जाता है। |
-| **DR-172 Ancestor Label** | ancestry path का “ancestor label” — लिंक किए गए “upper” से लिया जाता है। |
-| **DR-173 Middle Label** | ancestry path का “middle label” लिंक किए गए “upper” का “descendant label” है। |
-| **DR-174 Descendant Label** | ancestry path का “descendant label” — लिंक किए गए “lower” से लिया जाता है। |
-| **DR-175 Transitive is on** | ancestry path का “transitive is on” तब सत्य होता है, जब लिंक किए गए “reasoning” का “on” है। |
-| **DR-176 Upper Holds Directly** | ancestry path का “upper holds directly” तब सत्य होता है, जब लिंक किए गए “upper” का “holds directly” है। |
-| **DR-177 Lower Holds Directly** | ancestry path का “lower holds directly” तब सत्य होता है, जब लिंक किए गए “lower” का “holds directly” है। |
-| **DR-178 Upper Holds After Round1** | ancestry path का “upper holds after round1” तब सत्य होता है, जब लिंक किए गए “upper” का “holds after round1” है। |
-| **DR-179 Lower Holds After Round1** | ancestry path का “lower holds after round1” तब सत्य होता है, जब लिंक किए गए “lower” का “holds after round1” है। |
-| **DR-180 Upper Holds After Round2** | ancestry path का “upper holds after round2” तब सत्य होता है, जब लिंक किए गए “upper” का “holds after round2” है। |
-| **DR-181 Lower Holds After Round2** | ancestry path का “lower holds after round2” तब सत्य होता है, जब लिंक किए गए “lower” का “holds after round2” है। |
-| **DR-182 Upper Holds** | ancestry path का “upper holds” तब सत्य होता है, जब लिंक किए गए “upper” का “holds” है। |
-| **DR-183 Lower Holds** | ancestry path का “lower holds” तब सत्य होता है, जब लिंक किए गए “lower” का “holds” है। |
-| **DR-184 Whole Holds** | ancestry path का “whole holds” तब सत्य होता है, जब लिंक किए गए “whole” का “holds” है। |
-| **DR-185 Fires in Round1 Unit** | Ancestry path का “fires in round1 unit” निम्नलिखित प्राथमिकता के अनुसार निर्धारित होता है:<br>1. 1, यदि निम्नलिखित सभी सही हैं: “transitive is on” ध्वज लगा हुआ है, “upper holds directly” ध्वज लगा हुआ है और “lower holds directly” ध्वज लगा हुआ है;<br>2. अन्य सभी स्थितियों में, 0। |
-| **DR-186 Fires in Round2 Unit** | Ancestry path का “fires in round2 unit” निम्नलिखित प्राथमिकता के अनुसार निर्धारित होता है:<br>1. 1, यदि निम्नलिखित सभी सही हैं: “transitive is on” ध्वज लगा हुआ है, “upper holds after round1” ध्वज लगा हुआ है और “lower holds after round1” ध्वज लगा हुआ है;<br>2. अन्य सभी स्थितियों में, 0। |
-| **DR-187 Fires in Round3 Unit** | Ancestry path का “fires in round3 unit” निम्नलिखित प्राथमिकता के अनुसार निर्धारित होता है:<br>1. 1, यदि निम्नलिखित सभी सही हैं: “transitive is on” ध्वज लगा हुआ है, “upper holds after round2” ध्वज लगा हुआ है और “lower holds after round2” ध्वज लगा हुआ है;<br>2. अन्य सभी स्थितियों में, 0। |
-| **DR-188 Pending Unit** | Ancestry path का “pending unit” निम्नलिखित प्राथमिकता के अनुसार निर्धारित होता है:<br>1. 1, यदि निम्नलिखित सभी सही हैं: “transitive is on” ध्वज लगा हुआ है, “upper holds” ध्वज लगा हुआ है, “lower holds” ध्वज लगा हुआ है और “whole holds” ध्वज लगा हुआ नहीं है;<br>2. अन्य सभी स्थितियों में, 0। |
-| **DR-189 Name** | grade level record का “name” individual label, उसके बाद “ has grade level ”, उसके बाद grade level के रूप में गणना किया जाता है। |
-| **DR-190 Individual Label** | grade level record का “individual label” — लिंक किए गए “individual” से लिया जाता है। |
-| **DR-191 Individual Latest Seq** | grade level record का “individual latest seq” लिंक किए गए “individual” का “latest grade level seq” है। |
-| **DR-192 Is Current** | यदि निम्नलिखित सभी सही हैं: “on” ध्वज लगा हुआ है और stated seq individual latest seq है, तो grade level record “current” माना जाता है। |
-| **DR-193 Name** | role record का “name” individual label, उसके बाद “ has role ”, उसके बाद role के रूप में गणना किया जाता है। |
-| **DR-194 Individual Label** | role record का “individual label” — लिंक किए गए “individual” से लिया जाता है। |
-| **DR-195 Individual Latest Seq** | role record का “individual latest seq” लिंक किए गए “individual” का “latest role seq” है। |
-| **DR-196 Is Current** | यदि निम्नलिखित सभी सही हैं: “on” ध्वज लगा हुआ है और stated seq individual latest seq है, तो role record “current” माना जाता है। |
-| **DR-197 Name** | other fact का “name” subject, उसके बाद एक रिक्त स्थान, उसके बाद property, उसके बाद एक रिक्त स्थान, उसके बाद object text के रूप में गणना किया जाता है। |
-| **DR-198 Symmetric is on** | other fact का “symmetric is on” तब सत्य होता है, जब लिंक किए गए “reasoning” का “on” है। |
-| **DR-199 Property is Symmetric** | other fact का “property is symmetric” तब सत्य होता है, जब लिंक किए गए “property” का “symmetric” है। |
-| **DR-200 Property is Individual** | other fact का “property is individual” तब सत्य होता है, जब लिंक किए गए “property” का “individual” है। |
-| **DR-201 Pair Key** | other fact का “pair key” property, उसके बाद “|”, उसके बाद subject, उसके बाद “|”, उसके बाद object text के रूप में गणना किया जाता है। |
-| **DR-202 Reverse Key** | other fact का “reverse key” property, उसके बाद “|”, उसके बाद object text, उसके बाद “|”, उसके बाद subject के रूप में गणना किया जाता है। |
-| **DR-203 Reverse Stated Count** | other fact का “reverse stated count” other fact से संबंधित “other facts” की संख्या है। |
-| **DR-204 Reverse is Stated** | यदि reverse stated count 0 से अधिक है, तो other fact “reverse is stated” के रूप में दर्ज किया जाता है। |
-| **DR-205 Mirror is Concluded** | यदि निम्नलिखित सभी सही हैं: “symmetric is on” ध्वज लगा हुआ है, “property is symmetric” ध्वज लगा हुआ है, “property is individual” ध्वज लगा हुआ है और “reverse is stated” ध्वज लगा हुआ नहीं है, तो other fact “mirror is concluded” के रूप में दर्ज किया जाता है। |
-| **DR-206 Name** | other property का “name” उसके “label” के समान है। |
-| **DR-207 Value is Individual** | यदि property kind “object” है, तो other property “value is individual” के रूप में दर्ज किया जाता है। |
-| **DR-208 Count of Stated Facts** | other property का “count of stated facts” other property से संबंधित “other facts” की संख्या है। |
-| **DR-209 Name** | property definition का “name” उसके “label” के समान है। |
-| **DR-210 Name** | fact pattern का “name” उसके “fact pattern ID” के समान है। |
-| **DR-211 Name** | page text का “name” उसके “page text ID” के समान है। |
+| **DR-87 Big School is on** | individual का “big school is on” तब सत्य होता है, जब लिंक किए गए “reasoning” का “on” है। |
+| **DR-88 Big School Student is on** | individual का “big school student is on” तब सत्य होता है, जब लिंक किए गए “reasoning” का “on” है। |
+| **DR-89 Empty Building is on** | individual का “empty building is on” तब सत्य होता है, जब लिंक किए गए “reasoning” का “on” है। |
+| **DR-90 Is Big School** | यदि निम्नलिखित सभी सही हैं: “big school is on” ध्वज लगा हुआ है, “school” ध्वज लगा हुआ है और student count कम से कम big school min size है, तो individual “big school” माना जाता है। |
+| **DR-91 Is Empty Building** | यदि निम्नलिखित सभी सही हैं: “empty building is on” ध्वज लगा हुआ है, “school” ध्वज लगा हुआ है और student count 0 है, तो individual “empty building” माना जाता है। |
+| **DR-92 Big School Enrollment Count** | individual का “big school enrollment count” individual के उन “enrollments” की संख्या, जो “school is big” हैं है। |
+| **DR-93 Attends Big School** | यदि निम्नलिखित सभी सही हैं: “big school student is on” ध्वज लगा हुआ है और big school enrollment count 0 से अधिक है, तो individual “big school” की शर्त पूरी करने वाला माना जाता है। |
+| **DR-94 Is Person and School** | यदि निम्नलिखित सभी सही हैं: निम्नलिखित में से कम से कम एक सही है: “person” ध्वज लगा हुआ है या “student” ध्वज लगा हुआ है और “school” ध्वज लगा हुआ है, तो individual “person and school” माना जाता है। |
+| **DR-95 Name** | parenthood का “name” parent label, उसके बाद “ is parent of ”, उसके बाद child label के रूप में गणना किया जाता है। |
+| **DR-96 Parent Label** | parenthood का “parent label” — लिंक किए गए “parent” से लिया जाता है। |
+| **DR-97 Child Label** | parenthood का “child label” — लिंक किए गए “child” से लिया जाता है। |
+| **DR-98 Inverse is on** | parenthood का “inverse is on” तब सत्य होता है, जब लिंक किए गए “reasoning” का “on” है। |
+| **DR-99 Symmetric is on** | parenthood का “symmetric is on” तब सत्य होता है, जब लिंक किए गए “reasoning” का “on” है। |
+| **DR-100 Disjoint is on** | parenthood का “disjoint is on” तब सत्य होता है, जब लिंक किए गए “reasoning” का “on” है। |
+| **DR-101 Parent of Holds** | यदि निम्नलिखित में से कम से कम एक सही है: “stated as parent of” ध्वज लगा हुआ है या निम्नलिखित सभी सही हैं: “inverse is on” ध्वज लगा हुआ है और “stated as child of” ध्वज लगा हुआ है, तो parenthood “parent of holds” के रूप में दर्ज किया जाता है। |
+| **DR-102 Child of Holds** | यदि निम्नलिखित में से कम से कम एक सही है: “stated as child of” ध्वज लगा हुआ है या निम्नलिखित सभी सही हैं: “inverse is on” ध्वज लगा हुआ है और “stated as parent of” ध्वज लगा हुआ है, तो parenthood “child of holds” के रूप में दर्ज किया जाता है। |
+| **DR-103 Parent of is Concluded** | यदि निम्नलिखित सभी सही हैं: “parent of holds” ध्वज लगा हुआ है और “stated as parent of” ध्वज लगा हुआ नहीं है, तो parenthood “parent of is concluded” के रूप में दर्ज किया जाता है। |
+| **DR-104 Child of is Concluded** | यदि निम्नलिखित सभी सही हैं: “child of holds” ध्वज लगा हुआ है और “stated as child of” ध्वज लगा हुआ नहीं है, तो parenthood “child of is concluded” के रूप में दर्ज किया जाता है। |
+| **DR-105 Parent Child Key** | parenthood का “parent child key” parent, उसके बाद “|”, उसके बाद child के रूप में गणना किया जाता है। |
+| **DR-106 Child Parent Key** | parenthood का “child parent key” child, उसके बाद “|”, उसके बाद parent के रूप में गणना किया जाता है। |
+| **DR-107 Spouse As Stated Count** | parenthood का “spouse as stated count” parenthood से संबंधित “marriages” की संख्या है। |
+| **DR-108 Spouse As Mirrored Count** | parenthood का “spouse as mirrored count” parenthood से संबंधित “marriages” की संख्या है। |
+| **DR-109 Parent is Spouse of Child** | यदि निम्नलिखित में से कम से कम एक सही है: spouse as stated count 0 से अधिक है या निम्नलिखित सभी सही हैं: “symmetric is on” ध्वज लगा हुआ है और spouse as mirrored count 0 से अधिक है, तो parenthood “parent is spouse of child” के रूप में दर्ज किया जाता है। |
+| **DR-110 Is Contradiction** | यदि निम्नलिखित सभी सही हैं: “disjoint is on” ध्वज लगा हुआ है, “parent of holds” ध्वज लगा हुआ है और “parent is spouse of child” ध्वज लगा हुआ है, तो parenthood “contradiction” माना जाता है। |
+| **DR-111 Is Self Link** | यदि निम्नलिखित सभी सही हैं: “parent of holds” ध्वज लगा हुआ है और parent child है, तो parenthood “self link” माना जाता है। |
+| **DR-112 Reverse Row Count** | parenthood का “reverse row count” parenthood के उन “parenthoods” की संख्या, जो “parent of holds” हैं है। |
+| **DR-113 Is Reversed** | यदि निम्नलिखित सभी सही हैं: “parent of holds” ध्वज लगा हुआ है, reverse row count 0 से अधिक है और parent child नहीं है, तो parenthood “reversed” माना जाता है। |
+| **DR-114 Name** | marriage का “name” partner a label, उसके बाद “ is spouse of ”, उसके बाद partner b label के रूप में गणना किया जाता है। |
+| **DR-115 Partner a Label** | marriage का “partner a label” — लिंक किए गए “partner a” से लिया जाता है। |
+| **DR-116 Partner B Label** | marriage का “partner b label” — लिंक किए गए “partner b” से लिया जाता है। |
+| **DR-117 Symmetric is on** | marriage का “symmetric is on” तब सत्य होता है, जब लिंक किए गए “reasoning” का “on” है। |
+| **DR-118 Pair Key** | marriage का “pair key” partner a, उसके बाद “|”, उसके बाद partner b के रूप में गणना किया जाता है। |
+| **DR-119 Reverse Key** | marriage का “reverse key” partner b, उसके बाद “|”, उसके बाद partner a के रूप में गणना किया जाता है। |
+| **DR-120 Reverse Stated Count** | marriage का “reverse stated count” marriage से संबंधित “marriages” की संख्या है। |
+| **DR-121 Reverse is Stated** | यदि reverse stated count 0 से अधिक है, तो marriage “reverse is stated” के रूप में दर्ज किया जाता है। |
+| **DR-122 Mirror is Concluded** | यदि निम्नलिखित सभी सही हैं: “symmetric is on” ध्वज लगा हुआ है और “reverse is stated” ध्वज लगा हुआ नहीं है, तो marriage “mirror is concluded” के रूप में दर्ज किया जाता है। |
+| **DR-123 Is Self Link** | यदि partner a partner b है, तो marriage “self link” माना जाता है। |
+| **DR-124 Name** | friendship का “name” friend a label, उसके बाद “ is friend of ”, उसके बाद friend b label के रूप में गणना किया जाता है। |
+| **DR-125 Friend a Label** | friendship का “friend a label” — लिंक किए गए “friend a” से लिया जाता है। |
+| **DR-126 Friend B Label** | friendship का “friend b label” — लिंक किए गए “friend b” से लिया जाता है। |
+| **DR-127 Symmetric is on** | friendship का “symmetric is on” तब सत्य होता है, जब लिंक किए गए “reasoning” का “on” है। |
+| **DR-128 Pair Key** | friendship का “pair key” friend a, उसके बाद “|”, उसके बाद friend b के रूप में गणना किया जाता है। |
+| **DR-129 Reverse Key** | friendship का “reverse key” friend b, उसके बाद “|”, उसके बाद friend a के रूप में गणना किया जाता है। |
+| **DR-130 Reverse Stated Count** | friendship का “reverse stated count” friendship से संबंधित “friendships” की संख्या है। |
+| **DR-131 Reverse is Stated** | यदि reverse stated count 0 से अधिक है, तो friendship “reverse is stated” के रूप में दर्ज किया जाता है। |
+| **DR-132 Mirror is Concluded** | यदि निम्नलिखित सभी सही हैं: “symmetric is on” ध्वज लगा हुआ है और “reverse is stated” ध्वज लगा हुआ नहीं है, तो friendship “mirror is concluded” के रूप में दर्ज किया जाता है। |
+| **DR-133 Is Self Link** | यदि friend a friend b है, तो friendship “self link” माना जाता है। |
+| **DR-134 Name** | enrollment का “name” student label, उसके बाद “ attends ”, उसके बाद school label के रूप में गणना किया जाता है। |
+| **DR-135 Student Label** | enrollment का “student label” — लिंक किए गए “student” से लिया जाता है। |
+| **DR-136 School Label** | enrollment का “school label” — लिंक किए गए “school” से लिया जाता है। |
+| **DR-137 School is Big** | enrollment का “school is big” तब सत्य होता है, जब लिंक किए गए “school” का “big school” है। |
+| **DR-138 Name** | Grandparenthood का “name” निम्नलिखित प्राथमिकता के अनुसार निर्धारित होता है:<br>1. grandparent label, उसके बाद “ is grandparent of ”, उसके बाद grandchild label, यदि “links” ध्वज लगा हुआ है;<br>2. अन्य सभी स्थितियों में, “(”, उसके बाद upper link, उसके बाद “ does not lead to ”, उसके बाद lower link, उसके बाद “)”। |
+| **DR-139 Grandparent** | grandparenthood का “grandparent” — लिंक किए गए “upper link” से लिया जाता है। |
+| **DR-140 Upper Child** | grandparenthood का “upper child” — लिंक किए गए “upper link” से लिया जाता है। |
+| **DR-141 Lower Parent** | grandparenthood का “lower parent” — लिंक किए गए “lower link” से लिया जाता है। |
+| **DR-142 Grandchild** | grandparenthood का “grandchild” — लिंक किए गए “lower link” से लिया जाता है। |
+| **DR-143 Grandparent Label** | grandparenthood का “grandparent label” — लिंक किए गए “upper link” से लिया जाता है। |
+| **DR-144 Grandchild Label** | grandparenthood का “grandchild label” — लिंक किए गए “lower link” से लिया जाता है। |
+| **DR-145 Upper Holds** | grandparenthood का “upper holds” तब सत्य होता है, जब लिंक किए गए “upper link” का “parent of holds” है। |
+| **DR-146 Lower Holds** | grandparenthood का “lower holds” तब सत्य होता है, जब लिंक किए गए “lower link” का “parent of holds” है। |
+| **DR-147 Links** | यदि निम्नलिखित सभी सही हैं: upper child lower parent है और grandparent grandchild नहीं है, तो grandparenthood “” की शर्त पूरी करने वाला माना जाता है। |
+| **DR-148 Chain is on** | grandparenthood का “chain is on” तब सत्य होता है, जब लिंक किए गए “reasoning” का “on” है। |
+| **DR-149 Holds** | यदि निम्नलिखित सभी सही हैं: “links” ध्वज लगा हुआ है, “chain is on” ध्वज लगा हुआ है, “upper holds” ध्वज लगा हुआ है और “lower holds” ध्वज लगा हुआ है, तो grandparenthood “” की शर्त पूरी करने वाला माना जाता है। |
+| **DR-150 Holds Unit** | Grandparenthood का “holds unit” निम्नलिखित प्राथमिकता के अनुसार निर्धारित होता है:<br>1. 1, यदि “holds” ध्वज लगा हुआ है;<br>2. अन्य सभी स्थितियों में, 0। |
+| **DR-151 Pair Key** | Grandparenthood का “pair key” निम्नलिखित प्राथमिकता के अनुसार निर्धारित होता है:<br>1. grandparent, उसके बाद “|isGrandparentOf|”, उसके बाद grandchild, यदि “links” ध्वज लगा हुआ है;<br>2. अन्य सभी स्थितियों में, एक खाली स्ट्रिंग। |
+| **DR-152 First Holding Path** | grandparenthood का “first holding path” grandparenthood के उन “grandparenthoods” पर न्यूनतम “path number”, जो “unit” की शर्त पूरी करते हैं है। |
+| **DR-153 Is Concluded** | यदि निम्नलिखित सभी सही हैं: “holds” ध्वज लगा हुआ है और path number first holding path है, तो grandparenthood “concluded” माना जाता है। |
+| **DR-154 Name** | ancestry का “name” ancestor label, उसके बाद “ is ancestor of ”, उसके बाद descendant label के रूप में गणना किया जाता है। |
+| **DR-155 Ancestor Label** | ancestry का “ancestor label” — लिंक किए गए “ancestor” से लिया जाता है। |
+| **DR-156 Descendant Label** | ancestry का “descendant label” — लिंक किए गए “descendant” से लिया जाता है। |
+| **DR-157 Subproperty is on** | ancestry का “subproperty is on” तब सत्य होता है, जब लिंक किए गए “reasoning” का “on” है। |
+| **DR-158 Pair Key** | ancestry का “pair key” ancestor, उसके बाद “|”, उसके बाद descendant के रूप में गणना किया जाता है। |
+| **DR-159 Holding Parenthood Count** | ancestry का “holding parenthood count” ancestry के उन “parenthoods” की संख्या, जो “parent of holds” हैं है। |
+| **DR-160 Follows From Parenthood** | यदि निम्नलिखित सभी सही हैं: “subproperty is on” ध्वज लगा हुआ है और holding parenthood count 0 से अधिक है, तो ancestry “from parenthood” की शर्त पूरी करने वाला माना जाता है। |
+| **DR-161 Holds Directly** | यदि निम्नलिखित में से कम से कम एक सही है: “stated” ध्वज लगा हुआ है या “follows from parenthood” ध्वज लगा हुआ है, तो ancestry “directly” की शर्त पूरी करने वाला माना जाता है। |
+| **DR-162 Count of Paths in Round1** | ancestry का “count of paths in round1” ancestry से संबंधित “ancestry paths” पर कुल “fires in round1 unit” है। |
+| **DR-163 Holds After Round1** | यदि निम्नलिखित में से कम से कम एक सही है: “holds directly” ध्वज लगा हुआ है या count of paths in round1 0 से अधिक है, तो ancestry “after round1” की शर्त पूरी करने वाला माना जाता है। |
+| **DR-164 Count of Paths in Round2** | ancestry का “count of paths in round2” ancestry से संबंधित “ancestry paths” पर कुल “fires in round2 unit” है। |
+| **DR-165 Holds After Round2** | यदि निम्नलिखित में से कम से कम एक सही है: “holds after round1” ध्वज लगा हुआ है या count of paths in round2 0 से अधिक है, तो ancestry “after round2” की शर्त पूरी करने वाला माना जाता है। |
+| **DR-166 Count of Paths in Round3** | ancestry का “count of paths in round3” ancestry से संबंधित “ancestry paths” पर कुल “fires in round3 unit” है। |
+| **DR-167 Holds After Round3** | यदि निम्नलिखित में से कम से कम एक सही है: “holds after round2” ध्वज लगा हुआ है या count of paths in round3 0 से अधिक है, तो ancestry “after round3” की शर्त पूरी करने वाला माना जाता है। |
+| **DR-168 Holds** | ancestry “” की शर्त पूरी करने वाला माना जाता है, केवल तभी जब ancestry “after round3” की शर्त पूरी करने वाला माना जाता है। |
+| **DR-169 Is Concluded** | यदि निम्नलिखित सभी सही हैं: “holds” ध्वज लगा हुआ है और “stated” ध्वज लगा हुआ नहीं है, तो ancestry “concluded” माना जाता है। |
+| **DR-170 Is Concluded From Parenthood** | यदि निम्नलिखित सभी सही हैं: “concluded” ध्वज लगा हुआ है और “follows from parenthood” ध्वज लगा हुआ है, तो ancestry “concluded from parenthood” माना जाता है। |
+| **DR-171 Is Concluded Through Others** | यदि निम्नलिखित सभी सही हैं: “concluded” ध्वज लगा हुआ है और “follows from parenthood” ध्वज लगा हुआ नहीं है, तो ancestry “concluded through others” माना जाता है। |
+| **DR-172 Count of Pending Paths** | ancestry का “count of pending paths” ancestry से संबंधित “ancestry paths” पर कुल “pending unit” है। |
+| **DR-173 Is Pending** | यदि count of pending paths 0 से अधिक है, तो ancestry “pending” माना जाता है। |
+| **DR-174 Name** | ancestry path का “name” ancestor label, उसके बाद “ is ancestor of ”, उसके बाद descendant label, उसके बाद “ through ”, उसके बाद middle label के रूप में गणना किया जाता है। |
+| **DR-175 Ancestor Label** | ancestry path का “ancestor label” — लिंक किए गए “upper” से लिया जाता है। |
+| **DR-176 Middle Label** | ancestry path का “middle label” लिंक किए गए “upper” का “descendant label” है। |
+| **DR-177 Descendant Label** | ancestry path का “descendant label” — लिंक किए गए “lower” से लिया जाता है। |
+| **DR-178 Transitive is on** | ancestry path का “transitive is on” तब सत्य होता है, जब लिंक किए गए “reasoning” का “on” है। |
+| **DR-179 Upper Holds Directly** | ancestry path का “upper holds directly” तब सत्य होता है, जब लिंक किए गए “upper” का “holds directly” है। |
+| **DR-180 Lower Holds Directly** | ancestry path का “lower holds directly” तब सत्य होता है, जब लिंक किए गए “lower” का “holds directly” है। |
+| **DR-181 Upper Holds After Round1** | ancestry path का “upper holds after round1” तब सत्य होता है, जब लिंक किए गए “upper” का “holds after round1” है। |
+| **DR-182 Lower Holds After Round1** | ancestry path का “lower holds after round1” तब सत्य होता है, जब लिंक किए गए “lower” का “holds after round1” है। |
+| **DR-183 Upper Holds After Round2** | ancestry path का “upper holds after round2” तब सत्य होता है, जब लिंक किए गए “upper” का “holds after round2” है। |
+| **DR-184 Lower Holds After Round2** | ancestry path का “lower holds after round2” तब सत्य होता है, जब लिंक किए गए “lower” का “holds after round2” है। |
+| **DR-185 Upper Holds** | ancestry path का “upper holds” तब सत्य होता है, जब लिंक किए गए “upper” का “holds” है। |
+| **DR-186 Lower Holds** | ancestry path का “lower holds” तब सत्य होता है, जब लिंक किए गए “lower” का “holds” है। |
+| **DR-187 Whole Holds** | ancestry path का “whole holds” तब सत्य होता है, जब लिंक किए गए “whole” का “holds” है। |
+| **DR-188 Fires in Round1 Unit** | Ancestry path का “fires in round1 unit” निम्नलिखित प्राथमिकता के अनुसार निर्धारित होता है:<br>1. 1, यदि निम्नलिखित सभी सही हैं: “transitive is on” ध्वज लगा हुआ है, “upper holds directly” ध्वज लगा हुआ है और “lower holds directly” ध्वज लगा हुआ है;<br>2. अन्य सभी स्थितियों में, 0। |
+| **DR-189 Fires in Round2 Unit** | Ancestry path का “fires in round2 unit” निम्नलिखित प्राथमिकता के अनुसार निर्धारित होता है:<br>1. 1, यदि निम्नलिखित सभी सही हैं: “transitive is on” ध्वज लगा हुआ है, “upper holds after round1” ध्वज लगा हुआ है और “lower holds after round1” ध्वज लगा हुआ है;<br>2. अन्य सभी स्थितियों में, 0। |
+| **DR-190 Fires in Round3 Unit** | Ancestry path का “fires in round3 unit” निम्नलिखित प्राथमिकता के अनुसार निर्धारित होता है:<br>1. 1, यदि निम्नलिखित सभी सही हैं: “transitive is on” ध्वज लगा हुआ है, “upper holds after round2” ध्वज लगा हुआ है और “lower holds after round2” ध्वज लगा हुआ है;<br>2. अन्य सभी स्थितियों में, 0। |
+| **DR-191 Pending Unit** | Ancestry path का “pending unit” निम्नलिखित प्राथमिकता के अनुसार निर्धारित होता है:<br>1. 1, यदि निम्नलिखित सभी सही हैं: “transitive is on” ध्वज लगा हुआ है, “upper holds” ध्वज लगा हुआ है, “lower holds” ध्वज लगा हुआ है और “whole holds” ध्वज लगा हुआ नहीं है;<br>2. अन्य सभी स्थितियों में, 0। |
+| **DR-192 Name** | grade level record का “name” individual label, उसके बाद “ has grade level ”, उसके बाद grade level के रूप में गणना किया जाता है। |
+| **DR-193 Individual Label** | grade level record का “individual label” — लिंक किए गए “individual” से लिया जाता है। |
+| **DR-194 Individual Latest Seq** | grade level record का “individual latest seq” लिंक किए गए “individual” का “latest grade level seq” है। |
+| **DR-195 Is Current** | यदि निम्नलिखित सभी सही हैं: “on” ध्वज लगा हुआ है और stated seq individual latest seq है, तो grade level record “current” माना जाता है। |
+| **DR-196 Name** | role record का “name” individual label, उसके बाद “ has role ”, उसके बाद role के रूप में गणना किया जाता है। |
+| **DR-197 Individual Label** | role record का “individual label” — लिंक किए गए “individual” से लिया जाता है। |
+| **DR-198 Individual Latest Seq** | role record का “individual latest seq” लिंक किए गए “individual” का “latest role seq” है। |
+| **DR-199 Is Current** | यदि निम्नलिखित सभी सही हैं: “on” ध्वज लगा हुआ है और stated seq individual latest seq है, तो role record “current” माना जाता है। |
+| **DR-200 Name** | other fact का “name” subject, उसके बाद एक रिक्त स्थान, उसके बाद property, उसके बाद एक रिक्त स्थान, उसके बाद object text के रूप में गणना किया जाता है। |
+| **DR-201 Symmetric is on** | other fact का “symmetric is on” तब सत्य होता है, जब लिंक किए गए “reasoning” का “on” है। |
+| **DR-202 Property is Symmetric** | other fact का “property is symmetric” तब सत्य होता है, जब लिंक किए गए “property” का “symmetric” है। |
+| **DR-203 Property is Individual** | other fact का “property is individual” तब सत्य होता है, जब लिंक किए गए “property” का “individual” है। |
+| **DR-204 Pair Key** | other fact का “pair key” property, उसके बाद “|”, उसके बाद subject, उसके बाद “|”, उसके बाद object text के रूप में गणना किया जाता है। |
+| **DR-205 Reverse Key** | other fact का “reverse key” property, उसके बाद “|”, उसके बाद object text, उसके बाद “|”, उसके बाद subject के रूप में गणना किया जाता है। |
+| **DR-206 Reverse Stated Count** | other fact का “reverse stated count” other fact से संबंधित “other facts” की संख्या है। |
+| **DR-207 Reverse is Stated** | यदि reverse stated count 0 से अधिक है, तो other fact “reverse is stated” के रूप में दर्ज किया जाता है। |
+| **DR-208 Mirror is Concluded** | यदि निम्नलिखित सभी सही हैं: “symmetric is on” ध्वज लगा हुआ है, “property is symmetric” ध्वज लगा हुआ है, “property is individual” ध्वज लगा हुआ है और “reverse is stated” ध्वज लगा हुआ नहीं है, तो other fact “mirror is concluded” के रूप में दर्ज किया जाता है। |
+| **DR-209 Name** | other property का “name” उसके “label” के समान है। |
+| **DR-210 Value is Individual** | यदि property kind “object” है, तो other property “value is individual” के रूप में दर्ज किया जाता है। |
+| **DR-211 Count of Stated Facts** | other property का “count of stated facts” other property से संबंधित “other facts” की संख्या है। |
+| **DR-212 Name** | property definition का “name” उसके “label” के समान है। |
+| **DR-213 Name** | street feature का “name” उसके “label” के समान है। |
+| **DR-214 Name** | fact pattern का “name” उसके “fact pattern ID” के समान है। |
+| **DR-215 Name** | page text का “name” उसके “page text ID” के समान है। |
 
 ## 5 स्कीमा तक अनुरेखणीयता
 
@@ -1114,10 +1154,13 @@ _व्यंजक स्तंभ दस्तावेज़ीकरण स�
 | **Individuals.MirroredFriendCount** | समुच्चय | `Count(Friendships via FriendB)` |
 | **Individuals.FriendCount** | सूत्र | `StatedFriendCount + MirroredFriendCount` |
 | **Individuals.BigSchoolMinSize** | संदर्भ-मान | `Lookup(Reasoning.BigSchoolMinSize via Reasoning)` |
-| **Individuals.IsBigSchool** | सूत्र | `If(And(IsSchool, StudentCount >= BigSchoolMinSize), True())` |
-| **Individuals.IsEmptyBuilding** | सूत्र | `If(And(IsSchool, StudentCount = 0), True())` |
+| **Individuals.BigSchoolIsOn** | संदर्भ-मान | `Lookup(Reasoning.BigSchoolIsOn via Reasoning)` |
+| **Individuals.BigSchoolStudentIsOn** | संदर्भ-मान | `Lookup(Reasoning.BigSchoolStudentIsOn via Reasoning)` |
+| **Individuals.EmptyBuildingIsOn** | संदर्भ-मान | `Lookup(Reasoning.EmptyBuildingIsOn via Reasoning)` |
+| **Individuals.IsBigSchool** | सूत्र | `If(And(BigSchoolIsOn, IsSchool, StudentCount >= BigSchoolMinSize), True())` |
+| **Individuals.IsEmptyBuilding** | सूत्र | `If(And(EmptyBuildingIsOn, IsSchool, StudentCount = 0), True())` |
 | **Individuals.BigSchoolEnrollmentCount** | समुच्चय | `Count(Enrollments via Student)` |
-| **Individuals.AttendsBigSchool** | सूत्र | `If(BigSchoolEnrollmentCount > 0, True())` |
+| **Individuals.AttendsBigSchool** | सूत्र | `If(And(BigSchoolStudentIsOn, BigSchoolEnrollmentCount > 0), True())` |
 | **Individuals.IsPersonAndSchool** | सूत्र | `If(And(Or(IsPerson, IsStudent), IsSchool), True())` |
 | **Parenthoods.Name** | सूत्र | `Concat(ParentLabel, " is parent of ", ChildLabel)` |
 | **Parenthoods.ParentLabel** | संदर्भ-मान | `Lookup(Individuals.Label via Parent)` |
@@ -1237,6 +1280,7 @@ _व्यंजक स्तंभ दस्तावेज़ीकरण स�
 | **OtherProperties.ValueIsIndividual** | सूत्र | `If(PropertyKind = "object", True())` |
 | **OtherProperties.CountOfStatedFacts** | समुच्चय | `Count(OtherFacts via Property)` |
 | **PropertyDefinitions.Name** | सूत्र | `Label` |
+| **StreetFeatures.Name** | सूत्र | `Label` |
 | **FactPatterns.Name** | सूत्र | `FactPatternId` |
 | **PageTexts.Name** | सूत्र | `PageTextId` |
 

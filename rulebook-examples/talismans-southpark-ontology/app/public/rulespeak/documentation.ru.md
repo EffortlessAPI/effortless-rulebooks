@@ -20,6 +20,9 @@ _Jessica Talisman's South Park Ontology Explainer, as a rulebook: the page's ten
 | No Conclusions Text | Определённый атрибут. | _Message shown when the selected facts and rules add no conclusion._ |
 | Rounds | Определённый атрибут. | _How many times over every rule is applied (tools/set-rounds.py writes the fields of each round and this number)._ |
 | Big School Min Size | Определённый атрибут. | _How many students a school needs to be a big school (the town reads it: a big school has at least this many). A setting of the world, never a line of code; the town model holds the same number in its Reasoning table._ |
+| Big School is on | Истинно, когда пустая строка. | _The town's switch of the defined class Big school; carried to the town's Reasoning.BigSchoolIsOn as BigSchoolMinSize is, so it is part of a version._ |
+| Big School Student is on | Истинно, когда пустая строка. | _The town's switch of the defined class At a big school; carried to the town's Reasoning.BigSchoolStudentIsOn as BigSchoolMinSize is, so it is part of a version._ |
+| Empty Building is on | Истинно, когда пустая строка. | _The town's switch of the defined class Empty building; carried to the town's Reasoning.EmptyBuildingIsOn as BigSchoolMinSize is, so it is part of a version._ |
 | Name | Совпадает с label. | _Order 1. Display name of the graph._ |
 | Count of Stated Facts | Сумма «in effect unit» по записям «statements», связанным с graph. | _Order 5. Facts that are switched on and in effect._ |
 | Count of Conclusions | Сумма «conclusion unit» по записям «statements», связанным с graph. | _Order 18. Facts that hold only because an enabled rule concluded them._ |
@@ -41,9 +44,9 @@ _Jessica Talisman's South Park Ontology Explainer, as a rulebook: the page's ten
 <details open>
 <summary>Примеры данных</summary>
 
-| Label | Literal Quote | Literal Type Marker | Built in Source Text | User Source Text | No Conclusions Text | Rounds | Big School Min Size | Name ƒ | Count of Stated Facts ƒ | Count of Conclusions ƒ | Count of Violations ƒ | Is Consistent ƒ | Count of Pending Conclusions ƒ | Is Complete ƒ | Conclusions Message ƒ | Count of Facts to Add ƒ | Has Facts to Add ƒ | Next Fact Sort Order ƒ | Max Activation Seq ƒ | Next Activation Seq ƒ | Max Listed Sort Order ƒ | Next Listed Sort Order ƒ | Max Sort Order ƒ | Next Candidate Sort Order ƒ |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| South Park | " | ^^ | Stated as a teaching example on this page. | Stated by you on this page. | These facts and selected rules add no further conclusions. Try another fact or rule. | 3 | 2 | South Park | 22 | 20 | 0 | true | 0 | true | — | 0 | false | 0 | 22 | 23 | 22 | 23 | 100475 | 100476 |
+| Label | Literal Quote | Literal Type Marker | Built in Source Text | User Source Text | No Conclusions Text | Rounds | Big School Min Size | Big School is on | Big School Student is on | Empty Building is on | Name ƒ | Count of Stated Facts ƒ | Count of Conclusions ƒ | Count of Violations ƒ | Is Consistent ƒ | Count of Pending Conclusions ƒ | Is Complete ƒ | Conclusions Message ƒ | Count of Facts to Add ƒ | Has Facts to Add ƒ | Next Fact Sort Order ƒ | Max Activation Seq ƒ | Next Activation Seq ƒ | Max Listed Sort Order ƒ | Next Listed Sort Order ƒ | Max Sort Order ƒ | Next Candidate Sort Order ƒ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| South Park | " | ^^ | Stated as a teaching example on this page. | Stated by you on this page. | These facts and selected rules add no further conclusions. Try another fact or rule. | 3 | 2 | true | true | true | South Park | 22 | 20 | 0 | true | 0 | true | — | 0 | false | 0 | 22 | 23 | 22 | 23 | 100475 | 100476 |
 
 _ƒ обозначает вычисляемый столбец._
 
@@ -485,6 +488,7 @@ _ƒ обозначает вычисляемый столбец._
 | Layout | Определённый атрибут. | _The node layout the graph returns to; blank keeps the current positions._ |
 | Clears Selection | Истинно, когда пустая строка. | _Clears the selected node or line._ |
 | Clears Form Message | Истинно, когда пустая строка. | _Clears the Add fact form's message._ |
+| Everyone Leaves | Истинно, когда пустая строка. | _Every individual leaves the town when this scenario runs (the whole cast, as Leave town did); their facts go with them. Undo brings them back._ |
 | Name | Совпадает с label. | _Order 1. The button's text._ |
 | Graph Has Facts to Add | Истинно, когда связанный «graph» имеет «facts to add». | _Order 7. Whether a listed fact can still be added._ |
 | Is Available | Истинно, когда выполняется хотя бы одно из следующего: fact baseline не равно «next» или признак «graph has facts to add» установлен. | _Order 8. False only for Add next fact once every listed fact is in effect._ |
@@ -492,11 +496,11 @@ _ƒ обозначает вычисляемый столбец._
 <details open>
 <summary>Примеры данных</summary>
 
-| Label | Note | Sort Order | Button Group | Is Primary | Fact Baseline | Layout | Clears Selection | Clears Form Message | Name ƒ | Graph Has Facts to Add ƒ | Is Available ƒ |
-|---|---|---|---|---|---|---|---|---|---|---|---|
-| Move Stan to grade 5 | This imagined change updates Stan’s grade to 5. His identifier, Person statement and family links stay the same. His other selected details are unchanged. | 1 | stan | false | keep | — | true | true | Move Stan to grade 5 | false | true |
-| Stan leaves school | This imagined change clears Stan’s current school details. His identifier, Person statement and family links remain. Removing a current fact does not say that its opposite is true; school history needs dates. | 2 | stan | false | keep | — | true | true | Stan leaves school | false | true |
-| Add next fact | — | 3 | facts | true | next | — | false | false | Add next fact | false | false |
+| Label | Note | Sort Order | Button Group | Is Primary | Fact Baseline | Layout | Clears Selection | Clears Form Message | Everyone Leaves | Name ƒ | Graph Has Facts to Add ƒ | Is Available ƒ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Move Stan to grade 5 | This imagined change updates Stan’s grade to 5. His identifier, Person statement and family links stay the same. His other selected details are unchanged. | 1 | stan | false | keep | — | true | true | false | Move Stan to grade 5 | false | true |
+| Stan leaves school | This imagined change clears Stan’s current school details. His identifier, Person statement and family links remain. Removing a current fact does not say that its opposite is true; school history needs dates. | 2 | stan | false | keep | — | true | true | false | Stan leaves school | false | true |
+| Add next fact | — | 3 | facts | true | next | — | false | false | false | Add next fact | false | false |
 
 _ƒ обозначает вычисляемый столбец._
 
@@ -564,6 +568,27 @@ _ƒ обозначает вычисляемый столбец._
 | false | basic-town:hasFavoriteColor |
 | false | basic-town:hasAddress |
 | false | basic-town:isJuggler |
+
+_ƒ обозначает вычисляемый столбец._
+
+</details>
+
+| Термин | Описание | Пояснение |
+|------|-------------|-------------------|
+| **Scenario Class Setting** | A defined class (a switch of the Graphs row) a scenario switches on or off, as ScenarioRuleSettings switches a rule. | — |
+| Scenario | Определённый атрибут. | _The scenario that sets it._ |
+| Switch Field | Определённый атрибут. | _The field of the one Graphs row that switches a defined class (BigSchoolIsOn, BigSchoolStudentIsOn, EmptyBuildingIsOn)._ |
+| Is on | Истинно, когда пустая строка. | _Whether the scenario leaves the class switched on._ |
+| Name | Совпадает с scenario class setting ID. | _The row's key._ |
+
+<details open>
+<summary>Примеры данных</summary>
+
+| Switch Field | Is on | Name ƒ |
+|---|---|---|
+| BigSchoolIsOn | false | basic-town:BigSchoolIsOn |
+| BigSchoolStudentIsOn | false | basic-town:BigSchoolStudentIsOn |
+| EmptyBuildingIsOn | false | basic-town:EmptyBuildingIsOn |
 
 _ƒ обозначает вычисляемый столбец._
 
@@ -1110,6 +1135,7 @@ _ƒ обозначает вычисляемый столбец._
 - **scenario rule setting** ссылается ровно на один **rule**
 - **scenario property setting** ссылается ровно на один **scenario**
 - **scenario property setting** ссылается ровно на один **property**
+- **scenario class setting** ссылается ровно на один **scenario**
 - **scenario departure** ссылается ровно на один **scenario**
 - **ERB table** может ссылаться на один **ERB table**
 - **ERB field** может ссылаться на один **ERB table**
@@ -1141,7 +1167,7 @@ _Оперативные правила формулируют, что бизне
 
 ### Структурные ограничения (из схемы)
 
-- Graph **обязан** иметь label; literal quote; literal type marker; built in source text; user source text; no conclusions text; rounds; и big school min size.
+- Graph **обязан** иметь label; literal quote; literal type marker; built in source text; user source text; no conclusions text; rounds; и big school min size, а также фиксировать то, он является «on» ли; то, он является «on» ли; и то, он является «on» ли.
 - Rule **обязан** иметь label; explanation; и sort order, а также фиксировать то, он является «enabled» ли и то, он является «addition» ли.
 - Firing kind **обязан** ссылаться ровно на один «rule».
 - Firing kind **обязан** иметь wording и sort order.
@@ -1172,7 +1198,7 @@ _Оперативные правила формулируют, что бизне
 - Competency question **обязан** ссылаться ровно на один «thing» в роли «object».
 - Competency question **обязан** иметь question; expected; rules on; source; и sort order.
 - Scenario **обязан** ссылаться ровно на один «graph».
-- Scenario **обязан** иметь label; sort order; button group; и fact baseline, а также фиксировать то, он является «primary» ли; то, он является «clears selection» ли; и то, он является «clears form message» ли.
+- Scenario **обязан** иметь label; sort order; button group; и fact baseline, а также фиксировать то, он является «primary» ли; то, он является «clears selection» ли; то, он является «clears form message» ли; и то, он является «everyone leaves» ли.
 - Scenario fact change **обязан** ссылаться ровно на один «scenario».
 - Scenario fact change **обязан** ссылаться ровно на один «thing» в роли «subject».
 - Scenario fact change **обязан** ссылаться ровно на один «property».
@@ -1183,6 +1209,8 @@ _Оперативные правила формулируют, что бизне
 - Scenario property setting **обязан** ссылаться ровно на один «scenario».
 - Scenario property setting **обязан** ссылаться ровно на один «property».
 - Scenario property setting **обязан** фиксировать то, он является «defined» ли.
+- Scenario class setting **обязан** ссылаться ровно на один «scenario».
+- Scenario class setting **обязан** иметь switch field, а также фиксировать то, он является «on» ли.
 - Scenario departure **обязан** ссылаться ровно на один «scenario».
 - Scenario departure **обязан** иметь thing.
 - Node layout **обязан** иметь layout; node key; x; и y.
@@ -1353,15 +1381,16 @@ _Все утверждения выражают истины предметно�
 | **DR-149 Name** | Scenario fact change: «name» совпадает с scenario fact change ID. |
 | **DR-150 Name** | Scenario rule setting: «name» совпадает с scenario rule setting ID. |
 | **DR-151 Name** | Scenario property setting: «name» совпадает с scenario property setting ID. |
-| **DR-152 Name** | Scenario departure: «name» совпадает с scenario departure ID. |
-| **DR-153 Name** | Node layout: «name» совпадает с node layout ID. |
-| **DR-154 Name** | Layout slot: «name» совпадает с layout slot ID. |
-| **DR-155 Name** | Page text: «name» совпадает с page text ID. |
-| **DR-156 Name** | Engine: «name» совпадает с label. |
-| **DR-157 Name** | Rulebook tool: «name» совпадает с label. |
-| **DR-158 Name** | Stop: «name» совпадает с label. |
-| **DR-159 Name** | Rulebook version: «name» вычисляется как «v», затем number. |
-| **DR-160 Name** | Rulebook edit: «name» вычисляется как table name, затем пробел, затем row key. |
+| **DR-152 Name** | Scenario class setting: «name» совпадает с scenario class setting ID. |
+| **DR-153 Name** | Scenario departure: «name» совпадает с scenario departure ID. |
+| **DR-154 Name** | Node layout: «name» совпадает с node layout ID. |
+| **DR-155 Name** | Layout slot: «name» совпадает с layout slot ID. |
+| **DR-156 Name** | Page text: «name» совпадает с page text ID. |
+| **DR-157 Name** | Engine: «name» совпадает с label. |
+| **DR-158 Name** | Rulebook tool: «name» совпадает с label. |
+| **DR-159 Name** | Stop: «name» совпадает с label. |
+| **DR-160 Name** | Rulebook version: «name» вычисляется как «v», затем number. |
+| **DR-161 Name** | Rulebook edit: «name» вычисляется как table name, затем пробел, затем row key. |
 
 ## 5 Прослеживаемость к схеме
 
@@ -1521,6 +1550,7 @@ _Колонка выражения — определение правила в 
 | **ScenarioFactChanges.Name** | формула | `ScenarioFactChangeId` |
 | **ScenarioRuleSettings.Name** | формула | `ScenarioRuleSettingId` |
 | **ScenarioPropertySettings.Name** | формула | `ScenarioPropertySettingId` |
+| **ScenarioClassSettings.Name** | формула | `ScenarioClassSettingId` |
 | **ScenarioDepartures.Name** | формула | `ScenarioDepartureId` |
 | **NodeLayouts.Name** | формула | `NodeLayoutId` |
 | **LayoutSlots.Name** | формула | `LayoutSlotId` |

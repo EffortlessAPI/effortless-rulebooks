@@ -15,6 +15,9 @@ _Jessica Talisman's South Park ontology as an ordinary rulebook: Schema, Data, L
 | Name | Совпадает с label. | _The world's name._ |
 | Label | Определённый атрибут. | _The name the page shows._ |
 | Big School Min Size | Определённый атрибут. | _A setting of the town: a school with at least this many students is a big school._ |
+| Big School is on | Истинно, когда пустая строка. | _The switch of the defined class Big school. Off, no school is big, whatever the count: the facts stay._ |
+| Big School Student is on | Истинно, когда пустая строка. | _The switch of the defined class At a big school (BigSchoolStudent). Off, nobody is at a big school._ |
+| Empty Building is on | Истинно, когда пустая строка. | _The switch of the defined class Empty building, the town's own (closed world: a school nobody attends). Off, no building is empty._ |
 | Inverse is on | Истинно, когда пустая строка. | _Her Inverse rule: a parenthood stated from one end is also true from the other._ |
 | Symmetric is on | Истинно, когда пустая строка. | _Her Symmetric rule: a marriage or a friendship is true for both people._ |
 | Chain is on | Истинно, когда пустая строка. | _Her Property chain rule: a parent of a parent is a grandparent._ |
@@ -64,9 +67,9 @@ _Jessica Talisman's South Park ontology as an ordinary rulebook: Schema, Data, L
 <details open>
 <summary>Примеры данных</summary>
 
-| Name ƒ | Label | Big School Min Size | Inverse is on | Symmetric is on | Chain is on | Domain Range is on | Disjoint is on | Subproperty is on | Transitive is on | Subclass is on | Count of People ƒ | Count of Schools ƒ | Count of Stated Parent of ƒ | Count of Stated Child of ƒ | Count of Stated Marriages ƒ | Count of Stated Friendships ƒ | Count of Stated Enrollments ƒ | Count of Stated Individual Facts ƒ | Count of Current Grade Levels ƒ | Count of Current Roles ƒ | Count of Other Facts ƒ | Count of Stated Ancestries ƒ | Count of Stated Facts ƒ | Count of Child of Conclusions ƒ | Count of Parent of Conclusions ƒ | Count of Mirrored Marriages ƒ | Count of Mirrored Friendships ƒ | Count of Mirrored Other Facts ƒ | Count of Grandparent Conclusions ƒ | Count of Person Conclusions ƒ | Count of Student Conclusions ƒ | Count of School Conclusions ƒ | Count of Ancestors From Parenthoods ƒ | Count of Ancestors Through Others ƒ | Count of Conclusions ƒ | Count of Contradictions ƒ | Count of Person Schools ƒ | Count of Axiom Violations ƒ | Count of Self Friendships ƒ | Count of Self Marriages ƒ | Count of Reversed Parenthoods ƒ | Count of Self Parenthoods ƒ | Count of Big Schools ƒ | Is Consistent ƒ | Count of Pending Ancestries ƒ | Is Complete ƒ | Summary ƒ |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| South Park | South Park | 2 | true | true | true | true | true | true | true | true | 1 | 2 | 3 | 0 | 1 | 1 | 1 | 3 | 1 | 1 | 11 | 0 | 22 | 3 | 0 | 1 | 1 | 1 | 2 | 0 | 1 | 1 | 3 | 2 | 15 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | true | 0 | true | 22 stated facts, 15 conclusions, 0 contradictions |
+| Name ƒ | Label | Big School Min Size | Big School is on | Big School Student is on | Empty Building is on | Inverse is on | Symmetric is on | Chain is on | Domain Range is on | Disjoint is on | Subproperty is on | Transitive is on | Subclass is on | Count of People ƒ | Count of Schools ƒ | Count of Stated Parent of ƒ | Count of Stated Child of ƒ | Count of Stated Marriages ƒ | Count of Stated Friendships ƒ | Count of Stated Enrollments ƒ | Count of Stated Individual Facts ƒ | Count of Current Grade Levels ƒ | Count of Current Roles ƒ | Count of Other Facts ƒ | Count of Stated Ancestries ƒ | Count of Stated Facts ƒ | Count of Child of Conclusions ƒ | Count of Parent of Conclusions ƒ | Count of Mirrored Marriages ƒ | Count of Mirrored Friendships ƒ | Count of Mirrored Other Facts ƒ | Count of Grandparent Conclusions ƒ | Count of Person Conclusions ƒ | Count of Student Conclusions ƒ | Count of School Conclusions ƒ | Count of Ancestors From Parenthoods ƒ | Count of Ancestors Through Others ƒ | Count of Conclusions ƒ | Count of Contradictions ƒ | Count of Person Schools ƒ | Count of Axiom Violations ƒ | Count of Self Friendships ƒ | Count of Self Marriages ƒ | Count of Reversed Parenthoods ƒ | Count of Self Parenthoods ƒ | Count of Big Schools ƒ | Is Consistent ƒ | Count of Pending Ancestries ƒ | Is Complete ƒ | Summary ƒ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| South Park | South Park | 2 | true | true | true | true | true | true | true | true | true | true | true | 1 | 2 | 3 | 0 | 1 | 1 | 1 | 3 | 1 | 1 | 11 | 0 | 22 | 3 | 0 | 1 | 1 | 1 | 2 | 0 | 1 | 1 | 3 | 2 | 15 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | true | 0 | true | 22 stated facts, 15 conclusions, 0 contradictions |
 
 _ƒ обозначает вычисляемый столбец._
 
@@ -152,20 +155,23 @@ _ƒ обозначает вычисляемый столбец._
 | Mirrored Friend Count | Число записей «friendships» (individual), которые являются «mirror is concluded». | _Friendships stated by the other friend that the Symmetric rule mirrors to this one._ |
 | Friend Count | Вычисляется как stated friend count плюс mirrored friend count. | _The is friend of links this individual's card lists: the friendships it stated, and those stated by the other friend that the Symmetric rule concludes for it._ |
 | Big School Min Size | Берётся из связанного «reasoning». | _The town's setting BigSchoolMinSize, from the one Reasoning row._ |
-| Is Big School | Истинно, когда выполняется всё следующее: признак «school» установлен и student count не меньше big school min size. | _A big school: a school with at least as many students as the town's setting (each who attends it is a Student, by the domain of attends). Open world: TRUE, or not known._ |
-| Is Empty Building | Истинно, когда выполняется всё следующее: признак «school» установлен и student count равно 0. | _An empty building: a school nobody attends. Defined by the town from what is stated, so it follows the students, and never stated._ |
+| Big School is on | Истинно, когда связанный «reasoning» является «on». | _Whether the class Big school is switched on, from the one Reasoning row._ |
+| Big School Student is on | Истинно, когда связанный «reasoning» является «on». | _Whether the class At a big school is switched on, from the one Reasoning row._ |
+| Empty Building is on | Истинно, когда связанный «reasoning» является «on». | _Whether the class Empty building is switched on, from the one Reasoning row._ |
+| Is Big School | Истинно, когда выполняется всё следующее: признак «big school is on» установлен; признак «school» установлен; и student count не меньше big school min size. | _A big school: a school with at least as many students as the town's setting (each who attends it is a Student, by the domain of attends). Open world: TRUE, or not known. Switched off as a class by the one Reasoning row (BigSchoolIsOn): then never TRUE._ |
+| Is Empty Building | Истинно, когда выполняется всё следующее: признак «empty building is on» установлен; признак «school» установлен; и student count равно 0. | _An empty building: a school nobody attends. Defined by the town from what is stated, so it follows the students, and never stated. Switched off as a class by the one Reasoning row (EmptyBuildingIsOn): then never TRUE._ |
 | Big School Enrollment Count | Число записей «enrollments» (individual), которые являются «school is big». | _How many big schools this individual attends._ |
-| Attends Big School | Истинно, когда big school enrollment count больше 0. | _Attends at least one big school._ |
+| Attends Big School | Истинно, когда выполняется всё следующее: признак «big school student is on» установлен и big school enrollment count больше 0. | _Attends at least one big school. Switched off as a class by the one Reasoning row (BigSchoolStudentIsOn): then never TRUE._ |
 | Is Person and School | Истинно, когда выполняется всё следующее: выполняется хотя бы одно из следующего: признак «person» установлен или признак «student» установлен и признак «school» установлен. | _A contradiction: nothing is both a person and a school (the classes are disjoint, and a Student is a kind of Person, so a student that is a school counts too)._ |
 
 <details open>
 <summary>Примеры данных</summary>
 
-| Name ƒ | Label | Sort Order | Portrait Image ƒ | Portrait Name ƒ | Portrait Page ƒ | Symmetric is on ƒ | Domain Range is on ƒ | Subclass is on ƒ | Is Asserted Person | Is Asserted School | Is Asserted Student | Age | Has Age ƒ | Stated Fact Count ƒ | Count of Grade Level Records ƒ | Latest Grade Level Seq ƒ | Latest Grade Level Record ƒ | Has Grade Level ƒ | Current Grade Level Record ƒ | Grade Level ƒ | Count of Role Records ƒ | Latest Role Seq ƒ | Latest Role Record ƒ | Has Role ƒ | Current Role Record ƒ | Role ƒ | School Count ƒ | Student Count ƒ | Has Student Evidence ƒ | Is Student by Domain ƒ | Is Student ƒ | Is Student Concluded ƒ | Is Person by Subclass ƒ | Is Person ƒ | Is Person Concluded ƒ | Is School by Range ƒ | Is School ƒ | Is School Concluded ƒ | Classes ƒ | Child Count ƒ | Parent Count ƒ | Grandchild Count ƒ | Grandparent Count ƒ | Descendant Count ƒ | Ancestor Count ƒ | Stated Spouse Count ƒ | Mirrored Spouse Count ƒ | Spouse Count ƒ | Stated Friend Count ƒ | Mirrored Friend Count ƒ | Friend Count ƒ | Big School Min Size ƒ | Is Big School ƒ | Is Empty Building ƒ | Big School Enrollment Count ƒ | Attends Big School ƒ | Is Person and School ƒ |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Marvin | Marvin | 1 | https://static.wikia.nocookie.net/southpark/images/d/db/Marsh-family-grandpa-marsh-w-purple-blanket.png/revision/latest | Marvin Marsh | https://southpark.fandom.com/wiki/Marvin_Marsh | true | true | true | false | false | false | — | false | 0 | 0 | 0 | — | — | — | — | 0 | 0 | — | — | — | — | 0 | 0 | false | false | — | — | false | — | — | false | — | — | — | 1 | 0 | 2 | 0 | 3 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 2 | — | — | 0 | — | — |
-| Randy | Randy | 2 | https://static.wikia.nocookie.net/southparkfanon/images/d/d6/Randy_Marsh.png/revision/latest | Randy Marsh | https://southpark.fandom.com/wiki/Randy_Marsh | true | true | true | false | false | false | — | false | 0 | 0 | 0 | — | — | — | — | 0 | 0 | — | — | — | — | 0 | 0 | false | false | — | — | false | — | — | false | — | — | — | 2 | 1 | 0 | 0 | 2 | 1 | 1 | 0 | 1 | 0 | 0 | 0 | 2 | — | — | 0 | — | — |
-| Stan | Stan | 3 | https://static.wikia.nocookie.net/southpark/images/c/c6/Stan-marsh-0.png/revision/latest | Stan Marsh | https://southpark.fandom.com/wiki/Stan_Marsh | true | true | true | true | false | false | 10 | true | 2 | 1 | 8 | Stan\|hasGradeLevel\|8 | true | Stan\|hasGradeLevel\|8 | 4 | 1 | 9 | Stan\|hasRole\|9 | true | Stan\|hasRole\|9 | Student | 1 | 0 | true | true | true | true | true | true | — | false | — | — | Person, Student | 0 | 1 | 0 | 1 | 0 | 2 | 0 | 0 | 0 | 1 | 0 | 1 | 2 | — | — | 0 | — | — |
+| Name ƒ | Label | Sort Order | Portrait Image ƒ | Portrait Name ƒ | Portrait Page ƒ | Symmetric is on ƒ | Domain Range is on ƒ | Subclass is on ƒ | Is Asserted Person | Is Asserted School | Is Asserted Student | Age | Has Age ƒ | Stated Fact Count ƒ | Count of Grade Level Records ƒ | Latest Grade Level Seq ƒ | Latest Grade Level Record ƒ | Has Grade Level ƒ | Current Grade Level Record ƒ | Grade Level ƒ | Count of Role Records ƒ | Latest Role Seq ƒ | Latest Role Record ƒ | Has Role ƒ | Current Role Record ƒ | Role ƒ | School Count ƒ | Student Count ƒ | Has Student Evidence ƒ | Is Student by Domain ƒ | Is Student ƒ | Is Student Concluded ƒ | Is Person by Subclass ƒ | Is Person ƒ | Is Person Concluded ƒ | Is School by Range ƒ | Is School ƒ | Is School Concluded ƒ | Classes ƒ | Child Count ƒ | Parent Count ƒ | Grandchild Count ƒ | Grandparent Count ƒ | Descendant Count ƒ | Ancestor Count ƒ | Stated Spouse Count ƒ | Mirrored Spouse Count ƒ | Spouse Count ƒ | Stated Friend Count ƒ | Mirrored Friend Count ƒ | Friend Count ƒ | Big School Min Size ƒ | Big School is on ƒ | Big School Student is on ƒ | Empty Building is on ƒ | Is Big School ƒ | Is Empty Building ƒ | Big School Enrollment Count ƒ | Attends Big School ƒ | Is Person and School ƒ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Marvin | Marvin | 1 | https://static.wikia.nocookie.net/southpark/images/d/db/Marsh-family-grandpa-marsh-w-purple-blanket.png/revision/latest | Marvin Marsh | https://southpark.fandom.com/wiki/Marvin_Marsh | true | true | true | false | false | false | — | false | 0 | 0 | 0 | — | — | — | — | 0 | 0 | — | — | — | — | 0 | 0 | false | false | — | — | false | — | — | false | — | — | — | 1 | 0 | 2 | 0 | 3 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 2 | true | true | true | — | — | 0 | — | — |
+| Randy | Randy | 2 | https://static.wikia.nocookie.net/southparkfanon/images/d/d6/Randy_Marsh.png/revision/latest | Randy Marsh | https://southpark.fandom.com/wiki/Randy_Marsh | true | true | true | false | false | false | — | false | 0 | 0 | 0 | — | — | — | — | 0 | 0 | — | — | — | — | 0 | 0 | false | false | — | — | false | — | — | false | — | — | — | 2 | 1 | 0 | 0 | 2 | 1 | 1 | 0 | 1 | 0 | 0 | 0 | 2 | true | true | true | — | — | 0 | — | — |
+| Stan | Stan | 3 | https://static.wikia.nocookie.net/southpark/images/c/c6/Stan-marsh-0.png/revision/latest | Stan Marsh | https://southpark.fandom.com/wiki/Stan_Marsh | true | true | true | true | false | false | 10 | true | 2 | 1 | 8 | Stan\|hasGradeLevel\|8 | true | Stan\|hasGradeLevel\|8 | 4 | 1 | 9 | Stan\|hasRole\|9 | true | Stan\|hasRole\|9 | Student | 1 | 0 | true | true | true | true | true | true | — | false | — | — | Person, Student | 0 | 1 | 0 | 1 | 0 | 2 | 0 | 0 | 0 | 1 | 0 | 1 | 2 | true | true | true | — | — | 0 | — | — |
 
 _ƒ обозначает вычисляемый столбец._
 
@@ -541,6 +547,29 @@ _ƒ обозначает вычисляемый столбец._
 
 | Термин | Описание | Пояснение |
 |------|-------------|-------------------|
+| **Street Feature** | Everything the street can draw, one row each, and whether it does now. The street shows what it is given: it knows how to draw friends playing, a juggler, siblings fighting, a favorite color, an address, a student's cap, a big school with its bus, an empty school, and nothing of what gives somebody a sibling or makes them a juggler. A row switched off makes the street skip that drawing (the town still holds the fact), so the street can be shown with few of its features or all. This is about the picture, not the town: Leave town and the two resets do not touch it. | — |
+| Name | Совпадает с label. | _The drawing, as the page words it._ |
+| Reasoning | Определённый атрибут. | _The world this row belongs to._ |
+| Label | Определённый атрибут. | _How the page words the drawing._ |
+| Description | Определённый атрибут. | _What the street draws, in plain words, and which fact of the town it reads: the hover over the drawing's switch._ |
+| Is on | Истинно, когда пустая строка. | _The street draws it. Switched off, the street does not draw it and it has no effect on the street's day; the fact it reads stays in the town, on the graph and in the lists. A town with no such row draws it._ |
+| Sort Order | Определённый атрибут. | _Position in the list._ |
+
+<details open>
+<summary>Примеры данных</summary>
+
+| Name ƒ | Label | Description | Is on | Sort Order |
+|---|---|---|---|---|
+| Friends play at the park | Friends play at the park | Friends (is friend of, both ways) go to the park every afternoon, school or not, and play there together until it is time to go home. Reads the Friendships. | true | 1 |
+| A juggler juggles | A juggler juggles | Whoever is a juggler (is juggler: true) goes to the spot beside the park in a clown hat and juggles three balls, and ignores their friends. Off, they are a person like any other and play with their friends. | true | 2 |
+| Siblings fight at night | Siblings fight at night | Two people of whom is sibling of is said (from either end) who live in one house fight each night: they shake in a cloud of dust and stars. Reads is sibling of. | true | 3 |
+
+_ƒ обозначает вычисляемый столбец._
+
+</details>
+
+| Термин | Описание | Пояснение |
+|------|-------------|-------------------|
 | **Fact Pattern** | Where each kind of fact of her ontology lives in this model, and where each of her conclusions shows. This is the contract the two rulebooks are kept level by: tools/ontology-to-sdlaf.mjs fills this model's rows from her stated facts, tools/sdlaf-to-ontology.mjs states this model's rows as her facts, and a test holds the two to the same conclusions. Kinds: things (the table of individuals: its Label, SortOrder and Portrait are the thing's), portraits (the pictures, the same rows in both), class (an asserted class is a yes/no column), attribute (a value is a column), record (each statement is a row, the latest in effect), link (a row between two individuals; a flag when one table holds two properties, and when the table's rows are candidates: the flag then says which candidate is stated), other (carried word for word), properties (her properties no pattern names, as rows, so the model can say whatever her ontology can: its ObjectField words the property, its FlagField says its values are individuals), pairs (candidate rows: every ordered pair of another table's rows; with StartField and EndField, only two rows that meet, the first one's end being the second one's start; with WholeField, only where the source table has the row running from the first one's start to the second one's end, which the candidate then links to), lineage (the link the family tree is drawn by: its subject stands a generation above its object), conclusion and contradiction (the computed flag that says so), pending (a count of conclusions the rounds did not reach), switch (a rule's switch), total (a count of the whole town). A conclusion or a contradiction also names the rule that answers for it and the count that rolls it up. | — |
 | Name | Совпадает с fact pattern ID. | _The pattern's key._ |
 | Kind | Определённый атрибут. | _things, portraits, class, attribute, record, link, other, properties, pairs, lineage, conclusion, contradiction, pending, switch or total._ |
@@ -562,17 +591,19 @@ _ƒ обозначает вычисляемый столбец._
 | Rule | Определённый атрибут. | _For a conclusion or a contradiction: her rule that answers for it (the Property of that rule's switch)._ |
 | Count Field | Определённый атрибут. | _For a conclusion or a contradiction: the field of Reasoning that counts it._ |
 | Badge | Определённый атрибут. | _For a class (kind class or defined): the badge an individual wears on the town's graph beside a stop while the class holds of them, as the street draws it: student (a graduation cap), bus (goes to a big school: the bus takes them), big (a big school's BIG sign), empty (an empty building's EMPTY sign). Blank: no badge._ |
+| Switch Field | Определённый атрибут. | _For a defined class: the field of the one world row (the switch rows' TableName) that switches the class on and off; the town's pop-up draws it as the class's checkbox, like a rule's._ |
+| Axiom Column | Определённый атрибут. | _For a switch (a rule): the column of ERBTables or ERBFields the rule reads (InverseLabel, IsSymmetric, ChainOf, DomainClass, RangeClass, DisjointWith, SubPropertyOf, IsTransitive, SubClassOf), so a page can say which relationships a rule touches and which rules touch a relationship, from rows._ |
 | Is Addition | Истинно, когда пустая строка. | _For a switch: TRUE for a rule this rebuild added. Her page has the five where it is FALSE._ |
 | Sort Order | Определённый атрибут. | _Order of the patterns._ |
 
 <details open>
 <summary>Примеры данных</summary>
 
-| Name ƒ | Kind | Property | Object Class | Wording | Inverse Wording | Table Name | Subject Field | Object Field | Flag Field | In Effect Field | Seq Field | Property Field | Source Table | Start Field | End Field | Whole Field | Rule | Count Field | Badge | Is Addition | Sort Order |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| individuals | things | — | — | — | — | Individuals | — | — | — | — | — | — | — | — | — | — | — | — | — | false | 1 |
-| portraits | portraits | — | — | — | — | Portraits | — | — | — | — | — | — | — | — | — | — | — | — | — | false | 2 |
-| isA:Person | class | isA | Person | is a | — | Individuals | — | — | IsAssertedPerson | — | — | — | — | — | — | — | — | — | — | false | 3 |
+| Name ƒ | Kind | Property | Object Class | Wording | Inverse Wording | Table Name | Subject Field | Object Field | Flag Field | In Effect Field | Seq Field | Property Field | Source Table | Start Field | End Field | Whole Field | Rule | Count Field | Badge | Switch Field | Axiom Column | Is Addition | Sort Order |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| individuals | things | — | — | — | — | Individuals | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | false | 1 |
+| portraits | portraits | — | — | — | — | Portraits | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | false | 2 |
+| isA:Person | class | isA | Person | is a | — | Individuals | — | — | IsAssertedPerson | — | — | — | — | — | — | — | — | — | — | — | — | false | 3 |
 
 _ƒ обозначает вычисляемый столбец._
 
@@ -602,6 +633,7 @@ _ƒ обозначает вычисляемый столбец._
 | **ERB Table** | The Schema module's row per table, with what each table is in the ontology: the town model says here how rulebook-to-ontology reads it (as her ontology's classes, properties and facts). | — |
 | Table Name | Определённый атрибут. | _The table this row is about._ |
 | Ontology Role | Определённый атрибут. | _What the table is in the ontology: class, individuals, relationship, records, property or none (rulebook-to-ontology)._ |
+| Pick Kind | Определённый атрибут. | _What this table is in the town's pop-up: relationship (a link between two individuals) or values (a property with a value, the one stated last current). Blank: not a pick._ |
 | Ontology Label | Определённый атрибут. | _The class or property the table is in the ontology, and so its IRI._ |
 | Subject Field | Определённый атрибут. | _For a relationship or records table: the field naming who the fact is about._ |
 | Object Field | Определённый атрибут. | _For a relationship table: the field naming the other individual._ |
@@ -624,11 +656,11 @@ _ƒ обозначает вычисляемый столбец._
 <details open>
 <summary>Примеры данных</summary>
 
-| Table Name | Ontology Role | Ontology Label | Subject Field | Object Field | Value Field | Stated Field | Current by | Inverse Label | Inverse Stated Field | Is Symmetric | Is Transitive | Sub Property of | Disjoint With | Chain of | Domain Class | Range Class | Is Irreflexive | Is Asymmetric | Rows are Distinct |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Individuals | individuals | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | true |
-| Parenthoods | relationship | isParentOf | Parent | Child | — | IsStatedAsParentOf | — | isChildOf | IsStatedAsChildOf | — | — | isAncestorOf | isSpouseOf | — | — | — | true | true | — |
-| Marriages | relationship | isSpouseOf | PartnerA | PartnerB | — | — | — | — | — | true | — | — | — | — | — | — | true | — | — |
+| Table Name | Ontology Role | Pick Kind | Ontology Label | Subject Field | Object Field | Value Field | Stated Field | Current by | Inverse Label | Inverse Stated Field | Is Symmetric | Is Transitive | Sub Property of | Disjoint With | Chain of | Domain Class | Range Class | Is Irreflexive | Is Asymmetric | Rows are Distinct |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Individuals | individuals | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | true |
+| Parenthoods | relationship | relationship | isParentOf | Parent | Child | — | IsStatedAsParentOf | — | isChildOf | IsStatedAsChildOf | — | — | isAncestorOf | isSpouseOf | — | — | — | true | true | — |
+| Marriages | relationship | relationship | isSpouseOf | PartnerA | PartnerB | — | — | — | — | — | true | — | — | — | — | — | — | true | — | — |
 
 </details>
 
@@ -638,6 +670,8 @@ _ƒ обозначает вычисляемый столбец._
 | ERB Table | Определённый атрибут. | _The table of the field._ |
 | Field Name | Определённый атрибут. | _The field this row is about._ |
 | Ontology Role | Определённый атрибут. | _What the field is in the ontology: property, type, label, seeAlso or none (rulebook-to-ontology)._ |
+| Pick Kind | Определённый атрибут. | _What this field is in the town's pop-up, when it is one of the things a reader can pick: rule (the switch of one of her rules or ours), defined (a class the town works out: a calculated field with its OWL definition on this row), or setting (a value the rules read). Blank: not a pick. The pop-up's picks are these rows and the ERBTables rows with a PickKind, never a list in code._ |
+| Ontology Note | Определённый атрибут. | _For a defined field the OWL does not carry: why, in one sentence. Shown in the field's hover._ |
 | Ontology Label | Определённый атрибут. | _The property the field is in the ontology, and so its IRI._ |
 | Type of | Определённый атрибут. | _For a type field: the class a TRUE value says the individual belongs to._ |
 | Value Field | Определённый атрибут. | _For a seeAlso link: the field of the linked row holding the page._ |
@@ -655,11 +689,11 @@ _ƒ обозначает вычисляемый столбец._
 <details open>
 <summary>Примеры данных</summary>
 
-| ERB Table | Field Name | Ontology Role | Ontology Label | Type of | Value Field | Sub Class of | Intersection of | On Property | On Inverse | Has Value | Some Values From | Min Count From | On Class | Disjoint Classes | Include |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Individuals | Label | label | — | — | — | — | — | — | — | — | — | — | — | — | true |
-| Individuals | IsAssertedPerson | type | — | Person | — | — | — | — | — | — | — | — | — | School | true |
-| Individuals | IsAssertedSchool | type | — | School | — | — | — | — | — | — | — | — | — | — | true |
+| ERB Table | Field Name | Ontology Role | Pick Kind | Ontology Note | Ontology Label | Type of | Value Field | Sub Class of | Intersection of | On Property | On Inverse | Has Value | Some Values From | Min Count From | On Class | Disjoint Classes | Include |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Individuals | Label | label | — | — | — | — | — | — | — | — | — | — | — | — | — | — | true |
+| Individuals | IsAssertedPerson | type | — | — | — | Person | — | — | — | — | — | — | — | — | — | School | true |
+| Individuals | IsAssertedSchool | type | — | — | — | School | — | — | — | — | — | — | — | — | — | — | true |
 
 </details>
 
@@ -751,7 +785,7 @@ _Оперативные правила формулируют, что бизне
 
 ### Структурные ограничения (из схемы)
 
-- Reasoning **обязан** иметь label и big school min size, а также фиксировать то, он является «on» ли; то, он является «on» ли; то, он является «on» ли; то, он является «on» ли; то, он является «on» ли; то, он является «on» ли; то, он является «on» ли; и то, он является «on» ли.
+- Reasoning **обязан** иметь label и big school min size, а также фиксировать то, он является «on» ли; то, он является «on» ли; то, он является «on» ли; то, он является «on» ли; то, он является «on» ли; то, он является «on» ли; то, он является «on» ли; то, он является «on» ли; то, он является «on» ли; то, он является «on» ли; и то, он является «on» ли.
 - Portrait **обязан** иметь display name; page; image; и sort order.
 - Individual **обязан** ссылаться ровно на один «reasoning».
 - Individual **обязан** иметь label и sort order, а также фиксировать то, он является «asserted person» ли; то, он является «asserted school» ли; и то, он является «asserted student» ли.
@@ -793,6 +827,8 @@ _Оперативные правила формулируют, что бизне
 - Other property **обязан** иметь label; property kind; и sort order, а также фиксировать то, он имеет «one current value» ли.
 - Property definition **обязан** ссылаться ровно на один «reasoning».
 - Property definition **обязан** иметь label и sort order, а также фиксировать то, он является «defined» ли.
+- Street feature **обязан** ссылаться ровно на один «reasoning».
+- Street feature **обязан** иметь label; description; и sort order, а также фиксировать то, он является «on» ли.
 - Fact pattern **обязан** иметь kind; table name; и sort order, а также фиксировать то, он является «addition» ли.
 - Page text **обязан** иметь text.
 - Vocabulary **обязан** иметь label; namespace; и sort order, а также фиксировать то, он является «omits ontology header» ли; то, он является «omits labels» ли; и то, он является «omits individual declarations» ли.
@@ -895,131 +931,135 @@ _Все утверждения выражают истины предметно�
 | **DR-84 Mirrored Friend Count** | Individual: «mirrored friend count» — это число записей «friendships» (individual), которые являются «mirror is concluded». |
 | **DR-85 Friend Count** | Individual: «friend count» вычисляется как stated friend count плюс mirrored friend count. |
 | **DR-86 Big School Min Size** | Individual: «big school min size» — берётся из связанного «reasoning». |
-| **DR-87 Is Big School** | Individual считается «big school», если выполняется всё следующее: признак «school» установлен и student count не меньше big school min size. |
-| **DR-88 Is Empty Building** | Individual считается «empty building», если выполняется всё следующее: признак «school» установлен и student count равно 0. |
-| **DR-89 Big School Enrollment Count** | Individual: «big school enrollment count» — это число записей «enrollments» (individual), которые являются «school is big». |
-| **DR-90 Attends Big School** | Individual считается удовлетворяющим условию «big school», если big school enrollment count больше 0. |
-| **DR-91 Is Person and School** | Individual считается «person and school», если выполняется всё следующее: выполняется хотя бы одно из следующего: признак «person» установлен или признак «student» установлен и признак «school» установлен. |
-| **DR-92 Name** | Parenthood: «name» вычисляется как parent label, затем « is parent of », затем child label. |
-| **DR-93 Parent Label** | Parenthood: «parent label» — берётся из связанного «parent». |
-| **DR-94 Child Label** | Parenthood: «child label» — берётся из связанного «child». |
-| **DR-95 Inverse is on** | Parenthood: «inverse is on» истинно, когда связанный «reasoning» является «on». |
-| **DR-96 Symmetric is on** | Parenthood: «symmetric is on» истинно, когда связанный «reasoning» является «on». |
-| **DR-97 Disjoint is on** | Parenthood: «disjoint is on» истинно, когда связанный «reasoning» является «on». |
-| **DR-98 Parent of Holds** | Parenthood помечается как «parent of holds», если выполняется хотя бы одно из следующего: признак «stated as parent of» установлен или выполняется всё следующее: признак «inverse is on» установлен и признак «stated as child of» установлен. |
-| **DR-99 Child of Holds** | Parenthood помечается как «child of holds», если выполняется хотя бы одно из следующего: признак «stated as child of» установлен или выполняется всё следующее: признак «inverse is on» установлен и признак «stated as parent of» установлен. |
-| **DR-100 Parent of is Concluded** | Parenthood помечается как «parent of is concluded», если выполняется всё следующее: признак «parent of holds» установлен и признак «stated as parent of» не установлен. |
-| **DR-101 Child of is Concluded** | Parenthood помечается как «child of is concluded», если выполняется всё следующее: признак «child of holds» установлен и признак «stated as child of» не установлен. |
-| **DR-102 Parent Child Key** | Parenthood: «parent child key» вычисляется как parent, затем «|», затем child. |
-| **DR-103 Child Parent Key** | Parenthood: «child parent key» вычисляется как child, затем «|», затем parent. |
-| **DR-104 Spouse As Stated Count** | Parenthood: «spouse as stated count» — это число записей «marriages», связанных с parenthood. |
-| **DR-105 Spouse As Mirrored Count** | Parenthood: «spouse as mirrored count» — это число записей «marriages», связанных с parenthood. |
-| **DR-106 Parent is Spouse of Child** | Parenthood помечается как «parent is spouse of child», если выполняется хотя бы одно из следующего: spouse as stated count больше 0 или выполняется всё следующее: признак «symmetric is on» установлен и spouse as mirrored count больше 0. |
-| **DR-107 Is Contradiction** | Parenthood считается «contradiction», если выполняется всё следующее: признак «disjoint is on» установлен; признак «parent of holds» установлен; и признак «parent is spouse of child» установлен. |
-| **DR-108 Is Self Link** | Parenthood считается «self link», если выполняется всё следующее: признак «parent of holds» установлен и parent равно child. |
-| **DR-109 Reverse Row Count** | Parenthood: «reverse row count» — это число записей «parenthoods» (parenthood), которые являются «parent of holds». |
-| **DR-110 Is Reversed** | Parenthood считается «reversed», если выполняется всё следующее: признак «parent of holds» установлен; reverse row count больше 0; и parent не равно child. |
-| **DR-111 Name** | Marriage: «name» вычисляется как partner a label, затем « is spouse of », затем partner b label. |
-| **DR-112 Partner a Label** | Marriage: «partner a label» — берётся из связанного «partner a». |
-| **DR-113 Partner B Label** | Marriage: «partner b label» — берётся из связанного «partner b». |
-| **DR-114 Symmetric is on** | Marriage: «symmetric is on» истинно, когда связанный «reasoning» является «on». |
-| **DR-115 Pair Key** | Marriage: «pair key» вычисляется как partner a, затем «|», затем partner b. |
-| **DR-116 Reverse Key** | Marriage: «reverse key» вычисляется как partner b, затем «|», затем partner a. |
-| **DR-117 Reverse Stated Count** | Marriage: «reverse stated count» — это число записей «marriages», связанных с marriage. |
-| **DR-118 Reverse is Stated** | Marriage помечается как «reverse is stated», если reverse stated count больше 0. |
-| **DR-119 Mirror is Concluded** | Marriage помечается как «mirror is concluded», если выполняется всё следующее: признак «symmetric is on» установлен и признак «reverse is stated» не установлен. |
-| **DR-120 Is Self Link** | Marriage считается «self link», если partner a равно partner b. |
-| **DR-121 Name** | Friendship: «name» вычисляется как friend a label, затем « is friend of », затем friend b label. |
-| **DR-122 Friend a Label** | Friendship: «friend a label» — берётся из связанного «friend a». |
-| **DR-123 Friend B Label** | Friendship: «friend b label» — берётся из связанного «friend b». |
-| **DR-124 Symmetric is on** | Friendship: «symmetric is on» истинно, когда связанный «reasoning» является «on». |
-| **DR-125 Pair Key** | Friendship: «pair key» вычисляется как friend a, затем «|», затем friend b. |
-| **DR-126 Reverse Key** | Friendship: «reverse key» вычисляется как friend b, затем «|», затем friend a. |
-| **DR-127 Reverse Stated Count** | Friendship: «reverse stated count» — это число записей «friendships», связанных с friendship. |
-| **DR-128 Reverse is Stated** | Friendship помечается как «reverse is stated», если reverse stated count больше 0. |
-| **DR-129 Mirror is Concluded** | Friendship помечается как «mirror is concluded», если выполняется всё следующее: признак «symmetric is on» установлен и признак «reverse is stated» не установлен. |
-| **DR-130 Is Self Link** | Friendship считается «self link», если friend a равно friend b. |
-| **DR-131 Name** | Enrollment: «name» вычисляется как student label, затем « attends », затем school label. |
-| **DR-132 Student Label** | Enrollment: «student label» — берётся из связанного «student». |
-| **DR-133 School Label** | Enrollment: «school label» — берётся из связанного «school». |
-| **DR-134 School is Big** | Enrollment: «school is big» истинно, когда связанный «school» является «big school». |
-| **DR-135 Name** | Поле «name» (Grandparenthood) определяется по следующему приоритету:<br>1. grandparent label, затем « is grandparent of », затем grandchild label, если признак «links» установлен;<br>2. во всех остальных случаях — «(», затем upper link, затем « does not lead to », затем lower link, затем «)». |
-| **DR-136 Grandparent** | Grandparenthood: «grandparent» — берётся из связанного «upper link». |
-| **DR-137 Upper Child** | Grandparenthood: «upper child» — берётся из связанного «upper link». |
-| **DR-138 Lower Parent** | Grandparenthood: «lower parent» — берётся из связанного «lower link». |
-| **DR-139 Grandchild** | Grandparenthood: «grandchild» — берётся из связанного «lower link». |
-| **DR-140 Grandparent Label** | Grandparenthood: «grandparent label» — берётся из связанного «upper link». |
-| **DR-141 Grandchild Label** | Grandparenthood: «grandchild label» — берётся из связанного «lower link». |
-| **DR-142 Upper Holds** | Grandparenthood: «upper holds» истинно, когда связанный «upper link» является «parent of holds». |
-| **DR-143 Lower Holds** | Grandparenthood: «lower holds» истинно, когда связанный «lower link» является «parent of holds». |
-| **DR-144 Links** | Grandparenthood считается удовлетворяющим условию «», если выполняется всё следующее: upper child равно lower parent и grandparent не равно grandchild. |
-| **DR-145 Chain is on** | Grandparenthood: «chain is on» истинно, когда связанный «reasoning» является «on». |
-| **DR-146 Holds** | Grandparenthood считается удовлетворяющим условию «», если выполняется всё следующее: признак «links» установлен; признак «chain is on» установлен; признак «upper holds» установлен; и признак «lower holds» установлен. |
-| **DR-147 Holds Unit** | Поле «holds unit» (Grandparenthood) определяется по следующему приоритету:<br>1. 1, если признак «holds» установлен;<br>2. во всех остальных случаях — 0. |
-| **DR-148 Pair Key** | Поле «pair key» (Grandparenthood) определяется по следующему приоритету:<br>1. grandparent, затем «|isGrandparentOf|», затем grandchild, если признак «links» установлен;<br>2. во всех остальных случаях — пустая строка. |
-| **DR-149 First Holding Path** | Grandparenthood: «first holding path» — это наименьшее значение «path number» по записям «grandparenthoods» (grandparenthood), которые удовлетворяют условию «unit». |
-| **DR-150 Is Concluded** | Grandparenthood считается «concluded», если выполняется всё следующее: признак «holds» установлен и path number равно first holding path. |
-| **DR-151 Name** | Ancestry: «name» вычисляется как ancestor label, затем « is ancestor of », затем descendant label. |
-| **DR-152 Ancestor Label** | Ancestry: «ancestor label» — берётся из связанного «ancestor». |
-| **DR-153 Descendant Label** | Ancestry: «descendant label» — берётся из связанного «descendant». |
-| **DR-154 Subproperty is on** | Ancestry: «subproperty is on» истинно, когда связанный «reasoning» является «on». |
-| **DR-155 Pair Key** | Ancestry: «pair key» вычисляется как ancestor, затем «|», затем descendant. |
-| **DR-156 Holding Parenthood Count** | Ancestry: «holding parenthood count» — это число записей «parenthoods» (ancestry), которые являются «parent of holds». |
-| **DR-157 Follows From Parenthood** | Ancestry считается удовлетворяющим условию «from parenthood», если выполняется всё следующее: признак «subproperty is on» установлен и holding parenthood count больше 0. |
-| **DR-158 Holds Directly** | Ancestry считается удовлетворяющим условию «directly», если выполняется хотя бы одно из следующего: признак «stated» установлен или признак «follows from parenthood» установлен. |
-| **DR-159 Count of Paths in Round1** | Ancestry: «count of paths in round1» — это сумма «fires in round1 unit» по записям «ancestry paths», связанным с ancestry. |
-| **DR-160 Holds After Round1** | Ancestry считается удовлетворяющим условию «after round1», если выполняется хотя бы одно из следующего: признак «holds directly» установлен или count of paths in round1 больше 0. |
-| **DR-161 Count of Paths in Round2** | Ancestry: «count of paths in round2» — это сумма «fires in round2 unit» по записям «ancestry paths», связанным с ancestry. |
-| **DR-162 Holds After Round2** | Ancestry считается удовлетворяющим условию «after round2», если выполняется хотя бы одно из следующего: признак «holds after round1» установлен или count of paths in round2 больше 0. |
-| **DR-163 Count of Paths in Round3** | Ancestry: «count of paths in round3» — это сумма «fires in round3 unit» по записям «ancestry paths», связанным с ancestry. |
-| **DR-164 Holds After Round3** | Ancestry считается удовлетворяющим условию «after round3», если выполняется хотя бы одно из следующего: признак «holds after round2» установлен или count of paths in round3 больше 0. |
-| **DR-165 Holds** | Ancestry считается удовлетворяющим условию «» только если ancestry считается удовлетворяющим условию «after round3». |
-| **DR-166 Is Concluded** | Ancestry считается «concluded», если выполняется всё следующее: признак «holds» установлен и признак «stated» не установлен. |
-| **DR-167 Is Concluded From Parenthood** | Ancestry считается «concluded from parenthood», если выполняется всё следующее: признак «concluded» установлен и признак «follows from parenthood» установлен. |
-| **DR-168 Is Concluded Through Others** | Ancestry считается «concluded through others», если выполняется всё следующее: признак «concluded» установлен и признак «follows from parenthood» не установлен. |
-| **DR-169 Count of Pending Paths** | Ancestry: «count of pending paths» — это сумма «pending unit» по записям «ancestry paths», связанным с ancestry. |
-| **DR-170 Is Pending** | Ancestry считается «pending», если count of pending paths больше 0. |
-| **DR-171 Name** | Ancestry path: «name» вычисляется как ancestor label, затем « is ancestor of », затем descendant label, затем « through », затем middle label. |
-| **DR-172 Ancestor Label** | Ancestry path: «ancestor label» — берётся из связанного «upper». |
-| **DR-173 Middle Label** | Ancestry path: «middle label» — это «descendant label» связанного «upper». |
-| **DR-174 Descendant Label** | Ancestry path: «descendant label» — берётся из связанного «lower». |
-| **DR-175 Transitive is on** | Ancestry path: «transitive is on» истинно, когда связанный «reasoning» является «on». |
-| **DR-176 Upper Holds Directly** | Ancestry path: «upper holds directly» истинно, когда связанный «upper» является «holds directly». |
-| **DR-177 Lower Holds Directly** | Ancestry path: «lower holds directly» истинно, когда связанный «lower» является «holds directly». |
-| **DR-178 Upper Holds After Round1** | Ancestry path: «upper holds after round1» истинно, когда связанный «upper» является «holds after round1». |
-| **DR-179 Lower Holds After Round1** | Ancestry path: «lower holds after round1» истинно, когда связанный «lower» является «holds after round1». |
-| **DR-180 Upper Holds After Round2** | Ancestry path: «upper holds after round2» истинно, когда связанный «upper» является «holds after round2». |
-| **DR-181 Lower Holds After Round2** | Ancestry path: «lower holds after round2» истинно, когда связанный «lower» является «holds after round2». |
-| **DR-182 Upper Holds** | Ancestry path: «upper holds» истинно, когда связанный «upper» является «holds». |
-| **DR-183 Lower Holds** | Ancestry path: «lower holds» истинно, когда связанный «lower» является «holds». |
-| **DR-184 Whole Holds** | Ancestry path: «whole holds» истинно, когда связанный «whole» является «holds». |
-| **DR-185 Fires in Round1 Unit** | Поле «fires in round1 unit» (Ancestry path) определяется по следующему приоритету:<br>1. 1, если выполняется всё следующее: признак «transitive is on» установлен; признак «upper holds directly» установлен; и признак «lower holds directly» установлен;<br>2. во всех остальных случаях — 0. |
-| **DR-186 Fires in Round2 Unit** | Поле «fires in round2 unit» (Ancestry path) определяется по следующему приоритету:<br>1. 1, если выполняется всё следующее: признак «transitive is on» установлен; признак «upper holds after round1» установлен; и признак «lower holds after round1» установлен;<br>2. во всех остальных случаях — 0. |
-| **DR-187 Fires in Round3 Unit** | Поле «fires in round3 unit» (Ancestry path) определяется по следующему приоритету:<br>1. 1, если выполняется всё следующее: признак «transitive is on» установлен; признак «upper holds after round2» установлен; и признак «lower holds after round2» установлен;<br>2. во всех остальных случаях — 0. |
-| **DR-188 Pending Unit** | Поле «pending unit» (Ancestry path) определяется по следующему приоритету:<br>1. 1, если выполняется всё следующее: признак «transitive is on» установлен; признак «upper holds» установлен; признак «lower holds» установлен; и признак «whole holds» не установлен;<br>2. во всех остальных случаях — 0. |
-| **DR-189 Name** | Grade level record: «name» вычисляется как individual label, затем « has grade level », затем grade level. |
-| **DR-190 Individual Label** | Grade level record: «individual label» — берётся из связанного «individual». |
-| **DR-191 Individual Latest Seq** | Grade level record: «individual latest seq» — это «latest grade level seq» связанного «individual». |
-| **DR-192 Is Current** | Grade level record считается «current», если выполняется всё следующее: признак «on» установлен и stated seq равно individual latest seq. |
-| **DR-193 Name** | Role record: «name» вычисляется как individual label, затем « has role », затем role. |
-| **DR-194 Individual Label** | Role record: «individual label» — берётся из связанного «individual». |
-| **DR-195 Individual Latest Seq** | Role record: «individual latest seq» — это «latest role seq» связанного «individual». |
-| **DR-196 Is Current** | Role record считается «current», если выполняется всё следующее: признак «on» установлен и stated seq равно individual latest seq. |
-| **DR-197 Name** | Other fact: «name» вычисляется как subject, затем пробел, затем property, затем пробел, затем object text. |
-| **DR-198 Symmetric is on** | Other fact: «symmetric is on» истинно, когда связанный «reasoning» является «on». |
-| **DR-199 Property is Symmetric** | Other fact: «property is symmetric» истинно, когда связанный «property» является «symmetric». |
-| **DR-200 Property is Individual** | Other fact: «property is individual» истинно, когда связанный «property» является «individual». |
-| **DR-201 Pair Key** | Other fact: «pair key» вычисляется как property, затем «|», затем subject, затем «|», затем object text. |
-| **DR-202 Reverse Key** | Other fact: «reverse key» вычисляется как property, затем «|», затем object text, затем «|», затем subject. |
-| **DR-203 Reverse Stated Count** | Other fact: «reverse stated count» — это число записей «other facts», связанных с other fact. |
-| **DR-204 Reverse is Stated** | Other fact помечается как «reverse is stated», если reverse stated count больше 0. |
-| **DR-205 Mirror is Concluded** | Other fact помечается как «mirror is concluded», если выполняется всё следующее: признак «symmetric is on» установлен; признак «property is symmetric» установлен; признак «property is individual» установлен; и признак «reverse is stated» не установлен. |
-| **DR-206 Name** | Other property: «name» совпадает с label. |
-| **DR-207 Value is Individual** | Other property помечается как «value is individual», если property kind равно «object». |
-| **DR-208 Count of Stated Facts** | Other property: «count of stated facts» — это число записей «other facts», связанных с other property. |
-| **DR-209 Name** | Property definition: «name» совпадает с label. |
-| **DR-210 Name** | Fact pattern: «name» совпадает с fact pattern ID. |
-| **DR-211 Name** | Page text: «name» совпадает с page text ID. |
+| **DR-87 Big School is on** | Individual: «big school is on» истинно, когда связанный «reasoning» является «on». |
+| **DR-88 Big School Student is on** | Individual: «big school student is on» истинно, когда связанный «reasoning» является «on». |
+| **DR-89 Empty Building is on** | Individual: «empty building is on» истинно, когда связанный «reasoning» является «on». |
+| **DR-90 Is Big School** | Individual считается «big school», если выполняется всё следующее: признак «big school is on» установлен; признак «school» установлен; и student count не меньше big school min size. |
+| **DR-91 Is Empty Building** | Individual считается «empty building», если выполняется всё следующее: признак «empty building is on» установлен; признак «school» установлен; и student count равно 0. |
+| **DR-92 Big School Enrollment Count** | Individual: «big school enrollment count» — это число записей «enrollments» (individual), которые являются «school is big». |
+| **DR-93 Attends Big School** | Individual считается удовлетворяющим условию «big school», если выполняется всё следующее: признак «big school student is on» установлен и big school enrollment count больше 0. |
+| **DR-94 Is Person and School** | Individual считается «person and school», если выполняется всё следующее: выполняется хотя бы одно из следующего: признак «person» установлен или признак «student» установлен и признак «school» установлен. |
+| **DR-95 Name** | Parenthood: «name» вычисляется как parent label, затем « is parent of », затем child label. |
+| **DR-96 Parent Label** | Parenthood: «parent label» — берётся из связанного «parent». |
+| **DR-97 Child Label** | Parenthood: «child label» — берётся из связанного «child». |
+| **DR-98 Inverse is on** | Parenthood: «inverse is on» истинно, когда связанный «reasoning» является «on». |
+| **DR-99 Symmetric is on** | Parenthood: «symmetric is on» истинно, когда связанный «reasoning» является «on». |
+| **DR-100 Disjoint is on** | Parenthood: «disjoint is on» истинно, когда связанный «reasoning» является «on». |
+| **DR-101 Parent of Holds** | Parenthood помечается как «parent of holds», если выполняется хотя бы одно из следующего: признак «stated as parent of» установлен или выполняется всё следующее: признак «inverse is on» установлен и признак «stated as child of» установлен. |
+| **DR-102 Child of Holds** | Parenthood помечается как «child of holds», если выполняется хотя бы одно из следующего: признак «stated as child of» установлен или выполняется всё следующее: признак «inverse is on» установлен и признак «stated as parent of» установлен. |
+| **DR-103 Parent of is Concluded** | Parenthood помечается как «parent of is concluded», если выполняется всё следующее: признак «parent of holds» установлен и признак «stated as parent of» не установлен. |
+| **DR-104 Child of is Concluded** | Parenthood помечается как «child of is concluded», если выполняется всё следующее: признак «child of holds» установлен и признак «stated as child of» не установлен. |
+| **DR-105 Parent Child Key** | Parenthood: «parent child key» вычисляется как parent, затем «|», затем child. |
+| **DR-106 Child Parent Key** | Parenthood: «child parent key» вычисляется как child, затем «|», затем parent. |
+| **DR-107 Spouse As Stated Count** | Parenthood: «spouse as stated count» — это число записей «marriages», связанных с parenthood. |
+| **DR-108 Spouse As Mirrored Count** | Parenthood: «spouse as mirrored count» — это число записей «marriages», связанных с parenthood. |
+| **DR-109 Parent is Spouse of Child** | Parenthood помечается как «parent is spouse of child», если выполняется хотя бы одно из следующего: spouse as stated count больше 0 или выполняется всё следующее: признак «symmetric is on» установлен и spouse as mirrored count больше 0. |
+| **DR-110 Is Contradiction** | Parenthood считается «contradiction», если выполняется всё следующее: признак «disjoint is on» установлен; признак «parent of holds» установлен; и признак «parent is spouse of child» установлен. |
+| **DR-111 Is Self Link** | Parenthood считается «self link», если выполняется всё следующее: признак «parent of holds» установлен и parent равно child. |
+| **DR-112 Reverse Row Count** | Parenthood: «reverse row count» — это число записей «parenthoods» (parenthood), которые являются «parent of holds». |
+| **DR-113 Is Reversed** | Parenthood считается «reversed», если выполняется всё следующее: признак «parent of holds» установлен; reverse row count больше 0; и parent не равно child. |
+| **DR-114 Name** | Marriage: «name» вычисляется как partner a label, затем « is spouse of », затем partner b label. |
+| **DR-115 Partner a Label** | Marriage: «partner a label» — берётся из связанного «partner a». |
+| **DR-116 Partner B Label** | Marriage: «partner b label» — берётся из связанного «partner b». |
+| **DR-117 Symmetric is on** | Marriage: «symmetric is on» истинно, когда связанный «reasoning» является «on». |
+| **DR-118 Pair Key** | Marriage: «pair key» вычисляется как partner a, затем «|», затем partner b. |
+| **DR-119 Reverse Key** | Marriage: «reverse key» вычисляется как partner b, затем «|», затем partner a. |
+| **DR-120 Reverse Stated Count** | Marriage: «reverse stated count» — это число записей «marriages», связанных с marriage. |
+| **DR-121 Reverse is Stated** | Marriage помечается как «reverse is stated», если reverse stated count больше 0. |
+| **DR-122 Mirror is Concluded** | Marriage помечается как «mirror is concluded», если выполняется всё следующее: признак «symmetric is on» установлен и признак «reverse is stated» не установлен. |
+| **DR-123 Is Self Link** | Marriage считается «self link», если partner a равно partner b. |
+| **DR-124 Name** | Friendship: «name» вычисляется как friend a label, затем « is friend of », затем friend b label. |
+| **DR-125 Friend a Label** | Friendship: «friend a label» — берётся из связанного «friend a». |
+| **DR-126 Friend B Label** | Friendship: «friend b label» — берётся из связанного «friend b». |
+| **DR-127 Symmetric is on** | Friendship: «symmetric is on» истинно, когда связанный «reasoning» является «on». |
+| **DR-128 Pair Key** | Friendship: «pair key» вычисляется как friend a, затем «|», затем friend b. |
+| **DR-129 Reverse Key** | Friendship: «reverse key» вычисляется как friend b, затем «|», затем friend a. |
+| **DR-130 Reverse Stated Count** | Friendship: «reverse stated count» — это число записей «friendships», связанных с friendship. |
+| **DR-131 Reverse is Stated** | Friendship помечается как «reverse is stated», если reverse stated count больше 0. |
+| **DR-132 Mirror is Concluded** | Friendship помечается как «mirror is concluded», если выполняется всё следующее: признак «symmetric is on» установлен и признак «reverse is stated» не установлен. |
+| **DR-133 Is Self Link** | Friendship считается «self link», если friend a равно friend b. |
+| **DR-134 Name** | Enrollment: «name» вычисляется как student label, затем « attends », затем school label. |
+| **DR-135 Student Label** | Enrollment: «student label» — берётся из связанного «student». |
+| **DR-136 School Label** | Enrollment: «school label» — берётся из связанного «school». |
+| **DR-137 School is Big** | Enrollment: «school is big» истинно, когда связанный «school» является «big school». |
+| **DR-138 Name** | Поле «name» (Grandparenthood) определяется по следующему приоритету:<br>1. grandparent label, затем « is grandparent of », затем grandchild label, если признак «links» установлен;<br>2. во всех остальных случаях — «(», затем upper link, затем « does not lead to », затем lower link, затем «)». |
+| **DR-139 Grandparent** | Grandparenthood: «grandparent» — берётся из связанного «upper link». |
+| **DR-140 Upper Child** | Grandparenthood: «upper child» — берётся из связанного «upper link». |
+| **DR-141 Lower Parent** | Grandparenthood: «lower parent» — берётся из связанного «lower link». |
+| **DR-142 Grandchild** | Grandparenthood: «grandchild» — берётся из связанного «lower link». |
+| **DR-143 Grandparent Label** | Grandparenthood: «grandparent label» — берётся из связанного «upper link». |
+| **DR-144 Grandchild Label** | Grandparenthood: «grandchild label» — берётся из связанного «lower link». |
+| **DR-145 Upper Holds** | Grandparenthood: «upper holds» истинно, когда связанный «upper link» является «parent of holds». |
+| **DR-146 Lower Holds** | Grandparenthood: «lower holds» истинно, когда связанный «lower link» является «parent of holds». |
+| **DR-147 Links** | Grandparenthood считается удовлетворяющим условию «», если выполняется всё следующее: upper child равно lower parent и grandparent не равно grandchild. |
+| **DR-148 Chain is on** | Grandparenthood: «chain is on» истинно, когда связанный «reasoning» является «on». |
+| **DR-149 Holds** | Grandparenthood считается удовлетворяющим условию «», если выполняется всё следующее: признак «links» установлен; признак «chain is on» установлен; признак «upper holds» установлен; и признак «lower holds» установлен. |
+| **DR-150 Holds Unit** | Поле «holds unit» (Grandparenthood) определяется по следующему приоритету:<br>1. 1, если признак «holds» установлен;<br>2. во всех остальных случаях — 0. |
+| **DR-151 Pair Key** | Поле «pair key» (Grandparenthood) определяется по следующему приоритету:<br>1. grandparent, затем «|isGrandparentOf|», затем grandchild, если признак «links» установлен;<br>2. во всех остальных случаях — пустая строка. |
+| **DR-152 First Holding Path** | Grandparenthood: «first holding path» — это наименьшее значение «path number» по записям «grandparenthoods» (grandparenthood), которые удовлетворяют условию «unit». |
+| **DR-153 Is Concluded** | Grandparenthood считается «concluded», если выполняется всё следующее: признак «holds» установлен и path number равно first holding path. |
+| **DR-154 Name** | Ancestry: «name» вычисляется как ancestor label, затем « is ancestor of », затем descendant label. |
+| **DR-155 Ancestor Label** | Ancestry: «ancestor label» — берётся из связанного «ancestor». |
+| **DR-156 Descendant Label** | Ancestry: «descendant label» — берётся из связанного «descendant». |
+| **DR-157 Subproperty is on** | Ancestry: «subproperty is on» истинно, когда связанный «reasoning» является «on». |
+| **DR-158 Pair Key** | Ancestry: «pair key» вычисляется как ancestor, затем «|», затем descendant. |
+| **DR-159 Holding Parenthood Count** | Ancestry: «holding parenthood count» — это число записей «parenthoods» (ancestry), которые являются «parent of holds». |
+| **DR-160 Follows From Parenthood** | Ancestry считается удовлетворяющим условию «from parenthood», если выполняется всё следующее: признак «subproperty is on» установлен и holding parenthood count больше 0. |
+| **DR-161 Holds Directly** | Ancestry считается удовлетворяющим условию «directly», если выполняется хотя бы одно из следующего: признак «stated» установлен или признак «follows from parenthood» установлен. |
+| **DR-162 Count of Paths in Round1** | Ancestry: «count of paths in round1» — это сумма «fires in round1 unit» по записям «ancestry paths», связанным с ancestry. |
+| **DR-163 Holds After Round1** | Ancestry считается удовлетворяющим условию «after round1», если выполняется хотя бы одно из следующего: признак «holds directly» установлен или count of paths in round1 больше 0. |
+| **DR-164 Count of Paths in Round2** | Ancestry: «count of paths in round2» — это сумма «fires in round2 unit» по записям «ancestry paths», связанным с ancestry. |
+| **DR-165 Holds After Round2** | Ancestry считается удовлетворяющим условию «after round2», если выполняется хотя бы одно из следующего: признак «holds after round1» установлен или count of paths in round2 больше 0. |
+| **DR-166 Count of Paths in Round3** | Ancestry: «count of paths in round3» — это сумма «fires in round3 unit» по записям «ancestry paths», связанным с ancestry. |
+| **DR-167 Holds After Round3** | Ancestry считается удовлетворяющим условию «after round3», если выполняется хотя бы одно из следующего: признак «holds after round2» установлен или count of paths in round3 больше 0. |
+| **DR-168 Holds** | Ancestry считается удовлетворяющим условию «» только если ancestry считается удовлетворяющим условию «after round3». |
+| **DR-169 Is Concluded** | Ancestry считается «concluded», если выполняется всё следующее: признак «holds» установлен и признак «stated» не установлен. |
+| **DR-170 Is Concluded From Parenthood** | Ancestry считается «concluded from parenthood», если выполняется всё следующее: признак «concluded» установлен и признак «follows from parenthood» установлен. |
+| **DR-171 Is Concluded Through Others** | Ancestry считается «concluded through others», если выполняется всё следующее: признак «concluded» установлен и признак «follows from parenthood» не установлен. |
+| **DR-172 Count of Pending Paths** | Ancestry: «count of pending paths» — это сумма «pending unit» по записям «ancestry paths», связанным с ancestry. |
+| **DR-173 Is Pending** | Ancestry считается «pending», если count of pending paths больше 0. |
+| **DR-174 Name** | Ancestry path: «name» вычисляется как ancestor label, затем « is ancestor of », затем descendant label, затем « through », затем middle label. |
+| **DR-175 Ancestor Label** | Ancestry path: «ancestor label» — берётся из связанного «upper». |
+| **DR-176 Middle Label** | Ancestry path: «middle label» — это «descendant label» связанного «upper». |
+| **DR-177 Descendant Label** | Ancestry path: «descendant label» — берётся из связанного «lower». |
+| **DR-178 Transitive is on** | Ancestry path: «transitive is on» истинно, когда связанный «reasoning» является «on». |
+| **DR-179 Upper Holds Directly** | Ancestry path: «upper holds directly» истинно, когда связанный «upper» является «holds directly». |
+| **DR-180 Lower Holds Directly** | Ancestry path: «lower holds directly» истинно, когда связанный «lower» является «holds directly». |
+| **DR-181 Upper Holds After Round1** | Ancestry path: «upper holds after round1» истинно, когда связанный «upper» является «holds after round1». |
+| **DR-182 Lower Holds After Round1** | Ancestry path: «lower holds after round1» истинно, когда связанный «lower» является «holds after round1». |
+| **DR-183 Upper Holds After Round2** | Ancestry path: «upper holds after round2» истинно, когда связанный «upper» является «holds after round2». |
+| **DR-184 Lower Holds After Round2** | Ancestry path: «lower holds after round2» истинно, когда связанный «lower» является «holds after round2». |
+| **DR-185 Upper Holds** | Ancestry path: «upper holds» истинно, когда связанный «upper» является «holds». |
+| **DR-186 Lower Holds** | Ancestry path: «lower holds» истинно, когда связанный «lower» является «holds». |
+| **DR-187 Whole Holds** | Ancestry path: «whole holds» истинно, когда связанный «whole» является «holds». |
+| **DR-188 Fires in Round1 Unit** | Поле «fires in round1 unit» (Ancestry path) определяется по следующему приоритету:<br>1. 1, если выполняется всё следующее: признак «transitive is on» установлен; признак «upper holds directly» установлен; и признак «lower holds directly» установлен;<br>2. во всех остальных случаях — 0. |
+| **DR-189 Fires in Round2 Unit** | Поле «fires in round2 unit» (Ancestry path) определяется по следующему приоритету:<br>1. 1, если выполняется всё следующее: признак «transitive is on» установлен; признак «upper holds after round1» установлен; и признак «lower holds after round1» установлен;<br>2. во всех остальных случаях — 0. |
+| **DR-190 Fires in Round3 Unit** | Поле «fires in round3 unit» (Ancestry path) определяется по следующему приоритету:<br>1. 1, если выполняется всё следующее: признак «transitive is on» установлен; признак «upper holds after round2» установлен; и признак «lower holds after round2» установлен;<br>2. во всех остальных случаях — 0. |
+| **DR-191 Pending Unit** | Поле «pending unit» (Ancestry path) определяется по следующему приоритету:<br>1. 1, если выполняется всё следующее: признак «transitive is on» установлен; признак «upper holds» установлен; признак «lower holds» установлен; и признак «whole holds» не установлен;<br>2. во всех остальных случаях — 0. |
+| **DR-192 Name** | Grade level record: «name» вычисляется как individual label, затем « has grade level », затем grade level. |
+| **DR-193 Individual Label** | Grade level record: «individual label» — берётся из связанного «individual». |
+| **DR-194 Individual Latest Seq** | Grade level record: «individual latest seq» — это «latest grade level seq» связанного «individual». |
+| **DR-195 Is Current** | Grade level record считается «current», если выполняется всё следующее: признак «on» установлен и stated seq равно individual latest seq. |
+| **DR-196 Name** | Role record: «name» вычисляется как individual label, затем « has role », затем role. |
+| **DR-197 Individual Label** | Role record: «individual label» — берётся из связанного «individual». |
+| **DR-198 Individual Latest Seq** | Role record: «individual latest seq» — это «latest role seq» связанного «individual». |
+| **DR-199 Is Current** | Role record считается «current», если выполняется всё следующее: признак «on» установлен и stated seq равно individual latest seq. |
+| **DR-200 Name** | Other fact: «name» вычисляется как subject, затем пробел, затем property, затем пробел, затем object text. |
+| **DR-201 Symmetric is on** | Other fact: «symmetric is on» истинно, когда связанный «reasoning» является «on». |
+| **DR-202 Property is Symmetric** | Other fact: «property is symmetric» истинно, когда связанный «property» является «symmetric». |
+| **DR-203 Property is Individual** | Other fact: «property is individual» истинно, когда связанный «property» является «individual». |
+| **DR-204 Pair Key** | Other fact: «pair key» вычисляется как property, затем «|», затем subject, затем «|», затем object text. |
+| **DR-205 Reverse Key** | Other fact: «reverse key» вычисляется как property, затем «|», затем object text, затем «|», затем subject. |
+| **DR-206 Reverse Stated Count** | Other fact: «reverse stated count» — это число записей «other facts», связанных с other fact. |
+| **DR-207 Reverse is Stated** | Other fact помечается как «reverse is stated», если reverse stated count больше 0. |
+| **DR-208 Mirror is Concluded** | Other fact помечается как «mirror is concluded», если выполняется всё следующее: признак «symmetric is on» установлен; признак «property is symmetric» установлен; признак «property is individual» установлен; и признак «reverse is stated» не установлен. |
+| **DR-209 Name** | Other property: «name» совпадает с label. |
+| **DR-210 Value is Individual** | Other property помечается как «value is individual», если property kind равно «object». |
+| **DR-211 Count of Stated Facts** | Other property: «count of stated facts» — это число записей «other facts», связанных с other property. |
+| **DR-212 Name** | Property definition: «name» совпадает с label. |
+| **DR-213 Name** | Street feature: «name» совпадает с label. |
+| **DR-214 Name** | Fact pattern: «name» совпадает с fact pattern ID. |
+| **DR-215 Name** | Page text: «name» совпадает с page text ID. |
 
 ## 5 Прослеживаемость к схеме
 
@@ -1114,10 +1154,13 @@ _Колонка выражения — определение правила в 
 | **Individuals.MirroredFriendCount** | свёртка | `Count(Friendships via FriendB)` |
 | **Individuals.FriendCount** | формула | `StatedFriendCount + MirroredFriendCount` |
 | **Individuals.BigSchoolMinSize** | подстановка | `Lookup(Reasoning.BigSchoolMinSize via Reasoning)` |
-| **Individuals.IsBigSchool** | формула | `If(And(IsSchool, StudentCount >= BigSchoolMinSize), True())` |
-| **Individuals.IsEmptyBuilding** | формула | `If(And(IsSchool, StudentCount = 0), True())` |
+| **Individuals.BigSchoolIsOn** | подстановка | `Lookup(Reasoning.BigSchoolIsOn via Reasoning)` |
+| **Individuals.BigSchoolStudentIsOn** | подстановка | `Lookup(Reasoning.BigSchoolStudentIsOn via Reasoning)` |
+| **Individuals.EmptyBuildingIsOn** | подстановка | `Lookup(Reasoning.EmptyBuildingIsOn via Reasoning)` |
+| **Individuals.IsBigSchool** | формула | `If(And(BigSchoolIsOn, IsSchool, StudentCount >= BigSchoolMinSize), True())` |
+| **Individuals.IsEmptyBuilding** | формула | `If(And(EmptyBuildingIsOn, IsSchool, StudentCount = 0), True())` |
 | **Individuals.BigSchoolEnrollmentCount** | свёртка | `Count(Enrollments via Student)` |
-| **Individuals.AttendsBigSchool** | формула | `If(BigSchoolEnrollmentCount > 0, True())` |
+| **Individuals.AttendsBigSchool** | формула | `If(And(BigSchoolStudentIsOn, BigSchoolEnrollmentCount > 0), True())` |
 | **Individuals.IsPersonAndSchool** | формула | `If(And(Or(IsPerson, IsStudent), IsSchool), True())` |
 | **Parenthoods.Name** | формула | `Concat(ParentLabel, " is parent of ", ChildLabel)` |
 | **Parenthoods.ParentLabel** | подстановка | `Lookup(Individuals.Label via Parent)` |
@@ -1237,6 +1280,7 @@ _Колонка выражения — определение правила в 
 | **OtherProperties.ValueIsIndividual** | формула | `If(PropertyKind = "object", True())` |
 | **OtherProperties.CountOfStatedFacts** | свёртка | `Count(OtherFacts via Property)` |
 | **PropertyDefinitions.Name** | формула | `Label` |
+| **StreetFeatures.Name** | формула | `Label` |
 | **FactPatterns.Name** | формула | `FactPatternId` |
 | **PageTexts.Name** | формула | `PageTextId` |
 

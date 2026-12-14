@@ -1650,6 +1650,26 @@ talismans-south-park-ontology-explainer-shapes:Rules_Name a sh:NodeShape ;
         """ ;
     ] .
 
+# === Rules for ScenarioClassSettings ===
+talismans-south-park-ontology-explainer-shapes:ScenarioClassSettings_Name a sh:NodeShape ;
+    sh:targetClass talismans-south-park-ontology-explainer:ScenarioClassSettings ;
+    sh:order 1 ;
+    sh:rule [
+        a sh:SPARQLRule ;
+        rdfs:label "rule_ScenarioClassSettings_Name" ;
+        sh:construct """
+            PREFIX talismans-south-park-ontology-explainer: <https://example.org/talismans-south-park-ontology-explainer#>
+            CONSTRUCT {
+                $this talismans-south-park-ontology-explainer:name ?_result .
+            }
+            WHERE {
+    $this a talismans-south-park-ontology-explainer:ScenarioClassSettings .
+    OPTIONAL { $this talismans-south-park-ontology-explainer:scenarioClassSettingId ?scenario_class_setting_id . }
+                BIND(?scenario_class_setting_id AS ?_result)
+            }
+        """ ;
+    ] .
+
 # === Rules for ScenarioDepartures ===
 talismans-south-park-ontology-explainer-shapes:ScenarioDepartures_Name a sh:NodeShape ;
     sh:targetClass talismans-south-park-ontology-explainer:ScenarioDepartures ;
@@ -3492,6 +3512,10 @@ talismans-south-park-ontology-explainer-shapes:PropertyAxiomsCardinality a sh:No
     sh:property [ sh:path talismans-south-park-ontology-explainer:property ; sh:maxCount 1 ] ;
     sh:property [ sh:path talismans-south-park-ontology-explainer:second ; sh:maxCount 1 ] .
 
+talismans-south-park-ontology-explainer-shapes:ScenarioClassSettingsCardinality a sh:NodeShape ;
+    sh:targetClass talismans-south-park-ontology-explainer:ScenarioClassSettings ;
+    sh:property [ sh:path talismans-south-park-ontology-explainer:scenario ; sh:maxCount 1 ] .
+
 talismans-south-park-ontology-explainer-shapes:ScenarioDeparturesCardinality a sh:NodeShape ;
     sh:targetClass talismans-south-park-ontology-explainer:ScenarioDepartures ;
     sh:property [ sh:path talismans-south-park-ontology-explainer:scenario ; sh:maxCount 1 ] .
@@ -3533,4 +3557,4 @@ talismans-south-park-ontology-explainer-shapes:VocabularyLinksCardinality a sh:N
     sh:property [ sh:path talismans-south-park-ontology-explainer:thing ; sh:maxCount 1 ] ;
     sh:property [ sh:path talismans-south-park-ontology-explainer:vocabulary ; sh:maxCount 1 ] .
 
-# Generated 160 SHACL rules
+# Generated 161 SHACL rules

@@ -20,6 +20,9 @@ _Jessica Talisman's South Park Ontology Explainer, as a rulebook: the page's ten
 | No Conclusions Text | एक परिभाषित विशेषता। | _Message shown when the selected facts and rules add no conclusion._ |
 | Rounds | एक परिभाषित विशेषता। | _How many times over every rule is applied (tools/set-rounds.py writes the fields of each round and this number)._ |
 | Big School Min Size | एक परिभाषित विशेषता। | _How many students a school needs to be a big school (the town reads it: a big school has at least this many). A setting of the world, never a line of code; the town model holds the same number in its Reasoning table._ |
+| Big School is on | तब सत्य, जब एक खाली स्ट्रिंग। | _The town's switch of the defined class Big school; carried to the town's Reasoning.BigSchoolIsOn as BigSchoolMinSize is, so it is part of a version._ |
+| Big School Student is on | तब सत्य, जब एक खाली स्ट्रिंग। | _The town's switch of the defined class At a big school; carried to the town's Reasoning.BigSchoolStudentIsOn as BigSchoolMinSize is, so it is part of a version._ |
+| Empty Building is on | तब सत्य, जब एक खाली स्ट्रिंग। | _The town's switch of the defined class Empty building; carried to the town's Reasoning.EmptyBuildingIsOn as BigSchoolMinSize is, so it is part of a version._ |
 | Name | उसके “label” के समान। | _Order 1. Display name of the graph._ |
 | Count of Stated Facts | Graph से संबंधित “statements” पर कुल “in effect unit”। | _Order 5. Facts that are switched on and in effect._ |
 | Count of Conclusions | Graph से संबंधित “statements” पर कुल “conclusion unit”। | _Order 18. Facts that hold only because an enabled rule concluded them._ |
@@ -41,9 +44,9 @@ _Jessica Talisman's South Park Ontology Explainer, as a rulebook: the page's ten
 <details open>
 <summary>उदाहरण डेटा</summary>
 
-| Label | Literal Quote | Literal Type Marker | Built in Source Text | User Source Text | No Conclusions Text | Rounds | Big School Min Size | Name ƒ | Count of Stated Facts ƒ | Count of Conclusions ƒ | Count of Violations ƒ | Is Consistent ƒ | Count of Pending Conclusions ƒ | Is Complete ƒ | Conclusions Message ƒ | Count of Facts to Add ƒ | Has Facts to Add ƒ | Next Fact Sort Order ƒ | Max Activation Seq ƒ | Next Activation Seq ƒ | Max Listed Sort Order ƒ | Next Listed Sort Order ƒ | Max Sort Order ƒ | Next Candidate Sort Order ƒ |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| South Park | " | ^^ | Stated as a teaching example on this page. | Stated by you on this page. | These facts and selected rules add no further conclusions. Try another fact or rule. | 3 | 2 | South Park | 22 | 20 | 0 | true | 0 | true | — | 0 | false | 0 | 22 | 23 | 22 | 23 | 100475 | 100476 |
+| Label | Literal Quote | Literal Type Marker | Built in Source Text | User Source Text | No Conclusions Text | Rounds | Big School Min Size | Big School is on | Big School Student is on | Empty Building is on | Name ƒ | Count of Stated Facts ƒ | Count of Conclusions ƒ | Count of Violations ƒ | Is Consistent ƒ | Count of Pending Conclusions ƒ | Is Complete ƒ | Conclusions Message ƒ | Count of Facts to Add ƒ | Has Facts to Add ƒ | Next Fact Sort Order ƒ | Max Activation Seq ƒ | Next Activation Seq ƒ | Max Listed Sort Order ƒ | Next Listed Sort Order ƒ | Max Sort Order ƒ | Next Candidate Sort Order ƒ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| South Park | " | ^^ | Stated as a teaching example on this page. | Stated by you on this page. | These facts and selected rules add no further conclusions. Try another fact or rule. | 3 | 2 | true | true | true | South Park | 22 | 20 | 0 | true | 0 | true | — | 0 | false | 0 | 22 | 23 | 22 | 23 | 100475 | 100476 |
 
 _ƒ परिकलित स्तंभ को चिह्नित करता है।_
 
@@ -485,6 +488,7 @@ _ƒ परिकलित स्तंभ को चिह्नित करत
 | Layout | एक परिभाषित विशेषता। | _The node layout the graph returns to; blank keeps the current positions._ |
 | Clears Selection | तब सत्य, जब एक खाली स्ट्रिंग। | _Clears the selected node or line._ |
 | Clears Form Message | तब सत्य, जब एक खाली स्ट्रिंग। | _Clears the Add fact form's message._ |
+| Everyone Leaves | तब सत्य, जब एक खाली स्ट्रिंग। | _Every individual leaves the town when this scenario runs (the whole cast, as Leave town did); their facts go with them. Undo brings them back._ |
 | Name | उसके “label” के समान। | _Order 1. The button's text._ |
 | Graph Has Facts to Add | तब सत्य, जब scenario के “graph” का “facts to add” रखता है। | _Order 7. Whether a listed fact can still be added._ |
 | Is Available | तब सत्य, जब निम्नलिखित में से कम से कम एक सही है: fact baseline “next” नहीं है या “graph has facts to add” ध्वज लगा हुआ है। | _Order 8. False only for Add next fact once every listed fact is in effect._ |
@@ -492,11 +496,11 @@ _ƒ परिकलित स्तंभ को चिह्नित करत
 <details open>
 <summary>उदाहरण डेटा</summary>
 
-| Label | Note | Sort Order | Button Group | Is Primary | Fact Baseline | Layout | Clears Selection | Clears Form Message | Name ƒ | Graph Has Facts to Add ƒ | Is Available ƒ |
-|---|---|---|---|---|---|---|---|---|---|---|---|
-| Move Stan to grade 5 | This imagined change updates Stan’s grade to 5. His identifier, Person statement and family links stay the same. His other selected details are unchanged. | 1 | stan | false | keep | — | true | true | Move Stan to grade 5 | false | true |
-| Stan leaves school | This imagined change clears Stan’s current school details. His identifier, Person statement and family links remain. Removing a current fact does not say that its opposite is true; school history needs dates. | 2 | stan | false | keep | — | true | true | Stan leaves school | false | true |
-| Add next fact | — | 3 | facts | true | next | — | false | false | Add next fact | false | false |
+| Label | Note | Sort Order | Button Group | Is Primary | Fact Baseline | Layout | Clears Selection | Clears Form Message | Everyone Leaves | Name ƒ | Graph Has Facts to Add ƒ | Is Available ƒ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Move Stan to grade 5 | This imagined change updates Stan’s grade to 5. His identifier, Person statement and family links stay the same. His other selected details are unchanged. | 1 | stan | false | keep | — | true | true | false | Move Stan to grade 5 | false | true |
+| Stan leaves school | This imagined change clears Stan’s current school details. His identifier, Person statement and family links remain. Removing a current fact does not say that its opposite is true; school history needs dates. | 2 | stan | false | keep | — | true | true | false | Stan leaves school | false | true |
+| Add next fact | — | 3 | facts | true | next | — | false | false | false | Add next fact | false | false |
 
 _ƒ परिकलित स्तंभ को चिह्नित करता है।_
 
@@ -564,6 +568,27 @@ _ƒ परिकलित स्तंभ को चिह्नित करत
 | false | basic-town:hasFavoriteColor |
 | false | basic-town:hasAddress |
 | false | basic-town:isJuggler |
+
+_ƒ परिकलित स्तंभ को चिह्नित करता है।_
+
+</details>
+
+| पद | विवरण | व्याख्यात्मक टिप्पणी |
+|------|-------------|-------------------|
+| **Scenario Class Setting** | A defined class (a switch of the Graphs row) a scenario switches on or off, as ScenarioRuleSettings switches a rule. | — |
+| Scenario | एक परिभाषित विशेषता। | _The scenario that sets it._ |
+| Switch Field | एक परिभाषित विशेषता। | _The field of the one Graphs row that switches a defined class (BigSchoolIsOn, BigSchoolStudentIsOn, EmptyBuildingIsOn)._ |
+| Is on | तब सत्य, जब एक खाली स्ट्रिंग। | _Whether the scenario leaves the class switched on._ |
+| Name | उसके “scenario class setting ID” के समान। | _The row's key._ |
+
+<details open>
+<summary>उदाहरण डेटा</summary>
+
+| Switch Field | Is on | Name ƒ |
+|---|---|---|
+| BigSchoolIsOn | false | basic-town:BigSchoolIsOn |
+| BigSchoolStudentIsOn | false | basic-town:BigSchoolStudentIsOn |
+| EmptyBuildingIsOn | false | basic-town:EmptyBuildingIsOn |
 
 _ƒ परिकलित स्तंभ को चिह्नित करता है।_
 
@@ -1110,6 +1135,7 @@ _ƒ परिकलित स्तंभ को चिह्नित करत
 - **scenario rule setting** ठीक एक **rule** का संदर्भ देता है
 - **scenario property setting** ठीक एक **scenario** का संदर्भ देता है
 - **scenario property setting** ठीक एक **property** का संदर्भ देता है
+- **scenario class setting** ठीक एक **scenario** का संदर्भ देता है
 - **scenario departure** ठीक एक **scenario** का संदर्भ देता है
 - **ERB table** एक **ERB table** का संदर्भ दे सकता है
 - **ERB field** एक **ERB table** का संदर्भ दे सकता है
@@ -1141,7 +1167,7 @@ _प्रवर्तनकारी नियम बताते हैं क
 
 ### संरचनात्मक प्रतिबंध (स्कीमा से)
 
-- graph को label, literal quote, literal type marker, built in source text, user source text, no conclusions text, rounds और big school min size रखना **अनिवार्य** है।
+- graph को label, literal quote, literal type marker, built in source text, user source text, no conclusions text, rounds और big school min size रखना, तथा यह कि वह “on” है या नहीं, यह कि वह “on” है या नहीं और यह कि वह “on” है या नहीं दर्ज करना **अनिवार्य** है।
 - rule को label, explanation और sort order रखना, तथा यह कि वह “enabled” है या नहीं और यह कि वह “addition” है या नहीं दर्ज करना **अनिवार्य** है।
 - firing kind को ठीक एक “rule” का संदर्भ देना **अनिवार्य** है।
 - firing kind को wording और sort order रखना **अनिवार्य** है।
@@ -1172,7 +1198,7 @@ _प्रवर्तनकारी नियम बताते हैं क
 - competency question को अपने “object” के रूप में ठीक एक “thing” का संदर्भ देना **अनिवार्य** है।
 - competency question को question, expected, rules on, source और sort order रखना **अनिवार्य** है।
 - scenario को ठीक एक “graph” का संदर्भ देना **अनिवार्य** है।
-- scenario को label, sort order, button group और fact baseline रखना, तथा यह कि वह “primary” है या नहीं, यह कि वह “clears selection” है या नहीं और यह कि वह “clears form message” है या नहीं दर्ज करना **अनिवार्य** है।
+- scenario को label, sort order, button group और fact baseline रखना, तथा यह कि वह “primary” है या नहीं, यह कि वह “clears selection” है या नहीं, यह कि वह “clears form message” है या नहीं और यह कि वह “everyone leaves” है या नहीं दर्ज करना **अनिवार्य** है।
 - scenario fact change को ठीक एक “scenario” का संदर्भ देना **अनिवार्य** है।
 - scenario fact change को अपने “subject” के रूप में ठीक एक “thing” का संदर्भ देना **अनिवार्य** है।
 - scenario fact change को ठीक एक “property” का संदर्भ देना **अनिवार्य** है।
@@ -1183,6 +1209,8 @@ _प्रवर्तनकारी नियम बताते हैं क
 - scenario property setting को ठीक एक “scenario” का संदर्भ देना **अनिवार्य** है।
 - scenario property setting को ठीक एक “property” का संदर्भ देना **अनिवार्य** है।
 - scenario property setting को यह कि वह “defined” है या नहीं दर्ज करना **अनिवार्य** है।
+- scenario class setting को ठीक एक “scenario” का संदर्भ देना **अनिवार्य** है।
+- scenario class setting को switch field रखना, तथा यह कि वह “on” है या नहीं दर्ज करना **अनिवार्य** है।
 - scenario departure को ठीक एक “scenario” का संदर्भ देना **अनिवार्य** है।
 - scenario departure को thing रखना **अनिवार्य** है।
 - node layout को layout, node key, x और y रखना **अनिवार्य** है।
@@ -1353,15 +1381,16 @@ _सभी कथन व्यावसायिक क्षेत्र का
 | **DR-149 Name** | scenario fact change का “name” उसके “scenario fact change ID” के समान है। |
 | **DR-150 Name** | scenario rule setting का “name” उसके “scenario rule setting ID” के समान है। |
 | **DR-151 Name** | scenario property setting का “name” उसके “scenario property setting ID” के समान है। |
-| **DR-152 Name** | scenario departure का “name” उसके “scenario departure ID” के समान है। |
-| **DR-153 Name** | node layout का “name” उसके “node layout ID” के समान है। |
-| **DR-154 Name** | layout slot का “name” उसके “layout slot ID” के समान है। |
-| **DR-155 Name** | page text का “name” उसके “page text ID” के समान है। |
-| **DR-156 Name** | engine का “name” उसके “label” के समान है। |
-| **DR-157 Name** | rulebook tool का “name” उसके “label” के समान है। |
-| **DR-158 Name** | stop का “name” उसके “label” के समान है। |
-| **DR-159 Name** | rulebook version का “name” “v”, उसके बाद number के रूप में गणना किया जाता है। |
-| **DR-160 Name** | rulebook edit का “name” table name, उसके बाद एक रिक्त स्थान, उसके बाद row key के रूप में गणना किया जाता है। |
+| **DR-152 Name** | scenario class setting का “name” उसके “scenario class setting ID” के समान है। |
+| **DR-153 Name** | scenario departure का “name” उसके “scenario departure ID” के समान है। |
+| **DR-154 Name** | node layout का “name” उसके “node layout ID” के समान है। |
+| **DR-155 Name** | layout slot का “name” उसके “layout slot ID” के समान है। |
+| **DR-156 Name** | page text का “name” उसके “page text ID” के समान है। |
+| **DR-157 Name** | engine का “name” उसके “label” के समान है। |
+| **DR-158 Name** | rulebook tool का “name” उसके “label” के समान है। |
+| **DR-159 Name** | stop का “name” उसके “label” के समान है। |
+| **DR-160 Name** | rulebook version का “name” “v”, उसके बाद number के रूप में गणना किया जाता है। |
+| **DR-161 Name** | rulebook edit का “name” table name, उसके बाद एक रिक्त स्थान, उसके बाद row key के रूप में गणना किया जाता है। |
 
 ## 5 स्कीमा तक अनुरेखणीयता
 
@@ -1521,6 +1550,7 @@ _व्यंजक स्तंभ दस्तावेज़ीकरण स�
 | **ScenarioFactChanges.Name** | सूत्र | `ScenarioFactChangeId` |
 | **ScenarioRuleSettings.Name** | सूत्र | `ScenarioRuleSettingId` |
 | **ScenarioPropertySettings.Name** | सूत्र | `ScenarioPropertySettingId` |
+| **ScenarioClassSettings.Name** | सूत्र | `ScenarioClassSettingId` |
 | **ScenarioDepartures.Name** | सूत्र | `ScenarioDepartureId` |
 | **NodeLayouts.Name** | सूत्र | `NodeLayoutId` |
 | **LayoutSlots.Name** | सूत्र | `LayoutSlotId` |

@@ -164,6 +164,18 @@ classes:
         description: 'A setting of the town: a school with at least this many students is a big school.'
         range: integer
         required: true
+      BigSchoolIsOn:
+        description: 'The switch of the defined class Big school. Off, no school is big, whatever the count: the facts stay.'
+        range: boolean
+        required: true
+      BigSchoolStudentIsOn:
+        description: The switch of the defined class At a big school (BigSchoolStudent). Off, nobody is at a big school.
+        range: boolean
+        required: true
+      EmptyBuildingIsOn:
+        description: 'The switch of the defined class Empty building, the town''s own (closed world: a school nobody attends). Off, no building is empty.'
+        range: boolean
+        required: true
       InverseIsOn:
         description: 'Her Inverse rule: a parenthood stated from one end is also true from the other.'
         range: boolean
@@ -817,19 +829,37 @@ classes:
           erb:fieldType: lookup
           erb:formula: =INDEX(Reasoning!{{BigSchoolMinSize}}, MATCH({{Reasoning}}, Reasoning!{{ReasoningId}}, 0))
           erb:keys: name datatype type nullable formula Description
+      BigSchoolIsOn:
+        description: Whether the class Big school is switched on, from the one Reasoning row.
+        range: boolean
+        annotations:
+          erb:fieldType: lookup
+          erb:formula: =INDEX(Reasoning!{{BigSchoolIsOn}}, MATCH({{Reasoning}}, Reasoning!{{ReasoningId}}, 0))
+      BigSchoolStudentIsOn:
+        description: Whether the class At a big school is switched on, from the one Reasoning row.
+        range: boolean
+        annotations:
+          erb:fieldType: lookup
+          erb:formula: =INDEX(Reasoning!{{BigSchoolStudentIsOn}}, MATCH({{Reasoning}}, Reasoning!{{ReasoningId}}, 0))
+      EmptyBuildingIsOn:
+        description: Whether the class Empty building is switched on, from the one Reasoning row.
+        range: boolean
+        annotations:
+          erb:fieldType: lookup
+          erb:formula: =INDEX(Reasoning!{{EmptyBuildingIsOn}}, MATCH({{Reasoning}}, Reasoning!{{ReasoningId}}, 0))
       IsBigSchool:
-        description: 'A big school: a school with at least as many students as the town''s setting (each who attends it is a Student, by the domain of attends). Open world: TRUE, or not known.'
+        description: 'A big school: a school with at least as many students as the town''s setting (each who attends it is a Student, by the domain of attends). Open world: TRUE, or not known. Switched off as a class by the one Reasoning row (BigSchoolIsOn): then never TRUE.'
         range: boolean
         annotations:
           erb:fieldType: calculated
-          erb:formula: =IF(AND({{IsSchool}}, {{StudentCount}} >= {{BigSchoolMinSize}}), TRUE())
+          erb:formula: =IF(AND({{BigSchoolIsOn}}, {{IsSchool}}, {{StudentCount}} >= {{BigSchoolMinSize}}), TRUE())
           erb:keys: name datatype type nullable formula Description
       IsEmptyBuilding:
-        description: 'An empty building: a school nobody attends. Defined by the town from what is stated, so it follows the students, and never stated.'
+        description: 'An empty building: a school nobody attends. Defined by the town from what is stated, so it follows the students, and never stated. Switched off as a class by the one Reasoning row (EmptyBuildingIsOn): then never TRUE.'
         range: boolean
         annotations:
           erb:fieldType: calculated
-          erb:formula: =IF(AND({{IsSchool}}, {{StudentCount}} = 0), TRUE())
+          erb:formula: =IF(AND({{EmptyBuildingIsOn}}, {{IsSchool}}, {{StudentCount}} = 0), TRUE())
           erb:keys: name datatype type nullable formula Description
       BigSchoolEnrollmentCount:
         description: How many big schools this individual attends.
@@ -839,11 +869,11 @@ classes:
           erb:formula: =COUNTIFS(Enrollments!{{Student}}, Individuals!{{IndividualId}}, Enrollments!{{SchoolIsBig}}, TRUE())
           erb:keys: name datatype type nullable formula Description
       AttendsBigSchool:
-        description: Attends at least one big school.
+        description: 'Attends at least one big school. Switched off as a class by the one Reasoning row (BigSchoolStudentIsOn): then never TRUE.'
         range: boolean
         annotations:
           erb:fieldType: calculated
-          erb:formula: =IF({{BigSchoolEnrollmentCount}} > 0, TRUE())
+          erb:formula: =IF(AND({{BigSchoolStudentIsOn}}, {{BigSchoolEnrollmentCount}} > 0), TRUE())
           erb:keys: name datatype type nullable formula Description
       IsPersonAndSchool:
         description: 'A contradiction: nothing is both a person and a school (the classes are disjoint, and a Student is a kind of Person, so a student that is a school counts too).'
@@ -1993,6 +2023,12 @@ classes:
       Badge:
         description: 'For a class (kind class or defined): the badge an individual wears on the town''s graph beside a stop while the class holds of them, as the street draws it: student (a graduation cap), bus (goes to a big school: the bus takes them), big (a big school''s BIG sign), empty (an empty building''s EMPTY sign). Blank: no badge.'
         range: string
+      SwitchField:
+        description: 'For a defined class: the field of the one world row (the switch rows'' TableName) that switches the class on and off; the town''s pop-up draws it as the class''s checkbox, like a rule''s.'
+        range: string
+      AxiomColumn:
+        description: 'For a switch (a rule): the column of ERBTables or ERBFields the rule reads (InverseLabel, IsSymmetric, ChainOf, DomainClass, RangeClass, DisjointWith, SubPropertyOf, IsTransitive, SubClassOf), so a page can say which relationships a rule touches and which rules touch a relationship, from rows.'
+        range: string
       IsAddition:
         description: 'For a switch: TRUE for a rule this rebuild added. Her page has the five where it is FALSE.'
         range: boolean
@@ -2032,6 +2068,9 @@ classes:
         range: string
       OntologyRole:
         description: 'What the table is in the ontology: class, individuals, relationship, records, property or none (rulebook-to-ontology).'
+        range: string
+      PickKind:
+        description: 'What this table is in the town''s pop-up: relationship (a link between two individuals) or values (a property with a value, the one stated last current). Blank: not a pick.'
         range: string
       OntologyLabel:
         description: The class or property the table is in the ontology, and so its IRI.
@@ -2104,6 +2143,12 @@ classes:
         range: string
       OntologyRole:
         description: 'What the field is in the ontology: property, type, label, seeAlso or none (rulebook-to-ontology).'
+        range: string
+      PickKind:
+        description: 'What this field is in the town''s pop-up, when it is one of the things a reader can pick: rule (the switch of one of her rules or ours), defined (a class the town works out: a calculated field with its OWL definition on this row), or setting (a value the rules read). Blank: not a pick. The pop-up''s picks are these rows and the ERBTables rows with a PickKind, never a list in code.'
+        range: string
+      OntologyNote:
+        description: 'For a defined field the OWL does not carry: why, in one sentence. Shown in the field''s hover.'
         range: string
       OntologyLabel:
         description: The property the field is in the ontology, and so its IRI.

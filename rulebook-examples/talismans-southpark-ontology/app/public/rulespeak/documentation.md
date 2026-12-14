@@ -20,6 +20,9 @@ _Jessica Talisman's South Park Ontology Explainer, as a rulebook: the page's ten
 | No Conclusions Text | A defined attribute. | _Message shown when the selected facts and rules add no conclusion._ |
 | Rounds | A defined attribute. | _How many times over every rule is applied (tools/set-rounds.py writes the fields of each round and this number)._ |
 | Big School Min Size | A defined attribute. | _How many students a school needs to be a big school (the town reads it: a big school has at least this many). A setting of the world, never a line of code; the town model holds the same number in its Reasoning table._ |
+| Big School is on | True when an empty string. | _The town's switch of the defined class Big school; carried to the town's Reasoning.BigSchoolIsOn as BigSchoolMinSize is, so it is part of a version._ |
+| Big School Student is on | True when an empty string. | _The town's switch of the defined class At a big school; carried to the town's Reasoning.BigSchoolStudentIsOn as BigSchoolMinSize is, so it is part of a version._ |
+| Empty Building is on | True when an empty string. | _The town's switch of the defined class Empty building; carried to the town's Reasoning.EmptyBuildingIsOn as BigSchoolMinSize is, so it is part of a version._ |
 | Name | The same as its label. | _Order 1. Display name of the graph._ |
 | Count of Stated Facts | The total in effect unit across the statements related to the graph. | _Order 5. Facts that are switched on and in effect._ |
 | Count of Conclusions | The total conclusion unit across the statements related to the graph. | _Order 18. Facts that hold only because an enabled rule concluded them._ |
@@ -41,9 +44,9 @@ _Jessica Talisman's South Park Ontology Explainer, as a rulebook: the page's ten
 <details open>
 <summary>Example data</summary>
 
-| Label | Literal Quote | Literal Type Marker | Built in Source Text | User Source Text | No Conclusions Text | Rounds | Big School Min Size | Name ƒ | Count of Stated Facts ƒ | Count of Conclusions ƒ | Count of Violations ƒ | Is Consistent ƒ | Count of Pending Conclusions ƒ | Is Complete ƒ | Conclusions Message ƒ | Count of Facts to Add ƒ | Has Facts to Add ƒ | Next Fact Sort Order ƒ | Max Activation Seq ƒ | Next Activation Seq ƒ | Max Listed Sort Order ƒ | Next Listed Sort Order ƒ | Max Sort Order ƒ | Next Candidate Sort Order ƒ |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| South Park | " | ^^ | Stated as a teaching example on this page. | Stated by you on this page. | These facts and selected rules add no further conclusions. Try another fact or rule. | 3 | 2 | South Park | 22 | 20 | 0 | true | 0 | true | — | 0 | false | 0 | 22 | 23 | 22 | 23 | 100475 | 100476 |
+| Label | Literal Quote | Literal Type Marker | Built in Source Text | User Source Text | No Conclusions Text | Rounds | Big School Min Size | Big School is on | Big School Student is on | Empty Building is on | Name ƒ | Count of Stated Facts ƒ | Count of Conclusions ƒ | Count of Violations ƒ | Is Consistent ƒ | Count of Pending Conclusions ƒ | Is Complete ƒ | Conclusions Message ƒ | Count of Facts to Add ƒ | Has Facts to Add ƒ | Next Fact Sort Order ƒ | Max Activation Seq ƒ | Next Activation Seq ƒ | Max Listed Sort Order ƒ | Next Listed Sort Order ƒ | Max Sort Order ƒ | Next Candidate Sort Order ƒ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| South Park | " | ^^ | Stated as a teaching example on this page. | Stated by you on this page. | These facts and selected rules add no further conclusions. Try another fact or rule. | 3 | 2 | true | true | true | South Park | 22 | 20 | 0 | true | 0 | true | — | 0 | false | 0 | 22 | 23 | 22 | 23 | 100475 | 100476 |
 
 _ƒ marks a computed column._
 
@@ -485,6 +488,7 @@ _ƒ marks a computed column._
 | Layout | A defined attribute. | _The node layout the graph returns to; blank keeps the current positions._ |
 | Clears Selection | True when an empty string. | _Clears the selected node or line._ |
 | Clears Form Message | True when an empty string. | _Clears the Add fact form's message._ |
+| Everyone Leaves | True when an empty string. | _Every individual leaves the town when this scenario runs (the whole cast, as Leave town did); their facts go with them. Undo brings them back._ |
 | Name | The same as its label. | _Order 1. The button's text._ |
 | Graph Has Facts to Add | True when the linked graph has a facts to add. | _Order 7. Whether a listed fact can still be added._ |
 | Is Available | True when at least one of the following holds: the fact baseline is not “next” or the graph has facts to add flag is set. | _Order 8. False only for Add next fact once every listed fact is in effect._ |
@@ -492,11 +496,11 @@ _ƒ marks a computed column._
 <details open>
 <summary>Example data</summary>
 
-| Label | Note | Sort Order | Button Group | Is Primary | Fact Baseline | Layout | Clears Selection | Clears Form Message | Name ƒ | Graph Has Facts to Add ƒ | Is Available ƒ |
-|---|---|---|---|---|---|---|---|---|---|---|---|
-| Move Stan to grade 5 | This imagined change updates Stan’s grade to 5. His identifier, Person statement and family links stay the same. His other selected details are unchanged. | 1 | stan | false | keep | — | true | true | Move Stan to grade 5 | false | true |
-| Stan leaves school | This imagined change clears Stan’s current school details. His identifier, Person statement and family links remain. Removing a current fact does not say that its opposite is true; school history needs dates. | 2 | stan | false | keep | — | true | true | Stan leaves school | false | true |
-| Add next fact | — | 3 | facts | true | next | — | false | false | Add next fact | false | false |
+| Label | Note | Sort Order | Button Group | Is Primary | Fact Baseline | Layout | Clears Selection | Clears Form Message | Everyone Leaves | Name ƒ | Graph Has Facts to Add ƒ | Is Available ƒ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Move Stan to grade 5 | This imagined change updates Stan’s grade to 5. His identifier, Person statement and family links stay the same. His other selected details are unchanged. | 1 | stan | false | keep | — | true | true | false | Move Stan to grade 5 | false | true |
+| Stan leaves school | This imagined change clears Stan’s current school details. His identifier, Person statement and family links remain. Removing a current fact does not say that its opposite is true; school history needs dates. | 2 | stan | false | keep | — | true | true | false | Stan leaves school | false | true |
+| Add next fact | — | 3 | facts | true | next | — | false | false | false | Add next fact | false | false |
 
 _ƒ marks a computed column._
 
@@ -564,6 +568,27 @@ _ƒ marks a computed column._
 | false | basic-town:hasFavoriteColor |
 | false | basic-town:hasAddress |
 | false | basic-town:isJuggler |
+
+_ƒ marks a computed column._
+
+</details>
+
+| Term | Description | Narrative Comment |
+|------|-------------|-------------------|
+| **Scenario Class Setting** | A defined class (a switch of the Graphs row) a scenario switches on or off, as ScenarioRuleSettings switches a rule. | — |
+| Scenario | A defined attribute. | _The scenario that sets it._ |
+| Switch Field | A defined attribute. | _The field of the one Graphs row that switches a defined class (BigSchoolIsOn, BigSchoolStudentIsOn, EmptyBuildingIsOn)._ |
+| Is on | True when an empty string. | _Whether the scenario leaves the class switched on._ |
+| Name | The same as its scenario class setting ID. | _The row's key._ |
+
+<details open>
+<summary>Example data</summary>
+
+| Switch Field | Is on | Name ƒ |
+|---|---|---|
+| BigSchoolIsOn | false | basic-town:BigSchoolIsOn |
+| BigSchoolStudentIsOn | false | basic-town:BigSchoolStudentIsOn |
+| EmptyBuildingIsOn | false | basic-town:EmptyBuildingIsOn |
 
 _ƒ marks a computed column._
 
@@ -1110,6 +1135,7 @@ _ƒ marks a computed column._
 - a **scenario rule setting** references exactly one **rule**
 - a **scenario property setting** references exactly one **scenario**
 - a **scenario property setting** references exactly one **property**
+- a **scenario class setting** references exactly one **scenario**
 - a **scenario departure** references exactly one **scenario**
 - an **ERB table** may reference one **ERB table**
 - an **ERB field** may reference one **ERB table**
@@ -1141,7 +1167,7 @@ already computes (cross-referenced as DR-N in the Definitional Rules below)._
 
 ### Structural Constraints (from the schema)
 
-- A graph **must** have a label; a literal quote; a literal type marker; a built in source text; a user source text; no conclusions text; a rounds; and a big school min size.
+- A graph **must** have a label; a literal quote; a literal type marker; a built in source text; a user source text; no conclusions text; a rounds; and a big school min size, and record whether it is on; whether it is on; and whether it is on.
 - A rule **must** have a label; an explanation; and a sort order, and record whether it is enabled and whether it is an addition.
 - A firing kind **must** reference exactly one rule.
 - A firing kind **must** have a wording and a sort order.
@@ -1172,7 +1198,7 @@ already computes (cross-referenced as DR-N in the Definitional Rules below)._
 - A competency question **must** reference exactly one thing as its object.
 - A competency question **must** have a question; an expected; a rules on; a source; and a sort order.
 - A scenario **must** reference exactly one graph.
-- A scenario **must** have a label; a sort order; a button group; and a fact baseline, and record whether it is primary; whether it is clears selection; and whether it is clears form message.
+- A scenario **must** have a label; a sort order; a button group; and a fact baseline, and record whether it is primary; whether it is clears selection; whether it is clears form message; and whether it is everyone leaves.
 - A scenario fact change **must** reference exactly one scenario.
 - A scenario fact change **must** reference exactly one thing as its subject.
 - A scenario fact change **must** reference exactly one property.
@@ -1183,6 +1209,8 @@ already computes (cross-referenced as DR-N in the Definitional Rules below)._
 - A scenario property setting **must** reference exactly one scenario.
 - A scenario property setting **must** reference exactly one property.
 - A scenario property setting **must** record whether it is defined.
+- A scenario class setting **must** reference exactly one scenario.
+- A scenario class setting **must** have a switch field, and record whether it is on.
 - A scenario departure **must** reference exactly one scenario.
 - A scenario departure **must** have a thing.
 - A node layout **must** have a layout; a node key; a x; and a y.
@@ -1353,15 +1381,16 @@ but clunky — a flag for an optional downstream reword pass, not a defect._
 | **DR-149 Name** | A scenario fact change's name is the same as its scenario fact change ID. |
 | **DR-150 Name** | A scenario rule setting's name is the same as its scenario rule setting ID. |
 | **DR-151 Name** | A scenario property setting's name is the same as its scenario property setting ID. |
-| **DR-152 Name** | A scenario departure's name is the same as its scenario departure ID. |
-| **DR-153 Name** | A node layout's name is the same as its node layout ID. |
-| **DR-154 Name** | A layout slot's name is the same as its layout slot ID. |
-| **DR-155 Name** | A page text's name is the same as its page text ID. |
-| **DR-156 Name** | An engine's name is the same as its label. |
-| **DR-157 Name** | A rulebook tool's name is the same as its label. |
-| **DR-158 Name** | A stop's name is the same as its label. |
-| **DR-159 Name** | A rulebook version's name is computed as “v”, followed by the number. |
-| **DR-160 Name** | A rulebook edit's name is computed as the table name, followed by a space, followed by the row key. |
+| **DR-152 Name** | A scenario class setting's name is the same as its scenario class setting ID. |
+| **DR-153 Name** | A scenario departure's name is the same as its scenario departure ID. |
+| **DR-154 Name** | A node layout's name is the same as its node layout ID. |
+| **DR-155 Name** | A layout slot's name is the same as its layout slot ID. |
+| **DR-156 Name** | A page text's name is the same as its page text ID. |
+| **DR-157 Name** | An engine's name is the same as its label. |
+| **DR-158 Name** | A rulebook tool's name is the same as its label. |
+| **DR-159 Name** | A stop's name is the same as its label. |
+| **DR-160 Name** | A rulebook version's name is computed as “v”, followed by the number. |
+| **DR-161 Name** | A rulebook edit's name is computed as the table name, followed by a space, followed by the row key. |
 
 ## 5 Traceability to Schema
 
@@ -1521,6 +1550,7 @@ the same logic the rulebook stores, written for a business reader._
 | **ScenarioFactChanges.Name** | formula | `ScenarioFactChangeId` |
 | **ScenarioRuleSettings.Name** | formula | `ScenarioRuleSettingId` |
 | **ScenarioPropertySettings.Name** | formula | `ScenarioPropertySettingId` |
+| **ScenarioClassSettings.Name** | formula | `ScenarioClassSettingId` |
 | **ScenarioDepartures.Name** | formula | `ScenarioDepartureId` |
 | **NodeLayouts.Name** | formula | `NodeLayoutId` |
 | **LayoutSlots.Name** | formula | `LayoutSlotId` |

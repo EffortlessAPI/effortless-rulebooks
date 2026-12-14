@@ -9,7 +9,7 @@ description: 'Jessica Talisman''s South Park Ontology Explainer, as a rulebook: 
 annotations:
   erb:schema: https://example.com/cmcc-schema/v1
   erb:json: '{"_meta": {"erb": {"modules": {"schema": {"enabled": true}, "security": {"identity": "jwt", "enabled": true}, "delivery": {"enabled": true}}}}}'
-  erb:keys: $schema Name Description __meta__ Graphs Rules FiringKinds Things Portraits PortraitAliases Properties PropertyAxioms Statements Firings DisjointChecks Vocabularies VocabularyLinks CompetencyQuestions Scenarios ScenarioFactChanges ScenarioRuleSettings ScenarioPropertySettings ScenarioDepartures NodeLayouts LayoutSlots PageTexts Engines RulebookTools Stops RulebookVersions RulebookEdits ERBTables ERBFields ERBRoles ERBUsers ERBRoleTablePermissions ERBRoleFieldPermissions ERBContextVariables ERBPackages ERBEpics ERBFeatures ERBEffortClasses ERBDeliveryDisciplines ERBBuildPhases ERBUserStories ERBAcceptanceCriteria ERBProposalSections ERBStatusSnapshots ERBStoryDependencies ERBProposalLines ERBDiscountTiers _meta
+  erb:keys: $schema Name Description __meta__ Graphs Rules FiringKinds Things Portraits PortraitAliases Properties PropertyAxioms Statements Firings DisjointChecks Vocabularies VocabularyLinks CompetencyQuestions Scenarios ScenarioFactChanges ScenarioRuleSettings ScenarioPropertySettings ScenarioClassSettings ScenarioDepartures NodeLayouts LayoutSlots PageTexts Engines RulebookTools Stops RulebookVersions RulebookEdits ERBTables ERBFields ERBRoles ERBUsers ERBRoleTablePermissions ERBRoleFieldPermissions ERBContextVariables ERBPackages ERBEpics ERBFeatures ERBEffortClasses ERBDeliveryDisciplines ERBBuildPhases ERBUserStories ERBAcceptanceCriteria ERBProposalSections ERBStatusSnapshots ERBStoryDependencies ERBProposalLines ERBDiscountTiers _meta
 prefixes:
   linkml: https://w3id.org/linkml/
   southpark: https://effortlessapi.github.io/effortless-rulebooks/ns/southpark#
@@ -99,6 +99,10 @@ classes:
         inlined_as_list: true
       ScenarioPropertySettings:
         range: ScenarioPropertySettings
+        multivalued: true
+        inlined_as_list: true
+      ScenarioClassSettings:
+        range: ScenarioClassSettings
         multivalued: true
         inlined_as_list: true
       ScenarioDepartures:
@@ -279,6 +283,18 @@ classes:
       BigSchoolMinSize:
         description: 'How many students a school needs to be a big school (the town reads it: a big school has at least this many). A setting of the world, never a line of code; the town model holds the same number in its Reasoning table.'
         range: integer
+        required: true
+      BigSchoolIsOn:
+        description: The town's switch of the defined class Big school; carried to the town's Reasoning.BigSchoolIsOn as BigSchoolMinSize is, so it is part of a version.
+        range: boolean
+        required: true
+      BigSchoolStudentIsOn:
+        description: The town's switch of the defined class At a big school; carried to the town's Reasoning.BigSchoolStudentIsOn as BigSchoolMinSize is, so it is part of a version.
+        range: boolean
+        required: true
+      EmptyBuildingIsOn:
+        description: The town's switch of the defined class Empty building; carried to the town's Reasoning.EmptyBuildingIsOn as BigSchoolMinSize is, so it is part of a version.
+        range: boolean
         required: true
       Name:
         description: Order 1. Display name of the graph.
@@ -1655,6 +1671,10 @@ classes:
         description: Clears the Add fact form's message.
         range: boolean
         required: true
+      EveryoneLeaves:
+        description: Every individual leaves the town when this scenario runs (the whole cast, as Leave town did); their facts go with them. Undo brings them back.
+        range: boolean
+        required: true
       Name:
         description: Order 1. The button's text.
         range: string
@@ -1768,6 +1788,32 @@ classes:
           erb:fieldType: calculated
           erb:nullable: false
           erb:formula: ={{ScenarioPropertySettingId}}
+  ScenarioClassSettings:
+    description: A defined class (a switch of the Graphs row) a scenario switches on or off, as ScenarioRuleSettings switches a rule.
+    attributes:
+      ScenarioClassSettingId:
+        description: The scenario and the switch, as scenario:switch.
+        range: string
+        identifier: true
+      Scenario:
+        description: The scenario that sets it.
+        range: Scenarios
+        required: true
+      SwitchField:
+        description: The field of the one Graphs row that switches a defined class (BigSchoolIsOn, BigSchoolStudentIsOn, EmptyBuildingIsOn).
+        range: string
+        required: true
+      IsOn:
+        description: Whether the scenario leaves the class switched on.
+        range: boolean
+        required: true
+      Name:
+        description: The row's key.
+        range: string
+        annotations:
+          erb:fieldType: calculated
+          erb:nullable: false
+          erb:formula: ={{ScenarioClassSettingId}}
   ScenarioDepartures:
     description: An individual who leaves the town when a scenario runs.
     attributes:

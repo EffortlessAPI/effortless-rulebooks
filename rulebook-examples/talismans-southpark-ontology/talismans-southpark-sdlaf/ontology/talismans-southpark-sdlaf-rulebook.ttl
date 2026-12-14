@@ -23,8 +23,8 @@
     dcterms:source <https://southpark-ontology-explainer.jessica-tali-7056.chatgpt.site/>, <https://jessicatalisman.substack.com/p/what-is-an-ontology> ;
     erb:translationSummary "0 dl, 0 shacl, 0 sparql-only, 2 untranslated" ;
     rdfs:comment "Outside OWL 2 RL (inside OWL 2 DL): the definition of southpark:BigSchool (a minimum cardinality); the definition of southpark:BigSchoolStudent (an existential, owl:someValuesFrom, in an equivalence)." ;
-    owl:versionIRI <https://effortlessapi.github.io/effortless-rulebooks/ns/southpark/version/17d62f1ac2058b07> ;
-    owl:versionInfo "17d62f1ac2058b07" .
+    owl:versionIRI <https://effortlessapi.github.io/effortless-rulebooks/ns/southpark/version/f648f4ddf7092133> ;
+    owl:versionInfo "f648f4ddf7092133" .
 
 dcterms:title a owl:AnnotationProperty .
 dcterms:description a owl:AnnotationProperty .
@@ -124,15 +124,15 @@ southpark:BigSchool rdfs:comment "BigSchool is defined: a member is exactly some
 southpark:BigSchoolStudent owl:equivalentClass [ a owl:Restriction ; owl:onProperty explainer:attends ; owl:someValuesFrom southpark:BigSchool ] .
 southpark:BigSchoolStudent rdfs:comment "BigSchoolStudent is defined: a member is exactly something that has attends to some BigSchool. Membership is concluded, never stated." .
 southpark:Individuals_AttendsBigSchool erb:translation "untranslated" .
-southpark:Individuals_AttendsBigSchool erb:formula "=IF({{BigSchoolEnrollmentCount}} > 0, TRUE())" .
+southpark:Individuals_AttendsBigSchool erb:formula "=IF(AND({{BigSchoolStudentIsOn}}, {{BigSchoolEnrollmentCount}} > 0), TRUE())" .
 southpark:Individuals_AttendsBigSchool erb:fieldType "calculated" .
 southpark:Individuals_AttendsBigSchool erb:defines southpark:BigSchoolStudent .
-southpark:Individuals_AttendsBigSchool rdfs:comment "Individuals.AttendsBigSchool is derived (=IF({{BigSchoolEnrollmentCount}} > 0, TRUE())) and not read here: it reads Individuals.BigSchoolEnrollmentCount: the field is left out of the ontology." .
+southpark:Individuals_AttendsBigSchool rdfs:comment "Individuals.AttendsBigSchool is derived (=IF(AND({{BigSchoolStudentIsOn}}, {{BigSchoolEnrollmentCount}} > 0), TRUE())) and not read here: it reads Individuals.BigSchoolEnrollmentCount: the field is left out of the ontology." .
 southpark:Individuals_IsBigSchool erb:translation "untranslated" .
-southpark:Individuals_IsBigSchool erb:formula "=IF(AND({{IsSchool}}, {{StudentCount}} >= {{BigSchoolMinSize}}), TRUE())" .
+southpark:Individuals_IsBigSchool erb:formula "=IF(AND({{BigSchoolIsOn}}, {{IsSchool}}, {{StudentCount}} >= {{BigSchoolMinSize}}), TRUE())" .
 southpark:Individuals_IsBigSchool erb:fieldType "calculated" .
 southpark:Individuals_IsBigSchool erb:defines southpark:BigSchool .
-southpark:Individuals_IsBigSchool rdfs:comment "Individuals.IsBigSchool is derived (=IF(AND({{IsSchool}}, {{StudentCount}} >= {{BigSchoolMinSize}}), TRUE())) and not read here: it reads Individuals.BigSchoolMinSize: the field is left out of the ontology." .
+southpark:Individuals_IsBigSchool rdfs:comment "Individuals.IsBigSchool is derived (=IF(AND({{BigSchoolIsOn}}, {{IsSchool}}, {{StudentCount}} >= {{BigSchoolMinSize}}), TRUE())) and not read here: it reads Individuals.BigSchoolIsOn: the field is left out of the ontology." .
 
 # Where each term of this ontology came from in the rulebook: the row that said it
 

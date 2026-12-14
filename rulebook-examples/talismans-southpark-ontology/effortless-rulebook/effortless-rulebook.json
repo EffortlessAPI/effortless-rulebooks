@@ -40,6 +40,9 @@
       {"name": "NoConclusionsText", "datatype": "string", "type": "raw", "nullable": false, "Description": "Message shown when the selected facts and rules add no conclusion."},
       {"name": "Rounds", "datatype": "integer", "type": "raw", "nullable": false, "Description": "How many times over every rule is applied (tools/set-rounds.py writes the fields of each round and this number)."},
       {"name": "BigSchoolMinSize", "datatype": "integer", "type": "raw", "nullable": false, "Description": "How many students a school needs to be a big school (the town reads it: a big school has at least this many). A setting of the world, never a line of code; the town model holds the same number in its Reasoning table."},
+      {"name": "BigSchoolIsOn", "datatype": "boolean", "type": "raw", "nullable": false, "Description": "The town's switch of the defined class Big school; carried to the town's Reasoning.BigSchoolIsOn as BigSchoolMinSize is, so it is part of a version."},
+      {"name": "BigSchoolStudentIsOn", "datatype": "boolean", "type": "raw", "nullable": false, "Description": "The town's switch of the defined class At a big school; carried to the town's Reasoning.BigSchoolStudentIsOn as BigSchoolMinSize is, so it is part of a version."},
+      {"name": "EmptyBuildingIsOn", "datatype": "boolean", "type": "raw", "nullable": false, "Description": "The town's switch of the defined class Empty building; carried to the town's Reasoning.EmptyBuildingIsOn as BigSchoolMinSize is, so it is part of a version."},
       {"name": "Name", "datatype": "string", "type": "calculated", "nullable": false, "Description": "Order 1. Display name of the graph.", "formula": "={{Label}}"},
       {"name": "CountOfStatedFacts", "datatype": "integer", "type": "aggregation", "nullable": false, "Description": "Order 5. Facts that are switched on and in effect.", "formula": "=SUMIFS(Statements!{{InEffectUnit}}, Statements!{{Graph}}, {{GraphId}})"},
       {"name": "CountOfConclusions", "datatype": "integer", "type": "aggregation", "nullable": false, "Description": "Order 18. Facts that hold only because an enabled rule concluded them.", "formula": "=SUMIFS(Statements!{{ConclusionUnit}}, Statements!{{Graph}}, {{GraphId}})"},
@@ -59,7 +62,7 @@
       {"name": "NextCandidateSortOrder", "datatype": "integer", "type": "calculated", "nullable": false, "Description": "Order 2. The sort order a new candidate fact, or a fact removed from the list, takes.", "formula": "={{MaxSortOrder}} + 1"}
     ],
     "data": [
-      {"GraphId": "south-park", "Label": "South Park", "LiteralQuote": "\"", "LiteralTypeMarker": "^^", "BuiltInSourceText": "Stated as a teaching example on this page.", "UserSourceText": "Stated by you on this page.", "NoConclusionsText": "These facts and selected rules add no further conclusions. Try another fact or rule.", "Rounds": 3, "BigSchoolMinSize": 2, "Name": "South Park", "CountOfStatedFacts": 22, "CountOfConclusions": 20, "CountOfViolations": 0, "IsConsistent": true, "CountOfPendingConclusions": 0, "IsComplete": true, "ConclusionsMessage": null, "CountOfFactsToAdd": 0, "HasFactsToAdd": false, "NextFactSortOrder": 0, "MaxActivationSeq": 22, "NextActivationSeq": 23, "MaxListedSortOrder": 22, "NextListedSortOrder": 23, "MaxSortOrder": 100475, "NextCandidateSortOrder": 100476}
+      {"GraphId": "south-park", "Label": "South Park", "LiteralQuote": "\"", "LiteralTypeMarker": "^^", "BuiltInSourceText": "Stated as a teaching example on this page.", "UserSourceText": "Stated by you on this page.", "NoConclusionsText": "These facts and selected rules add no further conclusions. Try another fact or rule.", "Rounds": 3, "BigSchoolMinSize": 2, "Name": "South Park", "CountOfStatedFacts": 22, "CountOfConclusions": 20, "CountOfViolations": 0, "IsConsistent": true, "CountOfPendingConclusions": 0, "IsComplete": true, "ConclusionsMessage": null, "CountOfFactsToAdd": 0, "HasFactsToAdd": false, "NextFactSortOrder": 0, "MaxActivationSeq": 22, "NextActivationSeq": 23, "MaxListedSortOrder": 22, "NextListedSortOrder": 23, "MaxSortOrder": 100475, "NextCandidateSortOrder": 100476, "BigSchoolIsOn": true, "BigSchoolStudentIsOn": true, "EmptyBuildingIsOn": true}
     ]
   },
   "Rules": {
@@ -2246,21 +2249,23 @@
       {"name": "Layout", "datatype": "string", "type": "raw", "nullable": true, "Description": "The node layout the graph returns to; blank keeps the current positions."},
       {"name": "ClearsSelection", "datatype": "boolean", "type": "raw", "nullable": false, "Description": "Clears the selected node or line."},
       {"name": "ClearsFormMessage", "datatype": "boolean", "type": "raw", "nullable": false, "Description": "Clears the Add fact form's message."},
+      {"name": "EveryoneLeaves", "datatype": "boolean", "type": "raw", "nullable": false, "Description": "Every individual leaves the town when this scenario runs (the whole cast, as Leave town did); their facts go with them. Undo brings them back."},
       {"name": "Name", "datatype": "string", "type": "calculated", "nullable": false, "Description": "Order 1. The button's text.", "formula": "={{Label}}"},
       {"name": "GraphHasFactsToAdd", "datatype": "boolean", "type": "lookup", "nullable": true, "Description": "Order 7. Whether a listed fact can still be added.", "formula": "=INDEX(Graphs!{{HasFactsToAdd}}, MATCH({{Graph}}, Graphs!{{GraphId}}, 0))"},
       {"name": "IsAvailable", "datatype": "boolean", "type": "calculated", "nullable": false, "Description": "Order 8. False only for Add next fact once every listed fact is in effect.", "formula": "=OR({{FactBaseline}} <> \"next\", {{GraphHasFactsToAdd}})"}
     ],
     "data": [
-      {"ScenarioId": "stan-grade-five", "Graph": "south-park", "Label": "Move Stan to grade 5", "Note": "This imagined change updates Stan’s grade to 5. His identifier, Person statement and family links stay the same. His other selected details are unchanged.", "SortOrder": 1, "ButtonGroup": "stan", "IsPrimary": false, "FactBaseline": "keep", "Layout": null, "ClearsSelection": true, "ClearsFormMessage": true, "Name": "Move Stan to grade 5", "GraphHasFactsToAdd": false, "IsAvailable": true},
-      {"ScenarioId": "stan-leaves-school", "Graph": "south-park", "Label": "Stan leaves school", "Note": "This imagined change clears Stan’s current school details. His identifier, Person statement and family links remain. Removing a current fact does not say that its opposite is true; school history needs dates.", "SortOrder": 2, "ButtonGroup": "stan", "IsPrimary": false, "FactBaseline": "keep", "Layout": null, "ClearsSelection": true, "ClearsFormMessage": true, "Name": "Stan leaves school", "GraphHasFactsToAdd": false, "IsAvailable": true},
-      {"ScenarioId": "next", "Graph": "south-park", "Label": "Add next fact", "Note": null, "SortOrder": 3, "ButtonGroup": "facts", "IsPrimary": true, "FactBaseline": "next", "Layout": null, "ClearsSelection": false, "ClearsFormMessage": false, "Name": "Add next fact", "GraphHasFactsToAdd": false, "IsAvailable": false},
-      {"ScenarioId": "all", "Graph": "south-park", "Label": "Add all current facts", "Note": null, "SortOrder": 4, "ButtonGroup": "facts", "IsPrimary": false, "FactBaseline": "activate-all", "Layout": null, "ClearsSelection": false, "ClearsFormMessage": false, "Name": "Add all current facts", "GraphHasFactsToAdd": false, "IsAvailable": true},
-      {"ScenarioId": "clear", "Graph": "south-park", "Label": "Clear the graph", "Note": null, "SortOrder": 5, "ButtonGroup": "facts", "IsPrimary": false, "FactBaseline": "all-off", "Layout": null, "ClearsSelection": true, "ClearsFormMessage": false, "Name": "Clear the graph", "GraphHasFactsToAdd": false, "IsAvailable": true},
-      {"ScenarioId": "grade-example", "Graph": "south-park", "Label": "Show Stan’s details", "Note": null, "SortOrder": 6, "ButtonGroup": "facts", "IsPrimary": false, "FactBaseline": "built-in-detail", "Layout": "stan-details", "ClearsSelection": true, "ClearsFormMessage": true, "Name": "Show Stan’s details", "GraphHasFactsToAdd": false, "IsAvailable": true},
-      {"ScenarioId": "reset-original", "Graph": "south-park", "Label": "Reset example facts", "Note": null, "SortOrder": 7, "ButtonGroup": "facts", "IsPrimary": false, "FactBaseline": "built-in", "Layout": "default", "ClearsSelection": true, "ClearsFormMessage": true, "Name": "Reset example facts", "GraphHasFactsToAdd": false, "IsAvailable": true},
-      {"ScenarioId": "blank", "Graph": "south-park", "Label": "Start blank", "Note": "Every fact and every rule is switched off. Nothing is removed: each is still listed, with its switch.", "SortOrder": 8, "ButtonGroup": "header", "IsPrimary": false, "FactBaseline": "all-off", "Layout": "default", "ClearsSelection": true, "ClearsFormMessage": true, "Name": "Start blank", "GraphHasFactsToAdd": false, "IsAvailable": true},
-      {"ScenarioId": "full-town", "Graph": "south-park", "Label": "The full town", "Note": "Version 1 as it is: every person, every property and every rule.", "SortOrder": 9, "ButtonGroup": "reset", "IsPrimary": false, "FactBaseline": "keep", "Layout": "default", "ClearsSelection": true, "ClearsFormMessage": true, "Name": "The full town", "GraphHasFactsToAdd": false, "IsAvailable": true},
-      {"ScenarioId": "basic-town", "Graph": "south-park", "Label": "The basic town", "Note": "Version 1 with only the family of her page: her ten facts (the rest are of properties it takes out of the ontology: kept, none in effect), her properties, and the rules her page starts with.", "SortOrder": 10, "ButtonGroup": "reset", "IsPrimary": false, "FactBaseline": "keep", "Layout": "default", "ClearsSelection": true, "ClearsFormMessage": true, "Name": "The basic town", "GraphHasFactsToAdd": false, "IsAvailable": true}
+      {"ScenarioId": "stan-grade-five", "Graph": "south-park", "Label": "Move Stan to grade 5", "Note": "This imagined change updates Stan’s grade to 5. His identifier, Person statement and family links stay the same. His other selected details are unchanged.", "SortOrder": 1, "ButtonGroup": "stan", "IsPrimary": false, "FactBaseline": "keep", "Layout": null, "ClearsSelection": true, "ClearsFormMessage": true, "Name": "Move Stan to grade 5", "GraphHasFactsToAdd": false, "IsAvailable": true, "EveryoneLeaves": false},
+      {"ScenarioId": "stan-leaves-school", "Graph": "south-park", "Label": "Stan leaves school", "Note": "This imagined change clears Stan’s current school details. His identifier, Person statement and family links remain. Removing a current fact does not say that its opposite is true; school history needs dates.", "SortOrder": 2, "ButtonGroup": "stan", "IsPrimary": false, "FactBaseline": "keep", "Layout": null, "ClearsSelection": true, "ClearsFormMessage": true, "Name": "Stan leaves school", "GraphHasFactsToAdd": false, "IsAvailable": true, "EveryoneLeaves": false},
+      {"ScenarioId": "next", "Graph": "south-park", "Label": "Add next fact", "Note": null, "SortOrder": 3, "ButtonGroup": "facts", "IsPrimary": true, "FactBaseline": "next", "Layout": null, "ClearsSelection": false, "ClearsFormMessage": false, "Name": "Add next fact", "GraphHasFactsToAdd": false, "IsAvailable": false, "EveryoneLeaves": false},
+      {"ScenarioId": "all", "Graph": "south-park", "Label": "Add all current facts", "Note": null, "SortOrder": 4, "ButtonGroup": "facts", "IsPrimary": false, "FactBaseline": "activate-all", "Layout": null, "ClearsSelection": false, "ClearsFormMessage": false, "Name": "Add all current facts", "GraphHasFactsToAdd": false, "IsAvailable": true, "EveryoneLeaves": false},
+      {"ScenarioId": "clear", "Graph": "south-park", "Label": "Clear the graph", "Note": null, "SortOrder": 5, "ButtonGroup": "facts", "IsPrimary": false, "FactBaseline": "all-off", "Layout": null, "ClearsSelection": true, "ClearsFormMessage": false, "Name": "Clear the graph", "GraphHasFactsToAdd": false, "IsAvailable": true, "EveryoneLeaves": false},
+      {"ScenarioId": "grade-example", "Graph": "south-park", "Label": "Show Stan’s details", "Note": null, "SortOrder": 6, "ButtonGroup": "facts", "IsPrimary": false, "FactBaseline": "built-in-detail", "Layout": "stan-details", "ClearsSelection": true, "ClearsFormMessage": true, "Name": "Show Stan’s details", "GraphHasFactsToAdd": false, "IsAvailable": true, "EveryoneLeaves": false},
+      {"ScenarioId": "reset-original", "Graph": "south-park", "Label": "Reset example facts", "Note": null, "SortOrder": 7, "ButtonGroup": "facts", "IsPrimary": false, "FactBaseline": "built-in", "Layout": "default", "ClearsSelection": true, "ClearsFormMessage": true, "Name": "Reset example facts", "GraphHasFactsToAdd": false, "IsAvailable": true, "EveryoneLeaves": false},
+      {"ScenarioId": "blank", "Graph": "south-park", "Label": "Start blank", "Note": "Every fact and every rule is switched off. Nothing is removed: each is still listed, with its switch.", "SortOrder": 8, "ButtonGroup": "header", "IsPrimary": false, "FactBaseline": "all-off", "Layout": "default", "ClearsSelection": true, "ClearsFormMessage": true, "Name": "Start blank", "GraphHasFactsToAdd": false, "IsAvailable": true, "EveryoneLeaves": false},
+      {"ScenarioId": "full-town", "Graph": "south-park", "Label": "The full town", "Note": "Version 1 as it is: every person, every property and every rule.", "SortOrder": 9, "ButtonGroup": "reset", "IsPrimary": false, "FactBaseline": "keep", "Layout": "default", "ClearsSelection": true, "ClearsFormMessage": true, "Name": "The full town", "GraphHasFactsToAdd": false, "IsAvailable": true, "EveryoneLeaves": false},
+      {"ScenarioId": "basic-town", "Graph": "south-park", "Label": "The basic town", "Note": "Version 1 with only the family of her page: her ten facts (the rest are of properties it takes out of the ontology: kept, none in effect), her properties, and the rules her page starts with.", "SortOrder": 10, "ButtonGroup": "reset", "IsPrimary": false, "FactBaseline": "keep", "Layout": "default", "ClearsSelection": true, "ClearsFormMessage": true, "Name": "The basic town", "GraphHasFactsToAdd": false, "IsAvailable": true, "EveryoneLeaves": false},
+      {"ScenarioId": "empty-town", "Graph": "south-park", "Label": "Empty town", "Note": "Nobody, no facts, no relationships, no rules, no defined classes. Everything comes back from the pop-up, or with Undo.", "SortOrder": 11, "ButtonGroup": "reset", "IsPrimary": false, "FactBaseline": "all-off", "Layout": "default", "ClearsSelection": true, "ClearsFormMessage": true, "EveryoneLeaves": true, "Name": "Empty town", "GraphHasFactsToAdd": false, "IsAvailable": true}
     ]
   },
   "ScenarioFactChanges": {
@@ -2326,7 +2331,15 @@
       {"ScenarioRuleSettingId": "basic-town:disjoint", "Scenario": "basic-town", "Rule": "disjoint", "IsEnabled": false, "Name": "basic-town:disjoint"},
       {"ScenarioRuleSettingId": "basic-town:subproperty", "Scenario": "basic-town", "Rule": "subproperty", "IsEnabled": false, "Name": "basic-town:subproperty"},
       {"ScenarioRuleSettingId": "basic-town:transitive", "Scenario": "basic-town", "Rule": "transitive", "IsEnabled": false, "Name": "basic-town:transitive"},
-      {"ScenarioRuleSettingId": "basic-town:subclass", "Scenario": "basic-town", "Rule": "subclass", "IsEnabled": false, "Name": "basic-town:subclass"}
+      {"ScenarioRuleSettingId": "basic-town:subclass", "Scenario": "basic-town", "Rule": "subclass", "IsEnabled": false, "Name": "basic-town:subclass"},
+      {"ScenarioRuleSettingId": "empty-town:inverse", "Scenario": "empty-town", "Rule": "inverse", "IsEnabled": false, "Name": "empty-town:inverse"},
+      {"ScenarioRuleSettingId": "empty-town:symmetric", "Scenario": "empty-town", "Rule": "symmetric", "IsEnabled": false, "Name": "empty-town:symmetric"},
+      {"ScenarioRuleSettingId": "empty-town:chain", "Scenario": "empty-town", "Rule": "chain", "IsEnabled": false, "Name": "empty-town:chain"},
+      {"ScenarioRuleSettingId": "empty-town:domain", "Scenario": "empty-town", "Rule": "domain", "IsEnabled": false, "Name": "empty-town:domain"},
+      {"ScenarioRuleSettingId": "empty-town:disjoint", "Scenario": "empty-town", "Rule": "disjoint", "IsEnabled": false, "Name": "empty-town:disjoint"},
+      {"ScenarioRuleSettingId": "empty-town:subproperty", "Scenario": "empty-town", "Rule": "subproperty", "IsEnabled": false, "Name": "empty-town:subproperty"},
+      {"ScenarioRuleSettingId": "empty-town:transitive", "Scenario": "empty-town", "Rule": "transitive", "IsEnabled": false, "Name": "empty-town:transitive"},
+      {"ScenarioRuleSettingId": "empty-town:subclass", "Scenario": "empty-town", "Rule": "subclass", "IsEnabled": false, "Name": "empty-town:subclass"}
     ]
   },
   "ScenarioPropertySettings": {
@@ -2342,7 +2355,40 @@
       {"ScenarioPropertySettingId": "basic-town:hasFavoriteColor", "Scenario": "basic-town", "Property": "hasFavoriteColor", "IsDefined": false, "Name": "basic-town:hasFavoriteColor"},
       {"ScenarioPropertySettingId": "basic-town:hasAddress", "Scenario": "basic-town", "Property": "hasAddress", "IsDefined": false, "Name": "basic-town:hasAddress"},
       {"ScenarioPropertySettingId": "basic-town:isJuggler", "Scenario": "basic-town", "Property": "isJuggler", "IsDefined": false, "Name": "basic-town:isJuggler"},
-      {"ScenarioPropertySettingId": "basic-town:isSiblingOf", "Scenario": "basic-town", "Property": "isSiblingOf", "IsDefined": false, "Name": "basic-town:isSiblingOf"}
+      {"ScenarioPropertySettingId": "basic-town:isSiblingOf", "Scenario": "basic-town", "Property": "isSiblingOf", "IsDefined": false, "Name": "basic-town:isSiblingOf"},
+      {"ScenarioPropertySettingId": "empty-town:isParentOf", "Scenario": "empty-town", "Property": "isParentOf", "IsDefined": false, "Name": "empty-town:isParentOf"},
+      {"ScenarioPropertySettingId": "empty-town:isChildOf", "Scenario": "empty-town", "Property": "isChildOf", "IsDefined": false, "Name": "empty-town:isChildOf"},
+      {"ScenarioPropertySettingId": "empty-town:isSpouseOf", "Scenario": "empty-town", "Property": "isSpouseOf", "IsDefined": false, "Name": "empty-town:isSpouseOf"},
+      {"ScenarioPropertySettingId": "empty-town:isFriendOf", "Scenario": "empty-town", "Property": "isFriendOf", "IsDefined": false, "Name": "empty-town:isFriendOf"},
+      {"ScenarioPropertySettingId": "empty-town:attends", "Scenario": "empty-town", "Property": "attends", "IsDefined": false, "Name": "empty-town:attends"},
+      {"ScenarioPropertySettingId": "empty-town:hasAge", "Scenario": "empty-town", "Property": "hasAge", "IsDefined": false, "Name": "empty-town:hasAge"},
+      {"ScenarioPropertySettingId": "empty-town:hasGradeLevel", "Scenario": "empty-town", "Property": "hasGradeLevel", "IsDefined": false, "Name": "empty-town:hasGradeLevel"},
+      {"ScenarioPropertySettingId": "empty-town:hasRole", "Scenario": "empty-town", "Property": "hasRole", "IsDefined": false, "Name": "empty-town:hasRole"},
+      {"ScenarioPropertySettingId": "empty-town:isGrandparentOf", "Scenario": "empty-town", "Property": "isGrandparentOf", "IsDefined": false, "Name": "empty-town:isGrandparentOf"},
+      {"ScenarioPropertySettingId": "empty-town:isA", "Scenario": "empty-town", "Property": "isA", "IsDefined": false, "Name": "empty-town:isA"},
+      {"ScenarioPropertySettingId": "empty-town:isAncestorOf", "Scenario": "empty-town", "Property": "isAncestorOf", "IsDefined": false, "Name": "empty-town:isAncestorOf"},
+      {"ScenarioPropertySettingId": "empty-town:hasFavoriteColor", "Scenario": "empty-town", "Property": "hasFavoriteColor", "IsDefined": false, "Name": "empty-town:hasFavoriteColor"},
+      {"ScenarioPropertySettingId": "empty-town:hasAddress", "Scenario": "empty-town", "Property": "hasAddress", "IsDefined": false, "Name": "empty-town:hasAddress"},
+      {"ScenarioPropertySettingId": "empty-town:isJuggler", "Scenario": "empty-town", "Property": "isJuggler", "IsDefined": false, "Name": "empty-town:isJuggler"},
+      {"ScenarioPropertySettingId": "empty-town:isSiblingOf", "Scenario": "empty-town", "Property": "isSiblingOf", "IsDefined": false, "Name": "empty-town:isSiblingOf"}
+    ]
+  },
+  "ScenarioClassSettings": {
+    "Description": "A defined class (a switch of the Graphs row) a scenario switches on or off, as ScenarioRuleSettings switches a rule.",
+    "schema": [
+      {"name": "ScenarioClassSettingId", "datatype": "string", "type": "raw", "nullable": false, "Description": "The scenario and the switch, as scenario:switch."},
+      {"name": "Scenario", "datatype": "string", "type": "relationship", "nullable": false, "Description": "The scenario that sets it.", "RelatedTo": "Scenarios"},
+      {"name": "SwitchField", "datatype": "string", "type": "raw", "nullable": false, "Description": "The field of the one Graphs row that switches a defined class (BigSchoolIsOn, BigSchoolStudentIsOn, EmptyBuildingIsOn)."},
+      {"name": "IsOn", "datatype": "boolean", "type": "raw", "nullable": false, "Description": "Whether the scenario leaves the class switched on."},
+      {"name": "Name", "datatype": "string", "type": "calculated", "nullable": false, "Description": "The row's key.", "formula": "={{ScenarioClassSettingId}}"}
+    ],
+    "data": [
+      {"ScenarioClassSettingId": "basic-town:BigSchoolIsOn", "Scenario": "basic-town", "SwitchField": "BigSchoolIsOn", "IsOn": false, "Name": "basic-town:BigSchoolIsOn"},
+      {"ScenarioClassSettingId": "basic-town:BigSchoolStudentIsOn", "Scenario": "basic-town", "SwitchField": "BigSchoolStudentIsOn", "IsOn": false, "Name": "basic-town:BigSchoolStudentIsOn"},
+      {"ScenarioClassSettingId": "basic-town:EmptyBuildingIsOn", "Scenario": "basic-town", "SwitchField": "EmptyBuildingIsOn", "IsOn": false, "Name": "basic-town:EmptyBuildingIsOn"},
+      {"ScenarioClassSettingId": "empty-town:BigSchoolIsOn", "Scenario": "empty-town", "SwitchField": "BigSchoolIsOn", "IsOn": false, "Name": "empty-town:BigSchoolIsOn"},
+      {"ScenarioClassSettingId": "empty-town:BigSchoolStudentIsOn", "Scenario": "empty-town", "SwitchField": "BigSchoolStudentIsOn", "IsOn": false, "Name": "empty-town:BigSchoolStudentIsOn"},
+      {"ScenarioClassSettingId": "empty-town:EmptyBuildingIsOn", "Scenario": "empty-town", "SwitchField": "EmptyBuildingIsOn", "IsOn": false, "Name": "empty-town:EmptyBuildingIsOn"}
     ]
   },
   "ScenarioDepartures": {
@@ -2853,7 +2899,16 @@
       {"PageTextId": "bar-badge-more", "Text": "10+", "Name": "bar-badge-more"},
       {"PageTextId": "bar-save-list-hint", "Text": "Lists what is unsaved and names this version as the next one, right here, in this app's database. The number is how many changes are unsaved.", "Name": "bar-save-list-hint"},
       {"PageTextId": "bar-save-list-derived", "Text": "and {count} rows the rules read, added or taken away to match", "Name": "bar-save-list-derived"},
-      {"PageTextId": "town-reset-done", "Text": "The town is {town} again: unsaved, so Undo takes it back.", "Name": "town-reset-done"}
+      {"PageTextId": "town-reset-done", "Text": "The town is {town} again: unsaved, so Undo takes it back.", "Name": "town-reset-done"},
+      {"PageTextId": "versions-pull", "Text": "Pull facts…", "Name": "versions-pull"},
+      {"PageTextId": "versions-pull-hint", "Text": "Take only some kinds of facts from this version (its attendance, its parents...), leaving the rest of today's town as it is. The result is unsaved.", "Name": "versions-pull-hint"},
+      {"PageTextId": "versions-switch-hint", "Text": "Switch to exactly this version, with all of its settings: its people, facts, rules, relationships, classes and what the street draws.", "Name": "versions-switch-hint"},
+      {"PageTextId": "versions-pull-done", "Text": "Pulled {count} kinds of facts from v{number}: unsaved, so Undo takes it back.", "Name": "versions-pull-done"},
+      {"PageTextId": "versions-pull-none", "Text": "Tick at least one kind of fact, or the people.", "Name": "versions-pull-none"},
+      {"PageTextId": "versions-pull-people", "Text": "People: whoever v{number} has in the town joins", "Name": "versions-pull-people"},
+      {"PageTextId": "versions-pull-title", "Text": "Pull facts from v{number}", "Name": "versions-pull-title"},
+      {"PageTextId": "versions-pull-go", "Text": "Pull", "Name": "versions-pull-go"},
+      {"PageTextId": "versions-pull-kinds-hint", "Text": "Only the kinds ticked are taken: those facts of v{number} replace today's facts of the same kind; everything else stays. The ticks are remembered.", "Name": "versions-pull-kinds-hint"}
     ]
   },
   "Engines": {

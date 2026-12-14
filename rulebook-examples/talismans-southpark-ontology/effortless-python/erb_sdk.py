@@ -1457,6 +1457,44 @@ def compute_scenario_property_settings_fields(record: dict) -> dict:
     return result
 
 # =============================================================================
+# SCENARIOCLASSSETTINGS
+# A defined class (a switch of the Graphs row) a scenario switches on or off, as ScenarioRuleSettings switches a rule.
+# =============================================================================
+
+# Level 1
+
+def calc_scenario_class_settings_name(scenario_class_setting_id):
+    """
+    The row's key.
+    
+    Formula: ={{ScenarioClassSettingId}}
+    """
+    return scenario_class_setting_id
+
+
+def compute_scenario_class_settings_fields(record: dict) -> dict:
+    """
+    Compute all calculated fields for ScenarioClassSettings.
+    
+    A defined class (a switch of the Graphs row) a scenario switches on or off, as ScenarioRuleSettings switches a rule.
+    """
+    result = dict(record)
+
+    # Level 1 calculations
+    try:
+        result['name'] = calc_scenario_class_settings_name(result.get('scenario_class_setting_id'))
+    except Exception as _field_exc:
+        result['name'] = None
+        result.setdefault('_erb_errors', {})['name'] = str(_field_exc)
+
+    # Convert empty strings to None for string fields
+    for key in ['name']:
+        if result.get(key) == '':
+            result[key] = None
+
+    return result
+
+# =============================================================================
 # SCENARIODEPARTURES
 # An individual who leaves the town when a scenario runs.
 # =============================================================================
@@ -2173,6 +2211,8 @@ _ERB_COMPUTE_BY_NAME = {
     'scenario_rule_settings': compute_scenario_rule_settings_fields,
     'ScenarioPropertySettings': compute_scenario_property_settings_fields,
     'scenario_property_settings': compute_scenario_property_settings_fields,
+    'ScenarioClassSettings': compute_scenario_class_settings_fields,
+    'scenario_class_settings': compute_scenario_class_settings_fields,
     'ScenarioDepartures': compute_scenario_departures_fields,
     'scenario_departures': compute_scenario_departures_fields,
     'NodeLayouts': compute_node_layouts_fields,
@@ -2240,7 +2280,7 @@ _ERB_COMPUTE_BY_NAME = {
 
 
 # calculated_field_count bounds the runner's passes over the dataset.
-CALCULATED_FIELD_COUNT = 81
+CALCULATED_FIELD_COUNT = 82
 
 # ERB_TABLES is every table, in rulebook order.
 ERB_TABLES = [
@@ -2253,7 +2293,7 @@ ERB_TABLES = [
      'aggregations': []},
     {'name': 'Graphs', 'file': 'graphs', 'rulebook_rows': 1, 'key': 'graph_id',
      'compute': compute_graphs_fields,
-     'fields': ['graph_id', 'label', 'literal_quote', 'literal_type_marker', 'built_in_source_text', 'user_source_text', 'no_conclusions_text', 'rounds', 'big_school_min_size', 'name', 'count_of_stated_facts', 'count_of_conclusions', 'count_of_violations', 'is_consistent', 'count_of_pending_conclusions', 'is_complete', 'conclusions_message', 'count_of_facts_to_add', 'has_facts_to_add', 'next_fact_sort_order', 'max_activation_seq', 'next_activation_seq', 'max_listed_sort_order', 'next_listed_sort_order', 'max_sort_order', 'next_candidate_sort_order'],
+     'fields': ['graph_id', 'label', 'literal_quote', 'literal_type_marker', 'built_in_source_text', 'user_source_text', 'no_conclusions_text', 'rounds', 'big_school_min_size', 'big_school_is_on', 'big_school_student_is_on', 'empty_building_is_on', 'name', 'count_of_stated_facts', 'count_of_conclusions', 'count_of_violations', 'is_consistent', 'count_of_pending_conclusions', 'is_complete', 'conclusions_message', 'count_of_facts_to_add', 'has_facts_to_add', 'next_fact_sort_order', 'max_activation_seq', 'next_activation_seq', 'max_listed_sort_order', 'next_listed_sort_order', 'max_sort_order', 'next_candidate_sort_order'],
      'datatypes': {'name': 'string', 'count_of_stated_facts': 'integer', 'count_of_conclusions': 'integer', 'count_of_violations': 'integer', 'is_consistent': 'boolean', 'count_of_pending_conclusions': 'integer', 'is_complete': 'boolean', 'conclusions_message': 'string', 'count_of_facts_to_add': 'integer', 'has_facts_to_add': 'boolean', 'next_fact_sort_order': 'integer', 'max_activation_seq': 'integer', 'next_activation_seq': 'integer', 'max_listed_sort_order': 'integer', 'next_listed_sort_order': 'integer', 'max_sort_order': 'integer', 'next_candidate_sort_order': 'integer'},
      'calculated': {'conclusions_message', 'has_facts_to_add', 'is_complete', 'is_consistent', 'name', 'next_activation_seq', 'next_candidate_sort_order', 'next_listed_sort_order'},
      'lookups': [],
@@ -2428,9 +2468,9 @@ ERB_TABLES = [
      'calculated': set(),
      'lookups': [],
      'aggregations': []},
-    {'name': 'Scenarios', 'file': 'scenarios', 'rulebook_rows': 10, 'key': 'scenario_id',
+    {'name': 'Scenarios', 'file': 'scenarios', 'rulebook_rows': 11, 'key': 'scenario_id',
      'compute': compute_scenarios_fields,
-     'fields': ['scenario_id', 'graph', 'label', 'note', 'sort_order', 'button_group', 'is_primary', 'fact_baseline', 'layout', 'clears_selection', 'clears_form_message', 'name', 'graph_has_facts_to_add', 'is_available'],
+     'fields': ['scenario_id', 'graph', 'label', 'note', 'sort_order', 'button_group', 'is_primary', 'fact_baseline', 'layout', 'clears_selection', 'clears_form_message', 'everyone_leaves', 'name', 'graph_has_facts_to_add', 'is_available'],
      'datatypes': {'name': 'string', 'graph_has_facts_to_add': 'boolean', 'is_available': 'boolean'},
      'calculated': {'is_available', 'name'},
      'lookups': [
@@ -2443,16 +2483,23 @@ ERB_TABLES = [
      'calculated': {'name'},
      'lookups': [],
      'aggregations': []},
-    {'name': 'ScenarioRuleSettings', 'file': 'scenario_rule_settings', 'rulebook_rows': 32, 'key': 'scenario_rule_setting_id',
+    {'name': 'ScenarioRuleSettings', 'file': 'scenario_rule_settings', 'rulebook_rows': 40, 'key': 'scenario_rule_setting_id',
      'compute': compute_scenario_rule_settings_fields,
      'fields': ['scenario_rule_setting_id', 'scenario', 'rule', 'is_enabled', 'name'],
      'datatypes': {'name': 'string'},
      'calculated': {'name'},
      'lookups': [],
      'aggregations': []},
-    {'name': 'ScenarioPropertySettings', 'file': 'scenario_property_settings', 'rulebook_rows': 4, 'key': 'scenario_property_setting_id',
+    {'name': 'ScenarioPropertySettings', 'file': 'scenario_property_settings', 'rulebook_rows': 19, 'key': 'scenario_property_setting_id',
      'compute': compute_scenario_property_settings_fields,
      'fields': ['scenario_property_setting_id', 'scenario', 'property', 'is_defined', 'name'],
+     'datatypes': {'name': 'string'},
+     'calculated': {'name'},
+     'lookups': [],
+     'aggregations': []},
+    {'name': 'ScenarioClassSettings', 'file': 'scenario_class_settings', 'rulebook_rows': 6, 'key': 'scenario_class_setting_id',
+     'compute': compute_scenario_class_settings_fields,
+     'fields': ['scenario_class_setting_id', 'scenario', 'switch_field', 'is_on', 'name'],
      'datatypes': {'name': 'string'},
      'calculated': {'name'},
      'lookups': [],
@@ -2478,7 +2525,7 @@ ERB_TABLES = [
      'calculated': {'name'},
      'lookups': [],
      'aggregations': []},
-    {'name': 'PageTexts', 'file': 'page_texts', 'rulebook_rows': 428, 'key': 'page_text_id',
+    {'name': 'PageTexts', 'file': 'page_texts', 'rulebook_rows': 437, 'key': 'page_text_id',
      'compute': compute_page_texts_fields,
      'fields': ['page_text_id', 'text', 'name'],
      'datatypes': {'name': 'string'},

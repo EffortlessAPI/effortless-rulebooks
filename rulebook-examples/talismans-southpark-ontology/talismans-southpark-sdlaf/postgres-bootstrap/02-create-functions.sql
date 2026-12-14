@@ -487,7 +487,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_reasoning_count_of_big_schools(p_reasoning_id TEXT)
 RETURNS INTEGER AS $$
-  SELECT ((SELECT COUNT(*) FROM individuals erb_r1 WHERE reasoning = (SELECT (SELECT NULLIF(reasoning_id, '') FROM reasoning WHERE reasoning_id = p_reasoning_id)) AND ((SELECT (CASE WHEN (COALESCE(calc_individuals_is_school(erb_r1.individual_id), FALSE) AND COALESCE(COALESCE(calc_individuals_student_count(erb_r1.individual_id), 0) >= COALESCE(calc_individuals_big_school_min_size(erb_r1.individual_id), 0), FALSE)) THEN TRUE ELSE NULL END)::boolean))::boolean = TRUE))::integer;
+  SELECT ((SELECT COUNT(*) FROM individuals erb_r1 WHERE reasoning = (SELECT (SELECT NULLIF(reasoning_id, '') FROM reasoning WHERE reasoning_id = p_reasoning_id)) AND ((SELECT (CASE WHEN (COALESCE(calc_individuals_big_school_is_on(erb_r1.individual_id), FALSE) AND COALESCE(calc_individuals_is_school(erb_r1.individual_id), FALSE) AND COALESCE(COALESCE(calc_individuals_student_count(erb_r1.individual_id), 0) >= COALESCE(calc_individuals_big_school_min_size(erb_r1.individual_id), 0), FALSE)) THEN TRUE ELSE NULL END)::boolean))::boolean = TRUE))::integer;
 $$ LANGUAGE sql STABLE;
 
 -- calc_reasoning_is_consistent
@@ -661,6 +661,39 @@ RETURNS INTEGER AS $$
   SELECT (SELECT big_school_min_size::integer FROM reasoning WHERE reasoning_id = (SELECT reasoning FROM individuals WHERE individual_id = p_individual_id));
 $$ LANGUAGE sql STABLE;
 
+-- calc_individuals_big_school_is_on
+-- Field: Individuals.BigSchoolIsOn
+-- Type: lookup | DataType: boolean | Returns: BOOLEAN
+-- Lookup: BigSchoolIsOn from related Reasoning
+
+
+CREATE OR REPLACE FUNCTION calc_individuals_big_school_is_on(p_individual_id TEXT)
+RETURNS BOOLEAN AS $$
+  SELECT (SELECT big_school_is_on::boolean FROM reasoning WHERE reasoning_id = (SELECT reasoning FROM individuals WHERE individual_id = p_individual_id));
+$$ LANGUAGE sql STABLE;
+
+-- calc_individuals_big_school_student_is_on
+-- Field: Individuals.BigSchoolStudentIsOn
+-- Type: lookup | DataType: boolean | Returns: BOOLEAN
+-- Lookup: BigSchoolStudentIsOn from related Reasoning
+
+
+CREATE OR REPLACE FUNCTION calc_individuals_big_school_student_is_on(p_individual_id TEXT)
+RETURNS BOOLEAN AS $$
+  SELECT (SELECT big_school_student_is_on::boolean FROM reasoning WHERE reasoning_id = (SELECT reasoning FROM individuals WHERE individual_id = p_individual_id));
+$$ LANGUAGE sql STABLE;
+
+-- calc_individuals_empty_building_is_on
+-- Field: Individuals.EmptyBuildingIsOn
+-- Type: lookup | DataType: boolean | Returns: BOOLEAN
+-- Lookup: EmptyBuildingIsOn from related Reasoning
+
+
+CREATE OR REPLACE FUNCTION calc_individuals_empty_building_is_on(p_individual_id TEXT)
+RETURNS BOOLEAN AS $$
+  SELECT (SELECT empty_building_is_on::boolean FROM reasoning WHERE reasoning_id = (SELECT reasoning FROM individuals WHERE individual_id = p_individual_id));
+$$ LANGUAGE sql STABLE;
+
 -- get_reasoning_label
 -- Helper function: Get Label from Reasoning by ReasoningId
 -- Used for join-free cross-table references in aggregations
@@ -677,6 +710,33 @@ $$ LANGUAGE sql STABLE;
 CREATE OR REPLACE FUNCTION get_reasoning_big_school_min_size(p_reasoning_id TEXT)
 RETURNS INTEGER AS $$
   SELECT (SELECT big_school_min_size FROM reasoning WHERE reasoning_id = p_reasoning_id);
+$$ LANGUAGE sql STABLE;
+
+-- get_reasoning_big_school_is_on
+-- Helper function: Get BigSchoolIsOn from Reasoning by ReasoningId
+-- Used for join-free cross-table references in aggregations
+
+CREATE OR REPLACE FUNCTION get_reasoning_big_school_is_on(p_reasoning_id TEXT)
+RETURNS BOOLEAN AS $$
+  SELECT (SELECT big_school_is_on FROM reasoning WHERE reasoning_id = p_reasoning_id);
+$$ LANGUAGE sql STABLE;
+
+-- get_reasoning_big_school_student_is_on
+-- Helper function: Get BigSchoolStudentIsOn from Reasoning by ReasoningId
+-- Used for join-free cross-table references in aggregations
+
+CREATE OR REPLACE FUNCTION get_reasoning_big_school_student_is_on(p_reasoning_id TEXT)
+RETURNS BOOLEAN AS $$
+  SELECT (SELECT big_school_student_is_on FROM reasoning WHERE reasoning_id = p_reasoning_id);
+$$ LANGUAGE sql STABLE;
+
+-- get_reasoning_empty_building_is_on
+-- Helper function: Get EmptyBuildingIsOn from Reasoning by ReasoningId
+-- Used for join-free cross-table references in aggregations
+
+CREATE OR REPLACE FUNCTION get_reasoning_empty_building_is_on(p_reasoning_id TEXT)
+RETURNS BOOLEAN AS $$
+  SELECT (SELECT empty_building_is_on FROM reasoning WHERE reasoning_id = p_reasoning_id);
 $$ LANGUAGE sql STABLE;
 
 -- get_reasoning_inverse_is_on
@@ -1208,7 +1268,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_individuals_is_big_school(p_individual_id TEXT)
 RETURNS BOOLEAN AS $$
-  SELECT (CASE WHEN (COALESCE(calc_individuals_is_school(p_individual_id), FALSE) AND COALESCE(COALESCE(calc_individuals_student_count(p_individual_id), 0) >= COALESCE(calc_individuals_big_school_min_size(p_individual_id), 0), FALSE)) THEN TRUE ELSE NULL END)::boolean;
+  SELECT (CASE WHEN (COALESCE(calc_individuals_big_school_is_on(p_individual_id), FALSE) AND COALESCE(calc_individuals_is_school(p_individual_id), FALSE) AND COALESCE(COALESCE(calc_individuals_student_count(p_individual_id), 0) >= COALESCE(calc_individuals_big_school_min_size(p_individual_id), 0), FALSE)) THEN TRUE ELSE NULL END)::boolean;
 $$ LANGUAGE sql STABLE;
 
 -- calc_individuals_is_empty_building
@@ -1218,7 +1278,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_individuals_is_empty_building(p_individual_id TEXT)
 RETURNS BOOLEAN AS $$
-  SELECT (CASE WHEN (COALESCE(calc_individuals_is_school(p_individual_id), FALSE) AND COALESCE(COALESCE((calc_individuals_student_count(p_individual_id))::NUMERIC, 0) = 0, FALSE)) THEN TRUE ELSE NULL END)::boolean;
+  SELECT (CASE WHEN (COALESCE(calc_individuals_empty_building_is_on(p_individual_id), FALSE) AND COALESCE(calc_individuals_is_school(p_individual_id), FALSE) AND COALESCE(COALESCE((calc_individuals_student_count(p_individual_id))::NUMERIC, 0) = 0, FALSE)) THEN TRUE ELSE NULL END)::boolean;
 $$ LANGUAGE sql STABLE;
 
 -- calc_individuals_big_school_enrollment_count
@@ -1238,7 +1298,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_individuals_attends_big_school(p_individual_id TEXT)
 RETURNS BOOLEAN AS $$
-  SELECT (CASE WHEN COALESCE((calc_individuals_big_school_enrollment_count(p_individual_id))::NUMERIC, 0) > 0 THEN TRUE ELSE NULL END)::boolean;
+  SELECT (CASE WHEN (COALESCE(calc_individuals_big_school_student_is_on(p_individual_id), FALSE) AND COALESCE(COALESCE((calc_individuals_big_school_enrollment_count(p_individual_id))::NUMERIC, 0) > 0, FALSE)) THEN TRUE ELSE NULL END)::boolean;
 $$ LANGUAGE sql STABLE;
 
 -- calc_individuals_is_person_and_school

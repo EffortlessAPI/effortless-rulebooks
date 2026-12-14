@@ -3615,6 +3615,7 @@ south-park-ontology-in-sdlaf:Individuals.IsBigSchool a south-park-ontology-in-sd
     south-park-ontology-in-sdlaf:eRBTable "Individuals" ;
     south-park-ontology-in-sdlaf:fieldName "IsBigSchool" ;
     south-park-ontology-in-sdlaf:ontologyRole "type" ;
+    south-park-ontology-in-sdlaf:pickKind "defined" ;
     south-park-ontology-in-sdlaf:typeOf "BigSchool" ;
     south-park-ontology-in-sdlaf:intersectionOf "School" ;
     south-park-ontology-in-sdlaf:onProperty "attends" ;
@@ -3629,9 +3630,101 @@ south-park-ontology-in-sdlaf:Individuals.AttendsBigSchool a south-park-ontology-
     south-park-ontology-in-sdlaf:eRBTable "Individuals" ;
     south-park-ontology-in-sdlaf:fieldName "AttendsBigSchool" ;
     south-park-ontology-in-sdlaf:ontologyRole "type" ;
+    south-park-ontology-in-sdlaf:pickKind "defined" ;
     south-park-ontology-in-sdlaf:typeOf "BigSchoolStudent" ;
     south-park-ontology-in-sdlaf:onProperty "attends" ;
     south-park-ontology-in-sdlaf:someValuesFrom "BigSchool" ;
+    south-park-ontology-in-sdlaf:include true .
+
+south-park-ontology-in-sdlaf:Individuals.IsEmptyBuilding a south-park-ontology-in-sdlaf:ERBFields ;
+    erb:key "Individuals.IsEmptyBuilding" ;
+    south-park-ontology-in-sdlaf:eRBFieldId "Individuals.IsEmptyBuilding" ;
+    south-park-ontology-in-sdlaf:eRBTable "Individuals" ;
+    south-park-ontology-in-sdlaf:fieldName "IsEmptyBuilding" ;
+    south-park-ontology-in-sdlaf:ontologyRole "none" ;
+    south-park-ontology-in-sdlaf:pickKind "defined" ;
+    south-park-ontology-in-sdlaf:ontologyNote "A School nobody attends. Not in the OWL: absence cannot be concluded in an open world, so the town alone defines it." ;
+    south-park-ontology-in-sdlaf:include true .
+
+south-park-ontology-in-sdlaf:Reasoning.InverseIsOn a south-park-ontology-in-sdlaf:ERBFields ;
+    erb:key "Reasoning.InverseIsOn" ;
+    south-park-ontology-in-sdlaf:eRBFieldId "Reasoning.InverseIsOn" ;
+    south-park-ontology-in-sdlaf:eRBTable "Reasoning" ;
+    south-park-ontology-in-sdlaf:fieldName "InverseIsOn" ;
+    south-park-ontology-in-sdlaf:ontologyRole "none" ;
+    south-park-ontology-in-sdlaf:pickKind "rule" ;
+    south-park-ontology-in-sdlaf:include true .
+
+south-park-ontology-in-sdlaf:Reasoning.SymmetricIsOn a south-park-ontology-in-sdlaf:ERBFields ;
+    erb:key "Reasoning.SymmetricIsOn" ;
+    south-park-ontology-in-sdlaf:eRBFieldId "Reasoning.SymmetricIsOn" ;
+    south-park-ontology-in-sdlaf:eRBTable "Reasoning" ;
+    south-park-ontology-in-sdlaf:fieldName "SymmetricIsOn" ;
+    south-park-ontology-in-sdlaf:ontologyRole "none" ;
+    south-park-ontology-in-sdlaf:pickKind "rule" ;
+    south-park-ontology-in-sdlaf:include true .
+
+south-park-ontology-in-sdlaf:Reasoning.ChainIsOn a south-park-ontology-in-sdlaf:ERBFields ;
+    erb:key "Reasoning.ChainIsOn" ;
+    south-park-ontology-in-sdlaf:eRBFieldId "Reasoning.ChainIsOn" ;
+    south-park-ontology-in-sdlaf:eRBTable "Reasoning" ;
+    south-park-ontology-in-sdlaf:fieldName "ChainIsOn" ;
+    south-park-ontology-in-sdlaf:ontologyRole "none" ;
+    south-park-ontology-in-sdlaf:pickKind "rule" ;
+    south-park-ontology-in-sdlaf:include true .
+
+south-park-ontology-in-sdlaf:Reasoning.DomainRangeIsOn a south-park-ontology-in-sdlaf:ERBFields ;
+    erb:key "Reasoning.DomainRangeIsOn" ;
+    south-park-ontology-in-sdlaf:eRBFieldId "Reasoning.DomainRangeIsOn" ;
+    south-park-ontology-in-sdlaf:eRBTable "Reasoning" ;
+    south-park-ontology-in-sdlaf:fieldName "DomainRangeIsOn" ;
+    south-park-ontology-in-sdlaf:ontologyRole "none" ;
+    south-park-ontology-in-sdlaf:pickKind "rule" ;
+    south-park-ontology-in-sdlaf:include true .
+
+south-park-ontology-in-sdlaf:Reasoning.DisjointIsOn a south-park-ontology-in-sdlaf:ERBFields ;
+    erb:key "Reasoning.DisjointIsOn" ;
+    south-park-ontology-in-sdlaf:eRBFieldId "Reasoning.DisjointIsOn" ;
+    south-park-ontology-in-sdlaf:eRBTable "Reasoning" ;
+    south-park-ontology-in-sdlaf:fieldName "DisjointIsOn" ;
+    south-park-ontology-in-sdlaf:ontologyRole "none" ;
+    south-park-ontology-in-sdlaf:pickKind "rule" ;
+    south-park-ontology-in-sdlaf:include true .
+
+south-park-ontology-in-sdlaf:Reasoning.SubpropertyIsOn a south-park-ontology-in-sdlaf:ERBFields ;
+    erb:key "Reasoning.SubpropertyIsOn" ;
+    south-park-ontology-in-sdlaf:eRBFieldId "Reasoning.SubpropertyIsOn" ;
+    south-park-ontology-in-sdlaf:eRBTable "Reasoning" ;
+    south-park-ontology-in-sdlaf:fieldName "SubpropertyIsOn" ;
+    south-park-ontology-in-sdlaf:ontologyRole "none" ;
+    south-park-ontology-in-sdlaf:pickKind "rule" ;
+    south-park-ontology-in-sdlaf:include true .
+
+south-park-ontology-in-sdlaf:Reasoning.TransitiveIsOn a south-park-ontology-in-sdlaf:ERBFields ;
+    erb:key "Reasoning.TransitiveIsOn" ;
+    south-park-ontology-in-sdlaf:eRBFieldId "Reasoning.TransitiveIsOn" ;
+    south-park-ontology-in-sdlaf:eRBTable "Reasoning" ;
+    south-park-ontology-in-sdlaf:fieldName "TransitiveIsOn" ;
+    south-park-ontology-in-sdlaf:ontologyRole "none" ;
+    south-park-ontology-in-sdlaf:pickKind "rule" ;
+    south-park-ontology-in-sdlaf:include true .
+
+south-park-ontology-in-sdlaf:Reasoning.SubclassIsOn a south-park-ontology-in-sdlaf:ERBFields ;
+    erb:key "Reasoning.SubclassIsOn" ;
+    south-park-ontology-in-sdlaf:eRBFieldId "Reasoning.SubclassIsOn" ;
+    south-park-ontology-in-sdlaf:eRBTable "Reasoning" ;
+    south-park-ontology-in-sdlaf:fieldName "SubclassIsOn" ;
+    south-park-ontology-in-sdlaf:ontologyRole "none" ;
+    south-park-ontology-in-sdlaf:pickKind "rule" ;
+    south-park-ontology-in-sdlaf:include true .
+
+south-park-ontology-in-sdlaf:Reasoning.BigSchoolMinSize a south-park-ontology-in-sdlaf:ERBFields ;
+    erb:key "Reasoning.BigSchoolMinSize" ;
+    south-park-ontology-in-sdlaf:eRBFieldId "Reasoning.BigSchoolMinSize" ;
+    south-park-ontology-in-sdlaf:eRBTable "Reasoning" ;
+    south-park-ontology-in-sdlaf:fieldName "BigSchoolMinSize" ;
+    south-park-ontology-in-sdlaf:ontologyRole "none" ;
+    south-park-ontology-in-sdlaf:pickKind "setting" ;
     south-park-ontology-in-sdlaf:include true .
 
 # === Individuals: ERBTables ===
@@ -3648,6 +3741,7 @@ south-park-ontology-in-sdlaf:Parenthoods a south-park-ontology-in-sdlaf:ERBTable
     south-park-ontology-in-sdlaf:eRBTableId "Parenthoods" ;
     south-park-ontology-in-sdlaf:tableName "Parenthoods" ;
     south-park-ontology-in-sdlaf:ontologyRole "relationship" ;
+    south-park-ontology-in-sdlaf:pickKind "relationship" ;
     south-park-ontology-in-sdlaf:ontologyLabel "isParentOf" ;
     south-park-ontology-in-sdlaf:subjectField "Parent" ;
     south-park-ontology-in-sdlaf:objectField "Child" ;
@@ -3664,6 +3758,7 @@ south-park-ontology-in-sdlaf:Marriages a south-park-ontology-in-sdlaf:ERBTables 
     south-park-ontology-in-sdlaf:eRBTableId "Marriages" ;
     south-park-ontology-in-sdlaf:tableName "Marriages" ;
     south-park-ontology-in-sdlaf:ontologyRole "relationship" ;
+    south-park-ontology-in-sdlaf:pickKind "relationship" ;
     south-park-ontology-in-sdlaf:ontologyLabel "isSpouseOf" ;
     south-park-ontology-in-sdlaf:subjectField "PartnerA" ;
     south-park-ontology-in-sdlaf:objectField "PartnerB" ;
@@ -3675,6 +3770,7 @@ south-park-ontology-in-sdlaf:Friendships a south-park-ontology-in-sdlaf:ERBTable
     south-park-ontology-in-sdlaf:eRBTableId "Friendships" ;
     south-park-ontology-in-sdlaf:tableName "Friendships" ;
     south-park-ontology-in-sdlaf:ontologyRole "relationship" ;
+    south-park-ontology-in-sdlaf:pickKind "relationship" ;
     south-park-ontology-in-sdlaf:ontologyLabel "isFriendOf" ;
     south-park-ontology-in-sdlaf:subjectField "FriendA" ;
     south-park-ontology-in-sdlaf:objectField "FriendB" ;
@@ -3686,6 +3782,7 @@ south-park-ontology-in-sdlaf:Enrollments a south-park-ontology-in-sdlaf:ERBTable
     south-park-ontology-in-sdlaf:eRBTableId "Enrollments" ;
     south-park-ontology-in-sdlaf:tableName "Enrollments" ;
     south-park-ontology-in-sdlaf:ontologyRole "relationship" ;
+    south-park-ontology-in-sdlaf:pickKind "relationship" ;
     south-park-ontology-in-sdlaf:ontologyLabel "attends" ;
     south-park-ontology-in-sdlaf:subjectField "Student" ;
     south-park-ontology-in-sdlaf:objectField "School" ;
@@ -3697,6 +3794,7 @@ south-park-ontology-in-sdlaf:Grandparenthoods a south-park-ontology-in-sdlaf:ERB
     south-park-ontology-in-sdlaf:eRBTableId "Grandparenthoods" ;
     south-park-ontology-in-sdlaf:tableName "Grandparenthoods" ;
     south-park-ontology-in-sdlaf:ontologyRole "property" ;
+    south-park-ontology-in-sdlaf:pickKind "relationship" ;
     south-park-ontology-in-sdlaf:ontologyLabel "isGrandparentOf" ;
     south-park-ontology-in-sdlaf:chainOf "isParentOf, isParentOf" .
 
@@ -3705,6 +3803,7 @@ south-park-ontology-in-sdlaf:Ancestries a south-park-ontology-in-sdlaf:ERBTables
     south-park-ontology-in-sdlaf:eRBTableId "Ancestries" ;
     south-park-ontology-in-sdlaf:tableName "Ancestries" ;
     south-park-ontology-in-sdlaf:ontologyRole "relationship" ;
+    south-park-ontology-in-sdlaf:pickKind "relationship" ;
     south-park-ontology-in-sdlaf:ontologyLabel "isAncestorOf" ;
     south-park-ontology-in-sdlaf:subjectField "Ancestor" ;
     south-park-ontology-in-sdlaf:objectField "Descendant" ;
@@ -3717,6 +3816,7 @@ south-park-ontology-in-sdlaf:GradeLevelRecords a south-park-ontology-in-sdlaf:ER
     south-park-ontology-in-sdlaf:eRBTableId "GradeLevelRecords" ;
     south-park-ontology-in-sdlaf:tableName "GradeLevelRecords" ;
     south-park-ontology-in-sdlaf:ontologyRole "records" ;
+    south-park-ontology-in-sdlaf:pickKind "values" ;
     south-park-ontology-in-sdlaf:ontologyLabel "hasGradeLevel" ;
     south-park-ontology-in-sdlaf:subjectField "Individual" ;
     south-park-ontology-in-sdlaf:valueField "GradeLevel" ;
@@ -3729,6 +3829,7 @@ south-park-ontology-in-sdlaf:RoleRecords a south-park-ontology-in-sdlaf:ERBTable
     south-park-ontology-in-sdlaf:eRBTableId "RoleRecords" ;
     south-park-ontology-in-sdlaf:tableName "RoleRecords" ;
     south-park-ontology-in-sdlaf:ontologyRole "records" ;
+    south-park-ontology-in-sdlaf:pickKind "values" ;
     south-park-ontology-in-sdlaf:ontologyLabel "hasRole" ;
     south-park-ontology-in-sdlaf:subjectField "Individual" ;
     south-park-ontology-in-sdlaf:valueField "Role" ;
@@ -3927,7 +4028,7 @@ south-park-ontology-in-sdlaf:FactPatterns-isChildOf a south-park-ontology-in-sdl
     south-park-ontology-in-sdlaf:isAddition false ;
     south-park-ontology-in-sdlaf:sortOrder 10 .
 
-south-park-ontology-in-sdlaf:isAncestorOf a south-park-ontology-in-sdlaf:FactPatterns ;
+south-park-ontology-in-sdlaf:FactPatterns-isAncestorOf a south-park-ontology-in-sdlaf:FactPatterns ;
     erb:key "isAncestorOf" ;
     south-park-ontology-in-sdlaf:factPatternId "isAncestorOf" ;
     south-park-ontology-in-sdlaf:kind "link" ;
@@ -4232,6 +4333,7 @@ south-park-ontology-in-sdlaf:rule-inverse a south-park-ontology-in-sdlaf:FactPat
     south-park-ontology-in-sdlaf:wording "Inverse" ;
     south-park-ontology-in-sdlaf:tableName "Reasoning" ;
     south-park-ontology-in-sdlaf:objectField "InverseIsOn" ;
+    south-park-ontology-in-sdlaf:axiomColumn "InverseLabel" ;
     south-park-ontology-in-sdlaf:isAddition false ;
     south-park-ontology-in-sdlaf:sortOrder 32 .
 
@@ -4243,6 +4345,7 @@ south-park-ontology-in-sdlaf:rule-symmetric a south-park-ontology-in-sdlaf:FactP
     south-park-ontology-in-sdlaf:wording "Symmetric" ;
     south-park-ontology-in-sdlaf:tableName "Reasoning" ;
     south-park-ontology-in-sdlaf:objectField "SymmetricIsOn" ;
+    south-park-ontology-in-sdlaf:axiomColumn "IsSymmetric" ;
     south-park-ontology-in-sdlaf:isAddition false ;
     south-park-ontology-in-sdlaf:sortOrder 33 .
 
@@ -4254,6 +4357,7 @@ south-park-ontology-in-sdlaf:rule-domain a south-park-ontology-in-sdlaf:FactPatt
     south-park-ontology-in-sdlaf:wording "Domain and range" ;
     south-park-ontology-in-sdlaf:tableName "Reasoning" ;
     south-park-ontology-in-sdlaf:objectField "DomainRangeIsOn" ;
+    south-park-ontology-in-sdlaf:axiomColumn "DomainClass, RangeClass" ;
     south-park-ontology-in-sdlaf:isAddition false ;
     south-park-ontology-in-sdlaf:sortOrder 34 .
 
@@ -4265,6 +4369,7 @@ south-park-ontology-in-sdlaf:rule-chain a south-park-ontology-in-sdlaf:FactPatte
     south-park-ontology-in-sdlaf:wording "Property chain" ;
     south-park-ontology-in-sdlaf:tableName "Reasoning" ;
     south-park-ontology-in-sdlaf:objectField "ChainIsOn" ;
+    south-park-ontology-in-sdlaf:axiomColumn "ChainOf" ;
     south-park-ontology-in-sdlaf:isAddition false ;
     south-park-ontology-in-sdlaf:sortOrder 35 .
 
@@ -4276,6 +4381,7 @@ south-park-ontology-in-sdlaf:rule-disjoint a south-park-ontology-in-sdlaf:FactPa
     south-park-ontology-in-sdlaf:wording "Disjoint" ;
     south-park-ontology-in-sdlaf:tableName "Reasoning" ;
     south-park-ontology-in-sdlaf:objectField "DisjointIsOn" ;
+    south-park-ontology-in-sdlaf:axiomColumn "DisjointWith" ;
     south-park-ontology-in-sdlaf:isAddition false ;
     south-park-ontology-in-sdlaf:sortOrder 36 .
 
@@ -4287,6 +4393,7 @@ south-park-ontology-in-sdlaf:rule-subproperty a south-park-ontology-in-sdlaf:Fac
     south-park-ontology-in-sdlaf:wording "Subproperty" ;
     south-park-ontology-in-sdlaf:tableName "Reasoning" ;
     south-park-ontology-in-sdlaf:objectField "SubpropertyIsOn" ;
+    south-park-ontology-in-sdlaf:axiomColumn "SubPropertyOf" ;
     south-park-ontology-in-sdlaf:isAddition true ;
     south-park-ontology-in-sdlaf:sortOrder 37 .
 
@@ -4298,6 +4405,7 @@ south-park-ontology-in-sdlaf:rule-transitive a south-park-ontology-in-sdlaf:Fact
     south-park-ontology-in-sdlaf:wording "Transitive" ;
     south-park-ontology-in-sdlaf:tableName "Reasoning" ;
     south-park-ontology-in-sdlaf:objectField "TransitiveIsOn" ;
+    south-park-ontology-in-sdlaf:axiomColumn "IsTransitive" ;
     south-park-ontology-in-sdlaf:isAddition true ;
     south-park-ontology-in-sdlaf:sortOrder 38 .
 
@@ -4309,6 +4417,7 @@ south-park-ontology-in-sdlaf:rule-subclass a south-park-ontology-in-sdlaf:FactPa
     south-park-ontology-in-sdlaf:wording "Subclass" ;
     south-park-ontology-in-sdlaf:tableName "Reasoning" ;
     south-park-ontology-in-sdlaf:objectField "SubclassIsOn" ;
+    south-park-ontology-in-sdlaf:axiomColumn "SubClassOf" ;
     south-park-ontology-in-sdlaf:isAddition true ;
     south-park-ontology-in-sdlaf:sortOrder 39 .
 
@@ -4367,6 +4476,7 @@ south-park-ontology-in-sdlaf:defined-isA-BigSchool a south-park-ontology-in-sdla
     south-park-ontology-in-sdlaf:flagField "IsBigSchool" ;
     south-park-ontology-in-sdlaf:countField "CountOfBigSchools" ;
     south-park-ontology-in-sdlaf:badge "big" ;
+    south-park-ontology-in-sdlaf:switchField "BigSchoolIsOn" ;
     south-park-ontology-in-sdlaf:isAddition true ;
     south-park-ontology-in-sdlaf:sortOrder 44 .
 
@@ -4381,6 +4491,7 @@ south-park-ontology-in-sdlaf:defined-isA-BigSchoolStudent a south-park-ontology-
     south-park-ontology-in-sdlaf:subjectField "IndividualId" ;
     south-park-ontology-in-sdlaf:flagField "AttendsBigSchool" ;
     south-park-ontology-in-sdlaf:badge "bus" ;
+    south-park-ontology-in-sdlaf:switchField "BigSchoolStudentIsOn" ;
     south-park-ontology-in-sdlaf:isAddition true ;
     south-park-ontology-in-sdlaf:sortOrder 45 .
 
@@ -4395,6 +4506,7 @@ south-park-ontology-in-sdlaf:defined-isA-EmptyBuilding a south-park-ontology-in-
     south-park-ontology-in-sdlaf:subjectField "IndividualId" ;
     south-park-ontology-in-sdlaf:flagField "IsEmptyBuilding" ;
     south-park-ontology-in-sdlaf:badge "empty" ;
+    south-park-ontology-in-sdlaf:switchField "EmptyBuildingIsOn" ;
     south-park-ontology-in-sdlaf:isAddition true ;
     south-park-ontology-in-sdlaf:sortOrder 48 .
 
@@ -5936,12 +6048,12 @@ south-park-ontology-in-sdlaf:pop-help a south-park-ontology-in-sdlaf:PageTexts ;
 south-park-ontology-in-sdlaf:town-open a south-park-ontology-in-sdlaf:PageTexts ;
     erb:key "town-open" ;
     south-park-ontology-in-sdlaf:pageTextId "town-open" ;
-    south-park-ontology-in-sdlaf:text "The town" .
+    south-park-ontology-in-sdlaf:text "Town v{number}" .
 
 south-park-ontology-in-sdlaf:town-open-title a south-park-ontology-in-sdlaf:PageTexts ;
     erb:key "town-open-title" ;
     south-park-ontology-in-sdlaf:pageTextId "town-open-title" ;
-    south-park-ontology-in-sdlaf:text "Who is in the town, which properties and rules its ontology has, and its settings; start again from the full town or the basic one" .
+    south-park-ontology-in-sdlaf:text "Version {number}{name}. Who is in the town, which rules, relationships and classes it runs, and the versions it can be: all in one place." .
 
 south-park-ontology-in-sdlaf:town-resets-title a south-park-ontology-in-sdlaf:PageTexts ;
     erb:key "town-resets-title" ;
@@ -5972,6 +6084,276 @@ south-park-ontology-in-sdlaf:town-features-note a south-park-ontology-in-sdlaf:P
     erb:key "town-features-note" ;
     south-park-ontology-in-sdlaf:pageTextId "town-features-note" ;
     south-park-ontology-in-sdlaf:text "Switch off what the street should not draw yet: the town keeps the facts, and the graph and the lists still show them. Leave town and the two resets do not change these." .
+
+south-park-ontology-in-sdlaf:town-setting-title a south-park-ontology-in-sdlaf:PageTexts ;
+    erb:key "town-setting-title" ;
+    south-park-ontology-in-sdlaf:pageTextId "town-setting-title" ;
+    south-park-ontology-in-sdlaf:text "A big school has at least {count} students" .
+
+south-park-ontology-in-sdlaf:town-setting-hint a south-park-ontology-in-sdlaf:PageTexts ;
+    erb:key "town-setting-hint" ;
+    south-park-ontology-in-sdlaf:pageTextId "town-setting-hint" ;
+    south-park-ontology-in-sdlaf:text "The town's one big choice: Reasoning.BigSchoolMinSize, a value the rules read, never a line of code. Big school reads it. Part of every version." .
+
+south-park-ontology-in-sdlaf:town-versions-title a south-park-ontology-in-sdlaf:PageTexts ;
+    erb:key "town-versions-title" ;
+    south-park-ontology-in-sdlaf:pageTextId "town-versions-title" ;
+    south-park-ontology-in-sdlaf:text "Versions" .
+
+south-park-ontology-in-sdlaf:town-versions-summary a south-park-ontology-in-sdlaf:PageTexts ;
+    erb:key "town-versions-summary" ;
+    south-park-ontology-in-sdlaf:pageTextId "town-versions-summary" ;
+    south-park-ontology-in-sdlaf:text "v{number} · {name}" .
+
+south-park-ontology-in-sdlaf:town-unsaved-row a south-park-ontology-in-sdlaf:PageTexts ;
+    erb:key "town-unsaved-row" ;
+    south-park-ontology-in-sdlaf:pageTextId "town-unsaved-row" ;
+    south-park-ontology-in-sdlaf:text "Unsaved ({count} changes) → v{number}" .
+
+south-park-ontology-in-sdlaf:town-save-hint a south-park-ontology-in-sdlaf:PageTexts ;
+    erb:key "town-save-hint" ;
+    south-park-ontology-in-sdlaf:pageTextId "town-save-hint" ;
+    south-park-ontology-in-sdlaf:text "Name this town and keep it as version {number}: who is here, every fact, every rule, relationship, class and setting, and what the street draws." .
+
+south-park-ontology-in-sdlaf:town-go-version a south-park-ontology-in-sdlaf:PageTexts ;
+    erb:key "town-go-version" ;
+    south-park-ontology-in-sdlaf:pageTextId "town-go-version" ;
+    south-park-ontology-in-sdlaf:text "Switch to version {number}: exactly that town, with all of its settings." .
+
+south-park-ontology-in-sdlaf:town-go-template a south-park-ontology-in-sdlaf:PageTexts ;
+    erb:key "town-go-template" ;
+    south-park-ontology-in-sdlaf:pageTextId "town-go-template" ;
+    south-park-ontology-in-sdlaf:text "Start again from version 1 as {label}. The result is unsaved: save it as the next version, or undo." .
+
+south-park-ontology-in-sdlaf:town-locked-row a south-park-ontology-in-sdlaf:PageTexts ;
+    erb:key "town-locked-row" ;
+    south-park-ontology-in-sdlaf:pageTextId "town-locked-row" ;
+    south-park-ontology-in-sdlaf:text "Save or discard the unsaved changes first." .
+
+south-park-ontology-in-sdlaf:town-current a south-park-ontology-in-sdlaf:PageTexts ;
+    erb:key "town-current" ;
+    south-park-ontology-in-sdlaf:pageTextId "town-current" ;
+    south-park-ontology-in-sdlaf:text "current" .
+
+south-park-ontology-in-sdlaf:town-says a south-park-ontology-in-sdlaf:PageTexts ;
+    erb:key "town-says" ;
+    south-park-ontology-in-sdlaf:pageTextId "town-says" ;
+    south-park-ontology-in-sdlaf:text "{people} people · {facts} facts · {rules} of {ruleCount} rules · {props} of {propCount} relationships · big ≥ {min}" .
+
+south-park-ontology-in-sdlaf:town-pull a south-park-ontology-in-sdlaf:PageTexts ;
+    erb:key "town-pull" ;
+    south-park-ontology-in-sdlaf:pageTextId "town-pull" ;
+    south-park-ontology-in-sdlaf:text "Pull facts…" .
+
+south-park-ontology-in-sdlaf:town-pull-title a south-park-ontology-in-sdlaf:PageTexts ;
+    erb:key "town-pull-title" ;
+    south-park-ontology-in-sdlaf:pageTextId "town-pull-title" ;
+    south-park-ontology-in-sdlaf:text "Pull facts from v{number}" .
+
+south-park-ontology-in-sdlaf:town-pull-hint a south-park-ontology-in-sdlaf:PageTexts ;
+    erb:key "town-pull-hint" ;
+    south-park-ontology-in-sdlaf:pageTextId "town-pull-hint" ;
+    south-park-ontology-in-sdlaf:text "Only the kinds ticked are taken: those facts of v{number} replace today's of the same kind; everything else stays as it is. The result is unsaved. The ticks are remembered." .
+
+south-park-ontology-in-sdlaf:town-pull-people a south-park-ontology-in-sdlaf:PageTexts ;
+    erb:key "town-pull-people" ;
+    south-park-ontology-in-sdlaf:pageTextId "town-pull-people" ;
+    south-park-ontology-in-sdlaf:text "People: whoever v{number} has in the town joins" .
+
+south-park-ontology-in-sdlaf:town-pull-kind a south-park-ontology-in-sdlaf:PageTexts ;
+    erb:key "town-pull-kind" ;
+    south-park-ontology-in-sdlaf:pageTextId "town-pull-kind" ;
+    south-park-ontology-in-sdlaf:text "{label} ({count})" .
+
+south-park-ontology-in-sdlaf:town-pull-go a south-park-ontology-in-sdlaf:PageTexts ;
+    erb:key "town-pull-go" ;
+    south-park-ontology-in-sdlaf:pageTextId "town-pull-go" ;
+    south-park-ontology-in-sdlaf:text "Pull" .
+
+south-park-ontology-in-sdlaf:town-pull-done a south-park-ontology-in-sdlaf:PageTexts ;
+    erb:key "town-pull-done" ;
+    south-park-ontology-in-sdlaf:pageTextId "town-pull-done" ;
+    south-park-ontology-in-sdlaf:text "Pulled {count} kinds of facts from v{number}: unsaved, so Undo takes it back." .
+
+south-park-ontology-in-sdlaf:town-pull-none a south-park-ontology-in-sdlaf:PageTexts ;
+    erb:key "town-pull-none" ;
+    south-park-ontology-in-sdlaf:pageTextId "town-pull-none" ;
+    south-park-ontology-in-sdlaf:text "Tick at least one kind of fact." .
+
+south-park-ontology-in-sdlaf:town-avatars-title a south-park-ontology-in-sdlaf:PageTexts ;
+    erb:key "town-avatars-title" ;
+    south-park-ontology-in-sdlaf:pageTextId "town-avatars-title" ;
+    south-park-ontology-in-sdlaf:text "Avatars" .
+
+south-park-ontology-in-sdlaf:town-avatars-summary a south-park-ontology-in-sdlaf:PageTexts ;
+    erb:key "town-avatars-summary" ;
+    south-park-ontology-in-sdlaf:pageTextId "town-avatars-summary" ;
+    south-park-ontology-in-sdlaf:text "{inTown} of {count} in town" .
+
+south-park-ontology-in-sdlaf:town-avatar-add a south-park-ontology-in-sdlaf:PageTexts ;
+    erb:key "town-avatar-add" ;
+    south-park-ontology-in-sdlaf:pageTextId "town-avatar-add" ;
+    south-park-ontology-in-sdlaf:text "Add {name} to the town" .
+
+south-park-ontology-in-sdlaf:town-avatar-in a south-park-ontology-in-sdlaf:PageTexts ;
+    erb:key "town-avatar-in" ;
+    south-park-ontology-in-sdlaf:pageTextId "town-avatar-in" ;
+    south-park-ontology-in-sdlaf:text "{name} is in the town (leave from the pencil on the card)" .
+
+south-park-ontology-in-sdlaf:town-all-leave a south-park-ontology-in-sdlaf:PageTexts ;
+    erb:key "town-all-leave" ;
+    south-park-ontology-in-sdlaf:pageTextId "town-all-leave" ;
+    south-park-ontology-in-sdlaf:text "all leave" .
+
+south-park-ontology-in-sdlaf:town-rules-title a south-park-ontology-in-sdlaf:PageTexts ;
+    erb:key "town-rules-title" ;
+    south-park-ontology-in-sdlaf:pageTextId "town-rules-title" ;
+    south-park-ontology-in-sdlaf:text "Pick rules" .
+
+south-park-ontology-in-sdlaf:town-rules-summary a south-park-ontology-in-sdlaf:PageTexts ;
+    erb:key "town-rules-summary" ;
+    south-park-ontology-in-sdlaf:pageTextId "town-rules-summary" ;
+    south-park-ontology-in-sdlaf:text "{rulesOn} of {rules} rules · {propsOn} of {props} relationships · {definedOn} of {defined} classes" .
+
+south-park-ontology-in-sdlaf:town-relationships-title a south-park-ontology-in-sdlaf:PageTexts ;
+    erb:key "town-relationships-title" ;
+    south-park-ontology-in-sdlaf:pageTextId "town-relationships-title" ;
+    south-park-ontology-in-sdlaf:text "Relationships and values (a fact can be stated with)" .
+
+south-park-ontology-in-sdlaf:town-defined-title a south-park-ontology-in-sdlaf:PageTexts ;
+    erb:key "town-defined-title" ;
+    south-park-ontology-in-sdlaf:pageTextId "town-defined-title" ;
+    south-park-ontology-in-sdlaf:text "Defined classes (the town works them out, nobody states them)" .
+
+south-park-ontology-in-sdlaf:town-defined-town-only a south-park-ontology-in-sdlaf:PageTexts ;
+    erb:key "town-defined-town-only" ;
+    south-park-ontology-in-sdlaf:pageTextId "town-defined-town-only" ;
+    south-park-ontology-in-sdlaf:text "town only" .
+
+south-park-ontology-in-sdlaf:town-defined-town-only-hint a south-park-ontology-in-sdlaf:PageTexts ;
+    erb:key "town-defined-town-only-hint" ;
+    south-park-ontology-in-sdlaf:pageTextId "town-defined-town-only-hint" ;
+    south-park-ontology-in-sdlaf:text "Not in the OWL: absence cannot be concluded in an open world. The town alone defines it." .
+
+south-park-ontology-in-sdlaf:town-reads a south-park-ontology-in-sdlaf:PageTexts ;
+    erb:key "town-reads" ;
+    south-park-ontology-in-sdlaf:pageTextId "town-reads" ;
+    south-park-ontology-in-sdlaf:text "Reads: {what}" .
+
+south-park-ontology-in-sdlaf:town-touched-by a south-park-ontology-in-sdlaf:PageTexts ;
+    erb:key "town-touched-by" ;
+    south-park-ontology-in-sdlaf:pageTextId "town-touched-by" ;
+    south-park-ontology-in-sdlaf:text "Touched by the {rules} rule(s)" .
+
+south-park-ontology-in-sdlaf:town-off-means a south-park-ontology-in-sdlaf:PageTexts ;
+    erb:key "town-off-means" ;
+    south-park-ontology-in-sdlaf:pageTextId "town-off-means" ;
+    south-park-ontology-in-sdlaf:text "Off: its facts are kept and none is in effect." .
+
+south-park-ontology-in-sdlaf:town-now a south-park-ontology-in-sdlaf:PageTexts ;
+    erb:key "town-now" ;
+    south-park-ontology-in-sdlaf:pageTextId "town-now" ;
+    south-park-ontology-in-sdlaf:text "Right now: {count}" .
+
+south-park-ontology-in-sdlaf:town-street-summary a south-park-ontology-in-sdlaf:PageTexts ;
+    erb:key "town-street-summary" ;
+    south-park-ontology-in-sdlaf:pageTextId "town-street-summary" ;
+    south-park-ontology-in-sdlaf:text "{on} of {count} · picture, not ontology" .
+
+south-park-ontology-in-sdlaf:town-all-versions a south-park-ontology-in-sdlaf:PageTexts ;
+    erb:key "town-all-versions" ;
+    south-park-ontology-in-sdlaf:pageTextId "town-all-versions" ;
+    south-park-ontology-in-sdlaf:text "All versions →" .
+
+south-park-ontology-in-sdlaf:town-reset-done a south-park-ontology-in-sdlaf:PageTexts ;
+    erb:key "town-reset-done" ;
+    south-park-ontology-in-sdlaf:pageTextId "town-reset-done" ;
+    south-park-ontology-in-sdlaf:text "The town is {town} again: unsaved, so Undo takes it back." .
+
+south-park-ontology-in-sdlaf:pick-kind-relationship a south-park-ontology-in-sdlaf:PageTexts ;
+    erb:key "pick-kind-relationship" ;
+    south-park-ontology-in-sdlaf:pageTextId "pick-kind-relationship" ;
+    south-park-ontology-in-sdlaf:text "a relationship: a row of {table} per link, {subject} → {object}" .
+
+south-park-ontology-in-sdlaf:pick-kind-values a south-park-ontology-in-sdlaf:PageTexts ;
+    erb:key "pick-kind-values" ;
+    south-park-ontology-in-sdlaf:pageTextId "pick-kind-values" ;
+    south-park-ontology-in-sdlaf:text "a property with a value: a row of {table} per statement, the one stated last current" .
+
+south-park-ontology-in-sdlaf:pick-kind-rule a south-park-ontology-in-sdlaf:PageTexts ;
+    erb:key "pick-kind-rule" ;
+    south-park-ontology-in-sdlaf:pageTextId "pick-kind-rule" ;
+    south-park-ontology-in-sdlaf:text "a rule: {field}" .
+
+south-park-ontology-in-sdlaf:pick-kind-defined a south-park-ontology-in-sdlaf:PageTexts ;
+    erb:key "pick-kind-defined" ;
+    south-park-ontology-in-sdlaf:pageTextId "pick-kind-defined" ;
+    south-park-ontology-in-sdlaf:text "a defined class: {field}, switched by {switch}" .
+
+south-park-ontology-in-sdlaf:pick-kind-setting a south-park-ontology-in-sdlaf:PageTexts ;
+    erb:key "pick-kind-setting" ;
+    south-park-ontology-in-sdlaf:pageTextId "pick-kind-setting" ;
+    south-park-ontology-in-sdlaf:text "a setting: {field}, a value the rules read, never a line of code" .
+
+south-park-ontology-in-sdlaf:pick-kind-property a south-park-ontology-in-sdlaf:PageTexts ;
+    erb:key "pick-kind-property" ;
+    south-park-ontology-in-sdlaf:pageTextId "pick-kind-property" ;
+    south-park-ontology-in-sdlaf:text "a property of her ontology with no table of its own: its facts are other facts" .
+
+south-park-ontology-in-sdlaf:axiom-IsSymmetric a south-park-ontology-in-sdlaf:PageTexts ;
+    erb:key "axiom-IsSymmetric" ;
+    south-park-ontology-in-sdlaf:pageTextId "axiom-IsSymmetric" ;
+    south-park-ontology-in-sdlaf:text "symmetric: true for both" .
+
+south-park-ontology-in-sdlaf:axiom-IsTransitive a south-park-ontology-in-sdlaf:PageTexts ;
+    erb:key "axiom-IsTransitive" ;
+    south-park-ontology-in-sdlaf:pageTextId "axiom-IsTransitive" ;
+    south-park-ontology-in-sdlaf:text "transitive: carries along itself" .
+
+south-park-ontology-in-sdlaf:axiom-IsIrreflexive a south-park-ontology-in-sdlaf:PageTexts ;
+    erb:key "axiom-IsIrreflexive" ;
+    south-park-ontology-in-sdlaf:pageTextId "axiom-IsIrreflexive" ;
+    south-park-ontology-in-sdlaf:text "irreflexive: never to oneself" .
+
+south-park-ontology-in-sdlaf:axiom-IsAsymmetric a south-park-ontology-in-sdlaf:PageTexts ;
+    erb:key "axiom-IsAsymmetric" ;
+    south-park-ontology-in-sdlaf:pageTextId "axiom-IsAsymmetric" ;
+    south-park-ontology-in-sdlaf:text "asymmetric: never both ways" .
+
+south-park-ontology-in-sdlaf:axiom-InverseLabel a south-park-ontology-in-sdlaf:PageTexts ;
+    erb:key "axiom-InverseLabel" ;
+    south-park-ontology-in-sdlaf:pageTextId "axiom-InverseLabel" ;
+    south-park-ontology-in-sdlaf:text "inverse: {value}" .
+
+south-park-ontology-in-sdlaf:axiom-SubPropertyOf a south-park-ontology-in-sdlaf:PageTexts ;
+    erb:key "axiom-SubPropertyOf" ;
+    south-park-ontology-in-sdlaf:pageTextId "axiom-SubPropertyOf" ;
+    south-park-ontology-in-sdlaf:text "a subproperty of {value}" .
+
+south-park-ontology-in-sdlaf:axiom-DisjointWith a south-park-ontology-in-sdlaf:PageTexts ;
+    erb:key "axiom-DisjointWith" ;
+    south-park-ontology-in-sdlaf:pageTextId "axiom-DisjointWith" ;
+    south-park-ontology-in-sdlaf:text "disjoint with {value}" .
+
+south-park-ontology-in-sdlaf:axiom-ChainOf a south-park-ontology-in-sdlaf:PageTexts ;
+    erb:key "axiom-ChainOf" ;
+    south-park-ontology-in-sdlaf:pageTextId "axiom-ChainOf" ;
+    south-park-ontology-in-sdlaf:text "the chain {value}" .
+
+south-park-ontology-in-sdlaf:axiom-DomainClass a south-park-ontology-in-sdlaf:PageTexts ;
+    erb:key "axiom-DomainClass" ;
+    south-park-ontology-in-sdlaf:pageTextId "axiom-DomainClass" ;
+    south-park-ontology-in-sdlaf:text "domain {value}" .
+
+south-park-ontology-in-sdlaf:axiom-RangeClass a south-park-ontology-in-sdlaf:PageTexts ;
+    erb:key "axiom-RangeClass" ;
+    south-park-ontology-in-sdlaf:pageTextId "axiom-RangeClass" ;
+    south-park-ontology-in-sdlaf:text "range {value}" .
+
+south-park-ontology-in-sdlaf:town-avatar-add-cap a south-park-ontology-in-sdlaf:PageTexts ;
+    erb:key "town-avatar-add-cap" ;
+    south-park-ontology-in-sdlaf:pageTextId "town-avatar-add-cap" ;
+    south-park-ontology-in-sdlaf:text "+ Add" .
 
 # === Individuals: Parenthoods ===
 
@@ -6181,6 +6563,30 @@ south-park-ontology-in-sdlaf:PropertyDefinitions-hasRole a south-park-ontology-i
     south-park-ontology-in-sdlaf:isDefined true ;
     south-park-ontology-in-sdlaf:sortOrder 8 .
 
+south-park-ontology-in-sdlaf:isGrandparentOf a south-park-ontology-in-sdlaf:PropertyDefinitions ;
+    erb:key "isGrandparentOf" ;
+    south-park-ontology-in-sdlaf:propertyDefinitionId "isGrandparentOf" ;
+    south-park-ontology-in-sdlaf:reasoning south-park-ontology-in-sdlaf:south-park ;
+    south-park-ontology-in-sdlaf:label "is grandparent of" ;
+    south-park-ontology-in-sdlaf:isDefined true ;
+    south-park-ontology-in-sdlaf:sortOrder 9 .
+
+south-park-ontology-in-sdlaf:isA a south-park-ontology-in-sdlaf:PropertyDefinitions ;
+    erb:key "isA" ;
+    south-park-ontology-in-sdlaf:propertyDefinitionId "isA" ;
+    south-park-ontology-in-sdlaf:reasoning south-park-ontology-in-sdlaf:south-park ;
+    south-park-ontology-in-sdlaf:label "is a" ;
+    south-park-ontology-in-sdlaf:isDefined true ;
+    south-park-ontology-in-sdlaf:sortOrder 10 .
+
+south-park-ontology-in-sdlaf:PropertyDefinitions-isAncestorOf a south-park-ontology-in-sdlaf:PropertyDefinitions ;
+    erb:key "isAncestorOf" ;
+    south-park-ontology-in-sdlaf:propertyDefinitionId "isAncestorOf" ;
+    south-park-ontology-in-sdlaf:reasoning south-park-ontology-in-sdlaf:south-park ;
+    south-park-ontology-in-sdlaf:label "is ancestor of" ;
+    south-park-ontology-in-sdlaf:isDefined true ;
+    south-park-ontology-in-sdlaf:sortOrder 11 .
+
 south-park-ontology-in-sdlaf:PropertyDefinitions-hasFavoriteColor a south-park-ontology-in-sdlaf:PropertyDefinitions ;
     erb:key "hasFavoriteColor" ;
     south-park-ontology-in-sdlaf:propertyDefinitionId "hasFavoriteColor" ;
@@ -6220,6 +6626,9 @@ south-park-ontology-in-sdlaf:south-park a south-park-ontology-in-sdlaf:Reasoning
     south-park-ontology-in-sdlaf:reasoningId "south-park" ;
     south-park-ontology-in-sdlaf:label "South Park" ;
     south-park-ontology-in-sdlaf:bigSchoolMinSize 2 ;
+    south-park-ontology-in-sdlaf:bigSchoolIsOn true ;
+    south-park-ontology-in-sdlaf:bigSchoolStudentIsOn true ;
+    south-park-ontology-in-sdlaf:emptyBuildingIsOn true ;
     south-park-ontology-in-sdlaf:inverseIsOn true ;
     south-park-ontology-in-sdlaf:symmetricIsOn true ;
     south-park-ontology-in-sdlaf:chainIsOn true ;

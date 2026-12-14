@@ -41,6 +41,9 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {"name": "NoConclusionsText", "datatype": "string", "type": "raw", "nullable": false, "Description": "Message shown when the selected facts and rules add no conclusion."},
       {"name": "Rounds", "datatype": "integer", "type": "raw", "nullable": false, "Description": "How many times over every rule is applied (tools/set-rounds.py writes the fields of each round and this number)."},
       {"name": "BigSchoolMinSize", "datatype": "integer", "type": "raw", "nullable": false, "Description": "How many students a school needs to be a big school (the town reads it: a big school has at least this many). A setting of the world, never a line of code; the town model holds the same number in its Reasoning table."},
+      {"name": "BigSchoolIsOn", "datatype": "boolean", "type": "raw", "nullable": false, "Description": "The town's switch of the defined class Big school; carried to the town's Reasoning.BigSchoolIsOn as BigSchoolMinSize is, so it is part of a version."},
+      {"name": "BigSchoolStudentIsOn", "datatype": "boolean", "type": "raw", "nullable": false, "Description": "The town's switch of the defined class At a big school; carried to the town's Reasoning.BigSchoolStudentIsOn as BigSchoolMinSize is, so it is part of a version."},
+      {"name": "EmptyBuildingIsOn", "datatype": "boolean", "type": "raw", "nullable": false, "Description": "The town's switch of the defined class Empty building; carried to the town's Reasoning.EmptyBuildingIsOn as BigSchoolMinSize is, so it is part of a version."},
       {"name": "Name", "datatype": "string", "type": "calculated", "nullable": false, "Description": "Order 1. Display name of the graph.", "formula": "={{Label}}"},
       {"name": "CountOfStatedFacts", "datatype": "integer", "type": "aggregation", "nullable": false, "Description": "Order 5. Facts that are switched on and in effect.", "formula": "=SUMIFS(Statements!{{InEffectUnit}}, Statements!{{Graph}}, {{GraphId}})"},
       {"name": "CountOfConclusions", "datatype": "integer", "type": "aggregation", "nullable": false, "Description": "Order 18. Facts that hold only because an enabled rule concluded them.", "formula": "=SUMIFS(Statements!{{ConclusionUnit}}, Statements!{{Graph}}, {{GraphId}})"},
@@ -60,7 +63,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {"name": "NextCandidateSortOrder", "datatype": "integer", "type": "calculated", "nullable": false, "Description": "Order 2. The sort order a new candidate fact, or a fact removed from the list, takes.", "formula": "={{MaxSortOrder}} + 1"}
     ],
     "data": [
-      {"GraphId": "south-park", "Label": "South Park", "LiteralQuote": "\"", "LiteralTypeMarker": "^^", "BuiltInSourceText": "Stated as a teaching example on this page.", "UserSourceText": "Stated by you on this page.", "NoConclusionsText": "These facts and selected rules add no further conclusions. Try another fact or rule.", "Rounds": 3, "BigSchoolMinSize": 2, "Name": "South Park", "CountOfStatedFacts": 22, "CountOfConclusions": 20, "CountOfViolations": 0, "IsConsistent": true, "CountOfPendingConclusions": 0, "IsComplete": true, "ConclusionsMessage": null, "CountOfFactsToAdd": 0, "HasFactsToAdd": false, "NextFactSortOrder": 0, "MaxActivationSeq": 22, "NextActivationSeq": 23, "MaxListedSortOrder": 22, "NextListedSortOrder": 23, "MaxSortOrder": 100475, "NextCandidateSortOrder": 100476}
+      {"GraphId": "south-park", "Label": "South Park", "LiteralQuote": "\"", "LiteralTypeMarker": "^^", "BuiltInSourceText": "Stated as a teaching example on this page.", "UserSourceText": "Stated by you on this page.", "NoConclusionsText": "These facts and selected rules add no further conclusions. Try another fact or rule.", "Rounds": 3, "BigSchoolMinSize": 2, "Name": "South Park", "CountOfStatedFacts": 22, "CountOfConclusions": 20, "CountOfViolations": 0, "IsConsistent": true, "CountOfPendingConclusions": 0, "IsComplete": true, "ConclusionsMessage": null, "CountOfFactsToAdd": 0, "HasFactsToAdd": false, "NextFactSortOrder": 0, "MaxActivationSeq": 22, "NextActivationSeq": 23, "MaxListedSortOrder": 22, "NextListedSortOrder": 23, "MaxSortOrder": 100475, "NextCandidateSortOrder": 100476, "BigSchoolIsOn": true, "BigSchoolStudentIsOn": true, "EmptyBuildingIsOn": true}
     ]
   },
   "Rules": {
@@ -2247,21 +2250,23 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {"name": "Layout", "datatype": "string", "type": "raw", "nullable": true, "Description": "The node layout the graph returns to; blank keeps the current positions."},
       {"name": "ClearsSelection", "datatype": "boolean", "type": "raw", "nullable": false, "Description": "Clears the selected node or line."},
       {"name": "ClearsFormMessage", "datatype": "boolean", "type": "raw", "nullable": false, "Description": "Clears the Add fact form's message."},
+      {"name": "EveryoneLeaves", "datatype": "boolean", "type": "raw", "nullable": false, "Description": "Every individual leaves the town when this scenario runs (the whole cast, as Leave town did); their facts go with them. Undo brings them back."},
       {"name": "Name", "datatype": "string", "type": "calculated", "nullable": false, "Description": "Order 1. The button's text.", "formula": "={{Label}}"},
       {"name": "GraphHasFactsToAdd", "datatype": "boolean", "type": "lookup", "nullable": true, "Description": "Order 7. Whether a listed fact can still be added.", "formula": "=INDEX(Graphs!{{HasFactsToAdd}}, MATCH({{Graph}}, Graphs!{{GraphId}}, 0))"},
       {"name": "IsAvailable", "datatype": "boolean", "type": "calculated", "nullable": false, "Description": "Order 8. False only for Add next fact once every listed fact is in effect.", "formula": "=OR({{FactBaseline}} <> \"next\", {{GraphHasFactsToAdd}})"}
     ],
     "data": [
-      {"ScenarioId": "stan-grade-five", "Graph": "south-park", "Label": "Move Stan to grade 5", "Note": "This imagined change updates Stan’s grade to 5. His identifier, Person statement and family links stay the same. His other selected details are unchanged.", "SortOrder": 1, "ButtonGroup": "stan", "IsPrimary": false, "FactBaseline": "keep", "Layout": null, "ClearsSelection": true, "ClearsFormMessage": true, "Name": "Move Stan to grade 5", "GraphHasFactsToAdd": false, "IsAvailable": true},
-      {"ScenarioId": "stan-leaves-school", "Graph": "south-park", "Label": "Stan leaves school", "Note": "This imagined change clears Stan’s current school details. His identifier, Person statement and family links remain. Removing a current fact does not say that its opposite is true; school history needs dates.", "SortOrder": 2, "ButtonGroup": "stan", "IsPrimary": false, "FactBaseline": "keep", "Layout": null, "ClearsSelection": true, "ClearsFormMessage": true, "Name": "Stan leaves school", "GraphHasFactsToAdd": false, "IsAvailable": true},
-      {"ScenarioId": "next", "Graph": "south-park", "Label": "Add next fact", "Note": null, "SortOrder": 3, "ButtonGroup": "facts", "IsPrimary": true, "FactBaseline": "next", "Layout": null, "ClearsSelection": false, "ClearsFormMessage": false, "Name": "Add next fact", "GraphHasFactsToAdd": false, "IsAvailable": false},
-      {"ScenarioId": "all", "Graph": "south-park", "Label": "Add all current facts", "Note": null, "SortOrder": 4, "ButtonGroup": "facts", "IsPrimary": false, "FactBaseline": "activate-all", "Layout": null, "ClearsSelection": false, "ClearsFormMessage": false, "Name": "Add all current facts", "GraphHasFactsToAdd": false, "IsAvailable": true},
-      {"ScenarioId": "clear", "Graph": "south-park", "Label": "Clear the graph", "Note": null, "SortOrder": 5, "ButtonGroup": "facts", "IsPrimary": false, "FactBaseline": "all-off", "Layout": null, "ClearsSelection": true, "ClearsFormMessage": false, "Name": "Clear the graph", "GraphHasFactsToAdd": false, "IsAvailable": true},
-      {"ScenarioId": "grade-example", "Graph": "south-park", "Label": "Show Stan’s details", "Note": null, "SortOrder": 6, "ButtonGroup": "facts", "IsPrimary": false, "FactBaseline": "built-in-detail", "Layout": "stan-details", "ClearsSelection": true, "ClearsFormMessage": true, "Name": "Show Stan’s details", "GraphHasFactsToAdd": false, "IsAvailable": true},
-      {"ScenarioId": "reset-original", "Graph": "south-park", "Label": "Reset example facts", "Note": null, "SortOrder": 7, "ButtonGroup": "facts", "IsPrimary": false, "FactBaseline": "built-in", "Layout": "default", "ClearsSelection": true, "ClearsFormMessage": true, "Name": "Reset example facts", "GraphHasFactsToAdd": false, "IsAvailable": true},
-      {"ScenarioId": "blank", "Graph": "south-park", "Label": "Start blank", "Note": "Every fact and every rule is switched off. Nothing is removed: each is still listed, with its switch.", "SortOrder": 8, "ButtonGroup": "header", "IsPrimary": false, "FactBaseline": "all-off", "Layout": "default", "ClearsSelection": true, "ClearsFormMessage": true, "Name": "Start blank", "GraphHasFactsToAdd": false, "IsAvailable": true},
-      {"ScenarioId": "full-town", "Graph": "south-park", "Label": "The full town", "Note": "Version 1 as it is: every person, every property and every rule.", "SortOrder": 9, "ButtonGroup": "reset", "IsPrimary": false, "FactBaseline": "keep", "Layout": "default", "ClearsSelection": true, "ClearsFormMessage": true, "Name": "The full town", "GraphHasFactsToAdd": false, "IsAvailable": true},
-      {"ScenarioId": "basic-town", "Graph": "south-park", "Label": "The basic town", "Note": "Version 1 with only the family of her page: her ten facts (the rest are of properties it takes out of the ontology: kept, none in effect), her properties, and the rules her page starts with.", "SortOrder": 10, "ButtonGroup": "reset", "IsPrimary": false, "FactBaseline": "keep", "Layout": "default", "ClearsSelection": true, "ClearsFormMessage": true, "Name": "The basic town", "GraphHasFactsToAdd": false, "IsAvailable": true}
+      {"ScenarioId": "stan-grade-five", "Graph": "south-park", "Label": "Move Stan to grade 5", "Note": "This imagined change updates Stan’s grade to 5. His identifier, Person statement and family links stay the same. His other selected details are unchanged.", "SortOrder": 1, "ButtonGroup": "stan", "IsPrimary": false, "FactBaseline": "keep", "Layout": null, "ClearsSelection": true, "ClearsFormMessage": true, "Name": "Move Stan to grade 5", "GraphHasFactsToAdd": false, "IsAvailable": true, "EveryoneLeaves": false},
+      {"ScenarioId": "stan-leaves-school", "Graph": "south-park", "Label": "Stan leaves school", "Note": "This imagined change clears Stan’s current school details. His identifier, Person statement and family links remain. Removing a current fact does not say that its opposite is true; school history needs dates.", "SortOrder": 2, "ButtonGroup": "stan", "IsPrimary": false, "FactBaseline": "keep", "Layout": null, "ClearsSelection": true, "ClearsFormMessage": true, "Name": "Stan leaves school", "GraphHasFactsToAdd": false, "IsAvailable": true, "EveryoneLeaves": false},
+      {"ScenarioId": "next", "Graph": "south-park", "Label": "Add next fact", "Note": null, "SortOrder": 3, "ButtonGroup": "facts", "IsPrimary": true, "FactBaseline": "next", "Layout": null, "ClearsSelection": false, "ClearsFormMessage": false, "Name": "Add next fact", "GraphHasFactsToAdd": false, "IsAvailable": false, "EveryoneLeaves": false},
+      {"ScenarioId": "all", "Graph": "south-park", "Label": "Add all current facts", "Note": null, "SortOrder": 4, "ButtonGroup": "facts", "IsPrimary": false, "FactBaseline": "activate-all", "Layout": null, "ClearsSelection": false, "ClearsFormMessage": false, "Name": "Add all current facts", "GraphHasFactsToAdd": false, "IsAvailable": true, "EveryoneLeaves": false},
+      {"ScenarioId": "clear", "Graph": "south-park", "Label": "Clear the graph", "Note": null, "SortOrder": 5, "ButtonGroup": "facts", "IsPrimary": false, "FactBaseline": "all-off", "Layout": null, "ClearsSelection": true, "ClearsFormMessage": false, "Name": "Clear the graph", "GraphHasFactsToAdd": false, "IsAvailable": true, "EveryoneLeaves": false},
+      {"ScenarioId": "grade-example", "Graph": "south-park", "Label": "Show Stan’s details", "Note": null, "SortOrder": 6, "ButtonGroup": "facts", "IsPrimary": false, "FactBaseline": "built-in-detail", "Layout": "stan-details", "ClearsSelection": true, "ClearsFormMessage": true, "Name": "Show Stan’s details", "GraphHasFactsToAdd": false, "IsAvailable": true, "EveryoneLeaves": false},
+      {"ScenarioId": "reset-original", "Graph": "south-park", "Label": "Reset example facts", "Note": null, "SortOrder": 7, "ButtonGroup": "facts", "IsPrimary": false, "FactBaseline": "built-in", "Layout": "default", "ClearsSelection": true, "ClearsFormMessage": true, "Name": "Reset example facts", "GraphHasFactsToAdd": false, "IsAvailable": true, "EveryoneLeaves": false},
+      {"ScenarioId": "blank", "Graph": "south-park", "Label": "Start blank", "Note": "Every fact and every rule is switched off. Nothing is removed: each is still listed, with its switch.", "SortOrder": 8, "ButtonGroup": "header", "IsPrimary": false, "FactBaseline": "all-off", "Layout": "default", "ClearsSelection": true, "ClearsFormMessage": true, "Name": "Start blank", "GraphHasFactsToAdd": false, "IsAvailable": true, "EveryoneLeaves": false},
+      {"ScenarioId": "full-town", "Graph": "south-park", "Label": "The full town", "Note": "Version 1 as it is: every person, every property and every rule.", "SortOrder": 9, "ButtonGroup": "reset", "IsPrimary": false, "FactBaseline": "keep", "Layout": "default", "ClearsSelection": true, "ClearsFormMessage": true, "Name": "The full town", "GraphHasFactsToAdd": false, "IsAvailable": true, "EveryoneLeaves": false},
+      {"ScenarioId": "basic-town", "Graph": "south-park", "Label": "The basic town", "Note": "Version 1 with only the family of her page: her ten facts (the rest are of properties it takes out of the ontology: kept, none in effect), her properties, and the rules her page starts with.", "SortOrder": 10, "ButtonGroup": "reset", "IsPrimary": false, "FactBaseline": "keep", "Layout": "default", "ClearsSelection": true, "ClearsFormMessage": true, "Name": "The basic town", "GraphHasFactsToAdd": false, "IsAvailable": true, "EveryoneLeaves": false},
+      {"ScenarioId": "empty-town", "Graph": "south-park", "Label": "Empty town", "Note": "Nobody, no facts, no relationships, no rules, no defined classes. Everything comes back from the pop-up, or with Undo.", "SortOrder": 11, "ButtonGroup": "reset", "IsPrimary": false, "FactBaseline": "all-off", "Layout": "default", "ClearsSelection": true, "ClearsFormMessage": true, "EveryoneLeaves": true, "Name": "Empty town", "GraphHasFactsToAdd": false, "IsAvailable": true}
     ]
   },
   "ScenarioFactChanges": {
@@ -2327,7 +2332,15 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {"ScenarioRuleSettingId": "basic-town:disjoint", "Scenario": "basic-town", "Rule": "disjoint", "IsEnabled": false, "Name": "basic-town:disjoint"},
       {"ScenarioRuleSettingId": "basic-town:subproperty", "Scenario": "basic-town", "Rule": "subproperty", "IsEnabled": false, "Name": "basic-town:subproperty"},
       {"ScenarioRuleSettingId": "basic-town:transitive", "Scenario": "basic-town", "Rule": "transitive", "IsEnabled": false, "Name": "basic-town:transitive"},
-      {"ScenarioRuleSettingId": "basic-town:subclass", "Scenario": "basic-town", "Rule": "subclass", "IsEnabled": false, "Name": "basic-town:subclass"}
+      {"ScenarioRuleSettingId": "basic-town:subclass", "Scenario": "basic-town", "Rule": "subclass", "IsEnabled": false, "Name": "basic-town:subclass"},
+      {"ScenarioRuleSettingId": "empty-town:inverse", "Scenario": "empty-town", "Rule": "inverse", "IsEnabled": false, "Name": "empty-town:inverse"},
+      {"ScenarioRuleSettingId": "empty-town:symmetric", "Scenario": "empty-town", "Rule": "symmetric", "IsEnabled": false, "Name": "empty-town:symmetric"},
+      {"ScenarioRuleSettingId": "empty-town:chain", "Scenario": "empty-town", "Rule": "chain", "IsEnabled": false, "Name": "empty-town:chain"},
+      {"ScenarioRuleSettingId": "empty-town:domain", "Scenario": "empty-town", "Rule": "domain", "IsEnabled": false, "Name": "empty-town:domain"},
+      {"ScenarioRuleSettingId": "empty-town:disjoint", "Scenario": "empty-town", "Rule": "disjoint", "IsEnabled": false, "Name": "empty-town:disjoint"},
+      {"ScenarioRuleSettingId": "empty-town:subproperty", "Scenario": "empty-town", "Rule": "subproperty", "IsEnabled": false, "Name": "empty-town:subproperty"},
+      {"ScenarioRuleSettingId": "empty-town:transitive", "Scenario": "empty-town", "Rule": "transitive", "IsEnabled": false, "Name": "empty-town:transitive"},
+      {"ScenarioRuleSettingId": "empty-town:subclass", "Scenario": "empty-town", "Rule": "subclass", "IsEnabled": false, "Name": "empty-town:subclass"}
     ]
   },
   "ScenarioPropertySettings": {
@@ -2343,7 +2356,40 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {"ScenarioPropertySettingId": "basic-town:hasFavoriteColor", "Scenario": "basic-town", "Property": "hasFavoriteColor", "IsDefined": false, "Name": "basic-town:hasFavoriteColor"},
       {"ScenarioPropertySettingId": "basic-town:hasAddress", "Scenario": "basic-town", "Property": "hasAddress", "IsDefined": false, "Name": "basic-town:hasAddress"},
       {"ScenarioPropertySettingId": "basic-town:isJuggler", "Scenario": "basic-town", "Property": "isJuggler", "IsDefined": false, "Name": "basic-town:isJuggler"},
-      {"ScenarioPropertySettingId": "basic-town:isSiblingOf", "Scenario": "basic-town", "Property": "isSiblingOf", "IsDefined": false, "Name": "basic-town:isSiblingOf"}
+      {"ScenarioPropertySettingId": "basic-town:isSiblingOf", "Scenario": "basic-town", "Property": "isSiblingOf", "IsDefined": false, "Name": "basic-town:isSiblingOf"},
+      {"ScenarioPropertySettingId": "empty-town:isParentOf", "Scenario": "empty-town", "Property": "isParentOf", "IsDefined": false, "Name": "empty-town:isParentOf"},
+      {"ScenarioPropertySettingId": "empty-town:isChildOf", "Scenario": "empty-town", "Property": "isChildOf", "IsDefined": false, "Name": "empty-town:isChildOf"},
+      {"ScenarioPropertySettingId": "empty-town:isSpouseOf", "Scenario": "empty-town", "Property": "isSpouseOf", "IsDefined": false, "Name": "empty-town:isSpouseOf"},
+      {"ScenarioPropertySettingId": "empty-town:isFriendOf", "Scenario": "empty-town", "Property": "isFriendOf", "IsDefined": false, "Name": "empty-town:isFriendOf"},
+      {"ScenarioPropertySettingId": "empty-town:attends", "Scenario": "empty-town", "Property": "attends", "IsDefined": false, "Name": "empty-town:attends"},
+      {"ScenarioPropertySettingId": "empty-town:hasAge", "Scenario": "empty-town", "Property": "hasAge", "IsDefined": false, "Name": "empty-town:hasAge"},
+      {"ScenarioPropertySettingId": "empty-town:hasGradeLevel", "Scenario": "empty-town", "Property": "hasGradeLevel", "IsDefined": false, "Name": "empty-town:hasGradeLevel"},
+      {"ScenarioPropertySettingId": "empty-town:hasRole", "Scenario": "empty-town", "Property": "hasRole", "IsDefined": false, "Name": "empty-town:hasRole"},
+      {"ScenarioPropertySettingId": "empty-town:isGrandparentOf", "Scenario": "empty-town", "Property": "isGrandparentOf", "IsDefined": false, "Name": "empty-town:isGrandparentOf"},
+      {"ScenarioPropertySettingId": "empty-town:isA", "Scenario": "empty-town", "Property": "isA", "IsDefined": false, "Name": "empty-town:isA"},
+      {"ScenarioPropertySettingId": "empty-town:isAncestorOf", "Scenario": "empty-town", "Property": "isAncestorOf", "IsDefined": false, "Name": "empty-town:isAncestorOf"},
+      {"ScenarioPropertySettingId": "empty-town:hasFavoriteColor", "Scenario": "empty-town", "Property": "hasFavoriteColor", "IsDefined": false, "Name": "empty-town:hasFavoriteColor"},
+      {"ScenarioPropertySettingId": "empty-town:hasAddress", "Scenario": "empty-town", "Property": "hasAddress", "IsDefined": false, "Name": "empty-town:hasAddress"},
+      {"ScenarioPropertySettingId": "empty-town:isJuggler", "Scenario": "empty-town", "Property": "isJuggler", "IsDefined": false, "Name": "empty-town:isJuggler"},
+      {"ScenarioPropertySettingId": "empty-town:isSiblingOf", "Scenario": "empty-town", "Property": "isSiblingOf", "IsDefined": false, "Name": "empty-town:isSiblingOf"}
+    ]
+  },
+  "ScenarioClassSettings": {
+    "Description": "A defined class (a switch of the Graphs row) a scenario switches on or off, as ScenarioRuleSettings switches a rule.",
+    "schema": [
+      {"name": "ScenarioClassSettingId", "datatype": "string", "type": "raw", "nullable": false, "Description": "The scenario and the switch, as scenario:switch."},
+      {"name": "Scenario", "datatype": "string", "type": "relationship", "nullable": false, "Description": "The scenario that sets it.", "RelatedTo": "Scenarios"},
+      {"name": "SwitchField", "datatype": "string", "type": "raw", "nullable": false, "Description": "The field of the one Graphs row that switches a defined class (BigSchoolIsOn, BigSchoolStudentIsOn, EmptyBuildingIsOn)."},
+      {"name": "IsOn", "datatype": "boolean", "type": "raw", "nullable": false, "Description": "Whether the scenario leaves the class switched on."},
+      {"name": "Name", "datatype": "string", "type": "calculated", "nullable": false, "Description": "The row's key.", "formula": "={{ScenarioClassSettingId}}"}
+    ],
+    "data": [
+      {"ScenarioClassSettingId": "basic-town:BigSchoolIsOn", "Scenario": "basic-town", "SwitchField": "BigSchoolIsOn", "IsOn": false, "Name": "basic-town:BigSchoolIsOn"},
+      {"ScenarioClassSettingId": "basic-town:BigSchoolStudentIsOn", "Scenario": "basic-town", "SwitchField": "BigSchoolStudentIsOn", "IsOn": false, "Name": "basic-town:BigSchoolStudentIsOn"},
+      {"ScenarioClassSettingId": "basic-town:EmptyBuildingIsOn", "Scenario": "basic-town", "SwitchField": "EmptyBuildingIsOn", "IsOn": false, "Name": "basic-town:EmptyBuildingIsOn"},
+      {"ScenarioClassSettingId": "empty-town:BigSchoolIsOn", "Scenario": "empty-town", "SwitchField": "BigSchoolIsOn", "IsOn": false, "Name": "empty-town:BigSchoolIsOn"},
+      {"ScenarioClassSettingId": "empty-town:BigSchoolStudentIsOn", "Scenario": "empty-town", "SwitchField": "BigSchoolStudentIsOn", "IsOn": false, "Name": "empty-town:BigSchoolStudentIsOn"},
+      {"ScenarioClassSettingId": "empty-town:EmptyBuildingIsOn", "Scenario": "empty-town", "SwitchField": "EmptyBuildingIsOn", "IsOn": false, "Name": "empty-town:EmptyBuildingIsOn"}
     ]
   },
   "ScenarioDepartures": {
@@ -2854,7 +2900,16 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {"PageTextId": "bar-badge-more", "Text": "10+", "Name": "bar-badge-more"},
       {"PageTextId": "bar-save-list-hint", "Text": "Lists what is unsaved and names this version as the next one, right here, in this app's database. The number is how many changes are unsaved.", "Name": "bar-save-list-hint"},
       {"PageTextId": "bar-save-list-derived", "Text": "and {count} rows the rules read, added or taken away to match", "Name": "bar-save-list-derived"},
-      {"PageTextId": "town-reset-done", "Text": "The town is {town} again: unsaved, so Undo takes it back.", "Name": "town-reset-done"}
+      {"PageTextId": "town-reset-done", "Text": "The town is {town} again: unsaved, so Undo takes it back.", "Name": "town-reset-done"},
+      {"PageTextId": "versions-pull", "Text": "Pull facts…", "Name": "versions-pull"},
+      {"PageTextId": "versions-pull-hint", "Text": "Take only some kinds of facts from this version (its attendance, its parents...), leaving the rest of today's town as it is. The result is unsaved.", "Name": "versions-pull-hint"},
+      {"PageTextId": "versions-switch-hint", "Text": "Switch to exactly this version, with all of its settings: its people, facts, rules, relationships, classes and what the street draws.", "Name": "versions-switch-hint"},
+      {"PageTextId": "versions-pull-done", "Text": "Pulled {count} kinds of facts from v{number}: unsaved, so Undo takes it back.", "Name": "versions-pull-done"},
+      {"PageTextId": "versions-pull-none", "Text": "Tick at least one kind of fact, or the people.", "Name": "versions-pull-none"},
+      {"PageTextId": "versions-pull-people", "Text": "People: whoever v{number} has in the town joins", "Name": "versions-pull-people"},
+      {"PageTextId": "versions-pull-title", "Text": "Pull facts from v{number}", "Name": "versions-pull-title"},
+      {"PageTextId": "versions-pull-go", "Text": "Pull", "Name": "versions-pull-go"},
+      {"PageTextId": "versions-pull-kinds-hint", "Text": "Only the kinds ticked are taken: those facts of v{number} replace today's facts of the same kind; everything else stays. The ticks are remembered.", "Name": "versions-pull-kinds-hint"}
     ]
   },
   "Engines": {
@@ -7889,6 +7944,21 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         ],
         "structure": null
       },
+      "ScenarioClassSettings.Name": {
+        "table": "ScenarioClassSettings",
+        "field": "Name",
+        "kind": "formula",
+        "rule": "A scenario class setting's name is the same as its scenario class setting ID.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "ScenarioClassSettings",
+            "field": "ScenarioClassSettingId",
+            "label": "scenario class setting ID"
+          }
+        ],
+        "structure": null
+      },
       "ScenarioDepartures.Name": {
         "table": "ScenarioDepartures",
         "field": "Name",
@@ -8033,7 +8103,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
     "obligations": [],
     "structural": {
       "Graphs": [
-        "A graph **must** have a label; a literal quote; a literal type marker; a built in source text; a user source text; no conclusions text; a rounds; and a big school min size."
+        "A graph **must** have a label; a literal quote; a literal type marker; a built in source text; a user source text; no conclusions text; a rounds; and a big school min size, and record whether it is on; whether it is on; and whether it is on."
       ],
       "Rules": [
         "A rule **must** have a label; an explanation; and a sort order, and record whether it is enabled and whether it is an addition."
@@ -8092,7 +8162,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       ],
       "Scenarios": [
         "A scenario **must** reference exactly one graph.",
-        "A scenario **must** have a label; a sort order; a button group; and a fact baseline, and record whether it is primary; whether it is clears selection; and whether it is clears form message."
+        "A scenario **must** have a label; a sort order; a button group; and a fact baseline, and record whether it is primary; whether it is clears selection; whether it is clears form message; and whether it is everyone leaves."
       ],
       "ScenarioFactChanges": [
         "A scenario fact change **must** reference exactly one scenario.",
@@ -8109,6 +8179,10 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "A scenario property setting **must** reference exactly one scenario.",
         "A scenario property setting **must** reference exactly one property.",
         "A scenario property setting **must** record whether it is defined."
+      ],
+      "ScenarioClassSettings": [
+        "A scenario class setting **must** reference exactly one scenario.",
+        "A scenario class setting **must** have a switch field, and record whether it is on."
       ],
       "ScenarioDepartures": [
         "A scenario departure **must** reference exactly one scenario.",
@@ -8159,6 +8233,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "ScenarioFactChanges": "scenario fact change",
       "ScenarioRuleSettings": "scenario rule setting",
       "ScenarioPropertySettings": "scenario property setting",
+      "ScenarioClassSettings": "scenario class setting",
       "ScenarioDepartures": "scenario departure",
       "NodeLayouts": "node layout",
       "LayoutSlots": "layout slot",
@@ -12791,6 +12866,22 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "structure": null,
         "plain": "Scenario property setting ID"
       },
+      "ScenarioClassSettings.Name": {
+        "table": "ScenarioClassSettings",
+        "field": "Name",
+        "kind": "formula",
+        "rule": "حقل «name» في سجل «scenario class setting» يطابق حقل «scenario class setting ID» في السجل نفسه.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "ScenarioClassSettings",
+            "field": "ScenarioClassSettingId",
+            "label": "scenario class setting ID"
+          }
+        ],
+        "structure": null,
+        "plain": "Scenario class setting ID"
+      },
       "ScenarioDepartures.Name": {
         "table": "ScenarioDepartures",
         "field": "Name",
@@ -12944,7 +13035,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
     "obligations": [],
     "structural": {
       "Graphs": [
-        "في كل سجل «graph»، **يجب أن** تُحدّد قيمة حقل «label»، وحقل «literal quote»، وحقل «literal type marker»، وحقل «built in source text»، وحقل «user source text»، وحقل «no conclusions text»، وحقل «rounds»، وحقل «big school min size»."
+        "في كل سجل «graph»، **يجب أن** تُحدّد قيمة حقل «label»، وحقل «literal quote»، وحقل «literal type marker»، وحقل «built in source text»، وحقل «user source text»، وحقل «no conclusions text»، وحقل «rounds»، وحقل «big school min size»، وأن يُسجّل ما إذا كان مصنّفًا على أنه «on»، وما إذا كان مصنّفًا على أنه «on»، وما إذا كان مصنّفًا على أنه «on»."
       ],
       "Rules": [
         "في كل سجل «rule»، **يجب أن** تُحدّد قيمة حقل «label»، وحقل «explanation»، وحقل «sort order»، وأن يُسجّل ما إذا كان مصنّفًا على أنه «enabled» وما إذا كان مصنّفًا على أنه «addition»."
@@ -13003,7 +13094,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       ],
       "Scenarios": [
         "**يجب أن** يشير كل سجل «scenario» إلى سجل «graph» واحد فقط.",
-        "في كل سجل «scenario»، **يجب أن** تُحدّد قيمة حقل «label»، وحقل «sort order»، وحقل «button group»، وحقل «fact baseline»، وأن يُسجّل ما إذا كان مصنّفًا على أنه «primary»، وما إذا كان موسومًا بعلامة «clears selection»، وما إذا كان موسومًا بعلامة «clears form message»."
+        "في كل سجل «scenario»، **يجب أن** تُحدّد قيمة حقل «label»، وحقل «sort order»، وحقل «button group»، وحقل «fact baseline»، وأن يُسجّل ما إذا كان مصنّفًا على أنه «primary»، وما إذا كان موسومًا بعلامة «clears selection»، وما إذا كان موسومًا بعلامة «clears form message»، وما إذا كان موسومًا بعلامة «everyone leaves»."
       ],
       "ScenarioFactChanges": [
         "**يجب أن** يشير كل سجل «scenario fact change» إلى سجل «scenario» واحد فقط.",
@@ -13020,6 +13111,10 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "**يجب أن** يشير كل سجل «scenario property setting» إلى سجل «scenario» واحد فقط.",
         "**يجب أن** يشير كل سجل «scenario property setting» إلى سجل «property» واحد فقط.",
         "في كل سجل «scenario property setting»، **يجب أن** يُسجّل ما إذا كان مصنّفًا على أنه «defined»."
+      ],
+      "ScenarioClassSettings": [
+        "**يجب أن** يشير كل سجل «scenario class setting» إلى سجل «scenario» واحد فقط.",
+        "في كل سجل «scenario class setting»، **يجب أن** تُحدّد قيمة حقل «switch field»، وأن يُسجّل ما إذا كان مصنّفًا على أنه «on»."
       ],
       "ScenarioDepartures": [
         "**يجب أن** يشير كل سجل «scenario departure» إلى سجل «scenario» واحد فقط.",
@@ -13070,6 +13165,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "ScenarioFactChanges": "scenario fact change",
       "ScenarioRuleSettings": "scenario rule setting",
       "ScenarioPropertySettings": "scenario property setting",
+      "ScenarioClassSettings": "scenario class setting",
       "ScenarioDepartures": "scenario departure",
       "NodeLayouts": "node layout",
       "LayoutSlots": "layout slot",
@@ -17702,6 +17798,22 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "structure": null,
         "plain": "Scenario Property Setting ID"
       },
+      "ScenarioClassSettings.Name": {
+        "table": "ScenarioClassSettings",
+        "field": "Name",
+        "kind": "formula",
+        "rule": "Ein Scenario Class Setting: Name entspricht Scenario Class Setting ID.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "ScenarioClassSettings",
+            "field": "ScenarioClassSettingId",
+            "label": "scenario class setting ID"
+          }
+        ],
+        "structure": null,
+        "plain": "Scenario Class Setting ID"
+      },
       "ScenarioDepartures.Name": {
         "table": "ScenarioDepartures",
         "field": "Name",
@@ -17855,7 +17967,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
     "obligations": [],
     "structural": {
       "Graphs": [
-        "Ein Graph **muss** ein Label; eine Literal Quote; ein Literal Type Marker; ein Built in Source Text; ein User Source Text; ein No Conclusions Text; ein Rounds; und eine Big School Min Size haben."
+        "Ein Graph **muss** ein Label; eine Literal Quote; ein Literal Type Marker; ein Built in Source Text; ein User Source Text; ein No Conclusions Text; ein Rounds; und eine Big School Min Size haben und erfassen, ob es ist on; ob es ist on; und ob es ist on."
       ],
       "Rules": [
         "Eine Rule **muss** ein Label; eine Explanation; und ein Sort Order haben und erfassen, ob es ist enabled und ob es ist eine Addition."
@@ -17914,7 +18026,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       ],
       "Scenarios": [
         "Ein Scenario **muss** auf genau einen Graph verweisen.",
-        "Ein Scenario **muss** ein Label; ein Sort Order; ein Button Group; und eine Fact Baseline haben und erfassen, ob es ist ein Primary; ob es ist Clears Selection; und ob es ist Clears Form Message."
+        "Ein Scenario **muss** ein Label; ein Sort Order; ein Button Group; und eine Fact Baseline haben und erfassen, ob es ist ein Primary; ob es ist Clears Selection; ob es ist Clears Form Message; und ob es ist Everyone Leaves."
       ],
       "ScenarioFactChanges": [
         "Eine Scenario Fact Change **muss** auf genau einen Scenario verweisen.",
@@ -17931,6 +18043,10 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "Ein Scenario Property Setting **muss** auf genau einen Scenario verweisen.",
         "Ein Scenario Property Setting **muss** auf genau einen Property verweisen.",
         "Ein Scenario Property Setting **muss** erfassen, ob es ist defined."
+      ],
+      "ScenarioClassSettings": [
+        "Ein Scenario Class Setting **muss** auf genau einen Scenario verweisen.",
+        "Ein Scenario Class Setting **muss** ein Switch Field haben und erfassen, ob es ist on."
       ],
       "ScenarioDepartures": [
         "Eine Scenario Departure **muss** auf genau einen Scenario verweisen.",
@@ -17981,6 +18097,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "ScenarioFactChanges": "Scenario Fact Change",
       "ScenarioRuleSettings": "Scenario Rule Setting",
       "ScenarioPropertySettings": "Scenario Property Setting",
+      "ScenarioClassSettings": "Scenario Class Setting",
       "ScenarioDepartures": "Scenario Departure",
       "NodeLayouts": "Node Layout",
       "LayoutSlots": "Layout Slot",
@@ -22613,6 +22730,22 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "structure": null,
         "plain": "Scenario property setting ID"
       },
+      "ScenarioClassSettings.Name": {
+        "table": "ScenarioClassSettings",
+        "field": "Name",
+        "kind": "formula",
+        "rule": "Un scenario class setting: name es igual a scenario class setting ID.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "ScenarioClassSettings",
+            "field": "ScenarioClassSettingId",
+            "label": "scenario class setting ID"
+          }
+        ],
+        "structure": null,
+        "plain": "Scenario class setting ID"
+      },
       "ScenarioDepartures.Name": {
         "table": "ScenarioDepartures",
         "field": "Name",
@@ -22766,7 +22899,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
     "obligations": [],
     "structural": {
       "Graphs": [
-        "Un graph **debe** tener un label; un literal quote; un literal type marker; un built in source text; un user source text; un no conclusions text; un rounds; y un big school min size."
+        "Un graph **debe** tener un label; un literal quote; un literal type marker; un built in source text; un user source text; un no conclusions text; un rounds; y un big school min size, y registrar si es on; si es on; y si es on."
       ],
       "Rules": [
         "Un rule **debe** tener un label; un explanation; y un sort order, y registrar si es enabled y si es un addition."
@@ -22825,7 +22958,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       ],
       "Scenarios": [
         "Un scenario **debe** referenciar exactamente un graph.",
-        "Un scenario **debe** tener un label; un sort order; un button group; y un fact baseline, y registrar si es primary; si es clears selection; y si es clears form message."
+        "Un scenario **debe** tener un label; un sort order; un button group; y un fact baseline, y registrar si es primary; si es clears selection; si es clears form message; y si es everyone leaves."
       ],
       "ScenarioFactChanges": [
         "Un scenario fact change **debe** referenciar exactamente un scenario.",
@@ -22842,6 +22975,10 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "Un scenario property setting **debe** referenciar exactamente un scenario.",
         "Un scenario property setting **debe** referenciar exactamente un property.",
         "Un scenario property setting **debe** registrar si es defined."
+      ],
+      "ScenarioClassSettings": [
+        "Un scenario class setting **debe** referenciar exactamente un scenario.",
+        "Un scenario class setting **debe** tener un switch field, y registrar si es on."
       ],
       "ScenarioDepartures": [
         "Un scenario departure **debe** referenciar exactamente un scenario.",
@@ -22892,6 +23029,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "ScenarioFactChanges": "scenario fact change",
       "ScenarioRuleSettings": "scenario rule setting",
       "ScenarioPropertySettings": "scenario property setting",
+      "ScenarioClassSettings": "scenario class setting",
       "ScenarioDepartures": "scenario departure",
       "NodeLayouts": "node layout",
       "LayoutSlots": "layout slot",
@@ -27524,6 +27662,22 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "structure": null,
         "plain": "Scenario property setting ID"
       },
+      "ScenarioClassSettings.Name": {
+        "table": "ScenarioClassSettings",
+        "field": "Name",
+        "kind": "formula",
+        "rule": "Un scenario class setting : name est identique à scenario class setting ID.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "ScenarioClassSettings",
+            "field": "ScenarioClassSettingId",
+            "label": "scenario class setting ID"
+          }
+        ],
+        "structure": null,
+        "plain": "Scenario class setting ID"
+      },
       "ScenarioDepartures.Name": {
         "table": "ScenarioDepartures",
         "field": "Name",
@@ -27677,7 +27831,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
     "obligations": [],
     "structural": {
       "Graphs": [
-        "Un graph **doit** avoir un label; un literal quote; un literal type marker; un built in source text; un user source text; un no conclusions text; un rounds; et un big school min size."
+        "Un graph **doit** avoir un label; un literal quote; un literal type marker; un built in source text; un user source text; un no conclusions text; un rounds; et un big school min size, et consigner si il est on; si il est on; et si il est on."
       ],
       "Rules": [
         "Un rule **doit** avoir un label; une explanation; et un sort order, et consigner si il est enabled et si il est une addition."
@@ -27736,7 +27890,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       ],
       "Scenarios": [
         "Un scenario **doit** référencer exactement un graph.",
-        "Un scenario **doit** avoir un label; un sort order; un button group; et un fact baseline, et consigner si il est primary; si il est clears selection; et si il est clears form message."
+        "Un scenario **doit** avoir un label; un sort order; un button group; et un fact baseline, et consigner si il est primary; si il est clears selection; si il est clears form message; et si il est everyone leaves."
       ],
       "ScenarioFactChanges": [
         "Un scenario fact change **doit** référencer exactement un scenario.",
@@ -27753,6 +27907,10 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "Un scenario property setting **doit** référencer exactement un scenario.",
         "Un scenario property setting **doit** référencer exactement un property.",
         "Un scenario property setting **doit** consigner si il est defined."
+      ],
+      "ScenarioClassSettings": [
+        "Un scenario class setting **doit** référencer exactement un scenario.",
+        "Un scenario class setting **doit** avoir un switch field, et consigner si il est on."
       ],
       "ScenarioDepartures": [
         "Une scenario departure **doit** référencer exactement un scenario.",
@@ -27803,6 +27961,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "ScenarioFactChanges": "scenario fact change",
       "ScenarioRuleSettings": "scenario rule setting",
       "ScenarioPropertySettings": "scenario property setting",
+      "ScenarioClassSettings": "scenario class setting",
       "ScenarioDepartures": "scenario departure",
       "NodeLayouts": "node layout",
       "LayoutSlots": "layout slot",
@@ -32435,6 +32594,22 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "structure": null,
         "plain": "Scenario property setting ID"
       },
+      "ScenarioClassSettings.Name": {
+        "table": "ScenarioClassSettings",
+        "field": "Name",
+        "kind": "formula",
+        "rule": "scenario class setting का “name” उसके “scenario class setting ID” के समान है।",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "ScenarioClassSettings",
+            "field": "ScenarioClassSettingId",
+            "label": "scenario class setting ID"
+          }
+        ],
+        "structure": null,
+        "plain": "Scenario class setting ID"
+      },
       "ScenarioDepartures.Name": {
         "table": "ScenarioDepartures",
         "field": "Name",
@@ -32588,7 +32763,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
     "obligations": [],
     "structural": {
       "Graphs": [
-        "graph को label, literal quote, literal type marker, built in source text, user source text, no conclusions text, rounds और big school min size रखना **अनिवार्य** है।"
+        "graph को label, literal quote, literal type marker, built in source text, user source text, no conclusions text, rounds और big school min size रखना, तथा यह कि वह “on” है या नहीं, यह कि वह “on” है या नहीं और यह कि वह “on” है या नहीं दर्ज करना **अनिवार्य** है।"
       ],
       "Rules": [
         "rule को label, explanation और sort order रखना, तथा यह कि वह “enabled” है या नहीं और यह कि वह “addition” है या नहीं दर्ज करना **अनिवार्य** है।"
@@ -32647,7 +32822,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       ],
       "Scenarios": [
         "scenario को ठीक एक “graph” का संदर्भ देना **अनिवार्य** है।",
-        "scenario को label, sort order, button group और fact baseline रखना, तथा यह कि वह “primary” है या नहीं, यह कि वह “clears selection” है या नहीं और यह कि वह “clears form message” है या नहीं दर्ज करना **अनिवार्य** है।"
+        "scenario को label, sort order, button group और fact baseline रखना, तथा यह कि वह “primary” है या नहीं, यह कि वह “clears selection” है या नहीं, यह कि वह “clears form message” है या नहीं और यह कि वह “everyone leaves” है या नहीं दर्ज करना **अनिवार्य** है।"
       ],
       "ScenarioFactChanges": [
         "scenario fact change को ठीक एक “scenario” का संदर्भ देना **अनिवार्य** है।",
@@ -32664,6 +32839,10 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "scenario property setting को ठीक एक “scenario” का संदर्भ देना **अनिवार्य** है।",
         "scenario property setting को ठीक एक “property” का संदर्भ देना **अनिवार्य** है।",
         "scenario property setting को यह कि वह “defined” है या नहीं दर्ज करना **अनिवार्य** है।"
+      ],
+      "ScenarioClassSettings": [
+        "scenario class setting को ठीक एक “scenario” का संदर्भ देना **अनिवार्य** है।",
+        "scenario class setting को switch field रखना, तथा यह कि वह “on” है या नहीं दर्ज करना **अनिवार्य** है।"
       ],
       "ScenarioDepartures": [
         "scenario departure को ठीक एक “scenario” का संदर्भ देना **अनिवार्य** है।",
@@ -32714,6 +32893,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "ScenarioFactChanges": "scenario fact change",
       "ScenarioRuleSettings": "scenario rule setting",
       "ScenarioPropertySettings": "scenario property setting",
+      "ScenarioClassSettings": "scenario class setting",
       "ScenarioDepartures": "scenario departure",
       "NodeLayouts": "node layout",
       "LayoutSlots": "layout slot",
@@ -37346,6 +37526,22 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "structure": null,
         "plain": "Scenario property setting ID"
       },
+      "ScenarioClassSettings.Name": {
+        "table": "ScenarioClassSettings",
+        "field": "Name",
+        "kind": "formula",
+        "rule": "Untuk setiap scenario class setting, name sama dengan scenario class setting ID.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "ScenarioClassSettings",
+            "field": "ScenarioClassSettingId",
+            "label": "scenario class setting ID"
+          }
+        ],
+        "structure": null,
+        "plain": "Scenario class setting ID"
+      },
       "ScenarioDepartures.Name": {
         "table": "ScenarioDepartures",
         "field": "Name",
@@ -37499,7 +37695,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
     "obligations": [],
     "structural": {
       "Graphs": [
-        "Setiap graph **harus** memiliki label, literal quote, literal type marker, built in source text, user source text, no conclusions text, rounds, dan big school min size."
+        "Setiap graph **harus** memiliki label, literal quote, literal type marker, built in source text, user source text, no conclusions text, rounds, dan big school min size, serta menyatakan apakah tergolong “on”, apakah tergolong “on”, dan apakah tergolong “on”."
       ],
       "Rules": [
         "Setiap rule **harus** memiliki label, explanation, dan sort order, serta menyatakan apakah tergolong “enabled” dan apakah tergolong “addition”."
@@ -37558,7 +37754,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       ],
       "Scenarios": [
         "Setiap scenario **harus** merujuk pada tepat satu graph.",
-        "Setiap scenario **harus** memiliki label, sort order, button group, dan fact baseline, serta menyatakan apakah tergolong “primary”, apakah memenuhi kondisi “clears selection”, dan apakah memenuhi kondisi “clears form message”."
+        "Setiap scenario **harus** memiliki label, sort order, button group, dan fact baseline, serta menyatakan apakah tergolong “primary”, apakah memenuhi kondisi “clears selection”, apakah memenuhi kondisi “clears form message”, dan apakah tergolong “everyone leaves”."
       ],
       "ScenarioFactChanges": [
         "Setiap scenario fact change **harus** merujuk pada tepat satu scenario.",
@@ -37575,6 +37771,10 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "Setiap scenario property setting **harus** merujuk pada tepat satu scenario.",
         "Setiap scenario property setting **harus** merujuk pada tepat satu property.",
         "Setiap scenario property setting **harus** menyatakan apakah tergolong “defined”."
+      ],
+      "ScenarioClassSettings": [
+        "Setiap scenario class setting **harus** merujuk pada tepat satu scenario.",
+        "Setiap scenario class setting **harus** memiliki switch field, serta menyatakan apakah tergolong “on”."
       ],
       "ScenarioDepartures": [
         "Setiap scenario departure **harus** merujuk pada tepat satu scenario.",
@@ -37625,6 +37825,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "ScenarioFactChanges": "scenario fact change",
       "ScenarioRuleSettings": "scenario rule setting",
       "ScenarioPropertySettings": "scenario property setting",
+      "ScenarioClassSettings": "scenario class setting",
       "ScenarioDepartures": "scenario departure",
       "NodeLayouts": "node layout",
       "LayoutSlots": "layout slot",
@@ -42257,6 +42458,22 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "structure": null,
         "plain": "Scenario property setting ID"
       },
+      "ScenarioClassSettings.Name": {
+        "table": "ScenarioClassSettings",
+        "field": "Name",
+        "kind": "formula",
+        "rule": "Un scenario class setting: name è uguale a scenario class setting ID.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "ScenarioClassSettings",
+            "field": "ScenarioClassSettingId",
+            "label": "scenario class setting ID"
+          }
+        ],
+        "structure": null,
+        "plain": "Scenario class setting ID"
+      },
       "ScenarioDepartures.Name": {
         "table": "ScenarioDepartures",
         "field": "Name",
@@ -42410,7 +42627,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
     "obligations": [],
     "structural": {
       "Graphs": [
-        "Un graph **deve** avere un label; un literal quote; un literal type marker; un built in source text; un user source text; un no conclusions text; un rounds; e un big school min size."
+        "Un graph **deve** avere un label; un literal quote; un literal type marker; un built in source text; un user source text; un no conclusions text; un rounds; e un big school min size, e registrare se è on; se è on; e se è on."
       ],
       "Rules": [
         "Un rule **deve** avere un label; un explanation; e un sort order, e registrare se è enabled e se è un addition."
@@ -42469,7 +42686,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       ],
       "Scenarios": [
         "Un scenario **deve** referenziare esattamente un graph.",
-        "Un scenario **deve** avere un label; un sort order; un button group; e un fact baseline, e registrare se è primary; se è clears selection; e se è clears form message."
+        "Un scenario **deve** avere un label; un sort order; un button group; e un fact baseline, e registrare se è primary; se è clears selection; se è clears form message; e se è everyone leaves."
       ],
       "ScenarioFactChanges": [
         "Un scenario fact change **deve** referenziare esattamente un scenario.",
@@ -42486,6 +42703,10 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "Un scenario property setting **deve** referenziare esattamente un scenario.",
         "Un scenario property setting **deve** referenziare esattamente un property.",
         "Un scenario property setting **deve** registrare se è defined."
+      ],
+      "ScenarioClassSettings": [
+        "Un scenario class setting **deve** referenziare esattamente un scenario.",
+        "Un scenario class setting **deve** avere un switch field, e registrare se è on."
       ],
       "ScenarioDepartures": [
         "Un scenario departure **deve** referenziare esattamente un scenario.",
@@ -42536,6 +42757,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "ScenarioFactChanges": "scenario fact change",
       "ScenarioRuleSettings": "scenario rule setting",
       "ScenarioPropertySettings": "scenario property setting",
+      "ScenarioClassSettings": "scenario class setting",
       "ScenarioDepartures": "scenario departure",
       "NodeLayouts": "node layout",
       "LayoutSlots": "layout slot",
@@ -47168,6 +47390,22 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "structure": null,
         "plain": "Scenario property setting ID"
       },
+      "ScenarioClassSettings.Name": {
+        "table": "ScenarioClassSettings",
+        "field": "Name",
+        "kind": "formula",
+        "rule": "scenario class settingの「name」は scenario class setting ID と同じです。",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "ScenarioClassSettings",
+            "field": "ScenarioClassSettingId",
+            "label": "scenario class setting ID"
+          }
+        ],
+        "structure": null,
+        "plain": "Scenario class setting ID"
+      },
       "ScenarioDepartures.Name": {
         "table": "ScenarioDepartures",
         "field": "Name",
@@ -47321,7 +47559,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
     "obligations": [],
     "structural": {
       "Graphs": [
-        "graphは label、literal quote、literal type marker、built in source text、user source text、no conclusions text、rounds、およびbig school min size を持た**なければなりません**。"
+        "graphは label、literal quote、literal type marker、built in source text、user source text、no conclusions text、rounds、およびbig school min size を持た、かつ 「On」であるかどうか、「On」であるかどうか、および「On」であるかどうかを記録し**なければなりません**。"
       ],
       "Rules": [
         "ruleは label、explanation、およびsort order を持た、かつ 「Enabled」であるかどうかおよび「Addition」であるかどうかを記録し**なければなりません**。"
@@ -47380,7 +47618,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       ],
       "Scenarios": [
         "scenarioは「graph」をちょうど 1 件参照し**なければなりません**。",
-        "scenarioは label、sort order、button group、およびfact baseline を持た、かつ 「Primary」であるかどうか、「Clears Selection」であるかどうか、および「Clears Form Message」であるかどうかを記録し**なければなりません**。"
+        "scenarioは label、sort order、button group、およびfact baseline を持た、かつ 「Primary」であるかどうか、「Clears Selection」であるかどうか、「Clears Form Message」であるかどうか、および「Everyone Leaves」であるかどうかを記録し**なければなりません**。"
       ],
       "ScenarioFactChanges": [
         "scenario fact changeは「scenario」をちょうど 1 件参照し**なければなりません**。",
@@ -47397,6 +47635,10 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "scenario property settingは「scenario」をちょうど 1 件参照し**なければなりません**。",
         "scenario property settingは「property」をちょうど 1 件参照し**なければなりません**。",
         "scenario property settingは 「Defined」であるかどうかを記録し**なければなりません**。"
+      ],
+      "ScenarioClassSettings": [
+        "scenario class settingは「scenario」をちょうど 1 件参照し**なければなりません**。",
+        "scenario class settingは switch field を持た、かつ 「On」であるかどうかを記録し**なければなりません**。"
       ],
       "ScenarioDepartures": [
         "scenario departureは「scenario」をちょうど 1 件参照し**なければなりません**。",
@@ -47447,6 +47689,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "ScenarioFactChanges": "scenario fact change",
       "ScenarioRuleSettings": "scenario rule setting",
       "ScenarioPropertySettings": "scenario property setting",
+      "ScenarioClassSettings": "scenario class setting",
       "ScenarioDepartures": "scenario departure",
       "NodeLayouts": "node layout",
       "LayoutSlots": "layout slot",
@@ -52079,6 +52322,22 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "structure": null,
         "plain": "Scenario property setting ID"
       },
+      "ScenarioClassSettings.Name": {
+        "table": "ScenarioClassSettings",
+        "field": "Name",
+        "kind": "formula",
+        "rule": "‘scenario class setting’ 레코드의 ‘name’ 값은 같은 레코드의 ‘scenario class setting ID’ 값과 같습니다.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "ScenarioClassSettings",
+            "field": "ScenarioClassSettingId",
+            "label": "scenario class setting ID"
+          }
+        ],
+        "structure": null,
+        "plain": "Scenario class setting ID"
+      },
       "ScenarioDepartures.Name": {
         "table": "ScenarioDepartures",
         "field": "Name",
@@ -52232,7 +52491,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
     "obligations": [],
     "structural": {
       "Graphs": [
-        "‘graph’ 레코드는 ‘label’, ‘literal quote’, ‘literal type marker’, ‘built in source text’, ‘user source text’, ‘no conclusions text’, ‘rounds’ 및 ‘big school min size’ 값을 포함**해야 합니다**."
+        "‘graph’ 레코드는 ‘label’, ‘literal quote’, ‘literal type marker’, ‘built in source text’, ‘user source text’, ‘no conclusions text’, ‘rounds’ 및 ‘big school min size’ 값을 포함하고, 해당 레코드가 ‘on’에 해당하는지 여부, 해당 레코드가 ‘on’에 해당하는지 여부 및 해당 레코드가 ‘on’에 해당하는지 여부를 기록**해야 합니다**."
       ],
       "Rules": [
         "‘rule’ 레코드는 ‘label’, ‘explanation’ 및 ‘sort order’ 값을 포함하고, 해당 레코드가 ‘enabled’에 해당하는지 여부 및 해당 레코드가 ‘addition’에 해당하는지 여부를 기록**해야 합니다**."
@@ -52291,7 +52550,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       ],
       "Scenarios": [
         "‘scenario’ 레코드는 ‘graph’ 레코드를 정확히 하나 참조**해야 합니다**.",
-        "‘scenario’ 레코드는 ‘label’, ‘sort order’, ‘button group’ 및 ‘fact baseline’ 값을 포함하고, 해당 레코드가 ‘primary’에 해당하는지 여부, 해당 레코드가 ‘clears selection’에 해당하는지 여부 및 해당 레코드가 ‘clears form message’에 해당하는지 여부를 기록**해야 합니다**."
+        "‘scenario’ 레코드는 ‘label’, ‘sort order’, ‘button group’ 및 ‘fact baseline’ 값을 포함하고, 해당 레코드가 ‘primary’에 해당하는지 여부, 해당 레코드가 ‘clears selection’에 해당하는지 여부, 해당 레코드가 ‘clears form message’에 해당하는지 여부 및 해당 레코드가 ‘everyone leaves’에 해당하는지 여부를 기록**해야 합니다**."
       ],
       "ScenarioFactChanges": [
         "‘scenario fact change’ 레코드는 ‘scenario’ 레코드를 정확히 하나 참조**해야 합니다**.",
@@ -52308,6 +52567,10 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "‘scenario property setting’ 레코드는 ‘scenario’ 레코드를 정확히 하나 참조**해야 합니다**.",
         "‘scenario property setting’ 레코드는 ‘property’ 레코드를 정확히 하나 참조**해야 합니다**.",
         "‘scenario property setting’ 레코드는 해당 레코드가 ‘defined’에 해당하는지 여부를 기록**해야 합니다**."
+      ],
+      "ScenarioClassSettings": [
+        "‘scenario class setting’ 레코드는 ‘scenario’ 레코드를 정확히 하나 참조**해야 합니다**.",
+        "‘scenario class setting’ 레코드는 ‘switch field’ 값을 포함하고, 해당 레코드가 ‘on’에 해당하는지 여부를 기록**해야 합니다**."
       ],
       "ScenarioDepartures": [
         "‘scenario departure’ 레코드는 ‘scenario’ 레코드를 정확히 하나 참조**해야 합니다**.",
@@ -52358,6 +52621,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "ScenarioFactChanges": "scenario fact change",
       "ScenarioRuleSettings": "scenario rule setting",
       "ScenarioPropertySettings": "scenario property setting",
+      "ScenarioClassSettings": "scenario class setting",
       "ScenarioDepartures": "scenario departure",
       "NodeLayouts": "node layout",
       "LayoutSlots": "layout slot",
@@ -56990,6 +57254,22 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "structure": null,
         "plain": "Scenario property setting ID"
       },
+      "ScenarioClassSettings.Name": {
+        "table": "ScenarioClassSettings",
+        "field": "Name",
+        "kind": "formula",
+        "rule": "Een scenario class setting: name is gelijk aan scenario class setting ID.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "ScenarioClassSettings",
+            "field": "ScenarioClassSettingId",
+            "label": "scenario class setting ID"
+          }
+        ],
+        "structure": null,
+        "plain": "Scenario class setting ID"
+      },
       "ScenarioDepartures.Name": {
         "table": "ScenarioDepartures",
         "field": "Name",
@@ -57143,7 +57423,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
     "obligations": [],
     "structural": {
       "Graphs": [
-        "Een graph **moet** een label; een literal quote; een literal type marker; een built in source text; een user source text; een no conclusions text; een rounds; en een big school min size hebben."
+        "Een graph **moet** een label; een literal quote; een literal type marker; een built in source text; een user source text; een no conclusions text; een rounds; en een big school min size hebben, en vastleggen of het is on; of het is on; en of het is on."
       ],
       "Rules": [
         "Een rule **moet** een label; een explanation; en een sort order hebben, en vastleggen of het is enabled en of het is een addition."
@@ -57202,7 +57482,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       ],
       "Scenarios": [
         "Een scenario **moet** naar precies één graph verwijzen.",
-        "Een scenario **moet** een label; een sort order; een button group; en een fact baseline hebben, en vastleggen of het is primary; of het is clears selection; en of het is clears form message."
+        "Een scenario **moet** een label; een sort order; een button group; en een fact baseline hebben, en vastleggen of het is primary; of het is clears selection; of het is clears form message; en of het is everyone leaves."
       ],
       "ScenarioFactChanges": [
         "Een scenario fact change **moet** naar precies één scenario verwijzen.",
@@ -57219,6 +57499,10 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "Een scenario property setting **moet** naar precies één scenario verwijzen.",
         "Een scenario property setting **moet** naar precies één property verwijzen.",
         "Een scenario property setting **moet** vastleggen of het is defined."
+      ],
+      "ScenarioClassSettings": [
+        "Een scenario class setting **moet** naar precies één scenario verwijzen.",
+        "Een scenario class setting **moet** een switch field hebben, en vastleggen of het is on."
       ],
       "ScenarioDepartures": [
         "Een scenario departure **moet** naar precies één scenario verwijzen.",
@@ -57269,6 +57553,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "ScenarioFactChanges": "scenario fact change",
       "ScenarioRuleSettings": "scenario rule setting",
       "ScenarioPropertySettings": "scenario property setting",
+      "ScenarioClassSettings": "scenario class setting",
       "ScenarioDepartures": "scenario departure",
       "NodeLayouts": "node layout",
       "LayoutSlots": "layout slot",
@@ -61901,6 +62186,22 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "structure": null,
         "plain": "Scenario property setting ID"
       },
+      "ScenarioClassSettings.Name": {
+        "table": "ScenarioClassSettings",
+        "field": "Name",
+        "kind": "formula",
+        "rule": "Um scenario class setting: name é igual a scenario class setting ID.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "ScenarioClassSettings",
+            "field": "ScenarioClassSettingId",
+            "label": "scenario class setting ID"
+          }
+        ],
+        "structure": null,
+        "plain": "Scenario class setting ID"
+      },
       "ScenarioDepartures.Name": {
         "table": "ScenarioDepartures",
         "field": "Name",
@@ -62054,7 +62355,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
     "obligations": [],
     "structural": {
       "Graphs": [
-        "Um graph **deve** ter um label; um literal quote; um literal type marker; um built in source text; um user source text; um no conclusions text; um rounds; e um big school min size."
+        "Um graph **deve** ter um label; um literal quote; um literal type marker; um built in source text; um user source text; um no conclusions text; um rounds; e um big school min size, e registrar se é on; se é on; e se é on."
       ],
       "Rules": [
         "Um rule **deve** ter um label; um explanation; e um sort order, e registrar se é enabled e se é um addition."
@@ -62113,7 +62414,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       ],
       "Scenarios": [
         "Um scenario **deve** referenciar exatamente um graph.",
-        "Um scenario **deve** ter um label; um sort order; um button group; e um fact baseline, e registrar se é primary; se é clears selection; e se é clears form message."
+        "Um scenario **deve** ter um label; um sort order; um button group; e um fact baseline, e registrar se é primary; se é clears selection; se é clears form message; e se é everyone leaves."
       ],
       "ScenarioFactChanges": [
         "Um scenario fact change **deve** referenciar exatamente um scenario.",
@@ -62130,6 +62431,10 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "Um scenario property setting **deve** referenciar exatamente um scenario.",
         "Um scenario property setting **deve** referenciar exatamente um property.",
         "Um scenario property setting **deve** registrar se é defined."
+      ],
+      "ScenarioClassSettings": [
+        "Um scenario class setting **deve** referenciar exatamente um scenario.",
+        "Um scenario class setting **deve** ter um switch field, e registrar se é on."
       ],
       "ScenarioDepartures": [
         "Um scenario departure **deve** referenciar exatamente um scenario.",
@@ -62180,6 +62485,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "ScenarioFactChanges": "scenario fact change",
       "ScenarioRuleSettings": "scenario rule setting",
       "ScenarioPropertySettings": "scenario property setting",
+      "ScenarioClassSettings": "scenario class setting",
       "ScenarioDepartures": "scenario departure",
       "NodeLayouts": "node layout",
       "LayoutSlots": "layout slot",
@@ -66812,6 +67118,22 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "structure": null,
         "plain": "Scenario property setting ID"
       },
+      "ScenarioClassSettings.Name": {
+        "table": "ScenarioClassSettings",
+        "field": "Name",
+        "kind": "formula",
+        "rule": "Scenario class setting: «name» совпадает с scenario class setting ID.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "ScenarioClassSettings",
+            "field": "ScenarioClassSettingId",
+            "label": "scenario class setting ID"
+          }
+        ],
+        "structure": null,
+        "plain": "Scenario class setting ID"
+      },
       "ScenarioDepartures.Name": {
         "table": "ScenarioDepartures",
         "field": "Name",
@@ -66965,7 +67287,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
     "obligations": [],
     "structural": {
       "Graphs": [
-        "Graph **обязан** иметь label; literal quote; literal type marker; built in source text; user source text; no conclusions text; rounds; и big school min size."
+        "Graph **обязан** иметь label; literal quote; literal type marker; built in source text; user source text; no conclusions text; rounds; и big school min size, а также фиксировать то, он является «on» ли; то, он является «on» ли; и то, он является «on» ли."
       ],
       "Rules": [
         "Rule **обязан** иметь label; explanation; и sort order, а также фиксировать то, он является «enabled» ли и то, он является «addition» ли."
@@ -67024,7 +67346,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       ],
       "Scenarios": [
         "Scenario **обязан** ссылаться ровно на один «graph».",
-        "Scenario **обязан** иметь label; sort order; button group; и fact baseline, а также фиксировать то, он является «primary» ли; то, он является «clears selection» ли; и то, он является «clears form message» ли."
+        "Scenario **обязан** иметь label; sort order; button group; и fact baseline, а также фиксировать то, он является «primary» ли; то, он является «clears selection» ли; то, он является «clears form message» ли; и то, он является «everyone leaves» ли."
       ],
       "ScenarioFactChanges": [
         "Scenario fact change **обязан** ссылаться ровно на один «scenario».",
@@ -67041,6 +67363,10 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "Scenario property setting **обязан** ссылаться ровно на один «scenario».",
         "Scenario property setting **обязан** ссылаться ровно на один «property».",
         "Scenario property setting **обязан** фиксировать то, он является «defined» ли."
+      ],
+      "ScenarioClassSettings": [
+        "Scenario class setting **обязан** ссылаться ровно на один «scenario».",
+        "Scenario class setting **обязан** иметь switch field, а также фиксировать то, он является «on» ли."
       ],
       "ScenarioDepartures": [
         "Scenario departure **обязан** ссылаться ровно на один «scenario».",
@@ -67091,6 +67417,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "ScenarioFactChanges": "scenario fact change",
       "ScenarioRuleSettings": "scenario rule setting",
       "ScenarioPropertySettings": "scenario property setting",
+      "ScenarioClassSettings": "scenario class setting",
       "ScenarioDepartures": "scenario departure",
       "NodeLayouts": "node layout",
       "LayoutSlots": "layout slot",
@@ -71723,6 +72050,22 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "structure": null,
         "plain": "Scenario property setting ID"
       },
+      "ScenarioClassSettings.Name": {
+        "table": "ScenarioClassSettings",
+        "field": "Name",
+        "kind": "formula",
+        "rule": "“scenario class setting” kaydının “name” alanı, “scenario class setting ID” alanı ile aynı değeri taşır.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "ScenarioClassSettings",
+            "field": "ScenarioClassSettingId",
+            "label": "scenario class setting ID"
+          }
+        ],
+        "structure": null,
+        "plain": "Scenario class setting ID"
+      },
       "ScenarioDepartures.Name": {
         "table": "ScenarioDepartures",
         "field": "Name",
@@ -71876,7 +72219,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
     "obligations": [],
     "structural": {
       "Graphs": [
-        "“graph” kaydı, “label” alanı, “literal quote” alanı, “literal type marker” alanı, “built in source text” alanı, “user source text” alanı, “no conclusions text” alanı, “rounds” alanı ve “big school min size” alanı dolu olmak **zorundadır**."
+        "“graph” kaydı, “label” alanı, “literal quote” alanı, “literal type marker” alanı, “built in source text” alanı, “user source text” alanı, “no conclusions text” alanı, “rounds” alanı ve “big school min size” alanı dolu olmak, ayrıca “on” olup olmadığı bilgisini, “on” olup olmadığı bilgisini ve “on” olup olmadığı bilgisini kaydetmek **zorundadır**."
       ],
       "Rules": [
         "“rule” kaydı, “label” alanı, “explanation” alanı ve “sort order” alanı dolu olmak, ayrıca “enabled” olup olmadığı bilgisini ve “addition” olup olmadığı bilgisini kaydetmek **zorundadır**."
@@ -71935,7 +72278,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       ],
       "Scenarios": [
         "“scenario” kaydı, tam olarak bir “graph” kaydına referans vermek **zorundadır**.",
-        "“scenario” kaydı, “label” alanı, “sort order” alanı, “button group” alanı ve “fact baseline” alanı dolu olmak, ayrıca “primary” olup olmadığı bilgisini, “clears selection” olarak işaretli olup olmadığı bilgisini ve “clears form message” olarak işaretli olup olmadığı bilgisini kaydetmek **zorundadır**."
+        "“scenario” kaydı, “label” alanı, “sort order” alanı, “button group” alanı ve “fact baseline” alanı dolu olmak, ayrıca “primary” olup olmadığı bilgisini, “clears selection” olarak işaretli olup olmadığı bilgisini, “clears form message” olarak işaretli olup olmadığı bilgisini ve “everyone leaves” olarak işaretli olup olmadığı bilgisini kaydetmek **zorundadır**."
       ],
       "ScenarioFactChanges": [
         "“scenario fact change” kaydı, tam olarak bir “scenario” kaydına referans vermek **zorundadır**.",
@@ -71952,6 +72295,10 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "“scenario property setting” kaydı, tam olarak bir “scenario” kaydına referans vermek **zorundadır**.",
         "“scenario property setting” kaydı, tam olarak bir “property” kaydına referans vermek **zorundadır**.",
         "“scenario property setting” kaydı, “defined” olup olmadığı bilgisini kaydetmek **zorundadır**."
+      ],
+      "ScenarioClassSettings": [
+        "“scenario class setting” kaydı, tam olarak bir “scenario” kaydına referans vermek **zorundadır**.",
+        "“scenario class setting” kaydı, “switch field” alanı dolu olmak, ayrıca “on” olup olmadığı bilgisini kaydetmek **zorundadır**."
       ],
       "ScenarioDepartures": [
         "“scenario departure” kaydı, tam olarak bir “scenario” kaydına referans vermek **zorundadır**.",
@@ -72002,6 +72349,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "ScenarioFactChanges": "scenario fact change",
       "ScenarioRuleSettings": "scenario rule setting",
       "ScenarioPropertySettings": "scenario property setting",
+      "ScenarioClassSettings": "scenario class setting",
       "ScenarioDepartures": "scenario departure",
       "NodeLayouts": "node layout",
       "LayoutSlots": "layout slot",
@@ -76634,6 +76982,22 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "structure": null,
         "plain": "Scenario property setting ID"
       },
+      "ScenarioClassSettings.Name": {
+        "table": "ScenarioClassSettings",
+        "field": "Name",
+        "kind": "formula",
+        "rule": "Trường “name” của mỗi scenario class setting có cùng giá trị với trường “scenario class setting ID” của chính scenario class setting đó.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "ScenarioClassSettings",
+            "field": "ScenarioClassSettingId",
+            "label": "scenario class setting ID"
+          }
+        ],
+        "structure": null,
+        "plain": "Scenario class setting ID"
+      },
       "ScenarioDepartures.Name": {
         "table": "ScenarioDepartures",
         "field": "Name",
@@ -76787,7 +77151,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
     "obligations": [],
     "structural": {
       "Graphs": [
-        "Mỗi graph **phải** có label, literal quote, literal type marker, built in source text, user source text, no conclusions text, rounds và big school min size."
+        "Mỗi graph **phải** có label, literal quote, literal type marker, built in source text, user source text, no conclusions text, rounds và big school min size, đồng thời được ghi nhận rõ là “on” hay không, là “on” hay không và là “on” hay không."
       ],
       "Rules": [
         "Mỗi rule **phải** có label, explanation và sort order, đồng thời được ghi nhận rõ là “enabled” hay không và là “addition” hay không."
@@ -76846,7 +77210,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       ],
       "Scenarios": [
         "Mỗi scenario **phải** tham chiếu đến đúng một graph.",
-        "Mỗi scenario **phải** có label, sort order, button group và fact baseline, đồng thời được ghi nhận rõ là “primary” hay không, thỏa điều kiện “clears selection” hay không và thỏa điều kiện “clears form message” hay không."
+        "Mỗi scenario **phải** có label, sort order, button group và fact baseline, đồng thời được ghi nhận rõ là “primary” hay không, thỏa điều kiện “clears selection” hay không, thỏa điều kiện “clears form message” hay không và là “everyone leaves” hay không."
       ],
       "ScenarioFactChanges": [
         "Mỗi scenario fact change **phải** tham chiếu đến đúng một scenario.",
@@ -76863,6 +77227,10 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "Mỗi scenario property setting **phải** tham chiếu đến đúng một scenario.",
         "Mỗi scenario property setting **phải** tham chiếu đến đúng một property.",
         "Mỗi scenario property setting **phải** được ghi nhận rõ là “defined” hay không."
+      ],
+      "ScenarioClassSettings": [
+        "Mỗi scenario class setting **phải** tham chiếu đến đúng một scenario.",
+        "Mỗi scenario class setting **phải** có switch field, đồng thời được ghi nhận rõ là “on” hay không."
       ],
       "ScenarioDepartures": [
         "Mỗi scenario departure **phải** tham chiếu đến đúng một scenario.",
@@ -76913,6 +77281,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "ScenarioFactChanges": "scenario fact change",
       "ScenarioRuleSettings": "scenario rule setting",
       "ScenarioPropertySettings": "scenario property setting",
+      "ScenarioClassSettings": "scenario class setting",
       "ScenarioDepartures": "scenario departure",
       "NodeLayouts": "node layout",
       "LayoutSlots": "layout slot",
@@ -81545,6 +81914,22 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "structure": null,
         "plain": "Scenario property setting ID"
       },
+      "ScenarioClassSettings.Name": {
+        "table": "ScenarioClassSettings",
+        "field": "Name",
+        "kind": "formula",
+        "rule": "scenario class setting的“name”与 scenario class setting ID 相同。",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "ScenarioClassSettings",
+            "field": "ScenarioClassSettingId",
+            "label": "scenario class setting ID"
+          }
+        ],
+        "structure": null,
+        "plain": "Scenario class setting ID"
+      },
       "ScenarioDepartures.Name": {
         "table": "ScenarioDepartures",
         "field": "Name",
@@ -81698,7 +82083,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
     "obligations": [],
     "structural": {
       "Graphs": [
-        "graph**必须**具有label、literal quote、literal type marker、built in source text、user source text、no conclusions text、rounds,且big school min size。"
+        "graph**必须**具有label、literal quote、literal type marker、built in source text、user source text、no conclusions text、rounds,且big school min size,并记录其是“On”与否、其是“On”与否,且其是“On”与否。"
       ],
       "Rules": [
         "rule**必须**具有label、explanation,且sort order,并记录其是“Enabled”与否且其是“Addition”与否。"
@@ -81757,7 +82142,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       ],
       "Scenarios": [
         "scenario**必须**恰好引用一个“graph”。",
-        "scenario**必须**具有label、sort order、button group,且fact baseline,并记录其是“Primary”与否、其是“Clears Selection”与否,且其是“Clears Form Message”与否。"
+        "scenario**必须**具有label、sort order、button group,且fact baseline,并记录其是“Primary”与否、其是“Clears Selection”与否、其是“Clears Form Message”与否,且其是“Everyone Leaves”与否。"
       ],
       "ScenarioFactChanges": [
         "scenario fact change**必须**恰好引用一个“scenario”。",
@@ -81774,6 +82159,10 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "scenario property setting**必须**恰好引用一个“scenario”。",
         "scenario property setting**必须**恰好引用一个“property”。",
         "scenario property setting**必须**记录其是“Defined”与否。"
+      ],
+      "ScenarioClassSettings": [
+        "scenario class setting**必须**恰好引用一个“scenario”。",
+        "scenario class setting**必须**具有switch field,并记录其是“On”与否。"
       ],
       "ScenarioDepartures": [
         "scenario departure**必须**恰好引用一个“scenario”。",
@@ -81824,6 +82213,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "ScenarioFactChanges": "scenario fact change",
       "ScenarioRuleSettings": "scenario rule setting",
       "ScenarioPropertySettings": "scenario property setting",
+      "ScenarioClassSettings": "scenario class setting",
       "ScenarioDepartures": "scenario departure",
       "NodeLayouts": "node layout",
       "LayoutSlots": "layout slot",
@@ -81855,4 +82245,4 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "ERBDiscountTiers": "ERB discount tier"
     }
   }
-}, stamp: "6bb8f848454a3586" };
+}, stamp: "21c3accf8e19a446" };
