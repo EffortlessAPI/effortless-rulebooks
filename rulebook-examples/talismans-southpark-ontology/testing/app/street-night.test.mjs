@@ -15,7 +15,7 @@ test('the night goes by one and a half times as fast as the day', async () => {
   try {
     await page.until(`window.street && street.plan()`, 'the street');
     assert.equal(await page.run(`typeof street.advance`), 'function', 'the street says how far its clock goes in a step');
-    // one second of the clock at the first speed (2x: a day is 30 s), by day and by night
+    // one second of the clock at 2x (a day is 30 s), by day and by night
     const step = (u) => page.run(`street.advance(${u}, 1, 2) - ${u}`);
     const day = await step(0.4), night = await step(0.93);
     assert.ok(Math.abs(day - 2 / 60) < 1e-9, `by day a second at 2x is a thirtieth of the day: ${day}`);
@@ -28,9 +28,9 @@ test('the night goes by one and a half times as fast as the day', async () => {
     }
     // and the running day steps that way: the same real time takes the clock about 1.5 times as far at night
     const run = async (from) => {
-      await page.run(`(() => { street.setTime(${from}); document.getElementById('play').click(); window.__t0 = performance.now(); })()`);
+      await page.run(`(() => { street.setPace(2); street.jump(${from}); street.resume(); window.__t0 = performance.now(); })()`);
       await new Promise((r) => setTimeout(r, 1500));
-      return page.run(`(() => { const d = (Number(document.getElementById('clock').value) - ${from}) / ((performance.now() - window.__t0) / 1000); document.getElementById('play').click(); return d; })()`);
+      return page.run(`(() => { const d = (street.time() - ${from}) / ((performance.now() - window.__t0) / 1000); return d; })()`);
     };
     const byDay = await run(0.35), byNight = await run(0.85);
     assert.ok(byNight / byDay > 1.3 && byNight / byDay < 1.7, `the running day: ${byNight} a second by night, ${byDay} by day`);

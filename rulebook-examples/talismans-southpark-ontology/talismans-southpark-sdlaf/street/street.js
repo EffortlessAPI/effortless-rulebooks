@@ -47,8 +47,8 @@
   let wordsClosed = false;
   try { wordsClosed = localStorage.getItem(WORDS_KEY) === 'closed'; } catch { /* a private window */ }
   let stopWords = null;                // a stop's own words (its number and name, and what it shows), when this page is a stop's: they take the place of one more house in the row
-  let plan = null, L = null, playing = true, level = 0, speed = 2, u = 0.05, day = 1, last = 0;
-  const SPEEDS = [2, 4, 10];       // three speeds: the one it starts at, faster (>>), fastest (>>>); the button after fastest is back to the first
+  let plan = null, L = null, playing = true, level = 0, speed = 1, u = 0.05, day = 1, last = 0;
+  const SPEEDS = [1, 2, 4, 10];    // the day starts at 1x; each press of the clock goes faster, and after the fastest it is back to 1x, with nothing shown (owner, 2026-12-13)
   const people = new Map();          // id -> { g, cur: {x, y}, lit }
   const fightClouds = new Map();     // 'a|b' -> the cloud over two siblings who are fighting
   let buses = [];                    // one per big school
@@ -1026,7 +1026,7 @@
       sun.setAttribute('cx', 40 + f * (L.W - 80)); sun.setAttribute('cy', 150 - Math.sin(Math.PI * clamp01(f)) * 100);
     }
     const clock = `Day ${day} · ${String(Math.floor(hour % 24)).padStart(2, '0')}:${String(Math.floor((hour % 1) * 60)).padStart(2, '0')} · ${phaseOf(u)}`;
-    $('wall-clock').title = `${clock}. The day runs at ${speed}x: press to ${level > 0 ? 'slow it down' : 'make it the fastest'}.`;
+    $('wall-clock').title = `${clock}. ${speed === 1 ? 'The day runs at its own pace' : `The day runs at ${speed}x`}: press for ${SPEEDS[(level + 1) % SPEEDS.length] === 1 ? 'the day at its own pace again' : `${SPEEDS[(level + 1) % SPEEDS.length]}x`}.`;
     $('wall-clock').dataset.time = clock;
     $('hour-hand').setAttribute('transform', `rotate(${((hour % 12) / 12) * 360})`);
     $('minute-hand').setAttribute('transform', `rotate(${(hour % 1) * 360})`);
@@ -1256,20 +1256,19 @@
     openSettings: (open = true) => openSettings(open),
   };
   const guard = () => refresh().catch((e) => { console.error(e); say(e.message); });
-  // The day goes at one of three speeds (2x, 4x, 10x), kept in this browser. The clock in the corner of the scene is the control: each press slows the day down one
-  // step, and after the slowest it is the fastest again.
-  const SPEED_KEY = 'southpark.street.speed';
-  try { level = Math.max(0, Math.min(2, Number(localStorage.getItem(SPEED_KEY)) || 0)); } catch { /* a private window: not kept */ }
+  // The day goes at 1x, and a press of the clock in the corner makes it faster (2x, 4x, 10x), shown beside the clock while it is faster; after the fastest the next press
+  // is back to 1x, with nothing shown. Never kept: every visit starts at 1x.
   const setSpeed = () => {
     speed = SPEEDS[level];
-    const b = $('wall-clock');
+    const b = $('wall-clock'), badge = $('clock-speed');
     b.dataset.level = String(level);
     b.dataset.speed = String(speed);
-    b.setAttribute('aria-label', `The time of day: the day runs at ${speed}x. ${level > 0 ? 'Press to slow the day down.' : 'Press for the fastest day.'}`);
-    try { localStorage.setItem(SPEED_KEY, String(level)); } catch { /* not kept */ }
+    badge.hidden = speed === 1;
+    badge.textContent = `${speed}x`;
+    b.setAttribute('aria-label', `The time of day: the day runs at ${speed}x. Press for ${SPEEDS[(level + 1) % SPEEDS.length]}x.`);
   };
   $('words-open').addEventListener('click', () => toggleWords(false));
-  $('wall-clock').addEventListener('click', () => { level = (level + SPEEDS.length - 1) % SPEEDS.length; setSpeed(); });
+  $('wall-clock').addEventListener('click', () => { level = (level + 1) % SPEEDS.length; setSpeed(); });
   setSpeed();
   window.addEventListener('message', (e) => { if (e.origin === location.origin && e.data?.type === 'erb-look') { guard(); lookAgainAtCard(); } });
   setInterval(guard, 2500);
@@ -1278,6 +1277,8 @@
     setTime(at) { u = at; playing = false; for (const p of people.values()) p.cur = null; },
     asides: () => [...aside].map(([id, a]) => ({ id, ...a })),
     speed: () => speed,
+    time: () => u,
+    setPace(x) { level = Math.max(0, SPEEDS.indexOf(x)); setSpeed(); },
     jump(at) { u = at; },                    // the day moved to a time, the way the clock's hand would be (nobody is put back at home)
     resume() { playing = true; },
     advance: (at, dt, sp = speed) => advance(at, dt, sp),

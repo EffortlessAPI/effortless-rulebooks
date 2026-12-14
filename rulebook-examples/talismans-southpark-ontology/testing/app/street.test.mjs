@@ -261,24 +261,28 @@ test('the day on the street, on the real model: on foot to a small school, by bu
     assert.equal(await page.run(`document.querySelectorAll('.controls, #play, #ff, #clock, #when').length`), 0, 'no line of controls');
     const speedOf = () => page.run(`[street.speed(), document.getElementById('wall-clock').dataset.speed].join()`);
     const press = () => page.run(`document.getElementById('wall-clock').click()`);
-    assert.equal(await speedOf(), '2,2', 'it starts on 2x');
+    const badge = () => page.run(`(() => { const e = document.getElementById('clock-speed'); return e.hidden ? '' : e.textContent; })()`);
+    assert.equal(await speedOf(), '1,1', 'it starts at 1x');
+    assert.equal(await badge(), '', 'with nothing shown');
     await press();
-    assert.equal(await speedOf(), '10,10', 'pressed at the slowest it is the fastest again (three speeds)');
+    assert.equal(await speedOf(), '2,2', 'a press goes faster: 2x');
+    assert.equal(await badge(), '2x', 'and says so beside the clock');
     await press();
-    assert.equal(await speedOf(), '4,4', 'then each press slows it down: 4x');
+    assert.equal(await speedOf(), '4,4', 'then 4x');
     await press();
-    assert.equal(await speedOf(), '2,2', 'and 2x');
+    assert.equal(await speedOf(), '10,10', 'then 10x');
+    await press();
+    assert.equal(await speedOf(), '1,1', 'and after the fastest it is back to 1x');
+    assert.equal(await badge(), '', 'with nothing shown again');
     assert.equal(await page.run(`document.getElementById('speed')`), null, 'there is no other speed to choose');
-    // The hands are the time of the day, and the choice is remembered: the speed stays after the page is loaded again.
+    // The hands are the time of the day, and the pace is not remembered: every visit starts at 1x.
     await page.run(`street.setTime(0.3)`);                                      // 8:30
     await page.until(`document.getElementById('wall-clock').dataset.time?.includes('08:30')`, 'the clock says half past eight');
     assert.deepEqual(await page.run(`['hour-hand', 'minute-hand'].map((id) => document.getElementById(id).getAttribute('transform'))`), ['rotate(255)', 'rotate(180)'], 'the hour hand between eight and nine, the minute hand at the half hour');
-    await press();
+    await press();                                                              // 2x
     await page.run(`window.__before = true; location.reload()`);
     await page.until(`!window.__before && typeof window.street?.speed === 'function' && street.plan()`, 'the street again');
-    assert.equal(await speedOf(), '10,10', 'the speed is kept');
-    await press(); await press();
-    assert.equal(await speedOf(), '2,2');
+    assert.equal(await speedOf(), '1,1', 'a visit starts at 1x again');
     assert.equal(await page.run(`document.querySelectorAll('.neon').length`), 0, 'a school that is not big has no neon sign');
     // One student: he walks. At home at dawn, on the sidewalk on the way, at school during the day, on the sidewalk again, and home.
     assert.equal((await at('Stan', 0.05)).mode, 'home');
@@ -701,7 +705,7 @@ test('the children ride in the bus, not behind it: at its windows, clipped to th
     assert.ok(riding.every((r) => r.d < 50), `each is within the bus (not trailing it): ${riding.map((r) => Math.round(r.d))}`);
     assert.ok(riding.every((r) => /bus-clip/.test(r.clipped)), 'and shows only at its windows');
     // And while it is moving, fast: nobody is towed along behind it.
-    await page.run(`street.setTime(0.2); document.getElementById('wall-clock').click(); street.resume()`);       // (10x, and the day goes on)
+    await page.run(`street.setTime(0.2); street.setPace(10); street.resume()`);       // (10x, and the day goes on)
     const moving = [];
     for (let i = 0; i < 16; i++) {
       await new Promise((r) => setTimeout(r, 130));

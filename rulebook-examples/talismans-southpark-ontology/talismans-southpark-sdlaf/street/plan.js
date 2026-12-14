@@ -31,6 +31,11 @@
     const rows = (name) => { if (!view.tables[name]) throw new Error(`The town model has no table ${name}`); return view.tables[name].rows; };
     const switchedOff = new Set(options.off || []);
     const draws = (feature) => !switchedOff.has(feature);
+    // A class the town works out (Big school, Empty building) is computed from the facts whatever any switch says (a school with 5 students, 2 being enough, IS a big school);
+    // the PAGES show it only while its switch (a field of the world row, named by its FactPatterns row) is on: it is the UI that checks what is on (owner, 2026-12-13).
+    const worldRow = (view.tables.Reasoning && view.tables.Reasoning.rows[0]) || {};
+    const hidden = new Set(((view.tables.FactPatterns && view.tables.FactPatterns.rows) || []).filter((r) => r.Kind === 'defined' && r.SwitchField && worldRow[r.SwitchField] === false).map((r) => r.FlagField));
+    const shows = (flag) => !hidden.has(flag);
     const individuals = rows('Individuals');
     const schoolIds = new Set(individuals.filter((p) => p.IsSchool === true).map((p) => p.IndividualId));
     // A place somebody attends that nothing says is a school yet (a rule concludes it) is no house and no person: it is said so.
@@ -172,9 +177,9 @@
       const students = people.filter((p) => attends.get(p.IndividualId) === s.IndividualId).map((p) => p.IndividualId);
       // big: drawn big (a bigger building, a parking lot, the BIG sign); bus: the big school's bus runs, and its children wear the bus badge. The bus
       // is the big school's, so with no big school there is none. empty: the EMPTY sign and a bare playground.
-      const big = s.IsBigSchool === true && draws('bigSchool');
+      const big = s.IsBigSchool === true && shows('IsBigSchool') && draws('bigSchool');
       return { id: s.IndividualId, label: s.Label, image: s.PortraitImage ?? null, students, big, bus: big && draws('schoolBus'), minSize: s.BigSchoolMinSize ?? null,
-        empty: s.IsEmptyBuilding === true && draws('emptySchool') };
+        empty: s.IsEmptyBuilding === true && shows('IsEmptyBuilding') && draws('emptySchool') };
     });
     const busOf = new Map(schools.map((s) => [s.id, s.bus]));
     // Every thing that is not a person is a structure on the street, in the cast's order: a school (a place that is known to be one) or,

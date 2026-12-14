@@ -170,3 +170,8 @@ html:not(.in-frame) .street-settings { right: 10px; }
 .street-settings .ss-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 10px; padding-top: 6px; border-top: 1px solid #e3e9ee; color: #62707d; font-size: 11px; }
 .street-settings.locked ul label, .street-settings.locked .ss-group label { opacity: 0.6; cursor: not-allowed; }
 @media (max-width: 480px) { .street-settings { left: 10px; right: 10px; width: auto; } .street-settings .ss-foot span { display: none; } }
+
+/* The day's pace, beside the clock only while it is faster than 1x. */
+.wall-clock { position: relative; }
+.clock-speed { position: absolute; left: 50%; bottom: -9px; transform: translateX(-50%); padding: 0 6px; border-radius: 999px; background: #4b32c3; color: #fff; border: 1.5px solid #fff; font: 700 11px/15px Figtree, system-ui, sans-serif; white-space: nowrap; }
+.clock-speed[hidden] { display: none; }
