@@ -689,3 +689,13 @@ html.framed-graph .stage-head.stage-head { flex-wrap: wrap; row-gap: 4px; }
 
 .graph-bar .pop-open.plus { font-size: 1.05rem; font-weight: 700; line-height: 1; }
 .graph-bar .pop-open.plus[hidden] { display: none; }
+
+.graph-bar .pop-open.gear { font-size: 0.95rem; line-height: 1; }
+.props-pop { width: min(330px, calc(100vw - 20px)); padding: 6px 10px 8px; }
+.props-pop h3 { margin: 2px 0 4px; font-size: 0.74rem; }
+.props-pop h3 .sum { margin-left: 4px; font-weight: 400; }
+.props-group { display: flex; flex-wrap: wrap; align-items: center; gap: 3px 4px; margin: 4px 0 0; }
+.props-name { flex: 0 0 100%; font-size: 0.58rem; letter-spacing: 0.05em; text-transform: uppercase; color: var(--quiet); font-weight: 700; }
+.props-chip { display: inline-flex; align-items: center; gap: 4px; padding: 0 7px 0 5px; border-radius: 999px; border: 1px solid var(--line); background: var(--panel); font-size: 0.7rem; line-height: 1.55; cursor: pointer; }
+.props-chip input { margin: 0; width: 12px; height: 12px; accent-color: var(--fx); }
+.props-chip.on { border-color: var(--fx); }
