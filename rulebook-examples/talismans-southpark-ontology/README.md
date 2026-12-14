@@ -651,7 +651,7 @@ the cube of the cast, once for the property chain and once for each transitive p
 | `Statements` | 486 | Every fact the page can state or conclude about the cast; `IsStated` is the checkbox |
 | `Firings` | 1197 | Every way a rule could conclude a fact, and the round it fires in; the first one in her reasoner's order is the card shown |
 | `DisjointChecks` | 56 | Every pair the disjoint rule watches |
-| `Scenarios`, `ScenarioFactChanges`, `ScenarioRuleSettings`, `ScenarioPropertySettings`, `ScenarioDepartures` | 10, 6, 32, 4, 1 | Her seven buttons, the header's Start blank, and the town's two resets: the full town (version 1, everything on) and the basic town (her family, with the properties, people and rules this rebuild added taken out) |
+| `Scenarios`, `ScenarioFactChanges`, `ScenarioRuleSettings`, `ScenarioPropertySettings`, `ScenarioClassSettings`, `ScenarioDepartures` | 11, 6, 40, 19, 6, 1 | Her seven buttons, the header's Start blank, and the town's three templates in the Town pop-up: the full town (version 1, everything on), the basic town (her family: the properties, rules and defined classes this rebuild added are off, North Park High gone) and the empty town (nobody, no relationship, no rule, no defined class) |
 | `NodeLayouts`, `LayoutSlots` | 28, 8 | Where the graph draws each node |
 | `PageTexts` | about 390 | Every string on the page and in the admin |
 | `Engines`, `RulebookTools` | 3, 28 | The engine switcher and each form's tools |

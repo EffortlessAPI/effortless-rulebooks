@@ -60,13 +60,14 @@
       // Every row has the same buttons in the same places, so a row is as tall and as wide whichever version is current, and the rows
       // under it stay where they are when another becomes current (owner, 2026-12-11: version 1 moved up the page as the row above it
       // changed from "current" to Switch). On the current row they are held in place, unseen and inert, and "current" sits on Switch's.
-      const take = ['data', 'rules'].map((part) => here
-        ? ` <button type="button" class="held" tabindex="-1" aria-hidden="true" disabled>${TAKE_ICON[part]}${esc(T(`versions-take-${part}`))}</button>`
-        : ` <button type="button" data-take="${part}" data-version="${v.number}" title="${esc(T(`versions-take-${part}-hint`))}"${off}>${TAKE_ICON[part]}${esc(T(`versions-take-${part}`))}</button>`).join('');
+      // Just Rules and Just Data are gone (owner, 2026-12-13): Switch is exactly that version, and Pull facts takes only the kinds of facts ticked.
+      const take = here
+        ? ` <button type="button" class="held" tabindex="-1" aria-hidden="true" disabled>${esc(T('versions-pull'))}</button>`
+        : ` <button type="button" data-pull="${v.number}" title="${esc(T('versions-pull-hint'))}"${off}>${esc(T('versions-pull'))}</button>`;
       const action = (here
         ? `<span class="here-slot"><button type="button" class="held" tabindex="-1" aria-hidden="true" disabled>${esc(T('versions-switch'))}</button><span class="off here-mark">${esc(T('versions-here'))}</span></span>`
         : `<button type="button" data-switch="${v.number}"${off}>${esc(T('versions-switch'))}</button>`) + take + first;
-      return `<tr class="${here ? 'here' : ''}"><td><b>v${esc(v.number)}</b></td><td>${esc(name)}</td>${rulesCell(v)}${dataCell(v)}<td><code title="${esc(v.hash)}">${esc(short(v.hash))}</code></td><td>${esc(when)}</td><td>${action}</td></tr>`;
+      return `<tr class="${here ? 'here' : ''}" data-version="${v.number}"><td><b>v${esc(v.number)}</b></td><td>${esc(name)}</td>${rulesCell(v)}${dataCell(v)}<td><code title="${esc(v.hash)}">${esc(short(v.hash))}</code></td><td>${esc(when)}</td><td>${action}<div class="pull-slot"></div></td></tr>`;
     }).join('');
     $('reset').disabled = !!p;
     const name = $('version-name');
@@ -113,10 +114,11 @@
       try { const r = await api('POST', `/api/versions/${f.dataset.first}/make-first`); V = r; render(); await H.refresh(); say(r.message); } catch (err) { say(err.message, true); f.disabled = false; }
       return;
     }
-    const t = e.target.closest('[data-take]');
+    const t = e.target.closest('[data-pull]');
     if (t) {
-      t.disabled = true;
-      try { const r = await api('POST', `/api/versions/${t.dataset.version}/take/${t.dataset.take}`); V = r; render(); await H.refresh(); say(r.message); } catch (err) { say(err.message, true); t.disabled = false; }
+      const row = t.closest('tr'), slot = row.querySelector('.pull-slot'), v = V.versions.find((x) => x.number === Number(t.dataset.pull));
+      if (slot.childElementCount) { slot.innerHTML = ''; return; }
+      window.RulebookAdmin.pullChooser({ mount: slot, version: v, T, api, onDone: async (r) => { V = r; render(); await H.refresh(); say(r.message); } });
       return;
     }
     const b = e.target.closest('[data-switch]');
@@ -139,7 +141,7 @@
     const live = await api('GET', '/api/rows');
     texts = Object.fromEntries(live.PageTexts.map((x) => [x.PageTextId, x.Text]));
     for (const el of document.querySelectorAll('[data-text]')) el.textContent = T(el.dataset.text);
-    // The two columns of what a version says wear the icons of Just Rules and Just Data, which take them.
+    // The two columns of what a version says: its rules (the icon of a rulebook) and its data (a database).
     for (const part of ['rules', 'data']) {
       const th = $(`col-${part}`);
       th.innerHTML = `${TAKE_ICON[part]}${esc(T(`versions-col-${part}`))}`;

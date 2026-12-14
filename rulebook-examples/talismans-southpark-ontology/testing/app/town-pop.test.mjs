@@ -44,12 +44,13 @@ test('the full town is version 1 with everything on; the basic town is her famil
     assert.ok(full.tables.Individuals.rows.some((r) => r.IndividualId === 'NorthParkHigh'));
 
     const resets = (await app.api('GET', '/api/town/resets')).resets.map((r) => r.id);
-    assert.deepEqual(resets, ['full-town', 'basic-town']);
+    assert.deepEqual(resets, ['full-town', 'basic-town', 'empty-town']);
     await app.api('POST', '/api/town/reset/basic-town');
     const basic = await app.api('GET', '/api/sdlaf');
     assert.ok(!basic.tables.Individuals.rows.some((r) => r.IndividualId === 'NorthParkHigh'), 'North Park High has left');
     assert.equal(basic.tables.OtherFacts.rows.length, 0, 'no colour, address, juggler or sibling');
     assert.deepEqual(basic.tables.PropertyDefinitions.rows.filter((r) => !r.IsDefined).map((r) => r.PropertyDefinitionId).sort(), ['hasAddress', 'hasFavoriteColor', 'isJuggler', 'isSiblingOf']);
+    assert.ok(basic.tables.Individuals.rows.every((r) => r.IsBigSchool !== true), 'the basic town has no big school (her page has none)');
     assert.equal(basic.tables.Reasoning.rows[0].ChainIsOn, false, 'the bells and whistles are off');
     assert.equal((await statement(app, 'Shelly|isJuggler|true')).IsStated, true, 'the juggler is kept in her ontology');
     assert.ok((await app.api('GET', '/api/admin/changes')).unsavedTotal > 0, 'unsaved, like any change');
@@ -59,37 +60,6 @@ test('the full town is version 1 with everything on; the basic town is her famil
     assert.equal(again.tables.OtherFacts.rows.length, full.tables.OtherFacts.rows.length, 'the full town is back');
     assert.ok(again.tables.Individuals.rows.some((r) => r.IndividualId === 'NorthParkHigh'));
   } finally { app.stop(); }
-});
-
-test('the pop-up: the rules moved into it, a property ticked off and on, Leave town empties everything, and a reset brings it back', async () => {
-  const app = await startApp({ engine: 'typescript', port: PORT + 2 });
-  const page = await openPage(`http://127.0.0.1:${PORT + 2}/sdlaf.html?frame=graph&backend=typescript`);
-  try {
-    await page.size(1300, 1000);
-    await page.until(`document.querySelector('#graph [data-node="Randy"]') && document.querySelector('#town-pop .rulebox')`, 'the graph, with the rules in the pop-up');
-    assert.equal(await page.run(`document.getElementById('town-pop').hidden`), true, 'the pop-up is closed until asked for');
-    await page.run(`document.getElementById('town-open').click()`);
-    await page.until(`!document.getElementById('town-pop').hidden && document.querySelectorAll('#town-resets [data-reset]').length === 2`, 'it opens, with the two towns');
-    assert.equal(await page.run(`document.querySelectorAll('#town-pop input[data-rule]').length`), 8, 'the eight rules');
-    assert.equal(await page.run(`document.querySelectorAll('#town-pop input[data-define]').length`), 12, 'the twelve properties');
-
-    await page.run(`document.querySelector('#town-pop input[data-define="isFriendOf"]').click()`);
-    await page.until(`!document.querySelector('#town-pop input[data-define="isFriendOf"]').checked`, 'friend of is out');
-    assert.equal((await app.api('GET', '/api/sdlaf')).tables.Friendships.rows.length, 0);
-
-    await page.run(`document.getElementById('leave-town').click()`);
-    await page.until(`!document.querySelector('#graph [data-node]')`, 'nobody is left');
-    const empty = await app.api('GET', '/api/sdlaf');
-    assert.equal(empty.tables.Individuals.rows.length, 0);
-    assert.ok(empty.tables.PropertyDefinitions.rows.every((r) => r.IsDefined === false), 'no property');
-    const w = empty.tables.Reasoning.rows[0];
-    assert.ok(Object.keys(w).filter((k) => k.endsWith('IsOn')).every((k) => w[k] === false), 'no rule');
-
-    assert.equal(await page.run(`document.getElementById('town-pop').hidden`), false, 'the pop-up stays open, to add things back from');
-    await page.run(`document.querySelector('[data-reset="full-town"]').click()`);
-    await page.until(`document.querySelector('#graph [data-node="Randy"]')`, 'the full town is back');
-    assert.ok((await app.api('GET', '/api/sdlaf')).tables.PropertyDefinitions.rows.every((r) => r.IsDefined === true));
-  } finally { await page.close(); app.stop(); }
 });
 
 // Found by the owner (2026-12-13): Stan stated a Student was counted in "Stated facts 3" and not listed under What is stated, which

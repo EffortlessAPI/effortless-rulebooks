@@ -209,10 +209,16 @@ export function project(hub, sdlaf) {
     if (!hub.tables[WORLD].byName[p.ObjectField]) throw new Error(`The ontology's ${WORLD} table has no field ${p.ObjectField}, which the town's setting ${p.Property} is held in`);
     switches[p.ObjectField] = worldRow(hub)[p.ObjectField] ?? null;
   }
+  // A defined class's switch (FactPatterns SwitchField on a defined row) is a field of the Graphs row too, carried the same way.
+  for (const p of P.of('defined').filter((x) => !blank(x.SwitchField))) {
+    if (!hub.tables[WORLD].byName[p.SwitchField]) throw new Error(`The ontology's ${WORLD} table has no field ${p.SwitchField}, which switches the town's class ${p.ObjectClass}`);
+    switches[p.SwitchField] = !!worldRow(hub)[p.SwitchField];
+  }
   out.Reasoning = [make('Reasoning', world, switches)];
-  // Which of her properties a fact can be stated with are part of the town's ontology now (her Properties.IsOutOfOntology, the other way round).
+  // Which of her properties are part of the town's ontology now (her Properties.IsOutOfOntology, the other way round): every one,
+  // the ones rules conclude (is grandparent of, is ancestor of, is a) included (owner, 2026-12-13: leaving them out was special pleading).
   for (const p of P.of('definitions')) {
-    out[p.TableName] = hub.rows('Properties').filter((r) => r.IsUserAddable).sort((a, b) => a.SortOrder - b.SortOrder)
+    out[p.TableName] = hub.rows('Properties').sort((a, b) => a.SortOrder - b.SortOrder)
       .map((r) => make(p.TableName, r.PropertyId, { [p.ObjectField]: r.Label, [p.FlagField]: r.IsOutOfOntology !== true, SortOrder: r.SortOrder }));
   }
   for (const p of P.of('portraits')) {
@@ -230,7 +236,7 @@ export function project(hub, sdlaf) {
   return out;
 }
 // The properties a pattern gives a table or a column of their own.
-const homedProperties = (P) => new Set(P.rows.filter((p) => !['switch', 'total', 'other', 'properties', 'definitions', 'lineage', 'pending'].includes(p.Kind) && !blank(p.Property)).map((p) => p.Property));
+const homedProperties = (P) => new Set(P.rows.filter((p) => !['switch', 'total', 'other', 'properties', 'definitions', 'features', 'lineage', 'pending'].includes(p.Kind) && !blank(p.Property)).map((p) => p.Property));
 // A row of her Properties table as the model's row of it: the fields the two share by name.
 const propertyValues = (t, r) => Object.fromEntries(t.fields.filter((f) => f.stored && f.name !== t.key && f.relatedTo !== 'Reasoning' && f.name in r).map((f) => [f.name, r[f.name] ?? null]));
 
@@ -253,7 +259,8 @@ export function stated(sdlaf) {
   const o = P.other;
   const others = sdlaf.rows(o.TableName).map((r) => ({ pattern: o.FactPatternId, property: r[o.PropertyField], subject: r[o.SubjectField], text: r[o.ObjectField], seq: r[o.SeqField] }));
   const rules = Object.fromEntries(P.of('switch').map((p) => [p.Property, !!sdlaf.rows(p.TableName)[0][p.ObjectField]]));
-  const settings = Object.fromEntries(P.of('setting').map((p) => [p.ObjectField, sdlaf.rows(p.TableName)[0][p.ObjectField]]));
+  const settings = Object.fromEntries([...P.of('setting').map((p) => [p.ObjectField, sdlaf.rows(p.TableName)[0][p.ObjectField]]),
+    ...P.of('defined').filter((p) => !blank(p.SwitchField)).map((p) => [p.SwitchField, sdlaf.rows('Reasoning')[0][p.SwitchField] === true])]);
   const portraits = P.of('portraits').flatMap((p) => sdlaf.rows(p.TableName));
   const definitions = Object.fromEntries(P.of('definitions').flatMap((p) => sdlaf.rows(p.TableName).map((r) => [String(r[sdlaf.tables[p.TableName].key]), r[p.FlagField] === true])));
   const properties = P.of('properties').flatMap((p) => sdlaf.rows(p.TableName).map((r) => ({ id: String(r[sdlaf.tables[p.TableName].key]), values: propertyValues(sdlaf.tables[p.TableName], r) })));
@@ -315,9 +322,8 @@ export async function state(hub, sdlaf, { explainer, engine, syncCandidates }) {
   // The rules.
   for (const [rule, on] of Object.entries(want.rules)) patch('Rules', rule, { IsEnabled: on });
 
-  // The settings: a field of the one Graphs row each.
+  // The settings and the defined classes' switches: a field of the one Graphs row each.
   if (Object.keys(want.settings).length) patch(WORLD, worldRow(hub)[hub.tables[WORLD].key], want.settings);
-
   // The facts: each one's key in her ontology.
   const desired = new Map();
   const property = (id) => {

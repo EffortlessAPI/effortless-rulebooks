@@ -87,7 +87,8 @@ const owl = createOwl({ ws, concepts });
 // The model's rows are her facts as of the ontology's last change (town.level()); the same
 // engines compute them, from the model's own generated code and database.
 const model = new Workspace(SDLAF_FILE);
-// What the street can draw (FactPatterns kind features) is the picture's, not the town's: no unsaved change, no part of a version.
+// What the street can draw (FactPatterns kind features) is the picture's, not the town's: no unsaved change, no part of a version (owner,
+// 2026-12-13: a remembered setting of the street view, in the browser, and nothing else).
 model.apart = new Set(patterns(model).of('features').map((p) => p.TableName));
 // A page is read from disk at every visit, but a running app holds its rulebooks as they were when it started: a page made after that asks for words (PageTexts)
 // the app never had, and stops with "no page text" (owner, 2026-12-13, the third time). The words a running app lacks are taken from the rulebook file itself, read
@@ -1238,15 +1239,69 @@ const versionsView = async () => {
 // Statements, one of the version-fact-tables; NodeKind "place" is a thing somebody attends). The versions page shows both beside each
 // version, so what Just Rules and Just Data would take can be read before either is pressed, and the unsaved row shows the combination.
 // A version is not the live rows, so the default engine computes it over its own rows (laid over today's tables, as a switch lays them).
+// Since 2026-12-13 it also says the whole of what a version picks (the town's one pop-up shows it beside each version, and Pull facts
+// offers its kinds): the rules on, the relationships in the ontology, the defined classes on (the switches the town's defined patterns
+// name), who is in the town, how many facts are stated, and the kinds of stated facts (a property each, with its count).
 async function saysOfSchools(rows) {
   const engine = engines.get(engines.defaultId());
   if (typeof engine.evaluateRows !== 'function') throw new Error(`The default engine (${engines.defaultId()}) computes only the live rows, so it cannot say what a version that is not current says: make an engine that computes any rows (TypeScript) the default in the Engines table`);
   const tables = await engine.evaluateRows(Object.fromEntries(Object.keys(ws.tables).map((name) => [name, rows[name] ?? ws.rows(name)])));
   if (tables.Graphs.length !== 1) throw new Error(`A version's Graphs table holds ${tables.Graphs.length} rows; it describes exactly one world`);
+  const world = tables.Graphs[0], rules = [...tables.Rules].sort((a, b) => a.SortOrder - b.SortOrder), properties = [...tables.Properties].sort((a, b) => a.SortOrder - b.SortOrder);
+  const switches = patterns(model).of('defined').filter((p) => p.SwitchField).map((p) => ({ id: p.ObjectClass, field: p.SwitchField, on: world[p.SwitchField] === true }));
+  const stated = tables.Statements.filter((r) => r.IsStated);
+  const people = tables.Things.filter((t) => t.Kind === 'individual').sort((a, b) => a.SortOrder - b.SortOrder);
+  const counts = new Map();
+  for (const r of stated) counts.set(r.Property, (counts.get(r.Property) || 0) + 1);
   return {
-    rules: { bigSchoolMinSize: tables.Graphs[0].BigSchoolMinSize ?? null },
-    data: { schools: tables.Things.filter((t) => t.NodeKind === 'place').sort((a, b) => a.SortOrder - b.SortOrder).map((t) => ({ id: t.ThingId, name: t.Label, students: t.CountAsPlace })) },
+    rules: { bigSchoolMinSize: world.BigSchoolMinSize ?? null, on: rules.filter((r) => r.IsEnabled).map((r) => r.RuleId), off: rules.filter((r) => !r.IsEnabled).map((r) => r.RuleId), count: rules.length,
+      properties: properties.filter((r) => r.IsOutOfOntology !== true).map((r) => r.PropertyId), propertyCount: properties.length, defined: switches },
+    data: { schools: tables.Things.filter((t) => t.NodeKind === 'place').sort((a, b) => a.SortOrder - b.SortOrder).map((t) => ({ id: t.ThingId, name: t.Label, students: t.CountAsPlace })),
+      people: people.map((t) => ({ id: t.ThingId, label: t.Label })), facts: stated.length,
+      kinds: properties.filter((r) => counts.has(r.PropertyId)).map((r) => ({ id: r.PropertyId, label: r.Label, count: counts.get(r.PropertyId) })) },
   };
+}
+// Pull facts from a version (owner, 2026-12-13: "Pull facts - which would pop up the kinds of facts we can pick ... maybe we just import
+// school attendance"): of the kinds asked for (a property each), the version's stated facts replace today's facts of that kind, with the
+// people they name (a person the version has and today's town lacks joins, with their portrait); with `people`, everybody the version has
+// in the town joins. Nothing else moves: the rules, the other kinds, the settings stay. The result is unsaved changes, like any change.
+async function pullFromVersion(n, { kinds = [], people = false }, engine) {
+  if (!kinds.length && !people) throw new Error(explainer.text('versions-pull-none'));
+  const theirs = n === 1 ? first.rows : await versions.read(n);
+  const next = await explainer.nextNumbers(engine);
+  const copy = (table, row) => Object.fromEntries(ws.tables[table].stored.filter((f) => f in row).map((f) => [f, row[f]]));
+  const theirThings = new Map((theirs.Things || []).map((t) => [t.ThingId, t]));
+  const theirPortraits = new Map((theirs.Portraits || []).map((p) => [p.PortraitId, p]));
+  const joined = [];
+  const ensureThing = (id) => {
+    if (id == null || ws.get('Things', id)) return;
+    const t = theirThings.get(id);
+    if (!t) throw new Error(`Version ${n} states a fact about ${id}, which it has no thing for`);
+    if (t.Portrait && !ws.get('Portraits', t.Portrait) && theirPortraits.has(t.Portrait)) ws.insert('Portraits', copy('Portraits', theirPortraits.get(t.Portrait)));
+    ws.insert('Things', copy('Things', t)); joined.push(id);
+  };
+  if (people) for (const t of theirThings.values()) if (t.Kind === 'individual') ensureThing(t.ThingId);
+  for (const kind of kinds) {
+    if (!ws.get('Properties', kind)) throw new Error(`The ontology has no property ${kind}`);
+    // Pulling a kind of fact puts its property in the town's ontology: facts of a property that is out are kept and hold nothing.
+    if (ws.get('Properties', kind).IsOutOfOntology === true) ws.patch('Properties', kind, { IsOutOfOntology: false });
+    const theirRows = (theirs.Statements || []).filter((r) => r.Property === kind).sort((a, b) => (a.ActivationSeq - b.ActivationSeq) || (a.SortOrder - b.SortOrder));
+    const theirStated = new Set(theirRows.filter((r) => r.IsStated).map((r) => r.StatementId));
+    for (const row of ws.rows('Statements').filter((r) => r.Property === kind && r.IsStated && !theirStated.has(r.StatementId))) ws.patch('Statements', row.StatementId, { IsStated: false });
+    for (const r of theirRows) {
+      if (!r.IsStated && !r.IsListed) continue;
+      ensureThing(r.Subject); ensureThing(r.ObjectThing);
+      if (!ws.get('Statements', r.StatementId)) ws.insert('Statements', { ...copy('Statements', r), IsStated: false, ActivationSeq: 0, SortOrder: next.candidate++ });
+      if (r.IsStated) ws.patch('Statements', r.StatementId, { IsListed: true, IsStated: true, ActivationSeq: next.seq++ });
+      else if (r.IsListed && !ws.get('Statements', r.StatementId).IsListed) ws.patch('Statements', r.StatementId, { IsListed: true, SortOrder: next.listed++ });
+    }
+  }
+  const { lostStated } = syncCandidates(ws, next.candidate);
+  if (lostStated.length) throw new Error(fill(explainer.text('versions-take-lost'), { part: explainer.text('versions-part-data'), number: n, count: lostStated.length, facts: lostStated.slice(0, 4).join(', ') + (lostStated.length > 4 ? ', ...' : '') }));
+  engines.forgetSchema();
+  town.forget();
+  town.level();
+  return { kinds: kinds.length, joined };
 }
 // What a Save would make of the unsaved rows: the next version (its number), or, when they say what a version says, that version.
 const pendingVersion = async () => {
@@ -1263,13 +1318,12 @@ app.post('/api/versions/:number/switch', route((req) => write(async () => {
   await becomeVersion(n, engineOf(req));
   return { ...(await versionsView()), message: fill(explainer.text('versions-switched'), { number: n }) };
 })));
-app.post('/api/versions/:number/take/:part', route((req) => write(async () => {
-  const n = Number(req.params.number), part = req.params.part;
+// Just Rules and Just Data are gone (owner, 2026-12-13: "There is ONLY switch to ... And then we can import facts"): Pull facts is what is left.
+app.post('/api/versions/:number/pull', route((req) => write(async () => {
+  const n = Number(req.params.number);
   await needVersion(n, req.params.number);
-  if (ws.changes().total) throw new Error(fill(explainer.text('versions-unsaved'), { count: ws.changes().total }));
-  const changed = await takeFromVersion(n, part, engineOf(req));
-  const message = changed ? fill(explainer.text(`versions-took-${part}`), { number: n }) : fill(explainer.text('versions-took-nothing'), { part: explainer.text(`versions-part-${part}`), number: n });
-  return { ...(await versionsView()), message };
+  const { kinds } = await pullFromVersion(n, { kinds: Array.isArray(req.body?.kinds) ? req.body.kinds.map(String) : [], people: !!req.body?.people }, engineOf(req));
+  return { ...(await versionsView()), message: fill(explainer.text('versions-pull-done'), { number: n, count: kinds }) };
 })));
 // The town's resets (Scenarios rows of ButtonGroup reset): version 1's facts and rules, then the scenario's own changes (her
 // fact baseline, its rules, the properties it takes out of the ontology, who leaves). Unsaved, like any change: Undo takes it back.

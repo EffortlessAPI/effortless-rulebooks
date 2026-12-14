@@ -158,7 +158,14 @@ export function createExplainer({ ws }) {
     for (const r of ws.rows('ScenarioRuleSettings').filter((x) => x.Scenario === id)) ws.patch('Rules', r.Rule, { IsEnabled: r.IsEnabled });
     // The properties it puts in the town's ontology or takes out (their facts are kept), and who leaves the town.
     for (const r of ws.rows('ScenarioPropertySettings').filter((x) => x.Scenario === id)) ws.patch('Properties', r.Property, { IsOutOfOntology: !r.IsDefined });
-    const leaving = ws.rows('ScenarioDepartures').filter((x) => x.Scenario === id && ws.get('Things', x.Thing)).map((x) => x.Thing);
+    // The defined classes it switches (ScenarioClassSettings: a field of the one Graphs row each), and whether everybody leaves.
+    for (const r of ws.rows('ScenarioClassSettings').filter((x) => x.Scenario === id)) {
+      const g = ws.rows('Graphs')[0];
+      if (!(r.SwitchField in g)) throw new Error(`ScenarioClassSettings ${r.ScenarioClassSettingId} names ${r.SwitchField}, which Graphs does not have`);
+      ws.patch('Graphs', g.GraphId, { [r.SwitchField]: !!r.IsOn });
+    }
+    const leaving = sc.EveryoneLeaves ? ws.rows('Things').filter((t) => t.Kind === 'individual').map((t) => t.ThingId)
+      : ws.rows('ScenarioDepartures').filter((x) => x.Scenario === id && ws.get('Things', x.Thing)).map((x) => x.Thing);
     if (leaving.length) { removeThings(leaving); syncCandidates(ws, (await nextNumbers(engine)).candidate); }
     return { note: sc.Note || '', layout: sc.Layout, clearsSelection: !!sc.ClearsSelection, clearsFormMessage: !!sc.ClearsFormMessage };
   }

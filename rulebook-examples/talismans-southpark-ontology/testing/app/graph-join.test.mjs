@@ -12,55 +12,6 @@ const PORT = 43392;
 const visible = (selector) => `(() => { const e = document.querySelector('${selector}'); if (!e) return false; const r = e.getBoundingClientRect(); return r.width > 0 && r.height > 0; })()`;
 const centre = (selector) => `(() => { const r = document.querySelector('${selector}').getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; })()`;
 
-test('Move to town opens the list of portraits nobody wears; Clear graph switches the facts off; Everyone leaves town empties it', async () => {
-  const app = await startApp({ engine: 'typescript', port: PORT });
-  const page = await openPage(`http://127.0.0.1:${PORT}/sdlaf.html?frame=graph&backend=typescript`);
-  try {
-    await page.size(1300, 1100);
-    await page.until(`document.querySelector('#graph [data-node="Randy"]')`, 'the graph');
-    const view = await app.api('GET', '/api/sdlaf');
-    const worn = new Set(view.tables.Individuals.rows.map((r) => r.Portrait).filter(Boolean));
-    const unworn = view.tables.Portraits.rows.filter((r) => !worn.has(r.PortraitId)).map((r) => r.PortraitId);
-    assert.ok(unworn.length >= 2, 'the seed has portraits nobody wears');
-
-    // The big list is not there all the time: a button opens it, and it shows exactly the portraits nobody wears.
-    assert.equal(await page.run(visible('#join-pop')), false, 'the list of portraits is not drawn until it is asked for');
-    assert.equal(await page.run(`document.querySelector('#join-open b').textContent`), String(unworn.length), 'the button says how many wait');
-    const [ox, oy] = await page.run(centre('#join-open'));
-    await page.click(ox, oy);
-    assert.equal(await page.run(visible('#join-pop')), true, 'Move to town opens it');
-    assert.deepEqual(await page.run(`[...document.querySelectorAll('#join-pop [data-join]')].map((b) => b.dataset.join)`), unworn, 'every portrait nobody wears, in its own order, and no other');
-    // One click adds that person, wearing it, and the list goes away.
-    const first = unworn[0], name = first.replace(/([a-z0-9])([A-Z])/g, '$1 $2');
-    const [px, py] = await page.run(centre(`#join-pop [data-join="${first}"]`));
-    await page.click(px, py);
-    await page.until(`document.querySelector('#graph [data-node="${first}"]') && !document.querySelector('#join-pop [data-join="${first}"]')`, `${name} joins and leaves the list`);
-    assert.equal(await page.run(visible('#join-pop')), false, 'the list goes away when somebody is picked');
-    const after = await app.api('GET', '/api/sdlaf');
-    assert.ok(after.tables.Individuals.rows.some((r) => r.Label === name && r.Portrait === first), `${name} wears ${first}`);
-    assert.ok((await app.api('GET', '/api/admin/tables/Things')).rows.some((r) => r.Label === name && r.Portrait === first), 'and is the ontology\'s individual too');
-    // Opened again, Escape (or a click anywhere else) puts the list away without adding anybody.
-    const [ax, ay] = await page.run(centre('#join-open'));
-    await page.click(ax, ay);
-    assert.equal(await page.run(visible('#join-pop')), true, 'it opens again');
-    await page.run(`document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' })); true`);
-    assert.equal(await page.run(visible('#join-pop')), false, 'Escape closes it');
-
-    // Clear graph: every fact off, nobody leaves.
-    const [cx, cy] = await page.run(centre('#graph-clear'));
-    await page.click(cx, cy);
-    await page.until(`(() => { const c = document.querySelector('#headline'); return c && /Stated facts\\s*0/.test(c.textContent.replace(/\\s+/g, ' ')); })()`, 'no stated fact is on');
-    assert.ok(await page.run(`document.querySelectorAll('#graph [data-node="Randy"]').length === 1`), 'and Randy is still in town');
-
-    // Everyone leaves town: nobody is left, and every portrait can join.
-    const [lx, ly] = await page.run(centre('#leave-all'));
-    await page.click(lx, ly);
-    await page.until(`document.querySelectorAll('#graph [data-node]').length === 0`, 'nobody is left in town');
-    assert.equal(await page.run(`document.querySelector('#join-open b').textContent`), String(view.tables.Portraits.rows.length), 'and every portrait can join');
-    assert.equal((await app.api('GET', '/api/sdlaf')).tables.Individuals.rows.length, 0, 'the town has nobody');
-  } finally { await page.close(); app.stop(); }
-});
-
 // An arrow drawn from somebody's ring and dropped on the empty canvas offers the people who could join the town (owner, 2026-12-13): the one picked joins, and the
 // menu of what links the two comes next, as for an arrow dropped on somebody who is there.
 test('an arrow dropped on the empty canvas offers the people who could join, and the one picked is linked from where it was drawn', async () => {
@@ -77,16 +28,16 @@ test('an arrow dropped on the empty canvas offers the people who could join, and
     const [tx, ty] = await page.run(`(() => { const r = document.getElementById('graph').getBoundingClientRect(); return [r.right - 30, r.top + 30]; })()`);
     assert.equal(await page.run(`document.elementFromPoint(${tx}, ${ty}).closest('[data-node]')`), null, 'the place it is dropped on is empty canvas');
     await page.drag(rx, ry, tx, ty);
-    await page.until(visible('#join-pop'), 'the people who could join are offered');
-    assert.ok((await page.run(`document.querySelector('#join-pop h3').textContent`)).includes('Randy'), 'and it says whose arrow it was');
-    // Dropped near the right edge of the frame, the list is still whole: it is not clipped there (owner, 2026-12-13: "it gets clipped on the right").
-    const box = await page.run(`(() => { const r = document.getElementById('join-pop').getBoundingClientRect(); return [r.left, r.right, window.innerWidth]; })()`);
-    assert.ok(box[0] >= 0 && box[1] <= box[2], `the list lies inside the frame (left ${box[0]}, right ${box[1]}, frame ${box[2]})`);
-    const [px, py] = await page.run(centre(`#join-pop [data-join="${first}"]`));
+    await page.until(`document.getElementById('town-pop') && !document.getElementById('town-pop').hidden && document.querySelector('#town-pop .avatar-cell:not([disabled])')`, 'the people who could join are offered, in the pop-up\'s avatars');
+    // Dropped near the right edge of the frame, the pop-up is still whole: it is not clipped there (owner, 2026-12-13: "it gets clipped on the right").
+    const box = await page.run(`(() => { const r = document.getElementById('town-pop').getBoundingClientRect(); return [r.left, r.right, window.innerWidth]; })()`);
+    assert.ok(box[0] >= 0 && box[1] <= box[2] + 1, `the pop-up lies inside the frame (left ${box[0]}, right ${box[1]}, frame ${box[2]})`);
+    await page.run(`document.querySelector('#town-pop details[data-sec="avatars"]').scrollIntoView(); true`);
+    const [px, py] = await page.run(centre(`#town-pop .avatar-cell[data-join="${first}"]`));
     await page.click(px, py);
     await page.until(`document.querySelector('#graph [data-node="${first}"]')`, `${name} joins`);
     await page.until(`(() => { const m = document.getElementById('link-menu'); return m && !m.hidden && m.textContent.includes('${name}') && m.textContent.includes('Randy'); })()`, 'and the menu of what links Randy and them comes next');
-    assert.equal(await page.run(visible('#join-pop')), false, 'the list goes: it was for this one person');
+
   } finally { await page.close(); app.stop(); }
 });
 

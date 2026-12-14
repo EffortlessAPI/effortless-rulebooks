@@ -47,25 +47,15 @@ test('every version says how many students make a school big (its rules) and how
     v = await app.api('GET', '/api/versions');
     assert.deepEqual(byNumber(v), { 1: [2, [SCHOOL, 1]], 2: [2, [SCHOOL, 2]], 3: [3, [SCHOOL, 2]] }, 'each version says its own, whichever is current');
 
-    // From version 1, Just Rules of v3 is the rule of v3 over the students of v1; Just Data of v3 is the students of v3 under the
-    // rule of v1, which is what v2 says.
+    // Nobody attends a school: the unsaved row lists none (from version 1, the rule as it was).
     await app.api('POST', '/api/versions/1/switch');
-    v = await app.api('POST', '/api/versions/3/take/rules');
-    assert.deepEqual(says(v.pending), [3, [SCHOOL, 1]], 'Just Rules: v3\'s setting, v1\'s students');
-    await app.api('POST', '/api/admin/discard');
-    v = await app.api('POST', '/api/versions/3/take/data');
-    assert.deepEqual(says(v.pending), [2, [SCHOOL, 2]], 'Just Data: v1\'s setting, v3\'s students');
-    assert.equal(v.pending.twin, 2, 'which is version 2');
-    await app.api('POST', '/api/admin/discard');
-
-    // Nobody attends a school: the unsaved row lists none.
     await app.api('POST', `/api/facts/${encodeURIComponent(`Stan|attends|${SCHOOL}`)}/switch`, { on: false });
     v = await app.api('GET', '/api/versions');
     assert.deepEqual(says(v.pending), [2], 'no school, and the rule as it was');
   } finally { app.stop(); }
 });
 
-test('the versions page shows each version\'s rules and data under the icons of Just Rules and Just Data, in the rulebook\'s words', async () => {
+test('the versions page shows each version\'s rules and data under an icon each, in the rulebook\'s words', async () => {
   const app = await startApp({ engine: 'typescript', port: PORT, env: env() });
   const page = await openPage(`http://127.0.0.1:${PORT}/versions.html`);
   try {
@@ -77,7 +67,7 @@ test('the versions page shows each version\'s rules and data under the icons of 
     const words = Object.fromEntries((await app.api('GET', '/api/rows')).PageTexts.map((x) => [x.PageTextId, x.Text]));
     const fill = (key, values) => words[key].replace(/\{(\w+)\}/g, (_, k) => values[k]);
     assert.deepEqual(await page.run(`['col-rules', 'col-data'].map((id) => { const th = document.getElementById(id); return [th.textContent, !!th.querySelector('svg.take-icon'), th.title.length > 30]; })`),
-      [[words['versions-col-rules'], true, true], [words['versions-col-data'], true, true]], 'two columns, each under the icon of the button that takes it, saying what it is on hover');
+      [[words['versions-col-rules'], true, true], [words['versions-col-data'], true, true]], 'two columns, each under its icon, saying what it is on hover');
     const rows = await page.run(`[...document.querySelectorAll('#list tr')].map((tr) => [tr.querySelector('td').textContent, tr.querySelector('td.says-rules').textContent, [...tr.querySelectorAll('td.says-data [data-school]')].map((d) => d.textContent)])`);
     assert.deepEqual(rows, [
       ['v3', fill('versions-rules-big', { count: 3 }), [fill('versions-data-school', { name: 'South Park Elementary', count: 2 })]],

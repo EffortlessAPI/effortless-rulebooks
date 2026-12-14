@@ -96,6 +96,7 @@
       V = r.view;
       render();
       await H.refresh();   // the bar's count of what is unsaved
+      if (GRAPH && document.getElementById('town-pop') && !document.getElementById('town-pop').hidden) await loadVersions();      // and the pop-up's unsaved row
     } catch (e) { console.error(e); say(e.message, true); await load(); }
   }
   // A new property of the town, added on a card: her ontology's own way of adding one (the concept form's column, for a
@@ -603,14 +604,12 @@
     if (GRAPH && !document.getElementById('graph-bar')) {
       const bar = document.createElement('div');
       bar.id = 'graph-bar'; bar.className = 'graph-bar';
-      bar.innerHTML = `<button type="button" id="graph-clear" class="small" title="${esc(T('graph-clear-title'))}">${esc(T('graph-clear'))}</button>` +
-        `<button type="button" id="leave-all" class="small danger" title="${esc(T('leave-all-title'))}">${esc(T('leave-all'))}</button>` +
-        `<span class="join-wrap"><button type="button" id="town-open" class="small" aria-expanded="false" aria-controls="town-pop" title="${esc(T('town-open-title'))}">${esc(T('town-open'))} ▾</button><div id="town-pop" class="join-pop town-pop" hidden></div></span>` +
-        `<span class="join-wrap"><button type="button" id="join-open" class="small" aria-expanded="false" aria-controls="join-pop">${esc(T('join-open'))} <b></b> ▾</button><div id="join-pop" class="join-pop" hidden></div></span>` +
+      // Two controls (owner, 2026-12-13): the town's one pop-up, named for the version the rows are at, and the how-to.
+      bar.innerHTML = `<span class="join-wrap"><button type="button" id="town-open" class="small town-btn" aria-expanded="false" aria-controls="town-pop"></button><div id="town-pop" class="join-pop town-pop" hidden></div></span>` +
         `<button type="button" class="pop-open quiet" data-pop="help" aria-expanded="false" title="${esc(T('pop-help'))}" aria-label="${esc(T('pop-help'))}">?</button>`;
       $('headline').after(bar);
     }
-    if (GRAPH) { renderJoin(); renderTownPop(); }
+    if (GRAPH) renderTownPop();
     // A contradiction is an alarm; so is a conclusion the rounds did not reach (a pending pattern's count), never passed over.
     $('alarms').innerHTML = F.clashes.map((c) => `<div class="alarm">${esc(T('contradiction', { sentence: c.sentence }))}</div>`).join('') +
       kind('pending').filter((p) => w[p.ObjectField] > 0).map((p) => `<div class="alarm pending">${townCount(p.ObjectField, esc(T('incomplete-note', { count: w[p.ObjectField], what: p.Wording })))}</div>`).join('');
@@ -622,7 +621,10 @@
         const count = counted.get(o.FactPatternId), n = count ? w[count.name] : null;
         return `<span class="effect${o.Kind === 'contradiction' ? ' clash' : ''}${n > 0 ? ' some' : ''}" title="${esc(count ? count.description : '')}">${n === null ? '' : `<b>${townCount(count.name, esc(n))}</b> `}${esc(classText(o))}</span>`;
       }).join('');
-      return `<li data-light="rule:${esc(p.Property)}"><label class="row" title="${esc(f.description)}"><input type="checkbox" data-rule="${esc(p.ObjectField)}" ${w[p.ObjectField] ? 'checked' : ''}>` +
+      // Its hover: what the rule does, and (beside a stop) the relationships it touches: the ERBTables rows where its AxiomColumn is set.
+      const touches = GRAPH && !isBlank(p.AxiomColumn) ? table('ERBTables').rows.filter((r) => String(p.AxiomColumn).split(/,\s*/).some((c) => !isBlank(r[c]) && r[c] !== false)).map((r) => r.OntologyLabel || r.TableName) : [];
+      const hover = `${T('pick-kind-rule', { field: `${worldTable().name}.${p.ObjectField}` })} · ${f.description}${touches.length ? ` · ${T('town-reads', { what: touches.join(', ') })}` : ''}`;
+      return `<li data-light="rule:${esc(p.Property)}"><label class="row" title="${esc(GRAPH ? hover : f.description)}"><input type="checkbox" data-rule="${esc(p.ObjectField)}" ${w[p.ObjectField] ? 'checked' : ''}>` +
         `<span><span class="rule-name">${esc(p.Wording)}</span><span class="rule-desc">${esc(f.description)}</span>` +
         `<span class="effects" aria-label="${esc(T('rule-effects', { rule: p.Wording }))}">${effects}</span></span></label></li>`;
     };
@@ -640,7 +642,7 @@
     };
     $('rules').innerHTML = hers.map(ruleRow).join('') +
       (added.length ? `<li class="rules-added"><span>${esc(T('rules-added-title'))}</span></li>` + added.map(ruleRow).join('') : '') +
-      (kind('setting').length ? `<li class="rules-added"><span>${esc(T('settings-title'))}</span></li>` + kind('setting').map(settingRow).join('') : '');
+      (!GRAPH && kind('setting').length ? `<li class="rules-added"><span>${esc(T('settings-title'))}</span></li>` + kind('setting').map(settingRow).join('') : '');
 
     // The lists are in alphabetical order, by the sentence each says, so a fact is where you look for it.
     const alpha = (a, b) => a.sort.localeCompare(b.sort, undefined, { sensitivity: 'base', numeric: true });
@@ -735,68 +737,157 @@
     made.values[portraitLink()] = portraitId;
     return edit(edits).then(() => { say(T('join-done', { name: label })); if (from && at) linkMenu(from, id, at); });
   }
-  // An arrow dropped on the empty canvas offers the people who could join the town: whoever is picked joins and the link from the one it was drawn from is chosen next.
+  // ---- the one pop-up beside a stop: Town v<n> (owner, 2026-12-13: "combine the whole 'the town' functionality along with the versioning ...
+  // fewer buttons - and the whole process should be more coherent"). Everything that says what the town IS is in it, top to bottom: the
+  // town's one big setting (a slider), the versions (switch to one, save the unsaved rows as the next, pull facts from one, start again
+  // from a template), the avatars (click one to add that person), the picks (defined classes, her rules and ours, the relationships and
+  // values a fact can be stated with), and what the street draws. Every pick is a row of a rulebook, read here, never a list in code; every
+  // chip's hover is its definition, built from the rows that define it (ERBTables axioms, ERBFields OWL definition, the formula).
+  let versionsView = null, resets = null, townOpen = new Set(JSON.parse(localStorage.getItem('southpark.town.open') || '["versions","avatars","rules"]'));
+  const panelWords = (key, values) => T(key, values);
+  const pickText = (key, values) => (V.texts && V.texts[key] != null ? T(key, values) : null);
+  // The ERBTables row of a town table, and the ERBFields row of a field: the OWL meaning of a relationship and of a defined class.
+  const erbTable = (name) => table('ERBTables').rows.find((r) => r.TableName === name);
+  const erbField = (tableName, field) => table('ERBFields').rows.find((r) => r.ERBTable === tableName && r.FieldName === field);
+  const AXIOMS = ['IsSymmetric', 'IsTransitive', 'IsIrreflexive', 'IsAsymmetric', 'InverseLabel', 'SubPropertyOf', 'DisjointWith', 'ChainOf', 'DomainClass', 'RangeClass'];
+  const axiomWords = (row) => AXIOMS.filter((a) => row && !isBlank(row[a]) && row[a] !== false).map((a) => T(`axiom-${a}`, { value: row[a] }));
+  // The rules that touch a relationship: the switch rows whose AxiomColumn is a column set on its ERBTables row.
+  const touchedBy = (row) => kind('switch').filter((s) => !isBlank(s.AxiomColumn) && String(s.AxiomColumn).split(/,\s*/).some((c) => row && !isBlank(row[c]) && row[c] !== false)).map((s) => s.Wording);
+  function defineProperty(d) {
+    const lines = [];
+    const link = kind('link').find((p) => p.Property === d.id), record = kind('record').find((p) => p.Property === d.id), classes = kind('class').filter((p) => p.Property === d.id);
+    const stated = F.facts.filter((f) => f.state === 'stated' && f.p.Property === d.id).length;
+    if (link) {
+      const row = erbTable(link.TableName);
+      lines.push(T('pick-kind-relationship', { table: link.TableName, subject: link.SubjectField, object: link.ObjectField }), ...axiomWords(row));
+      const by = touchedBy(row); if (by.length) lines.push(T('town-touched-by', { rules: by.join(', ') }));
+      lines.push(T('town-now', { count: stated }));
+    } else if (record) {
+      lines.push(T('pick-kind-values', { table: record.TableName }));
+      const by = touchedBy(erbTable(record.TableName)); if (by.length) lines.push(T('town-touched-by', { rules: by.join(', ') }));
+    } else if (classes.length) {
+      lines.push(`${T('town-relationships-title')}: ${classes.map((c) => c.ObjectClass).join(', ')}`);
+      lines.push(T('town-now', { count: things().rows.filter((r) => classes.some((c) => r[c.FlagField] === true)).length }));
+    } else {
+      const op = table(kind('properties')[0].TableName).rows.find((r) => String(r[table(kind('properties')[0].TableName).key]) === d.id);
+      lines.push(T('pick-kind-property'));
+      if (op) { if (op.IsSymmetric) lines.push(T('axiom-IsSymmetric')); if (op.DomainClass) lines.push(T('axiom-DomainClass', { value: op.DomainClass })); if (op.Datatype) lines.push(op.Datatype); }
+    }
+    lines.push(T('town-off-means'));
+    return `${d.label} — ${lines.join(' · ')}`;
+  }
+  function defineClass(p) {
+    const f = erbField(p.TableName, p.FlagField), field = table(p.TableName).fields.find((x) => x.name === p.FlagField), w = world();
+    const lines = [T('pick-kind-defined', { field: `${p.TableName}.${p.FlagField}`, switch: `${worldTable().name}.${p.SwitchField}` })];
+    if (f && f.TypeOf) {
+      const qual = f.MinCountFrom ? `min ${w[String(f.MinCountFrom).split('.').pop()]}` : f.SomeValuesFrom ? `some ${f.SomeValuesFrom}` : '';
+      lines.push(`OWL: ${f.TypeOf} ≡ ${[f.IntersectionOf, f.OnProperty ? `(${f.OnInverse ? 'inverse ' : ''}${f.OnProperty} ${qual} ${f.OnClass || ''})`.replace(/\s+\)/, ')') : ''].filter(Boolean).join(' and ')}`);
+    }
+    if (field?.description) lines.push(field.description);
+    if (field?.formula) lines.push(`Formula: ${field.formula}`);
+    if (f?.OntologyNote) lines.push(f.OntologyNote);
+    if (p.CountField) lines.push(T('town-now', { count: w[p.CountField] ?? 0 }));
+    return `${className(p)} — ${lines.join(' · ')}`;
+  }
+  const says = (v) => T('town-says', { people: v.data.people.length, facts: v.data.facts, rules: v.rules.on.length, ruleCount: v.rules.count, props: v.rules.properties.length, propCount: v.rules.propertyCount, min: v.rules.bigSchoolMinSize ?? '' });
+  async function loadVersions() {
+    try { [versionsView, resets] = await Promise.all([api('GET', '/api/versions'), resets ? Promise.resolve({ resets }) : api('GET', '/api/town/resets')]).then(([v, r]) => [v, r.resets]); }
+    catch (e) { console.error(e); say(e.message, true); return; }
+    renderTownPop();
+  }
+  const townSection = (id, title, summary, body, extra = '') => `<details class="town-sec" data-sec="${id}"${townOpen.has(id) ? ' open' : ''}><summary><b>${esc(title)}</b> <span class="sum">${summary}</span>${extra}</summary><div class="sec-body">${body}</div></details>`;
+  function renderTownPop() {
+    const pop = document.getElementById('town-pop'), open = document.getElementById('town-open');
+    if (!pop || !open) return;
+    const w = world(), fields = worldTable().fields, vv = versionsView;
+    const number = vv ? vv.current : V.version ?? '';
+    const total = vv ? vv.unsaved : 0;
+    open.innerHTML = `${esc(T('town-open', { number }))} ▾${total ? `<span class="badge">${total > 10 ? '10+' : total}</span>` : ''}`;
+    open.classList.toggle('dirty', total > 0);
+    open.title = T('town-open-title', { number, name: vv?.name ? ` · ${vv.name}` : '' });
+    // ① the one big setting: a slider from 1 to 5 (a value the rules read; the street's own input is the same cell)
+    const settings = kind('setting').map((p) => {
+      const f = fields.find((x) => x.name === p.ObjectField), value = Number(w[p.ObjectField] ?? 0);
+      return `<div class="town-setting" title="${esc(T('town-setting-hint'))} ${esc(f.description)}"><label for="town-setting-${esc(p.ObjectField)}">${esc(T('town-setting-title', { count: value }))}</label>` +
+        `<input type="range" min="1" max="5" step="1" id="town-setting-${esc(p.ObjectField)}" data-setting="${esc(p.ObjectField)}" value="${esc(value)}"><div class="ticks">${[1, 2, 3, 4, 5].map((n) => `<span${n === value ? ' class="on"' : ''}>${n}</span>`).join('')}</div></div>`;
+    }).join('');
+    // ② versions: the unsaved row, the saved versions (each the button), the templates, and the footer
+    let versions = '';
+    if (vv) {
+      const p = vv.pending, locked = p ? ' aria-disabled="true"' : '';
+      const pending = p ? `<div class="vrow pending"><span class="vname"><b>${esc(T('town-unsaved-row', { count: vv.shown, number: p.number }))}</b></span>` +
+        `<span class="vsays">${esc(says(p))}</span><span class="vact">${p.twin ? `<span class="off">${esc(H.T('versions-twin-pending', { number: p.twin }))}</span>` : `<input type="text" id="town-save-name" autocomplete="off" placeholder="${esc(H.T('versions-name-placeholder'))}" aria-label="${esc(H.T('versions-col-name'))}" title="${esc(T('town-save-hint', { number: p.number }))}">`}` +
+        `<button type="button" class="small primary" id="town-save"${p.twin ? '' : ' disabled'}>${esc(H.T('versions-save-new', { number: p.number }))}</button><button type="button" class="small danger" id="town-discard">${esc(H.T('admin-discard'))}</button></span></div>` : '';
+      const rows = [...vv.versions].reverse().map((v) => {
+        const here = v.number === vv.current, name = [v.number === 1 ? H.T('versions-original') : '', v.name || ''].filter(Boolean).join(' · ');
+        return `<div class="vrow${here ? ' here' : ''}" data-version="${v.number}">` +
+          `<button type="button" class="vname" data-switch="${v.number}" title="${esc(T('town-go-version', { number: v.number }))}"${here ? ' disabled' : locked}><b>v${v.number}</b> ${esc(name)}${here ? ` <span class="here-mark">${esc(T('town-current'))}</span>` : ''}</button>` +
+          `<span class="vsays" title="${esc(says(v))}">${esc(says(v))}</span>` +
+          `<span class="vact">${here ? '' : `<button type="button" class="small" data-pull="${v.number}" title="${esc(H.T('versions-pull-hint'))}"${locked}>${esc(T('town-pull'))}</button>`}</span><div class="pull-slot"></div></div>`;
+      }).join('');
+      const templates = (resets || []).map((r) => `<div class="vrow template"><button type="button" class="vname" data-reset="${esc(r.id)}" title="${esc(T('town-go-template', { label: r.label }))} ${esc(r.note || '')}"${locked}>${esc(r.label)}</button><span class="vsays off">${esc(r.note || '')}</span></div>`).join('');
+      versions = pending + rows + (templates ? `<div class="vhead">${esc(T('town-resets-title'))}</div>${templates}` : '') +
+        `<div class="vfoot"><a href="/versions.html?return=${encodeURIComponent(location.pathname + location.search)}" target="_top" data-kind="page">${esc(T('town-all-versions').replace(/\s*→\s*$/, ''))}</a>` +
+        `<span><button type="button" class="small" id="town-undo" title="${esc(H.T('bar-undo'))}">↶</button><button type="button" class="small" id="town-redo" title="${esc(H.T('bar-redo'))}">↷</button></span></div>`;
+    } else versions = `<span class="off">…</span>`;
+    const vsum = vv ? (vv.pending ? `<span class="dirty">${esc(T('town-unsaved-row', { count: vv.shown, number: vv.pending.number }))}</span>` : esc(T('town-versions-summary', { number: vv.current, name: vv.name || '' }))) : '';
+    // ③ avatars: every portrait; the ones worn are in the town (disabled, ticked); the rest add that person on a click
+    const pt = portraitTable(), link = portraitLink(), worn = new Map(things().rows.filter((r) => !isBlank(r[link])).map((r) => [String(r[link]), r]));
+    const portraits = [...pt.rows].sort((a, b) => (Number(a.SortOrder) || 0) - (Number(b.SortOrder) || 0));
+    const avatars = portraits.map((r) => {
+      const id = String(r[pt.key]), who = worn.get(id), name = who ? who.Label : String(id).replace(/([a-z0-9])([A-Z])/g, '$1 $2');
+      return `<button type="button" class="avatar-cell${who ? ' in' : ''}" data-join="${esc(id)}"${who ? ' disabled' : ''} title="${esc(who ? T('town-avatar-in', { name }) : T('town-avatar-add', { name: r.DisplayName || name }))}">` +
+        `${r.Image ? `<img src="${esc(r.Image)}" alt="" loading="lazy" referrerpolicy="no-referrer">` : '<span class="join-blank"></span>'}<span class="cap">${who ? '✓' : esc(T('town-avatar-add-cap'))}</span><span class="nm">${esc(name)}</span></button>`;
+    }).join('');
+    const asum = T('town-avatars-summary', { inTown: worn.size, count: portraits.length });
+    // ④ picks: the defined classes (their switches), the rules (the rule box, moved here), the relationships and values
+    const defined = kind('defined').filter((p) => !isBlank(p.SwitchField)).map((p) => {
+      const f = erbField(p.TableName, p.FlagField), n = p.CountField ? w[p.CountField] : null;
+      return `<li data-light="class:${esc(p.ObjectClass)}"><label class="row" title="${esc(defineClass(p))}"><input type="checkbox" data-rule="${esc(p.SwitchField)}" ${w[p.SwitchField] ? 'checked' : ''}>` +
+        `<span><span class="rule-name">${esc(className(p))}</span>${f?.OntologyNote ? `<small class="town-only" title="${esc(T('town-defined-town-only-hint'))}">${esc(T('town-defined-town-only'))}</small>` : ''}` +
+        `<span class="effects">${n === null ? '' : `<span class="effect${n > 0 ? ' some' : ''}"><b>${townCount(p.CountField, esc(n))}</b></span>`}</span></span></label></li>`;
+    }).join('');
+    const props = definitions().map((d) => `<li><label class="row" title="${esc(defineProperty(d))}"><input type="checkbox" data-define="${esc(d.id)}" ${d.on ? 'checked' : ''}><span><span class="rule-name">${esc(d.label)}</span></span></label></li>`).join('');
+    const rulesOn = kind('switch').filter((p) => w[p.ObjectField]).length, defs = definitions(), defOn = kind('defined').filter((p) => !isBlank(p.SwitchField) && w[p.SwitchField]).length;
+    const rsum = T('town-rules-summary', { rulesOn, rules: kind('switch').length, propsOn: defs.filter((d) => d.on).length, props: defs.length, definedOn: defOn, defined: kind('defined').filter((p) => !isBlank(p.SwitchField)).length });
+    const picks = `<h4>${esc(T('town-defined-title'))}</h4><ul class="rules rows definitions defined-picks">${defined}</ul><div class="town-rules-slot"></div><h4>${esc(T('town-relationships-title'))}</h4><ul id="definitions" class="rules rows definitions">${props}</ul>`;
+    const typed = document.getElementById('town-save-name')?.value ?? '', openPull = pop.querySelector('.pull-slot:not(:empty)')?.closest('[data-version]')?.dataset.version;
+    const rulebox = document.querySelector('.rulebox');
+    pop.innerHTML = `<div class="town-head"><b>${esc(T('town-open', { number }))}</b><button type="button" class="x" id="town-close" aria-label="${esc(T('close'))}">×</button></div>` +
+      settings +
+      townSection('versions', T('town-versions-title'), vsum, versions) +
+      townSection('avatars', T('town-avatars-title'), esc(asum), `<div class="avatar-grid">${avatars}</div>`, `<a href="#" class="all-leave" id="leave-all" title="${esc(T('leave-all-title'))}">${esc(T('town-all-leave'))}</a>`) +
+      townSection('rules', T('town-rules-title'), esc(rsum), picks);
+    if (rulebox) pop.querySelector('.town-rules-slot').append(rulebox);
+    const name = document.getElementById('town-save-name');
+    if (name) { name.value = typed; const ready = () => { document.getElementById('town-save').disabled = !name.value.trim(); }; ready(); name.addEventListener('input', ready); name.addEventListener('keydown', (e) => { if (e.key === 'Enter' && !document.getElementById('town-save').disabled) document.getElementById('town-save').click(); }); }
+    if (openPull) openPullChooser(Number(openPull));
+    for (const d of pop.querySelectorAll('details.town-sec')) d.addEventListener('toggle', () => { if (d.open) townOpen.add(d.dataset.sec); else townOpen.delete(d.dataset.sec); localStorage.setItem('southpark.town.open', JSON.stringify([...townOpen])); });
+  }
+  function openPullChooser(n) {
+    const row = document.querySelector(`#town-pop [data-version="${n}"]`), v = versionsView?.versions.find((x) => x.number === n);
+    if (!row || !v) return;
+    const slot = row.querySelector('.pull-slot');
+    if (slot.childElementCount) { slot.innerHTML = ''; return; }
+    window.RulebookAdmin.pullChooser({ mount: slot, version: v, T: H.T, api, onDone: async (r) => { slot.innerHTML = ''; await load(); await loadVersions(); await H.refresh(); say(r.message); } });
+  }
+  function openTown(open = true, section = null) {
+    const pop = document.getElementById('town-pop'), btn = document.getElementById('town-open');
+    if (!pop) return;
+    pop.style.top = `${Math.round(btn.closest('.graph-bar').getBoundingClientRect().bottom + 6)}px`;
+    pop.hidden = !open; btn.setAttribute('aria-expanded', String(open));
+    if (open) { loadVersions(); if (section) { townOpen.add(section); const d = pop.querySelector(`details[data-sec="${section}"]`); if (d) { d.open = true; d.scrollIntoView({ block: 'start' }); } } }
+  }
+  async function townAct(fn) {
+    say('');
+    try { const r = await fn(); await load(); await loadVersions(); await H.refresh(); if (r?.message) say(r.message); } catch (e) { console.error(e); say(e.message, true); await load(); await loadVersions(); }
+  }
+  // An arrow dropped on the empty canvas: the pop-up opens at the avatars, and the one picked is linked from where the arrow was drawn.
   function offerJoin(from, e) {
-    const list = document.getElementById('join-pop');
-    if (!list) return null;
     if (!joinable().length) return say(T('join-none'));
     joinFrom = from; joinOpenedAt = performance.now();
-    renderJoin();
-    list.style.right = 'auto';
-    list.hidden = false;
-    list.style.left = `${Math.max(8, Math.min(window.innerWidth - list.offsetWidth - 8, e.clientX - 20))}px`;       // whole inside the frame, however near its right edge the arrow was dropped
-    list.style.top = `${Math.max(8, Math.min(window.innerHeight * 0.4, e.clientY - 10))}px`;
-    document.getElementById('join-open')?.setAttribute('aria-expanded', 'true');
+    openTown(true, 'avatars');
     return null;
-  }
-  // Beside a stop, above the graph: clear it (the scenario of her page's own button: every fact off, nobody leaves), take everybody out of the town, and a
-  // button that opens the list of the portraits that could join (big, and out of the way until it is asked for).
-  function renderJoin() {
-    const list = document.getElementById('join-pop'), open = document.getElementById('join-open');
-    if (!list || !open) return;
-    const p = portraitTable(), key = p.key, waiting = joinable();
-    open.querySelector('b').textContent = waiting.length;
-    open.disabled = !waiting.length;
-    if (!waiting.length) list.hidden = true;
-    open.setAttribute('aria-expanded', String(!list.hidden));
-    list.innerHTML = `<h3>${esc(joinFrom && person(joinFrom) ? T('join-link-title', { name: nameOf(joinFrom) }) : T('join-title'))}</h3><div class="join-grid">` + waiting.map((r) => `<button type="button" class="join-item" data-join="${esc(r[key])}" title="${esc(T('join-add', { name: r.DisplayName }))}">` +
-      `${r.Image ? `<img src="${esc(r.Image)}" alt="" loading="lazy">` : '<span class="join-blank"></span>'}<span>${esc(String(r[key]).replace(/([a-z0-9])([A-Z])/g, '$1 $2'))}</span></button>`).join('') + '</div>';
-  }
-  // The town's ontology, in one pop-up beside a stop: the two towns to start again from (Scenarios rows of ButtonGroup reset), the
-  // properties a fact can be stated with (each in the ontology or not: its facts are kept either way), the rules and the settings
-  // (the rule box, moved here from under the graph), and Leave town, which takes everybody, every property and every rule out.
-  let resets = null;
-  function renderTownPop() {
-    const pop = document.getElementById('town-pop');
-    if (!pop) return;
-    if (!pop.querySelector('#definitions')) {
-      pop.innerHTML = `<h3>${esc(T('town-resets-title'))}</h3><div class="town-resets" id="town-resets"></div>` +
-        `<h3>${esc(T('town-properties-title'))}</h3><ul id="definitions" class="rules rows definitions"></ul>` +
-        (kind('features').length ? `<h3 title="${esc(T('town-features-note'))}">${esc(kind('features')[0].Wording)}</h3><ul id="features" class="rules rows definitions features"></ul>` : '') +
-        `<div class="town-rules-slot"></div>` +
-        `<p class="town-leave"><button type="button" id="leave-town" class="small danger" title="${esc(T('leave-town-title'))}">${esc(T('leave-town'))}</button></p>`;
-      pop.querySelector('.town-rules-slot').append(document.querySelector('.rulebox'));
-      api('GET', '/api/town/resets').then((r) => { resets = r.resets; renderTownPop(); }).catch((e) => { console.error(e); say(e.message, true); });
-    }
-    if (resets) document.getElementById('town-resets').innerHTML = resets.map((r) => `<button type="button" class="small" data-reset="${esc(r.id)}" title="${esc(r.note || '')}">${esc(r.label)}</button>`).join('');
-    const street = document.getElementById('features');
-    if (street) street.innerHTML = features().map((d) => `<li><label class="row" title="${esc(d.about)}"><input type="checkbox" data-feature="${esc(d.id)}" ${d.on ? 'checked' : ''}><span><span class="rule-name">${esc(d.label)}</span></span></label></li>`).join('');
-    document.getElementById('definitions').innerHTML = definitions().map((d) => `<li><label class="row"><input type="checkbox" data-define="${esc(d.id)}" ${d.on ? 'checked' : ''}><span><span class="rule-name">${esc(d.label)}</span></span></label></li>`).join('');
-  }
-  async function resetTown(id) {
-    say('');
-    try { const r = await api('POST', `/api/town/reset/${encodeURIComponent(id)}`); await load(); await H.refresh(); say(r.message); } catch (e) { console.error(e); say(e.message, true); await load(); }
-  }
-  // Leave town: nobody in it, no property in the ontology, no rule on. Everything comes back from the pop-up (or with Undo).
-  function leaveTown() {
-    const t = things(), edits = t.rows.map((r) => ({ op: 'remove', table: t.name, key: String(r[t.key]) }));
-    for (const d of definitions()) if (d.on) edits.push({ op: 'patch', table: d.t.name, key: d.id, values: { [d.p.FlagField]: false } });
-    edits.push({ op: 'patch', table: worldTable().name, key: worldKey(), values: Object.fromEntries(kind('switch').map((p) => [p.ObjectField, false])) });
-    return edit(edits).then(() => say(T('leave-town-done')));
-  }
-  async function clearGraph() {
-    say('');
-    try { await api('POST', '/api/scenarios/clear/run'); await load(); await H.refresh(); say(T('graph-cleared')); } catch (e) { console.error(e); say(e.message, true); await load(); }
   }
   function everyoneLeaves() {
     const t = things();
@@ -804,36 +895,24 @@
     return edit(t.rows.map((r) => ({ op: 'remove', table: t.name, key: String(r[t.key]) }))).then(() => say(T('leave-all-done')));
   }
   document.addEventListener('click', (e) => {
-    const t = e.target;
-    if (t.closest?.('#graph-clear')) return clearGraph();
-    if (t.closest?.('#leave-all')) return everyoneLeaves();
-    if (t.closest?.('#leave-town')) return leaveTown();
-    if (t.closest?.('[data-reset]')) return resetTown(t.closest('[data-reset]').dataset.reset);
-    const townPop = document.getElementById('town-pop');
-    if (townPop && t.closest('#town-open')) {
-      townPop.style.top = `${Math.round(t.closest('.graph-bar').getBoundingClientRect().bottom + 6)}px`;
-      townPop.hidden = !townPop.hidden; document.getElementById('town-open').setAttribute('aria-expanded', String(!townPop.hidden));
-      return null;
-    }
-    if (townPop && !townPop.hidden && !t.closest('#town-pop')) { townPop.hidden = true; document.getElementById('town-open').setAttribute('aria-expanded', 'false'); }
-    const list = document.getElementById('join-pop'), open = document.getElementById('join-open');
-    if (!list) return null;
-    if (t.closest('#join-open')) {
-      joinFrom = null; list.style.left = ''; list.style.right = '10px'; renderJoin();
-      list.style.top = `${Math.round(open.closest('.graph-bar').getBoundingClientRect().bottom + 6)}px`;       // under the buttons, whatever the frame's shape
-      list.hidden = !list.hidden; open.setAttribute('aria-expanded', String(!list.hidden));
-      return null;
-    }
+    const t = e.target, pop = document.getElementById('town-pop');
+    if (!pop) return null;
+    if (t.closest('#town-open')) { openTown(pop.hidden); return null; }
+    if (t.closest('#town-close')) { openTown(false); return null; }
+    if (!pop.hidden && !t.closest('#town-pop') && performance.now() - joinOpenedAt > 400) { openTown(false); return null; }
+    if (t.closest('#leave-all')) { e.preventDefault(); return everyoneLeaves(); }
+    const sw = t.closest('[data-switch]'); if (sw && !sw.disabled) return townAct(() => api('POST', `/api/versions/${sw.dataset.switch}/switch`));
+    const rs = t.closest('[data-reset]'); if (rs) return townAct(() => api('POST', `/api/town/reset/${encodeURIComponent(rs.dataset.reset)}`));
+    const pl = t.closest('[data-pull]'); if (pl) { openPullChooser(Number(pl.dataset.pull)); return null; }
+    if (t.closest('#town-save')) { const name = document.getElementById('town-save-name'); return townAct(() => api('POST', '/api/admin/save', { name: name ? name.value : '' })); }
+    if (t.closest('#town-discard')) return townAct(() => api('POST', '/api/admin/discard'));
+    if (t.closest('#town-undo')) return townAct(() => api('POST', '/api/edits/undo'));
+    if (t.closest('#town-redo')) return townAct(() => api('POST', '/api/edits/redo'));
     const item = t.closest('[data-join]');
-    if (item) {
-      const from = joinFrom;
-      joinFrom = null; list.hidden = true; open.setAttribute('aria-expanded', 'false');       // one is picked: the list goes (owner, 2026-12-13)
-      return join(item.getAttribute('data-join'), from, e);
-    }
-    if (!t.closest('#join-pop') && performance.now() - joinOpenedAt > 400) { joinFrom = null; list.hidden = true; open.setAttribute('aria-expanded', 'false'); }
+    if (item && !item.disabled) { const from = joinFrom; joinFrom = null; return join(item.getAttribute('data-join'), from, e); }
     return null;
   });
-  document.addEventListener('keydown', (e) => { const l = document.getElementById('join-pop'); if (e.key === 'Escape' && l && !l.hidden) { joinFrom = null; l.hidden = true; document.getElementById('join-open')?.setAttribute('aria-expanded', 'false'); } });
+  document.addEventListener('keydown', (e) => { const pop = document.getElementById('town-pop'); if (e.key === 'Escape' && pop && !pop.hidden) { joinFrom = null; openTown(false); } });
   function changePortrait(form) {
     const url = form.querySelector('input[type="text"]').value.trim();
     if (!url) return null;
@@ -1243,6 +1322,10 @@
 
   // ---- what a reader does
   const typedValue = (el) => (el.type === 'checkbox' ? el.checked : el.value === '' ? null : el.type === 'number' ? Number(el.value) : el.value);
+  document.addEventListener('input', (e) => {
+    const el = e.target;
+    if (el.type === 'range' && el.dataset.setting) { const lab = el.closest('.town-setting')?.querySelector('label'); if (lab) lab.textContent = T('town-setting-title', { count: Number(el.value) }); }
+  });
   document.addEventListener('change', (e) => {
     const el = e.target;
     if (el.dataset.onlyUsed !== undefined) { onlyUsed = el.checked; renderGrids(); return explain().catch((err) => { console.error(err); say(err.message, true); }); }
