@@ -50,23 +50,17 @@ test('lit lines next to each other are one box; a click picks one line, a click 
   const page = await openPage(`http://127.0.0.1:${PORT}/v1/sdlaf.html?frame=graph&backend=typescript`);
   try {
     await page.size(1200, 800);
-    await page.until(`document.querySelectorAll('#stated li[data-light]').length >= 4 && document.querySelector('#town-pop li[data-light="rule:chain"]')`, 'the lists and the rules');
-    // The rules are in The town pop-up (since 2026-12-13): it is opened to point at one, and closed again before the lines are clicked.
-    await page.run(`document.getElementById('town-open').click() || true`);
-    await page.until(`!document.getElementById('town-pop').hidden`, 'The town pop-up, with the rules');
-    // The Property chain rule pointed at lights its two conclusions (Marvin is grandparent of Shelly, and of Stan), which are next to each other.
-    const rule = await page.run(`(() => { const r = document.querySelector('#town-pop li[data-light="rule:chain"]').getBoundingClientRect(); return [r.x + 20, r.y + r.height / 2]; })()`);
-    await page.hover(rule[0], rule[1]);
+    await page.until(`document.querySelectorAll('#stated li[data-light]').length >= 4`, 'the lists');
+    // The rules are in the Town panel, over the street's side (since 2026-12-13): pointing at one there lights its conclusions here, by a message (erb-lit).
+    await page.run(`window.postMessage({ type: 'erb-lit', key: 'rule:chain' }, location.origin); true`);
     await page.until(`document.querySelectorAll('#inferences li.rule-lit').length >= 2`, 'the chain\'s conclusions lit');
     let lines = await page.run(LINES);
     const chained = lines.filter((l) => l.hl);
     assert.equal(chained.length, 2, 'the two grandparent conclusions are lit, as one run');
     assert.ok(chained[0].bottom <= chained[1].top + 0.5 && lines.indexOf(chained[1]) - lines.indexOf(chained[0]) === 1, 'and they are next to each other');
     assertOneBoxPerRun(lines, 'a rule pointed at');
-    await page.hover(5, 5);
+    await page.run(`window.postMessage({ type: 'erb-lit', key: '' }, location.origin); true`);
     await page.until(`!document.querySelector('.follows li.hl')`, 'nothing lit once the pointer has gone');
-    await page.run(`document.getElementById('town-open').click() || true`);
-    await page.until(`document.getElementById('town-pop').hidden`, 'The town pop-up, closed');
 
     // A click on a line's predicate picks that line, and it stays lit when the pointer goes; a click on another picks that one instead.
     lines = await page.run(LINES);

@@ -14,30 +14,28 @@ const centre = (selector) => `(() => { const r = document.querySelector('${selec
 
 // An arrow drawn from somebody's ring and dropped on the empty canvas offers the people who could join the town (owner, 2026-12-13): the one picked joins, and the
 // menu of what links the two comes next, as for an arrow dropped on somebody who is there.
-test('an arrow dropped on the empty canvas offers the people who could join, and the one picked is linked from where it was drawn', async () => {
+test('an arrow dropped on the empty canvas opens the Town panel over the street at the avatars, and the one picked is linked from where it was drawn', async () => {
   const app = await startApp({ engine: 'typescript', port: PORT + 1 });
-  const page = await openPage(`http://127.0.0.1:${PORT + 1}/sdlaf.html?frame=graph&backend=typescript`);
+  const page = await openPage(`http://127.0.0.1:${PORT + 1}/v2/?stop=southpark`);
+  const g = (expression) => `(() => { const f = document.getElementById('stop-town'), d = f.contentDocument, o = f.getBoundingClientRect(); return d && d.readyState === 'complete' ? (${expression}) : null; })()`;
   try {
-    await page.size(1300, 1100);
-    await page.until(`document.querySelector('#graph [data-node="Randy"]')`, 'the graph');
+    await page.size(1500, 1000);
+    await page.until(g(`!!d.querySelector('#graph [data-node="Randy"]')`), 'the graph');
     const view = await app.api('GET', '/api/sdlaf');
     const worn = new Set(view.tables.Individuals.rows.map((r) => r.Portrait).filter(Boolean));
     const first = view.tables.Portraits.rows.find((r) => !worn.has(r.PortraitId)).PortraitId;
     const name = first.replace(/([a-z0-9])([A-Z])/g, '$1 $2');
-    const [rx, ry] = await page.run(`(() => { const r = document.querySelector('#graph [data-link-from="Randy"]').getBoundingClientRect(); return [r.left + 1, r.top + r.height / 2]; })()`);
-    const [tx, ty] = await page.run(`(() => { const r = document.getElementById('graph').getBoundingClientRect(); return [r.right - 30, r.top + 30]; })()`);
-    assert.equal(await page.run(`document.elementFromPoint(${tx}, ${ty}).closest('[data-node]')`), null, 'the place it is dropped on is empty canvas');
+    const [rx, ry] = await page.run(g(`(() => { const r = d.querySelector('#graph [data-link-from="Randy"]').getBoundingClientRect(); return [o.left + r.left + 1, o.top + r.top + r.height / 2]; })()`));
+    const [tx, ty] = await page.run(g(`(() => { const r = d.getElementById('graph').getBoundingClientRect(); return [o.left + r.right - 30, o.top + r.top + 30]; })()`));
     await page.drag(rx, ry, tx, ty);
-    await page.until(`document.getElementById('town-pop') && !document.getElementById('town-pop').hidden && document.querySelector('#town-pop .avatar-cell:not([disabled])')`, 'the people who could join are offered, in the pop-up\'s avatars');
-    // Dropped near the right edge of the frame, the pop-up is still whole: it is not clipped there (owner, 2026-12-13: "it gets clipped on the right").
-    const box = await page.run(`(() => { const r = document.getElementById('town-pop').getBoundingClientRect(); return [r.left, r.right, window.innerWidth]; })()`);
-    assert.ok(box[0] >= 0 && box[1] <= box[2] + 1, `the pop-up lies inside the frame (left ${box[0]}, right ${box[1]}, frame ${box[2]})`);
-    await page.run(`document.querySelector('#town-pop details[data-sec="avatars"]').scrollIntoView(); true`);
-    const [px, py] = await page.run(centre(`#town-pop .avatar-cell[data-join="${first}"]`));
+    await page.until(`getComputedStyle(document.getElementById('stop-panel')).visibility === 'visible'`, 'the Town panel opens, over the street');
+    const panel = (expression) => `(() => { const f = document.getElementById('stop-panel'), d = f.contentDocument, o = f.getBoundingClientRect(); return d && d.readyState === 'complete' ? (${expression}) : null; })()`;
+    await page.until(panel(`!!d.querySelector('#town-pop .avatar-cell[data-join="${first}"]:not([disabled])')`), 'the people who could join are offered, in the avatars');
+    const [px, py] = await page.run(panel(`(() => { const e = d.querySelector('#town-pop .avatar-cell[data-join="${first}"]'); e.scrollIntoView({ block: 'center' }); const r = e.getBoundingClientRect(); return [o.left + r.left + r.width / 2, o.top + r.top + r.height / 2]; })()`));
     await page.click(px, py);
-    await page.until(`document.querySelector('#graph [data-node="${first}"]')`, `${name} joins`);
-    await page.until(`(() => { const m = document.getElementById('link-menu'); return m && !m.hidden && m.textContent.includes('${name}') && m.textContent.includes('Randy'); })()`, 'and the menu of what links Randy and them comes next');
-
+    await page.until(g(`!!d.querySelector('#graph [data-node="${first}"]')`), `${name} joins`);
+    await page.until(g(`(() => { const m = d.getElementById('link-menu'); return m && !m.hidden && m.textContent.includes('${name}') && m.textContent.includes('Randy'); })()`), 'and the menu of what links Randy and them comes next, on the graph');
+    assert.equal(await page.run(`getComputedStyle(document.getElementById('stop-panel')).visibility`), 'hidden', 'the panel goes: it was for this one person');
   } finally { await page.close(); app.stop(); }
 });
 

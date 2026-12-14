@@ -17,7 +17,7 @@
   // The line returns to its first stop after its last.
   const next = stops[(stops.indexOf(stop) + 1) % stops.length];
 
-  const frames = [$('stop-editor'), $('stop-town')];
+  const frames = [$('stop-editor'), $('stop-town'), $('stop-panel')];
   let timed = false;                   // the left side has said how long its engine took
   const tell = (message, except) => { for (const f of frames) if (f.contentWindow && f.contentWindow !== except) f.contentWindow.postMessage(message, location.origin); };
   const H = window.RulebookAdmin.header({
@@ -38,10 +38,44 @@
     if (e.origin === location.origin && e.data?.type === 'erb-select') return tell(e.data, e.source);
     // The links the town's graph asks the page beside it to draw (the street does): a name or a predicate pointed at, lines marked.
     if (e.origin === location.origin && e.data?.type === 'erb-links') return tell(e.data, e.source);
+    // The Town panel: its button says what the panel tells it (the version, and the unsaved count); it opens over this side and goes with its button, Escape, or a click on
+    // anything else; an arrow the graph dropped on nothing opens it at the avatars, and the person who joins is told to the graph, which asks which link it is.
+    if (e.origin === location.origin && e.data?.type === 'erb-lit') return tell(e.data, e.source);
+    if (e.origin === location.origin && e.data?.type === 'erb-town-label') return townLabel(e.data);
+    if (e.origin === location.origin && e.data?.type === 'erb-town-open') return openPanel(e.data.section, e.data.from);
+    if (e.origin === location.origin && e.data?.type === 'erb-town-close') return closePanel();
+    if (e.origin === location.origin && e.data?.type === 'erb-person-added') { closePanel(); return $('stop-town').contentWindow?.postMessage(e.data, location.origin); }
+    if (e.origin === location.origin && e.data?.type === 'erb-pointer' && e.source !== $('stop-panel').contentWindow) return closePanel();
     if (e.origin !== location.origin || e.data?.type !== 'erb-changed') return;
     tell({ type: 'erb-look', force: !!e.data.reload }, e.source);
     H.look();
   });
+
+  const panel = $('stop-panel'), button = $('town-button');
+  let panelOpen = false;
+  function townLabel(d) {
+    button.hidden = false;
+    button.innerHTML = `${esc(d.text)} ${panelOpen ? '×' : '▾'}${d.unsaved ? `<span class="badge">${d.unsaved > 10 ? '10+' : d.unsaved}</span>` : ''}`;
+    button.classList.toggle('dirty', d.unsaved > 0);
+    button.title = d.title;
+    button.dataset.unsaved = String(d.unsaved);
+    townLabel.last = d;
+  }
+  function openPanel(section = null, from = null) {
+    panelOpen = true; panel.classList.add('open'); button.setAttribute('aria-expanded', 'true');
+    if (townLabel.last) townLabel(townLabel.last);
+    panel.contentWindow?.postMessage({ type: 'erb-town-open', section, from }, location.origin);
+  }
+  function closePanel() {
+    if (!panelOpen) return;
+    panelOpen = false; panel.classList.remove('open'); button.setAttribute('aria-expanded', 'false');
+    if (townLabel.last) townLabel(townLabel.last);
+    button.focus?.();
+  }
+  button.addEventListener('click', () => (panelOpen ? closePanel() : openPanel()));
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closePanel(); });
+  panel.src = '/v1/sdlaf.html?frame=town';
+  panel.title = 'Town';
 
   const { texts } = await H.ready;
   const T = H.T;

@@ -116,3 +116,14 @@ body[data-max="left"] #stop-right, body[data-max="right"] #stop-left, body[data-
 .chat-pop iframe { display: block; width: 100%; height: 100%; border: 0; background: var(--panel); }
 @media (max-width: 1080px) { .chat-wrap .chat-open .long { display: none; } .chat-wrap .chat-open { padding: 4px 9px; } }
 @media (max-width: 760px) { .band .steps.line .line-stops { flex: 1 1 auto; } }
+
+/* The Town panel over the left side (the street's): a frame of the graph's page in ?frame=town, kept loaded; its button top left (over the street's corner; in the line of a stop's own label elsewhere). */
+#stop-left { position: relative; }
+.stop-panel { position: absolute; inset: 0; z-index: 7; width: 100%; height: 100%; border: 0; background: var(--panel, #fff); visibility: hidden; pointer-events: none; }
+.stop-panel.open { visibility: visible; pointer-events: auto; }
+.town-button { position: absolute; top: 8px; left: 10px; z-index: 9; padding: 5px 12px; border-radius: 999px; border: 1.5px solid #1c2a3a; background: #fff; color: #1c2a3a; font: 600 0.85rem/1.2 Figtree, system-ui, sans-serif; cursor: pointer; box-shadow: 0 2px 6px rgb(0 0 0 / 0.2); }
+.town-button[hidden] { display: none; }
+.town-button.dirty { border-style: dashed; }
+.town-button[aria-expanded="true"] { background: #1c2a3a; color: #fff; }
+.town-button .badge { margin-left: 6px; padding: 0 6px; border-radius: 999px; background: #b42318; color: #fff; font-size: 0.7rem; font-weight: 700; }
+#stop-left:not(.own-label) .town-button { left: auto; right: 72px; top: 6px; }

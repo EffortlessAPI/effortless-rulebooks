@@ -85,14 +85,11 @@ test('Pull facts takes only the kinds ticked (school attendance, and nothing els
 
 test('the pop-up: big setting slider, versions, avatars that add a person and go grey, picks with definitions on hover, and no street switches in it', async () => {
   const app = await startApp({ engine: 'typescript', port: PORT + 3 });
-  const page = await openPage(`http://127.0.0.1:${PORT + 3}/sdlaf.html?frame=graph&backend=typescript`);
+  const page = await openPage(`http://127.0.0.1:${PORT + 3}/sdlaf.html?frame=town&backend=typescript`);
   try {
     await page.size(700, 1100);
-    await page.until(`document.querySelector('#graph [data-node="Randy"]') && document.getElementById('town-open')`, 'the graph');
-    assert.deepEqual(await page.run(`[...document.querySelectorAll('#graph-bar > .join-wrap > button, #graph-bar > button')].map((b) => b.id || b.dataset.pop)`), ['town-open', 'help'], 'two controls on the bar: the pop-up and the how-to');
-    assert.match(await page.run(`document.getElementById('town-open').textContent`), /Town v1/);
-    await page.run(`document.getElementById('town-open').click()`);
-    await page.until(`document.querySelectorAll('#town-pop .avatar-cell').length > 5 && document.querySelector('#town-pop .vrow')`, 'the pop-up, with its avatars and versions');
+    await page.until(`document.querySelector('#town-pop .pick-group') && document.querySelector('#town-pop .town-num')`, 'the graph');
+        await page.until(`document.querySelectorAll('#town-pop .avatar-cell').length > 5 && document.querySelector('#town-pop .vrow')`, 'the pop-up, with its avatars and versions');
     assert.equal(await page.run(`!!document.querySelector('#town-pop input[data-feature]')`), false, 'what the street draws is not here');
     assert.equal(await page.run(`document.querySelectorAll('#town-pop input[data-define]').length`), 15, 'every relationship is a switch');
     assert.equal(await page.run(`document.querySelectorAll('#town-pop input[data-rule]').length`), 8 + 3, 'her rules, ours and the three defined classes');
@@ -119,14 +116,13 @@ test('the pop-up: big setting slider, versions, avatars that add a person and go
     assert.match(await page.run(`document.querySelector('#town-pop .avatar-cell[data-join="${free}"]').title`), /^Add /);
     await page.run(`document.querySelector('#town-pop .avatar-cell[data-join="${free}"]').click()`);
     await page.until(`document.querySelector('#town-pop .avatar-cell[data-join="${free}"]')?.disabled && document.querySelector('#graph [data-node="${free}"]')`, `${free} is in town and the cell is disabled`);
-    assert.equal(await page.run(`document.getElementById('town-pop').hidden`), false, 'the pop-up stays open');
 
     // an unsaved row appears with the name field; Save keeps it as v2
     await page.until(`document.getElementById('town-save-name') && document.getElementById('town-save')`, 'the unsaved row');
     assert.ok((await page.run(`document.querySelectorAll('#town-pop .vrow[data-version] [data-switch]').length`)) >= 1);
     assert.equal(await page.run(`[...document.querySelectorAll('#town-pop .vrow[data-version] [data-switch]')].every((b) => b.getAttribute('aria-disabled') === 'true' || b.disabled)`), true, 'the other versions wait for a save or a discard');
     await page.run(`(() => { const n = document.getElementById('town-save-name'); n.value = 'Four to a big school'; n.dispatchEvent(new Event('input', { bubbles: true })); document.getElementById('town-save').click(); return true; })()`);
-    await page.until(`!document.getElementById('town-save-name') && /Town v2/.test(document.getElementById('town-open').textContent)`, 'saved as version 2');
+    await page.until(`!document.getElementById('town-save-name') && document.querySelector('#town-pop .vrow.here')?.dataset.version === '2'`, 'saved as version 2');
 
     // pulling facts: the chooser lists the kinds of v1's facts
     await page.run(`document.querySelector('#town-pop [data-pull="1"]').click()`);
@@ -141,12 +137,11 @@ test('the pop-up: big setting slider, versions, avatars that add a person and go
 // relationship's axiom row, and the rule's IsRequired), and a template lists only what differs from its PicksDefault.
 test('picks are grouped by rows; ticking a relationship switches on what it needs; All and None act on a group; templates follow their defaults for a new property', async () => {
   const app = await startApp({ engine: 'typescript', port: PORT + 4 });
-  const page = await openPage(`http://127.0.0.1:${PORT + 4}/sdlaf.html?frame=graph&backend=typescript`);
+  const page = await openPage(`http://127.0.0.1:${PORT + 4}/sdlaf.html?frame=town&backend=typescript`);
   try {
     await page.size(700, 1300);
-    await page.until(`document.querySelector('#graph [data-node="Randy"]') && document.getElementById('town-open')`, 'the graph');
-    await page.run(`document.getElementById('town-open').click()`);
-    await page.until(`document.querySelectorAll('#town-pop .pick-group').length === 4`, 'four groups of picks');
+    await page.until(`document.querySelector('#town-pop .pick-group') && document.querySelector('#town-pop .town-num')`, 'the graph');
+        await page.until(`document.querySelectorAll('#town-pop .pick-group').length === 4`, 'four groups of picks');
     const groups = await page.run(`[...document.querySelectorAll('#town-pop .pick-group')].map((g) => [g.dataset.group, g.querySelector('h4').firstChild.textContent.trim(), [...g.querySelectorAll('li')].length])`);
     assert.deepEqual(groups.map((g) => g.slice(0, 2)), [['family', 'Family'], ['friends', 'Friends and siblings'], ['school', 'School'], ['person', 'About a person']], 'the groups are the PickGroups rows, in their order');
     const friends = await page.run(`[...document.querySelectorAll('#town-pop .pick-group[data-group="friends"] input')].map((i) => i.dataset.define || i.dataset.rule)`);
@@ -203,4 +198,38 @@ test('a template lists only what differs from its default: a relationship an AI 
     assert.deepEqual(resets.map((r) => [r.id, r.picksDefault]), [['full-town', true], ['basic-town', false], ['empty-town', false]]);
     assert.ok(resets.find((r) => r.id === 'basic-town').picks.some((p) => p.kind === 'rule' && p.pick === 'inverse' && p.on), 'a template lists what it has on');
   } finally { app.stop(); }
+});
+
+// The Town panel is over the LEFT side of the stop (owner, 2026-12-13: "please move the town settings/versioning to the LEFT side of the screen"): the stop's page draws its
+// button over the street's corner and shows the panel's frame over that side, so the graph and the facts on the right stay in sight; the panel tells the button what to say.
+test('the stop page has a Town button over the street; the panel opens over the left side only, goes with Escape and a click elsewhere, and the graph bar has only the ?', async () => {
+  const app = await startApp({ engine: 'typescript', port: PORT + 6 });
+  const page = await openPage(`http://127.0.0.1:${PORT + 6}/v2/?stop=southpark`);
+  try {
+    await page.size(1500, 900);
+    await page.until(`document.getElementById('town-button') && !document.getElementById('town-button').hidden && /Town v1/.test(document.getElementById('town-button').textContent)`, 'the Town button, with the version the panel told it');
+    const box = (sel) => page.run(`(() => { const r = document.querySelector('${sel}').getBoundingClientRect(); return [r.left, r.right, r.top, r.bottom]; })()`);
+    const [b, left] = [await box('#town-button'), await box('#stop-left')];
+    assert.ok(b[0] >= left[0] && b[1] <= left[1] && b[2] < left[2] + 80, `the button is over the street's top left (${b} in ${left})`);
+    assert.equal(await page.run(`getComputedStyle(document.getElementById('stop-panel')).visibility`), 'hidden', 'the panel is closed until asked for');
+    await page.until(`document.getElementById('stop-town').contentDocument.querySelector('#graph-bar button')`, 'the graph bar');
+    assert.deepEqual(await page.run(`[...document.getElementById('stop-town').contentDocument.querySelectorAll('#graph-bar button')].map((x) => x.dataset.pop)`), ['help'], 'the graph bar has only the ?');
+    await page.run(`document.getElementById('town-button').click()`);
+    await page.until(`getComputedStyle(document.getElementById('stop-panel')).visibility === 'visible'`, 'open');
+    const [p, right] = [await box('#stop-panel'), await box('#stop-right')];
+    assert.ok(p[1] <= right[0] + 2, `the panel stays on the left: it ends where the graph begins (${p} vs ${right})`);
+    assert.equal(await page.run(`document.getElementById('town-button').getAttribute('aria-expanded')`), 'true');
+    assert.ok(await page.run(`document.getElementById('stop-panel').contentDocument.querySelectorAll('.pick-group').length === 4`), 'the picks are in it');
+    // ticking in the panel changes the graph beside it (no reload)
+    await page.run(`document.getElementById('stop-panel').contentDocument.querySelector('input[data-rule="InverseIsOn"]').click()`);
+    await page.until(`document.getElementById('town-button').dataset.unsaved !== '0'`, 'the button counts the unsaved change');
+    // Escape closes it
+    await page.run(`document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' })); true`);
+    await page.until(`getComputedStyle(document.getElementById('stop-panel')).visibility === 'hidden'`, 'closed by Escape');
+    // a click on the graph closes it too
+    await page.run(`document.getElementById('town-button').click()`);
+    await page.until(`getComputedStyle(document.getElementById('stop-panel')).visibility === 'visible'`, 'open again');
+    await page.run(`document.getElementById('stop-town').contentDocument.body.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true })); true`);
+    await page.until(`getComputedStyle(document.getElementById('stop-panel')).visibility === 'hidden'`, 'closed by a click on the graph');
+  } finally { await page.close(); app.stop(); }
 });

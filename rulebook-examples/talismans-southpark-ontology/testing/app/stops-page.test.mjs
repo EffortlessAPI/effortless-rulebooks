@@ -362,10 +362,8 @@ test('the graph beside a stop: from blank, an arrow drawn from a ring states a l
     // follows is a list of small labels beside the graph, there only while something follows.
     const shown = (selector) => town(`getComputedStyle(d.querySelector('${selector}')).display !== 'none'`);
     // (since 2026-12-13 they are in The town pop-up, with the properties and the resets)
-    await page.run(town(`d.getElementById('town-open').click() || true`));
-    assert.equal(await page.run(town(`d.querySelectorAll('#town-pop li[data-light^="rule:"]').length`)), 8, 'the rule switches are in The town pop-up, each in its group');
-    assert.ok(await page.run(town(`[...d.querySelectorAll('#rules label.row:has([data-rule])')].every((l) => l.title.length > 20)`)), 'each rule says what it does on hover');
-    await page.run(town(`d.getElementById('town-open').click() || true`));        // and closed again
+    await page.until(inFrame('stop-panel', `d.querySelectorAll('#town-pop li[data-light^="rule:"]').length === 8`), 'the rule switches are in the Town panel over the street, each in its group');
+    assert.ok(await page.run(inFrame('stop-panel', `[...d.querySelectorAll('#town-pop li[data-light^="rule:"] label.row')].every((l) => l.title.length > 20)`)), 'each rule says what it does on hover');
     assert.equal(await page.run(town(`d.querySelectorAll('#inferences li[data-light]').length`)), 0, 'nothing follows yet');
     const room = await page.run(town(`(() => { const g = d.getElementById('graph').getBoundingClientRect(); return [Math.round(g.top), Math.round(g.height)]; })()`));
     assert.ok(room[0] < 140 && room[1] >= 280, `the graph is at the top with its room, however short the frame (top, height: ${room})`);

@@ -27,7 +27,10 @@
   // ?frame=tables  the whole model as the Postgres stop shows it: one table at a time, picked from a list, with
   //                the candidate rows nothing uses left out until asked for.
   const FRAMED = new URLSearchParams(location.search).get('frame');
-  const GRAPH = FRAMED === 'graph', TABLES = FRAMED === 'tables', CARD = FRAMED === 'card';   // card: one individual's card, alone, in a frame of another page (the street's)
+  const GRAPH = FRAMED === 'graph', TABLES = FRAMED === 'tables', CARD = FRAMED === 'card';
+  // ?frame=town: the Town panel alone (what the town runs, who is in it, which version it is), in a frame the stop's page puts over the street's side so the graph and
+  // the facts beside it stay visible while a box is ticked (owner, 2026-12-13: "please move the town settings/versioning to the LEFT side of the screen").
+  const TOWN = FRAMED === 'town', PANEL = GRAPH || TOWN;   // card: one individual's card, alone, in a frame of another page (the street's)
   if (TABLES) tab = 'model';
   let shownTable = window.RulebookAdmin.recall('town:@table') || null;                         // ?frame=tables: the table in view
   let onlyUsed = true;                           // ?frame=tables: candidate rows nothing uses are left out
@@ -96,7 +99,7 @@
       V = r.view;
       render();
       await H.refresh();   // the bar's count of what is unsaved
-      if (GRAPH && document.getElementById('town-pop') && !document.getElementById('town-pop').hidden) await loadVersions();      // and the pop-up's unsaved row
+      if (TOWN) await loadVersions();      // and the panel's unsaved row
     } catch (e) { console.error(e); say(e.message, true); await load(); }
   }
   // A new property of the town, added on a card: her ontology's own way of adding one (the concept form's column, for a
@@ -119,6 +122,7 @@
   async function load() {
     V = await api('GET', '/api/sdlaf');
     render();
+    if (TOWN && !load.versions) { load.versions = true; loadVersions(); }
   }
 
   // ---- which rule answers for a conclusion, and which count of the town rolls it up: both are
@@ -601,9 +605,8 @@
     if (GRAPH && !document.getElementById('graph-bar')) {
       const bar = document.createElement('div');
       bar.id = 'graph-bar'; bar.className = 'graph-bar';
-      // Two controls (owner, 2026-12-13): the town's one pop-up, named for the version the rows are at, and the how-to.
-      bar.innerHTML = `<span class="join-wrap"><button type="button" id="town-open" class="small town-btn" aria-expanded="false" aria-controls="town-pop"></button><div id="town-pop" class="join-pop town-pop" hidden></div></span>` +
-        `<button type="button" class="pop-open quiet" data-pop="help" aria-expanded="false" title="${esc(T('pop-help'))}" aria-label="${esc(T('pop-help'))}">?</button>`;
+      // Only the how-to is left on the graph's bar: the Town panel is over the street's side (owner, 2026-12-13).
+      bar.innerHTML = `<button type="button" class="pop-open quiet" data-pop="help" aria-expanded="false" title="${esc(T('pop-help'))}" aria-label="${esc(T('pop-help'))}">?</button>`;
       $('headline').after(bar);
     }
     // A contradiction is an alarm; so is a conclusion the rounds did not reach (a pending pattern's count), never passed over.
@@ -618,14 +621,14 @@
         return `<span class="effect${o.Kind === 'contradiction' ? ' clash' : ''}${n > 0 ? ' some' : ''}" title="${esc(count ? count.description : '')}">${n === null ? '' : `<b>${townCount(count.name, esc(n))}</b> `}${esc(classText(o))}</span>`;
       }).join('');
       // Its hover: what the rule does, and (beside a stop) the relationships it touches: the ERBTables rows where its AxiomColumn is set.
-      const touches = GRAPH && !isBlank(p.AxiomColumn) ? table('ERBTables').rows.filter((r) => String(p.AxiomColumn).split(/,\s*/).some((c) => !isBlank(r[c]) && r[c] !== false)).map((r) => r.OntologyLabel || r.TableName) : [];
+      const touches = PANEL && !isBlank(p.AxiomColumn) ? table('ERBTables').rows.filter((r) => String(p.AxiomColumn).split(/,\s*/).some((c) => !isBlank(r[c]) && r[c] !== false)).map((r) => r.OntologyLabel || r.TableName) : [];
       const hover = `${T('pick-kind-rule', { field: `${worldTable().name}.${p.ObjectField}` })} · ${f.description}${touches.length ? ` · ${T('town-reads', { what: touches.join(', ') })}` : ''}${templateLine('rule', p.Property)}`;
-      return `<li data-light="rule:${esc(p.Property)}"><label class="row" title="${esc(GRAPH ? hover : f.description)}"><input type="checkbox" data-rule="${esc(p.ObjectField)}" ${w[p.ObjectField] ? 'checked' : ''}>` +
+      return `<li data-light="rule:${esc(p.Property)}"><label class="row" title="${esc(PANEL ? hover : f.description)}"><input type="checkbox" data-rule="${esc(p.ObjectField)}" ${w[p.ObjectField] ? 'checked' : ''}>` +
         `<span><span class="rule-name">${esc(p.Wording)}</span><span class="rule-desc">${esc(f.description)}</span>` +
         `<span class="effects" aria-label="${esc(T('rule-effects', { rule: p.Wording }))}">${effects}</span></span></label></li>`;
     };
     ruleChipOf = ruleRow;      // the pop-up draws each rule's chip inside its group
-    if (GRAPH) renderTownPop();
+    if (TOWN) renderTownPop();
     // Her five rules, then the ones this rebuild added (the switch's own pattern row says which: IsAddition).
     const hers = kind('switch').filter((p) => p.IsAddition !== true), added = kind('switch').filter((p) => p.IsAddition === true);
     // The town's settings (FactPatterns kind setting: a stored value of the world row), each beside the classes it defines
@@ -640,7 +643,7 @@
     };
     $('rules').innerHTML = hers.map(ruleRow).join('') +
       (added.length ? `<li class="rules-added"><span>${esc(T('rules-added-title'))}</span></li>` + added.map(ruleRow).join('') : '') +
-      (!GRAPH && kind('setting').length ? `<li class="rules-added"><span>${esc(T('settings-title'))}</span></li>` + kind('setting').map(settingRow).join('') : '');
+      (!PANEL && kind('setting').length ? `<li class="rules-added"><span>${esc(T('settings-title'))}</span></li>` + kind('setting').map(settingRow).join('') : '');
 
     // The lists are in alphabetical order, by the sentence each says, so a fact is where you look for it.
     const alpha = (a, b) => a.sort.localeCompare(b.sort, undefined, { sensitivity: 'base', numeric: true });
@@ -733,7 +736,7 @@
     const made = edits.find((e) => e.op === 'insert' && e.table === things().name);
     if (!made) throw new Error(`${label} is in the town already`);
     made.values[portraitLink()] = portraitId;
-    return edit(edits).then(() => { say(T('join-done', { name: label })); if (from && at) linkMenu(from, id, at); });
+    return edit(edits).then(() => { say(T('join-done', { name: label })); if (TOWN && from) parent.postMessage({ type: 'erb-person-added', id, from }, location.origin); else if (from && at) linkMenu(from, id, at); });
   }
   // ---- the one pop-up beside a stop: Town v<n> (owner, 2026-12-13: "combine the whole 'the town' functionality along with the versioning ...
   // fewer buttons - and the whole process should be more coherent"). Everything that says what the town IS is in it, top to bottom: the
@@ -821,14 +824,15 @@
   }
   const townSection = (id, title, summary, body, extra = '') => `<details class="town-sec" data-sec="${id}"${townOpen.has(id) ? ' open' : ''}><summary><b>${esc(title)}</b> <span class="sum">${summary}</span>${extra}</summary><div class="sec-body">${body}</div></details>`;
   function renderTownPop() {
-    const pop = document.getElementById('town-pop'), open = document.getElementById('town-open');
-    if (!pop || !open) return;
+    let pop = document.getElementById('town-pop');
+    if (!pop && TOWN) { pop = document.createElement('div'); pop.id = 'town-pop'; pop.className = 'town-pop panel-page'; document.body.append(pop); }
+    if (!pop) return;
     const w = world(), fields = worldTable().fields, vv = versionsView;
     const number = vv ? vv.current : V.version ?? '';
     const total = vv ? vv.unsaved : 0;
-    open.innerHTML = `${esc(T('town-open', { number }))} ▾${total ? `<span class="badge">${total > 10 ? '10+' : total}</span>` : ''}`;
-    open.classList.toggle('dirty', total > 0);
-    open.title = T('town-open-title', { number, name: vv?.name ? ` · ${vv.name}` : '' });
+    // The stop's page draws the Town button; this frame tells it what to say (the version, and how many changes are unsaved).
+    const label = JSON.stringify([number, total, vv?.name ?? '']);
+    if (renderTownPop.told !== label) { renderTownPop.told = label; parent.postMessage({ type: 'erb-town-label', version: number, unsaved: total, name: vv?.name ?? '', text: T('town-button', { number }), title: T('town-open-title', { number, name: vv?.name ? ` · ${vv.name}` : '' }) }, location.origin); }
     // ① the one big setting: a slider from 1 to 5 (a value the rules read; the street's own input is the same cell)
     const settings = kind('setting').map((p) => {
       const f = fields.find((x) => x.name === p.ObjectField), value = Number(w[p.ObjectField] ?? 0);
@@ -905,13 +909,18 @@
     if (slot.childElementCount) { slot.innerHTML = ''; return; }
     window.RulebookAdmin.pullChooser({ mount: slot, version: v, T: H.T, api, onDone: async (r) => { slot.innerHTML = ''; await load(); await loadVersions(); await H.refresh(); say(r.message); } });
   }
-  function openTown(open = true, section = null) {
-    const pop = document.getElementById('town-pop'), btn = document.getElementById('town-open');
+  // The panel is the whole page of its frame: the stop's page shows and hides the frame, and tells it which section to scroll to (and who an arrow was drawn from).
+  function showSection(section) {
+    const pop = document.getElementById('town-pop');
     if (!pop) return;
-    pop.style.top = `${Math.round(btn.closest('.graph-bar').getBoundingClientRect().bottom + 6)}px`;
-    pop.hidden = !open; btn.setAttribute('aria-expanded', String(open));
-    if (open) { loadVersions(); if (section) { townOpen.add(section); const d = pop.querySelector(`details[data-sec="${section}"]`); if (d) { d.open = true; d.scrollIntoView({ block: 'start' }); } } }
+    loadVersions();
+    if (section) { townOpen.add(section); const d = pop.querySelector(`details[data-sec="${section}"]`); if (d) { d.open = true; d.scrollIntoView({ block: 'start' }); } }
   }
+  const closePanel = () => { joinFrom = null; parent.postMessage({ type: 'erb-town-close' }, location.origin); };
+  if (TOWN) window.addEventListener('message', (e) => {
+    if (e.origin !== location.origin) return;
+    if (e.data?.type === 'erb-town-open') { joinFrom = e.data.from ?? null; showSection(e.data.section ?? null); }
+  });
   // All or None for a group: every relationship, rule and defined class of it, in one change (All also switches on what the relationships need).
   function switchGroup(id, on) {
     const known = new Set(kind('groups').flatMap((p) => table(p.TableName).rows.map((r) => String(r[table(p.TableName).key]))));
@@ -931,13 +940,20 @@
     say('');
     try { const r = await fn(); await load(); await loadVersions(); await H.refresh(); if (r?.message) say(r.message); } catch (e) { console.error(e); say(e.message, true); await load(); await loadVersions(); }
   }
-  // An arrow dropped on the empty canvas: the pop-up opens at the avatars, and the one picked is linked from where the arrow was drawn.
+  // An arrow dropped on the empty canvas (the graph's frame): the stop's page opens the Town panel at the avatars, and when the one picked has joined it tells this frame,
+  // which then asks which link it is from where the arrow was drawn.
+  let pendingJoin = null;
   function offerJoin(from, e) {
     if (!joinable().length) return say(T('join-none'));
-    joinFrom = from; joinOpenedAt = performance.now();
-    openTown(true, 'avatars');
+    pendingJoin = { from, at: e };
+    parent.postMessage({ type: 'erb-town-open', section: 'avatars', from }, location.origin);
     return null;
   }
+  if (GRAPH) window.addEventListener('message', (e) => {
+    if (e.origin !== location.origin || e.data?.type !== 'erb-person-added' || !pendingJoin) return;
+    const { from, at } = pendingJoin; pendingJoin = null;
+    load().then(() => { if (person(e.data.id) && person(from)) linkMenu(from, e.data.id, at); });
+  });
   function everyoneLeaves() {
     const t = things();
     if (!t.rows.length) return null;
@@ -945,10 +961,8 @@
   }
   document.addEventListener('click', (e) => {
     const t = e.target, pop = document.getElementById('town-pop');
-    if (!pop) return null;
-    if (t.closest('#town-open')) { openTown(pop.hidden); return null; }
-    if (t.closest('#town-close')) { openTown(false); return null; }
-    if (!pop.hidden && !t.closest('#town-pop') && performance.now() - joinOpenedAt > 400) { openTown(false); return null; }
+    if (!pop || !TOWN) return null;
+    if (t.closest('#town-close')) { closePanel(); return null; }
     if (t.closest('#leave-all')) { e.preventDefault(); return everyoneLeaves(); }
     const sw = t.closest('[data-switch]'); if (sw && !sw.disabled) return townAct(() => api('POST', `/api/versions/${sw.dataset.switch}/switch`));
     const rs = t.closest('[data-reset]'); if (rs) return townAct(() => api('POST', `/api/town/reset/${encodeURIComponent(rs.dataset.reset)}`));
@@ -965,7 +979,7 @@
     if (item && !item.disabled) { const from = joinFrom; joinFrom = null; return join(item.getAttribute('data-join'), from, e); }
     return null;
   });
-  document.addEventListener('keydown', (e) => { const pop = document.getElementById('town-pop'); if (e.key === 'Escape' && pop && !pop.hidden) { joinFrom = null; openTown(false); } });
+  document.addEventListener('keydown', (e) => { if (TOWN && e.key === 'Escape') closePanel(); });
   function changePortrait(form) {
     const url = form.querySelector('input[type="text"]').value.trim();
     if (!url) return null;
@@ -1760,6 +1774,13 @@
     const key = e.target.closest?.('[data-light]')?.dataset.light || '';
     if (key === lightKey) return;
     lightKey = key;
+    // The Town panel is over the street's side: what it points at (a rule) is lit on the graph and in its lists, in the graph's frame.
+    if (TOWN) parent.postMessage({ type: 'erb-lit', key }, location.origin);
+    applyLight();
+  });
+  if (GRAPH) window.addEventListener('message', (e) => {
+    if (e.origin !== location.origin || e.data?.type !== 'erb-lit') return;
+    lightKey = String(e.data.key || '');
     applyLight();
   });
   // Beside a stop: the page on the other side may draw links between the individuals (the street does), and is told which

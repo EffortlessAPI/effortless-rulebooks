@@ -234,3 +234,24 @@ html.framed-editor:not(.show-id) #grid:not(:has(#new-row)) .pin-next { position:
 html.framed-editor:not(.show-id) #grid:not(:has(#new-row)) th.pin-next { z-index: 4; }
 /* the stripes of the Postgres stop's tables are see-through; a pinned cell must not be */
 html.framed-tables #model table.rows tbody tr:nth-child(even) td:first-child { background: color-mix(in srgb, var(--snow) 60%, var(--panel)); }
+
+/* ?frame=town: the Town panel alone, the whole page of its frame (the stop's page puts the frame over the street's side). Only the header's tray (what an action answered) and the panel are drawn. */
+html.framed-town, html.framed-town body { height: 100%; margin: 0; padding: 0; background: var(--panel); }
+html.framed-town body > *:not(#town-pop):not(#app-header):not(script) { display: none !important; }
+html.framed-town #town-pop { position: static; display: block; width: auto; max-width: none; max-height: none; height: auto; border: 0; border-radius: 0; box-shadow: none; padding: 52px 14px 24px; overflow: visible; }
+html.framed-town .town-head { display: none; }
+html.framed-town #town-pop[hidden] { display: block; }
+html.framed-town #app-header { position: sticky; top: 0; z-index: 3; }
+/* the rule and relationship chips in the Town panel are the same pills the graph's rule switches were */
+html.framed-town ul.rules { display: flex; flex-direction: row; flex-wrap: wrap; gap: 2px 4px; align-items: center; margin: 0; }
+html.framed-town ul.rules li { flex: none; }
+html.framed-town ul.rules li.rules-added { margin: 0 2px 0 4px; padding: 0; border: 0; font-size: 0.62rem; line-height: 1.15; max-width: 15em; }
+html.framed-town .rules label.row { height: auto; padding: 0 8px 0 6px; gap: 4px; border-radius: 999px; font-size: 0.74rem; line-height: 1.5; align-items: center; }
+html.framed-town .rules label.row > span { display: inline-flex; align-items: center; gap: 5px; }
+html.framed-town .rules .effects { display: inline-flex; gap: 3px; margin: 0; }
+html.framed-town .rules .effect { font-size: 0; padding: 0; border: 0; background: none; }
+html.framed-town .rules .effect:not(.some) { display: none; }
+html.framed-town .rules .effect b { font-size: 0.72rem; padding: 0 5px; border-radius: 999px; background: var(--fx); color: var(--on-accent); }
+html.framed-town .rules .effect.clash b { background: var(--alarm); }
+html.framed-town .rules .setting .setting-value { width: 3.6em; margin: 0 2px; padding: 0 4px; }
+html.framed-town .rules .rule-desc { display: none; }
