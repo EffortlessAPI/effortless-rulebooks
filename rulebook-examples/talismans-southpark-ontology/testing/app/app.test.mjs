@@ -134,20 +134,20 @@ for (const engine of ['typescript', 'owl', 'postgres']) {
     try {
       const { api } = app;
       // 1. A property the original page does not have, wired to the Symmetric rule by a row.
-      const made = await api('POST', '/api/admin/tables/Properties/rows', { PropertyId: 'isSiblingOf', Label: 'is sibling of', PropertyKind: 'object',
+      const made = await api('POST', '/api/admin/tables/Properties/rows', { PropertyId: 'isCousinOf', Label: 'is cousin of', PropertyKind: 'object',
         IsUserAddable: true, HasOneCurrentValue: false, IsSymmetric: true, SortOrder: 11 });
-      assert.equal(made.candidates.added, 42 + 42, 'a candidate fact for every ordered pair, and a symmetric application for each');
+      assert.equal(made.candidates.added, 56 + 56, 'a candidate fact for every ordered pair of the eight, and a symmetric application for each');
       let page = await api('GET', '/api/page');
-      assert.ok(page.properties.some((p) => p.label === 'is sibling of'), 'the Add fact form offers it');
+      assert.ok(page.properties.some((p) => p.label === 'is cousin of'), 'the Add fact form offers it');
       // 2. A fact with it, about a name the rulebook has never seen but a portrait answers to.
       await api('POST', '/api/rules/symmetric/switch', { on: true });
-      const added = await api('POST', '/api/facts', { subject: 'Stan', property: 'isSiblingOf', object: 'Kenny McCormick' });
+      const added = await api('POST', '/api/facts', { subject: 'Stan', property: 'isCousinOf', object: 'Kenny McCormick' });
       assert.equal(added.added, true);
       page = added.page;
       const kenny = page.things.find((t) => t.label === 'Kenny McCormick');
       assert.match(kenny.portrait_image, /Kenny-mccormick\.png/, 'the new thing found its portrait by name');
       const cards = page.conclusions.map((c) => `${c.target_subject_label} ${c.target_property_label} ${c.target_object_text} | ${c.card_text}`);
-      assert.ok(cards.includes('Kenny McCormick is sibling of Stan | Worked out by the symmetric rule from “Stan is sibling of Kenny McCormick”.'), cards.join('\n'));
+      assert.ok(cards.includes('Kenny McCormick is cousin of Stan | Worked out by the symmetric rule from “Stan is cousin of Kenny McCormick”.'), cards.join('\n'));
       // 3. Wording is a row too.
       await api('PATCH', '/api/admin/tables/FiringKinds/rows/symmetric', { Wording: 'both-ways rule' });
       page = await api('GET', '/api/page');
@@ -158,13 +158,13 @@ for (const engine of ['typescript', 'owl', 'postgres']) {
       assert.ok(saved.rows > 100);
       assert.equal(saved.version, version + 1, 'Save answers with the version it made');
       assert.equal((await api('GET', '/api/page')).version, version + 1, 'and the page shows it');
-      assert.equal(JSON.parse(fs.readFileSync(file, 'utf8')).Properties.data.some((p) => p.PropertyId === 'isSiblingOf'), false, 'the rulebook file is not written');
-      await api('POST', '/api/rules/inverse/switch', { on: true });
+      assert.equal(JSON.parse(fs.readFileSync(file, 'utf8')).Properties.data.some((p) => p.PropertyId === 'isCousinOf'), false, 'the rulebook file is not written');
+      await api('POST', '/api/rules/inverse/switch', { on: false });   // (on in version 1)
       assert.equal((await api('GET', '/api/admin/changes')).changes.total, 1);
       await api('POST', '/api/admin/discard');
       page = await api('GET', '/api/page');
       assert.equal(page.unsaved, 0);
-      assert.ok(page.properties.some((p) => p.label === 'is sibling of'), 'the saved property is still there');
+      assert.ok(page.properties.some((p) => p.label === 'is cousin of'), 'the saved property is still there');
       assert.equal(page.rules.find((r) => r.rule_id === 'inverse').is_enabled, false);
       // 5. Every available engine still agrees on every computed value, by the harness's rule.
       const compared = await api('POST', '/api/conformance');
