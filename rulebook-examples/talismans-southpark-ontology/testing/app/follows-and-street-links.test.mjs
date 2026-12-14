@@ -250,3 +250,28 @@ test('a person picked on the graph is underlined by name in the lists, as a name
     assert.deepEqual(all.filter((n) => n.picked), [], 'nobody is underlined when nobody is picked');
   } finally { await page.close(); app.stop(); }
 });
+
+// Owner, 2026-12-13: "when selecting a node on the graph - it needs to mirror the same selection of nodes and edges in the street view as in the graph itself" and "Why are the
+// childof links showing up when the child of feature is turned off?": the one picked and whoever they are linked to stay in view on the street, the rest step back as they do on the
+// graph; and what a rule would conclude about a relationship that is switched off is drawn on neither side.
+test('a person picked on the graph is picked on the street too (the rest step back), and a relationship that is off has no links, concluded or stated', async () => {
+  const app = await startApp({ engine: 'typescript', port: PORT + 1 });
+  await app.api('POST', '/api/rules/inverse/switch', { on: true });
+  await app.api('POST', '/api/sdlaf/edit', { edits: [{ op: 'patch', table: 'PropertyDefinitions', key: 'isChildOf', values: { IsDefined: false } }] });
+  const page = await openPage(`http://127.0.0.1:${PORT + 1}/v2/?stop=southpark`, { timeoutMs: 40000 });
+  const town = `document.getElementById('stop-town').contentDocument`, street = `document.getElementById('stop-editor').contentWindow`;
+  const at = (selector) => page.run(`(() => { const el = ${town}.querySelector(${JSON.stringify(selector)}); const f = document.getElementById('stop-town').getBoundingClientRect(), r = el.getBoundingClientRect(); return [f.x + r.x + r.width / 2, f.y + r.y + r.height / 2]; })()`);
+  try {
+    await page.size(1600, 900);
+    await page.until(`${town}?.querySelector('#graph [data-node="Shelly"]') && ${street}.street?.plan()?.people.length`, 'the graph and the street');
+    assert.equal(await page.run(`[...${town}.querySelectorAll('#graph .edge-label, #graph text')].some((t) => /is child of/.test(t.textContent))`), false, 'no "is child of" on the graph while that relationship is off');
+    const shelly = await at('#graph [data-node="Shelly"] circle.shape');
+    await page.click(shelly[0], shelly[1]);
+    await page.until(`${street}.document.querySelectorAll('.person.stepback').length > 0`, 'the others step back on the street');
+    assert.equal(await page.run(`${street}.document.querySelector('.person[data-person="Shelly"]').classList.contains('stepback')`), false, 'the one picked stays in view');
+    const linked = await page.run(`${street}.street.related().flatMap((l) => [l.s, l.o])`);
+    for (const id of linked) assert.equal(await page.run(`${street}.document.querySelector('.person[data-person="${id}"]')?.classList.contains('stepback') ?? false`), false, `${id} is linked to Shelly, so stays in view`);
+    await page.click(shelly[0], shelly[1]);
+    await page.until(`${street}.document.querySelectorAll('.person.stepback').length === 0`, 'let go: everybody is back');
+  } finally { await page.close(); app.stop(); }
+});

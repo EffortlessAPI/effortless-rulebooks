@@ -59,7 +59,9 @@
   function townLabel(d) { townLabel.last = d; }
   function place() {
     const band = document.getElementById('app-header');
-    panel.style.top = `${Math.max(0, Math.round((band ? band.getBoundingClientRect().bottom : 0)) + 4)}px`;
+    const top = Math.max(0, Math.round((band ? band.getBoundingClientRect().bottom : 0)) + 4);
+    panel.style.top = `${top}px`;
+    panel.style.height = `${Math.max(240, window.innerHeight - top - 12)}px`;     // (a frame is not stretched by top and bottom)
   }
   function mark() {
     const v = versionLink();

@@ -175,3 +175,6 @@ html:not(.in-frame) .street-settings { right: 10px; }
 .wall-clock { position: relative; }
 .clock-speed { position: absolute; left: 50%; bottom: -9px; transform: translateX(-50%); padding: 0 6px; border-radius: 999px; background: #4b32c3; color: #fff; border: 1.5px solid #fff; font: 700 11px/15px Figtree, system-ui, sans-serif; white-space: nowrap; }
 .clock-speed[hidden] { display: none; }
+
+/* The graph steps back whoever is not the one picked or linked to them; the street does the same. */
+.person.stepback, .school.stepback, .building.stepback { opacity: 0.3; }

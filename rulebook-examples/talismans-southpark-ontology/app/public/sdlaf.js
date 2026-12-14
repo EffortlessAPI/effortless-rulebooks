@@ -162,6 +162,8 @@
           if (state === 'stated') { if (r[p.PropertyField] !== p.Property) continue; }
           else { const l = links.get(r[p.PropertyField]); if (!l) continue; q = { ...p, Property: l.Property, Wording: l.Wording, InverseWording: l.InverseWording }; }
         }
+        // A relationship that is switched off is not in the town: what a rule would conclude about it is not drawn either (the pages check what is on).
+        if (!isDefined(q.Property)) continue;
         const s = String(r[p.SubjectField]), o = String(r[p.ObjectField]), id = factId(s, q.Property, o);
         facts.push({ id, state, p: q, key: r[t.key], s, o, bad: clashing.has(id), rules: state === 'concluded' ? rulesOf.get(p.FactPatternId) : [] });
       }
@@ -177,7 +179,9 @@
     return { c, state, conclusion, rules: state === 'concluded' ? F.rulesOf.get(conclusion.FactPatternId) : [] };
   }),
   // A class the town defines (FactPatterns kind defined): concluded by its formula, never stated, and only shown while it holds.
-  ...kind('defined').filter((c) => row[c.FlagField] === true).map((c) => ({ c, state: 'defined', conclusion: c, rules: [] }))];
+  ...kind('defined').filter((c) => row[c.FlagField] === true && classOn(c)).map((c) => ({ c, state: 'defined', conclusion: c, rules: [] }))];
+  // A class the town works out is computed from the facts whatever any switch says; the pages show it only while its switch (a field of the world row) is on.
+  const classOn = (c) => isBlank(c.SwitchField) || world()?.[c.SwitchField] !== false;
   const className = (c) => worded(`class-name-${c.ObjectClass}`, c.ObjectClass);
   const clashesOf = (id) => F.clashes.filter((c) => c.s === id || c.o === id);
 
@@ -703,7 +707,7 @@
     $('inferences').innerHTML = [...clashes, ...concluded].join('') || `<li class="none">${esc(T('none-concluded'))}</li>`;
     // What the town defines (FactPatterns kind defined: a class its own formulas decide, never stated and never concluded
     // by a rule): each individual that is one now, as a sentence of its own, under What follows.
-    const defined = kind('defined').flatMap((c) => things().rows.filter((r) => r[c.FlagField] === true).map((r) => {
+    const defined = kind('defined').filter(classOn).flatMap((c) => things().rows.filter((r) => r[c.FlagField] === true).map((r) => {
       const id = String(r[things().key]);
       // How: the field the town's rulebook decides it by, as the rulebook describes it (hover, after a pause).
       const how = table(c.TableName).fields.find((f) => f.name === c.FlagField)?.description ?? '';
@@ -2024,10 +2028,12 @@
     if (pointedAt?.who) who.add(pointedAt.who);
     if (pointedAt?.fact) facts.add(pointedAt.fact);
     const links = F.facts.filter((f) => facts.has(f.id) || who.has(f.s) || who.has(f.o)).map((f) => ({ id: f.id, s: f.s, o: f.o, words: f.p.Wording, state: f.state, bad: !!f.bad }));
-    const said = JSON.stringify(links);
+    // What the graph marks (the person picked and who they are linked to; the rest step back) is marked the same way on the other side.
+    const focus = selected && !(G && G.classes.has(selected)) ? [...new Set([selected, ...F.facts.filter((f) => f.s === selected || f.o === selected).flatMap((f) => [f.s, f.o])])] : null;
+    const said = JSON.stringify([links, focus]);
     if (said === toldBeside) return;
     toldBeside = said;
-    parent.postMessage({ type: 'erb-links', links }, location.origin);
+    parent.postMessage({ type: 'erb-links', links, focus }, location.origin);
   }
   if (GRAPH) document.addEventListener('pointerout', (e) => { if (!e.relatedTarget) { pointedAt = null; tellBeside(); } });       // the pointer left this side
   if (GRAPH) {

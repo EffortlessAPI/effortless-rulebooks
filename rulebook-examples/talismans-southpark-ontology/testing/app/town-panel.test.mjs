@@ -228,6 +228,7 @@ test('the header\'s version opens the Town panel from the top right (the street 
     await page.until(`getComputedStyle(document.getElementById('stop-panel')).visibility === 'visible'`, 'open');
     const [p, hdr] = [await box('#stop-panel'), await box('#app-header')];
     assert.ok(p[1] >= 1500 - 40 && p[2] >= hdr[3], `the panel drops from the top right, under the header (${p} under ${hdr})`);
+    assert.ok(p[3] - p[2] >= 600, `the panel has the room under the header, not a squished strip (${p[3] - p[2]} px high)`);
     assert.equal(await page.run(`document.getElementById('version').getAttribute('aria-expanded')`), 'true');
     assert.ok(await page.run(`document.getElementById('stop-panel').contentDocument.querySelectorAll('.pick-group').length === 4`), 'the picks are in it');
     await page.until(`document.getElementById('stop-panel').contentDocument.querySelectorAll('[data-switch]').length >= 1`, 'and the versions');

@@ -894,9 +894,13 @@
   // stated link solid, a concluded one dashed, a contradiction red, and several between the same two fanned apart. The links are the
   // graph's own facts, handed over with the message: the street works none of them out.
   let related = null;
-  function showRelated(links) {
+  function showRelated(links, focus) {
     clear(layers.links); clear(layers['link-words']);
     for (const p of people.values()) p.g.classList.remove('related');
+    // The graph steps back everybody who is not the one picked or linked to them; so does the street (focus: those who stay in view).
+    const keep = focus?.length ? new Set(focus) : null;
+    for (const [id, p] of people) p.g.classList.toggle('stepback', !!keep && !keep.has(id));
+    for (const g of document.querySelectorAll('[data-school], [data-building]')) g.classList.toggle('stepback', !!keep && !keep.has(g.dataset.school ?? g.dataset.building));
     related = null;
     if (!links?.length) return;
     const pairs = new Map();
@@ -953,7 +957,7 @@
     }
     for (const l of shown) { l.text.setAttribute('x', l.m.x.toFixed(1)); l.text.setAttribute('y', (l.m.y + 3.5).toFixed(1)); }
   }
-  window.addEventListener('message', (e) => { if (e.origin === location.origin && e.data?.type === 'erb-links') showRelated(e.data.links); });
+  window.addEventListener('message', (e) => { if (e.origin === location.origin && e.data?.type === 'erb-links') showRelated(e.data.links, e.data.focus); });
 
   function notes() {
     const name = (id) => plan.people.find((p) => p.id === id).label;
