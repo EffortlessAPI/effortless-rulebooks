@@ -6,14 +6,17 @@
 //   plan(view) -> { people, households, schools, structures, empty, homeOf, shared, spouseOf, parents, friends, siblings, attends, why }
 // where `view` is the model's own answer (GET /api/sdlaf): { tables: { Individuals: { rows }, ... } }.
 //
-// The street's rules, in the order of their priority:
-//   * spouses ALWAYS live together, before anything else (nothing separates them: not an address, not a parent's house);
-//   * people who say they live at the same physical address (`has address`: 101 Main St) live in one house, and the house has that
-//     address. A house with an address is only made when somebody says one: nobody does, and every rule below works as it always did;
+// The street's rules, in the order of their priority (owner, 2026-12-13: "the house NUMBER overrides everything else. No house numbers then get matched with the same
+// housing arrangements that currently drive the town. But it means that we can put anyone in the same house by just explicitly setting their address"):
+//   * people who say they live at the same physical address (`has address`: 101 Main St) live in one house, and the house has that address, whoever they are: it comes
+//     before a marriage and before a parent's house (two spouses who say two addresses live at two);
+//   * spouses live together, before anything below (a spouse who says no address lives at the address of the one who does);
 //   * a child (someone with a parent in town) who says no address of their own lives at home with their parents, whether or not they go to a
 //     school, unless they are a parent too: then they live with their own family, so a grandparent lives alone;
 //   * a child whose parents live in two houses is in one or the other (`shared`: the street picks, at random);
 //   * everybody else has a house of their own: someone with no parent, child or spouse in town.
+//   Every house has a number: the address somebody in it says, or, for a house where nobody says one, the next number after the numbers stated (101 Main St when none
+//   is: the first of them is 101), in the cast's order. A town whose street shows no addresses (the `address` feature off) has no numbers and no plates.
 // Friends (`friends`: both ways) go to the park together every afternoon and play there until it is time to go home; a juggler (`juggler`) goes to the
 // spot beside it instead, and ignores them. Siblings (`siblings`: `is sibling of` said, from either end) who live in one house fight each night.
 // A person's favorite color (`has favorite color`) is on their `people` row, for the street to colour the outside of their picture with.
@@ -84,22 +87,33 @@
     const attends = new Map();
     for (const r of rows('Enrollments')) if (schoolIds.has(r.School) && person.has(r.Student) && !attends.has(r.Student)) attends.set(r.Student, r.School);
 
-    // Households: the people joined by the rules above, in three steps: spouses first, always; then the people who share an address;
-    // then each child without an address of their own to a parent. A child who is a parent themselves lives with their own family, so a
-    // grandparent lives alone. A child whose parents are in two houses lives in one of them or the other: `shared`.
+    // Households: the people joined by the rules above, in this order: the same address first; then spouses; then each child without an address of their own
+    // to a parent. A join that would put two different addresses in one house is not made. A child who is a parent themselves lives with their own family,
+    // so a grandparent lives alone. A child whose parents are in two houses lives in one of them or the other: `shared`.
     const group = new Map(people.map((p) => [p.IndividualId, p.IndividualId]));
     const find = (id) => { while (group.get(id) !== id) { group.set(id, group.get(group.get(id))); id = group.get(id); } return id; };
-    const join = (a, b) => { group.set(find(a), find(b)); };
-    const why = new Map(people.map((p) => [p.IndividualId, []]));
-    for (const p of people) {
-      const id = p.IndividualId;
-      for (const s of spouses.get(id)) { join(id, s); why.get(id).push(`spouse of ${label(s)}: they live together`); }
-    }
-    // The same address is the same house (the same words, whatever their spacing and case).
+    // the address (the same words, whatever their spacing and case) a group of people is at, by its root
     const addressKey = (text) => text.toLowerCase();
+    const groupAddress = new Map();
+    const join = (a, b) => {
+      const ra = find(a), rb = find(b);
+      if (ra === rb) return true;
+      const ka = groupAddress.get(ra), kb = groupAddress.get(rb);
+      if (ka && kb && ka !== kb) return false;                 // two addresses: two houses
+      group.set(ra, rb); if (ka || kb) groupAddress.set(rb, ka || kb);
+      return true;
+    };
+    const why = new Map(people.map((p) => [p.IndividualId, []]));
     const atAddress = new Map();
     for (const p of people) { const a = addressOf.get(p.IndividualId); if (a) { const k = addressKey(a); if (!atAddress.has(k)) atAddress.set(k, []); atAddress.get(k).push(p.IndividualId); } }
-    for (const members of atAddress.values()) for (const m of members.slice(1)) join(m, members[0]);
+    for (const [k, members] of atAddress) { groupAddress.set(find(members[0]), k); for (const m of members.slice(1)) join(m, members[0]); }
+    for (const p of people) {
+      const id = p.IndividualId;
+      for (const s of spouses.get(id)) {
+        if (join(id, s)) why.get(id).push(`spouse of ${label(s)}: they live together`);
+        else why.get(id).push(`spouse of ${label(s)}, but they say different addresses: each lives at the one they say`);
+      }
+    }
     for (const p of people) { const a = addressOf.get(p.IndividualId); if (a) why.get(p.IndividualId).push(`lives at ${a}`); }
     const isParent = new Set([...parentsOf.values()].flat());
     const sharedWith = new Map();                       // child -> the people whose houses they may live in, the first being the default
@@ -135,11 +149,16 @@
     for (const p of people) { const root = find(p.IndividualId); if (!byRoot.has(root)) byRoot.set(root, []); byRoot.get(root).push(p.IndividualId); }
     const households = [...byRoot.values()].map((members) => {
       members.sort((a, b) => order.get(a) - order.get(b));
-      // The house has the address somebody in it says (the first, in the cast's order, if the spouses say two: they live together before anything else).
+      // The house has the address somebody in it says (they all say the same one: a join of two addresses is never made).
       const says = members.filter((m) => addressOf.has(m)), address = says.length ? addressOf.get(says[0]) : null;
-      for (const m of says.slice(1)) if (addressKey(addressOf.get(m)) !== addressKey(address)) why.get(m).push(`says ${addressOf.get(m)}, but lives with ${label(says[0])}, whose address ${address} is the house's: those who live together come before an address`);
-      return { id: members[0], members, address, label: members.length === 1 ? label(members[0]) : `${members.slice(0, -1).map(label).join(', ')} & ${label(members.at(-1))}` };
+      return { id: members[0], members, address, said: address !== null, label: members.length === 1 ? label(members[0]) : `${members.slice(0, -1).map(label).join(', ')} & ${label(members.at(-1))}` };
     }).sort((a, b) => order.get(a.id) - order.get(b.id));
+    // Every house has a number: the next one after those stated, for each house where nobody says an address, in the cast's order (a street with no `address` feature has none).
+    if (draws('address')) {
+      const stated = households.map((h) => /^(\d+)\b/.exec(h.address || '')).filter(Boolean).map((m) => Number(m[1]));
+      let next = Math.max(100, ...stated) + 1;
+      for (const h of households) if (h.address === null) h.address = `${next++} Main St`;
+    }
     const homeOf = new Map();
     households.forEach((h, i) => h.members.forEach((m) => homeOf.set(m, i)));
 

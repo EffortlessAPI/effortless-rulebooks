@@ -31,10 +31,9 @@ test('the street\'s note about the stop is at the far right, after the houses an
     assert.ok(edges.noteLeft >= edges.houseRight - 1, `the note is after every house (${edges.noteLeft} of ${edges.houseRight})`);
     assert.ok(edges.noteLeft >= edges.parkRight - 1, `and after the park, at the far right (${edges.noteLeft} of ${edges.parkRight})`);
     assert.equal(await page.run(inFrame(`d.querySelector('.stop-words-text .words-toggle').textContent`)), '×', 'with an x');
-    // pressing the x closes it, and its question mark is still at the far right
+    // pressing the x closes it: the note is gone, and a question mark opens it again (in the corner, since the street's closed-note change)
     await page.run(inFrame(`d.querySelector('.words-toggle').click()`));
-    await page.until(inFrame(`d.querySelector('.stop-words-text.closed .words-toggle')?.textContent === '?'`), 'a question mark where the note was');
-    const closed = await page.run(inFrame(`(() => { const n = d.querySelector('.stop-words').getBoundingClientRect(), p = d.querySelector('.park').getBoundingClientRect(); return n.left >= p.right - 1; })()`));
-    assert.ok(closed, 'the question mark is at the far right too');
+    await page.until(inFrame(`!d.getElementById('words-open').hidden`), 'a question mark');
+    assert.equal(await page.run(inFrame(`d.querySelector('.stop-words-text')`)), null, 'the note is gone');
   } finally { await page.close(); app.stop(); }
 });
