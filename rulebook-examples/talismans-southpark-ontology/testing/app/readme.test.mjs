@@ -83,7 +83,7 @@ test('the rounds, and what a new name adds, are the rulebook\'s and the generato
   assert.deepEqual([Number(links), Number(byRound)], [2 ** (rounds - 1), rounds]);
 
   const [, cast, statements, firings, which, moreStatements, moreFirings] =
-    said(/(\w+) individuals are (\d+) candidate facts and (\d+) rule applications; an\s+(\w+) adds (\d+) and (\d+)/, 'how many candidate rows there are');
+    said(/(\w+) individuals are (\d+) candidate facts and (\d+) rule applications; an?\s+(\w+) adds (\d+) and (\d+)/, 'how many candidate rows there are');
   const individuals = rows('Things').filter((t) => t.Kind === 'individual').length;
   assert.deepEqual([number(cast), Number(statements), Number(firings), ORDINALS.indexOf(which)], [individuals, rows('Statements').length, rows('Firings').length, individuals + 1]);
   // One more individual, through the app's own generator, on a copy of the committed rulebook.
@@ -95,7 +95,7 @@ test('the rounds, and what a new name adds, are the rulebook\'s and the generato
   syncCandidates(ws, 500000);
   assert.deepEqual([Number(moreStatements), Number(moreFirings)], [ws.rows('Statements').length - before.s, ws.rows('Firings').length - before.f]);
   // The same two numbers, where the README explains candidate rows.
-  const [, again, againFirings] = said(/An eighth name adds (\d+) candidate facts and (\d+) ways to conclude them/, 'what a new name adds, under Candidate rows');
+  const [, again, againFirings] = said(/An? (?:eighth|ninth) name adds (\d+) candidate facts and (\d+) ways to conclude them/, 'what a new name adds, under Candidate rows');
   assert.deepEqual([Number(again), Number(againFirings)], [Number(moreStatements), Number(moreFirings)]);
 });
 

@@ -712,6 +712,24 @@ RETURNS BOOLEAN AS $$
   SELECT (SELECT is_transitive FROM properties WHERE property_id = p_property_id);
 $$ LANGUAGE sql STABLE;
 
+-- get_properties_is_out_of_ontology
+-- Helper function: Get IsOutOfOntology from Properties by PropertyId
+-- Used for join-free cross-table references in aggregations
+
+CREATE OR REPLACE FUNCTION get_properties_is_out_of_ontology(p_property_id TEXT)
+RETURNS BOOLEAN AS $$
+  SELECT (SELECT is_out_of_ontology FROM properties WHERE property_id = p_property_id);
+$$ LANGUAGE sql STABLE;
+
+-- get_properties_pick_group
+-- Helper function: Get PickGroup from Properties by PropertyId
+-- Used for join-free cross-table references in aggregations
+
+CREATE OR REPLACE FUNCTION get_properties_pick_group(p_property_id TEXT)
+RETURNS TEXT AS $$
+  SELECT (SELECT pick_group FROM properties WHERE property_id = p_property_id);
+$$ LANGUAGE sql STABLE;
+
 -- get_properties_sort_order
 -- Helper function: Get SortOrder from Properties by PropertyId
 -- Used for join-free cross-table references in aggregations
@@ -829,6 +847,17 @@ $$ LANGUAGE sql STABLE;
 CREATE OR REPLACE FUNCTION calc_statements_property_has_one_current_value(p_statement_id TEXT)
 RETURNS BOOLEAN AS $$
   SELECT (SELECT has_one_current_value::boolean FROM properties WHERE property_id = (SELECT property FROM statements WHERE statement_id = p_statement_id));
+$$ LANGUAGE sql STABLE;
+
+-- calc_statements_property_is_out_of_ontology
+-- Field: Statements.PropertyIsOutOfOntology
+-- Type: lookup | DataType: boolean | Returns: BOOLEAN
+-- Lookup: IsOutOfOntology from related Properties
+
+
+CREATE OR REPLACE FUNCTION calc_statements_property_is_out_of_ontology(p_statement_id TEXT)
+RETURNS BOOLEAN AS $$
+  SELECT (SELECT is_out_of_ontology::boolean FROM properties WHERE property_id = (SELECT property FROM statements WHERE statement_id = p_statement_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_statements_property_domain_class
@@ -993,13 +1022,40 @@ RETURNS INTEGER AS $$
   SELECT (SELECT rounds FROM graphs WHERE graph_id = p_graph_id);
 $$ LANGUAGE sql STABLE;
 
--- get_graphs_big_school_at_least
--- Helper function: Get BigSchoolAtLeast from Graphs by GraphId
+-- get_graphs_big_school_min_size
+-- Helper function: Get BigSchoolMinSize from Graphs by GraphId
 -- Used for join-free cross-table references in aggregations
 
-CREATE OR REPLACE FUNCTION get_graphs_big_school_at_least(p_graph_id TEXT)
+CREATE OR REPLACE FUNCTION get_graphs_big_school_min_size(p_graph_id TEXT)
 RETURNS INTEGER AS $$
-  SELECT (SELECT big_school_at_least FROM graphs WHERE graph_id = p_graph_id);
+  SELECT (SELECT big_school_min_size FROM graphs WHERE graph_id = p_graph_id);
+$$ LANGUAGE sql STABLE;
+
+-- get_graphs_big_school_is_on
+-- Helper function: Get BigSchoolIsOn from Graphs by GraphId
+-- Used for join-free cross-table references in aggregations
+
+CREATE OR REPLACE FUNCTION get_graphs_big_school_is_on(p_graph_id TEXT)
+RETURNS BOOLEAN AS $$
+  SELECT (SELECT big_school_is_on FROM graphs WHERE graph_id = p_graph_id);
+$$ LANGUAGE sql STABLE;
+
+-- get_graphs_big_school_student_is_on
+-- Helper function: Get BigSchoolStudentIsOn from Graphs by GraphId
+-- Used for join-free cross-table references in aggregations
+
+CREATE OR REPLACE FUNCTION get_graphs_big_school_student_is_on(p_graph_id TEXT)
+RETURNS BOOLEAN AS $$
+  SELECT (SELECT big_school_student_is_on FROM graphs WHERE graph_id = p_graph_id);
+$$ LANGUAGE sql STABLE;
+
+-- get_graphs_empty_building_is_on
+-- Helper function: Get EmptyBuildingIsOn from Graphs by GraphId
+-- Used for join-free cross-table references in aggregations
+
+CREATE OR REPLACE FUNCTION get_graphs_empty_building_is_on(p_graph_id TEXT)
+RETURNS BOOLEAN AS $$
+  SELECT (SELECT empty_building_is_on FROM graphs WHERE graph_id = p_graph_id);
 $$ LANGUAGE sql STABLE;
 
 -- calc_statements_is_literal
@@ -1089,7 +1145,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_statements_is_in_effect__compute(p_statement_id TEXT)
 RETURNS BOOLEAN AS $$
-  SELECT ((COALESCE(COALESCE((SELECT is_stated FROM statements WHERE statement_id = p_statement_id), FALSE), FALSE) AND COALESCE((COALESCE(NOT (COALESCE(calc_statements_property_has_one_current_value(p_statement_id), FALSE)), FALSE) OR COALESCE(COALESCE((SELECT activation_seq FROM statements WHERE statement_id = p_statement_id), 0) = COALESCE(calc_statements_latest_sibling_activation_seq(p_statement_id), 0), FALSE)), FALSE)))::boolean;
+  SELECT ((COALESCE(COALESCE((SELECT is_stated FROM statements WHERE statement_id = p_statement_id), FALSE), FALSE) AND COALESCE(NOT (COALESCE(calc_statements_property_is_out_of_ontology(p_statement_id), FALSE)), FALSE) AND COALESCE((COALESCE(NOT (COALESCE(calc_statements_property_has_one_current_value(p_statement_id), FALSE)), FALSE) OR COALESCE(COALESCE((SELECT activation_seq FROM statements WHERE statement_id = p_statement_id), 0) = COALESCE(calc_statements_latest_sibling_activation_seq(p_statement_id), 0), FALSE)), FALSE)))::boolean;
 $$ LANGUAGE sql STABLE;
 
 -- calc_statements_listed_unit
@@ -2179,6 +2235,24 @@ RETURNS BOOLEAN AS $$
   SELECT (SELECT clears_form_message FROM scenarios WHERE scenario_id = p_scenario_id);
 $$ LANGUAGE sql STABLE;
 
+-- get_scenarios_everyone_leaves
+-- Helper function: Get EveryoneLeaves from Scenarios by ScenarioId
+-- Used for join-free cross-table references in aggregations
+
+CREATE OR REPLACE FUNCTION get_scenarios_everyone_leaves(p_scenario_id TEXT)
+RETURNS BOOLEAN AS $$
+  SELECT (SELECT everyone_leaves FROM scenarios WHERE scenario_id = p_scenario_id);
+$$ LANGUAGE sql STABLE;
+
+-- get_scenarios_picks_default
+-- Helper function: Get PicksDefault from Scenarios by ScenarioId
+-- Used for join-free cross-table references in aggregations
+
+CREATE OR REPLACE FUNCTION get_scenarios_picks_default(p_scenario_id TEXT)
+RETURNS BOOLEAN AS $$
+  SELECT (SELECT picks_default FROM scenarios WHERE scenario_id = p_scenario_id);
+$$ LANGUAGE sql STABLE;
+
 -- calc_scenario_fact_changes_name
 -- Field: ScenarioFactChanges.Name
 -- Type: calculated | DataType: string | Returns: TEXT
@@ -2197,6 +2271,26 @@ $$ LANGUAGE sql STABLE;
 CREATE OR REPLACE FUNCTION calc_scenario_rule_settings_name(p_scenario_rule_setting_id TEXT)
 RETURNS TEXT AS $$
   SELECT ((SELECT NULLIF(scenario_rule_setting_id, '') FROM scenario_rule_settings WHERE scenario_rule_setting_id = p_scenario_rule_setting_id))::text;
+$$ LANGUAGE sql STABLE;
+
+-- calc_scenario_picks_name
+-- Field: ScenarioPicks.Name
+-- Type: calculated | DataType: string | Returns: TEXT
+
+
+CREATE OR REPLACE FUNCTION calc_scenario_picks_name(p_scenario_pick_id TEXT)
+RETURNS TEXT AS $$
+  SELECT ((SELECT NULLIF(scenario_pick_id, '') FROM scenario_picks WHERE scenario_pick_id = p_scenario_pick_id))::text;
+$$ LANGUAGE sql STABLE;
+
+-- calc_scenario_departures_name
+-- Field: ScenarioDepartures.Name
+-- Type: calculated | DataType: string | Returns: TEXT
+
+
+CREATE OR REPLACE FUNCTION calc_scenario_departures_name(p_scenario_departure_id TEXT)
+RETURNS TEXT AS $$
+  SELECT ((SELECT NULLIF(scenario_departure_id, '') FROM scenario_departures WHERE scenario_departure_id = p_scenario_departure_id))::text;
 $$ LANGUAGE sql STABLE;
 
 -- calc_node_layouts_name
@@ -3095,6 +3189,8 @@ DROP TRIGGER IF EXISTS erb_memo_invalidate ON competency_questions;
 DROP TRIGGER IF EXISTS erb_memo_invalidate ON scenarios;
 DROP TRIGGER IF EXISTS erb_memo_invalidate ON scenario_fact_changes;
 DROP TRIGGER IF EXISTS erb_memo_invalidate ON scenario_rule_settings;
+DROP TRIGGER IF EXISTS erb_memo_invalidate ON scenario_picks;
+DROP TRIGGER IF EXISTS erb_memo_invalidate ON scenario_departures;
 DROP TRIGGER IF EXISTS erb_memo_invalidate ON node_layouts;
 DROP TRIGGER IF EXISTS erb_memo_invalidate ON layout_slots;
 DROP TRIGGER IF EXISTS erb_memo_invalidate ON page_texts;

@@ -39,6 +39,9 @@ export class Workspace {
     this.hubPath = hubPath;
     this.version = 0;
     this.tableVersion = {};
+    // Tables that are about how the page draws the town, not what the town says (the street's StreetFeatures): their rows are changed and kept like any
+    // other, but they are no unsaved change (Save could not keep them: a version is what the town says), and Discard leaves them as they are.
+    this.apart = new Set();
     this.reload();
   }
 
@@ -261,6 +264,7 @@ export class Workspace {
   changes() {
     const out = { total: 0, mine: 0, tables: {} };
     for (const [name, t] of Object.entries(this.tables)) {
+      if (this.apart.has(name)) continue;
       const before = new Map(this.saved[name].map((row) => [String(row[t.key]), row]));
       const added = [], changed = [], derived = [];
       for (const row of this.data[name]) {
@@ -302,7 +306,7 @@ export class Workspace {
   }
 
   // Discard: the rows of the version they are at, as it was saved.
-  discard() { this.baseline = crypto.randomUUID(); this.setRows(structuredClone(this.saved)); }
+  discard() { this.baseline = crypto.randomUUID(); this.setRows({ ...structuredClone(this.saved), ...Object.fromEntries([...this.apart].map((name) => [name, this.data[name]])) }); }
 
   // Make v1: the rows written into the rulebook file as its version 1 (the one writer of the file).
   // A file that changed on disk since it was loaded is someone else's edit and is refused.

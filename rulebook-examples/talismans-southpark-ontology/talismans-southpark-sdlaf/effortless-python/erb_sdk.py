@@ -361,13 +361,13 @@ def calc_individuals_is_student_concluded(is_student_by_domain, is_asserted_stud
     """
     return (True if _erb.erb_bool3(_erb.erb_and(_erb.erb_bool3(is_student_by_domain), _erb.erb_bool3(_erb.erb_not((is_asserted_student is True))))) else None)
 
-def calc_individuals_is_big_school(is_school, student_count, big_school_at_least):
+def calc_individuals_is_big_school(is_school, student_count, big_school_min_size):
     """
     A big school: a school with at least as many students as the town's setting (each who attends it is a Student, by the domain of attends). Open world: TRUE, or not known.
     
-    Formula: =IF(AND({{IsSchool}}, {{StudentCount}} >= {{BigSchoolAtLeast}}), TRUE())
+    Formula: =IF(AND({{IsSchool}}, {{StudentCount}} >= {{BigSchoolMinSize}}), TRUE())
     """
-    return (True if _erb.erb_bool3(_erb.erb_and(_erb.erb_bool3(is_school), _erb.erb_bool3(_erb.erb_cmp(student_count, '>=', big_school_at_least)))) else None)
+    return (True if _erb.erb_bool3(_erb.erb_and(_erb.erb_bool3(is_school), _erb.erb_bool3(_erb.erb_cmp(student_count, '>=', big_school_min_size)))) else None)
 
 def calc_individuals_is_empty_building(is_school, student_count):
     """
@@ -523,7 +523,7 @@ def compute_individuals_fields(record: dict) -> dict:
         result['is_student_concluded'] = None
         result.setdefault('_erb_errors', {})['is_student_concluded'] = str(_field_exc)
     try:
-        result['is_big_school'] = calc_individuals_is_big_school(result.get('is_school'), result.get('student_count'), result.get('big_school_at_least'))
+        result['is_big_school'] = calc_individuals_is_big_school(result.get('is_school'), result.get('student_count'), result.get('big_school_min_size'))
     except Exception as _field_exc:
         result['is_big_school'] = None
         result.setdefault('_erb_errors', {})['is_big_school'] = str(_field_exc)
@@ -1653,6 +1653,196 @@ def compute_other_properties_fields(record: dict) -> dict:
     return result
 
 # =============================================================================
+# PROPERTYDEFINITIONS
+# Each property a fact can be stated with, and whether it is part of the town's ontology now.
+# =============================================================================
+
+# Level 1
+
+def calc_property_definitions_name(label):
+    """
+    The property, as the page words it.
+    
+    Formula: ={{Label}}
+    """
+    return label
+
+
+def compute_property_definitions_fields(record: dict) -> dict:
+    """
+    Compute all calculated fields for PropertyDefinitions.
+    
+    Each property a fact can be stated with, and whether it is part of the town's ontology now.
+    """
+    result = dict(record)
+
+    # Level 1 calculations
+    try:
+        result['name'] = calc_property_definitions_name(result.get('label'))
+    except Exception as _field_exc:
+        result['name'] = None
+        result.setdefault('_erb_errors', {})['name'] = str(_field_exc)
+
+    # Convert empty strings to None for string fields
+    for key in ['name']:
+        if result.get(key) == '':
+            result[key] = None
+
+    return result
+
+# =============================================================================
+# PICKGROUPS
+# The groups the town's pop-up sorts its picks into (a relationship, a rule and a defined class each belong to one, by their PickGroup): a new group is a row. A pick with no group (a property an AI just added) lands in Other.
+# =============================================================================
+
+# Level 1
+
+def calc_pick_groups_name(label):
+    """
+    The group, as the page words it.
+    
+    Formula: ={{Label}}
+    """
+    return label
+
+
+def compute_pick_groups_fields(record: dict) -> dict:
+    """
+    Compute all calculated fields for PickGroups.
+    
+    The groups the town's pop-up sorts its picks into (a relationship, a rule and a defined class each belong to one, by their PickGroup): a new group is a row. A pick with no group (a property an AI just added) lands in Other.
+    """
+    result = dict(record)
+
+    # Level 1 calculations
+    try:
+        result['name'] = calc_pick_groups_name(result.get('label'))
+    except Exception as _field_exc:
+        result['name'] = None
+        result.setdefault('_erb_errors', {})['name'] = str(_field_exc)
+
+    # Convert empty strings to None for string fields
+    for key in ['name']:
+        if result.get(key) == '':
+            result[key] = None
+
+    return result
+
+# =============================================================================
+# PICKLINKS
+# Connections between picks that no axiom column states (a class the closed world defines, the classes a rule produces); the others are read from ERBTables axioms and ERBFields OWL definitions, never stored here.
+# =============================================================================
+
+# Level 1
+
+def calc_pick_links_name(pick_link_id):
+    """
+    The connection's key.
+    
+    Formula: ={{PickLinkId}}
+    """
+    return pick_link_id
+
+
+def compute_pick_links_fields(record: dict) -> dict:
+    """
+    Compute all calculated fields for PickLinks.
+    
+    Connections between picks that no axiom column states (a class the closed world defines, the classes a rule produces); the others are read from ERBTables axioms and ERBFields OWL definitions, never stored here.
+    """
+    result = dict(record)
+
+    # Level 1 calculations
+    try:
+        result['name'] = calc_pick_links_name(result.get('pick_link_id'))
+    except Exception as _field_exc:
+        result['name'] = None
+        result.setdefault('_erb_errors', {})['name'] = str(_field_exc)
+
+    # Convert empty strings to None for string fields
+    for key in ['name']:
+        if result.get(key) == '':
+            result[key] = None
+
+    return result
+
+# =============================================================================
+# STREETFEATURES
+# Everything the street can draw, one row each, and whether it does now. The street shows what it is given: it knows how to draw friends playing, a juggler, siblings fighting, a favorite color, an address, a student's cap, a big school with its bus, an empty school, and nothing of what gives somebody a sibling or makes them a juggler. A row switched off makes the street skip that drawing (the town still holds the fact), so the street can be shown with few of its features or all. This is about the picture, not the town: Leave town and the two resets do not touch it.
+# =============================================================================
+
+# Level 1
+
+def calc_street_features_name(label):
+    """
+    The drawing, as the page words it.
+    
+    Formula: ={{Label}}
+    """
+    return label
+
+
+def compute_street_features_fields(record: dict) -> dict:
+    """
+    Compute all calculated fields for StreetFeatures.
+    
+    Everything the street can draw, one row each, and whether it does now. The street shows what it is given: it knows how to draw friends playing, a juggler, siblings fighting, a favorite color, an address, a student's cap, a big school with its bus, an empty school, and nothing of what gives somebody a sibling or makes them a juggler. A row switched off makes the street skip that drawing (the town still holds the fact), so the street can be shown with few of its features or all. This is about the picture, not the town: Leave town and the two resets do not touch it.
+    """
+    result = dict(record)
+
+    # Level 1 calculations
+    try:
+        result['name'] = calc_street_features_name(result.get('label'))
+    except Exception as _field_exc:
+        result['name'] = None
+        result.setdefault('_erb_errors', {})['name'] = str(_field_exc)
+
+    # Convert empty strings to None for string fields
+    for key in ['name']:
+        if result.get(key) == '':
+            result[key] = None
+
+    return result
+
+# =============================================================================
+# STREETFEATUREGROUPS
+# The headings the street's settings group its features under. A catalog: which features are on is the street view's own, remembered in the browser, never a row.
+# =============================================================================
+
+# Level 1
+
+def calc_street_feature_groups_name(label):
+    """
+    The group's name.
+    
+    Formula: ={{Label}}
+    """
+    return label
+
+
+def compute_street_feature_groups_fields(record: dict) -> dict:
+    """
+    Compute all calculated fields for StreetFeatureGroups.
+    
+    The headings the street's settings group its features under. A catalog: which features are on is the street view's own, remembered in the browser, never a row.
+    """
+    result = dict(record)
+
+    # Level 1 calculations
+    try:
+        result['name'] = calc_street_feature_groups_name(result.get('label'))
+    except Exception as _field_exc:
+        result['name'] = None
+        result.setdefault('_erb_errors', {})['name'] = str(_field_exc)
+
+    # Convert empty strings to None for string fields
+    for key in ['name']:
+        if result.get(key) == '':
+            result[key] = None
+
+    return result
+
+# =============================================================================
 # FACTPATTERNS
 # Where each kind of fact of her ontology lives in this model, and where each of her conclusions shows. This is the contract the two rulebooks are kept level by: tools/ontology-to-sdlaf.mjs fills this model's rows from her stated facts, tools/sdlaf-to-ontology.mjs states this model's rows as her facts, and a test holds the two to the same conclusions. Kinds: things (the table of individuals: its Label, SortOrder and Portrait are the thing's), portraits (the pictures, the same rows in both), class (an asserted class is a yes/no column), attribute (a value is a column), record (each statement is a row, the latest in effect), link (a row between two individuals; a flag when one table holds two properties, and when the table's rows are candidates: the flag then says which candidate is stated), other (carried word for word), properties (her properties no pattern names, as rows, so the model can say whatever her ontology can: its ObjectField words the property, its FlagField says its values are individuals), pairs (candidate rows: every ordered pair of another table's rows; with StartField and EndField, only two rows that meet, the first one's end being the second one's start; with WholeField, only where the source table has the row running from the first one's start to the second one's end, which the candidate then links to), lineage (the link the family tree is drawn by: its subject stands a generation above its object), conclusion and contradiction (the computed flag that says so), pending (a count of conclusions the rounds did not reach), switch (a rule's switch), total (a count of the whole town). A conclusion or a contradiction also names the rule that answers for it and the count that rolls it up.
 # =============================================================================
@@ -1855,6 +2045,16 @@ _ERB_COMPUTE_BY_NAME = {
     'other_facts': compute_other_facts_fields,
     'OtherProperties': compute_other_properties_fields,
     'other_properties': compute_other_properties_fields,
+    'PropertyDefinitions': compute_property_definitions_fields,
+    'property_definitions': compute_property_definitions_fields,
+    'PickGroups': compute_pick_groups_fields,
+    'pick_groups': compute_pick_groups_fields,
+    'PickLinks': compute_pick_links_fields,
+    'pick_links': compute_pick_links_fields,
+    'StreetFeatures': compute_street_features_fields,
+    'street_features': compute_street_features_fields,
+    'StreetFeatureGroups': compute_street_feature_groups_fields,
+    'street_feature_groups': compute_street_feature_groups_fields,
     'FactPatterns': compute_fact_patterns_fields,
     'fact_patterns': compute_fact_patterns_fields,
     'PageTexts': compute_page_texts_fields,
@@ -1878,7 +2078,7 @@ _ERB_COMPUTE_BY_NAME = {
 
 
 # calculated_field_count bounds the runner's passes over the dataset.
-CALCULATED_FIELD_COUNT = 93
+CALCULATED_FIELD_COUNT = 98
 
 # ERB_TABLES is every table, in rulebook order.
 ERB_TABLES = [
@@ -1891,7 +2091,7 @@ ERB_TABLES = [
      'aggregations': []},
     {'name': 'Reasoning', 'file': 'reasoning', 'rulebook_rows': 1, 'key': 'reasoning_id',
      'compute': compute_reasoning_fields,
-     'fields': ['reasoning_id', 'name', 'label', 'big_school_at_least', 'inverse_is_on', 'symmetric_is_on', 'chain_is_on', 'domain_range_is_on', 'disjoint_is_on', 'subproperty_is_on', 'transitive_is_on', 'subclass_is_on', 'count_of_people', 'count_of_schools', 'count_of_stated_parent_of', 'count_of_stated_child_of', 'count_of_stated_marriages', 'count_of_stated_friendships', 'count_of_stated_enrollments', 'count_of_stated_individual_facts', 'count_of_current_grade_levels', 'count_of_current_roles', 'count_of_other_facts', 'count_of_stated_ancestries', 'count_of_stated_facts', 'count_of_child_of_conclusions', 'count_of_parent_of_conclusions', 'count_of_mirrored_marriages', 'count_of_mirrored_friendships', 'count_of_mirrored_other_facts', 'count_of_grandparent_conclusions', 'count_of_person_conclusions', 'count_of_student_conclusions', 'count_of_school_conclusions', 'count_of_ancestors_from_parenthoods', 'count_of_ancestors_through_others', 'count_of_conclusions', 'count_of_contradictions', 'count_of_person_schools', 'count_of_axiom_violations', 'count_of_self_friendships', 'count_of_self_marriages', 'count_of_reversed_parenthoods', 'count_of_self_parenthoods', 'count_of_big_schools', 'is_consistent', 'count_of_pending_ancestries', 'is_complete', 'summary'],
+     'fields': ['reasoning_id', 'name', 'label', 'big_school_min_size', 'big_school_is_on', 'big_school_student_is_on', 'empty_building_is_on', 'inverse_is_on', 'symmetric_is_on', 'chain_is_on', 'domain_range_is_on', 'disjoint_is_on', 'subproperty_is_on', 'transitive_is_on', 'subclass_is_on', 'count_of_people', 'count_of_schools', 'count_of_stated_parent_of', 'count_of_stated_child_of', 'count_of_stated_marriages', 'count_of_stated_friendships', 'count_of_stated_enrollments', 'count_of_stated_individual_facts', 'count_of_current_grade_levels', 'count_of_current_roles', 'count_of_other_facts', 'count_of_stated_ancestries', 'count_of_stated_facts', 'count_of_child_of_conclusions', 'count_of_parent_of_conclusions', 'count_of_mirrored_marriages', 'count_of_mirrored_friendships', 'count_of_mirrored_other_facts', 'count_of_grandparent_conclusions', 'count_of_person_conclusions', 'count_of_student_conclusions', 'count_of_school_conclusions', 'count_of_ancestors_from_parenthoods', 'count_of_ancestors_through_others', 'count_of_conclusions', 'count_of_contradictions', 'count_of_person_schools', 'count_of_axiom_violations', 'count_of_self_friendships', 'count_of_self_marriages', 'count_of_reversed_parenthoods', 'count_of_self_parenthoods', 'count_of_big_schools', 'is_consistent', 'count_of_pending_ancestries', 'is_complete', 'summary'],
      'datatypes': {'name': 'string', 'count_of_people': 'integer', 'count_of_schools': 'integer', 'count_of_stated_parent_of': 'integer', 'count_of_stated_child_of': 'integer', 'count_of_stated_marriages': 'integer', 'count_of_stated_friendships': 'integer', 'count_of_stated_enrollments': 'integer', 'count_of_stated_individual_facts': 'integer', 'count_of_current_grade_levels': 'integer', 'count_of_current_roles': 'integer', 'count_of_other_facts': 'integer', 'count_of_stated_ancestries': 'integer', 'count_of_stated_facts': 'integer', 'count_of_child_of_conclusions': 'integer', 'count_of_parent_of_conclusions': 'integer', 'count_of_mirrored_marriages': 'integer', 'count_of_mirrored_friendships': 'integer', 'count_of_mirrored_other_facts': 'integer', 'count_of_grandparent_conclusions': 'integer', 'count_of_person_conclusions': 'integer', 'count_of_student_conclusions': 'integer', 'count_of_school_conclusions': 'integer', 'count_of_ancestors_from_parenthoods': 'integer', 'count_of_ancestors_through_others': 'integer', 'count_of_conclusions': 'integer', 'count_of_contradictions': 'integer', 'count_of_person_schools': 'integer', 'count_of_axiom_violations': 'integer', 'count_of_self_friendships': 'integer', 'count_of_self_marriages': 'integer', 'count_of_reversed_parenthoods': 'integer', 'count_of_self_parenthoods': 'integer', 'count_of_big_schools': 'integer', 'is_consistent': 'boolean', 'count_of_pending_ancestries': 'integer', 'is_complete': 'boolean', 'summary': 'string'},
      'calculated': {'count_of_axiom_violations', 'count_of_conclusions', 'count_of_stated_facts', 'is_complete', 'is_consistent', 'name', 'summary'},
      'lookups': [],
@@ -1927,17 +2127,17 @@ ERB_TABLES = [
         {'field': 'count_of_self_parenthoods', 'op': 'COUNTIFS', 'table': 'parenthoods', 'criteria': [('reasoning', 'raw_field', 'reasoning_id'), ('is_self_link', 'literal', True)]},
         {'field': 'count_of_big_schools', 'op': 'COUNTIFS', 'table': 'individuals', 'criteria': [('reasoning', 'raw_field', 'reasoning_id'), ('is_big_school', 'literal', True)]},
         {'field': 'count_of_pending_ancestries', 'op': 'COUNTIFS', 'table': 'ancestries', 'criteria': [('reasoning', 'raw_field', 'reasoning_id'), ('is_pending', 'literal', True)]},]},
-    {'name': 'Portraits', 'file': 'portraits', 'rulebook_rows': 13, 'key': 'portrait_id',
+    {'name': 'Portraits', 'file': 'portraits', 'rulebook_rows': 14, 'key': 'portrait_id',
      'compute': compute_portraits_fields,
      'fields': ['portrait_id', 'name', 'display_name', 'page', 'image', 'sort_order'],
      'datatypes': {'name': 'string'},
      'calculated': {'name'},
      'lookups': [],
      'aggregations': []},
-    {'name': 'Individuals', 'file': 'individuals', 'rulebook_rows': 7, 'key': 'individual_id',
+    {'name': 'Individuals', 'file': 'individuals', 'rulebook_rows': 8, 'key': 'individual_id',
      'compute': compute_individuals_fields,
-     'fields': ['individual_id', 'name', 'label', 'sort_order', 'reasoning', 'portrait', 'portrait_image', 'portrait_name', 'portrait_page', 'symmetric_is_on', 'domain_range_is_on', 'subclass_is_on', 'is_asserted_person', 'is_asserted_school', 'is_asserted_student', 'age', 'has_age', 'stated_fact_count', 'count_of_grade_level_records', 'latest_grade_level_seq', 'latest_grade_level_record', 'has_grade_level', 'current_grade_level_record', 'grade_level', 'count_of_role_records', 'latest_role_seq', 'latest_role_record', 'has_role', 'current_role_record', 'role', 'school_count', 'student_count', 'has_student_evidence', 'is_student_by_domain', 'is_student', 'is_student_concluded', 'is_person_by_subclass', 'is_person', 'is_person_concluded', 'is_school_by_range', 'is_school', 'is_school_concluded', 'classes', 'child_count', 'parent_count', 'grandchild_count', 'grandparent_count', 'descendant_count', 'ancestor_count', 'stated_spouse_count', 'mirrored_spouse_count', 'spouse_count', 'stated_friend_count', 'mirrored_friend_count', 'friend_count', 'big_school_at_least', 'is_big_school', 'is_empty_building', 'big_school_enrollment_count', 'attends_big_school', 'is_person_and_school'],
-     'datatypes': {'name': 'string', 'portrait_image': 'string', 'portrait_name': 'string', 'portrait_page': 'string', 'symmetric_is_on': 'boolean', 'domain_range_is_on': 'boolean', 'subclass_is_on': 'boolean', 'has_age': 'boolean', 'stated_fact_count': 'integer', 'count_of_grade_level_records': 'integer', 'latest_grade_level_seq': 'integer', 'latest_grade_level_record': 'string', 'has_grade_level': 'boolean', 'current_grade_level_record': 'string', 'grade_level': 'integer', 'count_of_role_records': 'integer', 'latest_role_seq': 'integer', 'latest_role_record': 'string', 'has_role': 'boolean', 'current_role_record': 'string', 'role': 'string', 'school_count': 'integer', 'student_count': 'integer', 'has_student_evidence': 'boolean', 'is_student_by_domain': 'boolean', 'is_student': 'boolean', 'is_student_concluded': 'boolean', 'is_person_by_subclass': 'boolean', 'is_person': 'boolean', 'is_person_concluded': 'boolean', 'is_school_by_range': 'boolean', 'is_school': 'boolean', 'is_school_concluded': 'boolean', 'classes': 'string', 'child_count': 'integer', 'parent_count': 'integer', 'grandchild_count': 'integer', 'grandparent_count': 'integer', 'descendant_count': 'integer', 'ancestor_count': 'integer', 'stated_spouse_count': 'integer', 'mirrored_spouse_count': 'integer', 'spouse_count': 'integer', 'stated_friend_count': 'integer', 'mirrored_friend_count': 'integer', 'friend_count': 'integer', 'big_school_at_least': 'integer', 'is_big_school': 'boolean', 'is_empty_building': 'boolean', 'big_school_enrollment_count': 'integer', 'attends_big_school': 'boolean', 'is_person_and_school': 'boolean'},
+     'fields': ['individual_id', 'name', 'label', 'sort_order', 'reasoning', 'portrait', 'portrait_image', 'portrait_name', 'portrait_page', 'symmetric_is_on', 'domain_range_is_on', 'subclass_is_on', 'is_asserted_person', 'is_asserted_school', 'is_asserted_student', 'age', 'has_age', 'stated_fact_count', 'count_of_grade_level_records', 'latest_grade_level_seq', 'latest_grade_level_record', 'has_grade_level', 'current_grade_level_record', 'grade_level', 'count_of_role_records', 'latest_role_seq', 'latest_role_record', 'has_role', 'current_role_record', 'role', 'school_count', 'student_count', 'has_student_evidence', 'is_student_by_domain', 'is_student', 'is_student_concluded', 'is_person_by_subclass', 'is_person', 'is_person_concluded', 'is_school_by_range', 'is_school', 'is_school_concluded', 'classes', 'child_count', 'parent_count', 'grandchild_count', 'grandparent_count', 'descendant_count', 'ancestor_count', 'stated_spouse_count', 'mirrored_spouse_count', 'spouse_count', 'stated_friend_count', 'mirrored_friend_count', 'friend_count', 'big_school_min_size', 'is_big_school', 'is_empty_building', 'big_school_enrollment_count', 'attends_big_school', 'is_person_and_school'],
+     'datatypes': {'name': 'string', 'portrait_image': 'string', 'portrait_name': 'string', 'portrait_page': 'string', 'symmetric_is_on': 'boolean', 'domain_range_is_on': 'boolean', 'subclass_is_on': 'boolean', 'has_age': 'boolean', 'stated_fact_count': 'integer', 'count_of_grade_level_records': 'integer', 'latest_grade_level_seq': 'integer', 'latest_grade_level_record': 'string', 'has_grade_level': 'boolean', 'current_grade_level_record': 'string', 'grade_level': 'integer', 'count_of_role_records': 'integer', 'latest_role_seq': 'integer', 'latest_role_record': 'string', 'has_role': 'boolean', 'current_role_record': 'string', 'role': 'string', 'school_count': 'integer', 'student_count': 'integer', 'has_student_evidence': 'boolean', 'is_student_by_domain': 'boolean', 'is_student': 'boolean', 'is_student_concluded': 'boolean', 'is_person_by_subclass': 'boolean', 'is_person': 'boolean', 'is_person_concluded': 'boolean', 'is_school_by_range': 'boolean', 'is_school': 'boolean', 'is_school_concluded': 'boolean', 'classes': 'string', 'child_count': 'integer', 'parent_count': 'integer', 'grandchild_count': 'integer', 'grandparent_count': 'integer', 'descendant_count': 'integer', 'ancestor_count': 'integer', 'stated_spouse_count': 'integer', 'mirrored_spouse_count': 'integer', 'spouse_count': 'integer', 'stated_friend_count': 'integer', 'mirrored_friend_count': 'integer', 'friend_count': 'integer', 'big_school_min_size': 'integer', 'is_big_school': 'boolean', 'is_empty_building': 'boolean', 'big_school_enrollment_count': 'integer', 'attends_big_school': 'boolean', 'is_person_and_school': 'boolean'},
      'calculated': {'attends_big_school', 'classes', 'current_grade_level_record', 'current_role_record', 'friend_count', 'has_age', 'has_student_evidence', 'is_big_school', 'is_empty_building', 'is_person', 'is_person_and_school', 'is_person_by_subclass', 'is_person_concluded', 'is_school', 'is_school_by_range', 'is_school_concluded', 'is_student', 'is_student_by_domain', 'is_student_concluded', 'latest_grade_level_record', 'latest_role_record', 'name', 'spouse_count', 'stated_fact_count'},
      'lookups': [
         {'field': 'portrait_image', 'target': 'portraits', 'return': 'image', 'key': 'portrait', 'match': 'portrait_id'},
@@ -1950,7 +2150,7 @@ ERB_TABLES = [
         {'field': 'grade_level', 'target': 'grade_level_records', 'return': 'grade_level', 'key': 'current_grade_level_record', 'match': 'grade_level_record_id'},
         {'field': 'has_role', 'target': 'role_records', 'return': 'is_on', 'key': 'latest_role_record', 'match': 'role_record_id'},
         {'field': 'role', 'target': 'role_records', 'return': 'role', 'key': 'current_role_record', 'match': 'role_record_id'},
-        {'field': 'big_school_at_least', 'target': 'reasoning', 'return': 'big_school_at_least', 'key': 'reasoning', 'match': 'reasoning_id'},],
+        {'field': 'big_school_min_size', 'target': 'reasoning', 'return': 'big_school_min_size', 'key': 'reasoning', 'match': 'reasoning_id'},],
      'aggregations': [
         {'field': 'count_of_grade_level_records', 'op': 'COUNTIFS', 'table': 'grade_level_records', 'criteria': [('individual', 'raw_field', 'individual_id')]},
         {'field': 'latest_grade_level_seq', 'op': 'MAX', 'table': 'grade_level_records', 'target': 'stated_seq', 'criteria': [('individual', 'raw_field', 'individual_id')], 'suffix': None, 'empty': 0},
@@ -2033,7 +2233,7 @@ ERB_TABLES = [
         {'field': 'chain_is_on', 'target': 'reasoning', 'return': 'chain_is_on', 'key': 'reasoning', 'match': 'reasoning_id'},],
      'aggregations': [
         {'field': 'first_holding_path', 'op': 'MIN', 'table': 'grandparenthoods', 'target': 'path_number', 'criteria': [('pair_key', 'field', 'pair_key'), ('holds_unit', 'literal', 1)], 'suffix': None, 'empty': 0},]},
-    {'name': 'Ancestries', 'file': 'ancestries', 'rulebook_rows': 42, 'key': 'ancestry_id',
+    {'name': 'Ancestries', 'file': 'ancestries', 'rulebook_rows': 56, 'key': 'ancestry_id',
      'compute': compute_ancestries_fields,
      'fields': ['ancestry_id', 'name', 'reasoning', 'ancestor', 'descendant', 'pair_number', 'is_stated', 'ancestor_label', 'descendant_label', 'subproperty_is_on', 'pair_key', 'holding_parenthood_count', 'follows_from_parenthood', 'holds_directly', 'count_of_paths_in_round1', 'holds_after_round1', 'count_of_paths_in_round2', 'holds_after_round2', 'count_of_paths_in_round3', 'holds_after_round3', 'holds', 'is_concluded', 'is_concluded_from_parenthood', 'is_concluded_through_others', 'count_of_pending_paths', 'is_pending'],
      'datatypes': {'name': 'string', 'ancestor_label': 'string', 'descendant_label': 'string', 'subproperty_is_on': 'boolean', 'pair_key': 'string', 'holding_parenthood_count': 'integer', 'follows_from_parenthood': 'boolean', 'holds_directly': 'boolean', 'count_of_paths_in_round1': 'integer', 'holds_after_round1': 'boolean', 'count_of_paths_in_round2': 'integer', 'holds_after_round2': 'boolean', 'count_of_paths_in_round3': 'integer', 'holds_after_round3': 'boolean', 'holds': 'boolean', 'is_concluded': 'boolean', 'is_concluded_from_parenthood': 'boolean', 'is_concluded_through_others': 'boolean', 'count_of_pending_paths': 'integer', 'is_pending': 'boolean'},
@@ -2048,7 +2248,7 @@ ERB_TABLES = [
         {'field': 'count_of_paths_in_round2', 'op': 'SUM', 'table': 'ancestry_paths', 'target': 'fires_in_round2_unit', 'criteria': [('whole', 'raw_field', 'ancestry_id')], 'suffix': None},
         {'field': 'count_of_paths_in_round3', 'op': 'SUM', 'table': 'ancestry_paths', 'target': 'fires_in_round3_unit', 'criteria': [('whole', 'raw_field', 'ancestry_id')], 'suffix': None},
         {'field': 'count_of_pending_paths', 'op': 'SUM', 'table': 'ancestry_paths', 'target': 'pending_unit', 'criteria': [('whole', 'raw_field', 'ancestry_id')], 'suffix': None},]},
-    {'name': 'AncestryPaths', 'file': 'ancestry_paths', 'rulebook_rows': 210, 'key': 'ancestry_path_id',
+    {'name': 'AncestryPaths', 'file': 'ancestry_paths', 'rulebook_rows': 336, 'key': 'ancestry_path_id',
      'compute': compute_ancestry_paths_fields,
      'fields': ['ancestry_path_id', 'name', 'reasoning', 'upper', 'lower', 'whole', 'path_number', 'ancestor_label', 'middle_label', 'descendant_label', 'transitive_is_on', 'upper_holds_directly', 'lower_holds_directly', 'upper_holds_after_round1', 'lower_holds_after_round1', 'upper_holds_after_round2', 'lower_holds_after_round2', 'upper_holds', 'lower_holds', 'whole_holds', 'fires_in_round1_unit', 'fires_in_round2_unit', 'fires_in_round3_unit', 'pending_unit'],
      'datatypes': {'name': 'string', 'ancestor_label': 'string', 'middle_label': 'string', 'descendant_label': 'string', 'transitive_is_on': 'boolean', 'upper_holds_directly': 'boolean', 'lower_holds_directly': 'boolean', 'upper_holds_after_round1': 'boolean', 'lower_holds_after_round1': 'boolean', 'upper_holds_after_round2': 'boolean', 'lower_holds_after_round2': 'boolean', 'upper_holds': 'boolean', 'lower_holds': 'boolean', 'whole_holds': 'boolean', 'fires_in_round1_unit': 'integer', 'fires_in_round2_unit': 'integer', 'fires_in_round3_unit': 'integer', 'pending_unit': 'integer'},
@@ -2086,7 +2286,7 @@ ERB_TABLES = [
         {'field': 'individual_label', 'target': 'individuals', 'return': 'label', 'key': 'individual', 'match': 'individual_id'},
         {'field': 'individual_latest_seq', 'target': 'individuals', 'return': 'latest_role_seq', 'key': 'individual', 'match': 'individual_id'},],
      'aggregations': []},
-    {'name': 'OtherFacts', 'file': 'other_facts', 'rulebook_rows': 0, 'key': 'other_fact_id',
+    {'name': 'OtherFacts', 'file': 'other_facts', 'rulebook_rows': 11, 'key': 'other_fact_id',
      'compute': compute_other_facts_fields,
      'fields': ['other_fact_id', 'name', 'reasoning', 'subject', 'property', 'object_text', 'stated_seq', 'symmetric_is_on', 'property_is_symmetric', 'property_is_individual', 'pair_key', 'reverse_key', 'reverse_stated_count', 'reverse_is_stated', 'mirror_is_concluded'],
      'datatypes': {'name': 'string', 'symmetric_is_on': 'boolean', 'property_is_symmetric': 'boolean', 'property_is_individual': 'boolean', 'pair_key': 'string', 'reverse_key': 'string', 'reverse_stated_count': 'integer', 'reverse_is_stated': 'boolean', 'mirror_is_concluded': 'boolean'},
@@ -2097,7 +2297,7 @@ ERB_TABLES = [
         {'field': 'property_is_individual', 'target': 'other_properties', 'return': 'value_is_individual', 'key': 'property', 'match': 'other_property_id'},],
      'aggregations': [
         {'field': 'reverse_stated_count', 'op': 'COUNTIFS', 'table': 'other_facts', 'criteria': [('pair_key', 'field', 'reverse_key')]},]},
-    {'name': 'OtherProperties', 'file': 'other_properties', 'rulebook_rows': 0, 'key': 'other_property_id',
+    {'name': 'OtherProperties', 'file': 'other_properties', 'rulebook_rows': 4, 'key': 'other_property_id',
      'compute': compute_other_properties_fields,
      'fields': ['other_property_id', 'name', 'reasoning', 'label', 'property_kind', 'datatype', 'domain_class', 'range_class', 'has_one_current_value', 'is_symmetric', 'sort_order', 'value_is_individual', 'count_of_stated_facts'],
      'datatypes': {'name': 'string', 'value_is_individual': 'boolean', 'count_of_stated_facts': 'integer'},
@@ -2105,30 +2305,65 @@ ERB_TABLES = [
      'lookups': [],
      'aggregations': [
         {'field': 'count_of_stated_facts', 'op': 'COUNTIFS', 'table': 'other_facts', 'criteria': [('property', 'raw_field', 'other_property_id')]},]},
-    {'name': 'FactPatterns', 'file': 'fact_patterns', 'rulebook_rows': 48, 'key': 'fact_pattern_id',
-     'compute': compute_fact_patterns_fields,
-     'fields': ['fact_pattern_id', 'name', 'kind', 'property', 'object_class', 'wording', 'inverse_wording', 'table_name', 'subject_field', 'object_field', 'flag_field', 'in_effect_field', 'seq_field', 'property_field', 'source_table', 'start_field', 'end_field', 'whole_field', 'rule', 'count_field', 'badge', 'is_addition', 'sort_order'],
+    {'name': 'PropertyDefinitions', 'file': 'property_definitions', 'rulebook_rows': 15, 'key': 'property_definition_id',
+     'compute': compute_property_definitions_fields,
+     'fields': ['property_definition_id', 'name', 'reasoning', 'label', 'is_defined', 'pick_group', 'sort_order'],
      'datatypes': {'name': 'string'},
      'calculated': {'name'},
      'lookups': [],
      'aggregations': []},
-    {'name': 'PageTexts', 'file': 'page_texts', 'rulebook_rows': 216, 'key': 'page_text_id',
+    {'name': 'PickGroups', 'file': 'pick_groups', 'rulebook_rows': 4, 'key': 'pick_group_id',
+     'compute': compute_pick_groups_fields,
+     'fields': ['pick_group_id', 'name', 'label', 'description', 'sort_order'],
+     'datatypes': {'name': 'string'},
+     'calculated': {'name'},
+     'lookups': [],
+     'aggregations': []},
+    {'name': 'PickLinks', 'file': 'pick_links', 'rulebook_rows': 8, 'key': 'pick_link_id',
+     'compute': compute_pick_links_fields,
+     'fields': ['pick_link_id', 'name', 'from_pick', 'relation', 'to_pick', 'is_required'],
+     'datatypes': {'name': 'string'},
+     'calculated': {'name'},
+     'lookups': [],
+     'aggregations': []},
+    {'name': 'StreetFeatures', 'file': 'street_features', 'rulebook_rows': 9, 'key': 'street_feature_id',
+     'compute': compute_street_features_fields,
+     'fields': ['street_feature_id', 'name', 'reasoning', 'label', 'description', 'street_feature_group', 'sort_order'],
+     'datatypes': {'name': 'string'},
+     'calculated': {'name'},
+     'lookups': [],
+     'aggregations': []},
+    {'name': 'StreetFeatureGroups', 'file': 'street_feature_groups', 'rulebook_rows': 3, 'key': 'street_feature_group_id',
+     'compute': compute_street_feature_groups_fields,
+     'fields': ['street_feature_group_id', 'name', 'label', 'description', 'sort_order'],
+     'datatypes': {'name': 'string'},
+     'calculated': {'name'},
+     'lookups': [],
+     'aggregations': []},
+    {'name': 'FactPatterns', 'file': 'fact_patterns', 'rulebook_rows': 53, 'key': 'fact_pattern_id',
+     'compute': compute_fact_patterns_fields,
+     'fields': ['fact_pattern_id', 'name', 'kind', 'property', 'object_class', 'wording', 'inverse_wording', 'table_name', 'subject_field', 'object_field', 'flag_field', 'in_effect_field', 'seq_field', 'property_field', 'source_table', 'start_field', 'end_field', 'whole_field', 'rule', 'count_field', 'badge', 'switch_field', 'axiom_column', 'is_required', 'rule_glyph', 'pick_group', 'is_addition', 'sort_order'],
+     'datatypes': {'name': 'string'},
+     'calculated': {'name'},
+     'lookups': [],
+     'aggregations': []},
+    {'name': 'PageTexts', 'file': 'page_texts', 'rulebook_rows': 338, 'key': 'page_text_id',
      'compute': compute_page_texts_fields,
      'fields': ['page_text_id', 'name', 'text'],
      'datatypes': {'name': 'string'},
      'calculated': {'name'},
      'lookups': [],
      'aggregations': []},
-    {'name': 'ERBTables', 'file': 'erb_tables', 'rulebook_rows': 17, 'key': 'erb_table_id',
+    {'name': 'ERBTables', 'file': 'erb_tables', 'rulebook_rows': 22, 'key': 'erb_table_id',
      'compute': compute_erb_tables_fields,
-     'fields': ['erb_table_id', 'table_name', 'ontology_role', 'ontology_label', 'subject_field', 'object_field', 'value_field', 'stated_field', 'current_by', 'inverse_label', 'inverse_stated_field', 'is_symmetric', 'is_transitive', 'sub_property_of', 'disjoint_with', 'chain_of', 'domain_class', 'range_class', 'is_irreflexive', 'is_asymmetric', 'rows_are_distinct'],
+     'fields': ['erb_table_id', 'table_name', 'ontology_role', 'pick_kind', 'ontology_label', 'subject_field', 'object_field', 'value_field', 'stated_field', 'current_by', 'inverse_label', 'inverse_stated_field', 'is_symmetric', 'is_transitive', 'sub_property_of', 'disjoint_with', 'chain_of', 'domain_class', 'range_class', 'is_irreflexive', 'is_asymmetric', 'rows_are_distinct'],
      'datatypes': {},
      'calculated': set(),
      'lookups': [],
      'aggregations': []},
-    {'name': 'ERBFields', 'file': 'erb_fields', 'rulebook_rows': 10, 'key': 'erb_field_id',
+    {'name': 'ERBFields', 'file': 'erb_fields', 'rulebook_rows': 20, 'key': 'erb_field_id',
      'compute': compute_erb_fields_fields,
-     'fields': ['erb_field_id', 'erb_table', 'field_name', 'ontology_role', 'ontology_label', 'type_of', 'value_field', 'sub_class_of', 'intersection_of', 'on_property', 'on_inverse', 'has_value', 'some_values_from', 'min_count_from', 'on_class', 'disjoint_classes', 'include'],
+     'fields': ['erb_field_id', 'erb_table', 'field_name', 'ontology_role', 'pick_kind', 'ontology_note', 'ontology_label', 'type_of', 'value_field', 'sub_class_of', 'intersection_of', 'on_property', 'on_inverse', 'has_value', 'some_values_from', 'min_count_from', 'on_class', 'disjoint_classes', 'include'],
      'datatypes': {},
      'calculated': set(),
      'lookups': [],

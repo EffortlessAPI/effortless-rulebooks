@@ -28,9 +28,9 @@ body.resizing { cursor: col-resize; user-select: none; }
 body.resizing iframe { pointer-events: none; }
 body[data-max="left"] .stop-page, body[data-max="right"] .stop-page { grid-template-columns: minmax(0, 1fr); }
 body[data-max="left"] #stop-right, body[data-max="right"] #stop-left, body[data-max] .splitter { display: none; }
-.stop-intro { display: grid; grid-template-columns: var(--left, 62%) 7px minmax(0, 1fr); border-bottom: 1px solid var(--line); background: var(--panel); }
-body[data-max] .stop-intro { grid-template-columns: minmax(0, 1fr); }
-body[data-max="left"] #intro-right, body[data-max="right"] #intro-left, body[data-max] .intro-gap { display: none; }
+/* A page that carries the stop's words itself (the street: over its sky, at the right) has no line above it. */
+#stop-left.own-label > #intro-left { display: none; }
+.stop-pane > .stop-label { padding-right: 64px; border-bottom: 1px solid var(--line); }
 /* Floats over the top right corner of its side, whatever the page is scrolled to (the pane's box is what it stays inside). */
 .max { position: sticky; top: 8px; z-index: 6; align-self: flex-end; flex: none; margin: 8px 22px -36px 0; padding: 4px 6px; line-height: 0; border: 1px solid var(--line); border-radius: 6px; background: var(--panel); color: var(--quiet); cursor: pointer; box-shadow: 0 2px 8px -3px rgb(0 0 0 / 0.4); }
 .max:hover, .max[aria-pressed="true"] { border-color: var(--fx-base); color: var(--fx-base); }
@@ -47,8 +47,6 @@ body[data-max="left"] #intro-right, body[data-max="right"] #intro-left, body[dat
 .stop-foot .next:hover { background: var(--fx-base); }
 @media (max-width: 880px) {
   .stop-page { display: block; height: auto; }
-  .stop-intro { display: block; }
-  .intro-gap { display: none; }
   .splitter { display: none; }
   #stop-right { border-top: 1px solid var(--line); }
   .stop-pane iframe { flex: none; height: 80vh; }
@@ -118,3 +116,11 @@ body[data-max="left"] #intro-right, body[data-max="right"] #intro-left, body[dat
 .chat-pop iframe { display: block; width: 100%; height: 100%; border: 0; background: var(--panel); }
 @media (max-width: 1080px) { .chat-wrap .chat-open .long { display: none; } .chat-wrap .chat-open { padding: 4px 9px; } }
 @media (max-width: 760px) { .band .steps.line .line-stops { flex: 1 1 auto; } }
+
+/* The Town panel over the left side (the street's): a frame of the graph's page in ?frame=town, kept loaded; its button top left (over the street's corner; in the line of a stop's own label elsewhere). */
+#stop-left { position: relative; }
+.stop-panel { position: fixed; right: 12px; top: 96px; bottom: 12px; z-index: 30; width: min(640px, calc(100vw - 24px)); border: 1px solid #c9d3dd; border-radius: 12px; background: var(--panel, #fff); box-shadow: 0 14px 40px rgb(0 0 0 / 0.3); visibility: hidden; pointer-events: none; }
+.stop-panel.open { visibility: visible; pointer-events: auto; }
+.app-header #version[data-popup] { cursor: pointer; }
+.app-header #version[data-popup]::after { content: "\00a0\25be"; }
+.app-header #version[data-popup][aria-expanded="true"]::after { content: "\00a0\00d7"; }

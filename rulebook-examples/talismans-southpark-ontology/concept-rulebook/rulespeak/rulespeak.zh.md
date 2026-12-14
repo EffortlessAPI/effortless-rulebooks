@@ -32,13 +32,18 @@ _This ontology in the concept form: a table of individuals, a table per class, a
 | **Person** | The class Person: one row per individual that belongs to it. Its label and place are its ERBTables row. | — |
 | Thing | 一个已定义的属性。 | _The individual's row in Things._ |
 | Is Asserted | 当空字符串时为真。 | _True when a fact states it is a Person. False when only a property's domain or range implies it: such a row follows from the facts and is not added by hand._ |
+| has Favorite Color | 一个已定义的属性。 | _has favorite color: the one current value. A property of the ontology; its other attributes are its ERBFields row._ |
+| has Address | 一个已定义的属性。 | _has address: the one current value. A property of the ontology; its other attributes are its ERBFields row._ |
+| is Juggler | 当空字符串时为真。 | _is juggler: the one current value. A property of the ontology; its other attributes are its ERBFields row._ |
 
 <details open>
 <summary>示例数据</summary>
 
-| Is Asserted |
-|---|
-| true |
+| Is Asserted | has Favorite Color | has Address | is Juggler |
+|---|---|---|---|
+| false | — | 101 Main St | — |
+| false | — | 102 Main St | — |
+| true | royalblue | 102 Main St | — |
 
 </details>
 
@@ -54,6 +59,7 @@ _This ontology in the concept form: a table of individuals, a table per class, a
 | Is Asserted |
 |---|
 | false |
+| true |
 
 </details>
 
@@ -133,6 +139,12 @@ _This ontology in the concept form: a table of individuals, a table per class, a
 
 | 术语 | 描述 | 补充说明 |
 |------|-------------|-------------------|
+| **is Sibling of** | is sibling of: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row. | — |
+| Subject | 一个已定义的属性。 | _Who the fact is about. The table it links to is the property's domain: a class's table, or Things for any thing._ |
+| Object | 一个已定义的属性。 | _What it links to. The table it links to is the property's range: a class's table, or Things for any thing._ |
+
+| 术语 | 描述 | 补充说明 |
+|------|-------------|-------------------|
 | **Portrait** | The page's Fandom portraits, including those for characters a reader may add. | — |
 | Display Name | 一个已定义的属性。 | _The name on the portrait's Fandom page._ |
 | Page | 一个已定义的属性。 | _The Fandom page credited for the portrait._ |
@@ -169,6 +181,8 @@ _ƒ 表示计算列。_
 | Is User Addable | 当空字符串时为真。 | _For a property: Offered in the page's Add fact form._ |
 | Is Symmetric | 当空字符串时为真。 | _For a property: The symmetric rule makes this link true in both directions._ |
 | Is Transitive | 当空字符串时为真。 | _For a property: The transitive rule carries this link along itself: when A has it to B and B has it to C, A has it to C (owl:TransitiveProperty)._ |
+| Is Out of Ontology | 当空字符串时为真。 | _For a property: The property has been taken out of this town's ontology. Its stated facts are kept but none is in effect: no rule reads them and the pages do not offer it. Blank (as a property added anywhere is) means it is in._ |
+| Pick Group | 一个已定义的属性。 | _For a property: The group of the town's pop-up this property is listed under (the town's PickGroups table; a property an AI adds leaves it blank and is listed under Other)._ |
 | Value Node Label | 一个已定义的属性。 | _For a property: The small label under a value node for this property: 'role value' or 'number value'._ |
 | Current Value Wording | 一个已定义的属性。 | _For a property: How the Add fact form names a replaced value, as in 'Stan now has grade level 5'._ |
 | Input Name | 一个已定义的属性。 | _For a property: How the integer check names this property's value, as in 'for grade level'._ |
@@ -183,11 +197,11 @@ _ƒ 表示计算列。_
 <details open>
 <summary>示例数据</summary>
 
-| Table Name | Description | Is Meta Table | Is Tenant Scoped | Tenant Parent Field | Sort Order | Label | Sub Class of | Is User Addable | Is Symmetric | Is Transitive | Value Node Label | Current Value Wording | Input Name | Record Kind | Record Order | Inverse of | Sub Property of | Chain First | Chain Second | Disjoint With |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Things | Every individual of the ontology (owl:Thing). A class's table lists the individuals that belong to it. | false | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
-| Person | The class Person: one row per individual that belongs to it. Its label and place are its ERBTables row. | false | — | — | 8 | Person | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
-| School | The class School: one row per individual that belongs to it. Its label and place are its ERBTables row. | false | — | — | 9 | School | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| Table Name | Description | Is Meta Table | Is Tenant Scoped | Tenant Parent Field | Sort Order | Label | Sub Class of | Is User Addable | Is Symmetric | Is Transitive | Is Out of Ontology | Pick Group | Value Node Label | Current Value Wording | Input Name | Record Kind | Record Order | Inverse of | Sub Property of | Chain First | Chain Second | Disjoint With |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Things | Every individual of the ontology (owl:Thing). A class's table lists the individuals that belong to it. | false | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| Person | The class Person: one row per individual that belongs to it. Its label and place are its ERBTables row. | false | — | — | 8 | Person | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| School | The class School: one row per individual that belongs to it. Its label and place are its ERBTables row. | false | — | — | 9 | School | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
 
 </details>
 
@@ -204,6 +218,8 @@ _ƒ 表示计算列。_
 | Is User Addable | 当空字符串时为真。 | _For a property: Offered in the page's Add fact form._ |
 | Is Symmetric | 当空字符串时为真。 | _For a property: The symmetric rule makes this link true in both directions._ |
 | Is Transitive | 当空字符串时为真。 | _For a property: The transitive rule carries this link along itself: when A has it to B and B has it to C, A has it to C (owl:TransitiveProperty)._ |
+| Is Out of Ontology | 当空字符串时为真。 | _For a property: The property has been taken out of this town's ontology. Its stated facts are kept but none is in effect: no rule reads them and the pages do not offer it. Blank (as a property added anywhere is) means it is in._ |
+| Pick Group | 一个已定义的属性。 | _For a property: The group of the town's pop-up this property is listed under (the town's PickGroups table; a property an AI adds leaves it blank and is listed under Other)._ |
 | Sort Order | 一个已定义的属性。 | _For a property: Position in the Add fact form's property list._ |
 | Value Node Label | 一个已定义的属性。 | _For a property: The small label under a value node for this property: 'role value' or 'number value'._ |
 | Current Value Wording | 一个已定义的属性。 | _For a property: How the Add fact form names a replaced value, as in 'Stan now has grade level 5'._ |
@@ -219,11 +235,11 @@ _ƒ 表示计算列。_
 <details open>
 <summary>示例数据</summary>
 
-| Field Name | Field Type | Datatype | Is Primary Key | Description | Label | Is User Addable | Is Symmetric | Is Transitive | Sort Order | Value Node Label | Current Value Wording | Input Name | Record Kind | Record Order | Inverse of | Sub Property of | Chain First | Chain Second | Disjoint With |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| ThingId | raw | string | true | Key of the thing; also its local name in the model namespace. | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
-| Label | raw | string | false | The name the page shows. | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
-| SortOrder | raw | integer | false | Position in the cast. | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| Field Name | Field Type | Datatype | Is Primary Key | Description | Label | Is User Addable | Is Symmetric | Is Transitive | Is Out of Ontology | Pick Group | Sort Order | Value Node Label | Current Value Wording | Input Name | Record Kind | Record Order | Inverse of | Sub Property of | Chain First | Chain Second | Disjoint With |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| ThingId | raw | string | true | Key of the thing; also its local name in the model namespace. | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| Label | raw | string | false | The name the page shows. | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| SortOrder | raw | integer | false | Position in the cast. | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
 
 </details>
 
@@ -242,6 +258,8 @@ _ƒ 表示计算列。_
 - **has age**恰好引用一个**thing**
 - **is grandparent of**恰好引用一个**thing**
 - **is ancestor of**恰好引用一个**thing**
+- **is sibling of**恰好引用一个**person**
+- **is sibling of**恰好引用一个**thing**
 - **ERB table**可引用一个**ERB table**
 - **ERB table**可引用一个**portrait**
 - **ERB field**可引用一个**ERB table**
@@ -277,6 +295,8 @@ _操作性规则陈述业务**强制**、**禁止**或**建议**的内容。结�
 - is grandparent of**必须**恰好引用一个“thing”作为其object。
 - is ancestor of**必须**恰好引用一个“thing”作为其subject。
 - is ancestor of**必须**恰好引用一个“thing”作为其object。
+- is sibling of**必须**恰好引用一个“person”作为其subject。
+- is sibling of**必须**恰好引用一个“thing”作为其object。
 - portrait**必须**具有display name、page、image,且sort order。
 
 ## 4 定义性规则

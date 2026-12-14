@@ -387,6 +387,11 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
     <li><a href="#en-t-rolerecords">Role Record</a> <span class="toc-meta">4 rules · 2 links</span></li>
     <li><a href="#en-t-otherfacts">Other Fact</a> <span class="toc-meta">9 rules · 1 links</span></li>
     <li><a href="#en-t-otherproperties">Other Property</a> <span class="toc-meta">3 rules · 1 links</span></li>
+    <li><a href="#en-t-propertydefinitions">Property Definition</a> <span class="toc-meta">1 rules · 1 links</span></li>
+    <li><a href="#en-t-pickgroups">Pick Group</a> <span class="toc-meta">1 rules · 0 links</span></li>
+    <li><a href="#en-t-picklinks">Pick Link</a> <span class="toc-meta">1 rules · 0 links</span></li>
+    <li><a href="#en-t-streetfeatures">Street Feature</a> <span class="toc-meta">1 rules · 2 links</span></li>
+    <li><a href="#en-t-streetfeaturegroups">Street Feature Group</a> <span class="toc-meta">1 rules · 0 links</span></li>
     <li><a href="#en-t-factpatterns">Fact Pattern</a> <span class="toc-meta">1 rules · 0 links</span></li>
     <li><a href="#en-t-pagetexts">Page Text</a> <span class="toc-meta">1 rules · 0 links</span></li>
     <li><a href="#en-t-erbtables">ERB Table</a> <span class="toc-meta">0 rules · 0 links</span></li>
@@ -456,10 +461,10 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
       </div>
     </details>
     </article>
-  <article class="field tone-raw" id="en-f-reasoning-bigschoolatleast" data-entity="Reasoning" data-field="Big School At Least">
+  <article class="field tone-raw" id="en-f-reasoning-bigschoolminsize" data-entity="Reasoning" data-field="Big School Min Size">
     <div class="field-head">
       <span class="field-glyph" title="Ground truth">●</span>
-      <span class="field-name">Big School At Least</span>
+      <span class="field-name">Big School Min Size</span>
       <span class="pill pill-type" title="Ground truth. Written directly to the database (datatype integer); not computed from anything else. Everything derived ultimately traces back to values like this one.">Ground truth</span>
       <span class="pill pill-muted">integer</span>
     </div>
@@ -467,7 +472,7 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
     <details class="prov prov-consumers elem elem-consumers" open>
       <summary>Consumers <span class="count">1 direct</span> <span class="count count-muted">+5 transitive</span> <span class="prov-hint">rules that read this one</span></summary>
       <div class="prov-pills">
-        <a class="ref-pill tone-lookup" href="#en-f-individuals-bigschoolatleast">↗ Big School At Least <span class="ref-pill-tbl">Individual</span></a>
+        <a class="ref-pill tone-lookup" href="#en-f-individuals-bigschoolminsize">↗ Big School Min Size <span class="ref-pill-tbl">Individual</span></a>
         <a class="ref-pill tone-rel faded" href="#en-f-individuals-isbigschool">Is Big School <span class="ref-pill-tbl">Individual</span></a>
         <a class="ref-pill tone-rel faded" href="#en-f-reasoning-countofbigschools">Count of Big Schools <span class="ref-pill-tbl">Reasoning</span></a>
         <a class="ref-pill tone-rel faded" href="#en-f-enrollments-schoolisbig">School is Big <span class="ref-pill-tbl">Enrollment</span></a>
@@ -475,6 +480,33 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
         <a class="ref-pill tone-rel faded" href="#en-f-individuals-attendsbigschool">Attends Big School <span class="ref-pill-tbl">Individual</span></a>
       </div>
     </details>
+    </article>
+  <article class="field tone-raw" id="en-f-reasoning-bigschoolison" data-entity="Reasoning" data-field="Big School is on">
+    <div class="field-head">
+      <span class="field-glyph" title="Ground truth">●</span>
+      <span class="field-name">Big School is on</span>
+      <span class="pill pill-type" title="Ground truth. Written directly to the database (datatype boolean); not computed from anything else. Everything derived ultimately traces back to values like this one.">Ground truth</span>
+      <span class="pill pill-muted">boolean</span>
+    </div>
+    <p class="field-note elem elem-desc">A switch of the pages, never of the town: whether the pages show the class Big school (the town computes it from the facts either way: a school with enough students is a big school whatever this says). Part of every version.</p>
+    </article>
+  <article class="field tone-raw" id="en-f-reasoning-bigschoolstudentison" data-entity="Reasoning" data-field="Big School Student is on">
+    <div class="field-head">
+      <span class="field-glyph" title="Ground truth">●</span>
+      <span class="field-name">Big School Student is on</span>
+      <span class="pill pill-type" title="Ground truth. Written directly to the database (datatype boolean); not computed from anything else. Everything derived ultimately traces back to values like this one.">Ground truth</span>
+      <span class="pill pill-muted">boolean</span>
+    </div>
+    <p class="field-note elem elem-desc">A switch of the pages, never of the town: whether the pages show the class At a big school (the town computes it from the facts either way: a school with enough students is a big school whatever this says). Part of every version.</p>
+    </article>
+  <article class="field tone-raw" id="en-f-reasoning-emptybuildingison" data-entity="Reasoning" data-field="Empty Building is on">
+    <div class="field-head">
+      <span class="field-glyph" title="Ground truth">●</span>
+      <span class="field-name">Empty Building is on</span>
+      <span class="pill pill-type" title="Ground truth. Written directly to the database (datatype boolean); not computed from anything else. Everything derived ultimately traces back to values like this one.">Ground truth</span>
+      <span class="pill pill-muted">boolean</span>
+    </div>
+    <p class="field-note elem elem-desc">A switch of the pages, never of the town: whether the pages show the class Empty building (the town computes it from the facts either way: a school with enough students is a big school whatever this says). Part of every version.</p>
     </article>
   <article class="field tone-raw" id="en-f-reasoning-inverseison" data-entity="Reasoning" data-field="Inverse is on">
     <div class="field-head">
@@ -2927,7 +2959,7 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
         </span>
         <a class="input tone-calc" href="#en-f-individuals-isbigschool">
           <span class="input-head"><span class="input-glyph">ƒ</span><span class="input-name">Is Big School</span><span class="input-table">Individual</span></span>
-          <span class="input-en">If is school and student count is at least big school at least then true().</span>
+          <span class="input-en">If is school and student count is at least big school min size then true().</span>
         </a>
       </div>
     </details>
@@ -2940,7 +2972,7 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
         <a class="ref-pill tone-raw" href="#en-f-reasoning-domainrangeison">● Domain Range is on <span class="ref-pill-tbl">Reasoning</span></a>
         <a class="ref-pill tone-rel" href="#en-f-enrollments-school">⇢ School <span class="ref-pill-tbl">Enrollment</span></a>
         <span class="ref-pill tone-raw">● Individual ID <span class="ref-pill-tbl">Individual</span></span>
-        <a class="ref-pill tone-raw" href="#en-f-reasoning-bigschoolatleast">● Big School At Least <span class="ref-pill-tbl">Reasoning</span></a>
+        <a class="ref-pill tone-raw" href="#en-f-reasoning-bigschoolminsize">● Big School Min Size <span class="ref-pill-tbl">Reasoning</span></a>
       </div>
     </details>
     </article>
@@ -3261,7 +3293,10 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
       <thead><tr>
         <th class="sample-derived">Name<span class="sample-fx">ƒ</span></th>
         <th>Label</th>
-        <th>Big School At Least</th>
+        <th>Big School Min Size</th>
+        <th>Big School is on</th>
+        <th>Big School Student is on</th>
+        <th>Empty Building is on</th>
         <th>Inverse is on</th>
         <th>Symmetric is on</th>
         <th>Chain is on</th>
@@ -3312,40 +3347,43 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
         <tr>
           <td class="sample-derived">South Park</td>
           <td>South Park</td>
-          <td>3</td>
+          <td>2</td>
           <td>true</td>
           <td>true</td>
-          <td>false</td>
           <td>true</td>
-          <td>false</td>
-          <td>false</td>
-          <td>false</td>
-          <td>false</td>
+          <td>true</td>
+          <td>true</td>
+          <td>true</td>
+          <td>true</td>
+          <td>true</td>
+          <td>true</td>
+          <td>true</td>
+          <td>true</td>
+          <td class="sample-derived">1</td>
+          <td class="sample-derived">2</td>
+          <td class="sample-derived">3</td>
+          <td class="sample-derived">0</td>
           <td class="sample-derived">1</td>
           <td class="sample-derived">1</td>
+          <td class="sample-derived">1</td>
+          <td class="sample-derived">3</td>
+          <td class="sample-derived">1</td>
+          <td class="sample-derived">1</td>
+          <td class="sample-derived">11</td>
+          <td class="sample-derived">0</td>
+          <td class="sample-derived">22</td>
           <td class="sample-derived">3</td>
           <td class="sample-derived">0</td>
           <td class="sample-derived">1</td>
           <td class="sample-derived">1</td>
           <td class="sample-derived">1</td>
           <td class="sample-derived">2</td>
+          <td class="sample-derived">0</td>
           <td class="sample-derived">1</td>
           <td class="sample-derived">1</td>
-          <td class="sample-derived">0</td>
-          <td class="sample-derived">0</td>
-          <td class="sample-derived">10</td>
           <td class="sample-derived">3</td>
-          <td class="sample-derived">0</td>
-          <td class="sample-derived">1</td>
-          <td class="sample-derived">1</td>
-          <td class="sample-derived">0</td>
-          <td class="sample-derived">0</td>
-          <td class="sample-derived">0</td>
-          <td class="sample-derived">1</td>
-          <td class="sample-derived">1</td>
-          <td class="sample-derived">0</td>
-          <td class="sample-derived">0</td>
-          <td class="sample-derived">7</td>
+          <td class="sample-derived">2</td>
+          <td class="sample-derived">15</td>
           <td class="sample-derived">0</td>
           <td class="sample-derived">0</td>
           <td class="sample-derived">0</td>
@@ -3357,7 +3395,7 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
           <td class="sample-derived">true</td>
           <td class="sample-derived">0</td>
           <td class="sample-derived">true</td>
-          <td class="sample-derived">10 stated facts, 7 conclusions, 0 contradictions</td>
+          <td class="sample-derived">22 stated facts, 15 conclusions, 0 contradictions</td>
         </tr>
       </tbody>
     </table>
@@ -3624,7 +3662,7 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
         <a class="ref-pill tone-lookup" href="#en-f-individuals-symmetricison">↗ Symmetric is on <span class="ref-pill-tbl">Individual</span></a>
         <a class="ref-pill tone-lookup" href="#en-f-individuals-domainrangeison">↗ Domain Range is on <span class="ref-pill-tbl">Individual</span></a>
         <a class="ref-pill tone-lookup" href="#en-f-individuals-subclassison">↗ Subclass is on <span class="ref-pill-tbl">Individual</span></a>
-        <a class="ref-pill tone-lookup" href="#en-f-individuals-bigschoolatleast">↗ Big School At Least <span class="ref-pill-tbl">Individual</span></a>
+        <a class="ref-pill tone-lookup" href="#en-f-individuals-bigschoolminsize">↗ Big School Min Size <span class="ref-pill-tbl">Individual</span></a>
         <a class="ref-pill tone-rel faded" href="#en-f-reasoning-countofstatedfacts">Count of Stated Facts <span class="ref-pill-tbl">Reasoning</span></a>
         <a class="ref-pill tone-rel faded" href="#en-f-reasoning-countofconclusions">Count of Conclusions <span class="ref-pill-tbl">Reasoning</span></a>
         <a class="ref-pill tone-rel faded" href="#en-f-reasoning-countofaxiomviolations">Count of Axiom Violations <span class="ref-pill-tbl">Reasoning</span></a>
@@ -6638,35 +6676,35 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
       </div>
     </details>
     </article>
-  <article class="field tone-lookup" id="en-f-individuals-bigschoolatleast" data-entity="Individual" data-field="Big School At Least">
+  <article class="field tone-lookup" id="en-f-individuals-bigschoolminsize" data-entity="Individual" data-field="Big School Min Size">
     <div class="field-head">
       <span class="field-glyph" title="Lookup">↗</span>
-      <span class="field-name">Big School At Least</span>
+      <span class="field-name">Big School Min Size</span>
       <span class="pill pill-type">Lookup</span>
       <span class="pill pill-depth">1 hop from ground truth</span>
       <span class="pill pill-muted">integer</span>
       <span class="pill pill-dr">DR-86</span>
     </div>
-    <p class="field-note elem elem-desc">The town's setting BigSchoolAtLeast, from the one Reasoning row.</p>
+    <p class="field-note elem elem-desc">The town's setting BigSchoolMinSize, from the one Reasoning row.</p>
     <div class="narr-views">
       <div class="view elem elem-rulespeak">
         <span class="view-label">In Docs</span>
-        <p class="view-body">An individual's <a class="ref" href="#en-f-individuals-bigschoolatleast">big school at least</a> — taken from the linked <a class="ref" href="#en-f-individuals-reasoning">reasoning</a>.</p>
+        <p class="view-body">An individual's <a class="ref" href="#en-f-individuals-bigschoolminsize">big school min size</a> — taken from the linked <a class="ref" href="#en-f-individuals-reasoning">reasoning</a>.</p>
       </div>
       <div class="view elem elem-english">
         <span class="view-label">In plain words</span>
-        <p class="view-body">The <a class="ref" href="#en-f-reasoning-bigschoolatleast">big school at least</a> of the linked <a class="ref" href="#en-f-individuals-reasoning">reasoning</a>.</p>
+        <p class="view-body">The <a class="ref" href="#en-f-reasoning-bigschoolminsize">big school min size</a> of the linked <a class="ref" href="#en-f-individuals-reasoning">reasoning</a>.</p>
       </div>
       <div class="view elem elem-formula">
         <span class="view-label">As a formula</span>
-        <div class="view-body fx"><span class="fx-eq">= </span>INDEX(<a class="fx-chip" href="#en-f-reasoning-bigschoolatleast">Big School At Least</a>, MATCH(<a class="fx-chip" href="#en-f-individuals-reasoning">Reasoning</a>, <span class="fx-chip">Reasoning ID</span>, 0))</div>
+        <div class="view-body fx"><span class="fx-eq">= </span>INDEX(<a class="fx-chip" href="#en-f-reasoning-bigschoolminsize">Big School Min Size</a>, MATCH(<a class="fx-chip" href="#en-f-individuals-reasoning">Reasoning</a>, <span class="fx-chip">Reasoning ID</span>, 0))</div>
       </div>
     </div>
     <details class="prov prov-inputs elem elem-inputs" open>
       <summary>Inputs <span class="count">3</span> <span class="prov-hint">fields this rule reads</span></summary>
       <div class="prov-grid">
-        <a class="input tone-raw" href="#en-f-reasoning-bigschoolatleast">
-          <span class="input-head"><span class="input-glyph">●</span><span class="input-name">Big School At Least</span><span class="input-table">Reasoning</span></span>
+        <a class="input tone-raw" href="#en-f-reasoning-bigschoolminsize">
+          <span class="input-head"><span class="input-glyph">●</span><span class="input-name">Big School Min Size</span><span class="input-table">Reasoning</span></span>
           <span class="input-en muted">A setting of the town: a school with at least this many students is a big school.</span>
         </a>
         <a class="input tone-rel" href="#en-f-individuals-reasoning">
@@ -6692,7 +6730,7 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
     <details class="prov prov-leaves elem elem-inputs">
       <summary>Ground truth at the leaves <span class="count">3</span> <span class="prov-hint">the raw values this ultimately depends on</span></summary>
       <div class="prov-pills">
-        <a class="ref-pill tone-raw" href="#en-f-reasoning-bigschoolatleast">● Big School At Least <span class="ref-pill-tbl">Reasoning</span></a>
+        <a class="ref-pill tone-raw" href="#en-f-reasoning-bigschoolminsize">● Big School Min Size <span class="ref-pill-tbl">Reasoning</span></a>
         <a class="ref-pill tone-rel" href="#en-f-individuals-reasoning">⇢ Reasoning <span class="ref-pill-tbl">Individual</span></a>
         <span class="ref-pill tone-raw">● Reasoning ID <span class="ref-pill-tbl">Reasoning</span></span>
       </div>
@@ -6711,15 +6749,15 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
     <div class="narr-views">
       <div class="view elem elem-rulespeak">
         <span class="view-label">In Docs</span>
-        <div class="view-body"><p class="rt-headline">An individual is considered a big school if all of the following:</p><ol class="rt-priority"><ul class="rt-group"><li>the <a class="ref" href="#en-f-individuals-isschool">school</a> flag is set</li><li>the <a class="ref" href="#en-f-individuals-studentcount">student count</a> is at least the <a class="ref" href="#en-f-individuals-bigschoolatleast">big school at least</a></li></ul></ol></div>
+        <div class="view-body"><p class="rt-headline">An individual is considered a big school if all of the following:</p><ol class="rt-priority"><ul class="rt-group"><li>the <a class="ref" href="#en-f-individuals-isschool">school</a> flag is set</li><li>the <a class="ref" href="#en-f-individuals-studentcount">student count</a> is at least the <a class="ref" href="#en-f-individuals-bigschoolminsize">big school min size</a></li></ul></ol></div>
       </div>
       <div class="view elem elem-english">
         <span class="view-label">In plain words</span>
-        <p class="view-body">If <a class="ref" href="#en-f-individuals-isschool">is school</a> and <a class="ref" href="#en-f-individuals-studentcount">student count</a> is at least <a class="ref" href="#en-f-individuals-bigschoolatleast">big school at least</a> then true().</p>
+        <p class="view-body">If <a class="ref" href="#en-f-individuals-isschool">is school</a> and <a class="ref" href="#en-f-individuals-studentcount">student count</a> is at least <a class="ref" href="#en-f-individuals-bigschoolminsize">big school min size</a> then true().</p>
       </div>
       <div class="view elem elem-formula">
         <span class="view-label">As a formula</span>
-        <div class="view-body fx"><span class="fx-eq">= </span>IF(AND(<a class="fx-chip" href="#en-f-individuals-isschool">Is School</a>, <a class="fx-chip" href="#en-f-individuals-studentcount">Student Count</a> &gt;= <a class="fx-chip" href="#en-f-individuals-bigschoolatleast">Big School At Least</a>), TRUE())</div>
+        <div class="view-body fx"><span class="fx-eq">= </span>IF(AND(<a class="fx-chip" href="#en-f-individuals-isschool">Is School</a>, <a class="fx-chip" href="#en-f-individuals-studentcount">Student Count</a> &gt;= <a class="fx-chip" href="#en-f-individuals-bigschoolminsize">Big School Min Size</a>), TRUE())</div>
       </div>
     </div>
     <details class="prov prov-inputs elem elem-inputs" open>
@@ -6733,9 +6771,9 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
           <span class="input-head"><span class="input-glyph">Σ</span><span class="input-name">Student Count</span><span class="input-table">Individual</span></span>
           <span class="input-en">Count of enrollments whose school is individual ID.</span>
         </a>
-        <a class="input tone-lookup" href="#en-f-individuals-bigschoolatleast">
-          <span class="input-head"><span class="input-glyph">↗</span><span class="input-name">Big School At Least</span><span class="input-table">Individual</span></span>
-          <span class="input-en">The big school at least of the linked reasoning.</span>
+        <a class="input tone-lookup" href="#en-f-individuals-bigschoolminsize">
+          <span class="input-head"><span class="input-glyph">↗</span><span class="input-name">Big School Min Size</span><span class="input-table">Individual</span></span>
+          <span class="input-en">The big school min size of the linked reasoning.</span>
         </a>
       </div>
     </details>
@@ -6757,7 +6795,7 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
         <span class="ref-pill tone-raw">● Reasoning ID <span class="ref-pill-tbl">Reasoning</span></span>
         <a class="ref-pill tone-rel" href="#en-f-enrollments-school">⇢ School <span class="ref-pill-tbl">Enrollment</span></a>
         <span class="ref-pill tone-raw">● Individual ID <span class="ref-pill-tbl">Individual</span></span>
-        <a class="ref-pill tone-raw" href="#en-f-reasoning-bigschoolatleast">● Big School At Least <span class="ref-pill-tbl">Reasoning</span></a>
+        <a class="ref-pill tone-raw" href="#en-f-reasoning-bigschoolminsize">● Big School Min Size <span class="ref-pill-tbl">Reasoning</span></a>
       </div>
     </details>
     </article>
@@ -6867,7 +6905,7 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
         <a class="ref-pill tone-rel" href="#en-f-individuals-reasoning">⇢ Reasoning <span class="ref-pill-tbl">Individual</span></a>
         <span class="ref-pill tone-raw">● Reasoning ID <span class="ref-pill-tbl">Reasoning</span></span>
         <a class="ref-pill tone-rel" href="#en-f-enrollments-school">⇢ School <span class="ref-pill-tbl">Enrollment</span></a>
-        <a class="ref-pill tone-raw" href="#en-f-reasoning-bigschoolatleast">● Big School At Least <span class="ref-pill-tbl">Reasoning</span></a>
+        <a class="ref-pill tone-raw" href="#en-f-reasoning-bigschoolminsize">● Big School Min Size <span class="ref-pill-tbl">Reasoning</span></a>
       </div>
     </details>
     </article>
@@ -6914,7 +6952,7 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
         <a class="ref-pill tone-rel" href="#en-f-individuals-reasoning">⇢ Reasoning <span class="ref-pill-tbl">Individual</span></a>
         <span class="ref-pill tone-raw">● Reasoning ID <span class="ref-pill-tbl">Reasoning</span></span>
         <a class="ref-pill tone-rel" href="#en-f-enrollments-school">⇢ School <span class="ref-pill-tbl">Enrollment</span></a>
-        <a class="ref-pill tone-raw" href="#en-f-reasoning-bigschoolatleast">● Big School At Least <span class="ref-pill-tbl">Reasoning</span></a>
+        <a class="ref-pill tone-raw" href="#en-f-reasoning-bigschoolminsize">● Big School Min Size <span class="ref-pill-tbl">Reasoning</span></a>
       </div>
     </details>
     </article>
@@ -7048,7 +7086,7 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
         <th class="sample-derived">Stated Friend Count<span class="sample-fx">ƒ</span></th>
         <th class="sample-derived">Mirrored Friend Count<span class="sample-fx">ƒ</span></th>
         <th class="sample-derived">Friend Count<span class="sample-fx">ƒ</span></th>
-        <th class="sample-derived">Big School At Least<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Big School Min Size<span class="sample-fx">ƒ</span></th>
         <th class="sample-derived">Is Big School<span class="sample-fx">ƒ</span></th>
         <th class="sample-derived">Is Empty Building<span class="sample-fx">ƒ</span></th>
         <th class="sample-derived">Big School Enrollment Count<span class="sample-fx">ƒ</span></th>
@@ -7065,7 +7103,7 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
           <td class="sample-derived">https://southpark.fandom.com/wiki/Marvin_Marsh</td>
           <td class="sample-derived">true</td>
           <td class="sample-derived">true</td>
-          <td class="sample-derived">false</td>
+          <td class="sample-derived">true</td>
           <td>false</td>
           <td>false</td>
           <td>false</td>
@@ -7099,17 +7137,17 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
           <td class="sample-derived">—</td>
           <td class="sample-derived">1</td>
           <td class="sample-derived">0</td>
-          <td class="sample-derived">0</td>
-          <td class="sample-derived">0</td>
-          <td class="sample-derived">0</td>
-          <td class="sample-derived">0</td>
-          <td class="sample-derived">0</td>
-          <td class="sample-derived">0</td>
-          <td class="sample-derived">0</td>
-          <td class="sample-derived">0</td>
-          <td class="sample-derived">0</td>
+          <td class="sample-derived">2</td>
           <td class="sample-derived">0</td>
           <td class="sample-derived">3</td>
+          <td class="sample-derived">0</td>
+          <td class="sample-derived">0</td>
+          <td class="sample-derived">0</td>
+          <td class="sample-derived">0</td>
+          <td class="sample-derived">0</td>
+          <td class="sample-derived">0</td>
+          <td class="sample-derived">0</td>
+          <td class="sample-derived">2</td>
           <td class="sample-derived">—</td>
           <td class="sample-derived">—</td>
           <td class="sample-derived">0</td>
@@ -7125,7 +7163,7 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
           <td class="sample-derived">https://southpark.fandom.com/wiki/Randy_Marsh</td>
           <td class="sample-derived">true</td>
           <td class="sample-derived">true</td>
-          <td class="sample-derived">false</td>
+          <td class="sample-derived">true</td>
           <td>false</td>
           <td>false</td>
           <td>false</td>
@@ -7161,15 +7199,15 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
           <td class="sample-derived">1</td>
           <td class="sample-derived">0</td>
           <td class="sample-derived">0</td>
-          <td class="sample-derived">0</td>
-          <td class="sample-derived">0</td>
+          <td class="sample-derived">2</td>
+          <td class="sample-derived">1</td>
           <td class="sample-derived">1</td>
           <td class="sample-derived">0</td>
           <td class="sample-derived">1</td>
           <td class="sample-derived">0</td>
           <td class="sample-derived">0</td>
           <td class="sample-derived">0</td>
-          <td class="sample-derived">3</td>
+          <td class="sample-derived">2</td>
           <td class="sample-derived">—</td>
           <td class="sample-derived">—</td>
           <td class="sample-derived">0</td>
@@ -7185,7 +7223,7 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
           <td class="sample-derived">https://southpark.fandom.com/wiki/Stan_Marsh</td>
           <td class="sample-derived">true</td>
           <td class="sample-derived">true</td>
-          <td class="sample-derived">false</td>
+          <td class="sample-derived">true</td>
           <td>true</td>
           <td>false</td>
           <td>false</td>
@@ -7210,7 +7248,7 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
           <td class="sample-derived">true</td>
           <td class="sample-derived">true</td>
           <td class="sample-derived">true</td>
-          <td class="sample-derived">false</td>
+          <td class="sample-derived">true</td>
           <td class="sample-derived">true</td>
           <td class="sample-derived">—</td>
           <td class="sample-derived">false</td>
@@ -7220,16 +7258,16 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
           <td class="sample-derived">0</td>
           <td class="sample-derived">1</td>
           <td class="sample-derived">0</td>
+          <td class="sample-derived">1</td>
           <td class="sample-derived">0</td>
-          <td class="sample-derived">0</td>
-          <td class="sample-derived">0</td>
+          <td class="sample-derived">2</td>
           <td class="sample-derived">0</td>
           <td class="sample-derived">0</td>
           <td class="sample-derived">0</td>
           <td class="sample-derived">1</td>
           <td class="sample-derived">0</td>
           <td class="sample-derived">1</td>
-          <td class="sample-derived">3</td>
+          <td class="sample-derived">2</td>
           <td class="sample-derived">—</td>
           <td class="sample-derived">—</td>
           <td class="sample-derived">0</td>
@@ -8967,7 +9005,7 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
           <td class="sample-derived">Randy</td>
           <td class="sample-derived">true</td>
           <td class="sample-derived">true</td>
-          <td class="sample-derived">false</td>
+          <td class="sample-derived">true</td>
           <td class="sample-derived">true</td>
           <td class="sample-derived">true</td>
           <td class="sample-derived">—</td>
@@ -8990,7 +9028,7 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
           <td class="sample-derived">Stan</td>
           <td class="sample-derived">true</td>
           <td class="sample-derived">true</td>
-          <td class="sample-derived">false</td>
+          <td class="sample-derived">true</td>
           <td class="sample-derived">true</td>
           <td class="sample-derived">true</td>
           <td class="sample-derived">—</td>
@@ -9013,7 +9051,7 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
           <td class="sample-derived">Shelly</td>
           <td class="sample-derived">true</td>
           <td class="sample-derived">true</td>
-          <td class="sample-derived">false</td>
+          <td class="sample-derived">true</td>
           <td class="sample-derived">true</td>
           <td class="sample-derived">true</td>
           <td class="sample-derived">—</td>
@@ -10724,7 +10762,7 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
       <div class="prov-grid">
         <a class="input tone-calc" href="#en-f-individuals-isbigschool">
           <span class="input-head"><span class="input-glyph">ƒ</span><span class="input-name">Is Big School</span><span class="input-table">Individual</span></span>
-          <span class="input-en">If is school and student count is at least big school at least then true().</span>
+          <span class="input-en">If is school and student count is at least big school min size then true().</span>
         </a>
         <a class="input tone-rel" href="#en-f-enrollments-school">
           <span class="input-head"><span class="input-glyph">⇢</span><span class="input-name">School</span><span class="input-table">Enrollment</span></span>
@@ -10752,7 +10790,7 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
         <span class="ref-pill tone-raw">● Reasoning ID <span class="ref-pill-tbl">Reasoning</span></span>
         <a class="ref-pill tone-rel" href="#en-f-enrollments-school">⇢ School <span class="ref-pill-tbl">Enrollment</span></a>
         <span class="ref-pill tone-raw">● Individual ID <span class="ref-pill-tbl">Individual</span></span>
-        <a class="ref-pill tone-raw" href="#en-f-reasoning-bigschoolatleast">● Big School At Least <span class="ref-pill-tbl">Reasoning</span></a>
+        <a class="ref-pill tone-raw" href="#en-f-reasoning-bigschoolminsize">● Big School Min Size <span class="ref-pill-tbl">Reasoning</span></a>
       </div>
     </details>
     </article>
@@ -11996,12 +12034,12 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
           <td class="sample-derived">true</td>
           <td class="sample-derived">true</td>
           <td class="sample-derived">true</td>
-          <td class="sample-derived">false</td>
-          <td class="sample-derived">—</td>
-          <td class="sample-derived">0</td>
+          <td class="sample-derived">true</td>
+          <td class="sample-derived">true</td>
+          <td class="sample-derived">1</td>
           <td class="sample-derived">Marvin|isGrandparentOf|Stan</td>
-          <td class="sample-derived">0</td>
-          <td class="sample-derived">—</td>
+          <td class="sample-derived">2</td>
+          <td class="sample-derived">true</td>
         </tr>
         <tr>
           <td class="sample-derived">Marvin is grandparent of Shelly</td>
@@ -12015,12 +12053,12 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
           <td class="sample-derived">true</td>
           <td class="sample-derived">true</td>
           <td class="sample-derived">true</td>
-          <td class="sample-derived">false</td>
-          <td class="sample-derived">—</td>
-          <td class="sample-derived">0</td>
+          <td class="sample-derived">true</td>
+          <td class="sample-derived">true</td>
+          <td class="sample-derived">1</td>
           <td class="sample-derived">Marvin|isGrandparentOf|Shelly</td>
-          <td class="sample-derived">0</td>
-          <td class="sample-derived">—</td>
+          <td class="sample-derived">3</td>
+          <td class="sample-derived">true</td>
         </tr>
         <tr>
           <td class="sample-derived">(Randy|isParentOf|Stan does not lead to Marvin|isParentOf|Randy)</td>
@@ -12034,7 +12072,7 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
           <td class="sample-derived">true</td>
           <td class="sample-derived">true</td>
           <td class="sample-derived">false</td>
-          <td class="sample-derived">false</td>
+          <td class="sample-derived">true</td>
           <td class="sample-derived">—</td>
           <td class="sample-derived">0</td>
           <td class="sample-derived">—</td>
@@ -13915,20 +13953,20 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
           <td>false</td>
           <td class="sample-derived">Marvin</td>
           <td class="sample-derived">Randy</td>
-          <td class="sample-derived">false</td>
+          <td class="sample-derived">true</td>
           <td class="sample-derived">Marvin|Randy</td>
           <td class="sample-derived">1</td>
-          <td class="sample-derived">false</td>
-          <td class="sample-derived">—</td>
+          <td class="sample-derived">true</td>
+          <td class="sample-derived">true</td>
           <td class="sample-derived">0</td>
-          <td class="sample-derived">—</td>
+          <td class="sample-derived">true</td>
           <td class="sample-derived">0</td>
-          <td class="sample-derived">—</td>
+          <td class="sample-derived">true</td>
           <td class="sample-derived">0</td>
-          <td class="sample-derived">—</td>
-          <td class="sample-derived">—</td>
-          <td class="sample-derived">—</td>
-          <td class="sample-derived">—</td>
+          <td class="sample-derived">true</td>
+          <td class="sample-derived">true</td>
+          <td class="sample-derived">true</td>
+          <td class="sample-derived">true</td>
           <td class="sample-derived">—</td>
           <td class="sample-derived">0</td>
           <td class="sample-derived">false</td>
@@ -13939,21 +13977,21 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
           <td>false</td>
           <td class="sample-derived">Marvin</td>
           <td class="sample-derived">Stan</td>
-          <td class="sample-derived">false</td>
+          <td class="sample-derived">true</td>
           <td class="sample-derived">Marvin|Stan</td>
           <td class="sample-derived">0</td>
           <td class="sample-derived">false</td>
           <td class="sample-derived">—</td>
-          <td class="sample-derived">0</td>
+          <td class="sample-derived">1</td>
+          <td class="sample-derived">true</td>
+          <td class="sample-derived">1</td>
+          <td class="sample-derived">true</td>
+          <td class="sample-derived">1</td>
+          <td class="sample-derived">true</td>
+          <td class="sample-derived">true</td>
+          <td class="sample-derived">true</td>
           <td class="sample-derived">—</td>
-          <td class="sample-derived">0</td>
-          <td class="sample-derived">—</td>
-          <td class="sample-derived">0</td>
-          <td class="sample-derived">—</td>
-          <td class="sample-derived">—</td>
-          <td class="sample-derived">—</td>
-          <td class="sample-derived">—</td>
-          <td class="sample-derived">—</td>
+          <td class="sample-derived">true</td>
           <td class="sample-derived">0</td>
           <td class="sample-derived">false</td>
         </tr>
@@ -13963,7 +14001,7 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
           <td>false</td>
           <td class="sample-derived">Marvin</td>
           <td class="sample-derived">Sharon</td>
-          <td class="sample-derived">false</td>
+          <td class="sample-derived">true</td>
           <td class="sample-derived">Marvin|Sharon</td>
           <td class="sample-derived">0</td>
           <td class="sample-derived">false</td>
@@ -15697,39 +15735,39 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
       <tbody>
         <tr>
           <td class="sample-derived">Marvin is ancestor of Stan through Randy</td>
-          <td>8</td>
+          <td>9</td>
           <td class="sample-derived">Marvin</td>
           <td class="sample-derived">Randy</td>
           <td class="sample-derived">Stan</td>
-          <td class="sample-derived">false</td>
-          <td class="sample-derived">—</td>
-          <td class="sample-derived">—</td>
-          <td class="sample-derived">—</td>
-          <td class="sample-derived">—</td>
-          <td class="sample-derived">—</td>
-          <td class="sample-derived">—</td>
-          <td class="sample-derived">—</td>
-          <td class="sample-derived">—</td>
-          <td class="sample-derived">—</td>
-          <td class="sample-derived">0</td>
-          <td class="sample-derived">0</td>
-          <td class="sample-derived">0</td>
+          <td class="sample-derived">true</td>
+          <td class="sample-derived">true</td>
+          <td class="sample-derived">true</td>
+          <td class="sample-derived">true</td>
+          <td class="sample-derived">true</td>
+          <td class="sample-derived">true</td>
+          <td class="sample-derived">true</td>
+          <td class="sample-derived">true</td>
+          <td class="sample-derived">true</td>
+          <td class="sample-derived">true</td>
+          <td class="sample-derived">1</td>
+          <td class="sample-derived">1</td>
+          <td class="sample-derived">1</td>
           <td class="sample-derived">0</td>
         </tr>
         <tr>
           <td class="sample-derived">Marvin is ancestor of Sharon through Randy</td>
-          <td>9</td>
+          <td>10</td>
           <td class="sample-derived">Marvin</td>
           <td class="sample-derived">Randy</td>
           <td class="sample-derived">Sharon</td>
-          <td class="sample-derived">false</td>
+          <td class="sample-derived">true</td>
+          <td class="sample-derived">true</td>
           <td class="sample-derived">—</td>
+          <td class="sample-derived">true</td>
           <td class="sample-derived">—</td>
+          <td class="sample-derived">true</td>
           <td class="sample-derived">—</td>
-          <td class="sample-derived">—</td>
-          <td class="sample-derived">—</td>
-          <td class="sample-derived">—</td>
-          <td class="sample-derived">—</td>
+          <td class="sample-derived">true</td>
           <td class="sample-derived">—</td>
           <td class="sample-derived">—</td>
           <td class="sample-derived">0</td>
@@ -15739,23 +15777,23 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
         </tr>
         <tr>
           <td class="sample-derived">Marvin is ancestor of Shelly through Randy</td>
-          <td>10</td>
+          <td>11</td>
           <td class="sample-derived">Marvin</td>
           <td class="sample-derived">Randy</td>
           <td class="sample-derived">Shelly</td>
-          <td class="sample-derived">false</td>
-          <td class="sample-derived">—</td>
-          <td class="sample-derived">—</td>
-          <td class="sample-derived">—</td>
-          <td class="sample-derived">—</td>
-          <td class="sample-derived">—</td>
-          <td class="sample-derived">—</td>
-          <td class="sample-derived">—</td>
-          <td class="sample-derived">—</td>
-          <td class="sample-derived">—</td>
-          <td class="sample-derived">0</td>
-          <td class="sample-derived">0</td>
-          <td class="sample-derived">0</td>
+          <td class="sample-derived">true</td>
+          <td class="sample-derived">true</td>
+          <td class="sample-derived">true</td>
+          <td class="sample-derived">true</td>
+          <td class="sample-derived">true</td>
+          <td class="sample-derived">true</td>
+          <td class="sample-derived">true</td>
+          <td class="sample-derived">true</td>
+          <td class="sample-derived">true</td>
+          <td class="sample-derived">true</td>
+          <td class="sample-derived">1</td>
+          <td class="sample-derived">1</td>
+          <td class="sample-derived">1</td>
           <td class="sample-derived">0</td>
         </tr>
       </tbody>
@@ -17226,6 +17264,76 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
       </div>
     </details>
     </article>
+  <details class="entity-data elem elem-data" open>
+    <summary>Example data</summary>
+    <div class="sample-scroll">
+    <table class="sample-table">
+      <thead><tr>
+        <th class="sample-derived">Name<span class="sample-fx">ƒ</span></th>
+        <th>Subject</th>
+        <th>Property</th>
+        <th>Object Text</th>
+        <th>Stated Seq</th>
+        <th class="sample-derived">Symmetric is on<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Property is Symmetric<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Property is Individual<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Pair Key<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Reverse Key<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Reverse Stated Count<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Reverse is Stated<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Mirror is Concluded<span class="sample-fx">ƒ</span></th>
+      </tr></thead>
+      <tbody>
+        <tr>
+          <td class="sample-derived">Stan isSiblingOf Shelly</td>
+          <td>Stan</td>
+          <td>isSiblingOf</td>
+          <td>Shelly</td>
+          <td>12</td>
+          <td class="sample-derived">true</td>
+          <td class="sample-derived">true</td>
+          <td class="sample-derived">true</td>
+          <td class="sample-derived">isSiblingOf|Stan|Shelly</td>
+          <td class="sample-derived">isSiblingOf|Shelly|Stan</td>
+          <td class="sample-derived">0</td>
+          <td class="sample-derived">false</td>
+          <td class="sample-derived">true</td>
+        </tr>
+        <tr>
+          <td class="sample-derived">Shelly isJuggler true</td>
+          <td>Shelly</td>
+          <td>isJuggler</td>
+          <td>true</td>
+          <td>13</td>
+          <td class="sample-derived">true</td>
+          <td class="sample-derived">false</td>
+          <td class="sample-derived">—</td>
+          <td class="sample-derived">isJuggler|Shelly|true</td>
+          <td class="sample-derived">isJuggler|true|Shelly</td>
+          <td class="sample-derived">0</td>
+          <td class="sample-derived">false</td>
+          <td class="sample-derived">—</td>
+        </tr>
+        <tr>
+          <td class="sample-derived">Stan hasFavoriteColor royalblue</td>
+          <td>Stan</td>
+          <td>hasFavoriteColor</td>
+          <td>royalblue</td>
+          <td>14</td>
+          <td class="sample-derived">true</td>
+          <td class="sample-derived">false</td>
+          <td class="sample-derived">—</td>
+          <td class="sample-derived">hasFavoriteColor|Stan|royalblue</td>
+          <td class="sample-derived">hasFavoriteColor|royalblue|Stan</td>
+          <td class="sample-derived">0</td>
+          <td class="sample-derived">false</td>
+          <td class="sample-derived">—</td>
+        </tr>
+      </tbody>
+    </table>
+    </div>
+    <p class="sample-legend">ƒ marks a computed column.</p>
+  </details>
 </section>
 <section class="entity" id="en-t-otherproperties" data-entity="Other Property" data-links="en-t-reasoning" data-rules="3">
   <header class="entity-head">
@@ -17478,6 +17586,689 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
       </div>
     </details>
     </article>
+  <details class="entity-data elem elem-data" open>
+    <summary>Example data</summary>
+    <div class="sample-scroll">
+    <table class="sample-table">
+      <thead><tr>
+        <th class="sample-derived">Name<span class="sample-fx">ƒ</span></th>
+        <th>Label</th>
+        <th>Property Kind</th>
+        <th>Datatype</th>
+        <th>Domain Class</th>
+        <th>Range Class</th>
+        <th>Has One Current Value</th>
+        <th>Is Symmetric</th>
+        <th>Sort Order</th>
+        <th class="sample-derived">Value is Individual<span class="sample-fx">ƒ</span></th>
+        <th class="sample-derived">Count of Stated Facts<span class="sample-fx">ƒ</span></th>
+      </tr></thead>
+      <tbody>
+        <tr>
+          <td class="sample-derived">has favorite color</td>
+          <td>has favorite color</td>
+          <td>datatype</td>
+          <td>xsd:string</td>
+          <td>Person</td>
+          <td>—</td>
+          <td>true</td>
+          <td>false</td>
+          <td>12</td>
+          <td class="sample-derived">—</td>
+          <td class="sample-derived">3</td>
+        </tr>
+        <tr>
+          <td class="sample-derived">has address</td>
+          <td>has address</td>
+          <td>datatype</td>
+          <td>xsd:string</td>
+          <td>Person</td>
+          <td>—</td>
+          <td>true</td>
+          <td>false</td>
+          <td>13</td>
+          <td class="sample-derived">—</td>
+          <td class="sample-derived">6</td>
+        </tr>
+        <tr>
+          <td class="sample-derived">is juggler</td>
+          <td>is juggler</td>
+          <td>datatype</td>
+          <td>xsd:boolean</td>
+          <td>Person</td>
+          <td>—</td>
+          <td>true</td>
+          <td>false</td>
+          <td>14</td>
+          <td class="sample-derived">—</td>
+          <td class="sample-derived">1</td>
+        </tr>
+      </tbody>
+    </table>
+    </div>
+    <p class="sample-legend">ƒ marks a computed column.</p>
+  </details>
+</section>
+<section class="entity" id="en-t-propertydefinitions" data-entity="Property Definition" data-links="en-t-reasoning" data-rules="1">
+  <header class="entity-head">
+    <h2 class="entity-title">Property Definition</h2>
+    <p class="entity-synopsis">Each property a fact can be stated with, and whether it is part of the town's ontology now.</p>
+  </header>
+  <article class="field tone-calc" id="en-f-propertydefinitions-name" data-entity="Property Definition" data-field="Name">
+    <div class="field-head">
+      <span class="field-glyph" title="Calculated">ƒ</span>
+      <span class="field-name">Name</span>
+      <span class="pill pill-type">Calculated</span>
+      <span class="pill pill-depth">1 hop from ground truth</span>
+      <span class="pill pill-muted">string</span>
+      <span class="pill pill-dr">DR-209</span>
+    </div>
+    <p class="field-note elem elem-desc">The property, as the page words it.</p>
+    <div class="narr-views">
+      <div class="view elem elem-rulespeak">
+        <span class="view-label">In Docs</span>
+        <p class="view-body">A property definition's <a class="ref" href="#en-f-propertydefinitions-name">name</a> is the same as its <a class="ref" href="#en-f-propertydefinitions-label">label</a>.</p>
+      </div>
+      <div class="view elem elem-english">
+        <span class="view-label">In plain words</span>
+        <p class="view-body"><a class="ref" href="#en-f-propertydefinitions-label">Label</a>.</p>
+      </div>
+      <div class="view elem elem-formula">
+        <span class="view-label">As a formula</span>
+        <div class="view-body fx"><span class="fx-eq">= </span><a class="fx-chip" href="#en-f-propertydefinitions-label">Label</a></div>
+      </div>
+    </div>
+    <details class="prov prov-inputs elem elem-inputs" open>
+      <summary>Inputs <span class="count">1</span> <span class="prov-hint">fields this rule reads</span></summary>
+      <div class="prov-grid">
+        <a class="input tone-raw" href="#en-f-propertydefinitions-label">
+          <span class="input-head"><span class="input-glyph">●</span><span class="input-name">Label</span><span class="input-table">Property Definition</span></span>
+          <span class="input-en muted">How the page words the property.</span>
+        </a>
+      </div>
+    </details>
+    <details class="prov prov-leaves elem elem-inputs">
+      <summary>Ground truth at the leaves <span class="count">1</span> <span class="prov-hint">the raw values this ultimately depends on</span></summary>
+      <div class="prov-pills">
+        <a class="ref-pill tone-raw" href="#en-f-propertydefinitions-label">● Label <span class="ref-pill-tbl">Property Definition</span></a>
+      </div>
+    </details>
+    </article>
+  <article class="field tone-rel" id="en-f-propertydefinitions-reasoning" data-entity="Property Definition" data-field="Reasoning">
+    <div class="field-head">
+      <span class="field-glyph" title="Relationship">⇢</span>
+      <span class="field-name">Reasoning</span>
+      <span class="pill pill-type">Relationship</span>
+      <span class="pill pill-muted">string</span>
+    </div>
+    <p class="field-note elem elem-desc">The world this row belongs to.</p>
+    <div class="gt">
+      <p class="gt-body">A pointer to <a href="#en-t-reasoning">Reasoning</a>. It is not derived from anything else — it is the link the rest of the DAG hangs off.</p>
+    </div>
+    </article>
+  <article class="field tone-raw" id="en-f-propertydefinitions-label" data-entity="Property Definition" data-field="Label">
+    <div class="field-head">
+      <span class="field-glyph" title="Ground truth">●</span>
+      <span class="field-name">Label</span>
+      <span class="pill pill-type" title="Ground truth. Written directly to the database (datatype string); not computed from anything else. Everything derived ultimately traces back to values like this one.">Ground truth</span>
+      <span class="pill pill-muted">string</span>
+    </div>
+    <p class="field-note elem elem-desc">How the page words the property.</p>
+    <details class="prov prov-consumers elem elem-consumers" open>
+      <summary>Consumers <span class="count">1 direct</span> <span class="prov-hint">rules that read this one</span></summary>
+      <div class="prov-pills">
+        <a class="ref-pill tone-calc" href="#en-f-propertydefinitions-name">ƒ Name <span class="ref-pill-tbl">Property Definition</span></a>
+      </div>
+    </details>
+    </article>
+  <article class="field tone-raw" id="en-f-propertydefinitions-isdefined" data-entity="Property Definition" data-field="Is Defined">
+    <div class="field-head">
+      <span class="field-glyph" title="Ground truth">●</span>
+      <span class="field-name">Is Defined</span>
+      <span class="pill pill-type" title="Ground truth. Written directly to the database (datatype boolean); not computed from anything else. Everything derived ultimately traces back to values like this one.">Ground truth</span>
+      <span class="pill pill-muted">boolean</span>
+    </div>
+    <p class="field-note elem elem-desc">The property is part of the town's ontology. Switched off, its facts are kept in her ontology but none is in effect, so the town holds none of them and the pages do not offer it.</p>
+    </article>
+  <article class="field tone-raw" id="en-f-propertydefinitions-pickgroup" data-entity="Property Definition" data-field="Pick Group">
+    <div class="field-head">
+      <span class="field-glyph" title="Ground truth">●</span>
+      <span class="field-name">Pick Group</span>
+      <span class="pill pill-type" title="Ground truth. Written directly to the database (datatype string); not computed from anything else. Everything derived ultimately traces back to values like this one.">Ground truth</span>
+      <span class="pill pill-muted">string</span>
+    </div>
+    <p class="field-note elem elem-desc">The group of the town's pop-up this pick belongs to (a PickGroups row). Blank: it is listed under Other.</p>
+    </article>
+  <article class="field tone-raw" id="en-f-propertydefinitions-sortorder" data-entity="Property Definition" data-field="Sort Order">
+    <div class="field-head">
+      <span class="field-glyph" title="Ground truth">●</span>
+      <span class="field-name">Sort Order</span>
+      <span class="pill pill-type" title="Ground truth. Written directly to the database (datatype integer); not computed from anything else. Everything derived ultimately traces back to values like this one.">Ground truth</span>
+      <span class="pill pill-muted">integer</span>
+    </div>
+    <p class="field-note elem elem-desc">Position among her properties.</p>
+    </article>
+  <details class="entity-data elem elem-data" open>
+    <summary>Example data</summary>
+    <div class="sample-scroll">
+    <table class="sample-table">
+      <thead><tr>
+        <th class="sample-derived">Name<span class="sample-fx">ƒ</span></th>
+        <th>Label</th>
+        <th>Is Defined</th>
+        <th>Pick Group</th>
+        <th>Sort Order</th>
+      </tr></thead>
+      <tbody>
+        <tr>
+          <td class="sample-derived">is parent of</td>
+          <td>is parent of</td>
+          <td>true</td>
+          <td>family</td>
+          <td>1</td>
+        </tr>
+        <tr>
+          <td class="sample-derived">is child of</td>
+          <td>is child of</td>
+          <td>true</td>
+          <td>family</td>
+          <td>2</td>
+        </tr>
+        <tr>
+          <td class="sample-derived">is spouse of</td>
+          <td>is spouse of</td>
+          <td>true</td>
+          <td>family</td>
+          <td>3</td>
+        </tr>
+      </tbody>
+    </table>
+    </div>
+    <p class="sample-legend">ƒ marks a computed column.</p>
+  </details>
+</section>
+<section class="entity" id="en-t-pickgroups" data-entity="Pick Group" data-links="" data-rules="1">
+  <header class="entity-head">
+    <h2 class="entity-title">Pick Group</h2>
+    <p class="entity-synopsis">The groups the town's pop-up sorts its picks into (a relationship, a rule and a defined class each belong to one, by their PickGroup): a new group is a row. A pick with no group (a property an AI just added) lands in Other.</p>
+  </header>
+  <article class="field tone-calc" id="en-f-pickgroups-name" data-entity="Pick Group" data-field="Name">
+    <div class="field-head">
+      <span class="field-glyph" title="Calculated">ƒ</span>
+      <span class="field-name">Name</span>
+      <span class="pill pill-type">Calculated</span>
+      <span class="pill pill-depth">1 hop from ground truth</span>
+      <span class="pill pill-muted">string</span>
+      <span class="pill pill-dr">DR-210</span>
+    </div>
+    <p class="field-note elem elem-desc">The group, as the page words it.</p>
+    <div class="narr-views">
+      <div class="view elem elem-rulespeak">
+        <span class="view-label">In Docs</span>
+        <p class="view-body">A pick group's <a class="ref" href="#en-f-pickgroups-name">name</a> is the same as its <a class="ref" href="#en-f-pickgroups-label">label</a>.</p>
+      </div>
+      <div class="view elem elem-english">
+        <span class="view-label">In plain words</span>
+        <p class="view-body"><a class="ref" href="#en-f-pickgroups-label">Label</a>.</p>
+      </div>
+      <div class="view elem elem-formula">
+        <span class="view-label">As a formula</span>
+        <div class="view-body fx"><span class="fx-eq">= </span><a class="fx-chip" href="#en-f-pickgroups-label">Label</a></div>
+      </div>
+    </div>
+    <details class="prov prov-inputs elem elem-inputs" open>
+      <summary>Inputs <span class="count">1</span> <span class="prov-hint">fields this rule reads</span></summary>
+      <div class="prov-grid">
+        <a class="input tone-raw" href="#en-f-pickgroups-label">
+          <span class="input-head"><span class="input-glyph">●</span><span class="input-name">Label</span><span class="input-table">Pick Group</span></span>
+          <span class="input-en muted">How the pop-up words the group.</span>
+        </a>
+      </div>
+    </details>
+    <details class="prov prov-leaves elem elem-inputs">
+      <summary>Ground truth at the leaves <span class="count">1</span> <span class="prov-hint">the raw values this ultimately depends on</span></summary>
+      <div class="prov-pills">
+        <a class="ref-pill tone-raw" href="#en-f-pickgroups-label">● Label <span class="ref-pill-tbl">Pick Group</span></a>
+      </div>
+    </details>
+    </article>
+  <article class="field tone-raw" id="en-f-pickgroups-label" data-entity="Pick Group" data-field="Label">
+    <div class="field-head">
+      <span class="field-glyph" title="Ground truth">●</span>
+      <span class="field-name">Label</span>
+      <span class="pill pill-type" title="Ground truth. Written directly to the database (datatype string); not computed from anything else. Everything derived ultimately traces back to values like this one.">Ground truth</span>
+      <span class="pill pill-muted">string</span>
+    </div>
+    <p class="field-note elem elem-desc">How the pop-up words the group.</p>
+    <details class="prov prov-consumers elem elem-consumers" open>
+      <summary>Consumers <span class="count">1 direct</span> <span class="prov-hint">rules that read this one</span></summary>
+      <div class="prov-pills">
+        <a class="ref-pill tone-calc" href="#en-f-pickgroups-name">ƒ Name <span class="ref-pill-tbl">Pick Group</span></a>
+      </div>
+    </details>
+    </article>
+  <article class="field tone-raw" id="en-f-pickgroups-description" data-entity="Pick Group" data-field="Description">
+    <div class="field-head">
+      <span class="field-glyph" title="Ground truth">●</span>
+      <span class="field-name">Description</span>
+      <span class="pill pill-type" title="Ground truth. Written directly to the database (datatype string); not computed from anything else. Everything derived ultimately traces back to values like this one.">Ground truth</span>
+      <span class="pill pill-muted">string</span>
+    </div>
+    <p class="field-note elem elem-desc">What the group is about, in plain words: the hover over its heading.</p>
+    </article>
+  <article class="field tone-raw" id="en-f-pickgroups-sortorder" data-entity="Pick Group" data-field="Sort Order">
+    <div class="field-head">
+      <span class="field-glyph" title="Ground truth">●</span>
+      <span class="field-name">Sort Order</span>
+      <span class="pill pill-type" title="Ground truth. Written directly to the database (datatype integer); not computed from anything else. Everything derived ultimately traces back to values like this one.">Ground truth</span>
+      <span class="pill pill-muted">integer</span>
+    </div>
+    <p class="field-note elem elem-desc">Position of the group in the pop-up.</p>
+    </article>
+  <details class="entity-data elem elem-data" open>
+    <summary>Example data</summary>
+    <div class="sample-scroll">
+    <table class="sample-table">
+      <thead><tr>
+        <th class="sample-derived">Name<span class="sample-fx">ƒ</span></th>
+        <th>Label</th>
+        <th>Description</th>
+        <th>Sort Order</th>
+      </tr></thead>
+      <tbody>
+        <tr>
+          <td class="sample-derived">Family</td>
+          <td>Family</td>
+          <td>Who is whose: parents, children, spouses, and what follows down the generations.</td>
+          <td>1</td>
+        </tr>
+        <tr>
+          <td class="sample-derived">Friends and siblings</td>
+          <td>Friends and siblings</td>
+          <td>Links that hold both ways: who plays with whom, who fights whom.</td>
+          <td>2</td>
+        </tr>
+        <tr>
+          <td class="sample-derived">School</td>
+          <td>School</td>
+          <td>Who attends where, what that makes somebody (a Student) and somewhere (a School), and what a school is that the town works out.</td>
+          <td>3</td>
+        </tr>
+      </tbody>
+    </table>
+    </div>
+    <p class="sample-legend">ƒ marks a computed column.</p>
+  </details>
+</section>
+<section class="entity" id="en-t-picklinks" data-entity="Pick Link" data-links="" data-rules="1">
+  <header class="entity-head">
+    <h2 class="entity-title">Pick Link</h2>
+    <p class="entity-synopsis">Connections between picks that no axiom column states (a class the closed world defines, the classes a rule produces); the others are read from ERBTables axioms and ERBFields OWL definitions, never stored here.</p>
+  </header>
+  <article class="field tone-calc" id="en-f-picklinks-name" data-entity="Pick Link" data-field="Name">
+    <div class="field-head">
+      <span class="field-glyph" title="Calculated">ƒ</span>
+      <span class="field-name">Name</span>
+      <span class="pill pill-type">Calculated</span>
+      <span class="pill pill-depth">1 hop from ground truth</span>
+      <span class="pill pill-muted">string</span>
+      <span class="pill pill-dr">DR-211</span>
+    </div>
+    <p class="field-note elem elem-desc">The connection's key.</p>
+    <div class="narr-views">
+      <div class="view elem elem-rulespeak">
+        <span class="view-label">In Docs</span>
+        <p class="view-body">A pick link's <a class="ref" href="#en-f-picklinks-name">name</a> is the same as its pick link ID.</p>
+      </div>
+      <div class="view elem elem-english">
+        <span class="view-label">In plain words</span>
+        <p class="view-body">Pick link ID.</p>
+      </div>
+      <div class="view elem elem-formula">
+        <span class="view-label">As a formula</span>
+        <div class="view-body fx"><span class="fx-eq">= </span><span class="fx-chip">Pick Link ID</span></div>
+      </div>
+    </div>
+    <details class="prov prov-inputs elem elem-inputs" open>
+      <summary>Inputs <span class="count">1</span> <span class="prov-hint">fields this rule reads</span></summary>
+      <div class="prov-grid">
+        <span class="input input-static tone-raw">
+          <span class="input-head"><span class="input-glyph">●</span><span class="input-name">Pick Link ID</span><span class="input-table">Pick Link</span></span>
+          <span class="input-en muted">The key: FromPick|Relation|ToPick.</span>
+        </span>
+      </div>
+    </details>
+    <details class="prov prov-leaves elem elem-inputs">
+      <summary>Ground truth at the leaves <span class="count">1</span> <span class="prov-hint">the raw values this ultimately depends on</span></summary>
+      <div class="prov-pills">
+        <span class="ref-pill tone-raw">● Pick Link ID <span class="ref-pill-tbl">Pick Link</span></span>
+      </div>
+    </details>
+    </article>
+  <article class="field tone-raw" id="en-f-picklinks-frompick" data-entity="Pick Link" data-field="From Pick">
+    <div class="field-head">
+      <span class="field-glyph" title="Ground truth">●</span>
+      <span class="field-name">From Pick</span>
+      <span class="pill pill-type" title="Ground truth. Written directly to the database (datatype string); not computed from anything else. Everything derived ultimately traces back to values like this one.">Ground truth</span>
+      <span class="pill pill-muted">string</span>
+    </div>
+    <p class="field-note elem elem-desc">A FactPatterns id (rule:domain, defined:isA:BigSchool), a PropertyDefinitions id (attends) or a class name (Student, School).</p>
+    </article>
+  <article class="field tone-raw" id="en-f-picklinks-relation" data-entity="Pick Link" data-field="Relation">
+    <div class="field-head">
+      <span class="field-glyph" title="Ground truth">●</span>
+      <span class="field-name">Relation</span>
+      <span class="pill pill-type" title="Ground truth. Written directly to the database (datatype string); not computed from anything else. Everything derived ultimately traces back to values like this one.">Ground truth</span>
+      <span class="pill pill-muted">string</span>
+    </div>
+    <p class="field-note elem elem-desc">produces (a rule makes a class), reads (a class reads another class), counts (a class counts the rows of a relationship), needs (it cannot work without the other: ticking it switches the other on).</p>
+    </article>
+  <article class="field tone-raw" id="en-f-picklinks-topick" data-entity="Pick Link" data-field="To Pick">
+    <div class="field-head">
+      <span class="field-glyph" title="Ground truth">●</span>
+      <span class="field-name">To Pick</span>
+      <span class="pill pill-type" title="Ground truth. Written directly to the database (datatype string); not computed from anything else. Everything derived ultimately traces back to values like this one.">Ground truth</span>
+      <span class="pill pill-muted">string</span>
+    </div>
+    <p class="field-note elem elem-desc">The other end of the connection.</p>
+    </article>
+  <article class="field tone-raw" id="en-f-picklinks-isrequired" data-entity="Pick Link" data-field="Is Required">
+    <div class="field-head">
+      <span class="field-glyph" title="Ground truth">●</span>
+      <span class="field-name">Is Required</span>
+      <span class="pill pill-type" title="Ground truth. Written directly to the database (datatype boolean); not computed from anything else. Everything derived ultimately traces back to values like this one.">Ground truth</span>
+      <span class="pill pill-muted">boolean</span>
+    </div>
+    <p class="field-note elem elem-desc">True when FromPick cannot work without ToPick: ticking FromPick switches ToPick on, and ToPick cannot be switched off while FromPick is on.</p>
+    </article>
+  <details class="entity-data elem elem-data" open>
+    <summary>Example data</summary>
+    <div class="sample-scroll">
+    <table class="sample-table">
+      <thead><tr>
+        <th class="sample-derived">Name<span class="sample-fx">ƒ</span></th>
+        <th>From Pick</th>
+        <th>Relation</th>
+        <th>To Pick</th>
+        <th>Is Required</th>
+      </tr></thead>
+      <tbody>
+        <tr>
+          <td class="sample-derived">rule:domain|produces|Student</td>
+          <td>rule:domain</td>
+          <td>produces</td>
+          <td>Student</td>
+          <td>false</td>
+        </tr>
+        <tr>
+          <td class="sample-derived">rule:domain|produces|School</td>
+          <td>rule:domain</td>
+          <td>produces</td>
+          <td>School</td>
+          <td>false</td>
+        </tr>
+        <tr>
+          <td class="sample-derived">defined:isA:EmptyBuilding|counts|attends</td>
+          <td>defined:isA:EmptyBuilding</td>
+          <td>counts</td>
+          <td>attends</td>
+          <td>true</td>
+        </tr>
+      </tbody>
+    </table>
+    </div>
+    <p class="sample-legend">ƒ marks a computed column.</p>
+  </details>
+</section>
+<section class="entity" id="en-t-streetfeatures" data-entity="Street Feature" data-links="en-t-reasoning en-t-streetfeaturegroups" data-rules="1">
+  <header class="entity-head">
+    <h2 class="entity-title">Street Feature</h2>
+    <p class="entity-synopsis">Everything the street can draw, one row each, and whether it does now. The street shows what it is given: it knows how to draw friends playing, a juggler, siblings fighting, a favorite color, an address, a student's cap, a big school with its bus, an empty school, and nothing of what gives somebody a sibling or makes them a juggler. A row switched off makes the street skip that drawing (the town still holds the fact), so the street can be shown with few of its features or all. This is about the picture, not the town: Leave town and the two resets do not touch it.</p>
+  </header>
+  <article class="field tone-calc" id="en-f-streetfeatures-name" data-entity="Street Feature" data-field="Name">
+    <div class="field-head">
+      <span class="field-glyph" title="Calculated">ƒ</span>
+      <span class="field-name">Name</span>
+      <span class="pill pill-type">Calculated</span>
+      <span class="pill pill-depth">1 hop from ground truth</span>
+      <span class="pill pill-muted">string</span>
+      <span class="pill pill-dr">DR-212</span>
+    </div>
+    <p class="field-note elem elem-desc">The drawing, as the page words it.</p>
+    <div class="narr-views">
+      <div class="view elem elem-rulespeak">
+        <span class="view-label">In Docs</span>
+        <p class="view-body">A street feature's <a class="ref" href="#en-f-streetfeatures-name">name</a> is the same as its <a class="ref" href="#en-f-streetfeatures-label">label</a>.</p>
+      </div>
+      <div class="view elem elem-english">
+        <span class="view-label">In plain words</span>
+        <p class="view-body"><a class="ref" href="#en-f-streetfeatures-label">Label</a>.</p>
+      </div>
+      <div class="view elem elem-formula">
+        <span class="view-label">As a formula</span>
+        <div class="view-body fx"><span class="fx-eq">= </span><a class="fx-chip" href="#en-f-streetfeatures-label">Label</a></div>
+      </div>
+    </div>
+    <details class="prov prov-inputs elem elem-inputs" open>
+      <summary>Inputs <span class="count">1</span> <span class="prov-hint">fields this rule reads</span></summary>
+      <div class="prov-grid">
+        <a class="input tone-raw" href="#en-f-streetfeatures-label">
+          <span class="input-head"><span class="input-glyph">●</span><span class="input-name">Label</span><span class="input-table">Street Feature</span></span>
+          <span class="input-en muted">How the page words the drawing.</span>
+        </a>
+      </div>
+    </details>
+    <details class="prov prov-leaves elem elem-inputs">
+      <summary>Ground truth at the leaves <span class="count">1</span> <span class="prov-hint">the raw values this ultimately depends on</span></summary>
+      <div class="prov-pills">
+        <a class="ref-pill tone-raw" href="#en-f-streetfeatures-label">● Label <span class="ref-pill-tbl">Street Feature</span></a>
+      </div>
+    </details>
+    </article>
+  <article class="field tone-rel" id="en-f-streetfeatures-reasoning" data-entity="Street Feature" data-field="Reasoning">
+    <div class="field-head">
+      <span class="field-glyph" title="Relationship">⇢</span>
+      <span class="field-name">Reasoning</span>
+      <span class="pill pill-type">Relationship</span>
+      <span class="pill pill-muted">string</span>
+    </div>
+    <p class="field-note elem elem-desc">The world this row belongs to.</p>
+    <div class="gt">
+      <p class="gt-body">A pointer to <a href="#en-t-reasoning">Reasoning</a>. It is not derived from anything else — it is the link the rest of the DAG hangs off.</p>
+    </div>
+    </article>
+  <article class="field tone-raw" id="en-f-streetfeatures-label" data-entity="Street Feature" data-field="Label">
+    <div class="field-head">
+      <span class="field-glyph" title="Ground truth">●</span>
+      <span class="field-name">Label</span>
+      <span class="pill pill-type" title="Ground truth. Written directly to the database (datatype string); not computed from anything else. Everything derived ultimately traces back to values like this one.">Ground truth</span>
+      <span class="pill pill-muted">string</span>
+    </div>
+    <p class="field-note elem elem-desc">How the page words the drawing.</p>
+    <details class="prov prov-consumers elem elem-consumers" open>
+      <summary>Consumers <span class="count">1 direct</span> <span class="prov-hint">rules that read this one</span></summary>
+      <div class="prov-pills">
+        <a class="ref-pill tone-calc" href="#en-f-streetfeatures-name">ƒ Name <span class="ref-pill-tbl">Street Feature</span></a>
+      </div>
+    </details>
+    </article>
+  <article class="field tone-raw" id="en-f-streetfeatures-description" data-entity="Street Feature" data-field="Description">
+    <div class="field-head">
+      <span class="field-glyph" title="Ground truth">●</span>
+      <span class="field-name">Description</span>
+      <span class="pill pill-type" title="Ground truth. Written directly to the database (datatype string); not computed from anything else. Everything derived ultimately traces back to values like this one.">Ground truth</span>
+      <span class="pill pill-muted">string</span>
+    </div>
+    <p class="field-note elem elem-desc">What the street draws, in plain words, and which fact of the town it reads: the hover over the drawing's switch.</p>
+    </article>
+  <article class="field tone-rel" id="en-f-streetfeatures-streetfeaturegroup" data-entity="Street Feature" data-field="Street Feature Group">
+    <div class="field-head">
+      <span class="field-glyph" title="Relationship">⇢</span>
+      <span class="field-name">Street Feature Group</span>
+      <span class="pill pill-type">Relationship</span>
+      <span class="pill pill-muted">string</span>
+    </div>
+    <p class="field-note elem elem-desc">The heading this feature is listed under in the street's settings (a StreetFeatureGroups row). Blank: listed under Other.</p>
+    <div class="gt">
+      <p class="gt-body">A pointer to <a href="#en-t-streetfeaturegroups">Street Feature Group</a>. It is not derived from anything else — it is the link the rest of the DAG hangs off.</p>
+    </div>
+    </article>
+  <article class="field tone-raw" id="en-f-streetfeatures-sortorder" data-entity="Street Feature" data-field="Sort Order">
+    <div class="field-head">
+      <span class="field-glyph" title="Ground truth">●</span>
+      <span class="field-name">Sort Order</span>
+      <span class="pill pill-type" title="Ground truth. Written directly to the database (datatype integer); not computed from anything else. Everything derived ultimately traces back to values like this one.">Ground truth</span>
+      <span class="pill pill-muted">integer</span>
+    </div>
+    <p class="field-note elem elem-desc">Position in the list.</p>
+    </article>
+  <details class="entity-data elem elem-data" open>
+    <summary>Example data</summary>
+    <div class="sample-scroll">
+    <table class="sample-table">
+      <thead><tr>
+        <th class="sample-derived">Name<span class="sample-fx">ƒ</span></th>
+        <th>Label</th>
+        <th>Description</th>
+        <th>Sort Order</th>
+      </tr></thead>
+      <tbody>
+        <tr>
+          <td class="sample-derived">Friends play at the park</td>
+          <td>Friends play at the park</td>
+          <td>Friends (is friend of, both ways) go to the park every afternoon, school or not, and play there together until it is time to go home. Reads the Friendships.</td>
+          <td>1</td>
+        </tr>
+        <tr>
+          <td class="sample-derived">A juggler juggles</td>
+          <td>A juggler juggles</td>
+          <td>Whoever is a juggler (is juggler: true) goes to the spot beside the park in a clown hat and juggles three balls, and ignores their friends. Off, they are a person like any other and play with their friends.</td>
+          <td>2</td>
+        </tr>
+        <tr>
+          <td class="sample-derived">Siblings fight at night</td>
+          <td>Siblings fight at night</td>
+          <td>Two people of whom is sibling of is said (from either end) who live in one house fight each night: they shake in a cloud of dust and stars. Reads is sibling of.</td>
+          <td>3</td>
+        </tr>
+      </tbody>
+    </table>
+    </div>
+    <p class="sample-legend">ƒ marks a computed column.</p>
+  </details>
+</section>
+<section class="entity" id="en-t-streetfeaturegroups" data-entity="Street Feature Group" data-links="" data-rules="1">
+  <header class="entity-head">
+    <h2 class="entity-title">Street Feature Group</h2>
+    <p class="entity-synopsis">The headings the street's settings group its features under. A catalog: which features are on is the street view's own, remembered in the browser, never a row.</p>
+  </header>
+  <article class="field tone-calc" id="en-f-streetfeaturegroups-name" data-entity="Street Feature Group" data-field="Name">
+    <div class="field-head">
+      <span class="field-glyph" title="Calculated">ƒ</span>
+      <span class="field-name">Name</span>
+      <span class="pill pill-type">Calculated</span>
+      <span class="pill pill-depth">1 hop from ground truth</span>
+      <span class="pill pill-muted">string</span>
+      <span class="pill pill-dr">DR-213</span>
+    </div>
+    <p class="field-note elem elem-desc">The group's name.</p>
+    <div class="narr-views">
+      <div class="view elem elem-rulespeak">
+        <span class="view-label">In Docs</span>
+        <p class="view-body">A street feature group's <a class="ref" href="#en-f-streetfeaturegroups-name">name</a> is the same as its <a class="ref" href="#en-f-streetfeaturegroups-label">label</a>.</p>
+      </div>
+      <div class="view elem elem-english">
+        <span class="view-label">In plain words</span>
+        <p class="view-body"><a class="ref" href="#en-f-streetfeaturegroups-label">Label</a>.</p>
+      </div>
+      <div class="view elem elem-formula">
+        <span class="view-label">As a formula</span>
+        <div class="view-body fx"><span class="fx-eq">= </span><a class="fx-chip" href="#en-f-streetfeaturegroups-label">Label</a></div>
+      </div>
+    </div>
+    <details class="prov prov-inputs elem elem-inputs" open>
+      <summary>Inputs <span class="count">1</span> <span class="prov-hint">fields this rule reads</span></summary>
+      <div class="prov-grid">
+        <a class="input tone-raw" href="#en-f-streetfeaturegroups-label">
+          <span class="input-head"><span class="input-glyph">●</span><span class="input-name">Label</span><span class="input-table">Street Feature Group</span></span>
+          <span class="input-en muted">The group's heading in the street's settings.</span>
+        </a>
+      </div>
+    </details>
+    <details class="prov prov-leaves elem elem-inputs">
+      <summary>Ground truth at the leaves <span class="count">1</span> <span class="prov-hint">the raw values this ultimately depends on</span></summary>
+      <div class="prov-pills">
+        <a class="ref-pill tone-raw" href="#en-f-streetfeaturegroups-label">● Label <span class="ref-pill-tbl">Street Feature Group</span></a>
+      </div>
+    </details>
+    </article>
+  <article class="field tone-raw" id="en-f-streetfeaturegroups-label" data-entity="Street Feature Group" data-field="Label">
+    <div class="field-head">
+      <span class="field-glyph" title="Ground truth">●</span>
+      <span class="field-name">Label</span>
+      <span class="pill pill-type" title="Ground truth. Written directly to the database (datatype string); not computed from anything else. Everything derived ultimately traces back to values like this one.">Ground truth</span>
+      <span class="pill pill-muted">string</span>
+    </div>
+    <p class="field-note elem elem-desc">The group's heading in the street's settings.</p>
+    <details class="prov prov-consumers elem elem-consumers" open>
+      <summary>Consumers <span class="count">1 direct</span> <span class="prov-hint">rules that read this one</span></summary>
+      <div class="prov-pills">
+        <a class="ref-pill tone-calc" href="#en-f-streetfeaturegroups-name">ƒ Name <span class="ref-pill-tbl">Street Feature Group</span></a>
+      </div>
+    </details>
+    </article>
+  <article class="field tone-raw" id="en-f-streetfeaturegroups-description" data-entity="Street Feature Group" data-field="Description">
+    <div class="field-head">
+      <span class="field-glyph" title="Ground truth">●</span>
+      <span class="field-name">Description</span>
+      <span class="pill pill-type" title="Ground truth. Written directly to the database (datatype string); not computed from anything else. Everything derived ultimately traces back to values like this one.">Ground truth</span>
+      <span class="pill pill-muted">string</span>
+    </div>
+    <p class="field-note elem elem-desc">What the group's features have in common: the hover of its heading.</p>
+    </article>
+  <article class="field tone-raw" id="en-f-streetfeaturegroups-sortorder" data-entity="Street Feature Group" data-field="Sort Order">
+    <div class="field-head">
+      <span class="field-glyph" title="Ground truth">●</span>
+      <span class="field-name">Sort Order</span>
+      <span class="pill pill-type" title="Ground truth. Written directly to the database (datatype integer); not computed from anything else. Everything derived ultimately traces back to values like this one.">Ground truth</span>
+      <span class="pill pill-muted">integer</span>
+    </div>
+    <p class="field-note elem elem-desc">Order of the groups in the street's settings.</p>
+    </article>
+  <details class="entity-data elem elem-data" open>
+    <summary>Example data</summary>
+    <div class="sample-scroll">
+    <table class="sample-table">
+      <thead><tr>
+        <th class="sample-derived">Name<span class="sample-fx">ƒ</span></th>
+        <th>Label</th>
+        <th>Description</th>
+        <th>Sort Order</th>
+      </tr></thead>
+      <tbody>
+        <tr>
+          <td class="sample-derived">Out and about</td>
+          <td>Out and about</td>
+          <td>What people do on the street: play, juggle, fight.</td>
+          <td>1</td>
+        </tr>
+        <tr>
+          <td class="sample-derived">Who they are</td>
+          <td>Who they are</td>
+          <td>What a person's picture and house say about them: a color, an address, a cap.</td>
+          <td>2</td>
+        </tr>
+        <tr>
+          <td class="sample-derived">Schools</td>
+          <td>Schools</td>
+          <td>How schools are drawn: big, with a bus, or empty.</td>
+          <td>3</td>
+        </tr>
+      </tbody>
+    </table>
+    </div>
+    <p class="sample-legend">ƒ marks a computed column.</p>
+  </details>
 </section>
 <section class="entity" id="en-t-factpatterns" data-entity="Fact Pattern" data-links="" data-rules="1">
   <header class="entity-head">
@@ -17491,7 +18282,7 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
       <span class="pill pill-type">Calculated</span>
       <span class="pill pill-depth">1 hop from ground truth</span>
       <span class="pill pill-muted">string</span>
-      <span class="pill pill-dr">DR-209</span>
+      <span class="pill pill-dr">DR-214</span>
     </div>
     <p class="field-note elem elem-desc">The pattern's key.</p>
     <div class="narr-views">
@@ -17693,7 +18484,52 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
       <span class="pill pill-type" title="Ground truth. Written directly to the database (datatype string); not computed from anything else. Everything derived ultimately traces back to values like this one.">Ground truth</span>
       <span class="pill pill-muted">string</span>
     </div>
-    <p class="field-note elem elem-desc">For a class (kind class or defined): the badge an individual wears on the town's graph beside a stop while the class holds of them, as the street draws it: student (a graduation cap), bus (goes to a big school: the bus takes them), big (a big school's BIG sign). Blank: no badge.</p>
+    <p class="field-note elem elem-desc">For a class (kind class or defined): the badge an individual wears on the town's graph beside a stop while the class holds of them, as the street draws it: student (a graduation cap), bus (goes to a big school: the bus takes them), big (a big school's BIG sign), empty (an empty building's EMPTY sign). Blank: no badge.</p>
+    </article>
+  <article class="field tone-raw" id="en-f-factpatterns-switchfield" data-entity="Fact Pattern" data-field="Switch Field">
+    <div class="field-head">
+      <span class="field-glyph" title="Ground truth">●</span>
+      <span class="field-name">Switch Field</span>
+      <span class="pill pill-type" title="Ground truth. Written directly to the database (datatype string); not computed from anything else. Everything derived ultimately traces back to values like this one.">Ground truth</span>
+      <span class="pill pill-muted">string</span>
+    </div>
+    <p class="field-note elem elem-desc">For a defined class: the field of the one world row (the switch rows' TableName) that switches the class on and off; the town's pop-up draws it as the class's checkbox, like a rule's.</p>
+    </article>
+  <article class="field tone-raw" id="en-f-factpatterns-axiomcolumn" data-entity="Fact Pattern" data-field="Axiom Column">
+    <div class="field-head">
+      <span class="field-glyph" title="Ground truth">●</span>
+      <span class="field-name">Axiom Column</span>
+      <span class="pill pill-type" title="Ground truth. Written directly to the database (datatype string); not computed from anything else. Everything derived ultimately traces back to values like this one.">Ground truth</span>
+      <span class="pill pill-muted">string</span>
+    </div>
+    <p class="field-note elem elem-desc">For a switch (a rule): the column of ERBTables or ERBFields the rule reads (InverseLabel, IsSymmetric, ChainOf, DomainClass, RangeClass, DisjointWith, SubPropertyOf, IsTransitive, SubClassOf), so a page can say which relationships a rule touches and which rules touch a relationship, from rows.</p>
+    </article>
+  <article class="field tone-raw" id="en-f-factpatterns-isrequired" data-entity="Fact Pattern" data-field="Is Required">
+    <div class="field-head">
+      <span class="field-glyph" title="Ground truth">●</span>
+      <span class="field-name">Is Required</span>
+      <span class="pill pill-type" title="Ground truth. Written directly to the database (datatype boolean); not computed from anything else. Everything derived ultimately traces back to values like this one.">Ground truth</span>
+      <span class="pill pill-muted">boolean</span>
+    </div>
+    <p class="field-note elem elem-desc">For a switch (a rule): a relationship whose axiom this rule's AxiomColumn reads is incomplete without the rule (Inverse: a child link without its parent link; Symmetric: a friend link only one way). Ticking such a relationship switches the rule on with it; a rule that only enriches (Subproperty, Transitive...) is not required.</p>
+    </article>
+  <article class="field tone-raw" id="en-f-factpatterns-ruleglyph" data-entity="Fact Pattern" data-field="Rule Glyph">
+    <div class="field-head">
+      <span class="field-glyph" title="Ground truth">●</span>
+      <span class="field-name">Rule Glyph</span>
+      <span class="pill pill-type" title="Ground truth. Written directly to the database (datatype string); not computed from anything else. Everything derived ultimately traces back to values like this one.">Ground truth</span>
+      <span class="pill pill-muted">string</span>
+    </div>
+    <p class="field-note elem elem-desc">For a switch (a rule): the one character drawn in front of the rule's line in the town's panel (⇄ inverse, ↔ symmetric, ⊂ subproperty, ∘ chain, ⊥ disjoint, ⁺ transitive, ⊑ subclass, ⇥ domain and range). A rule an AI adds names its own.</p>
+    </article>
+  <article class="field tone-raw" id="en-f-factpatterns-pickgroup" data-entity="Fact Pattern" data-field="Pick Group">
+    <div class="field-head">
+      <span class="field-glyph" title="Ground truth">●</span>
+      <span class="field-name">Pick Group</span>
+      <span class="pill pill-type" title="Ground truth. Written directly to the database (datatype string); not computed from anything else. Everything derived ultimately traces back to values like this one.">Ground truth</span>
+      <span class="pill pill-muted">string</span>
+    </div>
+    <p class="field-note elem elem-desc">The group of the town's pop-up this pick belongs to (a PickGroups row). Blank: it is listed under Other.</p>
     </article>
   <article class="field tone-raw" id="en-f-factpatterns-isaddition" data-entity="Fact Pattern" data-field="Is Addition">
     <div class="field-head">
@@ -17738,6 +18574,11 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
         <th>Rule</th>
         <th>Count Field</th>
         <th>Badge</th>
+        <th>Switch Field</th>
+        <th>Axiom Column</th>
+        <th>Is Required</th>
+        <th>Rule Glyph</th>
+        <th>Pick Group</th>
         <th>Is Addition</th>
         <th>Sort Order</th>
       </tr></thead>
@@ -17750,6 +18591,11 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
           <td>—</td>
           <td>—</td>
           <td>Individuals</td>
+          <td>—</td>
+          <td>—</td>
+          <td>—</td>
+          <td>—</td>
+          <td>—</td>
           <td>—</td>
           <td>—</td>
           <td>—</td>
@@ -17787,6 +18633,11 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
           <td>—</td>
           <td>—</td>
           <td>—</td>
+          <td>—</td>
+          <td>—</td>
+          <td>—</td>
+          <td>—</td>
+          <td>—</td>
           <td>false</td>
           <td>2</td>
         </tr>
@@ -17801,6 +18652,11 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
           <td>—</td>
           <td>—</td>
           <td>IsAssertedPerson</td>
+          <td>—</td>
+          <td>—</td>
+          <td>—</td>
+          <td>—</td>
+          <td>—</td>
           <td>—</td>
           <td>—</td>
           <td>—</td>
@@ -17832,7 +18688,7 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
       <span class="pill pill-type">Calculated</span>
       <span class="pill pill-depth">1 hop from ground truth</span>
       <span class="pill pill-muted">string</span>
-      <span class="pill pill-dr">DR-210</span>
+      <span class="pill pill-dr">DR-215</span>
     </div>
     <p class="field-note elem elem-desc">The text's key.</p>
     <div class="narr-views">
@@ -17923,6 +18779,15 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
       <span class="pill pill-muted">string</span>
     </div>
     <p class="field-note elem elem-desc">What the table is in the ontology: class, individuals, relationship, records, property or none (rulebook-to-ontology).</p>
+    </article>
+  <article class="field tone-raw" id="en-f-erbtables-pickkind" data-entity="ERB Table" data-field="Pick Kind">
+    <div class="field-head">
+      <span class="field-glyph" title="Ground truth">●</span>
+      <span class="field-name">Pick Kind</span>
+      <span class="pill pill-type" title="Ground truth. Written directly to the database (datatype string); not computed from anything else. Everything derived ultimately traces back to values like this one.">Ground truth</span>
+      <span class="pill pill-muted">string</span>
+    </div>
+    <p class="field-note elem elem-desc">What this table is in the town's pop-up: relationship (a link between two individuals) or values (a property with a value, the one stated last current). Blank: not a pick.</p>
     </article>
   <article class="field tone-raw" id="en-f-erbtables-ontologylabel" data-entity="ERB Table" data-field="Ontology Label">
     <div class="field-head">
@@ -18093,6 +18958,7 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
       <thead><tr>
         <th>Table Name</th>
         <th>Ontology Role</th>
+        <th>Pick Kind</th>
         <th>Ontology Label</th>
         <th>Subject Field</th>
         <th>Object Field</th>
@@ -18133,10 +18999,12 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
           <td>—</td>
           <td>—</td>
           <td>—</td>
+          <td>—</td>
           <td>true</td>
         </tr>
         <tr>
           <td>Parenthoods</td>
+          <td>relationship</td>
           <td>relationship</td>
           <td>isParentOf</td>
           <td>Parent</td>
@@ -18159,6 +19027,7 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
         </tr>
         <tr>
           <td>Marriages</td>
+          <td>relationship</td>
           <td>relationship</td>
           <td>isSpouseOf</td>
           <td>PartnerA</td>
@@ -18215,6 +19084,24 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
       <span class="pill pill-muted">string</span>
     </div>
     <p class="field-note elem elem-desc">What the field is in the ontology: property, type, label, seeAlso or none (rulebook-to-ontology).</p>
+    </article>
+  <article class="field tone-raw" id="en-f-erbfields-pickkind" data-entity="ERB Field" data-field="Pick Kind">
+    <div class="field-head">
+      <span class="field-glyph" title="Ground truth">●</span>
+      <span class="field-name">Pick Kind</span>
+      <span class="pill pill-type" title="Ground truth. Written directly to the database (datatype string); not computed from anything else. Everything derived ultimately traces back to values like this one.">Ground truth</span>
+      <span class="pill pill-muted">string</span>
+    </div>
+    <p class="field-note elem elem-desc">What this field is in the town's pop-up, when it is one of the things a reader can pick: rule (the switch of one of her rules or ours), defined (a class the town works out: a calculated field with its OWL definition on this row), or setting (a value the rules read). Blank: not a pick. The pop-up's picks are these rows and the ERBTables rows with a PickKind, never a list in code.</p>
+    </article>
+  <article class="field tone-raw" id="en-f-erbfields-ontologynote" data-entity="ERB Field" data-field="Ontology Note">
+    <div class="field-head">
+      <span class="field-glyph" title="Ground truth">●</span>
+      <span class="field-name">Ontology Note</span>
+      <span class="pill pill-type" title="Ground truth. Written directly to the database (datatype string); not computed from anything else. Everything derived ultimately traces back to values like this one.">Ground truth</span>
+      <span class="pill pill-muted">string</span>
+    </div>
+    <p class="field-note elem elem-desc">For a defined field the OWL does not carry: why, in one sentence. Shown in the field's hover.</p>
     </article>
   <article class="field tone-raw" id="en-f-erbfields-ontologylabel" data-entity="ERB Field" data-field="Ontology Label">
     <div class="field-head">
@@ -18341,6 +19228,8 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
         <th>ERB Table</th>
         <th>Field Name</th>
         <th>Ontology Role</th>
+        <th>Pick Kind</th>
+        <th>Ontology Note</th>
         <th>Ontology Label</th>
         <th>Type of</th>
         <th>Value Field</th>
@@ -18372,12 +19261,16 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
           <td>—</td>
           <td>—</td>
           <td>—</td>
+          <td>—</td>
+          <td>—</td>
           <td>true</td>
         </tr>
         <tr>
           <td>Individuals</td>
           <td>IsAssertedPerson</td>
           <td>type</td>
+          <td>—</td>
+          <td>—</td>
           <td>—</td>
           <td>Person</td>
           <td>—</td>
@@ -18396,6 +19289,8 @@ html[data-lang="en"] .lang-doc[data-lang="en"]{display:block}
           <td>Individuals</td>
           <td>IsAssertedSchool</td>
           <td>type</td>
+          <td>—</td>
+          <td>—</td>
           <td>—</td>
           <td>School</td>
           <td>—</td>

@@ -71,7 +71,7 @@ test('a portrait is changed from the person\'s card: another portrait, or the ad
       await page.until(`!!document.querySelector('.person[data-id="Kyle"] form[data-portrait]')`, 'Kyle\'s card has the portrait form');
       const marvin = await image('Marvin');
       // Another portrait, from the ones there are.
-      await page.run(`(() => { const s = document.querySelector('.person[data-id="Kyle"] select[data-portrait-pick]'); s.value = 'Marvin'; s.dispatchEvent(new Event('change', { bubbles: true })); })()`);
+      await page.run(`document.querySelector('.person[data-id="Kyle"] button[data-portrait-pick="Marvin"]').click()`);
       await page.until(`document.querySelector('.person[data-id="Kyle"] .avatar img')?.getAttribute('src') === ${JSON.stringify(marvin)}`, 'Kyle wears Marvin\'s portrait');
       assert.equal(await image('Kyle'), marvin, 'and the town says so');
       // The address of an image.

@@ -16,6 +16,11 @@
   const GO = 0.10, ARRIVE = 0.285, IN_CLASS = 0.30, BELL = 0.55, HOME_BY = 0.75;
   const hourOf = (u) => { for (let i = 1; i < CLOCK.length; i++) if (u <= CLOCK[i][0]) { const [u0, h0] = CLOCK[i - 1], [u1, h1] = CLOCK[i]; return h0 + ((u - u0) / (u1 - u0)) * (h1 - h0); } return CLOCK.at(-1)[1]; };
   const clamp01 = (x) => Math.max(0, Math.min(1, x));
+  // The night (the hours the picture is dark for) goes by one and a half times as fast as the day (owner, 2026-12-13): nothing happens on
+  // the street then, and whoever watches is waiting for the morning. `advance` is the clock's one step: where the day is after dt seconds.
+  const NIGHT_PACE = 1.5;
+  const isNight = (at) => { const h = hourOf(at) % 24; return h >= 18.8 || h < 5.6; };
+  const advance = (at, dt, sp) => at + (dt * sp * (isNight(at) ? NIGHT_PACE : 1)) / 60;
   const phaseOf = (u) => (u < GO ? 'Waking up' : u < IN_CLASS ? 'Heading to school' : u < BELL ? 'At school' : u < HOME_BY ? 'Heading home' : 'Evening at home');
   const SKY = [[0, '#142041'], [5, '#142041'], [6.5, '#f4a96b'], [8, '#8ecbff'], [16, '#8ecbff'], [17.8, '#f19a6e'], [19.3, '#142041'], [24, '#142041']];
   const mix = (a, b, f) => { const c = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16)); const [x, y] = [c(a), c(b)]; return `rgb(${x.map((v, i) => Math.round(v + (y[i] - v) * f)).join(',')})`; };
@@ -33,9 +38,19 @@
   const STAND = 0.067, TRANSIT = 0.035;      // 2 s at the slowest speed standing at the front; the walk in through the door, round behind the wall and out to the playground
   const schoolTimes = () => { const t1 = ARRIVE + STAND, t2 = t1 + TRANSIT, t4 = BELL - STAND, t3 = t4 - TRANSIT; return { t1, t2, t3, t4 }; };
   const PALETTE = ['#f2b8a2', '#a9d3ff', '#c9e4a3', '#f7e08a', '#d9b8f0', '#9fe0d6'];
-  let plan = null, L = null, playing = true, level = 0, speed = 2, u = 0.05, day = 1, last = 0;
-  const SPEEDS = [2, 4, 10];       // three speeds: the one it starts at, faster (>>), fastest (>>>); the button after fastest is back to the first
+  const WORDS_KEY = 'southpark.street.words';
+  function toggleWords(closed) {
+    wordsClosed = closed;
+    try { localStorage.setItem(WORDS_KEY, wordsClosed ? 'closed' : 'open'); } catch { /* not kept */ }
+    layout(); drawStatic(); syncPeople(); notes();        // the note's slot in the row of houses comes and goes with it
+  }
+  let wordsClosed = false;
+  try { wordsClosed = localStorage.getItem(WORDS_KEY) === 'closed'; } catch { /* a private window */ }
+  let stopWords = null;                // a stop's own words (its number and name, and what it shows), when this page is a stop's: they take the place of one more house in the row
+  let plan = null, L = null, playing = true, level = 0, speed = 1, u = 0.05, day = 1, last = 0;
+  const SPEEDS = [1, 2, 4, 10];    // the day starts at 1x; each press of the clock goes faster, and after the fastest it is back to 1x, with nothing shown (owner, 2026-12-13)
   const people = new Map();          // id -> { g, cur: {x, y}, lit }
+  const fightClouds = new Map();     // 'a|b' -> the cloud over two siblings who are fighting
   let buses = [];                    // one per big school
   const wasBig = new Map();          // school id -> was it big when the street was last drawn (the neon sign flickers when that changes)
   const flickering = new Map();      // school id -> { on, at }: a flicker that began at `at` (performance.now())
@@ -135,6 +150,13 @@
     const houses = plan.households.map((h, i) => { const n = h.members.length + guests[i].length, z = houseSize(n); return { ...h, guests: guests[i], w: z.w, top: z.top, up: z.top + 32, floor: z.top + 84, inX: Math.min(60, z.w / 2 - 34) }; });
     let x = 40;
     houses.forEach((h, i) => { const all = [...h.members, ...h.guests]; h.i = i; h.x = x; h.cx = x + h.w / 2; x += h.w + 30; h.spots = Object.fromEntries(all.map((m, j) => [m, { x: h.cx + (j - (all.length - 1) / 2) * Math.min(56, (h.w - 44) / Math.max(1, all.length)), y: LAWN_Y }])); });
+    // To the right of the houses, a playground of the street's own (the school's are at the schools): the friends who go to a school come here after it, and play.
+    const park = { x0: x, k: 1.1, w: 150 * 1.1 };
+    x += park.w + 110;         // (and room beside it for the juggler)
+    // The stop's words stand at the far right of the row, after the park, with room of their own so they never cover a house (owner, 2026-12-13: "on the far right of the screen. with an x").
+    // Closed, it is a yellow question mark in the scene's top right corner, beside the clock and the full-screen button, and takes no room in the row.
+    const words = stopWords && !wordsClosed ? { x, w: 176 } : null;
+    if (words) x += words.w + 30;
     const row1End = x + 10;
     x = 70;                           // the second row starts further in: there is an alley at the side of every building, where the children cross over
     // The street's other structures, in the cast's order: a school has a playground beside it, a plain building has none.
@@ -148,7 +170,7 @@
     // They stand in front of the school, to the right of the front door: the bus's place is to the left of it.
     schools.forEach((s) => { s.lotX = s.cx - 22 - 48; s.spots = Object.fromEntries(s.students.map((m, j) => [m, { x: s.cx + 34 + j * 34, y: LAWN_Y + DY }])); });
     const W = Math.max(560, row1End, x) + 110, RX = W - 74;       // the street's right side runs down at RX
-    L = { pads: [], W, RX, DY, houses, schools, buildings, home: new Map(), school: new Map(), paths: new Map(), buses: new Map() };
+    L = { pads: [], W, RX, DY, words, park, players: new Map(), houses, schools, buildings, home: new Map(), school: new Map(), paths: new Map(), buses: new Map() };
     // Where each lives inside a house (up to four): children upstairs, parents downstairs, in the corners; anybody over that shares a corner.
     for (const h of houses) {
       const kids = [...h.members, ...h.guests].filter((m) => (plan.parents[m] || []).some((p) => h.members.includes(p) || h.guests.includes(p)) || h.guests.includes(m));
@@ -175,12 +197,31 @@
       longest.push(polyLength(walk));
     }
     L.pace = Math.max(300, ...longest) / 0.12;       // how far somebody walks in a whole day: the longest walk takes 0.12 of it
+    // Every afternoon, when the bell goes, friends (friends both ways) go to the park, play there, and walk home from it before home time; the one who is a
+    // juggler goes to the spot just beside the park instead and juggles, and ignores their friends. Whoever goes to a school walks from its front (crossing at
+    // the side of it), everybody else from the house. The walks are made quicker when the park is far, so there is always time to play.
+    const juggles = (m) => !!plan.people.find((q) => q.id === m)?.juggler;
+    const mates = (m) => (plan.friends[m] || []).filter((f) => !juggles(f));
+    const going = plan.people.map((q) => q.id).filter((m) => juggles(m) || (mates(m).length && !juggles(m)));
+    const spotJ = { x: park.x0 + park.w + 46, y: LAWN_Y };
+    let slot = 0;
+    going.forEach((m) => {
+      const s = L.school.get(m), a = L.home.get(m).spots[m], px = park.x0 + park.w / 2, jug = juggles(m);
+      const here = jug ? { x: spotJ.x, y: spotJ.y } : (() => { const q = playAt(slot, 0, park.x0, 252, park.k); return { x: q.x, y: q.y }; })();
+      const mySlot = jug ? -1 : slot++;
+      const out = s ? [s.spots[m], { x: s.spots[m].x, y: WALK_Y + DY }, { x: s.zx, y: WALK_Y + DY }, { x: s.zx, y: WALK_Y }, { x: px, y: WALK_Y }, here]
+        : [a, { x: a.x, y: WALK_Y }, { x: px, y: WALK_Y }, here];
+      const path2 = [here, { x: px, y: WALK_Y }, { x: a.x, y: WALK_Y }, a];
+      const walks = (polyLength(out) + polyLength(path2)) / L.pace, f = Math.min(1, 0.1 / walks);
+      L.players.set(m, { slot: mySlot, juggle: jug, path1: out, path2, t1: polyLength(out) / L.pace * f, t2: polyLength(path2) / L.pace * f });
+    });
+    L.juggleSpot = spotJ;
     // A bus stays on the street, which is a U round the right side, and keeps to its right (the lanes are the halves of each road). It leaves its
     // place in front of the school (to the left of the front door), goes to the end of the street under the second row, turns round, goes
     // east, up the right side and west along the road under the houses (a stop at each house with a child, nearest the right side first),
     // to the end of it, turns round, and comes back the same way to the school's front. It passes its place, and backs into it, side on.
     const LAW = LANE_Y - 16, LAE = LANE_Y + 8, LBW = LAW + DY, LBE = LAE + DY, VS = RX - 13, VN = RX + 13;
-    for (const s of schools.filter((z) => z.big && z.students.length)) {
+    for (const s of schools.filter((z) => z.big && z.bus && z.students.length)) {          // the big school's bus (the plan says whether it runs: a feature the town can switch off)
       const stops = [...new Set(s.students.map((m) => L.home.get(m).i))].sort((p, q) => houses[q].cx - houses[p].cx);
       const park = { x: s.lotX, y: PARK_Y + DY }, stop = { x: s.lotX - 46, y: LBW };
       const endB = 72, endA = Math.max(72, houses[stops.at(-1)].cx - 70);          // (room at the west end for the bus to turn on its circle without leaving the picture)
@@ -219,8 +260,19 @@
     return parked;
   }
 
-  // Where somebody is at the moment u of the day, and how they got there: 'home', 'walk', 'ride' (on the bus) or 'school'.
+  // Where somebody is at the moment u of the day, and how they got there: 'home', 'walk', 'ride' (on the bus), 'school' or 'park'. A friend who
+  // goes to a school goes to the park when the school is out (the bus does not take them), plays there, and walks home from it.
+  const PARK_HOME_BY = HOME_BY - 0.015;
   function where(id, at) {
+    const g = L.players.get(id);
+    if (!g || at < BELL) return routine(id, at);
+    const start = BELL + g.t1, back = Math.max(start, PARK_HOME_BY - g.t2);
+    if (at < start) return { ...along(g.path1, (at - BELL) / g.t1), mode: 'walk', s: 1 };
+    if (at < back) return { ...g.path1.at(-1), mode: g.juggle ? 'juggle' : 'park', s: 1 };
+    if (at < PARK_HOME_BY) return { ...along(g.path2, (at - back) / g.t2), mode: 'walk', s: 1 };
+    return { ...L.home.get(id).spots[id], mode: 'home', s: 1 };
+  }
+  function routine(id, at) {
     const home = L.home.get(id), a = home.spots[id], s = L.school.get(id);
     if (!s) return { ...a, mode: 'home', s: 1 };
     const b = s.spots[id], bus = L.buses.get(s.id);
@@ -250,7 +302,7 @@
   // ---------------------------------------------------------------------------------------------- drawing
   const svg = $('street');
   const layers = {};
-  for (const name of ['back', 'ground', 'places', 'row2', 'buses', 'links', 'people', 'link-words']) layers[name] = mk('g', { id: `layer-${name}` }, svg);
+  for (const name of ['back', 'ground', 'places', 'row2', 'buses', 'links', 'people', 'fx', 'link-words']) layers[name] = mk('g', { id: `layer-${name}` }, svg);
   layers.row2.setAttribute('transform', `translate(0 ${DY})`);     // the second row of buildings: the first moved down
   const defs = mk('defs', {}, svg);
   const clip = mk('clipPath', { id: 'face' }, defs); mk('circle', { r: 16 }, clip);
@@ -261,6 +313,18 @@
   const clear = (g) => { while (g.firstChild) g.removeChild(g.firstChild); };
   const trim = (t, n) => (t.length > n ? `${t.slice(0, n - 1)}…` : t);
 
+  // The pencil of a school or any other building, as a person's has: pointed at (or pressed) it opens that individual's card right beside it, the town page's own.
+  function structurePencil(parent, id, label, x, y) {
+    const pencil = mk('g', { class: 'pencil', transform: `translate(${x} ${y})` }, parent);
+    mk('circle', { r: 10, fill: '#17635a', stroke: '#fff', 'stroke-width': 1.5 }, pencil);
+    mk('path', { d: 'M-4 4 L-3 1 L2 -4 L4 -2 L-1 3 Z M1 -3 L3 -1', fill: '#fff', stroke: '#fff', 'stroke-width': 0.8, 'stroke-linejoin': 'round' }, pencil);
+    mk('title', {}, pencil).textContent = `Edit ${label}`;
+    let wait = null;
+    const open = () => showCard(id, pencil);
+    pencil.addEventListener('pointerenter', () => { clearTimeout(wait); wait = setTimeout(open, 220); });
+    pencil.addEventListener('pointerleave', () => clearTimeout(wait));
+    pencil.addEventListener('pointerdown', (e) => { e.stopPropagation(); clearTimeout(wait); open(); });
+  }
   // How each kind of structure is drawn (a new kind of structure is one more entry, and a `kind` in plan.js).
   const STRUCTURES = {
     school(s) {
@@ -282,7 +346,8 @@
       s.windowRects.push({ x: s.cx - (s.big ? 16 : 12), y: DOOR_Y - (s.big ? 44 : 36), width: s.big ? 32 : 24, height: s.big ? 44 : 36 });          // the front door is a place to be seen too
       mk('line', { x1: s.cx, x2: s.cx, y1: roof, y2: roof - 40, stroke: '#1c2a3a', 'stroke-width': 2 }, g);
       mk('polygon', { points: `${s.cx},${roof - 40} ${s.cx + 30},${roof - 31} ${s.cx},${roof - 22}`, fill: s.big ? '#d83a2e' : '#4b32c3' }, g);
-      playground(g, s.x + s.w + 10, s.play / 150);
+      playground(g, s.x + s.w + 10, s.play / 150, { equipment: !s.empty });          // an empty school's yard is bare (owner, 2026-12-13)
+      structurePencil(g, s.id, s.label, s.x + s.w + 4, roof - 2);
       if (s.big) parkingLot(g, s.lotX - 48);          // in front of the school, to the left of the front door
       neon(g, s, s.big ? top + 44 : top + 12);
       emptyNeon(g, s, DOOR_Y - 34);
@@ -295,16 +360,19 @@
       for (const wx of [b.x + 16, b.x + b.w - 40]) mk('rect', { class: 'window', x: wx, y: 192, width: 24, height: 22 }, g);
       const sign = mk('text', { class: 'sign', x: b.cx, y: 164 }, g); sign.textContent = trim(b.label, 26);
       mk('title', {}, g).textContent = b.empty ? `${b.label}: an empty building. Nothing is known about it yet: say something about it and it becomes more.` : `${b.label}: a building. Nothing says it is a school yet.`;
+      structurePencil(g, b.id, b.label, b.x + b.w + 2, 168);
     },
   };
   // A school's playground, beside the building: a fence round a yard with swings, a slide and a seesaw. A small school's is a smaller one
   // (k of the big school's, standing on the same ground).
-  function playground(parent, x0, k = 1) {
-    const g = mk('g', { class: 'playground', transform: `translate(${x0} 252) scale(${k}) translate(${-x0} -252)` }, parent), ink = { stroke: '#1c2a3a', 'stroke-width': 2, 'stroke-linecap': 'round' };
-    mk('title', {}, g).textContent = 'The playground';
+  // An empty school's (nobody attends it) is the sand and the fence alone: its swings, slide and seesaw are gone until somebody attends.
+  function playground(parent, x0, k = 1, { equipment = true } = {}) {
+    const g = mk('g', { class: `playground${equipment ? '' : ' bare'}`, transform: `translate(${x0} 252) scale(${k}) translate(${-x0} -252)` }, parent), ink = { stroke: '#1c2a3a', 'stroke-width': 2, 'stroke-linecap': 'round' };
+    mk('title', {}, g).textContent = equipment ? 'The playground' : 'The playground of an empty school: its swings, slide and seesaw are gone until somebody attends it';
     mk('rect', { x: x0, y: 236, width: 150, height: 16, fill: '#e9d9a8' }, g);                         // the sand
     for (let i = 0; i <= 10; i++) mk('line', { x1: x0 + i * 15, x2: x0 + i * 15, y1: 238, y2: 252, ...ink, 'stroke-width': 1.5 }, g);
     mk('line', { x1: x0, x2: x0 + 150, y1: 242, y2: 242, ...ink, 'stroke-width': 1.5 }, g);           // the fence
+    if (!equipment) return g;
     // swings
     mk('polyline', { points: `${x0 + 8},236 ${x0 + 28},204 ${x0 + 48},236`, fill: 'none', ...ink }, g);
     mk('line', { x1: x0 + 28, x2: x0 + 28, y1: 204, y2: 204, ...ink }, g);
@@ -317,6 +385,7 @@
     // seesaw
     mk('polygon', { points: `${x0 + 122},236 ${x0 + 128},226 ${x0 + 134},236`, fill: '#6b4a2b', stroke: '#1c2a3a', 'stroke-width': 1.5 }, g);
     mk('line', { x1: x0 + 114, x2: x0 + 142, y1: 230, y2: 222, ...ink, 'stroke-width': 3 }, g);
+    return g;
   }
   // The bus's parking lot, in front of the playground (a big school sends a bus): asphalt, painted bays, a sign.
   function parkingLot(parent, x0) {
@@ -440,9 +509,20 @@
     }
   }
 
+  // The big-school setting sits in the field inside the U of the road (top right of it, under the road along the houses), so it takes no room of its own
+  // and nothing of the sky: its place is the street's own point, followed to the screen whatever the frame's shape.
+  function placeSetting() {
+    const m = svg.getScreenCTM(), box = svg.parentElement.getBoundingClientRect(), pill = document.querySelector('.setting.in-scene');
+    if (!m || !pill || !L) return;
+    pill.style.left = `${m.a * (L.RX - 26 - 14) + m.e - box.left}px`;
+    pill.style.top = `${m.d * 358 + m.f - box.top}px`;
+  }
+  new ResizeObserver(() => placeSetting()).observe(svg);
+
   function drawStatic() {
     for (const n of ['back', 'ground', 'places', 'row2', 'buses']) clear(layers[n]);
     svg.setAttribute('viewBox', `0 0 ${L.W} ${H}`);
+    placeSetting();
     const sky = mk('rect', { id: 'sky', x: 0, y: 0, width: L.W, height: 300, fill: '#8ecbff' }, layers.back);
     mk('circle', { id: 'sun', r: 22, fill: '#ffe27a' }, layers.back);
     const mountains = mk('g', { id: 'mountains' }, layers.back);        // dimmed at night
@@ -481,8 +561,31 @@
       mk('polygon', { points: `${h.x - 6},${h.top + 2} ${h.cx},${h.top - 62} ${h.x + h.w + 6},${h.top + 2}`, fill: '#8a4b3a', stroke: '#1c2a3a', 'stroke-width': 2 }, g);
       mk('polygon', { points: `${h.cx - 30},${h.top - 28} ${h.cx},${h.top - 62} ${h.cx + 30},${h.top - 28}`, fill: '#fff' }, g);
       mk('rect', { x: h.cx - 9, y: DOOR_Y - 30, width: 18, height: 30, fill: '#7a4a2b', stroke: '#1c2a3a', 'stroke-width': 1.5 }, g);
+      // A house somebody gave an address is marked with it, on a plate on the roof; a house with none has no plate.
+      if (h.address) {
+        const text = trim(h.address, Math.max(8, Math.floor((h.w - 40) / 6))), plateW = Math.min(h.w - 24, text.length * 6.4 + 14);
+        mk('rect', { class: 'address-plate', x: h.cx - plateW / 2, y: h.top - 25, width: plateW, height: 17, rx: 4 }, g);
+        const t = mk('text', { class: 'address', x: h.cx, y: h.top - 12.5 }, g); t.textContent = text;
+        mk('title', {}, g).textContent = `${h.address}: ${h.members.map((m) => plan.people.find((q) => q.id === m)?.label ?? m).join(', ')} live here`;
+      }
       h.windows = [h.x + 14, h.x + h.w - 36].map((wx) => mk('rect', { class: 'window', x: wx, y: h.top + 14, width: 22, height: 20 }, g));
     }
+    // The park: a playground of the street's own to the right of the houses, with a sign (the friends who go to a school play here after it).
+    { const g = playground(layers.places, L.park.x0, L.park.k); g.classList.add('park'); g.querySelector('title').textContent = 'The park: the friends who go to a school play here after it'; }
+    { const sign = mk('text', { class: 'sign park-name', x: L.park.x0 + L.park.w / 2, y: 252 - 66 }, layers.places); sign.textContent = 'Park'; }
+    if (L.words) {
+      const fo = mk('foreignObject', { class: 'stop-words', x: L.words.x, y: HOUSE_TOP - 20, width: L.words.w, height: 252 - HOUSE_TOP + 20 }, layers.places);
+      // A yellow note with an x: closed, it is a yellow question mark in the same place, and the note comes back when that is pressed (kept in this browser).
+      const box = document.createElement('div');
+      box.className = 'stop-words-text';
+      box.innerHTML = `<button type="button" class="words-toggle" aria-label="Close this note" title="Close this note: a question mark in the top right corner opens it again">×</button><b>${esc(stopWords.title)}</b> <span>${esc(stopWords.text)}</span>`;
+      box.querySelector('button').addEventListener('click', () => toggleWords(true));
+      fo.appendChild(box);
+    }
+    // The question mark that opens the note again: in the scene's top right corner, beside the clock (owner, 2026-12-13).
+    const ask = $('words-open');
+    ask.hidden = !(stopWords && wordsClosed);
+    if (stopWords) ask.title = `${stopWords.title}: ${stopWords.text}`;
     for (const st of [...L.schools, ...L.buildings]) STRUCTURES[st.kind](st);
     // Inside a school somebody is behind its wall: they show only where there is a window (or the open front door), in the street's own coordinates.
     for (const old of [...defs.querySelectorAll('clipPath[id^="in-"], clipPath[id^="bus-clip-"]')]) old.remove();
@@ -579,11 +682,23 @@
         const parts = bodyOf(g, q.id);
         const body = mk('g', { class: 'body' }, g);
         mk('circle', { class: 'ring', r: 17 }, body);
+        // The outside of the picture, coloured with the person's favorite color when they have one (see syncPeople).
+        mk('circle', { class: 'fav-edge', r: 22 }, body);
+        mk('circle', { class: 'fav', r: 19.5 }, body);
         const initial = mk('text', { class: 'initial', y: 5 }, body); initial.textContent = String(q.label).slice(0, 1);
         if (q.image) { const img = mk('image', { href: q.image, x: -16, y: -16, width: 32, height: 32, preserveAspectRatio: 'xMidYMin slice', 'clip-path': 'url(#face)' }, body); img.setAttribute('referrerpolicy', 'no-referrer'); }
         const name = mk('text', { class: 'name', y: 52 }, g); name.textContent = q.label;
         // Inside the house, where they are small, the name is bigger in proportion and white, so it stands out against the wall.
         const inside = mk('text', { class: 'name-in', y: 31 }, g); inside.textContent = q.label;
+        // The juggler's clown hat (a striped red cone with a yellow pompom) and three balls: shown while they juggle (see render).
+        const clown = mk('g', { class: 'clown', display: 'none' }, g);
+        mk('polygon', { points: '-11,-13 11,-13 0,-46', fill: '#e53935', stroke: '#1c2a3a', 'stroke-width': 1.4, 'stroke-linejoin': 'round' }, clown);
+        mk('polygon', { points: '-8,-21 8,-21 6.4,-27 -6.4,-27', fill: '#ffd84a' }, clown);
+        mk('polygon', { points: '-4.6,-34 4.6,-34 3,-40 -3,-40', fill: '#ffd84a' }, clown);
+        mk('ellipse', { cx: 0, cy: -13, rx: 13, ry: 3.4, fill: '#4b32c3', stroke: '#1c2a3a', 'stroke-width': 1.2 }, clown);
+        mk('circle', { cx: 0, cy: -47, r: 4.6, fill: '#ffd84a', stroke: '#1c2a3a', 'stroke-width': 1.2 }, clown);
+        const balls = mk('g', { class: 'balls', display: 'none' }, g);
+        for (const fill of ['#e53935', '#3b8ee8', '#46b36b']) mk('circle', { r: 4.2, fill, stroke: '#1c2a3a', 'stroke-width': 1.2 }, balls);
         mk('title', {}, g);
         // The pencil, as on the town's graph: pointed at (or pressed), that person's card opens right here, beside them. It is the town page's
         // own card (that page, framed: ?frame=card), never a card in some other part of the screen.
@@ -604,7 +719,12 @@
         p = { g, wrap, cur: null, parts };
         people.set(q.id, p);
       }
-      p.g.querySelector('title').textContent = `${q.label}: ${(plan.why[q.id] || []).join('; ')}`;
+      // A favorite color (any color the browser knows: a name, #rrggbb ...) colours the outside of the picture; one it does not know is said, not drawn.
+      const color = q.color && CSS.supports('color', q.color) ? q.color : null;
+      p.g.classList.toggle('has-color', !!color);
+      color ? p.g.style.setProperty('--fav', color) : p.g.style.removeProperty('--fav');
+      const colorSaid = q.color ? (color ? `favorite color ${q.color}` : `says their favorite color is ${q.color}, which is not a color the street knows`) : '';
+      p.g.querySelector('title').textContent = `${q.label}: ${[...(plan.why[q.id] || []), colorSaid].filter(Boolean).join('; ')}`;
       // A child at a big school wears a little bus on their picture: the bus takes them there and back.
       const badge = p.g.querySelector('.badge');
       if (q.bigSchool && !badge) {
@@ -651,6 +771,7 @@
     return members.find((m) => m !== id && !(plan.spouseOf[m] || []).length && !related(id, m) && !(plan.parents[m] || []).some((q) => members.includes(q))) ?? null;
   };
   const canMarry = (id, house) => house !== null && house !== drag.home && !(plan.spouseOf[id] || []).length && partnerAt(id, house) !== null;
+  const aside = new Map();       // somebody set aside by hand: id -> { x, y, mode } (held while their mode stays the mode they were in)
   function startDrag(id, e) {
     if (e.button !== 0 || drag || !L || !plan) return;
     const p = people.get(id);
@@ -689,6 +810,9 @@
     // Not onto a building: out of the house (a spouse who is at home, dropped anywhere but their own house), or onto the house of
     // somebody they can be married to.
     const leaving = dropped && mode === 'home' && spousesHere(id).length > 0 && house !== home;
+    // Dropped on bare ground, where it changes nothing in the town: they are SET ASIDE there (owner, 2026-12-13: "we need to be able to move them out of the way if they are
+    // blocking something. It can forget when they go away"): they stay where they were put for as long as they are doing what they were doing, and the street forgets it when they go.
+    if (dropped && !leaving && marry === null) aside.set(id, { x: drag.pos.x, y: drag.pos.y - 6, mode });
     if (!leaving && marry === null) return putBack();
     p.hold = true;                         // stays where it was dropped until the town has answered
     try { await (leaving ? separate(id) : marryTo(id, marry)); } catch (err) { console.error(err); say(err.message); } finally { done(); }
@@ -770,9 +894,13 @@
   // stated link solid, a concluded one dashed, a contradiction red, and several between the same two fanned apart. The links are the
   // graph's own facts, handed over with the message: the street works none of them out.
   let related = null;
-  function showRelated(links) {
+  function showRelated(links, focus) {
     clear(layers.links); clear(layers['link-words']);
     for (const p of people.values()) p.g.classList.remove('related');
+    // The graph steps back everybody who is not the one picked or linked to them; so does the street (focus: those who stay in view).
+    const keep = focus?.length ? new Set(focus) : null;
+    for (const [id, p] of people) p.g.classList.toggle('stepback', !!keep && !keep.has(id));
+    for (const g of document.querySelectorAll('[data-school], [data-building]')) g.classList.toggle('stepback', !!keep && !keep.has(g.dataset.school ?? g.dataset.building));
     related = null;
     if (!links?.length) return;
     const pairs = new Map();
@@ -829,18 +957,18 @@
     }
     for (const l of shown) { l.text.setAttribute('x', l.m.x.toFixed(1)); l.text.setAttribute('y', (l.m.y + 3.5).toFixed(1)); }
   }
-  window.addEventListener('message', (e) => { if (e.origin === location.origin && e.data?.type === 'erb-links') showRelated(e.data.links); });
+  window.addEventListener('message', (e) => { if (e.origin === location.origin && e.data?.type === 'erb-links') showRelated(e.data.links, e.data.focus); });
 
   function notes() {
     const name = (id) => plan.people.find((p) => p.id === id).label;
-    $('lives').innerHTML = plan.households.map((h) => `<li data-lives="${esc(h.members.join(' '))}"><b>${esc(h.label)}</b><small>${h.members.map((m) => `${esc(name(m))}: ${esc((plan.why[m] || [''])[0])}`).join(' · ')}</small></li>`).join('')
+    $('lives').innerHTML = plan.households.map((h) => `<li data-lives="${esc(h.members.join(' '))}"><b>${esc(h.label)}</b>${h.address ? `<span class="tag">${esc(h.address)}</span>` : ''}<small>${h.members.map((m) => `${esc(name(m))}: ${esc((plan.why[m] || [''])[0])}`).join(' · ')}</small></li>`).join('')
       || '<li>Nobody lives on this street yet.</li>';
     // Every school and building, with how many go there: a school by its students (and whether it sends a bus), a place somebody
     // attends that nothing says is a school, and the empty buildings: individuals nothing is known about.
     const count = (n) => `${n} student${n === 1 ? '' : 's'}`;
     const names = (ids) => ids.map((m) => esc(plan.people.find((p) => p.id === m)?.label ?? m)).join(', ');
-    $('schools').innerHTML = plan.schools.map((s) => `<li data-lives="${esc(s.students.join(' '))}"><b>${esc(s.label)}</b><span class="tag ${s.students.length ? (s.big ? '' : 'walk') : 'empty'}">${!s.students.length ? 'empty building' : s.big ? 'bus' : 'on foot'}</span>
-      <small>${!s.students.length ? 'A school, and nobody goes here yet: 0 students.' : `${count(s.students.length)}: ${names(s.students)}. ${s.big ? `A big school${s.atLeast != null ? ` (${esc(s.atLeast)} students or more)` : ''}: a bus takes them there and back.` : `${s.students.length === 1 ? 'Walks' : 'They walk'} there and back${s.atLeast != null ? ` (it takes ${esc(s.atLeast)} for a bus)` : ''}.`}`}</small></li>`).join('')
+    $('schools').innerHTML = plan.schools.map((s) => `<li data-lives="${esc(s.students.join(' '))}"><b>${esc(s.label)}</b><span class="tag ${s.students.length ? (s.bus ? '' : 'walk') : 'empty'}">${!s.students.length ? 'empty building' : s.bus ? 'bus' : 'on foot'}</span>
+      <small>${!s.students.length ? 'A school, and nobody goes here yet: 0 students.' : `${count(s.students.length)}: ${names(s.students)}. ${s.bus ? `A big school${s.minSize != null ? ` (${esc(s.minSize)} students or more)` : ''}: a bus takes them there and back.` : `${s.students.length === 1 ? 'Walks' : 'They walk'} there and back${s.minSize != null ? ` (it takes ${esc(s.minSize)} for a bus)` : ''}.`}`}</small></li>`).join('')
       + plan.unknown.map((p) => `<li data-lives="${esc(p.students.join(' '))}"><b>${esc(p.label)}</b><span class="tag">building</span><small>${count(p.students.length)} attend${p.students.length === 1 ? 's' : ''} it (${names(p.students)}), but nothing says it is a school yet, so nobody walks there.</small></li>`).join('')
       + plan.empty.map((p) => `<li><b>${esc(p.label)}</b><span class="tag empty">empty building</span><small>Nothing is known about it: it is no person and nobody goes there. Say something about it (a student attends it, a fact is stated) and it becomes more.</small></li>`).join('')
       || '<li>There is no school or building in town yet: a place becomes a school when somebody attends it, once the rule that concludes it is on.</li>';
@@ -850,7 +978,7 @@
     const dt = Math.min(0.1, (now - last) / 1000 || 0);
     last = now;
     if (playing && plan) {
-      u += (dt * speed) / 60;
+      u = advance(u, dt, speed);
       // A new day: the children whose parents live apart are at one house or the other again, by chance.
       if (u >= 1) { u -= 1; day++; if (L && Object.keys(plan.shared).length) { layout(); drawStatic(); } }
     }
@@ -867,8 +995,14 @@
     return [{ x: b.x, y: b.y }, { x: s.cx, y: LAWN_Y + DY }, { x: s.cx, y: 232 + DY }, { x: s.cx, y: row }, { x: s.x + s.w - 14, y: row }, { x: s.x + s.w - 14, y: 240 + DY }, { x: s.x + s.w + 8, y: 244 + DY }, { x: x0 + 8, y: 238 + DY }];
   }
   function playSpot(id, sec) {
-    const s = L.school.get(id), j = Math.max(0, s.students.indexOf(id)), k = s.play / 150, x0 = s.x + s.w + 10, ph = j * 1.9;
-    const at = (lx, ly) => ({ x: x0 + lx * k, y: 252 + DY + (ly - 252) * k, s: 0.5 + 0.12 * k });
+    const s = L.school.get(id);
+    return playAt(Math.max(0, s.students.indexOf(id)), sec, s.x + s.w + 10, 252 + DY, s.play / 150);
+  }
+  // Where the j-th child at a playground (its sand begins at x0, on the line y0, as big as k times the drawing of it) is at the moment `sec`: on a swing, on the
+  // slide, on the seesaw, or running about.
+  function playAt(j, sec, x0, y0, k) {
+    const ph = j * 1.9;
+    const at = (lx, ly) => ({ x: x0 + lx * k, y: y0 + (ly - 252) * k, s: 0.5 + 0.12 * k });
     const lerp = (a, b, f) => a + (b - a) * f;
     switch (j % 6) {
       case 0: case 1: { const a = Math.sin(sec * 2.3 + ph); return at((j % 6 ? 36 : 20) + a * 8, 213 + (1 - Math.cos(a)) * 6); }            // a swing
@@ -885,7 +1019,7 @@
   }
 
   function render(dt) {
-    const hour = hourOf(u), night = hour % 24 >= 18.8 || hour % 24 < 5.6;
+    const hour = hourOf(u), night = isNight(u);
     svg.classList.toggle('night', night);
     lightTheGround(daylight(hour));
     $('sky')?.setAttribute('fill', skyOf(hour));
@@ -895,8 +1029,11 @@
       sun.setAttribute('fill', daytime ? '#ffe27a' : '#f4f1d0');
       sun.setAttribute('cx', 40 + f * (L.W - 80)); sun.setAttribute('cy', 150 - Math.sin(Math.PI * clamp01(f)) * 100);
     }
-    $('when').textContent = `Day ${day} · ${String(Math.floor(hour % 24)).padStart(2, '0')}:${String(Math.floor((hour % 1) * 60)).padStart(2, '0')} · ${phaseOf(u)}`;
-    if (document.activeElement !== $('clock')) $('clock').value = u;
+    const clock = `Day ${day} · ${String(Math.floor(hour % 24)).padStart(2, '0')}:${String(Math.floor((hour % 1) * 60)).padStart(2, '0')} · ${phaseOf(u)}`;
+    $('wall-clock').title = `${clock}. ${speed === 1 ? 'The day runs at its own pace' : `The day runs at ${speed}x`}: press for ${SPEEDS[(level + 1) % SPEEDS.length] === 1 ? 'the day at its own pace again' : `${SPEEDS[(level + 1) % SPEEDS.length]}x`}.`;
+    $('wall-clock').dataset.time = clock;
+    $('hour-hand').setAttribute('transform', `rotate(${((hour % 12) / 12) * 360})`);
+    $('minute-hand').setAttribute('transform', `rotate(${(hour % 1) * 360})`);
     const alpha = 1 - Math.exp(-dt * 14), home = new Set();
     // The buses first (the children who ride are in them): where each is and which way it points (it turns gradually, through every angle: it is
     // drawn for the angle it has), and the windows the riders show at.
@@ -922,6 +1059,12 @@
       b.tf = { x: p.x, y: p.y };
       busOf.set(b.bus.school.id, b);
     }
+    // Siblings who live in one house fight each night (they shake, and a cloud of dust and stars hides the two of them): `fighting` is who, in pairs.
+    const fights = [];
+    if (night) for (const [a, kin] of Object.entries(plan.siblings || {})) for (const b of kin) {
+      if (a < b && L.home.get(a) === L.home.get(b) && where(a, u).mode === 'home' && where(b, u).mode === 'home') fights.push([a, b]);
+    }
+    const fighting = new Set(fights.flat()), now = performance.now();
     for (const [id, p] of people) {
       const t = where(id, u);
       // On the bus: in it, at its windows, carried exactly (not following it): they come to the window from where they were, then stay in it.
@@ -962,12 +1105,15 @@
         goal = phase === 1 ? along(path, (u - t1) / TRANSIT) : phase === 3 ? along([...path].reverse(), (u - t3) / TRANSIT) : playSpot(id, performance.now() / 1000);
         if (phase === 2) goal = playSpot(id, performance.now() / 1000);
       }
+      if (t.mode === 'park') goal = playAt(L.players.get(id).slot, performance.now() / 1000, L.park.x0, 252, L.park.k);
       if (t.mode === 'home') { goal = p.inside ? nest : door; if (!p.inside && near(p.cur, door)) p.inside = true; }
       else if (p.inside) { goal = door; if (near(p.cur, door)) p.inside = false; }
+      if (aside.has(id) && aside.get(id).mode !== t.mode) aside.delete(id);          // they have gone: the street forgets where they were put
       if (drag?.id === id) p.cur = { x: drag.pos.x, y: drag.pos.y - 6 };            // carried by the pointer
+      else if (aside.has(id)) { p.cur = { x: aside.get(id).x, y: aside.get(id).y }; p.inside = false; }       // where they were put, out of the way
       else if (!p.hold) { p.cur.x += (goal.x - p.cur.x) * alpha; p.cur.y += (goal.y - p.cur.y) * alpha; }
       // How big they are comes from how far out of the house they are: small inside, full size on the lawn.
-      const grown = drag?.id === id || sch ? 1 : Math.max(0, Math.min(1, (p.cur.y - nest.y) / (LAWN_Y - nest.y)));
+      const grown = drag?.id === id || sch || t.mode === 'park' || t.mode === 'juggle' ? 1 : Math.max(0, Math.min(1, (p.cur.y - nest.y) / (LAWN_Y - nest.y)));
       // Behind a school's wall (in it, and not yet out at the side) they show only at its windows and door.
       let clipId = null;
       for (const s2 of L.schools) if (p.cur.x >= s2.x && p.cur.x <= s2.x + s2.w && p.cur.y < 246 + DY && p.cur.y > (s2.big ? 122 : 186) + DY) { clipId = s2.clipId; break; }
@@ -975,14 +1121,21 @@
       const yard = sch?.play && p.cur.x > sch.x + sch.w;
       // (the play spot's own size only for somebody who is at one: a child still inside the house when the day is moved into
       // play time is on the way to the front door, which has no size, and a size that is not a number stays one for good)
-      const atPlay = sch && phase === 2 && goal.s !== undefined;
+      const atPlay = (t.mode === 'park' || (sch && phase === 2)) && goal.s !== undefined;
       const wantSize = clipId ? 0.5 : (sch?.play && phase >= 1) && yard ? 0.5 + 0.12 * sch.play / 150 : atPlay ? goal.s : INSIDE + (1 - INSIDE) * grown;
       p.size = p.size === undefined ? wantSize : p.size + (wantSize - p.size) * alpha;
       const size = p.size;
       p.parts.torso.setAttribute('opacity', String(Math.max(0, Math.min(1, (grown - 0.45) / 0.4))));
       p.g.classList.toggle('tiny', grown < 0.6);
       const bob = t.mode === 'walk' ? Math.sin(performance.now() / 70 + id.length) * 2 : 0;
-      p.g.setAttribute('transform', `translate(${p.cur.x.toFixed(1)} ${(p.cur.y + bob).toFixed(1)}) scale(${drag?.id === id ? 1.15 : size * t.s})`);
+      const shake = fighting.has(id) ? Math.sin(now / 38 + id.length * 2.1) * 2.4 : 0, jump = fighting.has(id) ? Math.abs(Math.sin(now / 90 + id.length)) * -2.5 : 0;
+      p.g.setAttribute('transform', `translate(${(p.cur.x + shake).toFixed(1)} ${(p.cur.y + bob + jump).toFixed(1)}) scale(${drag?.id === id ? 1.15 : size * t.s})`);
+      // The juggler, once there: a clown hat on, and three balls going round over their hands.
+      const juggling = t.mode === 'juggle';
+      p.g.querySelector('.clown').setAttribute('display', juggling ? 'inline' : 'none');
+      const balls = p.g.querySelector('.balls');
+      balls.setAttribute('display', juggling ? 'inline' : 'none');
+      if (juggling) [...balls.children].forEach((b, i) => { const a = now / 330 + (i * Math.PI * 2) / 3; b.setAttribute('cx', (21 * Math.sin(a)).toFixed(1)); b.setAttribute('cy', (8 - 24 * Math.max(0, Math.cos(a)) - 2 * Math.abs(Math.sin(a))).toFixed(1)); });
       const big = grown >= 0.85 && size > 0.8;
       p.g.querySelector('.name').style.display = t.mode === 'ride' || clipId || !big ? 'none' : '';
       p.g.querySelector('.name-in').style.display = t.mode === 'ride' || clipId || big ? 'none' : '';
@@ -993,6 +1146,24 @@
       p.parts.armL.setAttribute('transform', `translate(-9 17) rotate(${-swing * 0.8})`); p.parts.armR.setAttribute('transform', `translate(9 17) rotate(${swing * 0.8})`);
     }
     for (const h of L.houses) for (const w of h.windows) w.classList.toggle('occupied', home.has(h.i));
+    // The fight itself: one cloud for each pair, over the two of them (small, as they are inside the house).
+    const live = new Set();
+    for (const [a, b] of fights) {
+      const pa = people.get(a), pb = people.get(b);
+      if (!pa?.cur || !pb?.cur) continue;
+      const key = `${a}|${b}`; live.add(key);
+      let c = fightClouds.get(key);
+      if (!c) {
+        c = mk('g', { class: 'fight', 'data-fight': key }, layers.fx);
+        for (const [x, y, r] of [[-7, 2, 7], [6, 3, 8], [0, -5, 7.5], [-1, 7, 6]]) mk('circle', { cx: x, cy: y, r, fill: '#fff', stroke: '#1c2a3a', 'stroke-width': 1.2 }, c);
+        for (const [x, y, k] of [[-14, -8, 1], [14, -6, 0.8], [3, -16, 0.9]]) mk('polygon', { class: 'star', points: '0,-5 1.4,-1.4 5,0 1.4,1.4 0,5 -1.4,1.4 -5,0 -1.4,-1.4', transform: `translate(${x} ${y}) scale(${k})`, fill: '#ffd84a', stroke: '#1c2a3a', 'stroke-width': 0.8 }, c);
+        mk('title', {}, c).textContent = `${a} and ${b} are fighting: they are siblings, and it is night`;
+        fightClouds.set(key, c);
+      }
+      const k = 0.6 + 0.08 * Math.sin(now / 70);
+      c.setAttribute('transform', `translate(${((pa.cur.x + pb.cur.x) / 2).toFixed(1)} ${((pa.cur.y + pb.cur.y) / 2 - 6).toFixed(1)}) rotate(${(Math.sin(now / 110) * 9).toFixed(1)}) scale(${k.toFixed(2)})`);
+    }
+    for (const [key, c] of fightClouds) if (!live.has(key)) { c.remove(); fightClouds.delete(key); }
     drawRelated();
   }
 
@@ -1004,13 +1175,12 @@
     lastView = view;
     const sig = JSON.stringify(view.tables);
     if (sig !== signature) { signature = sig; lookAgainAtCard(); }
-    const next = window.StreetPlan.plan(view), key = JSON.stringify(next);
+    const next = window.StreetPlan.plan(view, { off }), key = JSON.stringify(next);
     if (key === seen) return;
     seen = key; plan = next;
-    // The setting shows what the town says (unless it is being typed).
-    if (document.activeElement !== $('big-at-least')) $('big-at-least').value = view.tables.Reasoning.rows[0].BigSchoolAtLeast;
     $('hint').textContent = plan.unknown.length ? `${plan.unknown.map((p) => p.label).join(' and ')} ${plan.unknown.length === 1 ? 'is' : 'are'} attended, but nothing says ${plan.unknown.length === 1 ? 'it is a school' : 'they are schools'} yet: a rule concludes that (the Domain and range rule). Until then nobody walks there.` : '';
     layout(); drawStatic(); syncPeople(); notes();
+    renderSettings();
     say('');
   }
   async function refresh() {
@@ -1019,41 +1189,105 @@
     if (!res.ok) throw new Error(view.error || `/api/sdlaf answered ${res.status}`);
     apply(view);
   }
-  // What a big school is: how many students make one, the town's own setting, changed here and in the town's graph alike.
-  $('big-at-least').addEventListener('change', async (e) => {
-    const n = Number(e.target.value);
-    try {
-      if (!Number.isInteger(n) || n < 1) throw new Error('A big school needs at least 1 student: a whole number');
-      const world = lastView.tables.Reasoning.rows[0].ReasoningId;
-      const res = await fetch('/api/sdlaf/edit', { method: 'POST', headers: { 'content-type': 'application/json', ...(engine() ? { 'X-ERB-Backend': engine() } : {}) }, body: JSON.stringify({ edits: [{ op: 'patch', table: 'Reasoning', key: world, values: { BigSchoolAtLeast: n } }] }) });
-      const body = await res.json();
-      if (!res.ok) throw new Error(body.error || `/api/sdlaf/edit answered ${res.status}`);
-      await refresh();
-      if (window.parent !== window) window.parent.postMessage({ type: 'erb-changed', reload: true }, location.origin);
-    } catch (err) { console.error(err); say(err.message); e.target.value = lastView.tables.Reasoning.rows[0].BigSchoolAtLeast; }
+  // ---------------------------------------------------------------------------------------------- the street's settings (the gear)
+  // What the street can draw (the town's StreetFeatures catalog, grouped by StreetFeatureGroups) is switched on and off HERE, remembered in this browser (localStorage
+  // southpark.street: { v: 1, off: [ids] }) and nothing else: not a row, not a version, not an unsaved change, not undoable (owner, 2026-12-13). No key means everything
+  // on; a feature the catalog gains later is on; an id the catalog lacks is ignored. `?features=all|none|a,b|-a,-b` (on this page or the stop's) is for a film or a test: it
+  // is never written to storage, and the panel is read-only while it is in force, but for "Use my saved setting".
+  const SETTINGS_KEY = 'southpark.street';
+  const readSaved = () => { try { const v = JSON.parse(localStorage.getItem(SETTINGS_KEY) || 'null'); if (v && v.v === 1 && Array.isArray(v.off)) return new Set(v.off.map(String)); } catch { /* a private window, or not JSON: a preference is not data */ } return new Set(); };
+  const asked = (() => { for (const w of [window, window.top]) { try { const q = new URLSearchParams(w.location.search).get('features'); if (q !== null) return q; } catch { /* another origin */ } } return null; })();
+  let fromAddress = asked !== null;
+  const catalog = () => { const t = lastView?.tables; if (!t || !t.StreetFeatures) return { groups: [], features: [] }; return { groups: [...(t.StreetFeatureGroups?.rows || [])].sort((a, b) => a.SortOrder - b.SortOrder), features: [...t.StreetFeatures.rows].sort((a, b) => a.SortOrder - b.SortOrder) }; };
+  const overrideOff = (q) => {
+    const ids = catalog().features.map((f) => f.StreetFeatureId), words = q.split(',').map((x) => x.trim()).filter(Boolean);
+    if (q === 'all' || q === '') return new Set();
+    if (q === 'none') return new Set(ids);
+    for (const w of words) if (!ids.includes(w.replace(/^-/, ''))) console.warn(`?features names ${w}, which the street cannot draw`);
+    if (words.every((w) => w.startsWith('-'))) return new Set(words.map((w) => w.slice(1)));
+    return new Set(ids.filter((id) => !words.includes(id)));
+  };
+  let off = fromAddress ? new Set() : readSaved();
+  const save = () => { if (fromAddress) return; try { const keep = [...off].filter((id) => catalog().features.some((f) => f.StreetFeatureId === id)); if (keep.length) localStorage.setItem(SETTINGS_KEY, JSON.stringify({ v: 1, off: keep })); else localStorage.removeItem(SETTINGS_KEY); } catch { /* not kept */ } };
+  const setOff = (next) => { if (fromAddress) return; off = new Set(next); save(); apply(lastView); renderSettings(); };
+  let settingsOpen = false;
+  const words = (key, values) => { const t = (lastView?.tables.PageTexts?.rows || []).find((r) => r.PageTextId === key); if (!t) throw new Error(`The town has no page text ${key}`); return values ? t.Text.replace(/\{(\w+)\}/g, (_, k) => values[k]) : t.Text; };
+  function renderSettings() {
+    const gear = $('street-gear'), panel = $('street-settings'), { groups, features } = catalog();
+    if (!features.length) { gear.hidden = true; panel.hidden = true; return; }
+    if (fromAddress && !renderSettings.applied) { renderSettings.applied = true; off = overrideOff(asked); apply(lastView); }
+    gear.hidden = false;
+    const on = features.filter((f) => !off.has(f.StreetFeatureId)).length, count = features.length;
+    const switchedOff = count - on, badge = gear.querySelector('.gear-count');
+    badge.hidden = switchedOff === 0; badge.textContent = String(switchedOff); badge.title = words('street-settings-off-badge', { count: switchedOff });
+    gear.title = fromAddress ? words('street-settings-from-address') : words(on === count ? 'street-settings-open' : 'street-settings-open-partial', { on, count });
+    gear.setAttribute('aria-label', `${words('street-settings-title')}, ${on} of ${count}`);
+    gear.setAttribute('aria-expanded', String(settingsOpen));
+    panel.hidden = !settingsOpen; panel.classList.toggle('locked', fromAddress);
+    if (!settingsOpen) return;
+    const known = new Set(groups.map((g) => g.StreetFeatureGroupId));
+    const sections = [...groups.map((g) => ({ id: g.StreetFeatureGroupId, label: g.Label, about: g.Description })), ...(features.some((f) => !known.has(f.StreetFeatureGroup)) ? [{ id: '', label: words('street-settings-other'), about: '' }] : [])]
+      .map((g) => ({ ...g, items: features.filter((f) => (g.id === '' ? !known.has(f.StreetFeatureGroup) : f.StreetFeatureGroup === g.id)) })).filter((g) => g.items.length);
+    const offBar = switchedOff && !fromAddress ? `<div class="ss-off"><span>${esc(words('street-settings-off-count', { count: switchedOff }))}</span><button type="button" class="ss-on" data-all>${esc(words('street-settings-turn-on'))}</button></div>` : '';
+    panel.innerHTML = offBar + `<div class="ss-head"><b>${esc(words('street-settings-title'))} <span class="ss-count">${on} of ${count}</span></b><span class="ss-bulk"><button type="button" class="linkish" data-all title="${esc(words('street-settings-all'))}">All</button><button type="button" class="linkish" data-none title="${esc(words('street-settings-none'))}">None</button></span></div>` +
+      sections.map((g) => { const n = g.items.filter((f) => !off.has(f.StreetFeatureId)).length;
+        return `<section data-group="${esc(g.id)}"><div class="ss-group"><label title="${esc(words('street-settings-group-hint', { description: g.about }))}"><input type="checkbox" data-group-box="${esc(g.id)}" ${n === g.items.length ? 'checked' : ''}>${esc(g.label)} <span class="ss-count">${n} of ${g.items.length}</span></label><span class="ss-bulk"><button type="button" class="linkish" data-group-all="${esc(g.id)}">All</button><button type="button" class="linkish" data-group-none="${esc(g.id)}">None</button></span></div>` +
+          `<ul>${g.items.map((f) => `<li><label title="${esc(f.Description)}"><input type="checkbox" data-feature="${esc(f.StreetFeatureId)}" ${off.has(f.StreetFeatureId) ? '' : 'checked'}>${esc(f.Label)}</label></li>`).join('')}</ul></section>`; }).join('') +
+      `<div class="ss-foot">${fromAddress ? `<button type="button" class="linkish" data-saved>${esc(words('street-settings-from-address'))}</button>` : `<button type="button" class="linkish" data-reset title="${esc(words('street-settings-reset'))}">Reset</button><span>${esc(words('street-settings-footer'))}</span>`}</div>`;
+    for (const box of panel.querySelectorAll('[data-group-box]')) { const g = sections.find((x) => x.id === box.dataset.groupBox); const n = g.items.filter((f) => !off.has(f.StreetFeatureId)).length; box.indeterminate = n > 0 && n < g.items.length; box.setAttribute('aria-checked', box.indeterminate ? 'mixed' : String(box.checked)); }
+    for (const b of panel.querySelectorAll('input')) b.disabled = fromAddress;
+  }
+  function openSettings(open) { settingsOpen = open; renderSettings(); if (!open) $('street-gear').focus?.(); }
+  $('street-gear').addEventListener('click', () => { settingsOpen = !settingsOpen; renderSettings(); });
+  $('street-settings').addEventListener('click', (e) => {
+    const t = e.target, ids = catalog().features.map((f) => f.StreetFeatureId), inGroup = (g) => catalog().features.filter((f) => (g === '' ? !catalog().groups.some((x) => x.StreetFeatureGroupId === f.StreetFeatureGroup) : f.StreetFeatureGroup === g)).map((f) => f.StreetFeatureId);
+    if (t.closest('[data-saved]')) { fromAddress = false; off = readSaved(); const u = new URL(location.href); u.searchParams.delete('features'); history.replaceState(null, '', u); apply(lastView); renderSettings(); return; }
+    if (fromAddress) return;
+    if (t.closest('[data-all]')) return setOff([]);
+    if (t.closest('[data-none]')) return setOff(ids);
+    if (t.closest('[data-reset]')) { try { localStorage.removeItem(SETTINGS_KEY); } catch { /* nothing to forget */ } return setOff([]); }
+    const ga = t.closest('[data-group-all]'); if (ga) return setOff([...off].filter((id) => !inGroup(ga.dataset.groupAll).includes(id)));
+    const gn = t.closest('[data-group-none]'); if (gn) return setOff([...new Set([...off, ...inGroup(gn.dataset.groupNone)])]);
+    const gb = t.closest('[data-group-box]'); if (gb) { const mine = inGroup(gb.dataset.groupBox), allOn = mine.every((id) => !off.has(id)); return setOff(allOn ? [...new Set([...off, ...mine])] : [...off].filter((id) => !mine.includes(id))); }
+    const fb = t.closest('[data-feature]'); if (fb) { const next = new Set(off); if (next.has(fb.dataset.feature)) next.delete(fb.dataset.feature); else next.add(fb.dataset.feature); return setOff(next); }
+    return undefined;
   });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && settingsOpen) openSettings(false); });
+  document.addEventListener('pointerdown', (e) => { if (settingsOpen && !e.target.closest('#street-settings, #street-gear')) { settingsOpen = false; renderSettings(); } });
+  window.southparkStreet = {
+    features: () => { const ids = catalog().features.map((f) => f.StreetFeatureId); return { on: ids.filter((id) => !off.has(id)), off: ids.filter((id) => off.has(id)) }; },
+    setFeatures: ({ off: next = [] } = {}) => setOff(next),
+    openSettings: (open = true) => openSettings(open),
+  };
   const guard = () => refresh().catch((e) => { console.error(e); say(e.message); });
-  $('play').addEventListener('click', () => { playing = !playing; $('play').textContent = playing ? 'Pause' : 'Play'; $('play').setAttribute('aria-pressed', String(playing)); });
-  // Three speeds, and the button says the one the day is at: > is normal (2x, where it starts), >> is fast (4x), >>> is fastest (10x); each press goes to the
-  // next, and after the fastest it is back to normal. Kept in this browser.
-  const SPEED_KEY = 'southpark.street.speed';
-  const LABELS = [['>', 'Normal speed (the day runs at 2x). Press for faster.'], ['>>', 'Fast (4x). Press for fastest.'], ['>>>', 'Fastest (10x). Press to go back to normal.']];
-  try { level = Math.max(0, Math.min(2, Number(localStorage.getItem(SPEED_KEY)) || 0)); } catch { /* a private window: not kept */ }
+  // The day goes at 1x, and a press of the clock in the corner makes it faster (2x, 4x, 10x), shown beside the clock while it is faster; after the fastest the next press
+  // is back to 1x, with nothing shown. Never kept: every visit starts at 1x.
   const setSpeed = () => {
     speed = SPEEDS[level];
-    const b = $('ff'); b.textContent = LABELS[level][0]; b.title = LABELS[level][1]; b.setAttribute('aria-label', LABELS[level][1]); b.setAttribute('aria-pressed', String(level > 0)); b.dataset.level = String(level);
-    try { localStorage.setItem(SPEED_KEY, String(level)); } catch { /* not kept */ }
+    const b = $('wall-clock'), badge = $('clock-speed');
+    b.dataset.level = String(level);
+    b.dataset.speed = String(speed);
+    badge.hidden = speed === 1;
+    badge.textContent = `${speed}x`;
+    b.setAttribute('aria-label', `The time of day: the day runs at ${speed}x. Press for ${SPEEDS[(level + 1) % SPEEDS.length]}x.`);
   };
-  $('ff').addEventListener('click', () => { level = (level + 1) % SPEEDS.length; setSpeed(); });
+  $('words-open').addEventListener('click', () => toggleWords(false));
+  $('wall-clock').addEventListener('click', () => { level = (level + 1) % SPEEDS.length; setSpeed(); });
   setSpeed();
-  $('clock').addEventListener('input', (e) => { u = Number(e.target.value); });
   window.addEventListener('message', (e) => { if (e.origin === location.origin && e.data?.type === 'erb-look') { guard(); lookAgainAtCard(); } });
   setInterval(guard, 2500);
   // For the tests: the day set by hand, and where somebody is right now (not where they are being drawn on the way).
   window.street = {
-    setTime(at) { u = at; playing = false; $('play').textContent = 'Play'; for (const p of people.values()) p.cur = null; },
+    setTime(at) { u = at; playing = false; for (const p of people.values()) p.cur = null; },
+    asides: () => [...aside].map(([id, a]) => ({ id, ...a })),
     speed: () => speed,
+    time: () => u,
+    setPace(x) { level = Math.max(0, SPEEDS.indexOf(x)); setSpeed(); },
+    jump(at) { u = at; },                    // the day moved to a time, the way the clock's hand would be (nobody is put back at home)
+    resume() { playing = true; },
+    advance: (at, dt, sp = speed) => advance(at, dt, sp),
     where: (id, at = u) => where(id, at),
+    fights: () => [...fightClouds.keys()],
     plan: () => plan,
     layout: () => L,
     busAt: (bus, at = u) => busAt(bus, at),
@@ -1061,5 +1295,16 @@
     redraw() { layout(); drawStatic(); syncPeople(); notes(); },
     related: () => (related ? related.lines.map((l) => ({ s: l.s, o: l.o, words: l.words, state: l.state, d: l.path.getAttribute('d') || '' })) : []),
   };
+  // Framed as a stop's own page, its words are the stop's row (number, name and what it shows), standing in the row of houses as one more house; the stop's page then
+  // draws no line of its own above the sides. A stop's row that does not name this page is an error to be seen, never a title made up here.
+  if (document.documentElement.classList.contains('in-frame')) {
+    fetch('/api/stops').then((r) => { if (!r.ok) throw new Error(`GET /api/stops answered ${r.status}`); return r.json(); }).then(({ stops }) => {
+      const me = stops.find((st) => st.EditorPath.split('?')[0] === location.pathname);
+      if (!me) throw new Error(`No stop shows ${location.pathname}`);
+      stopWords = { title: `${me.Number} ${me.Label}`, text: me.Shows };
+      frameElement?.closest('.stop-pane')?.classList.add('own-label');
+      if (plan && L) { layout(); drawStatic(); syncPeople(); notes(); }       // the row has one more place now
+    }).catch((e) => { console.error(e); say(e.message); });
+  }
   guard().then(() => requestAnimationFrame(frame));
 })();

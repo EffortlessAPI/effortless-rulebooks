@@ -83,6 +83,26 @@ classes:
         range: OtherProperties
         multivalued: true
         inlined_as_list: true
+      PropertyDefinitions:
+        range: PropertyDefinitions
+        multivalued: true
+        inlined_as_list: true
+      PickGroups:
+        range: PickGroups
+        multivalued: true
+        inlined_as_list: true
+      PickLinks:
+        range: PickLinks
+        multivalued: true
+        inlined_as_list: true
+      StreetFeatures:
+        range: StreetFeatures
+        multivalued: true
+        inlined_as_list: true
+      StreetFeatureGroups:
+        range: StreetFeatureGroups
+        multivalued: true
+        inlined_as_list: true
       FactPatterns:
         range: FactPatterns
         multivalued: true
@@ -152,9 +172,21 @@ classes:
         description: The name the page shows.
         range: string
         required: true
-      BigSchoolAtLeast:
+      BigSchoolMinSize:
         description: 'A setting of the town: a school with at least this many students is a big school.'
         range: integer
+        required: true
+      BigSchoolIsOn:
+        description: 'A switch of the pages, never of the town: whether the pages show the class Big school (the town computes it from the facts either way: a school with enough students is a big school whatever this says). Part of every version.'
+        range: boolean
+        required: true
+      BigSchoolStudentIsOn:
+        description: 'A switch of the pages, never of the town: whether the pages show the class At a big school (the town computes it from the facts either way: a school with enough students is a big school whatever this says). Part of every version.'
+        range: boolean
+        required: true
+      EmptyBuildingIsOn:
+        description: 'A switch of the pages, never of the town: whether the pages show the class Empty building (the town computes it from the facts either way: a school with enough students is a big school whatever this says). Part of every version.'
+        range: boolean
         required: true
       InverseIsOn:
         description: 'Her Inverse rule: a parenthood stated from one end is also true from the other.'
@@ -802,19 +834,19 @@ classes:
         annotations:
           erb:fieldType: calculated
           erb:formula: ={{StatedFriendCount}} + {{MirroredFriendCount}}
-      BigSchoolAtLeast:
-        description: The town's setting BigSchoolAtLeast, from the one Reasoning row.
+      BigSchoolMinSize:
+        description: The town's setting BigSchoolMinSize, from the one Reasoning row.
         range: integer
         annotations:
           erb:fieldType: lookup
-          erb:formula: =INDEX(Reasoning!{{BigSchoolAtLeast}}, MATCH({{Reasoning}}, Reasoning!{{ReasoningId}}, 0))
+          erb:formula: =INDEX(Reasoning!{{BigSchoolMinSize}}, MATCH({{Reasoning}}, Reasoning!{{ReasoningId}}, 0))
           erb:keys: name datatype type nullable formula Description
       IsBigSchool:
         description: 'A big school: a school with at least as many students as the town''s setting (each who attends it is a Student, by the domain of attends). Open world: TRUE, or not known.'
         range: boolean
         annotations:
           erb:fieldType: calculated
-          erb:formula: =IF(AND({{IsSchool}}, {{StudentCount}} >= {{BigSchoolAtLeast}}), TRUE())
+          erb:formula: =IF(AND({{IsSchool}}, {{StudentCount}} >= {{BigSchoolMinSize}}), TRUE())
           erb:keys: name datatype type nullable formula Description
       IsEmptyBuilding:
         description: 'An empty building: a school nobody attends. Defined by the town from what is stated, so it follows the students, and never stated.'
@@ -1851,6 +1883,149 @@ classes:
           erb:fieldType: aggregation
           erb:nullable: false
           erb:formula: =COUNTIFS(OtherFacts!{{Property}}, OtherProperties!{{OtherPropertyId}})
+  PropertyDefinitions:
+    description: Each property a fact can be stated with, and whether it is part of the town's ontology now.
+    attributes:
+      PropertyDefinitionId:
+        description: The property's key in her ontology.
+        range: string
+        identifier: true
+      Name:
+        description: The property, as the page words it.
+        range: string
+        annotations:
+          erb:fieldType: calculated
+          erb:formula: ={{Label}}
+      Reasoning:
+        description: The world this row belongs to.
+        range: Reasoning
+        required: true
+      Label:
+        description: How the page words the property.
+        range: string
+        required: true
+      IsDefined:
+        description: The property is part of the town's ontology. Switched off, its facts are kept in her ontology but none is in effect, so the town holds none of them and the pages do not offer it.
+        range: boolean
+        required: true
+      PickGroup:
+        description: 'The group of the town''s pop-up this pick belongs to (a PickGroups row). Blank: it is listed under Other.'
+        range: string
+      SortOrder:
+        description: Position among her properties.
+        range: integer
+        required: true
+  PickGroups:
+    description: 'The groups the town''s pop-up sorts its picks into (a relationship, a rule and a defined class each belong to one, by their PickGroup): a new group is a row. A pick with no group (a property an AI just added) lands in Other.'
+    attributes:
+      PickGroupId:
+        description: The key of a group of picks in the town's pop-up.
+        range: string
+        identifier: true
+      Name:
+        description: The group, as the page words it.
+        range: string
+        annotations:
+          erb:fieldType: calculated
+          erb:formula: ={{Label}}
+      Label:
+        description: How the pop-up words the group.
+        range: string
+        required: true
+      Description:
+        description: 'What the group is about, in plain words: the hover over its heading.'
+        range: string
+        required: true
+      SortOrder:
+        description: Position of the group in the pop-up.
+        range: integer
+        required: true
+  PickLinks:
+    description: Connections between picks that no axiom column states (a class the closed world defines, the classes a rule produces); the others are read from ERBTables axioms and ERBFields OWL definitions, never stored here.
+    attributes:
+      PickLinkId:
+        description: 'The key: FromPick|Relation|ToPick.'
+        range: string
+        identifier: true
+      Name:
+        description: The connection's key.
+        range: string
+        annotations:
+          erb:fieldType: calculated
+          erb:formula: ={{PickLinkId}}
+      FromPick:
+        description: A FactPatterns id (rule:domain, defined:isA:BigSchool), a PropertyDefinitions id (attends) or a class name (Student, School).
+        range: string
+        required: true
+      Relation:
+        description: 'produces (a rule makes a class), reads (a class reads another class), counts (a class counts the rows of a relationship), needs (it cannot work without the other: ticking it switches the other on).'
+        range: string
+        required: true
+      ToPick:
+        description: The other end of the connection.
+        range: string
+        required: true
+      IsRequired:
+        description: 'True when FromPick cannot work without ToPick: ticking FromPick switches ToPick on, and ToPick cannot be switched off while FromPick is on.'
+        range: boolean
+        required: true
+  StreetFeatures:
+    description: 'Everything the street can draw, one row each, and whether it does now. The street shows what it is given: it knows how to draw friends playing, a juggler, siblings fighting, a favorite color, an address, a student''s cap, a big school with its bus, an empty school, and nothing of what gives somebody a sibling or makes them a juggler. A row switched off makes the street skip that drawing (the town still holds the fact), so the street can be shown with few of its features or all. This is about the picture, not the town: Leave town and the two resets do not touch it.'
+    attributes:
+      StreetFeatureId:
+        description: The key of one thing the street can draw.
+        range: string
+        identifier: true
+      Name:
+        description: The drawing, as the page words it.
+        range: string
+        annotations:
+          erb:fieldType: calculated
+          erb:formula: ={{Label}}
+      Reasoning:
+        description: The world this row belongs to.
+        range: Reasoning
+        required: true
+      Label:
+        description: How the page words the drawing.
+        range: string
+        required: true
+      Description:
+        description: 'What the street draws, in plain words, and which fact of the town it reads: the hover over the drawing''s switch.'
+        range: string
+        required: true
+      StreetFeatureGroup:
+        description: 'The heading this feature is listed under in the street''s settings (a StreetFeatureGroups row). Blank: listed under Other.'
+        range: StreetFeatureGroups
+      SortOrder:
+        description: Position in the list.
+        range: integer
+        required: true
+  StreetFeatureGroups:
+    description: 'The headings the street''s settings group its features under. A catalog: which features are on is the street view''s own, remembered in the browser, never a row.'
+    attributes:
+      StreetFeatureGroupId:
+        description: The key of a group of street features (outAndAbout...).
+        range: string
+        identifier: true
+      Name:
+        description: The group's name.
+        range: string
+        annotations:
+          erb:fieldType: calculated
+          erb:formula: ={{Label}}
+      Label:
+        description: The group's heading in the street's settings.
+        range: string
+        required: true
+      Description:
+        description: 'What the group''s features have in common: the hover of its heading.'
+        range: string
+        required: true
+      SortOrder:
+        description: Order of the groups in the street's settings.
+        range: integer
+        required: true
   FactPatterns:
     description: 'Where each kind of fact of her ontology lives in this model, and where each of her conclusions shows. This is the contract the two rulebooks are kept level by: tools/ontology-to-sdlaf.mjs fills this model''s rows from her stated facts, tools/sdlaf-to-ontology.mjs states this model''s rows as her facts, and a test holds the two to the same conclusions. Kinds: things (the table of individuals: its Label, SortOrder and Portrait are the thing''s), portraits (the pictures, the same rows in both), class (an asserted class is a yes/no column), attribute (a value is a column), record (each statement is a row, the latest in effect), link (a row between two individuals; a flag when one table holds two properties, and when the table''s rows are candidates: the flag then says which candidate is stated), other (carried word for word), properties (her properties no pattern names, as rows, so the model can say whatever her ontology can: its ObjectField words the property, its FlagField says its values are individuals), pairs (candidate rows: every ordered pair of another table''s rows; with StartField and EndField, only two rows that meet, the first one''s end being the second one''s start; with WholeField, only where the source table has the row running from the first one''s start to the second one''s end, which the candidate then links to), lineage (the link the family tree is drawn by: its subject stands a generation above its object), conclusion and contradiction (the computed flag that says so), pending (a count of conclusions the rounds did not reach), switch (a rule''s switch), total (a count of the whole town). A conclusion or a contradiction also names the rule that answers for it and the count that rolls it up.'
     attributes:
@@ -1921,7 +2096,22 @@ classes:
         description: 'For a conclusion or a contradiction: the field of Reasoning that counts it.'
         range: string
       Badge:
-        description: 'For a class (kind class or defined): the badge an individual wears on the town''s graph beside a stop while the class holds of them, as the street draws it: student (a graduation cap), bus (goes to a big school: the bus takes them), big (a big school''s BIG sign). Blank: no badge.'
+        description: 'For a class (kind class or defined): the badge an individual wears on the town''s graph beside a stop while the class holds of them, as the street draws it: student (a graduation cap), bus (goes to a big school: the bus takes them), big (a big school''s BIG sign), empty (an empty building''s EMPTY sign). Blank: no badge.'
+        range: string
+      SwitchField:
+        description: 'For a defined class: the field of the one world row (the switch rows'' TableName) that switches the class on and off; the town''s pop-up draws it as the class''s checkbox, like a rule''s.'
+        range: string
+      AxiomColumn:
+        description: 'For a switch (a rule): the column of ERBTables or ERBFields the rule reads (InverseLabel, IsSymmetric, ChainOf, DomainClass, RangeClass, DisjointWith, SubPropertyOf, IsTransitive, SubClassOf), so a page can say which relationships a rule touches and which rules touch a relationship, from rows.'
+        range: string
+      IsRequired:
+        description: 'For a switch (a rule): a relationship whose axiom this rule''s AxiomColumn reads is incomplete without the rule (Inverse: a child link without its parent link; Symmetric: a friend link only one way). Ticking such a relationship switches the rule on with it; a rule that only enriches (Subproperty, Transitive...) is not required.'
+        range: boolean
+      RuleGlyph:
+        description: 'For a switch (a rule): the one character drawn in front of the rule''s line in the town''s panel (⇄ inverse, ↔ symmetric, ⊂ subproperty, ∘ chain, ⊥ disjoint, ⁺ transitive, ⊑ subclass, ⇥ domain and range). A rule an AI adds names its own.'
+        range: string
+      PickGroup:
+        description: 'The group of the town''s pop-up this pick belongs to (a PickGroups row). Blank: it is listed under Other.'
         range: string
       IsAddition:
         description: 'For a switch: TRUE for a rule this rebuild added. Her page has the five where it is FALSE.'
@@ -1962,6 +2152,9 @@ classes:
         range: string
       OntologyRole:
         description: 'What the table is in the ontology: class, individuals, relationship, records, property or none (rulebook-to-ontology).'
+        range: string
+      PickKind:
+        description: 'What this table is in the town''s pop-up: relationship (a link between two individuals) or values (a property with a value, the one stated last current). Blank: not a pick.'
         range: string
       OntologyLabel:
         description: The class or property the table is in the ontology, and so its IRI.
@@ -2034,6 +2227,12 @@ classes:
         range: string
       OntologyRole:
         description: 'What the field is in the ontology: property, type, label, seeAlso or none (rulebook-to-ontology).'
+        range: string
+      PickKind:
+        description: 'What this field is in the town''s pop-up, when it is one of the things a reader can pick: rule (the switch of one of her rules or ours), defined (a class the town works out: a calculated field with its OWL definition on this row), or setting (a value the rules read). Blank: not a pick. The pop-up''s picks are these rows and the ERBTables rows with a PickKind, never a list in code.'
+        range: string
+      OntologyNote:
+        description: 'For a defined field the OWL does not carry: why, in one sentence. Shown in the field''s hover.'
         range: string
       OntologyLabel:
         description: The property the field is in the ontology, and so its IRI.

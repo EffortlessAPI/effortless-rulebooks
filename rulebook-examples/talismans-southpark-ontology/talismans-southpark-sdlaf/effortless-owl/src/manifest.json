@@ -29,7 +29,10 @@
         "ReasoningId": "https://example.org/south-park-ontology-in-sdlaf#reasoningId",
         "Name": "https://example.org/south-park-ontology-in-sdlaf#name",
         "Label": "https://example.org/south-park-ontology-in-sdlaf#label",
-        "BigSchoolAtLeast": "https://example.org/south-park-ontology-in-sdlaf#bigSchoolAtLeast",
+        "BigSchoolMinSize": "https://example.org/south-park-ontology-in-sdlaf#bigSchoolMinSize",
+        "BigSchoolIsOn": "https://example.org/south-park-ontology-in-sdlaf#bigSchoolIsOn",
+        "BigSchoolStudentIsOn": "https://example.org/south-park-ontology-in-sdlaf#bigSchoolStudentIsOn",
+        "EmptyBuildingIsOn": "https://example.org/south-park-ontology-in-sdlaf#emptyBuildingIsOn",
         "InverseIsOn": "https://example.org/south-park-ontology-in-sdlaf#inverseIsOn",
         "SymmetricIsOn": "https://example.org/south-park-ontology-in-sdlaf#symmetricIsOn",
         "ChainIsOn": "https://example.org/south-park-ontology-in-sdlaf#chainIsOn",
@@ -148,7 +151,7 @@
         "StatedFriendCount": "https://example.org/south-park-ontology-in-sdlaf#statedFriendCount",
         "MirroredFriendCount": "https://example.org/south-park-ontology-in-sdlaf#mirroredFriendCount",
         "FriendCount": "https://example.org/south-park-ontology-in-sdlaf#friendCount",
-        "BigSchoolAtLeast": "https://example.org/south-park-ontology-in-sdlaf#bigSchoolAtLeast",
+        "BigSchoolMinSize": "https://example.org/south-park-ontology-in-sdlaf#bigSchoolMinSize",
         "IsBigSchool": "https://example.org/south-park-ontology-in-sdlaf#isBigSchool",
         "IsEmptyBuilding": "https://example.org/south-park-ontology-in-sdlaf#isEmptyBuilding",
         "BigSchoolEnrollmentCount": "https://example.org/south-park-ontology-in-sdlaf#bigSchoolEnrollmentCount",
@@ -402,6 +405,66 @@
         "CountOfStatedFacts": "https://example.org/south-park-ontology-in-sdlaf#countOfStatedFacts"
       }
     },
+    "PropertyDefinitions": {
+      "class": "https://example.org/south-park-ontology-in-sdlaf#PropertyDefinitions",
+      "keyField": "PropertyDefinitionId",
+      "fields": {
+        "PropertyDefinitionId": "https://example.org/south-park-ontology-in-sdlaf#propertyDefinitionId",
+        "Name": "https://example.org/south-park-ontology-in-sdlaf#name",
+        "Reasoning": "https://example.org/south-park-ontology-in-sdlaf#reasoning",
+        "Label": "https://example.org/south-park-ontology-in-sdlaf#label",
+        "IsDefined": "https://example.org/south-park-ontology-in-sdlaf#isDefined",
+        "PickGroup": "https://example.org/south-park-ontology-in-sdlaf#pickGroup",
+        "SortOrder": "https://example.org/south-park-ontology-in-sdlaf#sortOrder"
+      }
+    },
+    "PickGroups": {
+      "class": "https://example.org/south-park-ontology-in-sdlaf#PickGroups",
+      "keyField": "PickGroupId",
+      "fields": {
+        "PickGroupId": "https://example.org/south-park-ontology-in-sdlaf#pickGroupId",
+        "Name": "https://example.org/south-park-ontology-in-sdlaf#name",
+        "Label": "https://example.org/south-park-ontology-in-sdlaf#label",
+        "Description": "https://example.org/south-park-ontology-in-sdlaf#description",
+        "SortOrder": "https://example.org/south-park-ontology-in-sdlaf#sortOrder"
+      }
+    },
+    "PickLinks": {
+      "class": "https://example.org/south-park-ontology-in-sdlaf#PickLinks",
+      "keyField": "PickLinkId",
+      "fields": {
+        "PickLinkId": "https://example.org/south-park-ontology-in-sdlaf#pickLinkId",
+        "Name": "https://example.org/south-park-ontology-in-sdlaf#name",
+        "FromPick": "https://example.org/south-park-ontology-in-sdlaf#fromPick",
+        "Relation": "https://example.org/south-park-ontology-in-sdlaf#relation",
+        "ToPick": "https://example.org/south-park-ontology-in-sdlaf#toPick",
+        "IsRequired": "https://example.org/south-park-ontology-in-sdlaf#isRequired"
+      }
+    },
+    "StreetFeatures": {
+      "class": "https://example.org/south-park-ontology-in-sdlaf#StreetFeatures",
+      "keyField": "StreetFeatureId",
+      "fields": {
+        "StreetFeatureId": "https://example.org/south-park-ontology-in-sdlaf#streetFeatureId",
+        "Name": "https://example.org/south-park-ontology-in-sdlaf#name",
+        "Reasoning": "https://example.org/south-park-ontology-in-sdlaf#reasoning",
+        "Label": "https://example.org/south-park-ontology-in-sdlaf#label",
+        "Description": "https://example.org/south-park-ontology-in-sdlaf#description",
+        "StreetFeatureGroup": "https://example.org/south-park-ontology-in-sdlaf#streetFeatureGroup",
+        "SortOrder": "https://example.org/south-park-ontology-in-sdlaf#sortOrder"
+      }
+    },
+    "StreetFeatureGroups": {
+      "class": "https://example.org/south-park-ontology-in-sdlaf#StreetFeatureGroups",
+      "keyField": "StreetFeatureGroupId",
+      "fields": {
+        "StreetFeatureGroupId": "https://example.org/south-park-ontology-in-sdlaf#streetFeatureGroupId",
+        "Name": "https://example.org/south-park-ontology-in-sdlaf#name",
+        "Label": "https://example.org/south-park-ontology-in-sdlaf#label",
+        "Description": "https://example.org/south-park-ontology-in-sdlaf#description",
+        "SortOrder": "https://example.org/south-park-ontology-in-sdlaf#sortOrder"
+      }
+    },
     "FactPatterns": {
       "class": "https://example.org/south-park-ontology-in-sdlaf#FactPatterns",
       "keyField": "FactPatternId",
@@ -427,6 +490,11 @@
         "Rule": "https://example.org/south-park-ontology-in-sdlaf#rule",
         "CountField": "https://example.org/south-park-ontology-in-sdlaf#countField",
         "Badge": "https://example.org/south-park-ontology-in-sdlaf#badge",
+        "SwitchField": "https://example.org/south-park-ontology-in-sdlaf#switchField",
+        "AxiomColumn": "https://example.org/south-park-ontology-in-sdlaf#axiomColumn",
+        "IsRequired": "https://example.org/south-park-ontology-in-sdlaf#isRequired",
+        "RuleGlyph": "https://example.org/south-park-ontology-in-sdlaf#ruleGlyph",
+        "PickGroup": "https://example.org/south-park-ontology-in-sdlaf#pickGroup",
         "IsAddition": "https://example.org/south-park-ontology-in-sdlaf#isAddition",
         "SortOrder": "https://example.org/south-park-ontology-in-sdlaf#sortOrder"
       }
@@ -447,6 +515,7 @@
         "ERBTableId": "https://example.org/south-park-ontology-in-sdlaf#eRBTableId",
         "TableName": "https://example.org/south-park-ontology-in-sdlaf#tableName",
         "OntologyRole": "https://example.org/south-park-ontology-in-sdlaf#ontologyRole",
+        "PickKind": "https://example.org/south-park-ontology-in-sdlaf#pickKind",
         "OntologyLabel": "https://example.org/south-park-ontology-in-sdlaf#ontologyLabel",
         "SubjectField": "https://example.org/south-park-ontology-in-sdlaf#subjectField",
         "ObjectField": "https://example.org/south-park-ontology-in-sdlaf#objectField",
@@ -475,6 +544,8 @@
         "ERBTable": "https://example.org/south-park-ontology-in-sdlaf#eRBTable",
         "FieldName": "https://example.org/south-park-ontology-in-sdlaf#fieldName",
         "OntologyRole": "https://example.org/south-park-ontology-in-sdlaf#ontologyRole",
+        "PickKind": "https://example.org/south-park-ontology-in-sdlaf#pickKind",
+        "OntologyNote": "https://example.org/south-park-ontology-in-sdlaf#ontologyNote",
         "OntologyLabel": "https://example.org/south-park-ontology-in-sdlaf#ontologyLabel",
         "TypeOf": "https://example.org/south-park-ontology-in-sdlaf#typeOf",
         "ValueField": "https://example.org/south-park-ontology-in-sdlaf#valueField",
@@ -534,9 +605,9 @@
   },
   "junctions": {},
   "conclusionsFromAbsence": {
-    "derivedFields": 210,
+    "derivedFields": 215,
     "fromAbsence": 132,
-    "neverFromAbsence": 78,
+    "neverFromAbsence": 83,
     "tablesCountedWithoutBeingDeclaredComplete": [
       "Ancestries",
       "AncestryPaths",

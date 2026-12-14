@@ -68,11 +68,10 @@ test('the header scrolls off the top with the page, and the street fills the who
     await page.until(`document.getElementById('next').getAttribute('href')`, 'the page is drawn');
     await page.until(inFrame('stop-editor', `d.querySelectorAll('#street .house').length > 0`), 'the street is drawn');
     assert.equal(await page.run(`getComputedStyle(document.getElementById('app-header')).position`), 'static', 'the header is part of the page: it scrolls off it');
-    // What the sides are is the first lines of the page: it scrolls off with the header, and each side's button for the whole page floats over its corner.
-    const gone = `(() => { const t = document.getElementById('app-header'), l = document.getElementById('intro-left'), r = document.getElementById('intro-right'); return [t, l, r].map((e) => Math.round(e.getBoundingClientRect().bottom)); })()`;
-    assert.ok((await page.run(gone)).every((b) => b > 0), 'at first the header and the two lines under it are in view');
+    // The header is the top of the page and goes off the top; the sides are what is left, and each side's button for the whole page floats over its corner.
+    assert.ok(await page.run(`document.getElementById('app-header').getBoundingClientRect().bottom > 0`), 'at first the header is in view');
     await page.run(`window.scrollTo(0, Math.ceil(document.getElementById('stop-left').getBoundingClientRect().top + scrollY)); true`);
-    assert.ok((await page.run(gone)).every((b) => b <= 1), 'scrolled down, the header and the two lines under it are off the top');
+    assert.ok(await page.run(`document.getElementById('app-header').getBoundingClientRect().bottom <= 1`), 'scrolled down, the header is off the top');
     assert.ok(await page.run(`document.getElementById('stop-left').getBoundingClientRect().top <= 1`), 'the left side is at the top of the screen');
     for (const side of ['left', 'right']) {
       const [top, right, paneRight] = await page.run(`(() => { const b = document.querySelector('.max[data-max="${side}"]').getBoundingClientRect(); return [Math.round(b.top), Math.round(b.right), Math.round(document.getElementById('stop-${side}').getBoundingClientRect().right)]; })()`);
@@ -81,8 +80,35 @@ test('the header scrolls off the top with the page, and the street fills the who
     // The street takes the left frame: its title and words are the stop's own label, so what is above the street is one row of controls.
     const box = await page.run(inFrame('stop-editor', `(() => { const r = d.getElementById('street').getBoundingClientRect(); return [Math.round(r.top), Math.round(r.height), d.defaultView.innerHeight, Math.round(r.width), d.defaultView.innerWidth]; })()`));
     assert.ok(box[0] <= 60, `the street starts under one row of controls, at ${box[0]}`);
-    assert.ok(box[1] >= box[2] - 60, `the street is as tall as the frame (${box[1]} of ${box[2]})`);
-    assert.ok(box[3] >= box[4] - 2, 'and as wide');
+    // The stop's words stand in the row of houses as one more house (so they never cover one), and the line above the sides leaves them out.
+    assert.ok(await page.run(inFrame('stop-editor', `d.querySelector('.stop-words-text b').textContent === '1 South Park' && d.querySelector('.stop-words-text span').textContent.startsWith('A page made for this town')`)), 'the stop\'s words are in the street');
+    const covers = await page.run(inFrame('stop-editor', `(() => { const w = d.querySelector('.stop-words').getBoundingClientRect(); return [...d.querySelectorAll('.house')].filter((h) => { const r = h.getBoundingClientRect(); return r.left < w.right && r.right > w.left; }).length; })()`));
+    assert.equal(covers, 0, 'and cover no house');
+    assert.equal(await page.run(`getComputedStyle(document.getElementById('intro-left')).display`), 'none', 'and are not in a line above it');
+    assert.ok(box[1] <= box[2] - 46 + 1, `the street is never taller than the frame under the controls (${box[1]} of ${box[2]})`);
+    // No empty band under the street (owner, 2026-12-13): the lists under it follow at once, whatever the shape of the frame.
+    const gap = await page.run(inFrame('stop-editor', `(() => { const s = d.getElementById('street').getBoundingClientRect(), t = d.querySelector('.scene').getBoundingClientRect(); return Math.round(t.bottom - s.bottom); })()`));
+    assert.ok(gap <= 2, `nothing but the street is in the scene: ${gap}px of empty band under it`);
+  } finally { await page.close(); app.stop(); }
+});
+
+test('the street\'s note about the stop is yellow with an x; closed, it is a question mark in the top right corner, beside the clock, that opens it again (owner, 2026-12-13)', async () => {
+  const app = await startApp({ engine: 'typescript', port: PORT, env: env() });
+  const page = await openPage(`${BASE}/v2/?stop=southpark`);
+  try {
+    await page.size(1500, 900);
+    await page.until(inFrame('stop-editor', `d.querySelector('.stop-words-text b')`), 'the note');
+    assert.equal(await page.run(inFrame('stop-editor', `getComputedStyle(d.querySelector('.stop-words-text')).backgroundColor`)), 'rgb(255, 243, 168)', 'the note is yellow');
+    assert.equal(await page.run(inFrame('stop-editor', `d.querySelector('.stop-words-text .words-toggle').textContent`)), '×', 'with an x');
+    const width = await page.run(inFrame('stop-editor', `Math.round(d.querySelector('.stop-words').getBoundingClientRect().width)`));
+    await page.run(inFrame('stop-editor', `d.querySelector('.words-toggle').click()`));
+    await page.until(inFrame('stop-editor', `!d.getElementById('words-open').hidden && d.getElementById('words-open').textContent === '?'`), 'a question mark');
+    assert.equal(await page.run(inFrame('stop-editor', `d.querySelector('.stop-words')`)), null, 'the note is gone, and takes no room in the row');
+    // The question mark is in the scene's top right corner, just left of the clock (owner, 2026-12-13: "next to the full screen icon").
+    assert.ok(await page.run(inFrame('stop-editor', `(() => { const q = d.getElementById('words-open').getBoundingClientRect(), c = d.getElementById('wall-clock').getBoundingClientRect(), w = d.documentElement.clientWidth; return q.right <= c.left + 2 && c.left - q.right < 20 && Math.abs(q.top - c.top) < 16 && q.right > w - 160; })()`)), 'beside the clock, in the top right corner');
+    assert.ok(width > 0);
+    await page.run(inFrame('stop-editor', `d.getElementById('words-open').click()`));
+    await page.until(inFrame('stop-editor', `d.querySelector('.stop-words-text b')?.textContent === '1 South Park'`), 'the note comes back');
   } finally { await page.close(); app.stop(); }
 });
 
@@ -105,7 +131,7 @@ test('every stop is the same page: its editor on the left, the town\'s graph on 
       assert.equal(await page.run(`document.getElementById('stop-editor').getAttribute('src')`), stop.EditorPath, `${stop.StopId}: the left side is the page its row names`);
       assert.equal(await page.run(`document.getElementById('next').getAttribute('href')`), `/v2/?stop=${next.StopId}`, `${stop.StopId}: Next goes to ${next.StopId}`);
       assert.ok((await page.run(`document.getElementById('next').textContent`)).includes(next.Label));
-      await page.until(inFrame('stop-town', `d.querySelectorAll('#graph image').length === 7`), `${stop.StopId}: the town's graph, with its seven portraits, on the right`);
+      await page.until(inFrame('stop-town', `d.querySelectorAll('#graph image').length === 8`), `${stop.StopId}: the town's graph, with its eight portraits, on the right`);
       assert.equal(await page.run(inFrame('stop-town', `getComputedStyle(d.querySelector('.town-main')).display`)), 'none', 'the graph alone: the town\'s cards are not drawn beside it');
       assert.equal(await page.run(inFrame('stop-town', `getComputedStyle(d.querySelector('.app-header .band')).display`)), 'none', 'a page in a frame draws no header band of its own');
       // The stop's file: a button for each of the header's own controls, wearing its words.
@@ -120,6 +146,8 @@ test('every stop is the same page: its editor on the left, the town\'s graph on 
 
 test('a change on one side of a stop is on the other: a rule ticked on the town\'s graph is ticked on her page, and can be saved from the header', async () => {
   const app = await startApp({ engine: 'typescript', port: PORT, env: env() });
+  for (const rule of ['inverse', 'symmetric', 'chain', 'domain', 'disjoint', 'subproperty', 'transitive', 'subclass']) await app.api('POST', `/api/rules/${rule}/switch`, { on: false });   // (every rule is on in version 1)
+  await app.api('POST', '/api/admin/save', { name: 'Every rule off' });
   const page = await openPage(`${BASE}/v2/?stop=graph`);
   try {
     await page.until(inFrame('stop-town', `d.querySelector('#rules input[data-rule="InverseIsOn"]')`), 'the rule switches under the town\'s graph');
@@ -269,7 +297,7 @@ test('the graph beside a stop: from blank, an arrow drawn from a ring states a l
   const stated = async () => (await app.api('GET', '/api/page')).facts.filter((f) => f.is_in_effect).map((f) => `${f.subject} ${f.property} ${f.object_text}`).sort();
   const menu = (expression) => town(`(() => { const m = d.getElementById('link-menu'); return m && !m.hidden ? (${expression}) : null; })()`);
   try {
-    await page.until(town(`d.querySelectorAll('#graph .node.waiting').length === 7`), 'a blank town: nobody is linked, so all seven wait under the picture');
+    await page.until(town(`d.querySelectorAll('#graph .node.waiting').length === 8`), 'a blank town: nobody is linked, so all eight wait under the picture');
     assert.deepEqual(await stated(), []);
     assert.equal(await page.run(town(`getComputedStyle(d.querySelector('#rules .rule-desc')).display`)), 'none', 'the rule switches are drawn without their descriptions');
 
@@ -303,7 +331,7 @@ test('the graph beside a stop: from blank, an arrow drawn from a ring states a l
     await page.run(fire('pointerup', randy, '#graph'));
     await page.until(menu('true'), 'the menu a third time');
     await page.run(menu(`[...m.querySelectorAll('[data-link-as]')].find((b) => b.textContent === 'Marvin is parent of Randy').click() || true`));
-    await page.until(town(`d.querySelectorAll('#graph .node.waiting').length === 5 && d.querySelectorAll('#graph .edge').length === 1`), 'two people and one link in the picture; five still wait');
+    await page.until(town(`d.querySelectorAll('#graph .node.waiting').length === 6 && d.querySelectorAll('#graph .edge').length === 1`), 'two people and one link in the picture; six still wait');
     assert.deepEqual(await stated(), ['Marvin isParentOf Randy']);
     // The left side follows: her page lists the fact as stated.
     await page.until(inFrame('stop-editor', `[...d.querySelectorAll('#facts input[type="checkbox"]')].filter((x) => x.checked).length === 1`), 'her page, on the left, shows the one fact ticked');
@@ -333,11 +361,12 @@ test('the graph beside a stop: from blank, an arrow drawn from a ring states a l
     // The rule switches are always under the graph, a name and a tick each (what a rule says is its hover); what
     // follows is a list of small labels beside the graph, there only while something follows.
     const shown = (selector) => town(`getComputedStyle(d.querySelector('${selector}')).display !== 'none'`);
-    assert.equal(await page.run(shown('.rulebox')), true, 'the rule switches are on the page');
-    assert.ok(await page.run(town(`[...d.querySelectorAll('#rules label.row:has([data-rule])')].every((l) => l.title.length > 20)`)), 'each rule says what it does on hover');
-    assert.equal(await page.run(shown('.town-main')), false, 'nothing follows yet, so there is no list');
-    const room = await page.run(town(`(() => { const g = d.getElementById('graph').getBoundingClientRect(), r = d.querySelector('.rulebox').getBoundingClientRect(); return [Math.round(g.top), Math.round(g.height), Math.round(r.top - g.bottom)]; })()`));
-    assert.ok(room[0] < 140 && room[1] >= 280 && room[2] >= 0, `the graph is at the top with its room, however short the frame; the rules are under it (top, height, rules below: ${room})`);
+    // (since 2026-12-13 they are in The town pop-up, with the properties and the resets)
+    await page.until(inFrame('stop-panel', `d.querySelectorAll('#town-pop li[data-light^="rule:"]').length === 8`), 'the rule switches are in the Town panel over the street, each in its group');
+    assert.ok(await page.run(inFrame('stop-panel', `[...d.querySelectorAll('#town-pop li[data-light^="rule:"] label.row')].every((l) => l.title.length > 20)`)), 'each rule says what it does on hover');
+    assert.equal(await page.run(town(`d.querySelectorAll('#inferences li[data-light]').length`)), 0, 'nothing follows yet');
+    const room = await page.run(town(`(() => { const g = d.getElementById('graph').getBoundingClientRect(); return [Math.round(g.top), Math.round(g.height)]; })()`));
+    assert.ok(room[0] < 140 && room[1] >= 280, `the graph is at the top with its room, however short the frame (top, height: ${room})`);
     await page.run(town(`d.querySelector('#rules input[data-rule="SymmetricIsOn"]').click() || true`));
     await page.until(town(`!!d.querySelector('#graph .edge.con[data-edge="Stan|isFriendOf|Marvin"]')`), 'the graph draws what the rule concludes');
     await page.until(town(`getComputedStyle(d.querySelector('.town-main')).display !== 'none' && d.querySelectorAll('#inferences li[data-light]').length === 1`), 'What follows lists the conclusion beside the graph');
@@ -346,7 +375,7 @@ test('the graph beside a stop: from blank, an arrow drawn from a ring states a l
       return [Math.round(f.top - g.top), Math.round(f.bottom - g.bottom), getComputedStyle(d.querySelector('.town-main')).overflowY, c.backgroundColor, parseFloat(c.fontSize) < 14, Number(getComputedStyle(li.querySelector('b')).fontWeight) >= 700]; })()`));
     assert.deepEqual(panel, [0, 0, 'auto', 'rgba(0, 0, 0, 0)', true, true], 'a panel as tall as the graph that scrolls; each conclusion small plain text with its two ends in bold');
     await page.run(town(`d.querySelector('#rules input[data-rule="SymmetricIsOn"]').click() || true`));
-    await page.until(town(`!d.querySelector('#graph .edge.con') && getComputedStyle(d.querySelector('.town-main')).display === 'none'`), 'the rule is off again and the list is gone');
+    await page.until(town(`!d.querySelector('#graph .edge.con') && !d.querySelector('#inferences li[data-light]')`), 'the rule is off again and nothing follows');
     // A click in the middle of a person picks them, as on the town's own page; a click on the canvas lets go.
     const stan = await page.run(centre('Stan'));
     await page.run(fire('pointerdown', stan, '#graph [data-node="Stan"] circle.shape'));
@@ -355,6 +384,7 @@ test('the graph beside a stop: from blank, an arrow drawn from a ring states a l
     await page.until(inFrame('stop-editor', `!!d.querySelector('.erb-found') && d.querySelector('.erb-found').textContent.includes('Stan')`), 'and the page on the left finds Stan and marks him');
     assert.ok(await page.run(town(`!d.getElementById('person-pop')?.open`)), 'and opens no card');
     await page.run(fire('pointerdown', [3, 3], '#graph'));
+    await page.run(fire('pointerup', [3, 3], '#graph'));          // (a press on the canvas may start a box round several: the click is down and up)
     await page.until(town(`!d.querySelector('#graph .node.sel')`), 'a click on the canvas lets go of him');
     await page.until(inFrame('stop-editor', `!d.querySelector('.erb-found')`), 'and the left side lets go too');
     // Dragged by the middle, a person moves and stays there; nothing is stated.
@@ -464,7 +494,7 @@ test('a page that is no stop and no tab (the versions, a file) stays in the app 
     // From a stop, through the header's version: still the line of stops, and Back goes to that stop.
     await page.run(`location.href = '/v2/?stop=owl'`);
     await page.until(`document.body.dataset.stop === 'owl' && document.getElementById('version').textContent`, 'the OWL stop');
-    await page.run(`document.getElementById('version').click()`);
+    await page.run(`document.querySelector('#more-menu a[href^="/versions.html"]').click()`);
     await page.until(`location.pathname === '/versions.html' && document.getElementById('back')?.textContent`, 'the versions, from the stop');
     assert.deepEqual(await page.run(here), ['v2', stops.length, '/v2/?stop=owl', `Back to ${owl.Label}`]);
     assert.equal(await page.run(`document.getElementById('to-v2')`), null);
@@ -704,6 +734,7 @@ test('every grid keeps its first column in view when scrolled sideways, and reme
 
 test('the Postgres stop: the whole model as a database tool shows it, one table at a time, without the candidate rows nothing uses', async () => {
   const app = await startApp({ engine: 'typescript', port: PORT, env: env() });
+  await app.api('POST', '/api/rules/chain/switch', { on: false });      // (every rule is on in version 1)
   const page = await openPage(`${BASE}/v2/?stop=postgres`);
   const left = (expression) => inFrame('stop-editor', expression);
   const show = (name) => page.run(left(`d.querySelector('#model-index [data-show-table="${name}"]').click() || true`));

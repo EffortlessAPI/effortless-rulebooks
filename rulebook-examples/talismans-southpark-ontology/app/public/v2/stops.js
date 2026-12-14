@@ -17,7 +17,7 @@
   // The line returns to its first stop after its last.
   const next = stops[(stops.indexOf(stop) + 1) % stops.length];
 
-  const frames = [$('stop-editor'), $('stop-town')];
+  const frames = [$('stop-editor'), $('stop-town'), $('stop-panel')];
   let timed = false;                   // the left side has said how long its engine took
   const tell = (message, except) => { for (const f of frames) if (f.contentWindow && f.contentWindow !== except) f.contentWindow.postMessage(message, location.origin); };
   const H = window.RulebookAdmin.header({
@@ -38,10 +38,63 @@
     if (e.origin === location.origin && e.data?.type === 'erb-select') return tell(e.data, e.source);
     // The links the town's graph asks the page beside it to draw (the street does): a name or a predicate pointed at, lines marked.
     if (e.origin === location.origin && e.data?.type === 'erb-links') return tell(e.data, e.source);
+    // The Town panel: its button says what the panel tells it (the version, and the unsaved count); it opens over this side and goes with its button, Escape, or a click on
+    // anything else; an arrow the graph dropped on nothing opens it at the avatars, and the person who joins is told to the graph, which asks which link it is.
+    if (e.origin === location.origin && e.data?.type === 'erb-lit') return tell(e.data, e.source);
+    if (e.origin === location.origin && e.data?.type === 'erb-town-label') return townLabel(e.data);
+    if (e.origin === location.origin && e.data?.type === 'erb-town-open') return openPanel(e.data.section, e.data.from);
+    if (e.origin === location.origin && e.data?.type === 'erb-town-close') return closePanel();
+    if (e.origin === location.origin && e.data?.type === 'erb-person-added') { closePanel(); return $('stop-town').contentWindow?.postMessage(e.data, location.origin); }
+    if (e.origin === location.origin && e.data?.type === 'erb-pointer' && e.source !== $('stop-panel').contentWindow) return closePanel();
     if (e.origin !== location.origin || e.data?.type !== 'erb-changed') return;
     tell({ type: 'erb-look', force: !!e.data.reload }, e.source);
     H.look();
   });
+
+  // The panel drops from the header's version at the top right (owner, 2026-12-13: the Town button and the versions page "do effectively the same thing ... combine them
+  // and have the big list popup ... from the top right in the header"). The version control of the header opens it; the street has no button of its own.
+  const panel = $('stop-panel');
+  let panelOpen = false;
+  const versionLink = () => document.getElementById('version');
+  function townLabel(d) { townLabel.last = d; }
+  function place() {
+    const band = document.getElementById('app-header');
+    const top = Math.max(0, Math.round((band ? band.getBoundingClientRect().bottom : 0)) + 4);
+    panel.style.top = `${top}px`;
+    panel.style.height = `${Math.max(240, window.innerHeight - top - 12)}px`;     // (a frame is not stretched by top and bottom)
+  }
+  function mark() {
+    const v = versionLink();
+    if (!v) return;
+    v.dataset.popup = '';
+    v.removeAttribute('data-kind');
+    v.setAttribute('aria-haspopup', 'true'); v.setAttribute('aria-expanded', String(panelOpen));
+    v.setAttribute('aria-controls', 'stop-panel');
+    v.removeAttribute('href');
+    v.setAttribute('role', 'button'); v.tabIndex = 0;
+  }
+  function openPanel(section = null, from = null) {
+    place(); panelOpen = true; panel.classList.add('open'); panel.removeAttribute('aria-hidden'); mark();
+    panel.contentWindow?.postMessage({ type: 'erb-town-open', section, from }, location.origin);
+  }
+  function closePanel() {
+    if (!panelOpen) return;
+    panelOpen = false; panel.classList.remove('open'); panel.setAttribute('aria-hidden', 'true'); mark();
+    versionLink()?.focus?.();
+  }
+  const toggle = () => (panelOpen ? closePanel() : openPanel());
+  document.addEventListener('click', (e) => {
+    if (e.target.closest?.('#version')) { e.preventDefault(); toggle(); return; }
+    if (panelOpen && !e.target.closest?.('#stop-panel, #save-pop, #save-caret')) closePanel();
+  }, true);
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') closePanel();
+    else if ((e.key === 'Enter' || e.key === ' ') && e.target.closest?.('#version')) { e.preventDefault(); toggle(); }
+  });
+  window.addEventListener('resize', () => { if (panelOpen) place(); });
+  new MutationObserver(mark).observe(document.getElementById('app-header') || document.body, { childList: true, subtree: true });
+  panel.src = '/v1/sdlaf.html?frame=town';
+  panel.title = 'Town';
 
   const { texts } = await H.ready;
   const T = H.T;

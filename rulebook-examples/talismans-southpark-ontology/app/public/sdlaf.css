@@ -266,3 +266,35 @@ body.owl pre.turtle { max-height: 60vh; overflow: auto; font-size: 0.8rem; backg
 .rules .setting .setting-value { width: 4.5em; margin: 0 8px; }
 .town .node.defined .shape { stroke: var(--sdlaf); stroke-width: 5; }
 .town .node .kind tspan.defined { fill: var(--sdlaf); font-weight: 700; }
+
+/* A card's State a fact: one compact row (what, who or what value, a tick), and under it small chips that open in place: the portrait (the avatars to pick from, or an
+   address), a new property (its name and a kind), then Everything known and Leave town. */
+.person-more .composer { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; padding-top: 6px; }
+.person-more .composer select { flex: 1 1 8em; width: auto; min-width: 0; padding: 4px 8px; font-size: 0.82rem; border-radius: 999px; }
+.person-more .composer input[type="text"] { flex: 1 1 8em; width: auto; min-width: 0; padding: 4px 10px; font-size: 0.84rem; border-radius: 999px; }
+.composer .go { flex: none; width: 28px; height: 28px; padding: 0; display: grid; place-items: center; border-radius: 50%; background: var(--ink); border-color: var(--ink); color: var(--panel); }
+.composer .go svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.composer .go:hover, .composer .go:focus-visible { background: var(--fx, var(--ink)); border-color: var(--fx, var(--ink)); }
+.person-more .chips { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; padding-top: 8px; }
+.chip-pop > summary { list-style: none; cursor: pointer; display: inline-flex; align-items: center; gap: 5px; padding: 2px 10px 2px 3px; border: 1px solid var(--line); border-radius: 999px; background: var(--panel); color: var(--ink); font-size: 0.78rem; font-weight: 600; }
+.chip-pop > summary::-webkit-details-marker { display: none; }
+.chip-pop > summary:hover, .chip-pop[open] > summary { border-color: var(--fx, var(--ink)); }
+.chip-pop[open] { flex-basis: 100%; }
+.chip-pop[open] > summary { background: var(--snow); }
+.chip-pop > summary img, .chip-blank, .chip-pop > summary .plus { width: 22px; height: 22px; border-radius: 50%; flex: none; }
+.chip-pop > summary img { object-fit: cover; object-position: top; }
+.chip-blank { background: var(--line); }
+.chip-pop > summary .plus { display: grid; place-items: center; background: var(--snow); font-weight: 700; }
+.chip-panel { padding: 6px 2px 2px; }
+.portrait-grid { display: grid; grid-template-columns: repeat(auto-fill, 40px); gap: 6px; max-height: 136px; overflow: auto; padding: 3px 2px 6px; }
+.pick { padding: 0; width: 40px; height: 40px; border-radius: 50%; border: 2px solid transparent; background: var(--snow); overflow: hidden; cursor: pointer; display: grid; place-items: center; color: var(--quiet); font-size: 1.1rem; }
+.pick img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; }
+.pick:hover { border-color: var(--quiet); }
+.pick.on { border-color: var(--fx, var(--ink)); box-shadow: 0 0 0 2px color-mix(in srgb, var(--fx, var(--ink)) 25%, transparent); }
+.seg { display: inline-flex; flex: none; border: 1px solid var(--line); border-radius: 999px; overflow: hidden; }
+.seg label { cursor: pointer; position: relative; }
+.seg input { position: absolute; opacity: 0; pointer-events: none; }
+.seg span { display: block; padding: 3px 9px; font-size: 0.76rem; font-weight: 600; color: var(--quiet); }
+.seg input:checked + span { background: var(--ink); color: var(--panel); }
+.seg input:focus-visible + span { outline: 2px solid var(--fx, var(--ink)); outline-offset: -2px; }
+.person-more .chips .leave { margin-left: auto; }

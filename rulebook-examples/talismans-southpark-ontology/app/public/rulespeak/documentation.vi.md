@@ -19,7 +19,10 @@ _Jessica Talisman's South Park Ontology Explainer, as a rulebook: the page's ten
 | User Source Text | Thuộc tính đã được định nghĩa. | _Source line shown for a fact the reader stated._ |
 | No Conclusions Text | Thuộc tính đã được định nghĩa. | _Message shown when the selected facts and rules add no conclusion._ |
 | Rounds | Thuộc tính đã được định nghĩa. | _How many times over every rule is applied (tools/set-rounds.py writes the fields of each round and this number)._ |
-| Big School At Least | Thuộc tính đã được định nghĩa. | _How many students a school needs to be a big school (the town reads it: a big school has at least this many). A setting of the world, never a line of code; the town model holds the same number in its Reasoning table._ |
+| Big School Min Size | Thuộc tính đã được định nghĩa. | _How many students a school needs to be a big school (the town reads it: a big school has at least this many). A setting of the world, never a line of code; the town model holds the same number in its Reasoning table._ |
+| Big School is on | Đúng khi chuỗi rỗng. | _The town's switch of the defined class Big school; carried to the town's Reasoning.BigSchoolIsOn as BigSchoolMinSize is, so it is part of a version._ |
+| Big School Student is on | Đúng khi chuỗi rỗng. | _The town's switch of the defined class At a big school; carried to the town's Reasoning.BigSchoolStudentIsOn as BigSchoolMinSize is, so it is part of a version._ |
+| Empty Building is on | Đúng khi chuỗi rỗng. | _The town's switch of the defined class Empty building; carried to the town's Reasoning.EmptyBuildingIsOn as BigSchoolMinSize is, so it is part of a version._ |
 | Name | Có cùng giá trị với trường “label” của chính graph đó. | _Order 1. Display name of the graph._ |
 | Count of Stated Facts | Giá trị tổng cộng của trường “in effect unit” trên các statements liên quan đến graph đó. | _Order 5. Facts that are switched on and in effect._ |
 | Count of Conclusions | Giá trị tổng cộng của trường “conclusion unit” trên các statements liên quan đến graph đó. | _Order 18. Facts that hold only because an enabled rule concluded them._ |
@@ -41,9 +44,9 @@ _Jessica Talisman's South Park Ontology Explainer, as a rulebook: the page's ten
 <details open>
 <summary>Dữ liệu mẫu</summary>
 
-| Label | Literal Quote | Literal Type Marker | Built in Source Text | User Source Text | No Conclusions Text | Rounds | Big School At Least | Name ƒ | Count of Stated Facts ƒ | Count of Conclusions ƒ | Count of Violations ƒ | Is Consistent ƒ | Count of Pending Conclusions ƒ | Is Complete ƒ | Conclusions Message ƒ | Count of Facts to Add ƒ | Has Facts to Add ƒ | Next Fact Sort Order ƒ | Max Activation Seq ƒ | Next Activation Seq ƒ | Max Listed Sort Order ƒ | Next Listed Sort Order ƒ | Max Sort Order ƒ | Next Candidate Sort Order ƒ |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| South Park | " | ^^ | Stated as a teaching example on this page. | Stated by you on this page. | These facts and selected rules add no further conclusions. Try another fact or rule. | 3 | 3 | South Park | 10 | 7 | 0 | true | 0 | true | — | 0 | false | 0 | 10 | 11 | 10 | 11 | 100318 | 100319 |
+| Label | Literal Quote | Literal Type Marker | Built in Source Text | User Source Text | No Conclusions Text | Rounds | Big School Min Size | Big School is on | Big School Student is on | Empty Building is on | Name ƒ | Count of Stated Facts ƒ | Count of Conclusions ƒ | Count of Violations ƒ | Is Consistent ƒ | Count of Pending Conclusions ƒ | Is Complete ƒ | Conclusions Message ƒ | Count of Facts to Add ƒ | Has Facts to Add ƒ | Next Fact Sort Order ƒ | Max Activation Seq ƒ | Next Activation Seq ƒ | Max Listed Sort Order ƒ | Next Listed Sort Order ƒ | Max Sort Order ƒ | Next Candidate Sort Order ƒ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| South Park | " | ^^ | Stated as a teaching example on this page. | Stated by you on this page. | These facts and selected rules add no further conclusions. Try another fact or rule. | 3 | 2 | true | true | true | South Park | 22 | 20 | 0 | true | 0 | true | — | 0 | false | 0 | 22 | 23 | 22 | 23 | 100475 | 100476 |
 
 _ƒ đánh dấu cột được tính._
 
@@ -66,7 +69,7 @@ _ƒ đánh dấu cột được tính._
 |---|---|---|---|---|---|
 | Inverse | A parent link also gives a child link between the same two people. | true | 1 | false | Inverse |
 | Symmetric | A friend link or a spouse link is true for both people. | true | 2 | false | Symmetric |
-| Property chain | A parent of a parent is a grandparent. | false | 4 | false | Property chain |
+| Property chain | A parent of a parent is a grandparent. | true | 4 | false | Property chain |
 
 _ƒ đánh dấu cột được tính._
 
@@ -88,7 +91,7 @@ _ƒ đánh dấu cột được tính._
 |---|---|---|---|
 | inverse rule | 1 | inverse rule | true |
 | symmetric rule | 2 | symmetric rule | true |
-| property chain rule | 3 | property chain rule | false |
+| property chain rule | 3 | property chain rule | true |
 
 _ƒ đánh dấu cột được tính._
 
@@ -121,9 +124,9 @@ _ƒ đánh dấu cột được tính._
 
 | Label | Kind | Sort Order | Sub Class of | Portrait Name ƒ | Portrait Page ƒ | Portrait Image ƒ | Name ƒ | Node Key ƒ | Count of Children ƒ | Count of Grandchildren ƒ | Count of Descendants ƒ | Count As Place ƒ | Count As Subject ƒ | Count As Object ƒ | Is in Graph ƒ | Node Kind ƒ |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Marvin | individual | 1 | — | Marvin Marsh | https://southpark.fandom.com/wiki/Marvin_Marsh | https://static.wikia.nocookie.net/southpark/images/d/db/Marsh-family-grandpa-marsh-w-purple-blanket.png/revision/latest | Marvin | Marvin | 1 | 0 | 0 | 0 | 1 | 1 | true | person |
-| Randy | individual | 2 | — | Randy Marsh | https://southpark.fandom.com/wiki/Randy_Marsh | https://static.wikia.nocookie.net/southparkfanon/images/d/d6/Randy_Marsh.png/revision/latest | Randy | Randy | 2 | 0 | 0 | 0 | 4 | 4 | true | person |
-| Sharon | individual | 4 | — | Sharon Marsh | https://southpark.fandom.com/wiki/Sharon_Marsh | https://static.wikia.nocookie.net/southpark/images/9/99/Sharon_Marsh.png/revision/latest | Sharon | Sharon | 0 | 0 | 0 | 0 | 1 | 1 | true | person |
+| Marvin | individual | 1 | — | Marvin Marsh | https://southpark.fandom.com/wiki/Marvin_Marsh | https://static.wikia.nocookie.net/southpark/images/d/db/Marsh-family-grandpa-marsh-w-purple-blanket.png/revision/latest | Marvin | Marvin | 1 | 2 | 3 | 0 | 8 | 1 | true | person |
+| Randy | individual | 2 | — | Randy Marsh | https://southpark.fandom.com/wiki/Randy_Marsh | https://static.wikia.nocookie.net/southparkfanon/images/d/d6/Randy_Marsh.png/revision/latest | Randy | Randy | 2 | 0 | 2 | 0 | 8 | 5 | true | person |
+| Sharon | individual | 4 | — | Sharon Marsh | https://southpark.fandom.com/wiki/Sharon_Marsh | https://static.wikia.nocookie.net/southpark/images/9/99/Sharon_Marsh.png/revision/latest | Sharon | Sharon | 0 | 0 | 0 | 0 | 3 | 1 | true | person |
 
 _ƒ đánh dấu cột được tính._
 
@@ -180,6 +183,8 @@ _ƒ đánh dấu cột được tính._
 | Has One Current Value | Đúng khi chuỗi rỗng. | _The page keeps one current value per person: switching a value on replaces the earlier one._ |
 | Is Symmetric | Đúng khi chuỗi rỗng. | _The symmetric rule makes this link true in both directions._ |
 | Is Transitive | Đúng khi chuỗi rỗng. | _The transitive rule carries this link along itself: when A has it to B and B has it to C, A has it to C (owl:TransitiveProperty)._ |
+| Is Out of Ontology | Đúng khi chuỗi rỗng. | _The property has been taken out of this town's ontology. Its stated facts are kept but none is in effect: no rule reads them and the pages do not offer it. Blank (as a property added anywhere is) means it is in._ |
+| Pick Group | Thuộc tính đã được định nghĩa. | _The group of the town's pop-up this property is listed under (the town's PickGroups table; a property an AI adds leaves it blank and is listed under Other)._ |
 | Domain Class | Thuộc tính đã được định nghĩa. | _The class the domain rule gives this property's subject._ |
 | Range Class | Thuộc tính đã được định nghĩa. | _The class the range rule gives this property's object._ |
 | Sort Order | Thuộc tính đã được định nghĩa. | _Position in the Add fact form's property list._ |
@@ -193,11 +198,11 @@ _ƒ đánh dấu cột được tính._
 <details open>
 <summary>Dữ liệu mẫu</summary>
 
-| Label | Property Kind | Datatype | Is User Addable | Has One Current Value | Is Symmetric | Is Transitive | Sort Order | Value Node Label | Current Value Wording | Input Name | Record Kind | Record Order | Name ƒ |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| is parent of | object | — | true | false | false | false | 1 | — | — | — | — | — | is parent of |
-| is child of | object | — | true | false | false | false | 2 | — | — | — | — | — | is child of |
-| is spouse of | object | — | true | false | true | false | 3 | — | — | — | — | — | is spouse of |
+| Label | Property Kind | Datatype | Is User Addable | Has One Current Value | Is Symmetric | Is Transitive | Is Out of Ontology | Pick Group | Sort Order | Value Node Label | Current Value Wording | Input Name | Record Kind | Record Order | Name ƒ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| is parent of | object | — | true | false | false | false | false | family | 1 | — | — | — | — | — | is parent of |
+| is child of | object | — | true | false | false | false | false | family | 2 | — | — | — | — | — | is child of |
+| is spouse of | object | — | true | false | true | false | false | family | 3 | — | — | — | — | — | is spouse of |
 
 _ƒ đánh dấu cột được tính._
 
@@ -244,6 +249,7 @@ _ƒ đánh dấu cột được tính._
 | Object Label | Lấy từ bản ghi liên kết qua trường “object thing”. | _Order 1. The object's name, for an object or type property._ |
 | Property Datatype | Lấy từ bản ghi liên kết qua trường “property”. | _Order 1. The value's datatype, for a datatype property._ |
 | Property Has One Current Value | Đúng khi bản ghi liên kết qua trường “property” có “one current value”. | _Order 1. Whether the property keeps one current value per person._ |
+| Property is Out of Ontology | Đúng khi bản ghi liên kết qua trường “property” là “out of ontology”. | _Order 1. Whether the property has been taken out of this town's ontology (Properties.IsOutOfOntology)._ |
 | Property Domain Class | Lấy từ bản ghi liên kết qua trường “property”. | _Order 1. The property's domain class._ |
 | Property Range Class | Lấy từ bản ghi liên kết qua trường “property”. | _Order 1. The property's range class._ |
 | Literal Quote | Lấy từ bản ghi liên kết qua trường “graph”. | _Order 1. The graph's literal quote mark._ |
@@ -259,7 +265,7 @@ _ƒ đánh dấu cột được tính._
 | Subject Property Key | Được tính bằng subject, tiếp theo là “|”, tiếp theo là property. | _Order 1. Groups the values one subject has for one property._ |
 | Latest Sibling Activation Seq | Giá trị lớn nhất của trường “activation seq” trên các statements liên quan đến statement đó. | _Order 2. The most recent activation among this subject's values for this property._ |
 | Is in Effect When Stated | Đúng khi tất cả các điều kiện sau đều đúng: activation seq lớn hơn 0 và ít nhất một trong các điều kiện sau đúng: cờ “property has one current value” không được bật hoặc activation seq là latest sibling activation seq. | _Order 3. Switched on at some time, and switching it on again puts it in effect with the number it has: its property keeps every value, or it is the most recently switched on of this subject's values for this property. So a fact switched off and back on is the same statement as before (and the rulebook the same version)._ |
-| Is in Effect | Đúng khi tất cả các điều kiện sau đều đúng: cờ “stated” được bật và ít nhất một trong các điều kiện sau đúng: cờ “property has one current value” không được bật hoặc activation seq là latest sibling activation seq. | _Order 3. Switched on and, for a one-value property, the most recently switched-on value. Drawn as a solid line._ |
+| Is in Effect | Đúng khi tất cả các điều kiện sau đều đúng: cờ “stated” được bật; cờ “property is out of ontology” không được bật; và ít nhất một trong các điều kiện sau đúng: cờ “property has one current value” không được bật hoặc activation seq là latest sibling activation seq. | _Order 3. Switched on, its property part of the town's ontology and, for a one-value property, the most recently switched-on value. Drawn as a solid line._ |
 | Listed Unit | Được xác định theo thứ tự ưu tiên: 1 nếu cờ “listed” được bật; trong mọi trường hợp còn lại, 0. | _Order 1. 1 when the fact is in the fact list._ |
 | In Effect Unit | Được xác định theo thứ tự ưu tiên: 1 nếu cờ “in effect” được bật; trong mọi trường hợp còn lại, 0. | _Order 4. 1 when the fact is in effect._ |
 | Listed Off Unit | Được xác định theo thứ tự ưu tiên: 1 nếu tất cả các điều kiện sau đều đúng: cờ “listed” được bật và cờ “in effect” không được bật; trong mọi trường hợp còn lại, 0. | _Order 4. 1 when the fact is listed but not in effect._ |
@@ -295,11 +301,11 @@ _ƒ đánh dấu cột được tính._
 <details open>
 <summary>Dữ liệu mẫu</summary>
 
-| Object Value | Is Listed | Is Built in | Is Detail | Is Stated | Activation Seq | Sort Order | Subject Label ƒ | Property Label ƒ | Object Label ƒ | Property Datatype ƒ | Property Has One Current Value ƒ | Property Domain Class ƒ | Property Range Class ƒ | Literal Quote ƒ | Literal Type Marker ƒ | Built in Source Text ƒ | User Source Text ƒ | Next Fact Sort Order ƒ | Is Literal ƒ | Object Text ƒ | Name ƒ | Words ƒ | Source ƒ | Subject Property Key ƒ | Latest Sibling Activation Seq ƒ | Is in Effect When Stated ƒ | Is in Effect ƒ | Listed Unit ƒ | In Effect Unit ƒ | Listed Off Unit ƒ | Is Next to Add ƒ | Count of Firings in Round1 ƒ | Holds After Round1 ƒ | Count of Firings in Round2 ƒ | Holds After Round2 ƒ | Count of Firings in Round3 ƒ | Holds ƒ | Is Conclusion ƒ | Holds Unit ƒ | Conclusion Unit ƒ | Concluded Round ƒ | Ancestor Unit ƒ | Parent Unit ƒ | Grandparent Unit ƒ | Place Unit ƒ | First Round One Order Key ƒ | Snap Position ƒ | First Fired Order Key ƒ | Subject Node Key ƒ | Object Node Key ƒ | Object Thing Node Kind ƒ | Object Node Kind ƒ | Object Value Node Label ƒ | Count of Violations As First ƒ | Count of Violations As Second ƒ | Is in Contradiction ƒ | Count of Pending Firings ƒ | Pending Unit ƒ |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| — | true | true | false | true | 1 | 1 | Marvin | is parent of | Randy | — | false | — | — | " | ^^ | Stated as a teaching example on this page. | Stated by you on this page. | 0 | false | Randy | Marvin is parent of Randy | Marvin is parent of Randy | Stated as a teaching example on this page. | Marvin\|isParentOf | 1 | true | true | 1 | 1 | 0 | false | 0 | true | 1 | true | 1 | true | — | 1 | 0 | 0 | 0 | 1 | 0 | 0 | 0.0 | 1.0 | 2010001110000000.0 | Marvin | Randy | person | person | — | 0 | 0 | false | 0 | 0 |
-| — | false | false | false | false | 0 | 100001 | Marvin | is parent of | Sharon | — | false | — | — | " | ^^ | Stated as a teaching example on this page. | Stated by you on this page. | 0 | false | Sharon | Marvin is parent of Sharon | Marvin is parent of Sharon | Stated by you on this page. | Marvin\|isParentOf | 1 | false | false | 0 | 0 | 0 | false | 0 | — | 0 | — | 0 | — | — | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0.0 | 0.0 | 0.0 | Marvin | Sharon | person | person | — | 0 | 0 | false | 0 | 0 |
-| — | false | false | false | false | 0 | 100002 | Marvin | is parent of | Stan | — | false | — | — | " | ^^ | Stated as a teaching example on this page. | Stated by you on this page. | 0 | false | Stan | Marvin is parent of Stan | Marvin is parent of Stan | Stated by you on this page. | Marvin\|isParentOf | 1 | false | false | 0 | 0 | 0 | false | 0 | — | 0 | — | 0 | — | — | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0.0 | 0.0 | 0.0 | Marvin | Stan | person | person | — | 0 | 0 | false | 0 | 0 |
+| Object Value | Is Listed | Is Built in | Is Detail | Is Stated | Activation Seq | Sort Order | Subject Label ƒ | Property Label ƒ | Object Label ƒ | Property Datatype ƒ | Property Has One Current Value ƒ | Property is Out of Ontology ƒ | Property Domain Class ƒ | Property Range Class ƒ | Literal Quote ƒ | Literal Type Marker ƒ | Built in Source Text ƒ | User Source Text ƒ | Next Fact Sort Order ƒ | Is Literal ƒ | Object Text ƒ | Name ƒ | Words ƒ | Source ƒ | Subject Property Key ƒ | Latest Sibling Activation Seq ƒ | Is in Effect When Stated ƒ | Is in Effect ƒ | Listed Unit ƒ | In Effect Unit ƒ | Listed Off Unit ƒ | Is Next to Add ƒ | Count of Firings in Round1 ƒ | Holds After Round1 ƒ | Count of Firings in Round2 ƒ | Holds After Round2 ƒ | Count of Firings in Round3 ƒ | Holds ƒ | Is Conclusion ƒ | Holds Unit ƒ | Conclusion Unit ƒ | Concluded Round ƒ | Ancestor Unit ƒ | Parent Unit ƒ | Grandparent Unit ƒ | Place Unit ƒ | First Round One Order Key ƒ | Snap Position ƒ | First Fired Order Key ƒ | Subject Node Key ƒ | Object Node Key ƒ | Object Thing Node Kind ƒ | Object Node Kind ƒ | Object Value Node Label ƒ | Count of Violations As First ƒ | Count of Violations As Second ƒ | Is in Contradiction ƒ | Count of Pending Firings ƒ | Pending Unit ƒ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| — | true | true | false | true | 1 | 1 | Marvin | is parent of | Randy | — | false | false | — | — | " | ^^ | Stated as a teaching example on this page. | Stated by you on this page. | 0 | false | Randy | Marvin is parent of Randy | Marvin is parent of Randy | Stated as a teaching example on this page. | Marvin\|isParentOf | 1 | true | true | 1 | 1 | 0 | false | 0 | true | 1 | true | 1 | true | — | 1 | 0 | 0 | 0 | 1 | 0 | 0 | 0.0 | 1.0 | 2010001110000000.0 | Marvin | Randy | person | person | — | 0 | 0 | false | 0 | 0 |
+| — | false | false | false | false | 0 | 100001 | Marvin | is parent of | Sharon | — | false | false | — | — | " | ^^ | Stated as a teaching example on this page. | Stated by you on this page. | 0 | false | Sharon | Marvin is parent of Sharon | Marvin is parent of Sharon | Stated by you on this page. | Marvin\|isParentOf | 1 | false | false | 0 | 0 | 0 | false | 0 | — | 0 | — | 0 | — | — | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0.0 | 0.0 | 0.0 | Marvin | Sharon | person | person | — | 0 | 0 | false | 0 | 0 |
+| — | false | false | false | false | 0 | 100002 | Marvin | is parent of | Stan | — | false | false | — | — | " | ^^ | Stated as a teaching example on this page. | Stated by you on this page. | 0 | false | Stan | Marvin is parent of Stan | Marvin is parent of Stan | Stated by you on this page. | Marvin\|isParentOf | 1 | false | false | 0 | 0 | 0 | false | 0 | — | 0 | — | 0 | — | — | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0.0 | 0.0 | 0.0 | Marvin | Stan | person | person | — | 0 | 0 | false | 0 | 0 |
 
 _ƒ đánh dấu cột được tính._
 
@@ -388,9 +394,9 @@ _ƒ đánh dấu cột được tính._
 
 | Rule Enabled ƒ | First Holds ƒ | Second Holds ƒ | Subject Label ƒ | Object Label ƒ | Violation Unit ƒ | Alarm Text ƒ | Name ƒ |
 |---|---|---|---|---|---|---|---|
-| false | true | — | Marvin | Randy | 0 | — | Marvin\|isParentOf\|Randy~isSpouseOf |
-| false | — | — | Marvin | Sharon | 0 | — | Marvin\|isParentOf\|Sharon~isSpouseOf |
-| false | — | — | Marvin | Stan | 0 | — | Marvin\|isParentOf\|Stan~isSpouseOf |
+| true | true | — | Marvin | Randy | 0 | — | Marvin\|isParentOf\|Randy~isSpouseOf |
+| true | — | — | Marvin | Sharon | 0 | — | Marvin\|isParentOf\|Sharon~isSpouseOf |
+| true | — | — | Marvin | Stan | 0 | — | Marvin\|isParentOf\|Stan~isSpouseOf |
 
 _ƒ đánh dấu cột được tính._
 
@@ -483,6 +489,8 @@ _ƒ đánh dấu cột được tính._
 | Layout | Thuộc tính đã được định nghĩa. | _The node layout the graph returns to; blank keeps the current positions._ |
 | Clears Selection | Đúng khi chuỗi rỗng. | _Clears the selected node or line._ |
 | Clears Form Message | Đúng khi chuỗi rỗng. | _Clears the Add fact form's message._ |
+| Everyone Leaves | Đúng khi chuỗi rỗng. | _Every individual leaves the town when this scenario runs (the whole cast, as Leave town did); their facts go with them. Undo brings them back._ |
+| Picks Default | Đúng khi chuỗi rỗng. | _For a template (ButtonGroup reset): whether a pick (a relationship, a rule or a defined class) with no ScenarioPicks row is on or off in it. Blank: the template does not touch the picks. A template lists only what differs from its default, so a relationship added later is in the full town and out of the others without anybody editing the others._ |
 | Name | Có cùng giá trị với trường “label” của chính scenario đó. | _Order 1. The button's text._ |
 | Graph Has Facts to Add | Đúng khi bản ghi liên kết qua trường “graph” có “facts to add”. | _Order 7. Whether a listed fact can still be added._ |
 | Is Available | Đúng khi ít nhất một trong các điều kiện sau đúng: fact baseline khác “next” hoặc cờ “graph has facts to add” được bật. | _Order 8. False only for Add next fact once every listed fact is in effect._ |
@@ -490,11 +498,11 @@ _ƒ đánh dấu cột được tính._
 <details open>
 <summary>Dữ liệu mẫu</summary>
 
-| Label | Note | Sort Order | Button Group | Is Primary | Fact Baseline | Layout | Clears Selection | Clears Form Message | Name ƒ | Graph Has Facts to Add ƒ | Is Available ƒ |
-|---|---|---|---|---|---|---|---|---|---|---|---|
-| Move Stan to grade 5 | This imagined change updates Stan’s grade to 5. His identifier, Person statement and family links stay the same. His other selected details are unchanged. | 1 | stan | false | keep | — | true | true | Move Stan to grade 5 | false | true |
-| Stan leaves school | This imagined change clears Stan’s current school details. His identifier, Person statement and family links remain. Removing a current fact does not say that its opposite is true; school history needs dates. | 2 | stan | false | keep | — | true | true | Stan leaves school | false | true |
-| Add next fact | — | 3 | facts | true | next | — | false | false | Add next fact | false | false |
+| Label | Note | Sort Order | Button Group | Is Primary | Fact Baseline | Layout | Clears Selection | Clears Form Message | Everyone Leaves | Picks Default | Name ƒ | Graph Has Facts to Add ƒ | Is Available ƒ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Move Stan to grade 5 | This imagined change updates Stan’s grade to 5. His identifier, Person statement and family links stay the same. His other selected details are unchanged. | 1 | stan | false | keep | — | true | true | false | — | Move Stan to grade 5 | false | true |
+| Stan leaves school | This imagined change clears Stan’s current school details. His identifier, Person statement and family links remain. Removing a current fact does not say that its opposite is true; school history needs dates. | 2 | stan | false | keep | — | true | true | false | — | Stan leaves school | false | true |
+| Add next fact | — | 3 | facts | true | next | — | false | false | false | — | Add next fact | false | false |
 
 _ƒ đánh dấu cột được tính._
 
@@ -541,6 +549,46 @@ _ƒ đánh dấu cột được tính._
 | false | reset-original:inverse |
 | false | reset-original:symmetric |
 | false | reset-original:chain |
+
+_ƒ đánh dấu cột được tính._
+
+</details>
+
+| Thuật ngữ | Mô tả | Ghi chú diễn giải |
+|------|-------------|-------------------|
+| **Scenario Pick** | What each template of the town's pop-up has on: a relationship, a rule or a defined class per row, beside the template's PicksDefault. Updating a template as a set is editing its rows here. | — |
+| Scenario | Thuộc tính đã được định nghĩa. | _The template (a Scenarios row of ButtonGroup reset)._ |
+| Pick Kind | Thuộc tính đã được định nghĩa. | _relationship (Pick is a Properties key), rule (a Rules key) or defined (a switch field of the Graphs row: BigSchoolIsOn...)._ |
+| Pick | Thuộc tính đã được định nghĩa. | _The key of the pick, by its kind._ |
+| Is on | Đúng khi chuỗi rỗng. | _Whether the template has the pick on. A pick with no row here follows the template's PicksDefault._ |
+| Name | Có cùng giá trị với trường “scenario pick ID” của chính scenario pick đó. | _The row's key._ |
+
+<details open>
+<summary>Dữ liệu mẫu</summary>
+
+| Pick Kind | Pick | Is on | Name ƒ |
+|---|---|---|---|
+| relationship | isParentOf | true | basic-town:isParentOf |
+| relationship | isChildOf | true | basic-town:isChildOf |
+| relationship | isSpouseOf | true | basic-town:isSpouseOf |
+
+_ƒ đánh dấu cột được tính._
+
+</details>
+
+| Thuật ngữ | Mô tả | Ghi chú diễn giải |
+|------|-------------|-------------------|
+| **Scenario Departure** | An individual who leaves the town when a scenario runs. | — |
+| Scenario | Thuộc tính đã được định nghĩa. | _The scenario._ |
+| Thing | Thuộc tính đã được định nghĩa. | _The individual who leaves the town when the scenario runs (a name, not a link: the row stays when they have gone)._ |
+| Name | Có cùng giá trị với trường “scenario departure ID” của chính scenario departure đó. | _The row's key._ |
+
+<details open>
+<summary>Dữ liệu mẫu</summary>
+
+| Thing | Name ƒ |
+|---|---|
+| NorthParkHigh | basic-town:NorthParkHigh |
 
 _ƒ đánh dấu cột được tính._
 
@@ -1067,6 +1115,8 @@ _ƒ đánh dấu cột được tính._
 - Mỗi **scenario fact change** tham chiếu đến đúng một **property**
 - Mỗi **scenario rule setting** tham chiếu đến đúng một **scenario**
 - Mỗi **scenario rule setting** tham chiếu đến đúng một **rule**
+- Mỗi **scenario pick** tham chiếu đến đúng một **scenario**
+- Mỗi **scenario departure** tham chiếu đến đúng một **scenario**
 - Mỗi **ERB table** có thể tham chiếu đến một **ERB table**
 - Mỗi **ERB field** có thể tham chiếu đến một **ERB table**
 - Mỗi **ERB user** có thể tham chiếu đến một **ERB role**
@@ -1097,7 +1147,7 @@ quy tắc ngữ nghĩa bắt nguồn từ bảng Constraints, mỗi quy tắc c�
 
 ### Ràng buộc cấu trúc (từ lược đồ)
 
-- Mỗi graph **phải** có label, literal quote, literal type marker, built in source text, user source text, no conclusions text, rounds và big school at least.
+- Mỗi graph **phải** có label, literal quote, literal type marker, built in source text, user source text, no conclusions text, rounds và big school min size, đồng thời được ghi nhận rõ là “on” hay không, là “on” hay không và là “on” hay không.
 - Mỗi rule **phải** có label, explanation và sort order, đồng thời được ghi nhận rõ là “enabled” hay không và là “addition” hay không.
 - Mỗi firing kind **phải** tham chiếu đến đúng một rule.
 - Mỗi firing kind **phải** có wording và sort order.
@@ -1128,7 +1178,7 @@ quy tắc ngữ nghĩa bắt nguồn từ bảng Constraints, mỗi quy tắc c�
 - Mỗi competency question **phải** tham chiếu đến đúng một thing với vai trò object.
 - Mỗi competency question **phải** có question, expected, rules on, source và sort order.
 - Mỗi scenario **phải** tham chiếu đến đúng một graph.
-- Mỗi scenario **phải** có label, sort order, button group và fact baseline, đồng thời được ghi nhận rõ là “primary” hay không, thỏa điều kiện “clears selection” hay không và thỏa điều kiện “clears form message” hay không.
+- Mỗi scenario **phải** có label, sort order, button group và fact baseline, đồng thời được ghi nhận rõ là “primary” hay không, thỏa điều kiện “clears selection” hay không, thỏa điều kiện “clears form message” hay không và là “everyone leaves” hay không.
 - Mỗi scenario fact change **phải** tham chiếu đến đúng một scenario.
 - Mỗi scenario fact change **phải** tham chiếu đến đúng một thing với vai trò subject.
 - Mỗi scenario fact change **phải** tham chiếu đến đúng một property.
@@ -1136,6 +1186,10 @@ quy tắc ngữ nghĩa bắt nguồn từ bảng Constraints, mỗi quy tắc c�
 - Mỗi scenario rule setting **phải** tham chiếu đến đúng một scenario.
 - Mỗi scenario rule setting **phải** tham chiếu đến đúng một rule.
 - Mỗi scenario rule setting **phải** được ghi nhận rõ là “enabled” hay không.
+- Mỗi scenario pick **phải** tham chiếu đến đúng một scenario.
+- Mỗi scenario pick **phải** có pick kind và pick, đồng thời được ghi nhận rõ là “on” hay không.
+- Mỗi scenario departure **phải** tham chiếu đến đúng một scenario.
+- Mỗi scenario departure **phải** có thing.
 - Mỗi node layout **phải** có layout, node key, x và y.
 - Mỗi layout slot **phải** có sort order, x và y.
 - Mỗi page text **phải** có text.
@@ -1195,121 +1249,124 @@ nhưng còn vụng — đó là gợi ý cho một lượt biên tập lại (kh
 | **DR-40 Object Label** | Trường “object label” của mỗi statement được lấy từ bản ghi liên kết qua trường “object thing”. |
 | **DR-41 Property Datatype** | Trường “property datatype” của mỗi statement được lấy từ bản ghi liên kết qua trường “property”. |
 | **DR-42 Property Has One Current Value** | Trường “property has one current value” của mỗi statement có giá trị đúng khi bản ghi liên kết qua trường “property” có “one current value”. |
-| **DR-43 Property Domain Class** | Trường “property domain class” của mỗi statement được lấy từ bản ghi liên kết qua trường “property”. |
-| **DR-44 Property Range Class** | Trường “property range class” của mỗi statement được lấy từ bản ghi liên kết qua trường “property”. |
-| **DR-45 Literal Quote** | Trường “literal quote” của mỗi statement được lấy từ bản ghi liên kết qua trường “graph”. |
-| **DR-46 Literal Type Marker** | Trường “literal type marker” của mỗi statement được lấy từ bản ghi liên kết qua trường “graph”. |
-| **DR-47 Built in Source Text** | Trường “built in source text” của mỗi statement được lấy từ bản ghi liên kết qua trường “graph”. |
-| **DR-48 User Source Text** | Trường “user source text” của mỗi statement được lấy từ bản ghi liên kết qua trường “graph”. |
-| **DR-49 Next Fact Sort Order** | Trường “next fact sort order” của mỗi statement được lấy từ bản ghi liên kết qua trường “graph”. |
-| **DR-50 Is Literal** | Mỗi statement được coi là “literal” nếu object thing để trống. |
-| **DR-51 Object Text** | Trường “object text” của mỗi statement được xác định theo thứ tự ưu tiên sau:<br>1. object value, nếu object thing để trống;<br>2. trong mọi trường hợp còn lại, object label. |
-| **DR-52 Name** | Trường “name” của mỗi statement được tính bằng subject label, tiếp theo là dấu cách, tiếp theo là property label, tiếp theo là dấu cách, tiếp theo là object text. |
-| **DR-53 Words** | Trường “words” của mỗi statement được tính bằng subject label, tiếp theo là dấu cách, tiếp theo là property label, tiếp theo là dấu cách, tiếp theo là literal quote, tiếp theo là object value, tiếp theo là literal quote, tiếp theo là literal type marker, tiếp theo là property datatype nếu object thing để trống, trong mọi trường hợp còn lại là object label. ⚠︎ máy móc <!-- rulespeak:reword --> |
-| **DR-54 Source** | Trường “source” của mỗi statement được xác định theo thứ tự ưu tiên sau:<br>1. built in source text, nếu cờ “built in” được bật;<br>2. trong mọi trường hợp còn lại, user source text. |
-| **DR-55 Subject Property Key** | Trường “subject property key” của mỗi statement được tính bằng subject, tiếp theo là “|”, tiếp theo là property. |
-| **DR-56 Latest Sibling Activation Seq** | Trường “latest sibling activation seq” của mỗi statement là giá trị lớn nhất của trường “activation seq” trên các statements liên quan đến statement đó. |
-| **DR-57 Is in Effect When Stated** | Mỗi statement được coi là “in effect when stated” nếu tất cả các điều kiện sau đều đúng: activation seq lớn hơn 0 và ít nhất một trong các điều kiện sau đúng: cờ “property has one current value” không được bật hoặc activation seq là latest sibling activation seq. |
-| **DR-58 Is in Effect** | Mỗi statement được coi là “in effect” nếu tất cả các điều kiện sau đều đúng: cờ “stated” được bật và ít nhất một trong các điều kiện sau đúng: cờ “property has one current value” không được bật hoặc activation seq là latest sibling activation seq. |
-| **DR-59 Listed Unit** | Trường “listed unit” của mỗi statement được xác định theo thứ tự ưu tiên sau:<br>1. 1, nếu cờ “listed” được bật;<br>2. trong mọi trường hợp còn lại, 0. |
-| **DR-60 In Effect Unit** | Trường “in effect unit” của mỗi statement được xác định theo thứ tự ưu tiên sau:<br>1. 1, nếu cờ “in effect” được bật;<br>2. trong mọi trường hợp còn lại, 0. |
-| **DR-61 Listed Off Unit** | Trường “listed off unit” của mỗi statement được xác định theo thứ tự ưu tiên sau:<br>1. 1, nếu tất cả các điều kiện sau đều đúng: cờ “listed” được bật và cờ “in effect” không được bật;<br>2. trong mọi trường hợp còn lại, 0. |
-| **DR-62 Is Next to Add** | Mỗi statement được coi là “next to add” nếu tất cả các điều kiện sau đều đúng: listed off unit là 1 và sort order là next fact sort order. |
-| **DR-63 Count of Firings in Round1** | Trường “count of firings in round1” của mỗi statement là giá trị tổng cộng của trường “fired in round1 unit” trên các firings liên quan đến statement đó. |
-| **DR-64 Holds After Round1** | Mỗi statement được coi là thỏa điều kiện “holds after round1” nếu ít nhất một trong các điều kiện sau đúng: cờ “in effect” được bật hoặc count of firings in round1 lớn hơn 0. |
-| **DR-65 Count of Firings in Round2** | Trường “count of firings in round2” của mỗi statement là giá trị tổng cộng của trường “fired in round2 unit” trên các firings liên quan đến statement đó. |
-| **DR-66 Holds After Round2** | Mỗi statement được coi là thỏa điều kiện “holds after round2” nếu ít nhất một trong các điều kiện sau đúng: cờ “in effect” được bật hoặc count of firings in round2 lớn hơn 0. |
-| **DR-67 Count of Firings in Round3** | Trường “count of firings in round3” của mỗi statement là giá trị tổng cộng của trường “fired in round3 unit” trên các firings liên quan đến statement đó. |
-| **DR-68 Holds** | Mỗi statement được đánh dấu là “holds” nếu ít nhất một trong các điều kiện sau đúng: cờ “in effect” được bật hoặc count of firings in round3 lớn hơn 0. |
-| **DR-69 Is Conclusion** | Mỗi statement được coi là “conclusion” nếu tất cả các điều kiện sau đều đúng: cờ “holds” được bật và cờ “in effect” không được bật. |
-| **DR-70 Holds Unit** | Trường “holds unit” của mỗi statement được xác định theo thứ tự ưu tiên sau:<br>1. 1, nếu cờ “holds” được bật;<br>2. trong mọi trường hợp còn lại, 0. |
-| **DR-71 Conclusion Unit** | Trường “conclusion unit” của mỗi statement được xác định theo thứ tự ưu tiên sau:<br>1. 1, nếu cờ “conclusion” được bật;<br>2. trong mọi trường hợp còn lại, 0. |
-| **DR-72 Concluded Round** | Trường “concluded round” của mỗi statement được xác định theo thứ tự ưu tiên sau:<br>1. 0, nếu cờ “in effect” được bật;<br>2. 1, nếu cờ “holds after round1” được bật;<br>3. 2, nếu cờ “holds after round2” được bật;<br>4. 3, nếu cờ “holds” được bật;<br>5. trong mọi trường hợp còn lại, 0. |
-| **DR-73 Ancestor Unit** | Trường “ancestor unit” của mỗi statement được xác định theo thứ tự ưu tiên sau:<br>1. 1, nếu tất cả các điều kiện sau đều đúng: cờ “holds” được bật và property là “isAncestorOf”;<br>2. trong mọi trường hợp còn lại, 0. |
-| **DR-74 Parent Unit** | Trường “parent unit” của mỗi statement được xác định theo thứ tự ưu tiên sau:<br>1. 1, nếu tất cả các điều kiện sau đều đúng: cờ “holds” được bật và property là “isParentOf”;<br>2. trong mọi trường hợp còn lại, 0. |
-| **DR-75 Grandparent Unit** | Trường “grandparent unit” của mỗi statement được xác định theo thứ tự ưu tiên sau:<br>1. 1, nếu tất cả các điều kiện sau đều đúng: cờ “holds” được bật và property là “isGrandparentOf”;<br>2. trong mọi trường hợp còn lại, 0. |
-| **DR-76 Place Unit** | Trường “place unit” của mỗi statement được xác định theo thứ tự ưu tiên sau:<br>1. 1, nếu tất cả các điều kiện sau đều đúng: cờ “holds” được bật và property là “attends”;<br>2. trong mọi trường hợp còn lại, 0. |
-| **DR-77 First Round One Order Key** | Trường “first round one order key” của mỗi statement là giá trị nhỏ nhất của trường “round one order key” trên các firings liên quan đến statement đó, chỉ tính các bản ghi là “round one single fired unit”. |
-| **DR-78 Snap Position** | Trường “snap position” của mỗi statement được xác định theo thứ tự ưu tiên sau:<br>1. sort order, nếu cờ “in effect” được bật;<br>2. 100000 cộng first round one order key, nếu first round one order key lớn hơn 0;<br>3. concluded round nhân 1000000 cộng sort order, nếu cờ “holds” được bật;<br>4. trong mọi trường hợp còn lại, 0. |
-| **DR-79 First Fired Order Key** | Trường “first fired order key” của mỗi statement là giá trị nhỏ nhất của trường “order key” trên các firings liên quan đến statement đó, chỉ tính các bản ghi là “fired unit”. |
-| **DR-80 Subject Node Key** | Trường “subject node key” của mỗi statement có cùng giá trị với trường “subject” của chính statement đó. |
-| **DR-81 Object Node Key** | Trường “object node key” của mỗi statement được xác định theo thứ tự ưu tiên sau:<br>1. “literal|”, tiếp theo là object value, tiếp theo là “|”, tiếp theo là property datatype, nếu object thing để trống;<br>2. trong mọi trường hợp còn lại, object thing. |
-| **DR-82 Object Thing Node Kind** | Trường “object thing node kind” của mỗi statement được lấy từ bản ghi liên kết qua trường “object thing”. |
-| **DR-83 Object Node Kind** | Trường “object node kind” của mỗi statement được xác định theo thứ tự ưu tiên sau:<br>1. “value”, nếu object thing để trống;<br>2. trong mọi trường hợp còn lại, object thing node kind. |
-| **DR-84 Object Value Node Label** | Trường “object value node label” của mỗi statement được lấy từ bản ghi liên kết qua trường “property”. |
-| **DR-85 Count of Violations As First** | Trường “count of violations as first” của mỗi statement là giá trị tổng cộng của trường “violation unit” trên các disjoint checks liên quan đến statement đó. |
-| **DR-86 Count of Violations As Second** | Trường “count of violations as second” của mỗi statement là giá trị tổng cộng của trường “violation unit” trên các disjoint checks liên quan đến statement đó. |
-| **DR-87 Is in Contradiction** | Mỗi statement được coi là “in contradiction” nếu ít nhất một trong các điều kiện sau đúng: count of violations as first lớn hơn 0 hoặc count of violations as second lớn hơn 0. |
-| **DR-88 Count of Pending Firings** | Trường “count of pending firings” của mỗi statement là giá trị tổng cộng của trường “pending unit” trên các firings liên quan đến statement đó. |
-| **DR-89 Pending Unit** | Trường “pending unit” của mỗi statement được xác định theo thứ tự ưu tiên sau:<br>1. 1, nếu count of pending firings lớn hơn 0;<br>2. trong mọi trường hợp còn lại, 0. |
-| **DR-90 Rule Enabled** | Trường “rule enabled” của mỗi firing có giá trị đúng khi bản ghi liên kết qua trường “rule” là “enabled”. |
-| **DR-91 Kind Wording** | Trường “kind wording” của mỗi firing được lấy từ bản ghi liên kết qua trường “kind”. |
-| **DR-92 Kind Sort Order** | Trường “kind sort order” của mỗi firing được lấy từ bản ghi liên kết qua trường “kind”. |
-| **DR-93 Target Subject Label** | Trường “target subject label” của mỗi firing được lấy từ bản ghi liên kết qua trường “target”. |
-| **DR-94 Target Property Label** | Trường “target property label” của mỗi firing được lấy từ bản ghi liên kết qua trường “target”. |
-| **DR-95 Target Object Text** | Trường “target object text” của mỗi firing được lấy từ bản ghi liên kết qua trường “target”. |
-| **DR-96 Target is Conclusion** | Trường “target is conclusion” của mỗi firing có giá trị đúng khi bản ghi liên kết qua trường “target” là “conclusion”. |
-| **DR-97 Target Subject Node Key** | Trường “target subject node key” của mỗi firing được lấy từ bản ghi liên kết qua trường “target”. |
-| **DR-98 Target Object Node Key** | Trường “target object node key” của mỗi firing được lấy từ bản ghi liên kết qua trường “target”. |
-| **DR-99 Target First Fired Order Key** | Trường “target first fired order key” của mỗi firing được lấy từ bản ghi liên kết qua trường “target”. |
-| **DR-100 First Words** | Trường “first words” của mỗi firing được lấy từ bản ghi liên kết qua trường “first”. |
-| **DR-101 Second Words** | Trường “second words” của mỗi firing được lấy từ bản ghi liên kết qua trường “second”. |
-| **DR-102 First is in Effect** | Trường “first is in effect” của mỗi firing có giá trị đúng khi bản ghi liên kết qua trường “first” là “in effect”. |
-| **DR-103 First Property** | Trường “first property” của mỗi firing được lấy từ bản ghi liên kết qua trường “first”. |
-| **DR-104 First Property Domain Class** | Trường “first property domain class” của mỗi firing được lấy từ bản ghi liên kết qua trường “first”. |
-| **DR-105 First Property Range Class** | Trường “first property range class” của mỗi firing được lấy từ bản ghi liên kết qua trường “first”. |
-| **DR-106 First Sort Order** | Trường “first sort order” của mỗi firing được lấy từ bản ghi liên kết qua trường “first”. |
-| **DR-107 Second is in Effect** | Trường “second is in effect” của mỗi firing có giá trị đúng khi bản ghi liên kết qua trường “second” là “in effect”. |
-| **DR-108 First Holds After Round1** | Trường “first holds after round1” của mỗi firing có giá trị đúng khi bản ghi liên kết qua trường “first” thỏa điều kiện “holds after round1”. |
-| **DR-109 Second Holds After Round1** | Trường “second holds after round1” của mỗi firing có giá trị đúng khi bản ghi liên kết qua trường “second” thỏa điều kiện “holds after round1”. |
-| **DR-110 First Holds After Round2** | Trường “first holds after round2” của mỗi firing có giá trị đúng khi bản ghi liên kết qua trường “first” thỏa điều kiện “holds after round2”. |
-| **DR-111 Second Holds After Round2** | Trường “second holds after round2” của mỗi firing có giá trị đúng khi bản ghi liên kết qua trường “second” thỏa điều kiện “holds after round2”. |
-| **DR-112 First Holds** | Trường “first holds” của mỗi firing có giá trị đúng khi bản ghi liên kết qua trường “first” thỏa điều kiện “holds”. |
-| **DR-113 Second Holds** | Trường “second holds” của mỗi firing có giá trị đúng khi bản ghi liên kết qua trường “second” thỏa điều kiện “holds”. |
-| **DR-114 Target Holds** | Trường “target holds” của mỗi firing có giá trị đúng khi bản ghi liên kết qua trường “target” thỏa điều kiện “holds”. |
-| **DR-115 Target Property** | Trường “target property” của mỗi firing được lấy từ bản ghi liên kết qua trường “target”. |
-| **DR-116 First Snap Position** | Trường “first snap position” của mỗi firing được lấy từ bản ghi liên kết qua trường “first”. |
-| **DR-117 Second Snap Position** | Trường “second snap position” của mỗi firing được lấy từ bản ghi liên kết qua trường “second”. |
-| **DR-118 Fired in Round1 Unit** | Trường “fired in round1 unit” của mỗi firing được xác định theo thứ tự ưu tiên sau:<br>1. 1, nếu tất cả các điều kiện sau đều đúng: cờ “rule enabled” được bật; cờ “first is in effect” được bật; và ít nhất một trong các điều kiện sau đúng: second để trống hoặc cờ “second is in effect” được bật;<br>2. trong mọi trường hợp còn lại, 0. |
-| **DR-119 Fired in Round2 Unit** | Trường “fired in round2 unit” của mỗi firing được xác định theo thứ tự ưu tiên sau:<br>1. 1, nếu tất cả các điều kiện sau đều đúng: cờ “rule enabled” được bật; cờ “first holds after round1” được bật; và ít nhất một trong các điều kiện sau đúng: second để trống hoặc cờ “second holds after round1” được bật;<br>2. trong mọi trường hợp còn lại, 0. |
-| **DR-120 Fired in Round3 Unit** | Trường “fired in round3 unit” của mỗi firing được xác định theo thứ tự ưu tiên sau:<br>1. 1, nếu tất cả các điều kiện sau đều đúng: cờ “rule enabled” được bật; cờ “first holds after round2” được bật; và ít nhất một trong các điều kiện sau đúng: second để trống hoặc cờ “second holds after round2” được bật;<br>2. trong mọi trường hợp còn lại, 0. |
-| **DR-121 Round One Single Fired Unit** | Trường “round one single fired unit” của mỗi firing được xác định theo thứ tự ưu tiên sau:<br>1. 1, nếu tất cả các điều kiện sau đều đúng: fired in round1 unit là 1 và second để trống;<br>2. trong mọi trường hợp còn lại, 0. |
-| **DR-122 Round One Order Key** | Trường “round one order key” của mỗi firing được tính bằng first sort order nhân 10 cộng kind sort order. |
-| **DR-123 Pending Unit** | Trường “pending unit” của mỗi firing được xác định theo thứ tự ưu tiên sau:<br>1. 1, nếu tất cả các điều kiện sau đều đúng: cờ “rule enabled” được bật; cờ “first holds” được bật; ít nhất một trong các điều kiện sau đúng: second để trống hoặc cờ “second holds” được bật; và cờ “target holds” không được bật;<br>2. trong mọi trường hợp còn lại, 0. |
-| **DR-124 Fired Unit** | Trường “fired unit” của mỗi firing có cùng giá trị với trường “fired in round3 unit” của chính firing đó. |
-| **DR-125 Round** | Trường “round” của mỗi firing được xác định theo thứ tự ưu tiên sau:<br>1. 1, nếu fired in round1 unit là 1;<br>2. 2, nếu fired in round2 unit là 1;<br>3. 3, nếu fired in round3 unit là 1;<br>4. trong mọi trường hợp còn lại, 0. |
-| **DR-126 Order Key** | Trường “order key” của mỗi firing được tính bằng round nhân 1000000000000000 cộng first snap position nhân 100000000 cộng kind sort order nhân 10000000 cộng 0 nếu second để trống, trong mọi trường hợp còn lại là second snap position. |
-| **DR-127 Is Chosen** | Mỗi firing được coi là “chosen” nếu tất cả các điều kiện sau đều đúng: fired unit là 1, cờ “target is conclusion” được bật và order key là target first fired order key. |
-| **DR-128 Card Text** | Trường “card text” của mỗi firing được xác định theo thứ tự ưu tiên sau:<br>1. “Worked out by the ”, tiếp theo là kind wording, tiếp theo là “ from “”, tiếp theo là first words, tiếp theo là “””, tiếp theo là “ and “”, tiếp theo là second words, tiếp theo là “”” nếu ít nhất một trong các điều kiện sau đúng: kind là “chain” hoặc kind là “transitive”, trong mọi trường hợp còn lại là “ and “”, tiếp theo là first property, tiếp theo là “ has domain ”, tiếp theo là first property domain class, tiếp theo là “”” nếu kind là “domain”, trong mọi trường hợp còn lại là “ and “”, tiếp theo là first property, tiếp theo là “ has range ”, tiếp theo là first property range class, tiếp theo là “”” nếu kind là “range”, trong mọi trường hợp còn lại là “ and “”, tiếp theo là first property, tiếp theo là “ is a subproperty of ”, tiếp theo là target property, tiếp theo là “””, tiếp theo là dấu chấm, nếu cờ “chosen” được bật;<br>2. trong mọi trường hợp còn lại, chuỗi rỗng. ⚠︎ máy móc <!-- rulespeak:reword --> |
-| **DR-129 Name** | Trường “name” của mỗi firing có cùng giá trị với trường “firing ID” của chính firing đó. |
-| **DR-130 Rule Enabled** | Trường “rule enabled” của mỗi disjoint check có giá trị đúng khi bản ghi liên kết qua trường “rule” là “enabled”. |
-| **DR-131 First Holds** | Trường “first holds” của mỗi disjoint check có giá trị đúng khi bản ghi liên kết qua trường “first” thỏa điều kiện “holds”. |
-| **DR-132 Second Holds** | Trường “second holds” của mỗi disjoint check có giá trị đúng khi bản ghi liên kết qua trường “second” thỏa điều kiện “holds”. |
-| **DR-133 Subject Label** | Trường “subject label” của mỗi disjoint check được lấy từ bản ghi liên kết qua trường “first”. |
-| **DR-134 Object Label** | Trường “object label” của mỗi disjoint check được lấy từ bản ghi liên kết qua trường “first”. |
-| **DR-135 Violation Unit** | Trường “violation unit” của mỗi disjoint check được xác định theo thứ tự ưu tiên sau:<br>1. 1, nếu tất cả các điều kiện sau đều đúng: cờ “rule enabled” được bật, cờ “first holds” được bật và cờ “second holds” được bật;<br>2. trong mọi trường hợp còn lại, 0. |
-| **DR-136 Alarm Text** | Trường “alarm text” của mỗi disjoint check được xác định theo thứ tự ưu tiên sau:<br>1. “Contradiction found. ”, tiếp theo là subject label, tiếp theo là “ is recorded as both parent and spouse of ”, tiếp theo là object label, tiếp theo là “. Check those facts and the selected disjoint rule.”, nếu violation unit là 1;<br>2. trong mọi trường hợp còn lại, chuỗi rỗng. |
-| **DR-137 Name** | Trường “name” của mỗi disjoint check có cùng giá trị với trường “disjoint check ID” của chính disjoint check đó. |
-| **DR-138 Name** | Trường “name” của mỗi vocabulary có cùng giá trị với trường “label” của chính vocabulary đó. |
-| **DR-139 Namespace** | Trường “namespace” của mỗi vocabulary link được lấy từ bản ghi liên kết qua trường “vocabulary”. |
-| **DR-140 Thing Label** | Trường “thing label” của mỗi vocabulary link được lấy từ bản ghi liên kết qua trường “thing”. |
-| **DR-141 Property Label** | Trường “property label” của mỗi vocabulary link được lấy từ bản ghi liên kết qua trường “property”. |
-| **DR-142 Curie** | Trường “curie” của mỗi vocabulary link được tính bằng vocabulary, tiếp theo là “:”, tiếp theo là local name. |
-| **DR-143 Term Label** | Trường “term label” của mỗi vocabulary link được xác định theo thứ tự ưu tiên sau:<br>1. property label, nếu thing để trống;<br>2. trong mọi trường hợp còn lại, thing label. |
-| **DR-144 Name** | Trường “name” của mỗi vocabulary link được tính bằng term label, tiếp theo là dấu cách, tiếp theo là relation, tiếp theo là dấu cách, tiếp theo là curie. |
-| **DR-145 Name** | Trường “name” của mỗi scenario có cùng giá trị với trường “label” của chính scenario đó. |
-| **DR-146 Graph Has Facts to Add** | Trường “graph has facts to add” của mỗi scenario có giá trị đúng khi bản ghi liên kết qua trường “graph” có “facts to add”. |
-| **DR-147 Is Available** | Mỗi scenario được coi là “available” nếu ít nhất một trong các điều kiện sau đúng: fact baseline khác “next” hoặc cờ “graph has facts to add” được bật. |
-| **DR-148 Name** | Trường “name” của mỗi scenario fact change có cùng giá trị với trường “scenario fact change ID” của chính scenario fact change đó. |
-| **DR-149 Name** | Trường “name” của mỗi scenario rule setting có cùng giá trị với trường “scenario rule setting ID” của chính scenario rule setting đó. |
-| **DR-150 Name** | Trường “name” của mỗi node layout có cùng giá trị với trường “node layout ID” của chính node layout đó. |
-| **DR-151 Name** | Trường “name” của mỗi layout slot có cùng giá trị với trường “layout slot ID” của chính layout slot đó. |
-| **DR-152 Name** | Trường “name” của mỗi page text có cùng giá trị với trường “page text ID” của chính page text đó. |
-| **DR-153 Name** | Trường “name” của mỗi engine có cùng giá trị với trường “label” của chính engine đó. |
-| **DR-154 Name** | Trường “name” của mỗi rulebook tool có cùng giá trị với trường “label” của chính rulebook tool đó. |
-| **DR-155 Name** | Trường “name” của mỗi stop có cùng giá trị với trường “label” của chính stop đó. |
-| **DR-156 Name** | Trường “name” của mỗi rulebook version được tính bằng “v”, tiếp theo là number. |
-| **DR-157 Name** | Trường “name” của mỗi rulebook edit được tính bằng table name, tiếp theo là dấu cách, tiếp theo là row key. |
+| **DR-43 Property is Out of Ontology** | Trường “property is out of ontology” của mỗi statement có giá trị đúng khi bản ghi liên kết qua trường “property” là “out of ontology”. |
+| **DR-44 Property Domain Class** | Trường “property domain class” của mỗi statement được lấy từ bản ghi liên kết qua trường “property”. |
+| **DR-45 Property Range Class** | Trường “property range class” của mỗi statement được lấy từ bản ghi liên kết qua trường “property”. |
+| **DR-46 Literal Quote** | Trường “literal quote” của mỗi statement được lấy từ bản ghi liên kết qua trường “graph”. |
+| **DR-47 Literal Type Marker** | Trường “literal type marker” của mỗi statement được lấy từ bản ghi liên kết qua trường “graph”. |
+| **DR-48 Built in Source Text** | Trường “built in source text” của mỗi statement được lấy từ bản ghi liên kết qua trường “graph”. |
+| **DR-49 User Source Text** | Trường “user source text” của mỗi statement được lấy từ bản ghi liên kết qua trường “graph”. |
+| **DR-50 Next Fact Sort Order** | Trường “next fact sort order” của mỗi statement được lấy từ bản ghi liên kết qua trường “graph”. |
+| **DR-51 Is Literal** | Mỗi statement được coi là “literal” nếu object thing để trống. |
+| **DR-52 Object Text** | Trường “object text” của mỗi statement được xác định theo thứ tự ưu tiên sau:<br>1. object value, nếu object thing để trống;<br>2. trong mọi trường hợp còn lại, object label. |
+| **DR-53 Name** | Trường “name” của mỗi statement được tính bằng subject label, tiếp theo là dấu cách, tiếp theo là property label, tiếp theo là dấu cách, tiếp theo là object text. |
+| **DR-54 Words** | Trường “words” của mỗi statement được tính bằng subject label, tiếp theo là dấu cách, tiếp theo là property label, tiếp theo là dấu cách, tiếp theo là literal quote, tiếp theo là object value, tiếp theo là literal quote, tiếp theo là literal type marker, tiếp theo là property datatype nếu object thing để trống, trong mọi trường hợp còn lại là object label. ⚠︎ máy móc <!-- rulespeak:reword --> |
+| **DR-55 Source** | Trường “source” của mỗi statement được xác định theo thứ tự ưu tiên sau:<br>1. built in source text, nếu cờ “built in” được bật;<br>2. trong mọi trường hợp còn lại, user source text. |
+| **DR-56 Subject Property Key** | Trường “subject property key” của mỗi statement được tính bằng subject, tiếp theo là “|”, tiếp theo là property. |
+| **DR-57 Latest Sibling Activation Seq** | Trường “latest sibling activation seq” của mỗi statement là giá trị lớn nhất của trường “activation seq” trên các statements liên quan đến statement đó. |
+| **DR-58 Is in Effect When Stated** | Mỗi statement được coi là “in effect when stated” nếu tất cả các điều kiện sau đều đúng: activation seq lớn hơn 0 và ít nhất một trong các điều kiện sau đúng: cờ “property has one current value” không được bật hoặc activation seq là latest sibling activation seq. |
+| **DR-59 Is in Effect** | Mỗi statement được coi là “in effect” nếu tất cả các điều kiện sau đều đúng: cờ “stated” được bật; cờ “property is out of ontology” không được bật; và ít nhất một trong các điều kiện sau đúng: cờ “property has one current value” không được bật hoặc activation seq là latest sibling activation seq. |
+| **DR-60 Listed Unit** | Trường “listed unit” của mỗi statement được xác định theo thứ tự ưu tiên sau:<br>1. 1, nếu cờ “listed” được bật;<br>2. trong mọi trường hợp còn lại, 0. |
+| **DR-61 In Effect Unit** | Trường “in effect unit” của mỗi statement được xác định theo thứ tự ưu tiên sau:<br>1. 1, nếu cờ “in effect” được bật;<br>2. trong mọi trường hợp còn lại, 0. |
+| **DR-62 Listed Off Unit** | Trường “listed off unit” của mỗi statement được xác định theo thứ tự ưu tiên sau:<br>1. 1, nếu tất cả các điều kiện sau đều đúng: cờ “listed” được bật và cờ “in effect” không được bật;<br>2. trong mọi trường hợp còn lại, 0. |
+| **DR-63 Is Next to Add** | Mỗi statement được coi là “next to add” nếu tất cả các điều kiện sau đều đúng: listed off unit là 1 và sort order là next fact sort order. |
+| **DR-64 Count of Firings in Round1** | Trường “count of firings in round1” của mỗi statement là giá trị tổng cộng của trường “fired in round1 unit” trên các firings liên quan đến statement đó. |
+| **DR-65 Holds After Round1** | Mỗi statement được coi là thỏa điều kiện “holds after round1” nếu ít nhất một trong các điều kiện sau đúng: cờ “in effect” được bật hoặc count of firings in round1 lớn hơn 0. |
+| **DR-66 Count of Firings in Round2** | Trường “count of firings in round2” của mỗi statement là giá trị tổng cộng của trường “fired in round2 unit” trên các firings liên quan đến statement đó. |
+| **DR-67 Holds After Round2** | Mỗi statement được coi là thỏa điều kiện “holds after round2” nếu ít nhất một trong các điều kiện sau đúng: cờ “in effect” được bật hoặc count of firings in round2 lớn hơn 0. |
+| **DR-68 Count of Firings in Round3** | Trường “count of firings in round3” của mỗi statement là giá trị tổng cộng của trường “fired in round3 unit” trên các firings liên quan đến statement đó. |
+| **DR-69 Holds** | Mỗi statement được đánh dấu là “holds” nếu ít nhất một trong các điều kiện sau đúng: cờ “in effect” được bật hoặc count of firings in round3 lớn hơn 0. |
+| **DR-70 Is Conclusion** | Mỗi statement được coi là “conclusion” nếu tất cả các điều kiện sau đều đúng: cờ “holds” được bật và cờ “in effect” không được bật. |
+| **DR-71 Holds Unit** | Trường “holds unit” của mỗi statement được xác định theo thứ tự ưu tiên sau:<br>1. 1, nếu cờ “holds” được bật;<br>2. trong mọi trường hợp còn lại, 0. |
+| **DR-72 Conclusion Unit** | Trường “conclusion unit” của mỗi statement được xác định theo thứ tự ưu tiên sau:<br>1. 1, nếu cờ “conclusion” được bật;<br>2. trong mọi trường hợp còn lại, 0. |
+| **DR-73 Concluded Round** | Trường “concluded round” của mỗi statement được xác định theo thứ tự ưu tiên sau:<br>1. 0, nếu cờ “in effect” được bật;<br>2. 1, nếu cờ “holds after round1” được bật;<br>3. 2, nếu cờ “holds after round2” được bật;<br>4. 3, nếu cờ “holds” được bật;<br>5. trong mọi trường hợp còn lại, 0. |
+| **DR-74 Ancestor Unit** | Trường “ancestor unit” của mỗi statement được xác định theo thứ tự ưu tiên sau:<br>1. 1, nếu tất cả các điều kiện sau đều đúng: cờ “holds” được bật và property là “isAncestorOf”;<br>2. trong mọi trường hợp còn lại, 0. |
+| **DR-75 Parent Unit** | Trường “parent unit” của mỗi statement được xác định theo thứ tự ưu tiên sau:<br>1. 1, nếu tất cả các điều kiện sau đều đúng: cờ “holds” được bật và property là “isParentOf”;<br>2. trong mọi trường hợp còn lại, 0. |
+| **DR-76 Grandparent Unit** | Trường “grandparent unit” của mỗi statement được xác định theo thứ tự ưu tiên sau:<br>1. 1, nếu tất cả các điều kiện sau đều đúng: cờ “holds” được bật và property là “isGrandparentOf”;<br>2. trong mọi trường hợp còn lại, 0. |
+| **DR-77 Place Unit** | Trường “place unit” của mỗi statement được xác định theo thứ tự ưu tiên sau:<br>1. 1, nếu tất cả các điều kiện sau đều đúng: cờ “holds” được bật và property là “attends”;<br>2. trong mọi trường hợp còn lại, 0. |
+| **DR-78 First Round One Order Key** | Trường “first round one order key” của mỗi statement là giá trị nhỏ nhất của trường “round one order key” trên các firings liên quan đến statement đó, chỉ tính các bản ghi là “round one single fired unit”. |
+| **DR-79 Snap Position** | Trường “snap position” của mỗi statement được xác định theo thứ tự ưu tiên sau:<br>1. sort order, nếu cờ “in effect” được bật;<br>2. 100000 cộng first round one order key, nếu first round one order key lớn hơn 0;<br>3. concluded round nhân 1000000 cộng sort order, nếu cờ “holds” được bật;<br>4. trong mọi trường hợp còn lại, 0. |
+| **DR-80 First Fired Order Key** | Trường “first fired order key” của mỗi statement là giá trị nhỏ nhất của trường “order key” trên các firings liên quan đến statement đó, chỉ tính các bản ghi là “fired unit”. |
+| **DR-81 Subject Node Key** | Trường “subject node key” của mỗi statement có cùng giá trị với trường “subject” của chính statement đó. |
+| **DR-82 Object Node Key** | Trường “object node key” của mỗi statement được xác định theo thứ tự ưu tiên sau:<br>1. “literal|”, tiếp theo là object value, tiếp theo là “|”, tiếp theo là property datatype, nếu object thing để trống;<br>2. trong mọi trường hợp còn lại, object thing. |
+| **DR-83 Object Thing Node Kind** | Trường “object thing node kind” của mỗi statement được lấy từ bản ghi liên kết qua trường “object thing”. |
+| **DR-84 Object Node Kind** | Trường “object node kind” của mỗi statement được xác định theo thứ tự ưu tiên sau:<br>1. “value”, nếu object thing để trống;<br>2. trong mọi trường hợp còn lại, object thing node kind. |
+| **DR-85 Object Value Node Label** | Trường “object value node label” của mỗi statement được lấy từ bản ghi liên kết qua trường “property”. |
+| **DR-86 Count of Violations As First** | Trường “count of violations as first” của mỗi statement là giá trị tổng cộng của trường “violation unit” trên các disjoint checks liên quan đến statement đó. |
+| **DR-87 Count of Violations As Second** | Trường “count of violations as second” của mỗi statement là giá trị tổng cộng của trường “violation unit” trên các disjoint checks liên quan đến statement đó. |
+| **DR-88 Is in Contradiction** | Mỗi statement được coi là “in contradiction” nếu ít nhất một trong các điều kiện sau đúng: count of violations as first lớn hơn 0 hoặc count of violations as second lớn hơn 0. |
+| **DR-89 Count of Pending Firings** | Trường “count of pending firings” của mỗi statement là giá trị tổng cộng của trường “pending unit” trên các firings liên quan đến statement đó. |
+| **DR-90 Pending Unit** | Trường “pending unit” của mỗi statement được xác định theo thứ tự ưu tiên sau:<br>1. 1, nếu count of pending firings lớn hơn 0;<br>2. trong mọi trường hợp còn lại, 0. |
+| **DR-91 Rule Enabled** | Trường “rule enabled” của mỗi firing có giá trị đúng khi bản ghi liên kết qua trường “rule” là “enabled”. |
+| **DR-92 Kind Wording** | Trường “kind wording” của mỗi firing được lấy từ bản ghi liên kết qua trường “kind”. |
+| **DR-93 Kind Sort Order** | Trường “kind sort order” của mỗi firing được lấy từ bản ghi liên kết qua trường “kind”. |
+| **DR-94 Target Subject Label** | Trường “target subject label” của mỗi firing được lấy từ bản ghi liên kết qua trường “target”. |
+| **DR-95 Target Property Label** | Trường “target property label” của mỗi firing được lấy từ bản ghi liên kết qua trường “target”. |
+| **DR-96 Target Object Text** | Trường “target object text” của mỗi firing được lấy từ bản ghi liên kết qua trường “target”. |
+| **DR-97 Target is Conclusion** | Trường “target is conclusion” của mỗi firing có giá trị đúng khi bản ghi liên kết qua trường “target” là “conclusion”. |
+| **DR-98 Target Subject Node Key** | Trường “target subject node key” của mỗi firing được lấy từ bản ghi liên kết qua trường “target”. |
+| **DR-99 Target Object Node Key** | Trường “target object node key” của mỗi firing được lấy từ bản ghi liên kết qua trường “target”. |
+| **DR-100 Target First Fired Order Key** | Trường “target first fired order key” của mỗi firing được lấy từ bản ghi liên kết qua trường “target”. |
+| **DR-101 First Words** | Trường “first words” của mỗi firing được lấy từ bản ghi liên kết qua trường “first”. |
+| **DR-102 Second Words** | Trường “second words” của mỗi firing được lấy từ bản ghi liên kết qua trường “second”. |
+| **DR-103 First is in Effect** | Trường “first is in effect” của mỗi firing có giá trị đúng khi bản ghi liên kết qua trường “first” là “in effect”. |
+| **DR-104 First Property** | Trường “first property” của mỗi firing được lấy từ bản ghi liên kết qua trường “first”. |
+| **DR-105 First Property Domain Class** | Trường “first property domain class” của mỗi firing được lấy từ bản ghi liên kết qua trường “first”. |
+| **DR-106 First Property Range Class** | Trường “first property range class” của mỗi firing được lấy từ bản ghi liên kết qua trường “first”. |
+| **DR-107 First Sort Order** | Trường “first sort order” của mỗi firing được lấy từ bản ghi liên kết qua trường “first”. |
+| **DR-108 Second is in Effect** | Trường “second is in effect” của mỗi firing có giá trị đúng khi bản ghi liên kết qua trường “second” là “in effect”. |
+| **DR-109 First Holds After Round1** | Trường “first holds after round1” của mỗi firing có giá trị đúng khi bản ghi liên kết qua trường “first” thỏa điều kiện “holds after round1”. |
+| **DR-110 Second Holds After Round1** | Trường “second holds after round1” của mỗi firing có giá trị đúng khi bản ghi liên kết qua trường “second” thỏa điều kiện “holds after round1”. |
+| **DR-111 First Holds After Round2** | Trường “first holds after round2” của mỗi firing có giá trị đúng khi bản ghi liên kết qua trường “first” thỏa điều kiện “holds after round2”. |
+| **DR-112 Second Holds After Round2** | Trường “second holds after round2” của mỗi firing có giá trị đúng khi bản ghi liên kết qua trường “second” thỏa điều kiện “holds after round2”. |
+| **DR-113 First Holds** | Trường “first holds” của mỗi firing có giá trị đúng khi bản ghi liên kết qua trường “first” thỏa điều kiện “holds”. |
+| **DR-114 Second Holds** | Trường “second holds” của mỗi firing có giá trị đúng khi bản ghi liên kết qua trường “second” thỏa điều kiện “holds”. |
+| **DR-115 Target Holds** | Trường “target holds” của mỗi firing có giá trị đúng khi bản ghi liên kết qua trường “target” thỏa điều kiện “holds”. |
+| **DR-116 Target Property** | Trường “target property” của mỗi firing được lấy từ bản ghi liên kết qua trường “target”. |
+| **DR-117 First Snap Position** | Trường “first snap position” của mỗi firing được lấy từ bản ghi liên kết qua trường “first”. |
+| **DR-118 Second Snap Position** | Trường “second snap position” của mỗi firing được lấy từ bản ghi liên kết qua trường “second”. |
+| **DR-119 Fired in Round1 Unit** | Trường “fired in round1 unit” của mỗi firing được xác định theo thứ tự ưu tiên sau:<br>1. 1, nếu tất cả các điều kiện sau đều đúng: cờ “rule enabled” được bật; cờ “first is in effect” được bật; và ít nhất một trong các điều kiện sau đúng: second để trống hoặc cờ “second is in effect” được bật;<br>2. trong mọi trường hợp còn lại, 0. |
+| **DR-120 Fired in Round2 Unit** | Trường “fired in round2 unit” của mỗi firing được xác định theo thứ tự ưu tiên sau:<br>1. 1, nếu tất cả các điều kiện sau đều đúng: cờ “rule enabled” được bật; cờ “first holds after round1” được bật; và ít nhất một trong các điều kiện sau đúng: second để trống hoặc cờ “second holds after round1” được bật;<br>2. trong mọi trường hợp còn lại, 0. |
+| **DR-121 Fired in Round3 Unit** | Trường “fired in round3 unit” của mỗi firing được xác định theo thứ tự ưu tiên sau:<br>1. 1, nếu tất cả các điều kiện sau đều đúng: cờ “rule enabled” được bật; cờ “first holds after round2” được bật; và ít nhất một trong các điều kiện sau đúng: second để trống hoặc cờ “second holds after round2” được bật;<br>2. trong mọi trường hợp còn lại, 0. |
+| **DR-122 Round One Single Fired Unit** | Trường “round one single fired unit” của mỗi firing được xác định theo thứ tự ưu tiên sau:<br>1. 1, nếu tất cả các điều kiện sau đều đúng: fired in round1 unit là 1 và second để trống;<br>2. trong mọi trường hợp còn lại, 0. |
+| **DR-123 Round One Order Key** | Trường “round one order key” của mỗi firing được tính bằng first sort order nhân 10 cộng kind sort order. |
+| **DR-124 Pending Unit** | Trường “pending unit” của mỗi firing được xác định theo thứ tự ưu tiên sau:<br>1. 1, nếu tất cả các điều kiện sau đều đúng: cờ “rule enabled” được bật; cờ “first holds” được bật; ít nhất một trong các điều kiện sau đúng: second để trống hoặc cờ “second holds” được bật; và cờ “target holds” không được bật;<br>2. trong mọi trường hợp còn lại, 0. |
+| **DR-125 Fired Unit** | Trường “fired unit” của mỗi firing có cùng giá trị với trường “fired in round3 unit” của chính firing đó. |
+| **DR-126 Round** | Trường “round” của mỗi firing được xác định theo thứ tự ưu tiên sau:<br>1. 1, nếu fired in round1 unit là 1;<br>2. 2, nếu fired in round2 unit là 1;<br>3. 3, nếu fired in round3 unit là 1;<br>4. trong mọi trường hợp còn lại, 0. |
+| **DR-127 Order Key** | Trường “order key” của mỗi firing được tính bằng round nhân 1000000000000000 cộng first snap position nhân 100000000 cộng kind sort order nhân 10000000 cộng 0 nếu second để trống, trong mọi trường hợp còn lại là second snap position. |
+| **DR-128 Is Chosen** | Mỗi firing được coi là “chosen” nếu tất cả các điều kiện sau đều đúng: fired unit là 1, cờ “target is conclusion” được bật và order key là target first fired order key. |
+| **DR-129 Card Text** | Trường “card text” của mỗi firing được xác định theo thứ tự ưu tiên sau:<br>1. “Worked out by the ”, tiếp theo là kind wording, tiếp theo là “ from “”, tiếp theo là first words, tiếp theo là “””, tiếp theo là “ and “”, tiếp theo là second words, tiếp theo là “”” nếu ít nhất một trong các điều kiện sau đúng: kind là “chain” hoặc kind là “transitive”, trong mọi trường hợp còn lại là “ and “”, tiếp theo là first property, tiếp theo là “ has domain ”, tiếp theo là first property domain class, tiếp theo là “”” nếu kind là “domain”, trong mọi trường hợp còn lại là “ and “”, tiếp theo là first property, tiếp theo là “ has range ”, tiếp theo là first property range class, tiếp theo là “”” nếu kind là “range”, trong mọi trường hợp còn lại là “ and “”, tiếp theo là first property, tiếp theo là “ is a subproperty of ”, tiếp theo là target property, tiếp theo là “””, tiếp theo là dấu chấm, nếu cờ “chosen” được bật;<br>2. trong mọi trường hợp còn lại, chuỗi rỗng. ⚠︎ máy móc <!-- rulespeak:reword --> |
+| **DR-130 Name** | Trường “name” của mỗi firing có cùng giá trị với trường “firing ID” của chính firing đó. |
+| **DR-131 Rule Enabled** | Trường “rule enabled” của mỗi disjoint check có giá trị đúng khi bản ghi liên kết qua trường “rule” là “enabled”. |
+| **DR-132 First Holds** | Trường “first holds” của mỗi disjoint check có giá trị đúng khi bản ghi liên kết qua trường “first” thỏa điều kiện “holds”. |
+| **DR-133 Second Holds** | Trường “second holds” của mỗi disjoint check có giá trị đúng khi bản ghi liên kết qua trường “second” thỏa điều kiện “holds”. |
+| **DR-134 Subject Label** | Trường “subject label” của mỗi disjoint check được lấy từ bản ghi liên kết qua trường “first”. |
+| **DR-135 Object Label** | Trường “object label” của mỗi disjoint check được lấy từ bản ghi liên kết qua trường “first”. |
+| **DR-136 Violation Unit** | Trường “violation unit” của mỗi disjoint check được xác định theo thứ tự ưu tiên sau:<br>1. 1, nếu tất cả các điều kiện sau đều đúng: cờ “rule enabled” được bật, cờ “first holds” được bật và cờ “second holds” được bật;<br>2. trong mọi trường hợp còn lại, 0. |
+| **DR-137 Alarm Text** | Trường “alarm text” của mỗi disjoint check được xác định theo thứ tự ưu tiên sau:<br>1. “Contradiction found. ”, tiếp theo là subject label, tiếp theo là “ is recorded as both parent and spouse of ”, tiếp theo là object label, tiếp theo là “. Check those facts and the selected disjoint rule.”, nếu violation unit là 1;<br>2. trong mọi trường hợp còn lại, chuỗi rỗng. |
+| **DR-138 Name** | Trường “name” của mỗi disjoint check có cùng giá trị với trường “disjoint check ID” của chính disjoint check đó. |
+| **DR-139 Name** | Trường “name” của mỗi vocabulary có cùng giá trị với trường “label” của chính vocabulary đó. |
+| **DR-140 Namespace** | Trường “namespace” của mỗi vocabulary link được lấy từ bản ghi liên kết qua trường “vocabulary”. |
+| **DR-141 Thing Label** | Trường “thing label” của mỗi vocabulary link được lấy từ bản ghi liên kết qua trường “thing”. |
+| **DR-142 Property Label** | Trường “property label” của mỗi vocabulary link được lấy từ bản ghi liên kết qua trường “property”. |
+| **DR-143 Curie** | Trường “curie” của mỗi vocabulary link được tính bằng vocabulary, tiếp theo là “:”, tiếp theo là local name. |
+| **DR-144 Term Label** | Trường “term label” của mỗi vocabulary link được xác định theo thứ tự ưu tiên sau:<br>1. property label, nếu thing để trống;<br>2. trong mọi trường hợp còn lại, thing label. |
+| **DR-145 Name** | Trường “name” của mỗi vocabulary link được tính bằng term label, tiếp theo là dấu cách, tiếp theo là relation, tiếp theo là dấu cách, tiếp theo là curie. |
+| **DR-146 Name** | Trường “name” của mỗi scenario có cùng giá trị với trường “label” của chính scenario đó. |
+| **DR-147 Graph Has Facts to Add** | Trường “graph has facts to add” của mỗi scenario có giá trị đúng khi bản ghi liên kết qua trường “graph” có “facts to add”. |
+| **DR-148 Is Available** | Mỗi scenario được coi là “available” nếu ít nhất một trong các điều kiện sau đúng: fact baseline khác “next” hoặc cờ “graph has facts to add” được bật. |
+| **DR-149 Name** | Trường “name” của mỗi scenario fact change có cùng giá trị với trường “scenario fact change ID” của chính scenario fact change đó. |
+| **DR-150 Name** | Trường “name” của mỗi scenario rule setting có cùng giá trị với trường “scenario rule setting ID” của chính scenario rule setting đó. |
+| **DR-151 Name** | Trường “name” của mỗi scenario pick có cùng giá trị với trường “scenario pick ID” của chính scenario pick đó. |
+| **DR-152 Name** | Trường “name” của mỗi scenario departure có cùng giá trị với trường “scenario departure ID” của chính scenario departure đó. |
+| **DR-153 Name** | Trường “name” của mỗi node layout có cùng giá trị với trường “node layout ID” của chính node layout đó. |
+| **DR-154 Name** | Trường “name” của mỗi layout slot có cùng giá trị với trường “layout slot ID” của chính layout slot đó. |
+| **DR-155 Name** | Trường “name” của mỗi page text có cùng giá trị với trường “page text ID” của chính page text đó. |
+| **DR-156 Name** | Trường “name” của mỗi engine có cùng giá trị với trường “label” của chính engine đó. |
+| **DR-157 Name** | Trường “name” của mỗi rulebook tool có cùng giá trị với trường “label” của chính rulebook tool đó. |
+| **DR-158 Name** | Trường “name” của mỗi stop có cùng giá trị với trường “label” của chính stop đó. |
+| **DR-159 Name** | Trường “name” của mỗi rulebook version được tính bằng “v”, tiếp theo là number. |
+| **DR-160 Name** | Trường “name” của mỗi rulebook edit được tính bằng table name, tiếp theo là dấu cách, tiếp theo là row key. |
 
 ## 5 Truy vết đến lược đồ
 
@@ -1360,6 +1417,7 @@ cùng một logic mà bộ quy tắc lưu trữ, được viết cho người đ
 | **Statements.ObjectLabel** | tra cứu | `Lookup(Things.Label via ObjectThing)` |
 | **Statements.PropertyDatatype** | tra cứu | `Lookup(Properties.Datatype via Property)` |
 | **Statements.PropertyHasOneCurrentValue** | tra cứu | `Lookup(Properties.HasOneCurrentValue via Property)` |
+| **Statements.PropertyIsOutOfOntology** | tra cứu | `Lookup(Properties.IsOutOfOntology via Property)` |
 | **Statements.PropertyDomainClass** | tra cứu | `Lookup(Properties.DomainClass via Property)` |
 | **Statements.PropertyRangeClass** | tra cứu | `Lookup(Properties.RangeClass via Property)` |
 | **Statements.LiteralQuote** | tra cứu | `Lookup(Graphs.LiteralQuote via Graph)` |
@@ -1375,7 +1433,7 @@ cùng một logic mà bộ quy tắc lưu trữ, được viết cho người đ
 | **Statements.SubjectPropertyKey** | công thức | `Concat(Subject, "\|", Property)` |
 | **Statements.LatestSiblingActivationSeq** | tổng hợp | `Max(Statements.ActivationSeq via SubjectPropertyKey)` |
 | **Statements.IsInEffectWhenStated** | công thức | `And(ActivationSeq > 0, Or(Not(PropertyHasOneCurrentValue), ActivationSeq = LatestSiblingActivationSeq))` |
-| **Statements.IsInEffect** | công thức | `And(IsStated, Or(Not(PropertyHasOneCurrentValue), ActivationSeq = LatestSiblingActivationSeq))` |
+| **Statements.IsInEffect** | công thức | `And(IsStated, Not(PropertyIsOutOfOntology), Or(Not(PropertyHasOneCurrentValue), ActivationSeq = LatestSiblingActivationSeq))` |
 | **Statements.ListedUnit** | công thức | `If(IsListed, 1, 0)` |
 | **Statements.InEffectUnit** | công thức | `If(IsInEffect, 1, 0)` |
 | **Statements.ListedOffUnit** | công thức | `If(And(IsListed, Not(IsInEffect)), 1, 0)` |
@@ -1467,6 +1525,8 @@ cùng một logic mà bộ quy tắc lưu trữ, được viết cho người đ
 | **Scenarios.IsAvailable** | công thức | `Or(FactBaseline <> "next", GraphHasFactsToAdd)` |
 | **ScenarioFactChanges.Name** | công thức | `ScenarioFactChangeId` |
 | **ScenarioRuleSettings.Name** | công thức | `ScenarioRuleSettingId` |
+| **ScenarioPicks.Name** | công thức | `ScenarioPickId` |
+| **ScenarioDepartures.Name** | công thức | `ScenarioDepartureId` |
 | **NodeLayouts.Name** | công thức | `NodeLayoutId` |
 | **LayoutSlots.Name** | công thức | `LayoutSlotId` |
 | **PageTexts.Name** | công thức | `PageTextId` |

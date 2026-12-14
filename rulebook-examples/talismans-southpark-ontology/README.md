@@ -93,7 +93,7 @@ conclusions (`node --test testing/app/two-rulebooks.test.mjs`).
 
 ## For ontologists
 
-This is a small ontology (seven individuals, three classes, eleven properties) held as data in one rulebook. Every
+This is a small ontology (eight individuals, three classes, fifteen properties) held as data in one rulebook. Every
 conclusion is computed by formulas over those rows, and the ontology itself is also written as OWL 2 by a tool, so
 that a reasoner you already trust can be asked the same questions. It is offered for review: this section says how it
 maps to OWL and RDF, how it reasons, how that was checked against HermiT, and where it stops.
@@ -304,8 +304,8 @@ things were added, each marked as an addition wherever it shows, and each switch
   individuals, and a rule application for each way an axiom could conclude one: the grounding is a hundred lines of
   code, the inference is formulas. It reads only the things, properties and axioms and decides nothing about which
   facts hold, and a test holds the committed rows to it.
-- **It does not scale, and is not meant to.** Seven individuals are 319 candidate facts and 724 rule applications; an
-  eighth adds 101 and 351. The count grows with the cube of the cast for each chain and each transitive property.
+- **It does not scale, and is not meant to.** Eight individuals are 486 candidate facts and 1197 rule applications; a
+  ninth adds 131 and 481. The count grows with the cube of the cast for each chain and each transitive property.
   The rulebook file is 2 MB because the build bakes every computed value of every candidate into it (the answer key
   the conformance harness grades against); its stored rows are a quarter of that. This is a teaching ontology.
 - **One shared state.** Everyone using a running app sees and changes the same rows.
@@ -634,7 +634,7 @@ it is a row of `Firings`, and every pair the disjoint rule watches is a row of
 rows come from: the rulebook's own candidates are exactly what it produces for the seed
 cast (a test checks this), and the app calls it when a thing, a literal value, a property
 or an axiom is added or removed (after an edit to the file itself, `node tools/sync-candidates.mjs`
-does). An eighth name adds 101 candidate facts and 351 ways to conclude them; the count grows with
+does). A ninth name adds 131 candidate facts and 481 ways to conclude them; the count grows with
 the cube of the cast, once for the property chain and once for each transitive property.
 
 ## How the model works
@@ -644,16 +644,16 @@ the cube of the cast, once for the property chain and once for each transitive p
 | `Graphs` | 1 | Wording variables and totals, and the next numbers a write needs |
 | `Rules` | 8 | Inverse, Symmetric, Property chain, Domain and range, Disjoint, and the three this rebuild added (`IsAddition`): Subproperty, Transitive, Subclass; `IsEnabled` is the checkbox |
 | `FiringKinds` | 9 | How each rule names itself on a conclusion card |
-| `Things` | 10 | The individuals and classes; a new name becomes a row here |
-| `Portraits`, `PortraitAliases` | 13, 32 | Her Fandom portraits and the names each answers to |
-| `Properties`, `PropertyAxioms` | 11, 5 | Her ten properties and `isAncestorOf`, and the axioms between them (inverse, subproperty, chain, disjoint) that the rules read |
+| `Things` | 11 | The individuals and classes; a new name becomes a row here |
+| `Portraits`, `PortraitAliases` | 14, 32 | Her Fandom portraits and the names each answers to |
+| `Properties`, `PropertyAxioms` | 15, 5 | Her ten properties, `isAncestorOf`, and four of this rebuild's for the street (`hasFavoriteColor`: the color the outside of a person's picture is drawn in; `hasAddress`: a physical mailing address, which adds a house with it to the street for whoever says it; `isJuggler`: true for the one who puts on a clown hat and juggles beside the park each afternoon; `isSiblingOf`: siblings who live in one house fight each night), each in the town's ontology or not (`IsDefined`: taken out, its facts are kept and none is in effect), and the axioms between them (inverse, subproperty, chain, disjoint) that the rules read |
 | `Vocabularies`, `VocabularyLinks` | 4, 17 | The outside vocabularies, and which term IS or is linked to which of theirs |
-| `Statements` | 319 | Every fact the page can state or conclude about the cast; `IsStated` is the checkbox |
-| `Firings` | 724 | Every way a rule could conclude a fact, and the round it fires in; the first one in her reasoner's order is the card shown |
-| `DisjointChecks` | 42 | Every pair the disjoint rule watches |
-| `Scenarios`, `ScenarioFactChanges`, `ScenarioRuleSettings` | 8, 6, 24 | Her seven buttons, and the header's Start blank |
+| `Statements` | 486 | Every fact the page can state or conclude about the cast; `IsStated` is the checkbox |
+| `Firings` | 1197 | Every way a rule could conclude a fact, and the round it fires in; the first one in her reasoner's order is the card shown |
+| `DisjointChecks` | 56 | Every pair the disjoint rule watches |
+| `Scenarios`, `ScenarioFactChanges`, `ScenarioRuleSettings`, `ScenarioPicks`, `ScenarioDepartures` | 11, 6, 24, 14, 1 | Her seven buttons, the header's Start blank, and the town's three templates in the Town pop-up: the full town (everything on), the basic town (her family) and the empty town (nobody, nothing on). A template has a `PicksDefault` (what a relationship, rule or defined class with no row is) and lists in `ScenarioPicks` only what differs from it, so a relationship added later is in the full town and out of the others with no template edited |
 | `NodeLayouts`, `LayoutSlots` | 28, 8 | Where the graph draws each node |
-| `PageTexts` | about 390 | Every string on the page and in the admin |
+| `PageTexts` | about 440 | Every string on the page and in the admin |
 | `Engines`, `RulebookTools` | 3, 28 | The engine switcher and each form's tools |
 | `RulebookEdits` | 0 | The record of the edits since the rows were last a saved version, kept in the app's database so Undo and Redo go change by change (like `RulebookVersions`, no part of the town) |
 | `Stops` | 10 | The line of stops the app opens on: each form the rulebook is shown in, the page its left side shows and the file it has |

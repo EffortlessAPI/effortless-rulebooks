@@ -137,7 +137,7 @@ test('the town graph: drag a person onto another to link them, click the link to
   const centre = (id) => `(() => { const r = document.querySelector('#graph [data-node="${id}"] circle.shape').getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; })()`;
   const fire = (type, at, target) => `(() => { const [x, y] = ${at}; document.querySelector('${target}').dispatchEvent(new PointerEvent('${type}', { bubbles: true, clientX: x, clientY: y, pointerId: 1, button: 0 })); })()`;
   try {
-    await page.until(`document.querySelectorAll('#graph [data-node]').length === 7`, 'the graph has its seven people');
+    await page.until(`document.querySelectorAll('#graph [data-node]').length === 8`, 'the graph has its eight individuals');
     const kyle = centre('Kyle'), shelly = centre('Shelly');
     await page.run(fire('pointerdown', kyle, '#graph [data-node="Kyle"] circle.shape'));
     await page.run(fire('pointermove', `(() => { const [x, y] = ${kyle}; return [x + 30, y + 30]; })()`, '#graph'));

@@ -56,11 +56,11 @@ for (const engine of ['typescript', 'postgres', 'owl']) {
       assert.equal(view.changes.total, 0);
       assert.deepEqual(Object.keys(view.concepts).filter((k) => view.concepts[k].schema),
         ['__meta__', 'Things', 'Person', 'School', 'Student', 'isParentOf', 'isChildOf', 'isSpouseOf', 'isFriendOf', 'attends', 'hasAge',
-          'isGrandparentOf', 'isAncestorOf', 'Portraits', 'ERBTables', 'ERBFields']);
+          'isGrandparentOf', 'isAncestorOf', 'isSiblingOf', 'Portraits', 'ERBTables', 'ERBFields']);
       assert.deepEqual([role(view, 'Things'), role(view, 'Person'), role(view, 'isParentOf'), role(view, 'hasAge'), role(view, 'ERBTables')],
         ['individuals', 'class', 'relationship', 'values', 'attributes']);
       assert.deepEqual(rows(view, 'isParentOf').map((r) => `${r.Subject}>${r.Object}`), ['Marvin>Randy', 'Randy>Stan', 'Randy>Shelly']);
-      assert.deepEqual(row(view, 'Person', 'Stan'), { PersonId: 'Stan', Thing: 'Stan', IsAsserted: true });
+      assert.deepEqual(row(view, 'Person', 'Stan'), { PersonId: 'Stan', Thing: 'Stan', IsAsserted: true, hasFavoriteColor: 'royalblue', hasAddress: '102 Main St', isJuggler: null });   // the street's three: a color, a physical address and juggling (Shelly juggles)
       // The domain of hasGradeLevel and hasRole is Student (this rebuild's swap; her page's is Person), so their columns are Student's.
       assert.deepEqual(row(view, 'Student', 'Stan'), { StudentId: 'Stan', Thing: 'Stan', IsAsserted: false, hasGradeLevel: 4, hasRole: 'Student' });
       const parent = row(view, 'ERBTables', 'isParentOf');
@@ -101,6 +101,7 @@ for (const engine of ['typescript', 'postgres', 'owl']) {
       page = await api('GET', '/api/page');
       assert.ok(page.properties.some((p) => p.label === 'performs at'), 'the Add fact form offers the new property');
       assert.ok(facts(page).includes('Kyle performs at Lollapalooza'));
+      page = (await api('POST', '/api/rules/domain/switch', { on: false })).page;      // (the seed has it on)
       assert.ok(!conclusions(page).includes('Lollapalooza is a Concert'), 'with the rule off the page concludes nothing');
       page = (await api('POST', '/api/rules/domain/switch', { on: true })).page;
       assert.ok(conclusions(page).includes('Lollapalooza is a Concert'), 'the domain and range rule reads the new range');
@@ -108,33 +109,33 @@ for (const engine of ['typescript', 'postgres', 'owl']) {
 
       // 4. Symmetric is a cell of ERBTables: a new relationship made symmetric, and the rule reads it.
       r = await edit(
-        { op: 'addProperty', name: 'isSiblingOf', label: 'is sibling of' },
-        { op: 'patch', table: 'ERBTables', key: 'isSiblingOf', values: { IsSymmetric: true } },
-        { op: 'insert', table: 'isSiblingOf', values: { Subject: 'Stan', Object: 'Shelly' } });
+        { op: 'addProperty', name: 'isCousinOf', label: 'is cousin of' },
+        { op: 'patch', table: 'ERBTables', key: 'isCousinOf', values: { IsSymmetric: true } },
+        { op: 'insert', table: 'isCousinOf', values: { Subject: 'Stan', Object: 'Shelly' } });
       page = (await api('POST', '/api/rules/symmetric/switch', { on: true })).page;
-      assert.ok(conclusions(page).includes('Shelly is sibling of Stan'));
-      r = await edit({ op: 'patch', table: 'ERBTables', key: 'isSiblingOf', values: { IsSymmetric: false } });
+      assert.ok(conclusions(page).includes('Shelly is cousin of Stan'));
+      r = await edit({ op: 'patch', table: 'ERBTables', key: 'isCousinOf', values: { IsSymmetric: false } });
       page = await api('GET', '/api/page');
-      assert.ok(!conclusions(page).includes('Shelly is sibling of Stan'), 'no longer symmetric');
+      assert.ok(!conclusions(page).includes('Shelly is cousin of Stan'), 'no longer symmetric');
       await api('POST', '/api/rules/symmetric/switch', { on: false });
 
-      // 4b. The two axioms this rebuild added, made from the concept form like the others: a sibling is a kind of
+      // 4b. The two axioms this rebuild added, made from the concept form like the others: a cousin is a kind of
       // relative, and being a relative carries along itself.
       r = await edit(
         { op: 'addProperty', name: 'isRelativeOf', label: 'is relative of' },
-        { op: 'patch', table: 'ERBTables', key: 'isSiblingOf', values: { SubPropertyOf: 'isRelativeOf' } },
+        { op: 'patch', table: 'ERBTables', key: 'isCousinOf', values: { SubPropertyOf: 'isRelativeOf' } },
         { op: 'patch', table: 'ERBTables', key: 'isRelativeOf', values: { IsTransitive: true } },
         { op: 'insert', table: 'isRelativeOf', values: { Subject: 'Shelly', Object: 'Butters' } });
-      assert.deepEqual([row(r, 'ERBTables', 'isSiblingOf').SubPropertyOf, row(r, 'ERBTables', 'isRelativeOf').IsTransitive], ['isRelativeOf', true]);
+      assert.deepEqual([row(r, 'ERBTables', 'isCousinOf').SubPropertyOf, row(r, 'ERBTables', 'isRelativeOf').IsTransitive], ['isRelativeOf', true]);
       await api('POST', '/api/rules/subproperty/switch', { on: true });
       page = (await api('POST', '/api/rules/transitive/switch', { on: true })).page;
-      assert.ok(conclusions(page).includes('Stan is relative of Shelly'), 'a sibling is a relative');
+      assert.ok(conclusions(page).includes('Stan is relative of Shelly'), 'a cousin is a relative');
       assert.ok(conclusions(page).includes('Stan is relative of Butters'), 'and a relative of a relative is one');
       assert.equal(page.graph.is_complete, true);
-      r = await edit({ op: 'patch', table: 'ERBTables', key: 'isSiblingOf', values: { SubPropertyOf: null } });
+      r = await edit({ op: 'patch', table: 'ERBTables', key: 'isCousinOf', values: { SubPropertyOf: null } });
       page = await api('GET', '/api/page');
       assert.ok(!conclusions(page).includes('Stan is relative of Shelly'), 'no longer a kind of relative');
-      await assert.rejects(() => edit({ op: 'patch', table: 'ERBTables', key: 'isSiblingOf', values: { SubPropertyOf: 'isSiblingOf' } }), /a broader property is another property/);
+      await assert.rejects(() => edit({ op: 'patch', table: 'ERBTables', key: 'isCousinOf', values: { SubPropertyOf: 'isCousinOf' } }), /a broader property is another property/);
       await api('POST', '/api/rules/subproperty/switch', { on: false });
       await api('POST', '/api/rules/transitive/switch', { on: false });
 

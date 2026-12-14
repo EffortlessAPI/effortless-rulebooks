@@ -13,7 +13,10 @@ _Jessica Talisman's South Park ontology as an ordinary rulebook: Schema, Data, L
 | **Reasoning** | The one world the rules reason over, and the switch of each rule: her five, and the two this rebuild added (Subproperty and Transitive). Every table links here, so each rule's switch is one lookup away from the field it gates, and every count of the world rolls up to this row. | — |
 | Name | 与 label 相同。 | _The world's name._ |
 | Label | 一个已定义的属性。 | _The name the page shows._ |
-| Big School At Least | 一个已定义的属性。 | _A setting of the town: a school with at least this many students is a big school._ |
+| Big School Min Size | 一个已定义的属性。 | _A setting of the town: a school with at least this many students is a big school._ |
+| Big School is on | 当空字符串时为真。 | _The switch of the defined class Big school. Off, no school is big, whatever the count: the facts stay._ |
+| Big School Student is on | 当空字符串时为真。 | _The switch of the defined class At a big school (BigSchoolStudent). Off, nobody is at a big school._ |
+| Empty Building is on | 当空字符串时为真。 | _The switch of the defined class Empty building, the town's own (closed world: a school nobody attends). Off, no building is empty._ |
 | Inverse is on | 当空字符串时为真。 | _Her Inverse rule: a parenthood stated from one end is also true from the other._ |
 | Symmetric is on | 当空字符串时为真。 | _Her Symmetric rule: a marriage or a friendship is true for both people._ |
 | Chain is on | 当空字符串时为真。 | _Her Property chain rule: a parent of a parent is a grandparent._ |
@@ -63,9 +66,9 @@ _Jessica Talisman's South Park ontology as an ordinary rulebook: Schema, Data, L
 <details open>
 <summary>示例数据</summary>
 
-| Name ƒ | Label | Big School At Least | Inverse is on | Symmetric is on | Chain is on | Domain Range is on | Disjoint is on | Subproperty is on | Transitive is on | Subclass is on | Count of People ƒ | Count of Schools ƒ | Count of Stated Parent of ƒ | Count of Stated Child of ƒ | Count of Stated Marriages ƒ | Count of Stated Friendships ƒ | Count of Stated Enrollments ƒ | Count of Stated Individual Facts ƒ | Count of Current Grade Levels ƒ | Count of Current Roles ƒ | Count of Other Facts ƒ | Count of Stated Ancestries ƒ | Count of Stated Facts ƒ | Count of Child of Conclusions ƒ | Count of Parent of Conclusions ƒ | Count of Mirrored Marriages ƒ | Count of Mirrored Friendships ƒ | Count of Mirrored Other Facts ƒ | Count of Grandparent Conclusions ƒ | Count of Person Conclusions ƒ | Count of Student Conclusions ƒ | Count of School Conclusions ƒ | Count of Ancestors From Parenthoods ƒ | Count of Ancestors Through Others ƒ | Count of Conclusions ƒ | Count of Contradictions ƒ | Count of Person Schools ƒ | Count of Axiom Violations ƒ | Count of Self Friendships ƒ | Count of Self Marriages ƒ | Count of Reversed Parenthoods ƒ | Count of Self Parenthoods ƒ | Count of Big Schools ƒ | Is Consistent ƒ | Count of Pending Ancestries ƒ | Is Complete ƒ | Summary ƒ |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| South Park | South Park | 3 | true | true | false | true | false | false | false | false | 1 | 1 | 3 | 0 | 1 | 1 | 1 | 2 | 1 | 1 | 0 | 0 | 10 | 3 | 0 | 1 | 1 | 0 | 0 | 0 | 1 | 1 | 0 | 0 | 7 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | true | 0 | true | 10 stated facts, 7 conclusions, 0 contradictions |
+| Name ƒ | Label | Big School Min Size | Big School is on | Big School Student is on | Empty Building is on | Inverse is on | Symmetric is on | Chain is on | Domain Range is on | Disjoint is on | Subproperty is on | Transitive is on | Subclass is on | Count of People ƒ | Count of Schools ƒ | Count of Stated Parent of ƒ | Count of Stated Child of ƒ | Count of Stated Marriages ƒ | Count of Stated Friendships ƒ | Count of Stated Enrollments ƒ | Count of Stated Individual Facts ƒ | Count of Current Grade Levels ƒ | Count of Current Roles ƒ | Count of Other Facts ƒ | Count of Stated Ancestries ƒ | Count of Stated Facts ƒ | Count of Child of Conclusions ƒ | Count of Parent of Conclusions ƒ | Count of Mirrored Marriages ƒ | Count of Mirrored Friendships ƒ | Count of Mirrored Other Facts ƒ | Count of Grandparent Conclusions ƒ | Count of Person Conclusions ƒ | Count of Student Conclusions ƒ | Count of School Conclusions ƒ | Count of Ancestors From Parenthoods ƒ | Count of Ancestors Through Others ƒ | Count of Conclusions ƒ | Count of Contradictions ƒ | Count of Person Schools ƒ | Count of Axiom Violations ƒ | Count of Self Friendships ƒ | Count of Self Marriages ƒ | Count of Reversed Parenthoods ƒ | Count of Self Parenthoods ƒ | Count of Big Schools ƒ | Is Consistent ƒ | Count of Pending Ancestries ƒ | Is Complete ƒ | Summary ƒ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| South Park | South Park | 2 | true | true | true | true | true | true | true | true | true | true | true | 1 | 2 | 3 | 0 | 1 | 1 | 1 | 3 | 1 | 1 | 11 | 0 | 22 | 3 | 0 | 1 | 1 | 1 | 2 | 0 | 1 | 1 | 3 | 2 | 15 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | true | 0 | true | 22 stated facts, 15 conclusions, 0 contradictions |
 
 _ƒ 表示计算列。_
 
@@ -150,21 +153,24 @@ _ƒ 表示计算列。_
 | Stated Friend Count | 与individual相关的“friendships”的数量。 | _Friendships this individual stated._ |
 | Mirrored Friend Count | Individual的“friendships”中是“Mirror is Concluded”的数量。 | _Friendships stated by the other friend that the Symmetric rule mirrors to this one._ |
 | Friend Count | 按 stated friend count加mirrored friend count 计算。 | _The is friend of links this individual's card lists: the friendships it stated, and those stated by the other friend that the Symmetric rule concludes for it._ |
-| Big School At Least | 取自所关联的“reasoning”。 | _The town's setting BigSchoolAtLeast, from the one Reasoning row._ |
-| Is Big School | 当以下全部成立:标志“school”已设置且student count不小于big school at least时为真。 | _A big school: a school with at least as many students as the town's setting (each who attends it is a Student, by the domain of attends). Open world: TRUE, or not known._ |
-| Is Empty Building | 当以下全部成立:标志“school”已设置且student count为0时为真。 | _An empty building: a school nobody attends. Defined by the town from what is stated, so it follows the students, and never stated._ |
+| Big School Min Size | 取自所关联的“reasoning”。 | _The town's setting BigSchoolMinSize, from the one Reasoning row._ |
+| Big School is on | 当所关联的“reasoning”是“On”时为真。 | _Whether the class Big school is switched on, from the one Reasoning row._ |
+| Big School Student is on | 当所关联的“reasoning”是“On”时为真。 | _Whether the class At a big school is switched on, from the one Reasoning row._ |
+| Empty Building is on | 当所关联的“reasoning”是“On”时为真。 | _Whether the class Empty building is switched on, from the one Reasoning row._ |
+| Is Big School | 当以下全部成立:标志“big school is on”已设置、标志“school”已设置,且student count不小于big school min size时为真。 | _A big school: a school with at least as many students as the town's setting (each who attends it is a Student, by the domain of attends). Open world: TRUE, or not known. Switched off as a class by the one Reasoning row (BigSchoolIsOn): then never TRUE._ |
+| Is Empty Building | 当以下全部成立:标志“empty building is on”已设置、标志“school”已设置,且student count为0时为真。 | _An empty building: a school nobody attends. Defined by the town from what is stated, so it follows the students, and never stated. Switched off as a class by the one Reasoning row (EmptyBuildingIsOn): then never TRUE._ |
 | Big School Enrollment Count | Individual的“enrollments”中是“School is Big”的数量。 | _How many big schools this individual attends._ |
-| Attends Big School | 当big school enrollment count大于0时为真。 | _Attends at least one big school._ |
+| Attends Big School | 当以下全部成立:标志“big school student is on”已设置且big school enrollment count大于0时为真。 | _Attends at least one big school. Switched off as a class by the one Reasoning row (BigSchoolStudentIsOn): then never TRUE._ |
 | Is Person and School | 当以下全部成立:以下至少一项成立:标志“person”已设置或标志“student”已设置且标志“school”已设置时为真。 | _A contradiction: nothing is both a person and a school (the classes are disjoint, and a Student is a kind of Person, so a student that is a school counts too)._ |
 
 <details open>
 <summary>示例数据</summary>
 
-| Name ƒ | Label | Sort Order | Portrait Image ƒ | Portrait Name ƒ | Portrait Page ƒ | Symmetric is on ƒ | Domain Range is on ƒ | Subclass is on ƒ | Is Asserted Person | Is Asserted School | Is Asserted Student | Age | Has Age ƒ | Stated Fact Count ƒ | Count of Grade Level Records ƒ | Latest Grade Level Seq ƒ | Latest Grade Level Record ƒ | Has Grade Level ƒ | Current Grade Level Record ƒ | Grade Level ƒ | Count of Role Records ƒ | Latest Role Seq ƒ | Latest Role Record ƒ | Has Role ƒ | Current Role Record ƒ | Role ƒ | School Count ƒ | Student Count ƒ | Has Student Evidence ƒ | Is Student by Domain ƒ | Is Student ƒ | Is Student Concluded ƒ | Is Person by Subclass ƒ | Is Person ƒ | Is Person Concluded ƒ | Is School by Range ƒ | Is School ƒ | Is School Concluded ƒ | Classes ƒ | Child Count ƒ | Parent Count ƒ | Grandchild Count ƒ | Grandparent Count ƒ | Descendant Count ƒ | Ancestor Count ƒ | Stated Spouse Count ƒ | Mirrored Spouse Count ƒ | Spouse Count ƒ | Stated Friend Count ƒ | Mirrored Friend Count ƒ | Friend Count ƒ | Big School At Least ƒ | Is Big School ƒ | Is Empty Building ƒ | Big School Enrollment Count ƒ | Attends Big School ƒ | Is Person and School ƒ |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Marvin | Marvin | 1 | https://static.wikia.nocookie.net/southpark/images/d/db/Marsh-family-grandpa-marsh-w-purple-blanket.png/revision/latest | Marvin Marsh | https://southpark.fandom.com/wiki/Marvin_Marsh | true | true | false | false | false | false | — | false | 0 | 0 | 0 | — | — | — | — | 0 | 0 | — | — | — | — | 0 | 0 | false | false | — | — | false | — | — | false | — | — | — | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 3 | — | — | 0 | — | — |
-| Randy | Randy | 2 | https://static.wikia.nocookie.net/southparkfanon/images/d/d6/Randy_Marsh.png/revision/latest | Randy Marsh | https://southpark.fandom.com/wiki/Randy_Marsh | true | true | false | false | false | false | — | false | 0 | 0 | 0 | — | — | — | — | 0 | 0 | — | — | — | — | 0 | 0 | false | false | — | — | false | — | — | false | — | — | — | 2 | 1 | 0 | 0 | 0 | 0 | 1 | 0 | 1 | 0 | 0 | 0 | 3 | — | — | 0 | — | — |
-| Stan | Stan | 3 | https://static.wikia.nocookie.net/southpark/images/c/c6/Stan-marsh-0.png/revision/latest | Stan Marsh | https://southpark.fandom.com/wiki/Stan_Marsh | true | true | false | true | false | false | 10 | true | 2 | 1 | 8 | Stan\|hasGradeLevel\|8 | true | Stan\|hasGradeLevel\|8 | 4 | 1 | 9 | Stan\|hasRole\|9 | true | Stan\|hasRole\|9 | Student | 1 | 0 | true | true | true | true | false | true | — | false | — | — | Person, Student | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 1 | 3 | — | — | 0 | — | — |
+| Name ƒ | Label | Sort Order | Portrait Image ƒ | Portrait Name ƒ | Portrait Page ƒ | Symmetric is on ƒ | Domain Range is on ƒ | Subclass is on ƒ | Is Asserted Person | Is Asserted School | Is Asserted Student | Age | Has Age ƒ | Stated Fact Count ƒ | Count of Grade Level Records ƒ | Latest Grade Level Seq ƒ | Latest Grade Level Record ƒ | Has Grade Level ƒ | Current Grade Level Record ƒ | Grade Level ƒ | Count of Role Records ƒ | Latest Role Seq ƒ | Latest Role Record ƒ | Has Role ƒ | Current Role Record ƒ | Role ƒ | School Count ƒ | Student Count ƒ | Has Student Evidence ƒ | Is Student by Domain ƒ | Is Student ƒ | Is Student Concluded ƒ | Is Person by Subclass ƒ | Is Person ƒ | Is Person Concluded ƒ | Is School by Range ƒ | Is School ƒ | Is School Concluded ƒ | Classes ƒ | Child Count ƒ | Parent Count ƒ | Grandchild Count ƒ | Grandparent Count ƒ | Descendant Count ƒ | Ancestor Count ƒ | Stated Spouse Count ƒ | Mirrored Spouse Count ƒ | Spouse Count ƒ | Stated Friend Count ƒ | Mirrored Friend Count ƒ | Friend Count ƒ | Big School Min Size ƒ | Big School is on ƒ | Big School Student is on ƒ | Empty Building is on ƒ | Is Big School ƒ | Is Empty Building ƒ | Big School Enrollment Count ƒ | Attends Big School ƒ | Is Person and School ƒ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Marvin | Marvin | 1 | https://static.wikia.nocookie.net/southpark/images/d/db/Marsh-family-grandpa-marsh-w-purple-blanket.png/revision/latest | Marvin Marsh | https://southpark.fandom.com/wiki/Marvin_Marsh | true | true | true | false | false | false | — | false | 0 | 0 | 0 | — | — | — | — | 0 | 0 | — | — | — | — | 0 | 0 | false | false | — | — | false | — | — | false | — | — | — | 1 | 0 | 2 | 0 | 3 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 2 | true | true | true | — | — | 0 | — | — |
+| Randy | Randy | 2 | https://static.wikia.nocookie.net/southparkfanon/images/d/d6/Randy_Marsh.png/revision/latest | Randy Marsh | https://southpark.fandom.com/wiki/Randy_Marsh | true | true | true | false | false | false | — | false | 0 | 0 | 0 | — | — | — | — | 0 | 0 | — | — | — | — | 0 | 0 | false | false | — | — | false | — | — | false | — | — | — | 2 | 1 | 0 | 0 | 2 | 1 | 1 | 0 | 1 | 0 | 0 | 0 | 2 | true | true | true | — | — | 0 | — | — |
+| Stan | Stan | 3 | https://static.wikia.nocookie.net/southpark/images/c/c6/Stan-marsh-0.png/revision/latest | Stan Marsh | https://southpark.fandom.com/wiki/Stan_Marsh | true | true | true | true | false | false | 10 | true | 2 | 1 | 8 | Stan\|hasGradeLevel\|8 | true | Stan\|hasGradeLevel\|8 | 4 | 1 | 9 | Stan\|hasRole\|9 | true | Stan\|hasRole\|9 | Student | 1 | 0 | true | true | true | true | true | true | — | false | — | — | Person, Student | 0 | 1 | 0 | 1 | 0 | 2 | 0 | 0 | 0 | 1 | 0 | 1 | 2 | true | true | true | — | — | 0 | — | — |
 
 _ƒ 表示计算列。_
 
@@ -203,9 +209,9 @@ _ƒ 表示计算列。_
 
 | Name ƒ | Is Stated As Parent of | Is Stated As Child of | Parent Label ƒ | Child Label ƒ | Inverse is on ƒ | Symmetric is on ƒ | Disjoint is on ƒ | Parent of Holds ƒ | Child of Holds ƒ | Parent of is Concluded ƒ | Child of is Concluded ƒ | Parent Child Key ƒ | Child Parent Key ƒ | Spouse As Stated Count ƒ | Spouse As Mirrored Count ƒ | Parent is Spouse of Child ƒ | Is Contradiction ƒ | Is Self Link ƒ | Reverse Row Count ƒ | Is Reversed ƒ |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Marvin is parent of Randy | true | false | Marvin | Randy | true | true | false | true | true | — | true | Marvin\|Randy | Randy\|Marvin | 0 | 0 | false | — | — | 0 | — |
-| Randy is parent of Stan | true | false | Randy | Stan | true | true | false | true | true | — | true | Randy\|Stan | Stan\|Randy | 0 | 0 | false | — | — | 0 | — |
-| Randy is parent of Shelly | true | false | Randy | Shelly | true | true | false | true | true | — | true | Randy\|Shelly | Shelly\|Randy | 0 | 0 | false | — | — | 0 | — |
+| Marvin is parent of Randy | true | false | Marvin | Randy | true | true | true | true | true | — | true | Marvin\|Randy | Randy\|Marvin | 0 | 0 | false | — | — | 0 | — |
+| Randy is parent of Stan | true | false | Randy | Stan | true | true | true | true | true | — | true | Randy\|Stan | Stan\|Randy | 0 | 0 | false | — | — | 0 | — |
+| Randy is parent of Shelly | true | false | Randy | Shelly | true | true | true | true | true | — | true | Randy\|Shelly | Shelly\|Randy | 0 | 0 | false | — | — | 0 | — |
 
 _ƒ 表示计算列。_
 
@@ -318,9 +324,9 @@ _ƒ 表示计算列。_
 
 | Name ƒ | Path Number | Grandparent ƒ | Upper Child ƒ | Lower Parent ƒ | Grandchild ƒ | Grandparent Label ƒ | Grandchild Label ƒ | Upper Holds ƒ | Lower Holds ƒ | Links ƒ | Chain is on ƒ | Holds ƒ | Holds Unit ƒ | Pair Key ƒ | First Holding Path ƒ | Is Concluded ƒ |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Marvin is grandparent of Stan | 2 | Marvin | Randy | Randy | Stan | Marvin | Stan | true | true | true | false | — | 0 | Marvin\|isGrandparentOf\|Stan | 0 | — |
-| Marvin is grandparent of Shelly | 3 | Marvin | Randy | Randy | Shelly | Marvin | Shelly | true | true | true | false | — | 0 | Marvin\|isGrandparentOf\|Shelly | 0 | — |
-| (Randy\|isParentOf\|Stan does not lead to Marvin\|isParentOf\|Randy) | 4 | Randy | Stan | Marvin | Randy | Randy | Randy | true | true | false | false | — | 0 | — | 0 | — |
+| Marvin is grandparent of Stan | 2 | Marvin | Randy | Randy | Stan | Marvin | Stan | true | true | true | true | true | 1 | Marvin\|isGrandparentOf\|Stan | 2 | true |
+| Marvin is grandparent of Shelly | 3 | Marvin | Randy | Randy | Shelly | Marvin | Shelly | true | true | true | true | true | 1 | Marvin\|isGrandparentOf\|Shelly | 3 | true |
+| (Randy\|isParentOf\|Stan does not lead to Marvin\|isParentOf\|Randy) | 4 | Randy | Stan | Marvin | Randy | Randy | Randy | true | true | false | true | — | 0 | — | 0 | — |
 
 _ƒ 表示计算列。_
 
@@ -360,9 +366,9 @@ _ƒ 表示计算列。_
 
 | Name ƒ | Pair Number | Is Stated | Ancestor Label ƒ | Descendant Label ƒ | Subproperty is on ƒ | Pair Key ƒ | Holding Parenthood Count ƒ | Follows From Parenthood ƒ | Holds Directly ƒ | Count of Paths in Round1 ƒ | Holds After Round1 ƒ | Count of Paths in Round2 ƒ | Holds After Round2 ƒ | Count of Paths in Round3 ƒ | Holds After Round3 ƒ | Holds ƒ | Is Concluded ƒ | Is Concluded From Parenthood ƒ | Is Concluded Through Others ƒ | Count of Pending Paths ƒ | Is Pending ƒ |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Marvin is ancestor of Randy | 2 | false | Marvin | Randy | false | Marvin\|Randy | 1 | false | — | 0 | — | 0 | — | 0 | — | — | — | — | — | 0 | false |
-| Marvin is ancestor of Stan | 3 | false | Marvin | Stan | false | Marvin\|Stan | 0 | false | — | 0 | — | 0 | — | 0 | — | — | — | — | — | 0 | false |
-| Marvin is ancestor of Sharon | 4 | false | Marvin | Sharon | false | Marvin\|Sharon | 0 | false | — | 0 | — | 0 | — | 0 | — | — | — | — | — | 0 | false |
+| Marvin is ancestor of Randy | 2 | false | Marvin | Randy | true | Marvin\|Randy | 1 | true | true | 0 | true | 0 | true | 0 | true | true | true | true | — | 0 | false |
+| Marvin is ancestor of Stan | 3 | false | Marvin | Stan | true | Marvin\|Stan | 0 | false | — | 1 | true | 1 | true | 1 | true | true | true | — | true | 0 | false |
+| Marvin is ancestor of Sharon | 4 | false | Marvin | Sharon | true | Marvin\|Sharon | 0 | false | — | 0 | — | 0 | — | 0 | — | — | — | — | — | 0 | false |
 
 _ƒ 表示计算列。_
 
@@ -400,9 +406,9 @@ _ƒ 表示计算列。_
 
 | Name ƒ | Path Number | Ancestor Label ƒ | Middle Label ƒ | Descendant Label ƒ | Transitive is on ƒ | Upper Holds Directly ƒ | Lower Holds Directly ƒ | Upper Holds After Round1 ƒ | Lower Holds After Round1 ƒ | Upper Holds After Round2 ƒ | Lower Holds After Round2 ƒ | Upper Holds ƒ | Lower Holds ƒ | Whole Holds ƒ | Fires in Round1 Unit ƒ | Fires in Round2 Unit ƒ | Fires in Round3 Unit ƒ | Pending Unit ƒ |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Marvin is ancestor of Stan through Randy | 8 | Marvin | Randy | Stan | false | — | — | — | — | — | — | — | — | — | 0 | 0 | 0 | 0 |
-| Marvin is ancestor of Sharon through Randy | 9 | Marvin | Randy | Sharon | false | — | — | — | — | — | — | — | — | — | 0 | 0 | 0 | 0 |
-| Marvin is ancestor of Shelly through Randy | 10 | Marvin | Randy | Shelly | false | — | — | — | — | — | — | — | — | — | 0 | 0 | 0 | 0 |
+| Marvin is ancestor of Stan through Randy | 9 | Marvin | Randy | Stan | true | true | true | true | true | true | true | true | true | true | 1 | 1 | 1 | 0 |
+| Marvin is ancestor of Sharon through Randy | 10 | Marvin | Randy | Sharon | true | true | — | true | — | true | — | true | — | — | 0 | 0 | 0 | 0 |
+| Marvin is ancestor of Shelly through Randy | 11 | Marvin | Randy | Shelly | true | true | true | true | true | true | true | true | true | true | 1 | 1 | 1 | 0 |
 
 _ƒ 表示计算列。_
 
@@ -474,6 +480,19 @@ _ƒ 表示计算列。_
 | Reverse is Stated | 当reverse stated count大于0时为真。 | _The other end states it too._ |
 | Mirror is Concluded | 当以下全部成立:标志“symmetric is on”已设置、标志“property is symmetric”已设置、标志“property is individual”已设置,且标志“reverse is stated”未设置时为真。 | _The mirrored fact is a conclusion: the property is a symmetric link, the Symmetric rule is on and the other end did not state it._ |
 
+<details open>
+<summary>示例数据</summary>
+
+| Name ƒ | Subject | Property | Object Text | Stated Seq | Symmetric is on ƒ | Property is Symmetric ƒ | Property is Individual ƒ | Pair Key ƒ | Reverse Key ƒ | Reverse Stated Count ƒ | Reverse is Stated ƒ | Mirror is Concluded ƒ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Stan isSiblingOf Shelly | Stan | isSiblingOf | Shelly | 12 | true | true | true | isSiblingOf\|Stan\|Shelly | isSiblingOf\|Shelly\|Stan | 0 | false | true |
+| Shelly isJuggler true | Shelly | isJuggler | true | 13 | true | false | — | isJuggler\|Shelly\|true | isJuggler\|true\|Shelly | 0 | false | — |
+| Stan hasFavoriteColor royalblue | Stan | hasFavoriteColor | royalblue | 14 | true | false | — | hasFavoriteColor\|Stan\|royalblue | hasFavoriteColor\|royalblue\|Stan | 0 | false | — |
+
+_ƒ 表示计算列。_
+
+</details>
+
 | 术语 | 描述 | 补充说明 |
 |------|-------------|-------------------|
 | **Other Property** | Her properties that no FactPatterns row gives a table or a column: a property added in her ontology or its concept form (favoriteColor, say). Each is a row here, as her Properties table has it, so this model can say whatever her ontology can; the values stated with it are OtherFacts. The rows follow her ontology (it is where a property is added, renamed or removed). Give a property a column or a table and a FactPatterns row, and it leaves this table. | — |
@@ -489,6 +508,86 @@ _ƒ 表示计算列。_
 | Sort Order | 一个已定义的属性。 | _Position among her properties._ |
 | Value is Individual | 当property kind为“object”时为真。 | _Its values are individuals of the town (an object property), not values such as a colour._ |
 | Count of Stated Facts | 与other property相关的“other facts”的数量。 | _Stated facts that use the property._ |
+
+<details open>
+<summary>示例数据</summary>
+
+| Name ƒ | Label | Property Kind | Datatype | Domain Class | Range Class | Has One Current Value | Is Symmetric | Sort Order | Value is Individual ƒ | Count of Stated Facts ƒ |
+|---|---|---|---|---|---|---|---|---|---|---|
+| has favorite color | has favorite color | datatype | xsd:string | Person | — | true | false | 12 | — | 3 |
+| has address | has address | datatype | xsd:string | Person | — | true | false | 13 | — | 6 |
+| is juggler | is juggler | datatype | xsd:boolean | Person | — | true | false | 14 | — | 1 |
+
+_ƒ 表示计算列。_
+
+</details>
+
+| 术语 | 描述 | 补充说明 |
+|------|-------------|-------------------|
+| **Property Definition** | Each property a fact can be stated with, and whether it is part of the town's ontology now. | — |
+| Name | 与 label 相同。 | _The property, as the page words it._ |
+| Reasoning | 一个已定义的属性。 | _The world this row belongs to._ |
+| Label | 一个已定义的属性。 | _How the page words the property._ |
+| Is Defined | 当空字符串时为真。 | _The property is part of the town's ontology. Switched off, its facts are kept in her ontology but none is in effect, so the town holds none of them and the pages do not offer it._ |
+| Pick Group | 一个已定义的属性。 | _The group of the town's pop-up this pick belongs to (a PickGroups row). Blank: it is listed under Other._ |
+| Sort Order | 一个已定义的属性。 | _Position among her properties._ |
+
+<details open>
+<summary>示例数据</summary>
+
+| Name ƒ | Label | Is Defined | Pick Group | Sort Order |
+|---|---|---|---|---|
+| is parent of | is parent of | true | family | 1 |
+| is child of | is child of | true | family | 2 |
+| is spouse of | is spouse of | true | family | 3 |
+
+_ƒ 表示计算列。_
+
+</details>
+
+| 术语 | 描述 | 补充说明 |
+|------|-------------|-------------------|
+| **Pick Group** | The groups the town's pop-up sorts its picks into (a relationship, a rule and a defined class each belong to one, by their PickGroup): a new group is a row. A pick with no group (a property an AI just added) lands in Other. | — |
+| Name | 与 label 相同。 | _The group, as the page words it._ |
+| Label | 一个已定义的属性。 | _How the pop-up words the group._ |
+| Description | 一个已定义的属性。 | _What the group is about, in plain words: the hover over its heading._ |
+| Sort Order | 一个已定义的属性。 | _Position of the group in the pop-up._ |
+
+<details open>
+<summary>示例数据</summary>
+
+| Name ƒ | Label | Description | Sort Order |
+|---|---|---|---|
+| Family | Family | Who is whose: parents, children, spouses, and what follows down the generations. | 1 |
+| Friends and siblings | Friends and siblings | Links that hold both ways: who plays with whom, who fights whom. | 2 |
+| School | School | Who attends where, what that makes somebody (a Student) and somewhere (a School), and what a school is that the town works out. | 3 |
+
+_ƒ 表示计算列。_
+
+</details>
+
+| 术语 | 描述 | 补充说明 |
+|------|-------------|-------------------|
+| **Street Feature** | Everything the street can draw, one row each, and whether it does now. The street shows what it is given: it knows how to draw friends playing, a juggler, siblings fighting, a favorite color, an address, a student's cap, a big school with its bus, an empty school, and nothing of what gives somebody a sibling or makes them a juggler. A row switched off makes the street skip that drawing (the town still holds the fact), so the street can be shown with few of its features or all. This is about the picture, not the town: Leave town and the two resets do not touch it. | — |
+| Name | 与 label 相同。 | _The drawing, as the page words it._ |
+| Reasoning | 一个已定义的属性。 | _The world this row belongs to._ |
+| Label | 一个已定义的属性。 | _How the page words the drawing._ |
+| Description | 一个已定义的属性。 | _What the street draws, in plain words, and which fact of the town it reads: the hover over the drawing's switch._ |
+| Is on | 当空字符串时为真。 | _The street draws it. Switched off, the street does not draw it and it has no effect on the street's day; the fact it reads stays in the town, on the graph and in the lists. A town with no such row draws it._ |
+| Sort Order | 一个已定义的属性。 | _Position in the list._ |
+
+<details open>
+<summary>示例数据</summary>
+
+| Name ƒ | Label | Description | Is on | Sort Order |
+|---|---|---|---|---|
+| Friends play at the park | Friends play at the park | Friends (is friend of, both ways) go to the park every afternoon, school or not, and play there together until it is time to go home. Reads the Friendships. | true | 1 |
+| A juggler juggles | A juggler juggles | Whoever is a juggler (is juggler: true) goes to the spot beside the park in a clown hat and juggles three balls, and ignores their friends. Off, they are a person like any other and play with their friends. | true | 2 |
+| Siblings fight at night | Siblings fight at night | Two people of whom is sibling of is said (from either end) who live in one house fight each night: they shake in a cloud of dust and stars. Reads is sibling of. | true | 3 |
+
+_ƒ 表示计算列。_
+
+</details>
 
 | 术语 | 描述 | 补充说明 |
 |------|-------------|-------------------|
@@ -512,17 +611,22 @@ _ƒ 表示计算列。_
 | Whole Field | 一个已定义的属性。 | _For pairs of rows that meet: the field of this table that links to the source row running from the first one's start to the second one's end. Where the source table has no such row there is no candidate._ |
 | Rule | 一个已定义的属性。 | _For a conclusion or a contradiction: her rule that answers for it (the Property of that rule's switch)._ |
 | Count Field | 一个已定义的属性。 | _For a conclusion or a contradiction: the field of Reasoning that counts it._ |
+| Badge | 一个已定义的属性。 | _For a class (kind class or defined): the badge an individual wears on the town's graph beside a stop while the class holds of them, as the street draws it: student (a graduation cap), bus (goes to a big school: the bus takes them), big (a big school's BIG sign), empty (an empty building's EMPTY sign). Blank: no badge._ |
+| Switch Field | 一个已定义的属性。 | _For a defined class: the field of the one world row (the switch rows' TableName) that switches the class on and off; the town's pop-up draws it as the class's checkbox, like a rule's._ |
+| Axiom Column | 一个已定义的属性。 | _For a switch (a rule): the column of ERBTables or ERBFields the rule reads (InverseLabel, IsSymmetric, ChainOf, DomainClass, RangeClass, DisjointWith, SubPropertyOf, IsTransitive, SubClassOf), so a page can say which relationships a rule touches and which rules touch a relationship, from rows._ |
+| Is Required | 当空字符串时为真。 | _For a switch (a rule): a relationship whose axiom this rule's AxiomColumn reads is incomplete without the rule (Inverse: a child link without its parent link; Symmetric: a friend link only one way). Ticking such a relationship switches the rule on with it; a rule that only enriches (Subproperty, Transitive...) is not required._ |
+| Pick Group | 一个已定义的属性。 | _The group of the town's pop-up this pick belongs to (a PickGroups row). Blank: it is listed under Other._ |
 | Is Addition | 当空字符串时为真。 | _For a switch: TRUE for a rule this rebuild added. Her page has the five where it is FALSE._ |
 | Sort Order | 一个已定义的属性。 | _Order of the patterns._ |
 
 <details open>
 <summary>示例数据</summary>
 
-| Name ƒ | Kind | Property | Object Class | Wording | Inverse Wording | Table Name | Subject Field | Object Field | Flag Field | In Effect Field | Seq Field | Property Field | Source Table | Start Field | End Field | Whole Field | Rule | Count Field | Is Addition | Sort Order |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| individuals | things | — | — | — | — | Individuals | — | — | — | — | — | — | — | — | — | — | — | — | false | 1 |
-| portraits | portraits | — | — | — | — | Portraits | — | — | — | — | — | — | — | — | — | — | — | — | false | 2 |
-| isA:Person | class | isA | Person | is a | — | Individuals | — | — | IsAssertedPerson | — | — | — | — | — | — | — | — | — | false | 3 |
+| Name ƒ | Kind | Property | Object Class | Wording | Inverse Wording | Table Name | Subject Field | Object Field | Flag Field | In Effect Field | Seq Field | Property Field | Source Table | Start Field | End Field | Whole Field | Rule | Count Field | Badge | Switch Field | Axiom Column | Is Required | Pick Group | Is Addition | Sort Order |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| individuals | things | — | — | — | — | Individuals | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | false | 1 |
+| portraits | portraits | — | — | — | — | Portraits | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | false | 2 |
+| isA:Person | class | isA | Person | is a | — | Individuals | — | — | IsAssertedPerson | — | — | — | — | — | — | — | — | — | — | — | — | — | — | false | 3 |
 
 _ƒ 表示计算列。_
 
@@ -552,6 +656,7 @@ _ƒ 表示计算列。_
 | **ERB Table** | The Schema module's row per table, with what each table is in the ontology: the town model says here how rulebook-to-ontology reads it (as her ontology's classes, properties and facts). | — |
 | Table Name | 一个已定义的属性。 | _The table this row is about._ |
 | Ontology Role | 一个已定义的属性。 | _What the table is in the ontology: class, individuals, relationship, records, property or none (rulebook-to-ontology)._ |
+| Pick Kind | 一个已定义的属性。 | _What this table is in the town's pop-up: relationship (a link between two individuals) or values (a property with a value, the one stated last current). Blank: not a pick._ |
 | Ontology Label | 一个已定义的属性。 | _The class or property the table is in the ontology, and so its IRI._ |
 | Subject Field | 一个已定义的属性。 | _For a relationship or records table: the field naming who the fact is about._ |
 | Object Field | 一个已定义的属性。 | _For a relationship table: the field naming the other individual._ |
@@ -574,11 +679,11 @@ _ƒ 表示计算列。_
 <details open>
 <summary>示例数据</summary>
 
-| Table Name | Ontology Role | Ontology Label | Subject Field | Object Field | Value Field | Stated Field | Current by | Inverse Label | Inverse Stated Field | Is Symmetric | Is Transitive | Sub Property of | Disjoint With | Chain of | Domain Class | Range Class | Is Irreflexive | Is Asymmetric | Rows are Distinct |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Individuals | individuals | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | true |
-| Parenthoods | relationship | isParentOf | Parent | Child | — | IsStatedAsParentOf | — | isChildOf | IsStatedAsChildOf | — | — | isAncestorOf | isSpouseOf | — | — | — | true | true | — |
-| Marriages | relationship | isSpouseOf | PartnerA | PartnerB | — | — | — | — | — | true | — | — | — | — | — | — | true | — | — |
+| Table Name | Ontology Role | Pick Kind | Ontology Label | Subject Field | Object Field | Value Field | Stated Field | Current by | Inverse Label | Inverse Stated Field | Is Symmetric | Is Transitive | Sub Property of | Disjoint With | Chain of | Domain Class | Range Class | Is Irreflexive | Is Asymmetric | Rows are Distinct |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Individuals | individuals | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | true |
+| Parenthoods | relationship | relationship | isParentOf | Parent | Child | — | IsStatedAsParentOf | — | isChildOf | IsStatedAsChildOf | — | — | isAncestorOf | isSpouseOf | — | — | — | true | true | — |
+| Marriages | relationship | relationship | isSpouseOf | PartnerA | PartnerB | — | — | — | — | — | true | — | — | — | — | — | — | true | — | — |
 
 </details>
 
@@ -588,6 +693,8 @@ _ƒ 表示计算列。_
 | ERB Table | 一个已定义的属性。 | _The table of the field._ |
 | Field Name | 一个已定义的属性。 | _The field this row is about._ |
 | Ontology Role | 一个已定义的属性。 | _What the field is in the ontology: property, type, label, seeAlso or none (rulebook-to-ontology)._ |
+| Pick Kind | 一个已定义的属性。 | _What this field is in the town's pop-up, when it is one of the things a reader can pick: rule (the switch of one of her rules or ours), defined (a class the town works out: a calculated field with its OWL definition on this row), or setting (a value the rules read). Blank: not a pick. The pop-up's picks are these rows and the ERBTables rows with a PickKind, never a list in code._ |
+| Ontology Note | 一个已定义的属性。 | _For a defined field the OWL does not carry: why, in one sentence. Shown in the field's hover._ |
 | Ontology Label | 一个已定义的属性。 | _The property the field is in the ontology, and so its IRI._ |
 | Type of | 一个已定义的属性。 | _For a type field: the class a TRUE value says the individual belongs to._ |
 | Value Field | 一个已定义的属性。 | _For a seeAlso link: the field of the linked row holding the page._ |
@@ -605,11 +712,11 @@ _ƒ 表示计算列。_
 <details open>
 <summary>示例数据</summary>
 
-| ERB Table | Field Name | Ontology Role | Ontology Label | Type of | Value Field | Sub Class of | Intersection of | On Property | On Inverse | Has Value | Some Values From | Min Count From | On Class | Disjoint Classes | Include |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Individuals | Label | label | — | — | — | — | — | — | — | — | — | — | — | — | true |
-| Individuals | IsAssertedPerson | type | — | Person | — | — | — | — | — | — | — | — | — | School | true |
-| Individuals | IsAssertedSchool | type | — | School | — | — | — | — | — | — | — | — | — | — | true |
+| ERB Table | Field Name | Ontology Role | Pick Kind | Ontology Note | Ontology Label | Type of | Value Field | Sub Class of | Intersection of | On Property | On Inverse | Has Value | Some Values From | Min Count From | On Class | Disjoint Classes | Include |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Individuals | Label | label | — | — | — | — | — | — | — | — | — | — | — | — | — | — | true |
+| Individuals | IsAssertedPerson | type | — | — | — | Person | — | — | — | — | — | — | — | — | — | School | true |
+| Individuals | IsAssertedSchool | type | — | — | — | School | — | — | — | — | — | — | — | — | — | — | true |
 
 </details>
 
@@ -700,7 +807,7 @@ _操作性规则陈述业务**强制**、**禁止**或**建议**的内容。结�
 
 ### 结构性约束(来自模式)
 
-- reasoning**必须**具有label且big school at least,并记录其是“On”与否、其是“On”与否、其是“On”与否、其是“On”与否、其是“On”与否、其是“On”与否、其是“On”与否,且其是“On”与否。
+- reasoning**必须**具有label且big school min size,并记录其是“On”与否、其是“On”与否、其是“On”与否、其是“On”与否、其是“On”与否、其是“On”与否、其是“On”与否、其是“On”与否、其是“On”与否、其是“On”与否,且其是“On”与否。
 - portrait**必须**具有display name、page、image,且sort order。
 - individual**必须**恰好引用一个“reasoning”。
 - individual**必须**具有label且sort order,并记录其是“Asserted Person”与否、其是“Asserted School”与否,且其是“Asserted Student”与否。
@@ -740,6 +847,11 @@ _操作性规则陈述业务**强制**、**禁止**或**建议**的内容。结�
 - other fact**必须**具有subject、property、object text,且stated seq。
 - other property**必须**恰好引用一个“reasoning”。
 - other property**必须**具有label、property kind,且sort order,并记录其具有“One Current Value”与否。
+- property definition**必须**恰好引用一个“reasoning”。
+- property definition**必须**具有label且sort order,并记录其是“Defined”与否。
+- pick group**必须**具有label、description,且sort order。
+- street feature**必须**恰好引用一个“reasoning”。
+- street feature**必须**具有label、description,且sort order,并记录其是“On”与否。
 - fact pattern**必须**具有kind、table name,且sort order,并记录其是“Addition”与否。
 - page text**必须**具有text。
 - vocabulary**必须**具有label、namespace,且sort order,并记录其是“Omits Ontology Header”与否、其是“Omits Labels”与否,且其是“Omits Individual Declarations”与否。
@@ -840,131 +952,137 @@ _所有语句都表达业务领域中的真理;它们既不是过程,也不是�
 | **DR-83 Stated Friend Count** | individual的“stated friend count”为 与individual相关的“friendships”的数量。 |
 | **DR-84 Mirrored Friend Count** | individual的“mirrored friend count”为 individual的“friendships”中是“Mirror is Concluded”的数量。 |
 | **DR-85 Friend Count** | individual的“friend count”按 stated friend count加mirrored friend count 计算。 |
-| **DR-86 Big School At Least** | individual的“big school at least”——取自所关联的“reasoning”。 |
-| **DR-87 Is Big School** | 当以下全部成立:标志“school”已设置且student count不小于big school at least时,individual被视为“Big School”。 |
-| **DR-88 Is Empty Building** | 当以下全部成立:标志“school”已设置且student count为0时,individual被视为“Empty Building”。 |
-| **DR-89 Big School Enrollment Count** | individual的“big school enrollment count”为 individual的“enrollments”中是“School is Big”的数量。 |
-| **DR-90 Attends Big School** | 当big school enrollment count大于0时,individual被视为满足“Big School”。 |
-| **DR-91 Is Person and School** | 当以下全部成立:以下至少一项成立:标志“person”已设置或标志“student”已设置且标志“school”已设置时,individual被视为“Person and School”。 |
-| **DR-92 Name** | parenthood的“name”按 parent label,接着是“ is parent of ”,接着是child label 计算。 |
-| **DR-93 Parent Label** | parenthood的“parent label”——取自所关联的“parent”。 |
-| **DR-94 Child Label** | parenthood的“child label”——取自所关联的“child”。 |
-| **DR-95 Inverse is on** | parenthood的“inverse is on”在所关联的“reasoning”是“On”时为真。 |
-| **DR-96 Symmetric is on** | parenthood的“symmetric is on”在所关联的“reasoning”是“On”时为真。 |
-| **DR-97 Disjoint is on** | parenthood的“disjoint is on”在所关联的“reasoning”是“On”时为真。 |
-| **DR-98 Parent of Holds** | 当以下至少一项成立:标志“stated as parent of”已设置或以下全部成立:标志“inverse is on”已设置且标志“stated as child of”已设置时,parenthood被标记为“Parent of Holds”。 |
-| **DR-99 Child of Holds** | 当以下至少一项成立:标志“stated as child of”已设置或以下全部成立:标志“inverse is on”已设置且标志“stated as parent of”已设置时,parenthood被标记为“Child of Holds”。 |
-| **DR-100 Parent of is Concluded** | 当以下全部成立:标志“parent of holds”已设置且标志“stated as parent of”未设置时,parenthood被标记为“Parent of is Concluded”。 |
-| **DR-101 Child of is Concluded** | 当以下全部成立:标志“child of holds”已设置且标志“stated as child of”未设置时,parenthood被标记为“Child of is Concluded”。 |
-| **DR-102 Parent Child Key** | parenthood的“parent child key”按 parent,接着是“|”,接着是child 计算。 |
-| **DR-103 Child Parent Key** | parenthood的“child parent key”按 child,接着是“|”,接着是parent 计算。 |
-| **DR-104 Spouse As Stated Count** | parenthood的“spouse as stated count”为 与parenthood相关的“marriages”的数量。 |
-| **DR-105 Spouse As Mirrored Count** | parenthood的“spouse as mirrored count”为 与parenthood相关的“marriages”的数量。 |
-| **DR-106 Parent is Spouse of Child** | 当以下至少一项成立:spouse as stated count大于0或以下全部成立:标志“symmetric is on”已设置且spouse as mirrored count大于0时,parenthood被标记为“Parent is Spouse of Child”。 |
-| **DR-107 Is Contradiction** | 当以下全部成立:标志“disjoint is on”已设置、标志“parent of holds”已设置,且标志“parent is spouse of child”已设置时,parenthood被视为“Contradiction”。 |
-| **DR-108 Is Self Link** | 当以下全部成立:标志“parent of holds”已设置且parent为child时,parenthood被视为“Self Link”。 |
-| **DR-109 Reverse Row Count** | parenthood的“reverse row count”为 parenthood的“parenthoods”中是“Parent of Holds”的数量。 |
-| **DR-110 Is Reversed** | 当以下全部成立:标志“parent of holds”已设置、reverse row count大于0,且parent不为child时,parenthood被视为“Reversed”。 |
-| **DR-111 Name** | marriage的“name”按 partner a label,接着是“ is spouse of ”,接着是partner b label 计算。 |
-| **DR-112 Partner a Label** | marriage的“partner a label”——取自所关联的“partner a”。 |
-| **DR-113 Partner B Label** | marriage的“partner b label”——取自所关联的“partner b”。 |
-| **DR-114 Symmetric is on** | marriage的“symmetric is on”在所关联的“reasoning”是“On”时为真。 |
-| **DR-115 Pair Key** | marriage的“pair key”按 partner a,接着是“|”,接着是partner b 计算。 |
-| **DR-116 Reverse Key** | marriage的“reverse key”按 partner b,接着是“|”,接着是partner a 计算。 |
-| **DR-117 Reverse Stated Count** | marriage的“reverse stated count”为 与marriage相关的“marriages”的数量。 |
-| **DR-118 Reverse is Stated** | 当reverse stated count大于0时,marriage被标记为“Reverse is Stated”。 |
-| **DR-119 Mirror is Concluded** | 当以下全部成立:标志“symmetric is on”已设置且标志“reverse is stated”未设置时,marriage被标记为“Mirror is Concluded”。 |
-| **DR-120 Is Self Link** | 当partner a为partner b时,marriage被视为“Self Link”。 |
-| **DR-121 Name** | friendship的“name”按 friend a label,接着是“ is friend of ”,接着是friend b label 计算。 |
-| **DR-122 Friend a Label** | friendship的“friend a label”——取自所关联的“friend a”。 |
-| **DR-123 Friend B Label** | friendship的“friend b label”——取自所关联的“friend b”。 |
-| **DR-124 Symmetric is on** | friendship的“symmetric is on”在所关联的“reasoning”是“On”时为真。 |
-| **DR-125 Pair Key** | friendship的“pair key”按 friend a,接着是“|”,接着是friend b 计算。 |
-| **DR-126 Reverse Key** | friendship的“reverse key”按 friend b,接着是“|”,接着是friend a 计算。 |
-| **DR-127 Reverse Stated Count** | friendship的“reverse stated count”为 与friendship相关的“friendships”的数量。 |
-| **DR-128 Reverse is Stated** | 当reverse stated count大于0时,friendship被标记为“Reverse is Stated”。 |
-| **DR-129 Mirror is Concluded** | 当以下全部成立:标志“symmetric is on”已设置且标志“reverse is stated”未设置时,friendship被标记为“Mirror is Concluded”。 |
-| **DR-130 Is Self Link** | 当friend a为friend b时,friendship被视为“Self Link”。 |
-| **DR-131 Name** | enrollment的“name”按 student label,接着是“ attends ”,接着是school label 计算。 |
-| **DR-132 Student Label** | enrollment的“student label”——取自所关联的“student”。 |
-| **DR-133 School Label** | enrollment的“school label”——取自所关联的“school”。 |
-| **DR-134 School is Big** | enrollment的“school is big”在所关联的“school”是“Big School”时为真。 |
-| **DR-135 Name** | Grandparenthood的“name”按以下优先级确定:<br>1. 当标志“links”已设置时,取 grandparent label,接着是“ is grandparent of ”,接着是grandchild label;<br>2. 其余情况取 “(”,接着是upper link,接着是“ does not lead to ”,接着是lower link,接着是“)”。 |
-| **DR-136 Grandparent** | grandparenthood的“grandparent”——取自所关联的“upper link”。 |
-| **DR-137 Upper Child** | grandparenthood的“upper child”——取自所关联的“upper link”。 |
-| **DR-138 Lower Parent** | grandparenthood的“lower parent”——取自所关联的“lower link”。 |
-| **DR-139 Grandchild** | grandparenthood的“grandchild”——取自所关联的“lower link”。 |
-| **DR-140 Grandparent Label** | grandparenthood的“grandparent label”——取自所关联的“upper link”。 |
-| **DR-141 Grandchild Label** | grandparenthood的“grandchild label”——取自所关联的“lower link”。 |
-| **DR-142 Upper Holds** | grandparenthood的“upper holds”在所关联的“upper link”是“Parent of Holds”时为真。 |
-| **DR-143 Lower Holds** | grandparenthood的“lower holds”在所关联的“lower link”是“Parent of Holds”时为真。 |
-| **DR-144 Links** | 当以下全部成立:upper child为lower parent且grandparent不为grandchild时,grandparenthood被视为满足“”。 |
-| **DR-145 Chain is on** | grandparenthood的“chain is on”在所关联的“reasoning”是“On”时为真。 |
-| **DR-146 Holds** | 当以下全部成立:标志“links”已设置、标志“chain is on”已设置、标志“upper holds”已设置,且标志“lower holds”已设置时,grandparenthood被视为满足“”。 |
-| **DR-147 Holds Unit** | Grandparenthood的“holds unit”按以下优先级确定:<br>1. 当标志“holds”已设置时,取 1;<br>2. 其余情况取 0。 |
-| **DR-148 Pair Key** | Grandparenthood的“pair key”按以下优先级确定:<br>1. 当标志“links”已设置时,取 grandparent,接着是“|isGrandparentOf|”,接着是grandchild;<br>2. 其余情况取 空字符串。 |
-| **DR-149 First Holding Path** | grandparenthood的“first holding path”为 grandparenthood的“grandparenthoods”中满足“Unit”的“path number”的最小值。 |
-| **DR-150 Is Concluded** | 当以下全部成立:标志“holds”已设置且path number为first holding path时,grandparenthood被视为“Concluded”。 |
-| **DR-151 Name** | ancestry的“name”按 ancestor label,接着是“ is ancestor of ”,接着是descendant label 计算。 |
-| **DR-152 Ancestor Label** | ancestry的“ancestor label”——取自所关联的“ancestor”。 |
-| **DR-153 Descendant Label** | ancestry的“descendant label”——取自所关联的“descendant”。 |
-| **DR-154 Subproperty is on** | ancestry的“subproperty is on”在所关联的“reasoning”是“On”时为真。 |
-| **DR-155 Pair Key** | ancestry的“pair key”按 ancestor,接着是“|”,接着是descendant 计算。 |
-| **DR-156 Holding Parenthood Count** | ancestry的“holding parenthood count”为 ancestry的“parenthoods”中是“Parent of Holds”的数量。 |
-| **DR-157 Follows From Parenthood** | 当以下全部成立:标志“subproperty is on”已设置且holding parenthood count大于0时,ancestry被视为满足“From Parenthood”。 |
-| **DR-158 Holds Directly** | 当以下至少一项成立:标志“stated”已设置或标志“follows from parenthood”已设置时,ancestry被视为满足“Directly”。 |
-| **DR-159 Count of Paths in Round1** | ancestry的“count of paths in round1”为 与ancestry相关的所有“ancestry paths”的“fires in round1 unit”的总和。 |
-| **DR-160 Holds After Round1** | 当以下至少一项成立:标志“holds directly”已设置或count of paths in round1大于0时,ancestry被视为满足“After Round1”。 |
-| **DR-161 Count of Paths in Round2** | ancestry的“count of paths in round2”为 与ancestry相关的所有“ancestry paths”的“fires in round2 unit”的总和。 |
-| **DR-162 Holds After Round2** | 当以下至少一项成立:标志“holds after round1”已设置或count of paths in round2大于0时,ancestry被视为满足“After Round2”。 |
-| **DR-163 Count of Paths in Round3** | ancestry的“count of paths in round3”为 与ancestry相关的所有“ancestry paths”的“fires in round3 unit”的总和。 |
-| **DR-164 Holds After Round3** | 当以下至少一项成立:标志“holds after round2”已设置或count of paths in round3大于0时,ancestry被视为满足“After Round3”。 |
-| **DR-165 Holds** | 仅当ancestry被视为满足“After Round3”时,ancestry被视为满足“”。 |
-| **DR-166 Is Concluded** | 当以下全部成立:标志“holds”已设置且标志“stated”未设置时,ancestry被视为“Concluded”。 |
-| **DR-167 Is Concluded From Parenthood** | 当以下全部成立:标志“concluded”已设置且标志“follows from parenthood”已设置时,ancestry被视为“Concluded From Parenthood”。 |
-| **DR-168 Is Concluded Through Others** | 当以下全部成立:标志“concluded”已设置且标志“follows from parenthood”未设置时,ancestry被视为“Concluded Through Others”。 |
-| **DR-169 Count of Pending Paths** | ancestry的“count of pending paths”为 与ancestry相关的所有“ancestry paths”的“pending unit”的总和。 |
-| **DR-170 Is Pending** | 当count of pending paths大于0时,ancestry被视为“Pending”。 |
-| **DR-171 Name** | ancestry path的“name”按 ancestor label,接着是“ is ancestor of ”,接着是descendant label,接着是“ through ”,接着是middle label 计算。 |
-| **DR-172 Ancestor Label** | ancestry path的“ancestor label”——取自所关联的“upper”。 |
-| **DR-173 Middle Label** | ancestry path的“middle label”是所关联的“upper”的“descendant label”。 |
-| **DR-174 Descendant Label** | ancestry path的“descendant label”——取自所关联的“lower”。 |
-| **DR-175 Transitive is on** | ancestry path的“transitive is on”在所关联的“reasoning”是“On”时为真。 |
-| **DR-176 Upper Holds Directly** | ancestry path的“upper holds directly”在所关联的“upper”是“Holds Directly”时为真。 |
-| **DR-177 Lower Holds Directly** | ancestry path的“lower holds directly”在所关联的“lower”是“Holds Directly”时为真。 |
-| **DR-178 Upper Holds After Round1** | ancestry path的“upper holds after round1”在所关联的“upper”是“Holds After Round1”时为真。 |
-| **DR-179 Lower Holds After Round1** | ancestry path的“lower holds after round1”在所关联的“lower”是“Holds After Round1”时为真。 |
-| **DR-180 Upper Holds After Round2** | ancestry path的“upper holds after round2”在所关联的“upper”是“Holds After Round2”时为真。 |
-| **DR-181 Lower Holds After Round2** | ancestry path的“lower holds after round2”在所关联的“lower”是“Holds After Round2”时为真。 |
-| **DR-182 Upper Holds** | ancestry path的“upper holds”在所关联的“upper”是“Holds”时为真。 |
-| **DR-183 Lower Holds** | ancestry path的“lower holds”在所关联的“lower”是“Holds”时为真。 |
-| **DR-184 Whole Holds** | ancestry path的“whole holds”在所关联的“whole”是“Holds”时为真。 |
-| **DR-185 Fires in Round1 Unit** | Ancestry path的“fires in round1 unit”按以下优先级确定:<br>1. 当以下全部成立:标志“transitive is on”已设置、标志“upper holds directly”已设置,且标志“lower holds directly”已设置时,取 1;<br>2. 其余情况取 0。 |
-| **DR-186 Fires in Round2 Unit** | Ancestry path的“fires in round2 unit”按以下优先级确定:<br>1. 当以下全部成立:标志“transitive is on”已设置、标志“upper holds after round1”已设置,且标志“lower holds after round1”已设置时,取 1;<br>2. 其余情况取 0。 |
-| **DR-187 Fires in Round3 Unit** | Ancestry path的“fires in round3 unit”按以下优先级确定:<br>1. 当以下全部成立:标志“transitive is on”已设置、标志“upper holds after round2”已设置,且标志“lower holds after round2”已设置时,取 1;<br>2. 其余情况取 0。 |
-| **DR-188 Pending Unit** | Ancestry path的“pending unit”按以下优先级确定:<br>1. 当以下全部成立:标志“transitive is on”已设置、标志“upper holds”已设置、标志“lower holds”已设置,且标志“whole holds”未设置时,取 1;<br>2. 其余情况取 0。 |
-| **DR-189 Name** | grade level record的“name”按 individual label,接着是“ has grade level ”,接着是grade level 计算。 |
-| **DR-190 Individual Label** | grade level record的“individual label”——取自所关联的“individual”。 |
-| **DR-191 Individual Latest Seq** | grade level record的“individual latest seq”是所关联的“individual”的“latest grade level seq”。 |
-| **DR-192 Is Current** | 当以下全部成立:标志“on”已设置且stated seq为individual latest seq时,grade level record被视为“Current”。 |
-| **DR-193 Name** | role record的“name”按 individual label,接着是“ has role ”,接着是role 计算。 |
-| **DR-194 Individual Label** | role record的“individual label”——取自所关联的“individual”。 |
-| **DR-195 Individual Latest Seq** | role record的“individual latest seq”是所关联的“individual”的“latest role seq”。 |
-| **DR-196 Is Current** | 当以下全部成立:标志“on”已设置且stated seq为individual latest seq时,role record被视为“Current”。 |
-| **DR-197 Name** | other fact的“name”按 subject,接着是一个空格,接着是property,接着是一个空格,接着是object text 计算。 |
-| **DR-198 Symmetric is on** | other fact的“symmetric is on”在所关联的“reasoning”是“On”时为真。 |
-| **DR-199 Property is Symmetric** | other fact的“property is symmetric”在所关联的“property”是“Symmetric”时为真。 |
-| **DR-200 Property is Individual** | other fact的“property is individual”在所关联的“property”是“Individual”时为真。 |
-| **DR-201 Pair Key** | other fact的“pair key”按 property,接着是“|”,接着是subject,接着是“|”,接着是object text 计算。 |
-| **DR-202 Reverse Key** | other fact的“reverse key”按 property,接着是“|”,接着是object text,接着是“|”,接着是subject 计算。 |
-| **DR-203 Reverse Stated Count** | other fact的“reverse stated count”为 与other fact相关的“other facts”的数量。 |
-| **DR-204 Reverse is Stated** | 当reverse stated count大于0时,other fact被标记为“Reverse is Stated”。 |
-| **DR-205 Mirror is Concluded** | 当以下全部成立:标志“symmetric is on”已设置、标志“property is symmetric”已设置、标志“property is individual”已设置,且标志“reverse is stated”未设置时,other fact被标记为“Mirror is Concluded”。 |
-| **DR-206 Name** | other property的“name”与 label 相同。 |
-| **DR-207 Value is Individual** | 当property kind为“object”时,other property被标记为“Value is Individual”。 |
-| **DR-208 Count of Stated Facts** | other property的“count of stated facts”为 与other property相关的“other facts”的数量。 |
-| **DR-209 Name** | fact pattern的“name”与 fact pattern ID 相同。 |
-| **DR-210 Name** | page text的“name”与 page text ID 相同。 |
+| **DR-86 Big School Min Size** | individual的“big school min size”——取自所关联的“reasoning”。 |
+| **DR-87 Big School is on** | individual的“big school is on”在所关联的“reasoning”是“On”时为真。 |
+| **DR-88 Big School Student is on** | individual的“big school student is on”在所关联的“reasoning”是“On”时为真。 |
+| **DR-89 Empty Building is on** | individual的“empty building is on”在所关联的“reasoning”是“On”时为真。 |
+| **DR-90 Is Big School** | 当以下全部成立:标志“big school is on”已设置、标志“school”已设置,且student count不小于big school min size时,individual被视为“Big School”。 |
+| **DR-91 Is Empty Building** | 当以下全部成立:标志“empty building is on”已设置、标志“school”已设置,且student count为0时,individual被视为“Empty Building”。 |
+| **DR-92 Big School Enrollment Count** | individual的“big school enrollment count”为 individual的“enrollments”中是“School is Big”的数量。 |
+| **DR-93 Attends Big School** | 当以下全部成立:标志“big school student is on”已设置且big school enrollment count大于0时,individual被视为满足“Big School”。 |
+| **DR-94 Is Person and School** | 当以下全部成立:以下至少一项成立:标志“person”已设置或标志“student”已设置且标志“school”已设置时,individual被视为“Person and School”。 |
+| **DR-95 Name** | parenthood的“name”按 parent label,接着是“ is parent of ”,接着是child label 计算。 |
+| **DR-96 Parent Label** | parenthood的“parent label”——取自所关联的“parent”。 |
+| **DR-97 Child Label** | parenthood的“child label”——取自所关联的“child”。 |
+| **DR-98 Inverse is on** | parenthood的“inverse is on”在所关联的“reasoning”是“On”时为真。 |
+| **DR-99 Symmetric is on** | parenthood的“symmetric is on”在所关联的“reasoning”是“On”时为真。 |
+| **DR-100 Disjoint is on** | parenthood的“disjoint is on”在所关联的“reasoning”是“On”时为真。 |
+| **DR-101 Parent of Holds** | 当以下至少一项成立:标志“stated as parent of”已设置或以下全部成立:标志“inverse is on”已设置且标志“stated as child of”已设置时,parenthood被标记为“Parent of Holds”。 |
+| **DR-102 Child of Holds** | 当以下至少一项成立:标志“stated as child of”已设置或以下全部成立:标志“inverse is on”已设置且标志“stated as parent of”已设置时,parenthood被标记为“Child of Holds”。 |
+| **DR-103 Parent of is Concluded** | 当以下全部成立:标志“parent of holds”已设置且标志“stated as parent of”未设置时,parenthood被标记为“Parent of is Concluded”。 |
+| **DR-104 Child of is Concluded** | 当以下全部成立:标志“child of holds”已设置且标志“stated as child of”未设置时,parenthood被标记为“Child of is Concluded”。 |
+| **DR-105 Parent Child Key** | parenthood的“parent child key”按 parent,接着是“|”,接着是child 计算。 |
+| **DR-106 Child Parent Key** | parenthood的“child parent key”按 child,接着是“|”,接着是parent 计算。 |
+| **DR-107 Spouse As Stated Count** | parenthood的“spouse as stated count”为 与parenthood相关的“marriages”的数量。 |
+| **DR-108 Spouse As Mirrored Count** | parenthood的“spouse as mirrored count”为 与parenthood相关的“marriages”的数量。 |
+| **DR-109 Parent is Spouse of Child** | 当以下至少一项成立:spouse as stated count大于0或以下全部成立:标志“symmetric is on”已设置且spouse as mirrored count大于0时,parenthood被标记为“Parent is Spouse of Child”。 |
+| **DR-110 Is Contradiction** | 当以下全部成立:标志“disjoint is on”已设置、标志“parent of holds”已设置,且标志“parent is spouse of child”已设置时,parenthood被视为“Contradiction”。 |
+| **DR-111 Is Self Link** | 当以下全部成立:标志“parent of holds”已设置且parent为child时,parenthood被视为“Self Link”。 |
+| **DR-112 Reverse Row Count** | parenthood的“reverse row count”为 parenthood的“parenthoods”中是“Parent of Holds”的数量。 |
+| **DR-113 Is Reversed** | 当以下全部成立:标志“parent of holds”已设置、reverse row count大于0,且parent不为child时,parenthood被视为“Reversed”。 |
+| **DR-114 Name** | marriage的“name”按 partner a label,接着是“ is spouse of ”,接着是partner b label 计算。 |
+| **DR-115 Partner a Label** | marriage的“partner a label”——取自所关联的“partner a”。 |
+| **DR-116 Partner B Label** | marriage的“partner b label”——取自所关联的“partner b”。 |
+| **DR-117 Symmetric is on** | marriage的“symmetric is on”在所关联的“reasoning”是“On”时为真。 |
+| **DR-118 Pair Key** | marriage的“pair key”按 partner a,接着是“|”,接着是partner b 计算。 |
+| **DR-119 Reverse Key** | marriage的“reverse key”按 partner b,接着是“|”,接着是partner a 计算。 |
+| **DR-120 Reverse Stated Count** | marriage的“reverse stated count”为 与marriage相关的“marriages”的数量。 |
+| **DR-121 Reverse is Stated** | 当reverse stated count大于0时,marriage被标记为“Reverse is Stated”。 |
+| **DR-122 Mirror is Concluded** | 当以下全部成立:标志“symmetric is on”已设置且标志“reverse is stated”未设置时,marriage被标记为“Mirror is Concluded”。 |
+| **DR-123 Is Self Link** | 当partner a为partner b时,marriage被视为“Self Link”。 |
+| **DR-124 Name** | friendship的“name”按 friend a label,接着是“ is friend of ”,接着是friend b label 计算。 |
+| **DR-125 Friend a Label** | friendship的“friend a label”——取自所关联的“friend a”。 |
+| **DR-126 Friend B Label** | friendship的“friend b label”——取自所关联的“friend b”。 |
+| **DR-127 Symmetric is on** | friendship的“symmetric is on”在所关联的“reasoning”是“On”时为真。 |
+| **DR-128 Pair Key** | friendship的“pair key”按 friend a,接着是“|”,接着是friend b 计算。 |
+| **DR-129 Reverse Key** | friendship的“reverse key”按 friend b,接着是“|”,接着是friend a 计算。 |
+| **DR-130 Reverse Stated Count** | friendship的“reverse stated count”为 与friendship相关的“friendships”的数量。 |
+| **DR-131 Reverse is Stated** | 当reverse stated count大于0时,friendship被标记为“Reverse is Stated”。 |
+| **DR-132 Mirror is Concluded** | 当以下全部成立:标志“symmetric is on”已设置且标志“reverse is stated”未设置时,friendship被标记为“Mirror is Concluded”。 |
+| **DR-133 Is Self Link** | 当friend a为friend b时,friendship被视为“Self Link”。 |
+| **DR-134 Name** | enrollment的“name”按 student label,接着是“ attends ”,接着是school label 计算。 |
+| **DR-135 Student Label** | enrollment的“student label”——取自所关联的“student”。 |
+| **DR-136 School Label** | enrollment的“school label”——取自所关联的“school”。 |
+| **DR-137 School is Big** | enrollment的“school is big”在所关联的“school”是“Big School”时为真。 |
+| **DR-138 Name** | Grandparenthood的“name”按以下优先级确定:<br>1. 当标志“links”已设置时,取 grandparent label,接着是“ is grandparent of ”,接着是grandchild label;<br>2. 其余情况取 “(”,接着是upper link,接着是“ does not lead to ”,接着是lower link,接着是“)”。 |
+| **DR-139 Grandparent** | grandparenthood的“grandparent”——取自所关联的“upper link”。 |
+| **DR-140 Upper Child** | grandparenthood的“upper child”——取自所关联的“upper link”。 |
+| **DR-141 Lower Parent** | grandparenthood的“lower parent”——取自所关联的“lower link”。 |
+| **DR-142 Grandchild** | grandparenthood的“grandchild”——取自所关联的“lower link”。 |
+| **DR-143 Grandparent Label** | grandparenthood的“grandparent label”——取自所关联的“upper link”。 |
+| **DR-144 Grandchild Label** | grandparenthood的“grandchild label”——取自所关联的“lower link”。 |
+| **DR-145 Upper Holds** | grandparenthood的“upper holds”在所关联的“upper link”是“Parent of Holds”时为真。 |
+| **DR-146 Lower Holds** | grandparenthood的“lower holds”在所关联的“lower link”是“Parent of Holds”时为真。 |
+| **DR-147 Links** | 当以下全部成立:upper child为lower parent且grandparent不为grandchild时,grandparenthood被视为满足“”。 |
+| **DR-148 Chain is on** | grandparenthood的“chain is on”在所关联的“reasoning”是“On”时为真。 |
+| **DR-149 Holds** | 当以下全部成立:标志“links”已设置、标志“chain is on”已设置、标志“upper holds”已设置,且标志“lower holds”已设置时,grandparenthood被视为满足“”。 |
+| **DR-150 Holds Unit** | Grandparenthood的“holds unit”按以下优先级确定:<br>1. 当标志“holds”已设置时,取 1;<br>2. 其余情况取 0。 |
+| **DR-151 Pair Key** | Grandparenthood的“pair key”按以下优先级确定:<br>1. 当标志“links”已设置时,取 grandparent,接着是“|isGrandparentOf|”,接着是grandchild;<br>2. 其余情况取 空字符串。 |
+| **DR-152 First Holding Path** | grandparenthood的“first holding path”为 grandparenthood的“grandparenthoods”中满足“Unit”的“path number”的最小值。 |
+| **DR-153 Is Concluded** | 当以下全部成立:标志“holds”已设置且path number为first holding path时,grandparenthood被视为“Concluded”。 |
+| **DR-154 Name** | ancestry的“name”按 ancestor label,接着是“ is ancestor of ”,接着是descendant label 计算。 |
+| **DR-155 Ancestor Label** | ancestry的“ancestor label”——取自所关联的“ancestor”。 |
+| **DR-156 Descendant Label** | ancestry的“descendant label”——取自所关联的“descendant”。 |
+| **DR-157 Subproperty is on** | ancestry的“subproperty is on”在所关联的“reasoning”是“On”时为真。 |
+| **DR-158 Pair Key** | ancestry的“pair key”按 ancestor,接着是“|”,接着是descendant 计算。 |
+| **DR-159 Holding Parenthood Count** | ancestry的“holding parenthood count”为 ancestry的“parenthoods”中是“Parent of Holds”的数量。 |
+| **DR-160 Follows From Parenthood** | 当以下全部成立:标志“subproperty is on”已设置且holding parenthood count大于0时,ancestry被视为满足“From Parenthood”。 |
+| **DR-161 Holds Directly** | 当以下至少一项成立:标志“stated”已设置或标志“follows from parenthood”已设置时,ancestry被视为满足“Directly”。 |
+| **DR-162 Count of Paths in Round1** | ancestry的“count of paths in round1”为 与ancestry相关的所有“ancestry paths”的“fires in round1 unit”的总和。 |
+| **DR-163 Holds After Round1** | 当以下至少一项成立:标志“holds directly”已设置或count of paths in round1大于0时,ancestry被视为满足“After Round1”。 |
+| **DR-164 Count of Paths in Round2** | ancestry的“count of paths in round2”为 与ancestry相关的所有“ancestry paths”的“fires in round2 unit”的总和。 |
+| **DR-165 Holds After Round2** | 当以下至少一项成立:标志“holds after round1”已设置或count of paths in round2大于0时,ancestry被视为满足“After Round2”。 |
+| **DR-166 Count of Paths in Round3** | ancestry的“count of paths in round3”为 与ancestry相关的所有“ancestry paths”的“fires in round3 unit”的总和。 |
+| **DR-167 Holds After Round3** | 当以下至少一项成立:标志“holds after round2”已设置或count of paths in round3大于0时,ancestry被视为满足“After Round3”。 |
+| **DR-168 Holds** | 仅当ancestry被视为满足“After Round3”时,ancestry被视为满足“”。 |
+| **DR-169 Is Concluded** | 当以下全部成立:标志“holds”已设置且标志“stated”未设置时,ancestry被视为“Concluded”。 |
+| **DR-170 Is Concluded From Parenthood** | 当以下全部成立:标志“concluded”已设置且标志“follows from parenthood”已设置时,ancestry被视为“Concluded From Parenthood”。 |
+| **DR-171 Is Concluded Through Others** | 当以下全部成立:标志“concluded”已设置且标志“follows from parenthood”未设置时,ancestry被视为“Concluded Through Others”。 |
+| **DR-172 Count of Pending Paths** | ancestry的“count of pending paths”为 与ancestry相关的所有“ancestry paths”的“pending unit”的总和。 |
+| **DR-173 Is Pending** | 当count of pending paths大于0时,ancestry被视为“Pending”。 |
+| **DR-174 Name** | ancestry path的“name”按 ancestor label,接着是“ is ancestor of ”,接着是descendant label,接着是“ through ”,接着是middle label 计算。 |
+| **DR-175 Ancestor Label** | ancestry path的“ancestor label”——取自所关联的“upper”。 |
+| **DR-176 Middle Label** | ancestry path的“middle label”是所关联的“upper”的“descendant label”。 |
+| **DR-177 Descendant Label** | ancestry path的“descendant label”——取自所关联的“lower”。 |
+| **DR-178 Transitive is on** | ancestry path的“transitive is on”在所关联的“reasoning”是“On”时为真。 |
+| **DR-179 Upper Holds Directly** | ancestry path的“upper holds directly”在所关联的“upper”是“Holds Directly”时为真。 |
+| **DR-180 Lower Holds Directly** | ancestry path的“lower holds directly”在所关联的“lower”是“Holds Directly”时为真。 |
+| **DR-181 Upper Holds After Round1** | ancestry path的“upper holds after round1”在所关联的“upper”是“Holds After Round1”时为真。 |
+| **DR-182 Lower Holds After Round1** | ancestry path的“lower holds after round1”在所关联的“lower”是“Holds After Round1”时为真。 |
+| **DR-183 Upper Holds After Round2** | ancestry path的“upper holds after round2”在所关联的“upper”是“Holds After Round2”时为真。 |
+| **DR-184 Lower Holds After Round2** | ancestry path的“lower holds after round2”在所关联的“lower”是“Holds After Round2”时为真。 |
+| **DR-185 Upper Holds** | ancestry path的“upper holds”在所关联的“upper”是“Holds”时为真。 |
+| **DR-186 Lower Holds** | ancestry path的“lower holds”在所关联的“lower”是“Holds”时为真。 |
+| **DR-187 Whole Holds** | ancestry path的“whole holds”在所关联的“whole”是“Holds”时为真。 |
+| **DR-188 Fires in Round1 Unit** | Ancestry path的“fires in round1 unit”按以下优先级确定:<br>1. 当以下全部成立:标志“transitive is on”已设置、标志“upper holds directly”已设置,且标志“lower holds directly”已设置时,取 1;<br>2. 其余情况取 0。 |
+| **DR-189 Fires in Round2 Unit** | Ancestry path的“fires in round2 unit”按以下优先级确定:<br>1. 当以下全部成立:标志“transitive is on”已设置、标志“upper holds after round1”已设置,且标志“lower holds after round1”已设置时,取 1;<br>2. 其余情况取 0。 |
+| **DR-190 Fires in Round3 Unit** | Ancestry path的“fires in round3 unit”按以下优先级确定:<br>1. 当以下全部成立:标志“transitive is on”已设置、标志“upper holds after round2”已设置,且标志“lower holds after round2”已设置时,取 1;<br>2. 其余情况取 0。 |
+| **DR-191 Pending Unit** | Ancestry path的“pending unit”按以下优先级确定:<br>1. 当以下全部成立:标志“transitive is on”已设置、标志“upper holds”已设置、标志“lower holds”已设置,且标志“whole holds”未设置时,取 1;<br>2. 其余情况取 0。 |
+| **DR-192 Name** | grade level record的“name”按 individual label,接着是“ has grade level ”,接着是grade level 计算。 |
+| **DR-193 Individual Label** | grade level record的“individual label”——取自所关联的“individual”。 |
+| **DR-194 Individual Latest Seq** | grade level record的“individual latest seq”是所关联的“individual”的“latest grade level seq”。 |
+| **DR-195 Is Current** | 当以下全部成立:标志“on”已设置且stated seq为individual latest seq时,grade level record被视为“Current”。 |
+| **DR-196 Name** | role record的“name”按 individual label,接着是“ has role ”,接着是role 计算。 |
+| **DR-197 Individual Label** | role record的“individual label”——取自所关联的“individual”。 |
+| **DR-198 Individual Latest Seq** | role record的“individual latest seq”是所关联的“individual”的“latest role seq”。 |
+| **DR-199 Is Current** | 当以下全部成立:标志“on”已设置且stated seq为individual latest seq时,role record被视为“Current”。 |
+| **DR-200 Name** | other fact的“name”按 subject,接着是一个空格,接着是property,接着是一个空格,接着是object text 计算。 |
+| **DR-201 Symmetric is on** | other fact的“symmetric is on”在所关联的“reasoning”是“On”时为真。 |
+| **DR-202 Property is Symmetric** | other fact的“property is symmetric”在所关联的“property”是“Symmetric”时为真。 |
+| **DR-203 Property is Individual** | other fact的“property is individual”在所关联的“property”是“Individual”时为真。 |
+| **DR-204 Pair Key** | other fact的“pair key”按 property,接着是“|”,接着是subject,接着是“|”,接着是object text 计算。 |
+| **DR-205 Reverse Key** | other fact的“reverse key”按 property,接着是“|”,接着是object text,接着是“|”,接着是subject 计算。 |
+| **DR-206 Reverse Stated Count** | other fact的“reverse stated count”为 与other fact相关的“other facts”的数量。 |
+| **DR-207 Reverse is Stated** | 当reverse stated count大于0时,other fact被标记为“Reverse is Stated”。 |
+| **DR-208 Mirror is Concluded** | 当以下全部成立:标志“symmetric is on”已设置、标志“property is symmetric”已设置、标志“property is individual”已设置,且标志“reverse is stated”未设置时,other fact被标记为“Mirror is Concluded”。 |
+| **DR-209 Name** | other property的“name”与 label 相同。 |
+| **DR-210 Value is Individual** | 当property kind为“object”时,other property被标记为“Value is Individual”。 |
+| **DR-211 Count of Stated Facts** | other property的“count of stated facts”为 与other property相关的“other facts”的数量。 |
+| **DR-212 Name** | property definition的“name”与 label 相同。 |
+| **DR-213 Name** | pick group的“name”与 label 相同。 |
+| **DR-214 Name** | street feature的“name”与 label 相同。 |
+| **DR-215 Name** | fact pattern的“name”与 fact pattern ID 相同。 |
+| **DR-216 Name** | page text的“name”与 page text ID 相同。 |
 
 ## 5 到模式的可追溯性
 
@@ -1058,11 +1176,14 @@ _表达式列是规则在 文档 记法中的定义——
 | **Individuals.StatedFriendCount** | 汇总 | `Count(Friendships via FriendA)` |
 | **Individuals.MirroredFriendCount** | 汇总 | `Count(Friendships via FriendB)` |
 | **Individuals.FriendCount** | 公式 | `StatedFriendCount + MirroredFriendCount` |
-| **Individuals.BigSchoolAtLeast** | 查找 | `Lookup(Reasoning.BigSchoolAtLeast via Reasoning)` |
-| **Individuals.IsBigSchool** | 公式 | `If(And(IsSchool, StudentCount >= BigSchoolAtLeast), True())` |
-| **Individuals.IsEmptyBuilding** | 公式 | `If(And(IsSchool, StudentCount = 0), True())` |
+| **Individuals.BigSchoolMinSize** | 查找 | `Lookup(Reasoning.BigSchoolMinSize via Reasoning)` |
+| **Individuals.BigSchoolIsOn** | 查找 | `Lookup(Reasoning.BigSchoolIsOn via Reasoning)` |
+| **Individuals.BigSchoolStudentIsOn** | 查找 | `Lookup(Reasoning.BigSchoolStudentIsOn via Reasoning)` |
+| **Individuals.EmptyBuildingIsOn** | 查找 | `Lookup(Reasoning.EmptyBuildingIsOn via Reasoning)` |
+| **Individuals.IsBigSchool** | 公式 | `If(And(BigSchoolIsOn, IsSchool, StudentCount >= BigSchoolMinSize), True())` |
+| **Individuals.IsEmptyBuilding** | 公式 | `If(And(EmptyBuildingIsOn, IsSchool, StudentCount = 0), True())` |
 | **Individuals.BigSchoolEnrollmentCount** | 汇总 | `Count(Enrollments via Student)` |
-| **Individuals.AttendsBigSchool** | 公式 | `If(BigSchoolEnrollmentCount > 0, True())` |
+| **Individuals.AttendsBigSchool** | 公式 | `If(And(BigSchoolStudentIsOn, BigSchoolEnrollmentCount > 0), True())` |
 | **Individuals.IsPersonAndSchool** | 公式 | `If(And(Or(IsPerson, IsStudent), IsSchool), True())` |
 | **Parenthoods.Name** | 公式 | `Concat(ParentLabel, " is parent of ", ChildLabel)` |
 | **Parenthoods.ParentLabel** | 查找 | `Lookup(Individuals.Label via Parent)` |
@@ -1181,6 +1302,9 @@ _表达式列是规则在 文档 记法中的定义——
 | **OtherProperties.Name** | 公式 | `Label` |
 | **OtherProperties.ValueIsIndividual** | 公式 | `If(PropertyKind = "object", True())` |
 | **OtherProperties.CountOfStatedFacts** | 汇总 | `Count(OtherFacts via Property)` |
+| **PropertyDefinitions.Name** | 公式 | `Label` |
+| **PickGroups.Name** | 公式 | `Label` |
+| **StreetFeatures.Name** | 公式 | `Label` |
 | **FactPatterns.Name** | 公式 | `FactPatternId` |
 | **PageTexts.Name** | 公式 | `PageTextId` |
 

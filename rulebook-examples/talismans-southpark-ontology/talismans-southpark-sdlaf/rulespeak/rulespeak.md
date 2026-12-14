@@ -14,7 +14,10 @@ _Jessica Talisman's South Park ontology as an ordinary rulebook: Schema, Data, L
 | **Reasoning** | The one world the rules reason over, and the switch of each rule: her five, and the two this rebuild added (Subproperty and Transitive). Every table links here, so each rule's switch is one lookup away from the field it gates, and every count of the world rolls up to this row. | — |
 | Name | The same as its label. | _The world's name._ |
 | Label | A defined attribute. | _The name the page shows._ |
-| Big School At Least | A defined attribute. | _A setting of the town: a school with at least this many students is a big school._ |
+| Big School Min Size | A defined attribute. | _A setting of the town: a school with at least this many students is a big school._ |
+| Big School is on | True when an empty string. | _A switch of the pages, never of the town: whether the pages show the class Big school (the town computes it from the facts either way: a school with enough students is a big school whatever this says). Part of every version._ |
+| Big School Student is on | True when an empty string. | _A switch of the pages, never of the town: whether the pages show the class At a big school (the town computes it from the facts either way: a school with enough students is a big school whatever this says). Part of every version._ |
+| Empty Building is on | True when an empty string. | _A switch of the pages, never of the town: whether the pages show the class Empty building (the town computes it from the facts either way: a school with enough students is a big school whatever this says). Part of every version._ |
 | Inverse is on | True when an empty string. | _Her Inverse rule: a parenthood stated from one end is also true from the other._ |
 | Symmetric is on | True when an empty string. | _Her Symmetric rule: a marriage or a friendship is true for both people._ |
 | Chain is on | True when an empty string. | _Her Property chain rule: a parent of a parent is a grandparent._ |
@@ -64,9 +67,9 @@ _Jessica Talisman's South Park ontology as an ordinary rulebook: Schema, Data, L
 <details open>
 <summary>Example data</summary>
 
-| Name ƒ | Label | Big School At Least | Inverse is on | Symmetric is on | Chain is on | Domain Range is on | Disjoint is on | Subproperty is on | Transitive is on | Subclass is on | Count of People ƒ | Count of Schools ƒ | Count of Stated Parent of ƒ | Count of Stated Child of ƒ | Count of Stated Marriages ƒ | Count of Stated Friendships ƒ | Count of Stated Enrollments ƒ | Count of Stated Individual Facts ƒ | Count of Current Grade Levels ƒ | Count of Current Roles ƒ | Count of Other Facts ƒ | Count of Stated Ancestries ƒ | Count of Stated Facts ƒ | Count of Child of Conclusions ƒ | Count of Parent of Conclusions ƒ | Count of Mirrored Marriages ƒ | Count of Mirrored Friendships ƒ | Count of Mirrored Other Facts ƒ | Count of Grandparent Conclusions ƒ | Count of Person Conclusions ƒ | Count of Student Conclusions ƒ | Count of School Conclusions ƒ | Count of Ancestors From Parenthoods ƒ | Count of Ancestors Through Others ƒ | Count of Conclusions ƒ | Count of Contradictions ƒ | Count of Person Schools ƒ | Count of Axiom Violations ƒ | Count of Self Friendships ƒ | Count of Self Marriages ƒ | Count of Reversed Parenthoods ƒ | Count of Self Parenthoods ƒ | Count of Big Schools ƒ | Is Consistent ƒ | Count of Pending Ancestries ƒ | Is Complete ƒ | Summary ƒ |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| South Park | South Park | 3 | true | true | false | true | false | false | false | false | 1 | 1 | 3 | 0 | 1 | 1 | 1 | 2 | 1 | 1 | 0 | 0 | 10 | 3 | 0 | 1 | 1 | 0 | 0 | 0 | 1 | 1 | 0 | 0 | 7 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | true | 0 | true | 10 stated facts, 7 conclusions, 0 contradictions |
+| Name ƒ | Label | Big School Min Size | Big School is on | Big School Student is on | Empty Building is on | Inverse is on | Symmetric is on | Chain is on | Domain Range is on | Disjoint is on | Subproperty is on | Transitive is on | Subclass is on | Count of People ƒ | Count of Schools ƒ | Count of Stated Parent of ƒ | Count of Stated Child of ƒ | Count of Stated Marriages ƒ | Count of Stated Friendships ƒ | Count of Stated Enrollments ƒ | Count of Stated Individual Facts ƒ | Count of Current Grade Levels ƒ | Count of Current Roles ƒ | Count of Other Facts ƒ | Count of Stated Ancestries ƒ | Count of Stated Facts ƒ | Count of Child of Conclusions ƒ | Count of Parent of Conclusions ƒ | Count of Mirrored Marriages ƒ | Count of Mirrored Friendships ƒ | Count of Mirrored Other Facts ƒ | Count of Grandparent Conclusions ƒ | Count of Person Conclusions ƒ | Count of Student Conclusions ƒ | Count of School Conclusions ƒ | Count of Ancestors From Parenthoods ƒ | Count of Ancestors Through Others ƒ | Count of Conclusions ƒ | Count of Contradictions ƒ | Count of Person Schools ƒ | Count of Axiom Violations ƒ | Count of Self Friendships ƒ | Count of Self Marriages ƒ | Count of Reversed Parenthoods ƒ | Count of Self Parenthoods ƒ | Count of Big Schools ƒ | Is Consistent ƒ | Count of Pending Ancestries ƒ | Is Complete ƒ | Summary ƒ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| South Park | South Park | 2 | true | true | true | true | true | true | true | true | true | true | true | 1 | 2 | 3 | 0 | 1 | 1 | 1 | 3 | 1 | 1 | 11 | 0 | 22 | 3 | 0 | 1 | 1 | 1 | 2 | 0 | 1 | 1 | 3 | 2 | 15 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | true | 0 | true | 22 stated facts, 15 conclusions, 0 contradictions |
 
 _ƒ marks a computed column._
 
@@ -151,8 +154,8 @@ _ƒ marks a computed column._
 | Stated Friend Count | The number of friendships related to the individual. | _Friendships this individual stated._ |
 | Mirrored Friend Count | The number of the individual's friendships that are mirror is concluded. | _Friendships stated by the other friend that the Symmetric rule mirrors to this one._ |
 | Friend Count | Computed as the stated friend count plus the mirrored friend count. | _The is friend of links this individual's card lists: the friendships it stated, and those stated by the other friend that the Symmetric rule concludes for it._ |
-| Big School At Least | Taken from the linked reasoning. | _The town's setting BigSchoolAtLeast, from the one Reasoning row._ |
-| Is Big School | True when all of the following hold: the school flag is set and the student count is at least the big school at least. | _A big school: a school with at least as many students as the town's setting (each who attends it is a Student, by the domain of attends). Open world: TRUE, or not known._ |
+| Big School Min Size | Taken from the linked reasoning. | _The town's setting BigSchoolMinSize, from the one Reasoning row._ |
+| Is Big School | True when all of the following hold: the school flag is set and the student count is at least the big school min size. | _A big school: a school with at least as many students as the town's setting (each who attends it is a Student, by the domain of attends). Open world: TRUE, or not known._ |
 | Is Empty Building | True when all of the following hold: the school flag is set and the student count is 0. | _An empty building: a school nobody attends. Defined by the town from what is stated, so it follows the students, and never stated._ |
 | Big School Enrollment Count | The number of the individual's enrollments that are school is big. | _How many big schools this individual attends._ |
 | Attends Big School | True when the big school enrollment count is greater than 0. | _Attends at least one big school._ |
@@ -161,11 +164,11 @@ _ƒ marks a computed column._
 <details open>
 <summary>Example data</summary>
 
-| Name ƒ | Label | Sort Order | Portrait Image ƒ | Portrait Name ƒ | Portrait Page ƒ | Symmetric is on ƒ | Domain Range is on ƒ | Subclass is on ƒ | Is Asserted Person | Is Asserted School | Is Asserted Student | Age | Has Age ƒ | Stated Fact Count ƒ | Count of Grade Level Records ƒ | Latest Grade Level Seq ƒ | Latest Grade Level Record ƒ | Has Grade Level ƒ | Current Grade Level Record ƒ | Grade Level ƒ | Count of Role Records ƒ | Latest Role Seq ƒ | Latest Role Record ƒ | Has Role ƒ | Current Role Record ƒ | Role ƒ | School Count ƒ | Student Count ƒ | Has Student Evidence ƒ | Is Student by Domain ƒ | Is Student ƒ | Is Student Concluded ƒ | Is Person by Subclass ƒ | Is Person ƒ | Is Person Concluded ƒ | Is School by Range ƒ | Is School ƒ | Is School Concluded ƒ | Classes ƒ | Child Count ƒ | Parent Count ƒ | Grandchild Count ƒ | Grandparent Count ƒ | Descendant Count ƒ | Ancestor Count ƒ | Stated Spouse Count ƒ | Mirrored Spouse Count ƒ | Spouse Count ƒ | Stated Friend Count ƒ | Mirrored Friend Count ƒ | Friend Count ƒ | Big School At Least ƒ | Is Big School ƒ | Is Empty Building ƒ | Big School Enrollment Count ƒ | Attends Big School ƒ | Is Person and School ƒ |
+| Name ƒ | Label | Sort Order | Portrait Image ƒ | Portrait Name ƒ | Portrait Page ƒ | Symmetric is on ƒ | Domain Range is on ƒ | Subclass is on ƒ | Is Asserted Person | Is Asserted School | Is Asserted Student | Age | Has Age ƒ | Stated Fact Count ƒ | Count of Grade Level Records ƒ | Latest Grade Level Seq ƒ | Latest Grade Level Record ƒ | Has Grade Level ƒ | Current Grade Level Record ƒ | Grade Level ƒ | Count of Role Records ƒ | Latest Role Seq ƒ | Latest Role Record ƒ | Has Role ƒ | Current Role Record ƒ | Role ƒ | School Count ƒ | Student Count ƒ | Has Student Evidence ƒ | Is Student by Domain ƒ | Is Student ƒ | Is Student Concluded ƒ | Is Person by Subclass ƒ | Is Person ƒ | Is Person Concluded ƒ | Is School by Range ƒ | Is School ƒ | Is School Concluded ƒ | Classes ƒ | Child Count ƒ | Parent Count ƒ | Grandchild Count ƒ | Grandparent Count ƒ | Descendant Count ƒ | Ancestor Count ƒ | Stated Spouse Count ƒ | Mirrored Spouse Count ƒ | Spouse Count ƒ | Stated Friend Count ƒ | Mirrored Friend Count ƒ | Friend Count ƒ | Big School Min Size ƒ | Is Big School ƒ | Is Empty Building ƒ | Big School Enrollment Count ƒ | Attends Big School ƒ | Is Person and School ƒ |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Marvin | Marvin | 1 | https://static.wikia.nocookie.net/southpark/images/d/db/Marsh-family-grandpa-marsh-w-purple-blanket.png/revision/latest | Marvin Marsh | https://southpark.fandom.com/wiki/Marvin_Marsh | true | true | false | false | false | false | — | false | 0 | 0 | 0 | — | — | — | — | 0 | 0 | — | — | — | — | 0 | 0 | false | false | — | — | false | — | — | false | — | — | — | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 3 | — | — | 0 | — | — |
-| Randy | Randy | 2 | https://static.wikia.nocookie.net/southparkfanon/images/d/d6/Randy_Marsh.png/revision/latest | Randy Marsh | https://southpark.fandom.com/wiki/Randy_Marsh | true | true | false | false | false | false | — | false | 0 | 0 | 0 | — | — | — | — | 0 | 0 | — | — | — | — | 0 | 0 | false | false | — | — | false | — | — | false | — | — | — | 2 | 1 | 0 | 0 | 0 | 0 | 1 | 0 | 1 | 0 | 0 | 0 | 3 | — | — | 0 | — | — |
-| Stan | Stan | 3 | https://static.wikia.nocookie.net/southpark/images/c/c6/Stan-marsh-0.png/revision/latest | Stan Marsh | https://southpark.fandom.com/wiki/Stan_Marsh | true | true | false | true | false | false | 10 | true | 2 | 1 | 8 | Stan\|hasGradeLevel\|8 | true | Stan\|hasGradeLevel\|8 | 4 | 1 | 9 | Stan\|hasRole\|9 | true | Stan\|hasRole\|9 | Student | 1 | 0 | true | true | true | true | false | true | — | false | — | — | Person, Student | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 1 | 3 | — | — | 0 | — | — |
+| Marvin | Marvin | 1 | https://static.wikia.nocookie.net/southpark/images/d/db/Marsh-family-grandpa-marsh-w-purple-blanket.png/revision/latest | Marvin Marsh | https://southpark.fandom.com/wiki/Marvin_Marsh | true | true | true | false | false | false | — | false | 0 | 0 | 0 | — | — | — | — | 0 | 0 | — | — | — | — | 0 | 0 | false | false | — | — | false | — | — | false | — | — | — | 1 | 0 | 2 | 0 | 3 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 2 | — | — | 0 | — | — |
+| Randy | Randy | 2 | https://static.wikia.nocookie.net/southparkfanon/images/d/d6/Randy_Marsh.png/revision/latest | Randy Marsh | https://southpark.fandom.com/wiki/Randy_Marsh | true | true | true | false | false | false | — | false | 0 | 0 | 0 | — | — | — | — | 0 | 0 | — | — | — | — | 0 | 0 | false | false | — | — | false | — | — | false | — | — | — | 2 | 1 | 0 | 0 | 2 | 1 | 1 | 0 | 1 | 0 | 0 | 0 | 2 | — | — | 0 | — | — |
+| Stan | Stan | 3 | https://static.wikia.nocookie.net/southpark/images/c/c6/Stan-marsh-0.png/revision/latest | Stan Marsh | https://southpark.fandom.com/wiki/Stan_Marsh | true | true | true | true | false | false | 10 | true | 2 | 1 | 8 | Stan\|hasGradeLevel\|8 | true | Stan\|hasGradeLevel\|8 | 4 | 1 | 9 | Stan\|hasRole\|9 | true | Stan\|hasRole\|9 | Student | 1 | 0 | true | true | true | true | true | true | — | false | — | — | Person, Student | 0 | 1 | 0 | 1 | 0 | 2 | 0 | 0 | 0 | 1 | 0 | 1 | 2 | — | — | 0 | — | — |
 
 _ƒ marks a computed column._
 
@@ -204,9 +207,9 @@ _ƒ marks a computed column._
 
 | Name ƒ | Is Stated As Parent of | Is Stated As Child of | Parent Label ƒ | Child Label ƒ | Inverse is on ƒ | Symmetric is on ƒ | Disjoint is on ƒ | Parent of Holds ƒ | Child of Holds ƒ | Parent of is Concluded ƒ | Child of is Concluded ƒ | Parent Child Key ƒ | Child Parent Key ƒ | Spouse As Stated Count ƒ | Spouse As Mirrored Count ƒ | Parent is Spouse of Child ƒ | Is Contradiction ƒ | Is Self Link ƒ | Reverse Row Count ƒ | Is Reversed ƒ |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Marvin is parent of Randy | true | false | Marvin | Randy | true | true | false | true | true | — | true | Marvin\|Randy | Randy\|Marvin | 0 | 0 | false | — | — | 0 | — |
-| Randy is parent of Stan | true | false | Randy | Stan | true | true | false | true | true | — | true | Randy\|Stan | Stan\|Randy | 0 | 0 | false | — | — | 0 | — |
-| Randy is parent of Shelly | true | false | Randy | Shelly | true | true | false | true | true | — | true | Randy\|Shelly | Shelly\|Randy | 0 | 0 | false | — | — | 0 | — |
+| Marvin is parent of Randy | true | false | Marvin | Randy | true | true | true | true | true | — | true | Marvin\|Randy | Randy\|Marvin | 0 | 0 | false | — | — | 0 | — |
+| Randy is parent of Stan | true | false | Randy | Stan | true | true | true | true | true | — | true | Randy\|Stan | Stan\|Randy | 0 | 0 | false | — | — | 0 | — |
+| Randy is parent of Shelly | true | false | Randy | Shelly | true | true | true | true | true | — | true | Randy\|Shelly | Shelly\|Randy | 0 | 0 | false | — | — | 0 | — |
 
 _ƒ marks a computed column._
 
@@ -319,9 +322,9 @@ _ƒ marks a computed column._
 
 | Name ƒ | Path Number | Grandparent ƒ | Upper Child ƒ | Lower Parent ƒ | Grandchild ƒ | Grandparent Label ƒ | Grandchild Label ƒ | Upper Holds ƒ | Lower Holds ƒ | Links ƒ | Chain is on ƒ | Holds ƒ | Holds Unit ƒ | Pair Key ƒ | First Holding Path ƒ | Is Concluded ƒ |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Marvin is grandparent of Stan | 2 | Marvin | Randy | Randy | Stan | Marvin | Stan | true | true | true | false | — | 0 | Marvin\|isGrandparentOf\|Stan | 0 | — |
-| Marvin is grandparent of Shelly | 3 | Marvin | Randy | Randy | Shelly | Marvin | Shelly | true | true | true | false | — | 0 | Marvin\|isGrandparentOf\|Shelly | 0 | — |
-| (Randy\|isParentOf\|Stan does not lead to Marvin\|isParentOf\|Randy) | 4 | Randy | Stan | Marvin | Randy | Randy | Randy | true | true | false | false | — | 0 | — | 0 | — |
+| Marvin is grandparent of Stan | 2 | Marvin | Randy | Randy | Stan | Marvin | Stan | true | true | true | true | true | 1 | Marvin\|isGrandparentOf\|Stan | 2 | true |
+| Marvin is grandparent of Shelly | 3 | Marvin | Randy | Randy | Shelly | Marvin | Shelly | true | true | true | true | true | 1 | Marvin\|isGrandparentOf\|Shelly | 3 | true |
+| (Randy\|isParentOf\|Stan does not lead to Marvin\|isParentOf\|Randy) | 4 | Randy | Stan | Marvin | Randy | Randy | Randy | true | true | false | true | — | 0 | — | 0 | — |
 
 _ƒ marks a computed column._
 
@@ -361,9 +364,9 @@ _ƒ marks a computed column._
 
 | Name ƒ | Pair Number | Is Stated | Ancestor Label ƒ | Descendant Label ƒ | Subproperty is on ƒ | Pair Key ƒ | Holding Parenthood Count ƒ | Follows From Parenthood ƒ | Holds Directly ƒ | Count of Paths in Round1 ƒ | Holds After Round1 ƒ | Count of Paths in Round2 ƒ | Holds After Round2 ƒ | Count of Paths in Round3 ƒ | Holds After Round3 ƒ | Holds ƒ | Is Concluded ƒ | Is Concluded From Parenthood ƒ | Is Concluded Through Others ƒ | Count of Pending Paths ƒ | Is Pending ƒ |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Marvin is ancestor of Randy | 2 | false | Marvin | Randy | false | Marvin\|Randy | 1 | false | — | 0 | — | 0 | — | 0 | — | — | — | — | — | 0 | false |
-| Marvin is ancestor of Stan | 3 | false | Marvin | Stan | false | Marvin\|Stan | 0 | false | — | 0 | — | 0 | — | 0 | — | — | — | — | — | 0 | false |
-| Marvin is ancestor of Sharon | 4 | false | Marvin | Sharon | false | Marvin\|Sharon | 0 | false | — | 0 | — | 0 | — | 0 | — | — | — | — | — | 0 | false |
+| Marvin is ancestor of Randy | 2 | false | Marvin | Randy | true | Marvin\|Randy | 1 | true | true | 0 | true | 0 | true | 0 | true | true | true | true | — | 0 | false |
+| Marvin is ancestor of Stan | 3 | false | Marvin | Stan | true | Marvin\|Stan | 0 | false | — | 1 | true | 1 | true | 1 | true | true | true | — | true | 0 | false |
+| Marvin is ancestor of Sharon | 4 | false | Marvin | Sharon | true | Marvin\|Sharon | 0 | false | — | 0 | — | 0 | — | 0 | — | — | — | — | — | 0 | false |
 
 _ƒ marks a computed column._
 
@@ -401,9 +404,9 @@ _ƒ marks a computed column._
 
 | Name ƒ | Path Number | Ancestor Label ƒ | Middle Label ƒ | Descendant Label ƒ | Transitive is on ƒ | Upper Holds Directly ƒ | Lower Holds Directly ƒ | Upper Holds After Round1 ƒ | Lower Holds After Round1 ƒ | Upper Holds After Round2 ƒ | Lower Holds After Round2 ƒ | Upper Holds ƒ | Lower Holds ƒ | Whole Holds ƒ | Fires in Round1 Unit ƒ | Fires in Round2 Unit ƒ | Fires in Round3 Unit ƒ | Pending Unit ƒ |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Marvin is ancestor of Stan through Randy | 8 | Marvin | Randy | Stan | false | — | — | — | — | — | — | — | — | — | 0 | 0 | 0 | 0 |
-| Marvin is ancestor of Sharon through Randy | 9 | Marvin | Randy | Sharon | false | — | — | — | — | — | — | — | — | — | 0 | 0 | 0 | 0 |
-| Marvin is ancestor of Shelly through Randy | 10 | Marvin | Randy | Shelly | false | — | — | — | — | — | — | — | — | — | 0 | 0 | 0 | 0 |
+| Marvin is ancestor of Stan through Randy | 9 | Marvin | Randy | Stan | true | true | true | true | true | true | true | true | true | true | 1 | 1 | 1 | 0 |
+| Marvin is ancestor of Sharon through Randy | 10 | Marvin | Randy | Sharon | true | true | — | true | — | true | — | true | — | — | 0 | 0 | 0 | 0 |
+| Marvin is ancestor of Shelly through Randy | 11 | Marvin | Randy | Shelly | true | true | true | true | true | true | true | true | true | true | 1 | 1 | 1 | 0 |
 
 _ƒ marks a computed column._
 
@@ -475,6 +478,19 @@ _ƒ marks a computed column._
 | Reverse is Stated | True when the reverse stated count is greater than 0. | _The other end states it too._ |
 | Mirror is Concluded | True when all of the following hold: the symmetric is on flag is set; the property is symmetric flag is set; the property is individual flag is set; and the reverse is stated flag is not set. | _The mirrored fact is a conclusion: the property is a symmetric link, the Symmetric rule is on and the other end did not state it._ |
 
+<details open>
+<summary>Example data</summary>
+
+| Name ƒ | Subject | Property | Object Text | Stated Seq | Symmetric is on ƒ | Property is Symmetric ƒ | Property is Individual ƒ | Pair Key ƒ | Reverse Key ƒ | Reverse Stated Count ƒ | Reverse is Stated ƒ | Mirror is Concluded ƒ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Stan isSiblingOf Shelly | Stan | isSiblingOf | Shelly | 12 | true | true | true | isSiblingOf\|Stan\|Shelly | isSiblingOf\|Shelly\|Stan | 0 | false | true |
+| Shelly isJuggler true | Shelly | isJuggler | true | 13 | true | false | — | isJuggler\|Shelly\|true | isJuggler\|true\|Shelly | 0 | false | — |
+| Stan hasFavoriteColor royalblue | Stan | hasFavoriteColor | royalblue | 14 | true | false | — | hasFavoriteColor\|Stan\|royalblue | hasFavoriteColor\|royalblue\|Stan | 0 | false | — |
+
+_ƒ marks a computed column._
+
+</details>
+
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
 | **Other Property** | Her properties that no FactPatterns row gives a table or a column: a property added in her ontology or its concept form (favoriteColor, say). Each is a row here, as her Properties table has it, so this model can say whatever her ontology can; the values stated with it are OtherFacts. The rows follow her ontology (it is where a property is added, renamed or removed). Give a property a column or a table and a FactPatterns row, and it leaves this table. | — |
@@ -490,6 +506,129 @@ _ƒ marks a computed column._
 | Sort Order | A defined attribute. | _Position among her properties._ |
 | Value is Individual | True when the property kind is “object”. | _Its values are individuals of the town (an object property), not values such as a colour._ |
 | Count of Stated Facts | The number of other facts related to the other property. | _Stated facts that use the property._ |
+
+<details open>
+<summary>Example data</summary>
+
+| Name ƒ | Label | Property Kind | Datatype | Domain Class | Range Class | Has One Current Value | Is Symmetric | Sort Order | Value is Individual ƒ | Count of Stated Facts ƒ |
+|---|---|---|---|---|---|---|---|---|---|---|
+| has favorite color | has favorite color | datatype | xsd:string | Person | — | true | false | 12 | — | 3 |
+| has address | has address | datatype | xsd:string | Person | — | true | false | 13 | — | 6 |
+| is juggler | is juggler | datatype | xsd:boolean | Person | — | true | false | 14 | — | 1 |
+
+_ƒ marks a computed column._
+
+</details>
+
+| Term | Description | Narrative Comment |
+|------|-------------|-------------------|
+| **Property Definition** | Each property a fact can be stated with, and whether it is part of the town's ontology now. | — |
+| Name | The same as its label. | _The property, as the page words it._ |
+| Reasoning | A defined attribute. | _The world this row belongs to._ |
+| Label | A defined attribute. | _How the page words the property._ |
+| Is Defined | True when an empty string. | _The property is part of the town's ontology. Switched off, its facts are kept in her ontology but none is in effect, so the town holds none of them and the pages do not offer it._ |
+| Pick Group | A defined attribute. | _The group of the town's pop-up this pick belongs to (a PickGroups row). Blank: it is listed under Other._ |
+| Sort Order | A defined attribute. | _Position among her properties._ |
+
+<details open>
+<summary>Example data</summary>
+
+| Name ƒ | Label | Is Defined | Pick Group | Sort Order |
+|---|---|---|---|---|
+| is parent of | is parent of | true | family | 1 |
+| is child of | is child of | true | family | 2 |
+| is spouse of | is spouse of | true | family | 3 |
+
+_ƒ marks a computed column._
+
+</details>
+
+| Term | Description | Narrative Comment |
+|------|-------------|-------------------|
+| **Pick Group** | The groups the town's pop-up sorts its picks into (a relationship, a rule and a defined class each belong to one, by their PickGroup): a new group is a row. A pick with no group (a property an AI just added) lands in Other. | — |
+| Name | The same as its label. | _The group, as the page words it._ |
+| Label | A defined attribute. | _How the pop-up words the group._ |
+| Description | A defined attribute. | _What the group is about, in plain words: the hover over its heading._ |
+| Sort Order | A defined attribute. | _Position of the group in the pop-up._ |
+
+<details open>
+<summary>Example data</summary>
+
+| Name ƒ | Label | Description | Sort Order |
+|---|---|---|---|
+| Family | Family | Who is whose: parents, children, spouses, and what follows down the generations. | 1 |
+| Friends and siblings | Friends and siblings | Links that hold both ways: who plays with whom, who fights whom. | 2 |
+| School | School | Who attends where, what that makes somebody (a Student) and somewhere (a School), and what a school is that the town works out. | 3 |
+
+_ƒ marks a computed column._
+
+</details>
+
+| Term | Description | Narrative Comment |
+|------|-------------|-------------------|
+| **Pick Link** | Connections between picks that no axiom column states (a class the closed world defines, the classes a rule produces); the others are read from ERBTables axioms and ERBFields OWL definitions, never stored here. | — |
+| Name | The same as its pick link ID. | _The connection's key._ |
+| From Pick | A defined attribute. | _A FactPatterns id (rule:domain, defined:isA:BigSchool), a PropertyDefinitions id (attends) or a class name (Student, School)._ |
+| Relation | A defined attribute. | _produces (a rule makes a class), reads (a class reads another class), counts (a class counts the rows of a relationship), needs (it cannot work without the other: ticking it switches the other on)._ |
+| To Pick | A defined attribute. | _The other end of the connection._ |
+| Is Required | True when an empty string. | _True when FromPick cannot work without ToPick: ticking FromPick switches ToPick on, and ToPick cannot be switched off while FromPick is on._ |
+
+<details open>
+<summary>Example data</summary>
+
+| Name ƒ | From Pick | Relation | To Pick | Is Required |
+|---|---|---|---|---|
+| rule:domain\|produces\|Student | rule:domain | produces | Student | false |
+| rule:domain\|produces\|School | rule:domain | produces | School | false |
+| defined:isA:EmptyBuilding\|counts\|attends | defined:isA:EmptyBuilding | counts | attends | true |
+
+_ƒ marks a computed column._
+
+</details>
+
+| Term | Description | Narrative Comment |
+|------|-------------|-------------------|
+| **Street Feature** | Everything the street can draw, one row each, and whether it does now. The street shows what it is given: it knows how to draw friends playing, a juggler, siblings fighting, a favorite color, an address, a student's cap, a big school with its bus, an empty school, and nothing of what gives somebody a sibling or makes them a juggler. A row switched off makes the street skip that drawing (the town still holds the fact), so the street can be shown with few of its features or all. This is about the picture, not the town: Leave town and the two resets do not touch it. | — |
+| Name | The same as its label. | _The drawing, as the page words it._ |
+| Reasoning | A defined attribute. | _The world this row belongs to._ |
+| Label | A defined attribute. | _How the page words the drawing._ |
+| Description | A defined attribute. | _What the street draws, in plain words, and which fact of the town it reads: the hover over the drawing's switch._ |
+| Street Feature Group | A defined attribute. | _The heading this feature is listed under in the street's settings (a StreetFeatureGroups row). Blank: listed under Other._ |
+| Sort Order | A defined attribute. | _Position in the list._ |
+
+<details open>
+<summary>Example data</summary>
+
+| Name ƒ | Label | Description | Sort Order |
+|---|---|---|---|
+| Friends play at the park | Friends play at the park | Friends (is friend of, both ways) go to the park every afternoon, school or not, and play there together until it is time to go home. Reads the Friendships. | 1 |
+| A juggler juggles | A juggler juggles | Whoever is a juggler (is juggler: true) goes to the spot beside the park in a clown hat and juggles three balls, and ignores their friends. Off, they are a person like any other and play with their friends. | 2 |
+| Siblings fight at night | Siblings fight at night | Two people of whom is sibling of is said (from either end) who live in one house fight each night: they shake in a cloud of dust and stars. Reads is sibling of. | 3 |
+
+_ƒ marks a computed column._
+
+</details>
+
+| Term | Description | Narrative Comment |
+|------|-------------|-------------------|
+| **Street Feature Group** | The headings the street's settings group its features under. A catalog: which features are on is the street view's own, remembered in the browser, never a row. | — |
+| Name | The same as its label. | _The group's name._ |
+| Label | A defined attribute. | _The group's heading in the street's settings._ |
+| Description | A defined attribute. | _What the group's features have in common: the hover of its heading._ |
+| Sort Order | A defined attribute. | _Order of the groups in the street's settings._ |
+
+<details open>
+<summary>Example data</summary>
+
+| Name ƒ | Label | Description | Sort Order |
+|---|---|---|---|
+| Out and about | Out and about | What people do on the street: play, juggle, fight. | 1 |
+| Who they are | Who they are | What a person's picture and house say about them: a color, an address, a cap. | 2 |
+| Schools | Schools | How schools are drawn: big, with a bus, or empty. | 3 |
+
+_ƒ marks a computed column._
+
+</details>
 
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
@@ -513,18 +652,23 @@ _ƒ marks a computed column._
 | Whole Field | A defined attribute. | _For pairs of rows that meet: the field of this table that links to the source row running from the first one's start to the second one's end. Where the source table has no such row there is no candidate._ |
 | Rule | A defined attribute. | _For a conclusion or a contradiction: her rule that answers for it (the Property of that rule's switch)._ |
 | Count Field | A defined attribute. | _For a conclusion or a contradiction: the field of Reasoning that counts it._ |
-| Badge | A defined attribute. | _For a class (kind class or defined): the badge an individual wears on the town's graph beside a stop while the class holds of them, as the street draws it: student (a graduation cap), bus (goes to a big school: the bus takes them), big (a big school's BIG sign). Blank: no badge._ |
+| Badge | A defined attribute. | _For a class (kind class or defined): the badge an individual wears on the town's graph beside a stop while the class holds of them, as the street draws it: student (a graduation cap), bus (goes to a big school: the bus takes them), big (a big school's BIG sign), empty (an empty building's EMPTY sign). Blank: no badge._ |
+| Switch Field | A defined attribute. | _For a defined class: the field of the one world row (the switch rows' TableName) that switches the class on and off; the town's pop-up draws it as the class's checkbox, like a rule's._ |
+| Axiom Column | A defined attribute. | _For a switch (a rule): the column of ERBTables or ERBFields the rule reads (InverseLabel, IsSymmetric, ChainOf, DomainClass, RangeClass, DisjointWith, SubPropertyOf, IsTransitive, SubClassOf), so a page can say which relationships a rule touches and which rules touch a relationship, from rows._ |
+| Is Required | True when an empty string. | _For a switch (a rule): a relationship whose axiom this rule's AxiomColumn reads is incomplete without the rule (Inverse: a child link without its parent link; Symmetric: a friend link only one way). Ticking such a relationship switches the rule on with it; a rule that only enriches (Subproperty, Transitive...) is not required._ |
+| Rule Glyph | A defined attribute. | _For a switch (a rule): the one character drawn in front of the rule's line in the town's panel (⇄ inverse, ↔ symmetric, ⊂ subproperty, ∘ chain, ⊥ disjoint, ⁺ transitive, ⊑ subclass, ⇥ domain and range). A rule an AI adds names its own._ |
+| Pick Group | A defined attribute. | _The group of the town's pop-up this pick belongs to (a PickGroups row). Blank: it is listed under Other._ |
 | Is Addition | True when an empty string. | _For a switch: TRUE for a rule this rebuild added. Her page has the five where it is FALSE._ |
 | Sort Order | A defined attribute. | _Order of the patterns._ |
 
 <details open>
 <summary>Example data</summary>
 
-| Name ƒ | Kind | Property | Object Class | Wording | Inverse Wording | Table Name | Subject Field | Object Field | Flag Field | In Effect Field | Seq Field | Property Field | Source Table | Start Field | End Field | Whole Field | Rule | Count Field | Badge | Is Addition | Sort Order |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| individuals | things | — | — | — | — | Individuals | — | — | — | — | — | — | — | — | — | — | — | — | — | false | 1 |
-| portraits | portraits | — | — | — | — | Portraits | — | — | — | — | — | — | — | — | — | — | — | — | — | false | 2 |
-| isA:Person | class | isA | Person | is a | — | Individuals | — | — | IsAssertedPerson | — | — | — | — | — | — | — | — | — | — | false | 3 |
+| Name ƒ | Kind | Property | Object Class | Wording | Inverse Wording | Table Name | Subject Field | Object Field | Flag Field | In Effect Field | Seq Field | Property Field | Source Table | Start Field | End Field | Whole Field | Rule | Count Field | Badge | Switch Field | Axiom Column | Is Required | Rule Glyph | Pick Group | Is Addition | Sort Order |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| individuals | things | — | — | — | — | Individuals | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | false | 1 |
+| portraits | portraits | — | — | — | — | Portraits | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | false | 2 |
+| isA:Person | class | isA | Person | is a | — | Individuals | — | — | IsAssertedPerson | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | false | 3 |
 
 _ƒ marks a computed column._
 
@@ -554,6 +698,7 @@ _ƒ marks a computed column._
 | **ERB Table** | The Schema module's row per table, with what each table is in the ontology: the town model says here how rulebook-to-ontology reads it (as her ontology's classes, properties and facts). | — |
 | Table Name | A defined attribute. | _The table this row is about._ |
 | Ontology Role | A defined attribute. | _What the table is in the ontology: class, individuals, relationship, records, property or none (rulebook-to-ontology)._ |
+| Pick Kind | A defined attribute. | _What this table is in the town's pop-up: relationship (a link between two individuals) or values (a property with a value, the one stated last current). Blank: not a pick._ |
 | Ontology Label | A defined attribute. | _The class or property the table is in the ontology, and so its IRI._ |
 | Subject Field | A defined attribute. | _For a relationship or records table: the field naming who the fact is about._ |
 | Object Field | A defined attribute. | _For a relationship table: the field naming the other individual._ |
@@ -576,11 +721,11 @@ _ƒ marks a computed column._
 <details open>
 <summary>Example data</summary>
 
-| Table Name | Ontology Role | Ontology Label | Subject Field | Object Field | Value Field | Stated Field | Current by | Inverse Label | Inverse Stated Field | Is Symmetric | Is Transitive | Sub Property of | Disjoint With | Chain of | Domain Class | Range Class | Is Irreflexive | Is Asymmetric | Rows are Distinct |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Individuals | individuals | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | true |
-| Parenthoods | relationship | isParentOf | Parent | Child | — | IsStatedAsParentOf | — | isChildOf | IsStatedAsChildOf | — | — | isAncestorOf | isSpouseOf | — | — | — | true | true | — |
-| Marriages | relationship | isSpouseOf | PartnerA | PartnerB | — | — | — | — | — | true | — | — | — | — | — | — | true | — | — |
+| Table Name | Ontology Role | Pick Kind | Ontology Label | Subject Field | Object Field | Value Field | Stated Field | Current by | Inverse Label | Inverse Stated Field | Is Symmetric | Is Transitive | Sub Property of | Disjoint With | Chain of | Domain Class | Range Class | Is Irreflexive | Is Asymmetric | Rows are Distinct |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Individuals | individuals | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | true |
+| Parenthoods | relationship | relationship | isParentOf | Parent | Child | — | IsStatedAsParentOf | — | isChildOf | IsStatedAsChildOf | — | — | isAncestorOf | isSpouseOf | — | — | — | true | true | — |
+| Marriages | relationship | relationship | isSpouseOf | PartnerA | PartnerB | — | — | — | — | — | true | — | — | — | — | — | — | true | — | — |
 
 </details>
 
@@ -590,6 +735,8 @@ _ƒ marks a computed column._
 | ERB Table | A defined attribute. | _The table of the field._ |
 | Field Name | A defined attribute. | _The field this row is about._ |
 | Ontology Role | A defined attribute. | _What the field is in the ontology: property, type, label, seeAlso or none (rulebook-to-ontology)._ |
+| Pick Kind | A defined attribute. | _What this field is in the town's pop-up, when it is one of the things a reader can pick: rule (the switch of one of her rules or ours), defined (a class the town works out: a calculated field with its OWL definition on this row), or setting (a value the rules read). Blank: not a pick. The pop-up's picks are these rows and the ERBTables rows with a PickKind, never a list in code._ |
+| Ontology Note | A defined attribute. | _For a defined field the OWL does not carry: why, in one sentence. Shown in the field's hover._ |
 | Ontology Label | A defined attribute. | _The property the field is in the ontology, and so its IRI._ |
 | Type of | A defined attribute. | _For a type field: the class a TRUE value says the individual belongs to._ |
 | Value Field | A defined attribute. | _For a seeAlso link: the field of the linked row holding the page._ |
@@ -607,11 +754,11 @@ _ƒ marks a computed column._
 <details open>
 <summary>Example data</summary>
 
-| ERB Table | Field Name | Ontology Role | Ontology Label | Type of | Value Field | Sub Class of | Intersection of | On Property | On Inverse | Has Value | Some Values From | Min Count From | On Class | Disjoint Classes | Include |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Individuals | Label | label | — | — | — | — | — | — | — | — | — | — | — | — | true |
-| Individuals | IsAssertedPerson | type | — | Person | — | — | — | — | — | — | — | — | — | School | true |
-| Individuals | IsAssertedSchool | type | — | School | — | — | — | — | — | — | — | — | — | — | true |
+| ERB Table | Field Name | Ontology Role | Pick Kind | Ontology Note | Ontology Label | Type of | Value Field | Sub Class of | Intersection of | On Property | On Inverse | Has Value | Some Values From | Min Count From | On Class | Disjoint Classes | Include |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Individuals | Label | label | — | — | — | — | — | — | — | — | — | — | — | — | — | — | true |
+| Individuals | IsAssertedPerson | type | — | — | — | Person | — | — | — | — | — | — | — | — | — | School | true |
+| Individuals | IsAssertedSchool | type | — | — | — | School | — | — | — | — | — | — | — | — | — | — | true |
 
 </details>
 
@@ -692,6 +839,7 @@ _ƒ marks a computed column._
 - an **ancestry path** references exactly one **ancestry**
 - a **grade level record** references exactly one **individual**
 - a **role record** references exactly one **individual**
+- a **street feature** may reference one **street feature group**
 - a **vocabulary link** references exactly one **vocabulary**
 
 ## 3 Operative Rules
@@ -703,7 +851,7 @@ already computes (cross-referenced as DR-N in the Definitional Rules below)._
 
 ### Structural Constraints (from the schema)
 
-- A reasoning **must** have a label and a big school at least, and record whether it is on; whether it is on; whether it is on; whether it is on; whether it is on; whether it is on; whether it is on; and whether it is on.
+- A reasoning **must** have a label and a big school min size, and record whether it is on; whether it is on; whether it is on; whether it is on; whether it is on; whether it is on; whether it is on; whether it is on; whether it is on; whether it is on; and whether it is on.
 - A portrait **must** have a display name; a page; an image; and a sort order.
 - An individual **must** reference exactly one reasoning.
 - An individual **must** have a label and a sort order, and record whether it is an asserted person; whether it is an asserted school; and whether it is an asserted student.
@@ -743,6 +891,13 @@ already computes (cross-referenced as DR-N in the Definitional Rules below)._
 - An other fact **must** have a subject; a property; an object text; and a stated seq.
 - An other property **must** reference exactly one reasoning.
 - An other property **must** have a label; a property kind; and a sort order, and record whether it has a one current value.
+- A property definition **must** reference exactly one reasoning.
+- A property definition **must** have a label and a sort order, and record whether it is defined.
+- A pick group **must** have a label; a description; and a sort order.
+- A pick link **must** have a from pick; a relation; and a to pick, and record whether it is required.
+- A street feature **must** reference exactly one reasoning.
+- A street feature **must** have a label; a description; and a sort order.
+- A street feature group **must** have a label; a description; and a sort order.
 - A fact pattern **must** have a kind; a table name; and a sort order, and record whether it is an addition.
 - A page text **must** have a text.
 - A vocabulary **must** have a label; a namespace; and a sort order, and record whether it is omits ontology header; whether it is omits labels; and whether it is omits individual declarations.
@@ -844,8 +999,8 @@ but clunky — a flag for an optional downstream reword pass, not a defect._
 | **DR-83 Stated Friend Count** | An individual's stated friend count is the number of friendships related to the individual. |
 | **DR-84 Mirrored Friend Count** | An individual's mirrored friend count is the number of the individual's friendships that are mirror is concluded. |
 | **DR-85 Friend Count** | An individual's friend count is computed as the stated friend count plus the mirrored friend count. |
-| **DR-86 Big School At Least** | An individual's big school at least — taken from the linked reasoning. |
-| **DR-87 Is Big School** | An individual is considered a big school if all of the following hold: the school flag is set and the student count is at least the big school at least. |
+| **DR-86 Big School Min Size** | An individual's big school min size — taken from the linked reasoning. |
+| **DR-87 Is Big School** | An individual is considered a big school if all of the following hold: the school flag is set and the student count is at least the big school min size. |
 | **DR-88 Is Empty Building** | An individual is considered empty-building if all of the following hold: the school flag is set and the student count is 0. |
 | **DR-89 Big School Enrollment Count** | An individual's big school enrollment count is the number of the individual's enrollments that are school is big. |
 | **DR-90 Attends Big School** | An individual is considered to attend a big school if the big school enrollment count is greater than 0. |
@@ -967,8 +1122,13 @@ but clunky — a flag for an optional downstream reword pass, not a defect._
 | **DR-206 Name** | An other property's name is the same as its label. |
 | **DR-207 Value is Individual** | An other property is flagged value is individual if the property kind is “object”. |
 | **DR-208 Count of Stated Facts** | An other property's count of stated facts is the number of other facts related to the other property. |
-| **DR-209 Name** | A fact pattern's name is the same as its fact pattern ID. |
-| **DR-210 Name** | A page text's name is the same as its page text ID. |
+| **DR-209 Name** | A property definition's name is the same as its label. |
+| **DR-210 Name** | A pick group's name is the same as its label. |
+| **DR-211 Name** | A pick link's name is the same as its pick link ID. |
+| **DR-212 Name** | A street feature's name is the same as its label. |
+| **DR-213 Name** | A street feature group's name is the same as its label. |
+| **DR-214 Name** | A fact pattern's name is the same as its fact pattern ID. |
+| **DR-215 Name** | A page text's name is the same as its page text ID. |
 
 ## 5 Traceability to Schema
 
@@ -1062,8 +1222,8 @@ the same logic the rulebook stores, written for a business reader._
 | **Individuals.StatedFriendCount** | rollup | `Count(Friendships via FriendA)` |
 | **Individuals.MirroredFriendCount** | rollup | `Count(Friendships via FriendB)` |
 | **Individuals.FriendCount** | formula | `StatedFriendCount + MirroredFriendCount` |
-| **Individuals.BigSchoolAtLeast** | lookup | `Lookup(Reasoning.BigSchoolAtLeast via Reasoning)` |
-| **Individuals.IsBigSchool** | formula | `If(And(IsSchool, StudentCount >= BigSchoolAtLeast), True())` |
+| **Individuals.BigSchoolMinSize** | lookup | `Lookup(Reasoning.BigSchoolMinSize via Reasoning)` |
+| **Individuals.IsBigSchool** | formula | `If(And(IsSchool, StudentCount >= BigSchoolMinSize), True())` |
 | **Individuals.IsEmptyBuilding** | formula | `If(And(IsSchool, StudentCount = 0), True())` |
 | **Individuals.BigSchoolEnrollmentCount** | rollup | `Count(Enrollments via Student)` |
 | **Individuals.AttendsBigSchool** | formula | `If(BigSchoolEnrollmentCount > 0, True())` |
@@ -1185,6 +1345,11 @@ the same logic the rulebook stores, written for a business reader._
 | **OtherProperties.Name** | formula | `Label` |
 | **OtherProperties.ValueIsIndividual** | formula | `If(PropertyKind = "object", True())` |
 | **OtherProperties.CountOfStatedFacts** | rollup | `Count(OtherFacts via Property)` |
+| **PropertyDefinitions.Name** | formula | `Label` |
+| **PickGroups.Name** | formula | `Label` |
+| **PickLinks.Name** | formula | `PickLinkId` |
+| **StreetFeatures.Name** | formula | `Label` |
+| **StreetFeatureGroups.Name** | formula | `Label` |
 | **FactPatterns.Name** | formula | `FactPatternId` |
 | **PageTexts.Name** | formula | `PageTextId` |
 

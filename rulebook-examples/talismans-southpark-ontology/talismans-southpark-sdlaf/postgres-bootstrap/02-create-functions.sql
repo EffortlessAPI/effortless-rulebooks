@@ -487,7 +487,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_reasoning_count_of_big_schools(p_reasoning_id TEXT)
 RETURNS INTEGER AS $$
-  SELECT ((SELECT COUNT(*) FROM individuals erb_r1 WHERE reasoning = (SELECT (SELECT NULLIF(reasoning_id, '') FROM reasoning WHERE reasoning_id = p_reasoning_id)) AND ((SELECT (CASE WHEN (COALESCE(calc_individuals_is_school(erb_r1.individual_id), FALSE) AND COALESCE(COALESCE(calc_individuals_student_count(erb_r1.individual_id), 0) >= COALESCE(calc_individuals_big_school_at_least(erb_r1.individual_id), 0), FALSE)) THEN TRUE ELSE NULL END)::boolean))::boolean = TRUE))::integer;
+  SELECT ((SELECT COUNT(*) FROM individuals erb_r1 WHERE reasoning = (SELECT (SELECT NULLIF(reasoning_id, '') FROM reasoning WHERE reasoning_id = p_reasoning_id)) AND ((SELECT (CASE WHEN (COALESCE(calc_individuals_is_school(erb_r1.individual_id), FALSE) AND COALESCE(COALESCE(calc_individuals_student_count(erb_r1.individual_id), 0) >= COALESCE(calc_individuals_big_school_min_size(erb_r1.individual_id), 0), FALSE)) THEN TRUE ELSE NULL END)::boolean))::boolean = TRUE))::integer;
 $$ LANGUAGE sql STABLE;
 
 -- calc_reasoning_is_consistent
@@ -650,15 +650,15 @@ RETURNS TEXT AS $$
   SELECT (SELECT role::text FROM role_records WHERE role_record_id = calc_individuals_current_role_record(p_individual_id));
 $$ LANGUAGE sql STABLE;
 
--- calc_individuals_big_school_at_least
--- Field: Individuals.BigSchoolAtLeast
+-- calc_individuals_big_school_min_size
+-- Field: Individuals.BigSchoolMinSize
 -- Type: lookup | DataType: integer | Returns: INTEGER
--- Lookup: BigSchoolAtLeast from related Reasoning
+-- Lookup: BigSchoolMinSize from related Reasoning
 
 
-CREATE OR REPLACE FUNCTION calc_individuals_big_school_at_least(p_individual_id TEXT)
+CREATE OR REPLACE FUNCTION calc_individuals_big_school_min_size(p_individual_id TEXT)
 RETURNS INTEGER AS $$
-  SELECT (SELECT big_school_at_least::integer FROM reasoning WHERE reasoning_id = (SELECT reasoning FROM individuals WHERE individual_id = p_individual_id));
+  SELECT (SELECT big_school_min_size::integer FROM reasoning WHERE reasoning_id = (SELECT reasoning FROM individuals WHERE individual_id = p_individual_id));
 $$ LANGUAGE sql STABLE;
 
 -- get_reasoning_label
@@ -670,13 +670,40 @@ RETURNS TEXT AS $$
   SELECT (SELECT label FROM reasoning WHERE reasoning_id = p_reasoning_id);
 $$ LANGUAGE sql STABLE;
 
--- get_reasoning_big_school_at_least
--- Helper function: Get BigSchoolAtLeast from Reasoning by ReasoningId
+-- get_reasoning_big_school_min_size
+-- Helper function: Get BigSchoolMinSize from Reasoning by ReasoningId
 -- Used for join-free cross-table references in aggregations
 
-CREATE OR REPLACE FUNCTION get_reasoning_big_school_at_least(p_reasoning_id TEXT)
+CREATE OR REPLACE FUNCTION get_reasoning_big_school_min_size(p_reasoning_id TEXT)
 RETURNS INTEGER AS $$
-  SELECT (SELECT big_school_at_least FROM reasoning WHERE reasoning_id = p_reasoning_id);
+  SELECT (SELECT big_school_min_size FROM reasoning WHERE reasoning_id = p_reasoning_id);
+$$ LANGUAGE sql STABLE;
+
+-- get_reasoning_big_school_is_on
+-- Helper function: Get BigSchoolIsOn from Reasoning by ReasoningId
+-- Used for join-free cross-table references in aggregations
+
+CREATE OR REPLACE FUNCTION get_reasoning_big_school_is_on(p_reasoning_id TEXT)
+RETURNS BOOLEAN AS $$
+  SELECT (SELECT big_school_is_on FROM reasoning WHERE reasoning_id = p_reasoning_id);
+$$ LANGUAGE sql STABLE;
+
+-- get_reasoning_big_school_student_is_on
+-- Helper function: Get BigSchoolStudentIsOn from Reasoning by ReasoningId
+-- Used for join-free cross-table references in aggregations
+
+CREATE OR REPLACE FUNCTION get_reasoning_big_school_student_is_on(p_reasoning_id TEXT)
+RETURNS BOOLEAN AS $$
+  SELECT (SELECT big_school_student_is_on FROM reasoning WHERE reasoning_id = p_reasoning_id);
+$$ LANGUAGE sql STABLE;
+
+-- get_reasoning_empty_building_is_on
+-- Helper function: Get EmptyBuildingIsOn from Reasoning by ReasoningId
+-- Used for join-free cross-table references in aggregations
+
+CREATE OR REPLACE FUNCTION get_reasoning_empty_building_is_on(p_reasoning_id TEXT)
+RETURNS BOOLEAN AS $$
+  SELECT (SELECT empty_building_is_on FROM reasoning WHERE reasoning_id = p_reasoning_id);
 $$ LANGUAGE sql STABLE;
 
 -- get_reasoning_inverse_is_on
@@ -1208,7 +1235,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_individuals_is_big_school(p_individual_id TEXT)
 RETURNS BOOLEAN AS $$
-  SELECT (CASE WHEN (COALESCE(calc_individuals_is_school(p_individual_id), FALSE) AND COALESCE(COALESCE(calc_individuals_student_count(p_individual_id), 0) >= COALESCE(calc_individuals_big_school_at_least(p_individual_id), 0), FALSE)) THEN TRUE ELSE NULL END)::boolean;
+  SELECT (CASE WHEN (COALESCE(calc_individuals_is_school(p_individual_id), FALSE) AND COALESCE(COALESCE(calc_individuals_student_count(p_individual_id), 0) >= COALESCE(calc_individuals_big_school_min_size(p_individual_id), 0), FALSE)) THEN TRUE ELSE NULL END)::boolean;
 $$ LANGUAGE sql STABLE;
 
 -- calc_individuals_is_empty_building
@@ -2629,6 +2656,83 @@ RETURNS INTEGER AS $$
   SELECT ((SELECT COUNT(*) FROM other_facts WHERE property = (SELECT NULLIF(other_property_id, '') FROM other_properties WHERE other_property_id = p_other_property_id)))::integer;
 $$ LANGUAGE sql STABLE;
 
+-- calc_property_definitions_name
+-- Field: PropertyDefinitions.Name
+-- Type: calculated | DataType: string | Returns: TEXT
+
+
+CREATE OR REPLACE FUNCTION calc_property_definitions_name(p_property_definition_id TEXT)
+RETURNS TEXT AS $$
+  SELECT ((SELECT NULLIF(label, '') FROM property_definitions WHERE property_definition_id = p_property_definition_id))::text;
+$$ LANGUAGE sql STABLE;
+
+-- calc_pick_groups_name
+-- Field: PickGroups.Name
+-- Type: calculated | DataType: string | Returns: TEXT
+
+
+CREATE OR REPLACE FUNCTION calc_pick_groups_name(p_pick_group_id TEXT)
+RETURNS TEXT AS $$
+  SELECT ((SELECT NULLIF(label, '') FROM pick_groups WHERE pick_group_id = p_pick_group_id))::text;
+$$ LANGUAGE sql STABLE;
+
+-- calc_pick_links_name
+-- Field: PickLinks.Name
+-- Type: calculated | DataType: string | Returns: TEXT
+
+
+CREATE OR REPLACE FUNCTION calc_pick_links_name(p_pick_link_id TEXT)
+RETURNS TEXT AS $$
+  SELECT ((SELECT NULLIF(pick_link_id, '') FROM pick_links WHERE pick_link_id = p_pick_link_id))::text;
+$$ LANGUAGE sql STABLE;
+
+-- get_street_feature_groups_label
+-- Helper function: Get Label from StreetFeatureGroups by StreetFeatureGroupId
+-- Used for join-free cross-table references in aggregations
+
+CREATE OR REPLACE FUNCTION get_street_feature_groups_label(p_street_feature_group_id TEXT)
+RETURNS TEXT AS $$
+  SELECT (SELECT label FROM street_feature_groups WHERE street_feature_group_id = p_street_feature_group_id);
+$$ LANGUAGE sql STABLE;
+
+-- get_street_feature_groups_description
+-- Helper function: Get Description from StreetFeatureGroups by StreetFeatureGroupId
+-- Used for join-free cross-table references in aggregations
+
+CREATE OR REPLACE FUNCTION get_street_feature_groups_description(p_street_feature_group_id TEXT)
+RETURNS TEXT AS $$
+  SELECT (SELECT description FROM street_feature_groups WHERE street_feature_group_id = p_street_feature_group_id);
+$$ LANGUAGE sql STABLE;
+
+-- get_street_feature_groups_sort_order
+-- Helper function: Get SortOrder from StreetFeatureGroups by StreetFeatureGroupId
+-- Used for join-free cross-table references in aggregations
+
+CREATE OR REPLACE FUNCTION get_street_feature_groups_sort_order(p_street_feature_group_id TEXT)
+RETURNS INTEGER AS $$
+  SELECT (SELECT sort_order FROM street_feature_groups WHERE street_feature_group_id = p_street_feature_group_id);
+$$ LANGUAGE sql STABLE;
+
+-- calc_street_features_name
+-- Field: StreetFeatures.Name
+-- Type: calculated | DataType: string | Returns: TEXT
+
+
+CREATE OR REPLACE FUNCTION calc_street_features_name(p_street_feature_id TEXT)
+RETURNS TEXT AS $$
+  SELECT ((SELECT NULLIF(label, '') FROM street_features WHERE street_feature_id = p_street_feature_id))::text;
+$$ LANGUAGE sql STABLE;
+
+-- calc_street_feature_groups_name
+-- Field: StreetFeatureGroups.Name
+-- Type: calculated | DataType: string | Returns: TEXT
+
+
+CREATE OR REPLACE FUNCTION calc_street_feature_groups_name(p_street_feature_group_id TEXT)
+RETURNS TEXT AS $$
+  SELECT ((SELECT NULLIF(label, '') FROM street_feature_groups WHERE street_feature_group_id = p_street_feature_group_id))::text;
+$$ LANGUAGE sql STABLE;
+
 -- calc_fact_patterns_name
 -- Field: FactPatterns.Name
 -- Type: calculated | DataType: string | Returns: TEXT
@@ -2810,6 +2914,11 @@ DROP TRIGGER IF EXISTS erb_memo_invalidate ON grade_level_records;
 DROP TRIGGER IF EXISTS erb_memo_invalidate ON role_records;
 DROP TRIGGER IF EXISTS erb_memo_invalidate ON other_facts;
 DROP TRIGGER IF EXISTS erb_memo_invalidate ON other_properties;
+DROP TRIGGER IF EXISTS erb_memo_invalidate ON property_definitions;
+DROP TRIGGER IF EXISTS erb_memo_invalidate ON pick_groups;
+DROP TRIGGER IF EXISTS erb_memo_invalidate ON pick_links;
+DROP TRIGGER IF EXISTS erb_memo_invalidate ON street_features;
+DROP TRIGGER IF EXISTS erb_memo_invalidate ON street_feature_groups;
 DROP TRIGGER IF EXISTS erb_memo_invalidate ON fact_patterns;
 DROP TRIGGER IF EXISTS erb_memo_invalidate ON page_texts;
 DROP TRIGGER IF EXISTS erb_memo_invalidate ON erb_tables;

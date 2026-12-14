@@ -9,7 +9,7 @@ description: 'Jessica Talisman''s South Park Ontology Explainer, as a rulebook: 
 annotations:
   erb:schema: https://example.com/cmcc-schema/v1
   erb:json: '{"_meta": {"erb": {"modules": {"schema": {"enabled": true}, "security": {"identity": "jwt", "enabled": true}, "delivery": {"enabled": true}}}}}'
-  erb:keys: $schema Name Description __meta__ Graphs Rules FiringKinds Things Portraits PortraitAliases Properties PropertyAxioms Statements Firings DisjointChecks Vocabularies VocabularyLinks CompetencyQuestions Scenarios ScenarioFactChanges ScenarioRuleSettings NodeLayouts LayoutSlots PageTexts Engines RulebookTools Stops RulebookVersions RulebookEdits ERBTables ERBFields ERBRoles ERBUsers ERBRoleTablePermissions ERBRoleFieldPermissions ERBContextVariables ERBPackages ERBEpics ERBFeatures ERBEffortClasses ERBDeliveryDisciplines ERBBuildPhases ERBUserStories ERBAcceptanceCriteria ERBProposalSections ERBStatusSnapshots ERBStoryDependencies ERBProposalLines ERBDiscountTiers _meta
+  erb:keys: $schema Name Description __meta__ Graphs Rules FiringKinds Things Portraits PortraitAliases Properties PropertyAxioms Statements Firings DisjointChecks Vocabularies VocabularyLinks CompetencyQuestions Scenarios ScenarioFactChanges ScenarioRuleSettings ScenarioPicks ScenarioDepartures NodeLayouts LayoutSlots PageTexts Engines RulebookTools Stops RulebookVersions RulebookEdits ERBTables ERBFields ERBRoles ERBUsers ERBRoleTablePermissions ERBRoleFieldPermissions ERBContextVariables ERBPackages ERBEpics ERBFeatures ERBEffortClasses ERBDeliveryDisciplines ERBBuildPhases ERBUserStories ERBAcceptanceCriteria ERBProposalSections ERBStatusSnapshots ERBStoryDependencies ERBProposalLines ERBDiscountTiers _meta
 prefixes:
   linkml: https://w3id.org/linkml/
   southpark: https://effortlessapi.github.io/effortless-rulebooks/ns/southpark#
@@ -95,6 +95,14 @@ classes:
         inlined_as_list: true
       ScenarioRuleSettings:
         range: ScenarioRuleSettings
+        multivalued: true
+        inlined_as_list: true
+      ScenarioPicks:
+        range: ScenarioPicks
+        multivalued: true
+        inlined_as_list: true
+      ScenarioDepartures:
+        range: ScenarioDepartures
         multivalued: true
         inlined_as_list: true
       NodeLayouts:
@@ -268,9 +276,21 @@ classes:
         description: How many times over every rule is applied (tools/set-rounds.py writes the fields of each round and this number).
         range: integer
         required: true
-      BigSchoolAtLeast:
+      BigSchoolMinSize:
         description: 'How many students a school needs to be a big school (the town reads it: a big school has at least this many). A setting of the world, never a line of code; the town model holds the same number in its Reasoning table.'
         range: integer
+        required: true
+      BigSchoolIsOn:
+        description: The town's switch of the defined class Big school; carried to the town's Reasoning.BigSchoolIsOn as BigSchoolMinSize is, so it is part of a version.
+        range: boolean
+        required: true
+      BigSchoolStudentIsOn:
+        description: The town's switch of the defined class At a big school; carried to the town's Reasoning.BigSchoolStudentIsOn as BigSchoolMinSize is, so it is part of a version.
+        range: boolean
+        required: true
+      EmptyBuildingIsOn:
+        description: The town's switch of the defined class Empty building; carried to the town's Reasoning.EmptyBuildingIsOn as BigSchoolMinSize is, so it is part of a version.
+        range: boolean
         required: true
       Name:
         description: Order 1. Display name of the graph.
@@ -652,6 +672,12 @@ classes:
         description: 'The transitive rule carries this link along itself: when A has it to B and B has it to C, A has it to C (owl:TransitiveProperty).'
         range: boolean
         required: true
+      IsOutOfOntology:
+        description: 'The property has been taken out of this town''s ontology. Its stated facts are kept but none is in effect: no rule reads them and the pages do not offer it. Blank (as a property added anywhere is) means it is in.'
+        range: boolean
+      PickGroup:
+        description: The group of the town's pop-up this property is listed under (the town's PickGroups table; a property an AI adds leaves it blank and is listed under Other).
+        range: string
       DomainClass:
         description: The class the domain rule gives this property's subject.
         range: Things
@@ -792,6 +818,12 @@ classes:
         annotations:
           erb:fieldType: lookup
           erb:formula: =INDEX(Properties!{{HasOneCurrentValue}}, MATCH({{Property}}, Properties!{{PropertyId}}, 0))
+      PropertyIsOutOfOntology:
+        description: Order 1. Whether the property has been taken out of this town's ontology (Properties.IsOutOfOntology).
+        range: boolean
+        annotations:
+          erb:fieldType: lookup
+          erb:formula: =INDEX(Properties!{{IsOutOfOntology}}, MATCH({{Property}}, Properties!{{PropertyId}}, 0))
       PropertyDomainClass:
         description: Order 1. The property's domain class.
         range: string
@@ -891,12 +923,12 @@ classes:
           erb:nullable: false
           erb:formula: =AND({{ActivationSeq}} > 0, OR(NOT({{PropertyHasOneCurrentValue}}), {{ActivationSeq}} = {{LatestSiblingActivationSeq}}))
       IsInEffect:
-        description: Order 3. Switched on and, for a one-value property, the most recently switched-on value. Drawn as a solid line.
+        description: Order 3. Switched on, its property part of the town's ontology and, for a one-value property, the most recently switched-on value. Drawn as a solid line.
         range: boolean
         annotations:
           erb:fieldType: calculated
           erb:nullable: false
-          erb:formula: =AND({{IsStated}}, OR(NOT({{PropertyHasOneCurrentValue}}), {{ActivationSeq}} = {{LatestSiblingActivationSeq}}))
+          erb:formula: =AND({{IsStated}}, NOT({{PropertyIsOutOfOntology}}), OR(NOT({{PropertyHasOneCurrentValue}}), {{ActivationSeq}} = {{LatestSiblingActivationSeq}}))
       ListedUnit:
         description: Order 1. 1 when the fact is in the fact list.
         range: integer
@@ -1638,6 +1670,13 @@ classes:
         description: Clears the Add fact form's message.
         range: boolean
         required: true
+      EveryoneLeaves:
+        description: Every individual leaves the town when this scenario runs (the whole cast, as Leave town did); their facts go with them. Undo brings them back.
+        range: boolean
+        required: true
+      PicksDefault:
+        description: 'For a template (ButtonGroup reset): whether a pick (a relationship, a rule or a defined class) with no ScenarioPicks row is on or off in it. Blank: the template does not touch the picks. A template lists only what differs from its default, so a relationship added later is in the full town and out of the others without anybody editing the others.'
+        range: boolean
       Name:
         description: Order 1. The button's text.
         range: string
@@ -1725,6 +1764,58 @@ classes:
           erb:fieldType: calculated
           erb:nullable: false
           erb:formula: ={{ScenarioRuleSettingId}}
+  ScenarioPicks:
+    description: 'What each template of the town''s pop-up has on: a relationship, a rule or a defined class per row, beside the template''s PicksDefault. Updating a template as a set is editing its rows here.'
+    attributes:
+      ScenarioPickId:
+        description: The template and the pick, as scenario:pick.
+        range: string
+        identifier: true
+      Scenario:
+        description: The template (a Scenarios row of ButtonGroup reset).
+        range: Scenarios
+        required: true
+      PickKind:
+        description: 'relationship (Pick is a Properties key), rule (a Rules key) or defined (a switch field of the Graphs row: BigSchoolIsOn...).'
+        range: string
+        required: true
+      Pick:
+        description: The key of the pick, by its kind.
+        range: string
+        required: true
+      IsOn:
+        description: Whether the template has the pick on. A pick with no row here follows the template's PicksDefault.
+        range: boolean
+        required: true
+      Name:
+        description: The row's key.
+        range: string
+        annotations:
+          erb:fieldType: calculated
+          erb:nullable: false
+          erb:formula: ={{ScenarioPickId}}
+  ScenarioDepartures:
+    description: An individual who leaves the town when a scenario runs.
+    attributes:
+      ScenarioDepartureId:
+        description: The scenario and the individual, as scenario:individual.
+        range: string
+        identifier: true
+      Scenario:
+        description: The scenario.
+        range: Scenarios
+        required: true
+      Thing:
+        description: 'The individual who leaves the town when the scenario runs (a name, not a link: the row stays when they have gone).'
+        range: string
+        required: true
+      Name:
+        description: The row's key.
+        range: string
+        annotations:
+          erb:fieldType: calculated
+          erb:nullable: false
+          erb:formula: ={{ScenarioDepartureId}}
   NodeLayouts:
     description: Node positions in the graph's 380 by 480 drawing, one set per layout.
     attributes:

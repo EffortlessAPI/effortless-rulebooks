@@ -27,7 +27,10 @@
   // ?frame=tables  the whole model as the Postgres stop shows it: one table at a time, picked from a list, with
   //                the candidate rows nothing uses left out until asked for.
   const FRAMED = new URLSearchParams(location.search).get('frame');
-  const GRAPH = FRAMED === 'graph', TABLES = FRAMED === 'tables', CARD = FRAMED === 'card';   // card: one individual's card, alone, in a frame of another page (the street's)
+  const GRAPH = FRAMED === 'graph', TABLES = FRAMED === 'tables', CARD = FRAMED === 'card';
+  // ?frame=town: the Town panel alone (what the town runs, who is in it, which version it is), in a frame the stop's page puts over the street's side so the graph and
+  // the facts beside it stay visible while a box is ticked (owner, 2026-12-13: "please move the town settings/versioning to the LEFT side of the screen").
+  const TOWN = FRAMED === 'town', PANEL = GRAPH || TOWN;   // card: one individual's card, alone, in a frame of another page (the street's)
   if (TABLES) tab = 'model';
   let shownTable = window.RulebookAdmin.recall('town:@table') || null;                         // ?frame=tables: the table in view
   let onlyUsed = true;                           // ?frame=tables: candidate rows nothing uses are left out
@@ -35,6 +38,7 @@
   // Beside a stop the key under the graph says what a hand does there (its own PageTexts row).
   if (GRAPH) for (const el of document.querySelectorAll('[data-text="key-help"]')) el.dataset.text = 'key-help-graph';
   let selected = null;                           // the individual picked in the graph or on a card
+  const group = new Set();                       // the individuals gathered with Shift or Ctrl-click, or a box drawn on the canvas: dragged together (beside a stop)
   let lightKey = '';                             // what the pointer is on: 'rule:<id>', 'fact:<id>' or 'who:<id>'
   let drag = null;
   const moved = {};                              // individual -> [x, y], where a reader dragged it
@@ -95,13 +99,14 @@
       V = r.view;
       render();
       await H.refresh();   // the bar's count of what is unsaved
+      if (TOWN) await loadVersions();      // and the panel's unsaved row
     } catch (e) { console.error(e); say(e.message, true); await load(); }
   }
   // A new property of the town, added on a card: her ontology's own way of adding one (the concept form's column, for a
   // person or for a school: the platform's mapping makes it), and every card can then state it.
   const camel = (text) => text.toLowerCase().split(/[^a-z0-9]+/).filter(Boolean).map((w, i) => (i ? w[0].toUpperCase() + w.slice(1) : w)).join('');
   async function addProperty(form) {
-    const label = form.querySelector('input').value.trim(), type = form.querySelector('select').value;
+    const label = form.querySelector('input[type="text"]').value.trim(), type = form.querySelector('input[type="radio"]:checked').value;
     const row = person(form.closest('.person').dataset.id), name = camel(label);
     if (!label) return;
     say('');
@@ -117,6 +122,7 @@
   async function load() {
     V = await api('GET', '/api/sdlaf');
     render();
+    if (TOWN && !load.versions) { load.versions = true; loadVersions(); }
   }
 
   // ---- which rule answers for a conclusion, and which count of the town rolls it up: both are
@@ -156,6 +162,8 @@
           if (state === 'stated') { if (r[p.PropertyField] !== p.Property) continue; }
           else { const l = links.get(r[p.PropertyField]); if (!l) continue; q = { ...p, Property: l.Property, Wording: l.Wording, InverseWording: l.InverseWording }; }
         }
+        // A relationship that is switched off is not in the town: what a rule would conclude about it is not drawn either (the pages check what is on).
+        if (!isDefined(q.Property)) continue;
         const s = String(r[p.SubjectField]), o = String(r[p.ObjectField]), id = factId(s, q.Property, o);
         facts.push({ id, state, p: q, key: r[t.key], s, o, bad: clashing.has(id), rules: state === 'concluded' ? rulesOf.get(p.FactPatternId) : [] });
       }
@@ -171,17 +179,23 @@
     return { c, state, conclusion, rules: state === 'concluded' ? F.rulesOf.get(conclusion.FactPatternId) : [] };
   }),
   // A class the town defines (FactPatterns kind defined): concluded by its formula, never stated, and only shown while it holds.
-  ...kind('defined').filter((c) => row[c.FlagField] === true).map((c) => ({ c, state: 'defined', conclusion: c, rules: [] }))];
+  ...kind('defined').filter((c) => row[c.FlagField] === true && classOn(c)).map((c) => ({ c, state: 'defined', conclusion: c, rules: [] }))];
+  // A class the town works out is computed from the facts whatever any switch says; the pages show it only while its switch (a field of the world row) is on.
+  const classOn = (c) => isBlank(c.SwitchField) || world()?.[c.SwitchField] !== false;
   const className = (c) => worded(`class-name-${c.ObjectClass}`, c.ObjectClass);
   const clashesOf = (id) => F.clashes.filter((c) => c.s === id || c.o === id);
 
   // ---- her properties the model has no column for (FactPatterns kind properties: its ObjectField
   // words one, its FlagField says its values are individuals), and what is stated with them (kind
   // other: every stated fact the model has no home for, word for word).
+  // Whether a property is part of the town's ontology now (FactPatterns kind definitions: a row per property a fact can be
+  // stated with, its flag the switch). One that is not is offered nowhere; its facts are kept, none in effect.
+  const definitions = () => kind('definitions').flatMap((p) => { const t = table(p.TableName); return t.rows.map((r) => ({ p, t, id: String(r[t.key]), label: r[p.ObjectField], on: r[p.FlagField] === true, sort: Number(r.SortOrder) || 0, group: r.PickGroup ?? null })); }).sort((a, b) => a.sort - b.sort);
+  const isDefined = (property) => definitions().find((d) => d.id === property)?.on !== false;
   function otherProps() {
     return kind('properties').flatMap((p) => {
       const t = table(p.TableName);
-      return t.rows.map((r) => ({ id: String(r[t.key]), wording: r[p.ObjectField], individuals: r[p.FlagField] === true }));
+      return t.rows.filter((r) => isDefined(String(r[t.key]))).map((r) => ({ id: String(r[t.key]), wording: r[p.ObjectField], individuals: r[p.FlagField] === true }));
     });
   }
   // A property of hers whose values are individuals (a sibling, a mentor) and that the model has no table for is a link like
@@ -193,7 +207,7 @@
     return { FactPatternId: `other:${op.id}`, Kind: 'link', Property: op.id, Wording: op.wording, InverseWording: null, TableName: o.TableName, SubjectField: o.SubjectField, ObjectField: o.ObjectField,
       FlagField: null, PropertyField: o.PropertyField, SeqField: o.SeqField, IsAddition: false };
   });
-  const linkKinds = () => [...kind('link'), ...otherLinks()];
+  const linkKinds = () => [...kind('link').filter((p) => isDefined(p.Property)), ...otherLinks()];
   const patternById = (id) => [...V.patterns, ...otherLinks()].find((p) => p.FactPatternId === id);
   const otherFacts = (subject) => kind('other').flatMap((p) => {
     const t = table(p.TableName);
@@ -366,6 +380,8 @@
       waiting.forEach((id, i) => { pos[id] = [42 + (i % per) * 84 + (W - 40 - Math.min(per, waiting.length) * 84) / 2, benchTop + 52 + Math.floor(i / per) * 84]; });
       H = benchTop + 30 + Math.ceil(waiting.length / per) * 84;
     }
+    // The picture grows downward to hold whoever is dragged below it (and shrinks back when they are brought up again).
+    for (const id of ids) if (moved[id]) H = Math.max(H, Math.min(2400, moved[id][1] + radius[id] + 36));
     for (const id of ids) {
       if (!moved[id]) continue;
       const r = radius[id];
@@ -460,7 +476,7 @@
       // and the mark that opens their card (their name, what they are, their facts) over the graph.
       const more = !GRAPH || row.isClass ? '' : `<circle class="ring" data-link-from="${esc(id)}" cx="${x}" cy="${y}" r="${r + 6}"><title>${esc(T('link-from', { name: row.Label }))}</title></circle><g class="node-edit" data-edit-person="${esc(id)}" role="button" aria-label="${esc(T('node-edit', { name: row.Label }))}"><title>${esc(T('node-edit', { name: row.Label }))}</title>` +
         `<circle cx="${x + r * 0.74}" cy="${y - r * 0.74}" r="9"/><path d="M${x + r * 0.74 - 4} ${y - r * 0.74 + 4}l1-3.4 5.2-5.2 2.4 2.4-5.2 5.2z"/></g>`;
-      const cls = ['node', row.isClass ? 'class-node' : '', waiting.includes(id) ? 'waiting' : '', row.PortraitImage ? 'has-picture' : 'nopic', selected === id ? 'sel' : '', selected && !near.has(id) ? 'dim' : '', selected && selected !== id && near.has(id) ? 'near' : '', inClash.has(id) ? 'bad' : '', classes.some((c) => c.state === 'defined' && kind('defined').find((d) => d === c.c)?.CountField) ? 'defined' : '', before.has(`who ${id}`) ? '' : 'fresh'].filter(Boolean).join(' ');
+      const cls = ['node', row.isClass ? 'class-node' : '', waiting.includes(id) ? 'waiting' : '', row.PortraitImage ? 'has-picture' : 'nopic', selected === id ? 'sel' : '', group.has(id) ? 'grouped' : '', selected && !near.has(id) ? 'dim' : '', selected && selected !== id && near.has(id) ? 'near' : '', inClash.has(id) ? 'bad' : '', classes.some((c) => c.state === 'defined' && kind('defined').find((d) => d === c.c)?.CountField) ? 'defined' : '', before.has(`who ${id}`) ? '' : 'fresh'].filter(Boolean).join(' ');
       drawn.add(`who ${id}`);
       const letter = `<text class="initial"${row.PortraitImage ? ' style="display:none"' : ''} x="${x}" y="${y + 7}" text-anchor="middle">${esc(initial(row))}</text>`;
       const face = !row.PortraitImage ? '' : `<circle class="picture-backdrop" cx="${x}" cy="${y}" r="${r}"/><g class="node-picture" clip-path="url(#face-${i})" aria-hidden="true">` +
@@ -483,6 +499,7 @@
     });
     out += bench + valuesOf;
     svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+    svg.setAttribute('preserveAspectRatio', 'xMidYMin meet');       // the picture is at the top of its room, never centred in it
     svg.setAttribute('aria-label', T('aria-graph', { summary: world().Summary }));
     svg.innerHTML = out;
     applyLight();
@@ -537,7 +554,7 @@
       const id = k.slice(5), [subject, , ...object] = id.split('|');
       return facts.has(id) || who.has(subject) || who.has(object.join('|'));
     };
-    for (const name of document.querySelectorAll('.follows [data-who]')) name.classList.toggle('picked', picks.has(`who:${name.dataset.who}`));
+    for (const name of document.querySelectorAll('.follows [data-who]')) name.classList.toggle('picked', who.has(name.dataset.who));
     for (const ul of document.querySelectorAll('.follows ul.inferred')) {
       const lines = [...ul.children], mine = lines.map(isPicked), on = lines.map((li, i) => li.classList.contains('rule-lit') || mine[i]);
       lines.forEach((li, i) => {
@@ -592,24 +609,39 @@
     if (GRAPH && !document.getElementById('graph-bar')) {
       const bar = document.createElement('div');
       bar.id = 'graph-bar'; bar.className = 'graph-bar';
-      bar.innerHTML = `<button type="button" class="pop-open quiet" data-pop="help" aria-expanded="false" title="${esc(T('pop-help'))}" aria-label="${esc(T('pop-help'))}">?</button>`;
+      // The graph's bar: a plus that brings up the portraits nobody wears yet (to add someone to the canvas), and the how-to. The Town panel is over the street's side (owner, 2026-12-13).
+      bar.innerHTML = `<span class="join-wrap"><button type="button" id="join-open" class="pop-open quiet plus" aria-expanded="false" aria-controls="join-pop" title="${esc(T('join-title'))}" aria-label="${esc(T('join-title'))}">+</button><div id="join-pop" class="join-pop" hidden></div></span>` +
+        `<button type="button" class="pop-open quiet" data-pop="help" aria-expanded="false" title="${esc(T('pop-help'))}" aria-label="${esc(T('pop-help'))}">?</button>`;
       $('headline').after(bar);
+      // The gear is down in the bottom right corner of the whole frame, and opens upward (owner, 2026-12-13).
+      const corner = document.createElement('div');
+      corner.id = 'props-corner'; corner.className = 'props-corner';
+      corner.innerHTML = `<div id="props-pop" class="join-pop props-pop" hidden></div><button type="button" id="props-open" class="props-gear" aria-expanded="false" aria-controls="props-pop">⚙</button>`;
+      document.body.append(corner);
     }
     // A contradiction is an alarm; so is a conclusion the rounds did not reach (a pending pattern's count), never passed over.
     $('alarms').innerHTML = F.clashes.map((c) => `<div class="alarm">${esc(T('contradiction', { sentence: c.sentence }))}</div>`).join('') +
       kind('pending').filter((p) => w[p.ObjectField] > 0).map((p) => `<div class="alarm pending">${townCount(p.ObjectField, esc(T('incomplete-note', { count: w[p.ObjectField], what: p.Wording })))}</div>`).join('');
 
     // Each rule is her checkbox, with what it concludes right now: one count per kind of conclusion it answers for.
+    const effectsOf = (p) => outcomes.filter((o) => F.rulesOf.get(o.FactPatternId).includes(p)).map((o) => {
+      const count = counted.get(o.FactPatternId), n = count ? w[count.name] : null;
+      return `<span class="effect${o.Kind === 'contradiction' ? ' clash' : ''}${n > 0 ? ' some' : ''}" title="${esc(count ? count.description : '')}">${n === null ? '' : `<b>${townCount(count.name, esc(n))}</b> `}${esc(classText(o))}</span>`;
+    }).join('');
+    ruleEffectsOf = effectsOf;
     const ruleRow = (p) => {
       const f = fields.find((x) => x.name === p.ObjectField);
-      const effects = outcomes.filter((o) => F.rulesOf.get(o.FactPatternId).includes(p)).map((o) => {
-        const count = counted.get(o.FactPatternId), n = count ? w[count.name] : null;
-        return `<span class="effect${o.Kind === 'contradiction' ? ' clash' : ''}${n > 0 ? ' some' : ''}" title="${esc(count ? count.description : '')}">${n === null ? '' : `<b>${townCount(count.name, esc(n))}</b> `}${esc(classText(o))}</span>`;
-      }).join('');
-      return `<li data-light="rule:${esc(p.Property)}"><label class="row" title="${esc(f.description)}"><input type="checkbox" data-rule="${esc(p.ObjectField)}" ${w[p.ObjectField] ? 'checked' : ''}>` +
+      const effects = effectsOf(p);
+      // Its hover: what the rule does, and (beside a stop) the relationships it touches: the ERBTables rows where its AxiomColumn is set.
+      const touches = PANEL && !isBlank(p.AxiomColumn) ? table('ERBTables').rows.filter((r) => String(p.AxiomColumn).split(/,\s*/).some((c) => !isBlank(r[c]) && r[c] !== false)).map((r) => r.OntologyLabel || r.TableName) : [];
+      const hover = `${T('pick-kind-rule', { field: `${worldTable().name}.${p.ObjectField}` })} · ${f.description}${touches.length ? ` · ${T('town-reads', { what: touches.join(', ') })}` : ''}${templateLine('rule', p.Property)}`;
+      return `<li data-light="rule:${esc(p.Property)}"><label class="row" title="${esc(PANEL ? hover : f.description)}"><input type="checkbox" data-rule="${esc(p.ObjectField)}" ${w[p.ObjectField] ? 'checked' : ''}>` +
         `<span><span class="rule-name">${esc(p.Wording)}</span><span class="rule-desc">${esc(f.description)}</span>` +
         `<span class="effects" aria-label="${esc(T('rule-effects', { rule: p.Wording }))}">${effects}</span></span></label></li>`;
     };
+    ruleChipOf = ruleRow;      // the pop-up draws each rule's chip inside its group
+    if (GRAPH) { renderPlus(); renderProps(); }
+    if (TOWN) renderTownPop();
     // Her five rules, then the ones this rebuild added (the switch's own pattern row says which: IsAddition).
     const hers = kind('switch').filter((p) => p.IsAddition !== true), added = kind('switch').filter((p) => p.IsAddition === true);
     // The town's settings (FactPatterns kind setting: a stored value of the world row), each beside the classes it defines
@@ -624,7 +656,7 @@
     };
     $('rules').innerHTML = hers.map(ruleRow).join('') +
       (added.length ? `<li class="rules-added"><span>${esc(T('rules-added-title'))}</span></li>` + added.map(ruleRow).join('') : '') +
-      (kind('setting').length ? `<li class="rules-added"><span>${esc(T('settings-title'))}</span></li>` + kind('setting').map(settingRow).join('') : '');
+      (!PANEL && kind('setting').length ? `<li class="rules-added"><span>${esc(T('settings-title'))}</span></li>` + kind('setting').map(settingRow).join('') : '');
 
     // The lists are in alphabetical order, by the sentence each says, so a fact is where you look for it.
     const alpha = (a, b) => a.sort.localeCompare(b.sort, undefined, { sensitivity: 'base', numeric: true });
@@ -648,13 +680,34 @@
     const stated = F.facts.filter((f) => f.state === 'stated').map((f) => {
       const sentence = triple(nameOf(f.s), f.p.Wording, !isBlank(f.p.ObjectClass) ? f.p.ObjectClass : nameOf(f.o), f.s, !isBlank(f.p.ObjectClass) ? null : f.o);
       return { sort: `${nameOf(f.s)} ${f.p.Wording} ${!isBlank(f.p.ObjectClass) ? f.p.ObjectClass : nameOf(f.o)}`, html: `<li data-light="fact:${esc(f.id)}" title="${esc(T('stated-tag'))}">${sentence}</li>` };
-    }).sort(alpha).map((x) => x.html);
-    $('stated-title').hidden = $('stated').hidden = !stated.length;
-    $('stated').innerHTML = stated.join('');
+    });
+    // And every other stated fact, not only the links (owner, 2026-12-13: Stan stated a Student was counted and not listed): a class stated of
+    // somebody, a value of theirs (an age; a grade level or a role in effect), and a value of a property the model has no column for (the latest one).
+    const said = (sid, wording, value, property) => stated.push({ sort: `${nameOf(sid)} ${wording} ${value}`, html: `<li data-light="fact:${esc(factId(sid, property, value))}" title="${esc(T('stated-tag'))}">${triple(nameOf(sid), wording, String(value), sid, null)}</li>` });
+    for (const r of things().rows) {
+      const sid = String(r[things().key]);
+      for (const c of kind('class')) if (r[c.FlagField] === true) said(sid, c.Wording, c.ObjectClass, c.Property);
+      for (const a of kind('attribute')) if (!isBlank(r[a.ObjectField])) said(sid, a.Wording, r[a.ObjectField], a.Property);
+    }
+    for (const p of kind('record')) for (const r of table(p.TableName).rows) if (r[p.InEffectField] === true) said(String(r[p.SubjectField]), p.Wording, r[p.ObjectField], p.Property);
+    const values = new Map(otherProps().filter((op) => !op.individuals).map((op) => [op.id, op]));
+    for (const o of kind('other')) {
+      const latest = new Map();
+      for (const r of table(o.TableName).rows) {
+        if (!values.has(r[o.PropertyField])) continue;
+        const k = `${r[o.SubjectField]}|${r[o.PropertyField]}`;
+        if (!latest.has(k) || Number(r[o.SeqField]) >= Number(latest.get(k)[o.SeqField])) latest.set(k, r);
+      }
+      for (const r of latest.values()) said(String(r[o.SubjectField]), values.get(r[o.PropertyField]).wording, r[o.ObjectField], r[o.PropertyField]);
+    }
+    stated.sort(alpha);
+    const statedHtml = stated.map((x) => x.html);
+    $('stated-title').hidden = $('stated').hidden = !statedHtml.length;
+    $('stated').innerHTML = statedHtml.join('');
     $('inferences').innerHTML = [...clashes, ...concluded].join('') || `<li class="none">${esc(T('none-concluded'))}</li>`;
     // What the town defines (FactPatterns kind defined: a class its own formulas decide, never stated and never concluded
     // by a rule): each individual that is one now, as a sentence of its own, under What follows.
-    const defined = kind('defined').flatMap((c) => things().rows.filter((r) => r[c.FlagField] === true).map((r) => {
+    const defined = kind('defined').filter(classOn).flatMap((c) => things().rows.filter((r) => r[c.FlagField] === true).map((r) => {
       const id = String(r[things().key]);
       // How: the field the town's rulebook decides it by, as the rulebook describes it (hover, after a pause).
       const how = table(c.TableName).fields.find((f) => f.name === c.FlagField)?.description ?? '';
@@ -676,10 +729,481 @@
   // ---- the people: a profile each, drawn from the patterns
   // A card starts as small as a business card; its state-a-fact form and buttons are one fold, kept open across redraws.
   const openMore = new Set();
+  const openChips = new Set();                  // a card's folds (its portrait picker, its new property), kept open across redraws: `<id>|portrait`
   // The portrait of an individual is a row of the portraits table (FactPatterns kind portraits) that the individual's row links to; a portrait
   // is an address of an image, linked and never downloaded.
   const portraitTable = () => table(kind('portraits')[0].TableName);
   const portraitLink = () => things().fields.find((f) => f.relatedTo === portraitTable().name).name;
+  // The portraits nobody wears yet, in their own order: people who have not joined the town.
+  function joinable() {
+    const p = portraitTable(), link = portraitLink(), worn = new Set(things().rows.map((r) => r[link]).filter((v) => !isBlank(v)).map(String));
+    return p.rows.filter((r) => !worn.has(String(r[p.key]))).sort((a, b) => (Number(a.SortOrder) || 0) - (Number(b.SortOrder) || 0));
+  }
+  // One of them joins: a new individual with that portrait, named as its id is (the cast's own labels are the ids of their portraits).
+  let joinFrom = null, joinOpenedAt = 0;       // who an arrow was drawn from when the list was opened by dropping it on the canvas (so the new person is linked from them)
+  function join(portraitId, from = null, at = null) {
+    const p = portraitTable(), row = p.rows.find((r) => String(r[p.key]) === portraitId);
+    if (!row) throw new Error(`There is no portrait ${portraitId}`);
+    const label = portraitId.replace(/([a-z0-9])([A-Z])/g, '$1 $2'), edits = [];       // as the cast's own are (Randy, South Park Elementary)
+    const id = named(label, edits);
+    const made = edits.find((e) => e.op === 'insert' && e.table === things().name);
+    if (!made) throw new Error(`${label} is in the town already`);
+    made.values[portraitLink()] = portraitId;
+    return edit(edits).then(() => { say(T('join-done', { name: label })); if (TOWN && from) parent.postMessage({ type: 'erb-person-added', id, from }, location.origin); else if (from && at) linkMenu(from, id, at); });
+  }
+  // ---- the one pop-up beside a stop: Town v<n> (owner, 2026-12-13: "combine the whole 'the town' functionality along with the versioning ...
+  // fewer buttons - and the whole process should be more coherent"). Everything that says what the town IS is in it, top to bottom: the
+  // town's one big setting (a slider), the versions (switch to one, save the unsaved rows as the next, pull facts from one, start again
+  // from a template), the avatars (click one to add that person), the picks (defined classes, her rules and ours, the relationships and
+  // values a fact can be stated with), and what the street draws. Every pick is a row of a rulebook, read here, never a list in code; every
+  // chip's hover is its definition, built from the rows that define it (ERBTables axioms, ERBFields OWL definition, the formula).
+  let versionsView = null, resets = null, townOpen = new Set(JSON.parse(localStorage.getItem('southpark.town.open') || '["rules","avatars","versions"]'));
+  const panelWords = (key, values) => T(key, values);
+  const pickText = (key, values) => (V.texts && V.texts[key] != null ? T(key, values) : null);
+  // The ERBTables row of a town table, and the ERBFields row of a field: the OWL meaning of a relationship and of a defined class.
+  const erbTable = (name) => table('ERBTables').rows.find((r) => r.TableName === name);
+  const erbField = (tableName, field) => table('ERBFields').rows.find((r) => r.ERBTable === tableName && r.FieldName === field);
+  const AXIOMS = ['IsSymmetric', 'IsTransitive', 'IsIrreflexive', 'IsAsymmetric', 'InverseLabel', 'SubPropertyOf', 'DisjointWith', 'ChainOf', 'DomainClass', 'RangeClass'];
+  const axiomWords = (row) => AXIOMS.filter((a) => row && !isBlank(row[a]) && row[a] !== false).map((a) => T(`axiom-${a}`, { value: row[a] }));
+  // The rules that touch a relationship: the switch rows whose AxiomColumn is a column set on its ERBTables row.
+  const touchedBy = (row) => kind('switch').filter((s) => !isBlank(s.AxiomColumn) && String(s.AxiomColumn).split(/,\s*/).some((c) => row && !isBlank(row[c]) && row[c] !== false)).map((s) => s.Wording);
+  function defineProperty(d) {
+    const lines = [];
+    const link = kind('link').find((p) => p.Property === d.id), record = kind('record').find((p) => p.Property === d.id), classes = kind('class').filter((p) => p.Property === d.id);
+    const stated = F.facts.filter((f) => f.state === 'stated' && f.p.Property === d.id).length;
+    if (link) {
+      const row = erbTable(link.TableName);
+      lines.push(T('pick-kind-relationship', { table: link.TableName, subject: link.SubjectField, object: link.ObjectField }), ...axiomWords(row));
+      const by = touchedBy(row); if (by.length) lines.push(T('town-touched-by', { rules: by.join(', ') }));
+      lines.push(T('town-now', { count: stated }));
+    } else if (record) {
+      lines.push(T('pick-kind-values', { table: record.TableName }));
+      const by = touchedBy(erbTable(record.TableName)); if (by.length) lines.push(T('town-touched-by', { rules: by.join(', ') }));
+    } else if (classes.length) {
+      lines.push(`${T('town-relationships-title')}: ${classes.map((c) => c.ObjectClass).join(', ')}`);
+      lines.push(T('town-now', { count: things().rows.filter((r) => classes.some((c) => r[c.FlagField] === true)).length }));
+    } else {
+      const op = table(kind('properties')[0].TableName).rows.find((r) => String(r[table(kind('properties')[0].TableName).key]) === d.id);
+      lines.push(T('pick-kind-property'));
+      if (op) { if (op.IsSymmetric) lines.push(T('axiom-IsSymmetric')); if (op.DomainClass) lines.push(T('axiom-DomainClass', { value: op.DomainClass })); if (op.Datatype) lines.push(op.Datatype); }
+    }
+    lines.push(T('town-off-means'));
+    return `${d.label} — ${lines.join(' · ')}`;
+  }
+  function defineClass(p) {
+    const f = erbField(p.TableName, p.FlagField), field = table(p.TableName).fields.find((x) => x.name === p.FlagField), w = world();
+    const lines = [T('pick-kind-defined', { field: `${p.TableName}.${p.FlagField}`, switch: `${worldTable().name}.${p.SwitchField}` })];
+    if (f && f.TypeOf) {
+      const qual = f.MinCountFrom ? `min ${w[String(f.MinCountFrom).split('.').pop()]}` : f.SomeValuesFrom ? `some ${f.SomeValuesFrom}` : '';
+      lines.push(`OWL: ${f.TypeOf} ≡ ${[f.IntersectionOf, f.OnProperty ? `(${f.OnInverse ? 'inverse ' : ''}${f.OnProperty} ${qual} ${f.OnClass || ''})`.replace(/\s+\)/, ')') : ''].filter(Boolean).join(' and ')}`);
+    }
+    if (field?.description) lines.push(field.description);
+    if (field?.formula) lines.push(`Formula: ${field.formula}`);
+    if (f?.OntologyNote) lines.push(f.OntologyNote);
+    if (p.CountField) lines.push(T('town-now', { count: w[p.CountField] ?? 0 }));
+    return `${className(p)} — ${lines.join(' · ')}`;
+  }
+  // What a relationship needs, from rows: the rules whose AxiomColumn is set on the relationship's axiom row (its ERBTables row; for a property with no table of its own,
+  // its OtherProperties row) and that are IsRequired (Inverse for a child link, Symmetric for a friend link). A rule that only enriches is not needed.
+  let ruleChipOf = null, ruleEffectsOf = null, resetsCache = null;
+  const axiomRowOf = (d) => {
+    const link = kind('link').find((p) => p.Property === d.id) || kind('record').find((p) => p.Property === d.id);
+    if (link) return erbTable(link.TableName);
+    // A relationship the town concludes and never states (is grandparent of): the ERBTables row named for it.
+    const named = table('ERBTables').rows.find((r) => r.OntologyLabel === d.id);
+    if (named) return named;
+    // A property with no table of its own (an other fact): the town implements only its symmetry (its domain and range are her ontology's, not a rule the town runs on it).
+    const op = kind('properties').length ? table(kind('properties')[0].TableName).rows.find((r) => String(r[table(kind('properties')[0].TableName).key]) === d.id) : null;
+    return op ? { IsSymmetric: op.IsSymmetric } : null;
+  };
+  const rulesTouching = (row) => kind('switch').filter((s) => !isBlank(s.AxiomColumn) && String(s.AxiomColumn).split(/,\s*/).some((c) => row && !isBlank(row[c]) && row[c] !== false));
+  // What a link needs, from rows (owner, 2026-12-13: "if we turn on parent of, that does not REQUIRE inverse - but child of does"): a required rule is needed by the link that
+  // IS its other end (is child of is the inverse of is parent of: it cannot exist without the Inverse rule), and by a link whose axiom cell is simply true (a friend link,
+  // Symmetric) or names a class (attends, Domain and range); the link a cell names as its OTHER end is not needed by it (is parent of works without Inverse).
+  const needsOf = (d) => {
+    const row = axiomRowOf(d);
+    return kind('switch').filter((r) => {
+      if (r.IsRequired !== true) return false;
+      if (isPrimary(d)) {
+        return axiomCols(r).some((c) => {
+          if (!setCell(row, c)) return false;
+          const v = row[c];
+          return v === true || !String(v).split(/,\s*/).some((id) => definitions().some((x) => x.id === id));
+        });
+      }
+      const primary = definitions().find((x) => isPrimary(x) && axiomRowOf(x) === row);
+      return !!primary && otherEnds(r, primary).includes(d.id);
+    });
+  };
+  // Which templates a pick is in (the ScenarioPicks rows and the template's PicksDefault, read with the resets): a hover line.
+  const templatesOf = (pickKind, key) => (resetsCache || []).filter((r) => { const row = r.picks.find((x) => x.kind === pickKind && x.pick === key); return row ? row.on : r.picksDefault === true; }).map((r) => r.label);
+  const templateLine = (pickKind, key) => { if (!resetsCache) return ''; const names = templatesOf(pickKind, key); return ` · ${names.length ? T('town-in-templates', { names: names.join(', ') }) : T('town-in-no-template')}`; };
+  // ------------------------------------------------------------------------------------------------------------------------------------------
+  // The picks are three kinds of thing that LOOK different and are CONNECTED (owner, 2026-12-13: "the RULES and properties and classes are all totally mixed together ...
+  // Inverse is a parent of certain property. Symmetry of others. Transitive of others ... Big School and the subclass and its properties"): a LINK (a relationship: a round
+  // pill), a RULE (a square tab with a glyph and one line naming the links it acts on) and a CLASS the town works out (a dashed equation). Every connection is read from rows,
+  // never listed twice: a rule acts on the links whose axiom row (ERBTables, or the OtherProperties row of a property with no table) has the rule's AxiomColumn set, and the
+  // other end of its line is the value in that cell; a class reads what its ERBFields OWL definition names; what no column can say is a PickLinks row.
+  const AXIOM_WORD = { InverseLabel: 'inverse', SubPropertyOf: 'sub', DisjointWith: 'disjoint', ChainOf: 'chain' };
+  const relPick = (id) => `rel:${id}`;
+  const patternOf = (pickId) => [...kind('switch'), ...kind('defined')].find((x) => x.FactPatternId === pickId) || null;
+  const fieldOfPattern = (p) => (p.Kind === 'switch' ? p.ObjectField : p.SwitchField);
+  const axiomCols = (p) => String(p.AxiomColumn || '').split(/,\s*/).filter(Boolean);
+  const setCell = (row, c) => row && !isBlank(row[c]) && row[c] !== false;
+  const labelOfRel = (id) => definitions().find((d) => d.id === id)?.label ?? id;
+  // A table that holds several links (Parenthoods: is parent of, is child of) has ONE axiom row, named for its first link (OntologyLabel): that link is what a rule acts
+  // on, and the others (the inverse, the broader property, the one it is disjoint with, the links a chain is made of) are the other ends of its line.
+  const isPrimary = (d) => { const row = axiomRowOf(d); return !row || isBlank(row.OntologyLabel) || row.OntologyLabel === d.id; };
+  const governedBy = (p) => definitions().filter((d) => isPrimary(d) && axiomCols(p).some((c) => setCell(axiomRowOf(d), c)));
+  const otherEnds = (p, d) => { const row = axiomRowOf(d), out = []; for (const c of axiomCols(p)) if (setCell(row, c) && typeof row[c] === 'string') for (const id of row[c].split(/,\s*/)) if (definitions().some((x) => x.id === id)) out.push(id); return out; };
+  const touchesOf = (p) => { const ids = new Set(); for (const d of governedBy(p)) { ids.add(d.id); for (const id of otherEnds(p, d)) ids.add(id); } return ids; };
+  const governingOf = (d) => kind('switch').filter((p) => touchesOf(p).has(d.id));
+  const pickLinkRows = () => kind('pickLinks').flatMap((pl) => table(pl.TableName).rows.map((r) => ({ from: r[pl.SubjectField], to: r[pl.ObjectField], relation: r[pl.PropertyField], required: r.IsRequired === true })));
+  // A pick named in a PickLinks row: a pattern id, a relationship id (the pick `rel:<id>`), or a class name (not a pick: null).
+  const asPick = (x) => (patternOf(x) ? x : definitions().some((d) => d.id === x) ? relPick(x) : null);
+  const isPickOn = (pickId) => { if (pickId.startsWith('rel:')) return !!definitions().find((d) => d.id === pickId.slice(4))?.on; const p = patternOf(pickId); return !!(p && world()[fieldOfPattern(p)]); };
+  const pickLabel = (pickId) => (pickId.startsWith('rel:') ? labelOfRel(pickId.slice(4)) : patternOf(pickId) ? (patternOf(pickId).Kind === 'switch' ? patternOf(pickId).Wording : className(patternOf(pickId))) : pickId);
+  // What a pick cannot work without (transitively): the required rule of a link (IsRequired on the rule), and the PickLinks that are required.
+  function requiredOf(pickId, seen = new Set()) {
+    if (seen.has(pickId)) return [];
+    seen.add(pickId);
+    const direct = [];
+    if (pickId.startsWith('rel:')) { const d = definitions().find((x) => x.id === pickId.slice(4)); if (d) for (const r of needsOf(d)) direct.push(r.FactPatternId); }
+    for (const r of pickLinkRows()) if (r.from === pickId && r.required) { const t = asPick(r.to); if (t) direct.push(t); }
+    const out = new Set();
+    for (const t of direct) { out.add(t); for (const u of requiredOf(t, seen)) out.add(u); }
+    return [...out];
+  }
+  const allPicks = () => [...definitions().map((d) => relPick(d.id)), ...kind('switch').map((p) => p.FactPatternId), ...kind('defined').filter((p) => !isBlank(p.SwitchField)).map((p) => p.FactPatternId)];
+  // Who holds a pick on: the ticked picks that need it. A pick that is held cannot be switched off (it is locked, and says by whom).
+  const heldBy = (pickId) => allPicks().filter((x) => x !== pickId && isPickOn(x) && requiredOf(x).includes(pickId));
+  // What a pick is connected to, either way (the set that stays lit when it is pointed at).
+  function relatedOf(pickId) {
+    const out = new Set();
+    const add = (x) => { if (x && x !== pickId) out.add(x); };
+    if (pickId.startsWith('rel:')) {
+      const d = definitions().find((x) => x.id === pickId.slice(4));
+      for (const r of governingOf(d)) { add(r.FactPatternId); for (const id of touchesOf(r)) add(relPick(id)); }
+    } else {
+      const p = patternOf(pickId);
+      if (p?.Kind === 'switch') for (const id of touchesOf(p)) add(relPick(id));
+      if (p?.Kind === 'defined') {
+        const f = erbField(p.TableName, p.FlagField);
+        if (f?.OnProperty && definitions().some((x) => x.id === f.OnProperty)) add(relPick(f.OnProperty));
+        if (f?.SomeValuesFrom) add(kind('defined').find((x) => x.ObjectClass === f.SomeValuesFrom)?.FactPatternId);
+      }
+    }
+    for (const r of pickLinkRows()) { if (r.from === pickId) add(asPick(r.to)); if (asPick(r.to) === pickId) add(asPick(r.from)); }
+    return [...out];
+  }
+  // The line of a rule, built from the rows it acts on: "is parent of ⇄ is child of", "is friend of ↔", "is grandparent of = is parent of ∘ is parent of".
+  function ruleSentence(p) {
+    const glyph = p.RuleGlyph || '•', cols = axiomCols(p), links = governedBy(p);
+    if (!links.length) {
+      const col = cols[0], fields = col ? table('ERBFields').rows.filter((r) => setCell(r, col)) : [];
+      return fields.map((r) => `${r.TypeOf} ${glyph} ${r[col]}`).join('; ');
+    }
+    return links.map((d) => {
+      const row = axiomRowOf(d), first = cols.find((c) => setCell(row, c)), v = row[first];
+      if (first === 'ChainOf') return `${d.label} = ${String(v).split(/,\s*/).map(labelOfRel).join(' ∘ ')}`;
+      if (first === 'DomainClass' || first === 'RangeClass') return `${d.label} ${glyph} ${[row.DomainClass, row.RangeClass].filter((x) => !isBlank(x)).join(' → ')}`;
+      return typeof v === 'string' ? `${d.label} ${glyph} ${String(v).split(/,\s*/).map(labelOfRel).join(', ')}` : `${d.label} ${glyph}`;
+    }).join(' · ');
+  }
+  // The equation of a class the town works out, from its OWL definition (ERBFields) or, for a closed-world class with none, its note.
+  function classFormula(p) {
+    const f = erbField(p.TableName, p.FlagField);
+    if (!f || !f.TypeOf) return erbField(p.TableName, p.FlagField)?.OntologyNote ?? (table(p.TableName).fields.find((x) => x.name === p.FlagField)?.description ?? '');
+    const parts = [];
+    if (f.IntersectionOf) parts.push(f.IntersectionOf);
+    if (f.OnProperty) {
+      const n = f.MinCountFrom ? world()[String(f.MinCountFrom).split('.').pop()] : null;
+      parts.push(f.MinCountFrom ? `≥ ${n ?? ''} ${f.OnClass || ''} that ${labelOfRel(f.OnProperty)} it` : `${labelOfRel(f.OnProperty)} some ${f.SomeValuesFrom || ''}`);
+    }
+    return parts.join(' with ');
+  }
+  const heldNote = (pickId) => { const by = heldBy(pickId); return by.length ? T('pick-locked', { links: by.map(pickLabel).join(', ') }) : ''; };
+  function relationshipChip(d) {
+    const pick = relPick(d.id), needed = needsOf(d), missing = d.on ? needed.filter((s) => !world()[s.ObjectField]) : [], rules = governingOf(d);
+    const tag = missing.length ? `<small class="needs" title="${esc(T('town-needs-title', { rules: missing.map((s) => s.Wording).join(', '), what: d.label }))}">${esc(T('town-needs', { rules: missing.map((s) => s.Wording).join(', ') }))}</small>` : '';
+    const badges = rules.map((r) => `<i class="rule-badge${world()[r.ObjectField] ? ' on' : ''}" data-badge="${esc(r.FactPatternId)}" title="${esc(r.Wording)}">${esc(r.RuleGlyph || '•')}</i>`).join('');
+    const held = heldNote(pick);
+    const hover = `${defineProperty(d)}${needed.length ? ` · ${T('town-needs-hover', { rules: needed.map((s) => s.Wording).join(', ') })}` : ''}${held ? ` · ${held}` : ''}${templateLine('relationship', d.id)}`;
+    return `<li class="link-pill${held ? ' held' : ''}" data-pick="${esc(pick)}" data-related="${esc(relatedOf(pick).join(' '))}" data-light="rel:${esc(d.id)}"><label class="row" title="${esc(hover)}"><input type="checkbox" data-define="${esc(d.id)}" ${d.on ? 'checked' : ''}${held ? ' disabled' : ''}><span><span class="rule-name">${esc(d.label)}</span>${badges ? `<span class="badges">${badges}</span>` : ''}${tag}</span></label></li>`;
+  }
+  // A rule's tab: its switch, its glyph, its name, and the line that names the links it acts on (the effects it has now beside it).
+  function ruleTab(p, ghostOf = null) {
+    const pick = p.FactPatternId, sentence = ruleSentence(p), held = heldNote(pick);
+    if (ghostOf) return `<li class="rule-tab ghost" data-pick="${esc(pick)}" data-related="${esc(relatedOf(pick).join(' '))}" data-goto="${esc(pick)}" title="${esc(T('pick-ghost', { rule: p.Wording, links: ghostOf.join(', '), group: groupLabel(p.PickGroup) }))}"><span class="glyph">${esc(p.RuleGlyph || '•')}</span><b>${esc(p.Wording)}</b><span class="sentence">${esc(ghostOf.join(', '))}</span></li>`;
+    const f = worldTable().fields.find((x) => x.name === p.ObjectField);
+    const touches = governedBy(p).map((d) => d.label);
+    const hover = `${T('pick-kind-rule', { field: `${worldTable().name}.${p.ObjectField}` })} · ${f.description}${touches.length ? ` · ${T('town-reads', { what: touches.join(', ') })}` : ''}${held ? ` · ${held}` : ''}${templateLine('rule', p.Property)}`;
+    return `<li class="rule-tab${held ? ' held' : ''}" data-pick="${esc(pick)}" data-related="${esc(relatedOf(pick).join(' '))}" data-light="rule:${esc(p.Property)}" id="pick-${esc(pick.replace(/\W/g, '-'))}"><label class="row" title="${esc(hover)}"><input type="checkbox" data-rule="${esc(p.ObjectField)}" ${world()[p.ObjectField] ? 'checked' : ''}${held ? ' disabled' : ''}>` +
+      `<span class="glyph">${esc(p.RuleGlyph || '•')}</span><span class="rule-main"><b class="rule-name">${esc(p.Wording)}</b><span class="sentence">${esc(sentence)}</span></span><span class="effects">${ruleEffectsOf ? ruleEffectsOf(p) : ''}</span></label></li>`;
+  }
+  // A class the town works out: a dashed equation, with the number a class reads (the big-school minimum) kept where it is read.
+  function definedChip(p, w) {
+    const pick = p.FactPatternId, f = erbField(p.TableName, p.FlagField), n = p.CountField ? w[p.CountField] : null, held = heldNote(pick);
+    return `<li class="class-eq${held ? ' held' : ''}" data-pick="${esc(pick)}" data-related="${esc(relatedOf(pick).join(' '))}" data-light="class:${esc(p.ObjectClass)}" id="pick-${esc(pick.replace(/\W/g, '-'))}"><label class="row" title="${esc(defineClass(p) + (held ? ` · ${held}` : '') + templateLine('defined', p.SwitchField))}"><input type="checkbox" data-rule="${esc(p.SwitchField)}" ${w[p.SwitchField] ? 'checked' : ''}${held ? ' disabled' : ''}>` +
+      `<span class="glyph">≡</span><span class="rule-main"><b class="rule-name">${esc(className(p))}</b><span class="sentence">${esc(classFormula(p))}</span></span>${f?.OntologyNote && !f.TypeOf ? `<small class="town-only" title="${esc(T('town-defined-town-only-hint'))}">${esc(T('town-defined-town-only'))}</small>` : ''}` +
+      `<span class="effects">${n === null ? '' : `<span class="effect${n > 0 ? ' some' : ''}"><b>${townCount(p.CountField, esc(n))}</b></span>`}</span></label></li>`;
+  }
+  const groupLabel = (id) => { const g = kind('groups').flatMap((p) => table(p.TableName).rows.map((r) => ({ id: String(r[table(p.TableName).key]), label: r[p.ObjectField] }))).find((x) => x.id === id); return g ? g.label : T('town-group-other'); };
+  // Ticking or unticking a pick: ticking switches on everything it needs (a friend link brings Symmetric, Big school brings attends and Domain and range), in one change.
+  function togglePick(pickId, on) {
+    const edits = [], flags = {}, also = [];
+    const apply = (id, value, mainly) => {
+      if (id.startsWith('rel:')) { const d = definitions().find((x) => x.id === id.slice(4)); if (d && d.on !== value) { edits.push({ op: 'patch', table: d.t.name, key: d.id, values: { [d.p.FlagField]: value } }); if (!mainly) also.push(d.label); } return; }
+      const p = patternOf(id); if (!p) return;
+      const field = fieldOfPattern(p);
+      if (!!world()[field] !== value) { flags[field] = value; if (!mainly) also.push(pickLabel(id)); }
+    };
+    apply(pickId, on, true);
+    if (on) for (const r of requiredOf(pickId)) apply(r, true, false);
+    if (Object.keys(flags).length) edits.push({ op: 'patch', table: worldTable().name, key: worldKey(), values: flags });
+    return edit(edits).then(() => { if (also.length) say(T('town-also-on', { rules: also.join(', '), what: pickLabel(pickId) })); });
+  }
+  const says = (v) => T('town-says', { people: v.data.people.length, facts: v.data.facts, rules: v.rules.on.length, ruleCount: v.rules.count, props: v.rules.properties.length, propCount: v.rules.propertyCount, min: v.rules.bigSchoolMinSize ?? '' });
+  async function loadVersions() {
+    try { [versionsView, resets] = await Promise.all([api('GET', '/api/versions'), resets ? Promise.resolve({ resets }) : api('GET', '/api/town/resets')]).then(([v, r]) => [v, r.resets]); resetsCache = resets; }
+    catch (e) { console.error(e); say(e.message, true); return; }
+    renderTownPop();
+  }
+  const townSection = (id, title, summary, body, extra = '') => `<details class="town-sec" data-sec="${id}"${townOpen.has(id) ? ' open' : ''}><summary><b>${esc(title)}</b> <span class="sum">${summary}</span>${extra}</summary><div class="sec-body">${body}</div></details>`;
+  function renderTownPop() {
+    let pop = document.getElementById('town-pop');
+    if (!pop && TOWN) { pop = document.createElement('div'); pop.id = 'town-pop'; pop.className = 'town-pop panel-page'; document.body.append(pop); }
+    if (!pop) return;
+    const w = world(), fields = worldTable().fields, vv = versionsView;
+    const number = vv ? vv.current : V.version ?? '';
+    const total = vv ? vv.unsaved : 0;
+    // The stop's page draws the Town button; this frame tells it what to say (the version, and how many changes are unsaved).
+    const label = JSON.stringify([number, total, vv?.name ?? '']);
+    if (renderTownPop.told !== label) { renderTownPop.told = label; parent.postMessage({ type: 'erb-town-label', version: number, unsaved: total, name: vv?.name ?? '', text: T('town-button', { number }), title: T('town-open-title', { number, name: vv?.name ? ` · ${vv.name}` : '' }) }, location.origin); }
+    // ① the one big setting: a slider from 1 to 5 (a value the rules read; the street's own input is the same cell)
+    const settings = kind('setting').map((p) => {
+      const f = fields.find((x) => x.name === p.ObjectField), value = Number(w[p.ObjectField] ?? 0);
+      // One line: the words, then the choices as big numbers to press (owner, 2026-12-13: "on a single line ... make the numbers bigger").
+      return `<div class="town-setting" title="${esc(T('town-setting-hint'))} ${esc(f.description)}"><span class="town-setting-label">${esc(T('town-setting-title', { count: value }))}</span>` +
+        `<span class="town-setting-choices" role="radiogroup" aria-label="${esc(T('town-setting-title', { count: value }))}">${[1, 2, 3, 4, 5].map((n) => `<button type="button" role="radio" aria-checked="${n === value}" class="town-num${n === value ? ' on' : ''}" data-setting="${esc(p.ObjectField)}" data-value="${n}">${n}</button>`).join('')}</span></div>`;
+    }).join('');
+    // ② versions: the unsaved row, the saved versions (each the button), the templates, and the footer
+    let versions = '';
+    if (vv) {
+      const p = vv.pending, locked = p ? ' aria-disabled="true"' : '';
+      const pending = p ? `<div class="vrow pending"><span class="vname"><b>${esc(T('town-unsaved-row', { count: vv.shown, number: p.number }))}</b></span>` +
+        `<span class="vsays">${esc(says(p))}</span><span class="vact">${p.twin ? `<span class="off">${esc(H.T('versions-twin-pending', { number: p.twin }))}</span>` : `<input type="text" id="town-save-name" autocomplete="off" placeholder="${esc(H.T('versions-name-placeholder'))}" aria-label="${esc(H.T('versions-col-name'))}" title="${esc(T('town-save-hint', { number: p.number }))}">`}` +
+        `<button type="button" class="small primary" id="town-save"${p.twin ? '' : ' disabled'}>${esc(H.T('versions-save-new', { number: p.number }))}</button><button type="button" class="small danger" id="town-discard">${esc(H.T('admin-discard'))}</button></span></div>` : '';
+      const rows = [...vv.versions].reverse().map((v) => {
+        const here = v.number === vv.current, name = [v.number === 1 ? H.T('versions-original') : '', v.name || ''].filter(Boolean).join(' · ');
+        return `<div class="vrow${here ? ' here' : ''}" data-version="${v.number}">` +
+          `<button type="button" class="vname" data-switch="${v.number}" title="${esc(T('town-go-version', { number: v.number }))}"${here ? ' disabled' : locked}><b>v${v.number}</b> ${esc(name)}${here ? ` <span class="here-mark">${esc(T('town-current'))}</span>` : ''}</button>` +
+          `<span class="vsays" title="${esc(says(v))}">${esc(says(v))}</span>` +
+          `<span class="vact">${here ? '' : `<button type="button" class="small" data-pull="${v.number}" title="${esc(H.T('versions-pull-hint'))}"${locked}>${esc(T('town-pull'))}</button>`}</span><div class="pull-slot"></div></div>`;
+      }).join('');
+      const templates = (resets || []).map((r) => `<div class="vrow template"><button type="button" class="vname" data-reset="${esc(r.id)}" title="${esc(T('town-go-template', { label: r.label }))} ${esc(r.note || '')}"${locked}>${esc(r.label)}</button><span class="vsays off">${esc(r.note || '')}</span></div>`).join('');
+      versions = pending + rows + (templates ? `<div class="vhead">${esc(T('town-resets-title'))}</div>${templates}` : '') +
+        `<div class="vfoot"><a href="/versions.html?return=${encodeURIComponent(location.pathname + location.search)}" target="_top" data-kind="page">${esc(T('town-all-versions').replace(/\s*→\s*$/, ''))}</a>` +
+        `<span><button type="button" class="small" id="town-undo" title="${esc(H.T('bar-undo'))}">↶</button><button type="button" class="small" id="town-redo" title="${esc(H.T('bar-redo'))}">↷</button></span></div>`;
+    } else versions = `<span class="off">…</span>`;
+    const vsum = vv ? (vv.pending ? `<span class="dirty">${esc(T('town-unsaved-row', { count: vv.shown, number: vv.pending.number }))}</span>` : esc(T('town-versions-summary', { number: vv.current, name: vv.name || '' }))) : '';
+    // ③ avatars: every portrait; the ones worn are in the town (disabled, ticked); the rest add that person on a click
+    const pt = portraitTable(), link = portraitLink(), worn = new Map(things().rows.filter((r) => !isBlank(r[link])).map((r) => [String(r[link]), r]));
+    const portraits = [...pt.rows].sort((a, b) => (Number(a.SortOrder) || 0) - (Number(b.SortOrder) || 0));
+    const avatars = portraits.map((r) => {
+      const id = String(r[pt.key]), who = worn.get(id), name = who ? who.Label : String(id).replace(/([a-z0-9])([A-Z])/g, '$1 $2');
+      return `<button type="button" class="avatar-cell${who ? ' in' : ''}" data-join="${esc(id)}"${who ? ' disabled' : ''} title="${esc(who ? T('town-avatar-in', { name }) : T('town-avatar-add', { name: r.DisplayName || name }))}">` +
+        `${r.Image ? `<img src="${esc(r.Image)}" alt="" loading="lazy" referrerpolicy="no-referrer">` : '<span class="join-blank"></span>'}<span class="cap">${who ? '✓' : esc(T('town-avatar-add-cap'))}</span><span class="nm">${esc(name)}</span></button>`;
+    }).join('');
+    const asum = T('town-avatars-summary', { inTown: worn.size, count: portraits.length });
+    // ④ picks, GROUPED by story (FactPatterns kind groups: the PickGroups rows): each group holds the relationships, the rules and the defined classes
+    // that belong together (Family: parent, child, spouse, ancestor and what follows; Friends and siblings: friend, sibling and Symmetric; School...), with
+    // what each needs (Inverse for a child link, Symmetric for a friend) read from rows, and the templates it is in on hover.
+    const definedPatterns = kind('defined').filter((p) => !isBlank(p.SwitchField));
+    const defs = definitions();
+    const groups = kind('groups').flatMap((p) => { const t = table(p.TableName); return t.rows.map((r) => ({ id: String(r[t.key]), label: r[p.ObjectField], about: r[p.SubjectField], sort: Number(r.SortOrder) || 0 })); }).sort((a, b) => a.sort - b.sort);
+    const known = new Set(groups.map((g) => g.id));
+    const inGroup = (g, id) => (g.id === '' ? isBlank(id) || !known.has(id) : id === g.id);
+    const needOther = [...defs.map((d) => d.group), ...kind('switch').map((p) => p.PickGroup), ...definedPatterns.map((p) => p.PickGroup)].some((x) => isBlank(x) || !known.has(x));
+    if (needOther) groups.push({ id: '', label: T('town-group-other'), about: '', sort: 1e9 });
+    // Every rule is ticked in ONE place (its own group); another group whose links it also acts on shows it as a ghost line that jumps to it.
+    const picks = groups.map((g) => {
+      const links = defs.filter((d) => inGroup(g, d.group)), rules = kind('switch').filter((p) => inGroup(g, p.PickGroup)), classes = definedPatterns.filter((p) => inGroup(g, p.PickGroup));
+      const ghosts = kind('switch').filter((p) => !inGroup(g, p.PickGroup) && governedBy(p).some((d) => inGroup(g, d.group))).map((p) => ({ p, links: governedBy(p).filter((d) => inGroup(g, d.group)).map((d) => d.label) }));
+      const count = links.length + rules.length + classes.length;
+      if (!count) return '';
+      const on = links.filter((d) => d.on).length + rules.filter((p) => w[p.ObjectField]).length + classes.filter((p) => w[p.SwitchField]).length;
+      const band = (name, body) => (body ? `<div class="pick-band"><span class="pick-band-name">${esc(T(name))}</span>${body}</div>` : '');
+      return `<section class="pick-group" data-group="${esc(g.id)}"><div class="pick-head"><h4 title="${esc(g.about)}">${esc(g.label)} <span class="sum">${esc(T('town-group-count', { on, count }))}</span></h4>` +
+        `<span class="pick-bulk"><button type="button" class="linkish" data-group-all="${esc(g.id)}" title="${esc(T('town-group-all-title', { group: g.label }))}">${esc(T('town-group-all'))}</button><button type="button" class="linkish" data-group-none="${esc(g.id)}" title="${esc(T('town-group-none-title', { group: g.label }))}">${esc(T('town-group-none'))}</button></span></div>` +
+        band('pick-band-links', links.length ? `<ul class="rules rows definitions pick-list link-list">${links.map((d) => relationshipChip(d)).join('')}</ul>` : '') +
+        band('pick-band-rules', rules.length || ghosts.length ? `<ul class="pick-list rule-list">${rules.map((p) => ruleTab(p)).join('')}${ghosts.map((x) => ruleTab(x.p, x.links)).join('')}</ul>` : '') +
+        band('pick-band-classes', classes.length ? `<ul class="pick-list class-list">${classes.map((p) => definedChip(p, w)).join('')}</ul>` : '') +
+        `</section>`;
+    }).join('');
+    const rulesOn = kind('switch').filter((p) => w[p.ObjectField]).length;
+    const rsum = T('town-rules-summary', { rulesOn, rules: kind('switch').length, propsOn: defs.filter((d) => d.on).length, props: defs.length, definedOn: definedPatterns.filter((p) => w[p.SwitchField]).length, defined: definedPatterns.length });
+    const typed = document.getElementById('town-save-name')?.value ?? '', openPull = pop.querySelector('.pull-slot:not(:empty)')?.closest('[data-version]')?.dataset.version;
+    pop.innerHTML = `<div class="town-head"><b>${esc(T('town-open', { number }))}</b><button type="button" class="x" id="town-close" aria-label="${esc(T('close'))}">×</button></div>` +
+      settings +
+      townSection('rules', T('town-rules-title'), esc(rsum), picks) +
+      townSection('avatars', T('town-avatars-title'), esc(asum), `<div class="avatar-grid">${avatars}</div>`, `<a href="#" class="all-leave" id="leave-all" title="${esc(T('leave-all-title'))}">${esc(T('town-all-leave'))}</a>`) +
+      townSection('versions', T('town-versions-title'), vsum, versions);
+    const name = document.getElementById('town-save-name');
+    if (name) { name.value = typed; const ready = () => { document.getElementById('town-save').disabled = !name.value.trim(); }; ready(); name.addEventListener('input', ready); name.addEventListener('keydown', (e) => { if (e.key === 'Enter' && !document.getElementById('town-save').disabled) document.getElementById('town-save').click(); }); }
+    if (openPull) openPullChooser(Number(openPull));
+    for (const d of pop.querySelectorAll('details.town-sec')) d.addEventListener('toggle', () => { if (d.open) townOpen.add(d.dataset.sec); else townOpen.delete(d.dataset.sec); localStorage.setItem('southpark.town.open', JSON.stringify([...townOpen])); });
+  }
+  function openPullChooser(n) {
+    const row = document.querySelector(`#town-pop [data-version="${n}"]`), v = versionsView?.versions.find((x) => x.number === n);
+    if (!row || !v) return;
+    const slot = row.querySelector('.pull-slot');
+    if (slot.childElementCount) { slot.innerHTML = ''; return; }
+    window.RulebookAdmin.pullChooser({ mount: slot, version: v, T: H.T, api, onDone: async (r) => { slot.innerHTML = ''; await load(); await loadVersions(); await H.refresh(); say(r.message); } });
+  }
+  // The panel is the whole page of its frame: the stop's page shows and hides the frame, and tells it which section to scroll to (and who an arrow was drawn from).
+  function showSection(section) {
+    const pop = document.getElementById('town-pop');
+    if (!pop) return;
+    loadVersions();
+    if (section) { townOpen.add(section); const d = pop.querySelector(`details[data-sec="${section}"]`); if (d) { d.open = true; d.scrollIntoView({ block: 'start' }); } }
+  }
+  const closePanel = () => { joinFrom = null; parent.postMessage({ type: 'erb-town-close' }, location.origin); };
+  // Pointing at (or focusing) a pick keeps it and what it is connected to at full strength and puts the rest of the panel back.
+  if (TOWN) {
+    const lit = (el) => {
+      const pop = document.getElementById('town-pop');
+      if (!pop) return;
+      const mine = el?.closest('[data-pick]');
+      const set = mine ? new Set([mine.dataset.pick, ...(mine.dataset.related || '').split(' ').filter(Boolean)]) : null;
+      pop.classList.toggle('lighting', !!set);
+      for (const li of pop.querySelectorAll('[data-pick]')) li.classList.toggle('connected', !!set && set.has(li.dataset.pick));
+    };
+    document.addEventListener('pointerover', (e) => lit(e.target));
+    document.addEventListener('pointerout', (e) => { if (!e.relatedTarget) lit(null); });
+    document.addEventListener('focusin', (e) => lit(e.target));
+    document.addEventListener('focusout', () => lit(null));
+    document.addEventListener('click', (e) => {
+      const go = e.target.closest?.('[data-goto]');
+      if (!go) return;
+      const target = document.getElementById(`pick-${go.dataset.goto.replace(/\W/g, '-')}`);
+      if (target) { target.scrollIntoView({ block: 'center' }); target.classList.add('flash'); setTimeout(() => target.classList.remove('flash'), 900); }
+    });
+  }
+  if (TOWN) window.addEventListener('message', (e) => {
+    if (e.origin !== location.origin) return;
+    if (e.data?.type === 'erb-town-open') { joinFrom = e.data.from ?? null; showSection(e.data.section ?? null); }
+  });
+  // All or None for a group: every relationship, rule and defined class of it, in one change (All also switches on what the relationships need).
+  function switchGroup(id, on) {
+    const known = new Set(kind('groups').flatMap((p) => table(p.TableName).rows.map((r) => String(r[table(p.TableName).key]))));
+    const here = (g) => (id === '' ? isBlank(g) || !known.has(g) : g === id);
+    const edits = [], flags = {};
+    for (const d of definitions().filter((x) => here(x.group))) {
+      if (d.on !== on) edits.push({ op: 'patch', table: d.t.name, key: d.id, values: { [d.p.FlagField]: on } });
+      if (on) for (const s of needsOf(d)) flags[s.ObjectField] = true;
+    }
+    for (const p of kind('switch').filter((x) => here(x.PickGroup))) flags[p.ObjectField] = on;
+    for (const p of kind('defined').filter((x) => !isBlank(x.SwitchField) && here(x.PickGroup))) flags[p.SwitchField] = on;
+    const now = world(), changed = Object.fromEntries(Object.entries(flags).filter(([f, v]) => !!now[f] !== v));
+    if (Object.keys(changed).length) edits.push({ op: 'patch', table: worldTable().name, key: worldKey(), values: changed });
+    return edits.length ? edit(edits) : null;
+  }
+  async function townAct(fn) {
+    say('');
+    try { const r = await fn(); await load(); await loadVersions(); await H.refresh(); if (r?.message) say(r.message); } catch (e) { console.error(e); say(e.message, true); await load(); await loadVersions(); }
+  }
+  // The gear on the graph's bar: a THUMBNAIL of the town's configuration (owner, 2026-12-13): only the relationships and values that can be used, small, grouped, with the rules
+  // they need switched on with them (is parent of needs nothing; is child of brings Inverse; a friend link brings Symmetric). The whole configuration is the Town panel's.
+  // (a property with no table of its own counts whether or not it is switched on: the quick list must offer it to be switched on)
+  const usableRel = (d) => kind('class').some((p) => p.Property === d.id) || kind('link').some((p) => p.Property === d.id) || kind('record').some((p) => p.Property === d.id) || kind('attribute').some((p) => p.Property === d.id) || kind('properties').some((p) => table(p.TableName).rows.some((r) => String(r[table(p.TableName).key]) === d.id));
+  function renderProps() {
+    const list = document.getElementById('props-pop'), open = document.getElementById('props-open');
+    if (!list || !open) return;
+    const all = definitions().filter(usableRel), classes = kind('defined').filter((p) => !isBlank(p.SwitchField)), on = all.filter((d) => d.on).length + classes.filter((p) => world()[p.SwitchField]).length, total = all.length + classes.length;
+    open.title = open.ariaLabel = `${T('town-relationships-title')} (${on} of ${total})`;
+    const groups = kind('groups').flatMap((p) => { const t = table(p.TableName); return t.rows.map((r) => ({ id: String(r[t.key]), label: r[p.ObjectField], sort: Number(r.SortOrder) || 0 })); }).sort((a, b) => a.sort - b.sort);
+    const known = new Set(groups.map((g) => g.id));
+    const sections = [...groups, ...(all.some((d) => isBlank(d.group) || !known.has(d.group)) ? [{ id: '', label: T('town-group-other') }] : [])]
+      .map((g) => ({ ...g, items: all.filter((d) => (g.id === '' ? isBlank(d.group) || !known.has(d.group) : d.group === g.id)), works: classes.filter((p) => (g.id === '' ? isBlank(p.PickGroup) || !known.has(p.PickGroup) : p.PickGroup === g.id)) })).filter((g) => g.items.length || g.works.length);
+    list.innerHTML = `<h3>${esc(T('town-relationships-title').replace(/\s*\(.*\)\s*$/, ''))} <span class="sum">${on} of ${total}</span></h3>` + sections.map((g) =>
+      `<div class="props-group"><span class="props-name">${esc(g.label)}</span>${g.items.map((d) => `<label class="props-chip${d.on ? ' on' : ''}" title="${esc(defineProperty(d))}"><input type="checkbox" data-prop="${esc(d.id)}" ${d.on ? 'checked' : ''}>${esc(d.label)}</label>`).join('')}${g.works.map((p) => `<label class="props-chip works${world()[p.SwitchField] ? ' on' : ''}" title="${esc(defineClass(p))}"><input type="checkbox" data-prop-pick="${esc(p.FactPatternId)}" ${world()[p.SwitchField] ? 'checked' : ''}>≡ ${esc(className(p))}</label>`).join('')}</div>`).join('');
+  }
+  if (GRAPH) {
+    document.addEventListener('click', (e) => {
+      const list = document.getElementById('props-pop'), open = document.getElementById('props-open');
+      if (!list || !open) return;
+      if (e.target.closest('#props-open')) { list.hidden = !list.hidden; open.setAttribute('aria-expanded', String(!list.hidden)); return; }
+      if (!list.hidden && !e.target.closest('#props-pop')) { list.hidden = true; open.setAttribute('aria-expanded', 'false'); }
+    });
+    document.addEventListener('keydown', (e) => { const list = document.getElementById('props-pop'); if (e.key === 'Escape' && list && !list.hidden) { list.hidden = true; document.getElementById('props-open')?.setAttribute('aria-expanded', 'false'); } });
+  }
+  // The plus on the graph's bar (owner, 2026-12-13): JUST the list of the portraits nobody wears yet, to add someone to the canvas; one click adds that person and the list goes.
+  function renderPlus() {
+    const list = document.getElementById('join-pop'), open = document.getElementById('join-open');
+    if (!list || !open) return;
+    const waiting = joinable(), key = portraitTable().key;
+    open.hidden = !waiting.length;
+    if (!waiting.length) list.hidden = true;
+    open.setAttribute('aria-expanded', String(!list.hidden));
+    open.title = open.ariaLabel = `${T('join-title')} (${waiting.length})`;
+    list.innerHTML = `<h3>${esc(T('join-title'))}</h3><div class="join-grid">` + waiting.map((r) => `<button type="button" class="join-item" data-plus-join="${esc(r[key])}" title="${esc(T('join-add', { name: r.DisplayName }))}">` +
+      `${r.Image ? `<img src="${esc(r.Image)}" alt="" loading="lazy" referrerpolicy="no-referrer">` : '<span class="join-blank"></span>'}<span>${esc(String(r[key]).replace(/([a-z0-9])([A-Z])/g, '$1 $2'))}</span></button>`).join('') + '</div>';
+  }
+  if (GRAPH) {
+    document.addEventListener('click', (e) => {
+      const list = document.getElementById('join-pop'), open = document.getElementById('join-open');
+      if (!list || !open) return;
+      if (e.target.closest('#join-open')) { pendingJoin = null; list.style.left = ''; list.style.right = '10px'; list.style.top = `${Math.round(open.closest('.graph-bar').getBoundingClientRect().bottom + 6)}px`; list.hidden = !list.hidden; open.setAttribute('aria-expanded', String(!list.hidden)); return; }
+      const item = e.target.closest('[data-plus-join]');
+      if (item) { const pj = pendingJoin; pendingJoin = null; list.hidden = true; open.setAttribute('aria-expanded', 'false'); join(item.dataset.plusJoin, pj?.from ?? null, pj?.at ?? null); return; }
+      if (!list.hidden && !e.target.closest('#join-pop') && performance.now() - joinOpenedAt > 400) { pendingJoin = null; list.hidden = true; open.setAttribute('aria-expanded', 'false'); }
+    });
+    document.addEventListener('keydown', (e) => { const list = document.getElementById('join-pop'); if (e.key === 'Escape' && list && !list.hidden) { pendingJoin = null; list.hidden = true; document.getElementById('join-open')?.setAttribute('aria-expanded', 'false'); } });
+  }
+  // An arrow dropped on the empty canvas (owner, 2026-12-13: "it should popup the people list like it does with the plus - not the one with the whole town"): the plus's list opens
+  // where the arrow was dropped, and the one picked joins and is asked which link it is from where the arrow was drawn.
+  let pendingJoin = null;
+  function offerJoin(from, e) {
+    if (!joinable().length) return say(T('join-none'));
+    const list = document.getElementById('join-pop');
+    if (!list) return null;
+    pendingJoin = { from, at: e };
+    renderPlus();
+    list.hidden = false;
+    list.style.right = 'auto';
+    list.style.left = `${Math.max(8, Math.min(window.innerWidth - list.offsetWidth - 8, e.clientX - 20))}px`;
+    list.style.top = `${Math.max(8, Math.min(window.innerHeight * 0.4, e.clientY - 10))}px`;
+    document.getElementById('join-open')?.setAttribute('aria-expanded', 'true');
+    joinOpenedAt = performance.now();
+    return null;
+  }
+  function everyoneLeaves() {
+    const t = things();
+    if (!t.rows.length) return null;
+    return edit(t.rows.map((r) => ({ op: 'remove', table: t.name, key: String(r[t.key]) }))).then(() => say(T('leave-all-done')));
+  }
+  document.addEventListener('click', (e) => {
+    const t = e.target, pop = document.getElementById('town-pop');
+    if (!pop || !TOWN) return null;
+    if (t.closest('#town-close')) { closePanel(); return null; }
+    if (t.closest('#leave-all')) { e.preventDefault(); return everyoneLeaves(); }
+    const sw = t.closest('[data-switch]'); if (sw && !sw.disabled) return townAct(() => api('POST', `/api/versions/${sw.dataset.switch}/switch`));
+    const rs = t.closest('[data-reset]'); if (rs) return townAct(() => api('POST', `/api/town/reset/${encodeURIComponent(rs.dataset.reset)}`));
+    const pl = t.closest('[data-pull]'); if (pl) { openPullChooser(Number(pl.dataset.pull)); return null; }
+    if (t.closest('#town-save')) { const name = document.getElementById('town-save-name'); return townAct(() => api('POST', '/api/admin/save', { name: name ? name.value : '' })); }
+    if (t.closest('#town-discard')) return townAct(() => api('POST', '/api/admin/discard'));
+    if (t.closest('#town-undo')) return townAct(() => api('POST', '/api/edits/undo'));
+    if (t.closest('#town-redo')) return townAct(() => api('POST', '/api/edits/redo'));
+    const num = t.closest('.town-num');
+    if (num) return edit([{ op: 'patch', table: worldTable().name, key: worldKey(), values: { [num.dataset.setting]: Number(num.dataset.value) } }]);
+    const bulk = t.closest('[data-group-all], [data-group-none]');
+    if (bulk) { e.preventDefault(); return switchGroup(bulk.dataset.groupAll ?? bulk.dataset.groupNone, bulk.dataset.groupAll !== undefined); }
+    const item = t.closest('[data-join]');
+    if (item && !item.disabled) { const from = joinFrom; joinFrom = null; return join(item.getAttribute('data-join'), from, e); }
+    return null;
+  });
+  document.addEventListener('keydown', (e) => { if (TOWN && e.key === 'Escape') closePanel(); });
   function changePortrait(form) {
     const url = form.querySelector('input[type="text"]').value.trim();
     if (!url) return null;
@@ -757,14 +1281,14 @@
     const stats = t.fields.filter((f) => !f.stored && isNumber(f) && row[f.name] > 0 && /^[A-Z][a-z]+Count$/.test(f.name))
       .map((f) => `<div title="${esc(f.description)}"><dt>${esc(countWords(`stat-${f.name}`, words(f.name.replace(/Count$/, '')), row[f.name]))}</dt><dd>${dag(t.name, f.name, id, esc(row[f.name]))}</dd></div>`).join('');
     const clashes = clashesOf(id).map((c) => `<p class="alarm">${esc(T('contradiction', { sentence: c.sentence }))}</p>`).join('');
-    const choices = [...kind('link'), ...kind('record')].map((p) => `<option value="${esc(p.FactPatternId)}">${esc(p.Wording)}</option>`).join('') +
+    const choices = [...kind('link'), ...kind('record')].filter((p) => isDefined(p.Property)).map((p) => `<option value="${esc(p.FactPatternId)}">${esc(p.Wording)}</option>`).join('') +
       otherProps().map((op) => `<option value="other:${esc(op.id)}">${esc(op.wording)}</option>`).join('');
     return `<article class="person card${id === selected ? ' sel' : ''}${clashes ? ' clash' : ''}" data-id="${esc(id)}" data-light="who:${esc(id)}">
       <div class="person-top">
         <button type="button" class="face" data-select="${esc(id)}" aria-pressed="${id === selected}" title="${esc(T('show-in-graph', { name: row.Label }))}" aria-label="${esc(T('show-in-graph', { name: row.Label }))}">${avatar(row)}</button>
         <div class="who">
           <input type="text" class="name" data-attr="Label" value="${esc(row.Label)}" aria-label="${esc(T('name-label'))}">
-          <div class="classes"><span class="wording">${esc(wording)}</span>${classes}</div>
+          ${isDefined('isA') ? `<div class="classes"><span class="wording">${esc(wording)}</span>${classes}</div>` : ''}
         </div>
       </div>
       ${clashes}
@@ -772,42 +1296,64 @@
       ${facts}
       <details class="person-more" data-more="${esc(id)}"${openMore.has(id) ? ' open' : ''}>
         <summary>${esc(T('add-fact-title'))}</summary>
-        <form class="person-actions" data-add>
+        <form class="composer" data-add>
           <select aria-label="${esc(T('add-fact-what'))}">${choices}</select>
           <input type="text" list="names" placeholder="${esc(T('add-fact-placeholder'))}" aria-label="${esc(T('add-fact-placeholder'))}">
-          <button type="submit" class="small">${esc(T('add-fact-button'))}</button>
+          <button type="submit" class="go" title="${esc(T('add-fact-button'))}" aria-label="${esc(T('add-fact-button'))}"><svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8"/></svg></button>
         </form>
-        <form class="person-actions" data-add-property>
-          <input type="text" placeholder="${esc(T('add-property-name'))}" aria-label="${esc(T('add-property-title'))}">
-          <select aria-label="${esc(T('add-property-title'))}"><option value="string">${esc(T('add-property-text'))}</option><option value="integer">${esc(T('add-property-number'))}</option><option value="link">${esc(T('add-property-person'))}</option></select>
-          <button type="submit" class="small">${esc(T('add-property-button'))}</button>
-        </form>
-        <form class="person-actions" data-portrait>
-          <select data-portrait-pick aria-label="${esc(T('portrait-title'))}"><option value=""${row[portraitLink()] ? '' : ' selected'}>${esc(T('portrait-none'))}</option>${portraitTable().rows.map((r) => `<option value="${esc(r[portraitTable().key])}"${String(r[portraitTable().key]) === String(row[portraitLink()]) ? ' selected' : ''}>${esc(r.DisplayName ?? r[portraitTable().key])}</option>`).join('')}</select>
-          <input type="text" placeholder="${esc(T('portrait-address'))}" aria-label="${esc(T('portrait-address'))}">
-          <button type="submit" class="small">${esc(T('portrait-button'))}</button>
-        </form>
-        <div class="person-foot">
+        <div class="chips">
+          <details class="chip-pop" data-chip="${esc(id)}|portrait"${openChips.has(`${id}|portrait`) ? ' open' : ''}>
+            <summary title="${esc(T('portrait-title'))}">${row.PortraitImage ? `<img src="${esc(row.PortraitImage)}" alt="">` : '<span class="chip-blank"></span>'}<span>${esc(T('portrait-title'))}</span></summary>
+            <div class="chip-panel">
+              <div class="portrait-grid" role="group" aria-label="${esc(T('portrait-title'))}">
+                <button type="button" class="pick none${row[portraitLink()] ? '' : ' on'}" data-portrait-pick="" title="${esc(T('portrait-none'))}" aria-pressed="${!row[portraitLink()]}">&#8709;</button>
+                ${portraitTable().rows.map((r) => { const key = String(r[portraitTable().key]); return `<button type="button" class="pick${key === String(row[portraitLink()]) ? ' on' : ''}" data-portrait-pick="${esc(key)}" title="${esc(r.DisplayName)}" aria-pressed="${key === String(row[portraitLink()])}"><img src="${esc(r.Image)}" alt="${esc(r.DisplayName)}" loading="lazy"></button>`; }).join('')}
+              </div>
+              <form class="composer" data-portrait>
+                <input type="text" placeholder="${esc(T('portrait-address'))}" aria-label="${esc(T('portrait-address'))}">
+                <button type="submit" class="go" title="${esc(T('portrait-button'))}" aria-label="${esc(T('portrait-button'))}"><svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8"/></svg></button>
+              </form>
+            </div>
+          </details>
+          <details class="chip-pop" data-chip="${esc(id)}|property"${openChips.has(`${id}|property`) ? ' open' : ''}>
+            <summary title="${esc(T('add-property-title'))}"><span class="plus">+</span><span>${esc(T('add-property-title'))}</span></summary>
+            <form class="chip-panel composer" data-add-property>
+              <input type="text" placeholder="${esc(T('add-property-name'))}" aria-label="${esc(T('add-property-title'))}">
+              <span class="seg" role="radiogroup" aria-label="${esc(T('add-property-title'))}">
+                ${[['string', 'add-property-text'], ['integer', 'add-property-number'], ['link', 'add-property-person']].map(([v, k], i) => `<label><input type="radio" name="ptype-${esc(id)}" value="${v}"${i ? '' : ' checked'}><span>${esc(T(k))}</span></label>`).join('')}
+              </span>
+              <button type="submit" class="go" title="${esc(T('add-property-button'))}" aria-label="${esc(T('add-property-button'))}"><svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8"/></svg></button>
+            </form>
+          </details>
           <button type="button" class="small" data-details>${esc(T('details-button'))}</button>
-          <button type="button" class="small danger" data-remove-person>${esc(T('remove-person'))}</button>
+          <button type="button" class="small danger leave" data-remove-person>${esc(T('remove-person'))}</button>
         </div>
       </details>
     </article>`;
   }
   function renderPeople() {
-    $('cards').innerHTML = `<datalist id="names">${things().rows.map((r) => `<option value="${esc(r.Label)}">`).join('')}</datalist>` + things().rows.map(card).join('');
+    $('cards').innerHTML = `<datalist id="names">${nameOptions()}</datalist>` + things().rows.map(card).join('');
   }
 
+  // The portraits nobody wears yet are people who could be named: a name that is theirs (as the cast writes it, Cartman, or the portrait's own name)
+  // is that individual, wearing the portrait (owner, 2026-12-13: "the dropdown when setting an object should assume that it is an individual if it
+  // matches one of the named portraits in the rulebook"), and the suggestions under every field that takes an object offer them.
+  const portraitLabel = (row) => String(row[portraitTable().key]).replace(/([a-z0-9])([A-Z])/g, '$1 $2');
+  const namedPortrait = (typed) => { const k = String(typed).trim().toLowerCase(); return k ? joinable().find((r) => portraitLabel(r).toLowerCase() === k || String(r.DisplayName || '').toLowerCase() === k) : undefined; };
+  const nameOptions = (skip = []) => [...things().rows.filter((r) => !skip.includes(String(r[things().key]))).map((r) => r.Label), ...joinable().map(portraitLabel)].map((n) => `<option value="${esc(n)}">`).join('');
   // A name a reader typed: the individual it is, or the edits that make a new one.
-  function named(label, edits) {
+  function named(typed, edits) {
     const t = things();
-    const found = t.rows.find((r) => r.Label === label);
+    const found = t.rows.find((r) => r.Label === typed);
     if (found) return String(found[t.key]);
+    const portrait = namedPortrait(typed), label = portrait ? portraitLabel(portrait) : typed;
+    const there = portrait && t.rows.find((r) => r.Label === label);
+    if (there) return String(there[t.key]);
     const base = label.replace(/[^A-Za-z0-9]+/g, '') || 'Thing';
     let id = base;
     for (let n = 2; t.rows.some((r) => String(r[t.key]) === id) || edits.some((e) => e.values?.[t.key] === id); n++) id = `${base}-${n}`;
     const last = Math.max(0, ...t.rows.map((r) => r.SortOrder || 0), ...edits.map((e) => e.values?.SortOrder || 0));
-    edits.push({ op: 'insert', table: t.name, values: { [t.key]: id, Label: label, SortOrder: last + 1, ...worldLink(t) } });
+    edits.push({ op: 'insert', table: t.name, values: { [t.key]: id, Label: label, SortOrder: last + 1, ...worldLink(t), ...(portrait ? { [portraitLink()]: String(portrait[portraitTable().key]) } : {}) } });
     return id;
   }
   // The edits that state one link of a pattern between two individuals.
@@ -1067,14 +1613,22 @@
 
   // ---- what a reader does
   const typedValue = (el) => (el.type === 'checkbox' ? el.checked : el.value === '' ? null : el.type === 'number' ? Number(el.value) : el.value);
+  document.addEventListener('input', (e) => {
+    const el = e.target;
+    if (el.type === 'range' && el.dataset.setting) { const lab = el.closest('.town-setting')?.querySelector('label'); if (lab) lab.textContent = T('town-setting-title', { count: Number(el.value) }); }
+  });
   document.addEventListener('change', (e) => {
     const el = e.target;
     if (el.dataset.onlyUsed !== undefined) { onlyUsed = el.checked; renderGrids(); return explain().catch((err) => { console.error(err); say(err.message, true); }); }
+    // The thumbnail's relationship: ticking it switches on the rules it needs, in the same change.
+    if (GRAPH && el.dataset.prop) return togglePick(relPick(el.dataset.prop), el.checked);
+    if (GRAPH && el.dataset.propPick) return togglePick(el.dataset.propPick, el.checked);
+    // Ticking a pick of the Town panel (a link, a rule or a class) switches on what it needs, in the same change.
+    if (TOWN && (el.dataset.define || el.dataset.rule) && el.closest('[data-pick]')) return togglePick(el.closest('[data-pick]').dataset.pick, el.checked);
     if (el.dataset.rule) return edit([{ op: 'patch', table: worldTable().name, key: worldKey(), values: { [el.dataset.rule]: el.checked } }]);
     if (el.dataset.setting) return edit([{ op: 'patch', table: worldTable().name, key: worldKey(), values: { [el.dataset.setting]: Number(el.value) } }]);
     if (el.dataset.flagCell) return edit([{ op: 'patch', table: el.dataset.table, key: el.dataset.key, values: { [el.dataset.flagCell]: el.checked } }]);
     const personCard = el.closest('.person');
-    if (personCard && el.dataset.portraitPick !== undefined) return edit([{ op: 'patch', table: things().name, key: personCard.dataset.id, values: { [portraitLink()]: el.value || null } }]);
     if (personCard && el.dataset.attr) {
       const f = things().fields.find((x) => x.name === el.dataset.attr);
       const value = el.value === '' ? null : isNumber(f) ? Number(el.value) : el.value;
@@ -1140,6 +1694,7 @@
       return edits.length ? edit(edits) : null;
     }
     if (d.remove) return edit([{ op: 'remove', table: d.remove, key: d.key }]);
+    if (personCard && d.portraitPick !== undefined) return edit([{ op: 'patch', table: things().name, key: personCard.dataset.id, values: { [portraitLink()]: d.portraitPick || null } }]);
     if (d.removePerson !== undefined) return edit([{ op: 'remove', table: things().name, key: personCard.dataset.id }]);
     if (d.details !== undefined) return details(personCard.dataset.id);
     if (d.insert) {
@@ -1183,30 +1738,65 @@
     const pencil = e.target.closest('[data-edit-person]');
     if (pencil) { e.preventDefault(); clearTimeout(hover); return popPerson(pencil.getAttribute('data-edit-person'), pencil.getBoundingClientRect()); }
     const g = e.target.closest('[data-node]');
-    if (!g) { if (selected) select(null, 'graph'); return; }
+    if (!g) {
+      // Beside a stop, a box drawn on the canvas gathers whoever it holds; a click on it lets go.
+      if (GRAPH && e.pointerType !== 'touch' && !e.target.closest('[data-edge]')) {
+        const at = svgPoint(e);
+        box = { x0: at[0], y0: at[1], sx: e.clientX, sy: e.clientY, el: null };
+        try { svg.setPointerCapture(e.pointerId); } catch (err) { /* capture is optional */ }
+        e.preventDefault();
+      } else if (selected) select(null, 'graph');
+      return;
+    }
     const id = g.getAttribute('data-node'), pt = svgPoint(e);
-    // From the ring a link is drawn; from the middle the person is moved (or, with no drag, picked).
-    drag = { id, link: !!e.target.closest('[data-link-from]'), dx: G.pos[id][0] - pt[0], dy: G.pos[id][1] - pt[1], sx: e.clientX, sy: e.clientY, moved: false };
+    const ring = !!e.target.closest('[data-link-from]');
+    // Shift, Ctrl or Command with a click on somebody adds them to the group, or lets them go.
+    if (GRAPH && !ring && (e.shiftKey || e.ctrlKey || e.metaKey) && !G.classes.has(id)) {
+      group.has(id) ? group.delete(id) : group.add(id);
+      e.preventDefault();
+      return drawGraph();
+    }
+    // From the ring a link is drawn; from the middle the person is moved (or, with no drag, picked); somebody in the group takes the group with them.
+    const mates = GRAPH && !ring && group.has(id) ? [...group].filter((m) => m !== id && G.pos[m]).map((m) => [m, G.pos[m][0], G.pos[m][1]]) : [];
+    drag = { id, link: ring, dx: G.pos[id][0] - pt[0], dy: G.pos[id][1] - pt[1], ox: G.pos[id][0], oy: G.pos[id][1], mates, sx: e.clientX, sy: e.clientY, moved: false };
     try { svg.setPointerCapture(e.pointerId); } catch (err) { /* capture is optional */ }
     e.preventDefault();
   });
+  let box = null;                                   // the box being drawn on the canvas: where it began, and its outline
   svg.addEventListener('pointermove', (e) => {
+    if (box) {
+      if (!box.el && Math.abs(e.clientX - box.sx) + Math.abs(e.clientY - box.sy) < 5) return;
+      const at = svgPoint(e);
+      if (!box.el) { box.el = document.createElementNS('http://www.w3.org/2000/svg', 'rect'); box.el.setAttribute('class', 'marquee'); svg.appendChild(box.el); }
+      for (const [k, v] of Object.entries({ x: Math.min(box.x0, at[0]), y: Math.min(box.y0, at[1]), width: Math.abs(at[0] - box.x0), height: Math.abs(at[1] - box.y0) })) box.el.setAttribute(k, v);
+      return;
+    }
     if (!drag) return;
     if (!drag.moved && Math.abs(e.clientX - drag.sx) + Math.abs(e.clientY - drag.sy) < 5) return;
     drag.moved = true;
     const pt = svgPoint(e);
     if (drag.link) { rubber(pt); return; }
     moved[drag.id] = [Math.round(pt[0] + drag.dx), Math.round(pt[1] + drag.dy)];
+    for (const [m, x, y] of drag.mates) moved[m] = [Math.round(x + moved[drag.id][0] - drag.ox), Math.round(y + moved[drag.id][1] - drag.oy)];
     drawGraph();
   });
   svg.addEventListener('pointerup', (e) => {
+    if (box) {
+      const done = box; box = null;
+      done.el?.remove();
+      if (!done.el) { group.clear(); if (selected) select(null, 'graph'); else drawGraph(); return; }       // no box was drawn: a click on the canvas lets go
+      const at = svgPoint(e), x0 = Math.min(done.x0, at[0]), x1 = Math.max(done.x0, at[0]), y0 = Math.min(done.y0, at[1]), y1 = Math.max(done.y0, at[1]);
+      if (!(e.shiftKey || e.ctrlKey || e.metaKey)) group.clear();
+      for (const [id, [x, y]] of Object.entries(G.pos)) if (!G.classes.has(id) && x >= x0 && x <= x1 && y >= y0 && y <= y1) group.add(id);
+      return drawGraph();
+    }
     if (!drag) return;
     const { id, moved: wasMoved, link } = drag;
     if (link && wasMoved) {
       const onto = rubber(svgPoint(e));
       rubber(null);
       drag = null;
-      return onto ? linkMenu(id, onto, e) : null;
+      return onto ? linkMenu(id, onto, e) : (GRAPH ? offerJoin(id, e) : null);
     }
     drag = null;
     if (!wasMoved) return select(id, 'graph');
@@ -1219,6 +1809,9 @@
     drawGraph();
     linkMenu(id, onto, e);
   });
+  // Beside a stop an edge may be drawn with the right button: the browser asks for its own menu the moment that button goes down, and its menu
+  // would take the mouse until it was dismissed (the menu of the link was not seen until the mouse moved). The graph's pointer is the page's.
+  if (GRAPH) svg.addEventListener('contextmenu', (e) => e.preventDefault());
   // A link clicked: change what it is, or take it away.
   svg.addEventListener('click', (e) => {
     const g = e.target.closest('[data-edge]');
@@ -1243,7 +1836,7 @@
     // there, the others it could point at.
     menu.classList.toggle('compact', GRAPH);
     const others = !GRAPH || !fact ? '' : `<label class="menu-retarget"><span>${esc(T('link-retarget', { start: `${nameOf(s)} ${fact.p.Wording}` }))}</span><input type="text" data-link-to list="link-names" autocomplete="off" placeholder="${esc(T('add-fact-placeholder'))}">` +
-      `<datalist id="link-names">${things().rows.filter((r) => ![s, o].includes(String(r[things().key]))).map((r) => `<option value="${esc(r.Label)}">`).join('')}</datalist></label>`;
+      `<datalist id="link-names">${nameOptions([s, o])}</datalist></label>`;
     const icon = (d) => `<svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path d="${d}"/></svg>`;
     if (GRAPH) menu.innerHTML = `<p class="menu-title"><span>${esc(fact ? `${nameOf(s)} ${fact.p.Wording} ${nameOf(o)}` : T('link-menu-title', { s: nameOf(s), o: nameOf(o) }))}</span>` +
       (fact ? `<button type="button" class="icon danger" data-link-remove="1" title="${esc(T('link-remove'))}" aria-label="${esc(T('link-remove'))}">${icon('M3 4.5h10M6.5 4.5V3h3v1.5M4.5 4.5l.6 8.5h5.8l.6-8.5M6.8 7v4M9.2 7v4')}</button>` : '') +
@@ -1289,7 +1882,7 @@
       return edits.length ? edit(edits) : null;
     };
   }
-  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { const m = document.getElementById('link-menu'); if (m) m.hidden = true; } });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { const m = document.getElementById('link-menu'); if (m) m.hidden = true; if (group.size) { group.clear(); drawGraph(); } } });
   // Beside a stop the menu goes when a click lands anywhere else (the click that opens it is on the graph, and
   // comes before the menu is shown).
   // Beside a stop: one pop-up at a time (the rules, what follows, how to edit), opened from the bar over the graph;
@@ -1390,6 +1983,8 @@
   document.addEventListener('toggle', (e) => {
     const more = e.target.dataset?.more;
     if (more !== undefined) { if (e.target.open) openMore.add(more); else openMore.delete(more); return; }
+    const chip = e.target.dataset?.chip;
+    if (chip !== undefined) { if (e.target.open) openChips.add(chip); else openChips.delete(chip); return; }
     const name = e.target.dataset?.grid;
     if (!name || e.target.open === openGrids.has(name)) return;
     if (e.target.open) openGrids.add(name); else openGrids.delete(name);
@@ -1401,6 +1996,13 @@
     const key = e.target.closest?.('[data-light]')?.dataset.light || '';
     if (key === lightKey) return;
     lightKey = key;
+    // The Town panel is over the street's side: what it points at (a rule) is lit on the graph and in its lists, in the graph's frame.
+    if (TOWN) parent.postMessage({ type: 'erb-lit', key }, location.origin);
+    applyLight();
+  });
+  if (GRAPH) window.addEventListener('message', (e) => {
+    if (e.origin !== location.origin || e.data?.type !== 'erb-lit') return;
+    lightKey = String(e.data.key || '');
     applyLight();
   });
   // Beside a stop: the page on the other side may draw links between the individuals (the street does), and is told which
@@ -1426,10 +2028,12 @@
     if (pointedAt?.who) who.add(pointedAt.who);
     if (pointedAt?.fact) facts.add(pointedAt.fact);
     const links = F.facts.filter((f) => facts.has(f.id) || who.has(f.s) || who.has(f.o)).map((f) => ({ id: f.id, s: f.s, o: f.o, words: f.p.Wording, state: f.state, bad: !!f.bad }));
-    const said = JSON.stringify(links);
+    // What the graph marks (the person picked and who they are linked to; the rest step back) is marked the same way on the other side.
+    const focus = selected && !(G && G.classes.has(selected)) ? [...new Set([selected, ...F.facts.filter((f) => f.s === selected || f.o === selected).flatMap((f) => [f.s, f.o])])] : null;
+    const said = JSON.stringify([links, focus]);
     if (said === toldBeside) return;
     toldBeside = said;
-    parent.postMessage({ type: 'erb-links', links }, location.origin);
+    parent.postMessage({ type: 'erb-links', links, focus }, location.origin);
   }
   if (GRAPH) document.addEventListener('pointerout', (e) => { if (!e.relatedTarget) { pointedAt = null; tellBeside(); } });       // the pointer left this side
   if (GRAPH) {

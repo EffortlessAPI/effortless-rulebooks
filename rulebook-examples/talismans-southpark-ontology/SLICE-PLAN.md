@@ -185,7 +185,7 @@ app has to know about it:
   does not number the fact). A change that breaks any step of that storyline breaks a script: the storyline is a
   good candidate for a test beside `lap.test.mjs`.
 - **Seen on that walk and on the running app, not changed (the app had another session's work in progress):**
-  1. The town's big school setting (`Reasoning.BigSchoolAtLeast`) is outside Undo, Save, Switch and Discard: changing
+  1. The town's big school setting (`Reasoning.BigSchoolMinSize`) is outside Undo, Save, Switch and Discard: changing
      it counts as 1 unsaved change, Undo answers "There is nothing to undo", Save answers "Nothing to save", and a
      switch to another version leaves the number as it was. Parts 1 and 2 type it back by hand.
   2. The graph beside a stop said `The SDLAF rulebook has no page text "stated-title"` on the running app (the

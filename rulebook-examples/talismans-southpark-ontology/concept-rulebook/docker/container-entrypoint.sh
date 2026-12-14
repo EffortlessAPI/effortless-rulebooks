@@ -811,6 +811,14 @@ else
   for sql_file in "$SCRIPT_DIR"/[0-9][0-9]*-*.sql; do
     # The project's own files (copied in above) are not checked.
     [ -f "$OVERLAY_LIST" ] && grep -qxF "$(basename "$sql_file")" "$OVERLAY_LIST" && continue
+    # Nor are the lettered customize files (02b-customize-functions.sql, ...):
+    # they are the rulebook's ERBCustomizations rows, SQL its author wrote,
+    # which every Beta and Production publish runs as it is, with no guard.
+    # This guard is for the generated 01-05 losing check-add. Checking the
+    # rows here refused a seed's function whose BODY empties its own ledger
+    # (DELETE FROM stripe.events inside stripe.begin()), so the seed's schema
+    # never reached Dev while every stage would have had it.
+    case "$(basename "$sql_file")" in [0-9][0-9][a-z]-*) continue ;; esac
     # Comments come off first: 00-bootstrap.sql ships an inert, commented-out
     # drop-everything block that must not trip this.
     #

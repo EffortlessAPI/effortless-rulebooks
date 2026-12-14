@@ -81,12 +81,30 @@ function rememberFile(hub) {
   first = { rows, hash: contentHash(hub, rows), name: rows.__meta__.find((r) => r.MetaKey === NAME_KEY)?.StringValue ?? null };
 }
 const engines = createEngines({ ws, projectDir: PROJECT, repoRoot: REPO, databaseUrl: DATABASE_URL });
-const explainer = createExplainer({ ws });
+// (the town's defined classes each have a switch field of the Graphs row: FactPatterns SwitchField; read when a template runs, the town model being made below)
+const explainer = createExplainer({ ws, definedSwitches: () => patterns(model).of('defined').filter((p) => p.SwitchField).map((p) => p.SwitchField) });
 const concepts = createConcepts({ ws, repoRoot: REPO });
 const owl = createOwl({ ws, concepts });
 // The model's rows are her facts as of the ontology's last change (town.level()); the same
 // engines compute them, from the model's own generated code and database.
 const model = new Workspace(SDLAF_FILE);
+// What the street can draw (FactPatterns kind features) is the picture's, not the town's: no unsaved change, no part of a version (owner,
+// 2026-12-13: a remembered setting of the street view, in the browser, and nothing else).
+model.apart = new Set(patterns(model).of('features').map((p) => p.TableName));
+// A page is read from disk at every visit, but a running app holds its rulebooks as they were when it started: a page made after that asks for words (PageTexts)
+// the app never had, and stops with "no page text" (owner, 2026-12-13, the third time). The words a running app lacks are taken from the rulebook file itself, read
+// again when the file changes; the words it has (and any a reader changed) are never replaced.
+const wordsOfFile = (() => {
+  const seen = new Map();
+  return (file) => {
+    const at = fs.statSync(file).mtimeMs, kept = seen.get(file);
+    if (kept && kept.at === at) return kept.words;
+    const words = Object.fromEntries((JSON.parse(fs.readFileSync(file, 'utf8')).PageTexts?.data ?? []).map((r) => [r.PageTextId, r.Text]));
+    seen.set(file, { at, words });
+    return words;
+  };
+})();
+const textsOf = (workspace, file) => ({ ...wordsOfFile(file), ...Object.fromEntries(workspace.rows('PageTexts').map((r) => [r.PageTextId, r.Text])) });
 const modelEngines = createEngines({ ws: model, projectDir: SDLAF_DIR, repoRoot: REPO, databaseUrl: SDLAF_DATABASE_URL, engineRows: () => ws.rows('Engines') });
 const town = createSdlaf({ hub: ws, sdlaf: model, explainer, syncCandidates });
 // The model's rulebook editor follows the town, but only when somebody goes to it (owner, 2026-12-10: "leave the editor out of all
@@ -127,6 +145,20 @@ function followTownEditor() {
     }
     Object.assign(editorFollows, down ? { state: 'not running', error: null } : { state: outdated ? 'rebuilding' : 'failed', error: e.message });
   });
+}
+// An editor that was opened is kept level through its own rebuilds (owner, 2026-12-13: "even rebuilding it from inside the editor does not
+// bring in the most recent rulebook"): a build loads the file's rows, which are version 1 and not the town as it is now, so the look at how
+// things stand (a page asks every few seconds) puts the town's rows back when the editor says it built again. Not while the file changed
+// since: that is the editor's own Save, and what it says waits to be taken in (takeFiles), so nothing it holds is written over.
+let editorOpened = false, editorTriedAt = null;
+async function keepEditorLevel() {
+  if (!editorOpened) return;
+  const at = await editorBuiltAt();
+  if (at === null) return;                                              // not running: nothing to follow
+  if (editorLevelled ? editorLevelled.builtAt === at : editorTriedAt === at) return;
+  if (editorLevelled && model.hubHashOnDisk() !== editorLevelled.fileHash) return;
+  editorTriedAt = at;
+  await followTownEditor();
 }
 // The rows as the files say them: version 1, whatever number the file's __meta__ carries, and the
 // model's rows as the ontology's make them. At the start, and after a rebuild.
@@ -313,7 +345,7 @@ app.post('/api/admin/tables/:table/rows', adminWrite(async (req, table, next) =>
 app.delete('/api/admin/tables/:table/rows/:key', adminWrite((req, table) => { ws.remove(table, req.params.key); }));
 
 // How things stand. The pages ask every few seconds, which is also when a file saved from outside is taken in.
-app.get('/api/admin/changes', route(async (req) => { await takeFiles(engineOf(req)); return { ...fileState(), pending: await pendingVersion(), editor: { ...editorFollows } }; }));
+app.get('/api/admin/changes', route(async (req) => { await takeFiles(engineOf(req)); await keepEditorLevel(); return { ...fileState(), pending: await pendingVersion(), editor: { ...editorFollows } }; }));
 // The header every page wears (RulebookAdmin.header in admin-shared.js), in one request: its words
 // (the ontology rulebook's PageTexts, on every page), the engines of the form the page acts on (the
 // model computes on its own), that form's tools and rulebook editor, and how things stand.
@@ -321,7 +353,7 @@ app.get('/api/frame', route(async (req) => {
   const form = String(req.query.form ?? '');
   const editor = editorOf(req);
   await takeFiles(engineOf(req));
-  return { texts: Object.fromEntries(ws.rows('PageTexts').map((r) => [r.PageTextId, r.Text])),
+  return { texts: textsOf(ws, HUB),
     engines: await (form === 'sdlaf' ? modelEngines : engines).list(), defaultId: engines.defaultId(),
     tools: explainer.tools(form), editor: await editorState(editor), ...fileState(), pending: await pendingVersion() };
 }));
@@ -859,18 +891,27 @@ async function takeFiles(engine) {
 // from the model's own generated code, and an edit made here is stated back as her facts
 // (app/lib/sdlaf.mjs). The page's words are the model's own PageTexts and its field names.
 const modelText = (key) => {
-  const row = model.get('PageTexts', key);
-  if (!row) throw new Error(`The SDLAF rulebook has no page text "${key}"`);
-  return row.Text;
+  const text = textsOf(model, SDLAF_FILE)[key];
+  if (text == null) throw new Error(`The SDLAF rulebook has no page text "${key}"`);
+  return text;
 };
 const modelEngineOf = (req) => modelEngines.get(req.get('X-ERB-Backend') || req.query.backend || engines.defaultId());
 const fieldInfo = (f) => ({ name: f.name, type: f.type, datatype: f.datatype, stored: f.stored, nullable: f.nullable, relatedTo: f.relatedTo, formula: f.formula, description: f.description });
 async function townView(req) {
-  const s = town.level();
   const engine = modelEngineOf(req);
-  const started = Date.now();
-  const raw = await engine.answers();
-  const ms = engine.tookMs(started);   // the engine's own time to compute these rows (see tookMs in engines.mjs)
+  // The answers are laid over the rows they were computed from. Postgres takes a second to answer and the rules engine longer, and
+  // the pages ask every few seconds, so a change can land while the engine works: the stored rows read afterwards then held a row the
+  // answer had never seen ("The engine computed no row Shelly|attends|SouthParkElementary of Enrollments", in red on the street,
+  // 2026-12-13). When the rows changed while the engine worked, it is asked again for the rows as they are now.
+  let s, raw, ms;
+  for (let asked = 1; ; asked++) {
+    s = town.level();
+    const rowsAt = s.version, started = Date.now();
+    raw = await engine.answers();
+    ms = engine.tookMs(started);       // the engine's own time to compute these rows (see tookMs in engines.mjs)
+    if (town.level().version === rowsAt) break;
+    if (asked >= 6) throw new Error('The town changed six times while the engine was computing it: ask again in a moment');
+  }
   const tables = {};
   for (const t of Object.values(s.tables)) {
     if (t.name === '__meta__') continue;
@@ -886,7 +927,7 @@ async function townView(req) {
   const said = outcome(s, raw);
   const id = req.get('X-ERB-Backend') || req.query.backend || engines.defaultId();
   return {
-    texts: Object.fromEntries(s.rows('PageTexts').map((r) => [r.PageTextId, r.Text])),
+    texts: textsOf(s, SDLAF_FILE),
     tables, patterns: patterns(s).rows, conclusions: [...said.conclusions].sort(), contradictions: [...said.contradictions].sort(),
     engine: id, engines: await modelEngines.list(), ms,
     unsaved: { ontology: ws.changes().total, model: s.changes().total }, conflict: conflict(), version: ws.rulebookVersion(), modelVersion: s.rulebookVersion(), hash: contentHash(ws.hub, ws.saved), file: modelFileName,
@@ -1044,6 +1085,13 @@ const FORMS = {
     },
   },
 };
+// The rulebook as the rows here make it now, unsaved changes included, laid out the way its file is saved (the file page shows this first, and the file as it is
+// saved on request: owner, 2026-12-13, "the rulebook does NOT match the current town"). Each form's own `rulebook` is the one writer of it, as for Excel and LinkML.
+for (const [route, form] of [['/api/rulebook.json', FORMS.ontology], ['/api/model/rulebook.json', FORMS.model]]) {
+  app.get(route, async (req, res) => {
+    try { res.type('application/json').send(layOut(JSON.parse(await form.rulebook(engineOf(req))))); } catch (e) { console.error(e.message); res.status(400).json({ error: e.message }); }
+  });
+}
 // What an import says when it is done, or refused because the rows moved on: the ontology's PageTexts for the
 // ontology and concept forms, the model's own for the model.
 const WORDS = {
@@ -1153,12 +1201,17 @@ async function becomeVersion(n, engine) {
 // a version's other tables (the words, the layout) are untouched. The result is unsaved changes, like an Excel import: its hash is
 // the new combination's, and Save names it as the next version (or goes to the version that already says the same).
 const PARTS = { data: 'version-fact-tables', rules: 'version-rule-tables' };
+// part: data, rules, or both (a reset of the town: both at once, so neither is laid over the other's leftovers).
 async function takeFromVersion(n, part, engine) {
-  const key = PARTS[part];
-  if (!key) throw new Error(`There is no ${JSON.stringify(part)} to take from a version: it is ${Object.keys(PARTS).join(' or ')}`);
-  const declared = first.rows.__meta__.find((r) => r.MetaKey === key);
-  if (!declared) throw new Error(`The rulebook's __meta__ has no row ${key}: it says which tables are the ${part} a version holds`);
-  const taken = new Set(JSON.parse(declared.JsonValue));
+  const parts = part === 'both' ? Object.keys(PARTS) : [part];
+  const taken = new Set();
+  for (const one of parts) {
+    const key = PARTS[one];
+    if (!key) throw new Error(`There is no ${JSON.stringify(one)} to take from a version: it is ${Object.keys(PARTS).join(' or ')}`);
+    const declared = first.rows.__meta__.find((r) => r.MetaKey === key);
+    if (!declared) throw new Error(`The rulebook's __meta__ has no row ${key}: it says which tables are the ${one} a version holds`);
+    for (const t of JSON.parse(declared.JsonValue)) taken.add(t);
+  }
   for (const t of taken) if (!ws.tables[t]) throw new Error(`__meta__ ${key} names a table the rulebook does not have: ${t}`);
   const theirs = n === 1 ? first.rows : await versions.read(n);
   ws.replaceAll(Object.fromEntries(Object.keys(ws.tables).map((name) => [name, taken.has(name) && theirs[name] ? theirs[name] : ws.rows(name)])));
@@ -1182,20 +1235,74 @@ const versionsView = async () => {
     unsaved: ws.changes().total, shown: shownChanges(), versions: list, conflict: conflict(), pending };
 };
 // What a version says about its schools (owner, 2026-12-12: "make the setting part of the rules, and the count as part of the data side
-// of things ... the data are the facts"). Its rules: how many students make a school big (Graphs.BigSchoolAtLeast; Graphs is one of the
+// of things ... the data are the facts"). Its rules: how many students make a school big (Graphs.BigSchoolMinSize; Graphs is one of the
 // version-rule-tables). Its data: each place somebody attends, with how many attend it (Things.CountAsPlace counts the attends facts of
 // Statements, one of the version-fact-tables; NodeKind "place" is a thing somebody attends). The versions page shows both beside each
 // version, so what Just Rules and Just Data would take can be read before either is pressed, and the unsaved row shows the combination.
 // A version is not the live rows, so the default engine computes it over its own rows (laid over today's tables, as a switch lays them).
+// Since 2026-12-13 it also says the whole of what a version picks (the town's one pop-up shows it beside each version, and Pull facts
+// offers its kinds): the rules on, the relationships in the ontology, the defined classes on (the switches the town's defined patterns
+// name), who is in the town, how many facts are stated, and the kinds of stated facts (a property each, with its count).
 async function saysOfSchools(rows) {
   const engine = engines.get(engines.defaultId());
   if (typeof engine.evaluateRows !== 'function') throw new Error(`The default engine (${engines.defaultId()}) computes only the live rows, so it cannot say what a version that is not current says: make an engine that computes any rows (TypeScript) the default in the Engines table`);
   const tables = await engine.evaluateRows(Object.fromEntries(Object.keys(ws.tables).map((name) => [name, rows[name] ?? ws.rows(name)])));
   if (tables.Graphs.length !== 1) throw new Error(`A version's Graphs table holds ${tables.Graphs.length} rows; it describes exactly one world`);
+  const world = tables.Graphs[0], rules = [...tables.Rules].sort((a, b) => a.SortOrder - b.SortOrder), properties = [...tables.Properties].sort((a, b) => a.SortOrder - b.SortOrder);
+  const switches = patterns(model).of('defined').filter((p) => p.SwitchField).map((p) => ({ id: p.ObjectClass, field: p.SwitchField, on: world[p.SwitchField] === true }));
+  const stated = tables.Statements.filter((r) => r.IsStated);
+  const people = tables.Things.filter((t) => t.Kind === 'individual').sort((a, b) => a.SortOrder - b.SortOrder);
+  const counts = new Map();
+  for (const r of stated) counts.set(r.Property, (counts.get(r.Property) || 0) + 1);
   return {
-    rules: { bigSchoolAtLeast: tables.Graphs[0].BigSchoolAtLeast ?? null },
-    data: { schools: tables.Things.filter((t) => t.NodeKind === 'place').sort((a, b) => a.SortOrder - b.SortOrder).map((t) => ({ id: t.ThingId, name: t.Label, students: t.CountAsPlace })) },
+    rules: { bigSchoolMinSize: world.BigSchoolMinSize ?? null, on: rules.filter((r) => r.IsEnabled).map((r) => r.RuleId), off: rules.filter((r) => !r.IsEnabled).map((r) => r.RuleId), count: rules.length,
+      properties: properties.filter((r) => r.IsOutOfOntology !== true).map((r) => r.PropertyId), propertyCount: properties.length, defined: switches },
+    data: { schools: tables.Things.filter((t) => t.NodeKind === 'place').sort((a, b) => a.SortOrder - b.SortOrder).map((t) => ({ id: t.ThingId, name: t.Label, students: t.CountAsPlace })),
+      people: people.map((t) => ({ id: t.ThingId, label: t.Label })), facts: stated.length,
+      kinds: properties.filter((r) => counts.has(r.PropertyId)).map((r) => ({ id: r.PropertyId, label: r.Label, count: counts.get(r.PropertyId) })) },
   };
+}
+// Pull facts from a version (owner, 2026-12-13: "Pull facts - which would pop up the kinds of facts we can pick ... maybe we just import
+// school attendance"): of the kinds asked for (a property each), the version's stated facts replace today's facts of that kind, with the
+// people they name (a person the version has and today's town lacks joins, with their portrait); with `people`, everybody the version has
+// in the town joins. Nothing else moves: the rules, the other kinds, the settings stay. The result is unsaved changes, like any change.
+async function pullFromVersion(n, { kinds = [], people = false }, engine) {
+  if (!kinds.length && !people) throw new Error(explainer.text('versions-pull-none'));
+  const theirs = n === 1 ? first.rows : await versions.read(n);
+  const next = await explainer.nextNumbers(engine);
+  const copy = (table, row) => Object.fromEntries(ws.tables[table].stored.filter((f) => f in row).map((f) => [f, row[f]]));
+  const theirThings = new Map((theirs.Things || []).map((t) => [t.ThingId, t]));
+  const theirPortraits = new Map((theirs.Portraits || []).map((p) => [p.PortraitId, p]));
+  const joined = [];
+  const ensureThing = (id) => {
+    if (id == null || ws.get('Things', id)) return;
+    const t = theirThings.get(id);
+    if (!t) throw new Error(`Version ${n} states a fact about ${id}, which it has no thing for`);
+    if (t.Portrait && !ws.get('Portraits', t.Portrait) && theirPortraits.has(t.Portrait)) ws.insert('Portraits', copy('Portraits', theirPortraits.get(t.Portrait)));
+    ws.insert('Things', copy('Things', t)); joined.push(id);
+  };
+  if (people) for (const t of theirThings.values()) if (t.Kind === 'individual') ensureThing(t.ThingId);
+  for (const kind of kinds) {
+    if (!ws.get('Properties', kind)) throw new Error(`The ontology has no property ${kind}`);
+    // Pulling a kind of fact puts its property in the town's ontology: facts of a property that is out are kept and hold nothing.
+    if (ws.get('Properties', kind).IsOutOfOntology === true) ws.patch('Properties', kind, { IsOutOfOntology: false });
+    const theirRows = (theirs.Statements || []).filter((r) => r.Property === kind).sort((a, b) => (a.ActivationSeq - b.ActivationSeq) || (a.SortOrder - b.SortOrder));
+    const theirStated = new Set(theirRows.filter((r) => r.IsStated).map((r) => r.StatementId));
+    for (const row of ws.rows('Statements').filter((r) => r.Property === kind && r.IsStated && !theirStated.has(r.StatementId))) ws.patch('Statements', row.StatementId, { IsStated: false });
+    for (const r of theirRows) {
+      if (!r.IsStated && !r.IsListed) continue;
+      ensureThing(r.Subject); ensureThing(r.ObjectThing);
+      if (!ws.get('Statements', r.StatementId)) ws.insert('Statements', { ...copy('Statements', r), IsStated: false, ActivationSeq: 0, SortOrder: next.candidate++ });
+      if (r.IsStated) ws.patch('Statements', r.StatementId, { IsListed: true, IsStated: true, ActivationSeq: next.seq++ });
+      else if (r.IsListed && !ws.get('Statements', r.StatementId).IsListed) ws.patch('Statements', r.StatementId, { IsListed: true, SortOrder: next.listed++ });
+    }
+  }
+  const { lostStated } = syncCandidates(ws, next.candidate);
+  if (lostStated.length) throw new Error(fill(explainer.text('versions-take-lost'), { part: explainer.text('versions-part-data'), number: n, count: lostStated.length, facts: lostStated.slice(0, 4).join(', ') + (lostStated.length > 4 ? ', ...' : '') }));
+  engines.forgetSchema();
+  town.forget();
+  town.level();
+  return { kinds: kinds.length, joined };
 }
 // What a Save would make of the unsaved rows: the next version (its number), or, when they say what a version says, that version.
 const pendingVersion = async () => {
@@ -1212,14 +1319,27 @@ app.post('/api/versions/:number/switch', route((req) => write(async () => {
   await becomeVersion(n, engineOf(req));
   return { ...(await versionsView()), message: fill(explainer.text('versions-switched'), { number: n }) };
 })));
-app.post('/api/versions/:number/take/:part', route((req) => write(async () => {
-  const n = Number(req.params.number), part = req.params.part;
+// Just Rules and Just Data are gone (owner, 2026-12-13: "There is ONLY switch to ... And then we can import facts"): Pull facts is what is left.
+app.post('/api/versions/:number/pull', route((req) => write(async () => {
+  const n = Number(req.params.number);
   await needVersion(n, req.params.number);
-  if (ws.changes().total) throw new Error(fill(explainer.text('versions-unsaved'), { count: ws.changes().total }));
-  const changed = await takeFromVersion(n, part, engineOf(req));
-  const message = changed ? fill(explainer.text(`versions-took-${part}`), { number: n }) : fill(explainer.text('versions-took-nothing'), { part: explainer.text(`versions-part-${part}`), number: n });
-  return { ...(await versionsView()), message };
+  const { kinds } = await pullFromVersion(n, { kinds: Array.isArray(req.body?.kinds) ? req.body.kinds.map(String) : [], people: !!req.body?.people }, engineOf(req));
+  return { ...(await versionsView()), message: fill(explainer.text('versions-pull-done'), { number: n, count: kinds }) };
 })));
+// The town's resets (Scenarios rows of ButtonGroup reset): version 1's facts and rules, then the scenario's own changes (her
+// fact baseline, its rules, the properties it takes out of the ontology, who leaves). Unsaved, like any change: Undo takes it back.
+app.post('/api/town/reset/:id', route((req) => write(async () => {
+  const engine = engineOf(req), sc = ws.need('Scenarios', req.params.id);
+  if (sc.ButtonGroup !== 'reset') throw new Error(`${sc.ScenarioId} is not one of the town's resets`);
+  await takeFromVersion(1, 'both', engine);
+  await explainer.runScenario(engine, sc.ScenarioId);
+  town.forget();
+  town.level();
+  return { message: fill(explainer.text('town-reset-done'), { town: sc.Label }) };
+})));
+// (each template with what it has on: its PicksDefault and its ScenarioPicks rows, so the pop-up can say which templates a pick is in)
+app.get('/api/town/resets', route(async () => ({ resets: ws.rows('Scenarios').filter((r) => r.ButtonGroup === 'reset').sort((a, b) => a.SortOrder - b.SortOrder).map((r) => ({ id: r.ScenarioId, label: r.Label, note: r.Note, picksDefault: r.PicksDefault ?? null,
+  picks: ws.rows('ScenarioPicks').filter((x) => x.Scenario === r.ScenarioId).map((x) => ({ kind: x.PickKind, pick: x.Pick, on: !!x.IsOn })) })) })));
 app.post('/api/versions/reset', route((req) => write(async () => {
   if (ws.changes().total) throw new Error(fill(explainer.text('versions-unsaved'), { count: ws.changes().total }));
   await versions.forgetAll();
@@ -1372,7 +1492,7 @@ for (const signal of ['SIGINT', 'SIGTERM', 'SIGHUP']) process.on(signal, () => p
 // An editor that follows the town is made level with it when it is opened, before the page goes there (editor.js asks here).
 async function openedEditor(editor) {
   const state = await editorState(editor);
-  if (state.state === 'running' && editor.follows) await followTownEditor();
+  if (state.state === 'running' && editor.follows) { editorOpened = true; await followTownEditor(); }
   return state;
 }
 app.get('/api/editor', route((req) => openedEditor(editorOf(req))));

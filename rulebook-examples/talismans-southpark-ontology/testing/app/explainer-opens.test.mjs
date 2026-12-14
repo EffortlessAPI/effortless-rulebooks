@@ -91,9 +91,10 @@ test('tab 1: a conclusion opens onto the rule behind it, not the words of its ca
 test('tab 4: the model opens every derived value, and a conclusion opens onto the parenthoods that meet', async () => {
   const PORT = 43282;
   const app = await startApp({ engine: 'typescript', port: PORT, env });
+  for (const rule of ['inverse', 'symmetric', 'chain', 'domain', 'disjoint', 'subproperty', 'transitive', 'subclass']) await app.api('POST', `/api/rules/${rule}/switch`, { on: false });   // (every rule is on in version 1: the chain is switched on below)
   const page = await openPage(`http://127.0.0.1:${PORT}/sdlaf.html?backend=typescript`);
   try {
-    await page.until(`document.querySelectorAll('#cards .person').length === 7`, 'the town');
+    await page.until(`document.querySelectorAll('#cards .person').length === 8`, 'the town');
     await page.run(`document.querySelector('#rules input[data-rule="ChainIsOn"]').click()`);
     await page.until(`[...document.querySelectorAll('#inferences li[data-light]')].some((li) => li.textContent.includes('Stan'))`, 'the chain rule concludes a grandparent of Stan');
     assert.equal(await page.run(`document.getElementById('message').classList.contains('bad') ? document.getElementById('message').textContent : ''`), '', 'no error is shown');

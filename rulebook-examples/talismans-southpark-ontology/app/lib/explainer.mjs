@@ -21,7 +21,7 @@ const THING_FIELDS = ['ThingId', 'Label', 'Kind', 'NodeKey', 'NodeKind', 'IsInGr
 const CONCLUSION_FIELDS = ['FiringId', 'Rule', 'Target', 'TargetSubjectLabel', 'TargetPropertyLabel', 'TargetObjectText', 'TargetSubjectNodeKey',
   'TargetObjectNodeKey', 'CardText', 'OrderKey'];
 
-export function createExplainer({ ws }) {
+export function createExplainer({ ws, definedSwitches = () => [] }) {
   const texts = () => Object.fromEntries(ws.rows('PageTexts').map((r) => [r.PageTextId, r.Text]));
 
   // The tools of one form of the rulebook (ontology or concept), in the panel's order. The
@@ -40,10 +40,14 @@ export function createExplainer({ ws }) {
 
   // The current-record summary under the Stan buttons, from the listed facts in effect.
   function recordSummary(facts) {
+    // The record's subject can leave town like anybody (Leave town on a card, Everyone leaves town): nothing is stated about him then,
+    // and the summary says exactly that, in the same words as when he is here with nothing stated. Until 2026-12-13 this threw
+    // ("Page text record-subject names "Stan", which is no thing's label"), so with Stan gone her page had nothing to show and the
+    // conversation could not look at the town (describe_town reads this page): an assistant asked to build a town from nothing was
+    // told of an error about Stan, and said so in its answer.
     const subject = ws.rows('Things').find((thing) => thing.Label === text('record-subject'));
-    if (!subject) throw new Error(`Page text record-subject names ${JSON.stringify(text('record-subject'))}, which is no thing's label`);
     const kindOf = Object.fromEntries(ws.rows('Properties').map((p) => [p.PropertyId, p.PropertyKind]));
-    const mine = facts.filter((f) => f.Subject === subject.ThingId && f.IsInEffect);
+    const mine = subject ? facts.filter((f) => f.Subject === subject.ThingId && f.IsInEffect) : [];
     const isPerson = mine.some((f) => kindOf[f.Property] === 'type' && f.ObjectLabel === text('record-class'));
     const sentences = [isPerson ? text('record-person-yes') : text('record-person-no')];
     for (const p of ws.rows('Properties').filter((x) => x.RecordKind).sort((a, b) => a.RecordOrder - b.RecordOrder)) {
@@ -152,7 +156,45 @@ export function createExplainer({ ws }) {
       for (const r of matched) setFact(r.StatementId, c.Action === 'on', next);
     }
     for (const r of ws.rows('ScenarioRuleSettings').filter((x) => x.Scenario === id)) ws.patch('Rules', r.Rule, { IsEnabled: r.IsEnabled });
+    // The picks of a template (ButtonGroup reset): every relationship (its Properties row: out of the ontology or in; the facts are kept),
+    // every rule and every defined class (a switch field of the Graphs row) is on or off by the template's PicksDefault, and each ScenarioPicks
+    // row of it says otherwise. A pick added later (a property an AI made) follows the default with nobody editing the template. A template
+    // with no PicksDefault leaves the picks as they are.
+    if (sc.PicksDefault === true || sc.PicksDefault === false) {
+      const world = ws.rows('Graphs')[0], mine = ws.rows('ScenarioPicks').filter((x) => x.Scenario === id);
+      const said = (kind, pick) => { const r = mine.find((x) => x.PickKind === kind && x.Pick === pick); return r ? !!r.IsOn : sc.PicksDefault; };
+      for (const r of mine) {
+        const known = r.PickKind === 'relationship' ? ws.get('Properties', r.Pick) : r.PickKind === 'rule' ? ws.get('Rules', r.Pick) : r.PickKind === 'defined' ? (r.Pick in world) : null;
+        if (!known) throw new Error(`ScenarioPicks ${r.ScenarioPickId} names a ${r.PickKind} ${r.Pick}, which the rulebook does not have`);
+      }
+      for (const row of ws.rows('Properties')) ws.patch('Properties', row.PropertyId, { IsOutOfOntology: !said('relationship', row.PropertyId) });
+      for (const row of ws.rows('Rules')) ws.patch('Rules', row.RuleId, { IsEnabled: said('rule', row.RuleId) });
+      for (const field of definedSwitches()) ws.patch('Graphs', world.GraphId, { [field]: said('defined', field) });
+    }
+    // Who leaves the town: everybody, or the ones the template names.
+    const leaving = sc.EveryoneLeaves ? ws.rows('Things').filter((t) => t.Kind === 'individual').map((t) => t.ThingId)
+      : ws.rows('ScenarioDepartures').filter((x) => x.Scenario === id && ws.get('Things', x.Thing)).map((x) => x.Thing);
+    if (leaving.length) { removeThings(leaving); syncCandidates(ws, (await nextNumbers(engine)).candidate); }
     return { note: sc.Note || '', layout: sc.Layout, clearsSelection: !!sc.ClearsSelection, clearsFormMessage: !!sc.ClearsFormMessage };
+  }
+
+  // Individuals leave the town: with them go the rows that name them elsewhere (a competency question about them, a link of
+  // theirs to another vocabulary), as the ontology editor's delete of the row does. The caller then runs syncCandidates, which
+  // takes their facts and candidate rows. Returns how many rows it removed.
+  function removeThings(ids) {
+    let removed = 0;
+    for (const id of ids) {
+      const thing = ws.need('Things', id);
+      if (thing.Kind !== 'individual') throw new Error(`${id} is a ${thing.Kind}, not an individual who can leave the town`);
+      for (const [name, t] of Object.entries(ws.tables)) {
+        if (['Statements', 'Firings', 'DisjointChecks'].includes(name)) continue;     // candidate rows follow the cast
+        for (const f of t.fields.filter((x) => x.relatedTo === 'Things')) {
+          for (const user of ws.rows(name).filter((r) => r[f.name] === id)) { ws.remove(name, user[t.key]); removed++; }
+        }
+      }
+      ws.remove('Things', id); removed++;
+    }
+    return removed;
   }
 
   function integerValue(value) {   // the original page's own input check, unchanged
@@ -233,5 +275,5 @@ export function createExplainer({ ws }) {
     return { id: thing.ThingId, created };
   }
 
-  return { page, tools, switchFact, switchRule, removeFact, runScenario, addFact, addThing, stateFact, nextNumbers, text };
+  return { page, tools, switchFact, switchRule, removeFact, removeThings, runScenario, addFact, addThing, stateFact, nextNumbers, text };
 }

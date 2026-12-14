@@ -33,7 +33,7 @@
   // What a version says about its schools, read from the server (it computes them from the version's own rows): its rules, how many
   // students make a school big, and its data, each school somebody attends with how many attend it (owner, 2026-12-12: "the setting
   // part of the rules, and the count as part of the data side"). The cells are the version's: the page counts nothing.
-  const rulesCell = (v) => `<td class="says says-rules">${v.rules.bigSchoolAtLeast == null ? '' : esc(T('versions-rules-big', { count: v.rules.bigSchoolAtLeast }))}</td>`;
+  const rulesCell = (v) => `<td class="says says-rules">${v.rules.bigSchoolMinSize == null ? '' : esc(T('versions-rules-big', { count: v.rules.bigSchoolMinSize }))}</td>`;
   const dataCell = (v) => `<td class="says says-data">${v.data.schools.length
     ? v.data.schools.map((s) => `<div data-school="${esc(s.id)}">${esc(s.students === 1 ? T('versions-data-school-one', { name: s.name }) : T('versions-data-school', { name: s.name, count: s.students }))}</div>`).join('')
     : `<span class="off">${esc(T('versions-data-none'))}</span>`}</td>`;
@@ -60,13 +60,14 @@
       // Every row has the same buttons in the same places, so a row is as tall and as wide whichever version is current, and the rows
       // under it stay where they are when another becomes current (owner, 2026-12-11: version 1 moved up the page as the row above it
       // changed from "current" to Switch). On the current row they are held in place, unseen and inert, and "current" sits on Switch's.
-      const take = ['data', 'rules'].map((part) => here
-        ? ` <button type="button" class="held" tabindex="-1" aria-hidden="true" disabled>${TAKE_ICON[part]}${esc(T(`versions-take-${part}`))}</button>`
-        : ` <button type="button" data-take="${part}" data-version="${v.number}" title="${esc(T(`versions-take-${part}-hint`))}"${off}>${TAKE_ICON[part]}${esc(T(`versions-take-${part}`))}</button>`).join('');
+      // Just Rules and Just Data are gone (owner, 2026-12-13): Switch is exactly that version, and Pull facts takes only the kinds of facts ticked.
+      const take = here
+        ? ` <button type="button" class="held" tabindex="-1" aria-hidden="true" disabled>${esc(T('versions-pull'))}</button>`
+        : ` <button type="button" data-pull="${v.number}" title="${esc(T('versions-pull-hint'))}"${off}>${esc(T('versions-pull'))}</button>`;
       const action = (here
         ? `<span class="here-slot"><button type="button" class="held" tabindex="-1" aria-hidden="true" disabled>${esc(T('versions-switch'))}</button><span class="off here-mark">${esc(T('versions-here'))}</span></span>`
         : `<button type="button" data-switch="${v.number}"${off}>${esc(T('versions-switch'))}</button>`) + take + first;
-      return `<tr class="${here ? 'here' : ''}"><td><b>v${esc(v.number)}</b></td><td>${esc(name)}</td>${rulesCell(v)}${dataCell(v)}<td><code title="${esc(v.hash)}">${esc(short(v.hash))}</code></td><td>${esc(when)}</td><td>${action}</td></tr>`;
+      return `<tr class="${here ? 'here' : ''}" data-version="${v.number}"><td><b>v${esc(v.number)}</b></td><td>${esc(name)}</td>${rulesCell(v)}${dataCell(v)}<td><code title="${esc(v.hash)}">${esc(short(v.hash))}</code></td><td>${esc(when)}</td><td>${action}<div class="pull-slot"></div></td></tr>`;
     }).join('');
     $('reset').disabled = !!p;
     const name = $('version-name');
@@ -113,10 +114,11 @@
       try { const r = await api('POST', `/api/versions/${f.dataset.first}/make-first`); V = r; render(); await H.refresh(); say(r.message); } catch (err) { say(err.message, true); f.disabled = false; }
       return;
     }
-    const t = e.target.closest('[data-take]');
+    const t = e.target.closest('[data-pull]');
     if (t) {
-      t.disabled = true;
-      try { const r = await api('POST', `/api/versions/${t.dataset.version}/take/${t.dataset.take}`); V = r; render(); await H.refresh(); say(r.message); } catch (err) { say(err.message, true); t.disabled = false; }
+      const row = t.closest('tr'), slot = row.querySelector('.pull-slot'), v = V.versions.find((x) => x.number === Number(t.dataset.pull));
+      if (slot.childElementCount) { slot.innerHTML = ''; return; }
+      window.RulebookAdmin.pullChooser({ mount: slot, version: v, T, api, onDone: async (r) => { V = r; render(); await H.refresh(); say(r.message); } });
       return;
     }
     const b = e.target.closest('[data-switch]');
@@ -124,7 +126,14 @@
     b.disabled = true;
     // The line above the list says which version the rows are at, so a switch that worked says nothing more: a message in the
     // header's tray would push the whole list down the page, and back up when it goes (owner, 2026-12-11).
-    try { const r = await api('POST', `/api/versions/${b.dataset.switch}/switch`); V = r; render(); await H.refresh(); } catch (err) { say(err.message, true); b.disabled = false; }
+    try {
+      const r = await api('POST', `/api/versions/${b.dataset.switch}/switch`);
+      V = r;
+      await H.refresh();
+      // In the line of stops a switch goes back to the first stop, the street: the town as that version says it (owner, 2026-12-13). The previous app's page stays.
+      if ($('app-header').dataset.app === 'v2') { const { stops } = await api('GET', '/api/stops'); location.href = `/v2/?stop=${encodeURIComponent(stops[0].StopId)}`; return; }
+      render();
+    } catch (err) { say(err.message, true); b.disabled = false; }
   });
 
   (async () => {
@@ -132,7 +141,7 @@
     const live = await api('GET', '/api/rows');
     texts = Object.fromEntries(live.PageTexts.map((x) => [x.PageTextId, x.Text]));
     for (const el of document.querySelectorAll('[data-text]')) el.textContent = T(el.dataset.text);
-    // The two columns of what a version says wear the icons of Just Rules and Just Data, which take them.
+    // The two columns of what a version says: its rules (the icon of a rulebook) and its data (a database).
     for (const part of ['rules', 'data']) {
       const th = $(`col-${part}`);
       th.innerHTML = `${TAKE_ICON[part]}${esc(T(`versions-col-${part}`))}`;

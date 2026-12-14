@@ -9,10 +9,13 @@ html.framed-graph .town-head, html.framed-graph #tabs, html.framed-graph #tab-mo
    room: in a frame too short for all of it the page scrolls, and the graph stays at the top. */
 html.framed-graph, html.framed-graph body { height: 100%; }
 html.framed-graph body { margin: 0; padding: 0; display: flex; flex-direction: column; overflow: hidden auto; }
-html.framed-graph .town-grid { flex: 1 0 auto; display: grid; grid-template-columns: minmax(0, 1fr) var(--follows, minmax(200px, 34%)); grid-template-rows: auto minmax(300px, 1fr) auto auto auto; gap: 0 8px; padding: 8px 10px 6px; align-items: stretch; }
+html.framed-graph .town-grid { flex: 1 1 0; min-height: 420px; display: grid; grid-template-columns: minmax(0, 1fr) var(--follows, minmax(200px, 34%)); grid-template-rows: auto minmax(0, 1fr) auto auto auto; gap: 0 8px; padding: 6px 10px 3px; align-items: stretch; }
+/* The graph takes the height the foot leaves (owner, 2026-12-13: "compress that bottom section so that it is just pinned at the bottom of that
+   page, and the graph can take as much room as is left"): the key, the alarms and the rule switches are the last rows, small, against the bottom
+   of the frame; a frame too short for it all scrolls. */
 html.framed-graph .stage { display: contents; }
 html.framed-graph .stage > * { grid-column: 1 / -1; }
-html.framed-graph .stage > svg#graph { grid-column: 1; grid-row: 2; width: 100%; height: 100%; min-height: 300px; margin: 0; }
+html.framed-graph .stage > svg#graph { grid-column: 1; grid-row: 2; width: 100%; height: 100%; min-height: 0; max-height: none; margin: 0; }
 html.framed-graph .town-grid.nothing-follows .stage > svg#graph { grid-column: 1 / -1; }
 html.framed-graph .town-grid.nothing-follows .town-main { display: none; }
 html.framed-graph .stage-head { flex-wrap: nowrap; align-items: flex-start; }
@@ -71,12 +74,13 @@ html.framed-graph .inferred .triple b { font-weight: 800; color: var(--ink); }
 html.framed-graph .inferred .triple i { font-weight: 400; }
 html.framed-graph .inferred .triple i::before, html.framed-graph .inferred .triple i::after { content: " "; }
 /* The rule switches: always there under the graph, a name and a tick each; what a rule says is its hover. */
-html.framed-graph .rulebox { margin: 4px 0 0; padding: 6px 0 0; border-top: 1px solid var(--line); }
+html.framed-graph .rulebox { margin: 2px 0 0; padding: 3px 0 0; border-top: 1px solid var(--line); }
+html.framed-graph #alarms:empty { display: none; }
 html.framed-graph .rulebox h3, html.framed-graph .rulebox .hint, html.framed-graph .rules .rule-desc { display: none; }
-html.framed-graph ul.rules { display: flex; flex-direction: row; flex-wrap: wrap; gap: 4px 5px; align-items: center; margin-top: 0; }
+html.framed-graph ul.rules { display: flex; flex-direction: row; flex-wrap: wrap; gap: 2px 4px; align-items: center; margin: 0; }
 html.framed-graph ul.rules li { flex: none; }
-html.framed-graph ul.rules li.rules-added { margin: 0 2px 0 6px; padding: 0; border: 0; font-size: 0.68rem; }
-html.framed-graph .rules label.row { height: auto; padding: 1px 9px 1px 7px; gap: 5px; border-radius: 999px; font-size: 0.8rem; align-items: center; }
+html.framed-graph ul.rules li.rules-added { margin: 0 2px 0 4px; padding: 0; border: 0; font-size: 0.62rem; line-height: 1.15; max-width: 15em; }
+html.framed-graph .rules label.row { height: auto; padding: 0 8px 0 6px; gap: 4px; border-radius: 999px; font-size: 0.74rem; line-height: 1.5; align-items: center; }
 html.framed-graph .rules label.row > span { display: inline-flex; align-items: center; gap: 5px; }
 html.framed-graph .rules .effects { display: inline-flex; gap: 3px; margin: 0; }
 html.framed-graph .rules .effect { font-size: 0; padding: 0; border: 0; background: none; }
@@ -84,7 +88,7 @@ html.framed-graph .rules .effect:not(.some) { display: none; }
 html.framed-graph .rules .effect b { font-size: 0.72rem; padding: 0 5px; border-radius: 999px; background: var(--fx); color: var(--on-accent); }
 html.framed-graph .rules .effect.clash b { background: var(--alarm); }
 html.framed-graph .rules .setting .setting-value { width: 3.6em; margin: 0 2px; padding: 0 4px; }
-html.framed-graph .town .key, html.framed-graph .key { font-size: 0.74rem; padding-top: 2px; margin-top: 0; }
+html.framed-graph .town .key, html.framed-graph .key { font-size: 0.66rem; line-height: 1.2; padding: 1px 0 0; margin: 0; gap: 0 12px; }
 /* ?frame=tables: the town without its graph, which is beside it. */
 html.framed-tables .town-head, html.framed-tables .town-grid { display: none; }
 
@@ -230,3 +234,28 @@ html.framed-editor:not(.show-id) #grid:not(:has(#new-row)) .pin-next { position:
 html.framed-editor:not(.show-id) #grid:not(:has(#new-row)) th.pin-next { z-index: 4; }
 /* the stripes of the Postgres stop's tables are see-through; a pinned cell must not be */
 html.framed-tables #model table.rows tbody tr:nth-child(even) td:first-child { background: color-mix(in srgb, var(--snow) 60%, var(--panel)); }
+
+/* ?frame=town: the Town panel alone, the whole page of its frame (the stop's page puts the frame over the street's side). Only the header's tray (what an action answered) and the panel are drawn. */
+html.framed-town, html.framed-town body { height: 100%; margin: 0; padding: 0; background: var(--panel); }
+html.framed-town body > *:not(#town-pop):not(#app-header):not(script) { display: none !important; }
+html.framed-town #town-pop { position: static; display: block; width: auto; max-width: none; max-height: none; height: auto; border: 0; border-radius: 0; box-shadow: none; padding: 14px 14px 24px; overflow: visible; }
+html.framed-town .town-head { display: none; }
+html.framed-town #town-pop[hidden] { display: block; }
+html.framed-town #app-header { position: sticky; top: 0; z-index: 3; }
+/* the rule and relationship chips in the Town panel are the same pills the graph's rule switches were */
+html.framed-town ul.rules { display: flex; flex-direction: row; flex-wrap: wrap; gap: 2px 4px; align-items: center; margin: 0; }
+html.framed-town ul.rules li { flex: none; }
+html.framed-town ul.rules li.rules-added { margin: 0 2px 0 4px; padding: 0; border: 0; font-size: 0.62rem; line-height: 1.15; max-width: 15em; }
+html.framed-town .rules label.row { height: auto; padding: 0 8px 0 6px; gap: 4px; border-radius: 999px; font-size: 0.74rem; line-height: 1.5; align-items: center; }
+html.framed-town .rules label.row > span { display: inline-flex; align-items: center; gap: 5px; }
+html.framed-town .rules .effects { display: inline-flex; gap: 3px; margin: 0; }
+html.framed-town .rules .effect { font-size: 0; padding: 0; border: 0; background: none; }
+html.framed-town .rules .effect:not(.some) { display: none; }
+html.framed-town .rules .effect b { font-size: 0.72rem; padding: 0 5px; border-radius: 999px; background: var(--fx); color: var(--on-accent); }
+html.framed-town .rules .effect.clash b { background: var(--alarm); }
+html.framed-town .rules .setting .setting-value { width: 3.6em; margin: 0 2px; padding: 0 4px; }
+html.framed-town .rules .rule-desc { display: none; }
+html.framed-town .pick-group .rules .effect { font-size: 0.7rem; padding: 0 6px; border-radius: 999px; border: 0; background: none; }
+html.framed-town .pick-group li.rule-tab .effects .effect:not(.some), html.framed-town .pick-group li.class-eq .effects .effect:not(.some) { display: none; }
+html.framed-town .pick-group li.rule-tab .effect b, html.framed-town .pick-group li.class-eq .effect b { font-size: 0.72rem; padding: 0 5px; border-radius: 999px; background: var(--fx); color: var(--on-accent, #fff); }
+html.framed-town .pick-group li.rule-tab .rule-desc { display: none; }

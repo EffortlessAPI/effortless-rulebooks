@@ -1650,6 +1650,26 @@ talismans-south-park-ontology-explainer-shapes:Rules_Name a sh:NodeShape ;
         """ ;
     ] .
 
+# === Rules for ScenarioDepartures ===
+talismans-south-park-ontology-explainer-shapes:ScenarioDepartures_Name a sh:NodeShape ;
+    sh:targetClass talismans-south-park-ontology-explainer:ScenarioDepartures ;
+    sh:order 1 ;
+    sh:rule [
+        a sh:SPARQLRule ;
+        rdfs:label "rule_ScenarioDepartures_Name" ;
+        sh:construct """
+            PREFIX talismans-south-park-ontology-explainer: <https://example.org/talismans-south-park-ontology-explainer#>
+            CONSTRUCT {
+                $this talismans-south-park-ontology-explainer:name ?_result .
+            }
+            WHERE {
+    $this a talismans-south-park-ontology-explainer:ScenarioDepartures .
+    OPTIONAL { $this talismans-south-park-ontology-explainer:scenarioDepartureId ?scenario_departure_id . }
+                BIND(?scenario_departure_id AS ?_result)
+            }
+        """ ;
+    ] .
+
 # === Rules for ScenarioFactChanges ===
 talismans-south-park-ontology-explainer-shapes:ScenarioFactChanges_Name a sh:NodeShape ;
     sh:targetClass talismans-south-park-ontology-explainer:ScenarioFactChanges ;
@@ -1666,6 +1686,26 @@ talismans-south-park-ontology-explainer-shapes:ScenarioFactChanges_Name a sh:Nod
     $this a talismans-south-park-ontology-explainer:ScenarioFactChanges .
     OPTIONAL { $this talismans-south-park-ontology-explainer:scenarioFactChangeId ?scenario_fact_change_id . }
                 BIND(?scenario_fact_change_id AS ?_result)
+            }
+        """ ;
+    ] .
+
+# === Rules for ScenarioPicks ===
+talismans-south-park-ontology-explainer-shapes:ScenarioPicks_Name a sh:NodeShape ;
+    sh:targetClass talismans-south-park-ontology-explainer:ScenarioPicks ;
+    sh:order 1 ;
+    sh:rule [
+        a sh:SPARQLRule ;
+        rdfs:label "rule_ScenarioPicks_Name" ;
+        sh:construct """
+            PREFIX talismans-south-park-ontology-explainer: <https://example.org/talismans-south-park-ontology-explainer#>
+            CONSTRUCT {
+                $this talismans-south-park-ontology-explainer:name ?_result .
+            }
+            WHERE {
+    $this a talismans-south-park-ontology-explainer:ScenarioPicks .
+    OPTIONAL { $this talismans-south-park-ontology-explainer:scenarioPickId ?scenario_pick_id . }
+                BIND(?scenario_pick_id AS ?_result)
             }
         """ ;
     ] .
@@ -1841,6 +1881,25 @@ talismans-south-park-ontology-explainer-shapes:Statements_PropertyHasOneCurrentV
             WHERE {
     $this a talismans-south-park-ontology-explainer:Statements .
                 OPTIONAL { $this talismans-south-park-ontology-explainer:property ?j0 . OPTIONAL { ?j0 erb:key ?j2_of . } BIND(COALESCE(?j2_of, STR(?j0)) AS ?j2) ?j1 erb:key ?j2 ; a talismans-south-park-ontology-explainer:Properties . OPTIONAL { ?j1 talismans-south-park-ontology-explainer:hasOneCurrentValue ?j3 . } }
+                BIND(?j3 AS ?_result)
+            }
+        """ ;
+    ] .
+talismans-south-park-ontology-explainer-shapes:Statements_PropertyIsOutOfOntology a sh:NodeShape ;
+    sh:targetClass talismans-south-park-ontology-explainer:Statements ;
+    sh:order 1 ;
+    sh:rule [
+        a sh:SPARQLRule ;
+        rdfs:label "rule_Statements_PropertyIsOutOfOntology" ;
+        sh:construct """
+            PREFIX talismans-south-park-ontology-explainer: <https://example.org/talismans-south-park-ontology-explainer#>
+            PREFIX erb: <https://effortlessapi.com/ns/erb#>
+            CONSTRUCT {
+                $this talismans-south-park-ontology-explainer:propertyIsOutOfOntology ?_result .
+            }
+            WHERE {
+    $this a talismans-south-park-ontology-explainer:Statements .
+                OPTIONAL { $this talismans-south-park-ontology-explainer:property ?j0 . OPTIONAL { ?j0 erb:key ?j2_of . } BIND(COALESCE(?j2_of, STR(?j0)) AS ?j2) ?j1 erb:key ?j2 ; a talismans-south-park-ontology-explainer:Properties . OPTIONAL { ?j1 talismans-south-park-ontology-explainer:isOutOfOntology ?j3 . } }
                 BIND(?j3 AS ?_result)
             }
         """ ;
@@ -2175,7 +2234,8 @@ talismans-south-park-ontology-explainer-shapes:Statements_IsInEffect a sh:NodeSh
     OPTIONAL { $this talismans-south-park-ontology-explainer:isStated ?is_stated . }
     OPTIONAL { $this talismans-south-park-ontology-explainer:latestSiblingActivationSeq ?latest_sibling_activation_seq . }
     OPTIONAL { $this talismans-south-park-ontology-explainer:propertyHasOneCurrentValue ?property_has_one_current_value . }
-                BIND((COALESCE(?is_stated, false) && COALESCE((COALESCE((!(COALESCE(?property_has_one_current_value, false))), false) || COALESCE((COALESCE(?activation_seq, 0) = COALESCE(?latest_sibling_activation_seq, 0)), false)), false)) AS ?_result)
+    OPTIONAL { $this talismans-south-park-ontology-explainer:propertyIsOutOfOntology ?property_is_out_of_ontology . }
+                BIND((COALESCE(?is_stated, false) && COALESCE((!(COALESCE(?property_is_out_of_ontology, false))), false) && COALESCE((COALESCE((!(COALESCE(?property_has_one_current_value, false))), false) || COALESCE((COALESCE(?activation_seq, 0) = COALESCE(?latest_sibling_activation_seq, 0)), false)), false)) AS ?_result)
             }
         """ ;
     ] .
@@ -3432,11 +3492,19 @@ talismans-south-park-ontology-explainer-shapes:PropertyAxiomsCardinality a sh:No
     sh:property [ sh:path talismans-south-park-ontology-explainer:property ; sh:maxCount 1 ] ;
     sh:property [ sh:path talismans-south-park-ontology-explainer:second ; sh:maxCount 1 ] .
 
+talismans-south-park-ontology-explainer-shapes:ScenarioDeparturesCardinality a sh:NodeShape ;
+    sh:targetClass talismans-south-park-ontology-explainer:ScenarioDepartures ;
+    sh:property [ sh:path talismans-south-park-ontology-explainer:scenario ; sh:maxCount 1 ] .
+
 talismans-south-park-ontology-explainer-shapes:ScenarioFactChangesCardinality a sh:NodeShape ;
     sh:targetClass talismans-south-park-ontology-explainer:ScenarioFactChanges ;
     sh:property [ sh:path talismans-south-park-ontology-explainer:property ; sh:maxCount 1 ] ;
     sh:property [ sh:path talismans-south-park-ontology-explainer:scenario ; sh:maxCount 1 ] ;
     sh:property [ sh:path talismans-south-park-ontology-explainer:subject ; sh:maxCount 1 ] .
+
+talismans-south-park-ontology-explainer-shapes:ScenarioPicksCardinality a sh:NodeShape ;
+    sh:targetClass talismans-south-park-ontology-explainer:ScenarioPicks ;
+    sh:property [ sh:path talismans-south-park-ontology-explainer:scenario ; sh:maxCount 1 ] .
 
 talismans-south-park-ontology-explainer-shapes:ScenarioRuleSettingsCardinality a sh:NodeShape ;
     sh:targetClass talismans-south-park-ontology-explainer:ScenarioRuleSettings ;
@@ -3464,4 +3532,4 @@ talismans-south-park-ontology-explainer-shapes:VocabularyLinksCardinality a sh:N
     sh:property [ sh:path talismans-south-park-ontology-explainer:thing ; sh:maxCount 1 ] ;
     sh:property [ sh:path talismans-south-park-ontology-explainer:vocabulary ; sh:maxCount 1 ] .
 
-# Generated 157 SHACL rules
+# Generated 160 SHACL rules

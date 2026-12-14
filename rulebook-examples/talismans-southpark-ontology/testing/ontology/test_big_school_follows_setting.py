@@ -1,7 +1,7 @@
 """The big school's three is written from the town's setting, and follows it.
 
-The town defines a big school by counting: at least as many students as the setting Reasoning.BigSchoolAtLeast (3). Its
-ERBFields row for Individuals.IsBigSchool says MinCountFrom "Reasoning.BigSchoolAtLeast", so rulebook-to-ontology
+The town defines a big school by counting: at least as many students as the setting Reasoning.BigSchoolMinSize (3). Its
+ERBFields row for Individuals.IsBigSchool says MinCountFrom "Reasoning.BigSchoolMinSize", so rulebook-to-ontology
 writes the OWL definition, a School that at least N Students attend (owl:minQualifiedCardinality), with N read from
 that setting each time the file is made. Part 4 of the series "One Town, One Ontology" says so on film ("the number is
 written from the setting each time the file is made, so the two do not drift apart"); until this test nothing changed
@@ -36,7 +36,7 @@ def setting_of(rulebook):
     rows = rulebook["Reasoning"]["data"]
     if len(rows) != 1:
         raise AssertionError(f"the town has {len(rows)} Reasoning records; this test reads the one setting")
-    return rows[0]["BigSchoolAtLeast"]
+    return rows[0]["BigSchoolMinSize"]
 
 
 def big_school_minimum(ttl):
@@ -53,7 +53,7 @@ def big_school_minimum(ttl):
 def made_with(setting):
     rulebook = json.loads(RULEBOOK.read_text(encoding="utf-8"))
     town = copy.deepcopy(rulebook)
-    town["Reasoning"]["data"][0]["BigSchoolAtLeast"] = setting
+    town["Reasoning"]["data"][0]["BigSchoolMinSize"] = setting
     files = rulebook_to_ontology.forms(town, STEM, profile="exact-source")
     return files[f"{STEM}.ttl"]
 

@@ -955,5 +955,31 @@ window.RulebookAdmin = (function () {
     };
   }
 
-  return { rowOf, binCell, pin, remember, recall, restoreScroll, reveal, esc, isMeta, steps, line, header, formJobs: FORM_JOBS, showVersion, nameKinds, showConflict, toolList, compareEngines, changeLines, jobs };
+  // Pull facts from a version (owner, 2026-12-13): a small chooser of the kinds of facts the version has (a property each, with its count) and
+  // whether its people join, drawn under a version's row on the versions page and in the town's pop-up alike; the ticks are remembered in this
+  // browser (southpark.pull). Pull is POST /api/versions/<n>/pull, and the server lays those facts over today's rows as unsaved changes.
+  const PULL_KEY = 'southpark.pull';
+  function pullChooser({ mount, version, T, api, onDone }) {
+    let kept = { people: false, kinds: null };
+    try { kept = { ...kept, ...JSON.parse(localStorage.getItem(PULL_KEY) || '{}') }; } catch { /* nothing kept */ }
+    const kinds = version.data?.kinds || [];
+    const on = (id) => (kept.kinds ? kept.kinds.includes(id) : true);
+    mount.innerHTML = `<form class="pull-chooser" title="${esc(T('versions-pull-kinds-hint', { number: version.number }))}"><b>${esc(T('versions-pull-title', { number: version.number }))}</b>` +
+      `<label class="row"><input type="checkbox" name="people"${kept.people ? ' checked' : ''}><span>${esc(T('versions-pull-people', { number: version.number }))} (${(version.data?.people || []).length})</span></label>` +
+      kinds.map((k) => `<label class="row"><input type="checkbox" name="kind" value="${esc(k.id)}"${on(k.id) ? ' checked' : ''}><span>${esc(k.label)} <small>(${k.count})</small></span></label>`).join('') +
+      `<p><button type="submit" class="small primary">${esc(T('versions-pull-go'))}</button></p></form>`;
+    const form = mount.querySelector('form');
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const picked = [...form.querySelectorAll('input[name="kind"]:checked')].map((i) => i.value), people = form.querySelector('input[name="people"]').checked;
+      // Remembered: what is ticked of the kinds offered (a kind not offered here keeps what it had), and the people.
+      const seen = new Set(kinds.map((k) => k.id)), before = kept.kinds || kinds.map((k) => k.id);
+      localStorage.setItem(PULL_KEY, JSON.stringify({ people, kinds: [...before.filter((id) => !seen.has(id)), ...picked] }));
+      form.querySelector('button[type="submit"]').disabled = true;
+      try { onDone(await api('POST', `/api/versions/${version.number}/pull`, { kinds: picked, people })); }
+      catch (err) { form.querySelector('button[type="submit"]').disabled = false; throw err; }
+    });
+    return form;
+  }
+  return { rowOf, binCell, pin, remember, recall, restoreScroll, reveal, esc, isMeta, steps, line, header, formJobs: FORM_JOBS, showVersion, nameKinds, showConflict, toolList, compareEngines, changeLines, jobs, pullChooser };
 })();

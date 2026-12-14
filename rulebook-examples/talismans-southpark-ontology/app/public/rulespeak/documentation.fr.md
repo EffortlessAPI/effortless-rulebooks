@@ -19,7 +19,10 @@ _Jessica Talisman's South Park Ontology Explainer, as a rulebook: the page's ten
 | User Source Text | Un attribut défini. | _Source line shown for a fact the reader stated._ |
 | No Conclusions Text | Un attribut défini. | _Message shown when the selected facts and rules add no conclusion._ |
 | Rounds | Un attribut défini. | _How many times over every rule is applied (tools/set-rounds.py writes the fields of each round and this number)._ |
-| Big School At Least | Un attribut défini. | _How many students a school needs to be a big school (the town reads it: a big school has at least this many). A setting of the world, never a line of code; the town model holds the same number in its Reasoning table._ |
+| Big School Min Size | Un attribut défini. | _How many students a school needs to be a big school (the town reads it: a big school has at least this many). A setting of the world, never a line of code; the town model holds the same number in its Reasoning table._ |
+| Big School is on | Vrai lorsque une chaîne vide. | _The town's switch of the defined class Big school; carried to the town's Reasoning.BigSchoolIsOn as BigSchoolMinSize is, so it is part of a version._ |
+| Big School Student is on | Vrai lorsque une chaîne vide. | _The town's switch of the defined class At a big school; carried to the town's Reasoning.BigSchoolStudentIsOn as BigSchoolMinSize is, so it is part of a version._ |
+| Empty Building is on | Vrai lorsque une chaîne vide. | _The town's switch of the defined class Empty building; carried to the town's Reasoning.EmptyBuildingIsOn as BigSchoolMinSize is, so it is part of a version._ |
 | Name | Identique à label. | _Order 1. Display name of the graph._ |
 | Count of Stated Facts | Le total de in effect unit sur les statements liés à le graph. | _Order 5. Facts that are switched on and in effect._ |
 | Count of Conclusions | Le total de conclusion unit sur les statements liés à le graph. | _Order 18. Facts that hold only because an enabled rule concluded them._ |
@@ -41,9 +44,9 @@ _Jessica Talisman's South Park Ontology Explainer, as a rulebook: the page's ten
 <details open>
 <summary>Données d'exemple</summary>
 
-| Label | Literal Quote | Literal Type Marker | Built in Source Text | User Source Text | No Conclusions Text | Rounds | Big School At Least | Name ƒ | Count of Stated Facts ƒ | Count of Conclusions ƒ | Count of Violations ƒ | Is Consistent ƒ | Count of Pending Conclusions ƒ | Is Complete ƒ | Conclusions Message ƒ | Count of Facts to Add ƒ | Has Facts to Add ƒ | Next Fact Sort Order ƒ | Max Activation Seq ƒ | Next Activation Seq ƒ | Max Listed Sort Order ƒ | Next Listed Sort Order ƒ | Max Sort Order ƒ | Next Candidate Sort Order ƒ |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| South Park | " | ^^ | Stated as a teaching example on this page. | Stated by you on this page. | These facts and selected rules add no further conclusions. Try another fact or rule. | 3 | 3 | South Park | 10 | 7 | 0 | true | 0 | true | — | 0 | false | 0 | 10 | 11 | 10 | 11 | 100318 | 100319 |
+| Label | Literal Quote | Literal Type Marker | Built in Source Text | User Source Text | No Conclusions Text | Rounds | Big School Min Size | Big School is on | Big School Student is on | Empty Building is on | Name ƒ | Count of Stated Facts ƒ | Count of Conclusions ƒ | Count of Violations ƒ | Is Consistent ƒ | Count of Pending Conclusions ƒ | Is Complete ƒ | Conclusions Message ƒ | Count of Facts to Add ƒ | Has Facts to Add ƒ | Next Fact Sort Order ƒ | Max Activation Seq ƒ | Next Activation Seq ƒ | Max Listed Sort Order ƒ | Next Listed Sort Order ƒ | Max Sort Order ƒ | Next Candidate Sort Order ƒ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| South Park | " | ^^ | Stated as a teaching example on this page. | Stated by you on this page. | These facts and selected rules add no further conclusions. Try another fact or rule. | 3 | 2 | true | true | true | South Park | 22 | 20 | 0 | true | 0 | true | — | 0 | false | 0 | 22 | 23 | 22 | 23 | 100475 | 100476 |
 
 _ƒ signale une colonne calculée._
 
@@ -66,7 +69,7 @@ _ƒ signale une colonne calculée._
 |---|---|---|---|---|---|
 | Inverse | A parent link also gives a child link between the same two people. | true | 1 | false | Inverse |
 | Symmetric | A friend link or a spouse link is true for both people. | true | 2 | false | Symmetric |
-| Property chain | A parent of a parent is a grandparent. | false | 4 | false | Property chain |
+| Property chain | A parent of a parent is a grandparent. | true | 4 | false | Property chain |
 
 _ƒ signale une colonne calculée._
 
@@ -88,7 +91,7 @@ _ƒ signale une colonne calculée._
 |---|---|---|---|
 | inverse rule | 1 | inverse rule | true |
 | symmetric rule | 2 | symmetric rule | true |
-| property chain rule | 3 | property chain rule | false |
+| property chain rule | 3 | property chain rule | true |
 
 _ƒ signale une colonne calculée._
 
@@ -121,9 +124,9 @@ _ƒ signale une colonne calculée._
 
 | Label | Kind | Sort Order | Sub Class of | Portrait Name ƒ | Portrait Page ƒ | Portrait Image ƒ | Name ƒ | Node Key ƒ | Count of Children ƒ | Count of Grandchildren ƒ | Count of Descendants ƒ | Count As Place ƒ | Count As Subject ƒ | Count As Object ƒ | Is in Graph ƒ | Node Kind ƒ |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Marvin | individual | 1 | — | Marvin Marsh | https://southpark.fandom.com/wiki/Marvin_Marsh | https://static.wikia.nocookie.net/southpark/images/d/db/Marsh-family-grandpa-marsh-w-purple-blanket.png/revision/latest | Marvin | Marvin | 1 | 0 | 0 | 0 | 1 | 1 | true | person |
-| Randy | individual | 2 | — | Randy Marsh | https://southpark.fandom.com/wiki/Randy_Marsh | https://static.wikia.nocookie.net/southparkfanon/images/d/d6/Randy_Marsh.png/revision/latest | Randy | Randy | 2 | 0 | 0 | 0 | 4 | 4 | true | person |
-| Sharon | individual | 4 | — | Sharon Marsh | https://southpark.fandom.com/wiki/Sharon_Marsh | https://static.wikia.nocookie.net/southpark/images/9/99/Sharon_Marsh.png/revision/latest | Sharon | Sharon | 0 | 0 | 0 | 0 | 1 | 1 | true | person |
+| Marvin | individual | 1 | — | Marvin Marsh | https://southpark.fandom.com/wiki/Marvin_Marsh | https://static.wikia.nocookie.net/southpark/images/d/db/Marsh-family-grandpa-marsh-w-purple-blanket.png/revision/latest | Marvin | Marvin | 1 | 2 | 3 | 0 | 8 | 1 | true | person |
+| Randy | individual | 2 | — | Randy Marsh | https://southpark.fandom.com/wiki/Randy_Marsh | https://static.wikia.nocookie.net/southparkfanon/images/d/d6/Randy_Marsh.png/revision/latest | Randy | Randy | 2 | 0 | 2 | 0 | 8 | 5 | true | person |
+| Sharon | individual | 4 | — | Sharon Marsh | https://southpark.fandom.com/wiki/Sharon_Marsh | https://static.wikia.nocookie.net/southpark/images/9/99/Sharon_Marsh.png/revision/latest | Sharon | Sharon | 0 | 0 | 0 | 0 | 3 | 1 | true | person |
 
 _ƒ signale une colonne calculée._
 
@@ -180,6 +183,8 @@ _ƒ signale une colonne calculée._
 | Has One Current Value | Vrai lorsque une chaîne vide. | _The page keeps one current value per person: switching a value on replaces the earlier one._ |
 | Is Symmetric | Vrai lorsque une chaîne vide. | _The symmetric rule makes this link true in both directions._ |
 | Is Transitive | Vrai lorsque une chaîne vide. | _The transitive rule carries this link along itself: when A has it to B and B has it to C, A has it to C (owl:TransitiveProperty)._ |
+| Is Out of Ontology | Vrai lorsque une chaîne vide. | _The property has been taken out of this town's ontology. Its stated facts are kept but none is in effect: no rule reads them and the pages do not offer it. Blank (as a property added anywhere is) means it is in._ |
+| Pick Group | Un attribut défini. | _The group of the town's pop-up this property is listed under (the town's PickGroups table; a property an AI adds leaves it blank and is listed under Other)._ |
 | Domain Class | Un attribut défini. | _The class the domain rule gives this property's subject._ |
 | Range Class | Un attribut défini. | _The class the range rule gives this property's object._ |
 | Sort Order | Un attribut défini. | _Position in the Add fact form's property list._ |
@@ -193,11 +198,11 @@ _ƒ signale une colonne calculée._
 <details open>
 <summary>Données d'exemple</summary>
 
-| Label | Property Kind | Datatype | Is User Addable | Has One Current Value | Is Symmetric | Is Transitive | Sort Order | Value Node Label | Current Value Wording | Input Name | Record Kind | Record Order | Name ƒ |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| is parent of | object | — | true | false | false | false | 1 | — | — | — | — | — | is parent of |
-| is child of | object | — | true | false | false | false | 2 | — | — | — | — | — | is child of |
-| is spouse of | object | — | true | false | true | false | 3 | — | — | — | — | — | is spouse of |
+| Label | Property Kind | Datatype | Is User Addable | Has One Current Value | Is Symmetric | Is Transitive | Is Out of Ontology | Pick Group | Sort Order | Value Node Label | Current Value Wording | Input Name | Record Kind | Record Order | Name ƒ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| is parent of | object | — | true | false | false | false | false | family | 1 | — | — | — | — | — | is parent of |
+| is child of | object | — | true | false | false | false | false | family | 2 | — | — | — | — | — | is child of |
+| is spouse of | object | — | true | false | true | false | false | family | 3 | — | — | — | — | — | is spouse of |
 
 _ƒ signale une colonne calculée._
 
@@ -244,6 +249,7 @@ _ƒ signale une colonne calculée._
 | Object Label | Repris du object thing lié. | _Order 1. The object's name, for an object or type property._ |
 | Property Datatype | Repris du property lié. | _Order 1. The value's datatype, for a datatype property._ |
 | Property Has One Current Value | Vrai lorsque le property lié a un one current value. | _Order 1. Whether the property keeps one current value per person._ |
+| Property is Out of Ontology | Vrai lorsque le property lié est out of ontology. | _Order 1. Whether the property has been taken out of this town's ontology (Properties.IsOutOfOntology)._ |
 | Property Domain Class | Repris du property lié. | _Order 1. The property's domain class._ |
 | Property Range Class | Repris du property lié. | _Order 1. The property's range class._ |
 | Literal Quote | Repris du graph lié. | _Order 1. The graph's literal quote mark._ |
@@ -259,7 +265,7 @@ _ƒ signale une colonne calculée._
 | Subject Property Key | Calculé comme le subject, suivi de « | », suivi de le property. | _Order 1. Groups the values one subject has for one property._ |
 | Latest Sibling Activation Seq | La plus grande valeur de activation seq sur les statements liés à le statement. | _Order 2. The most recent activation among this subject's values for this property._ |
 | Is in Effect When Stated | Vrai lorsque tout ce qui suit est vrai : l'activation seq est supérieur à 0 et au moins une des conditions suivantes est vraie : l'indicateur « property has one current value » n'est pas activé ou l'activation seq est le latest sibling activation seq. | _Order 3. Switched on at some time, and switching it on again puts it in effect with the number it has: its property keeps every value, or it is the most recently switched on of this subject's values for this property. So a fact switched off and back on is the same statement as before (and the rulebook the same version)._ |
-| Is in Effect | Vrai lorsque tout ce qui suit est vrai : l'indicateur « stated » est activé et au moins une des conditions suivantes est vraie : l'indicateur « property has one current value » n'est pas activé ou l'activation seq est le latest sibling activation seq. | _Order 3. Switched on and, for a one-value property, the most recently switched-on value. Drawn as a solid line._ |
+| Is in Effect | Vrai lorsque tout ce qui suit est vrai : l'indicateur « stated » est activé; l'indicateur « property is out of ontology » n'est pas activé; et au moins une des conditions suivantes est vraie : l'indicateur « property has one current value » n'est pas activé ou l'activation seq est le latest sibling activation seq. | _Order 3. Switched on, its property part of the town's ontology and, for a one-value property, the most recently switched-on value. Drawn as a solid line._ |
 | Listed Unit | Déterminé par priorité : 1 si l'indicateur « listed » est activé ; dans tous les autres cas, 0. | _Order 1. 1 when the fact is in the fact list._ |
 | In Effect Unit | Déterminé par priorité : 1 si l'indicateur « in effect » est activé ; dans tous les autres cas, 0. | _Order 4. 1 when the fact is in effect._ |
 | Listed Off Unit | Déterminé par priorité : 1 si tout ce qui suit est vrai : l'indicateur « listed » est activé et l'indicateur « in effect » n'est pas activé ; dans tous les autres cas, 0. | _Order 4. 1 when the fact is listed but not in effect._ |
@@ -295,11 +301,11 @@ _ƒ signale une colonne calculée._
 <details open>
 <summary>Données d'exemple</summary>
 
-| Object Value | Is Listed | Is Built in | Is Detail | Is Stated | Activation Seq | Sort Order | Subject Label ƒ | Property Label ƒ | Object Label ƒ | Property Datatype ƒ | Property Has One Current Value ƒ | Property Domain Class ƒ | Property Range Class ƒ | Literal Quote ƒ | Literal Type Marker ƒ | Built in Source Text ƒ | User Source Text ƒ | Next Fact Sort Order ƒ | Is Literal ƒ | Object Text ƒ | Name ƒ | Words ƒ | Source ƒ | Subject Property Key ƒ | Latest Sibling Activation Seq ƒ | Is in Effect When Stated ƒ | Is in Effect ƒ | Listed Unit ƒ | In Effect Unit ƒ | Listed Off Unit ƒ | Is Next to Add ƒ | Count of Firings in Round1 ƒ | Holds After Round1 ƒ | Count of Firings in Round2 ƒ | Holds After Round2 ƒ | Count of Firings in Round3 ƒ | Holds ƒ | Is Conclusion ƒ | Holds Unit ƒ | Conclusion Unit ƒ | Concluded Round ƒ | Ancestor Unit ƒ | Parent Unit ƒ | Grandparent Unit ƒ | Place Unit ƒ | First Round One Order Key ƒ | Snap Position ƒ | First Fired Order Key ƒ | Subject Node Key ƒ | Object Node Key ƒ | Object Thing Node Kind ƒ | Object Node Kind ƒ | Object Value Node Label ƒ | Count of Violations As First ƒ | Count of Violations As Second ƒ | Is in Contradiction ƒ | Count of Pending Firings ƒ | Pending Unit ƒ |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| — | true | true | false | true | 1 | 1 | Marvin | is parent of | Randy | — | false | — | — | " | ^^ | Stated as a teaching example on this page. | Stated by you on this page. | 0 | false | Randy | Marvin is parent of Randy | Marvin is parent of Randy | Stated as a teaching example on this page. | Marvin\|isParentOf | 1 | true | true | 1 | 1 | 0 | false | 0 | true | 1 | true | 1 | true | — | 1 | 0 | 0 | 0 | 1 | 0 | 0 | 0.0 | 1.0 | 2010001110000000.0 | Marvin | Randy | person | person | — | 0 | 0 | false | 0 | 0 |
-| — | false | false | false | false | 0 | 100001 | Marvin | is parent of | Sharon | — | false | — | — | " | ^^ | Stated as a teaching example on this page. | Stated by you on this page. | 0 | false | Sharon | Marvin is parent of Sharon | Marvin is parent of Sharon | Stated by you on this page. | Marvin\|isParentOf | 1 | false | false | 0 | 0 | 0 | false | 0 | — | 0 | — | 0 | — | — | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0.0 | 0.0 | 0.0 | Marvin | Sharon | person | person | — | 0 | 0 | false | 0 | 0 |
-| — | false | false | false | false | 0 | 100002 | Marvin | is parent of | Stan | — | false | — | — | " | ^^ | Stated as a teaching example on this page. | Stated by you on this page. | 0 | false | Stan | Marvin is parent of Stan | Marvin is parent of Stan | Stated by you on this page. | Marvin\|isParentOf | 1 | false | false | 0 | 0 | 0 | false | 0 | — | 0 | — | 0 | — | — | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0.0 | 0.0 | 0.0 | Marvin | Stan | person | person | — | 0 | 0 | false | 0 | 0 |
+| Object Value | Is Listed | Is Built in | Is Detail | Is Stated | Activation Seq | Sort Order | Subject Label ƒ | Property Label ƒ | Object Label ƒ | Property Datatype ƒ | Property Has One Current Value ƒ | Property is Out of Ontology ƒ | Property Domain Class ƒ | Property Range Class ƒ | Literal Quote ƒ | Literal Type Marker ƒ | Built in Source Text ƒ | User Source Text ƒ | Next Fact Sort Order ƒ | Is Literal ƒ | Object Text ƒ | Name ƒ | Words ƒ | Source ƒ | Subject Property Key ƒ | Latest Sibling Activation Seq ƒ | Is in Effect When Stated ƒ | Is in Effect ƒ | Listed Unit ƒ | In Effect Unit ƒ | Listed Off Unit ƒ | Is Next to Add ƒ | Count of Firings in Round1 ƒ | Holds After Round1 ƒ | Count of Firings in Round2 ƒ | Holds After Round2 ƒ | Count of Firings in Round3 ƒ | Holds ƒ | Is Conclusion ƒ | Holds Unit ƒ | Conclusion Unit ƒ | Concluded Round ƒ | Ancestor Unit ƒ | Parent Unit ƒ | Grandparent Unit ƒ | Place Unit ƒ | First Round One Order Key ƒ | Snap Position ƒ | First Fired Order Key ƒ | Subject Node Key ƒ | Object Node Key ƒ | Object Thing Node Kind ƒ | Object Node Kind ƒ | Object Value Node Label ƒ | Count of Violations As First ƒ | Count of Violations As Second ƒ | Is in Contradiction ƒ | Count of Pending Firings ƒ | Pending Unit ƒ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| — | true | true | false | true | 1 | 1 | Marvin | is parent of | Randy | — | false | false | — | — | " | ^^ | Stated as a teaching example on this page. | Stated by you on this page. | 0 | false | Randy | Marvin is parent of Randy | Marvin is parent of Randy | Stated as a teaching example on this page. | Marvin\|isParentOf | 1 | true | true | 1 | 1 | 0 | false | 0 | true | 1 | true | 1 | true | — | 1 | 0 | 0 | 0 | 1 | 0 | 0 | 0.0 | 1.0 | 2010001110000000.0 | Marvin | Randy | person | person | — | 0 | 0 | false | 0 | 0 |
+| — | false | false | false | false | 0 | 100001 | Marvin | is parent of | Sharon | — | false | false | — | — | " | ^^ | Stated as a teaching example on this page. | Stated by you on this page. | 0 | false | Sharon | Marvin is parent of Sharon | Marvin is parent of Sharon | Stated by you on this page. | Marvin\|isParentOf | 1 | false | false | 0 | 0 | 0 | false | 0 | — | 0 | — | 0 | — | — | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0.0 | 0.0 | 0.0 | Marvin | Sharon | person | person | — | 0 | 0 | false | 0 | 0 |
+| — | false | false | false | false | 0 | 100002 | Marvin | is parent of | Stan | — | false | false | — | — | " | ^^ | Stated as a teaching example on this page. | Stated by you on this page. | 0 | false | Stan | Marvin is parent of Stan | Marvin is parent of Stan | Stated by you on this page. | Marvin\|isParentOf | 1 | false | false | 0 | 0 | 0 | false | 0 | — | 0 | — | 0 | — | — | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0.0 | 0.0 | 0.0 | Marvin | Stan | person | person | — | 0 | 0 | false | 0 | 0 |
 
 _ƒ signale une colonne calculée._
 
@@ -388,9 +394,9 @@ _ƒ signale une colonne calculée._
 
 | Rule Enabled ƒ | First Holds ƒ | Second Holds ƒ | Subject Label ƒ | Object Label ƒ | Violation Unit ƒ | Alarm Text ƒ | Name ƒ |
 |---|---|---|---|---|---|---|---|
-| false | true | — | Marvin | Randy | 0 | — | Marvin\|isParentOf\|Randy~isSpouseOf |
-| false | — | — | Marvin | Sharon | 0 | — | Marvin\|isParentOf\|Sharon~isSpouseOf |
-| false | — | — | Marvin | Stan | 0 | — | Marvin\|isParentOf\|Stan~isSpouseOf |
+| true | true | — | Marvin | Randy | 0 | — | Marvin\|isParentOf\|Randy~isSpouseOf |
+| true | — | — | Marvin | Sharon | 0 | — | Marvin\|isParentOf\|Sharon~isSpouseOf |
+| true | — | — | Marvin | Stan | 0 | — | Marvin\|isParentOf\|Stan~isSpouseOf |
 
 _ƒ signale une colonne calculée._
 
@@ -483,6 +489,8 @@ _ƒ signale une colonne calculée._
 | Layout | Un attribut défini. | _The node layout the graph returns to; blank keeps the current positions._ |
 | Clears Selection | Vrai lorsque une chaîne vide. | _Clears the selected node or line._ |
 | Clears Form Message | Vrai lorsque une chaîne vide. | _Clears the Add fact form's message._ |
+| Everyone Leaves | Vrai lorsque une chaîne vide. | _Every individual leaves the town when this scenario runs (the whole cast, as Leave town did); their facts go with them. Undo brings them back._ |
+| Picks Default | Vrai lorsque une chaîne vide. | _For a template (ButtonGroup reset): whether a pick (a relationship, a rule or a defined class) with no ScenarioPicks row is on or off in it. Blank: the template does not touch the picks. A template lists only what differs from its default, so a relationship added later is in the full town and out of the others without anybody editing the others._ |
 | Name | Identique à label. | _Order 1. The button's text._ |
 | Graph Has Facts to Add | Vrai lorsque le graph lié a un facts to add. | _Order 7. Whether a listed fact can still be added._ |
 | Is Available | Vrai lorsque au moins une des conditions suivantes est vraie : le fact baseline n'est pas « next » ou l'indicateur « graph has facts to add » est activé. | _Order 8. False only for Add next fact once every listed fact is in effect._ |
@@ -490,11 +498,11 @@ _ƒ signale une colonne calculée._
 <details open>
 <summary>Données d'exemple</summary>
 
-| Label | Note | Sort Order | Button Group | Is Primary | Fact Baseline | Layout | Clears Selection | Clears Form Message | Name ƒ | Graph Has Facts to Add ƒ | Is Available ƒ |
-|---|---|---|---|---|---|---|---|---|---|---|---|
-| Move Stan to grade 5 | This imagined change updates Stan’s grade to 5. His identifier, Person statement and family links stay the same. His other selected details are unchanged. | 1 | stan | false | keep | — | true | true | Move Stan to grade 5 | false | true |
-| Stan leaves school | This imagined change clears Stan’s current school details. His identifier, Person statement and family links remain. Removing a current fact does not say that its opposite is true; school history needs dates. | 2 | stan | false | keep | — | true | true | Stan leaves school | false | true |
-| Add next fact | — | 3 | facts | true | next | — | false | false | Add next fact | false | false |
+| Label | Note | Sort Order | Button Group | Is Primary | Fact Baseline | Layout | Clears Selection | Clears Form Message | Everyone Leaves | Picks Default | Name ƒ | Graph Has Facts to Add ƒ | Is Available ƒ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Move Stan to grade 5 | This imagined change updates Stan’s grade to 5. His identifier, Person statement and family links stay the same. His other selected details are unchanged. | 1 | stan | false | keep | — | true | true | false | — | Move Stan to grade 5 | false | true |
+| Stan leaves school | This imagined change clears Stan’s current school details. His identifier, Person statement and family links remain. Removing a current fact does not say that its opposite is true; school history needs dates. | 2 | stan | false | keep | — | true | true | false | — | Stan leaves school | false | true |
+| Add next fact | — | 3 | facts | true | next | — | false | false | false | — | Add next fact | false | false |
 
 _ƒ signale une colonne calculée._
 
@@ -541,6 +549,46 @@ _ƒ signale une colonne calculée._
 | false | reset-original:inverse |
 | false | reset-original:symmetric |
 | false | reset-original:chain |
+
+_ƒ signale une colonne calculée._
+
+</details>
+
+| Terme | Description | Commentaire narratif |
+|------|-------------|-------------------|
+| **Scenario Pick** | What each template of the town's pop-up has on: a relationship, a rule or a defined class per row, beside the template's PicksDefault. Updating a template as a set is editing its rows here. | — |
+| Scenario | Un attribut défini. | _The template (a Scenarios row of ButtonGroup reset)._ |
+| Pick Kind | Un attribut défini. | _relationship (Pick is a Properties key), rule (a Rules key) or defined (a switch field of the Graphs row: BigSchoolIsOn...)._ |
+| Pick | Un attribut défini. | _The key of the pick, by its kind._ |
+| Is on | Vrai lorsque une chaîne vide. | _Whether the template has the pick on. A pick with no row here follows the template's PicksDefault._ |
+| Name | Identique à scenario pick ID. | _The row's key._ |
+
+<details open>
+<summary>Données d'exemple</summary>
+
+| Pick Kind | Pick | Is on | Name ƒ |
+|---|---|---|---|
+| relationship | isParentOf | true | basic-town:isParentOf |
+| relationship | isChildOf | true | basic-town:isChildOf |
+| relationship | isSpouseOf | true | basic-town:isSpouseOf |
+
+_ƒ signale une colonne calculée._
+
+</details>
+
+| Terme | Description | Commentaire narratif |
+|------|-------------|-------------------|
+| **Scenario Departure** | An individual who leaves the town when a scenario runs. | — |
+| Scenario | Un attribut défini. | _The scenario._ |
+| Thing | Un attribut défini. | _The individual who leaves the town when the scenario runs (a name, not a link: the row stays when they have gone)._ |
+| Name | Identique à scenario departure ID. | _The row's key._ |
+
+<details open>
+<summary>Données d'exemple</summary>
+
+| Thing | Name ƒ |
+|---|---|
+| NorthParkHigh | basic-town:NorthParkHigh |
 
 _ƒ signale une colonne calculée._
 
@@ -1067,6 +1115,8 @@ _ƒ signale une colonne calculée._
 - un **scenario fact change** référence exactement un **property**
 - un **scenario rule setting** référence exactement un **scenario**
 - un **scenario rule setting** référence exactement un **rule**
+- un **scenario pick** référence exactement un **scenario**
+- une **scenario departure** référence exactement un **scenario**
 - un **ERB table** peut référencer un **ERB table**
 - un **ERB field** peut référencer un **ERB table**
 - un **ERB user** peut référencer un **ERB role**
@@ -1097,7 +1147,7 @@ s'appuyant sur un booléen déjà calculé (référencé DR-N dans les règles d
 
 ### Contraintes structurelles (issues du schéma)
 
-- Un graph **doit** avoir un label; un literal quote; un literal type marker; un built in source text; un user source text; un no conclusions text; un rounds; et un big school at least.
+- Un graph **doit** avoir un label; un literal quote; un literal type marker; un built in source text; un user source text; un no conclusions text; un rounds; et un big school min size, et consigner si il est on; si il est on; et si il est on.
 - Un rule **doit** avoir un label; une explanation; et un sort order, et consigner si il est enabled et si il est une addition.
 - Un firing kind **doit** référencer exactement un rule.
 - Un firing kind **doit** avoir un wording et un sort order.
@@ -1128,7 +1178,7 @@ s'appuyant sur un booléen déjà calculé (référencé DR-N dans les règles d
 - Une competency question **doit** référencer exactement un thing comme son object.
 - Une competency question **doit** avoir une question; un expected; un rules on; un source; et un sort order.
 - Un scenario **doit** référencer exactement un graph.
-- Un scenario **doit** avoir un label; un sort order; un button group; et un fact baseline, et consigner si il est primary; si il est clears selection; et si il est clears form message.
+- Un scenario **doit** avoir un label; un sort order; un button group; et un fact baseline, et consigner si il est primary; si il est clears selection; si il est clears form message; et si il est everyone leaves.
 - Un scenario fact change **doit** référencer exactement un scenario.
 - Un scenario fact change **doit** référencer exactement un thing comme son subject.
 - Un scenario fact change **doit** référencer exactement un property.
@@ -1136,6 +1186,10 @@ s'appuyant sur un booléen déjà calculé (référencé DR-N dans les règles d
 - Un scenario rule setting **doit** référencer exactement un scenario.
 - Un scenario rule setting **doit** référencer exactement un rule.
 - Un scenario rule setting **doit** consigner si il est enabled.
+- Un scenario pick **doit** référencer exactement un scenario.
+- Un scenario pick **doit** avoir un pick kind et un pick, et consigner si il est on.
+- Une scenario departure **doit** référencer exactement un scenario.
+- Une scenario departure **doit** avoir un thing.
 - Un node layout **doit** avoir un layout; un node key; un x; et un y.
 - Un layout slot **doit** avoir un sort order; un x; et un y.
 - Un page text **doit** avoir un text.
@@ -1195,121 +1249,124 @@ lourde — un signal pour une reformulation optionnelle, pas un défaut._
 | **DR-40 Object Label** | Un statement : object label — repris du object thing lié. |
 | **DR-41 Property Datatype** | Un statement : property datatype — repris du property lié. |
 | **DR-42 Property Has One Current Value** | Un statement : property has one current value est vrai lorsque le property lié a un one current value. |
-| **DR-43 Property Domain Class** | Un statement : property domain class — repris du property lié. |
-| **DR-44 Property Range Class** | Un statement : property range class — repris du property lié. |
-| **DR-45 Literal Quote** | Un statement : literal quote — repris du graph lié. |
-| **DR-46 Literal Type Marker** | Un statement : literal type marker — repris du graph lié. |
-| **DR-47 Built in Source Text** | Un statement : built in source text — repris du graph lié. |
-| **DR-48 User Source Text** | Un statement : user source text — repris du graph lié. |
-| **DR-49 Next Fact Sort Order** | Un statement : next fact sort order — repris du graph lié. |
-| **DR-50 Is Literal** | Un statement est considéré comme literal si l'object thing est vide. |
-| **DR-51 Object Text** | Le champ « object text » du statement est déterminé selon la priorité suivante :<br>1. l'object value, si l'object thing est vide ;<br>2. dans tous les autres cas, l'object label. |
-| **DR-52 Name** | Un statement : name est calculé comme le subject label, suivi de une espace, suivi de le property label, suivi de une espace, suivi de l'object text. |
-| **DR-53 Words** | Un statement : words est calculé comme le subject label, suivi de une espace, suivi de le property label, suivi de une espace, suivi de le literal quote, suivi de l'object value, suivi de le literal quote, suivi de le literal type marker, suivi de le property datatype si l'object thing est vide, dans tous les autres cas l'object label. ⚠︎ mécanique <!-- rulespeak:reword --> |
-| **DR-54 Source** | Le champ « source » du statement est déterminé selon la priorité suivante :<br>1. le built in source text, si l'indicateur « built in » est activé ;<br>2. dans tous les autres cas, l'user source text. |
-| **DR-55 Subject Property Key** | Un statement : subject property key est calculé comme le subject, suivi de « | », suivi de le property. |
-| **DR-56 Latest Sibling Activation Seq** | Un statement : latest sibling activation seq est la plus grande valeur de activation seq sur les statements liés à le statement. |
-| **DR-57 Is in Effect When Stated** | Un statement est considéré comme in effect when stated si tout ce qui suit est vrai : l'activation seq est supérieur à 0 et au moins une des conditions suivantes est vraie : l'indicateur « property has one current value » n'est pas activé ou l'activation seq est le latest sibling activation seq. |
-| **DR-58 Is in Effect** | Un statement est considéré comme in effect si tout ce qui suit est vrai : l'indicateur « stated » est activé et au moins une des conditions suivantes est vraie : l'indicateur « property has one current value » n'est pas activé ou l'activation seq est le latest sibling activation seq. |
-| **DR-59 Listed Unit** | Le champ « listed unit » du statement est déterminé selon la priorité suivante :<br>1. 1, si l'indicateur « listed » est activé ;<br>2. dans tous les autres cas, 0. |
-| **DR-60 In Effect Unit** | Le champ « in effect unit » du statement est déterminé selon la priorité suivante :<br>1. 1, si l'indicateur « in effect » est activé ;<br>2. dans tous les autres cas, 0. |
-| **DR-61 Listed Off Unit** | Le champ « listed off unit » du statement est déterminé selon la priorité suivante :<br>1. 1, si tout ce qui suit est vrai : l'indicateur « listed » est activé et l'indicateur « in effect » n'est pas activé ;<br>2. dans tous les autres cas, 0. |
-| **DR-62 Is Next to Add** | Un statement est considéré comme un next to add si tout ce qui suit est vrai : le listed off unit est 1 et le sort order est le next fact sort order. |
-| **DR-63 Count of Firings in Round1** | Un statement : count of firings in round1 est le total de fired in round1 unit sur les firings liés à le statement. |
-| **DR-64 Holds After Round1** | Un statement est considéré comme satisfaisant : after round1 si au moins une des conditions suivantes est vraie : l'indicateur « in effect » est activé ou le count of firings in round1 est supérieur à 0. |
-| **DR-65 Count of Firings in Round2** | Un statement : count of firings in round2 est le total de fired in round2 unit sur les firings liés à le statement. |
-| **DR-66 Holds After Round2** | Un statement est considéré comme satisfaisant : after round2 si au moins une des conditions suivantes est vraie : l'indicateur « in effect » est activé ou le count of firings in round2 est supérieur à 0. |
-| **DR-67 Count of Firings in Round3** | Un statement : count of firings in round3 est le total de fired in round3 unit sur les firings liés à le statement. |
-| **DR-68 Holds** | Un statement est considéré comme satisfaisant : si au moins une des conditions suivantes est vraie : l'indicateur « in effect » est activé ou le count of firings in round3 est supérieur à 0. |
-| **DR-69 Is Conclusion** | Un statement est considéré comme une conclusion si tout ce qui suit est vrai : l'indicateur « holds » est activé et l'indicateur « in effect » n'est pas activé. |
-| **DR-70 Holds Unit** | Le champ « holds unit » du statement est déterminé selon la priorité suivante :<br>1. 1, si l'indicateur « holds » est activé ;<br>2. dans tous les autres cas, 0. |
-| **DR-71 Conclusion Unit** | Le champ « conclusion unit » du statement est déterminé selon la priorité suivante :<br>1. 1, si l'indicateur « conclusion » est activé ;<br>2. dans tous les autres cas, 0. |
-| **DR-72 Concluded Round** | Le champ « concluded round » du statement est déterminé selon la priorité suivante :<br>1. 0, si l'indicateur « in effect » est activé ;<br>2. 1, si l'indicateur « holds after round1 » est activé ;<br>3. 2, si l'indicateur « holds after round2 » est activé ;<br>4. 3, si l'indicateur « holds » est activé ;<br>5. dans tous les autres cas, 0. |
-| **DR-73 Ancestor Unit** | Le champ « ancestor unit » du statement est déterminé selon la priorité suivante :<br>1. 1, si tout ce qui suit est vrai : l'indicateur « holds » est activé et le property est « isAncestorOf » ;<br>2. dans tous les autres cas, 0. |
-| **DR-74 Parent Unit** | Le champ « parent unit » du statement est déterminé selon la priorité suivante :<br>1. 1, si tout ce qui suit est vrai : l'indicateur « holds » est activé et le property est « isParentOf » ;<br>2. dans tous les autres cas, 0. |
-| **DR-75 Grandparent Unit** | Le champ « grandparent unit » du statement est déterminé selon la priorité suivante :<br>1. 1, si tout ce qui suit est vrai : l'indicateur « holds » est activé et le property est « isGrandparentOf » ;<br>2. dans tous les autres cas, 0. |
-| **DR-76 Place Unit** | Le champ « place unit » du statement est déterminé selon la priorité suivante :<br>1. 1, si tout ce qui suit est vrai : l'indicateur « holds » est activé et le property est « attends » ;<br>2. dans tous les autres cas, 0. |
-| **DR-77 First Round One Order Key** | Un statement : first round one order key est la plus petite valeur de round one order key sur les firings du statement qui sont round one single fired unit. |
-| **DR-78 Snap Position** | Le champ « snap position » du statement est déterminé selon la priorité suivante :<br>1. le sort order, si l'indicateur « in effect » est activé ;<br>2. 100000 plus le first round one order key, si le first round one order key est supérieur à 0 ;<br>3. le concluded round multiplié par 1000000 plus le sort order, si l'indicateur « holds » est activé ;<br>4. dans tous les autres cas, 0. |
-| **DR-79 First Fired Order Key** | Un statement : first fired order key est la plus petite valeur de order key sur les firings du statement qui sont fired unit. |
-| **DR-80 Subject Node Key** | Un statement : subject node key est identique à subject. |
-| **DR-81 Object Node Key** | Le champ « object node key » du statement est déterminé selon la priorité suivante :<br>1. « literal| », suivi de l'object value, suivi de « | », suivi de le property datatype, si l'object thing est vide ;<br>2. dans tous les autres cas, l'object thing. |
-| **DR-82 Object Thing Node Kind** | Un statement : object thing node kind — repris du object thing lié. |
-| **DR-83 Object Node Kind** | Le champ « object node kind » du statement est déterminé selon la priorité suivante :<br>1. « value », si l'object thing est vide ;<br>2. dans tous les autres cas, l'object thing node kind. |
-| **DR-84 Object Value Node Label** | Un statement : object value node label — repris du property lié. |
-| **DR-85 Count of Violations As First** | Un statement : count of violations as first est le total de violation unit sur les disjoint checks liés à le statement. |
-| **DR-86 Count of Violations As Second** | Un statement : count of violations as second est le total de violation unit sur les disjoint checks liés à le statement. |
-| **DR-87 Is in Contradiction** | Un statement est considéré comme in contradiction si au moins une des conditions suivantes est vraie : le count of violations as first est supérieur à 0 ou le count of violations as second est supérieur à 0. |
-| **DR-88 Count of Pending Firings** | Un statement : count of pending firings est le total de pending unit sur les firings liés à le statement. |
-| **DR-89 Pending Unit** | Le champ « pending unit » du statement est déterminé selon la priorité suivante :<br>1. 1, si le count of pending firings est supérieur à 0 ;<br>2. dans tous les autres cas, 0. |
-| **DR-90 Rule Enabled** | Un firing : rule enabled est vrai lorsque le rule lié est enabled. |
-| **DR-91 Kind Wording** | Un firing : kind wording — repris du kind lié. |
-| **DR-92 Kind Sort Order** | Un firing : kind sort order — repris du kind lié. |
-| **DR-93 Target Subject Label** | Un firing : target subject label — repris du target lié. |
-| **DR-94 Target Property Label** | Un firing : target property label — repris du target lié. |
-| **DR-95 Target Object Text** | Un firing : target object text — repris du target lié. |
-| **DR-96 Target is Conclusion** | Un firing : target is conclusion est vrai lorsque le target lié est une conclusion. |
-| **DR-97 Target Subject Node Key** | Un firing : target subject node key — repris du target lié. |
-| **DR-98 Target Object Node Key** | Un firing : target object node key — repris du target lié. |
-| **DR-99 Target First Fired Order Key** | Un firing : target first fired order key — repris du target lié. |
-| **DR-100 First Words** | Un firing : first words — repris du first lié. |
-| **DR-101 Second Words** | Un firing : second words — repris du second lié. |
-| **DR-102 First is in Effect** | Un firing : first is in effect est vrai lorsque le first lié est in effect. |
-| **DR-103 First Property** | Un firing : first property — repris du first lié. |
-| **DR-104 First Property Domain Class** | Un firing : first property domain class — repris du first lié. |
-| **DR-105 First Property Range Class** | Un firing : first property range class — repris du first lié. |
-| **DR-106 First Sort Order** | Un firing : first sort order — repris du first lié. |
-| **DR-107 Second is in Effect** | Un firing : second is in effect est vrai lorsque le second lié est in effect. |
-| **DR-108 First Holds After Round1** | Un firing : first holds after round1 est vrai lorsque le first lié est holds after round1. |
-| **DR-109 Second Holds After Round1** | Un firing : second holds after round1 est vrai lorsque le second lié est holds after round1. |
-| **DR-110 First Holds After Round2** | Un firing : first holds after round2 est vrai lorsque le first lié est holds after round2. |
-| **DR-111 Second Holds After Round2** | Un firing : second holds after round2 est vrai lorsque le second lié est holds after round2. |
-| **DR-112 First Holds** | Un firing : first holds est vrai lorsque le first lié est holds. |
-| **DR-113 Second Holds** | Un firing : second holds est vrai lorsque le second lié est holds. |
-| **DR-114 Target Holds** | Un firing : target holds est vrai lorsque le target lié est holds. |
-| **DR-115 Target Property** | Un firing : target property — repris du target lié. |
-| **DR-116 First Snap Position** | Un firing : first snap position — repris du first lié. |
-| **DR-117 Second Snap Position** | Un firing : second snap position — repris du second lié. |
-| **DR-118 Fired in Round1 Unit** | Le champ « fired in round1 unit » du firing est déterminé selon la priorité suivante :<br>1. 1, si tout ce qui suit est vrai : l'indicateur « rule enabled » est activé; l'indicateur « first is in effect » est activé; et au moins une des conditions suivantes est vraie : le second est vide ou l'indicateur « second is in effect » est activé ;<br>2. dans tous les autres cas, 0. |
-| **DR-119 Fired in Round2 Unit** | Le champ « fired in round2 unit » du firing est déterminé selon la priorité suivante :<br>1. 1, si tout ce qui suit est vrai : l'indicateur « rule enabled » est activé; l'indicateur « first holds after round1 » est activé; et au moins une des conditions suivantes est vraie : le second est vide ou l'indicateur « second holds after round1 » est activé ;<br>2. dans tous les autres cas, 0. |
-| **DR-120 Fired in Round3 Unit** | Le champ « fired in round3 unit » du firing est déterminé selon la priorité suivante :<br>1. 1, si tout ce qui suit est vrai : l'indicateur « rule enabled » est activé; l'indicateur « first holds after round2 » est activé; et au moins une des conditions suivantes est vraie : le second est vide ou l'indicateur « second holds after round2 » est activé ;<br>2. dans tous les autres cas, 0. |
-| **DR-121 Round One Single Fired Unit** | Le champ « round one single fired unit » du firing est déterminé selon la priorité suivante :<br>1. 1, si tout ce qui suit est vrai : le fired in round1 unit est 1 et le second est vide ;<br>2. dans tous les autres cas, 0. |
-| **DR-122 Round One Order Key** | Un firing : round one order key est calculé comme le first sort order multiplié par 10 plus le kind sort order. |
-| **DR-123 Pending Unit** | Le champ « pending unit » du firing est déterminé selon la priorité suivante :<br>1. 1, si tout ce qui suit est vrai : l'indicateur « rule enabled » est activé; l'indicateur « first holds » est activé; au moins une des conditions suivantes est vraie : le second est vide ou l'indicateur « second holds » est activé; et l'indicateur « target holds » n'est pas activé ;<br>2. dans tous les autres cas, 0. |
-| **DR-124 Fired Unit** | Un firing : fired unit est identique à fired in round3 unit. |
-| **DR-125 Round** | Le champ « round » du firing est déterminé selon la priorité suivante :<br>1. 1, si le fired in round1 unit est 1 ;<br>2. 2, si le fired in round2 unit est 1 ;<br>3. 3, si le fired in round3 unit est 1 ;<br>4. dans tous les autres cas, 0. |
-| **DR-126 Order Key** | Un firing : order key est calculé comme le round multiplié par 1000000000000000 plus la first snap position multiplié par 100000000 plus le kind sort order multiplié par 10000000 plus 0 si le second est vide, dans tous les autres cas la second snap position. |
-| **DR-127 Is Chosen** | Un firing est considéré comme un chosen si tout ce qui suit est vrai : le fired unit est 1; l'indicateur « target is conclusion » est activé; et l'order key est le target first fired order key. |
-| **DR-128 Card Text** | Le champ « card text » du firing est déterminé selon la priorité suivante :<br>1. « Worked out by the », suivi de le kind wording, suivi de « from “ », suivi de le first words, suivi de « ” », suivi de « and “ », suivi de le second words, suivi de « ” » si au moins une des conditions suivantes est vraie : le kind est « chain » ou le kind est « transitive », dans tous les autres cas « and “ », suivi de le first property, suivi de « has domain », suivi de le first property domain class, suivi de « ” » si le kind est « domain », dans tous les autres cas « and “ », suivi de le first property, suivi de « has range », suivi de le first property range class, suivi de « ” » si le kind est « range », dans tous les autres cas « and “ », suivi de le first property, suivi de « is a subproperty of », suivi de le target property, suivi de « ” », suivi de un point, si l'indicateur « chosen » est activé ;<br>2. dans tous les autres cas, une chaîne vide. ⚠︎ mécanique <!-- rulespeak:reword --> |
-| **DR-129 Name** | Un firing : name est identique à firing ID. |
-| **DR-130 Rule Enabled** | Un disjoint check : rule enabled est vrai lorsque le rule lié est enabled. |
-| **DR-131 First Holds** | Un disjoint check : first holds est vrai lorsque le first lié est holds. |
-| **DR-132 Second Holds** | Un disjoint check : second holds est vrai lorsque le second lié est holds. |
-| **DR-133 Subject Label** | Un disjoint check : subject label — repris du first lié. |
-| **DR-134 Object Label** | Un disjoint check : object label — repris du first lié. |
-| **DR-135 Violation Unit** | Le champ « violation unit » du disjoint check est déterminé selon la priorité suivante :<br>1. 1, si tout ce qui suit est vrai : l'indicateur « rule enabled » est activé; l'indicateur « first holds » est activé; et l'indicateur « second holds » est activé ;<br>2. dans tous les autres cas, 0. |
-| **DR-136 Alarm Text** | Le champ « alarm text » du disjoint check est déterminé selon la priorité suivante :<br>1. « Contradiction found. », suivi de le subject label, suivi de « is recorded as both parent and spouse of », suivi de l'object label, suivi de «. Check those facts and the selected disjoint rule. », si le violation unit est 1 ;<br>2. dans tous les autres cas, une chaîne vide. |
-| **DR-137 Name** | Un disjoint check : name est identique à disjoint check ID. |
-| **DR-138 Name** | Un vocabulary : name est identique à label. |
-| **DR-139 Namespace** | Un vocabulary link : namespace — repris du vocabulary lié. |
-| **DR-140 Thing Label** | Un vocabulary link : thing label — repris du thing lié. |
-| **DR-141 Property Label** | Un vocabulary link : property label — repris du property lié. |
-| **DR-142 Curie** | Un vocabulary link : curie est calculé comme le vocabulary, suivi de « : », suivi de le local name. |
-| **DR-143 Term Label** | Le champ « term label » du vocabulary link est déterminé selon la priorité suivante :<br>1. le property label, si le thing est vide ;<br>2. dans tous les autres cas, le thing label. |
-| **DR-144 Name** | Un vocabulary link : name est calculé comme le term label, suivi de une espace, suivi de la relation, suivi de une espace, suivi de la curie. |
-| **DR-145 Name** | Un scenario : name est identique à label. |
-| **DR-146 Graph Has Facts to Add** | Un scenario : graph has facts to add est vrai lorsque le graph lié a un facts to add. |
-| **DR-147 Is Available** | Un scenario est considéré comme available si au moins une des conditions suivantes est vraie : le fact baseline n'est pas « next » ou l'indicateur « graph has facts to add » est activé. |
-| **DR-148 Name** | Un scenario fact change : name est identique à scenario fact change ID. |
-| **DR-149 Name** | Un scenario rule setting : name est identique à scenario rule setting ID. |
-| **DR-150 Name** | Un node layout : name est identique à node layout ID. |
-| **DR-151 Name** | Un layout slot : name est identique à layout slot ID. |
-| **DR-152 Name** | Un page text : name est identique à page text ID. |
-| **DR-153 Name** | Un engine : name est identique à label. |
-| **DR-154 Name** | Un rulebook tool : name est identique à label. |
-| **DR-155 Name** | Un stop : name est identique à label. |
-| **DR-156 Name** | Une rulebook version : name est calculé comme « v », suivi de le number. |
-| **DR-157 Name** | Un rulebook edit : name est calculé comme le table name, suivi de une espace, suivi de le row key. |
+| **DR-43 Property is Out of Ontology** | Un statement : property is out of ontology est vrai lorsque le property lié est out of ontology. |
+| **DR-44 Property Domain Class** | Un statement : property domain class — repris du property lié. |
+| **DR-45 Property Range Class** | Un statement : property range class — repris du property lié. |
+| **DR-46 Literal Quote** | Un statement : literal quote — repris du graph lié. |
+| **DR-47 Literal Type Marker** | Un statement : literal type marker — repris du graph lié. |
+| **DR-48 Built in Source Text** | Un statement : built in source text — repris du graph lié. |
+| **DR-49 User Source Text** | Un statement : user source text — repris du graph lié. |
+| **DR-50 Next Fact Sort Order** | Un statement : next fact sort order — repris du graph lié. |
+| **DR-51 Is Literal** | Un statement est considéré comme literal si l'object thing est vide. |
+| **DR-52 Object Text** | Le champ « object text » du statement est déterminé selon la priorité suivante :<br>1. l'object value, si l'object thing est vide ;<br>2. dans tous les autres cas, l'object label. |
+| **DR-53 Name** | Un statement : name est calculé comme le subject label, suivi de une espace, suivi de le property label, suivi de une espace, suivi de l'object text. |
+| **DR-54 Words** | Un statement : words est calculé comme le subject label, suivi de une espace, suivi de le property label, suivi de une espace, suivi de le literal quote, suivi de l'object value, suivi de le literal quote, suivi de le literal type marker, suivi de le property datatype si l'object thing est vide, dans tous les autres cas l'object label. ⚠︎ mécanique <!-- rulespeak:reword --> |
+| **DR-55 Source** | Le champ « source » du statement est déterminé selon la priorité suivante :<br>1. le built in source text, si l'indicateur « built in » est activé ;<br>2. dans tous les autres cas, l'user source text. |
+| **DR-56 Subject Property Key** | Un statement : subject property key est calculé comme le subject, suivi de « | », suivi de le property. |
+| **DR-57 Latest Sibling Activation Seq** | Un statement : latest sibling activation seq est la plus grande valeur de activation seq sur les statements liés à le statement. |
+| **DR-58 Is in Effect When Stated** | Un statement est considéré comme in effect when stated si tout ce qui suit est vrai : l'activation seq est supérieur à 0 et au moins une des conditions suivantes est vraie : l'indicateur « property has one current value » n'est pas activé ou l'activation seq est le latest sibling activation seq. |
+| **DR-59 Is in Effect** | Un statement est considéré comme in effect si tout ce qui suit est vrai : l'indicateur « stated » est activé; l'indicateur « property is out of ontology » n'est pas activé; et au moins une des conditions suivantes est vraie : l'indicateur « property has one current value » n'est pas activé ou l'activation seq est le latest sibling activation seq. |
+| **DR-60 Listed Unit** | Le champ « listed unit » du statement est déterminé selon la priorité suivante :<br>1. 1, si l'indicateur « listed » est activé ;<br>2. dans tous les autres cas, 0. |
+| **DR-61 In Effect Unit** | Le champ « in effect unit » du statement est déterminé selon la priorité suivante :<br>1. 1, si l'indicateur « in effect » est activé ;<br>2. dans tous les autres cas, 0. |
+| **DR-62 Listed Off Unit** | Le champ « listed off unit » du statement est déterminé selon la priorité suivante :<br>1. 1, si tout ce qui suit est vrai : l'indicateur « listed » est activé et l'indicateur « in effect » n'est pas activé ;<br>2. dans tous les autres cas, 0. |
+| **DR-63 Is Next to Add** | Un statement est considéré comme un next to add si tout ce qui suit est vrai : le listed off unit est 1 et le sort order est le next fact sort order. |
+| **DR-64 Count of Firings in Round1** | Un statement : count of firings in round1 est le total de fired in round1 unit sur les firings liés à le statement. |
+| **DR-65 Holds After Round1** | Un statement est considéré comme satisfaisant : after round1 si au moins une des conditions suivantes est vraie : l'indicateur « in effect » est activé ou le count of firings in round1 est supérieur à 0. |
+| **DR-66 Count of Firings in Round2** | Un statement : count of firings in round2 est le total de fired in round2 unit sur les firings liés à le statement. |
+| **DR-67 Holds After Round2** | Un statement est considéré comme satisfaisant : after round2 si au moins une des conditions suivantes est vraie : l'indicateur « in effect » est activé ou le count of firings in round2 est supérieur à 0. |
+| **DR-68 Count of Firings in Round3** | Un statement : count of firings in round3 est le total de fired in round3 unit sur les firings liés à le statement. |
+| **DR-69 Holds** | Un statement est considéré comme satisfaisant : si au moins une des conditions suivantes est vraie : l'indicateur « in effect » est activé ou le count of firings in round3 est supérieur à 0. |
+| **DR-70 Is Conclusion** | Un statement est considéré comme une conclusion si tout ce qui suit est vrai : l'indicateur « holds » est activé et l'indicateur « in effect » n'est pas activé. |
+| **DR-71 Holds Unit** | Le champ « holds unit » du statement est déterminé selon la priorité suivante :<br>1. 1, si l'indicateur « holds » est activé ;<br>2. dans tous les autres cas, 0. |
+| **DR-72 Conclusion Unit** | Le champ « conclusion unit » du statement est déterminé selon la priorité suivante :<br>1. 1, si l'indicateur « conclusion » est activé ;<br>2. dans tous les autres cas, 0. |
+| **DR-73 Concluded Round** | Le champ « concluded round » du statement est déterminé selon la priorité suivante :<br>1. 0, si l'indicateur « in effect » est activé ;<br>2. 1, si l'indicateur « holds after round1 » est activé ;<br>3. 2, si l'indicateur « holds after round2 » est activé ;<br>4. 3, si l'indicateur « holds » est activé ;<br>5. dans tous les autres cas, 0. |
+| **DR-74 Ancestor Unit** | Le champ « ancestor unit » du statement est déterminé selon la priorité suivante :<br>1. 1, si tout ce qui suit est vrai : l'indicateur « holds » est activé et le property est « isAncestorOf » ;<br>2. dans tous les autres cas, 0. |
+| **DR-75 Parent Unit** | Le champ « parent unit » du statement est déterminé selon la priorité suivante :<br>1. 1, si tout ce qui suit est vrai : l'indicateur « holds » est activé et le property est « isParentOf » ;<br>2. dans tous les autres cas, 0. |
+| **DR-76 Grandparent Unit** | Le champ « grandparent unit » du statement est déterminé selon la priorité suivante :<br>1. 1, si tout ce qui suit est vrai : l'indicateur « holds » est activé et le property est « isGrandparentOf » ;<br>2. dans tous les autres cas, 0. |
+| **DR-77 Place Unit** | Le champ « place unit » du statement est déterminé selon la priorité suivante :<br>1. 1, si tout ce qui suit est vrai : l'indicateur « holds » est activé et le property est « attends » ;<br>2. dans tous les autres cas, 0. |
+| **DR-78 First Round One Order Key** | Un statement : first round one order key est la plus petite valeur de round one order key sur les firings du statement qui sont round one single fired unit. |
+| **DR-79 Snap Position** | Le champ « snap position » du statement est déterminé selon la priorité suivante :<br>1. le sort order, si l'indicateur « in effect » est activé ;<br>2. 100000 plus le first round one order key, si le first round one order key est supérieur à 0 ;<br>3. le concluded round multiplié par 1000000 plus le sort order, si l'indicateur « holds » est activé ;<br>4. dans tous les autres cas, 0. |
+| **DR-80 First Fired Order Key** | Un statement : first fired order key est la plus petite valeur de order key sur les firings du statement qui sont fired unit. |
+| **DR-81 Subject Node Key** | Un statement : subject node key est identique à subject. |
+| **DR-82 Object Node Key** | Le champ « object node key » du statement est déterminé selon la priorité suivante :<br>1. « literal| », suivi de l'object value, suivi de « | », suivi de le property datatype, si l'object thing est vide ;<br>2. dans tous les autres cas, l'object thing. |
+| **DR-83 Object Thing Node Kind** | Un statement : object thing node kind — repris du object thing lié. |
+| **DR-84 Object Node Kind** | Le champ « object node kind » du statement est déterminé selon la priorité suivante :<br>1. « value », si l'object thing est vide ;<br>2. dans tous les autres cas, l'object thing node kind. |
+| **DR-85 Object Value Node Label** | Un statement : object value node label — repris du property lié. |
+| **DR-86 Count of Violations As First** | Un statement : count of violations as first est le total de violation unit sur les disjoint checks liés à le statement. |
+| **DR-87 Count of Violations As Second** | Un statement : count of violations as second est le total de violation unit sur les disjoint checks liés à le statement. |
+| **DR-88 Is in Contradiction** | Un statement est considéré comme in contradiction si au moins une des conditions suivantes est vraie : le count of violations as first est supérieur à 0 ou le count of violations as second est supérieur à 0. |
+| **DR-89 Count of Pending Firings** | Un statement : count of pending firings est le total de pending unit sur les firings liés à le statement. |
+| **DR-90 Pending Unit** | Le champ « pending unit » du statement est déterminé selon la priorité suivante :<br>1. 1, si le count of pending firings est supérieur à 0 ;<br>2. dans tous les autres cas, 0. |
+| **DR-91 Rule Enabled** | Un firing : rule enabled est vrai lorsque le rule lié est enabled. |
+| **DR-92 Kind Wording** | Un firing : kind wording — repris du kind lié. |
+| **DR-93 Kind Sort Order** | Un firing : kind sort order — repris du kind lié. |
+| **DR-94 Target Subject Label** | Un firing : target subject label — repris du target lié. |
+| **DR-95 Target Property Label** | Un firing : target property label — repris du target lié. |
+| **DR-96 Target Object Text** | Un firing : target object text — repris du target lié. |
+| **DR-97 Target is Conclusion** | Un firing : target is conclusion est vrai lorsque le target lié est une conclusion. |
+| **DR-98 Target Subject Node Key** | Un firing : target subject node key — repris du target lié. |
+| **DR-99 Target Object Node Key** | Un firing : target object node key — repris du target lié. |
+| **DR-100 Target First Fired Order Key** | Un firing : target first fired order key — repris du target lié. |
+| **DR-101 First Words** | Un firing : first words — repris du first lié. |
+| **DR-102 Second Words** | Un firing : second words — repris du second lié. |
+| **DR-103 First is in Effect** | Un firing : first is in effect est vrai lorsque le first lié est in effect. |
+| **DR-104 First Property** | Un firing : first property — repris du first lié. |
+| **DR-105 First Property Domain Class** | Un firing : first property domain class — repris du first lié. |
+| **DR-106 First Property Range Class** | Un firing : first property range class — repris du first lié. |
+| **DR-107 First Sort Order** | Un firing : first sort order — repris du first lié. |
+| **DR-108 Second is in Effect** | Un firing : second is in effect est vrai lorsque le second lié est in effect. |
+| **DR-109 First Holds After Round1** | Un firing : first holds after round1 est vrai lorsque le first lié est holds after round1. |
+| **DR-110 Second Holds After Round1** | Un firing : second holds after round1 est vrai lorsque le second lié est holds after round1. |
+| **DR-111 First Holds After Round2** | Un firing : first holds after round2 est vrai lorsque le first lié est holds after round2. |
+| **DR-112 Second Holds After Round2** | Un firing : second holds after round2 est vrai lorsque le second lié est holds after round2. |
+| **DR-113 First Holds** | Un firing : first holds est vrai lorsque le first lié est holds. |
+| **DR-114 Second Holds** | Un firing : second holds est vrai lorsque le second lié est holds. |
+| **DR-115 Target Holds** | Un firing : target holds est vrai lorsque le target lié est holds. |
+| **DR-116 Target Property** | Un firing : target property — repris du target lié. |
+| **DR-117 First Snap Position** | Un firing : first snap position — repris du first lié. |
+| **DR-118 Second Snap Position** | Un firing : second snap position — repris du second lié. |
+| **DR-119 Fired in Round1 Unit** | Le champ « fired in round1 unit » du firing est déterminé selon la priorité suivante :<br>1. 1, si tout ce qui suit est vrai : l'indicateur « rule enabled » est activé; l'indicateur « first is in effect » est activé; et au moins une des conditions suivantes est vraie : le second est vide ou l'indicateur « second is in effect » est activé ;<br>2. dans tous les autres cas, 0. |
+| **DR-120 Fired in Round2 Unit** | Le champ « fired in round2 unit » du firing est déterminé selon la priorité suivante :<br>1. 1, si tout ce qui suit est vrai : l'indicateur « rule enabled » est activé; l'indicateur « first holds after round1 » est activé; et au moins une des conditions suivantes est vraie : le second est vide ou l'indicateur « second holds after round1 » est activé ;<br>2. dans tous les autres cas, 0. |
+| **DR-121 Fired in Round3 Unit** | Le champ « fired in round3 unit » du firing est déterminé selon la priorité suivante :<br>1. 1, si tout ce qui suit est vrai : l'indicateur « rule enabled » est activé; l'indicateur « first holds after round2 » est activé; et au moins une des conditions suivantes est vraie : le second est vide ou l'indicateur « second holds after round2 » est activé ;<br>2. dans tous les autres cas, 0. |
+| **DR-122 Round One Single Fired Unit** | Le champ « round one single fired unit » du firing est déterminé selon la priorité suivante :<br>1. 1, si tout ce qui suit est vrai : le fired in round1 unit est 1 et le second est vide ;<br>2. dans tous les autres cas, 0. |
+| **DR-123 Round One Order Key** | Un firing : round one order key est calculé comme le first sort order multiplié par 10 plus le kind sort order. |
+| **DR-124 Pending Unit** | Le champ « pending unit » du firing est déterminé selon la priorité suivante :<br>1. 1, si tout ce qui suit est vrai : l'indicateur « rule enabled » est activé; l'indicateur « first holds » est activé; au moins une des conditions suivantes est vraie : le second est vide ou l'indicateur « second holds » est activé; et l'indicateur « target holds » n'est pas activé ;<br>2. dans tous les autres cas, 0. |
+| **DR-125 Fired Unit** | Un firing : fired unit est identique à fired in round3 unit. |
+| **DR-126 Round** | Le champ « round » du firing est déterminé selon la priorité suivante :<br>1. 1, si le fired in round1 unit est 1 ;<br>2. 2, si le fired in round2 unit est 1 ;<br>3. 3, si le fired in round3 unit est 1 ;<br>4. dans tous les autres cas, 0. |
+| **DR-127 Order Key** | Un firing : order key est calculé comme le round multiplié par 1000000000000000 plus la first snap position multiplié par 100000000 plus le kind sort order multiplié par 10000000 plus 0 si le second est vide, dans tous les autres cas la second snap position. |
+| **DR-128 Is Chosen** | Un firing est considéré comme un chosen si tout ce qui suit est vrai : le fired unit est 1; l'indicateur « target is conclusion » est activé; et l'order key est le target first fired order key. |
+| **DR-129 Card Text** | Le champ « card text » du firing est déterminé selon la priorité suivante :<br>1. « Worked out by the », suivi de le kind wording, suivi de « from “ », suivi de le first words, suivi de « ” », suivi de « and “ », suivi de le second words, suivi de « ” » si au moins une des conditions suivantes est vraie : le kind est « chain » ou le kind est « transitive », dans tous les autres cas « and “ », suivi de le first property, suivi de « has domain », suivi de le first property domain class, suivi de « ” » si le kind est « domain », dans tous les autres cas « and “ », suivi de le first property, suivi de « has range », suivi de le first property range class, suivi de « ” » si le kind est « range », dans tous les autres cas « and “ », suivi de le first property, suivi de « is a subproperty of », suivi de le target property, suivi de « ” », suivi de un point, si l'indicateur « chosen » est activé ;<br>2. dans tous les autres cas, une chaîne vide. ⚠︎ mécanique <!-- rulespeak:reword --> |
+| **DR-130 Name** | Un firing : name est identique à firing ID. |
+| **DR-131 Rule Enabled** | Un disjoint check : rule enabled est vrai lorsque le rule lié est enabled. |
+| **DR-132 First Holds** | Un disjoint check : first holds est vrai lorsque le first lié est holds. |
+| **DR-133 Second Holds** | Un disjoint check : second holds est vrai lorsque le second lié est holds. |
+| **DR-134 Subject Label** | Un disjoint check : subject label — repris du first lié. |
+| **DR-135 Object Label** | Un disjoint check : object label — repris du first lié. |
+| **DR-136 Violation Unit** | Le champ « violation unit » du disjoint check est déterminé selon la priorité suivante :<br>1. 1, si tout ce qui suit est vrai : l'indicateur « rule enabled » est activé; l'indicateur « first holds » est activé; et l'indicateur « second holds » est activé ;<br>2. dans tous les autres cas, 0. |
+| **DR-137 Alarm Text** | Le champ « alarm text » du disjoint check est déterminé selon la priorité suivante :<br>1. « Contradiction found. », suivi de le subject label, suivi de « is recorded as both parent and spouse of », suivi de l'object label, suivi de «. Check those facts and the selected disjoint rule. », si le violation unit est 1 ;<br>2. dans tous les autres cas, une chaîne vide. |
+| **DR-138 Name** | Un disjoint check : name est identique à disjoint check ID. |
+| **DR-139 Name** | Un vocabulary : name est identique à label. |
+| **DR-140 Namespace** | Un vocabulary link : namespace — repris du vocabulary lié. |
+| **DR-141 Thing Label** | Un vocabulary link : thing label — repris du thing lié. |
+| **DR-142 Property Label** | Un vocabulary link : property label — repris du property lié. |
+| **DR-143 Curie** | Un vocabulary link : curie est calculé comme le vocabulary, suivi de « : », suivi de le local name. |
+| **DR-144 Term Label** | Le champ « term label » du vocabulary link est déterminé selon la priorité suivante :<br>1. le property label, si le thing est vide ;<br>2. dans tous les autres cas, le thing label. |
+| **DR-145 Name** | Un vocabulary link : name est calculé comme le term label, suivi de une espace, suivi de la relation, suivi de une espace, suivi de la curie. |
+| **DR-146 Name** | Un scenario : name est identique à label. |
+| **DR-147 Graph Has Facts to Add** | Un scenario : graph has facts to add est vrai lorsque le graph lié a un facts to add. |
+| **DR-148 Is Available** | Un scenario est considéré comme available si au moins une des conditions suivantes est vraie : le fact baseline n'est pas « next » ou l'indicateur « graph has facts to add » est activé. |
+| **DR-149 Name** | Un scenario fact change : name est identique à scenario fact change ID. |
+| **DR-150 Name** | Un scenario rule setting : name est identique à scenario rule setting ID. |
+| **DR-151 Name** | Un scenario pick : name est identique à scenario pick ID. |
+| **DR-152 Name** | Une scenario departure : name est identique à scenario departure ID. |
+| **DR-153 Name** | Un node layout : name est identique à node layout ID. |
+| **DR-154 Name** | Un layout slot : name est identique à layout slot ID. |
+| **DR-155 Name** | Un page text : name est identique à page text ID. |
+| **DR-156 Name** | Un engine : name est identique à label. |
+| **DR-157 Name** | Un rulebook tool : name est identique à label. |
+| **DR-158 Name** | Un stop : name est identique à label. |
+| **DR-159 Name** | Une rulebook version : name est calculé comme « v », suivi de le number. |
+| **DR-160 Name** | Un rulebook edit : name est calculé comme le table name, suivi de une espace, suivi de le row key. |
 
 ## 5 Traçabilité vers le schéma
 
@@ -1360,6 +1417,7 @@ la même logique que stocke le livre de règles, écrite pour un lecteur métier
 | **Statements.ObjectLabel** | recherche | `Lookup(Things.Label via ObjectThing)` |
 | **Statements.PropertyDatatype** | recherche | `Lookup(Properties.Datatype via Property)` |
 | **Statements.PropertyHasOneCurrentValue** | recherche | `Lookup(Properties.HasOneCurrentValue via Property)` |
+| **Statements.PropertyIsOutOfOntology** | recherche | `Lookup(Properties.IsOutOfOntology via Property)` |
 | **Statements.PropertyDomainClass** | recherche | `Lookup(Properties.DomainClass via Property)` |
 | **Statements.PropertyRangeClass** | recherche | `Lookup(Properties.RangeClass via Property)` |
 | **Statements.LiteralQuote** | recherche | `Lookup(Graphs.LiteralQuote via Graph)` |
@@ -1375,7 +1433,7 @@ la même logique que stocke le livre de règles, écrite pour un lecteur métier
 | **Statements.SubjectPropertyKey** | formule | `Concat(Subject, "\|", Property)` |
 | **Statements.LatestSiblingActivationSeq** | agrégat | `Max(Statements.ActivationSeq via SubjectPropertyKey)` |
 | **Statements.IsInEffectWhenStated** | formule | `And(ActivationSeq > 0, Or(Not(PropertyHasOneCurrentValue), ActivationSeq = LatestSiblingActivationSeq))` |
-| **Statements.IsInEffect** | formule | `And(IsStated, Or(Not(PropertyHasOneCurrentValue), ActivationSeq = LatestSiblingActivationSeq))` |
+| **Statements.IsInEffect** | formule | `And(IsStated, Not(PropertyIsOutOfOntology), Or(Not(PropertyHasOneCurrentValue), ActivationSeq = LatestSiblingActivationSeq))` |
 | **Statements.ListedUnit** | formule | `If(IsListed, 1, 0)` |
 | **Statements.InEffectUnit** | formule | `If(IsInEffect, 1, 0)` |
 | **Statements.ListedOffUnit** | formule | `If(And(IsListed, Not(IsInEffect)), 1, 0)` |
@@ -1467,6 +1525,8 @@ la même logique que stocke le livre de règles, écrite pour un lecteur métier
 | **Scenarios.IsAvailable** | formule | `Or(FactBaseline <> "next", GraphHasFactsToAdd)` |
 | **ScenarioFactChanges.Name** | formule | `ScenarioFactChangeId` |
 | **ScenarioRuleSettings.Name** | formule | `ScenarioRuleSettingId` |
+| **ScenarioPicks.Name** | formule | `ScenarioPickId` |
+| **ScenarioDepartures.Name** | formule | `ScenarioDepartureId` |
 | **NodeLayouts.Name** | formule | `NodeLayoutId` |
 | **LayoutSlots.Name** | formule | `LayoutSlotId` |
 | **PageTexts.Name** | formule | `PageTextId` |

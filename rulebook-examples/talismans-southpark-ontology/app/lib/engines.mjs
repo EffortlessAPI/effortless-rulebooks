@@ -417,7 +417,19 @@ class PostgresEngine {
     return result.rows.map((row) => Object.fromEntries(wanted.map((f) => [f, normalize(row[f], table.byName[f].datatype)])));
   }
 
+  // Every view, read for the rows as they are. Readings that overlap, for the same rows, are one reading: the street asks every few
+  // seconds, the graph and the header ask too, and each used to read every view again. With the database slow (a busy machine), the
+  // readings took longer than the pages wait between asking, so they piled up and a page showed a change a quarter of a minute late
+  // (2026-12-13). Nothing is kept: when the reading ends it is gone, and the next asking reads the views again.
   async answers() {
+    const at = this.ws.version;
+    if (this.reading && this.reading.at === at) return this.reading.rows;
+    const rows = this.readViews();
+    this.reading = { at, rows };
+    try { return await rows; } finally { if (this.reading && this.reading.rows === rows) this.reading = null; }
+  }
+
+  async readViews() {
     await this.sync();
     const names = await this.mapping();
     const started = Date.now();

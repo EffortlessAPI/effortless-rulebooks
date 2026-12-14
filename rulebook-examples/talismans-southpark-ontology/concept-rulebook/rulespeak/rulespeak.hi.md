@@ -33,13 +33,18 @@ _This ontology in the concept form: a table of individuals, a table per class, a
 | **Person** | The class Person: one row per individual that belongs to it. Its label and place are its ERBTables row. | — |
 | Thing | एक परिभाषित विशेषता। | _The individual's row in Things._ |
 | Is Asserted | तब सत्य, जब एक खाली स्ट्रिंग। | _True when a fact states it is a Person. False when only a property's domain or range implies it: such a row follows from the facts and is not added by hand._ |
+| has Favorite Color | एक परिभाषित विशेषता। | _has favorite color: the one current value. A property of the ontology; its other attributes are its ERBFields row._ |
+| has Address | एक परिभाषित विशेषता। | _has address: the one current value. A property of the ontology; its other attributes are its ERBFields row._ |
+| is Juggler | तब सत्य, जब एक खाली स्ट्रिंग। | _is juggler: the one current value. A property of the ontology; its other attributes are its ERBFields row._ |
 
 <details open>
 <summary>उदाहरण डेटा</summary>
 
-| Is Asserted |
-|---|
-| true |
+| Is Asserted | has Favorite Color | has Address | is Juggler |
+|---|---|---|---|
+| false | — | 101 Main St | — |
+| false | — | 102 Main St | — |
+| true | royalblue | 102 Main St | — |
 
 </details>
 
@@ -55,6 +60,7 @@ _This ontology in the concept form: a table of individuals, a table per class, a
 | Is Asserted |
 |---|
 | false |
+| true |
 
 </details>
 
@@ -134,6 +140,12 @@ _This ontology in the concept form: a table of individuals, a table per class, a
 
 | पद | विवरण | व्याख्यात्मक टिप्पणी |
 |------|-------------|-------------------|
+| **is Sibling of** | is sibling of: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row. | — |
+| Subject | एक परिभाषित विशेषता। | _Who the fact is about. The table it links to is the property's domain: a class's table, or Things for any thing._ |
+| Object | एक परिभाषित विशेषता। | _What it links to. The table it links to is the property's range: a class's table, or Things for any thing._ |
+
+| पद | विवरण | व्याख्यात्मक टिप्पणी |
+|------|-------------|-------------------|
 | **Portrait** | The page's Fandom portraits, including those for characters a reader may add. | — |
 | Display Name | एक परिभाषित विशेषता। | _The name on the portrait's Fandom page._ |
 | Page | एक परिभाषित विशेषता। | _The Fandom page credited for the portrait._ |
@@ -170,6 +182,8 @@ _ƒ परिकलित स्तंभ को चिह्नित करत
 | Is User Addable | तब सत्य, जब एक खाली स्ट्रिंग। | _For a property: Offered in the page's Add fact form._ |
 | Is Symmetric | तब सत्य, जब एक खाली स्ट्रिंग। | _For a property: The symmetric rule makes this link true in both directions._ |
 | Is Transitive | तब सत्य, जब एक खाली स्ट्रिंग। | _For a property: The transitive rule carries this link along itself: when A has it to B and B has it to C, A has it to C (owl:TransitiveProperty)._ |
+| Is Out of Ontology | तब सत्य, जब एक खाली स्ट्रिंग। | _For a property: The property has been taken out of this town's ontology. Its stated facts are kept but none is in effect: no rule reads them and the pages do not offer it. Blank (as a property added anywhere is) means it is in._ |
+| Pick Group | एक परिभाषित विशेषता। | _For a property: The group of the town's pop-up this property is listed under (the town's PickGroups table; a property an AI adds leaves it blank and is listed under Other)._ |
 | Value Node Label | एक परिभाषित विशेषता। | _For a property: The small label under a value node for this property: 'role value' or 'number value'._ |
 | Current Value Wording | एक परिभाषित विशेषता। | _For a property: How the Add fact form names a replaced value, as in 'Stan now has grade level 5'._ |
 | Input Name | एक परिभाषित विशेषता। | _For a property: How the integer check names this property's value, as in 'for grade level'._ |
@@ -184,11 +198,11 @@ _ƒ परिकलित स्तंभ को चिह्नित करत
 <details open>
 <summary>उदाहरण डेटा</summary>
 
-| Table Name | Description | Is Meta Table | Is Tenant Scoped | Tenant Parent Field | Sort Order | Label | Sub Class of | Is User Addable | Is Symmetric | Is Transitive | Value Node Label | Current Value Wording | Input Name | Record Kind | Record Order | Inverse of | Sub Property of | Chain First | Chain Second | Disjoint With |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Things | Every individual of the ontology (owl:Thing). A class's table lists the individuals that belong to it. | false | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
-| Person | The class Person: one row per individual that belongs to it. Its label and place are its ERBTables row. | false | — | — | 8 | Person | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
-| School | The class School: one row per individual that belongs to it. Its label and place are its ERBTables row. | false | — | — | 9 | School | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| Table Name | Description | Is Meta Table | Is Tenant Scoped | Tenant Parent Field | Sort Order | Label | Sub Class of | Is User Addable | Is Symmetric | Is Transitive | Is Out of Ontology | Pick Group | Value Node Label | Current Value Wording | Input Name | Record Kind | Record Order | Inverse of | Sub Property of | Chain First | Chain Second | Disjoint With |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Things | Every individual of the ontology (owl:Thing). A class's table lists the individuals that belong to it. | false | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| Person | The class Person: one row per individual that belongs to it. Its label and place are its ERBTables row. | false | — | — | 8 | Person | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| School | The class School: one row per individual that belongs to it. Its label and place are its ERBTables row. | false | — | — | 9 | School | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
 
 </details>
 
@@ -205,6 +219,8 @@ _ƒ परिकलित स्तंभ को चिह्नित करत
 | Is User Addable | तब सत्य, जब एक खाली स्ट्रिंग। | _For a property: Offered in the page's Add fact form._ |
 | Is Symmetric | तब सत्य, जब एक खाली स्ट्रिंग। | _For a property: The symmetric rule makes this link true in both directions._ |
 | Is Transitive | तब सत्य, जब एक खाली स्ट्रिंग। | _For a property: The transitive rule carries this link along itself: when A has it to B and B has it to C, A has it to C (owl:TransitiveProperty)._ |
+| Is Out of Ontology | तब सत्य, जब एक खाली स्ट्रिंग। | _For a property: The property has been taken out of this town's ontology. Its stated facts are kept but none is in effect: no rule reads them and the pages do not offer it. Blank (as a property added anywhere is) means it is in._ |
+| Pick Group | एक परिभाषित विशेषता। | _For a property: The group of the town's pop-up this property is listed under (the town's PickGroups table; a property an AI adds leaves it blank and is listed under Other)._ |
 | Sort Order | एक परिभाषित विशेषता। | _For a property: Position in the Add fact form's property list._ |
 | Value Node Label | एक परिभाषित विशेषता। | _For a property: The small label under a value node for this property: 'role value' or 'number value'._ |
 | Current Value Wording | एक परिभाषित विशेषता। | _For a property: How the Add fact form names a replaced value, as in 'Stan now has grade level 5'._ |
@@ -220,11 +236,11 @@ _ƒ परिकलित स्तंभ को चिह्नित करत
 <details open>
 <summary>उदाहरण डेटा</summary>
 
-| Field Name | Field Type | Datatype | Is Primary Key | Description | Label | Is User Addable | Is Symmetric | Is Transitive | Sort Order | Value Node Label | Current Value Wording | Input Name | Record Kind | Record Order | Inverse of | Sub Property of | Chain First | Chain Second | Disjoint With |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| ThingId | raw | string | true | Key of the thing; also its local name in the model namespace. | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
-| Label | raw | string | false | The name the page shows. | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
-| SortOrder | raw | integer | false | Position in the cast. | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| Field Name | Field Type | Datatype | Is Primary Key | Description | Label | Is User Addable | Is Symmetric | Is Transitive | Is Out of Ontology | Pick Group | Sort Order | Value Node Label | Current Value Wording | Input Name | Record Kind | Record Order | Inverse of | Sub Property of | Chain First | Chain Second | Disjoint With |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| ThingId | raw | string | true | Key of the thing; also its local name in the model namespace. | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| Label | raw | string | false | The name the page shows. | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| SortOrder | raw | integer | false | Position in the cast. | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
 
 </details>
 
@@ -243,6 +259,8 @@ _ƒ परिकलित स्तंभ को चिह्नित करत
 - **has age** ठीक एक **thing** का संदर्भ देता है
 - **is grandparent of** ठीक एक **thing** का संदर्भ देता है
 - **is ancestor of** ठीक एक **thing** का संदर्भ देता है
+- **is sibling of** ठीक एक **person** का संदर्भ देता है
+- **is sibling of** ठीक एक **thing** का संदर्भ देता है
 - **ERB table** एक **ERB table** का संदर्भ दे सकता है
 - **ERB table** एक **portrait** का संदर्भ दे सकता है
 - **ERB field** एक **ERB table** का संदर्भ दे सकता है
@@ -279,6 +297,8 @@ _प्रवर्तनकारी नियम बताते हैं क
 - is grandparent of को अपने “object” के रूप में ठीक एक “thing” का संदर्भ देना **अनिवार्य** है।
 - is ancestor of को अपने “subject” के रूप में ठीक एक “thing” का संदर्भ देना **अनिवार्य** है।
 - is ancestor of को अपने “object” के रूप में ठीक एक “thing” का संदर्भ देना **अनिवार्य** है।
+- is sibling of को अपने “subject” के रूप में ठीक एक “person” का संदर्भ देना **अनिवार्य** है।
+- is sibling of को अपने “object” के रूप में ठीक एक “thing” का संदर्भ देना **अनिवार्य** है।
 - portrait को display name, page, image और sort order रखना **अनिवार्य** है।
 
 ## 4 परिभाषात्मक नियम

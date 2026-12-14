@@ -11,12 +11,13 @@
   const { esc, nameKinds, isMeta } = window.RulebookAdmin;
   const params = new URLSearchParams(location.search);
   const form = params.get('form') || '';
-  const live = params.has('live');
-  // The two files, where the app serves them; &live is the concept rulebook of the live rows.
+  // The rulebook of the rows here, unsaved changes included, is what the page shows; ?saved shows the file as it is saved.
+  const live = !params.has('saved');
+  // Each form's rulebook, as the rows here make it and as its file is saved, where the app serves them.
   const FORMS = {
-    ontology: { file: '/rulebook/effortless-rulebook.json' },
+    ontology: { file: '/rulebook/effortless-rulebook.json', live: '/api/rulebook.json' },
     concept: { file: '/concept-rulebook/talismans-southpark-ontology-concepts.json', live: '/api/concepts/rulebook.json' },
-    sdlaf: { file: '/sdlaf-rulebook/talismans-southpark-sdlaf-rulebook.json' },
+    sdlaf: { file: '/sdlaf-rulebook/talismans-southpark-sdlaf-rulebook.json', live: '/api/model/rulebook.json' },
   };
   // The header every page wears: the four tabs, Save, the engine, and More for this file's form.
   const H = window.RulebookAdmin.header({ el: $('app-header'), step: 0, form: FORMS[form] ? form : 'ontology' });
@@ -160,10 +161,13 @@
     for (const el of document.querySelectorAll('[data-text]')) el.textContent = T(el.dataset.text);
     const f = FORMS[form];
     if (!f) throw new Error(`There is no rulebook file for the form ${JSON.stringify(form)}`);
-    if (live && !f.live) throw new Error(`The ${form} form has no live file`);
     const src = live ? f.live : f.file;
     document.body.classList.toggle('concepts', form === 'concept');
     document.title = $('heading').textContent = T(`jsonfile-heading-${form}${live ? '-live' : ''}`);
+    const other = new URLSearchParams(location.search);
+    if (live) other.set('saved', ''); else other.delete('saved');
+    $('other').href = `${location.pathname}?${other.toString().replace(/saved=(&|$)/, 'saved$1')}`;
+    $('other').textContent = T(live ? 'jsonfile-show-saved' : 'jsonfile-show-live');
     $('about').textContent = T(live ? 'jsonfile-about-live' : 'jsonfile-about');
     $('raw').href = src;
     nameKinds(T, texts);
