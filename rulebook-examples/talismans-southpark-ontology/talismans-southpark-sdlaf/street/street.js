@@ -145,12 +145,12 @@
     const houses = plan.households.map((h, i) => { const n = h.members.length + guests[i].length, z = houseSize(n); return { ...h, guests: guests[i], w: z.w, top: z.top, up: z.top + 32, floor: z.top + 84, inX: Math.min(60, z.w / 2 - 34) }; });
     let x = 40;
     houses.forEach((h, i) => { const all = [...h.members, ...h.guests]; h.i = i; h.x = x; h.cx = x + h.w / 2; x += h.w + 30; h.spots = Object.fromEntries(all.map((m, j) => [m, { x: h.cx + (j - (all.length - 1) / 2) * Math.min(56, (h.w - 44) / Math.max(1, all.length)), y: LAWN_Y }])); });
-    // The stop's words stand in the row as one more house, as wide as a small one, so they never cover a house.
-    const words = stopWords ? { x, w: wordsClosed ? 44 : 176 } : null;
-    if (words) x += words.w + 30;
     // To the right of the houses, a playground of the street's own (the school's are at the schools): the friends who go to a school come here after it, and play.
     const park = { x0: x, k: 1.1, w: 150 * 1.1 };
     x += park.w + 110;         // (and room beside it for the juggler)
+    // The stop's words stand at the far right of the row, after the park, with room of their own so they never cover a house (owner, 2026-12-13: "on the far right of the screen. with an x").
+    const words = stopWords ? { x, w: wordsClosed ? 44 : 176 } : null;
+    if (words) x += words.w + 30;
     const row1End = x + 10;
     x = 70;                           // the second row starts further in: there is an alley at the side of every building, where the children cross over
     // The street's other structures, in the cast's order: a school has a playground beside it, a plain building has none.
