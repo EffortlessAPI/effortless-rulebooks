@@ -87,6 +87,8 @@ const owl = createOwl({ ws, concepts });
 // The model's rows are her facts as of the ontology's last change (town.level()); the same
 // engines compute them, from the model's own generated code and database.
 const model = new Workspace(SDLAF_FILE);
+// What the street can draw (FactPatterns kind features) is the picture's, not the town's: no unsaved change, no part of a version.
+model.apart = new Set(patterns(model).of('features').map((p) => p.TableName));
 // A page is read from disk at every visit, but a running app holds its rulebooks as they were when it started: a page made after that asks for words (PageTexts)
 // the app never had, and stops with "no page text" (owner, 2026-12-13, the third time). The words a running app lacks are taken from the rulebook file itself, read
 // again when the file changes; the words it has (and any a reader changed) are never replaced.

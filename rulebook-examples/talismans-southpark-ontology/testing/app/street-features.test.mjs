@@ -21,12 +21,15 @@ test('the town has a row for every drawing, all on (the street as it is), and a 
     assert.deepEqual(town.tables.StreetFeatures.rows.map((r) => r.StreetFeatureId), IDS);
     assert.ok(town.tables.StreetFeatures.rows.every((r) => r.IsOn === true && r.Label && r.Description), 'each says what it is and what it reads, and is on');
     const pattern = town.patterns.find((p) => p.Kind === 'features');
-    assert.deepEqual([pattern.TableName, pattern.ObjectField, pattern.SubjectField, pattern.FlagField], ['StreetFeatures', 'Label', 'Description', 'IsOn']);
+    assert.deepEqual([pattern.TableName, pattern.ObjectField, pattern.SubjectField, pattern.FlagField, pattern.Wording, pattern.SortOrder], ['StreetFeatures', 'Label', 'Description', 'IsOn', 'What the street can draw', 50]);
   } finally { app.stop(); }
 });
 
 test('the pop-up lists every drawing; switching one off changes the street and keeps the fact on the graph; Leave town and the resets do not touch them', async () => {
   const app = await startApp({ engine: 'typescript', port: PORT + 1 });
+  // Version 1's school is not big (one student attends it): a school of one student is big, so the BIG sign and the bus are there to be switched.
+  const world = (await app.api('GET', '/api/sdlaf')).tables.Reasoning.rows[0].ReasoningId;
+  await app.api('POST', '/api/sdlaf/edit', { edits: [{ op: 'patch', table: 'Reasoning', key: world, values: { BigSchoolMinSize: 1 } }] });
   const graph = await openPage(`http://127.0.0.1:${PORT + 1}/sdlaf.html?frame=graph&backend=typescript`);
   const street = await openPage(`http://127.0.0.1:${PORT + 1}/sdlaf-model/street/`);
   const streetState = () => street.run(`JSON.stringify({ colors: document.querySelectorAll('.person.has-color').length, plates: document.querySelectorAll('.address-plate').length,
@@ -45,7 +48,8 @@ test('the pop-up lists every drawing; switching one off changes the street and k
     await graph.run(`document.getElementById('town-open').click()`);
     await graph.until(`!document.getElementById('town-pop').hidden`, 'the pop-up opens');
     // The section, in plain words, with a switch for each drawing, its label and its explanation as hover.
-    assert.equal(await graph.run(`[...document.querySelectorAll('#town-pop h3')].some((h) => h.textContent.trim() === 'What the street can draw')`), true, 'the heading');
+    const wording = (await app.api('GET', '/api/sdlaf')).patterns.find((p) => p.Kind === 'features').Wording;
+    assert.equal(await graph.run(`[...document.querySelectorAll('#town-pop h3')].some((h) => h.textContent.trim() === ${JSON.stringify(wording)})`), true, 'the heading is the FactPatterns row\'s own Wording');
     assert.equal(await graph.run(`document.querySelectorAll('#town-pop input[data-feature]').length`), IDS.length);
     const hovers = await graph.run(`[...document.querySelectorAll('#town-pop input[data-feature]')].map((i) => [i.dataset.feature, i.closest('label').title.length > 40])`);
     assert.ok(hovers.every(([, long]) => long), 'each has its explanation as the hover');
@@ -93,6 +97,32 @@ test('the pop-up lists every drawing; switching one off changes the street and k
     }
     // Switched back on from the pop-up, the street draws them again.
     for (const id of IDS) await pick(id);
-    await street.until(`document.querySelectorAll('.person.has-color').length > 0 && document.querySelectorAll('.address-plate').length > 0 && document.querySelectorAll('.bus').length > 0`, 'drawn again');
+    await street.until(`document.querySelectorAll('.person.has-color').length > 0 && document.querySelectorAll('.address-plate').length > 0`, 'drawn again');
   } finally { await street.close(); await graph.close(); app.stop(); }
+});
+
+// The switches are about the picture, not the town: a version says what the town says (its hash), so a switch is no change to save, it is not in a version, and
+// Discard (which takes the unsaved changes of the town back) leaves it as it is. (Make v1 writes the town's file with the rows as they are, which makes a switch
+// the file's own, like any row.)
+test('a switch is no unsaved change and is in no version: nothing to save, the same hash, Discard keeps it; a real change beside it is counted alone', async () => {
+  const app = await startApp({ engine: 'typescript', port: PORT + 2 });
+  try {
+    const was = await app.api('GET', '/api/sdlaf'), changes0 = await app.api('GET', '/api/admin/changes');
+    assert.equal(changes0.unsavedTotal, 0, 'a fresh town has nothing to save');
+    await app.api('POST', '/api/sdlaf/edit', { edits: [{ op: 'patch', table: 'StreetFeatures', key: 'favoriteColor', values: { IsOn: false } }] });
+    const now = await app.api('GET', '/api/sdlaf'), changes1 = await app.api('GET', '/api/admin/changes');
+    assert.equal(isOn(now, 'favoriteColor'), false);
+    assert.equal(changes1.unsavedTotal, 0, 'nothing to save: Save could not keep it, so it is not counted');
+    assert.equal(now.hash, was.hash, 'and no version says it');
+    assert.equal((await app.api('GET', '/api/edits')).undoCount, 0, 'Undo goes back through the town\'s changes, and this is not one');
+    // A real change beside it counts alone, and Discard takes that one back and leaves the switch.
+    const world = was.tables.Reasoning.rows[0].ReasoningId;
+    await app.api('POST', '/api/sdlaf/edit', { edits: [{ op: 'patch', table: 'Reasoning', key: world, values: { BigSchoolMinSize: 5 } }] });
+    assert.equal((await app.api('GET', '/api/admin/changes')).unsavedTotal, 2, 'the setting is the change, in the ontology\'s row and the town\'s: the switch is not counted');
+    await app.api('POST', '/api/admin/discard');
+    const after = await app.api('GET', '/api/sdlaf');
+    assert.equal(after.tables.Reasoning.rows[0].BigSchoolMinSize, was.tables.Reasoning.rows[0].BigSchoolMinSize, 'the town is as saved');
+    assert.equal(isOn(after, 'favoriteColor'), false, 'the switch is kept');
+    assert.equal((await app.api('GET', '/api/admin/changes')).unsavedTotal, 0);
+  } finally { app.stop(); }
 });

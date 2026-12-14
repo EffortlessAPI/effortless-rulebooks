@@ -772,7 +772,7 @@
     if (!pop.querySelector('#definitions')) {
       pop.innerHTML = `<h3>${esc(T('town-resets-title'))}</h3><div class="town-resets" id="town-resets"></div>` +
         `<h3>${esc(T('town-properties-title'))}</h3><ul id="definitions" class="rules rows definitions"></ul>` +
-        (kind('features').length ? `<h3 title="${esc(T('town-features-note'))}">${esc(T('town-features-title'))}</h3><ul id="features" class="rules rows definitions features"></ul>` : '') +
+        (kind('features').length ? `<h3 title="${esc(T('town-features-note'))}">${esc(kind('features')[0].Wording)}</h3><ul id="features" class="rules rows definitions features"></ul>` : '') +
         `<div class="town-rules-slot"></div>` +
         `<p class="town-leave"><button type="button" id="leave-town" class="small danger" title="${esc(T('leave-town-title'))}">${esc(T('leave-town'))}</button></p>`;
       pop.querySelector('.town-rules-slot').append(document.querySelector('.rulebox'));
