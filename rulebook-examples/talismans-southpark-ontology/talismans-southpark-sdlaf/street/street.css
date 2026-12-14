@@ -146,8 +146,11 @@ html.in-frame .scene-tools { right: 54px; }
 .gear { position: relative; flex: none; width: 34px; height: 34px; padding: 0; display: grid; place-items: center; border-radius: 50%; background: #fff; border: 1.5px solid #1c2a3a; color: #1c2a3a; box-shadow: 0 2px 6px rgb(0 0 0 / 0.2); cursor: pointer; }
 .gear[hidden] { display: none; }
 .gear:hover, .gear[aria-expanded="true"] { background: #1c2a3a; color: #fff; }
-.gear-dot { position: absolute; top: -2px; right: -2px; width: 9px; height: 9px; border-radius: 50%; background: #e0a100; border: 1.5px solid #fff; }
-.gear-dot[hidden] { display: none; }
+.gear-count { position: absolute; top: -6px; right: -6px; min-width: 17px; height: 17px; padding: 0 4px; box-sizing: border-box; border-radius: 999px; background: #c2410c; color: #fff; border: 1.5px solid #fff; font: 700 11px/14px Figtree, system-ui, sans-serif; font-style: normal; text-align: center; }
+.gear-count[hidden] { display: none; }
+.street-settings .ss-off { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: -2px 0 8px; padding: 7px 9px; border-radius: 10px; background: #fff1e6; border: 1px solid #f0b48a; color: #7c2d12; font-size: 12px; }
+.street-settings .ss-on { flex: none; padding: 5px 10px; border-radius: 999px; border: 0; background: #c2410c; color: #fff; font: 700 12px/1 Figtree, system-ui, sans-serif; cursor: pointer; }
+.street-settings .ss-on:hover { background: #9a3412; }
 .street-settings { position: absolute; z-index: 6; top: 52px; right: 54px; width: min(320px, calc(100% - 64px)); max-height: calc(100% - 64px); overflow: auto; padding: 10px 12px 10px; border-radius: 14px; background: #fff; color: #1c2a3a; border: 1px solid #c9d3dc; box-shadow: 0 18px 40px -14px rgb(0 0 0 / 0.45); font: 13px/1.35 Figtree, system-ui, sans-serif; }
 html:not(.in-frame) .street-settings { right: 10px; }
 .street-settings[hidden] { display: none; }

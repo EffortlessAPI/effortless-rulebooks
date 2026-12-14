@@ -40,7 +40,8 @@ test('the gear opens grouped settings; a feature switched off is not drawn and i
     await page.until(`window.street.plan().people.every((p) => !p.juggler)`, 'no juggler');
     assert.deepEqual(await saved(page), { v: 1, off: ['juggler'] }, 'remembered in this browser');
     assert.equal((await app.api('GET', '/api/admin/changes')).unsavedTotal, before, 'and nothing else: no unsaved change');
-    assert.equal(await page.run(`!document.querySelector('#street-gear .gear-dot').hidden`), true, 'the gear says something is off');
+    assert.equal(await page.run(`document.querySelector('#street-gear .gear-count').textContent`), '1', 'the gear says how many things are switched off');
+    assert.equal(await page.run(`document.querySelectorAll('#street-settings .ss-off .ss-on').length`), 1, 'and the panel says so, with one button to turn everything back on');
     assert.match(await page.run(`document.querySelector('#street-settings section .ss-count').textContent`), /2 of 3/);
     assert.equal(await page.run(`document.querySelector('#street-settings input[data-group-box="outAndAbout"]').indeterminate`), true, 'the group is mixed');
     assert.deepEqual(await page.run(`window.southparkStreet.features().off`), ['juggler']);
@@ -52,6 +53,14 @@ test('the gear opens grouped settings; a feature switched off is not drawn and i
     await page.until(`window.street && window.street.plan() && window.southparkStreet && window.southparkStreet.features().off.length`, 'reloaded');
     assert.deepEqual(await page.run(`window.southparkStreet.features().off`), ['juggler'], 'the choice is remembered');
 
+    // one press turns everything back on (the street is as it was, the badge goes)
+    await page.run(`window.southparkStreet.openSettings(true); true`);
+    await page.until(`document.querySelector('#street-settings .ss-on')`, 'the button that turns everything back on');
+    await page.run(`document.querySelector('#street-settings .ss-on').click()`);
+    await page.until(`window.southparkStreet.features().off.length === 0 && document.querySelector('#street-gear .gear-count').hidden`, 'everything back on, no badge');
+    assert.equal(await saved(page), null);
+    await page.run(`window.southparkStreet.setFeatures({ off: ['juggler'] })`);
+    await page.until(`window.southparkStreet.features().off.length === 1`, 'one off again');
     // None, All, a group and Reset
     await page.run(`window.southparkStreet.openSettings(true); document.querySelector('#street-settings [data-none]').click()`);
     await page.until(`window.southparkStreet.features().on.length === 0`, 'none');
