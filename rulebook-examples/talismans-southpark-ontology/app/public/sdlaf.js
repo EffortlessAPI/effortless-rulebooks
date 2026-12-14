@@ -614,12 +614,14 @@
       kind('pending').filter((p) => w[p.ObjectField] > 0).map((p) => `<div class="alarm pending">${townCount(p.ObjectField, esc(T('incomplete-note', { count: w[p.ObjectField], what: p.Wording })))}</div>`).join('');
 
     // Each rule is her checkbox, with what it concludes right now: one count per kind of conclusion it answers for.
+    const effectsOf = (p) => outcomes.filter((o) => F.rulesOf.get(o.FactPatternId).includes(p)).map((o) => {
+      const count = counted.get(o.FactPatternId), n = count ? w[count.name] : null;
+      return `<span class="effect${o.Kind === 'contradiction' ? ' clash' : ''}${n > 0 ? ' some' : ''}" title="${esc(count ? count.description : '')}">${n === null ? '' : `<b>${townCount(count.name, esc(n))}</b> `}${esc(classText(o))}</span>`;
+    }).join('');
+    ruleEffectsOf = effectsOf;
     const ruleRow = (p) => {
       const f = fields.find((x) => x.name === p.ObjectField);
-      const effects = outcomes.filter((o) => F.rulesOf.get(o.FactPatternId).includes(p)).map((o) => {
-        const count = counted.get(o.FactPatternId), n = count ? w[count.name] : null;
-        return `<span class="effect${o.Kind === 'contradiction' ? ' clash' : ''}${n > 0 ? ' some' : ''}" title="${esc(count ? count.description : '')}">${n === null ? '' : `<b>${townCount(count.name, esc(n))}</b> `}${esc(classText(o))}</span>`;
-      }).join('');
+      const effects = effectsOf(p);
       // Its hover: what the rule does, and (beside a stop) the relationships it touches: the ERBTables rows where its AxiomColumn is set.
       const touches = PANEL && !isBlank(p.AxiomColumn) ? table('ERBTables').rows.filter((r) => String(p.AxiomColumn).split(/,\s*/).some((c) => !isBlank(r[c]) && r[c] !== false)).map((r) => r.OntologyLabel || r.TableName) : [];
       const hover = `${T('pick-kind-rule', { field: `${worldTable().name}.${p.ObjectField}` })} · ${f.description}${touches.length ? ` · ${T('town-reads', { what: touches.join(', ') })}` : ''}${templateLine('rule', p.Property)}`;
@@ -792,29 +794,146 @@
   }
   // What a relationship needs, from rows: the rules whose AxiomColumn is set on the relationship's axiom row (its ERBTables row; for a property with no table of its own,
   // its OtherProperties row) and that are IsRequired (Inverse for a child link, Symmetric for a friend link). A rule that only enriches is not needed.
-  let ruleChipOf = null, resetsCache = null;
+  let ruleChipOf = null, ruleEffectsOf = null, resetsCache = null;
   const axiomRowOf = (d) => {
     const link = kind('link').find((p) => p.Property === d.id) || kind('record').find((p) => p.Property === d.id);
     if (link) return erbTable(link.TableName);
+    // A relationship the town concludes and never states (is grandparent of): the ERBTables row named for it.
+    const named = table('ERBTables').rows.find((r) => r.OntologyLabel === d.id);
+    if (named) return named;
+    // A property with no table of its own (an other fact): the town implements only its symmetry (its domain and range are her ontology's, not a rule the town runs on it).
     const op = kind('properties').length ? table(kind('properties')[0].TableName).rows.find((r) => String(r[table(kind('properties')[0].TableName).key]) === d.id) : null;
-    return op || null;
+    return op ? { IsSymmetric: op.IsSymmetric } : null;
   };
   const rulesTouching = (row) => kind('switch').filter((s) => !isBlank(s.AxiomColumn) && String(s.AxiomColumn).split(/,\s*/).some((c) => row && !isBlank(row[c]) && row[c] !== false));
   const needsOf = (d) => rulesTouching(axiomRowOf(d)).filter((s) => s.IsRequired === true);
   // Which templates a pick is in (the ScenarioPicks rows and the template's PicksDefault, read with the resets): a hover line.
   const templatesOf = (pickKind, key) => (resetsCache || []).filter((r) => { const row = r.picks.find((x) => x.kind === pickKind && x.pick === key); return row ? row.on : r.picksDefault === true; }).map((r) => r.label);
   const templateLine = (pickKind, key) => { if (!resetsCache) return ''; const names = templatesOf(pickKind, key); return ` · ${names.length ? T('town-in-templates', { names: names.join(', ') }) : T('town-in-no-template')}`; };
-  function relationshipChip(d) {
-    const needed = needsOf(d), missing = d.on ? needed.filter((s) => !world()[s.ObjectField]) : [];
-    const tag = missing.length ? `<small class="needs" title="${esc(T('town-needs-title', { rules: missing.map((s) => s.Wording).join(', '), what: d.label }))}">${esc(T('town-needs', { rules: missing.map((s) => s.Wording).join(', ') }))}</small>` : '';
-    const hover = `${defineProperty(d)}${needed.length ? ` · ${T('town-needs-hover', { rules: needed.map((s) => s.Wording).join(', ') })}` : ''}${templateLine('relationship', d.id)}`;
-    return `<li data-light="rel:${esc(d.id)}"><label class="row" title="${esc(hover)}"><input type="checkbox" data-define="${esc(d.id)}" ${d.on ? 'checked' : ''}><span><span class="rule-name">${esc(d.label)}</span>${tag}</span></label></li>`;
+  // ------------------------------------------------------------------------------------------------------------------------------------------
+  // The picks are three kinds of thing that LOOK different and are CONNECTED (owner, 2026-12-13: "the RULES and properties and classes are all totally mixed together ...
+  // Inverse is a parent of certain property. Symmetry of others. Transitive of others ... Big School and the subclass and its properties"): a LINK (a relationship: a round
+  // pill), a RULE (a square tab with a glyph and one line naming the links it acts on) and a CLASS the town works out (a dashed equation). Every connection is read from rows,
+  // never listed twice: a rule acts on the links whose axiom row (ERBTables, or the OtherProperties row of a property with no table) has the rule's AxiomColumn set, and the
+  // other end of its line is the value in that cell; a class reads what its ERBFields OWL definition names; what no column can say is a PickLinks row.
+  const AXIOM_WORD = { InverseLabel: 'inverse', SubPropertyOf: 'sub', DisjointWith: 'disjoint', ChainOf: 'chain' };
+  const relPick = (id) => `rel:${id}`;
+  const patternOf = (pickId) => [...kind('switch'), ...kind('defined')].find((x) => x.FactPatternId === pickId) || null;
+  const fieldOfPattern = (p) => (p.Kind === 'switch' ? p.ObjectField : p.SwitchField);
+  const axiomCols = (p) => String(p.AxiomColumn || '').split(/,\s*/).filter(Boolean);
+  const setCell = (row, c) => row && !isBlank(row[c]) && row[c] !== false;
+  const labelOfRel = (id) => definitions().find((d) => d.id === id)?.label ?? id;
+  // A table that holds several links (Parenthoods: is parent of, is child of) has ONE axiom row, named for its first link (OntologyLabel): that link is what a rule acts
+  // on, and the others (the inverse, the broader property, the one it is disjoint with, the links a chain is made of) are the other ends of its line.
+  const isPrimary = (d) => { const row = axiomRowOf(d); return !row || isBlank(row.OntologyLabel) || row.OntologyLabel === d.id; };
+  const governedBy = (p) => definitions().filter((d) => isPrimary(d) && axiomCols(p).some((c) => setCell(axiomRowOf(d), c)));
+  const otherEnds = (p, d) => { const row = axiomRowOf(d), out = []; for (const c of axiomCols(p)) if (setCell(row, c) && typeof row[c] === 'string') for (const id of row[c].split(/,\s*/)) if (definitions().some((x) => x.id === id)) out.push(id); return out; };
+  const touchesOf = (p) => { const ids = new Set(); for (const d of governedBy(p)) { ids.add(d.id); for (const id of otherEnds(p, d)) ids.add(id); } return ids; };
+  const governingOf = (d) => kind('switch').filter((p) => touchesOf(p).has(d.id));
+  const pickLinkRows = () => kind('pickLinks').flatMap((pl) => table(pl.TableName).rows.map((r) => ({ from: r[pl.SubjectField], to: r[pl.ObjectField], relation: r[pl.PropertyField], required: r.IsRequired === true })));
+  // A pick named in a PickLinks row: a pattern id, a relationship id (the pick `rel:<id>`), or a class name (not a pick: null).
+  const asPick = (x) => (patternOf(x) ? x : definitions().some((d) => d.id === x) ? relPick(x) : null);
+  const isPickOn = (pickId) => { if (pickId.startsWith('rel:')) return !!definitions().find((d) => d.id === pickId.slice(4))?.on; const p = patternOf(pickId); return !!(p && world()[fieldOfPattern(p)]); };
+  const pickLabel = (pickId) => (pickId.startsWith('rel:') ? labelOfRel(pickId.slice(4)) : patternOf(pickId) ? (patternOf(pickId).Kind === 'switch' ? patternOf(pickId).Wording : className(patternOf(pickId))) : pickId);
+  // What a pick cannot work without (transitively): the required rule of a link (IsRequired on the rule), and the PickLinks that are required.
+  function requiredOf(pickId, seen = new Set()) {
+    if (seen.has(pickId)) return [];
+    seen.add(pickId);
+    const direct = [];
+    if (pickId.startsWith('rel:')) { const d = definitions().find((x) => x.id === pickId.slice(4)); if (d) for (const r of needsOf(d)) direct.push(r.FactPatternId); }
+    for (const r of pickLinkRows()) if (r.from === pickId && r.required) { const t = asPick(r.to); if (t) direct.push(t); }
+    const out = new Set();
+    for (const t of direct) { out.add(t); for (const u of requiredOf(t, seen)) out.add(u); }
+    return [...out];
   }
+  const allPicks = () => [...definitions().map((d) => relPick(d.id)), ...kind('switch').map((p) => p.FactPatternId), ...kind('defined').filter((p) => !isBlank(p.SwitchField)).map((p) => p.FactPatternId)];
+  // Who holds a pick on: the ticked picks that need it. A pick that is held cannot be switched off (it is locked, and says by whom).
+  const heldBy = (pickId) => allPicks().filter((x) => x !== pickId && isPickOn(x) && requiredOf(x).includes(pickId));
+  // What a pick is connected to, either way (the set that stays lit when it is pointed at).
+  function relatedOf(pickId) {
+    const out = new Set();
+    const add = (x) => { if (x && x !== pickId) out.add(x); };
+    if (pickId.startsWith('rel:')) {
+      const d = definitions().find((x) => x.id === pickId.slice(4));
+      for (const r of governingOf(d)) { add(r.FactPatternId); for (const id of touchesOf(r)) add(relPick(id)); }
+    } else {
+      const p = patternOf(pickId);
+      if (p?.Kind === 'switch') for (const id of touchesOf(p)) add(relPick(id));
+      if (p?.Kind === 'defined') {
+        const f = erbField(p.TableName, p.FlagField);
+        if (f?.OnProperty && definitions().some((x) => x.id === f.OnProperty)) add(relPick(f.OnProperty));
+        if (f?.SomeValuesFrom) add(kind('defined').find((x) => x.ObjectClass === f.SomeValuesFrom)?.FactPatternId);
+      }
+    }
+    for (const r of pickLinkRows()) { if (r.from === pickId) add(asPick(r.to)); if (asPick(r.to) === pickId) add(asPick(r.from)); }
+    return [...out];
+  }
+  // The line of a rule, built from the rows it acts on: "is parent of ⇄ is child of", "is friend of ↔", "is grandparent of = is parent of ∘ is parent of".
+  function ruleSentence(p) {
+    const glyph = p.RuleGlyph || '•', cols = axiomCols(p), links = governedBy(p);
+    if (!links.length) {
+      const col = cols[0], fields = col ? table('ERBFields').rows.filter((r) => setCell(r, col)) : [];
+      return fields.map((r) => `${r.TypeOf} ${glyph} ${r[col]}`).join('; ');
+    }
+    return links.map((d) => {
+      const row = axiomRowOf(d), first = cols.find((c) => setCell(row, c)), v = row[first];
+      if (first === 'ChainOf') return `${d.label} = ${String(v).split(/,\s*/).map(labelOfRel).join(' ∘ ')}`;
+      if (first === 'DomainClass' || first === 'RangeClass') return `${d.label} ${glyph} ${[row.DomainClass, row.RangeClass].filter((x) => !isBlank(x)).join(' → ')}`;
+      return typeof v === 'string' ? `${d.label} ${glyph} ${String(v).split(/,\s*/).map(labelOfRel).join(', ')}` : `${d.label} ${glyph}`;
+    }).join(' · ');
+  }
+  // The equation of a class the town works out, from its OWL definition (ERBFields) or, for a closed-world class with none, its note.
+  function classFormula(p) {
+    const f = erbField(p.TableName, p.FlagField);
+    if (!f || !f.TypeOf) return erbField(p.TableName, p.FlagField)?.OntologyNote ?? (table(p.TableName).fields.find((x) => x.name === p.FlagField)?.description ?? '');
+    const parts = [];
+    if (f.IntersectionOf) parts.push(f.IntersectionOf);
+    if (f.OnProperty) {
+      const n = f.MinCountFrom ? world()[String(f.MinCountFrom).split('.').pop()] : null;
+      parts.push(f.MinCountFrom ? `≥ ${n ?? ''} ${f.OnClass || ''} that ${labelOfRel(f.OnProperty)} it` : `${labelOfRel(f.OnProperty)} some ${f.SomeValuesFrom || ''}`);
+    }
+    return parts.join(' with ');
+  }
+  const heldNote = (pickId) => { const by = heldBy(pickId); return by.length ? T('pick-locked', { links: by.map(pickLabel).join(', ') }) : ''; };
+  function relationshipChip(d) {
+    const pick = relPick(d.id), needed = needsOf(d), missing = d.on ? needed.filter((s) => !world()[s.ObjectField]) : [], rules = governingOf(d);
+    const tag = missing.length ? `<small class="needs" title="${esc(T('town-needs-title', { rules: missing.map((s) => s.Wording).join(', '), what: d.label }))}">${esc(T('town-needs', { rules: missing.map((s) => s.Wording).join(', ') }))}</small>` : '';
+    const badges = rules.map((r) => `<i class="rule-badge${world()[r.ObjectField] ? ' on' : ''}" data-badge="${esc(r.FactPatternId)}" title="${esc(r.Wording)}">${esc(r.RuleGlyph || '•')}</i>`).join('');
+    const held = heldNote(pick);
+    const hover = `${defineProperty(d)}${needed.length ? ` · ${T('town-needs-hover', { rules: needed.map((s) => s.Wording).join(', ') })}` : ''}${held ? ` · ${held}` : ''}${templateLine('relationship', d.id)}`;
+    return `<li class="link-pill${held ? ' held' : ''}" data-pick="${esc(pick)}" data-related="${esc(relatedOf(pick).join(' '))}" data-light="rel:${esc(d.id)}"><label class="row" title="${esc(hover)}"><input type="checkbox" data-define="${esc(d.id)}" ${d.on ? 'checked' : ''}${held ? ' disabled' : ''}><span><span class="rule-name">${esc(d.label)}</span>${badges ? `<span class="badges">${badges}</span>` : ''}${tag}</span></label></li>`;
+  }
+  // A rule's tab: its switch, its glyph, its name, and the line that names the links it acts on (the effects it has now beside it).
+  function ruleTab(p, ghostOf = null) {
+    const pick = p.FactPatternId, sentence = ruleSentence(p), held = heldNote(pick);
+    if (ghostOf) return `<li class="rule-tab ghost" data-pick="${esc(pick)}" data-related="${esc(relatedOf(pick).join(' '))}" data-goto="${esc(pick)}" title="${esc(T('pick-ghost', { rule: p.Wording, links: ghostOf.join(', '), group: groupLabel(p.PickGroup) }))}"><span class="glyph">${esc(p.RuleGlyph || '•')}</span><b>${esc(p.Wording)}</b><span class="sentence">${esc(ghostOf.join(', '))}</span></li>`;
+    const f = worldTable().fields.find((x) => x.name === p.ObjectField);
+    const touches = governedBy(p).map((d) => d.label);
+    const hover = `${T('pick-kind-rule', { field: `${worldTable().name}.${p.ObjectField}` })} · ${f.description}${touches.length ? ` · ${T('town-reads', { what: touches.join(', ') })}` : ''}${held ? ` · ${held}` : ''}${templateLine('rule', p.Property)}`;
+    return `<li class="rule-tab${held ? ' held' : ''}" data-pick="${esc(pick)}" data-related="${esc(relatedOf(pick).join(' '))}" data-light="rule:${esc(p.Property)}" id="pick-${esc(pick.replace(/\W/g, '-'))}"><label class="row" title="${esc(hover)}"><input type="checkbox" data-rule="${esc(p.ObjectField)}" ${world()[p.ObjectField] ? 'checked' : ''}${held ? ' disabled' : ''}>` +
+      `<span class="glyph">${esc(p.RuleGlyph || '•')}</span><span class="rule-main"><b class="rule-name">${esc(p.Wording)}</b><span class="sentence">${esc(sentence)}</span></span><span class="effects">${ruleEffectsOf ? ruleEffectsOf(p) : ''}</span></label></li>`;
+  }
+  // A class the town works out: a dashed equation, with the number a class reads (the big-school minimum) kept where it is read.
   function definedChip(p, w) {
-    const f = erbField(p.TableName, p.FlagField), n = p.CountField ? w[p.CountField] : null;
-    return `<li data-light="class:${esc(p.ObjectClass)}"><label class="row" title="${esc(defineClass(p) + templateLine('defined', p.SwitchField))}"><input type="checkbox" data-rule="${esc(p.SwitchField)}" ${w[p.SwitchField] ? 'checked' : ''}>` +
-      `<span><span class="rule-name">${esc(className(p))}</span>${f?.OntologyNote ? `<small class="town-only" title="${esc(T('town-defined-town-only-hint'))}">${esc(T('town-defined-town-only'))}</small>` : ''}` +
-      `<span class="effects">${n === null ? '' : `<span class="effect${n > 0 ? ' some' : ''}"><b>${townCount(p.CountField, esc(n))}</b></span>`}</span></span></label></li>`;
+    const pick = p.FactPatternId, f = erbField(p.TableName, p.FlagField), n = p.CountField ? w[p.CountField] : null, held = heldNote(pick);
+    return `<li class="class-eq${held ? ' held' : ''}" data-pick="${esc(pick)}" data-related="${esc(relatedOf(pick).join(' '))}" data-light="class:${esc(p.ObjectClass)}" id="pick-${esc(pick.replace(/\W/g, '-'))}"><label class="row" title="${esc(defineClass(p) + (held ? ` · ${held}` : '') + templateLine('defined', p.SwitchField))}"><input type="checkbox" data-rule="${esc(p.SwitchField)}" ${w[p.SwitchField] ? 'checked' : ''}${held ? ' disabled' : ''}>` +
+      `<span class="glyph">≡</span><span class="rule-main"><b class="rule-name">${esc(className(p))}</b><span class="sentence">${esc(classFormula(p))}</span></span>${f?.OntologyNote && !f.TypeOf ? `<small class="town-only" title="${esc(T('town-defined-town-only-hint'))}">${esc(T('town-defined-town-only'))}</small>` : ''}` +
+      `<span class="effects">${n === null ? '' : `<span class="effect${n > 0 ? ' some' : ''}"><b>${townCount(p.CountField, esc(n))}</b></span>`}</span></label></li>`;
+  }
+  const groupLabel = (id) => { const g = kind('groups').flatMap((p) => table(p.TableName).rows.map((r) => ({ id: String(r[table(p.TableName).key]), label: r[p.ObjectField] }))).find((x) => x.id === id); return g ? g.label : T('town-group-other'); };
+  // Ticking or unticking a pick: ticking switches on everything it needs (a friend link brings Symmetric, Big school brings attends and Domain and range), in one change.
+  function togglePick(pickId, on) {
+    const edits = [], flags = {}, also = [];
+    const apply = (id, value, mainly) => {
+      if (id.startsWith('rel:')) { const d = definitions().find((x) => x.id === id.slice(4)); if (d && d.on !== value) { edits.push({ op: 'patch', table: d.t.name, key: d.id, values: { [d.p.FlagField]: value } }); if (!mainly) also.push(d.label); } return; }
+      const p = patternOf(id); if (!p) return;
+      const field = fieldOfPattern(p);
+      if (!!world()[field] !== value) { flags[field] = value; if (!mainly) also.push(pickLabel(id)); }
+    };
+    apply(pickId, on, true);
+    if (on) for (const r of requiredOf(pickId)) apply(r, true, false);
+    if (Object.keys(flags).length) edits.push({ op: 'patch', table: worldTable().name, key: worldKey(), values: flags });
+    return edit(edits).then(() => { if (also.length) say(T('town-also-on', { rules: also.join(', '), what: pickLabel(pickId) })); });
   }
   const says = (v) => T('town-says', { people: v.data.people.length, facts: v.data.facts, rules: v.rules.on.length, ruleCount: v.rules.count, props: v.rules.properties.length, propCount: v.rules.propertyCount, min: v.rules.bigSchoolMinSize ?? '' });
   async function loadVersions() {
@@ -874,20 +993,25 @@
     // what each needs (Inverse for a child link, Symmetric for a friend) read from rows, and the templates it is in on hover.
     const definedPatterns = kind('defined').filter((p) => !isBlank(p.SwitchField));
     const defs = definitions();
-    const items = [
-      ...defs.map((d) => ({ kind: 'relationship', key: d.id, group: d.group, order: d.sort, on: d.on, html: relationshipChip(d) })),
-      ...kind('switch').map((p) => ({ kind: 'rule', key: p.Property, group: p.PickGroup, order: 1000 + p.SortOrder, on: !!w[p.ObjectField], html: ruleChipOf ? ruleChipOf(p) : '' })),
-      ...definedPatterns.map((p) => ({ kind: 'defined', key: p.SwitchField, group: p.PickGroup, order: 2000 + p.SortOrder, on: !!w[p.SwitchField], html: definedChip(p, w) })),
-    ];
     const groups = kind('groups').flatMap((p) => { const t = table(p.TableName); return t.rows.map((r) => ({ id: String(r[t.key]), label: r[p.ObjectField], about: r[p.SubjectField], sort: Number(r.SortOrder) || 0 })); }).sort((a, b) => a.sort - b.sort);
-    if (items.some((i) => isBlank(i.group) || !groups.some((g) => g.id === i.group))) groups.push({ id: '', label: T('town-group-other'), about: '', sort: 1e9 });
+    const known = new Set(groups.map((g) => g.id));
+    const inGroup = (g, id) => (g.id === '' ? isBlank(id) || !known.has(id) : id === g.id);
+    const needOther = [...defs.map((d) => d.group), ...kind('switch').map((p) => p.PickGroup), ...definedPatterns.map((p) => p.PickGroup)].some((x) => isBlank(x) || !known.has(x));
+    if (needOther) groups.push({ id: '', label: T('town-group-other'), about: '', sort: 1e9 });
+    // Every rule is ticked in ONE place (its own group); another group whose links it also acts on shows it as a ghost line that jumps to it.
     const picks = groups.map((g) => {
-      const mine = items.filter((i) => (g.id === '' ? isBlank(i.group) || !groups.some((x) => x.id === i.group) : i.group === g.id)).sort((a, b) => a.order - b.order);
-      if (!mine.length) return '';
-      const on = mine.filter((i) => i.on).length;
-      return `<section class="pick-group" data-group="${esc(g.id)}"><div class="pick-head"><h4 title="${esc(g.about)}">${esc(g.label)} <span class="sum">${esc(T('town-group-count', { on, count: mine.length }))}</span></h4>` +
+      const links = defs.filter((d) => inGroup(g, d.group)), rules = kind('switch').filter((p) => inGroup(g, p.PickGroup)), classes = definedPatterns.filter((p) => inGroup(g, p.PickGroup));
+      const ghosts = kind('switch').filter((p) => !inGroup(g, p.PickGroup) && governedBy(p).some((d) => inGroup(g, d.group))).map((p) => ({ p, links: governedBy(p).filter((d) => inGroup(g, d.group)).map((d) => d.label) }));
+      const count = links.length + rules.length + classes.length;
+      if (!count) return '';
+      const on = links.filter((d) => d.on).length + rules.filter((p) => w[p.ObjectField]).length + classes.filter((p) => w[p.SwitchField]).length;
+      const band = (name, body) => (body ? `<div class="pick-band"><span class="pick-band-name">${esc(T(name))}</span>${body}</div>` : '');
+      return `<section class="pick-group" data-group="${esc(g.id)}"><div class="pick-head"><h4 title="${esc(g.about)}">${esc(g.label)} <span class="sum">${esc(T('town-group-count', { on, count }))}</span></h4>` +
         `<span class="pick-bulk"><button type="button" class="linkish" data-group-all="${esc(g.id)}" title="${esc(T('town-group-all-title', { group: g.label }))}">${esc(T('town-group-all'))}</button><button type="button" class="linkish" data-group-none="${esc(g.id)}" title="${esc(T('town-group-none-title', { group: g.label }))}">${esc(T('town-group-none'))}</button></span></div>` +
-        `<ul class="rules rows definitions pick-list">${mine.map((i) => i.html).join('')}</ul></section>`;
+        band('pick-band-links', links.length ? `<ul class="rules rows definitions pick-list link-list">${links.map((d) => relationshipChip(d)).join('')}</ul>` : '') +
+        band('pick-band-rules', rules.length || ghosts.length ? `<ul class="pick-list rule-list">${rules.map((p) => ruleTab(p)).join('')}${ghosts.map((x) => ruleTab(x.p, x.links)).join('')}</ul>` : '') +
+        band('pick-band-classes', classes.length ? `<ul class="pick-list class-list">${classes.map((p) => definedChip(p, w)).join('')}</ul>` : '') +
+        `</section>`;
     }).join('');
     const rulesOn = kind('switch').filter((p) => w[p.ObjectField]).length;
     const rsum = T('town-rules-summary', { rulesOn, rules: kind('switch').length, propsOn: defs.filter((d) => d.on).length, props: defs.length, definedOn: definedPatterns.filter((p) => w[p.SwitchField]).length, defined: definedPatterns.length });
@@ -917,6 +1041,27 @@
     if (section) { townOpen.add(section); const d = pop.querySelector(`details[data-sec="${section}"]`); if (d) { d.open = true; d.scrollIntoView({ block: 'start' }); } }
   }
   const closePanel = () => { joinFrom = null; parent.postMessage({ type: 'erb-town-close' }, location.origin); };
+  // Pointing at (or focusing) a pick keeps it and what it is connected to at full strength and puts the rest of the panel back.
+  if (TOWN) {
+    const lit = (el) => {
+      const pop = document.getElementById('town-pop');
+      if (!pop) return;
+      const mine = el?.closest('[data-pick]');
+      const set = mine ? new Set([mine.dataset.pick, ...(mine.dataset.related || '').split(' ').filter(Boolean)]) : null;
+      pop.classList.toggle('lighting', !!set);
+      for (const li of pop.querySelectorAll('[data-pick]')) li.classList.toggle('connected', !!set && set.has(li.dataset.pick));
+    };
+    document.addEventListener('pointerover', (e) => lit(e.target));
+    document.addEventListener('pointerout', (e) => { if (!e.relatedTarget) lit(null); });
+    document.addEventListener('focusin', (e) => lit(e.target));
+    document.addEventListener('focusout', () => lit(null));
+    document.addEventListener('click', (e) => {
+      const go = e.target.closest?.('[data-goto]');
+      if (!go) return;
+      const target = document.getElementById(`pick-${go.dataset.goto.replace(/\W/g, '-')}`);
+      if (target) { target.scrollIntoView({ block: 'center' }); target.classList.add('flash'); setTimeout(() => target.classList.remove('flash'), 900); }
+    });
+  }
   if (TOWN) window.addEventListener('message', (e) => {
     if (e.origin !== location.origin) return;
     if (e.data?.type === 'erb-town-open') { joinFrom = e.data.from ?? null; showSection(e.data.section ?? null); }
@@ -1396,13 +1541,8 @@
   document.addEventListener('change', (e) => {
     const el = e.target;
     if (el.dataset.onlyUsed !== undefined) { onlyUsed = el.checked; renderGrids(); return explain().catch((err) => { console.error(err); say(err.message, true); }); }
-    if (el.dataset.define) {
-      const d = definitions().find((x) => x.id === el.dataset.define), edits = [{ op: 'patch', table: d.t.name, key: d.id, values: { [d.p.FlagField]: el.checked } }];
-      // Ticking a relationship switches on the rules it needs (Inverse for a child link, Symmetric for a friend link): from rows, in the same change.
-      const also = el.checked ? needsOf(d).filter((s) => !world()[s.ObjectField]) : [];
-      if (also.length) edits.push({ op: 'patch', table: worldTable().name, key: worldKey(), values: Object.fromEntries(also.map((s) => [s.ObjectField, true])) });
-      return edit(edits).then(() => { if (also.length) say(T('town-also-on', { rules: also.map((s) => s.Wording).join(', '), what: d.label })); });
-    }
+    // Ticking a pick of the Town panel (a link, a rule or a class) switches on what it needs, in the same change.
+    if (TOWN && (el.dataset.define || el.dataset.rule) && el.closest('[data-pick]')) return togglePick(el.closest('[data-pick]').dataset.pick, el.checked);
     if (el.dataset.rule) return edit([{ op: 'patch', table: worldTable().name, key: worldKey(), values: { [el.dataset.rule]: el.checked } }]);
     if (el.dataset.setting) return edit([{ op: 'patch', table: worldTable().name, key: worldKey(), values: { [el.dataset.setting]: Number(el.value) } }]);
     if (el.dataset.flagCell) return edit([{ op: 'patch', table: el.dataset.table, key: el.dataset.key, values: { [el.dataset.flagCell]: el.checked } }]);

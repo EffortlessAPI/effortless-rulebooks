@@ -255,3 +255,7 @@ html.framed-town .rules .effect b { font-size: 0.72rem; padding: 0 5px; border-r
 html.framed-town .rules .effect.clash b { background: var(--alarm); }
 html.framed-town .rules .setting .setting-value { width: 3.6em; margin: 0 2px; padding: 0 4px; }
 html.framed-town .rules .rule-desc { display: none; }
+html.framed-town .pick-group .rules .effect { font-size: 0.7rem; padding: 0 6px; border-radius: 999px; border: 0; background: none; }
+html.framed-town .pick-group li.rule-tab .effects .effect:not(.some), html.framed-town .pick-group li.class-eq .effects .effect:not(.some) { display: none; }
+html.framed-town .pick-group li.rule-tab .effect b, html.framed-town .pick-group li.class-eq .effect b { font-size: 0.72rem; padding: 0 5px; border-radius: 999px; background: var(--fx); color: var(--on-accent, #fff); }
+html.framed-town .pick-group li.rule-tab .rule-desc { display: none; }

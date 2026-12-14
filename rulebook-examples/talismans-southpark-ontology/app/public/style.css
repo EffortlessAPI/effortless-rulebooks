@@ -659,3 +659,30 @@ button.danger { border-color: #b3261e; color: #b3261e; }
 #new-row td.pin, table.rows tr.new td:first-child { background: var(--flare-soft, var(--panel)); }
 /* Beside a stop the totals and the graph's buttons share a line, and wrap when the frame is narrow. */
 html.framed-graph .stage-head.stage-head { flex-wrap: wrap; row-gap: 4px; }
+
+/* The Town panel's picks: three kinds of thing that look different and are connected. A LINK is a round pill (with a badge for each rule acting on it); a RULE is a square tab
+   with a glyph and the line of what it acts on; a CLASS the town works out is a dashed equation. Pointing at one keeps what it is connected to at full strength. */
+.pick-group .pick-band { display: grid; grid-template-columns: 4.2rem minmax(0, 1fr); gap: 4px 8px; align-items: start; margin: 4px 0 0; }
+.pick-group .pick-band-name { padding-top: 5px; font-size: 0.6rem; letter-spacing: 0.05em; text-transform: uppercase; color: var(--quiet); font-weight: 700; }
+.pick-group ul.pick-list { list-style: none; margin: 0; padding: 0; }
+.pick-group ul.rule-list, .pick-group ul.class-list { display: grid; gap: 3px; }
+.pick-group li.rule-tab, .pick-group li.class-eq { border-radius: 4px; background: var(--panel); border: 1px solid color-mix(in srgb, var(--fx) 40%, var(--line)); border-left: 4px solid var(--fx); }
+.pick-group li.class-eq { border-style: dashed; border-left-style: dashed; background: transparent; }
+.pick-group li.rule-tab label.row, .pick-group li.class-eq label.row { display: flex; align-items: center; gap: 6px; padding: 3px 8px 3px 6px; height: auto; border: 0; border-radius: 0; background: none; font-size: 0.74rem; line-height: 1.25; width: 100%; box-sizing: border-box; }
+.pick-group .glyph { flex: none; width: 1.2em; text-align: center; font-weight: 800; color: var(--fx); font-size: 0.95rem; }
+.pick-group .rule-main { flex: 1; min-width: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 8px; }
+.pick-group .rule-main .rule-name { font-weight: 700; }
+.pick-group .rule-main .sentence { color: var(--quiet); font-size: 0.7rem; }
+.pick-group li.rule-tab.ghost { display: flex; align-items: center; gap: 6px; padding: 3px 8px 3px 6px; border-style: dotted; border-left-style: dotted; background: transparent; font-size: 0.72rem; color: var(--quiet); cursor: pointer; }
+.pick-group li.rule-tab.ghost b { font-weight: 600; }
+.pick-group .badges { display: inline-flex; gap: 2px; margin-left: 4px; }
+.pick-group .rule-badge { font-style: normal; font-size: 0.7rem; font-weight: 800; line-height: 1; padding: 1px 3px; border-radius: 3px; color: var(--quiet); background: var(--line); }
+.pick-group .rule-badge.on { color: #fff; background: var(--fx); }
+.pick-group li.held label { cursor: not-allowed; }
+.pick-group li.held label::after { content: "🔒"; font-size: 0.65rem; margin-left: 4px; opacity: 0.7; }
+.pick-group li.flash { animation: pick-flash .9s ease-out; }
+@keyframes pick-flash { 0% { box-shadow: 0 0 0 3px var(--fx); } 100% { box-shadow: 0 0 0 0 transparent; } }
+.town-pop.lighting [data-pick]:not(.connected) { opacity: 0.38; transition: opacity .1s; }
+.town-pop.lighting [data-pick].connected { opacity: 1; }
+.pick-group li.rule-tab .effects, .pick-group li.class-eq .effects { display: inline-flex; gap: 3px; margin-left: auto; }
+@media (max-width: 520px) { .pick-group .pick-band { grid-template-columns: 1fr; } .pick-group .pick-band-name { padding-top: 0; } }

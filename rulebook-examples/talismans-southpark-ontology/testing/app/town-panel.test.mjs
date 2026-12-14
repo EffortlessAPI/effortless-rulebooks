@@ -142,7 +142,7 @@ test('picks are grouped by rows; ticking a relationship switches on what it need
     await page.size(700, 1300);
     await page.until(`document.querySelector('#town-pop .pick-group') && document.querySelector('#town-pop .town-num')`, 'the graph');
         await page.until(`document.querySelectorAll('#town-pop .pick-group').length === 4`, 'four groups of picks');
-    const groups = await page.run(`[...document.querySelectorAll('#town-pop .pick-group')].map((g) => [g.dataset.group, g.querySelector('h4').firstChild.textContent.trim(), [...g.querySelectorAll('li')].length])`);
+    const groups = await page.run(`[...document.querySelectorAll('#town-pop .pick-group')].map((g) => [g.dataset.group, g.querySelector('h4').firstChild.textContent.trim(), [...g.querySelectorAll('input')].length])`);
     assert.deepEqual(groups.map((g) => g.slice(0, 2)), [['family', 'Family'], ['friends', 'Friends and siblings'], ['school', 'School'], ['person', 'About a person']], 'the groups are the PickGroups rows, in their order');
     const friends = await page.run(`[...document.querySelectorAll('#town-pop .pick-group[data-group="friends"] input')].map((i) => i.dataset.define || i.dataset.rule)`);
     assert.deepEqual(friends, ['isFriendOf', 'isSiblingOf', 'InverseIsOn'].filter((x) => x !== 'InverseIsOn').concat(['SymmetricIsOn']), 'friend, sibling and the Symmetric rule are one story');
@@ -154,7 +154,11 @@ test('picks are grouped by rows; ticking a relationship switches on what it need
     assert.match(await page.run(`document.querySelector('#town-pop li[data-light="rel:isFriendOf"] label').title`), /incomplete without Symmetric/);
     assert.equal(await page.run(`!!document.querySelector('#town-pop li[data-light="rel:hasAge"] small.needs')`), false, 'has age needs nothing');
     // attends (and has grade level, has role) need Domain and range: it is what makes the one who attends a Student and the place a School
-    await app.api('POST', '/api/sdlaf/edit', { edits: [{ op: 'patch', table: 'Reasoning', key: 'south-park', values: { DomainRangeIsOn: false } }] });
+    // attends is held on by the classes that count the ones who attend (Big school, Empty building): they are switched off first, or it is locked
+    assert.equal(await page.run(`document.querySelector('#town-pop input[data-define="attends"]').disabled`), true, 'attends is locked while Big school and Empty building read it');
+    assert.match(await page.run(`document.querySelector('#town-pop li[data-light="rel:attends"] label').title`), /Needed by|held|switch those off first/i);
+    await app.api('POST', '/api/sdlaf/edit', { edits: [{ op: 'patch', table: 'Reasoning', key: 'south-park', values: { BigSchoolIsOn: false, BigSchoolStudentIsOn: false, EmptyBuildingIsOn: false, DomainRangeIsOn: false } }] });
+    await page.until(`!document.querySelector('#town-pop input[data-define="attends"]').disabled`, 'attends is free once the classes that read it are off');
     await page.until(`document.querySelector('#town-pop li[data-light="rel:attends"] small.needs')`, 'attends says it needs Domain and range');
     assert.match(await page.run(`document.querySelector('#town-pop li[data-light="rel:attends"] small.needs').textContent`), /needs Domain and range/);
     await page.run(`document.querySelector('#town-pop input[data-define="attends"]').click()`);          // off
@@ -231,5 +235,47 @@ test('the stop page has a Town button over the street; the panel opens over the 
     await page.until(`getComputedStyle(document.getElementById('stop-panel')).visibility === 'visible'`, 'open again');
     await page.run(`document.getElementById('stop-town').contentDocument.body.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true })); true`);
     await page.until(`getComputedStyle(document.getElementById('stop-panel')).visibility === 'hidden'`, 'closed by a click on the graph');
+  } finally { await page.close(); app.stop(); }
+});
+
+// The picks are three kinds of thing, told apart and connected (owner, 2026-12-13: "the RULES and properties and classes are all totally mixed together ... Inverse is a parent
+// of certain property. Symmetry of others ..."): links, rules and classes in bands of each group; a rule's line names the links it acts on, read from the axiom rows; pointing at
+// one keeps what it is connected to; a rule that also acts in another group is a ghost line there; a required rule or class that is held is locked, and says by whom.
+test('links, rules and classes are bands of a group, a rule names the links it acts on, pointing keeps what is connected, a ghost line jumps to its rule, a held pick is locked', async () => {
+  const app = await startApp({ engine: 'typescript', port: PORT + 7 });
+  const page = await openPage(`http://127.0.0.1:${PORT + 7}/sdlaf.html?frame=town&backend=typescript`);
+  try {
+    await page.size(700, 1400);
+    await page.until(`document.querySelectorAll('#town-pop .pick-group').length === 4`, 'the groups');
+    const bands = await page.run(`[...document.querySelectorAll('#town-pop .pick-group')].map((g) => [g.dataset.group, [...g.querySelectorAll('.pick-band-name')].map((b) => b.textContent.trim())])`);
+    assert.deepEqual(bands, [['family', ['Links', 'Rules']], ['friends', ['Links', 'Rules']], ['school', ['Links', 'Rules', 'Works out']], ['person', ['Links']]], 'links, rules, what the town works out: a band is left out when it has nothing');
+    const line = (rule) => page.run(`document.querySelector('#town-pop li.rule-tab[data-pick="${rule}"]:not(.ghost) .sentence').textContent`);
+    assert.equal(await line('rule:inverse'), 'is parent of ⇄ is child of', 'a rule says which links it acts on, and the other end of its line');
+    assert.equal(await line('rule:subproperty'), 'is parent of ⊂ is ancestor of');
+    assert.equal(await line('rule:chain'), 'is grandparent of = is parent of ∘ is parent of');
+    assert.equal(await line('rule:disjoint'), 'is parent of ⊥ is spouse of');
+    assert.match(await line('rule:symmetric'), /is spouse of ↔.*is friend of ↔.*is sibling of ↔/, 'Symmetric acts on spouse, friend and sibling');
+    assert.match(await line('rule:domain'), /attends ⇥ Student → School/);
+    assert.equal(await line('rule:subclass'), 'Student ⊑ Person', 'a rule on a class reads the OWL rows');
+    // a link carries a badge per rule that acts on it
+    assert.deepEqual(await page.run(`[...document.querySelectorAll('#town-pop li[data-pick="rel:isParentOf"] .rule-badge')].map((b) => b.dataset.badge).sort()`), ['rule:chain', 'rule:disjoint', 'rule:inverse', 'rule:subproperty']);
+    assert.equal(await page.run(`document.querySelectorAll('#town-pop li[data-pick="rel:hasAge"] .rule-badge').length`), 0, 'has age has no rule on it');
+    // a rule is ticked in one place: Symmetric also acts on is spouse of (Family), where it is a ghost line, and the ghost jumps to it
+    assert.equal(await page.run(`document.querySelectorAll('#town-pop .pick-group[data-group="family"] li.rule-tab.ghost').length`), 1);
+    assert.equal(await page.run(`document.querySelectorAll('#town-pop input[data-rule="SymmetricIsOn"]').length`), 1, 'one switch, never ticked twice');
+    // pointing at a rule keeps its links and dims the rest
+    await page.run(`document.querySelector('#town-pop li[data-pick="rule:inverse"] label').dispatchEvent(new PointerEvent('pointerover', { bubbles: true })); true`);
+    await page.until(`document.querySelector('#town-pop').classList.contains('lighting')`, 'lighting');
+    assert.deepEqual(await page.run(`[...document.querySelectorAll('#town-pop [data-pick].connected')].map((e) => e.dataset.pick).sort()`), ['rel:isChildOf', 'rel:isParentOf', 'rule:inverse']);
+    // a rule held on by a ticked link is locked; Big school holds attends and Domain and range
+    assert.equal(await page.run(`document.querySelector('#town-pop input[data-rule="InverseIsOn"]').disabled`), true, 'Inverse is held by is parent of and is child of');
+    assert.match(await page.run(`document.querySelector('#town-pop li[data-pick="rule:inverse"] label').title`), /Needed by is parent of, is child of: switch those off first/);
+    assert.equal(await page.run(`document.querySelector('#town-pop input[data-rule="DomainRangeIsOn"]').disabled`), true, 'and Domain and range by attends and the classes');
+    assert.equal(await page.run(`document.querySelector('#town-pop input[data-rule="ChainIsOn"]').disabled`), false, 'an optional rule is free');
+    // ticking a class switches on what it needs: Big school brings attends and Domain and range; At a big school brings Big school
+    await app.api('POST', '/api/sdlaf/edit', { edits: [{ op: 'patch', table: 'Reasoning', key: 'south-park', values: { BigSchoolIsOn: false, BigSchoolStudentIsOn: false, EmptyBuildingIsOn: false, DomainRangeIsOn: false } }, { op: 'patch', table: 'PropertyDefinitions', key: 'attends', values: { IsDefined: false } }] });
+    await page.until(`!document.querySelector('#town-pop input[data-rule="BigSchoolStudentIsOn"]').checked`, 'the classes are off');
+    await page.run(`document.querySelector('#town-pop input[data-rule="BigSchoolStudentIsOn"]').click()`);
+    await page.until(`document.querySelector('#town-pop input[data-rule="BigSchoolIsOn"]').checked && document.querySelector('#town-pop input[data-rule="DomainRangeIsOn"]').checked && document.querySelector('#town-pop input[data-define="attends"]').checked`, 'At a big school brought Big school, Domain and range and attends');
   } finally { await page.close(); app.stop(); }
 });
