@@ -206,7 +206,7 @@ test('a template lists only what differs from its default: a relationship an AI 
 
 // The Town panel is over the LEFT side of the stop (owner, 2026-12-13: "please move the town settings/versioning to the LEFT side of the screen"): the stop's page draws its
 // button over the street's corner and shows the panel's frame over that side, so the graph and the facts on the right stay in sight; the panel tells the button what to say.
-test('the stop page has a Town button over the street; the panel opens over the left side only, goes with Escape and a click elsewhere, and the graph bar has only the ?', async () => {
+test('the stop page has a Town button over the street; the panel opens over the left side only, goes with Escape and a click elsewhere, and the graph bar has only the + and the ?', async () => {
   const app = await startApp({ engine: 'typescript', port: PORT + 6 });
   const page = await openPage(`http://127.0.0.1:${PORT + 6}/v2/?stop=southpark`);
   try {
@@ -217,7 +217,7 @@ test('the stop page has a Town button over the street; the panel opens over the 
     assert.ok(b[0] >= left[0] && b[1] <= left[1] && b[2] < left[2] + 80, `the button is over the street's top left (${b} in ${left})`);
     assert.equal(await page.run(`getComputedStyle(document.getElementById('stop-panel')).visibility`), 'hidden', 'the panel is closed until asked for');
     await page.until(`document.getElementById('stop-town').contentDocument.querySelector('#graph-bar button')`, 'the graph bar');
-    assert.deepEqual(await page.run(`[...document.getElementById('stop-town').contentDocument.querySelectorAll('#graph-bar button')].map((x) => x.dataset.pop)`), ['help'], 'the graph bar has only the ?');
+    assert.deepEqual(await page.run(`[...document.getElementById('stop-town').contentDocument.querySelectorAll('#graph-bar button')].map((x) => x.id || x.dataset.pop)`), ['join-open', 'help'], 'the graph bar has a plus (the portraits to add) and the ?');
     await page.run(`document.getElementById('town-button').click()`);
     await page.until(`getComputedStyle(document.getElementById('stop-panel')).visibility === 'visible'`, 'open');
     const [p, right] = [await box('#stop-panel'), await box('#stop-right')];
