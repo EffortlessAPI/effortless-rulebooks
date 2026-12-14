@@ -101,7 +101,7 @@ test('A conflict: the page asks which version to keep, and keeps the one chosen'
   const label = (d, id) => d.Things.data.find((t) => t.ThingId === id).Label;
   const rule = (d, id) => d.Rules.data.find((r) => r.RuleId === id).IsEnabled;
   const app = await startApp({ engine: 'typescript', port, env: { RULEBOOK_PATH: hub } });
-  await app.api('POST', '/api/rules/chain/switch', { on: true });
+  await app.api('POST', '/api/rules/chain/switch', { on: false });      // (every rule is on in version 1)
   editorSaves((d) => { d.Things.data.find((t) => t.ThingId === 'Randy').Label = 'Randy M.'; });
   const page = await openPage(`http://127.0.0.1:${port}/admin.html`);
   const shown = "!document.getElementById('conflict').hidden && document.querySelectorAll('#conflict [data-keep]').length === 2";
@@ -114,17 +114,17 @@ test('A conflict: the page asks which version to keep, and keeps the one chosen'
     await page.run(`document.querySelector('#conflict [data-keep="mine"]').click()`);
     await page.until(`document.getElementById('conflict').hidden && /kept in its database/.test(document.getElementById('message').textContent)`, 'this app\'s version, kept');
     assert.equal(await page.run(`document.getElementById('message').classList.contains('bad')`), false);
-    assert.deepEqual([rule(read(), 'chain'), label(read(), 'Randy')], [false, 'Randy M.'], 'the file is not written: it is the editor\'s, and version 1');
+    assert.deepEqual([rule(read(), 'chain'), label(read(), 'Randy')], [true, 'Randy M.'], 'the file is not written: it is the editor\'s, and version 1');
     assert.equal((await app.api('GET', '/api/admin/changes')).version, 2, 'this app\'s version is version 2');
 
     // Again, and keep the file's version: the page shows the file's rows.
-    await app.api('POST', '/api/rules/domain/switch', { on: true });
+    await app.api('POST', '/api/rules/domain/switch', { on: false });
     editorSaves((d) => { d.Things.data.find((t) => t.ThingId === 'Sharon').Label = 'Sharon M.'; });
     await page.until(shown, 'the choice, once the page has looked again');
     await page.run(`document.querySelector('#conflict [data-keep="file"]').click()`);
     await page.until(`document.getElementById('conflict').hidden && /Kept the file's version/.test(document.getElementById('message').textContent)`, 'the file\'s version, loaded');
     assert.equal(await page.run(`document.getElementById('unsaved').classList.contains('dirty')`), false, 'nothing is left unsaved');
-    assert.deepEqual([rule(read(), 'domain'), label(read(), 'Sharon')], [false, 'Sharon M.'], 'the file is the editor\'s');
+    assert.deepEqual([rule(read(), 'domain'), label(read(), 'Sharon')], [true, 'Sharon M.'], 'the file is the editor\'s');
   } finally {
     app.stop();
     await page.close();
@@ -150,7 +150,7 @@ test('One header on every page: a change made anywhere is saved from anywhere', 
     // A change made on the model's page...
     await page.close();
     page = await openPage(`http://127.0.0.1:${port}/sdlaf.html`);
-    await page.until(`document.querySelectorAll('#cards .person').length === 7`, 'the model\'s page');
+    await page.until(`document.querySelectorAll('#cards .person').length === 8`, 'the model\'s page');
     assert.equal((await page.run(barOf)).form, 'The town as a model: everything else', 'More acts on the model there');
     await page.run(`document.querySelector('#rules input[data-rule="InverseIsOn"]').click()`);
     await page.until(`document.getElementById('unsaved').classList.contains('dirty')`, 'the bar counts the change');
@@ -170,8 +170,8 @@ test('One header on every page: a change made anywhere is saved from anywhere', 
     await page.run(`(() => { const n = document.getElementById('save-name'); n.value = 'The rule on'; n.dispatchEvent(new Event('input', { bubbles: true })); document.getElementById('save-now').click(); })()`);
     await page.until(`!document.getElementById('unsaved').classList.contains('dirty') && document.getElementById('save-label').textContent === 'Saved' && document.getElementById('save-pop').hidden`, 'saved, and still on the concept form');
     assert.equal(await page.run(`location.pathname`), '/concepts.html');
-    assert.equal(read().Rules.data.find((r) => r.RuleId === 'inverse').IsEnabled, false, 'the file is not written (Save keeps a version in the app\'s database)');
-    assert.equal((await app.api('GET', '/api/page')).rules.find((r) => r.rule_id === 'inverse').is_enabled, true, 'and the rows, version 2, have the rule on');
+    assert.equal(read().Rules.data.find((r) => r.RuleId === 'inverse').IsEnabled, true, 'the file is not written (Save keeps a version in the app\'s database; every rule is on in version 1)');
+    assert.equal((await app.api('GET', '/api/page')).rules.find((r) => r.rule_id === 'inverse').is_enabled, false, 'and the rows, version 2, have the rule off');
     // Her explainer, tab 1, wears the same header: a fact switched there is saved from there.
     await page.close();
     page = await openPage(`http://127.0.0.1:${port}/index.html`);
@@ -193,6 +193,8 @@ test('One header on every page: a change made anywhere is saved from anywhere', 
 test('Four sides of one town: a change marks the other tabs, and her graph beside a tab redraws', async () => {
   const port = 43279;
   const app = await startApp({ engine: 'typescript', port, env: { RULEBOOK_PATH: copyOfHub() } });
+  await app.api('POST', '/api/rules/inverse/switch', { on: false });      // (every rule is on in version 1: it is switched on below)
+  await app.api('POST', '/api/admin/save', { name: 'Inverse off' });
   const dots = `[...document.querySelectorAll('#steps .step')].filter((t) => t.querySelector('.changed')).map((t) => t.className.match(/t(\\d)/)[1]).join(',')`;
   const frame = `document.getElementById('peek-frame').contentDocument`;
   const edges = `${frame}.querySelectorAll('#graph [data-edge]').length`;
@@ -440,7 +442,7 @@ test('Start blank, in the header of every tab: every fact and every rule is swit
     await app.api('POST', '/api/rules/transitive/switch', { on: true });
     const before = await app.api('GET', '/api/page');
     assert.ok(before.facts.some((f) => f.is_in_effect), 'the seed has facts stated');
-    await page.until(`document.querySelectorAll('#cards .person').length === 7 && document.getElementById('blank')`, 'the model\'s page, with Start blank in its header');
+    await page.until(`document.querySelectorAll('#cards .person').length === 8 && document.getElementById('blank')`, 'the model\'s page, with Start blank in its header');
     assert.equal(await page.run(`document.getElementById('blank').textContent`), 'Start blank');
     await page.run(`document.getElementById('blank').click()`);
     await page.until(`/switched off/.test(document.getElementById('message').textContent)`, 'the header says what it did');
