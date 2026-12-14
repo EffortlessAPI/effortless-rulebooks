@@ -297,7 +297,7 @@ test('the gear on the graph bar is a thumbnail of the usable relationships; pare
     await page.until(`!document.getElementById('props-pop').hidden && document.querySelectorAll('#props-pop input[data-prop]').length > 5`, 'the thumbnail');
     const props = await page.run(`[...document.querySelectorAll('#props-pop input[data-prop]')].map((i) => i.dataset.prop)`);
     assert.ok(props.includes('isParentOf') && props.includes('isFriendOf') && props.includes('hasAge'), 'the relationships and values that can be used');
-    assert.ok(!props.includes('isGrandparentOf') && !props.includes('isA'), 'not what rules only conclude');
+    assert.ok(!props.includes('isGrandparentOf') && props.includes('isA'), 'is a can be stated, so it is in the list; what rules only conclude (is grandparent of) is not');
     const world = async () => (await app.api('GET', '/api/sdlaf')).tables.Reasoning.rows[0];
     await page.run(`document.querySelector('#props-pop input[data-prop="isParentOf"]').click()`);
     await page.until(`document.querySelector('#props-pop input[data-prop="isParentOf"]').checked`, 'parent of on');
