@@ -6630,6 +6630,21 @@ south-park-ontology-in-sdlaf:town-button-open a south-park-ontology-in-sdlaf:Pag
     south-park-ontology-in-sdlaf:pageTextId "town-button-open" ;
     south-park-ontology-in-sdlaf:text "Close the Town panel" .
 
+south-park-ontology-in-sdlaf:street-settings-off-count a south-park-ontology-in-sdlaf:PageTexts ;
+    erb:key "street-settings-off-count" ;
+    south-park-ontology-in-sdlaf:pageTextId "street-settings-off-count" ;
+    south-park-ontology-in-sdlaf:text "{count} switched off: the town still works; the street just does not draw them." .
+
+south-park-ontology-in-sdlaf:street-settings-turn-on a south-park-ontology-in-sdlaf:PageTexts ;
+    erb:key "street-settings-turn-on" ;
+    south-park-ontology-in-sdlaf:pageTextId "street-settings-turn-on" ;
+    south-park-ontology-in-sdlaf:text "Turn everything back on" .
+
+south-park-ontology-in-sdlaf:street-settings-off-badge a south-park-ontology-in-sdlaf:PageTexts ;
+    erb:key "street-settings-off-badge" ;
+    south-park-ontology-in-sdlaf:pageTextId "street-settings-off-badge" ;
+    south-park-ontology-in-sdlaf:text "{count} switched off" .
+
 # === Individuals: Parenthoods ===
 
 south-park-ontology-in-sdlaf:Marvin-isParentOf-Randy a south-park-ontology-in-sdlaf:Parenthoods ;

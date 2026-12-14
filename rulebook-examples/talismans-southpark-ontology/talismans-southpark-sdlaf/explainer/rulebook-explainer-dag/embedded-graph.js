@@ -1405,7 +1405,10 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {"PageTextId": "pick-sentence-domain", "Text": "{links}: the one who has it is a Student, the place a School"},
       {"PageTextId": "pick-sentence-subclass", "Text": "{sub} is a kind of {super}"},
       {"PageTextId": "town-button", "Text": "Town v{number}"},
-      {"PageTextId": "town-button-open", "Text": "Close the Town panel"}
+      {"PageTextId": "town-button-open", "Text": "Close the Town panel"},
+      {"PageTextId": "street-settings-off-count", "Text": "{count} switched off: the town still works; the street just does not draw them."},
+      {"PageTextId": "street-settings-turn-on", "Text": "Turn everything back on"},
+      {"PageTextId": "street-settings-off-badge", "Text": "{count} switched off"}
     ]
   },
   "ERBTables": {
@@ -7891,4 +7894,4 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "WorldCases": "world case"
     }
   }
-}, stamp: "43526c5d810f84b4" };
+}, stamp: "902bdbdd8f0d0699" };

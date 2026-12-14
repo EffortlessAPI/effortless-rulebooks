@@ -2682,6 +2682,15 @@ VALUES ('town-button', 'Town v{number}') ON CONFLICT (page_text_id) DO UPDATE SE
 INSERT INTO page_texts (page_text_id, text)
 VALUES ('town-button-open', 'Close the Town panel') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('street-settings-off-count', '{count} switched off: the town still works; the street just does not draw them.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('street-settings-turn-on', 'Turn everything back on') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('street-settings-off-badge', '{count} switched off') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
 -- ----------------------------------------------------------------------------
 -- ERBTables: The Schema module's row per table, with what each table is in the ontology: the town model says here how rulebook-to-ontology reads it (as her ontology's classes, properties and facts).
 -- ----------------------------------------------------------------------------
