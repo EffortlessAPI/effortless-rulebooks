@@ -52,6 +52,16 @@ export function patterns(sdlaf) {
   return { rows, of, one, things: one('things'), other: one('other'), candidates };
 }
 
+// The street's own settings, each a field of the one world row: the switch every row of a features table names (its
+// FlagField says which column holds the name), and the fields the patterns of kind street name.
+// How a street setting of the ontology's world row reads. A version saved before the street's settings were rows says nothing of them: a feature is off only
+// when a row says so, the note is closed only when one says so, and a speed nobody said stays unsaid.
+const streetReading = (kind, v) => (kind === 'feature' ? v !== false : kind === 'boolean' ? v === true : v ?? null);
+function streetFields(P, sdlaf) {
+  return [...P.of('features').filter((p) => !blank(p.FlagField)).flatMap((p) => sdlaf.rows(p.TableName).map((r) => [r[p.FlagField], 'feature'])),
+    ...P.of('street').map((p) => [p.ObjectField, sdlaf.tables[p.TableName].byName[p.ObjectField].datatype])];
+}
+
 // A stated value as the model's column holds it; undefined when it does not fit the column
 // (the fact is then carried word for word, never bent).
 function typed(field, text) {
@@ -214,6 +224,13 @@ export function project(hub, sdlaf) {
     if (!hub.tables[WORLD].byName[p.SwitchField]) throw new Error(`The ontology's ${WORLD} table has no field ${p.SwitchField}, which switches the town's class ${p.ObjectClass}`);
     switches[p.SwitchField] = !!worldRow(hub)[p.SwitchField];
   }
+  // What the street draws, how fast its day goes and whether its note is closed are the town's too (owner, 2026-12-14: a town is a
+  // complete snapshot, the street's settings included, and nothing is remembered in the browser): a field of the Graphs row each.
+  for (const [field, kind] of streetFields(P, sdlaf)) {
+    if (!hub.tables[WORLD].byName[field]) throw new Error(`The ontology's ${WORLD} table has no field ${field}, which the town's street keeps a setting in`);
+    const v = worldRow(hub)[field];
+    switches[field] = streetReading(kind, v);
+  }
   out.Reasoning = [make('Reasoning', world, switches)];
   // Which of her properties are part of the town's ontology now (her Properties.IsOutOfOntology, the other way round): every one,
   // the ones rules conclude (is grandparent of, is ancestor of, is a) included (owner, 2026-12-13: leaving them out was special pleading).
@@ -236,7 +253,7 @@ export function project(hub, sdlaf) {
   return out;
 }
 // The properties a pattern gives a table or a column of their own.
-const homedProperties = (P) => new Set(P.rows.filter((p) => !['switch', 'total', 'other', 'properties', 'definitions', 'features', 'lineage', 'pending'].includes(p.Kind) && !blank(p.Property)).map((p) => p.Property));
+const homedProperties = (P) => new Set(P.rows.filter((p) => !['switch', 'total', 'other', 'properties', 'definitions', 'features', 'lineage', 'pending', 'setting', 'street'].includes(p.Kind) && !blank(p.Property)).map((p) => p.Property));
 // A row of her Properties table as the model's row of it: the fields the two share by name.
 const propertyValues = (t, r) => Object.fromEntries(t.fields.filter((f) => f.stored && f.name !== t.key && f.relatedTo !== 'Reasoning' && f.name in r).map((f) => [f.name, r[f.name] ?? null]));
 
@@ -260,7 +277,8 @@ export function stated(sdlaf) {
   const others = sdlaf.rows(o.TableName).map((r) => ({ pattern: o.FactPatternId, property: r[o.PropertyField], subject: r[o.SubjectField], text: r[o.ObjectField], seq: r[o.SeqField] }));
   const rules = Object.fromEntries(P.of('switch').map((p) => [p.Property, !!sdlaf.rows(p.TableName)[0][p.ObjectField]]));
   const settings = Object.fromEntries([...P.of('setting').map((p) => [p.ObjectField, sdlaf.rows(p.TableName)[0][p.ObjectField]]),
-    ...P.of('defined').filter((p) => !blank(p.SwitchField)).map((p) => [p.SwitchField, sdlaf.rows('Reasoning')[0][p.SwitchField] === true])]);
+    ...P.of('defined').filter((p) => !blank(p.SwitchField)).map((p) => [p.SwitchField, sdlaf.rows('Reasoning')[0][p.SwitchField] === true]),
+    ...streetFields(P, sdlaf).map(([field]) => [field, sdlaf.rows('Reasoning')[0][field]])]);
   const portraits = P.of('portraits').flatMap((p) => sdlaf.rows(p.TableName));
   const definitions = Object.fromEntries(P.of('definitions').flatMap((p) => sdlaf.rows(p.TableName).map((r) => [String(r[sdlaf.tables[p.TableName].key]), r[p.FlagField] === true])));
   const properties = P.of('properties').flatMap((p) => sdlaf.rows(p.TableName).map((r) => ({ id: String(r[sdlaf.tables[p.TableName].key]), values: propertyValues(sdlaf.tables[p.TableName], r) })));
@@ -323,6 +341,10 @@ export async function state(hub, sdlaf, { explainer, engine, syncCandidates }) {
   for (const [rule, on] of Object.entries(want.rules)) patch('Rules', rule, { IsEnabled: on });
 
   // The settings and the defined classes' switches: a field of the one Graphs row each.
+  // A street setting the ontology's row does not say (a version from before they were rows) is left unsaid while the town's value is only its reading: an edit
+  // of something else must not write values nobody changed.
+  const unsaid = new Map(streetFields(P, sdlaf));
+  for (const [field, kind] of unsaid) if (field in want.settings && blank(worldRow(hub)[field]) && streetReading(kind, null) === want.settings[field]) delete want.settings[field];
   if (Object.keys(want.settings).length) patch(WORLD, worldRow(hub)[hub.tables[WORLD].key], want.settings);
   // The facts: each one's key in her ontology.
   const desired = new Map();

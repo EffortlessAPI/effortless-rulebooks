@@ -1,0 +1,88 @@
+# South Park as a service: a town per person
+
+The owner's design (2026-12-14), and what is built of it. It replaces `SLICE-PLAN.md` (the line of ten stops, built
+and retired the same day; the file is in git history).
+
+## What it is
+
+**One published project, and nothing else.** There is one published South Park, the site at
+`talismans-southpark-ontology.eapi.my`. This is a change to how that ONE project runs. It is not a change to Loops or
+to effortlessapi.com, and a person or a town is never a project of their own (owner, 2026-12-14).
+
+1. **The front.** The published site gets the platform's sign-in (magic links: an emailed code, never a token of our
+   own) in front of it. Anyone with an email may sign in. The first time, they become a row of the site's own people
+   table, in its own database, and get one starter town with a first version: a basic town, its facts and its rules.
+2. **A person has towns; a town has versions; a version is a rulebook.** "Just as a rulebook. Nothing more." The
+   versions are kept by the front, in its database, each a snapshot of that town at a moment: its people, facts,
+   settings, rule switches and the street's own settings.
+3. **The versions are houses.** A person sees their towns as house cards, each version a house with its date, newest
+   first. They click a house to open it.
+4. **Opening a house starts a copy of the town.** The front starts a new workload (Control Plane when published,
+   Docker on this machine) from the SAME build of the site, running as a town: no sign-in and no version picker, only
+   today's whole experience (the ten stops, the three engines, the rulebook editors). The front then posts that
+   version's rulebook to the copy, and shows the copy inside its own page, in a frame.
+5. **Save writes the next version to the person's own list**, in the front. Inside a town, Save adds a house at the top.
+6. **A copy is thrown away.** It is not a publish. It goes away after about ten minutes with nobody using it, and that
+   is a Discard: unsaved changes are gone, exactly as the Discard button does today. Discard stays as a button.
+7. **Nothing of the town is remembered in the browser.** A person can come in through a private window, or on
+   another device, and find the same town.
+8. **A new town starts from a template, and a template is a version we marked.** Effortless marks any of its own
+   versions as a template; the marked ones are what "start a new town" offers. There is no fixed list in code.
+
+## Decided (owner, 2026-12-14)
+
+| Question | Answer |
+| --- | --- |
+| Where it lives | In this project. One build, run two ways: as the front (sign-in, towns, houses) and as a town (a copy). |
+| Who may sign in | Anyone with an email. A new address becomes a person. |
+| What a new person starts from | One starter town, from a template. Templates are our own versions, marked as templates. |
+| Where a copy runs | Docker on this machine first; a Control Plane workload when published. |
+| What is in a copy | The whole site: every stop, every engine, the rulebook editors. |
+| The chat's key inside a copy | Our own key, in a Control Plane secret, for now. |
+| The layout of the screen (the divider between the two sides, which sections are open, the width of "what follows", the editor's switches) | The person's, never the town's: not in a version, not an unsaved change. Kept in the browser today; kept for the signed-in person once the front has people. |
+
+## Not decided
+
+- Billing. Nobody has asked for it; nothing is built for it.
+- How many copies one person may have open at once. Assumed: one; opening another house closes the first.
+
+## How it is to be built (not built yet)
+
+- **One switch says which way the build runs.** With it unset the site is what it is today (this machine, the tests).
+  As the front it serves sign-in and the houses. As a town it takes a rulebook by one request, guarded by a token the
+  front made for that one copy, and hides everything about versions that belongs to the front.
+- **The front's own tables are rows of this rulebook kept in the front's database** (people, towns, town versions),
+  the way `RulebookVersions` and `RulebookEdits` already are. Never a table made by code.
+- **Save is a pull.** The copy tells the page around its frame that it saved; the front then asks the copy for its
+  rows and records the version for the signed-in person. A copy holds no key to the front and cannot name another
+  person's town.
+- **A copy brings its own database**, inside its container, loaded from the build and thrown away with it. So Undo's
+  record and the copy's local versions cannot outlive it.
+- **The front starts and stops copies itself**, with a credential kept in a stage Secret, and deletes a copy after ten
+  idle minutes. On Control Plane an idle workload is frozen or scaled down, never deleted, so the delete is ours.
+
+## Traps already seen
+
+- **Undo's record must not outlive a copy.** Every write is recorded in `RulebookEdits` in the app's database. If
+  that database outlived the copy, the next start could find changes nobody saved. A copy's database is thrown away
+  with it.
+- **A copy holds no key that reads another person's snapshots.** The launcher hands a copy its own town and nothing
+  else; the copy asks the launcher to save, and the launcher knows whose it is.
+- **A published stage gets a new field at its next publish.** The publish brings the stage's tables level with the
+  rulebook (the columns); `migrations/` is for rows only. A publish is the owner's, from the Loops editor.
+
+## Order of work
+
+1. **The street's settings are the town's.** *Done 2026-12-14.* What the street draws, the speed of its day and its
+   note are fields of the one world row of both rulebooks (`Reasoning` in the town, `Graphs` in the ontology), carried
+   by `app/lib/sdlaf.mjs`. They are unsaved changes, in every version, undone by Undo. `southpark.street` and
+   `southpark.street.words` are gone from the browser. `testing/app/street-settings.test.mjs`.
+2. **Run as a town.** The switch; a copy takes a rulebook by one request and becomes that version; no version picker;
+   Save tells the page around it.
+3. **The front, on this machine.** The people, towns and town versions tables; sign-in (on this machine: pick a
+   person, as the sign-in seed does in development); a new person's starter town from a template; the houses page;
+   marking a version as a template.
+4. **Opening a house, on this machine.** The front starts a copy (a container), posts the version, frames it, pulls a
+   Save, and deletes the copy after ten idle minutes.
+5. **Published.** The emailed code (a sign-in tenant), the credential that starts Control Plane workloads, the chat's
+   key as a secret, and a publish. Each of these is the owner's yes.

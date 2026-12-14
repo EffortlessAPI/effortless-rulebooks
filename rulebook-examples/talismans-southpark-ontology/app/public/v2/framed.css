@@ -127,6 +127,7 @@ html.framed-graph #graph .node { cursor: grab; }
 #graph .node.class-node text.initial { fill: var(--quiet); }
 #graph .bench line { stroke: var(--line); stroke-dasharray: 3 5; }
 #graph .bench text { font-size: 11px; fill: var(--quiet); stroke: none; }
+#graph .bench, #graph .bench * { pointer-events: none; }   /* the caption never sits over a ring at the top of the row (found 2026-12-14) */
 #graph .node.waiting { opacity: 0.8; }
 #graph .node.waiting text { font-size: 11px; }
 /* The link menu, as a small menu: its title with an x (and a bin for a link that is there), then the choices. */
@@ -241,7 +242,7 @@ html.framed-town body > *:not(#town-pop):not(#app-header):not(script) { display:
 html.framed-town #town-pop { position: static; display: block; width: auto; max-width: none; max-height: none; height: auto; border: 0; border-radius: 0; box-shadow: none; padding: 14px 14px 24px; overflow: visible; }
 html.framed-town .town-head { display: none; }
 html.framed-town #town-pop[hidden] { display: block; }
-html.framed-town #app-header { position: sticky; top: 0; z-index: 3; }
+html.framed-town #app-header { position: static; }   /* scrolls away: a sticky header, its message above all, covered the row scrolled under it (found 2026-12-14) */
 /* the rule and relationship chips in the Town panel are the same pills the graph's rule switches were */
 html.framed-town ul.rules { display: flex; flex-direction: row; flex-wrap: wrap; gap: 2px 4px; align-items: center; margin: 0; }
 html.framed-town ul.rules li { flex: none; }

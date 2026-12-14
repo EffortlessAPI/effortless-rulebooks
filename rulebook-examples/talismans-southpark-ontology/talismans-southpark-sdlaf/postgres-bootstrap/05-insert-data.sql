@@ -9,8 +9,8 @@
 -- ----------------------------------------------------------------------------
 -- Reasoning: The one world the rules reason over, and the switch of each rule: her five, and the two this rebuild added (Subproperty and Transitive). Every table links here, so each rule's switch is one lookup away from the field it gates, and every count of the world rolls up to this row.
 -- ----------------------------------------------------------------------------
-INSERT INTO reasoning (reasoning_id, label, big_school_min_size, big_school_is_on, big_school_student_is_on, empty_building_is_on, inverse_is_on, symmetric_is_on, chain_is_on, domain_range_is_on, disjoint_is_on, subproperty_is_on, transitive_is_on, subclass_is_on)
-VALUES ('south-park', 'South Park', 2, TRUE, TRUE, TRUE, TRUE, TRUE, TRUE, TRUE, TRUE, TRUE, TRUE, TRUE) ON CONFLICT (reasoning_id) DO UPDATE SET label = EXCLUDED.label, big_school_min_size = EXCLUDED.big_school_min_size, big_school_is_on = EXCLUDED.big_school_is_on, big_school_student_is_on = EXCLUDED.big_school_student_is_on, empty_building_is_on = EXCLUDED.empty_building_is_on, inverse_is_on = EXCLUDED.inverse_is_on, symmetric_is_on = EXCLUDED.symmetric_is_on, chain_is_on = EXCLUDED.chain_is_on, domain_range_is_on = EXCLUDED.domain_range_is_on, disjoint_is_on = EXCLUDED.disjoint_is_on, subproperty_is_on = EXCLUDED.subproperty_is_on, transitive_is_on = EXCLUDED.transitive_is_on, subclass_is_on = EXCLUDED.subclass_is_on;
+INSERT INTO reasoning (reasoning_id, label, big_school_min_size, big_school_is_on, big_school_student_is_on, empty_building_is_on, street_friends_play_is_on, street_juggler_is_on, street_sibling_fights_is_on, street_favorite_color_is_on, street_address_is_on, street_student_cap_is_on, street_big_school_is_on, street_school_bus_is_on, street_empty_school_is_on, street_speed, street_note_is_closed, inverse_is_on, symmetric_is_on, chain_is_on, domain_range_is_on, disjoint_is_on, subproperty_is_on, transitive_is_on, subclass_is_on)
+VALUES ('south-park', 'South Park', 2, TRUE, TRUE, TRUE, TRUE, TRUE, TRUE, TRUE, TRUE, TRUE, TRUE, TRUE, TRUE, 1, FALSE, TRUE, TRUE, FALSE, TRUE, FALSE, FALSE, FALSE, FALSE) ON CONFLICT (reasoning_id) DO UPDATE SET label = EXCLUDED.label, big_school_min_size = EXCLUDED.big_school_min_size, big_school_is_on = EXCLUDED.big_school_is_on, big_school_student_is_on = EXCLUDED.big_school_student_is_on, empty_building_is_on = EXCLUDED.empty_building_is_on, street_friends_play_is_on = EXCLUDED.street_friends_play_is_on, street_juggler_is_on = EXCLUDED.street_juggler_is_on, street_sibling_fights_is_on = EXCLUDED.street_sibling_fights_is_on, street_favorite_color_is_on = EXCLUDED.street_favorite_color_is_on, street_address_is_on = EXCLUDED.street_address_is_on, street_student_cap_is_on = EXCLUDED.street_student_cap_is_on, street_big_school_is_on = EXCLUDED.street_big_school_is_on, street_school_bus_is_on = EXCLUDED.street_school_bus_is_on, street_empty_school_is_on = EXCLUDED.street_empty_school_is_on, street_speed = EXCLUDED.street_speed, street_note_is_closed = EXCLUDED.street_note_is_closed, inverse_is_on = EXCLUDED.inverse_is_on, symmetric_is_on = EXCLUDED.symmetric_is_on, chain_is_on = EXCLUDED.chain_is_on, domain_range_is_on = EXCLUDED.domain_range_is_on, disjoint_is_on = EXCLUDED.disjoint_is_on, subproperty_is_on = EXCLUDED.subproperty_is_on, transitive_is_on = EXCLUDED.transitive_is_on, subclass_is_on = EXCLUDED.subclass_is_on;
 
 -- ----------------------------------------------------------------------------
 -- Portraits: The picture of each individual, linked from its Fandom page (never downloaded).
@@ -61,13 +61,10 @@ VALUES ('NorthParkHigh', 'North Park High', NULL, 'data:image/svg+xml,%3Csvg xml
 -- Individuals: Every individual of the world (owl:Thing). What is said about one individual alone is a column of its row: its age, and whether it is asserted to be a Person or a School. Whether it IS a Person or a School is a formula, because the Domain and range rule can conclude it. Everything it is linked to (parents, children, grandchildren, descendants, spouses, friends, schools, students) rolls up here.
 -- ----------------------------------------------------------------------------
 INSERT INTO individuals (individual_id, label, sort_order, reasoning, portrait, is_asserted_person, is_asserted_school, is_asserted_student, age)
-VALUES ('Marvin', 'Marvin', 1, 'south-park', 'Marvin', FALSE, FALSE, FALSE, NULL) ON CONFLICT (individual_id) DO UPDATE SET label = EXCLUDED.label, sort_order = EXCLUDED.sort_order, reasoning = EXCLUDED.reasoning, portrait = EXCLUDED.portrait, is_asserted_person = EXCLUDED.is_asserted_person, is_asserted_school = EXCLUDED.is_asserted_school, is_asserted_student = EXCLUDED.is_asserted_student, age = EXCLUDED.age;
-
-INSERT INTO individuals (individual_id, label, sort_order, reasoning, portrait, is_asserted_person, is_asserted_school, is_asserted_student, age)
 VALUES ('Randy', 'Randy', 2, 'south-park', 'Randy', FALSE, FALSE, FALSE, NULL) ON CONFLICT (individual_id) DO UPDATE SET label = EXCLUDED.label, sort_order = EXCLUDED.sort_order, reasoning = EXCLUDED.reasoning, portrait = EXCLUDED.portrait, is_asserted_person = EXCLUDED.is_asserted_person, is_asserted_school = EXCLUDED.is_asserted_school, is_asserted_student = EXCLUDED.is_asserted_student, age = EXCLUDED.age;
 
 INSERT INTO individuals (individual_id, label, sort_order, reasoning, portrait, is_asserted_person, is_asserted_school, is_asserted_student, age)
-VALUES ('Stan', 'Stan', 3, 'south-park', 'Stan', TRUE, FALSE, FALSE, 10) ON CONFLICT (individual_id) DO UPDATE SET label = EXCLUDED.label, sort_order = EXCLUDED.sort_order, reasoning = EXCLUDED.reasoning, portrait = EXCLUDED.portrait, is_asserted_person = EXCLUDED.is_asserted_person, is_asserted_school = EXCLUDED.is_asserted_school, is_asserted_student = EXCLUDED.is_asserted_student, age = EXCLUDED.age;
+VALUES ('Stan', 'Stan', 3, 'south-park', 'Stan', TRUE, FALSE, FALSE, NULL) ON CONFLICT (individual_id) DO UPDATE SET label = EXCLUDED.label, sort_order = EXCLUDED.sort_order, reasoning = EXCLUDED.reasoning, portrait = EXCLUDED.portrait, is_asserted_person = EXCLUDED.is_asserted_person, is_asserted_school = EXCLUDED.is_asserted_school, is_asserted_student = EXCLUDED.is_asserted_student, age = EXCLUDED.age;
 
 INSERT INTO individuals (individual_id, label, sort_order, reasoning, portrait, is_asserted_person, is_asserted_school, is_asserted_student, age)
 VALUES ('Sharon', 'Sharon', 4, 'south-park', 'Sharon', FALSE, FALSE, FALSE, NULL) ON CONFLICT (individual_id) DO UPDATE SET label = EXCLUDED.label, sort_order = EXCLUDED.sort_order, reasoning = EXCLUDED.reasoning, portrait = EXCLUDED.portrait, is_asserted_person = EXCLUDED.is_asserted_person, is_asserted_school = EXCLUDED.is_asserted_school, is_asserted_student = EXCLUDED.is_asserted_student, age = EXCLUDED.age;
@@ -81,15 +78,9 @@ VALUES ('Kyle', 'Kyle', 6, 'south-park', 'Kyle', FALSE, FALSE, FALSE, NULL) ON C
 INSERT INTO individuals (individual_id, label, sort_order, reasoning, portrait, is_asserted_person, is_asserted_school, is_asserted_student, age)
 VALUES ('SouthParkElementary', 'South Park Elementary', 7, 'south-park', 'SouthParkElementary', FALSE, FALSE, FALSE, NULL) ON CONFLICT (individual_id) DO UPDATE SET label = EXCLUDED.label, sort_order = EXCLUDED.sort_order, reasoning = EXCLUDED.reasoning, portrait = EXCLUDED.portrait, is_asserted_person = EXCLUDED.is_asserted_person, is_asserted_school = EXCLUDED.is_asserted_school, is_asserted_student = EXCLUDED.is_asserted_student, age = EXCLUDED.age;
 
-INSERT INTO individuals (individual_id, label, sort_order, reasoning, portrait, is_asserted_person, is_asserted_school, is_asserted_student, age)
-VALUES ('NorthParkHigh', 'North Park High', 8, 'south-park', 'NorthParkHigh', FALSE, TRUE, FALSE, NULL) ON CONFLICT (individual_id) DO UPDATE SET label = EXCLUDED.label, sort_order = EXCLUDED.sort_order, reasoning = EXCLUDED.reasoning, portrait = EXCLUDED.portrait, is_asserted_person = EXCLUDED.is_asserted_person, is_asserted_school = EXCLUDED.is_asserted_school, is_asserted_student = EXCLUDED.is_asserted_student, age = EXCLUDED.age;
-
 -- ----------------------------------------------------------------------------
 -- Parenthoods: One row per parenthood: a parent and a child. Her ontology states it from either end (isParentOf, isChildOf), so the row says which end stated it, and her Inverse rule is the row read from the other end: nothing more is stored. A person has many children and a child more than one parent, so the link is an entity of its own.
 -- ----------------------------------------------------------------------------
-INSERT INTO parenthoods (parenthood_id, reasoning, parent, child, is_stated_as_parent_of, is_stated_as_child_of)
-VALUES ('Marvin|isParentOf|Randy', 'south-park', 'Marvin', 'Randy', TRUE, FALSE) ON CONFLICT (parenthood_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, parent = EXCLUDED.parent, child = EXCLUDED.child, is_stated_as_parent_of = EXCLUDED.is_stated_as_parent_of, is_stated_as_child_of = EXCLUDED.is_stated_as_child_of;
-
 INSERT INTO parenthoods (parenthood_id, reasoning, parent, child, is_stated_as_parent_of, is_stated_as_child_of)
 VALUES ('Randy|isParentOf|Stan', 'south-park', 'Randy', 'Stan', TRUE, FALSE) ON CONFLICT (parenthood_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, parent = EXCLUDED.parent, child = EXCLUDED.child, is_stated_as_parent_of = EXCLUDED.is_stated_as_parent_of, is_stated_as_child_of = EXCLUDED.is_stated_as_child_of;
 
@@ -114,1208 +105,473 @@ VALUES ('Stan|isFriendOf|Kyle', 'south-park', 'Stan', 'Kyle') ON CONFLICT (frien
 INSERT INTO enrollments (enrollment_id, reasoning, student, school)
 VALUES ('Stan|attends|SouthParkElementary', 'south-park', 'Stan', 'SouthParkElementary') ON CONFLICT (enrollment_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, student = EXCLUDED.student, school = EXCLUDED.school;
 
+INSERT INTO enrollments (enrollment_id, reasoning, student, school)
+VALUES ('Kyle|attends|SouthParkElementary', 'south-park', 'Kyle', 'SouthParkElementary') ON CONFLICT (enrollment_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, student = EXCLUDED.student, school = EXCLUDED.school;
+
 -- ----------------------------------------------------------------------------
 -- Grandparenthoods: Her Property chain rule (a parent of a parent is a grandparent), as rows: every ordered pair of parenthoods is a candidate, and it holds when both parenthoods hold and the first one's child is the second one's parent. A formula cannot add a row, so the candidates are rows; which of them hold is computed. Two paths between the same two people are one conclusion.
 -- ----------------------------------------------------------------------------
 INSERT INTO grandparenthoods (grandparenthood_id, reasoning, upper_link, lower_link, path_number)
-VALUES ('Marvin|isParentOf|Randy then Randy|isParentOf|Stan', 'south-park', 'Marvin|isParentOf|Randy', 'Randy|isParentOf|Stan', 2) ON CONFLICT (grandparenthood_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper_link = EXCLUDED.upper_link, lower_link = EXCLUDED.lower_link, path_number = EXCLUDED.path_number;
+VALUES ('Randy|isParentOf|Stan then Randy|isParentOf|Shelly', 'south-park', 'Randy|isParentOf|Stan', 'Randy|isParentOf|Shelly', 2) ON CONFLICT (grandparenthood_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper_link = EXCLUDED.upper_link, lower_link = EXCLUDED.lower_link, path_number = EXCLUDED.path_number;
 
 INSERT INTO grandparenthoods (grandparenthood_id, reasoning, upper_link, lower_link, path_number)
-VALUES ('Marvin|isParentOf|Randy then Randy|isParentOf|Shelly', 'south-park', 'Marvin|isParentOf|Randy', 'Randy|isParentOf|Shelly', 3) ON CONFLICT (grandparenthood_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper_link = EXCLUDED.upper_link, lower_link = EXCLUDED.lower_link, path_number = EXCLUDED.path_number;
-
-INSERT INTO grandparenthoods (grandparenthood_id, reasoning, upper_link, lower_link, path_number)
-VALUES ('Randy|isParentOf|Stan then Marvin|isParentOf|Randy', 'south-park', 'Randy|isParentOf|Stan', 'Marvin|isParentOf|Randy', 4) ON CONFLICT (grandparenthood_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper_link = EXCLUDED.upper_link, lower_link = EXCLUDED.lower_link, path_number = EXCLUDED.path_number;
-
-INSERT INTO grandparenthoods (grandparenthood_id, reasoning, upper_link, lower_link, path_number)
-VALUES ('Randy|isParentOf|Stan then Randy|isParentOf|Shelly', 'south-park', 'Randy|isParentOf|Stan', 'Randy|isParentOf|Shelly', 6) ON CONFLICT (grandparenthood_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper_link = EXCLUDED.upper_link, lower_link = EXCLUDED.lower_link, path_number = EXCLUDED.path_number;
-
-INSERT INTO grandparenthoods (grandparenthood_id, reasoning, upper_link, lower_link, path_number)
-VALUES ('Randy|isParentOf|Shelly then Marvin|isParentOf|Randy', 'south-park', 'Randy|isParentOf|Shelly', 'Marvin|isParentOf|Randy', 7) ON CONFLICT (grandparenthood_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper_link = EXCLUDED.upper_link, lower_link = EXCLUDED.lower_link, path_number = EXCLUDED.path_number;
-
-INSERT INTO grandparenthoods (grandparenthood_id, reasoning, upper_link, lower_link, path_number)
-VALUES ('Randy|isParentOf|Shelly then Randy|isParentOf|Stan', 'south-park', 'Randy|isParentOf|Shelly', 'Randy|isParentOf|Stan', 8) ON CONFLICT (grandparenthood_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper_link = EXCLUDED.upper_link, lower_link = EXCLUDED.lower_link, path_number = EXCLUDED.path_number;
+VALUES ('Randy|isParentOf|Shelly then Randy|isParentOf|Stan', 'south-park', 'Randy|isParentOf|Shelly', 'Randy|isParentOf|Stan', 3) ON CONFLICT (grandparenthood_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper_link = EXCLUDED.upper_link, lower_link = EXCLUDED.lower_link, path_number = EXCLUDED.path_number;
 
 -- ----------------------------------------------------------------------------
 -- Ancestries: Her fact isAncestorOf, which this rebuild added: one candidate row for every ordered pair of individuals (a formula cannot add a row). The pair holds when somebody stated it (IsStated), when the Subproperty rule is on and the first is known to be the second's parent, or when the Transitive rule joins two ancestries that meet (AncestryPaths). The Transitive rule is applied in three rounds, each doubling the reach, and Reasoning.IsComplete says whether a fourth would add anything. A closure field would say the same in one line, but its edges would have to be the parenthoods that hold, which is computed, and a workbook cannot close over a computed column.
 -- ----------------------------------------------------------------------------
 INSERT INTO ancestries (ancestry_id, reasoning, ancestor, descendant, pair_number, is_stated)
-VALUES ('Marvin|isAncestorOf|Randy', 'south-park', 'Marvin', 'Randy', 2, FALSE) ON CONFLICT (ancestry_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, ancestor = EXCLUDED.ancestor, descendant = EXCLUDED.descendant, pair_number = EXCLUDED.pair_number, is_stated = EXCLUDED.is_stated;
+VALUES ('Randy|isAncestorOf|Stan', 'south-park', 'Randy', 'Stan', 2, FALSE) ON CONFLICT (ancestry_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, ancestor = EXCLUDED.ancestor, descendant = EXCLUDED.descendant, pair_number = EXCLUDED.pair_number, is_stated = EXCLUDED.is_stated;
 
 INSERT INTO ancestries (ancestry_id, reasoning, ancestor, descendant, pair_number, is_stated)
-VALUES ('Marvin|isAncestorOf|Stan', 'south-park', 'Marvin', 'Stan', 3, FALSE) ON CONFLICT (ancestry_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, ancestor = EXCLUDED.ancestor, descendant = EXCLUDED.descendant, pair_number = EXCLUDED.pair_number, is_stated = EXCLUDED.is_stated;
+VALUES ('Randy|isAncestorOf|Sharon', 'south-park', 'Randy', 'Sharon', 3, FALSE) ON CONFLICT (ancestry_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, ancestor = EXCLUDED.ancestor, descendant = EXCLUDED.descendant, pair_number = EXCLUDED.pair_number, is_stated = EXCLUDED.is_stated;
 
 INSERT INTO ancestries (ancestry_id, reasoning, ancestor, descendant, pair_number, is_stated)
-VALUES ('Marvin|isAncestorOf|Sharon', 'south-park', 'Marvin', 'Sharon', 4, FALSE) ON CONFLICT (ancestry_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, ancestor = EXCLUDED.ancestor, descendant = EXCLUDED.descendant, pair_number = EXCLUDED.pair_number, is_stated = EXCLUDED.is_stated;
+VALUES ('Randy|isAncestorOf|Shelly', 'south-park', 'Randy', 'Shelly', 4, FALSE) ON CONFLICT (ancestry_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, ancestor = EXCLUDED.ancestor, descendant = EXCLUDED.descendant, pair_number = EXCLUDED.pair_number, is_stated = EXCLUDED.is_stated;
 
 INSERT INTO ancestries (ancestry_id, reasoning, ancestor, descendant, pair_number, is_stated)
-VALUES ('Marvin|isAncestorOf|Shelly', 'south-park', 'Marvin', 'Shelly', 5, FALSE) ON CONFLICT (ancestry_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, ancestor = EXCLUDED.ancestor, descendant = EXCLUDED.descendant, pair_number = EXCLUDED.pair_number, is_stated = EXCLUDED.is_stated;
+VALUES ('Randy|isAncestorOf|Kyle', 'south-park', 'Randy', 'Kyle', 5, FALSE) ON CONFLICT (ancestry_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, ancestor = EXCLUDED.ancestor, descendant = EXCLUDED.descendant, pair_number = EXCLUDED.pair_number, is_stated = EXCLUDED.is_stated;
 
 INSERT INTO ancestries (ancestry_id, reasoning, ancestor, descendant, pair_number, is_stated)
-VALUES ('Marvin|isAncestorOf|Kyle', 'south-park', 'Marvin', 'Kyle', 6, FALSE) ON CONFLICT (ancestry_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, ancestor = EXCLUDED.ancestor, descendant = EXCLUDED.descendant, pair_number = EXCLUDED.pair_number, is_stated = EXCLUDED.is_stated;
+VALUES ('Randy|isAncestorOf|SouthParkElementary', 'south-park', 'Randy', 'SouthParkElementary', 6, FALSE) ON CONFLICT (ancestry_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, ancestor = EXCLUDED.ancestor, descendant = EXCLUDED.descendant, pair_number = EXCLUDED.pair_number, is_stated = EXCLUDED.is_stated;
 
 INSERT INTO ancestries (ancestry_id, reasoning, ancestor, descendant, pair_number, is_stated)
-VALUES ('Marvin|isAncestorOf|SouthParkElementary', 'south-park', 'Marvin', 'SouthParkElementary', 7, FALSE) ON CONFLICT (ancestry_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, ancestor = EXCLUDED.ancestor, descendant = EXCLUDED.descendant, pair_number = EXCLUDED.pair_number, is_stated = EXCLUDED.is_stated;
+VALUES ('Stan|isAncestorOf|Randy', 'south-park', 'Stan', 'Randy', 7, FALSE) ON CONFLICT (ancestry_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, ancestor = EXCLUDED.ancestor, descendant = EXCLUDED.descendant, pair_number = EXCLUDED.pair_number, is_stated = EXCLUDED.is_stated;
 
 INSERT INTO ancestries (ancestry_id, reasoning, ancestor, descendant, pair_number, is_stated)
-VALUES ('Marvin|isAncestorOf|NorthParkHigh', 'south-park', 'Marvin', 'NorthParkHigh', 8, FALSE) ON CONFLICT (ancestry_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, ancestor = EXCLUDED.ancestor, descendant = EXCLUDED.descendant, pair_number = EXCLUDED.pair_number, is_stated = EXCLUDED.is_stated;
+VALUES ('Stan|isAncestorOf|Sharon', 'south-park', 'Stan', 'Sharon', 9, FALSE) ON CONFLICT (ancestry_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, ancestor = EXCLUDED.ancestor, descendant = EXCLUDED.descendant, pair_number = EXCLUDED.pair_number, is_stated = EXCLUDED.is_stated;
 
 INSERT INTO ancestries (ancestry_id, reasoning, ancestor, descendant, pair_number, is_stated)
-VALUES ('Randy|isAncestorOf|Marvin', 'south-park', 'Randy', 'Marvin', 9, FALSE) ON CONFLICT (ancestry_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, ancestor = EXCLUDED.ancestor, descendant = EXCLUDED.descendant, pair_number = EXCLUDED.pair_number, is_stated = EXCLUDED.is_stated;
+VALUES ('Stan|isAncestorOf|Shelly', 'south-park', 'Stan', 'Shelly', 10, FALSE) ON CONFLICT (ancestry_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, ancestor = EXCLUDED.ancestor, descendant = EXCLUDED.descendant, pair_number = EXCLUDED.pair_number, is_stated = EXCLUDED.is_stated;
 
 INSERT INTO ancestries (ancestry_id, reasoning, ancestor, descendant, pair_number, is_stated)
-VALUES ('Randy|isAncestorOf|Stan', 'south-park', 'Randy', 'Stan', 11, FALSE) ON CONFLICT (ancestry_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, ancestor = EXCLUDED.ancestor, descendant = EXCLUDED.descendant, pair_number = EXCLUDED.pair_number, is_stated = EXCLUDED.is_stated;
+VALUES ('Stan|isAncestorOf|Kyle', 'south-park', 'Stan', 'Kyle', 11, FALSE) ON CONFLICT (ancestry_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, ancestor = EXCLUDED.ancestor, descendant = EXCLUDED.descendant, pair_number = EXCLUDED.pair_number, is_stated = EXCLUDED.is_stated;
 
 INSERT INTO ancestries (ancestry_id, reasoning, ancestor, descendant, pair_number, is_stated)
-VALUES ('Randy|isAncestorOf|Sharon', 'south-park', 'Randy', 'Sharon', 12, FALSE) ON CONFLICT (ancestry_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, ancestor = EXCLUDED.ancestor, descendant = EXCLUDED.descendant, pair_number = EXCLUDED.pair_number, is_stated = EXCLUDED.is_stated;
+VALUES ('Stan|isAncestorOf|SouthParkElementary', 'south-park', 'Stan', 'SouthParkElementary', 12, FALSE) ON CONFLICT (ancestry_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, ancestor = EXCLUDED.ancestor, descendant = EXCLUDED.descendant, pair_number = EXCLUDED.pair_number, is_stated = EXCLUDED.is_stated;
 
 INSERT INTO ancestries (ancestry_id, reasoning, ancestor, descendant, pair_number, is_stated)
-VALUES ('Randy|isAncestorOf|Shelly', 'south-park', 'Randy', 'Shelly', 13, FALSE) ON CONFLICT (ancestry_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, ancestor = EXCLUDED.ancestor, descendant = EXCLUDED.descendant, pair_number = EXCLUDED.pair_number, is_stated = EXCLUDED.is_stated;
+VALUES ('Sharon|isAncestorOf|Randy', 'south-park', 'Sharon', 'Randy', 13, FALSE) ON CONFLICT (ancestry_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, ancestor = EXCLUDED.ancestor, descendant = EXCLUDED.descendant, pair_number = EXCLUDED.pair_number, is_stated = EXCLUDED.is_stated;
 
 INSERT INTO ancestries (ancestry_id, reasoning, ancestor, descendant, pair_number, is_stated)
-VALUES ('Randy|isAncestorOf|Kyle', 'south-park', 'Randy', 'Kyle', 14, FALSE) ON CONFLICT (ancestry_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, ancestor = EXCLUDED.ancestor, descendant = EXCLUDED.descendant, pair_number = EXCLUDED.pair_number, is_stated = EXCLUDED.is_stated;
+VALUES ('Sharon|isAncestorOf|Stan', 'south-park', 'Sharon', 'Stan', 14, FALSE) ON CONFLICT (ancestry_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, ancestor = EXCLUDED.ancestor, descendant = EXCLUDED.descendant, pair_number = EXCLUDED.pair_number, is_stated = EXCLUDED.is_stated;
 
 INSERT INTO ancestries (ancestry_id, reasoning, ancestor, descendant, pair_number, is_stated)
-VALUES ('Randy|isAncestorOf|SouthParkElementary', 'south-park', 'Randy', 'SouthParkElementary', 15, FALSE) ON CONFLICT (ancestry_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, ancestor = EXCLUDED.ancestor, descendant = EXCLUDED.descendant, pair_number = EXCLUDED.pair_number, is_stated = EXCLUDED.is_stated;
+VALUES ('Sharon|isAncestorOf|Shelly', 'south-park', 'Sharon', 'Shelly', 16, FALSE) ON CONFLICT (ancestry_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, ancestor = EXCLUDED.ancestor, descendant = EXCLUDED.descendant, pair_number = EXCLUDED.pair_number, is_stated = EXCLUDED.is_stated;
 
 INSERT INTO ancestries (ancestry_id, reasoning, ancestor, descendant, pair_number, is_stated)
-VALUES ('Randy|isAncestorOf|NorthParkHigh', 'south-park', 'Randy', 'NorthParkHigh', 16, FALSE) ON CONFLICT (ancestry_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, ancestor = EXCLUDED.ancestor, descendant = EXCLUDED.descendant, pair_number = EXCLUDED.pair_number, is_stated = EXCLUDED.is_stated;
+VALUES ('Sharon|isAncestorOf|Kyle', 'south-park', 'Sharon', 'Kyle', 17, FALSE) ON CONFLICT (ancestry_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, ancestor = EXCLUDED.ancestor, descendant = EXCLUDED.descendant, pair_number = EXCLUDED.pair_number, is_stated = EXCLUDED.is_stated;
 
 INSERT INTO ancestries (ancestry_id, reasoning, ancestor, descendant, pair_number, is_stated)
-VALUES ('Stan|isAncestorOf|Marvin', 'south-park', 'Stan', 'Marvin', 17, FALSE) ON CONFLICT (ancestry_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, ancestor = EXCLUDED.ancestor, descendant = EXCLUDED.descendant, pair_number = EXCLUDED.pair_number, is_stated = EXCLUDED.is_stated;
+VALUES ('Sharon|isAncestorOf|SouthParkElementary', 'south-park', 'Sharon', 'SouthParkElementary', 18, FALSE) ON CONFLICT (ancestry_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, ancestor = EXCLUDED.ancestor, descendant = EXCLUDED.descendant, pair_number = EXCLUDED.pair_number, is_stated = EXCLUDED.is_stated;
 
 INSERT INTO ancestries (ancestry_id, reasoning, ancestor, descendant, pair_number, is_stated)
-VALUES ('Stan|isAncestorOf|Randy', 'south-park', 'Stan', 'Randy', 18, FALSE) ON CONFLICT (ancestry_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, ancestor = EXCLUDED.ancestor, descendant = EXCLUDED.descendant, pair_number = EXCLUDED.pair_number, is_stated = EXCLUDED.is_stated;
+VALUES ('Shelly|isAncestorOf|Randy', 'south-park', 'Shelly', 'Randy', 19, FALSE) ON CONFLICT (ancestry_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, ancestor = EXCLUDED.ancestor, descendant = EXCLUDED.descendant, pair_number = EXCLUDED.pair_number, is_stated = EXCLUDED.is_stated;
 
 INSERT INTO ancestries (ancestry_id, reasoning, ancestor, descendant, pair_number, is_stated)
-VALUES ('Stan|isAncestorOf|Sharon', 'south-park', 'Stan', 'Sharon', 20, FALSE) ON CONFLICT (ancestry_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, ancestor = EXCLUDED.ancestor, descendant = EXCLUDED.descendant, pair_number = EXCLUDED.pair_number, is_stated = EXCLUDED.is_stated;
+VALUES ('Shelly|isAncestorOf|Stan', 'south-park', 'Shelly', 'Stan', 20, FALSE) ON CONFLICT (ancestry_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, ancestor = EXCLUDED.ancestor, descendant = EXCLUDED.descendant, pair_number = EXCLUDED.pair_number, is_stated = EXCLUDED.is_stated;
 
 INSERT INTO ancestries (ancestry_id, reasoning, ancestor, descendant, pair_number, is_stated)
-VALUES ('Stan|isAncestorOf|Shelly', 'south-park', 'Stan', 'Shelly', 21, FALSE) ON CONFLICT (ancestry_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, ancestor = EXCLUDED.ancestor, descendant = EXCLUDED.descendant, pair_number = EXCLUDED.pair_number, is_stated = EXCLUDED.is_stated;
+VALUES ('Shelly|isAncestorOf|Sharon', 'south-park', 'Shelly', 'Sharon', 21, FALSE) ON CONFLICT (ancestry_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, ancestor = EXCLUDED.ancestor, descendant = EXCLUDED.descendant, pair_number = EXCLUDED.pair_number, is_stated = EXCLUDED.is_stated;
 
 INSERT INTO ancestries (ancestry_id, reasoning, ancestor, descendant, pair_number, is_stated)
-VALUES ('Stan|isAncestorOf|Kyle', 'south-park', 'Stan', 'Kyle', 22, FALSE) ON CONFLICT (ancestry_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, ancestor = EXCLUDED.ancestor, descendant = EXCLUDED.descendant, pair_number = EXCLUDED.pair_number, is_stated = EXCLUDED.is_stated;
+VALUES ('Shelly|isAncestorOf|Kyle', 'south-park', 'Shelly', 'Kyle', 23, FALSE) ON CONFLICT (ancestry_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, ancestor = EXCLUDED.ancestor, descendant = EXCLUDED.descendant, pair_number = EXCLUDED.pair_number, is_stated = EXCLUDED.is_stated;
 
 INSERT INTO ancestries (ancestry_id, reasoning, ancestor, descendant, pair_number, is_stated)
-VALUES ('Stan|isAncestorOf|SouthParkElementary', 'south-park', 'Stan', 'SouthParkElementary', 23, FALSE) ON CONFLICT (ancestry_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, ancestor = EXCLUDED.ancestor, descendant = EXCLUDED.descendant, pair_number = EXCLUDED.pair_number, is_stated = EXCLUDED.is_stated;
+VALUES ('Shelly|isAncestorOf|SouthParkElementary', 'south-park', 'Shelly', 'SouthParkElementary', 24, FALSE) ON CONFLICT (ancestry_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, ancestor = EXCLUDED.ancestor, descendant = EXCLUDED.descendant, pair_number = EXCLUDED.pair_number, is_stated = EXCLUDED.is_stated;
 
 INSERT INTO ancestries (ancestry_id, reasoning, ancestor, descendant, pair_number, is_stated)
-VALUES ('Stan|isAncestorOf|NorthParkHigh', 'south-park', 'Stan', 'NorthParkHigh', 24, FALSE) ON CONFLICT (ancestry_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, ancestor = EXCLUDED.ancestor, descendant = EXCLUDED.descendant, pair_number = EXCLUDED.pair_number, is_stated = EXCLUDED.is_stated;
+VALUES ('Kyle|isAncestorOf|Randy', 'south-park', 'Kyle', 'Randy', 25, FALSE) ON CONFLICT (ancestry_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, ancestor = EXCLUDED.ancestor, descendant = EXCLUDED.descendant, pair_number = EXCLUDED.pair_number, is_stated = EXCLUDED.is_stated;
 
 INSERT INTO ancestries (ancestry_id, reasoning, ancestor, descendant, pair_number, is_stated)
-VALUES ('Sharon|isAncestorOf|Marvin', 'south-park', 'Sharon', 'Marvin', 25, FALSE) ON CONFLICT (ancestry_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, ancestor = EXCLUDED.ancestor, descendant = EXCLUDED.descendant, pair_number = EXCLUDED.pair_number, is_stated = EXCLUDED.is_stated;
+VALUES ('Kyle|isAncestorOf|Stan', 'south-park', 'Kyle', 'Stan', 26, FALSE) ON CONFLICT (ancestry_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, ancestor = EXCLUDED.ancestor, descendant = EXCLUDED.descendant, pair_number = EXCLUDED.pair_number, is_stated = EXCLUDED.is_stated;
 
 INSERT INTO ancestries (ancestry_id, reasoning, ancestor, descendant, pair_number, is_stated)
-VALUES ('Sharon|isAncestorOf|Randy', 'south-park', 'Sharon', 'Randy', 26, FALSE) ON CONFLICT (ancestry_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, ancestor = EXCLUDED.ancestor, descendant = EXCLUDED.descendant, pair_number = EXCLUDED.pair_number, is_stated = EXCLUDED.is_stated;
+VALUES ('Kyle|isAncestorOf|Sharon', 'south-park', 'Kyle', 'Sharon', 27, FALSE) ON CONFLICT (ancestry_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, ancestor = EXCLUDED.ancestor, descendant = EXCLUDED.descendant, pair_number = EXCLUDED.pair_number, is_stated = EXCLUDED.is_stated;
 
 INSERT INTO ancestries (ancestry_id, reasoning, ancestor, descendant, pair_number, is_stated)
-VALUES ('Sharon|isAncestorOf|Stan', 'south-park', 'Sharon', 'Stan', 27, FALSE) ON CONFLICT (ancestry_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, ancestor = EXCLUDED.ancestor, descendant = EXCLUDED.descendant, pair_number = EXCLUDED.pair_number, is_stated = EXCLUDED.is_stated;
+VALUES ('Kyle|isAncestorOf|Shelly', 'south-park', 'Kyle', 'Shelly', 28, FALSE) ON CONFLICT (ancestry_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, ancestor = EXCLUDED.ancestor, descendant = EXCLUDED.descendant, pair_number = EXCLUDED.pair_number, is_stated = EXCLUDED.is_stated;
 
 INSERT INTO ancestries (ancestry_id, reasoning, ancestor, descendant, pair_number, is_stated)
-VALUES ('Sharon|isAncestorOf|Shelly', 'south-park', 'Sharon', 'Shelly', 29, FALSE) ON CONFLICT (ancestry_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, ancestor = EXCLUDED.ancestor, descendant = EXCLUDED.descendant, pair_number = EXCLUDED.pair_number, is_stated = EXCLUDED.is_stated;
+VALUES ('Kyle|isAncestorOf|SouthParkElementary', 'south-park', 'Kyle', 'SouthParkElementary', 30, FALSE) ON CONFLICT (ancestry_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, ancestor = EXCLUDED.ancestor, descendant = EXCLUDED.descendant, pair_number = EXCLUDED.pair_number, is_stated = EXCLUDED.is_stated;
 
 INSERT INTO ancestries (ancestry_id, reasoning, ancestor, descendant, pair_number, is_stated)
-VALUES ('Sharon|isAncestorOf|Kyle', 'south-park', 'Sharon', 'Kyle', 30, FALSE) ON CONFLICT (ancestry_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, ancestor = EXCLUDED.ancestor, descendant = EXCLUDED.descendant, pair_number = EXCLUDED.pair_number, is_stated = EXCLUDED.is_stated;
+VALUES ('SouthParkElementary|isAncestorOf|Randy', 'south-park', 'SouthParkElementary', 'Randy', 31, FALSE) ON CONFLICT (ancestry_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, ancestor = EXCLUDED.ancestor, descendant = EXCLUDED.descendant, pair_number = EXCLUDED.pair_number, is_stated = EXCLUDED.is_stated;
 
 INSERT INTO ancestries (ancestry_id, reasoning, ancestor, descendant, pair_number, is_stated)
-VALUES ('Sharon|isAncestorOf|SouthParkElementary', 'south-park', 'Sharon', 'SouthParkElementary', 31, FALSE) ON CONFLICT (ancestry_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, ancestor = EXCLUDED.ancestor, descendant = EXCLUDED.descendant, pair_number = EXCLUDED.pair_number, is_stated = EXCLUDED.is_stated;
+VALUES ('SouthParkElementary|isAncestorOf|Stan', 'south-park', 'SouthParkElementary', 'Stan', 32, FALSE) ON CONFLICT (ancestry_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, ancestor = EXCLUDED.ancestor, descendant = EXCLUDED.descendant, pair_number = EXCLUDED.pair_number, is_stated = EXCLUDED.is_stated;
 
 INSERT INTO ancestries (ancestry_id, reasoning, ancestor, descendant, pair_number, is_stated)
-VALUES ('Sharon|isAncestorOf|NorthParkHigh', 'south-park', 'Sharon', 'NorthParkHigh', 32, FALSE) ON CONFLICT (ancestry_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, ancestor = EXCLUDED.ancestor, descendant = EXCLUDED.descendant, pair_number = EXCLUDED.pair_number, is_stated = EXCLUDED.is_stated;
+VALUES ('SouthParkElementary|isAncestorOf|Sharon', 'south-park', 'SouthParkElementary', 'Sharon', 33, FALSE) ON CONFLICT (ancestry_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, ancestor = EXCLUDED.ancestor, descendant = EXCLUDED.descendant, pair_number = EXCLUDED.pair_number, is_stated = EXCLUDED.is_stated;
 
 INSERT INTO ancestries (ancestry_id, reasoning, ancestor, descendant, pair_number, is_stated)
-VALUES ('Shelly|isAncestorOf|Marvin', 'south-park', 'Shelly', 'Marvin', 33, FALSE) ON CONFLICT (ancestry_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, ancestor = EXCLUDED.ancestor, descendant = EXCLUDED.descendant, pair_number = EXCLUDED.pair_number, is_stated = EXCLUDED.is_stated;
+VALUES ('SouthParkElementary|isAncestorOf|Shelly', 'south-park', 'SouthParkElementary', 'Shelly', 34, FALSE) ON CONFLICT (ancestry_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, ancestor = EXCLUDED.ancestor, descendant = EXCLUDED.descendant, pair_number = EXCLUDED.pair_number, is_stated = EXCLUDED.is_stated;
 
 INSERT INTO ancestries (ancestry_id, reasoning, ancestor, descendant, pair_number, is_stated)
-VALUES ('Shelly|isAncestorOf|Randy', 'south-park', 'Shelly', 'Randy', 34, FALSE) ON CONFLICT (ancestry_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, ancestor = EXCLUDED.ancestor, descendant = EXCLUDED.descendant, pair_number = EXCLUDED.pair_number, is_stated = EXCLUDED.is_stated;
-
-INSERT INTO ancestries (ancestry_id, reasoning, ancestor, descendant, pair_number, is_stated)
-VALUES ('Shelly|isAncestorOf|Stan', 'south-park', 'Shelly', 'Stan', 35, FALSE) ON CONFLICT (ancestry_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, ancestor = EXCLUDED.ancestor, descendant = EXCLUDED.descendant, pair_number = EXCLUDED.pair_number, is_stated = EXCLUDED.is_stated;
-
-INSERT INTO ancestries (ancestry_id, reasoning, ancestor, descendant, pair_number, is_stated)
-VALUES ('Shelly|isAncestorOf|Sharon', 'south-park', 'Shelly', 'Sharon', 36, FALSE) ON CONFLICT (ancestry_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, ancestor = EXCLUDED.ancestor, descendant = EXCLUDED.descendant, pair_number = EXCLUDED.pair_number, is_stated = EXCLUDED.is_stated;
-
-INSERT INTO ancestries (ancestry_id, reasoning, ancestor, descendant, pair_number, is_stated)
-VALUES ('Shelly|isAncestorOf|Kyle', 'south-park', 'Shelly', 'Kyle', 38, FALSE) ON CONFLICT (ancestry_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, ancestor = EXCLUDED.ancestor, descendant = EXCLUDED.descendant, pair_number = EXCLUDED.pair_number, is_stated = EXCLUDED.is_stated;
-
-INSERT INTO ancestries (ancestry_id, reasoning, ancestor, descendant, pair_number, is_stated)
-VALUES ('Shelly|isAncestorOf|SouthParkElementary', 'south-park', 'Shelly', 'SouthParkElementary', 39, FALSE) ON CONFLICT (ancestry_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, ancestor = EXCLUDED.ancestor, descendant = EXCLUDED.descendant, pair_number = EXCLUDED.pair_number, is_stated = EXCLUDED.is_stated;
-
-INSERT INTO ancestries (ancestry_id, reasoning, ancestor, descendant, pair_number, is_stated)
-VALUES ('Shelly|isAncestorOf|NorthParkHigh', 'south-park', 'Shelly', 'NorthParkHigh', 40, FALSE) ON CONFLICT (ancestry_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, ancestor = EXCLUDED.ancestor, descendant = EXCLUDED.descendant, pair_number = EXCLUDED.pair_number, is_stated = EXCLUDED.is_stated;
-
-INSERT INTO ancestries (ancestry_id, reasoning, ancestor, descendant, pair_number, is_stated)
-VALUES ('Kyle|isAncestorOf|Marvin', 'south-park', 'Kyle', 'Marvin', 41, FALSE) ON CONFLICT (ancestry_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, ancestor = EXCLUDED.ancestor, descendant = EXCLUDED.descendant, pair_number = EXCLUDED.pair_number, is_stated = EXCLUDED.is_stated;
-
-INSERT INTO ancestries (ancestry_id, reasoning, ancestor, descendant, pair_number, is_stated)
-VALUES ('Kyle|isAncestorOf|Randy', 'south-park', 'Kyle', 'Randy', 42, FALSE) ON CONFLICT (ancestry_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, ancestor = EXCLUDED.ancestor, descendant = EXCLUDED.descendant, pair_number = EXCLUDED.pair_number, is_stated = EXCLUDED.is_stated;
-
-INSERT INTO ancestries (ancestry_id, reasoning, ancestor, descendant, pair_number, is_stated)
-VALUES ('Kyle|isAncestorOf|Stan', 'south-park', 'Kyle', 'Stan', 43, FALSE) ON CONFLICT (ancestry_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, ancestor = EXCLUDED.ancestor, descendant = EXCLUDED.descendant, pair_number = EXCLUDED.pair_number, is_stated = EXCLUDED.is_stated;
-
-INSERT INTO ancestries (ancestry_id, reasoning, ancestor, descendant, pair_number, is_stated)
-VALUES ('Kyle|isAncestorOf|Sharon', 'south-park', 'Kyle', 'Sharon', 44, FALSE) ON CONFLICT (ancestry_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, ancestor = EXCLUDED.ancestor, descendant = EXCLUDED.descendant, pair_number = EXCLUDED.pair_number, is_stated = EXCLUDED.is_stated;
-
-INSERT INTO ancestries (ancestry_id, reasoning, ancestor, descendant, pair_number, is_stated)
-VALUES ('Kyle|isAncestorOf|Shelly', 'south-park', 'Kyle', 'Shelly', 45, FALSE) ON CONFLICT (ancestry_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, ancestor = EXCLUDED.ancestor, descendant = EXCLUDED.descendant, pair_number = EXCLUDED.pair_number, is_stated = EXCLUDED.is_stated;
-
-INSERT INTO ancestries (ancestry_id, reasoning, ancestor, descendant, pair_number, is_stated)
-VALUES ('Kyle|isAncestorOf|SouthParkElementary', 'south-park', 'Kyle', 'SouthParkElementary', 47, FALSE) ON CONFLICT (ancestry_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, ancestor = EXCLUDED.ancestor, descendant = EXCLUDED.descendant, pair_number = EXCLUDED.pair_number, is_stated = EXCLUDED.is_stated;
-
-INSERT INTO ancestries (ancestry_id, reasoning, ancestor, descendant, pair_number, is_stated)
-VALUES ('Kyle|isAncestorOf|NorthParkHigh', 'south-park', 'Kyle', 'NorthParkHigh', 48, FALSE) ON CONFLICT (ancestry_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, ancestor = EXCLUDED.ancestor, descendant = EXCLUDED.descendant, pair_number = EXCLUDED.pair_number, is_stated = EXCLUDED.is_stated;
-
-INSERT INTO ancestries (ancestry_id, reasoning, ancestor, descendant, pair_number, is_stated)
-VALUES ('SouthParkElementary|isAncestorOf|Marvin', 'south-park', 'SouthParkElementary', 'Marvin', 49, FALSE) ON CONFLICT (ancestry_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, ancestor = EXCLUDED.ancestor, descendant = EXCLUDED.descendant, pair_number = EXCLUDED.pair_number, is_stated = EXCLUDED.is_stated;
-
-INSERT INTO ancestries (ancestry_id, reasoning, ancestor, descendant, pair_number, is_stated)
-VALUES ('SouthParkElementary|isAncestorOf|Randy', 'south-park', 'SouthParkElementary', 'Randy', 50, FALSE) ON CONFLICT (ancestry_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, ancestor = EXCLUDED.ancestor, descendant = EXCLUDED.descendant, pair_number = EXCLUDED.pair_number, is_stated = EXCLUDED.is_stated;
-
-INSERT INTO ancestries (ancestry_id, reasoning, ancestor, descendant, pair_number, is_stated)
-VALUES ('SouthParkElementary|isAncestorOf|Stan', 'south-park', 'SouthParkElementary', 'Stan', 51, FALSE) ON CONFLICT (ancestry_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, ancestor = EXCLUDED.ancestor, descendant = EXCLUDED.descendant, pair_number = EXCLUDED.pair_number, is_stated = EXCLUDED.is_stated;
-
-INSERT INTO ancestries (ancestry_id, reasoning, ancestor, descendant, pair_number, is_stated)
-VALUES ('SouthParkElementary|isAncestorOf|Sharon', 'south-park', 'SouthParkElementary', 'Sharon', 52, FALSE) ON CONFLICT (ancestry_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, ancestor = EXCLUDED.ancestor, descendant = EXCLUDED.descendant, pair_number = EXCLUDED.pair_number, is_stated = EXCLUDED.is_stated;
-
-INSERT INTO ancestries (ancestry_id, reasoning, ancestor, descendant, pair_number, is_stated)
-VALUES ('SouthParkElementary|isAncestorOf|Shelly', 'south-park', 'SouthParkElementary', 'Shelly', 53, FALSE) ON CONFLICT (ancestry_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, ancestor = EXCLUDED.ancestor, descendant = EXCLUDED.descendant, pair_number = EXCLUDED.pair_number, is_stated = EXCLUDED.is_stated;
-
-INSERT INTO ancestries (ancestry_id, reasoning, ancestor, descendant, pair_number, is_stated)
-VALUES ('SouthParkElementary|isAncestorOf|Kyle', 'south-park', 'SouthParkElementary', 'Kyle', 54, FALSE) ON CONFLICT (ancestry_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, ancestor = EXCLUDED.ancestor, descendant = EXCLUDED.descendant, pair_number = EXCLUDED.pair_number, is_stated = EXCLUDED.is_stated;
-
-INSERT INTO ancestries (ancestry_id, reasoning, ancestor, descendant, pair_number, is_stated)
-VALUES ('SouthParkElementary|isAncestorOf|NorthParkHigh', 'south-park', 'SouthParkElementary', 'NorthParkHigh', 56, FALSE) ON CONFLICT (ancestry_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, ancestor = EXCLUDED.ancestor, descendant = EXCLUDED.descendant, pair_number = EXCLUDED.pair_number, is_stated = EXCLUDED.is_stated;
-
-INSERT INTO ancestries (ancestry_id, reasoning, ancestor, descendant, pair_number, is_stated)
-VALUES ('NorthParkHigh|isAncestorOf|Marvin', 'south-park', 'NorthParkHigh', 'Marvin', 57, FALSE) ON CONFLICT (ancestry_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, ancestor = EXCLUDED.ancestor, descendant = EXCLUDED.descendant, pair_number = EXCLUDED.pair_number, is_stated = EXCLUDED.is_stated;
-
-INSERT INTO ancestries (ancestry_id, reasoning, ancestor, descendant, pair_number, is_stated)
-VALUES ('NorthParkHigh|isAncestorOf|Randy', 'south-park', 'NorthParkHigh', 'Randy', 58, FALSE) ON CONFLICT (ancestry_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, ancestor = EXCLUDED.ancestor, descendant = EXCLUDED.descendant, pair_number = EXCLUDED.pair_number, is_stated = EXCLUDED.is_stated;
-
-INSERT INTO ancestries (ancestry_id, reasoning, ancestor, descendant, pair_number, is_stated)
-VALUES ('NorthParkHigh|isAncestorOf|Stan', 'south-park', 'NorthParkHigh', 'Stan', 59, FALSE) ON CONFLICT (ancestry_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, ancestor = EXCLUDED.ancestor, descendant = EXCLUDED.descendant, pair_number = EXCLUDED.pair_number, is_stated = EXCLUDED.is_stated;
-
-INSERT INTO ancestries (ancestry_id, reasoning, ancestor, descendant, pair_number, is_stated)
-VALUES ('NorthParkHigh|isAncestorOf|Sharon', 'south-park', 'NorthParkHigh', 'Sharon', 60, FALSE) ON CONFLICT (ancestry_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, ancestor = EXCLUDED.ancestor, descendant = EXCLUDED.descendant, pair_number = EXCLUDED.pair_number, is_stated = EXCLUDED.is_stated;
-
-INSERT INTO ancestries (ancestry_id, reasoning, ancestor, descendant, pair_number, is_stated)
-VALUES ('NorthParkHigh|isAncestorOf|Shelly', 'south-park', 'NorthParkHigh', 'Shelly', 61, FALSE) ON CONFLICT (ancestry_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, ancestor = EXCLUDED.ancestor, descendant = EXCLUDED.descendant, pair_number = EXCLUDED.pair_number, is_stated = EXCLUDED.is_stated;
-
-INSERT INTO ancestries (ancestry_id, reasoning, ancestor, descendant, pair_number, is_stated)
-VALUES ('NorthParkHigh|isAncestorOf|Kyle', 'south-park', 'NorthParkHigh', 'Kyle', 62, FALSE) ON CONFLICT (ancestry_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, ancestor = EXCLUDED.ancestor, descendant = EXCLUDED.descendant, pair_number = EXCLUDED.pair_number, is_stated = EXCLUDED.is_stated;
-
-INSERT INTO ancestries (ancestry_id, reasoning, ancestor, descendant, pair_number, is_stated)
-VALUES ('NorthParkHigh|isAncestorOf|SouthParkElementary', 'south-park', 'NorthParkHigh', 'SouthParkElementary', 63, FALSE) ON CONFLICT (ancestry_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, ancestor = EXCLUDED.ancestor, descendant = EXCLUDED.descendant, pair_number = EXCLUDED.pair_number, is_stated = EXCLUDED.is_stated;
+VALUES ('SouthParkElementary|isAncestorOf|Kyle', 'south-park', 'SouthParkElementary', 'Kyle', 35, FALSE) ON CONFLICT (ancestry_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, ancestor = EXCLUDED.ancestor, descendant = EXCLUDED.descendant, pair_number = EXCLUDED.pair_number, is_stated = EXCLUDED.is_stated;
 
 -- ----------------------------------------------------------------------------
 -- AncestryPaths: Her Transitive rule (an ancestor of an ancestor is an ancestor), as rows: two ancestries that meet in the middle are a candidate for the ancestry they make up. Each round reads what held after the round before, so the reach doubles: two links after the first, four after the second, up to 8 after the third. A path whose halves hold while its whole does not is pending, and Reasoning counts those.
 -- ----------------------------------------------------------------------------
 INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('Marvin|isAncestorOf|Randy then Randy|isAncestorOf|Stan', 'south-park', 'Marvin|isAncestorOf|Randy', 'Randy|isAncestorOf|Stan', 'Marvin|isAncestorOf|Stan', 9) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
+VALUES ('Randy|isAncestorOf|Stan then Stan|isAncestorOf|Sharon', 'south-park', 'Randy|isAncestorOf|Stan', 'Stan|isAncestorOf|Sharon', 'Randy|isAncestorOf|Sharon', 7) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
 
 INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('Marvin|isAncestorOf|Randy then Randy|isAncestorOf|Sharon', 'south-park', 'Marvin|isAncestorOf|Randy', 'Randy|isAncestorOf|Sharon', 'Marvin|isAncestorOf|Sharon', 10) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
+VALUES ('Randy|isAncestorOf|Stan then Stan|isAncestorOf|Shelly', 'south-park', 'Randy|isAncestorOf|Stan', 'Stan|isAncestorOf|Shelly', 'Randy|isAncestorOf|Shelly', 8) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
 
 INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('Marvin|isAncestorOf|Randy then Randy|isAncestorOf|Shelly', 'south-park', 'Marvin|isAncestorOf|Randy', 'Randy|isAncestorOf|Shelly', 'Marvin|isAncestorOf|Shelly', 11) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
+VALUES ('Randy|isAncestorOf|Stan then Stan|isAncestorOf|Kyle', 'south-park', 'Randy|isAncestorOf|Stan', 'Stan|isAncestorOf|Kyle', 'Randy|isAncestorOf|Kyle', 9) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
 
 INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('Marvin|isAncestorOf|Randy then Randy|isAncestorOf|Kyle', 'south-park', 'Marvin|isAncestorOf|Randy', 'Randy|isAncestorOf|Kyle', 'Marvin|isAncestorOf|Kyle', 12) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
+VALUES ('Randy|isAncestorOf|Stan then Stan|isAncestorOf|SouthParkElementary', 'south-park', 'Randy|isAncestorOf|Stan', 'Stan|isAncestorOf|SouthParkElementary', 'Randy|isAncestorOf|SouthParkElementary', 10) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
 
 INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('Marvin|isAncestorOf|Randy then Randy|isAncestorOf|SouthParkElementary', 'south-park', 'Marvin|isAncestorOf|Randy', 'Randy|isAncestorOf|SouthParkElementary', 'Marvin|isAncestorOf|SouthParkElementary', 13) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
+VALUES ('Randy|isAncestorOf|Sharon then Sharon|isAncestorOf|Stan', 'south-park', 'Randy|isAncestorOf|Sharon', 'Sharon|isAncestorOf|Stan', 'Randy|isAncestorOf|Stan', 42) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
 
 INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('Marvin|isAncestorOf|Randy then Randy|isAncestorOf|NorthParkHigh', 'south-park', 'Marvin|isAncestorOf|Randy', 'Randy|isAncestorOf|NorthParkHigh', 'Marvin|isAncestorOf|NorthParkHigh', 14) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
+VALUES ('Randy|isAncestorOf|Sharon then Sharon|isAncestorOf|Shelly', 'south-park', 'Randy|isAncestorOf|Sharon', 'Sharon|isAncestorOf|Shelly', 'Randy|isAncestorOf|Shelly', 43) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
 
 INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('Marvin|isAncestorOf|Stan then Stan|isAncestorOf|Randy', 'south-park', 'Marvin|isAncestorOf|Stan', 'Stan|isAncestorOf|Randy', 'Marvin|isAncestorOf|Randy', 72) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
+VALUES ('Randy|isAncestorOf|Sharon then Sharon|isAncestorOf|Kyle', 'south-park', 'Randy|isAncestorOf|Sharon', 'Sharon|isAncestorOf|Kyle', 'Randy|isAncestorOf|Kyle', 44) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
 
 INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('Marvin|isAncestorOf|Stan then Stan|isAncestorOf|Sharon', 'south-park', 'Marvin|isAncestorOf|Stan', 'Stan|isAncestorOf|Sharon', 'Marvin|isAncestorOf|Sharon', 73) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
+VALUES ('Randy|isAncestorOf|Sharon then Sharon|isAncestorOf|SouthParkElementary', 'south-park', 'Randy|isAncestorOf|Sharon', 'Sharon|isAncestorOf|SouthParkElementary', 'Randy|isAncestorOf|SouthParkElementary', 45) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
 
 INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('Marvin|isAncestorOf|Stan then Stan|isAncestorOf|Shelly', 'south-park', 'Marvin|isAncestorOf|Stan', 'Stan|isAncestorOf|Shelly', 'Marvin|isAncestorOf|Shelly', 74) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
+VALUES ('Randy|isAncestorOf|Shelly then Shelly|isAncestorOf|Stan', 'south-park', 'Randy|isAncestorOf|Shelly', 'Shelly|isAncestorOf|Stan', 'Randy|isAncestorOf|Stan', 77) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
 
 INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('Marvin|isAncestorOf|Stan then Stan|isAncestorOf|Kyle', 'south-park', 'Marvin|isAncestorOf|Stan', 'Stan|isAncestorOf|Kyle', 'Marvin|isAncestorOf|Kyle', 75) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
+VALUES ('Randy|isAncestorOf|Shelly then Shelly|isAncestorOf|Sharon', 'south-park', 'Randy|isAncestorOf|Shelly', 'Shelly|isAncestorOf|Sharon', 'Randy|isAncestorOf|Sharon', 78) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
 
 INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('Marvin|isAncestorOf|Stan then Stan|isAncestorOf|SouthParkElementary', 'south-park', 'Marvin|isAncestorOf|Stan', 'Stan|isAncestorOf|SouthParkElementary', 'Marvin|isAncestorOf|SouthParkElementary', 76) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
+VALUES ('Randy|isAncestorOf|Shelly then Shelly|isAncestorOf|Kyle', 'south-park', 'Randy|isAncestorOf|Shelly', 'Shelly|isAncestorOf|Kyle', 'Randy|isAncestorOf|Kyle', 79) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
 
 INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('Marvin|isAncestorOf|Stan then Stan|isAncestorOf|NorthParkHigh', 'south-park', 'Marvin|isAncestorOf|Stan', 'Stan|isAncestorOf|NorthParkHigh', 'Marvin|isAncestorOf|NorthParkHigh', 77) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
+VALUES ('Randy|isAncestorOf|Shelly then Shelly|isAncestorOf|SouthParkElementary', 'south-park', 'Randy|isAncestorOf|Shelly', 'Shelly|isAncestorOf|SouthParkElementary', 'Randy|isAncestorOf|SouthParkElementary', 80) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
 
 INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('Marvin|isAncestorOf|Sharon then Sharon|isAncestorOf|Randy', 'south-park', 'Marvin|isAncestorOf|Sharon', 'Sharon|isAncestorOf|Randy', 'Marvin|isAncestorOf|Randy', 135) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
+VALUES ('Randy|isAncestorOf|Kyle then Kyle|isAncestorOf|Stan', 'south-park', 'Randy|isAncestorOf|Kyle', 'Kyle|isAncestorOf|Stan', 'Randy|isAncestorOf|Stan', 112) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
 
 INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('Marvin|isAncestorOf|Sharon then Sharon|isAncestorOf|Stan', 'south-park', 'Marvin|isAncestorOf|Sharon', 'Sharon|isAncestorOf|Stan', 'Marvin|isAncestorOf|Stan', 136) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
+VALUES ('Randy|isAncestorOf|Kyle then Kyle|isAncestorOf|Sharon', 'south-park', 'Randy|isAncestorOf|Kyle', 'Kyle|isAncestorOf|Sharon', 'Randy|isAncestorOf|Sharon', 113) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
 
 INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('Marvin|isAncestorOf|Sharon then Sharon|isAncestorOf|Shelly', 'south-park', 'Marvin|isAncestorOf|Sharon', 'Sharon|isAncestorOf|Shelly', 'Marvin|isAncestorOf|Shelly', 137) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
+VALUES ('Randy|isAncestorOf|Kyle then Kyle|isAncestorOf|Shelly', 'south-park', 'Randy|isAncestorOf|Kyle', 'Kyle|isAncestorOf|Shelly', 'Randy|isAncestorOf|Shelly', 114) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
 
 INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('Marvin|isAncestorOf|Sharon then Sharon|isAncestorOf|Kyle', 'south-park', 'Marvin|isAncestorOf|Sharon', 'Sharon|isAncestorOf|Kyle', 'Marvin|isAncestorOf|Kyle', 138) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
+VALUES ('Randy|isAncestorOf|Kyle then Kyle|isAncestorOf|SouthParkElementary', 'south-park', 'Randy|isAncestorOf|Kyle', 'Kyle|isAncestorOf|SouthParkElementary', 'Randy|isAncestorOf|SouthParkElementary', 115) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
 
 INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('Marvin|isAncestorOf|Sharon then Sharon|isAncestorOf|SouthParkElementary', 'south-park', 'Marvin|isAncestorOf|Sharon', 'Sharon|isAncestorOf|SouthParkElementary', 'Marvin|isAncestorOf|SouthParkElementary', 139) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
+VALUES ('Randy|isAncestorOf|SouthParkElementary then SouthParkElementary|isAncestorOf|Stan', 'south-park', 'Randy|isAncestorOf|SouthParkElementary', 'SouthParkElementary|isAncestorOf|Stan', 'Randy|isAncestorOf|Stan', 147) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
 
 INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('Marvin|isAncestorOf|Sharon then Sharon|isAncestorOf|NorthParkHigh', 'south-park', 'Marvin|isAncestorOf|Sharon', 'Sharon|isAncestorOf|NorthParkHigh', 'Marvin|isAncestorOf|NorthParkHigh', 140) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
+VALUES ('Randy|isAncestorOf|SouthParkElementary then SouthParkElementary|isAncestorOf|Sharon', 'south-park', 'Randy|isAncestorOf|SouthParkElementary', 'SouthParkElementary|isAncestorOf|Sharon', 'Randy|isAncestorOf|Sharon', 148) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
 
 INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('Marvin|isAncestorOf|Shelly then Shelly|isAncestorOf|Randy', 'south-park', 'Marvin|isAncestorOf|Shelly', 'Shelly|isAncestorOf|Randy', 'Marvin|isAncestorOf|Randy', 198) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
+VALUES ('Randy|isAncestorOf|SouthParkElementary then SouthParkElementary|isAncestorOf|Shelly', 'south-park', 'Randy|isAncestorOf|SouthParkElementary', 'SouthParkElementary|isAncestorOf|Shelly', 'Randy|isAncestorOf|Shelly', 149) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
 
 INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('Marvin|isAncestorOf|Shelly then Shelly|isAncestorOf|Stan', 'south-park', 'Marvin|isAncestorOf|Shelly', 'Shelly|isAncestorOf|Stan', 'Marvin|isAncestorOf|Stan', 199) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
+VALUES ('Randy|isAncestorOf|SouthParkElementary then SouthParkElementary|isAncestorOf|Kyle', 'south-park', 'Randy|isAncestorOf|SouthParkElementary', 'SouthParkElementary|isAncestorOf|Kyle', 'Randy|isAncestorOf|Kyle', 150) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
 
 INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('Marvin|isAncestorOf|Shelly then Shelly|isAncestorOf|Sharon', 'south-park', 'Marvin|isAncestorOf|Shelly', 'Shelly|isAncestorOf|Sharon', 'Marvin|isAncestorOf|Sharon', 200) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
+VALUES ('Stan|isAncestorOf|Randy then Randy|isAncestorOf|Sharon', 'south-park', 'Stan|isAncestorOf|Randy', 'Randy|isAncestorOf|Sharon', 'Stan|isAncestorOf|Sharon', 152) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
 
 INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('Marvin|isAncestorOf|Shelly then Shelly|isAncestorOf|Kyle', 'south-park', 'Marvin|isAncestorOf|Shelly', 'Shelly|isAncestorOf|Kyle', 'Marvin|isAncestorOf|Kyle', 201) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
+VALUES ('Stan|isAncestorOf|Randy then Randy|isAncestorOf|Shelly', 'south-park', 'Stan|isAncestorOf|Randy', 'Randy|isAncestorOf|Shelly', 'Stan|isAncestorOf|Shelly', 153) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
 
 INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('Marvin|isAncestorOf|Shelly then Shelly|isAncestorOf|SouthParkElementary', 'south-park', 'Marvin|isAncestorOf|Shelly', 'Shelly|isAncestorOf|SouthParkElementary', 'Marvin|isAncestorOf|SouthParkElementary', 202) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
+VALUES ('Stan|isAncestorOf|Randy then Randy|isAncestorOf|Kyle', 'south-park', 'Stan|isAncestorOf|Randy', 'Randy|isAncestorOf|Kyle', 'Stan|isAncestorOf|Kyle', 154) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
 
 INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('Marvin|isAncestorOf|Shelly then Shelly|isAncestorOf|NorthParkHigh', 'south-park', 'Marvin|isAncestorOf|Shelly', 'Shelly|isAncestorOf|NorthParkHigh', 'Marvin|isAncestorOf|NorthParkHigh', 203) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
+VALUES ('Stan|isAncestorOf|Randy then Randy|isAncestorOf|SouthParkElementary', 'south-park', 'Stan|isAncestorOf|Randy', 'Randy|isAncestorOf|SouthParkElementary', 'Stan|isAncestorOf|SouthParkElementary', 155) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
 
 INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('Marvin|isAncestorOf|Kyle then Kyle|isAncestorOf|Randy', 'south-park', 'Marvin|isAncestorOf|Kyle', 'Kyle|isAncestorOf|Randy', 'Marvin|isAncestorOf|Randy', 261) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
+VALUES ('Stan|isAncestorOf|Sharon then Sharon|isAncestorOf|Randy', 'south-park', 'Stan|isAncestorOf|Sharon', 'Sharon|isAncestorOf|Randy', 'Stan|isAncestorOf|Randy', 191) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
 
 INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('Marvin|isAncestorOf|Kyle then Kyle|isAncestorOf|Stan', 'south-park', 'Marvin|isAncestorOf|Kyle', 'Kyle|isAncestorOf|Stan', 'Marvin|isAncestorOf|Stan', 262) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
+VALUES ('Stan|isAncestorOf|Sharon then Sharon|isAncestorOf|Shelly', 'south-park', 'Stan|isAncestorOf|Sharon', 'Sharon|isAncestorOf|Shelly', 'Stan|isAncestorOf|Shelly', 193) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
 
 INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('Marvin|isAncestorOf|Kyle then Kyle|isAncestorOf|Sharon', 'south-park', 'Marvin|isAncestorOf|Kyle', 'Kyle|isAncestorOf|Sharon', 'Marvin|isAncestorOf|Sharon', 263) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
+VALUES ('Stan|isAncestorOf|Sharon then Sharon|isAncestorOf|Kyle', 'south-park', 'Stan|isAncestorOf|Sharon', 'Sharon|isAncestorOf|Kyle', 'Stan|isAncestorOf|Kyle', 194) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
 
 INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('Marvin|isAncestorOf|Kyle then Kyle|isAncestorOf|Shelly', 'south-park', 'Marvin|isAncestorOf|Kyle', 'Kyle|isAncestorOf|Shelly', 'Marvin|isAncestorOf|Shelly', 264) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
+VALUES ('Stan|isAncestorOf|Sharon then Sharon|isAncestorOf|SouthParkElementary', 'south-park', 'Stan|isAncestorOf|Sharon', 'Sharon|isAncestorOf|SouthParkElementary', 'Stan|isAncestorOf|SouthParkElementary', 195) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
 
 INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('Marvin|isAncestorOf|Kyle then Kyle|isAncestorOf|SouthParkElementary', 'south-park', 'Marvin|isAncestorOf|Kyle', 'Kyle|isAncestorOf|SouthParkElementary', 'Marvin|isAncestorOf|SouthParkElementary', 265) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
+VALUES ('Stan|isAncestorOf|Shelly then Shelly|isAncestorOf|Randy', 'south-park', 'Stan|isAncestorOf|Shelly', 'Shelly|isAncestorOf|Randy', 'Stan|isAncestorOf|Randy', 226) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
 
 INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('Marvin|isAncestorOf|Kyle then Kyle|isAncestorOf|NorthParkHigh', 'south-park', 'Marvin|isAncestorOf|Kyle', 'Kyle|isAncestorOf|NorthParkHigh', 'Marvin|isAncestorOf|NorthParkHigh', 266) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
+VALUES ('Stan|isAncestorOf|Shelly then Shelly|isAncestorOf|Sharon', 'south-park', 'Stan|isAncestorOf|Shelly', 'Shelly|isAncestorOf|Sharon', 'Stan|isAncestorOf|Sharon', 228) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
 
 INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('Marvin|isAncestorOf|SouthParkElementary then SouthParkElementary|isAncestorOf|Randy', 'south-park', 'Marvin|isAncestorOf|SouthParkElementary', 'SouthParkElementary|isAncestorOf|Randy', 'Marvin|isAncestorOf|Randy', 324) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
+VALUES ('Stan|isAncestorOf|Shelly then Shelly|isAncestorOf|Kyle', 'south-park', 'Stan|isAncestorOf|Shelly', 'Shelly|isAncestorOf|Kyle', 'Stan|isAncestorOf|Kyle', 229) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
 
 INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('Marvin|isAncestorOf|SouthParkElementary then SouthParkElementary|isAncestorOf|Stan', 'south-park', 'Marvin|isAncestorOf|SouthParkElementary', 'SouthParkElementary|isAncestorOf|Stan', 'Marvin|isAncestorOf|Stan', 325) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
+VALUES ('Stan|isAncestorOf|Shelly then Shelly|isAncestorOf|SouthParkElementary', 'south-park', 'Stan|isAncestorOf|Shelly', 'Shelly|isAncestorOf|SouthParkElementary', 'Stan|isAncestorOf|SouthParkElementary', 230) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
 
 INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('Marvin|isAncestorOf|SouthParkElementary then SouthParkElementary|isAncestorOf|Sharon', 'south-park', 'Marvin|isAncestorOf|SouthParkElementary', 'SouthParkElementary|isAncestorOf|Sharon', 'Marvin|isAncestorOf|Sharon', 326) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
+VALUES ('Stan|isAncestorOf|Kyle then Kyle|isAncestorOf|Randy', 'south-park', 'Stan|isAncestorOf|Kyle', 'Kyle|isAncestorOf|Randy', 'Stan|isAncestorOf|Randy', 261) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
 
 INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('Marvin|isAncestorOf|SouthParkElementary then SouthParkElementary|isAncestorOf|Shelly', 'south-park', 'Marvin|isAncestorOf|SouthParkElementary', 'SouthParkElementary|isAncestorOf|Shelly', 'Marvin|isAncestorOf|Shelly', 327) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
+VALUES ('Stan|isAncestorOf|Kyle then Kyle|isAncestorOf|Sharon', 'south-park', 'Stan|isAncestorOf|Kyle', 'Kyle|isAncestorOf|Sharon', 'Stan|isAncestorOf|Sharon', 263) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
 
 INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('Marvin|isAncestorOf|SouthParkElementary then SouthParkElementary|isAncestorOf|Kyle', 'south-park', 'Marvin|isAncestorOf|SouthParkElementary', 'SouthParkElementary|isAncestorOf|Kyle', 'Marvin|isAncestorOf|Kyle', 328) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
+VALUES ('Stan|isAncestorOf|Kyle then Kyle|isAncestorOf|Shelly', 'south-park', 'Stan|isAncestorOf|Kyle', 'Kyle|isAncestorOf|Shelly', 'Stan|isAncestorOf|Shelly', 264) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
 
 INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('Marvin|isAncestorOf|SouthParkElementary then SouthParkElementary|isAncestorOf|NorthParkHigh', 'south-park', 'Marvin|isAncestorOf|SouthParkElementary', 'SouthParkElementary|isAncestorOf|NorthParkHigh', 'Marvin|isAncestorOf|NorthParkHigh', 329) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
+VALUES ('Stan|isAncestorOf|Kyle then Kyle|isAncestorOf|SouthParkElementary', 'south-park', 'Stan|isAncestorOf|Kyle', 'Kyle|isAncestorOf|SouthParkElementary', 'Stan|isAncestorOf|SouthParkElementary', 265) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
 
 INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('Marvin|isAncestorOf|NorthParkHigh then NorthParkHigh|isAncestorOf|Randy', 'south-park', 'Marvin|isAncestorOf|NorthParkHigh', 'NorthParkHigh|isAncestorOf|Randy', 'Marvin|isAncestorOf|Randy', 387) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
+VALUES ('Stan|isAncestorOf|SouthParkElementary then SouthParkElementary|isAncestorOf|Randy', 'south-park', 'Stan|isAncestorOf|SouthParkElementary', 'SouthParkElementary|isAncestorOf|Randy', 'Stan|isAncestorOf|Randy', 296) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
 
 INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('Marvin|isAncestorOf|NorthParkHigh then NorthParkHigh|isAncestorOf|Stan', 'south-park', 'Marvin|isAncestorOf|NorthParkHigh', 'NorthParkHigh|isAncestorOf|Stan', 'Marvin|isAncestorOf|Stan', 388) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
+VALUES ('Stan|isAncestorOf|SouthParkElementary then SouthParkElementary|isAncestorOf|Sharon', 'south-park', 'Stan|isAncestorOf|SouthParkElementary', 'SouthParkElementary|isAncestorOf|Sharon', 'Stan|isAncestorOf|Sharon', 298) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
 
 INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('Marvin|isAncestorOf|NorthParkHigh then NorthParkHigh|isAncestorOf|Sharon', 'south-park', 'Marvin|isAncestorOf|NorthParkHigh', 'NorthParkHigh|isAncestorOf|Sharon', 'Marvin|isAncestorOf|Sharon', 389) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
+VALUES ('Stan|isAncestorOf|SouthParkElementary then SouthParkElementary|isAncestorOf|Shelly', 'south-park', 'Stan|isAncestorOf|SouthParkElementary', 'SouthParkElementary|isAncestorOf|Shelly', 'Stan|isAncestorOf|Shelly', 299) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
 
 INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('Marvin|isAncestorOf|NorthParkHigh then NorthParkHigh|isAncestorOf|Shelly', 'south-park', 'Marvin|isAncestorOf|NorthParkHigh', 'NorthParkHigh|isAncestorOf|Shelly', 'Marvin|isAncestorOf|Shelly', 390) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
+VALUES ('Stan|isAncestorOf|SouthParkElementary then SouthParkElementary|isAncestorOf|Kyle', 'south-park', 'Stan|isAncestorOf|SouthParkElementary', 'SouthParkElementary|isAncestorOf|Kyle', 'Stan|isAncestorOf|Kyle', 300) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
 
 INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('Marvin|isAncestorOf|NorthParkHigh then NorthParkHigh|isAncestorOf|Kyle', 'south-park', 'Marvin|isAncestorOf|NorthParkHigh', 'NorthParkHigh|isAncestorOf|Kyle', 'Marvin|isAncestorOf|Kyle', 391) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
+VALUES ('Sharon|isAncestorOf|Randy then Randy|isAncestorOf|Stan', 'south-park', 'Sharon|isAncestorOf|Randy', 'Randy|isAncestorOf|Stan', 'Sharon|isAncestorOf|Stan', 301) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
 
 INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('Marvin|isAncestorOf|NorthParkHigh then NorthParkHigh|isAncestorOf|SouthParkElementary', 'south-park', 'Marvin|isAncestorOf|NorthParkHigh', 'NorthParkHigh|isAncestorOf|SouthParkElementary', 'Marvin|isAncestorOf|SouthParkElementary', 392) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
+VALUES ('Sharon|isAncestorOf|Randy then Randy|isAncestorOf|Shelly', 'south-park', 'Sharon|isAncestorOf|Randy', 'Randy|isAncestorOf|Shelly', 'Sharon|isAncestorOf|Shelly', 303) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
 
 INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('Randy|isAncestorOf|Marvin then Marvin|isAncestorOf|Stan', 'south-park', 'Randy|isAncestorOf|Marvin', 'Marvin|isAncestorOf|Stan', 'Randy|isAncestorOf|Stan', 394) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
+VALUES ('Sharon|isAncestorOf|Randy then Randy|isAncestorOf|Kyle', 'south-park', 'Sharon|isAncestorOf|Randy', 'Randy|isAncestorOf|Kyle', 'Sharon|isAncestorOf|Kyle', 304) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
 
 INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('Randy|isAncestorOf|Marvin then Marvin|isAncestorOf|Sharon', 'south-park', 'Randy|isAncestorOf|Marvin', 'Marvin|isAncestorOf|Sharon', 'Randy|isAncestorOf|Sharon', 395) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
+VALUES ('Sharon|isAncestorOf|Randy then Randy|isAncestorOf|SouthParkElementary', 'south-park', 'Sharon|isAncestorOf|Randy', 'Randy|isAncestorOf|SouthParkElementary', 'Sharon|isAncestorOf|SouthParkElementary', 305) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
 
 INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('Randy|isAncestorOf|Marvin then Marvin|isAncestorOf|Shelly', 'south-park', 'Randy|isAncestorOf|Marvin', 'Marvin|isAncestorOf|Shelly', 'Randy|isAncestorOf|Shelly', 396) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
+VALUES ('Sharon|isAncestorOf|Stan then Stan|isAncestorOf|Randy', 'south-park', 'Sharon|isAncestorOf|Stan', 'Stan|isAncestorOf|Randy', 'Sharon|isAncestorOf|Randy', 336) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
 
 INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('Randy|isAncestorOf|Marvin then Marvin|isAncestorOf|Kyle', 'south-park', 'Randy|isAncestorOf|Marvin', 'Marvin|isAncestorOf|Kyle', 'Randy|isAncestorOf|Kyle', 397) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
+VALUES ('Sharon|isAncestorOf|Stan then Stan|isAncestorOf|Shelly', 'south-park', 'Sharon|isAncestorOf|Stan', 'Stan|isAncestorOf|Shelly', 'Sharon|isAncestorOf|Shelly', 338) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
 
 INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('Randy|isAncestorOf|Marvin then Marvin|isAncestorOf|SouthParkElementary', 'south-park', 'Randy|isAncestorOf|Marvin', 'Marvin|isAncestorOf|SouthParkElementary', 'Randy|isAncestorOf|SouthParkElementary', 398) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
+VALUES ('Sharon|isAncestorOf|Stan then Stan|isAncestorOf|Kyle', 'south-park', 'Sharon|isAncestorOf|Stan', 'Stan|isAncestorOf|Kyle', 'Sharon|isAncestorOf|Kyle', 339) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
 
 INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('Randy|isAncestorOf|Marvin then Marvin|isAncestorOf|NorthParkHigh', 'south-park', 'Randy|isAncestorOf|Marvin', 'Marvin|isAncestorOf|NorthParkHigh', 'Randy|isAncestorOf|NorthParkHigh', 399) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
+VALUES ('Sharon|isAncestorOf|Stan then Stan|isAncestorOf|SouthParkElementary', 'south-park', 'Sharon|isAncestorOf|Stan', 'Stan|isAncestorOf|SouthParkElementary', 'Sharon|isAncestorOf|SouthParkElementary', 340) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
 
 INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('Randy|isAncestorOf|Stan then Stan|isAncestorOf|Marvin', 'south-park', 'Randy|isAncestorOf|Stan', 'Stan|isAncestorOf|Marvin', 'Randy|isAncestorOf|Marvin', 463) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
+VALUES ('Sharon|isAncestorOf|Shelly then Shelly|isAncestorOf|Randy', 'south-park', 'Sharon|isAncestorOf|Shelly', 'Shelly|isAncestorOf|Randy', 'Sharon|isAncestorOf|Randy', 376) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
 
 INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('Randy|isAncestorOf|Stan then Stan|isAncestorOf|Sharon', 'south-park', 'Randy|isAncestorOf|Stan', 'Stan|isAncestorOf|Sharon', 'Randy|isAncestorOf|Sharon', 465) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
+VALUES ('Sharon|isAncestorOf|Shelly then Shelly|isAncestorOf|Stan', 'south-park', 'Sharon|isAncestorOf|Shelly', 'Shelly|isAncestorOf|Stan', 'Sharon|isAncestorOf|Stan', 377) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
 
 INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('Randy|isAncestorOf|Stan then Stan|isAncestorOf|Shelly', 'south-park', 'Randy|isAncestorOf|Stan', 'Stan|isAncestorOf|Shelly', 'Randy|isAncestorOf|Shelly', 466) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
+VALUES ('Sharon|isAncestorOf|Shelly then Shelly|isAncestorOf|Kyle', 'south-park', 'Sharon|isAncestorOf|Shelly', 'Shelly|isAncestorOf|Kyle', 'Sharon|isAncestorOf|Kyle', 379) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
 
 INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('Randy|isAncestorOf|Stan then Stan|isAncestorOf|Kyle', 'south-park', 'Randy|isAncestorOf|Stan', 'Stan|isAncestorOf|Kyle', 'Randy|isAncestorOf|Kyle', 467) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
+VALUES ('Sharon|isAncestorOf|Shelly then Shelly|isAncestorOf|SouthParkElementary', 'south-park', 'Sharon|isAncestorOf|Shelly', 'Shelly|isAncestorOf|SouthParkElementary', 'Sharon|isAncestorOf|SouthParkElementary', 380) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
 
 INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('Randy|isAncestorOf|Stan then Stan|isAncestorOf|SouthParkElementary', 'south-park', 'Randy|isAncestorOf|Stan', 'Stan|isAncestorOf|SouthParkElementary', 'Randy|isAncestorOf|SouthParkElementary', 468) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
+VALUES ('Sharon|isAncestorOf|Kyle then Kyle|isAncestorOf|Randy', 'south-park', 'Sharon|isAncestorOf|Kyle', 'Kyle|isAncestorOf|Randy', 'Sharon|isAncestorOf|Randy', 411) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
 
 INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('Randy|isAncestorOf|Stan then Stan|isAncestorOf|NorthParkHigh', 'south-park', 'Randy|isAncestorOf|Stan', 'Stan|isAncestorOf|NorthParkHigh', 'Randy|isAncestorOf|NorthParkHigh', 469) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
+VALUES ('Sharon|isAncestorOf|Kyle then Kyle|isAncestorOf|Stan', 'south-park', 'Sharon|isAncestorOf|Kyle', 'Kyle|isAncestorOf|Stan', 'Sharon|isAncestorOf|Stan', 412) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
 
 INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('Randy|isAncestorOf|Sharon then Sharon|isAncestorOf|Marvin', 'south-park', 'Randy|isAncestorOf|Sharon', 'Sharon|isAncestorOf|Marvin', 'Randy|isAncestorOf|Marvin', 526) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
+VALUES ('Sharon|isAncestorOf|Kyle then Kyle|isAncestorOf|Shelly', 'south-park', 'Sharon|isAncestorOf|Kyle', 'Kyle|isAncestorOf|Shelly', 'Sharon|isAncestorOf|Shelly', 414) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
 
 INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('Randy|isAncestorOf|Sharon then Sharon|isAncestorOf|Stan', 'south-park', 'Randy|isAncestorOf|Sharon', 'Sharon|isAncestorOf|Stan', 'Randy|isAncestorOf|Stan', 528) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
+VALUES ('Sharon|isAncestorOf|Kyle then Kyle|isAncestorOf|SouthParkElementary', 'south-park', 'Sharon|isAncestorOf|Kyle', 'Kyle|isAncestorOf|SouthParkElementary', 'Sharon|isAncestorOf|SouthParkElementary', 415) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
 
 INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('Randy|isAncestorOf|Sharon then Sharon|isAncestorOf|Shelly', 'south-park', 'Randy|isAncestorOf|Sharon', 'Sharon|isAncestorOf|Shelly', 'Randy|isAncestorOf|Shelly', 529) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
+VALUES ('Sharon|isAncestorOf|SouthParkElementary then SouthParkElementary|isAncestorOf|Randy', 'south-park', 'Sharon|isAncestorOf|SouthParkElementary', 'SouthParkElementary|isAncestorOf|Randy', 'Sharon|isAncestorOf|Randy', 446) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
 
 INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('Randy|isAncestorOf|Sharon then Sharon|isAncestorOf|Kyle', 'south-park', 'Randy|isAncestorOf|Sharon', 'Sharon|isAncestorOf|Kyle', 'Randy|isAncestorOf|Kyle', 530) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
+VALUES ('Sharon|isAncestorOf|SouthParkElementary then SouthParkElementary|isAncestorOf|Stan', 'south-park', 'Sharon|isAncestorOf|SouthParkElementary', 'SouthParkElementary|isAncestorOf|Stan', 'Sharon|isAncestorOf|Stan', 447) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
 
 INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('Randy|isAncestorOf|Sharon then Sharon|isAncestorOf|SouthParkElementary', 'south-park', 'Randy|isAncestorOf|Sharon', 'Sharon|isAncestorOf|SouthParkElementary', 'Randy|isAncestorOf|SouthParkElementary', 531) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
+VALUES ('Sharon|isAncestorOf|SouthParkElementary then SouthParkElementary|isAncestorOf|Shelly', 'south-park', 'Sharon|isAncestorOf|SouthParkElementary', 'SouthParkElementary|isAncestorOf|Shelly', 'Sharon|isAncestorOf|Shelly', 449) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
 
 INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('Randy|isAncestorOf|Sharon then Sharon|isAncestorOf|NorthParkHigh', 'south-park', 'Randy|isAncestorOf|Sharon', 'Sharon|isAncestorOf|NorthParkHigh', 'Randy|isAncestorOf|NorthParkHigh', 532) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
+VALUES ('Sharon|isAncestorOf|SouthParkElementary then SouthParkElementary|isAncestorOf|Kyle', 'south-park', 'Sharon|isAncestorOf|SouthParkElementary', 'SouthParkElementary|isAncestorOf|Kyle', 'Sharon|isAncestorOf|Kyle', 450) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
 
 INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('Randy|isAncestorOf|Shelly then Shelly|isAncestorOf|Marvin', 'south-park', 'Randy|isAncestorOf|Shelly', 'Shelly|isAncestorOf|Marvin', 'Randy|isAncestorOf|Marvin', 589) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
+VALUES ('Shelly|isAncestorOf|Randy then Randy|isAncestorOf|Stan', 'south-park', 'Shelly|isAncestorOf|Randy', 'Randy|isAncestorOf|Stan', 'Shelly|isAncestorOf|Stan', 451) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
 
 INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('Randy|isAncestorOf|Shelly then Shelly|isAncestorOf|Stan', 'south-park', 'Randy|isAncestorOf|Shelly', 'Shelly|isAncestorOf|Stan', 'Randy|isAncestorOf|Stan', 591) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
+VALUES ('Shelly|isAncestorOf|Randy then Randy|isAncestorOf|Sharon', 'south-park', 'Shelly|isAncestorOf|Randy', 'Randy|isAncestorOf|Sharon', 'Shelly|isAncestorOf|Sharon', 452) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
 
 INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('Randy|isAncestorOf|Shelly then Shelly|isAncestorOf|Sharon', 'south-park', 'Randy|isAncestorOf|Shelly', 'Shelly|isAncestorOf|Sharon', 'Randy|isAncestorOf|Sharon', 592) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
+VALUES ('Shelly|isAncestorOf|Randy then Randy|isAncestorOf|Kyle', 'south-park', 'Shelly|isAncestorOf|Randy', 'Randy|isAncestorOf|Kyle', 'Shelly|isAncestorOf|Kyle', 454) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
 
 INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('Randy|isAncestorOf|Shelly then Shelly|isAncestorOf|Kyle', 'south-park', 'Randy|isAncestorOf|Shelly', 'Shelly|isAncestorOf|Kyle', 'Randy|isAncestorOf|Kyle', 593) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
+VALUES ('Shelly|isAncestorOf|Randy then Randy|isAncestorOf|SouthParkElementary', 'south-park', 'Shelly|isAncestorOf|Randy', 'Randy|isAncestorOf|SouthParkElementary', 'Shelly|isAncestorOf|SouthParkElementary', 455) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
 
 INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('Randy|isAncestorOf|Shelly then Shelly|isAncestorOf|SouthParkElementary', 'south-park', 'Randy|isAncestorOf|Shelly', 'Shelly|isAncestorOf|SouthParkElementary', 'Randy|isAncestorOf|SouthParkElementary', 594) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
+VALUES ('Shelly|isAncestorOf|Stan then Stan|isAncestorOf|Randy', 'south-park', 'Shelly|isAncestorOf|Stan', 'Stan|isAncestorOf|Randy', 'Shelly|isAncestorOf|Randy', 486) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
 
 INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('Randy|isAncestorOf|Shelly then Shelly|isAncestorOf|NorthParkHigh', 'south-park', 'Randy|isAncestorOf|Shelly', 'Shelly|isAncestorOf|NorthParkHigh', 'Randy|isAncestorOf|NorthParkHigh', 595) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
+VALUES ('Shelly|isAncestorOf|Stan then Stan|isAncestorOf|Sharon', 'south-park', 'Shelly|isAncestorOf|Stan', 'Stan|isAncestorOf|Sharon', 'Shelly|isAncestorOf|Sharon', 487) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
 
 INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('Randy|isAncestorOf|Kyle then Kyle|isAncestorOf|Marvin', 'south-park', 'Randy|isAncestorOf|Kyle', 'Kyle|isAncestorOf|Marvin', 'Randy|isAncestorOf|Marvin', 652) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
+VALUES ('Shelly|isAncestorOf|Stan then Stan|isAncestorOf|Kyle', 'south-park', 'Shelly|isAncestorOf|Stan', 'Stan|isAncestorOf|Kyle', 'Shelly|isAncestorOf|Kyle', 489) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
 
 INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('Randy|isAncestorOf|Kyle then Kyle|isAncestorOf|Stan', 'south-park', 'Randy|isAncestorOf|Kyle', 'Kyle|isAncestorOf|Stan', 'Randy|isAncestorOf|Stan', 654) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
+VALUES ('Shelly|isAncestorOf|Stan then Stan|isAncestorOf|SouthParkElementary', 'south-park', 'Shelly|isAncestorOf|Stan', 'Stan|isAncestorOf|SouthParkElementary', 'Shelly|isAncestorOf|SouthParkElementary', 490) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
 
 INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('Randy|isAncestorOf|Kyle then Kyle|isAncestorOf|Sharon', 'south-park', 'Randy|isAncestorOf|Kyle', 'Kyle|isAncestorOf|Sharon', 'Randy|isAncestorOf|Sharon', 655) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
+VALUES ('Shelly|isAncestorOf|Sharon then Sharon|isAncestorOf|Randy', 'south-park', 'Shelly|isAncestorOf|Sharon', 'Sharon|isAncestorOf|Randy', 'Shelly|isAncestorOf|Randy', 521) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
 
 INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('Randy|isAncestorOf|Kyle then Kyle|isAncestorOf|Shelly', 'south-park', 'Randy|isAncestorOf|Kyle', 'Kyle|isAncestorOf|Shelly', 'Randy|isAncestorOf|Shelly', 656) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
+VALUES ('Shelly|isAncestorOf|Sharon then Sharon|isAncestorOf|Stan', 'south-park', 'Shelly|isAncestorOf|Sharon', 'Sharon|isAncestorOf|Stan', 'Shelly|isAncestorOf|Stan', 522) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
 
 INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('Randy|isAncestorOf|Kyle then Kyle|isAncestorOf|SouthParkElementary', 'south-park', 'Randy|isAncestorOf|Kyle', 'Kyle|isAncestorOf|SouthParkElementary', 'Randy|isAncestorOf|SouthParkElementary', 657) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
+VALUES ('Shelly|isAncestorOf|Sharon then Sharon|isAncestorOf|Kyle', 'south-park', 'Shelly|isAncestorOf|Sharon', 'Sharon|isAncestorOf|Kyle', 'Shelly|isAncestorOf|Kyle', 524) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
 
 INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('Randy|isAncestorOf|Kyle then Kyle|isAncestorOf|NorthParkHigh', 'south-park', 'Randy|isAncestorOf|Kyle', 'Kyle|isAncestorOf|NorthParkHigh', 'Randy|isAncestorOf|NorthParkHigh', 658) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
+VALUES ('Shelly|isAncestorOf|Sharon then Sharon|isAncestorOf|SouthParkElementary', 'south-park', 'Shelly|isAncestorOf|Sharon', 'Sharon|isAncestorOf|SouthParkElementary', 'Shelly|isAncestorOf|SouthParkElementary', 525) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
 
 INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('Randy|isAncestorOf|SouthParkElementary then SouthParkElementary|isAncestorOf|Marvin', 'south-park', 'Randy|isAncestorOf|SouthParkElementary', 'SouthParkElementary|isAncestorOf|Marvin', 'Randy|isAncestorOf|Marvin', 715) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
+VALUES ('Shelly|isAncestorOf|Kyle then Kyle|isAncestorOf|Randy', 'south-park', 'Shelly|isAncestorOf|Kyle', 'Kyle|isAncestorOf|Randy', 'Shelly|isAncestorOf|Randy', 561) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
 
 INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('Randy|isAncestorOf|SouthParkElementary then SouthParkElementary|isAncestorOf|Stan', 'south-park', 'Randy|isAncestorOf|SouthParkElementary', 'SouthParkElementary|isAncestorOf|Stan', 'Randy|isAncestorOf|Stan', 717) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
+VALUES ('Shelly|isAncestorOf|Kyle then Kyle|isAncestorOf|Stan', 'south-park', 'Shelly|isAncestorOf|Kyle', 'Kyle|isAncestorOf|Stan', 'Shelly|isAncestorOf|Stan', 562) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
 
 INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('Randy|isAncestorOf|SouthParkElementary then SouthParkElementary|isAncestorOf|Sharon', 'south-park', 'Randy|isAncestorOf|SouthParkElementary', 'SouthParkElementary|isAncestorOf|Sharon', 'Randy|isAncestorOf|Sharon', 718) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
+VALUES ('Shelly|isAncestorOf|Kyle then Kyle|isAncestorOf|Sharon', 'south-park', 'Shelly|isAncestorOf|Kyle', 'Kyle|isAncestorOf|Sharon', 'Shelly|isAncestorOf|Sharon', 563) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
 
 INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('Randy|isAncestorOf|SouthParkElementary then SouthParkElementary|isAncestorOf|Shelly', 'south-park', 'Randy|isAncestorOf|SouthParkElementary', 'SouthParkElementary|isAncestorOf|Shelly', 'Randy|isAncestorOf|Shelly', 719) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
+VALUES ('Shelly|isAncestorOf|Kyle then Kyle|isAncestorOf|SouthParkElementary', 'south-park', 'Shelly|isAncestorOf|Kyle', 'Kyle|isAncestorOf|SouthParkElementary', 'Shelly|isAncestorOf|SouthParkElementary', 565) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
 
 INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('Randy|isAncestorOf|SouthParkElementary then SouthParkElementary|isAncestorOf|Kyle', 'south-park', 'Randy|isAncestorOf|SouthParkElementary', 'SouthParkElementary|isAncestorOf|Kyle', 'Randy|isAncestorOf|Kyle', 720) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
+VALUES ('Shelly|isAncestorOf|SouthParkElementary then SouthParkElementary|isAncestorOf|Randy', 'south-park', 'Shelly|isAncestorOf|SouthParkElementary', 'SouthParkElementary|isAncestorOf|Randy', 'Shelly|isAncestorOf|Randy', 596) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
 
 INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('Randy|isAncestorOf|SouthParkElementary then SouthParkElementary|isAncestorOf|NorthParkHigh', 'south-park', 'Randy|isAncestorOf|SouthParkElementary', 'SouthParkElementary|isAncestorOf|NorthParkHigh', 'Randy|isAncestorOf|NorthParkHigh', 721) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
+VALUES ('Shelly|isAncestorOf|SouthParkElementary then SouthParkElementary|isAncestorOf|Stan', 'south-park', 'Shelly|isAncestorOf|SouthParkElementary', 'SouthParkElementary|isAncestorOf|Stan', 'Shelly|isAncestorOf|Stan', 597) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
 
 INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('Randy|isAncestorOf|NorthParkHigh then NorthParkHigh|isAncestorOf|Marvin', 'south-park', 'Randy|isAncestorOf|NorthParkHigh', 'NorthParkHigh|isAncestorOf|Marvin', 'Randy|isAncestorOf|Marvin', 778) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
+VALUES ('Shelly|isAncestorOf|SouthParkElementary then SouthParkElementary|isAncestorOf|Sharon', 'south-park', 'Shelly|isAncestorOf|SouthParkElementary', 'SouthParkElementary|isAncestorOf|Sharon', 'Shelly|isAncestorOf|Sharon', 598) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
 
 INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('Randy|isAncestorOf|NorthParkHigh then NorthParkHigh|isAncestorOf|Stan', 'south-park', 'Randy|isAncestorOf|NorthParkHigh', 'NorthParkHigh|isAncestorOf|Stan', 'Randy|isAncestorOf|Stan', 780) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
+VALUES ('Shelly|isAncestorOf|SouthParkElementary then SouthParkElementary|isAncestorOf|Kyle', 'south-park', 'Shelly|isAncestorOf|SouthParkElementary', 'SouthParkElementary|isAncestorOf|Kyle', 'Shelly|isAncestorOf|Kyle', 600) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
 
 INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('Randy|isAncestorOf|NorthParkHigh then NorthParkHigh|isAncestorOf|Sharon', 'south-park', 'Randy|isAncestorOf|NorthParkHigh', 'NorthParkHigh|isAncestorOf|Sharon', 'Randy|isAncestorOf|Sharon', 781) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
+VALUES ('Kyle|isAncestorOf|Randy then Randy|isAncestorOf|Stan', 'south-park', 'Kyle|isAncestorOf|Randy', 'Randy|isAncestorOf|Stan', 'Kyle|isAncestorOf|Stan', 601) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
 
 INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('Randy|isAncestorOf|NorthParkHigh then NorthParkHigh|isAncestorOf|Shelly', 'south-park', 'Randy|isAncestorOf|NorthParkHigh', 'NorthParkHigh|isAncestorOf|Shelly', 'Randy|isAncestorOf|Shelly', 782) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
+VALUES ('Kyle|isAncestorOf|Randy then Randy|isAncestorOf|Sharon', 'south-park', 'Kyle|isAncestorOf|Randy', 'Randy|isAncestorOf|Sharon', 'Kyle|isAncestorOf|Sharon', 602) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
 
 INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('Randy|isAncestorOf|NorthParkHigh then NorthParkHigh|isAncestorOf|Kyle', 'south-park', 'Randy|isAncestorOf|NorthParkHigh', 'NorthParkHigh|isAncestorOf|Kyle', 'Randy|isAncestorOf|Kyle', 783) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
+VALUES ('Kyle|isAncestorOf|Randy then Randy|isAncestorOf|Shelly', 'south-park', 'Kyle|isAncestorOf|Randy', 'Randy|isAncestorOf|Shelly', 'Kyle|isAncestorOf|Shelly', 603) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
 
 INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('Randy|isAncestorOf|NorthParkHigh then NorthParkHigh|isAncestorOf|SouthParkElementary', 'south-park', 'Randy|isAncestorOf|NorthParkHigh', 'NorthParkHigh|isAncestorOf|SouthParkElementary', 'Randy|isAncestorOf|SouthParkElementary', 784) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
+VALUES ('Kyle|isAncestorOf|Randy then Randy|isAncestorOf|SouthParkElementary', 'south-park', 'Kyle|isAncestorOf|Randy', 'Randy|isAncestorOf|SouthParkElementary', 'Kyle|isAncestorOf|SouthParkElementary', 605) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
 
 INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('Stan|isAncestorOf|Marvin then Marvin|isAncestorOf|Randy', 'south-park', 'Stan|isAncestorOf|Marvin', 'Marvin|isAncestorOf|Randy', 'Stan|isAncestorOf|Randy', 785) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
+VALUES ('Kyle|isAncestorOf|Stan then Stan|isAncestorOf|Randy', 'south-park', 'Kyle|isAncestorOf|Stan', 'Stan|isAncestorOf|Randy', 'Kyle|isAncestorOf|Randy', 636) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
 
 INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('Stan|isAncestorOf|Marvin then Marvin|isAncestorOf|Sharon', 'south-park', 'Stan|isAncestorOf|Marvin', 'Marvin|isAncestorOf|Sharon', 'Stan|isAncestorOf|Sharon', 787) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
+VALUES ('Kyle|isAncestorOf|Stan then Stan|isAncestorOf|Sharon', 'south-park', 'Kyle|isAncestorOf|Stan', 'Stan|isAncestorOf|Sharon', 'Kyle|isAncestorOf|Sharon', 637) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
 
 INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('Stan|isAncestorOf|Marvin then Marvin|isAncestorOf|Shelly', 'south-park', 'Stan|isAncestorOf|Marvin', 'Marvin|isAncestorOf|Shelly', 'Stan|isAncestorOf|Shelly', 788) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
+VALUES ('Kyle|isAncestorOf|Stan then Stan|isAncestorOf|Shelly', 'south-park', 'Kyle|isAncestorOf|Stan', 'Stan|isAncestorOf|Shelly', 'Kyle|isAncestorOf|Shelly', 638) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
 
 INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('Stan|isAncestorOf|Marvin then Marvin|isAncestorOf|Kyle', 'south-park', 'Stan|isAncestorOf|Marvin', 'Marvin|isAncestorOf|Kyle', 'Stan|isAncestorOf|Kyle', 789) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
+VALUES ('Kyle|isAncestorOf|Stan then Stan|isAncestorOf|SouthParkElementary', 'south-park', 'Kyle|isAncestorOf|Stan', 'Stan|isAncestorOf|SouthParkElementary', 'Kyle|isAncestorOf|SouthParkElementary', 640) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
 
 INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('Stan|isAncestorOf|Marvin then Marvin|isAncestorOf|SouthParkElementary', 'south-park', 'Stan|isAncestorOf|Marvin', 'Marvin|isAncestorOf|SouthParkElementary', 'Stan|isAncestorOf|SouthParkElementary', 790) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
+VALUES ('Kyle|isAncestorOf|Sharon then Sharon|isAncestorOf|Randy', 'south-park', 'Kyle|isAncestorOf|Sharon', 'Sharon|isAncestorOf|Randy', 'Kyle|isAncestorOf|Randy', 671) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
 
 INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('Stan|isAncestorOf|Marvin then Marvin|isAncestorOf|NorthParkHigh', 'south-park', 'Stan|isAncestorOf|Marvin', 'Marvin|isAncestorOf|NorthParkHigh', 'Stan|isAncestorOf|NorthParkHigh', 791) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
+VALUES ('Kyle|isAncestorOf|Sharon then Sharon|isAncestorOf|Stan', 'south-park', 'Kyle|isAncestorOf|Sharon', 'Sharon|isAncestorOf|Stan', 'Kyle|isAncestorOf|Stan', 672) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
 
 INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('Stan|isAncestorOf|Randy then Randy|isAncestorOf|Marvin', 'south-park', 'Stan|isAncestorOf|Randy', 'Randy|isAncestorOf|Marvin', 'Stan|isAncestorOf|Marvin', 848) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
+VALUES ('Kyle|isAncestorOf|Sharon then Sharon|isAncestorOf|Shelly', 'south-park', 'Kyle|isAncestorOf|Sharon', 'Sharon|isAncestorOf|Shelly', 'Kyle|isAncestorOf|Shelly', 673) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
 
 INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('Stan|isAncestorOf|Randy then Randy|isAncestorOf|Sharon', 'south-park', 'Stan|isAncestorOf|Randy', 'Randy|isAncestorOf|Sharon', 'Stan|isAncestorOf|Sharon', 850) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
+VALUES ('Kyle|isAncestorOf|Sharon then Sharon|isAncestorOf|SouthParkElementary', 'south-park', 'Kyle|isAncestorOf|Sharon', 'Sharon|isAncestorOf|SouthParkElementary', 'Kyle|isAncestorOf|SouthParkElementary', 675) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
 
 INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('Stan|isAncestorOf|Randy then Randy|isAncestorOf|Shelly', 'south-park', 'Stan|isAncestorOf|Randy', 'Randy|isAncestorOf|Shelly', 'Stan|isAncestorOf|Shelly', 851) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
+VALUES ('Kyle|isAncestorOf|Shelly then Shelly|isAncestorOf|Randy', 'south-park', 'Kyle|isAncestorOf|Shelly', 'Shelly|isAncestorOf|Randy', 'Kyle|isAncestorOf|Randy', 706) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
 
 INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('Stan|isAncestorOf|Randy then Randy|isAncestorOf|Kyle', 'south-park', 'Stan|isAncestorOf|Randy', 'Randy|isAncestorOf|Kyle', 'Stan|isAncestorOf|Kyle', 852) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
+VALUES ('Kyle|isAncestorOf|Shelly then Shelly|isAncestorOf|Stan', 'south-park', 'Kyle|isAncestorOf|Shelly', 'Shelly|isAncestorOf|Stan', 'Kyle|isAncestorOf|Stan', 707) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
 
 INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('Stan|isAncestorOf|Randy then Randy|isAncestorOf|SouthParkElementary', 'south-park', 'Stan|isAncestorOf|Randy', 'Randy|isAncestorOf|SouthParkElementary', 'Stan|isAncestorOf|SouthParkElementary', 853) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
+VALUES ('Kyle|isAncestorOf|Shelly then Shelly|isAncestorOf|Sharon', 'south-park', 'Kyle|isAncestorOf|Shelly', 'Shelly|isAncestorOf|Sharon', 'Kyle|isAncestorOf|Sharon', 708) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
 
 INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('Stan|isAncestorOf|Randy then Randy|isAncestorOf|NorthParkHigh', 'south-park', 'Stan|isAncestorOf|Randy', 'Randy|isAncestorOf|NorthParkHigh', 'Stan|isAncestorOf|NorthParkHigh', 854) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
+VALUES ('Kyle|isAncestorOf|Shelly then Shelly|isAncestorOf|SouthParkElementary', 'south-park', 'Kyle|isAncestorOf|Shelly', 'Shelly|isAncestorOf|SouthParkElementary', 'Kyle|isAncestorOf|SouthParkElementary', 710) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
 
 INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('Stan|isAncestorOf|Sharon then Sharon|isAncestorOf|Marvin', 'south-park', 'Stan|isAncestorOf|Sharon', 'Sharon|isAncestorOf|Marvin', 'Stan|isAncestorOf|Marvin', 918) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
+VALUES ('Kyle|isAncestorOf|SouthParkElementary then SouthParkElementary|isAncestorOf|Randy', 'south-park', 'Kyle|isAncestorOf|SouthParkElementary', 'SouthParkElementary|isAncestorOf|Randy', 'Kyle|isAncestorOf|Randy', 746) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
 
 INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('Stan|isAncestorOf|Sharon then Sharon|isAncestorOf|Randy', 'south-park', 'Stan|isAncestorOf|Sharon', 'Sharon|isAncestorOf|Randy', 'Stan|isAncestorOf|Randy', 919) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
+VALUES ('Kyle|isAncestorOf|SouthParkElementary then SouthParkElementary|isAncestorOf|Stan', 'south-park', 'Kyle|isAncestorOf|SouthParkElementary', 'SouthParkElementary|isAncestorOf|Stan', 'Kyle|isAncestorOf|Stan', 747) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
 
 INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('Stan|isAncestorOf|Sharon then Sharon|isAncestorOf|Shelly', 'south-park', 'Stan|isAncestorOf|Sharon', 'Sharon|isAncestorOf|Shelly', 'Stan|isAncestorOf|Shelly', 921) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
+VALUES ('Kyle|isAncestorOf|SouthParkElementary then SouthParkElementary|isAncestorOf|Sharon', 'south-park', 'Kyle|isAncestorOf|SouthParkElementary', 'SouthParkElementary|isAncestorOf|Sharon', 'Kyle|isAncestorOf|Sharon', 748) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
 
 INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('Stan|isAncestorOf|Sharon then Sharon|isAncestorOf|Kyle', 'south-park', 'Stan|isAncestorOf|Sharon', 'Sharon|isAncestorOf|Kyle', 'Stan|isAncestorOf|Kyle', 922) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
+VALUES ('Kyle|isAncestorOf|SouthParkElementary then SouthParkElementary|isAncestorOf|Shelly', 'south-park', 'Kyle|isAncestorOf|SouthParkElementary', 'SouthParkElementary|isAncestorOf|Shelly', 'Kyle|isAncestorOf|Shelly', 749) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
 
 INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('Stan|isAncestorOf|Sharon then Sharon|isAncestorOf|SouthParkElementary', 'south-park', 'Stan|isAncestorOf|Sharon', 'Sharon|isAncestorOf|SouthParkElementary', 'Stan|isAncestorOf|SouthParkElementary', 923) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
+VALUES ('SouthParkElementary|isAncestorOf|Randy then Randy|isAncestorOf|Stan', 'south-park', 'SouthParkElementary|isAncestorOf|Randy', 'Randy|isAncestorOf|Stan', 'SouthParkElementary|isAncestorOf|Stan', 751) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
 
 INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('Stan|isAncestorOf|Sharon then Sharon|isAncestorOf|NorthParkHigh', 'south-park', 'Stan|isAncestorOf|Sharon', 'Sharon|isAncestorOf|NorthParkHigh', 'Stan|isAncestorOf|NorthParkHigh', 924) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
+VALUES ('SouthParkElementary|isAncestorOf|Randy then Randy|isAncestorOf|Sharon', 'south-park', 'SouthParkElementary|isAncestorOf|Randy', 'Randy|isAncestorOf|Sharon', 'SouthParkElementary|isAncestorOf|Sharon', 752) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
 
 INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('Stan|isAncestorOf|Shelly then Shelly|isAncestorOf|Marvin', 'south-park', 'Stan|isAncestorOf|Shelly', 'Shelly|isAncestorOf|Marvin', 'Stan|isAncestorOf|Marvin', 981) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
+VALUES ('SouthParkElementary|isAncestorOf|Randy then Randy|isAncestorOf|Shelly', 'south-park', 'SouthParkElementary|isAncestorOf|Randy', 'Randy|isAncestorOf|Shelly', 'SouthParkElementary|isAncestorOf|Shelly', 753) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
 
 INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('Stan|isAncestorOf|Shelly then Shelly|isAncestorOf|Randy', 'south-park', 'Stan|isAncestorOf|Shelly', 'Shelly|isAncestorOf|Randy', 'Stan|isAncestorOf|Randy', 982) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
+VALUES ('SouthParkElementary|isAncestorOf|Randy then Randy|isAncestorOf|Kyle', 'south-park', 'SouthParkElementary|isAncestorOf|Randy', 'Randy|isAncestorOf|Kyle', 'SouthParkElementary|isAncestorOf|Kyle', 754) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
 
 INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('Stan|isAncestorOf|Shelly then Shelly|isAncestorOf|Sharon', 'south-park', 'Stan|isAncestorOf|Shelly', 'Shelly|isAncestorOf|Sharon', 'Stan|isAncestorOf|Sharon', 984) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
+VALUES ('SouthParkElementary|isAncestorOf|Stan then Stan|isAncestorOf|Randy', 'south-park', 'SouthParkElementary|isAncestorOf|Stan', 'Stan|isAncestorOf|Randy', 'SouthParkElementary|isAncestorOf|Randy', 786) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
 
 INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('Stan|isAncestorOf|Shelly then Shelly|isAncestorOf|Kyle', 'south-park', 'Stan|isAncestorOf|Shelly', 'Shelly|isAncestorOf|Kyle', 'Stan|isAncestorOf|Kyle', 985) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
+VALUES ('SouthParkElementary|isAncestorOf|Stan then Stan|isAncestorOf|Sharon', 'south-park', 'SouthParkElementary|isAncestorOf|Stan', 'Stan|isAncestorOf|Sharon', 'SouthParkElementary|isAncestorOf|Sharon', 787) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
 
 INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('Stan|isAncestorOf|Shelly then Shelly|isAncestorOf|SouthParkElementary', 'south-park', 'Stan|isAncestorOf|Shelly', 'Shelly|isAncestorOf|SouthParkElementary', 'Stan|isAncestorOf|SouthParkElementary', 986) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
+VALUES ('SouthParkElementary|isAncestorOf|Stan then Stan|isAncestorOf|Shelly', 'south-park', 'SouthParkElementary|isAncestorOf|Stan', 'Stan|isAncestorOf|Shelly', 'SouthParkElementary|isAncestorOf|Shelly', 788) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
 
 INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('Stan|isAncestorOf|Shelly then Shelly|isAncestorOf|NorthParkHigh', 'south-park', 'Stan|isAncestorOf|Shelly', 'Shelly|isAncestorOf|NorthParkHigh', 'Stan|isAncestorOf|NorthParkHigh', 987) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
+VALUES ('SouthParkElementary|isAncestorOf|Stan then Stan|isAncestorOf|Kyle', 'south-park', 'SouthParkElementary|isAncestorOf|Stan', 'Stan|isAncestorOf|Kyle', 'SouthParkElementary|isAncestorOf|Kyle', 789) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
 
 INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('Stan|isAncestorOf|Kyle then Kyle|isAncestorOf|Marvin', 'south-park', 'Stan|isAncestorOf|Kyle', 'Kyle|isAncestorOf|Marvin', 'Stan|isAncestorOf|Marvin', 1044) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
+VALUES ('SouthParkElementary|isAncestorOf|Sharon then Sharon|isAncestorOf|Randy', 'south-park', 'SouthParkElementary|isAncestorOf|Sharon', 'Sharon|isAncestorOf|Randy', 'SouthParkElementary|isAncestorOf|Randy', 821) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
 
 INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('Stan|isAncestorOf|Kyle then Kyle|isAncestorOf|Randy', 'south-park', 'Stan|isAncestorOf|Kyle', 'Kyle|isAncestorOf|Randy', 'Stan|isAncestorOf|Randy', 1045) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
+VALUES ('SouthParkElementary|isAncestorOf|Sharon then Sharon|isAncestorOf|Stan', 'south-park', 'SouthParkElementary|isAncestorOf|Sharon', 'Sharon|isAncestorOf|Stan', 'SouthParkElementary|isAncestorOf|Stan', 822) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
 
 INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('Stan|isAncestorOf|Kyle then Kyle|isAncestorOf|Sharon', 'south-park', 'Stan|isAncestorOf|Kyle', 'Kyle|isAncestorOf|Sharon', 'Stan|isAncestorOf|Sharon', 1047) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
+VALUES ('SouthParkElementary|isAncestorOf|Sharon then Sharon|isAncestorOf|Shelly', 'south-park', 'SouthParkElementary|isAncestorOf|Sharon', 'Sharon|isAncestorOf|Shelly', 'SouthParkElementary|isAncestorOf|Shelly', 823) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
 
 INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('Stan|isAncestorOf|Kyle then Kyle|isAncestorOf|Shelly', 'south-park', 'Stan|isAncestorOf|Kyle', 'Kyle|isAncestorOf|Shelly', 'Stan|isAncestorOf|Shelly', 1048) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
+VALUES ('SouthParkElementary|isAncestorOf|Sharon then Sharon|isAncestorOf|Kyle', 'south-park', 'SouthParkElementary|isAncestorOf|Sharon', 'Sharon|isAncestorOf|Kyle', 'SouthParkElementary|isAncestorOf|Kyle', 824) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
 
 INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('Stan|isAncestorOf|Kyle then Kyle|isAncestorOf|SouthParkElementary', 'south-park', 'Stan|isAncestorOf|Kyle', 'Kyle|isAncestorOf|SouthParkElementary', 'Stan|isAncestorOf|SouthParkElementary', 1049) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
+VALUES ('SouthParkElementary|isAncestorOf|Shelly then Shelly|isAncestorOf|Randy', 'south-park', 'SouthParkElementary|isAncestorOf|Shelly', 'Shelly|isAncestorOf|Randy', 'SouthParkElementary|isAncestorOf|Randy', 856) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
 
 INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('Stan|isAncestorOf|Kyle then Kyle|isAncestorOf|NorthParkHigh', 'south-park', 'Stan|isAncestorOf|Kyle', 'Kyle|isAncestorOf|NorthParkHigh', 'Stan|isAncestorOf|NorthParkHigh', 1050) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
+VALUES ('SouthParkElementary|isAncestorOf|Shelly then Shelly|isAncestorOf|Stan', 'south-park', 'SouthParkElementary|isAncestorOf|Shelly', 'Shelly|isAncestorOf|Stan', 'SouthParkElementary|isAncestorOf|Stan', 857) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
 
 INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('Stan|isAncestorOf|SouthParkElementary then SouthParkElementary|isAncestorOf|Marvin', 'south-park', 'Stan|isAncestorOf|SouthParkElementary', 'SouthParkElementary|isAncestorOf|Marvin', 'Stan|isAncestorOf|Marvin', 1107) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
+VALUES ('SouthParkElementary|isAncestorOf|Shelly then Shelly|isAncestorOf|Sharon', 'south-park', 'SouthParkElementary|isAncestorOf|Shelly', 'Shelly|isAncestorOf|Sharon', 'SouthParkElementary|isAncestorOf|Sharon', 858) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
 
 INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('Stan|isAncestorOf|SouthParkElementary then SouthParkElementary|isAncestorOf|Randy', 'south-park', 'Stan|isAncestorOf|SouthParkElementary', 'SouthParkElementary|isAncestorOf|Randy', 'Stan|isAncestorOf|Randy', 1108) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
+VALUES ('SouthParkElementary|isAncestorOf|Shelly then Shelly|isAncestorOf|Kyle', 'south-park', 'SouthParkElementary|isAncestorOf|Shelly', 'Shelly|isAncestorOf|Kyle', 'SouthParkElementary|isAncestorOf|Kyle', 859) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
 
 INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('Stan|isAncestorOf|SouthParkElementary then SouthParkElementary|isAncestorOf|Sharon', 'south-park', 'Stan|isAncestorOf|SouthParkElementary', 'SouthParkElementary|isAncestorOf|Sharon', 'Stan|isAncestorOf|Sharon', 1110) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
+VALUES ('SouthParkElementary|isAncestorOf|Kyle then Kyle|isAncestorOf|Randy', 'south-park', 'SouthParkElementary|isAncestorOf|Kyle', 'Kyle|isAncestorOf|Randy', 'SouthParkElementary|isAncestorOf|Randy', 891) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
 
 INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('Stan|isAncestorOf|SouthParkElementary then SouthParkElementary|isAncestorOf|Shelly', 'south-park', 'Stan|isAncestorOf|SouthParkElementary', 'SouthParkElementary|isAncestorOf|Shelly', 'Stan|isAncestorOf|Shelly', 1111) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
+VALUES ('SouthParkElementary|isAncestorOf|Kyle then Kyle|isAncestorOf|Stan', 'south-park', 'SouthParkElementary|isAncestorOf|Kyle', 'Kyle|isAncestorOf|Stan', 'SouthParkElementary|isAncestorOf|Stan', 892) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
 
 INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('Stan|isAncestorOf|SouthParkElementary then SouthParkElementary|isAncestorOf|Kyle', 'south-park', 'Stan|isAncestorOf|SouthParkElementary', 'SouthParkElementary|isAncestorOf|Kyle', 'Stan|isAncestorOf|Kyle', 1112) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
+VALUES ('SouthParkElementary|isAncestorOf|Kyle then Kyle|isAncestorOf|Sharon', 'south-park', 'SouthParkElementary|isAncestorOf|Kyle', 'Kyle|isAncestorOf|Sharon', 'SouthParkElementary|isAncestorOf|Sharon', 893) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
 
 INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('Stan|isAncestorOf|SouthParkElementary then SouthParkElementary|isAncestorOf|NorthParkHigh', 'south-park', 'Stan|isAncestorOf|SouthParkElementary', 'SouthParkElementary|isAncestorOf|NorthParkHigh', 'Stan|isAncestorOf|NorthParkHigh', 1113) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
-
-INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('Stan|isAncestorOf|NorthParkHigh then NorthParkHigh|isAncestorOf|Marvin', 'south-park', 'Stan|isAncestorOf|NorthParkHigh', 'NorthParkHigh|isAncestorOf|Marvin', 'Stan|isAncestorOf|Marvin', 1170) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
-
-INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('Stan|isAncestorOf|NorthParkHigh then NorthParkHigh|isAncestorOf|Randy', 'south-park', 'Stan|isAncestorOf|NorthParkHigh', 'NorthParkHigh|isAncestorOf|Randy', 'Stan|isAncestorOf|Randy', 1171) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
-
-INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('Stan|isAncestorOf|NorthParkHigh then NorthParkHigh|isAncestorOf|Sharon', 'south-park', 'Stan|isAncestorOf|NorthParkHigh', 'NorthParkHigh|isAncestorOf|Sharon', 'Stan|isAncestorOf|Sharon', 1173) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
-
-INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('Stan|isAncestorOf|NorthParkHigh then NorthParkHigh|isAncestorOf|Shelly', 'south-park', 'Stan|isAncestorOf|NorthParkHigh', 'NorthParkHigh|isAncestorOf|Shelly', 'Stan|isAncestorOf|Shelly', 1174) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
-
-INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('Stan|isAncestorOf|NorthParkHigh then NorthParkHigh|isAncestorOf|Kyle', 'south-park', 'Stan|isAncestorOf|NorthParkHigh', 'NorthParkHigh|isAncestorOf|Kyle', 'Stan|isAncestorOf|Kyle', 1175) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
-
-INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('Stan|isAncestorOf|NorthParkHigh then NorthParkHigh|isAncestorOf|SouthParkElementary', 'south-park', 'Stan|isAncestorOf|NorthParkHigh', 'NorthParkHigh|isAncestorOf|SouthParkElementary', 'Stan|isAncestorOf|SouthParkElementary', 1176) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
-
-INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('Sharon|isAncestorOf|Marvin then Marvin|isAncestorOf|Randy', 'south-park', 'Sharon|isAncestorOf|Marvin', 'Marvin|isAncestorOf|Randy', 'Sharon|isAncestorOf|Randy', 1177) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
-
-INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('Sharon|isAncestorOf|Marvin then Marvin|isAncestorOf|Stan', 'south-park', 'Sharon|isAncestorOf|Marvin', 'Marvin|isAncestorOf|Stan', 'Sharon|isAncestorOf|Stan', 1178) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
-
-INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('Sharon|isAncestorOf|Marvin then Marvin|isAncestorOf|Shelly', 'south-park', 'Sharon|isAncestorOf|Marvin', 'Marvin|isAncestorOf|Shelly', 'Sharon|isAncestorOf|Shelly', 1180) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
-
-INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('Sharon|isAncestorOf|Marvin then Marvin|isAncestorOf|Kyle', 'south-park', 'Sharon|isAncestorOf|Marvin', 'Marvin|isAncestorOf|Kyle', 'Sharon|isAncestorOf|Kyle', 1181) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
-
-INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('Sharon|isAncestorOf|Marvin then Marvin|isAncestorOf|SouthParkElementary', 'south-park', 'Sharon|isAncestorOf|Marvin', 'Marvin|isAncestorOf|SouthParkElementary', 'Sharon|isAncestorOf|SouthParkElementary', 1182) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
-
-INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('Sharon|isAncestorOf|Marvin then Marvin|isAncestorOf|NorthParkHigh', 'south-park', 'Sharon|isAncestorOf|Marvin', 'Marvin|isAncestorOf|NorthParkHigh', 'Sharon|isAncestorOf|NorthParkHigh', 1183) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
-
-INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('Sharon|isAncestorOf|Randy then Randy|isAncestorOf|Marvin', 'south-park', 'Sharon|isAncestorOf|Randy', 'Randy|isAncestorOf|Marvin', 'Sharon|isAncestorOf|Marvin', 1240) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
-
-INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('Sharon|isAncestorOf|Randy then Randy|isAncestorOf|Stan', 'south-park', 'Sharon|isAncestorOf|Randy', 'Randy|isAncestorOf|Stan', 'Sharon|isAncestorOf|Stan', 1241) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
-
-INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('Sharon|isAncestorOf|Randy then Randy|isAncestorOf|Shelly', 'south-park', 'Sharon|isAncestorOf|Randy', 'Randy|isAncestorOf|Shelly', 'Sharon|isAncestorOf|Shelly', 1243) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
-
-INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('Sharon|isAncestorOf|Randy then Randy|isAncestorOf|Kyle', 'south-park', 'Sharon|isAncestorOf|Randy', 'Randy|isAncestorOf|Kyle', 'Sharon|isAncestorOf|Kyle', 1244) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
-
-INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('Sharon|isAncestorOf|Randy then Randy|isAncestorOf|SouthParkElementary', 'south-park', 'Sharon|isAncestorOf|Randy', 'Randy|isAncestorOf|SouthParkElementary', 'Sharon|isAncestorOf|SouthParkElementary', 1245) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
-
-INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('Sharon|isAncestorOf|Randy then Randy|isAncestorOf|NorthParkHigh', 'south-park', 'Sharon|isAncestorOf|Randy', 'Randy|isAncestorOf|NorthParkHigh', 'Sharon|isAncestorOf|NorthParkHigh', 1246) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
-
-INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('Sharon|isAncestorOf|Stan then Stan|isAncestorOf|Marvin', 'south-park', 'Sharon|isAncestorOf|Stan', 'Stan|isAncestorOf|Marvin', 'Sharon|isAncestorOf|Marvin', 1303) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
-
-INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('Sharon|isAncestorOf|Stan then Stan|isAncestorOf|Randy', 'south-park', 'Sharon|isAncestorOf|Stan', 'Stan|isAncestorOf|Randy', 'Sharon|isAncestorOf|Randy', 1304) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
-
-INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('Sharon|isAncestorOf|Stan then Stan|isAncestorOf|Shelly', 'south-park', 'Sharon|isAncestorOf|Stan', 'Stan|isAncestorOf|Shelly', 'Sharon|isAncestorOf|Shelly', 1306) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
-
-INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('Sharon|isAncestorOf|Stan then Stan|isAncestorOf|Kyle', 'south-park', 'Sharon|isAncestorOf|Stan', 'Stan|isAncestorOf|Kyle', 'Sharon|isAncestorOf|Kyle', 1307) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
-
-INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('Sharon|isAncestorOf|Stan then Stan|isAncestorOf|SouthParkElementary', 'south-park', 'Sharon|isAncestorOf|Stan', 'Stan|isAncestorOf|SouthParkElementary', 'Sharon|isAncestorOf|SouthParkElementary', 1308) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
-
-INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('Sharon|isAncestorOf|Stan then Stan|isAncestorOf|NorthParkHigh', 'south-park', 'Sharon|isAncestorOf|Stan', 'Stan|isAncestorOf|NorthParkHigh', 'Sharon|isAncestorOf|NorthParkHigh', 1309) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
-
-INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('Sharon|isAncestorOf|Shelly then Shelly|isAncestorOf|Marvin', 'south-park', 'Sharon|isAncestorOf|Shelly', 'Shelly|isAncestorOf|Marvin', 'Sharon|isAncestorOf|Marvin', 1373) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
-
-INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('Sharon|isAncestorOf|Shelly then Shelly|isAncestorOf|Randy', 'south-park', 'Sharon|isAncestorOf|Shelly', 'Shelly|isAncestorOf|Randy', 'Sharon|isAncestorOf|Randy', 1374) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
-
-INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('Sharon|isAncestorOf|Shelly then Shelly|isAncestorOf|Stan', 'south-park', 'Sharon|isAncestorOf|Shelly', 'Shelly|isAncestorOf|Stan', 'Sharon|isAncestorOf|Stan', 1375) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
-
-INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('Sharon|isAncestorOf|Shelly then Shelly|isAncestorOf|Kyle', 'south-park', 'Sharon|isAncestorOf|Shelly', 'Shelly|isAncestorOf|Kyle', 'Sharon|isAncestorOf|Kyle', 1377) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
-
-INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('Sharon|isAncestorOf|Shelly then Shelly|isAncestorOf|SouthParkElementary', 'south-park', 'Sharon|isAncestorOf|Shelly', 'Shelly|isAncestorOf|SouthParkElementary', 'Sharon|isAncestorOf|SouthParkElementary', 1378) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
-
-INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('Sharon|isAncestorOf|Shelly then Shelly|isAncestorOf|NorthParkHigh', 'south-park', 'Sharon|isAncestorOf|Shelly', 'Shelly|isAncestorOf|NorthParkHigh', 'Sharon|isAncestorOf|NorthParkHigh', 1379) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
-
-INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('Sharon|isAncestorOf|Kyle then Kyle|isAncestorOf|Marvin', 'south-park', 'Sharon|isAncestorOf|Kyle', 'Kyle|isAncestorOf|Marvin', 'Sharon|isAncestorOf|Marvin', 1436) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
-
-INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('Sharon|isAncestorOf|Kyle then Kyle|isAncestorOf|Randy', 'south-park', 'Sharon|isAncestorOf|Kyle', 'Kyle|isAncestorOf|Randy', 'Sharon|isAncestorOf|Randy', 1437) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
-
-INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('Sharon|isAncestorOf|Kyle then Kyle|isAncestorOf|Stan', 'south-park', 'Sharon|isAncestorOf|Kyle', 'Kyle|isAncestorOf|Stan', 'Sharon|isAncestorOf|Stan', 1438) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
-
-INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('Sharon|isAncestorOf|Kyle then Kyle|isAncestorOf|Shelly', 'south-park', 'Sharon|isAncestorOf|Kyle', 'Kyle|isAncestorOf|Shelly', 'Sharon|isAncestorOf|Shelly', 1440) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
-
-INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('Sharon|isAncestorOf|Kyle then Kyle|isAncestorOf|SouthParkElementary', 'south-park', 'Sharon|isAncestorOf|Kyle', 'Kyle|isAncestorOf|SouthParkElementary', 'Sharon|isAncestorOf|SouthParkElementary', 1441) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
-
-INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('Sharon|isAncestorOf|Kyle then Kyle|isAncestorOf|NorthParkHigh', 'south-park', 'Sharon|isAncestorOf|Kyle', 'Kyle|isAncestorOf|NorthParkHigh', 'Sharon|isAncestorOf|NorthParkHigh', 1442) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
-
-INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('Sharon|isAncestorOf|SouthParkElementary then SouthParkElementary|isAncestorOf|Marvin', 'south-park', 'Sharon|isAncestorOf|SouthParkElementary', 'SouthParkElementary|isAncestorOf|Marvin', 'Sharon|isAncestorOf|Marvin', 1499) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
-
-INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('Sharon|isAncestorOf|SouthParkElementary then SouthParkElementary|isAncestorOf|Randy', 'south-park', 'Sharon|isAncestorOf|SouthParkElementary', 'SouthParkElementary|isAncestorOf|Randy', 'Sharon|isAncestorOf|Randy', 1500) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
-
-INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('Sharon|isAncestorOf|SouthParkElementary then SouthParkElementary|isAncestorOf|Stan', 'south-park', 'Sharon|isAncestorOf|SouthParkElementary', 'SouthParkElementary|isAncestorOf|Stan', 'Sharon|isAncestorOf|Stan', 1501) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
-
-INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('Sharon|isAncestorOf|SouthParkElementary then SouthParkElementary|isAncestorOf|Shelly', 'south-park', 'Sharon|isAncestorOf|SouthParkElementary', 'SouthParkElementary|isAncestorOf|Shelly', 'Sharon|isAncestorOf|Shelly', 1503) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
-
-INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('Sharon|isAncestorOf|SouthParkElementary then SouthParkElementary|isAncestorOf|Kyle', 'south-park', 'Sharon|isAncestorOf|SouthParkElementary', 'SouthParkElementary|isAncestorOf|Kyle', 'Sharon|isAncestorOf|Kyle', 1504) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
-
-INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('Sharon|isAncestorOf|SouthParkElementary then SouthParkElementary|isAncestorOf|NorthParkHigh', 'south-park', 'Sharon|isAncestorOf|SouthParkElementary', 'SouthParkElementary|isAncestorOf|NorthParkHigh', 'Sharon|isAncestorOf|NorthParkHigh', 1505) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
-
-INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('Sharon|isAncestorOf|NorthParkHigh then NorthParkHigh|isAncestorOf|Marvin', 'south-park', 'Sharon|isAncestorOf|NorthParkHigh', 'NorthParkHigh|isAncestorOf|Marvin', 'Sharon|isAncestorOf|Marvin', 1562) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
-
-INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('Sharon|isAncestorOf|NorthParkHigh then NorthParkHigh|isAncestorOf|Randy', 'south-park', 'Sharon|isAncestorOf|NorthParkHigh', 'NorthParkHigh|isAncestorOf|Randy', 'Sharon|isAncestorOf|Randy', 1563) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
-
-INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('Sharon|isAncestorOf|NorthParkHigh then NorthParkHigh|isAncestorOf|Stan', 'south-park', 'Sharon|isAncestorOf|NorthParkHigh', 'NorthParkHigh|isAncestorOf|Stan', 'Sharon|isAncestorOf|Stan', 1564) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
-
-INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('Sharon|isAncestorOf|NorthParkHigh then NorthParkHigh|isAncestorOf|Shelly', 'south-park', 'Sharon|isAncestorOf|NorthParkHigh', 'NorthParkHigh|isAncestorOf|Shelly', 'Sharon|isAncestorOf|Shelly', 1566) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
-
-INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('Sharon|isAncestorOf|NorthParkHigh then NorthParkHigh|isAncestorOf|Kyle', 'south-park', 'Sharon|isAncestorOf|NorthParkHigh', 'NorthParkHigh|isAncestorOf|Kyle', 'Sharon|isAncestorOf|Kyle', 1567) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
-
-INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('Sharon|isAncestorOf|NorthParkHigh then NorthParkHigh|isAncestorOf|SouthParkElementary', 'south-park', 'Sharon|isAncestorOf|NorthParkHigh', 'NorthParkHigh|isAncestorOf|SouthParkElementary', 'Sharon|isAncestorOf|SouthParkElementary', 1568) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
-
-INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('Shelly|isAncestorOf|Marvin then Marvin|isAncestorOf|Randy', 'south-park', 'Shelly|isAncestorOf|Marvin', 'Marvin|isAncestorOf|Randy', 'Shelly|isAncestorOf|Randy', 1569) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
-
-INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('Shelly|isAncestorOf|Marvin then Marvin|isAncestorOf|Stan', 'south-park', 'Shelly|isAncestorOf|Marvin', 'Marvin|isAncestorOf|Stan', 'Shelly|isAncestorOf|Stan', 1570) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
-
-INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('Shelly|isAncestorOf|Marvin then Marvin|isAncestorOf|Sharon', 'south-park', 'Shelly|isAncestorOf|Marvin', 'Marvin|isAncestorOf|Sharon', 'Shelly|isAncestorOf|Sharon', 1571) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
-
-INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('Shelly|isAncestorOf|Marvin then Marvin|isAncestorOf|Kyle', 'south-park', 'Shelly|isAncestorOf|Marvin', 'Marvin|isAncestorOf|Kyle', 'Shelly|isAncestorOf|Kyle', 1573) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
-
-INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('Shelly|isAncestorOf|Marvin then Marvin|isAncestorOf|SouthParkElementary', 'south-park', 'Shelly|isAncestorOf|Marvin', 'Marvin|isAncestorOf|SouthParkElementary', 'Shelly|isAncestorOf|SouthParkElementary', 1574) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
-
-INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('Shelly|isAncestorOf|Marvin then Marvin|isAncestorOf|NorthParkHigh', 'south-park', 'Shelly|isAncestorOf|Marvin', 'Marvin|isAncestorOf|NorthParkHigh', 'Shelly|isAncestorOf|NorthParkHigh', 1575) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
-
-INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('Shelly|isAncestorOf|Randy then Randy|isAncestorOf|Marvin', 'south-park', 'Shelly|isAncestorOf|Randy', 'Randy|isAncestorOf|Marvin', 'Shelly|isAncestorOf|Marvin', 1632) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
-
-INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('Shelly|isAncestorOf|Randy then Randy|isAncestorOf|Stan', 'south-park', 'Shelly|isAncestorOf|Randy', 'Randy|isAncestorOf|Stan', 'Shelly|isAncestorOf|Stan', 1633) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
-
-INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('Shelly|isAncestorOf|Randy then Randy|isAncestorOf|Sharon', 'south-park', 'Shelly|isAncestorOf|Randy', 'Randy|isAncestorOf|Sharon', 'Shelly|isAncestorOf|Sharon', 1634) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
-
-INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('Shelly|isAncestorOf|Randy then Randy|isAncestorOf|Kyle', 'south-park', 'Shelly|isAncestorOf|Randy', 'Randy|isAncestorOf|Kyle', 'Shelly|isAncestorOf|Kyle', 1636) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
-
-INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('Shelly|isAncestorOf|Randy then Randy|isAncestorOf|SouthParkElementary', 'south-park', 'Shelly|isAncestorOf|Randy', 'Randy|isAncestorOf|SouthParkElementary', 'Shelly|isAncestorOf|SouthParkElementary', 1637) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
-
-INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('Shelly|isAncestorOf|Randy then Randy|isAncestorOf|NorthParkHigh', 'south-park', 'Shelly|isAncestorOf|Randy', 'Randy|isAncestorOf|NorthParkHigh', 'Shelly|isAncestorOf|NorthParkHigh', 1638) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
-
-INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('Shelly|isAncestorOf|Stan then Stan|isAncestorOf|Marvin', 'south-park', 'Shelly|isAncestorOf|Stan', 'Stan|isAncestorOf|Marvin', 'Shelly|isAncestorOf|Marvin', 1695) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
-
-INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('Shelly|isAncestorOf|Stan then Stan|isAncestorOf|Randy', 'south-park', 'Shelly|isAncestorOf|Stan', 'Stan|isAncestorOf|Randy', 'Shelly|isAncestorOf|Randy', 1696) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
-
-INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('Shelly|isAncestorOf|Stan then Stan|isAncestorOf|Sharon', 'south-park', 'Shelly|isAncestorOf|Stan', 'Stan|isAncestorOf|Sharon', 'Shelly|isAncestorOf|Sharon', 1697) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
-
-INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('Shelly|isAncestorOf|Stan then Stan|isAncestorOf|Kyle', 'south-park', 'Shelly|isAncestorOf|Stan', 'Stan|isAncestorOf|Kyle', 'Shelly|isAncestorOf|Kyle', 1699) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
-
-INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('Shelly|isAncestorOf|Stan then Stan|isAncestorOf|SouthParkElementary', 'south-park', 'Shelly|isAncestorOf|Stan', 'Stan|isAncestorOf|SouthParkElementary', 'Shelly|isAncestorOf|SouthParkElementary', 1700) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
-
-INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('Shelly|isAncestorOf|Stan then Stan|isAncestorOf|NorthParkHigh', 'south-park', 'Shelly|isAncestorOf|Stan', 'Stan|isAncestorOf|NorthParkHigh', 'Shelly|isAncestorOf|NorthParkHigh', 1701) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
-
-INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('Shelly|isAncestorOf|Sharon then Sharon|isAncestorOf|Marvin', 'south-park', 'Shelly|isAncestorOf|Sharon', 'Sharon|isAncestorOf|Marvin', 'Shelly|isAncestorOf|Marvin', 1758) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
-
-INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('Shelly|isAncestorOf|Sharon then Sharon|isAncestorOf|Randy', 'south-park', 'Shelly|isAncestorOf|Sharon', 'Sharon|isAncestorOf|Randy', 'Shelly|isAncestorOf|Randy', 1759) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
-
-INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('Shelly|isAncestorOf|Sharon then Sharon|isAncestorOf|Stan', 'south-park', 'Shelly|isAncestorOf|Sharon', 'Sharon|isAncestorOf|Stan', 'Shelly|isAncestorOf|Stan', 1760) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
-
-INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('Shelly|isAncestorOf|Sharon then Sharon|isAncestorOf|Kyle', 'south-park', 'Shelly|isAncestorOf|Sharon', 'Sharon|isAncestorOf|Kyle', 'Shelly|isAncestorOf|Kyle', 1762) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
-
-INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('Shelly|isAncestorOf|Sharon then Sharon|isAncestorOf|SouthParkElementary', 'south-park', 'Shelly|isAncestorOf|Sharon', 'Sharon|isAncestorOf|SouthParkElementary', 'Shelly|isAncestorOf|SouthParkElementary', 1763) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
-
-INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('Shelly|isAncestorOf|Sharon then Sharon|isAncestorOf|NorthParkHigh', 'south-park', 'Shelly|isAncestorOf|Sharon', 'Sharon|isAncestorOf|NorthParkHigh', 'Shelly|isAncestorOf|NorthParkHigh', 1764) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
-
-INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('Shelly|isAncestorOf|Kyle then Kyle|isAncestorOf|Marvin', 'south-park', 'Shelly|isAncestorOf|Kyle', 'Kyle|isAncestorOf|Marvin', 'Shelly|isAncestorOf|Marvin', 1828) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
-
-INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('Shelly|isAncestorOf|Kyle then Kyle|isAncestorOf|Randy', 'south-park', 'Shelly|isAncestorOf|Kyle', 'Kyle|isAncestorOf|Randy', 'Shelly|isAncestorOf|Randy', 1829) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
-
-INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('Shelly|isAncestorOf|Kyle then Kyle|isAncestorOf|Stan', 'south-park', 'Shelly|isAncestorOf|Kyle', 'Kyle|isAncestorOf|Stan', 'Shelly|isAncestorOf|Stan', 1830) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
-
-INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('Shelly|isAncestorOf|Kyle then Kyle|isAncestorOf|Sharon', 'south-park', 'Shelly|isAncestorOf|Kyle', 'Kyle|isAncestorOf|Sharon', 'Shelly|isAncestorOf|Sharon', 1831) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
-
-INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('Shelly|isAncestorOf|Kyle then Kyle|isAncestorOf|SouthParkElementary', 'south-park', 'Shelly|isAncestorOf|Kyle', 'Kyle|isAncestorOf|SouthParkElementary', 'Shelly|isAncestorOf|SouthParkElementary', 1833) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
-
-INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('Shelly|isAncestorOf|Kyle then Kyle|isAncestorOf|NorthParkHigh', 'south-park', 'Shelly|isAncestorOf|Kyle', 'Kyle|isAncestorOf|NorthParkHigh', 'Shelly|isAncestorOf|NorthParkHigh', 1834) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
-
-INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('Shelly|isAncestorOf|SouthParkElementary then SouthParkElementary|isAncestorOf|Marvin', 'south-park', 'Shelly|isAncestorOf|SouthParkElementary', 'SouthParkElementary|isAncestorOf|Marvin', 'Shelly|isAncestorOf|Marvin', 1891) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
-
-INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('Shelly|isAncestorOf|SouthParkElementary then SouthParkElementary|isAncestorOf|Randy', 'south-park', 'Shelly|isAncestorOf|SouthParkElementary', 'SouthParkElementary|isAncestorOf|Randy', 'Shelly|isAncestorOf|Randy', 1892) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
-
-INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('Shelly|isAncestorOf|SouthParkElementary then SouthParkElementary|isAncestorOf|Stan', 'south-park', 'Shelly|isAncestorOf|SouthParkElementary', 'SouthParkElementary|isAncestorOf|Stan', 'Shelly|isAncestorOf|Stan', 1893) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
-
-INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('Shelly|isAncestorOf|SouthParkElementary then SouthParkElementary|isAncestorOf|Sharon', 'south-park', 'Shelly|isAncestorOf|SouthParkElementary', 'SouthParkElementary|isAncestorOf|Sharon', 'Shelly|isAncestorOf|Sharon', 1894) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
-
-INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('Shelly|isAncestorOf|SouthParkElementary then SouthParkElementary|isAncestorOf|Kyle', 'south-park', 'Shelly|isAncestorOf|SouthParkElementary', 'SouthParkElementary|isAncestorOf|Kyle', 'Shelly|isAncestorOf|Kyle', 1896) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
-
-INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('Shelly|isAncestorOf|SouthParkElementary then SouthParkElementary|isAncestorOf|NorthParkHigh', 'south-park', 'Shelly|isAncestorOf|SouthParkElementary', 'SouthParkElementary|isAncestorOf|NorthParkHigh', 'Shelly|isAncestorOf|NorthParkHigh', 1897) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
-
-INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('Shelly|isAncestorOf|NorthParkHigh then NorthParkHigh|isAncestorOf|Marvin', 'south-park', 'Shelly|isAncestorOf|NorthParkHigh', 'NorthParkHigh|isAncestorOf|Marvin', 'Shelly|isAncestorOf|Marvin', 1954) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
-
-INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('Shelly|isAncestorOf|NorthParkHigh then NorthParkHigh|isAncestorOf|Randy', 'south-park', 'Shelly|isAncestorOf|NorthParkHigh', 'NorthParkHigh|isAncestorOf|Randy', 'Shelly|isAncestorOf|Randy', 1955) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
-
-INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('Shelly|isAncestorOf|NorthParkHigh then NorthParkHigh|isAncestorOf|Stan', 'south-park', 'Shelly|isAncestorOf|NorthParkHigh', 'NorthParkHigh|isAncestorOf|Stan', 'Shelly|isAncestorOf|Stan', 1956) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
-
-INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('Shelly|isAncestorOf|NorthParkHigh then NorthParkHigh|isAncestorOf|Sharon', 'south-park', 'Shelly|isAncestorOf|NorthParkHigh', 'NorthParkHigh|isAncestorOf|Sharon', 'Shelly|isAncestorOf|Sharon', 1957) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
-
-INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('Shelly|isAncestorOf|NorthParkHigh then NorthParkHigh|isAncestorOf|Kyle', 'south-park', 'Shelly|isAncestorOf|NorthParkHigh', 'NorthParkHigh|isAncestorOf|Kyle', 'Shelly|isAncestorOf|Kyle', 1959) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
-
-INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('Shelly|isAncestorOf|NorthParkHigh then NorthParkHigh|isAncestorOf|SouthParkElementary', 'south-park', 'Shelly|isAncestorOf|NorthParkHigh', 'NorthParkHigh|isAncestorOf|SouthParkElementary', 'Shelly|isAncestorOf|SouthParkElementary', 1960) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
-
-INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('Kyle|isAncestorOf|Marvin then Marvin|isAncestorOf|Randy', 'south-park', 'Kyle|isAncestorOf|Marvin', 'Marvin|isAncestorOf|Randy', 'Kyle|isAncestorOf|Randy', 1961) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
-
-INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('Kyle|isAncestorOf|Marvin then Marvin|isAncestorOf|Stan', 'south-park', 'Kyle|isAncestorOf|Marvin', 'Marvin|isAncestorOf|Stan', 'Kyle|isAncestorOf|Stan', 1962) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
-
-INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('Kyle|isAncestorOf|Marvin then Marvin|isAncestorOf|Sharon', 'south-park', 'Kyle|isAncestorOf|Marvin', 'Marvin|isAncestorOf|Sharon', 'Kyle|isAncestorOf|Sharon', 1963) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
-
-INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('Kyle|isAncestorOf|Marvin then Marvin|isAncestorOf|Shelly', 'south-park', 'Kyle|isAncestorOf|Marvin', 'Marvin|isAncestorOf|Shelly', 'Kyle|isAncestorOf|Shelly', 1964) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
-
-INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('Kyle|isAncestorOf|Marvin then Marvin|isAncestorOf|SouthParkElementary', 'south-park', 'Kyle|isAncestorOf|Marvin', 'Marvin|isAncestorOf|SouthParkElementary', 'Kyle|isAncestorOf|SouthParkElementary', 1966) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
-
-INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('Kyle|isAncestorOf|Marvin then Marvin|isAncestorOf|NorthParkHigh', 'south-park', 'Kyle|isAncestorOf|Marvin', 'Marvin|isAncestorOf|NorthParkHigh', 'Kyle|isAncestorOf|NorthParkHigh', 1967) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
-
-INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('Kyle|isAncestorOf|Randy then Randy|isAncestorOf|Marvin', 'south-park', 'Kyle|isAncestorOf|Randy', 'Randy|isAncestorOf|Marvin', 'Kyle|isAncestorOf|Marvin', 2024) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
-
-INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('Kyle|isAncestorOf|Randy then Randy|isAncestorOf|Stan', 'south-park', 'Kyle|isAncestorOf|Randy', 'Randy|isAncestorOf|Stan', 'Kyle|isAncestorOf|Stan', 2025) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
-
-INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('Kyle|isAncestorOf|Randy then Randy|isAncestorOf|Sharon', 'south-park', 'Kyle|isAncestorOf|Randy', 'Randy|isAncestorOf|Sharon', 'Kyle|isAncestorOf|Sharon', 2026) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
-
-INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('Kyle|isAncestorOf|Randy then Randy|isAncestorOf|Shelly', 'south-park', 'Kyle|isAncestorOf|Randy', 'Randy|isAncestorOf|Shelly', 'Kyle|isAncestorOf|Shelly', 2027) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
-
-INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('Kyle|isAncestorOf|Randy then Randy|isAncestorOf|SouthParkElementary', 'south-park', 'Kyle|isAncestorOf|Randy', 'Randy|isAncestorOf|SouthParkElementary', 'Kyle|isAncestorOf|SouthParkElementary', 2029) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
-
-INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('Kyle|isAncestorOf|Randy then Randy|isAncestorOf|NorthParkHigh', 'south-park', 'Kyle|isAncestorOf|Randy', 'Randy|isAncestorOf|NorthParkHigh', 'Kyle|isAncestorOf|NorthParkHigh', 2030) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
-
-INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('Kyle|isAncestorOf|Stan then Stan|isAncestorOf|Marvin', 'south-park', 'Kyle|isAncestorOf|Stan', 'Stan|isAncestorOf|Marvin', 'Kyle|isAncestorOf|Marvin', 2087) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
-
-INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('Kyle|isAncestorOf|Stan then Stan|isAncestorOf|Randy', 'south-park', 'Kyle|isAncestorOf|Stan', 'Stan|isAncestorOf|Randy', 'Kyle|isAncestorOf|Randy', 2088) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
-
-INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('Kyle|isAncestorOf|Stan then Stan|isAncestorOf|Sharon', 'south-park', 'Kyle|isAncestorOf|Stan', 'Stan|isAncestorOf|Sharon', 'Kyle|isAncestorOf|Sharon', 2089) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
-
-INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('Kyle|isAncestorOf|Stan then Stan|isAncestorOf|Shelly', 'south-park', 'Kyle|isAncestorOf|Stan', 'Stan|isAncestorOf|Shelly', 'Kyle|isAncestorOf|Shelly', 2090) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
-
-INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('Kyle|isAncestorOf|Stan then Stan|isAncestorOf|SouthParkElementary', 'south-park', 'Kyle|isAncestorOf|Stan', 'Stan|isAncestorOf|SouthParkElementary', 'Kyle|isAncestorOf|SouthParkElementary', 2092) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
-
-INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('Kyle|isAncestorOf|Stan then Stan|isAncestorOf|NorthParkHigh', 'south-park', 'Kyle|isAncestorOf|Stan', 'Stan|isAncestorOf|NorthParkHigh', 'Kyle|isAncestorOf|NorthParkHigh', 2093) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
-
-INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('Kyle|isAncestorOf|Sharon then Sharon|isAncestorOf|Marvin', 'south-park', 'Kyle|isAncestorOf|Sharon', 'Sharon|isAncestorOf|Marvin', 'Kyle|isAncestorOf|Marvin', 2150) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
-
-INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('Kyle|isAncestorOf|Sharon then Sharon|isAncestorOf|Randy', 'south-park', 'Kyle|isAncestorOf|Sharon', 'Sharon|isAncestorOf|Randy', 'Kyle|isAncestorOf|Randy', 2151) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
-
-INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('Kyle|isAncestorOf|Sharon then Sharon|isAncestorOf|Stan', 'south-park', 'Kyle|isAncestorOf|Sharon', 'Sharon|isAncestorOf|Stan', 'Kyle|isAncestorOf|Stan', 2152) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
-
-INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('Kyle|isAncestorOf|Sharon then Sharon|isAncestorOf|Shelly', 'south-park', 'Kyle|isAncestorOf|Sharon', 'Sharon|isAncestorOf|Shelly', 'Kyle|isAncestorOf|Shelly', 2153) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
-
-INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('Kyle|isAncestorOf|Sharon then Sharon|isAncestorOf|SouthParkElementary', 'south-park', 'Kyle|isAncestorOf|Sharon', 'Sharon|isAncestorOf|SouthParkElementary', 'Kyle|isAncestorOf|SouthParkElementary', 2155) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
-
-INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('Kyle|isAncestorOf|Sharon then Sharon|isAncestorOf|NorthParkHigh', 'south-park', 'Kyle|isAncestorOf|Sharon', 'Sharon|isAncestorOf|NorthParkHigh', 'Kyle|isAncestorOf|NorthParkHigh', 2156) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
-
-INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('Kyle|isAncestorOf|Shelly then Shelly|isAncestorOf|Marvin', 'south-park', 'Kyle|isAncestorOf|Shelly', 'Shelly|isAncestorOf|Marvin', 'Kyle|isAncestorOf|Marvin', 2213) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
-
-INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('Kyle|isAncestorOf|Shelly then Shelly|isAncestorOf|Randy', 'south-park', 'Kyle|isAncestorOf|Shelly', 'Shelly|isAncestorOf|Randy', 'Kyle|isAncestorOf|Randy', 2214) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
-
-INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('Kyle|isAncestorOf|Shelly then Shelly|isAncestorOf|Stan', 'south-park', 'Kyle|isAncestorOf|Shelly', 'Shelly|isAncestorOf|Stan', 'Kyle|isAncestorOf|Stan', 2215) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
-
-INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('Kyle|isAncestorOf|Shelly then Shelly|isAncestorOf|Sharon', 'south-park', 'Kyle|isAncestorOf|Shelly', 'Shelly|isAncestorOf|Sharon', 'Kyle|isAncestorOf|Sharon', 2216) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
-
-INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('Kyle|isAncestorOf|Shelly then Shelly|isAncestorOf|SouthParkElementary', 'south-park', 'Kyle|isAncestorOf|Shelly', 'Shelly|isAncestorOf|SouthParkElementary', 'Kyle|isAncestorOf|SouthParkElementary', 2218) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
-
-INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('Kyle|isAncestorOf|Shelly then Shelly|isAncestorOf|NorthParkHigh', 'south-park', 'Kyle|isAncestorOf|Shelly', 'Shelly|isAncestorOf|NorthParkHigh', 'Kyle|isAncestorOf|NorthParkHigh', 2219) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
-
-INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('Kyle|isAncestorOf|SouthParkElementary then SouthParkElementary|isAncestorOf|Marvin', 'south-park', 'Kyle|isAncestorOf|SouthParkElementary', 'SouthParkElementary|isAncestorOf|Marvin', 'Kyle|isAncestorOf|Marvin', 2283) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
-
-INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('Kyle|isAncestorOf|SouthParkElementary then SouthParkElementary|isAncestorOf|Randy', 'south-park', 'Kyle|isAncestorOf|SouthParkElementary', 'SouthParkElementary|isAncestorOf|Randy', 'Kyle|isAncestorOf|Randy', 2284) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
-
-INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('Kyle|isAncestorOf|SouthParkElementary then SouthParkElementary|isAncestorOf|Stan', 'south-park', 'Kyle|isAncestorOf|SouthParkElementary', 'SouthParkElementary|isAncestorOf|Stan', 'Kyle|isAncestorOf|Stan', 2285) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
-
-INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('Kyle|isAncestorOf|SouthParkElementary then SouthParkElementary|isAncestorOf|Sharon', 'south-park', 'Kyle|isAncestorOf|SouthParkElementary', 'SouthParkElementary|isAncestorOf|Sharon', 'Kyle|isAncestorOf|Sharon', 2286) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
-
-INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('Kyle|isAncestorOf|SouthParkElementary then SouthParkElementary|isAncestorOf|Shelly', 'south-park', 'Kyle|isAncestorOf|SouthParkElementary', 'SouthParkElementary|isAncestorOf|Shelly', 'Kyle|isAncestorOf|Shelly', 2287) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
-
-INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('Kyle|isAncestorOf|SouthParkElementary then SouthParkElementary|isAncestorOf|NorthParkHigh', 'south-park', 'Kyle|isAncestorOf|SouthParkElementary', 'SouthParkElementary|isAncestorOf|NorthParkHigh', 'Kyle|isAncestorOf|NorthParkHigh', 2289) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
-
-INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('Kyle|isAncestorOf|NorthParkHigh then NorthParkHigh|isAncestorOf|Marvin', 'south-park', 'Kyle|isAncestorOf|NorthParkHigh', 'NorthParkHigh|isAncestorOf|Marvin', 'Kyle|isAncestorOf|Marvin', 2346) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
-
-INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('Kyle|isAncestorOf|NorthParkHigh then NorthParkHigh|isAncestorOf|Randy', 'south-park', 'Kyle|isAncestorOf|NorthParkHigh', 'NorthParkHigh|isAncestorOf|Randy', 'Kyle|isAncestorOf|Randy', 2347) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
-
-INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('Kyle|isAncestorOf|NorthParkHigh then NorthParkHigh|isAncestorOf|Stan', 'south-park', 'Kyle|isAncestorOf|NorthParkHigh', 'NorthParkHigh|isAncestorOf|Stan', 'Kyle|isAncestorOf|Stan', 2348) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
-
-INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('Kyle|isAncestorOf|NorthParkHigh then NorthParkHigh|isAncestorOf|Sharon', 'south-park', 'Kyle|isAncestorOf|NorthParkHigh', 'NorthParkHigh|isAncestorOf|Sharon', 'Kyle|isAncestorOf|Sharon', 2349) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
-
-INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('Kyle|isAncestorOf|NorthParkHigh then NorthParkHigh|isAncestorOf|Shelly', 'south-park', 'Kyle|isAncestorOf|NorthParkHigh', 'NorthParkHigh|isAncestorOf|Shelly', 'Kyle|isAncestorOf|Shelly', 2350) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
-
-INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('Kyle|isAncestorOf|NorthParkHigh then NorthParkHigh|isAncestorOf|SouthParkElementary', 'south-park', 'Kyle|isAncestorOf|NorthParkHigh', 'NorthParkHigh|isAncestorOf|SouthParkElementary', 'Kyle|isAncestorOf|SouthParkElementary', 2352) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
-
-INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('SouthParkElementary|isAncestorOf|Marvin then Marvin|isAncestorOf|Randy', 'south-park', 'SouthParkElementary|isAncestorOf|Marvin', 'Marvin|isAncestorOf|Randy', 'SouthParkElementary|isAncestorOf|Randy', 2353) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
-
-INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('SouthParkElementary|isAncestorOf|Marvin then Marvin|isAncestorOf|Stan', 'south-park', 'SouthParkElementary|isAncestorOf|Marvin', 'Marvin|isAncestorOf|Stan', 'SouthParkElementary|isAncestorOf|Stan', 2354) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
-
-INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('SouthParkElementary|isAncestorOf|Marvin then Marvin|isAncestorOf|Sharon', 'south-park', 'SouthParkElementary|isAncestorOf|Marvin', 'Marvin|isAncestorOf|Sharon', 'SouthParkElementary|isAncestorOf|Sharon', 2355) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
-
-INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('SouthParkElementary|isAncestorOf|Marvin then Marvin|isAncestorOf|Shelly', 'south-park', 'SouthParkElementary|isAncestorOf|Marvin', 'Marvin|isAncestorOf|Shelly', 'SouthParkElementary|isAncestorOf|Shelly', 2356) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
-
-INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('SouthParkElementary|isAncestorOf|Marvin then Marvin|isAncestorOf|Kyle', 'south-park', 'SouthParkElementary|isAncestorOf|Marvin', 'Marvin|isAncestorOf|Kyle', 'SouthParkElementary|isAncestorOf|Kyle', 2357) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
-
-INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('SouthParkElementary|isAncestorOf|Marvin then Marvin|isAncestorOf|NorthParkHigh', 'south-park', 'SouthParkElementary|isAncestorOf|Marvin', 'Marvin|isAncestorOf|NorthParkHigh', 'SouthParkElementary|isAncestorOf|NorthParkHigh', 2359) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
-
-INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('SouthParkElementary|isAncestorOf|Randy then Randy|isAncestorOf|Marvin', 'south-park', 'SouthParkElementary|isAncestorOf|Randy', 'Randy|isAncestorOf|Marvin', 'SouthParkElementary|isAncestorOf|Marvin', 2416) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
-
-INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('SouthParkElementary|isAncestorOf|Randy then Randy|isAncestorOf|Stan', 'south-park', 'SouthParkElementary|isAncestorOf|Randy', 'Randy|isAncestorOf|Stan', 'SouthParkElementary|isAncestorOf|Stan', 2417) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
-
-INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('SouthParkElementary|isAncestorOf|Randy then Randy|isAncestorOf|Sharon', 'south-park', 'SouthParkElementary|isAncestorOf|Randy', 'Randy|isAncestorOf|Sharon', 'SouthParkElementary|isAncestorOf|Sharon', 2418) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
-
-INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('SouthParkElementary|isAncestorOf|Randy then Randy|isAncestorOf|Shelly', 'south-park', 'SouthParkElementary|isAncestorOf|Randy', 'Randy|isAncestorOf|Shelly', 'SouthParkElementary|isAncestorOf|Shelly', 2419) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
-
-INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('SouthParkElementary|isAncestorOf|Randy then Randy|isAncestorOf|Kyle', 'south-park', 'SouthParkElementary|isAncestorOf|Randy', 'Randy|isAncestorOf|Kyle', 'SouthParkElementary|isAncestorOf|Kyle', 2420) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
-
-INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('SouthParkElementary|isAncestorOf|Randy then Randy|isAncestorOf|NorthParkHigh', 'south-park', 'SouthParkElementary|isAncestorOf|Randy', 'Randy|isAncestorOf|NorthParkHigh', 'SouthParkElementary|isAncestorOf|NorthParkHigh', 2422) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
-
-INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('SouthParkElementary|isAncestorOf|Stan then Stan|isAncestorOf|Marvin', 'south-park', 'SouthParkElementary|isAncestorOf|Stan', 'Stan|isAncestorOf|Marvin', 'SouthParkElementary|isAncestorOf|Marvin', 2479) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
-
-INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('SouthParkElementary|isAncestorOf|Stan then Stan|isAncestorOf|Randy', 'south-park', 'SouthParkElementary|isAncestorOf|Stan', 'Stan|isAncestorOf|Randy', 'SouthParkElementary|isAncestorOf|Randy', 2480) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
-
-INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('SouthParkElementary|isAncestorOf|Stan then Stan|isAncestorOf|Sharon', 'south-park', 'SouthParkElementary|isAncestorOf|Stan', 'Stan|isAncestorOf|Sharon', 'SouthParkElementary|isAncestorOf|Sharon', 2481) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
-
-INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('SouthParkElementary|isAncestorOf|Stan then Stan|isAncestorOf|Shelly', 'south-park', 'SouthParkElementary|isAncestorOf|Stan', 'Stan|isAncestorOf|Shelly', 'SouthParkElementary|isAncestorOf|Shelly', 2482) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
-
-INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('SouthParkElementary|isAncestorOf|Stan then Stan|isAncestorOf|Kyle', 'south-park', 'SouthParkElementary|isAncestorOf|Stan', 'Stan|isAncestorOf|Kyle', 'SouthParkElementary|isAncestorOf|Kyle', 2483) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
-
-INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('SouthParkElementary|isAncestorOf|Stan then Stan|isAncestorOf|NorthParkHigh', 'south-park', 'SouthParkElementary|isAncestorOf|Stan', 'Stan|isAncestorOf|NorthParkHigh', 'SouthParkElementary|isAncestorOf|NorthParkHigh', 2485) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
-
-INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('SouthParkElementary|isAncestorOf|Sharon then Sharon|isAncestorOf|Marvin', 'south-park', 'SouthParkElementary|isAncestorOf|Sharon', 'Sharon|isAncestorOf|Marvin', 'SouthParkElementary|isAncestorOf|Marvin', 2542) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
-
-INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('SouthParkElementary|isAncestorOf|Sharon then Sharon|isAncestorOf|Randy', 'south-park', 'SouthParkElementary|isAncestorOf|Sharon', 'Sharon|isAncestorOf|Randy', 'SouthParkElementary|isAncestorOf|Randy', 2543) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
-
-INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('SouthParkElementary|isAncestorOf|Sharon then Sharon|isAncestorOf|Stan', 'south-park', 'SouthParkElementary|isAncestorOf|Sharon', 'Sharon|isAncestorOf|Stan', 'SouthParkElementary|isAncestorOf|Stan', 2544) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
-
-INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('SouthParkElementary|isAncestorOf|Sharon then Sharon|isAncestorOf|Shelly', 'south-park', 'SouthParkElementary|isAncestorOf|Sharon', 'Sharon|isAncestorOf|Shelly', 'SouthParkElementary|isAncestorOf|Shelly', 2545) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
-
-INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('SouthParkElementary|isAncestorOf|Sharon then Sharon|isAncestorOf|Kyle', 'south-park', 'SouthParkElementary|isAncestorOf|Sharon', 'Sharon|isAncestorOf|Kyle', 'SouthParkElementary|isAncestorOf|Kyle', 2546) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
-
-INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('SouthParkElementary|isAncestorOf|Sharon then Sharon|isAncestorOf|NorthParkHigh', 'south-park', 'SouthParkElementary|isAncestorOf|Sharon', 'Sharon|isAncestorOf|NorthParkHigh', 'SouthParkElementary|isAncestorOf|NorthParkHigh', 2548) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
-
-INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('SouthParkElementary|isAncestorOf|Shelly then Shelly|isAncestorOf|Marvin', 'south-park', 'SouthParkElementary|isAncestorOf|Shelly', 'Shelly|isAncestorOf|Marvin', 'SouthParkElementary|isAncestorOf|Marvin', 2605) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
-
-INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('SouthParkElementary|isAncestorOf|Shelly then Shelly|isAncestorOf|Randy', 'south-park', 'SouthParkElementary|isAncestorOf|Shelly', 'Shelly|isAncestorOf|Randy', 'SouthParkElementary|isAncestorOf|Randy', 2606) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
-
-INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('SouthParkElementary|isAncestorOf|Shelly then Shelly|isAncestorOf|Stan', 'south-park', 'SouthParkElementary|isAncestorOf|Shelly', 'Shelly|isAncestorOf|Stan', 'SouthParkElementary|isAncestorOf|Stan', 2607) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
-
-INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('SouthParkElementary|isAncestorOf|Shelly then Shelly|isAncestorOf|Sharon', 'south-park', 'SouthParkElementary|isAncestorOf|Shelly', 'Shelly|isAncestorOf|Sharon', 'SouthParkElementary|isAncestorOf|Sharon', 2608) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
-
-INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('SouthParkElementary|isAncestorOf|Shelly then Shelly|isAncestorOf|Kyle', 'south-park', 'SouthParkElementary|isAncestorOf|Shelly', 'Shelly|isAncestorOf|Kyle', 'SouthParkElementary|isAncestorOf|Kyle', 2609) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
-
-INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('SouthParkElementary|isAncestorOf|Shelly then Shelly|isAncestorOf|NorthParkHigh', 'south-park', 'SouthParkElementary|isAncestorOf|Shelly', 'Shelly|isAncestorOf|NorthParkHigh', 'SouthParkElementary|isAncestorOf|NorthParkHigh', 2611) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
-
-INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('SouthParkElementary|isAncestorOf|Kyle then Kyle|isAncestorOf|Marvin', 'south-park', 'SouthParkElementary|isAncestorOf|Kyle', 'Kyle|isAncestorOf|Marvin', 'SouthParkElementary|isAncestorOf|Marvin', 2668) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
-
-INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('SouthParkElementary|isAncestorOf|Kyle then Kyle|isAncestorOf|Randy', 'south-park', 'SouthParkElementary|isAncestorOf|Kyle', 'Kyle|isAncestorOf|Randy', 'SouthParkElementary|isAncestorOf|Randy', 2669) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
-
-INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('SouthParkElementary|isAncestorOf|Kyle then Kyle|isAncestorOf|Stan', 'south-park', 'SouthParkElementary|isAncestorOf|Kyle', 'Kyle|isAncestorOf|Stan', 'SouthParkElementary|isAncestorOf|Stan', 2670) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
-
-INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('SouthParkElementary|isAncestorOf|Kyle then Kyle|isAncestorOf|Sharon', 'south-park', 'SouthParkElementary|isAncestorOf|Kyle', 'Kyle|isAncestorOf|Sharon', 'SouthParkElementary|isAncestorOf|Sharon', 2671) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
-
-INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('SouthParkElementary|isAncestorOf|Kyle then Kyle|isAncestorOf|Shelly', 'south-park', 'SouthParkElementary|isAncestorOf|Kyle', 'Kyle|isAncestorOf|Shelly', 'SouthParkElementary|isAncestorOf|Shelly', 2672) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
-
-INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('SouthParkElementary|isAncestorOf|Kyle then Kyle|isAncestorOf|NorthParkHigh', 'south-park', 'SouthParkElementary|isAncestorOf|Kyle', 'Kyle|isAncestorOf|NorthParkHigh', 'SouthParkElementary|isAncestorOf|NorthParkHigh', 2674) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
-
-INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('SouthParkElementary|isAncestorOf|NorthParkHigh then NorthParkHigh|isAncestorOf|Marvin', 'south-park', 'SouthParkElementary|isAncestorOf|NorthParkHigh', 'NorthParkHigh|isAncestorOf|Marvin', 'SouthParkElementary|isAncestorOf|Marvin', 2738) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
-
-INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('SouthParkElementary|isAncestorOf|NorthParkHigh then NorthParkHigh|isAncestorOf|Randy', 'south-park', 'SouthParkElementary|isAncestorOf|NorthParkHigh', 'NorthParkHigh|isAncestorOf|Randy', 'SouthParkElementary|isAncestorOf|Randy', 2739) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
-
-INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('SouthParkElementary|isAncestorOf|NorthParkHigh then NorthParkHigh|isAncestorOf|Stan', 'south-park', 'SouthParkElementary|isAncestorOf|NorthParkHigh', 'NorthParkHigh|isAncestorOf|Stan', 'SouthParkElementary|isAncestorOf|Stan', 2740) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
-
-INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('SouthParkElementary|isAncestorOf|NorthParkHigh then NorthParkHigh|isAncestorOf|Sharon', 'south-park', 'SouthParkElementary|isAncestorOf|NorthParkHigh', 'NorthParkHigh|isAncestorOf|Sharon', 'SouthParkElementary|isAncestorOf|Sharon', 2741) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
-
-INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('SouthParkElementary|isAncestorOf|NorthParkHigh then NorthParkHigh|isAncestorOf|Shelly', 'south-park', 'SouthParkElementary|isAncestorOf|NorthParkHigh', 'NorthParkHigh|isAncestorOf|Shelly', 'SouthParkElementary|isAncestorOf|Shelly', 2742) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
-
-INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('SouthParkElementary|isAncestorOf|NorthParkHigh then NorthParkHigh|isAncestorOf|Kyle', 'south-park', 'SouthParkElementary|isAncestorOf|NorthParkHigh', 'NorthParkHigh|isAncestorOf|Kyle', 'SouthParkElementary|isAncestorOf|Kyle', 2743) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
-
-INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('NorthParkHigh|isAncestorOf|Marvin then Marvin|isAncestorOf|Randy', 'south-park', 'NorthParkHigh|isAncestorOf|Marvin', 'Marvin|isAncestorOf|Randy', 'NorthParkHigh|isAncestorOf|Randy', 2745) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
-
-INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('NorthParkHigh|isAncestorOf|Marvin then Marvin|isAncestorOf|Stan', 'south-park', 'NorthParkHigh|isAncestorOf|Marvin', 'Marvin|isAncestorOf|Stan', 'NorthParkHigh|isAncestorOf|Stan', 2746) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
-
-INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('NorthParkHigh|isAncestorOf|Marvin then Marvin|isAncestorOf|Sharon', 'south-park', 'NorthParkHigh|isAncestorOf|Marvin', 'Marvin|isAncestorOf|Sharon', 'NorthParkHigh|isAncestorOf|Sharon', 2747) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
-
-INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('NorthParkHigh|isAncestorOf|Marvin then Marvin|isAncestorOf|Shelly', 'south-park', 'NorthParkHigh|isAncestorOf|Marvin', 'Marvin|isAncestorOf|Shelly', 'NorthParkHigh|isAncestorOf|Shelly', 2748) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
-
-INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('NorthParkHigh|isAncestorOf|Marvin then Marvin|isAncestorOf|Kyle', 'south-park', 'NorthParkHigh|isAncestorOf|Marvin', 'Marvin|isAncestorOf|Kyle', 'NorthParkHigh|isAncestorOf|Kyle', 2749) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
-
-INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('NorthParkHigh|isAncestorOf|Marvin then Marvin|isAncestorOf|SouthParkElementary', 'south-park', 'NorthParkHigh|isAncestorOf|Marvin', 'Marvin|isAncestorOf|SouthParkElementary', 'NorthParkHigh|isAncestorOf|SouthParkElementary', 2750) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
-
-INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('NorthParkHigh|isAncestorOf|Randy then Randy|isAncestorOf|Marvin', 'south-park', 'NorthParkHigh|isAncestorOf|Randy', 'Randy|isAncestorOf|Marvin', 'NorthParkHigh|isAncestorOf|Marvin', 2808) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
-
-INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('NorthParkHigh|isAncestorOf|Randy then Randy|isAncestorOf|Stan', 'south-park', 'NorthParkHigh|isAncestorOf|Randy', 'Randy|isAncestorOf|Stan', 'NorthParkHigh|isAncestorOf|Stan', 2809) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
-
-INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('NorthParkHigh|isAncestorOf|Randy then Randy|isAncestorOf|Sharon', 'south-park', 'NorthParkHigh|isAncestorOf|Randy', 'Randy|isAncestorOf|Sharon', 'NorthParkHigh|isAncestorOf|Sharon', 2810) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
-
-INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('NorthParkHigh|isAncestorOf|Randy then Randy|isAncestorOf|Shelly', 'south-park', 'NorthParkHigh|isAncestorOf|Randy', 'Randy|isAncestorOf|Shelly', 'NorthParkHigh|isAncestorOf|Shelly', 2811) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
-
-INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('NorthParkHigh|isAncestorOf|Randy then Randy|isAncestorOf|Kyle', 'south-park', 'NorthParkHigh|isAncestorOf|Randy', 'Randy|isAncestorOf|Kyle', 'NorthParkHigh|isAncestorOf|Kyle', 2812) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
-
-INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('NorthParkHigh|isAncestorOf|Randy then Randy|isAncestorOf|SouthParkElementary', 'south-park', 'NorthParkHigh|isAncestorOf|Randy', 'Randy|isAncestorOf|SouthParkElementary', 'NorthParkHigh|isAncestorOf|SouthParkElementary', 2813) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
-
-INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('NorthParkHigh|isAncestorOf|Stan then Stan|isAncestorOf|Marvin', 'south-park', 'NorthParkHigh|isAncestorOf|Stan', 'Stan|isAncestorOf|Marvin', 'NorthParkHigh|isAncestorOf|Marvin', 2871) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
-
-INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('NorthParkHigh|isAncestorOf|Stan then Stan|isAncestorOf|Randy', 'south-park', 'NorthParkHigh|isAncestorOf|Stan', 'Stan|isAncestorOf|Randy', 'NorthParkHigh|isAncestorOf|Randy', 2872) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
-
-INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('NorthParkHigh|isAncestorOf|Stan then Stan|isAncestorOf|Sharon', 'south-park', 'NorthParkHigh|isAncestorOf|Stan', 'Stan|isAncestorOf|Sharon', 'NorthParkHigh|isAncestorOf|Sharon', 2873) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
-
-INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('NorthParkHigh|isAncestorOf|Stan then Stan|isAncestorOf|Shelly', 'south-park', 'NorthParkHigh|isAncestorOf|Stan', 'Stan|isAncestorOf|Shelly', 'NorthParkHigh|isAncestorOf|Shelly', 2874) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
-
-INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('NorthParkHigh|isAncestorOf|Stan then Stan|isAncestorOf|Kyle', 'south-park', 'NorthParkHigh|isAncestorOf|Stan', 'Stan|isAncestorOf|Kyle', 'NorthParkHigh|isAncestorOf|Kyle', 2875) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
-
-INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('NorthParkHigh|isAncestorOf|Stan then Stan|isAncestorOf|SouthParkElementary', 'south-park', 'NorthParkHigh|isAncestorOf|Stan', 'Stan|isAncestorOf|SouthParkElementary', 'NorthParkHigh|isAncestorOf|SouthParkElementary', 2876) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
-
-INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('NorthParkHigh|isAncestorOf|Sharon then Sharon|isAncestorOf|Marvin', 'south-park', 'NorthParkHigh|isAncestorOf|Sharon', 'Sharon|isAncestorOf|Marvin', 'NorthParkHigh|isAncestorOf|Marvin', 2934) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
-
-INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('NorthParkHigh|isAncestorOf|Sharon then Sharon|isAncestorOf|Randy', 'south-park', 'NorthParkHigh|isAncestorOf|Sharon', 'Sharon|isAncestorOf|Randy', 'NorthParkHigh|isAncestorOf|Randy', 2935) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
-
-INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('NorthParkHigh|isAncestorOf|Sharon then Sharon|isAncestorOf|Stan', 'south-park', 'NorthParkHigh|isAncestorOf|Sharon', 'Sharon|isAncestorOf|Stan', 'NorthParkHigh|isAncestorOf|Stan', 2936) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
-
-INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('NorthParkHigh|isAncestorOf|Sharon then Sharon|isAncestorOf|Shelly', 'south-park', 'NorthParkHigh|isAncestorOf|Sharon', 'Sharon|isAncestorOf|Shelly', 'NorthParkHigh|isAncestorOf|Shelly', 2937) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
-
-INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('NorthParkHigh|isAncestorOf|Sharon then Sharon|isAncestorOf|Kyle', 'south-park', 'NorthParkHigh|isAncestorOf|Sharon', 'Sharon|isAncestorOf|Kyle', 'NorthParkHigh|isAncestorOf|Kyle', 2938) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
-
-INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('NorthParkHigh|isAncestorOf|Sharon then Sharon|isAncestorOf|SouthParkElementary', 'south-park', 'NorthParkHigh|isAncestorOf|Sharon', 'Sharon|isAncestorOf|SouthParkElementary', 'NorthParkHigh|isAncestorOf|SouthParkElementary', 2939) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
-
-INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('NorthParkHigh|isAncestorOf|Shelly then Shelly|isAncestorOf|Marvin', 'south-park', 'NorthParkHigh|isAncestorOf|Shelly', 'Shelly|isAncestorOf|Marvin', 'NorthParkHigh|isAncestorOf|Marvin', 2997) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
-
-INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('NorthParkHigh|isAncestorOf|Shelly then Shelly|isAncestorOf|Randy', 'south-park', 'NorthParkHigh|isAncestorOf|Shelly', 'Shelly|isAncestorOf|Randy', 'NorthParkHigh|isAncestorOf|Randy', 2998) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
-
-INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('NorthParkHigh|isAncestorOf|Shelly then Shelly|isAncestorOf|Stan', 'south-park', 'NorthParkHigh|isAncestorOf|Shelly', 'Shelly|isAncestorOf|Stan', 'NorthParkHigh|isAncestorOf|Stan', 2999) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
-
-INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('NorthParkHigh|isAncestorOf|Shelly then Shelly|isAncestorOf|Sharon', 'south-park', 'NorthParkHigh|isAncestorOf|Shelly', 'Shelly|isAncestorOf|Sharon', 'NorthParkHigh|isAncestorOf|Sharon', 3000) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
-
-INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('NorthParkHigh|isAncestorOf|Shelly then Shelly|isAncestorOf|Kyle', 'south-park', 'NorthParkHigh|isAncestorOf|Shelly', 'Shelly|isAncestorOf|Kyle', 'NorthParkHigh|isAncestorOf|Kyle', 3001) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
-
-INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('NorthParkHigh|isAncestorOf|Shelly then Shelly|isAncestorOf|SouthParkElementary', 'south-park', 'NorthParkHigh|isAncestorOf|Shelly', 'Shelly|isAncestorOf|SouthParkElementary', 'NorthParkHigh|isAncestorOf|SouthParkElementary', 3002) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
-
-INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('NorthParkHigh|isAncestorOf|Kyle then Kyle|isAncestorOf|Marvin', 'south-park', 'NorthParkHigh|isAncestorOf|Kyle', 'Kyle|isAncestorOf|Marvin', 'NorthParkHigh|isAncestorOf|Marvin', 3060) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
-
-INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('NorthParkHigh|isAncestorOf|Kyle then Kyle|isAncestorOf|Randy', 'south-park', 'NorthParkHigh|isAncestorOf|Kyle', 'Kyle|isAncestorOf|Randy', 'NorthParkHigh|isAncestorOf|Randy', 3061) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
-
-INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('NorthParkHigh|isAncestorOf|Kyle then Kyle|isAncestorOf|Stan', 'south-park', 'NorthParkHigh|isAncestorOf|Kyle', 'Kyle|isAncestorOf|Stan', 'NorthParkHigh|isAncestorOf|Stan', 3062) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
-
-INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('NorthParkHigh|isAncestorOf|Kyle then Kyle|isAncestorOf|Sharon', 'south-park', 'NorthParkHigh|isAncestorOf|Kyle', 'Kyle|isAncestorOf|Sharon', 'NorthParkHigh|isAncestorOf|Sharon', 3063) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
-
-INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('NorthParkHigh|isAncestorOf|Kyle then Kyle|isAncestorOf|Shelly', 'south-park', 'NorthParkHigh|isAncestorOf|Kyle', 'Kyle|isAncestorOf|Shelly', 'NorthParkHigh|isAncestorOf|Shelly', 3064) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
-
-INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('NorthParkHigh|isAncestorOf|Kyle then Kyle|isAncestorOf|SouthParkElementary', 'south-park', 'NorthParkHigh|isAncestorOf|Kyle', 'Kyle|isAncestorOf|SouthParkElementary', 'NorthParkHigh|isAncestorOf|SouthParkElementary', 3065) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
-
-INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('NorthParkHigh|isAncestorOf|SouthParkElementary then SouthParkElementary|isAncestorOf|Marvin', 'south-park', 'NorthParkHigh|isAncestorOf|SouthParkElementary', 'SouthParkElementary|isAncestorOf|Marvin', 'NorthParkHigh|isAncestorOf|Marvin', 3123) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
-
-INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('NorthParkHigh|isAncestorOf|SouthParkElementary then SouthParkElementary|isAncestorOf|Randy', 'south-park', 'NorthParkHigh|isAncestorOf|SouthParkElementary', 'SouthParkElementary|isAncestorOf|Randy', 'NorthParkHigh|isAncestorOf|Randy', 3124) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
-
-INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('NorthParkHigh|isAncestorOf|SouthParkElementary then SouthParkElementary|isAncestorOf|Stan', 'south-park', 'NorthParkHigh|isAncestorOf|SouthParkElementary', 'SouthParkElementary|isAncestorOf|Stan', 'NorthParkHigh|isAncestorOf|Stan', 3125) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
-
-INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('NorthParkHigh|isAncestorOf|SouthParkElementary then SouthParkElementary|isAncestorOf|Sharon', 'south-park', 'NorthParkHigh|isAncestorOf|SouthParkElementary', 'SouthParkElementary|isAncestorOf|Sharon', 'NorthParkHigh|isAncestorOf|Sharon', 3126) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
-
-INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('NorthParkHigh|isAncestorOf|SouthParkElementary then SouthParkElementary|isAncestorOf|Shelly', 'south-park', 'NorthParkHigh|isAncestorOf|SouthParkElementary', 'SouthParkElementary|isAncestorOf|Shelly', 'NorthParkHigh|isAncestorOf|Shelly', 3127) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
-
-INSERT INTO ancestry_paths (ancestry_path_id, reasoning, upper, lower, whole, path_number)
-VALUES ('NorthParkHigh|isAncestorOf|SouthParkElementary then SouthParkElementary|isAncestorOf|Kyle', 'south-park', 'NorthParkHigh|isAncestorOf|SouthParkElementary', 'SouthParkElementary|isAncestorOf|Kyle', 'NorthParkHigh|isAncestorOf|Kyle', 3128) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
+VALUES ('SouthParkElementary|isAncestorOf|Kyle then Kyle|isAncestorOf|Shelly', 'south-park', 'SouthParkElementary|isAncestorOf|Kyle', 'Kyle|isAncestorOf|Shelly', 'SouthParkElementary|isAncestorOf|Shelly', 894) ON CONFLICT (ancestry_path_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, upper = EXCLUDED.upper, lower = EXCLUDED.lower, whole = EXCLUDED.whole, path_number = EXCLUDED.path_number;
 
 -- ----------------------------------------------------------------------------
 -- GradeLevelRecords: Every grade level stated for an individual, kept when a later one replaces it: her page keeps one current grade. Which one is in effect is time (which was stated last); a record can also be switched off.
@@ -1333,37 +589,7 @@ VALUES ('Stan|hasRole|9', 'south-park', 'Stan', 'Student', 9, TRUE) ON CONFLICT 
 -- OtherFacts: Stated facts of her ontology that this model has no table or column for: a property nobody has modelled yet, a second age, a fact about a class. They are carried word for word, counted as stated, and go back to her ontology unchanged; no rule here reads them. Give a property a column or a table (and a FactPatterns row) and its facts move there.
 -- ----------------------------------------------------------------------------
 INSERT INTO other_facts (other_fact_id, reasoning, subject, property, object_text, stated_seq)
-VALUES ('Stan|isSiblingOf|Shelly', 'south-park', 'Stan', 'isSiblingOf', 'Shelly', 12) ON CONFLICT (other_fact_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, subject = EXCLUDED.subject, property = EXCLUDED.property, object_text = EXCLUDED.object_text, stated_seq = EXCLUDED.stated_seq;
-
-INSERT INTO other_facts (other_fact_id, reasoning, subject, property, object_text, stated_seq)
 VALUES ('Shelly|isJuggler|true', 'south-park', 'Shelly', 'isJuggler', 'true', 13) ON CONFLICT (other_fact_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, subject = EXCLUDED.subject, property = EXCLUDED.property, object_text = EXCLUDED.object_text, stated_seq = EXCLUDED.stated_seq;
-
-INSERT INTO other_facts (other_fact_id, reasoning, subject, property, object_text, stated_seq)
-VALUES ('Stan|hasFavoriteColor|royalblue', 'south-park', 'Stan', 'hasFavoriteColor', 'royalblue', 14) ON CONFLICT (other_fact_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, subject = EXCLUDED.subject, property = EXCLUDED.property, object_text = EXCLUDED.object_text, stated_seq = EXCLUDED.stated_seq;
-
-INSERT INTO other_facts (other_fact_id, reasoning, subject, property, object_text, stated_seq)
-VALUES ('Kyle|hasFavoriteColor|green', 'south-park', 'Kyle', 'hasFavoriteColor', 'green', 15) ON CONFLICT (other_fact_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, subject = EXCLUDED.subject, property = EXCLUDED.property, object_text = EXCLUDED.object_text, stated_seq = EXCLUDED.stated_seq;
-
-INSERT INTO other_facts (other_fact_id, reasoning, subject, property, object_text, stated_seq)
-VALUES ('Shelly|hasFavoriteColor|hotpink', 'south-park', 'Shelly', 'hasFavoriteColor', 'hotpink', 16) ON CONFLICT (other_fact_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, subject = EXCLUDED.subject, property = EXCLUDED.property, object_text = EXCLUDED.object_text, stated_seq = EXCLUDED.stated_seq;
-
-INSERT INTO other_facts (other_fact_id, reasoning, subject, property, object_text, stated_seq)
-VALUES ('Marvin|hasAddress|101 Main St', 'south-park', 'Marvin', 'hasAddress', '101 Main St', 17) ON CONFLICT (other_fact_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, subject = EXCLUDED.subject, property = EXCLUDED.property, object_text = EXCLUDED.object_text, stated_seq = EXCLUDED.stated_seq;
-
-INSERT INTO other_facts (other_fact_id, reasoning, subject, property, object_text, stated_seq)
-VALUES ('Randy|hasAddress|102 Main St', 'south-park', 'Randy', 'hasAddress', '102 Main St', 18) ON CONFLICT (other_fact_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, subject = EXCLUDED.subject, property = EXCLUDED.property, object_text = EXCLUDED.object_text, stated_seq = EXCLUDED.stated_seq;
-
-INSERT INTO other_facts (other_fact_id, reasoning, subject, property, object_text, stated_seq)
-VALUES ('Sharon|hasAddress|102 Main St', 'south-park', 'Sharon', 'hasAddress', '102 Main St', 19) ON CONFLICT (other_fact_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, subject = EXCLUDED.subject, property = EXCLUDED.property, object_text = EXCLUDED.object_text, stated_seq = EXCLUDED.stated_seq;
-
-INSERT INTO other_facts (other_fact_id, reasoning, subject, property, object_text, stated_seq)
-VALUES ('Stan|hasAddress|102 Main St', 'south-park', 'Stan', 'hasAddress', '102 Main St', 20) ON CONFLICT (other_fact_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, subject = EXCLUDED.subject, property = EXCLUDED.property, object_text = EXCLUDED.object_text, stated_seq = EXCLUDED.stated_seq;
-
-INSERT INTO other_facts (other_fact_id, reasoning, subject, property, object_text, stated_seq)
-VALUES ('Shelly|hasAddress|102 Main St', 'south-park', 'Shelly', 'hasAddress', '102 Main St', 21) ON CONFLICT (other_fact_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, subject = EXCLUDED.subject, property = EXCLUDED.property, object_text = EXCLUDED.object_text, stated_seq = EXCLUDED.stated_seq;
-
-INSERT INTO other_facts (other_fact_id, reasoning, subject, property, object_text, stated_seq)
-VALUES ('Kyle|hasAddress|103 Main St', 'south-park', 'Kyle', 'hasAddress', '103 Main St', 22) ON CONFLICT (other_fact_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, subject = EXCLUDED.subject, property = EXCLUDED.property, object_text = EXCLUDED.object_text, stated_seq = EXCLUDED.stated_seq;
 
 -- ----------------------------------------------------------------------------
 -- OtherProperties: Her properties that no FactPatterns row gives a table or a column: a property added in her ontology or its concept form (favoriteColor, say). Each is a row here, as her Properties table has it, so this model can say whatever her ontology can; the values stated with it are OtherFacts. The rows follow her ontology (it is where a property is added, renamed or removed). Give a property a column or a table and a FactPatterns row, and it leaves this table.
@@ -1399,7 +625,7 @@ INSERT INTO property_definitions (property_definition_id, reasoning, label, is_d
 VALUES ('attends', 'south-park', 'attends', TRUE, 'school', 5) ON CONFLICT (property_definition_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, label = EXCLUDED.label, is_defined = EXCLUDED.is_defined, pick_group = EXCLUDED.pick_group, sort_order = EXCLUDED.sort_order;
 
 INSERT INTO property_definitions (property_definition_id, reasoning, label, is_defined, pick_group, sort_order)
-VALUES ('hasAge', 'south-park', 'has age', TRUE, 'person', 6) ON CONFLICT (property_definition_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, label = EXCLUDED.label, is_defined = EXCLUDED.is_defined, pick_group = EXCLUDED.pick_group, sort_order = EXCLUDED.sort_order;
+VALUES ('hasAge', 'south-park', 'has age', FALSE, 'person', 6) ON CONFLICT (property_definition_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, label = EXCLUDED.label, is_defined = EXCLUDED.is_defined, pick_group = EXCLUDED.pick_group, sort_order = EXCLUDED.sort_order;
 
 INSERT INTO property_definitions (property_definition_id, reasoning, label, is_defined, pick_group, sort_order)
 VALUES ('hasGradeLevel', 'south-park', 'has grade level', TRUE, 'school', 7) ON CONFLICT (property_definition_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, label = EXCLUDED.label, is_defined = EXCLUDED.is_defined, pick_group = EXCLUDED.pick_group, sort_order = EXCLUDED.sort_order;
@@ -1408,25 +634,25 @@ INSERT INTO property_definitions (property_definition_id, reasoning, label, is_d
 VALUES ('hasRole', 'south-park', 'has role', TRUE, 'school', 8) ON CONFLICT (property_definition_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, label = EXCLUDED.label, is_defined = EXCLUDED.is_defined, pick_group = EXCLUDED.pick_group, sort_order = EXCLUDED.sort_order;
 
 INSERT INTO property_definitions (property_definition_id, reasoning, label, is_defined, pick_group, sort_order)
-VALUES ('isGrandparentOf', 'south-park', 'is grandparent of', TRUE, 'family', 9) ON CONFLICT (property_definition_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, label = EXCLUDED.label, is_defined = EXCLUDED.is_defined, pick_group = EXCLUDED.pick_group, sort_order = EXCLUDED.sort_order;
+VALUES ('isGrandparentOf', 'south-park', 'is grandparent of', FALSE, 'family', 9) ON CONFLICT (property_definition_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, label = EXCLUDED.label, is_defined = EXCLUDED.is_defined, pick_group = EXCLUDED.pick_group, sort_order = EXCLUDED.sort_order;
 
 INSERT INTO property_definitions (property_definition_id, reasoning, label, is_defined, pick_group, sort_order)
 VALUES ('isA', 'south-park', 'is a', TRUE, 'school', 10) ON CONFLICT (property_definition_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, label = EXCLUDED.label, is_defined = EXCLUDED.is_defined, pick_group = EXCLUDED.pick_group, sort_order = EXCLUDED.sort_order;
 
 INSERT INTO property_definitions (property_definition_id, reasoning, label, is_defined, pick_group, sort_order)
-VALUES ('isAncestorOf', 'south-park', 'is ancestor of', TRUE, 'family', 11) ON CONFLICT (property_definition_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, label = EXCLUDED.label, is_defined = EXCLUDED.is_defined, pick_group = EXCLUDED.pick_group, sort_order = EXCLUDED.sort_order;
+VALUES ('isAncestorOf', 'south-park', 'is ancestor of', FALSE, 'family', 11) ON CONFLICT (property_definition_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, label = EXCLUDED.label, is_defined = EXCLUDED.is_defined, pick_group = EXCLUDED.pick_group, sort_order = EXCLUDED.sort_order;
 
 INSERT INTO property_definitions (property_definition_id, reasoning, label, is_defined, pick_group, sort_order)
-VALUES ('hasFavoriteColor', 'south-park', 'has favorite color', TRUE, 'person', 12) ON CONFLICT (property_definition_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, label = EXCLUDED.label, is_defined = EXCLUDED.is_defined, pick_group = EXCLUDED.pick_group, sort_order = EXCLUDED.sort_order;
+VALUES ('hasFavoriteColor', 'south-park', 'has favorite color', FALSE, 'person', 12) ON CONFLICT (property_definition_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, label = EXCLUDED.label, is_defined = EXCLUDED.is_defined, pick_group = EXCLUDED.pick_group, sort_order = EXCLUDED.sort_order;
 
 INSERT INTO property_definitions (property_definition_id, reasoning, label, is_defined, pick_group, sort_order)
-VALUES ('hasAddress', 'south-park', 'has address', TRUE, 'person', 13) ON CONFLICT (property_definition_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, label = EXCLUDED.label, is_defined = EXCLUDED.is_defined, pick_group = EXCLUDED.pick_group, sort_order = EXCLUDED.sort_order;
+VALUES ('hasAddress', 'south-park', 'has address', FALSE, 'person', 13) ON CONFLICT (property_definition_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, label = EXCLUDED.label, is_defined = EXCLUDED.is_defined, pick_group = EXCLUDED.pick_group, sort_order = EXCLUDED.sort_order;
 
 INSERT INTO property_definitions (property_definition_id, reasoning, label, is_defined, pick_group, sort_order)
 VALUES ('isJuggler', 'south-park', 'is juggler', TRUE, 'person', 14) ON CONFLICT (property_definition_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, label = EXCLUDED.label, is_defined = EXCLUDED.is_defined, pick_group = EXCLUDED.pick_group, sort_order = EXCLUDED.sort_order;
 
 INSERT INTO property_definitions (property_definition_id, reasoning, label, is_defined, pick_group, sort_order)
-VALUES ('isSiblingOf', 'south-park', 'is sibling of', TRUE, 'friends', 15) ON CONFLICT (property_definition_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, label = EXCLUDED.label, is_defined = EXCLUDED.is_defined, pick_group = EXCLUDED.pick_group, sort_order = EXCLUDED.sort_order;
+VALUES ('isSiblingOf', 'south-park', 'is sibling of', FALSE, 'friends', 15) ON CONFLICT (property_definition_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, label = EXCLUDED.label, is_defined = EXCLUDED.is_defined, pick_group = EXCLUDED.pick_group, sort_order = EXCLUDED.sort_order;
 
 -- ----------------------------------------------------------------------------
 -- PickGroups: The groups the town's pop-up sorts its picks into (a relationship, a rule and a defined class each belong to one, by their PickGroup): a new group is a row. A pick with no group (a property an AI just added) lands in Other.
@@ -1471,37 +697,37 @@ INSERT INTO pick_links (pick_link_id, from_pick, relation, to_pick, is_required)
 VALUES ('defined:isA:BigSchoolStudent|needs|defined:isA:BigSchool', 'defined:isA:BigSchoolStudent', 'needs', 'defined:isA:BigSchool', TRUE) ON CONFLICT (pick_link_id) DO UPDATE SET from_pick = EXCLUDED.from_pick, relation = EXCLUDED.relation, to_pick = EXCLUDED.to_pick, is_required = EXCLUDED.is_required;
 
 -- ----------------------------------------------------------------------------
--- StreetFeatures: Everything the street can draw, one row each, and whether it does now. The street shows what it is given: it knows how to draw friends playing, a juggler, siblings fighting, a favorite color, an address, a student's cap, a big school with its bus, an empty school, and nothing of what gives somebody a sibling or makes them a juggler. A row switched off makes the street skip that drawing (the town still holds the fact), so the street can be shown with few of its features or all. This is about the picture, not the town: Leave town and the two resets do not touch it.
+-- StreetFeatures: Everything the street can draw, one row each; whether it does now is the field of the one world row the row's SwitchField names. The street shows what it is given: it knows how to draw friends playing, a juggler, siblings fighting, a favorite color, an address, a student's cap, a big school with its bus, an empty school, and nothing of what gives somebody a sibling or makes them a juggler. A row switched off makes the street skip that drawing (the town still holds the fact), so the street can be shown with few of its features or all. The switches are the town's: an unsaved change, part of every version, and a template or a reset brings version 1's.
 -- ----------------------------------------------------------------------------
-INSERT INTO street_features (street_feature_id, reasoning, label, description, street_feature_group, sort_order)
-VALUES ('friendsPlay', 'south-park', 'Friends play at the park', 'Friends (is friend of, both ways) go to the park every afternoon, school or not, and play there together until it is time to go home. Reads the Friendships.', 'outAndAbout', 1) ON CONFLICT (street_feature_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, label = EXCLUDED.label, description = EXCLUDED.description, street_feature_group = EXCLUDED.street_feature_group, sort_order = EXCLUDED.sort_order;
+INSERT INTO street_features (street_feature_id, reasoning, label, description, street_feature_group, switch_field, sort_order)
+VALUES ('friendsPlay', 'south-park', 'Friends play at the park', 'Friends (is friend of, both ways) go to the park every afternoon, school or not, and play there together until it is time to go home. Reads the Friendships.', 'outAndAbout', 'StreetFriendsPlayIsOn', 1) ON CONFLICT (street_feature_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, label = EXCLUDED.label, description = EXCLUDED.description, street_feature_group = EXCLUDED.street_feature_group, switch_field = EXCLUDED.switch_field, sort_order = EXCLUDED.sort_order;
 
-INSERT INTO street_features (street_feature_id, reasoning, label, description, street_feature_group, sort_order)
-VALUES ('juggler', 'south-park', 'A juggler juggles', 'Whoever is a juggler (is juggler: true) goes to the spot beside the park in a clown hat and juggles three balls, and ignores their friends. Off, they are a person like any other and play with their friends.', 'outAndAbout', 2) ON CONFLICT (street_feature_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, label = EXCLUDED.label, description = EXCLUDED.description, street_feature_group = EXCLUDED.street_feature_group, sort_order = EXCLUDED.sort_order;
+INSERT INTO street_features (street_feature_id, reasoning, label, description, street_feature_group, switch_field, sort_order)
+VALUES ('juggler', 'south-park', 'A juggler juggles', 'Whoever is a juggler (is juggler: true) goes to the spot beside the park in a clown hat and juggles three balls, and ignores their friends. Off, they are a person like any other and play with their friends.', 'outAndAbout', 'StreetJugglerIsOn', 2) ON CONFLICT (street_feature_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, label = EXCLUDED.label, description = EXCLUDED.description, street_feature_group = EXCLUDED.street_feature_group, switch_field = EXCLUDED.switch_field, sort_order = EXCLUDED.sort_order;
 
-INSERT INTO street_features (street_feature_id, reasoning, label, description, street_feature_group, sort_order)
-VALUES ('siblingFights', 'south-park', 'Siblings fight at night', 'Two people of whom is sibling of is said (from either end) who live in one house fight each night: they shake in a cloud of dust and stars. Reads is sibling of.', 'outAndAbout', 3) ON CONFLICT (street_feature_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, label = EXCLUDED.label, description = EXCLUDED.description, street_feature_group = EXCLUDED.street_feature_group, sort_order = EXCLUDED.sort_order;
+INSERT INTO street_features (street_feature_id, reasoning, label, description, street_feature_group, switch_field, sort_order)
+VALUES ('siblingFights', 'south-park', 'Siblings fight at night', 'Two people of whom is sibling of is said (from either end) who live in one house fight each night: they shake in a cloud of dust and stars. Reads is sibling of.', 'outAndAbout', 'StreetSiblingFightsIsOn', 3) ON CONFLICT (street_feature_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, label = EXCLUDED.label, description = EXCLUDED.description, street_feature_group = EXCLUDED.street_feature_group, switch_field = EXCLUDED.switch_field, sort_order = EXCLUDED.sort_order;
 
-INSERT INTO street_features (street_feature_id, reasoning, label, description, street_feature_group, sort_order)
-VALUES ('favoriteColor', 'south-park', 'A favorite color rings a picture', 'A person who says a favorite color (has favorite color) has the outside of their picture in that color. Reads has favorite color.', 'whoTheyAre', 4) ON CONFLICT (street_feature_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, label = EXCLUDED.label, description = EXCLUDED.description, street_feature_group = EXCLUDED.street_feature_group, sort_order = EXCLUDED.sort_order;
+INSERT INTO street_features (street_feature_id, reasoning, label, description, street_feature_group, switch_field, sort_order)
+VALUES ('favoriteColor', 'south-park', 'A favorite color rings a picture', 'A person who says a favorite color (has favorite color) has the outside of their picture in that color. Reads has favorite color.', 'whoTheyAre', 'StreetFavoriteColorIsOn', 4) ON CONFLICT (street_feature_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, label = EXCLUDED.label, description = EXCLUDED.description, street_feature_group = EXCLUDED.street_feature_group, switch_field = EXCLUDED.switch_field, sort_order = EXCLUDED.sort_order;
 
-INSERT INTO street_features (street_feature_id, reasoning, label, description, street_feature_group, sort_order)
-VALUES ('address', 'south-park', 'A physical address is a house plate', 'A house in which somebody says an address (has address) wears it on a plate on the roof; people who say the same address live in it together, and a child who says an address of their own lives there, not with their parents. Reads has address.', 'whoTheyAre', 5) ON CONFLICT (street_feature_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, label = EXCLUDED.label, description = EXCLUDED.description, street_feature_group = EXCLUDED.street_feature_group, sort_order = EXCLUDED.sort_order;
+INSERT INTO street_features (street_feature_id, reasoning, label, description, street_feature_group, switch_field, sort_order)
+VALUES ('address', 'south-park', 'A physical address is a house plate', 'A house in which somebody says an address (has address) wears it on a plate on the roof; people who say the same address live in it together, and a child who says an address of their own lives there, not with their parents. Reads has address.', 'whoTheyAre', 'StreetAddressIsOn', 5) ON CONFLICT (street_feature_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, label = EXCLUDED.label, description = EXCLUDED.description, street_feature_group = EXCLUDED.street_feature_group, switch_field = EXCLUDED.switch_field, sort_order = EXCLUDED.sort_order;
 
-INSERT INTO street_features (street_feature_id, reasoning, label, description, street_feature_group, sort_order)
-VALUES ('studentCap', 'south-park', 'A student wears a graduation cap', 'Whoever is a Student (stated, or concluded by the Domain and range rule) wears a blue badge with a graduation cap on their picture. Reads is a Student.', 'whoTheyAre', 6) ON CONFLICT (street_feature_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, label = EXCLUDED.label, description = EXCLUDED.description, street_feature_group = EXCLUDED.street_feature_group, sort_order = EXCLUDED.sort_order;
+INSERT INTO street_features (street_feature_id, reasoning, label, description, street_feature_group, switch_field, sort_order)
+VALUES ('studentCap', 'south-park', 'A student wears a graduation cap', 'Whoever is a Student (stated, or concluded by the Domain and range rule) wears a blue badge with a graduation cap on their picture. Reads is a Student.', 'whoTheyAre', 'StreetStudentCapIsOn', 6) ON CONFLICT (street_feature_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, label = EXCLUDED.label, description = EXCLUDED.description, street_feature_group = EXCLUDED.street_feature_group, switch_field = EXCLUDED.switch_field, sort_order = EXCLUDED.sort_order;
 
-INSERT INTO street_features (street_feature_id, reasoning, label, description, street_feature_group, sort_order)
-VALUES ('bigSchool', 'south-park', 'A big school is drawn big, with the BIG sign', 'A school the town says is big (at least the big school''s number of students) is a bigger building with a parking lot and the BIG neon sign, which flickers on and out as the school grows or shrinks. Reads is a Big school.', 'schools', 7) ON CONFLICT (street_feature_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, label = EXCLUDED.label, description = EXCLUDED.description, street_feature_group = EXCLUDED.street_feature_group, sort_order = EXCLUDED.sort_order;
+INSERT INTO street_features (street_feature_id, reasoning, label, description, street_feature_group, switch_field, sort_order)
+VALUES ('bigSchool', 'south-park', 'A big school is drawn big, with the BIG sign', 'A school the town says is big (at least the big school''s number of students) is a bigger building with a parking lot and the BIG neon sign, which flickers on and out as the school grows or shrinks. Reads is a Big school.', 'schools', 'StreetBigSchoolIsOn', 7) ON CONFLICT (street_feature_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, label = EXCLUDED.label, description = EXCLUDED.description, street_feature_group = EXCLUDED.street_feature_group, switch_field = EXCLUDED.switch_field, sort_order = EXCLUDED.sort_order;
 
-INSERT INTO street_features (street_feature_id, reasoning, label, description, street_feature_group, sort_order)
-VALUES ('schoolBus', 'south-park', 'The big school''s bus', 'The bus of a big school takes its students there and back, and each of them wears a little bus badge. The bus is parked in the big school''s lot, so it runs only where the big school is drawn big. Reads who attends a big school.', 'schools', 8) ON CONFLICT (street_feature_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, label = EXCLUDED.label, description = EXCLUDED.description, street_feature_group = EXCLUDED.street_feature_group, sort_order = EXCLUDED.sort_order;
+INSERT INTO street_features (street_feature_id, reasoning, label, description, street_feature_group, switch_field, sort_order)
+VALUES ('schoolBus', 'south-park', 'The big school''s bus', 'The bus of a big school takes its students there and back, and each of them wears a little bus badge. The bus is parked in the big school''s lot, so it runs only where the big school is drawn big. Reads who attends a big school.', 'schools', 'StreetSchoolBusIsOn', 8) ON CONFLICT (street_feature_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, label = EXCLUDED.label, description = EXCLUDED.description, street_feature_group = EXCLUDED.street_feature_group, switch_field = EXCLUDED.switch_field, sort_order = EXCLUDED.sort_order;
 
-INSERT INTO street_features (street_feature_id, reasoning, label, description, street_feature_group, sort_order)
-VALUES ('emptySchool', 'south-park', 'The EMPTY sign', 'A school nobody attends (an empty building) has the EMPTY neon sign on its front and a bare playground, sand and fence with no swings, slide or seesaw, until somebody attends it; a place nothing is known about says so when pointed at. Reads is an Empty building.', 'schools', 9) ON CONFLICT (street_feature_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, label = EXCLUDED.label, description = EXCLUDED.description, street_feature_group = EXCLUDED.street_feature_group, sort_order = EXCLUDED.sort_order;
+INSERT INTO street_features (street_feature_id, reasoning, label, description, street_feature_group, switch_field, sort_order)
+VALUES ('emptySchool', 'south-park', 'The EMPTY sign', 'A school nobody attends (an empty building) has the EMPTY neon sign on its front and a bare playground, sand and fence with no swings, slide or seesaw, until somebody attends it; a place nothing is known about says so when pointed at. Reads is an Empty building.', 'schools', 'StreetEmptySchoolIsOn', 9) ON CONFLICT (street_feature_id) DO UPDATE SET reasoning = EXCLUDED.reasoning, label = EXCLUDED.label, description = EXCLUDED.description, street_feature_group = EXCLUDED.street_feature_group, switch_field = EXCLUDED.switch_field, sort_order = EXCLUDED.sort_order;
 
 -- ----------------------------------------------------------------------------
--- StreetFeatureGroups: The headings the street's settings group its features under. A catalog: which features are on is the street view's own, remembered in the browser, never a row.
+-- StreetFeatureGroups: The headings the street's settings group its features under. A catalog: which features are on is said by the world row (each feature's SwitchField).
 -- ----------------------------------------------------------------------------
 INSERT INTO street_feature_groups (street_feature_group_id, label, description, sort_order)
 VALUES ('outAndAbout', 'Out and about', 'What people do on the street: play, juggle, fight.', 1) ON CONFLICT (street_feature_group_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description, sort_order = EXCLUDED.sort_order;
@@ -1513,7 +739,7 @@ INSERT INTO street_feature_groups (street_feature_group_id, label, description, 
 VALUES ('schools', 'Schools', 'How schools are drawn: big, with a bus, or empty.', 3) ON CONFLICT (street_feature_group_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description, sort_order = EXCLUDED.sort_order;
 
 -- ----------------------------------------------------------------------------
--- FactPatterns: Where each kind of fact of her ontology lives in this model, and where each of her conclusions shows. This is the contract the two rulebooks are kept level by: tools/ontology-to-sdlaf.mjs fills this model's rows from her stated facts, tools/sdlaf-to-ontology.mjs states this model's rows as her facts, and a test holds the two to the same conclusions. Kinds: things (the table of individuals: its Label, SortOrder and Portrait are the thing's), portraits (the pictures, the same rows in both), class (an asserted class is a yes/no column), attribute (a value is a column), record (each statement is a row, the latest in effect), link (a row between two individuals; a flag when one table holds two properties, and when the table's rows are candidates: the flag then says which candidate is stated), other (carried word for word), properties (her properties no pattern names, as rows, so the model can say whatever her ontology can: its ObjectField words the property, its FlagField says its values are individuals), pairs (candidate rows: every ordered pair of another table's rows; with StartField and EndField, only two rows that meet, the first one's end being the second one's start; with WholeField, only where the source table has the row running from the first one's start to the second one's end, which the candidate then links to), lineage (the link the family tree is drawn by: its subject stands a generation above its object), conclusion and contradiction (the computed flag that says so), pending (a count of conclusions the rounds did not reach), switch (a rule's switch), total (a count of the whole town). A conclusion or a contradiction also names the rule that answers for it and the count that rolls it up.
+-- FactPatterns: Where each kind of fact of her ontology lives in this model, and where each of her conclusions shows. This is the contract the two rulebooks are kept level by: tools/ontology-to-sdlaf.mjs fills this model's rows from her stated facts, tools/sdlaf-to-ontology.mjs states this model's rows as her facts, and a test holds the two to the same conclusions. Kinds: things (the table of individuals: its Label, SortOrder and Portrait are the thing's), portraits (the pictures, the same rows in both), class (an asserted class is a yes/no column), attribute (a value is a column), record (each statement is a row, the latest in effect), link (a row between two individuals; a flag when one table holds two properties, and when the table's rows are candidates: the flag then says which candidate is stated), other (carried word for word), properties (her properties no pattern names, as rows, so the model can say whatever her ontology can: its ObjectField words the property, its FlagField says its values are individuals), pairs (candidate rows: every ordered pair of another table's rows; with StartField and EndField, only two rows that meet, the first one's end being the second one's start; with WholeField, only where the source table has the row running from the first one's start to the second one's end, which the candidate then links to), lineage (the link the family tree is drawn by: its subject stands a generation above its object), conclusion and contradiction (the computed flag that says so), pending (a count of conclusions the rounds did not reach), switch (a rule's switch), total (a count of the whole town), setting (a value of the world row the rules read; ObjectField names the field, which the ontology's world row has under the same name), street (a setting of the street's picture, held the same way), features (the catalog of what the street can draw: its FlagField names the column that holds each row's switch, a field of the world row), featureGroups, groups and pickLinks (the catalogs the pages group and relate the picks by), defined (a class the model works out; SwitchField is its switch on the world row), definitions (her properties as rows). A conclusion or a contradiction also names the rule that answers for it and the count that rolls it up.
 -- ----------------------------------------------------------------------------
 INSERT INTO fact_patterns (fact_pattern_id, kind, property, object_class, wording, inverse_wording, table_name, subject_field, object_field, flag_field, in_effect_field, seq_field, property_field, source_table, start_field, end_field, whole_field, rule, count_field, badge, switch_field, axiom_column, is_required, rule_glyph, pick_group, is_addition, sort_order)
 VALUES ('individuals', 'things', NULL, NULL, NULL, NULL, 'Individuals', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, FALSE, 1) ON CONFLICT (fact_pattern_id) DO UPDATE SET kind = EXCLUDED.kind, property = EXCLUDED.property, object_class = EXCLUDED.object_class, wording = EXCLUDED.wording, inverse_wording = EXCLUDED.inverse_wording, table_name = EXCLUDED.table_name, subject_field = EXCLUDED.subject_field, object_field = EXCLUDED.object_field, flag_field = EXCLUDED.flag_field, in_effect_field = EXCLUDED.in_effect_field, seq_field = EXCLUDED.seq_field, property_field = EXCLUDED.property_field, source_table = EXCLUDED.source_table, start_field = EXCLUDED.start_field, end_field = EXCLUDED.end_field, whole_field = EXCLUDED.whole_field, rule = EXCLUDED.rule, count_field = EXCLUDED.count_field, badge = EXCLUDED.badge, switch_field = EXCLUDED.switch_field, axiom_column = EXCLUDED.axiom_column, is_required = EXCLUDED.is_required, rule_glyph = EXCLUDED.rule_glyph, pick_group = EXCLUDED.pick_group, is_addition = EXCLUDED.is_addition, sort_order = EXCLUDED.sort_order;
@@ -1663,7 +889,7 @@ INSERT INTO fact_patterns (fact_pattern_id, kind, property, object_class, wordin
 VALUES ('definitions', 'definitions', NULL, NULL, NULL, NULL, 'PropertyDefinitions', NULL, 'Label', 'IsDefined', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, TRUE, 49) ON CONFLICT (fact_pattern_id) DO UPDATE SET kind = EXCLUDED.kind, property = EXCLUDED.property, object_class = EXCLUDED.object_class, wording = EXCLUDED.wording, inverse_wording = EXCLUDED.inverse_wording, table_name = EXCLUDED.table_name, subject_field = EXCLUDED.subject_field, object_field = EXCLUDED.object_field, flag_field = EXCLUDED.flag_field, in_effect_field = EXCLUDED.in_effect_field, seq_field = EXCLUDED.seq_field, property_field = EXCLUDED.property_field, source_table = EXCLUDED.source_table, start_field = EXCLUDED.start_field, end_field = EXCLUDED.end_field, whole_field = EXCLUDED.whole_field, rule = EXCLUDED.rule, count_field = EXCLUDED.count_field, badge = EXCLUDED.badge, switch_field = EXCLUDED.switch_field, axiom_column = EXCLUDED.axiom_column, is_required = EXCLUDED.is_required, rule_glyph = EXCLUDED.rule_glyph, pick_group = EXCLUDED.pick_group, is_addition = EXCLUDED.is_addition, sort_order = EXCLUDED.sort_order;
 
 INSERT INTO fact_patterns (fact_pattern_id, kind, property, object_class, wording, inverse_wording, table_name, subject_field, object_field, flag_field, in_effect_field, seq_field, property_field, source_table, start_field, end_field, whole_field, rule, count_field, badge, switch_field, axiom_column, is_required, rule_glyph, pick_group, is_addition, sort_order)
-VALUES ('features', 'features', NULL, NULL, 'What the street can draw', NULL, 'StreetFeatures', 'Description', 'Label', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, TRUE, 50) ON CONFLICT (fact_pattern_id) DO UPDATE SET kind = EXCLUDED.kind, property = EXCLUDED.property, object_class = EXCLUDED.object_class, wording = EXCLUDED.wording, inverse_wording = EXCLUDED.inverse_wording, table_name = EXCLUDED.table_name, subject_field = EXCLUDED.subject_field, object_field = EXCLUDED.object_field, flag_field = EXCLUDED.flag_field, in_effect_field = EXCLUDED.in_effect_field, seq_field = EXCLUDED.seq_field, property_field = EXCLUDED.property_field, source_table = EXCLUDED.source_table, start_field = EXCLUDED.start_field, end_field = EXCLUDED.end_field, whole_field = EXCLUDED.whole_field, rule = EXCLUDED.rule, count_field = EXCLUDED.count_field, badge = EXCLUDED.badge, switch_field = EXCLUDED.switch_field, axiom_column = EXCLUDED.axiom_column, is_required = EXCLUDED.is_required, rule_glyph = EXCLUDED.rule_glyph, pick_group = EXCLUDED.pick_group, is_addition = EXCLUDED.is_addition, sort_order = EXCLUDED.sort_order;
+VALUES ('features', 'features', NULL, NULL, 'What the street can draw', NULL, 'StreetFeatures', 'Description', 'Label', 'SwitchField', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, TRUE, 50) ON CONFLICT (fact_pattern_id) DO UPDATE SET kind = EXCLUDED.kind, property = EXCLUDED.property, object_class = EXCLUDED.object_class, wording = EXCLUDED.wording, inverse_wording = EXCLUDED.inverse_wording, table_name = EXCLUDED.table_name, subject_field = EXCLUDED.subject_field, object_field = EXCLUDED.object_field, flag_field = EXCLUDED.flag_field, in_effect_field = EXCLUDED.in_effect_field, seq_field = EXCLUDED.seq_field, property_field = EXCLUDED.property_field, source_table = EXCLUDED.source_table, start_field = EXCLUDED.start_field, end_field = EXCLUDED.end_field, whole_field = EXCLUDED.whole_field, rule = EXCLUDED.rule, count_field = EXCLUDED.count_field, badge = EXCLUDED.badge, switch_field = EXCLUDED.switch_field, axiom_column = EXCLUDED.axiom_column, is_required = EXCLUDED.is_required, rule_glyph = EXCLUDED.rule_glyph, pick_group = EXCLUDED.pick_group, is_addition = EXCLUDED.is_addition, sort_order = EXCLUDED.sort_order;
 
 INSERT INTO fact_patterns (fact_pattern_id, kind, property, object_class, wording, inverse_wording, table_name, subject_field, object_field, flag_field, in_effect_field, seq_field, property_field, source_table, start_field, end_field, whole_field, rule, count_field, badge, switch_field, axiom_column, is_required, rule_glyph, pick_group, is_addition, sort_order)
 VALUES ('groups', 'groups', NULL, NULL, NULL, NULL, 'PickGroups', 'Description', 'Label', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, TRUE, 51) ON CONFLICT (fact_pattern_id) DO UPDATE SET kind = EXCLUDED.kind, property = EXCLUDED.property, object_class = EXCLUDED.object_class, wording = EXCLUDED.wording, inverse_wording = EXCLUDED.inverse_wording, table_name = EXCLUDED.table_name, subject_field = EXCLUDED.subject_field, object_field = EXCLUDED.object_field, flag_field = EXCLUDED.flag_field, in_effect_field = EXCLUDED.in_effect_field, seq_field = EXCLUDED.seq_field, property_field = EXCLUDED.property_field, source_table = EXCLUDED.source_table, start_field = EXCLUDED.start_field, end_field = EXCLUDED.end_field, whole_field = EXCLUDED.whole_field, rule = EXCLUDED.rule, count_field = EXCLUDED.count_field, badge = EXCLUDED.badge, switch_field = EXCLUDED.switch_field, axiom_column = EXCLUDED.axiom_column, is_required = EXCLUDED.is_required, rule_glyph = EXCLUDED.rule_glyph, pick_group = EXCLUDED.pick_group, is_addition = EXCLUDED.is_addition, sort_order = EXCLUDED.sort_order;
@@ -1673,6 +899,12 @@ VALUES ('featureGroups', 'featureGroups', NULL, NULL, NULL, NULL, 'StreetFeature
 
 INSERT INTO fact_patterns (fact_pattern_id, kind, property, object_class, wording, inverse_wording, table_name, subject_field, object_field, flag_field, in_effect_field, seq_field, property_field, source_table, start_field, end_field, whole_field, rule, count_field, badge, switch_field, axiom_column, is_required, rule_glyph, pick_group, is_addition, sort_order)
 VALUES ('pickLinks', 'pickLinks', NULL, NULL, NULL, NULL, 'PickLinks', 'FromPick', 'ToPick', NULL, NULL, NULL, 'Relation', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, TRUE, 53) ON CONFLICT (fact_pattern_id) DO UPDATE SET kind = EXCLUDED.kind, property = EXCLUDED.property, object_class = EXCLUDED.object_class, wording = EXCLUDED.wording, inverse_wording = EXCLUDED.inverse_wording, table_name = EXCLUDED.table_name, subject_field = EXCLUDED.subject_field, object_field = EXCLUDED.object_field, flag_field = EXCLUDED.flag_field, in_effect_field = EXCLUDED.in_effect_field, seq_field = EXCLUDED.seq_field, property_field = EXCLUDED.property_field, source_table = EXCLUDED.source_table, start_field = EXCLUDED.start_field, end_field = EXCLUDED.end_field, whole_field = EXCLUDED.whole_field, rule = EXCLUDED.rule, count_field = EXCLUDED.count_field, badge = EXCLUDED.badge, switch_field = EXCLUDED.switch_field, axiom_column = EXCLUDED.axiom_column, is_required = EXCLUDED.is_required, rule_glyph = EXCLUDED.rule_glyph, pick_group = EXCLUDED.pick_group, is_addition = EXCLUDED.is_addition, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO fact_patterns (fact_pattern_id, kind, property, object_class, wording, inverse_wording, table_name, subject_field, object_field, flag_field, in_effect_field, seq_field, property_field, source_table, start_field, end_field, whole_field, rule, count_field, badge, switch_field, axiom_column, is_required, rule_glyph, pick_group, is_addition, sort_order)
+VALUES ('street:StreetSpeed', 'street', 'StreetSpeed', NULL, 'The street''s day goes by at', NULL, 'Reasoning', NULL, 'StreetSpeed', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, TRUE, 53) ON CONFLICT (fact_pattern_id) DO UPDATE SET kind = EXCLUDED.kind, property = EXCLUDED.property, object_class = EXCLUDED.object_class, wording = EXCLUDED.wording, inverse_wording = EXCLUDED.inverse_wording, table_name = EXCLUDED.table_name, subject_field = EXCLUDED.subject_field, object_field = EXCLUDED.object_field, flag_field = EXCLUDED.flag_field, in_effect_field = EXCLUDED.in_effect_field, seq_field = EXCLUDED.seq_field, property_field = EXCLUDED.property_field, source_table = EXCLUDED.source_table, start_field = EXCLUDED.start_field, end_field = EXCLUDED.end_field, whole_field = EXCLUDED.whole_field, rule = EXCLUDED.rule, count_field = EXCLUDED.count_field, badge = EXCLUDED.badge, switch_field = EXCLUDED.switch_field, axiom_column = EXCLUDED.axiom_column, is_required = EXCLUDED.is_required, rule_glyph = EXCLUDED.rule_glyph, pick_group = EXCLUDED.pick_group, is_addition = EXCLUDED.is_addition, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO fact_patterns (fact_pattern_id, kind, property, object_class, wording, inverse_wording, table_name, subject_field, object_field, flag_field, in_effect_field, seq_field, property_field, source_table, start_field, end_field, whole_field, rule, count_field, badge, switch_field, axiom_column, is_required, rule_glyph, pick_group, is_addition, sort_order)
+VALUES ('street:StreetNoteIsClosed', 'street', 'StreetNoteIsClosed', NULL, 'The street''s note is closed', NULL, 'Reasoning', NULL, 'StreetNoteIsClosed', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, TRUE, 54) ON CONFLICT (fact_pattern_id) DO UPDATE SET kind = EXCLUDED.kind, property = EXCLUDED.property, object_class = EXCLUDED.object_class, wording = EXCLUDED.wording, inverse_wording = EXCLUDED.inverse_wording, table_name = EXCLUDED.table_name, subject_field = EXCLUDED.subject_field, object_field = EXCLUDED.object_field, flag_field = EXCLUDED.flag_field, in_effect_field = EXCLUDED.in_effect_field, seq_field = EXCLUDED.seq_field, property_field = EXCLUDED.property_field, source_table = EXCLUDED.source_table, start_field = EXCLUDED.start_field, end_field = EXCLUDED.end_field, whole_field = EXCLUDED.whole_field, rule = EXCLUDED.rule, count_field = EXCLUDED.count_field, badge = EXCLUDED.badge, switch_field = EXCLUDED.switch_field, axiom_column = EXCLUDED.axiom_column, is_required = EXCLUDED.is_required, rule_glyph = EXCLUDED.rule_glyph, pick_group = EXCLUDED.pick_group, is_addition = EXCLUDED.is_addition, sort_order = EXCLUDED.sort_order;
 
 -- ----------------------------------------------------------------------------
 -- PageTexts: The wording of this model's own pages in the South Park app (headings, button labels, hints). A page shows no word that is not a row here or a name in this rulebook.
@@ -2398,7 +1630,7 @@ INSERT INTO page_texts (page_text_id, text)
 VALUES ('leave-town-done', 'The town is empty: add people, properties and rules back from here') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
-VALUES ('town-features-note', 'Switch off what the street should not draw yet: the town keeps the facts, and the graph and the lists still show them. Leave town and the two resets do not change these.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+VALUES ('town-features-note', 'Switch off what the street should not draw yet: the town keeps the facts, and the graph and the lists still show them. The switches are saved with the town''s versions.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
 VALUES ('town-setting-title', 'A big school has at least {count} students') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
@@ -2605,7 +1837,7 @@ INSERT INTO page_texts (page_text_id, text)
 VALUES ('street-settings-open', 'Street settings: {on} of {count} things shown. Switch some off for a plainer street.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
-VALUES ('street-settings-open-partial', 'Street settings: {on} of {count} things shown. Your choice is kept on this device.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+VALUES ('street-settings-open-partial', 'Street settings: {on} of {count} things shown. Part of the town: saved with its versions.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
 VALUES ('street-settings-group-hint', '{description} Use the box to switch the whole group.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
@@ -2617,13 +1849,10 @@ INSERT INTO page_texts (page_text_id, text)
 VALUES ('street-settings-none', 'Show none of it: the plainest street') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
-VALUES ('street-settings-reset', 'Back to everything shown, and forget the choice') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+VALUES ('street-settings-footer', 'Part of the town: a change here is an unsaved change, saved with a version, and Undo takes it back.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
-VALUES ('street-settings-footer', 'Kept on this device only. Not part of the town, a version or Undo.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
-
-INSERT INTO page_texts (page_text_id, text)
-VALUES ('street-settings-from-address', 'Set by the address of this page. Use my saved setting') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+VALUES ('street-settings-from-address', 'Set by the address of this page. Use the town''s own setting') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
 VALUES ('street-settings-other', 'Other') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;

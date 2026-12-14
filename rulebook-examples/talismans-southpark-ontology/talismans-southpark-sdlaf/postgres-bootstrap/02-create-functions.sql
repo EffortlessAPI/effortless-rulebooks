@@ -706,6 +706,105 @@ RETURNS BOOLEAN AS $$
   SELECT (SELECT empty_building_is_on FROM reasoning WHERE reasoning_id = p_reasoning_id);
 $$ LANGUAGE sql STABLE;
 
+-- get_reasoning_street_friends_play_is_on
+-- Helper function: Get StreetFriendsPlayIsOn from Reasoning by ReasoningId
+-- Used for join-free cross-table references in aggregations
+
+CREATE OR REPLACE FUNCTION get_reasoning_street_friends_play_is_on(p_reasoning_id TEXT)
+RETURNS BOOLEAN AS $$
+  SELECT (SELECT street_friends_play_is_on FROM reasoning WHERE reasoning_id = p_reasoning_id);
+$$ LANGUAGE sql STABLE;
+
+-- get_reasoning_street_juggler_is_on
+-- Helper function: Get StreetJugglerIsOn from Reasoning by ReasoningId
+-- Used for join-free cross-table references in aggregations
+
+CREATE OR REPLACE FUNCTION get_reasoning_street_juggler_is_on(p_reasoning_id TEXT)
+RETURNS BOOLEAN AS $$
+  SELECT (SELECT street_juggler_is_on FROM reasoning WHERE reasoning_id = p_reasoning_id);
+$$ LANGUAGE sql STABLE;
+
+-- get_reasoning_street_sibling_fights_is_on
+-- Helper function: Get StreetSiblingFightsIsOn from Reasoning by ReasoningId
+-- Used for join-free cross-table references in aggregations
+
+CREATE OR REPLACE FUNCTION get_reasoning_street_sibling_fights_is_on(p_reasoning_id TEXT)
+RETURNS BOOLEAN AS $$
+  SELECT (SELECT street_sibling_fights_is_on FROM reasoning WHERE reasoning_id = p_reasoning_id);
+$$ LANGUAGE sql STABLE;
+
+-- get_reasoning_street_favorite_color_is_on
+-- Helper function: Get StreetFavoriteColorIsOn from Reasoning by ReasoningId
+-- Used for join-free cross-table references in aggregations
+
+CREATE OR REPLACE FUNCTION get_reasoning_street_favorite_color_is_on(p_reasoning_id TEXT)
+RETURNS BOOLEAN AS $$
+  SELECT (SELECT street_favorite_color_is_on FROM reasoning WHERE reasoning_id = p_reasoning_id);
+$$ LANGUAGE sql STABLE;
+
+-- get_reasoning_street_address_is_on
+-- Helper function: Get StreetAddressIsOn from Reasoning by ReasoningId
+-- Used for join-free cross-table references in aggregations
+
+CREATE OR REPLACE FUNCTION get_reasoning_street_address_is_on(p_reasoning_id TEXT)
+RETURNS BOOLEAN AS $$
+  SELECT (SELECT street_address_is_on FROM reasoning WHERE reasoning_id = p_reasoning_id);
+$$ LANGUAGE sql STABLE;
+
+-- get_reasoning_street_student_cap_is_on
+-- Helper function: Get StreetStudentCapIsOn from Reasoning by ReasoningId
+-- Used for join-free cross-table references in aggregations
+
+CREATE OR REPLACE FUNCTION get_reasoning_street_student_cap_is_on(p_reasoning_id TEXT)
+RETURNS BOOLEAN AS $$
+  SELECT (SELECT street_student_cap_is_on FROM reasoning WHERE reasoning_id = p_reasoning_id);
+$$ LANGUAGE sql STABLE;
+
+-- get_reasoning_street_big_school_is_on
+-- Helper function: Get StreetBigSchoolIsOn from Reasoning by ReasoningId
+-- Used for join-free cross-table references in aggregations
+
+CREATE OR REPLACE FUNCTION get_reasoning_street_big_school_is_on(p_reasoning_id TEXT)
+RETURNS BOOLEAN AS $$
+  SELECT (SELECT street_big_school_is_on FROM reasoning WHERE reasoning_id = p_reasoning_id);
+$$ LANGUAGE sql STABLE;
+
+-- get_reasoning_street_school_bus_is_on
+-- Helper function: Get StreetSchoolBusIsOn from Reasoning by ReasoningId
+-- Used for join-free cross-table references in aggregations
+
+CREATE OR REPLACE FUNCTION get_reasoning_street_school_bus_is_on(p_reasoning_id TEXT)
+RETURNS BOOLEAN AS $$
+  SELECT (SELECT street_school_bus_is_on FROM reasoning WHERE reasoning_id = p_reasoning_id);
+$$ LANGUAGE sql STABLE;
+
+-- get_reasoning_street_empty_school_is_on
+-- Helper function: Get StreetEmptySchoolIsOn from Reasoning by ReasoningId
+-- Used for join-free cross-table references in aggregations
+
+CREATE OR REPLACE FUNCTION get_reasoning_street_empty_school_is_on(p_reasoning_id TEXT)
+RETURNS BOOLEAN AS $$
+  SELECT (SELECT street_empty_school_is_on FROM reasoning WHERE reasoning_id = p_reasoning_id);
+$$ LANGUAGE sql STABLE;
+
+-- get_reasoning_street_speed
+-- Helper function: Get StreetSpeed from Reasoning by ReasoningId
+-- Used for join-free cross-table references in aggregations
+
+CREATE OR REPLACE FUNCTION get_reasoning_street_speed(p_reasoning_id TEXT)
+RETURNS INTEGER AS $$
+  SELECT (SELECT street_speed FROM reasoning WHERE reasoning_id = p_reasoning_id);
+$$ LANGUAGE sql STABLE;
+
+-- get_reasoning_street_note_is_closed
+-- Helper function: Get StreetNoteIsClosed from Reasoning by ReasoningId
+-- Used for join-free cross-table references in aggregations
+
+CREATE OR REPLACE FUNCTION get_reasoning_street_note_is_closed(p_reasoning_id TEXT)
+RETURNS BOOLEAN AS $$
+  SELECT (SELECT street_note_is_closed FROM reasoning WHERE reasoning_id = p_reasoning_id);
+$$ LANGUAGE sql STABLE;
+
 -- get_reasoning_inverse_is_on
 -- Helper function: Get InverseIsOn from Reasoning by ReasoningId
 -- Used for join-free cross-table references in aggregations

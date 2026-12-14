@@ -1058,6 +1058,105 @@ RETURNS BOOLEAN AS $$
   SELECT (SELECT empty_building_is_on FROM graphs WHERE graph_id = p_graph_id);
 $$ LANGUAGE sql STABLE;
 
+-- get_graphs_street_friends_play_is_on
+-- Helper function: Get StreetFriendsPlayIsOn from Graphs by GraphId
+-- Used for join-free cross-table references in aggregations
+
+CREATE OR REPLACE FUNCTION get_graphs_street_friends_play_is_on(p_graph_id TEXT)
+RETURNS BOOLEAN AS $$
+  SELECT (SELECT street_friends_play_is_on FROM graphs WHERE graph_id = p_graph_id);
+$$ LANGUAGE sql STABLE;
+
+-- get_graphs_street_juggler_is_on
+-- Helper function: Get StreetJugglerIsOn from Graphs by GraphId
+-- Used for join-free cross-table references in aggregations
+
+CREATE OR REPLACE FUNCTION get_graphs_street_juggler_is_on(p_graph_id TEXT)
+RETURNS BOOLEAN AS $$
+  SELECT (SELECT street_juggler_is_on FROM graphs WHERE graph_id = p_graph_id);
+$$ LANGUAGE sql STABLE;
+
+-- get_graphs_street_sibling_fights_is_on
+-- Helper function: Get StreetSiblingFightsIsOn from Graphs by GraphId
+-- Used for join-free cross-table references in aggregations
+
+CREATE OR REPLACE FUNCTION get_graphs_street_sibling_fights_is_on(p_graph_id TEXT)
+RETURNS BOOLEAN AS $$
+  SELECT (SELECT street_sibling_fights_is_on FROM graphs WHERE graph_id = p_graph_id);
+$$ LANGUAGE sql STABLE;
+
+-- get_graphs_street_favorite_color_is_on
+-- Helper function: Get StreetFavoriteColorIsOn from Graphs by GraphId
+-- Used for join-free cross-table references in aggregations
+
+CREATE OR REPLACE FUNCTION get_graphs_street_favorite_color_is_on(p_graph_id TEXT)
+RETURNS BOOLEAN AS $$
+  SELECT (SELECT street_favorite_color_is_on FROM graphs WHERE graph_id = p_graph_id);
+$$ LANGUAGE sql STABLE;
+
+-- get_graphs_street_address_is_on
+-- Helper function: Get StreetAddressIsOn from Graphs by GraphId
+-- Used for join-free cross-table references in aggregations
+
+CREATE OR REPLACE FUNCTION get_graphs_street_address_is_on(p_graph_id TEXT)
+RETURNS BOOLEAN AS $$
+  SELECT (SELECT street_address_is_on FROM graphs WHERE graph_id = p_graph_id);
+$$ LANGUAGE sql STABLE;
+
+-- get_graphs_street_student_cap_is_on
+-- Helper function: Get StreetStudentCapIsOn from Graphs by GraphId
+-- Used for join-free cross-table references in aggregations
+
+CREATE OR REPLACE FUNCTION get_graphs_street_student_cap_is_on(p_graph_id TEXT)
+RETURNS BOOLEAN AS $$
+  SELECT (SELECT street_student_cap_is_on FROM graphs WHERE graph_id = p_graph_id);
+$$ LANGUAGE sql STABLE;
+
+-- get_graphs_street_big_school_is_on
+-- Helper function: Get StreetBigSchoolIsOn from Graphs by GraphId
+-- Used for join-free cross-table references in aggregations
+
+CREATE OR REPLACE FUNCTION get_graphs_street_big_school_is_on(p_graph_id TEXT)
+RETURNS BOOLEAN AS $$
+  SELECT (SELECT street_big_school_is_on FROM graphs WHERE graph_id = p_graph_id);
+$$ LANGUAGE sql STABLE;
+
+-- get_graphs_street_school_bus_is_on
+-- Helper function: Get StreetSchoolBusIsOn from Graphs by GraphId
+-- Used for join-free cross-table references in aggregations
+
+CREATE OR REPLACE FUNCTION get_graphs_street_school_bus_is_on(p_graph_id TEXT)
+RETURNS BOOLEAN AS $$
+  SELECT (SELECT street_school_bus_is_on FROM graphs WHERE graph_id = p_graph_id);
+$$ LANGUAGE sql STABLE;
+
+-- get_graphs_street_empty_school_is_on
+-- Helper function: Get StreetEmptySchoolIsOn from Graphs by GraphId
+-- Used for join-free cross-table references in aggregations
+
+CREATE OR REPLACE FUNCTION get_graphs_street_empty_school_is_on(p_graph_id TEXT)
+RETURNS BOOLEAN AS $$
+  SELECT (SELECT street_empty_school_is_on FROM graphs WHERE graph_id = p_graph_id);
+$$ LANGUAGE sql STABLE;
+
+-- get_graphs_street_speed
+-- Helper function: Get StreetSpeed from Graphs by GraphId
+-- Used for join-free cross-table references in aggregations
+
+CREATE OR REPLACE FUNCTION get_graphs_street_speed(p_graph_id TEXT)
+RETURNS INTEGER AS $$
+  SELECT (SELECT street_speed FROM graphs WHERE graph_id = p_graph_id);
+$$ LANGUAGE sql STABLE;
+
+-- get_graphs_street_note_is_closed
+-- Helper function: Get StreetNoteIsClosed from Graphs by GraphId
+-- Used for join-free cross-table references in aggregations
+
+CREATE OR REPLACE FUNCTION get_graphs_street_note_is_closed(p_graph_id TEXT)
+RETURNS BOOLEAN AS $$
+  SELECT (SELECT street_note_is_closed FROM graphs WHERE graph_id = p_graph_id);
+$$ LANGUAGE sql STABLE;
+
 -- calc_statements_is_literal
 -- Field: Statements.IsLiteral
 -- Type: calculated | DataType: boolean | Returns: BOOLEAN

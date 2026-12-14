@@ -169,7 +169,7 @@ html:not(.in-frame) .street-settings { right: 10px; }
 .street-settings input[type="checkbox"] { accent-color: #17635a; width: 16px; height: 16px; margin: 0; }
 .street-settings .ss-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 10px; padding-top: 6px; border-top: 1px solid #e3e9ee; color: #62707d; font-size: 11px; }
 .street-settings.locked ul label, .street-settings.locked .ss-group label { opacity: 0.6; cursor: not-allowed; }
-@media (max-width: 480px) { .street-settings { left: 10px; right: 10px; width: auto; } .street-settings .ss-foot span { display: none; } }
+@media (max-width: 480px) { .street-settings { left: 10px; right: 10px; width: auto; } }
 
 /* The day's pace, beside the clock only while it is faster than 1x. */
 .wall-clock { position: relative; }

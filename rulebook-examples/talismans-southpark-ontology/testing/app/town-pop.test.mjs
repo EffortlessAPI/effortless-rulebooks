@@ -13,6 +13,9 @@ const PORT = 43471;
 const statement = async (app, id) => (await app.api('GET', '/api/admin/tables/Statements')).rows.find((r) => r.StatementId === id);
 const definition = (view, id) => view.tables.PropertyDefinitions.rows.find((r) => r.PropertyDefinitionId === id).IsDefined;
 
+// The switches of the rules and of the defined classes: the fields of the world row their FactPatterns rows name (a rule's switch row, a defined
+// class's SwitchField). Never every field ending in IsOn: the street's own settings live on the same row (Street<Feature>IsOn, 2026-12-14).
+const ruleSwitches = (view) => view.tables.FactPatterns.rows.flatMap((p) => (p.Kind === 'switch' ? [p.ObjectField] : p.Kind === 'defined' && p.SwitchField ? [p.SwitchField] : []));
 test('a property taken out of the ontology keeps its facts, none in effect; put back, they are there again', async () => {
   const app = await startApp({ engine: 'typescript', port: PORT });
   try {
@@ -35,7 +38,7 @@ test('the full town is version 1 with everything on; the basic town is her famil
   try {
     const full = await app.api('GET', '/api/sdlaf');
     const w = full.tables.Reasoning.rows[0];
-    assert.ok(Object.keys(w).filter((k) => k.endsWith('IsOn')).every((k) => w[k] === true), 'every rule is on in version 1');
+    assert.ok(ruleSwitches(full).every((k) => w[k] === true), 'every rule is on in version 1');
     assert.ok(full.tables.PropertyDefinitions.rows.every((r) => r.IsDefined === true), 'and every property');
     const said = (t, p) => t.tables.OtherFacts.rows.filter((r) => r.Property === p).map((r) => r.Subject).sort();
     assert.deepEqual(said(full, 'isSiblingOf'), ['Stan'], 'siblings');

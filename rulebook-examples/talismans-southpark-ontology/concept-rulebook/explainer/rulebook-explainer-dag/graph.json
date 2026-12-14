@@ -137,7 +137,7 @@
       {
         "MetaKey": "version-name",
         "ValueType": "string",
-        "StringValue": "The full town: siblings, a juggler, colours and addresses",
+        "StringValue": "new default",
         "JsonValue": null,
         "Name": "version-name"
       },
@@ -192,13 +192,6 @@
     ],
     "data": [
       {
-        "ThingId": "Marvin",
-        "Label": "Marvin",
-        "SortOrder": 1,
-        "Portrait": "Marvin",
-        "SubClassOf": null
-      },
-      {
         "ThingId": "Randy",
         "Label": "Randy",
         "SortOrder": 2,
@@ -238,13 +231,6 @@
         "Label": "South Park Elementary",
         "SortOrder": 7,
         "Portrait": "SouthParkElementary",
-        "SubClassOf": null
-      },
-      {
-        "ThingId": "NorthParkHigh",
-        "Label": "North Park High",
-        "SortOrder": 8,
-        "Portrait": "NorthParkHigh",
         "SubClassOf": null
       }
     ]
@@ -298,52 +284,20 @@
     ],
     "data": [
       {
-        "PersonId": "Marvin",
-        "Thing": "Marvin",
-        "IsAsserted": false,
-        "hasFavoriteColor": null,
-        "hasAddress": "101 Main St",
-        "isJuggler": null
-      },
-      {
-        "PersonId": "Randy",
-        "Thing": "Randy",
-        "IsAsserted": false,
-        "hasFavoriteColor": null,
-        "hasAddress": "102 Main St",
-        "isJuggler": null
-      },
-      {
         "PersonId": "Stan",
         "Thing": "Stan",
         "IsAsserted": true,
-        "hasFavoriteColor": "royalblue",
-        "hasAddress": "102 Main St",
-        "isJuggler": null
-      },
-      {
-        "PersonId": "Sharon",
-        "Thing": "Sharon",
-        "IsAsserted": false,
         "hasFavoriteColor": null,
-        "hasAddress": "102 Main St",
+        "hasAddress": null,
         "isJuggler": null
       },
       {
         "PersonId": "Shelly",
         "Thing": "Shelly",
         "IsAsserted": false,
-        "hasFavoriteColor": "hotpink",
-        "hasAddress": "102 Main St",
+        "hasFavoriteColor": null,
+        "hasAddress": null,
         "isJuggler": true
-      },
-      {
-        "PersonId": "Kyle",
-        "Thing": "Kyle",
-        "IsAsserted": false,
-        "hasFavoriteColor": "green",
-        "hasAddress": "103 Main St",
-        "isJuggler": null
       }
     ]
   },
@@ -378,11 +332,6 @@
         "SchoolId": "SouthParkElementary",
         "Thing": "SouthParkElementary",
         "IsAsserted": false
-      },
-      {
-        "SchoolId": "NorthParkHigh",
-        "Thing": "NorthParkHigh",
-        "IsAsserted": true
       }
     ]
   },
@@ -433,6 +382,13 @@
         "IsAsserted": false,
         "hasGradeLevel": 4,
         "hasRole": "Student"
+      },
+      {
+        "StudentId": "Kyle",
+        "Thing": "Kyle",
+        "IsAsserted": false,
+        "hasGradeLevel": null,
+        "hasRole": null
       }
     ]
   },
@@ -464,11 +420,6 @@
       }
     ],
     "data": [
-      {
-        "isParentOfId": "Marvin|isParentOf|Randy",
-        "Subject": "Marvin",
-        "Object": "Randy"
-      },
       {
         "isParentOfId": "Randy|isParentOf|Stan",
         "Subject": "Randy",
@@ -612,6 +563,11 @@
         "attendsId": "Stan|attends|SouthParkElementary",
         "Subject": "Stan",
         "Object": "SouthParkElementary"
+      },
+      {
+        "attendsId": "Kyle|attends|SouthParkElementary",
+        "Subject": "Kyle",
+        "Object": "SouthParkElementary"
       }
     ]
   },
@@ -641,13 +597,7 @@
         "Description": "The value."
       }
     ],
-    "data": [
-      {
-        "hasAgeId": "Stan|hasAge|10",
-        "Subject": "Stan",
-        "Value": 10
-      }
-    ]
+    "data": []
   },
   "isGrandparentOf": {
     "Description": "is grandparent of: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row.",
@@ -734,13 +684,7 @@
         "RelatedTo": "Things"
       }
     ],
-    "data": [
-      {
-        "isSiblingOfId": "Stan|isSiblingOf|Shelly",
-        "Subject": "Stan",
-        "Object": "Shelly"
-      }
-    ]
+    "data": []
   },
   "Portraits": {
     "Description": "The page's Fandom portraits, including those for characters a reader may add.",
@@ -1360,7 +1304,7 @@
         "IsUserAddable": true,
         "IsSymmetric": false,
         "IsTransitive": false,
-        "IsOutOfOntology": false,
+        "IsOutOfOntology": true,
         "PickGroup": "person",
         "ValueNodeLabel": "number value",
         "CurrentValueWording": null,
@@ -1388,7 +1332,7 @@
         "IsUserAddable": false,
         "IsSymmetric": false,
         "IsTransitive": false,
-        "IsOutOfOntology": false,
+        "IsOutOfOntology": true,
         "PickGroup": "family",
         "ValueNodeLabel": null,
         "CurrentValueWording": null,
@@ -1416,7 +1360,7 @@
         "IsUserAddable": false,
         "IsSymmetric": false,
         "IsTransitive": true,
-        "IsOutOfOntology": false,
+        "IsOutOfOntology": true,
         "PickGroup": "family",
         "ValueNodeLabel": null,
         "CurrentValueWording": null,
@@ -1444,7 +1388,7 @@
         "IsUserAddable": true,
         "IsSymmetric": true,
         "IsTransitive": false,
-        "IsOutOfOntology": false,
+        "IsOutOfOntology": true,
         "PickGroup": "friends",
         "ValueNodeLabel": null,
         "CurrentValueWording": null,
@@ -1937,7 +1881,7 @@
         "IsUserAddable": true,
         "IsSymmetric": false,
         "IsTransitive": false,
-        "IsOutOfOntology": false,
+        "IsOutOfOntology": true,
         "PickGroup": "person",
         "SortOrder": 12,
         "ValueNodeLabel": null,
@@ -1963,7 +1907,7 @@
         "IsUserAddable": true,
         "IsSymmetric": false,
         "IsTransitive": false,
-        "IsOutOfOntology": false,
+        "IsOutOfOntology": true,
         "PickGroup": "person",
         "SortOrder": 13,
         "ValueNodeLabel": null,

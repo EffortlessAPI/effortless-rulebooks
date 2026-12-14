@@ -14,9 +14,20 @@ _Jessica Talisman's South Park ontology as an ordinary rulebook: Schema, Data, L
 | Name | label と同じ。 | _The world's name._ |
 | Label | 定義済みの属性。 | _The name the page shows._ |
 | Big School Min Size | 定義済みの属性。 | _A setting of the town: a school with at least this many students is a big school._ |
-| Big School is on | 空文字列とき真。 | _The switch of the defined class Big school. Off, no school is big, whatever the count: the facts stay._ |
-| Big School Student is on | 空文字列とき真。 | _The switch of the defined class At a big school (BigSchoolStudent). Off, nobody is at a big school._ |
-| Empty Building is on | 空文字列とき真。 | _The switch of the defined class Empty building, the town's own (closed world: a school nobody attends). Off, no building is empty._ |
+| Big School is on | 空文字列とき真。 | _A switch of the pages, never of the town: whether the pages show the class Big school (the town computes it from the facts either way: a school with enough students is a big school whatever this says). Part of every version._ |
+| Big School Student is on | 空文字列とき真。 | _A switch of the pages, never of the town: whether the pages show the class At a big school (the town computes it from the facts either way: a school with enough students is a big school whatever this says). Part of every version._ |
+| Empty Building is on | 空文字列とき真。 | _A switch of the pages, never of the town: whether the pages show the class Empty building (the town computes it from the facts either way: a school with enough students is a big school whatever this says). Part of every version._ |
+| Street Friends Play is on | 空文字列とき真。 | _Whether the street draws "Friends play at the park" (the StreetFeatures row friendsPlay names this field as its SwitchField). A stored value of the one world row, carried to and from the ontology's Graphs row field of the same name, so it is part of a version and a change to it is an unsaved change. No rule reads it: the fact stays in the town whatever it says._ |
+| Street Juggler is on | 空文字列とき真。 | _Whether the street draws "A juggler juggles" (the StreetFeatures row juggler names this field as its SwitchField). A stored value of the one world row, carried to and from the ontology's Graphs row field of the same name, so it is part of a version and a change to it is an unsaved change. No rule reads it: the fact stays in the town whatever it says._ |
+| Street Sibling Fights is on | 空文字列とき真。 | _Whether the street draws "Siblings fight at night" (the StreetFeatures row siblingFights names this field as its SwitchField). A stored value of the one world row, carried to and from the ontology's Graphs row field of the same name, so it is part of a version and a change to it is an unsaved change. No rule reads it: the fact stays in the town whatever it says._ |
+| Street Favorite Color is on | 空文字列とき真。 | _Whether the street draws "A favorite color rings a picture" (the StreetFeatures row favoriteColor names this field as its SwitchField). A stored value of the one world row, carried to and from the ontology's Graphs row field of the same name, so it is part of a version and a change to it is an unsaved change. No rule reads it: the fact stays in the town whatever it says._ |
+| Street Address is on | 空文字列とき真。 | _Whether the street draws "A physical address is a house plate" (the StreetFeatures row address names this field as its SwitchField). A stored value of the one world row, carried to and from the ontology's Graphs row field of the same name, so it is part of a version and a change to it is an unsaved change. No rule reads it: the fact stays in the town whatever it says._ |
+| Street Student Cap is on | 空文字列とき真。 | _Whether the street draws "A student wears a graduation cap" (the StreetFeatures row studentCap names this field as its SwitchField). A stored value of the one world row, carried to and from the ontology's Graphs row field of the same name, so it is part of a version and a change to it is an unsaved change. No rule reads it: the fact stays in the town whatever it says._ |
+| Street Big School is on | 空文字列とき真。 | _Whether the street draws "A big school is drawn big, with the BIG sign" (the StreetFeatures row bigSchool names this field as its SwitchField). A stored value of the one world row, carried to and from the ontology's Graphs row field of the same name, so it is part of a version and a change to it is an unsaved change. No rule reads it: the fact stays in the town whatever it says._ |
+| Street School Bus is on | 空文字列とき真。 | _Whether the street draws "The big school's bus" (the StreetFeatures row schoolBus names this field as its SwitchField). A stored value of the one world row, carried to and from the ontology's Graphs row field of the same name, so it is part of a version and a change to it is an unsaved change. No rule reads it: the fact stays in the town whatever it says._ |
+| Street Empty School is on | 空文字列とき真。 | _Whether the street draws "The EMPTY sign" (the StreetFeatures row emptySchool names this field as its SwitchField). A stored value of the one world row, carried to and from the ontology's Graphs row field of the same name, so it is part of a version and a change to it is an unsaved change. No rule reads it: the fact stays in the town whatever it says._ |
+| Street Speed | 定義済みの属性。 | _How fast the street's day goes by: 1, 2, 4 or 10 times its own pace (a press of the street's clock). A stored value of the one world row, carried to and from the ontology's Graphs row field of the same name, so it is part of a version._ |
+| Street Note is Closed | 空文字列とき真。 | _Whether the street's yellow note (the stop's own words) is closed to its question mark. A stored value of the one world row, carried to and from the ontology's Graphs row field of the same name, so it is part of a version._ |
 | Inverse is on | 空文字列とき真。 | _Her Inverse rule: a parenthood stated from one end is also true from the other._ |
 | Symmetric is on | 空文字列とき真。 | _Her Symmetric rule: a marriage or a friendship is true for both people._ |
 | Chain is on | 空文字列とき真。 | _Her Property chain rule: a parent of a parent is a grandparent._ |
@@ -66,9 +77,9 @@ _Jessica Talisman's South Park ontology as an ordinary rulebook: Schema, Data, L
 <details open>
 <summary>サンプルデータ</summary>
 
-| Name ƒ | Label | Big School Min Size | Big School is on | Big School Student is on | Empty Building is on | Inverse is on | Symmetric is on | Chain is on | Domain Range is on | Disjoint is on | Subproperty is on | Transitive is on | Subclass is on | Count of People ƒ | Count of Schools ƒ | Count of Stated Parent of ƒ | Count of Stated Child of ƒ | Count of Stated Marriages ƒ | Count of Stated Friendships ƒ | Count of Stated Enrollments ƒ | Count of Stated Individual Facts ƒ | Count of Current Grade Levels ƒ | Count of Current Roles ƒ | Count of Other Facts ƒ | Count of Stated Ancestries ƒ | Count of Stated Facts ƒ | Count of Child of Conclusions ƒ | Count of Parent of Conclusions ƒ | Count of Mirrored Marriages ƒ | Count of Mirrored Friendships ƒ | Count of Mirrored Other Facts ƒ | Count of Grandparent Conclusions ƒ | Count of Person Conclusions ƒ | Count of Student Conclusions ƒ | Count of School Conclusions ƒ | Count of Ancestors From Parenthoods ƒ | Count of Ancestors Through Others ƒ | Count of Conclusions ƒ | Count of Contradictions ƒ | Count of Person Schools ƒ | Count of Axiom Violations ƒ | Count of Self Friendships ƒ | Count of Self Marriages ƒ | Count of Reversed Parenthoods ƒ | Count of Self Parenthoods ƒ | Count of Big Schools ƒ | Is Consistent ƒ | Count of Pending Ancestries ƒ | Is Complete ƒ | Summary ƒ |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| South Park | South Park | 2 | true | true | true | true | true | true | true | true | true | true | true | 1 | 2 | 3 | 0 | 1 | 1 | 1 | 3 | 1 | 1 | 11 | 0 | 22 | 3 | 0 | 1 | 1 | 1 | 2 | 0 | 1 | 1 | 3 | 2 | 15 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | true | 0 | true | 22 stated facts, 15 conclusions, 0 contradictions |
+| Name ƒ | Label | Big School Min Size | Big School is on | Big School Student is on | Empty Building is on | Street Friends Play is on | Street Juggler is on | Street Sibling Fights is on | Street Favorite Color is on | Street Address is on | Street Student Cap is on | Street Big School is on | Street School Bus is on | Street Empty School is on | Street Speed | Street Note is Closed | Inverse is on | Symmetric is on | Chain is on | Domain Range is on | Disjoint is on | Subproperty is on | Transitive is on | Subclass is on | Count of People ƒ | Count of Schools ƒ | Count of Stated Parent of ƒ | Count of Stated Child of ƒ | Count of Stated Marriages ƒ | Count of Stated Friendships ƒ | Count of Stated Enrollments ƒ | Count of Stated Individual Facts ƒ | Count of Current Grade Levels ƒ | Count of Current Roles ƒ | Count of Other Facts ƒ | Count of Stated Ancestries ƒ | Count of Stated Facts ƒ | Count of Child of Conclusions ƒ | Count of Parent of Conclusions ƒ | Count of Mirrored Marriages ƒ | Count of Mirrored Friendships ƒ | Count of Mirrored Other Facts ƒ | Count of Grandparent Conclusions ƒ | Count of Person Conclusions ƒ | Count of Student Conclusions ƒ | Count of School Conclusions ƒ | Count of Ancestors From Parenthoods ƒ | Count of Ancestors Through Others ƒ | Count of Conclusions ƒ | Count of Contradictions ƒ | Count of Person Schools ƒ | Count of Axiom Violations ƒ | Count of Self Friendships ƒ | Count of Self Marriages ƒ | Count of Reversed Parenthoods ƒ | Count of Self Parenthoods ƒ | Count of Big Schools ƒ | Is Consistent ƒ | Count of Pending Ancestries ƒ | Is Complete ƒ | Summary ƒ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| South Park | South Park | 2 | true | true | true | true | true | true | true | true | true | true | true | true | 1 | false | true | true | false | true | false | false | false | false | 1 | 1 | 2 | 0 | 1 | 1 | 2 | 1 | 1 | 1 | 1 | 0 | 10 | 2 | 0 | 1 | 1 | 0 | 0 | 0 | 2 | 1 | 0 | 0 | 7 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | true | 0 | true | 10 stated facts, 7 conclusions, 0 contradictions |
 
 _ƒ は計算列を示します。_
 
@@ -154,23 +165,20 @@ _ƒ は計算列を示します。_
 | Mirrored Friend Count | Individualの「friendships」のうち、「Mirror is Concluded」であるものの件数。 | _Friendships stated by the other friend that the Symmetric rule mirrors to this one._ |
 | Friend Count | stated friend count たす mirrored friend count として計算。 | _The is friend of links this individual's card lists: the friendships it stated, and those stated by the other friend that the Symmetric rule concludes for it._ |
 | Big School Min Size | リンクされた「reasoning」から取得。 | _The town's setting BigSchoolMinSize, from the one Reasoning row._ |
-| Big School is on | リンクされた「reasoning」が「On」であるとき真。 | _Whether the class Big school is switched on, from the one Reasoning row._ |
-| Big School Student is on | リンクされた「reasoning」が「On」であるとき真。 | _Whether the class At a big school is switched on, from the one Reasoning row._ |
-| Empty Building is on | リンクされた「reasoning」が「On」であるとき真。 | _Whether the class Empty building is switched on, from the one Reasoning row._ |
-| Is Big School | 次のすべてが成り立つ: フラグ「big school is on」が設定されている、フラグ「school」が設定されている、およびstudent count が big school min size 以上であるとき真。 | _A big school: a school with at least as many students as the town's setting (each who attends it is a Student, by the domain of attends). Open world: TRUE, or not known. Switched off as a class by the one Reasoning row (BigSchoolIsOn): then never TRUE._ |
-| Is Empty Building | 次のすべてが成り立つ: フラグ「empty building is on」が設定されている、フラグ「school」が設定されている、およびstudent count が 0 であるとき真。 | _An empty building: a school nobody attends. Defined by the town from what is stated, so it follows the students, and never stated. Switched off as a class by the one Reasoning row (EmptyBuildingIsOn): then never TRUE._ |
+| Is Big School | 次のすべてが成り立つ: フラグ「school」が設定されているおよびstudent count が big school min size 以上であるとき真。 | _A big school: a school with at least as many students as the town's setting (each who attends it is a Student, by the domain of attends). Open world: TRUE, or not known._ |
+| Is Empty Building | 次のすべてが成り立つ: フラグ「school」が設定されているおよびstudent count が 0 であるとき真。 | _An empty building: a school nobody attends. Defined by the town from what is stated, so it follows the students, and never stated._ |
 | Big School Enrollment Count | Individualの「enrollments」のうち、「School is Big」であるものの件数。 | _How many big schools this individual attends._ |
-| Attends Big School | 次のすべてが成り立つ: フラグ「big school student is on」が設定されているおよびbig school enrollment count が 0 より大きいとき真。 | _Attends at least one big school. Switched off as a class by the one Reasoning row (BigSchoolStudentIsOn): then never TRUE._ |
+| Attends Big School | big school enrollment count が 0 より大きいとき真。 | _Attends at least one big school._ |
 | Is Person and School | 次のすべてが成り立つ: 次のいずれかが成り立つ: フラグ「person」が設定されているまたはフラグ「student」が設定されているおよびフラグ「school」が設定されているとき真。 | _A contradiction: nothing is both a person and a school (the classes are disjoint, and a Student is a kind of Person, so a student that is a school counts too)._ |
 
 <details open>
 <summary>サンプルデータ</summary>
 
-| Name ƒ | Label | Sort Order | Portrait Image ƒ | Portrait Name ƒ | Portrait Page ƒ | Symmetric is on ƒ | Domain Range is on ƒ | Subclass is on ƒ | Is Asserted Person | Is Asserted School | Is Asserted Student | Age | Has Age ƒ | Stated Fact Count ƒ | Count of Grade Level Records ƒ | Latest Grade Level Seq ƒ | Latest Grade Level Record ƒ | Has Grade Level ƒ | Current Grade Level Record ƒ | Grade Level ƒ | Count of Role Records ƒ | Latest Role Seq ƒ | Latest Role Record ƒ | Has Role ƒ | Current Role Record ƒ | Role ƒ | School Count ƒ | Student Count ƒ | Has Student Evidence ƒ | Is Student by Domain ƒ | Is Student ƒ | Is Student Concluded ƒ | Is Person by Subclass ƒ | Is Person ƒ | Is Person Concluded ƒ | Is School by Range ƒ | Is School ƒ | Is School Concluded ƒ | Classes ƒ | Child Count ƒ | Parent Count ƒ | Grandchild Count ƒ | Grandparent Count ƒ | Descendant Count ƒ | Ancestor Count ƒ | Stated Spouse Count ƒ | Mirrored Spouse Count ƒ | Spouse Count ƒ | Stated Friend Count ƒ | Mirrored Friend Count ƒ | Friend Count ƒ | Big School Min Size ƒ | Big School is on ƒ | Big School Student is on ƒ | Empty Building is on ƒ | Is Big School ƒ | Is Empty Building ƒ | Big School Enrollment Count ƒ | Attends Big School ƒ | Is Person and School ƒ |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Marvin | Marvin | 1 | https://static.wikia.nocookie.net/southpark/images/d/db/Marsh-family-grandpa-marsh-w-purple-blanket.png/revision/latest | Marvin Marsh | https://southpark.fandom.com/wiki/Marvin_Marsh | true | true | true | false | false | false | — | false | 0 | 0 | 0 | — | — | — | — | 0 | 0 | — | — | — | — | 0 | 0 | false | false | — | — | false | — | — | false | — | — | — | 1 | 0 | 2 | 0 | 3 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 2 | true | true | true | — | — | 0 | — | — |
-| Randy | Randy | 2 | https://static.wikia.nocookie.net/southparkfanon/images/d/d6/Randy_Marsh.png/revision/latest | Randy Marsh | https://southpark.fandom.com/wiki/Randy_Marsh | true | true | true | false | false | false | — | false | 0 | 0 | 0 | — | — | — | — | 0 | 0 | — | — | — | — | 0 | 0 | false | false | — | — | false | — | — | false | — | — | — | 2 | 1 | 0 | 0 | 2 | 1 | 1 | 0 | 1 | 0 | 0 | 0 | 2 | true | true | true | — | — | 0 | — | — |
-| Stan | Stan | 3 | https://static.wikia.nocookie.net/southpark/images/c/c6/Stan-marsh-0.png/revision/latest | Stan Marsh | https://southpark.fandom.com/wiki/Stan_Marsh | true | true | true | true | false | false | 10 | true | 2 | 1 | 8 | Stan\|hasGradeLevel\|8 | true | Stan\|hasGradeLevel\|8 | 4 | 1 | 9 | Stan\|hasRole\|9 | true | Stan\|hasRole\|9 | Student | 1 | 0 | true | true | true | true | true | true | — | false | — | — | Person, Student | 0 | 1 | 0 | 1 | 0 | 2 | 0 | 0 | 0 | 1 | 0 | 1 | 2 | true | true | true | — | — | 0 | — | — |
+| Name ƒ | Label | Sort Order | Portrait Image ƒ | Portrait Name ƒ | Portrait Page ƒ | Symmetric is on ƒ | Domain Range is on ƒ | Subclass is on ƒ | Is Asserted Person | Is Asserted School | Is Asserted Student | Age | Has Age ƒ | Stated Fact Count ƒ | Count of Grade Level Records ƒ | Latest Grade Level Seq ƒ | Latest Grade Level Record ƒ | Has Grade Level ƒ | Current Grade Level Record ƒ | Grade Level ƒ | Count of Role Records ƒ | Latest Role Seq ƒ | Latest Role Record ƒ | Has Role ƒ | Current Role Record ƒ | Role ƒ | School Count ƒ | Student Count ƒ | Has Student Evidence ƒ | Is Student by Domain ƒ | Is Student ƒ | Is Student Concluded ƒ | Is Person by Subclass ƒ | Is Person ƒ | Is Person Concluded ƒ | Is School by Range ƒ | Is School ƒ | Is School Concluded ƒ | Classes ƒ | Child Count ƒ | Parent Count ƒ | Grandchild Count ƒ | Grandparent Count ƒ | Descendant Count ƒ | Ancestor Count ƒ | Stated Spouse Count ƒ | Mirrored Spouse Count ƒ | Spouse Count ƒ | Stated Friend Count ƒ | Mirrored Friend Count ƒ | Friend Count ƒ | Big School Min Size ƒ | Is Big School ƒ | Is Empty Building ƒ | Big School Enrollment Count ƒ | Attends Big School ƒ | Is Person and School ƒ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Randy | Randy | 2 | https://static.wikia.nocookie.net/southparkfanon/images/d/d6/Randy_Marsh.png/revision/latest | Randy Marsh | https://southpark.fandom.com/wiki/Randy_Marsh | true | true | false | false | false | false | — | false | 0 | 0 | 0 | — | — | — | — | 0 | 0 | — | — | — | — | 0 | 0 | false | false | — | — | false | — | — | false | — | — | — | 2 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 1 | 0 | 0 | 0 | 2 | — | — | 0 | — | — |
+| Stan | Stan | 3 | https://static.wikia.nocookie.net/southpark/images/c/c6/Stan-marsh-0.png/revision/latest | Stan Marsh | https://southpark.fandom.com/wiki/Stan_Marsh | true | true | false | true | false | false | — | false | 1 | 1 | 8 | Stan\|hasGradeLevel\|8 | true | Stan\|hasGradeLevel\|8 | 4 | 1 | 9 | Stan\|hasRole\|9 | true | Stan\|hasRole\|9 | Student | 1 | 0 | true | true | true | true | false | true | — | false | — | — | Person, Student | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 1 | 2 | — | — | 1 | true | — |
+| Sharon | Sharon | 4 | https://static.wikia.nocookie.net/southpark/images/9/99/Sharon_Marsh.png/revision/latest | Sharon Marsh | https://southpark.fandom.com/wiki/Sharon_Marsh | true | true | false | false | false | false | — | false | 0 | 0 | 0 | — | — | — | — | 0 | 0 | — | — | — | — | 0 | 0 | false | false | — | — | false | — | — | false | — | — | — | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 1 | 0 | 0 | 0 | 2 | — | — | 0 | — | — |
 
 _ƒ は計算列を示します。_
 
@@ -209,9 +217,8 @@ _ƒ は計算列を示します。_
 
 | Name ƒ | Is Stated As Parent of | Is Stated As Child of | Parent Label ƒ | Child Label ƒ | Inverse is on ƒ | Symmetric is on ƒ | Disjoint is on ƒ | Parent of Holds ƒ | Child of Holds ƒ | Parent of is Concluded ƒ | Child of is Concluded ƒ | Parent Child Key ƒ | Child Parent Key ƒ | Spouse As Stated Count ƒ | Spouse As Mirrored Count ƒ | Parent is Spouse of Child ƒ | Is Contradiction ƒ | Is Self Link ƒ | Reverse Row Count ƒ | Is Reversed ƒ |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Marvin is parent of Randy | true | false | Marvin | Randy | true | true | true | true | true | — | true | Marvin\|Randy | Randy\|Marvin | 0 | 0 | false | — | — | 0 | — |
-| Randy is parent of Stan | true | false | Randy | Stan | true | true | true | true | true | — | true | Randy\|Stan | Stan\|Randy | 0 | 0 | false | — | — | 0 | — |
-| Randy is parent of Shelly | true | false | Randy | Shelly | true | true | true | true | true | — | true | Randy\|Shelly | Shelly\|Randy | 0 | 0 | false | — | — | 0 | — |
+| Randy is parent of Stan | true | false | Randy | Stan | true | true | false | true | true | — | true | Randy\|Stan | Stan\|Randy | 0 | 0 | false | — | — | 0 | — |
+| Randy is parent of Shelly | true | false | Randy | Shelly | true | true | false | true | true | — | true | Randy\|Shelly | Shelly\|Randy | 0 | 0 | false | — | — | 0 | — |
 
 _ƒ は計算列を示します。_
 
@@ -289,7 +296,8 @@ _ƒ は計算列を示します。_
 
 | Name ƒ | Student Label ƒ | School Label ƒ | School is Big ƒ |
 |---|---|---|---|
-| Stan attends South Park Elementary | Stan | South Park Elementary | — |
+| Stan attends South Park Elementary | Stan | South Park Elementary | true |
+| Kyle attends South Park Elementary | Kyle | South Park Elementary | true |
 
 _ƒ は計算列を示します。_
 
@@ -324,9 +332,8 @@ _ƒ は計算列を示します。_
 
 | Name ƒ | Path Number | Grandparent ƒ | Upper Child ƒ | Lower Parent ƒ | Grandchild ƒ | Grandparent Label ƒ | Grandchild Label ƒ | Upper Holds ƒ | Lower Holds ƒ | Links ƒ | Chain is on ƒ | Holds ƒ | Holds Unit ƒ | Pair Key ƒ | First Holding Path ƒ | Is Concluded ƒ |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Marvin is grandparent of Stan | 2 | Marvin | Randy | Randy | Stan | Marvin | Stan | true | true | true | true | true | 1 | Marvin\|isGrandparentOf\|Stan | 2 | true |
-| Marvin is grandparent of Shelly | 3 | Marvin | Randy | Randy | Shelly | Marvin | Shelly | true | true | true | true | true | 1 | Marvin\|isGrandparentOf\|Shelly | 3 | true |
-| (Randy\|isParentOf\|Stan does not lead to Marvin\|isParentOf\|Randy) | 4 | Randy | Stan | Marvin | Randy | Randy | Randy | true | true | false | true | — | 0 | — | 0 | — |
+| (Randy\|isParentOf\|Stan does not lead to Randy\|isParentOf\|Shelly) | 2 | Randy | Stan | Randy | Shelly | Randy | Shelly | true | true | false | false | — | 0 | — | 0 | — |
+| (Randy\|isParentOf\|Shelly does not lead to Randy\|isParentOf\|Stan) | 3 | Randy | Shelly | Randy | Stan | Randy | Stan | true | true | false | false | — | 0 | — | 0 | — |
 
 _ƒ は計算列を示します。_
 
@@ -366,9 +373,9 @@ _ƒ は計算列を示します。_
 
 | Name ƒ | Pair Number | Is Stated | Ancestor Label ƒ | Descendant Label ƒ | Subproperty is on ƒ | Pair Key ƒ | Holding Parenthood Count ƒ | Follows From Parenthood ƒ | Holds Directly ƒ | Count of Paths in Round1 ƒ | Holds After Round1 ƒ | Count of Paths in Round2 ƒ | Holds After Round2 ƒ | Count of Paths in Round3 ƒ | Holds After Round3 ƒ | Holds ƒ | Is Concluded ƒ | Is Concluded From Parenthood ƒ | Is Concluded Through Others ƒ | Count of Pending Paths ƒ | Is Pending ƒ |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Marvin is ancestor of Randy | 2 | false | Marvin | Randy | true | Marvin\|Randy | 1 | true | true | 0 | true | 0 | true | 0 | true | true | true | true | — | 0 | false |
-| Marvin is ancestor of Stan | 3 | false | Marvin | Stan | true | Marvin\|Stan | 0 | false | — | 1 | true | 1 | true | 1 | true | true | true | — | true | 0 | false |
-| Marvin is ancestor of Sharon | 4 | false | Marvin | Sharon | true | Marvin\|Sharon | 0 | false | — | 0 | — | 0 | — | 0 | — | — | — | — | — | 0 | false |
+| Randy is ancestor of Stan | 2 | false | Randy | Stan | false | Randy\|Stan | 1 | false | — | 0 | — | 0 | — | 0 | — | — | — | — | — | 0 | false |
+| Randy is ancestor of Sharon | 3 | false | Randy | Sharon | false | Randy\|Sharon | 0 | false | — | 0 | — | 0 | — | 0 | — | — | — | — | — | 0 | false |
+| Randy is ancestor of Shelly | 4 | false | Randy | Shelly | false | Randy\|Shelly | 1 | false | — | 0 | — | 0 | — | 0 | — | — | — | — | — | 0 | false |
 
 _ƒ は計算列を示します。_
 
@@ -406,9 +413,9 @@ _ƒ は計算列を示します。_
 
 | Name ƒ | Path Number | Ancestor Label ƒ | Middle Label ƒ | Descendant Label ƒ | Transitive is on ƒ | Upper Holds Directly ƒ | Lower Holds Directly ƒ | Upper Holds After Round1 ƒ | Lower Holds After Round1 ƒ | Upper Holds After Round2 ƒ | Lower Holds After Round2 ƒ | Upper Holds ƒ | Lower Holds ƒ | Whole Holds ƒ | Fires in Round1 Unit ƒ | Fires in Round2 Unit ƒ | Fires in Round3 Unit ƒ | Pending Unit ƒ |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Marvin is ancestor of Stan through Randy | 9 | Marvin | Randy | Stan | true | true | true | true | true | true | true | true | true | true | 1 | 1 | 1 | 0 |
-| Marvin is ancestor of Sharon through Randy | 10 | Marvin | Randy | Sharon | true | true | — | true | — | true | — | true | — | — | 0 | 0 | 0 | 0 |
-| Marvin is ancestor of Shelly through Randy | 11 | Marvin | Randy | Shelly | true | true | true | true | true | true | true | true | true | true | 1 | 1 | 1 | 0 |
+| Randy is ancestor of Sharon through Stan | 7 | Randy | Stan | Sharon | false | — | — | — | — | — | — | — | — | — | 0 | 0 | 0 | 0 |
+| Randy is ancestor of Shelly through Stan | 8 | Randy | Stan | Shelly | false | — | — | — | — | — | — | — | — | — | 0 | 0 | 0 | 0 |
+| Randy is ancestor of Kyle through Stan | 9 | Randy | Stan | Kyle | false | — | — | — | — | — | — | — | — | — | 0 | 0 | 0 | 0 |
 
 _ƒ は計算列を示します。_
 
@@ -485,9 +492,7 @@ _ƒ は計算列を示します。_
 
 | Name ƒ | Subject | Property | Object Text | Stated Seq | Symmetric is on ƒ | Property is Symmetric ƒ | Property is Individual ƒ | Pair Key ƒ | Reverse Key ƒ | Reverse Stated Count ƒ | Reverse is Stated ƒ | Mirror is Concluded ƒ |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Stan isSiblingOf Shelly | Stan | isSiblingOf | Shelly | 12 | true | true | true | isSiblingOf\|Stan\|Shelly | isSiblingOf\|Shelly\|Stan | 0 | false | true |
 | Shelly isJuggler true | Shelly | isJuggler | true | 13 | true | false | — | isJuggler\|Shelly\|true | isJuggler\|true\|Shelly | 0 | false | — |
-| Stan hasFavoriteColor royalblue | Stan | hasFavoriteColor | royalblue | 14 | true | false | — | hasFavoriteColor\|Stan\|royalblue | hasFavoriteColor\|royalblue\|Stan | 0 | false | — |
 
 _ƒ は計算列を示します。_
 
@@ -514,8 +519,8 @@ _ƒ は計算列を示します。_
 
 | Name ƒ | Label | Property Kind | Datatype | Domain Class | Range Class | Has One Current Value | Is Symmetric | Sort Order | Value is Individual ƒ | Count of Stated Facts ƒ |
 |---|---|---|---|---|---|---|---|---|---|---|
-| has favorite color | has favorite color | datatype | xsd:string | Person | — | true | false | 12 | — | 3 |
-| has address | has address | datatype | xsd:string | Person | — | true | false | 13 | — | 6 |
+| has favorite color | has favorite color | datatype | xsd:string | Person | — | true | false | 12 | — | 0 |
+| has address | has address | datatype | xsd:string | Person | — | true | false | 13 | — | 0 |
 | is juggler | is juggler | datatype | xsd:boolean | Person | — | true | false | 14 | — | 1 |
 
 _ƒ は計算列を示します。_
@@ -568,22 +573,21 @@ _ƒ は計算列を示します。_
 
 | 用語 | 説明 | 補足コメント |
 |------|-------------|-------------------|
-| **Street Feature** | Everything the street can draw, one row each, and whether it does now. The street shows what it is given: it knows how to draw friends playing, a juggler, siblings fighting, a favorite color, an address, a student's cap, a big school with its bus, an empty school, and nothing of what gives somebody a sibling or makes them a juggler. A row switched off makes the street skip that drawing (the town still holds the fact), so the street can be shown with few of its features or all. This is about the picture, not the town: Leave town and the two resets do not touch it. | — |
-| Name | label と同じ。 | _The drawing, as the page words it._ |
-| Reasoning | 定義済みの属性。 | _The world this row belongs to._ |
-| Label | 定義済みの属性。 | _How the page words the drawing._ |
-| Description | 定義済みの属性。 | _What the street draws, in plain words, and which fact of the town it reads: the hover over the drawing's switch._ |
-| Is on | 空文字列とき真。 | _The street draws it. Switched off, the street does not draw it and it has no effect on the street's day; the fact it reads stays in the town, on the graph and in the lists. A town with no such row draws it._ |
-| Sort Order | 定義済みの属性。 | _Position in the list._ |
+| **Pick Link** | Connections between picks that no axiom column states (a class the closed world defines, the classes a rule produces); the others are read from ERBTables axioms and ERBFields OWL definitions, never stored here. | — |
+| Name | pick link ID と同じ。 | _The connection's key._ |
+| From Pick | 定義済みの属性。 | _A FactPatterns id (rule:domain, defined:isA:BigSchool), a PropertyDefinitions id (attends) or a class name (Student, School)._ |
+| Relation | 定義済みの属性。 | _produces (a rule makes a class), reads (a class reads another class), counts (a class counts the rows of a relationship), needs (it cannot work without the other: ticking it switches the other on)._ |
+| To Pick | 定義済みの属性。 | _The other end of the connection._ |
+| Is Required | 空文字列とき真。 | _True when FromPick cannot work without ToPick: ticking FromPick switches ToPick on, and ToPick cannot be switched off while FromPick is on._ |
 
 <details open>
 <summary>サンプルデータ</summary>
 
-| Name ƒ | Label | Description | Is on | Sort Order |
+| Name ƒ | From Pick | Relation | To Pick | Is Required |
 |---|---|---|---|---|
-| Friends play at the park | Friends play at the park | Friends (is friend of, both ways) go to the park every afternoon, school or not, and play there together until it is time to go home. Reads the Friendships. | true | 1 |
-| A juggler juggles | A juggler juggles | Whoever is a juggler (is juggler: true) goes to the spot beside the park in a clown hat and juggles three balls, and ignores their friends. Off, they are a person like any other and play with their friends. | true | 2 |
-| Siblings fight at night | Siblings fight at night | Two people of whom is sibling of is said (from either end) who live in one house fight each night: they shake in a cloud of dust and stars. Reads is sibling of. | true | 3 |
+| rule:domain\|produces\|Student | rule:domain | produces | Student | false |
+| rule:domain\|produces\|School | rule:domain | produces | School | false |
+| defined:isA:EmptyBuilding\|counts\|attends | defined:isA:EmptyBuilding | counts | attends | true |
 
 _ƒ は計算列を示します。_
 
@@ -591,9 +595,54 @@ _ƒ は計算列を示します。_
 
 | 用語 | 説明 | 補足コメント |
 |------|-------------|-------------------|
-| **Fact Pattern** | Where each kind of fact of her ontology lives in this model, and where each of her conclusions shows. This is the contract the two rulebooks are kept level by: tools/ontology-to-sdlaf.mjs fills this model's rows from her stated facts, tools/sdlaf-to-ontology.mjs states this model's rows as her facts, and a test holds the two to the same conclusions. Kinds: things (the table of individuals: its Label, SortOrder and Portrait are the thing's), portraits (the pictures, the same rows in both), class (an asserted class is a yes/no column), attribute (a value is a column), record (each statement is a row, the latest in effect), link (a row between two individuals; a flag when one table holds two properties, and when the table's rows are candidates: the flag then says which candidate is stated), other (carried word for word), properties (her properties no pattern names, as rows, so the model can say whatever her ontology can: its ObjectField words the property, its FlagField says its values are individuals), pairs (candidate rows: every ordered pair of another table's rows; with StartField and EndField, only two rows that meet, the first one's end being the second one's start; with WholeField, only where the source table has the row running from the first one's start to the second one's end, which the candidate then links to), lineage (the link the family tree is drawn by: its subject stands a generation above its object), conclusion and contradiction (the computed flag that says so), pending (a count of conclusions the rounds did not reach), switch (a rule's switch), total (a count of the whole town). A conclusion or a contradiction also names the rule that answers for it and the count that rolls it up. | — |
+| **Street Feature** | Everything the street can draw, one row each; whether it does now is the field of the one world row the row's SwitchField names. The street shows what it is given: it knows how to draw friends playing, a juggler, siblings fighting, a favorite color, an address, a student's cap, a big school with its bus, an empty school, and nothing of what gives somebody a sibling or makes them a juggler. A row switched off makes the street skip that drawing (the town still holds the fact), so the street can be shown with few of its features or all. The switches are the town's: an unsaved change, part of every version, and a template or a reset brings version 1's. | — |
+| Name | label と同じ。 | _The drawing, as the page words it._ |
+| Reasoning | 定義済みの属性。 | _The world this row belongs to._ |
+| Label | 定義済みの属性。 | _How the page words the drawing._ |
+| Description | 定義済みの属性。 | _What the street draws, in plain words, and which fact of the town it reads: the hover over the drawing's switch._ |
+| Street Feature Group | 定義済みの属性。 | _The heading this feature is listed under in the street's settings (a StreetFeatureGroups row). Blank: listed under Other._ |
+| Switch Field | 定義済みの属性。 | _The field of the one world row (Reasoning, and the ontology's Graphs row field of the same name) that says whether the street draws this feature. A feature is off only when that field is false._ |
+| Sort Order | 定義済みの属性。 | _Position in the list._ |
+
+<details open>
+<summary>サンプルデータ</summary>
+
+| Name ƒ | Label | Description | Switch Field | Sort Order |
+|---|---|---|---|---|
+| Friends play at the park | Friends play at the park | Friends (is friend of, both ways) go to the park every afternoon, school or not, and play there together until it is time to go home. Reads the Friendships. | StreetFriendsPlayIsOn | 1 |
+| A juggler juggles | A juggler juggles | Whoever is a juggler (is juggler: true) goes to the spot beside the park in a clown hat and juggles three balls, and ignores their friends. Off, they are a person like any other and play with their friends. | StreetJugglerIsOn | 2 |
+| Siblings fight at night | Siblings fight at night | Two people of whom is sibling of is said (from either end) who live in one house fight each night: they shake in a cloud of dust and stars. Reads is sibling of. | StreetSiblingFightsIsOn | 3 |
+
+_ƒ は計算列を示します。_
+
+</details>
+
+| 用語 | 説明 | 補足コメント |
+|------|-------------|-------------------|
+| **Street Feature Group** | The headings the street's settings group its features under. A catalog: which features are on is said by the world row (each feature's SwitchField). | — |
+| Name | label と同じ。 | _The group's name._ |
+| Label | 定義済みの属性。 | _The group's heading in the street's settings._ |
+| Description | 定義済みの属性。 | _What the group's features have in common: the hover of its heading._ |
+| Sort Order | 定義済みの属性。 | _Order of the groups in the street's settings._ |
+
+<details open>
+<summary>サンプルデータ</summary>
+
+| Name ƒ | Label | Description | Sort Order |
+|---|---|---|---|
+| Out and about | Out and about | What people do on the street: play, juggle, fight. | 1 |
+| Who they are | Who they are | What a person's picture and house say about them: a color, an address, a cap. | 2 |
+| Schools | Schools | How schools are drawn: big, with a bus, or empty. | 3 |
+
+_ƒ は計算列を示します。_
+
+</details>
+
+| 用語 | 説明 | 補足コメント |
+|------|-------------|-------------------|
+| **Fact Pattern** | Where each kind of fact of her ontology lives in this model, and where each of her conclusions shows. This is the contract the two rulebooks are kept level by: tools/ontology-to-sdlaf.mjs fills this model's rows from her stated facts, tools/sdlaf-to-ontology.mjs states this model's rows as her facts, and a test holds the two to the same conclusions. Kinds: things (the table of individuals: its Label, SortOrder and Portrait are the thing's), portraits (the pictures, the same rows in both), class (an asserted class is a yes/no column), attribute (a value is a column), record (each statement is a row, the latest in effect), link (a row between two individuals; a flag when one table holds two properties, and when the table's rows are candidates: the flag then says which candidate is stated), other (carried word for word), properties (her properties no pattern names, as rows, so the model can say whatever her ontology can: its ObjectField words the property, its FlagField says its values are individuals), pairs (candidate rows: every ordered pair of another table's rows; with StartField and EndField, only two rows that meet, the first one's end being the second one's start; with WholeField, only where the source table has the row running from the first one's start to the second one's end, which the candidate then links to), lineage (the link the family tree is drawn by: its subject stands a generation above its object), conclusion and contradiction (the computed flag that says so), pending (a count of conclusions the rounds did not reach), switch (a rule's switch), total (a count of the whole town), setting (a value of the world row the rules read; ObjectField names the field, which the ontology's world row has under the same name), street (a setting of the street's picture, held the same way), features (the catalog of what the street can draw: its FlagField names the column that holds each row's switch, a field of the world row), featureGroups, groups and pickLinks (the catalogs the pages group and relate the picks by), defined (a class the model works out; SwitchField is its switch on the world row), definitions (her properties as rows). A conclusion or a contradiction also names the rule that answers for it and the count that rolls it up. | — |
 | Name | fact pattern ID と同じ。 | _The pattern's key._ |
-| Kind | 定義済みの属性。 | _things, portraits, class, attribute, record, link, other, properties, pairs, lineage, conclusion, contradiction, pending, switch or total._ |
+| Kind | 定義済みの属性。 | _things, portraits, class, attribute, record, link, other, properties, definitions, pairs, lineage, conclusion, contradiction, defined, pending, switch, total, setting, street, features, featureGroups, groups or pickLinks._ |
 | Property | 定義済みの属性。 | _Her property (or, for a switch, her rule; for a contradiction, the two properties that exclude each other)._ |
 | Object Class | 定義済みの属性。 | _For isA: the class._ |
 | Wording | 定義済みの属性。 | _The fact in words, between subject and object._ |
@@ -601,7 +650,7 @@ _ƒ は計算列を示します。_
 | Table Name | 定義済みの属性。 | _The table of this model that holds it._ |
 | Subject Field | 定義済みの属性。 | _The field holding the fact's subject. Blank: the row itself is the subject._ |
 | Object Field | 定義済みの属性。 | _The field holding the fact's object or value._ |
-| Flag Field | 定義済みの属性。 | _The yes/no field that says the fact is stated (class, link), switched on (record), concluded (conclusion) or contradicted (contradiction). Blank on a link: a row is a stated fact._ |
+| Flag Field | 定義済みの属性。 | _The yes/no field that says the fact is stated (class, link), switched on (record), concluded (conclusion) or contradicted (contradiction). Blank on a link: a row is a stated fact. On the features row: the column of the catalog that names each feature's switch, a field of the world row._ |
 | In Effect Field | 定義済みの属性。 | _For a record: the yes/no field that says this is the one in effect._ |
 | Seq Field | 定義済みの属性。 | _The field holding when it was stated (record, other), or the candidate's number (pairs)._ |
 | Property Field | 定義済みの属性。 | _For other facts: the field holding her property._ |
@@ -615,6 +664,7 @@ _ƒ は計算列を示します。_
 | Switch Field | 定義済みの属性。 | _For a defined class: the field of the one world row (the switch rows' TableName) that switches the class on and off; the town's pop-up draws it as the class's checkbox, like a rule's._ |
 | Axiom Column | 定義済みの属性。 | _For a switch (a rule): the column of ERBTables or ERBFields the rule reads (InverseLabel, IsSymmetric, ChainOf, DomainClass, RangeClass, DisjointWith, SubPropertyOf, IsTransitive, SubClassOf), so a page can say which relationships a rule touches and which rules touch a relationship, from rows._ |
 | Is Required | 空文字列とき真。 | _For a switch (a rule): a relationship whose axiom this rule's AxiomColumn reads is incomplete without the rule (Inverse: a child link without its parent link; Symmetric: a friend link only one way). Ticking such a relationship switches the rule on with it; a rule that only enriches (Subproperty, Transitive...) is not required._ |
+| Rule Glyph | 定義済みの属性。 | _For a switch (a rule): the one character drawn in front of the rule's line in the town's panel (⇄ inverse, ↔ symmetric, ⊂ subproperty, ∘ chain, ⊥ disjoint, ⁺ transitive, ⊑ subclass, ⇥ domain and range). A rule an AI adds names its own._ |
 | Pick Group | 定義済みの属性。 | _The group of the town's pop-up this pick belongs to (a PickGroups row). Blank: it is listed under Other._ |
 | Is Addition | 空文字列とき真。 | _For a switch: TRUE for a rule this rebuild added. Her page has the five where it is FALSE._ |
 | Sort Order | 定義済みの属性。 | _Order of the patterns._ |
@@ -622,11 +672,11 @@ _ƒ は計算列を示します。_
 <details open>
 <summary>サンプルデータ</summary>
 
-| Name ƒ | Kind | Property | Object Class | Wording | Inverse Wording | Table Name | Subject Field | Object Field | Flag Field | In Effect Field | Seq Field | Property Field | Source Table | Start Field | End Field | Whole Field | Rule | Count Field | Badge | Switch Field | Axiom Column | Is Required | Pick Group | Is Addition | Sort Order |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| individuals | things | — | — | — | — | Individuals | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | false | 1 |
-| portraits | portraits | — | — | — | — | Portraits | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | false | 2 |
-| isA:Person | class | isA | Person | is a | — | Individuals | — | — | IsAssertedPerson | — | — | — | — | — | — | — | — | — | — | — | — | — | — | false | 3 |
+| Name ƒ | Kind | Property | Object Class | Wording | Inverse Wording | Table Name | Subject Field | Object Field | Flag Field | In Effect Field | Seq Field | Property Field | Source Table | Start Field | End Field | Whole Field | Rule | Count Field | Badge | Switch Field | Axiom Column | Is Required | Rule Glyph | Pick Group | Is Addition | Sort Order |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| individuals | things | — | — | — | — | Individuals | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | false | 1 |
+| portraits | portraits | — | — | — | — | Portraits | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | false | 2 |
+| isA:Person | class | isA | Person | is a | — | Individuals | — | — | IsAssertedPerson | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | false | 3 |
 
 _ƒ は計算列を示します。_
 
@@ -797,6 +847,7 @@ _ƒ は計算列を示します。_
 - **ancestry path**は**ancestry**をちょうど 1 件参照します
 - **grade level record**は**individual**をちょうど 1 件参照します
 - **role record**は**individual**をちょうど 1 件参照します
+- **street feature**は**street feature group**を 1 件参照できます
 - **vocabulary link**は**vocabulary**をちょうど 1 件参照します
 
 ## 3 運用ルール
@@ -808,7 +859,7 @@ _運用ルールは、ビジネスが**義務付ける**こと、**禁止する*
 
 ### 構造的制約(スキーマ由来)
 
-- reasoningは labelおよびbig school min size を持た、かつ 「On」であるかどうか、「On」であるかどうか、「On」であるかどうか、「On」であるかどうか、「On」であるかどうか、「On」であるかどうか、「On」であるかどうか、「On」であるかどうか、「On」であるかどうか、「On」であるかどうか、および「On」であるかどうかを記録し**なければなりません**。
+- reasoningは label、big school min size、およびstreet speed を持た、かつ 「On」であるかどうか、「On」であるかどうか、「On」であるかどうか、「On」であるかどうか、「On」であるかどうか、「On」であるかどうか、「On」であるかどうか、「On」であるかどうか、「On」であるかどうか、「On」であるかどうか、「On」であるかどうか、「On」であるかどうか、「Closed」であるかどうか、「On」であるかどうか、「On」であるかどうか、「On」であるかどうか、「On」であるかどうか、「On」であるかどうか、「On」であるかどうか、「On」であるかどうか、および「On」であるかどうかを記録し**なければなりません**。
 - portraitは display name、page、image、およびsort order を持た**なければなりません**。
 - individualは「reasoning」をちょうど 1 件参照し**なければなりません**。
 - individualは labelおよびsort order を持た、かつ 「Asserted Person」であるかどうか、「Asserted School」であるかどうか、および「Asserted Student」であるかどうかを記録し**なければなりません**。
@@ -851,8 +902,10 @@ _運用ルールは、ビジネスが**義務付ける**こと、**禁止する*
 - property definitionは「reasoning」をちょうど 1 件参照し**なければなりません**。
 - property definitionは labelおよびsort order を持た、かつ 「Defined」であるかどうかを記録し**なければなりません**。
 - pick groupは label、description、およびsort order を持た**なければなりません**。
+- pick linkは from pick、relation、およびto pick を持た、かつ 「Required」であるかどうかを記録し**なければなりません**。
 - street featureは「reasoning」をちょうど 1 件参照し**なければなりません**。
-- street featureは label、description、およびsort order を持た、かつ 「On」であるかどうかを記録し**なければなりません**。
+- street featureは label、description、switch field、およびsort order を持た**なければなりません**。
+- street feature groupは label、description、およびsort order を持た**なければなりません**。
 - fact patternは kind、table name、およびsort order を持た、かつ 「Addition」であるかどうかを記録し**なければなりません**。
 - page textは text を持た**なければなりません**。
 - vocabularyは label、namespace、およびsort order を持た、かつ 「Omits Ontology Header」であるかどうか、「Omits Labels」であるかどうか、および「Omits Individual Declarations」であるかどうかを記録し**なければなりません**。
@@ -954,136 +1007,135 @@ _すべての文はビジネスドメインの真実を表し、手続きでも�
 | **DR-84 Mirrored Friend Count** | individualの「mirrored friend count」は individualの「friendships」のうち、「Mirror is Concluded」であるものの件数 です。 |
 | **DR-85 Friend Count** | individualの「friend count」は stated friend count たす mirrored friend count として計算されます。 |
 | **DR-86 Big School Min Size** | individualの「big school min size」— リンクされた「reasoning」から取得されます。 |
-| **DR-87 Big School is on** | individualの「big school is on」は、リンクされた「reasoning」が「On」であるとき真になります。 |
-| **DR-88 Big School Student is on** | individualの「big school student is on」は、リンクされた「reasoning」が「On」であるとき真になります。 |
-| **DR-89 Empty Building is on** | individualの「empty building is on」は、リンクされた「reasoning」が「On」であるとき真になります。 |
-| **DR-90 Is Big School** | 次のすべてが成り立つ: フラグ「big school is on」が設定されている、フラグ「school」が設定されている、およびstudent count が big school min size 以上である場合、individualは「Big School」と見なされます。 |
-| **DR-91 Is Empty Building** | 次のすべてが成り立つ: フラグ「empty building is on」が設定されている、フラグ「school」が設定されている、およびstudent count が 0 である場合、individualは「Empty Building」と見なされます。 |
-| **DR-92 Big School Enrollment Count** | individualの「big school enrollment count」は individualの「enrollments」のうち、「School is Big」であるものの件数 です。 |
-| **DR-93 Attends Big School** | 次のすべてが成り立つ: フラグ「big school student is on」が設定されているおよびbig school enrollment count が 0 より大きい場合、individualは「Big School」を満たすと見なされます。 |
-| **DR-94 Is Person and School** | 次のすべてが成り立つ: 次のいずれかが成り立つ: フラグ「person」が設定されているまたはフラグ「student」が設定されているおよびフラグ「school」が設定されている場合、individualは「Person and School」と見なされます。 |
-| **DR-95 Name** | parenthoodの「name」は parent label、続いて 「 is parent of 」、続いて child label として計算されます。 |
-| **DR-96 Parent Label** | parenthoodの「parent label」— リンクされた「parent」から取得されます。 |
-| **DR-97 Child Label** | parenthoodの「child label」— リンクされた「child」から取得されます。 |
-| **DR-98 Inverse is on** | parenthoodの「inverse is on」は、リンクされた「reasoning」が「On」であるとき真になります。 |
-| **DR-99 Symmetric is on** | parenthoodの「symmetric is on」は、リンクされた「reasoning」が「On」であるとき真になります。 |
-| **DR-100 Disjoint is on** | parenthoodの「disjoint is on」は、リンクされた「reasoning」が「On」であるとき真になります。 |
-| **DR-101 Parent of Holds** | 次のいずれかが成り立つ: フラグ「stated as parent of」が設定されているまたは次のすべてが成り立つ: フラグ「inverse is on」が設定されているおよびフラグ「stated as child of」が設定されている場合、parenthoodは「Parent of Holds」と記録されます。 |
-| **DR-102 Child of Holds** | 次のいずれかが成り立つ: フラグ「stated as child of」が設定されているまたは次のすべてが成り立つ: フラグ「inverse is on」が設定されているおよびフラグ「stated as parent of」が設定されている場合、parenthoodは「Child of Holds」と記録されます。 |
-| **DR-103 Parent of is Concluded** | 次のすべてが成り立つ: フラグ「parent of holds」が設定されているおよびフラグ「stated as parent of」が設定されていない場合、parenthoodは「Parent of is Concluded」と記録されます。 |
-| **DR-104 Child of is Concluded** | 次のすべてが成り立つ: フラグ「child of holds」が設定されているおよびフラグ「stated as child of」が設定されていない場合、parenthoodは「Child of is Concluded」と記録されます。 |
-| **DR-105 Parent Child Key** | parenthoodの「parent child key」は parent、続いて 「|」、続いて child として計算されます。 |
-| **DR-106 Child Parent Key** | parenthoodの「child parent key」は child、続いて 「|」、続いて parent として計算されます。 |
-| **DR-107 Spouse As Stated Count** | parenthoodの「spouse as stated count」は parenthoodに関連する「marriages」の件数 です。 |
-| **DR-108 Spouse As Mirrored Count** | parenthoodの「spouse as mirrored count」は parenthoodに関連する「marriages」の件数 です。 |
-| **DR-109 Parent is Spouse of Child** | 次のいずれかが成り立つ: spouse as stated count が 0 より大きいまたは次のすべてが成り立つ: フラグ「symmetric is on」が設定されているおよびspouse as mirrored count が 0 より大きい場合、parenthoodは「Parent is Spouse of Child」と記録されます。 |
-| **DR-110 Is Contradiction** | 次のすべてが成り立つ: フラグ「disjoint is on」が設定されている、フラグ「parent of holds」が設定されている、およびフラグ「parent is spouse of child」が設定されている場合、parenthoodは「Contradiction」と見なされます。 |
-| **DR-111 Is Self Link** | 次のすべてが成り立つ: フラグ「parent of holds」が設定されているおよびparent が child である場合、parenthoodは「Self Link」と見なされます。 |
-| **DR-112 Reverse Row Count** | parenthoodの「reverse row count」は parenthoodの「parenthoods」のうち、「Parent of Holds」であるものの件数 です。 |
-| **DR-113 Is Reversed** | 次のすべてが成り立つ: フラグ「parent of holds」が設定されている、reverse row count が 0 より大きい、およびparent が child でない場合、parenthoodは「Reversed」と見なされます。 |
-| **DR-114 Name** | marriageの「name」は partner a label、続いて 「 is spouse of 」、続いて partner b label として計算されます。 |
-| **DR-115 Partner a Label** | marriageの「partner a label」— リンクされた「partner a」から取得されます。 |
-| **DR-116 Partner B Label** | marriageの「partner b label」— リンクされた「partner b」から取得されます。 |
-| **DR-117 Symmetric is on** | marriageの「symmetric is on」は、リンクされた「reasoning」が「On」であるとき真になります。 |
-| **DR-118 Pair Key** | marriageの「pair key」は partner a、続いて 「|」、続いて partner b として計算されます。 |
-| **DR-119 Reverse Key** | marriageの「reverse key」は partner b、続いて 「|」、続いて partner a として計算されます。 |
-| **DR-120 Reverse Stated Count** | marriageの「reverse stated count」は marriageに関連する「marriages」の件数 です。 |
-| **DR-121 Reverse is Stated** | reverse stated count が 0 より大きい場合、marriageは「Reverse is Stated」と記録されます。 |
-| **DR-122 Mirror is Concluded** | 次のすべてが成り立つ: フラグ「symmetric is on」が設定されているおよびフラグ「reverse is stated」が設定されていない場合、marriageは「Mirror is Concluded」と記録されます。 |
-| **DR-123 Is Self Link** | partner a が partner b である場合、marriageは「Self Link」と見なされます。 |
-| **DR-124 Name** | friendshipの「name」は friend a label、続いて 「 is friend of 」、続いて friend b label として計算されます。 |
-| **DR-125 Friend a Label** | friendshipの「friend a label」— リンクされた「friend a」から取得されます。 |
-| **DR-126 Friend B Label** | friendshipの「friend b label」— リンクされた「friend b」から取得されます。 |
-| **DR-127 Symmetric is on** | friendshipの「symmetric is on」は、リンクされた「reasoning」が「On」であるとき真になります。 |
-| **DR-128 Pair Key** | friendshipの「pair key」は friend a、続いて 「|」、続いて friend b として計算されます。 |
-| **DR-129 Reverse Key** | friendshipの「reverse key」は friend b、続いて 「|」、続いて friend a として計算されます。 |
-| **DR-130 Reverse Stated Count** | friendshipの「reverse stated count」は friendshipに関連する「friendships」の件数 です。 |
-| **DR-131 Reverse is Stated** | reverse stated count が 0 より大きい場合、friendshipは「Reverse is Stated」と記録されます。 |
-| **DR-132 Mirror is Concluded** | 次のすべてが成り立つ: フラグ「symmetric is on」が設定されているおよびフラグ「reverse is stated」が設定されていない場合、friendshipは「Mirror is Concluded」と記録されます。 |
-| **DR-133 Is Self Link** | friend a が friend b である場合、friendshipは「Self Link」と見なされます。 |
-| **DR-134 Name** | enrollmentの「name」は student label、続いて 「 attends 」、続いて school label として計算されます。 |
-| **DR-135 Student Label** | enrollmentの「student label」— リンクされた「student」から取得されます。 |
-| **DR-136 School Label** | enrollmentの「school label」— リンクされた「school」から取得されます。 |
-| **DR-137 School is Big** | enrollmentの「school is big」は、リンクされた「school」が「Big School」であるとき真になります。 |
-| **DR-138 Name** | Grandparenthoodの「name」は、次の優先順位で決まります:<br>1. フラグ「links」が設定されている場合は grandparent label、続いて 「 is grandparent of 」、続いて grandchild label;<br>2. それ以外の場合は 「(」、続いて upper link、続いて 「 does not lead to 」、続いて lower link、続いて 「)」。 |
-| **DR-139 Grandparent** | grandparenthoodの「grandparent」— リンクされた「upper link」から取得されます。 |
-| **DR-140 Upper Child** | grandparenthoodの「upper child」— リンクされた「upper link」から取得されます。 |
-| **DR-141 Lower Parent** | grandparenthoodの「lower parent」— リンクされた「lower link」から取得されます。 |
-| **DR-142 Grandchild** | grandparenthoodの「grandchild」— リンクされた「lower link」から取得されます。 |
-| **DR-143 Grandparent Label** | grandparenthoodの「grandparent label」— リンクされた「upper link」から取得されます。 |
-| **DR-144 Grandchild Label** | grandparenthoodの「grandchild label」— リンクされた「lower link」から取得されます。 |
-| **DR-145 Upper Holds** | grandparenthoodの「upper holds」は、リンクされた「upper link」が「Parent of Holds」であるとき真になります。 |
-| **DR-146 Lower Holds** | grandparenthoodの「lower holds」は、リンクされた「lower link」が「Parent of Holds」であるとき真になります。 |
-| **DR-147 Links** | 次のすべてが成り立つ: upper child が lower parent であるおよびgrandparent が grandchild でない場合、grandparenthoodは「」を満たすと見なされます。 |
-| **DR-148 Chain is on** | grandparenthoodの「chain is on」は、リンクされた「reasoning」が「On」であるとき真になります。 |
-| **DR-149 Holds** | 次のすべてが成り立つ: フラグ「links」が設定されている、フラグ「chain is on」が設定されている、フラグ「upper holds」が設定されている、およびフラグ「lower holds」が設定されている場合、grandparenthoodは「」を満たすと見なされます。 |
-| **DR-150 Holds Unit** | Grandparenthoodの「holds unit」は、次の優先順位で決まります:<br>1. フラグ「holds」が設定されている場合は 1;<br>2. それ以外の場合は 0。 |
-| **DR-151 Pair Key** | Grandparenthoodの「pair key」は、次の優先順位で決まります:<br>1. フラグ「links」が設定されている場合は grandparent、続いて 「|isGrandparentOf|」、続いて grandchild;<br>2. それ以外の場合は 空文字列。 |
-| **DR-152 First Holding Path** | grandparenthoodの「first holding path」は grandparenthoodの「grandparenthoods」のうち「Unit」を満たすものについての「path number」の最小値 です。 |
-| **DR-153 Is Concluded** | 次のすべてが成り立つ: フラグ「holds」が設定されているおよびpath number が first holding path である場合、grandparenthoodは「Concluded」と見なされます。 |
-| **DR-154 Name** | ancestryの「name」は ancestor label、続いて 「 is ancestor of 」、続いて descendant label として計算されます。 |
-| **DR-155 Ancestor Label** | ancestryの「ancestor label」— リンクされた「ancestor」から取得されます。 |
-| **DR-156 Descendant Label** | ancestryの「descendant label」— リンクされた「descendant」から取得されます。 |
-| **DR-157 Subproperty is on** | ancestryの「subproperty is on」は、リンクされた「reasoning」が「On」であるとき真になります。 |
-| **DR-158 Pair Key** | ancestryの「pair key」は ancestor、続いて 「|」、続いて descendant として計算されます。 |
-| **DR-159 Holding Parenthood Count** | ancestryの「holding parenthood count」は ancestryの「parenthoods」のうち、「Parent of Holds」であるものの件数 です。 |
-| **DR-160 Follows From Parenthood** | 次のすべてが成り立つ: フラグ「subproperty is on」が設定されているおよびholding parenthood count が 0 より大きい場合、ancestryは「From Parenthood」を満たすと見なされます。 |
-| **DR-161 Holds Directly** | 次のいずれかが成り立つ: フラグ「stated」が設定されているまたはフラグ「follows from parenthood」が設定されている場合、ancestryは「Directly」を満たすと見なされます。 |
-| **DR-162 Count of Paths in Round1** | ancestryの「count of paths in round1」は ancestryに関連する「ancestry paths」全体での「fires in round1 unit」の合計 です。 |
-| **DR-163 Holds After Round1** | 次のいずれかが成り立つ: フラグ「holds directly」が設定されているまたはcount of paths in round1 が 0 より大きい場合、ancestryは「After Round1」を満たすと見なされます。 |
-| **DR-164 Count of Paths in Round2** | ancestryの「count of paths in round2」は ancestryに関連する「ancestry paths」全体での「fires in round2 unit」の合計 です。 |
-| **DR-165 Holds After Round2** | 次のいずれかが成り立つ: フラグ「holds after round1」が設定されているまたはcount of paths in round2 が 0 より大きい場合、ancestryは「After Round2」を満たすと見なされます。 |
-| **DR-166 Count of Paths in Round3** | ancestryの「count of paths in round3」は ancestryに関連する「ancestry paths」全体での「fires in round3 unit」の合計 です。 |
-| **DR-167 Holds After Round3** | 次のいずれかが成り立つ: フラグ「holds after round2」が設定されているまたはcount of paths in round3 が 0 より大きい場合、ancestryは「After Round3」を満たすと見なされます。 |
-| **DR-168 Holds** | ancestryがは「After Round3」を満たすと見なされます場合に限り、ancestryは「」を満たすと見なされます。 |
-| **DR-169 Is Concluded** | 次のすべてが成り立つ: フラグ「holds」が設定されているおよびフラグ「stated」が設定されていない場合、ancestryは「Concluded」と見なされます。 |
-| **DR-170 Is Concluded From Parenthood** | 次のすべてが成り立つ: フラグ「concluded」が設定されているおよびフラグ「follows from parenthood」が設定されている場合、ancestryは「Concluded From Parenthood」と見なされます。 |
-| **DR-171 Is Concluded Through Others** | 次のすべてが成り立つ: フラグ「concluded」が設定されているおよびフラグ「follows from parenthood」が設定されていない場合、ancestryは「Concluded Through Others」と見なされます。 |
-| **DR-172 Count of Pending Paths** | ancestryの「count of pending paths」は ancestryに関連する「ancestry paths」全体での「pending unit」の合計 です。 |
-| **DR-173 Is Pending** | count of pending paths が 0 より大きい場合、ancestryは「Pending」と見なされます。 |
-| **DR-174 Name** | ancestry pathの「name」は ancestor label、続いて 「 is ancestor of 」、続いて descendant label、続いて 「 through 」、続いて middle label として計算されます。 |
-| **DR-175 Ancestor Label** | ancestry pathの「ancestor label」— リンクされた「upper」から取得されます。 |
-| **DR-176 Middle Label** | ancestry pathの「middle label」は、リンクされた「upper」の「descendant label」です。 |
-| **DR-177 Descendant Label** | ancestry pathの「descendant label」— リンクされた「lower」から取得されます。 |
-| **DR-178 Transitive is on** | ancestry pathの「transitive is on」は、リンクされた「reasoning」が「On」であるとき真になります。 |
-| **DR-179 Upper Holds Directly** | ancestry pathの「upper holds directly」は、リンクされた「upper」が「Holds Directly」であるとき真になります。 |
-| **DR-180 Lower Holds Directly** | ancestry pathの「lower holds directly」は、リンクされた「lower」が「Holds Directly」であるとき真になります。 |
-| **DR-181 Upper Holds After Round1** | ancestry pathの「upper holds after round1」は、リンクされた「upper」が「Holds After Round1」であるとき真になります。 |
-| **DR-182 Lower Holds After Round1** | ancestry pathの「lower holds after round1」は、リンクされた「lower」が「Holds After Round1」であるとき真になります。 |
-| **DR-183 Upper Holds After Round2** | ancestry pathの「upper holds after round2」は、リンクされた「upper」が「Holds After Round2」であるとき真になります。 |
-| **DR-184 Lower Holds After Round2** | ancestry pathの「lower holds after round2」は、リンクされた「lower」が「Holds After Round2」であるとき真になります。 |
-| **DR-185 Upper Holds** | ancestry pathの「upper holds」は、リンクされた「upper」が「Holds」であるとき真になります。 |
-| **DR-186 Lower Holds** | ancestry pathの「lower holds」は、リンクされた「lower」が「Holds」であるとき真になります。 |
-| **DR-187 Whole Holds** | ancestry pathの「whole holds」は、リンクされた「whole」が「Holds」であるとき真になります。 |
-| **DR-188 Fires in Round1 Unit** | Ancestry pathの「fires in round1 unit」は、次の優先順位で決まります:<br>1. 次のすべてが成り立つ: フラグ「transitive is on」が設定されている、フラグ「upper holds directly」が設定されている、およびフラグ「lower holds directly」が設定されている場合は 1;<br>2. それ以外の場合は 0。 |
-| **DR-189 Fires in Round2 Unit** | Ancestry pathの「fires in round2 unit」は、次の優先順位で決まります:<br>1. 次のすべてが成り立つ: フラグ「transitive is on」が設定されている、フラグ「upper holds after round1」が設定されている、およびフラグ「lower holds after round1」が設定されている場合は 1;<br>2. それ以外の場合は 0。 |
-| **DR-190 Fires in Round3 Unit** | Ancestry pathの「fires in round3 unit」は、次の優先順位で決まります:<br>1. 次のすべてが成り立つ: フラグ「transitive is on」が設定されている、フラグ「upper holds after round2」が設定されている、およびフラグ「lower holds after round2」が設定されている場合は 1;<br>2. それ以外の場合は 0。 |
-| **DR-191 Pending Unit** | Ancestry pathの「pending unit」は、次の優先順位で決まります:<br>1. 次のすべてが成り立つ: フラグ「transitive is on」が設定されている、フラグ「upper holds」が設定されている、フラグ「lower holds」が設定されている、およびフラグ「whole holds」が設定されていない場合は 1;<br>2. それ以外の場合は 0。 |
-| **DR-192 Name** | grade level recordの「name」は individual label、続いて 「 has grade level 」、続いて grade level として計算されます。 |
-| **DR-193 Individual Label** | grade level recordの「individual label」— リンクされた「individual」から取得されます。 |
-| **DR-194 Individual Latest Seq** | grade level recordの「individual latest seq」は、リンクされた「individual」の「latest grade level seq」です。 |
-| **DR-195 Is Current** | 次のすべてが成り立つ: フラグ「on」が設定されているおよびstated seq が individual latest seq である場合、grade level recordは「Current」と見なされます。 |
-| **DR-196 Name** | role recordの「name」は individual label、続いて 「 has role 」、続いて role として計算されます。 |
-| **DR-197 Individual Label** | role recordの「individual label」— リンクされた「individual」から取得されます。 |
-| **DR-198 Individual Latest Seq** | role recordの「individual latest seq」は、リンクされた「individual」の「latest role seq」です。 |
-| **DR-199 Is Current** | 次のすべてが成り立つ: フラグ「on」が設定されているおよびstated seq が individual latest seq である場合、role recordは「Current」と見なされます。 |
-| **DR-200 Name** | other factの「name」は subject、続いて 空白 1 つ、続いて property、続いて 空白 1 つ、続いて object text として計算されます。 |
-| **DR-201 Symmetric is on** | other factの「symmetric is on」は、リンクされた「reasoning」が「On」であるとき真になります。 |
-| **DR-202 Property is Symmetric** | other factの「property is symmetric」は、リンクされた「property」が「Symmetric」であるとき真になります。 |
-| **DR-203 Property is Individual** | other factの「property is individual」は、リンクされた「property」が「Individual」であるとき真になります。 |
-| **DR-204 Pair Key** | other factの「pair key」は property、続いて 「|」、続いて subject、続いて 「|」、続いて object text として計算されます。 |
-| **DR-205 Reverse Key** | other factの「reverse key」は property、続いて 「|」、続いて object text、続いて 「|」、続いて subject として計算されます。 |
-| **DR-206 Reverse Stated Count** | other factの「reverse stated count」は other factに関連する「other facts」の件数 です。 |
-| **DR-207 Reverse is Stated** | reverse stated count が 0 より大きい場合、other factは「Reverse is Stated」と記録されます。 |
-| **DR-208 Mirror is Concluded** | 次のすべてが成り立つ: フラグ「symmetric is on」が設定されている、フラグ「property is symmetric」が設定されている、フラグ「property is individual」が設定されている、およびフラグ「reverse is stated」が設定されていない場合、other factは「Mirror is Concluded」と記録されます。 |
-| **DR-209 Name** | other propertyの「name」は label と同じです。 |
-| **DR-210 Value is Individual** | property kind が 「object」 である場合、other propertyは「Value is Individual」と記録されます。 |
-| **DR-211 Count of Stated Facts** | other propertyの「count of stated facts」は other propertyに関連する「other facts」の件数 です。 |
-| **DR-212 Name** | property definitionの「name」は label と同じです。 |
-| **DR-213 Name** | pick groupの「name」は label と同じです。 |
-| **DR-214 Name** | street featureの「name」は label と同じです。 |
-| **DR-215 Name** | fact patternの「name」は fact pattern ID と同じです。 |
-| **DR-216 Name** | page textの「name」は page text ID と同じです。 |
+| **DR-87 Is Big School** | 次のすべてが成り立つ: フラグ「school」が設定されているおよびstudent count が big school min size 以上である場合、individualは「Big School」と見なされます。 |
+| **DR-88 Is Empty Building** | 次のすべてが成り立つ: フラグ「school」が設定されているおよびstudent count が 0 である場合、individualは「Empty Building」と見なされます。 |
+| **DR-89 Big School Enrollment Count** | individualの「big school enrollment count」は individualの「enrollments」のうち、「School is Big」であるものの件数 です。 |
+| **DR-90 Attends Big School** | big school enrollment count が 0 より大きい場合、individualは「Big School」を満たすと見なされます。 |
+| **DR-91 Is Person and School** | 次のすべてが成り立つ: 次のいずれかが成り立つ: フラグ「person」が設定されているまたはフラグ「student」が設定されているおよびフラグ「school」が設定されている場合、individualは「Person and School」と見なされます。 |
+| **DR-92 Name** | parenthoodの「name」は parent label、続いて 「 is parent of 」、続いて child label として計算されます。 |
+| **DR-93 Parent Label** | parenthoodの「parent label」— リンクされた「parent」から取得されます。 |
+| **DR-94 Child Label** | parenthoodの「child label」— リンクされた「child」から取得されます。 |
+| **DR-95 Inverse is on** | parenthoodの「inverse is on」は、リンクされた「reasoning」が「On」であるとき真になります。 |
+| **DR-96 Symmetric is on** | parenthoodの「symmetric is on」は、リンクされた「reasoning」が「On」であるとき真になります。 |
+| **DR-97 Disjoint is on** | parenthoodの「disjoint is on」は、リンクされた「reasoning」が「On」であるとき真になります。 |
+| **DR-98 Parent of Holds** | 次のいずれかが成り立つ: フラグ「stated as parent of」が設定されているまたは次のすべてが成り立つ: フラグ「inverse is on」が設定されているおよびフラグ「stated as child of」が設定されている場合、parenthoodは「Parent of Holds」と記録されます。 |
+| **DR-99 Child of Holds** | 次のいずれかが成り立つ: フラグ「stated as child of」が設定されているまたは次のすべてが成り立つ: フラグ「inverse is on」が設定されているおよびフラグ「stated as parent of」が設定されている場合、parenthoodは「Child of Holds」と記録されます。 |
+| **DR-100 Parent of is Concluded** | 次のすべてが成り立つ: フラグ「parent of holds」が設定されているおよびフラグ「stated as parent of」が設定されていない場合、parenthoodは「Parent of is Concluded」と記録されます。 |
+| **DR-101 Child of is Concluded** | 次のすべてが成り立つ: フラグ「child of holds」が設定されているおよびフラグ「stated as child of」が設定されていない場合、parenthoodは「Child of is Concluded」と記録されます。 |
+| **DR-102 Parent Child Key** | parenthoodの「parent child key」は parent、続いて 「|」、続いて child として計算されます。 |
+| **DR-103 Child Parent Key** | parenthoodの「child parent key」は child、続いて 「|」、続いて parent として計算されます。 |
+| **DR-104 Spouse As Stated Count** | parenthoodの「spouse as stated count」は parenthoodに関連する「marriages」の件数 です。 |
+| **DR-105 Spouse As Mirrored Count** | parenthoodの「spouse as mirrored count」は parenthoodに関連する「marriages」の件数 です。 |
+| **DR-106 Parent is Spouse of Child** | 次のいずれかが成り立つ: spouse as stated count が 0 より大きいまたは次のすべてが成り立つ: フラグ「symmetric is on」が設定されているおよびspouse as mirrored count が 0 より大きい場合、parenthoodは「Parent is Spouse of Child」と記録されます。 |
+| **DR-107 Is Contradiction** | 次のすべてが成り立つ: フラグ「disjoint is on」が設定されている、フラグ「parent of holds」が設定されている、およびフラグ「parent is spouse of child」が設定されている場合、parenthoodは「Contradiction」と見なされます。 |
+| **DR-108 Is Self Link** | 次のすべてが成り立つ: フラグ「parent of holds」が設定されているおよびparent が child である場合、parenthoodは「Self Link」と見なされます。 |
+| **DR-109 Reverse Row Count** | parenthoodの「reverse row count」は parenthoodの「parenthoods」のうち、「Parent of Holds」であるものの件数 です。 |
+| **DR-110 Is Reversed** | 次のすべてが成り立つ: フラグ「parent of holds」が設定されている、reverse row count が 0 より大きい、およびparent が child でない場合、parenthoodは「Reversed」と見なされます。 |
+| **DR-111 Name** | marriageの「name」は partner a label、続いて 「 is spouse of 」、続いて partner b label として計算されます。 |
+| **DR-112 Partner a Label** | marriageの「partner a label」— リンクされた「partner a」から取得されます。 |
+| **DR-113 Partner B Label** | marriageの「partner b label」— リンクされた「partner b」から取得されます。 |
+| **DR-114 Symmetric is on** | marriageの「symmetric is on」は、リンクされた「reasoning」が「On」であるとき真になります。 |
+| **DR-115 Pair Key** | marriageの「pair key」は partner a、続いて 「|」、続いて partner b として計算されます。 |
+| **DR-116 Reverse Key** | marriageの「reverse key」は partner b、続いて 「|」、続いて partner a として計算されます。 |
+| **DR-117 Reverse Stated Count** | marriageの「reverse stated count」は marriageに関連する「marriages」の件数 です。 |
+| **DR-118 Reverse is Stated** | reverse stated count が 0 より大きい場合、marriageは「Reverse is Stated」と記録されます。 |
+| **DR-119 Mirror is Concluded** | 次のすべてが成り立つ: フラグ「symmetric is on」が設定されているおよびフラグ「reverse is stated」が設定されていない場合、marriageは「Mirror is Concluded」と記録されます。 |
+| **DR-120 Is Self Link** | partner a が partner b である場合、marriageは「Self Link」と見なされます。 |
+| **DR-121 Name** | friendshipの「name」は friend a label、続いて 「 is friend of 」、続いて friend b label として計算されます。 |
+| **DR-122 Friend a Label** | friendshipの「friend a label」— リンクされた「friend a」から取得されます。 |
+| **DR-123 Friend B Label** | friendshipの「friend b label」— リンクされた「friend b」から取得されます。 |
+| **DR-124 Symmetric is on** | friendshipの「symmetric is on」は、リンクされた「reasoning」が「On」であるとき真になります。 |
+| **DR-125 Pair Key** | friendshipの「pair key」は friend a、続いて 「|」、続いて friend b として計算されます。 |
+| **DR-126 Reverse Key** | friendshipの「reverse key」は friend b、続いて 「|」、続いて friend a として計算されます。 |
+| **DR-127 Reverse Stated Count** | friendshipの「reverse stated count」は friendshipに関連する「friendships」の件数 です。 |
+| **DR-128 Reverse is Stated** | reverse stated count が 0 より大きい場合、friendshipは「Reverse is Stated」と記録されます。 |
+| **DR-129 Mirror is Concluded** | 次のすべてが成り立つ: フラグ「symmetric is on」が設定されているおよびフラグ「reverse is stated」が設定されていない場合、friendshipは「Mirror is Concluded」と記録されます。 |
+| **DR-130 Is Self Link** | friend a が friend b である場合、friendshipは「Self Link」と見なされます。 |
+| **DR-131 Name** | enrollmentの「name」は student label、続いて 「 attends 」、続いて school label として計算されます。 |
+| **DR-132 Student Label** | enrollmentの「student label」— リンクされた「student」から取得されます。 |
+| **DR-133 School Label** | enrollmentの「school label」— リンクされた「school」から取得されます。 |
+| **DR-134 School is Big** | enrollmentの「school is big」は、リンクされた「school」が「Big School」であるとき真になります。 |
+| **DR-135 Name** | Grandparenthoodの「name」は、次の優先順位で決まります:<br>1. フラグ「links」が設定されている場合は grandparent label、続いて 「 is grandparent of 」、続いて grandchild label;<br>2. それ以外の場合は 「(」、続いて upper link、続いて 「 does not lead to 」、続いて lower link、続いて 「)」。 |
+| **DR-136 Grandparent** | grandparenthoodの「grandparent」— リンクされた「upper link」から取得されます。 |
+| **DR-137 Upper Child** | grandparenthoodの「upper child」— リンクされた「upper link」から取得されます。 |
+| **DR-138 Lower Parent** | grandparenthoodの「lower parent」— リンクされた「lower link」から取得されます。 |
+| **DR-139 Grandchild** | grandparenthoodの「grandchild」— リンクされた「lower link」から取得されます。 |
+| **DR-140 Grandparent Label** | grandparenthoodの「grandparent label」— リンクされた「upper link」から取得されます。 |
+| **DR-141 Grandchild Label** | grandparenthoodの「grandchild label」— リンクされた「lower link」から取得されます。 |
+| **DR-142 Upper Holds** | grandparenthoodの「upper holds」は、リンクされた「upper link」が「Parent of Holds」であるとき真になります。 |
+| **DR-143 Lower Holds** | grandparenthoodの「lower holds」は、リンクされた「lower link」が「Parent of Holds」であるとき真になります。 |
+| **DR-144 Links** | 次のすべてが成り立つ: upper child が lower parent であるおよびgrandparent が grandchild でない場合、grandparenthoodは「」を満たすと見なされます。 |
+| **DR-145 Chain is on** | grandparenthoodの「chain is on」は、リンクされた「reasoning」が「On」であるとき真になります。 |
+| **DR-146 Holds** | 次のすべてが成り立つ: フラグ「links」が設定されている、フラグ「chain is on」が設定されている、フラグ「upper holds」が設定されている、およびフラグ「lower holds」が設定されている場合、grandparenthoodは「」を満たすと見なされます。 |
+| **DR-147 Holds Unit** | Grandparenthoodの「holds unit」は、次の優先順位で決まります:<br>1. フラグ「holds」が設定されている場合は 1;<br>2. それ以外の場合は 0。 |
+| **DR-148 Pair Key** | Grandparenthoodの「pair key」は、次の優先順位で決まります:<br>1. フラグ「links」が設定されている場合は grandparent、続いて 「|isGrandparentOf|」、続いて grandchild;<br>2. それ以外の場合は 空文字列。 |
+| **DR-149 First Holding Path** | grandparenthoodの「first holding path」は grandparenthoodの「grandparenthoods」のうち「Unit」を満たすものについての「path number」の最小値 です。 |
+| **DR-150 Is Concluded** | 次のすべてが成り立つ: フラグ「holds」が設定されているおよびpath number が first holding path である場合、grandparenthoodは「Concluded」と見なされます。 |
+| **DR-151 Name** | ancestryの「name」は ancestor label、続いて 「 is ancestor of 」、続いて descendant label として計算されます。 |
+| **DR-152 Ancestor Label** | ancestryの「ancestor label」— リンクされた「ancestor」から取得されます。 |
+| **DR-153 Descendant Label** | ancestryの「descendant label」— リンクされた「descendant」から取得されます。 |
+| **DR-154 Subproperty is on** | ancestryの「subproperty is on」は、リンクされた「reasoning」が「On」であるとき真になります。 |
+| **DR-155 Pair Key** | ancestryの「pair key」は ancestor、続いて 「|」、続いて descendant として計算されます。 |
+| **DR-156 Holding Parenthood Count** | ancestryの「holding parenthood count」は ancestryの「parenthoods」のうち、「Parent of Holds」であるものの件数 です。 |
+| **DR-157 Follows From Parenthood** | 次のすべてが成り立つ: フラグ「subproperty is on」が設定されているおよびholding parenthood count が 0 より大きい場合、ancestryは「From Parenthood」を満たすと見なされます。 |
+| **DR-158 Holds Directly** | 次のいずれかが成り立つ: フラグ「stated」が設定されているまたはフラグ「follows from parenthood」が設定されている場合、ancestryは「Directly」を満たすと見なされます。 |
+| **DR-159 Count of Paths in Round1** | ancestryの「count of paths in round1」は ancestryに関連する「ancestry paths」全体での「fires in round1 unit」の合計 です。 |
+| **DR-160 Holds After Round1** | 次のいずれかが成り立つ: フラグ「holds directly」が設定されているまたはcount of paths in round1 が 0 より大きい場合、ancestryは「After Round1」を満たすと見なされます。 |
+| **DR-161 Count of Paths in Round2** | ancestryの「count of paths in round2」は ancestryに関連する「ancestry paths」全体での「fires in round2 unit」の合計 です。 |
+| **DR-162 Holds After Round2** | 次のいずれかが成り立つ: フラグ「holds after round1」が設定されているまたはcount of paths in round2 が 0 より大きい場合、ancestryは「After Round2」を満たすと見なされます。 |
+| **DR-163 Count of Paths in Round3** | ancestryの「count of paths in round3」は ancestryに関連する「ancestry paths」全体での「fires in round3 unit」の合計 です。 |
+| **DR-164 Holds After Round3** | 次のいずれかが成り立つ: フラグ「holds after round2」が設定されているまたはcount of paths in round3 が 0 より大きい場合、ancestryは「After Round3」を満たすと見なされます。 |
+| **DR-165 Holds** | ancestryがは「After Round3」を満たすと見なされます場合に限り、ancestryは「」を満たすと見なされます。 |
+| **DR-166 Is Concluded** | 次のすべてが成り立つ: フラグ「holds」が設定されているおよびフラグ「stated」が設定されていない場合、ancestryは「Concluded」と見なされます。 |
+| **DR-167 Is Concluded From Parenthood** | 次のすべてが成り立つ: フラグ「concluded」が設定されているおよびフラグ「follows from parenthood」が設定されている場合、ancestryは「Concluded From Parenthood」と見なされます。 |
+| **DR-168 Is Concluded Through Others** | 次のすべてが成り立つ: フラグ「concluded」が設定されているおよびフラグ「follows from parenthood」が設定されていない場合、ancestryは「Concluded Through Others」と見なされます。 |
+| **DR-169 Count of Pending Paths** | ancestryの「count of pending paths」は ancestryに関連する「ancestry paths」全体での「pending unit」の合計 です。 |
+| **DR-170 Is Pending** | count of pending paths が 0 より大きい場合、ancestryは「Pending」と見なされます。 |
+| **DR-171 Name** | ancestry pathの「name」は ancestor label、続いて 「 is ancestor of 」、続いて descendant label、続いて 「 through 」、続いて middle label として計算されます。 |
+| **DR-172 Ancestor Label** | ancestry pathの「ancestor label」— リンクされた「upper」から取得されます。 |
+| **DR-173 Middle Label** | ancestry pathの「middle label」は、リンクされた「upper」の「descendant label」です。 |
+| **DR-174 Descendant Label** | ancestry pathの「descendant label」— リンクされた「lower」から取得されます。 |
+| **DR-175 Transitive is on** | ancestry pathの「transitive is on」は、リンクされた「reasoning」が「On」であるとき真になります。 |
+| **DR-176 Upper Holds Directly** | ancestry pathの「upper holds directly」は、リンクされた「upper」が「Holds Directly」であるとき真になります。 |
+| **DR-177 Lower Holds Directly** | ancestry pathの「lower holds directly」は、リンクされた「lower」が「Holds Directly」であるとき真になります。 |
+| **DR-178 Upper Holds After Round1** | ancestry pathの「upper holds after round1」は、リンクされた「upper」が「Holds After Round1」であるとき真になります。 |
+| **DR-179 Lower Holds After Round1** | ancestry pathの「lower holds after round1」は、リンクされた「lower」が「Holds After Round1」であるとき真になります。 |
+| **DR-180 Upper Holds After Round2** | ancestry pathの「upper holds after round2」は、リンクされた「upper」が「Holds After Round2」であるとき真になります。 |
+| **DR-181 Lower Holds After Round2** | ancestry pathの「lower holds after round2」は、リンクされた「lower」が「Holds After Round2」であるとき真になります。 |
+| **DR-182 Upper Holds** | ancestry pathの「upper holds」は、リンクされた「upper」が「Holds」であるとき真になります。 |
+| **DR-183 Lower Holds** | ancestry pathの「lower holds」は、リンクされた「lower」が「Holds」であるとき真になります。 |
+| **DR-184 Whole Holds** | ancestry pathの「whole holds」は、リンクされた「whole」が「Holds」であるとき真になります。 |
+| **DR-185 Fires in Round1 Unit** | Ancestry pathの「fires in round1 unit」は、次の優先順位で決まります:<br>1. 次のすべてが成り立つ: フラグ「transitive is on」が設定されている、フラグ「upper holds directly」が設定されている、およびフラグ「lower holds directly」が設定されている場合は 1;<br>2. それ以外の場合は 0。 |
+| **DR-186 Fires in Round2 Unit** | Ancestry pathの「fires in round2 unit」は、次の優先順位で決まります:<br>1. 次のすべてが成り立つ: フラグ「transitive is on」が設定されている、フラグ「upper holds after round1」が設定されている、およびフラグ「lower holds after round1」が設定されている場合は 1;<br>2. それ以外の場合は 0。 |
+| **DR-187 Fires in Round3 Unit** | Ancestry pathの「fires in round3 unit」は、次の優先順位で決まります:<br>1. 次のすべてが成り立つ: フラグ「transitive is on」が設定されている、フラグ「upper holds after round2」が設定されている、およびフラグ「lower holds after round2」が設定されている場合は 1;<br>2. それ以外の場合は 0。 |
+| **DR-188 Pending Unit** | Ancestry pathの「pending unit」は、次の優先順位で決まります:<br>1. 次のすべてが成り立つ: フラグ「transitive is on」が設定されている、フラグ「upper holds」が設定されている、フラグ「lower holds」が設定されている、およびフラグ「whole holds」が設定されていない場合は 1;<br>2. それ以外の場合は 0。 |
+| **DR-189 Name** | grade level recordの「name」は individual label、続いて 「 has grade level 」、続いて grade level として計算されます。 |
+| **DR-190 Individual Label** | grade level recordの「individual label」— リンクされた「individual」から取得されます。 |
+| **DR-191 Individual Latest Seq** | grade level recordの「individual latest seq」は、リンクされた「individual」の「latest grade level seq」です。 |
+| **DR-192 Is Current** | 次のすべてが成り立つ: フラグ「on」が設定されているおよびstated seq が individual latest seq である場合、grade level recordは「Current」と見なされます。 |
+| **DR-193 Name** | role recordの「name」は individual label、続いて 「 has role 」、続いて role として計算されます。 |
+| **DR-194 Individual Label** | role recordの「individual label」— リンクされた「individual」から取得されます。 |
+| **DR-195 Individual Latest Seq** | role recordの「individual latest seq」は、リンクされた「individual」の「latest role seq」です。 |
+| **DR-196 Is Current** | 次のすべてが成り立つ: フラグ「on」が設定されているおよびstated seq が individual latest seq である場合、role recordは「Current」と見なされます。 |
+| **DR-197 Name** | other factの「name」は subject、続いて 空白 1 つ、続いて property、続いて 空白 1 つ、続いて object text として計算されます。 |
+| **DR-198 Symmetric is on** | other factの「symmetric is on」は、リンクされた「reasoning」が「On」であるとき真になります。 |
+| **DR-199 Property is Symmetric** | other factの「property is symmetric」は、リンクされた「property」が「Symmetric」であるとき真になります。 |
+| **DR-200 Property is Individual** | other factの「property is individual」は、リンクされた「property」が「Individual」であるとき真になります。 |
+| **DR-201 Pair Key** | other factの「pair key」は property、続いて 「|」、続いて subject、続いて 「|」、続いて object text として計算されます。 |
+| **DR-202 Reverse Key** | other factの「reverse key」は property、続いて 「|」、続いて object text、続いて 「|」、続いて subject として計算されます。 |
+| **DR-203 Reverse Stated Count** | other factの「reverse stated count」は other factに関連する「other facts」の件数 です。 |
+| **DR-204 Reverse is Stated** | reverse stated count が 0 より大きい場合、other factは「Reverse is Stated」と記録されます。 |
+| **DR-205 Mirror is Concluded** | 次のすべてが成り立つ: フラグ「symmetric is on」が設定されている、フラグ「property is symmetric」が設定されている、フラグ「property is individual」が設定されている、およびフラグ「reverse is stated」が設定されていない場合、other factは「Mirror is Concluded」と記録されます。 |
+| **DR-206 Name** | other propertyの「name」は label と同じです。 |
+| **DR-207 Value is Individual** | property kind が 「object」 である場合、other propertyは「Value is Individual」と記録されます。 |
+| **DR-208 Count of Stated Facts** | other propertyの「count of stated facts」は other propertyに関連する「other facts」の件数 です。 |
+| **DR-209 Name** | property definitionの「name」は label と同じです。 |
+| **DR-210 Name** | pick groupの「name」は label と同じです。 |
+| **DR-211 Name** | pick linkの「name」は pick link ID と同じです。 |
+| **DR-212 Name** | street featureの「name」は label と同じです。 |
+| **DR-213 Name** | street feature groupの「name」は label と同じです。 |
+| **DR-214 Name** | fact patternの「name」は fact pattern ID と同じです。 |
+| **DR-215 Name** | page textの「name」は page text ID と同じです。 |
 
 ## 5 スキーマへのトレーサビリティ
 
@@ -1178,13 +1230,10 @@ _式の列は ドキュメント 記法によるルールの定義です —
 | **Individuals.MirroredFriendCount** | 集計 | `Count(Friendships via FriendB)` |
 | **Individuals.FriendCount** | 数式 | `StatedFriendCount + MirroredFriendCount` |
 | **Individuals.BigSchoolMinSize** | 参照 | `Lookup(Reasoning.BigSchoolMinSize via Reasoning)` |
-| **Individuals.BigSchoolIsOn** | 参照 | `Lookup(Reasoning.BigSchoolIsOn via Reasoning)` |
-| **Individuals.BigSchoolStudentIsOn** | 参照 | `Lookup(Reasoning.BigSchoolStudentIsOn via Reasoning)` |
-| **Individuals.EmptyBuildingIsOn** | 参照 | `Lookup(Reasoning.EmptyBuildingIsOn via Reasoning)` |
-| **Individuals.IsBigSchool** | 数式 | `If(And(BigSchoolIsOn, IsSchool, StudentCount >= BigSchoolMinSize), True())` |
-| **Individuals.IsEmptyBuilding** | 数式 | `If(And(EmptyBuildingIsOn, IsSchool, StudentCount = 0), True())` |
+| **Individuals.IsBigSchool** | 数式 | `If(And(IsSchool, StudentCount >= BigSchoolMinSize), True())` |
+| **Individuals.IsEmptyBuilding** | 数式 | `If(And(IsSchool, StudentCount = 0), True())` |
 | **Individuals.BigSchoolEnrollmentCount** | 集計 | `Count(Enrollments via Student)` |
-| **Individuals.AttendsBigSchool** | 数式 | `If(And(BigSchoolStudentIsOn, BigSchoolEnrollmentCount > 0), True())` |
+| **Individuals.AttendsBigSchool** | 数式 | `If(BigSchoolEnrollmentCount > 0, True())` |
 | **Individuals.IsPersonAndSchool** | 数式 | `If(And(Or(IsPerson, IsStudent), IsSchool), True())` |
 | **Parenthoods.Name** | 数式 | `Concat(ParentLabel, " is parent of ", ChildLabel)` |
 | **Parenthoods.ParentLabel** | 参照 | `Lookup(Individuals.Label via Parent)` |
@@ -1305,7 +1354,9 @@ _式の列は ドキュメント 記法によるルールの定義です —
 | **OtherProperties.CountOfStatedFacts** | 集計 | `Count(OtherFacts via Property)` |
 | **PropertyDefinitions.Name** | 数式 | `Label` |
 | **PickGroups.Name** | 数式 | `Label` |
+| **PickLinks.Name** | 数式 | `PickLinkId` |
 | **StreetFeatures.Name** | 数式 | `Label` |
+| **StreetFeatureGroups.Name** | 数式 | `Label` |
 | **FactPatterns.Name** | 数式 | `FactPatternId` |
 | **PageTexts.Name** | 数式 | `PageTextId` |
 

@@ -292,6 +292,50 @@ classes:
         description: The town's switch of the defined class Empty building; carried to the town's Reasoning.EmptyBuildingIsOn as BigSchoolMinSize is, so it is part of a version.
         range: boolean
         required: true
+      StreetFriendsPlayIsOn:
+        description: 'Whether the street draws "Friends play at the park" (the StreetFeatures row friendsPlay names this field as its SwitchField). A stored value of the one world row, carried to and from the town''s Reasoning row field of the same name, so it is part of a version and a change to it is an unsaved change. No rule reads it: the fact stays in the town whatever it says.'
+        range: boolean
+        required: true
+      StreetJugglerIsOn:
+        description: 'Whether the street draws "A juggler juggles" (the StreetFeatures row juggler names this field as its SwitchField). A stored value of the one world row, carried to and from the town''s Reasoning row field of the same name, so it is part of a version and a change to it is an unsaved change. No rule reads it: the fact stays in the town whatever it says.'
+        range: boolean
+        required: true
+      StreetSiblingFightsIsOn:
+        description: 'Whether the street draws "Siblings fight at night" (the StreetFeatures row siblingFights names this field as its SwitchField). A stored value of the one world row, carried to and from the town''s Reasoning row field of the same name, so it is part of a version and a change to it is an unsaved change. No rule reads it: the fact stays in the town whatever it says.'
+        range: boolean
+        required: true
+      StreetFavoriteColorIsOn:
+        description: 'Whether the street draws "A favorite color rings a picture" (the StreetFeatures row favoriteColor names this field as its SwitchField). A stored value of the one world row, carried to and from the town''s Reasoning row field of the same name, so it is part of a version and a change to it is an unsaved change. No rule reads it: the fact stays in the town whatever it says.'
+        range: boolean
+        required: true
+      StreetAddressIsOn:
+        description: 'Whether the street draws "A physical address is a house plate" (the StreetFeatures row address names this field as its SwitchField). A stored value of the one world row, carried to and from the town''s Reasoning row field of the same name, so it is part of a version and a change to it is an unsaved change. No rule reads it: the fact stays in the town whatever it says.'
+        range: boolean
+        required: true
+      StreetStudentCapIsOn:
+        description: 'Whether the street draws "A student wears a graduation cap" (the StreetFeatures row studentCap names this field as its SwitchField). A stored value of the one world row, carried to and from the town''s Reasoning row field of the same name, so it is part of a version and a change to it is an unsaved change. No rule reads it: the fact stays in the town whatever it says.'
+        range: boolean
+        required: true
+      StreetBigSchoolIsOn:
+        description: 'Whether the street draws "A big school is drawn big, with the BIG sign" (the StreetFeatures row bigSchool names this field as its SwitchField). A stored value of the one world row, carried to and from the town''s Reasoning row field of the same name, so it is part of a version and a change to it is an unsaved change. No rule reads it: the fact stays in the town whatever it says.'
+        range: boolean
+        required: true
+      StreetSchoolBusIsOn:
+        description: 'Whether the street draws "The big school''s bus" (the StreetFeatures row schoolBus names this field as its SwitchField). A stored value of the one world row, carried to and from the town''s Reasoning row field of the same name, so it is part of a version and a change to it is an unsaved change. No rule reads it: the fact stays in the town whatever it says.'
+        range: boolean
+        required: true
+      StreetEmptySchoolIsOn:
+        description: 'Whether the street draws "The EMPTY sign" (the StreetFeatures row emptySchool names this field as its SwitchField). A stored value of the one world row, carried to and from the town''s Reasoning row field of the same name, so it is part of a version and a change to it is an unsaved change. No rule reads it: the fact stays in the town whatever it says.'
+        range: boolean
+        required: true
+      StreetSpeed:
+        description: 'How fast the street''s day goes by: 1, 2, 4 or 10 times its own pace (a press of the street''s clock). A stored value of the one world row, carried to and from the town''s Reasoning row field of the same name, so it is part of a version.'
+        range: integer
+        required: true
+      StreetNoteIsClosed:
+        description: Whether the street's yellow note (the stop's own words) is closed to its question mark. A stored value of the one world row, carried to and from the town's Reasoning row field of the same name, so it is part of a version.
+        range: boolean
+        required: true
       Name:
         description: Order 1. Display name of the graph.
         range: string

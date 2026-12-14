@@ -23,8 +23,8 @@
     dcterms:source <https://southpark-ontology-explainer.jessica-tali-7056.chatgpt.site/>, <https://jessicatalisman.substack.com/p/what-is-an-ontology> ;
     erb:translationSummary "0 dl, 0 shacl, 0 sparql-only, 2 untranslated" ;
     rdfs:comment "Outside OWL 2 RL (inside OWL 2 DL): the definition of southpark:BigSchool (a minimum cardinality); the definition of southpark:BigSchoolStudent (an existential, owl:someValuesFrom, in an equivalence)." ;
-    owl:versionIRI <https://effortlessapi.github.io/effortless-rulebooks/ns/southpark/version/17d62f1ac2058b07> ;
-    owl:versionInfo "17d62f1ac2058b07" .
+    owl:versionIRI <https://effortlessapi.github.io/effortless-rulebooks/ns/southpark/version/03b3e0589711c40d> ;
+    owl:versionInfo "03b3e0589711c40d" .
 
 dcterms:title a owl:AnnotationProperty .
 dcterms:description a owl:AnnotationProperty .
@@ -110,8 +110,7 @@ southpark:Individuals_AttendsBigSchool a owl:DatatypeProperty ;
 # Said by the rulebook beyond the ontology form (class axioms, ERBOntologyAxioms)
 
 [] a owl:AllDifferent ;
-    owl:distinctMembers ( explainer:SouthParkElementary explainer:Stan southpark:Kyle southpark:Marvin southpark:NorthParkHigh southpark:Randy southpark:Sharon southpark:Shelly ) .
-southpark:Marvin rdfs:seeAlso <https://southpark.fandom.com/wiki/Marvin_Marsh> .
+    owl:distinctMembers ( explainer:SouthParkElementary explainer:Stan southpark:Kyle southpark:Randy southpark:Sharon southpark:Shelly ) .
 southpark:Randy rdfs:seeAlso <https://southpark.fandom.com/wiki/Randy_Marsh> .
 explainer:Stan rdfs:seeAlso <https://southpark.fandom.com/wiki/Stan_Marsh> .
 southpark:Sharon rdfs:seeAlso <https://southpark.fandom.com/wiki/Sharon_Marsh> .
@@ -220,10 +219,6 @@ schema:spouse a owl:ObjectProperty .
 
 # Individuals, and the facts stated about each
 
-southpark:Marvin a owl:NamedIndividual ;
-    rdfs:label "Marvin" ;
-    southpark:isParentOf southpark:Randy .
-
 southpark:Randy a owl:NamedIndividual ;
     rdfs:label "Randy" ;
     southpark:isParentOf explainer:Stan, southpark:Shelly ;
@@ -231,7 +226,6 @@ southpark:Randy a owl:NamedIndividual ;
 
 explainer:Stan a owl:NamedIndividual, explainer:Person ;
     rdfs:label "Stan" ;
-    southpark:hasAge "10"^^xsd:integer ;
     southpark:isFriendOf southpark:Kyle ;
     explainer:attends explainer:SouthParkElementary ;
     explainer:hasGradeLevel "4"^^xsd:integer ;
@@ -244,10 +238,8 @@ southpark:Shelly a owl:NamedIndividual ;
     rdfs:label "Shelly" .
 
 southpark:Kyle a owl:NamedIndividual ;
-    rdfs:label "Kyle" .
+    rdfs:label "Kyle" ;
+    explainer:attends explainer:SouthParkElementary .
 
 explainer:SouthParkElementary a owl:NamedIndividual ;
     rdfs:label "South Park Elementary" .
-
-southpark:NorthParkHigh a owl:NamedIndividual, explainer:School ;
-    rdfs:label "North Park High" .
