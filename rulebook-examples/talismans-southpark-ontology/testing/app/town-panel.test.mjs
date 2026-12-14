@@ -131,3 +131,64 @@ test('the pop-up: big setting slider, versions, avatars that add a person and go
     assert.match(await page.run(`document.querySelector('#town-pop .pull-chooser').textContent`), /attends/);
   } finally { await page.close(); app.stop(); }
 });
+
+// The picks are GROUPED by story and related to each other (owner, 2026-12-13: "they're related to each other, right? ... we can't really have friends and
+// siblings without inverse, or others related to symmetry. We should be able to store the different templates that they should each be included in"):
+// the groups are PickGroups rows, a pick belongs to one by its PickGroup, what a relationship needs is read from rows (the rule's AxiomColumn on the
+// relationship's axiom row, and the rule's IsRequired), and a template lists only what differs from its PicksDefault.
+test('picks are grouped by rows; ticking a relationship switches on what it needs; All and None act on a group; templates follow their defaults for a new property', async () => {
+  const app = await startApp({ engine: 'typescript', port: PORT + 4 });
+  const page = await openPage(`http://127.0.0.1:${PORT + 4}/sdlaf.html?frame=graph&backend=typescript`);
+  try {
+    await page.size(700, 1300);
+    await page.until(`document.querySelector('#graph [data-node="Randy"]') && document.getElementById('town-open')`, 'the graph');
+    await page.run(`document.getElementById('town-open').click()`);
+    await page.until(`document.querySelectorAll('#town-pop .pick-group').length === 4`, 'four groups of picks');
+    const groups = await page.run(`[...document.querySelectorAll('#town-pop .pick-group')].map((g) => [g.dataset.group, g.querySelector('h4').firstChild.textContent.trim(), [...g.querySelectorAll('li')].length])`);
+    assert.deepEqual(groups.map((g) => g.slice(0, 2)), [['family', 'Family'], ['friends', 'Friends and siblings'], ['school', 'School'], ['person', 'About a person']], 'the groups are the PickGroups rows, in their order');
+    const friends = await page.run(`[...document.querySelectorAll('#town-pop .pick-group[data-group="friends"] input')].map((i) => i.dataset.define || i.dataset.rule)`);
+    assert.deepEqual(friends, ['isFriendOf', 'isSiblingOf', 'InverseIsOn'].filter((x) => x !== 'InverseIsOn').concat(['SymmetricIsOn']), 'friend, sibling and the Symmetric rule are one story');
+    assert.equal(groups.reduce((n, g) => n + g[2], 0), 15 + 8 + 3, 'every pick is in a group: nothing falls into Other');
+    // What a relationship needs is read from rows: a friend link needs Symmetric, a child link Inverse
+    await app.api('POST', '/api/sdlaf/edit', { edits: [{ op: 'patch', table: 'Reasoning', key: 'south-park', values: { SymmetricIsOn: false } }] });
+    await page.until(`document.querySelector('#town-pop li[data-light="rel:isFriendOf"] small.needs')`, 'friend of says it needs Symmetric');
+    assert.match(await page.run(`document.querySelector('#town-pop li[data-light="rel:isFriendOf"] small.needs').textContent`), /needs Symmetric/);
+    assert.match(await page.run(`document.querySelector('#town-pop li[data-light="rel:isFriendOf"] label').title`), /incomplete without Symmetric/);
+    assert.equal(await page.run(`!!document.querySelector('#town-pop li[data-light="rel:hasAge"] small.needs')`), false, 'has age needs nothing');
+    // None of Friends and siblings, then ticking friend of alone switches Symmetric on with it
+    await page.run(`document.querySelector('#town-pop [data-group-none="friends"]').click()`);
+    await page.until(`!document.querySelector('#town-pop input[data-define="isFriendOf"]').checked`, 'the group is off');
+    assert.equal((await town(app)).tables.Friendships.rows.length, 0);
+    await page.run(`document.querySelector('#town-pop input[data-define="isFriendOf"]').click()`);
+    await page.until(`document.querySelector('#town-pop input[data-define="isFriendOf"]').checked && document.querySelector('#town-pop input[data-rule="SymmetricIsOn"]').checked`, 'ticking friend of switched Symmetric on');
+    assert.equal((await town(app)).tables.Reasoning.rows[0].SymmetricIsOn, true);
+    assert.equal(await page.run(`document.querySelector('#town-pop input[data-define="isSiblingOf"]').checked`), false, 'and the sibling link stays as it was');
+    // All switches the group on
+    await page.run(`document.querySelector('#town-pop [data-group-all="friends"]').click()`);
+    await page.until(`document.querySelector('#town-pop input[data-define="isSiblingOf"]').checked`, 'All of the group');
+    // Each pick says which templates it is in
+    assert.match(await page.run(`document.querySelector('#town-pop li[data-light="rel:isFriendOf"] label').title`), /In the templates: The full town, The basic town/);
+    assert.match(await page.run(`document.querySelector('#town-pop li[data-light="rel:isJuggler"] label').title`), /In the templates: The full town(?!, The basic)/);
+  } finally { await page.close(); app.stop(); }
+});
+
+test('a template lists only what differs from its default: a relationship an AI adds later is in the full town and out of the basic and empty ones, with no template edited', async () => {
+  const app = await startApp({ engine: 'typescript', port: PORT + 5 });
+  try {
+    await app.api('POST', '/api/admin/tables/Properties/rows', { PropertyId: 'isMentorOf', Label: 'is mentor of', PropertyKind: 'object', IsUserAddable: true, HasOneCurrentValue: false, IsSymmetric: false, SortOrder: 99 });
+    const defined = async (id) => (await town(app)).tables.PropertyDefinitions.rows.find((r) => r.PropertyDefinitionId === id);
+    assert.equal((await defined('isMentorOf')).IsDefined, true, 'a new property is in the ontology');
+    assert.equal((await defined('isMentorOf')).PickGroup ?? null, null, 'and has no group yet: it is listed under Other');
+    // (a template runs on version 1's rows, which lack a property made since: its picks are laid over today's rows here)
+    await app.api('POST', '/api/scenarios/basic-town/run');
+    assert.equal((await defined('isMentorOf')).IsDefined, false, 'the basic town does not have it');
+    assert.equal((await defined('isFriendOf')).IsDefined, true, 'but has her friend link');
+    await app.api('POST', '/api/scenarios/full-town/run');
+    assert.equal((await defined('isMentorOf')).IsDefined, true, 'the full town does');
+    await app.api('POST', '/api/scenarios/empty-town/run');
+    assert.equal((await defined('isMentorOf')).IsDefined, false);
+    const resets = (await app.api('GET', '/api/town/resets')).resets;
+    assert.deepEqual(resets.map((r) => [r.id, r.picksDefault]), [['full-town', true], ['basic-town', false], ['empty-town', false]]);
+    assert.ok(resets.find((r) => r.id === 'basic-town').picks.some((p) => p.kind === 'rule' && p.pick === 'inverse' && p.on), 'a template lists what it has on');
+  } finally { app.stop(); }
+});

@@ -81,7 +81,8 @@ function rememberFile(hub) {
   first = { rows, hash: contentHash(hub, rows), name: rows.__meta__.find((r) => r.MetaKey === NAME_KEY)?.StringValue ?? null };
 }
 const engines = createEngines({ ws, projectDir: PROJECT, repoRoot: REPO, databaseUrl: DATABASE_URL });
-const explainer = createExplainer({ ws });
+// (the town's defined classes each have a switch field of the Graphs row: FactPatterns SwitchField; read when a template runs, the town model being made below)
+const explainer = createExplainer({ ws, definedSwitches: () => patterns(model).of('defined').filter((p) => p.SwitchField).map((p) => p.SwitchField) });
 const concepts = createConcepts({ ws, repoRoot: REPO });
 const owl = createOwl({ ws, concepts });
 // The model's rows are her facts as of the ontology's last change (town.level()); the same
@@ -1336,7 +1337,9 @@ app.post('/api/town/reset/:id', route((req) => write(async () => {
   town.level();
   return { message: fill(explainer.text('town-reset-done'), { town: sc.Label }) };
 })));
-app.get('/api/town/resets', route(async () => ({ resets: ws.rows('Scenarios').filter((r) => r.ButtonGroup === 'reset').sort((a, b) => a.SortOrder - b.SortOrder).map((r) => ({ id: r.ScenarioId, label: r.Label, note: r.Note })) })));
+// (each template with what it has on: its PicksDefault and its ScenarioPicks rows, so the pop-up can say which templates a pick is in)
+app.get('/api/town/resets', route(async () => ({ resets: ws.rows('Scenarios').filter((r) => r.ButtonGroup === 'reset').sort((a, b) => a.SortOrder - b.SortOrder).map((r) => ({ id: r.ScenarioId, label: r.Label, note: r.Note, picksDefault: r.PicksDefault ?? null,
+  picks: ws.rows('ScenarioPicks').filter((x) => x.Scenario === r.ScenarioId).map((x) => ({ kind: x.PickKind, pick: x.Pick, on: !!x.IsOn })) })) })));
 app.post('/api/versions/reset', route((req) => write(async () => {
   if (ws.changes().total) throw new Error(fill(explainer.text('versions-unsaved'), { count: ws.changes().total }));
   await versions.forgetAll();

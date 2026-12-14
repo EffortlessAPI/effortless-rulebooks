@@ -182,7 +182,7 @@
   // other: every stated fact the model has no home for, word for word).
   // Whether a property is part of the town's ontology now (FactPatterns kind definitions: a row per property a fact can be
   // stated with, its flag the switch). One that is not is offered nowhere; its facts are kept, none in effect.
-  const definitions = () => kind('definitions').flatMap((p) => { const t = table(p.TableName); return t.rows.map((r) => ({ p, t, id: String(r[t.key]), label: r[p.ObjectField], on: r[p.FlagField] === true, sort: Number(r.SortOrder) || 0 })); }).sort((a, b) => a.sort - b.sort);
+  const definitions = () => kind('definitions').flatMap((p) => { const t = table(p.TableName); return t.rows.map((r) => ({ p, t, id: String(r[t.key]), label: r[p.ObjectField], on: r[p.FlagField] === true, sort: Number(r.SortOrder) || 0, group: r.PickGroup ?? null })); }).sort((a, b) => a.sort - b.sort);
   // What the street can draw (FactPatterns kind features: a row per drawing, its ObjectField the label, its SubjectField the words of what it draws and
   // reads, its flag the switch). It is the picture's, not the town's: switching one off changes what the street draws, and no fact.
   const features = () => kind('features').flatMap((p) => { const t = table(p.TableName); return t.rows.map((r) => ({ p, t, id: String(r[t.key]), label: r[p.ObjectField], about: r[p.SubjectField], on: r[p.FlagField] === true, sort: Number(r.SortOrder) || 0 })); }).sort((a, b) => a.sort - b.sort);
@@ -609,7 +609,6 @@
         `<button type="button" class="pop-open quiet" data-pop="help" aria-expanded="false" title="${esc(T('pop-help'))}" aria-label="${esc(T('pop-help'))}">?</button>`;
       $('headline').after(bar);
     }
-    if (GRAPH) renderTownPop();
     // A contradiction is an alarm; so is a conclusion the rounds did not reach (a pending pattern's count), never passed over.
     $('alarms').innerHTML = F.clashes.map((c) => `<div class="alarm">${esc(T('contradiction', { sentence: c.sentence }))}</div>`).join('') +
       kind('pending').filter((p) => w[p.ObjectField] > 0).map((p) => `<div class="alarm pending">${townCount(p.ObjectField, esc(T('incomplete-note', { count: w[p.ObjectField], what: p.Wording })))}</div>`).join('');
@@ -623,11 +622,13 @@
       }).join('');
       // Its hover: what the rule does, and (beside a stop) the relationships it touches: the ERBTables rows where its AxiomColumn is set.
       const touches = GRAPH && !isBlank(p.AxiomColumn) ? table('ERBTables').rows.filter((r) => String(p.AxiomColumn).split(/,\s*/).some((c) => !isBlank(r[c]) && r[c] !== false)).map((r) => r.OntologyLabel || r.TableName) : [];
-      const hover = `${T('pick-kind-rule', { field: `${worldTable().name}.${p.ObjectField}` })} · ${f.description}${touches.length ? ` · ${T('town-reads', { what: touches.join(', ') })}` : ''}`;
+      const hover = `${T('pick-kind-rule', { field: `${worldTable().name}.${p.ObjectField}` })} · ${f.description}${touches.length ? ` · ${T('town-reads', { what: touches.join(', ') })}` : ''}${templateLine('rule', p.Property)}`;
       return `<li data-light="rule:${esc(p.Property)}"><label class="row" title="${esc(GRAPH ? hover : f.description)}"><input type="checkbox" data-rule="${esc(p.ObjectField)}" ${w[p.ObjectField] ? 'checked' : ''}>` +
         `<span><span class="rule-name">${esc(p.Wording)}</span><span class="rule-desc">${esc(f.description)}</span>` +
         `<span class="effects" aria-label="${esc(T('rule-effects', { rule: p.Wording }))}">${effects}</span></span></label></li>`;
     };
+    ruleChipOf = ruleRow;      // the pop-up draws each rule's chip inside its group
+    if (GRAPH) renderTownPop();
     // Her five rules, then the ones this rebuild added (the switch's own pattern row says which: IsAddition).
     const hers = kind('switch').filter((p) => p.IsAddition !== true), added = kind('switch').filter((p) => p.IsAddition === true);
     // The town's settings (FactPatterns kind setting: a stored value of the world row), each beside the classes it defines
@@ -789,9 +790,35 @@
     if (p.CountField) lines.push(T('town-now', { count: w[p.CountField] ?? 0 }));
     return `${className(p)} — ${lines.join(' · ')}`;
   }
+  // What a relationship needs, from rows: the rules whose AxiomColumn is set on the relationship's axiom row (its ERBTables row; for a property with no table of its own,
+  // its OtherProperties row) and that are IsRequired (Inverse for a child link, Symmetric for a friend link). A rule that only enriches is not needed.
+  let ruleChipOf = null, resetsCache = null;
+  const axiomRowOf = (d) => {
+    const link = kind('link').find((p) => p.Property === d.id) || kind('record').find((p) => p.Property === d.id);
+    if (link) return erbTable(link.TableName);
+    const op = kind('properties').length ? table(kind('properties')[0].TableName).rows.find((r) => String(r[table(kind('properties')[0].TableName).key]) === d.id) : null;
+    return op || null;
+  };
+  const rulesTouching = (row) => kind('switch').filter((s) => !isBlank(s.AxiomColumn) && String(s.AxiomColumn).split(/,\s*/).some((c) => row && !isBlank(row[c]) && row[c] !== false));
+  const needsOf = (d) => rulesTouching(axiomRowOf(d)).filter((s) => s.IsRequired === true);
+  // Which templates a pick is in (the ScenarioPicks rows and the template's PicksDefault, read with the resets): a hover line.
+  const templatesOf = (pickKind, key) => (resetsCache || []).filter((r) => { const row = r.picks.find((x) => x.kind === pickKind && x.pick === key); return row ? row.on : r.picksDefault === true; }).map((r) => r.label);
+  const templateLine = (pickKind, key) => { if (!resetsCache) return ''; const names = templatesOf(pickKind, key); return ` · ${names.length ? T('town-in-templates', { names: names.join(', ') }) : T('town-in-no-template')}`; };
+  function relationshipChip(d) {
+    const needed = needsOf(d), missing = d.on ? needed.filter((s) => !world()[s.ObjectField]) : [];
+    const tag = missing.length ? `<small class="needs" title="${esc(T('town-needs-title', { rules: missing.map((s) => s.Wording).join(', '), what: d.label }))}">${esc(T('town-needs', { rules: missing.map((s) => s.Wording).join(', ') }))}</small>` : '';
+    const hover = `${defineProperty(d)}${needed.length ? ` · ${T('town-needs-hover', { rules: needed.map((s) => s.Wording).join(', ') })}` : ''}${templateLine('relationship', d.id)}`;
+    return `<li data-light="rel:${esc(d.id)}"><label class="row" title="${esc(hover)}"><input type="checkbox" data-define="${esc(d.id)}" ${d.on ? 'checked' : ''}><span><span class="rule-name">${esc(d.label)}</span>${tag}</span></label></li>`;
+  }
+  function definedChip(p, w) {
+    const f = erbField(p.TableName, p.FlagField), n = p.CountField ? w[p.CountField] : null;
+    return `<li data-light="class:${esc(p.ObjectClass)}"><label class="row" title="${esc(defineClass(p) + templateLine('defined', p.SwitchField))}"><input type="checkbox" data-rule="${esc(p.SwitchField)}" ${w[p.SwitchField] ? 'checked' : ''}>` +
+      `<span><span class="rule-name">${esc(className(p))}</span>${f?.OntologyNote ? `<small class="town-only" title="${esc(T('town-defined-town-only-hint'))}">${esc(T('town-defined-town-only'))}</small>` : ''}` +
+      `<span class="effects">${n === null ? '' : `<span class="effect${n > 0 ? ' some' : ''}"><b>${townCount(p.CountField, esc(n))}</b></span>`}</span></span></label></li>`;
+  }
   const says = (v) => T('town-says', { people: v.data.people.length, facts: v.data.facts, rules: v.rules.on.length, ruleCount: v.rules.count, props: v.rules.properties.length, propCount: v.rules.propertyCount, min: v.rules.bigSchoolMinSize ?? '' });
   async function loadVersions() {
-    try { [versionsView, resets] = await Promise.all([api('GET', '/api/versions'), resets ? Promise.resolve({ resets }) : api('GET', '/api/town/resets')]).then(([v, r]) => [v, r.resets]); }
+    try { [versionsView, resets] = await Promise.all([api('GET', '/api/versions'), resets ? Promise.resolve({ resets }) : api('GET', '/api/town/resets')]).then(([v, r]) => [v, r.resets]); resetsCache = resets; }
     catch (e) { console.error(e); say(e.message, true); return; }
     renderTownPop();
   }
@@ -840,25 +867,34 @@
         `${r.Image ? `<img src="${esc(r.Image)}" alt="" loading="lazy" referrerpolicy="no-referrer">` : '<span class="join-blank"></span>'}<span class="cap">${who ? '✓' : esc(T('town-avatar-add-cap'))}</span><span class="nm">${esc(name)}</span></button>`;
     }).join('');
     const asum = T('town-avatars-summary', { inTown: worn.size, count: portraits.length });
-    // ④ picks: the defined classes (their switches), the rules (the rule box, moved here), the relationships and values
-    const defined = kind('defined').filter((p) => !isBlank(p.SwitchField)).map((p) => {
-      const f = erbField(p.TableName, p.FlagField), n = p.CountField ? w[p.CountField] : null;
-      return `<li data-light="class:${esc(p.ObjectClass)}"><label class="row" title="${esc(defineClass(p))}"><input type="checkbox" data-rule="${esc(p.SwitchField)}" ${w[p.SwitchField] ? 'checked' : ''}>` +
-        `<span><span class="rule-name">${esc(className(p))}</span>${f?.OntologyNote ? `<small class="town-only" title="${esc(T('town-defined-town-only-hint'))}">${esc(T('town-defined-town-only'))}</small>` : ''}` +
-        `<span class="effects">${n === null ? '' : `<span class="effect${n > 0 ? ' some' : ''}"><b>${townCount(p.CountField, esc(n))}</b></span>`}</span></span></label></li>`;
+    // ④ picks, GROUPED by story (FactPatterns kind groups: the PickGroups rows): each group holds the relationships, the rules and the defined classes
+    // that belong together (Family: parent, child, spouse, ancestor and what follows; Friends and siblings: friend, sibling and Symmetric; School...), with
+    // what each needs (Inverse for a child link, Symmetric for a friend) read from rows, and the templates it is in on hover.
+    const definedPatterns = kind('defined').filter((p) => !isBlank(p.SwitchField));
+    const defs = definitions();
+    const items = [
+      ...defs.map((d) => ({ kind: 'relationship', key: d.id, group: d.group, order: d.sort, on: d.on, html: relationshipChip(d) })),
+      ...kind('switch').map((p) => ({ kind: 'rule', key: p.Property, group: p.PickGroup, order: 1000 + p.SortOrder, on: !!w[p.ObjectField], html: ruleChipOf ? ruleChipOf(p) : '' })),
+      ...definedPatterns.map((p) => ({ kind: 'defined', key: p.SwitchField, group: p.PickGroup, order: 2000 + p.SortOrder, on: !!w[p.SwitchField], html: definedChip(p, w) })),
+    ];
+    const groups = kind('groups').flatMap((p) => { const t = table(p.TableName); return t.rows.map((r) => ({ id: String(r[t.key]), label: r[p.ObjectField], about: r[p.SubjectField], sort: Number(r.SortOrder) || 0 })); }).sort((a, b) => a.sort - b.sort);
+    if (items.some((i) => isBlank(i.group) || !groups.some((g) => g.id === i.group))) groups.push({ id: '', label: T('town-group-other'), about: '', sort: 1e9 });
+    const picks = groups.map((g) => {
+      const mine = items.filter((i) => (g.id === '' ? isBlank(i.group) || !groups.some((x) => x.id === i.group) : i.group === g.id)).sort((a, b) => a.order - b.order);
+      if (!mine.length) return '';
+      const on = mine.filter((i) => i.on).length;
+      return `<section class="pick-group" data-group="${esc(g.id)}"><div class="pick-head"><h4 title="${esc(g.about)}">${esc(g.label)} <span class="sum">${esc(T('town-group-count', { on, count: mine.length }))}</span></h4>` +
+        `<span class="pick-bulk"><button type="button" class="linkish" data-group-all="${esc(g.id)}" title="${esc(T('town-group-all-title', { group: g.label }))}">${esc(T('town-group-all'))}</button><button type="button" class="linkish" data-group-none="${esc(g.id)}" title="${esc(T('town-group-none-title', { group: g.label }))}">${esc(T('town-group-none'))}</button></span></div>` +
+        `<ul class="rules rows definitions pick-list">${mine.map((i) => i.html).join('')}</ul></section>`;
     }).join('');
-    const props = definitions().map((d) => `<li><label class="row" title="${esc(defineProperty(d))}"><input type="checkbox" data-define="${esc(d.id)}" ${d.on ? 'checked' : ''}><span><span class="rule-name">${esc(d.label)}</span></span></label></li>`).join('');
-    const rulesOn = kind('switch').filter((p) => w[p.ObjectField]).length, defs = definitions(), defOn = kind('defined').filter((p) => !isBlank(p.SwitchField) && w[p.SwitchField]).length;
-    const rsum = T('town-rules-summary', { rulesOn, rules: kind('switch').length, propsOn: defs.filter((d) => d.on).length, props: defs.length, definedOn: defOn, defined: kind('defined').filter((p) => !isBlank(p.SwitchField)).length });
-    const picks = `<h4>${esc(T('town-defined-title'))}</h4><ul class="rules rows definitions defined-picks">${defined}</ul><div class="town-rules-slot"></div><h4>${esc(T('town-relationships-title'))}</h4><ul id="definitions" class="rules rows definitions">${props}</ul>`;
+    const rulesOn = kind('switch').filter((p) => w[p.ObjectField]).length;
+    const rsum = T('town-rules-summary', { rulesOn, rules: kind('switch').length, propsOn: defs.filter((d) => d.on).length, props: defs.length, definedOn: definedPatterns.filter((p) => w[p.SwitchField]).length, defined: definedPatterns.length });
     const typed = document.getElementById('town-save-name')?.value ?? '', openPull = pop.querySelector('.pull-slot:not(:empty)')?.closest('[data-version]')?.dataset.version;
-    const rulebox = document.querySelector('.rulebox');
     pop.innerHTML = `<div class="town-head"><b>${esc(T('town-open', { number }))}</b><button type="button" class="x" id="town-close" aria-label="${esc(T('close'))}">×</button></div>` +
       settings +
       townSection('versions', T('town-versions-title'), vsum, versions) +
       townSection('avatars', T('town-avatars-title'), esc(asum), `<div class="avatar-grid">${avatars}</div>`, `<a href="#" class="all-leave" id="leave-all" title="${esc(T('leave-all-title'))}">${esc(T('town-all-leave'))}</a>`) +
       townSection('rules', T('town-rules-title'), esc(rsum), picks);
-    if (rulebox) pop.querySelector('.town-rules-slot').append(rulebox);
     const name = document.getElementById('town-save-name');
     if (name) { name.value = typed; const ready = () => { document.getElementById('town-save').disabled = !name.value.trim(); }; ready(); name.addEventListener('input', ready); name.addEventListener('keydown', (e) => { if (e.key === 'Enter' && !document.getElementById('town-save').disabled) document.getElementById('town-save').click(); }); }
     if (openPull) openPullChooser(Number(openPull));
@@ -877,6 +913,21 @@
     pop.style.top = `${Math.round(btn.closest('.graph-bar').getBoundingClientRect().bottom + 6)}px`;
     pop.hidden = !open; btn.setAttribute('aria-expanded', String(open));
     if (open) { loadVersions(); if (section) { townOpen.add(section); const d = pop.querySelector(`details[data-sec="${section}"]`); if (d) { d.open = true; d.scrollIntoView({ block: 'start' }); } } }
+  }
+  // All or None for a group: every relationship, rule and defined class of it, in one change (All also switches on what the relationships need).
+  function switchGroup(id, on) {
+    const known = new Set(kind('groups').flatMap((p) => table(p.TableName).rows.map((r) => String(r[table(p.TableName).key]))));
+    const here = (g) => (id === '' ? isBlank(g) || !known.has(g) : g === id);
+    const edits = [], flags = {};
+    for (const d of definitions().filter((x) => here(x.group))) {
+      if (d.on !== on) edits.push({ op: 'patch', table: d.t.name, key: d.id, values: { [d.p.FlagField]: on } });
+      if (on) for (const s of needsOf(d)) flags[s.ObjectField] = true;
+    }
+    for (const p of kind('switch').filter((x) => here(x.PickGroup))) flags[p.ObjectField] = on;
+    for (const p of kind('defined').filter((x) => !isBlank(x.SwitchField) && here(x.PickGroup))) flags[p.SwitchField] = on;
+    const now = world(), changed = Object.fromEntries(Object.entries(flags).filter(([f, v]) => !!now[f] !== v));
+    if (Object.keys(changed).length) edits.push({ op: 'patch', table: worldTable().name, key: worldKey(), values: changed });
+    return edits.length ? edit(edits) : null;
   }
   async function townAct(fn) {
     say('');
@@ -908,6 +959,8 @@
     if (t.closest('#town-discard')) return townAct(() => api('POST', '/api/admin/discard'));
     if (t.closest('#town-undo')) return townAct(() => api('POST', '/api/edits/undo'));
     if (t.closest('#town-redo')) return townAct(() => api('POST', '/api/edits/redo'));
+    const bulk = t.closest('[data-group-all], [data-group-none]');
+    if (bulk) { e.preventDefault(); return switchGroup(bulk.dataset.groupAll ?? bulk.dataset.groupNone, bulk.dataset.groupAll !== undefined); }
     const item = t.closest('[data-join]');
     if (item && !item.disabled) { const from = joinFrom; joinFrom = null; return join(item.getAttribute('data-join'), from, e); }
     return null;
@@ -1330,7 +1383,13 @@
     const el = e.target;
     if (el.dataset.onlyUsed !== undefined) { onlyUsed = el.checked; renderGrids(); return explain().catch((err) => { console.error(err); say(err.message, true); }); }
     if (el.dataset.feature) { const d = features().find((x) => x.id === el.dataset.feature); return edit([{ op: 'patch', table: d.t.name, key: d.id, values: { [d.p.FlagField]: el.checked } }]); }
-    if (el.dataset.define) { const d = definitions().find((x) => x.id === el.dataset.define); return edit([{ op: 'patch', table: d.t.name, key: d.id, values: { [d.p.FlagField]: el.checked } }]); }
+    if (el.dataset.define) {
+      const d = definitions().find((x) => x.id === el.dataset.define), edits = [{ op: 'patch', table: d.t.name, key: d.id, values: { [d.p.FlagField]: el.checked } }];
+      // Ticking a relationship switches on the rules it needs (Inverse for a child link, Symmetric for a friend link): from rows, in the same change.
+      const also = el.checked ? needsOf(d).filter((s) => !world()[s.ObjectField]) : [];
+      if (also.length) edits.push({ op: 'patch', table: worldTable().name, key: worldKey(), values: Object.fromEntries(also.map((s) => [s.ObjectField, true])) });
+      return edit(edits).then(() => { if (also.length) say(T('town-also-on', { rules: also.map((s) => s.Wording).join(', '), what: d.label })); });
+    }
     if (el.dataset.rule) return edit([{ op: 'patch', table: worldTable().name, key: worldKey(), values: { [el.dataset.rule]: el.checked } }]);
     if (el.dataset.setting) return edit([{ op: 'patch', table: worldTable().name, key: worldKey(), values: { [el.dataset.setting]: Number(el.value) } }]);
     if (el.dataset.flagCell) return edit([{ op: 'patch', table: el.dataset.table, key: el.dataset.key, values: { [el.dataset.flagCell]: el.checked } }]);

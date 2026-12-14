@@ -50,12 +50,12 @@ test('lit lines next to each other are one box; a click picks one line, a click 
   const page = await openPage(`http://127.0.0.1:${PORT}/v1/sdlaf.html?frame=graph&backend=typescript`);
   try {
     await page.size(1200, 800);
-    await page.until(`document.querySelectorAll('#stated li[data-light]').length >= 4 && document.querySelector('#rules li[data-light="rule:chain"]')`, 'the lists and the rules');
+    await page.until(`document.querySelectorAll('#stated li[data-light]').length >= 4 && document.querySelector('#town-pop li[data-light="rule:chain"]')`, 'the lists and the rules');
     // The rules are in The town pop-up (since 2026-12-13): it is opened to point at one, and closed again before the lines are clicked.
     await page.run(`document.getElementById('town-open').click() || true`);
     await page.until(`!document.getElementById('town-pop').hidden`, 'The town pop-up, with the rules');
     // The Property chain rule pointed at lights its two conclusions (Marvin is grandparent of Shelly, and of Stan), which are next to each other.
-    const rule = await page.run(`(() => { const r = document.querySelector('#rules li[data-light="rule:chain"]').getBoundingClientRect(); return [r.x + 20, r.y + r.height / 2]; })()`);
+    const rule = await page.run(`(() => { const r = document.querySelector('#town-pop li[data-light="rule:chain"]').getBoundingClientRect(); return [r.x + 20, r.y + r.height / 2]; })()`);
     await page.hover(rule[0], rule[1]);
     await page.until(`document.querySelectorAll('#inferences li.rule-lit').length >= 2`, 'the chain\'s conclusions lit');
     let lines = await page.run(LINES);

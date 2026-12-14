@@ -21,7 +21,7 @@ const THING_FIELDS = ['ThingId', 'Label', 'Kind', 'NodeKey', 'NodeKind', 'IsInGr
 const CONCLUSION_FIELDS = ['FiringId', 'Rule', 'Target', 'TargetSubjectLabel', 'TargetPropertyLabel', 'TargetObjectText', 'TargetSubjectNodeKey',
   'TargetObjectNodeKey', 'CardText', 'OrderKey'];
 
-export function createExplainer({ ws }) {
+export function createExplainer({ ws, definedSwitches = () => [] }) {
   const texts = () => Object.fromEntries(ws.rows('PageTexts').map((r) => [r.PageTextId, r.Text]));
 
   // The tools of one form of the rulebook (ontology or concept), in the panel's order. The
@@ -156,14 +156,22 @@ export function createExplainer({ ws }) {
       for (const r of matched) setFact(r.StatementId, c.Action === 'on', next);
     }
     for (const r of ws.rows('ScenarioRuleSettings').filter((x) => x.Scenario === id)) ws.patch('Rules', r.Rule, { IsEnabled: r.IsEnabled });
-    // The properties it puts in the town's ontology or takes out (their facts are kept), and who leaves the town.
-    for (const r of ws.rows('ScenarioPropertySettings').filter((x) => x.Scenario === id)) ws.patch('Properties', r.Property, { IsOutOfOntology: !r.IsDefined });
-    // The defined classes it switches (ScenarioClassSettings: a field of the one Graphs row each), and whether everybody leaves.
-    for (const r of ws.rows('ScenarioClassSettings').filter((x) => x.Scenario === id)) {
-      const g = ws.rows('Graphs')[0];
-      if (!(r.SwitchField in g)) throw new Error(`ScenarioClassSettings ${r.ScenarioClassSettingId} names ${r.SwitchField}, which Graphs does not have`);
-      ws.patch('Graphs', g.GraphId, { [r.SwitchField]: !!r.IsOn });
+    // The picks of a template (ButtonGroup reset): every relationship (its Properties row: out of the ontology or in; the facts are kept),
+    // every rule and every defined class (a switch field of the Graphs row) is on or off by the template's PicksDefault, and each ScenarioPicks
+    // row of it says otherwise. A pick added later (a property an AI made) follows the default with nobody editing the template. A template
+    // with no PicksDefault leaves the picks as they are.
+    if (sc.PicksDefault === true || sc.PicksDefault === false) {
+      const world = ws.rows('Graphs')[0], mine = ws.rows('ScenarioPicks').filter((x) => x.Scenario === id);
+      const said = (kind, pick) => { const r = mine.find((x) => x.PickKind === kind && x.Pick === pick); return r ? !!r.IsOn : sc.PicksDefault; };
+      for (const r of mine) {
+        const known = r.PickKind === 'relationship' ? ws.get('Properties', r.Pick) : r.PickKind === 'rule' ? ws.get('Rules', r.Pick) : r.PickKind === 'defined' ? (r.Pick in world) : null;
+        if (!known) throw new Error(`ScenarioPicks ${r.ScenarioPickId} names a ${r.PickKind} ${r.Pick}, which the rulebook does not have`);
+      }
+      for (const row of ws.rows('Properties')) ws.patch('Properties', row.PropertyId, { IsOutOfOntology: !said('relationship', row.PropertyId) });
+      for (const row of ws.rows('Rules')) ws.patch('Rules', row.RuleId, { IsEnabled: said('rule', row.RuleId) });
+      for (const field of definedSwitches()) ws.patch('Graphs', world.GraphId, { [field]: said('defined', field) });
     }
+    // Who leaves the town: everybody, or the ones the template names.
     const leaving = sc.EveryoneLeaves ? ws.rows('Things').filter((t) => t.Kind === 'individual').map((t) => t.ThingId)
       : ws.rows('ScenarioDepartures').filter((x) => x.Scenario === id && ws.get('Things', x.Thing)).map((x) => x.Thing);
     if (leaving.length) { removeThings(leaving); syncCandidates(ws, (await nextNumbers(engine)).candidate); }

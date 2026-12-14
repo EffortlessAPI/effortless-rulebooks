@@ -79,6 +79,15 @@ details.town-sec .sec-body { padding: 2px 0 0 14px; }
 .town-pop ul.definitions label.row { height: auto; padding: 0 8px 0 6px; gap: 4px; border-radius: 999px; font-size: 0.74rem; line-height: 1.5; align-items: center; }
 .town-pop .town-only { margin-left: 4px; padding: 0 5px; border-radius: 999px; border: 1px solid var(--line); font-size: 0.6rem; color: var(--quiet); }
 .town-pop .rulebox { margin: 6px 0 0; padding: 0; border-top: 0; }
+html.framed-graph .rulebox { display: none; }
+.pick-group { margin: 8px 0 0; padding: 4px 8px 6px; border-radius: 12px; background: color-mix(in srgb, var(--fx) 5%, var(--panel)); border: 1px solid var(--line); }
+.pick-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+.town-pop .pick-head h4 { margin: 4px 0; font-size: 0.8rem; text-transform: none; letter-spacing: 0; color: var(--ink); }
+.pick-head .sum { margin-left: 6px; font-weight: 400; color: var(--quiet); font-size: 0.72rem; }
+.pick-bulk { display: inline-flex; gap: 8px; }
+.linkish { background: none; border: 0; padding: 0; font: inherit; font-size: 0.72rem; color: var(--quiet); text-decoration: underline; cursor: pointer; }
+.linkish:hover { color: var(--fx); }
+.town-pop small.needs { margin-left: 4px; padding: 0 5px; border-radius: 999px; background: #fdf0d5; border: 1px solid #e0b92e; color: #7a5b00; font-size: 0.6rem; }
 .town-pop .rulebox h3 { display: block !important; margin: 8px 0 4px; font-size: 0.7rem; letter-spacing: 0.04em; text-transform: uppercase; color: var(--quiet); font-weight: 700; }
 .town-pop .rulebox .hint { display: none; }
 /* versions: each row is the button */

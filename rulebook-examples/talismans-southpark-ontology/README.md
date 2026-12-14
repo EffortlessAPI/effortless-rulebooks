@@ -651,7 +651,7 @@ the cube of the cast, once for the property chain and once for each transitive p
 | `Statements` | 486 | Every fact the page can state or conclude about the cast; `IsStated` is the checkbox |
 | `Firings` | 1197 | Every way a rule could conclude a fact, and the round it fires in; the first one in her reasoner's order is the card shown |
 | `DisjointChecks` | 56 | Every pair the disjoint rule watches |
-| `Scenarios`, `ScenarioFactChanges`, `ScenarioRuleSettings`, `ScenarioPropertySettings`, `ScenarioClassSettings`, `ScenarioDepartures` | 11, 6, 40, 19, 6, 1 | Her seven buttons, the header's Start blank, and the town's three templates in the Town pop-up: the full town (version 1, everything on), the basic town (her family: the properties, rules and defined classes this rebuild added are off, North Park High gone) and the empty town (nobody, no relationship, no rule, no defined class) |
+| `Scenarios`, `ScenarioFactChanges`, `ScenarioRuleSettings`, `ScenarioPicks`, `ScenarioDepartures` | 11, 6, 24, 14, 1 | Her seven buttons, the header's Start blank, and the town's three templates in the Town pop-up: the full town (everything on), the basic town (her family) and the empty town (nobody, nothing on). A template has a `PicksDefault` (what a relationship, rule or defined class with no row is) and lists in `ScenarioPicks` only what differs from it, so a relationship added later is in the full town and out of the others with no template edited |
 | `NodeLayouts`, `LayoutSlots` | 28, 8 | Where the graph draws each node |
 | `PageTexts` | about 440 | Every string on the page and in the admin |
 | `Engines`, `RulebookTools` | 3, 28 | The engine switcher and each form's tools |

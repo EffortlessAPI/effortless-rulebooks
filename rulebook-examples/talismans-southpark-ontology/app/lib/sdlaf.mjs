@@ -219,7 +219,7 @@ export function project(hub, sdlaf) {
   // the ones rules conclude (is grandparent of, is ancestor of, is a) included (owner, 2026-12-13: leaving them out was special pleading).
   for (const p of P.of('definitions')) {
     out[p.TableName] = hub.rows('Properties').sort((a, b) => a.SortOrder - b.SortOrder)
-      .map((r) => make(p.TableName, r.PropertyId, { [p.ObjectField]: r.Label, [p.FlagField]: r.IsOutOfOntology !== true, SortOrder: r.SortOrder }));
+      .map((r) => make(p.TableName, r.PropertyId, { [p.ObjectField]: r.Label, [p.FlagField]: r.IsOutOfOntology !== true, SortOrder: r.SortOrder, PickGroup: r.PickGroup ?? null }));
   }
   for (const p of P.of('portraits')) {
     const t = sdlaf.tables[p.TableName];
