@@ -346,7 +346,7 @@
       s.windowRects.push({ x: s.cx - (s.big ? 16 : 12), y: DOOR_Y - (s.big ? 44 : 36), width: s.big ? 32 : 24, height: s.big ? 44 : 36 });          // the front door is a place to be seen too
       mk('line', { x1: s.cx, x2: s.cx, y1: roof, y2: roof - 40, stroke: '#1c2a3a', 'stroke-width': 2 }, g);
       mk('polygon', { points: `${s.cx},${roof - 40} ${s.cx + 30},${roof - 31} ${s.cx},${roof - 22}`, fill: s.big ? '#d83a2e' : '#4b32c3' }, g);
-      playground(g, s.x + s.w + 10, s.play / 150);
+      playground(g, s.x + s.w + 10, s.play / 150, { equipment: !s.empty });          // an empty school's yard is bare (owner, 2026-12-13)
       structurePencil(g, s.id, s.label, s.x + s.w + 4, roof - 2);
       if (s.big) parkingLot(g, s.lotX - 48);          // in front of the school, to the left of the front door
       neon(g, s, s.big ? top + 44 : top + 12);
@@ -365,12 +365,14 @@
   };
   // A school's playground, beside the building: a fence round a yard with swings, a slide and a seesaw. A small school's is a smaller one
   // (k of the big school's, standing on the same ground).
-  function playground(parent, x0, k = 1) {
-    const g = mk('g', { class: 'playground', transform: `translate(${x0} 252) scale(${k}) translate(${-x0} -252)` }, parent), ink = { stroke: '#1c2a3a', 'stroke-width': 2, 'stroke-linecap': 'round' };
-    mk('title', {}, g).textContent = 'The playground';
+  // An empty school's (nobody attends it) is the sand and the fence alone: its swings, slide and seesaw are gone until somebody attends.
+  function playground(parent, x0, k = 1, { equipment = true } = {}) {
+    const g = mk('g', { class: `playground${equipment ? '' : ' bare'}`, transform: `translate(${x0} 252) scale(${k}) translate(${-x0} -252)` }, parent), ink = { stroke: '#1c2a3a', 'stroke-width': 2, 'stroke-linecap': 'round' };
+    mk('title', {}, g).textContent = equipment ? 'The playground' : 'The playground of an empty school: its swings, slide and seesaw are gone until somebody attends it';
     mk('rect', { x: x0, y: 236, width: 150, height: 16, fill: '#e9d9a8' }, g);                         // the sand
     for (let i = 0; i <= 10; i++) mk('line', { x1: x0 + i * 15, x2: x0 + i * 15, y1: 238, y2: 252, ...ink, 'stroke-width': 1.5 }, g);
     mk('line', { x1: x0, x2: x0 + 150, y1: 242, y2: 242, ...ink, 'stroke-width': 1.5 }, g);           // the fence
+    if (!equipment) return g;
     // swings
     mk('polyline', { points: `${x0 + 8},236 ${x0 + 28},204 ${x0 + 48},236`, fill: 'none', ...ink }, g);
     mk('line', { x1: x0 + 28, x2: x0 + 28, y1: 204, y2: 204, ...ink }, g);

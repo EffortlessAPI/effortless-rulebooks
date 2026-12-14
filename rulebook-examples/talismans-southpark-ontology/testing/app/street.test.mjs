@@ -756,3 +756,19 @@ test('a favorite color colours the outside of a picture, and a house is added fo
     assert.equal(await page.run(`document.querySelectorAll('.person.has-color').length`), 1, 'and not drawn');
   } finally { await page.close(); app.stop(); }
 });
+
+// Owner, 2026-12-13: "If a building is empty, the playground should have its playground equipment removed." An empty school's yard is the sand
+// and the fence only; once somebody attends it, the swings, the slide and the seesaw are back.
+test('an empty school\'s playground has no equipment; somebody attending it brings the equipment back', async () => {
+  const app = await startApp({ engine: 'typescript', port: 43278 });
+  const page = await openPage('http://127.0.0.1:43278/sdlaf-model/street/');
+  const kit = (id) => page.run(`document.querySelectorAll('.school[data-school="${id}"] .playground polyline, .school[data-school="${id}"] .playground polygon').length`);
+  try {
+    await page.until(`document.querySelector('.school[data-school="NorthParkHigh"] .playground') && document.querySelector('.school[data-school="SouthParkElementary"] .playground')`, 'both schools, each with its yard');
+    assert.equal(await kit('NorthParkHigh'), 0, 'North Park High is empty: no swings, slide or seesaw');
+    assert.ok(await kit('SouthParkElementary') > 0, 'South Park Elementary has its equipment');
+    assert.equal(await page.run(`document.querySelectorAll('.school[data-school="NorthParkHigh"] .playground line').length > 0`), true, 'the fence is still there');
+    await app.api('POST', '/api/sdlaf/edit', { edits: [{ op: 'insert', table: 'Enrollments', values: { EnrollmentId: 'Kyle|attends|NorthParkHigh', Reasoning: 'south-park', Student: 'Kyle', School: 'NorthParkHigh' } }] });
+    await page.until(`document.querySelectorAll('.school[data-school="NorthParkHigh"] .playground polyline').length > 0`, 'Kyle attends it: the equipment is back');
+  } finally { await page.close(); app.stop(); }
+});
