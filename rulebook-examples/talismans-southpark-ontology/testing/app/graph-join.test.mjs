@@ -39,6 +39,29 @@ test('an arrow dropped on the empty canvas opens the Town panel over the street 
   } finally { await page.close(); app.stop(); }
 });
 
+// The plus on the graph's bar (owner, 2026-12-13: "a plus in the top right corner that JUST brings up the list of remaining portraits to add someone to the canvas").
+test('the plus on the graph bar lists the portraits nobody wears, and one click adds that person', async () => {
+  const app = await startApp({ engine: 'typescript', port: PORT + 4 });
+  const page = await openPage(`http://127.0.0.1:${PORT + 4}/sdlaf.html?frame=graph&backend=typescript`);
+  try {
+    await page.size(1300, 1000);
+    await page.until(`document.querySelector('#graph [data-node="Randy"]') && document.getElementById('join-open')`, 'the graph and its plus');
+    const view = await app.api('GET', '/api/sdlaf');
+    const worn = new Set(view.tables.Individuals.rows.map((r) => r.Portrait).filter(Boolean));
+    const unworn = view.tables.Portraits.rows.filter((r) => !worn.has(r.PortraitId)).sort((a, b) => a.SortOrder - b.SortOrder).map((r) => r.PortraitId);
+    assert.equal(await page.run(`document.getElementById('join-pop').hidden`), true, 'closed until asked for');
+    assert.equal(await page.run(`document.querySelector('#graph-bar').lastElementChild.dataset.pop`), 'help');
+    await page.run(`document.getElementById('join-open').click()`);
+    await page.until(`!document.getElementById('join-pop').hidden`, 'the list');
+    assert.deepEqual(await page.run(`[...document.querySelectorAll('#join-pop [data-plus-join]')].map((b) => b.dataset.plusJoin)`), unworn, 'exactly the portraits nobody wears, and no other');
+    const first = unworn[0];
+    await page.run(`document.querySelector('#join-pop [data-plus-join="${first}"]').click()`);
+    await page.until(`document.querySelector('#graph [data-node="${first}"]') && document.getElementById('join-pop').hidden`, 'added, and the list goes');
+    assert.ok((await app.api('GET', '/api/sdlaf')).tables.Individuals.rows.some((r) => r.Portrait === first));
+    assert.ok(!(await page.run(`[...document.querySelectorAll('#join-pop [data-plus-join]')].some((b) => b.dataset.plusJoin === '${first}')`)), 'and is no longer on the list');
+  } finally { await page.close(); app.stop(); }
+});
+
 // An edge drawn with the right button (owner, 2026-12-13: "When right clicking to add a new edge, when dropping it does not immediately show the menu ...
 // not until at least 1 mouse move after that"): the browser asks the page for its own context menu as soon as the right button goes down, and a page that
 // leaves it alone gets the browser's menu, which takes the mouse until it is dismissed, so the menu of the link to be made was not seen until the mouse moved.

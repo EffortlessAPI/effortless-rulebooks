@@ -605,8 +605,9 @@
     if (GRAPH && !document.getElementById('graph-bar')) {
       const bar = document.createElement('div');
       bar.id = 'graph-bar'; bar.className = 'graph-bar';
-      // Only the how-to is left on the graph's bar: the Town panel is over the street's side (owner, 2026-12-13).
-      bar.innerHTML = `<button type="button" class="pop-open quiet" data-pop="help" aria-expanded="false" title="${esc(T('pop-help'))}" aria-label="${esc(T('pop-help'))}">?</button>`;
+      // The graph's bar: a plus that brings up the portraits nobody wears yet (to add someone to the canvas), and the how-to. The Town panel is over the street's side (owner, 2026-12-13).
+      bar.innerHTML = `<span class="join-wrap"><button type="button" id="join-open" class="pop-open quiet plus" aria-expanded="false" aria-controls="join-pop" title="${esc(T('join-title'))}" aria-label="${esc(T('join-title'))}">+</button><div id="join-pop" class="join-pop" hidden></div></span>` +
+        `<button type="button" class="pop-open quiet" data-pop="help" aria-expanded="false" title="${esc(T('pop-help'))}" aria-label="${esc(T('pop-help'))}">?</button>`;
       $('headline').after(bar);
     }
     // A contradiction is an alarm; so is a conclusion the rounds did not reach (a pending pattern's count), never passed over.
@@ -630,6 +631,7 @@
         `<span class="effects" aria-label="${esc(T('rule-effects', { rule: p.Wording }))}">${effects}</span></span></label></li>`;
     };
     ruleChipOf = ruleRow;      // the pop-up draws each rule's chip inside its group
+    if (GRAPH) renderPlus();
     if (TOWN) renderTownPop();
     // Her five rules, then the ones this rebuild added (the switch's own pattern row says which: IsAddition).
     const hers = kind('switch').filter((p) => p.IsAddition !== true), added = kind('switch').filter((p) => p.IsAddition === true);
@@ -1084,6 +1086,29 @@
   async function townAct(fn) {
     say('');
     try { const r = await fn(); await load(); await loadVersions(); await H.refresh(); if (r?.message) say(r.message); } catch (e) { console.error(e); say(e.message, true); await load(); await loadVersions(); }
+  }
+  // The plus on the graph's bar (owner, 2026-12-13): JUST the list of the portraits nobody wears yet, to add someone to the canvas; one click adds that person and the list goes.
+  function renderPlus() {
+    const list = document.getElementById('join-pop'), open = document.getElementById('join-open');
+    if (!list || !open) return;
+    const waiting = joinable(), key = portraitTable().key;
+    open.hidden = !waiting.length;
+    if (!waiting.length) list.hidden = true;
+    open.setAttribute('aria-expanded', String(!list.hidden));
+    open.title = open.ariaLabel = `${T('join-title')} (${waiting.length})`;
+    list.innerHTML = `<h3>${esc(T('join-title'))}</h3><div class="join-grid">` + waiting.map((r) => `<button type="button" class="join-item" data-plus-join="${esc(r[key])}" title="${esc(T('join-add', { name: r.DisplayName }))}">` +
+      `${r.Image ? `<img src="${esc(r.Image)}" alt="" loading="lazy" referrerpolicy="no-referrer">` : '<span class="join-blank"></span>'}<span>${esc(String(r[key]).replace(/([a-z0-9])([A-Z])/g, '$1 $2'))}</span></button>`).join('') + '</div>';
+  }
+  if (GRAPH) {
+    document.addEventListener('click', (e) => {
+      const list = document.getElementById('join-pop'), open = document.getElementById('join-open');
+      if (!list || !open) return;
+      if (e.target.closest('#join-open')) { list.style.top = `${Math.round(open.closest('.graph-bar').getBoundingClientRect().bottom + 6)}px`; list.hidden = !list.hidden; open.setAttribute('aria-expanded', String(!list.hidden)); return; }
+      const item = e.target.closest('[data-plus-join]');
+      if (item) { list.hidden = true; open.setAttribute('aria-expanded', 'false'); join(item.dataset.plusJoin); return; }
+      if (!list.hidden && !e.target.closest('#join-pop')) { list.hidden = true; open.setAttribute('aria-expanded', 'false'); }
+    });
+    document.addEventListener('keydown', (e) => { const list = document.getElementById('join-pop'); if (e.key === 'Escape' && list && !list.hidden) { list.hidden = true; document.getElementById('join-open')?.setAttribute('aria-expanded', 'false'); } });
   }
   // An arrow dropped on the empty canvas (the graph's frame): the stop's page opens the Town panel at the avatars, and when the one picked has joined it tells this frame,
   // which then asks which link it is from where the arrow was drawn.

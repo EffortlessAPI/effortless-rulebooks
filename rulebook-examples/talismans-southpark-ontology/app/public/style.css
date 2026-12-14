@@ -686,3 +686,6 @@ html.framed-graph .stage-head.stage-head { flex-wrap: wrap; row-gap: 4px; }
 .town-pop.lighting [data-pick].connected { opacity: 1; }
 .pick-group li.rule-tab .effects, .pick-group li.class-eq .effects { display: inline-flex; gap: 3px; margin-left: auto; }
 @media (max-width: 520px) { .pick-group .pick-band { grid-template-columns: 1fr; } .pick-group .pick-band-name { padding-top: 0; } }
+
+.graph-bar .pop-open.plus { font-size: 1.05rem; font-weight: 700; line-height: 1; }
+.graph-bar .pop-open.plus[hidden] { display: none; }
